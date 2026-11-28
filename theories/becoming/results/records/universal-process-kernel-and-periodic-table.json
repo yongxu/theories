@@ -7,13 +7,13 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-27T02:36:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:33:28+00:00",
   "statement": {
-    "en": "UniversalKernel (Tier 0b, Tier B #20, 5 modules, 34 theorems) pairs with Init-only Becoming.Frame (Tier 0a, 11-module L0 kernel) to prove substrate-universal DPI and contractive viability, separate four Tier +1 boundaries, and ground a 5-domain Rule-2 map."
+    "en": "Nonexpansive maps preserve distinguishability bounds and contractive tubes certify viability. Four classical predicates separate finite probabilistic and quantum models. Commuting density pairs admit one broadcaster, while two explicit faithful qubit states resist every candidate channel."
   },
   "laws": [
     {
-      "en": "Tier 0a (Becoming.Frame, 0-axiom Init-only below L1/L2/L3): Factorizing certificate characterization (factorizing_cert_iff_respects) and general quotient blindness (agree_refutes_factorizing_cert) prove that any guard split across an agreement relation Agree refutes every Agree-respecting monitor; widening heals iff it breaks Agree (widening_heals_iff, widening_heals_pair_breaks_agree). SeamLoop.agree_refutes_factorizing_cert and L3 commutant drains both invoke Frame downward while detaching Becoming.World and Becoming.Witnesses from BecomingKernel (13 -> 11 modules via singleProcess).",
+      "en": "A guard split across an agreement relation defeats every monitor respecting that agreement. A widening that separates the witness states permits a distinction the old observation had erased. The relational frame supplies this result to both seam-loop and operator instances.",
       "declarations": [
         "Becoming.singleProcess",
         "Becoming.Respects",
@@ -92,11 +92,20 @@
         "UniversalKernel.l3_commutant_widening_heals",
         "UniversalKernel.universal_kernel_periodic_table_synthesis"
       ]
+    },
+    {
+      "en": "A joint eigenbasis of commuting finite density matrices gives a measure-and-prepare Kraus channel preserving both marginals of each input. For two faithful qubit states formed by exchanging weights one third and two thirds on zero and plus, linearity would force both pure endpoints to broadcast.",
+      "declarations": [
+        "OperationalSpace.Quantum.commuting_density_broadcastable",
+        "OperationalSpace.Quantum.thirdMixture_qubit_faithful",
+        "OperationalSpace.Quantum.thirdMixture_qubit_noncommuting",
+        "OperationalSpace.Quantum.l3_no_faithful_qubit_pair_broadcasting"
+      ]
     }
   ],
   "hypotheses": [
     {
-      "en": "Tier 0a (Becoming.Frame) is 0-axiom Init-only inside BecomingKernel (11 modules, receipt becoming-checks/20261127T123436.147575Z). Tier 0b (UniversalKernel, Tier B #20, package BecomingUniversal, layer L0-universal) compiles under unified Lean v4.30.0-rc2 + Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa using standard axioms [Classical.choice, Quot.sound, propext] across 5 modules (34 theorems, 69 declarations)."
+      "en": "Becoming.Frame supplies the Init-only relational laws. UniversalKernel and OperationalSpace use finite-dimensional density states, Kraus channels and the standard Lean axioms for their real and quantum results."
     },
     {
       "en": "ContractiveTube requires bounded one-step contraction relative to reference (0 <= alpha < 1, 0 <= eps, alpha * radius + eps <= radius) and tube soundness into viable; L3 commutant-drain split assumes finite Type I sector multiplicity (j0 != j1)."
@@ -114,6 +123,10 @@
     {
       "kind": "scope",
       "en": "MetaethicalFirewallWitness proves via Becoming.dynamicsLaw_cannot_entail_unrestricted that inhabited descriptive dynamics leave Becoming.Unrestricted unentailed across arbitrary evaluations; Daoist/classical 生生 / 道可道 connections remain explicit interpretive readings rather than proved equivalences."
+    },
+    {
+      "kind": "scope",
+      "en": "Necessity of commutation for an arbitrary pair of broadcastable mixed states remains open in this library."
     }
   ],
   "counterexamples": [
@@ -325,6 +338,36 @@
       "role": "receipt",
       "sha256": "18239e46e05b0e27f6d3eb3679839bc0a68cb8c589f08d09580b675bf1cf6d9f",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/CommutingBroadcast.lean",
+      "role": "proof",
+      "declarations": [
+        "OperationalSpace.Quantum.commuting_density_broadcastable"
+      ],
+      "sha256": "0bdbdcee940632343d8ffd41c18015d0ee61b7989abdf31b0b99f27a58c5db92"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean",
+      "role": "proof",
+      "declarations": [
+        "OperationalSpace.Quantum.thirdMixture_qubit_faithful",
+        "OperationalSpace.Quantum.thirdMixture_qubit_noncommuting",
+        "OperationalSpace.Quantum.l3_no_faithful_qubit_pair_broadcasting"
+      ],
+      "sha256": "d25d66762efd802f3b9a0eed3b95cd03ba0100d40ae632411aba27c2512730ea"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "37401e4b4870ca36273a008cc0fea7b411514e35a32dfcd17fa35dbe734da4d2"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "de04fd07c9e937b3fe04fd0ba170a3e78756439cd7acccf26644b0223df2ed15"
     }
   ],
   "proof_bindings": [
@@ -334,11 +377,28 @@
       "sha256_pointer": "/source_sha256/UniversalKernel",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/CommutingBroadcast.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "sha256_pointer": "/source_sha256/OperationalSpace.CommutingBroadcast",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "sha256_pointer": "/source_sha256/OperationalSpace.PureMarginalFactorization",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
     {
       "en": "27 November 2026 (Phase C1 + C2 Universal Kernel Unification): split Tier 0 strictly into Init-only 0-axiom Tier 0a (Becoming.Frame, reducing L0 BecomingKernel from 13 to 11 modules) and Mathlib v4.30.0-rc2 Tier 0b (UniversalKernel, Tier B #20, 5 modules, 34 theorems, 69 declarations, receipt 20261127T125257.793170Z), separated four Tier +1 classicality predicates, proved downward TV-DPI from L3 and commutant-drain split via Tier 0a, and added Rule-2-bounded 5-domain public map. AI-written."
+    },
+    {
+      "en": "29 November 2026 (AI-written). Added a finite commuting-pair broadcaster and a full-rank noncommuting qubit obstruction to the broadcasting row. The OperationalSpace and UniversalKernel results each use their own promoted receipt."
     }
   ]
 }

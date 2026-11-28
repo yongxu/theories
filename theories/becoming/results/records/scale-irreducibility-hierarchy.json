@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-27T17:14:55+00:00",
+  "reviewed_at_utc": "2026-11-28T23:31:46+00:00",
   "statement": {
-    "en": "ScaleIrreducibility (Tier B #22, 6 files, 110 theorems / 158 declarations) unifies scale irreducibility (k >= 2 anti-ranking, (m+1)^k interface bounds, withdrawal cascades), learned probe/encounter interfaces, and k -> k+1 causal lifts across L1-L3 with Periodic Table."
+    "en": "Exact interfaces distinguish every required drain profile. Above depth one, crossed contexts defeat a universal ranking. A reserve surplus and controlled loss under coarse observation can lift a viable interface to the next scale."
   },
   "laws": [
     {
@@ -81,7 +81,7 @@
   ],
   "hypotheses": [
     {
-      "en": "ScaleIrreducibility (Tier B #22, L1-L3-constructive) verifies under Lean v4.30.0-rc2 + Mathlib ea11ccc via check_scale_irreducibility.py --with-tampers (receipt 20261127T171455.792574Z): Core has 0 authored axioms across 115 decls (8 compiler *.mk.injEq on propext); L2/L3 use standard axioms; 14/14 tampers pass."
+      "en": "Finite counting assumes capped profiles. The continuous lift takes its stated metric, error and reserve bounds. The core and learned-interface modules use the isolated L1 environment."
     },
     {
       "en": "Pre-registered scale-irreducibility-lab (v1.0.0, freeze 87d9abebe, seeds 6001..6040) supports H3 pooling rescue (1.000 vs 0.000 withdrawal) while keeping DEFEATED walls where k*mu > S_ext (H1, H2: 0.000) and under std=0.95 noise + 1.15/tick stealth drain (H4: 0.000)."
@@ -126,7 +126,7 @@
   ],
   "progress": [
     {
-      "en": "Verified ScaleIrreducibility (102 theorems / 150 declarations, 0 authored Core axioms, 14/14 tampers) unifying #1 irreducibility and #2 scale-lift hierarchy across L1-L3.",
+      "en": "Connected contextual anti-ranking and finite counting to their kernel forms, and bounded the error of continuous summaries by their Lipschitz extension condition.",
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md#what-this-proves-together-uniting-1-and-2"
     },
     {
@@ -323,6 +323,9 @@
     },
     {
       "en": "29 November 2026 (Wave 2A/2B Lean Reconnections): Rule-9 folded 6 ScaleIrreducibility.Core laws onto Core Kernel I (Becoming.Kernel.Enriched & FiniteCounting, 0 core axioms) and added Track C2 LipschitzApproxSummary McShane-Whitney characterization and representation-collapse obstruction walls to ScaleIrreducibility.ContinuousMargin; re-verified under check_scale_irreducibility.py --with-tampers (116 theorems / 165 declarations, 14/14 tampers). AI-written."
+    },
+    {
+      "en": "29 November 2026 (AI-written). Reconciled the inherited kernel folds and continuous summary bounds with the current package and source-bound receipt."
     }
   ]
 }

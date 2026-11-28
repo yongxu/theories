@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T10:01:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:31:46+00:00",
   "statement": {
-    "en": "OpenOntology (Tier B #23, 6 files, 165 theorems / 328 declarations, 102 L1 0-authored-axiom theorems) proves open-stage contravariant handoffs, diagonal escape beyond every fixed carrier, endogenous scale condensation with all-partition uniqueness, and L1–L3 bridges plus Periodic Table."
+    "en": "Reserve-aware handoffs preserve source obligations as ontologies change. Finite refinement derives stable behavioral blocks, while fixed observational capacity misses a distinction on a sufficiently large reachable stage."
   },
   "laws": [
     {
@@ -114,7 +114,7 @@
   ],
   "hypotheses": [
     {
-      "en": "OpenOntology (Tier B #23, L1-L3-constructive) verifies under Lean v4.30.0-rc2 + Mathlib ea11ccc (receipt 20261128T100100.884063Z): L1 Core (46 thms) and ScaleCondensation (56 thms) have 0 authored axioms in a Mathlib-isolated build; L2/L3 use standard Mathlib axioms; fail-closed Tier A UTC+SHA-256 check, kernel ctorInfo provenance, 5/5+4/4 controls, 20/20 tampers, and 18/18 Rule 9 joins pass."
+      "en": "The open-ontology core and scale-condensation laws use an isolated L1 environment. Continuous and operator instances take their respective metric contraction, disturbance and finite-dimensional operator hypotheses."
     },
     {
       "en": "Held-out open-ontology-lab (v1.0.0, payload SHA dadc3d026, seeds 9001..9040, 1,080 episodes, 15/15 -O tests, 0 bypasses) supports OO1 novel-dimension escape (1.000 vs 0.000), OO2 condensation cone (0.925 vs 0.000), and OO3 AnchorPullback (1.000 vs 0.000 true) while confirming failure walls OO4-OO6 (1.000 collapse vs 0.900-1.000 clean CFs)."
@@ -164,7 +164,7 @@
   ],
   "progress": [
     {
-      "en": "Verified OpenOntology (6 files, 165 theorems / 328 declarations / 940 env constants, 102 L1 0-authored-axiom theorems, 5/5 module + 4/4 probe positive controls, 20/20 localized tampers, 18/18 proof-body Rule 9 joins) across L1–L3.",
+      "en": "Connected the finite behavioral refinement bound to the relational kernel, and made covered reserve at a switchover explicit.",
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md#plain-language-overview"
     },
     {
@@ -179,7 +179,7 @@
     "en": "AI-written (28 Nov 2026); dual-audited by Claude Opus & Codex Astra (01a22113-7ce1-70f3-b8d3-e431c4f2d5fb, all P0/P1s closed); Lean v4.30.0-rc2 check_open_ontology.py --with-tampers passed (receipt 20261128T100100.884063Z: 165 thms / 328 decls / 940 env, 102 L1 0-authored-axiom thms, 5/5+4/4 controls, 20/20 tampers, 18/18 Rule 9, fail-closed frozen core) & open-ontology-lab v1.0.0 (1,080 episodes, 15/15 -O tests, OO1-OO3 SUPPORTED, OO4-OO6 DEFEATED_*_WALL). No human review yet."
   },
   "next_delta": {
-    "en": "Complete independent cross-model read-only audit and Ren's cold read; proceed to Deep-Water Track B (open-ontology x endogenous concern-order phase transitions under not_entails) and Track C (continuous/neural open-representation emergence probe)."
+    "en": "Ren’s cold read can test the distinction between a theorem about open-stage handoffs and recognition of its premises in a particular system."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology.lean",
   "aliases": [
@@ -452,6 +452,9 @@
     },
     {
       "en": "29 November 2026 (Wave 2A/2B Lean Reconnections): Connected OpenOntology.ScaleCondensation constructively to Becoming.Refinement (discharging behavioral-refinement stabilization bound k + seeds.length <= dom.length with 0 authored axioms) and added switchover exact-source / uncovered phantom-inflation wall theorems to OpenOntology.Core (0 authored axioms); re-verified under check_open_ontology.py --with-tampers (176 theorems / 339 declarations, 113 L1 0-authored-axiom theorems, 20/20 tampers, 18/18 Rule 9 joins). AI-written."
+    },
+    {
+      "en": "29 November 2026 (AI-written). Reconciled the finite refinement and exact-source switchover scope with the current package and source-bound receipt."
     }
   ]
 }

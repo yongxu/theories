@@ -4,11 +4,12 @@
 
 ---
 
-## Architecture & Verified Counts (`102` Theorems / `150` Declarations)
+## Architecture & Verified Counts (`110` Theorems / `158` Declarations)
 
 | Layer | Module | Theorems | Declarations | Axiom Policy |
 |---|---|---|---|---|
-| **L1** | [`ScaleIrreducibility/Core.lean`](ScaleIrreducibility/Core.lean) | `76` | `115` | `0` authored axioms (`8` compiler `*.mk.injEq` lemmas on `propext`) |
+| **L1** | [`ScaleIrreducibility/Core.lean`](ScaleIrreducibility/Core.lean) | `79` | `118` | `0` authored axioms (`8` compiler `*.mk.injEq` lemmas on `propext`) |
+| **L1** | [`ScaleIrreducibility/LearnedInterface.lean`](ScaleIrreducibility/LearnedInterface.lean) | `5` | `5` | `0` authored axioms |
 | **L2** | [`ScaleIrreducibility/ContinuousMargin.lean`](ScaleIrreducibility/ContinuousMargin.lean) | `14` | `21` | Mathlib standard (`Classical.choice`, `Quot.sound`, `propext`), `0` `sorryAx` |
 | **L3** | [`ScaleIrreducibility/OperatorBoundary.lean`](ScaleIrreducibility/OperatorBoundary.lean) | `11` | `13` | Mathlib standard (`Classical.choice`, `Quot.sound`, `propext`), `0` `sorryAx` |
 | **L1–L3** | [`ScaleIrreducibility/PeriodicTable.lean`](ScaleIrreducibility/PeriodicTable.lean) | `1` | `1` | Mathlib standard (`Classical.choice`, `Quot.sound`, `propext`), `0` `sorryAx` |
