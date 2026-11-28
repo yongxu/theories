@@ -1050,8 +1050,9 @@ def card_time(w, root, files):
     whole = strip_comments(p.read_text())  # counted as every stated time and README's time fields count it, its navigation line in
     text = whole
     if w.get('time_until'):  # the part a reader is sent to: up to the named heading line
-        assert w['time_until'] in text, ('site.ways_in times up to a heading the page lacks', target, w['time_until'])
-        text = text.split(w['time_until'], 1)[0]
+        text, heading, _ = text.partition(w['time_until'])
+        if not heading:
+            raise AssertionError(('site.ways_in times up to a heading the page lacks', target, w['time_until']))
     elif '#' in w['path']:  # a card to one section: that section, to the next heading of its level or higher
         text = section_text(text, w['path'].split('#', 1)[1])
     part = navigation.reading_time(text)

@@ -12,7 +12,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from tools.research import moves, registry, research, style
+from tools.research import moves, paths, registry, research, style
 
 DRAFTS = registry.ROOT / ('_process/research/2026-10-05-generative-foundation-review/history/root-foundation/development/'
                           'becoming-general-laws-plan/readability/drafts')
@@ -269,9 +269,14 @@ class MigrationDraftTests(unittest.TestCase):
         self.assertEqual(len(drafts), 3)
         real = registry.path_in_repo
         with patch.object(registry, 'path_in_repo', side_effect=lambda value: snapshots.get(value) or real(moves.current_path(value))):
-            errors, _ = registry.validate(sorted(by_id.values(), key=lambda r: r['id']))
+            errors, drift = registry.validate(sorted(by_id.values(), key=lambda r: r['id']))
             pages = {str(registry.record_path(r).with_suffix('.md').relative_to(registry.ROOT)): registry.render_record(r) for r in drafts}
         ids = {r['id'] for r in drafts}
+        # A moved run's proof copies and receipts still have the exact bytes the draft reviewed.
+        evidence = {(r['id'], ref['path']) for r in drafts for ref in r['references']
+                    if ref['role'] in ('proof', 'receipt') and paths.role(ref['path']) == 'evidence'}
+        self.assertTrue(evidence)
+        self.assertEqual([d for d in drift if (d['id'], d['path']) in evidence], [])
         # The drafts are frozen: their links to records renamed since (R35, E4) name the former ids.
         formers = {f for r in records for f in r.get('former_ids', [])}
         renamed = lambda e: e.rpartition('missing or self result link ')[2] in formers
