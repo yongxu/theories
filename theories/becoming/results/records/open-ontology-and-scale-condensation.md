@@ -109,6 +109,7 @@ Aliases: `OpenOntology.admissibleHandoff_preserves_source_obligation`, `OpenOnto
 ### History
 
 - 28 November 2026 (Deep-Water Track A): Added Tier B #23 OpenOntology (6 files, 165 theorems / 328 declarations / 940 env constants, 102 L1 0-authored-axiom theorems, receipt 20261128T100100.884063Z, 5/5 module + 4/4 probe positive controls, 20/20 localized tampers, 18/18 proof-body Rule 9 joins; dual cross-model audited by Claude Opus & Codex Astra session 01a22113-7ce1-70f3-b8d3-e431c4f2d5fb with all P0/P1s closed) paired with held-out open-ontology-lab (v1.0.0, 1,080 episodes, 15/15 -O tests, OO1–OO3 SUPPORTED, OO4–OO6 DEFEATED_*_WALL). AI-written.
+- 29 November 2026 (Wave 2A/2B Lean Reconnections): Connected OpenOntology.ScaleCondensation constructively to Becoming.Refinement (discharging behavioral-refinement stabilization bound k + seeds.length <= dom.length with 0 authored axioms) and added switchover exact-source / uncovered phantom-inflation wall theorems to OpenOntology.Core (0 authored axioms); re-verified under check_open_ontology.py --with-tampers (176 theorems / 339 declarations, 113 L1 0-authored-axiom theorems, 20/20 tampers, 18/18 Rule 9 joins). AI-written.
 
 </details>
 

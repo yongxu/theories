@@ -32,8 +32,31 @@ NOT_SHOWN = {'non-implication', 'converse', 'correspondence', 'scope'}
 SHA256 = re.compile(r'[0-9a-f]{64}')
 
 
+_DIGEST_CACHE: dict[tuple[str, int, int], str] = {}
+_TEXT_CACHE: dict[tuple[str, int, int], str] = {}
+_RECEIPT_CACHE: dict[tuple[str, int, int], dict] = {}
+_RECEIPT_NAMES_CACHE: dict[tuple[str, int, int], frozenset[str]] = {}
+_RECEIPT_ROOTS_CACHE: dict[tuple[str, int, int], frozenset[str]] = {}
+_ELABORATED_CACHE: dict[tuple[str, int, int, str], frozenset[str]] = {}
+_DECLARED_CACHE: dict[tuple[str, int, int], frozenset[str]] = {}
+
+
+def _stat_key(path: Path) -> tuple[str, int, int] | None:
+    try:
+        st = path.stat()
+        return (str(path), st.st_mtime_ns, st.st_size)
+    except OSError:
+        return None
+
+
 def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    key = _stat_key(path)
+    if key is not None and key in _DIGEST_CACHE:
+        return _DIGEST_CACHE[key]
+    value = hashlib.sha256(path.read_bytes()).hexdigest()
+    if key is not None:
+        _DIGEST_CACHE[key] = value
+    return value
 
 
 # Where a Markdown source changed only outside what a record cites, the bytes the record
@@ -163,7 +186,7 @@ def cited_headings(record, path):
     return set(re.findall(re.escape(path) + r'#([^\s"\')\]]+)', json.dumps(record, ensure_ascii=False)))
 
 
-def scoped_drift(record, path, expected, current_path):
+def scoped_drift(record, path, expected, current_path, current_text=None):
     """For a source whose bytes changed since the record's review: None when every change lies
     outside what the record cites, otherwise where it does not. What a record cites in a
     Markdown source is each line linking the record's page and each section it cites by
@@ -173,7 +196,7 @@ def scoped_drift(record, path, expected, current_path):
     from tools.research.reading_catalogue import anchors_from_text
     if not path.endswith('.md'):
         return ['(not Markdown: exact bytes required)']
-    current = current_path.read_text()
+    current = current_path.read_text() if current_text is None else current_text
     changes = changed_lines(path, expected, current)
     if changes is None:
         return ['(reviewed version not in history)']
@@ -282,13 +305,33 @@ DECLARATION = re.compile(
 
 
 class Sources:
-    """Files read during one validation, each read, hashed, parsed or scanned once."""
+    """Files read during one validation, each read, hashed, parsed or scanned once.
+
+    Read-only file parses (texts, JSON receipts, elaborated declaration sets, and
+    regex scans) are additionally memoized in-process by `(path, st_mtime_ns, st_size)`
+    so repeated validations (e.g. `test_registry.py`) do not re-parse hundreds of
+    archived verification receipts across unchanged files. `digest()` continues to
+    dispatch through module-level `digest` so mocks/patches remain effective.
+    """
     def __init__(self):
         self.texts, self.digests, self.receipts, self.listed, self.declared = {}, {}, {}, {}, {}
+        self.roots, self.paths = {}, {}
+
+    def resolve_path(self, value):
+        if value not in self.paths:
+            self.paths[value] = path_in_repo(value)
+        return self.paths[value]
 
     def text(self, p):
         if p not in self.texts:
-            self.texts[p] = p.read_text()
+            key = _stat_key(p)
+            if key is not None and key in _TEXT_CACHE:
+                self.texts[p] = _TEXT_CACHE[key]
+            else:
+                val = p.read_text()
+                self.texts[p] = val
+                if key is not None:
+                    _TEXT_CACHE[key] = val
         return self.texts[p]
 
     def digest(self, p):
@@ -298,21 +341,59 @@ class Sources:
 
     def receipt(self, path):
         if path not in self.receipts:
-            self.receipts[path] = json.loads((ROOT / path).read_text())
+            full = ROOT / path
+            key = _stat_key(full)
+            if key is not None and key in _RECEIPT_CACHE:
+                self.receipts[path] = _RECEIPT_CACHE[key]
+            else:
+                val = json.loads(full.read_text())
+                self.receipts[path] = val
+                if key is not None:
+                    _RECEIPT_CACHE[key] = val
         return self.receipts[path]
 
     def receipt_names(self, path):
         if path not in self.listed:
-            self.listed[path] = receipt_declaration_names(self.receipt(path))
+            full = ROOT / path
+            key = _stat_key(full)
+            if key is not None and key in _RECEIPT_NAMES_CACHE:
+                self.listed[path] = _RECEIPT_NAMES_CACHE[key]
+            else:
+                val = frozenset(receipt_declaration_names(self.receipt(path)))
+                self.listed[path] = val
+                if key is not None:
+                    _RECEIPT_NAMES_CACHE[key] = val
         return self.listed[path]
+
+    def receipt_roots(self, path):
+        if path not in self.roots:
+            full = ROOT / path
+            key = _stat_key(full)
+            if key is not None and key in _RECEIPT_ROOTS_CACHE:
+                self.roots[path] = _RECEIPT_ROOTS_CACHE[key]
+            else:
+                val = frozenset(n.split('.', 1)[0] for n in self.receipt_names(path))
+                self.roots[path] = val
+                if key is not None:
+                    _RECEIPT_ROOTS_CACHE[key] = val
+        return self.roots[path]
 
     def elaborated(self, path, module):
         """Names Lean elaborated for `module`, as the receipt lists them."""
         key = (path, module)
         if key not in self.listed:
-            data = self.receipt(path)
-            self.listed[key] = {d.get('name') for m in data.get('modules', []) if isinstance(m, dict) and m.get('module') == module
-                                for d in m.get('declarations', []) if isinstance(d, dict)}
+            full = ROOT / path
+            skey = _stat_key(full)
+            ekey = (*skey, module) if skey is not None else None
+            if ekey is not None and ekey in _ELABORATED_CACHE:
+                self.listed[key] = _ELABORATED_CACHE[ekey]
+            else:
+                data = self.receipt(path)
+                val = frozenset(d.get('name') for m in data.get('modules', []) if isinstance(m, dict) and m.get('module') == module
+                                for d in m.get('declarations', []) if isinstance(d, dict))
+                self.listed[key] = val
+                if ekey is not None:
+                    _ELABORATED_CACHE[ekey] = val
         return self.listed[key]
 
     def declares(self, p, name):
@@ -321,7 +402,14 @@ class Sources:
         if not re.fullmatch(r"[\w']+", last):
             return declaration_in_source(self.text(p), name)
         if p not in self.declared:
-            self.declared[p] = {token.split('.')[-1] for token in DECLARATION.findall(self.text(p))}
+            key = _stat_key(p)
+            if key is not None and key in _DECLARED_CACHE:
+                self.declared[p] = _DECLARED_CACHE[key]
+            else:
+                val = frozenset(token.split('.')[-1] for token in DECLARATION.findall(self.text(p)))
+                self.declared[p] = val
+                if key is not None:
+                    _DECLARED_CACHE[key] = val
         return last in self.declared[p]
 
 
@@ -1022,7 +1110,7 @@ def validate(records):
             roles.add(role)
             if role not in ROLES:
                 fail(f'invalid reference role {role}')
-            p = path_in_repo(path)
+            p = read.resolve_path(path)
             if p is None:
                 fail(f'missing or unsafe reference {path}')
                 continue
@@ -1030,7 +1118,8 @@ def validate(records):
             if not re.fullmatch(r'[0-9a-f]{64}', expected):
                 fail(f'invalid reviewed hash {path}')
             elif read.digest(p) != expected:
-                bearing = scoped_drift(r, path, expected, p)
+                cur_text = read.text(p) if path.endswith('.md') else None
+                bearing = scoped_drift(r, path, expected, p, current_text=cur_text)
                 entry = {'id': ident, 'path': path, 'reviewed_sha256': expected, 'current_sha256': read.digest(p)}
                 if bearing:
                     drift.append({**entry, 'changed_sections': bearing})
@@ -1046,7 +1135,8 @@ def validate(records):
         if r.get('status') == 'recorded-checked' and not r.get('proof_bindings'):
             fail('recorded-checked needs a source hash binding in its existing receipt')
         refs_by_path = {x['path']: x for x in refs}
-        listed = set()
+        bound_receipts = []
+        bound_seen = set()
         for binding in r.get('proof_bindings', []):
             try:
                 source = refs_by_path[binding['source']]
@@ -1062,7 +1152,10 @@ def validate(records):
                 # module, each declaration the record names must be among them by full name.
                 module = binding['sha256_pointer'].rsplit('/', 1)[-1]
                 elaborated = read.elaborated(receipt['path'], module)
-                listed |= read.receipt_names(receipt['path'])
+                rpath = receipt['path']
+                if rpath not in bound_seen:
+                    bound_seen.add(rpath)
+                    bound_receipts.append(rpath)
                 unknown = [n for n in source.get('declarations', []) if elaborated and n not in elaborated]
                 if unknown:
                     raise ValueError(f'declarations not elaborated in {module}: {", ".join(unknown)}')
@@ -1070,11 +1163,15 @@ def validate(records):
                 fail(f'invalid proof receipt binding: {exc}')
         # An alias written as a Lean name, in a namespace the bound receipts list, must be
         # among the declarations they list.
-        roots = {n.split('.')[0] for n in listed}
-        for alias in r.get('aliases', []):
-            if isinstance(alias, str) and re.fullmatch(r"[A-Za-z_][\w']*(?:\.[\w'!?]+)+", alias) \
-                    and alias.split('.')[0] in roots and alias not in listed:
-                fail(f'alias not elaborated in the bound receipts: {alias}')
+        if bound_receipts:
+            roots = set()
+            for rpath in bound_receipts:
+                roots.update(read.receipt_roots(rpath))
+            for alias in r.get('aliases', []):
+                if isinstance(alias, str) and re.fullmatch(r"[A-Za-z_][\w']*(?:\.[\w'!?]+)+", alias) \
+                        and alias.split('.', 1)[0] in roots \
+                        and not any(alias in read.receipt_names(rpath) for rpath in bound_receipts):
+                    fail(f'alias not elaborated in the bound receipts: {alias}')
         if r.get('status') == 'reviewed-scoped' and not {'statement', 'review'} <= roles:
             fail('reviewed-scoped needs statement and review')
         if not isinstance(r.get('dependencies'), list) or not isinstance(r.get('related'), list):

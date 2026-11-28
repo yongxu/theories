@@ -238,7 +238,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/check_generative_viability.py",
       "role": "integration",
-      "sha256": "f083dce1bb73b8610a283daa9c01875055529d9df2596f2479b06ca92f5bd4cf"
+      "sha256": "f74605cf6826767fafdb0085a5b13e89c7cfe69e0b4d40ed2a1298082b08c36f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py",

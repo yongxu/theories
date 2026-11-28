@@ -12,8 +12,11 @@ class FrontConsistencyTest(unittest.TestCase):
         cls.metrics = live_metrics.snapshot()
         cls.receipt = json.loads((root / live_metrics.BECOMING_RECEIPT).read_text(encoding='utf-8'))
         cls.pages = {name: (root / 'theories/becoming' / name).read_text(encoding='utf-8')
-                     for name in ('CANONICAL-MAP.md', 'ALIGNMENT-FOUNDATION.md',
+                     for name in ('CANONICAL-MAP.md', 'CANONICAL-MAP.zh.md',
+                                  'ONE-PAGE.md', 'ONE-PAGE.zh.md',
+                                  'ALIGNMENT-FOUNDATION.md',
                                   'HUMAN-AUDIT-GUIDE.md', 'chapters/08-METHOD.md')}
+        cls.map_md = (root / 'MAP.md').read_text(encoding='utf-8')
 
     def check_line(self, text, prefix, *fields):
         lines = [line for line in text.splitlines() if line.startswith(prefix)]
@@ -72,6 +75,18 @@ class FrontConsistencyTest(unittest.TestCase):
         for name, text in self.pages.items():
             with self.subTest(page=name):
                 self.assertNotRegex(text, r'\b(?:22,388|31,746|22,334|31,655)\b')
+        for name in ('CANONICAL-MAP.md', 'CANONICAL-MAP.zh.md'):
+            with self.subTest(l0_kernel=name):
+                self.assertNotRegex(self.pages[name], r'11`?[- ]?(?:module|模块)[^.\n]*L0-kernel')
+        self.assertNotRegex(self.map_md, r'11`?[- ]?module\s+L0-kernel')
+        self.assertIn(f"`{self.metrics['periphery']['total']}`-module layered periphery", self.map_md)
+        self.assertIn(f"all {self.metrics['periphery']['total']} verified periphery modules", self.map_md)
+        for name in ('ONE-PAGE.md', 'ONE-PAGE.zh.md'):
+            for pkg in ('OperationalSpace', 'ConstructiveSynthesis', 'ConcernEmergence'):
+                with self.subTest(page=name, pkg=pkg):
+                    self.assertIn(pkg, self.pages[name])
+        zh_canon = self.pages['CANONICAL-MAP.zh.md']
+        self.assertIn(f"`{self.metrics['periphery']['total']}/{self.metrics['periphery']['total']}`", zh_canon)
 
     def test_repository_runtime_count_is_live(self):
         prefix = '- `(cd experiments/guarded-alignment-runtime'

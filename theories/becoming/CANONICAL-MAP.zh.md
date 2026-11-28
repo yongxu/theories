@@ -65,7 +65,7 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 
 | 层级 | 旗舰模块（`28` 已落地：`22` 核心 + `6` 外围） | 一句话职能 | 语义基底 |
 |---|---|---|---|
-| **Tier 0a（`L0` 核 + 世界，`6` 模块）** | `Becoming.Frame`（`37`）、`Grammar`（`75`）、`GrammarLaws`（`224`）、`Viability`（`27`）、`World`（`2`，拆至 `L1`）、`RelSpan`（`38`） | 商盲区与 `widening_heals_iff`、文法不变性、`Viability.Kernel`、交换世界与跨尺度对应（`11` 模块闭合 `L0-kernel`）。 | `0` 公理 `Init`（`L0` / `L1`） |
+| **Tier 0a（`L0` 核 + 世界，`6` 模块）** | `Becoming.Frame`（`37`）、`Grammar`（`75`）、`GrammarLaws`（`224`）、`Viability`（`27`）、`World`（`2`，拆至 `L1`）、`RelSpan`（`38`） | 商盲区与 `widening_heals_iff`、文法不变性、`Viability.Kernel`、交换世界与跨尺度对应（`16` 模块闭合 `L0-kernel`）。 | `0` 公理 `Init`（`L0` / `L1`） |
 | **Tier 0b（通用 Mathlib 核）** | `#20 UniversalKernel`（`5` 子模块，`34` 定理 / `69` 声明） | 非扩张 `DPI`、`ContractiveTube → Viability.Certificate`、经 `Frame` 导出 `L3` 换位子分裂、`MetaethicalFirewallWitness` 与四层元素周期表（[记录](results/records/universal-process-kernel-and-periodic-table.md)）。 | Mathlib `L0-universal` |
 | **L1 支柱 A——盲区与暗耗（`3`）** | `Selection`（`70`）、`ClosedCapture`（`62`）、`UnifiedDrawdown`（`105`） | 耦合闭合外盲区、自我指涉元吸引子锁死，以及多主体联合超支。 | `0` 公理 `Init`（`L1`） |
 | **L1 支柱 B——转向与辨识（`5`）** | `PacedStock`（`49`）、`AdaptiveLoops`（`60`）、`PremiseRecognition`（`74`）、`PerformativeRecognition`（`33`）、`EndogenousDetectionRace`（`154`） | 节律时钟（`2N - 1`）、假设-保证存活性、防误绿灯监视、探针调度博弈与捕获前检测竞速。 | `0` 公理 `Init`（`L1`） |

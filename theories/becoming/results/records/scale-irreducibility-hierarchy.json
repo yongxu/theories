@@ -232,7 +232,7 @@
         "Becoming.ScaleIrreducibility.additive_drain_breaches_pos",
         "Becoming.ScaleIrreducibility.additive_drain_breaches_pos_witness"
       ],
-      "sha256": "b93c4ec469190cf82a5b411432276301fbeb9f8367641b1497f46b10e893411a"
+      "sha256": "5efaa5f4b10ee5c2417eb0b34171a73ba691fd88839c64523d600e04b6f24ae6"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
@@ -247,7 +247,7 @@
         "Becoming.ScaleIrreducibility.ContinuousMargin.scale_k_zero_tv_hides_scale_k1_split",
         "Becoming.ScaleIrreducibility.ContinuousMargin.scale_lift_dobrushin_viability_transfer"
       ],
-      "sha256": "67d5037c2400f78dfdb302883781f8d6ad2683f206f1eeafb40b91d3b026aa22"
+      "sha256": "7fe7ace564a9c32a55e430a575c57773f7046e2028403da017f437651c35024c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/OperatorBoundary.lean",
@@ -286,7 +286,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "b44aaf8f4901f4fa572e5c2a02c2951fefcacd8b16dc8dfac86679d3b9fab904"
+      "sha256": "6e6067fe707754252d9999831c699e49f71a661e5b83c7156e3955b8359c5263"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",
@@ -320,6 +320,9 @@
   "history": [
     {
       "en": "27 November 2026: Landed Tier B #22 ScaleIrreducibility (5 files, 102 theorems / 150 declarations, 0 authored Core axioms, 14/14 negative tampers, Astra P0/P1/P2 audit resolved) unified with pre-registered scale-irreducibility-lab (v1.0.0, seeds 6001..6040, H3 SUPPORTED, H1/H2/H4 DEFEATED). AI-written."
+    },
+    {
+      "en": "29 November 2026 (Wave 2A/2B Lean Reconnections): Rule-9 folded 6 ScaleIrreducibility.Core laws onto Core Kernel I (Becoming.Kernel.Enriched & FiniteCounting, 0 core axioms) and added Track C2 LipschitzApproxSummary McShane-Whitney characterization and representation-collapse obstruction walls to ScaleIrreducibility.ContinuousMargin; re-verified under check_scale_irreducibility.py --with-tampers (116 theorems / 165 declarations, 14/14 tampers). AI-written."
     }
   ]
 }

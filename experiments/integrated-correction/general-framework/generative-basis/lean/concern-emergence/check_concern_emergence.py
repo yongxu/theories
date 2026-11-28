@@ -1297,12 +1297,23 @@ def run_verification(with_tampers: bool = False) -> dict:
     registries = scan_package_sources(sources)
 
     utc = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
-    retained_run_dir = RETAINED_DIR / utc
+    out_receipt, out_runs = core.output_paths(RECEIPT_FILE, RETAINED_DIR)
+    retained_run_dir = out_runs / utc
     retained_run_dir.mkdir(parents=True, exist_ok=False)
 
     t_start = time.monotonic()
     lean_steps: list[dict] = []
     module_summaries: list[dict] = []
+    lean_bin_sha = sha256_file(binary)
+    upstream_context = [TOOLCHAIN, lean_bin_sha, DEFAULT_MATHLIB_REVISION, "upstream-olean-v1"]
+    upstream_keys = core.module_keys(upstream_context, sources, order)
+    upstream_runner = sha256_bytes(
+        json.dumps(
+            {"kind": "concern-emergence-upstream-olean-v1", "toolchain": TOOLCHAIN, "mathlib": DEFAULT_MATHLIB_REVISION},
+            sort_keys=True,
+        ).encode("utf-8")
+    )
+    cache_origin = {"utc": utc, "retained": str(retained_run_dir)}
 
     try:
         with tempfile.TemporaryDirectory() as td:
@@ -1324,6 +1335,20 @@ def run_verification(with_tampers: bool = False) -> dict:
                 out_olean = build_dir / (mod_name.replace(".", "/") + ".olean")
                 out_olean.parent.mkdir(parents=True, exist_ok=True)
                 is_pkg = mod_name in PACKAGE_MODULE_SET
+                if not is_pkg and not core.FRESH:
+                    key = upstream_keys[mod_name]
+                    if core.reuse(key, [out_olean], runner=upstream_runner):
+                        step = {
+                            "module": mod_name,
+                            "seconds": 0.0,
+                            "exit": 0,
+                            "clean_output": True,
+                            "cached": True,
+                            "mathlib_isolated": mod_name in CORE_ONLY_MODULES,
+                        }
+                        with lock:
+                            lean_steps.append(step)
+                        return step
                 mod_root = src_path.parents[len(mod_name.split(".")) - 1]
                 run_cwd = PACKAGE_DIR if is_pkg else mod_root
                 src_arg = (mod_name.replace(".", "/") + ".lean") if is_pkg else str(src_path.relative_to(mod_root))
@@ -1351,6 +1376,8 @@ def run_verification(with_tampers: bool = False) -> dict:
                         proc.returncode == 0 and "error:" not in combined and "warning:" not in combined,
                         f"Upstream Lean build failed for {mod_name} (exit={proc.returncode}):\n{combined}",
                     )
+                    if not core.FRESH:
+                        core.store(upstream_keys[mod_name], [out_olean], "", cache_origin, dt, runner=upstream_runner)
                 step = {
                     "module": mod_name,
                     "seconds": dt,
@@ -1462,6 +1489,11 @@ def run_verification(with_tampers: bool = False) -> dict:
             f"artifact={artifact_sha.get('tamper-report.json')!r} != expected={tamper_report_sha256!r}",
         )
 
+    shown_run = (
+        str(retained_run_dir.relative_to(PACKAGE_DIR))
+        if PACKAGE_DIR in retained_run_dir.parents
+        else str(retained_run_dir)
+    )
     receipt = {
         "status": "passed",
         "package_number": PACKAGE_NUMBER,
@@ -1469,7 +1501,7 @@ def run_verification(with_tampers: bool = False) -> dict:
         "toolchain": TOOLCHAIN,
         "mathlib_revision": DEFAULT_MATHLIB_REVISION,
         "python_optimize": bool(sys.flags.optimize),
-        "retained_run": str(retained_run_dir.relative_to(PACKAGE_DIR)),
+        "retained_run": shown_run,
         "target_module": TARGET_MODULE,
         "bridge_module": BRIDGE_MODULE,
         "package_modules": list(PACKAGE_MODULES),
@@ -1497,7 +1529,7 @@ def run_verification(with_tampers: bool = False) -> dict:
         "lean_steps": sorted(lean_steps, key=lambda s: order.index(s["module"])),
         "inherited_receipts": collect_inherited_receipts(order, paths),
         "mathlib_imports": mathlib_imports,
-        "lean_binary_sha256": sha256_file(binary),
+        "lean_binary_sha256": lean_bin_sha,
         "lean_version": lean_version,
         "source_unchanged_during_check": unchanged,
         "modules": module_summaries,
@@ -1506,7 +1538,7 @@ def run_verification(with_tampers: bool = False) -> dict:
         "elapsed_seconds": round(time.monotonic() - t_start, 3),
         "artifact_sha256": artifact_sha,
     }
-    RECEIPT_FILE.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    core.publish_receipt(out_receipt, retained_run_dir, receipt)
     return receipt
 
 

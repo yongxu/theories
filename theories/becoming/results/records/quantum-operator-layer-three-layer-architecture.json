@@ -335,7 +335,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
       "role": "integration",
-      "sha256": "16e2f24439a7b61b5de6148c1c79422632a3af722fdead5f27d4628427f05d21"
+      "sha256": "c49d2bfd85bcda832d19ff7ba31a13fecbc93fa9f171ac4409303c7a75684eb3"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/verify_countermodels.py",

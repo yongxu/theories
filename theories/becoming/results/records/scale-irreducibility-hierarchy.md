@@ -104,6 +104,7 @@ Aliases: `Becoming.ScaleIrreducibility.generated_context_hierarchy_strict`, `Bec
 ### History
 
 - 27 November 2026: Landed Tier B #22 ScaleIrreducibility (5 files, 102 theorems / 150 declarations, 0 authored Core axioms, 14/14 negative tampers, Astra P0/P1/P2 audit resolved) unified with pre-registered scale-irreducibility-lab (v1.0.0, seeds 6001..6040, H3 SUPPORTED, H1/H2/H4 DEFEATED). AI-written.
+- 29 November 2026 (Wave 2A/2B Lean Reconnections): Rule-9 folded 6 ScaleIrreducibility.Core laws onto Core Kernel I (Becoming.Kernel.Enriched & FiniteCounting, 0 core axioms) and added Track C2 LipschitzApproxSummary McShane-Whitney characterization and representation-collapse obstruction walls to ScaleIrreducibility.ContinuousMargin; re-verified under check_scale_irreducibility.py --with-tampers (116 theorems / 165 declarations, 14/14 tampers). AI-written.
 
 </details>
 

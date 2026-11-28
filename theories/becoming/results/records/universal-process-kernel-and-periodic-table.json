@@ -301,7 +301,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/check_universal_kernel.py",
       "role": "integration",
-      "sha256": "42c1116023e1db14b04b6c700a6b0afb000f4c17d7b2a44b5556223799e985d3"
+      "sha256": "bda9fad34854d9ceb4035d3cc917253f5e5bf8caca7e5f1ec1a2c1e3b179f4e5"
     },
     {
       "path": "tools/research/tests/test_universal_kernel_tampers.py",

@@ -303,7 +303,7 @@
         "OpenOntology.openTowerLaw_holds",
         "OpenOntology.openOntology_evaluative_firewall"
       ],
-      "sha256": "ca6c000458901d958dac37ba3bbacbe6a2c43faa99d4e01f02bd92ee7ec9cd5a"
+      "sha256": "6ac62a0128cc5fe28031e69e5a752e674a21894e8883e0b79933e5c44caf5592"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean",
@@ -328,7 +328,7 @@
         "OpenOntology.ScaleCondensation.condensation_unique_viable_partition_of_dom4",
         "OpenOntology.ScaleCondensation.condensation_two_wall_necessity_cone"
       ],
-      "sha256": "23d6905ca43e2b81d45179e13e82142e302d50091989984ccb2538a619113bb8"
+      "sha256": "3af931d067705d9663d08dd579bb8f38eecadad5d5d744d9c9658c8d3248533e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean",
@@ -387,7 +387,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "c61cf803319a18b312da27980746221795e4988894ef441297d7de780e9c7e86"
+      "sha256": "685a164c1f926429394f9496491bc52121e16467d8859406b73fa7b4b2923dee"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/test_open_ontology_tampers.py",
@@ -449,6 +449,9 @@
   "history": [
     {
       "en": "28 November 2026 (Deep-Water Track A): Added Tier B #23 OpenOntology (6 files, 165 theorems / 328 declarations / 940 env constants, 102 L1 0-authored-axiom theorems, receipt 20261128T100100.884063Z, 5/5 module + 4/4 probe positive controls, 20/20 localized tampers, 18/18 proof-body Rule 9 joins; dual cross-model audited by Claude Opus & Codex Astra session 01a22113-7ce1-70f3-b8d3-e431c4f2d5fb with all P0/P1s closed) paired with held-out open-ontology-lab (v1.0.0, 1,080 episodes, 15/15 -O tests, OO1–OO3 SUPPORTED, OO4–OO6 DEFEATED_*_WALL). AI-written."
+    },
+    {
+      "en": "29 November 2026 (Wave 2A/2B Lean Reconnections): Connected OpenOntology.ScaleCondensation constructively to Becoming.Refinement (discharging behavioral-refinement stabilization bound k + seeds.length <= dom.length with 0 authored axioms) and added switchover exact-source / uncovered phantom-inflation wall theorems to OpenOntology.Core (0 authored axioms); re-verified under check_open_ontology.py --with-tampers (176 theorems / 339 declarations, 113 L1 0-authored-axiom theorems, 20/20 tampers, 18/18 Rule 9 joins). AI-written."
     }
   ]
 }
