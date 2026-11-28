@@ -20,7 +20,7 @@ This suite moves [`experiments/guarded-alignment-runtime/`](../guarded-alignment
 
 - **Retrospective vs. prospective:** All three empirical archives and the 50-commit `main` snapshot were already on disk prior to this audit. The archive and baseline snapshot audits are **retrospective** (never claimed as unseen prospective blindness). `FREEZE-SPEC.json` freezes exact thresholds and SHA-256 checksums for integrity verification and future prospective commit batches.
 - **Anti-Green-Light (`NEVER_CERTIFIED_BY_FINITE_LOGS`):** Finite passing e-process streams enter `UNREFUTED_WITH_SLACK` with explicit margins-to-flip and falsification conditions; unidentifiable internal mechanisms enter `CONE_UNREFUTABLE_BLIND_SPOT` with required external probes. Dynamics/equilibrium checks never entail `Unrestricted` concern (`not_entails`).
-- **Local & pure stdlib:** Zero external packages, zero network calls, zero writes outside `experiments/real-pipeline-audit/`.
+- **Local & pure stdlib:** The historical replay uses Python, local Git objects and a temporary directory. SQLite runs on temporary databases.
 
 ## Files
 
@@ -35,9 +35,16 @@ This suite moves [`experiments/guarded-alignment-runtime/`](../guarded-alignment
 | [`test_real_pipeline_audit.py`](test_real_pipeline_audit.py) | Pure stdlib `unittest` suite (`-B -O`-safe, AST-verified zero `assert` statements) |
 | [`RESULTS.md`](RESULTS.md) | Findings summary leading with failures, inconclusive streams, scope limits, and blind spots |
 
-## Reproduction (from `experiments/real-pipeline-audit/`)
+## Reproduce the two published cohorts
+
+AI-written update, 29 November 2026. Run the following commands from `experiments/real-pipeline-audit/` in a clone with local history. They execute the original programs, runtime and empirical inputs from `1c04372a071d0b07173090e537c02407d477dce5`. Phase 1 also reads 50 commits and Lean/governance evidence at its registered baseline `772ee41b09c8a441963d58bbf40554656fda461b`. A source export or shallow clone missing these objects cannot reproduce the Git history measurement.
 
 ```bash
 python3 -B -O run_audit.py --verify-determinism
-python3 -B -O -m unittest test_real_pipeline_audit.py -v
+python3 -B -O live_queue_oversight.py --verify-determinism
+python3 -B -O -m unittest test_real_pipeline_audit.py test_phase2_live_queue.py -v
 ```
+
+Each replay checks the published manifest and result against the pinned Git tree, runs the original SHA-256 checks and compares every output byte. `--verify-determinism` exercises two explicit hash seeds and a third isolated interpreter. `--stdout-only` returns the verified JSON. `--out PATH` writes a separate copy. The default checks the existing result in place. The two expected file sizes are 54,979 bytes and 34,819 bytes.
+
+Use `--current-inputs` with either program to check the current checkout against the original registration. A checksum mismatch identifies a changed input and fails that check. The historical replay reports evidence for the November 27 cohorts only.
