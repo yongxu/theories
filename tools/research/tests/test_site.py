@@ -1127,6 +1127,26 @@ class RepositoryConfigTests(unittest.TestCase):
         for source, target in cfg.get('aliases', {}).items():
             self.assertTrue(target.split('#')[0] in site.SPECIAL or target.split('#')[0] in pages, (source, target))
 
+    def test_both_homepages_link_to_the_contribution_route(self):
+        cfg = site.site_config()
+        files = site.tracked_files()
+        pages = set(site.expand_pages(cfg['pages'], files))
+        links = site.Links(pages, set(cfg['assets']), files, site.tracked_dirs(files),
+                           cfg['repository'], COMMIT, cfg.get('aliases'))
+        rules = site.compile_rewrites(cfg, pages)
+        for name in ('README.md', 'README.zh.md'):
+            with self.subTest(page=name):
+                source = (ROOT / name).read_text()
+                if name == 'README.md':
+                    source = site.first_screen(site.rewritten(name, source, rules))
+                else:
+                    source = site.site_text(name, source, rules)
+                body = site.Page(name, source, links, {}).html
+                for target in ('COMMONS.html', '_process/RESULT-WORKFLOW.html',
+                               f'https://github.com/{cfg["repository"]}/fork',
+                               f'https://github.com/{cfg["repository"]}/compare'):
+                    self.assertIn(f'href="{target}"', body, target)
+
     def test_card_times_do_not_mislead(self):
         cfg = site.site_config()
         cards = {w['label']: w for w in cfg['ways_in']}

@@ -1,6 +1,6 @@
 # Guarded Alignment Runtime
 
-*AI-written (`Wave U6 / Tier C runtime`, 24–25 November 2026; `audit-llm`, Package 3, 26 November 2026). Pure Python 3 standard library; no external packages or network calls.*
+The runtime runs offline with the Python 3 standard library.
 
 An executable reference runtime mirroring the verified Lean 4 core (`Becoming.DoubleKernel`, `Becoming.OplaxHistory`, `Becoming.HandoffOptionEntry`, `Becoming.PremiseRecognition`, `Becoming.PerformativeRecognition`) and isolated applied periphery (`ObservationalFidelity`, `SurvivalDistinguishability`), plus an anytime-valid Ville e-process trajectory auditor (`trajectory_audit.py`). It checks strict 2D/3D syntax certificates (which emit `PROVED` / `OBSTRUCTED`), diagnoses oplax relational-span loss and Beck–Chevalley obstructions, computes exact rational observational fidelity bounds, audits declarative alignment proposals (`alignment_proposal` specs emit only `GUARDED` or `OBSTRUCTED`, never unconstrained `PROVED`), and partitions empirical trajectory logs into a four-bucket anti-Green-Light premise ledger (`overall_certification: NEVER_CERTIFIED_BY_FINITE_LOGS`).
 

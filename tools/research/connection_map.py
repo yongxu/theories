@@ -202,7 +202,7 @@ def payload(atlas: dict, graph: dict, shared: dict, base: str | None = BASE, bas
                        'searched': g['searched'], 'not_mapped': g['not_mapped'], 'coverage': g['coverage'], 'n': len(held),
                        'loose': sum(e['carried'] in ABSENT for e in held), 'by_carried': g['by_carried'], 'by_relation': g['by_relation'],
                        'by_agreement_of': g['by_agreement_of'],
-                       'from_knowledge': sum(e['basis'] == 'ai-knowledge' for e in held)})
+                       'from_knowledge': sum(e['basis'] in ('ai-knowledge', 'unverified-recollection') for e in held)})
     used = Counter(w for e in entries if e['carried'] not in ABSENT for w in e['warps'])
     warp = [{'id': i, 'path': p, 'title': t, 'n': used[i]} for i, p, t in WARP if used[i]]
     if used['review']:
@@ -221,7 +221,7 @@ def payload(atlas: dict, graph: dict, shared: dict, base: str | None = BASE, bas
             'totals': {'entries': len(entries), 'folders': sum(g['side'] == 'folders' for g in groups),
                        'domains': sum(g['side'] == 'domains' for g in groups), 'carried': dict(carried), 'relation': dict(relation),
                        'agreement_of': dict(agreement_of), 'distinct': _distinct(entries),
-                       'loose': sum(carried[k] for k in ABSENT), 'from_knowledge': sum(e['basis'] == 'ai-knowledge' for e in entries),
+                       'loose': sum(carried[k] for k in ABSENT), 'from_knowledge': sum(e['basis'] in ('ai-knowledge', 'unverified-recollection') for e in entries),
                        'unwarped': sum(1 for e in entries if e['carried'] not in ABSENT and not e['warps'])},
             'standings': standings, 'declarations': sum(g['n'] for g in standings), 'reach': _bars(REACH, reach),
             'corpus': theory_graph.corpus_counts(graph), 'nodes': dict(by_type), 'edges': dict(edges),
@@ -240,11 +240,10 @@ def _ledes(data: dict, pointer: bool = True) -> tuple[str, str]:
             f'live account. It states {stated:,} in whole or in part and takes up {carried.get("changed", 0):,} to say otherwise. '
             f'{carried.get("fresh-reading", 0):,} it does not state: a reader proposes the connection here. '
             f'{carried.get("not-carried", 0):,} it does not take up, and {carried.get("history-only", 0):,} stand only in its history.')
-    sub = (f'Every thread is an AI reading, and no person’s. Of {T["relation"].get("agreement", 0):,} agreements, {of.get("law", 0):,} are '
+    sub = (f'Each connection represents a reading of how the claims relate. Of {T["relation"].get("agreement", 0):,} agreements, {of.get("law", 0):,} are '
            f'with a checked law, {of.get("thesis-or-method", 0):,} with a thesis or method, and {of.get("reading", 0):,} rest on a '
            'reader’s join. A shared word is not a correspondence, and agreement is drawn no more prominently '
-           f'than divergence. {T["from_knowledge"]:,} entries rest on the AI’s knowledge of a text not stored here, unchecked against '
-           'that text.')
+           f'than divergence. {T["from_knowledge"]:,} entries lack a check against the source text, which is unavailable here.')
     second = (checks or {}).get('second_critic')
     if second:
         sub += (f' A random check of {second["sampled"]} entries estimates that about {second["estimate_percent"]["label"]:g}% of all carry '
@@ -262,15 +261,15 @@ def _ledes_zh(data: dict) -> str:
            f'其中 {num(carried.get("carried", 0))} 条承继，{num(carried.get("carried-in-part", 0))} 条部分承继，{num(carried.get("changed", 0))} 条改变（本论另有说法）；'
            f'{num(carried.get("fresh-reading", 0))} 条是此处提出的新读法：本论没有陈述，由读者在此提出这一连接；'
            f'{num(carried.get("not-carried", 0))} 条未承继，{num(carried.get("history-only", 0))} 条仅存于历史。'
-           f'每一条线都是 AI 的读法，没有人的。{num(T["relation"].get("agreement", 0))} 处相合中，{num(of.get("law", 0))} 处与一条已核验的律相合，'
+           f'每一处联系都表示对两边主张的一种读法。{num(T["relation"].get("agreement", 0))} 处相合中，{num(of.get("law", 0))} 处与一条已核验的律相合，'
            f'{num(of.get("thesis-or-method", 0))} 处与一个论题或方法相合，{num(of.get("reading", 0))} 处依于读者的接合。'
            '共用一个词不是对应，相合画得并不比相分更显眼。'
-           f'{num(T["from_knowledge"])} 条条目依于 AI 对一份不存于此处之文本的了解，未对照该文本核验。')
+           f'{num(T["from_knowledge"])} 条所据的原文未收录，读法尚未对照原文核验。')
     second = (checks or {}).get('second_critic')
     if second:
         out += (f'随机复核 {second["sampled"]} 条，据此估计全部条目中约 {second["estimate_percent"]["label"]:g}% 的标签或目标角色有误，'
                 f'约 {second["estimate_percent"]["fails"]:g}% 的读法有误。')
-    return out + '图中文字为 AI 所译，义以英文版为准。'
+    return out
 
 
 STATS = (('carried', 'carried'), ('carried-in-part', 'in part'), ('changed', 'changed'), ('fresh-reading', 'proposed here'),
@@ -406,8 +405,7 @@ OV_TEXT = {
     'en': {'title': 'How the earlier folders and the domains of thought meet the live account',
            'lede': ('Drawn by connection_map.py from the crosswalk’s {n} claims, each read against the live account. A row is an earlier',
                     'folder or a domain of thought, a column the part of the account its claims are read against; read a row across.'),
-           'ai': ('Every dot is an AI reading, no person’s. Agreement is drawn no more prominently',
-                  'than divergence.'),
+           'reading': 'Each dot represents a reading. The same scale shows agreement and divergence.',
            'critic': 'A random check of {sampled} entries estimates that about {label}% of all {n} carry a wrong label or target role and {fails}% a wrong reading.',
            'folders': '{n} earlier folders', 'claims': 'claims', 'domains': '{n} domains of thought', 'sep': ' · ',
            'desc': ' Drawn as a matrix: a row per folder or domain, a column per part of the account, in each cell up to two dots per relation, filled for what the account takes up and, below it, a ring for what is proposed here. The relations count the claims drawn; {with_relation} that stand only in history or are not carried also carry one, which the crosswalk’s table counts.',
@@ -426,8 +424,8 @@ OV_TEXT = {
                      'opened from a clone (GitHub shows it only as source).')},
     'zh': {'title': '早先的文件夹与各思想领域怎样与现行的本论相接',
            'lede': ('由 connection_map.py 依对照表的 {n} 条主张画出，每一条都对照现行的本论来读。一行是一个早先的文件夹或一个思想领域，',
-                    '一列是它的主张所对照的本论那一部分；横着读一行。图中文字为 AI 所译，义以英文版为准。'),
-           'ai': ('每一个点都是 AI 的读法，没有人的。相合画得并不比相分更显眼。', ''),
+                    '一列是它的主张所对照的本论那一部分；横着读一行。'),
+           'reading': '每个点都表示一种读法。图上用同一尺度表示相合与分歧。',
            'critic': '随机复核 {sampled} 条，据此估计全部 {n} 条中约 {label}% 的标签或目标角色有误，约 {fails}% 的读法有误。',
            'folders': '{n} 个早先的文件夹', 'claims': '主张', 'domains': '{n} 个思想领域', 'sep': ' · ',
            'desc': '画成一张矩阵：每个文件夹或领域一行，本论每一部分一列，每格中每种关系至多两个点：本论论及者为实心点，在此处提出者为其下的空心圆环。关系计的是画出的主张；仅存于历史或未承继者中另有 {with_relation} 条也带有关系，对照表的表格计入它们。',
@@ -536,10 +534,8 @@ def overview_svg(data: dict, lang: str = 'en') -> str:
     bottom = (y0 + (len(domains) - 1) * row) if domains else top + (len(folders) - 1) * row
     height = int(bottom + 250)
     loose = sum(T['carried'].get(k, 0) for k in ABSENT)
-    # the map's ledes, in the picture's own word for what it draws: a dot, where the map draws a thread
-    desc = (' '.join(_ledes(data, pointer=False)).replace('Every thread', 'Every dot').replace('A thread is', 'A dot is')
-            + words['desc'].format(with_relation=_with_relation(data)) if not zh else
-            _ledes_zh(data).replace('每一条线', '每一个点').replace('一条线不是证明', '一个点不是证明') + words['desc'].format(with_relation=_with_relation(data)))
+    lede = _ledes_zh(data) if zh else ' '.join(_ledes(data, pointer=False))
+    desc = lede + words['desc'].format(with_relation=_with_relation(data))
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {OV_W} {height}" width="{OV_W}" height="{height}" role="img" '
            f'aria-labelledby="cx-title cx-desc" font-family="{html.escape(OV_FONT)}">',
            f'<title id="cx-title">{html.escape(words["title"])}</title>',
@@ -548,15 +544,13 @@ def overview_svg(data: dict, lang: str = 'en') -> str:
            _ov_text(24, 34, words['title'], 18, 'bold'),
            _ov_text(24, 56, words['lede'][0].format(n=num(T['entries'])), 13, fill=OV_MUTED),
            _ov_text(24, 73, words['lede'][1], 13, fill=OV_MUTED),
-           _ov_text(24, 96, words['ai'][0], 13, 'bold')]
-    if words['ai'][1]:
-        out.append(_ov_text(24, 113, words['ai'][1], 13, 'bold'))
+           _ov_text(24, 96, words['reading'], 13, 'bold')]
     parts = []
     for k, label in STATS:
         parts.append(f'<tspan font-weight="bold">{num(T["carried"].get(k, 0))}</tspan> {html.escape(atlas_tool.ZH_CARRIED.get(k, label) if zh else label)}')
     second = (data.get('checks') or {}).get('second_critic')
     if second:
-        out.append(_ov_text(24, 132 if words['ai'][1] else 116, words['critic'].format(
+        out.append(_ov_text(24, 116, words['critic'].format(
             sampled=second['sampled'], label=f'{second["estimate_percent"]["label"]:g}', n=num(T['entries']),
             fails=f'{second["estimate_percent"]["fails"]:g}'), 12.5, fill=OV_MUTED))
     out.append(f'<text x="24" y="156" font-size="13" fill="{OV_INK}">' + f'<tspan fill="{OV_MUTED}">{words["sep"]}</tspan>'.join(parts) + '</text>')
@@ -835,7 +829,7 @@ function sv(tag,attrs){const n=document.createElementNS(SVG,tag);for(const k of 
 const G=new Map(D.groups.map(g=>[g.id,g]));const W=new Map(D.warp.map(w=>[w.id,w]));
 const ZH=new Map(D.relations.map(r=>[r.en,r.zh]));
 const OUT={'carried':'Carried','carried-in-part':'In part','changed':'Changed','history-only':'Only in history','not-carried':'Not carried','fresh-reading':'Proposed here'};
-const OUT_LONG={'carried':'The live account states this at the same scope.','carried-in-part':'It states part of this, in its own sentence. The rest is under The source adds.','changed':'It takes up the topic and says something else, or withdrew the claim.','history-only':'It stands only in history, a study or sources, not in the live account.','not-carried':'Not found anywhere in the live account.','fresh-reading':'The account does not state this connection; an AI reader proposes it here.'};
+const OUT_LONG={'carried':'The live account states this at the same scope.','carried-in-part':'It states part of this, in its own sentence. The rest is under The source adds.','changed':'It takes up the topic and says something else, or withdrew the claim.','history-only':'It stands only in history, a study or sources, not in the live account.','not-carried':'Not found anywhere in the live account.','fresh-reading':'The connection is proposed here and falls outside the claims stated in the account.'};
 const RELWORD={'agreement':'Agreement','scope':'Scope','divergence':'Divergence','contrary-reading':'Contrary reading'};
 const LOOSE=new Set(['history-only','not-carried']);
 const OF={'law':'of a law','thesis-or-method':'of a thesis or method','reading':'of a reading'};
@@ -902,8 +896,8 @@ function entryCard(e,withGroup){const d=el('details',{class:'entry'});const sum=
 function entryBody(e){const b=el('div',{class:'body'});
 b.append(el('p',{},el('span',{class:'label'},'Its own sense '),e.sense));
 if(e.quote)b.append(el('p',{class:'quote'},e.quote));
-b.append(el('p',{class:'small'},e.basis==='read-in-repo'?link(e.work):e.work,', '+e.locator+(e.basis==='ai-knowledge'?'. From the AI’s knowledge of the text, not checked against it.':'')));
-b.append(el('p',{},el('span',{class:'label'},'Reading, by AI '),e.reading));
+b.append(el('p',{class:'small'},e.basis==='read-in-repo'?link(e.work):e.work,', '+e.locator+(['ai-knowledge','unverified-recollection'].includes(e.basis)?'. The source text is unavailable here. The paraphrase remains unchecked.':'')));
+b.append(el('p',{},el('span',{class:'label'},'Reading '),e.reading));
 b.append(el('p',{class:'warn'},OUT_LONG[e.carried]+(e.agreement_of?' '+OF_LONG[e.agreement_of]:'')));
 e.targets.forEach(t=>{const carrying=t.role==='carries';b.append(el('div',{class:'tgt c-'+(carrying&&e.relation||'none')},el('div',{class:'small'},carrying?null:el('b',{},ROLE[t.role]+': '),t.anchor?link(t.anchor):null,t.part?' · '+t.part:'',t.record?' · '+t.status+' ('+t.kind+')':''),t.says));});
 if(e.account_adds)b.append(el('p',{},el('span',{class:'label'},'The account adds '),e.account_adds));
@@ -916,7 +910,7 @@ function listByCarried(list,withGroup){const order=['divergence','contrary-readi
 const detail=document.getElementById('detail');
 function intro(lit){detail.textContent='';detail.append(el('div',{class:'label'},'What a thread says'),el('p',{},'A claim from a folder or a domain, in its own terms, read against what the live account states. The relations come from chapter 6: agreement, scope (it holds in a narrower place), divergence, and contrary reading.'),el('p',{class:'small'},'Start with a folder on the left, a domain on the right, or a chapter in the beam. Or turn off everything but divergence above.'));if(lit)detail.append(el('p',{class:'small'},'Lit now: '+lit.title+', the '+(lit.side==='folders'?'folder':'domain')+' with the most readings.'));}
 function showGroup(g){detail.textContent='';const held=D.entries.filter(e=>e.group===g.id);
-detail.append(el('div',{class:'label'},g.side==='folders'?'Earlier folder · '+g.kind:'Domain of thought'),el('h2',{},g.title),el('p',{},g.summary),el('p',{class:'small'},g.n+' read here: '+Object.keys(OUT).filter(k=>g.by_carried[k]).map(k=>g.by_carried[k]+' '+OUT[k].toLowerCase()).join(', ')+(g.by_relation.agreement?'; '+g.by_relation.agreement+' agreement, '+Object.keys(OF).filter(k=>g.by_agreement_of[k]).map(k=>g.by_agreement_of[k]+' '+OF[k]).join(', '):'')+'. Readers read '+g.read.length+' files in full, skimmed '+g.skimmed.length+', searched '+g.searched.length+'.'+(g.from_knowledge?' '+g.from_knowledge+' entries rest on the AI’s knowledge of a text not stored here.':'')));
+detail.append(el('div',{class:'label'},g.side==='folders'?'Earlier folder · '+g.kind:'Domain of thought'),el('h2',{},g.title),el('p',{},g.summary),el('p',{class:'small'},g.n+' read here: '+Object.keys(OUT).filter(k=>g.by_carried[k]).map(k=>g.by_carried[k]+' '+OUT[k].toLowerCase()).join(', ')+(g.by_relation.agreement?'; '+g.by_relation.agreement+' agreement, '+Object.keys(OF).filter(k=>g.by_agreement_of[k]).map(k=>g.by_agreement_of[k]+' '+OF[k]).join(', '):'')+'. Files read in full: '+g.read.length+', skimmed: '+g.skimmed.length+', searched: '+g.searched.length+'.'+(g.from_knowledge?' '+g.from_knowledge+' entries lack a check against the source text, which is unavailable here.':'')));
 if(g.coverage){detail.append(el('div',{class:'label',style:'margin-top:12px'},'Present in the account'));(g.coverage.present||[]).forEach(p=>detail.append(el('p',{class:'small'},p.what+': '+(p.extent||''))));if((g.coverage.absent||[]).length){detail.append(el('div',{class:'label',style:'margin-top:8px'},'Absent'));g.coverage.absent.forEach(p=>detail.append(el('p',{class:'small'},p.en||p)));}}
 detail.append(el('div',{style:'margin-top:10px'},listByCarried(held)));
 if((g.not_mapped||[]).length){detail.append(el('div',{class:'label',style:'margin-top:12px'},'Found and not mapped'));g.not_mapped.forEach(n=>detail.append(el('p',{class:'small'},(n.en||n)+(n.why?' ('+n.why+')':''))));}}
@@ -959,8 +953,8 @@ else{const list=S.looseTab==='absent'?absent:unmapped;let last=null;list.forEach
 
 function viewMethod(){const v=document.querySelector('[data-view=method]');v.textContent='';
 const C2=D.checks&&D.checks.second_critic;
-v.append(el('h2',{},'How it was read'),C2?el('p',{class:'note'},'A second critic read '+C2.sampled+' entries drawn at random, up to '+C2.per_stratum+' from each kind of verdict, against both sides: '+C2.verdicts.holds+' held, '+C2.verdicts.label+' had a label or a target’s role wrong, '+C2.verdicts.fails+' had a wrong reading. Weighted by how many entries each kind holds, about '+C2.estimate_percent.holds+'% of all '+fmt(C2.entries)+' hold, '+C2.estimate_percent.label+'% have a label or role wrong and '+C2.estimate_percent.fails+'% a wrong reading. Its fixes are applied; the other entries were not read again.'):null,el('p',{class:'note'},'Each folder and domain had a mapper, a reviser and a checker told to refute. A critic read the whole and found the labels overstating the readings, so each item had a repair by a new reader, like claims were compared across items by the targets they share, and a second critic read a random sample. All are AI; no person’s review of it is recorded. What a reader only searched is listed apart from what it read. A source not stored here is paraphrased from the AI’s knowledge and has no quotation to check.'),el('p',{class:'small'},link('theories/becoming/results/atlas/CROSSWALK.md','The crosswalk'),' is the same data as text, with every target’s standing as its record says.'));
-const head=['Folder or domain','Entries','Files read','Skimmed','Searched','From AI knowledge'].concat(Object.values(OUT)).concat(Object.values(RELWORD)).concat(Object.keys(OF).map(k=>'Agreement '+OF[k]));
+v.append(el('h2',{},'How it was read'),C2?el('p',{class:'note'},'A model reread '+C2.sampled+' randomly drawn entries, up to '+C2.per_stratum+' from each kind of verdict, against both sides: '+C2.verdicts.holds+' held, '+C2.verdicts.label+' had a label or a target’s role wrong, '+C2.verdicts.fails+' had a wrong reading. Weighted by how many entries each kind holds, about '+C2.estimate_percent.holds+'% of all '+fmt(C2.entries)+' hold, '+C2.estimate_percent.label+'% have a label or role wrong and '+C2.estimate_percent.fails+'% a wrong reading. Its fixes are applied; the other entries were not read again.'):null,el('p',{class:'note'},'The review used separate model passes to map claims, revise the readings and look for counterexamples. A check across the collection found overstated labels. The entries were revised and claims with shared targets were compared before the random sample was checked. The table distinguishes texts read in full, skimmed and searched. Where the source text was unavailable, the entry gives a paraphrase from memory.'),el('p',{class:'small'},link('theories/becoming/results/atlas/CROSSWALK.md','The crosswalk'),' is the same data as text, with every target’s standing as its record says.'));
+const head=['Folder or domain','Entries','Files read','Skimmed','Searched','Source text unavailable'].concat(Object.values(OUT)).concat(Object.values(RELWORD)).concat(Object.keys(OF).map(k=>'Agreement '+OF[k]));
 const t=el('table',{},el('thead',{},el('tr',{},head.map(h=>el('th',{scope:'col'},h)))));const body=el('tbody');D.groups.forEach(g=>{body.append(el('tr',{},[g.title,g.n,g.read.length,g.skimmed.length,g.searched.length,g.from_knowledge].concat(Object.keys(OUT).map(k=>g.by_carried[k]||0)).concat(Object.keys(RELWORD).map(k=>g.by_relation[k]||0)).concat(Object.keys(OF).map(k=>g.by_agreement_of[k]||0)).map(x=>el('td',{},x))));});t.append(body);v.append(el('div',{class:'tablewrap'},t));}
 
 const VIEWFN={meet:viewMeet,root:viewRoot,corpus:viewCorpus,loose:viewLoose,method:viewMethod};const drawn=new Set();

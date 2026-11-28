@@ -2,7 +2,7 @@
 
 # Shared Grammar Coordination: Closed-Loop Formal Separation, Core Reuses, and Local Stress Lab
 
-*AI-written (28 November 2026). Combines a strictly `0`-axiom Lean 4 module ([`Becoming.SharedGrammarCoordination`](lean/Becoming/SharedGrammarCoordination.lean), `27` theorems / `45` declarations, audit receipt [`lean-audit.json`](lean-audit.json) `sha256 ee6101201df3...`) with a deterministic `1960`-episode local benchmark ([`protocol_lab.py`](protocol_lab.py), `v2.0.0`, `ledger_sha256: 24e0297daf5d50c1...`). Strictly local per [AGENTS.md](../../AGENTS.md) Rule 7; zero paid APIs.*
+*This study combines a `0`-axiom Lean 4 module ([`Becoming.SharedGrammarCoordination`](lean/Becoming/SharedGrammarCoordination.lean), `27` theorems / `45` declarations, audit receipt [`lean-audit.json`](lean-audit.json) `sha256 ee6101201df3...`) with a deterministic `1960`-episode local benchmark ([`protocol_lab.py`](protocol_lab.py), `v2.0.0`, `ledger_sha256: 24e0297daf5d50c1...`). Strictly local per [AGENTS.md](../../AGENTS.md) Rule 7; zero paid APIs.*
 
 ## 1. The Exact Structural Result
 

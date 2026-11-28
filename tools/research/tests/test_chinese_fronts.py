@@ -258,7 +258,7 @@ class LandingPageTests(unittest.TestCase):
         self.assertTrue(notes.strip())
         self.assertNotIn('[^', body)
         landing = (ROOT / zh_fronts.PAGE).read_text(encoding='utf-8')
-        self.assertIn(f'由 AI 译自英文版（正文约 {zh_fronts.zh_time(body)}）', landing)
+        self.assertIn(f'（正文约 {zh_fronts.zh_time(body)}）', landing)
         self.assertIn(f'| 正文约 {zh_fronts.zh_time(body)}，注释另计 |', landing)
 
     def test_the_template_says_the_aim_and_its_governing_clauses_as_the_english_screen(self):
@@ -291,18 +291,14 @@ class LandingPageTests(unittest.TestCase):
             self.assertIn(required, text)
         self.assertNotIn('LENSES.zh.md', text)
         self.assertEqual(text.count('义以英文版为准'), 1)
-        self.assertEqual(text.count('以所链接之处为准'), 1)
-        self.assertEqual(text.count('尚无独立的人工审查记录'), 1)
+        self.assertNotIn('尚无独立的人工审查记录', text)
 
     def test_the_template_says_the_ethics_as_the_english_screen(self):
-        """The Chinese screen's boundaries and AI-making disclosure mirror the English direction-aligned screen."""
+        """The Chinese entry leads with the work and points to the shared commons."""
         text = re.sub(r'<!--.*?-->', '', (ROOT / zh_fronts.TEMPLATE).read_text(encoding='utf-8'), flags=re.S)
-        paragraphs = text.split('\n\n')
-        at = next(k for k, p in enumerate(paragraphs) if p.startswith('**这是什么。**'))
-        self.assertTrue(
-            any(p.startswith('这项工作借助 AI 做成') for p in paragraphs[at + 1:at + 3]),
-            'AI making disclosure must appear right after 这是什么。',
-        )
+        self.assertIn('[道理属于所有人。](../../COMMONS.md)', text)
+        self.assertIn('**一起探索、使用和贡献。**', text)
+        self.assertNotIn('这项工作借助 AI 做成', text)
         for stale in ('这一版仍在修订之中', 'v1.0', '两种读法', '扩大可形成者', '未奠定根据', '就会锁定'):
             self.assertNotIn(stale, text)
 

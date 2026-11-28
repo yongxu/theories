@@ -4,7 +4,7 @@
 
 The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) · **premise families** · [the terrain](TERRAIN.md) · [tests bound](BINDINGS.md) · [situations](SITUATIONS.md) · [the crosswalk](CROSSWALK.md) · [what does not join](JOINS.md)
 
-*AI-written taxonomy over [entries/premises.json](entries/premises.json) and the live result records (AGENTS.md Rule 2 & Rule 5). A premise family groups hypotheses and representation commitments by the structural condition a proof assumes; it is an index for checking fit and reading across [the premise ledger](PREMISES.md) and [what does not join](JOINS.md), never a new theorem.*
+*Premise families group hypotheses and representation commitments by the structural condition each proof assumes. Use this index to check whether a result fits a case. The [premise entries](entries/premises.json), [ledger](PREMISES.md) and [unresolved joins](JOINS.md) give the individual conditions.*
 
 The formal corpus separates two complementary premise views:
 

@@ -27,6 +27,7 @@ jobs:
             /tools/
             /theories/
             /_process/research-config.json
+            /_process/RESULT-WORKFLOW.md
             /_process/navigation/
             /experiments/README.md
             /experiments/*/README.md

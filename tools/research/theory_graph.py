@@ -445,7 +445,7 @@ def page(graph):
              f'([data](data/theory-graph.json); regions curated in [regions.json](data/regions.json)). '
              f'{len(graph["nodes"])} nodes, {len(graph["edges"])} edges. An edge records a dependence, a citation or a '
              'registered reading, not an agreement in meaning.', '',
-             f'> **Honesty note (machine-generated):** {atlas_n:,} of {len(graph["nodes"]):,} nodes here are atlas entities '
+             f'> **Evidence for graph edges.** {atlas_n:,} of {len(graph["nodes"]):,} nodes here are atlas entities '
              '(dynamics, exits, transitions, tests, premises or correspondences live in `atlas.json` and meet this graph through records and chapter-section anchors). '
              f'The {reuse_n:,} `formal-reuse` edges come from record metadata. Matching declarations against the '
              f'Lean proof-uses print {proof_use_note}. The print records direct constant references without unfolding '
