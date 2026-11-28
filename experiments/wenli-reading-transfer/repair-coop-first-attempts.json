@@ -1,0 +1,23 @@
+{
+  "protocol_commit": "3d1f69988",
+  "reading_commit": "a6569703c",
+  "reading_sha256": "53ef073f976df39a775540f2edce0ff4af9983351667a5615fed160dc1b2d9e7",
+  "case_sha256": "9067c03478e15f856425b3f8c05fc616b49ae03212586e58d9e2caadd6eabff3",
+  "reader_type": "AI",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "language": "English",
+  "prior_exposure": "Two fresh, separate contexts. Each received only the assigned packet, with no prior attempt, feedback, or hints.",
+  "responses": [
+    {
+      "arm": "case_only",
+      "participant": "second_reader_p",
+      "response": "I’d send the van to Elm this Saturday and use the two cards for weekly scheduling.\n\nThe central log would look the same whether Elm or Quay had the mismatch. This week’s cards show that both bookings need wheel work. Elm has a gear specialist, so its booking cannot use the local slot. Quay has a wheel specialist and can cover its booking locally. The booking card alone leaves the mechanics’ skills unknown, and the roster alone leaves the jobs’ requirements unknown.\n\nThe shops already make both cards, and the scheduler can compare them on the existing call. That keeps the van mechanic available for repairs. The dashboard would give us enough information to make the same match, but maintaining it would use the mechanic’s entire Saturday shift, leaving neither van route staffed.\n\nBefore dispatch, I’d ask Elm to confirm the diagnosis with the mechanic. If the bike actually needs gear work that Elm can finish in its booked slot, I’d send the van to Quay and keep using the cards, with the diagnosis corrected.\n\nWith the mismatch confirmed, I’d prioritize the Elm rider’s ability to get to work next week. The four expected Quay drop-in riders bear the cost through lost service this Saturday, though they currently have alternatives. Someone who prioritizes completing the most repairs this Saturday could reasonably choose Quay.\n\nIn software incident response, I’d ask whether a record changes who gets paged or what they do next. If it only adds detail to the incident history, collecting it during the outage may take an engineer away from restoring service."
+    },
+    {
+      "arm": "map_then_case",
+      "participant": "second_reader_q",
+      "response": "I’d send the van to Elm this Saturday and use the two existing cards for weekly planning.\n\nThe central log shows equal repair totals and one booking at each shop. It could look the same with a mismatch at Elm or at Quay. The cards together show that Elm has a wheels job and a gears mechanic, while Quay has a wheels job and a wheels mechanic. The booking card alone leaves the mechanics’ skills unknown. The roster alone leaves the jobs’ requirements unknown.\n\nMatch the cards on the existing planning call. That gives you the distinction that matters for dispatch while keeping the van mechanic available on Saturdays. The dashboard includes the same information, but maintaining it would consume the shift the van needs to cover either route.\n\nBefore dispatch, call Elm to confirm the diagnosis and the assigned mechanic’s qualifications. If the mechanic can in fact do the wheel repair, keep the Quay drop-in. On the cards as given, I’d prioritize the Elm rider’s ability to get to work without a backup bicycle. Four Quay riders with alternatives bear the cost of losing this week’s drop-in. A scheduler who gives priority to completing the most repairs this Saturday could reasonably choose Quay.\n\nIn software incident response, I’d ask first whether a record distinguishes an unresolved outage that needs an engineer now from an alert for a service that has recovered. Requiring a detailed incident report during the outage can take that engineer away from restoring service.\n\nI used the reading’s **Coupling and fiber split** passage, where identical fishing logs conceal different outcomes. Here, the two cards help only if they reflect the actual job and the skills of the mechanic who will be on duty."
+    }
+  ]
+}
