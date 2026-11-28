@@ -54,7 +54,7 @@ class FrontConsistencyTest(unittest.TestCase):
         self.check_line(guide, '- `closure=', f'`closure= {closure}`', f'`core= {core}`',
                         f"`decls= {lean['declarations_raw']}`", f"`thms= {lean['theorems_raw']}`")
         method = self.pages['chapters/08-METHOD.md'].partition('\n## 3. ')[2].partition('\n## ')[0]
-        self.check_line(method, 'At core receipt ', f"[`{lean['receipt']}`]", f'/{run}/verification.json)',
+        self.check_line(method, 'At core receipt ', f"[`{lean['receipt']}`](../../../{live_metrics.BECOMING_RECEIPT})",
                         f'held {closure} modules', f' {core} core,', f' {thms} theorems;',
                         f'the {core} core modules held {core_theorems:,} of them', f' {decls} declarations')
 

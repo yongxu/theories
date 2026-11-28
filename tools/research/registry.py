@@ -339,9 +339,16 @@ class Sources:
             self.digests[p] = digest(p)
         return self.digests[p]
 
+    def receipt_path(self, path):
+        """Read and cache the same resolved file whose reference is validated."""
+        full = self.resolve_path(path)
+        if full is None:
+            raise ValueError(f'missing or unsafe receipt {path}')
+        return full
+
     def receipt(self, path):
         if path not in self.receipts:
-            full = ROOT / path
+            full = self.receipt_path(path)
             key = _stat_key(full)
             if key is not None and key in _RECEIPT_CACHE:
                 self.receipts[path] = _RECEIPT_CACHE[key]
@@ -354,7 +361,7 @@ class Sources:
 
     def receipt_names(self, path):
         if path not in self.listed:
-            full = ROOT / path
+            full = self.receipt_path(path)
             key = _stat_key(full)
             if key is not None and key in _RECEIPT_NAMES_CACHE:
                 self.listed[path] = _RECEIPT_NAMES_CACHE[key]
@@ -367,7 +374,7 @@ class Sources:
 
     def receipt_roots(self, path):
         if path not in self.roots:
-            full = ROOT / path
+            full = self.receipt_path(path)
             key = _stat_key(full)
             if key is not None and key in _RECEIPT_ROOTS_CACHE:
                 self.roots[path] = _RECEIPT_ROOTS_CACHE[key]
@@ -382,7 +389,7 @@ class Sources:
         """Names Lean elaborated for `module`, as the receipt lists them."""
         key = (path, module)
         if key not in self.listed:
-            full = ROOT / path
+            full = self.receipt_path(path)
             skey = _stat_key(full)
             ekey = (*skey, module) if skey is not None else None
             if ekey is not None and ekey in _ELABORATED_CACHE:
