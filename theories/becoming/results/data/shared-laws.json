@@ -58,9 +58,9 @@
   ]
  },
  "counts": {
-  "laws": 4667,
+  "laws": 4673,
   "no_declarations": 9,
-  "outside": 489,
+  "outside": 495,
   "grammar": 1195,
   "balance, represented": 644,
   "anchor, not reached": 103,
@@ -11741,6 +11741,188 @@
     "shared_laws": [],
     "grammar": false,
     "dependence": "no shared law"
+   }
+  ],
+  "concern-emergence-and-open-ontology-phases": [
+   {
+    "law": 1,
+    "declarations": [
+     "ConcernEmergence.concernHandoff_preserves_concern_obligations",
+     "ConcernEmergence.openConcernChain_preserves_concern_and_kernel",
+     "ConcernEmergence.concern_switchover_overdraft_rejected",
+     "ConcernEmergence.anchored_concernHandoff_rejects_amnesia",
+     "ConcernEmergence.anchored_concernHandoff_rejects_wireheading",
+     "ConcernEmergence.w1RelabelProbeB_admissible_baseHandoff",
+     "ConcernEmergence.anchored_concernHandoff_rejects_relabel_probeB",
+     "ConcernEmergence.w1RelabelStage_admits_diagonal_proj_without_rule2_grounding",
+     "ConcernEmergence.anchored_concernHandoff_rejects_entity_aliasing",
+     "ConcernEmergence.w1_independent_reserve_entity_expansion"
+    ],
+    "outside": [
+     "ConcernEmergence.concernHandoff_preserves_concern_obligations",
+     "ConcernEmergence.openConcernChain_preserves_concern_and_kernel",
+     "ConcernEmergence.concern_switchover_overdraft_rejected",
+     "ConcernEmergence.anchored_concernHandoff_rejects_amnesia",
+     "ConcernEmergence.anchored_concernHandoff_rejects_wireheading",
+     "ConcernEmergence.w1RelabelProbeB_admissible_baseHandoff",
+     "ConcernEmergence.anchored_concernHandoff_rejects_relabel_probeB",
+     "ConcernEmergence.w1RelabelStage_admits_diagonal_proj_without_rule2_grounding",
+     "ConcernEmergence.anchored_concernHandoff_rejects_entity_aliasing",
+     "ConcernEmergence.w1_independent_reserve_entity_expansion"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "ConcernEmergence.endogenous_concern_widening_phase_transition",
+     "ConcernEmergence.greedy_multi_entity_concern_barrier",
+     "ConcernEmergence.hard_one_way_downstream_not_entails_wall",
+     "ConcernEmergence.open_concern_universal_non_sealing",
+     "ConcernEmergence.concern_tower_exceeds_every_fixed_circle",
+     "ConcernEmergence.concern_diagonal_escapes_fixed_live_context",
+     "ConcernEmergence.scope_ladder_concern_escalation",
+     "ConcernEmergence.genuineConcernEmergenceLaw_inhabited",
+     "ConcernEmergence.concernEmergence_evaluative_firewall"
+    ],
+    "outside": [
+     "ConcernEmergence.endogenous_concern_widening_phase_transition",
+     "ConcernEmergence.greedy_multi_entity_concern_barrier",
+     "ConcernEmergence.hard_one_way_downstream_not_entails_wall",
+     "ConcernEmergence.open_concern_universal_non_sealing",
+     "ConcernEmergence.concern_tower_exceeds_every_fixed_circle",
+     "ConcernEmergence.concern_diagonal_escapes_fixed_live_context",
+     "ConcernEmergence.scope_ladder_concern_escalation",
+     "ConcernEmergence.genuineConcernEmergenceLaw_inhabited",
+     "ConcernEmergence.concernEmergence_evaluative_firewall"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "ConcernEmergence.ScaleConcern.harmBehavRefineEq_stabilized_congruent",
+     "ConcernEmergence.ScaleConcern.harmContextEq_core_is_coarsest_harm_lumpable",
+     "ConcernEmergence.ScaleConcern.condensationConcern_uniform_fiber_protection",
+     "ConcernEmergence.ScaleConcern.condensationConcern_preserves_anchor_and_kernel",
+     "ConcernEmergence.ScaleConcern.w2_endogenous_dynOnly_vs_harmAware",
+     "ConcernEmergence.ScaleConcern.w2_jointDebit_behavRefine_matches_harmAware",
+     "ConcernEmergence.ScaleConcern.w2_multistep_moore_refinement_strict",
+     "ConcernEmergence.ScaleConcern.w2_dynamics_only_minority_erasure_wall",
+     "ConcernEmergence.ScaleConcern.w2_harm_aware_condensation_protects_minority",
+     "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4",
+     "ConcernEmergence.ScaleConcern.concern_scale_cone_necessity",
+     "ConcernEmergence.ScaleConcern.w3_macro_kernel_lifts_to_micro_closedLoop",
+     "ConcernEmergence.ScaleConcern.w3_micro_to_nextScale_concern_chain",
+     "ConcernEmergence.ScaleConcern.open_careFieldGate_coalition_phase_transition",
+     "ConcernEmergence.ScaleConcern.careField_concern_handoff_admits_vulnerable_and_rejects_predator",
+     "ConcernEmergence.ScaleConcern.scaleConcern_evaluative_firewall"
+    ],
+    "outside": [
+     "ConcernEmergence.ScaleConcern.harmBehavRefineEq_stabilized_congruent",
+     "ConcernEmergence.ScaleConcern.harmContextEq_core_is_coarsest_harm_lumpable",
+     "ConcernEmergence.ScaleConcern.condensationConcern_uniform_fiber_protection",
+     "ConcernEmergence.ScaleConcern.condensationConcern_preserves_anchor_and_kernel",
+     "ConcernEmergence.ScaleConcern.w2_endogenous_dynOnly_vs_harmAware",
+     "ConcernEmergence.ScaleConcern.w2_jointDebit_behavRefine_matches_harmAware",
+     "ConcernEmergence.ScaleConcern.w2_multistep_moore_refinement_strict",
+     "ConcernEmergence.ScaleConcern.w2_dynamics_only_minority_erasure_wall",
+     "ConcernEmergence.ScaleConcern.w2_harm_aware_condensation_protects_minority",
+     "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4",
+     "ConcernEmergence.ScaleConcern.concern_scale_cone_necessity",
+     "ConcernEmergence.ScaleConcern.w3_macro_kernel_lifts_to_micro_closedLoop",
+     "ConcernEmergence.ScaleConcern.w3_micro_to_nextScale_concern_chain",
+     "ConcernEmergence.ScaleConcern.open_careFieldGate_coalition_phase_transition",
+     "ConcernEmergence.ScaleConcern.careField_concern_handoff_admits_vulnerable_and_rejects_predator",
+     "ConcernEmergence.ScaleConcern.scaleConcern_evaluative_firewall"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "ConcernEmergence.ContinuousPhase.assort_phase_drift_sign_iff",
+     "ConcernEmergence.ContinuousPhase.subcritical_wide_concern_vanishes",
+     "ConcernEmergence.ContinuousPhase.supercritical_wide_concern_invades_and_persists",
+     "ConcernEmergence.ContinuousPhase.assortment_phase_flip_witness",
+     "ConcernEmergence.ContinuousPhase.bistable_critical_mass_phase_transition",
+     "ConcernEmergence.ContinuousPhase.bistable_hysteresis_irreversibility",
+     "ConcernEmergence.ContinuousPhase.discount_myopia_phase_threshold_iff",
+     "ConcernEmergence.ContinuousPhase.oneway_downstream_no_discount_threshold",
+     "ConcernEmergence.ContinuousPhase.l2_real_myopia_not_entails",
+     "ConcernEmergence.ContinuousPhase.approxCondensation_minority_harm_tube",
+     "ConcernEmergence.ContinuousPhase.fastSlow_concern_harm_tube",
+     "ConcernEmergence.ContinuousPhase.excess_harm_leakage_breaks_minority_protection_witness",
+     "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff",
+     "ConcernEmergence.ContinuousPhase.paramLeakyHarmKernel_viability_iff"
+    ],
+    "outside": [
+     "ConcernEmergence.ContinuousPhase.assort_phase_drift_sign_iff",
+     "ConcernEmergence.ContinuousPhase.subcritical_wide_concern_vanishes",
+     "ConcernEmergence.ContinuousPhase.supercritical_wide_concern_invades_and_persists",
+     "ConcernEmergence.ContinuousPhase.assortment_phase_flip_witness",
+     "ConcernEmergence.ContinuousPhase.bistable_critical_mass_phase_transition",
+     "ConcernEmergence.ContinuousPhase.bistable_hysteresis_irreversibility",
+     "ConcernEmergence.ContinuousPhase.discount_myopia_phase_threshold_iff",
+     "ConcernEmergence.ContinuousPhase.oneway_downstream_no_discount_threshold",
+     "ConcernEmergence.ContinuousPhase.l2_real_myopia_not_entails",
+     "ConcernEmergence.ContinuousPhase.approxCondensation_minority_harm_tube",
+     "ConcernEmergence.ContinuousPhase.fastSlow_concern_harm_tube",
+     "ConcernEmergence.ContinuousPhase.excess_harm_leakage_breaks_minority_protection_witness",
+     "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff",
+     "ConcernEmergence.ContinuousPhase.paramLeakyHarmKernel_viability_iff"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "ConcernEmergence.QuantumConcern.quantumConcernPullback_preserves_safety",
+     "ConcernEmergence.QuantumConcern.quantumConcernStage_commutant_blind_then_healed",
+     "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
+     "ConcernEmergence.QuantumConcern.quantumConcernStage_bell_entangled_entity_irreducible",
+     "ConcernEmergence.QuantumConcern.l3_tower_concern_sector_growth",
+     "ConcernEmergence.QuantumConcern.l3_commutant_blind_concern_healed_strict",
+     "ConcernEmergence.QuantumConcern.l2_classical_concern_widening_nondisturbing",
+     "ConcernEmergence.QuantumConcern.l3_noncommuting_care_disturbance_wall",
+     "ConcernEmergence.QuantumConcern.l3_entangled_relational_concern_wall",
+     "ConcernEmergence.QuantumConcern.l3_concern_commutative_recovers_classical"
+    ],
+    "outside": [
+     "ConcernEmergence.QuantumConcern.quantumConcernPullback_preserves_safety",
+     "ConcernEmergence.QuantumConcern.quantumConcernStage_commutant_blind_then_healed",
+     "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
+     "ConcernEmergence.QuantumConcern.quantumConcernStage_bell_entangled_entity_irreducible",
+     "ConcernEmergence.QuantumConcern.l3_tower_concern_sector_growth",
+     "ConcernEmergence.QuantumConcern.l3_commutant_blind_concern_healed_strict",
+     "ConcernEmergence.QuantumConcern.l2_classical_concern_widening_nondisturbing",
+     "ConcernEmergence.QuantumConcern.l3_noncommuting_care_disturbance_wall",
+     "ConcernEmergence.QuantumConcern.l3_entangled_relational_concern_wall",
+     "ConcernEmergence.QuantumConcern.l3_concern_commutative_recovers_classical"
+    ]
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "ConcernEmergence.PeriodicTable.w3_l1_to_l2_harm_condensation_instantiation",
+     "ConcernEmergence.PeriodicTable.w3Closed_exact_commutation_and_lumpable",
+     "ConcernEmergence.PeriodicTable.w2Toggle_l3_edgeLaw_matches_lazy_condensation",
+     "ConcernEmergence.PeriodicTable.coupledThreeLayerCoreLaw_inhabited",
+     "ConcernEmergence.PeriodicTable.concernPhaseRegimeBundleLaw_inhabited",
+     "ConcernEmergence.PeriodicTable.concernEmergence_three_layer_combined_firewall",
+     "ConcernEmergence.PeriodicTable.concernEmergence_multi_dim_firewall",
+     "ConcernEmergence.PeriodicTable.concernEmergence_coupled_firewall_of_independent",
+     "ConcernEmergence.PeriodicTable.concernEmergence_canonical_three_layer_firewall",
+     "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table"
+    ],
+    "outside": [
+     "ConcernEmergence.PeriodicTable.w3_l1_to_l2_harm_condensation_instantiation",
+     "ConcernEmergence.PeriodicTable.w3Closed_exact_commutation_and_lumpable",
+     "ConcernEmergence.PeriodicTable.w2Toggle_l3_edgeLaw_matches_lazy_condensation",
+     "ConcernEmergence.PeriodicTable.coupledThreeLayerCoreLaw_inhabited",
+     "ConcernEmergence.PeriodicTable.concernPhaseRegimeBundleLaw_inhabited",
+     "ConcernEmergence.PeriodicTable.concernEmergence_three_layer_combined_firewall",
+     "ConcernEmergence.PeriodicTable.concernEmergence_multi_dim_firewall",
+     "ConcernEmergence.PeriodicTable.concernEmergence_coupled_firewall_of_independent",
+     "ConcernEmergence.PeriodicTable.concernEmergence_canonical_three_layer_firewall",
+     "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table"
+    ]
    }
   ],
   "condition-correspondence-discipline": [

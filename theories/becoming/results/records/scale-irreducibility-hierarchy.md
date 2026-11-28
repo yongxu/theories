@@ -80,7 +80,7 @@ Unites impossibility of flat scalar reductions (#1) with a constructive causal r
 - **formal-reuse**: [quantum-operator-layer-three-layer-architecture](quantum-operator-layer-three-layer-architecture.md). ScaleIrreducibility.OperatorBoundary imports QuantumOperatorLayer.{IncompatibleObservables, SubalgebraBoundary, BellBlindness, QuantumCommutativeBridge} for L3 separations and local widening contrast.
 - **formal-reuse**: [observational-fidelity-and-multi-regime-error](observational-fidelity-and-multi-regime-error.md). ScaleIrreducibility.ContinuousMargin imports ObservationalFidelity for tvDist, Dobrushin contraction transfer, and 0-TV splits.
 
-**Used by:** [open-ontology-and-scale-condensation](open-ontology-and-scale-condensation.md)
+**Used by:** [concern-emergence-and-open-ontology-phases](concern-emergence-and-open-ontology-phases.md) · [open-ontology-and-scale-condensation](open-ontology-and-scale-condensation.md)
 
 <a id="sources--来源"></a>
 ### Sources

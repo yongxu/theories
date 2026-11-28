@@ -36738,5 +36738,43 @@
     "seeded_from": [
       "Lean"
     ]
+  },
+  {
+    "id": "ce-open-concern-pullback-and-condensation",
+    "name": {
+      "en": "contravariant ConcernPullback (embed_inj anti-aliasing, conservative entity_reserve_le, harm_pullback), harm-aware Moore congruence (harmBehavRefineEq), monotone w3CareIface, assortment/synergy/discount thresholds, and QuantumConcernPullback"
+    },
+    "statement": {
+      "en": "ConcernHandoff assumes a contravariant ConcernPullback with injective entity embedding (embed_inj), monotone concern circles, non-decreasing floors, conservative non-inflation entity_reserve_le, and harm_pullback atop an AdmissibleHandoff; harm-aware condensation assumes stabilized harmBehavRefineEq congruence and monotone w3CareIface upkeep; L2 phase transitions assume assortment/synergy/discount parameters or 1/2-contractive paramLeakyHarmKernel leakage delta <= 1/8; L3 operator safety assumes QuantumConcernPullback trace-expectation preservation and commuting care observables."
+    },
+    "kind": "hypothesis of a law",
+    "lean": [
+      "ConcernEmergence.concernHandoff_preserves_concern_obligations",
+      "ConcernEmergence.anchored_concernHandoff_rejects_relabel_probeB",
+      "ConcernEmergence.concern_tower_exceeds_every_fixed_circle",
+      "ConcernEmergence.ScaleConcern.harmBehavRefineEq_stabilized_congruent",
+      "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4",
+      "ConcernEmergence.ScaleConcern.w3_macro_kernel_lifts_to_micro_closedLoop",
+      "ConcernEmergence.ContinuousPhase.bistable_critical_mass_phase_transition",
+      "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff",
+      "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
+      "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table"
+    ],
+    "holds_in": [
+      "ConcernEmergence.genuineConcernEmergenceLaw_inhabited",
+      "ConcernEmergence.PeriodicTable.coupledThreeLayerCoreLaw_inhabited",
+      "ConcernEmergence.PeriodicTable.concernPhaseRegimeBundleLaw_inhabited"
+    ],
+    "fails_in": [
+      "ConcernEmergence.unanchored_amnesia_abandons_dependent",
+      "ConcernEmergence.unanchored_wireheading_lowers_entity_floor",
+      "ConcernEmergence.concern_switchover_overdraft_rejected",
+      "ConcernEmergence.ScaleConcern.w2_dynamics_only_minority_erasure_wall",
+      "ConcernEmergence.ContinuousPhase.excess_harm_leakage_breaks_minority_protection_witness"
+    ],
+    "home": "theories/becoming/results/records/concern-emergence-and-open-ontology-phases.md#conditions--条件",
+    "seeded_from": [
+      "Lean"
+    ]
   }
 ]

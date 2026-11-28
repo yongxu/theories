@@ -1,0 +1,1608 @@
+{
+  "package": "ConcernEmergence",
+  "status": "passed",
+  "python_optimize": true,
+  "all_diagnostics_localized": true,
+  "positive_controls_passed": 5,
+  "positive_controls_total": 5,
+  "positive_controls_failed": 0,
+  "positive_controls": [
+    {
+      "module": "ConcernEmergence.Core",
+      "source": "Core.lean",
+      "exit": 0,
+      "clean_output": true,
+      "passed": true
+    },
+    {
+      "module": "ConcernEmergence.ScaleConcern",
+      "source": "ScaleConcern.lean",
+      "exit": 0,
+      "clean_output": true,
+      "passed": true
+    },
+    {
+      "module": "ConcernEmergence.ContinuousPhase",
+      "source": "ContinuousPhase.lean",
+      "exit": 0,
+      "clean_output": true,
+      "passed": true
+    },
+    {
+      "module": "ConcernEmergence.QuantumConcern",
+      "source": "QuantumConcern.lean",
+      "exit": 0,
+      "clean_output": true,
+      "passed": true
+    },
+    {
+      "module": "ConcernEmergence.PeriodicTable",
+      "source": "PeriodicTable.lean",
+      "exit": 0,
+      "clean_output": true,
+      "passed": true
+    }
+  ],
+  "probe_positive_controls_passed": 14,
+  "probe_positive_controls_total": 14,
+  "probe_positive_controls_failed": 0,
+  "probe_positive_controls": [
+    {
+      "name": "CM1_countermodel_drop_embed_inj_admits_aliasing",
+      "kind": "semantic_countermodel",
+      "module": "ConcernEmergence.Core",
+      "target_decl": "cm1_drop_embed_inj_admits_entity_aliasing",
+      "target_line_span": [
+        2086,
+        2111
+      ],
+      "exit": 0,
+      "clean_output": true,
+      "passed": true
+    },
+    {
+      "name": "CM2_countermodel_drop_entity_reserve_le_admits_relabel",
+      "kind": "semantic_countermodel",
+      "module": "ConcernEmergence.Core",
+      "target_decl": "cm2_drop_entity_reserve_le_admits_relabel_probeB",
+      "target_line_span": [
+        2085,
+        2099
+      ],
+      "exit": 0,
+      "clean_output": true,
+      "passed": true
+    },
+    {
+      "name": "T1_drop_embed_inj_in_aliasing_rejection",
+      "kind": "tamper_probe",
+      "module": "ConcernEmergence.Core",
+      "target_decl": "anchored_concernHandoff_rejects_entity_aliasing_probe",
+      "target_line_span": [
+        2068,
+        2093
+      ],
+      "exit": 0,
+      "clean_output": true,
+      "passed": true
+    },
+    {
+      "name": "T2_drop_entity_reserve_le_in_relabel_rejection",
+      "kind": "tamper_probe",
+      "module": "ConcernEmergence.Core",
+      "target_decl": "anchored_concernHandoff_rejects_relabel_probe",
+      "target_line_span": [
+        2068,
+        2093
+      ],
+      "exit": 0,
+      "clean_output": true,
+      "passed": true
+    },
+    {
+      "name": "T6_drop_stabilization_in_harmBehavRefineEq",
+      "kind": "tamper_probe",
+      "module": "ConcernEmergence.ScaleConcern",
+      "target_decl": "harmBehavRefineEq_stabilized_congruent_probe",
+      "target_line_span": [
+        2415,
+        2425
+      ],
+      "exit": 0,
+      "clean_output": true,
+      "passed": true
+    },
+    {
+      "name": "T7_drop_harm_invariance_in_condensationConcernHandoff",
+      "kind": "tamper_probe",
+      "module": "ConcernEmergence.ScaleConcern",
+      "target_decl": "condensationConcernHandoff_probe",
+      "target_line_span": [
+        2415,
+        2438
+      ],
+      "exit": 0,
+      "clean_output": true,
+      "passed": true
+    },
+    {
+      "name": "T10_relax_w3_micro_exhaustion_careIface",
+      "kind": "tamper_probe",
+      "module": "ConcernEmergence.ScaleConcern",
+      "target_decl": "w3MicroConeStage_exhausts_at_reserve_5_probe",
+      "target_line_span": [
+        2415,
+        2422
+      ],
+      "exit": 0,
+      "clean_output": true,
+      "passed": true
+    },
+    {
+      "name": "T12_weaken_supercritical_assort_strict_ineq",
+      "kind": "tamper_probe",
+      "module": "ConcernEmergence.ContinuousPhase",
+      "target_decl": "supercritical_wide_concern_invades_probe",
+      "target_line_span": [
+        1582,
+        1591
+      ],
+      "exit": 0,
+      "clean_output": true,
+      "passed": true
+    },
+    {
+      "name": "T13_weaken_bistable_tipping_ineq_in_hysteresis",
+      "kind": "tamper_probe",
+      "module": "ConcernEmergence.ContinuousPhase",
+      "target_decl": "bistable_hysteresis_irreversibility_probe",
+      "target_line_span": [
+        1582,
+        1591
+      ],
+      "exit": 0,
+      "clean_output": true,
+      "passed": true
+    },
+    {
+      "name": "T20_coupled_core_rejects_zero_observable",
+      "kind": "tamper_probe",
+      "module": "ConcernEmergence.PeriodicTable",
+      "target_decl": "coupled_core_nonzero_obs_probe",
+      "target_line_span": [
+        1594,
+        1601
+      ],
+      "exit": 0,
+      "clean_output": true,
+      "passed": true
+    },
+    {
+      "name": "T21_coupled_core_rejects_constant_macro_step",
+      "kind": "tamper_probe",
+      "module": "ConcernEmergence.PeriodicTable",
+      "target_decl": "coupled_core_nonconst_step_probe",
+      "target_line_span": [
+        1594,
+        1600
+      ],
+      "exit": 0,
+      "clean_output": true,
+      "passed": true
+    },
+    {
+      "name": "T22_coupled_core_rejects_constant_l3_state",
+      "kind": "tamper_probe",
+      "module": "ConcernEmergence.PeriodicTable",
+      "target_decl": "coupled_core_state_indexed_l3_probe",
+      "target_line_span": [
+        1594,
+        1599
+      ],
+      "exit": 0,
+      "clean_output": true,
+      "passed": true
+    },
+    {
+      "name": "T23_drop_inhabited_witness_on_multi_dim_firewall",
+      "kind": "tamper_probe",
+      "module": "ConcernEmergence.PeriodicTable",
+      "target_decl": "concernEmergence_multi_dim_firewall_probe",
+      "target_line_span": [
+        1594,
+        1604
+      ],
+      "exit": 0,
+      "clean_output": true,
+      "passed": true
+    },
+    {
+      "name": "T24_drop_independent_on_coupled_firewall",
+      "kind": "tamper_probe",
+      "module": "ConcernEmergence.PeriodicTable",
+      "target_decl": "concernEmergence_coupled_firewall_of_independent_probe",
+      "target_line_span": [
+        1594,
+        1601
+      ],
+      "exit": 0,
+      "clean_output": true,
+      "passed": true
+    }
+  ],
+  "tampers_passed": 24,
+  "tampers_total": 24,
+  "tampers_failed": 0,
+  "tampers": [
+    {
+      "name": "T1_drop_embed_inj_in_aliasing_rejection",
+      "module": "ConcernEmergence.Core",
+      "target_decl": "anchored_concernHandoff_rejects_entity_aliasing_probe",
+      "mode": "append_probe_replace",
+      "mutation_summary": "Drop anti-aliasing embed_inj on w1AliasCollapseStage (where all 4 other ConcernPullback obligations hold) inside positive-controlled probe",
+      "target_line_span": [
+        2068,
+        2093
+      ],
+      "error_lines": [
+        2087
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 2087,
+      "first_diagnostic": "Core.lean:2087:23: error: Type mismatch",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T2_drop_entity_reserve_le_in_relabel_rejection",
+      "module": "ConcernEmergence.Core",
+      "target_decl": "anchored_concernHandoff_rejects_relabel_probe",
+      "mode": "append_probe_replace",
+      "mutation_summary": "Drop entity_reserve_le on non-vacuous w1RelabelProbeBStage at (4,4) -> (5,4) (where base AdmissibleHandoff succeeds) inside positive-controlled probe",
+      "target_line_span": [
+        2068,
+        2091
+      ],
+      "error_lines": [
+        2088
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 2088,
+      "first_diagnostic": "Core.lean:2088:31: error: Type mismatch",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T3_drop_concerned_premise_in_concern_monotone_obligations",
+      "module": "ConcernEmergence.Core",
+      "target_decl": "concernHandoff_preserves_concern_obligations",
+      "mode": "replace",
+      "mutation_summary": "Drop C\u2081.concerned e premise (replacing with True) in concernHandoff_preserves_concern_obligations",
+      "target_line_span": [
+        265,
+        316
+      ],
+      "error_lines": [
+        290
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 290,
+      "first_diagnostic": "Core.lean:290:89: error: Application type mismatch: The argument",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T4_flip_non_sealing_to_concern_sealing",
+      "module": "ConcernEmergence.Core",
+      "target_decl": "open_concern_universal_non_sealing",
+      "mode": "replace",
+      "mutation_summary": "Flip \u00ac ConcernSealing h.pullback to ConcernSealing h.pullback in open_concern_universal_non_sealing",
+      "target_line_span": [
+        1265,
+        1306
+      ],
+      "error_lines": [
+        1302
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 1302,
+      "first_diagnostic": "Core.lean:1302:30: error: Application type mismatch: The argument",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T5_inflate_concern_tower_entity_count",
+      "module": "ConcernEmergence.Core",
+      "target_decl": "concern_tower_exceeds_every_fixed_circle",
+      "mode": "replace",
+      "mutation_summary": "Inflate sharp towerStates length from B + 1 to B + 2 in concern_tower_exceeds_every_fixed_circle",
+      "target_line_span": [
+        1502,
+        1537
+      ],
+      "error_lines": [
+        1531
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 1531,
+      "first_diagnostic": "Core.lean:1531:43: error: Application type mismatch: The argument",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T6_drop_stabilization_in_harmBehavRefineEq",
+      "module": "ConcernEmergence.ScaleConcern",
+      "target_decl": "harmBehavRefineEq_stabilized_congruent_probe",
+      "mode": "append_probe_replace",
+      "mutation_summary": "Drop stabilization premise hStab inside positive-controlled harmBehavRefineEq_stabilized_congruent_probe (0 downstream spill)",
+      "target_line_span": [
+        2415,
+        2423
+      ],
+      "error_lines": [
+        2422
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 2422,
+      "first_diagnostic": "ScaleConcern.lean:2422:78: error: Application type mismatch: The argument",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T7_drop_harm_invariance_in_condensationConcernHandoff",
+      "module": "ConcernEmergence.ScaleConcern",
+      "target_decl": "condensationConcernHandoff_probe",
+      "mode": "append_probe_replace",
+      "mutation_summary": "Drop intra-fiber harm invariance premise hHarmResp inside positive-controlled condensationConcernHandoff_probe (0 downstream spill)",
+      "target_line_span": [
+        2415,
+        2438
+      ],
+      "error_lines": [
+        2436
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 2436,
+      "first_diagnostic": "ScaleConcern.lean:2436:65: error: Application type mismatch: The argument",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T8_tighten_w3_sharp_cone_ceiling",
+      "module": "ConcernEmergence.ScaleConcern",
+      "target_decl": "concern_scale_cone_necessity",
+      "mode": "replace",
+      "mutation_summary": "Tighten sharp W3 worstTotalBurden ceiling from .fin 5 to .fin 4 in concern_scale_cone_necessity",
+      "target_line_span": [
+        1377,
+        1442
+      ],
+      "error_lines": [
+        1433
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 1433,
+      "first_diagnostic": "ScaleConcern.lean:1433:40: error: Application type mismatch: The argument",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T9_relax_w3_partition_uniqueness_ceiling",
+      "module": "ConcernEmergence.ScaleConcern",
+      "target_decl": "concern_unique_viable_partition_of_dom4",
+      "mode": "replace",
+      "mutation_summary": "Relax sharp ceiling .fin 5 to .fin 10 in concern_unique_viable_partition_of_dom4 (where 4-class micro partition also fits)",
+      "target_line_span": [
+        992,
+        1163
+      ],
+      "error_lines": [
+        1038,
+        1088
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 1038,
+      "first_diagnostic": "ScaleConcern.lean:1038:8: error: Application type mismatch: The argument",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T10_relax_w3_micro_exhaustion_careIface",
+      "module": "ConcernEmergence.ScaleConcern",
+      "target_decl": "w3MicroConeStage_exhausts_at_reserve_5_probe",
+      "mode": "append_probe_replace",
+      "mutation_summary": "Relax micro care-interface draw from iDraw = 7 to condensed iDraw = 2 inside positive-controlled w3MicroConeStage_exhausts_at_reserve_5_probe",
+      "target_line_span": [
+        2415,
+        2422
+      ],
+      "error_lines": [
+        2421
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 2421,
+      "first_diagnostic": "ScaleConcern.lean:2421:2: error: Type mismatch",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T11_flip_careField_vulnerable_flag_to_false",
+      "module": "ConcernEmergence.ScaleConcern",
+      "target_decl": "careField_concern_handoff_admits_vulnerable_and_rejects_predator",
+      "mode": "replace",
+      "mutation_summary": "Flip vulnerable flag true -> false on Cvuln in careField_concern_handoff_admits_vulnerable_and_rejects_predator",
+      "target_line_span": [
+        2247,
+        2333
+      ],
+      "error_lines": [
+        2330,
+        2330,
+        2330,
+        2330
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 2330,
+      "first_diagnostic": "ScaleConcern.lean:2330:10: error: Application type mismatch: The argument",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T12_weaken_supercritical_assort_strict_ineq",
+      "module": "ConcernEmergence.ContinuousPhase",
+      "target_decl": "supercritical_wide_concern_invades_probe",
+      "mode": "append_probe_replace",
+      "mutation_summary": "Weaken strict supercritical inequality c < effectiveCoupling * b to \u2264 inside positive-controlled supercritical_wide_concern_invades_probe",
+      "target_line_span": [
+        1582,
+        1591
+      ],
+      "error_lines": [
+        1590
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 1590,
+      "first_diagnostic": "ContinuousPhase.lean:1590:60: error: Application type mismatch: The argument",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T13_weaken_bistable_tipping_ineq_in_hysteresis",
+      "module": "ConcernEmergence.ContinuousPhase",
+      "target_decl": "bistable_hysteresis_irreversibility_probe",
+      "mode": "append_probe_replace",
+      "mutation_summary": "Weaken strict basin separation tippingPoint S_low < x_init to \u2264 inside positive-controlled bistable_hysteresis_irreversibility_probe (0 downstream spill)",
+      "target_line_span": [
+        1582,
+        1591
+      ],
+      "error_lines": [
+        1590
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 1590,
+      "first_diagnostic": "ContinuousPhase.lean:1590:52: error: Application type mismatch: The argument",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T14_weaken_discount_threshold_strict_ineq",
+      "module": "ConcernEmergence.ContinuousPhase",
+      "target_decl": "discount_myopia_phase_threshold_iff",
+      "mode": "replace",
+      "mutation_summary": "Weaken discountCrit D.b D.c < \u03b3 to \u2264 in finite-horizon dominance clause of discount_myopia_phase_threshold_iff",
+      "target_line_span": [
+        993,
+        1062
+      ],
+      "error_lines": [
+        1041
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 1041,
+      "first_diagnostic": "ContinuousPhase.lean:1041:68: error: Application type mismatch: The argument",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T15_tighten_silent_breach_harm_threshold",
+      "module": "ConcernEmergence.ContinuousPhase",
+      "target_decl": "excess_harm_leakage_breaks_minority_protection_witness",
+      "mode": "replace",
+      "mutation_summary": "Tighten safeHarmApproxCondensation slack threshold 1/4 -> 1/6 (below 2 * \u03b4 = 1/5) in excess_harm_leakage_breaks_minority_protection_witness",
+      "target_line_span": [
+        1361,
+        1455
+      ],
+      "error_lines": [
+        1446
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 1446,
+      "first_diagnostic": "ContinuousPhase.lean:1446:7: error: 'change' tactic failed, pattern",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T16_tighten_exact_one_eighth_leakage_sharpness",
+      "module": "ConcernEmergence.ContinuousPhase",
+      "target_decl": "paramLeakyHarmKernel_viability_iff",
+      "mode": "replace",
+      "mutation_summary": "Shift exact 1/8 sharpness boundary to 1/9 in paramLeakyHarmKernel_viability_iff (testing harm_leakage_threshold_sharp_iff)",
+      "target_line_span": [
+        1558,
+        1580
+      ],
+      "error_lines": [
+        1563,
+        1576
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 1563,
+      "first_diagnostic": "ContinuousPhase.lean:1563:4: error: Type mismatch",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T17_weaken_quantumConcernStage_commutant_d_pos",
+      "module": "ConcernEmergence.QuantumConcern",
+      "target_decl": "quantumConcernStage_commutant_blind_then_healed",
+      "mode": "replace",
+      "mutation_summary": "Weaken strict headroom positivity (hd : 0 < d) to (hd : 0 \u2264 d) in native L3 quantumConcernStage_commutant_blind_then_healed",
+      "target_line_span": [
+        203,
+        291
+      ],
+      "error_lines": [
+        286
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 286,
+      "first_diagnostic": "QuantumConcern.lean:286:54: error: Application type mismatch: The argument",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T18_flip_quantumConcernStage_noncommuting_harm",
+      "module": "ConcernEmergence.QuantumConcern",
+      "target_decl": "quantumConcernStage_noncommuting_monitoring_harms_other",
+      "mode": "replace",
+      "mutation_summary": "Flip \u00ac S.safeState \u03c1Z to S.safeState \u03c1Z in native L3 quantumConcernStage_noncommuting_monitoring_harms_other",
+      "target_line_span": [
+        382,
+        602
+      ],
+      "error_lines": [
+        598
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 598,
+      "first_diagnostic": "QuantumConcern.lean:598:80: error: Application type mismatch: The argument",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T19_inflate_bell_chsh_bound_above_tsirelson",
+      "module": "ConcernEmergence.QuantumConcern",
+      "target_decl": "l3_entangled_relational_concern_wall",
+      "mode": "replace",
+      "mutation_summary": "Inflate Bell CHSH lower bound from (2 : \u211d) < to (3 : \u211d) < (above Tsirelson 2\u221a2) in l3_entangled_relational_concern_wall",
+      "target_line_span": [
+        981,
+        1064
+      ],
+      "error_lines": [
+        1052
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 1052,
+      "first_diagnostic": "QuantumConcern.lean:1052:28: error: Application type mismatch: The argument",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T20_coupled_core_rejects_zero_observable",
+      "module": "ConcernEmergence.PeriodicTable",
+      "target_decl": "coupled_core_nonzero_obs_probe",
+      "mode": "append_probe_replace",
+      "mutation_summary": "Set l1MacroConcernObs := fun _ => 0 on CoupledThreeLayerCoreWitness (verifying CoupledThreeLayerCoreLaw kills the 0-observable loophole)",
+      "target_line_span": [
+        1594,
+        1601
+      ],
+      "error_lines": [
+        1600
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 1600,
+      "first_diagnostic": "PeriodicTable.lean:1600:2: error: Type mismatch",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T21_coupled_core_rejects_constant_macro_step",
+      "module": "ConcernEmergence.PeriodicTable",
+      "target_decl": "coupled_core_nonconst_step_probe",
+      "mode": "append_probe_replace",
+      "mutation_summary": "Replace w2ToggleMacroStep with constant fun _ => macroBlockFalse (verifying CoupledThreeLayerCoreLaw rejects constant macro dynamics)",
+      "target_line_span": [
+        1594,
+        1600
+      ],
+      "error_lines": [
+        1599
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 1599,
+      "first_diagnostic": "PeriodicTable.lean:1599:2: error: Type mismatch",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T22_coupled_core_rejects_constant_l3_state",
+      "module": "ConcernEmergence.PeriodicTable",
+      "target_decl": "coupled_core_state_indexed_l3_probe",
+      "mode": "append_probe_replace",
+      "mutation_summary": "Replace state-indexed l3StateOf with constant fun _ => towerPlusState 2 (verifying CoupledThreeLayerCoreLaw rejects broken L3 state agreement)",
+      "target_line_span": [
+        1594,
+        1599
+      ],
+      "error_lines": [
+        1598
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 1598,
+      "first_diagnostic": "PeriodicTable.lean:1598:2: error: Type mismatch",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T23_drop_inhabited_witness_on_multi_dim_firewall",
+      "module": "ConcernEmergence.PeriodicTable",
+      "target_decl": "concernEmergence_multi_dim_firewall_probe",
+      "mode": "append_probe_replace",
+      "mutation_summary": "Drop (hInhab : \u2203 w, law w) inside positive-controlled concernEmergence_multi_dim_firewall_probe (0 downstream spill)",
+      "target_line_span": [
+        1594,
+        1604
+      ],
+      "error_lines": [
+        1603
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 1603,
+      "first_diagnostic": "PeriodicTable.lean:1603:56: error: Application type mismatch: The argument",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "name": "T24_drop_independent_on_coupled_firewall",
+      "module": "ConcernEmergence.PeriodicTable",
+      "target_decl": "concernEmergence_coupled_firewall_of_independent_probe",
+      "mode": "append_probe_replace",
+      "mutation_summary": "Drop (hInd : EvaluativeIndependence.Independent law) inside positive-controlled concernEmergence_coupled_firewall_of_independent_probe (0 downstream spill)",
+      "target_line_span": [
+        1594,
+        1601
+      ],
+      "error_lines": [
+        1600
+      ],
+      "foreign_or_unlocated_errors": [],
+      "all_diagnostics_localized": true,
+      "first_error_line": 1600,
+      "first_diagnostic": "PeriodicTable.lean:1600:60: error: Application type mismatch: The argument",
+      "exit": 1,
+      "passed": true
+    }
+  ],
+  "rule9_joins_passed": 20,
+  "rule9_joins_total": 20,
+  "rule9_joins_failed": 0,
+  "rule9_joins": [
+    {
+      "target": "ConcernEmergence.concernHandoff_preserves_concern_obligations",
+      "target_module": "ConcernEmergence.Core",
+      "dependency": "OpenOntology.admissibleHandoff_preserves_source_obligation",
+      "dependency_module": "OpenOntology.Core",
+      "in_value": true,
+      "in_proof_body": true,
+      "in_type": false,
+      "passed": true
+    },
+    {
+      "target": "ConcernEmergence.open_concern_universal_non_sealing",
+      "target_module": "ConcernEmergence.Core",
+      "dependency": "OpenOntology.open_ontology_universal_non_sealing",
+      "dependency_module": "OpenOntology.Core",
+      "in_value": true,
+      "in_proof_body": true,
+      "in_type": false,
+      "passed": true
+    },
+    {
+      "target": "ConcernEmergence.endogenous_concern_widening_phase_transition",
+      "target_module": "ConcernEmergence.Core",
+      "dependency": "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h",
+      "dependency_module": "Becoming.DownstreamConcernAndMediatedReturn",
+      "in_value": true,
+      "in_proof_body": true,
+      "in_type": false,
+      "passed": true
+    },
+    {
+      "target": "ConcernEmergence.endogenous_concern_widening_phase_transition",
+      "target_module": "ConcernEmergence.Core",
+      "dependency": "Becoming.EndogenousOrder.adaptive_order_converges_increasingInOwn",
+      "dependency_module": "Becoming.EndogenousOrder",
+      "in_value": true,
+      "in_proof_body": true,
+      "in_type": false,
+      "passed": true
+    },
+    {
+      "target": "ConcernEmergence.greedy_multi_entity_concern_barrier",
+      "target_module": "ConcernEmergence.Core",
+      "dependency": "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
+      "dependency_module": "GenerativeViability.LoveField",
+      "in_value": true,
+      "in_proof_body": true,
+      "in_type": false,
+      "passed": true
+    },
+    {
+      "target": "ConcernEmergence.scope_ladder_concern_escalation",
+      "target_module": "ConcernEmergence.Core",
+      "dependency": "Becoming.EvaluativeIndependence.scope_ladder_strict_separations",
+      "dependency_module": "Becoming.EvaluativeIndependence",
+      "in_value": true,
+      "in_proof_body": true,
+      "in_type": false,
+      "passed": true
+    },
+    {
+      "target": "ConcernEmergence.ScaleConcern.harmContextEq_core_is_coarsest_harm_lumpable",
+      "target_module": "ConcernEmergence.ScaleConcern",
+      "dependency": "Becoming.\u00ab\u5b9a\u540e\u904d\u540e\u5219\u6838\u4e3a\u5176\u5185\u6700\u7c97\u540c\u884c\u4e4b\u7c7b\u00bb",
+      "dependency_module": "Becoming.GrammarLaws",
+      "in_value": true,
+      "in_proof_body": true,
+      "in_type": false,
+      "passed": true
+    },
+    {
+      "target": "ConcernEmergence.ScaleConcern.w2_dynamics_only_minority_erasure_wall",
+      "target_module": "ConcernEmergence.ScaleConcern",
+      "dependency": "Becoming.unresolved_fiber_forces_joint_action",
+      "dependency_module": "Becoming.Frame",
+      "in_value": true,
+      "in_proof_body": true,
+      "in_type": false,
+      "passed": true
+    },
+    {
+      "target": "ConcernEmergence.ScaleConcern.w2_dynamics_only_minority_erasure_wall",
+      "target_module": "ConcernEmergence.ScaleConcern",
+      "dependency": "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness",
+      "dependency_module": "Becoming.OplaxHistory",
+      "in_value": true,
+      "in_proof_body": true,
+      "in_type": false,
+      "passed": true
+    },
+    {
+      "target": "ConcernEmergence.ScaleConcern.concern_scale_cone_necessity",
+      "target_module": "ConcernEmergence.ScaleConcern",
+      "dependency": "GenerativeViability.boundary_sweet_spot_sandwich",
+      "dependency_module": "GenerativeViability.Core",
+      "in_value": true,
+      "in_proof_body": true,
+      "in_type": false,
+      "passed": true
+    },
+    {
+      "target": "ConcernEmergence.ScaleConcern.w3_macro_kernel_lifts_to_micro_closedLoop",
+      "target_module": "ConcernEmergence.ScaleConcern",
+      "dependency": "OpenOntology.ScaleCondensation.condensedProcess_kernel_iff",
+      "dependency_module": "OpenOntology.ScaleCondensation",
+      "in_value": true,
+      "in_proof_body": true,
+      "in_type": false,
+      "passed": true
+    },
+    {
+      "target": "ConcernEmergence.ScaleConcern.open_careFieldGate_coalition_phase_transition",
+      "target_module": "ConcernEmergence.ScaleConcern",
+      "dependency": "Becoming.ScopeDynamics.reciprocal_coupling_stabilizes_scope",
+      "dependency_module": "Becoming.ScopeDynamics",
+      "in_value": true,
+      "in_proof_body": true,
+      "in_type": false,
+      "passed": true
+    },
+    {
+      "target": "ConcernEmergence.ScaleConcern.careField_concern_handoff_admits_vulnerable_and_rejects_predator",
+      "target_module": "ConcernEmergence.ScaleConcern",
+      "dependency": "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
+      "dependency_module": "GenerativeViability.LoveField",
+      "in_value": true,
+      "in_proof_body": true,
+      "in_type": false,
+      "passed": true
+    },
+    {
+      "target": "ConcernEmergence.ContinuousPhase.approxCondensation_minority_harm_tube",
+      "target_module": "ConcernEmergence.ContinuousPhase",
+      "dependency": "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel",
+      "dependency_module": "OpenOntology.ContinuousCondensation",
+      "in_value": true,
+      "in_proof_body": true,
+      "in_type": false,
+      "passed": true
+    },
+    {
+      "target": "ConcernEmergence.ContinuousPhase.approxCondensation_minority_harm_tube",
+      "target_module": "ConcernEmergence.ContinuousPhase",
+      "dependency": "ObservationalFidelity.viability_risk_transfer_bound",
+      "dependency_module": "ObservationalFidelity",
+      "in_value": true,
+      "in_proof_body": true,
+      "in_type": false,
+      "passed": true
+    },
+    {
+      "target": "ConcernEmergence.QuantumConcern.l3_noncommuting_care_disturbance_wall",
+      "target_module": "ConcernEmergence.QuantumConcern",
+      "dependency": "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
+      "dependency_module": "OpenOntology.OperatorTower",
+      "in_value": true,
+      "in_proof_body": true,
+      "in_type": false,
+      "passed": true
+    },
+    {
+      "target": "ConcernEmergence.QuantumConcern.l3_entangled_relational_concern_wall",
+      "target_module": "ConcernEmergence.QuantumConcern",
+      "dependency": "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action",
+      "dependency_module": "QuantumOperatorLayer.EvaluativeFirewallBridge",
+      "in_value": true,
+      "in_proof_body": true,
+      "in_type": false,
+      "passed": true
+    },
+    {
+      "target": "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table",
+      "target_module": "ConcernEmergence.PeriodicTable",
+      "dependency": "UniversalKernel.universal_kernel_periodic_table_synthesis",
+      "dependency_module": "UniversalKernel",
+      "in_value": true,
+      "in_proof_body": true,
+      "in_type": false,
+      "passed": true
+    },
+    {
+      "target": "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table",
+      "target_module": "ConcernEmergence.PeriodicTable",
+      "dependency": "OpenOntology.PeriodicTable.open_ontology_periodic_table",
+      "dependency_module": "OpenOntology.PeriodicTable",
+      "in_value": true,
+      "in_proof_body": true,
+      "in_type": false,
+      "passed": true
+    },
+    {
+      "target": "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table",
+      "target_module": "ConcernEmergence.PeriodicTable",
+      "dependency": "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table",
+      "dependency_module": "ScaleIrreducibility.PeriodicTable",
+      "in_value": true,
+      "in_proof_body": true,
+      "in_type": false,
+      "passed": true
+    }
+  ],
+  "axioms_by_module": {
+    "ConcernEmergence.Core": {
+      "theorems": 32,
+      "declarations": 85,
+      "with_axioms": {}
+    },
+    "ConcernEmergence.ScaleConcern": {
+      "theorems": 34,
+      "declarations": 99,
+      "with_axioms": {}
+    },
+    "ConcernEmergence.ContinuousPhase": {
+      "theorems": 42,
+      "declarations": 75,
+      "with_axioms": {
+        "ConcernEmergence.ContinuousPhase.geom_pow_eventually_lt": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.replicatorStep": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.replicatorStep_denom_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.replicatorStep_mem_Ioo": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.one_sub_replicatorStep": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.replicatorStep_sub_self": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.replicatorStep_odds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.replicatorStep_invOdds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.replicatorStep_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.replicatorStep_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.AssortmentParams": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.effectiveCoupling": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.effectiveCoupling_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.effectiveCoupling_le_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.wideReturn": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.narrowReturn": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.assortAdvantage": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.wideReturn_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.narrowReturn_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.wideReturn_sub_narrowReturn": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.assortStep": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.assortOrbit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.assortOrbit_mem_Ioo": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.assort_phase_drift_sign_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.subcritical_wide_concern_vanishes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.supercritical_wide_concern_invades_and_persists": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.subcriticalAssortWitness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.supercriticalAssortWitness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.assortment_phase_flip_witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.BistableSynergyParams": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.tippingPoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.tippingPoint_mem_Ioo": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.synergyWideReturn": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.synergyNarrowReturn": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.synergyWideReturn_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.synergyWideReturn_sub_narrowReturn": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.synergyStep": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.synergyOrbit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.synergyOrbit_mem_Ioo": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.bistable_critical_mass_phase_transition": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.bistable_hysteresis_irreversibility": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.bistableWitness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.hysteresisLowWitness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.hysteresisHighWitness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.bistable_rational_witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.geometricStreamValue": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.finiteGeometricStreamValue": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.finiteGeometricSum_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.DiscountParams": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.discountCrit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.discount_myopia_phase_threshold_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.oneway_downstream_no_discount_threshold": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.RealPositiveWeight": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.UniformlyTailMyopic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.l2_real_myopia_not_entails": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.minoritySafe": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.tvDist_bool_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.macroZeroHarmKernel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.safeHarmMicroKernel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.leakyHarmMicroKernel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.pushforward_id_bool": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.safeHarmApproxCondensation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.leakyHarmApproxCondensation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.approxCondensation_minority_harm_tube": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.fastSlow_concern_harm_tube": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.excess_harm_leakage_breaks_minority_protection_witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.leakyHarmOrbit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.leakyHarmOrbit_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.paramLeakyHarmKernel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.paramLeakyHarmKernel_orbit_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.iterKernel_reach": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.harm_leakage_safe_of_le_one_eighth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.harm_leakage_strictly_breaches_of_gt_one_eighth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.ContinuousPhase.paramLeakyHarmKernel_viability_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "ConcernEmergence.QuantumConcern": {
+      "theorems": 15,
+      "declarations": 28,
+      "with_axioms": {
+        "ConcernEmergence.QuantumConcern.QuantumConcernStage": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.QuantumConcernStage.harmExpect": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.QuantumConcernStage.safeState": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.QuantumConcernPullback": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.quantumConcernPullback_preserves_safety": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.stageCommutantConcernStage": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.stageWidenedConcernStage": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.stageCommutantConcernPullback": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.quantumConcernStage_commutant_blind_then_healed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.towerLocalPauliXProj": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.towerLocalPauliXProj_mem_stageAlg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.towerLocalPauliXProj_isOrthoProjFamily": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.stageTwoEntityCareStage": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.bellEntangledConcernStage": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.quantumConcernStage_bell_entangled_entity_irreducible": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.concernSectorOp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.concernSectorOp_mem_stageCenter": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.concernSectorOp_mem_stageAlg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.l3_tower_concern_sector_growth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.l3_commutant_blind_concern_healed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.l3_commutant_blind_concern_healed_strict": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.l2_classical_concern_widening_nondisturbing": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.l3_noncommuting_care_disturbance_wall": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.l3_entangled_relational_concern_wall": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.QuantumConcern.l3_concern_commutative_recovers_classical": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "ConcernEmergence.PeriodicTable": {
+      "theorems": 16,
+      "declarations": 36,
+      "with_axioms": {
+        "ConcernEmergence.PeriodicTable.w3MacroBlockEquiv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.instFintypeW3MacroBlock": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.w3_l1_to_l2_harm_condensation_instantiation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.w3Closed_exact_commutation_and_lumpable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.w2ToggleMacroConcernObs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.lazyStepKernel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.lazyStepKernel_pushforward": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.w2ToggleLazyApproxCondensation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.stageSectorUnitVec": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.stageSectorUnitVec_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.stageSectorPureState": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.edgeLaw_stageSectorPureState": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.w2ToggleL3StateOf": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.pushforward_equiv_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.w2Toggle_l3_edgeLaw_matches_lazy_condensation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.CoupledThreeLayerCoreWitness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.CoupledThreeLayerCoreLaw": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.canonicalCoupledThreeLayerCoreWitness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.coupledThreeLayerCoreLaw_inhabited": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.canonicalDiscountParams": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.ConcernPhaseRegimeBundle": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.ConcernPhaseRegimeBundleLaw": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.canonicalConcernPhaseRegimeBundle": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.concernPhaseRegimeBundleLaw_inhabited": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.concernEmergence_three_layer_combined_firewall": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.concernEmergence_multi_dim_firewall": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.concernEmergence_canonical_three_layer_firewall": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "ConcernEmergence": {
+      "theorems": 0,
+      "declarations": 0,
+      "with_axioms": {}
+    }
+  }
+}

@@ -354,6 +354,20 @@
       "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
       "checker": "constructive-synthesis/check_constructive_synthesis.py",
       "record": "generative-viability-core"
+    },
+    {
+      "module": "ConcernEmergence",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "concern-emergence-and-open-ontology-phases",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "concern-emergence/ConcernEmergence.lean",
+      "receipt": "concern-emergence/concern-emergence-verification.json",
+      "checker": "concern-emergence/check_concern_emergence.py",
+      "record": "concern-emergence-and-open-ontology-phases"
     }
   ]
 }

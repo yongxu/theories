@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2492,
-    "distinct_byte_contents": 2086,
+    "lean_paths": 2498,
+    "distinct_byte_contents": 2092,
     "byte_identical_duplicate_groups": 137,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1305,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1148
+      "working-source": 1154
     },
-    "working_named_theorem_lemma_occurrences": 37031,
-    "working_explicit_named_declaration_occurrences": 55550,
+    "working_named_theorem_lemma_occurrences": 37170,
+    "working_explicit_named_declaration_occurrences": 55870,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 456,
-      "becoming-periphery": 68,
+      "becoming-periphery": 74,
       "becoming-ring": 18,
       "concern": 15,
       "core": 149,
@@ -9343,6 +9343,7 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/evidence/REVIEW-RFM2-COLDREAD.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/evidence/REVIEW-ROUND2.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/evidence/REVIEW-TEXTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
         "theories/becoming/history/ARGUMENTS-M-Z-2026-10-08.md",
         "theories/becoming/history/THE-THEORY-OF-BECOMING-REFERENCE.md"
       ],
@@ -17231,6 +17232,75 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence.lean",
+      "sha256": "dc037d593d3eb2a609ab6e5fae02e3bb19798e3f050385b4cebf2d36fbd9d8aa",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
+      "direct_documentation_links_from": [
+        "RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ContinuousPhase.lean",
+      "sha256": "53f7d77bd463f97711f8bd57e514ea8ed63cb68c98298197e5f520df94c293b5",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/Core.lean",
+      "sha256": "1bcb2fc6acc18c76e6a5699f54d50141de32edd8fb96a4bde5f235baa427a361",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/PeriodicTable.lean",
+      "sha256": "51dc2327b10bb4de0156eb1beef3a4aecd68d36986c307dbb742bb40f33f7b1e",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/QuantumConcern.lean",
+      "sha256": "3583423006fdc61ec87faeb823732b57a8b56f4389de82f609b9ae9e74cc61a4",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ScaleConcern.lean",
+      "sha256": "e2051a78bad3365ebf492e188ae072b255134435b91b44ea5032c49f6bff6ddd",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
+      "direct_documentation_links_from": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/conditional/RenewalExamples.lean",
       "sha256": "9c65d7d04a722b950746258d5c1deee3b36e5ccfe9a412f80c93e12d1cc0c816",
       "role": "working-source",
@@ -20160,6 +20230,7 @@
         "RESULTS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u6-2026-11-24/NOTE.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
@@ -20391,6 +20462,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
@@ -22714,6 +22786,7 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md"
@@ -96508,6 +96581,545 @@
       },
       "print_axioms_commands": 0
     },
+    "1bcb2fc6acc18c76e6a5699f54d50141de32edd8fb96a4bde5f235baa427a361": {
+      "byte_size": 116533,
+      "line_count": 2067,
+      "imports": [
+        "OpenOntology.Core",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.EndogenousOrder",
+        "Becoming.DownstreamConcernAndMediatedReturn",
+        "Becoming.ScopeDynamics",
+        "GenerativeViability.LoveField"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "natMin",
+          "qualified_name_hint": "ConcernEmergence.natMin",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "natMin_le_left",
+          "qualified_name_hint": "ConcernEmergence.natMin_le_left",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "natMin_le_right",
+          "qualified_name_hint": "ConcernEmergence.natMin_le_right",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "le_natMin",
+          "qualified_name_hint": "ConcernEmergence.le_natMin",
+          "line": 101
+        },
+        {
+          "kind": "structure",
+          "name": "ConcernStage",
+          "qualified_name_hint": "ConcernEmergence.ConcernStage",
+          "line": 116
+        },
+        {
+          "kind": "def",
+          "name": "NonConstantHarmPredicate",
+          "qualified_name_hint": "ConcernEmergence.NonConstantHarmPredicate",
+          "line": 130
+        },
+        {
+          "kind": "def",
+          "name": "OpenLoopHarmableEntity",
+          "qualified_name_hint": "ConcernEmergence.OpenLoopHarmableEntity",
+          "line": 138
+        },
+        {
+          "kind": "structure",
+          "name": "ConcernPullback",
+          "qualified_name_hint": "ConcernEmergence.ConcernPullback",
+          "line": 156
+        },
+        {
+          "kind": "def",
+          "name": "ConcernPullback.refl",
+          "qualified_name_hint": "ConcernEmergence.ConcernPullback.refl",
+          "line": 170
+        },
+        {
+          "kind": "def",
+          "name": "ConcernPullback.comp",
+          "qualified_name_hint": "ConcernEmergence.ConcernPullback.comp",
+          "line": 180
+        },
+        {
+          "kind": "structure",
+          "name": "ConcernHandoff",
+          "qualified_name_hint": "ConcernEmergence.ConcernHandoff",
+          "line": 201
+        },
+        {
+          "kind": "structure",
+          "name": "UnanchoredConcernHandoff",
+          "qualified_name_hint": "ConcernEmergence.UnanchoredConcernHandoff",
+          "line": 208
+        },
+        {
+          "kind": "def",
+          "name": "ConcernSealing",
+          "qualified_name_hint": "ConcernEmergence.ConcernSealing",
+          "line": 214
+        },
+        {
+          "kind": "inductive",
+          "name": "OpenConcernChain",
+          "qualified_name_hint": "ConcernEmergence.OpenConcernChain",
+          "line": 220
+        },
+        {
+          "kind": "def",
+          "name": "OpenConcernChain.toOpenChain",
+          "qualified_name_hint": "ConcernEmergence.OpenConcernChain.toOpenChain",
+          "line": 234
+        },
+        {
+          "kind": "def",
+          "name": "OpenConcernChain.pullback",
+          "qualified_name_hint": "ConcernEmergence.OpenConcernChain.pullback",
+          "line": 241
+        },
+        {
+          "kind": "theorem",
+          "name": "OpenConcernChain.pullback_base_eq",
+          "qualified_name_hint": "ConcernEmergence.OpenConcernChain.pullback_base_eq",
+          "line": 248
+        },
+        {
+          "kind": "theorem",
+          "name": "concernHandoff_preserves_concern_obligations",
+          "qualified_name_hint": "ConcernEmergence.concernHandoff_preserves_concern_obligations",
+          "line": 265
+        },
+        {
+          "kind": "theorem",
+          "name": "openConcernChain_preserves_concern_and_kernel",
+          "qualified_name_hint": "ConcernEmergence.openConcernChain_preserves_concern_and_kernel",
+          "line": 317
+        },
+        {
+          "kind": "theorem",
+          "name": "openConcernChain_non_sealing_next_entry",
+          "qualified_name_hint": "ConcernEmergence.openConcernChain_non_sealing_next_entry",
+          "line": 354
+        },
+        {
+          "kind": "abbrev",
+          "name": "overdraftConcernStage",
+          "qualified_name_hint": "ConcernEmergence.overdraftConcernStage",
+          "line": 385
+        },
+        {
+          "kind": "theorem",
+          "name": "concern_switchover_overdraft_rejected",
+          "qualified_name_hint": "ConcernEmergence.concern_switchover_overdraft_rejected",
+          "line": 398
+        },
+        {
+          "kind": "inductive",
+          "name": "W1Entity",
+          "qualified_name_hint": "ConcernEmergence.W1Entity",
+          "line": 408
+        },
+        {
+          "kind": "inductive",
+          "name": "W1Act",
+          "qualified_name_hint": "ConcernEmergence.W1Act",
+          "line": 413
+        },
+        {
+          "kind": "def",
+          "name": "w1Step",
+          "qualified_name_hint": "ConcernEmergence.w1Step",
+          "line": 420
+        },
+        {
+          "kind": "def",
+          "name": "w1BaseStage",
+          "qualified_name_hint": "ConcernEmergence.w1BaseStage",
+          "line": 427
+        },
+        {
+          "kind": "theorem",
+          "name": "w1BaseStage_kernel",
+          "qualified_name_hint": "ConcernEmergence.w1BaseStage_kernel",
+          "line": 452
+        },
+        {
+          "kind": "def",
+          "name": "w1AmnesicStage",
+          "qualified_name_hint": "ConcernEmergence.w1AmnesicStage",
+          "line": 482
+        },
+        {
+          "kind": "def",
+          "name": "w1WireheadStage",
+          "qualified_name_hint": "ConcernEmergence.w1WireheadStage",
+          "line": 510
+        },
+        {
+          "kind": "theorem",
+          "name": "w1Neglect_kernel_cert",
+          "qualified_name_hint": "ConcernEmergence.w1Neglect_kernel_cert",
+          "line": 536
+        },
+        {
+          "kind": "theorem",
+          "name": "unanchored_amnesia_abandons_dependent",
+          "qualified_name_hint": "ConcernEmergence.unanchored_amnesia_abandons_dependent",
+          "line": 551
+        },
+        {
+          "kind": "theorem",
+          "name": "unanchored_wireheading_lowers_entity_floor",
+          "qualified_name_hint": "ConcernEmergence.unanchored_wireheading_lowers_entity_floor",
+          "line": 576
+        },
+        {
+          "kind": "theorem",
+          "name": "anchored_concernHandoff_rejects_amnesia",
+          "qualified_name_hint": "ConcernEmergence.anchored_concernHandoff_rejects_amnesia",
+          "line": 600
+        },
+        {
+          "kind": "theorem",
+          "name": "anchored_concernHandoff_rejects_wireheading",
+          "qualified_name_hint": "ConcernEmergence.anchored_concernHandoff_rejects_wireheading",
+          "line": 625
+        },
+        {
+          "kind": "def",
+          "name": "w1RelabelStage",
+          "qualified_name_hint": "ConcernEmergence.w1RelabelStage",
+          "line": 647
+        },
+        {
+          "kind": "def",
+          "name": "w1RelabelProbeBStage",
+          "qualified_name_hint": "ConcernEmergence.w1RelabelProbeBStage",
+          "line": 674
+        },
+        {
+          "kind": "theorem",
+          "name": "w1RelabelProbeB_admissible_baseHandoff",
+          "qualified_name_hint": "ConcernEmergence.w1RelabelProbeB_admissible_baseHandoff",
+          "line": 689
+        },
+        {
+          "kind": "theorem",
+          "name": "anchored_concernHandoff_rejects_relabel_probeB",
+          "qualified_name_hint": "ConcernEmergence.anchored_concernHandoff_rejects_relabel_probeB",
+          "line": 724
+        },
+        {
+          "kind": "theorem",
+          "name": "w1RelabelStage_admits_diagonal_proj_without_rule2_grounding",
+          "qualified_name_hint": "ConcernEmergence.w1RelabelStage_admits_diagonal_proj_without_rule2_grounding",
+          "line": 740
+        },
+        {
+          "kind": "def",
+          "name": "w1AliasCollapseStage",
+          "qualified_name_hint": "ConcernEmergence.w1AliasCollapseStage",
+          "line": 775
+        },
+        {
+          "kind": "theorem",
+          "name": "anchored_concernHandoff_rejects_entity_aliasing",
+          "qualified_name_hint": "ConcernEmergence.anchored_concernHandoff_rejects_entity_aliasing",
+          "line": 789
+        },
+        {
+          "kind": "inductive",
+          "name": "W1TripleEntity",
+          "qualified_name_hint": "ConcernEmergence.W1TripleEntity",
+          "line": 805
+        },
+        {
+          "kind": "inductive",
+          "name": "W1TripleAct",
+          "qualified_name_hint": "ConcernEmergence.W1TripleAct",
+          "line": 811
+        },
+        {
+          "kind": "def",
+          "name": "w1TripleStep",
+          "qualified_name_hint": "ConcernEmergence.w1TripleStep",
+          "line": 820
+        },
+        {
+          "kind": "def",
+          "name": "w1TripleStage",
+          "qualified_name_hint": "ConcernEmergence.w1TripleStage",
+          "line": 828
+        },
+        {
+          "kind": "theorem",
+          "name": "w1TripleStage_kernel",
+          "qualified_name_hint": "ConcernEmergence.w1TripleStage_kernel",
+          "line": 867
+        },
+        {
+          "kind": "theorem",
+          "name": "w1_independent_reserve_entity_expansion",
+          "qualified_name_hint": "ConcernEmergence.w1_independent_reserve_entity_expansion",
+          "line": 903
+        },
+        {
+          "kind": "theorem",
+          "name": "endogenous_concern_widening_phase_transition",
+          "qualified_name_hint": "ConcernEmergence.endogenous_concern_widening_phase_transition",
+          "line": 958
+        },
+        {
+          "kind": "theorem",
+          "name": "greedy_multi_entity_concern_barrier",
+          "qualified_name_hint": "ConcernEmergence.greedy_multi_entity_concern_barrier",
+          "line": 1067
+        },
+        {
+          "kind": "theorem",
+          "name": "hard_one_way_downstream_not_entails_wall",
+          "qualified_name_hint": "ConcernEmergence.hard_one_way_downstream_not_entails_wall",
+          "line": 1147
+        },
+        {
+          "kind": "def",
+          "name": "adjoinConcernStage",
+          "qualified_name_hint": "ConcernEmergence.adjoinConcernStage",
+          "line": 1202
+        },
+        {
+          "kind": "def",
+          "name": "adjoinConcernPullback",
+          "qualified_name_hint": "ConcernEmergence.adjoinConcernPullback",
+          "line": 1235
+        },
+        {
+          "kind": "theorem",
+          "name": "open_concern_universal_non_sealing",
+          "qualified_name_hint": "ConcernEmergence.open_concern_universal_non_sealing",
+          "line": 1265
+        },
+        {
+          "kind": "def",
+          "name": "adjoinCareConcernStage",
+          "qualified_name_hint": "ConcernEmergence.adjoinCareConcernStage",
+          "line": 1307
+        },
+        {
+          "kind": "def",
+          "name": "adjoinCareConcernPullback",
+          "qualified_name_hint": "ConcernEmergence.adjoinCareConcernPullback",
+          "line": 1359
+        },
+        {
+          "kind": "theorem",
+          "name": "reserve_coupled_circle_expansion_handoff",
+          "qualified_name_hint": "ConcernEmergence.reserve_coupled_circle_expansion_handoff",
+          "line": 1393
+        },
+        {
+          "kind": "def",
+          "name": "concernTowerStage",
+          "qualified_name_hint": "ConcernEmergence.concernTowerStage",
+          "line": 1448
+        },
+        {
+          "kind": "def",
+          "name": "concernTowerStepPullback",
+          "qualified_name_hint": "ConcernEmergence.concernTowerStepPullback",
+          "line": 1458
+        },
+        {
+          "kind": "def",
+          "name": "concernTowerStepHandoff",
+          "qualified_name_hint": "ConcernEmergence.concernTowerStepHandoff",
+          "line": 1481
+        },
+        {
+          "kind": "def",
+          "name": "concernTowerChain",
+          "qualified_name_hint": "ConcernEmergence.concernTowerChain",
+          "line": 1490
+        },
+        {
+          "kind": "theorem",
+          "name": "concern_tower_exceeds_every_fixed_circle",
+          "qualified_name_hint": "ConcernEmergence.concern_tower_exceeds_every_fixed_circle",
+          "line": 1502
+        },
+        {
+          "kind": "def",
+          "name": "diagHarmExtendStage",
+          "qualified_name_hint": "ConcernEmergence.diagHarmExtendStage",
+          "line": 1538
+        },
+        {
+          "kind": "def",
+          "name": "diagHarmExtendPullback",
+          "qualified_name_hint": "ConcernEmergence.diagHarmExtendPullback",
+          "line": 1549
+        },
+        {
+          "kind": "theorem",
+          "name": "concern_diagonal_escapes_fixed_live_context",
+          "qualified_name_hint": "ConcernEmergence.concern_diagonal_escapes_fixed_live_context",
+          "line": 1565
+        },
+        {
+          "kind": "inductive",
+          "name": "LadderRung",
+          "qualified_name_hint": "ConcernEmergence.LadderRung",
+          "line": 1580
+        },
+        {
+          "kind": "def",
+          "name": "ladderRungConcerned",
+          "qualified_name_hint": "ConcernEmergence.ladderRungConcerned",
+          "line": 1589
+        },
+        {
+          "kind": "def",
+          "name": "ladderStep",
+          "qualified_name_hint": "ConcernEmergence.ladderStep",
+          "line": 1602
+        },
+        {
+          "kind": "def",
+          "name": "ladderOpenProc",
+          "qualified_name_hint": "ConcernEmergence.ladderOpenProc",
+          "line": 1609
+        },
+        {
+          "kind": "def",
+          "name": "ladderConcernStage",
+          "qualified_name_hint": "ConcernEmergence.ladderConcernStage",
+          "line": 1614
+        },
+        {
+          "kind": "theorem",
+          "name": "ladderConcernStage_kernel",
+          "qualified_name_hint": "ConcernEmergence.ladderConcernStage_kernel",
+          "line": 1699
+        },
+        {
+          "kind": "def",
+          "name": "ladderPullback12",
+          "qualified_name_hint": "ConcernEmergence.ladderPullback12",
+          "line": 1728
+        },
+        {
+          "kind": "def",
+          "name": "ladderPullback24",
+          "qualified_name_hint": "ConcernEmergence.ladderPullback24",
+          "line": 1741
+        },
+        {
+          "kind": "def",
+          "name": "ladderPullback45",
+          "qualified_name_hint": "ConcernEmergence.ladderPullback45",
+          "line": 1754
+        },
+        {
+          "kind": "def",
+          "name": "ladderHandoff12",
+          "qualified_name_hint": "ConcernEmergence.ladderHandoff12",
+          "line": 1767
+        },
+        {
+          "kind": "def",
+          "name": "ladderHandoff24",
+          "qualified_name_hint": "ConcernEmergence.ladderHandoff24",
+          "line": 1780
+        },
+        {
+          "kind": "def",
+          "name": "ladderHandoff45",
+          "qualified_name_hint": "ConcernEmergence.ladderHandoff45",
+          "line": 1793
+        },
+        {
+          "kind": "def",
+          "name": "ladderEscalationChain",
+          "qualified_name_hint": "ConcernEmergence.ladderEscalationChain",
+          "line": 1806
+        },
+        {
+          "kind": "theorem",
+          "name": "scope_ladder_concern_escalation",
+          "qualified_name_hint": "ConcernEmergence.scope_ladder_concern_escalation",
+          "line": 1828
+        },
+        {
+          "kind": "structure",
+          "name": "ConcernEmergenceWitness",
+          "qualified_name_hint": "ConcernEmergence.ConcernEmergenceWitness",
+          "line": 1933
+        },
+        {
+          "kind": "def",
+          "name": "GenuineConcernEmergenceLaw",
+          "qualified_name_hint": "ConcernEmergence.GenuineConcernEmergenceLaw",
+          "line": 1949
+        },
+        {
+          "kind": "def",
+          "name": "canonicalConcernWitness",
+          "qualified_name_hint": "ConcernEmergence.canonicalConcernWitness",
+          "line": 1965
+        },
+        {
+          "kind": "theorem",
+          "name": "genuineConcernEmergenceLaw_inhabited",
+          "qualified_name_hint": "ConcernEmergence.genuineConcernEmergenceLaw_inhabited",
+          "line": 1978
+        },
+        {
+          "kind": "def",
+          "name": "ConcernTowerLaw",
+          "qualified_name_hint": "ConcernEmergence.ConcernTowerLaw",
+          "line": 1993
+        },
+        {
+          "kind": "theorem",
+          "name": "concernTowerLaw_holds",
+          "qualified_name_hint": "ConcernEmergence.concernTowerLaw_holds",
+          "line": 2005
+        },
+        {
+          "kind": "theorem",
+          "name": "concernEmergence_evaluative_firewall",
+          "qualified_name_hint": "ConcernEmergence.concernEmergence_evaluative_firewall",
+          "line": 2017
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 41,
+        "inductive": 6,
+        "structure": 5,
+        "theorem": 32
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "1c0b8ba07bb5e726b594f89af4f99503b85f04c232c9e9998a14421214fab6e2": {
       "byte_size": 3532,
       "line_count": 89,
@@ -159030,6 +159642,205 @@
         "def": 14,
         "structure": 1,
         "theorem": 33
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "3583423006fdc61ec87faeb823732b57a8b56f4389de82f609b9ae9e74cc61a4": {
+      "byte_size": 65352,
+      "line_count": 1099,
+      "imports": [
+        "ConcernEmergence.ContinuousPhase",
+        "OpenOntology.OperatorTower",
+        "UniversalKernel",
+        "QuantumOperatorLayer.SubalgebraBoundary",
+        "QuantumOperatorLayer.IncompatibleObservables",
+        "QuantumOperatorLayer.BellBlindness",
+        "QuantumOperatorLayer.QuantumCommutativeBridge",
+        "QuantumOperatorLayer.EvaluativeFirewallBridge",
+        "GenerativeViability.DynamicSubalgebraBoundary",
+        "GenerativeViability.LoveFieldBridges",
+        "ScaleIrreducibility.OperatorBoundary",
+        "Mathlib.Algebra.Star.Subalgebra",
+        "Mathlib.LinearAlgebra.Matrix.Trace",
+        "Mathlib.LinearAlgebra.Matrix.Kronecker",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "QuantumConcernStage",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.QuantumConcernStage",
+          "line": 97
+        },
+        {
+          "kind": "def",
+          "name": "QuantumConcernStage.harmExpect",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.QuantumConcernStage.harmExpect",
+          "line": 105
+        },
+        {
+          "kind": "def",
+          "name": "QuantumConcernStage.safeState",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.QuantumConcernStage.safeState",
+          "line": 111
+        },
+        {
+          "kind": "structure",
+          "name": "QuantumConcernPullback",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.QuantumConcernPullback",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "quantumConcernPullback_preserves_safety",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.quantumConcernPullback_preserves_safety",
+          "line": 135
+        },
+        {
+          "kind": "inductive",
+          "name": "CommutantConcernEntity",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.CommutantConcernEntity",
+          "line": 145
+        },
+        {
+          "kind": "def",
+          "name": "stageCommutantConcernStage",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.stageCommutantConcernStage",
+          "line": 153
+        },
+        {
+          "kind": "def",
+          "name": "stageWidenedConcernStage",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.stageWidenedConcernStage",
+          "line": 161
+        },
+        {
+          "kind": "def",
+          "name": "stageCommutantConcernPullback",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.stageCommutantConcernPullback",
+          "line": 172
+        },
+        {
+          "kind": "theorem",
+          "name": "quantumConcernStage_commutant_blind_then_healed",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.quantumConcernStage_commutant_blind_then_healed",
+          "line": 203
+        },
+        {
+          "kind": "def",
+          "name": "towerLocalPauliXProj",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.towerLocalPauliXProj",
+          "line": 292
+        },
+        {
+          "kind": "theorem",
+          "name": "towerLocalPauliXProj_mem_stageAlg",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.towerLocalPauliXProj_mem_stageAlg",
+          "line": 295
+        },
+        {
+          "kind": "theorem",
+          "name": "towerLocalPauliXProj_isOrthoProjFamily",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.towerLocalPauliXProj_isOrthoProjFamily",
+          "line": 299
+        },
+        {
+          "kind": "def",
+          "name": "stageTwoEntityCareStage",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.stageTwoEntityCareStage",
+          "line": 361
+        },
+        {
+          "kind": "theorem",
+          "name": "quantumConcernStage_noncommuting_monitoring_harms_other",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
+          "line": 382
+        },
+        {
+          "kind": "def",
+          "name": "bellEntangledConcernStage",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.bellEntangledConcernStage",
+          "line": 603
+        },
+        {
+          "kind": "theorem",
+          "name": "quantumConcernStage_bell_entangled_entity_irreducible",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.quantumConcernStage_bell_entangled_entity_irreducible",
+          "line": 617
+        },
+        {
+          "kind": "def",
+          "name": "concernSectorOp",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.concernSectorOp",
+          "line": 687
+        },
+        {
+          "kind": "theorem",
+          "name": "concernSectorOp_mem_stageCenter",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.concernSectorOp_mem_stageCenter",
+          "line": 690
+        },
+        {
+          "kind": "theorem",
+          "name": "concernSectorOp_mem_stageAlg",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.concernSectorOp_mem_stageAlg",
+          "line": 694
+        },
+        {
+          "kind": "theorem",
+          "name": "l3_tower_concern_sector_growth",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.l3_tower_concern_sector_growth",
+          "line": 712
+        },
+        {
+          "kind": "theorem",
+          "name": "l3_commutant_blind_concern_healed",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.l3_commutant_blind_concern_healed",
+          "line": 768
+        },
+        {
+          "kind": "theorem",
+          "name": "l3_commutant_blind_concern_healed_strict",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.l3_commutant_blind_concern_healed_strict",
+          "line": 812
+        },
+        {
+          "kind": "theorem",
+          "name": "l2_classical_concern_widening_nondisturbing",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.l2_classical_concern_widening_nondisturbing",
+          "line": 834
+        },
+        {
+          "kind": "theorem",
+          "name": "l3_noncommuting_care_disturbance_wall",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.l3_noncommuting_care_disturbance_wall",
+          "line": 868
+        },
+        {
+          "kind": "theorem",
+          "name": "l3_entangled_relational_concern_wall",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.l3_entangled_relational_concern_wall",
+          "line": 981
+        },
+        {
+          "kind": "theorem",
+          "name": "l3_concern_commutative_recovers_classical",
+          "qualified_name_hint": "ConcernEmergence.QuantumConcern.l3_concern_commutative_recovers_classical",
+          "line": 1074
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "inductive": 1,
+        "structure": 2,
+        "theorem": 15
       },
       "textual_markers": {
         "sorry": [],
@@ -230032,6 +230843,240 @@
       },
       "print_axioms_commands": 22
     },
+    "51dc2327b10bb4de0156eb1beef3a4aecd68d36986c307dbb742bb40f33f7b1e": {
+      "byte_size": 97649,
+      "line_count": 1593,
+      "imports": [
+        "ConcernEmergence.Core",
+        "ConcernEmergence.ScaleConcern",
+        "ConcernEmergence.ContinuousPhase",
+        "ConcernEmergence.QuantumConcern",
+        "OpenOntology.PeriodicTable",
+        "ScaleIrreducibility.PeriodicTable",
+        "UniversalKernel",
+        "QuantumOperatorLayer.EvaluativeFirewallBridge",
+        "GenerativeViability.LoveFieldBridges"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "w3MacroBlockEquiv",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.w3MacroBlockEquiv",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "w3_l1_to_l2_harm_condensation_instantiation",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.w3_l1_to_l2_harm_condensation_instantiation",
+          "line": 128
+        },
+        {
+          "kind": "def",
+          "name": "w3ClosedMicroStep",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.w3ClosedMicroStep",
+          "line": 145
+        },
+        {
+          "kind": "def",
+          "name": "w3ClosedMacroStep",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.w3ClosedMacroStep",
+          "line": 150
+        },
+        {
+          "kind": "theorem",
+          "name": "w3Closed_exact_commutation_and_lumpable",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.w3Closed_exact_commutation_and_lumpable",
+          "line": 159
+        },
+        {
+          "kind": "def",
+          "name": "w2ToggleMicroStep",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.w2ToggleMicroStep",
+          "line": 204
+        },
+        {
+          "kind": "def",
+          "name": "w2ToggleMacroStep",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.w2ToggleMacroStep",
+          "line": 209
+        },
+        {
+          "kind": "def",
+          "name": "w2ToggleMacroConcernObs",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.w2ToggleMacroConcernObs",
+          "line": 214
+        },
+        {
+          "kind": "def",
+          "name": "lazyStepKernel",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.lazyStepKernel",
+          "line": 221
+        },
+        {
+          "kind": "theorem",
+          "name": "lazyStepKernel_pushforward",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.lazyStepKernel_pushforward",
+          "line": 231
+        },
+        {
+          "kind": "theorem",
+          "name": "w2Toggle_commutes",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.w2Toggle_commutes",
+          "line": 258
+        },
+        {
+          "kind": "theorem",
+          "name": "macroBlockFalse_ne_macroBlockTrue",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.macroBlockFalse_ne_macroBlockTrue",
+          "line": 266
+        },
+        {
+          "kind": "def",
+          "name": "w2ToggleLazyApproxCondensation",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.w2ToggleLazyApproxCondensation",
+          "line": 274
+        },
+        {
+          "kind": "def",
+          "name": "stageSectorUnitVec",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.stageSectorUnitVec",
+          "line": 308
+        },
+        {
+          "kind": "theorem",
+          "name": "stageSectorUnitVec_norm",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.stageSectorUnitVec_norm",
+          "line": 311
+        },
+        {
+          "kind": "def",
+          "name": "stageSectorPureState",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.stageSectorPureState",
+          "line": 320
+        },
+        {
+          "kind": "theorem",
+          "name": "edgeLaw_stageSectorPureState",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.edgeLaw_stageSectorPureState",
+          "line": 323
+        },
+        {
+          "kind": "def",
+          "name": "w2ToggleL3StateOf",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.w2ToggleL3StateOf",
+          "line": 345
+        },
+        {
+          "kind": "theorem",
+          "name": "pushforward_equiv_apply",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.pushforward_equiv_apply",
+          "line": 354
+        },
+        {
+          "kind": "theorem",
+          "name": "w2Toggle_l3_edgeLaw_matches_lazy_condensation",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.w2Toggle_l3_edgeLaw_matches_lazy_condensation",
+          "line": 369
+        },
+        {
+          "kind": "structure",
+          "name": "CoupledThreeLayerCoreWitness",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.CoupledThreeLayerCoreWitness",
+          "line": 461
+        },
+        {
+          "kind": "def",
+          "name": "CoupledThreeLayerCoreLaw",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.CoupledThreeLayerCoreLaw",
+          "line": 500
+        },
+        {
+          "kind": "def",
+          "name": "canonicalCoupledThreeLayerCoreWitness",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.canonicalCoupledThreeLayerCoreWitness",
+          "line": 559
+        },
+        {
+          "kind": "theorem",
+          "name": "coupledThreeLayerCoreLaw_inhabited",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.coupledThreeLayerCoreLaw_inhabited",
+          "line": 571
+        },
+        {
+          "kind": "def",
+          "name": "canonicalDiscountParams",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.canonicalDiscountParams",
+          "line": 680
+        },
+        {
+          "kind": "structure",
+          "name": "ConcernPhaseRegimeBundle",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.ConcernPhaseRegimeBundle",
+          "line": 697
+        },
+        {
+          "kind": "def",
+          "name": "ConcernPhaseRegimeBundleLaw",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.ConcernPhaseRegimeBundleLaw",
+          "line": 728
+        },
+        {
+          "kind": "def",
+          "name": "canonicalConcernPhaseRegimeBundle",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.canonicalConcernPhaseRegimeBundle",
+          "line": 829
+        },
+        {
+          "kind": "theorem",
+          "name": "concernPhaseRegimeBundleLaw_inhabited",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.concernPhaseRegimeBundleLaw_inhabited",
+          "line": 845
+        },
+        {
+          "kind": "theorem",
+          "name": "concernEmergence_three_layer_combined_firewall",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.concernEmergence_three_layer_combined_firewall",
+          "line": 923
+        },
+        {
+          "kind": "theorem",
+          "name": "concernEmergence_multi_dim_firewall",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.concernEmergence_multi_dim_firewall",
+          "line": 1001
+        },
+        {
+          "kind": "theorem",
+          "name": "concernEmergence_coupled_firewall_of_independent",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.concernEmergence_coupled_firewall_of_independent",
+          "line": 1121
+        },
+        {
+          "kind": "theorem",
+          "name": "concernEmergence_canonical_three_layer_firewall",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.concernEmergence_canonical_three_layer_firewall",
+          "line": 1146
+        },
+        {
+          "kind": "theorem",
+          "name": "concern_emergence_periodic_table",
+          "qualified_name_hint": "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table",
+          "line": 1268
+        }
+      ],
+      "declaration_counts": {
+        "def": 16,
+        "structure": 2,
+        "theorem": 16
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "521a9885263580e5ee78d49a1e76d0f7d5c102cd66dbe6a7564a86e09cf19683": {
       "byte_size": 14824,
       "line_count": 260,
@@ -233929,6 +234974,487 @@
         "unsafe": []
       },
       "print_axioms_commands": 39
+    },
+    "53f7d77bd463f97711f8bd57e514ea8ed63cb68c98298197e5f520df94c293b5": {
+      "byte_size": 84032,
+      "line_count": 1581,
+      "imports": [
+        "OpenOntology.ContinuousCondensation",
+        "UniversalKernel.Base",
+        "UniversalKernel.UniversalLaws",
+        "ObservationalFidelity",
+        "Becoming.EvaluativeIndependence",
+        "GenerativeViability.ContinuousFEPBridge",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Data.Real.Archimedean",
+        "Mathlib.Algebra.BigOperators.Field",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "geom_pow_eventually_lt",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.geom_pow_eventually_lt",
+          "line": 95
+        },
+        {
+          "kind": "def",
+          "name": "replicatorStep",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.replicatorStep",
+          "line": 156
+        },
+        {
+          "kind": "theorem",
+          "name": "replicatorStep_denom_pos",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.replicatorStep_denom_pos",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "replicatorStep_mem_Ioo",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.replicatorStep_mem_Ioo",
+          "line": 170
+        },
+        {
+          "kind": "theorem",
+          "name": "one_sub_replicatorStep",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.one_sub_replicatorStep",
+          "line": 181
+        },
+        {
+          "kind": "theorem",
+          "name": "replicatorStep_sub_self",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.replicatorStep_sub_self",
+          "line": 187
+        },
+        {
+          "kind": "theorem",
+          "name": "replicatorStep_odds",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.replicatorStep_odds",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "replicatorStep_invOdds",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.replicatorStep_invOdds",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "replicatorStep_zero",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.replicatorStep_zero",
+          "line": 210
+        },
+        {
+          "kind": "theorem",
+          "name": "replicatorStep_one",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.replicatorStep_one",
+          "line": 215
+        },
+        {
+          "kind": "structure",
+          "name": "AssortmentParams",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.AssortmentParams",
+          "line": 225
+        },
+        {
+          "kind": "def",
+          "name": "effectiveCoupling",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.effectiveCoupling",
+          "line": 241
+        },
+        {
+          "kind": "theorem",
+          "name": "effectiveCoupling_nonneg",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.effectiveCoupling_nonneg",
+          "line": 244
+        },
+        {
+          "kind": "theorem",
+          "name": "effectiveCoupling_le_one",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.effectiveCoupling_le_one",
+          "line": 249
+        },
+        {
+          "kind": "def",
+          "name": "wideReturn",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.wideReturn",
+          "line": 255
+        },
+        {
+          "kind": "def",
+          "name": "narrowReturn",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.narrowReturn",
+          "line": 259
+        },
+        {
+          "kind": "def",
+          "name": "assortAdvantage",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.assortAdvantage",
+          "line": 263
+        },
+        {
+          "kind": "theorem",
+          "name": "wideReturn_pos",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.wideReturn_pos",
+          "line": 266
+        },
+        {
+          "kind": "theorem",
+          "name": "narrowReturn_pos",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.narrowReturn_pos",
+          "line": 275
+        },
+        {
+          "kind": "theorem",
+          "name": "wideReturn_sub_narrowReturn",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.wideReturn_sub_narrowReturn",
+          "line": 283
+        },
+        {
+          "kind": "def",
+          "name": "assortStep",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.assortStep",
+          "line": 289
+        },
+        {
+          "kind": "def",
+          "name": "assortOrbit",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.assortOrbit",
+          "line": 293
+        },
+        {
+          "kind": "theorem",
+          "name": "assortOrbit_mem_Ioo",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.assortOrbit_mem_Ioo",
+          "line": 297
+        },
+        {
+          "kind": "theorem",
+          "name": "assort_phase_drift_sign_iff",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.assort_phase_drift_sign_iff",
+          "line": 307
+        },
+        {
+          "kind": "theorem",
+          "name": "subcritical_wide_concern_vanishes",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.subcritical_wide_concern_vanishes",
+          "line": 341
+        },
+        {
+          "kind": "theorem",
+          "name": "supercritical_wide_concern_invades_and_persists",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.supercritical_wide_concern_invades_and_persists",
+          "line": 419
+        },
+        {
+          "kind": "def",
+          "name": "subcriticalAssortWitness",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.subcriticalAssortWitness",
+          "line": 506
+        },
+        {
+          "kind": "def",
+          "name": "supercriticalAssortWitness",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.supercriticalAssortWitness",
+          "line": 522
+        },
+        {
+          "kind": "theorem",
+          "name": "assortment_phase_flip_witness",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.assortment_phase_flip_witness",
+          "line": 540
+        },
+        {
+          "kind": "structure",
+          "name": "BistableSynergyParams",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.BistableSynergyParams",
+          "line": 579
+        },
+        {
+          "kind": "def",
+          "name": "tippingPoint",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.tippingPoint",
+          "line": 592
+        },
+        {
+          "kind": "theorem",
+          "name": "tippingPoint_mem_Ioo",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.tippingPoint_mem_Ioo",
+          "line": 595
+        },
+        {
+          "kind": "def",
+          "name": "synergyWideReturn",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.synergyWideReturn",
+          "line": 601
+        },
+        {
+          "kind": "def",
+          "name": "synergyNarrowReturn",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.synergyNarrowReturn",
+          "line": 605
+        },
+        {
+          "kind": "theorem",
+          "name": "synergyWideReturn_pos",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.synergyWideReturn_pos",
+          "line": 608
+        },
+        {
+          "kind": "theorem",
+          "name": "synergyWideReturn_sub_narrowReturn",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.synergyWideReturn_sub_narrowReturn",
+          "line": 614
+        },
+        {
+          "kind": "def",
+          "name": "synergyStep",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.synergyStep",
+          "line": 621
+        },
+        {
+          "kind": "def",
+          "name": "synergyOrbit",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.synergyOrbit",
+          "line": 625
+        },
+        {
+          "kind": "theorem",
+          "name": "synergyOrbit_mem_Ioo",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.synergyOrbit_mem_Ioo",
+          "line": 629
+        },
+        {
+          "kind": "theorem",
+          "name": "bistable_critical_mass_phase_transition",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.bistable_critical_mass_phase_transition",
+          "line": 642
+        },
+        {
+          "kind": "theorem",
+          "name": "bistable_hysteresis_irreversibility",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.bistable_hysteresis_irreversibility",
+          "line": 839
+        },
+        {
+          "kind": "def",
+          "name": "bistableWitness",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.bistableWitness",
+          "line": 877
+        },
+        {
+          "kind": "def",
+          "name": "hysteresisLowWitness",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.hysteresisLowWitness",
+          "line": 890
+        },
+        {
+          "kind": "def",
+          "name": "hysteresisHighWitness",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.hysteresisHighWitness",
+          "line": 903
+        },
+        {
+          "kind": "theorem",
+          "name": "bistable_rational_witness",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.bistable_rational_witness",
+          "line": 919
+        },
+        {
+          "kind": "def",
+          "name": "geometricStreamValue",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.geometricStreamValue",
+          "line": 957
+        },
+        {
+          "kind": "def",
+          "name": "finiteGeometricStreamValue",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.finiteGeometricStreamValue",
+          "line": 961
+        },
+        {
+          "kind": "theorem",
+          "name": "finiteGeometricSum_eq",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.finiteGeometricSum_eq",
+          "line": 964
+        },
+        {
+          "kind": "structure",
+          "name": "DiscountParams",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.DiscountParams",
+          "line": 978
+        },
+        {
+          "kind": "def",
+          "name": "discountCrit",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.discountCrit",
+          "line": 985
+        },
+        {
+          "kind": "theorem",
+          "name": "discount_myopia_phase_threshold_iff",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.discount_myopia_phase_threshold_iff",
+          "line": 993
+        },
+        {
+          "kind": "theorem",
+          "name": "oneway_downstream_no_discount_threshold",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.oneway_downstream_no_discount_threshold",
+          "line": 1063
+        },
+        {
+          "kind": "def",
+          "name": "RealPositiveWeight",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.RealPositiveWeight",
+          "line": 1077
+        },
+        {
+          "kind": "def",
+          "name": "UniformlyTailMyopic",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.UniformlyTailMyopic",
+          "line": 1082
+        },
+        {
+          "kind": "theorem",
+          "name": "l2_real_myopia_not_entails",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.l2_real_myopia_not_entails",
+          "line": 1095
+        },
+        {
+          "kind": "def",
+          "name": "minoritySafe",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.minoritySafe",
+          "line": 1170
+        },
+        {
+          "kind": "theorem",
+          "name": "tvDist_bool_eq",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.tvDist_bool_eq",
+          "line": 1174
+        },
+        {
+          "kind": "def",
+          "name": "macroZeroHarmKernel",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.macroZeroHarmKernel",
+          "line": 1186
+        },
+        {
+          "kind": "def",
+          "name": "safeHarmMicroKernel",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.safeHarmMicroKernel",
+          "line": 1191
+        },
+        {
+          "kind": "def",
+          "name": "leakyHarmMicroKernel",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.leakyHarmMicroKernel",
+          "line": 1198
+        },
+        {
+          "kind": "theorem",
+          "name": "pushforward_id_bool",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.pushforward_id_bool",
+          "line": 1204
+        },
+        {
+          "kind": "def",
+          "name": "safeHarmApproxCondensation",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.safeHarmApproxCondensation",
+          "line": 1210
+        },
+        {
+          "kind": "def",
+          "name": "leakyHarmApproxCondensation",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.leakyHarmApproxCondensation",
+          "line": 1233
+        },
+        {
+          "kind": "theorem",
+          "name": "approxCondensation_minority_harm_tube",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.approxCondensation_minority_harm_tube",
+          "line": 1261
+        },
+        {
+          "kind": "theorem",
+          "name": "fastSlow_concern_harm_tube",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.fastSlow_concern_harm_tube",
+          "line": 1326
+        },
+        {
+          "kind": "theorem",
+          "name": "excess_harm_leakage_breaks_minority_protection_witness",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.excess_harm_leakage_breaks_minority_protection_witness",
+          "line": 1361
+        },
+        {
+          "kind": "def",
+          "name": "leakyHarmOrbit",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.leakyHarmOrbit",
+          "line": 1456
+        },
+        {
+          "kind": "theorem",
+          "name": "leakyHarmOrbit_eq",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.leakyHarmOrbit_eq",
+          "line": 1461
+        },
+        {
+          "kind": "def",
+          "name": "paramLeakyHarmKernel",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.paramLeakyHarmKernel",
+          "line": 1471
+        },
+        {
+          "kind": "theorem",
+          "name": "paramLeakyHarmKernel_orbit_eq",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.paramLeakyHarmKernel_orbit_eq",
+          "line": 1482
+        },
+        {
+          "kind": "theorem",
+          "name": "iterKernel_reach",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.iterKernel_reach",
+          "line": 1504
+        },
+        {
+          "kind": "theorem",
+          "name": "harm_leakage_safe_of_le_one_eighth",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.harm_leakage_safe_of_le_one_eighth",
+          "line": 1514
+        },
+        {
+          "kind": "theorem",
+          "name": "harm_leakage_strictly_breaches_of_gt_one_eighth",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.harm_leakage_strictly_breaches_of_gt_one_eighth",
+          "line": 1523
+        },
+        {
+          "kind": "theorem",
+          "name": "harm_leakage_threshold_sharp_iff",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff",
+          "line": 1540
+        },
+        {
+          "kind": "theorem",
+          "name": "paramLeakyHarmKernel_viability_iff",
+          "qualified_name_hint": "ConcernEmergence.ContinuousPhase.paramLeakyHarmKernel_viability_iff",
+          "line": 1558
+        }
+      ],
+      "declaration_counts": {
+        "def": 30,
+        "structure": 3,
+        "theorem": 42
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "5434c9b5582cd235317ed0f8675107bd2221c3460c9d7bea2944d04bf1f1aa57": {
       "byte_size": 1506,
@@ -565203,6 +566729,27 @@
       },
       "print_axioms_commands": 0
     },
+    "dc037d593d3eb2a609ab6e5fae02e3bb19798e3f050385b4cebf2d36fbd9d8aa": {
+      "byte_size": 985,
+      "line_count": 18,
+      "imports": [
+        "ConcernEmergence.Core",
+        "ConcernEmergence.ScaleConcern",
+        "ConcernEmergence.ContinuousPhase",
+        "ConcernEmergence.QuantumConcern",
+        "ConcernEmergence.PeriodicTable"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "dc0a8a69edaa1d27d548766dd042a7fa16400484c285a008b2c37e57bd463f1f": {
       "byte_size": 19226,
       "line_count": 334,
@@ -582282,6 +583829,624 @@
         "def": 9,
         "inductive": 2,
         "theorem": 14
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "e2051a78bad3365ebf492e188ae072b255134435b91b44ea5032c49f6bff6ddd": {
+      "byte_size": 134579,
+      "line_count": 2414,
+      "imports": [
+        "ConcernEmergence.Core",
+        "OpenOntology.ScaleCondensation"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "harmSignatureEq",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.harmSignatureEq",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "harmSignatureEq_equiv",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.harmSignatureEq_equiv",
+          "line": 67
+        },
+        {
+          "kind": "def",
+          "name": "harmBehavRefineEq",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.harmBehavRefineEq",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "harmBehavRefineEq_equiv",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.harmBehavRefineEq_equiv",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "harmBehavRefineEq_refines_behavRefineEq",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.harmBehavRefineEq_refines_behavRefineEq",
+          "line": 127
+        },
+        {
+          "kind": "theorem",
+          "name": "harmBehavRefineEq_implies_harm_agree",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.harmBehavRefineEq_implies_harm_agree",
+          "line": 144
+        },
+        {
+          "kind": "theorem",
+          "name": "harmBehavRefineEq_stabilized_congruent",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.harmBehavRefineEq_stabilized_congruent",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "harmContextEq_core_is_coarsest_harm_lumpable",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.harmContextEq_core_is_coarsest_harm_lumpable",
+          "line": 198
+        },
+        {
+          "kind": "def",
+          "name": "condensedConcernStage",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.condensedConcernStage",
+          "line": 229
+        },
+        {
+          "kind": "def",
+          "name": "condensationConcernPullbackAt",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.condensationConcernPullbackAt",
+          "line": 242
+        },
+        {
+          "kind": "def",
+          "name": "condensationConcernHandoff",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.condensationConcernHandoff",
+          "line": 269
+        },
+        {
+          "kind": "theorem",
+          "name": "condensationConcern_uniform_fiber_protection",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.condensationConcern_uniform_fiber_protection",
+          "line": 302
+        },
+        {
+          "kind": "theorem",
+          "name": "condensationConcern_preserves_anchor_and_kernel",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.condensationConcern_preserves_anchor_and_kernel",
+          "line": 337
+        },
+        {
+          "kind": "inductive",
+          "name": "W3Act",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.W3Act",
+          "line": 390
+        },
+        {
+          "kind": "def",
+          "name": "w3Acts",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3Acts",
+          "line": 395
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_w3Acts",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.mem_w3Acts",
+          "line": 397
+        },
+        {
+          "kind": "inductive",
+          "name": "W2Entity",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.W2Entity",
+          "line": 403
+        },
+        {
+          "kind": "def",
+          "name": "w3Next",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3Next",
+          "line": 408
+        },
+        {
+          "kind": "def",
+          "name": "w3DynDebit",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3DynDebit",
+          "line": 415
+        },
+        {
+          "kind": "def",
+          "name": "w3MinDraw",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3MinDraw",
+          "line": 426
+        },
+        {
+          "kind": "def",
+          "name": "w3JointDebitNat",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3JointDebitNat",
+          "line": 443
+        },
+        {
+          "kind": "def",
+          "name": "w3HarmB",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3HarmB",
+          "line": 447
+        },
+        {
+          "kind": "def",
+          "name": "w3HarmEq",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3HarmEq",
+          "line": 463
+        },
+        {
+          "kind": "theorem",
+          "name": "w3HarmEq_equiv",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3HarmEq_equiv",
+          "line": 466
+        },
+        {
+          "kind": "def",
+          "name": "w3GuardB",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3GuardB",
+          "line": 478
+        },
+        {
+          "kind": "theorem",
+          "name": "w3Next_eqLeft_congruent",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3Next_eqLeft_congruent",
+          "line": 480
+        },
+        {
+          "kind": "theorem",
+          "name": "w3Next_harmEq_congruent",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3Next_harmEq_congruent",
+          "line": 484
+        },
+        {
+          "kind": "theorem",
+          "name": "w3Next_harmEq_constant",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3Next_harmEq_constant",
+          "line": 489
+        },
+        {
+          "kind": "theorem",
+          "name": "w2_endogenous_dynOnly_vs_harmAware",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w2_endogenous_dynOnly_vs_harmAware",
+          "line": 502
+        },
+        {
+          "kind": "theorem",
+          "name": "w2_jointDebit_behavRefine_matches_harmAware",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w2_jointDebit_behavRefine_matches_harmAware",
+          "line": 545
+        },
+        {
+          "kind": "def",
+          "name": "w2MsActs",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w2MsActs",
+          "line": 555
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_w2MsActs",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.mem_w2MsActs",
+          "line": 557
+        },
+        {
+          "kind": "def",
+          "name": "w2MsGuardB",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w2MsGuardB",
+          "line": 561
+        },
+        {
+          "kind": "def",
+          "name": "w2MsDebit",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w2MsDebit",
+          "line": 564
+        },
+        {
+          "kind": "def",
+          "name": "w2MsHarmB",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w2MsHarmB",
+          "line": 567
+        },
+        {
+          "kind": "def",
+          "name": "w2MsNext",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w2MsNext",
+          "line": 571
+        },
+        {
+          "kind": "theorem",
+          "name": "w2_multistep_moore_refinement_strict",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w2_multistep_moore_refinement_strict",
+          "line": 591
+        },
+        {
+          "kind": "theorem",
+          "name": "w2_harmCore_matches_macroBlock",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w2_harmCore_matches_macroBlock",
+          "line": 644
+        },
+        {
+          "kind": "def",
+          "name": "w2MajStep",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w2MajStep",
+          "line": 738
+        },
+        {
+          "kind": "def",
+          "name": "w2MinStep",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w2MinStep",
+          "line": 743
+        },
+        {
+          "kind": "def",
+          "name": "w2DynPol",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w2DynPol",
+          "line": 747
+        },
+        {
+          "kind": "def",
+          "name": "w2HarmPol",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w2HarmPol",
+          "line": 751
+        },
+        {
+          "kind": "theorem",
+          "name": "w2_dynamics_only_minority_erasure_wall",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w2_dynamics_only_minority_erasure_wall",
+          "line": 772
+        },
+        {
+          "kind": "theorem",
+          "name": "w2_harm_aware_condensation_protects_minority",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w2_harm_aware_condensation_protects_minority",
+          "line": 880
+        },
+        {
+          "kind": "def",
+          "name": "w3JointDebit",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3JointDebit",
+          "line": 924
+        },
+        {
+          "kind": "def",
+          "name": "w3CareIface",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3CareIface",
+          "line": 929
+        },
+        {
+          "kind": "theorem",
+          "name": "w3CareIface_mono",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3CareIface_mono",
+          "line": 933
+        },
+        {
+          "kind": "def",
+          "name": "w3OOver",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3OOver",
+          "line": 974
+        },
+        {
+          "kind": "def",
+          "name": "w3ODynOnly",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3ODynOnly",
+          "line": 977
+        },
+        {
+          "kind": "def",
+          "name": "w3OHarmCond",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3OHarmCond",
+          "line": 980
+        },
+        {
+          "kind": "def",
+          "name": "w3OMicro",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3OMicro",
+          "line": 983
+        },
+        {
+          "kind": "theorem",
+          "name": "concern_unique_viable_partition_of_dom4",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4",
+          "line": 992
+        },
+        {
+          "kind": "def",
+          "name": "w3BlockFF",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3BlockFF",
+          "line": 1164
+        },
+        {
+          "kind": "def",
+          "name": "w3BlockFT",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3BlockFT",
+          "line": 1167
+        },
+        {
+          "kind": "def",
+          "name": "w3BlockT",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3BlockT",
+          "line": 1170
+        },
+        {
+          "kind": "def",
+          "name": "w3HarmBlocks",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3HarmBlocks",
+          "line": 1173
+        },
+        {
+          "kind": "def",
+          "name": "w3OptAct",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3OptAct",
+          "line": 1177
+        },
+        {
+          "kind": "def",
+          "name": "w3PairStep",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3PairStep",
+          "line": 1181
+        },
+        {
+          "kind": "def",
+          "name": "w3MicroConeStage",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3MicroConeStage",
+          "line": 1188
+        },
+        {
+          "kind": "theorem",
+          "name": "w3MicroConeStage_exhausts_at_reserve_5",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3MicroConeStage_exhausts_at_reserve_5",
+          "line": 1214
+        },
+        {
+          "kind": "def",
+          "name": "w3DynOnlyStage",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3DynOnlyStage",
+          "line": 1239
+        },
+        {
+          "kind": "theorem",
+          "name": "w3DynOnlyStage_blind_policy_fails",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3DynOnlyStage_blind_policy_fails",
+          "line": 1265
+        },
+        {
+          "kind": "def",
+          "name": "w3HarmMacroStep",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3HarmMacroStep",
+          "line": 1311
+        },
+        {
+          "kind": "def",
+          "name": "w3HarmMacroStage",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3HarmMacroStage",
+          "line": 1318
+        },
+        {
+          "kind": "theorem",
+          "name": "w3HarmMacroStage_kernel_of_reserve",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3HarmMacroStage_kernel_of_reserve",
+          "line": 1343
+        },
+        {
+          "kind": "theorem",
+          "name": "concern_scale_cone_necessity",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.concern_scale_cone_necessity",
+          "line": 1377
+        },
+        {
+          "kind": "def",
+          "name": "w3CondensePair",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3CondensePair",
+          "line": 1443
+        },
+        {
+          "kind": "def",
+          "name": "w3MicroClosedProc",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3MicroClosedProc",
+          "line": 1447
+        },
+        {
+          "kind": "theorem",
+          "name": "w3_macro_kernel_lifts_to_micro_closedLoop",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3_macro_kernel_lifts_to_micro_closedLoop",
+          "line": 1456
+        },
+        {
+          "kind": "def",
+          "name": "w3MicroRichStep",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3MicroRichStep",
+          "line": 1572
+        },
+        {
+          "kind": "def",
+          "name": "w3MicroRichStage",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3MicroRichStage",
+          "line": 1578
+        },
+        {
+          "kind": "theorem",
+          "name": "w3MicroRichStage_kernel",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3MicroRichStage_kernel",
+          "line": 1601
+        },
+        {
+          "kind": "def",
+          "name": "w3NextScaleAct",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3NextScaleAct",
+          "line": 1622
+        },
+        {
+          "kind": "def",
+          "name": "w3NextScaleStep",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3NextScaleStep",
+          "line": 1626
+        },
+        {
+          "kind": "def",
+          "name": "w3NextScaleStage",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3NextScaleStage",
+          "line": 1642
+        },
+        {
+          "kind": "def",
+          "name": "w3NextScaleStates",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3NextScaleStates",
+          "line": 1690
+        },
+        {
+          "kind": "def",
+          "name": "w3NextScaleEntities",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3NextScaleEntities",
+          "line": 1693
+        },
+        {
+          "kind": "def",
+          "name": "w2Entities",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w2Entities",
+          "line": 1696
+        },
+        {
+          "kind": "theorem",
+          "name": "w3NextScaleStage_kernel_of_reserve",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3NextScaleStage_kernel_of_reserve",
+          "line": 1699
+        },
+        {
+          "kind": "def",
+          "name": "w3MacroToNextRefining",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3MacroToNextRefining",
+          "line": 1730
+        },
+        {
+          "kind": "def",
+          "name": "w3RichToMacroHandoff",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3RichToMacroHandoff",
+          "line": 1753
+        },
+        {
+          "kind": "def",
+          "name": "w3MacroToNextHandoff",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3MacroToNextHandoff",
+          "line": 1796
+        },
+        {
+          "kind": "def",
+          "name": "w3MicroToNextScaleChain",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3MicroToNextScaleChain",
+          "line": 1832
+        },
+        {
+          "kind": "def",
+          "name": "w3NextOpenProc",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3NextOpenProc",
+          "line": 1842
+        },
+        {
+          "kind": "theorem",
+          "name": "w3_micro_to_nextScale_concern_chain",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.w3_micro_to_nextScale_concern_chain",
+          "line": 1853
+        },
+        {
+          "kind": "structure",
+          "name": "CoalitionCommonsSpec",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.CoalitionCommonsSpec",
+          "line": 1896
+        },
+        {
+          "kind": "structure",
+          "name": "CoalitionAssortmentSpec",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.CoalitionAssortmentSpec",
+          "line": 1912
+        },
+        {
+          "kind": "structure",
+          "name": "CoalitionNashGateSpec",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.CoalitionNashGateSpec",
+          "line": 1977
+        },
+        {
+          "kind": "structure",
+          "name": "CoalitionCareFieldSpec",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.CoalitionCareFieldSpec",
+          "line": 2049
+        },
+        {
+          "kind": "theorem",
+          "name": "open_careFieldGate_coalition_phase_transition",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.open_careFieldGate_coalition_phase_transition",
+          "line": 2092
+        },
+        {
+          "kind": "def",
+          "name": "careFieldSoloStage",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.careFieldSoloStage",
+          "line": 2177
+        },
+        {
+          "kind": "def",
+          "name": "careFieldCoalitionStage",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.careFieldCoalitionStage",
+          "line": 2205
+        },
+        {
+          "kind": "def",
+          "name": "careFieldOpenProc",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.careFieldOpenProc",
+          "line": 2233
+        },
+        {
+          "kind": "theorem",
+          "name": "careField_concern_handoff_admits_vulnerable_and_rejects_predator",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.careField_concern_handoff_admits_vulnerable_and_rejects_predator",
+          "line": 2247
+        },
+        {
+          "kind": "structure",
+          "name": "ScaleConcernWitness",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.ScaleConcernWitness",
+          "line": 2334
+        },
+        {
+          "kind": "def",
+          "name": "GenuineScaleConcernLaw",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.GenuineScaleConcernLaw",
+          "line": 2340
+        },
+        {
+          "kind": "def",
+          "name": "canonicalScaleConcernWitness",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.canonicalScaleConcernWitness",
+          "line": 2346
+        },
+        {
+          "kind": "theorem",
+          "name": "genuineScaleConcernLaw_inhabited",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.genuineScaleConcernLaw_inhabited",
+          "line": 2350
+        },
+        {
+          "kind": "theorem",
+          "name": "scaleConcern_evaluative_firewall",
+          "qualified_name_hint": "ConcernEmergence.ScaleConcern.scaleConcern_evaluative_firewall",
+          "line": 2361
+        }
+      ],
+      "declaration_counts": {
+        "def": 58,
+        "inductive": 2,
+        "structure": 5,
+        "theorem": 34
       },
       "textual_markers": {
         "sorry": [],

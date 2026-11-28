@@ -184,7 +184,7 @@ def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dic
         "bridges-domain": 7,
         "bridges-legacy": 2,
         "L0-universal": 2,
-        "L1-L3-constructive": 3,
+        "L1-L3-constructive": 5,
     }
     pkg_for_layer = {
         "L2-continuous": "BecomingMath",
@@ -325,8 +325,8 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
         )
         self.assertTrue(report["tier_a_core"]["core_compiles_from_prelude"])
         self.assertEqual(report["tier_a_core"]["remaining_unpinned_market_names"], [])
-        self.assertEqual(report["tier_b_periphery"]["total"], 25)
-        self.assertEqual(report["tier_b_periphery"]["unique_modules"], 25)
+        self.assertEqual(report["tier_b_periphery"]["total"], 26)
+        self.assertEqual(report["tier_b_periphery"]["unique_modules"], 26)
         self.assertEqual(report["tier_b_periphery"]["stale_count"], 0)
         self.assertEqual(report["tier_c"]["missing_paths"], [])
         self.assertEqual(report["open_frontier"]["ranked_open_items_missing"], [])

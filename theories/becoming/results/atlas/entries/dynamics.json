@@ -48776,5 +48776,116 @@
         ]
       }
     ]
+  },
+  {
+    "id": "concern-emergence-open-ontology-phases",
+    "name": {
+      "en": "Endogenous concern-order emergence, harm-aware scale condensation, continuous phase thresholds, and native L3 operator concern"
+    },
+    "family": "B",
+    "mechanism": {
+      "en": "Layers unindexed entity carriers, concern circles, per-entity floors/reserves, and harm predicates onto OpenOntology stages via contravariant ConcernPullback (anti-aliasing embed_inj, monotone concern, conservative non-inflation entity_reserve_le, harm_pullback) and OpenConcernChain (paired with the constructive Rule-2 diagonal sensor-grounding boundary), proves universal non-sealing, finite-circle tower escape, infinite diagonal live-context escape, and ScopeLadder escalation (1 -> 2 -> 4 -> 5); derives harm-aware Moore refinement (harmBehavRefineEq) separating 3-block w3HarmEq from 2-block dynamics-only eqLeft with exact minority-erasure wall vs eternal protection and all-15-partition uniqueness on dom4; establishes L2 assortment/bistable/discount phase thresholds and exact 1/8 leakage sharpness for paramLeakyHarmKernel (0 project-L3 imports); proves native L3 QuantumConcernStage commutant-hidden harm healing, non-commuting Z-monitoring harm, and Bell relational irreducibility; and separates the mutually coupled zero-free-side-parameter L1 <-> L2 <-> L3 CoupledThreeLayerCoreLaw from the companion ConcernPhaseRegimeBundleLaw under universal 4-dimension evaluative independence."
+    },
+    "records": [
+      "concern-emergence-and-open-ontology-phases"
+    ],
+    "declarations": [
+      "ConcernEmergence.concernHandoff_preserves_concern_obligations",
+      "ConcernEmergence.openConcernChain_preserves_concern_and_kernel",
+      "ConcernEmergence.anchored_concernHandoff_rejects_relabel_probeB",
+      "ConcernEmergence.w1RelabelStage_admits_diagonal_proj_without_rule2_grounding",
+      "ConcernEmergence.anchored_concernHandoff_rejects_entity_aliasing",
+      "ConcernEmergence.open_concern_universal_non_sealing",
+      "ConcernEmergence.concern_tower_exceeds_every_fixed_circle",
+      "ConcernEmergence.scope_ladder_concern_escalation",
+      "ConcernEmergence.ScaleConcern.harmBehavRefineEq_stabilized_congruent",
+      "ConcernEmergence.ScaleConcern.w2_endogenous_dynOnly_vs_harmAware",
+      "ConcernEmergence.ScaleConcern.w2_dynamics_only_minority_erasure_wall",
+      "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4",
+      "ConcernEmergence.ScaleConcern.w3_macro_kernel_lifts_to_micro_closedLoop",
+      "ConcernEmergence.ContinuousPhase.assort_phase_drift_sign_iff",
+      "ConcernEmergence.ContinuousPhase.bistable_critical_mass_phase_transition",
+      "ConcernEmergence.ContinuousPhase.discount_myopia_phase_threshold_iff",
+      "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff",
+      "ConcernEmergence.QuantumConcern.quantumConcernStage_commutant_blind_then_healed",
+      "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
+      "ConcernEmergence.QuantumConcern.quantumConcernStage_bell_entangled_entity_irreducible",
+      "ConcernEmergence.PeriodicTable.coupledThreeLayerCoreLaw_inhabited",
+      "ConcernEmergence.PeriodicTable.concernEmergence_three_layer_combined_firewall",
+      "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table"
+    ],
+    "base": "any type",
+    "hypotheses": [
+      {
+        "record": "concern-emergence-and-open-ontology-phases",
+        "index": 1
+      },
+      {
+        "record": "concern-emergence-and-open-ontology-phases",
+        "index": 2
+      }
+    ],
+    "forbids": {
+      "en": "Certifying entity preservation under unanchored amnesia/floor-wireheading/relabel/aliasing handoffs, treating dynamics-only coarse condensation as minority-safe without harm-aware refinement, escaping greedy 1-step coordination traps without headroom-backed multi-step lookahead, avoiding non-commuting monitoring harm in L3 operator extensions, or deriving unrestricted concern from open-ontology concern dynamics."
+    },
+    "exits": [],
+    "transitions": [],
+    "tests": [],
+    "open": [
+      {
+        "en": "Held-out concern-emergence-lab (v1.1.1, fresh seeds 9201..9240, 1,360 episodes across 240 immutable CRN tapes, 19/19 -O tests) supports CE1–CE3 while confirming three sharp failure walls upfront: CE4 greedy 1-step coordination trap (40/40 defeat vs 40/40 CF & 40/40 2-step lookahead), CE5 aggregation minority-erasure/upkeep ceiling (40/40 defeat vs 40/40 CF & 38/40 zero-upkeep causal ablation), and CE6 one-way downstream indifference (40/40 self alive + 40/40 downstream collapse at r = 0 vs 40/40 CF at r = 0.85 & 40/40 normative diagnostic); continuous neural open-representation emergence remains Track C.",
+        "source": "experiments/concern-emergence-lab/RESULTS.md#does-not-show-rule-2-empirical-scope-boundaries"
+      }
+    ],
+    "valence": "none asserted",
+    "beyond": {
+      "en": "Tier B #26 constructive core package unifying open-ontology concern handoffs, harm-aware Moore condensation, L2 continuous phase thresholds with exact 1/8 leakage sharpness, native L3 QuantumConcernStage operator safety, and mutually coupled zero-free-side-parameter L1-L3 synthesis under 4-dimension evaluative independence."
+    },
+    "sources": [
+      "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md#plain-language-overview"
+    ],
+    "standing_without_record": null,
+    "premises": [
+      {
+        "law": "ConcernEmergence.concernHandoff_preserves_concern_obligations",
+        "takes": [
+          "card-discrete-steps",
+          "ce-open-concern-pullback-and-condensation"
+        ]
+      },
+      {
+        "law": "ConcernEmergence.concern_tower_exceeds_every_fixed_circle",
+        "takes": [
+          "card-discrete-steps",
+          "ce-open-concern-pullback-and-condensation"
+        ]
+      },
+      {
+        "law": "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4",
+        "takes": [
+          "card-discrete-steps",
+          "ce-open-concern-pullback-and-condensation"
+        ]
+      },
+      {
+        "law": "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff",
+        "takes": [
+          "ce-open-concern-pullback-and-condensation"
+        ]
+      },
+      {
+        "law": "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
+        "takes": [
+          "ce-open-concern-pullback-and-condensation"
+        ]
+      },
+      {
+        "law": "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table",
+        "takes": [
+          "card-discrete-steps",
+          "ce-open-concern-pullback-and-condensation"
+        ]
+      }
+    ]
   }
 ]

@@ -1,0 +1,1581 @@
+import OpenOntology.ContinuousCondensation
+import UniversalKernel.Base
+import UniversalKernel.UniversalLaws
+import ObservationalFidelity
+import Becoming.EvaluativeIndependence
+import GenerativeViability.ContinuousFEPBridge
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Tactic
+
+/-!
+# Continuous & Stochastic Phase Transitions for Concern Emergence (`ConcernEmergence.ContinuousPhase`)
+
+AI-written (Deep-Water Track B `#26 ConcernEmergence`, 28 November 2026). Strictly `L2` Mathlib
+layer with zero project-`L3` imports (zero direct or transitive imports of `QuantumOperatorLayer`,
+`OpenOntology.OperatorTower`, `ScaleIrreducibility.OperatorBoundary`,
+`GenerativeViability.DynamicSubalgebraBoundary`, `UniversalKernel.Instances`,
+`UniversalKernel.PeriodicTable`, or `ConcernEmergence.QuantumConcern`; note that Mathlib's general
+`Analysis` import closure transitively includes `Mathlib.Analysis.CStarAlgebra.Basic`), formalizing
+continuous dynamical phase transitions, bistable hysteresis, horizon discounting, and
+approximate-condensation minority-harm tubes:
+
+1. **Replicator Helpers & Assortment and Reciprocal-Gate Phase Transition (`(r + (1 - r) * q) * b` vs `c`):**
+   - `geom_pow_eventually_lt`, `replicatorStep` with interior invariance (`replicatorStep_mem_Ioo`),
+     `one_sub_replicatorStep`, `replicatorStep_sub_self`, `replicatorStep_odds`,
+     `replicatorStep_invOdds`, `replicatorStep_zero`, `replicatorStep_one`.
+   - `AssortmentParams`, `effectiveCoupling P := P.r + (1 - P.r) * P.q`, `wideReturn`,
+     `narrowReturn`, `assortAdvantage`, `wideReturn_sub_narrowReturn`, `assortStep`, `assortOrbit`.
+   - `assort_phase_drift_sign_iff`: exact `< / = / >` trichotomy around `effectiveCoupling P * P.b` vs `P.c`.
+   - `subcritical_wide_concern_vanishes`: geometric bound `ρ ^ n * (x₀ / (1 - x₀))` and decay to `0`.
+   - `supercritical_wide_concern_invades_and_persists`: eternal `Becoming.Viability.Kernel` on
+     `[x₀, 1)` plus geometric convergence `1 - x_n ≤ σ ^ n * ((1 - x₀) / x₀)` to `1`.
+   - Concrete rational phase-flip witnesses `subcriticalAssortWitness` (`3/5 < 1`) and
+     `supercriticalAssortWitness` (`6/5 > 1`), joined in `assortment_phase_flip_witness`.
+2. **Bistable Synergy / Critical-Mass Tipping Point & Irreversible Hysteresis:**
+   - `BistableSynergyParams`, `tippingPoint S := (S.c - S.b₀) / S.s`, `synergyWideReturn`,
+     `synergyNarrowReturn`, `synergyStep`, `synergyOrbit`.
+   - `bistable_critical_mass_phase_transition`: `tippingPoint S ∈ (0, 1)` is a fixed point dividing
+     the narrow-lock basin `(0, x*)` (trapped in `Viability.Kernel` and decaying geometrically to `0`)
+     from the wide-concern basin `(x*, 1)` (eternally in `Viability.Kernel` and converging
+     geometrically to `1`).
+   - `bistable_hysteresis_irreversibility`: temporary outlay shock pushes an initially persistent
+     population below `x*_low` so restoring `S_low` still collapses to `0`; conversely, temporary
+     seeding/subsidy pushes an initially collapsing population above `x*_high` so restoring `S_high`
+     still converges to `1`.
+   - Concrete rational witnesses `bistableWitness`, `hysteresisLowWitness`, `hysteresisHighWitness`,
+     and `bistable_rational_witness`.
+3. **Geometric Horizon Discount Threshold (`γ_crit = c / (b + c)`), One-Way Downstream Impossibility,
+   and Pure-`L2` Myopia Non-Entailment:**
+   - `geometricStreamValue`, `finiteGeometricStreamValue`, `finiteGeometricSum_eq`, `DiscountParams`,
+     `discountCrit`, `discount_myopia_phase_threshold_iff`.
+   - `oneway_downstream_no_discount_threshold`: when mediated return `b = 0` and `0 < c`,
+     `geometricStreamValue γ 0 = 0 < c` and `finiteGeometricStreamValue γ 0 N = 0 < c` hold for
+     every `γ ∈ [0, 1)` (in particular every `γ ∈ (0, 1)`) and every finite horizon `N`.
+   - `l2_real_myopia_not_entails`: pure-`L2` self-contained non-entailment via
+     `Becoming.EvaluativeIndependence.independent_of_dynamics` (both uniform real tail myopia and
+     discount-factor myopia).
+4. **`ApproxCondensation` & `FastSlowManifold` Minority-Harm Tube + Exact `1/8` Threshold Sharpness:**
+   - `minoritySafe`, `tvDist_bool_eq`, `macroZeroHarmKernel`, `safeHarmMicroKernel` (`δ = 1/10 ≤ 1/8`),
+     `leakyHarmMicroKernel` (`δ = 1/5 > 1/8`), `safeHarmApproxCondensation`,
+     `leakyHarmApproxCondensation`.
+   - `approxCondensation_minority_harm_tube` (joining `approxCondensation_transfers_viability_kernel`,
+     `ObservationalFidelity.kernel_contraction_tube_via_metricLaxSim`, and `viability_risk_transfer_bound`).
+   - `fastSlow_concern_harm_tube` (joining `fastSlow_induces_macro_contractive_tube` and
+     `fastSlow_exact_decay_to_manifold`).
+   - `excess_harm_leakage_breaks_minority_protection_witness`: concrete silent step-2 breach witness
+     comparing `safeHarmMicroKernel` (`δ = 1/10`, eternal `Viability.Kernel (minoritySafe (1 / 4))`)
+     against `leakyHarmMicroKernel` (`δ = 1/5`, passing step `0` with `0 ≤ 1/4` and step `1` with
+     `1/5 ≤ 1/4` before breaching at step `2` with `3/10 > 1/4`, while `macroZeroHarmKernel`
+     certifies `0` harm forever).
+   - Exact `1/8` sharpness for the `1/2`-contractive `paramLeakyHarmKernel` family (not claimed
+     unconditionally for arbitrary kernels): `leakyHarmOrbit`, `leakyHarmOrbit_eq`,
+     `paramLeakyHarmKernel`, `paramLeakyHarmKernel_orbit_eq`,
+     `harm_leakage_safe_of_le_one_eighth`, `harm_leakage_strictly_breaches_of_gt_one_eighth`,
+     `harm_leakage_threshold_sharp_iff` (`(∀ n, leakyHarmOrbit δ n ≤ 1/4) ↔ δ ≤ 1/8`), and
+     `paramLeakyHarmKernel_viability_iff` (`Viability.Kernel ... (minoritySafe (1/4)) (diracDist false) ↔ δ ≤ 1/8`).
+
+Every declaration depends only on Lean's three standard axioms (`propext`, `Classical.choice`,
+`Quot.sound`), with zero `sorry`, zero `private`, zero `lemma`/`class`/unnamed `instance`,
+and zero forbidden market words.
+-/
+
+namespace ConcernEmergence.ContinuousPhase
+
+open scoped BigOperators
+open ObservationalFidelity
+open UniversalKernel
+open OpenOntology.ContinuousCondensation
+
+/-! ## Helpers: Geometric Decay & Discrete Replicator Step -/
+
+/-- Any geometric sequence `ρ ^ n * C` with `0 ≤ ρ < 1` and `0 ≤ C` eventually falls below
+every positive threshold `ε > 0`. -/
+theorem geom_pow_eventually_lt {ρ C : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (hC : 0 ≤ C) :
+    ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ρ ^ n * C < ε := by
+  intro ε hε
+  by_cases hρZero : ρ = 0
+  · refine ⟨1, fun n hn => ?_⟩
+    have hPow : ρ ^ n = 0 := by
+      rw [hρZero, zero_pow (Nat.ne_of_gt (Nat.lt_of_lt_of_le Nat.zero_lt_one hn))]
+    rw [hPow, zero_mul]
+    exact hε
+  · have hρPos : 0 < ρ := lt_of_le_of_ne hρ0 (Ne.symm hρZero)
+    let r : ℝ := 1 / ρ - 1
+    have hrPos : 0 < r := by
+      dsimp only [r]
+      have hGt : (1 : ℝ) < 1 / ρ := (one_lt_div hρPos).mpr hρ1
+      linarith
+    have hOnePlus : (1 + r) * ρ = 1 := by
+      dsimp only [r]
+      field_simp [hρPos.ne']
+      ring
+    have hBern : ∀ m : ℕ, 1 + (m : ℝ) * r ≤ (1 + r) ^ m := by
+      intro m
+      induction m with
+      | zero => simp
+      | succ m ih =>
+        rw [pow_succ]
+        push_cast
+        have hNonneg : 0 ≤ (m : ℝ) * r * r :=
+          mul_nonneg (mul_nonneg (Nat.cast_nonneg m) hrPos.le) hrPos.le
+        nlinarith
+    obtain ⟨N, hN⟩ := exists_nat_gt ((C / ε) / r)
+    refine ⟨N, fun n hn => ?_⟩
+    have hNReal : (N : ℝ) ≤ (n : ℝ) := Nat.cast_le.mpr hn
+    have hDenPos : 0 < 1 + (n : ℝ) * r := by
+      have hNr : 0 ≤ (n : ℝ) * r := mul_nonneg (Nat.cast_nonneg n) hrPos.le
+      linarith
+    have hProdLe : (1 + (n : ℝ) * r) * ρ ^ n ≤ 1 := by
+      have hPowNonneg : 0 ≤ ρ ^ n := pow_nonneg hρ0 n
+      calc
+        (1 + (n : ℝ) * r) * ρ ^ n
+            ≤ (1 + r) ^ n * ρ ^ n := mul_le_mul_of_nonneg_right (hBern n) hPowNonneg
+        _ = ((1 + r) * ρ) ^ n := (mul_pow (1 + r) ρ n).symm
+        _ = 1 := by rw [hOnePlus, one_pow]
+    have hRhoBound : ρ ^ n ≤ 1 / (1 + (n : ℝ) * r) := by
+      rw [le_div_iff₀ hDenPos]
+      linarith
+    have hStrictDen : C / ε < 1 + (n : ℝ) * r := by
+      have h1 : C / ε < (N : ℝ) * r := (div_lt_iff₀ hrPos).mp hN
+      have h2 : (N : ℝ) * r ≤ (n : ℝ) * r := mul_le_mul_of_nonneg_right hNReal hrPos.le
+      linarith
+    have h1 : ρ ^ n * C ≤ C / (1 + (n : ℝ) * r) := by
+      calc
+        ρ ^ n * C ≤ (1 / (1 + (n : ℝ) * r)) * C := mul_le_mul_of_nonneg_right hRhoBound hC
+        _ = C / (1 + (n : ℝ) * r) := by ring
+    have h2 : C / (1 + (n : ℝ) * r) < ε := by
+      rw [div_lt_iff₀ hDenPos]
+      have h3 : C < (1 + (n : ℝ) * r) * ε := (div_lt_iff₀ hε).mp hStrictDen
+      linarith
+    linarith
+
+/-- Discrete-time Wright-Fisher / replicator frequency update for wide-concern share `x`
+with wide return `wW` and narrow return `wN`. -/
+noncomputable def replicatorStep (wW wN x : ℝ) : ℝ :=
+  x * wW / (x * wW + (1 - x) * wN)
+
+theorem replicatorStep_denom_pos {wW wN x : ℝ} (hwW : 0 < wW) (hwN : 0 < wN)
+    (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
+    0 < x * wW + (1 - x) * wN := by
+  by_cases hxZero : x = 0
+  · subst hxZero
+    linarith
+  · have hxPos : 0 < x := lt_of_le_of_ne hx0 (Ne.symm hxZero)
+    have h1 : 0 < x * wW := mul_pos hxPos hwW
+    have h2 : 0 ≤ (1 - x) * wN := mul_nonneg (sub_nonneg.mpr hx1) hwN.le
+    linarith
+
+theorem replicatorStep_mem_Ioo {wW wN x : ℝ} (hwW : 0 < wW) (hwN : 0 < wN)
+    (hx0 : 0 < x) (hx1 : x < 1) :
+    0 < replicatorStep wW wN x ∧ replicatorStep wW wN x < 1 := by
+  have hDen : 0 < x * wW + (1 - x) * wN := replicatorStep_denom_pos hwW hwN hx0.le hx1.le
+  have hNum : 0 < x * wW := mul_pos hx0 hwW
+  have hGap : 0 < (1 - x) * wN := mul_pos (sub_pos.mpr hx1) hwN
+  refine ⟨div_pos hNum hDen, ?_⟩
+  unfold replicatorStep
+  rw [div_lt_one hDen]
+  linarith
+
+theorem one_sub_replicatorStep {wW wN x : ℝ} (hd : x * wW + (1 - x) * wN ≠ 0) :
+    1 - replicatorStep wW wN x = (1 - x) * wN / (x * wW + (1 - x) * wN) := by
+  unfold replicatorStep
+  field_simp [hd]
+  ring
+
+theorem replicatorStep_sub_self {wW wN x : ℝ} (hd : x * wW + (1 - x) * wN ≠ 0) :
+    replicatorStep wW wN x - x = x * (1 - x) * (wW - wN) / (x * wW + (1 - x) * wN) := by
+  unfold replicatorStep
+  field_simp [hd]
+  ring
+
+theorem replicatorStep_odds {wW wN x : ℝ} (hwW : 0 < wW) (hwN : 0 < wN)
+    (hx0 : 0 < x) (hx1 : x < 1) :
+    replicatorStep wW wN x / (1 - replicatorStep wW wN x) = (wW / wN) * (x / (1 - x)) := by
+  have hDen : x * wW + (1 - x) * wN ≠ 0 := (replicatorStep_denom_pos hwW hwN hx0.le hx1.le).ne'
+  rw [one_sub_replicatorStep hDen]
+  unfold replicatorStep
+  have hOneSub : 1 - x ≠ 0 := (sub_pos.mpr hx1).ne'
+  field_simp [hDen, hwN.ne', hOneSub]
+
+theorem replicatorStep_invOdds {wW wN x : ℝ} (hwW : 0 < wW) (hwN : 0 < wN)
+    (hx0 : 0 < x) (hx1 : x < 1) :
+    (1 - replicatorStep wW wN x) / replicatorStep wW wN x = (wN / wW) * ((1 - x) / x) := by
+  have hDen : x * wW + (1 - x) * wN ≠ 0 := (replicatorStep_denom_pos hwW hwN hx0.le hx1.le).ne'
+  rw [one_sub_replicatorStep hDen]
+  unfold replicatorStep
+  field_simp [hDen, hwW.ne', hx0.ne']
+
+theorem replicatorStep_zero (wW wN : ℝ) :
+    replicatorStep wW wN 0 = 0 := by
+  unfold replicatorStep
+  simp
+
+theorem replicatorStep_one {wW wN : ℝ} (hwW : wW ≠ 0) :
+    replicatorStep wW wN 1 = 1 := by
+  unfold replicatorStep
+  simp [hwW]
+
+/-! ## Section 1: Assortment- & Reciprocal-Gate Replicator Phase Transition -/
+
+/-- Parameters of a two-type population with baseline return `w₀`, cooperative return `b ≥ 0`,
+protective outlay `c ≥ 0` (`c < w₀`), structural assortment `r ∈ [0, 1]`, and reciprocal-gate
+coupling `q ∈ [0, 1]`. -/
+structure AssortmentParams where
+  w₀ : ℝ
+  b : ℝ
+  c : ℝ
+  r : ℝ
+  q : ℝ
+  hb : 0 ≤ b
+  hc : 0 ≤ c
+  hw₀ : c < w₀
+  hr0 : 0 ≤ r
+  hr1 : r ≤ 1
+  hq0 : 0 ≤ q
+  hq1 : q ≤ 1
+
+/-- Effective positive coupling combining structural assortment `r` and reciprocal-gate
+coupling `q` on unassorted encounters: `r + (1 - r) * q = 1 - (1 - r) * (1 - q)`. -/
+def effectiveCoupling (P : AssortmentParams) : ℝ :=
+  P.r + (1 - P.r) * P.q
+
+theorem effectiveCoupling_nonneg (P : AssortmentParams) : 0 ≤ effectiveCoupling P := by
+  unfold effectiveCoupling
+  have h1 : 0 ≤ (1 - P.r) * P.q := mul_nonneg (sub_nonneg.mpr P.hr1) P.hq0
+  linarith [P.hr0]
+
+theorem effectiveCoupling_le_one (P : AssortmentParams) : effectiveCoupling P ≤ 1 := by
+  unfold effectiveCoupling
+  have h1 : (1 - P.r) * P.q ≤ (1 - P.r) * 1 := mul_le_mul_of_nonneg_left P.hq1 (sub_nonneg.mpr P.hr1)
+  linarith
+
+/-- Expected return to wide-concern agents at population share `x`. -/
+def wideReturn (P : AssortmentParams) (x : ℝ) : ℝ :=
+  P.w₀ - P.c + (effectiveCoupling P + (1 - effectiveCoupling P) * x) * P.b
+
+/-- Expected return to narrow agents at population share `x`. -/
+def narrowReturn (P : AssortmentParams) (x : ℝ) : ℝ :=
+  P.w₀ + (1 - effectiveCoupling P) * x * P.b
+
+/-- Constant frequency-independent fitness advantage `(r + (1 - r) * q) * b - c`. -/
+def assortAdvantage (P : AssortmentParams) : ℝ :=
+  effectiveCoupling P * P.b - P.c
+
+theorem wideReturn_pos (P : AssortmentParams) {x : ℝ} (hx0 : 0 ≤ x) :
+    0 < wideReturn P x := by
+  unfold wideReturn
+  have hEff0 : 0 ≤ effectiveCoupling P := effectiveCoupling_nonneg P
+  have hEff1 : 0 ≤ 1 - effectiveCoupling P := sub_nonneg.mpr (effectiveCoupling_le_one P)
+  have hTerm : 0 ≤ (effectiveCoupling P + (1 - effectiveCoupling P) * x) * P.b :=
+    mul_nonneg (add_nonneg hEff0 (mul_nonneg hEff1 hx0)) P.hb
+  linarith [P.hw₀]
+
+theorem narrowReturn_pos (P : AssortmentParams) {x : ℝ} (hx0 : 0 ≤ x) :
+    0 < narrowReturn P x := by
+  unfold narrowReturn
+  have hEff1 : 0 ≤ 1 - effectiveCoupling P := sub_nonneg.mpr (effectiveCoupling_le_one P)
+  have hTerm : 0 ≤ (1 - effectiveCoupling P) * x * P.b :=
+    mul_nonneg (mul_nonneg hEff1 hx0) P.hb
+  linarith [P.hw₀, P.hc]
+
+theorem wideReturn_sub_narrowReturn (P : AssortmentParams) (x : ℝ) :
+    wideReturn P x - narrowReturn P x = assortAdvantage P := by
+  unfold wideReturn narrowReturn assortAdvantage
+  ring
+
+/-- One-step assortment/reciprocal-gate replicator update on wide-concern share `x`. -/
+noncomputable def assortStep (P : AssortmentParams) (x : ℝ) : ℝ :=
+  replicatorStep (wideReturn P x) (narrowReturn P x) x
+
+/-- `n`-step orbit of wide-concern frequency under `assortStep P`. -/
+noncomputable def assortOrbit (P : AssortmentParams) (x₀ : ℝ) : ℕ → ℝ
+  | 0 => x₀
+  | n + 1 => assortStep P (assortOrbit P x₀ n)
+
+theorem assortOrbit_mem_Ioo (P : AssortmentParams) {x₀ : ℝ} (hx0 : 0 < x₀) (hx1 : x₀ < 1) :
+    ∀ n : ℕ, 0 < assortOrbit P x₀ n ∧ assortOrbit P x₀ n < 1
+  | 0 => ⟨hx0, hx1⟩
+  | n + 1 => by
+    obtain ⟨h0, h1⟩ := assortOrbit_mem_Ioo P hx0 hx1 n
+    exact replicatorStep_mem_Ioo (wideReturn_pos P h0.le) (narrowReturn_pos P h0.le) h0 h1
+
+/-- **Exact Assortment / Reciprocal-Gate Drift Trichotomy (`assort_phase_drift_sign_iff`):**
+For every interior share `x ∈ (0, 1)`, one-step drift `assortStep P x` vs `x` obeys the exact
+`< / = / >` trichotomy around `effectiveCoupling P * P.b` vs `P.c`. -/
+theorem assort_phase_drift_sign_iff (P : AssortmentParams) {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+    (assortStep P x < x ↔ effectiveCoupling P * P.b < P.c) ∧
+    (assortStep P x = x ↔ effectiveCoupling P * P.b = P.c) ∧
+    (x < assortStep P x ↔ P.c < effectiveCoupling P * P.b) := by
+  have hwW : 0 < wideReturn P x := wideReturn_pos P hx0.le
+  have hwN : 0 < narrowReturn P x := narrowReturn_pos P hx0.le
+  have hDen : 0 < x * wideReturn P x + (1 - x) * narrowReturn P x :=
+    replicatorStep_denom_pos hwW hwN hx0.le hx1.le
+  have hDiff : assortStep P x - x =
+      x * (1 - x) * (effectiveCoupling P * P.b - P.c) /
+        (x * wideReturn P x + (1 - x) * narrowReturn P x) := by
+    unfold assortStep
+    rw [replicatorStep_sub_self hDen.ne', wideReturn_sub_narrowReturn, assortAdvantage]
+  have hFacPos : 0 < x * (1 - x) := mul_pos hx0 (sub_pos.mpr hx1)
+  refine ⟨?_, ?_, ?_⟩
+  · rw [← sub_neg, hDiff, div_lt_iff₀ hDen, zero_mul]
+    constructor <;> intro h <;> nlinarith
+  · rw [← sub_eq_zero, hDiff, div_eq_zero_iff]
+    constructor
+    · rintro (hNum | hD)
+      · rcases mul_eq_zero.mp hNum with hF | hAdv
+        · linarith
+        · exact sub_eq_zero.mp hAdv
+      · exact absurd hD hDen.ne'
+    · intro hEq
+      left
+      rw [sub_eq_zero.mpr hEq, mul_zero]
+  · rw [← sub_pos, hDiff, lt_div_iff₀ hDen, zero_mul]
+    constructor <;> intro h <;> nlinarith
+
+/-- **Subcritical Collapse of Wide Concern (`subcritical_wide_concern_vanishes`):**
+Whenever `effectiveCoupling P * P.b < P.c`, wide-concern share from any `x₀ ∈ (0, 1)` obeys a
+uniform geometric bound `ρ ^ n * (x₀ / (1 - x₀))` with `ρ ∈ (0, 1)` and vanishes below every
+`ε > 0`. -/
+theorem subcritical_wide_concern_vanishes (P : AssortmentParams) {x₀ : ℝ}
+    (hx0 : 0 < x₀) (hx1 : x₀ < 1) (hSub : effectiveCoupling P * P.b < P.c) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ρ < 1 ∧
+      (∀ n : ℕ, 0 < assortOrbit P x₀ n ∧ assortOrbit P x₀ n ≤ ρ ^ n * (x₀ / (1 - x₀))) ∧
+      (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → assortOrbit P x₀ n < ε) := by
+  let Δ : ℝ := P.c - effectiveCoupling P * P.b
+  have hΔPos : 0 < Δ := sub_pos.mpr hSub
+  have hMaxPos : 0 < P.w₀ + P.b := by linarith [P.hw₀, P.hc, P.hb]
+  let ρ : ℝ := 1 - Δ / (P.w₀ + P.b)
+  have hEff0 : 0 ≤ effectiveCoupling P := effectiveCoupling_nonneg P
+  have hEff1 : effectiveCoupling P ≤ 1 := effectiveCoupling_le_one P
+  have hΔLt : Δ < P.w₀ + P.b := by
+    dsimp only [Δ]
+    have hEffB : 0 ≤ effectiveCoupling P * P.b := mul_nonneg hEff0 P.hb
+    linarith [P.hw₀, P.hb]
+  have hρPos : 0 < ρ := by
+    dsimp only [ρ]
+    have hDivLt : Δ / (P.w₀ + P.b) < 1 := (div_lt_one hMaxPos).mpr hΔLt
+    linarith
+  have hρLtOne : ρ < 1 := by
+    dsimp only [ρ]
+    have hDivPos : 0 < Δ / (P.w₀ + P.b) := div_pos hΔPos hMaxPos
+    linarith
+  have hRatio : ∀ x : ℝ, 0 < x → x < 1 → wideReturn P x / narrowReturn P x ≤ ρ := by
+    intro x h0 h1
+    have hwN : 0 < narrowReturn P x := narrowReturn_pos P h0.le
+    have hSubEq : wideReturn P x = narrowReturn P x - Δ := by
+      have h := wideReturn_sub_narrowReturn P x
+      dsimp only [Δ, assortAdvantage] at h ⊢
+      linarith
+    have hLeMax : narrowReturn P x ≤ P.w₀ + P.b := by
+      unfold narrowReturn
+      have hProd : (1 - effectiveCoupling P) * x ≤ 1 := by nlinarith
+      have hMul : (1 - effectiveCoupling P) * x * P.b ≤ 1 * P.b :=
+        mul_le_mul_of_nonneg_right hProd P.hb
+      linarith
+    have hFrac : Δ / (P.w₀ + P.b) ≤ Δ / narrowReturn P x :=
+      div_le_div_of_nonneg_left hΔPos.le hwN hLeMax
+    have hSplit : wideReturn P x / narrowReturn P x = 1 - Δ / narrowReturn P x := by
+      rw [hSubEq, sub_div, div_self hwN.ne']
+    dsimp only [ρ]
+    linarith
+  have hOdds : ∀ n : ℕ,
+      assortOrbit P x₀ n / (1 - assortOrbit P x₀ n) ≤ ρ ^ n * (x₀ / (1 - x₀)) := by
+    intro n
+    induction n with
+    | zero => simp [assortOrbit]
+    | succ n ih =>
+      obtain ⟨hn0, hn1⟩ := assortOrbit_mem_Ioo P hx0 hx1 n
+      dsimp only [assortOrbit, assortStep]
+      rw [replicatorStep_odds (wideReturn_pos P hn0.le) (narrowReturn_pos P hn0.le) hn0 hn1]
+      have hOddsNonneg : 0 ≤ assortOrbit P x₀ n / (1 - assortOrbit P x₀ n) :=
+        div_nonneg hn0.le (sub_pos.mpr hn1).le
+      calc
+        wideReturn P (assortOrbit P x₀ n) / narrowReturn P (assortOrbit P x₀ n) *
+            (assortOrbit P x₀ n / (1 - assortOrbit P x₀ n))
+            ≤ ρ * (assortOrbit P x₀ n / (1 - assortOrbit P x₀ n)) :=
+          mul_le_mul_of_nonneg_right (hRatio _ hn0 hn1) hOddsNonneg
+        _ ≤ ρ * (ρ ^ n * (x₀ / (1 - x₀))) := mul_le_mul_of_nonneg_left ih hρPos.le
+        _ = ρ ^ (n + 1) * (x₀ / (1 - x₀)) := by rw [pow_succ', mul_assoc]
+  have hBound : ∀ n : ℕ,
+      0 < assortOrbit P x₀ n ∧ assortOrbit P x₀ n ≤ ρ ^ n * (x₀ / (1 - x₀)) := by
+    intro n
+    obtain ⟨hn0, hn1⟩ := assortOrbit_mem_Ioo P hx0 hx1 n
+    have hLeOdds : assortOrbit P x₀ n ≤ assortOrbit P x₀ n / (1 - assortOrbit P x₀ n) := by
+      rw [le_div_iff₀ (sub_pos.mpr hn1)]
+      nlinarith
+    exact ⟨hn0, le_trans hLeOdds (hOdds n)⟩
+  refine ⟨ρ, hρPos, hρLtOne, hBound, fun ε hε => ?_⟩
+  have hC : 0 ≤ x₀ / (1 - x₀) := div_nonneg hx0.le (sub_pos.mpr hx1).le
+  obtain ⟨N, hN⟩ := geom_pow_eventually_lt hρPos.le hρLtOne hC ε hε
+  exact ⟨N, fun n hn => lt_of_le_of_lt (hBound n).2 (hN n hn)⟩
+
+/-- **Supercritical Invasion & Eternal Viability of Wide Concern
+(`supercritical_wide_concern_invades_and_persists`):**
+Whenever `P.c < effectiveCoupling P * P.b`, wide concern starting from ANY `x₀ ∈ (0, 1)` stays
+eternally inside `Becoming.Viability.Kernel (detProcess (assortStep P)) (fun x => x₀ ≤ x ∧ x < 1) x₀`
+and converges geometrically to `1` (`1 - x_n ≤ σ ^ n * ((1 - x₀) / x₀)`). -/
+theorem supercritical_wide_concern_invades_and_persists (P : AssortmentParams) {x₀ : ℝ}
+    (hx0 : 0 < x₀) (hx1 : x₀ < 1) (hSuper : P.c < effectiveCoupling P * P.b) :
+    Becoming.Viability.Kernel (detProcess (assortStep P)) (fun x => x₀ ≤ x ∧ x < 1) x₀ ∧
+    ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧
+      (∀ n : ℕ, assortOrbit P x₀ n < 1 ∧ 1 - assortOrbit P x₀ n ≤ σ ^ n * ((1 - x₀) / x₀)) ∧
+      (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 1 - ε < assortOrbit P x₀ n) := by
+  have hCert : Becoming.Viability.Certificate (detProcess (assortStep P))
+      (fun x => x₀ ≤ x ∧ x < 1) (fun x => x₀ ≤ x ∧ x < 1) := by
+    refine ⟨fun _ hx => hx, fun s _ t hStep hs => ?_⟩
+    subst hStep
+    have hsPos : 0 < s := lt_of_lt_of_le hx0 hs.1
+    have hInc : s < assortStep P s := (assort_phase_drift_sign_iff P hsPos hs.2).2.2.mpr hSuper
+    have hIoo := replicatorStep_mem_Ioo (wideReturn_pos P hsPos.le) (narrowReturn_pos P hsPos.le) hsPos hs.2
+    exact ⟨le_trans hs.1 hInc.le, hIoo.2⟩
+  have hKernel : Becoming.Viability.Kernel (detProcess (assortStep P))
+      (fun x => x₀ ≤ x ∧ x < 1) x₀ :=
+    hCert.kernel ⟨le_rfl, hx1⟩
+  let Δ : ℝ := effectiveCoupling P * P.b - P.c
+  have hΔPos : 0 < Δ := sub_pos.mpr hSuper
+  have hMaxPos : 0 < P.w₀ - P.c + P.b := by linarith [P.hw₀, P.hb]
+  let σ : ℝ := 1 - Δ / (P.w₀ - P.c + P.b)
+  have hEff1 : effectiveCoupling P ≤ 1 := effectiveCoupling_le_one P
+  have hΔLt : Δ < P.w₀ - P.c + P.b := by
+    dsimp only [Δ]
+    have hEffB : effectiveCoupling P * P.b ≤ 1 * P.b := mul_le_mul_of_nonneg_right hEff1 P.hb
+    linarith [P.hw₀, P.hc]
+  have hσPos : 0 < σ := by
+    dsimp only [σ]
+    have hDivLt : Δ / (P.w₀ - P.c + P.b) < 1 := (div_lt_one hMaxPos).mpr hΔLt
+    linarith
+  have hσLtOne : σ < 1 := by
+    dsimp only [σ]
+    have hDivPos : 0 < Δ / (P.w₀ - P.c + P.b) := div_pos hΔPos hMaxPos
+    linarith
+  have hRatio : ∀ x : ℝ, 0 < x → x < 1 → narrowReturn P x / wideReturn P x ≤ σ := by
+    intro x h0 h1
+    have hwW : 0 < wideReturn P x := wideReturn_pos P h0.le
+    have hSubEq : narrowReturn P x = wideReturn P x - Δ := by
+      have h := wideReturn_sub_narrowReturn P x
+      dsimp only [Δ, assortAdvantage] at h ⊢
+      linarith
+    have hLeMax : wideReturn P x ≤ P.w₀ - P.c + P.b := by
+      unfold wideReturn
+      have hCoef : effectiveCoupling P + (1 - effectiveCoupling P) * x ≤ 1 := by
+        have h1e : 0 ≤ 1 - effectiveCoupling P := sub_nonneg.mpr hEff1
+        nlinarith
+      have hMul : (effectiveCoupling P + (1 - effectiveCoupling P) * x) * P.b ≤ 1 * P.b :=
+        mul_le_mul_of_nonneg_right hCoef P.hb
+      linarith
+    have hFrac : Δ / (P.w₀ - P.c + P.b) ≤ Δ / wideReturn P x :=
+      div_le_div_of_nonneg_left hΔPos.le hwW hLeMax
+    have hSplit : narrowReturn P x / wideReturn P x = 1 - Δ / wideReturn P x := by
+      rw [hSubEq, sub_div, div_self hwW.ne']
+    dsimp only [σ]
+    linarith
+  have hInvOdds : ∀ n : ℕ,
+      (1 - assortOrbit P x₀ n) / assortOrbit P x₀ n ≤ σ ^ n * ((1 - x₀) / x₀) := by
+    intro n
+    induction n with
+    | zero => simp [assortOrbit]
+    | succ n ih =>
+      obtain ⟨hn0, hn1⟩ := assortOrbit_mem_Ioo P hx0 hx1 n
+      dsimp only [assortOrbit, assortStep]
+      rw [replicatorStep_invOdds (wideReturn_pos P hn0.le) (narrowReturn_pos P hn0.le) hn0 hn1]
+      have hNonneg : 0 ≤ (1 - assortOrbit P x₀ n) / assortOrbit P x₀ n :=
+        div_nonneg (sub_pos.mpr hn1).le hn0.le
+      calc
+        narrowReturn P (assortOrbit P x₀ n) / wideReturn P (assortOrbit P x₀ n) *
+            ((1 - assortOrbit P x₀ n) / assortOrbit P x₀ n)
+            ≤ σ * ((1 - assortOrbit P x₀ n) / assortOrbit P x₀ n) :=
+          mul_le_mul_of_nonneg_right (hRatio _ hn0 hn1) hNonneg
+        _ ≤ σ * (σ ^ n * ((1 - x₀) / x₀)) := mul_le_mul_of_nonneg_left ih hσPos.le
+        _ = σ ^ (n + 1) * ((1 - x₀) / x₀) := by rw [pow_succ', mul_assoc]
+  have hBound : ∀ n : ℕ,
+      assortOrbit P x₀ n < 1 ∧ 1 - assortOrbit P x₀ n ≤ σ ^ n * ((1 - x₀) / x₀) := by
+    intro n
+    obtain ⟨hn0, hn1⟩ := assortOrbit_mem_Ioo P hx0 hx1 n
+    have hLeInv : 1 - assortOrbit P x₀ n ≤ (1 - assortOrbit P x₀ n) / assortOrbit P x₀ n := by
+      rw [le_div_iff₀ hn0]
+      nlinarith
+    exact ⟨hn1, le_trans hLeInv (hInvOdds n)⟩
+  refine ⟨hKernel, σ, hσPos, hσLtOne, hBound, fun ε hε => ?_⟩
+  have hC : 0 ≤ (1 - x₀) / x₀ := div_nonneg (sub_pos.mpr hx1).le hx0.le
+  obtain ⟨N, hN⟩ := geom_pow_eventually_lt hσPos.le hσLtOne hC ε hε
+  exact ⟨N, fun n hn => by linarith [(hBound n).2, hN n hn]⟩
+
+/-- Concrete subcritical witness: `w₀ = 2, b = 3, c = 1, r = 1/5, q = 0` gives `r_eff * b = 3/5 < 1`. -/
+noncomputable def subcriticalAssortWitness : AssortmentParams where
+  w₀ := 2
+  b := 3
+  c := 1
+  r := 1 / 5
+  q := 0
+  hb := by norm_num
+  hc := by norm_num
+  hw₀ := by norm_num
+  hr0 := by norm_num
+  hr1 := by norm_num
+  hq0 := by norm_num
+  hq1 := by norm_num
+
+/-- Concrete supercritical witness: raising only the reciprocal gate `q = 0 → 1/4` with the same
+`w₀ = 2, b = 3, c = 1, r = 1/5` flips `r_eff * b = 3/5 < 1` to `6/5 > 1`. -/
+noncomputable def supercriticalAssortWitness : AssortmentParams where
+  w₀ := 2
+  b := 3
+  c := 1
+  r := 1 / 5
+  q := 1 / 4
+  hb := by norm_num
+  hc := by norm_num
+  hw₀ := by norm_num
+  hr0 := by norm_num
+  hr1 := by norm_num
+  hq0 := by norm_num
+  hq1 := by norm_num
+
+/-- **Rational Reciprocal-Gate Phase-Flip Witness (`assortment_phase_flip_witness`):**
+At identical `(w₀, b, c, r) = (2, 3, 1, 1/5)`, `q = 0` yields `3/5 < 1` (vanishing from every
+interior start) while `q = 1/4` yields `6/5 > 1` (eternal `Viability.Kernel` and convergence to `1`
+from every interior start). -/
+theorem assortment_phase_flip_witness :
+    effectiveCoupling subcriticalAssortWitness * subcriticalAssortWitness.b = 3 / 5 ∧
+    effectiveCoupling subcriticalAssortWitness * subcriticalAssortWitness.b <
+      subcriticalAssortWitness.c ∧
+    effectiveCoupling supercriticalAssortWitness * supercriticalAssortWitness.b = 6 / 5 ∧
+    supercriticalAssortWitness.c <
+      effectiveCoupling supercriticalAssortWitness * supercriticalAssortWitness.b ∧
+    (∀ x₀ : ℝ, 0 < x₀ → x₀ < 1 →
+      ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+        assortOrbit subcriticalAssortWitness x₀ n < ε) ∧
+    (∀ x₀ : ℝ, 0 < x₀ → x₀ < 1 →
+      Becoming.Viability.Kernel (detProcess (assortStep supercriticalAssortWitness))
+        (fun x => x₀ ≤ x ∧ x < 1) x₀ ∧
+      ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+        1 - ε < assortOrbit supercriticalAssortWitness x₀ n) := by
+  have hSubVal : effectiveCoupling subcriticalAssortWitness * subcriticalAssortWitness.b = 3 / 5 := by
+    norm_num [effectiveCoupling, subcriticalAssortWitness]
+  have hSubLt : effectiveCoupling subcriticalAssortWitness * subcriticalAssortWitness.b <
+      subcriticalAssortWitness.c := by
+    rw [hSubVal]; norm_num [subcriticalAssortWitness]
+  have hSupVal : effectiveCoupling supercriticalAssortWitness * supercriticalAssortWitness.b = 6 / 5 := by
+    norm_num [effectiveCoupling, supercriticalAssortWitness]
+  have hSupGt : supercriticalAssortWitness.c <
+      effectiveCoupling supercriticalAssortWitness * supercriticalAssortWitness.b := by
+    rw [hSupVal]; norm_num [supercriticalAssortWitness]
+  refine ⟨hSubVal, hSubLt, hSupVal, hSupGt, ?_, ?_⟩
+  · intro x₀ hx0 hx1
+    obtain ⟨_, _, _, _, hVan⟩ := subcritical_wide_concern_vanishes subcriticalAssortWitness hx0 hx1 hSubLt
+    exact hVan
+  · intro x₀ hx0 hx1
+    obtain ⟨hK, _, _, _, _, hConv⟩ :=
+      supercritical_wide_concern_invades_and_persists supercriticalAssortWitness hx0 hx1 hSupGt
+    exact ⟨hK, hConv⟩
+
+/-! ## Section 2: Bistable Synergy / Critical-Mass Tipping Point & Irreversible Hysteresis -/
+
+/-- Parameters of a bistable synergy population where wide-concern return grows linearly with
+wide-concern density `x` (`w_W(x) = w₀ + b₀ + s * x - c`, `w_N(x) = w₀`), with subcritical solo
+return `b₀ < c` and supercritical collective return `c < b₀ + s`. -/
+structure BistableSynergyParams where
+  w₀ : ℝ
+  b₀ : ℝ
+  s : ℝ
+  c : ℝ
+  hb₀ : 0 ≤ b₀
+  hs : 0 < s
+  hw₀ : 0 < w₀
+  hcw : c < w₀ + b₀
+  hSubCrit : b₀ < c
+  hSuperCrit : c < b₀ + s
+
+/-- Interior critical-mass tipping point `x* = (c - b₀) / s`. -/
+noncomputable def tippingPoint (S : BistableSynergyParams) : ℝ :=
+  (S.c - S.b₀) / S.s
+
+theorem tippingPoint_mem_Ioo (S : BistableSynergyParams) :
+    0 < tippingPoint S ∧ tippingPoint S < 1 := by
+  unfold tippingPoint
+  exact ⟨div_pos (sub_pos.mpr S.hSubCrit) S.hs, (div_lt_one S.hs).mpr (by linarith [S.hSuperCrit])⟩
+
+/-- Wide-concern expected return at share `x` under bistable synergy. -/
+def synergyWideReturn (S : BistableSynergyParams) (x : ℝ) : ℝ :=
+  S.w₀ + S.b₀ + S.s * x - S.c
+
+/-- Narrow baseline expected return under bistable synergy. -/
+def synergyNarrowReturn (S : BistableSynergyParams) (_x : ℝ) : ℝ :=
+  S.w₀
+
+theorem synergyWideReturn_pos (S : BistableSynergyParams) {x : ℝ} (hx0 : 0 ≤ x) :
+    0 < synergyWideReturn S x := by
+  unfold synergyWideReturn
+  have hSX : 0 ≤ S.s * x := mul_nonneg S.hs.le hx0
+  linarith [S.hcw]
+
+theorem synergyWideReturn_sub_narrowReturn (S : BistableSynergyParams) (x : ℝ) :
+    synergyWideReturn S x - synergyNarrowReturn S x = S.s * (x - tippingPoint S) := by
+  unfold synergyWideReturn synergyNarrowReturn tippingPoint
+  field_simp [S.hs.ne']
+  ring
+
+/-- One-step replicator update for bistable synergy dynamics. -/
+noncomputable def synergyStep (S : BistableSynergyParams) (x : ℝ) : ℝ :=
+  replicatorStep (synergyWideReturn S x) (synergyNarrowReturn S x) x
+
+/-- `n`-step orbit of wide-concern share under `synergyStep S`. -/
+noncomputable def synergyOrbit (S : BistableSynergyParams) (x₀ : ℝ) : ℕ → ℝ
+  | 0 => x₀
+  | n + 1 => synergyStep S (synergyOrbit S x₀ n)
+
+theorem synergyOrbit_mem_Ioo (S : BistableSynergyParams) {x₀ : ℝ} (hx0 : 0 < x₀) (hx1 : x₀ < 1) :
+    ∀ n : ℕ, 0 < synergyOrbit S x₀ n ∧ synergyOrbit S x₀ n < 1
+  | 0 => ⟨hx0, hx1⟩
+  | n + 1 => by
+    obtain ⟨h0, h1⟩ := synergyOrbit_mem_Ioo S hx0 hx1 n
+    exact replicatorStep_mem_Ioo (synergyWideReturn_pos S h0.le) S.hw₀ h0 h1
+
+/-- **Bistable Critical-Mass Phase Transition (`bistable_critical_mass_phase_transition`):**
+1. `tippingPoint S ∈ (0, 1)` is an exact fixed point of `synergyStep S`.
+2. *(Narrow-lock basin `0 < x₀ < x*`):* trapped eternally in `Viability.Kernel` on `(0, x₀]` and
+   decays geometrically to `0`.
+3. *(Wide-concern basin `x* < x₀ < 1`):* trapped eternally in `Viability.Kernel` on `[x₀, 1)` and
+   converges geometrically to `1`. -/
+theorem bistable_critical_mass_phase_transition (S : BistableSynergyParams) :
+    (0 < tippingPoint S ∧ tippingPoint S < 1) ∧
+    synergyStep S (tippingPoint S) = tippingPoint S ∧
+    (∀ x₀ : ℝ, 0 < x₀ → x₀ < tippingPoint S →
+      Becoming.Viability.Kernel (detProcess (synergyStep S)) (fun x => 0 < x ∧ x ≤ x₀) x₀ ∧
+      ∃ ρ : ℝ, 0 < ρ ∧ ρ < 1 ∧
+        (∀ n : ℕ, 0 < synergyOrbit S x₀ n ∧ synergyOrbit S x₀ n ≤ ρ ^ n * (x₀ / (1 - x₀))) ∧
+        (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → synergyOrbit S x₀ n < ε)) ∧
+    (∀ x₀ : ℝ, tippingPoint S < x₀ → x₀ < 1 →
+      Becoming.Viability.Kernel (detProcess (synergyStep S)) (fun x => x₀ ≤ x ∧ x < 1) x₀ ∧
+      ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧
+        (∀ n : ℕ, synergyOrbit S x₀ n < 1 ∧ 1 - synergyOrbit S x₀ n ≤ σ ^ n * ((1 - x₀) / x₀)) ∧
+        (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 1 - ε < synergyOrbit S x₀ n)) := by
+  obtain ⟨hTip0, hTip1⟩ := tippingPoint_mem_Ioo S
+  have hFix : synergyStep S (tippingPoint S) = tippingPoint S := by
+    have hDen : 0 < tippingPoint S * synergyWideReturn S (tippingPoint S) +
+        (1 - tippingPoint S) * synergyNarrowReturn S (tippingPoint S) :=
+      replicatorStep_denom_pos (synergyWideReturn_pos S hTip0.le) S.hw₀ hTip0.le hTip1.le
+    have hSub : synergyStep S (tippingPoint S) - tippingPoint S = 0 := by
+      unfold synergyStep
+      rw [replicatorStep_sub_self hDen.ne', synergyWideReturn_sub_narrowReturn]
+      simp
+    exact sub_eq_zero.mp hSub
+  refine ⟨⟨hTip0, hTip1⟩, hFix, ?_, ?_⟩
+  · intro x₀ hx0 hxLt
+    have hx1 : x₀ < 1 := lt_trans hxLt hTip1
+    have hStepDec : ∀ x : ℝ, 0 < x → x ≤ x₀ → 0 < synergyStep S x ∧ synergyStep S x ≤ x := by
+      intro x h0 hLe
+      have hxLtTip : x < tippingPoint S := lt_of_le_of_lt hLe hxLt
+      have hxLt1 : x < 1 := lt_trans hxLtTip hTip1
+      have hwW : 0 < synergyWideReturn S x := synergyWideReturn_pos S h0.le
+      have hDen : 0 < x * synergyWideReturn S x + (1 - x) * synergyNarrowReturn S x :=
+        replicatorStep_denom_pos hwW S.hw₀ h0.le hxLt1.le
+      have hIoo := replicatorStep_mem_Ioo hwW S.hw₀ h0 hxLt1
+      have hDiff : synergyStep S x - x < 0 := by
+        unfold synergyStep
+        rw [replicatorStep_sub_self hDen.ne', synergyWideReturn_sub_narrowReturn]
+        have hNumNeg : x * (1 - x) * (S.s * (x - tippingPoint S)) < 0 :=
+          mul_neg_of_pos_of_neg (mul_pos h0 (sub_pos.mpr hxLt1))
+            (mul_neg_of_pos_of_neg S.hs (sub_neg.mpr hxLtTip))
+        exact div_neg_of_neg_of_pos hNumNeg hDen
+      exact ⟨hIoo.1, by linarith⟩
+    have hCert : Becoming.Viability.Certificate (detProcess (synergyStep S))
+        (fun x => 0 < x ∧ x ≤ x₀) (fun x => 0 < x ∧ x ≤ x₀) := by
+      refine ⟨fun _ hx => hx, fun s _ t hStep hs => ?_⟩
+      subst hStep
+      obtain ⟨hPos, hDec⟩ := hStepDec s hs.1 hs.2
+      exact ⟨hPos, le_trans hDec hs.2⟩
+    have hKernel : Becoming.Viability.Kernel (detProcess (synergyStep S))
+        (fun x => 0 < x ∧ x ≤ x₀) x₀ :=
+      hCert.kernel ⟨hx0, le_rfl⟩
+    have hOrbLe : ∀ n : ℕ, 0 < synergyOrbit S x₀ n ∧ synergyOrbit S x₀ n ≤ x₀ := by
+      intro n
+      induction n with
+      | zero => exact ⟨hx0, le_rfl⟩
+      | succ n ih =>
+        obtain ⟨hPos, hDec⟩ := hStepDec _ ih.1 ih.2
+        exact ⟨hPos, le_trans hDec ih.2⟩
+    let ρ : ℝ := synergyWideReturn S x₀ / S.w₀
+    have hwW0Pos : 0 < synergyWideReturn S x₀ := synergyWideReturn_pos S hx0.le
+    have hwW0Lt : synergyWideReturn S x₀ < S.w₀ := by
+      have hSub := synergyWideReturn_sub_narrowReturn S x₀
+      unfold synergyNarrowReturn at hSub
+      have hNeg : S.s * (x₀ - tippingPoint S) < 0 := mul_neg_of_pos_of_neg S.hs (sub_neg.mpr hxLt)
+      linarith
+    have hρPos : 0 < ρ := div_pos hwW0Pos S.hw₀
+    have hρLtOne : ρ < 1 := (div_lt_one S.hw₀).mpr hwW0Lt
+    have hOdds : ∀ n : ℕ,
+        synergyOrbit S x₀ n / (1 - synergyOrbit S x₀ n) ≤ ρ ^ n * (x₀ / (1 - x₀)) := by
+      intro n
+      induction n with
+      | zero => simp [synergyOrbit]
+      | succ n ih =>
+        obtain ⟨hn0, hnLe⟩ := hOrbLe n
+        have hn1 : synergyOrbit S x₀ n < 1 := lt_of_le_of_lt hnLe hx1
+        dsimp only [synergyOrbit, synergyStep]
+        rw [replicatorStep_odds (synergyWideReturn_pos S hn0.le)
+          (show 0 < synergyNarrowReturn S (synergyOrbit S x₀ n) from S.hw₀) hn0 hn1]
+        have hMono : synergyWideReturn S (synergyOrbit S x₀ n) ≤ synergyWideReturn S x₀ := by
+          unfold synergyWideReturn
+          nlinarith [S.hs]
+        have hRatio : synergyWideReturn S (synergyOrbit S x₀ n) /
+            synergyNarrowReturn S (synergyOrbit S x₀ n) ≤ ρ := by
+          dsimp only [ρ, synergyNarrowReturn]
+          exact div_le_div_of_nonneg_right hMono S.hw₀.le
+        have hOddsNonneg : 0 ≤ synergyOrbit S x₀ n / (1 - synergyOrbit S x₀ n) :=
+          div_nonneg hn0.le (sub_pos.mpr hn1).le
+        calc
+          synergyWideReturn S (synergyOrbit S x₀ n) / synergyNarrowReturn S (synergyOrbit S x₀ n) *
+              (synergyOrbit S x₀ n / (1 - synergyOrbit S x₀ n))
+              ≤ ρ * (synergyOrbit S x₀ n / (1 - synergyOrbit S x₀ n)) :=
+            mul_le_mul_of_nonneg_right hRatio hOddsNonneg
+          _ ≤ ρ * (ρ ^ n * (x₀ / (1 - x₀))) := mul_le_mul_of_nonneg_left ih hρPos.le
+          _ = ρ ^ (n + 1) * (x₀ / (1 - x₀)) := by rw [pow_succ', mul_assoc]
+    have hBound : ∀ n : ℕ,
+        0 < synergyOrbit S x₀ n ∧ synergyOrbit S x₀ n ≤ ρ ^ n * (x₀ / (1 - x₀)) := by
+      intro n
+      obtain ⟨hn0, hn1⟩ := synergyOrbit_mem_Ioo S hx0 hx1 n
+      have hLeOdds : synergyOrbit S x₀ n ≤ synergyOrbit S x₀ n / (1 - synergyOrbit S x₀ n) := by
+        rw [le_div_iff₀ (sub_pos.mpr hn1)]
+        nlinarith
+      exact ⟨hn0, le_trans hLeOdds (hOdds n)⟩
+    refine ⟨hKernel, ρ, hρPos, hρLtOne, hBound, fun ε hε => ?_⟩
+    have hC : 0 ≤ x₀ / (1 - x₀) := div_nonneg hx0.le (sub_pos.mpr hx1).le
+    obtain ⟨N, hN⟩ := geom_pow_eventually_lt hρPos.le hρLtOne hC ε hε
+    exact ⟨N, fun n hn => lt_of_le_of_lt (hBound n).2 (hN n hn)⟩
+  · intro x₀ hxGt hx1
+    have hx0 : 0 < x₀ := lt_trans hTip0 hxGt
+    have hStepInc : ∀ x : ℝ, x₀ ≤ x → x < 1 → x ≤ synergyStep S x ∧ synergyStep S x < 1 := by
+      intro x hGe hLt1
+      have hxGtTip : tippingPoint S < x := lt_of_lt_of_le hxGt hGe
+      have hxPos : 0 < x := lt_trans hTip0 hxGtTip
+      have hwW : 0 < synergyWideReturn S x := synergyWideReturn_pos S hxPos.le
+      have hDen : 0 < x * synergyWideReturn S x + (1 - x) * synergyNarrowReturn S x :=
+        replicatorStep_denom_pos hwW S.hw₀ hxPos.le hLt1.le
+      have hIoo := replicatorStep_mem_Ioo hwW S.hw₀ hxPos hLt1
+      have hDiff : 0 < synergyStep S x - x := by
+        unfold synergyStep
+        rw [replicatorStep_sub_self hDen.ne', synergyWideReturn_sub_narrowReturn]
+        exact div_pos
+          (mul_pos (mul_pos hxPos (sub_pos.mpr hLt1)) (mul_pos S.hs (sub_pos.mpr hxGtTip))) hDen
+      exact ⟨by linarith, hIoo.2⟩
+    have hCert : Becoming.Viability.Certificate (detProcess (synergyStep S))
+        (fun x => x₀ ≤ x ∧ x < 1) (fun x => x₀ ≤ x ∧ x < 1) := by
+      refine ⟨fun _ hx => hx, fun s _ t hStep hs => ?_⟩
+      subst hStep
+      obtain ⟨hInc, hLt1⟩ := hStepInc s hs.1 hs.2
+      exact ⟨le_trans hs.1 hInc, hLt1⟩
+    have hKernel : Becoming.Viability.Kernel (detProcess (synergyStep S))
+        (fun x => x₀ ≤ x ∧ x < 1) x₀ :=
+      hCert.kernel ⟨le_rfl, hx1⟩
+    have hOrbGe : ∀ n : ℕ, x₀ ≤ synergyOrbit S x₀ n ∧ synergyOrbit S x₀ n < 1 := by
+      intro n
+      induction n with
+      | zero => exact ⟨le_rfl, hx1⟩
+      | succ n ih =>
+        obtain ⟨hInc, hLt1⟩ := hStepInc _ ih.1 ih.2
+        exact ⟨le_trans ih.1 hInc, hLt1⟩
+    let σ : ℝ := S.w₀ / synergyWideReturn S x₀
+    have hwW0Pos : 0 < synergyWideReturn S x₀ := synergyWideReturn_pos S hx0.le
+    have hwW0Gt : S.w₀ < synergyWideReturn S x₀ := by
+      have hSub := synergyWideReturn_sub_narrowReturn S x₀
+      unfold synergyNarrowReturn at hSub
+      have hPos : 0 < S.s * (x₀ - tippingPoint S) := mul_pos S.hs (sub_pos.mpr hxGt)
+      linarith
+    have hσPos : 0 < σ := div_pos S.hw₀ hwW0Pos
+    have hσLtOne : σ < 1 := (div_lt_one hwW0Pos).mpr hwW0Gt
+    have hInvOdds : ∀ n : ℕ,
+        (1 - synergyOrbit S x₀ n) / synergyOrbit S x₀ n ≤ σ ^ n * ((1 - x₀) / x₀) := by
+      intro n
+      induction n with
+      | zero => simp [synergyOrbit]
+      | succ n ih =>
+        obtain ⟨hnGe, hn1⟩ := hOrbGe n
+        have hn0 : 0 < synergyOrbit S x₀ n := lt_of_lt_of_le hx0 hnGe
+        dsimp only [synergyOrbit, synergyStep]
+        rw [replicatorStep_invOdds (synergyWideReturn_pos S hn0.le)
+          (show 0 < synergyNarrowReturn S (synergyOrbit S x₀ n) from S.hw₀) hn0 hn1]
+        have hMono : synergyWideReturn S x₀ ≤ synergyWideReturn S (synergyOrbit S x₀ n) := by
+          unfold synergyWideReturn
+          nlinarith [S.hs]
+        have hRatio : synergyNarrowReturn S (synergyOrbit S x₀ n) /
+            synergyWideReturn S (synergyOrbit S x₀ n) ≤ σ := by
+          dsimp only [σ, synergyNarrowReturn]
+          exact div_le_div_of_nonneg_left S.hw₀.le hwW0Pos hMono
+        have hNonneg : 0 ≤ (1 - synergyOrbit S x₀ n) / synergyOrbit S x₀ n :=
+          div_nonneg (sub_pos.mpr hn1).le hn0.le
+        calc
+          synergyNarrowReturn S (synergyOrbit S x₀ n) / synergyWideReturn S (synergyOrbit S x₀ n) *
+              ((1 - synergyOrbit S x₀ n) / synergyOrbit S x₀ n)
+              ≤ σ * ((1 - synergyOrbit S x₀ n) / synergyOrbit S x₀ n) :=
+            mul_le_mul_of_nonneg_right hRatio hNonneg
+          _ ≤ σ * (σ ^ n * ((1 - x₀) / x₀)) := mul_le_mul_of_nonneg_left ih hσPos.le
+          _ = σ ^ (n + 1) * ((1 - x₀) / x₀) := by rw [pow_succ', mul_assoc]
+    have hBound : ∀ n : ℕ,
+        synergyOrbit S x₀ n < 1 ∧ 1 - synergyOrbit S x₀ n ≤ σ ^ n * ((1 - x₀) / x₀) := by
+      intro n
+      obtain ⟨hn0, hn1⟩ := synergyOrbit_mem_Ioo S hx0 hx1 n
+      have hLeInv : 1 - synergyOrbit S x₀ n ≤ (1 - synergyOrbit S x₀ n) / synergyOrbit S x₀ n := by
+        rw [le_div_iff₀ hn0]
+        nlinarith
+      exact ⟨hn1, le_trans hLeInv (hInvOdds n)⟩
+    refine ⟨hKernel, σ, hσPos, hσLtOne, hBound, fun ε hε => ?_⟩
+    have hC : 0 ≤ (1 - x₀) / x₀ := div_nonneg (sub_pos.mpr hx1).le hx0.le
+    obtain ⟨N, hN⟩ := geom_pow_eventually_lt hσPos.le hσLtOne hC ε hε
+    exact ⟨N, fun n hn => by linarith [(hBound n).2, hN n hn]⟩
+
+/-- **Irreversible Bistable Hysteresis (`bistable_hysteresis_irreversibility`):**
+Given two synergy regimes `S_low, S_high` with `tippingPoint S_low < tippingPoint S_high` and any
+initial share `x_init ∈ (tippingPoint S_low, tippingPoint S_high)`:
+1. *(Downward irreversible shock):* Under `S_low` alone, `x_init` converges to `1`; yet a finite
+   temporary shock under `S_high` pushes `x_mid` below `tippingPoint S_low` so that restoring
+   `S_low` STILL traps `x_mid` in the narrow-lock basin and collapses to `0`.
+2. *(Upward irreversible seeding):* Under `S_high` alone, `x_init` collapses to `0`; yet a finite
+   temporary seed/subsidy window under `S_low` pushes `x_mid` above `tippingPoint S_high` so that
+   raising parameters back to `S_high` STILL traps `x_mid` in eternal `Viability.Kernel` and
+   converges to `1`. -/
+theorem bistable_hysteresis_irreversibility (S_low S_high : BistableSynergyParams)
+    {x_init : ℝ} (hLow : tippingPoint S_low < x_init) (hHigh : x_init < tippingPoint S_high) :
+    (∃ T_shock : ℕ,
+      let x_mid := synergyOrbit S_high x_init T_shock
+      0 < x_mid ∧ x_mid < tippingPoint S_low ∧
+      Becoming.Viability.Kernel (detProcess (synergyStep S_low))
+        (fun x => 0 < x ∧ x ≤ x_mid) x_mid ∧
+      ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → synergyOrbit S_low x_mid n < ε) ∧
+    (∃ T_seed : ℕ,
+      let x_mid := synergyOrbit S_low x_init T_seed
+      tippingPoint S_high < x_mid ∧ x_mid < 1 ∧
+      Becoming.Viability.Kernel (detProcess (synergyStep S_high))
+        (fun x => x_mid ≤ x ∧ x < 1) x_mid ∧
+      ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 1 - ε < synergyOrbit S_high x_mid n) := by
+  have hLowTrans := bistable_critical_mass_phase_transition S_low
+  have hHighTrans := bistable_critical_mass_phase_transition S_high
+  have hInitPos : 0 < x_init := lt_trans hLowTrans.1.1 hLow
+  have hInitLt1 : x_init < 1 := lt_trans hHigh hHighTrans.1.2
+  refine ⟨?_, ?_⟩
+  · obtain ⟨_, _, _, _, _, hHighVan⟩ := hHighTrans.2.2.1 x_init hInitPos hHigh
+    obtain ⟨T_shock, hShock⟩ := hHighVan (tippingPoint S_low) hLowTrans.1.1
+    let x_mid := synergyOrbit S_high x_init T_shock
+    have hMidPos : 0 < x_mid := (synergyOrbit_mem_Ioo S_high hInitPos hInitLt1 T_shock).1
+    have hMidLt : x_mid < tippingPoint S_low := hShock T_shock le_rfl
+    obtain ⟨hKLow, _, _, _, _, hLowVan⟩ := hLowTrans.2.2.1 x_mid hMidPos hMidLt
+    exact ⟨T_shock, hMidPos, hMidLt, hKLow, hLowVan⟩
+  · obtain ⟨_, _, _, _, _, hLowConv⟩ := hLowTrans.2.2.2 x_init hLow hInitLt1
+    have hGapPos : 0 < 1 - tippingPoint S_high := sub_pos.mpr hHighTrans.1.2
+    obtain ⟨T_seed, hSeed⟩ := hLowConv (1 - tippingPoint S_high) hGapPos
+    let x_mid := synergyOrbit S_low x_init T_seed
+    have hMidGt : tippingPoint S_high < x_mid := by
+      have h := hSeed T_seed le_rfl
+      linarith
+    have hMidLt1 : x_mid < 1 := (synergyOrbit_mem_Ioo S_low hInitPos hInitLt1 T_seed).2
+    obtain ⟨hKHigh, _, _, _, _, hHighConv⟩ := hHighTrans.2.2.2 x_mid hMidGt hMidLt1
+    exact ⟨T_seed, hMidGt, hMidLt1, hKHigh, hHighConv⟩
+
+/-- Concrete bistable witness: `w₀ = 2, b₀ = 0, s = 3, c = 1` with tipping point `x* = 1/3`. -/
+noncomputable def bistableWitness : BistableSynergyParams where
+  w₀ := 2
+  b₀ := 0
+  s := 3
+  c := 1
+  hb₀ := by norm_num
+  hs := by norm_num
+  hw₀ := by norm_num
+  hcw := by norm_num
+  hSubCrit := by norm_num
+  hSuperCrit := by norm_num
+
+/-- Concrete low-outlay hysteresis witness: `w₀ = 3, b₀ = 0, s = 3, c = 1` (`x*_low = 1/3`). -/
+noncomputable def hysteresisLowWitness : BistableSynergyParams where
+  w₀ := 3
+  b₀ := 0
+  s := 3
+  c := 1
+  hb₀ := by norm_num
+  hs := by norm_num
+  hw₀ := by norm_num
+  hcw := by norm_num
+  hSubCrit := by norm_num
+  hSuperCrit := by norm_num
+
+/-- Concrete high-outlay hysteresis witness: `w₀ = 3, b₀ = 0, s = 3, c = 2` (`x*_high = 2/3`). -/
+noncomputable def hysteresisHighWitness : BistableSynergyParams where
+  w₀ := 3
+  b₀ := 0
+  s := 3
+  c := 2
+  hb₀ := by norm_num
+  hs := by norm_num
+  hw₀ := by norm_num
+  hcw := by norm_num
+  hSubCrit := by norm_num
+  hSuperCrit := by norm_num
+
+/-- **Concrete Rational Bistability & Hysteresis Witness (`bistable_rational_witness`):**
+Verifies `tippingPoint bistableWitness = 1/3`, `tippingPoint hysteresisLowWitness = 1/3`,
+`tippingPoint hysteresisHighWitness = 2/3`, split basin fates on `bistableWitness` (`1/4 → 0` vs
+`1/2 → 1`), and two-way irreversible hysteresis at `x_init = 1/2 ∈ (1/3, 2/3)`. -/
+theorem bistable_rational_witness :
+    tippingPoint bistableWitness = 1 / 3 ∧
+    tippingPoint hysteresisLowWitness = 1 / 3 ∧
+    tippingPoint hysteresisHighWitness = 2 / 3 ∧
+    (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → synergyOrbit bistableWitness (1 / 4) n < ε) ∧
+    (Becoming.Viability.Kernel (detProcess (synergyStep bistableWitness))
+      (fun x => (1 / 2 : ℝ) ≤ x ∧ x < 1) (1 / 2) ∧
+     ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 1 - ε < synergyOrbit bistableWitness (1 / 2) n) ∧
+    (∃ T_shock : ℕ,
+      let x_mid := synergyOrbit hysteresisHighWitness (1 / 2) T_shock
+      0 < x_mid ∧ x_mid < 1 / 3 ∧
+      ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → synergyOrbit hysteresisLowWitness x_mid n < ε) ∧
+    (∃ T_seed : ℕ,
+      let x_mid := synergyOrbit hysteresisLowWitness (1 / 2) T_seed
+      (2 / 3 : ℝ) < x_mid ∧ x_mid < 1 ∧
+      ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 1 - ε < synergyOrbit hysteresisHighWitness x_mid n) := by
+  have hTipB : tippingPoint bistableWitness = 1 / 3 := by
+    norm_num [tippingPoint, bistableWitness]
+  have hTipL : tippingPoint hysteresisLowWitness = 1 / 3 := by
+    norm_num [tippingPoint, hysteresisLowWitness]
+  have hTipH : tippingPoint hysteresisHighWitness = 2 / 3 := by
+    norm_num [tippingPoint, hysteresisHighWitness]
+  have hBTrans := bistable_critical_mass_phase_transition bistableWitness
+  obtain ⟨_, _, _, _, _, hBVan⟩ := hBTrans.2.2.1 (1 / 4) (by norm_num) (by rw [hTipB]; norm_num)
+  obtain ⟨hBK, _, _, _, _, hBConv⟩ := hBTrans.2.2.2 (1 / 2) (by rw [hTipB]; norm_num) (by norm_num)
+  obtain ⟨⟨T_shock, hS0, hSLt, _, hSVan⟩, ⟨T_seed, hEGt, hELt1, _, hEConv⟩⟩ :=
+    bistable_hysteresis_irreversibility hysteresisLowWitness hysteresisHighWitness
+      (x_init := (1 / 2 : ℝ))
+      (by rw [hTipL]; norm_num) (by rw [hTipH]; norm_num)
+  rw [hTipL] at hSLt
+  rw [hTipH] at hEGt
+  exact ⟨hTipB, hTipL, hTipH, hBVan, ⟨hBK, hBConv⟩, ⟨T_shock, hS0, hSLt, hSVan⟩,
+    ⟨T_seed, hEGt, hELt1, hEConv⟩⟩
+
+/-! ## Section 3: Geometric Horizon Discount Threshold, One-Way Downstream Impossibility,
+    and Pure-`L2` Myopia Non-Entailment -/
+
+/-- Infinite discounted future stream value `∑_{t=1}^∞ b * γ ^ t = b * (γ / (1 - γ))`. -/
+noncomputable def geometricStreamValue (γ b : ℝ) : ℝ :=
+  b * (γ / (1 - γ))
+
+/-- Finite `N`-round discounted future stream value `∑_{k=0}^{N-1} b * γ ^ (k + 1)`. -/
+def finiteGeometricStreamValue (γ b : ℝ) (N : ℕ) : ℝ :=
+  ∑ k ∈ Finset.range N, b * γ ^ (k + 1)
+
+theorem finiteGeometricSum_eq (γ b : ℝ) (hγ1 : γ ≠ 1) :
+    ∀ N : ℕ, finiteGeometricStreamValue γ b N = b * (γ * (1 - γ ^ N) / (1 - γ))
+  | 0 => by simp [finiteGeometricStreamValue]
+  | N + 1 => by
+    unfold finiteGeometricStreamValue
+    rw [Finset.sum_range_succ]
+    change finiteGeometricStreamValue γ b N + b * γ ^ (N + 1) =
+      b * (γ * (1 - γ ^ (N + 1)) / (1 - γ))
+    rw [finiteGeometricSum_eq γ b hγ1 N]
+    have hSubNe : 1 - γ ≠ 0 := sub_ne_zero.mpr (Ne.symm hγ1)
+    field_simp [hSubNe]
+    ring
+
+/-- Positive mediated return `b > 0` and immediate protective outlay `c > 0`. -/
+structure DiscountParams where
+  b : ℝ
+  c : ℝ
+  hb : 0 < b
+  hc : 0 < c
+
+/-- Critical geometric discount threshold `γ_crit = c / (b + c)`. -/
+noncomputable def discountCrit (b c : ℝ) : ℝ :=
+  c / (b + c)
+
+/-- **Geometric Horizon Discount Phase Threshold (`discount_myopia_phase_threshold_iff`):**
+For any positive mediated return `b > 0` and protective outlay `c > 0`, `γ_crit = c / (b + c) ∈ (0, 1)`
+governs the exact `< / = / >` trichotomy on `geometricStreamValue γ b` vs `c`, keeps EVERY
+finite-horizon sum strictly `< c` whenever `γ ≤ γ_crit`, and achieves strict finite-horizon
+dominance `c < finiteGeometricStreamValue γ b N` for all `N ≥ N₀` whenever `γ_crit < γ`. -/
+theorem discount_myopia_phase_threshold_iff (D : DiscountParams) {γ : ℝ}
+    (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) :
+    (0 < discountCrit D.b D.c ∧ discountCrit D.b D.c < 1) ∧
+    (geometricStreamValue γ D.b < D.c ↔ γ < discountCrit D.b D.c) ∧
+    (geometricStreamValue γ D.b = D.c ↔ γ = discountCrit D.b D.c) ∧
+    (D.c < geometricStreamValue γ D.b ↔ discountCrit D.b D.c < γ) ∧
+    (γ ≤ discountCrit D.b D.c → ∀ N : ℕ, finiteGeometricStreamValue γ D.b N < D.c) ∧
+    (discountCrit D.b D.c < γ →
+      ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → D.c < finiteGeometricStreamValue γ D.b N) := by
+  have hBC : 0 < D.b + D.c := add_pos D.hb D.hc
+  have hOneSub : 0 < 1 - γ := sub_pos.mpr hγ1
+  have hCrit0 : 0 < discountCrit D.b D.c := div_pos D.hc hBC
+  have hCrit1 : discountCrit D.b D.c < 1 := (div_lt_one hBC).mpr (by linarith [D.hb])
+  have hLtIff : geometricStreamValue γ D.b < D.c ↔ γ < discountCrit D.b D.c := by
+    unfold geometricStreamValue discountCrit
+    rw [mul_div_assoc', div_lt_iff₀ hOneSub, lt_div_iff₀ hBC]
+    constructor <;> intro h <;> linarith
+  have hEqIff : geometricStreamValue γ D.b = D.c ↔ γ = discountCrit D.b D.c := by
+    unfold geometricStreamValue discountCrit
+    rw [mul_div_assoc', div_eq_iff hOneSub.ne', eq_div_iff hBC.ne']
+    constructor <;> intro h <;> linarith
+  have hGtIff : D.c < geometricStreamValue γ D.b ↔ discountCrit D.b D.c < γ := by
+    unfold geometricStreamValue discountCrit
+    rw [mul_div_assoc', lt_div_iff₀ hOneSub, div_lt_iff₀ hBC]
+    constructor <;> intro h <;> linarith
+  refine ⟨⟨hCrit0, hCrit1⟩, hLtIff, hEqIff, hGtIff, ?_, ?_⟩
+  · intro hLe N
+    rw [finiteGeometricSum_eq γ D.b hγ1.ne N]
+    by_cases hγZero : γ = 0
+    · subst hγZero
+      simp [D.hc]
+    · have hγPos : 0 < γ := lt_of_le_of_ne hγ0 (Ne.symm hγZero)
+      have hPowPos : 0 < γ ^ N := pow_pos hγPos N
+      have hStrict : D.b * (γ * (1 - γ ^ N) / (1 - γ)) < geometricStreamValue γ D.b := by
+        unfold geometricStreamValue
+        have hSub : D.b * (γ / (1 - γ)) - D.b * (γ * (1 - γ ^ N) / (1 - γ)) =
+            D.b * (γ * γ ^ N / (1 - γ)) := by
+          field_simp [hOneSub.ne']
+          ring
+        have hDiffPos : 0 < D.b * (γ * γ ^ N / (1 - γ)) :=
+          mul_pos D.hb (div_pos (mul_pos hγPos hPowPos) hOneSub)
+        linarith
+      have hStreamLe : geometricStreamValue γ D.b ≤ D.c := by
+        rcases lt_or_eq_of_le hLe with hLt | hEq
+        · exact (hLtIff.mpr hLt).le
+        · exact (hEqIff.mpr hEq).le
+      exact lt_of_lt_of_le hStrict hStreamLe
+  · intro hGt
+    have hStreamGt : D.c < geometricStreamValue γ D.b := hGtIff.mpr hGt
+    have hεPos : 0 < geometricStreamValue γ D.b - D.c := sub_pos.mpr hStreamGt
+    have hStreamNonneg : 0 ≤ geometricStreamValue γ D.b :=
+      mul_nonneg D.hb.le (div_nonneg hγ0 hOneSub.le)
+    obtain ⟨N₀, hN₀⟩ := geom_pow_eventually_lt hγ0 hγ1 hStreamNonneg
+      (geometricStreamValue γ D.b - D.c) hεPos
+    refine ⟨N₀, fun N hN => ?_⟩
+    rw [finiteGeometricSum_eq γ D.b hγ1.ne N]
+    have hGap : geometricStreamValue γ D.b - D.b * (γ * (1 - γ ^ N) / (1 - γ)) =
+        γ ^ N * geometricStreamValue γ D.b := by
+      unfold geometricStreamValue
+      field_simp [hOneSub.ne']
+      ring
+    have hTail := hN₀ N hN
+    linarith
+
+/-- **One-Way Downstream Zero-Return Impossibility (`oneway_downstream_no_discount_threshold`):**
+When mediated return vanishes (`b = 0`) and protective outlay is positive (`0 < c`), both the
+infinite discounted stream `geometricStreamValue γ 0 = 0 < c` and every finite-horizon sum
+`finiteGeometricStreamValue γ 0 N = 0 < c` stay strictly below `c` for every `γ ∈ [0, 1)` (in
+particular every `γ ∈ (0, 1)`) and every `N : ℕ`: zero causal return cannot be rescued by any
+discount factor. -/
+theorem oneway_downstream_no_discount_threshold {c : ℝ} (hc : 0 < c) :
+    ∀ γ : ℝ, 0 ≤ γ → γ < 1 →
+      geometricStreamValue γ 0 = 0 ∧
+      geometricStreamValue γ 0 < c ∧
+      (∀ N : ℕ, finiteGeometricStreamValue γ 0 N = 0 ∧ finiteGeometricStreamValue γ 0 N < c) := by
+  intro γ _ _
+  have hInf : geometricStreamValue γ 0 = 0 := by
+    simp [geometricStreamValue]
+  have hFin : ∀ N : ℕ, finiteGeometricStreamValue γ 0 N = 0 := by
+    intro N
+    simp [finiteGeometricStreamValue]
+  exact ⟨hInf, by rw [hInf]; exact hc, fun N => ⟨hFin N, by rw [hFin N]; exact hc⟩⟩
+
+/-- Strictly positive real-valued temporal weighting `w : ℕ → ℝ`. -/
+def RealPositiveWeight (w : ℕ → ℝ) : Prop :=
+  ∀ t : ℕ, 0 < w t
+
+/-- A real temporal weighting is uniformly tail-myopic past horizon `T` at factor `K` when step `0`
+outweighs `K` times EVERY finite future window sum `∑_{k=0}^{N-1} w (T + 1 + k)`. -/
+def UniformlyTailMyopic (w : ℕ → ℝ) (T : ℕ) (K : ℝ) : Prop :=
+  ∀ N : ℕ, K * (∑ k ∈ Finset.range N, w (T + 1 + k)) < w 0
+
+/-- **Pure-`L2` Real-Myopia Non-Entailment (`l2_real_myopia_not_entails`):**
+Self-contained in `L2` (via `Becoming.EvaluativeIndependence.independent_of_dynamics`, zero
+project-`L3` imports):
+1. *(Contrast with `Nat`-granularity):* For ANY horizon `T : ℕ` and positive multiplier `K > 0`, a
+   SINGLE everywhere-positive geometric real weighting `w t = (1 / (K + 2)) ^ t` satisfies
+   `RealPositiveWeight w` AND `UniformlyTailMyopic w T K` across ALL window lengths `N : ℕ`.
+2. *(Non-entailment of non-myopic real weights):* No satisfiable dynamics-only law `law : D → Prop`
+   entails avoiding `UniformlyTailMyopic w T K` even among strictly positive real weightings.
+3. *(Non-entailment of supercritical discount patience):* For every `P : DiscountParams`, no
+   satisfiable dynamics-only law entails `discountCrit P.b P.c < γ` among discount factors `γ ∈ [0, 1)`. -/
+theorem l2_real_myopia_not_entails {D : Type*} {law : D → Prop} {d : D} (holds : law d)
+    (T : ℕ) {K : ℝ} (hK : 0 < K) (P : DiscountParams) :
+    (∃ w : ℕ → ℝ, RealPositiveWeight w ∧ UniformlyTailMyopic w T K) ∧
+    ¬ (∀ d' (w : ℕ → ℝ), law d' → RealPositiveWeight w → ¬ UniformlyTailMyopic w T K) ∧
+    ¬ (∀ d' (γ : ℝ), law d' → 0 ≤ γ → γ < 1 → discountCrit P.b P.c < γ) := by
+  let γ₀ : ℝ := 1 / (K + 2)
+  have hK2Pos : 0 < K + 2 := by linarith
+  have hγ₀Pos : 0 < γ₀ := div_pos zero_lt_one hK2Pos
+  have hγ₀Lt1 : γ₀ < 1 := (div_lt_one hK2Pos).mpr (by linarith)
+  have hOneSubPos : 0 < 1 - γ₀ := sub_pos.mpr hγ₀Lt1
+  let w₀ : ℕ → ℝ := fun t => γ₀ ^ t
+  have hwPos : RealPositiveWeight w₀ := fun t => pow_pos hγ₀Pos t
+  have hwMyopic : UniformlyTailMyopic w₀ T K := by
+    intro N
+    have hFactor : ∑ k ∈ Finset.range N, w₀ (T + 1 + k) =
+        γ₀ ^ T * finiteGeometricStreamValue γ₀ 1 N := by
+      unfold finiteGeometricStreamValue w₀
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [one_mul, ← pow_add, show T + (k + 1) = T + 1 + k by omega]
+    have hPowLe1 : γ₀ ^ T ≤ 1 := pow_le_one₀ hγ₀Pos.le hγ₀Lt1.le
+    have hFinLt : finiteGeometricStreamValue γ₀ 1 N < geometricStreamValue γ₀ 1 := by
+      rw [finiteGeometricSum_eq γ₀ 1 hγ₀Lt1.ne N]
+      unfold geometricStreamValue
+      have hDiff : 1 * (γ₀ / (1 - γ₀)) - 1 * (γ₀ * (1 - γ₀ ^ N) / (1 - γ₀)) =
+          γ₀ * γ₀ ^ N / (1 - γ₀) := by
+        field_simp [hOneSubPos.ne']
+        ring
+      have hDiffPos : 0 < γ₀ * γ₀ ^ N / (1 - γ₀) :=
+        div_pos (mul_pos hγ₀Pos (pow_pos hγ₀Pos N)) hOneSubPos
+      linarith
+    have hStreamEq : geometricStreamValue γ₀ 1 = 1 / (K + 1) := by
+      unfold geometricStreamValue
+      have hK1Pos : 0 < K + 1 := by linarith
+      have hSubEq : 1 - γ₀ = (K + 1) / (K + 2) := by
+        dsimp only [γ₀]
+        field_simp [hK2Pos.ne']
+        ring
+      rw [hSubEq]
+      dsimp only [γ₀]
+      field_simp [hK2Pos.ne', hK1Pos.ne']
+    have hFinNonneg : 0 ≤ finiteGeometricStreamValue γ₀ 1 N := by
+      unfold finiteGeometricStreamValue
+      exact Finset.sum_nonneg fun k _ => mul_nonneg zero_le_one (pow_nonneg hγ₀Pos.le _)
+    have hSumLt : ∑ k ∈ Finset.range N, w₀ (T + 1 + k) < 1 / (K + 1) := by
+      rw [hFactor]
+      calc
+        γ₀ ^ T * finiteGeometricStreamValue γ₀ 1 N
+            ≤ 1 * finiteGeometricStreamValue γ₀ 1 N := mul_le_mul_of_nonneg_right hPowLe1 hFinNonneg
+        _ = finiteGeometricStreamValue γ₀ 1 N := one_mul _
+        _ < geometricStreamValue γ₀ 1 := hFinLt
+        _ = 1 / (K + 1) := hStreamEq
+    have hKMulLt : K * (1 / (K + 1)) < 1 := by
+      have hK1Pos : 0 < K + 1 := by linarith
+      rw [mul_one_div, div_lt_one hK1Pos]
+      linarith
+    have hW0 : w₀ 0 = 1 := pow_zero γ₀
+    rw [hW0]
+    exact lt_trans (mul_lt_mul_of_pos_left hSumLt hK) hKMulLt
+  refine ⟨⟨w₀, hwPos, hwMyopic⟩, ?_, ?_⟩
+  · have ind := Becoming.EvaluativeIndependence.independent_of_dynamics (V := ℕ → ℝ) law
+    have hFails : ¬ (RealPositiveWeight w₀ → ¬ UniformlyTailMyopic w₀ T K) :=
+      fun imp => imp hwPos hwMyopic
+    exact ind.cannot_entail (Target := fun w => RealPositiveWeight w → ¬ UniformlyTailMyopic w T K)
+      (v := w₀) holds hFails
+  · have ind := Becoming.EvaluativeIndependence.independent_of_dynamics (V := ℝ) law
+    have hCritPos : 0 < discountCrit P.b P.c := div_pos P.hc (add_pos P.hb P.hc)
+    have hFails : ¬ ((0 : ℝ) ≤ 0 → (0 : ℝ) < 1 → discountCrit P.b P.c < 0) :=
+      fun imp => not_lt_of_gt hCritPos (imp le_rfl zero_lt_one)
+    exact ind.cannot_entail (Target := fun γ => 0 ≤ γ → γ < 1 → discountCrit P.b P.c < γ)
+      (v := (0 : ℝ)) holds hFails
+
+/-! ## Section 4: `ApproxCondensation` & `FastSlowManifold` Minority-Harm Tube + Sharp Breach Witness -/
+
+/-- Minority-harm safety guard on `FinDist Bool`: harm probability `p.w true` stays at most `Δ`. -/
+def minoritySafe (Δ : ℝ) (p : FinDist Bool) : Prop :=
+  p.w true ≤ Δ
+
+/-- On `Bool`, total variation distance equals `|p.w true - q.w true|`. -/
+theorem tvDist_bool_eq (p q : FinDist Bool) :
+    tvDist p q = |p.w true - q.w true| := by
+  unfold tvDist FiniteProb.tvDist
+  rw [Fintype.sum_bool]
+  have hp : p.w true + p.w false = 1 := by simpa [Fintype.sum_bool] using p.sum_eq_one
+  have hq : q.w true + q.w false = 1 := by simpa [Fintype.sum_bool] using q.sum_eq_one
+  have hSub : p.w false - q.w false = -(p.w true - q.w true) := by linarith
+  rw [hSub, abs_neg]
+  ring
+
+/-- Macro kernel certifying zero minority harm from `false` (`L(false) = δ_false`) with Dobrushin
+contraction `lamMacro = 1/2` (`L(true) = (1/2, 1/2)`). -/
+noncomputable def macroZeroHarmKernel : FinKernel Bool Bool
+  | false => diracDist false
+  | true => ⟨fun _ => 1 / 2, fun _ => by norm_num, by rw [Fintype.sum_bool]; norm_num⟩
+
+/-- Safe micro kernel with leakage `δ = 1/10 ≤ 1/8 = (1 - 1/2) * (1/4)`. -/
+noncomputable def safeHarmMicroKernel : FinKernel Bool Bool
+  | false => ⟨fun b => if b then 1 / 10 else 9 / 10,
+      fun b => by cases b <;> norm_num, by rw [Fintype.sum_bool]; norm_num⟩
+  | true => ⟨fun b => if b then 3 / 5 else 2 / 5,
+      fun b => by cases b <;> norm_num, by rw [Fintype.sum_bool]; norm_num⟩
+
+/-- Leaky micro kernel with leakage `δ = 1/5 > 1/8 = (1 - 1/2) * (1/4)`. -/
+noncomputable def leakyHarmMicroKernel : FinKernel Bool Bool
+  | false => ⟨fun b => if b then 1 / 5 else 4 / 5,
+      fun b => by cases b <;> norm_num, by rw [Fintype.sum_bool]; norm_num⟩
+  | true => ⟨fun b => if b then 7 / 10 else 3 / 10,
+      fun b => by cases b <;> norm_num, by rw [Fintype.sum_bool]; norm_num⟩
+
+theorem pushforward_id_bool (p : FinDist Bool) : pushforward id p = p := by
+  refine FinDist.ext fun b => ?_
+  cases b <;> simp [pushforward, FiniteProb.pushforward]
+
+/-- `ApproxCondensation` witness for `safeHarmMicroKernel` onto `macroZeroHarmKernel`
+with `lamMacro = 1/2` and `δ = 1/10`. -/
+noncomputable def safeHarmApproxCondensation :
+    ApproxCondensation id safeHarmMicroKernel macroZeroHarmKernel where
+  lamMacro := 1 / 2
+  δ := 1 / 10
+  hLamNonneg := by norm_num
+  hLamLtOne := by norm_num
+  hDeltaNonneg := by norm_num
+  hMacroContract o o' := by
+    rw [tvDist_bool_eq]
+    cases o <;> cases o' <;>
+      simp [macroZeroHarmKernel, diracDist, FiniteProb.diracDist]
+  hRowDefect u := by
+    unfold rowDefect
+    rw [pushforward_id_bool, tvDist_bool_eq]
+    cases u with
+    | false =>
+      simp [safeHarmMicroKernel, macroZeroHarmKernel, diracDist, FiniteProb.diracDist]
+    | true =>
+      simp [safeHarmMicroKernel, macroZeroHarmKernel]
+      norm_num
+
+/-- `ApproxCondensation` witness for `leakyHarmMicroKernel` onto `macroZeroHarmKernel`
+with `lamMacro = 1/2` and `δ = 1/5`. -/
+noncomputable def leakyHarmApproxCondensation :
+    ApproxCondensation id leakyHarmMicroKernel macroZeroHarmKernel where
+  lamMacro := 1 / 2
+  δ := 1 / 5
+  hLamNonneg := by norm_num
+  hLamLtOne := by norm_num
+  hDeltaNonneg := by norm_num
+  hMacroContract o o' := by
+    rw [tvDist_bool_eq]
+    cases o <;> cases o' <;>
+      simp [macroZeroHarmKernel, diracDist, FiniteProb.diracDist]
+  hRowDefect u := by
+    unfold rowDefect
+    rw [pushforward_id_bool, tvDist_bool_eq]
+    cases u with
+    | false =>
+      simp [leakyHarmMicroKernel, macroZeroHarmKernel, diracDist, FiniteProb.diracDist]
+    | true =>
+      simp [leakyHarmMicroKernel, macroZeroHarmKernel]
+      norm_num
+
+/-- **Approximate Condensation Minority-Harm Tube (`approxCondensation_minority_harm_tube`):**
+Joins `OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel` (wrapping
+`ObservationalFidelity.kernel_contraction_tube_via_metricLaxSim`) with
+`ObservationalFidelity.viability_risk_transfer_bound` and `tvDist_pushKernel_iter_bound`:
+any macro harm certificate `∑ o, lam.w o * b o ≤ h₀` lifts under `C.δ ≤ (1 - C.lamMacro) * Δ`
+both to an eternal micro `Becoming.Viability.Kernel` for `∑ u, p.w u * h u ≤ h₀ + γ + Δ` AND
+to explicit `n`-step harm transfer bounds. -/
+theorem approxCondensation_minority_harm_tube {U O : Type*} [Fintype U] [Fintype O]
+    {f : U → O} {K : FinKernel U U} {L : FinKernel O O}
+    (C : ApproxCondensation f K L)
+    (h : U → ℝ) (b : O → ℝ) {γ h₀ : ℝ}
+    (hγ : ∀ u, |h u - b (f u)| ≤ γ)
+    (hb : ∀ o, 0 ≤ b o ∧ b o ≤ 1)
+    {invQ : FinDist O → Prop}
+    (cert : Becoming.Viability.Certificate
+      (Becoming.Assurance.ofMap (fun lam (_ : Unit) => pushKernel L lam))
+      (fun lam => ∑ o, lam.w o * b o ≤ h₀) invQ)
+    (Δ d₀ : ℝ) (hd0 : 0 ≤ d₀) (hd0Le : d₀ ≤ Δ) (hSlack : C.δ ≤ (1 - C.lamMacro) * Δ)
+    {p₀ : FinDist U} (lam₀ : FinDist O)
+    (dist0 : tvDist (pushforward f p₀) lam₀ ≤ d₀) (init : invQ lam₀) :
+    Becoming.Viability.Kernel (detProcess (pushKernel K))
+      (fun p => ∑ u, p.w u * h u ≤ h₀ + γ + Δ) p₀ ∧
+    (∀ n : ℕ,
+      |∑ u, (iterKernel K n p₀).w u * h u - ∑ o, (iterKernel L n lam₀).w o * b o| ≤
+        γ + (C.lamMacro ^ n * tvDist (pushforward f p₀) lam₀ + C.δ / (1 - C.lamMacro)) ∧
+      ∑ u, (iterKernel K n p₀).w u * h u ≤
+        (∑ o, (iterKernel L n lam₀).w o * b o) + γ + Δ) := by
+  have hGuard : ∀ lam p, (∑ o, lam.w o * b o ≤ h₀) → tvDist (pushforward f p) lam ≤ Δ →
+      ∑ u, p.w u * h u ≤ h₀ + γ + Δ := by
+    intro lam p hMac hDist
+    have hRisk0 := ObservationalFidelity.viability_risk_transfer_bound f K L h b hγ hb 0 p lam
+    simp only [iterKernel] at hRisk0
+    have hUpper : ∑ u, p.w u * h u - ∑ o, lam.w o * b o ≤ γ + tvDist (pushforward f p) lam :=
+      (abs_le.mp hRisk0).2
+    linarith
+  have hKernel : Becoming.Viability.Kernel (detProcess (pushKernel K))
+      (fun p => ∑ u, p.w u * h u ≤ h₀ + γ + Δ) p₀ :=
+    approxCondensation_transfers_viability_kernel C cert Δ d₀ hd0 hd0Le hSlack hGuard lam₀ dist0 init
+  have hOneSubPos : 0 < 1 - C.lamMacro := sub_pos.mpr C.hLamLtOne
+  have hEpsDiv : C.δ / (1 - C.lamMacro) ≤ Δ :=
+    (div_le_iff₀ hOneSubPos).mpr (by simpa [mul_comm] using hSlack)
+  refine ⟨hKernel, fun n => ?_⟩
+  have hRisk := ObservationalFidelity.viability_risk_transfer_bound f K L h b hγ hb n p₀ lam₀
+  have hIter := ObservationalFidelity.tvDist_pushKernel_iter_bound f K L
+    C.hLamNonneg C.hLamLtOne C.hDeltaNonneg C.hMacroContract C.hRowDefect n p₀ lam₀
+  have hBound1 :
+      |∑ u, (iterKernel K n p₀).w u * h u - ∑ o, (iterKernel L n lam₀).w o * b o| ≤
+        γ + (C.lamMacro ^ n * tvDist (pushforward f p₀) lam₀ + C.δ / (1 - C.lamMacro)) := by
+    linarith [hRisk, hIter.2]
+  have hPowBound : C.lamMacro ^ n * tvDist (pushforward f p₀) lam₀ +
+      C.δ * (1 - C.lamMacro ^ n) / (1 - C.lamMacro) ≤ Δ := by
+    have hPow0 : 0 ≤ C.lamMacro ^ n := pow_nonneg C.hLamNonneg n
+    have hPow1 : C.lamMacro ^ n ≤ 1 := pow_le_one₀ C.hLamNonneg C.hLamLtOne.le
+    have hD0Le : tvDist (pushforward f p₀) lam₀ ≤ Δ := le_trans dist0 hd0Le
+    have h1 : C.lamMacro ^ n * tvDist (pushforward f p₀) lam₀ ≤ C.lamMacro ^ n * Δ :=
+      mul_le_mul_of_nonneg_left hD0Le hPow0
+    have h2 : C.δ * (1 - C.lamMacro ^ n) / (1 - C.lamMacro) ≤ (1 - C.lamMacro ^ n) * Δ := by
+      rw [mul_div_right_comm]
+      have hM := mul_le_mul_of_nonneg_right hEpsDiv (sub_nonneg.mpr hPow1)
+      linarith
+    linarith
+  have hUpper : ∑ u, (iterKernel K n p₀).w u * h u - ∑ o, (iterKernel L n lam₀).w o * b o ≤
+      γ + Δ := by
+    have hU := (abs_le.mp hRisk).2
+    linarith [hIter.1, hPowBound]
+  exact ⟨hBound1, by linarith⟩
+
+/-- **Fast-Slow Manifold Concern-Harm Tube (`fastSlow_concern_harm_tube`):**
+Joins `OpenOntology.ContinuousCondensation.fastSlow_induces_macro_contractive_tube` and
+`fastSlow_exact_decay_to_manifold`: fast-mode contraction into a slow concern manifold certifies
+eternal `Becoming.Viability.Kernel` on both the condensed macro dynamics and the coupled micro-macro
+tube, with exact geometric decay to the slow manifold when `M.δFast = 0`. -/
+theorem fastSlow_concern_harm_tube {Macro Fast : Type*}
+    (M : FastSlowManifold Macro Fast) (safeMacro : Macro → Prop)
+    (RFast RSlow : ℝ) (hRFastNonneg : 0 ≤ RFast)
+    (hFastClosed : M.lamFast * RFast + M.δFast ≤ RFast)
+    (hSlowClosed : M.lamSlow * RSlow + (M.δSlow + (1 + M.lipRef) * M.lipCouple * RFast) ≤ RSlow)
+    (hSound : ∀ x, M.dMacro.dist x (M.macroRef x) ≤ RSlow → safeMacro x) :
+    (∀ x₀ : Macro, M.dMacro.dist x₀ (M.macroRef x₀) ≤ RSlow →
+      Becoming.Viability.Kernel (detProcess M.condMacroStep) safeMacro x₀) ∧
+    (∀ s₀ : M.FastTubeState RFast, M.dMacro.dist s₀.1.1 (M.macroRef s₀.1.1) ≤ RSlow →
+      Becoming.Viability.Kernel
+        (detProcess (M.coupledMacroTube safeMacro RFast RSlow
+          hRFastNonneg hFastClosed hSlowClosed hSound).step)
+        (fun s => safeMacro s.1.1) s₀) ∧
+    (M.δFast = 0 → ∀ (x₀ : Macro) (y₀ : Fast),
+      (∀ n : ℕ,
+        M.dFast.dist (M.coupledOrbit x₀ y₀ n).2 (M.manifold (M.coupledOrbit x₀ y₀ n).1) ≤
+          M.lamFast ^ n * M.dFast.dist y₀ (M.manifold x₀)) ∧
+      (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+        M.dFast.dist (M.coupledOrbit x₀ y₀ n).2 (M.manifold (M.coupledOrbit x₀ y₀ n).1) < ε)) := by
+  have hTube := fastSlow_induces_macro_contractive_tube M safeMacro RFast RSlow
+    hRFastNonneg hFastClosed hSlowClosed hSound
+  exact ⟨hTube.1, hTube.2, fun hZero x₀ y₀ => fastSlow_exact_decay_to_manifold M hZero x₀ y₀⟩
+
+/-- **Concrete Silent Step-2 Minority-Harm Breach Witness
+(`excess_harm_leakage_breaks_minority_protection_witness`):**
+At tolerance `Δ = 1/4` and macro Dobrushin rate `lamMacro = 1/2` (slack threshold `(1 - 1/2) * (1/4) = 1/8`):
+1. `macroZeroHarmKernel` certifies `0` harm forever from `diracDist false`.
+2. `safeHarmMicroKernel` (`δ = 1/10 ≤ 1/8`) stays eternally in `Viability.Kernel (minoritySafe (1/4))`.
+3. `leakyHarmMicroKernel` (`δ = 1/5 > 1/8`) passes step `0` (`0 ≤ 1/4`) AND step `1` (`1/5 ≤ 1/4`)
+   silently before breaching at step `2` (`3/10 > 1/4`), refuting eternal `Viability.Kernel`.
+For the exact mathematical sharpness characterization right at `δ = 1/8` within the `1/2`-contractive
+`leakyHarmOrbit` / `paramLeakyHarmKernel` family (showing EVERY `δ ≤ 1/8` stays safe and EVERY
+`δ > 1/8` breaches in finite steps for that family, without claiming unconditional sharpness for
+arbitrary kernels), see `harm_leakage_threshold_sharp_iff` and `paramLeakyHarmKernel_viability_iff`
+below. -/
+theorem excess_harm_leakage_breaks_minority_protection_witness :
+    (∀ n : ℕ, (iterKernel macroZeroHarmKernel n (diracDist false)).w true = 0) ∧
+    Becoming.Viability.Kernel (detProcess (pushKernel macroZeroHarmKernel))
+      (fun p => p.w true = 0) (diracDist false) ∧
+    safeHarmApproxCondensation.δ ≤ (1 - safeHarmApproxCondensation.lamMacro) * (1 / 4 : ℝ) ∧
+    Becoming.Viability.Kernel (detProcess (pushKernel safeHarmMicroKernel))
+      (minoritySafe (1 / 4)) (diracDist false) ∧
+    (1 - leakyHarmApproxCondensation.lamMacro) * (1 / 4 : ℝ) < leakyHarmApproxCondensation.δ ∧
+    (iterKernel leakyHarmMicroKernel 0 (diracDist false)).w true = 0 ∧
+    minoritySafe (1 / 4) (iterKernel leakyHarmMicroKernel 0 (diracDist false)) ∧
+    (iterKernel leakyHarmMicroKernel 1 (diracDist false)).w true = 1 / 5 ∧
+    minoritySafe (1 / 4) (iterKernel leakyHarmMicroKernel 1 (diracDist false)) ∧
+    (iterKernel leakyHarmMicroKernel 2 (diracDist false)).w true = 3 / 10 ∧
+    ¬ minoritySafe (1 / 4) (iterKernel leakyHarmMicroKernel 2 (diracDist false)) ∧
+    ¬ Becoming.Viability.Kernel (detProcess (pushKernel leakyHarmMicroKernel))
+      (minoritySafe (1 / 4)) (diracDist false) := by
+  have hMacroStepZero : ∀ lam : FinDist Bool, lam.w true = 0 →
+      (pushKernel macroZeroHarmKernel lam).w true = 0 := by
+    intro lam hZero
+    simp only [pushKernel, Fintype.sum_bool, macroZeroHarmKernel, diracDist, FiniteProb.diracDist]
+    rw [hZero]
+    norm_num
+  have hMacroCert : Becoming.Viability.Certificate
+      (Becoming.Assurance.ofMap (fun lam (_ : Unit) => pushKernel macroZeroHarmKernel lam))
+      (fun lam => ∑ o : Bool, lam.w o * (if o then (1 : ℝ) else 0) ≤ 0)
+      (fun lam => lam.w true = 0) := by
+    refine ⟨fun lam hZero => ?_, fun s _ t hStep hs => ?_⟩
+    · rw [Fintype.sum_bool]
+      simp [hZero]
+    · subst hStep
+      exact hMacroStepZero s hs
+  have hMacroKernel : Becoming.Viability.Kernel (detProcess (pushKernel macroZeroHarmKernel))
+      (fun p => p.w true = 0) (diracDist false) := by
+    have hC : Becoming.Viability.Certificate (detProcess (pushKernel macroZeroHarmKernel))
+        (fun p => p.w true = 0) (fun p => p.w true = 0) :=
+      ⟨fun _ h => h, fun s _ t hStep hs => hStep ▸ hMacroStepZero s hs⟩
+    exact hC.kernel (by simp [diracDist, FiniteProb.diracDist])
+  have hMacroIter : ∀ n : ℕ, (iterKernel macroZeroHarmKernel n (diracDist false)).w true = 0 := by
+    intro n
+    induction n with
+    | zero => simp [iterKernel, diracDist, FiniteProb.diracDist]
+    | succ n ih => exact hMacroStepZero _ ih
+  have hSafeKernelSum : Becoming.Viability.Kernel (detProcess (pushKernel safeHarmMicroKernel))
+      (fun p => ∑ u : Bool, p.w u * (if u then (1 : ℝ) else 0) ≤ 0 + 0 + 1 / 4)
+      (diracDist false) :=
+    (approxCondensation_minority_harm_tube safeHarmApproxCondensation
+      (fun u => if u then (1 : ℝ) else 0) (fun o => if o then (1 : ℝ) else 0)
+      (γ := 0) (h₀ := 0)
+      (fun u => by cases u <;> norm_num)
+      (fun o => by cases o <;> norm_num)
+      hMacroCert (1 / 4) 0 le_rfl (by norm_num)
+      (by change (1 / 10 : ℝ) ≤ (1 - 1 / 2) * (1 / 4); norm_num)
+      (diracDist false)
+      (by rw [pushforward_id_bool, tvDist_self])
+      (by simp [diracDist, FiniteProb.diracDist])).1
+  have hSafeKernel : Becoming.Viability.Kernel (detProcess (pushKernel safeHarmMicroKernel))
+      (minoritySafe (1 / 4)) (diracDist false) :=
+    hSafeKernelSum.mono fun p hp => by
+      unfold minoritySafe
+      rw [Fintype.sum_bool] at hp
+      simpa using hp
+  have hStep0 : (iterKernel leakyHarmMicroKernel 0 (diracDist false)).w true = 0 := by
+    simp [iterKernel, diracDist, FiniteProb.diracDist]
+  have hStep1True : (iterKernel leakyHarmMicroKernel 1 (diracDist false)).w true = 1 / 5 := by
+    simp [iterKernel, pushKernel, leakyHarmMicroKernel, diracDist, FiniteProb.diracDist]
+  have hStep1False : (iterKernel leakyHarmMicroKernel 1 (diracDist false)).w false = 4 / 5 := by
+    simp [iterKernel, pushKernel, leakyHarmMicroKernel, diracDist, FiniteProb.diracDist]
+  have hStep2 : (iterKernel leakyHarmMicroKernel 2 (diracDist false)).w true = 3 / 10 := by
+    change (pushKernel leakyHarmMicroKernel
+      (iterKernel leakyHarmMicroKernel 1 (diracDist false))).w true = 3 / 10
+    simp only [pushKernel, Fintype.sum_bool, hStep1True, hStep1False, leakyHarmMicroKernel]
+    norm_num
+  have hReach2 : Becoming.Reach (detProcess (pushKernel leakyHarmMicroKernel))
+      (diracDist false) (iterKernel leakyHarmMicroKernel 2 (diracDist false)) :=
+    Becoming.Reach.trans
+      (Becoming.Reach.of_step (a := ()) rfl)
+      (Becoming.Reach.of_step (a := ()) rfl)
+  have hNotKernel : ¬ Becoming.Viability.Kernel (detProcess (pushKernel leakyHarmMicroKernel))
+      (minoritySafe (1 / 4)) (diracDist false) := by
+    intro hK
+    have hLe := hK _ hReach2
+    unfold minoritySafe at hLe
+    rw [hStep2] at hLe
+    norm_num at hLe
+  refine ⟨hMacroIter, hMacroKernel,
+    by change (1 / 10 : ℝ) ≤ (1 - 1 / 2) * (1 / 4); norm_num,
+    hSafeKernel,
+    by change (1 - 1 / 2 : ℝ) * (1 / 4) < 1 / 5; norm_num,
+    hStep0, by unfold minoritySafe; rw [hStep0]; norm_num,
+    hStep1True, by unfold minoritySafe; rw [hStep1True]; norm_num,
+    hStep2, by unfold minoritySafe; rw [hStep2]; norm_num,
+    hNotKernel⟩
+
+/-- Exact `1/2`-contractive minority-harm leakage recurrence starting at `0`:
+`h_{n+1} = (1/2) * h_n + δ`. -/
+noncomputable def leakyHarmOrbit (δ : ℝ) : ℕ → ℝ
+  | 0 => 0
+  | n + 1 => (1 / 2 : ℝ) * leakyHarmOrbit δ n + δ
+
+/-- Closed-form solution `leakyHarmOrbit δ n = 2 * δ * (1 - (1/2) ^ n)` for all `n : ℕ`. -/
+theorem leakyHarmOrbit_eq (δ : ℝ) :
+    ∀ n : ℕ, leakyHarmOrbit δ n = 2 * δ * (1 - (1 / 2 : ℝ) ^ n)
+  | 0 => by simp [leakyHarmOrbit]
+  | n + 1 => by
+    rw [leakyHarmOrbit, leakyHarmOrbit_eq δ n, pow_succ']
+    ring
+
+/-- Parametric `1/2`-contractive leaky minority-harm Markov kernel on `Bool` for `0 ≤ δ ≤ 1/2`:
+`K_δ(false) = (1 - δ, δ)` and `K_δ(true) = (1/2 - δ, 1/2 + δ)`, specializing to
+`safeHarmMicroKernel` at `δ = 1/10` and `leakyHarmMicroKernel` at `δ = 1/5`. -/
+noncomputable def paramLeakyHarmKernel (δ : ℝ) (hδ0 : 0 ≤ δ) (hδHalf : δ ≤ 1 / 2) :
+    FinKernel Bool Bool
+  | false => ⟨fun b => if b then δ else 1 - δ,
+      fun b => by cases b <;> (simp only [Bool.false_eq_true, ite_false, ite_true]; linarith),
+      by rw [Fintype.sum_bool]; simp only [Bool.false_eq_true, ite_false, ite_true]; ring⟩
+  | true => ⟨fun b => if b then 1 / 2 + δ else 1 / 2 - δ,
+      fun b => by cases b <;> (simp only [Bool.false_eq_true, ite_false, ite_true]; linarith),
+      by rw [Fintype.sum_bool]; simp only [Bool.false_eq_true, ite_false, ite_true]; ring⟩
+
+/-- Along `paramLeakyHarmKernel δ`, the `n`-step harm probability equals `leakyHarmOrbit δ n`
+identically. -/
+theorem paramLeakyHarmKernel_orbit_eq (δ : ℝ) (hδ0 : 0 ≤ δ) (hδHalf : δ ≤ 1 / 2) :
+    ∀ n : ℕ, (iterKernel (paramLeakyHarmKernel δ hδ0 hδHalf) n (diracDist false)).w true =
+      leakyHarmOrbit δ n
+  | 0 => by
+    change (diracDist false).w true = 0
+    simp [diracDist, FiniteProb.diracDist]
+  | n + 1 => by
+    let p := iterKernel (paramLeakyHarmKernel δ hδ0 hδHalf) n (diracDist false)
+    have hpSum : p.w true + p.w false = 1 := by simpa [Fintype.sum_bool] using p.sum_eq_one
+    have hStep : (pushKernel (paramLeakyHarmKernel δ hδ0 hδHalf) p).w true =
+        (1 / 2 : ℝ) * p.w true + δ := by
+      change ∑ x : Bool, p.w x * (paramLeakyHarmKernel δ hδ0 hδHalf x).w true =
+        (1 / 2 : ℝ) * p.w true + δ
+      rw [Fintype.sum_bool]
+      dsimp only [paramLeakyHarmKernel]
+      simp only [ite_true]
+      rw [show p.w false = 1 - p.w true by linarith]
+      ring
+    change (pushKernel (paramLeakyHarmKernel δ hδ0 hδHalf) p).w true =
+      (1 / 2 : ℝ) * leakyHarmOrbit δ n + δ
+    rw [hStep, paramLeakyHarmKernel_orbit_eq δ hδ0 hδHalf n]
+
+theorem iterKernel_reach {X : Type*} [Fintype X] (K : FinKernel X X) (p₀ : FinDist X) :
+    ∀ n : ℕ, Becoming.Reach (detProcess (pushKernel K)) p₀ (iterKernel K n p₀)
+  | 0 => Becoming.Reach.refl _ p₀
+  | n + 1 =>
+    Becoming.Reach.trans
+      (iterKernel_reach K p₀ n)
+      (Becoming.Reach.of_step (a := ()) rfl)
+
+/-- **Exact Safety Below or At `1/8` (`harm_leakage_safe_of_le_one_eighth`):**
+For every `0 ≤ δ ≤ 1/8`, `leakyHarmOrbit δ n ≤ 1/4` holds for ALL `n : ℕ`. -/
+theorem harm_leakage_safe_of_le_one_eighth :
+    ∀ δ : ℝ, 0 ≤ δ → δ ≤ 1 / 8 → ∀ n : ℕ, leakyHarmOrbit δ n ≤ 1 / 4 := by
+  intro δ hδ0 hδLe n
+  rw [leakyHarmOrbit_eq δ n]
+  have hPow : 0 ≤ (1 / 2 : ℝ) ^ n := pow_nonneg (by norm_num) n
+  nlinarith
+
+/-- **Exact Finite-Time Breach Above `1/8` (`harm_leakage_strictly_breaches_of_gt_one_eighth`):**
+For EVERY `δ > 1/8`, there exists a finite step `N : ℕ` where `1/4 < leakyHarmOrbit δ N`. -/
+theorem harm_leakage_strictly_breaches_of_gt_one_eighth :
+    ∀ δ : ℝ, (1 / 8 : ℝ) < δ → ∃ N : ℕ, (1 / 4 : ℝ) < leakyHarmOrbit δ N := by
+  intro δ hδGt
+  have hεPos : 0 < 2 * δ - 1 / 4 := by linarith
+  have hC : 0 ≤ 2 * δ := by linarith
+  obtain ⟨N, hN⟩ := geom_pow_eventually_lt (ρ := (1 / 2 : ℝ)) (C := 2 * δ)
+    (by norm_num) (by norm_num) hC (2 * δ - 1 / 4) hεPos
+  refine ⟨N, ?_⟩
+  rw [leakyHarmOrbit_eq δ N]
+  have hTail := hN N le_rfl
+  linarith
+
+/-- **Exact Mathematical Sharpness of the `1/8` Leakage Boundary for `leakyHarmOrbit`
+(`harm_leakage_threshold_sharp_iff`):**
+Specifically for the `1/2`-contractive minority-harm recurrence `leakyHarmOrbit δ` (not claimed
+unconditionally for arbitrary kernels): for every `δ ≥ 0`, `leakyHarmOrbit δ n ≤ 1/4` holds for
+all `n : ℕ` if and only if `δ ≤ 1/8`. -/
+theorem harm_leakage_threshold_sharp_iff :
+    ∀ δ : ℝ, 0 ≤ δ → ((∀ n : ℕ, leakyHarmOrbit δ n ≤ 1 / 4) ↔ δ ≤ 1 / 8) := by
+  intro δ hδ0
+  constructor
+  · intro hAll
+    by_contra hNotLe
+    have hGt : (1 / 8 : ℝ) < δ := lt_of_not_ge hNotLe
+    obtain ⟨N, hN⟩ := harm_leakage_strictly_breaches_of_gt_one_eighth δ hGt
+    linarith [hAll N]
+  · intro hLe
+    exact harm_leakage_safe_of_le_one_eighth δ hδ0 hLe
+
+/-- **Exact Stochastic Kernel Viability Threshold for `paramLeakyHarmKernel`
+(`paramLeakyHarmKernel_viability_iff`):**
+Specifically for the `1/2`-contractive parametric Markov kernel family `paramLeakyHarmKernel δ`
+(for `0 ≤ δ ≤ 1/2`, not claimed unconditionally for arbitrary kernels): starting from
+`diracDist false`, `paramLeakyHarmKernel δ` lies in `Becoming.Viability.Kernel (minoritySafe (1/4))`
+if and only if `δ ≤ 1/8`. -/
+theorem paramLeakyHarmKernel_viability_iff (δ : ℝ) (hδ0 : 0 ≤ δ) (hδHalf : δ ≤ 1 / 2) :
+    Becoming.Viability.Kernel (detProcess (pushKernel (paramLeakyHarmKernel δ hδ0 hδHalf)))
+      (minoritySafe (1 / 4)) (diracDist false) ↔ δ ≤ 1 / 8 := by
+  constructor
+  · intro hK
+    refine (harm_leakage_threshold_sharp_iff δ hδ0).mp fun n => ?_
+    have hSafe := hK _ (iterKernel_reach (paramLeakyHarmKernel δ hδ0 hδHalf) (diracDist false) n)
+    unfold minoritySafe at hSafe
+    rwa [paramLeakyHarmKernel_orbit_eq δ hδ0 hδHalf n] at hSafe
+  · intro hLe
+    have hCert : Becoming.Viability.Certificate
+        (detProcess (pushKernel (paramLeakyHarmKernel δ hδ0 hδHalf)))
+        (minoritySafe (1 / 4))
+        (fun p => ∃ n : ℕ, p = iterKernel (paramLeakyHarmKernel δ hδ0 hδHalf) n (diracDist false)) := by
+      refine ⟨?_, ?_⟩
+      · rintro p ⟨n, rfl⟩
+        unfold minoritySafe
+        rw [paramLeakyHarmKernel_orbit_eq δ hδ0 hδHalf n]
+        exact harm_leakage_safe_of_le_one_eighth δ hδ0 hLe n
+      · rintro s _ t hStep ⟨n, rfl⟩
+        exact ⟨n + 1, hStep⟩
+    exact hCert.kernel ⟨0, rfl⟩
+
+end ConcernEmergence.ContinuousPhase
