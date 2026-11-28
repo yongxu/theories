@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-09T13:34:10+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Over the whole run, a selection read off a pool's continuations or couplings selects alike two courses whose acts, laws agreeing on what couples into a coupling closure holding the pool, differ only beyond it; so do two significances whose acts agree there, whatever loss either makes beyond.",
     "zh": "遍及全程读自一池延续或耦合的选择，对两条进程选得相同，只要其举（在含该池之某组耦合闭包内耦合入者上一致的律）只在闭包外不同；故其举在此一致的两种意义被选得相同，无论二者在外造成何种失去。"
@@ -139,16 +139,16 @@
     "discrete-steps"
   ],
   "validation_scope": {
-    "en": "Pure core, axiom report empty; a leaf. The dynamics are act_courses_unselected_pool's, read over the whole run through selects_alike_all_iff; the selection half is near-definitional. What is new is the statement: the selection read off the continuation over the whole run, and significance as the act's index. Written by an AI; a reader of another model read the statements cold against this record and its home (READER in the study folder); no human audit.",
-    "zh": "纯核心，公理报告为空；叶模块。动力学是 act_courses_unselected_pool 的，经 selects_alike_all_iff 遍及全程；选择一半近于定义。新者是陈述：选择遍及全程读自延续，以意义为举之索引。AI 所写；另一模型的读者冷读对照（见研究目录 READER）；无人类审计。"
+    "en": "Pure core, axiom report empty; a leaf. The dynamics are act_courses_unselected_pool's, read over the whole run through selects_alike_all_iff; the selection half is near-definitional. What is new is the statement: the selection read off the continuation over the whole run, and significance as the act's index. Written by an AI; a reader of another model read the statements cold against this record and its home (READER in the study folder).",
+    "zh": "纯核心，公理报告为空；叶模块。动力学是 act_courses_unselected_pool 的，经 selects_alike_all_iff 遍及全程；选择一半近于定义。新者是陈述：选择遍及全程读自延续，以意义为举之索引。另一模型的读者冷读对照（见研究目录 READER）。"
   },
   "next_delta": {
     "en": "Joined to route (b)'s other pieces: a conduct read off the choices a persisting line shows (G3) at the centers a flow gives (G1), to say where the premise that two acts agree on what couples in holds of such a chooser, and where a compound act like Diversion's breaks it.",
     "zh": "与路线 (b) 其他部分相接：以持续之线所显之选择（G3）在流所给的中心（G1）处读出行为，以判两种行为在耦合入者上一致的前提对这样的选择者何处成立，何处被 Diversion 那样的复合之举打破。"
   },
   "correspondence": {
-    "en": "Reading (the AI's, from its knowledge): a selection read off the bearer's continuation is fitness read off the bearer; a trait's content that leaves fitness unchanged has no covariance with it and does not change in frequency (Price 1970), the shape here; a cost borne by third parties is absent from the agent's private return, Pigou's externality (1920); a reward that cannot read a side effect cannot train against it (Amodei and others, Concrete Problems in AI Safety, 2016, on negative side effects). Diversion is the case where the act that ends the dweller also pays the actor: selection then favours it, Goodhart's shape.",
-    "zh": "解读（AI 据其知识）：读自承载者延续的选择即读自承载者的适应度；不改变适应度的性状内容与适应度无协方差，频率不变（Price 1970），即此处之形；第三方承担的代价不在行为者的私人回报中，即 Pigou 的外部性（1920）；读不到副作用的奖励不能训练以避之（Amodei 等，Concrete Problems in AI Safety，2016，论负面副作用）。Diversion 是终结栖居者之举同时回报行为者之例：选择于是偏向它，即 Goodhart 之形。"
+    "en": "Reading (from recollection): a selection read off the bearer's continuation is fitness read off the bearer; a trait's content that leaves fitness unchanged has no covariance with it and does not change in frequency (Price 1970), the shape here; a cost borne by third parties is absent from the agent's private return, Pigou's externality (1920); a reward that cannot read a side effect cannot train against it (Amodei and others, Concrete Problems in AI Safety, 2016, on negative side effects). Diversion is the case where the act that ends the dweller also pays the actor: selection then favours it, Goodhart's shape.",
+    "zh": "解读（凭记忆）：读自承载者延续的选择即读自承载者的适应度；不改变适应度的性状内容与适应度无协方差，频率不变（Price 1970），即此处之形；第三方承担的代价不在行为者的私人回报中，即 Pigou 的外部性（1920）；读不到副作用的奖励不能训练以避之（Amodei 等，Concrete Problems in AI Safety，2016，论负面副作用）。Diversion 是终结栖居者之举同时回报行为者之例：选择于是偏向它，即 Goodhart 之形。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BeyondCoupling.lean",
   "aliases": [

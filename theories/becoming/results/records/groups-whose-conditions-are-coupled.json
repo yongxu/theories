@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-20T13:23:10+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Joint excess and gated ending hold of a family of conditions read as one; a patch a neighbour renews shows no excess alone yet ends with the pair. Groups depending on one such family end together, unselected among; ending selects only between families.",
     "zh": "共同过度与门控终结对读作一体的条件族成立；由邻居补充的地块单独读出时无过度，却与该对一同终结。依存于同一个这样的族的各组一同终结，组间无选择；终止只在族与族之间选择。"
@@ -132,8 +132,8 @@
     "zh": "组间混合；组与其耦合如何形成；成员依次被耗尽时更紧的族定律；独立审查。"
   },
   "correspondence": {
-    "en": "Metapopulation dynamics (Levins 1969; Hanski 1998): patches go extinct apart and are recolonized, so persistence is the network's, and a patch read alone can look sustained while the network is in deficit; group selection requires groups that differ in their fate (Wilson and Sober 1994), which coupled groups do not. Readings (the AI's): coupling, not sharing one condition, is what makes groups end together; a commons is a family, not a single pool.",
-    "zh": "集合种群动态（Levins 1969；Hanski 1998）：斑块各自灭绝又被再定殖，存续属于网络，单独读出的斑块可能看似可持续，而网络整体处于亏空；组选择需要命运不同的组（Wilson 与 Sober 1994），耦合的组则不然。读法（AI 的）：使各组一同终结的是耦合，而非共享一个条件；公地是一个族，而非单一池。"
+    "en": "Metapopulation dynamics (Levins 1969; Hanski 1998): patches go extinct apart and are recolonized, so persistence is the network's, and a patch read alone can look sustained while the network is in deficit; group selection requires groups that differ in their fate (Wilson and Sober 1994), which coupled groups do not. Readings: coupling, not sharing one condition, is what makes groups end together; a commons is a family, not a single pool.",
+    "zh": "集合种群动态（Levins 1969；Hanski 1998）：斑块各自灭绝又被再定殖，存续属于网络，单独读出的斑块可能看似可持续，而网络整体处于亏空；组选择需要命运不同的组（Wilson 与 Sober 1994），耦合的组则不然。读法：使各组一同终结的是耦合，而非共享一个条件；公地是一个族，而非单一池。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Continuation.lean",
   "aliases": [

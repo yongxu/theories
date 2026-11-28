@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-10-30T17:41:46+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "立场的自身意义，加上其意义随附于剖面（不受限单调性的形式部分）、沿小步的容差、以及每个可及的活的发生都由这样的小步连到自身的一个，推出立场索引、在其所及者上的生生之意义。",
     "en": "A standpoint's self-significance, with its significance supervening on profiles (the formal part of unrestricted monotonicity), tolerance along small steps, and each reachable living occurrence linked by them to an own one, gives standpoint-indexed living significance on what it reaches."
@@ -163,8 +163,8 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/EvaluatorGrounding.lean",
       "detail": {
-        "zh": "封闭自我：即把步关系限于自身正区域的门槛对手；显示 Chain 对那一步关系承担工作，不显示随附性承担工作。Parfit 式连续性与自创生闭合是同一展开中具有这种封闭结构的形成（AI 的读法）。",
-        "en": "Closed self: the threshold rival with its step relation restricted to its own positive region; it shows Chain carries weight for that step relation, not that supervenience does. Parfitian continuity and autopoietic closure are formations of the one unfolding with this closed structure (an AI reading)."
+        "zh": "封闭自我：即把步关系限于自身正区域的门槛对手；显示 Chain 对那一步关系承担工作，不显示随附性承担工作。Parfit 式连续性与自创生闭合是同一展开中具有这种封闭结构的形成（此处的读法）。",
+        "en": "Closed self: the threshold rival with its step relation restricted to its own positive region; it shows Chain carries weight for that step relation, not that supervenience does. Parfitian continuity and autopoietic closure are formations of the one unfolding with this closed structure (an interpretation)."
       }
     },
     {

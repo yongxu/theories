@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "With an undecided value below true and false, revision of N sentences speaking only of one another, run from all undecided, settles within N steps, exactly, at the least fixed point. Where two-valued revision has no fixed point, every fixed point leaves a sentence undecided.",
     "zh": "有一个低于真与假的未定值时，只彼此言说的 N 个句子从全未定起的修正，在 N 步内停于最小不动点，此界确切。二值修正没有不动点时，每个不动点留下一个未定的句子。"
@@ -137,7 +137,7 @@
   },
   "correspondence": {
     "en": "The earlier 义理·形式逻辑 (§三) states Kleene–Kripke revision and a 三值保守律 (U ⇏ ⊤), proved there only in instances (SSBX review §3.2, G3); the third value is read as 疑, what revision has not decided. Reading the AI's (D52).",
-    "zh": "早期义理·形式逻辑（第三节）陈述 Kleene–Kripke 修正与三值保守律（U ⇏ ⊤），那里只就实例证明（SSBX 审读第 3.2 节 G3）；第三值读作疑，即修正尚未决定者。读法是 AI 的（D52）。"
+    "zh": "早期义理·形式逻辑（第三节）陈述 Kleene–Kripke 修正与三值保守律（U ⇏ ⊤），那里只就实例证明（SSBX 审读第 3.2 节 G3）；第三值读作疑，即修正尚未决定者。读法见 D52。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Undecided.lean",
   "aliases": [

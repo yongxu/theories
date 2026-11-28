@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-09T13:34:10+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Every selection read off a group's continuations or couplings selects two histories alike exactly when they are alike through every member's couplings at every step; a member's differing continuation separates them. A loss beyond turns none until coupled in, and the direction stays open.",
     "zh": "读自一组延续或耦合的每个选择对两段历史选得相同，恰当它们每步经每成员之耦合无别；某成员之延续有别则分开二者；闭包外的失去在被耦合入之前不扭转任何此类选择，而耦合入不定方向。"
@@ -61,8 +61,8 @@
       "witness": "Becoming.Clearing.read_not_direction"
     },
     {
-      "en": "That the shapers of a rule keep a reader of the loss: in the home section that is the AI's reading, and the witnesses have the shape under which their own selection would not supply it.",
-      "zh": "规则的塑造者保留对失去的读者：家中此为 AI 的读法，见证表明他们自己的选择不提供它。",
+      "en": "That the shapers of a rule keep a reader of the loss: in the home section that is the proposed reading, and the witnesses have the shape under which their own selection would not supply it.",
+      "zh": "规则的塑造者保留对失去的读者：家中此为 此处的读法，见证表明他们自己的选择不提供它。",
       "kind": "non-implication"
     },
     {
@@ -92,16 +92,16 @@
     "discrete-steps"
   ],
   "validation_scope": {
-    "en": "Pure core, axiom report empty; a leaf. Near-definitional: the class of a history is a selection read off what it reads; with the selection-side law it gives the condition under which the blindness lifts. Written by an AI; a reader of another model read the statements cold against this record and its home; no human audit.",
-    "zh": "纯核心，公理报告为空；叶模块。近于定义：一段历史之类即读自其所读者的选择；与选择一侧之律合用，给出盲解除的条件。AI 所写；另一模型的读者冷读对照；无人类审计。"
+    "en": "Pure core, axiom report empty; a leaf. Near-definitional: the class of a history is a selection read off what it reads; with the selection-side law it gives the condition under which the blindness lifts. Written by an AI; a reader of another model read the statements cold against this record and its home.",
+    "zh": "纯核心，公理报告为空；叶模块。近于定义：一段历史之类即读自其所读者的选择；与选择一侧之律合用，给出盲解除的条件。另一模型的读者冷读对照。"
   },
   "next_delta": {
     "en": "Joined to AJ's models of who reads: a reader whose couplings carry the loss, drawn from beyond the shapers' couplings, read in a model where the shaping changes what the rule reads, so that capture and accountable revision are told apart on the flow.",
     "zh": "与 AJ 关于谁读的模型相接：耦合携带失去、取自塑造者耦合之外的读者，置于塑造改变规则所读者的模型中，使俘获与可问责的修订在流上得以分辨。"
   },
   "correspondence": {
-    "en": "Reading (the AI's): the first condition of generative alignment asks that where shaping the rule is selected by what comes back to the shapers, the rule still reads what lies beyond their share so that a loss there can turn it; AJ's models take what the rule reads from the readers' premise. On the flow that premise is this law: the rule reads the loss where the dweller, or the condition its continuation depends on, couples into a reader. Ostrom's third design principle, that most of those affected by the rules take part in changing them (1990), has this shape; the account adds that coupling in leaves the direction open.",
-    "zh": "解读（AI 的）：生成性对齐的第一条件要求，凡塑造规则因回到塑造者者而被选之处，规则仍读其份额之外者，使那里的失去能扭转它；AJ 的模型从读者前提取规则所读者。在流上该前提即此律：栖居者或其延续所依的条件耦合入某读者时，规则读到失去。Ostrom 第三设计原则（受规则影响者多参与修改规则，1990）有此形；本理论补充：耦合入不定方向。"
+    "en": "Reading: the first condition of generative alignment asks that where shaping the rule is selected by what comes back to the shapers, the rule still reads what lies beyond their share so that a loss there can turn it; AJ's models take what the rule reads from the readers' premise. On the flow that premise is this law: the rule reads the loss where the dweller, or the condition its continuation depends on, couples into a reader. Ostrom's third design principle, that most of those affected by the rules take part in changing them (1990), has this shape; the account adds that coupling in leaves the direction open.",
+    "zh": "解读：生成性对齐的第一条件要求，凡塑造规则因回到塑造者者而被选之处，规则仍读其份额之外者，使那里的失去能扭转它；AJ 的模型从读者前提取规则所读者。在流上该前提即此律：栖居者或其延续所依的条件耦合入某读者时，规则读到失去。Ostrom 第三设计原则（受规则影响者多参与修改规则，1990）有此形；本理论补充：耦合入不定方向。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BeyondCoupling.lean",
   "aliases": [

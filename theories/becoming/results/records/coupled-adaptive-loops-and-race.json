@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-23T12:32:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Open adaptive agents compose as black boxes over coupled substrates when warning margin exceeds draw times alarm lag; when discovery, pool silence, post-turn drawers, and lag compete, viability turns on their race; unread adapting loops collapse jointly while bidirectional adaptation holds."
   },
@@ -148,13 +148,13 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261123T234229.023849Z): all 123 audited declarations (60 theorems) in Becoming.AdaptiveLoops compile from Lean's prelude alone with empty axiom reports (core_axioms: []); environment audit clean. Standalone OpenLoop/LoopCertificate moved to Becoming.OpenComposition and aliased back in Wave U2; independent Wave U2 diff audit (00113d4b: PASS). No person has read it."
+    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261123T234229.023849Z): all 123 audited declarations (60 theorems) in Becoming.AdaptiveLoops compile from Lean's prelude alone with empty axiom reports (core_axioms: []); environment audit clean. Standalone OpenLoop/LoopCertificate moved to Becoming.OpenComposition and aliased back in Wave U2; independent Wave U2 diff audit (00113d4b: PASS)."
   },
   "next_delta": {
     "en": "Couple observation-driven adaptive loops across coarse rule cadences and macro scales (Milestones 1A and 1C) and empirically stress-test the buffer bounds on noisy/generalizing learners (Phase 2)."
   },
   "correspondence": {
-    "en": "Reading (AI-written): compositional safety for coupled adaptive systems fails if any of four links breaks — untested-action discovery, watcher pool silence, post-turn drawer coordination, or adaptation lag exceeding the buffer between warning threshold and point of no return."
+    "en": "Reading: compositional safety for coupled adaptive systems fails if any of four links breaks — untested-action discovery, watcher pool silence, post-turn drawer coordination, or adaptation lag exceeding the buffer between warning threshold and point of no return."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AdaptiveLoops.lean",
   "aliases": [

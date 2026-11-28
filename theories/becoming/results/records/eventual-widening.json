@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-10-25T15:28:33+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Eventual widening is first-order widening on late tails: with widening a strict partial order, never reversing it, reading only tails, dense both ways and insulable against every record. Widening sees neither keeping widening nor what carries a range. Near-definitional; 生生's second order stays open.",
     "zh": "最终扩大是晚期尾段上的一阶扩大：与扩大合为严格偏序，从不逆转扩大，只读尾段，其判定两向皆稠密、可对一切记录隔绝。扩大既看不见持续扩大，也看不见承载一个范围者。近乎定义；扩大的二阶方向仍未定。"
@@ -300,16 +300,16 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T152131.281884Z): Becoming.EventualWidening and Becoming.EventualWideningInstances, 142 declarations, every one with an empty axiom report, all cited here. Built in one session; an independent read-only review by a separate AI agent, its findings taken and the revision re-checked, in study section 410; no person's review recorded.",
-    "zh": "Lean 4.29.1 合并检查器实查（回执 20261025T152131.281884Z）：Becoming.EventualWidening 与 Becoming.EventualWideningInstances，142 项声明，公理报告皆空，本记录全引。于一会话中构建；另一 AI 代理作独立只读审查，其所见皆采，修订复查，见研究第 410 节；尚无人审之记录。"
+    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T152131.281884Z): Becoming.EventualWidening and Becoming.EventualWideningInstances, 142 declarations, every one with an empty axiom report, all cited here. Built in one session; an independent read-only review by a separate AI agent, its findings taken and the revision re-checked, in study section 410.",
+    "zh": "Lean 4.29.1 合并检查器实查（回执 20261025T152131.281884Z）：Becoming.EventualWidening 与 Becoming.EventualWideningInstances，142 项声明，公理报告皆空，本记录全引。于一会话中构建；另一 AI 代理作独立只读审查，其所见皆采，修订复查，见研究第 410 节。"
   },
   "next_delta": {
     "en": "The lag is decided by widening with a lag and by a tail order containing eventual widening, which relate a pair oppositely, so choosing is a premise (comparing-two-courses-on-what-they-admit); what a course keeps reachable is read: a lag decides one witness's pair (what-a-course-keeps-reachable); the gain bridge and the givers law are restatements (what-keeping-widening-needs); review by a person.",
     "zh": "滞后由带滞后的扩大与包含最终扩大的尾序判定，二者于一对方向相反，故作选择是前提（comparing-two-courses-on-what-they-admit）；进程保持可达者已读：滞后定一见证之对（what-a-course-keeps-reachable）；增益之桥与给予者之律为重述（what-keeping-widening-needs）；人之审查。"
   },
   "correspondence": {
-    "en": "A tail criterion in inclusion form: a criterion reading only tails is a dictatorship of the future (Chichilnisky 1996, 'An axiomatic approach to sustainable development', Social Choice and Welfare 13); on counts, with finitely many admissions at each step, eventual widening entails the overtaking criterion (von Weizsäcker 1965; Gale 1967), an argument not proved in Lean. The density of its verdicts is liveness in the sense of Alpern and Schneider (1985, 'Defining liveness', Information Processing Letters 21). The question it answers in part is THE-CORE's: a range whose widening keeps widening against one merely wider now, whose nearest neighbour is Kauffman's adjacent possible (Investigations, 2000). The readings are the AI's, stated in development/ue4-second-order/DESIGN.md with the review in REVIEW-UE4.md.",
-    "zh": "包含形式的尾段准则：只读尾段的准则是未来的独裁（Chichilnisky 1996）；于计数上、每步所纳有限时，最终扩大蕴涵超越准则（von Weizsäcker 1965；Gale 1967），此为论证，未在 Lean 中证明。其判定之稠密即 Alpern 与 Schneider（1985）意义上的活性。它部分回答的问题是 THE-CORE 的：扩大持续扩大的范围与仅当下更宽者之比较，其最近之邻为 Kauffman 的相邻可能（2000）。读法皆 AI 之读，载于 development/ue4-second-order/DESIGN.md，审查见 REVIEW-UE4.md。"
+    "en": "A tail criterion in inclusion form: a criterion reading only tails is a dictatorship of the future (Chichilnisky 1996, 'An axiomatic approach to sustainable development', Social Choice and Welfare 13); on counts, with finitely many admissions at each step, eventual widening entails the overtaking criterion (von Weizsäcker 1965; Gale 1967), an argument not proved in Lean. The density of its verdicts is liveness in the sense of Alpern and Schneider (1985, 'Defining liveness', Information Processing Letters 21). The question it answers in part is THE-CORE's: a range whose widening keeps widening against one merely wider now, whose nearest neighbour is Kauffman's adjacent possible (Investigations, 2000). The readings are recorded in development/ue4-second-order/DESIGN.md with the review in REVIEW-UE4.md.",
+    "zh": "包含形式的尾段准则：只读尾段的准则是未来的独裁（Chichilnisky 1996）；于计数上、每步所纳有限时，最终扩大蕴涵超越准则（von Weizsäcker 1965；Gale 1967），此为论证，未在 Lean 中证明。其判定之稠密即 Alpern 与 Schneider（1985）意义上的活性。它部分回答的问题是 THE-CORE 的：扩大持续扩大的范围与仅当下更宽者之比较，其最近之邻为 Kauffman 的相邻可能（2000）。读法见 development/ue4-second-order/DESIGN.md，审查见 REVIEW-UE4.md。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EventualWidening.lean",
   "aliases": [

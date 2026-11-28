@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-10-25T17:03:04+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Where the whole gains nothing, the beyond falls by the rise and the loss; past the slack of the dependences there one breaks, unseen by a selection rewarding the rise; raising is reaching beyond, whose share over generations favouring raisers is never selected against; closed, the beyond bounds it.",
     "zh": "整体无所增益时，其外降低上升之量加损失；超出其外依存的余量时其中一个被打断，奖励上升的选择看不见它；升高即伸向之外，在偏向升高者的世代中其份额从不被逆向选择；封闭时其外约束上升。"
@@ -164,8 +164,8 @@
     "zh": "后代数与构成所给予之量相连，使份额之律的前提由流得出；多个构成汲取时各取多少，作为构成之律而非给定的流；来自整体之外的补充；独立审查。"
   },
   "correspondence": {
-    "en": "The accounting is a conservation law on a closed whole, as in material-flow and ecological budgets; the slack is the buffer of the dependences there, so a draw within it is absorbed and past it breaks one (compare thresholds in Becoming.Tolerance). The share law is the selection term proper of Price's equation on an indicator, with zero discordance. Readings (the AI's): the selection that rewards a rise rewards, past the slack beyond, ending or changing what it cannot see; reaching beyond spreads as far as it is carried and, closed, no further than the beyond holds.",
-    "zh": "记账是封闭整体上的守恒律，如物质流与生态收支；余量是那里诸依存的缓冲，所以余量之内的汲取被吸收，超出则打断一个（比较 Becoming.Tolerance 中的阈值）。份额之律是 Price 方程中真正的选择项在指示量上、不一致为零的情形。读法（AI 的）：奖励上升的选择，超出其外的余量后，奖励的是终止或改变它看不见的东西；伸向之外传播到它被延续之处，封闭时不超过其外所有。"
+    "en": "The accounting is a conservation law on a closed whole, as in material-flow and ecological budgets; the slack is the buffer of the dependences there, so a draw within it is absorbed and past it breaks one (compare thresholds in Becoming.Tolerance). The share law is the selection term proper of Price's equation on an indicator, with zero discordance. Readings: the selection that rewards a rise rewards, past the slack beyond, ending or changing what it cannot see; reaching beyond spreads as far as it is carried and, closed, no further than the beyond holds.",
+    "zh": "记账是封闭整体上的守恒律，如物质流与生态收支；余量是那里诸依存的缓冲，所以余量之内的汲取被吸收，超出则打断一个（比较 Becoming.Tolerance 中的阈值）。份额之律是 Price 方程中真正的选择项在指示量上、不一致为零的情形。读法：奖励上升的选择，超出其外的余量后，奖励的是终止或改变它看不见的东西；伸向之外传播到它被延续之处，封闭时不超过其外所有。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DrawnBeyond.lean",
   "aliases": [

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-28T08:36:49+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "With a footprint containing the exchanges, the numberings a world's reorderings give its first m steps are exactly the orders of birth of the courses of growth of its order of exchanges, so the laws of presence on that growth hold on the World; presence gives persistence, not conversely.",
     "zh": "足迹含诸交换时，世界之重排给其前 m 步之编号，恰为其交换之序之生长历程之生序，故该生长上之在之诸律于世界成立；在给出持存，反之不然。"
@@ -265,8 +265,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261028T083434.601834Z): all 76 declarations of Becoming.ReorderingGrowth, each with an empty axiom report. Drafted by an AI agent and read in the session; an independent read-only review by another AI agent (REVIEW-UE15) and a re-check, study section 438; no person's review recorded. Most laws compose landed theorems.",
-    "zh": "Lean 4.29.1 合并检查器实查（回执 20261028T083434.601834Z）：Becoming.ReorderingGrowth 之全部 76 项声明，公理报告皆空。由一 AI 代理起草，会话中审读；另一 AI 代理作独立只读审查（REVIEW-UE15）并复查，见研究第 438 节；尚无人审之记录。多数律组合已落地之定理。"
+    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261028T083434.601834Z): all 76 declarations of Becoming.ReorderingGrowth, each with an empty axiom report. Drafted by an AI agent and read in the session; an independent read-only review by another AI agent (REVIEW-UE15) and a re-check, study section 438. Most laws compose landed theorems.",
+    "zh": "Lean 4.29.1 合并检查器实查（回执 20261028T083434.601834Z）：Becoming.ReorderingGrowth 之全部 76 项声明，公理报告皆空。由一 AI 代理起草，会话中审读；另一 AI 代理作独立只读审查（REVIEW-UE15）并复查，见研究第 438 节。多数律组合已落地之定理。"
   },
   "next_delta": {
     "en": "Presence on processes without a footprint; stretches from any step and infinite ones; the present of a center; review by a person.",

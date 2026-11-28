@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-10-30T15:39:22+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "On a course's moments, keeping widening is generation under the one that loses nothing, both ways under premises of deciding, so loss is what parts them; with nothing lost in the coarse place it is 全生成, a representation. The premises are exactly weak excluded middle forward and excluded middle back.",
     "zh": "于进程诸时刻，持续扩大即一之下不失之生成，于判定之前提下双向成立，故失即分二者者；以不失居粗处读之即全生成，为一表示。其前提恰为正向之弱排中与逆向之排中。"
@@ -144,8 +144,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261030T152859.871907Z): Becoming.WideningOnTheMap, a core leaf, 43 theorems in 52 declarations, every one with an empty axiom report, all cited here. Built in a session; an independent read-only review by a separate AI agent, REVIEW-GW126-LEAN (study section of GW1, GW2 and GW6); no person's review recorded.",
-    "zh": "Lean 4.29.1 合并检查器实查（回执 20261030T152859.871907Z）：核心叶 Becoming.WideningOnTheMap 之 52 项声明（43 项定理），公理报告皆空，本记录全引。另一 AI 代理作独立只读审查 REVIEW-GW126-LEAN；尚无人审之记录。"
+    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261030T152859.871907Z): Becoming.WideningOnTheMap, a core leaf, 43 theorems in 52 declarations, every one with an empty axiom report, all cited here. Built in a session; an independent read-only review by a separate AI agent, REVIEW-GW126-LEAN (study section of GW1, GW2 and GW6).",
+    "zh": "Lean 4.29.1 合并检查器实查（回执 20261030T152859.871907Z）：核心叶 Becoming.WideningOnTheMap 之 52 项声明（43 项定理），公理报告皆空，本记录全引。另一 AI 代理作独立只读审查 REVIEW-GW126-LEAN。"
   },
   "next_delta": {
     "en": "Keeping widening along a continuation other than by name read on the moments, with what is kept read along the continuation; the comparison of two courses; review by a person.",

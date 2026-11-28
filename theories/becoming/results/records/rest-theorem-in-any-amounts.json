@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-21T12:45:50+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Read a world's standings and exchanges in any amounts. Balanced and dissipated on, a family's total falls strictly at every change of a level, with no least loss; where the census's total is read off configurations a list holds, the rest theorem holds there.",
     "zh": "以任何量读世界的水平与交换。平衡且被耗散时，一个族的总量在任何水平的每次变化处严格下降，不需要最小损失；普查的总量读自一个列表所容纳的构形之处，停息定理在那里成立。"
@@ -132,8 +132,8 @@
     "zh": "流、依存网与世界的其他规律在任何量上的形式，凡规律需要量的序以外者；独立审查。"
   },
   "correspondence": {
-    "en": "Termination of a finite-state system under a potential that never rises and falls strictly at every change: a ranking function on a finite state space (Floyd 1967), the discrete LaSalle principle with a Lyapunov function (LaSalle 1976; Mei and Bullo 2017, arXiv 1710.03710), the potential arguments for chip-firing termination (Björner, Lovász and Shor 1991). The dense counterexample is a discrete Zeno behaviour: infinitely many switches with summable losses. Physically: a dissipative system with finitely many distinguishable states at the resolution its total is read stops changing; one whose losses shrink without floor and whose states are ever finer distinctions need not. Reading (the AI's): the rest theorem needs whole numbers only where its total is read off configurations no list holds.",
-    "zh": "在一个永不上升、并在每次变化处严格下降的势下，有限状态系统的终止：有限状态空间上的排序函数（Floyd 1967），带 Lyapunov 函数的离散 LaSalle 原理（LaSalle 1976；Mei 与 Bullo 2017，arXiv 1710.03710），筹码发射终止的势论证（Björner、Lovász 与 Shor 1991）。稠密的反例是离散的 Zeno 行为：损失可求和的无穷多次切换。物理上：在其总量被读取的分辨率下只有有限多个可区分状态的耗散系统停止变化；损失无下限地缩小、状态是越来越细的区分的系统则不必。读法（AI 的）：停息定理只在其总量读自没有列表容纳的构形之处需要自然数。"
+    "en": "Termination of a finite-state system under a potential that never rises and falls strictly at every change: a ranking function on a finite state space (Floyd 1967), the discrete LaSalle principle with a Lyapunov function (LaSalle 1976; Mei and Bullo 2017, arXiv 1710.03710), the potential arguments for chip-firing termination (Björner, Lovász and Shor 1991). The dense counterexample is a discrete Zeno behaviour: infinitely many switches with summable losses. Physically: a dissipative system with finitely many distinguishable states at the resolution its total is read stops changing; one whose losses shrink without floor and whose states are ever finer distinctions need not. Reading: the rest theorem needs whole numbers only where its total is read off configurations no list holds.",
+    "zh": "在一个永不上升、并在每次变化处严格下降的势下，有限状态系统的终止：有限状态空间上的排序函数（Floyd 1967），带 Lyapunov 函数的离散 LaSalle 原理（LaSalle 1976；Mei 与 Bullo 2017，arXiv 1710.03710），筹码发射终止的势论证（Björner、Lovász 与 Shor 1991）。稠密的反例是离散的 Zeno 行为：损失可求和的无穷多次切换。物理上：在其总量被读取的分辨率下只有有限多个可区分状态的耗散系统停止变化；损失无下限地缩小、状态是越来越细的区分的系统则不必。读法：停息定理只在其总量读自没有列表容纳的构形之处需要自然数。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InAmounts.lean",
   "aliases": [

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F11",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Carrying each value unchanged from premise role to conclusion role holds exactly where the premise criterion implies the conclusion criterion; admitting C ↔ (C → Q) yields Q; with one carrier at every atomic index, every closed source-free term of type atom(i) → atom(i) evaluates to the identity.",
     "zh": "每个值原样从前提角色承载到结论角色，恰在前提标准蕴涵结论标准之处；承认 C ↔ (C → Q) 即得 Q；每个原子指标用同一载体时，类型为原子(i) → 原子(i) 的每个闭的无来源项都求值为恒等。"
@@ -107,7 +107,7 @@
   },
   "correspondence": {
     "en": "Curry's paradox (Curry 1942) derives any Q from C ↔ (C → Q) by using a hypothesis twice; the source-free identity result is a logical-relations (parametricity) argument in the sense of Reynolds (1983); the strict and tolerant criteria recall strict-tolerant logic (Cobreros, Égré, Ripley and van Rooij 2012). The reading that self-reference does not certify itself, and that the reference back of a bound use is stipulated, is the AI's.",
-    "zh": "Curry 悖论（Curry 1942）两次使用假设，由 C ↔ (C → Q) 推出任意 Q；无来源之恒等结果是 Reynolds（1983）意义上的逻辑关系（参数性）论证；严与宽两种标准令人想起严宽逻辑（Cobreros、Égré、Ripley 与 van Rooij 2012）。把它读作自指不自证、约束使用之回指是规定而非推出，是 AI 的读法。"
+    "zh": "Curry 悖论（Curry 1942）两次使用假设，由 C ↔ (C → Q) 推出任意 Q；无来源之恒等结果是 Reynolds（1983）意义上的逻辑关系（参数性）论证；严与宽两种标准令人想起严宽逻辑（Cobreros、Égré、Ripley 与 van Rooij 2012）。把它读作自指不自证、约束使用之回指是规定而非推出，是此处的读法。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ReflectiveIdentity.lean",
   "aliases": [

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-19T15:28:22+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Opposed from both sides within its gap, which is exactly not overshooting, a level settles at m; read l steps late, every rule needs a band at least 2(l+1)d wide, which the late return keeps; a late relay settles from every start held below exactly where a + (l+1)M <= b + 1.",
     "zh": "两侧相反且在距离之内（恰是不越过）时，水平定于 m；迟 l 步读时，每个规则所需之带至少宽 2(l+1)d，迟返恰保此带；迟读的阈值调节，自带下保持的每个起点，恰在 a + (l+1)M ≤ b + 1 时定于带内。"
@@ -221,7 +221,7 @@
   },
   "correspondence": {
     "en": "The map of Chinese sources onto the spine found no law for a level held from both sides, nor for one held by a rule reading it late (损有余而补不足, 张弓, 冲气以为和, 济其不及以泄其过, 宽猛相济, 中节). These laws are the formal statements it proposed; reading the passages as them is the AI's.",
-    "zh": "中国思想与脊柱的对应没有找到两侧保持水平之律，也没有迟读保持之律（损有余而补不足、张弓、冲气以为和、济其不及以泄其过、宽猛相济、中节）。这些律是它所拟的形式陈述；把这些段落读作这些律是 AI 的读法。"
+    "zh": "中国思想与脊柱的对应没有找到两侧保持水平之律，也没有迟读保持之律（损有余而补不足、张弓、冲气以为和、济其不及以泄其过、宽猛相济、中节）。这些律是它所拟的形式陈述；把这些段落读作这些律是此处的读法。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Regulation.lean",
   "aliases": [

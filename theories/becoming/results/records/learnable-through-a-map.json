@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F11",
-  "reviewed_at_utc": "2026-10-16T00:00:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "确定之律下，经映射的未来相同的配置给每个外推同样的前段。被列表所持的世界中、经映射之值可判定时，某个外推在每个配置上于特征停息，恰当这样的配置其特征从某步起一致；律使每个配置不变时，恰当特征经映射之归并同去。",
     "en": "Under a determined law, configurations with one future through the map give each extrapolation one prefix; with the world listed and the map's values decided, a feature is learnable exactly where such pairs' features agree eventually, under a still law exactly where it keeps the lumping."
@@ -166,8 +166,8 @@
     "en": "An extrapolation given nothing that rests on every learnable feature, or a witness that none does; learnability over undetermined processes and on a probabilistic reading; instances for actual maps (thresholds, attention)."
   },
   "correspondence": {
-    "zh": "Ren 2026-10-12：“please, fully complete, 我觉得理更像是对结构和变化的规律的建模 finish wisdom root, and resolve the undissolved”。逐除外推的结果（当时称按否证学习）留下：映射不分辨值时的学习没有陈述。本结果陈述它：经映射，外推所能学的，恰是经映射的未来相同者从某步起一致之处。读法（AI 的，依 Ren 的交托采用）：映射为所学划界；依 Ren 的读法，理是对结构与变化之规律的建模，这一建模经映射被学到，正如它经耦合入者被检验；阈下的差别（只经阈耦合入的条件只传递是否满足所需）只在它在经映射的未来中显现、或从特征中消失之处可学；映射之外者只经扩大映射到达：新的经水平的耦合、他者的耦合。",
-    "en": "Ren, 12 October 2026: “please, fully complete, 我觉得理更像是对结构和变化的规律的建模 finish wisdom root, and resolve the undissolved”. Extrapolation by elimination (then called learning by refutation) left learning where the map does not tell values apart unstated. This result states it: what an extrapolation can learn through a map is exactly where configurations with the same future through the map agree from some step on. Readings (the AI's, adopted on Ren's delegation): the map bounds what is learned; on Ren's reading 理 is the modeling of the laws of structure and of change, and that modeling is learned through the map as it is tested through what couples in; a difference below threshold (a condition coupled in by threshold only passes only whether it meets the need) is learnable only where it shows in the future through the map or vanishes from the feature; what lies beyond the map is reached only by widening it: new coupling by level, another's couplings."
+    "zh": "Ren 2026-10-12：“please, fully complete, 我觉得理更像是对结构和变化的规律的建模 finish wisdom root, and resolve the undissolved”。逐除外推的结果（当时称按否证学习）留下：映射不分辨值时的学习没有陈述。本结果陈述它：经映射，外推所能学的，恰是经映射的未来相同者从某步起一致之处。读法（依 Ren 的交托采用）：映射为所学划界；依 Ren 的读法，理是对结构与变化之规律的建模，这一建模经映射被学到，正如它经耦合入者被检验；阈下的差别（只经阈耦合入的条件只传递是否满足所需）只在它在经映射的未来中显现、或从特征中消失之处可学；映射之外者只经扩大映射到达：新的经水平的耦合、他者的耦合。",
+    "en": "Ren, 12 October 2026: “please, fully complete, 我觉得理更像是对结构和变化的规律的建模 finish wisdom root, and resolve the undissolved”. Extrapolation by elimination (then called learning by refutation) left learning where the map does not tell values apart unstated. This result states it: what an extrapolation can learn through a map is exactly where configurations with the same future through the map agree from some step on. Readings (adopted on Ren's delegation): the map bounds what is learned; on Ren's reading 理 is the modeling of the laws of structure and of change, and that modeling is learned through the map as it is tested through what couples in; a difference below threshold (a condition coupled in by threshold only passes only whether it meets the need) is learnable only where it shows in the future through the map or vanishes from the feature; what lies beyond the map is reached only by widening it: new coupling by level, another's couplings."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Learnable.lean",
   "aliases": [

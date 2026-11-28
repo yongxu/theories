@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Under a law that merges nothing, possibilities no two alike, read by a part and a rest that tell them apart, number at most the part's count times the rest's at every step: a part's narrowing spreads the rest, and a part reset at every step needs a whole no list holds.",
     "zh": "在不合并的律下，两两不同的可能性，由能把它们区分开的部分与其余部分读取，在每一步至多是部分之数乘以其余之数：部分的收窄由其余部分承接，每一步都被重置的部分需要没有列表容纳的整体。"
@@ -84,8 +84,8 @@
     "zh": "把计数读作能量，使 Landauer 关于擦除所导出之热的下限只需给出这一读法即由此计数推出（DestroysAtLeast 的下限还需不可逆：导出之热不是被毁之㶲）；独立审查。"
   },
   "correspondence": {
-    "en": "Landauer (1961): a logically irreversible step compresses the phase space of the information-bearing degrees of freedom, and Liouville's theorem makes the rest expand. The law is that phase-space count, with Bennett's history (1973) as its witness. Bennett (1973; SHPMP 34, 2003, \"in a sense ... a restatement of the Second Law\"); Ladyman, Presnell, Short and Groisman (SHPMP 38, 2007; disputed by Norton). The finite-rest floor is the counting shadow of Reeb and Wolf's finite-bath correction (NJP 16, 2014) and Masanes and Oppenheim's unattainability (Nat. Commun. 8, 2017). Reading (the AI's): a part that keeps itself narrow, as an organized system does, passes the distinctions it loses into its surroundings, and in a finite world it can do so only so far.",
-    "zh": "Landauer（1961）：逻辑上不可逆的一步压缩承载信息的自由度的相空间，Liouville 定理使其余部分扩张。此律即这一相空间计数，以 Bennett 的历史（1973）为见证。Bennett（1973；SHPMP 34，2003，“在某种意义上……是第二定律的重述”）；Ladyman、Presnell、Short 与 Groisman（SHPMP 38，2007；Norton 有异议）。有限其余部分下的下限，是 Reeb 与 Wolf 的有限热库修正（NJP 16，2014）与 Masanes 与 Oppenheim 的不可达性（Nat. Commun. 8，2017）在计数上的投影。读法（AI 的）：一个使自身保持收窄的部分，如有组织的系统，把它失去的区分传入周围，而在有限的世界中只能做到某个程度。"
+    "en": "Landauer (1961): a logically irreversible step compresses the phase space of the information-bearing degrees of freedom, and Liouville's theorem makes the rest expand. The law is that phase-space count, with Bennett's history (1973) as its witness. Bennett (1973; SHPMP 34, 2003, \"in a sense ... a restatement of the Second Law\"); Ladyman, Presnell, Short and Groisman (SHPMP 38, 2007; disputed by Norton). The finite-rest floor is the counting shadow of Reeb and Wolf's finite-bath correction (NJP 16, 2014) and Masanes and Oppenheim's unattainability (Nat. Commun. 8, 2017). Reading: a part that keeps itself narrow, as an organized system does, passes the distinctions it loses into its surroundings, and in a finite world it can do so only so far.",
+    "zh": "Landauer（1961）：逻辑上不可逆的一步压缩承载信息的自由度的相空间，Liouville 定理使其余部分扩张。此律即这一相空间计数，以 Bennett 的历史（1973）为见证。Bennett（1973；SHPMP 34，2003，“在某种意义上……是第二定律的重述”）；Ladyman、Presnell、Short 与 Groisman（SHPMP 38，2007；Norton 有异议）。有限其余部分下的下限，是 Reeb 与 Wolf 的有限热库修正（NJP 16，2014）与 Masanes 与 Oppenheim 的不可达性（Nat. Commun. 8，2017）在计数上的投影。读法：一个使自身保持收窄的部分，如有组织的系统，把它失去的区分传入周围，而在有限的世界中只能做到某个程度。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeastLoss.lean",
   "aliases": [

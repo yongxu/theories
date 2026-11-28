@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-01T09:47:31+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "更多的取用者需要更多更新者：不止地更多的流需要没有最终界的补充，每个形成给予有限时需要没有最终界的补充者；在活跃形成的普查之下，它蕴含不息的生起。",
     "en": "More takers need more renewers: a flow more without end needs replenishment with no eventual bound and, with bounded capacity, renewers with no eventual bound; under a census of active formations it implies unceasing arising."
@@ -147,8 +147,8 @@
       "en": "The flow balances the web: every change of a condition's level is what the formations taking part take and give. The flow records what is actually taken and given, and present lists each formation taking part once per step; these are correspondence premises."
     },
     {
-      "zh": "“更多”读作：对每个数，从某步起每一步至少有那么多形成从家族取用。这是读法（AI 的）。",
-      "en": "“More” is read as: for every number, from some step on at least that many formations take from the family at every step. This is a reading (the AI's)."
+      "zh": "“更多”读作：对每个数，从某步起每一步至少有那么多形成从家族取用。这是读法。",
+      "en": "“More” is read as: for every number, from some step on at least that many formations take from the family at every step. This is a reading."
     },
     {
       "zh": "Capacity（只用于补充者的结论）：每个形成每步给予家族的量至多一个固定量。",
@@ -287,7 +287,7 @@
   },
   "correspondence": {
     "zh": "Ren 的原话是“生生不息 - 一种整体的，不断创造更多生的方向”。unceasing-generation-needs-renewal 形式化了“不断…生”；本结果形式化“更多”的一种读法：更多的形成从同一组条件取用。Taking 之下取用者是活跃的、汲取的形成；“活”是否读作 living 的某种读法，没有选定。可能性、多样性与复杂性的上升是另外的读法，这里不陈述。AI 把结果读作“生生”的一种结构：补充者是展开之内的形成，所以在 Capacity 之下，更多的取用需要补充更新的形成，其数目没有最终的界，在平均的意义上越来越多（AI 论证；它们是否生起，定理没有陈述），不替代 Ren 的原话，也不推出它是好的。在 Web 与 Flow 中形成与条件是两类，一个形成本身作为另一个形成的条件（生作为生的条件）只能经由代理条件表示；life-as-condition-of-life 以一类关系项读出这一关系，并证明体现的生命只经由另一个活跃形成的给予而生起。新名称是审查的建议，按 Ren 的命名规则采用（DELEGATED-CHOICES D36）。",
-    "en": "Ren's words are “生生不息 - 一种整体的，不断创造更多生的方向” (a whole direction of unceasingly creating more 生). unceasing-generation-needs-renewal formalizes “unceasingly … 生”; this result formalizes one reading of “more”: more formations taking from the same conditions. Under Taking the takers are active formations that draw; whether “living” is read as some reading of living is not chosen. Rising possibility, diversity and complexity are other readings and are not stated here. The AI reads the result as one structure of 生生: renewers are formations within the unfolding, so under Capacity more taking needs renewing formations whose number has no eventual bound and grows in an averaged sense (an AI argument; whether they arise is not stated); this neither replaces Ren's words nor shows that it is good. In Web and Flow formations and conditions are two kinds, so life as a condition of life (a formation as a condition of another) can be represented only through a proxy condition; life-as-condition-of-life reads it with one kind of relatum, proving that an embodied life arises only as another active formation gives to it. The new names are the reviewer's suggestions, adopted under Ren's naming rule (DELEGATED-CHOICES D36)."
+    "en": "Ren's words are “生生不息 - 一种整体的，不断创造更多生的方向” (a whole direction of unceasingly creating more 生). unceasing-generation-needs-renewal formalizes “unceasingly … 生”; this result formalizes one reading of “more”: more formations taking from the same conditions. Under Taking the takers are active formations that draw; whether “living” is read as some reading of living is not chosen. Rising possibility, diversity and complexity are other readings and are not stated here. The AI reads the result as one structure of 生生: renewers are formations within the unfolding, so under Capacity more taking needs renewing formations whose number has no eventual bound and grows in an averaged sense (an argument; whether they arise is not stated); this neither replaces Ren's words nor shows that it is good. In Web and Flow formations and conditions are two kinds, so life as a condition of life (a formation as a condition of another) can be represented only through a proxy condition; life-as-condition-of-life reads it with one kind of relatum, proving that an embodied life arises only as another active formation gives to it. The new names are the reviewer's suggestions, adopted under Ren's naming rule (DELEGATED-CHOICES D36)."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
   "aliases": [

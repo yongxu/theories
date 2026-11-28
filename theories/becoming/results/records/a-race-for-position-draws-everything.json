@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-22T13:10:31+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Drawers in turn, each ranking its position against what all draw, draw everything at every step wherever what stands from nothing is least and there are at least two; where something left would stop what stands next, a drawer keeps it to stop it.",
     "zh": "轮流的抽取者各按其相对全体所抽的位次排序，凡无中所立者最少且至少有两个抽取者处，每一步都全部抽取；所留会止住下一步所立时，抽取者留下它以止住它。"
@@ -125,8 +125,8 @@
     "zh": "为位次同时抽取；争位次下的下限；位次与自身所抽混合排序的抽取者。"
   },
   "correspondence": {
-    "en": "The ranking is the count of RelativePosition read on the draws: a game zero-sum in positions, as relative-payoff maximizers in evolutionary game theory (Schaffer 1988) and spite (Hamilton 1970), here over a stock renewed by any law; with own draws ranked the drain is the open-access outcome of drawers in turn. Reading (the AI's): where position is what counts, keeping a stock for later pays no drawer, and what one leaves is kept only to deny it to another.",
-    "zh": "排序是 RelativePosition 的计数读在所抽之上：位次上零和的博弈，如演化博弈论中的相对收益最大化者（Schaffer 1988）与恶意（Hamilton 1970），此处在按任意律更新的存量之上；按自身所抽排序时抽干是轮流抽取者的公地结局。解读（AI 的）：位次为准处，为以后保留存量对任何抽取者都无所得，所留只为不让给他者。"
+    "en": "The ranking is the count of RelativePosition read on the draws: a game zero-sum in positions, as relative-payoff maximizers in evolutionary game theory (Schaffer 1988) and spite (Hamilton 1970), here over a stock renewed by any law; with own draws ranked the drain is the open-access outcome of drawers in turn. Reading: where position is what counts, keeping a stock for later pays no drawer, and what one leaves is kept only to deny it to another.",
+    "zh": "排序是 RelativePosition 的计数读在所抽之上：位次上零和的博弈，如演化博弈论中的相对收益最大化者（Schaffer 1988）与恶意（Hamilton 1970），此处在按任意律更新的存量之上；按自身所抽排序时抽干是轮流抽取者的公地结局。解读：位次为准处，为以后保留存量对任何抽取者都无所得，所留只为不让给他者。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
   "aliases": [

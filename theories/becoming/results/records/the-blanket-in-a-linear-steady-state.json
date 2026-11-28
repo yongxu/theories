@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "In the linear steady state the Helmholtz form is the Lyapunov equation and footnote 13's law gives the zero precision block; sparsely coupled Euler–Maruyama runs keep the coupling form pathwise, while their steady law can lose the four-part zero with circulation (a witness at h = 1/10).",
     "zh": "于线性稳态，Helmholtz 之形即 Lyapunov 方程，脚注 13 之律予零精度之块；稀疏耦合之 Euler–Maruyama 运行逐路径保耦合之形，而其稳态之律于有环流时可失四部分之零（h = 1/10 之见证）。"
@@ -281,16 +281,16 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the periphery checker check_linear_blankets.py with Lean 4.30.0-rc2 and the pinned Mathlib (receipt 20261031T183915.457765Z): 62 theorems in 92 declarations of LinearBlankets, each on Lean's standard axioms only, every core module of its closure matching a passed core receipt. Reviewed by other AI agents: the design (REVIEW-UE26-DESIGN, fifteen findings), the literature, the revised kit (RECHECK-UE26, twelve) and the Lean and landing texts (REVIEW-UE26-LANDING, nineteen, and its recheck, six), every finding taken; study section 484; no person's review recorded.",
-    "zh": "外围检查器 check_linear_blankets.py 以 Lean 4.30.0-rc2 与定版 Mathlib 实查（回执 20261031T183915.457765Z）：LinearBlankets 诸声明，各仅依标准公理，闭包之核心模块皆合通过之回执。他 AI 代理审之：设计（REVIEW-UE26-DESIGN，十五条）、文献、修订件（RECHECK-UE26，十二条）、Lean 与落地文本（REVIEW-UE26-LANDING，十九条，复核六条），所见皆取；研究第 484 节；尚无人审之记录。"
+    "en": "Machine-checked by the periphery checker check_linear_blankets.py with Lean 4.30.0-rc2 and the pinned Mathlib (receipt 20261031T183915.457765Z): 62 theorems in 92 declarations of LinearBlankets, each on Lean's standard axioms only, every core module of its closure matching a passed core receipt. Reviewed by other AI agents: the design (REVIEW-UE26-DESIGN, fifteen findings), the literature, the revised kit (RECHECK-UE26, twelve) and the Lean and landing texts (REVIEW-UE26-LANDING, nineteen, and its recheck, six), every finding taken; study section 484.",
+    "zh": "外围检查器 check_linear_blankets.py 以 Lean 4.30.0-rc2 与定版 Mathlib 实查（回执 20261031T183915.457765Z）：LinearBlankets 诸声明，各仅依标准公理，闭包之核心模块皆合通过之回执。他 AI 代理审之：设计（REVIEW-UE26-DESIGN，十五条）、文献、修订件（RECHECK-UE26，十二条）、Lean 与落地文本（REVIEW-UE26-LANDING，十九条，复核六条），所见皆取；研究第 484 节。"
   },
   "next_delta": {
     "en": "Nonlinear flows and densities; the stochastic time-unrolled blanket on path measures; the exact time-h map; how often cancellation occurs; Friston 2019 checked for the term-by-term corollaries; review by a person.",
     "zh": "非线性之流与密度；路径测度上之随机之时间展开之毯；精确之时间 h 映射；相消之频率；核 Friston 2019 之逐项推论；人之审查。"
   },
   "correspondence": {
-    "en": "The Ornstein–Uhlenbeck steady state: the Lyapunov equation and the Helmholtz form (standard); a zero precision entry as Gaussian conditional independence (Lauritzen 1996); Heins and Da Costa 2022, eq. 13 (its scalar case) and eq. 14 (the normal form) with the condition under it, eq. 15; the 2023 paper's eq. 9 and footnotes 10 and 13 (Friston, Da Costa, Sajid, Heins, Ueltzhöffer, Pavliotis and Parr 2023); sparse coupling without the statistical blanket (Biehl, Pollock and Kanai 2021, Observation 1), of which the relay is a witness; a zero entry with the drift reading across (Da Costa, Friston, Heins and Pavliotis 2021, Remark 3.1); the Euler–Maruyama steady law's order-h bias (standard). AI reading: under the paper's own term-by-term definition the linear zero is definitional, and the losses are where sparse coupling is read as a zero drift entry and in the theory's synchronous steps. The readings are the AI's, in development/ue26-blankets-at-a-steady-state/DESIGN.md.",
-    "zh": "Ornstein–Uhlenbeck 之稳态：Lyapunov 方程与 Helmholtz 之形（标准）；零精度之项即高斯之条件独立（Lauritzen 1996）；Heins 与 Da Costa 2022 方程 13（其标量情形）与方程 14 之标准形及其下之条件方程 15；2023 年论文之方程 9 与脚注 10、13；稀疏耦合而无统计之毯（Biehl、Pollock、Kanai 2021，观察 1），传递为其见证；漂移读对侧而零项（Da Costa 等 2021，注 3.1）；Euler–Maruyama 稳态之律之 h 阶偏差（标准）。AI 之读：依论文自身之逐项定义，线性之零出于定义，其失在以漂移之零项读稀疏耦合处及理论之同步之步。读法皆 AI 之读，载于 DESIGN.md。"
+    "en": "The Ornstein–Uhlenbeck steady state: the Lyapunov equation and the Helmholtz form (standard); a zero precision entry as Gaussian conditional independence (Lauritzen 1996); Heins and Da Costa 2022, eq. 13 (its scalar case) and eq. 14 (the normal form) with the condition under it, eq. 15; the 2023 paper's eq. 9 and footnotes 10 and 13 (Friston, Da Costa, Sajid, Heins, Ueltzhöffer, Pavliotis and Parr 2023); sparse coupling without the statistical blanket (Biehl, Pollock and Kanai 2021, Observation 1), of which the relay is a witness; a zero entry with the drift reading across (Da Costa, Friston, Heins and Pavliotis 2021, Remark 3.1); the Euler–Maruyama steady law's order-h bias (standard). Interpretation: under the paper's own term-by-term definition the linear zero is definitional, and the losses are where sparse coupling is read as a zero drift entry and in the theory's synchronous steps. The readings are recorded in development/ue26-blankets-at-a-steady-state/DESIGN.md.",
+    "zh": "Ornstein–Uhlenbeck 之稳态：Lyapunov 方程与 Helmholtz 之形（标准）；零精度之项即高斯之条件独立（Lauritzen 1996）；Heins 与 Da Costa 2022 方程 13（其标量情形）与方程 14 之标准形及其下之条件方程 15；2023 年论文之方程 9 与脚注 10、13；稀疏耦合而无统计之毯（Biehl、Pollock、Kanai 2021，观察 1），传递为其见证；漂移读对侧而零项（Da Costa 等 2021，注 3.1）；Euler–Maruyama 稳态之律之 h 阶偏差（标准）。文本解读：依论文自身之逐项定义，线性之零出于定义，其失在以漂移之零项读稀疏耦合处及理论之同步之步。读法见 DESIGN.md。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean",
   "aliases": [

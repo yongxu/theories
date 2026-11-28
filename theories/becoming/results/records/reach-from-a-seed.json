@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A process reaches a configuration from its seeds exactly where every property holding at the seeds and kept by every step holds there; such a property separates it exactly where it is unreached. That every process reaches each configuration none separates is exactly double-negation elimination.",
     "zh": "过程自诸种子到达一个构形，恰在诸种子处成立、为每一步所保持的每个性质都在那里成立之处；这样的性质把它分开，恰在它不可及之处。“每个过程都到达无此种性质分开的每个构形”恰是双重否定消去。"
@@ -110,8 +110,8 @@
     "zh": "在文法上重述自诸种子之所及，即一组发生在缘下的闭包，并把框架之律及其校准证为文法闭包之律的特例。"
   },
   "correspondence": {
-    "en": "Reach from a set of initial configurations is the least invariant containing them: the inductive-invariant characterization of reachable states in program verification and model checking. The reachable set itself separates every unreachable configuration with no classical principle (unreached_has_invariant); the converse, from no separation to reach, is where double-negation elimination enters; that the need reads as reaching needing a path is the AI's reading.",
-    "zh": "自一组初始构形之所及是含它们的最小不变性质：即程序验证与模型检测中以归纳不变式刻画可达状态。可达集本身分开每个不可达构形，无需经典原则（unreached_has_invariant）；逆向一步，由无分开到可及，才需双重否定消去；把此需要读作“到达需要路径”，是 AI 的读法。"
+    "en": "Reach from a set of initial configurations is the least invariant containing them: the inductive-invariant characterization of reachable states in program verification and model checking. The reachable set itself separates every unreachable configuration with no classical principle (unreached_has_invariant); the converse, from no separation to reach, is where double-negation elimination enters; that the need reads as reaching needing a path is the proposed reading.",
+    "zh": "自一组初始构形之所及是含它们的最小不变性质：即程序验证与模型检测中以归纳不变式刻画可达状态。可达集本身分开每个不可达构形，无需经典原则（unreached_has_invariant）；逆向一步，由无分开到可及，才需双重否定消去；把此需要读作“到达需要路径”，是此处的读法。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeedReach.lean",
   "aliases": [

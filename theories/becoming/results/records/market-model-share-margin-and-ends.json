@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F06",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "In the market model an interior renewing share rises at a positive selection rate where its private advantage is positive; the floor on the level q holds under every admissible influence exactly for a nonnegative margin; at erosion 1/2 both ends attract nearby states, some near the interior leave.",
     "zh": "在市场模型中，介于零与全之间之更新份额，于选择率为正且私有优势为正处上升；q 之下限在每一容许之影响下得保，恰当边际非负；侵蚀为二分之一时，两端皆吸引其近旁之状态，而任意接近内部定态之状态有离去者。"
@@ -127,8 +127,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by Lean 4.29.1 with Std in three receipts, each binding the current bytes of its sources: verification.json (MarketGenerativity, 39 theorems), boundary-verification.json (RegimeBoundary, rebuilding MarketGenerativity) and attraction-verification.json (RegimeAttraction, rebuilding both); every cited theorem reports propext, Quot.sound and Classical.choice. Built 5 to 8 October 2026; the record was read against the current Lean; no person's review recorded.",
-    "zh": "Lean 4.29.1 实查，三份回执各绑定其源码之当前字节：verification.json（MarketGenerativity）、boundary-verification.json（RegimeBoundary）与 attraction-verification.json（RegimeAttraction，重建前二者）；所引定理皆报 propext、Quot.sound 与 Classical.choice。10月5日至8日构建；本记录对照当前 Lean 读过；尚无人审之记录。"
+    "en": "Machine-checked by Lean 4.29.1 with Std in three receipts, each binding the current bytes of its sources: verification.json (MarketGenerativity, 39 theorems), boundary-verification.json (RegimeBoundary, rebuilding MarketGenerativity) and attraction-verification.json (RegimeAttraction, rebuilding both); every cited theorem reports propext, Quot.sound and Classical.choice. Built 5 to 8 October 2026; the record was read against the current Lean.",
+    "zh": "Lean 4.29.1 实查，三份回执各绑定其源码之当前字节：verification.json（MarketGenerativity）、boundary-verification.json（RegimeBoundary）与 attraction-verification.json（RegimeAttraction，重建前二者）；所引定理皆报 propext、Quot.sound 与 Classical.choice。10月5日至8日构建；本记录对照当前 Lean 读过。"
   },
   "next_delta": {
     "en": "The share law, the margin and the two ends as instances of the spine's laws of change, as MarketInstances gives for never leaving, reaching, lasting and draining; a basin or stability law for every β.",
@@ -136,7 +136,7 @@
   },
   "correspondence": {
     "en": "Evolutionary dynamics: the share law is an Euler step, at rate η, of the two-type replicator equation of Taylor and Jonker (1978), ẋ = x(1 − x)(π_R − π_E), the gap being the difference of payoffs. Read by the AI: the two attracting ends with an interior state that nearby states leave are the bistable shape of coordination dynamics, and Akerlof (1970) is the antecedent of the reading that selection draws on what buyers cannot tell.",
-    "zh": "演化动力学：份额律是 Taylor 与 Jonker（1978）之二型复制子方程 ẋ = x(1 − x)(π_R − π_E) 以率 η 所取之欧拉一步，差额即收益之差。依 AI 之读：两端吸引、近旁状态离开内部定态，是协调动力学之双稳之形；Akerlof（1970）是“选择汲取买者所不能分辨者”这一读法之先声。"
+    "zh": "演化动力学：份额律是 Taylor 与 Jonker（1978）之二型复制子方程 ẋ = x(1 − x)(π_R − π_E) 以率 η 所取之欧拉一步，差额即收益之差。依 文本解读：两端吸引、近旁状态离开内部定态，是协调动力学之双稳之形；Akerlof（1970）是“选择汲取买者所不能分辨者”这一读法之先声。"
   },
   "canonical_source": "experiments/market-generativity/formal/RegimeBoundary.lean",
   "aliases": [

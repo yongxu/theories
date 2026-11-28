@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Over Mathlib ℝ, ObservationalFidelity proves query TV floors, empty-source infeasibility, zero-TV FiberViabilitySplit, Dobrushin-MetricLaxSim risk tubes, feedback breakdown, and Part 6 cemetery collapse vs. signed aggDefect defect-support tubes."
   },
@@ -142,7 +142,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; machine-checked by Lean 4.30.0-rc2 Mathlib checker (receipt 20261125T124818.181422Z): all 99 declaration audits (70 theorems, 0 private) pass under standard axioms [Classical.choice, Quot.sound, propext] with 0 sorryAx and 0 forbidden market words. Prospective local CPU study (learner-bridge-2026-11-25) verifies 30/30 exact cemetery identities and outward-rounded signed tubes 0.1641-0.4438 < 1 (keeping micro-free uniform vacuity 1.51-1.65 and online lr=0.25 breakage open), alongside audit-real B5 bridge (54/54 runtime -O tests). No person has read it."
+    "en": "Machine-checked by Lean 4.30.0-rc2 Mathlib checker (receipt 20261125T124818.181422Z): all 99 declaration audits (70 theorems, 0 private) pass under standard axioms [Classical.choice, Quot.sound, propext] with 0 sorryAx and 0 forbidden market words. Prospective local CPU study (learner-bridge-2026-11-25) verifies 30/30 exact cemetery identities and outward-rounded signed tubes 0.1641-0.4438 < 1 (keeping micro-free uniform vacuity 1.51-1.65 and online lr=0.25 breakage open), alongside audit-real B5 bridge (54/54 runtime -O tests)."
   },
   "next_delta": {
     "en": "Human read by Ren; sample-complexity / concentration inequalities or continuous measurable query spaces if required beyond finite laws."

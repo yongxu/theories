@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-10-29T19:32:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "For one blanketed law from one start, two worlds give the formation one sensed course exactly as long as they answer alike what it does; where only answers breaking a task tell them apart, keeping it is sensing alike in both; candidates are kept where they fit the course's answers.",
     "zh": "于同一毯化之律自同一起点，二世予形成同一所感之历程，恰当其于所行之答相同；唯毁务之答能分之处，守务即于二世所感皆同；守候选律之形成所守者为所列且合其历程之答者。"
@@ -179,8 +179,8 @@
     "zh": "外围之概率候选与有噪之读之值；移世之干预；预测学者何时止试其模型所低估者之冻结检验；人之审查。"
   },
   "correspondence": {
-    "en": "A deterministic case of a model right along the course its own choices take and wrong off it, never refuted there, related to self-confirming equilibrium (Fudenberg and Levine 1993) and incomplete learning (Rothschild 1974); the choice is a specified one-step worst case, the special case of maxmin over candidates (Gilboa and Schmeidler 1989). Beside what-seeking-cannot-separate, where no experiment the formation can choose separates two hypotheses, here one does, and a formation choosing through its model need not choose it. AI reading: where every separating answer breaks a task, no formation keeping the task learns which world holds, a deterministic two-run obstruction beside safe-exploration methods that guarantee exploration under regularity and reachability assumptions (Sui, Gotovos, Burdick and Krause 2015; Turchetta, Berkenkamp and Krause 2016). These are readings, not containments.",
-    "zh": "己择之历程上为是、其外为非、于其上永不被驳之模型之定例，近于自证之均衡（Fudenberg 与 Levine 1993）与未尽之学（Rothschild 1974）；其择为所定之一步最坏，即于候选之极大极小之特例（Gilboa 与 Schmeidler 1989）。与「探求所不能分者」并：彼处形成可选之实验无一分二假设，此处有之，而依其模型而择之形成未必择之。AI 解读：凡分之答皆毁务之处，守务之形成无一知何世成立，为一确定之二程之阻，与于正则与可达之设下保其探索之安全探索之法并（Sui、Gotovos、Burdick 与 Krause 2015；Turchetta、Berkenkamp 与 Krause 2016）。皆为读，非包含。"
+    "en": "A deterministic case of a model right along the course its own choices take and wrong off it, never refuted there, related to self-confirming equilibrium (Fudenberg and Levine 1993) and incomplete learning (Rothschild 1974); the choice is a specified one-step worst case, the special case of maxmin over candidates (Gilboa and Schmeidler 1989). Beside what-seeking-cannot-separate, where no experiment the formation can choose separates two hypotheses, here one does, and a formation choosing through its model need not choose it. Interpretation: where every separating answer breaks a task, no formation keeping the task learns which world holds, a deterministic two-run obstruction beside safe-exploration methods that guarantee exploration under regularity and reachability assumptions (Sui, Gotovos, Burdick and Krause 2015; Turchetta, Berkenkamp and Krause 2016). These are readings, not containments.",
+    "zh": "己择之历程上为是、其外为非、于其上永不被驳之模型之定例，近于自证之均衡（Fudenberg 与 Levine 1993）与未尽之学（Rothschild 1974）；其择为所定之一步最坏，即于候选之极大极小之特例（Gilboa 与 Schmeidler 1989）。与「探求所不能分者」并：彼处形成可选之实验无一分二假设，此处有之，而依其模型而择之形成未必择之。解读：凡分之答皆毁务之处，守务之形成无一知何世成立，为一确定之二程之阻，与于正则与可达之设下保其探索之安全探索之法并（Sui、Gotovos、Burdick 与 Krause 2015；Turchetta、Berkenkamp 与 Krause 2016）。皆为读，非包含。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingLoop.lean",
   "aliases": [

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Over a course in which a part re-optimizes at every step, a dependence on a condition beyond, renewed by r at its need and at most r below, is lost exactly where the draw exceeds r, for good; the renewal below the need decides only the drawers' take; several optimizers jointly above r lose it.",
     "zh": "部分每步重新优化的过程中，对之外条件的依存（在其需要处每步更新 r、其下至多 r）恰在那里的汲取超出 r 时永久丧失；需要之下的更新只决定汲取者所取；合计超出 r 的多个优化者使其丧失。"
@@ -244,8 +244,8 @@
     "zh": "随水平增长的更新；对过程排序的优化者；在某个优化者族内的条件；相互最优回应的存在；独立审查。"
   },
   "correspondence": {
-    "en": "Open-access depletion (Gordon 1954) and its dynamics with critical depensation (Clark, Mathematical Bioeconomics, 1976): lost exactly where the draw exceeds the renewal, for good, whatever the renewal below the need. Pumping above an inflow independent of the store, as groundwater recharge (Theis 1940), is the ungated case: the store empties and the take goes on at the inflow. The maximum sustainable yield (Schaefer 1954) is the largest draw kept; the sole owner ranking the course (Scott 1955) is not stated; the dynamic commons (Levhari and Mirman 1980) is read step by step. On the spine, T1's joint excess (Flow.joint_excess_ends) follows for optimizers. Reading (the AI's): raising the capacity of optimizers blind to a renewing dependence is safe exactly up to the renewal, the threshold set by their joint capacity; whether their own returns fall when it is lost turns on whether the renewal depends on what is drained, so those returns are no signal of the loss.",
-    "zh": "开放进入的耗竭（Gordon 1954）及其在临界负补偿下的动态（Clark，《数理生物经济学》，1976）：恰在汲取超出更新时永久丧失，无论需要之下的更新如何。超出与存量无关的补给的抽取，如地下水补给（Theis 1940），是无闸门的情形：存量被抽空，所取按补给继续。最大可持续产量（Schaefer 1954）是保住的最大汲取；对过程排序的唯一所有者（Scott 1955）未陈述；动态公地（Levhari 与 Mirman 1980）逐步读出。在脊柱上，T1 的联合超出（Flow.joint_excess_ends）对优化者得出。读法（AI 的）：提高不见某个更新依存的优化者的容量，恰在更新之内是安全的，阈值由合计容量定；丧失时其自身所得是否下降取决于更新是否依赖被抽干者，故其所得不是丧失的信号。"
+    "en": "Open-access depletion (Gordon 1954) and its dynamics with critical depensation (Clark, Mathematical Bioeconomics, 1976): lost exactly where the draw exceeds the renewal, for good, whatever the renewal below the need. Pumping above an inflow independent of the store, as groundwater recharge (Theis 1940), is the ungated case: the store empties and the take goes on at the inflow. The maximum sustainable yield (Schaefer 1954) is the largest draw kept; the sole owner ranking the course (Scott 1955) is not stated; the dynamic commons (Levhari and Mirman 1980) is read step by step. On the spine, T1's joint excess (Flow.joint_excess_ends) follows for optimizers. Reading: raising the capacity of optimizers blind to a renewing dependence is safe exactly up to the renewal, the threshold set by their joint capacity; whether their own returns fall when it is lost turns on whether the renewal depends on what is drained, so those returns are no signal of the loss.",
+    "zh": "开放进入的耗竭（Gordon 1954）及其在临界负补偿下的动态（Clark，《数理生物经济学》，1976）：恰在汲取超出更新时永久丧失，无论需要之下的更新如何。超出与存量无关的补给的抽取，如地下水补给（Theis 1940），是无闸门的情形：存量被抽空，所取按补给继续。最大可持续产量（Schaefer 1954）是保住的最大汲取；对过程排序的唯一所有者（Scott 1955）未陈述；动态公地（Levhari 与 Mirman 1980）逐步读出。在脊柱上，T1 的联合超出（Flow.joint_excess_ends）对优化者得出。读法：提高不见某个更新依存的优化者的容量，恰在更新之内是安全的，阈值由合计容量定；丧失时其自身所得是否下降取决于更新是否依赖被抽干者，故其所得不是丧失的信号。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
   "aliases": [

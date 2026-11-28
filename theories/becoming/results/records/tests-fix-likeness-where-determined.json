@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-21T21:27:36+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "两个框架都在相同之下确定时，线性检验固定相同；两个框架都有限、步与主张已定时，分支检验固定相同，证明是构造性的。线性检验所见恰是每个分岔推迟到显现时的相同。",
     "en": "Linear tests fix likeness where both frames are determined up to likeness, and branching tests fix it where both frames are finite with decided steps and claims, by a constructive proof. Linear tests see exactly likeness with every branching postponed."
@@ -252,8 +252,8 @@
     "en": "In the periphery, a model where the principle of law 9 holds and whether a decided family holds nowhere is not decided, showing the principle weaker."
   },
   "correspondence": {
-    "zh": "读法（AI 的）：线性检验看不到的恰是展开在何处分岔（规律 12）；只有分支的检验看得到。外围中像有限的模型的分支检验固定相同（same_iff_bisimilar，经典），核心中以排中律为具名假设陈述（alike_iff_sameBranchingTests_of_em）；核心中，在有限、已定的框架上它是构造性的，而对每个有限框架判定相同就是排中律。规律 9 的原则按标准名称是较小限定全知原则（LLPO），这里取递减族的形式；规律 11 的形式，即两个已判定存在式的德摩根律，是它的标准等价形式；“一个已判定的族是否处处不成立已判定”按标准名称是弱限定全知原则（WLPO）；Lean 名称保持结构性的，两者都不是前提。见整合文档 §98 与 Becoming.Likeness 一节。",
-    "en": "Reading (the AI's): what linear tests cannot see is exactly where the unfolding branches (law 12); only tests that branch see it. In the periphery, branching tests fix likeness for image-finite models (same_iff_bisimilar, classically), stated in the core with excluded middle a named hypothesis (alike_iff_sameBranchingTests_of_em); in the core they fix it constructively on finite decided frames, and deciding likeness for every finite frame is excluded middle. The principle of law 9 is, by its standard name, the lesser limited principle of omniscience (LLPO), here in a form for decreasing families; law 11's form, de Morgan's law for two decided existentials, is a standard equivalent; that whether a decided family holds nowhere is decided is, by its standard name, the weak limited principle of omniscience (WLPO); the Lean names stay structural, and neither is a premise. See §98 of the integration note and its section on Becoming.Likeness."
+    "zh": "读法：线性检验看不到的恰是展开在何处分岔（规律 12）；只有分支的检验看得到。外围中像有限的模型的分支检验固定相同（same_iff_bisimilar，经典），核心中以排中律为具名假设陈述（alike_iff_sameBranchingTests_of_em）；核心中，在有限、已定的框架上它是构造性的，而对每个有限框架判定相同就是排中律。规律 9 的原则按标准名称是较小限定全知原则（LLPO），这里取递减族的形式；规律 11 的形式，即两个已判定存在式的德摩根律，是它的标准等价形式；“一个已判定的族是否处处不成立已判定”按标准名称是弱限定全知原则（WLPO）；Lean 名称保持结构性的，两者都不是前提。见整合文档 §98 与 Becoming.Likeness 一节。",
+    "en": "Reading: what linear tests cannot see is exactly where the unfolding branches (law 12); only tests that branch see it. In the periphery, branching tests fix likeness for image-finite models (same_iff_bisimilar, classically), stated in the core with excluded middle a named hypothesis (alike_iff_sameBranchingTests_of_em); in the core they fix it constructively on finite decided frames, and deciding likeness for every finite frame is excluded middle. The principle of law 9 is, by its standard name, the lesser limited principle of omniscience (LLPO), here in a form for decreasing families; law 11's form, de Morgan's law for two decided existentials, is a standard equivalent; that whether a decided family holds nowhere is decided is, by its standard name, the weak limited principle of omniscience (WLPO); the Lean names stay structural, and neither is a premise. See §98 of the integration note and its section on Becoming.Likeness."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Histories.lean",
   "aliases": [

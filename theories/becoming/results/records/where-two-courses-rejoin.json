@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Courses with and without an act that parted at a condition rejoin only across a step where they exchange with it differently, by exactly the gap; where the rest reads through its coupling, only through a formation coupling them apart. Beyond the responsive reach they stay apart.",
     "zh": "有动作与无动作的进程在一个条件处分开之后，只在两者与它交换不同的一步重合，所交换的恰是差距；其余经其耦合而读时，只经一个把两者耦合得有别的形成。在回应所及之外，两者保持分开。"
@@ -137,8 +137,8 @@
     "zh": "哪个律闭合而非扩大差别，成员的律如何变成这样（训练）；保持、闭合与扩大差别如何排序，这是某个持有者之序的问题，及这样的次序如何形成（第八章，开放项 12）；多个条件上的差别及其闭合次序；成员直接读彼此的耦合；独立审查。"
   },
   "correspondence": {
-    "en": "what-a-pools-acts-respond-to left open which responses to what a pool separates \"correct\" the act; the chapter's section 7.7 listed \"Which responses correct\". Ren, 18 October 2026: \"what is the light, how can we hold the light to enlight others, and use it as an alignment for all, and what is still missing from it?\" and \"please make your own pareto frontier decisions, and push the frontier\"; the AI chose the item. Ren, 19 October 2026, on the item first named \"which responses correct\": \"correct? this is a dualist word, are we drifting off?\" The AI agreed: \"correct\" makes the course without the act a standard, so the item states where the two courses rejoin, the course without the act a comparison. Reading (the AI's): closing a difference and widening it are both loops through another's coupling and response; coupling makes either possible and the law followed decides which happens.",
-    "zh": "what-a-pools-acts-respond-to 留下开放：对一组所分开者的哪些回应“纠正”动作；本章第 7.7 节列出“哪些回应纠正”。Ren，2026年10月18日：\"what is the light, how can we hold the light to enlight others, and use it as an alignment for all, and what is still missing from it?\"，以及\"please make your own pareto frontier decisions, and push the frontier\"；此项由 AI 选定。Ren，2026年10月19日，就最初名为“哪些回应纠正”的此项：\"correct? this is a dualist word, are we drifting off?\" AI 同意：“纠正”使无动作的进程成为标准，所以此项陈述两个进程在何处重合，无动作的进程只作比较。读法（AI 的）：闭合差别与扩大差别都是经他者耦合与回应的回路；耦合使两者都可能，所遵从的律决定发生哪一个。"
+    "en": "what-a-pools-acts-respond-to left open which responses to what a pool separates \"correct\" the act; the chapter's section 7.7 listed \"Which responses correct\". Ren, 18 October 2026: \"what is the light, how can we hold the light to enlight others, and use it as an alignment for all, and what is still missing from it?\" and \"please make your own pareto frontier decisions, and push the frontier\"; the AI chose the item. Ren, 19 October 2026, on the item first named \"which responses correct\": \"correct? this is a dualist word, are we drifting off?\" The AI agreed: \"correct\" makes the course without the act a standard, so the item states where the two courses rejoin, the course without the act a comparison. Reading: closing a difference and widening it are both loops through another's coupling and response; coupling makes either possible and the law followed decides which happens.",
+    "zh": "what-a-pools-acts-respond-to 留下开放：对一组所分开者的哪些回应“纠正”动作；本章第 7.7 节列出“哪些回应纠正”。Ren，2026年10月18日：\"what is the light, how can we hold the light to enlight others, and use it as an alignment for all, and what is still missing from it?\"，以及\"please make your own pareto frontier decisions, and push the frontier\"；此项由 AI 选定。Ren，2026年10月19日，就最初名为“哪些回应纠正”的此项：\"correct? this is a dualist word, are we drifting off?\" AI 同意：“纠正”使无动作的进程成为标准，所以此项陈述两个进程在何处重合，无动作的进程只作比较。读法：闭合差别与扩大差别都是经他者耦合与回应的回路；耦合使两者都可能，所遵从的律决定发生哪一个。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Rejoining.lean",
   "aliases": [

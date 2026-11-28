@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F11",
-  "reviewed_at_utc": "2026-10-20T00:09:49+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Under an equivalence, a law admits a run's steps up to a step exactly where steps alike under it, by the same move, end alike, and failure persists. Projection, changing coupling and fixed conditions are its readings; the image is exact exactly where alike configurations match steps.",
     "zh": "在一个等价关系之下，规律容许一个运行到某步为止的各步，恰在经它相同、动作相同的步终于相同之处，失败持续。投影、改变的耦合与固定条件是其读法；像恰在相同的配置相互匹配步之处精确。"
@@ -264,8 +264,8 @@
     "zh": "一个运行要多少步才定下经有限描述或耦合的规律是否成立（与 Becoming.Recurrence 一起）；沿运行改变的观察；独立审查。"
   },
   "correspondence": {
-    "en": "The chapter's open programme (section 8.2) named a constructive criterion along one run for a projection carrying a law, the bridge to GenerativeCore's exact projection, the instance with a formation's coupling as the relation, and the criterion through coupling that changes along the run; this record holds all four as one law under a relation with its readings, as the twentieth review's G4 asked. Coupling (Web.AlikeThrough) is a relation, not a projection, and an equality of what is coupled would need propext, so the law is stated up to an equivalence. Reading (the AI's): a run is evidence of a law under a relation exactly as far as its own steps agree; what it never visits it does not test; where what a formation does not couple into decides its next coupling, it meets no law at its coupling, only a record; a law at a description is not yet a faithful model of finite paths.",
-    "zh": "本章开放纲领（第 8.2 节）列出沿一个运行、投影承载规律的构造性判据，通往 GenerativeCore 精确投影的桥，以形成的耦合为关系的实例，以及经沿运行改变的耦合的判据；本记录把四者作为关系之下的一条规律及其读法收在一起，如第二十次审查 G4 所求。耦合（Web.AlikeThrough）是关系而非投影，所耦合者的相等需要 propext，所以规律到等价关系为止陈述。读法（AI 的）：一个运行在多大程度上自身各步一致，就在多大程度上是关系之下规律的证据；它未到过的，它不检验；形成不耦合者决定其下一步耦合之处，它在其耦合上遇不到规律，只有记录；描述上的规律还不是有限路径的忠实模型。"
+    "en": "The chapter's open programme (section 8.2) named a constructive criterion along one run for a projection carrying a law, the bridge to GenerativeCore's exact projection, the instance with a formation's coupling as the relation, and the criterion through coupling that changes along the run; this record holds all four as one law under a relation with its readings, as the twentieth review's G4 asked. Coupling (Web.AlikeThrough) is a relation, not a projection, and an equality of what is coupled would need propext, so the law is stated up to an equivalence. Reading: a run is evidence of a law under a relation exactly as far as its own steps agree; what it never visits it does not test; where what a formation does not couple into decides its next coupling, it meets no law at its coupling, only a record; a law at a description is not yet a faithful model of finite paths.",
+    "zh": "本章开放纲领（第 8.2 节）列出沿一个运行、投影承载规律的构造性判据，通往 GenerativeCore 精确投影的桥，以形成的耦合为关系的实例，以及经沿运行改变的耦合的判据；本记录把四者作为关系之下的一条规律及其读法收在一起，如第二十次审查 G4 所求。耦合（Web.AlikeThrough）是关系而非投影，所耦合者的相等需要 propext，所以规律到等价关系为止陈述。读法：一个运行在多大程度上自身各步一致，就在多大程度上是关系之下规律的证据；它未到过的，它不检验；形成不耦合者决定其下一步耦合之处，它在其耦合上遇不到规律，只有记录；描述上的规律还不是有限路径的忠实模型。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LawAlongRun.lean",
   "aliases": [

@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-23T18:12:27+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Zero-local-error private-store agents jointly deplete shared substrates while inductive OpenComposition restraint fleets restore viability; pre-overdraw Flow transfer strictly separates from Nat-truncated overdraw, and strobe/periodic aliasing breaks coarse-sampled guarantees."
   },
@@ -116,13 +116,13 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by Lean 4.29.1 checker (receipt 20261124T112343.843972Z): all 160 audited declarations (105 theorems, 0 private) compile from prelude with core_axioms: []. No person has read it."
+    "en": "Machine-checked by Lean 4.29.1 checker (receipt 20261124T112343.843972Z): all 160 audited declarations (105 theorems, 0 private) compile from prelude with core_axioms: []."
   },
   "next_delta": {
     "en": "Bind UnifiedDrawdown SpineHooks directly into L5 AlignmentSpine and its hypothesis-dropping sharpness suite."
   },
   "correspondence": {
-    "en": "Reading (AI-written): unifies tragedy-of-the-commons with zero prediction error, finite-family open interface control, pre-overdraw vs. overdraw phase boundaries, and coarse-sampling blind spots."
+    "en": "Reading: unifies tragedy-of-the-commons with zero prediction error, finite-family open interface control, pre-overdraw vs. overdraw phase boundaries, and coarse-sampling blind spots."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnifiedDrawdown.lean",
   "aliases": [

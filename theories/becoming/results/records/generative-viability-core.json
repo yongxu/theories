@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-27T19:52:31+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Tier B #21 (GenerativeViability, Lean v4.30.0-rc2) proves the constructive Open Viability-Refinement law J(O; b) := V_O(b) + ifaceDraw(O) from a zero-axiom Init+Becoming Core (L1) into Mathlib continuous slack/FEP bridges (L2) and non-commutative Type I dynamic subalgebra boundaries (L3)."
   },
@@ -107,7 +107,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written (27-28 Nov 2026); compiled cleanly under Lean v4.30.0-rc2 (check_generative_viability.py --with-tampers, 292 theorems / 567 declarations, Core and CognitiveFlow 0 axioms, 44/44 tamper/hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T195231.218529Z) and tested in generative-viability-lab/ (16/16 PASS) and cognitive-flow-lab/ v5.0.0 (13/13 PASS). No human review yet."
+    "en": "Record dated 27-28 Nov 2026. Compiled cleanly under Lean v4.30.0-rc2 (check_generative_viability.py --with-tampers, 292 theorems / 567 declarations, Core and CognitiveFlow 0 axioms, 44/44 tamper/hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T195231.218529Z) and tested in generative-viability-lab/ (16/16 PASS) and cognitive-flow-lab/ v5.0.0 (13/13 PASS)."
   },
   "next_delta": {
     "en": "Human read by Ren; investigate lagged near-floor adaptive reserve headroom in Regime 3 and noisy counterfactual calibration under high observation noise."

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-20T18:18:37+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "With exact transmission, groups formed by descent from groups uniform in an amount keep their values: nothing is selected within them and selection is among the lineages alone; where the lower lineages end, the mean never falls below where it started.",
     "zh": "传递精确时，由在某量上均匀之组的世系形成的组保持其值：组内无选择，选择只在世系之间；较低世系终止时，均值从不低于起点。"
@@ -115,8 +115,8 @@
     "zh": "聚合在世代中如何变化；世系间迁移；不精确的传递；独立审查。"
   },
   "correspondence": {
-    "en": "Hamilton 1975 read the Price equation's among-group share through assortment (relatedness within groups): with groups formed by descent from uniform founders (clonal groups, the haystack limit) the within-group part vanishes and selection is among groups alone. Readings (the AI's): whether selection among groups accumulates or falls back is fixed by how the next groups are formed.",
-    "zh": "Hamilton 1975 经由同类聚合（组内亲缘）读 Price 方程的组间份额：组由均匀创建者的世系形成时（克隆组、干草堆极限），组内部分消失，选择只在组间。读法（AI 的）：组间选择是积累还是回落，由下一代的组如何形成决定。"
+    "en": "Hamilton 1975 read the Price equation's among-group share through assortment (relatedness within groups): with groups formed by descent from uniform founders (clonal groups, the haystack limit) the within-group part vanishes and selection is among groups alone. Readings: whether selection among groups accumulates or falls back is fixed by how the next groups are formed.",
+    "zh": "Hamilton 1975 经由同类聚合（组内亲缘）读 Price 方程的组间份额：组由均匀创建者的世系形成时（克隆组、干草堆极限），组内部分消失，选择只在组间。读法：组间选择是积累还是回落，由下一代的组如何形成决定。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionLevels.lean",
   "aliases": [

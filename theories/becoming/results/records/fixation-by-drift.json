@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-20T16:52:16+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Sampled by drift alone, generation after generation, a population of N keeps each count on average; after k generations its still-varied histories weigh a share at most ((N^N − 2)/N^N)^k, and those fixing the first kind a share at most its starting share and within that of it.",
     "zh": "仅由漂变逐代抽样，N 个成员的种群平均保持每个计数；k 代之后仍有差异的历史所占份额至多为 ((N^N − 2)/N^N)^k，固定第一类的历史所占份额至多为其起始份额，且与之相差不超过此数。"
@@ -129,8 +129,8 @@
     "zh": "同一次抽取中的漂变与选择（有选择时的固定份额）；突变（不精确的传递）；固定所需时间；独立审查。"
   },
   "correspondence": {
-    "en": "The neutral fixation probability of the Wright-Fisher model (Kimura 1962; Moran 1958 for the overlapping case): the allele count is a martingale, the ends absorb, so the probability of fixation is the starting frequency; heterozygosity decays geometrically (Wright 1931). Readings (the AI's): drift gives no direction and ends variation, as ending among groups uses up the differences it acts on; variation is kept only where something renews it.",
-    "zh": "Wright-Fisher 模型的中性固定概率（Kimura 1962；重叠世代见 Moran 1958）：等位基因计数是鞅，两端吸收，故固定概率等于起始频率；杂合度按几何速率衰减（Wright 1931）。读法（AI 的）：漂变不给方向而终结差异，正如组间终止耗尽它所作用的差异；差异只在有所更新之处得以保持。"
+    "en": "The neutral fixation probability of the Wright-Fisher model (Kimura 1962; Moran 1958 for the overlapping case): the allele count is a martingale, the ends absorb, so the probability of fixation is the starting frequency; heterozygosity decays geometrically (Wright 1931). Readings: drift gives no direction and ends variation, as ending among groups uses up the differences it acts on; variation is kept only where something renews it.",
+    "zh": "Wright-Fisher 模型的中性固定概率（Kimura 1962；重叠世代见 Moran 1958）：等位基因计数是鞅，两端吸收，故固定概率等于起始频率；杂合度按几何速率衰减（Wright 1931）。读法：漂变不给方向而终结差异，正如组间终止耗尽它所作用的差异；差异只在有所更新之处得以保持。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Drift.lean",
   "aliases": [

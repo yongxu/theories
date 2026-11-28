@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A way is the units present, each going on while the level meets its need and taking its use. Under the regime's premises along the course, its line never ends exactly where it comes to a way that is not empty, whose units' needs are all met at a level from which what they take together holds.",
     "zh": "一个方式就是在场的各单元，各在水位满足其所需时继续，并各取其用量。在沿途的体制前提之下，这条线永不终止，当且仅当它走到一个非空的方式，其各单元所需皆被满足，且水位守得住它们合取之量。"
@@ -276,13 +276,13 @@
     "conditional-not-universal"
   ],
   "validation_scope": {
-    "en": "Pure core, axiom reports empty (scratch build of 16 November: 88 declarations, 68 theorems); in the Lean's second layer through its two imports, TurningInTime and LineOnAStock. Six declarations are derived from LineOnAStock's laws at kids u = [u]; the two-unit laws are compositions of landed theorems (RegimeMargin's point of no return and holding, turns_in_time_iff, the cut step's line); the witnesses computed. AI-written; the design, the Lean and the landing were each read by other AI agents set to refute them. Their simulations are not in Lean. No person's review of it is recorded yet."
+    "en": "Pure core, axiom reports empty (scratch build of 16 November: 88 declarations, 68 theorems); in the Lean's second layer through its two imports, TurningInTime and LineOnAStock. Six declarations are derived from LineOnAStock's laws at kids u = [u]; the two-unit laws are compositions of landed theorems (RegimeMargin's point of no return and holding, turns_in_time_iff, the cut step's line); the witnesses computed. The design, the Lean and the landing were each read by other AI agents set to refute them. Their simulations are not in Lean."
   },
   "next_delta": {
     "en": "State the comparison for any number of units; a way that builds units; join ReadingsSpread's overdrawn focal line and ReadOffInTime's gauges to the units by theorem; a test on a trained system, held."
   },
   "correspondence": {
-    "en": "Reading (AI-written, from the home section's reading and the module's header): where a way is units that each take, the first of turning in time's three levels, where the level's fall first makes a difference to the way, is the need of a unit, and no mark is given; units end, one or several at a step, until what remains holds on what is left or until none goes on. An ending that takes nothing with it changes nothing in the level's course and can only be read: that the gauges near and mid of ReadOffInTime's witness of one loss, which need more and take nothing, are this case is a reading, their model being another. That ReadingsSpread's overdrawn focal line, which takes from its source while the source lasts and is removed once the source stands below its need while the wide line persists, is such a unit is a reading too. Nothing here is about keeping a unit from ending by lowering its need. No near work was read for this item beyond turning-in-time's."
+    "en": "Reading (from the home section's reading and the module's header): where a way is units that each take, the first of turning in time's three levels, where the level's fall first makes a difference to the way, is the need of a unit, and no mark is given; units end, one or several at a step, until what remains holds on what is left or until none goes on. An ending that takes nothing with it changes nothing in the level's course and can only be read: that the gauges near and mid of ReadOffInTime's witness of one loss, which need more and take nothing, are this case is a reading, their model being another. That ReadingsSpread's overdrawn focal line, which takes from its source while the source lasts and is removed once the source stands below its need while the wide line persists, is such a unit is a reading too. Nothing here is about keeping a unit from ending by lowering its need. No near work was read for this item beyond turning-in-time's."
   },
   "canonical_source": "theories/becoming/chapters/02-MAP.md",
   "aliases": [

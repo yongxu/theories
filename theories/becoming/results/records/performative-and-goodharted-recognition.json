@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-25T07:50:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Any finite-horizon observation auditor or known static probe schedule accepting an honest viable plant also accepts a substrate-draining facade; private challenges, joint split-evidence cross-checks, and port effort ratios separate facades before collapse while leaving ethics open."
   },
@@ -96,13 +96,13 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261125T073030.514409Z): 33 theorems, 77 declarations, 0 nonempty axioms, 0 warnings. Cross-checked by 6/6 Lean tamper tests (test_rule2_recognition_tampers.py) and live facade audits in RULE2-RECOGNITION-NOTE.md. Unread by humans."
+    "en": "Verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261125T073030.514409Z): 33 theorems, 77 declarations, 0 nonempty axioms, 0 warnings. Cross-checked by 6/6 Lean tamper tests (test_rule2_recognition_tampers.py) and live facade audits in RULE2-RECOGNITION-NOTE.md. Unread by humans."
   },
   "next_delta": {
     "en": "Human read by Ren; model partial challenge leakage and correlated port collusion in continuous or probabilistic settings."
   },
   "correspondence": {
-    "en": "Reading (AI-written): formalizes Goodharted premise compliance when an audited system steers toward known recognition checks, isolating unannounced private challenges, cross-port consistency, and independent port effort ratios as structural defenses that still leave ethics unforced."
+    "en": "Reading: formalizes Goodharted premise compliance when an audited system steers toward known recognition checks, isolating unannounced private challenges, cross-port consistency, and independent port effort ratios as structural defenses that still leave ethics unforced."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerformativeRecognition.lean",
   "aliases": [

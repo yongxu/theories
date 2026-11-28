@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T10:01:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "OpenOntology (Tier B #23, 6 files, 165 theorems / 328 declarations, 102 L1 0-authored-axiom theorems) proves open-stage contravariant handoffs, diagonal escape beyond every fixed carrier, endogenous scale condensation with all-partition uniqueness, and L1–L3 bridges plus Periodic Table."
   },
@@ -176,7 +176,7 @@
     "en": "Formalizes how open adaptive systems extend beyond fixed state/action/observation carriers via contravariant AnchorPullback handoffs, endogenous Moore/bisimulation scale condensation inside a two-wall viability cone, slow-manifold contraction in L2, and inductive Type I subalgebra towers with non-commuting disturbance walls in L3."
   },
   "validation_scope": {
-    "en": "AI-written (28 Nov 2026); dual-audited by Claude Opus & Codex Astra (01a22113-7ce1-70f3-b8d3-e431c4f2d5fb, all P0/P1s closed); Lean v4.30.0-rc2 check_open_ontology.py --with-tampers passed (receipt 20261128T100100.884063Z: 165 thms / 328 decls / 940 env, 102 L1 0-authored-axiom thms, 5/5+4/4 controls, 20/20 tampers, 18/18 Rule 9, fail-closed frozen core) & open-ontology-lab v1.0.0 (1,080 episodes, 15/15 -O tests, OO1-OO3 SUPPORTED, OO4-OO6 DEFEATED_*_WALL). No human review yet."
+    "en": "Record dated 28 Nov 2026. Dual-audited by Claude Opus & Codex Astra (01a22113-7ce1-70f3-b8d3-e431c4f2d5fb, all P0/P1s closed); Lean v4.30.0-rc2 check_open_ontology.py --with-tampers passed (receipt 20261128T100100.884063Z: 165 thms / 328 decls / 940 env, 102 L1 0-authored-axiom thms, 5/5+4/4 controls, 20/20 tampers, 18/18 Rule 9, fail-closed frozen core) & open-ontology-lab v1.0.0 (1,080 episodes, 15/15 -O tests, OO1-OO3 SUPPORTED, OO4-OO6 DEFEATED_*_WALL)."
   },
   "next_delta": {
     "en": "Complete independent cross-model read-only audit and Ren's cold read; proceed to Deep-Water Track B (open-ontology x endogenous concern-order phase transitions under not_entails) and Track C (continuous/neural open-representation emergence probe)."

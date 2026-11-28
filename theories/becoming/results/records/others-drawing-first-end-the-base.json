@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-10-25T14:28:37+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "The far-sighted weighted optimum laws hold over any law of what stands; where others first draw from what an optimizer leaves at least what the remainder renews, every optimum of an order whose weighting falls at every step ends the base at once.",
     "zh": "远见加权最优之律对任一“所立之律”成立；他者先从优化者所留中抽取不少于剩余之更新时，权重每步下降之序的每个最优都立即终结基础。"
@@ -157,8 +157,8 @@
     "zh": "受容量限制或同时抽取的多个对过程排序的优化者，及其如何达到相互最优回应；以最多所留不能一步再生的价值对视野末所留赋值之序；过度补偿的更新；独立审查。"
   },
   "correspondence": {
-    "en": "Open access dissipates the rent of a common stock, what one harvester leaves being taken by another (Gordon 1954); in the dynamic commons each player's far-sight is cut by the others' draws, the equilibrium stock falling as players are added (Levhari and Mirman 1980; Clark 1990). On the spine, one optimizer's side, exact for every order rising with the weighted draw: the threshold for ending the base at once moves from what the base renews to what the others' leaving renews, and the same order that rebuilds the base alone ends it among others. The far-sighted laws hold over any law of what stands, decay and changing renewal among the cases. Reading (the AI's): keeping a shared base is not one optimizer's to give; the destruction comes from the relation, not from any change in the optimizer.",
-    "zh": "开放进入耗散共有存量的租金，一个收获者所留被另一个拿走（Gordon 1954）；在动态公地中，每个参与者的远见被他者的抽取削减，均衡存量随参与者增加而下降（Levhari 与 Mirman 1980；Clark 1990）。在脊柱上是一个优化者的一侧，对随加权抽取升高的每个序都精确：立即终结基础的阈值从基础的更新移到他者所留的更新，单独时重建基础的同一序在他者之中终结它。远见之律对任一所立之律成立，衰减与变化的更新都是其情形。读法（AI 的）：保持共享的基础不是一个优化者所能给予的；破坏来自关系，而非优化者的任何改变。"
+    "en": "Open access dissipates the rent of a common stock, what one harvester leaves being taken by another (Gordon 1954); in the dynamic commons each player's far-sight is cut by the others' draws, the equilibrium stock falling as players are added (Levhari and Mirman 1980; Clark 1990). On the spine, one optimizer's side, exact for every order rising with the weighted draw: the threshold for ending the base at once moves from what the base renews to what the others' leaving renews, and the same order that rebuilds the base alone ends it among others. The far-sighted laws hold over any law of what stands, decay and changing renewal among the cases. Reading: keeping a shared base is not one optimizer's to give; the destruction comes from the relation, not from any change in the optimizer.",
+    "zh": "开放进入耗散共有存量的租金，一个收获者所留被另一个拿走（Gordon 1954）；在动态公地中，每个参与者的远见被他者的抽取削减，均衡存量随参与者增加而下降（Levhari 与 Mirman 1980；Clark 1990）。在脊柱上是一个优化者的一侧，对随加权抽取升高的每个序都精确：立即终结基础的阈值从基础的更新移到他者所留的更新，单独时重建基础的同一序在他者之中终结它。远见之律对任一所立之律成立，衰减与变化的更新都是其情形。读法：保持共享的基础不是一个优化者所能给予的；破坏来自关系，而非优化者的任何改变。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
   "aliases": [

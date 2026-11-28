@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-05T20:42:24+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A pair's run read as a balanced flow, offspring as a line's level, gives the pair formula, γ < β exactly where giving loses less than keeping spoils with a matching, each sign met. With renewal while standing, mutual giving keeps no giving's levels while both stand; at a shortfall the runs part.",
     "zh": "把一对的运行读作平衡之流、后代读作线之水平，即得一对之式，γ < β 恰在给出所失少于保留所坏加匹配之处，两种符号皆可。站立时更新下，双方站立时相互给出与全不给出水平相同；到短缺处两者分开。"
@@ -172,8 +172,8 @@
     "zh": "更新只及一个形成，经由支持读出，使给予否则会低于需求之收者的给出有其因子；在具名系统中独立于结果地测量路径。"
   },
   "correspondence": {
-    "en": "Reading (the AI's): β and γ read from the routes are the benefit and cost of the repeated donation game, so γ < β is that game's b > c with its parts named, not a finding about which parts exist. The failed-renewal witness has the shape of food sharing among vampire bats (Wilkinson 1984); no quantity is compared.",
-    "zh": "读法（AI 的）：由路径读出的 β 与 γ 即重复捐赠博弈的收益与代价，故 γ < β 是该博弈的 b > c，并标明其份额，不是关于存在何种份额的发现。失败更新的见证形同吸血蝠的食物分享（Wilkinson 1984）；未比较任何数量。"
+    "en": "Reading: β and γ read from the routes are the benefit and cost of the repeated donation game, so γ < β is that game's b > c with its parts named, not a finding about which parts exist. The failed-renewal witness has the shape of food sharing among vampire bats (Wilkinson 1984); no quantity is compared.",
+    "zh": "读法：由路径读出的 β 与 γ 即重复捐赠博弈的收益与代价，故 γ < β 是该博弈的 b > c，并标明其份额，不是关于存在何种份额的发现。失败更新的见证形同吸血蝠的食物分享（Wilkinson 1984）；未比较任何数量。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairFlow.lean",
   "aliases": [

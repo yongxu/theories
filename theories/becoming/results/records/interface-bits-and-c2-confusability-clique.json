@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T07:50:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "InterfaceBits proves CC2 factor-2 sandwiches (n > 0 log2 gap <= 1/n), triangle-free and degree-at-most-1 strong-product lifts, C7/C7^2/C7^3 bounds, and exponential 2^n zero-error, K3-free, and CC2 symbol lower bounds on the C2 collapse clique over Becoming.RelSpan."
   },
@@ -117,7 +117,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written (Wave 4 B4 + Wave II harvest, 25 Nov 2026); -O Lean 4.30.0-rc2 check passed (receipt 20261125T062216.446944Z; prior 20261124T223913.429973Z kept): all 88 source decls (55 thms, 459 lines) and 163 env constants (0 source-private; 3 compiler-private auxiliaries) pass under standard axioms, inheriting Becoming.RelSpan. Unread."
+    "en": "Record dated Wave 4 B4 + Wave II harvest, 25 Nov 2026. -O Lean 4.30.0-rc2 check passed (receipt 20261125T062216.446944Z; prior 20261124T223913.429973Z kept): all 88 source decls (55 thms, 459 lines) and 163 env constants (0 source-private; 3 compiler-private auxiliaries) pass under standard axioms, inheriting Becoming.RelSpan. Unread."
   },
   "next_delta": {
     "en": "Human read by Ren; extend formal list-coding lower bounds if Witsenhausen rate tightness at n >= 3 is pursued."

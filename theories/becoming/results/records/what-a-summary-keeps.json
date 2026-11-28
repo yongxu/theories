@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A summary map represents finite histories exactly where projected one-step possibilities agree, then keeping every word's feasibility; a summary keeping feasibility separates configurations differing on a word; the history so far carries each prefix-closed language holding the empty word.",
     "zh": "摘要映射精确表示有限历史，恰在投影后的一步可能相同之处，此时保持每个词的可行性；保持可行性的摘要区分在某个词上不同的构形；迄今之历史承载每个含空词的前缀封闭语言。"
@@ -115,8 +115,8 @@
     "zh": "把存取模型接入主干：在核心的过程上陈述许可集合变化时可行性的精确摘要，使当前摘要可忘却者由仍可形成的存取关系读出。"
   },
   "correspondence": {
-    "en": "Exact abstraction by one-step preservation and fibrewise lifting is the bisimulation-style criterion for a quotient to keep a transition system's finite traces; that a summary keeping word feasibility must separate configurations with different futures is the Myhill–Nerode-style lower bound on states; the history process of a prefix-closed language is its prefix-tree automaton. Reading the access model as access relations that can still form is the AI's reading.",
-    "zh": "以一步保持与逐纤维提升刻画精确抽象，是商系统保持迁移系统有限迹的互模拟式准则；保持词可行性的摘要必须区分未来不同的构形，是 Myhill–Nerode 式的状态下界；前缀封闭语言的历史过程即其前缀树自动机。把存取模型读作仍可形成的存取关系，是 AI 的读法。"
+    "en": "Exact abstraction by one-step preservation and fibrewise lifting is the bisimulation-style criterion for a quotient to keep a transition system's finite traces; that a summary keeping word feasibility must separate configurations with different futures is the Myhill–Nerode-style lower bound on states; the history process of a prefix-closed language is its prefix-tree automaton. Reading the access model as access relations that can still form is the proposed reading.",
+    "zh": "以一步保持与逐纤维提升刻画精确抽象，是商系统保持迁移系统有限迹的互模拟式准则；保持词可行性的摘要必须区分未来不同的构形，是 Myhill–Nerode 式的状态下界；前缀封闭语言的历史过程即其前缀树自动机。把存取模型读作仍可形成的存取关系，是此处的读法。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean",
   "aliases": [

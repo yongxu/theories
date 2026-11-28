@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-28T11:53:56+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Where branching tests tell apart the configurations of a target frame, a configuration of any source frame passes the same branching tests as at most one target configuration; likewise for likeness.",
     "zh": "凡分支测试区分目标框架的构形，任一源框架的构形至多与一个目标构形通过相同分支测试；相同（likeness）亦然。"
@@ -95,8 +95,8 @@
     {
       "id": "configurations-alike-by-relation",
       "detail": {
-        "zh": "Alike.functional：相同分离一个框架的配置时，一个配置至多与其中一个相同；配置的同一读作相同时（AI 的读法），这就是那种同一。",
-        "en": "Alike.functional: where likeness tells a frame's configurations apart, a configuration is alike to at most one of them; with the identity of configurations read as likeness (an AI reading), this is that identity."
+        "zh": "Alike.functional：相同分离一个框架的配置时，一个配置至多与其中一个相同；配置的同一读作相同时（此处的读法），这就是那种同一。",
+        "en": "Alike.functional: where likeness tells a frame's configurations apart, a configuration is alike to at most one of them; with the identity of configurations read as likeness (an interpretation), this is that identity."
       }
     }
   ],

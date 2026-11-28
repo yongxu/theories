@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-25T16:34:54+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "计数给出多数历程显示权重：两个值以自然数权重 p、q 计数，n 步历程加权的平方偏差恰好加起来是 n·p·q·(p + q)ⁿ，偏差大的历程所占之重随 n 下降。发生的是哪一个历程，在计数所定之外。",
     "en": "Counting shows that most courses show the weights: with natural weights p and q on two values, the weighted squared deviations of the courses of n steps add up exactly to n·p·q·(p + q)ⁿ, so the courses far off weigh a share that falls with n. Which course happens lies outside what counting decides."
@@ -162,8 +162,8 @@
     "en": "Real weights in the periphery as an instance; the strong law (almost every infinite course), which needs a measure on infinite courses."
   },
   "correspondence": {
-    "zh": "Ren 2026-10-15：“\"What this line doesn’t reach\" is also worth doing”，其中之一是有概率的世界。已知的结果：二项分布的切比雪夫不等式（伯努利的弱大数定律）。这里在核心中不用公理地给出，接到 Becoming.Weighted 的计数权重，并标出不被推出的前提。原先的 AI 读法“概率是计数加上发生的历程典型这一前提”已由 Ren 的说明取代。Ren 2026-10-16 对此：“we are describing what everything obeys, but at every moment, the actual change depends on the situation … the situation makes it true”。读法（AI 对 Ren 的话的读法，Ren 同日已取）：自然数权重是走每一步的情境之数，大数定律计数情境，哪个情境发生由情境固定，不是计数（weights-count-situations）。",
-    "en": "Ren, 15 October 2026: “\"What this line doesn’t reach\" is also worth doing”, worlds with probability among it. Known result: Chebyshev's inequality for the binomial (Bernoulli's weak law of large numbers). Here it is given in the core with no axiom, joined to the counting weights of Becoming.Weighted, and the premise not derived is marked. The AI's first reading, “probability is counting plus the premise that the course which happens is typical”, is replaced following Ren's clarification. Ren, 16 October 2026, of this: “we are describing what everything obeys, but at every moment, the actual change depends on the situation … the situation makes it true”. Read so (the AI's reading of Ren's words, which Ren took the same day): natural weights are the numbers of situations taking each step, the law of large numbers counts situations, and which situation happens is fixed by the situation, not by a count (weights-count-situations)."
+    "zh": "Ren 2026-10-15：“\"What this line doesn’t reach\" is also worth doing”，其中之一是有概率的世界。已知的结果：二项分布的切比雪夫不等式（伯努利的弱大数定律）。这里在核心中不用公理地给出，接到 Becoming.Weighted 的计数权重，并标出不被推出的前提。原先的 读法“概率是计数加上发生的历程典型这一前提”已由 Ren 的说明取代。Ren 2026-10-16 对此：“we are describing what everything obeys, but at every moment, the actual change depends on the situation … the situation makes it true”。读法（AI 对 Ren 的话的读法，Ren 同日已取）：自然数权重是走每一步的情境之数，大数定律计数情境，哪个情境发生由情境固定，不是计数（weights-count-situations）。",
+    "en": "Ren, 15 October 2026: “\"What this line doesn’t reach\" is also worth doing”, worlds with probability among it. Known result: Chebyshev's inequality for the binomial (Bernoulli's weak law of large numbers). Here it is given in the core with no axiom, joined to the counting weights of Becoming.Weighted, and the premise not derived is marked. The AI's first reading, “probability is counting plus the premise that the course which happens is typical”, is replaced following Ren's clarification. Ren, 16 October 2026, of this: “we are describing what everything obeys, but at every moment, the actual change depends on the situation … the situation makes it true”. Read so (the proposed reading of Ren's words, which Ren took the same day): natural weights are the numbers of situations taking each step, the law of large numbers counts situations, and which situation happens is fixed by the situation, not by a count (weights-count-situations)."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Typicality.lean",
   "aliases": [

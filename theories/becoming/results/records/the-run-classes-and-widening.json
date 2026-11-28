@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-25T14:52:56+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Where only active formations take, a part drawing only on conditions the run renews does not narrow, and a consumed dependence met without a part makes a part opening nothing narrow; if only active ones give too, a part inactive at the start that never arises changes nothing. Each decides only that.",
     "zh": "只有活跃的形成取用时，只汲取整段上被更新之条件的部分不缩小；无此部分时被满足的被消耗依存，使不打开什么的部分缩小；只有活跃的形成也给予时，起点不活跃且从不生起的部分什么也不改变。各类只决定这些。"
@@ -136,8 +136,8 @@
     "zh": "由延续而非命名的同一（整段上的类依赖它）；独立审查。"
   },
   "correspondence": {
-    "en": "The twentieth review's D2 and F13 asked how a part's class over a run relates to its widening, under named premises with Preemption as the boundary. The answer is one direction each: renewal over the run closes nothing where only active formations take, and a consumed dependence narrows where the levels without the part meet it; the stepwise class and the consuming class alone each have a witness against them. Reading (the AI's, D2 revised): renewing and consuming are classes of a formation over a run, related to how a part changes what can form by these laws, not the formation-level meaning of generative and degenerative.",
-    "zh": "第二十次审查的 D2 与 F13 问：在写明的前提下、以 Preemption 为界，部分在整段上的类与它的扩大怎样相关。答案是各一个方向：只有活跃的形成取用时，整段上的更新不关闭什么；无此部分的水平满足被消耗的依存时，它缩小；逐步的类与单是消耗的类各有反例。读法（AI 的，D2 修订）：更新与消耗是形成在整段上的类，经这些规律与部分如何改变能形成者相关，不是生成的与退化的在形成层次上的含义。"
+    "en": "The twentieth review's D2 and F13 asked how a part's class over a run relates to its widening, under named premises with Preemption as the boundary. The answer is one direction each: renewal over the run closes nothing where only active formations take, and a consumed dependence narrows where the levels without the part meet it; the stepwise class and the consuming class alone each have a witness against them. Reading (D2 revised): renewing and consuming are classes of a formation over a run, related to how a part changes what can form by these laws, not the formation-level meaning of generative and degenerative.",
+    "zh": "第二十次审查的 D2 与 F13 问：在写明的前提下、以 Preemption 为界，部分在整段上的类与它的扩大怎样相关。答案是各一个方向：只有活跃的形成取用时，整段上的更新不关闭什么；无此部分的水平满足被消耗的依存时，它缩小；逐步的类与单是消耗的类各有反例。读法（D2 修订）：更新与消耗是形成在整段上的类，经这些规律与部分如何改变能形成者相关，不是生成的与退化的在形成层次上的含义。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Retaining.lean",
   "aliases": [

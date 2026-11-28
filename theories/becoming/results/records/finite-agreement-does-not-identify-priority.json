@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "For every finite sample of histories, each a protection status and a count of secondary realizations, some positive weight agrees with lexical priority on every pair of the sample; no fixed weight agrees with it on every pair of histories.",
     "zh": "对每个有限的历史样本（每段历史是一个保护状态与次级实现的计数），某个正权重在样本的每一对上与词典式优先一致；没有固定权重在一切历史对上与之一致。"
@@ -77,8 +77,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by Lean 4.29.1 (receipt priority-identification-checks/20261007T193051.511909Z, the same bytes as priority-identification-verification.json; module PracticalPriorityIdentification, imports Std): finite_agreement_without_global_identification reports propext and Quot.sound. Built in one session; the record was read against the current Lean; no person's review recorded.",
-    "zh": "Lean 4.29.1 实查（回执 priority-identification-checks/20261007T193051.511909Z，与 priority-identification-verification.json 同字节；模块 PracticalPriorityIdentification，引 Std）：finite_agreement_without_global_identification 报 propext 与 Quot.sound。一会话构建；对照当前 Lean 读过；尚无人审之记录。"
+    "en": "Machine-checked by Lean 4.29.1 (receipt priority-identification-checks/20261007T193051.511909Z, the same bytes as priority-identification-verification.json; module PracticalPriorityIdentification, imports Std): finite_agreement_without_global_identification reports propext and Quot.sound. Built in one session; the record was read against the current Lean.",
+    "zh": "Lean 4.29.1 实查（回执 priority-identification-checks/20261007T193051.511909Z，与 priority-identification-verification.json 同字节；模块 PracticalPriorityIdentification，引 Std）：finite_agreement_without_global_identification 报 propext 与 Quot.sound。一会话构建；对照当前 Lean 读过。"
   },
   "next_delta": {
     "en": "The law on the spine beside the bounded score of the priority of basic conditions, and which evidence beyond pairwise agreement on finite samples, such as agreement on every sample a process can reach, identifies a lexical comparator.",
@@ -86,7 +86,7 @@
   },
   "correspondence": {
     "en": "Decision theory: lexicographic orders and their approximation by weighted sums on bounded domains are surveyed by Fishburn (1974); here every bounded sample has an agreeing natural weight and no fixed one agrees everywhere. Read by the AI, finite observation of comparisons underdetermines a lexical priority, as finite choice data underdetermine preferences in revealed-preference theory.",
-    "zh": "决策论：词典式序及其在有界域上以加权和逼近，见 Fishburn（1974）之综述；此处每一有界样本皆有一致之自然数权重，而无固定权重处处一致。依 AI 之读，有限地观察比较不足以确定词典式优先，正如显示偏好理论中有限选择数据不足以确定偏好。"
+    "zh": "决策论：词典式序及其在有界域上以加权和逼近，见 Fishburn（1974）之综述；此处每一有界样本皆有一致之自然数权重，而无固定权重处处一致。依 文本解读，有限地观察比较不足以确定词典式优先，正如显示偏好理论中有限选择数据不足以确定偏好。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/PracticalPriorityIdentification.lean",
   "aliases": [

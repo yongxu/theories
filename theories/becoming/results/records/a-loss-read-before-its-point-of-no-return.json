@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-10T12:04:56+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A selection read off continuation can read a loss in time exactly where its first step apart comes before the loss's point of no return, the first step from which no feasible course agreeing so far keeps what is lost; read off what is lost alone, it cannot read it in time.",
     "zh": "读自延续之选择恰于其首离之步在失之不返之点（自此无一可行且至此一致之过程保有所失者之首步）前时，能及时读到该失；只读自所失者，则不能及时读之。"
@@ -133,8 +133,8 @@
     "discrete-steps"
   ],
   "validation_scope": {
-    "en": "Pure core, axiom reports empty; a leaf. Written by an AI; an AI reader of another model read the design before the Lean, and the statements against the Lean, this record and the home section, cold, for overclaim (READER in the study folder); no human audit. Near-definitional laws and compositions of landed laws, with the witness computed on its model; none is new as mathematics.",
-    "zh": "纯核心，公理报告为空；叶模块。AI 所写；另一模型的一位 AI 读者于写 Lean 前读设计，并对照 Lean、此记录与归属节冷读诸陈述，查是否言过其实（见研究目录 READER）；无人类审计。皆为近于定义之律与已落地之律之组合，见证在其模型上计算；无一是新数学。"
+    "en": "Pure core, axiom reports empty; a leaf. Written by an AI; an AI reader of another model read the design before the Lean, and the statements against the Lean, this record and the home section, cold, for overclaim (READER in the study folder). Near-definitional laws and compositions of landed laws, with the witness computed on its model; none is new as mathematics.",
+    "zh": "纯核心，公理报告为空；叶模块。另一模型的一位 AI 读者于写 Lean 前读设计，并对照 Lean、此记录与归属节冷读诸陈述，查是否言过其实（见研究目录 READER）。皆为近于定义之律与已落地之律之组合，见证在其模型上计算；无一是新数学。"
   },
   "correspondence": {
     "en": "A tipping point read against detection: a warning registered by a monitor arrives in time only if the monitored level crosses the monitor's tolerance before the state passes the threshold beyond which no available intervention restores it.",

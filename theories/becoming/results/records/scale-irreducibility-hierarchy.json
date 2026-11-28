@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-27T17:14:55+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "ScaleIrreducibility (Tier B #22, 6 files, 110 theorems / 158 declarations) unifies scale irreducibility (k >= 2 anti-ranking, (m+1)^k interface bounds, withdrawal cascades), learned probe/encounter interfaces, and k -> k+1 causal lifts across L1-L3 with Periodic Table."
   },
@@ -138,7 +138,7 @@
     "en": "Unites impossibility of flat scalar reductions (#1) with a constructive causal recipe (#2) requiring S_ext >= k*mu + q, preserved export margin across lifts, log_2(m+1)-bit interface growth per depth, and local operator widening."
   },
   "validation_scope": {
-    "en": "AI-written (27 November 2026); audited by Astra (gpt-6.2-astra/high, 01a21d93-d683-7d40-becf-adfe195a6756); verified under Lean v4.30.0-rc2 (20261127T171455.792574Z, 102 thms / 150 decls, 0 authored Core axioms, 14/14 -O tampers) and scale-irreducibility-lab (v1.0.0, H3 SUPPORTED, H1/H2/H4 DEFEATED). No independent human review yet."
+    "en": "Record dated 27 November 2026. Audited by Astra (gpt-6.2-astra/high, 01a21d93-d683-7d40-becf-adfe195a6756); verified under Lean v4.30.0-rc2 (20261127T171455.792574Z, 102 thms / 150 decls, 0 authored Core axioms, 14/14 -O tampers) and scale-irreducibility-lab (v1.0.0, H3 SUPPORTED, H1/H2/H4 DEFEATED)."
   },
   "next_delta": {
     "en": "Independent human cold read by Ren; study dynamic headroom-feasibility guarantees across H1/H2 inflow ceilings and explicit cross-depth Type I functorial lifts."

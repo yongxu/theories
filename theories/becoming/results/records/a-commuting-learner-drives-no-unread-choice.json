@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-30T20:28:07+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Where a weighted law commutes with a map, every expectation n steps on from a configuration's image is that of the observable read through the map, so from a start the map leaves unchanged expectations stay symmetric. A sampling learner commutes where the map carries its weights and update.",
     "zh": "加权之律与一映射交换时，自一配置之像起 n 步之每一期望，即经此映射而读之可观测量之期望；故自映射不改之起点，期望每步皆对称。抽样之学习者，其权与更新为映射所携时即交换。"
@@ -124,8 +124,8 @@
     "zh": "LA4 之镜像检验于第一阶段每一族；起点之偏之磨损作为抽样梯度学习者之律；加权形式中之对称群。"
   },
   "correspondence": {
-    "en": "An equivariant Markov kernel keeps invariant expectations, standard in probability; here exact over finitely many weighted successors, with no law of the weights' arithmetic. Reinforcing is Pólya's urn. A policy-gradient learner meets the hypotheses for exchanging a choice's two values where nothing it reads tells them apart and its parametrization, baseline and optimizer treat them alike. Reading (the AI's): T3's second forbidden case, a systematic drive on a condition sharing no units with anything rewarded, as first worded, fails where the learner reads the condition: in LA4's exact flow an uncounted bay the policy reads rises. Stated for a choice whose values nothing rewarded and nothing the learner reads tells apart, it is a theorem in expectation from a start the exchange leaves unchanged, and stays conjectured from a start preferring one value.",
-    "zh": "等变之马尔可夫核保持不变之期望，概率论中之常识；此处于有限多加权后继上精确成立，不用权之算术之任何律。强化之律即 Pólya 之瓮。策略梯度学习者，凡其所读皆不分一选择之二值、其参数化、基线与优化器同等对待之时，即合对换此二值之假设。读法（AI 的）：T3 之第二禁例，初述为对与任何所奖者皆不共享单位之条件之系统驱动，于学习者读此条件处不成立：LA4 之精确流中，策略所读而不计之湾上升。述为一选择之二值为所奖者与学习者所读者皆不分者，则自对换不改之起点，于期望中为定理；自偏一值之起点仍为猜想。"
+    "en": "An equivariant Markov kernel keeps invariant expectations, standard in probability; here exact over finitely many weighted successors, with no law of the weights' arithmetic. Reinforcing is Pólya's urn. A policy-gradient learner meets the hypotheses for exchanging a choice's two values where nothing it reads tells them apart and its parametrization, baseline and optimizer treat them alike. Reading: T3's second forbidden case, a systematic drive on a condition sharing no units with anything rewarded, as first worded, fails where the learner reads the condition: in LA4's exact flow an uncounted bay the policy reads rises. Stated for a choice whose values nothing rewarded and nothing the learner reads tells apart, it is a theorem in expectation from a start the exchange leaves unchanged, and stays conjectured from a start preferring one value.",
+    "zh": "等变之马尔可夫核保持不变之期望，概率论中之常识；此处于有限多加权后继上精确成立，不用权之算术之任何律。强化之律即 Pólya 之瓮。策略梯度学习者，凡其所读皆不分一选择之二值、其参数化、基线与优化器同等对待之时，即合对换此二值之假设。读法：T3 之第二禁例，初述为对与任何所奖者皆不共享单位之条件之系统驱动，于学习者读此条件处不成立：LA4 之精确流中，策略所读而不计之湾上升。述为一选择之二值为所奖者与学习者所读者皆不分者，则自对换不改之起点，于期望中为定理；自偏一值之起点仍为猜想。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WeightedCommuting.lean",
   "aliases": [

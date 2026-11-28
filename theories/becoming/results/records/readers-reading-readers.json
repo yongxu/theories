@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-10-29T14:08:27+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Where every member from member k on, k included, acts alike whatever its own coupling, on every list of earlier acts, a pool's acts are alike across worlds alike through the couplings of the members before k: they carry no more than what couples into those members, however many follow.",
     "zh": "自第 k 员起（含第 k 员），每员于每一前行之列皆不论其耦合而同行，则池之行于第 k 员前诸员之耦合无别之二世界皆同：其所载不逾彼诸员之所耦合入，后继者多寡不论。"
@@ -114,8 +114,8 @@
     "zh": "概率之形，公示之据重于每一私讯时之级联；依次之择者于所至之历何处合此前提之冻结检验之运行（TR3，依 a-cascade-at-the-histories-reached），具名之概率模型之时机另判；人之审查。"
   },
   "correspondence": {
-    "en": "The deterministic form of an information cascade (Bikhchandani, Hirshleifer and Welch 1992; Banerjee 1992), where the act has stopped reading the member's own signal; WitnessRefinementRuns.copied_witnesses_same is a neighbour, where copied witnesses add nothing under its further hypotheses. AI reading: copying as the dependence failure of Condorcet's jury theorem; echo chambers, or evaluators trained on one another's verdicts, under the cascade premise. These are readings, not containments.",
-    "zh": "信息级联之定形（Bikhchandani、Hirshleifer 与 Welch 1992；Banerjee 1992），行已不读员之私讯者；WitnessRefinementRuns.copied_witnesses_same 为其邻，其另加诸前提下仿制之证人无所增。AI 解读：相仿为 Condorcet 陪审定理之依存之失；回声室，或以彼此之判而训之评者，于级联之前提下。皆为读，非包含。"
+    "en": "The deterministic form of an information cascade (Bikhchandani, Hirshleifer and Welch 1992; Banerjee 1992), where the act has stopped reading the member's own signal; WitnessRefinementRuns.copied_witnesses_same is a neighbour, where copied witnesses add nothing under its further hypotheses. Interpretation: copying as the dependence failure of Condorcet's jury theorem; echo chambers, or evaluators trained on one another's verdicts, under the cascade premise. These are readings, not containments.",
+    "zh": "信息级联之定形（Bikhchandani、Hirshleifer 与 Welch 1992；Banerjee 1992），行已不读员之私讯者；WitnessRefinementRuns.copied_witnesses_same 为其邻，其另加诸前提下仿制之证人无所增。解读：相仿为 Condorcet 陪审定理之依存之失；回声室，或以彼此之判而训之评者，于级联之前提下。皆为读，非包含。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Cascade.lean",
   "aliases": [

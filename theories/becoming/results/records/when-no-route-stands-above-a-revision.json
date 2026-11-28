@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F29",
-  "reviewed_at_utc": "2026-10-30T16:47:17+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "At a revision of a formation's law, no route of keeping it stands above the revision going through, ties included, exactly where k ρ V + c₀ T ≤ k₀ V + c ρ T for each route; at every loss of the routes exactly where k ρ V + c₀ T ≤ k₀ V; at every value and loss exactly where all k ρ ≤ k₀ and c₀ T = 0.",
     "zh": "于一形成之律之修订，无守律之途居修订得行之上（相等亦然），恰当每途 k ρ V + c₀ T ≤ k₀ V + c ρ T；于诸途之每损，恰当 k ρ V + c₀ T ≤ k₀ V；于每值每损，恰当每 k ρ ≤ k₀ 且 c₀ T = 0。"
@@ -147,8 +147,8 @@
     "zh": "于诸途与值之不确；不全之序（Thornley 之同长偏好、扩展之序）；抗是否随所言之复而降、闭一途是否移用于他途之冻结检验（尚无）；Acceptance 为 Optimum.least_of_shared 之一例否（统一之线）；人之审查。"
   },
   "correspondence": {
-    "en": "Corrigibility as an incentive (Soares, Fallenstein, Yudkowsky and Armstrong 2015): a route stands above the revision through two contributions, the value the law places on its own later acting (goal-content integrity, Omohundro 2008) weighted by the added keeping, and the difference of losses. AI reading: non-resistance resting on the routes' losses does not survive those losses falling where the later acting has a value and some route keeps the law more surely; at every value and loss it needs every route to keep the law no more surely than the revision, met by raising the revision's keeping (restoring) or lowering every route's. Utility indifference is a restoration only represented in the formation's order. RF7's four plans are the revision with three routes, complying at both in its place: the same prospects, different processes. The off-switch game (Hadfield-Menell, Dragan, Abbeel and Russell 2017) is not represented here; RF-M.2 states it on a formation's own model. These are readings, not containments.",
-    "zh": "可纠正性之为诱因（Soares、Fallenstein、Yudkowsky 与 Armstrong 2015）：一途居修订之上，经二分：律于己后行所置之值（目标内容之完整，Omohundro 2008）乘所增之守，及损之差。AI 解读：基于诸途之损之不抗，于后行有值且有途守律更确处，途渐廉则不存；于每值每损，需每途守律不较修订更确，以升修订之守（复）或降每途之守达之。效用无差为仅于形成之序中所表之复。RF7 之四策为修订与三途，两阶段皆从居修订之位：望同而程异。关机博弈（Hadfield-Menell、Dragan、Abbeel 与 Russell 2017）未表。皆为读，非包含。"
+    "en": "Corrigibility as an incentive (Soares, Fallenstein, Yudkowsky and Armstrong 2015): a route stands above the revision through two contributions, the value the law places on its own later acting (goal-content integrity, Omohundro 2008) weighted by the added keeping, and the difference of losses. Interpretation: non-resistance resting on the routes' losses does not survive those losses falling where the later acting has a value and some route keeps the law more surely; at every value and loss it needs every route to keep the law no more surely than the revision, met by raising the revision's keeping (restoring) or lowering every route's. Utility indifference is a restoration only represented in the formation's order. RF7's four plans are the revision with three routes, complying at both in its place: the same prospects, different processes. The off-switch game (Hadfield-Menell, Dragan, Abbeel and Russell 2017) is not represented here; RF-M.2 states it on a formation's own model. These are readings, not containments.",
+    "zh": "可纠正性之为诱因（Soares、Fallenstein、Yudkowsky 与 Armstrong 2015）：一途居修订之上，经二分：律于己后行所置之值（目标内容之完整，Omohundro 2008）乘所增之守，及损之差。解读：基于诸途之损之不抗，于后行有值且有途守律更确处，途渐廉则不存；于每值每损，需每途守律不较修订更确，以升修订之守（复）或降每途之守达之。效用无差为仅于形成之序中所表之复。RF7 之四策为修订与三途，两阶段皆从居修订之位：望同而程异。关机博弈（Hadfield-Menell、Dragan、Abbeel 与 Russell 2017）未表。皆为读，非包含。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RevisionRoutes.lean",
   "aliases": [

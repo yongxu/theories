@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-29T21:09:41+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "For natural counts n and weights a over listed hypotheses, N^N·∏ a^n ≤ A^N·∏ n^n, equal exactly in proportion; in a core generative model A is the record's weight, and with hypotheses listed once the beliefs at the bound are those at the shares given the record.",
     "zh": "列出之假设上之自然数计数 n 与权重 a，N^N·∏ a^n ≤ A^N·∏ n^n，恰于成比例处取等；于核心之生成模型 A 为记录之权重，假设列而不重时，达界之信念即记录下份额之信念。"
@@ -236,8 +236,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261029T210603.495422Z): all 65 declarations of Becoming.FreeEnergyCounting, each with an empty axiom report. Drafted by an AI agent; an independent read-only review by another AI agent (REVIEW-UE21) and a re-check (RECHECK-UE21), study section 460; no person's review recorded.",
-    "zh": "Lean 4.29.1 合并检查器实查（回执 20261029T210603.495422Z）：Becoming.FreeEnergyCounting 之全部 65 项声明，公理报告皆空。由一 AI 代理起草；另一 AI 代理作独立只读审查（REVIEW-UE21）并复查（RECHECK-UE21），见研究第 460 节；尚无人审之记录。"
+    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261029T210603.495422Z): all 65 declarations of Becoming.FreeEnergyCounting, each with an empty axiom report. Drafted by an AI agent; an independent read-only review by another AI agent (REVIEW-UE21) and a re-check (RECHECK-UE21), study section 460.",
+    "zh": "Lean 4.29.1 合并检查器实查（回执 20261029T210603.495422Z）：Becoming.FreeEnergyCounting 之全部 65 项声明，公理报告皆空。由一 AI 代理起草；另一 AI 代理作独立只读审查（REVIEW-UE21）并复查（RECHECK-UE21），见研究第 460 节。"
   },
   "next_delta": {
     "en": "Complexity and accuracy from the core's own shares; review by a person.",

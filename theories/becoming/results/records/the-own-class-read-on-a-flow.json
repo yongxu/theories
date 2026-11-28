@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-11-09T14:12:08+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "With a formation's class read as its coupling closure, the path's reach holds exactly where everything within its reach lies in that closure; with coupling by threshold only, exactly where its acts return, and its line is then its loop.",
     "zh": "以形成者之耦合闭包读其类，此路之及恰当其所及皆在此闭包内时成立；仅按阈值耦合时，恰在其行为返回处，其线即其环。"
@@ -104,7 +104,7 @@
     "zh": "以由流读出之中心，问持立场之形成者是否即行为返回者，使此读法与路线 (b) 之范围于彼相合。"
   },
   "correspondence": {
-    "en": "Read with the class of what a formation can represent, the path stays within its coupling closure; with coupling by threshold only it reaches no further than route (b)'s outer bound, the influence closure: its line is its loop, within what can affect it, and the reach the path asks is that its acts return. Along dated occurrences, a net going forward in time and so without cycles («后则无环»), the line under the class of what can reach an occurrence is the occurrence alone («无环则返之所及唯己»). The path's wider reach needs a class that holds what does not come back. The reading is the AI's.",
+    "en": "Read with the class of what a formation can represent, the path stays within its coupling closure; with coupling by threshold only it reaches no further than route (b)'s outer bound, the influence closure: its line is its loop, within what can affect it, and the reach the path asks is that its acts return. Along dated occurrences, a net going forward in time and so without cycles («后则无环»), the line under the class of what can reach an occurrence is the occurrence alone («无环则返之所及唯己»). The path's wider reach needs a class that holds what does not come back. This is a proposed reading.",
     "zh": "以形成者所能表征者之类读之，此路不出其耦合闭包；仅按阈值耦合时，所及不出路线 (b) 之外界，即影响闭包：其线为其环，在能影响它者之内，此路所问之及即其行为返回。沿有日期之事件，即按时间向前因而无环之网（«后则无环»），以能及于一事件者之类读之，其线唯此事件（«无环则返之所及唯己»）。此路较宽之及须一持不返回者之类。读法为 AI 之。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OwnClass.lean",

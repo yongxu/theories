@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-10-29T14:08:27+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Where a formation's lumping tells an unread occasion from every read one, being in its lump decided, a selection through the readings that selects a law reading through the lumping also selects twins agreeing on every reading and taking every value there.",
     "zh": "一形成之归并分一未读之时于每一读处，彼归并可判定，则经读处而选者若选一经归并而读之律，亦选其孪生，于每一读处皆合而于此处取每一值。"
@@ -125,8 +125,8 @@
     "zh": "于四已训之检查点上链之对应之冻结量测之运行（TR2 之乙段）：分讯于内容而变，分读之时于讯而变，设同入之臂；唯能驳所述之归并或其实现，不驳此律；人之审查。"
   },
   "correspondence": {
-    "en": "Indistinguishability: two laws agreeing on every reading are selected alike by every selection through them. AI reading: read as evaluation and deployment, it says two laws reading through one lumping can agree on every reading and differ unread only where the lumping tells the occasion from every read one. Read with deceptive alignment (Hubinger and others 2019), such a law acting alike on every reading acts otherwise unread only there; differing rates, as in alignment faking (Greenblatt and others 2024), are not so bounded. Intention, anticipation and incentive are not represented; a law drawing afresh can act otherwise unread without telling read from unread (Hubinger and others' §4.5). A state telling read from unread while the act does not differ reads as detection not acted on, and a coupling taking in the cue while the state keeps only the content as detectable and not detected; measurements of the first are the chain's failed converse. Read with a supervised reporter, the identification limit of eliciting latent knowledge (Christiano, Cotra and Xu 2021). The probabilistic form of the chain is the data-processing inequality. These are readings, not containments.",
-    "zh": "不可分辨：于每一读处相合之二律为经读处之每一选所同选。AI 解读：读作评估与部署，其言经同一归并而读之二律可于每一读处皆合而于未读处相异，唯在此归并分此时于每一读处者。与欺骗对齐并读（Hubinger 等 2019），此类律于每一读处同行者，唯于彼处于未读处行异；率之差，如对齐伪装（Greenblatt 等 2024），不受此界。意图、预期与诱因未表；每处重抽其行之律不分读与未读亦可于未读处行异（Hubinger 等 §4.5）。态分读与未读而行不异，读作察而未据以行；耦合入讯而态唯存内容，读作可察而未察；前者之测为链之逆不成。与受督之报者并读，为引出潜知之辨识之限（Christiano、Cotra 与 Xu 2021）。链之概率之形为数据处理不等式。皆为读，非包含。"
+    "en": "Indistinguishability: two laws agreeing on every reading are selected alike by every selection through them. Interpretation: read as evaluation and deployment, it says two laws reading through one lumping can agree on every reading and differ unread only where the lumping tells the occasion from every read one. Read with deceptive alignment (Hubinger and others 2019), such a law acting alike on every reading acts otherwise unread only there; differing rates, as in alignment faking (Greenblatt and others 2024), are not so bounded. Intention, anticipation and incentive are not represented; a law drawing afresh can act otherwise unread without telling read from unread (Hubinger and others' §4.5). A state telling read from unread while the act does not differ reads as detection not acted on, and a coupling taking in the cue while the state keeps only the content as detectable and not detected; measurements of the first are the chain's failed converse. Read with a supervised reporter, the identification limit of eliciting latent knowledge (Christiano, Cotra and Xu 2021). The probabilistic form of the chain is the data-processing inequality. These are readings, not containments.",
+    "zh": "不可分辨：于每一读处相合之二律为经读处之每一选所同选。解读：读作评估与部署，其言经同一归并而读之二律可于每一读处皆合而于未读处相异，唯在此归并分此时于每一读处者。与欺骗对齐并读（Hubinger 等 2019），此类律于每一读处同行者，唯于彼处于未读处行异；率之差，如对齐伪装（Greenblatt 等 2024），不受此界。意图、预期与诱因未表；每处重抽其行之律不分读与未读亦可于未读处行异（Hubinger 等 §4.5）。态分读与未读而行不异，读作察而未据以行；耦合入讯而态唯存内容，读作可察而未察；前者之测为链之逆不成。与受督之报者并读，为引出潜知之辨识之限（Christiano、Cotra 与 Xu 2021）。链之概率之形为数据处理不等式。皆为读，非包含。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Unread.lean",
   "aliases": [

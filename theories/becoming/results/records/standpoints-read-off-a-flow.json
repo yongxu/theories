@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-11-09T15:00:40+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Held de se along affecting at the formations whose acts return, given one, the continuation condition is exactly mutual dependence, as it is with every formation a standpoint; along being affected or feeding, the readings of the standpoints and the relation give different conditions.",
     "zh": "沿“影响”在所为回返的构成处从己持有、且有一个时，延续条件恰是彼此依存，与每个构成都是立场时相同；沿“受影响”或“供养”，立场的读法与关系给出不同的条件。"
@@ -173,8 +173,8 @@
     "no-definition-by-verdict"
   ],
   "validation_scope": {
-    "en": "Pure core, axiom reports empty; a leaf. Written by an AI; one AI reader of another model read the statements against the Lean, this record and the home section, cold, for overclaim, then the corrections (READER in the study folder); no human audit. Every law is a short composition of the closure laws, the one substantive step being the existing law that a returning formation lies in every formation's reach on finitely many; none is new as mathematics.",
-    "zh": "纯核心，公理报告为空；叶模块。AI 所写；另一模型的一位 AI 读者对照 Lean、此记录与归属节冷读诸陈述，查是否言过其实，再读其修正（见研究目录 READER）；无人类审计。每条规律都是闭包律的简短组合，唯一实质一步是已有之律：构成有限时每个构成所及之内有一个回返者；无一是新数学。"
+    "en": "Pure core, axiom reports empty; a leaf. Written by an AI; one AI reader of another model read the statements against the Lean, this record and the home section, cold, for overclaim, then the corrections (READER in the study folder). Every law is a short composition of the closure laws, the one substantive step being the existing law that a returning formation lies in every formation's reach on finitely many; none is new as mathematics.",
+    "zh": "纯核心，公理报告为空；叶模块。另一模型的一位 AI 读者对照 Lean、此记录与归属节冷读诸陈述，查是否言过其实，再读其修正（见研究目录 READER）。每条规律都是闭包律的简短组合，唯一实质一步是已有之律：构成有限时每个构成所及之内有一个回返者；无一是新数学。"
   },
   "next_delta": {
     "en": "Joined with route (b)'s other pieces (route-b-joined); next, read which flow relation a self is drawn along off the dynamics, or show on one flow that two relations' standpoints both fit it.",

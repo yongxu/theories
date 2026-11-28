@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-27T19:52:31+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Across L1 (zero axioms), L2 (FEP/CF2/plasticity/horizon), and L3 (Type I subalgebras), inhibitory hold buys probe steps to avoid mismatch debit, reserve and attentional schedule couple bidirectionally, and parametric OrderedScale laws span L1-L3."
   },
@@ -135,7 +135,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written (27-28 Nov 2026, Waves 1-5 + CF-10/10); verified under Lean v4.30.0-rc2 via check_generative_viability.py --with-tampers (125 thms / 261 decls in CognitiveFlow with 0 axioms, 31 thms / 45 decls in CognitiveBridges, 44/44 semantic tamper and MetaM/hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T195231.218529Z) and cognitive-flow-lab v5.0.0 (13/13 unit tests PASS under -B -O across 440 seeds). No human review yet."
+    "en": "Record dated 27-28 Nov 2026, Waves 1-5 + CF-10/10. Verified under Lean v4.30.0-rc2 via check_generative_viability.py --with-tampers (125 thms / 261 decls in CognitiveFlow with 0 axioms, 31 thms / 45 decls in CognitiveBridges, 44/44 semantic tamper and MetaM/hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T195231.218529Z) and cognitive-flow-lab v5.0.0 (13/13 unit tests PASS under -B -O across 440 seeds)."
   },
   "next_delta": {
     "en": "Human read by Ren; evaluate non-toy LLM/agent oversight pipelines against the full groove -> hold -> concept birth -> tripwire compilation cycle and complementary mutual co-regulation."

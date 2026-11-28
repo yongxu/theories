@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-16T00:00:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "从交换读出、把整体的其余算作关系项：每个世界都平衡，只有活跃者给与取；交换之律下把要求读作回应，活动需要支持。平衡于是是其余闲置，没有历程固定要求。",
     "en": "Read off the exchange with the rest of the whole counted as a relatum, every world balances and only active relata give and take; under a law of exchange, with requirement read as response, activity needs support. Balance is then the rest idle, and no course fixes requirement."
@@ -159,8 +159,8 @@
     "zh": "独立审查。"
   },
   "correspondence": {
-    "zh": "Ren 2026-10-14：“why do we need \"World\"? wasn't this about the whole and its parts, about everything?”，“no hard role has to be so - right now i think we are trapped by our speculative conditions”，“for us, non-Euclidean, or causality, still work”；对从关系开始的三步重建：“please, finish all”。本结果是第二步：采用其余作为关系项，从交换读出活跃与依存，把联结的前提作为定义或定理重证，余下局部状态。读法（AI 的，依 Ren 的交托采用）：平衡、只有活跃者给予、只有活跃者取用其所汲取的、活动需要支持把一次交换的诸读法联结起来；World.independent 的独立性是分别选取的读法的自由：它为这四个前提给的见证（unbalanced、strained、scatter、morsel）中，一个读法被选得与它所读的交换不符。",
-    "en": "Ren, 14 October 2026: “why do we need \"World\"? wasn't this about the whole and its parts, about everything?”, “no hard role has to be so - right now i think we are trapped by our speculative conditions”, “for us, non-Euclidean, or causality, still work”; and, to the relation-first re-founding in three steps, “please, finish all”. This result is the second step: the rest adopted as a relatum, activity and dependence read off the exchange, and the tying premises re-proved as definitions or theorems, leaving local states. Readings (the AI's, adopted on Ren's delegation): balance, only active relata giving, only active relata taking what they draw on, and activity needing support tie readings of one exchange together; the independence of World.independent is the freedom of separately chosen readings: in its witnesses for these four premises (unbalanced, strained, scatter, morsel) a reading is chosen apart from the exchange it reads."
+    "zh": "Ren 2026-10-14：“why do we need \"World\"? wasn't this about the whole and its parts, about everything?”，“no hard role has to be so - right now i think we are trapped by our speculative conditions”，“for us, non-Euclidean, or causality, still work”；对从关系开始的三步重建：“please, finish all”。本结果是第二步：采用其余作为关系项，从交换读出活跃与依存，把联结的前提作为定义或定理重证，余下局部状态。读法（依 Ren 的交托采用）：平衡、只有活跃者给予、只有活跃者取用其所汲取的、活动需要支持把一次交换的诸读法联结起来；World.independent 的独立性是分别选取的读法的自由：它为这四个前提给的见证（unbalanced、strained、scatter、morsel）中，一个读法被选得与它所读的交换不符。",
+    "en": "Ren, 14 October 2026: “why do we need \"World\"? wasn't this about the whole and its parts, about everything?”, “no hard role has to be so - right now i think we are trapped by our speculative conditions”, “for us, non-Euclidean, or causality, still work”; and, to the relation-first re-founding in three steps, “please, finish all”. This result is the second step: the rest adopted as a relatum, activity and dependence read off the exchange, and the tying premises re-proved as definitions or theorems, leaving local states. Readings (adopted on Ren's delegation): balance, only active relata giving, only active relata taking what they draw on, and activity needing support tie readings of one exchange together; the independence of World.independent is the freedom of separately chosen readings: in its witnesses for these four premises (unbalanced, strained, scatter, morsel) a reading is chosen apart from the exchange it reads."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reading.lean",
   "aliases": [

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-01T09:47:31+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "On a natural weighting of listed courses, restricting to a record is conditioning: an event weighs what the courses meeting it and the record weigh. Shares compared by cross-multiplication satisfy Bayes's rule, give a generative model's posterior and multiply under independence.",
     "zh": "于所列历程之自然数权重，限于一记录即条件化：一事件之重为兼合该事件与该记录之历程之重。以交叉相乘比较之份额合贝叶斯法则，给生成模型之后验，独立时相乘，皆为计数之恒等。"
@@ -210,16 +210,16 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T163242.561061Z): Becoming.ConditionalWeights, 110 declarations, every one with an empty axiom report; this record cites 78 of them and exit-from-a-margin the other 32. Built in one session; an independent read-only review by a separate AI agent with a Lean rebuild, its findings taken and the revision re-checked, in study section 412; no person's review recorded.",
-    "zh": "Lean 4.29.1 合并检查器实查（回执 20261025T163242.561061Z）：Becoming.ConditionalWeights，110 项声明，公理报告皆空；本记录引其 78 项，exit-from-a-margin 引其余 32 项。于一会话中构建；另一 AI 代理作独立只读审查并重建 Lean，其所见皆采，修订经复查，见研究第 412 节；尚无人审之记录。"
+    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T163242.561061Z): Becoming.ConditionalWeights, 110 declarations, every one with an empty axiom report; this record cites 78 of them and exit-from-a-margin the other 32. Built in one session; an independent read-only review by a separate AI agent with a Lean rebuild, its findings taken and the revision re-checked, in study section 412.",
+    "zh": "Lean 4.29.1 合并检查器实查（回执 20261025T163242.561061Z）：Becoming.ConditionalWeights，110 项声明，公理报告皆空；本记录引其 78 项，exit-from-a-margin 引其余 32 项。于一会话中构建；另一 AI 代理作独立只读审查并重建 Lean，其所见皆采，修订经复查，见研究第 412 节。"
   },
   "next_delta": {
     "en": "Restriction stated once for every weighting, with possibility's support commuting with it; graded records on a general domain; review by a person.",
     "zh": "对每种权重陈述一次限制，可能性之支撑与之交换；一般域上之分级记录；人之审查。"
   },
   "correspondence": {
-    "en": "Read a share as a probability, a number of situations of a kind (weights-count-situations): restriction is conditioning, restrict_two_ways is Bayes's theorem P(h | o) P(o) = P(o | h) P(h) (Bayes 1763; Laplace 1774), the share of evidence in the whole is a generative model's marginal likelihood and posterior_single its posterior, these readings of the prior and the likelihood holding where every listed hypothesis's likelihood weights have one total (prior_share). The reciprocal share is a counting form of pointwise surprisal, log (1 / P): it reverses the order of shares and its products are surprisal's sums. Entropy and free energy, averages of logarithms, are not the logarithm of one reciprocal share; free energy and its bound are stated in the periphery and joined to posterior_single there (free-energy-bounds-surprisal), and the bound in counts in the core (free-energy-bound-in-counts). The readings are the AI's, stated in development/ue2-conditional-weights/NOTE.md, with the review in REVIEW-UE2.md.",
-    "zh": "份额读作概率，即同类情境之数（weights-count-situations）：限制即条件化，restrict_two_ways 即贝叶斯定理 P(h | o) P(o) = P(o | h) P(h)（Bayes 1763；Laplace 1774），evidence 于整体之份额为生成模型之边缘似然，posterior_single 为其后验；先验与似然之此读法，于诸假设似然权重之总相同时成立（prior_share）。倒数份额为逐点惊异 log (1 / P) 之计数形式：反份额之序，其积为惊异之和。熵与自由能为对数之平均，非一倒数份额之对数；自由能及其界述于外围，并于彼处与 posterior_single 相接（free-energy-bounds-surprisal），计数之界述于核心（free-energy-bound-in-counts）。读法皆 AI 之读，载于 development/ue2-conditional-weights/NOTE.md，审查见 REVIEW-UE2.md。"
+    "en": "Read a share as a probability, a number of situations of a kind (weights-count-situations): restriction is conditioning, restrict_two_ways is Bayes's theorem P(h | o) P(o) = P(o | h) P(h) (Bayes 1763; Laplace 1774), the share of evidence in the whole is a generative model's marginal likelihood and posterior_single its posterior, these readings of the prior and the likelihood holding where every listed hypothesis's likelihood weights have one total (prior_share). The reciprocal share is a counting form of pointwise surprisal, log (1 / P): it reverses the order of shares and its products are surprisal's sums. Entropy and free energy, averages of logarithms, are not the logarithm of one reciprocal share; free energy and its bound are stated in the periphery and joined to posterior_single there (free-energy-bounds-surprisal), and the bound in counts in the core (free-energy-bound-in-counts). The readings are recorded in development/ue2-conditional-weights/NOTE.md, with the review in REVIEW-UE2.md.",
+    "zh": "份额读作概率，即同类情境之数（weights-count-situations）：限制即条件化，restrict_two_ways 即贝叶斯定理 P(h | o) P(o) = P(o | h) P(h)（Bayes 1763；Laplace 1774），evidence 于整体之份额为生成模型之边缘似然，posterior_single 为其后验；先验与似然之此读法，于诸假设似然权重之总相同时成立（prior_share）。倒数份额为逐点惊异 log (1 / P) 之计数形式：反份额之序，其积为惊异之和。熵与自由能为对数之平均，非一倒数份额之对数；自由能及其界述于外围，并于彼处与 posterior_single 相接（free-energy-bounds-surprisal），计数之界述于核心（free-energy-bound-in-counts）。读法见 development/ue2-conditional-weights/NOTE.md，审查见 REVIEW-UE2.md。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConditionalWeights.lean",
   "aliases": [

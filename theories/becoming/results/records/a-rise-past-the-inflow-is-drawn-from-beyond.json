@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-10-22T13:10:31+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Across every step of a balanced flow, a family rises by at most what flows into a family containing it and what is drawn from beyond; a rise past that inflow has a formation drawing from beyond, and a selection rewarding it favours that draw.",
     "zh": "平衡的流中每一步，一个族至多升高包含它的族的流入加上取自其外者；超过流入的上升有一个从其外汲取的构成，奖励它的选择偏向这一汲取。"
@@ -109,8 +109,8 @@
     "zh": "流入由交换之律读出，而非随流给定；哪个构成汲取，与选择所奖励者相连；独立审查。"
   },
   "correspondence": {
-    "en": "Stock accounting over an open system: a stock rises by at most what flows in and what is drawn from its surroundings, as in material-flow and energy budgets. Reading (the AI's): an open whole is not exempt from drawing on what lies beyond what couples in; only the part of a rise that its inflow covers need not come from beyond.",
-    "zh": "开放系统上的存量记账：存量至多升高流入加上取自周围者，如物质流与能量收支。解读（AI 的）：开放的整体并不免于汲取耦合之外者；只有流入所覆盖的那部分上升不必来自其外。"
+    "en": "Stock accounting over an open system: a stock rises by at most what flows in and what is drawn from its surroundings, as in material-flow and energy budgets. Reading: an open whole is not exempt from drawing on what lies beyond what couples in; only the part of a rise that its inflow covers need not come from beyond.",
+    "zh": "开放系统上的存量记账：存量至多升高流入加上取自周围者，如物质流与能量收支。解读：开放的整体并不免于汲取耦合之外者；只有流入所覆盖的那部分上升不必来自其外。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionReach.lean",
   "aliases": [

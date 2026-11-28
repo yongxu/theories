@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-20T17:08:18+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "The squared covariance of offspring number with any carried amount is at most the product of their variances, counted over pairs: Fisher's additive part through the amount is at most the whole variance, all of it where the amount is offspring number itself.",
     "zh": "在各对上计数，后代数与任一所载之量的协方差平方至多为两者方差之积：经由该量的 Fisher 加性部分至多为全部方差，该量即后代数本身时为全部。"
@@ -113,8 +113,8 @@
     "zh": "取等情形；以有理数的量陈述的 Fisher 恒等式；独立审查。"
   },
   "correspondence": {
-    "en": "Fisher 1930's fundamental theorem in its general form, read by Price 1972: the change in mean fitness by selection is the additive genetic variance in fitness over mean fitness, the additive variance being the variance of the regression of fitness on what is carried. Through one carried amount the additive variance is Cov(w, a)^2 / Var(a), at most Var(w) by Cauchy-Schwarz, equal where fitness is affine in the amount. Readings (the AI's): how fast selection moves what is carried is bounded by how much offspring numbers and the amount vary.",
-    "zh": "Fisher 1930 的自然选择基本定理之一般形式，按 Price 1972 读：选择造成的平均适合度变化等于适合度的加性遗传方差除以平均适合度，加性方差即适合度对所载之物回归的方差。经由一个所载之量，加性方差为 Cov(w, a)^2 / Var(a)，由 Cauchy-Schwarz 至多为 Var(w)，在适合度为该量的仿射函数处相等。读法（AI 的）：选择移动所载之物的快慢受后代数与该量之变化程度约束。"
+    "en": "Fisher 1930's fundamental theorem in its general form, read by Price 1972: the change in mean fitness by selection is the additive genetic variance in fitness over mean fitness, the additive variance being the variance of the regression of fitness on what is carried. Through one carried amount the additive variance is Cov(w, a)^2 / Var(a), at most Var(w) by Cauchy-Schwarz, equal where fitness is affine in the amount. Readings: how fast selection moves what is carried is bounded by how much offspring numbers and the amount vary.",
+    "zh": "Fisher 1930 的自然选择基本定理之一般形式，按 Price 1972 读：选择造成的平均适合度变化等于适合度的加性遗传方差除以平均适合度，加性方差即适合度对所载之物回归的方差。经由一个所载之量，加性方差为 Cov(w, a)^2 / Var(a)，由 Cauchy-Schwarz 至多为 Var(w)，在适合度为该量的仿射函数处相等。读法：选择移动所载之物的快慢受后代数与该量之变化程度约束。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reproduction.lean",
   "aliases": [

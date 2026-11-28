@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-11-09T16:27:17+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Persisting read in finite, dated form: a member at a step past a window of joint excess from a short stock rules that window out, and reads only windows closing before the member.",
     "zh": "以有限、有日期之形式读延续：于自短存量起之共同超出之窗后某步之成员，排除该窗；只读于该成员之前闭合之窗。"
@@ -48,8 +48,8 @@
     "discrete-steps"
   ],
   "validation_scope": {
-    "en": "Pure core, axiom reports empty; a leaf. Written by an AI; an AI reader of another model read the statements against the Lean, this record and the home section, cold, for overclaim (READER in the study folder); no human audit. Near-definitional compositions of the closure laws, with the witnesses checked on their models; none is new as mathematics.",
-    "zh": "纯核心，公理报告为空；叶模块。AI 所写；另一模型的一位 AI 读者对照 Lean、此记录与归属节冷读诸陈述，查是否言过其实（见研究目录 READER）；无人类审计。皆为闭包律之近于定义的组合，见证在其模型上检验；无一是新数学。"
+    "en": "Pure core, axiom reports empty; a leaf. Written by an AI; an AI reader of another model read the statements against the Lean, this record and the home section, cold, for overclaim (READER in the study folder). Near-definitional compositions of the closure laws, with the witnesses checked on their models; none is new as mathematics.",
+    "zh": "纯核心，公理报告为空；叶模块。另一模型的一位 AI 读者对照 Lean、此记录与归属节冷读诸陈述，查是否言过其实（见研究目录 READER）。皆为闭包律之近于定义的组合，见证在其模型上检验；无一是新数学。"
   },
   "correspondence": {
     "en": "A finite, dated form of a survival filter: a lineage observed alive at a time rules out the extinction-forcing windows that close before it.",

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-01T09:47:31+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "The five shared laws hold on the grammar for every carrier and relation: closure, finite runs (return, being drawn, rest, ends on lines), lumping and widening, with the models' laws proved from them. Balance is represented both ways as pairings of unit lists, near-definitional, and not derived.",
     "zh": "五条共律对每一载体与关系在文法上成立：闭包、有限运行（返、入、止、线上之终）、归并与扩大，模型之律由之证出。平衡以单位列表之配对两向表示，近乎定义，不推出。"
@@ -615,16 +615,16 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "Lean 4.29.1 core receipt 20261101T161537.177111Z: GrammarLaws, 223 theorems in 252 declarations; 40 representation and bridge declarations in 14 models; derivations in 14 more (OU3c, OU3e, OU3f) and in Mechanism, Response, SelectionPool, Locality, Decidedness and Identity (HE, HE2, U4d); axiom reports empty, all cited. Statements unchanged but, per the history, laws taken to any universe, renames, one law widened, an instance dropped from eight laws, two hypotheses dropped from the census of a run. Read-only AI reviews of each item, all findings taken, five twice; no person's review recorded.",
-    "zh": "Lean 4.29.1 核心回执 20261101T161537.177111Z：GrammarLaws 252 声明中定理 223；十四模型 40 表示桥接声明；另十四模块（OU3c、OU3e、OU3f）与 Mechanism、Response、SelectionPool、Locality、Decidedness、Identity（HE、HE2、U4d）之推导；公理报告皆空，皆引。陈述不变，唯据历史：推至任一宇宙、改名、放宽一律、八律去一实例、一程清点去二前提。只读 AI 审各项，皆采，五项复审；尚无人审之记录。"
+    "en": "Lean 4.29.1 core receipt 20261101T161537.177111Z: GrammarLaws, 223 theorems in 252 declarations; 40 representation and bridge declarations in 14 models; derivations in 14 more (OU3c, OU3e, OU3f) and in Mechanism, Response, SelectionPool, Locality, Decidedness and Identity (HE, HE2, U4d); axiom reports empty, all cited. Statements unchanged but, per the history, laws taken to any universe, renames, one law widened, an instance dropped from eight laws, two hypotheses dropped from the census of a run. Read-only AI reviews of each item, all findings taken, five twice.",
+    "zh": "Lean 4.29.1 核心回执 20261101T161537.177111Z：GrammarLaws 252 声明中定理 223；十四模型 40 表示桥接声明；另十四模块（OU3c、OU3e、OU3f）与 Mechanism、Response、SelectionPool、Locality、Decidedness、Identity（HE、HE2、U4d）之推导；公理报告皆空，皆引。陈述不变，唯据历史：推至任一宇宙、改名、放宽一律、八律去一实例、一程清点去二前提。只读 AI 审各项，皆采，五项复审。"
   },
   "next_delta": {
     "en": "A derivation of balance where a model's balance is read under a relation other than the one, pairings composing along a supplied conditioning; the models' other central laws restated on the grammar; a converse of the law of rest with the step relations it compares and its logic stated; review by a person.",
     "zh": "平衡之推出：在模型之平衡于「一」以外之关系下读出之处，配对沿给定之缘而接；诸模型其他核心律在文法上重述；止律之逆，须说明所比之步关系及其逻辑；人之审查。"
   },
   "correspondence": {
-    "en": "Closure is the reflexive-transitive closure of a relation read as the least closed region; balance on the grammar is the cardinality reading of a natural-number equation by a bijection of finite lists; return and being drawn are the finite-state facts of a relation's paths, by pigeonhole; going alike (R˘;E;R ⊆ E) is the relational condition under which a quotient of a deterministic system is again one, as in lumpability; widening is strict inclusion with a witness. The readings are the AI's, in development/ou3b-master-laws-on-the-grammar (DESIGN, OU3b2-NOTES, AUDIT), with its three reviews.",
-    "zh": "闭包即关系之自反传递闭包，读作最小封闭域；文法上之平衡，以有限列表之双射读自然数等式之基数；返与入即关系路径之有限状态事实（鸽笼）；同行（R˘;E;R ⊆ E）即确定系统之商仍为确定系统之关系条件，如可归并性；扩大即带见证之严格包含。读法皆 AI 之读，载于 development/ou3b-master-laws-on-the-grammar（DESIGN、OU3b2-NOTES、AUDIT），附其三次审查。"
+    "en": "Closure is the reflexive-transitive closure of a relation read as the least closed region; balance on the grammar is the cardinality reading of a natural-number equation by a bijection of finite lists; return and being drawn are the finite-state facts of a relation's paths, by pigeonhole; going alike (R˘;E;R ⊆ E) is the relational condition under which a quotient of a deterministic system is again one, as in lumpability; widening is strict inclusion with a witness. The readings are recorded in development/ou3b-master-laws-on-the-grammar (DESIGN, OU3b2-NOTES, AUDIT), with its three reviews.",
+    "zh": "闭包即关系之自反传递闭包，读作最小封闭域；文法上之平衡，以有限列表之双射读自然数等式之基数；返与入即关系路径之有限状态事实（鸽笼）；同行（R˘;E;R ⊆ E）即确定系统之商仍为确定系统之关系条件，如可归并性；扩大即带见证之严格包含。读法见 development/ou3b-master-laws-on-the-grammar（DESIGN、OU3b2-NOTES、AUDIT），附其三次审查。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean",
   "aliases": [

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-28T11:54:51+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "任何赋权下 n 步历程的加权和等于一步一步的转移；可能性就是核心的关系，计数无损地细化它；经描述的积分恰在一步可归并处精确。",
     "en": "For every weighting, the weighted sum over courses of n steps is n steps of the transfer; possibility is the core's relation, counting refines it without loss, and integrating out is exact exactly where it is lumpable at one step."
@@ -132,8 +132,8 @@
     "en": "Instances of real and complex weightings in the periphery (probabilities and amplitudes)."
   },
   "correspondence": {
-    "en": "Answering Ren's question of 12 October 2026 on laws that are not determined: “this is somewhat like quantum dynamics. For examples, Fermi's diagrams. … we can still find a way to to integrate so we can still calculate this effects but how how accurate can we do that”. The core's laws that are not determined state what is possible, not how much; this result states what a weighting adds and proves the sum over histories exact, for any number of courses, with finitely many configurations and a bounded horizon, and exact through a description exactly where the description is lumpable at one step (the weighted form of carries_law_iff). An AI reading: “Fermi's diagrams” is read as Feynman diagrams, whose sum over histories has this shape: the weight of a history is composed of its steps' weights, and alternatives add.",
-    "zh": "回应 Ren 2026-10-12 关于不确定规律的问题：“this is somewhat like quantum dynamics. For examples, Fermi's diagrams. … we can still find a way to to integrate so we can still calculate this effects but how how accurate can we do that”。核心的不确定规律陈述何者可能，不陈述多少；本结果陈述赋权加上什么，并证明历史之和在有限配置、有界视野下对任意多历程精确，经描述的积分恰在一步可归并处精确（carries_law_iff 的加权形式）。AI 的读法：把“Fermi's diagrams”读作费曼图，其历史求和有同样的形状：一段历史的权重由其各步的权重复合，备选相加。"
+    "en": "Answering Ren's question of 12 October 2026 on laws that are not determined: “this is somewhat like quantum dynamics. For examples, Fermi's diagrams. … we can still find a way to to integrate so we can still calculate this effects but how how accurate can we do that”. The core's laws that are not determined state what is possible, not how much; this result states what a weighting adds and proves the sum over histories exact, for any number of courses, with finitely many configurations and a bounded horizon, and exact through a description exactly where the description is lumpable at one step (the weighted form of carries_law_iff). An interpretation: “Fermi's diagrams” is read as Feynman diagrams, whose sum over histories has this shape: the weight of a history is composed of its steps' weights, and alternatives add.",
+    "zh": "回应 Ren 2026-10-12 关于不确定规律的问题：“this is somewhat like quantum dynamics. For examples, Fermi's diagrams. … we can still find a way to to integrate so we can still calculate this effects but how how accurate can we do that”。核心的不确定规律陈述何者可能，不陈述多少；本结果陈述赋权加上什么，并证明历史之和在有限配置、有界视野下对任意多历程精确，经描述的积分恰在一步可归并处精确（carries_law_iff 的加权形式）。此处的读法：把“Fermi's diagrams”读作费曼图，其历史求和有同样的形状：一段历史的权重由其各步的权重复合，备选相加。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weighted.lean",
   "aliases": [

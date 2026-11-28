@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-27T13:50:53+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Constancy up to the net's end at a member's class carries the path's laws; the reach needs only that the class hold the effects of the member and its line. Where the member acts, it and alike occurrences must follow each other, so the division outside bears only through its own leaving effects.",
     "zh": "于员之类之至网之终有常足承此路诸律；此及唯须类持员及其线之所缘。员有所缘时，员与同类者须相随，故类外之分唯经其己出类之效而入。"
@@ -195,7 +195,7 @@
     "zh": "二对应：实际行动者是否满足以二分读之之 P2（每一有所缘之同类者皆既缘类内者又有出类者），及行动者之线之类是否持该线每一阶之所缘，此即此路所须。所预设者为 P2 抑或仅此，及关键 P4，交哲学家（P-20 第 6、2 问）。"
   },
   "correspondence": {
-    "en": "Read with the path's P2: a self's regularity of its own is constancy up to the net's end at its own class. Of a self that acts and holds its effects it requires, however what one leaves out is divided, that every occurrence alike to it condition only what is alike to it, so its line continues from every alike occurrence that conditions anything. Of a self drawn by intention, read with the split of itself from the rest, it requires that where any alike occurrence conditions something in its class, or something outside, every alike occurrence that conditions anything does too, which holds where each both conditions something in its class and leaves something outside. The path itself asks less: that the class hold the effects of the self and of each stage of its line; given that the self holds its effects and acts, P2 gives this and also holds the effects of every occurrence alike to the self, off its line included. The reading is the AI's.",
+    "en": "Read with the path's P2: a self's regularity of its own is constancy up to the net's end at its own class. Of a self that acts and holds its effects it requires, however what one leaves out is divided, that every occurrence alike to it condition only what is alike to it, so its line continues from every alike occurrence that conditions anything. Of a self drawn by intention, read with the split of itself from the rest, it requires that where any alike occurrence conditions something in its class, or something outside, every alike occurrence that conditions anything does too, which holds where each both conditions something in its class and leaves something outside. The path itself asks less: that the class hold the effects of the self and of each stage of its line; given that the self holds its effects and acts, P2 gives this and also holds the effects of every occurrence alike to the self, off its line included. This is a proposed reading.",
     "zh": "以此路之 P2 读之：自之自有之理，即于其自之类之至网之终有常。于有所缘且持其所缘之自，无论所遗于外者如何分，要求与之同类者皆唯缘同类者，故其线于每一有所缘之同类者皆续。于以所意划之自，以自与其余二分读之，要求凡有一同类者缘类内者或缘类外者，则每一有所缘之同类者亦然；每一者皆既缘类内者又有出类者时即成。此路自身所问较少：类持自及其线之每一阶之所缘；自持其所缘且有所缘时，P2 致此，并持与自同类之每一者之所缘，其线外者亦然。读法为 AI 之。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarPath.lean",

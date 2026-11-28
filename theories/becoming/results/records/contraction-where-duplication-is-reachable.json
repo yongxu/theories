@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F11",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "In an object calculus with identity, primitive steps, cut and framing and no contraction rule, given a left unit and steps kept under every left context, contraction at a holds, and is admissible, exactly where a reaches a ⊗ a; derivability is then reachability.",
     "zh": "在有恒等、原始步、切与框而无收缩规则的对象演算中，给定左单位且诸步在每个左语境下保持时，a 处的收缩成立且可容许，恰在 a 可达 a ⊗ a 之处；此时可推导即可达。"
@@ -123,8 +123,8 @@
     "zh": "把此演算接入主干：在核心的过程上陈述推导与收缩，把框读作构形之结合，并在那里以空公理报告证明此等价，见证亦然。"
   },
   "correspondence": {
-    "en": "Contraction is one of the structural rules of the sequent calculus; logics without it are the linear and affine logics, and reading resources by reachability recalls Petri nets and their linear-logic reading. That a rule of logic is here valid exactly where a step of the process is reachable is the AI's reading.",
-    "zh": "收缩是相继式演算的结构规则之一；无收缩的逻辑即线性与仿射逻辑，以可达读资源令人想起 Petri 网及其线性逻辑读法。把逻辑规则读作恰在过程某步可达处有效，是 AI 的读法。"
+    "en": "Contraction is one of the structural rules of the sequent calculus; logics without it are the linear and affine logics, and reading resources by reachability recalls Petri nets and their linear-logic reading. That a rule of logic is here valid exactly where a step of the process is reachable is the proposed reading.",
+    "zh": "收缩是相继式演算的结构规则之一；无收缩的逻辑即线性与仿射逻辑，以可达读资源令人想起 Petri 网及其线性逻辑读法。把逻辑规则读作恰在过程某步可达处有效，是此处的读法。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/GeneratedContraction.lean",
   "aliases": [

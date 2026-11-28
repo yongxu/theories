@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-11-09T15:20:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Read in time, an exchange before a need, every occurrence a standpoint held de se: the condition fails over every step given a formation; its form from some step on holds exactly where the flow is mutually dependent in time, its form over every later step where each affects every other at the next.",
     "zh": "以时间读，交换先于所需，每个出现为立场而从己持有：凡有构成处，跨每一步条件皆不成立；其自某步起之形式，恰在流于时间中彼此依存处成立；其越过其后每步之形式，恰在每个构成影响其余每个之下一步处成立。"
@@ -131,8 +131,8 @@
     "discrete-steps"
   ],
   "validation_scope": {
-    "en": "Pure core, axiom reports empty; a leaf. Written by an AI; an AI reader of another model read the statements against the Lean, this record and the home section, cold, for overclaim (READER in the study folder); no human audit. Near-definitional compositions of the closure laws, with the witnesses checked on their models; none is new as mathematics.",
-    "zh": "纯核心，公理报告为空；叶模块。AI 所写；另一模型的一位 AI 读者对照 Lean、此记录与归属节冷读诸陈述，查是否言过其实（见研究目录 READER）；无人类审计。皆为闭包律之近于定义的组合，见证在其模型上检验；无一是新数学。"
+    "en": "Pure core, axiom reports empty; a leaf. Written by an AI; an AI reader of another model read the statements against the Lean, this record and the home section, cold, for overclaim (READER in the study folder). Near-definitional compositions of the closure laws, with the witnesses checked on their models; none is new as mathematics.",
+    "zh": "纯核心，公理报告为空；叶模块。另一模型的一位 AI 读者对照 Lean、此记录与归属节冷读诸陈述，查是否言过其实（见研究目录 READER）。皆为闭包律之近于定义的组合，见证在其模型上检验；无一是新数学。"
   },
   "next_delta": {
     "en": "A lineage carrying its reading on this relation, with the pool read off the course: which scopes persist in time, where a selection that removes its own readers can be stated.",

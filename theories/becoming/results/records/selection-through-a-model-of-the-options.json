@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-10-16T00:00:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "对相同已定的备择与给每个备择任何种类条目的映射：两个备择被每个经映射的选择选得相同，恰当映射使二者并列；至多选一个备择的这种选择能选出 k，恰当没有别的备择的条目等于 k 的。",
     "en": "For alternatives with decided equality and a map giving each an entry of any kind: two are selected alike by every selection through the map exactly when the map ties them, and such a selection selecting at most one alternative can select k exactly when no other alternative's entry equals k's."
@@ -171,7 +171,7 @@
   },
   "correspondence": {
     "zh": "Ren 2026-10-16 对 I4 归类表选择“Closest gaps first”；PluralRecords 与 TieBreaking 读作待接入的律，名依 Ren 同日的接入命名规则。结果初名“只读记录的选择”；Ren 同日更正：“it is about the cognitive model, not just record, which feels as long as we remember all pasts we can move forward without wisdom”，并认可重新框定。读法（AI 对 Ren 的更正的读法，Ren 认可）：模型所并者，经它的选择分不开；要分开需要更细的模型，那个模型是否正确在于它对要紧者的拟合，记得更多并不提供。选项交换下的等变是 May（1952）的中立条件，平局是 Buridan 的对称。原读法“需另一被记录的关系，如到达的次序”撤回。",
-    "en": "Ren, 16 October 2026, chose “Closest gaps first” on the I4 classification table; PluralRecords and TieBreaking were read as join candidates, and the names follow Ren's rule of the same day for joined modules. The result was first titled “Selection by the record alone”. Ren corrected it the same day: “it is about the cognitive model, not just record, which feels as long as we remember all pasts we can move forward without wisdom”, and approved the reframing. Reading (the AI's reading of Ren's correction, approved by Ren): what a model lumps, no selection through it can separate; separating them takes a finer model, and whether that model is right is its fit to what matters, which remembering more does not supply. Equivariance under exchanging options is the neutrality condition of May (1952), and the tie is the Buridan symmetry. The earlier reading, that a further recorded relation such as an order of arrival parts a tie, is withdrawn."
+    "en": "Ren, 16 October 2026, chose “Closest gaps first” on the I4 classification table; PluralRecords and TieBreaking were read as join candidates, and the names follow Ren's rule of the same day for joined modules. The result was first titled “Selection by the record alone”. Ren corrected it the same day: “it is about the cognitive model, not just record, which feels as long as we remember all pasts we can move forward without wisdom”, and approved the reframing. Reading (the proposed reading of Ren's correction, approved by Ren): what a model lumps, no selection through it can separate; separating them takes a finer model, and whether that model is right is its fit to what matters, which remembering more does not supply. Equivariance under exchanging options is the neutrality condition of May (1952), and the tie is the Buridan symmetry. The earlier reading, that a further recorded relation such as an order of arrival parts a tie, is withdrawn."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Selection.lean",
   "aliases": [

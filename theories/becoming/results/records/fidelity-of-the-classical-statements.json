@@ -8,7 +8,7 @@
   "kind": "assessment",
   "status": "reviewed-scoped",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Over 270 條, the 中华本's 經 introduce fewer referents the Lean statement lacks than the canonical chapter's English clauses (means per 條 0.09 against 0.81; difference CI [-0.92, -0.54]) and fewer agents, and leave out fewer binders; LLM-coded, provisional.",
     "zh": "在 270 條上，中华本之经引入 Lean 陈述所没有之所指少于英文本之句（以條计之均值 0.09 对 0.81），施动者亦少，所漏变元亦少；大模型编码，暂定。"
@@ -57,8 +57,8 @@
     "zh": "主集之经之第二编码者与人工复核；F3、F4 与阅读试验；并在名表下之经上检验作者模型于己文之检出（在英文陈述上未见作者特有之短缺：fidelity-coders-on-own-and-other-texts）。受控英文之对照已运行（fidelity-under-one-discipline）。"
   },
   "correspondence": {
-    "en": "Board item FC1, on Ren's request to run the fidelity count; the scope was cut by his direction during the run. Reading (the AI's, D63): the classical statements are the more exact reading code of the two compared, not the best expression.",
-    "zh": "看板项 FC1，按 Ren 运行忠实之测之要求；范围在运行中按其指示收缩。读法（AI 的，D63）：所比二者中，古典之经是较精确之读码，不是最好之表达。"
+    "en": "Board item FC1, on Ren's request to run the fidelity count; the scope was cut by his direction during the run. Reading (D63): the classical statements are the more exact reading code of the two compared, not the best expression.",
+    "zh": "看板项 FC1，按 Ren 运行忠实之测之要求；范围在运行中按其指示收缩。读法（D63）：所比二者中，古典之经是较精确之读码，不是最好之表达。"
   },
   "canonical_source": "experiments/wenli-reading-transfer/FIDELITY-RESULTS.md",
   "aliases": [

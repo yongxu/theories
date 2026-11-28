@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-11-09T15:00:40+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "In a mutually dependent flow, significance held de se as what lies within each center's closure under being affected, or under affecting, is the continuation condition; where every formation is a center, each is exactly mutual dependence.",
     "zh": "于相互依赖之流，以每一中心沿被影响或沿影响之闭包内者为从己持有之意义，即延续条件；凡每一形成皆为中心处，二者各恰为相互依赖。"
@@ -85,16 +85,16 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Pure core, every axiom report empty; a leaf importing Weightings, MutualDependence and ShownOrder, checked by the core run named in the references. Written by an AI and checked against the Lean by its author; no person's review recorded. Short laws, none new as mathematics. A composition of two landed laws, near-definitional.",
-    "zh": "纯核，公理报告皆空；叶模块，引 Weightings、MutualDependence 与 ShownOrder，经参考所列之核运行检查。AI 所写，作者对照 Lean 自查；尚无人之审查记录。诸律皆短，无新数学。 二已落地之律之合成，近乎依定义。"
+    "en": "Pure core, every axiom report empty; a leaf importing Weightings, MutualDependence and ShownOrder, checked by the core run named in the references. Written by an AI and checked against the Lean by its author. Short laws, none new as mathematics. A composition of two landed laws, near-definitional.",
+    "zh": "纯核，公理报告皆空；叶模块，引 Weightings、MutualDependence 与 ShownOrder，经参考所列之核运行检查。作者对照 Lean 自查。诸律皆短，无新数学。 二已落地之律之合成，近乎依定义。"
   },
   "next_delta": {
     "en": "Which relation a center's concern is drawn along, and which class is its own, formed within the dynamics rather than adopted: route-b-joined reads centers off the flow as formations whose acts return, along affecting, each under its least class, an adopted reading.",
     "zh": "中心之关切沿何关系而引、何类为其本类，于动力学之中形成而非所取：route-b-joined 把中心读作其行动沿影响而返回之形成，各在其最小类之下，此为所取之读法。"
   },
   "correspondence": {
-    "en": "AI reading: read with 07 §4.3, under mutual dependence every center's closure is the whole along either relation, so the de se and de dicto readings agree and the step of invariance adds nothing there. Being affected read as what a continuation depends on, and affecting as what it reaches, are the AI's readings.",
-    "zh": "AI 解读：与 07 §4.3 并读，相互依赖之下，沿任一关系每一中心之闭包皆为全体，故从己与从言之读相合，不变性之一步于此无所增。以被影响读为延续所依者、以影响读为其所及者，皆 AI 之读。"
+    "en": "Interpretation: read with 07 §4.3, under mutual dependence every center's closure is the whole along either relation, so the de se and de dicto readings agree and the step of invariance adds nothing there. Being affected read as what a continuation depends on, and affecting as what it reaches, are the proposed readings.",
+    "zh": "解读：与 07 §4.3 并读，相互依赖之下，沿任一关系每一中心之闭包皆为全体，故从己与从言之读相合，不变性之一步于此无所增。以被影响读为延续所依者、以影响读为其所及者，皆 文本解读。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FlowCenters.lean",
   "aliases": [

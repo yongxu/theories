@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-21T15:22:57+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Under every course, guards decompose exactly; along some course they do not, and no rule on the separate keepabilities decides the joint one. No course leaving a part's guard decides neither renewal nor what the run does to others.",
     "zh": "在每条进程下，守卫恰好分解；沿某条进程则不，且没有作用于各自可保持性的规则决定联合的可保持性。没有进程离开一个部分的守卫，既不决定更新，也不决定运行对他者做了什么。"
@@ -119,7 +119,7 @@
   ],
   "validation_scope": {
     "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261019T064004.300228Z): the 40 declarations of Becoming.JointKeeping, 23 of them theorems, have empty axiom reports; the checker verifies core purity. Built in scratch by an Opus prover, reviewed by a separate Opus reviewer against the brief, fixed; author review in study section 193; not independently reviewed by a person. Becoming.KeepableStep's 11 declarations, 8 of them theorems, have empty axiom reports by receipt 20261121T133506.986317Z; written by an AI worker, read by AI readers who took no part.",
-    "zh": "Lean 4.29.1 合并检查器实查（回执 20261019T064004.300228Z）：Becoming.JointKeeping 的 40 项声明（23 项定理）公理报告为空；检查器并核对核心纯净。由一个 Opus 证明者在草稿中构建，由另一个 Opus 审查者依简报审查并修正；作者审查见研究第 193 节；未经人的独立审查。Becoming.KeepableStep 的 11 项声明（8 项定理）公理报告亦空，回执 20261121T133506.986317Z；AI 撰写，经未参与的 AI 读者审读。"
+    "zh": "Lean 4.29.1 合并检查器实查（回执 20261019T064004.300228Z）：Becoming.JointKeeping 的 40 项声明（23 项定理）公理报告为空；检查器并核对核心纯净。由一个 Opus 证明者在草稿中构建，由另一个 Opus 审查者依简报审查并修正；作者审查见研究第 193 节；未经人的独立审查。Becoming.KeepableStep 的 11 项声明（8 项定理）公理报告亦空，回执 20261121T133506.986317Z；经未参与撰写的 AI 读者审读。"
   },
   "next_delta": {
     "en": "Joint keeping over a horizon with the choices given by a law of exchange; fault tolerance joined to Becoming.FaultEnvelopes; an independent review.",

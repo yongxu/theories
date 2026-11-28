@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "以包含比较有它与无它的水平路径，部分扩大、缩小、保持不变或混合。每步给回不少于所取者不关闭，给予不多于所取者不打开；混合的部分不为包含定序，给它定序需要度量。",
     "en": "By inclusion of the level paths with it and with it withheld, a part widens, narrows, keeps the same or is mixed. Giving back at least what it takes at every step closes nothing, giving no more than it takes opens nothing; a mixed part is not ordered by inclusion, and ordering it needs a measure."
@@ -191,7 +191,7 @@
   },
   "correspondence": {
     "zh": "Ren 写道，生成的是“its existence creates more possibilities of becoming - more future, not less”，并说可以辨认三种动力学（“degenerative/neutral/generative”）。Ren 确认：一个将来保留另一个所有的并有所增加时更多；整体从不是任何中心对它的模型，以包含比较不许可强加的终结，许可它需要权衡的度量，那是另一个前提。读法（AI 的论证）：扩大读作生成的，缩小读作退化的，保持不变读作中性的；混合的部分说明这三种在包含之下不穷尽，这与 Ren 确认的第二项读法一致：给混合定序需要度量。比较的是哪些形成被接纳；Ren 也提到的更新能力与关系的丰富没有比较。读法与名称是 AI 的。",
-    "en": "Ren wrote that being generative is that “its existence creates more possibilities of becoming - more future, not less”, and that degenerative, neutral and generative dynamics can be identified (“degenerative/neutral/generative”). Ren confirmed that one future has more than another when it keeps everything the other has and adds some, and that the whole is never any center's model of it, so comparison by inclusion licenses no imposed ending; licensing one needs a measure that trades possibilities, a further premise. A reading (the AI's argument): widening reads as generative, narrowing as degenerative and keeping the same as neutral; the mixed case shows that the three are not exhaustive under inclusion, in line with Ren's second confirmed reading: ordering a mixed part needs a measure. What is compared is which formations are admitted; renewal capacity and richness of relations, which Ren also named, are not compared. The reading and the names are the AI's."
+    "en": "Ren wrote that being generative is that “its existence creates more possibilities of becoming - more future, not less”, and that degenerative, neutral and generative dynamics can be identified (“degenerative/neutral/generative”). Ren confirmed that one future has more than another when it keeps everything the other has and adds some, and that the whole is never any center's model of it, so comparison by inclusion licenses no imposed ending; licensing one needs a measure that trades possibilities, a further premise. A reading (the argument here): widening reads as generative, narrowing as degenerative and keeping the same as neutral; the mixed case shows that the three are not exhaustive under inclusion, in line with Ren's second confirmed reading: ordering a mixed part needs a measure. What is compared is which formations are admitted; renewal capacity and richness of relations, which Ren also named, are not compared. The reading and the names are the AI's."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Admission.lean",
   "aliases": [

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-10-28T11:50:13+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Retaining and releasing a coupling under one event law have the same marginal possibilities, while retaining keeps every joint bundle and adds the full one: under C, comparing them needs relational information, since every irreflexive comparison of a summary the marginals determine fails C.",
     "zh": "同一事件法则下，保留与解除耦合有相同的单项可能性，而保留保持每个共同组合并新增完整组合：在 C 之下，比较它们需要关系信息，因为对由单项可能性决定的摘要所作的每个非自反比较都不满足 C。"
@@ -133,8 +133,8 @@
     "zh": "在 World 模型的一个网上作同样的区分：一个耦合，其保留保持并新增共同组合，并写明该能力的活的内容、实际的转化损失与适用的比较。"
   },
   "correspondence": {
-    "zh": "先有同一展开中耦合关系的保留与解除，左／右是其中分化的位置。两种做法之框架上的实现读作实际成立的共同能力，而非所有未来结果已经发生（AI 的读法）。形式组合在同一框架上把激活法则的输出直接作为 C 的输入（核心 Bundles 模块）；并未导入一般实践判断或 AI 方向模块。",
-    "en": "Retention and release concern a coupling within one unfolding; left and right are differentiated positions within it. Realization on the regimes' frame reads an actually present joint capacity, not all future outcomes having happened (an AI reading). The formal composition uses the activation law's output directly as the input to C on the same frame (the core Bundles module); it does not import the general practical-judgment or AI-direction modules."
+    "zh": "先有同一展开中耦合关系的保留与解除，左／右是其中分化的位置。两种做法之框架上的实现读作实际成立的共同能力，而非所有未来结果已经发生（此处的读法）。形式组合在同一框架上把激活法则的输出直接作为 C 的输入（核心 Bundles 模块）；并未导入一般实践判断或 AI 方向模块。",
+    "en": "Retention and release concern a coupling within one unfolding; left and right are differentiated positions within it. Realization on the regimes' frame reads an actually present joint capacity, not all future outcomes having happened (an interpretation). The formal composition uses the activation law's output directly as the input to C on the same frame (the core Bundles module); it does not import the general practical-judgment or AI-direction modules."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Bundles.lean",
   "aliases": [

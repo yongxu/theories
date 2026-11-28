@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-11-09T16:28:51+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A line's standing late tells readings apart only by what their acts do within its coupling closure. In a witness where nothing comes back a line clearing a dweller's habitat persists as a sparing one does, an overdrawing one ends; where the dweller renews the source, the clearing line ends with it.",
     "zh": "系之晚立只以诸读法之举在其耦合闭包内所为分之。见证中，无所返处，清栖者之栖地之系与留之系同存续，透支之系终；栖者续此系之源处，清之系与之同终。"
@@ -180,16 +180,16 @@
     "discrete-steps"
   ],
   "validation_scope": {
-    "en": "Pure core, axiom report empty; a leaf. The law is act_courses_unselected_throughout with standing late as the selection, near-definitional; the witness has finitely many relata, balance and the lines' fates proved for all steps, every premise of the law discharged. Written by an AI; readers of two other models read it cold (READER); no human audit.",
-    "zh": "纯核心，公理报告为空；叶模块。此律为以晚立为选择之 act_courses_unselected_throughout，近于定义；见证之关系项有限，平衡与诸系之终存证于每一步，此律诸前提皆证。AI 所写；另两模型之读者冷读（READER）；无人类审计。"
+    "en": "Pure core, axiom report empty; a leaf. The law is act_courses_unselected_throughout with standing late as the selection, near-definitional; the witness has finitely many relata, balance and the lines' fates proved for all steps, every premise of the law discharged. Written by an AI; readers of two other models read it cold (READER).",
+    "zh": "纯核心，公理报告为空；叶模块。此律为以晚立为选择之 act_courses_unselected_throughout，近于定义；见证之关系项有限，平衡与诸系之终存证于每一步，此律诸前提皆证。另两模型之读者冷读（READER）。"
   },
   "next_delta": {
     "en": "Several lines carrying different readings under selection by share, read off the course, joined to RuleShaping's counts; and readings that vary along descent, so that which readings arise is on the model with which persist.",
     "zh": "携不同读法之诸系受份额之选择、读自其程，并接 RuleShaping 之计数；及沿传承而变之读法，使何种读法生与何种存续同在模型之上。"
   },
   "correspondence": {
-    "en": "Reading (the AI's, from its knowledge): a trait whose content leaves the bearer's fitness unchanged has no covariance with it (Price 1970); a cost borne beyond the bearer's coupling is an externality the bearer's own persistence does not register (Pigou 1920); where the cost returns through the bearer's own source, it is the tragedy of the commons read on one line (Hardin 1968).",
-    "zh": "解读（AI 据其知识）：内容不改承载者适应度之性状与之无协方差（Price 1970）；承载者耦合之外所承之代价为外部性，承载者自身之存续不记之（Pigou 1920）；代价经承载者自身之源返回处，即在一系上所读之公地悲剧（Hardin 1968）。"
+    "en": "Reading (from recollection): a trait whose content leaves the bearer's fitness unchanged has no covariance with it (Price 1970); a cost borne beyond the bearer's coupling is an externality the bearer's own persistence does not register (Pigou 1920); where the cost returns through the bearer's own source, it is the tragedy of the commons read on one line (Hardin 1968).",
+    "zh": "解读（凭记忆）：内容不改承载者适应度之性状与之无协方差（Price 1970）；承载者耦合之外所承之代价为外部性，承载者自身之存续不记之（Pigou 1920）；代价经承载者自身之源返回处，即在一系上所读之公地悲剧（Hardin 1968）。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingsPersist.lean",
   "aliases": [

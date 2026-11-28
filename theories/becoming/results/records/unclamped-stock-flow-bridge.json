@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-23T13:18:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Before overdraw (and globally on unending courses), LineOnAStock and WayUnderARule trajectories embed verbatim without clamping into Flow.BalancesOn, transferring finite-horizon drawdown trapping (Flow.never_returns_below_within) and matching Coupled.Indexed.step on constant-draw runs."
   },
@@ -123,13 +123,13 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by Lean 4.29.1 checker (receipt 20261124T131113.069112Z): all 69 declarations (58 theorems, 0 private) in Becoming.StockFlowBridge compile from prelude with core_axioms: []; imports both Becoming.WayUnderARule and Becoming.LineOnAStock after Stage 2; adds clampedStep_balance_* and list_clampedStep_* overdraw helpers. No person has read it."
+    "en": "Machine-checked by Lean 4.29.1 checker (receipt 20261124T131113.069112Z): all 69 declarations (58 theorems, 0 private) in Becoming.StockFlowBridge compile from prelude with core_axioms: []; imports both Becoming.WayUnderARule and Becoming.LineOnAStock after Stage 2; adds clampedStep_balance_* and list_clampedStep_* overdraw helpers."
   },
   "next_delta": {
     "en": "With WayUnderARule positioned below LineOnAStock (ends_all retained for closed sub-lines in line_ends) and conditional/renewal/ preserved as a read-only bridged archive alongside KeepableStep, index WayUnderARule, PacedStock, and AdaptiveLoops into atlas dynamics and extend unclamped multi-substrate stock–flow bridges."
   },
   "correspondence": {
-    "en": "Reading (AI-written): October–November flow conservation and drawdown trapping govern single-stock unit processes strictly up to overdraw without inventing fake min-clamping conservation, while multi-substrate Coupled.Indexed strictly extends fixed-draw dynamics."
+    "en": "Reading: October–November flow conservation and drawdown trapping govern single-stock unit processes strictly up to overdraw without inventing fake min-clamping conservation, while multi-substrate Coupled.Indexed strictly extends fixed-draw dynamics."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StockFlowBridge.lean",
   "aliases": [

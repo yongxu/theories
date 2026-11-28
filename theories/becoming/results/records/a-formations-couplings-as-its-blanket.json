@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-01T04:52:47+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A formation's couplings make any model they feed a blanketed agent; degenerate readings refute no determined family, sparse ones fixed apart can fail on one run; there, step external, its level is internal to a law determined part by part exactly where level, what couples in and act fix the next.",
     "zh": "一形成之耦合使以之为食之任一模型成毯化之主体；退化之读不驳律确定之族，独立而定之稀疏之读可为一运行所驳；于此，步为外部，其层级为某逐部分确定之律之内部，恰当层级、耦合入者与作为逐对定其次。"
@@ -367,16 +367,16 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Pure core, every axiom report empty (receipt 20261123T234229.023849Z): Becoming.BlanketCouplings (74 theorems in 147 declarations) imports Blanket, Histories, IdentificationRuns, and OpenComposition (via Option 2 B4-B5 bridges), with Wave U2 diff audit (00113d4b: PASS); no person's review recorded.",
-    "zh": "纯核，公理报告皆空（回执 20261123T234229.023849Z）：Becoming.BlanketCouplings（74 条定理，147 项声明）引 Blanket、Histories、IdentificationRuns 与 OpenComposition（经方案 2 B4-B5 桥），经 Wave U2 差异审计（00113d4b: PASS）；尚无人审之记录。"
+    "en": "Pure core, every axiom report empty (receipt 20261123T234229.023849Z): Becoming.BlanketCouplings (74 theorems in 147 declarations) imports Blanket, Histories, IdentificationRuns, and OpenComposition (via Option 2 B4-B5 bridges), with Wave U2 diff audit (00113d4b: PASS).",
+    "zh": "纯核，公理报告皆空（回执 20261123T234229.023849Z）：Becoming.BlanketCouplings（74 条定理，147 项声明）引 Blanket、Histories、IdentificationRuns 与 OpenComposition（经方案 2 B4-B5 桥），经 Wave U2 差异审计（00113d4b: PASS）。"
   },
   "next_delta": {
     "en": "A formation's records other than its level as the internal part of a blanketed law; its level as that part across a family of runs, where the world's half is a condition, or along one run without functions given; a blanketed law for a family consistent part by part, with a choice at the readings no course shows; review by a person.",
     "zh": "形成之层级以外之记录为毯化之律之内部部分；其层级于一族运行（世界之半为条件）、或沿一运行而无所给之函数，为此部分；逐部分一致之族之毯化之律（于无历程所示之读择之）；人之审查。"
   },
   "correspondence": {
-    "en": "The principle defines a thing by its Markov blanket (Friston 2013, 2019; Kirchhoff and others 2018). That a blanket depends on how a partition is read is argued in words: Pearl's blankets, fixed within a model, against Friston's, read as a thing's boundary (Bruineberg, Dołęga, Dewhurst and Baltieri 2022). Wider: a formalism for any domain explains life and mind less than claimed (Raja and others 2021); statistical and dynamical blankets differ (Biehl, Pollock and Kanai 2021); its proponents concede the existence claim is not strictly falsifiable (Ramstead and others 2023). The coupling form is the deterministic time-unrolled blanket (Virgo, Rosas and Biehl 2022), which compares courses from one start, so a single run constrains nothing under it; a single run can refute a law the same at every step on the agent's side, which that blanket does not require, read by a partition fixed apart (ReadsExternal, of Hexagram.runsOrder_reads' kind; for a formation's level, PhasedDrain). The level's condition is the elementary one for one trajectory of a time-invariant deterministic state machine, here on the World's exchange. AI reading: which blanket a thing has is how its parts are read.",
-    "zh": "原理以马尔可夫毯定一物（Friston 2013、2019；Kirchhoff 等 2018）。毯依分之读法，已以言论之：Pearl 之毯定于模型之内，与 Friston 之毯读为物之界相对（Bruineberg、Dołęga、Dewhurst、Baltieri 2022）。更广：适用于任何领域之形式，于生命与心智所释较所称为少（Raja 等 2021）；统计与动力之毯不同（Biehl、Pollock、Kanai 2021）；倡之者认存在之主张严格言之不可证伪（Ramstead 等 2023）。耦合之形即确定之时间展开之毯（Virgo、Rosas、Biehl 2022），其比较同一起点之诸历程，故其下单一运行无所约束；而单一运行可驳主体一侧每步皆同（该毯不要求此）、以独立而定之分读之之律（ReadsExternal，与 Hexagram.runsOrder_reads 同类；形成之层级则 PhasedDrain）。层级之条件即单一轨迹合于时不变确定状态机之初等条件，此处陈于世界之交换。AI 之读：物有何毯，在其诸部分如何读。"
+    "en": "The principle defines a thing by its Markov blanket (Friston 2013, 2019; Kirchhoff and others 2018). That a blanket depends on how a partition is read is argued in words: Pearl's blankets, fixed within a model, against Friston's, read as a thing's boundary (Bruineberg, Dołęga, Dewhurst and Baltieri 2022). Wider: a formalism for any domain explains life and mind less than claimed (Raja and others 2021); statistical and dynamical blankets differ (Biehl, Pollock and Kanai 2021); its proponents concede the existence claim is not strictly falsifiable (Ramstead and others 2023). The coupling form is the deterministic time-unrolled blanket (Virgo, Rosas and Biehl 2022), which compares courses from one start, so a single run constrains nothing under it; a single run can refute a law the same at every step on the agent's side, which that blanket does not require, read by a partition fixed apart (ReadsExternal, of Hexagram.runsOrder_reads' kind; for a formation's level, PhasedDrain). The level's condition is the elementary one for one trajectory of a time-invariant deterministic state machine, here on the World's exchange. Interpretation: which blanket a thing has is how its parts are read.",
+    "zh": "原理以马尔可夫毯定一物（Friston 2013、2019；Kirchhoff 等 2018）。毯依分之读法，已以言论之：Pearl 之毯定于模型之内，与 Friston 之毯读为物之界相对（Bruineberg、Dołęga、Dewhurst、Baltieri 2022）。更广：适用于任何领域之形式，于生命与心智所释较所称为少（Raja 等 2021）；统计与动力之毯不同（Biehl、Pollock、Kanai 2021）；倡之者认存在之主张严格言之不可证伪（Ramstead 等 2023）。耦合之形即确定之时间展开之毯（Virgo、Rosas、Biehl 2022），其比较同一起点之诸历程，故其下单一运行无所约束；而单一运行可驳主体一侧每步皆同（该毯不要求此）、以独立而定之分读之之律（ReadsExternal，与 Hexagram.runsOrder_reads 同类；形成之层级则 PhasedDrain）。层级之条件即单一轨迹合于时不变确定状态机之初等条件，此处陈于世界之交换。文本解读：物有何毯，在其诸部分如何读。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BlanketCouplings.lean",
   "aliases": [

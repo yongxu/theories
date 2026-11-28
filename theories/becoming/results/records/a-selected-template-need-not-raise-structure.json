@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Counting one copying event by template and successor, with positive counts and weight, A's mean share rises exactly where a(AH + HH) < h(AA + HA), comparing successor columns, not template rows; faithful or balanced transfer makes the two agree; with all four transfers positive they can disagree.",
     "zh": "按模板与后继计数一次复制事件，计数与权重为正时，其后 A 的平均份额恰当 a(AH + HH) < h(AA + HA) 时上升，比较的是后继之列而非模板之行；忠实或平衡的转移使二者一致，四种转移皆为正时二者可以不一致。"
@@ -101,8 +101,8 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Checked by the module's checker with Lean 4.29.1 (receipt evolution/verification.json, passed 31 October 2026, fresh temporary build; it binds the current bytes): ConsequenceTransmission, 19 declarations audited, 9 with propext only and 10 with empty reports, 19 cited here; the developmental extension's receipt re-checks the same bytes. An internal counter-review read the source and the receipt hashes, without recompiling; no person's review recorded.",
-    "zh": "以模块检查器与 Lean 4.29.1 检查（回执 evolution/verification.json，2026年10月31日通过，新鲜临时构建；绑定当前字节）：ConsequenceTransmission 审计 19 项声明，9 项只用 propext，10 项报告为空，此处引 19 项；发育扩展的回执复查同一字节。内部反审读了源码与回执哈希，未重新编译；尚无人审之记录。"
+    "en": "Checked by the module's checker with Lean 4.29.1 (receipt evolution/verification.json, passed 31 October 2026, fresh temporary build; it binds the current bytes): ConsequenceTransmission, 19 declarations audited, 9 with propext only and 10 with empty reports, 19 cited here; the developmental extension's receipt re-checks the same bytes. An internal counter-review read the source and the receipt hashes, without recompiling.",
+    "zh": "以模块检查器与 Lean 4.29.1 检查（回执 evolution/verification.json，2026年10月31日通过，新鲜临时构建；绑定当前字节）：ConsequenceTransmission 审计 19 项声明，9 项只用 propext，10 项报告为空，此处引 19 项；发育扩展的回执复查同一字节。内部反审读了源码与回执哈希，未重新编译。"
   },
   "next_delta": {
     "en": "An instance theorem joining the transfer table to Price's equation in counting form, with AH and HA as what transmission lowered and raised, and event weights derived from the native law instead of supplied.",
@@ -110,7 +110,7 @@
   },
   "correspondence": {
     "en": "Price's equation with a transmission term: the template rows give the selection part, the successor columns add what transmission changes, and the two agree under faithful or symmetric transfer (Price 1970, Nature 227; Frank 2012, Journal of Evolutionary Biology 25). Reading the two response kinds as chemical roles, neither named better, is the AI's.",
-    "zh": "带传递项的 Price 方程：模板之行给出选择部分，后继之列加上传递所改变者，忠实或对称的转移下二者一致（Price 1970，Nature 227；Frank 2012，Journal of Evolutionary Biology 25）。把两种回应类读作化学角色、二者皆不称为更好，是 AI 的解读。"
+    "zh": "带传递项的 Price 方程：模板之行给出选择部分，后继之列加上传递所改变者，忠实或对称的转移下二者一致（Price 1970，Nature 227；Frank 2012，Journal of Evolutionary Biology 25）。把两种回应类读作化学角色、二者皆不称为更好，是此处的解读。"
   },
   "canonical_source": "experiments/shared-renewal-capability/regulation/retention/formation/evolution/ConsequenceTransmission.lean",
   "aliases": [

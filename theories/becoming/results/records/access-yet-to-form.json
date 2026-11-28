@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F22",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "With the route fixed, two configurations of the access model give every finite word the same feasibility exactly where they agree in occupancy on the permitted supports; a history can form one alike to the clear configuration in old observation and active view, told apart by a newly permitted probe.",
     "zh": "路线固定时，存取模型的两个构形使每个有限词的可行性相同，恰当其占用在每个许可的支撑上一致；一段历史可形成一个在旧观察下与当前视图中都与空构形无别的构形，而新许可的探测把它们分开。"
@@ -87,8 +87,8 @@
     "zh": "在核心的过程上陈述许可集合如何改变，使当前视图须保留者由仍可形成的存取关系读出。"
   },
   "correspondence": {
-    "en": "Refining an abstraction when a newly relevant distinction appears is counterexample-guided abstraction refinement (Clarke, Grumberg, Jha, Lu and Veith 2000). Reading a growing permitted set as access yet to form is the AI's reading.",
-    "zh": "新相关的区分出现时细化抽象，即反例引导的抽象细化（Clarke、Grumberg、Jha、Lu 与 Veith 2000）。把扩大的许可集合读作尚待形成的存取，是 AI 的读法。"
+    "en": "Refining an abstraction when a newly relevant distinction appears is counterexample-guided abstraction refinement (Clarke, Grumberg, Jha, Lu and Veith 2000). Reading a growing permitted set as access yet to form is the proposed reading.",
+    "zh": "新相关的区分出现时细化抽象，即反例引导的抽象细化（Clarke、Grumberg、Jha、Lu 与 Veith 2000）。把扩大的许可集合读作尚待形成的存取，是此处的读法。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ReconfigurableSupportLogic.lean",
   "aliases": [

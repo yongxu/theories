@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-28T12:29:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Transmission is inheritance with the need within a bound, a law of how dependence forms at coming to stand. Under balance and inheritance descent forms no new dependence, and the evolution bounds need transmission only at the descent they use, and there only from some supported giver.",
     "zh": "传递是承继加所需之界，是开始作为条件而在之时依存怎样形成的规律。在平衡与承继之下经世系不形成新的依存，演化的界只在所用的那一次世系上需要传递，且只需某个被支持的给予者。"
@@ -239,8 +239,8 @@
     "zh": "把所需与取走和给予的量联系起来，使后代所需超出给予者的界 δ 从流所取与所给中读出，而不是给定。"
   },
   "correspondence": {
-    "en": "Provenance: Ren's ‘move towards 100%’ of 12 October 2026 and the open step of deriving transmission, until then a premise, from how dependence forms. Reading (an AI reading, D31, adopted on Ren's delegation): transmission is not an extra assumption about the whole but a law of how dependence forms at one descent; it lets descent vary a need without adding what is depended on, so young coming to depend on their parents through descent is outside it, a matter of correspondence. The world's Transmitting (every giver) is kept rather than weakened to TransmitsFromSome (some supported giver), which is stated as the weaker law where it binds (D31, Ren's delegation the provenance). The names (InheritsAt, NeedsWithinAt, TransmitsFromSome and others) are an AI wording. See the integration document §105.",
-    "zh": "来源：Ren 于 2026 年 10 月 12 日的 ‘move towards 100%’，以及把此前作为前提的传递从依存如何形成中推出这一未竟步骤。读法（AI 的读法，D31，依 Ren 的授权采用）：传递不是关于整体的额外假定，而是依存在一次世系上怎样形成的规律；它让世系改变所需，不增加所依存者，所以幼者经世系而依存亲代在它之外，属于对应问题。世界的 Transmitting（每个给予者）保留，不弱化为 TransmitsFromSome（某个被支持的给予者），后者作为在其起约束处的较弱规律陈述（D31，以 Ren 的授权为来源）。名称（InheritsAt、NeedsWithinAt、TransmitsFromSome 等）是 AI 的表述。见整合文档第 105 节。"
+    "en": "Provenance: Ren's ‘move towards 100%’ of 12 October 2026 and the open step of deriving transmission, until then a premise, from how dependence forms. Reading (D31, adopted on Ren's delegation): transmission is not an extra assumption about the whole but a law of how dependence forms at one descent; it lets descent vary a need without adding what is depended on, so young coming to depend on their parents through descent is outside it, a matter of correspondence. The world's Transmitting (every giver) is kept rather than weakened to TransmitsFromSome (some supported giver), which is stated as the weaker law where it binds (D31, Ren's delegation the provenance). The names (InheritsAt, NeedsWithinAt, TransmitsFromSome and others) are an AI wording. See the integration document §105.",
+    "zh": "来源：Ren 于 2026 年 10 月 12 日的 ‘move towards 100%’，以及把此前作为前提的传递从依存如何形成中推出这一未竟步骤。读法（D31，依 Ren 的授权采用）：传递不是关于整体的额外假定，而是依存在一次世系上怎样形成的规律；它让世系改变所需，不增加所依存者，所以幼者经世系而依存亲代在它之外，属于对应问题。世界的 Transmitting（每个给予者）保留，不弱化为 TransmitsFromSome（某个被支持的给予者），后者作为在其起约束处的较弱规律陈述（D31，以 Ren 的授权为来源）。名称（InheritsAt、NeedsWithinAt、TransmitsFromSome 等）是 AI 的表述。见整合文档第 105 节。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Transmission.lean",
   "aliases": [

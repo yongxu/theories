@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-20T15:52:03+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "For groups of any sizes the selection term divides into the groups' own terms and the term of their means; groups alike in mean leave selection within alone, so the next generation's listing fixes the next step's among-group part, which ending can use up.",
     "zh": "对大小任意的组，选择项分为各组自身之项与其均值之项；各组均值相同时只剩组内选择，故下一代的列法决定下一步的组间部分，而终止可能将其耗尽。"
@@ -156,8 +156,8 @@
     "zh": "混合建立的组（聚合低于一）；跨组不精确的传递；Fisher 定理的加性部分；独立审查。"
   },
   "correspondence": {
-    "en": "The multilevel Price equation with unequal group sizes (Price 1972; Hamilton 1975; Okasha 2006, MLS1): the whole's covariance is the size-weighted mean within-group covariance plus the covariance of group means; contextual analysis reads each member by its group's mean (Heisler and Damuth 1987). Selection among groups needs variance among groups, which group formation must regenerate (the haystack model, Maynard Smith 1964; trait groups, Wilson 1975). Readings (the AI's): what among-group selection acts on is used up by it unless descent keeps groups apart.",
-    "zh": "组大小不等的多层 Price 方程（Price 1972；Hamilton 1975；Okasha 2006，MLS1）：整体协方差是以大小加权的组内协方差均值加上组均值的协方差；情境分析以组均值读每个成员（Heisler 与 Damuth 1987）。组间选择需要组间差异，须由组的形成重新产生（干草堆模型，Maynard Smith 1964；性状组，Wilson 1975）。读法（AI 的）：组间选择所作用的差异会被它耗尽，除非世系使各组保持分开。"
+    "en": "The multilevel Price equation with unequal group sizes (Price 1972; Hamilton 1975; Okasha 2006, MLS1): the whole's covariance is the size-weighted mean within-group covariance plus the covariance of group means; contextual analysis reads each member by its group's mean (Heisler and Damuth 1987). Selection among groups needs variance among groups, which group formation must regenerate (the haystack model, Maynard Smith 1964; trait groups, Wilson 1975). Readings: what among-group selection acts on is used up by it unless descent keeps groups apart.",
+    "zh": "组大小不等的多层 Price 方程（Price 1972；Hamilton 1975；Okasha 2006，MLS1）：整体协方差是以大小加权的组内协方差均值加上组均值的协方差；情境分析以组均值读每个成员（Heisler 与 Damuth 1987）。组间选择需要组间差异，须由组的形成重新产生（干草堆模型，Maynard Smith 1964；性状组，Wilson 1975）。读法：组间选择所作用的差异会被它耗尽，除非世系使各组保持分开。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionLevels.lean",
   "aliases": [

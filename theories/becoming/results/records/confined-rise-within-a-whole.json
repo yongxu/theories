@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-22T14:24:32+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A lineage confined to a whole's conditions in excess has no member once they end, whatever selection within raised; selection within a whole founded uniform needs variation arisen in it; where next founders carry their founder's value, selection among wholes decides the rise.",
     "zh": "局限于过度之整体条件的世系在其终结后不再有成员，无论组内选择抬高了什么；由均匀者奠基的整体内的选择需要在其中产生的变异；下一批奠基者携带原奠基者之值时，由整体间选择决定是否上升。"
@@ -149,8 +149,8 @@
     "zh": "由多个部分奠基的整体（聚合低于一）；整体之规则移除部分；部分如何初次成为一体；人的审查。"
   },
   "correspondence": {
-    "en": "Buss 1987 and Michod 1999 (with Michod and Roze 2001) read the transitions in individuality through selection within and among organisms: a single-cell bottleneck (Grosberg and Strathmann 1998) reduces variation within, a sequestered germ line reduces the within-organism change in what founding transmits, and within-organism selection enters the organism level as transmission bias (the transmission term of Price 1970, 1972). Aktipis et al. 2015 read cancer as cheating on the foundations of multicellular cooperation; Metzger et al. 2015 report transmissible cancers. Readings (the AI's): ConfinedRise as cancer, Sequestered as a germ line where it does not vary, Founded with one founder as the bottleneck, a rise whose confinement fails as a transmissible cancer.",
-    "zh": "Buss 1987 与 Michod 1999（及 Michod 与 Roze 2001）经由生物体内与生物体间的选择读个体性转变：单细胞瓶颈（Grosberg 与 Strathmann 1998）减少体内变异，隔离的生殖系减少奠基所传递者中的体内变化，体内选择以传递偏差（Price 1970、1972 的传递项）进入生物体层面。Aktipis 等 2015 把癌读作对多细胞合作之基础的欺骗；Metzger 等 2015 报告可传播的癌。读法（AI 的）：ConfinedRise 读作癌，Sequestered 读作不变异时的生殖系，单个奠基者的 Founded 读作瓶颈，局限失败的上升读作可传播的癌。"
+    "en": "Buss 1987 and Michod 1999 (with Michod and Roze 2001) read the transitions in individuality through selection within and among organisms: a single-cell bottleneck (Grosberg and Strathmann 1998) reduces variation within, a sequestered germ line reduces the within-organism change in what founding transmits, and within-organism selection enters the organism level as transmission bias (the transmission term of Price 1970, 1972). Aktipis et al. 2015 read cancer as cheating on the foundations of multicellular cooperation; Metzger et al. 2015 report transmissible cancers. Readings: ConfinedRise as cancer, Sequestered as a germ line where it does not vary, Founded with one founder as the bottleneck, a rise whose confinement fails as a transmissible cancer.",
+    "zh": "Buss 1987 与 Michod 1999（及 Michod 与 Roze 2001）经由生物体内与生物体间的选择读个体性转变：单细胞瓶颈（Grosberg 与 Strathmann 1998）减少体内变异，隔离的生殖系减少奠基所传递者中的体内变化，体内选择以传递偏差（Price 1970、1972 的传递项）进入生物体层面。Aktipis 等 2015 把癌读作对多细胞合作之基础的欺骗；Metzger 等 2015 报告可传播的癌。读法：ConfinedRise 读作癌，Sequestered 读作不变异时的生殖系，单个奠基者的 Founded 读作瓶颈，局限失败的上升读作可传播的癌。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Founding.lean",
   "aliases": [

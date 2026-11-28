@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F09",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "In a declared joint history of contact, ingestion, transit, acquisition and withdrawal, two histories from one state can end with equal current conditions and used work yet differ in withdrawal, and equal whole-organ burden can carry different signals: the response follows relations the totals omit.",
     "zh": "在所声明的接触、摄入、转运、取得与撤回的联合历史中，由同一状态出发的两段历史可终于相同的当前条件与已用功而撤回不同；相同的整器官负荷可承载不同的信号：回应随总量所略去的关系而定。"
@@ -86,8 +86,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Checked by the module's checker with Lean 4.30.0-rc2 and pinned Mathlib (receipt 20261007T222003.863783Z, the same bytes as organized-scale-verification.json; it binds the current bytes): OrganizedScaleLoop, 26 theorems audited, 12 cited here, with 77 inherited audits replayed. The study records a counter-review by the same author, not independent; no person's review recorded.",
-    "zh": "以模块检查器与 Lean 4.30.0-rc2 及固定 Mathlib 检查（回执 20261007T222003.863783Z，与 organized-scale-verification.json 字节相同；绑定当前字节）：OrganizedScaleLoop 审计 26 条定理，此处引 12 条，并重放 77 项继承审计。研究记有同一作者的反审，非独立；尚无人审之记录。"
+    "en": "Checked by the module's checker with Lean 4.30.0-rc2 and pinned Mathlib (receipt 20261007T222003.863783Z, the same bytes as organized-scale-verification.json; it binds the current bytes): OrganizedScaleLoop, 26 theorems audited, 12 cited here, with 77 inherited audits replayed. The study records a counter-review by the same author, not independent.",
+    "zh": "以模块检查器与 Lean 4.30.0-rc2 及固定 Mathlib 检查（回执 20261007T222003.863783Z，与 organized-scale-verification.json 字节相同；绑定当前字节）：OrganizedScaleLoop 审计 26 条定理，此处引 12 条，并重放 77 项继承审计。研究记有同一作者的反审，非独立。"
   },
   "next_delta": {
     "en": "In one preparation, measure regional physiology, signalling, retained change, movement and later microbial conditions, and compare a current-total model, a model without acquired history and one keeping it, with matched capacity and held-out interventions.",
@@ -95,7 +95,7 @@
   },
   "correspondence": {
     "en": "Learned pathogen avoidance in C. elegans after intestinal distention, through intestinal and sensory interventions (Filipowicz, Lalsiamthara and Aballay 2021, eLife 10), and a sensorimotor circuit carrying it to movement (Filipowicz, Lalsiamthara and Aballay 2022) constrain separate links; the model's three unit-gain stages, retention law and draws are not theirs. Reading retention as a material effect within the body is the AI's.",
-    "zh": "秀丽隐杆线虫肠扩张后习得的病原回避，经肠与感觉的干预（Filipowicz、Lalsiamthara 与 Aballay 2021，eLife 10），以及把它带到运动的感觉运动回路（Filipowicz、Lalsiamthara 与 Aballay 2022），约束各别的环节；模型的三个单位增益阶段、保留律与取用不出自它们。把保留读作体内的物质效应，是 AI 的解读。"
+    "zh": "秀丽隐杆线虫肠扩张后习得的病原回避，经肠与感觉的干预（Filipowicz、Lalsiamthara 与 Aballay 2021，eLife 10），以及把它带到运动的感觉运动回路（Filipowicz、Lalsiamthara 与 Aballay 2022），约束各别的环节；模型的三个单位增益阶段、保留律与取用不出自它们。把保留读作体内的物质效应，是此处的解读。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/OrganizedScaleLoop.lean",
   "aliases": [

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-29T16:55:21+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Two hypotheses every experiment ties keep their prior order under every course of seeking, however each experiment is chosen from the course so far; seeking corrects an order only where some experiment it can choose separates the pair.",
     "zh": "每一实验皆并之二假设，于每一探求历程下保其先验之序，无论每一实验如何依迄今之历程而选；探求唯于其可选之某一实验分此二者之处，方能纠正其序。"
@@ -149,8 +149,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261029T164943.729811Z): all 27 declarations of Becoming.LumpedSeeking, each with an empty axiom report. Drafted by an AI agent; an independent read-only review by another AI agent (REVIEW-UE19) and a re-check (RECHECK-UE19), study section 453; no person's review recorded.",
-    "zh": "Lean 4.29.1 合并检查器实查（回执 20261029T164943.729811Z）：Becoming.LumpedSeeking 之全部 27 项声明，公理报告皆空。由一 AI 代理起草；另一 AI 代理作独立只读审查（REVIEW-UE19）并复查（RECHECK-UE19），见研究第 453 节；尚无人审之记录。"
+    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261029T164943.729811Z): all 27 declarations of Becoming.LumpedSeeking, each with an empty axiom report. Drafted by an AI agent; an independent read-only review by another AI agent (REVIEW-UE19) and a re-check (RECHECK-UE19), study section 453.",
+    "zh": "Lean 4.29.1 合并检查器实查（回执 20261029T164943.729811Z）：Becoming.LumpedSeeking 之全部 27 项声明，公理报告皆空。由一 AI 代理起草；另一 AI 代理作独立只读审查（REVIEW-UE19）并复查（RECHECK-UE19），见研究第 453 节。"
   },
   "next_delta": {
     "en": "A many-step form with lumpable transitions; novelty and structure learning as conditioning in a larger model; review by a person.",

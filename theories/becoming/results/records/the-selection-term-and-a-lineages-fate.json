@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-01T11:06:48+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A common shift of offspring numbers keeps the selection term, so in a horizon two fates can share the terms; unboundedly many positive terms, or one with exact transmission after it, force going on. Where listed offspring continue their parents, a cohort degenerates only if a later one is empty.",
     "zh": "后代数的共同平移不改变真正的选择项，故在视界之内两种命运可共有同一组项；在无界多步为正的项，或一个正项加上其后的精确传递，迫使延续。在所列后代于粗线上延续其亲代的世系上，一代退化仅当其后某代为空。"
@@ -533,8 +533,8 @@
     "zh": "在按地图之域读的 Descended 进程上，给出每个至视界的项进程的两种命运；并把自杀见证接到一个汲取超出族之门控更新的量上，使经汲取的终结与同一世系上的选择相遇。"
   },
   "correspondence": {
-    "en": "Price's equation (Price 1970) and Fisher's fundamental theorem in its exact case (Fisher 1930) supply the selection term these laws read. The laws state, in counts and on the map's regions, the classical distinction between relative and absolute fitness: the term reads how offspring numbers differ, not how many there are, which decides persistence; its classical cases are evolutionary rescue and evolutionary suicide, or Darwinian extinction. Readings (the AI's): the regions on lineages are demographic, so a lineage whose descendants all change kind ends at the kind grain while descent goes on, which is pseudo-extinction; selection decides what rises among the members, not whether any go on.",
-    "zh": "Price 方程（Price 1970）与 Fisher 基本定理的精确情形（Fisher 1930）给出这些律所读的选择项。这些律以计数、在地图之域上陈述相对与绝对适应度的经典区分：项读后代数如何不同，不读其多少，而后者决定存续；其经典情形是演化救援与演化自杀（达尔文式灭绝）。读法（AI 的）：世系上的域是人口学的，故后裔皆改变种类的世系在种类粒度上终结而世系继续，即伪灭绝；选择决定成员之中何者上升，不决定是否有成员延续。"
+    "en": "Price's equation (Price 1970) and Fisher's fundamental theorem in its exact case (Fisher 1930) supply the selection term these laws read. The laws state, in counts and on the map's regions, the classical distinction between relative and absolute fitness: the term reads how offspring numbers differ, not how many there are, which decides persistence; its classical cases are evolutionary rescue and evolutionary suicide, or Darwinian extinction. Readings: the regions on lineages are demographic, so a lineage whose descendants all change kind ends at the kind grain while descent goes on, which is pseudo-extinction; selection decides what rises among the members, not whether any go on.",
+    "zh": "Price 方程（Price 1970）与 Fisher 基本定理的精确情形（Fisher 1930）给出这些律所读的选择项。这些律以计数、在地图之域上陈述相对与绝对适应度的经典区分：项读后代数如何不同，不读其多少，而后者决定存续；其经典情形是演化救援与演化自杀（达尔文式灭绝）。读法：世系上的域是人口学的，故后裔皆改变种类的世系在种类粒度上终结而世系继续，即伪灭绝；选择决定成员之中何者上升，不决定是否有成员延续。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LineageRegions.lean",
   "aliases": [

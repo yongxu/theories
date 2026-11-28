@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-19T13:11:06+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Open classes of histories are the verifiable ones, with no premise; refuting is verifying the complement. Every reading is its hull met with a remainder no finite stretch refutes, dense exactly where it is decided at each stretch whether the reading can still hold.",
     "zh": "历史的开类即可证实类，无需前提；否证即证实补集。每个读法都是其包与一个无有限片段能否证的余部之交，余部恰在每个片段处判定读法是否仍可成立时稠密。"
@@ -270,8 +270,8 @@
     "zh": "划界评估的三种情形读到实际探究上；独立审查。"
   },
   "correspondence": {
-    "en": "Open classes of ideals are the Scott-open sets, on runs the open sets of the topology of runs; verifiable and refutable readings are the open and closed classes of formal learning theory (Kelly 1996); the split is the decomposition of every property into a safety and a liveness property (Alpern and Schneider 1985), the remainder its largest liveness part. Readings (the AI's): a verification must find a stretch it is only known not to miss; systematic insulation of a favoured verdict, the pattern the demarcation assessment of SCIENTIFIC-PHILOSOPHY names, keeps a verdict no finite record refutes; separating what a reading says that a record can count against from what none can is deciding, at each stretch, whether it can still hold.",
-    "zh": "理想的开类即 Scott 开集，在运行上即运行拓扑的开集；可证实与可否证读法即形式学习理论的开类与闭类（Kelly 1996）；分解即每个性质分为安全性与活性性质之交（Alpern 与 Schneider 1985），余部是其最大的活性部分。读法（AI 的）：证实必须找到一个只知道不会错过的片段；对所偏好结论的系统性免疫（SCIENTIFIC-PHILOSOPHY 的划界评估所指的模式）保住的是没有有限记录能否证的结论；把读法中记录能反对的与不能反对的分开，就是在每个片段处判定它是否仍可成立。"
+    "en": "Open classes of ideals are the Scott-open sets, on runs the open sets of the topology of runs; verifiable and refutable readings are the open and closed classes of formal learning theory (Kelly 1996); the split is the decomposition of every property into a safety and a liveness property (Alpern and Schneider 1985), the remainder its largest liveness part. Readings: a verification must find a stretch it is only known not to miss; systematic insulation of a favoured verdict, the pattern the demarcation assessment of SCIENTIFIC-PHILOSOPHY names, keeps a verdict no finite record refutes; separating what a reading says that a record can count against from what none can is deciding, at each stretch, whether it can still hold.",
+    "zh": "理想的开类即 Scott 开集，在运行上即运行拓扑的开集；可证实与可否证读法即形式学习理论的开类与闭类（Kelly 1996）；分解即每个性质分为安全性与活性性质之交（Alpern 与 Schneider 1985），余部是其最大的活性部分。读法：证实必须找到一个只知道不会错过的片段；对所偏好结论的系统性免疫（SCIENTIFIC-PHILOSOPHY 的划界评估所指的模式）保住的是没有有限记录能否证的结论；把读法中记录能反对的与不能反对的分开，就是在每个片段处判定它是否仍可成立。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Verification.lean",
   "aliases": [

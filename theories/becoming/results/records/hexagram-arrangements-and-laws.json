@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Every law running the received order is its table but at 未濟, reads every line for every line and commutes with none of 錯, 綜 or both. 卦變 is a step of exchange between the trigrams; the count's parity is a lumping the laws go alike across; the 雜卦 keeps the pairs; waxing and waning never rests.",
     "zh": "运行所传卦序之律，除未濟一处外即卦序之表，每一爻皆读每一爻，不与錯、綜或二者交换。卦变是上下两卦之间交换之一步；阳爻之数的奇偶是诸律同行的归并；杂卦保留同样的对；消息之律无止。"
@@ -316,8 +316,8 @@
     "zh": "部分相合写成 Lean；后世卦变之说（虞翻、李之才）存入后，作为相易过程的历程；八站与说卦第五章之时合读为另一关系；独立审查。"
   },
   "correspondence": {
-    "en": "Closes the seventh gap the record chinese-sources-on-the-spine found (the hexagram world's supplements) and the open item of hexagrams-on-the-spine on the order's reasons, so far as a law reaches them. 11 passages cite this module (6 agreements, 3 exact scopes, 2 divergences): 2 in the 易传 chapter's map, 9 in the Chinese sources' map. Reading (the AI's, D55): the 序卦's reasons between pairs are words added to a list, not a law the configurations carry; 卦變 is one exchange read from two ends; 陽卦奇 is the parity, which carries the law where the count does not; 交 reads a direction into the two values.",
-    "zh": "补上记录 chinese-sources-on-the-spine 所见的第七项缺口（卦的世界的补充），以及 hexagrams-on-the-spine 所列卦序之理的未做之项，至律所能及。引本模块者 11 段（相合 6、定域 3、相分 2）：易传章 2 段，中国思想章 9 段。读法（AI 的，D55）：序卦在对与对之间的理由是加在清单上的言说，不是构形承载的律；卦变是一次交换从两端读；陽卦奇是奇偶，奇偶承载律而数不承载；交在两值之间读入一个方向。"
+    "en": "Closes the seventh gap the record chinese-sources-on-the-spine found (the hexagram world's supplements) and the open item of hexagrams-on-the-spine on the order's reasons, so far as a law reaches them. 11 passages cite this module (6 agreements, 3 exact scopes, 2 divergences): 2 in the 易传 chapter's map, 9 in the Chinese sources' map. Reading (D55): the 序卦's reasons between pairs are words added to a list, not a law the configurations carry; 卦變 is one exchange read from two ends; 陽卦奇 is the parity, which carries the law where the count does not; 交 reads a direction into the two values.",
+    "zh": "补上记录 chinese-sources-on-the-spine 所见的第七项缺口（卦的世界的补充），以及 hexagrams-on-the-spine 所列卦序之理的未做之项，至律所能及。引本模块者 11 段（相合 6、定域 3、相分 2）：易传章 2 段，中国思想章 9 段。读法（D55）：序卦在对与对之间的理由是加在清单上的言说，不是构形承载的律；卦变是一次交换从两端读；陽卦奇是奇偶，奇偶承载律而数不承载；交在两值之间读入一个方向。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HexagramSequences.lean",
   "aliases": [

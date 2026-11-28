@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Where s returns, every course to a configuration that cannot have s again passes, not not, a juncture: one step there keeps s to be had and one loses it. Finding it is deciding reach (LPO for every process). Keeping the steps that keep s keeps s, the largest that does on its course from s.",
     "zh": "s 返回时，每条到达不能再得 s 之配置的路径，不非地经过一个关节：那里一步保住 s 可得，一步失去它。找到它即判定可达（对每个过程为 LPO）。保留保住 s 之步者保住 s，在自 s 起的路径上是这样的最大者。"
@@ -124,7 +124,7 @@
   },
   "correspondence": {
     "en": "The earlier treatise's 机 (补篇一 §八, §十一), two continuations leading to different open futures, read with the open future as one configuration still to be had; 护闭 and 成闭 read as keeping and losing at a juncture (SSBX review §3.2, G1). Reading the AI's (D52).",
-    "zh": "早期论著的机（补篇一第八、十一节），即两个延续通向不同的开放之未来，读作把开放之未来取为一个仍可得的配置；护闭与成闭读作关节处的保持与失去（SSBX 审读第 3.2 节 G1）。读法是 AI 的（D52）。"
+    "zh": "早期论著的机（补篇一第八、十一节），即两个延续通向不同的开放之未来，读作把开放之未来取为一个仍可得的配置；护闭与成闭读作关节处的保持与失去（SSBX 审读第 3.2 节 G1）。读法见 D52。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Junctures.lean",
   "aliases": [

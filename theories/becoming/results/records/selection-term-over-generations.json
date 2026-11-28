@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-20T07:28:57+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Price's selection term proper is concordance less discordance of offspring number and amount, denominators cleared; over generations a mean moves only through selection proper or transmission, and where activity needs support a reading highest at the supported is never selected against.",
     "zh": "Price 方程中真正的选择项是后代数与量的一致减去不一致，分母消去；在世代中均值只经由真正的选择或传递而移动；活动需要支持时，在被支持者处最高的读数从不被逆向选择。"
@@ -176,8 +176,8 @@
     "zh": "Fisher 定理的加性部分；流上有多于一个亲代的真正选择的见证；独立审查。"
   },
   "correspondence": {
-    "en": "Price's equation (Price 1970): with mean offspring number w̄, w̄Δz̄ = Cov(w, z) + E(wΔz). Divided by the square of the number of parents, offspring_covariation is this identity; concordance less discordance over ordered pairs is n² Cov(w, z), the pair form of covariance also used for Kendall's concordance. The counting of a moved mean through an unbalanced step is the counting form of the response to selection over generations (Frank 2012). Readings (the AI's): the selection term proper is how far more offspring go with more of an amount; where only the supported give, what reads support is never selected against.",
-    "zh": "Price 方程（Price 1970）：以平均后代数 w̄，w̄Δz̄ = Cov(w, z) + E(wΔz)。除以亲代数的平方，offspring_covariation 即此恒等式；有序对上的一致减不一致即 n² Cov(w, z)，即 Kendall 一致性所用的协方差对形式。经由不相抵之步对移动均值的计数，是世代中对选择之响应的计数形式（Frank 2012）。读法（AI 的）：真正的选择项是后代更多与量更多相伴的程度；只有被支持者给予之处，读出支持的从不被逆向选择。"
+    "en": "Price's equation (Price 1970): with mean offspring number w̄, w̄Δz̄ = Cov(w, z) + E(wΔz). Divided by the square of the number of parents, offspring_covariation is this identity; concordance less discordance over ordered pairs is n² Cov(w, z), the pair form of covariance also used for Kendall's concordance. The counting of a moved mean through an unbalanced step is the counting form of the response to selection over generations (Frank 2012). Readings: the selection term proper is how far more offspring go with more of an amount; where only the supported give, what reads support is never selected against.",
+    "zh": "Price 方程（Price 1970）：以平均后代数 w̄，w̄Δz̄ = Cov(w, z) + E(wΔz)。除以亲代数的平方，offspring_covariation 即此恒等式；有序对上的一致减不一致即 n² Cov(w, z)，即 Kendall 一致性所用的协方差对形式。经由不相抵之步对移动均值的计数，是世代中对选择之响应的计数形式（Frank 2012）。读法：真正的选择项是后代更多与量更多相伴的程度；只有被支持者给予之处，读出支持的从不被逆向选择。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionTerm.lean",
   "aliases": [

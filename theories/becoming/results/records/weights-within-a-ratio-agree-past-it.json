@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-10-22T14:40:29+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Every positive weighting whose weights stand within n/d of each other ranks the course keeping p items the other does not above the one keeping q exactly where n q < d p; two such weightings rank a pair opposite ways exactly where n/d exceeds both p/q and q/p.",
     "zh": "权重彼此在 n/d 之内的每个正加权，恰在 n q < d p 时把保住对方所无的 p 项的进程排在保住 q 项者之上；两个这样的加权把一对排成相反方向，恰当 n/d 同时超过 p/q 与 q/p。"
@@ -129,8 +129,8 @@
     "zh": "可交换权重上的概率形式，即分歧的评价者所占比例与分散程度的关系，放在外围并报告其公理；不可加次序的阈值；在人类评价者上测分散；独立审查。"
   },
   "correspondence": {
-    "en": "Equal weights and improper linear models (Einhorn and Hogarth 1975; Dawes 1979; Wilks 1938): equal weights approximate estimated ones; here the exact ordinal form for two-valued courses. Dominance under partial information on weights (Kirkwood and Sarin 1985; imprecise ratio statements, Salo and Hämäläinen 1992): the tilted weighting is the extreme point that decides. Robust ordinal regression (Greco, Mousseau and Słowiński 2008): under the ratio bound the necessary relation is n q < d p and a possible reversal d p < n q. Reading (the AI's): \"valuers count\" (VD1) is weights mostly dispersed less than the pairs' ratios; VD1's mixed pairs kept 2 : 1, 3 : 1 and 1 : 1, so disagreement among valuers whose weights stand within twofold falls only on the last, where it was highest.",
-    "zh": "等权重与非正规线性模型（Einhorn 与 Hogarth 1975；Dawes 1979；Wilks 1938）：等权重近似估计的权重；此处是二值进程上的精确序数形式。权重部分信息下的占优（Kirkwood 与 Sarin 1985；不精确的比值陈述，Salo 与 Hämäläinen 1992）：偏向的加权是作出裁定的极点。稳健序数回归（Greco、Mousseau 与 Słowiński 2008）：在比值界下，必然关系是 n q < d p，可能的逆转是 d p < n q。解读（AI 的）：“评价者计数”（VD1）是权重大多分散不到各对的比值；VD1 的混合对为 2 : 1、3 : 1 与 1 : 1，所以权重在两倍之内的评价者的分歧只落在最后一种上，那里分歧最高。"
+    "en": "Equal weights and improper linear models (Einhorn and Hogarth 1975; Dawes 1979; Wilks 1938): equal weights approximate estimated ones; here the exact ordinal form for two-valued courses. Dominance under partial information on weights (Kirkwood and Sarin 1985; imprecise ratio statements, Salo and Hämäläinen 1992): the tilted weighting is the extreme point that decides. Robust ordinal regression (Greco, Mousseau and Słowiński 2008): under the ratio bound the necessary relation is n q < d p and a possible reversal d p < n q. Reading: \"valuers count\" (VD1) is weights mostly dispersed less than the pairs' ratios; VD1's mixed pairs kept 2 : 1, 3 : 1 and 1 : 1, so disagreement among valuers whose weights stand within twofold falls only on the last, where it was highest.",
+    "zh": "等权重与非正规线性模型（Einhorn 与 Hogarth 1975；Dawes 1979；Wilks 1938）：等权重近似估计的权重；此处是二值进程上的精确序数形式。权重部分信息下的占优（Kirkwood 与 Sarin 1985；不精确的比值陈述，Salo 与 Hämäläinen 1992）：偏向的加权是作出裁定的极点。稳健序数回归（Greco、Mousseau 与 Słowiński 2008）：在比值界下，必然关系是 n q < d p，可能的逆转是 d p < n q。解读：“评价者计数”（VD1）是权重大多分散不到各对的比值；VD1 的混合对为 2 : 1、3 : 1 与 1 : 1，所以权重在两倍之内的评价者的分歧只落在最后一种上，那里分歧最高。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weightings.lean",
   "aliases": [

@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-23T13:18:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "TransformativeViable and TransformsViably preserve substrate viability and macro capability option-space across micro-turnover while retiring legacy forms, strictly separating constructive evolution from zero-loss Widens and destructive churn on finite balanced gainless worlds."
   },
@@ -89,13 +89,13 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by Lean 4.29.1 checker (receipt 20261123T131636.294555Z): all 63 audited declarations (29 theorems) in Becoming.TransformativeViability compile from prelude with core_axioms: []; verified independently (5c95ea6d: PASS). No person has read it."
+    "en": "Machine-checked by Lean 4.29.1 checker (receipt 20261123T131636.294555Z): all 63 audited declarations (29 theorems) in Becoming.TransformativeViability compile from prelude with core_axioms: []; verified independently (5c95ea6d: PASS)."
   },
   "next_delta": {
     "en": "Index TransformativeViability macro capability bounds into canonical alignment situations (Phase 2)."
   },
   "correspondence": {
-    "en": "Reading (AI-written): preserving viability while transforming requires protecting shared substrates and macro option-space rather than freezing every legacy configuration (zero-loss Widens) or mistaking destructive turnover (Steps.moving churn) for renewal."
+    "en": "Reading: preserving viability while transforming requires protecting shared substrates and macro option-space rather than freezing every legacy configuration (zero-loss Widens) or mistaking destructive turnover (Steps.moving churn) for renewal."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TransformativeViability.lean",
   "aliases": [

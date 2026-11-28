@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Keeping a dependence at its need over a horizon forgoes exactly the renewal given up each step and the need left at the end; a coupling below that leaves only optima breaking it, one beyond it only optima keeping it; the amount grows with the horizon where the need lies above the greatest renewal.",
     "zh": "在视野上，把依存保持在其所需处恰放弃那里每步放弃的更新与终了所留的所需；低于此量的耦合只留下打破它的最优，高于此量的只留下保持它的最优；所需高于最大更新的水平时此量随视野增长。"
@@ -176,8 +176,8 @@
     "zh": "带最多所留不能一步再生的终值的序；多个对过程排序的优化者；折现之下的此耦合；独立审查。"
   },
   "correspondence": {
-    "en": "The exact penalty: a penalty beyond the value of a constraint makes the constrained optimum an unconstrained one (Zangwill 1967), here a lump-sum coupling whose threshold is the value gap itself; the yield given up by managing a prey for its predators' needs (May and others 1979; Pikitch and others 2012); impact penalties, whose coefficient trades task reward against side effects (Krakovna and others 2019; Turner, Hadfield-Menell and Tadepalli 2020). On the spine the gap is exact for every renewal law bounded by r and by q at or above the need, the thresholds cover every order rising with the worth and are attained on both sides, and the break is a law of the dependence web. Reading (the AI's): what keeping forgoes is no fixed sum; where the need lies above every level of greatest renewal it grows with the horizon, so far-sight outweighs every coupling fixed in total.",
-    "zh": "精确罚函数：超过约束之值的罚使受约束的最优成为无约束的最优（Zangwill 1967），此处为整体耦合，其阈值即值差本身；为捕食者的需要管理猎物所放弃的产量（May 等 1979；Pikitch 等 2012）；影响惩罚，其系数在任务回报与副作用之间权衡（Krakovna 等 2019；Turner、Hadfield-Menell 与 Tadepalli 2020）。在脊柱上，值差对每个以 r 为界、在所需之上以 q 为界的更新之律都精确，阈值覆盖每个随该值升高之序并在两侧都取得，打破是依存网的律。读法（AI 的）：保持所放弃者不是固定之数；所需高于每个最大更新的水平时它随视野增长，故远见胜过每个总量固定的耦合。"
+    "en": "The exact penalty: a penalty beyond the value of a constraint makes the constrained optimum an unconstrained one (Zangwill 1967), here a lump-sum coupling whose threshold is the value gap itself; the yield given up by managing a prey for its predators' needs (May and others 1979; Pikitch and others 2012); impact penalties, whose coefficient trades task reward against side effects (Krakovna and others 2019; Turner, Hadfield-Menell and Tadepalli 2020). On the spine the gap is exact for every renewal law bounded by r and by q at or above the need, the thresholds cover every order rising with the worth and are attained on both sides, and the break is a law of the dependence web. Reading: what keeping forgoes is no fixed sum; where the need lies above every level of greatest renewal it grows with the horizon, so far-sight outweighs every coupling fixed in total.",
+    "zh": "精确罚函数：超过约束之值的罚使受约束的最优成为无约束的最优（Zangwill 1967），此处为整体耦合，其阈值即值差本身；为捕食者的需要管理猎物所放弃的产量（May 等 1979；Pikitch 等 2012）；影响惩罚，其系数在任务回报与副作用之间权衡（Krakovna 等 2019；Turner、Hadfield-Menell 与 Tadepalli 2020）。在脊柱上，值差对每个以 r 为界、在所需之上以 q 为界的更新之律都精确，阈值覆盖每个随该值升高之序并在两侧都取得，打破是依存网的律。读法：保持所放弃者不是固定之数；所需高于每个最大更新的水平时它随视野增长，故远见胜过每个总量固定的耦合。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
   "aliases": [

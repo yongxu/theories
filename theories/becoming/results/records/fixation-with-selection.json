@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-03T10:27:39+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Replacing one of M + 1 at a time, up with weight a and down with b, after (M + 1) m steps the fixing share is at most a potential's ratio and at least it less (1 − (a/(a + b))^(M + 1))^m, so for positive a tends to it: the starting share where a = b, above it from every mixed start where b < a.",
     "zh": "M + 1 个成员中一次替换一个、上升权重 a、下降 b 时，(M + 1) m 步后固定份额至多为势之比，至少为它减 (1 − (a/(a + b))^(M + 1))^m，故 a 为正时趋于此比：a = b 时为起始份额，b < a 时自每个混合起点高于它。"
@@ -185,8 +185,8 @@
     "zh": "抽样世代中之选择；带漂变之突变；至固定之时；独立审查。"
   },
   "correspondence": {
-    "en": "The Moran process with selection (Moran 1958): fixation probability (1 - (b/a)^i) / (1 - (b/a)^N), here the potential's ratio with denominators cleared, by the harmonic-function argument for birth-death chains. Readings (the AI's): selection bends the potential the histories keep.",
-    "zh": "有选择的 Moran 过程（Moran 1958）：固定概率 (1 - (b/a)^i) / (1 - (b/a)^N)，此处为消去分母的势之比，用生灭链的调和函数论证。读法（AI 的）：选择使历史所保持的势弯曲。"
+    "en": "The Moran process with selection (Moran 1958): fixation probability (1 - (b/a)^i) / (1 - (b/a)^N), here the potential's ratio with denominators cleared, by the harmonic-function argument for birth-death chains. Readings: selection bends the potential the histories keep.",
+    "zh": "有选择的 Moran 过程（Moran 1958）：固定概率 (1 - (b/a)^i) / (1 - (b/a)^N)，此处为消去分母的势之比，用生灭链的调和函数论证。读法：选择使历史所保持的势弯曲。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Drift.lean",
   "aliases": [

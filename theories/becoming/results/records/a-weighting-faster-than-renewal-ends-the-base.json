@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Under an order weighting later draws less, every optimum gains at each step what a course of greatest weighted gain does; where the weighting falls faster than every positive level renews, every optimum ends its own base at the first step; where a level within reach renews faster, none does.",
     "zh": "在后来的汲取权重更小之序下，每个最优每步的增益等于最大加权增益进程的增益；权重下降快于每个正水平的更新时，每个最优在第一步终结自己的基础；可及的某水平更新更快时，没有最优这样做。"
@@ -141,8 +141,8 @@
     "zh": "没有开放参照进程时的最优；第一步之后的终结；以最多所留不能一步再生的价值对视野末所留赋值之序；多个对过程排序的优化者；独立审查。"
   },
   "correspondence": {
-    "en": "Discounting (Ramsey 1928; Koopmans 1960); at a constant rate δ a level's weighted gain is w (t + 1) (R z − δ z), so the level held is the modified golden rule's, where the marginal renewal equals the rate (Clark and Munro 1975); a sole owner finding extinction optimal where the rate exceeds the greatest rate of renewal (Clark 1973); the discount factor of reinforcement learning (Sutton and Barto 1998); a rate changing with delay (Ainslie 1975). On the spine the laws cover every order rising with the weighted draw and any weighting, through a reference course whose level gains the most at each step; the threshold is exact, the tie admitting both ending and holding; the break is a law of the dependence web. Reading (the AI's): far-sight keeps the optimizer's own base only where its weighting falls slower than the base renews.",
-    "zh": "折现（Ramsey 1928；Koopmans 1960）；常率 δ 下水平的加权增益为 w (t + 1) (R z − δ z)，故所保持的是修正黄金律的水平，边际更新等于该率（Clark 与 Munro 1975）；率超过最大更新率时独占者认为灭绝最优（Clark 1973）；强化学习的折扣因子（Sutton 与 Barto 1998）；随延迟变化的率（Ainslie 1975）。在脊柱上，这些律覆盖每个随加权抽取升高之序与任意权重，经由每步水平增益最大的参照进程；阈值精确，相持处终结与保持都是最优；打破是依存网之律。读法（AI 的）：远见只在权重下降慢于基础更新时才保住优化者自身的基础。"
+    "en": "Discounting (Ramsey 1928; Koopmans 1960); at a constant rate δ a level's weighted gain is w (t + 1) (R z − δ z), so the level held is the modified golden rule's, where the marginal renewal equals the rate (Clark and Munro 1975); a sole owner finding extinction optimal where the rate exceeds the greatest rate of renewal (Clark 1973); the discount factor of reinforcement learning (Sutton and Barto 1998); a rate changing with delay (Ainslie 1975). On the spine the laws cover every order rising with the weighted draw and any weighting, through a reference course whose level gains the most at each step; the threshold is exact, the tie admitting both ending and holding; the break is a law of the dependence web. Reading: far-sight keeps the optimizer's own base only where its weighting falls slower than the base renews.",
+    "zh": "折现（Ramsey 1928；Koopmans 1960）；常率 δ 下水平的加权增益为 w (t + 1) (R z − δ z)，故所保持的是修正黄金律的水平，边际更新等于该率（Clark 与 Munro 1975）；率超过最大更新率时独占者认为灭绝最优（Clark 1973）；强化学习的折扣因子（Sutton 与 Barto 1998）；随延迟变化的率（Ainslie 1975）。在脊柱上，这些律覆盖每个随加权抽取升高之序与任意权重，经由每步水平增益最大的参照进程；阈值精确，相持处终结与保持都是最优；打破是依存网之律。读法：远见只在权重下降慢于基础更新时才保住优化者自身的基础。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
   "aliases": [

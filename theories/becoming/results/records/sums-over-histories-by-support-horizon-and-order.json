@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A weighting that vanishes off a possibility sums only where the possibility reaches; the transfer splits at every horizon; where alternatives commute, exact order i sums the courses with exactly i responses, Routes’ orders being its partial sums; what is carried depends only on the steps between.",
     "zh": "在可能性以外为零的权重只在可能性所及处有和；转移在每个视界拆分；选项可交换时确切 i 阶是恰有 i 次回应的历程之和，Routes 的各阶是其部分和；所携带的只依赖其间之步。"
@@ -164,8 +164,8 @@
     "zh": "其间之步的逆命题（对某种权重，从起点到所读的历程上的每一步都能改变所携带的）；带相位的有符号与复权重（评审 W5、W6）；独立审查。"
   },
   "correspondence": {
-    "en": "The four laws were listed as candidates (W1–W4) by the review of the exploratory repository 生生不息 (SSBX-REPOSITORY-REVIEW §3.3). Reading (the AI's): support and Interference.unseen bound each other from either side; an exact order regroups alternatives by how many responses a course takes, so it needs them to commute, while the cumulative orders keep the listed order; the steps between are the coupling that carries, read off the courses with no prior order of cause and effect. Classical: the support of a weighted automaton, the Chapman–Kolmogorov equation, the trim (accessible and co-accessible) part, the binomial expansion of (G + K)^n.",
-    "zh": "四条律由对探索性仓库「生生不息」的评审列为候选（W1–W4，SSBX-REPOSITORY-REVIEW §3.3）。读法（AI 的）：支撑与 Interference.unseen 从两侧互为界；确切阶按历程取几次回应重组选项，所以需要它们可交换，累积的阶保持列出次序；其间之步就是承载的耦合，由历程读出，不预设因果次序。经典对应：加权自动机的支撑、Chapman–Kolmogorov 方程、修剪（可达且可共达）部分、(G + K)^n 的二项展开。"
+    "en": "The four laws were listed as candidates (W1–W4) by the review of the exploratory repository 生生不息 (SSBX-REPOSITORY-REVIEW §3.3). Reading: support and Interference.unseen bound each other from either side; an exact order regroups alternatives by how many responses a course takes, so it needs them to commute, while the cumulative orders keep the listed order; the steps between are the coupling that carries, read off the courses with no prior order of cause and effect. Classical: the support of a weighted automaton, the Chapman–Kolmogorov equation, the trim (accessible and co-accessible) part, the binomial expansion of (G + K)^n.",
+    "zh": "四条律由对探索性仓库「生生不息」的评审列为候选（W1–W4，SSBX-REPOSITORY-REVIEW §3.3）。读法：支撑与 Interference.unseen 从两侧互为界；确切阶按历程取几次回应重组选项，所以需要它们可交换，累积的阶保持列出次序；其间之步就是承载的耦合，由历程读出，不预设因果次序。经典对应：加权自动机的支撑、Chapman–Kolmogorov 方程、修剪（可达且可共达）部分、(G + K)^n 的二项展开。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HistorySums.lean",
   "aliases": [

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-11-10T13:25:43+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "On a world whose courses its acts generate, a reading that draws on a dweller's habitat spreads by selection and keeps its share where nothing comes back, spreads and then ends with every line where the dweller renewed the source, and spreads and then ends where it overdraws its own source.",
     "zh": "于其程为诸举所生之世界上，汲于栖者之栖地之读法：无所返时依选择而布并保其份额；栖者曾续其源时布而后与每一系同终；透支其自身之源时布而后终。"
@@ -154,16 +154,16 @@
     "discrete-steps"
   ],
   "validation_scope": {
-    "en": "Pure core, axiom report empty; a leaf. Six courses, each shown to be the one the acts generate, their balance proved for all steps; the population, counts and selection terms computed. Written by an AI; one reader of another model read the statements cold (READER in the study folder); no human audit.",
-    "zh": "纯核心，公理报告为空；叶模块。六程，各证为诸举所生之程，其平衡证于每一步；群体、计数与选择项皆计算。AI 所写；另一模型之读者冷读诸陈述（研究目录 READER）；无人类审计。"
+    "en": "Pure core, axiom report empty; a leaf. Six courses, each shown to be the one the acts generate, their balance proved for all steps; the population, counts and selection terms computed. Written by an AI; one reader of another model read the statements cold (READER in the study folder).",
+    "zh": "纯核心，公理报告为空；叶模块。六程，各证为诸举所生之程，其平衡证于每一步；群体、计数与选择项皆计算。另一模型之读者冷读诸陈述（研究目录 READER）。"
   },
   "next_delta": {
     "en": "The same commons with revision built into the acts, so that the narrow reading's removal of the dweller and the dweller's contact revising it race on one generated course.",
     "zh": "同一公地而修订入于诸举，使窄读法之移除栖者与栖者之接触修订之于一所生之程上相竞。"
   },
   "correspondence": {
-    "en": "Reading (the AI's, from its knowledge): a commons drawn by a heritable strategy that takes more, its spread while the stock lasts and the collapse where the loss feeds back, is the tragedy of the commons read as selection (Hardin, 1968; Rankin, Bargum and Kokko, 2007).",
-    "zh": "解读（AI 据其知识）：为一取更多之可遗传策略所汲之公地，存在时其布、损失反馈时之崩，即读为选择之公地悲剧（Hardin，1968；Rankin、Bargum 与 Kokko，2007）。"
+    "en": "Reading (from recollection): a commons drawn by a heritable strategy that takes more, its spread while the stock lasts and the collapse where the loss feeds back, is the tragedy of the commons read as selection (Hardin, 1968; Rankin, Bargum and Kokko, 2007).",
+    "zh": "解读（凭记忆）：为一取更多之可遗传策略所汲之公地，存在时其布、损失反馈时之崩，即读为选择之公地悲剧（Hardin，1968；Rankin、Bargum 与 Kokko，2007）。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingsSpread.lean",
   "aliases": [

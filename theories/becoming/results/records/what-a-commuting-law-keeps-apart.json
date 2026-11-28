@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Where a law commutes with a map moving every configuration, its runs from x and from the image of x are never at one configuration at the same step: to merge what a symmetry tells apart, a law must break it. The diagonal's never resting is the case of a map with itself.",
     "zh": "律与一个移动每个配置的映射交换时，它从 x 与从 x 之像出发的运行在同一步从不在同一配置：要合并对称所分开者，律必须破此对称。对角线的从不停息是映射与自身交换的情形。"
@@ -116,7 +116,7 @@
   },
   "correspondence": {
     "en": "The earlier 义理·拓扑 (§四, §九) argues that a fixed-point-free symmetry is never erased by a law keeping it, proved there for instances only (SSBX review §3.2, G2); its table equating Borsuk–Ulam with the second law is not taken. Reading the AI's (D52).",
-    "zh": "早期义理·拓扑（第四、九节）论证保持无不动点对称的律从不抹去它，那里只就实例证明（SSBX 审读第 3.2 节 G2）；其把 Borsuk–Ulam 等同于第二定律的表不取。读法是 AI 的（D52）。"
+    "zh": "早期义理·拓扑（第四、九节）论证保持无不动点对称的律从不抹去它，那里只就实例证明（SSBX 审读第 3.2 节 G2）；其把 Borsuk–Ulam 等同于第二定律的表不取。读法见 D52。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Commuting.lean",
   "aliases": [
