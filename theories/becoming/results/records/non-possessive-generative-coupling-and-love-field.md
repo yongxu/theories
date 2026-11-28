@@ -72,6 +72,8 @@ Formalizes the structural grammar of non-possessive love (Ren's Love Field sourc
 - related, not a proved adapter: [generative-viability-core](generative-viability-core.md). Upgrades strictNonDrainGate to the symmetric vulnerability-tolerant careFieldGate and extends Tier B #21 GenerativeViability to non-possessive dyadic and collective care dynamics.
 - related, not a proved adapter: [alignment-direction-under-widening](alignment-direction-under-widening.md). Maps non-possessive love structurally beside the conditional widening direction while preserving evaluative independence across not_entails.
 
+**Used by:** [concern-emergence-and-open-ontology-phases](concern-emergence-and-open-ontology-phases.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

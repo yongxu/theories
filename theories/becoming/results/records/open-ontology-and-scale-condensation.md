@@ -84,6 +84,8 @@ Formalizes how open adaptive systems extend beyond fixed state/action/observatio
 - **formal-reuse**: [quantum-operator-layer-three-layer-architecture](quantum-operator-layer-three-layer-architecture.md). Joins QuantumOperatorLayer.SubalgebraBoundary (widening_subalgebra_heals_blindness) and IncompatibleObservables (luders_nondisturb_iff_commute) in OperatorTower and PeriodicTable.
 - **formal-reuse**: [evaluative-independence-universal](evaluative-independence-universal.md). Joins Becoming.EvaluativeIndependence (independent_of_dynamics, nonWindowMyopic_not_entails, bothSupported_preference_not_entails, risk_attitude_not_entails_both) in L1 and mutually coupled 3-layer evaluative firewalls.
 
+**Used by:** [concern-emergence-and-open-ontology-phases](concern-emergence-and-open-ontology-phases.md)
+
 <a id="sources--来源"></a>
 ### Sources
 
