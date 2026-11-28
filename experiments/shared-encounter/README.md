@@ -55,3 +55,15 @@ python3 -B experiments/integrated-correction/general-framework/generative-basis/
 ```
 
 **Rule 2 boundary:** These proofs establish exact facts about this minimal two-round model. Recognizing whether a real human–AI review has clean unconfounded calibration, fresh independent cases, or non-exhausting cadence is an empirical check—not guaranteed by any theorem.
+
+## 5. Can a predecessor leave the next decision possible?
+
+AI-written, 29 November 2026. The predecessor solves the same first task in both arms. It reads a setting and its feedback, whose discrepancy identifies a persistent mechanism. In one arm it stores that discrepancy for the successor. Both arms reach the handoff at tick 1 with 7 units of reserve and the same two enabled commands. Either terminal command arrives at tick 2 with 3 units left. Success requires sending the correct command for a fresh reading under the installed decoding convention.
+
+`Becoming.MatchedHandoff.matched_handoff` proves three conclusions on this finite plant. The routine predecessor leaves no uniformly successful decision rule. After the calibration is retained, one rule succeeds for every initial state. Erasing just the successor’s access to the calibration on those same runs destroys that guarantee. `silent_decoder_flip_refutes` exhibits a separate failure: even with the calibration, two possible unannounced token conventions can require opposite commands after an identical record. The exhaustive check counts respectively 0, 1, 0 and 0 winning policies on reachable records. [Proof](lean/Becoming/MatchedHandoff.lean) · [Source-bound verification](matched-handoff-verification.json)
+
+The earlier [encounter](lean/Becoming/SharedEncounter.lean) already derives the calibration from first-stage readings and proves a one-probe capacity gain. The [two-round grid](../wenli-reading-transfer/TwoRoundGrid.lean) already characterizes which supplied messages permit a common response by a deadline. The added comparison holds the entire calibrated prefix fixed while changing only access or the decoder. It assumes clean first-stage feedback, complementary terminal features and one last command. Endogenous discovery of a usable coordinate and performance on a real learner remain open.
+
+```sh
+python3 -B -O experiments/shared-encounter/check_shared_encounter.py --test --verify-handoff
+```
