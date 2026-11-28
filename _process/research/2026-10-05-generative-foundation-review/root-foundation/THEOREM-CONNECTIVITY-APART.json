@@ -1127,11 +1127,6 @@
       "category": "support",
       "reason": "Prelude-only boolean identity: (false || b) = b."
     },
-    "Becoming.CoreHelpers.mul_add_nat": {
-      "module": "Becoming.CoreHelpers",
-      "category": "support",
-      "reason": "0-axiom Nat left-distributivity helper promoted into Becoming.CoreHelpers during ECW1 compression"
-    },
     "Becoming.CoreHelpers.natMax_add_max_le": {
       "module": "Becoming.CoreHelpers",
       "category": "support",
@@ -1141,6 +1136,11 @@
       "module": "Becoming.CoreHelpers",
       "category": "support",
       "reason": "Natural-number arithmetic helper: natMax 0 0 = 0."
+    },
+    "Becoming.CoreHelpers.positiveFloor": {
+      "module": "Becoming.CoreHelpers",
+      "category": "general-structure",
+      "reason": "General structural or witness theorem in Becoming.CoreHelpers standing on abstract types/processes (Merge Train #4)."
     },
     "Becoming.CountedCodes.Witness.lead_not_symmetric": {
       "module": "Becoming.CountedCodes",
@@ -1281,6 +1281,21 @@
       "module": "Becoming.Derivation",
       "category": "model-witness",
       "reason": "a fact about the control basis `rows` on Bool, an inference control, not two worlds"
+    },
+    "Becoming.Diagonal.alike_of_complete": {
+      "module": "Becoming.Diagonal",
+      "category": "general-structure",
+      "reason": "General diagonalization equivalence over arbitrary types delegated through Becoming.Kernel.Diagonal."
+    },
+    "Becoming.Diagonal.complete_of_alike": {
+      "module": "Becoming.Diagonal",
+      "category": "general-structure",
+      "reason": "General diagonalization equivalence over arbitrary types delegated through Becoming.Kernel.Diagonal."
+    },
+    "Becoming.Diagonal.two_ne_odd": {
+      "module": "Becoming.Diagonal",
+      "category": "support",
+      "reason": "Nat arithmetic parity support helper (2 != 2 * n + 1)."
     },
     "Becoming.Dispatch.add_three_assoc": {
       "module": "Becoming.Dispatch",
@@ -1902,12 +1917,22 @@
       "category": "general-structure",
       "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
     },
+    "Becoming.EvaluativeIndependence.Independent.not_entails_dep": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "general-structure",
+      "reason": "Type-polymorphic dependent evaluative independence law (not_entails) over general dynamics/parameter types."
+    },
     "Becoming.EvaluativeIndependence.counterparameter_necessary_countermodel": {
       "module": "Becoming.EvaluativeIndependence",
       "category": "model-witness",
       "reason": "concrete witness or countermodel on a self-contained finite specification in Becoming.EvaluativeIndependence"
     },
     "Becoming.EvaluativeIndependence.endogenous_revision_lock": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.feedback_support_exceeds_narrow": {
       "module": "Becoming.EvaluativeIndependence",
       "category": "general-structure",
       "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
@@ -1937,10 +1962,25 @@
       "category": "support",
       "reason": "order, equality, or lottery algebra support lemma in Becoming.EvaluativeIndependence"
     },
+    "Becoming.EvaluativeIndependence.profileMin_add_profileMax": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.support_pos_necessary_countermodel": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
+    },
     "Becoming.EvaluativeIndependence.triangle_no_global_classical_assignment": {
       "module": "Becoming.EvaluativeIndependence",
       "category": "model-witness",
       "reason": "concrete witness or countermodel on a self-contained finite specification in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.EvaluativeIndependence.unbacked_support_below_narrow": {
+      "module": "Becoming.EvaluativeIndependence",
+      "category": "general-structure",
+      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
     },
     "Becoming.EvaluativeIndependence.value_sensitive_coupled_policy_witness": {
       "module": "Becoming.EvaluativeIndependence",
@@ -3226,6 +3266,151 @@
       "module": "Becoming.LocalUnits",
       "category": "general-structure",
       "reason": "a law of every joining (a ternary relation) on any type of fragments: under associativity any two assignments of units agree (ExplanatoryLocalUnits, ported by F3E)"
+    },
+    "Becoming.Kernel.Diagonal.Unfolds.gap_new": {
+      "module": "Becoming.Kernel.Diagonal",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal diagonalization law over arbitrary types and enumerations."
+    },
+    "Becoming.Kernel.Diagonal.Unfolds.gaps_differ": {
+      "module": "Becoming.Kernel.Diagonal",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal diagonal separation law over arbitrary enumerations."
+    },
+    "Becoming.Kernel.Diagonal.Unfolds.incomplete": {
+      "module": "Becoming.Kernel.Diagonal",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal Cantor/Lawvere incompleteness law over arbitrary enumerations."
+    },
+    "Becoming.Kernel.Diagonal.Unfolds.never_returns": {
+      "module": "Becoming.Kernel.Diagonal",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal diagonal non-return law over arbitrary enumerations."
+    },
+    "Becoming.Kernel.Diagonal.flip_moves": {
+      "module": "Becoming.Kernel.Diagonal",
+      "category": "support",
+      "reason": "Core Kernel I (0-axiom) fixed-point-free boolean negation helper."
+    },
+    "Becoming.Kernel.Diagonal.unfolding_unfolds": {
+      "module": "Becoming.Kernel.Diagonal",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) constructive diagonalization witness over arbitrary enumerations."
+    },
+    "Becoming.Kernel.DissipativeOpen.nat_stretch_balance": {
+      "module": "Becoming.Kernel.DissipativeOpen",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal discrete stock-flow stretch balance law over Nat sequences."
+    },
+    "Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_pred": {
+      "module": "Becoming.Kernel.Enriched",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal bounded-rank stabilization law over arbitrary predicates."
+    },
+    "Becoming.Kernel.Enriched.BoundedRankChain.strict_ascent_length_le": {
+      "module": "Becoming.Kernel.Enriched",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal bounded-rank strict-ascent length bound."
+    },
+    "Becoming.Kernel.Enriched.antitone_chain_stabilizes": {
+      "module": "Becoming.Kernel.Enriched",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal antitone chain stabilization law."
+    },
+    "Becoming.Kernel.Enriched.iterMap_le_of_absorb": {
+      "module": "Becoming.Kernel.Enriched",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal iterated monotone absorption bound."
+    },
+    "Becoming.Kernel.Enriched.iterMap_mono": {
+      "module": "Becoming.Kernel.Enriched",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal monotonicity of iterated monotone maps."
+    },
+    "Becoming.Kernel.Enriched.iterMap_succ_apply": {
+      "module": "Becoming.Kernel.Enriched",
+      "category": "support",
+      "reason": "Core Kernel I (0-axiom) one-step unfolding helper for iterMap at n + 1."
+    },
+    "Becoming.Kernel.Enriched.monotone_aggregator_clone_dominates": {
+      "module": "Becoming.Kernel.Enriched",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal monotone-aggregator clone dominance law (meta-attractor lock)."
+    },
+    "Becoming.Kernel.Enriched.monotone_scalar_collapse": {
+      "module": "Becoming.Kernel.Enriched",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal monotone scalar-collapse law over ordered carriers."
+    },
+    "Becoming.Kernel.Enriched.total_safe_iff_nested": {
+      "module": "Becoming.Kernel.Enriched",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal nested-safety characterization."
+    },
+    "Becoming.Kernel.FiniteCounting.card_lower_bound_of_pairwise_sep": {
+      "module": "Becoming.Kernel.FiniteCounting",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal finite-counting cardinality lower bound from pairwise separation."
+    },
+    "Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap_from": {
+      "module": "Becoming.Kernel.FiniteCounting",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal coprime-phase overlap law (unannounced cadence audit)."
+    },
+    "Becoming.Kernel.FiniteCounting.nat_pigeonhole_bounded": {
+      "module": "Becoming.Kernel.FiniteCounting",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal bounded Nat pigeonhole principle."
+    },
+    "Becoming.Kernel.FiniteCounting.no_disjoint_periodic_two_three": {
+      "module": "Becoming.Kernel.FiniteCounting",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal coprime period-2/3 non-disjointness law."
+    },
+    "Becoming.Kernel.FiniteCounting.no_injective_into_shorter_list": {
+      "module": "Becoming.Kernel.FiniteCounting",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal finite-list pigeonhole law."
+    },
+    "Becoming.Kernel.FiniteCounting.no_two_three_collision": {
+      "module": "Becoming.Kernel.FiniteCounting",
+      "category": "support",
+      "reason": "Core Kernel I (0-axiom) modular arithmetic support lemma for periods 2 and 3."
+    },
+    "Becoming.Kernel.Modal.Closed.cannot_entail": {
+      "module": "Becoming.Kernel.Modal",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal modal closure non-entailment law."
+    },
+    "Becoming.Kernel.Modal.box_antitone_rel": {
+      "module": "Becoming.Kernel.Modal",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal modal box antitonicity in accessibility relations."
+    },
+    "Becoming.Kernel.Modal.box_iff_grammar_held": {
+      "module": "Becoming.Kernel.Modal",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal modal box / held-grammar equivalence."
+    },
+    "Becoming.Kernel.Modal.exactSummary_iff_closed_fibers": {
+      "module": "Becoming.Kernel.Modal",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal exact-summary / fiber-closure characterization."
+    },
+    "Becoming.Kernel.Modal.gfp_fixed": {
+      "module": "Becoming.Kernel.Modal",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal Knaster-Tarski greatest-fixed-point law."
+    },
+    "Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure": {
+      "module": "Becoming.Kernel.Modal",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal guarded viability kernel / closure equivalence."
+    },
+    "Becoming.Kernel.Modal.gfp_mono": {
+      "module": "Becoming.Kernel.Modal",
+      "category": "general-structure",
+      "reason": "Core Kernel I (0-axiom) universal monotonicity of greatest fixed point."
     },
     "Becoming.KindRelay.Fed.not_listed": {
       "module": "Becoming.KeepingWidening",
@@ -4622,6 +4807,21 @@
       "category": "model-witness",
       "reason": "Witness calculation in SlackShortWitness: fineStep ([false], 4) = ([true], 5)."
     },
+    "Becoming.PacedStock.diagonal_covering_draw_ge": {
+      "module": "Becoming.PacedStock",
+      "category": "general-structure",
+      "reason": "General structural or witness theorem in Becoming.PacedStock standing on abstract types/processes (Merge Train #4)."
+    },
+    "Becoming.PacedStock.unfolding_covering_stock_le": {
+      "module": "Becoming.PacedStock",
+      "category": "general-structure",
+      "reason": "General structural or witness theorem in Becoming.PacedStock standing on abstract types/processes (Merge Train #4)."
+    },
+    "Becoming.PacedStock.unfolding_covering_witness": {
+      "module": "Becoming.PacedStock",
+      "category": "model-witness",
+      "reason": "General structural or witness theorem in Becoming.PacedStock standing on abstract types/processes (Merge Train #4)."
+    },
     "Becoming.PairChance.keeps_answering": {
       "module": "Becoming.PairChance",
       "category": "model-witness",
@@ -4776,6 +4976,16 @@
       "module": "Becoming.Frame",
       "category": "general-structure",
       "reason": "L0 parameter-independence characterization on any types: a parameter-independent law entails a parameter property on an inhabited configuration iff that property holds for all parameter values"
+    },
+    "Becoming.ParamIndependent.not_entails": {
+      "module": "Becoming.Frame",
+      "category": "general-structure",
+      "reason": "Core quotient/parameter-independence non-entailment law over arbitrary types."
+    },
+    "Becoming.ParamIndependent.not_entails_dep": {
+      "module": "Becoming.Frame",
+      "category": "general-structure",
+      "reason": "Core dependent parameter-independence non-entailment law over arbitrary types."
     },
     "Becoming.ParitySystem.glues_iff": {
       "module": "Becoming.Gluing",
@@ -4981,6 +5191,11 @@
       "module": "Becoming.PremiseRecognition",
       "category": "general-structure",
       "reason": "General architectural-enforcement theorem: optimal M-code encoder/decoder satisfies SlackSafeHandoff with bounded loss."
+    },
+    "Becoming.PremiseRecognition.cond_and_swap": {
+      "module": "Becoming.PremiseRecognition",
+      "category": "general-structure",
+      "reason": "General structural or witness theorem in Becoming.PremiseRecognition standing on abstract types/processes (Merge Train #4)."
     },
     "Becoming.PremiseRecognition.cone_plant_unrefutable_from_inside": {
       "module": "Becoming.PremiseRecognition",
@@ -7702,6 +7917,11 @@
       "category": "support",
       "reason": "The defining equation (rfl) of the guarded step at a stopped history, on Option S only."
     },
+    "Becoming.Viability.iterMap_succ_apply": {
+      "module": "Becoming.Viability",
+      "category": "general-structure",
+      "reason": "General structural or witness theorem in Becoming.Viability standing on abstract types/processes (Merge Train #4)."
+    },
     "Becoming.WLPO.of_lpo": {
       "module": "Becoming.Sensitivity",
       "category": "logical-strength",
@@ -8257,6 +8477,11 @@
       "category": "support",
       "reason": "A list lemma: over a list of distinct members the amounts of two different members sum to at most the total. Used by Flow.excess_of_takesAll until CG2 derived that law as the case of a part of two from Flow.outrun_excess, whose Flow.rest_le_taken bounds any listed part the same way; kept because the record what-taking-all-excludes cites it."
     },
+    "Becoming.aligned_signal_preserves_policies_iff": {
+      "module": "Becoming.aligned_signal_preserves_policies_iff",
+      "category": "general-structure",
+      "reason": "General structural or witness theorem in Becoming.aligned_signal_preserves_policies_iff standing on abstract types/processes (Merge Train #4)."
+    },
     "Becoming.articulates_total": {
       "module": "Becoming.Relevance",
       "category": "general-structure",
@@ -8281,6 +8506,11 @@
       "module": "Becoming.Decidedness",
       "category": "general-structure",
       "reason": "while a determination does not cease, what came to be does not come to be again, with no decision (recurrence-without-decidedness, law 2); its one use was the direct proof of the family's count, now the root's stretch form (U4d)"
+    },
+    "Becoming.complementary_resolution_headroom_sandwich": {
+      "module": "Becoming.complementary_resolution_headroom_sandwich",
+      "category": "general-structure",
+      "reason": "General structural or witness theorem in Becoming.complementary_resolution_headroom_sandwich standing on abstract types/processes (Merge Train #4)."
     },
     "Becoming.configurations_examples": {
       "module": "Becoming.Entropy",
@@ -8512,6 +8742,11 @@
       "category": "general-structure",
       "reason": "General finite-list pigeonhole lemma: a decided decreasing predicate family has at least one unchanged step k <= l.length (permitting later decreases)."
     },
+    "Becoming.strict_unbounded": {
+      "module": "Becoming.strict_unbounded",
+      "category": "general-structure",
+      "reason": "General structural or witness theorem in Becoming.strict_unbounded standing on abstract types/processes (Merge Train #4)."
+    },
     "Becoming.subTrue_every_of_related": {
       "module": "Becoming.Weightings",
       "category": "general-structure",
@@ -8542,6 +8777,11 @@
       "category": "support",
       "reason": "the counting step of the whole-number descent: an amount not rising whose later falls are not refuted exceeds every bound. Since R29 falls_stop_unrefuted is proved as the whole-number instance of Amounts.rests_unrefuted, so nothing on the base uses it; space-and-its-parts cites it"
     },
+    "Becoming.unresolved_fiber_forces_joint_action": {
+      "module": "Becoming.unresolved_fiber_forces_joint_action",
+      "category": "general-structure",
+      "reason": "General structural or witness theorem in Becoming.unresolved_fiber_forces_joint_action standing on abstract types/processes (Merge Train #4)."
+    },
     "Becoming.unrestricted_iff_not_rival": {
       "module": "Becoming.Significance",
       "category": "general-structure",
@@ -8571,6 +8811,11 @@
       "module": "Becoming.Frame",
       "category": "general-structure",
       "reason": "Tier 0a general-quotient corollary on any carrier U: any widened predicate-respecting split pair u1, u2 breaks AgreeWide u1 u2; instantiated downward in Tier 0b UniversalKernel.l3_commutant_widening_heals."
+    },
+    "Becoming.widening_refines_separates": {
+      "module": "Becoming.Frame",
+      "category": "general-structure",
+      "reason": "Core quotient-refinement separation law over arbitrary observation maps."
     },
     "Becoming.withAct_self_next_projectHistList": {
       "module": "Becoming.CausalAbstraction",
@@ -9841,76 +10086,6 @@
       "module": "RelationalRenewal",
       "category": "restates",
       "reason": "It restates the core's Becoming.Web.renewing_keeps_support on the static web of the unfolding (Web.static_renewingIn, Web.static_supported are Iff.rfl readings), so a join would repeat a theorem already on the base."
-    },
-    "Becoming.EvaluativeIndependence.feedback_support_exceeds_narrow": {
-      "module": "Becoming.EvaluativeIndependence",
-      "category": "general-structure",
-      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
-    },
-    "Becoming.EvaluativeIndependence.profileMin_add_profileMax": {
-      "module": "Becoming.EvaluativeIndependence",
-      "category": "general-structure",
-      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
-    },
-    "Becoming.EvaluativeIndependence.support_pos_necessary_countermodel": {
-      "module": "Becoming.EvaluativeIndependence",
-      "category": "general-structure",
-      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
-    },
-    "Becoming.EvaluativeIndependence.unbacked_support_below_narrow": {
-      "module": "Becoming.EvaluativeIndependence",
-      "category": "general-structure",
-      "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
-    },
-    "Becoming.CoreHelpers.positiveFloor": {
-      "module": "Becoming.CoreHelpers",
-      "category": "general-structure",
-      "reason": "General structural or witness theorem in Becoming.CoreHelpers standing on abstract types/processes (Merge Train #4)."
-    },
-    "Becoming.PacedStock.diagonal_covering_draw_ge": {
-      "module": "Becoming.PacedStock",
-      "category": "general-structure",
-      "reason": "General structural or witness theorem in Becoming.PacedStock standing on abstract types/processes (Merge Train #4)."
-    },
-    "Becoming.PacedStock.unfolding_covering_stock_le": {
-      "module": "Becoming.PacedStock",
-      "category": "general-structure",
-      "reason": "General structural or witness theorem in Becoming.PacedStock standing on abstract types/processes (Merge Train #4)."
-    },
-    "Becoming.PacedStock.unfolding_covering_witness": {
-      "module": "Becoming.PacedStock",
-      "category": "model-witness",
-      "reason": "General structural or witness theorem in Becoming.PacedStock standing on abstract types/processes (Merge Train #4)."
-    },
-    "Becoming.PremiseRecognition.cond_and_swap": {
-      "module": "Becoming.PremiseRecognition",
-      "category": "general-structure",
-      "reason": "General structural or witness theorem in Becoming.PremiseRecognition standing on abstract types/processes (Merge Train #4)."
-    },
-    "Becoming.Viability.iterMap_succ_apply": {
-      "module": "Becoming.Viability",
-      "category": "general-structure",
-      "reason": "General structural or witness theorem in Becoming.Viability standing on abstract types/processes (Merge Train #4)."
-    },
-    "Becoming.aligned_signal_preserves_policies_iff": {
-      "module": "Becoming.aligned_signal_preserves_policies_iff",
-      "category": "general-structure",
-      "reason": "General structural or witness theorem in Becoming.aligned_signal_preserves_policies_iff standing on abstract types/processes (Merge Train #4)."
-    },
-    "Becoming.complementary_resolution_headroom_sandwich": {
-      "module": "Becoming.complementary_resolution_headroom_sandwich",
-      "category": "general-structure",
-      "reason": "General structural or witness theorem in Becoming.complementary_resolution_headroom_sandwich standing on abstract types/processes (Merge Train #4)."
-    },
-    "Becoming.strict_unbounded": {
-      "module": "Becoming.strict_unbounded",
-      "category": "general-structure",
-      "reason": "General structural or witness theorem in Becoming.strict_unbounded standing on abstract types/processes (Merge Train #4)."
-    },
-    "Becoming.unresolved_fiber_forces_joint_action": {
-      "module": "Becoming.unresolved_fiber_forces_joint_action",
-      "category": "general-structure",
-      "reason": "General structural or witness theorem in Becoming.unresolved_fiber_forces_joint_action standing on abstract types/processes (Merge Train #4)."
     }
   },
   "instances": {

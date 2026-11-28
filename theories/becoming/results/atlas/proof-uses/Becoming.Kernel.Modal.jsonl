@@ -1,0 +1,41 @@
+{"name": "Becoming.Kernel.Modal.Closed.cannot_entail", "uses": ["Becoming.Kernel.Modal.Closed.not_entails"]}
+{"name": "Becoming.Kernel.Modal.Closed.not_entails", "uses": []}
+{"name": "Becoming.Kernel.Modal.ParamIndep.admits_rival", "uses": []}
+{"name": "Becoming.Kernel.Modal.ParamIndep.cannot_entail", "uses": ["Becoming.Kernel.Modal.ParamIndep.not_entails"]}
+{"name": "Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep", "uses": ["Becoming.Kernel.Modal.ParamIndep.not_entails_dep"]}
+{"name": "Becoming.Kernel.Modal.ParamIndep.entails_iff_universal", "uses": []}
+{"name": "Becoming.Kernel.Modal.ParamIndep.entails_iff_universal_at_dep", "uses": []}
+{"name": "Becoming.Kernel.Modal.ParamIndep.iff_of_weaker", "uses": ["Becoming.Kernel.Modal.ParamIndep.implies_target"]}
+{"name": "Becoming.Kernel.Modal.ParamIndep.implies_target", "uses": []}
+{"name": "Becoming.Kernel.Modal.ParamIndep.not_entails", "uses": ["Becoming.Kernel.Modal.Closed.not_entails", "Becoming.Kernel.Modal.paramIndep_iff_closed"]}
+{"name": "Becoming.Kernel.Modal.ParamIndep.not_entails_dep", "uses": ["Becoming.Kernel.Modal.Closed.not_entails", "Becoming.Kernel.Modal.paramIndep_iff_closed"]}
+{"name": "Becoming.Kernel.Modal.ParamIndep.not_strictly_weaker", "uses": ["Becoming.Kernel.Modal.ParamIndep.implies_target"]}
+{"name": "Becoming.Kernel.Modal.agree_refutes_closed_cert", "uses": []}
+{"name": "Becoming.Kernel.Modal.box_antitone_rel", "uses": []}
+{"name": "Becoming.Kernel.Modal.box_iff_grammar_held", "uses": []}
+{"name": "Becoming.Kernel.Modal.box_mono", "uses": []}
+{"name": "Becoming.Kernel.Modal.closed_antitone_rel", "uses": []}
+{"name": "Becoming.Kernel.Modal.closed_closure", "uses": ["Becoming.Kernel.Modal.closed_iff_grammar_closed", "Becoming.«闭含所闭»"]}
+{"name": "Becoming.Kernel.Modal.closed_iff_grammar_closed", "uses": []}
+{"name": "Becoming.Kernel.Modal.closed_iff_process_invariant", "uses": []}
+{"name": "Becoming.Kernel.Modal.closed_iff_respects", "uses": []}
+{"name": "Becoming.Kernel.Modal.contextEq_is_grammar_class", "uses": []}
+{"name": "Becoming.Kernel.Modal.exactSummary_iff_closed_fibers", "uses": ["Becoming.Kernel.Modal.exactSummary_iff_fibers"]}
+{"name": "Becoming.Kernel.Modal.exactSummary_iff_fibers", "uses": []}
+{"name": "Becoming.Kernel.Modal.factorizing_cert_iff_closed", "uses": []}
+{"name": "Becoming.Kernel.Modal.gfp_fixed", "uses": ["Becoming.Kernel.Modal.gfp_postfixed", "Becoming.Kernel.Modal.gfp_prefixed"]}
+{"name": "Becoming.Kernel.Modal.gfp_greatest", "uses": []}
+{"name": "Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure", "uses": ["Becoming.Kernel.Modal.closed_closure", "Becoming.«所闭之传递»", "Becoming.«所闭之自反»", "Becoming.«缘在所闭»"]}
+{"name": "Becoming.Kernel.Modal.gfp_mono", "uses": []}
+{"name": "Becoming.Kernel.Modal.gfp_postfixed", "uses": ["Becoming.Kernel.Modal.gfp_greatest"]}
+{"name": "Becoming.Kernel.Modal.gfp_prefixed", "uses": ["Becoming.Kernel.Modal.gfp_postfixed"]}
+{"name": "Becoming.Kernel.Modal.gfp_step_viability", "uses": ["Becoming.Kernel.Modal.postFixed_trace_preserved"]}
+{"name": "Becoming.Kernel.Modal.gfp_step_viability_iff_cert", "uses": ["Becoming.Kernel.Modal.closed_iff_process_invariant", "Becoming.Kernel.Modal.postFixed_guardBoxOp_iff"]}
+{"name": "Becoming.Kernel.Modal.guardBoxOp_mono", "uses": ["Becoming.Kernel.Modal.box_mono"]}
+{"name": "Becoming.Kernel.Modal.paramIndep_iff_closed", "uses": []}
+{"name": "Becoming.Kernel.Modal.paramIndep_of_dynamics", "uses": []}
+{"name": "Becoming.Kernel.Modal.postFixed_guardBoxOp_iff", "uses": []}
+{"name": "Becoming.Kernel.Modal.postFixed_trace_preserved", "uses": ["Generative.Trace.brecOn"]}
+{"name": "Becoming.Kernel.Modal.widening_pair_breaks_agree", "uses": []}
+{"name": "Becoming.Kernel.Modal.widening_preserves_closed", "uses": ["Becoming.Kernel.Modal.closed_antitone_rel"]}
+{"name": "Becoming.Kernel.Modal.widening_refines_separates", "uses": ["Becoming.Kernel.Modal.agree_refutes_closed_cert", "Becoming.Kernel.Modal.factorizing_cert_iff_closed", "Becoming.Kernel.Modal.widening_pair_breaks_agree", "Becoming.Kernel.Modal.widening_preserves_closed"]}

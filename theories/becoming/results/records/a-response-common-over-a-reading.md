@@ -93,6 +93,7 @@ At a process's steps the kernel is what discrete-time viability theory (Aubin 19
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261128T082552.154214Z/verification.json) | — |
 
 Aliases: `a response common over a reading`, `共应`, `judgment is viability indexed by acts`, `Becoming.«所闭之承最大»`, `Becoming.«共应当且仅当所闭之承遍»`, `Becoming.«遍定应共应当且仅当像定后»`
 

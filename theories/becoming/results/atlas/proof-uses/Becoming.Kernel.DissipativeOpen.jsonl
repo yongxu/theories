@@ -1,0 +1,17 @@
+{"name": "Becoming.Kernel.DissipativeOpen.DiscreteDissipative.dissipative", "uses": []}
+{"name": "Becoming.Kernel.DissipativeOpen.DiscreteDissipative.storage_step_le", "uses": ["Becoming.Kernel.DissipativeOpen.DiscreteDissipative.dissipative", "Becoming.Kernel.DissipativeOpen.OrderedScale.add_le_add", "Becoming.Kernel.DissipativeOpen.OrderedScale.le_refl", "Becoming.Kernel.DissipativeOpen.OrderedScale.le_trans"]}
+{"name": "Becoming.Kernel.DissipativeOpen.DiscreteDissipative.storage_trace_le", "uses": ["Becoming.Kernel.DissipativeOpen.DiscreteDissipative.storage_step_le", "Becoming.Kernel.DissipativeOpen.OrderedScale.le_refl", "Becoming.Kernel.DissipativeOpen.OrderedScale.le_trans", "Generative.Trace.brecOn"]}
+{"name": "Becoming.Kernel.DissipativeOpen.OrderedScale.add_le_add", "uses": []}
+{"name": "Becoming.Kernel.DissipativeOpen.OrderedScale.add_zero", "uses": []}
+{"name": "Becoming.Kernel.DissipativeOpen.OrderedScale.le_refl", "uses": []}
+{"name": "Becoming.Kernel.DissipativeOpen.OrderedScale.le_trans", "uses": []}
+{"name": "Becoming.Kernel.DissipativeOpen.OrderedScale.zero_add", "uses": []}
+{"name": "Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant", "uses": ["Becoming.Kernel.DissipativeOpen.natOrderedScale_rightCancellative", "Becoming.Kernel.DissipativeOpen.nat_neutral_pair_invariant", "Becoming.Kernel.DissipativeOpen.neutral_pair_gfp_viability"]}
+{"name": "Becoming.Kernel.DissipativeOpen.cyclic_pair_nonvacuous_witness", "uses": ["Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant", "Becoming.Naturals.add_congr"]}
+{"name": "Becoming.Kernel.DissipativeOpen.natOrderedScale_rightCancellative", "uses": ["Becoming.le_of_add_le_add_right"]}
+{"name": "Becoming.Kernel.DissipativeOpen.nat_neutral_pair_invariant", "uses": ["Becoming.Kernel.DissipativeOpen.natOrderedScale_rightCancellative", "Becoming.Kernel.DissipativeOpen.neutral_pair_invariant"]}
+{"name": "Becoming.Kernel.DissipativeOpen.nat_stretch_balance", "uses": ["Becoming.Kernel.DissipativeOpen.DiscreteDissipative.dissipative", "Becoming.le_over_stretch"]}
+{"name": "Becoming.Kernel.DissipativeOpen.neutral_pair_gfp_viability", "uses": ["Becoming.Kernel.DissipativeOpen.neutral_pair_postFixed", "Becoming.Kernel.Modal.gfp_greatest", "Becoming.Kernel.Modal.gfp_step_viability"]}
+{"name": "Becoming.Kernel.DissipativeOpen.neutral_pair_invariant", "uses": ["Becoming.Kernel.DissipativeOpen.DiscreteDissipative.storage_step_le", "Becoming.Kernel.DissipativeOpen.OrderedScale.le_trans"]}
+{"name": "Becoming.Kernel.DissipativeOpen.neutral_pair_postFixed", "uses": ["Becoming.Kernel.DissipativeOpen.neutral_pair_invariant", "Becoming.Kernel.Modal.postFixed_guardBoxOp_iff"]}
+{"name": "Becoming.Kernel.DissipativeOpen.weighted_cyclic_pair_dissipative_invariant", "uses": ["Becoming.Kernel.DissipativeOpen.nat_neutral_pair_invariant"]}

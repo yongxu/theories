@@ -1,0 +1,20 @@
+{"name": "Becoming.Kernel.Diagonal.Says.congr", "uses": []}
+{"name": "Becoming.Kernel.Diagonal.Unfolds.chases", "uses": []}
+{"name": "Becoming.Kernel.Diagonal.Unfolds.gap_new", "uses": ["Becoming.Kernel.Diagonal.Unfolds.keeps_on", "Becoming.Kernel.Diagonal.gap_unsaid"]}
+{"name": "Becoming.Kernel.Diagonal.Unfolds.gaps_differ", "uses": ["Becoming.Kernel.Diagonal.Says.congr", "Becoming.Kernel.Diagonal.Unfolds.chases", "Becoming.Kernel.Diagonal.Unfolds.keeps_on", "Becoming.Kernel.Diagonal.gap_unsaid"]}
+{"name": "Becoming.Kernel.Diagonal.Unfolds.incomplete", "uses": ["Becoming.Kernel.Diagonal.gap_unsaid"]}
+{"name": "Becoming.Kernel.Diagonal.Unfolds.keeps", "uses": []}
+{"name": "Becoming.Kernel.Diagonal.Unfolds.keeps_on", "uses": ["Becoming.Kernel.Diagonal.Unfolds.keeps"]}
+{"name": "Becoming.Kernel.Diagonal.Unfolds.never_returns", "uses": ["Becoming.Kernel.Diagonal.Unfolds.chases", "Becoming.Kernel.Diagonal.Unfolds.keeps_on", "Becoming.Kernel.Diagonal.gap_unsaid"]}
+{"name": "Becoming.Kernel.Diagonal.alike_of_complete", "uses": ["Becoming.Kernel.Diagonal.fixed_of_complete"]}
+{"name": "Becoming.Kernel.Diagonal.claims_gap", "uses": ["Becoming.Kernel.Diagonal.gap_unsaid", "Becoming.Kernel.Diagonal.moves_not"]}
+{"name": "Becoming.Kernel.Diagonal.claims_incomplete", "uses": ["Becoming.Kernel.Diagonal.fixed_of_complete", "Becoming.Kernel.Diagonal.moves_not"]}
+{"name": "Becoming.Kernel.Diagonal.complete_iff_alike", "uses": ["Becoming.Kernel.Diagonal.alike_of_complete", "Becoming.Kernel.Diagonal.complete_of_alike"]}
+{"name": "Becoming.Kernel.Diagonal.complete_of_alike", "uses": []}
+{"name": "Becoming.Kernel.Diagonal.fixed_of_complete", "uses": []}
+{"name": "Becoming.Kernel.Diagonal.flip_moves", "uses": []}
+{"name": "Becoming.Kernel.Diagonal.gap_unsaid", "uses": []}
+{"name": "Becoming.Kernel.Diagonal.moves_not", "uses": []}
+{"name": "Becoming.Kernel.Diagonal.unfolding_fresh", "uses": []}
+{"name": "Becoming.Kernel.Diagonal.unfolding_unfolds", "uses": ["Becoming.Kernel.Diagonal.unfolding_fresh", "Becoming.Kernel.Diagonal.unfolding_zero"]}
+{"name": "Becoming.Kernel.Diagonal.unfolding_zero", "uses": []}

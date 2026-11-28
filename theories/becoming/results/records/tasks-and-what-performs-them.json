@@ -813,7 +813,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean",
       "role": "proof",
-      "sha256": "1b41012245ad1093babc17dcc1962f754d7d6bd15c5559cf1d844f9622138e7b"
+      "sha256": "0aed531d55ec9919542d92cf30f13b0ba9271d47c6e61d94caf746dd51cd8765"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261027T170011.101817Z/verification.json",

@@ -275,7 +275,7 @@
         "Becoming.EvaluativeIndependence.scope_ladder_strict_separations",
         "Becoming.EvaluativeIndependence.affected_strictly_weaker_yet_counts_every_dependent"
       ],
-      "sha256": "8a0f4dc6240fcf658752dea3a097240d956f2de7a5dfcabeb1ab6f1db3ad37c9"
+      "sha256": "3feda085483c99af446db9376b175c523d02bdc53c544c002ffecb007d5549e0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean",
@@ -321,12 +321,18 @@
       "role": "receipt",
       "sha256": "5548642c9691df4ae2dba72505254937ea6df56fd51fd7acef63e8351d4b8f4c",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261128T082552.154214Z/verification.json",
+      "role": "receipt",
+      "sha256": "d7cec5c6878694a61b973047175fb7eaad1f8327085aac3a6f4fdc9df27e5f24",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261128T082552.154214Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.EvaluativeIndependence",
       "success_pointer": "/status",
       "success_value": "passed"

@@ -232,7 +232,7 @@
         "Becoming.ScaleIrreducibility.additive_drain_breaches_pos",
         "Becoming.ScaleIrreducibility.additive_drain_breaches_pos_witness"
       ],
-      "sha256": "51b71788685ebb2930a4b67f01a6004e38e236dd8e47c6f662cf6e27eb764bdf"
+      "sha256": "b93c4ec469190cf82a5b411432276301fbeb9f8367641b1497f46b10e893411a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
@@ -286,7 +286,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "8e3c84f0c1cd8cb03ae0ecdfaa06dceeef7ae722f105a8307bd12d743f689322"
+      "sha256": "b44aaf8f4901f4fa572e5c2a02c2951fefcacd8b16dc8dfac86679d3b9fab904"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",

@@ -2,12 +2,12 @@
 {"name": "Becoming.Invariant.run", "uses": ["Becoming.Run.step"]}
 {"name": "Becoming.Invariant.trace", "uses": []}
 {"name": "Becoming.Novel.mono", "uses": []}
-{"name": "Becoming.ParamIndependent.admits_rival", "uses": []}
-{"name": "Becoming.ParamIndependent.cannot_entail", "uses": ["Becoming.ParamIndependent.not_entails"]}
-{"name": "Becoming.ParamIndependent.cannot_entail_dep", "uses": ["Becoming.ParamIndependent.not_entails_dep"]}
-{"name": "Becoming.ParamIndependent.entails_iff_universal", "uses": []}
-{"name": "Becoming.ParamIndependent.not_entails", "uses": []}
-{"name": "Becoming.ParamIndependent.not_entails_dep", "uses": []}
+{"name": "Becoming.ParamIndependent.admits_rival", "uses": ["Becoming.Kernel.Modal.ParamIndep.admits_rival"]}
+{"name": "Becoming.ParamIndependent.cannot_entail", "uses": ["Becoming.Kernel.Modal.ParamIndep.cannot_entail"]}
+{"name": "Becoming.ParamIndependent.cannot_entail_dep", "uses": ["Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep"]}
+{"name": "Becoming.ParamIndependent.entails_iff_universal", "uses": ["Becoming.Kernel.Modal.ParamIndep.entails_iff_universal"]}
+{"name": "Becoming.ParamIndependent.not_entails", "uses": ["Becoming.Kernel.Modal.ParamIndep.not_entails"]}
+{"name": "Becoming.ParamIndependent.not_entails_dep", "uses": ["Becoming.Kernel.Modal.ParamIndep.not_entails_dep"]}
 {"name": "Becoming.Reach.lift", "uses": ["Generative.trace_lift"]}
 {"name": "Becoming.Reach.map", "uses": ["Generative.trace_map"]}
 {"name": "Becoming.Reach.of_step", "uses": []}
@@ -26,25 +26,26 @@
 {"name": "Becoming.WithinClosure.trans", "uses": ["Becoming.«所闭之传递»"]}
 {"name": "Becoming.WithinClosureOf.least", "uses": []}
 {"name": "Becoming.WithinClosureOf.of_member", "uses": []}
-{"name": "Becoming.agree_refutes_factorizing_cert", "uses": []}
+{"name": "Becoming.agree_refutes_factorizing_cert", "uses": ["Becoming.Kernel.Modal.agree_refutes_closed_cert", "Becoming.Kernel.Modal.closed_iff_respects"]}
 {"name": "Becoming.aligned_signal_preserves_policies_iff", "uses": []}
 {"name": "Becoming.closedUnder_iff_closed", "uses": []}
 {"name": "Becoming.closedUnder_withinClosure", "uses": ["Becoming.«所闭之闭»"]}
 {"name": "Becoming.closedUnder_withinClosureOf", "uses": ["Becoming.WithinClosure.of_rel", "Becoming.WithinClosure.trans"]}
 {"name": "Becoming.closure_iff_certified", "uses": ["Becoming.«所闭之证»"]}
 {"name": "Becoming.complementary_resolution_headroom_sandwich", "uses": ["Becoming.Naturals.le_sub_of_add_le", "Becoming.Naturals.sub_add_cancel", "Becoming.Naturals.sub_sub", "Becoming.sub_eq_zero_of_le"]}
-{"name": "Becoming.contextEq_is_grammar_class", "uses": []}
-{"name": "Becoming.exactSummary_iff_fibers", "uses": []}
-{"name": "Becoming.factorizing_cert_iff_respects", "uses": []}
+{"name": "Becoming.contextEq_is_grammar_class", "uses": ["Becoming.Kernel.Modal.contextEq_is_grammar_class"]}
+{"name": "Becoming.exactSummary_iff_fibers", "uses": ["Becoming.Kernel.Modal.exactSummary_iff_fibers"]}
+{"name": "Becoming.factorizing_cert_iff_respects", "uses": ["Becoming.Kernel.Modal.closed_iff_respects", "Becoming.Kernel.Modal.factorizing_cert_iff_closed"]}
 {"name": "Becoming.invariant_iff_closedUnder", "uses": []}
 {"name": "Becoming.not_within_of_closed", "uses": ["Becoming.«闭而外则不所闭»"]}
 {"name": "Becoming.obs_prefix_lockstep", "uses": []}
-{"name": "Becoming.paramIndependent_of_dynamics", "uses": []}
+{"name": "Becoming.paramIndependent_of_dynamics", "uses": ["Becoming.Kernel.Modal.paramIndep_of_dynamics"]}
 {"name": "Becoming.reach_iff_withinClosure", "uses": ["Becoming.Reach.of_step", "Becoming.Reach.refl", "Becoming.Reach.trans", "Becoming.withinClosure_of_trace"]}
 {"name": "Becoming.returnsAlong_of_whole", "uses": []}
 {"name": "Becoming.unresolved_fiber_forces_joint_action", "uses": []}
 {"name": "Becoming.widening_heals_iff", "uses": ["Becoming.factorizing_cert_iff_respects"]}
-{"name": "Becoming.widening_heals_pair_breaks_agree", "uses": []}
+{"name": "Becoming.widening_heals_pair_breaks_agree", "uses": ["Becoming.Kernel.Modal.closed_iff_respects", "Becoming.Kernel.Modal.widening_pair_breaks_agree"]}
+{"name": "Becoming.widening_refines_separates", "uses": ["Becoming.Kernel.Modal.closed_iff_respects", "Becoming.Kernel.Modal.widening_refines_separates"]}
 {"name": "Becoming.withinClosureOf_iff", "uses": []}
 {"name": "Becoming.withinClosureOf_single", "uses": []}
 {"name": "Becoming.withinClosure_iff_within", "uses": []}

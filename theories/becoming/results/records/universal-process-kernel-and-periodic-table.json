@@ -194,7 +194,7 @@
       "declarations": [
         "UniversalKernel.universal_kernel_periodic_table_synthesis"
       ],
-      "sha256": "201e834e8ce600e43ea4409f7977c923f901eeb765e2bd7fed7e2918b49a47a4"
+      "sha256": "10ad5abf469783e7759a64ea47a93104fb1ec5773cbf0a8a8f201d7fe5a11190"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Base.lean",
@@ -211,7 +211,7 @@
         "UniversalKernel.ContractiveTube.toScaleTube",
         "UniversalKernel.MetaethicalFirewallWitness"
       ],
-      "sha256": "f0316fcd1058b451a3582a5ac1d4862c011998cfab344a4c280d066393f89665"
+      "sha256": "ae56e8137e4f0f6f2ea76a950cb9a0dc5230c6c9b9e488e496efb2020be2eaed"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/UniversalLaws.lean",
@@ -227,7 +227,7 @@
         "UniversalKernel.ContractiveTube.certifies_kernel",
         "UniversalKernel.metaethical_firewall_universal"
       ],
-      "sha256": "de476bd1d0fe96de89039eeb94b238f434f2c286d821b9c3bac47a0dc57df360"
+      "sha256": "9911e5057e17b4f9b97d0a758e0ef6a9b9c9284663c0dd9798abcd1786817969"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/PeriodicTable.lean",
@@ -249,7 +249,7 @@
         "UniversalKernel.l2_classical_universal_broadcastable",
         "UniversalKernel.l3_no_universal_quantum_cloning"
       ],
-      "sha256": "f2c0cc9bc8e13358190af912eebb9309d6888e0027000b4837e4c679e74210ff"
+      "sha256": "5d8eca56748949f3b008295c5edf727b093aabc3c4751d34e427af3621aa6144"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean",
@@ -275,7 +275,7 @@
         "UniversalKernel.l3_commutant_drain_viability_split",
         "UniversalKernel.l3_commutant_widening_heals"
       ],
-      "sha256": "48cdfe7405721fbd0bdb517b159a763d7bb37584f556b28a138ebc2dc656374a"
+      "sha256": "a9dea2fd73eb33ba85e36ffa1b1199f6f4bd74e1baee0e6ec4986bd386ba81c5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean",
@@ -288,7 +288,7 @@
         "Becoming.widening_heals_iff",
         "Becoming.widening_heals_pair_breaks_agree"
       ],
-      "sha256": "1b41012245ad1093babc17dcc1962f754d7d6bd15c5559cf1d844f9622138e7b"
+      "sha256": "0aed531d55ec9919542d92cf30f13b0ba9271d47c6e61d94caf746dd51cd8765"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
@@ -301,12 +301,12 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/check_universal_kernel.py",
       "role": "integration",
-      "sha256": "d73a3d3e3358e974d79f79a8edfe79598ab3ad54b62dbd85af755bc417e6c67a"
+      "sha256": "42c1116023e1db14b04b6c700a6b0afb000f4c17d7b2a44b5556223799e985d3"
     },
     {
       "path": "tools/research/tests/test_universal_kernel_tampers.py",
       "role": "provenance",
-      "sha256": "5f5a08e2f892be15cb8386a7a19dd165b784350e646bd38e5b7d7bdde7cdce63"
+      "sha256": "ecd0953d3ce68a1d1593fa634245011be9dbf3e1ab0065e59144b64fb55c3229"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-checks/20261127T125257.793170Z/verification.json",
@@ -319,12 +319,18 @@
       "role": "receipt",
       "sha256": "4c67c49e4c4556557ea8e0017080b77ef9e55fd663e961bedddcf237fa1a5fa2",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-checks/20261128T092427.356817Z/verification.json",
+      "role": "receipt",
+      "sha256": "18239e46e05b0e27f6d3eb3679839bc0a68cb8c589f08d09580b675bf1cf6d9f",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-checks/20261127T163634.987961Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-checks/20261128T092427.356817Z/verification.json",
       "sha256_pointer": "/source_sha256/UniversalKernel",
       "success_pointer": "/status",
       "success_value": "passed"

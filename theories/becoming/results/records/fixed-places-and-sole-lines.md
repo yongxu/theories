@@ -154,6 +154,7 @@ Continues place-relations-in-context (Y2), which listed 初上无位, the line a
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json) | — |
 | proof | [LumpingCore.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LumpingCore.lean) | `Becoming.Learning.goAlike_iff_lumped` |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261128T082552.154214Z/verification.json) | — |
 
 Aliases: `初上无位`, `初上無位`, `初上无阴阳定位`, `辯位`, `卦主`, `一爻为主`, `独应`, `上下應之`, `上下應`, `乘五剛`, `周易略例`, `王弼`, `the sole line`, `places between the ends`, `second relation of phase`, `Becoming.Hexagram.top_no_parity`, `Becoming.Hexagram.holdsPlace`, `Becoming.Hexagram.sole_unique`, `Becoming.Hexagram.sole_top_passes`, `Becoming.Hexagram.placeStatements_hold`
 

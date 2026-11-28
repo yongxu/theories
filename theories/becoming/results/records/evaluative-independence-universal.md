@@ -74,6 +74,7 @@ Generalizes Hume's is-ought separation across free evaluative parameters, Nat vs
 | provenance | [test_evaluative_independence_tampers.py](../../../../experiments/hard-unknowns/test_evaluative_independence_tampers.py) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-checks/20261127T200437.726852Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261128T082552.154214Z/verification.json) | — |
 
 Aliases: `Becoming.EvaluativeIndependence.Independent`, `Becoming.EvaluativeIndependence.Independent.entails_iff_universal`, `Becoming.EvaluativeIndependence.TwoOutcomePair`, `Becoming.EvaluativeIndependence.CoupledValueSystem`, `Becoming.EvaluativeIndependence.ScopeLe`, `Becoming.EvaluativeBridge.webDrawnDependence_detects_lost_admission`, `Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis`, `QuantumOperatorLayer.three_layer_evaluative_independence_synthesis`
 

@@ -108,6 +108,7 @@ Closes the third gap of the map of the Chinese sources onto the spine (record ch
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json) | — |
 | proof | [PaceCore.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PaceCore.lean) | `Becoming.Pace.paced`, `Becoming.Pace.turn`, `Becoming.Pace.paced_succ` |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261128T082552.154214Z/verification.json) | — |
 
 Aliases: `capture through the rule`, `经由规则的捕获`, `rule capture`, `the winner shapes the rule`, `胜者塑造规则`, `二柄`, `君反制于臣`, `据有余而制不足`, `壹赏壹刑壹教`, `Becoming.RuleCapture.locked_stays`, `Becoming.RuleCapture.perturbation_absorbed`, `Becoming.RuleCapture.uniform_locks`, `Becoming.RuleCapture.favouring_locks`, `Becoming.RuleCapture.CarrierCounts.margin_course`
 

@@ -111,6 +111,7 @@ Following Ren's “push the frontier, as far as possible” of 12 October 2026. 
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261128T082552.154214Z/verification.json) | — |
 
 Aliases: `Becoming.Diagonal.gap_unsaid`, `Becoming.Diagonal.fixed_of_complete`, `Becoming.Diagonal.claims_incomplete`, `Becoming.Frame.self_incomplete`, `Becoming.Diagonal.complete_iff_alike`, `Becoming.Diagonal.Unfolds`, `Becoming.Diagonal.Unfolds.never_returns`, `Becoming.Diagonal.Unfolds.unheld`, `Becoming.Diagonal.unfolding_open`, `Becoming.Diagonal.revision_never_rests`, `Becoming.Diagonal.negation_returns`, `diagonal`, `对角线`, `Lawvere fixed point`, `Lawvere 不动点`, `liar as rhythm`, `说谎者的节律`
 

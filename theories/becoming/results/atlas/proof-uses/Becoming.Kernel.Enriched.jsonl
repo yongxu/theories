@@ -1,0 +1,49 @@
+{"name": "Becoming.Kernel.Enriched.BoundaryCone.certifies_gfp", "uses": ["Becoming.Kernel.Enriched.BoundaryCone.postFixed", "Becoming.Kernel.Modal.gfp_greatest"]}
+{"name": "Becoming.Kernel.Enriched.BoundaryCone.closed", "uses": ["Becoming.Kernel.DissipativeOpen.OrderedScale.add_le_add", "Becoming.Kernel.DissipativeOpen.OrderedScale.le_refl", "Becoming.Kernel.DissipativeOpen.OrderedScale.le_trans", "Becoming.Kernel.Enriched.BoundaryCone.gain_mono", "Becoming.Kernel.Enriched.BoundaryCone.radius_closed", "Becoming.Kernel.Enriched.BoundaryCone.step_contract"]}
+{"name": "Becoming.Kernel.Enriched.BoundaryCone.cone_sound", "uses": []}
+{"name": "Becoming.Kernel.Enriched.BoundaryCone.gain_mono", "uses": []}
+{"name": "Becoming.Kernel.Enriched.BoundaryCone.postFixed", "uses": ["Becoming.Kernel.Enriched.BoundaryCone.closed", "Becoming.Kernel.Enriched.BoundaryCone.cone_sound", "Becoming.Kernel.Modal.postFixed_guardBoxOp_iff"]}
+{"name": "Becoming.Kernel.Enriched.BoundaryCone.radius_closed", "uses": []}
+{"name": "Becoming.Kernel.Enriched.BoundaryCone.step_contract", "uses": []}
+{"name": "Becoming.Kernel.Enriched.BoundedRankChain.bound", "uses": []}
+{"name": "Becoming.Kernel.Enriched.BoundedRankChain.mono", "uses": []}
+{"name": "Becoming.Kernel.Enriched.BoundedRankChain.stabilizes", "uses": ["Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_within_slack"]}
+{"name": "Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_pred", "uses": ["Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_within_slack", "Becoming.Naturals.sub_antitone"]}
+{"name": "Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_within_slack", "uses": ["Becoming.Kernel.Enriched.BoundedRankChain.bound", "Becoming.Kernel.Enriched.BoundedRankChain.mono", "Becoming.Kernel.Enriched.monotone_chain_stabilizes_within"]}
+{"name": "Becoming.Kernel.Enriched.BoundedRankChain.strict_ascent_length_le", "uses": ["Becoming.Kernel.Enriched.BoundedRankChain.bound", "Becoming.Kernel.Enriched.BoundedRankChain.strict_ascent_lower_bound"]}
+{"name": "Becoming.Kernel.Enriched.BoundedRankChain.strict_ascent_lower_bound", "uses": []}
+{"name": "Becoming.Kernel.Enriched.Preorder.refl", "uses": []}
+{"name": "Becoming.Kernel.Enriched.Preorder.trans", "uses": []}
+{"name": "Becoming.Kernel.Enriched.QuasiDist.refl", "uses": []}
+{"name": "Becoming.Kernel.Enriched.QuasiDist.tri", "uses": []}
+{"name": "Becoming.Kernel.Enriched.ScaleTube.certifies_gfp", "uses": ["Becoming.Kernel.Enriched.BoundaryCone.certifies_gfp"]}
+{"name": "Becoming.Kernel.Enriched.ScaleTube.closed", "uses": ["Becoming.Kernel.Enriched.BoundaryCone.closed"]}
+{"name": "Becoming.Kernel.Enriched.ScaleTube.gain_mono", "uses": []}
+{"name": "Becoming.Kernel.Enriched.ScaleTube.iter_stays_in_tube", "uses": ["Becoming.Kernel.Enriched.ScaleTube.closed"]}
+{"name": "Becoming.Kernel.Enriched.ScaleTube.iter_viable", "uses": ["Becoming.Kernel.Enriched.ScaleTube.iter_stays_in_tube", "Becoming.Kernel.Enriched.ScaleTube.tube_sound"]}
+{"name": "Becoming.Kernel.Enriched.ScaleTube.radius_closed", "uses": []}
+{"name": "Becoming.Kernel.Enriched.ScaleTube.step_contract", "uses": []}
+{"name": "Becoming.Kernel.Enriched.ScaleTube.tube_sound", "uses": []}
+{"name": "Becoming.Kernel.Enriched.TotalPreorder.refl", "uses": []}
+{"name": "Becoming.Kernel.Enriched.TotalPreorder.total", "uses": []}
+{"name": "Becoming.Kernel.Enriched.TotalPreorder.trans", "uses": []}
+{"name": "Becoming.Kernel.Enriched.VSimulation.absorb_step", "uses": ["Becoming.Kernel.DissipativeOpen.OrderedScale.le_refl", "Becoming.Kernel.Enriched.VSimulation.near_mono", "Becoming.Kernel.Enriched.VSimulation.step_sim"]}
+{"name": "Becoming.Kernel.Enriched.VSimulation.absorbing_closed", "uses": ["Becoming.Kernel.Enriched.VSimulation.absorb_step"]}
+{"name": "Becoming.Kernel.Enriched.VSimulation.absorbing_radius_transfer", "uses": ["Becoming.Kernel.Enriched.VSimulation.absorbing_closed", "Becoming.Kernel.Enriched.VSimulation.near_mono", "Becoming.Kernel.Modal.gfp_greatest", "Becoming.Kernel.Modal.gfp_postfixed", "Becoming.Kernel.Modal.gfp_step_viability", "Becoming.Kernel.Modal.guardBoxOp_mono", "Becoming.Kernel.Modal.postFixed_guardBoxOp_iff"]}
+{"name": "Becoming.Kernel.Enriched.VSimulation.gain_mono", "uses": []}
+{"name": "Becoming.Kernel.Enriched.VSimulation.near_mono", "uses": []}
+{"name": "Becoming.Kernel.Enriched.VSimulation.step_sim", "uses": []}
+{"name": "Becoming.Kernel.Enriched.VSimulation.trace_sim", "uses": ["Becoming.Kernel.Enriched.VSimulation.step_sim", "Generative.Trace.brecOn"]}
+{"name": "Becoming.Kernel.Enriched.antitone_chain_stabilizes", "uses": ["Becoming.Kernel.Enriched.BoundedRankChain.stabilizes", "Becoming.Kernel.Enriched.antitone_le_zero", "Becoming.Naturals.sub_antitone", "Becoming.add_right_cancel", "Becoming.add_sub_of_le"]}
+{"name": "Becoming.Kernel.Enriched.antitone_le_zero", "uses": []}
+{"name": "Becoming.Kernel.Enriched.dpi_scale_comp", "uses": ["Becoming.Kernel.DissipativeOpen.OrderedScale.le_trans"]}
+{"name": "Becoming.Kernel.Enriched.dpi_scale_id", "uses": ["Becoming.Kernel.DissipativeOpen.OrderedScale.le_refl"]}
+{"name": "Becoming.Kernel.Enriched.dpi_scale_iter", "uses": ["Becoming.Kernel.DissipativeOpen.OrderedScale.le_refl", "Becoming.Kernel.DissipativeOpen.OrderedScale.le_trans"]}
+{"name": "Becoming.Kernel.Enriched.iterMap_le_of_absorb", "uses": []}
+{"name": "Becoming.Kernel.Enriched.iterMap_mono", "uses": []}
+{"name": "Becoming.Kernel.Enriched.iterMap_succ_apply", "uses": []}
+{"name": "Becoming.Kernel.Enriched.monotone_aggregator_clone_dominates", "uses": ["Becoming.Kernel.Enriched.TotalPreorder.refl", "Becoming.Kernel.Enriched.TotalPreorder.total"]}
+{"name": "Becoming.Kernel.Enriched.monotone_chain_stabilizes_within", "uses": ["Becoming.CoreHelpers.sub_lt_sub_of_lt", "Becoming.le_of_sub_eq_zero"]}
+{"name": "Becoming.Kernel.Enriched.monotone_scalar_collapse", "uses": ["Becoming.Kernel.Enriched.TotalPreorder.refl", "Becoming.Kernel.Enriched.TotalPreorder.total", "Becoming.Kernel.Enriched.total_refutes_crossed_relations"]}
+{"name": "Becoming.Kernel.Enriched.total_refutes_crossed_relations", "uses": []}
+{"name": "Becoming.Kernel.Enriched.total_safe_iff_nested", "uses": ["Becoming.Kernel.Enriched.TotalPreorder.total"]}

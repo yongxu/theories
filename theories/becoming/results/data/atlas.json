@@ -71626,17 +71626,6 @@
        "Becoming.OpenEndedComposition.switchoverInv_certificate",
        "Becoming.OpenEndedComposition.scoped_substrate_margin_step"
       ]
-     },
-     {
-      "dynamics": [
-       "evaluative-independence-universal"
-      ],
-      "chain": [
-       "Becoming.SeamLoop.seamLoop_metaethical_firewall",
-       "Becoming.dynamicsLaw_cannot_entail_unrestricted",
-       "Becoming.EvaluativeIndependence.Independent.cannot_entail",
-       "Becoming.EvaluativeIndependence.Independent.not_entails"
-      ]
      }
     ],
     "used_by": [
@@ -218620,18 +218609,18 @@
   "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "printed_from": {
-   "commit": "5a9eb4cb6472177f25dd575a082dc105a7620ad6",
-   "core_run": "20261127T234731.448026Z"
+   "commit": "f21f9dcc0cd5823ad7aea5d899c5d493c3c45b97",
+   "core_run": "20261128T082552.154214Z"
   },
-  "core_sources_sha256": "13ee0551762e25eaa0288e853106dc68fa6e15f320eb56a1a0656e5c08c25d4e",
+  "core_sources_sha256": "ab61b118b9cd33a46f516676781a4f7bb01fccbf8dbfffdd8131f4c0b61ef81c",
   "counts": {
-   "modules": 469,
-   "theorems": 23581,
+   "modules": 474,
+   "theorems": 23727,
    "uses_without_row": 65
   },
   "counted": {
-   "modules": 469,
-   "theorems": 23581,
+   "modules": 474,
+   "theorems": 23727,
    "uses_without_row": 65
   },
   "binds_receipt": true,

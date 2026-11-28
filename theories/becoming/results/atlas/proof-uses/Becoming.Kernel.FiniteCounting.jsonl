@@ -1,0 +1,17 @@
+{"name": "Becoming.Kernel.FiniteCounting.add_six_mod_three", "uses": ["Becoming.CoreHelpers.mod_add_self"]}
+{"name": "Becoming.Kernel.FiniteCounting.add_six_mod_two", "uses": ["Becoming.CoreHelpers.mod_add_self"]}
+{"name": "Becoming.Kernel.FiniteCounting.card_lower_bound_of_pairwise_sep", "uses": ["Becoming.Kernel.FiniteCounting.distinct_of_distinctUnder", "Becoming.Kernel.FiniteCounting.eq_of_rel_of_distinctUnder", "Becoming.length_le_of_matched"]}
+{"name": "Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap", "uses": []}
+{"name": "Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap_from", "uses": ["Becoming.CoreHelpers.div_mod_decomp", "Becoming.CoreHelpers.sub_lt_of_lt_add", "Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap", "Becoming.Kernel.FiniteCounting.mul_six_add_mod_three", "Becoming.Kernel.FiniteCounting.mul_six_add_mod_two", "Becoming.add_sub_of_le"]}
+{"name": "Becoming.Kernel.FiniteCounting.distinct_of_distinctUnder", "uses": []}
+{"name": "Becoming.Kernel.FiniteCounting.eq_of_rel_of_distinctUnder", "uses": ["Becoming.mem_cons_cases"]}
+{"name": "Becoming.Kernel.FiniteCounting.indexed_stock_unheld", "uses": ["Becoming.Kernel.FiniteCounting.stock_unheld", "Becoming.ListTests.mem_map_of", "Becoming.Undecided.mem_upto"]}
+{"name": "Becoming.Kernel.FiniteCounting.mul_six_add_mod_three", "uses": ["Becoming.Kernel.FiniteCounting.add_six_mod_three"]}
+{"name": "Becoming.Kernel.FiniteCounting.mul_six_add_mod_two", "uses": ["Becoming.Kernel.FiniteCounting.add_six_mod_two"]}
+{"name": "Becoming.Kernel.FiniteCounting.nat_pigeonhole_bounded", "uses": ["Becoming.Kernel.FiniteCounting.upto_length", "Becoming.Undecided.mem_upto", "Becoming.revisits_within"]}
+{"name": "Becoming.Kernel.FiniteCounting.no_disjoint_periodic_two_three", "uses": ["Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap"]}
+{"name": "Becoming.Kernel.FiniteCounting.no_injective_into_shorter_list", "uses": ["Becoming.length_le_of_matched"]}
+{"name": "Becoming.Kernel.FiniteCounting.no_two_three_collision", "uses": []}
+{"name": "Becoming.Kernel.FiniteCounting.stock_unheld", "uses": ["Becoming.Kernel.FiniteCounting.two_ne_odd", "Becoming.mem_cons_cases"]}
+{"name": "Becoming.Kernel.FiniteCounting.two_ne_odd", "uses": []}
+{"name": "Becoming.Kernel.FiniteCounting.upto_length", "uses": []}
