@@ -3100,6 +3100,11 @@
       "region": "knowing",
       "base": "periphery",
       "note": "ScaleIrreducibility (#22): 0-authored-axiom L1 contextual anti-ranking (k >= 2), constructive k -> k+1 scale-lift hierarchy, greedy oOpt drain blockage, (m+1)^k & bits(m+1) capacity across L1-L3, and Periodic Table"
+    },
+    "open-ontology-and-scale-condensation": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "OpenOntology (#23): 102 L1 0-authored-axiom thms for unindexed OntologyStage/AnchorPullback, diagonal escape, endogenous Moore/bisimulation condensation & dom4 all-partition uniqueness, L2 slow-manifold transfer, L3 Type I operator tower & tower-native Pauli disturbance, and coupled 3-layer firewall"
     }
   },
   "modules": {
@@ -5474,6 +5479,11 @@
       "note": "v4.30.0-rc2 periphery #21 (L1-L3 constructive core): 0-axiom Core open viability-refinement cone, L2 ContinuousFEPBridge, and L3 DynamicSubalgebraBoundary"
     },
     "ScaleIrreducibility": "knowing",
+    "OpenOntology": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "v4.30.0-rc2 periphery #23 (L1-L3 constructive core): 0-authored-axiom L1 Core & ScaleCondensation, L2 ContinuousCondensation, L3 OperatorTower, and PeriodicTable"
+    },
     "Becoming.CausalConeScopeBridge": {
       "region": "knowing",
       "base": "frame",

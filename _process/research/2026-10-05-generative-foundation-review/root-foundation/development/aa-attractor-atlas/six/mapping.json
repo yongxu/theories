@@ -50967,5 +50967,57 @@
     "takes_unbound": {
       "card-discrete-steps": "commitment"
     }
+  },
+  "OpenOntology.admissibleHandoff_preserves_source_obligation": {
+    "family": "B",
+    "source": "source text",
+    "binders": [],
+    "takes_unbound": {
+      "card-discrete-steps": "commitment",
+      "oo-open-morphism-anchor-and-condensation": "definition"
+    }
+  },
+  "OpenOntology.open_ontology_tower_exceeds_every_fixed_carrier": {
+    "family": "B",
+    "source": "source text",
+    "binders": [],
+    "takes_unbound": {
+      "card-discrete-steps": "commitment",
+      "oo-open-morphism-anchor-and-condensation": "definition"
+    }
+  },
+  "OpenOntology.ScaleCondensation.condensation_unique_viable_partition_of_dom4": {
+    "family": "B",
+    "source": "source text",
+    "binders": [],
+    "takes_unbound": {
+      "card-discrete-steps": "commitment",
+      "oo-open-morphism-anchor-and-condensation": "definition"
+    }
+  },
+  "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel": {
+    "family": "B",
+    "source": "source text",
+    "binders": [],
+    "takes_unbound": {
+      "oo-open-morphism-anchor-and-condensation": "definition"
+    }
+  },
+  "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall": {
+    "family": "B",
+    "source": "source text",
+    "binders": [],
+    "takes_unbound": {
+      "oo-open-morphism-anchor-and-condensation": "definition"
+    }
+  },
+  "OpenOntology.PeriodicTable.open_ontology_periodic_table": {
+    "family": "B",
+    "source": "source text",
+    "binders": [],
+    "takes_unbound": {
+      "card-discrete-steps": "commitment",
+      "oo-open-morphism-anchor-and-condensation": "definition"
+    }
   }
 }

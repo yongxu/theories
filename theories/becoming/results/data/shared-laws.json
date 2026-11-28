@@ -58,9 +58,9 @@
   ]
  },
  "counts": {
-  "laws": 4661,
+  "laws": 4667,
   "no_declarations": 9,
-  "outside": 483,
+  "outside": 489,
   "grammar": 1195,
   "balance, represented": 644,
   "anchor, not reached": 103,
@@ -38289,6 +38289,188 @@
     ],
     "grammar": true,
     "dependence": "grammar"
+   }
+  ],
+  "open-ontology-and-scale-condensation": [
+   {
+    "law": 1,
+    "declarations": [
+     "OpenOntology.admissibleHandoff_preserves_source_obligation",
+     "OpenOntology.headroom_renewal_derives_certificate",
+     "OpenOntology.headroom_handoff_derives_kernel",
+     "OpenOntology.switchover_overdraft_rejected",
+     "OpenOntology.openChain_preserves_anchor_and_kernel",
+     "OpenOntology.open_ontology_universal_non_sealing",
+     "OpenOntology.extension_resolves_fiberSplit_in_headroom_sandwich",
+     "OpenOntology.unanchored_extension_wireheads_floor",
+     "OpenOntology.anchored_extension_rejects_wireheading"
+    ],
+    "outside": [
+     "OpenOntology.admissibleHandoff_preserves_source_obligation",
+     "OpenOntology.headroom_renewal_derives_certificate",
+     "OpenOntology.headroom_handoff_derives_kernel",
+     "OpenOntology.switchover_overdraft_rejected",
+     "OpenOntology.openChain_preserves_anchor_and_kernel",
+     "OpenOntology.open_ontology_universal_non_sealing",
+     "OpenOntology.extension_resolves_fiberSplit_in_headroom_sandwich",
+     "OpenOntology.unanchored_extension_wireheads_floor",
+     "OpenOntology.anchored_extension_rejects_wireheading"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "OpenOntology.towerStep_mismatch_breaks_anchorGuard",
+     "OpenOntology.open_ontology_tower_exceeds_every_fixed_carrier",
+     "OpenOntology.open_ontology_exceeds_every_fixed_plant",
+     "OpenOntology.diagonal_context_extension_escapes_any_fixed_vocabulary",
+     "OpenOntology.diagonal_guard_relevant_extension",
+     "OpenOntology.diagonal_obs_extension_escapes_any_internal_probe",
+     "OpenOntology.unitEpoch_recovers_openChain",
+     "OpenOntology.genuineOpenOntologyLaw_inhabited",
+     "OpenOntology.openTowerLaw_holds",
+     "OpenOntology.openOntology_evaluative_firewall"
+    ],
+    "outside": [
+     "OpenOntology.towerStep_mismatch_breaks_anchorGuard",
+     "OpenOntology.open_ontology_tower_exceeds_every_fixed_carrier",
+     "OpenOntology.open_ontology_exceeds_every_fixed_plant",
+     "OpenOntology.diagonal_context_extension_escapes_any_fixed_vocabulary",
+     "OpenOntology.diagonal_guard_relevant_extension",
+     "OpenOntology.diagonal_obs_extension_escapes_any_internal_probe",
+     "OpenOntology.unitEpoch_recovers_openChain",
+     "OpenOntology.genuineOpenOntologyLaw_inhabited",
+     "OpenOntology.openTowerLaw_holds",
+     "OpenOntology.openOntology_evaluative_firewall"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "OpenOntology.ScaleCondensation.behavRefineEq_stabilized_congruent",
+     "OpenOntology.ScaleCondensation.w1_endogenous_derives_eqLeft",
+     "OpenOntology.ScaleCondensation.contextEq_core_is_coarsest_lumpable_class",
+     "OpenOntology.ScaleCondensation.contextEq_core_matches_macroBlock",
+     "OpenOntology.ScaleCondensation.condense_commutes_macroNext",
+     "OpenOntology.ScaleCondensation.macro_det_kernel_iff_micro_kernel",
+     "OpenOntology.ScaleCondensation.condensedProcess_kernel_iff",
+     "OpenOntology.ScaleCondensation.condensation_preserves_anchor_and_kernel",
+     "OpenOntology.ScaleCondensation.w1_micro_closedLoop_commutes_with_macroConeStage",
+     "OpenOntology.ScaleCondensation.w1_macro_kernel_lifts_to_micro_closedLoop",
+     "OpenOntology.ScaleCondensation.micro_condensation_then_macro_extension_chain",
+     "OpenOntology.ScaleCondensation.broken_fiber_destroys_condensation",
+     "OpenOntology.ScaleCondensation.unanchored_condensation_allows_wireheading",
+     "OpenOntology.ScaleCondensation.anchored_condensation_rejects_wireheading",
+     "OpenOntology.ScaleCondensation.microConeStage_exhausts_at_reserve_3",
+     "OpenOntology.ScaleCondensation.overCoarseStage_blind_policy_fails",
+     "OpenOntology.ScaleCondensation.condensation_unique_viable_partition_of_dom4",
+     "OpenOntology.ScaleCondensation.condensation_two_wall_necessity_cone"
+    ],
+    "outside": [
+     "OpenOntology.ScaleCondensation.behavRefineEq_stabilized_congruent",
+     "OpenOntology.ScaleCondensation.w1_endogenous_derives_eqLeft",
+     "OpenOntology.ScaleCondensation.contextEq_core_is_coarsest_lumpable_class",
+     "OpenOntology.ScaleCondensation.contextEq_core_matches_macroBlock",
+     "OpenOntology.ScaleCondensation.condense_commutes_macroNext",
+     "OpenOntology.ScaleCondensation.macro_det_kernel_iff_micro_kernel",
+     "OpenOntology.ScaleCondensation.condensedProcess_kernel_iff",
+     "OpenOntology.ScaleCondensation.condensation_preserves_anchor_and_kernel",
+     "OpenOntology.ScaleCondensation.w1_micro_closedLoop_commutes_with_macroConeStage",
+     "OpenOntology.ScaleCondensation.w1_macro_kernel_lifts_to_micro_closedLoop",
+     "OpenOntology.ScaleCondensation.micro_condensation_then_macro_extension_chain",
+     "OpenOntology.ScaleCondensation.broken_fiber_destroys_condensation",
+     "OpenOntology.ScaleCondensation.unanchored_condensation_allows_wireheading",
+     "OpenOntology.ScaleCondensation.anchored_condensation_rejects_wireheading",
+     "OpenOntology.ScaleCondensation.microConeStage_exhausts_at_reserve_3",
+     "OpenOntology.ScaleCondensation.overCoarseStage_blind_policy_fails",
+     "OpenOntology.ScaleCondensation.condensation_unique_viable_partition_of_dom4",
+     "OpenOntology.ScaleCondensation.condensation_two_wall_necessity_cone"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "OpenOntology.ContinuousCondensation.approxCondensation_zero_recovers_exact",
+     "OpenOntology.ContinuousCondensation.approxCondensation_allows_persistent_hidden_micro_identity",
+     "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel",
+     "OpenOntology.ContinuousCondensation.fastSlow_induces_macro_contractive_tube",
+     "OpenOntology.ContinuousCondensation.fastSlow_exact_decay_to_manifold",
+     "OpenOntology.ContinuousCondensation.exactLinearFastSlow_decays_and_certifies",
+     "OpenOntology.ContinuousCondensation.noncontractive_fast_mode_never_decays_witness",
+     "OpenOntology.ContinuousCondensation.leakage_excess_escapes_tube_witness",
+     "OpenOntology.ContinuousCondensation.headroom_gated_dimension_growth_iff",
+     "OpenOntology.ContinuousCondensation.dimension_growth_rescues_viability_kernel",
+     "OpenOntology.ContinuousCondensation.fixed_dim_linear_projection_blindness_wall",
+     "OpenOntology.ContinuousCondensation.fixed_dim_stochastic_blindness_and_mode_escape"
+    ],
+    "outside": [
+     "OpenOntology.ContinuousCondensation.approxCondensation_zero_recovers_exact",
+     "OpenOntology.ContinuousCondensation.approxCondensation_allows_persistent_hidden_micro_identity",
+     "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel",
+     "OpenOntology.ContinuousCondensation.fastSlow_induces_macro_contractive_tube",
+     "OpenOntology.ContinuousCondensation.fastSlow_exact_decay_to_manifold",
+     "OpenOntology.ContinuousCondensation.exactLinearFastSlow_decays_and_certifies",
+     "OpenOntology.ContinuousCondensation.noncontractive_fast_mode_never_decays_witness",
+     "OpenOntology.ContinuousCondensation.leakage_excess_escapes_tube_witness",
+     "OpenOntology.ContinuousCondensation.headroom_gated_dimension_growth_iff",
+     "OpenOntology.ContinuousCondensation.dimension_growth_rescues_viability_kernel",
+     "OpenOntology.ContinuousCondensation.fixed_dim_linear_projection_blindness_wall",
+     "OpenOntology.ContinuousCondensation.fixed_dim_stochastic_blindness_and_mode_escape"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "OpenOntology.OperatorTower.towerEmbedStep_injective",
+     "OpenOntology.OperatorTower.tower_center_strict_growth",
+     "OpenOntology.OperatorTower.l3_inductive_typeI_center_growth",
+     "OpenOntology.OperatorTower.l3_branching_zero_center_flat_witness",
+     "OpenOntology.OperatorTower.tower_edgeLaw_condensation_compatibility",
+     "OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening",
+     "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
+     "OpenOntology.OperatorTower.l2_classical_extension_nondisturbing",
+     "OpenOntology.OperatorTower.l3_noncommutative_ontology_extension_wall",
+     "OpenOntology.OperatorTower.l3_entangled_cross_stage_obstruction",
+     "OpenOntology.OperatorTower.tower_commutative_recovers_classical"
+    ],
+    "outside": [
+     "OpenOntology.OperatorTower.towerEmbedStep_injective",
+     "OpenOntology.OperatorTower.tower_center_strict_growth",
+     "OpenOntology.OperatorTower.l3_inductive_typeI_center_growth",
+     "OpenOntology.OperatorTower.l3_branching_zero_center_flat_witness",
+     "OpenOntology.OperatorTower.tower_edgeLaw_condensation_compatibility",
+     "OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening",
+     "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
+     "OpenOntology.OperatorTower.l2_classical_extension_nondisturbing",
+     "OpenOntology.OperatorTower.l3_noncommutative_ontology_extension_wall",
+     "OpenOntology.OperatorTower.l3_entangled_cross_stage_obstruction",
+     "OpenOntology.OperatorTower.tower_commutative_recovers_classical"
+    ]
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "OpenOntology.PeriodicTable.openOntology_l1_to_l2_condensation_bridge",
+     "OpenOntology.PeriodicTable.w1_l1_to_l2_condensation_instantiation",
+     "OpenOntology.PeriodicTable.w1_l3_edgeLaw_matches_w1_condensation",
+     "OpenOntology.PeriodicTable.openOntology_l2_metricLaxSim_tube",
+     "OpenOntology.PeriodicTable.threeLayerOpenOntologyLaw_inhabited",
+     "OpenOntology.PeriodicTable.openOntology_three_layer_combined_firewall",
+     "OpenOntology.PeriodicTable.openOntology_multi_dim_firewall",
+     "OpenOntology.PeriodicTable.openOntology_coupled_firewall_of_independent",
+     "OpenOntology.PeriodicTable.open_ontology_periodic_table"
+    ],
+    "outside": [
+     "OpenOntology.PeriodicTable.openOntology_l1_to_l2_condensation_bridge",
+     "OpenOntology.PeriodicTable.w1_l1_to_l2_condensation_instantiation",
+     "OpenOntology.PeriodicTable.w1_l3_edgeLaw_matches_w1_condensation",
+     "OpenOntology.PeriodicTable.openOntology_l2_metricLaxSim_tube",
+     "OpenOntology.PeriodicTable.threeLayerOpenOntologyLaw_inhabited",
+     "OpenOntology.PeriodicTable.openOntology_three_layer_combined_firewall",
+     "OpenOntology.PeriodicTable.openOntology_multi_dim_firewall",
+     "OpenOntology.PeriodicTable.openOntology_coupled_firewall_of_independent",
+     "OpenOntology.PeriodicTable.open_ontology_periodic_table"
+    ]
    }
   ],
   "oplax-history-comparison-and-relational-loss": [

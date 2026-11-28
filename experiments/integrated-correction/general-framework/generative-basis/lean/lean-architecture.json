@@ -153,15 +153,17 @@
       "lake_libs": [
         "GenerativeViability",
         "ScaleIrreducibility",
+        "OpenOntology",
         "ConstructiveSynthesis"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
       "freeze_policy": "additive-extension",
-      "description": "Constructive generative, scale-irreducibility & stochastic synthesis cores: GenerativeViability (7 submodules + root, 331 theorems / 639 declarations incl. Donsker-Varadhan FEP bridge), ScaleIrreducibility (5 submodules + root, 110 theorems / 158 declarations), and ConstructiveSynthesis (7 flagship pillars + root, 371 theorems / 562 declarations incl. 0-axiom ReflectiveCaptureAndOpenFuture).",
+      "description": "Constructive generative, scale-irreducibility, open-ontology & stochastic synthesis cores: GenerativeViability (7 submodules + root, 331 theorems / 639 declarations incl. Donsker-Varadhan FEP bridge), ScaleIrreducibility (5 submodules + root, 110 theorems / 158 declarations), OpenOntology (#23, 5 submodules + root, 165 theorems / 328 declarations across 102 L1 0-authored-axiom theorems in Core and ScaleCondensation plus Mathlib L2/L3 condensation and PeriodicTable), and ConstructiveSynthesis (7 flagship pillars + root, 371 theorems / 562 declarations incl. 0-axiom ReflectiveCaptureAndOpenFuture).",
       "modules": [
         "GenerativeViability",
         "ScaleIrreducibility",
+        "OpenOntology",
         "ConstructiveSynthesis"
       ]
     }

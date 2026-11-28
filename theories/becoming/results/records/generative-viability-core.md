@@ -64,7 +64,7 @@ Unifies static/dynamic boundary viability with active inference free energy (L2)
 - related, not a proved adapter: [material-cognitive-flow-and-metacognition](material-cognitive-flow-and-metacognition.md). Extends GenerativeViability with zero-axiom L1 CognitiveFlow and L2/L3 CognitiveBridges for inner thought ecology, autonomous flow steering with inhibitory hold, and cross-layer meta-cognition.
 - related, not a proved adapter: [non-possessive-generative-coupling-and-love-field](non-possessive-generative-coupling-and-love-field.md). Extends GenerativeViability with zero-axiom L1 LoveField and L2/L3 LoveFieldBridges for non-possessive dyadic and collective care dynamics and symmetric careFieldGate.
 
-**Used by:** [material-cognitive-flow-and-metacognition](material-cognitive-flow-and-metacognition.md) · [non-possessive-generative-coupling-and-love-field](non-possessive-generative-coupling-and-love-field.md) · [scale-irreducibility-hierarchy](scale-irreducibility-hierarchy.md)
+**Used by:** [material-cognitive-flow-and-metacognition](material-cognitive-flow-and-metacognition.md) · [non-possessive-generative-coupling-and-love-field](non-possessive-generative-coupling-and-love-field.md) · [open-ontology-and-scale-condensation](open-ontology-and-scale-condensation.md) · [scale-irreducibility-hierarchy](scale-irreducibility-hierarchy.md)
 
 <a id="sources--来源"></a>
 ### Sources

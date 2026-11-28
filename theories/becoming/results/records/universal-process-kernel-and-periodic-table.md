@@ -63,7 +63,7 @@ Unifies Becoming across Tier 0a (0-axiom Becoming.Frame), Tier 0b (UniversalKern
 - **formal-reuse**: [quantum-operator-layer-three-layer-architecture](quantum-operator-layer-three-layer-architecture.md). UniversalKernel derives l2_kernel_tv_dpi_from_quantum downward from QuantumOperatorLayer.traceDist_data_processing, proves l3_commutant_drain_viability_split calling Becoming.Frame, and formalizes the four Tier +1 classicality separations and rational no-cloning theorem.
 - **formal-reuse**: [observational-fidelity-and-multi-regime-error](observational-fidelity-and-multi-regime-error.md). UniversalKernel instantiates ObservationalFidelity.tvDist and pushKernel as l2FinDistMetric / l2FinKernelMap and proves classical TV-DPI downward via QuantumOperatorLayer.
 
-**Used by:** [scale-irreducibility-hierarchy](scale-irreducibility-hierarchy.md)
+**Used by:** [open-ontology-and-scale-condensation](open-ontology-and-scale-condensation.md) · [scale-irreducibility-hierarchy](scale-irreducibility-hierarchy.md)
 
 <a id="sources--来源"></a>
 ### Sources

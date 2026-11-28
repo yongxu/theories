@@ -219,8 +219,8 @@
     "repository": "yongxu/theories",
     "title": "Wisdom",
     "title_zh": "道理",
-    "description": "Mapping 道理 / wisdom into a checkable common ground: a Lean-first machine-checked compositional theory of how complex adaptive systems form, persist, evolve, and coordinate across scales—structured as 3 Strata + 2 Firewalls + 1 Orthogonal Plane, uniting a 0-axiom 16-module Core Kernel I (Becoming.Kernel.*) with an isolated 24-module applied periphery (Core Kernel II OperationalSpace, UniversalKernel, GenerativeViability, ScaleIrreducibility, ConstructiveSynthesis, classical probability, and QuantumOperatorLayer), unified tools/daoli.py runtime, and wisdom and the ethics of 生生 held beside dynamics via not_entails.",
-    "description_zh": "把本来就在那里的道理测绘成跨语言、跨学科、人机可共同核验的公共地图：以三阶、两道硬防火墙与正交的生生伦理组织 Lean 4 耦合适应系统组合理论，联通十六模块零公理关系核心、二十四模块连续与算子外围双核及构造性综合、统一校验运行时，并经不可蕴涵防火墙让智慧与生生伦理同动力学清晰并立。",
+    "description": "Mapping 道理 / wisdom into a checkable common ground: a Lean-first machine-checked compositional theory of how complex adaptive systems form, persist, evolve, and coordinate across scales—structured as 3 Strata + 2 Firewalls + 1 Orthogonal Plane, uniting a 0-axiom 16-module Core Kernel I (Becoming.Kernel.*) with an isolated 25-module applied periphery (Core Kernel II OperationalSpace, UniversalKernel, GenerativeViability, ScaleIrreducibility, OpenOntology, ConstructiveSynthesis, classical probability, and QuantumOperatorLayer), unified tools/daoli.py runtime, and wisdom and the ethics of 生生 held beside dynamics via not_entails.",
+    "description_zh": "把本来就在那里的道理测绘成跨语言、跨学科、人机可共同核验的公共地图：以三阶、两道硬防火墙与正交的生生伦理组织 Lean 4 耦合适应系统组合理论，联通十六模块零公理关系核心、二十五模块连续与算子外围双核及开放本体与构造性综合、统一校验运行时，并经不可蕴涵防火墙让智慧与生生伦理同动力学清晰并立。",
     "pages": [
       "README.zh.md",
       "MAP.md",
@@ -499,7 +499,7 @@
         "path": "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "zh": "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "label": "Alignment foundation",
-        "text": "Compositional architectural alternative to fixed-value alignment: eight pipeline questions, constructive design principles, 0-axiom core + 22+2 periphery, unified tools/daoli.py runtime, and stress-lab limits.",
+        "text": "Compositional architectural alternative to fixed-value alignment: eight pipeline questions, constructive design principles, 0-axiom core + 23+2 periphery, unified tools/daoli.py runtime, and stress-lab limits.",
         "group": "Read"
       },
       {
@@ -569,7 +569,7 @@
         "path": "theories/becoming/HUMAN-AUDIT-GUIDE.md",
         "zh": "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",
         "label": "Human audit guide",
-        "text": "One-hour independent verification guide covering retained core hashes, the 22+2 periphery, stylised runtime checks, and failure-first empirical bounds.",
+        "text": "One-hour independent verification guide covering retained core hashes, the 23+2 periphery, stylised runtime checks, and failure-first empirical bounds.",
         "group": "Check"
       },
       {
@@ -584,7 +584,7 @@
         "zh": "theories/becoming/CANONICAL-MAP.zh.md",
         "label": "The canonical map",
         "group": "See",
-        "text": "Unified cold-read synthesis across relations, classical probability, and non-commutative operator algebras (22+2 periphery): Dual Core, flagship SeamLoop & ConstructiveSynthesis mechanisms, wisdom and 生生, 77 tests (68 bound), and live repository ledger."
+        "text": "Unified cold-read synthesis across relations, classical probability, and non-commutative operator algebras (23+2 periphery): Dual Core, flagship SeamLoop, OpenOntology & ConstructiveSynthesis mechanisms, wisdom and 生生, 77 tests (68 bound), and live repository ledger."
       },
       {
         "path": "theories/becoming/results/atlas/PREMISE-FAMILIES.md",

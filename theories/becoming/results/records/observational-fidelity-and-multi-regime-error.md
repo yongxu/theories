@@ -71,7 +71,7 @@ Formalizes WenHeHua v7 Appendix G / v9 formal/61 observational TV theory in Math
 - **formal-reuse**: [continuous-stochastic-alignment-reals](continuous-stochastic-alignment-reals.md). Instantiates Becoming.AlignmentReals.MetricLaxSim via kernelMetricLaxSim and reuses metricSlack_eq, metricSlack_le, metricSlack_le_max, and metric_laxSim_contraction_tube.
 - **formal-reuse**: [unified-becoming-over-reals](unified-becoming-over-reals.md). Reuses Becoming.Reals.iterVar_eq_metricSlack in three_regime_error_contrast.
 
-**Used by:** [generative-viability-core](generative-viability-core.md) · [quantitative-transfer-of-four-guard-failure-regimes](quantitative-transfer-of-four-guard-failure-regimes.md) · [quantum-operator-layer-three-layer-architecture](quantum-operator-layer-three-layer-architecture.md) · [scale-irreducibility-hierarchy](scale-irreducibility-hierarchy.md) · [universal-process-kernel-and-periodic-table](universal-process-kernel-and-periodic-table.md)
+**Used by:** [generative-viability-core](generative-viability-core.md) · [open-ontology-and-scale-condensation](open-ontology-and-scale-condensation.md) · [quantitative-transfer-of-four-guard-failure-regimes](quantitative-transfer-of-four-guard-failure-regimes.md) · [quantum-operator-layer-three-layer-architecture](quantum-operator-layer-three-layer-architecture.md) · [scale-irreducibility-hierarchy](scale-irreducibility-hierarchy.md) · [universal-process-kernel-and-periodic-table](universal-process-kernel-and-periodic-table.md)
 
 <a id="sources--来源"></a>
 ### Sources

@@ -328,6 +328,20 @@
       "record": "scale-irreducibility-hierarchy"
     },
     {
+      "module": "OpenOntology",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "open-ontology-and-scale-condensation",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "open-ontology/OpenOntology.lean",
+      "receipt": "open-ontology/open-ontology-verification.json",
+      "checker": "open-ontology/check_open_ontology.py",
+      "record": "open-ontology-and-scale-condensation"
+    },
+    {
       "module": "ConstructiveSynthesis",
       "region": "knowing",
       "layer": "L1-L3-constructive",
