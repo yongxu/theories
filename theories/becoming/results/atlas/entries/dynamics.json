@@ -48834,7 +48834,7 @@
     "open": [
       {
         "en": "Held-out concern-emergence-lab (v1.1.1, fresh seeds 9201..9240, 1,360 episodes across 240 immutable CRN tapes, 19/19 -O tests) supports CE1–CE3 while confirming three sharp failure walls upfront: CE4 greedy 1-step coordination trap (40/40 defeat vs 40/40 CF & 40/40 2-step lookahead), CE5 aggregation minority-erasure/upkeep ceiling (40/40 defeat vs 40/40 CF & 38/40 zero-upkeep causal ablation), and CE6 one-way downstream indifference (40/40 self alive + 40/40 downstream collapse at r = 0 vs 40/40 CF at r = 0.85 & 40/40 normative diagnostic); continuous neural open-representation emergence remains Track C.",
-        "source": "experiments/concern-emergence-lab/RESULTS.md#failures--stress-walls-first-ce4ce6-rule-2-empirical-boundaries"
+        "source": "experiments/concern-emergence-lab/RESULTS.md#does-not-show-rule-2-empirical-scope-boundaries"
       }
     ],
     "valence": "none asserted",
