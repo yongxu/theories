@@ -82,7 +82,7 @@
    "to": "To",
    "where": "Where and why",
    "folders_heading": "What became of the earlier folders",
-   "folders_intro": "The crosswalk proposes {total} connections between the current account, sixteen earlier theory folders and twelve domains of thought. Its own check of a random sample \"estimates 82.6% holding, 14.2% with a label or role wrong and 3.2% with a wrong reading over all 1183\" ([how it was checked]({crosswalk})). [The index of the folders]({index}) gives each folder's counts, and [the crosswalk]({crosswalk}) each entry. *Fresh-reading* means the account does not state the connection and a reader proposes it there.",
+   "folders_intro": "The crosswalk proposes {total} connections between the current account, sixteen earlier theory folders and twelve domains of thought. A stratified random sample gave weighted estimates of \"82.6% sound, 14.2% with a label or role error and 3.2% with a reading error\" ([how it was checked]({crosswalk})). [The index of the folders]({index}) gives each folder's counts, and [the crosswalk]({crosswalk}) each entry. *Fresh-reading* means the account does not state the connection and a reader proposes it there.",
    "papers_heading": "Papers",
    "papers_intro": "Drafts written for readers outside the repository, and what of each stands in the live account. What [output/](../output/README.md) holds is described there.",
    "paper": "Paper",
@@ -146,7 +146,7 @@
    "to": "新名",
    "where": "在哪里、为什么",
    "folders_heading": "早先各文件夹后来如何",
-   "folders_intro": "对照表对读十六个早先的理论文件夹、十二个思想领域与本论，共提出 {total} 条对应。它对一份随机样本的复核「estimates 82.6% holding, 14.2% with a label or role wrong and 3.2% with a wrong reading over all 1183」（估计全部 1183 条中 82.6% 成立，14.2% 标签或角色有误，3.2% 读法有误；[怎样核对的]({crosswalk})）。[文件夹索引]({index})给出每个文件夹的计数，[对照表]({crosswalk})给出每一条。*新读法*（fresh-reading）是说本论并不陈述这一联系，而是读者在那里提出它。",
+   "folders_intro": "对照表对读十六个早先的理论文件夹、十二个思想领域与本论，共提出 {total} 条对应。它对一份随机样本的复核「82.6% sound, 14.2% with a label or role error and 3.2% with a reading error」（估计全部 1183 条中 82.6% 成立，14.2% 标签或角色有误，3.2% 读法有误；[怎样核对的]({crosswalk})）。[文件夹索引]({index})给出每个文件夹的计数，[对照表]({crosswalk})给出每一条。*新读法*（fresh-reading）是说本论并不陈述这一联系，而是读者在那里提出它。",
    "papers_heading": "论文",
    "papers_intro": "为仓库之外的读者写的草稿，以及其中什么在现行的本论里仍成立。[output/](../output/README.md) 中有什么，在那里说明。",
    "paper": "论文",
@@ -2091,8 +2091,8 @@
     "zh": "对照表：以现行的本论读此前各文件夹与各思想领域"
    },
    "what": {
-    "en": "1,183 entries read the 16 earlier theory folders and 12 domains of thought against the live account, with a connection map beside them; the crosswalk 'creates no result, and every entry is an AI reading with no person's behind it'. A second critic's read of 100 entries drawn at random 'estimates 82.6% holding', the other entries not read again, and the readers' flags corrected 26 places in the live text at their homes, and nine more that 'gave ranking to C alone in other words'.",
-    "zh": "1,183 条条目以现行的本论读此前的 16 个理论文件夹与 12 个思想领域，旁附一张关联图；该对照表「creates no result, and every entry is an AI reading with no person's behind it」（不产生任何结果，每一条都是 AI 的读法，背后没有任何人的读法）。第二位批评者读了随机抽取的 100 条，据此「estimates 82.6% holding」（估计 82.6% 成立），其余条目未再读；读者标出之处中，有 26 处在现行文本中于其所属之处改正，另有九处「gave ranking to C alone in other words」（换了说法，把排序单单交给 C）。"
+    "en": "The crosswalk compared 1,183 claims across 16 earlier theory folders and 12 fields. Each comparison gives a reading a reader can check against its source. In a second model review, a stratified random sample of 100 put the estimated share of sound readings at 82.6%. The remaining entries were not checked again. Reviewers’ flags led to 26 corrections at the sources and nine more where wording gave C alone the power to rank.",
+    "zh": "对照表把早先 16 个理论文件夹、12 个思想领域中的 1,183 条主张与本论逐条比较。读者可回到各自的来源，核对每一条读法。第二轮模型复核分层随机抽取了 100 条，估计全部读法中有 82.6% 成立。其余条目当时未再核对。根据反馈，原文有 26 处得到修正，另有九处改正了把排序单单归于 C 的说法。"
    },
    "evidence": [
     {
@@ -2104,15 +2104,17 @@
     },
     {
      "path": "theories/becoming/results/atlas/CROSSWALK.md",
-     "locator": "opening (line 5)",
-     "quote": "It creates no result, and every entry is an AI reading with no person's behind it.",
-     "private": false
+     "locator": "opening",
+     "quote": "A shared word is not a correspondence",
+     "private": false,
+     "commit": "448f15a6e"
     },
     {
      "path": "theories/becoming/results/atlas/CROSSWALK.md",
-     "locator": "How far to trust it (line 9)",
+     "locator": "How far to trust it",
      "quote": "that estimates 82.6% holding",
-     "private": false
+     "private": false,
+     "commit": "448f15a6e"
     },
     {
      "path": "_process/BECOMING-WORKBOARD.md",
@@ -3062,7 +3064,7 @@
  ],
  "folders_trust": {
   "path": "theories/becoming/results/atlas/CROSSWALK.md",
-  "quote": "estimates 82.6% holding, 14.2% with a label or role wrong and 3.2% with a wrong reading over all 1183"
+  "quote": "82.6% sound, 14.2% with a label or role error and 3.2% with a reading error"
  },
  "phases": [
   {
