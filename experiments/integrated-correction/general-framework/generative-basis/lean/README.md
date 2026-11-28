@@ -84,6 +84,8 @@ git archive refs/salvage/pre-run-storage-migration "$run" | tar -x -C "$dest"
 printf '%s\n' "$dest/$run"
 ```
 
+For another dated run, set `run` to its original repository-relative directory. The UE17 free-energy review cites `free-energy/free-energy-reals-checks/20261029T134610.999747Z`. The concern and open-ontology papers cite `concern-emergence/concern-emergence-checks/20261128T152717.524756Z` and `open-ontology/open-ontology-checks/20261128T100100.884063Z`. All three paths are relative to this Lean directory.
+
 ## Historical replay
 
 The October checkers read frozen fixtures beside the original Lean sources. From the repository root, export the two experiment trees into a private directory. Commit `c7fca166a` contains the Lean 4.29.1 toolchain pin, the sixteen-module structural checker, both sufficiency checkers and their parent-run evidence.
@@ -92,7 +94,7 @@ The October checkers read frozen fixtures beside the original Lean sources. From
 revision=c7fca166a4308f646a05ad6b95838b572edcce2e
 basis=experiments/integrated-correction/general-framework/generative-basis
 view=$(mktemp -d)
-git archive "$revision" "$basis" experiments/shared-renewal-capability | tar -x -C "$view"
+git archive "$revision" AGENTS.md "$basis" experiments/shared-renewal-capability | tar -x -C "$view"
 python3 "$view/$basis/lean/replay_before_axiom_removal.py" core-tree
 ```
 

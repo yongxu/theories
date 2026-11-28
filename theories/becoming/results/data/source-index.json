@@ -3305,6 +3305,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/history/connected/nondual/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/history/connected/pretraining/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/history/connected/pretraining/verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261031T125855.282103Z/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/vh/2026-10-06-before-acquired-record/manifest.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/vh/2026-10-06-before-axiom-removal/manifest.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/vh/2026-10-06-before-model-integration/manifest.json",
@@ -3327,7 +3328,6 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/sufficiency/process-law-runs/1791291483950888000/receipt.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/sufficiency/questions-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/sufficiency/verification.json",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/lean-toolchain",
         "experiments/integrated-correction/general-framework/generative-basis/lean/learning/construction/prediction/AcquiredPredictionRecord.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/learning/construction/prediction/check_receipt_lean.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/legacy-replays/1791275071482105000-core-tree/replay.json",
@@ -4159,6 +4159,7 @@
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md": {
       "title": "deeper",
       "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/AcquiredSupportUse.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/AcquiredSupportUseCases.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/BecomingCompatibility.lean",
@@ -4323,6 +4324,7 @@
     "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/README.md": {
       "title": "inquiry-root",
       "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/history/inquiry-root/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/AcquiredBinding.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/AcquiredSegmentation.lean",
@@ -4400,6 +4402,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeDerivedProcessLawModel.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeFiniteInquiryModel.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeInquirySufficiencyModel.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/vh/2026-10-06-before-axiom-removal/manifest.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/sufficiency/AttainableQuestions.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/sufficiency/DEVELOPMENT.md",
@@ -7129,6 +7132,7 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue0-third-parts/AUDIT.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue6-beyond-the-sciences/VERDICT.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/GenerativeCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Decidedness.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Derivation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EdgeClosure.lean",
@@ -7158,7 +7162,6 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/generated-contraction-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/recognitional-binding-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/reflective-identity-verification.json",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261031T125855.282103Z/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/completion/formal/FiniteBranchingCorrespondence.lean",
         "experiments/self-rewarding-lock/README.md",
