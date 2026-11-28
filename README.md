@@ -6,7 +6,7 @@
 
 > Mapping wisdom (道理) into a checkable common ground—a Lean-checked theory of becoming, AI alignment, and shared life across scales.
 
-*8–11 minutes to read.*
+*10–12 minutes to read.*
 
 > **What keeps this going? Which changes can reach the decision? When can they still change what happens?**
 
@@ -15,6 +15,10 @@
 The work was made with AI, and its readings are AI's unless their home says otherwise; the person who directs it has read its important parts, and no independent human review is recorded yet.
 
 **The core insight.** Whatever lasts is made again and again out of other things going on too. A selection (a reward model, judge, market, vote, or institution) can optimize only on what makes a difference to it. Because what *sustains* the selection often lies outside what *reaches* it—or because a rule resets itself only from the share it already favours—systems can lock into self-reinforcing races (the meta-attractor) and drain what feeds them until collapse, unless those losses reach the rule early enough through open, checkable interfaces.
+
+**Explore and contribute.** Wisdom belongs to everyone. Anyone can learn from this map, use it, fork it and add to it. Bring a question from mathematics, science, a tradition or everyday life. Read the [one-page introduction](theories/becoming/ONE-PAGE.md), then look up a related claim in the [results](RESULTS.md) or explore the [open questions](OPEN-QUESTIONS.md). Where a result exists, follow it to its proof, data or source. Which assumptions hold in your setting? What changes if one fails?
+
+Try the lake example from the repository root with `python3 -B tools/daoli.py diagnose ecological_fishery_mussel_bed`. In this model, the fishers can keep fishing after a mussel bed dies. If losing the mussels changes fish recruitment in time to affect the boats, that observation changes how the model applies. On your fork, you can document such a case, prove a stronger result, give a counterexample or connect a reading from another field. Show how someone else can check what you found. Link the closest result if there is one, or describe the question that opened new ground. To contribute it back, open a pull request against `main`. [How to record a contribution](_process/RESULT-WORKFLOW.md)
 
 ![Four patterns behind hidden collapse: identical displays hiding opposite futures, observation racing a draining reserve, complementary XOR witnesses missed by single-metric screening, and finite passing logs that never certify an eternal premise](theories/becoming/results/four-intuitions.svg)
 
