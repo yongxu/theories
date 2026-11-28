@@ -421,7 +421,7 @@
         "Becoming.RegimeMargin.leading_true",
         "Becoming.RegimeMargin.step"
       ],
-      "sha256": "94adc91e175b6eb0c70037dcc005e0e4a76b283f07d01a801bb86bdd115993b1"
+      "sha256": "ee6e22a2d782c4f0c94bb5a6064df2d51f8f27be01e007b3a37ef32e6888b754"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LastChange.lean",
@@ -442,7 +442,7 @@
         "Becoming.Law.orbit_mul",
         "Becoming.Law.run"
       ],
-      "sha256": "63e0f1a37d457ba81c0f553b75616239598c2e6fe58399fb06b365ce5a7724b2"
+      "sha256": "d8e06c08f0765bb7e57cda49e9cb98e2ffa1ce02a6edb16ae2d8263c44c50e6f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Lasting.lean",

@@ -1,0 +1,26 @@
+{"name": "Becoming.Law.Reachable.back", "uses": ["Becoming.Branching.Reachable.earlier"]}
+{"name": "Becoming.Law.perturbation_reabsorbed", "uses": ["Becoming.Law.reabsorbed"]}
+{"name": "Becoming.Pace.Copying.rule_parts", "uses": []}
+{"name": "Becoming.Pace.byRule_reabsorbed", "uses": ["Becoming.Law.perturbation_reabsorbed", "Becoming.Pace.turn_byRule"]}
+{"name": "Becoming.Pace.never_reads_course", "uses": ["Becoming.Pace.paced_succ"]}
+{"name": "Becoming.Pace.never_reads_loses", "uses": ["Becoming.Law.Merges.loses", "Becoming.Law.Reachable.back", "Becoming.Law.reachable_iff", "Becoming.Pace.never_reads_course"]}
+{"name": "Becoming.Pace.never_reads_lost", "uses": ["Becoming.Branching.lost_stays", "Becoming.Law.reachable_iff", "Becoming.Pace.never_reads_course"]}
+{"name": "Becoming.Pace.never_reads_merged", "uses": ["Becoming.Law.merged_stays", "Becoming.Pace.never_reads_course"]}
+{"name": "Becoming.Pace.paced_count", "uses": []}
+{"name": "Becoming.Pace.paced_held", "uses": ["Becoming.Pace.never_reads_course"]}
+{"name": "Becoming.Pace.paced_run", "uses": ["Becoming.Pace.paced_count"]}
+{"name": "Becoming.Pace.paced_stretch", "uses": ["Becoming.Pace.paced_succ"]}
+{"name": "Becoming.Pace.paced_succ", "uses": ["Becoming.Pace.paced_count"]}
+{"name": "Becoming.Pace.paced_zero", "uses": []}
+{"name": "Becoming.Pace.rule_alike_until_reading", "uses": ["Becoming.Pace.rule_until_reading"]}
+{"name": "Becoming.Pace.rule_at_reading", "uses": ["Becoming.Pace.paced_succ"]}
+{"name": "Becoming.Pace.rule_kept", "uses": ["Becoming.Pace.paced_succ"]}
+{"name": "Becoming.Pace.rule_through_pool", "uses": ["Becoming.Pace.rule_at_reading"]}
+{"name": "Becoming.Pace.rule_unreached", "uses": ["Becoming.Pace.rule_kept"]}
+{"name": "Becoming.Pace.rule_until_reading", "uses": ["Becoming.Pace.paced_count", "Becoming.Pace.stays"]}
+{"name": "Becoming.Pace.stays", "uses": ["Becoming.Invariant.reach", "Becoming.Run.reach"]}
+{"name": "Becoming.Pace.stays_turned", "uses": ["Becoming.Pace.stays"]}
+{"name": "Becoming.Pace.turn_byRule", "uses": []}
+{"name": "Becoming.Switching.back_at_four", "uses": ["Becoming.Pace.paced_succ"]}
+{"name": "Becoming.Switching.changing_regains", "uses": ["Becoming.Pace.paced_succ", "Becoming.Switching.back_at_four"]}
+{"name": "Becoming.Switching.fixed_loses", "uses": ["Becoming.Branching.lost_stays", "Becoming.Law.reachable_iff"]}

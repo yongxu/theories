@@ -210,17 +210,9 @@
   "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "references": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean",
-      "role": "proof",
-      "declarations": [
-        "Becoming.MasterSpine.wholeArchitecture_oplax_guarded_bridge"
-      ],
-      "sha256": "3769c35089247ca5e823dd82256d411908a143b2e066f5d5e0f443a2c4a615f3"
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean",
       "role": "proof",
-      "sha256": "d1bfb3734a064d0c11d9ee67a11d010b6c08fd984d80f202d8dcfe4d32fd9b42",
+      "sha256": "02d6dd4c4d7d3eb9c40c364e9ff406e7e442fae4c45b4fa1b46cfe3f4090a04a",
       "declarations": [
         "Becoming.EndogenousDetectionRace.MiddleMinus",
         "Becoming.EndogenousDetectionRace.MiddlePlus",
@@ -302,15 +294,30 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousEmergence.lean",
       "role": "proof",
-      "sha256": "79cf8d9adba1fca2b97149fa058c0a1808c25fe4b22d9c888a96197224428b46",
+      "sha256": "c121c8d26abd265b9b0d2bc3984b9d4e523aaf84d7a58997026d6694c5c01679",
       "declarations": [
         "Becoming.EndogenousEmergence.emergent_order_firewall",
         "Becoming.EndogenousEmergence.endogenous_emergence_sufficiency",
         "Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge",
+        "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StrainWorldCore.lean",
+      "role": "proof",
+      "sha256": "12b24b19bc5e40d6e16fdf9ae7ac37363cc3014bba53904e1fff01745b463fe6",
+      "declarations": [
         "Becoming.EndogenousEmergence.one_probe_universal_insufficiency",
         "Becoming.EndogenousEmergence.silent_cliff_universal_collapse",
-        "Becoming.EndogenousEmergence.thin_strain_band_universal_collapse",
-        "Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound"
+        "Becoming.EndogenousEmergence.thin_strain_band_universal_collapse"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean",
+      "role": "proof",
+      "sha256": "11888570e2bb9e3da8855eb8813e94bc5758e8fe3ff416fbd887a16745fb52ee",
+      "declarations": [
+        "Becoming.MasterSpine.wholeArchitecture_oplax_guarded_bridge"
       ]
     },
     {
@@ -346,31 +353,38 @@
       "sha256": "80b84c36a9b61330ca0ba834604d2737822fbbd510391b0236cfd8328e05c56f"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "role": "receipt",
-      "sha256": "0326881092b1f43b2f23855888f7d3676e774c80033e3e59ebadac2e5809bfef",
+      "sha256": "7e74819e6fb8c71a90c92298494c9b62e153faac13587a0f9fcea388ed14d2da",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T134442.125070Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.EndogenousDetectionRace",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousEmergence.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.EndogenousEmergence",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.MasterSpine",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StrainWorldCore.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.StrainWorldCore",
       "success_pointer": "/status",
       "success_value": "passed"
     }

@@ -4982,11 +4982,6 @@
       "category": "general-structure",
       "reason": "General architectural-enforcement theorem: optimal M-code encoder/decoder satisfies SlackSafeHandoff with bounded loss."
     },
-    "Becoming.PremiseRecognition.conePlantRun_premise_of_rate": {
-      "module": "Becoming.PremiseRecognition",
-      "category": "general-structure",
-      "reason": "General sufficiency lemma: positive reserve and bounded drain rate satisfy conePlantPremise."
-    },
     "Becoming.PremiseRecognition.cone_plant_unrefutable_from_inside": {
       "module": "Becoming.PremiseRecognition",
       "category": "general-structure",
@@ -9866,6 +9861,56 @@
       "module": "Becoming.EvaluativeIndependence",
       "category": "general-structure",
       "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.EvaluativeIndependence"
+    },
+    "Becoming.CoreHelpers.positiveFloor": {
+      "module": "Becoming.CoreHelpers",
+      "category": "general-structure",
+      "reason": "General structural or witness theorem in Becoming.CoreHelpers standing on abstract types/processes (Merge Train #4)."
+    },
+    "Becoming.PacedStock.diagonal_covering_draw_ge": {
+      "module": "Becoming.PacedStock",
+      "category": "general-structure",
+      "reason": "General structural or witness theorem in Becoming.PacedStock standing on abstract types/processes (Merge Train #4)."
+    },
+    "Becoming.PacedStock.unfolding_covering_stock_le": {
+      "module": "Becoming.PacedStock",
+      "category": "general-structure",
+      "reason": "General structural or witness theorem in Becoming.PacedStock standing on abstract types/processes (Merge Train #4)."
+    },
+    "Becoming.PacedStock.unfolding_covering_witness": {
+      "module": "Becoming.PacedStock",
+      "category": "model-witness",
+      "reason": "General structural or witness theorem in Becoming.PacedStock standing on abstract types/processes (Merge Train #4)."
+    },
+    "Becoming.PremiseRecognition.cond_and_swap": {
+      "module": "Becoming.PremiseRecognition",
+      "category": "general-structure",
+      "reason": "General structural or witness theorem in Becoming.PremiseRecognition standing on abstract types/processes (Merge Train #4)."
+    },
+    "Becoming.Viability.iterMap_succ_apply": {
+      "module": "Becoming.Viability",
+      "category": "general-structure",
+      "reason": "General structural or witness theorem in Becoming.Viability standing on abstract types/processes (Merge Train #4)."
+    },
+    "Becoming.aligned_signal_preserves_policies_iff": {
+      "module": "Becoming.aligned_signal_preserves_policies_iff",
+      "category": "general-structure",
+      "reason": "General structural or witness theorem in Becoming.aligned_signal_preserves_policies_iff standing on abstract types/processes (Merge Train #4)."
+    },
+    "Becoming.complementary_resolution_headroom_sandwich": {
+      "module": "Becoming.complementary_resolution_headroom_sandwich",
+      "category": "general-structure",
+      "reason": "General structural or witness theorem in Becoming.complementary_resolution_headroom_sandwich standing on abstract types/processes (Merge Train #4)."
+    },
+    "Becoming.strict_unbounded": {
+      "module": "Becoming.strict_unbounded",
+      "category": "general-structure",
+      "reason": "General structural or witness theorem in Becoming.strict_unbounded standing on abstract types/processes (Merge Train #4)."
+    },
+    "Becoming.unresolved_fiber_forces_joint_action": {
+      "module": "Becoming.unresolved_fiber_forces_joint_action",
+      "category": "general-structure",
+      "reason": "General structural or witness theorem in Becoming.unresolved_fiber_forces_joint_action standing on abstract types/processes (Merge Train #4)."
     }
   },
   "instances": {

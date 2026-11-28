@@ -429,7 +429,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Laws.lean",
       "role": "proof",
-      "sha256": "50638d6285d4e3746a616ef120c46f140d6804564047755416a46f256c559f99",
+      "sha256": "cdbdea3a11fdd12a7496e0017e179c04527ad7d4a5ff0f14c94a5f01f94fbc46",
       "declarations": [
         "Becoming.GoAlike",
         "Becoming.Determined"
@@ -458,7 +458,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
       "role": "proof",
-      "sha256": "63e0f1a37d457ba81c0f553b75616239598c2e6fe58399fb06b365ce5a7724b2",
+      "sha256": "d8e06c08f0765bb7e57cda49e9cb98e2ffa1ce02a6edb16ae2d8263c44c50e6f",
       "declarations": [
         "Becoming.Law.orbit",
         "Becoming.Law.process"

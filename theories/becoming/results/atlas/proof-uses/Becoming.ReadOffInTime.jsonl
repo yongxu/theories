@@ -44,10 +44,6 @@
 {"name": "Becoming.FourReaders.recoverable_iff_regime", "uses": ["Becoming.FourReaders.at_point_iff", "Becoming.FourReaders.habitat_le_four", "Becoming.FourReaders.recoverable_iff", "Becoming.FourReaders.regime_point"]}
 {"name": "Becoming.FourReaders.regime_point", "uses": ["Becoming.FourReaders.giving_le_one", "Becoming.RegimeMargin.ends_iff_below"]}
 {"name": "Becoming.FourReaders.stopped_is_regime", "uses": ["Becoming.FourReaders.orbit_of_fixed", "Becoming.FourReaders.orbit_one"]}
-{"name": "Becoming.NoReturnAt.parts", "uses": []}
-{"name": "Becoming.NoReturnAt.recoverable_iff", "uses": ["Becoming.Recoverable.earlier"]}
-{"name": "Becoming.NoReturnAt.unique", "uses": []}
-{"name": "Becoming.Recoverable.earlier", "uses": []}
 {"name": "Becoming.TimedResponse.ReachedBy.reachedInTime", "uses": ["Becoming.Flow.affectsBeforeEither_of_touches", "Becoming.TimedResponse.Spread.withinTime"]}
 {"name": "Becoming.TimedResponse.SourceOrReached.affects", "uses": ["Becoming.Flow.AffectsBeforeEither.touches", "Becoming.TimedResponse.Spread.later"]}
 {"name": "Becoming.TimedResponse.Spread.later", "uses": ["Becoming.TimedResponse.Spread.onward"]}
@@ -56,22 +52,11 @@
 {"name": "Becoming.TimedResponse.reachedBy_iff_reachedInTime", "uses": ["Becoming.TimedResponse.ReachedBy.reachedInTime", "Becoming.TimedResponse.reachedBy_of_reachedInTime"]}
 {"name": "Becoming.TimedResponse.reachedBy_of_reachedInTime", "uses": ["Becoming.TimedResponse.SourceOrReached.affects"]}
 {"name": "Becoming.TimedResponse.reachedBy_self_iff", "uses": ["Becoming.Flow.affectsBeforeBy_thresholdOnly", "Becoming.Flow.withinTimeEither_self", "Becoming.TimedResponse.reachedBy_iff_reachedInTime"]}
-{"name": "Becoming.Web.FirstApart.alike_before", "uses": ["Becoming.Web.alikeThroughAll_thresholdOnly_iff"]}
 {"name": "Becoming.Web.FirstApart.not_unreached", "uses": ["Becoming.Web.FirstApart.separates", "Becoming.Web.selectsAlike_unreached"]}
-{"name": "Becoming.Web.FirstApart.separates", "uses": ["Becoming.Web.alikeThroughAll_thresholdOnly_iff", "Becoming.Web.separates_all"]}
-{"name": "Becoming.Web.FirstApart.unique", "uses": []}
-{"name": "Becoming.Web.ReadsInTime.readable", "uses": ["Becoming.Recoverable.earlier", "Becoming.Web.TellsApartAt.not_before"]}
-{"name": "Becoming.Web.TellsApartAt.not_before", "uses": ["Becoming.Web.FirstApart.alike_before"]}
 {"name": "Becoming.Web.admits_congr", "uses": []}
 {"name": "Becoming.Web.admits_iff_gap_within_margin", "uses": ["Becoming.Naturals.sub_sub", "Becoming.Web.admits_of_gap_within_margin", "Becoming.le_dest", "Becoming.sub_eq_zero_of_le"]}
 {"name": "Becoming.Web.admits_of_gap_within_margin", "uses": ["Becoming.Naturals.add_sub_of_le", "Becoming.gap_le_iff", "Becoming.le_of_add_le_add_right"]}
-{"name": "Becoming.Web.alikeThroughAll_thresholdOnly_iff", "uses": []}
-{"name": "Becoming.Web.firstApart_of_apart", "uses": ["Becoming.first_of_decided"]}
-{"name": "Becoming.Web.readableInTime_iff", "uses": ["Becoming.NoReturnAt.recoverable_iff", "Becoming.Web.FirstApart.unique"]}
 {"name": "Becoming.Web.selectsAlike_unreached", "uses": ["Becoming.TimedResponse.ReachedBy.reachedInTime", "Becoming.TimedResponse.coupling_alike_before", "Becoming.Web.alikeThroughAll_thresholdOnly_iff"]}
-{"name": "Becoming.Web.too_late_of_alike", "uses": ["Becoming.Recoverable.earlier", "Becoming.Web.alikeThroughAll_thresholdOnly_iff"]}
 {"name": "Becoming.Web.too_late_of_own", "uses": ["Becoming.Web.admits_congr", "Becoming.Web.alikeThroughAll_thresholdOnly_iff"]}
 {"name": "Becoming.Web.too_late_of_unreached", "uses": ["Becoming.TimedResponse.ReachedBy.reachedInTime", "Becoming.TimedResponse.coupling_alike_before", "Becoming.Web.too_late_of_alike"]}
 {"name": "Becoming.Web.too_late_within_margin", "uses": ["Becoming.Web.admits_of_gap_within_margin", "Becoming.Web.too_late_of_alike"]}
-{"name": "Becoming.first_of_decided", "uses": []}
-{"name": "Becoming.noReturnAt_of_past", "uses": ["Becoming.first_of_decided"]}

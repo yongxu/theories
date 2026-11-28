@@ -3,6 +3,10 @@
 {"name": "Becoming.Assurance.trace_ofMap_foldl", "uses": []}
 {"name": "Becoming.Assurance.trace_ofMap_iff", "uses": ["Becoming.Assurance.ofMap_determined", "Becoming.Assurance.trace_ofMap_foldl", "Becoming.Trace.determined_end"]}
 {"name": "Becoming.Assurance.trace_ofPartial_iff", "uses": ["Becoming.ListTests.none_ne_some"]}
+{"name": "Becoming.ProjectedLaws.commuting_composes", "uses": []}
+{"name": "Becoming.ProjectedLaws.fibre_iff_goAlike", "uses": []}
+{"name": "Becoming.ProjectedLaws.reduced_law_exists_iff", "uses": []}
+{"name": "Becoming.ProjectedLaws.trace_iff", "uses": ["Becoming.Assurance.trace_ofMap_iff"]}
 {"name": "Becoming.Trace.determined_end", "uses": ["Generative.Trace.brecOn"]}
 {"name": "Becoming.determined_iff_fixed", "uses": []}
 {"name": "Becoming.goAlikeUnder_iff_alike", "uses": ["Becoming.«同行之逐点»"]}

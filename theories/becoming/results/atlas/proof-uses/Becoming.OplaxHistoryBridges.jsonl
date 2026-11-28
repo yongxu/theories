@@ -1,0 +1,5 @@
+{"name": "Becoming.OplaxHistory.causalGoodhart_chi_non_surjective", "uses": ["Becoming.CausalGoodhartWitness.macro_boost_kernel", "Becoming.CausalGoodhartWitness.micro_boost_proxy_collapses"]}
+{"name": "Becoming.OplaxHistory.exactAbsChainMap_endpoints", "uses": []}
+{"name": "Becoming.OplaxHistory.exactCausal_lifts_implies_chain_lift", "uses": ["Becoming.OplaxHistory.ProcessStepWitness.ext", "Becoming.OplaxHistory.ProcessStepWitness.step", "Becoming.OplaxHistory.PullbackElem.ext", "Becoming.OplaxHistory.PullbackElem.mid"]}
+{"name": "Becoming.OplaxHistory.exactCausal_lifts_implies_chi_surjective", "uses": ["Becoming.OplaxHistory.exactCausal_lifts_implies_chain_lift"]}
+{"name": "Becoming.OplaxHistory.reserve_disjoint_vs_serial_reconfig", "uses": ["Becoming.OplaxHistory.isBijective_of_bij", "Becoming.PolyComposition.ConcurrentSerialWitness.concurrent_serial_dichotomy"]}

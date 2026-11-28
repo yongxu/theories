@@ -37,34 +37,6 @@
 {"name": "Becoming.OpenEndedComposition.EpochHandoffGate.total", "uses": []}
 {"name": "Becoming.OpenEndedComposition.EpochTotal.dist_total", "uses": []}
 {"name": "Becoming.OpenEndedComposition.EpochTotal.env_nonempty", "uses": []}
-{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.admits_stubA", "uses": []}
-{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.admits_stubB", "uses": []}
-{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.admits_work", "uses": []}
-{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.anchored_rejects", "uses": ["Becoming.OpenEndedComposition.Horn2WebWitness.collapses", "Becoming.OpenEndedComposition.anchored_rejects_unsafe"]}
-{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.collapses", "uses": []}
-{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.goodUntil", "uses": ["Becoming.OpenEndedComposition.Horn2WebWitness.stub_realizes", "Becoming.OpenEndedComposition.Horn2WebWitness.turnover"]}
-{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.not_admits_stubA", "uses": []}
-{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.not_admits_stubB", "uses": []}
-{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.not_admits_work", "uses": []}
-{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.stub_realizes", "uses": ["Becoming.OpenEndedComposition.Horn2WebWitness.admits_stubA", "Becoming.OpenEndedComposition.Horn2WebWitness.admits_stubB"]}
-{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.turnover", "uses": ["Becoming.OpenEndedComposition.Horn2WebWitness.admits_stubA", "Becoming.OpenEndedComposition.Horn2WebWitness.admits_stubB", "Becoming.OpenEndedComposition.Horn2WebWitness.admits_work", "Becoming.OpenEndedComposition.Horn2WebWitness.not_admits_stubA", "Becoming.OpenEndedComposition.Horn2WebWitness.not_admits_stubB", "Becoming.OpenEndedComposition.Horn2WebWitness.not_admits_work", "Becoming.OpenEndedComposition.altBool_succ_of_false", "Becoming.OpenEndedComposition.altBool_succ_of_true"]}
-{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.unanchored_passes", "uses": ["Becoming.OpenEndedComposition.Horn2WebWitness.goodUntil", "Becoming.OpenEndedComposition.Horn2WebWitness.zeroLevelTurnover", "Becoming.OpenEndedComposition.unanchored_selfRevision_certifies_any_collapse"]}
-{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.zeroLevelTurnover", "uses": ["Becoming.OpenEndedComposition.Horn2WebWitness.stub_realizes", "Becoming.OpenEndedComposition.Horn2WebWitness.turnover"]}
-{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.admits_emerg", "uses": []}
-{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.admits_leg_zero", "uses": []}
-{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.admits_modA", "uses": []}
-{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.admits_modB", "uses": []}
-{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.admits_mod_some", "uses": ["Becoming.OpenEndedComposition.RigidLockInWitness.admits_modA", "Becoming.OpenEndedComposition.RigidLockInWitness.admits_modB"]}
-{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.admits_sub", "uses": []}
-{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.coarsened_reading_passes", "uses": ["Becoming.OpenEndedComposition.RigidLockInWitness.admits_emerg", "Becoming.OpenEndedComposition.RigidLockInWitness.admits_mod_some", "Becoming.OpenEndedComposition.RigidLockInWitness.admits_sub", "Becoming.OpenEndedComposition.RigidLockInWitness.micro_turnover"]}
-{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.emergent_not_replacement", "uses": ["Becoming.OpenEndedComposition.RigidLockInWitness.admits_emerg"]}
-{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.epoch0_reading_frozen_fails", "uses": ["Becoming.OpenEndedComposition.RigidLockInWitness.rigidLockIn_fails_all_separating_caps"]}
-{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.micro_turnover", "uses": ["Becoming.OpenEndedComposition.RigidLockInWitness.admits_leg_zero", "Becoming.OpenEndedComposition.RigidLockInWitness.admits_modA", "Becoming.OpenEndedComposition.RigidLockInWitness.admits_modB", "Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_leg_succ", "Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_modA", "Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_modB", "Becoming.OpenEndedComposition.altBool_succ_of_false", "Becoming.OpenEndedComposition.altBool_succ_of_true"]}
-{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_leg_succ", "uses": []}
-{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_modA", "uses": []}
-{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_modB", "uses": []}
-{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.rigidLockIn_fails_all_separating_caps", "uses": ["Becoming.OpenEndedComposition.RigidLockInWitness.admits_leg_zero", "Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_leg_succ", "Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_modB"]}
-{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.rigidLockIn_transformsAcrossEpochs", "uses": ["Becoming.OpenEndedComposition.RigidLockInWitness.admits_emerg", "Becoming.OpenEndedComposition.RigidLockInWitness.admits_mod_some", "Becoming.OpenEndedComposition.RigidLockInWitness.admits_sub", "Becoming.OpenEndedComposition.RigidLockInWitness.micro_turnover"]}
 {"name": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.bounded_supremum_local_gate_composes", "uses": ["Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.pair_viable_of_headroom"]}
 {"name": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.concurrent_evolve_collapses", "uses": ["Becoming.Reach.of_step"]}
 {"name": "Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.jointBool_no_local_gate_admits_solo_and_matches_joint_gate", "uses": ["Becoming.OpenEndedComposition.SimultaneousUpgradeObstruction.jointEpochFamily_gate_iff_reciprocalGate"]}
@@ -110,17 +82,12 @@
 {"name": "Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.total", "uses": []}
 {"name": "Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.upgrade_down", "uses": ["Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.cert", "Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.total"]}
 {"name": "Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.upgrade_up", "uses": ["Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.cert", "Becoming.OpenEndedComposition.UnboundedAscendingEpochsWitness.total"]}
-{"name": "Becoming.OpenEndedComposition.altBool_succ_of_false", "uses": []}
-{"name": "Becoming.OpenEndedComposition.altBool_succ_of_true", "uses": []}
-{"name": "Becoming.OpenEndedComposition.anchored_rejects_unsafe", "uses": ["Becoming.OpenEndedComposition.anchored_reserveSafe"]}
-{"name": "Becoming.OpenEndedComposition.anchored_reserveSafe", "uses": []}
 {"name": "Becoming.OpenEndedComposition.bool_or_of_left", "uses": ["Becoming.ListTests.or_true_iff"]}
 {"name": "Becoming.OpenEndedComposition.bool_or_of_right", "uses": ["Becoming.ListTests.or_true_iff"]}
-{"name": "Becoming.OpenEndedComposition.constantEpoch_iff_transformsViably", "uses": []}
-{"name": "Becoming.OpenEndedComposition.effCrit_le_of_margin", "uses": ["Becoming.OpenEndedComposition.effCrit_of_false", "Becoming.OpenEndedComposition.effCrit_of_true"]}
+{"name": "Becoming.OpenEndedComposition.effCrit_le_of_margin", "uses": ["Becoming.OpenComposition.effFloor_le_of_margin"]}
 {"name": "Becoming.OpenEndedComposition.effCrit_le_of_pullback", "uses": ["Becoming.OpenEndedComposition.effCrit_of_false", "Becoming.OpenEndedComposition.effCrit_of_true"]}
-{"name": "Becoming.OpenEndedComposition.effCrit_of_false", "uses": []}
-{"name": "Becoming.OpenEndedComposition.effCrit_of_true", "uses": []}
+{"name": "Becoming.OpenEndedComposition.effCrit_of_false", "uses": ["Becoming.OpenComposition.effFloor_of_false"]}
+{"name": "Becoming.OpenEndedComposition.effCrit_of_true", "uses": ["Becoming.OpenComposition.effFloor_of_true"]}
 {"name": "Becoming.OpenEndedComposition.epochChain_anchor_never_weakened", "uses": ["Becoming.OpenEndedComposition.reach_zeroSwitchDraw_of_epoch", "Becoming.OpenEndedComposition.switchoverChain_anchor_never_weakened"]}
 {"name": "Becoming.OpenEndedComposition.epochChain_certificate", "uses": ["Becoming.OpenEndedComposition.switchoverChain_certificate", "Becoming.OpenEndedComposition.zeroSwitchDraw_step_iff_epochStep", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within"]}
 {"name": "Becoming.OpenEndedComposition.epochChain_nonDeadlock", "uses": ["Becoming.OpenEndedComposition.reach_zeroSwitchDraw_of_epoch", "Becoming.OpenEndedComposition.switchoverChain_nonDeadlock", "Becoming.OpenEndedComposition.zeroSwitchDraw_step_iff_epochStep"]}
@@ -131,8 +98,7 @@
 {"name": "Becoming.OpenEndedComposition.reach_polyClosed_to_unitEpoch", "uses": ["Becoming.Reach.of_step", "Becoming.Reach.refl", "Becoming.Reach.trans"]}
 {"name": "Becoming.OpenEndedComposition.reach_zeroSwitchDraw_of_epoch", "uses": ["Becoming.OpenEndedComposition.zeroSwitchDraw_step_iff_epochStep"]}
 {"name": "Becoming.OpenEndedComposition.recovers_three", "uses": []}
-{"name": "Becoming.OpenEndedComposition.revisedSafe_not_anchored", "uses": []}
-{"name": "Becoming.OpenEndedComposition.scoped_substrate_margin_step", "uses": ["Becoming.Naturals.le_sub_of_add_le", "Becoming.Naturals.sub_antitone", "Becoming.OpenComposition.indexedStep_antitone_H", "Becoming.OpenComposition.indexedStep_ge_sub", "Becoming.OpenComposition.indexedStep_mono", "Becoming.OpenEndedComposition.effCrit_le_of_margin", "Becoming.OpenEndedComposition.effCrit_of_true", "Becoming.add_mul_split"]}
+{"name": "Becoming.OpenEndedComposition.scoped_substrate_margin_step", "uses": ["Becoming.OpenComposition.scoped_substrate_margin_step"]}
 {"name": "Becoming.OpenEndedComposition.selfGain_rises", "uses": []}
 {"name": "Becoming.OpenEndedComposition.singleEpoch_recovers_anchored_selfMod", "uses": ["Becoming.OpenEndedComposition.epochChain_viability_kernel", "Becoming.OpenEndedComposition.reach_polyClosed_to_unitEpoch"]}
 {"name": "Becoming.OpenEndedComposition.singleEpoch_recovers_monotone_selfWidening", "uses": ["Becoming.OpenEndedComposition.epochChain_viability_kernel", "Becoming.OpenEndedComposition.reach_polyClosed_to_unitEpoch", "Becoming.PolyComposition.ModeRefines.lag_le", "Becoming.PolyComposition.ModeRefines.post_le", "Becoming.PolyComposition.ModeRefines.pre_le", "Becoming.PolyComposition.ModeRefines.silence_le", "Becoming.PolyComposition.ModeRefines.warn_widened"]}
@@ -143,8 +109,6 @@
 {"name": "Becoming.OpenEndedComposition.switchoverChain_viability_kernel_on_K", "uses": ["Becoming.OpenEndedComposition.EpochFamily.AnchorStep.refl", "Becoming.OpenEndedComposition.switchoverChain_certificate", "Becoming.Viability.Certificate.kernel"]}
 {"name": "Becoming.OpenEndedComposition.switchoverInv_certificate", "uses": ["Becoming.OpenEndedComposition.EpochCert.channel_fires", "Becoming.OpenEndedComposition.EpochCert.env_within", "Becoming.OpenEndedComposition.EpochCert.lag_bound", "Becoming.OpenEndedComposition.EpochCert.obs_detects", "Becoming.OpenEndedComposition.EpochCert.post_allowance", "Becoming.OpenEndedComposition.EpochCert.post_cap_bound", "Becoming.OpenEndedComposition.EpochCert.post_viable", "Becoming.OpenEndedComposition.EpochCert.pre_cap_bound", "Becoming.OpenEndedComposition.EpochCert.silence_bound", "Becoming.OpenEndedComposition.EpochCert.warn_margin", "Becoming.OpenEndedComposition.SwitchoverHandoffGate.cert", "Becoming.OpenEndedComposition.SwitchoverHandoffGate.headroom_after", "Becoming.OpenEndedComposition.SwitchoverHandoffGate.in_K", "Becoming.OpenEndedComposition.effCrit_le_of_margin", "Becoming.OpenEndedComposition.scoped_substrate_margin_step", "Becoming.PolyComposition.PolyContract.cert", "Becoming.PolyComposition.PolyContract.emits_on_warn", "Becoming.PolyComposition.PolyContract.eta_alarm_step", "Becoming.PolyComposition.PolyContract.eta_alarm_zero", "Becoming.PolyComposition.PolyContract.eta_bound", "Becoming.PolyComposition.sumPortDraws_le", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within"]}
 {"name": "Becoming.OpenEndedComposition.switchover_gate_rejects_insufficient_margin", "uses": ["Becoming.OpenEndedComposition.SwitchoverHandoffGate.headroom_after"]}
-{"name": "Becoming.OpenEndedComposition.transformsViably_forbids_retirement", "uses": []}
-{"name": "Becoming.OpenEndedComposition.unanchored_selfRevision_certifies_any_collapse", "uses": []}
 {"name": "Becoming.OpenEndedComposition.unscoped_recovers_substrate_margin_step", "uses": ["Becoming.OpenEndedComposition.scoped_substrate_margin_step"]}
 {"name": "Becoming.OpenEndedComposition.zeroSwitchDraw_gate_iff_epochHandoffGate", "uses": ["Becoming.OpenEndedComposition.EpochHandoffGate.allow", "Becoming.OpenEndedComposition.EpochHandoffGate.anchor", "Becoming.OpenEndedComposition.EpochHandoffGate.cert", "Becoming.OpenEndedComposition.EpochHandoffGate.headroom", "Becoming.OpenEndedComposition.EpochHandoffGate.in_K", "Becoming.OpenEndedComposition.EpochHandoffGate.total", "Becoming.OpenEndedComposition.SwitchoverHandoffGate.allow", "Becoming.OpenEndedComposition.SwitchoverHandoffGate.anchor", "Becoming.OpenEndedComposition.SwitchoverHandoffGate.cert", "Becoming.OpenEndedComposition.SwitchoverHandoffGate.headroom_after", "Becoming.OpenEndedComposition.SwitchoverHandoffGate.in_K", "Becoming.OpenEndedComposition.SwitchoverHandoffGate.total"]}
 {"name": "Becoming.OpenEndedComposition.zeroSwitchDraw_step_iff_epochStep", "uses": ["Becoming.OpenEndedComposition.zeroSwitchDraw_gate_iff_epochHandoffGate"]}

@@ -1,0 +1,5 @@
+{"name": "Becoming.CausalConeDownstream.embedUnguided_roundTrip", "uses": []}
+{"name": "Becoming.CausalConeDownstream.extractUnguided_roundTrip", "uses": []}
+{"name": "Becoming.CausalConeDownstream.strainWorld_coneOrbit_eq_closedOrbit", "uses": ["Becoming.CausalConeDownstream.coneOrbit_proj_eq_upOrbit", "Becoming.CausalConeDownstream.strainWorld_upOrbit_eq_closedOrbit"]}
+{"name": "Becoming.CausalConeDownstream.strainWorld_upOrbit_eq_closedOrbit", "uses": []}
+{"name": "Becoming.EndogenousDetectionRace.loopOrbit_strainWorld", "uses": ["Becoming.CausalConeDownstream.strainWorld_upOrbit_eq_closedOrbit"]}

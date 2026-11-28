@@ -1,0 +1,27 @@
+{"name": "Becoming.PolyComposition.AnchoredBase.emits_on_warn", "uses": []}
+{"name": "Becoming.PolyComposition.AnchoredBase.eta_bound", "uses": []}
+{"name": "Becoming.PolyComposition.AnchoredBase.within", "uses": []}
+{"name": "Becoming.PolyComposition.AnchoredInit.init_in", "uses": []}
+{"name": "Becoming.PolyComposition.AnchoredModeAdmit.admit_sound", "uses": []}
+{"name": "Becoming.PolyComposition.AnchoredModeAdmit.fallback_sound", "uses": []}
+{"name": "Becoming.PolyComposition.ModeRefines.lag_le", "uses": []}
+{"name": "Becoming.PolyComposition.ModeRefines.post_le", "uses": []}
+{"name": "Becoming.PolyComposition.ModeRefines.pre_le", "uses": []}
+{"name": "Becoming.PolyComposition.ModeRefines.silence_le", "uses": []}
+{"name": "Becoming.PolyComposition.ModeRefines.warn_widened", "uses": []}
+{"name": "Becoming.PolyComposition.PolyContract.cert", "uses": []}
+{"name": "Becoming.PolyComposition.PolyContract.emits_on_warn", "uses": []}
+{"name": "Becoming.PolyComposition.PolyContract.eta_alarm_step", "uses": []}
+{"name": "Becoming.PolyComposition.PolyContract.eta_alarm_zero", "uses": []}
+{"name": "Becoming.PolyComposition.PolyContract.eta_bound", "uses": []}
+{"name": "Becoming.PolyComposition.PolyContract.init_in", "uses": []}
+{"name": "Becoming.PolyComposition.anchored_selfMod_viable", "uses": ["Becoming.PolyComposition.poly_close_kernel_allModes"]}
+{"name": "Becoming.PolyComposition.monotone_selfWidening_viable", "uses": ["Becoming.PolyComposition.ModeRefines.lag_le", "Becoming.PolyComposition.ModeRefines.post_le", "Becoming.PolyComposition.ModeRefines.pre_le", "Becoming.PolyComposition.ModeRefines.silence_le", "Becoming.PolyComposition.ModeRefines.warn_widened", "Becoming.PolyComposition.poly_close_kernel_allModes_on_K"]}
+{"name": "Becoming.PolyComposition.poly_close_kernel", "uses": ["Becoming.PolyComposition.poly_close_viable", "Becoming.Viability.Certificate.kernel"]}
+{"name": "Becoming.PolyComposition.poly_close_kernel_allModes", "uses": ["Becoming.PolyComposition.poly_close_kernel"]}
+{"name": "Becoming.PolyComposition.poly_close_kernel_allModes_on_K", "uses": ["Becoming.PolyComposition.poly_close_viable_on_K", "Becoming.Viability.Certificate.kernel"]}
+{"name": "Becoming.PolyComposition.poly_close_viable", "uses": ["Becoming.PolyComposition.poly_close_viable_on_K"]}
+{"name": "Becoming.PolyComposition.poly_close_viable_on_K", "uses": ["Becoming.OpenComposition.closed_margin_certificate", "Becoming.PolyComposition.PolyContract.cert", "Becoming.PolyComposition.PolyContract.emits_on_warn", "Becoming.PolyComposition.PolyContract.eta_alarm_step", "Becoming.PolyComposition.PolyContract.eta_alarm_zero", "Becoming.PolyComposition.PolyContract.eta_bound", "Becoming.PolyComposition.PolyContract.init_in", "Becoming.PolyComposition.sumPortDraws_le", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within"]}
+{"name": "Becoming.PolyComposition.sumPortDraws_append", "uses": []}
+{"name": "Becoming.PolyComposition.sumPortDraws_le", "uses": []}
+{"name": "Becoming.PolyComposition.sumPortDraws_map", "uses": []}

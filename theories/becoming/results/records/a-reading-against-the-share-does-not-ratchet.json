@@ -90,7 +90,7 @@
         "Becoming.RuleCapture.against_not_rising",
         "Becoming.RuleCapture.share_kept_along"
       ],
-      "sha256": "a0ee4fdbeec8f2e18efda384648d355eaa601acf721388fa9aca1bbc998a00c2"
+      "sha256": "e1b75f1e3e0e2f3478ea8f735855de6568939e37a291316d49349ed34646c9d2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T064310.304329Z/verification.json",

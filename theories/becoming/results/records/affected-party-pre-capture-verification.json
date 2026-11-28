@@ -91,7 +91,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AffectedPartyVerification.lean",
       "role": "proof",
-      "sha256": "af4c50b3d67c393d0209d60aaace4b1baad2b6488cc93eb887d5e0482e2042ba",
+      "sha256": "32d93f78584f13184dba02fe86f6990faf85d50f1cd80904db6929b08dd41c10",
       "declarations": [
         "Becoming.AffectedPartyVerification.periodicAuditAt_false_before_lock",
         "Becoming.AffectedPartyVerification.affected_party_wins_pre_capture_race",

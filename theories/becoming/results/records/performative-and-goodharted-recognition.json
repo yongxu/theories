@@ -78,7 +78,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerformativeRecognition.lean",
       "detail": {
-        "en": "goodharted_witness_R2_T2 and static_probe_schedule_witness_R2_H4 exhibit collapsing facades passing every horizon or scheduled check, and split_facade_beats_single_and_redundant_auditors exhibits split facades defeating all single and redundant auditors."
+        "en": "goodharted_witness_R2_T2 and static_probe_schedule_witness_R2_H4 exhibit collapsing facades passing every horizon or scheduled check."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RecognitionRaceBridges.lean",
+      "detail": {
+        "en": "split_facade_beats_single_and_redundant_auditors exhibits split facades defeating all single and redundant auditors (keeping Becoming.PerformativeRecognition.* namespace)."
       }
     }
   ],
@@ -139,7 +145,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerformativeRecognition.lean",
       "role": "proof",
-      "sha256": "cc377f176947d589cffe6284c961b66242bf51b55439a003103a37e23d49b2a1",
+      "sha256": "c6720a8e60a249fcf69809d46772a30e193a395177365cbaa5c4d0a3b28e5ac4",
       "declarations": [
         "Becoming.PerformativeRecognition.PlantState",
         "Becoming.PerformativeRecognition.anti_gaming_port_threshold_iff",
@@ -155,10 +161,17 @@
         "Becoming.PerformativeRecognition.obsPrefix_eq_of_agree",
         "Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall",
         "Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse",
-        "Becoming.PerformativeRecognition.split_facade_beats_single_and_redundant_auditors",
-        "Becoming.PerformativeRecognition.split_facade_endogenous_detection_join",
         "Becoming.PerformativeRecognition.static_probe_schedule_gamed",
         "Becoming.PerformativeRecognition.static_probe_schedule_witness_R2_H4"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RecognitionRaceBridges.lean",
+      "role": "proof",
+      "sha256": "921909ad338f1b4f220a80fb9f55af224e18f3222e897dc509d72bf337947402",
+      "declarations": [
+        "Becoming.PerformativeRecognition.split_facade_beats_single_and_redundant_auditors",
+        "Becoming.PerformativeRecognition.split_facade_endogenous_detection_join"
       ]
     },
     {
@@ -178,23 +191,24 @@
       "sha256": "042f25d1f47580068f650ee2e54c2a4a79e9bc91887b363ba00ea6fe77ef7e7e"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "role": "receipt",
-      "sha256": "9181dc647c396b87d2aaaab0a352f44515cf36c8f11d47d1f96e4fc455a79c93",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
-      "role": "receipt",
-      "sha256": "0326881092b1f43b2f23855888f7d3676e774c80033e3e59ebadac2e5809bfef",
+      "sha256": "7e74819e6fb8c71a90c92298494c9b62e153faac13587a0f9fcea388ed14d2da",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerformativeRecognition.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.PerformativeRecognition",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RecognitionRaceBridges.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.RecognitionRaceBridges",
       "success_pointer": "/status",
       "success_value": "passed"
     }
@@ -202,6 +216,9 @@
   "history": [
     {
       "en": "25 November 2026 (Wave III Core Convergence): registered promoted core module Becoming.PerformativeRecognition (33 theorems, 77 declarations, 0 axioms, core receipt becoming-checks/20261125T073030.514409Z, RULE2-RECOGNITION-NOTE.md, and 6/6 tamper suite). AI-written."
+    },
+    {
+      "en": "27 November 2026 (ECW3): lifted split-facade EndogenousDetectionRace bridge declarations into Becoming/RecognitionRaceBridges.lean under namespace Becoming.PerformativeRecognition, severing PerformativeRecognition -> EndogenousDetectionRace. AI-written."
     }
   ]
 }

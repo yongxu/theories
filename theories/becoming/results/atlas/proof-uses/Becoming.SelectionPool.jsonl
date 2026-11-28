@@ -35,7 +35,6 @@
 {"name": "Becoming.Web.holdsCount_le_of_imp", "uses": ["Becoming.Web.toNat_le_of_imp"]}
 {"name": "Becoming.Web.majority_outvoted", "uses": ["Becoming.ListTests.and_left", "Becoming.ListTests.and_right", "Becoming.Web.holdsCount_add_not", "Becoming.Web.holdsCount_le_of_imp"]}
 {"name": "Becoming.Web.majority_through_all", "uses": ["Becoming.Web.holdsCount_congr"]}
-{"name": "Becoming.Web.member_separates_all", "uses": ["Becoming.Web.AlikeThrough.refl", "Becoming.Web.SelectsThrough.all", "Becoming.Web.class_selects"]}
 {"name": "Becoming.Web.pool_adds", "uses": ["Becoming.Web.AlikeThroughAll.refl", "Becoming.Web.pooledClass_selects"]}
 {"name": "Becoming.Web.pooledClass_selects", "uses": ["Becoming.Web.AlikeThroughAll.symm", "Becoming.Web.AlikeThroughAll.trans"]}
 {"name": "Becoming.Web.pooled_iff_member", "uses": ["Becoming.Web.AlikeThroughAll.refl", "Becoming.Web.SelectsThrough.all", "Becoming.Web.pooledClass_selects"]}

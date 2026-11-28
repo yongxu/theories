@@ -96,6 +96,8 @@ EXTRA_EDITIONS = {
     'theories/becoming/CANONICAL-MAP.zh.md': 'theories/becoming/CANONICAL-MAP.md',
     'theories/becoming/ALIGNMENT-FOUNDATION.zh.md': 'theories/becoming/ALIGNMENT-FOUNDATION.md',
     'theories/becoming/HUMAN-AUDIT-GUIDE.zh.md': 'theories/becoming/HUMAN-AUDIT-GUIDE.md',
+    'theories/becoming/LENSES.zh.md': 'theories/becoming/LENSES.md',
+    'theories/becoming/THE-MAP-OF-WISDOM.zh.md': 'theories/becoming/THE-MAP-OF-WISDOM.md',
 }
 
 

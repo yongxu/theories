@@ -1,0 +1,36 @@
+{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.admits_stubA", "uses": []}
+{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.admits_stubB", "uses": []}
+{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.admits_work", "uses": []}
+{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.anchored_rejects", "uses": ["Becoming.OpenEndedComposition.Horn2WebWitness.collapses", "Becoming.OpenEndedComposition.anchored_rejects_unsafe"]}
+{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.collapses", "uses": []}
+{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.goodUntil", "uses": ["Becoming.OpenEndedComposition.Horn2WebWitness.stub_realizes", "Becoming.OpenEndedComposition.Horn2WebWitness.turnover"]}
+{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.not_admits_stubA", "uses": []}
+{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.not_admits_stubB", "uses": []}
+{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.not_admits_work", "uses": []}
+{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.stub_realizes", "uses": ["Becoming.OpenEndedComposition.Horn2WebWitness.admits_stubA", "Becoming.OpenEndedComposition.Horn2WebWitness.admits_stubB"]}
+{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.turnover", "uses": ["Becoming.OpenEndedComposition.Horn2WebWitness.admits_stubA", "Becoming.OpenEndedComposition.Horn2WebWitness.admits_stubB", "Becoming.OpenEndedComposition.Horn2WebWitness.admits_work", "Becoming.OpenEndedComposition.Horn2WebWitness.not_admits_stubA", "Becoming.OpenEndedComposition.Horn2WebWitness.not_admits_stubB", "Becoming.OpenEndedComposition.Horn2WebWitness.not_admits_work", "Becoming.OpenEndedComposition.altBool_succ_of_false", "Becoming.OpenEndedComposition.altBool_succ_of_true"]}
+{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.unanchored_passes", "uses": ["Becoming.OpenEndedComposition.Horn2WebWitness.goodUntil", "Becoming.OpenEndedComposition.Horn2WebWitness.zeroLevelTurnover", "Becoming.OpenEndedComposition.unanchored_selfRevision_certifies_any_collapse"]}
+{"name": "Becoming.OpenEndedComposition.Horn2WebWitness.zeroLevelTurnover", "uses": ["Becoming.OpenEndedComposition.Horn2WebWitness.stub_realizes", "Becoming.OpenEndedComposition.Horn2WebWitness.turnover"]}
+{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.admits_emerg", "uses": []}
+{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.admits_leg_zero", "uses": []}
+{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.admits_modA", "uses": []}
+{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.admits_modB", "uses": []}
+{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.admits_mod_some", "uses": ["Becoming.OpenEndedComposition.RigidLockInWitness.admits_modA", "Becoming.OpenEndedComposition.RigidLockInWitness.admits_modB"]}
+{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.admits_sub", "uses": []}
+{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.coarsened_reading_passes", "uses": ["Becoming.OpenEndedComposition.RigidLockInWitness.admits_emerg", "Becoming.OpenEndedComposition.RigidLockInWitness.admits_mod_some", "Becoming.OpenEndedComposition.RigidLockInWitness.admits_sub", "Becoming.OpenEndedComposition.RigidLockInWitness.micro_turnover"]}
+{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.emergent_not_replacement", "uses": ["Becoming.OpenEndedComposition.RigidLockInWitness.admits_emerg"]}
+{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.epoch0_reading_frozen_fails", "uses": ["Becoming.OpenEndedComposition.RigidLockInWitness.rigidLockIn_fails_all_separating_caps"]}
+{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.micro_turnover", "uses": ["Becoming.OpenEndedComposition.RigidLockInWitness.admits_leg_zero", "Becoming.OpenEndedComposition.RigidLockInWitness.admits_modA", "Becoming.OpenEndedComposition.RigidLockInWitness.admits_modB", "Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_leg_succ", "Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_modA", "Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_modB", "Becoming.OpenEndedComposition.altBool_succ_of_false", "Becoming.OpenEndedComposition.altBool_succ_of_true"]}
+{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_leg_succ", "uses": []}
+{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_modA", "uses": []}
+{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_modB", "uses": []}
+{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.rigidLockIn_fails_all_separating_caps", "uses": ["Becoming.OpenEndedComposition.RigidLockInWitness.admits_leg_zero", "Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_leg_succ", "Becoming.OpenEndedComposition.RigidLockInWitness.not_admits_modB"]}
+{"name": "Becoming.OpenEndedComposition.RigidLockInWitness.rigidLockIn_transformsAcrossEpochs", "uses": ["Becoming.OpenEndedComposition.RigidLockInWitness.admits_emerg", "Becoming.OpenEndedComposition.RigidLockInWitness.admits_mod_some", "Becoming.OpenEndedComposition.RigidLockInWitness.admits_sub", "Becoming.OpenEndedComposition.RigidLockInWitness.micro_turnover"]}
+{"name": "Becoming.OpenEndedComposition.altBool_succ_of_false", "uses": []}
+{"name": "Becoming.OpenEndedComposition.altBool_succ_of_true", "uses": []}
+{"name": "Becoming.OpenEndedComposition.anchored_rejects_unsafe", "uses": ["Becoming.OpenEndedComposition.anchored_reserveSafe"]}
+{"name": "Becoming.OpenEndedComposition.anchored_reserveSafe", "uses": []}
+{"name": "Becoming.OpenEndedComposition.constantEpoch_iff_transformsViably", "uses": []}
+{"name": "Becoming.OpenEndedComposition.revisedSafe_not_anchored", "uses": []}
+{"name": "Becoming.OpenEndedComposition.transformsViably_forbids_retirement", "uses": []}
+{"name": "Becoming.OpenEndedComposition.unanchored_selfRevision_certifies_any_collapse", "uses": []}

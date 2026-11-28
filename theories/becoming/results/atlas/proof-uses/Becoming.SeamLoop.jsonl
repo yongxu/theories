@@ -13,6 +13,9 @@
 {"name": "Becoming.SeamLoop.list_map_append", "uses": []}
 {"name": "Becoming.SeamLoop.monitorControlledOrbit_before_refute", "uses": ["Becoming.SeamLoop.tracePrefix_succ"]}
 {"name": "Becoming.SeamLoop.monitorControlledOrbit_post_safe", "uses": []}
+{"name": "Becoming.SeamLoop.monitorControlledOrbit_switched_persists", "uses": []}
+{"name": "Becoming.SeamLoop.monitorPlant_early_hold_vs_blind_collapse", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.PacedStock.threePhase_hold_widens_viability", "Becoming.PremiseRecognition.monitorVerdict_sound_refuted", "Becoming.PremiseRecognition.no_green_light_from_agreement", "Becoming.SeamLoop.monitorControlledOrbit_before_refute", "Becoming.SeamLoop.monitorPlant_specializes_threePhase", "Becoming.le_dest"]}
+{"name": "Becoming.SeamLoop.monitorPlant_specializes_threePhase", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.Naturals.add_sub_cancel_left", "Becoming.PacedStock.threePhase_subsimulation_certificate", "Becoming.SeamLoop.monitorControlledOrbit_before_refute", "Becoming.SeamLoop.monitorControlledOrbit_switched_persists", "Becoming.Viability.Certificate.kernel", "Becoming.Viability.Kernel.run", "Becoming.le_dest"]}
 {"name": "Becoming.SeamLoop.premiseMonitor_via_agree_bus", "uses": ["Becoming.PremiseRecognition.tracePrefix_eq_of_agree", "Becoming.SeamLoop.agree_refutes_factorizing_cert"]}
 {"name": "Becoming.SeamLoop.reach_zeroSwitchDraw_iff_epoch", "uses": ["Becoming.SeamLoop.trace_zeroSwitchDraw_iff_epoch"]}
 {"name": "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses", "uses": ["Becoming.PremiseRecognition.monitorVerdict_sound_refuted", "Becoming.PremiseRecognition.no_green_light_from_agreement", "Becoming.SeamLoop.monitorControlledOrbit_before_refute", "Becoming.SeamLoop.monitorControlledOrbit_post_safe", "Becoming.le_dest"]}
@@ -20,9 +23,10 @@
 {"name": "Becoming.SeamLoop.renewable_reading_via_agree_bus", "uses": ["Becoming.Renewable.prefix_does_not_decide", "Becoming.SeamLoop.agree_refutes_factorizing_cert", "Becoming.Web.renewing_not_consuming"]}
 {"name": "Becoming.SeamLoop.residualOrbit_post", "uses": ["Becoming.SeamLoop.xSaved_vals"]}
 {"name": "Becoming.SeamLoop.seamLoop_metaethical_firewall", "uses": ["Becoming.CausalConeDownstream.causal_cone_metaethical_firewall", "Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall", "Becoming.dynamicsLaw_cannot_entail_unrestricted"]}
+{"name": "Becoming.SeamLoop.sharedFacadePlant_threePhase_witness", "uses": ["Becoming.CoreHelpers.ite_pos'", "Becoming.SeamLoop.monitorPlant_specializes_threePhase"]}
 {"name": "Becoming.SeamLoop.steps_append_last", "uses": []}
 {"name": "Becoming.SeamLoop.switchoverStep_upgrade_inv", "uses": []}
 {"name": "Becoming.SeamLoop.tracePrefix_succ", "uses": ["Becoming.SeamLoop.list_map_append", "Becoming.SeamLoop.steps_append_last"]}
-{"name": "Becoming.SeamLoop.trace_zeroSwitchDraw_iff_epoch", "uses": ["Becoming.OpenEndedComposition.zeroSwitchDraw_step_iff_epochStep"]}
+{"name": "Becoming.SeamLoop.trace_zeroSwitchDraw_iff_epoch", "uses": ["Becoming.OpenEndedComposition.zeroSwitchDraw_step_iff_epochStep", "Generative.trace_map"]}
 {"name": "Becoming.SeamLoop.xSaved_step", "uses": ["Becoming.SeamLoop.xSaved_vals"]}
 {"name": "Becoming.SeamLoop.xSaved_vals", "uses": []}

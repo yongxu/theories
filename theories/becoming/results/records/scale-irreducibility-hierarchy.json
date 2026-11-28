@@ -9,7 +9,7 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-27T17:14:55+00:00",
   "statement": {
-    "en": "ScaleIrreducibility (Tier B #22, 5 files, 102 theorems) unifies general scale irreducibility (#1: k >= 2 anti-ranking, m-capped (m+1)^k interface bounds, withdrawal cascades) with a causal scale-lift hierarchy (#2: k -> k+1 lifts across L1-L3) and Periodic Table."
+    "en": "ScaleIrreducibility (Tier B #22, 6 files, 110 theorems / 158 declarations) unifies general scale irreducibility (#1: k >= 2 anti-ranking, m-capped (m+1)^k interface bounds, withdrawal cascades), learned probe/encounter interfaces, and a causal scale-lift hierarchy (#2: k -> k+1 lifts across L1-L3) with Periodic Table."
   },
   "laws": [
     {
@@ -64,6 +64,18 @@
         "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
         "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2",
         "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"
+      ]
+    },
+    {
+      "en": "Zero-axiom LearnedInterface joins ScaleIrreducibility.Core, GenerativeViability.Core, and Becoming.SharedEncounter: exact_learned_interface proves ExactSummary attains full classCount = xs.length on PairwiseContextDistinct witnesses; exact_after_probe characterizes probe-split exactness; and mutual_encounter_zero_xorDebit_creates_both_capacities + xor_probe_refinement_exact_interface prove two-participant XOR encounter calibration.",
+      "declarations": [
+        "Becoming.ScaleIrreducibility.additive_drain_breaches_pos",
+        "Becoming.ScaleIrreducibility.additive_drain_breaches_pos_witness",
+        "Becoming.ScaleIrreducibility.LearnedInterface.exact_learned_interface",
+        "Becoming.ScaleIrreducibility.LearnedInterface.exact_after_probe",
+        "Becoming.ScaleIrreducibility.LearnedInterface.cleanCalib_iff_zero_xorDebit",
+        "Becoming.ScaleIrreducibility.LearnedInterface.mutual_encounter_zero_xorDebit_creates_both_capacities",
+        "Becoming.ScaleIrreducibility.LearnedInterface.xor_probe_refinement_exact_interface"
       ]
     }
   ],
@@ -197,7 +209,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "19392f458fc13e4eaf02bcb536512bf0d697cdab9d0419fbe0f3f28bc8047715"
+      "sha256": "8b17353f8a4c1038c4cbb1de139ad5a84205249d0ca4703ca280d2cffa183e57"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean",
@@ -216,9 +228,11 @@
         "Becoming.ScaleIrreducibility.conservative_mfold_clone_impossible",
         "Becoming.ScaleIrreducibility.conservative_mfold_route_inhabited",
         "Becoming.ScaleIrreducibility.scaleLiftHierarchyLaw_holds",
-        "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails"
+        "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails",
+        "Becoming.ScaleIrreducibility.additive_drain_breaches_pos",
+        "Becoming.ScaleIrreducibility.additive_drain_breaches_pos_witness"
       ],
-      "sha256": "9bd57ca9a74f1a1277877dd2ec9786540062857eff789e5c6f5a480a554fb18b"
+      "sha256": "51b71788685ebb2930a4b67f01a6004e38e236dd8e47c6f662cf6e27eb764bdf"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
@@ -257,16 +271,28 @@
       "sha256": "a26f8910ecc6fe731fa9c5be0bdcaf6ac0ca1d9b826fc74ecce11f79ef52a48d"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/LearnedInterface.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.ScaleIrreducibility.LearnedInterface.exact_learned_interface",
+        "Becoming.ScaleIrreducibility.LearnedInterface.exact_after_probe",
+        "Becoming.ScaleIrreducibility.LearnedInterface.cleanCalib_iff_zero_xorDebit",
+        "Becoming.ScaleIrreducibility.LearnedInterface.mutual_encounter_zero_xorDebit_creates_both_capacities",
+        "Becoming.ScaleIrreducibility.LearnedInterface.xor_probe_refinement_exact_interface"
+      ],
+      "sha256": "1ccd75d890466926883faf8b13cf4b99fd49df55ed4f5a9f7e16ca9c687c5d11"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "f7f21d1a180ab9f23febb95f0826f989c92e0da701c080cf30e00cc393a11677"
+      "sha256": "8e3c84f0c1cd8cb03ae0ecdfaa06dceeef7ae722f105a8307bd12d743f689322"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",
       "role": "provenance",
       "declarations": [],
-      "sha256": "abb8fd5c8963f32e1ab5c349dcf621ee1f80fb33a188abd6be85d24560497bb4"
+      "sha256": "1318a02243541ab10c10528653d2089e0e8abe394e47fda02f38abb5a2a59462"
     },
     {
       "path": "experiments/scale-irreducibility-lab/RESULTS.md",
@@ -280,6 +306,13 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
       "sha256_pointer": "/source_sha256/ScaleIrreducibility",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/LearnedInterface.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
+      "sha256_pointer": "/source_sha256/ScaleIrreducibility.LearnedInterface",
       "success_pointer": "/status",
       "success_value": "passed"
     }

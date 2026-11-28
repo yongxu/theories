@@ -15,10 +15,8 @@
 {"name": "Becoming.IdentificationRuns.prefix_short", "uses": ["Becoming.Identification.prefix_eq_iff", "Becoming.Identification.prefix_short"]}
 {"name": "Becoming.IdentificationRuns.rest_without_bound_missed", "uses": ["Becoming.Identification.rest_without_bound_missed"]}
 {"name": "Becoming.IdentificationRuns.returns_states", "uses": ["Becoming.Branching.law_run_state", "Becoming.IdentificationRuns.sameAhead_congr", "Becoming.Law.Returns.states"]}
-{"name": "Becoming.IdentificationRuns.sameAhead_congr", "uses": []}
 {"name": "Becoming.IdentificationRuns.sameAhead_iff_alike", "uses": ["Becoming.Branching.law_run_state", "Becoming.IdentificationRuns.sameAhead_congr", "Becoming.Law.alike_iff_sameFuture", "Becoming.sameAhead_orbit_iff"]}
 {"name": "Becoming.IdentificationRuns.separated_congr", "uses": []}
-{"name": "Becoming.IdentificationRuns.statesBelow_congr", "uses": ["Becoming.IdentificationRuns.sameAhead_congr"]}
 {"name": "Becoming.IdentificationRuns.withBound_earliest", "uses": ["Becoming.Identification.withBound_earliest"]}
 {"name": "Becoming.Law.KeepsAndCarries.of_exact", "uses": ["Becoming.Law.sameFuture_coarsest", "Becoming.Learning.goAlike_iff_lumped"]}
 {"name": "Becoming.Law.KeepsRelation.run", "uses": []}
@@ -31,12 +29,9 @@
 {"name": "Becoming.Law.kernel_bisimulation", "uses": ["Becoming.Learning.goAlike_iff_lumped"]}
 {"name": "Becoming.Law.name_carries", "uses": ["Becoming.Law.IdentifiesAlike.carries", "Becoming.Law.name_identifiesAlike"]}
 {"name": "Becoming.Law.name_identifiesAlike", "uses": ["Becoming.Identification.prefix_eq_iff", "Becoming.Law.alike_iff_sameFuture", "Becoming.Law.sameFuture_iff_below"]}
-{"name": "Becoming.Law.now_identifiesAlike_iff", "uses": ["Becoming.Law.alike_iff_sameFuture"]}
-{"name": "Becoming.Law.now_identifiesAlike_iff_goAlike", "uses": ["Becoming.Law.now_identifiesAlike_iff", "Becoming.Law.sameFuture_of_goAlike", "Becoming.Learning.goAlike_iff_lumped"]}
 {"name": "Becoming.Law.part_identifiesAlike_iff", "uses": ["Becoming.Law.now_identifiesAlike_iff"]}
 {"name": "Becoming.Law.part_identifiesAlike_iff_step", "uses": ["Becoming.Law.now_identifiesAlike_iff_goAlike", "Becoming.Learning.goAlike_iff_lumped"]}
 {"name": "Becoming.Law.sameFuture_coarsest", "uses": ["Becoming.Law.KeepsRelation.run", "Becoming.Law.orbit_shift"]}
-{"name": "Becoming.Law.sameFuture_of_goAlike", "uses": ["Becoming.Law.steps_orbit", "Becoming.goAlikeUnder_iff_alike", "Becoming.«同行之迭»"]}
 {"name": "Becoming.Law.sameFuture_of_law", "uses": ["Becoming.Law.alike_iff_sameFuture", "Becoming.Law.kernel_bisimulation"]}
 {"name": "Becoming.Law.whole_identifiesAlike", "uses": ["Becoming.Law.alike_iff_sameFuture", "Becoming.identifiesAlike_id_iff"]}
 {"name": "Becoming.Motion.move_adaptive", "uses": []}

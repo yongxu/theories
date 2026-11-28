@@ -1,0 +1,3 @@
+{"name": "Becoming.CausalConeDownstream.commons_downstream_coupling", "uses": ["Becoming.ScopeDynamics.uncoordinated_myopic_invasion"]}
+{"name": "Becoming.CausalConeDownstream.mediated_gate_joins_reciprocal_stability", "uses": ["Becoming.ScopeDynamics.reciprocal_coupling_stabilizes_scope"]}
+{"name": "Becoming.CausalConeDownstream.uncoordCommonsWitness_downstream_collapses", "uses": ["Becoming.ScopeDynamics.UncoordCommonsWitness.witness_holds"]}

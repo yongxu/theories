@@ -1,0 +1,31 @@
+{"name": "Becoming.LineOnAStock.after_flatMap", "uses": ["Becoming.WayUnderARule.after_flatMap"]}
+{"name": "Becoming.LineOnAStock.after_of_met", "uses": ["Becoming.WayUnderARule.after_of_met"]}
+{"name": "Becoming.LineOnAStock.allKids_flatMap", "uses": ["Becoming.WayUnderARule.allKids_flatMap"]}
+{"name": "Becoming.LineOnAStock.anyMet_iff", "uses": ["Becoming.WayUnderARule.anyMet_iff"]}
+{"name": "Becoming.LineOnAStock.course_asItWas", "uses": ["Becoming.LineOnAStock.after_of_met"]}
+{"name": "Becoming.LineOnAStock.generation_mem", "uses": ["Becoming.LineOnAStock.mem_allKids_iff", "Becoming.LineOnAStock.mem_of_ne_nil"]}
+{"name": "Becoming.LineOnAStock.generation_orbit", "uses": []}
+{"name": "Becoming.LineOnAStock.mem_after_iff", "uses": ["Becoming.WayUnderARule.mem_after_iff"]}
+{"name": "Becoming.LineOnAStock.mem_allKids_iff", "uses": ["Becoming.WayUnderARule.mem_allKids_iff"]}
+{"name": "Becoming.LineOnAStock.mem_cond", "uses": ["Becoming.WayUnderARule.mem_cond"]}
+{"name": "Becoming.LineOnAStock.mem_cond_of", "uses": ["Becoming.WayUnderARule.mem_cond_of"]}
+{"name": "Becoming.LineOnAStock.mem_generation", "uses": ["Becoming.WayUnderARule.mem_generation"]}
+{"name": "Becoming.LineOnAStock.mem_of_ne_nil", "uses": ["Becoming.WayUnderARule.mem_of_ne_nil"]}
+{"name": "Becoming.LineOnAStock.met_or_unmet", "uses": ["Becoming.WayUnderARule.met_or_unmet"]}
+{"name": "Becoming.LineOnAStock.step_lowers", "uses": ["Becoming.WayUnderARule.step_lowers"]}
+{"name": "Becoming.LineOnAStock.step_zero", "uses": ["Becoming.WayUnderARule.step_zero"]}
+{"name": "Becoming.LineOnAStock.taken_below", "uses": ["Becoming.LineOnAStock.mem_generation", "Becoming.LineOnAStock.step_zero"]}
+{"name": "Becoming.LineOnAStock.way_while_met", "uses": ["Becoming.LineOnAStock.course_asItWas", "Becoming.LineOnAStock.generation_orbit", "Becoming.TurningInTime.asItWas_way"]}
+{"name": "Becoming.WayUnderARule.after_flatMap", "uses": []}
+{"name": "Becoming.WayUnderARule.after_of_met", "uses": []}
+{"name": "Becoming.WayUnderARule.allKids_flatMap", "uses": []}
+{"name": "Becoming.WayUnderARule.anyMet_iff", "uses": []}
+{"name": "Becoming.WayUnderARule.mem_after_iff", "uses": ["Becoming.ListTests.mem_flatMap_iff", "Becoming.WayUnderARule.after_flatMap", "Becoming.WayUnderARule.mem_cond", "Becoming.WayUnderARule.mem_cond_of"]}
+{"name": "Becoming.WayUnderARule.mem_allKids_iff", "uses": ["Becoming.ListTests.mem_flatMap_iff", "Becoming.WayUnderARule.allKids_flatMap"]}
+{"name": "Becoming.WayUnderARule.mem_cond", "uses": []}
+{"name": "Becoming.WayUnderARule.mem_cond_of", "uses": []}
+{"name": "Becoming.WayUnderARule.mem_generation", "uses": ["Becoming.WayUnderARule.mem_after_iff", "Becoming.WayUnderARule.mem_allKids_iff"]}
+{"name": "Becoming.WayUnderARule.mem_of_ne_nil", "uses": []}
+{"name": "Becoming.WayUnderARule.met_or_unmet", "uses": ["Becoming.gather_listed"]}
+{"name": "Becoming.WayUnderARule.step_lowers", "uses": ["Becoming.TurningInTime.held_above", "Becoming.WayUnderARule.step_zero"]}
+{"name": "Becoming.WayUnderARule.step_zero", "uses": ["Becoming.sub_eq_zero_of_le"]}

@@ -1,6 +1,4 @@
 {"name": "Becoming.Learning.goAlike_iff_at", "uses": []}
-{"name": "Becoming.Learning.goAlike_iff_lumped", "uses": ["Becoming.Learning.lumped_iff_fixed_image", "Becoming.goAlikeUnder_iff_alike", "Becoming.«像定后当且仅当同行»"]}
-{"name": "Becoming.Learning.lumped_iff_fixed_image", "uses": []}
 {"name": "Becoming.Learning.transfer_right_iff", "uses": []}
 {"name": "Becoming.LearningRuns.alternate_rests", "uses": ["Becoming.LearnableRuns.predictsFrom_iff", "Becoming.Learning.Alternate.rests"]}
 {"name": "Becoming.LearningRuns.answer_course", "uses": ["Becoming.Branching.law_run_state"]}

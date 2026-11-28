@@ -553,7 +553,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
       "role": "proof",
-      "sha256": "63e0f1a37d457ba81c0f553b75616239598c2e6fe58399fb06b365ce5a7724b2"
+      "sha256": "d8e06c08f0765bb7e57cda49e9cb98e2ffa1ce02a6edb16ae2d8263c44c50e6f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CrossSituational.lean",
@@ -567,7 +567,7 @@
         "Becoming.Law.KeepsRelation",
         "Becoming.Law.KeepsRelation.run"
       ],
-      "sha256": "f856ebcbc2cd8e034600f54e35f619372136e16c414c2fe14d0cc11ad495bc79"
+      "sha256": "e91d695ef6ab3808e392940206f3aa212ab26ac0578f07e1015fa49b784ef1a9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T141645.763808Z/verification.json",

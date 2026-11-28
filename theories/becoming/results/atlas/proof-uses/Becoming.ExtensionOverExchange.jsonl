@@ -1,0 +1,3 @@
+{"name": "Becoming.World.ReadOffExchange.derived_surplus_drawdown_collapse", "uses": ["Becoming.EvolutionaryDrawdown.derived_surplus_drawdown_collapse", "Becoming.World.ReadOffExchange.dependent", "Becoming.World.withRest_acting", "Becoming.World.withRest_balanced"]}
+{"name": "Becoming.World.ReadOffExchange.parametric_local_accounts_depletion", "uses": ["Becoming.Flow.Acting.giversSupported", "Becoming.Flow.Balances.on", "Becoming.UnifiedDrawdown.parametric_local_accounts_depletion", "Becoming.World.ReadOffExchange.dependent", "Becoming.World.withRest_acting", "Becoming.World.withRest_balanced"]}
+{"name": "Becoming.World.withRest_assorted_wide_scope_emerges", "uses": ["Becoming.EndogenousOrder.assorted_wide_scope_emerges", "Becoming.World.withRest_acting"]}

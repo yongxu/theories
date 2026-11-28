@@ -628,7 +628,7 @@ def result_block(r, path, marks):
 
 
 # (path, title, earlier title kept as an anchor, kind)
-PAGES = [('README.md', 'The Theory of Becoming', None, 'home'),
+PAGES = [('README.md', 'Wisdom', None, 'home'),
          ('RESULTS.md', 'Canonical results', '成果登记 / Canonical results', 'register'),
          ('GOALS.md', 'Directions and authorized scopes', '研究方向与授权范围 / Directions and authorized scopes', 'goals'),
          ('DEPENDENCIES.md', 'Result dependencies and composition', '成果依赖与组合 / Result dependencies and composition', 'dependencies'),

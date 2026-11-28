@@ -21,6 +21,8 @@
 {"name": "Becoming.Exceeding.own_not_joint", "uses": []}
 {"name": "Becoming.Flow.below_of_excess", "uses": ["Becoming.Flow.family_excess_bounded"]}
 {"name": "Becoming.Flow.conveyed_loses", "uses": ["Becoming.Flow.takers_pos_of_conveys", "Becoming.Flow.takers_within_on", "Becoming.between_of_mem_steps", "Becoming.steps_length", "Becoming.total_le", "Becoming.total_ones"]}
+{"name": "Becoming.Flow.deficit_bounded_prefix", "uses": ["Becoming.Flow.deficit_lowers_at"]}
+{"name": "Becoming.Flow.deficit_lowers_at", "uses": ["Becoming.Flow.BalancesOn.over", "Becoming.le_of_add_le_add_right"]}
 {"name": "Becoming.Flow.ends_below", "uses": ["Becoming.Flow.ends_below_at"]}
 {"name": "Becoming.Flow.ends_below_at", "uses": ["Becoming.Flow.family_ends_below_at"]}
 {"name": "Becoming.Flow.excess_bounded", "uses": ["Becoming.Flow.Balances.on", "Becoming.Flow.excess_bounded_at"]}
@@ -29,10 +31,10 @@
 {"name": "Becoming.Flow.excess_lowers_at", "uses": ["Becoming.Flow.family_excess_lowers_at"]}
 {"name": "Becoming.Flow.family_ends_below_at", "uses": ["Becoming.le_total_of_mem"]}
 {"name": "Becoming.Flow.family_excess_bounded", "uses": ["Becoming.Flow.Balances.on", "Becoming.Flow.family_excess_bounded_at"]}
-{"name": "Becoming.Flow.family_excess_bounded_at", "uses": ["Becoming.Flow.family_excess_lowers_at"]}
+{"name": "Becoming.Flow.family_excess_bounded_at", "uses": ["Becoming.Flow.deficit_bounded_prefix"]}
 {"name": "Becoming.Flow.family_excess_ends", "uses": ["Becoming.Flow.Acting.giversSupported", "Becoming.Flow.Balances.on", "Becoming.Flow.family_excess_ends_at"]}
 {"name": "Becoming.Flow.family_excess_ends_at", "uses": ["Becoming.Flow.family_ends_below_at", "Becoming.Flow.family_excess_bounded_at", "Becoming.Flow.family_stays_below_at"]}
-{"name": "Becoming.Flow.family_excess_lowers_at", "uses": ["Becoming.Flow.BalancesOn.over", "Becoming.le_of_add_le_add_right"]}
+{"name": "Becoming.Flow.family_excess_lowers_at", "uses": ["Becoming.Flow.deficit_lowers_at"]}
 {"name": "Becoming.Flow.family_stays_below_at", "uses": ["Becoming.Flow.BalancesOn.over", "Becoming.eq_zero_of_not_pos", "Becoming.le_total_of_mem", "Becoming.total_eq_zero"]}
 {"name": "Becoming.Flow.fed_from_beyond", "uses": ["Becoming.Flow.Balances.on", "Becoming.Flow.fed_from_beyond_from"]}
 {"name": "Becoming.Flow.fed_from_beyond_from", "uses": ["Becoming.Flow.fed_of_not_inward", "Becoming.Flow.taking_draws_in_from"]}

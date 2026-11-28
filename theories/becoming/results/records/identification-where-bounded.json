@@ -576,7 +576,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/IdentificationRuns.lean",
       "role": "proof",
-      "sha256": "f856ebcbc2cd8e034600f54e35f619372136e16c414c2fe14d0cc11ad495bc79",
+      "sha256": "e91d695ef6ab3808e392940206f3aa212ab26ac0578f07e1015fa49b784ef1a9",
       "declarations": [
         "Becoming.Law.name_identifiesAlike",
         "Becoming.Law.name_carries",
@@ -624,7 +624,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Description.lean",
       "role": "proof",
-      "sha256": "db97ebfaa43524665e6494e37e9a3fcac4ba6cf5c75126f823d11f0ea0f7f62b",
+      "sha256": "472344f4f85ab4f01e2f31fcb0384812f11df53059c2d83c81f5d4cde8c8a558",
       "declarations": [
         "Becoming.SameAhead",
         "Becoming.StatesBelow",
@@ -656,7 +656,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
       "role": "proof",
-      "sha256": "63e0f1a37d457ba81c0f553b75616239598c2e6fe58399fb06b365ce5a7724b2",
+      "sha256": "d8e06c08f0765bb7e57cda49e9cb98e2ffa1ce02a6edb16ae2d8263c44c50e6f",
       "declarations": [
         "Becoming.Law.orbit",
         "Becoming.Law.SameFuture"

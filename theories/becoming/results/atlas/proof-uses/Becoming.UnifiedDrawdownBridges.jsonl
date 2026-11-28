@@ -1,0 +1,19 @@
+{"name": "Becoming.Flow.held_excess_ends_within", "uses": ["Becoming.Flow.below_of_deficit_within", "Becoming.Flow.deficit_bounded_within", "Becoming.Flow.family_deficit_ends_within", "Becoming.Flow.gate_single", "Becoming.Flow.held_draws", "Becoming.Flow.of_single", "Becoming.SupportGated.sub_pos_of_lt", "Becoming.total_add", "Becoming.total_congr", "Becoming.total_le", "Becoming.total_split"]}
+{"name": "Becoming.UnifiedDrawdown.SpineHooks.JointDepletionBridge.collapsed", "uses": []}
+{"name": "Becoming.UnifiedDrawdown.SpineHooks.JointDepletionBridge.level_below", "uses": []}
+{"name": "Becoming.UnifiedDrawdown.SpineHooks.JointDepletionBridge.local_zero", "uses": []}
+{"name": "Becoming.UnifiedDrawdown.SpineHooks.JointDepletionBridge.monotone_drain", "uses": []}
+{"name": "Becoming.UnifiedDrawdown.SpineHooks.JointDepletionBridge.own_not_joint", "uses": []}
+{"name": "Becoming.UnifiedDrawdown.SpineHooks.JointDepletionBridge.uncoupled", "uses": []}
+{"name": "Becoming.UnifiedDrawdown.heldPair_as_parametric_instance", "uses": ["Becoming.Flow.Acting.giversSupported", "Becoming.Flow.Balances.on", "Becoming.Optimum.HeldPair.acting", "Becoming.Optimum.HeldPair.alone", "Becoming.Optimum.HeldPair.apart", "Becoming.Optimum.HeldPair.balances", "Becoming.Optimum.HeldPair.dependent", "Becoming.Optimum.HeldPair.distinct", "Becoming.Optimum.HeldPair.gated", "Becoming.Optimum.HeldPair.held", "Becoming.Optimum.HeldPair.listed", "Becoming.Optimum.stock_eq_of_atSetPoint", "Becoming.UnifiedDrawdown.holdersOf_mem", "Becoming.UnifiedDrawdown.parametric_local_accounts_depletion"]}
+{"name": "Becoming.UnifiedDrawdown.holdersOf_mem", "uses": ["Becoming.UnifiedDrawdown.holdersOf_true_iff"]}
+{"name": "Becoming.UnifiedDrawdown.holdersOf_true_iff", "uses": ["Becoming.ListTests.any_true_iff"]}
+{"name": "Becoming.UnifiedDrawdown.lookupBy_eq_of_mem", "uses": []}
+{"name": "Becoming.UnifiedDrawdown.mem_eraseOne_of_ne", "uses": []}
+{"name": "Becoming.UnifiedDrawdown.parametric_local_accounts_depletion", "uses": ["Becoming.Flow.BalancesOn.over", "Becoming.Flow.held_draws", "Becoming.Flow.held_excess_ends_within", "Becoming.FreeEnergyGuarantees.RiskAndNeeds.Chooser.chosen_minimizes", "Becoming.ListTests.find_none_iff", "Becoming.ListTests.find_some", "Becoming.ListTests.mem_of_find_some", "Becoming.Naturals.add_left_cancel", "Becoming.Naturals.add_sub_cancel", "Becoming.UnifiedDrawdown.holdersOf_mem", "Becoming.UnifiedDrawdown.holdersOf_true_iff", "Becoming.UnifiedDrawdown.lookupBy_eq_of_mem", "Becoming.UnifiedDrawdown.sumDraws_eq_total", "Becoming.UnifiedDrawdown.total_map_le", "Becoming.UnifiedDrawdown.total_only_eq", "Becoming.add_right_cancel", "Becoming.gap_self", "Becoming.total_add", "Becoming.total_congr", "Becoming.total_congr_on", "Becoming.total_le", "Becoming.total_split"]}
+{"name": "Becoming.UnifiedDrawdown.pooled_restraint_restores_viability", "uses": ["Becoming.AdaptiveLoops.assume_guarantee_joint_viable", "Becoming.Viability.Certificate.kernel", "Becoming.Viability.Kernel.run"]}
+{"name": "Becoming.UnifiedDrawdown.restraint_adapter_restores_viability", "uses": ["Becoming.UnifiedDrawdown.pooled_restraint_restores_viability"]}
+{"name": "Becoming.UnifiedDrawdown.sumDraws_eq_total", "uses": []}
+{"name": "Becoming.UnifiedDrawdown.total_eraseOne", "uses": []}
+{"name": "Becoming.UnifiedDrawdown.total_map_le", "uses": ["Becoming.UnifiedDrawdown.mem_eraseOne_of_ne", "Becoming.UnifiedDrawdown.total_eraseOne"]}
+{"name": "Becoming.UnifiedDrawdown.total_only_eq", "uses": ["Becoming.Optimum.total_le_of_only", "Becoming.le_total_of_mem"]}

@@ -2,14 +2,14 @@
   "schema_version": 2,
   "id": "material-cognitive-flow-and-metacognition",
   "title": {
-    "en": "Material-cognitive flow, calibrated steering, imagination, option synthesis, and co-regulation"
+    "en": "Material-cognitive flow, coupled hold-reading, parametric L1-L3 bridges, and co-regulation"
   },
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-27T18:42:57+00:00",
+  "reviewed_at_utc": "2026-11-27T19:52:31+00:00",
   "statement": {
-    "en": "Across L1 (zero axioms), L2 (FEP/plasticity/diameter/horizon), and L3 (Type I subalgebras), interoceptive triage and 2-to-N-agent co-regulation resolve locks; calibrated hold and compilation steer flow; and k-step/XOR concept birth, bounded imagination, and macro-options rescue deadlocks."
+    "en": "Across L1 (zero axioms), L2 (FEP/CF2/plasticity/horizon), and L3 (Type I subalgebras), inhibitory hold buys probe steps to avoid mismatch debit, reserve and attentional schedule couple bidirectionally, and parametric OrderedScale laws span L1-L3."
   },
   "laws": [
     {
@@ -74,14 +74,32 @@
         "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
         "GenerativeViability.material_cognitive_metacognitive_periodic_table"
       ]
+    },
+    {
+      "en": "Coupled inhibitory hold x HeldForReading + V_O, bidirectional reserve-schedule coupling, downward ThreePhasePlant / Diagonal reserve growth, and parametric OrderedScale L1->L2->L3 bridges (CognitiveFlow & CognitiveBridges): inhibitory_hold_buys_reading_and_avoids_debit shows lag-step hold buys probe refinement O -> O_prime and avoids V_O; bidirectional_material_attentional_coupling links missed windows to reserve drain and low reserve to pool narrowing; OrderedEcologySpec and OrderedFlowSpec unify L1, L2 (l2_parametric_ecology_and_fep_flow_bridge, l2_macro_refinement_flow_wall), and L3 (l3_parametric_commuting_vs_pauli_wall); and cf2_precision_agility_tradeoff_l2 proves the Bernoulli Fin T_pre -> Bool CF2 precision-agility tradeoff over R.",
+      "declarations": [
+        "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
+        "GenerativeViability.bidirectional_material_attentional_coupling",
+        "GenerativeViability.scale_ecology_viable_kernel",
+        "GenerativeViability.scale_ecology_overload_breaches",
+        "GenerativeViability.scale_inhibitory_hold_widens_headroom",
+        "GenerativeViability.scale_disturbance_breaks_headroom",
+        "GenerativeViability.nat_ecology_via_ordered_spec",
+        "GenerativeViability.nat_flow_via_ordered_spec",
+        "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
+        "GenerativeViability.l2_macro_refinement_flow_wall",
+        "GenerativeViability.l3_parametric_commuting_vs_pauli_wall",
+        "GenerativeViability.cf2_precision_agility_tradeoff_l2",
+        "GenerativeViability.cf2_calibration_iff_alignment"
+      ]
     }
   ],
   "hypotheses": [
     {
-      "en": "GenerativeViability.CognitiveFlow imports Init, Becoming, and GenerativeViability.Core only, with strictly zero axioms on every source declaration and compiler helper; GenerativeViability.CognitiveBridges imports prebuilt Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa under Lean v4.30.0-rc2 with standard axioms [Classical.choice, Quot.sound, propext]."
+      "en": "GenerativeViability.CognitiveFlow imports Init, Becoming, and Core only (0 axioms); CognitiveBridges imports Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa and UniversalKernel.Base under Lean v4.30.0-rc2 with standard axioms [Classical.choice, Quot.sound, propext]."
     },
     {
-      "en": "Discrete steps, natural-number reserves/draws/windows in L1, positive floor (0 < floor) and post-redirect sustainability (dSafe <= renewSafe) for exact iff flow-steering characterizations, finite-support probability distributions and real-valued expected draw / smooth quadratic curvature margins in L2, and finite-dimensional Type I matrix subalgebras in L3."
+      "en": "OrderedScale V parameterizes L1 Nat, L2 R (finite-support distributions, Fin T_pre -> Bool Bernoulli trajectories, quadratic curvature), and L3 finite-dimensional Type I matrix subalgebras."
     }
   ],
   "does_not_show": [
@@ -117,7 +135,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written (27-28 November 2026, Waves 1-5); verified under Lean v4.30.0-rc2 via check_generative_viability.py --with-tampers (63 theorems / 154 declarations in CognitiveFlow with 0 axioms, 7 theorems in CognitiveBridges, 29/29 semantic tamper and hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T184257.653180Z) and tested in experiments/cognitive-flow-lab/ v5.0.0 (13/13 unit tests PASS under -B -O across 440 seeds including 200 live SQLite 3.54.0 WAL + Python AST episodes and CF11 imagination/option tests). No independent human review recorded yet."
+    "en": "AI-written (27-28 Nov 2026, Waves 1-5 + CF-10/10); verified under Lean v4.30.0-rc2 via check_generative_viability.py --with-tampers (125 thms / 261 decls in CognitiveFlow with 0 axioms, 31 thms / 45 decls in CognitiveBridges, 44/44 semantic tamper and MetaM/hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T195231.218529Z) and cognitive-flow-lab v5.0.0 (13/13 unit tests PASS under -B -O across 440 seeds). No human review yet."
   },
   "next_delta": {
     "en": "Human read by Ren; evaluate non-toy LLM/agent oversight pipelines against the full groove -> hold -> concept birth -> tripwire compilation cycle and complementary mutual co-regulation."
@@ -146,7 +164,13 @@
     "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
     "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock",
     "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
-    "GenerativeViability.material_cognitive_metacognitive_periodic_table"
+    "GenerativeViability.material_cognitive_metacognitive_periodic_table",
+    "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
+    "GenerativeViability.bidirectional_material_attentional_coupling",
+    "GenerativeViability.scale_inhibitory_hold_widens_headroom",
+    "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
+    "GenerativeViability.l3_parametric_commuting_vs_pauli_wall",
+    "GenerativeViability.cf2_precision_agility_tradeoff_l2"
   ],
   "dependencies": [
     {
@@ -168,6 +192,13 @@
       "relation": "formal-reuse",
       "detail": {
         "en": "Instantiates Becoming.EvaluativeIndependence (nonWindowMyopic_not_entails, bothSupported_preference_not_entails, risk_attitude_not_entails_both) on GenuineCognitiveFlowLaw."
+      }
+    },
+    {
+      "id": "paced-stock-and-cadence-margin-sandwich",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Specializes Becoming.PacedStock.ThreePhasePlant and Becoming.SeamLoop.ThreePhaseBridge (groove -> hold -> safe) and derives Diagonal covering-stock bounds."
       }
     }
   ],
@@ -214,9 +245,17 @@
         "GenerativeViability.modelResidualMismatch_sound",
         "GenerativeViability.imagination_transfer_creative_leap_and_delusion_wall",
         "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
-        "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock"
+        "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock",
+        "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
+        "GenerativeViability.bidirectional_material_attentional_coupling",
+        "GenerativeViability.scale_ecology_viable_kernel",
+        "GenerativeViability.scale_ecology_overload_breaches",
+        "GenerativeViability.scale_inhibitory_hold_widens_headroom",
+        "GenerativeViability.scale_disturbance_breaks_headroom",
+        "GenerativeViability.nat_ecology_via_ordered_spec",
+        "GenerativeViability.nat_flow_via_ordered_spec"
       ],
-      "sha256": "0360173952652d845e7a2c815c260560f45db656cb62b62cc6a68be32acbfae1"
+      "sha256": "8faecd99bb56907605ab86898531a077882619e09a3f8c8c86695f5ac3972933"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CognitiveBridges.lean",
@@ -228,19 +267,24 @@
         "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
         "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
         "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
-        "GenerativeViability.material_cognitive_metacognitive_periodic_table"
+        "GenerativeViability.material_cognitive_metacognitive_periodic_table",
+        "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
+        "GenerativeViability.l2_macro_refinement_flow_wall",
+        "GenerativeViability.l3_parametric_commuting_vs_pauli_wall",
+        "GenerativeViability.cf2_precision_agility_tradeoff_l2",
+        "GenerativeViability.cf2_calibration_iff_alignment"
       ],
-      "sha256": "850a0cc52ccf0cb4ef2f6e695e07e52e6f50ae5480f4e09a6ec86588583a4700"
+      "sha256": "1366c302b3316d96cf56358ecb68ee76b73609ba6e027bd93fbff06b225c45aa"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/check_generative_viability.py",
       "role": "integration",
-      "sha256": "0628916e27b3fed3939560cf9c075cd76fb56eb6b4fcb7e2bd59ebe4952fd181"
+      "sha256": "c7d0005f2048f5d0785671e85508cd40a8114ee621bdd4dfb1bfadb8db136499"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py",
       "role": "provenance",
-      "sha256": "0e55f43332238f775e08d5edc038a7e0285e710189fdf9742aa37867f4ee2e52"
+      "sha256": "b852d3b99af924767677dc175e7aac5764aa41097bd0c2391448999b52710e1c"
     },
     {
       "path": "experiments/cognitive-flow-lab/run_cognitive_flow_lab.py",
@@ -263,23 +307,23 @@
       "sha256": "abb5fd87a9d1cab6aa1ce8ea3a277127f6c18ffea99ed52b983f09087edc0264"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T201949.097802Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T234025.115856Z/verification.json",
       "role": "receipt",
-      "sha256": "6d1468269f02f5828fc5ef2234a0b9b7f2442c1af47c57fdb94b546e5a569b63",
+      "sha256": "2dbae30b146620db5a361341164447c37e830b01ce2bb918c754f318e0168314",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CognitiveFlow.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T201949.097802Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T234025.115856Z/verification.json",
       "sha256_pointer": "/source_sha256/GenerativeViability.CognitiveFlow",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CognitiveBridges.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T201949.097802Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T234025.115856Z/verification.json",
       "sha256_pointer": "/source_sha256/GenerativeViability.CognitiveBridges",
       "success_pointer": "/status",
       "success_value": "passed"
@@ -294,6 +338,9 @@
     },
     {
       "en": "27 November 2026 (Wave 3, Closing Cycle Laws): extended CognitiveFlow to 49 theorems / 118 declarations (0 axioms) and CognitiveBridges to 5 theorems with 26/26 semantic tampers (receipt generative-viability-checks/20261127T171247.482704Z) and cognitive-flow-lab v3.0.0 (360 seeds, 11/11 unit tests) proving tripwire-guarded downward skill compilation vs. ossification, guardian-free mutual co-regulation (echo chamber vs. complementary bootstrap), k-step delayed-trajectory concept synthesis, and the L2 plasticity learning-rate viability sandwich. AI-written."
+    },
+    {
+      "en": "28 November 2026 (Waves 4-5 + CF-10/10 Coupled Upgrade): reconciled Waves 4-5 with coupled inhibitory hold x HeldForReading + V_O, bidirectional reserve-schedule coupling, ThreePhasePlant/Diagonal downward generalizations, parametric OrderedScale L1->L2->L3 laws, and Fin T_pre -> Bool Bernoulli CF2 tradeoff (125 thms / 261 decls in CognitiveFlow with 0 axioms, 31 thms / 45 decls in CognitiveBridges, 44/44 tampers, receipt generative-viability-checks/20261127T195231.218529Z). AI-written."
     }
   ]
 }

@@ -549,7 +549,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
       "role": "proof",
-      "sha256": "63e0f1a37d457ba81c0f553b75616239598c2e6fe58399fb06b365ce5a7724b2",
+      "sha256": "d8e06c08f0765bb7e57cda49e9cb98e2ffa1ce02a6edb16ae2d8263c44c50e6f",
       "declarations": []
     },
     {
@@ -625,7 +625,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean",
       "role": "proof",
-      "sha256": "bddd8698712d188ca07c89cb8f7a98eb959cc6eddc383542c3b7701c9ca05c37",
+      "sha256": "1b41012245ad1093babc17dcc1962f754d7d6bd15c5559cf1d844f9622138e7b",
       "declarations": [
         "Becoming.Frame"
       ]

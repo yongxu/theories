@@ -115,7 +115,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean",
       "detail": {
-        "en": "inhabitedOptionFunctor_chi_not_surjective, causalGoodhart_chi_non_surjective, and C2CoupledAlignmentWitness.c2_coupled_no_macro_soundness."
+        "en": "inhabitedOptionFunctor_chi_not_surjective and C2CoupledAlignmentWitness.c2_coupled_no_macro_soundness."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistoryBridges.lean",
+      "detail": {
+        "en": "causalGoodhart_chi_non_surjective (keeping Becoming.OplaxHistory.* namespace name)."
       }
     }
   ],
@@ -211,9 +217,6 @@
       "declarations": [
         "Becoming.OplaxHistory.ProcessStepWitness.ext",
         "Becoming.OplaxHistory.trace_equiv_flatChain",
-        "Becoming.OplaxHistory.exactCausal_lifts_implies_chain_lift",
-        "Becoming.OplaxHistory.exactCausal_lifts_implies_chi_surjective",
-        "Becoming.OplaxHistory.causalGoodhart_chi_non_surjective",
         "Becoming.OplaxHistory.FiberViabilitySplit",
         "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness",
         "Becoming.OplaxHistory.C2CoupledAlignmentWitness.uInPhase_kernel",
@@ -223,7 +226,6 @@
         "Becoming.OplaxHistory.coprod_pullback_iso",
         "Becoming.OplaxHistory.coprod_strong_vs_time_oplax",
         "Becoming.OplaxHistory.guarded_interchange_upgrades_iff_bc",
-        "Becoming.OplaxHistory.reserve_disjoint_vs_serial_reconfig",
         "Becoming.OplaxHistory.span_step_grammar_lumping",
         "Becoming.OplaxHistory.FinPres",
         "Becoming.OplaxHistory.sumPreserving_empty_isEmpty",
@@ -234,7 +236,18 @@
         "Becoming.OplaxHistory.inhabitedOptionFunctor",
         "Becoming.OplaxHistory.inhabitedOptionFunctor_chi_not_surjective"
       ],
-      "sha256": "17e7b6acfd3643c84e4a2197080a7982eabc674727d5a64270b1ec012deacae0"
+      "sha256": "106dca8d7d7110c1ed2041f17ebfc42f4d41e7ccc796af31b0b5f11c94652d41"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistoryBridges.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.OplaxHistory.exactCausal_lifts_implies_chain_lift",
+        "Becoming.OplaxHistory.exactCausal_lifts_implies_chi_surjective",
+        "Becoming.OplaxHistory.causalGoodhart_chi_non_surjective",
+        "Becoming.OplaxHistory.reserve_disjoint_vs_serial_reconfig"
+      ],
+      "sha256": "c94f5c768a54a0479f1f41a797142dd93ab75a8fc1edffb0807080dc8fa19424"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T083850.553338Z/verification.json",
@@ -272,24 +285,31 @@
       "declarations": []
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "role": "receipt",
-      "sha256": "9181dc647c396b87d2aaaab0a352f44515cf36c8f11d47d1f96e4fc455a79c93",
+      "sha256": "7e74819e6fb8c71a90c92298494c9b62e153faac13587a0f9fcea388ed14d2da",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RelSpan.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.RelSpan",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.OplaxHistory",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistoryBridges.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.OplaxHistoryBridges",
       "success_pointer": "/status",
       "success_value": "passed"
     }
@@ -303,6 +323,9 @@
     },
     {
       "en": "26 November 2026 (AI-written). Added the receiver-confirmed handoff correspondence. The existing fiber-split checker reads the dispatch and client ledgers, while the independent forecast is scored separately."
+    },
+    {
+      "en": "27 November 2026 (Wave 3 / ECW3): factored CausalAbstraction and PolyComposition bridges into Becoming.OplaxHistoryBridges (preserving identical Becoming.OplaxHistory.* FQNs), dropping OpenComposition, CausalAbstraction, and PolyComposition imports from Becoming.OplaxHistory. AI-written."
     }
   ]
 }

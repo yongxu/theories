@@ -62,6 +62,7 @@
 {"name": "Becoming.OpenComposition.close_contract_kernel", "uses": ["Becoming.OpenComposition.close_contract_viable", "Becoming.Viability.Certificate.kernel"]}
 {"name": "Becoming.OpenComposition.close_contract_viable", "uses": ["Becoming.OpenComposition.InterfaceContract.cert", "Becoming.OpenComposition.InterfaceContract.emits_on_warn", "Becoming.OpenComposition.close_contract_with_viable", "Becoming.Viability.Certificate.within"]}
 {"name": "Becoming.OpenComposition.close_contract_with_viable", "uses": ["Becoming.OpenComposition.port_close_contract_with_viable"]}
+{"name": "Becoming.OpenComposition.closed_margin_certificate", "uses": ["Becoming.OpenComposition.substrate_margin_step"]}
 {"name": "Becoming.OpenComposition.composeAssocContractEquiv", "uses": ["Becoming.CoreHelpers.natMax_assoc"]}
 {"name": "Becoming.OpenComposition.composeCommContractEquiv", "uses": ["Becoming.CoreHelpers.natMax_comm"]}
 {"name": "Becoming.OpenComposition.composeList_eta_eq_max", "uses": []}
@@ -75,19 +76,23 @@
 {"name": "Becoming.OpenComposition.compose_close_interchange", "uses": ["Becoming.OpenComposition.close_contract_kernel"]}
 {"name": "Becoming.OpenComposition.contractRefines_compose_left", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.le_natMax_right", "Becoming.CoreHelpers.natMax_le", "Becoming.OpenComposition.ContractRefines.init_eta_le", "Becoming.OpenComposition.ContractRefines.maxLag_le", "Becoming.OpenComposition.ContractRefines.maxSilence_le", "Becoming.OpenComposition.ContractRefines.postBudgetExt_le", "Becoming.OpenComposition.ContractRefines.preCapExt_le", "Becoming.OpenComposition.ContractRefines.warn_preserved"]}
 {"name": "Becoming.OpenComposition.contractRefines_compose_right", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.le_natMax_right", "Becoming.CoreHelpers.natMax_le", "Becoming.OpenComposition.ContractRefines.init_eta_le", "Becoming.OpenComposition.ContractRefines.maxLag_le", "Becoming.OpenComposition.ContractRefines.maxSilence_le", "Becoming.OpenComposition.ContractRefines.postBudgetExt_le", "Becoming.OpenComposition.ContractRefines.preCapExt_le", "Becoming.OpenComposition.ContractRefines.warn_preserved"]}
+{"name": "Becoming.OpenComposition.effFloor_le_of_margin", "uses": ["Becoming.OpenComposition.effFloor_of_false", "Becoming.OpenComposition.effFloor_of_true"]}
+{"name": "Becoming.OpenComposition.effFloor_of_false", "uses": []}
+{"name": "Becoming.OpenComposition.effFloor_of_true", "uses": []}
 {"name": "Becoming.OpenComposition.hidden_coupling_interchange_failure", "uses": ["Becoming.OpenComposition.HiddenCouplingFailure.witness"]}
 {"name": "Becoming.OpenComposition.hideContract_keeps_hidden", "uses": []}
 {"name": "Becoming.OpenComposition.indexedStep_antitone_H", "uses": ["Becoming.Naturals.sub_antitone"]}
 {"name": "Becoming.OpenComposition.indexedStep_ge_sub", "uses": []}
 {"name": "Becoming.OpenComposition.indexedStep_mono", "uses": ["Becoming.RegimeMargin.Coupled.Indexed.step_mono"]}
-{"name": "Becoming.OpenComposition.port_close_contract_with_viable", "uses": ["Becoming.OpenComposition.PortContract.cert", "Becoming.OpenComposition.PortContract.eta_bound", "Becoming.OpenComposition.PortContract.eta_signal_step", "Becoming.OpenComposition.PortContract.eta_signal_zero", "Becoming.OpenComposition.PortContract.init_in", "Becoming.OpenComposition.substrate_margin_step", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within", "Becoming.Viability.certificate_disturbed_iff"]}
+{"name": "Becoming.OpenComposition.port_close_contract_with_viable", "uses": ["Becoming.OpenComposition.PortContract.cert", "Becoming.OpenComposition.PortContract.eta_bound", "Becoming.OpenComposition.PortContract.eta_signal_step", "Becoming.OpenComposition.PortContract.eta_signal_zero", "Becoming.OpenComposition.PortContract.init_in", "Becoming.OpenComposition.closed_margin_certificate", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within"]}
 {"name": "Becoming.OpenComposition.prodProcess_trace_left", "uses": ["Generative.Trace.brecOn"]}
 {"name": "Becoming.OpenComposition.prodProcess_trace_right", "uses": ["Generative.Trace.brecOn"]}
 {"name": "Becoming.OpenComposition.replace_contract_viable", "uses": ["Becoming.OpenComposition.ContractRefines.init_eta_le", "Becoming.OpenComposition.ContractRefines.maxLag_le", "Becoming.OpenComposition.ContractRefines.maxSilence_le", "Becoming.OpenComposition.ContractRefines.postBudgetExt_le", "Becoming.OpenComposition.ContractRefines.preCapExt_le", "Becoming.OpenComposition.ContractRefines.warn_preserved", "Becoming.OpenComposition.close_contract_kernel"]}
 {"name": "Becoming.OpenComposition.replace_left_viable", "uses": ["Becoming.OpenComposition.contractRefines_compose_left", "Becoming.OpenComposition.replace_contract_viable"]}
 {"name": "Becoming.OpenComposition.replace_right_viable", "uses": ["Becoming.OpenComposition.contractRefines_compose_right", "Becoming.OpenComposition.replace_contract_viable"]}
 {"name": "Becoming.OpenComposition.rewrite_step_viable", "uses": ["Becoming.OpenComposition.close_contract_viable", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.kernel", "Becoming.Viability.Certificate.within"]}
-{"name": "Becoming.OpenComposition.substrate_margin_step", "uses": ["Becoming.Naturals.le_sub_of_add_le", "Becoming.Naturals.sub_antitone", "Becoming.OpenComposition.indexedStep_antitone_H", "Becoming.OpenComposition.indexedStep_ge_sub", "Becoming.OpenComposition.indexedStep_mono", "Becoming.add_mul_split"]}
+{"name": "Becoming.OpenComposition.scoped_substrate_margin_step", "uses": ["Becoming.Naturals.le_sub_of_add_le", "Becoming.Naturals.sub_antitone", "Becoming.OpenComposition.effFloor_le_of_margin", "Becoming.OpenComposition.effFloor_of_true", "Becoming.OpenComposition.indexedStep_antitone_H", "Becoming.OpenComposition.indexedStep_ge_sub", "Becoming.OpenComposition.indexedStep_mono", "Becoming.add_mul_split"]}
+{"name": "Becoming.OpenComposition.substrate_margin_step", "uses": ["Becoming.OpenComposition.scoped_substrate_margin_step"]}
 {"name": "Becoming.OpenComposition.sumDraws_le", "uses": []}
 {"name": "Becoming.OpenComposition.widen_interface_heals_blindness", "uses": ["Becoming.OpenComposition.WideningWitness.narrow_blind_crashes", "Becoming.OpenComposition.WideningWitness.widened_heals_kernel"]}
 {"name": "_private.Becoming.OpenComposition.0.Becoming.OpenComposition.foldr_or_true_of_mem", "uses": ["Becoming.CoreHelpers.bool_or_true_right"]}

@@ -181,32 +181,15 @@
       "declarations": [
         "Becoming.Flow.held_below_within",
         "Becoming.Flow.never_returns_below_within",
-        "Becoming.WayUnderARule.ReachUnit",
-        "Becoming.WayUnderARule.Needing",
-        "Becoming.WayUnderARule.reachUnit_course",
-        "Becoming.WayUnderARule.taken_below",
         "Becoming.WayUnderARule.unending_taken_below",
-        "Becoming.StockFlowBridge.unitWeb",
-        "Becoming.StockFlowBridge.unitFlow",
-        "Becoming.StockFlowBridge.unitBalancesOn_of_le",
         "Becoming.StockFlowBridge.unitAccumulates_of_balances",
         "Becoming.StockFlowBridge.unitAccumulates_of_global_balances",
         "Becoming.StockFlowBridge.unitNeverReturnsBelowWithin",
-        "Becoming.StockFlowBridge.lineWeb",
-        "Becoming.StockFlowBridge.lineFlow",
-        "Becoming.StockFlowBridge.line_taken_lt_of_goes",
-        "Becoming.StockFlowBridge.line_balancesOn_of_within",
-        "Becoming.StockFlowBridge.line_balancesOn_of_goes",
         "Becoming.StockFlowBridge.line_balances_of_unending",
         "Becoming.StockFlowBridge.line_accumulates_of_goes",
         "Becoming.StockFlowBridge.line_account_of_goes",
         "Becoming.StockFlowBridge.line_account_unending_via_flow",
         "Becoming.StockFlowBridge.line_never_returns_below_within",
-        "Becoming.StockFlowBridge.wayWeb",
-        "Becoming.StockFlowBridge.wayFlow",
-        "Becoming.StockFlowBridge.way_taken_lt_of_goes",
-        "Becoming.StockFlowBridge.way_balancesOn_of_within",
-        "Becoming.StockFlowBridge.way_balancesOn_of_goes",
         "Becoming.StockFlowBridge.way_balances_of_unending",
         "Becoming.StockFlowBridge.way_accumulates_of_goes",
         "Becoming.StockFlowBridge.way_account_of_goes",
@@ -234,13 +217,9 @@
         "Becoming.StockFlowBridge.line_draws_iff_replenishes",
         "Becoming.StockFlowBridge.way_replenishes_of_draws",
         "Becoming.StockFlowBridge.way_draws_iff_replenishes",
-        "Becoming.StockFlowBridge.stockRun_never_returns_below_within",
-        "Becoming.StockFlowBridge.clampedStep_balance_discrepancy",
-        "Becoming.StockFlowBridge.clampedStep_balance_iff_le",
-        "Becoming.StockFlowBridge.list_clampedStep_imbalance_eq_sum_overdraw",
-        "Becoming.StockFlowBridge.list_clampedStep_exact_balance_iff_all_covered"
+        "Becoming.StockFlowBridge.stockRun_never_returns_below_within"
       ],
-      "sha256": "094b18225b3a3772cd0ab992f7f670b13cfbf58cfca054995be871378261ae98"
+      "sha256": "ee905d2931e6e63fc75e0a324a027ad2e6b79270795f5991ff3ea2d1341eada4"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T131636.294555Z/verification.json",
@@ -269,13 +248,54 @@
       "role": "receipt",
       "sha256": "5f70887e6d990b520f09aa2d75b26c47a4d93882f62e9ba0cec99200503bac14",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StockFlowCore.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.WayUnderARule.ReachUnit",
+        "Becoming.WayUnderARule.Needing",
+        "Becoming.WayUnderARule.reachUnit_course",
+        "Becoming.WayUnderARule.taken_below",
+        "Becoming.StockFlowBridge.unitWeb",
+        "Becoming.StockFlowBridge.unitFlow",
+        "Becoming.StockFlowBridge.unitBalancesOn_of_le",
+        "Becoming.StockFlowBridge.lineWeb",
+        "Becoming.StockFlowBridge.lineFlow",
+        "Becoming.StockFlowBridge.line_taken_lt_of_goes",
+        "Becoming.StockFlowBridge.line_balancesOn_of_within",
+        "Becoming.StockFlowBridge.line_balancesOn_of_goes",
+        "Becoming.StockFlowBridge.wayWeb",
+        "Becoming.StockFlowBridge.wayFlow",
+        "Becoming.StockFlowBridge.way_taken_lt_of_goes",
+        "Becoming.StockFlowBridge.way_balancesOn_of_within",
+        "Becoming.StockFlowBridge.way_balancesOn_of_goes",
+        "Becoming.StockFlowBridge.clampedStep_balance_discrepancy",
+        "Becoming.StockFlowBridge.clampedStep_balance_iff_le",
+        "Becoming.StockFlowBridge.list_clampedStep_imbalance_eq_sum_overdraw",
+        "Becoming.StockFlowBridge.list_clampedStep_exact_balance_iff_all_covered"
+      ],
+      "sha256": "84f20266c91e8f23b4b072b6f3cb9a474d9baec5ea8c1e974083051782b2b663"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
+      "role": "receipt",
+      "sha256": "7e74819e6fb8c71a90c92298494c9b62e153faac13587a0f9fcea388ed14d2da",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StockFlowBridge.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T131113.069112Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.StockFlowBridge",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StockFlowCore.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.StockFlowCore",
       "success_pointer": "/status",
       "success_value": "passed"
     }

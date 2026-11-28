@@ -236,7 +236,7 @@
         "ObservationalFidelity.signed_cancellation_beats_occupation_witness",
         "ObservationalFidelity.cemetery_direction_tube_attained"
       ],
-      "sha256": "10ddecb50d8f16252a82c5f299e9c48fb8476cd2753e64927b2678f027109854"
+      "sha256": "ec4294052f4e8f259228ac5bc5d30513cfe3b4a3d70b6994b9d96a68e597ed52"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/check_observational_fidelity.py",

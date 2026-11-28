@@ -197,7 +197,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean",
       "role": "proof",
-      "sha256": "254670c82c2dabc1f079230c94b8a859ef76586187d8a10a4791959e4584d213",
+      "sha256": "1e4b387057f3e6adc7f3c71e19f1fb9abce83c5b6290129b1d0e7c601a4e974c",
       "declarations": [
         "Becoming.Viability.Kernel",
         "Becoming.Viability.Certificate",

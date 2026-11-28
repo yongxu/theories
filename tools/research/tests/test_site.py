@@ -1291,8 +1291,8 @@ class RepositoryConfigTests(unittest.TestCase):
 
     def test_the_chinese_name_and_description_are_set(self):
         cfg = site.site_config()
-        self.assertEqual(cfg['title_zh'], '生灭变化之论')
-        self.assertIn('# 生灭变化之论', (ROOT / 'README.zh.md').read_text())  # the Chinese home's own name
+        self.assertEqual(cfg['title_zh'], '道理')
+        self.assertIn('# 道理', (ROOT / 'README.zh.md').read_text())  # the Chinese home's own name
         self.assertGreater(site.cjk_share(cfg['description_zh']), 0.5)
 
 

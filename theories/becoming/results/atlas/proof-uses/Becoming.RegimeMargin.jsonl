@@ -30,7 +30,7 @@
 {"name": "Becoming.RegimeMargin.Adjusted.regime_staysMet", "uses": []}
 {"name": "Becoming.RegimeMargin.Adjusted.regime_staysShort", "uses": []}
 {"name": "Becoming.RegimeMargin.Adjusted.rest_iff", "uses": ["Becoming.Naturals.add_left_cancel", "Becoming.Naturals.sub_add_cancel"]}
-{"name": "Becoming.RegimeMargin.Adjusted.rests_falling", "uses": ["Becoming.LastChange.still_within", "Becoming.Optimum.sub_le_sub_left_of_le", "Becoming.RegimeMargin.Adjusted.run_falls", "Becoming.RegimeMargin.Adjusted.sum_lt_of_below", "Becoming.Requirement.Formation.sub_lt_sub_of_lt"]}
+{"name": "Becoming.RegimeMargin.Adjusted.rests_falling", "uses": ["Becoming.CoreHelpers.sub_lt_sub_of_lt", "Becoming.LastChange.still_within", "Becoming.Naturals.sub_antitone", "Becoming.RegimeMargin.Adjusted.run_falls", "Becoming.RegimeMargin.Adjusted.sum_lt_of_below"]}
 {"name": "Becoming.RegimeMargin.Adjusted.rests_from", "uses": ["Becoming.LastChange.still_succ", "Becoming.RegimeMargin.Adjusted.given_le_level", "Becoming.RegimeMargin.Adjusted.rests_falling", "Becoming.RegimeMargin.Adjusted.rests_rising", "Becoming.RegimeMargin.Adjusted.unordered_falls"]}
 {"name": "Becoming.RegimeMargin.Adjusted.rests_iff", "uses": ["Becoming.Law.orbit_mul", "Becoming.RegimeMargin.Adjusted.rest_iff"]}
 {"name": "Becoming.RegimeMargin.Adjusted.rests_iff_falling", "uses": ["Becoming.RegimeMargin.Adjusted.falls_iff"]}
@@ -47,7 +47,7 @@
 {"name": "Becoming.RegimeMargin.Adjusted.taken_whole", "uses": ["Becoming.Naturals.sub_add_cancel", "Becoming.RegimeMargin.Adjusted.left_bound", "Becoming.sub_eq_zero_of_le"]}
 {"name": "Becoming.RegimeMargin.Adjusted.threshold_falls", "uses": ["Becoming.RegimeMargin.Adjusted.falls_of_below", "Becoming.RegimeMargin.Adjusted.rests_iff_falling", "Becoming.RegimeMargin.leading_falls"]}
 {"name": "Becoming.RegimeMargin.Adjusted.unordered_below", "uses": []}
-{"name": "Becoming.RegimeMargin.Adjusted.unordered_falls", "uses": ["Becoming.Naturals.sub_add_cancel", "Becoming.RegimeMargin.Adjusted.unordered_below", "Becoming.Requirement.Formation.sub_lt_sub_of_lt", "Becoming.le_of_add_le_add_right", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.RegimeMargin.Adjusted.unordered_falls", "uses": ["Becoming.CoreHelpers.sub_lt_sub_of_lt", "Becoming.Naturals.sub_add_cancel", "Becoming.RegimeMargin.Adjusted.unordered_below", "Becoming.le_of_add_le_add_right", "Becoming.sub_eq_zero_of_le"]}
 {"name": "Becoming.RegimeMargin.Adjusted.unordered_le", "uses": ["Becoming.RegimeMargin.Adjusted.unordered_below", "Becoming.sub_eq_zero_of_le"]}
 {"name": "Becoming.RegimeMargin.Alternation.alternates", "uses": ["Becoming.Naturals.succ_ne_self", "Becoming.RegimeMargin.Adjusted.orbit_regime", "Becoming.RegimeMargin.Alternation.keeps", "Becoming.RegimeMargin.Alternation.returns"]}
 {"name": "Becoming.RegimeMargin.Alternation.keeps", "uses": []}
@@ -124,7 +124,7 @@
 {"name": "Becoming.RegimeMargin.Coupled.Indexed.withFirst_length", "uses": []}
 {"name": "Becoming.RegimeMargin.Coupled.Indexed.within_below", "uses": ["Becoming.RegimeMargin.Coupled.Indexed.run_below_of"]}
 {"name": "Becoming.RegimeMargin.Coupled.Indexed.within_draw", "uses": ["Becoming.RegimeMargin.Coupled.given_within"]}
-{"name": "Becoming.RegimeMargin.Coupled.Indexed.zero_from_window", "uses": ["Becoming.Naturals.sub_add_cancel", "Becoming.Optimum.sub_le_sub_left_of_le"]}
+{"name": "Becoming.RegimeMargin.Coupled.Indexed.zero_from_window", "uses": ["Becoming.Naturals.sub_add_cancel", "Becoming.Naturals.sub_antitone"]}
 {"name": "Becoming.RegimeMargin.Coupled.MutualActivation.band", "uses": ["Becoming.RegimeMargin.Coupled.MutualActivation.giving_le"]}
 {"name": "Becoming.RegimeMargin.Coupled.MutualActivation.giving_le", "uses": []}
 {"name": "Becoming.RegimeMargin.Coupled.MutualActivation.giving_rises", "uses": []}
@@ -249,3 +249,5 @@
 {"name": "Becoming.RegimeMargin.step_ge", "uses": ["Becoming.Naturals.sub_add_cancel"]}
 {"name": "Becoming.RegimeMargin.step_mono", "uses": []}
 {"name": "Becoming.RegimeMargin.threshold_regime", "uses": ["Becoming.Law.orbit_add", "Becoming.Law.orbit_mul", "Becoming.RegimeMargin.Adjusted.draw_pos", "Becoming.RegimeMargin.Adjusted.orbit_regime", "Becoming.RegimeMargin.Adjusted.rests_iff_falling", "Becoming.RegimeMargin.ends_below", "Becoming.RegimeMargin.holds", "Becoming.RegimeMargin.leading_eq"]}
+{"name": "Becoming.TurningInTime.held_above", "uses": ["Becoming.Naturals.sub_add_cancel", "Becoming.add_sub_of_le", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.TurningInTime.kept_within", "uses": []}

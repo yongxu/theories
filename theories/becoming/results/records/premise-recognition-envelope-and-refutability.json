@@ -150,7 +150,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
       "role": "proof",
-      "sha256": "8095d0381514f8492d769cd23dc62216a1e6232052c06a9b60e6e63eacd910b3",
+      "sha256": "1e2e27729f32677554b09bf3d14939afe8e7eebcf1fc60f51f2886eb7347566e",
       "declarations": [
         "Becoming.PremiseRecognition.MonitorSound",
         "Becoming.PremiseRecognition.PremiseClass",

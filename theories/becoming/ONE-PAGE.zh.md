@@ -1,8 +1,8 @@
-# 生灭变化之论：一页
+# 道理：一页
 
 [English](ONE-PAGE.md) · [首页](../../README.zh.md) · **一页** · [用途](USES.zh.md) · [实例](USES-EXAMPLES.zh.md) · [总览](THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](chapters/README.md) · [古文（第六章）](chapters/06-CLASSICAL-TEXTS.md) · [检验](../../TESTS.zh.md) · [图集（英文）](results/atlas/ATLAS.md) · [对照表](results/atlas/CROSSWALK.zh.md) · [怎样长成](../LINEAGE.zh.md) · [术语表](../../GLOSSARY.zh.md) · [审查包](review/README.zh.md)
 
-[规范地图](CANONICAL-MAP.zh.md) · [Canonical map](CANONICAL-MAP.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [1 小时审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [守卫对齐运行时](../../experiments/guarded-alignment-runtime/README.md) · [神经对齐压力实验室](../../experiments/neural-alignment-stress-lab/RESULTS.md)
+[规范地图](CANONICAL-MAP.zh.md) · [道理地图](THE-MAP-OF-WISDOM.zh.md) · [道理罗塞塔](DAOLI-ROSETTA.zh.md) · [多透镜总图](LENSES.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [1 小时审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [守卫对齐运行时](../../experiments/guarded-alignment-runtime/README.md) · [神经对齐压力实验室](../../experiments/neural-alignment-stress-lab/RESULTS.md)
 
 *约十六至二十分钟读完。较短的读法：**它是什么**、**一个情形**、下表与**伦理**（约八至十分钟）。下一步：[规范地图](CANONICAL-MAP.zh.md#quick-tour)（约六至七分钟导览），或[总览](THE-THEORY-OF-BECOMING.zh.md)（约八十一至一百零六分钟）。*
 

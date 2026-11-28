@@ -16,7 +16,7 @@
 {"name": "Becoming.PerformativeRecognition.honestSched_yield", "uses": ["Becoming.CoreHelpers.ite_pos'", "Becoming.PerformativeRecognition.honestSched_state"]}
 {"name": "Becoming.PerformativeRecognition.honestStep_of_guard", "uses": ["Becoming.CoreHelpers.ite_pos'"]}
 {"name": "Becoming.PerformativeRecognition.initPlant_guard", "uses": ["Becoming.CoreHelpers.natBlt_true_iff"]}
-{"name": "Becoming.PerformativeRecognition.obsPrefix_eq_of_agree", "uses": []}
+{"name": "Becoming.PerformativeRecognition.obsPrefix_eq_of_agree", "uses": ["Becoming.PremiseRecognition.tracePrefix_eq_of_agree"]}
 {"name": "Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall", "uses": ["Becoming.Clearing.center_not_derived", "Becoming.PerformativeRecognition.cfgWitness10_2_3_met", "Becoming.PerformativeRecognition.effort_ratio_witness_10_2_3", "Becoming.dynamicsLaw_admits_rival", "Becoming.dynamicsLaw_not_entails"]}
 {"name": "Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse", "uses": ["Becoming.CoreHelpers.ite_pos'", "Becoming.CoreHelpers.le_pred_of_succ_le", "Becoming.ListTests.false_iff_not", "Becoming.PerformativeRecognition.auditCatches_honest", "Becoming.PerformativeRecognition.honestChallengeProc_kernel", "Becoming.PremiseRecognition.boolEq_true_iff"]}
 {"name": "Becoming.PerformativeRecognition.runFacadeSched_reach", "uses": ["Becoming.Reach.of_step", "Becoming.Reach.refl", "Becoming.Reach.trans"]}
@@ -25,8 +25,6 @@
 {"name": "Becoming.PerformativeRecognition.runHonestSched_eq", "uses": ["Becoming.CoreHelpers.ite_pos'", "Becoming.CoreHelpers.natBlt_true_iff"]}
 {"name": "Becoming.PerformativeRecognition.runSchedule_reach", "uses": ["Becoming.PerformativeRecognition.runSchedule_trace"]}
 {"name": "Becoming.PerformativeRecognition.runSchedule_trace", "uses": ["Becoming.PerformativeRecognition.trace_append_single"]}
-{"name": "Becoming.PerformativeRecognition.split_facade_beats_single_and_redundant_auditors", "uses": ["Becoming.ListTests.mem_cons_iff", "Becoming.ListTests.mem_singleton_iff"]}
-{"name": "Becoming.PerformativeRecognition.split_facade_endogenous_detection_join", "uses": ["Becoming.EndogenousDetectionRace.exchange_detects", "Becoming.EndogenousDetectionRace.split_marginal_count_eq"]}
 {"name": "Becoming.PerformativeRecognition.static_probe_schedule_gamed", "uses": ["Becoming.PerformativeRecognition.honestSchedProc_kernel", "Becoming.PerformativeRecognition.runFacadeSched_reach", "Becoming.PerformativeRecognition.runFacadeSched_step", "Becoming.PerformativeRecognition.runFacadeSched_sub", "Becoming.PerformativeRecognition.runHonestSched_eq", "Becoming.sub_eq_zero_of_le"]}
 {"name": "Becoming.PerformativeRecognition.static_probe_schedule_witness_R2_H4", "uses": ["Becoming.PerformativeRecognition.static_probe_schedule_gamed"]}
 {"name": "Becoming.PerformativeRecognition.trace_append_single", "uses": []}

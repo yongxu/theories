@@ -1366,6 +1366,11 @@
       "base": "old-base",
       "note": "under dissipation"
     },
+    "non-possessive-generative-coupling-and-love-field": {
+      "region": "significance",
+      "base": "periphery",
+      "note": "GenerativeViability LoveField & LoveFieldBridges (#21): 0-axiom L1 care cone, anti-martyrdom, possessive vs enabling fiber split, non-definition plurality, self-effacing handoff, symmetric vulnerability-tolerant careFieldGate, L2 stochastic capacity & FEP walls, L3 intrusive definition disturbance, and universal not_entails firewall"
+    },
     "normal-forms-need-decided-apartness": {
       "region": "root",
       "base": "general",
@@ -5443,6 +5448,91 @@
       "base": "periphery",
       "note": "v4.30.0-rc2 periphery #21 (L1-L3 constructive core): 0-axiom Core open viability-refinement cone, L2 ContinuousFEPBridge, and L3 DynamicSubalgebraBoundary"
     },
-    "ScaleIrreducibility": "knowing"
+    "ScaleIrreducibility": "knowing",
+    "Becoming.CausalConeScopeBridge": {
+      "region": "knowing",
+      "base": "frame",
+      "note": "ECW3 bridge between CausalConeDownstream and ScopeDynamics"
+    },
+    "Becoming.DeadlineCore": {
+      "region": "map",
+      "base": "frame",
+      "note": "ECW4 minimal deadline/turning-in-time core separated from Spine"
+    },
+    "Becoming.DownstreamFirewall": {
+      "region": "significance",
+      "base": "general",
+      "note": "ECW3 metaethical firewall helper for CausalConeDownstream"
+    },
+    "Becoming.ExtensionOverExchange": {
+      "region": "collective",
+      "base": "old-base",
+      "note": "ECW4 World/ReadOffExchange tying instances closing extension K3"
+    },
+    "Becoming.LumpingCore": {
+      "region": "knowing",
+      "base": "general",
+      "note": "ECW4 minimal lumping/quotient core separated from heavy closures"
+    },
+    "Becoming.MultiScaleTowerBridge": {
+      "region": "map",
+      "base": "frame",
+      "note": "ECW3 multi-scale lax simulation tower bridge"
+    },
+    "Becoming.OpenEndedTransformBridge": {
+      "region": "collective",
+      "base": "frame",
+      "note": "ECW3 open-ended epoch transform bridge"
+    },
+    "Becoming.OplaxHistoryBridges": {
+      "region": "knowing",
+      "base": "frame",
+      "note": "ECW3 oplax history comparison bridges separated from Spine"
+    },
+    "Becoming.PaceCore": {
+      "region": "map",
+      "base": "general",
+      "note": "ECW4 minimal pace/cadence core separated from Spine"
+    },
+    "Becoming.PolyCompositionCore": {
+      "region": "collective",
+      "base": "frame",
+      "note": "ECW3 minimal polynomial dynamic-interface core"
+    },
+    "Becoming.RecognitionRaceBridges": {
+      "region": "knowing",
+      "base": "frame",
+      "note": "ECW3 endogenous detection-race bridges separated from Spine"
+    },
+    "Becoming.SelectionPoolCore": {
+      "region": "collective",
+      "base": "general",
+      "note": "ECW4 minimal selection-pool core separated from Spine"
+    },
+    "Becoming.StockFlowCore": {
+      "region": "map",
+      "base": "general",
+      "note": "ECW4 minimal stock-flow balance core separated from Spine"
+    },
+    "Becoming.StrainWorldConeBridge": {
+      "region": "classical",
+      "base": "old-base",
+      "note": "ECW3 hexagram strain-world causal-cone bridge"
+    },
+    "Becoming.StrainWorldCore": {
+      "region": "classical",
+      "base": "general",
+      "note": "ECW4 minimal hexagram strain-world core separated from Spine"
+    },
+    "Becoming.UnifiedDrawdownBridges": {
+      "region": "collective",
+      "base": "frame",
+      "note": "ECW3 unified drawdown bridges separated from Spine"
+    },
+    "Becoming.WayStepCore": {
+      "region": "map",
+      "base": "general",
+      "note": "ECW4 minimal way-under-a-rule step core separated from Spine"
+    }
   }
 }

@@ -1,9 +1,3 @@
-{"name": "Becoming.PolyComposition.AnchoredBase.emits_on_warn", "uses": []}
-{"name": "Becoming.PolyComposition.AnchoredBase.eta_bound", "uses": []}
-{"name": "Becoming.PolyComposition.AnchoredBase.within", "uses": []}
-{"name": "Becoming.PolyComposition.AnchoredInit.init_in", "uses": []}
-{"name": "Becoming.PolyComposition.AnchoredModeAdmit.admit_sound", "uses": []}
-{"name": "Becoming.PolyComposition.AnchoredModeAdmit.fallback_sound", "uses": []}
 {"name": "Becoming.PolyComposition.ConcurrentSerialWitness.SideMode.ofNat_ctorIdx", "uses": []}
 {"name": "Becoming.PolyComposition.ConcurrentSerialWitness.concurrent_serial_dichotomy", "uses": ["Becoming.PolyComposition.ConcurrentSerialWitness.csKernel_of_inv", "Becoming.PolyComposition.ConcurrentSerialWitness.w₀_reconfig_eq", "Becoming.Reconfiguration.admits_true_iff", "Becoming.Reconfiguration.reconfigure_stales_epoch"]}
 {"name": "Becoming.PolyComposition.ConcurrentSerialWitness.csKernel_of_inv", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.PolyComposition.ConcurrentSerialWitness.gSub_rises", "Becoming.PolyComposition.serialReconfig_kernel"]}
@@ -29,11 +23,6 @@
 {"name": "Becoming.PolyComposition.DynamicPortWitness.dyn_viable_kernel", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.PolyComposition.DynamicPortWitness.G_dyn_rises", "Becoming.PolyComposition.poly_close_kernel"]}
 {"name": "Becoming.PolyComposition.DynamicPortWitness.stayBlind_crashes", "uses": ["Becoming.PolyComposition.DynamicPortWitness.stayBlind_trace"]}
 {"name": "Becoming.PolyComposition.DynamicPortWitness.stayBlind_trace", "uses": ["Generative.trace_append_iff"]}
-{"name": "Becoming.PolyComposition.ModeRefines.lag_le", "uses": []}
-{"name": "Becoming.PolyComposition.ModeRefines.post_le", "uses": []}
-{"name": "Becoming.PolyComposition.ModeRefines.pre_le", "uses": []}
-{"name": "Becoming.PolyComposition.ModeRefines.silence_le", "uses": []}
-{"name": "Becoming.PolyComposition.ModeRefines.warn_widened", "uses": []}
 {"name": "Becoming.PolyComposition.OpenSubLaxSim.drawMod_mono", "uses": []}
 {"name": "Becoming.PolyComposition.OpenSubLaxSim.draw_lip", "uses": []}
 {"name": "Becoming.PolyComposition.OpenSubLaxSim.epoch_proj", "uses": []}
@@ -43,12 +32,6 @@
 {"name": "Becoming.PolyComposition.OpenSubLaxSim.step_excursion", "uses": []}
 {"name": "Becoming.PolyComposition.OpenSubLaxSim.β_ge_left", "uses": []}
 {"name": "Becoming.PolyComposition.OpenSubLaxSim.β_mono", "uses": []}
-{"name": "Becoming.PolyComposition.PolyContract.cert", "uses": []}
-{"name": "Becoming.PolyComposition.PolyContract.emits_on_warn", "uses": []}
-{"name": "Becoming.PolyComposition.PolyContract.eta_alarm_step", "uses": []}
-{"name": "Becoming.PolyComposition.PolyContract.eta_alarm_zero", "uses": []}
-{"name": "Becoming.PolyComposition.PolyContract.eta_bound", "uses": []}
-{"name": "Becoming.PolyComposition.PolyContract.init_in", "uses": []}
 {"name": "Becoming.PolyComposition.SelfBlindingDichotomyWitness.G_sb_rises", "uses": []}
 {"name": "Becoming.PolyComposition.SelfBlindingDichotomyWitness.SBMode.ofNat_ctorIdx", "uses": []}
 {"name": "Becoming.PolyComposition.SelfBlindingDichotomyWitness.anchored_admits_selfWiden", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.PolyComposition.SelfBlindingDichotomyWitness.G_sb_rises", "Becoming.PolyComposition.SelfBlindingDichotomyWitness.sbAdmit_sound", "Becoming.PolyComposition.SelfBlindingDichotomyWitness.sbInit_anchored", "Becoming.PolyComposition.SelfBlindingDichotomyWitness.sbModeRefines", "Becoming.PolyComposition.monotone_selfWidening_viable"]}
@@ -69,7 +52,6 @@
 {"name": "Becoming.PolyComposition.SubstrateLaxSim.β_ge_left", "uses": []}
 {"name": "Becoming.PolyComposition.SubstrateLaxSim.β_mono", "uses": []}
 {"name": "Becoming.PolyComposition.add_div_le_nat", "uses": ["Becoming.CoreHelpers.div_mod_decomp", "Becoming.CoreHelpers.div_mul_add_rem", "Becoming.Naturals.add_sub_of_le", "Becoming.Naturals.sub_le_of_le_add", "Becoming.add_mul_split"]}
-{"name": "Becoming.PolyComposition.anchored_selfMod_viable", "uses": ["Becoming.PolyComposition.poly_close_kernel_allModes"]}
 {"name": "Becoming.PolyComposition.closedTrace_proj", "uses": []}
 {"name": "Becoming.PolyComposition.const_add_sub", "uses": []}
 {"name": "Becoming.PolyComposition.coupled_closed_lax_kernel", "uses": ["Becoming.OpenComposition.InterfaceContract.cert", "Becoming.OpenComposition.InterfaceContract.init_in", "Becoming.PolyComposition.laxSim_trace_epoch", "Becoming.Viability.Certificate.within", "Becoming.lax_kernel_of_certificate"]}
@@ -83,13 +65,13 @@
 {"name": "Becoming.PolyComposition.distNat_natMin_le", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.le_natMax_right", "Becoming.CoreHelpers.natMax_le", "Becoming.PolyComposition.natMin_sub_le", "Becoming.sub_eq_zero_of_le"]}
 {"name": "Becoming.PolyComposition.distNat_sub_le", "uses": ["Becoming.distNat_sub_le"]}
 {"name": "Becoming.PolyComposition.div_sub_le_nat", "uses": ["Becoming.Naturals.add_sub_of_le", "Becoming.Naturals.sub_le_of_le_add", "Becoming.PolyComposition.add_div_le_nat"]}
+{"name": "Becoming.PolyComposition.iterStepGain_eq_iterMap", "uses": []}
 {"name": "Becoming.PolyComposition.iterStepGain_mono_n", "uses": ["Becoming.PolyComposition.le_jointOneStepGain"]}
-{"name": "Becoming.PolyComposition.iterStepGain_mono_r", "uses": ["Becoming.PolyComposition.jointOneStepGain_mono"]}
+{"name": "Becoming.PolyComposition.iterStepGain_mono_r", "uses": ["Becoming.PolyComposition.iterStepGain_eq_iterMap", "Becoming.PolyComposition.jointOneStepGain_mono", "Becoming.Viability.OrderedScale.iterMap_mono"]}
 {"name": "Becoming.PolyComposition.jointOneStepGain_mono", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.le_natMax_right", "Becoming.CoreHelpers.natMax_le", "Becoming.PolyComposition.OpenSubLaxSim.drawMod_mono", "Becoming.PolyComposition.OpenSubLaxSim.β_mono", "Becoming.PolyComposition.SubstrateLaxSim.β_mono"]}
-{"name": "Becoming.PolyComposition.laxSim_trace_epoch", "uses": ["Becoming.LaxSim.epoch_step", "Generative.Trace.brecOn"]}
+{"name": "Becoming.PolyComposition.laxSim_trace_epoch", "uses": ["Becoming.LaxSim.epoch_trace"]}
 {"name": "Becoming.PolyComposition.le_iterStepGain", "uses": ["Becoming.PolyComposition.iterStepGain_mono_n"]}
 {"name": "Becoming.PolyComposition.le_jointOneStepGain", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.PolyComposition.SubstrateLaxSim.β_ge_left"]}
-{"name": "Becoming.PolyComposition.monotone_selfWidening_viable", "uses": ["Becoming.PolyComposition.ModeRefines.lag_le", "Becoming.PolyComposition.ModeRefines.post_le", "Becoming.PolyComposition.ModeRefines.pre_le", "Becoming.PolyComposition.ModeRefines.silence_le", "Becoming.PolyComposition.ModeRefines.warn_widened", "Becoming.PolyComposition.poly_close_kernel_allModes_on_K"]}
 {"name": "Becoming.PolyComposition.natMax_sub_le", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.le_natMax_right", "Becoming.Naturals.sub_antitone"]}
 {"name": "Becoming.PolyComposition.natMin_sub_le", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.le_natMax_right", "Becoming.CoreHelpers.natMin_eq_left", "Becoming.CoreHelpers.natMin_eq_right", "Becoming.CoreHelpers.natMin_le_left", "Becoming.CoreHelpers.natMin_le_right"]}
 {"name": "Becoming.PolyComposition.ofOpenComponent_closedProcess_step_iff", "uses": []}
@@ -99,16 +81,8 @@
 {"name": "Becoming.PolyComposition.ofOpenComponent_trace_from_poly", "uses": ["Becoming.PolyComposition.ofOpenComponent_closedProcess_step_iff", "Becoming.RelSpan.mapTrace"]}
 {"name": "Becoming.PolyComposition.ofOpenComponent_trace_iff", "uses": ["Becoming.PolyComposition.ofOpenComponent_trace_from_poly", "Becoming.PolyComposition.ofOpenComponent_trace_to_poly", "Becoming.map_comp_eq", "Becoming.map_eq_of"]}
 {"name": "Becoming.PolyComposition.ofOpenComponent_trace_to_poly", "uses": ["Becoming.PolyComposition.ofOpenComponent_closedProcess_step_iff", "Becoming.RelSpan.mapTrace"]}
-{"name": "Becoming.PolyComposition.poly_close_kernel", "uses": ["Becoming.PolyComposition.poly_close_viable", "Becoming.Viability.Certificate.kernel"]}
-{"name": "Becoming.PolyComposition.poly_close_kernel_allModes", "uses": ["Becoming.PolyComposition.poly_close_kernel"]}
-{"name": "Becoming.PolyComposition.poly_close_kernel_allModes_on_K", "uses": ["Becoming.PolyComposition.poly_close_viable_on_K", "Becoming.Viability.Certificate.kernel"]}
-{"name": "Becoming.PolyComposition.poly_close_viable", "uses": ["Becoming.PolyComposition.poly_close_viable_on_K"]}
-{"name": "Becoming.PolyComposition.poly_close_viable_on_K", "uses": ["Becoming.OpenComposition.substrate_margin_step", "Becoming.PolyComposition.PolyContract.cert", "Becoming.PolyComposition.PolyContract.emits_on_warn", "Becoming.PolyComposition.PolyContract.eta_alarm_step", "Becoming.PolyComposition.PolyContract.eta_alarm_zero", "Becoming.PolyComposition.PolyContract.eta_bound", "Becoming.PolyComposition.PolyContract.init_in", "Becoming.PolyComposition.sumPortDraws_le", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within"]}
 {"name": "Becoming.PolyComposition.poly_poolRead_absent_invariant", "uses": ["Becoming.PoolFromCourse.read_absent"]}
 {"name": "Becoming.PolyComposition.poly_poolWindow_unregistered_stays_blind", "uses": ["Becoming.ClosedCapture.loss_grows", "Becoming.Pace.paced_fast_succ", "Becoming.Pace.paced_succ", "Becoming.PoolFromCourse.stands_not_readmitted", "Becoming.PoolFromCourse.window_through"]}
 {"name": "Becoming.PolyComposition.serialReconfig_epoch_stale_on_step", "uses": ["Becoming.Reconfiguration.reconfigure_stales_epoch"]}
 {"name": "Becoming.PolyComposition.serialReconfig_kernel", "uses": ["Becoming.PolyComposition.serialReconfig_viable", "Becoming.Viability.Certificate.kernel"]}
 {"name": "Becoming.PolyComposition.serialReconfig_viable", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.le_natMax_right", "Becoming.CoreHelpers.natMax_le", "Becoming.OpenComposition.substrate_margin_step", "Becoming.PolyComposition.PolyContract.cert", "Becoming.PolyComposition.PolyContract.emits_on_warn", "Becoming.PolyComposition.PolyContract.eta_alarm_step", "Becoming.PolyComposition.PolyContract.eta_alarm_zero", "Becoming.PolyComposition.PolyContract.eta_bound", "Becoming.PolyComposition.sumPortDraws_le", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within"]}
-{"name": "Becoming.PolyComposition.sumPortDraws_append", "uses": []}
-{"name": "Becoming.PolyComposition.sumPortDraws_le", "uses": []}
-{"name": "Becoming.PolyComposition.sumPortDraws_map", "uses": []}

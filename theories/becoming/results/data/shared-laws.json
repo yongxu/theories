@@ -1,12 +1,12 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261127T204313.731940Z",
- "core_sources_sha256": "0a3ec2de6f5d49a623214c8aaac1bd3d93bccaee24604521f0fd01fe836163a4",
+ "core_receipt": "20261127T234731.448026Z",
+ "core_sources_sha256": "13ee0551762e25eaa0288e853106dc68fa6e15f320eb56a1a0656e5c08c25d4e",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ec-elegant-completion/measure.py": "336d5d75c0f0894fdb080c1af5bb4eb3ebaf0176924d52efdc17c85951724700",
-  "theories/becoming/results/completion/COVERAGE.json": "bb532e6f0eb6e75fb0caea655c4181d676ba7a2c91b4165a3422be1eedeaca26",
+  "theories/becoming/results/completion/COVERAGE.json": "48a9a43f73dc73b527aa0dcc28f22c008afb76cbe93150e7c481147adf861fe7",
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/THEOREM-CONNECTIVITY.py": "627a9e9c1e497a4a0a2911c2e607b8ea092a354cd7bccb80a7a37d8bd7085629",
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/THEOREM-CONNECTIVITY-DUMP.lean": "840b63c5f872025363ac5affa6c0daf7e2acc96154c5de7383f72440c6b9b597",
   "tools/research/boundary.py": "41e74846b17257318cff08381ed8b7e930685b894773d5e70457d0e8a66623d5",
@@ -58,19 +58,19 @@
   ]
  },
  "counts": {
-  "laws": 4650,
+  "laws": 4661,
   "no_declarations": 9,
-  "outside": 474,
-  "grammar": 1193,
+  "outside": 483,
+  "grammar": 1195,
   "balance, represented": 644,
   "anchor, not reached": 103,
   "no shared law": 2227,
   "vocabulary_only": 106,
-  "closure": 669,
+  "closure": 671,
   "balance": 939,
   "return": 263,
   "lumping": 103,
-  "order": 122
+  "order": 121
  },
  "counts_at_model": {
   "laws": 23,
@@ -18366,8 +18366,7 @@
      "Becoming.EndogenousDetectionRace.race_exo_no_false_turn"
     ],
     "shared_laws": [
-     "closure",
-     "order"
+     "closure"
     ],
     "grammar": true,
     "dependence": "grammar"
@@ -24219,7 +24218,9 @@
      "GenerativeViability.postProposalHeadroomGate_preserves_floor",
      "GenerativeViability.strictNonDrainGate_rejects_net_drain",
      "GenerativeViability.genuineGenViabilityLaw_inhabited",
-     "GenerativeViability.generative_viability_not_entails"
+     "GenerativeViability.generative_viability_not_entails",
+     "GenerativeViability.universal_tension_split_opens_correction",
+     "GenerativeViability.universal_residual_synthesis_opens_correction"
     ],
     "outside": [
      "GenerativeViability.fiberHeadroom_mono_of_refines",
@@ -24238,7 +24239,9 @@
      "GenerativeViability.postProposalHeadroomGate_preserves_floor",
      "GenerativeViability.strictNonDrainGate_rejects_net_drain",
      "GenerativeViability.genuineGenViabilityLaw_inhabited",
-     "GenerativeViability.generative_viability_not_entails"
+     "GenerativeViability.generative_viability_not_entails",
+     "GenerativeViability.universal_tension_split_opens_correction",
+     "GenerativeViability.universal_residual_synthesis_opens_correction"
     ]
    },
    {
@@ -35163,6 +35166,39 @@
      "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
      "GenerativeViability.material_cognitive_metacognitive_periodic_table"
     ]
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
+     "GenerativeViability.bidirectional_material_attentional_coupling",
+     "GenerativeViability.scale_ecology_viable_kernel",
+     "GenerativeViability.scale_ecology_overload_breaches",
+     "GenerativeViability.scale_inhibitory_hold_widens_headroom",
+     "GenerativeViability.scale_disturbance_breaks_headroom",
+     "GenerativeViability.nat_ecology_via_ordered_spec",
+     "GenerativeViability.nat_flow_via_ordered_spec",
+     "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
+     "GenerativeViability.l2_macro_refinement_flow_wall",
+     "GenerativeViability.l3_parametric_commuting_vs_pauli_wall",
+     "GenerativeViability.cf2_precision_agility_tradeoff_l2",
+     "GenerativeViability.cf2_calibration_iff_alignment"
+    ],
+    "outside": [
+     "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
+     "GenerativeViability.bidirectional_material_attentional_coupling",
+     "GenerativeViability.scale_ecology_viable_kernel",
+     "GenerativeViability.scale_ecology_overload_breaches",
+     "GenerativeViability.scale_inhibitory_hold_widens_headroom",
+     "GenerativeViability.scale_disturbance_breaks_headroom",
+     "GenerativeViability.nat_ecology_via_ordered_spec",
+     "GenerativeViability.nat_flow_via_ordered_spec",
+     "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
+     "GenerativeViability.l2_macro_refinement_flow_wall",
+     "GenerativeViability.l3_parametric_commuting_vs_pauli_wall",
+     "GenerativeViability.cf2_precision_agility_tradeoff_l2",
+     "GenerativeViability.cf2_calibration_iff_alignment"
+    ]
    }
   ],
   "material-preparation-output": [
@@ -36604,6 +36640,91 @@
     ],
     "grammar": true,
     "dependence": "grammar"
+   }
+  ],
+  "non-possessive-generative-coupling-and-love-field": [
+   {
+    "law": 1,
+    "declarations": [
+     "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
+     "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
+     "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue"
+    ],
+    "outside": [
+     "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
+     "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
+     "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
+     "GenerativeViability.openInterface_preserves_internal_autonomy"
+    ],
+    "outside": [
+     "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
+     "GenerativeViability.openInterface_preserves_internal_autonomy"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "GenerativeViability.assimilation_collapses_while_plurality_survives",
+     "GenerativeViability.plural_mixed_preferences_coexist_viably"
+    ],
+    "outside": [
+     "GenerativeViability.assimilation_collapses_while_plurality_survives",
+     "GenerativeViability.plural_mixed_preferences_coexist_viably"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "GenerativeViability.indispensability_trap_vs_self_effacing_handoff"
+    ],
+    "outside": [
+     "GenerativeViability.indispensability_trap_vs_self_effacing_handoff"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "GenerativeViability.strictNonDrainGate_excludes_vulnerable_member",
+     "GenerativeViability.unguarded_field_predator_drain_wall",
+     "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation"
+    ],
+    "outside": [
+     "GenerativeViability.strictNonDrainGate_excludes_vulnerable_member",
+     "GenerativeViability.unguarded_field_predator_drain_wall",
+     "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation"
+    ]
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "GenerativeViability.genuineLoveFieldLaw_inhabited",
+     "GenerativeViability.loveField_evaluative_firewall"
+    ],
+    "outside": [
+     "GenerativeViability.genuineLoveFieldLaw_inhabited",
+     "GenerativeViability.loveField_evaluative_firewall"
+    ]
+   },
+   {
+    "law": 7,
+    "declarations": [
+     "GenerativeViability.l2_stochastic_care_field_capacity_iff",
+     "GenerativeViability.l2_assimilation_coarse_defect_vs_plural_refinement",
+     "GenerativeViability.l3_intrusive_definition_disturbs_other_vs_commuting_care",
+     "GenerativeViability.love_field_cross_layer_periodic_table"
+    ],
+    "outside": [
+     "GenerativeViability.l2_stochastic_care_field_capacity_iff",
+     "GenerativeViability.l2_assimilation_coarse_defect_vs_plural_refinement",
+     "GenerativeViability.l3_intrusive_definition_disturbs_other_vs_commuting_care",
+     "GenerativeViability.love_field_cross_layer_periodic_table"
+    ]
    }
   ],
   "normal-forms-need-decided-apartness": [
@@ -39782,6 +39903,19 @@
      "Becoming.PacedStock.blocksLaxSim",
      "Becoming.PacedStock.slack_certifies_fine_kernel_via_laxSim",
      "Becoming.PacedStock.SlackShortWitness.atSix_fine_kernel_via_laxSim"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.PacedStock.threePhase_hold_widens_viability",
+     "Becoming.PacedStock.diagonal_covering_stock_le",
+     "Becoming.PacedStock.diagonal_covering_draw_ge"
     ],
     "shared_laws": [
      "closure"
@@ -49092,6 +49226,27 @@
      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2",
      "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"
     ]
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "Becoming.ScaleIrreducibility.additive_drain_breaches_pos",
+     "Becoming.ScaleIrreducibility.additive_drain_breaches_pos_witness",
+     "Becoming.ScaleIrreducibility.LearnedInterface.exact_learned_interface",
+     "Becoming.ScaleIrreducibility.LearnedInterface.exact_after_probe",
+     "Becoming.ScaleIrreducibility.LearnedInterface.cleanCalib_iff_zero_xorDebit",
+     "Becoming.ScaleIrreducibility.LearnedInterface.mutual_encounter_zero_xorDebit_creates_both_capacities",
+     "Becoming.ScaleIrreducibility.LearnedInterface.xor_probe_refinement_exact_interface"
+    ],
+    "outside": [
+     "Becoming.ScaleIrreducibility.additive_drain_breaches_pos",
+     "Becoming.ScaleIrreducibility.additive_drain_breaches_pos_witness",
+     "Becoming.ScaleIrreducibility.LearnedInterface.exact_learned_interface",
+     "Becoming.ScaleIrreducibility.LearnedInterface.exact_after_probe",
+     "Becoming.ScaleIrreducibility.LearnedInterface.cleanCalib_iff_zero_xorDebit",
+     "Becoming.ScaleIrreducibility.LearnedInterface.mutual_encounter_zero_xorDebit_creates_both_capacities",
+     "Becoming.ScaleIrreducibility.LearnedInterface.xor_probe_refinement_exact_interface"
+    ]
    }
   ],
   "seam-loop-switchover-bridge": [
@@ -52587,6 +52742,18 @@
      "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses",
      "Becoming.SeamLoop.recognition_backedge_witness",
      "Becoming.SeamLoop.seamLoop_metaethical_firewall"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "Becoming.SeamLoop.monitorPlant_specializes_threePhase",
+     "Becoming.SeamLoop.monitorPlant_early_hold_vs_blind_collapse"
     ],
     "shared_laws": [
      "closure"
@@ -72496,7 +72663,7 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.30.0-rc2",
-   "modules_sha256": "24b9020ca1ca2d86a9560be8e08045802c84e0a443e1d59d7d37a7f22ce83335",
+   "modules_sha256": "aba2a2d0b69d9d8c4ef59a100c6e555ac79a7ec368edd5837662c6df6b49ea4c",
    "check_sha256": "2774f8e65f4bc3a34f6816fb469eff2975e1ef96f19edd6ad58717e7c4c9472f",
    "ran": true
   },

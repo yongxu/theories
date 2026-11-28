@@ -195,7 +195,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Laws.lean",
       "role": "proof",
-      "sha256": "50638d6285d4e3746a616ef120c46f140d6804564047755416a46f256c559f99",
+      "sha256": "cdbdea3a11fdd12a7496e0017e179c04527ad7d4a5ff0f14c94a5f01f94fbc46",
       "declarations": [
         "Becoming.Assurance.ofMap",
         "Becoming.Assurance.ofMap_determined",

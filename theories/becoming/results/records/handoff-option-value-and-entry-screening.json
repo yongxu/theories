@@ -75,7 +75,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean",
       "detail": {
-        "en": "zeta_8_3_witness separates zero coarsening loss at threshold 1/2 from positive loss at 3/4, and xor_complementary_pair_and_redundant_control separates zero singleton and redundant-pair screening gain from positive complementary-pair gain."
+        "en": "zeta_8_3_witness separates zero coarsening loss at threshold 1/2 from positive loss at 3/4."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RecognitionRaceBridges.lean",
+      "detail": {
+        "en": "xor_complementary_pair_and_redundant_control separates zero singleton and redundant-pair screening gain from positive complementary-pair gain (keeping Becoming.HandoffOptionEntry.* namespace)."
       }
     }
   ],
@@ -137,7 +143,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean",
       "role": "proof",
-      "sha256": "75772e6fa84d9526dc3a9874cf82f3604ca9be9f6f9a21a703804944e81ca273",
+      "sha256": "05a17d848d337a94edb4524d3053e6cf4b40ae6e259318a4520693e95070866f",
       "declarations": [
         "Becoming.HandoffOptionEntry.GreedyMarginalAccepts",
         "Becoming.HandoffOptionEntry.SafeHandoff",
@@ -160,10 +166,17 @@
         "Becoming.HandoffOptionEntry.safe_triples_count_30_eq_5456",
         "Becoming.HandoffOptionEntry.scalar_30_4bit_vs_5bit",
         "Becoming.HandoffOptionEntry.static_quota_triples_le_1331",
+        "Becoming.HandoffOptionEntry.zeta_8_3_witness"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RecognitionRaceBridges.lean",
+      "role": "proof",
+      "sha256": "921909ad338f1b4f220a80fb9f55af224e18f3222e897dc509d72bf337947402",
+      "declarations": [
         "Becoming.HandoffOptionEntry.xor_complementary_pair_and_redundant_control",
         "Becoming.HandoffOptionEntry.xor_operational_deadline_separation",
-        "Becoming.HandoffOptionEntry.xor_viable_kernel",
-        "Becoming.HandoffOptionEntry.zeta_8_3_witness"
+        "Becoming.HandoffOptionEntry.xor_viable_kernel"
       ]
     },
     {
@@ -183,17 +196,24 @@
       "sha256": "9a338a436d9ab6637901d921ed433ce74c31c294e743c3869772d22b840c7f0e"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "role": "receipt",
-      "sha256": "9181dc647c396b87d2aaaab0a352f44515cf36c8f11d47d1f96e4fc455a79c93",
+      "sha256": "7e74819e6fb8c71a90c92298494c9b62e153faac13587a0f9fcea388ed14d2da",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.HandoffOptionEntry",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RecognitionRaceBridges.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.RecognitionRaceBridges",
       "success_pointer": "/status",
       "success_value": "passed"
     }
@@ -201,6 +221,9 @@
   "history": [
     {
       "en": "25 November 2026 (Wave III Core Convergence): registered promoted core module Becoming.HandoffOptionEntry (49 theorems, 79 declarations, 0 axioms, core receipt becoming-checks/20261125T073030.514409Z, CONE-HANDOFF-NOTE.md, and 6/6 tamper suite). AI-written."
+    },
+    {
+      "en": "27 November 2026 (ECW3): lifted XOR EndogenousDetectionRace bridge declarations into Becoming/RecognitionRaceBridges.lean under namespace Becoming.HandoffOptionEntry, severing HandoffOptionEntry -> EndogenousDetectionRace. AI-written."
     }
   ]
 }

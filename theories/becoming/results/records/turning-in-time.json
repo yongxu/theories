@@ -882,8 +882,6 @@
         "Becoming.TurningInTime.Three.use",
         "Becoming.TurningInTime.agrees_until_marked",
         "Becoming.TurningInTime.alike_along",
-        "Becoming.TurningInTime.asItWas",
-        "Becoming.TurningInTime.asItWas_way",
         "Becoming.TurningInTime.constant_adaptive",
         "Becoming.TurningInTime.constant_iff",
         "Becoming.TurningInTime.constant_iff_needs_nothing",
@@ -900,7 +898,6 @@
         "Becoming.TurningInTime.locked_ends_with_net",
         "Becoming.TurningInTime.net",
         "Becoming.TurningInTime.net_zero",
-        "Becoming.TurningInTime.pair",
         "Becoming.TurningInTime.pair_adaptive",
         "Becoming.TurningInTime.regime_step_eq",
         "Becoming.TurningInTime.toEnd_iff",
@@ -932,7 +929,6 @@
         "Becoming.TurningInTime.noReturn_exists",
         "Becoming.TurningInTime.turns_in_time_iff_before",
         "Becoming.TurningInTime.Three.noReturn",
-        "Becoming.TurningInTime.held_above",
         "Becoming.TurningInTime.unending_iff_above_kept_below",
         "Becoming.TurningInTime.turns_in_time_iff_kept_below",
         "Becoming.TurningInTime.kept_or_marked",
@@ -959,7 +955,6 @@
         "Becoming.TurningInTime.Three.read_to_ten",
         "Becoming.TurningInTime.Three.held_at_six",
         "Becoming.TurningInTime.Three.unlocked_goes_on",
-        "Becoming.TurningInTime.kept_within",
         "Becoming.TurningInTime.rises_from",
         "Becoming.TurningInTime.rising_takes_all",
         "Becoming.TurningInTime.rising_meets_level",
@@ -988,7 +983,7 @@
         "Becoming.TurningInTime.noReturnAt_iff_first_below_of_stays_below",
         "Becoming.TurningInTime.noReturnAt_of_below_of_stays_below"
       ],
-      "sha256": "ebca02e0d226c79ab54711f17c18b05dd50fb480d5aa45b2faf850101b6f5d70"
+      "sha256": "31d0b55be8712028d62d600041d33f661516dbf28a24b4ab753bc4aa2ffbc20d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261113T133009.897615Z/verification.json",
@@ -1071,13 +1066,52 @@
       "role": "receipt",
       "sha256": "9dffe9a99119a9921018fb7a8b71e392c7ec2e1301a80130344c10b4f1db9ee3",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.TurningInTime.asItWas",
+        "Becoming.TurningInTime.asItWas_way",
+        "Becoming.TurningInTime.pair"
+      ],
+      "sha256": "d8e06c08f0765bb7e57cda49e9cb98e2ffa1ce02a6edb16ae2d8263c44c50e6f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RegimeMargin.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.TurningInTime.held_above",
+        "Becoming.TurningInTime.kept_within"
+      ],
+      "sha256": "ee6e22a2d782c4f0c94bb5a6064df2d51f8f27be01e007b3a37ef32e6888b754"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
+      "role": "receipt",
+      "sha256": "7e74819e6fb8c71a90c92298494c9b62e153faac13587a0f9fcea388ed14d2da",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TurningInTime.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261122T223138.659438Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.TurningInTime",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Recurrence",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RegimeMargin.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.RegimeMargin",
       "success_pointer": "/status",
       "success_value": "passed"
     }

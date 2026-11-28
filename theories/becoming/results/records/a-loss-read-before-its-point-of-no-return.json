@@ -287,18 +287,6 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadOffInTime.lean",
       "role": "proof",
       "declarations": [
-        "Becoming.Recoverable",
-        "Becoming.NoReturnAt",
-        "Becoming.Recoverable.earlier",
-        "Becoming.NoReturnAt.recoverable_iff",
-        "Becoming.NoReturnAt.unique",
-        "Becoming.NoReturnAt.parts",
-        "Becoming.noReturnAt_of_past",
-        "Becoming.Web.ReadableInTime",
-        "Becoming.Web.ReadsInTime",
-        "Becoming.Web.readableInTime_iff",
-        "Becoming.Web.ReadsInTime.readable",
-        "Becoming.Web.too_late_of_alike",
         "Becoming.Web.too_late_of_unreached",
         "Becoming.Web.too_late_within_margin",
         "Becoming.Web.too_late_of_own",
@@ -326,7 +314,7 @@
         "Becoming.FourReaders.early_step",
         "Becoming.FourReaders.listener_late"
       ],
-      "sha256": "886efe4e4b7a9f44e3e87452ff908de717c072962e3747920b4fe3ad1a466549"
+      "sha256": "0173135c24dcfafa532638a2339488a7f106e520bec79eada292466708f67733"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/k3-reading-in-time/NOTE.md",
@@ -337,7 +325,7 @@
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
       "role": "statement",
-      "sha256": "32ae6da01932c264cb8b73eadb17bddf713f7ff185d1afe00b7c4672558746f1",
+      "sha256": "deb1cd33057be4cc76721cce9d3f3d6ee0cbbfa2847b5736dfefa4d5960d694a",
       "declarations": []
     },
     {
@@ -351,13 +339,45 @@
       "role": "receipt",
       "sha256": "cc541772982bef767c1de523e8973e50c7cd84b7adefb5c034d94085cc952009",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeadlineCore.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Recoverable",
+        "Becoming.NoReturnAt",
+        "Becoming.Recoverable.earlier",
+        "Becoming.NoReturnAt.recoverable_iff",
+        "Becoming.NoReturnAt.unique",
+        "Becoming.NoReturnAt.parts",
+        "Becoming.noReturnAt_of_past",
+        "Becoming.Web.ReadableInTime",
+        "Becoming.Web.ReadsInTime",
+        "Becoming.Web.readableInTime_iff",
+        "Becoming.Web.ReadsInTime.readable",
+        "Becoming.Web.too_late_of_alike"
+      ],
+      "sha256": "094efe491592961ccb3cb99a3a74334c87bdb24f85fe50156a67bd48dc97681f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
+      "role": "receipt",
+      "sha256": "7e74819e6fb8c71a90c92298494c9b62e153faac13587a0f9fcea388ed14d2da",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadOffInTime.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T132301.088622Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.ReadOffInTime",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeadlineCore.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.DeadlineCore",
       "success_pointer": "/status",
       "success_value": "passed"
     }

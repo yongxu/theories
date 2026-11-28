@@ -1,0 +1,19 @@
+{"name": "Becoming.StockFlowBridge.clampedStep_balance_discrepancy", "uses": ["Becoming.add_sub_turn_add"]}
+{"name": "Becoming.StockFlowBridge.clampedStep_balance_iff_le", "uses": ["Becoming.StockFlowBridge.clampedStep_balance_discrepancy", "Becoming.add_right_cancel", "Becoming.le_of_sub_eq_zero", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.StockFlowBridge.line_balancesOn_of_goes", "uses": ["Becoming.StockFlowBridge.line_balancesOn_of_within", "Becoming.StockFlowBridge.line_taken_lt_of_goes"]}
+{"name": "Becoming.StockFlowBridge.line_balancesOn_of_within", "uses": ["Becoming.StockFlowBridge.unitBalancesOn_of_le"]}
+{"name": "Becoming.StockFlowBridge.line_taken_lt_of_goes", "uses": ["Becoming.LineOnAStock.taken_below"]}
+{"name": "Becoming.StockFlowBridge.list_clampedStep_exact_balance_iff_all_covered", "uses": ["Becoming.StockFlowBridge.list_clampedStep_imbalance_eq_sum_overdraw", "Becoming.add_right_cancel", "Becoming.le_of_sub_eq_zero", "Becoming.le_total_of_mem", "Becoming.sub_eq_zero_of_le", "Becoming.total_eq_zero"]}
+{"name": "Becoming.StockFlowBridge.list_clampedStep_imbalance_eq_sum_overdraw", "uses": ["Becoming.StockFlowBridge.clampedStep_balance_discrepancy", "Becoming.total_add", "Becoming.total_congr"]}
+{"name": "Becoming.StockFlowBridge.unitBalancesOn_of_le", "uses": ["Becoming.StockFlowBridge.clampedStep_balance_iff_le", "Becoming.StockFlowBridge.unitFlow_given", "Becoming.StockFlowBridge.unitFlow_taken"]}
+{"name": "Becoming.StockFlowBridge.unitFlow_given", "uses": []}
+{"name": "Becoming.StockFlowBridge.unitFlow_replenishment", "uses": ["Becoming.StockFlowBridge.unitFlow_given"]}
+{"name": "Becoming.StockFlowBridge.unitFlow_taken", "uses": []}
+{"name": "Becoming.StockFlowBridge.unitFlow_uptake", "uses": ["Becoming.StockFlowBridge.unitFlow_taken"]}
+{"name": "Becoming.StockFlowBridge.unitWeb_stock", "uses": []}
+{"name": "Becoming.StockFlowBridge.way_balancesOn_of_goes", "uses": ["Becoming.StockFlowBridge.way_balancesOn_of_within", "Becoming.StockFlowBridge.way_taken_lt_of_goes"]}
+{"name": "Becoming.StockFlowBridge.way_balancesOn_of_within", "uses": ["Becoming.StockFlowBridge.unitBalancesOn_of_le"]}
+{"name": "Becoming.StockFlowBridge.way_taken_lt_of_goes", "uses": ["Becoming.WayUnderARule.taken_below"]}
+{"name": "Becoming.WayUnderARule.ReachUnit.brecOn", "uses": []}
+{"name": "Becoming.WayUnderARule.reachUnit_course", "uses": ["Becoming.LineOnAStock.mem_after_iff"]}
+{"name": "Becoming.WayUnderARule.taken_below", "uses": ["Becoming.LineOnAStock.step_zero", "Becoming.WayUnderARule.reachUnit_course"]}

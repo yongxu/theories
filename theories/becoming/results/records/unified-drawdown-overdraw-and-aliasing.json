@@ -170,14 +170,8 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnifiedDrawdown.lean",
       "role": "proof",
       "declarations": [
-        "Becoming.UnifiedDrawdown.parametric_local_accounts_depletion",
-        "Becoming.UnifiedDrawdown.heldPair_as_parametric_instance",
         "Becoming.UnifiedDrawdown.pooled_detects_before_collapse",
         "Becoming.UnifiedDrawdown.RestraintAgentSpec",
-        "Becoming.UnifiedDrawdown.restraintLoop",
-        "Becoming.UnifiedDrawdown.restraintCert",
-        "Becoming.UnifiedDrawdown.pooled_restraint_restores_viability",
-        "Becoming.UnifiedDrawdown.restraint_adapter_restores_viability",
         "Becoming.UnifiedDrawdown.OpenCompositionBridge.restraintComponent",
         "Becoming.UnifiedDrawdown.OpenCompositionBridge.fleetComponent",
         "Becoming.UnifiedDrawdown.OpenCompositionBridge.fleetContract",
@@ -209,9 +203,22 @@
         "Becoming.UnifiedDrawdown.SpineHooks.temporalAliasingSummary",
         "Becoming.UnifiedDrawdown.unifiedDrawdown_readsOnlyDynamics",
         "Becoming.UnifiedDrawdown.unifiedDrawdown_not_entails",
-        "Becoming.UnifiedDrawdown.witnessed_dynamics_not_entails"
+        "Becoming.UnifiedDrawdown.witnessed_dynamics_not_entails",
+        "Becoming.UnifiedDrawdown.restraintLoop",
+        "Becoming.UnifiedDrawdown.restraintCert"
       ],
-      "sha256": "c80854314b0d333ee0efbbd847828d5d3246a248eef5125f8f827ec5daa7d96a"
+      "sha256": "79f0f533820066f8d3d5a764743a78708f4bd1deeaa577d8b4278a6fb8c04023"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnifiedDrawdownBridges.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.UnifiedDrawdown.parametric_local_accounts_depletion",
+        "Becoming.UnifiedDrawdown.heldPair_as_parametric_instance",
+        "Becoming.UnifiedDrawdown.pooled_restraint_restores_viability",
+        "Becoming.UnifiedDrawdown.restraint_adapter_restores_viability"
+      ],
+      "sha256": "7408c6c9c8e64ed268613420489d706870ce4ddff978ec39ecc897a61823926d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T181227.411285Z/verification.json",
@@ -242,17 +249,24 @@
       "declarations": []
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "role": "receipt",
-      "sha256": "9181dc647c396b87d2aaaab0a352f44515cf36c8f11d47d1f96e4fc455a79c93",
+      "sha256": "7e74819e6fb8c71a90c92298494c9b62e153faac13587a0f9fcea388ed14d2da",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnifiedDrawdown.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.UnifiedDrawdown",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnifiedDrawdownBridges.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.UnifiedDrawdownBridges",
       "success_pointer": "/status",
       "success_value": "passed"
     }

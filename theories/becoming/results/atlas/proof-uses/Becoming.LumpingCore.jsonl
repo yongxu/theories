@@ -1,0 +1,5 @@
+{"name": "Becoming.Law.now_identifiesAlike_iff", "uses": ["Becoming.Law.alike_iff_sameFuture"]}
+{"name": "Becoming.Law.now_identifiesAlike_iff_goAlike", "uses": ["Becoming.Law.now_identifiesAlike_iff", "Becoming.Law.sameFuture_of_goAlike", "Becoming.Learning.goAlike_iff_lumped"]}
+{"name": "Becoming.Law.sameFuture_of_goAlike", "uses": ["Becoming.Law.steps_orbit", "Becoming.goAlikeUnder_iff_alike", "Becoming.«同行之迭»"]}
+{"name": "Becoming.Learning.goAlike_iff_lumped", "uses": ["Becoming.Learning.lumped_iff_fixed_image", "Becoming.goAlikeUnder_iff_alike", "Becoming.«像定后当且仅当同行»"]}
+{"name": "Becoming.Learning.lumped_iff_fixed_image", "uses": []}

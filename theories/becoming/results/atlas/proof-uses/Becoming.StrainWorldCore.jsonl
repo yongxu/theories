@@ -1,0 +1,28 @@
+{"name": "Becoming.EndogenousEmergence.cFull_widensBy_cSafe", "uses": []}
+{"name": "Becoming.EndogenousEmergence.cSafe_widensBy_cExt", "uses": []}
+{"name": "Becoming.EndogenousEmergence.closedOrbit_eq_pureExtract_of_plateau", "uses": ["Becoming.EndogenousEmergence.closedOrbit_eq_pureExtract_upto", "Becoming.EndogenousEmergence.silent_cliff_universal_lockstep"]}
+{"name": "Becoming.EndogenousEmergence.closedOrbit_eq_pureExtract_upto", "uses": ["Becoming.EndogenousEmergence.silent_cliff_universal_lockstep"]}
+{"name": "Becoming.EndogenousEmergence.closedOrbit_succ_fst", "uses": []}
+{"name": "Becoming.EndogenousEmergence.closedOrbit_succ_snd", "uses": []}
+{"name": "Becoming.EndogenousEmergence.endoResolved_ownHat_eq", "uses": []}
+{"name": "Becoming.EndogenousEmergence.endoResolved_pos_eq", "uses": []}
+{"name": "Becoming.EndogenousEmergence.minNat_eq_right_of_ge", "uses": []}
+{"name": "Becoming.EndogenousEmergence.one_probe_universal_insufficiency", "uses": ["Becoming.EndogenousEmergence.unguided_obs_lockstep", "Becoming.EndogenousEmergence.zero_probe_endo_exo_indistinguishable"]}
+{"name": "Becoming.EndogenousEmergence.reach_closedOrbit", "uses": ["Becoming.EndogenousEmergence.trace_of_orbit_steps"]}
+{"name": "Becoming.EndogenousEmergence.reach_eq_orbit", "uses": ["Generative.trace_cons_iff", "Generative.trace_nil_iff"]}
+{"name": "Becoming.EndogenousEmergence.selectByOrder_endoPost", "uses": []}
+{"name": "Becoming.EndogenousEmergence.selectByOrder_initPos", "uses": []}
+{"name": "Becoming.EndogenousEmergence.selectByOrder_safe_iff", "uses": ["Becoming.CoreHelpers.natBlt_true_iff"]}
+{"name": "Becoming.EndogenousEmergence.separation_requires_safe_perturbation", "uses": ["Becoming.EndogenousEmergence.zero_probe_endo_exo_indistinguishable"]}
+{"name": "Becoming.EndogenousEmergence.silent_cliff_universal_collapse", "uses": ["Becoming.EndogenousEmergence.closedOrbit_eq_pureExtract_of_plateau", "Becoming.EndogenousEmergence.reach_closedOrbit"]}
+{"name": "Becoming.EndogenousEmergence.silent_cliff_universal_lockstep", "uses": []}
+{"name": "Becoming.EndogenousEmergence.thin_strain_band_universal_collapse", "uses": ["Becoming.EndogenousEmergence.closedOrbit_eq_pureExtract_of_plateau", "Becoming.EndogenousEmergence.minNat_eq_right_of_ge", "Becoming.EndogenousEmergence.reach_closedOrbit"]}
+{"name": "Becoming.EndogenousEmergence.trace_of_orbit_steps", "uses": []}
+{"name": "Becoming.EndogenousEmergence.unguided_obs_lockstep", "uses": []}
+{"name": "Becoming.EndogenousEmergence.wEndo_orbit_above_crit", "uses": ["Becoming.EndogenousEmergence.wEndo_orbit_stabilizes"]}
+{"name": "Becoming.EndogenousEmergence.wEndo_orbit_safe_from_4", "uses": ["Becoming.EndogenousEmergence.wEndo_orbit_stabilizes", "Becoming.le_dest", "Becoming.total_congr"]}
+{"name": "Becoming.EndogenousEmergence.wEndo_orbit_stabilizes", "uses": ["Becoming.EndogenousEmergence.endoResolved_ownHat_eq", "Becoming.EndogenousEmergence.endoResolved_pos_eq", "Becoming.total_congr"]}
+{"name": "Becoming.EndogenousEmergence.wEndo_safe_preserves_stock", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.ListTests.false_iff_not", "Becoming.Naturals.le_sub_of_add_le", "Becoming.Naturals.sub_add_cancel"]}
+{"name": "Becoming.EndogenousEmergence.wEndo_wExo_agree_on_extract", "uses": []}
+{"name": "Becoming.EndogenousEmergence.worlds_strictly_greedy_everywhere", "uses": []}
+{"name": "Becoming.EndogenousEmergence.zero_probe_endo_exo_indistinguishable", "uses": []}

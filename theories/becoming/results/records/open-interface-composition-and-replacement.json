@@ -280,7 +280,7 @@
         "Becoming.OpenComposition.ComposedNonLumpingWitness.no_reduced_law_prod",
         "Becoming.OpenComposition.ComposedNonLumpingWitness.prod_viability_kernel"
       ],
-      "sha256": "c0cf9d4d3cb9113b863dbda2dd251804c3558b59479b4f1b933ce465697038f7"
+      "sha256": "1e3deffc00843e1d3f5b5688f342eaf9445cd58be4a1baa112a33e6ea51249b0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T170322.365233Z/verification.json",

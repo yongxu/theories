@@ -1,0 +1,12 @@
+{"name": "Becoming.LaxSim.TowerSimPack.ep_eq", "uses": []}
+{"name": "Becoming.LaxSim.TowerSimPack.lip", "uses": []}
+{"name": "Becoming.LaxSim.TowerSimPack.μ_mono", "uses": []}
+{"name": "Becoming.Tower.flow_once", "uses": ["Becoming.Flow.sample_once", "Becoming.Tower.flow_sample"]}
+{"name": "Becoming.Tower.uptake_reads", "uses": ["Becoming.Tower.reads_strict", "Becoming.Tower.strict", "Becoming.Tower.uptake_sample", "Becoming.total_congr_on", "Becoming.total_span_comp"]}
+{"name": "Becoming.Tower.uptake_sample", "uses": ["Becoming.Flow.sample_taken", "Becoming.Tower.flow_once", "Becoming.Tower.flow_sample", "Becoming.total_congr_on", "Becoming.total_swap"]}
+{"name": "Becoming.total_span_comp", "uses": ["Becoming.add_sub_of_le", "Becoming.total_span_steps"]}
+{"name": "Becoming.total_span_steps", "uses": ["Becoming.CoreHelpers.sub_sub_cancel_mono", "Becoming.add_sub_of_le", "Becoming.strict_mono_le", "Becoming.sub_eq_zero_of_le", "Becoming.total_steps_add"]}
+{"name": "Becoming.total_steps_mono", "uses": ["Becoming.add_sub_of_le", "Becoming.total_steps_add"]}
+{"name": "Becoming.towerProcess_trace", "uses": ["Generative.Trace.brecOn"]}
+{"name": "Becoming.towerProcess_trace_replicate", "uses": []}
+{"name": "Becoming.tower_kernel_transfer", "uses": ["Becoming.CoreHelpers.le_sub_add_nat", "Becoming.Tower.reads_strict", "Becoming.Tower.web_zero", "Becoming.add_sub_of_le", "Becoming.coarsenIndex_sample", "Becoming.lax_kernel_of_kernel", "Becoming.le_of_add_le_add_right", "Becoming.towerProcess_trace", "Becoming.towerProcess_trace_replicate"]}

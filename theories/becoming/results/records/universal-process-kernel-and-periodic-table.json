@@ -288,7 +288,7 @@
         "Becoming.widening_heals_iff",
         "Becoming.widening_heals_pair_breaks_agree"
       ],
-      "sha256": "bddd8698712d188ca07c89cb8f7a98eb959cc6eddc383542c3b7701c9ca05c37"
+      "sha256": "1b41012245ad1093babc17dcc1962f754d7d6bd15c5559cf1d844f9622138e7b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
@@ -296,7 +296,7 @@
       "declarations": [
         "Becoming.SeamLoop.agree_refutes_factorizing_cert"
       ],
-      "sha256": "1e9f8f16210bec08906dbf54386361973a48dfa3b7840138f2a3b538c89125da"
+      "sha256": "ee60cf753ffe6d3078180d85f53dd5a3ecd7aeea615c228aa7e3f36ed227d47e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/check_universal_kernel.py",

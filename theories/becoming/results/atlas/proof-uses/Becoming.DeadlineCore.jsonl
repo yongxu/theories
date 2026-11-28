@@ -1,0 +1,15 @@
+{"name": "Becoming.NoReturnAt.parts", "uses": []}
+{"name": "Becoming.NoReturnAt.recoverable_iff", "uses": ["Becoming.Recoverable.earlier"]}
+{"name": "Becoming.NoReturnAt.unique", "uses": []}
+{"name": "Becoming.Recoverable.earlier", "uses": []}
+{"name": "Becoming.Web.FirstApart.alike_before", "uses": ["Becoming.Web.alikeThroughAll_thresholdOnly_iff"]}
+{"name": "Becoming.Web.FirstApart.separates", "uses": ["Becoming.Web.alikeThroughAll_thresholdOnly_iff", "Becoming.Web.separates_all"]}
+{"name": "Becoming.Web.FirstApart.unique", "uses": []}
+{"name": "Becoming.Web.ReadsInTime.readable", "uses": ["Becoming.Recoverable.earlier", "Becoming.Web.TellsApartAt.not_before"]}
+{"name": "Becoming.Web.TellsApartAt.not_before", "uses": ["Becoming.Web.FirstApart.alike_before"]}
+{"name": "Becoming.Web.alikeThroughAll_thresholdOnly_iff", "uses": []}
+{"name": "Becoming.Web.firstApart_of_apart", "uses": ["Becoming.first_of_decided"]}
+{"name": "Becoming.Web.readableInTime_iff", "uses": ["Becoming.NoReturnAt.recoverable_iff", "Becoming.Web.FirstApart.unique"]}
+{"name": "Becoming.Web.too_late_of_alike", "uses": ["Becoming.Recoverable.earlier", "Becoming.Web.alikeThroughAll_thresholdOnly_iff"]}
+{"name": "Becoming.first_of_decided", "uses": []}
+{"name": "Becoming.noReturnAt_of_past", "uses": ["Becoming.first_of_decided"]}

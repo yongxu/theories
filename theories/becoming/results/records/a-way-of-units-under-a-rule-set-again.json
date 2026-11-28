@@ -244,9 +244,6 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WayUnderARule.lean",
       "role": "proof",
       "declarations": [
-        "Becoming.WayUnderARule.step",
-        "Becoming.WayUnderARule.course",
-        "Becoming.WayUnderARule.Goes",
         "Becoming.WayUnderARule.net",
         "Becoming.WayUnderARule.Tested",
         "Becoming.WayUnderARule.within_along",
@@ -285,7 +282,7 @@
         "Becoming.WayUnderARule.BothOutcomes.by_law",
         "Becoming.WayUnderARule.BothOutcomes.not_read_from_a_share"
       ],
-      "sha256": "3fe4ad41f30c346fe53b3b729dbc7e1df01c5eb735476657e80384ae4fe9abb1"
+      "sha256": "7498a6aac6c58bbf42384f3bbbe6a1f1e4225f4e8e1cb72b133995ed404432f5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T075124.334546Z/verification.json",
@@ -302,13 +299,36 @@
       "role": "receipt",
       "sha256": "5f70887e6d990b520f09aa2d75b26c47a4d93882f62e9ba0cec99200503bac14",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WayStepCore.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.WayUnderARule.step",
+        "Becoming.WayUnderARule.course",
+        "Becoming.WayUnderARule.Goes"
+      ],
+      "sha256": "f6808fb0115f96e9c87ee8d2d47040cf411f2c6db1687a9b6a972207d227b195"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
+      "role": "receipt",
+      "sha256": "7e74819e6fb8c71a90c92298494c9b62e153faac13587a0f9fcea388ed14d2da",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WayUnderARule.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T131113.069112Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.WayUnderARule",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WayStepCore.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.WayStepCore",
       "success_pointer": "/status",
       "success_value": "passed"
     }

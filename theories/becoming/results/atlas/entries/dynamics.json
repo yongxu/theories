@@ -48244,7 +48244,8 @@
       "GenerativeViability.operational_widening_qubit_witness",
       "GenerativeViability.commutative_subalgebra_reduces_to_partition",
       "GenerativeViability.incompatible_probe_raises_l3_burden",
-      "GenerativeViability.generative_viability_not_entails"
+      "GenerativeViability.generative_viability_not_entails",
+      "GenerativeViability.universal_tension_split_opens_correction"
     ],
     "forbids": {
       "en": "Inferring strict worst-case burden drops on untried actions from finite residual triggers alone, bypassing non-commutative Luders disturbance, or deriving Unrestricted from dynamics."
@@ -48467,7 +48468,13 @@
       "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
       "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
       "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
-      "GenerativeViability.material_cognitive_metacognitive_periodic_table"
+      "GenerativeViability.material_cognitive_metacognitive_periodic_table",
+      "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
+      "GenerativeViability.bidirectional_material_attentional_coupling",
+      "GenerativeViability.scale_inhibitory_hold_widens_headroom",
+      "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
+      "GenerativeViability.l3_parametric_commuting_vs_pauli_wall",
+      "GenerativeViability.cf2_precision_agility_tradeoff_l2"
     ],
     "base": "any type",
     "hypotheses": [
@@ -48543,6 +48550,118 @@
         "takes": [
           "card-discrete-steps",
           "cf-inhibitory-hold-and-tension-refinement"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "non-possessive-generative-coupling-and-love-field",
+    "name": {
+      "en": "Non-possessive generative coupling and the Love Field across L1, L2, and L3"
+    },
+    "family": "H",
+    "mechanism": {
+      "en": "Bounds caring viability inside the two-sided duty-cycle care cone (P * dB <= give <= P * sA) with anti-martyrdom burnout collapse and coalition load-sharing; proves possessive capture and enabling autonomy agree identically on coupled reserves yet split on post-exit survival; separates destructive assimilation from plural complementarity and irreconcilable mixed-preference coexistence; contrasts sole-carer indispensability against self-effacing succession; upgrades strictNonDrainGate to the symmetric vulnerability-tolerant careFieldGate alongside the L2 stochastic capacity phase boundary pVuln <= sAct / (sAct + dVuln), L2 coarse Markov defect wall, L3 non-commutative intrusive-definition disturbance break, and universal evaluative firewall."
+    },
+    "records": [
+      "non-possessive-generative-coupling-and-love-field"
+    ],
+    "declarations": [
+      "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
+      "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
+      "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue",
+      "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
+      "GenerativeViability.openInterface_preserves_internal_autonomy",
+      "GenerativeViability.assimilation_collapses_while_plurality_survives",
+      "GenerativeViability.plural_mixed_preferences_coexist_viably",
+      "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
+      "GenerativeViability.strictNonDrainGate_excludes_vulnerable_member",
+      "GenerativeViability.unguarded_field_predator_drain_wall",
+      "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
+      "GenerativeViability.loveField_evaluative_firewall",
+      "GenerativeViability.l2_stochastic_care_field_capacity_iff",
+      "GenerativeViability.l2_assimilation_coarse_defect_vs_plural_refinement",
+      "GenerativeViability.l3_intrusive_definition_disturbs_other_vs_commuting_care",
+      "GenerativeViability.love_field_cross_layer_periodic_table"
+    ],
+    "base": "any type",
+    "hypotheses": [
+      {
+        "record": "non-possessive-generative-coupling-and-love-field",
+        "index": 1
+      },
+      {
+        "record": "non-possessive-generative-coupling-and-love-field",
+        "index": 2
+      }
+    ],
+    "forbids": {
+      "en": "Certifying partner autonomy from coupled-reserve trajectories alone, equating continuous self-depleting martyrdom with sustainable care, treating rigid strictNonDrainGate exclusion as compatible with temporary vulnerability, or deriving unrestricted concern from structural care-field viability."
+    },
+    "exits": [],
+    "transitions": [],
+    "tests": [],
+    "open": [
+      {
+        "en": "Correlated vulnerability crises exceeding sAct / (sAct + dVuln), stealth vulnerability-flag spoofing below verification cadence (experiments/love-field-lab/RESULTS.md), affective phenomenology of human love, and endogenous emergence of unrestricted concern remain outside structural dynamics.",
+        "source": "theories/becoming/chapters/07-SIGNIFICANCE.md#open"
+      }
+    ],
+    "valence": "none asserted",
+    "beyond": {
+      "en": "Zero-axiom L1 LoveField + Mathlib L2/L3 LoveFieldBridges inside Tier B #21 GenerativeViability."
+    },
+    "sources": [
+      "theories/becoming/chapters/07-SIGNIFICANCE.md#r-non-possessive-generative-coupling-and-love-field"
+    ],
+    "standing_without_record": null,
+    "premises": [
+      {
+        "law": "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
+        "takes": [
+          "card-discrete-steps",
+          "lf-two-sided-care-cone-and-symmetric-field-gate"
+        ]
+      },
+      {
+        "law": "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
+        "takes": [
+          "card-discrete-steps",
+          "lf-two-sided-care-cone-and-symmetric-field-gate"
+        ]
+      },
+      {
+        "law": "GenerativeViability.assimilation_collapses_while_plurality_survives",
+        "takes": [
+          "card-discrete-steps",
+          "lf-two-sided-care-cone-and-symmetric-field-gate"
+        ]
+      },
+      {
+        "law": "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
+        "takes": [
+          "card-discrete-steps",
+          "lf-two-sided-care-cone-and-symmetric-field-gate"
+        ]
+      },
+      {
+        "law": "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
+        "takes": [
+          "card-discrete-steps",
+          "lf-two-sided-care-cone-and-symmetric-field-gate"
+        ]
+      },
+      {
+        "law": "GenerativeViability.l2_stochastic_care_field_capacity_iff",
+        "takes": [
+          "lf-two-sided-care-cone-and-symmetric-field-gate"
+        ]
+      },
+      {
+        "law": "GenerativeViability.love_field_cross_layer_periodic_table",
+        "takes": [
+          "card-discrete-steps",
+          "lf-two-sided-care-cone-and-symmetric-field-gate"
         ]
       }
     ]

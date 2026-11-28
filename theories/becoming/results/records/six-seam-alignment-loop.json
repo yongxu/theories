@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T07:50:00+00:00",
+  "reviewed_at_utc": "2026-11-27T19:51:48+00:00",
   "statement": {
     "en": "One indistinguishability bus factors fiber splits, premise monitors, and finite-prefix renewal readings, while five closed-loop bridges connect causal-cone blindness, residual-triggered epoch upgrades, coarse-summary handoff slack, early-refutation plant rescue, and the metaethical firewall."
   },
@@ -55,6 +55,13 @@
         "Becoming.SeamLoop.recognition_backedge_witness",
         "Becoming.SeamLoop.seamLoop_metaethical_firewall"
       ]
+    },
+    {
+      "en": "MonitorControlledPlant specializes PacedStock's three-phase cadence model via monitorToThreePhaseState (monitorPlant_specializes_threePhase), separating early-hold persistence from observation-only collapse on sharedFacadePlant (monitorPlant_early_hold_vs_blind_collapse).",
+      "declarations": [
+        "Becoming.SeamLoop.monitorPlant_specializes_threePhase",
+        "Becoming.SeamLoop.monitorPlant_early_hold_vs_blind_collapse"
+      ]
     }
   ],
   "hypotheses": [
@@ -96,7 +103,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261125T073030.514409Z): 24 theorems, 39 declarations, 0 nonempty axioms, 0 warnings. Cross-checked by negative Lean tamper suite test_seam_loop_tampers.py. Unread by humans."
+    "en": "AI-written; verified inside the 0-axiom Init-only core closure with Lean v4.30.0-rc2 (becoming-checks/20261127T195148.966717Z): 28 theorems, 46 declarations, 0 nonempty axioms, 0 warnings, including monitorPlant_specializes_threePhase and monitorPlant_early_hold_vs_blind_collapse. Cross-checked by test_seam_loop_tampers.py. Unread by humans."
   },
   "next_delta": {
     "en": "Human read by Ren; test closed-loop recognition-to-upgrade coupling against stochastic and learned controllers in the applied periphery."
@@ -159,7 +166,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
       "role": "proof",
-      "sha256": "1e9f8f16210bec08906dbf54386361973a48dfa3b7840138f2a3b538c89125da",
+      "sha256": "ee60cf753ffe6d3078180d85f53dd5a3ecd7aeea615c228aa7e3f36ed227d47e",
       "declarations": [
         "Becoming.SeamLoop.MonitorControlledPlant",
         "Becoming.SeamLoop.agree_refutes_factorizing_cert",
@@ -179,7 +186,9 @@
         "Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses",
         "Becoming.SeamLoop.recognition_backedge_witness",
         "Becoming.SeamLoop.renewable_reading_via_agree_bus",
-        "Becoming.SeamLoop.seamLoop_metaethical_firewall"
+        "Becoming.SeamLoop.seamLoop_metaethical_firewall",
+        "Becoming.SeamLoop.monitorPlant_specializes_threePhase",
+        "Becoming.SeamLoop.monitorPlant_early_hold_vs_blind_collapse"
       ]
     },
     {
@@ -206,16 +215,16 @@
       "declarations": []
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "role": "receipt",
-      "sha256": "0326881092b1f43b2f23855888f7d3676e774c80033e3e59ebadac2e5809bfef",
+      "sha256": "7e74819e6fb8c71a90c92298494c9b62e153faac13587a0f9fcea388ed14d2da",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.SeamLoop",
       "success_pointer": "/status",
       "success_value": "passed"

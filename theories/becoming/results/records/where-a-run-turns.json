@@ -194,7 +194,7 @@
         "Becoming.RunTurns.ThreeCycle.returns",
         "Becoming.RunTurns.ThreeCycle.neither"
       ],
-      "sha256": "17d5e5dd5317351fcabc14bb2205b3a106a9405c616eb98fdc40faf41009c60a"
+      "sha256": "1176b5c41afe1e6c9bafc70e413bab8244c4431f5dae0375588c636fa2f77c5d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BandRest.lean",
@@ -203,7 +203,7 @@
         "Becoming.BandRest.keeps_one_way",
         "Becoming.BandRest.rests_on_band"
       ],
-      "sha256": "a0ba9a28831efe1eb3de9a4c434150fe390e0a768490d3f44d5a1c7e2fd1e017"
+      "sha256": "80ae380b566152611eeb7993a85ab3a78d4e1841e8dda7498f2c2be57c818850"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T010039.815631Z/verification.json",

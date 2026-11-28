@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-23T12:58:00+00:00",
+  "reviewed_at_utc": "2026-11-27T19:51:48+00:00",
   "statement": {
     "en": "Fine-step stock evolution under coarse Pace rule cadences satisfies intra-span block slack bounds, yields feasibility when initial buffer covers the Pace identification lag (2N - 1) plus safe-headroom, and proves unrecoverable collapse when initial margin falls short."
   },
@@ -80,6 +80,14 @@
         "Becoming.PacedStock.slack_certifies_fine_kernel_via_laxSim",
         "Becoming.PacedStock.SlackShortWitness.atSix_fine_kernel_via_laxSim"
       ]
+    },
+    {
+      "en": "Three-phase cadence hold (groove -> hold -> safe) widens Viability.Kernel iff floor + dFast + (lag - 1) * dHold + dGate <= res0 (threePhase_hold_widens_viability), and Diagonal.Unfolds.gaps_differ yields covering-stock and reserve-draw lower bounds without exogenous tower-growth axioms (diagonal_covering_stock_le, diagonal_covering_draw_ge).",
+      "declarations": [
+        "Becoming.PacedStock.threePhase_hold_widens_viability",
+        "Becoming.PacedStock.diagonal_covering_stock_le",
+        "Becoming.PacedStock.diagonal_covering_draw_ge"
+      ]
     }
   ],
   "hypotheses": [
@@ -111,7 +119,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261123T234229.023849Z): all 84 declarations (49 theorems) in Becoming.PacedStock compile from Lean's prelude alone with empty axiom reports (core_axioms: []); Wave U2 LaxSimBridge joined onto MultiScaleViability and audited (00113d4b: PASS). No person has read it."
+    "en": "Machine-checked by the consolidated Lean v4.30.0-rc2 checker (becoming-checks/20261127T195148.966717Z): all 132 declarations (75 theorems) in Becoming.PacedStock compile from Lean's prelude alone with empty axiom reports (0 axioms), including ThreePhasePlant (threePhase_hold_widens_viability) and derived Diagonal bounds (diagonal_covering_stock_le, diagonal_covering_draw_ge). No person has read it."
   },
   "next_delta": {
     "en": "Join paced macro steps across lax state quotients (`Becoming.MultiScaleViability`, Milestone 1C) and stress-test the pace–margin buffer under stochastic optimization noise (Phase 2)."
@@ -291,9 +299,12 @@
         "Becoming.PacedStock.spanAligned_of_uniform",
         "Becoming.PacedStock.blocksLaxSim",
         "Becoming.PacedStock.slack_certifies_fine_kernel_via_laxSim",
-        "Becoming.PacedStock.SlackShortWitness.atSix_fine_kernel_via_laxSim"
+        "Becoming.PacedStock.SlackShortWitness.atSix_fine_kernel_via_laxSim",
+        "Becoming.PacedStock.threePhase_hold_widens_viability",
+        "Becoming.PacedStock.diagonal_covering_stock_le",
+        "Becoming.PacedStock.diagonal_covering_draw_ge"
       ],
-      "sha256": "1d13506157c62801714c58dbef20f01692f65f8b53175cf3c3ad73c2677edc0d"
+      "sha256": "e0ed9da2a4727b6fcf0b6f15e0133b1ba3f93fd9f3d3d0e0c99ad785ecfae351"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T125647.945308Z/verification.json",
@@ -310,12 +321,18 @@
       "role": "receipt",
       "sha256": "edc4bd28767ae27f9f295e5bb8cf0dcfe3c35e3a1f7ec04781814d68ac5c2883",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
+      "role": "receipt",
+      "sha256": "7e74819e6fb8c71a90c92298494c9b62e153faac13587a0f9fcea388ed14d2da",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.PacedStock",
       "success_pointer": "/status",
       "success_value": "passed"
