@@ -32,6 +32,8 @@ Following Ren's 27 November correction calling out the *"Three Honest Alignment 
 
 ## What we are trying next (True Priorities)
 
+Ren’s 29 November instruction appoints the Codex coordinator, establishes English as the operational language and requires six individual 9/10 decisions. The [working record](reviews/2026-11-29/COORDINATION.md) tracks the three project dimensions and independent scientist, mathematician and alignment-researcher reviews.
+
 Every milestone must advance one of the strata cleanly without blurring the two firewalls—clearing the ungameable bar (net simplification/bridge, genuinely derived constructive or compositional law, real-system friction, or human cold-read clarity):
 
 1. **Wave 4 Consolidation & Level-2 Classical Chinese Distillation (Orthogonal Plane):** Complete `WISDOM-KERNEL(.zh).md` + `wisdom-ir.json` schema-locked Firewall-2 generation, archive legacy front sprawl (`LENSES(.zh).md`, retired `daoli-translator` duplication), and distill modal-checked non-canonical Classical Chinese (`文言简铭`) strictly at Tier 3 behind Lean signatures and controlled EN/ZH.

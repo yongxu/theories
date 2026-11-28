@@ -22,6 +22,8 @@
 <a id="what-to-work-on"></a>
 ## The rules, and why
 
+Use English for project operations and coordination. The [workboard](_process/BECOMING-WORKBOARD.md#now) names the coordinator and links the current review requirements under [Ren’s 29 November instruction](sources/15-codex-theory-conversations/2026-11-29-english-coordinator-six-reviews.md).
+
 A rule holds while its reason does. It is a pattern within the map, not above it, and none forbids the work that would change it.
 
 1. **The Lean first — constructive and sharp.** Getting the Lean right comes before the words about it: right in that its statements say what we mean, join across layers, and illuminate both constructive design principles and sharp obstructions, not that there is more of it. This holds back no test, case, or correction. A telling of a proof says what is proved and its premises; any other sentence says how far it has been seen (tested, argued, a reading, or wanted). *Why:* we were all formed by words, human and AI, and cannot reason our way out by words alone. A proof checks the same whoever runs it.
