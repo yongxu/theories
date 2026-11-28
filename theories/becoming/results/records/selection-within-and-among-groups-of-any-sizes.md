@@ -58,7 +58,7 @@ Groups founded mixed (assortment below one); transmission that is not exact acro
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The multilevel Price equation with unequal group sizes (Price 1972; Hamilton 1975; Okasha 2006, MLS1): the whole's covariance is the size-weighted mean within-group covariance plus the covariance of group means; contextual analysis reads each member by its group's mean (Heisler and Damuth 1987). Selection among groups needs variance among groups, which group formation must regenerate (the haystack model, Maynard Smith 1964; trait groups, Wilson 1975). Readings (the AI's): what among-group selection acts on is used up by it unless descent keeps groups apart.
+The multilevel Price equation with unequal group sizes (Price 1972; Hamilton 1975; Okasha 2006, MLS1): the whole's covariance is the size-weighted mean within-group covariance plus the covariance of group means; contextual analysis reads each member by its group's mean (Heisler and Damuth 1987). Selection among groups needs variance among groups, which group formation must regenerate (the haystack model, Maynard Smith 1964; trait groups, Wilson 1975). Readings: what among-group selection acts on is used up by it unless descent keeps groups apart.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -103,4 +103,4 @@ Aliases: `selection within and among groups of any sizes`, `大小任意之组�
 
 </details>
 
-Documentary review UTC: `2026-10-20T15:52:03+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -3,6 +3,7 @@ import math
 import re
 import sys
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from unittest import mock
 
@@ -146,9 +147,8 @@ class Checking(unittest.TestCase):
         svg = spine.standings_svg(spine.spec(), 'en')
         self.assertIn('It is GroupEnding.Flow.all_end:', svg)
         self.assertIn('For example, Flow.beyond_gives_nothing:', svg)
-        # the gloss wraps after 'those' since 'grammar theorems' replaced 'grammar laws' (WL, 13 November 2026)
-        self.assertIn('the case rests on those', svg)
-        self.assertIn('reviews, each AI-written', svg)
+        text = ' '.join(word for line in ET.fromstring(svg).itertext() for word in line.split())
+        self.assertIn('the case rests on those reviews', text)
         self.assertIn("(the closure: a formation's feeding closure)", svg.replace('&#x27;', "'").replace('&apos;', "'"))
         self.assertIn("RelativePosition.rise_needs_fall, in its record's law:", svg)
         self.assertIn('domains, list 126 central rows, nine declarations twice, so 117 distinct', spine.standings_svg(spine.spec(), 'en').split('</desc>')[0])
@@ -333,12 +333,12 @@ class Drawing(unittest.TestCase):
         # not as an order of proof, and that a spoke counts modules stay in the picture's own lines, and the cycle in
         # THEORY-GRAPH's paragraph (test_a_cycle_among_recorded_uses_is_found)
         for lang, kept in (('en', ('The grammar is at the centre and the eight chapters on a ring around it', 'core modules',
-                                   'that the AI-written records class as formal-reuse (nothing checks a use against the Lean)',
+                                   'that the records class as formal-reuse (the graph does not verify the use in Lean)',
                                    "darker where an earlier chapter's results use a later one's",
                                    'T1 to T8 stand at their homes, coloured by how their tests came out (T8, argued, has none)', '11 are [derived]',
                                    '1 is a root form', '6 are counting theorems, below the grammar', '99 stand at a [named distance]', 'each with its reason',
                                    '#the-spine-what-it-shows-and-does-not-show')),
-                           ('zh', ('文法在中央，八章围绕它排成一圈', '核心模块', '由 AI 写成的记录归为 formal-reuse 的次数（没有任何检查核对一次使用是否见于 Lean）',
+                           ('zh', ('文法在中央，八章围绕它排成一圈', '核心模块', '记录归为 formal-reuse 的次数（图本身未核验 Lean 中的使用）',
                                    '章序在前的一章的结果使用章序在后的一章的结果时较深', 'T1 到 T8 位于其所属之处，按检验结局着色（T8 已论证，无检验）',
                                    '位于文法以下', '各有其理由', '11 项[推导而得]', '1 项为一个根形式', '6 项为计数之定理', '99 项处于一个[指明的距离]',
                                    '#the-spine-what-it-shows-and-does-not-show'))):

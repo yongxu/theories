@@ -54,7 +54,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, every axiom report empty; a leaf importing Weightings, MutualDependence and ShownOrder, checked by the core run named in the references. Written by an AI and checked against the Lean by its author; no person's review recorded. Short laws, none new as mathematics. The choice laws are ShownOrder's on enlarged occasions; the survivorship law is the coupled ending of GroupEnding read contrapositively; the witness evaluates its tables by rfl and Nat.beq lemmas proved by recursion.
+Pure core, every axiom report empty; a leaf importing Weightings, MutualDependence and ShownOrder, checked by the core run named in the references. Written by an AI and checked against the Lean by its author. Short laws, none new as mathematics. The choice laws are ShownOrder's on enlarged occasions; the survivorship law is the coupled ending of GroupEnding read contrapositively; the witness evaluates its tables by rfl and Nat.beq lemmas proved by recursion.
 
 Canonical source: [PersistingChoices.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PersistingChoices.lean)
 
@@ -68,14 +68,14 @@ Alternatives that are flows, so that what a chosen course does to the line is a 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Rationalizing strict choices by a strict partial order with required comparisons added, near Richter (1966); keeping above ending is survivorship read in that form. AI reading: read with training and selection, what persisting installs is fixed on the occasions met, which locates goal misgeneralization (Langosco and others 2022; Shah and others 2022) as a possibility, not shown; the witness is a weaker form of the countermodel an AI reading proposed (a persisting, fully informed, internally implemented chooser that is not self-concerned): here nothing represents information and the chooser is not implemented in the flow. These are readings, not containments.
+Rationalizing strict choices by a strict partial order with required comparisons added, near Richter (1966); keeping above ending is survivorship read in that form. Interpretation: read with training and selection, what persisting installs is fixed on the occasions met, which locates goal misgeneralization (Langosco and others 2022; Shah and others 2022) as a possibility, not shown; the witness is a weaker form of the countermodel an interpretation proposed (a persisting, fully informed, internally implemented chooser that is not self-concerned): here nothing represents information and the chooser is not implemented in the flow. These are readings, not containments.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
 
 - **formal-reuse**: [what-choices-show-of-an-order](what-choices-show-of-an-order.md). Occasions of choosing and their laws, applied to the enlarged occasions (ChoiceOccasions, Shown, Accords, accorded_iff_noCycle, above_in_every_iff_reach, above_in_some_of_unreached).
 - **formal-reuse**: [what-self-concern-alone-ranks](what-self-concern-alone-ranks.md). Orders increasing in their own continuation on a listing (Weighting.IncreasingInOwn, WidensOn, AddsOwn) and the coupled ending under which no later cohort has a member (GroupEnding.Flow.family_childless).
-- related, not a proved adapter: [what-training-installs](what-training-installs.md). AI reading: off the occasions met the order is free, as a trained response is free where unlumped.
+- related, not a proved adapter: [what-training-installs](what-training-installs.md). Interpretation: off the occasions met the order is free, as a trained response is free where unlumped.
 - related, not a proved adapter: [mutual-dependence-gives-the-condition-de-se](mutual-dependence-gives-the-condition-de-se.md). The same landing: scope where everything is entangled.
 
 **Used by:** [a-line-alive-after-a-window](a-line-alive-after-a-window.md) · [endogenous-order-scope-coevolution-and-nash](endogenous-order-scope-coevolution-and-nash.md) · [readings-carried-on-their-course](readings-carried-on-their-course.md) · [route-b-joined](route-b-joined.md)
@@ -104,4 +104,4 @@ Aliases: `what persisting shows`, `存续所示`, `survivorship in order form`, 
 
 </details>
 
-Documentary review UTC: `2026-11-09T15:00:40+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

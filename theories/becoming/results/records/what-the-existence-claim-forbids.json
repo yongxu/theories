@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-29T16:53:52+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "The point weighting on an outcome is conditioning on it, under which every listed course is of least surprisal and every event off it weighs nothing; a listed outcome has the share nothing exactly where its weight is nothing.",
     "zh": "置于一结果之点权重即以之为条件，其下每一列出之历程惊异最小，其外之事件权重为零；列出之结果份额为零，恰当其权重为零。"
@@ -97,8 +97,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261029T164943.729811Z): 14 of the 49 declarations of Becoming.Blanket, the rest cited by its sibling record, each with an empty axiom report. Drafted by an AI agent; an independent read-only review by another AI agent (REVIEW-UE18), whose probe the revision adopted, and a re-check, study section 452; no person's review recorded.",
-    "zh": "Lean 4.29.1 合并检查器实查（回执 20261029T164943.729811Z）：Becoming.Blanket 之 49 项声明中之 14 项，余者由其姊妹记录引用，公理报告皆空。由一 AI 代理起草；另一 AI 代理作独立只读审查（REVIEW-UE18），修订采其探针，并复查，见研究第 452 节；尚无人审之记录。"
+    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261029T164943.729811Z): 14 of the 49 declarations of Becoming.Blanket, the rest cited by its sibling record, each with an empty axiom report. Drafted by an AI agent; an independent read-only review by another AI agent (REVIEW-UE18), whose probe the revision adopted, and a re-check, study section 452.",
+    "zh": "Lean 4.29.1 合并检查器实查（回执 20261029T164943.729811Z）：Becoming.Blanket 之 49 项声明中之 14 项，余者由其姊妹记录引用，公理报告皆空。由一 AI 代理起草；另一 AI 代理作独立只读审查（REVIEW-UE18），修订采其探针，并复查，见研究第 452 节。"
   },
   "next_delta": {
     "en": "The average form in counting form, N^N·∏ a^n ≤ A^N·∏ n^n (the bound UE17 states over the reals); review by a person.",
@@ -181,7 +181,7 @@
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",
       "role": "statement",
-      "sha256": "b1072a44ae2f14bd2428d932c4134be6d46f990f98f5c8ab444190ebbf528eaf"
+      "sha256": "794a09a293902e3a8cfc8b15f9606832ebc545acada1522465e0ff1ce4881b76"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

@@ -48,7 +48,7 @@ Each law below is stated for every formation, extrapolation, lumping, selection 
 ## Conditions
 
 - No premise is added; the core uses no axiom, and the periphery learning bridge (LearningCorrespondence's hebbian_activity_law_iff, updating_network_law_iff and responsive_learns) uses propext, Quot.sound and Classical.choice; each law's conditions stay in its theorems (balance only where used, the rest of the exchange fixed, decided values, a world held by a list and so on), as in the respective records.
-- Matching the laws to aspects of wisdom (coupling and 识, 理, testing, learning, 明, enough, runaway, proxies, judgment, meta level) is the AI's reading (理 is Ren's); 明 here means only that seeing beyond what couples into oneself needs another's couplings, not its whole classical sense; “holding of every representation” means every extrapolation is bound by these laws, not that the wise hold an explicit model.
+- Matching the laws to aspects of wisdom (coupling and 识, 理, testing, learning, 明, enough, runaway, proxies, judgment, meta level) is the proposed reading (理 is Ren's); 明 here means only that seeing beyond what couples into oneself needs another's couplings, not its whole classical sense; “holding of every representation” means every extrapolation is bound by these laws, not that the wise hold an explicit model.
 - “Holding of every representation” retains each theorem’s types and conditions. Application to wisdom additionally requires judgment content, grounds, scope, strength and E; it does not mean every wise activity has every module’s function or must keep revising.
 
 <a id="does-not-show--未表明"></a>
@@ -198,4 +198,4 @@ Aliases: `root of wisdom, Part I`, `智慧之根（第一部分）`
 
 </details>
 
-Documentary review UTC: `2026-10-16T18:25:05+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

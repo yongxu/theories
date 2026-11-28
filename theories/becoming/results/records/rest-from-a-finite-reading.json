@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-21T12:45:50+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Read off configurations a list holds, an amount that does not rise falls strictly at most as often as the list is long, over any amounts: no least loss, Archimedean property, totality or decision. Falls that recur need a reading no list holds.",
     "zh": "读自一个列表所容纳的构形、不上升的量，严格下降的次数至多是列表的长度，对任何量成立：不需要最小损失、阿基米德性质、全序或判定。反复出现的下降需要没有列表容纳的读取。"
@@ -87,8 +87,8 @@
     "zh": "在 Recurrence 下一次改动时把其 Marks 规律作为特例推出（工作板规则 9）；独立审查。"
   },
   "correspondence": {
-    "en": "The pigeonhole principle, and termination of a ranking function on a finite state space (Floyd 1967). Physically: where a bounded system has finitely many distinguishable states at the resolution an amount is read, a function of the state that never rises strictly falls only finitely often, with no floor on the size of a fall; exponential relaxation without end needs ever finer distinctions. Reading (the AI's): what the whole numbers carried in the rest family can be carried instead by finitely many configurations read.",
-    "zh": "鸽巢原理，以及有限状态空间上排序函数的终止（Floyd 1967）。物理上：有界系统在量被读取的分辨率下只有有限多个可区分状态之处，永不上升的状态函数只严格下降有限多次，下降的大小没有下限；无尽的指数弛豫需要越来越细的区分。读法（AI 的）：停息族中自然数所承载者，可以改由所读的有限多个构形承载。"
+    "en": "The pigeonhole principle, and termination of a ranking function on a finite state space (Floyd 1967). Physically: where a bounded system has finitely many distinguishable states at the resolution an amount is read, a function of the state that never rises strictly falls only finitely often, with no floor on the size of a fall; exponential relaxation without end needs ever finer distinctions. Reading: what the whole numbers carried in the rest family can be carried instead by finitely many configurations read.",
+    "zh": "鸽巢原理，以及有限状态空间上排序函数的终止（Floyd 1967）。物理上：有界系统在量被读取的分辨率下只有有限多个可区分状态之处，永不上升的状态函数只严格下降有限多次，下降的大小没有下限；无尽的指数弛豫需要越来越细的区分。读法：停息族中自然数所承载者，可以改由所读的有限多个构形承载。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeastLoss.lean",
   "aliases": [

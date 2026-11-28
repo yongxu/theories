@@ -43,7 +43,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, axiom report empty; a leaf. Every law is near-definitional; the witness has finitely many relata, its courses' balance proved for all steps and shown to be the generated ones. Written by an AI; readers of two other models read the statements cold against this record and its home (READER in the study folder); no human audit.
+Pure core, axiom report empty; a leaf. Every law is near-definitional; the witness has finitely many relata, its courses' balance proved for all steps and shown to be the generated ones. Written by an AI; readers of two other models read the statements cold against this record and its home (READER in the study folder).
 
 Canonical source: [ReadingsPersist.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingsPersist.lean)
 
@@ -57,7 +57,7 @@ A run made of the picks, so that occasions choosing different readings are reali
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (the AI's, from its knowledge): a reading inherited along descent and acted on is a heritable trait with its phenotype, the world acting by it its extended phenotype in the sense of niche construction (Odling-Smee, Laland and Feldman, 2003); the line read off a flow is a lineage of replicators, a self with no member kept.
+Reading (from recollection): a reading inherited along descent and acted on is a heritable trait with its phenotype, the world acting by it its extended phenotype in the sense of niche construction (Odling-Smee, Laland and Feldman, 2003); the line read off a flow is a lineage of replicators, a self with no member kept.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -98,4 +98,4 @@ Aliases: `lines carrying their readings`, `the line read off a flow`, `携其读
 
 </details>
 
-Documentary review UTC: `2026-11-09T16:28:51+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

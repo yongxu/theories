@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-30T23:29:37+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Agents with counts, under a determined law keeping the exchange of agents with a renaming of words, stay related from a related start, so their uniquely greatest words differ where the renaming moves every word, onto or with the exchange an involution; learning from what is heard keeps the symmetry.",
     "zh": "于保对换主体并改名诸词之确定之律，始于自相关之态，凡改名移每词（满射，或对换为对合）处，持计数之主体永不共享唯一最大词；由所闻而学保此对称。"
@@ -242,8 +242,8 @@
     "zh": "抽样之言之不变律（UE24 之核律，于对换主体并改名诸词）；以定理示联邦推断于实数之律保此关系；闻者推其义；相合所需之时；人之审查。"
   },
   "correspondence": {
-    "en": "Curie's principle (1894) for codes held as counts: a symmetric cause, the start and the law, gives a symmetric effect. Conventions are equilibria symmetry does not select (Lewis 1969); signalling dynamics reach one by chance or an asymmetry (Skyrms 2010), with sampled reinforcement in the two-state Lewis game (Argiento, Pemantle, Skyrms and Volkov 2009). The Dirichlet update is the principle's learning of the likelihood (Friston, FitzGerald, Rigoli, Schwartenbeck, O'Doherty and Pezzulo 2016). AI reading: against language as an emergent property of free-energy minimization (Friston, Parr and others 2024), read universally, with the ecosystems paper's §4.1 (Friston, Ramstead and others 2024) as its general form; the paper's simulation, from random parameters, stands; the duet (Friston and Frith 2015) stays under the code law. The readings are the AI's, in development/ue25-communicating-agents/NOTE.md, the review in REVIEW-UE25.md.",
-    "zh": "于以计数持之码之 Curie 原理（1894）：对称之因（始与律）予对称之果。约定为对称所不择之均衡（Lewis 1969）；信号之动力以偶然或不对称达之（Skyrms 2010），二态 Lewis 博弈中抽样之强化亦然（Argiento、Pemantle、Skyrms、Volkov 2009）。Dirichlet 之更新即原理之似然之学（Friston 等 2016）。AI 之读：反对普遍而读之「语言为自由能最小化之涌现性质」（Friston、Parr 等 2024），以生态系统论文 §4.1 为其一般形式；其模拟始于随机参数而立；二重唱留于码律之下。读法皆 AI 之读，载于 NOTE.md，审查见 REVIEW-UE25.md。"
+    "en": "Curie's principle (1894) for codes held as counts: a symmetric cause, the start and the law, gives a symmetric effect. Conventions are equilibria symmetry does not select (Lewis 1969); signalling dynamics reach one by chance or an asymmetry (Skyrms 2010), with sampled reinforcement in the two-state Lewis game (Argiento, Pemantle, Skyrms and Volkov 2009). The Dirichlet update is the principle's learning of the likelihood (Friston, FitzGerald, Rigoli, Schwartenbeck, O'Doherty and Pezzulo 2016). Interpretation: against language as an emergent property of free-energy minimization (Friston, Parr and others 2024), read universally, with the ecosystems paper's §4.1 (Friston, Ramstead and others 2024) as its general form; the paper's simulation, from random parameters, stands; the duet (Friston and Frith 2015) stays under the code law. The readings are recorded in development/ue25-communicating-agents/NOTE.md, the review in REVIEW-UE25.md.",
+    "zh": "于以计数持之码之 Curie 原理（1894）：对称之因（始与律）予对称之果。约定为对称所不择之均衡（Lewis 1969）；信号之动力以偶然或不对称达之（Skyrms 2010），二态 Lewis 博弈中抽样之强化亦然（Argiento、Pemantle、Skyrms、Volkov 2009）。Dirichlet 之更新即原理之似然之学（Friston 等 2016）。文本解读：反对普遍而读之「语言为自由能最小化之涌现性质」（Friston、Parr 等 2024），以生态系统论文 §4.1 为其一般形式；其模拟始于随机参数而立；二重唱留于码律之下。读法见 NOTE.md，审查见 REVIEW-UE25.md。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CountedCodes.lean",
   "aliases": [
@@ -380,12 +380,12 @@
     {
       "path": "theories/becoming/chapters/05-COLLECTIVES.md",
       "role": "statement",
-      "sha256": "de43b80a8d97034c1e6e9f7814a9f094f0000669e32453e48db5c187f6f27883"
+      "sha256": "630446a5753ce2cc883443fe4983056508ae409d719df0f6422e862e6f019aa9"
     },
     {
       "path": "theories/becoming/FREE-ENERGY-PRINCIPLE.md",
       "role": "integration",
-      "sha256": "8c28fc56c0e9f37414e432d808b3e326b919aa827ce974ee5e219ca8425d2b7e"
+      "sha256": "f4b0fbaf273cf40a52f7f12e064b7fa812eba080bf7c555cf85b461f738972bb"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue1-fep-bridge/THIRD-PART-SEARCH.md",

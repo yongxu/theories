@@ -59,7 +59,7 @@ The optimum where no reference course is open; ending after the first step; an o
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Discounting (Ramsey 1928; Koopmans 1960); at a constant rate δ a level's weighted gain is w (t + 1) (R z − δ z), so the level held is the modified golden rule's, where the marginal renewal equals the rate (Clark and Munro 1975); a sole owner finding extinction optimal where the rate exceeds the greatest rate of renewal (Clark 1973); the discount factor of reinforcement learning (Sutton and Barto 1998); a rate changing with delay (Ainslie 1975). On the spine the laws cover every order rising with the weighted draw and any weighting, through a reference course whose level gains the most at each step; the threshold is exact, the tie admitting both ending and holding; the break is a law of the dependence web. Reading (the AI's): far-sight keeps the optimizer's own base only where its weighting falls slower than the base renews.
+Discounting (Ramsey 1928; Koopmans 1960); at a constant rate δ a level's weighted gain is w (t + 1) (R z − δ z), so the level held is the modified golden rule's, where the marginal renewal equals the rate (Clark and Munro 1975); a sole owner finding extinction optimal where the rate exceeds the greatest rate of renewal (Clark 1973); the discount factor of reinforcement learning (Sutton and Barto 1998); a rate changing with delay (Ainslie 1975). On the spine the laws cover every order rising with the weighted draw and any weighting, through a reference course whose level gains the most at each step; the threshold is exact, the tie admitting both ending and holding; the break is a law of the dependence web. Reading: far-sight keeps the optimizer's own base only where its weighting falls slower than the base renews.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -122,4 +122,4 @@ Aliases: `a weighting falling faster than renewal ends the base`, `an order weig
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

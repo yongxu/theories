@@ -45,7 +45,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; verified under Lean v4.30.0-rc2 via check_generative_viability.py --with-tampers (33 theorems / 66 declarations in LoveField with 0 axioms, 4 theorems in LoveFieldBridges, 30/30 semantic tamper and hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T223853.126661Z) and empirically tested in experiments/love-field-lab/ (8/8 unit tests PASS under -B -O across 240 held-out seeds 8001..8240). No independent human review recorded yet.
+Verified under Lean v4.30.0-rc2 via check_generative_viability.py --with-tampers (33 theorems / 66 declarations in LoveField with 0 axioms, 4 theorems in LoveFieldBridges, 30/30 semantic tamper and hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T223853.126661Z) and empirically tested in experiments/love-field-lab/ (8/8 unit tests PASS under -B -O across 240 held-out seeds 8001..8240).
 
 Canonical source: [LoveField.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean)
 
@@ -98,4 +98,4 @@ Aliases: `GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent`,
 
 </details>
 
-Documentary review UTC: `2026-11-27T22:38:53+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

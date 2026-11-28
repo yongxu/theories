@@ -66,7 +66,7 @@ The part's share of a move stated on this record's runs; the counterfactual's ac
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren, 12 October 2026, on law and history as one unfolding read two ways: “yes, i do agree with your reading, there are no two realities”; 14 October 2026, on the relation-first re-founding: “please, finish all”. This result answers the next_delta of process-and-frame-as-readings and counterfactual-is-the-course: when a move is formed within the unfolding (it can always be read so, its rest forming it) and when it is the part's own (exactly where it is formed through the part's configuration; one course fixes this only where a configuration recurs with the move varied). Readings (the AI's, adopted on Ren's delegation): acting and undergoing are one move read from its two sides; an input is the rest's configuration, and a label from outside is a move whose forming the representation leaves out; whose move it is, is a claim about courses not taken; reading more, more is one's own; closed is not own; novelty in what is done needs openness or growth.
+Ren, 12 October 2026, on law and history as one unfolding read two ways: “yes, i do agree with your reading, there are no two realities”; 14 October 2026, on the relation-first re-founding: “please, finish all”. This result answers the next_delta of process-and-frame-as-readings and counterfactual-is-the-course: when a move is formed within the unfolding (it can always be read so, its rest forming it) and when it is the part's own (exactly where it is formed through the part's configuration; one course fixes this only where a configuration recurs with the move varied). Readings (adopted on Ren's delegation): acting and undergoing are one move read from its two sides; an input is the rest's configuration, and a label from outside is a move whose forming the representation leaves out; whose move it is, is a claim about courses not taken; reading more, more is one's own; closed is not own; novelty in what is done needs openness or growth.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -165,4 +165,4 @@ Aliases: `where a move is formed`, `动作在哪里形成`, `whose move it is`, 
 
 </details>
 
-Documentary review UTC: `2026-10-16T18:25:05+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

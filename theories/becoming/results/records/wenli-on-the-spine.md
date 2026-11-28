@@ -43,7 +43,7 @@ The H2 reading test (experiments/wenli-reading-transfer; the fidelity count is r
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren, 22 October 2026: “是的，让它成为整合的中心，至于文，文也不是很确定怎样给它“立名”最好，请找到最恰当的方式”. The chapter names 文, ties the epistemology of 文 to the laws, and compares 文理生生 with the 中华本. Most of the laws were proved before WL and have known sources (Fine–Wilf and Moore bounds, the same-future equivalence of Myhill–Nerode and Moore-machine minimization, Gold-style learning in the limit and its diagonal argument); WL names their common object and joins them into one epistemology, and WL2 states as theorems what had been joint consequences. Reading (the AI's, D63): the line of 文 in the classical texts and characters is a fitting expression of the core's language and epistemology, each link with a corresponding checked law and its scope; whether it is closer than other expressions is untested.
+Ren, 22 October 2026: “是的，让它成为整合的中心，至于文，文也不是很确定怎样给它“立名”最好，请找到最恰当的方式”. The chapter names 文, ties the epistemology of 文 to the laws, and compares 文理生生 with the 中华本. Most of the laws were proved before WL and have known sources (Fine–Wilf and Moore bounds, the same-future equivalence of Myhill–Nerode and Moore-machine minimization, Gold-style learning in the limit and its diagonal argument); WL names their common object and joins them into one epistemology, and WL2 states as theorems what had been joint consequences. Reading (D63): the line of 文 in the classical texts and characters is a fitting expression of the core's language and epistemology, each link with a corresponding checked law and its scope; whether it is closer than other expressions is untested.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -95,4 +95,4 @@ Aliases: `文理生生`, `文`, `文同`, `the course named 文`, `the epistemol
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:28:17+00:00",
   "statement": {
     "en": "With no premise, along the runs of the spine: 互 merges and draws every run within two steps into 乾, 坤 and the turns of 既濟 and 未濟, the ends of the received order; turning lines settle in one step; 錯 and 綜 form a four-group of twenty classes; adding one has one orbit, waxing and waning six.",
     "zh": "不加前提，沿脊柱的运行：互合并，每一运行至迟两步入乾、坤与既濟未濟之相代，即卦序首尾四卦；老爻一步即定；錯綜成四元群，分二十类；加一只一轨；消息之律六轨。"
@@ -301,7 +301,7 @@
   "does_not_show": [
     {
       "en": "What any passage says beyond these laws; the passage map of the chapter states, passage by passage, agreement, exact scope or divergence, and its readings are the AI's.",
-      "zh": "任何一段在这些律之外所说的；章节的逐句对应逐段写明相合、定域或相分，其读法是 AI 读法。",
+      "zh": "任何一段在这些律之外所说的；章节的逐句对应逐段写明相合、定域或相分。这些对应是对原文的解释。",
       "kind": "correspondence"
     },
     {
@@ -333,8 +333,8 @@
     "zh": "之卦的概率（大衍：老少之爻及其权重）作为带权历程之律；在 place-relations-in-context 的位上读互；邵雍先天之序作为定理；独立审查。"
   },
   "correspondence": {
-    "en": "Laws H1 to H5 of the review of the earlier 生生不息 repository (SSBX review, section 3.1), whose own proofs used native_decide and Mathlib, proved again in the pure core; continues hexagrams-on-the-spine (Y1) and place-relations-in-context (Y2). The chapter on the 易传 maps 9 passages that cite this module: 4 agreements, 5 exact scopes and 0 divergences. Reading (the AI's, D51): 中爻 are lines 2 to 5, and what 互 makes is fixed by them (《繫辭下》 「非其中爻不備」), its judgment of right and wrong not in the law; the four where 互 rests open and close the received order; 錯 and 綜 name the complement and turning over, later names for what the text's 錯綜 does to numbers; 用九 and 用六 are the casts with every line turning, and 變則通，通則久 holds within the cast; adding one reads the divisions of 太極 as digits.",
-    "zh": "早期《生生不息》仓库审读（SSBX 审读 §3.1）中的律 H1 至 H5，原证明用 native_decide 与 Mathlib，此处在纯核心中重证；接续 hexagrams-on-the-spine（Y1）与 place-relations-in-context（Y2）。论易传的一章中引本模块者 9 段：相合 4、定域 5、相分 0。读法（AI 的，D51）：中爻是二至五爻，互之所成由其定（《繫辭下》“非其中爻不備”），“辨是與非”之判断不在律中；互所归之四卦是卦序之首尾；錯、綜之名指错卦与倒转，是后世之名，经文之“錯綜”说的是数；用九、用六是六爻皆老之卦，“變則通，通則久”在之卦之律中成立；加一把太极之逐层二分读作数位。"
+    "en": "Laws H1 to H5 of the review of the earlier 生生不息 repository (SSBX review, section 3.1), whose own proofs used native_decide and Mathlib, proved again in the pure core; continues hexagrams-on-the-spine (Y1) and place-relations-in-context (Y2). The chapter on the 易传 maps 9 passages that cite this module: 4 agreements, 5 exact scopes and 0 divergences. Reading (D51): 中爻 are lines 2 to 5, and what 互 makes is fixed by them (《繫辭下》 「非其中爻不備」), its judgment of right and wrong not in the law; the four where 互 rests open and close the received order; 錯 and 綜 name the complement and turning over, later names for what the text's 錯綜 does to numbers; 用九 and 用六 are the casts with every line turning, and 變則通，通則久 holds within the cast; adding one reads the divisions of 太極 as digits.",
+    "zh": "早期《生生不息》仓库审读（SSBX 审读 §3.1）中的律 H1 至 H5，原证明用 native_decide 与 Mathlib，此处在纯核心中重证；接续 hexagrams-on-the-spine（Y1）与 place-relations-in-context（Y2）。论易传的一章中引本模块者 9 段：相合 4、定域 5、相分 0。读法（D51）：中爻是二至五爻，互之所成由其定（《繫辭下》“非其中爻不備”），“辨是與非”之判断不在律中；互所归之四卦是卦序之首尾；錯、綜之名指错卦与倒转，是后世之名，经文之“錯綜”说的是数；用九、用六是六爻皆老之卦，“變則通，通則久”在之卦之律中成立；加一把太极之逐层二分读作数位。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HexagramLaws.lean",
   "aliases": [

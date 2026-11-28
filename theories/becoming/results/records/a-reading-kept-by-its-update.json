@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-01T09:47:31+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A region kept along every reach is closed; for a reading its update keeps under every act, a policy keeps a task and goes on exactly where each state's act is enabled at every world the reading admits and leads only where the task holds.",
     "zh": "沿每一及而守之域即闭域；于其更新于每一行下所守之读，策略守务且不止，恰当每态之行于其读所容之每一世皆可行且唯通务成之处。"
@@ -171,8 +171,8 @@
     "zh": "历策略之存在为沿其所生之历之择；外围之概率信念；冻结检验之运行：语言模型之行者是否为由其可见之历而行之策略，于每一历后可能之诸世审之，及其所陈之读之二桥（TR5）；人之审查。"
   },
   "correspondence": {
-    "en": "A safety composition related to possibilistic belief interpretations of regulation (Virgo, Biehl, Baltieri and Capucci 2025), whose closure is under the policy chosen, as keeps_of_leadsInto takes it, where KeptBy asks it under every act; with GuardHorizon's choice from readings it is requisite variety along a loop. AI reading: the history form says what a regulator acting from what couples in must meet: safety and enabledness at every world compatible with its own history and the starts, the least reading kept by recording; a coarser reading can suffice where its further worlds ask compatible acts, and verifying a given policy is not finding one. The good regulator theorem (Conant and Ashby 1970) concerns simplest optimal regulation and is not reproduced. These are readings, not containments.",
-    "zh": "此为安之合成，近于以可能性之信读调节（Virgo、Biehl、Baltieri 与 Capucci 2025），彼之闭于所择之策略下，如 keeps_of_leadsInto 所取，KeptBy 则于每一行下求之；与 GuardHorizon 之由读择行并，为沿环之必要变异。AI 解读：历之形言依所耦合入者而行之调节者须合者：于与其己历及起点相容之每一世皆安且可行，此即为记录所守之最小之读；较粗之读于其所增之世所求之行相容处亦可足，验一给定之策略非即得之。善调节者定理（Conant 与 Ashby 1970）关最简之最优调节，此未重现。皆为读，非包含。"
+    "en": "A safety composition related to possibilistic belief interpretations of regulation (Virgo, Biehl, Baltieri and Capucci 2025), whose closure is under the policy chosen, as keeps_of_leadsInto takes it, where KeptBy asks it under every act; with GuardHorizon's choice from readings it is requisite variety along a loop. Interpretation: the history form says what a regulator acting from what couples in must meet: safety and enabledness at every world compatible with its own history and the starts, the least reading kept by recording; a coarser reading can suffice where its further worlds ask compatible acts, and verifying a given policy is not finding one. The good regulator theorem (Conant and Ashby 1970) concerns simplest optimal regulation and is not reproduced. These are readings, not containments.",
+    "zh": "此为安之合成，近于以可能性之信读调节（Virgo、Biehl、Baltieri 与 Capucci 2025），彼之闭于所择之策略下，如 keeps_of_leadsInto 所取，KeptBy 则于每一行下求之；与 GuardHorizon 之由读择行并，为沿环之必要变异。解读：历之形言依所耦合入者而行之调节者须合者：于与其己历及起点相容之每一世皆安且可行，此即为记录所守之最小之读；较粗之读于其所增之世所求之行相容处亦可足，验一给定之策略非即得之。善调节者定理（Conant 与 Ashby 1970）关最简之最优调节，此未重现。皆为读，非包含。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingLoop.lean",
   "aliases": [
@@ -274,7 +274,7 @@
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",
       "role": "statement",
-      "sha256": "b1072a44ae2f14bd2428d932c4134be6d46f990f98f5c8ab444190ebbf528eaf"
+      "sha256": "794a09a293902e3a8cfc8b15f9606832ebc545acada1522465e0ff1ce4881b76"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

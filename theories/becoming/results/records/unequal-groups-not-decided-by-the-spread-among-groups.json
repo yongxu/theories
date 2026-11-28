@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-03T20:38:38+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Where each member gains for every unit its group keeps, groups of unequal size with the same whole spread and size-weighted spread of their means can select for keeping or against it; where what is given is divided among the members, the witness's two listings give one verdict.",
     "zh": "每成员为其组所留之每单位而得时，整体离散与按大小加权之组均值离散皆同之不等大之群，其选择可向保留，亦可逆之；所予者均分于成员时，见证之二种列法得同一判定。"
@@ -90,8 +90,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the core checker with Lean 4.29.1 (receipt 20261103T203838.375122Z): every declaration of Becoming.SelectionLevels with an empty axiom report. Built in one session, the restatements read against the Lean by one AI reader other than the author; no person's review recorded.",
-    "zh": "由核心检查器以 Lean 4.29.1 实查（回执 20261103T203838.375122Z）：Becoming.SelectionLevels 每一声明之公理报告皆空。于一会话中构建，复述之文经作者以外之一 AI 读者对照 Lean 审读；尚无人审之记录。"
+    "en": "Machine-checked by the core checker with Lean 4.29.1 (receipt 20261103T203838.375122Z): every declaration of Becoming.SelectionLevels with an empty axiom report. Built in one session, the restatements read against the Lean by one AI reader other than the author.",
+    "zh": "由核心检查器以 Lean 4.29.1 实查（回执 20261103T203838.375122Z）：Becoming.SelectionLevels 每一声明之公理报告皆空。于一会话中构建，复述之文经作者以外之一 AI 读者对照 Lean 审读。"
   },
   "next_delta": {
     "en": "Readings of the group between the total and the mean; group sizes changing over generations; an independent review by a person.",

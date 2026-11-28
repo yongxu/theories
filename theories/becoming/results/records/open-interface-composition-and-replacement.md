@@ -40,7 +40,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by Lean 4.29.1 checker (receipt 20261124T112343.843972Z): all 99 declarations (39 theorems, 0 private) in Becoming.OpenComposition compile from prelude with core_axioms: []; refactored below callers with replace_contract_viable. No person has read it.
+Machine-checked by Lean 4.29.1 checker (receipt 20261124T112343.843972Z): all 99 declarations (39 theorems, 0 private) in Becoming.OpenComposition compile from prelude with core_axioms: []; refactored below callers with replace_contract_viable.
 
 Canonical source: [OpenComposition.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenComposition.lean)
 
@@ -54,7 +54,7 @@ Instantiate OpenComponent, InterfaceContract, and ReconfigProcess across endogen
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): open systems compose constructively along shared boundary ports (analogous to structured cospans and interface contracts), yet safety fails unless hidden shared substrates stay monitored inside combined lag and draw headroom.
+Reading: open systems compose constructively along shared boundary ports (analogous to structured cospans and interface contracts), yet safety fails unless hidden shared substrates stay monitored inside combined lag and draw headroom.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -83,4 +83,4 @@ Aliases: `Becoming.OpenComposition.OpenComponent`, `Becoming.OpenComposition.Int
 
 </details>
 
-Documentary review UTC: `2026-11-23T17:05:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

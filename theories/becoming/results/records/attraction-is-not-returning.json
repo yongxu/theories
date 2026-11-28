@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-14T15:31:12+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "每个确定的律恰吸入不返回者；n 步后可得者吸收每个丧失的可能，被合并的两个配置不都返回。有限多配置之内吸引即合并，开放的世界中则不然；过程中进入不变区域即锁定。",
     "en": "Every determined law draws exactly what does not return; what can be had n steps on absorbs every lost possibility, and two merged configurations do not both return. Attraction is merging in finitely many configurations, not in an open world; entering an invariant region of a process locks in."
@@ -267,8 +267,8 @@
     "en": "Being drawn in within a bound; Admission's absorbing end as an instance of an absorbing region (needing a determined law on flows and webs); with equality decided, the count of a basin and of merges within finitely many configurations; an independent review."
   },
   "correspondence": {
-    "zh": "Ren 问“hows cause–effect system comparing to our theory?”，贴来一段作者未注明的一般因果系统说明（x_{t+1} = F(x_t, u_t, ε_t)，反馈、改变自身规则的系统、路径依赖、吸引子；不是 Ren 的话，也不是前提）。AI 作比较并提出五项，Ren 答“Great, let's finish all of them, you can spawn sub agents in a wise order if needed”。这是第四项“吸引子与锁定就是合并”。读法（AI 的，依 Ren 的交托采用）：吸引子是其外的配置进入的吸收区域，吸引域是被吸入者；路径依赖与锁定是同一条规律，被吸入者不再回来；有限多配置之内吸引与合并相伴，开放的世界可以不合并而吸入；未来收窄，合于 Ren 的“more future, not less”，吸引子是展开收窄自己的未来；Capture 中规则所持的结果是规则中的吸收区域；“赢的元吸引子”读作只有不保持它的动作能离开的吸收区域，这一读法属于 AI，没有推出。",
-    "en": "Ren asked “hows cause–effect system comparing to our theory?” and pasted an account of a general cause–effect system whose author is not stated (x_{t+1} = F(x_t, u_t, ε_t), feedback, adaptive parameters, path dependence, attractors; neither Ren's wording nor a premise). The AI compared and made five proposals, and Ren answered “Great, let's finish all of them, you can spawn sub agents in a wise order if needed”. This is the fourth, “attractors and lock-in are merging”. Readings (the AI's, adopted on Ren's delegation): an attractor is an absorbing region a configuration outside it enters, and its basin is what is drawn in; path dependence and lock-in are one law, what is drawn in never comes back; within finitely many configurations attraction and merging go together, while an open world can draw without merging; the future narrows, and read with Ren's “more future, not less” an attractor is the unfolding narrowing its own future; Capture's held rule is an absorbing region in the rule; the meta-attractor of winning, read as an absorbing region only a move not keeping it leaves, is the AI's reading and is not derived."
+    "zh": "Ren 问“hows cause–effect system comparing to our theory?”，贴来一段作者未注明的一般因果系统说明（x_{t+1} = F(x_t, u_t, ε_t)，反馈、改变自身规则的系统、路径依赖、吸引子；不是 Ren 的话，也不是前提）。AI 作比较并提出五项，Ren 答“Great, let's finish all of them, you can spawn sub agents in a wise order if needed”。这是第四项“吸引子与锁定就是合并”。读法（依 Ren 的交托采用）：吸引子是其外的配置进入的吸收区域，吸引域是被吸入者；路径依赖与锁定是同一条规律，被吸入者不再回来；有限多配置之内吸引与合并相伴，开放的世界可以不合并而吸入；未来收窄，合于 Ren 的“more future, not less”，吸引子是展开收窄自己的未来；Capture 中规则所持的结果是规则中的吸收区域；“赢的元吸引子”读作只有不保持它的动作能离开的吸收区域，这一读法属于 AI，没有推出。",
+    "en": "Ren asked “hows cause–effect system comparing to our theory?” and pasted an account of a general cause–effect system whose author is not stated (x_{t+1} = F(x_t, u_t, ε_t), feedback, adaptive parameters, path dependence, attractors; neither Ren's wording nor a premise). The AI compared and made five proposals, and Ren answered “Great, let's finish all of them, you can spawn sub agents in a wise order if needed”. This is the fourth, “attractors and lock-in are merging”. Readings (adopted on Ren's delegation): an attractor is an absorbing region a configuration outside it enters, and its basin is what is drawn in; path dependence and lock-in are one law, what is drawn in never comes back; within finitely many configurations attraction and merging go together, while an open world can draw without merging; the future narrows, and read with Ren's “more future, not less” an attractor is the unfolding narrowing its own future; Capture's held rule is an absorbing region in the rule; the meta-attractor of winning, read as an absorbing region only a move not keeping it leaves, is the proposed reading and is not derived."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Attraction.lean",
   "aliases": [
@@ -339,7 +339,7 @@
       "id": "target-capture",
       "detail": {
         "zh": "Capture（P62，先落地）中规则所持的结果读作规则中的吸收区域：Captured 中规则相同的配置构成律从不离开的区域，被改造的状态在第一步被吸入规则所持的配置；作为 Law.Absorbing 与 Law.DrawnInto 的实例定理没有给出（读法，AI 的，依 Ren 的交托采用）。",
-        "en": "Capture's held rule (P62, landing first) reads as an absorbing region in the rule: in Captured the configurations with a given rule form a region the law never leaves, and a reformed state is drawn into the configuration the rule holds at the first step; instance theorems for Law.Absorbing and Law.DrawnInto are not given (a reading, the AI's, adopted on Ren's delegation)."
+        "en": "Capture's held rule (P62, landing first) reads as an absorbing region in the rule: in Captured the configurations with a given rule form a region the law never leaves, and a reformed state is drawn into the configuration the rule holds at the first step; instance theorems for Law.Absorbing and Law.DrawnInto are not given (a reading, adopted under the recorded delegation)."
       }
     },
     {
@@ -360,7 +360,7 @@
       "id": "four-cases-of-a-part",
       "detail": {
         "zh": "那里以包含比较未来，扩大与缩小读作 Ren 的“more future, not less”；这里律的 n 步后可得者收窄，丧失的可能被吸入（读法，AI 的，依 Ren 的交托采用）。",
-        "en": "There futures are compared by inclusion, widening and narrowing read as Ren's “more future, not less”; here what a law can have n steps on narrows, and lost possibilities are drawn in (a reading, the AI's, adopted on Ren's delegation)."
+        "en": "There futures are compared by inclusion, widening and narrowing read as Ren's “more future, not less”; here what a law can have n steps on narrows, and lost possibilities are drawn in (a reading, adopted under the recorded delegation)."
       }
     },
     {

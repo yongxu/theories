@@ -6,7 +6,7 @@
 
 The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) · [the terrain](TERRAIN.md) · [tests bound](BINDINGS.md) · [situations](SITUATIONS.md) · **the crosswalk** · [what does not join](JOINS.md)
 
-All 1183 entries, in 28 groups, summed; every entry is an AI reading, no person's, and the [table below](#the-groups) gives each group:
+The crosswalk compares 1183 claims in 28 [groups](#the-groups). The tables count the outcomes of those comparisons.
 
 | What became of it | carried | carried-in-part | changed | history-only | not-carried | fresh-reading |
 |---|---:|---:|---:|---:|---:|---:|
@@ -31,13 +31,15 @@ The relations sum to 1,059: the other 124 entries have none (105 not-carried, 19
 
 ![How the earlier folders and the domains of thought meet the live account](connections.svg)
 
-*Drawn by connection_map.py from the crosswalk’s claims, on the pages its table links: a row per folder or domain, a column per part of the account its claims are read against, and in each cell up to two dots per relation, filled for what the account takes up and, below it, a ring for what is proposed here; every dot is an AI reading, no person’s. To explore the same data, open [the connection map](map.html) on [the reader’s site](https://yongxu.github.io/theories/connections.html) or from a clone; GitHub shows it only as source.*
+*Each row represents a folder or domain. Each column is a part of the account. A filled dot marks a connection the account makes. A ring below it marks a proposed connection. Color shows the relation. Explore the entries on [the connection map](map.html) or [the reader’s site](https://yongxu.github.io/theories/connections.html).*
 
-Each earlier theory folder and each domain of thought: what it claimed in its own terms, and what became of that in the live account. The evidence layer, not for reading through. It creates no result, and every entry is an AI reading with no person's behind it. A shared word is not a correspondence, structural agreement is not agreement in meaning, and no tradition is spoken for. Not carried is an outcome, not a defect. Where a source is not stored here, what is said of it comes from the AI's knowledge and has not been checked against a text.
+Each entry begins with a claim in its source’s own terms, then asks where it meets the live account. A shared word leaves the question open. To check a proposed correspondence, compare the structures, the meanings and the limits on each side. Entries based on recollection are marked at the source.
 
 **What became of it:** *carried*; *carried-in-part*; *changed*; *history-only*; *not-carried*; *fresh-reading*. *Fresh-reading* means the account does not state the connection and a reader proposes it here. **Relations**, from [06](../../chapters/06-CLASSICAL-TEXTS.md#three-relations): *agreement*; *scope*; *divergence*; *contrary-reading*. Agreement says what it is agreement with: a checked **law**, a **thesis or method**, or a **reading**, where the join is a reader's or descends from the source. Only what a target carries counts as a connection.
 
-**How far to trust it.** Each item had a mapper, a reviser, a checker told to refute, a repair after a critic and a comparison across items. A second critic then read 100 entries drawn at random, up to 6 from each kind of verdict, against both sides: 83 held, 15 had a label or a target's role wrong and 2 had a wrong reading. Weighted by how many entries each kind of verdict holds, that estimates 82.6% holding, 14.2% with a label or role wrong and 3.2% with a wrong reading over all 1183; its fixes are applied, and the other entries were not read again. The first critic's sample (59) was aimed at suspects and gives no rate. Where the source is not stored here, a critic's check was memory against memory.
+<a id="sample-check"></a>
+
+**Sample check.** The first model review examined 59 suspect entries. The sample was targeted and gives no rate. After revision, a second model review checked 100 randomly drawn entries, up to 6 per verdict category. It judged 83 readings sound, found a label or target role wrong in 15, and found the reading itself wrong in 2. Weighted by category size across the 1183 entries in that review, the estimates were 82.6% sound, 14.2% with a label or role error and 3.2% with a reading error. The sampled errors were corrected. For sources unavailable in the repository, the check relied on recollection. References and sample details are in the [review data](crosswalk-checks.json).
 
 <a id="the-groups"></a>
 

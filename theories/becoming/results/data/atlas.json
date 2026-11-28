@@ -267,6 +267,9 @@
     "en": "read-in-repo"
    },
    {
+    "en": "unverified-recollection"
+   },
+   {
     "en": "ai-knowledge"
    }
   ],
@@ -43926,8 +43929,8 @@
      "record": "rest-with-refinement-counted",
      "index": 2,
      "text": {
-      "en": "Counting the refinement as a formation that gives is a reading, not a theorem (an AI reading): an amount is a difference made, so a finer distinction is itself a becoming that something must give. The theorems hold under either reading: balance at the refining unit is the counted flow's balance by an identity, and the laws without counting the refinement are stated too.",
-      "zh": "把细分算作给予的形成是一种读法，不是定理（AI 的读法）：一个量是一个被做出的差异，更细的区分本身是一个生成，须有所给予。定理对两种读法都成立：在细分的单位下平衡与算入细分的流的平衡是恒等，不算入细分的规律也一并陈述。"
+      "en": "Counting the refinement as a formation that gives is a reading, not a theorem (an interpretation): an amount is a difference made, so a finer distinction is itself a becoming that something must give. The theorems hold under either reading: balance at the refining unit is the counted flow's balance by an identity, and the laws without counting the refinement are stated too.",
+      "zh": "把细分算作给予的形成是一种读法，不是定理（此处的读法）：一个量是一个被做出的差异，更细的区分本身是一个生成，须有所给予。定理对两种读法都成立：在细分的单位下平衡与算入细分的流的平衡是恒等，不算入细分的规律也一并陈述。"
      }
     },
     {
@@ -51982,8 +51985,8 @@
      "record": "more-needs-renewers",
      "index": 4,
      "text": {
-      "zh": "“更多”读作：对每个数，从某步起每一步至少有那么多形成从家族取用。这是读法（AI 的）。",
-      "en": "“More” is read as: for every number, from some step on at least that many formations take from the family at every step. This is a reading (the AI's)."
+      "zh": "“更多”读作：对每个数，从某步起每一步至少有那么多形成从家族取用。这是读法。",
+      "en": "“More” is read as: for every number, from some step on at least that many formations take from the family at every step. This is a reading."
      }
     },
     {

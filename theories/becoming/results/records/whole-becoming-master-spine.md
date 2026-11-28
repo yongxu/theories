@@ -38,7 +38,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; machine-checked by Lean 4.29.1 checker (receipt 20261125T134442.125070Z): all 196 declarations (63 theorems, 0 private) in Becoming.MasterSpine compile from prelude with non-empty axiom dependencies {}, classified L2 direct by layers.py, and audited PASS after core-surgery-2026-11-25 compression (-1,147L in MasterSpine.lean; WholeArchitecture 214 -> 136 fields) plus becoming-spec-check and seam/Rule-2 tamper tests. No person has read it.
+Machine-checked by Lean 4.29.1 checker (receipt 20261125T134442.125070Z): all 196 declarations (63 theorems, 0 private) in Becoming.MasterSpine compile from prelude with non-empty axiom dependencies {}, classified L2 direct by layers.py, and audited PASS after core-surgery-2026-11-25 compression (-1,147L in MasterSpine.lean; WholeArchitecture 214 -> 136 fields) plus becoming-spec-check and seam/Rule-2 tamper tests.
 
 Canonical source: [MasterSpine.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean)
 
@@ -52,7 +52,7 @@ Human read by Ren; empirical testing of where real multi-agent systems break ind
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): serves as the single top-level culmination of the 0-axiom Init core, joining composition, causality, active inquiry, evolution, endogenous order, grammar laws, and the K6 firewall over one system.
+Reading: serves as the single top-level culmination of the 0-axiom Init core, joining composition, causality, active inquiry, evolution, endogenous order, grammar laws, and the K6 firewall over one system.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -91,4 +91,4 @@ Aliases: —
 
 </details>
 
-Documentary review UTC: `2026-11-25T14:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

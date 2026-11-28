@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-25T07:50:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Option-value gaps survive bounded L1 table misspecification, graded-slack M-code handoffs trade safety against tight reserve loss, and a three-class premise taxonomy (architectural, online-refutable, and cone-unrefutable) is defined and witnessed while keeping finite passing runs undecided."
   },
@@ -108,13 +108,13 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261125T073030.514409Z): 74 theorems, 110 declarations, 0 nonempty axioms, 0 warnings. Cross-checked by 6/6 Lean tamper tests (test_rule2_recognition_tampers.py) and 14/14 stdlib auditor checks in RULE2-RECOGNITION-NOTE.md. Unread by humans."
+    "en": "Verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261125T073030.514409Z): 74 theorems, 110 declarations, 0 nonempty axioms, 0 warnings. Cross-checked by 6/6 Lean tamper tests (test_rule2_recognition_tampers.py) and 14/14 stdlib auditor checks in RULE2-RECOGNITION-NOTE.md. Unread by humans."
   },
   "next_delta": {
     "en": "Human read by Ren; extend the three-class refutability ledger to continuous-rate stochastic reserve monitors in the Mathlib periphery."
   },
   "correspondence": {
-    "en": "Reading (AI-written): turns Rule 2 empirical premise recognition into a formal classification of what architecture enforces, what finite logs can refute in time before collapse, and what stays structurally blind without an external witness port — while blocking false green lights."
+    "en": "Reading: turns Rule 2 empirical premise recognition into a formal classification of what architecture enforces, what finite logs can refute in time before collapse, and what stays structurally blind without an external witness port — while blocking false green lights."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
   "aliases": [

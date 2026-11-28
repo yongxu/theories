@@ -36,7 +36,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by Lean 4.30.0-rc2 with Mathlib at revision ea11ccc0 (receipt seeded-continuation-verification.json, rerun on 26 October 2026 against the current bytes of SeededContinuation.lean, which differ from those of the 8 October run only in a comment on the import line; modules ContinuationAdequacy, JointContinuation and SeededContinuation). The record was read against the current Lean; no person's review recorded.
+Machine-checked by Lean 4.30.0-rc2 with Mathlib at revision ea11ccc0 (receipt seeded-continuation-verification.json, rerun on 26 October 2026 against the current bytes of SeededContinuation.lean, which differ from those of the 8 October run only in a comment on the import line; modules ContinuationAdequacy, JointContinuation and SeededContinuation). The record was read against the current Lean.
 
 Canonical source: [SeededContinuation.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/SeededContinuation.lean)
 
@@ -79,4 +79,4 @@ Aliases: `Joint plans from a supported start`, `自受支持之起点的共同�
 
 </details>
 
-Documentary review UTC: `2026-10-26T16:50:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

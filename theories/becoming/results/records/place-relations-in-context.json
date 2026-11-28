@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:28:17+00:00",
   "statement": {
     "en": "The relations of a hexagram's places, 正, 應, 比 and 中, are readings in context: they glue to a reading of the whole only where every site agrees, the trigrams exactly where no height is opposed. Along every run, opposition is told by phase; the oppositions carry waxing and waning, the phases do not.",
     "zh": "爻位之关系（正、应、比、中）是在位上成立的语境读法：只在各处所示相同时粘合为对整卦的读法，上下两卦恰在无一高度相应时粘合。沿每一运行，应由正而定；三处之应承载消息之律，当位之数不承载。"
@@ -258,7 +258,7 @@
   "does_not_show": [
     {
       "en": "What any passage says of the places beyond these relations; the passage map of the chapter states, passage by passage, agreement, exact scope or divergence, and its readings are the AI's.",
-      "zh": "任何一段在这些关系之外关于爻位所说的；章节的逐句对应逐段写明相合、定域或相分，其读法是 AI 读法。",
+      "zh": "任何一段在这些关系之外关于爻位所说的；章节的逐句对应逐段写明相合、定域或相分。这些对应是对原文的解释。",
       "kind": "correspondence"
     },
     {
@@ -290,8 +290,8 @@
     "zh": "文言的普查；在这些位上读互；独立审查。"
   },
   "correspondence": {
-    "en": "Continues hexagrams-on-the-spine (Y1), which listed the relations of the places as not done, on Ren's request of 19 October 2026, “我要你把这个系统完全建立起来，要变成库的一部分，要确保它在spine上有明确的mapping”. The chapter on the 易传 maps 22 passages that cite this module: 12 agreements, 5 exact scopes and 5 divergences. Reading (the AI's, D50): 正 is a relation of a line and its place, so a line's phase turns as it rises (六位時成); 應 is told by phase, so 未濟's 雖不當位，剛柔應也 is an entailment; 敵應 is where the two trigrams glue; the oppositions carry the law and the count in phase does not; the text agrees with the relations in four censuses except at 需's top line and 艮's fifth; the ranks of the places diverge.",
-    "zh": "接续 hexagrams-on-the-spine（Y1）所列未做的爻位之关系，按 Ren 2026年10月19日的要求 “我要你把这个系统完全建立起来，要变成库的一部分，要确保它在spine上有明确的mapping”。论易传的一章中引本模块者 22 段：相合 12、定域 5、相分 5。读法（AI 的，D50）：正是爻与位的关系，所以一爻上升时其正翻转（六位時成）；应由正而定，未濟“雖不當位，剛柔應也”是蕴涵；敵應是上下两卦粘合之处；诸应承载律，当位之数不承载；四项普查中经文与这些关系一致，只有需上六与艮六五两处例外；位的尊卑相分。"
+    "en": "Continues hexagrams-on-the-spine (Y1), which listed the relations of the places as not done, on Ren's request of 19 October 2026, “我要你把这个系统完全建立起来，要变成库的一部分，要确保它在spine上有明确的mapping”. The chapter on the 易传 maps 22 passages that cite this module: 12 agreements, 5 exact scopes and 5 divergences. Reading (D50): 正 is a relation of a line and its place, so a line's phase turns as it rises (六位時成); 應 is told by phase, so 未濟's 雖不當位，剛柔應也 is an entailment; 敵應 is where the two trigrams glue; the oppositions carry the law and the count in phase does not; the text agrees with the relations in four censuses except at 需's top line and 艮's fifth; the ranks of the places diverge.",
+    "zh": "接续 hexagrams-on-the-spine（Y1）所列未做的爻位之关系，按 Ren 2026年10月19日的要求 “我要你把这个系统完全建立起来，要变成库的一部分，要确保它在spine上有明确的mapping”。论易传的一章中引本模块者 22 段：相合 12、定域 5、相分 5。读法（D50）：正是爻与位的关系，所以一爻上升时其正翻转（六位時成）；应由正而定，未濟“雖不當位，剛柔應也”是蕴涵；敵應是上下两卦粘合之处；诸应承载律，当位之数不承载；四项普查中经文与这些关系一致，只有需上六与艮六五两处例外；位的尊卑相分。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HexagramPlaces.lean",
   "aliases": [

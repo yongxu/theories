@@ -66,7 +66,7 @@ Content beyond admission, with its correspondence, entering the comparison: join
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Contents are read from support and exchange within one unfolding before description and comparison are tested; minimum requirements characterize admission, not separate value owners, actual identity or complete generative significance (an AI reading).
+Contents are read from support and exchange within one unfolding before description and comparison are tested; minimum requirements characterize admission, not separate value owners, actual identity or complete generative significance (an interpretation).
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -128,4 +128,4 @@ Aliases: `Becoming.Frame.respectsAt_iff`, `Becoming.Frame.regroup_retains`, `Bec
 
 </details>
 
-Documentary review UTC: `2026-10-28T12:30:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

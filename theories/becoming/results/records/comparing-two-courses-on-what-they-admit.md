@@ -81,7 +81,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T212948.819150Z): Becoming.ComparingCourses, 244 declarations, every one with an empty axiom report, all cited here; Web.Linked.append generalizes the landed Web.Linked.snoc and sits beside it until moved below. Built in one session; an independent read-only review by a separate AI agent (REVIEW-UE9), every finding taken, and a re-check (RECHECK-UE9), every finding taken but one, in study section 421; no person's review recorded.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T212948.819150Z): Becoming.ComparingCourses, 244 declarations, every one with an empty axiom report, all cited here; Web.Linked.append generalizes the landed Web.Linked.snoc and sits beside it until moved below. Built in one session; an independent read-only review by a separate AI agent (REVIEW-UE9), every finding taken, and a re-check (RECHECK-UE9), every finding taken but one, in study section 421.
 
 Canonical source: [ComparingCourses.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ComparingCourses.lean)
 
@@ -151,4 +151,4 @@ Aliases: `Comparing two courses on what they admit`, `就所纳比较两个进�
 
 </details>
 
-Documentary review UTC: `2026-10-25T21:32:44+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

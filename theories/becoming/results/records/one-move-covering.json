@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-26T23:00:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "The moves of one process at a configuration cover another's exactly where every goal one move of the other ensures, one move of the first ensures; covering is a preorder carried along revisions, and a failed cover names a lost goal under double-negation elimination, taken as a hypothesis.",
     "zh": "一个过程在某构形的动作覆盖另一个的，恰当后者一步所确保的每个目标前者一步也确保；覆盖是预序，沿逐次修订传递；以双重否定消去为假设时，失败的覆盖指出一个失去的目标。"
@@ -137,8 +137,8 @@
     "zh": "把覆盖推到一步之外：陈述一个过程的动作何时沿每个有限之程覆盖另一个的，使修订所保留者由其诸程仍确保的目标读出。"
   },
   "correspondence": {
-    "en": "Covering, each move matched by one whose outcomes are among its own, is the one-step form of alternating simulation (Alur, Henzinger, Kupferman and Vardi 1998), which keeps what one side can force. Reading covering revisions as a practice keeping what it could ensure is the AI's reading.",
-    "zh": "覆盖（每一步都有一步相配，其结果在前者结果之中）是交替模拟的一步形式（Alur、Henzinger、Kupferman 与 Vardi 1998），它保持一方所能迫使者。把覆盖的修订读作保持其所能确保者的实践，是 AI 的读法。"
+    "en": "Covering, each move matched by one whose outcomes are among its own, is the one-step form of alternating simulation (Alur, Henzinger, Kupferman and Vardi 1998), which keeps what one side can force. Reading covering revisions as a practice keeping what it could ensure is the proposed reading.",
+    "zh": "覆盖（每一步都有一步相配，其结果在前者结果之中）是交替模拟的一步形式（Alur、Henzinger、Kupferman 与 Vardi 1998），它保持一方所能迫使者。把覆盖的修订读作保持其所能确保者的实践，是此处的读法。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MoveOutcomeProcesses.lean",
   "aliases": [
@@ -223,7 +223,7 @@
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",
       "role": "statement",
-      "sha256": "b1072a44ae2f14bd2428d932c4134be6d46f990f98f5c8ab444190ebbf528eaf"
+      "sha256": "794a09a293902e3a8cfc8b15f9606832ebc545acada1522465e0ff1ce4881b76"
     },
     {
       "path": "_process/research/2026-10-05-repository-reconciliation/architecture/DEFECTS-FOUND.md",

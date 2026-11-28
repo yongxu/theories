@@ -114,4 +114,4 @@ Aliases: `conditions kept together`, `共同保持的条件`, `keeping a part is
 
 </details>
 
-Documentary review UTC: `2026-11-21T15:22:57+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

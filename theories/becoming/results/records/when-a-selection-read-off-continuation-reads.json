@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-10T12:04:56+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A selection read off a group's continuations can first tell two courses apart at the first step at which some member's admission differs between them; by then the arriving gap has crossed a member's margin and, under the deadline premises, the route from the source has met the group.",
     "zh": "读自一组延续之选择最早于某成员首次一容一不容之步分二过程；至此，到达之差已越过某成员之余裕，且在期限前提下，自源之路已遇该组。"
@@ -92,8 +92,8 @@
     "discrete-steps"
   ],
   "validation_scope": {
-    "en": "Pure core, axiom reports empty; a leaf. Written by an AI; an AI reader of another model read the design before the Lean, and the statements against the Lean, this record and the home section, cold, for overclaim (READER in the study folder); no human audit. Near-definitional laws and compositions of landed laws, with the witness computed on its model; none is new as mathematics.",
-    "zh": "纯核心，公理报告为空；叶模块。AI 所写；另一模型的一位 AI 读者于写 Lean 前读设计，并对照 Lean、此记录与归属节冷读诸陈述，查是否言过其实（见研究目录 READER）；无人类审计。皆为近于定义之律与已落地之律之组合，见证在其模型上计算；无一是新数学。"
+    "en": "Pure core, axiom reports empty; a leaf. Written by an AI; an AI reader of another model read the design before the Lean, and the statements against the Lean, this record and the home section, cold, for overclaim (READER in the study folder). Near-definitional laws and compositions of landed laws, with the witness computed on its model; none is new as mathematics.",
+    "zh": "纯核心，公理报告为空；叶模块。另一模型的一位 AI 读者于写 Lean 前读设计，并对照 Lean、此记录与归属节冷读诸陈述，查是否言过其实（见研究目录 READER）。皆为近于定义之律与已落地之律之组合，见证在其模型上计算；无一是新数学。"
   },
   "correspondence": {
     "en": "Detection latency: a threshold reader registers a disturbance only once it has arrived by a causal path and pushed a monitored level past the reader's tolerance.",
@@ -247,7 +247,7 @@
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
       "role": "statement",
-      "sha256": "deb1cd33057be4cc76721cce9d3f3d6ee0cbbfa2847b5736dfefa4d5960d694a",
+      "sha256": "ee7b6c6c7d782bd27685b7ddfed8a9c2f26d5c9e1406e8e405bf2cd5ae4b31d1",
       "declarations": []
     },
     {

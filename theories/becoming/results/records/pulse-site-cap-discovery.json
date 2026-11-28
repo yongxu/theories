@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-27T02:35:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Single-unit enqueue pulses recover physical site equivalence classes bijectively without site-ID oracles while retaining old protected representatives, equate valid assignments with executable schedules, discharge SwitchoverHandoffGate, and isolate static pulse limits."
   },
@@ -68,13 +68,13 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; promoted into 0-axiom Init-only core closure on Lean v4.30.0-rc2 (becoming-checks/20261127T021500.926859Z): 22 theorems, 58 declarations, 0 nonempty axioms, 0 market words."
+    "en": "Promoted into 0-axiom Init-only core closure on Lean v4.30.0-rc2 (becoming-checks/20261127T021500.926859Z): 22 theorems, 58 declarations, 0 nonempty axioms, 0 market words."
   },
   "next_delta": {
     "en": "Human read by Ren; pair pulse discovery with DynamicSiteCapDiscovery runtime probes."
   },
   "correspondence": {
-    "en": "Reading (AI-written): supplies endogenous physical site/cap discovery to OpenEndedComposition."
+    "en": "Reading: supplies endogenous physical site/cap discovery to OpenEndedComposition."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PulseSiteCapDiscovery.lean",
   "aliases": [

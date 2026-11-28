@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-25T14:49:05+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Present carriers losing m offspring to mutation keep their share exactly at s / (s + m), advantage s balancing the loss, the balance of Price's equation. A run at or below it stays there, its share never falling, one at or above stays so; with no advantage the share never rises, and with loss falls.",
     "zh": "存在的携带者因突变失去 m 个后代时，恰在 s / (s + m) 保持份额，其优势 s 抵消损失，即 Price 方程之平衡。在其处或其下的过程留在其处或其下、份额从不下降，在其处或其上者留在其处或其上；无优势时份额从不上升，有损失时下降。"
@@ -119,8 +119,8 @@
     "zh": "双向突变；伴随漂变的突变；独立审查。"
   },
   "correspondence": {
-    "en": "Mutation-selection balance (Haldane 1927) and the error threshold (Eigen 1971): a haploid carrier share at equilibrium (w1(1 - u) - w0)/(w1 - w0), here s / (s + m) in counts. Readings (the AI's): mutation is the transmission term the selection term's course already carries.",
-    "zh": "突变与选择的平衡（Haldane 1927）与误差阈值（Eigen 1971）：单倍体携带者的平衡份额 (w1(1 - u) - w0)/(w1 - w0)，此处为计数中的 s / (s + m)。读法（AI 的）：突变即选择项进程本已带有的传递项。"
+    "en": "Mutation-selection balance (Haldane 1927) and the error threshold (Eigen 1971): a haploid carrier share at equilibrium (w1(1 - u) - w0)/(w1 - w0), here s / (s + m) in counts. Readings: mutation is the transmission term the selection term's course already carries.",
+    "zh": "突变与选择的平衡（Haldane 1927）与误差阈值（Eigen 1971）：单倍体携带者的平衡份额 (w1(1 - u) - w0)/(w1 - w0)，此处为计数中的 s / (s + m)。读法：突变即选择项进程本已带有的传递项。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reproduction.lean",
   "aliases": [

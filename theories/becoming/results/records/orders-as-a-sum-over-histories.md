@@ -52,7 +52,7 @@ signed carried differences and cancellation; infinitely many route points and un
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren, 12 October 2026, asked about the integration for laws that are not determined (“how how accurate can we do that uh what is the limitation do we have losses”). On 16 October Ren took the reading that the integration asked about is P82's sum over histories with its four losses, that P118's orders are of the same structural kind, organized by number of responses as Feynman diagrams are by vertices, and that the two were not yet joined, and said “joining P82's sum over histories with P118's orders … let's finish both”. This result makes the join, answering the item of how-a-carried-difference-grows and losses-of-the-sum-over-histories that joins them. Readings (the AI's, agreed by Ren on 16 October 2026): a route back in time is a history whose steps are responses (vertices), the level holding between them as a propagator sums over intermediate times; the two integrations are one, and P82's loss by loops is P118's runaway; the match is structural, not physical, and counting weights do not cancel. The mathematics is standard: the path sum of a linear recursion and the expansion by number of interactions.
+Ren, 12 October 2026, asked about the integration for laws that are not determined (“how how accurate can we do that uh what is the limitation do we have losses”). On 16 October Ren took the reading that the integration asked about is P82's sum over histories with its four losses, that P118's orders are of the same structural kind, organized by number of responses as Feynman diagrams are by vertices, and that the two were not yet joined, and said “joining P82's sum over histories with P118's orders … let's finish both”. This result makes the join, answering the item of how-a-carried-difference-grows and losses-of-the-sum-over-histories that joins them. Readings (agreed by Ren on 16 October 2026): a route back in time is a history whose steps are responses (vertices), the level holding between them as a propagator sums over intermediate times; the two integrations are one, and P82's loss by loops is P118's runaway; the match is structural, not physical, and counting weights do not cancel. The mathematics is standard: the path sum of a linear recursion and the expansion by number of interactions.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -122,4 +122,4 @@ Aliases: `orders as a sum over histories`, `阶作为历史之和`, `sum over ro
 
 </details>
 
-Documentary review UTC: `2026-11-01T09:47:31+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

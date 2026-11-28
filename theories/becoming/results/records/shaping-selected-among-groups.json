@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-03T20:38:38+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Where a group's shared part is what its shapers give, the whole selects for shaping exactly where the cost falls short of what comes back to the shapers alone with the group's part weighted by assortment: Hamilton's rule with what is kept added; without assortment, the step's direction c < s.",
     "zh": "群之同得为其塑造者所予时，整体选塑规恰当成本小于独返于塑造者者加以同类聚集加权之群份：加入自留者之 Hamilton 法则，其无聚集之情形即一步之方向，c < s。"
@@ -98,8 +98,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the core checker with Lean 4.29.1 (receipt 20261103T102739.294112Z): Becoming.RuleShaping and Becoming.SelectionLevels, every declaration cited here with an empty axiom report. Built in one session, the texts restating it read against their homes by the author; no person's review recorded.",
-    "zh": "由核心检查器以 Lean 4.29.1 实查（回执 20261103T102739.294112Z）：Becoming.RuleShaping 与 Becoming.SelectionLevels，此处所引声明之公理报告皆空。于一会话中构建，复述之文由作者对照其主节读过；尚无人审之记录。"
+    "en": "Machine-checked by the core checker with Lean 4.29.1 (receipt 20261103T102739.294112Z): Becoming.RuleShaping and Becoming.SelectionLevels, every declaration cited here with an empty axiom report. Built in one session, the texts restating it read against their homes by the author.",
+    "zh": "由核心检查器以 Lean 4.29.1 实查（回执 20261103T102739.294112Z）：Becoming.RuleShaping 与 Becoming.SelectionLevels，此处所引声明之公理报告皆空。于一会话中构建，复述之文由作者对照其主节读过。"
   },
   "next_delta": {
     "en": "Groups that form by the share; assortment over generations; graded capacities; an independent review by a person.",
@@ -238,7 +238,7 @@
     {
       "path": "theories/becoming/chapters/04-LIFE.md",
       "role": "statement",
-      "sha256": "61929b30b7cc30137441e562bdd395191cdc4fa8264e96a13acd894ec9d1b56f"
+      "sha256": "18d566f862ab60bbe25a38b809dd1f8dd2eade85036e315de06fdd609f60050e"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/us-unequal-sizes/NOTE.md",

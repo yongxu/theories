@@ -10,7 +10,7 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- The identification of each pipeline as a web (formations, conditions, coupling) is the AI reading of its published construction; figures are from the papers abstracts, read 22 October 2026; section 2's Constitutional AI figures and section 1's note on Sharma et al. are from the papers' bodies, read 8 November 2026.
+- The identification of each pipeline as a web (formations, conditions, coupling) is the interpretation of its published construction; figures are from the papers abstracts, read 22 October 2026; section 2's Constitutional AI figures and section 1's note on Sharma et al. are from the papers' bodies, read 8 November 2026.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -65,4 +65,4 @@ Aliases: `CR1`, `coupling closures of training pipelines`
 
 </details>
 
-Documentary review UTC: `2026-10-22T13:22:29+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-11-09T13:34:10+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Read as each center's closure under a relation, significance is the continuation condition exactly where every closure is the whole; two distinct centers break it on a relation with no cycle; and where a center's own closure lies within its coupling closure, what lies beyond has none from it.",
     "zh": "读作各中心在某关系下的闭包时，意义恰在每个闭包皆为整体处是延续条件；在无环关系上两个不同中心使其不成立；沿每个中心之自身闭包在其耦合闭包内时，闭包外者从它无意义。"
@@ -98,16 +98,16 @@
     "conditional-not-universal"
   ],
   "validation_scope": {
-    "en": "Pure core, axiom report empty; a leaf. Each law is a near-definitional composition of laws already proved; what is new is that they are stated together and that the third law takes the per-center form, every relation within coupling in and affecting at a returning center among its cases, with Clearing's dweller for every coupling by level. Written by an AI; a reader of another model read the statements cold against this record and its home; no human audit.",
-    "zh": "纯核心，公理报告为空；叶模块。各律皆是已证之律的近于定义的组合；新者是合而陈述，及第三律取每个中心之形式，在经耦合入者受影响之内的每个关系与回返中心处的「影响」皆为其例，以 Clearing 的栖居者对一切经水平的耦合成立。AI 所写；另一模型的读者冷读对照；无人类审计。"
+    "en": "Pure core, axiom report empty; a leaf. Each law is a near-definitional composition of laws already proved; what is new is that they are stated together and that the third law takes the per-center form, every relation within coupling in and affecting at a returning center among its cases, with Clearing's dweller for every coupling by level. Written by an AI; a reader of another model read the statements cold against this record and its home.",
+    "zh": "纯核心，公理报告为空；叶模块。各律皆是已证之律的近于定义的组合；新者是合而陈述，及第三律取每个中心之形式，在经耦合入者受影响之内的每个关系与回返中心处的「影响」皆为其例，以 Clearing 的栖居者对一切经水平的耦合成立。另一模型的读者冷读对照。"
   },
   "next_delta": {
     "en": "With the centers a flow gives (G1) in place of supplied centers, and mutual dependence giving the condition along being affected (G3), say on which flows the first law's whole closure is met and on which the second or third law bites.",
     "zh": "以流所给的中心（G1）代替给定中心，并以相互依存沿受影响给出条件（G3），判哪些流满足第一律的整体闭包，哪些流上第二或第三律起作用。"
   },
   "correspondence": {
-    "en": "Reading (the AI's): route (b)'s should, a center's boundary matching what it depends on, reaches the whole only where every center's closure is the whole; these laws are 07's D18 and D19 in theorem form for the own-closure reading. Where the own closure stays within the coupling closure, the dweller of Clearing, whose loss comes back to no one, is out of reach.",
-    "zh": "解读（AI 的）：路线 (b) 的「应当」（中心之边界与其所依存相合）仅在每个中心闭包皆为整体处及于整体；这些律是 07 的 D18、D19 在自身闭包读法下的定理形式。自身闭包在耦合闭包之内时，Clearing 中其失去回不到任何人的栖居者不可及。"
+    "en": "Reading: route (b)'s should, a center's boundary matching what it depends on, reaches the whole only where every center's closure is the whole; these laws are 07's D18 and D19 in theorem form for the own-closure reading. Where the own closure stays within the coupling closure, the dweller of Clearing, whose loss comes back to no one, is out of reach.",
+    "zh": "解读：路线 (b) 的「应当」（中心之边界与其所依存相合）仅在每个中心闭包皆为整体处及于整体；这些律是 07 的 D18、D19 在自身闭包读法下的定理形式。自身闭包在耦合闭包之内时，Clearing 中其失去回不到任何人的栖居者不可及。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BeyondCoupling.lean",
   "aliases": [
@@ -285,7 +285,7 @@
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
       "role": "statement",
-      "sha256": "32ae6da01932c264cb8b73eadb17bddf713f7ff185d1afe00b7c4672558746f1"
+      "sha256": "ee7b6c6c7d782bd27685b7ddfed8a9c2f26d5c9e1406e8e405bf2cd5ae4b31d1"
     },
     {
       "path": "sources/15-codex-theory-conversations/2026-11-09-route-b-ethics-forms.md",

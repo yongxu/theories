@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-10-25T14:28:37+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "At a mutual best response of several optimizers, each optimizing alone by its own order, a condition beyond every one's family falls by their joint capacity, as under one optimizer of that capacity; each takes its whole capacity wherever something stands.",
     "zh": "多个优化者各自按其序独自优化而处于相互最优回应时，每个族之外的条件降低它们的合计容量，与一个具有该容量的优化者相同；有所存处各取其全部容量。"
@@ -119,8 +119,8 @@
     "zh": "在某个优化者族内、各承担一份的条件；相互最优回应的存在；带更新的一个过程；独立审查。"
   },
   "correspondence": {
-    "en": "The tragedy of the commons (Hardin 1968), open access (Gordon 1954) and the overappropriation of common-pool resource games (Ostrom, Gardner and Walker 1994), in the limit where the condition couples into no optimizer: the drain is the whole joint capacity. Reading (the AI's): a commons none of its users couples into is drained by the sum of their capacities, whether they act each alone or together; what keeps it is a coupling into it or a lowered capacity, which the rules, monitoring and graduated sanctions Ostrom (1990) found communities use can supply, those means themselves not modelled here; over a horizon a coupling for each step met keeps it, among drawers in turn, only where it reaches the need, and drawing at once with no pivotal drawer the drain stays perfect at every coupling.",
-    "zh": "公地悲剧（Hardin 1968）、开放进入（Gordon 1954）与公共池塘资源博弈的过度占用（Ostrom、Gardner 与 Walker 1994），在该条件不耦合进任何优化者的极限：抽干是全部合计容量。读法（AI 的）：其使用者都不耦合入的公地，被它们的容量之和抽干，不论各自独行还是一起；保住它的是耦合入它或降低容量，Ostrom（1990）发现社群所用的规则、监督与分级制裁可以提供这两者，这些手段本身此处没有建模；在视野上，对轮流的抽取者，需要每被满足一步的耦合只在不低于需要时保住它，同时抽取而无关键抽取者时抽尽在每个耦合下仍完美。"
+    "en": "The tragedy of the commons (Hardin 1968), open access (Gordon 1954) and the overappropriation of common-pool resource games (Ostrom, Gardner and Walker 1994), in the limit where the condition couples into no optimizer: the drain is the whole joint capacity. Reading: a commons none of its users couples into is drained by the sum of their capacities, whether they act each alone or together; what keeps it is a coupling into it or a lowered capacity, which the rules, monitoring and graduated sanctions Ostrom (1990) found communities use can supply, those means themselves not modelled here; over a horizon a coupling for each step met keeps it, among drawers in turn, only where it reaches the need, and drawing at once with no pivotal drawer the drain stays perfect at every coupling.",
+    "zh": "公地悲剧（Hardin 1968）、开放进入（Gordon 1954）与公共池塘资源博弈的过度占用（Ostrom、Gardner 与 Walker 1994），在该条件不耦合进任何优化者的极限：抽干是全部合计容量。读法：其使用者都不耦合入的公地，被它们的容量之和抽干，不论各自独行还是一起；保住它的是耦合入它或降低容量，Ostrom（1990）发现社群所用的规则、监督与分级制裁可以提供这两者，这些手段本身此处没有建模；在视野上，对轮流的抽取者，需要每被满足一步的耦合只在不低于需要时保住它，同时抽取而无关键抽取者时抽尽在每个耦合下仍完美。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
   "aliases": [

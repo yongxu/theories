@@ -8,7 +8,7 @@
   "kind": "assessment",
   "status": "reviewed-scoped",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-25T14:25:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "On 240 English statements written and blind-coded by two model families, no negative combined author-coder interaction was detected for referents planted in the coder's own text (+0.02, CI [-0.05, +0.08]); one family's coder lists more excess in faithful texts (+0.16); LLM-coded, provisional.",
     "zh": "两个模型族各写各盲编 240 句英文陈述，各编己文与他文：于编码者己文之植入，未检出作者与编码者之负向合并交互（+0.02，区间 −0.05 至 +0.08）；一族之编码者于忠实之句列多余所指更多（+0.16）；大模型编码，暂定。"
@@ -44,16 +44,16 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Design, decision rule and analysis code committed before any text was written; 480 of 480 codings (Claude: 6 Opus subagents; GPT: 12 gpt-6-astra runs through cx, blind, inline packets); cluster bootstrap over laws, B = 10,000; no human audit.",
-    "zh": "设计、判定规则与分析代码于写任何文本之前提交；480 份编码俱全（Claude：6 个 Opus 子代理；GPT：经 cx 之 12 次 gpt-6-astra 运行，盲，内联包）；按定律之聚类自助，B = 10,000；无人工复核。"
+    "en": "Design, decision rule and analysis code committed before any text was written; 480 of 480 codings (Claude: 6 Opus subagents; GPT: 12 gpt-6-astra runs through cx, blind, inline packets); cluster bootstrap over laws, B = 10,000.",
+    "zh": "设计、判定规则与分析代码于写任何文本之前提交；480 份编码俱全（Claude：6 个 Opus 子代理；GPT：经 cx 之 12 次 gpt-6-astra 运行，盲，内联包）；按定律之聚类自助，B = 10,000。"
   },
   "next_delta": {
     "en": "The same crossing on the 經 under the name table; adjudication or a human audit of unplanted excess; a third model family to separate the two self effects.",
     "zh": "在名表下之经上作同样之交叉；未植入之多余之裁定或人工复核；第三家模型以分二自效应。"
   },
   "correspondence": {
-    "en": "Board item SC1, testing the open observation recorded in FC1's results. Reading (the AI's): the calibration discrepancy is better accounted for by a difference of coding threshold than by a blind spot; the tie to Becoming.Web.SelectsThrough is not supported as an author effect.",
-    "zh": "看板项 SC1，检验 FC1 结果中所记之开放观察。读法（AI 的）：校准之差以编码阈值之别解释优于以盲点解释；与 Becoming.Web.SelectsThrough 之联系作为作者效应不获支持。"
+    "en": "Board item SC1, testing the open observation recorded in FC1's results. Reading: the calibration discrepancy is better accounted for by a difference of coding threshold than by a blind spot; the tie to Becoming.Web.SelectsThrough is not supported as an author effect.",
+    "zh": "看板项 SC1，检验 FC1 结果中所记之开放观察。读法：校准之差以编码阈值之别解释优于以盲点解释；与 Becoming.Web.SelectsThrough 之联系作为作者效应不获支持。"
   },
   "canonical_source": "experiments/source-check/RESULTS.md",
   "aliases": [

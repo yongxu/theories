@@ -45,7 +45,7 @@ The gaps the texts raise, each to be claimed before it is written: witnesses tha
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren, 19 October 2026, after extending his database to Chinese culture: “请把中华文化中所有在theory of becoming上有映射，或者对应的，找出来，并寻找到非同于英文系统的一套符号系统，这个系统存在于古中文之中，在历史长河中一直在演变和迭代……现在不用改英文版本，我们只是做中华版本，用中华的体系和符号系统 - 它自然就是一元的，关系的，动态的……同时，请把我做的这个脉络，也整合进我们的theories”. The chapter places the 脉络 in the theory and tests the thesis judgment by judgment; the 中华本 states the theory in the classical names, with 經, 說 and 證 for each law and the classical passages set beside it. Reading (the AI's, D62): the thesis holds at the root and in most mapped judgments, needs a scope in its universal forms, and fails as a property of every system.
+Ren, 19 October 2026, after extending his database to Chinese culture: “请把中华文化中所有在theory of becoming上有映射，或者对应的，找出来，并寻找到非同于英文系统的一套符号系统，这个系统存在于古中文之中，在历史长河中一直在演变和迭代……现在不用改英文版本，我们只是做中华版本，用中华的体系和符号系统 - 它自然就是一元的，关系的，动态的……同时，请把我做的这个脉络，也整合进我们的theories”. The chapter places the 脉络 in the theory and tests the thesis judgment by judgment; the 中华本 states the theory in the classical names, with 經, 說 and 證 for each law and the classical passages set beside it. Reading (D62): the thesis holds at the root and in most mapped judgments, needs a scope in its universal forms, and fails as a property of every system.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -132,4 +132,4 @@ Aliases: `《中华思想脉络》 on the spine`, `中华思想脉络`, `中华�
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

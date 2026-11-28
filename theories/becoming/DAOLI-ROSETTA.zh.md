@@ -4,7 +4,7 @@
 
 [首页](../../README.zh.md) · [English](DAOLI-ROSETTA.md) · [纯数学核 `KERNEL`](KERNEL.zh.md) · [精要 `WISDOM-KERNEL`](WISDOM-KERNEL.zh.md) · [破缺图谱 `BREAKAGE-ATLAS`](BREAKAGE-ATLAS.zh.md) · [对照表](results/atlas/CROSSWALK.zh.md)
 
-> **AI 自动编译自 `wisdom-ir.json`。** 本页属于**正交翻译平面**。三级权威序：**(1) 已通过收据验证的 Lean 4 签名** → **(2) 受控现代中文/英文精确表述** → **(3) 非规范文言简铭**（经词法模态检查器校验，绝不替代精确前提）。
+> 从一句熟悉的话出发，沿着对照表回到它所对应的定理。以核验过的 Lean 声明为准，受控的中英文陈述解释定理，文言简铭供记忆。各条目列出适用条件，以及哪些观察会使这一对读失效。
 
 ## 总览：双核不变量与防火墙（含非规范文言简铭）
 

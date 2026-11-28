@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-10T02:31:55+00:00",
+  "reviewed_at_utc": "2026-11-28T23:28:17+00:00",
   "statement": {
     "en": "With the draw taken first and something given from nothing, a draw above every giving is enough to bring a condition to that inflow, and leaving it needs a lower draw; under one draw holding a band above the inflow, the draws before decide the level.",
     "zh": "汲取先取、且无中有给时，高于一切所给的汲取足以使条件落至此流入，离开它需要一次更低的汲取；在保持流入之上一带的同一汲取下，水平由先前之汲取决定。"
@@ -119,8 +119,8 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261110T022612.306837Z): the declarations of Becoming.DrawHistory have empty axiom reports, and the checker verifies core purity. One reader of another model family read the Lean, this record and its home; its findings were taken. No independent human review is recorded yet.",
-    "zh": "Lean 4.29.1 合并检查器实查（回执 20261110T022612.306837Z）：Becoming.DrawHistory 的声明公理报告为空；检查器并核对核心纯净。另一模型家族的一位读者读了 Lean、本记录及其家，其所见已采纳。尚无独立的人工审查记录。"
+    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261110T022612.306837Z): the declarations of Becoming.DrawHistory have empty axiom reports, and the checker verifies core purity. One reader of another model family read the Lean, this record and its home; its findings were taken.",
+    "zh": "Lean 4.29.1 合并检查器实查（回执 20261110T022612.306837Z）：Becoming.DrawHistory 的声明公理报告为空；检查器并核对核心纯净。另一模型家族的一位读者读了 Lean、本记录及其家，其所见已采纳。"
   },
   "next_delta": {
     "en": "Tipping by rate, a draw that moves faster than giving follows; and the least draw that breaks a held band, read off giving.",

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-28T11:59:38+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Reading the move within the configuration keeps every run, and a world's moves are its relata's exchanges; a history is a run of the law it shows, the least it runs by, corresponding without being identical, and where it never revisits that law admits only it; a claim is a relatum of a world.",
     "zh": "把动作读入配置不改变任何运行，世界的动作是其关系项的交换；历史是它所显示之律（它作为运行所属的最小之律）的运行，二者对应而不同一，历史从不重访时该律只容许它；主张是一个世界的关系项。"
@@ -275,8 +275,8 @@
     "zh": "为框架沿运行所给的世界加上主张之间的流与依存网，使哪个主张依存或汲取哪个得到陈述，其规律得到证明。"
   },
   "correspondence": {
-    "zh": "Ren 2026-10-12 问核心的前两层“is this dualistic?”；对 AI 的回答（它们不设主体与客体，但其形式把四种分割当作给定：配置与另一字母表的动作、先于历史的律、从配置读出的主张、先于关系的配置；提议从 World 重述它们，GenerativeCore 不变）答：“yes, put it on the board and start”。DeadEnd、Splice、保留历史、Fork 与 Circulation 的结果是该对话另一分支上检查过的定理在本模块定义上的重述。读法（AI 的读法）：World 是核心的起点，带标签的过程是把配置分为律所固定者与所留开者的读法，框架是经主张读的世界；行动不是展开之外的第二种原因，变动自己的行动就是变动配置之所是；律与历史之间的差别是记忆：律从所在之处回答，不从怎样来到那里回答；认识在展开之内，主张与任何东西一样在同样的规律下生起与止息。",
-    "en": "On 12 October 2026 Ren asked of the core's first two layers “is this dualistic?”, and to the AI's answer (they posit no subject and object, but their form takes four splits as given: a configuration and a move from an alphabet of its own, a law prior to the history, claims read off a configuration, and configurations prior to their relation; the proposal was to restate them from World, leaving GenerativeCore unchanged) answered “yes, put it on the board and start”. The results on DeadEnd, Splice, kept history, Fork and Circulation restate on this module's definitions theorems checked on another branch of that conversation. Readings (an AI reading): World is where the core begins, a labelled process is the reading that splits the configuration into what the law fixes and what it leaves open, and a frame is a world read through its claims; an agent's choice is not a second kind of cause beside the unfolding, and varying one's own act is varying what the configuration is; the gap between a law and its histories is memory: a law answers from where one is, not from how one came there; knowing is within the unfolding, a claim coming to be and ceasing under the same laws as anything else."
+    "zh": "Ren 2026-10-12 问核心的前两层“is this dualistic?”；对 AI 的回答（它们不设主体与客体，但其形式把四种分割当作给定：配置与另一字母表的动作、先于历史的律、从配置读出的主张、先于关系的配置；提议从 World 重述它们，GenerativeCore 不变）答：“yes, put it on the board and start”。DeadEnd、Splice、保留历史、Fork 与 Circulation 的结果是该对话另一分支上检查过的定理在本模块定义上的重述。读法：World 是核心的起点，带标签的过程是把配置分为律所固定者与所留开者的读法，框架是经主张读的世界；行动不是展开之外的第二种原因，变动自己的行动就是变动配置之所是；律与历史之间的差别是记忆：律从所在之处回答，不从怎样来到那里回答；认识在展开之内，主张与任何东西一样在同样的规律下生起与止息。",
+    "en": "On 12 October 2026 Ren asked of the core's first two layers “is this dualistic?”, and to the AI's answer (they posit no subject and object, but their form takes four splits as given: a configuration and a move from an alphabet of its own, a law prior to the history, claims read off a configuration, and configurations prior to their relation; the proposal was to restate them from World, leaving GenerativeCore unchanged) answered “yes, put it on the board and start”. The results on DeadEnd, Splice, kept history, Fork and Circulation restate on this module's definitions theorems checked on another branch of that conversation. Readings: World is where the core begins, a labelled process is the reading that splits the configuration into what the law fixes and what it leaves open, and a frame is a world read through its claims; an agent's choice is not a second kind of cause beside the unfolding, and varying one's own act is varying what the configuration is; the gap between a law and its histories is memory: a law answers from where one is, not from how one came there; knowing is within the unfolding, a claim coming to be and ceasing under the same laws as anything else."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Unfolding.lean",
   "aliases": [
@@ -492,8 +492,8 @@
     {
       "id": "unity-of-readings",
       "detail": {
-        "zh": "读一个展开的都是语境中的读法，诸读法总是一个世界（Contextual.world，如 Frame.world）；World 是粘合的读法，算入其余时每个世界都是交换之律的一次运行（World.unity），World.exchangeRun 的平衡前提由此去掉。按 AI 的读法，语境中的读法是一般情形，World 是粘合的情形，过程与框架同是一个展开的读法。",
-        "en": "Whatever reads an unfolding is a reading in context, and the readings are always one world (Contextual.world, as Frame.world); World is the glued reading, and with the rest counted every world is one run of the law of exchange (World.unity), which drops the balance premise of World.exchangeRun. On an AI reading, the readings in context are the general case and World the glued case, the process and the frame being readings of one unfolding."
+        "zh": "读一个展开的都是语境中的读法，诸读法总是一个世界（Contextual.world，如 Frame.world）；World 是粘合的读法，算入其余时每个世界都是交换之律的一次运行（World.unity），World.exchangeRun 的平衡前提由此去掉。按 此处的读法，语境中的读法是一般情形，World 是粘合的情形，过程与框架同是一个展开的读法。",
+        "en": "Whatever reads an unfolding is a reading in context, and the readings are always one world (Contextual.world, as Frame.world); World is the glued reading, and with the rest counted every world is one run of the law of exchange (World.unity), which drops the balance premise of World.exchangeRun. On an interpretation, the readings in context are the general case and World the glued case, the process and the frame being readings of one unfolding."
       }
     },
     {

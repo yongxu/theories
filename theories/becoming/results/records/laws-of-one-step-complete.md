@@ -73,7 +73,7 @@ Capacity and activity over runs; counting active relata where activity is decide
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Following Ren's “move towards 100%” of 12 October 2026: completeness in the strong sense, the laws of a kind being all its laws, held before for counting only (tally_iff_counted); here for the laws of one step of Becoming.Locality. An AI reading: with the two laws the stated laws miss added (something taken has a taker; with balance, nothing is taken beyond what stood with what was given), the laws of one step are all of them; across runs on one family the only further law is the continuity of what stands.
+Following Ren's “move towards 100%” of 12 October 2026: completeness in the strong sense, the laws of a kind being all its laws, held before for counting only (tally_iff_counted); here for the laws of one step of Becoming.Locality. An interpretation: with the two laws the stated laws miss added (something taken has a taker; with balance, nothing is taken beyond what stood with what was given), the laws of one step are all of them; across runs on one family the only further law is the continuity of what stands.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -139,4 +139,4 @@ Aliases: `Becoming.Passage`, `Becoming.Flow.passage`, `Becoming.Flow.Realizes`, 
 
 </details>
 
-Documentary review UTC: `2026-11-01T09:47:31+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

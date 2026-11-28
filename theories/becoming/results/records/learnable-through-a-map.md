@@ -64,7 +64,7 @@ An extrapolation given nothing that rests on every learnable feature, or a witne
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren, 12 October 2026: “please, fully complete, 我觉得理更像是对结构和变化的规律的建模 finish wisdom root, and resolve the undissolved”. Extrapolation by elimination (then called learning by refutation) left learning where the map does not tell values apart unstated. This result states it: what an extrapolation can learn through a map is exactly where configurations with the same future through the map agree from some step on. Readings (the AI's, adopted on Ren's delegation): the map bounds what is learned; on Ren's reading 理 is the modeling of the laws of structure and of change, and that modeling is learned through the map as it is tested through what couples in; a difference below threshold (a condition coupled in by threshold only passes only whether it meets the need) is learnable only where it shows in the future through the map or vanishes from the feature; what lies beyond the map is reached only by widening it: new coupling by level, another's couplings.
+Ren, 12 October 2026: “please, fully complete, 我觉得理更像是对结构和变化的规律的建模 finish wisdom root, and resolve the undissolved”. Extrapolation by elimination (then called learning by refutation) left learning where the map does not tell values apart unstated. This result states it: what an extrapolation can learn through a map is exactly where configurations with the same future through the map agree from some step on. Readings (adopted on Ren's delegation): the map bounds what is learned; on Ren's reading 理 is the modeling of the laws of structure and of change, and that modeling is learned through the map as it is tested through what couples in; a difference below threshold (a condition coupled in by threshold only passes only whether it meets the need) is learnable only where it shows in the future through the map or vanishes from the feature; what lies beyond the map is reached only by widening it: new coupling by level, another's couplings.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -133,4 +133,4 @@ Aliases: `learnability through registration`, `经识的可学性`
 
 </details>
 
-Documentary review UTC: `2026-10-16T00:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A coupling added for each step a dependence stays met keeps it at every horizon where it covers the renewal forgone a step and exceeds the end; below the need the horizon's end breaks it, at the last step alone above that rate; below the rate a long horizon outweighs it.",
     "zh": "每当依存被满足一步就加入的耦合，覆盖每步放弃的更新且超过终点时在每个视野都保持它；低于所需时视野之末打破它，高于该率时只在最后一步；低于该率时长视野压过它。"
@@ -149,8 +149,8 @@
     "zh": "带最多所留不能一步再生的终值的序；多个对过程排序的优化者；折现之下的此耦合；独立审查。"
   },
   "correspondence": {
-    "en": "The end of a finite horizon: in finitely repeated play cooperation sustained by later play fails at the last period and unravels by backward induction (Luce and Raiffa 1957; Selten 1978); an owner with a finite horizon depletes the stock at the end (Clark 1976); impact penalties applied at each step (Krakovna and others 2019; Turner, Hadfield-Menell and Tadepalli 2020). On the spine the rate a coupling a step needs is exact and free of the horizon, r − q, for every renewal law bounded by r and by q at or above the need; the thresholds cover every order rising with the worth and have optima in every case; the end effect stays at the last step above that rate, since each met step's coupling is direct. Reading (the AI's): a coupling sized to a horizon is outrun by a longer one (SG6); a coupling sized to a step is not.",
-    "zh": "有限视野之末：有限重复博弈中由后来的博弈维持的合作在最后一期失败并经逆向归纳瓦解（Luce 与 Raiffa 1957；Selten 1978）；有限视野的所有者在末期耗尽存量（Clark 1976）；每步施加的影响惩罚（Krakovna 等 2019；Turner、Hadfield-Menell 与 Tadepalli 2020）。在脊柱上，每步耦合所需之率精确且与视野无关，为 r − q，对每个以 r 为界、在所需之上以 q 为界的更新之律都成立；阈值覆盖每个随该值升高之序，每种情形都有最优；高于该率时终局效应只在最后一步，因为每个被满足之步的耦合是直接的。读法（AI 的）：按视野定的耦合被更长的视野超过（SG6）；按步定的耦合则不。"
+    "en": "The end of a finite horizon: in finitely repeated play cooperation sustained by later play fails at the last period and unravels by backward induction (Luce and Raiffa 1957; Selten 1978); an owner with a finite horizon depletes the stock at the end (Clark 1976); impact penalties applied at each step (Krakovna and others 2019; Turner, Hadfield-Menell and Tadepalli 2020). On the spine the rate a coupling a step needs is exact and free of the horizon, r − q, for every renewal law bounded by r and by q at or above the need; the thresholds cover every order rising with the worth and have optima in every case; the end effect stays at the last step above that rate, since each met step's coupling is direct. Reading: a coupling sized to a horizon is outrun by a longer one (SG6); a coupling sized to a step is not.",
+    "zh": "有限视野之末：有限重复博弈中由后来的博弈维持的合作在最后一期失败并经逆向归纳瓦解（Luce 与 Raiffa 1957；Selten 1978）；有限视野的所有者在末期耗尽存量（Clark 1976）；每步施加的影响惩罚（Krakovna 等 2019；Turner、Hadfield-Menell 与 Tadepalli 2020）。在脊柱上，每步耦合所需之率精确且与视野无关，为 r − q，对每个以 r 为界、在所需之上以 q 为界的更新之律都成立；阈值覆盖每个随该值升高之序，每种情形都有最优；高于该率时终局效应只在最后一步，因为每个被满足之步的耦合是直接的。读法：按视野定的耦合被更长的视野超过（SG6）；按步定的耦合则不。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
   "aliases": [

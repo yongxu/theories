@@ -62,7 +62,7 @@ class TestsPageTests(unittest.TestCase):
         self.assertLess(page.index('## Failed'), page.index('## Mixed'))
         self.assertLess(page.index('## Mixed'), page.index('## Passed'))
         self.assertIn('3 in all (1 failed; 1 mixed; 1 passed)', page)
-        self.assertIn('[AI reading]', page)
+        self.assertIn("Plain-language interpretation | In its folder's words", page)
 
 
     def test_results_are_said_to_be_by_setting_above_the_summary(self):

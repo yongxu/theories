@@ -49,7 +49,7 @@ Characterize when a response task has a coarsest adequate reading on any determi
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-That a regulator must tell apart the disturbances needing different responses is requisite variety (Ashby 1956). Reading the band as success changing what the next success needs is the AI's reading.
+That a regulator must tell apart the disturbances needing different responses is requisite variety (Ashby 1956). Reading the band as success changing what the next success needs is the proposed reading.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -81,4 +81,4 @@ Aliases: `readings a response needs`, `回应所需的读法`, `Becoming.Assuran
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -4,7 +4,7 @@
 
 [Formal kernel](KERNEL.md) · [Wisdom kernel](WISDOM-KERNEL.md) · [Canonical map](CANONICAL-MAP.md) · [Map of Wisdom](THE-MAP-OF-WISDOM.md) · [Daoli Rosetta](DAOLI-ROSETTA.md) · [Alignment foundation](ALIGNMENT-FOUNDATION.md) · [1-hour audit guide](HUMAN-AUDIT-GUIDE.md) · [Guarded runtime](../../experiments/guarded-alignment-runtime/README.md) · [Neural stress lab](../../experiments/neural-alignment-stress-lab/RESULTS.md)
 
-*Sixteen to twenty minutes to read. A shorter route: **What it is**, **One case**, the table and **The ethics** (eight to ten minutes). Next: [the canonical map](CANONICAL-MAP.md#quick-tour) (five-to-seven-minute tour), or [the overview](THE-THEORY-OF-BECOMING.md) (eighty-nine to a hundred and fifteen minutes).*
+*Sixteen to twenty minutes to read. A shorter route: **What it is**, **One case**, the table and **The ethics** (eight to ten minutes). Next: [the canonical map](CANONICAL-MAP.md#quick-tour) (five-to-seven-minute tour), or [the overview](THE-THEORY-OF-BECOMING.md) (eighty-eight to a hundred and fourteen minutes).*
 
 > **What keeps this going? Which changes can reach the decision? When can they still change what happens?**
 
@@ -18,7 +18,7 @@ These are Lean-checked theorems on stated models; whether actual rewards, market
 
 ![Four patterns behind hidden collapse](results/four-intuitions.svg)
 
-1. **Coupling and fiber split.** Two trajectories can match on every monitored readout—zero visible discrepancy—while one survives and the other collapses underneath.
+1. **Coupling and fiber split.** Try the same 50-ton quota in two imagined lakes. The boats log identical catches and 60 tons of fish in both. One bed survives at 60. The other needs 70 and dies. The logs cannot tell the crews whether the quota will preserve their bed. A survey of the local threshold before the vote makes that judgment possible while they can still choose 30 tons.
 2. **Pace–margin clocks.** Coarse review cadences and delayed alarms race a draining reserve; if unavoidable net draw before the response exceeds the reserve above the floor, that response arrives too late.
 3. **Complementary witnesses (XOR).** Hidden drift can look normal on every single channel alone and appear only when two channels are read together; greedy single-metric screening misses it.
 4. **Anti-green-light finite monitor.** Passing finite checks rules out observed violations, never future or unread ones; a sound monitor refutes or stays undecided, and never certifies an eternal premise from finite logs.
@@ -52,4 +52,4 @@ For the single authoritative receipt ledger (live `0`-axiom core closure, isolat
 
 What stays open: which relation or class is a center's own (`not_entails`); endogenous scope/order formation and probabilistic learning beyond the discrete reading loop ([08 §12](chapters/08-METHOD.md#open-items-ranked)); and live deployed LLM testing outside synthetic labs, awaiting Rule 2 recognition and human audit. Next: [canonical map](CANONICAL-MAP.md), [why this matters](USES.md#why-this-matters), [alignment foundation](ALIGNMENT-FOUNDATION.md), and [1-hour audit guide](HUMAN-AUDIT-GUIDE.md).
 
-*Made with AI, proofs included. Every reading here of what a theorem means for a case, a word or an actual system is AI's unless its home says otherwise; the proofs are checked by machine and the rest by AI readers; the person who directs the work has read its important parts, and no independent human review is recorded yet ([the review packet](review/README.md)).*
+Trace one claim from its statement to its assumptions and proof in the [review packet](review/README.md).

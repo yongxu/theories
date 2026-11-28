@@ -150,7 +150,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; machine-checked by the Lean 4.30.0-rc2 Mathlib checker (receipt 20261125T000202.244531Z): 106 declarations (83 theorems, 0 private) under standard axioms only, 0 sorryAx, 0 market words. Compared against B5 (20 seeds; P1-P7 held, P8-P11 failed, kept) and post-hoc b5_controls.py."
+    "en": "Machine-checked by the Lean 4.30.0-rc2 Mathlib checker (receipt 20261125T000202.244531Z): 106 declarations (83 theorems, 0 private) under standard axioms only, 0 sorryAx, 0 market words. Compared against B5 (20 seeds; P1-P7 held, P8-P11 failed, kept) and post-hoc b5_controls.py."
   },
   "next_delta": {
     "en": "Human read by Ren; investigate closed-loop adaptive sequential thresholding and non-iid or non-Gaussian channels."
@@ -201,7 +201,7 @@
       "en": "25 November 2026 WIB: added Part 9 exact augmented-panel variance/SD decomposition separating aliased consensus breaking from hidden-state Youden J distinguishability (106 declarations, 83 theorems, receipt 20261125T000202.244531Z) and clarified score-weight gamma vs simulator update-coupling probability. AI-written."
     }
   ],
-  "reviewed_at_utc": "2026-11-25T00:04:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "references": [
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/QuantitativeTransfer.lean",

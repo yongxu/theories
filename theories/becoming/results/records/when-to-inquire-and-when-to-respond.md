@@ -59,7 +59,7 @@ State the dosing case on the core: inquiry as a move of a process whose readings
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Choosing from observation classes is an observation-based (memoryless) policy for a partially observed system; that probing changes what the later response meets is the dual effect of control (Feldbaum 1960). Reading inquiry as a move within the same unfolding is the AI's reading. The worker-handoff study checks the common-response question by exhaustive replay against individual client deadlines on a journal and SQLite queue.
+Choosing from observation classes is an observation-based (memoryless) policy for a partially observed system; that probing changes what the later response meets is the dual effect of control (Feldbaum 1960). Reading inquiry as a move within the same unfolding is the proposed reading. The worker-handoff study checks the common-response question by exhaustive replay against individual client deadlines on a journal and SQLite queue.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -99,4 +99,4 @@ Aliases: `when to inquire and when to respond`, `何时探究，何时回应`, `
 
 </details>
 
-Documentary review UTC: `2026-11-26T05:04:44+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

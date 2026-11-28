@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-28T12:30:49+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "计数存在恰当所计数者已定，判定程序的标记就是计数；计数之间的普查不用可判定性。",
     "en": "A count exists exactly where what it counts is decided, and a decision procedure's marks are the count; the census between counts needs no decidedness."
@@ -151,8 +151,8 @@
     "zh": "以作为关系的计数重述以判定程序标记计数的规律，使每条只在所计成员处取已定。"
   },
   "correspondence": {
-    "zh": "Ren 2026-10-11：“give me more context, but i intuitively feel decidability is too dualist, also proved solutions and their pro/cons”，并以“please”接受 AI 的建议：可判定性局部化，不再是表示的承诺（零前提计划 §1.4 (b2)）。AI 的读法：“too dualist”读作强加给生成的是或否之分；“局部”读作只在所计数之处、作为该规律自己的条件。计数之间的规律对任何存在的计数成立，不要求它们存在；需要计数的陈述把已定写作条件，范围是所计数之处。",
-    "en": "Ren, 11 October 2026: “give me more context, but i intuitively feel decidability is too dualist, also proved solutions and their pro/cons”, and “please” to the AI's suggestion that decidability be made local, no longer a commitment of the representation (zero-premise plan, section 1.4 (b2)). The AI's reading: “too dualist” is the yes/no split imposed on becoming; “local” is at the states counted only, as that law's own condition. The laws between counts hold of whatever counts exist, without asking that they exist; a statement that needs a count states decidedness as its condition, at what it counts."
+    "zh": "Ren 2026-10-11：“give me more context, but i intuitively feel decidability is too dualist, also proved solutions and their pro/cons”，并以“please”接受 AI 的建议：可判定性局部化，不再是表示的承诺（零前提计划 §1.4 (b2)）。此处的读法：“too dualist”读作强加给生成的是或否之分；“局部”读作只在所计数之处、作为该规律自己的条件。计数之间的规律对任何存在的计数成立，不要求它们存在；需要计数的陈述把已定写作条件，范围是所计数之处。",
+    "en": "Ren, 11 October 2026: “give me more context, but i intuitively feel decidability is too dualist, also proved solutions and their pro/cons”, and “please” to the AI's suggestion that decidability be made local, no longer a commitment of the representation (zero-premise plan, section 1.4 (b2)). The proposed reading: “too dualist” is the yes/no split imposed on becoming; “local” is at the states counted only, as that law's own condition. The laws between counts hold of whatever counts exist, without asking that they exist; a statement that needs a count states decidedness as its condition, at what it counts."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Decidedness.lean",
   "aliases": [

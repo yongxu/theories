@@ -49,13 +49,13 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- The continuation condition: Unrestricted sig, that from every standpoint the continuation of anything has significance at every step (boundary neutrality over the index (p, t, f)). It is a hypothesis of the theorems and is not proved here; reading “for anything, its continuation into the future has significance” as Unrestricted is an AI reading (D16).
+- The continuation condition: Unrestricted sig, that from every standpoint the continuation of anything has significance at every step (boundary neutrality over the index (p, t, f)). It is a hypothesis of the theorems and is not proved here; reading “for anything, its continuation into the future has significance” as Unrestricted is an interpretation (D16).
 - Correspondence: a claim's significance is read as that of some formation's continuation at some step (formation, step and reads); on readings that do not meet it the theorem says nothing.
 - On the frame of level paths, under the condition, the order that retains and adds what has significance meets C, and that order is widening (`Web.widens_iff_retains_adds`): that courses are ranked by it is taken, not a consequence of the condition alone; on a general frame C (`Comparison`) is a hypothesis where a theorem takes it.
 - Discrete steps, counted from step 0; natural-number levels, needs and amounts.
 - A part is a decided family (part : F → Bool).
 - Positive relevance read from significance (Frame.relevance) and A read on living content (articulatesLiving) are definitions; A remains a premise, only its reading changes. The audit's completeness comes from reading every occurrence of living significance, not from a Lean theorem; Lean gives the discharging lemmas and the transfer of the three periphery theorems the bridge imports.
-- Living significance is stated as a condition and follows as a theorem under the continuation condition; positive relevance is read from significance (Frame.relevance), and reading A on living content is an AI reading (D16).
+- Living significance is stated as a condition and follows as a theorem under the continuation condition; positive relevance is read from significance (Frame.relevance), and reading A on living content is an interpretation (D16).
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -91,7 +91,7 @@ The form of L under the continuation condition; stating the step of invariance f
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The condition's source is Ren's sentence “for anything, its continuation into the future has significance(doesn't have to be positive, we could argue as long as not harm), or continuation into the future needs to create more significance(being generative)”. Ren also wrote that a center and its boundary exist only within cognitive structure and dynamics, “so there isn't really who's continuation matters, which requires axiom”, and that “not harm” is “a phase transition with a clear boundary”. The reading (an AI argument, D16): the formation index reads “anything”, a formation's continuation at a step reads “its continuation into the future”, and the standpoint index reads “has significance” unqualified, with no center privileged; retaining reads “as long as not harm”, and adding reads “create more significance”. The names (Unrestricted, Retains, Adds, Preemption and others) are the AI's, chosen by Ren's naming standard. P44's reading (an AI argument, D16): positive relevance is read as the significance of realized living content, reading Ren's “doesn't have to be positive”: significance is not positive relevance, and what is positive is the living, 生生; where everything has significance, positive relevance must be read on living content, or A gives a reason for new content that is not living.
+The condition's source is Ren's sentence “for anything, its continuation into the future has significance(doesn't have to be positive, we could argue as long as not harm), or continuation into the future needs to create more significance(being generative)”. Ren also wrote that a center and its boundary exist only within cognitive structure and dynamics, “so there isn't really who's continuation matters, which requires axiom”, and that “not harm” is “a phase transition with a clear boundary”. The reading (an argument, D16): the formation index reads “anything”, a formation's continuation at a step reads “its continuation into the future”, and the standpoint index reads “has significance” unqualified, with no center privileged; retaining reads “as long as not harm”, and adding reads “create more significance”. The names (Unrestricted, Retains, Adds, Preemption and others) follow Ren's naming standard. P44's reading (an argument, D16): positive relevance is read as the significance of realized living content, reading Ren's “doesn't have to be positive”: significance is not positive relevance, and what is positive is the living, 生生; where everything has significance, positive relevance must be read on living content, or A gives a reason for new content that is not living.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -103,7 +103,7 @@ The condition's source is Ren's sentence “for anything, its continuation into 
 - **interpretive**: [living-significance-on-held-lives](living-significance-on-held-lives.md). There living significance on held lives is exactly self-significance at every standpoint with standpoint neutrality (the reading of section 6.2: self-significance as wanting, standpoint neutrality as the premise); here the continuation condition is stronger and gives self-significance at every standpoint and standpoint neutrality, so that reading is here a consequence.
   - Output: The equivalence of living significance with self-significance at every standpoint and standpoint neutrality.
   - Input: Under the continuation condition both sides of the equivalence hold.
-  - Preserved conditions: Holding; the reading of section 6.2 is an AI reading (D11). [THE-THEORY-OF-BECOMING.md](../../history/THE-THEORY-OF-BECOMING.md)
+  - Preserved conditions: Holding; the reading of section 6.2 is an interpretation (D11). [THE-THEORY-OF-BECOMING.md](../../history/THE-THEORY-OF-BECOMING.md)
 - **application**: [becoming-stepwise-reading](becoming-stepwise-reading.md). The stepwise reading (Web.valuation: an event active and not undermining is living) is one reading on which the continuation condition yields living significance; significance_undetermined is stated on it.
   - Output: The stepwise valuation.
   - Input: Under the continuation condition living significance holds on it; without significance it fails.
@@ -227,4 +227,4 @@ Aliases: `Becoming.Unrestricted`, `Becoming.bounded`, `Becoming.bounded_rival`, 
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

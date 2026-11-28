@@ -58,7 +58,7 @@ Build the Foata normal form of layers of unjoined exchanges taken together, norm
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The partial order of exchanges as an object, and the converse, following Ren's “move towards 100%” of 12 October 2026. Reading (an AI reading, D30): given a footprint, what the laws need is the partial order of joined exchanges, not a sequence of steps; this is Mazurkiewicz's trace theorem with footprints as the independence relation.
+The partial order of exchanges as an object, and the converse, following Ren's “move towards 100%” of 12 October 2026. Reading (D30): given a footprint, what the laws need is the partial order of joined exchanges, not a sequence of steps; this is Mazurkiewicz's trace theorem with footprints as the independence relation.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -115,4 +115,4 @@ Aliases: `Becoming.Footprinted.Joined`, `Becoming.Footprinted.Precedes`, `Becomi
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "In the Mathlib periphery over ℝ, exponential policy inertia, finite-distribution stochastic delay shocks, pseudo-metric LaxSim contraction tubes, and linear-FA feature leakage quantifiably tighten safety margins and couple into core PacedStock, MultiScaleViability, and AdaptiveLoops theorems."
   },
@@ -108,7 +108,7 @@
     "en": "Bind Phase 2 CPU empirical stress tests directly against L4 periphery theorems in the alignment map."
   },
   "correspondence": {
-    "en": "Reading (AI-written): formalizes in Mathlib ℝ the exact quantitative penalties (inertia headroom, heavy-tail/binomial delay variance, metric contraction radius, and feature-leakage aliasing lag) observed in continuous/stochastic neural testbeds."
+    "en": "Reading: formalizes in Mathlib ℝ the exact quantitative penalties (inertia headroom, heavy-tail/binomial delay variance, metric contraction radius, and feature-leakage aliasing lag) observed in continuous/stochastic neural testbeds."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/AlignmentReals.lean",
   "aliases": [

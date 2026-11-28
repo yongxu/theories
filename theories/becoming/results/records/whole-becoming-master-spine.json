@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T14:00:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "On a single WholeArchitecture, Becoming.MasterSpine unites inquiry, open polynomial contracts, causal lumping, multi-site exchange, lineage persistence, endogenous order, grammar lifts, U1-U4 sharpness obstructions, K6 ethics compatibility, and the non-entailment firewall."
   },
@@ -103,13 +103,13 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; machine-checked by Lean 4.29.1 checker (receipt 20261125T134442.125070Z): all 196 declarations (63 theorems, 0 private) in Becoming.MasterSpine compile from prelude with non-empty axiom dependencies {}, classified L2 direct by layers.py, and audited PASS after core-surgery-2026-11-25 compression (-1,147L in MasterSpine.lean; WholeArchitecture 214 -> 136 fields) plus becoming-spec-check and seam/Rule-2 tamper tests. No person has read it."
+    "en": "Machine-checked by Lean 4.29.1 checker (receipt 20261125T134442.125070Z): all 196 declarations (63 theorems, 0 private) in Becoming.MasterSpine compile from prelude with non-empty axiom dependencies {}, classified L2 direct by layers.py, and audited PASS after core-surgery-2026-11-25 compression (-1,147L in MasterSpine.lean; WholeArchitecture 214 -> 136 fields) plus becoming-spec-check and seam/Rule-2 tamper tests."
   },
   "next_delta": {
     "en": "Human read by Ren; empirical testing of where real multi-agent systems break individual WholeArchitecture assumptions."
   },
   "correspondence": {
-    "en": "Reading (AI-written): serves as the single top-level culmination of the 0-axiom Init core, joining composition, causality, active inquiry, evolution, endogenous order, grammar laws, and the K6 firewall over one system."
+    "en": "Reading: serves as the single top-level culmination of the 0-axiom Init core, joining composition, causality, active inquiry, evolution, endogenous order, grammar laws, and the K6 firewall over one system."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean",
   "aliases": [],

@@ -4,7 +4,7 @@
 
 [Home](../../README.md) · [中文](WISDOM-KERNEL.zh.md) · [Pure Math `KERNEL`](KERNEL.md) · [`DAOLI-ROSETTA`](DAOLI-ROSETTA.md) · [`BREAKAGE-ATLAS`](BREAKAGE-ATLAS.md) · [Map of Wisdom](THE-MAP-OF-WISDOM.md)
 
-> **AI auto-compiled from `wisdom-ir.json` (hard CI ceiling: `<= 1,200` tokens).** Authority order: Tier 1 = verified Lean 4 signature -> Tier 2 = Controlled EN/ZH premises -> Tier 3 = non-canonical Classical Chinese crest (lexical modal check only).
+> Which changes can affect a decision, and when is there still time to act? Each row points to a theorem. The Lean declaration gives its exact premises, the English and Chinese statements explain them, and the Classical Chinese line serves as a mnemonic.
 
 ## 3 Strata + 2 Firewalls + 1 Orthogonal Plane
 

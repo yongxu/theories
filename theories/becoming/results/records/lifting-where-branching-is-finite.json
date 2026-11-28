@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-16T18:25:05+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "对每个有限分支的过程：所达深度已定；有每个长度进程的配置不能没有同样的后继；有之由 EitherThroughout 给出，对每个这样的过程要求时恰是此原则；选取给出运行。",
     "en": "For every finitely branching process: the depth reached is decided; a configuration with courses of every length cannot fail to have a successor with them; it has one given EitherThroughout, exactly that principle asked of every such process; and a selection gives a run."
@@ -158,8 +158,8 @@
     "en": "An independent review."
   },
   "correspondence": {
-    "zh": "Ren 2026-10-16 对 I4 归类表选择“Closest gaps first”。归类表把 FiniteBranching 读作待接入的律：Becoming.Lasting 陈述了每个可容许进程都留下（Lasts、kernel_iff_lasts），未陈述某段进程延续。本结果陈述它，FiniteBranching 的提升是一个动作的过程的实例，其经典步分别是 EitherThroughout 与选取。读法（AI 的，Ren 2026-10-16 已取，2026-10-18 确认，DELEGATED-CHOICES D43）：有每个长度的进程尚不是一段延续的进程；有限分支处二者之间所隔的，恰是在两支之间知道哪一支处处延续（AI 的注：这是对一个有每个长度进程的后继而言；提升为整个运行还需要选取）。有限的情形即 König 引理（1927）；构造地，弱 König 引理等价于较弱的有限全知原则（Ishihara 1990；Bridges 与 Richman 1987）。",
-    "en": "Ren, 16 October 2026, chose “Closest gaps first” on the I4 classification table. The table read FiniteBranching as a join candidate: Becoming.Lasting stated that every admissible course stays (Lasts, kernel_iff_lasts), not that some course goes on. This result states it, with FiniteBranching's lifting as the instance of the process with one move; its classical steps are EitherThroughout and a selection. Readings (the AI's, which Ren took on 16 October 2026 and confirmed on 18 October 2026, DELEGATED-CHOICES D43): courses of every length are not yet one course going on; where branching is finite, what lies between them is exactly knowing which of two branches goes on throughout (the AI's note: that is for one successor with courses of every length; lifting to a whole run takes a selection as well). The finite case is König's lemma (1927); constructively, weak König's lemma is equivalent to the lesser limited principle of omniscience (Ishihara 1990; Bridges and Richman 1987)."
+    "zh": "Ren 2026-10-16 对 I4 归类表选择“Closest gaps first”。归类表把 FiniteBranching 读作待接入的律：Becoming.Lasting 陈述了每个可容许进程都留下（Lasts、kernel_iff_lasts），未陈述某段进程延续。本结果陈述它，FiniteBranching 的提升是一个动作的过程的实例，其经典步分别是 EitherThroughout 与选取。读法（Ren 2026-10-16 已取，2026-10-18 确认，DELEGATED-CHOICES D43）：有每个长度的进程尚不是一段延续的进程；有限分支处二者之间所隔的，恰是在两支之间知道哪一支处处延续（AI 的注：这是对一个有每个长度进程的后继而言；提升为整个运行还需要选取）。有限的情形即 König 引理（1927）；构造地，弱 König 引理等价于较弱的有限全知原则（Ishihara 1990；Bridges 与 Richman 1987）。",
+    "en": "Ren, 16 October 2026, chose “Closest gaps first” on the I4 classification table. The table read FiniteBranching as a join candidate: Becoming.Lasting stated that every admissible course stays (Lasts, kernel_iff_lasts), not that some course goes on. This result states it, with FiniteBranching's lifting as the instance of the process with one move; its classical steps are EitherThroughout and a selection. Readings (which Ren took on 16 October 2026 and confirmed on 18 October 2026, DELEGATED-CHOICES D43): courses of every length are not yet one course going on; where branching is finite, what lies between them is exactly knowing which of two branches goes on throughout (the AI's note: that is for one successor with courses of every length; lifting to a whole run takes a selection as well). The finite case is König's lemma (1927); constructively, weak König's lemma is equivalent to the lesser limited principle of omniscience (Ishihara 1990; Bridges and Richman 1987)."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Lasting.lean",
   "aliases": [

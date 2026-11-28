@@ -57,7 +57,7 @@ Mixing between groups; how groups and their couplings form; a tighter family law
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Metapopulation dynamics (Levins 1969; Hanski 1998): patches go extinct apart and are recolonized, so persistence is the network's, and a patch read alone can look sustained while the network is in deficit; group selection requires groups that differ in their fate (Wilson and Sober 1994), which coupled groups do not. Readings (the AI's): coupling, not sharing one condition, is what makes groups end together; a commons is a family, not a single pool.
+Metapopulation dynamics (Levins 1969; Hanski 1998): patches go extinct apart and are recolonized, so persistence is the network's, and a patch read alone can look sustained while the network is in deficit; group selection requires groups that differ in their fate (Wilson and Sober 1994), which coupled groups do not. Readings: coupling, not sharing one condition, is what makes groups end together; a commons is a family, not a single pool.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -99,4 +99,4 @@ Aliases: `groups whose conditions are coupled`, `条件相互耦合的组`, `cou
 
 </details>
 
-Documentary review UTC: `2026-10-20T13:23:10+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

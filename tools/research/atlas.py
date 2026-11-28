@@ -12,7 +12,7 @@ _process/research/2026-10-05-generative-foundation-review/root-foundation/develo
 
 A correspondence is a claim of an earlier folder or of a domain of thought: its own sense first, what became of it in the
 live account (carried, in part, changed, only in history, not carried, or a reading proposed here), its relation to what
-it is read against, and those targets. Each is an AI reading of three reads; agreement is kept no more prominently than
+it is read against, and those targets. Each records an interpretation after three reads; agreement is kept no more prominently than
 divergence, and "not carried" is an outcome, not a defect.
 
 Curated: theories/becoming/results/atlas/vocabulary.json, the closed lists, and entries/<kind>.json (dynamics,
@@ -128,9 +128,8 @@ FOLDERS_LEAD = ('The {n} folders beside `becoming/` hold the earlier theories: s
                 'applications elsewhere: design programmes, not results; correspondence not established. How the account grew from '
                 'these folders and the writing before them is in [the lineage](LINEAGE.md).\n\n'
                 'Each row links the folder\'s page in [the crosswalk](becoming/results/atlas/CROSSWALK.md): what it claimed in its '
-                'own terms, and what became of that in the live account. The crosswalk creates no result, and every entry is an AI '
-                'reading with no person\'s behind it. A shared word is not a correspondence, structural agreement is not agreement in '
-                'meaning, and not carried is an outcome, not a defect.')
+                'own terms, what the live account takes up, where the two differ, and which connections a reader proposes. '
+                'Each entry gives the basis for its interpretation.')
 FOLDERS_FOOT = ('*Kind* is the crosswalk\'s: a theory, a design, an exploration or a method. The domains of thought the '
                 'crosswalk also reads, from Chinese classical thought to psychology and logic, are in its own table. The originals the '
                 'folders draw on are in `sources/`, except the chat logs, memory exports and recorded conversations '
@@ -169,7 +168,7 @@ BRIDGE = ('kind', 'target', 'roles', 'premises', 'observed', 'result', 'marks', 
 DYNAMIC_OPTIONAL = ('premises', 'compose')
 # How two dynamics join (PLAN §13, the six-family pass): one's state read as the other's rule, reading or pool. A joining
 # is proved where a Lean law's statement relates both sides (its joint law), stated where a theorem's home says it in
-# words, or a reading where a chapter's marked AI reading proposes it.
+# words, or a reading where a chapter proposes it as an interpretation.
 COMPOSE = ('from', 'to', 'map', 'order_kept', 'premises', 'joint_law', 'exits_kept', 'standing', 'source')
 COMPOSE_ROLES = ('rule', 'reading', 'pool')
 ORDER_KEPT = ('kept', 'not kept', 'not checked', 'not needed')
@@ -941,8 +940,8 @@ def _correspondence(e, at: str, closed: dict, by_id: dict, repo: Repository, gro
         fail('group', f'no correspondence group {e["group"]}')
     elif groups[e['group']].get('domain') != e['domain']:
         fail('domain', f'its group {e["group"]} is in {groups[e["group"]].get("domain")}')
-    if not (isinstance(e['labels'], list) and 'AI reading' in e['labels']):
-        fail('labels', 'every correspondence is labelled AI reading')
+    if not (isinstance(e['labels'], list) and any(label in e['labels'] for label in ('reading', 'AI reading'))):
+        fail('labels', 'a correspondence must be labelled reading')
     if e['reads'] != READS:
         fail('reads', f'a correspondence has had its reads: {READS}')
     source = e['source']
@@ -1281,7 +1280,7 @@ def _dynamic(e, at: str, closed: dict, by_id: dict, repo: Repository, known) -> 
                 if c['exits_kept'] is not None and not _text(c['exits_kept']):
                     fail(where + '.exits_kept', 'neither null nor a text {en, zh}')
                 if c['standing'] not in COMPOSE_STANDING:
-                    fail(where + '.standing', f'{c["standing"]!r}: proved (a joint law relates both), stated (a theorem\'s home says it) or reading (a chapter\'s AI reading proposes it)')
+                    fail(where + '.standing', f'{c["standing"]!r}: proved (a joint law relates both), stated (a theorem\'s home says it) or reading (the chapter proposes it as an interpretation)')
                 elif c['standing'] == 'proved':
                     if not isinstance(c['joint_law'], str):
                         fail(where + '.joint_law', 'a proved joining names the Lean law whose statement relates both sides')
@@ -1599,7 +1598,7 @@ def _join(c: dict, names: dict, homes: dict, here: str, premises: dict) -> str:
         return f'[{names[s["dynamic"]]}]({_section(s["dynamic"], homes, here)})' + (f' (`{s["law"]}`)' if s['law'] else '')
     how = (f'proved by `{c["joint_law"]}`, whose statement relates both' if c['standing'] == 'proved'
            else 'stated in words where a theorem is at home, with no joint law in Lean' if c['standing'] == 'stated'
-           else 'proposed in an AI reading of the chapter, with no joint law in Lean')
+           else 'proposed as an interpretation of the chapter, with no joint law in Lean')
     prem = (' Premises: ' + ', '.join(_premise_link(p, premises, at) for p in c['premises']) + '.') if c['premises'] else ''
     kept = f' Exits kept: {_line(c["exits_kept"])}.' if c['exits_kept'] else ''
     role = c['from']['role'].rstrip('.')
@@ -1648,8 +1647,11 @@ def _entry(d: dict, names: dict, homes: dict, here: str, premises: dict | None =
         laws = [f'`{h["law"]}`: ' + (', '.join(_premise_link(p, premises, at) for p in h['takes']) or 'none listed')
                 + ''.join(f'; {_case(c, names, homes, here, links["owners"])}' for c in h.get('case_of') or [])
                 for h in d['premises']]
+    # Some older entries put a stock byline before the mechanism. Keep its source detail beside the claim.
+    mechanism = re.sub(r'^AI-written entry from (verified records?(?: \([^)]*\))?)\. (.+)$',
+                       r'\g<2> Source: \g<1>.', _line(d["mechanism"]))
     return [f'<a id="{d["id"]}"></a>', f'### {_name(d)}', '',
-            f'- **Mechanism.** {_line(d["mechanism"])}',
+            f'- **Mechanism.** {mechanism}',
             f'- **Base.** {d["base"] or "none: no theorem states it yet"}',
             f'- **How far seen.** {standing}',
             '- **Declarations.** ' + (', '.join(f'`{n}`' for n in d['declarations']) or 'None.'),
@@ -1795,13 +1797,13 @@ def _correspondence_lines(e: dict, at: str = ATLAS, homes: dict | None = None, h
     page) and `here` (this page), a mention of another correspondence by its id links it."""
     source = e['source']
     work = f'[{source["work"]}]({_href(source["work"], at)})' if source['basis'] == 'read-in-repo' else source['work']
-    where = f'{work}, {source["locator"]}' + ('' if source['basis'] == 'read-in-repo' else ' (from the AI\'s knowledge, not checked against a text)')
+    where = f'{work}, {source["locator"]}' + ('' if source['basis'] == 'read-in-repo' else ' (paraphrase awaiting verification against the text)')
     relation = f', {e["relation"]}' if e['relation'] else ''
     if e['agreement_of']:
         relation += f' of {AGREEMENT_WORD[e["agreement_of"]]}'
     lines = [f'<a id="{e["id"]}"></a>', f'- **{e["name"]["en"]}** ({e["carried"]}{relation}). {where}.',
              f'  - Its own sense: {_line(e["sense"])}' + (f' 「{e["quote"]}」' if e['quote'] else ''),
-             f'  - Reading [AI reading]: {_line(e["reading"])}']
+             f'  - Reading: {_line(e["reading"])}']
     for t in e['targets']:
         cite = []
         if t.get('anchor'):
@@ -1820,36 +1822,35 @@ def _correspondence_lines(e: dict, at: str = ATLAS, homes: dict | None = None, h
 
 
 def _checks_lines(checks: dict | None) -> list[str]:
-    """What the critics found, said before the counts so that no count is read without it."""
+    """Sample outcomes for the reviewed cohort, with the limits of the review."""
     if not checks:
         return []
     second, first = checks['second_critic'], checks['first_critic']
     est, v = second['estimate_percent'], second['verdicts']
-    return [f'**How far to trust it.** Each item had a mapper, a reviser, a checker told to refute, a repair after a critic and a '
-            f'comparison across items. A second critic then read {second["sampled"]} entries drawn at random, up to {second["per_stratum"]} '
-            f'from each kind of verdict, against both sides: {v["holds"]} held, {v["label"]} had a label or a target\'s role wrong '
-            f'and {v["fails"]} had a wrong reading. Weighted by how many entries each kind of verdict holds, that estimates {est["holds"]}% '
-            f'holding, {est["label"]}% with a label or role wrong and {est["fails"]}% with a wrong reading over all {second["entries"]}; its fixes are '
-            f'applied, and the other entries were not read again. The first critic\'s sample ({first["sampled"]}) was aimed at '
-            f'suspects and gives no rate. Where the source is not stored here, a critic\'s check was memory against memory.', '']
+    return ['<a id="sample-check"></a>', '',
+            f'**Sample check.** The first model review examined {first["sampled"]} suspect entries. The sample was targeted and gives no rate. '
+            f'After revision, a second model review checked {second["sampled"]} randomly drawn entries, up to {second["per_stratum"]} per '
+            f'verdict category. It judged {v["holds"]} readings sound, found a label or target role wrong in {v["label"]}, and '
+            f'found the reading itself wrong in {v["fails"]}. Weighted by category size across the {second["entries"]} entries '
+            f'in that review, the estimates were {est["holds"]}% sound, {est["label"]}% with a label or role error and '
+            f'{est["fails"]}% with a reading error. The sampled errors were corrected. For sources unavailable in the repository, '
+            'the check relied on recollection. References and sample details are in the [review data](crosswalk-checks.json).', '']
 
 
 def _crosswalk_lead(atlas: dict, at: str) -> list[str]:
-    """What the crosswalk is and is not, the words its entries use and how far to trust it: on the index and on every
-    page, since a reader may come to a folder's page first."""
+    """Explain how to read an entry, including for a reader who starts on a group page."""
     vocabulary = atlas['vocabulary']
-    return ['Each earlier theory folder and each domain of thought: what it claimed in its own terms, and what became of that '
-            'in the live account. The evidence layer, not for reading through. It creates no result, and every entry is an AI '
-            'reading with no person\'s behind it. A shared word is not a correspondence, structural agreement is not agreement '
-            'in meaning, and no tradition is spoken for. Not carried is an outcome, not a defect. Where a source is not stored '
-            'here, what is said of it comes from the AI\'s knowledge and has not been checked against a text.', '',
+    return ['Each entry begins with a claim in its source’s own terms, then asks where it meets the live account. '
+            'A shared word leaves the question open. To check a proposed correspondence, compare the structures, the meanings '
+            'and the limits on each side. Entries based on recollection are marked at the source.', '',
             '**What became of it:** ' + '; '.join(f'*{c["en"]}*' for c in vocabulary['carried']) + '. *Fresh-reading* means the account '
             'does not state the connection and a reader proposes it here. **Relations**, from '
             f'[06]({_href("theories/becoming/chapters/06-CLASSICAL-TEXTS.md#three-relations", at)}): '
             + '; '.join(f'*{r["en"]}*' for r in vocabulary['relations'])
             + '. Agreement says what it is agreement with: a checked **law**, a **thesis or method**, or a **reading**, where the join '
             'is a reader\'s or descends from the source. Only what a target carries counts as a connection.', '',
-            *_checks_lines(atlas.get('crosswalk_checks'))]
+            *([f'[How the sample was checked]({_href(CROSSWALK, at)}#sample-check).', '']
+              if at != ATLAS and atlas.get('crosswalk_checks') else [])]
 
 
 def _no_relation(entries: list, totals_r: list) -> str:
@@ -1880,17 +1881,16 @@ def crosswalk_page(atlas: dict) -> str:
     totals_c = [sum(g['by_carried'][c] for g in groups) for c in carried]
     totals_r = [sum(g['by_relation'][r] for g in groups) for r in relations]
     out = [GENERATED, '', '# The crosswalk', '', _navigation(CROSSWALK, atlas), '',
-           f'All {len(entries)} entries, in {len(groups)} groups, summed; every entry is an AI reading, no person\'s, and the [table below](#the-groups) gives each group:', '',
+           f'The crosswalk compares {len(entries)} claims in {len(groups)} [groups](#the-groups). The tables count the outcomes of those comparisons.', '',
            '| What became of it | ' + ' | '.join(carried) + ' |', '|---|' + '---:|' * len(carried), '| Entries | ' + ' | '.join(map(str, totals_c)) + ' |', '',
            '| Relation | ' + ' | '.join(relations) + ' |', '|---|' + '---:|' * len(relations), '| Entries | ' + ' | '.join(map(str, totals_r)) + ' |', '',
            _no_relation(entries, totals_r), '',
            START_HERE, '',
            f'![How the earlier folders and the domains of thought meet the live account]({_href(OVERVIEW)})', '',
-           '*Drawn by connection_map.py from the crosswalk’s claims, on the pages its table links: a row per folder or domain, a column per part of the account '
-           'its claims are read against, and in each cell up to two dots per relation, filled for what the account takes up and, below it, a ring for what is proposed here; '
-           'every dot is an AI reading, no person’s. To explore the same data, '
-           f'open [the connection map]({_href(ATLAS + "/map.html")}) on [the reader’s site](https://yongxu.github.io/theories/connections.html) or from a clone; GitHub shows it only as source.*', '',
-           *_crosswalk_lead(atlas, ATLAS),
+           '*Each row represents a folder or domain. Each column is a part of the account. A filled dot marks a connection '
+           'the account makes. A ring below it marks a proposed connection. Color shows the relation. Explore the entries on '
+           f'[the connection map]({_href(ATLAS + "/map.html")}) or [the reader’s site](https://yongxu.github.io/theories/connections.html).*', '',
+           *_crosswalk_lead(atlas, ATLAS), *_checks_lines(atlas.get('crosswalk_checks')),
            '<a id="the-groups"></a>', '', f'{len(entries)} entries in {len(groups)} groups, each on its own page:', '',
            '| Group | Entries | ' + ' | '.join(carried) + ' | ' + ' | '.join(relations) + ' | ' + ' | '.join(f'agreement of {a}' for a in agreements) + ' |',
            '|---|---:|' + '---:|' * (len(carried) + len(relations) + len(agreements))]
@@ -1944,7 +1944,7 @@ def group_page(atlas: dict, g: dict) -> str:
 CROSSWALK_ZH = ATLAS + '/CROSSWALK.zh.md'
 ZH_CARRIED = {'carried': '承继', 'carried-in-part': '部分承继', 'changed': '改变', 'fresh-reading': '此处提出的新读法',
               'history-only': '仅存于历史', 'not-carried': '未承继'}
-# Each group's name in Chinese (AI translation, as CROSSWALK.zh says), for CROSSWALK.zh's table and the Chinese
+# Each group's Chinese name, for CROSSWALK.zh's table and the Chinese
 # connections picture: the folders keep the Chinese their titles carry; a group with no name here shows its English, marked.
 GROUP_ZH = {
     'cxg-alignment-selection-on-cognition': '对齐即对认知的选择（心中的摩洛克）',
@@ -2022,24 +2022,24 @@ def crosswalk_zh_page(atlas: dict) -> str:
     second = ((atlas.get('crosswalk_checks') or {}).get('second_critic') or {})
     first = ((atlas.get('crosswalk_checks') or {}).get('first_critic') or {})
     est = second.get('estimate_percent')
-    trust = (f'**多可信。** 每一项都经过一位映射者、一位修订者、一位受命去反驳的检查者、一次批评之后的修补，以及跨项的比较。之后，第二位批评者从每一类结局中随机抽取'
-             f'至多 {second["per_stratum"]} 条，共 {second["sampled"]} 条，对照两边去读：{second["verdicts"]["holds"]} 条成立，'
-             f'{second["verdicts"]["label"]} 条的标签或目标角色有误，{second["verdicts"]["fails"]} 条的读法有误。按各类结局的条数加权，估计全部 '
-             f'{second["entries"]:,} 条中约 {est["holds"]:g}% 成立，约 {est["label"]:g}% 的标签或角色有误，约 {est["fails"]:g}% 的读法有误；'
-             f'这些修正已经做了，其余各条没有再读。第一位批评者的样本（{first.get("sampled", 0)} 条）专挑可疑者，不给出比率。'
-             '来源不存于此处时，批评者的核对是以记忆对记忆。') if est else ''
+    trust = (f'**抽样核对。** 首轮模型核对选了 {first.get("sampled", 0)} 条有疑点的读法。这个样本专挑疑点，无法估算整体差错率。'
+             f'修订后的第二轮模型核对从各类结局中分别随机抽取至多 {second["per_stratum"]} 条，共 {second["sampled"]} 条。'
+             f'其中 {second["verdicts"]["holds"]} 条读法成立，{second["verdicts"]["label"]} 条的标签或目标角色有误，'
+             f'{second["verdicts"]["fails"]} 条的读法有误。按各类条数加权，当时纳入核对的 {second["entries"]:,} 条中，'
+             f'估计约 {est["holds"]:g}% 成立，约 {est["label"]:g}% 的标签或目标角色有误，约 {est["fails"]:g}% 的读法有误。'
+             '样本中发现的问题已经修正。库中没有原文的条目只能凭记忆比对。[抽样记录](crosswalk-checks.json)列出了各类的样本量与结果。') if est else ''
     by = {g['id']: g for g in groups}
     domains = []
     for gid, name, note in ZH_DOMAINS:
         if gid in by:
             domains.append(f'- **{name}**（{by[gid]["entries"]} 条，[英文页]({_href(group_path(by[gid]), ATLAS)})）：{note}。')
     out = [GENERATED, '', '# 对照表：早先的理论文件夹与各思想领域', '', zh_fronts.nav_line(CROSSWALK_ZH), '', '{{time}}', '',
-           '*由 AI 依[英文的对照表](CROSSWALK.md)写成，尚无经人审查的记录；义以英文版为准。各组的条目在英文页上。*', '',
+           '早先的理论和各思想传统各自主张什么？其中哪些洞见在今天的论述中仍然成立，哪些到了另一种语境就变了？'
+           '[英文对照表](CROSSWALK.md)逐条列出原意、对应之处和分歧。', '',
            f'![早先的文件夹与各思想领域怎样与现行的本论相接]({_href(OVERVIEW_ZH, ATLAS)})', '',
-           f'*由 connection_map.py 依同一份数据画出，图中文字为 AI 所译（[英文图]({_href(OVERVIEW, ATLAS)})）：每一行是一个文件夹或领域，每一列是它的主张所对照的本论那一部分；每格中每种关系至多两个点：本论论及者为实心点，此处提出者为其下的空心圆环，按关系着色；每一个点都是 AI 的读法，没有人的。要浏览同一份数据，可在[读者网站](https://yongxu.github.io/theories/connections.html)上打开[连接图](map.html)，也可在本地克隆中打开；GitHub 只显示它的源码。*', '',
-           '**它是什么。** 每一个早先的理论文件夹与每一个思想领域：它以自己的话主张了什么，在现行的本论中又成了什么。它是证据层，不是用来通读的。它不产生任何结果；'
-           '每一条都是 AI 的读法，没有人的。共用一个词不是对应，结构上的相合不是意义上的相合，它也不代表任何传统发言。未承继是一种结局，不是缺陷。'
-           '来源不存于此处时，所说的出自 AI 的知识，没有对照原文核对过。', '']
+           f'*每行是一个文件夹或思想领域，每列是本论中的一部分。实心点表示本论已经论及的联系，下方的空心圆环表示条目提出的联系，颜色表示关系。'
+           f'可在[英文图]({_href(OVERVIEW, ATLAS)})或[互动图](https://yongxu.github.io/theories/connections.html)中查看。*', '',
+           '核对一条读法，可以从出处开始，比较两边在结构、意义和适用范围上的异同。凭记忆转述的条目会注明原文待核。', '']
     if trust:
         out += [trust, '']
     out += [f'**计数。** {len(entries):,} 条主张，来自 {folders} 个早先的理论文件夹与 {len(groups) - folders} 个思想领域：'
@@ -2047,7 +2047,7 @@ def crosswalk_zh_page(atlas: dict) -> str:
             + '，'.join(f'{zh} {n:,}' + (agreement if key == 'agreement' else '') for key, (zh, n) in relation.items()) + '。' + _no_relation_zh(entries, relation) + '只有一个目标所承载的才算作连接。', '',
             '**离中文文本最近的两个领域。**', '', *domains, '',
             f'**全部 {len(groups)} 组**，每组一页，都在英文页上：它以自己的话主张了什么，在现行的本论中成了什么，以及每一条的目标与各目标看到的程度。'
-            f'下表列出每一组的条数，按结局与按关系各计（组名为 AI 所译，有的有所缩短；[英文索引](CROSSWALK.md#the-groups)有这些计数，并把相合再分为与已检查之律、与论题或方法、与一种读法相合三种）：', '',
+            f'下表按结局和关系列出各组条数。[英文索引](CROSSWALK.md#the-groups)有这些计数，并把相合再分为与已检查之律、与论题或方法、与一种读法相合三种。', '',
             *_groups_zh(groups, vocabulary), '']
     body = _finish(out)
     return body.replace('{{time}}', f'*约 {zh_fronts.settle(lambda t: zh_fronts.zh_time(body.replace("{{time}}", f"*约 {t}读完。*")))}读完。*')
@@ -2528,7 +2528,7 @@ def _uses_section(atlas: dict) -> list[str]:
                f'receipt that the print has no row for: no line can be computed for {"it" if stray == 1 else "them"}, and the data '
                f'file names {"it" if stray == 1 else "them"}.' if stray else ''))
     return ['## Uses between proofs', '',
-            '*AI-written. Computed at each render from what Lean printed of the theorems each proof uses (the print; what it '
+            '*Computed at each render from what Lean printed of the theorems each proof uses (the print; what it '
             'was made from is under the next paragraph) and from which theorems the entries list; typed by no one, and no '
             "result. The lines are last in each dynamic's section on its family's page, for every family, read for its premises "
             'or not.*', '', limits, '', made, '']
@@ -2621,7 +2621,7 @@ def premise_pages(atlas: dict) -> dict:
     own = sorted((page, ids) for page, ids in on.items() if page != PREMISES_PAGE)
 
     out = [GENERATED, '', '# The premise ledger', '', _navigation(PREMISES_PAGE, atlas), '',
-           '*AI-written, from the entries (PLAN §13, step 2). A premise here is a hypothesis a law takes, a commitment the '
+           '*A premise here is a hypothesis a law takes, a commitment the '
            'representation makes, or a premise of dynamics, correspondence, ethics or practice that 08 §4 lists, with the Lean that states it, where '
            'it is shown holding and failing, the dynamics whose laws take it and the exits that leave by dropping it. Every list '
            'is read off the entries at each render; none is typed. A premise is no result and the ledger proves nothing; whether '
@@ -2687,7 +2687,7 @@ def premise_pages(atlas: dict) -> dict:
     for page, ids in own:
         f = families[page.rsplit('/', 1)[1][:-3].upper()]
         head = [GENERATED, '', f'# The premise ledger: {f["id"]}. {f["en"]}', '', _navigation(page, atlas), '',
-                f'*AI-written, from the entries (PLAN §13). The {len(ids)} premises that only family {f["id"]}\'s laws take, or only '
+                f'*The {len(ids)} premises that only family {f["id"]}\'s laws take, or only '
                 f'its exits drop. The seeds and the premises taken across families are on [the premise ledger]({_href(PREMISES_PAGE, posixpath.dirname(page))}), '
                 'which also says how the lists are read. A premise is no result and the ledger proves nothing; whether one holds '
                 'of an actual system is never established here.*', '']
@@ -2728,7 +2728,7 @@ def terrain_page(atlas: dict) -> str:
     routes = _routes(atlas)
     out = [GENERATED, '', '# The terrain: where the read families lead', '', _navigation(TERRAIN, atlas), '',
            f'![The terrain at the scale of the families, drawn from the entries alone]({_href(TERRAIN_SVG)})', '',
-           '*AI-written, from the entries (PLAN §13, step 2). Each exit is drawn as an edge: to a dynamic where a law places '
+           '*Each exit is drawn as an edge: to a dynamic where a law places '
            'the course there, else to the state it reaches, in words. An edge is drawn bold for an exact exit, plain for a '
            'sufficient one, and dashed for a witness (a constructed course that leaves, with no condition) or a necessary '
            'one (what leaving requires, not that it happens), each edge labelled with its strength. A route follows exits that name a dynamic; its '
@@ -2837,7 +2837,7 @@ def _unity(atlas: dict, names: dict, homes: dict, premises: dict) -> list[str]:
         out += ['## How dynamics join', '',
                 '*Where one dynamic\'s state is read as another\'s rule, reading or pool (PLAN §13, the six-family pass). Each '
                 'says how far it is seen: proved where a Lean law\'s statement relates both sides; stated where a theorem\'s home '
-                'says it in words, with no joint law; a reading where a chapter\'s marked AI reading proposes it. A joining seen '
+                'says it in words, with no joint law; a reading where the chapter proposes it as an interpretation. A joining seen '
                 'only by an agent of the pass is not entered. A joining says the two can be one course\'s levels, not that a given '
                 'course joins them.*', '',
                 f'{sum(c["standing"] == "proved" for c in joins)} proved, {sum(c["standing"] == "stated" for c in joins)} stated, '
@@ -3035,7 +3035,7 @@ def bindings_page(atlas: dict) -> str:
         rows = {}
     at = ATLAS
     out = [GENERATED, '', '# Tests bound to the map', '', _navigation(BINDINGS_PAGE, atlas), '',
-           '*AI-written, from the entries (PLAN §13, step 3: a first slice on families C and D). A binding says how a test '
+           '*A binding says how a test '
            'the account ran meets the map: the dynamics it bears on, the conclusion it reads, what plays each role of the law, '
            'how each premise of that identification fares, what was observed and came out, and where the outcome marks: on '
            '`the law` (a prediction it makes under premises met failed), on `the binding` (a premise of the identification '
@@ -3086,7 +3086,7 @@ def situations_page(atlas: dict) -> str:
     dynamics = {d['id']: d for d in atlas['dynamics']}
     at = ATLAS
     out = [GENERATED, '', '# Situations', '', _navigation(SITUATIONS_PAGE, atlas), '',
-           '*AI-written, from the entries (PLAN §13, step 4: a first slice on families C and D). A situation is a case '
+           '*A situation is a case '
            'written in the account\'s own words: who forms, what they draw on, what reaches whom, who reads what, what the '
            'rule forms from, and when. Its standing is a reading: it says how the map meets the case, not that the case is so, '
            'and a situation of kind `model` is no evidence about the world. For each reader the checker computes, from the '

@@ -56,7 +56,7 @@ The crux, now the whole of the de se question on the path: whether acting presup
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Read de se: where one's own class meets the path's two conditions, the net fixes the least such class, oneself with everything one's acts condition at any remove (the widest self of 07's table, least only among classes granted to hold one's effects: the net does not make them one's own), and what every such class reaches, that same downstream; which of them is one's own it does not fix, and nothing the line reaches turns on it. So, granted the regularity, the de se question on the path has nothing left but whether one's class holds one's effects; at an occurrence that conditions something other than itself, the identity, a self of one moment, meets the regularity and not that. The reading is the AI's.
+Read de se: where one's own class meets the path's two conditions, the net fixes the least such class, oneself with everything one's acts condition at any remove (the widest self of 07's table, least only among classes granted to hold one's effects: the net does not make them one's own), and what every such class reaches, that same downstream; which of them is one's own it does not fix, and nothing the line reaches turns on it. So, granted the regularity, the de se question on the path has nothing left but whether one's class holds one's effects; at an occurrence that conditions something other than itself, the identity, a self of one moment, meets the regularity and not that. This is a proposed reading.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -95,4 +95,4 @@ Aliases: `What the net fixes of one's own class`, `网于己之类所定者`, `B
 
 </details>
 
-Documentary review UTC: `2026-11-09T15:00:40+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

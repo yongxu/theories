@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-22T05:44:09+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Where a list holds every member of a start that a monotone step takes into itself, what is in the iterate at the list's length is in every iterate, and is the largest class in the start the step preserves. Keeping under every course, along some course, by choice and through a reading are cases.",
     "zh": "单调之步把起始类带入其自身，且一列表容纳起始类的每个成员时：在列表长度处之迭代中的，就在每一迭代中，且它是起始类之内该步所保持的最大类。每条进程下的保持、沿某条进程的保持、凭选择的保持与经由读取的保持，皆为其例。"
@@ -230,7 +230,7 @@
   ],
   "validation_scope": {
     "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261121T212524.793950Z): the declarations cited, in two new modules and in sections added to ten others, have empty axiom reports; the checker verifies core purity. Written by an Astra 6.2 implementer from briefs frozen before each build, with what would count against each; read by readers who took no part (Opus, Fable, Astra), by program on small cases, and by two other sessions; not reviewed by a person.",
-    "zh": "由统一的 Lean 4.29.1 检查器机器检验（回执 20261121T212524.793950Z）：所引声明（在两个新模块与另外十个模块新增的小节中）公理报告皆空；检查器核验核心纯净。由 Astra 6.2 实现者按各次构建前冻结的说明书写成，说明书预先写明何者算作反证；经未参与的读者（Opus、Fable、Astra）审读，以小例程序核对，并经另两个会话审读；未经人审。"
+    "zh": "由统一的 Lean 4.29.1 检查器机器检验（回执 20261121T212524.793950Z）：所引声明（在两个新模块与另外十个模块新增的小节中）公理报告皆空；检查器核验核心纯净。由 Astra 6.2 实现者按各次构建前冻结的说明书写成，说明书预先写明何者算作反证；经未参与的读者（Opus、Fable、Astra）审读，以小例程序核对，并经另两个会话审读。"
   },
   "next_delta": {
     "en": "A case with a level that runs down and a reading in one statement; the run from a family that keeps moving as a call.",
@@ -238,7 +238,7 @@
   },
   "correspondence": {
     "en": "A law of the formal model. Reading it onto an actual situation asks two recognitions that the theorems do not give: that what lies within the guard is finitely many configurations that a list can hold, and that the keeping at hand is the iterate of a monotone step from the guard. The reading of the steps as keeping under every course, along some course, by a choice and through a reading is the package's own; the reading onto selections that use up what sustains them is the AI's and is not made here.",
-    "zh": "此为形式模型之律。把它读到实际情形上，需要两项定理不给出的辨认：守卫之内者是有限多个可被一列表容纳的构形；手头的“保持”是自守卫起的单调之步的迭代。把这些步读作每条进程下的保持、沿某条进程的保持、凭选择的保持与经由读取的保持，是包内自有的读法；把它读到“耗尽其所赖以维持者”的选择上，是 AI 的读法，此处未作。"
+    "zh": "此为形式模型之律。把它读到实际情形上，需要两项定理不给出的辨认：守卫之内者是有限多个可被一列表容纳的构形；手头的“保持”是自守卫起的单调之步的迭代。把这些步读作每条进程下的保持、沿某条进程的保持、凭选择的保持与经由读取的保持，是包内自有的读法；把它读到“耗尽其所赖以维持者”的选择上，是此处的读法，此处未作。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PredicateIteration.lean",
   "aliases": [

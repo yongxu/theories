@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "算入不平衡，每个流都平衡；平衡恰是新增关系项闲置，两种表示逐步等价。",
     "en": "With the imbalance counted, every flow balances; balance is exactly the added relatum idle, and the two representations are equivalent step by step."
@@ -122,8 +122,8 @@
     "zh": "说明实际生成中新增关系项是什么（它的交换作为差读出，不是观察）；在读来更好之处把核心现有在 Flow.BalancesOn 上陈述的规律写成新增关系项在该家族上闲置（每条经 Flow.balancesOn_iff_idle 等价）。"
   },
   "correspondence": {
-    "en": "The construction counts the imbalance as a relatum and first proves it a representation equivalent to the current one. Its provenance: Ren's “please” of 11 October 2026 to the AI's suggestion of that order, for a re-founding the zero-premise plan proposed, and his “please, finish all” of 14 October 2026 to the relation-first re-founding, which adopts it. An AI reading: with the imbalance counted, balance is a property of the representation, and what it said of a world is said instead by the inactivity of one relatum. The laws of the core keep Flow.BalancesOn as a local hypothesis; the equivalence of representations makes reading it as the added relatum idle lossless.",
-    "zh": "构造把不平衡算作关系项，并先证明它是与现行表示等价的表示。来源：Ren 2026-10-11 以“please”接受 AI 的这一次序的建议（零前提计划提出的一项重新奠定），以及 Ren 2026-10-14 对关系优先的重新奠定所说的“please, finish all”，该奠定采用了它。AI 的读法：算入不平衡后，平衡是表示的性质，它对世界所说的改由一个关系项的不活跃来说。核心的规律仍以 Flow.BalancesOn 为局部假设；表示之间的等价使把它读作新增关系项闲置不失信息。"
+    "en": "The construction counts the imbalance as a relatum and first proves it a representation equivalent to the current one. Its provenance: Ren's “please” of 11 October 2026 to the AI's suggestion of that order, for a re-founding the zero-premise plan proposed, and his “please, finish all” of 14 October 2026 to the relation-first re-founding, which adopts it. An interpretation: with the imbalance counted, balance is a property of the representation, and what it said of a world is said instead by the inactivity of one relatum. The laws of the core keep Flow.BalancesOn as a local hypothesis; the equivalence of representations makes reading it as the added relatum idle lossless.",
+    "zh": "构造把不平衡算作关系项，并先证明它是与现行表示等价的表示。来源：Ren 2026-10-11 以“please”接受 AI 的这一次序的建议（零前提计划提出的一项重新奠定），以及 Ren 2026-10-14 对关系优先的重新奠定所说的“please, finish all”，该奠定采用了它。此处的读法：算入不平衡后，平衡是表示的性质，它对世界所说的改由一个关系项的不活跃来说。核心的规律仍以 Flow.BalancesOn 为局部假设；表示之间的等价使把它读作新增关系项闲置不失信息。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Imbalance.lean",
   "aliases": [

@@ -74,7 +74,7 @@ How scope and order form within the dynamics, as dynamics connected to the rest 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren asked on 11 October 2026: “can we reduce is "for anything, its continuation into the future leads to more futures(flourishes/plurality) from generatively" - so we can be like "these are space where generatively happens", which allows us to derive everything without axiom?”. The AI's reading: widening reads “leads to more futures”, possibilities being what can form next; what can form now is the generative space, and where a part widens it is the region Ren's sentence names (D22, revised). “Flourishes/plurality” is read by widening (an AI reading), plurality an aspect not yet measured; widening compares what can form; 生生 is read since 9 November 2026 as the continuation of life, not as widening (D1). The condition fixes which admissions count; widening, which on a finite listing every additive weighting counting each listed item above zero ranks higher, compares them, and a result ranking by it takes C (an AI reading).
+Ren asked on 11 October 2026: “can we reduce is "for anything, its continuation into the future leads to more futures(flourishes/plurality) from generatively" - so we can be like "these are space where generatively happens", which allows us to derive everything without axiom?”. The proposed reading: widening reads “leads to more futures”, possibilities being what can form next; what can form now is the generative space, and where a part widens it is the region Ren's sentence names (D22, revised). “Flourishes/plurality” is read by widening (an interpretation), plurality an aspect not yet measured; widening compares what can form; 生生 is read since 9 November 2026 as the continuation of life, not as widening (D1). The condition fixes which admissions count; widening, which on a finite listing every additive weighting counting each listed item above zero ranks higher, compares them, and a result ranking by it takes C (an interpretation).
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -150,4 +150,4 @@ Aliases: `Comparison C read as widening`, `读作扩大的比较 C`, `Becoming.W
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

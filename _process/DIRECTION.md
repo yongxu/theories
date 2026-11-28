@@ -1,7 +1,5 @@
 # The direction
 
-*AI-written live front (upgraded 28 November 2026 to **3 Strata + 2 Firewalls + 1 Orthogonal Plane** atop the Level-1 Dual-Core convergence on Ren's authorization, [Level-1 Dual-Core & 3-Strata master plan](../sources/15-codex-theory-conversations/2026-11-28-level1-dual-core-master-plan.md) · [world position](../sources/15-codex-theory-conversations/2026-11-28-world-position-mapping-daoli-wisdom.md) · [doorplates & four faces](../sources/15-codex-theory-conversations/2026-11-28-wisdom-daoli-doorplates-and-four-faces.md), building on the 27 November reorientation, [his words](../sources/15-codex-theory-conversations/2026-11-27-true-objectives-and-front-reorientation.md); held loosely). Prior verbatim direction snapshots stand in [before 3-Strata upgrade (28 Nov four faces)](history/direction/DIRECTION-2026-11-28-four-faces.md) and [the earlier dated archive](history/direction/2026-11-15_to_2026-11-23.md). Read [AGENTS.md](../AGENTS.md) for the rules.*
-
 <a id="where-we-are-heading"></a>
 ## Where we are heading — 3 Strata + 2 Firewalls + 1 Orthogonal Plane
 
@@ -59,3 +57,7 @@ Every milestone must advance one of the strata cleanly without blurring the two 
 - **Empirical & deep-learning transfer (Firewall 1):** How cleanly finite-support priors, star-cocoercivity, and public-monitoring hypotheses transfer to overparameterized deep RLHF learners and real-world human institutions under correlated drift and non-Markovian shocks.
 - **Equilibrium selection across Firewall 2:** `APSSelfGeneration` proves cooperative equilibria can be self-generating without a guardian at or above the patience threshold, while all-defect stays in the 2-player `k = 1` set for every allowed `δ` and coexists with cooperation at/above the threshold (`coexistence_preserves_not_entails`); what real institutional and training-loop designs steer trajectories into cooperative basins without smuggling values into dynamics.
 - **Cross-substrate universality limits:** General mixed-state quantum no-broadcasting (Barnum et al., outside `PureMarginalFactorization`'s pure-state scope) and extensions beyond finite-dimensional Type I algebras (e.g., JRS rotated Petz / Umegaki DPI once Mathlib supports Lieb/CFC).
+
+## Direction history
+
+*Revised on 28 November 2026 to **3 Strata + 2 Firewalls + 1 Orthogonal Plane**. See the [Level-1 Dual-Core & 3-Strata master plan](../sources/15-codex-theory-conversations/2026-11-28-level1-dual-core-master-plan.md) · [world position](../sources/15-codex-theory-conversations/2026-11-28-world-position-mapping-daoli-wisdom.md) · [doorplates & four faces](../sources/15-codex-theory-conversations/2026-11-28-wisdom-daoli-doorplates-and-four-faces.md), building on the 27 November reorientation, [27 November direction](../sources/15-codex-theory-conversations/2026-11-27-true-objectives-and-front-reorientation.md). Prior verbatim direction snapshots stand in [before 3-Strata upgrade (28 Nov four faces)](history/direction/DIRECTION-2026-11-28-four-faces.md) and [the earlier dated archive](history/direction/2026-11-15_to_2026-11-23.md). Read [AGENTS.md](../AGENTS.md) for the rules.*

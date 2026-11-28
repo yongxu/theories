@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-24T04:02:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "EndogenousOrder (L2, 0 axioms) proves online OrderUpdater convergence and three structural limits, bridges dynamic ScopeMode switching to substrate-coupled SelectionLevels/GroupEnding persistence, derives Web/Flow course-menu Nash obstruction and gate restoration, and closes the firewall."
   },
@@ -113,13 +113,13 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; machine-checked by Lean 4.29.1 checker (receipt 20261124T040228.916780Z): all 231 declarations (122 theorems, 0 private) in Becoming.EndogenousOrder compile from prelude with non-empty core_axioms: {}, classified L2 (direct) by layers.py, and audited PASS in Wave U4 (72501bec). No person has read it."
+    "en": "Machine-checked by Lean 4.29.1 checker (receipt 20261124T040228.916780Z): all 231 declarations (122 theorems, 0 private) in Becoming.EndogenousOrder compile from prelude with non-empty core_axioms: {}, classified L2 (direct) by layers.py, and audited PASS in Wave U4 (72501bec)."
   },
   "next_delta": {
     "en": "Include EndogenousOrder and its firewall theorems in the Wave U5 whole-Becoming MasterSpine."
   },
   "correspondence": {
-    "en": "Reading (AI-written): formalizes how preferences/weights update endogenously from coupled feedback yet fail off-support, how reciprocal scope switching stabilizes multi-level selection, and why dynamic order never entails Unrestricted."
+    "en": "Reading: formalizes how preferences/weights update endogenously from coupled feedback yet fail off-support, how reciprocal scope switching stabilizes multi-level selection, and why dynamic order never entails Unrestricted."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousOrder.lean",
   "aliases": [

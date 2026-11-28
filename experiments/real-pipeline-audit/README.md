@@ -1,10 +1,10 @@
 # Real-Pipeline Alignment Audit (`experiments/real-pipeline-audit/`)
 
-*AI-written (27 November 2026). Pure Python 3 standard library only, `-B -O` and `-I` safe, zero network calls.*
+The audit runs offline with the Python 3 standard library and supports `-B -O` and `-I`.
 
 ## What this is (Objective #2: Real guidance for AI alignment & escaping the meta-attractor)
 
-This suite moves [`experiments/guarded-alignment-runtime/`](../guarded-alignment-runtime/) off AI-authored toy boolean flag specs onto **real on-disk empirical archives and real repository governance ledgers**, importing `guarded_alignment.trajectory_audit` and `guarded_alignment.proposal_audit` strictly read-only (`sys.dont_write_bytecode = True`).
+This suite applies the [guarded alignment runtime](../guarded-alignment-runtime/) to **empirical archives and repository governance ledgers** on disk. It imports `guarded_alignment.trajectory_audit` and `guarded_alignment.proposal_audit` read-only (`sys.dont_write_bytecode = True`).
 
 1. **Retrospective Empirical Archive Oversight ([`archive_oversight_audit.py`](archive_oversight_audit.py)):**
    Audits all three completed empirical alignment archives via `trajectory_audit.evaluate_trajectory_spec`:

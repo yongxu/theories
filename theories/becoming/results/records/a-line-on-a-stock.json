@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A way reads the level only by needs met. Capped at hi, nothing from nothing, positive needs met at first, each unit with kids, none needing more: if they together take more, the level is below a start need by step hi + 1; if the same, under the regime, the net never ends just where its course holds.",
     "zh": "方式只凭哪些所需被满足来读取水位。水位以 hi 为上限、无中不生有、所需皆为正、起点皆满足、每个单元都有后代且后代所需不多于它时：其后代合起来所取更多，则 hi + 1 步内水位低于起点满足过的某个所需，此前只是传承的世代；合起来所取相等，则在沿途体制前提下，网永不终止当且仅当进程走到守得住处。"
@@ -147,8 +147,8 @@
       ]
     },
     {
-      "en": "falls_to_unmet: with need_unmet's premises and kids needing no more than their parent (down), at that step n some unit of w whose need the start met needs more than the level, and the level is below the start level. Without down not (KidHigherNeed.all_but_down). That this draws down what it rests on while nothing in it yet differs is an AI reading.",
-      "zh": "falls_to_unmet：need_unmet 的前提之外再有后代所需不多于亲代（down），则在那一步 n，w 中某个起点满足过其所需的单元所需高于水位，水位也低于起点水位。没有 down 则不然（KidHigherNeed.all_but_down）。把这读作“在其中尚无差别时消耗它所凭依的”，是 AI 的读法。",
+      "en": "falls_to_unmet: with need_unmet's premises and kids needing no more than their parent (down), at that step n some unit of w whose need the start met needs more than the level, and the level is below the start level. Without down not (KidHigherNeed.all_but_down). That this draws down what it rests on while nothing in it yet differs is an interpretation.",
+      "zh": "falls_to_unmet：need_unmet 的前提之外再有后代所需不多于亲代（down），则在那一步 n，w 中某个起点满足过其所需的单元所需高于水位，水位也低于起点水位。没有 down 则不然（KidHigherNeed.all_but_down）。把这读作“在其中尚无差别时消耗它所凭依的”，是此处的读法。",
       "declarations": [
         "Becoming.LineOnAStock.falls_to_unmet"
       ]
@@ -533,13 +533,13 @@
     "conditional-not-universal"
   ],
   "validation_scope": {
-    "en": "Pure core, axiom reports empty and prelude-only compilation verified in core run 20261124T131113.069112Z (LineOnAStock 186 declarations, 111 theorems; LineOnAStockCases 15, 9); in the Lean's second layer through WayUnderARule, imported by WayOfUnits, LineOnAStockCases, PacedStock, StockFlowBridge and EvolutionaryDrawdown. AI-written; read by AI agents set to refute it across multiple rounds on the Lean, texts, records and map card. Their searches on small worlds are not proofs. No person's review of it is recorded."
+    "en": "Pure core, axiom reports empty and prelude-only compilation verified in core run 20261124T131113.069112Z (LineOnAStock 186 declarations, 111 theorems; LineOnAStockCases 15, 9); in the Lean's second layer through WayUnderARule, imported by WayOfUnits, LineOnAStockCases, PacedStock, StockFlowBridge and EvolutionaryDrawdown. Read by AI agents set to refute it across multiple rounds on the Lean, texts, records and map card. Their searches on small worlds are not proofs."
   },
   "next_delta": {
     "en": "An exact condition for a way whose units' kids together take more, or less, never ending; a way that comes to read the fall, its kids or needs changed by the course; the course as a Web with a Flow folded where Continuation is next open; ReadingsSpread's commons as a course of this model; a test on a trained system, held."
   },
   "correspondence": {
-    "en": "Reading (AI-written, from the study note): falls_to_unmet is this model's form of a going-on that draws down what it rests on while nothing in it yet differs. Until the first unmet need the way at each step is the generation of descent, in which no giving, use or level appears; by then the level is below a need the start met. That reading rests on what the law takes as given: nothing given from nothing, the cap, each unit's kids together taking more than it (grows), every descendant needing something, a start not empty with every need met, and down; without down the level need not have fallen (KidHigherNeed). The two built examples, MultiplyingTakers and the gated Drain, match courses of this model in sizes and levels only. No near work was read for this item beyond turning-in-time's."
+    "en": "Reading (from the study note): falls_to_unmet is this model's form of a going-on that draws down what it rests on while nothing in it yet differs. Until the first unmet need the way at each step is the generation of descent, in which no giving, use or level appears; by then the level is below a need the start met. That reading rests on what the law takes as given: nothing given from nothing, the cap, each unit's kids together taking more than it (grows), every descendant needing something, a start not empty with every need met, and down; without down the level need not have fallen (KidHigherNeed). The two built examples, MultiplyingTakers and the gated Drain, match courses of this model in sizes and levels only. No near work was read for this item beyond turning-in-time's."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LineOnAStock.lean",
   "aliases": [

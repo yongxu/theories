@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F11",
-  "reviewed_at_utc": "2026-10-25T14:49:05+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "An extrapolation predicts a feature on every run exactly where its guess tracks it in the limit. A feature the law keeps is learnable, in a world a list holds, map values decided, exactly where a guess fixed through the map identifies its start in the limit; where the law changes it, they can part.",
     "zh": "外推沿每个运行预测一个特征，恰当它的猜测在极限中跟随该特征。律所保持的特征，在被列表所持的世界中、映射之值可判定时可学，恰当某个经映射所定的猜测在极限中辨识其起始之值；律改变特征时，二者可以分开。"
@@ -133,8 +133,8 @@
     "zh": "无列表所持世界时的跟随，此时把猜测变成外推需要为每个前段选一个运行；可学性本身在极限中的验证或否证；独立审查。"
   },
   "correspondence": {
-    "en": "The twentieth review's G5 found two theories of learning in the limit, Learnable with Unrolling and Labels, and LimitVerification, unjoined. Learnable's target changes with the step, so the exact bridge is tracking, of which LimitVerification's identification is the case of a constant target. Reading (the AI's): to learn through a map is to come, from the record alone, to say rightly what the feature is now, not what it was at the start; the two agree only where the unfolding leaves the feature as it is.",
-    "zh": "第二十次审查 G5 发现两种极限中学习的理论（Learnable 及 Unrolling、Labels，与 LimitVerification）没有接上。Learnable 的目标随步而变，所以精确的桥是跟随，LimitVerification 的辨识是目标不变的情形。读法（AI 的）：经映射学习，是仅凭记录逐渐正确地说出特征现在是什么，而不是它在起点是什么；两者只在展开让特征保持原样之处一致。"
+    "en": "The twentieth review's G5 found two theories of learning in the limit, Learnable with Unrolling and Labels, and LimitVerification, unjoined. Learnable's target changes with the step, so the exact bridge is tracking, of which LimitVerification's identification is the case of a constant target. Reading: to learn through a map is to come, from the record alone, to say rightly what the feature is now, not what it was at the start; the two agree only where the unfolding leaves the feature as it is.",
+    "zh": "第二十次审查 G5 发现两种极限中学习的理论（Learnable 及 Unrolling、Labels，与 LimitVerification）没有接上。Learnable 的目标随步而变，所以精确的桥是跟随，LimitVerification 的辨识是目标不变的情形。读法：经映射学习，是仅凭记录逐渐正确地说出特征现在是什么，而不是它在起点是什么；两者只在展开让特征保持原样之处一致。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LearnableRuns.lean",
   "aliases": [

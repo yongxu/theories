@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-11-09T16:28:51+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A world whose relata act by their carried readings is the course those acts generate; the line read off it is descended by construction and carries its founders' reading; with ending read as that course's overdraw, every occasion picking that reading, G3's realization premise is the identity.",
     "zh": "诸关系项依其所携读法而行之世界即此诸行为所生之程；读自其上之系由构造相传、携其始祖所传之读法；终读为此程之透支、且每一场合皆择所携之读法时，G3 之实现前提即为恒等。"
@@ -131,16 +131,16 @@
     "discrete-steps"
   ],
   "validation_scope": {
-    "en": "Pure core, axiom report empty; a leaf. Every law is near-definitional; the witness has finitely many relata, its courses' balance proved for all steps and shown to be the generated ones. Written by an AI; readers of two other models read the statements cold against this record and its home (READER in the study folder); no human audit.",
-    "zh": "纯核心，公理报告为空；叶模块。诸律皆近于定义；见证之关系项有限，其诸程之平衡证于每一步，并证其即所生之程。AI 所写；另两模型之读者对照本记录及其所在冷读诸陈述（见研究目录 READER）；无人类审计。"
+    "en": "Pure core, axiom report empty; a leaf. Every law is near-definitional; the witness has finitely many relata, its courses' balance proved for all steps and shown to be the generated ones. Written by an AI; readers of two other models read the statements cold against this record and its home (READER in the study folder).",
+    "zh": "纯核心，公理报告为空；叶模块。诸律皆近于定义；见证之关系项有限，其诸程之平衡证于每一步，并证其即所生之程。另两模型之读者对照本记录及其所在冷读诸陈述（见研究目录 READER）。"
   },
   "next_delta": {
     "en": "A run made of the picks, so that occasions choosing different readings are realized on one course; and readings that vary along descent, so that how a reading arises, not only how it fares, is on the model.",
     "zh": "由诸择所成之一程，使择不同读法之诸场合实现于一程之上；及沿传承而变之读法，使读法如何生、不只如何存续，在模型之上。"
   },
   "correspondence": {
-    "en": "Reading (the AI's, from its knowledge): a reading inherited along descent and acted on is a heritable trait with its phenotype, the world acting by it its extended phenotype in the sense of niche construction (Odling-Smee, Laland and Feldman, 2003); the line read off a flow is a lineage of replicators, a self with no member kept.",
-    "zh": "解读（AI 据其知识）：沿传承而继并依之而行之读法，即可遗传之性状及其表型，依之而行之世界即生态位构建意义上之延伸表型（Odling-Smee、Laland、Feldman，2003）；读自一流之系为复制者之谱系，一无成员恒存之自。"
+    "en": "Reading (from recollection): a reading inherited along descent and acted on is a heritable trait with its phenotype, the world acting by it its extended phenotype in the sense of niche construction (Odling-Smee, Laland and Feldman, 2003); the line read off a flow is a lineage of replicators, a self with no member kept.",
+    "zh": "解读（凭记忆）：沿传承而继并依之而行之读法，即可遗传之性状及其表型，依之而行之世界即生态位构建意义上之延伸表型（Odling-Smee、Laland、Feldman，2003）；读自一流之系为复制者之谱系，一无成员恒存之自。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingsPersist.lean",
   "aliases": [
@@ -278,7 +278,7 @@
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
       "role": "statement",
-      "sha256": "32ae6da01932c264cb8b73eadb17bddf713f7ff185d1afe00b7c4672558746f1"
+      "sha256": "ee7b6c6c7d782bd27685b7ddfed8a9c2f26d5c9e1406e8e405bf2cd5ae4b31d1"
     },
     {
       "path": "sources/15-codex-theory-conversations/2026-11-09-route-b-ethics-forms.md",

@@ -71,7 +71,7 @@ The partial agreements stated in Lean; the later 卦變 schemes (虞翻, 李之�
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Closes the seventh gap the record chinese-sources-on-the-spine found (the hexagram world's supplements) and the open item of hexagrams-on-the-spine on the order's reasons, so far as a law reaches them. 11 passages cite this module (6 agreements, 3 exact scopes, 2 divergences): 2 in the 易传 chapter's map, 9 in the Chinese sources' map. Reading (the AI's, D55): the 序卦's reasons between pairs are words added to a list, not a law the configurations carry; 卦變 is one exchange read from two ends; 陽卦奇 is the parity, which carries the law where the count does not; 交 reads a direction into the two values.
+Closes the seventh gap the record chinese-sources-on-the-spine found (the hexagram world's supplements) and the open item of hexagrams-on-the-spine on the order's reasons, so far as a law reaches them. 11 passages cite this module (6 agreements, 3 exact scopes, 2 divergences): 2 in the 易传 chapter's map, 9 in the Chinese sources' map. Reading (D55): the 序卦's reasons between pairs are words added to a list, not a law the configurations carry; 卦變 is one exchange read from two ends; 陽卦奇 is the parity, which carries the law where the count does not; 交 reads a direction into the two values.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -178,4 +178,4 @@ Aliases: `序卦`, `雜卦`, `杂卦`, `卦變`, `卦变`, `損下益上`, `損�
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:28:17+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

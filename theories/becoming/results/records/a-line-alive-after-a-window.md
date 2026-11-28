@@ -29,7 +29,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, axiom reports empty; a leaf. Written by an AI; an AI reader of another model read the statements against the Lean, this record and the home section, cold, for overclaim (READER in the study folder); no human audit. Near-definitional compositions of the closure laws, with the witnesses checked on their models; none is new as mathematics.
+Pure core, axiom reports empty; a leaf. Written by an AI; an AI reader of another model read the statements against the Lean, this record and the home section, cold, for overclaim (READER in the study folder). Near-definitional compositions of the closure laws, with the witnesses checked on their models; none is new as mathematics.
 
 Canonical source: [PersistingChoices.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PersistingChoices.lean)
 
@@ -71,4 +71,4 @@ Aliases: `a line alive after a window never overdrew in it`, `窗后尚存之线
 
 </details>
 
-Documentary review UTC: `2026-11-09T16:27:17+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

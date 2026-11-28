@@ -4,7 +4,7 @@
 
 [首页](../../README.zh.md) · [English](WISDOM-KERNEL.md) · [纯数学核 `KERNEL`](KERNEL.zh.md) · [对照表 `DAOLI-ROSETTA`](DAOLI-ROSETTA.zh.md) · [破缺图谱 `BREAKAGE-ATLAS`](BREAKAGE-ATLAS.zh.md) · [道理读本](THE-MAP-OF-WISDOM.zh.md)
 
-> **AI 自动编译自 `wisdom-ir.json`（严格受 `≤ 1,200` tokens 预算约束）。** 三级权威序：一级 = 已核验 Lean 4 签名 → 二级 = 受控中/英精确前提 → 三级 = 非规范文言简铭（经词法模态检查，仅作记忆徽记）。
+> 哪些变化能影响选择，何时还来得及转向？每一行都给出可核验的定理。Lean 声明列出确切前提，中英文陈述解释其含义，文言简铭帮助记忆。
 
 ## 三阶两墙一平面
 

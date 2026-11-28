@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "In Archimedean amounts a closed amount approaches rest with no least loss: few steps lose at least any ε above nothing. Rest needs a least loss at each change counted: halving approaches rest and never reaches it. Whole numbers are the instance with ε one; a loss needs a law that merges.",
     "zh": "在阿基米德的量中，封闭的量无需最小损失即趋近停息：至少损失任一大于无的 ε 的步只有有限个。停息需要每次被计的变化有最小损失：减半趋近停息而达不到。整数是 ε 为一的实例；损失需要有所合并的规律。"
@@ -249,8 +249,8 @@
     "zh": "流与世界的其他规律在任何量上的形式，凡规律需要量的序以外者；独立审查。"
   },
   "correspondence": {
-    "en": "The outside review of 19 October 2026 (R20) and an outside reader named the rest laws' dependence on whole-number amounts as the main gap between the spine and our universe: with real-valued amounts losses can shrink geometrically. Reading (the AI's): what the whole numbers carry is a floor on the cost of each change counted, and the stock's being finitely many floors deep; where change has no floor a closed system can change ever more slightly for ever without exhausting what it has.",
-    "zh": "2026年10月19日的外部审查（R20）与一位外部读者指出，停息规律依赖整数的量，是脊柱与我们宇宙之间的主要差距：若量取实数，损失可以几何地缩小。读法（AI 的）：整数所承载的是每次被计的变化的代价有一个下限，且存量只有有限个下限之深；变化没有下限之处，封闭系统可以无尽地越来越微小地变化，而不耗尽其所有。"
+    "en": "The outside review of 19 October 2026 (R20) and an outside reader named the rest laws' dependence on whole-number amounts as the main gap between the spine and our universe: with real-valued amounts losses can shrink geometrically. Reading: what the whole numbers carry is a floor on the cost of each change counted, and the stock's being finitely many floors deep; where change has no floor a closed system can change ever more slightly for ever without exhausting what it has.",
+    "zh": "2026年10月19日的外部审查（R20）与一位外部读者指出，停息规律依赖整数的量，是脊柱与我们宇宙之间的主要差距：若量取实数，损失可以几何地缩小。读法：整数所承载的是每次被计的变化的代价有一个下限，且存量只有有限个下限之深；变化没有下限之处，封闭系统可以无尽地越来越微小地变化，而不耗尽其所有。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeastLoss.lean",
   "aliases": [

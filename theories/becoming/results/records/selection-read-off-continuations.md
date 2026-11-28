@@ -46,7 +46,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, axiom report empty; a leaf. The dynamics are act_courses_unselected_pool's, read over the whole run through selects_alike_all_iff; the selection half is near-definitional. What is new is the statement: the selection read off the continuation over the whole run, and significance as the act's index. Written by an AI; a reader of another model read the statements cold against this record and its home (READER in the study folder); no human audit.
+Pure core, axiom report empty; a leaf. The dynamics are act_courses_unselected_pool's, read over the whole run through selects_alike_all_iff; the selection half is near-definitional. What is new is the statement: the selection read off the continuation over the whole run, and significance as the act's index. Written by an AI; a reader of another model read the statements cold against this record and its home (READER in the study folder).
 
 Canonical source: [BeyondCoupling.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BeyondCoupling.lean)
 
@@ -60,7 +60,7 @@ Joined to route (b)'s other pieces: a conduct read off the choices a persisting 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (the AI's, from its knowledge): a selection read off the bearer's continuation is fitness read off the bearer; a trait's content that leaves fitness unchanged has no covariance with it and does not change in frequency (Price 1970), the shape here; a cost borne by third parties is absent from the agent's private return, Pigou's externality (1920); a reward that cannot read a side effect cannot train against it (Amodei and others, Concrete Problems in AI Safety, 2016, on negative side effects). Diversion is the case where the act that ends the dweller also pays the actor: selection then favours it, Goodhart's shape.
+Reading (from recollection): a selection read off the bearer's continuation is fitness read off the bearer; a trait's content that leaves fitness unchanged has no covariance with it and does not change in frequency (Price 1970), the shape here; a cost borne by third parties is absent from the agent's private return, Pigou's externality (1920); a reward that cannot read a side effect cannot train against it (Amodei and others, Concrete Problems in AI Safety, 2016, on negative side effects). Diversion is the case where the act that ends the dweller also pays the actor: selection then favours it, Goodhart's shape.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -106,4 +106,4 @@ Aliases: `selection read off a continuation`, `no selection read off a continuat
 
 </details>
 
-Documentary review UTC: `2026-11-09T13:34:10+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

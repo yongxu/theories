@@ -6,7 +6,7 @@
 
 The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) · [the terrain](TERRAIN.md) · **tests bound** · [situations](SITUATIONS.md) · [the crosswalk](CROSSWALK.md) · [what does not join](JOINS.md)
 
-*AI-written, from the entries (PLAN §13, step 3: a first slice on families C and D). A binding says how a test the account ran meets the map: the dynamics it bears on, the conclusion it reads, what plays each role of the law, how each premise of that identification fares, what was observed and came out, and where the outcome marks: on `the law` (a prediction it makes under premises met failed), on `the binding` (a premise of the identification failed, so the outcome does not reach the law), on `the measurement` (what was measured did not measure the role), or `nothing failed`. A binding is no new evidence: it is read from the test's own README, and where the README does not say, it says so. A test of kind `model` is never evidence about the world.*
+*A binding says how a test the account ran meets the map: the dynamics it bears on, the conclusion it reads, what plays each role of the law, how each premise of that identification fares, what was observed and came out, and where the outcome marks: on `the law` (a prediction it makes under premises met failed), on `the binding` (a premise of the identification failed, so the outcome does not reach the law), on `the measurement` (what was measured did not measure the role), or `nothing failed`. A binding is no new evidence: it is read from the test's own README, and where the README does not say, it says so. A test of kind `model` is never evidence about the world.*
 
 | Dynamic | Tests that bear on it (outcome; where it marks) |
 |---|---|

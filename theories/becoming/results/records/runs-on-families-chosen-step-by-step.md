@@ -62,7 +62,7 @@ State the laws of runs on families chosen step by step for conditions whose list
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Following Ren's ‘move towards 100%’ of 12 October 2026, answering the next_delta of laws-of-one-step-complete. Reading (an AI reading): a family need not be fixed; chosen step by step, what joins one step to the next, under the conditions treated, is only the continuity of what stands, not position.
+Following Ren's ‘move towards 100%’ of 12 October 2026, answering the next_delta of laws-of-one-step-complete. Reading: a family need not be fixed; chosen step by step, what joins one step to the next, under the conditions treated, is only the continuity of what stands, not position.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -108,4 +108,4 @@ Aliases: `Becoming.OneStep.StepRealized`, `Becoming.OneStep.StepRunRealized`, `B
 
 </details>
 
-Documentary review UTC: `2026-11-01T09:47:31+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

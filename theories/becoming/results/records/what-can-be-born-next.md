@@ -78,7 +78,7 @@
 - Anything about transition probabilities, Bell causality, discrete general covariance as a condition on a dynamics, or the continuum limit.
 - That continuation of a finer class read on links is ordered by widening: on witnesses it is gained and lost.
 - How kinds of birth are ordered beyond the witnesses at offset 2; a count to five elements is a computation, not a law.
-- Which course is better: with every continuation's losses counted the reading is on both together, where no course from the empty set widens another; widening alone does not settle them, and a further judgment names its criterion and who holds it. AI readings.
+- Which course is better: with every continuation's losses counted the reading is on both together, where no course from the empty set widens another; widening alone does not settle them, and a further judgment names its criterion and who holds it. interpretations.
 - The second-order direction: every course keeps widening what can be born next, so a range whose widening keeps widening is not told apart from one merely wider now.
 - **Counterexample:** The course of births with empty pasts includes every course's stems, and in it every element begins and ends in every class (antichain_rangeIncludes, antichain_begins_ends). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalGrowth.lean)
 - **Counterexample:** The antichain and the chain each widen the other on one of the two readings, so no strict order contains both (no_order_contains_both). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalGrowth.lean)
@@ -93,7 +93,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261027T195912.152773Z): 176 of Becoming.CausalGrowth's 212 declarations, each with an empty axiom report, cited here, the others by precedence-and-its-links. Built in one session; an independent read-only review by another AI agent (REVIEW-UE13) and a re-check (RECHECK-UE13), study section 431; no person's review recorded. Many laws restate known order theory.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261027T195912.152773Z): 176 of Becoming.CausalGrowth's 212 declarations, each with an empty axiom report, cited here, the others by precedence-and-its-links. Built in one session; an independent read-only review by another AI agent (REVIEW-UE13) and a re-check (RECHECK-UE13), study section 431. Many laws restate known order theory.
 
 Canonical source: [CausalGrowth.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalGrowth.lean)
 
@@ -152,4 +152,4 @@ Aliases: `What can be born next against what continues`, `次可生者与相续`
 
 </details>
 
-Documentary review UTC: `2026-10-30T17:41:46+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

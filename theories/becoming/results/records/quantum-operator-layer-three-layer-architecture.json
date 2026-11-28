@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-26T15:30:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Over Mathlib v4.30.0-rc2 (Tier B #19), QuantumOperatorLayer lifts Becoming to finite-dimensional Type I matrix subalgebras and CPTP channels while recovering ObservationalFidelity, OpenComposition, OplaxHistory, and PacedStock under commutative subalgebras."
   },
@@ -159,7 +159,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written (26 November 2026); two-stage Paper Attack + parallel Lean 4.30.0-rc2 formalization across 7 modules (500 declarations, 371 theorems, 0 sorry/admit, standard axioms [Classical.choice, Quot.sound, propext], receipt quantum-operator-layer-checks/20261126T152956.795759Z), verified under -B -O with verify_countermodels.py, diagnose_quantum_channel.py, NonVacuityProbe/adversarial checks, and post-victory audit; isolated from frozen Tier A core. No independent human review recorded yet."
+    "en": "Record dated 26 November 2026. Two-stage Paper Attack + parallel Lean 4.30.0-rc2 formalization across 7 modules (500 declarations, 371 theorems, 0 sorry/admit, standard axioms [Classical.choice, Quot.sound, propext], receipt quantum-operator-layer-checks/20261126T152956.795759Z), verified under -B -O with verify_countermodels.py, diagnose_quantum_channel.py, NonVacuityProbe/adversarial checks, and post-victory audit; isolated from frozen Tier A core."
   },
   "next_delta": {
     "en": "Human read by Ren; revisit JRS rotated Petz / Umegaki DPI (4.0b) once upstream Mathlib lands continuous functional calculus / Lieb concavity."

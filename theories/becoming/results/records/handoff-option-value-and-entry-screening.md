@@ -36,7 +36,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261125T073030.514409Z): 49 theorems, 79 declarations, 0 nonempty axioms, 0 warnings. Cross-checked by 6/6 negative Lean tamper and exact rational/31^3 combinatorial checks in test_cone_handoff_tampers.py. Unread by humans.
+Verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261125T073030.514409Z): 49 theorems, 79 declarations, 0 nonempty axioms, 0 warnings. Cross-checked by 6/6 negative Lean tamper and exact rational/31^3 combinatorial checks in test_cone_handoff_tampers.py. Unread by humans.
 
 Canonical source: [HandoffOptionEntry.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean)
 
@@ -50,7 +50,7 @@ Human read by Ren; evaluate multi-party complementary entry screening under nois
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): formalizes why a summary adequate for a fixed current act can still destroy option value for shifted downstream tradeoffs, why marginal single-entrant gates miss complementary newcomers, and why post-proposal revocable gating retains option space lost by static pre-proposal quotas.
+Reading: formalizes why a summary adequate for a fixed current act can still destroy option value for shifted downstream tradeoffs, why marginal single-entrant gates miss complementary newcomers, and why post-proposal revocable gating retains option space lost by static pre-proposal quotas.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -83,4 +83,4 @@ Aliases: `Becoming.HandoffOptionEntry.optionValue_eq_all_thresholds_iff_const_ra
 
 </details>
 
-Documentary review UTC: `2026-11-25T07:50:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

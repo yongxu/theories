@@ -51,7 +51,7 @@ Solving the normal equations; inexact transmission of the breeding value; an ind
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Fisher (1930): the additive genetic variance as the variance of the best linear predictor of fitness, and the fundamental theorem; Price (1972) read it through the covariance. Here in counts, with the normal equations cleared of denominators and nothing subtracted. Readings (the AI's): Fisher's theorem is Price's equation read on the best additive predictor.
+Fisher (1930): the additive genetic variance as the variance of the best linear predictor of fitness, and the fundamental theorem; Price (1972) read it through the covariance. Here in counts, with the normal equations cleared of denominators and nothing subtracted. Readings: Fisher's theorem is Price's equation read on the best additive predictor.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -89,4 +89,4 @@ Aliases: `breeding value`, `Fisher's fundamental theorem with breeding values`, 
 
 </details>
 
-Documentary review UTC: `2026-10-22T14:52:46+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

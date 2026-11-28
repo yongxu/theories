@@ -4,7 +4,7 @@
 
 [Home](../../README.md) · [中文](BREAKAGE-ATLAS.zh.md) · [Pure Math `KERNEL`](KERNEL.md) · [`WISDOM-KERNEL`](WISDOM-KERNEL.md) · [`DAOLI-ROSETTA`](DAOLI-ROSETTA.md)
 
-> **AI auto-compiled from `wisdom-ir.json` and passed Lean 4 receipts.** Replaces the previously scattered static periodic tables; every anchor links directly to its verified Lean 4 source lines and receipt axiom badge, and exact hypotheses are governed by those linked Lean 4 declarations.
+> Which laws carry across classical probability and quantum models, and where do their predictions diverge? Each row compares the two settings and links to the Lean declarations with their premises and axioms.
 
 | Quadrant | Law or Non-Commutative Break | Classical `L2` | Quantum `L3` | Verified Lean Anchors (Axioms & Source Lines) |
 |---|---|---|---|---|

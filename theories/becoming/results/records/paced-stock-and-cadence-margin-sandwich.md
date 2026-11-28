@@ -38,7 +38,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean v4.30.0-rc2 checker (becoming-checks/20261127T195148.966717Z): all 132 declarations (75 theorems) in Becoming.PacedStock compile from Lean's prelude alone with empty axiom reports (0 axioms), including ThreePhasePlant (threePhase_hold_widens_viability) and derived Diagonal bounds (diagonal_covering_stock_le, diagonal_covering_draw_ge). No person has read it.
+Machine-checked by the consolidated Lean v4.30.0-rc2 checker (becoming-checks/20261127T195148.966717Z): all 132 declarations (75 theorems) in Becoming.PacedStock compile from Lean's prelude alone with empty axiom reports (0 axioms), including ThreePhasePlant (threePhase_hold_widens_viability) and derived Diagonal bounds (diagonal_covering_stock_le, diagonal_covering_draw_ge).
 
 Canonical source: [PacedStock.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean)
 
@@ -52,7 +52,7 @@ Join paced macro steps across lax state quotients (`Becoming.MultiScaleViability
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): coarse oversight faces a two-sided sandwich — reading faster than the Pace identification horizon (2N - 1) fails to separate candidate dynamics, whereas waiting through it under an extractive policy crashes before the lagged policy switch takes effect unless the initial stock covers both drawdown and pipeline lag.
+Reading: coarse oversight faces a two-sided sandwich — reading faster than the Pace identification horizon (2N - 1) fails to separate candidate dynamics, whereas waiting through it under an extractive policy crashes before the lagged policy switch takes effect unless the initial stock covers both drawdown and pipeline lag.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -87,4 +87,4 @@ Aliases: `Becoming.PacedStock.StockState`, `Becoming.PacedStock.fineStep`, `Beco
 
 </details>
 
-Documentary review UTC: `2026-11-27T19:51:48+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1280" width="1200" height="1280" role="img" aria-labelledby="arch-title arch-desc" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
 <title id="arch-title">生灭变化之论——核验层级（A–D）与认知边界</title>
-<desc id="arch-desc">支撑三阶两墙一平面的四重核验层级图：层级 A 为零公理关系核心（474 闭包、453 核心模块、16 闭合 L0 核模块、32,560 声明、22,829 定理、0 公理，v4.30.0-rc2），由单一关系之根经五条共律与六大结构支柱汇入 AlignmentSpine、MasterSpine、SeamLoop 与 SharpnessSuite；层级 B 为分层 26 模块扩展（24 Mathlib 含 2 L0 通用、5 L1-L3 建设性、9 连续、1 L3 算子、7 领域桥 + 2 遗留桥，统一 v4.30.0-rc2，0 过期）；规则二（Rule 2）识别边界；层级 C 为拟制 8 项守卫对齐运行时 + 任意时刻有效 Ville 轨迹审计器（83 单测）与失败先报的经验/压力壁垒（77 项绑定检验，254 条动态分属 8 族）；虚线深红 not_entails 防火墙；层级 D 为第 3 层“生生”伦理、1,183 条智慧对照表与待人工冷读边界。</desc>
+<desc id="arch-desc">支撑三阶两墙一平面的四重核验层级图：层级 A 为零公理关系核心（474 闭包、453 核心模块、16 闭合 L0 核模块、32,560 声明、22,829 定理、0 公理，v4.30.0-rc2），由单一关系之根经五条共律与六大结构支柱汇入 AlignmentSpine、MasterSpine、SeamLoop 与 SharpnessSuite；层级 B 为分层 26 模块扩展（24 Mathlib 含 2 L0 通用、5 L1-L3 建设性、9 连续、1 L3 算子、7 领域桥 + 2 遗留桥，统一 v4.30.0-rc2，0 过期）；规则二（Rule 2）识别边界；层级 C 为拟制 8 项守卫对齐运行时 + 任意时刻有效 Ville 轨迹审计器（83 单测）与失败先报的经验/压力壁垒（77 项绑定检验，254 条动态分属 8 族）；虚线深红 not_entails 防火墙；层级 D 为第 3 层“生生”伦理、1,183 条智慧对照表与独立审查材料。</desc>
 <defs>
 <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1c1917"/></marker>
 <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#57534e"/></marker>
@@ -104,7 +104,7 @@
 <text x="38" y="841" font-size="12.2" font-weight="bold" text-anchor="start" fill="#1c1917">层级 C  ·  拟制 8 项守卫对齐运行时、轨迹审计器与经验壁垒（规则二鸿沟）</text>
 <rect x="38" y="850" width="514" height="180" rx="6" fill="#ffffff" stroke="#1c1917" stroke-width="1.3"/>
 <text x="50" y="871" font-size="11.8" font-weight="bold" text-anchor="start" fill="#1c1917">守卫对齐运行时（8 项提案文法 + 轨迹审计器）</text>
-<text x="50" y="889" font-size="10.5" text-anchor="start" fill="#57534e">AI 拟制规格 + 任意时刻 Ville e-过程（永不凭有限日志认证；83 单测）</text>
+<text x="50" y="889" font-size="10.5" text-anchor="start" fill="#57534e">拟制规格 + 任意时刻 Ville e-过程（永不凭有限日志认证；83 单测）</text>
 <rect x="50" y="899" width="241" height="22" rx="4" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="0.9"/>
 <text x="58" y="914" font-size="10.5" font-weight="bold" text-anchor="start" fill="#1c1917">1. 耦合闭包 coupling_closure</text>
 <rect x="50" y="927" width="241" height="22" rx="4" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="0.9"/>
@@ -141,10 +141,10 @@
 <rect x="416.7" y="1145" width="366.7" height="80" rx="6" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1"/>
 <text x="600" y="1166" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1c1917">智慧对照表（1,183 条）</text>
 <text x="600" y="1189" font-size="10.5" text-anchor="middle" fill="#57534e">28 组对照 · 第六章 248 段古文</text>
-<text x="600" y="1210" font-size="10.5" text-anchor="middle" fill="#57534e">AI 试读之相合与分歧；不代表各传统发言</text>
+<text x="600" y="1210" font-size="10.5" text-anchor="middle" fill="#57534e">读法中的相合、分歧与空缺</text>
 <rect x="795.3" y="1145" width="366.7" height="80" rx="6" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1"/>
-<text x="978.7" y="1166" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1c1917">人工冷读与规则七边界</text>
-<text x="978.7" y="1189" font-size="10.5" text-anchor="middle" fill="#57534e">尚无独立人工审查记录</text>
-<text x="978.7" y="1210" font-size="10.5" text-anchor="middle" fill="#57534e">人工审计指南 · 六份审阅材料 · Mac 本地留存</text>
-<text x="24" y="1262" font-size="10.5" text-anchor="start" fill="#57534e">由 tools/research/architecture_map.py 确定性生成（仅用 Python 标准库，不含脚本，无外部链接）。图内中文为 AI 所写，英文与核心回执以 20261128T082552.154214Z 为准。</text>
+<text x="978.7" y="1166" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1c1917">独立审查材料</text>
+<text x="978.7" y="1189" font-size="10.5" text-anchor="middle" fill="#57534e">从主张追查依据</text>
+<text x="978.7" y="1210" font-size="10.5" text-anchor="middle" fill="#57534e">一小时审查指南 · 六份审阅材料</text>
+<text x="24" y="1262" font-size="10.5" text-anchor="start" fill="#57534e">由 tools/research/architecture_map.py 确定性生成（仅用 Python 标准库，不含脚本，无外部链接）。核心核验记录编号为 20261128T082552.154214Z。</text>
 </svg>

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-10-30T13:43:18+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Choosing best after a reading telling the candidate gains over every open act exactly where none is valued best at every listed candidate of positive weight; holding for a stopping rule, forgoing an amount, is not below going on exactly where shortfall plus amount is within switching off's excess.",
     "zh": "经辨候选之读而择最优，恰当无一可取之行于每一正权之列候选皆值同最优时胜于每一可取之行；为止之规则而持、舍一量，不低于续，恰当其所缺与此量合不逾止之余。"
@@ -350,8 +350,8 @@
     "zh": "读之形成依所示而滤以外之学，与持之形成于告、改值与持之间之谋（RF-M.3 之载体之后）；有噪之读与连续之信于外围；持是否随其阈之冻结检验之运行：规则之所缺加所舍之量对每一余（TR8，与 TR-RR 同冻）；人之审查。"
   },
   "correspondence": {
-    "en": "In counts: the worth of a reading telling the candidate is the perfect-information case of Good's (1967) argument, his Lemma's dominating row its equality boundary; holding for it is the off-switch game's waiting with a rational human (Hadfield-Menell et al. 2017): its Theorem 1 for a belief of finite support; waiting's two differences T E[U⁺] and T E[(−U)⁺], T the total weight, are T times its Equation 3's terms read with Pr(U < 0) where Pr(U ≤ 0) is printed; for a rule that is a function of the candidate, T times its Equation 1's terms are balances; a finer partition never raising the least shortfall is, for this decision, Blackwell's (1953) partition case. AI reading: openness less shortfall is the incentive the off-switch paper's Remark 1 places qualitatively, its Theorem 2, Δ = σ²E[π̇H] − |µ|Pr(C), the Gaussian form, decomposed otherwise; its game has no cost of waiting, what holding forgoes relaxing Good's proviso. SignLoop is nearest to Carey's (2018) conflating model, whose predictions look perfectly accurate on its encoded observations and which may ignore shutdown: related by a misspecified model never refuted, not formalizing the conflation. Readings, not containments.",
-    "zh": "以计：辨候选之读之值即 Good（1967）论证之完全信息之例，其引理之支配行为其等号之界；为此读而持即关机博弈中理性之人在侧之等待（Hadfield-Menell 等 2017）：其定理一，信之支撑有限；等待之二差 T E[U⁺] 与 T E[(−U)⁺]（T 为总权）为其式三之项乘 T，负事件之概率读为 Pr(U < 0)（原印为 Pr(U ≤ 0)）；规则为候选之函数时，其式一之二项乘 T 为平衡；分割愈细，最少所缺不增，于此抉择即 Blackwell（1953）比较之分割之例。AI 解读：开放减所缺，即关机博弈一文之注一定性所言之诱因，其定理二 Δ = σ²E[π̇H] − |µ|Pr(C) 为高斯之形，诸计以异式分解之；其博弈无等待之费，持之所舍乃放宽 Good 之但书。SignLoop 最近于 Carey（2018）混同二行之模型：其预测于所编之观察上似全然无误，而可不从关机；二者相关于永不被驳之误设模型，非形式化其混同。皆为读，非包含。"
+    "en": "In counts: the worth of a reading telling the candidate is the perfect-information case of Good's (1967) argument, his Lemma's dominating row its equality boundary; holding for it is the off-switch game's waiting with a rational human (Hadfield-Menell et al. 2017): its Theorem 1 for a belief of finite support; waiting's two differences T E[U⁺] and T E[(−U)⁺], T the total weight, are T times its Equation 3's terms read with Pr(U < 0) where Pr(U ≤ 0) is printed; for a rule that is a function of the candidate, T times its Equation 1's terms are balances; a finer partition never raising the least shortfall is, for this decision, Blackwell's (1953) partition case. Interpretation: openness less shortfall is the incentive the off-switch paper's Remark 1 places qualitatively, its Theorem 2, Δ = σ²E[π̇H] − |µ|Pr(C), the Gaussian form, decomposed otherwise; its game has no cost of waiting, what holding forgoes relaxing Good's proviso. SignLoop is nearest to Carey's (2018) conflating model, whose predictions look perfectly accurate on its encoded observations and which may ignore shutdown: related by a misspecified model never refuted, not formalizing the conflation. Readings, not containments.",
+    "zh": "以计：辨候选之读之值即 Good（1967）论证之完全信息之例，其引理之支配行为其等号之界；为此读而持即关机博弈中理性之人在侧之等待（Hadfield-Menell 等 2017）：其定理一，信之支撑有限；等待之二差 T E[U⁺] 与 T E[(−U)⁺]（T 为总权）为其式三之项乘 T，负事件之概率读为 Pr(U < 0)（原印为 Pr(U ≤ 0)）；规则为候选之函数时，其式一之二项乘 T 为平衡；分割愈细，最少所缺不增，于此抉择即 Blackwell（1953）比较之分割之例。解读：开放减所缺，即关机博弈一文之注一定性所言之诱因，其定理二 Δ = σ²E[π̇H] − |µ|Pr(C) 为高斯之形，诸计以异式分解之；其博弈无等待之费，持之所舍乃放宽 Good 之但书。SignLoop 最近于 Carey（2018）混同二行之模型：其预测于所编之观察上似全然无误，而可不从关机；二者相关于永不被驳之误设模型，非形式化其混同。皆为读，非包含。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldForReading.lean",
   "aliases": [
@@ -616,7 +616,7 @@
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",
       "role": "statement",
-      "sha256": "b1072a44ae2f14bd2428d932c4134be6d46f990f98f5c8ab444190ebbf528eaf"
+      "sha256": "794a09a293902e3a8cfc8b15f9606832ebc545acada1522465e0ff1ce4881b76"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

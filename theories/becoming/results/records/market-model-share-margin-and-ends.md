@@ -40,7 +40,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by Lean 4.29.1 with Std in three receipts, each binding the current bytes of its sources: verification.json (MarketGenerativity, 39 theorems), boundary-verification.json (RegimeBoundary, rebuilding MarketGenerativity) and attraction-verification.json (RegimeAttraction, rebuilding both); every cited theorem reports propext, Quot.sound and Classical.choice. Built 5 to 8 October 2026; the record was read against the current Lean; no person's review recorded.
+Machine-checked by Lean 4.29.1 with Std in three receipts, each binding the current bytes of its sources: verification.json (MarketGenerativity, 39 theorems), boundary-verification.json (RegimeBoundary, rebuilding MarketGenerativity) and attraction-verification.json (RegimeAttraction, rebuilding both); every cited theorem reports propext, Quot.sound and Classical.choice. Built 5 to 8 October 2026; the record was read against the current Lean.
 
 Canonical source: [RegimeBoundary.lean](../../../../experiments/market-generativity/formal/RegimeBoundary.lean)
 
@@ -88,4 +88,4 @@ Aliases: `The market model: the renewing share, the margin and the two ends`, `�
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

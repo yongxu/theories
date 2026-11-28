@@ -465,7 +465,7 @@ def tests_page(root: Path = ROOT, checked: bool = True) -> tuple[dict, list[str]
     for key, label, gloss in SCORED_ZH:
         if not by.get(key):
             continue
-        body += [f'## {label}', '', gloss, '', '| 检验 | 论题 | 冻结 | 运行 | 一句话［AI 读法］ |', '|---|---|---|---|---|']
+        body += [f'## {label}', '', gloss, '', '| 检验 | 论题 | 冻结 | 运行 | 结果解读 |', '|---|---|---|---|---|']
         for r in sorted(by[key], key=lambda r: (r['run'] or r['frozen'] or '9999', r['id'])):
             line = held.get(r['id'])
             if line and line['en'] == r['gloss'] and line['en_name'] == r['name']:
@@ -478,7 +478,7 @@ def tests_page(root: Path = ROOT, checked: bool = True) -> tuple[dict, list[str]
     named = sum(1 for r in rows if r['thesis'].strip())
     lead = [f'本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 {scored} 项，未通过的在前（全部 {len(rows)} 项中：{counts}；'
             f'此外{others}，见[英文的全表](TESTS.md)）。', '',
-            f'每行链接该项检验的文件夹（英文）；那句话由 AI 读取其记录写成，是一种读法。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，'
+            f'每行附检验记录（英文），可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，'
             f'引文与来源在英文的全表里。论题各说什么、禁止什么，见[方法一章的论题]({METHOD_THESES})（英文）。',
             '',
             f'这里的结局按检验列出：每一行是一项检验，在它所指明的一种或几种情形之中；一个论题可以在一种情形中通过、在另一种中未通过，所以下面没有哪一行、哪一个计数是对一个论题整体的裁断（每个论题看到了多远，见[方法一章 §9 的表]({METHOD_THESES})，英文）；一行归入哪一类，按下面该类标题之下写明的规则来读。',
@@ -487,8 +487,7 @@ def tests_page(root: Path = ROOT, checked: bool = True) -> tuple[dict, list[str]
             f'[首页](README.zh.md)的计数只计这些；未指明论题的 {len(rows) - named} 项列在最后一行。论题名取自[总览]({OVERVIEW_ZH})的论题表，'
             f'各论题说什么、禁止什么，见[方法一章 §9]({METHOD_THESES})（英文）。', '',
             *by_thesis_zh(rows, thesis_names_zh(root)), '']
-    head = lambda t: [TESTS_GENERATED, '', '# 检验', '', nav_line(TESTS_PAGE), '', f'*约 {t}读完。*', '',
-                      '*AI 依英文版写成，尚无经人审查的记录；义以英文版为准，英文版又以各项检验的文件夹为准。*', '']
+    head = lambda t: [TESTS_GENERATED, '', '# 检验', '', nav_line(TESTS_PAGE), '', f'*约 {t}读完。*', '']
     final = lambda t: '\n'.join(head(t) + lead + body).rstrip('\n') + '\n'
     page = final(settle(lambda t: zh_time(final(t))))
     return {TESTS_PAGE: page}, errors

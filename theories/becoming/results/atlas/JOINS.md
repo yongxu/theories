@@ -6,7 +6,7 @@
 
 The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) · [the terrain](TERRAIN.md) · [tests bound](BINDINGS.md) · [situations](SITUATIONS.md) · [the crosswalk](CROSSWALK.md) · **what does not join**
 
-*AI-written tool (AA's next phase, step 1, 9 November 2026). Every number below is counted at each render from the records, the atlas, the tests table, the theory graph and the core receipt; none is typed. A join counted is a key matched, not a correspondence checked, and nothing here is a result.*
+*Every number below is counted at each render from the records, the atlas, the tests table, the theory graph and the core receipt; none is typed. A join counted is a key matched, not a correspondence checked, and nothing here is a result.*
 
 The map lives in five stores built apart. `tools/research/atlas_index.py` reads them into one SQLite index (`python3 -B tools/research/atlas_index.py` writes it to `tmp/atlas-index.sqlite`, never committed) and counts where they meet. This page is what that index finds missing: the gaps [the map-structures joint reading](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/map-structures/readings/04-joint-reading.md) measured once, on a fixed copy of main (its §1), counted here on every render so that the next steps of [the atlas plan](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/aa-attractor-atlas/PLAN.md#13-the-next-phase-the-maps-structures-9-november-2026) (§13) can be seen to close them.
 

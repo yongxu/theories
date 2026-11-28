@@ -51,7 +51,7 @@ State calibration on the core's processes: a reference intervention as a move wh
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Fixing an affine channel by readings at two known references is calibration in the sense of the International Vocabulary of Metrology (JCGM 200:2012, 2.39), with two measurement standards. Reading revision without a reference as correction that is not calibration is the AI's reading.
+Fixing an affine channel by readings at two known references is calibration in the sense of the International Vocabulary of Metrology (JCGM 200:2012, 2.39), with two measurement standards. Reading revision without a reference as correction that is not calibration is the proposed reading.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -82,4 +82,4 @@ Aliases: `correction is not calibration`, `修正不是校准`, `CalibrationRene
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

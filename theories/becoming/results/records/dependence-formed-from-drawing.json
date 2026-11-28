@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-22T14:52:46+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Where depending and drawing part at the giver, under the reading of drawing a dependence forms anew at a descent exactly where the giver drew on what it did not depend on: a dependence formed by descent is a giver's drawing become its descendant's dependence.",
     "zh": "给予者处依存与汲取相分时，在汲取之读法下，依存恰在给予者汲取其所不依存者之处于世系中新结：世系形成的依存即给予者的汲取成为其后代的依存。"
@@ -104,8 +104,8 @@
     "zh": "汲取为何成为依存；独立审查。"
   },
   "correspondence": {
-    "en": "Niche construction and developmental inheritance (Odling-Smee, Laland and Feldman 2003): what a parent uses or modifies becomes a condition its offspring depend on. Readings (the AI's): drawing become depending.",
-    "zh": "生态位构建与发育遗传（Odling-Smee、Laland 与 Feldman 2003）：亲代所用或所改变者成为其后代所依的条件。读法（AI 的）：汲取成为依存。"
+    "en": "Niche construction and developmental inheritance (Odling-Smee, Laland and Feldman 2003): what a parent uses or modifies becomes a condition its offspring depend on. Readings: drawing become depending.",
+    "zh": "生态位构建与发育遗传（Odling-Smee、Laland 与 Feldman 2003）：亲代所用或所改变者成为其后代所依的条件。读法：汲取成为依存。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Transmission.lean",
   "aliases": [

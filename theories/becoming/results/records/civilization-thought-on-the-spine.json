@@ -8,7 +8,7 @@
   "kind": "assessment",
   "status": "reviewed-scoped",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Every one of the 5,673 judgments of 《中华思想脉络》 v1.0 is read against the spine: 3,514 bear on its structures, each placed once in its flagged cluster, in 1,300 checked entries (453 agreements, 647 exact scopes, 200 divergences). 449 classical names, one per concept, state the theory in the 中华本《变化论》.",
     "zh": "《中华思想脉络》v1.0 的 5,673 条判断逐条对照脊柱：3,514 条关乎其结构，各在所标之簇恰落一处，成 1,300 个已检查条目（相合 453、定域 647、相分 200）；449 个古典之名，每概念一个，写成中华本《变化论》。"
@@ -63,8 +63,8 @@
     "zh": "古典文字提出的缺口，各先认领再写：互为函数的见证；机之度量；按份额加权的池。然后把本章判定的 RO 与易传三处类别写入那两份对应。"
   },
   "correspondence": {
-    "en": "Ren, 19 October 2026, after extending his database to Chinese culture: “请把中华文化中所有在theory of becoming上有映射，或者对应的，找出来，并寻找到非同于英文系统的一套符号系统，这个系统存在于古中文之中，在历史长河中一直在演变和迭代……现在不用改英文版本，我们只是做中华版本，用中华的体系和符号系统 - 它自然就是一元的，关系的，动态的……同时，请把我做的这个脉络，也整合进我们的theories”. The chapter places the 脉络 in the theory and tests the thesis judgment by judgment; the 中华本 states the theory in the classical names, with 經, 說 and 證 for each law and the classical passages set beside it. Reading (the AI's, D62): the thesis holds at the root and in most mapped judgments, needs a scope in its universal forms, and fails as a property of every system.",
-    "zh": "Ren，2026年10月19日，把数据库扩展到中华文化之后说：“请把中华文化中所有在theory of becoming上有映射，或者对应的，找出来，并寻找到非同于英文系统的一套符号系统，这个系统存在于古中文之中，在历史长河中一直在演变和迭代……现在不用改英文版本，我们只是做中华版本，用中华的体系和符号系统 - 它自然就是一元的，关系的，动态的……同时，请把我做的这个脉络，也整合进我们的theories”。本章把脉络安放在理论中，并逐条检验论题；中华本以古典之名陈述理论，每条律有经、说、证，并列出相对照的古典文字。读法（AI 的，D62）：论题在根上与大多数已对应的判断中成立，其全称形式需要定域，作为每一体系的性质不成立。"
+    "en": "Ren, 19 October 2026, after extending his database to Chinese culture: “请把中华文化中所有在theory of becoming上有映射，或者对应的，找出来，并寻找到非同于英文系统的一套符号系统，这个系统存在于古中文之中，在历史长河中一直在演变和迭代……现在不用改英文版本，我们只是做中华版本，用中华的体系和符号系统 - 它自然就是一元的，关系的，动态的……同时，请把我做的这个脉络，也整合进我们的theories”. The chapter places the 脉络 in the theory and tests the thesis judgment by judgment; the 中华本 states the theory in the classical names, with 經, 說 and 證 for each law and the classical passages set beside it. Reading (D62): the thesis holds at the root and in most mapped judgments, needs a scope in its universal forms, and fails as a property of every system.",
+    "zh": "Ren，2026年10月19日，把数据库扩展到中华文化之后说：“请把中华文化中所有在theory of becoming上有映射，或者对应的，找出来，并寻找到非同于英文系统的一套符号系统，这个系统存在于古中文之中，在历史长河中一直在演变和迭代……现在不用改英文版本，我们只是做中华版本，用中华的体系和符号系统 - 它自然就是一元的，关系的，动态的……同时，请把我做的这个脉络，也整合进我们的theories”。本章把脉络安放在理论中，并逐条检验论题；中华本以古典之名陈述理论，每条律有经、说、证，并列出相对照的古典文字。读法（D62）：论题在根上与大多数已对应的判断中成立，其全称形式需要定域，作为每一体系的性质不成立。"
   },
   "canonical_source": "theories/becoming/history/CIVILIZATION-THOUGHT-AND-BECOMING.md",
   "aliases": [

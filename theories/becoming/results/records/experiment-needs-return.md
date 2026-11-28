@@ -71,7 +71,7 @@ The formal bridge with the lumping the couplings make in Becoming.Testing as the
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The open item of testing-within-couplings (review F6): what an act does compares the history with it and the history without it. After that result landed Ren wrote “land and merge all, then continue”, and on the result “no extra review needed, merge, then continue”. Readings (the AI's, adopted on Ren's delegation): an experiment is varying one's own act where the configuration, as the experimenter reads it, returns; replication is that return; a control is the model that the step factors through the reading; variation independent of what is left out is the structural form of randomization; with the couplings of testing-within-couplings as the reading, what does not show below the threshold or beyond the reach is a case where the step does not factor.
+The open item of testing-within-couplings (review F6): what an act does compares the history with it and the history without it. After that result landed Ren wrote “land and merge all, then continue”, and on the result “no extra review needed, merge, then continue”. Readings (adopted on Ren's delegation): an experiment is varying one's own act where the configuration, as the experimenter reads it, returns; replication is that return; a control is the model that the step factors through the reading; variation independent of what is left out is the structural form of randomization; with the couplings of testing-within-couplings as the reading, what does not show below the threshold or beyond the reach is a case where the step does not factor.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -148,4 +148,4 @@ Aliases: `Becoming.Run.Fixes`, `Becoming.Run.fixes_of_takes`, `Becoming.Run.not_
 
 </details>
 
-Documentary review UTC: `2026-10-25T14:49:05+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

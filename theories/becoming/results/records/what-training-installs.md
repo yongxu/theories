@@ -70,7 +70,7 @@ The lumping and neighbourhoods of an actual architecture, read empirically; the 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Chapter section 7.7 left open how training installs a law that responds to what it couples into, and section 8.1 item 7 how a member's law forms; CG2's X2 found that weighting the end reading sixteen times more changed nothing. The on-course law is the on-policy point of imitation learning (Ross, Gordon and Bagnell 2011) and the formal kernel of goal misgeneralization (Langosco, Koch, Sharkey, Pfau and Krueger 2022; Shah et al. 2022); the outrun law is pivotality (Palfrey and Rosenthal 1984) read on a reward; among settled laws stochastic stability (Kandori, Mailath and Rob 1993; Young 1993) is one rule selecting a basin, by noise, cited. Reading (the AI's, with the scope of chapter section 7, D45): training reaches only along the learner's own courses, as far as its representation lumps them, and only through what the reward couples into; where the reading falls against what the rest does decides, not its weight, and among equally rewarded laws the search's start decides.
+Chapter section 7.7 left open how training installs a law that responds to what it couples into, and section 8.1 item 7 how a member's law forms; CG2's X2 found that weighting the end reading sixteen times more changed nothing. The on-course law is the on-policy point of imitation learning (Ross, Gordon and Bagnell 2011) and the formal kernel of goal misgeneralization (Langosco, Koch, Sharkey, Pfau and Krueger 2022; Shah et al. 2022); the outrun law is pivotality (Palfrey and Rosenthal 1984) read on a reward; among settled laws stochastic stability (Kandori, Mailath and Rob 1993; Young 1993) is one rule selecting a basin, by noise, cited. Reading (with the scope of chapter section 7, D45): training reaches only along the learner's own courses, as far as its representation lumps them, and only through what the reward couples into; where the reading falls against what the rest does decides, not its weight, and among equally rewarded laws the search's start decides.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -118,4 +118,4 @@ Aliases: `what training installs`, `训练安装什么`, `a law is installed onl
 
 </details>
 
-Documentary review UTC: `2026-10-22T13:59:05+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

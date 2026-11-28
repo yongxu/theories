@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-01T09:47:31+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Under each hypothesis on the family (none, balanced on, running down, closed, or both), some world shows a pattern of one step with its givers exactly where it satisfies the hypothesis's law with its givers, and a run on a family where its passages also chain; capacity adds one law, activity none.",
     "zh": "在家族上的每个假设之下（无、被平衡、耗减、封闭或二者），一步的模式（含给予者）恰在满足该假设带给予者之律时由某个世界显示，一个家族上的运行恰在其通过还前后相接时显示；容量添一条规律，活动不添。"
@@ -221,8 +221,8 @@
     "en": "Capacity and activity over runs; counting active relata where activity is decided."
   },
   "correspondence": {
-    "en": "Following Ren's “move towards 100%” of 12 October 2026: completeness in the strong sense, the laws of a kind being all its laws, held before for counting only (tally_iff_counted); here for the laws of one step of Becoming.Locality. An AI reading: with the two laws the stated laws miss added (something taken has a taker; with balance, nothing is taken beyond what stood with what was given), the laws of one step are all of them; across runs on one family the only further law is the continuity of what stands.",
-    "zh": "按 Ren 2026-10-12 的“move towards 100%”：强意义上的完备，即一类规律是该类的全部规律，此前只对计数成立（tally_iff_counted）；这里对 Locality 的一步之律给出。AI 的读法：加上所陈述之律遗漏的两条（有所取就有取用者；平衡时所取不超过所立加所给），一步之律就是全部；跨一个家族上的运行，唯一多出的律是所立的连续。"
+    "en": "Following Ren's “move towards 100%” of 12 October 2026: completeness in the strong sense, the laws of a kind being all its laws, held before for counting only (tally_iff_counted); here for the laws of one step of Becoming.Locality. An interpretation: with the two laws the stated laws miss added (something taken has a taker; with balance, nothing is taken beyond what stood with what was given), the laws of one step are all of them; across runs on one family the only further law is the continuity of what stands.",
+    "zh": "按 Ren 2026-10-12 的“move towards 100%”：强意义上的完备，即一类规律是该类的全部规律，此前只对计数成立（tally_iff_counted）；这里对 Locality 的一步之律给出。此处的读法：加上所陈述之律遗漏的两条（有所取就有取用者；平衡时所取不超过所立加所给），一步之律就是全部；跨一个家族上的运行，唯一多出的律是所立的连续。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OneStep.lean",
   "aliases": [

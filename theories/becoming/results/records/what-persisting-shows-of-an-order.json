@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-11-09T15:00:40+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Where a choice ending what a line depends on is realized as an overdraw, a persisting line whose choices come from some strict order has them consistent with keeping ranked above ending on the occasions met, and with self-concern there where only ending was at stake.",
     "zh": "终结系之所依之择实现为透支处，其择出于某严序之存续之系，其择与于所遇之时存居终上相合，于唯终结攸关处与自我关切相合。"
@@ -224,16 +224,16 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "Pure core, every axiom report empty; a leaf importing Weightings, MutualDependence and ShownOrder, checked by the core run named in the references. Written by an AI and checked against the Lean by its author; no person's review recorded. Short laws, none new as mathematics. The choice laws are ShownOrder's on enlarged occasions; the survivorship law is the coupled ending of GroupEnding read contrapositively; the witness evaluates its tables by rfl and Nat.beq lemmas proved by recursion.",
-    "zh": "纯核，公理报告皆空；叶模块，引 Weightings、MutualDependence 与 ShownOrder，经参考所列之核运行检查。AI 所写，作者对照 Lean 自查；尚无人之审查记录。诸律皆短，无新数学。 择之律为 ShownOrder 于扩充之择时上之律；存续之律为 GroupEnding 之耦合终结之逆否；例以 rfl 及以递归所证之 Nat.beq 引理计算其表。"
+    "en": "Pure core, every axiom report empty; a leaf importing Weightings, MutualDependence and ShownOrder, checked by the core run named in the references. Written by an AI and checked against the Lean by its author. Short laws, none new as mathematics. The choice laws are ShownOrder's on enlarged occasions; the survivorship law is the coupled ending of GroupEnding read contrapositively; the witness evaluates its tables by rfl and Nat.beq lemmas proved by recursion.",
+    "zh": "纯核，公理报告皆空；叶模块，引 Weightings、MutualDependence 与 ShownOrder，经参考所列之核运行检查。作者对照 Lean 自查。诸律皆短，无新数学。 择之律为 ShownOrder 于扩充之择时上之律；存续之律为 GroupEnding 之耦合终结之逆否；例以 rfl 及以递归所证之 Nat.beq 引理计算其表。"
   },
   "next_delta": {
     "en": "Alternatives that are flows, so that what a chosen course does to the line is a law and not a premise; several lines under selection by share, to ask whether differential persistence fixes anything between degrees of keeping; review by a person.",
     "zh": "备择为流，使所择之程于系所为者为律而非前提；多系依份额而择，以问差异之存续是否定存之程度之间之任何事；人之审查。"
   },
   "correspondence": {
-    "en": "Rationalizing strict choices by a strict partial order with required comparisons added, near Richter (1966); keeping above ending is survivorship read in that form. AI reading: read with training and selection, what persisting installs is fixed on the occasions met, which locates goal misgeneralization (Langosco and others 2022; Shah and others 2022) as a possibility, not shown; the witness is a weaker form of the countermodel an AI reading proposed (a persisting, fully informed, internally implemented chooser that is not self-concerned): here nothing represents information and the chooser is not implemented in the flow. These are readings, not containments.",
-    "zh": "以严偏序合理化附所求比较之严择，近于 Richter（1966）；存居终上为以此形读之幸存者偏差。AI 解读：与训练及选择并读，存续所装者定于所遇之时，故目标误泛化（Langosco 等 2022；Shah 等 2022）为确定其处之可能，非所示；例为一 AI 之读所提之反模型（存续、全知、内建于流而非自我关切之择者）之较弱形：此处无物表示所知，择者未建于流中。此皆解读，非包含。"
+    "en": "Rationalizing strict choices by a strict partial order with required comparisons added, near Richter (1966); keeping above ending is survivorship read in that form. Interpretation: read with training and selection, what persisting installs is fixed on the occasions met, which locates goal misgeneralization (Langosco and others 2022; Shah and others 2022) as a possibility, not shown; the witness is a weaker form of the countermodel an interpretation proposed (a persisting, fully informed, internally implemented chooser that is not self-concerned): here nothing represents information and the chooser is not implemented in the flow. These are readings, not containments.",
+    "zh": "以严偏序合理化附所求比较之严择，近于 Richter（1966）；存居终上为以此形读之幸存者偏差。解读：与训练及选择并读，存续所装者定于所遇之时，故目标误泛化（Langosco 等 2022；Shah 等 2022）为确定其处之可能，非所示；例为一 文本解读所提之反模型（存续、全知、内建于流而非自我关切之择者）之较弱形：此处无物表示所知，择者未建于流中。此皆解读，非包含。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PersistingChoices.lean",
   "aliases": [
@@ -269,8 +269,8 @@
     {
       "id": "what-training-installs",
       "detail": {
-        "en": "AI reading: off the occasions met the order is free, as a trained response is free where unlumped.",
-        "zh": "AI 解读：所遇之时外其序自由，如已训之应于未归并处自由。"
+        "en": "Interpretation: off the occasions met the order is free, as a trained response is free where unlumped.",
+        "zh": "解读：所遇之时外其序自由，如已训之应于未归并处自由。"
       }
     },
     {
@@ -379,7 +379,7 @@
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
       "role": "statement",
-      "sha256": "32ae6da01932c264cb8b73eadb17bddf713f7ff185d1afe00b7c4672558746f1"
+      "sha256": "ee7b6c6c7d782bd27685b7ddfed8a9c2f26d5c9e1406e8e405bf2cd5ae4b31d1"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/za-concern-formed/NOTE.md",

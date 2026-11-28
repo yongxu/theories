@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-28T12:01:19+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Where transmission binds, dropping a giver's dependence keeps the other premises and finiteness and breaks it, so laws such drops keep never derive it; in finite, balanced, dissipative, embodied worlds where activity needs support, the reading of drawing and drawing as depending do, neither alone.",
     "zh": "传递在其起约束之处，去掉给予者的一条依存，其余前提与有限不变而传递失效，所以这样的去掉所保持的规律从不推出它；在有限、平衡、耗散、被体现且活动需要支持的世界中，取用的读法加上取用即依存推出它，二者各自都需要。"
@@ -203,8 +203,8 @@
     "zh": "在水平无界处推出传递，那里需要的一半没有水平之界可依。"
   },
   "correspondence": {
-    "zh": "按 Ren 2026-10-12 的“move towards 100%”。读法（AI 的读法）：其余七个前提只限制依存，从不要求某个依存；传递要求给予者的依存，所以它不能从它们推出，任何推出都要一条要求依存存在的规律。取用即依存是这样一条规律的候选；它作为推出的前提进入，不采用为形成的规律。",
-    "en": "Following Ren's ‘move towards 100%’ of 12 October 2026. Reading (an AI reading): the seven other premises only limit dependence and never require one; transmission requires the giver's, so it cannot follow from them, and any derivation needs a law requiring some dependence to exist. Drawing being depending is a candidate for such a law; it enters the derivation as a hypothesis and is not adopted as a law of forming."
+    "zh": "按 Ren 2026-10-12 的“move towards 100%”。读法：其余七个前提只限制依存，从不要求某个依存；传递要求给予者的依存，所以它不能从它们推出，任何推出都要一条要求依存存在的规律。取用即依存是这样一条规律的候选；它作为推出的前提进入，不采用为形成的规律。",
+    "en": "Following Ren's ‘move towards 100%’ of 12 October 2026. Reading: the seven other premises only limit dependence and never require one; transmission requires the giver's, so it cannot follow from them, and any derivation needs a law requiring some dependence to exist. Drawing being depending is a candidate for such a law; it enters the derivation as a hypothesis and is not adopted as a law of forming."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Transmission.lean",
   "aliases": [

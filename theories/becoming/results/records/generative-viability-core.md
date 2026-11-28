@@ -37,7 +37,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written (27-28 Nov 2026); compiled cleanly under Lean v4.30.0-rc2 (check_generative_viability.py --with-tampers, 292 theorems / 567 declarations, Core and CognitiveFlow 0 axioms, 44/44 tamper/hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T195231.218529Z) and tested in generative-viability-lab/ (16/16 PASS) and cognitive-flow-lab/ v5.0.0 (13/13 PASS). No human review yet.
+Record dated 27-28 Nov 2026. Compiled cleanly under Lean v4.30.0-rc2 (check_generative_viability.py --with-tampers, 292 theorems / 567 declarations, Core and CognitiveFlow 0 axioms, 44/44 tamper/hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T195231.218529Z) and tested in generative-viability-lab/ (16/16 PASS) and cognitive-flow-lab/ v5.0.0 (13/13 PASS).
 
 Canonical source: [GenerativeViability.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability.lean)
 
@@ -91,4 +91,4 @@ Aliases: `GenerativeViability.inductiveRenewSafe_gives_certificate`, `Generative
 
 </details>
 
-Documentary review UTC: `2026-11-27T19:52:31+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

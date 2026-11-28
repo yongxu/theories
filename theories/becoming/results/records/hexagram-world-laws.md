@@ -72,7 +72,7 @@ The odds of the cast (大衍: old and young lines with their weights) as a law o
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Laws H1 to H5 of the review of the earlier 生生不息 repository (SSBX review, section 3.1), whose own proofs used native_decide and Mathlib, proved again in the pure core; continues hexagrams-on-the-spine (Y1) and place-relations-in-context (Y2). The chapter on the 易传 maps 9 passages that cite this module: 4 agreements, 5 exact scopes and 0 divergences. Reading (the AI's, D51): 中爻 are lines 2 to 5, and what 互 makes is fixed by them (《繫辭下》 「非其中爻不備」), its judgment of right and wrong not in the law; the four where 互 rests open and close the received order; 錯 and 綜 name the complement and turning over, later names for what the text's 錯綜 does to numbers; 用九 and 用六 are the casts with every line turning, and 變則通，通則久 holds within the cast; adding one reads the divisions of 太極 as digits.
+Laws H1 to H5 of the review of the earlier 生生不息 repository (SSBX review, section 3.1), whose own proofs used native_decide and Mathlib, proved again in the pure core; continues hexagrams-on-the-spine (Y1) and place-relations-in-context (Y2). The chapter on the 易传 maps 9 passages that cite this module: 4 agreements, 5 exact scopes and 0 divergences. Reading (D51): 中爻 are lines 2 to 5, and what 互 makes is fixed by them (《繫辭下》 「非其中爻不備」), its judgment of right and wrong not in the law; the four where 互 rests open and close the received order; 錯 and 綜 name the complement and turning over, later names for what the text's 錯綜 does to numbers; 用九 and 用六 are the casts with every line turning, and 變則通，通則久 holds within the cast; adding one reads the divisions of 太極 as digits.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -164,4 +164,4 @@ Aliases: `the nuclear law`, `互`, `互卦`, `中爻`, `the cast`, `之卦`, `�
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:28:17+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

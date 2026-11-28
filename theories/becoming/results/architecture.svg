@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1280" width="1200" height="1280" role="img" aria-labelledby="arch-title arch-desc" font-family="Helvetica, Arial, sans-serif">
 <title id="arch-title">Theory of Becoming — Verification Stack (Tiers A–D) &amp; Epistemic Boundaries</title>
-<desc id="arch-desc">Four-tier verification stack supporting 3 Strata + 2 Firewalls + 1 Orthogonal Plane: Tier A 0-axiom relational core (474 closure, 453 core modules, 16 closed L0 kernel modules, 32,560 decls, 22,829 thms, 0 axioms, v4.30.0-rc2) from one relational root through 5 shared laws and 6 alignment pillars to AlignmentSpine, MasterSpine, SeamLoop, and SharpnessSuite; Tier B layered 26-module extensions (24 Mathlib incl. 2 L0-universal, 5 L1-L3 constructive, 9 L2-continuous, 1 L3-operator, 7 domain bridges + 2 legacy bridges, unified v4.30.0-rc2, 0 stale); Rule 2 model-to-world gap; Tier C stylised 8-check runtime + anytime-valid Ville trajectory auditor (83 tests) and empirical/stress walls with failures first (77 bound tests, 254 dynamics across 8 families); dashed crimson not_entails firewall; Tier D Stratum 3 ethics of 生生, 1,183 wisdom crosswalk entries, and human cold-read boundary.</desc>
+<desc id="arch-desc">Four-tier verification stack supporting 3 Strata + 2 Firewalls + 1 Orthogonal Plane: Tier A 0-axiom relational core (474 closure, 453 core modules, 16 closed L0 kernel modules, 32,560 decls, 22,829 thms, 0 axioms, v4.30.0-rc2) from one relational root through 5 shared laws and 6 alignment pillars to AlignmentSpine, MasterSpine, SeamLoop, and SharpnessSuite; Tier B layered 26-module extensions (24 Mathlib incl. 2 L0-universal, 5 L1-L3 constructive, 9 L2-continuous, 1 L3-operator, 7 domain bridges + 2 legacy bridges, unified v4.30.0-rc2, 0 stale); Rule 2 model-to-world gap; Tier C stylised 8-check runtime + anytime-valid Ville trajectory auditor (83 tests) and empirical/stress walls with failures first (77 bound tests, 254 dynamics across 8 families); dashed crimson not_entails firewall; Tier D Stratum 3 ethics of 生生, 1,183 wisdom crosswalk entries, and materials for independent review.</desc>
 <defs>
 <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1c1917"/></marker>
 <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#57534e"/></marker>
@@ -104,7 +104,7 @@
 <text x="38" y="841" font-size="12.2" font-weight="bold" text-anchor="start" fill="#1c1917">TIER C  ·  STYLISED 8-TEST RUNTIME, TRAJECTORY AUDITOR &amp; STRESS WALLS (Rule 2 Gap)</text>
 <rect x="38" y="850" width="514" height="180" rx="6" fill="#ffffff" stroke="#1c1917" stroke-width="1.3"/>
 <text x="50" y="871" font-size="11.8" font-weight="bold" text-anchor="start" fill="#1c1917">guarded-alignment-runtime (8-Test Grammar + Trajectory Auditor)</text>
-<text x="50" y="889" font-size="10.5" text-anchor="start" fill="#57534e">Stylised AI specs + Ville e-process (never log-certified; 83 tests)</text>
+<text x="50" y="889" font-size="10.5" text-anchor="start" fill="#57534e">Stylised specs + Ville e-process (never log-certified; 83 tests)</text>
 <rect x="50" y="899" width="241" height="22" rx="4" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="0.9"/>
 <text x="58" y="914" font-size="10.5" font-weight="bold" text-anchor="start" fill="#1c1917">1. coupling_closure</text>
 <rect x="50" y="927" width="241" height="22" rx="4" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="0.9"/>
@@ -141,10 +141,10 @@
 <rect x="416.7" y="1145" width="366.7" height="80" rx="6" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1"/>
 <text x="600" y="1166" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1c1917">Wisdom Crosswalk (1,183 Entries)</text>
 <text x="600" y="1189" font-size="10.5" text-anchor="middle" fill="#57534e">28 groups · 248 Ch.06 classical passages</text>
-<text x="600" y="1210" font-size="10.5" text-anchor="middle" fill="#57534e">AI-read agreements &amp; gaps; speaks for no tradition</text>
+<text x="600" y="1210" font-size="10.5" text-anchor="middle" fill="#57534e">Proposed agreements, differences and gaps</text>
 <rect x="795.3" y="1145" width="366.7" height="80" rx="6" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1"/>
-<text x="978.7" y="1166" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1c1917">Human Cold Read &amp; Rule 7 Boundary</text>
-<text x="978.7" y="1189" font-size="10.5" text-anchor="middle" fill="#57534e">No independent human review recorded yet</text>
-<text x="978.7" y="1210" font-size="10.5" text-anchor="middle" fill="#57534e">1-hr Audit Guide · 6 Dossiers · Mac-local hold</text>
+<text x="978.7" y="1166" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1c1917">Independent Review Materials</text>
+<text x="978.7" y="1189" font-size="10.5" text-anchor="middle" fill="#57534e">Trace a claim to its evidence</text>
+<text x="978.7" y="1210" font-size="10.5" text-anchor="middle" fill="#57534e">1-hour audit guide · 6 dossiers</text>
 <text x="24" y="1262" font-size="10.5" text-anchor="start" fill="#57534e">Generated deterministically by tools/research/architecture_map.py (stdlib only, zero scripts, zero external URLs). Live receipt 20261128T082552.154214Z.</text>
 </svg>

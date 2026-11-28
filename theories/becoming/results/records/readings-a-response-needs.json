@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F08",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "In the three-route process each of two binary readings is adequate for arrival, while every reading coarser than both is constant and inadequate, so a response task can lack a coarsest adequate reading; in a regulation band, success changes what the next success needs.",
     "zh": "在三路线过程中，两个二值读法各自对到达充分，而比二者都粗的读法是常值且不充分，故回应任务可以没有最粗的充分读法；在调节带中，成功改变下一次成功所需。"
@@ -95,8 +95,8 @@
     "zh": "刻画任一确定过程上的回应任务何时有最粗的充分读法，使三路线成为一条律的实例，而有意义的分割是它存在的情形。"
   },
   "correspondence": {
-    "en": "That a regulator must tell apart the disturbances needing different responses is requisite variety (Ashby 1956). Reading the band as success changing what the next success needs is the AI's reading.",
-    "zh": "调节者须分辨需要不同回应的扰动，即必需变异度（Ashby 1956）。把调节带读作成功改变下一次成功所需，是 AI 的读法。"
+    "en": "That a regulator must tell apart the disturbances needing different responses is requisite variety (Ashby 1956). Reading the band as success changing what the next success needs is the proposed reading.",
+    "zh": "调节者须分辨需要不同回应的扰动，即必需变异度（Ashby 1956）。把调节带读作成功改变下一次成功所需，是此处的读法。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AssurancePlans.lean",
   "aliases": [
@@ -187,7 +187,7 @@
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",
       "role": "statement",
-      "sha256": "b1072a44ae2f14bd2428d932c4134be6d46f990f98f5c8ab444190ebbf528eaf"
+      "sha256": "794a09a293902e3a8cfc8b15f9606832ebc545acada1522465e0ff1ce4881b76"
     },
     {
       "path": "_process/research/2026-10-05-repository-reconciliation/architecture/DEFECTS-FOUND.md",

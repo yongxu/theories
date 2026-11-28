@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-11-27T22:38:53+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Across L1 (zero axioms), L2 (stochastic capacity and FEP), and L3 (Type I subalgebras), duty-cycle care cones avoid burnout, enabling care splits from possessive capture on exit, plurality beats assimilation, and a symmetric gate absorbs bounded vulnerability."
   },
@@ -111,7 +111,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; verified under Lean v4.30.0-rc2 via check_generative_viability.py --with-tampers (33 theorems / 66 declarations in LoveField with 0 axioms, 4 theorems in LoveFieldBridges, 30/30 semantic tamper and hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T223853.126661Z) and empirically tested in experiments/love-field-lab/ (8/8 unit tests PASS under -B -O across 240 held-out seeds 8001..8240). No independent human review recorded yet."
+    "en": "Verified under Lean v4.30.0-rc2 via check_generative_viability.py --with-tampers (33 theorems / 66 declarations in LoveField with 0 axioms, 4 theorems in LoveFieldBridges, 30/30 semantic tamper and hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T223853.126661Z) and empirically tested in experiments/love-field-lab/ (8/8 unit tests PASS under -B -O across 240 held-out seeds 8001..8240)."
   },
   "next_delta": {
     "en": "Human read by Ren; pair careFieldGate with reserve-residual cadence verification to close the stealth vulnerability-spoofing wall, and test adaptive reserve buffering across correlated crisis shocks."

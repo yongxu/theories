@@ -56,7 +56,7 @@ Carry covering past one move: state when the moves of one process cover another'
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Covering, each move matched by one whose outcomes are among its own, is the one-step form of alternating simulation (Alur, Henzinger, Kupferman and Vardi 1998), which keeps what one side can force. Reading covering revisions as a practice keeping what it could ensure is the AI's reading.
+Covering, each move matched by one whose outcomes are among its own, is the one-step form of alternating simulation (Alur, Henzinger, Kupferman and Vardi 1998), which keeps what one side can force. Reading covering revisions as a practice keeping what it could ensure is the proposed reading.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -87,4 +87,4 @@ Aliases: `one-move covering`, `covering of moves`, `一步覆盖`, `Becoming.Mov
 
 </details>
 
-Documentary review UTC: `2026-10-26T23:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

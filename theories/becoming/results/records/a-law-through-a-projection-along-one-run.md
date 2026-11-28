@@ -80,7 +80,7 @@ How many steps of a run settle whether a law through a finite description or cou
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The chapter's open programme (section 8.2) named a constructive criterion along one run for a projection carrying a law, the bridge to GenerativeCore's exact projection, the instance with a formation's coupling as the relation, and the criterion through coupling that changes along the run; this record holds all four as one law under a relation with its readings, as the twentieth review's G4 asked. Coupling (Web.AlikeThrough) is a relation, not a projection, and an equality of what is coupled would need propext, so the law is stated up to an equivalence. Reading (the AI's): a run is evidence of a law under a relation exactly as far as its own steps agree; what it never visits it does not test; where what a formation does not couple into decides its next coupling, it meets no law at its coupling, only a record; a law at a description is not yet a faithful model of finite paths.
+The chapter's open programme (section 8.2) named a constructive criterion along one run for a projection carrying a law, the bridge to GenerativeCore's exact projection, the instance with a formation's coupling as the relation, and the criterion through coupling that changes along the run; this record holds all four as one law under a relation with its readings, as the twentieth review's G4 asked. Coupling (Web.AlikeThrough) is a relation, not a projection, and an equality of what is coupled would need propext, so the law is stated up to an equivalence. Reading: a run is evidence of a law under a relation exactly as far as its own steps agree; what it never visits it does not test; where what a formation does not couple into decides its next coupling, it meets no law at its coupling, only a record; a law at a description is not yet a faithful model of finite paths.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -170,4 +170,4 @@ Aliases: `criterion along one run`, `沿一个运行的判据`, `law through a p
 
 </details>
 
-Documentary review UTC: `2026-10-20T00:09:49+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

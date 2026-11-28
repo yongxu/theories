@@ -61,7 +61,7 @@ State structural equations among several variables as products of processes with
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-On 12 October 2026 Ren asked how a cause–effect system compares with the theory, pasted an explanation whose author is not stated (its “changing an input through an intervention can change the resulting state” is not Ren's wording), and to the AI's five proposals answered “Great, let's finish all of them, you can spawn sub agents in a wise order if needed”; this record is the fifth of those proposals. Readings (AI readings): an intervention is a move not taken, fixed by a model and not by the record; retarget replaces one structural equation at one configuration and move; noise is a move not represented; Joint's contrast between a shock as a move (Shock) and written into the step (Hidden) witnesses forgetting the noise; Coarse reads as a process with its noise forgotten.
+On 12 October 2026 Ren asked how a cause–effect system compares with the theory, pasted an explanation whose author is not stated (its “changing an input through an intervention can change the resulting state” is not Ren's wording), and to the AI's five proposals answered “Great, let's finish all of them, you can spawn sub agents in a wise order if needed”; this record is the fifth of those proposals. Readings (interpretations): an intervention is a move not taken, fixed by a model and not by the record; retarget replaces one structural equation at one configuration and move; noise is a move not represented; Joint's contrast between a shock as a move (Shock) and written into the step (Hidden) witnesses forgetting the noise; Coarse reads as a process with its noise forgotten.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -122,4 +122,4 @@ Aliases: `Becoming.inputs`, `Becoming.inputs_determined`, `Becoming.trajectory`,
 
 </details>
 
-Documentary review UTC: `2026-10-28T11:49:51+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

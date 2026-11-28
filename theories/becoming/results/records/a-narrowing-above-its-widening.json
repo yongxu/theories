@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-10-22T14:40:29+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A ranking of presentations puts a narrowing above its widening by one item only where it ranks that pair otherwise than its order on the kept sets does, or the item weighs at zero or below; read right, exactly where the item weighs below zero, and zero ties.",
     "zh": "对表述的排序把缩小排在其仅多一项的扩大之上，只在它不按其对所保集合的次序排这一对处，或该项权重为零或以下处；读对时恰在该项权重低于零处，为零则持平。"
@@ -147,8 +147,8 @@
     "zh": "在人类评价者上测这些前提：改写措辞与次序测表述不变，把仅差一项的一对与分开测得的正负号并列来测联系；既不可加也不传递的次序上的多项扩大；独立审查。"
   },
   "correspondence": {
-    "en": "Invariance of description and dominance (Tversky and Kahneman 1986): dominance is obeyed where transparent and violated where masked; here a dominance violation is exactly a failure of invariance on the pair or an item at zero or below. Preferential independence (Debreu 1960; Keeney and Raiffa 1976): for two-valued attributes a net weighting's increment at an item is context-free, and Interacting is an order where it is not. Separate and joint evaluation (Hsee 1996): the sign measured apart predicts the joint ranking exactly under the link premise. Reading (the AI's): the three causes thesis T5 names, a misread, a framing and a weight below zero, are the only ones; VD2's X1s and X2 measured the link holding where the sign was strongly positive, and X3 its failure for gains.",
-    "zh": "描述的不变与占优（Tversky 与 Kahneman 1986）：占优在透明时被遵守、在掩蔽时被违反；此处占优的违反恰是这一对上不变的失败，或某项为零或以下。偏好独立（Debreu 1960；Keeney 与 Raiffa 1976）：对二值属性，净加权在一项处的增量与语境无关，Interacting 是它不如此的次序。分开与联合的评价（Hsee 1996）：分开测得的正负号恰在联系前提下预测联合排序。解读（AI 的）：论题 T5 所说的三个原因，误读、框定与低于零的权重，是仅有的原因；VD2 的 X1s 与 X2 测得联系在正负号强为正处成立，X3 测得它对收益不成立。"
+    "en": "Invariance of description and dominance (Tversky and Kahneman 1986): dominance is obeyed where transparent and violated where masked; here a dominance violation is exactly a failure of invariance on the pair or an item at zero or below. Preferential independence (Debreu 1960; Keeney and Raiffa 1976): for two-valued attributes a net weighting's increment at an item is context-free, and Interacting is an order where it is not. Separate and joint evaluation (Hsee 1996): the sign measured apart predicts the joint ranking exactly under the link premise. Reading: the three causes thesis T5 names, a misread, a framing and a weight below zero, are the only ones; VD2's X1s and X2 measured the link holding where the sign was strongly positive, and X3 its failure for gains.",
+    "zh": "描述的不变与占优（Tversky 与 Kahneman 1986）：占优在透明时被遵守、在掩蔽时被违反；此处占优的违反恰是这一对上不变的失败，或某项为零或以下。偏好独立（Debreu 1960；Keeney 与 Raiffa 1976）：对二值属性，净加权在一项处的增量与语境无关，Interacting 是它不如此的次序。分开与联合的评价（Hsee 1996）：分开测得的正负号恰在联系前提下预测联合排序。解读：论题 T5 所说的三个原因，误读、框定与低于零的权重，是仅有的原因；VD2 的 X1s 与 X2 测得联系在正负号强为正处成立，X3 测得它对收益不成立。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weightings.lean",
   "aliases": [

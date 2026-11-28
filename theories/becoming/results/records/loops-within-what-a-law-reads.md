@@ -55,7 +55,7 @@ Reading only above a threshold, or in other shapes; the actual runaway after the
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-P118's third reading as Ren took it on 16 October 2026, and P122, left open “where a formation's drawing comes to respond to the level its drawing lowers, where this meets Becoming.Runaway”; asked whether to start joining loop formation with Runaway's policies, Ren wrote “please”. This result joins them within one law. Readings (the AI's, agreed by Ren on 16 October 2026: “agree in general”): a runaway's break is where a loop forms, the distance not coupling in, in Becoming.Runaway, and the formation of Becoming.Closing being one event seen from two sides; what lets the distance couple in is a reading of the stock's level before the break, which forms the loop earlier.
+P118's third reading as Ren took it on 16 October 2026, and P122, left open “where a formation's drawing comes to respond to the level its drawing lowers, where this meets Becoming.Runaway”; asked whether to start joining loop formation with Runaway's policies, Ren wrote “please”. This result joins them within one law. Readings (agreed by Ren on 16 October 2026: “agree in general”): a runaway's break is where a loop forms, the distance not coupling in, in Becoming.Runaway, and the formation of Becoming.Closing being one event seen from two sides; what lets the distance couple in is a reading of the stock's level before the break, which forms the loop earlier.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -139,4 +139,4 @@ Aliases: `loops within what a law reads`, `回路在律所读之内`, `what a la
 
 </details>
 
-Documentary review UTC: `2026-10-16T18:25:05+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -37,7 +37,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261123T234229.023849Z): Becoming.Reconfiguration, 89 declarations (56 theorems), every one with an empty axiom report; core purity verified. Wave U2 Option 2 B1-B3 OpenComposition bridges audited (00113d4b: PASS). Also states the periphery module CorrectionReconfiguration in the core's vocabulary. No person's review recorded.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261123T234229.023849Z): Becoming.Reconfiguration, 89 declarations (56 theorems), every one with an empty axiom report; core purity verified. Wave U2 Option 2 B1-B3 OpenComposition bridges audited (00113d4b: PASS). Also states the periphery module CorrectionReconfiguration in the core's vocabulary.
 
 Canonical source: [Reconfiguration.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reconfiguration.lean)
 
@@ -85,4 +85,4 @@ Aliases: `Reviewers count by independent causes, not names`, `审查者以独立
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

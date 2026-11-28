@@ -77,7 +77,7 @@ Probabilistic contextuality: weights on what each context shows, and when they c
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Following Ren's “push the frontier, as far as possible” of 12 October 2026, answering his “wave/particle” (sources/15-codex-theory-conversations/2026-10-12-framing-and-pairs.md): the core's Frame reads claims as context-free by type; here that is named a commitment of the representation, with the condition under which it fits; what quantum measurements show is of the kind that does not glue (Kochen–Specker for two qubits, Mermin 1990, Peres 1990). The two ways parts fail a whole (not giving it back, as parity on Specker's pairs; having no whole) are the uniqueness and gluing conditions of a sheaf, for possibilities. AI readings: wave and particle are both projections onto context-free values; a value is what a context shows, a relation; the truth of Ren's speculation is relational. See §96 of the integration note.
+Following Ren's “push the frontier, as far as possible” of 12 October 2026, answering his “wave/particle” (sources/15-codex-theory-conversations/2026-10-12-framing-and-pairs.md): the core's Frame reads claims as context-free by type; here that is named a commitment of the representation, with the condition under which it fits; what quantum measurements show is of the kind that does not glue (Kochen–Specker for two qubits, Mermin 1990, Peres 1990). The two ways parts fail a whole (not giving it back, as parity on Specker's pairs; having no whole) are the uniqueness and gluing conditions of a sheaf, for possibilities. interpretations: wave and particle are both projections onto context-free values; a value is what a context shows, a relation; the truth of Ren's speculation is relational. See §96 of the integration note.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -136,4 +136,4 @@ Aliases: `Becoming.Contextual`, `Becoming.Contextual.glues_iff_agree`, `Becoming
 
 </details>
 
-Documentary review UTC: `2026-10-28T12:08:03+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

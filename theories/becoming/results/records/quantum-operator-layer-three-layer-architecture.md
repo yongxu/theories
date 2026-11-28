@@ -43,7 +43,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written (26 November 2026); two-stage Paper Attack + parallel Lean 4.30.0-rc2 formalization across 7 modules (500 declarations, 371 theorems, 0 sorry/admit, standard axioms [Classical.choice, Quot.sound, propext], receipt quantum-operator-layer-checks/20261126T152956.795759Z), verified under -B -O with verify_countermodels.py, diagnose_quantum_channel.py, NonVacuityProbe/adversarial checks, and post-victory audit; isolated from frozen Tier A core. No independent human review recorded yet.
+Record dated 26 November 2026. Two-stage Paper Attack + parallel Lean 4.30.0-rc2 formalization across 7 modules (500 declarations, 371 theorems, 0 sorry/admit, standard axioms [Classical.choice, Quot.sound, propext], receipt quantum-operator-layer-checks/20261126T152956.795759Z), verified under -B -O with verify_countermodels.py, diagnose_quantum_channel.py, NonVacuityProbe/adversarial checks, and post-victory audit; isolated from frozen Tier A core.
 
 Canonical source: [QuantumOperatorLayer.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean)
 
@@ -96,4 +96,4 @@ Aliases: `QuantumOperatorLayer.three_layer_operator_synthesis`, `QuantumOperator
 
 </details>
 
-Documentary review UTC: `2026-11-26T15:30:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

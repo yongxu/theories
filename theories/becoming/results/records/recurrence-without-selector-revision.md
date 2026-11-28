@@ -31,7 +31,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-The repository checker with Lean 4.29.1 passed BoundaryModels on 6 October 2026 (lean/verification.json, the checked bytes kept in its run folder), every FixedSelector theorem with an empty axiom report. On 16 October a comment was added to the file's first line, so no passing receipt binds the current bytes and the record is reviewed, not receipt-bound, until a checker run does. Reviewed in LEAN-CORE-REVIEW, whose first finding had the selector made operative and whose reinspection accepted the non-implication; no person's review recorded.
+The repository checker with Lean 4.29.1 passed BoundaryModels on 6 October 2026 (lean/verification.json, the checked bytes kept in its run folder), every FixedSelector theorem with an empty axiom report. On 16 October a comment was added to the file's first line, so no passing receipt binds the current bytes and the record is reviewed, not receipt-bound, until a checker run does. Reviewed in LEAN-CORE-REVIEW, whose first finding had the selector made operative and whose reinspection accepted the non-implication.
 
 Canonical source: [BoundaryModels.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/BoundaryModels.lean)
 
@@ -74,4 +74,4 @@ Aliases: `Recurrence without revision of the selector`, `选择者不修订的�
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-01T09:47:31+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "在延续之下，普查的平衡分两半成立：没有分裂时止息复现需要生起复现，没有合并且计数有界时反之；两者都没有时平衡精确。",
     "en": "Under a continuation the census balance holds in two halves: without splits ceasing recurring needs arising recurring, and without merges under a bounded count conversely; with neither the balance is exact."
@@ -188,7 +188,7 @@
   },
   "correspondence": {
     "zh": "identity-across-steps 表明，追随形成的读法（生起、不息）依赖谁延续谁，而计数（更多）不依赖。本结果说明普查定律在谁延续谁改变时怎样保持：止息需要生起这一半在每个没有分裂的读法下保持，生起需要止息（计数有界时）这一半在每个没有合并的读法下保持；能抹去生起的恰是分裂，能抹去止息的恰是合并（Tandem）。读法（AI 的论证）：同一个展开读出的生起与止息随读法而变，但不能任意变：在没有分裂、没有合并的读法之间，两者的差恰是活跃者数目的变化。这是活动的计数；它不是 Ren 提议中的“生成的”“退化的”（Ren 写道“generative和degenerate虽然都在一个becoming model上，但是他们不overlap吧”，以“吧”预设二者不重叠，所以这一读法不是其所指；二者读作对能形成者的扩大与缩小，DELEGATED-CHOICES D2）；萌出与合并在生物中有其例（分裂繁殖、融合），那是应用，不是定理的内容。",
-    "en": "identity-across-steps shows that readings following a formation (arising, unceasing arising) depend on who continues whom, while the count (more) does not. This result says how the census laws hold as who continues whom changes: the half in which ceasing needs arising holds under every reading without splits, and the half in which arising needs ceasing (under a bounded count) under every reading without merges; what can remove arising is exactly a split, and what can remove ceasing exactly a merge (Tandem). A reading (the AI's argument): the arising and ceasing read of one unfolding change with the reading, but not arbitrarily: between readings without splits or merges, their difference is exactly the change in the number active. This is a count of activity; it is not the proposal's generative and degenerative (Ren wrote ‘generative和degenerate虽然都在一个becoming model上，但是他们不overlap吧’, a tag question presuming that they do not overlap, so this reading is not what is meant; they read as widening and narrowing what can form, DELEGATED-CHOICES D2); budding and merging have biological cases (fission, fusion), which are applications, not the content of the theorems."
+    "en": "identity-across-steps shows that readings following a formation (arising, unceasing arising) depend on who continues whom, while the count (more) does not. This result says how the census laws hold as who continues whom changes: the half in which ceasing needs arising holds under every reading without splits, and the half in which arising needs ceasing (under a bounded count) under every reading without merges; what can remove arising is exactly a split, and what can remove ceasing exactly a merge (Tandem). A reading (the argument here): the arising and ceasing read of one unfolding change with the reading, but not arbitrarily: between readings without splits or merges, their difference is exactly the change in the number active. This is a count of activity; it is not the proposal's generative and degenerative (Ren wrote ‘generative和degenerate虽然都在一个becoming model上，但是他们不overlap吧’, a tag question presuming that they do not overlap, so this reading is not what is meant; they read as widening and narrowing what can form, DELEGATED-CHOICES D2); budding and merging have biological cases (fission, fusion), which are applications, not the content of the theorems."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Identity.lean",
   "aliases": [

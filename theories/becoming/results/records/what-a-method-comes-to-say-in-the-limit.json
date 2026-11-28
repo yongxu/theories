@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-25T14:49:05+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A reading verified in the limit by a method fixed by the record is a union of closed readings; one refuted, a meet of open ones. With configurations told apart settling is verified in the limit; recurrence of Boolean moves is refuted there and, under Markov's principle, verified by no such method.",
     "zh": "由记录确定的方法在极限中证实的读法是闭读法之并，在极限中否证的读法是开读法之交。构型可区分时，止定在极限中被证实；布尔动作的复现在极限中被否证，在马尔可夫原则下没有这样的方法在极限中证实它。"
@@ -182,8 +182,8 @@
     "zh": "极限层级上的并；对角定律是否需要马尔可夫原则；实际探究读到这些层级上；独立审查。"
   },
   "correspondence": {
-    "en": "Readings verified in the limit are the Σ⁰₂ classes and those refuted in the limit the Π⁰₂ classes of the topology of runs; verification and refutation in the limit are those of formal learning theory (Putnam 1965, Gold 1967, Kelly 1996), stated with the positive form of refutation. Readings (the AI's): \"this has stopped changing\" is a claim inquiry can come to make by watching each step, though no step tells it the claim has become final; \"this changes again and again\" cannot be come to even in the limit; locating where a run stopped, from its not going on, is deciding.",
-    "zh": "极限中被证实的读法即运行拓扑的 Σ⁰₂ 类，极限中被否证的即 Π⁰₂ 类；极限中的证实与否证即形式学习理论中的（Putnam 1965、Gold 1967、Kelly 1996），否证取正面形式。读法（AI 的）：“这已不再改变”是探究可以通过逐步观察而得出并保持的主张，但没有哪一步告诉它这一主张已成定论；“这一再改变”即使在极限中也得不出；由运行不再继续而定位它在何处停止，就是判定。"
+    "en": "Readings verified in the limit are the Σ⁰₂ classes and those refuted in the limit the Π⁰₂ classes of the topology of runs; verification and refutation in the limit are those of formal learning theory (Putnam 1965, Gold 1967, Kelly 1996), stated with the positive form of refutation. Readings: \"this has stopped changing\" is a claim inquiry can come to make by watching each step, though no step tells it the claim has become final; \"this changes again and again\" cannot be come to even in the limit; locating where a run stopped, from its not going on, is deciding.",
+    "zh": "极限中被证实的读法即运行拓扑的 Σ⁰₂ 类，极限中被否证的即 Π⁰₂ 类；极限中的证实与否证即形式学习理论中的（Putnam 1965、Gold 1967、Kelly 1996），否证取正面形式。读法：“这已不再改变”是探究可以通过逐步观察而得出并保持的主张，但没有哪一步告诉它这一主张已成定论；“这一再改变”即使在极限中也得不出；由运行不再继续而定位它在何处停止，就是判定。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LimitVerification.lean",
   "aliases": [

@@ -205,31 +205,30 @@
 <text x="506" y="1243.6" font-size="14" text-anchor="start" fill="#1c1917">记为 formal-reuse 的使用（这一类留给使用所</text>
 <text x="506" y="1261.6" font-size="14" text-anchor="start" fill="#1c1917">引结果的已核验推理）：箭头指向被使用其结果</text>
 <text x="506" y="1279.6" font-size="14" text-anchor="start" fill="#1c1917">的那一章；曲线旁的数字为其使用次数，15 次</text>
-<text x="506" y="1297.6" font-size="14" text-anchor="start" fill="#1c1917">及以上才标出。这一类由 AI 写成的记录指定；</text>
-<text x="506" y="1315.6" font-size="14" text-anchor="start" fill="#1c1917">登记检查核对接口具备其字段、且其所引是记录</text>
-<text x="506" y="1333.6" font-size="14" text-anchor="start" fill="#1c1917">中带散列的参考文献之一（全部 1527 条这样的</text>
-<text x="506" y="1351.6" font-size="14" text-anchor="start" fill="#1c1917">边中有 891 条，所引的都是 Lean 文件）；没</text>
-<text x="506" y="1369.6" font-size="14" text-anchor="start" fill="#1c1917">有任何检查核对那里的 Lean 是否确实使用所引</text>
-<text x="506" y="1387.6" font-size="14" text-anchor="start" fill="#1c1917">的结果。</text>
-<line x1="470" y1="1404.6" x2="496" y2="1404.6" stroke="#1c1917" stroke-width="3.2" marker-end="url(#back)"/>
-<text x="506" y="1409.6" font-size="14" text-anchor="start" fill="#1c1917">同上；章序在前的一章的结果使用章序在后的一</text>
-<text x="506" y="1427.6" font-size="14" text-anchor="start" fill="#1c1917">章的结果时，线色较深。</text>
-<line x1="470" y1="1444.6" x2="496" y2="1444.6" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
-<text x="506" y="1449.6" font-size="14" text-anchor="start" fill="#1c1917">诠释（interpretive），用于论证上的依赖（虚</text>
-<text x="506" y="1467.6" font-size="14" text-anchor="start" fill="#1c1917">线；3 次及以上的配对）。</text>
-<line x1="470" y1="1484.6" x2="496" y2="1484.6" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
-<text x="506" y="1489.6" font-size="14" text-anchor="start" fill="#1c1917">应用（application），一个被复用的结果，连</text>
-<text x="506" y="1507.6" font-size="14" text-anchor="start" fill="#1c1917">同其对应与所添的前提（点线）。</text>
-<line x1="470" y1="1524.6" x2="496" y2="1524.6" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="3.4" stroke-linecap="round"/>
-<text x="506" y="1529.6" font-size="14" text-anchor="start" fill="#1c1917">辐条：粗细表示该章核心模块中在文法上陈述其</text>
-<text x="506" y="1547.6" font-size="14" text-anchor="start" fill="#1c1917">定理者所占的比例，其数写在章旁，作“m 个模</text>
-<text x="506" y="1565.6" font-size="14" text-anchor="start" fill="#1c1917">块中 k 个在文法上”。它计的是模块，不是推导</text>
-<text x="506" y="1583.6" font-size="14" text-anchor="start" fill="#1c1917">而得的结果。</text>
-<text x="506" y="1605.6" font-size="14" text-anchor="start" fill="#1c1917">不画出：相关（related，用于类比，1517 条边），</text>
-<text x="506" y="1623.6" font-size="14" text-anchor="start" fill="#1c1917">以及少于 10 次 formal-reuse 使用之配对的实</text>
-<text x="506" y="1641.6" font-size="14" text-anchor="start" fill="#1c1917">线；少于 15 次的不标数字。理论图“各章一览”</text>
-<text x="506" y="1659.6" font-size="14" text-anchor="start" fill="#1c1917">的中文版（THEORY-GRAPH.zh.md）中各章之间边</text>
-<text x="506" y="1677.6" font-size="14" text-anchor="start" fill="#1c1917">的种类（各表与配对列表）列出全部。</text>
-<text x="24" y="1753" font-size="13" text-anchor="start" fill="#57534e">图中文字为 AI 所译，义以英文版为准。由 tools/research/spine.py 依 theory-graph.json 与 spine.json 画出；</text>
-<text x="24" y="1769" font-size="13" text-anchor="start" fill="#57534e">它显示什么、不显示什么，见 THEORY-GRAPH.zh.md 的“这幅图显示什么、不显示什么”。</text>
+<text x="506" y="1297.6" font-size="14" text-anchor="start" fill="#1c1917">及以上才标出。结果记录标明这一类别。登记检</text>
+<text x="506" y="1315.6" font-size="14" text-anchor="start" fill="#1c1917">查核对接口具备其字段、且其所引是记录中带散</text>
+<text x="506" y="1333.6" font-size="14" text-anchor="start" fill="#1c1917">列的参考文献之一（全部 1527 条这样的边中有</text>
+<text x="506" y="1351.6" font-size="14" text-anchor="start" fill="#1c1917">891 条，所引的都是 Lean 文件）；这项检查</text>
+<text x="506" y="1369.6" font-size="14" text-anchor="start" fill="#1c1917">不验证所引结果是否用于 Lean 证明。</text>
+<line x1="470" y1="1386.6" x2="496" y2="1386.6" stroke="#1c1917" stroke-width="3.2" marker-end="url(#back)"/>
+<text x="506" y="1391.6" font-size="14" text-anchor="start" fill="#1c1917">同上；章序在前的一章的结果使用章序在后的一</text>
+<text x="506" y="1409.6" font-size="14" text-anchor="start" fill="#1c1917">章的结果时，线色较深。</text>
+<line x1="470" y1="1426.6" x2="496" y2="1426.6" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
+<text x="506" y="1431.6" font-size="14" text-anchor="start" fill="#1c1917">诠释（interpretive），用于论证上的依赖（虚</text>
+<text x="506" y="1449.6" font-size="14" text-anchor="start" fill="#1c1917">线；3 次及以上的配对）。</text>
+<line x1="470" y1="1466.6" x2="496" y2="1466.6" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
+<text x="506" y="1471.6" font-size="14" text-anchor="start" fill="#1c1917">应用（application），一个被复用的结果，连</text>
+<text x="506" y="1489.6" font-size="14" text-anchor="start" fill="#1c1917">同其对应与所添的前提（点线）。</text>
+<line x1="470" y1="1506.6" x2="496" y2="1506.6" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="3.4" stroke-linecap="round"/>
+<text x="506" y="1511.6" font-size="14" text-anchor="start" fill="#1c1917">辐条：粗细表示该章核心模块中在文法上陈述其</text>
+<text x="506" y="1529.6" font-size="14" text-anchor="start" fill="#1c1917">定理者所占的比例，其数写在章旁，作“m 个模</text>
+<text x="506" y="1547.6" font-size="14" text-anchor="start" fill="#1c1917">块中 k 个在文法上”。它计的是模块，不是推导</text>
+<text x="506" y="1565.6" font-size="14" text-anchor="start" fill="#1c1917">而得的结果。</text>
+<text x="506" y="1587.6" font-size="14" text-anchor="start" fill="#1c1917">不画出：相关（related，用于类比，1517 条边），</text>
+<text x="506" y="1605.6" font-size="14" text-anchor="start" fill="#1c1917">以及少于 10 次 formal-reuse 使用之配对的实</text>
+<text x="506" y="1623.6" font-size="14" text-anchor="start" fill="#1c1917">线；少于 15 次的不标数字。理论图“各章一览”</text>
+<text x="506" y="1641.6" font-size="14" text-anchor="start" fill="#1c1917">的中文版（THEORY-GRAPH.zh.md）中各章之间边</text>
+<text x="506" y="1659.6" font-size="14" text-anchor="start" fill="#1c1917">的种类（各表与配对列表）列出全部。</text>
+<text x="24" y="1753" font-size="13" text-anchor="start" fill="#57534e">由 tools/research/spine.py 依 theory-graph.json 与 spine.json 画出；它显示什么、不显示什么，见</text>
+<text x="24" y="1769" font-size="13" text-anchor="start" fill="#57534e">THEORY-GRAPH.zh.md 的“这幅图显示什么、不显示什么”。</text>
 </svg>

@@ -51,7 +51,7 @@ Wire ScopeDynamics mutual-fate and reciprocal exclusion gates with non-entailmen
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): formalizes selective survival of wider scopes under mutual fate and why uncoordinated commons select myopic defectors until coupled reciprocal gating closes defection.
+Reading: formalizes selective survival of wider scopes under mutual fate and why uncoordinated commons select myopic defectors until coupled reciprocal gating closes defection.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -80,4 +80,4 @@ Aliases: `Becoming.ScopeDynamics.scopeLaw_cannot_entail_unrestricted`, `Becoming
 
 </details>
 
-Documentary review UTC: `2026-11-23T18:12:27+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

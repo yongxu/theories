@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-28T11:54:51+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "一族历史恰在含有它的拼接时是某个律的历史族；历史把律固定到死路为止。",
     "en": "A family of histories is a law's exactly where it holds its splices, and histories fix a law up to its dead ends."
@@ -131,8 +131,8 @@
     "en": "The same correspondence for weighted laws and their sums over histories (see sum-over-histories-exact); continuous time."
   },
   "correspondence": {
-    "en": "Following Ren's “move towards 100%” of 12 October 2026: completeness in the strong sense, the laws of a kind being all its laws, held before for counting only (tally_iff_counted). The case of one history showed that a history fixes the law it shows and named where the correspondence is not an identity, dead ends and splices; this shows that these two are the whole of it. An AI reading: law and history are one unfolding read two ways, the law read off the unfolding (its source, Ren's “there are no two realities” of 12 October 2026, is in the references); with this result, a law read off histories is a family of histories holding its splices and nothing else; what a law set over the unfolding can add are dead ends, which no history shows; the splice is memory's absence: a law answers from where one is, not from how one came there.",
-    "zh": "按 Ren 2026-10-12 的“move towards 100%”：完备在强的意义上，即一类规律是该类的全部规律，此前只对计数成立（tally_iff_counted）。一段历史的情形证明历史固定它所显示的律，并指出对应不是同一之处：死路与拼接；这里证明这两者就是全部。AI 的读法：律与历史是同一展开的两种读法，律从展开读出（其来源 Ren 2026-10-12 的“there are no two realities”见参考）；在本结果之下，从历史读出的律就是含有拼接的历史族，别无其他；置于展开之上的律所能多出的只是死路，没有历史显示它们；拼接是记忆的缺席：律从所在处作答，不从怎样来到此处作答。"
+    "en": "Following Ren's “move towards 100%” of 12 October 2026: completeness in the strong sense, the laws of a kind being all its laws, held before for counting only (tally_iff_counted). The case of one history showed that a history fixes the law it shows and named where the correspondence is not an identity, dead ends and splices; this shows that these two are the whole of it. An interpretation: law and history are one unfolding read two ways, the law read off the unfolding (its source, Ren's “there are no two realities” of 12 October 2026, is in the references); with this result, a law read off histories is a family of histories holding its splices and nothing else; what a law set over the unfolding can add are dead ends, which no history shows; the splice is memory's absence: a law answers from where one is, not from how one came there.",
+    "zh": "按 Ren 2026-10-12 的“move towards 100%”：完备在强的意义上，即一类规律是该类的全部规律，此前只对计数成立（tally_iff_counted）。一段历史的情形证明历史固定它所显示的律，并指出对应不是同一之处：死路与拼接；这里证明这两者就是全部。此处的读法：律与历史是同一展开的两种读法，律从展开读出（其来源 Ren 2026-10-12 的“there are no two realities”见参考）；在本结果之下，从历史读出的律就是含有拼接的历史族，别无其他；置于展开之上的律所能多出的只是死路，没有历史显示它们；拼接是记忆的缺席：律从所在处作答，不从怎样来到此处作答。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Histories.lean",
   "aliases": [

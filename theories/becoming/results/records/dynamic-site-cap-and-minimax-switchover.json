@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-27T02:20:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "LeaseWindow pre-commit reprobing catches alias drift while TOCTOU outside the window defeats any pre-commit verifier; 3-way jointLoadProbe uncovers hidden shared caps invisible to pairwise probes; and MinimaxSwitchoverCert uniformly discharges SwitchoverHandoffGate across [d_lo, d_hi]."
   },
@@ -73,13 +73,13 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; promoted into 0-axiom Init-only core closure on Lean v4.30.0-rc2 (becoming-checks/20261127T021500.926859Z): 22 theorems, 55 declarations, 0 nonempty axioms, 0 market words; paired with f2_dynamic_site_cap_sim.py (64 seeds x 6 epochs, 7/7 PASS)."
+    "en": "Promoted into 0-axiom Init-only core closure on Lean v4.30.0-rc2 (becoming-checks/20261127T021500.926859Z): 22 theorems, 55 declarations, 0 nonempty axioms, 0 market words; paired with f2_dynamic_site_cap_sim.py (64 seeds x 6 epochs, 7/7 PASS)."
   },
   "next_delta": {
     "en": "Human read by Ren; test lease-reprobing and joint-cap discovery on live multi-agent tool pools."
   },
   "correspondence": {
-    "en": "Reading (AI-written): closes the three gaps left open by static PulseSiteCapDiscovery (post-probe rewiring, hidden shared caps, and interval-bounded switchDraw)."
+    "en": "Reading: closes the three gaps left open by static PulseSiteCapDiscovery (post-probe rewiring, hidden shared caps, and interval-bounded switchDraw)."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DynamicSiteCapDiscovery.lean",
   "aliases": [

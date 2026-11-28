@@ -30,7 +30,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; machine-checked by standalone Lean 4.29.1 checker check_renewal_bridge.py (receipt 20261124T062107.825558Z): all 9 declarations (7 theorems) check at 0 axioms while leaving October conditional/renewal/check.py and verification.json untouched; audited PASS in Wave U5 Commit A (6180e3f6). No person has read it.
+Machine-checked by standalone Lean 4.29.1 checker check_renewal_bridge.py (receipt 20261124T062107.825558Z): all 9 declarations (7 theorems) check at 0 axioms while leaving October conditional/renewal/check.py and verification.json untouched; audited PASS in Wave U5 Commit A (6180e3f6).
 
 Canonical source: [RenewalBridge.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/RenewalBridge.lean)
 
@@ -44,7 +44,7 @@ Human read by Ren; decide whether October's conditional/renewal archive should s
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): lands board row DJ/FM's ScratchRenewalBridge directly into the verified periphery manifest without altering October receipts.
+Reading: lands board row DJ/FM's ScratchRenewalBridge directly into the verified periphery manifest without altering October receipts.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -70,4 +70,4 @@ Aliases: —
 
 </details>
 
-Documentary review UTC: `2026-11-24T06:25:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

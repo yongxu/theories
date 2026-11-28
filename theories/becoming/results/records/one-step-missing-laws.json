@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-01T09:47:31+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Two laws of one step join those stated: something taken from a family has a relatum taking it, and, with balance at a condition, nothing is taken from it beyond what stood there with what was given to it.",
     "zh": "一步之律中另有两条加入所陈述者：从家族中有所取，就有关系项取用它；在某条件处平衡时，从它所取的不超过它所立的加上给它的。"
@@ -116,8 +116,8 @@
     "zh": "对平衡、耗减而不封闭、封闭而不耗减的家族，证明 Locality 所陈述的规律加上这里的两条中，哪些是一步的全部规律。"
   },
   "correspondence": {
-    "zh": "完备性的证明发现所陈述的一步之律缺两条。读法（AI 的读法）：有所取就有取用者，以及平衡时所取不超过所立加所给，是一步之律的一部分，此前只隐含在定义中。",
-    "en": "The proof of completeness found two laws missing from those stated of one step. Reading (an AI reading): that something taken has a taker, and that, with balance, nothing is taken beyond what stood with what was given, belong to the laws of one step, and were before only implicit in the definitions."
+    "zh": "完备性的证明发现所陈述的一步之律缺两条。读法：有所取就有取用者，以及平衡时所取不超过所立加所给，是一步之律的一部分，此前只隐含在定义中。",
+    "en": "The proof of completeness found two laws missing from those stated of one step. Reading: that something taken has a taker, and that, with balance, nothing is taken beyond what stood with what was given, belong to the laws of one step, and were before only implicit in the definitions."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OneStep.lean",
   "aliases": [

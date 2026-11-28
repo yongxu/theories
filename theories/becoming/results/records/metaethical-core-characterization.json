@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-10-30T17:41:46+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "On a connected whole with a living claim and a standpoint, living significance is equivalent to a seed with relational and standpoint neutrality; with these and A, a sound inquiry for new living content gives each position with access a contributory reason. Each premise is needed.",
     "zh": "已形成关系把活的主张连在一起、且有一个活的主张与一个立场时，生生之意义等价于种子加关系中立与立场中立；有了这些与 A，以新的活的内容为目标的 sound 探究给每个有通达的位置一项支持理由。每个前提都不可少。"
@@ -228,8 +228,8 @@
     "zh": "独立审查 A 的外在论辩护与两种中立的论证；跨运行成立的 living 与 related 读法，并与普遍理由接通；为比较所选读法的哲学论证。"
   },
   "correspondence": {
-    "zh": "living 读作生生（AI 的读法）；对应生生之意义时取更新型形成的关系读法（relational-renewal-classification、relational-reading-comparison），这是对应，不是本模块的 Lean 结果。related 是非零的已形成关系（条件、依存、传承、合作），在应用中须有证据；位置的通达可写成被实现的主张（AccessAt）。有限模型中的两个立场与三个生命只用于极小性。在 Becoming 层，living 与 related 的读法都取自一次运行（becoming-renewal-reading、becoming-stepwise-reading），所以连通与 universal_reason 的应用相对于该运行；不依赖运行的读法尚未给出。",
-    "en": "`living` reads 生生 (an AI reading); matching living significance uses the relational reading of renewing formation (relational-renewal-classification, relational-reading-comparison), a correspondence and not a Lean result of this module. `related` is a nonzero formed relation (conditioning, dependence, descent, cooperation) needing evidence in each application; a position's access can be a realized claim (AccessAt). The finite model's two standpoints and three lives serve minimality only. On the Becoming layer, the readings of `living` and `related` are taken from one run (becoming-renewal-reading, becoming-stepwise-reading), so connection and the application of universal_reason are relative to that run; a run-independent reading is not yet given."
+    "zh": "living 读作生生（此处的读法）；对应生生之意义时取更新型形成的关系读法（relational-renewal-classification、relational-reading-comparison），这是对应，不是本模块的 Lean 结果。related 是非零的已形成关系（条件、依存、传承、合作），在应用中须有证据；位置的通达可写成被实现的主张（AccessAt）。有限模型中的两个立场与三个生命只用于极小性。在 Becoming 层，living 与 related 的读法都取自一次运行（becoming-renewal-reading、becoming-stepwise-reading），所以连通与 universal_reason 的应用相对于该运行；不依赖运行的读法尚未给出。",
+    "en": "`living` reads 生生 (an interpretation); matching living significance uses the relational reading of renewing formation (relational-renewal-classification, relational-reading-comparison), a correspondence and not a Lean result of this module. `related` is a nonzero formed relation (conditioning, dependence, descent, cooperation) needing evidence in each application; a position's access can be a realized claim (AccessAt). The finite model's two standpoints and three lives serve minimality only. On the Becoming layer, the readings of `living` and `related` are taken from one run (becoming-renewal-reading, becoming-stepwise-reading), so connection and the application of universal_reason are relative to that run; a run-independent reading is not yet given."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Metaethics.lean",
   "aliases": [

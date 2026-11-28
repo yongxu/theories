@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-24T06:25:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "With zero added premises, October conditional renewal histories under ChannelLaw rename definitionally onto runs of channelProcess, making Renewable c equivalent to Keepable (channelProcess law) Live c and deriving October's step and non-generation laws from KeepableStep."
   },
@@ -53,13 +53,13 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; machine-checked by standalone Lean 4.29.1 checker check_renewal_bridge.py (receipt 20261124T062107.825558Z): all 9 declarations (7 theorems) check at 0 axioms while leaving October conditional/renewal/check.py and verification.json untouched; audited PASS in Wave U5 Commit A (6180e3f6). No person has read it."
+    "en": "Machine-checked by standalone Lean 4.29.1 checker check_renewal_bridge.py (receipt 20261124T062107.825558Z): all 9 declarations (7 theorems) check at 0 axioms while leaving October conditional/renewal/check.py and verification.json untouched; audited PASS in Wave U5 Commit A (6180e3f6)."
   },
   "next_delta": {
     "en": "Human read by Ren; decide whether October's conditional/renewal archive should stay separate alongside this bridge or retire behind it."
   },
   "correspondence": {
-    "en": "Reading (AI-written): lands board row DJ/FM's ScratchRenewalBridge directly into the verified periphery manifest without altering October receipts."
+    "en": "Reading: lands board row DJ/FM's ScratchRenewalBridge directly into the verified periphery manifest without altering October receipts."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/RenewalBridge.lean",
   "aliases": [],

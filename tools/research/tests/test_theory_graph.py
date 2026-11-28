@@ -131,7 +131,7 @@ class TheoryGraphTest(unittest.TestCase):
         self.assertFalse(hm['formal_reuse_lean_verified'])
         self.assertIn('proof-uses/', hm['warning'])
         page = self.out[theory_graph.PAGE]
-        self.assertIn('Honesty note (machine-generated)', page)
+        self.assertIn('Evidence for graph edges', page)
         self.assertIn('[a, b]', hm['formal_reuse_proof_use_note'])
         self.assertIn('opposite to the prose link', hm['formal_reuse_proof_use_note'])
         proof_uses = theory_graph.proof_uses

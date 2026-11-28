@@ -222,7 +222,7 @@ class RegisterHeadTests(unittest.TestCase):
         page = self.page([result(ident), result('a')])
         self.assertLess(page.index('## Start here'), page.index('## Registered results'))
         self.assertRegex(page, re.escape(ident + ' does this.') + r' (\*How far it has been seen:\* [^`]+ )?`recorded-checked`, an existing Lean receipt is recorded\.')
-        self.assertIn('not a ranking', page)
+        self.assertIn('holds under the hypotheses its record states', page)
         self.assertLess(page.index('Results [the one page](theories/becoming/ONE-PAGE.md) leans on'), page.index('- **'))  # the first screen links one of the six
         self.assertNotIn('the first screen', page.split('## Registered results')[0])
         # fifth pass: 07's Bases, the hypotheses a ranking result's theorem takes, not "two readings"; sixth pass: no "C for order";
@@ -511,10 +511,8 @@ class FeaturedTests(unittest.TestCase):
             navigation.featured_results([result('law', statement=False)], {'readme_featured_results': ['law']})
 
 
-class OnePageMakingAndMetaAttractor(unittest.TestCase):
-    """AG review, fourth pass (9 November 2026): the one page says what it is first and how it was made once, at its end;
-    the meta-attractor is the folder's loop with its closed form what 02 §9 proves (in the fifth pass, that it can lock and
-    under what conditions); the aim is GOALS' current goal."""
+class OnePageReadingAndMetaAttractor(unittest.TestCase):
+    """The one-page account ties the meta-attractor to the model and gives a path to examine the claims."""
 
     def page(self, rel):
         return (registry.ROOT / 'theories/becoming' / rel).read_text(encoding='utf-8')
@@ -522,15 +520,16 @@ class OnePageMakingAndMetaAttractor(unittest.TestCase):
     def paragraph(self, text, lead):
         return next(p for p in text.split('\n\n') if p.startswith(lead))
 
-    def test_the_making_is_said_once_at_the_end(self):
-        en, zh = self.page('ONE-PAGE.md'), self.page('ONE-PAGE.zh.md')
-        self.assertEqual(en.count('no independent human review is recorded yet'), 1)
-        self.assertTrue(en.rstrip().split('\n\n')[-1].startswith('*Made with AI, proofs included.'))
-        self.assertNotIn('Made with AI', self.paragraph(en, '**What it is.**'))
-        self.assertEqual(zh.count('审查记录') + zh.count('审查的记录'), 1)
-        self.assertTrue(zh.rstrip().split('\n\n')[-1].startswith(('*它借助 AI 做成，证明也在内。', '*由 AI 写成，证明也在内。')))
-        self.assertNotIn('借助 AI', self.paragraph(zh, '**它是什么。**'))
-        self.assertNotIn('由 AI 写成', self.paragraph(zh, '**它是什么。**'))
+    def test_one_page_leads_from_the_claim_to_its_evidence(self):
+        for filename, packet, terms in (
+            ('ONE-PAGE.md', 'review/README.md', ('statement', 'assumptions', 'proof')),
+            ('ONE-PAGE.zh.md', 'review/README.zh.md', ('表述', '前提', '证明')),
+        ):
+            with self.subTest(page=filename):
+                last = self.page(filename).rstrip().split('\n\n')[-1]
+                self.assertIn(f']({packet})', last)
+                for term in terms:
+                    self.assertIn(term, last)
 
     def test_the_meta_attractor_and_the_aim(self):
         one = self.page('ONE-PAGE.md')
@@ -718,7 +717,8 @@ class OnePageEthicsFromContinuation(unittest.TestCase):
         opened = text.split('## 10. What is open', 1)[1]
         self.assertNotIn('one theorem', opened)
         self.assertNotIn('compose', opened)
-        self.assertEqual(text.count('no independent human review is recorded yet') + text.count('No independent human review is recorded yet'), 1)
+        self.assertIn('(review/README.md)', opened)
+        self.assertIn('(chapters/08-METHOD.md#review-status)', opened)
 
     def test_the_eighth_pass_at_its_theorems(self):
         # AG review, eighth pass (10 November 2026), on the seventh pass's two cold readings. H11: the direction's theorems

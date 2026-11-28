@@ -66,7 +66,7 @@ Probabilistic candidates and the value of a noisy reading in the periphery; an i
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-A deterministic case of a model right along the course its own choices take and wrong off it, never refuted there, related to self-confirming equilibrium (Fudenberg and Levine 1993) and incomplete learning (Rothschild 1974); the choice is a specified one-step worst case, the special case of maxmin over candidates (Gilboa and Schmeidler 1989). Beside what-seeking-cannot-separate, where no experiment the formation can choose separates two hypotheses, here one does, and a formation choosing through its model need not choose it. AI reading: where every separating answer breaks a task, no formation keeping the task learns which world holds, a deterministic two-run obstruction beside safe-exploration methods that guarantee exploration under regularity and reachability assumptions (Sui, Gotovos, Burdick and Krause 2015; Turchetta, Berkenkamp and Krause 2016). These are readings, not containments.
+A deterministic case of a model right along the course its own choices take and wrong off it, never refuted there, related to self-confirming equilibrium (Fudenberg and Levine 1993) and incomplete learning (Rothschild 1974); the choice is a specified one-step worst case, the special case of maxmin over candidates (Gilboa and Schmeidler 1989). Beside what-seeking-cannot-separate, where no experiment the formation can choose separates two hypotheses, here one does, and a formation choosing through its model need not choose it. Interpretation: where every separating answer breaks a task, no formation keeping the task learns which world holds, a deterministic two-run obstruction beside safe-exploration methods that guarantee exploration under regularity and reachability assumptions (Sui, Gotovos, Burdick and Krause 2015; Turchetta, Berkenkamp and Krause 2016). These are readings, not containments.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -103,4 +103,4 @@ Aliases: `a model its course never refutes`, `其历程永不驳之模型`, `sel
 
 </details>
 
-Documentary review UTC: `2026-10-29T19:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

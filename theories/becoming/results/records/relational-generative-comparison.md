@@ -58,7 +58,7 @@ The same separation on a web of the World model: a coupling whose retention keep
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Retention and release concern a coupling within one unfolding; left and right are differentiated positions within it. Realization on the regimes' frame reads an actually present joint capacity, not all future outcomes having happened (an AI reading). The formal composition uses the activation law's output directly as the input to C on the same frame (the core Bundles module); it does not import the general practical-judgment or AI-direction modules.
+Retention and release concern a coupling within one unfolding; left and right are differentiated positions within it. Realization on the regimes' frame reads an actually present joint capacity, not all future outcomes having happened (an interpretation). The formal composition uses the activation law's output directly as the input to C on the same frame (the core Bundles module); it does not import the general practical-judgment or AI-direction modules.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -109,4 +109,4 @@ Aliases: `RelationalGrounding.released_profiles_are_carried`, `RelationalGroundi
 
 </details>
 
-Documentary review UTC: `2026-10-28T11:50:13+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

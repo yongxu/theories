@@ -76,7 +76,7 @@ Periphery instances of the lumping an actual architecture imposes (sharing acros
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren, 12 October 2026: “我觉得理更像是对结构和变化的规律的建模”. On Ren's reading 理 is the modeling of the laws of structure and of change; the AI reads a model of structure as a lumping (Lumped) and a model of change as a lumping the step goes alike across (GoAlike), and goAlike_iff_lumped says the two are one notion. This replaces the AI's reading in testing-within-couplings, “a model answerable to registration”; on Ren's reading a model is still tested only through what couples in. Readings (the AI's, adopted on Ren's delegation): when a model of what is irrelevant is right is when the world goes alike across what it lumps; the uniformity of nature is not a premise but that local condition; Goodman's new riddle is which lumping; every_determines_nothing is a finite, determined form of “no free lunch”; for a trained network the class is what training can reach, and generalization comes from the lumping that architecture, starting points and updates impose (sharing across positions, invariance, composition), not from the loss.
+Ren, 12 October 2026: “我觉得理更像是对结构和变化的规律的建模”. On Ren's reading 理 is the modeling of the laws of structure and of change; the AI reads a model of structure as a lumping (Lumped) and a model of change as a lumping the step goes alike across (GoAlike), and goAlike_iff_lumped says the two are one notion. This replaces the proposed reading in testing-within-couplings, “a model answerable to registration”; on Ren's reading a model is still tested only through what couples in. Readings (adopted on Ren's delegation): when a model of what is irrelevant is right is when the world goes alike across what it lumps; the uniformity of nature is not a premise but that local condition; Goodman's new riddle is which lumping; every_determines_nothing is a finite, determined form of “no free lunch”; for a trained network the class is what training can reach, and generalization comes from the lumping that architecture, starting points and updates impose (sharing across positions, invariance, composition), not from the loss.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -154,4 +154,4 @@ Aliases: `理`, `generalization`, `推广`, `uniformity of nature`
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

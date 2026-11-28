@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-24T08:58:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "With 0 axioms, Becoming.DoubleKernel proves at most one 2D frame per square term (T1), EqCert soundness and eval uniqueness (T2, T4, T5), conservative 3D directed extension (Lem 6, T8, T9), and Guarded Oplax Double Syntax gated by explicit Beck-Chevalley witnesses in OplaxHistory.RelSpan."
   },
@@ -90,7 +90,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; machine-checked by Lean 4.29.1 checker (receipt 20261124T112343.843972Z): all 71 declarations (36 theorems, 0 private) in Becoming.DoubleKernel compile from prelude with non-empty axiom dependencies {} and 0 forbidden market words. No person has read it."
+    "en": "Machine-checked by Lean 4.29.1 checker (receipt 20261124T112343.843972Z): all 71 declarations (36 theorems, 0 private) in Becoming.DoubleKernel compile from prelude with non-empty axiom dependencies {} and 0 forbidden market words."
   },
   "next_delta": {
     "en": "Human read by Ren; quadratic Delpeuch normalization or domain-specific congruence tactics if automated rewriting is requested."

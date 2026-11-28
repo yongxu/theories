@@ -4,7 +4,7 @@
 
 [首页](../../README.zh.md) · [English](BREAKAGE-ATLAS.md) · [纯数学核 `KERNEL`](KERNEL.zh.md) · [`WISDOM-KERNEL`](WISDOM-KERNEL.zh.md) · [`DAOLI-ROSETTA`](DAOLI-ROSETTA.zh.md)
 
-> **AI 自动编译自 `wisdom-ir.json` 与已通过验证的 Lean 4 收据。** 取代此前分散在多处的静态周期表；各锚点直接链接至对应 Lean 4 源码行与收据公理标牌，精确前提以所链源码签名为准。
+> 同一条规律在经典概率和量子模型中分别怎样成立？各行对照两种情形。点击 Lean 声明可查看精确前提，旁注列出证明使用的公理。
 
 | 象限 / 层级 | 结构定律或破缺 | 经典 `L2` 表现 | 量子非对易 `L3` 表现 | 已核验 Lean 锚点（公理与源码行） |
 |---|---|---|---|---|

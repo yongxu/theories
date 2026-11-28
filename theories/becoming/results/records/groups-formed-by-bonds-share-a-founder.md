@@ -38,7 +38,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Checked by the module's checker with Lean 4.29.1 (receipt developmental-association-verification, passed 7 October 2026, fresh temporary build, source unchanged during the check; it binds the current bytes, which later receipts of other modules re-check): DevelopmentalAssociation, 41 declarations audited, 19 theorems, 15 cited here. The study records a review by the implementing author, no independent review; no person's review recorded.
+Checked by the module's checker with Lean 4.29.1 (receipt developmental-association-verification, passed 7 October 2026, fresh temporary build, source unchanged during the check; it binds the current bytes, which later receipts of other modules re-check): DevelopmentalAssociation, 41 declarations audited, 19 theorems, 15 cited here. The study records a review by the implementing author, no independent review.
 
 Canonical source: [DevelopmentalAssociation.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/DevelopmentalAssociation.lean)
 
@@ -81,4 +81,4 @@ Aliases: `Groups formed by bonds share a founder`, `由键形成的组有共同�
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

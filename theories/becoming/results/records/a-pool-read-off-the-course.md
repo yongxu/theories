@@ -40,7 +40,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, axiom report empty; a leaf. Short compositions of the lock laws of capture through the rule and of closed capture, near-definitional; the witnesses computed on small counts, their lasting outcomes by the laws. Written by an AI; readers of other models read it cold (READER); no human audit.
+Pure core, axiom report empty; a leaf. Short compositions of the lock laws of capture through the rule and of closed capture, near-definitional; the witnesses computed on small counts, their lasting outcomes by the laws. Written by an AI; readers of other models read it cold (READER).
 
 Canonical source: [PoolFromCourse.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolFromCourse.lean)
 
@@ -54,7 +54,7 @@ The pool's presence read off lines carrying readings under selection by share, s
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (the AI's, from its knowledge): a rule whose critics or auditors are removed by the course it favours, and then read by those who remain, as in regulatory capture once the regulated staff the regulator; for trained systems, an evaluation whose raters are drawn from the outputs it selects.
+Reading (from recollection): a rule whose critics or auditors are removed by the course it favours, and then read by those who remain, as in regulatory capture once the regulated staff the regulator; for trained systems, an evaluation whose raters are drawn from the outputs it selects.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -92,4 +92,4 @@ Aliases: `a pool read off the course`, `where a lock read off the share can be l
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

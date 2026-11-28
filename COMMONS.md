@@ -7,3 +7,5 @@ What its writers wrote needs no one's permission for anything. Read it, copy it,
 So "no licence" here is not "all rights reserved". It is the opposite: the writers reserve no right and will assert none, so no permission is needed.
 
 Material from others, wherever it sits in the repository, is not the writers' to release. People's own words kept in `sources/` are theirs to share as they choose, and editions, translations and datasets made by others stay under the terms their provenance notes give.
+
+*Initial contributors / 初版贡献者 · Ren & AI collaborators*

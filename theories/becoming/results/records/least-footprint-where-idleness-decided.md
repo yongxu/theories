@@ -57,7 +57,7 @@ A concrete boundary world with undecidable idleness, non-Boolean footprints and 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-This result connects the footprint supplied in the laws of the order of exchanges (exchanges-commute-unless-joined, order-of-exchanges-is-the-invariant) to idleness in the world: first state how relations remain unmoved across a step, then use the decision to read off the least touched region. The formal condition does not establish that actual worlds have this decision. The reading is the AI's.
+This result connects the footprint supplied in the laws of the order of exchanges (exchanges-commute-unless-joined, order-of-exchanges-is-the-invariant) to idleness in the world: first state how relations remain unmoved across a step, then use the decision to read off the least touched region. The formal condition does not establish that actual worlds have this decision. This is a proposed reading.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -109,4 +109,4 @@ Aliases: `Becoming.Footprinted.DecidesIdle`, `Becoming.Footprinted.least`, `Beco
 
 </details>
 
-Documentary review UTC: `2026-10-28T05:47:54+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -65,7 +65,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261029T210603.495422Z): all 65 declarations of Becoming.FreeEnergyCounting, each with an empty axiom report. Drafted by an AI agent; an independent read-only review by another AI agent (REVIEW-UE21) and a re-check (RECHECK-UE21), study section 460; no person's review recorded.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261029T210603.495422Z): all 65 declarations of Becoming.FreeEnergyCounting, each with an empty axiom report. Drafted by an AI agent; an independent read-only review by another AI agent (REVIEW-UE21) and a re-check (RECHECK-UE21), study section 460.
 
 Canonical source: [FreeEnergyCounting.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeEnergyCounting.lean)
 
@@ -116,4 +116,4 @@ Aliases: `The free-energy bound in counts`, `计数之自由能界`, `free-energ
 
 </details>
 
-Documentary review UTC: `2026-10-29T21:09:41+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

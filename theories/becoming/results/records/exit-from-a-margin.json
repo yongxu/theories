@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-25T16:34:54+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A balanced level standing m above a need reaches it within n steps on at most n·p·q/m² of the weight, by Kolmogorov's maximal inequality in counting form; a break is reaching it from m + 1. Given a record leaving the level m′ above the need, the share is the share from m′.",
     "zh": "高于需要 m 之平衡水平，于 n 步内达到需要者至多占 n·p·q/m² 之重，即计数形式之 Kolmogorov 极大不等式；断裂即自 m + 1 达到之。给定使水平高于需要 m′ 之记录，其份额即自 m′ 之份额。"
@@ -132,16 +132,16 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T163242.561061Z): Becoming.ConditionalWeights, 110 declarations, every one with an empty axiom report; this record cites 32 of them and conditioning-by-restriction the other 78; Typicality.typical_throughout in the same receipt. Built in one session; an independent read-only review by a separate AI agent with a Lean rebuild, its findings taken and the revision re-checked, in study section 412; no person's review recorded.",
-    "zh": "Lean 4.29.1 合并检查器实查（回执 20261025T163242.561061Z）：Becoming.ConditionalWeights，110 项声明，公理报告皆空；本记录引其 32 项，conditioning-by-restriction 引其余 78 项；Typicality.typical_throughout 在同一回执。于一会话中构建；另一 AI 代理作独立只读审查并重建 Lean，其所见皆采，修订经复查，见研究第 412 节；尚无人审之记录。"
+    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T163242.561061Z): Becoming.ConditionalWeights, 110 declarations, every one with an empty axiom report; this record cites 32 of them and conditioning-by-restriction the other 78; Typicality.typical_throughout in the same receipt. Built in one session; an independent read-only review by a separate AI agent with a Lean rebuild, its findings taken and the revision re-checked, in study section 412.",
+    "zh": "Lean 4.29.1 合并检查器实查（回执 20261025T163242.561061Z）：Becoming.ConditionalWeights，110 项声明，公理报告皆空；本记录引其 32 项，conditioning-by-restriction 引其余 78 项；Typicality.typical_throughout 在同一回执。于一会话中构建；另一 AI 代理作独立只读审查并重建 Lean，其所见皆采，修订经复查，见研究第 412 节。"
   },
   "next_delta": {
     "en": "The one-sided (Cantelli) form of the bound, never above one; exits for a level whose rises and falls do not balance; an exponential bound within the horizon; T6's invisible half in counting form; review by a person.",
     "zh": "界之单边（Cantelli）形式，永不过一；升降不平衡之水平之离开；其内之指数界；计数形式之 T6 不可见之半；人之审查。"
   },
   "correspondence": {
-    "en": "Kolmogorov's maximal inequality (1928), restated in counting form for a balanced walk on two values, with Chebyshev's bound (1867) its last step. Read with the free-energy principle, the bound is the unregulated case its reading of persisting is measured against: a balanced level that nothing reads leaves a margin m within n steps on at most n·p·q/m² of the weight, so leaving has surprisal at least log (m·m / (n·p·q)) where m·m exceeds n·p·q, and persisting longer needs a giving that reads the level. The record law is the independence of the steps given the weighting, read as the seen half of T6 with the weighting as its independently warranted model. The readings are the AI's, stated in development/ue2-conditional-weights/NOTE.md, with the review in REVIEW-UE2.md.",
-    "zh": "Kolmogorov 极大不等式（1928），为二值平衡游走以计数形式重述，Chebyshev 界（1867）为其最后一步。与自由能原理并读，此界为不受调节之情形，其持续之读法以之为衡：无物读之之平衡水平，于 n 步内离开边距 m 者至多占 n·p·q/m² 之重，故 m·m 大于 n·p·q 处离开之惊异至少为 log (m·m / (n·p·q))，更久之持续须一读其水平之给予。记录之律为给定权重时诸步之独立，读作 T6 可见之半，权重为其独立所据之模型。读法皆 AI 之读，载于 development/ue2-conditional-weights/NOTE.md，审查见 REVIEW-UE2.md。"
+    "en": "Kolmogorov's maximal inequality (1928), restated in counting form for a balanced walk on two values, with Chebyshev's bound (1867) its last step. Read with the free-energy principle, the bound is the unregulated case its reading of persisting is measured against: a balanced level that nothing reads leaves a margin m within n steps on at most n·p·q/m² of the weight, so leaving has surprisal at least log (m·m / (n·p·q)) where m·m exceeds n·p·q, and persisting longer needs a giving that reads the level. The record law is the independence of the steps given the weighting, read as the seen half of T6 with the weighting as its independently warranted model. The readings are recorded in development/ue2-conditional-weights/NOTE.md, with the review in REVIEW-UE2.md.",
+    "zh": "Kolmogorov 极大不等式（1928），为二值平衡游走以计数形式重述，Chebyshev 界（1867）为其最后一步。与自由能原理并读，此界为不受调节之情形，其持续之读法以之为衡：无物读之之平衡水平，于 n 步内离开边距 m 者至多占 n·p·q/m² 之重，故 m·m 大于 n·p·q 处离开之惊异至少为 log (m·m / (n·p·q))，更久之持续须一读其水平之给予。记录之律为给定权重时诸步之独立，读作 T6 可见之半，权重为其独立所据之模型。读法见 development/ue2-conditional-weights/NOTE.md，审查见 REVIEW-UE2.md。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConditionalWeights.lean",
   "aliases": [
@@ -268,7 +268,7 @@
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",
       "role": "statement",
-      "sha256": "42dfd2ef73aa348daa8f47ef7fc92b37163752857e48c2f87cacaa7904296c88"
+      "sha256": "794a09a293902e3a8cfc8b15f9606832ebc545acada1522465e0ff1ce4881b76"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

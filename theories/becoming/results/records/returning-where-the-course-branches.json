@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-28T12:24:56+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "返回者每步可得；处处返回恰是每个过程不离开的区域都保留它自己的每个可能。保留每个可能不给返回，不合并在有限多配置之内沿运行给返回，合并不必失去可能。",
     "en": "What returns can be had at every step; every configuration returns exactly where each region the process stays in keeps all its possibilities. Keeping every possibility does not give returning; merging nothing gives it along runs in finitely many configurations, and a merge may lose no possibility."
@@ -154,8 +154,8 @@
     "zh": "陈述路径分支之处，一个构形在多少步之内被吸入一个区域。"
   },
   "correspondence": {
-    "en": "Following Ren's “move towards 100%” of 12 October 2026: the three-way equivalence of determined change (recurrence-without-premise) fails for laws that are not determined (with a→a, a→b, b→c, c→c, b never returns); Ren then compared this with Feynman diagrams. This states those laws for every process. An AI reading: where the course branches, returning asks more than keeping every possibility; “losing nothing is returning” is a law of determined change within finitely many configurations, and under every process it holds along each run.",
-    "zh": "按 Ren 2026-10-12 的“move towards 100%”：确定变化的三方等价（recurrence-without-premise）对不确定的律不成立（a→a、a→b、b→c、c→c 中 b 从不返回）；Ren 随后把这比作费曼图。这里对每个过程陈述这些规律。AI 的读法：路径分支之处，返回比保留每个可能要求更多；“不失去即返回”是有限多配置中确定变化的规律，对每个过程它沿每个运行成立。"
+    "en": "Following Ren's “move towards 100%” of 12 October 2026: the three-way equivalence of determined change (recurrence-without-premise) fails for laws that are not determined (with a→a, a→b, b→c, c→c, b never returns); Ren then compared this with Feynman diagrams. This states those laws for every process. An interpretation: where the course branches, returning asks more than keeping every possibility; “losing nothing is returning” is a law of determined change within finitely many configurations, and under every process it holds along each run.",
+    "zh": "按 Ren 2026-10-12 的“move towards 100%”：确定变化的三方等价（recurrence-without-premise）对不确定的律不成立（a→a、a→b、b→c、c→c 中 b 从不返回）；Ren 随后把这比作费曼图。这里对每个过程陈述这些规律。此处的读法：路径分支之处，返回比保留每个可能要求更多；“不失去即返回”是有限多配置中确定变化的规律，对每个过程它沿每个运行成立。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Branching.lean",
   "aliases": [

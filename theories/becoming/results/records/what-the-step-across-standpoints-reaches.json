@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-10-22T14:40:29+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "From each standpoint's presupposition about its own continuation and standpoint-invariance, exactly the centers' continuation is forced to have significance, the continuation condition only where every formation is a center; a standpoint's own presupposition forces exactly its closure.",
     "zh": "由各立场关于自身延续的预设与对立场不变，被迫有意义的恰是诸中心的延续，仅当每个构成都是中心时才是延续条件；一个立场自身的预设恰迫使其闭包。"
@@ -132,7 +132,7 @@
     },
     {
       "en": "Which formations are centers, or that every formation is one: \"what wants its continuation\" is read as the centers, and the reading is the AI's (D59).",
-      "zh": "哪些构成是中心，或每个构成都是：“想要其延续者”读作诸中心，此读法是 AI 的（D59）。",
+      "zh": "哪些构成是中心，或每个构成都是：“想要其延续者”读作诸中心，此读法见 D59。",
       "kind": "scope"
     },
     {

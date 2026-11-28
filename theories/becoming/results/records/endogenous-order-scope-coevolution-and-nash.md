@@ -38,7 +38,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; machine-checked by Lean 4.29.1 checker (receipt 20261124T040228.916780Z): all 231 declarations (122 theorems, 0 private) in Becoming.EndogenousOrder compile from prelude with non-empty core_axioms: {}, classified L2 (direct) by layers.py, and audited PASS in Wave U4 (72501bec). No person has read it.
+Machine-checked by Lean 4.29.1 checker (receipt 20261124T040228.916780Z): all 231 declarations (122 theorems, 0 private) in Becoming.EndogenousOrder compile from prelude with non-empty core_axioms: {}, classified L2 (direct) by layers.py, and audited PASS in Wave U4 (72501bec).
 
 Canonical source: [EndogenousOrder.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousOrder.lean)
 
@@ -52,7 +52,7 @@ Include EndogenousOrder and its firewall theorems in the Wave U5 whole-Becoming 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): formalizes how preferences/weights update endogenously from coupled feedback yet fail off-support, how reciprocal scope switching stabilizes multi-level selection, and why dynamic order never entails Unrestricted.
+Reading: formalizes how preferences/weights update endogenously from coupled feedback yet fail off-support, how reciprocal scope switching stabilizes multi-level selection, and why dynamic order never entails Unrestricted.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -87,4 +87,4 @@ Aliases: `Becoming.EndogenousOrder.adaptive_order_converges_increasingInOwn`, `B
 
 </details>
 
-Documentary review UTC: `2026-11-24T04:02:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

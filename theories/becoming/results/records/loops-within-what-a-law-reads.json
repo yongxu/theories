@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-16T18:25:05+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "未读的水平耦合强度为零，所以回路在律所读之内；对每个只在储量低于阈值时才读它的律，储量的抬高到断裂为止不被带到任何处，断裂之前律的动作如其立律，没有经过储量的回路；汲取的见证中，回路在断裂处形成。",
     "en": "Unread levels couple with strength zero, so loops lie within what a law reads; for every law reading a stock only below a threshold, a raise is carried nowhere up to the break, before which the law acts as its standing law, no loop through the stock; in the draw witness the loop forms at the break."
@@ -145,8 +145,8 @@
     "en": "Reading only above a threshold, or in other shapes; the actual runaway after the break (lower bounds on responses); an independent review."
   },
   "correspondence": {
-    "zh": "Ren 2026-10-16 取的 P118 第三项读法与 P122 留下“一个形成的汲取开始回应其汲取所降低的水平，那里与 Becoming.Runaway 相遇”；AI 问是否开始把回路的形成与 Runaway 的策略接起来，Ren 答“please”。本结果在一个律中接起来。读法（AI 的，Ren 2026-10-16 同意：“agree in general”）：失控的断裂就是回路形成之处，Becoming.Runaway 中距离不耦合入与 Becoming.Closing 的形成是同一件事的两面；能使距离耦合入者是断裂之前对储量水平的读，它使回路更早形成。",
-    "en": "P118's third reading as Ren took it on 16 October 2026, and P122, left open “where a formation's drawing comes to respond to the level its drawing lowers, where this meets Becoming.Runaway”; asked whether to start joining loop formation with Runaway's policies, Ren wrote “please”. This result joins them within one law. Readings (the AI's, agreed by Ren on 16 October 2026: “agree in general”): a runaway's break is where a loop forms, the distance not coupling in, in Becoming.Runaway, and the formation of Becoming.Closing being one event seen from two sides; what lets the distance couple in is a reading of the stock's level before the break, which forms the loop earlier."
+    "zh": "Ren 2026-10-16 取的 P118 第三项读法与 P122 留下“一个形成的汲取开始回应其汲取所降低的水平，那里与 Becoming.Runaway 相遇”；AI 问是否开始把回路的形成与 Runaway 的策略接起来，Ren 答“please”。本结果在一个律中接起来。读法（Ren 2026-10-16 同意：“agree in general”）：失控的断裂就是回路形成之处，Becoming.Runaway 中距离不耦合入与 Becoming.Closing 的形成是同一件事的两面；能使距离耦合入者是断裂之前对储量水平的读，它使回路更早形成。",
+    "en": "P118's third reading as Ren took it on 16 October 2026, and P122, left open “where a formation's drawing comes to respond to the level its drawing lowers, where this meets Becoming.Runaway”; asked whether to start joining loop formation with Runaway's policies, Ren wrote “please”. This result joins them within one law. Readings (agreed by Ren on 16 October 2026: “agree in general”): a runaway's break is where a loop forms, the distance not coupling in, in Becoming.Runaway, and the formation of Becoming.Closing being one event seen from two sides; what lets the distance couple in is a reading of the stock's level before the break, which forms the loop earlier."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean",
   "aliases": [

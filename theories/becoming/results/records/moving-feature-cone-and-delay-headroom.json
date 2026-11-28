@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T07:50:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "MovingFeatureCone proves 2D cone equivalences for tau >= 1, exact algebraic Schur-Woodbury block reductions, perturbation stability, path inclusions, two-stage rotation relapse, and AlignmentReals delay headroom paired with pre-registered Schur/BBP LDL checks."
   },
@@ -87,7 +87,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written (Wave 4 B3 + Wave II harvest, 25 Nov 2026); MovingFeatureCone (468 lines, 16 thms/22 decls, 27 env consts) passed -O Lean 4.30.0-rc2 check (receipt 20261125T073734.445535Z; prior 20261124T224118.483231Z kept) under standard axioms. Pre-registered b3_de_ldl_check.py passed in 11.191s CPU (0/80 Jacobi mismatches, max err 7.954e-11; gamma=1/4 RMSE 0.0087 vs G2D 0.0171 / G1D 0.1083). Unread."
+    "en": "Record dated Wave 4 B3 + Wave II harvest, 25 Nov 2026. MovingFeatureCone (468 lines, 16 thms/22 decls, 27 env consts) passed -O Lean 4.30.0-rc2 check (receipt 20261125T073734.445535Z; prior 20261124T224118.483231Z kept) under standard axioms. Pre-registered b3_de_ldl_check.py passed in 11.191s CPU (0/80 Jacobi mismatches, max err 7.954e-11; gamma=1/4 RMSE 0.0087 vs G2D 0.0171 / G1D 0.1083). Unread."
   },
   "next_delta": {
     "en": "Human read by Ren; develop high-dimensional rolling first-passage or critical-edge scaling analysis if required."

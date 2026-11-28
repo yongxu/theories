@@ -40,7 +40,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, axiom report empty; a leaf. Each law is a near-definitional composition of laws already proved; what is new is that they are stated together and that the third law takes the per-center form, every relation within coupling in and affecting at a returning center among its cases, with Clearing's dweller for every coupling by level. Written by an AI; a reader of another model read the statements cold against this record and its home; no human audit.
+Pure core, axiom report empty; a leaf. Each law is a near-definitional composition of laws already proved; what is new is that they are stated together and that the third law takes the per-center form, every relation within coupling in and affecting at a returning center among its cases, with Clearing's dweller for every coupling by level. Written by an AI; a reader of another model read the statements cold against this record and its home.
 
 Canonical source: [BeyondCoupling.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BeyondCoupling.lean)
 
@@ -54,7 +54,7 @@ With the centers a flow gives (G1) in place of supplied centers, and mutual depe
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (the AI's): route (b)'s should, a center's boundary matching what it depends on, reaches the whole only where every center's closure is the whole; these laws are 07's D18 and D19 in theorem form for the own-closure reading. Where the own closure stays within the coupling closure, the dweller of Clearing, whose loss comes back to no one, is out of reach.
+Reading: route (b)'s should, a center's boundary matching what it depends on, reaches the whole only where every center's closure is the whole; these laws are 07's D18 and D19 in theorem form for the own-closure reading. Where the own closure stays within the coupling closure, the dweller of Clearing, whose loss comes back to no one, is out of reach.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -108,4 +108,4 @@ Aliases: `route (b)'s universal form closed`, `路线 (b) 的普遍形式闭合`
 
 </details>
 
-Documentary review UTC: `2026-11-09T13:34:10+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

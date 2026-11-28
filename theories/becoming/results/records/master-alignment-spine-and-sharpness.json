@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-23T19:52:23+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Horizontal OpenComposition of EndogenousTurning, UnifiedDrawdown, and ScopeDynamics preserves exposed and hidden viability, modular replacement, and synchronous multiscale transfer, alongside ReadsOnlyDynamics non-entailment and eleven CE01-CE10, CE14 sharpness witnesses plus WaterTank."
   },
@@ -121,7 +121,7 @@
     "en": "Connect future empirical evaluations and continuous stress tests to explicit Rule 2 recognition checks against the L0-L5 core suite."
   },
   "correspondence": {
-    "en": "Reading (AI-written): unites L0-L3 into one checkable core spine showing when coupled adaptive systems persist across compositions and where concrete failure modes break individual safeguards."
+    "en": "Reading: unites L0-L3 into one checkable core spine showing when coupled adaptive systems persist across compositions and where concrete failure modes break individual safeguards."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AlignmentSpine.lean",
   "aliases": [

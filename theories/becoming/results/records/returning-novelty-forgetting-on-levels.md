@@ -57,7 +57,7 @@ The same laws over branching processes (Becoming.Branching), with the bound as a
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren, 14 October 2026: “why do we need "World"? wasn't this about the whole and its parts, about everything?”, “no hard role has to be so - right now i think we are trapped by our speculative conditions”, “for us, non-Euclidean, or causality, still work”; and, to the relation-first re-founding in three steps, “please, finish all”. This result is the first step: the laws without the speculative conditions. Readings (the AI's, adopted on Ren's delegation): each condition is a state of the part the law is about, as curvature is a state of a region (an analogy of method, not an identification), so a necessary law needs no necessary condition; returning is what a bounded part does; novelty without end is gain without bound, which must come from beyond the part; a bounded present cannot hold its own history; and loss at each change ends change within as many changes as there are units.
+Ren, 14 October 2026: “why do we need "World"? wasn't this about the whole and its parts, about everything?”, “no hard role has to be so - right now i think we are trapped by our speculative conditions”, “for us, non-Euclidean, or causality, still work”; and, to the relation-first re-founding in three steps, “please, finish all”. This result is the first step: the laws without the speculative conditions. Readings (adopted on Ren's delegation): each condition is a state of the part the law is about, as curvature is a state of a region (an analogy of method, not an identification), so a necessary law needs no necessary condition; returning is what a bounded part does; novelty without end is gain without bound, which must come from beyond the part; a bounded present cannot hold its own history; and loss at each change ends change within as many changes as there are units.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -122,4 +122,4 @@ Aliases: `laws of returning on the levels alone`, `只用水平的回返`, `nove
 
 </details>
 
-Documentary review UTC: `2026-10-16T18:25:05+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

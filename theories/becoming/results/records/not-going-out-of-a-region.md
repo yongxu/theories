@@ -54,7 +54,7 @@ State a graded boundary on the grammar: nested regions along one relation, the s
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-In graph terms a region nothing goes out of has no edge leaving it, and a closed region holds every successor of its members. Classically the two are one; constructively the first is the closedness of the region's double negation, they coincide on stable regions, and that they coincide on all is excluded middle. A line from inside to outside crossing a leaving edge is a discrete intermediate value property, the mark law read on a region. Where membership is not stable, not going out leaves open where what a member bears the relation to lies: the logic's gap between a proposition and its double negation, not a fact of relations (the AI's reading).
+In graph terms a region nothing goes out of has no edge leaving it, and a closed region holds every successor of its members. Classically the two are one; constructively the first is the closedness of the region's double negation, they coincide on stable regions, and that they coincide on all is excluded middle. A line from inside to outside crossing a leaving edge is a discrete intermediate value property, the mark law read on a region. Where membership is not stable, not going out leaves open where what a member bears the relation to lies: the logic's gap between a proposition and its double negation, not a fact of relations (the proposed reading).
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -91,4 +91,4 @@ Aliases: `not going out of a region`, `不出一域`, `不出`, `nothing comes i
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

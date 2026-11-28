@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-20T09:46:22+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "For a family listed as groups of equal size, the selection term proper divides exactly into selection within the groups and selection among them; an amount selected against within every group is selected for in the whole only where selection among groups goes for it.",
     "zh": "对列为等大小之组的族，真正的选择项恰好分为组内选择与组间选择；在各组内被逆向选择之量，只在组间选择偏向它时才在整体中被选择。"
@@ -128,8 +128,8 @@
     "zh": "在流上把组读作各自族内的世系，连同各自从共同条件所取之量（DrawnBeyond）；不精确的传递；独立审查。"
   },
   "correspondence": {
-    "en": "The multilevel form of Price's equation (Price 1972; Hamilton 1975), the law of total covariance: with equal group sizes, Cov(w, z) = E_g[Cov_g(w, z)] + Cov_g(E[w], E[z]). levels is this with denominators cleared over ordered pairs (the whole's pairs number (km)^2, a group's m^2, the groups' k^2). Readings (the AI's): where selection within each group goes against what keeps a shared condition, the whole keeps it only through selection among groups.",
-    "zh": "Price 方程的多层形式（Price 1972；Hamilton 1975），即总协方差律：组大小相等时，Cov(w, z) = E_g[Cov_g(w, z)] + Cov_g(E[w], E[z])。levels 是它在有序对上消去分母的形式（整体的对数为 (km)^2，一组为 m^2，组间为 k^2）。读法（AI 的）：在每组内的选择逆向于维持共同条件之物处，整体只经由组间选择维持它。"
+    "en": "The multilevel form of Price's equation (Price 1972; Hamilton 1975), the law of total covariance: with equal group sizes, Cov(w, z) = E_g[Cov_g(w, z)] + Cov_g(E[w], E[z]). levels is this with denominators cleared over ordered pairs (the whole's pairs number (km)^2, a group's m^2, the groups' k^2). Readings: where selection within each group goes against what keeps a shared condition, the whole keeps it only through selection among groups.",
+    "zh": "Price 方程的多层形式（Price 1972；Hamilton 1975），即总协方差律：组大小相等时，Cov(w, z) = E_g[Cov_g(w, z)] + Cov_g(E[w], E[z])。levels 是它在有序对上消去分母的形式（整体的对数为 (km)^2，一组为 m^2，组间为 k^2）。读法：在每组内的选择逆向于维持共同条件之物处，整体只经由组间选择维持它。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionLevels.lean",
   "aliases": [
