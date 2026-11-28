@@ -141,6 +141,11 @@ srcDir = "scale-irreducibility"
 roots = ["ScaleIrreducibility"]
 
 [[lean_lib]]
+name = "OpenOntology"
+srcDir = "open-ontology"
+roots = ["OpenOntology"]
+
+[[lean_lib]]
 name = "SharedEncounter"
 srcDir = "../../../../shared-encounter/lean"
 roots = ["Becoming.SharedEncounter"]

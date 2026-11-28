@@ -145,15 +145,17 @@
       "package": "BecomingConstructive",
       "lake_libs": [
         "GenerativeViability",
-        "ScaleIrreducibility"
+        "ScaleIrreducibility",
+        "OpenOntology"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
       "freeze_policy": "additive-extension",
-      "description": "Constructive generative & scale-irreducibility cores: GenerativeViability (7 submodules + root, 329 theorems / 637 declarations across 0-axiom L1 Core, CognitiveFlow, and LoveField plus Mathlib L2/L3 bridges) and ScaleIrreducibility (5 submodules + root, 110 theorems / 158 declarations across 0-axiom Core + LearnedInterface, ContinuousMargin, OperatorBoundary, and PeriodicTable).",
+      "description": "Constructive generative, scale-irreducibility, and open-ontology cores: GenerativeViability (7 submodules + root, 329 theorems / 637 declarations across 0-axiom L1 Core, CognitiveFlow, and LoveField plus Mathlib L2/L3 bridges), ScaleIrreducibility (5 submodules + root, 110 theorems / 158 declarations across 0-axiom Core + LearnedInterface, ContinuousMargin, OperatorBoundary, and PeriodicTable), and OpenOntology (#23, 5 submodules + root, 165 theorems / 328 declarations across 102 L1 0-authored-axiom theorems in Core and ScaleCondensation plus Mathlib L2 ContinuousCondensation, L3 OperatorTower, and PeriodicTable).",
       "modules": [
         "GenerativeViability",
-        "ScaleIrreducibility"
+        "ScaleIrreducibility",
+        "OpenOntology"
       ]
     }
   }

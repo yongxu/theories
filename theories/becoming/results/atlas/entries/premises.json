@@ -36699,5 +36699,44 @@
     "seeded_from": [
       "Lean"
     ]
+  },
+  {
+    "id": "oo-open-morphism-anchor-and-condensation",
+    "name": {
+      "en": "contravariant AnchorPullback (proj_source, additive switchover headroom), behavioral micro-congruence, monotone interface upkeep, fast-mode contraction (lamFast < 1), and Type I branching (1 <= m)"
+    },
+    "statement": {
+      "en": "AdmissibleHandoff assumes a contravariant AnchorPullback preserving source obligations (proj_source) with additive switchover affordability (floor + switchDraw <= reserve) and non-saturating post-switch reserve; endogenous scale condensation assumes stabilized behavioral micro-congruence (MicroCongruent) and guard/headroom invariance under monotone interface upkeep; L2 transfer assumes ApproxCondensation / FastSlowManifold contraction (lamMacro < 1 or lamFast < 1) with bounded leakage slack; L3 center growth assumes Type I branching 1 <= m and positive disturbance weight 1 <= scale."
+    },
+    "kind": "hypothesis of a law",
+    "lean": [
+      "OpenOntology.admissibleHandoff_preserves_source_obligation",
+      "OpenOntology.headroom_handoff_derives_kernel",
+      "OpenOntology.open_ontology_universal_non_sealing",
+      "OpenOntology.open_ontology_tower_exceeds_every_fixed_carrier",
+      "OpenOntology.ScaleCondensation.behavRefineEq_stabilized_congruent",
+      "OpenOntology.ScaleCondensation.w1_macro_kernel_lifts_to_micro_closedLoop",
+      "OpenOntology.ScaleCondensation.condensation_unique_viable_partition_of_dom4",
+      "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel",
+      "OpenOntology.ContinuousCondensation.fastSlow_exact_decay_to_manifold",
+      "OpenOntology.OperatorTower.l3_inductive_typeI_center_growth",
+      "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
+      "OpenOntology.PeriodicTable.open_ontology_periodic_table"
+    ],
+    "holds_in": [
+      "OpenOntology.genuineOpenOntologyLaw_inhabited",
+      "OpenOntology.PeriodicTable.threeLayerOpenOntologyLaw_inhabited"
+    ],
+    "fails_in": [
+      "OpenOntology.unanchored_extension_wireheads_floor",
+      "OpenOntology.switchover_overdraft_rejected",
+      "OpenOntology.ScaleCondensation.broken_fiber_destroys_condensation",
+      "OpenOntology.ContinuousCondensation.noncontractive_fast_mode_never_decays_witness",
+      "OpenOntology.ContinuousCondensation.leakage_excess_escapes_tube_witness"
+    ],
+    "home": "theories/becoming/results/records/open-ontology-and-scale-condensation.md#conditions--条件",
+    "seeded_from": [
+      "Lean"
+    ]
   }
 ]
