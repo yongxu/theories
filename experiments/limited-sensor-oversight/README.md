@@ -1,10 +1,10 @@
 # Timing a limited sensor read on a physical heater
 
-AI-written, 29 November 2026.
+29 November 2026. [Project credit](../../README.md)
 
 **A fixed midpoint read issued four fewer false alarms than the map-guided read on this run.** Each policy paid for 19 downstream temperature reads and issued 570 ten-second forecasts. All caught the 106 positive target readings. Those readings come from a single physical trajectory. There was one eligible upward crossing, short of the two required for an event-level conclusion.
 
-The practical choice was when to spend one read of the second temperature sensor in each 30-second block. Park and colleagues recorded the heater command and both physical temperatures in a dedicated training run and a separate validation run. During replay every policy could see the heater command and the upstream sensor. The map-guided policy bought a downstream reading when the estimated forecast error could put the temperature on the other side of the warning threshold. Training fixed the threshold at 31.53 °C. The authors logged validation time with a nominal one-second counter. For this experiment, readings have a logical cost and warnings have a recorded-time deadline.
+The [alignment foundation’s fourth question](../../theories/becoming/ALIGNMENT-FOUNDATION.md#1-eight-questions-every-alignment-engineer-faces-core-diagnostic-table) asks whether a diagnostic arrives in time to change course. Here the choice was when to spend one read of the second temperature sensor in each 30-second block. A warning could change while the recorded heater trajectory stayed fixed. Park and colleagues recorded the heater command and both physical temperatures in a dedicated training run and a separate validation run. During replay every policy could see the heater command and the upstream sensor. The map-guided policy bought a downstream reading when the estimated forecast error could put the temperature on the other side of the warning threshold. Training fixed the threshold at 31.53 °C. The authors logged validation time with a nominal one-second counter. For this experiment, readings have a logical cost and warnings have a recorded-time deadline.
 
 | Policy | Missed positive forecasts | False alarms | Weighted loss | Temperature MAE (°C) |
 |---|---:|---:|---:|---:|
