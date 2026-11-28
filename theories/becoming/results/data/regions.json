@@ -3105,6 +3105,11 @@
       "region": "knowing",
       "base": "periphery",
       "note": "OpenOntology (#23): 102 L1 0-authored-axiom thms for unindexed OntologyStage/AnchorPullback, diagonal escape, endogenous Moore/bisimulation condensation & dom4 all-partition uniqueness, L2 slow-manifold transfer, L3 Type I operator tower & tower-native Pauli disturbance, and coupled 3-layer firewall"
+    },
+    "concern-emergence-and-open-ontology-phases": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "ConcernEmergence (#26): 66 L1 0-authored-axiom thms for anti-aliasing/anti-relabel ConcernPullback, harm-aware Moore condensation & dom4 uniqueness, L2 replicator/bistable/discount phase transitions & 1/8 leakage sharpness, native L3 QuantumConcernStage, zero-free-parameter CoupledThreeLayerCoreLaw, and 4-dim firewall"
     }
   },
   "modules": {
@@ -5483,6 +5488,11 @@
       "region": "knowing",
       "base": "periphery",
       "note": "v4.30.0-rc2 periphery #23 (L1-L3 constructive core): 0-authored-axiom L1 Core & ScaleCondensation, L2 ContinuousCondensation, L3 OperatorTower, and PeriodicTable"
+    },
+    "ConcernEmergence": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "v4.30.0-rc2 periphery #26 (L1-L3 constructive core): 0-authored-axiom L1 Core & ScaleConcern, L2 ContinuousPhase (0 project-L3 imports), native L3 QuantumConcernStage, and PeriodicTable"
     },
     "Becoming.CausalConeScopeBridge": {
       "region": "knowing",

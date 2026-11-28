@@ -167,6 +167,11 @@ srcDir = "open-ontology"
 roots = ["OpenOntology"]
 
 [[lean_lib]]
+name = "ConcernEmergence"
+srcDir = "concern-emergence"
+roots = ["ConcernEmergence"]
+
+[[lean_lib]]
 name = "SharedEncounter"
 srcDir = "../../../../shared-encounter/lean"
 roots = ["Becoming.SharedEncounter"]

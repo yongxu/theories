@@ -51019,5 +51019,57 @@
       "card-discrete-steps": "commitment",
       "oo-open-morphism-anchor-and-condensation": "definition"
     }
+  },
+  "ConcernEmergence.concernHandoff_preserves_concern_obligations": {
+    "family": "B",
+    "source": "source text",
+    "binders": [],
+    "takes_unbound": {
+      "card-discrete-steps": "commitment",
+      "ce-open-concern-pullback-and-condensation": "definition"
+    }
+  },
+  "ConcernEmergence.concern_tower_exceeds_every_fixed_circle": {
+    "family": "B",
+    "source": "source text",
+    "binders": [],
+    "takes_unbound": {
+      "card-discrete-steps": "commitment",
+      "ce-open-concern-pullback-and-condensation": "definition"
+    }
+  },
+  "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4": {
+    "family": "B",
+    "source": "source text",
+    "binders": [],
+    "takes_unbound": {
+      "card-discrete-steps": "commitment",
+      "ce-open-concern-pullback-and-condensation": "definition"
+    }
+  },
+  "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff": {
+    "family": "B",
+    "source": "source text",
+    "binders": [],
+    "takes_unbound": {
+      "ce-open-concern-pullback-and-condensation": "definition"
+    }
+  },
+  "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other": {
+    "family": "B",
+    "source": "source text",
+    "binders": [],
+    "takes_unbound": {
+      "ce-open-concern-pullback-and-condensation": "definition"
+    }
+  },
+  "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table": {
+    "family": "B",
+    "source": "source text",
+    "binders": [],
+    "takes_unbound": {
+      "card-discrete-steps": "commitment",
+      "ce-open-concern-pullback-and-condensation": "definition"
+    }
   }
 }
