@@ -53,3 +53,9 @@ These finite-model corollaries have empty axiom reports. [ScaleConcern.lean](../
 |---|---|
 | `w3_closed_paths_return`, `w3_unique_successor_harm_profile` | Under W3's selector each step can be reversed. At the next micro state, the harm readings for actions A and C identify a unique successor block. Two micro states can share that block. |
 | `hoareBetter_of_unanimous`, `HoareBetter.trans`, `outcome_lifts_agree_on_singletons`, `mixed_high_separates_outcome_lifts` | On inhabited choices, Hoare comparison preserves unanimous comparisons. It inherits transitivity and agrees with unanimity on deterministic outcomes. With outcomes {0,4} versus {3} the two extensions disagree. |
+
+## Verification of the L2 source branch
+
+At `66583410d`, all 14 promoted suites passed under optimized Python and all 26 periphery entries were fresh. Core Kernel II passed 13 tests. ConcernEmergence verified 6 module controls, 16 probe controls, 31 localized mutations and 36 proof-body dependency checks. All 72 L1 theorem axiom reports were empty. Both L2 modules had zero transitive project-L3 imports.
+
+The L2 run kept the L1 core Lean sources intact. Its exact promoted receipts are available with `git show 66583410d:<receipt-path>`. The [Core Kernel II receipt](../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json) and [ConcernEmergence receipt](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json) follow the integrated library.
