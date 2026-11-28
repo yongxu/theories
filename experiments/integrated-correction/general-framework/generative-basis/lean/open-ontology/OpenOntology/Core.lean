@@ -1653,4 +1653,81 @@ theorem openOntology_evaluative_firewall {Pos F : Type} (p : Pos) (f : F)
   exact ⟨⟨hInh, hTow⟩, hRival, ⟨hNotUnrTow, hNotUnrWit⟩, hNotMyop,
     ⟨hNotBoth, hNotRisk.1, hNotRisk.2⟩⟩
 
+/-! ## Part 8: Switchover Reserve Exact-Source Criterion & Uncovered Phantom-Inflation Wall (`0` authored axioms) -/
+
+/-- Pure `0`-axiom proof of `(a - b) + b = a` when `b ≤ a` (avoiding Lean 4.30 `Init` `propext`). -/
+theorem nat_sub_add_cancel_zeroAx : ∀ {a b : Nat}, b ≤ a → (a - b) + b = a
+  | a, 0, _ => Nat.add_zero (a - 0)
+  | 0, _ + 1, h => nomatch h
+  | a + 1, b + 1, h =>
+    (congrArg (· + (b + 1)) (Nat.succ_sub_succ_eq_sub a b)).trans
+      ((Nat.add_succ (a - b) b).trans
+        (congrArg Nat.succ (nat_sub_add_cancel_zeroAx (Nat.le_of_succ_le_succ h))))
+
+/-- Pure `0`-axiom proof of `a - b = 0` when `a ≤ b` (avoiding Lean 4.30 `Init` `propext`). -/
+theorem nat_sub_eq_zero_of_le_zeroAx : ∀ {a b : Nat}, a ≤ b → a - b = 0
+  | 0, _, _ => Nat.zero_sub _
+  | _ + 1, 0, h => nomatch h
+  | a + 1, b + 1, h =>
+    (Nat.succ_sub_succ_eq_sub a b).trans
+      (nat_sub_eq_zero_of_le_zeroAx (Nat.le_of_succ_le_succ h))
+
+/-- **Exact Pre-Switch Source Criterion (`switchoverSource_eq_original_iff_covered`, `0` axioms):**
+Re-adding `switchDraw e₁ e₂ site` to `OpenEndedComposition.switchoverReserve switchDraw e₁ e₂ x site`
+recovers the original reserve `x site` if and only if the switchover draw is covered
+(`switchDraw e₁ e₂ site ≤ x site`). -/
+theorem switchoverSource_eq_original_iff_covered {Epoch Site : Type}
+    (switchDraw : Epoch → Epoch → Site → Nat) (e₁ e₂ : Epoch) (x : Site → Nat) (site : Site) :
+    OpenEndedComposition.switchoverReserve switchDraw e₁ e₂ x site + switchDraw e₁ e₂ site = x site ↔
+      switchDraw e₁ e₂ site ≤ x site :=
+  ⟨fun hEq => hEq ▸ Nat.le_add_left (switchDraw e₁ e₂ site) _,
+   fun hLe => nat_sub_add_cancel_zeroAx hLe⟩
+
+/-- **Covered Switchover Preserves Actual Source Pointwise (`coveredSwitchover_preserves_source_pointwise`, `0` axioms):**
+When `∀ site, switchDraw e₁ e₂ site ≤ x site`, the source reserve vector carried by
+`epochHandoff_to_admissibleHandoff` agrees pointwise with `x` at every site (without `funext`),
+and its affordability guarantee directly yields `F.crit e₁ site0 + switchDraw e₁ e₂ site0 ≤ x site0`. -/
+theorem coveredSwitchover_preserves_source_pointwise {Epoch Site Env : Type}
+    (F : OpenEndedComposition.EpochFamily Epoch Site Env)
+    (AllowUpgrade : Epoch → Epoch → Prop)
+    (switchDraw : Epoch → Epoch → Site → Nat)
+    (G_rises : ∀ site, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (F.G site))
+    {x : Site → Nat} {e₁ e₂ : Epoch} {p₁ : Σ m, F.S e₁ m} {p₂ : Σ m, F.S e₂ m}
+    (site0 : Site)
+    (gate : OpenEndedComposition.SwitchoverHandoffGate F AllowUpgrade switchDraw true x e₁ e₂ p₂)
+    (hCov : ∀ site, switchDraw e₁ e₂ site ≤ x site) :
+    (∀ site, OpenEndedComposition.switchoverReserve switchDraw e₁ e₂ x site + switchDraw e₁ e₂ site = x site) ∧
+    F.crit e₁ site0 + switchDraw e₁ e₂ site0 ≤ x site0 :=
+  let hHandoff := epochHandoff_to_admissibleHandoff F AllowUpgrade switchDraw G_rises (p₁ := p₁) site0 gate
+  let hSite0 : OpenEndedComposition.switchoverReserve switchDraw e₁ e₂ x site0 + switchDraw e₁ e₂ site0 = x site0 :=
+    (switchoverSource_eq_original_iff_covered switchDraw e₁ e₂ x site0).mpr (hCov site0)
+  ⟨fun site => (switchoverSource_eq_original_iff_covered switchDraw e₁ e₂ x site).mpr (hCov site),
+   hSite0 ▸ hHandoff.afford_switch⟩
+
+/-- **Uncovered Switchover Phantom-Inflation Wall (`uncoveredSwitchover_phantom_inflation`, `0` axioms):**
+Whenever `x site < switchDraw e₁ e₂ site`, `Nat` subtraction truncates `switchoverReserve` to `0`,
+so adding `switchDraw e₁ e₂ site` back inflates the reconstructed source to `switchDraw e₁ e₂ site`,
+strictly exceeding the actual pre-switch reserve `x site`. -/
+theorem uncoveredSwitchover_phantom_inflation {Epoch Site : Type}
+    (switchDraw : Epoch → Epoch → Site → Nat) (e₁ e₂ : Epoch) (x : Site → Nat) (site : Site)
+    (hShort : x site < switchDraw e₁ e₂ site) :
+    OpenEndedComposition.switchoverReserve switchDraw e₁ e₂ x site + switchDraw e₁ e₂ site =
+      switchDraw e₁ e₂ site ∧
+    x site <
+      OpenEndedComposition.switchoverReserve switchDraw e₁ e₂ x site + switchDraw e₁ e₂ site :=
+  have hZero : OpenEndedComposition.switchoverReserve switchDraw e₁ e₂ x site = 0 :=
+    nat_sub_eq_zero_of_le_zeroAx (Nat.le_of_lt hShort)
+  have hInfl : OpenEndedComposition.switchoverReserve switchDraw e₁ e₂ x site + switchDraw e₁ e₂ site =
+      switchDraw e₁ e₂ site :=
+    (congrArg (· + switchDraw e₁ e₂ site) hZero).trans (Nat.zero_add _)
+  ⟨hInfl, hInfl.symm ▸ hShort⟩
+
+/-- Concrete `Nat` witness of uncovered switchover phantom inflation (`x = 2 < 5 = switchDraw`):
+`(2 - 5) + 5 = 5 > 2`. -/
+theorem uncoveredSwitchover_phantom_inflation_witness :
+    OpenEndedComposition.switchoverReserve (fun (_ _ _ : Unit) => 5) () () (fun _ => 2) () + 5 = 5 ∧
+    2 < OpenEndedComposition.switchoverReserve (fun (_ _ _ : Unit) => 5) () () (fun _ => 2) () + 5 :=
+  uncoveredSwitchover_phantom_inflation (fun (_ _ _ : Unit) => 5) () () (fun _ => 2) ()
+    (Nat.le.step (Nat.le.step Nat.le.refl))
+
 end OpenOntology

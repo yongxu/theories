@@ -6,6 +6,7 @@ import Becoming.ClosedCapture
 import Becoming.EvaluativeIndependence
 import Becoming.Significance
 import Becoming.GrammarMap
+import Becoming.Junctures
 
 /-!
 # Reflective Capture, Competing Clocks, and `AG EF` Open-Future Preservation (`ConstructiveSynthesis.ReflectiveCapture`)
@@ -1761,6 +1762,58 @@ theorem carryingRenewal_iff_openFuture {α : Type u} (R L E : Becoming.«际» �
       cases hYZ with
       | inl hEq => exact ⟨w, hEq ▸ hTrans.1⟩
       | inr hChain => exact Becoming.«及之首步» hChain
+
+/-! ### Branching Junctures Bridge: `Becoming.Branching.Keeps` ↔ Singleton `OpenFuture` (`0` axioms) -/
+
+/-- **Singleton Return Equivalence (`keeps_iff_openFuture_singleton`, `0` axioms):**
+A process `P` keeps configuration `s` (`Becoming.Branching.Keeps P s`) constructively if and only
+if `OpenFuture P (fun g => g = (fun u => u = s)) s` holds. -/
+theorem keeps_iff_openFuture_singleton {S : Type u} {A : Type v}
+    (P : Process S A) (s : S) :
+    Becoming.Branching.Keeps P s ↔
+      OpenFuture P (fun g => g = (fun u => u = s)) s := by
+  constructor
+  · intro hKeeps t hReach g hg
+    cases hg
+    exact ⟨s, hKeeps t hReach, rfl⟩
+  · intro hOpen y hReach
+    match hOpen y hReach (fun u => u = s) rfl with
+    | ⟨u, hYU, hu⟩ => exact hu ▸ hYU
+
+/-- The keeping sub-process `Becoming.Branching.keeping P s` constructively maintains singleton
+`OpenFuture` for `s`. -/
+theorem keeping_openFuture {S : Type u} {A : Type v} (P : Process S A) (s : S) :
+    OpenFuture (Becoming.Branching.keeping P s) (fun g => g = (fun u => u = s)) s :=
+  (keeps_iff_openFuture_singleton (Becoming.Branching.keeping P s) s).mp
+    Becoming.Branching.keeping_keeps
+
+/-- **Greatest Open-Future Sub-Process (`keeping_greatest_openFuture`, `0` axioms):**
+Every sub-process `Q` of `P` satisfying singleton `OpenFuture` for `s` takes, along its course
+from `s`, only steps of `Becoming.Branching.keeping P s`. -/
+theorem keeping_greatest_openFuture {S : Type u} {A : Type v} {P Q : Process S A} {s : S}
+    (sub : Becoming.Branching.SubProcess Q P)
+    (hOpen : OpenFuture Q (fun g => g = (fun u => u = s)) s)
+    {x y : S} {a : A} (from_s : Reach Q s x) (step : Q.step x a y) :
+    (Becoming.Branching.keeping P s).step x a y :=
+  Becoming.Branching.keeping_greatest sub
+    ((keeps_iff_openFuture_singleton Q s).mpr hOpen) from_s step
+
+/-- **No Reachable Junctures Under Singleton `OpenFuture` (`no_juncture_of_openFuture_singleton`, `0` axioms):**
+Whenever `OpenFuture P (fun g => g = (fun u => u = s)) s` holds, no state reachable from `s` in `P`
+is a `Becoming.Branching.Juncture P s`. -/
+theorem no_juncture_of_openFuture_singleton {S : Type u} {A : Type v} {P : Process S A} {s : S}
+    (hOpen : OpenFuture P (fun g => g = (fun u => u = s)) s) {x : S} (from_s : Reach P s x) :
+    ¬ Becoming.Branching.Juncture P s x :=
+  Becoming.Branching.no_juncture_of_keeps
+    ((keeps_iff_openFuture_singleton P s).mpr hOpen) from_s
+
+/-- Contrapositive juncture obstruction: any reachable juncture for `s` refutes singleton
+`OpenFuture` for `P`, whereas restricting to `Becoming.Branching.keeping P s` restores it. -/
+theorem juncture_blocks_openFuture_singleton {S : Type u} {A : Type v} {P : Process S A} {s x : S}
+    (from_s : Reach P s x) (hJunc : Becoming.Branching.Juncture P s x) :
+    ¬ OpenFuture P (fun g => g = (fun u => u = s)) s ∧
+      OpenFuture (Becoming.Branching.keeping P s) (fun g => g = (fun u => u = s)) s :=
+  ⟨fun hOpen => no_juncture_of_openFuture_singleton hOpen from_s hJunc, keeping_openFuture P s⟩
 
 end OpenFuturePreservation
 

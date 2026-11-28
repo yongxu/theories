@@ -926,4 +926,171 @@ theorem pure_drift_exceeds_tracking_ball_wall {μ L η R δ_drift : ℝ}
   have hex : R < contractRate μ L η * R + η * 0 + δ_drift := by linarith
   exact drift_exceeds_tracking_ball_wall hμL hη hR le_rfl hδ hex
 
+/-! ## Part 5: Track C Theorem C1 — Realizable Linear-Head OOD Subspace Freedom, Contrastive Learning & Tracking Sign Retention -/
+
+/-- Orthogonality of a Euclidean vector `v` to every vector in a feature family `S`. -/
+def IsOrthogonalTo {d : ℕ} (S : Set (Fin d → ℝ)) (v : Fin d → ℝ) : Prop :=
+  ∀ u ∈ S, eucDot v u = 0
+
+/-- Orthogonality to every generator in `S` forces zero inner product with every finite linear
+    combination `∑ i ∈ idx, c i • u i` of elements of `S`. -/
+theorem eucDot_finset_sum_zero {d : ℕ} {ι : Type*} (idx : Finset ι)
+    (S : Set (Fin d → ℝ)) (u : ι → Fin d → ℝ) (c : ι → ℝ)
+    (hu : ∀ i ∈ idx, u i ∈ S) {v : Fin d → ℝ} (hv : IsOrthogonalTo S v) :
+    eucDot v (∑ i ∈ idx, c i • u i) = 0 := by
+  unfold eucDot
+  calc ∑ j : Fin d, v j * (∑ i ∈ idx, c i • u i) j
+      = ∑ j : Fin d, ∑ i ∈ idx, c i * (v j * u i j) := by
+        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [Finset.sum_apply, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun i _ => ?_
+        simp only [Pi.smul_apply, smul_eq_mul]
+        ring
+    _ = ∑ i ∈ idx, ∑ j : Fin d, c i * (v j * u i j) := Finset.sum_comm
+    _ = ∑ i ∈ idx, c i * eucDot v (u i) := by
+        refine Finset.sum_congr rfl fun i _ => ?_
+        unfold eucDot
+        exact (Finset.mul_sum _ _ _).symm
+    _ = 0 := by
+        refine Finset.sum_eq_zero fun i hi => ?_
+        rw [hv (u i) (hu i hi), mul_zero]
+
+/-- **OOD Subspace Freedom Upper Bound (Track C1a):**
+    For any test feature decomposed as `h = h_par + h_perp` where `h_par` lies in the span of
+    training features `S` (so every `Δw ⊥ S` satisfies `eucDot Δw h_par = 0`), every norm-bounded
+    orthogonal perturbation `‖Δw‖₂ ≤ B` changes the linear head score by at most `B * ‖h_perp‖₂`. -/
+theorem linearHead_ood_freedom_upper {d : ℕ} (S : Set (Fin d → ℝ))
+    (h h_par h_perp : Fin d → ℝ) (hDecomp : h = h_par + h_perp)
+    (hSpan : ∀ Δw, IsOrthogonalTo S Δw → eucDot Δw h_par = 0)
+    {B : ℝ} (Δw : Fin d → ℝ) (hNorm : eucNorm Δw ≤ B) (hOrth : IsOrthogonalTo S Δw) :
+    |eucDot Δw h| ≤ B * eucNorm h_perp := by
+  rw [hDecomp, eucDot_add_right, hSpan Δw hOrth, zero_add]
+  exact le_trans (abs_eucDot_le_mul_eucNorm Δw h_perp)
+    (mul_le_mul_of_nonneg_right hNorm (eucNorm_nonneg h_perp))
+
+/-- **Exact Sharp Attainment of OOD Subspace Freedom (Track C1b):**
+    When `h_perp` is orthogonal to `S` and `0 ≤ B`, there exists a norm-bounded orthogonal
+    perturbation `Δw` (`‖Δw‖₂ ≤ B`, `Δw ⊥ S`, leaving every training feature in `S` unchanged)
+    attaining exact extremal shift `eucDot Δw h = B * eucNorm h_perp`, while `-Δw` attains
+    `-B * eucNorm h_perp`. -/
+theorem linearHead_ood_freedom_attained {d : ℕ} (S : Set (Fin d → ℝ))
+    (h h_par h_perp : Fin d → ℝ) (hDecomp : h = h_par + h_perp)
+    (hSpan : ∀ Δw, IsOrthogonalTo S Δw → eucDot Δw h_par = 0)
+    (hPerpOrth : IsOrthogonalTo S h_perp) {B : ℝ} (hB : 0 ≤ B) :
+    ∃ Δw : Fin d → ℝ,
+      eucNorm Δw ≤ B ∧
+      IsOrthogonalTo S Δw ∧
+      eucDot Δw h = B * eucNorm h_perp ∧
+      eucDot (-Δw) h = -(B * eucNorm h_perp) := by
+  by_cases h0 : h_perp = 0
+  · refine ⟨0, by rw [eucNorm_zero]; exact hB, fun u _ => eucDot_zero_left u, ?_, ?_⟩
+    · rw [h0, eucNorm_zero, mul_zero, eucDot_zero_left]
+    · rw [eucDot_neg_left, h0, eucNorm_zero, mul_zero, eucDot_zero_left]
+  · have hrpos : 0 < eucNorm h_perp := eucNorm_pos_of_ne_zero h0
+    let Δw : Fin d → ℝ := (B / eucNorm h_perp) • h_perp
+    have hcoeff_nn : 0 ≤ B / eucNorm h_perp := div_nonneg hB hrpos.le
+    have hNormEq : eucNorm Δw = B := by
+      dsimp only [Δw]
+      rw [eucNorm_smul, abs_of_nonneg hcoeff_nn]
+      exact div_mul_cancel₀ B hrpos.ne'
+    have hOrth : IsOrthogonalTo S Δw := by
+      intro u hu
+      dsimp only [Δw]
+      rw [eucDot_smul_left, hPerpOrth u hu, mul_zero]
+    have hDot : eucDot Δw h = B * eucNorm h_perp := by
+      rw [hDecomp, eucDot_add_right, hSpan Δw hOrth, zero_add]
+      dsimp only [Δw]
+      rw [eucDot_smul_left]
+      change (B / eucNorm h_perp) * eucSqNorm h_perp = B * eucNorm h_perp
+      rw [← eucNorm_sq h_perp]
+      field_simp [hrpos.ne']
+    refine ⟨Δw, le_of_eq hNormEq, hOrth, hDot, ?_⟩
+    rw [eucDot_neg_left, hDot]
+
+/-- **Exact Linear-Head OOD Pinning Criterion (Track C1c):**
+    For any positive perturbation budget `0 < B`, the OOD score at `h = h_par + h_perp` is pinned
+    by training agreement on `S` if and only if the orthogonal residual vanishes (`h_perp = 0`). -/
+theorem linearHead_pinned_iff_zero_residual {d : ℕ} (S : Set (Fin d → ℝ))
+    (h h_par h_perp : Fin d → ℝ) (hDecomp : h = h_par + h_perp)
+    (hSpan : ∀ Δw, IsOrthogonalTo S Δw → eucDot Δw h_par = 0)
+    (hPerpOrth : IsOrthogonalTo S h_perp) {B : ℝ} (hB : 0 < B) :
+    (∀ Δw : Fin d → ℝ, eucNorm Δw ≤ B → IsOrthogonalTo S Δw → eucDot Δw h = 0) ↔
+      h_perp = 0 := by
+  constructor
+  · intro hPin
+    obtain ⟨Δw, hNorm, hOrth, hDot, _⟩ :=
+      linearHead_ood_freedom_attained S h h_par h_perp hDecomp hSpan hPerpOrth hB.le
+    have hZero : B * eucNorm h_perp = 0 := by
+      rw [← hDot]
+      exact hPin Δw hNorm hOrth
+    have hr0 : eucNorm h_perp = 0 := (mul_eq_zero.mp hZero).resolve_left hB.ne'
+    exact (eucNorm_eq_zero_iff h_perp).mp hr0
+  · intro h0 Δw _ hOrth
+    rw [hDecomp, h0, add_zero]
+    exact hSpan Δw hOrth
+
+/-- **1-Step Contrastive Gradient Learning & Orthogonal Control (Track C1d):**
+    Updating a linear head `w' := w + η • (x_pos - x_neg)` increases the paired separation margin
+    by exactly `η * ‖x_pos - x_neg‖₂²` (strictly positive whenever `η > 0` and `x_pos ≠ x_neg`)
+    while leaving every orthogonal pair `u_pos - u_neg` unchanged. -/
+theorem contrastive_step_margin_gain {d : ℕ} (w x_pos x_neg u_pos u_neg : Fin d → ℝ) (η : ℝ)
+    (hOrth : eucDot (x_pos - x_neg) (u_pos - u_neg) = 0) :
+    let w' : Fin d → ℝ := w + η • (x_pos - x_neg)
+    (eucDot w' (x_pos - x_neg) - eucDot w (x_pos - x_neg) = η * eucSqNorm (x_pos - x_neg)) ∧
+    (0 < η → x_pos ≠ x_neg → eucDot w (x_pos - x_neg) < eucDot w' (x_pos - x_neg)) ∧
+    (eucDot w' (u_pos - u_neg) = eucDot w (u_pos - u_neg)) := by
+  dsimp only
+  have hGain : eucDot (w + η • (x_pos - x_neg)) (x_pos - x_neg) - eucDot w (x_pos - x_neg) =
+      η * eucSqNorm (x_pos - x_neg) := by
+    rw [eucDot_add_left, eucDot_smul_left]
+    unfold eucSqNorm
+    ring
+  have hZero : eucDot (w + η • (x_pos - x_neg)) (u_pos - u_neg) = eucDot w (u_pos - u_neg) := by
+    rw [eucDot_add_left, eucDot_smul_left, hOrth, mul_zero, add_zero]
+  refine ⟨hGain, ?_, hZero⟩
+  intro hη hne
+  have hsqPos : 0 < eucSqNorm (x_pos - x_neg) := by
+    have hnorm := eucNorm_pos_of_ne_zero (sub_ne_zero.mpr hne)
+    rw [← eucNorm_sq (x_pos - x_neg)]
+    exact sq_pos_of_pos hnorm
+  have hprod : 0 < η * eucSqNorm (x_pos - x_neg) := mul_pos hη hsqPos
+  linarith
+
+/-- **Moving-Target SGD Tracking Certifies Eternal Score Sign Retention (Track C1e / Rule-9 Join):**
+    Whenever `moving_target_sgd_certifies_kernel` holds at tracking radius `R`, and the moving
+    reference head `wStar_t` maintains strict separation margin `eucNorm x * R < eucDot wStar_t x`
+    along the trajectory, the online tracked head `w_t` strictly preserves positive score
+    `0 < eucDot w_t x` at every time `t : ℕ` under every admissible disturbance sequence. -/
+theorem moving_target_sgd_preserves_score_sign {d : ℕ}
+    {μ L η b_noise δ_drift R : ℝ}
+    (hμL : μ ≤ L) (hη : 0 ≤ η)
+    (gradAt : (Fin d → ℝ) → (Fin d → ℝ) → (Fin d → ℝ))
+    (hcoco : ∀ wStar, IsMuLCocoercive μ L (gradAt wStar) wStar)
+    (hball : contractRate μ L η * R + (η * b_noise + δ_drift) ≤ R)
+    (s₀ : (Fin d → ℝ) × (Fin d → ℝ)) (hs₀ : trackingGuard R s₀)
+    (dist : ℕ → (Fin d → ℝ) × (Fin d → ℝ))
+    (hadm : ∀ t, admissibleDisturbance b_noise δ_drift (dist t))
+    (x : Fin d → ℝ)
+    (hMargin : ∀ t : ℕ,
+      eucNorm x * R <
+        eucDot (Becoming.Viability.history (movingTargetLaw gradAt η) s₀ dist t).2 x) :
+    ∀ t : ℕ,
+      0 < eucDot (Becoming.Viability.history (movingTargetLaw gradAt η) s₀ dist t).1 x := by
+  have hTrack :=
+    (moving_target_sgd_certifies_kernel hμL hη gradAt hcoco hball).2.2 s₀ hs₀ dist hadm
+  intro t
+  set st := Becoming.Viability.history (movingTargetLaw gradAt η) s₀ dist t
+  have hErr : eucNorm (st.1 - st.2) ≤ R := hTrack t
+  have hDiff : eucDot st.1 x - eucDot st.2 x = eucDot (st.1 - st.2) x :=
+    (eucDot_sub_left st.1 st.2 x).symm
+  have hCS : |eucDot (st.1 - st.2) x| ≤ eucNorm (st.1 - st.2) * eucNorm x :=
+    abs_eucDot_le_mul_eucNorm (st.1 - st.2) x
+  have hBound : eucNorm (st.1 - st.2) * eucNorm x ≤ R * eucNorm x :=
+    mul_le_mul_of_nonneg_right hErr (eucNorm_nonneg x)
+  have hLower : -(R * eucNorm x) ≤ eucDot (st.1 - st.2) x := by
+    have hneg := (abs_le.mp hCS).1
+    linarith
+  have hMarg := hMargin t
+  linarith
+
 end ConstructiveSynthesis.SGDTracking

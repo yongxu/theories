@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "utc": "20261128T155218.211235Z",
+  "utc": "20261128T202821.774934Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "python_optimize": true,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/scale-irreducibility-checks/20261128T155218.211235Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/scale-irreducibility-checks/20261128T202821.774934Z",
   "target_module": "ScaleIrreducibility",
   "bridge_module": "ScaleIrreducibility",
   "package_modules": [
@@ -679,7 +679,7 @@
     "Becoming.PolyComposition": "9f0e25536072a5e9ba033537f56b26e266ac6928c673dc7ba56cd5bbe7596116",
     "Becoming.OplaxHistoryBridges": "c94f5c768a54a0479f1f41a797142dd93ab75a8fc1edffb0807080dc8fa19424",
     "ObservationalFidelity": "ec4294052f4e8f259228ac5bc5d30513cfe3b4a3d70b6994b9d96a68e597ed52",
-    "ScaleIrreducibility.ContinuousMargin": "67d5037c2400f78dfdb302883781f8d6ad2683f206f1eeafb40b91d3b026aa22",
+    "ScaleIrreducibility.ContinuousMargin": "7fe7ace564a9c32a55e430a575c57773f7046e2028403da017f437651c35024c",
     "OperationalSpace.Base": "c61b3353bab6378a710d7538b2f85e13dacf4f52f875fd467d9805f48ad76455",
     "UniversalKernel.Base": "ae56e8137e4f0f6f2ea76a950cb9a0dc5230c6c9b9e488e496efb2020be2eaed",
     "UniversalKernel.UniversalLaws": "9911e5057e17b4f9b97d0a758e0ef6a9b9c9284663c0dd9798abcd1786817969",
@@ -729,1424 +729,2340 @@
     "ScaleIrreducibility.LearnedInterface": "1ccd75d890466926883faf8b13cf4b99fd49df55ed4f5a9f7e16ca9c687c5d11",
     "ScaleIrreducibility": "8b17353f8a4c1038c4cbb1de139ad5a84205249d0ca4703ca280d2cffa183e57"
   },
-  "checker_sha256": "61d1884e584f867c7b39566ce994750895c5088baaa85888f14a01431d58cbcd",
+  "checker_sha256": "adba570fa0d8f1d3da32602bb2bc908d8b690c25c64ce8684da16a098a169235",
   "tamper_script_sha256": "1318a02243541ab10c10528653d2089e0e8abe394e47fda02f38abb5a2a59462",
-  "source_commit": "5d326807f313e60bcdb8e50da5b30188530155e3",
+  "source_commit": "576eca49c1750351348c4c4e953526eeb6b14a78",
   "scope": "L1-L3-constructive (Core strictly 0-axiom; L2/L3/PeriodicTable standard Mathlib axioms)",
   "lean_steps": [
     {
       "module": "Becoming.Prelude",
-      "seconds": 7.524,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Grammar",
-      "seconds": 5.866,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.GrammarMap",
-      "seconds": 3.376,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.GrammarLaws",
-      "seconds": 8.32,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "GenerativeCore",
-      "seconds": 6.275,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Kernel.Modal",
-      "seconds": 3.303,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.CoreHelpers",
-      "seconds": 3.738,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Kernel.DissipativeOpen",
-      "seconds": 4.373,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Kernel.Enriched",
-      "seconds": 2.507,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Kernel.FiniteCounting",
-      "seconds": 2.586,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Frame",
-      "seconds": 3.799,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.PredicateIteration",
-      "seconds": 2.91,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.CommonResponse",
-      "seconds": 2.285,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Viability",
-      "seconds": 4.219,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "RelationalRenewal",
-      "seconds": 5.364,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Amounts",
-      "seconds": 2.17,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Renewal",
-      "seconds": 1.927,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.World",
-      "seconds": 2.874,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Witnesses",
-      "seconds": 1.832,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Dependence",
-      "seconds": 4.015,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Restoration",
-      "seconds": 2.784,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Arising",
-      "seconds": 3.526,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Flow",
-      "seconds": 5.585,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Change",
-      "seconds": 3.452,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Evolution",
-      "seconds": 4.074,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Population",
-      "seconds": 4.897,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Dissipation",
-      "seconds": 3.677,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Locality",
-      "seconds": 1.378,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Roles",
-      "seconds": 2.376,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Reserve",
-      "seconds": 1.269,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.InAmounts",
-      "seconds": 1.786,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Space",
-      "seconds": 3.845,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Admission",
-      "seconds": 2.764,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Regions",
-      "seconds": 1.903,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Retaining",
-      "seconds": 2.914,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Continuation",
-      "seconds": 2.536,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Clearing",
-      "seconds": 1.81,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Metaethics",
-      "seconds": 3.303,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.EvaluativeIndependence",
-      "seconds": 4.814,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Significance",
-      "seconds": 3.836,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Recurrence",
-      "seconds": 3.515,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Labelled",
-      "seconds": 5.338,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "InquirySufficiency",
-      "seconds": 4.508,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Inquiry",
-      "seconds": 1.602,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Extension",
-      "seconds": 2.747,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.ValuationFrames",
-      "seconds": 3.358,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Correspondence",
-      "seconds": 3.677,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Descent",
-      "seconds": 6.292,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Standpoints",
-      "seconds": 3.773,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.DownstreamFirewall",
-      "seconds": 4.049,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Interdependence",
-      "seconds": 2.112,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Feedback",
-      "seconds": 3.348,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Testing",
-      "seconds": 8.467,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Capture",
-      "seconds": 1.057,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Selection",
-      "seconds": 6.641,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Premises",
-      "seconds": 4.154,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Openness",
-      "seconds": 2.928,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Resolution",
-      "seconds": 14.081,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Entropy",
-      "seconds": 7.73,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.SelectionReach",
-      "seconds": 2.791,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.SelectionTerm",
-      "seconds": 3.258,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.DrawnBeyond",
-      "seconds": 2.827,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Decidedness",
-      "seconds": 2.646,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Lexical",
-      "seconds": 2.705,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Frontier",
-      "seconds": 2.612,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Optimum",
-      "seconds": 36.69,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Laws",
-      "seconds": 2.224,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.RelSpan",
-      "seconds": 8.771,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.OplaxHistory",
-      "seconds": 2.165,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "ScaleIrreducibility.Core",
-      "seconds": 10.06,
+      "seconds": 5.836,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "FiniteProbKrylov",
-      "seconds": 114.482,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Joint",
-      "seconds": 3.745,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Experiment",
-      "seconds": 2.569,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Mechanism",
-      "seconds": 2.02,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Unfolding",
-      "seconds": 1.703,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Attraction",
-      "seconds": 2.505,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Branching",
-      "seconds": 2.936,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Kernel.Diagonal",
-      "seconds": 2.862,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Diagonal",
-      "seconds": 1.773,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Context",
-      "seconds": 3.854,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Learning",
-      "seconds": 8.051,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Description",
-      "seconds": 3.913,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Refinement",
-      "seconds": 1.941,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Identification",
-      "seconds": 64.184,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.PaceCore",
-      "seconds": 0.915,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Pace",
-      "seconds": 6.181,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Sampling",
-      "seconds": 4.419,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Histories",
-      "seconds": 3.33,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Likeness",
-      "seconds": 17.013,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Joining",
-      "seconds": 6.175,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Segmentation",
-      "seconds": 4.203,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Granularity",
-      "seconds": 11.247,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Keeping",
-      "seconds": 4.176,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.JointKeeping",
-      "seconds": 2.853,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Lasting",
-      "seconds": 5.274,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Seeking",
-      "seconds": 0.811,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.SeekingRuns",
-      "seconds": 2.018,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Enough",
-      "seconds": 2.486,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Settling",
-      "seconds": 2.918,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.LastChange",
-      "seconds": 2.455,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.BandRest",
-      "seconds": 2.297,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.RegimeMargin",
-      "seconds": 11.277,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.WayStepCore",
-      "seconds": 5.613,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.MultiScaleViability",
-      "seconds": 8.666,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.PacedStock",
-      "seconds": 15.415,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Weighted",
-      "seconds": 3.583,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Typicality",
-      "seconds": 4.082,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.ConditionalWeights",
-      "seconds": 4.839,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Blanket",
-      "seconds": 4.36,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Narrowing",
-      "seconds": 3.326,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.ShownOrder",
-      "seconds": 3.018,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.ReadingLoop",
-      "seconds": 8.364,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Ideals",
-      "seconds": 7.118,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.RuleCapture",
-      "seconds": 3.271,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.LumpingCore",
-      "seconds": 1.825,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.ClosedCapture",
-      "seconds": 9.717,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Integers",
-      "seconds": 2.057,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Reproduction",
-      "seconds": 2.415,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.SelectionLevels",
-      "seconds": 4.501,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.RuleShaping",
-      "seconds": 5.474,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.PoolFromCourse",
-      "seconds": 7.326,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Response",
-      "seconds": 5.208,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Counterfactual",
-      "seconds": 2.869,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.SelectionGap",
-      "seconds": 3.371,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.SelectionPoolCore",
-      "seconds": 2.994,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.SelectionPool",
-      "seconds": 5.753,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.CoupledDrawers",
-      "seconds": 5.731,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Horizon",
-      "seconds": 3.38,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Distinguishing",
-      "seconds": 1.136,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Parting",
-      "seconds": 1.285,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Onward",
-      "seconds": 2.312,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.LawAlongRun",
-      "seconds": 2.533,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Bundles",
-      "seconds": 2.624,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Identity",
-      "seconds": 4.904,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Persistence",
-      "seconds": 6.214,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.ContinuedClasses",
-      "seconds": 5.834,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.EventualWidening",
-      "seconds": 1.84,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.ReachableRanges",
-      "seconds": 4.273,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.TimedResponse",
-      "seconds": 1.878,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Undecided",
-      "seconds": 2.914,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Junctures",
-      "seconds": 3.73,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Learnable",
-      "seconds": 4.228,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.HistoryLanguages",
-      "seconds": 2.544,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.HistoryIdeals",
-      "seconds": 5.554,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Verification",
-      "seconds": 3.68,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.LimitVerification",
-      "seconds": 3.06,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.LearnableRuns",
-      "seconds": 7.714,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.LearningRuns",
-      "seconds": 6.714,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Commuting",
-      "seconds": 4.711,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.JointPlans",
-      "seconds": 1.714,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Exclusion",
-      "seconds": 4.302,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Propagation",
-      "seconds": 4.539,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Regulation",
-      "seconds": 7.578,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.SetPointOptimum",
-      "seconds": 6.557,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.FreeEnergyGuarantees",
-      "seconds": 8.408,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Composition",
-      "seconds": 6.316,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.OpenComposition",
-      "seconds": 17.399,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.AdaptiveLoops",
-      "seconds": 16.5,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "AlignmentReals",
-      "seconds": 122.369,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.FreeEnergyCounting",
-      "seconds": 3.162,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "FreeEnergyReals",
-      "seconds": 42.521,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.LumpedSeeking",
-      "seconds": 2.622,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "ExpectedFreeEnergyReals",
-      "seconds": 57.372,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "CellsUnderNoise",
-      "seconds": 42.683,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "LinearBlankets",
-      "seconds": 130.718,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "EntropyProduction",
-      "seconds": 56.919,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "RegimeReals",
-      "seconds": 45.154,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Loops",
-      "seconds": 6.279,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Remainder",
-      "seconds": 4.979,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Closing",
-      "seconds": 5.594,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Frequency",
-      "seconds": 6.631,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Representation",
-      "seconds": 55.981,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "SlowingDown",
-      "seconds": 59.482,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "BecomingReals",
-      "seconds": 96.063,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Readout",
-      "seconds": 3.732,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.ProjectedLaws",
-      "seconds": 3.754,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.CausalAbstraction",
-      "seconds": 16.145,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.PolyCompositionCore",
-      "seconds": 4.71,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.ContingentPlans",
-      "seconds": 1.856,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Actuation",
-      "seconds": 9.858,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.TreeSearch",
-      "seconds": 4.061,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.FaultEnvelopes",
-      "seconds": 1.467,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Transactions",
-      "seconds": 5.619,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Reconfiguration",
-      "seconds": 4.128,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.PolyComposition",
-      "seconds": 22.108,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.OplaxHistoryBridges",
-      "seconds": 3.495,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "ObservationalFidelity",
-      "seconds": 60.291,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "ScaleIrreducibility.ContinuousMargin",
-      "seconds": 68.199,
+      "seconds": 78.017,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "OperationalSpace.Base",
-      "seconds": 120.03,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "UniversalKernel.Base",
-      "seconds": 76.101,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "UniversalKernel.UniversalLaws",
-      "seconds": 64.346,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "QuantumOperatorLayer.QuantumOperatorBase",
-      "seconds": 113.792,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "QuantumOperatorLayer.IncompatibleObservables",
-      "seconds": 81.823,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "QuantumOperatorLayer.SubalgebraBoundary",
-      "seconds": 115.11,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "QuantumOperatorLayer.BellBlindness",
-      "seconds": 92.385,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "QuantumOperatorLayer.PetzRecovery",
-      "seconds": 114.857,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "QuantumOperatorLayer.QuantumCommutativeBridge",
-      "seconds": 55.878,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "QuantumOperatorLayer.EvaluativeFirewallBridge",
-      "seconds": 73.574,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "QuantumOperatorLayer",
-      "seconds": 63.48,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "OperationalSpace.Classicality",
-      "seconds": 79.879,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "OperationalSpace.PureMarginalFactorization",
-      "seconds": 74.268,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.RevisionRoutes",
-      "seconds": 2.675,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.RevisionPlans",
-      "seconds": 1.281,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.HeldForReading",
-      "seconds": 8.544,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.PremiseRecognition",
-      "seconds": 10.197,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.HandoffOptionEntry",
-      "seconds": 9.546,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "OperationalSpace.Models.ClassicalL2",
-      "seconds": 77.336,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "OperationalSpace.Models.QuantumL3",
-      "seconds": 56.423,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "UniversalKernel.PeriodicTable",
-      "seconds": 143.96,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "ScaleIrreducibility.OperatorBoundary",
-      "seconds": 101.519,
+      "seconds": 34.365,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.OpenEndedComposition",
-      "seconds": 12.118,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.CausalConeDownstream",
-      "seconds": 9.466,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.PerformativeRecognition",
-      "seconds": 7.186,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.SeamLoop",
-      "seconds": 8.751,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "UniversalKernel.Instances",
-      "seconds": 99.988,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "ScaleIrreducibility.PeriodicTable",
-      "seconds": 89.302,
+      "seconds": 29.377,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.BoundedSignificance",
-      "seconds": 2.634,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Boundaries",
-      "seconds": 3.565,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.GroupEnding",
-      "seconds": 4.923,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Weightings",
-      "seconds": 25.239,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.StrainWorldCore",
-      "seconds": 6.337,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.StrainWorldConeBridge",
-      "seconds": 1.186,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.EndogenousDetectionRace",
-      "seconds": 4.821,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.EndogenousHeadroomDP",
-      "seconds": 2.246,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.PulseSiteCapDiscovery",
-      "seconds": 4.949,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.DynamicSiteCapDiscovery",
-      "seconds": 4.387,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.IntegerOrder",
-      "seconds": 2.606,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Acceptance",
-      "seconds": 1.348,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.GuardHorizon",
-      "seconds": 6.755,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Stock",
-      "seconds": 2.47,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Revision",
-      "seconds": 4.484,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.OpenedCorrection",
-      "seconds": 1.292,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "GenerativeViability.Core",
-      "seconds": 8.137,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261128T183108.466361Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.SharedEncounter",
-      "seconds": 1.602,
+      "seconds": 5.226,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "ScaleIrreducibility.LearnedInterface",
-      "seconds": 3.902,
+      "seconds": 1.295,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "ScaleIrreducibility",
-      "seconds": 84.966,
+      "seconds": 23.512,
       "exit": 0,
       "clean_output": true
     }
@@ -2863,8 +3779,8 @@
         "Quot.sound",
         "propext"
       ],
-      "theorems": 14,
-      "declaration_count": 21,
+      "theorems": 19,
+      "declaration_count": 27,
       "declarations": [
         {
           "name": "Becoming.ScaleIrreducibility.ContinuousMargin.bits",
@@ -3052,10 +3968,64 @@
             "Quot.sound",
             "propext"
           ]
+        },
+        {
+          "name": "Becoming.ScaleIrreducibility.ContinuousMargin.LipschitzApproxSummary",
+          "kind": "def",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Becoming.ScaleIrreducibility.ContinuousMargin.lipschitzApproxSummary_implies_approxSummary",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Becoming.ScaleIrreducibility.ContinuousMargin.lipschitzApproxSummary_iff_pair_bound",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Becoming.ScaleIrreducibility.ContinuousMargin.lipschitzApproxSummary_zero_iff_global_diameter",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Becoming.ScaleIrreducibility.ContinuousMargin.lipschitzApproxSummary_representation_collapse_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "Becoming.ScaleIrreducibility.ContinuousMargin.lipschitzApproxSummary_metric_separation",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
         }
       ],
       "environment_audit": {
-        "module_constants": 27,
+        "module_constants": 33,
         "source_private_declarations": 0,
         "compiler_private_constants": 0,
         "axioms": [
@@ -3315,9 +4285,9 @@
     }
   ],
   "tampers_checked": true,
-  "elapsed_seconds": 3248.437,
+  "elapsed_seconds": 441.14,
   "artifact_sha256": {
-    "ScaleIrreducibility.ContinuousMargin.lean": "67d5037c2400f78dfdb302883781f8d6ad2683f206f1eeafb40b91d3b026aa22",
+    "ScaleIrreducibility.ContinuousMargin.lean": "7fe7ace564a9c32a55e430a575c57773f7046e2028403da017f437651c35024c",
     "ScaleIrreducibility.ContinuousMargin.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ScaleIrreducibility.Core.lean": "5efaa5f4b10ee5c2417eb0b34171a73ba691fd88839c64523d600e04b6f24ae6",
     "ScaleIrreducibility.Core.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -3332,7 +4302,7 @@
     "ScaleIrreducibilityAudit.lean": "dff7e4d628cedea3adcd67d076396fe68d45bf6d57c913c74c7aa46ea3c5b4c6",
     "ScaleIrreducibilityAudit.log": "370906f9ca2db1054638bdfec64c3622d9fccb9328ede93e7ad69c45c2c9d1fa",
     "ScaleIrreducibilityContinuousMarginAudit.lean": "32632dce5e82c5b97dfe98bba639ff3e6951e50b9612d93fdaa6de978023b1e4",
-    "ScaleIrreducibilityContinuousMarginAudit.log": "4c8867a5576024407801aff9eb3ac73df825c6c55d9501df75c6439d89368543",
+    "ScaleIrreducibilityContinuousMarginAudit.log": "04b2fc7586154a07b970832c47e67506ad3e5ccb79acbad5f2b9f893e0f1e08d",
     "ScaleIrreducibilityCoreAudit.lean": "232f07f8b7b7e081430abc5853525b40694751ca510ccc1e21d9660fd8693b4b",
     "ScaleIrreducibilityCoreAudit.log": "ec62e1062dfafb9af54b2fb0c621f3afc010a63b38c11984dfc260527216f543",
     "ScaleIrreducibilityLearnedInterfaceAudit.lean": "95086c10a917ee90dcb6805c06f2da995f39c9934252dee7b8dbe45f67b3c559",
@@ -3341,7 +4311,7 @@
     "ScaleIrreducibilityOperatorBoundaryAudit.log": "f052155bcbc3059ee25d0e18aa6053a0345b73b0ee6a8cea4ea4c18d90899399",
     "ScaleIrreducibilityPeriodicTableAudit.lean": "0b5625204394e3a83f588ad5c3b37c48ea1527e65dbfb05044d2ce2b2e352c6a",
     "ScaleIrreducibilityPeriodicTableAudit.log": "3589216053c84463c7e5dbcca0b82b86538340d42cbcf7c7fc46d469202417fe",
-    "check_scale_irreducibility.py": "61d1884e584f867c7b39566ce994750895c5088baaa85888f14a01431d58cbcd",
+    "check_scale_irreducibility.py": "adba570fa0d8f1d3da32602bb2bc908d8b690c25c64ce8684da16a098a169235",
     "test_scale_irreducibility_tampers.py": "1318a02243541ab10c10528653d2089e0e8abe394e47fda02f38abb5a2a59462",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }

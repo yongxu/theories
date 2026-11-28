@@ -1,5 +1,6 @@
 import Becoming.Frame
 import Becoming.Viability
+import Becoming.PredicateIteration
 import Mathlib.Order.FixedPoints
 import Mathlib.Data.Finset.Basic
 import Mathlib.Tactic
@@ -1818,5 +1819,72 @@ theorem coupledBusFeedback_viability
       (fun s => s.res) (fun s => s.res) floor₁ floor₂
       (fun _ hg => hg.2) (fun _ hg => hg.2)
   exact ⟨π₁, π₂, hkern, hrun⟩
+
+/-! ## 6. Bridge to `Becoming.PredicateIteration`: Constructive Covered Fixed-Point Computation -/
+
+/-- `safetyOp G` viewed as a predicate transformer satisfies `Becoming.Iteration.MonotoneStep`. -/
+theorem safetyOp_monotoneStep {X : Type u} {Act : Type v} {Obs : Type w}
+    (G : POGame X Act Obs) :
+    Iteration.MonotoneStep (fun (W : Set X → Prop) (B : Set X) => B ∈ safetyOp G W) :=
+  fun hSub _ hB => safetyOp_mono G (fun U hU => hSub U hU) hB
+
+/-- **Constructive Fixed-Point Correspondence (`winningBelief_iff_predicateIteration`):**
+For any finite list `all : List (Set X)` covering all guarded belief states
+`V₀ B := ∀ x ∈ B, G.Guard x`, the Knaster–Tarski greatest fixed point `WinningBelief G` coincides
+pointwise with the `0`-axiom `Becoming.Iteration.iter` operator evaluated at horizon `all.length`. -/
+theorem winningBelief_iff_predicateIteration {X : Type u} {Act : Type v} {Obs : Type w}
+    (G : POGame X Act Obs) (all : List (Set X))
+    (hCover : ∀ B : Set X, (∀ x ∈ B, G.Guard x) → B ∈ all) (B : Set X) :
+    B ∈ WinningBelief G ↔
+      Iteration.iter (fun (W : Set X → Prop) (U : Set X) => U ∈ safetyOp G W)
+        (fun U => ∀ x ∈ U, G.Guard x) all.length B := by
+  have hMono : Iteration.MonotoneStep (fun (W : Set X → Prop) (U : Set X) => U ∈ safetyOp G W) :=
+    fun hSub _ hU => safetyOp_mono G (fun V hV => hSub V hV) hU
+  have hStart : ∀ U, U ∈ safetyOp G (fun V => ∀ x ∈ V, G.Guard x) → ∀ x ∈ U, G.Guard x :=
+    fun _ hU => hU.1
+  have hLargest := Iteration.iter_largest hMono hStart hCover
+  constructor
+  · intro hWin
+    exact hLargest.2.2 (WinningBelief G)
+      (fun U hU => winningBelief_guard hU)
+      (fun U hU => by rwa [← winningBelief_unfold])
+      B hWin
+  · intro hIter
+    have hPost :
+        { U : Set X | Iteration.iter (fun (W : Set X → Prop) (V : Set X) => V ∈ safetyOp G W)
+            (fun V => ∀ x ∈ V, G.Guard x) all.length U } ⊆
+          safetyOp G { U : Set X |
+            Iteration.iter (fun (W : Set X → Prop) (V : Set X) => V ∈ safetyOp G W)
+              (fun V => ∀ x ∈ V, G.Guard x) all.length U } :=
+      fun U hU => hLargest.2.1 U hU
+    exact postfixed_subset_winningBelief hPost hIter
+
+/-- **Finite-State Specialization via `Becoming.PredicateIteration` (`winningBelief_iff_predicateIteration_fintype`):**
+Over any `[Fintype X] [DecidableEq X]`, listing all finite belief subsets gives a covering list of
+length `2 ^ Fintype.card X`, unifying `WinningBelief G`, `finWinningBelief G`, and
+`Becoming.Iteration.iter` at the exact `2 ^ |X|` stabilization horizon. -/
+theorem winningBelief_iff_predicateIteration_fintype {X : Type u} {Act : Type v} {Obs : Type w}
+    [Fintype X] [DecidableEq X]
+    (G : POGame X Act Obs) :
+    let all : List (Set X) := (allBeliefs X).toList.map (fun (U : Finset X) => (U : Set X))
+    all.length = 2 ^ Fintype.card X ∧
+    ∀ B : Set X,
+      B ∈ WinningBelief G ↔
+        Iteration.iter (fun (W : Set X → Prop) (U : Set X) => U ∈ safetyOp G W)
+          (fun U => ∀ x ∈ U, G.Guard x) all.length B := by
+  classical
+  let all : List (Set X) := (allBeliefs X).toList.map (fun (U : Finset X) => (U : Set X))
+  have hLen : all.length = 2 ^ Fintype.card X := by
+    dsimp only [all]
+    rw [List.length_map, Finset.length_toList, card_allBeliefs]
+  have hCover : ∀ B : Set X, (∀ x ∈ B, G.Guard x) → B ∈ all := by
+    intro B _
+    let U : Finset X := Finset.univ.filter (fun x => x ∈ B)
+    have hUmem : U ∈ allBeliefs X := by simp [allBeliefs]
+    have hUeq : (U : Set X) = B := by
+      ext x
+      simp [U]
+    exact List.mem_map.mpr ⟨U, Finset.mem_toList.mpr hUmem, hUeq⟩
+  exact ⟨hLen, fun B => winningBelief_iff_predicateIteration G all hCover B⟩
 
 end ConstructiveSynthesis.PartialObs

@@ -400,4 +400,159 @@ theorem scale_lift_dobrushin_viability_transfer {U O : Type*} [Fintype U] [Finty
   have hIter := (tvDist_pushKernel_iter_bound f K L hα0 hα1 hε0 hL hrow n p0 lam0).2
   linarith
 
+/-! ## Section 4: Track C Theorem C2 — Lipschitz Approximate Summaries & McShane–Whitney Characterization -/
+
+/-- A `(L, ε)`-Lipschitz approximate summary `q : S → Q` over a representation space `(Q, d)`
+reconstructs `margin c s` within `±ε` via an `L`-Lipschitz decoder `decode c : Q → ℝ`. -/
+def LipschitzApproxSummary {C S Q : Type*} (d : Q → Q → ℝ)
+    (margin : C → S → ℝ) (q : S → Q) (L ε : ℝ) : Prop :=
+  ∃ decode : C → Q → ℝ,
+    (∀ c z w, |decode c z - decode c w| ≤ L * d z w) ∧
+    (∀ c s, |decode c (q s) - margin c s| ≤ ε)
+
+/-- Every `L`-Lipschitz `ε`-approximate summary forgets to an unconstrained `ApproxSummary`. -/
+theorem lipschitzApproxSummary_implies_approxSummary {C S Q : Type*} (d : Q → Q → ℝ)
+    (margin : C → S → ℝ) (q : S → Q) (L ε : ℝ)
+    (hLip : LipschitzApproxSummary d margin q L ε) :
+    ApproxSummary margin q ε := by
+  rcases hLip with ⟨decode, _, hDec⟩
+  exact ⟨decode, hDec⟩
+
+/-- **McShane–Whitney Exact Characterization (`lipschitzApproxSummary_iff_pair_bound`, Track C2):**
+Over any pseudometric distance `d : Q → Q → ℝ` (`0 ≤ d`, `d z z = 0`, symmetric, triangle
+inequality) and `0 ≤ L`, an `L`-Lipschitz `ε`-approximate summary exists if and only if every pair
+of states satisfies `|margin c s - margin c t| ≤ 2 * ε + L * d (q s) (q t)`. The sufficiency proof
+constructs the explicit McShane–Whitney lower-envelope decoder
+`decode c z := sSup { (margin c s - ε) - L * d z (q s) | s : S }`. -/
+theorem lipschitzApproxSummary_iff_pair_bound {C S Q : Type*} (d : Q → Q → ℝ)
+    (hd_nonneg : ∀ z w, 0 ≤ d z w)
+    (hd_self : ∀ z, d z z = 0)
+    (hd_symm : ∀ z w, d z w = d w z)
+    (hd_tri : ∀ x y z, d x z ≤ d x y + d y z)
+    (margin : C → S → ℝ) (q : S → Q) {L ε : ℝ} (hL : 0 ≤ L) :
+    LipschitzApproxSummary d margin q L ε ↔
+      ∀ s t c, |margin c s - margin c t| ≤ 2 * ε + L * d (q s) (q t) := by
+  refine ⟨?_, ?_⟩
+  · rintro ⟨decode, hLip, hDec⟩ s t c
+    have hs := hDec c s
+    have ht := hDec c t
+    have hq := hLip c (q s) (q t)
+    have htri1 : |margin c s - margin c t| ≤
+        |margin c s - decode c (q s)| + |decode c (q s) - margin c t| := by
+      calc |margin c s - margin c t|
+          = |(margin c s - decode c (q s)) + (decode c (q s) - margin c t)| := by ring_nf
+        _ ≤ |margin c s - decode c (q s)| + |decode c (q s) - margin c t| := abs_add_le _ _
+    have htri2 : |decode c (q s) - margin c t| ≤
+        |decode c (q s) - decode c (q t)| + |decode c (q t) - margin c t| := by
+      calc |decode c (q s) - margin c t|
+          = |(decode c (q s) - decode c (q t)) + (decode c (q t) - margin c t)| := by ring_nf
+        _ ≤ |decode c (q s) - decode c (q t)| + |decode c (q t) - margin c t| := abs_add_le _ _
+    rw [abs_sub_comm (margin c s) (decode c (q s))] at htri1
+    linarith
+  · intro hPair
+    classical
+    by_cases hS : Nonempty S
+    · rcases hS with ⟨s₀⟩
+      let U : C → Q → Set ℝ :=
+        fun c z => { y : ℝ | ∃ s : S, y = (margin c s - ε) - L * d z (q s) }
+      let decode : C → Q → ℝ := fun c z => sSup (U c z)
+      have hUne : ∀ c z, (U c z).Nonempty := fun c z =>
+        ⟨(margin c s₀ - ε) - L * d z (q s₀), s₀, rfl⟩
+      have hUbdd : ∀ c z, BddAbove (U c z) := by
+        intro c z
+        refine ⟨(margin c s₀ + ε) + L * d z (q s₀), ?_⟩
+        rintro y ⟨s, rfl⟩
+        have hP := (abs_le.mp (hPair s s₀ c)).2
+        have hTri : d (q s) (q s₀) ≤ d (q s) z + d z (q s₀) := hd_tri (q s) z (q s₀)
+        rw [hd_symm (q s) z] at hTri
+        have hLtri : L * d (q s) (q s₀) ≤ L * (d z (q s) + d z (q s₀)) :=
+          mul_le_mul_of_nonneg_left hTri hL
+        linarith
+      refine ⟨decode, ?_, ?_⟩
+      · intro c z w
+        have hOneSide : ∀ a b, decode c a - decode c b ≤ L * d a b := by
+          intro a b
+          have hSupLe : decode c a ≤ decode c b + L * d a b := by
+            refine csSup_le (hUne c a) ?_
+            rintro y ⟨s, rfl⟩
+            have hInB : (margin c s - ε) - L * d b (q s) ≤ decode c b :=
+              le_csSup (hUbdd c b) ⟨s, rfl⟩
+            have hTri : d b (q s) ≤ d b a + d a (q s) := hd_tri b a (q s)
+            rw [hd_symm b a] at hTri
+            have hLtri : L * d b (q s) ≤ L * (d a b + d a (q s)) :=
+              mul_le_mul_of_nonneg_left hTri hL
+            linarith
+          linarith
+        have hzw := hOneSide z w
+        have hwz := hOneSide w z
+        rw [hd_symm w z] at hwz
+        exact abs_le.mpr ⟨by linarith, hzw⟩
+      · intro c t
+        have hLow : margin c t - ε ≤ decode c (q t) := by
+          have hMem : (margin c t - ε) - L * d (q t) (q t) ∈ U c (q t) := ⟨t, rfl⟩
+          have hLe := le_csSup (hUbdd c (q t)) hMem
+          rw [hd_self (q t), mul_zero, sub_zero] at hLe
+          exact hLe
+        have hHigh : decode c (q t) ≤ margin c t + ε := by
+          refine csSup_le (hUne c (q t)) ?_
+          rintro y ⟨s, rfl⟩
+          have hP := (abs_le.mp (hPair s t c)).2
+          rw [hd_symm (q s) (q t)] at hP
+          linarith
+        exact abs_le.mpr ⟨by linarith, by linarith⟩
+    · refine ⟨fun _ _ => 0, ?_, ?_⟩
+      · intro c z w
+        simp only [sub_self, abs_zero]
+        exact mul_nonneg hL (hd_nonneg z w)
+      · intro c s
+        exact False.elim (hS ⟨s⟩)
+
+/-- At `L = 0` (constant decoders), `LipschitzApproxSummary` holds iff every context slice `margin c`
+has global diameter at most `2 * ε`. -/
+theorem lipschitzApproxSummary_zero_iff_global_diameter {C S Q : Type*} (d : Q → Q → ℝ)
+    (hd_nonneg : ∀ z w, 0 ≤ d z w)
+    (hd_self : ∀ z, d z z = 0)
+    (hd_symm : ∀ z w, d z w = d w z)
+    (hd_tri : ∀ x y z, d x z ≤ d x y + d y z)
+    (margin : C → S → ℝ) (q : S → Q) (ε : ℝ) :
+    LipschitzApproxSummary d margin q 0 ε ↔
+      ∀ s t c, |margin c s - margin c t| ≤ 2 * ε := by
+  rw [lipschitzApproxSummary_iff_pair_bound d hd_nonneg hd_self hd_symm hd_tri margin q le_rfl]
+  simp
+
+/-- **Representation-Collapse Obstruction (`lipschitzApproxSummary_representation_collapse_wall`):**
+If two states `s, t` collapse within representation distance `d (q s) (q t) ≤ δ` while differing in
+true viability margin by `2 * ε + L * δ < |margin c s - margin c t|`, then NO `L`-Lipschitz
+`ε`-approximate decoder can exist on `(Q, d)`. -/
+theorem lipschitzApproxSummary_representation_collapse_wall {C S Q : Type*} (d : Q → Q → ℝ)
+    (hd_nonneg : ∀ z w, 0 ≤ d z w)
+    (hd_self : ∀ z, d z z = 0)
+    (hd_symm : ∀ z w, d z w = d w z)
+    (hd_tri : ∀ x y z, d x z ≤ d x y + d y z)
+    (margin : C → S → ℝ) (q : S → Q) {L ε δ : ℝ} (hL : 0 ≤ L)
+    (s t : S) (c : C)
+    (hCollapse : d (q s) (q t) ≤ δ)
+    (hGap : 2 * ε + L * δ < |margin c s - margin c t|) :
+    ¬ LipschitzApproxSummary d margin q L ε := by
+  intro hLip
+  have hPair :=
+    (lipschitzApproxSummary_iff_pair_bound d hd_nonneg hd_self hd_symm hd_tri margin q hL).mp hLip s t c
+  have hLmul : L * d (q s) (q t) ≤ L * δ := mul_le_mul_of_nonneg_left hCollapse hL
+  linarith
+
+/-- Contrapositive metric-separation lower bound: every `L`-Lipschitz `ε`-approximate summary
+forces `(|margin c s - margin c t| - 2 * ε) / L ≤ d (q s) (q t)` whenever `0 < L`. -/
+theorem lipschitzApproxSummary_metric_separation {C S Q : Type*} (d : Q → Q → ℝ)
+    (hd_nonneg : ∀ z w, 0 ≤ d z w)
+    (hd_self : ∀ z, d z z = 0)
+    (hd_symm : ∀ z w, d z w = d w z)
+    (hd_tri : ∀ x y z, d x z ≤ d x y + d y z)
+    (margin : C → S → ℝ) (q : S → Q) {L ε : ℝ} (hL : 0 < L)
+    (hLip : LipschitzApproxSummary d margin q L ε) (s t : S) (c : C) :
+    (|margin c s - margin c t| - 2 * ε) / L ≤ d (q s) (q t) := by
+  have hPair :=
+    (lipschitzApproxSummary_iff_pair_bound d hd_nonneg hd_self hd_symm hd_tri margin q hL.le).mp hLip s t c
+  rw [div_le_iff₀ hL]
+  linarith
+
 end Becoming.ScaleIrreducibility.ContinuousMargin

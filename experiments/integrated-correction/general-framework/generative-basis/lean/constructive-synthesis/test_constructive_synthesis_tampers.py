@@ -67,9 +67,12 @@ AI-written (Wave 3A/3B Packaging, 28 November 2026) under `-O`-safe `unittest` (
 from __future__ import annotations
 
 import ast
+import atexit
+import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -92,6 +95,7 @@ import module_checker as mc  # noqa: E402
 
 OLEAN_ROOT = LEAN_ROOT / ".lake" / "build" / "lib" / "lean"
 TIMEOUT = int(os.environ.get("LEAN_TIMEOUT", "240"))
+_HYDRATED_OLEAN_ROOT: Path | None = None
 
 
 def require(cond: bool, msg: object) -> None:
@@ -107,17 +111,83 @@ def resolve_lean_and_mathlib() -> tuple[list[str], list[Path]]:
     return command, mpaths
 
 
+def hydrate_live_oleans(command: list[str], mpaths: list[Path]) -> Path:
+    """Hydrate exact live `.olean` files for `ConstructiveSynthesis` from the step cache.
+
+    Avoids silent stale reads from `.lake/build/lib/lean` and works offline inside fresh
+    worktrees without requiring `lake build` or network access.
+    """
+    global _HYDRATED_OLEAN_ROOT
+    if _HYDRATED_OLEAN_ROOT is not None and _HYDRATED_OLEAN_ROOT.is_dir():
+        return _HYDRATED_OLEAN_ROOT
+
+    _, lean_bin, _ = core.resolve_lean(HERE, ccs.TOOLCHAIN, ccs.DEFAULT_LEAN)
+    digest = core.audit_support.digest
+    index = ccs.module_index(require_all_constructive=True)
+    order = ccs.closure(index, ccs.TARGET)
+    sources = {name: index[name][0].read_bytes() for name in order}
+    helper_paths = [
+        HERE / "check_constructive_synthesis.py",
+        LEAN_ROOT / "module_checker.py",
+        LEAN_ROOT / "becoming/check_becoming.py",
+        LEAN_ROOT / "universal-ethics/generative-capacity/check.py",
+    ]
+    helpers = {p.name: p.read_bytes() for p in helper_paths}
+    runner_id = digest(
+        json.dumps(
+            {
+                "checker": digest(helpers["check_constructive_synthesis.py"]),
+                "engine": digest(helpers["module_checker.py"]),
+                "check_becoming": digest(helpers["check_becoming.py"]),
+                "scanner": digest(helpers["check.py"]),
+                "core_runner": core.RUNNER,
+            },
+            sort_keys=True,
+        ).encode()
+    )
+    context = [ccs.TOOLCHAIN, digest(lean_bin.read_bytes()), ccs.MATHLIB_REVISION]
+    keys = core.module_keys(context, sources, order)
+
+    work = Path(tempfile.mkdtemp(prefix="cs-live-oleans-"))
+    atexit.register(lambda p=work: shutil.rmtree(p, ignore_errors=True))
+    env = os.environ.copy()
+    env["LEAN_PATH"] = ":".join([str(work)] + [str(p) for p in mpaths])
+
+    for name in order:
+        rel_src = core.source_file(name)
+        olean = work / (rel_src[:-5] + ".olean")
+        olean.parent.mkdir(parents=True, exist_ok=True)
+        if core.reuse(keys[name], [olean], runner=runner_id):
+            continue
+        src_dst = work / rel_src
+        src_dst.parent.mkdir(parents=True, exist_ok=True)
+        src_dst.write_bytes(sources[name])
+        proc = subprocess.run(
+            [*command, "-o", str(olean), str(src_dst)],
+            cwd=work,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=TIMEOUT,
+        )
+        require(proc.returncode == 0, ("Live olean compile failed", name, proc.stdout, proc.stderr))
+
+    _HYDRATED_OLEAN_ROOT = work
+    return work
+
+
 def run_lean(
     command: list[str],
     mpaths: list[Path],
     args: list[str],
     extra_lean_paths: list[Path] | None = None,
 ) -> subprocess.CompletedProcess[str]:
-    """Run Lean with `LEAN_PATH` containing `extra_lean_paths`, workspace `.olean`s, and Mathlib."""
+    """Run Lean with `LEAN_PATH` containing `extra_lean_paths`, live `.olean`s, and Mathlib."""
+    live_root = hydrate_live_oleans(command, mpaths)
     env = os.environ.copy()
     paths = (
         [str(p) for p in (extra_lean_paths or [])]
-        + [str(OLEAN_ROOT)]
+        + [str(live_root)]
         + [str(p) for p in mpaths]
     )
     env["LEAN_PATH"] = ":".join(paths)
@@ -682,6 +752,31 @@ class TestConstructiveSynthesisRule9Joins(unittest.TestCase):
                 (
                     "ConstructiveSynthesis.constructive_synthesis_master_theorem",
                     "ConstructiveSynthesis.SGDTracking.moving_target_asymptotic_radius_certifies_kernel",
+                ),
+                # Wave 2A/2B deep core & Track C cross-pillar Rule 9 joins
+                (
+                    "ConstructiveSynthesis.ReflectiveCapture.carryingRenewal_iff_openFuture",
+                    "Becoming.«及之首步»",
+                ),
+                (
+                    "ConstructiveSynthesis.ReflectiveCapture.keeping_greatest_openFuture",
+                    "Becoming.Branching.keeping_greatest",
+                ),
+                (
+                    "ConstructiveSynthesis.ReflectiveCapture.no_juncture_of_openFuture_singleton",
+                    "Becoming.Branching.no_juncture_of_keeps",
+                ),
+                (
+                    "ConstructiveSynthesis.PartialObs.winningBelief_iff_predicateIteration",
+                    "Becoming.Iteration.iter_largest",
+                ),
+                (
+                    "ConstructiveSynthesis.WaldChernoff.calibrated_private_probe_wald_ville_bridge",
+                    "ConstructiveSynthesis.Ville.kt_jeffreys_eprocess_anytime_valid",
+                ),
+                (
+                    "ConstructiveSynthesis.SGDTracking.moving_target_sgd_preserves_score_sign",
+                    "ConstructiveSynthesis.SGDTracking.moving_target_sgd_certifies_kernel",
                 ),
             ],
             label="ConstructiveSynthesis cross-layer & master Rule 9 joins",

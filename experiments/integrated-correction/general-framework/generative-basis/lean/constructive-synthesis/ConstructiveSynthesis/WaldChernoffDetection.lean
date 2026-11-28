@@ -1,5 +1,6 @@
 import FreeEnergyReals
 import ObservationalFidelity
+import ConstructiveSynthesis.VilleSupermartingale
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
 
@@ -1268,5 +1269,126 @@ theorem stochastic_competing_clocks_impossibility {Act Obs : Type}
   intro test T hα hβ
   have hlb := wald_chernoff_lower_bound P₁ P₀ hAC test T hα hβ hsum.le hKLpos
   exact le_trans hwall (add_le_add hlb le_rfl)
+
+/-! ## Part 6: Track C Theorem C3 — Calibrated Private-Probe Channel & Ville Anytime-Valid Bridge -/
+
+/-- Calibrated honest private-probe channel (`Act = Bool`, `false = passive`, `true = privateProbe`):
+    passive monitoring emits `fairCoin`, while the active private probe emits a calibrated error bit
+    `Bern(e)` (`0 < e < 1 / 2`). -/
+noncomputable def calibratedProbeChannel0 (e : ℝ) (he0 : 0 < e) (he1 : e < 1 / 2) (a : Bool) :
+    ObservationalFidelity.FinDist Bool :=
+  if a then bernFinDist e he0.le (by linarith) else fairCoin
+
+/-- Uncalibrated / blind alternative private-probe channel: both passive monitoring and active
+    private probing emit `fairCoin` (`Bern(1/2)`). -/
+noncomputable def calibratedProbeChannel1 (_ : Bool) : ObservationalFidelity.FinDist Bool :=
+  fairCoin
+
+/-- Actionwise absolute continuity of `calibratedProbeChannel1` w.r.t. `calibratedProbeChannel0`
+    for every interior error rate `0 < e < 1 / 2`. -/
+theorem calibratedProbe_actionAbsCont {e : ℝ} (he0 : 0 < e) (he1 : e < 1 / 2) :
+    ActionAbsCont calibratedProbeChannel1 (calibratedProbeChannel0 e he0 he1) := by
+  intro a o h
+  cases a <;> cases o <;>
+    simp [calibratedProbeChannel0, calibratedProbeChannel1, fairCoin, bernFinDist,
+      bernWeight] at h ⊢ <;>
+    linarith
+
+/-- On the active private probe `true`, the single-step KL divergence equals `binaryKL (1 / 2) e > 0`. -/
+theorem calibratedProbe_active_actionKL_eq {e : ℝ} (he0 : 0 < e) (he1 : e < 1 / 2) :
+    actionKL calibratedProbeChannel1 (calibratedProbeChannel0 e he0 he1) true = binaryKL (1 / 2) e ∧
+    0 < binaryKL (1 / 2) e := by
+  have hEq : actionKL calibratedProbeChannel1 (calibratedProbeChannel0 e he0 he1) true =
+      binaryKL (1 / 2) e := by
+    unfold actionKL binaryKL
+    simp [calibratedProbeChannel0, calibratedProbeChannel1, fairCoin, bernFinDist]
+  have hPos : 0 < binaryKL (1 / 2) e :=
+    binaryKL_pos_of_ne (by norm_num) (by norm_num) he0 (by linarith) (by linarith)
+  exact ⟨hEq, hPos⟩
+
+/-- Maximal action KL of the calibrated private-probe channel equals `binaryKL (1 / 2) e`. -/
+theorem calibratedProbe_maxActionKL_eq {e : ℝ} (he0 : 0 < e) (he1 : e < 1 / 2) :
+    maxActionKL calibratedProbeChannel1 (calibratedProbeChannel0 e he0 he1) = binaryKL (1 / 2) e := by
+  have hAC := calibratedProbe_actionAbsCont he0 he1
+  have hpass : actionKL calibratedProbeChannel1 (calibratedProbeChannel0 e he0 he1) false = 0 :=
+    (actionKL_eq_zero_iff calibratedProbeChannel1 (calibratedProbeChannel0 e he0 he1) hAC false).mpr rfl
+  have ⟨hact, hpos⟩ := calibratedProbe_active_actionKL_eq he0 he1
+  refine le_antisymm ?_ ?_
+  · unfold maxActionKL
+    refine Finset.sup'_le Finset.univ_nonempty _ fun a _ => ?_
+    cases a
+    · rw [hpass]
+      exact hpos.le
+    · rw [hact]
+  · rw [← hact]
+    exact actionKL_le_maxActionKL calibratedProbeChannel1 (calibratedProbeChannel0 e he0 he1) true
+
+/-- **Track C Theorem C3 — Calibrated Private-Probe Wald–Chernoff / Ville Anytime-Valid Bridge:**
+    For every calibrated private-probe honest mismatch rate `0 < e < 1 / 2` and false-alarm ceiling
+    `0 < α`:
+    1. Passive monitoring alone is strictly blind (`maxActionKL = 0`, `α_T + β_T = 1` for all `T`).
+    2. Adjoining the calibrated private probe lifts `maxActionKL = binaryKL (1 / 2) e > 0`, and
+       every adaptive sequential test achieving error ceilings `(αBar, βBar)` (`αBar + βBar ≤ 1`)
+       obeys the Wald–Chernoff expected sample-time lower bound
+       `binaryKL (1 - βBar) αBar / binaryKL (1 / 2) e ≤ expectedStop`.
+    3. On the exact same calibrated honest probe observation stream (and any composite-null kernel
+       bounded above by `e`), the Krichevsky–Trofimov / Jeffreys e-process from
+       `ConstructiveSynthesis.Ville` enforces anytime-valid false-alarm probability `≤ α` across
+       every horizon `T : ℕ`. -/
+theorem calibrated_private_probe_wald_ville_bridge {e α : ℝ}
+    (he0 : 0 < e) (he1 : e < 1 / 2) (hα : 0 < α) :
+    (maxActionKL passiveChannel1 passiveChannel0 = 0 ∧
+      ∀ (test : SeqTest Unit Bool) (T : ℕ),
+        alarmProb passiveChannel0 test [] T + (1 - alarmProb passiveChannel1 test [] T) = 1) ∧
+    (0 < binaryKL (1 / 2) e ∧
+      maxActionKL calibratedProbeChannel1 (calibratedProbeChannel0 e he0 he1) = binaryKL (1 / 2) e ∧
+      ∀ (test : SeqTest Bool Bool) (T : ℕ) {αBar βBar : ℝ},
+        alarmProb (calibratedProbeChannel0 e he0 he1) test [] T ≤ αBar →
+        1 - alarmProb calibratedProbeChannel1 test [] T ≤ βBar →
+        αBar + βBar ≤ 1 →
+        binaryKL (1 - βBar) αBar / binaryKL (1 / 2) e ≤
+          expectedStop calibratedProbeChannel1 test [] T) ∧
+    (∀ (K : List Bool → ObservationalFidelity.FinDist Bool),
+      (∀ h, (K h).w true ≤ e) →
+      ∀ T : ℕ,
+        ConstructiveSynthesis.Ville.treeProb K
+          (ConstructiveSynthesis.Ville.crossed
+            (ConstructiveSynthesis.Ville.bernoulliEProcess e
+              (ConstructiveSynthesis.Ville.ktForecast e (1 / 2) 1 (max e (1 - (1 : ℝ) / 10 ^ 9))))
+            (1 / α))
+          [] T ≤ α) ∧
+    (∀ T : ℕ,
+      ConstructiveSynthesis.Ville.treeProb
+        (fun _ => calibratedProbeChannel0 e he0 he1 true)
+        (ConstructiveSynthesis.Ville.crossed
+          (ConstructiveSynthesis.Ville.bernoulliEProcess e
+            (ConstructiveSynthesis.Ville.ktForecast e (1 / 2) 1 (max e (1 - (1 : ℝ) / 10 ^ 9))))
+          (1 / α))
+        [] T ≤ α) := by
+  have hAC := calibratedProbe_actionAbsCont he0 he1
+  have ⟨_, hpos⟩ := calibratedProbe_active_actionKL_eq he0 he1
+  have hmax := calibratedProbe_maxActionKL_eq he0 he1
+  have hklPos : 0 < maxActionKL calibratedProbeChannel1 (calibratedProbeChannel0 e he0 he1) := by
+    rw [hmax]
+    exact hpos
+  have hPass := passive_blindness_vs_active_probe_separation.1
+  have hVille : ∀ (K : List Bool → ObservationalFidelity.FinDist Bool),
+      (∀ h, (K h).w true ≤ e) →
+      ∀ T : ℕ,
+        ConstructiveSynthesis.Ville.treeProb K
+          (ConstructiveSynthesis.Ville.crossed
+            (ConstructiveSynthesis.Ville.bernoulliEProcess e
+              (ConstructiveSynthesis.Ville.ktForecast e (1 / 2) 1 (max e (1 - (1 : ℝ) / 10 ^ 9))))
+            (1 / α))
+          [] T ≤ α := fun K hnull T =>
+    ConstructiveSynthesis.Ville.kt_jeffreys_eprocess_anytime_valid K hα he0 (by linarith) hnull T
+  refine ⟨⟨hPass.1, fun test T => (hPass.2 test T).2⟩,
+    ⟨hpos, hmax, fun test T αBar βBar hα' hβ' hsum => ?_⟩,
+    hVille,
+    fun T => hVille (fun _ => calibratedProbeChannel0 e he0 he1 true)
+      (fun _ => by simp [calibratedProbeChannel0, bernFinDist, bernWeight]) T⟩
+  rw [← hmax]
+  exact wald_chernoff_lower_bound calibratedProbeChannel1 (calibratedProbeChannel0 e he0 he1)
+    hAC test T hα' hβ' hsum hklPos
 
 end ConstructiveSynthesis.WaldChernoff

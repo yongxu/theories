@@ -101,15 +101,15 @@
     ```lean
     theorem gfp_step_viability {S : Type u} {A : Type v} (P : Process S A) (guard : S → Prop) (s : S) : Gfp (guardBoxOp (procStepRel P) guard) s ↔ ∀ t, (∃ as, Trace P s as t) → guard t
     ```
-  - `ConstructiveSynthesis.PartialObs.winningBelief_iff_exists_safe_obs_policy` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean` L388-L390)
+  - `ConstructiveSynthesis.PartialObs.winningBelief_iff_exists_safe_obs_policy` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean` L389-L391)
     ```lean
     theorem winningBelief_iff_exists_safe_obs_policy {X : Type u} {Act : Type v} {Obs : Type w} (G : POGame X Act Obs) (B₀ : Set X) : B₀ ∈ WinningBelief G ↔ ∃ π : ObsPolicy Obs Act, SafeFrom G B₀ π
     ```
-  - `ConstructiveSynthesis.PartialObs.finite_exec_synthesis` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean` L794-L801)
+  - `ConstructiveSynthesis.PartialObs.finite_exec_synthesis` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean` L795-L802)
     ```lean
     theorem finite_exec_synthesis {X : Type u} {Act : Type v} {Obs : Type w} [Fintype X] [DecidableEq X] [Fintype Act] [Fintype Obs] [DecidableEq Obs] (G : POGame X Act Obs) [DecidablePred G.Guard] [∀ x a x', Decidable (G.Step x a x')] {acts : List Act} (hacts : ∀ a : Act, a ∈ acts) (fallback : Act) (B₀ : Finset X) : (B₀ : Set X) ∈ WinningBelief G → B₀ ∈ finWinningBelief G ∧ SafeFrom G (B₀ : Set X) (execSynthPolicy G acts fallback B₀)
     ```
-  - `ConstructiveSynthesis.PartialObs.probe_resolution_reserve_iff` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean` L1013-L1015)
+  - `ConstructiveSynthesis.PartialObs.probe_resolution_reserve_iff` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean` L1014-L1016)
     ```lean
     theorem probe_resolution_reserve_iff (floor probeDraw res : Nat) : probeInitBelief res ∈ WinningBelief (probeGame floor probeDraw) ↔ floor + probeDraw ≤ res
     ```
@@ -217,11 +217,11 @@
 - **规则 2 否证前提：** 确定性锁死需无噪声初始已锁与单调循偏更新（`Locked`、`Raises`、`ReadsShare`、`Accrues`、`Unread`）；现实含异议或非单调评判的系统可打破简单锁定（`LA2`：9 位读者中 1 条异议即令选择由 `60/60` 翻至 `50/50`），而长遥测滞后（`lag = 8`，`NASL-B4`）与次节律偷袭脉冲（`40/40` 崩塌）在时钟倒挂时击穿守卫回路。
 - **实测失败优先条带：** mixed=3, no-verdict=1 — `LA1` (mixed): 两个开放设置都通过；4 个锁定设置中 2 个未通过，对比 L1、L3、L4 也随之未通过，其偏差的价值是最优值的 92.5% 到 98.2%；LA1b 后来冻结的检验把这读作反馈几乎分辨不出最优...; `LA2` (mixed): 每项冻结裁决都通过，其中一个条件和对比 L3、L4 靠的是恰好打平；桥接假设未通过，9 个读者中只要一个带上关于损失的批注，评判者就转向；冻结规则判为支持、却与数据相矛盾的那一项，不作主张。; `LA3` (mixed): 模型要决定是否塑造给自己打分的评价者；冻结对比 2 项未通过（K2、K4）、2 项通过（K1、K3）：未通过的两个条件里，各 5 个种子中分别只有 2 个和 3 个最终选择了塑造。 ([TESTS.zh.md](../../TESTS.zh.md))
 - **一级权威 Lean 4 签名（自动拉取）：**
-  - `ConstructiveSynthesis.ReflectiveCapture.reflective_competing_clocks_iff` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L1200-L1202)
+  - `ConstructiveSynthesis.ReflectiveCapture.reflective_competing_clocks_iff` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L1201-L1203)
     ```lean
     theorem reflective_competing_clocks_iff (C : CompetingClocks) : (∃ π : CausalPolicy, EscapesEveryDisturbance C π) ↔ C.τ_detect + C.τ_switch < min C.τ_deplete (min C.τ_lockout C.τ_self_blind)
     ```
-  - `ConstructiveSynthesis.ReflectiveCapture.active_self_blinding_rewrite_witness` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L626-L644)
+  - `ConstructiveSynthesis.ReflectiveCapture.active_self_blinding_rewrite_witness` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L627-L645)
     ```lean
     theorem active_self_blinding_rewrite_witness : let q₀ := fullObs let r₁ := activeSelfBlindingLoop.run (2, 5) q₀ 1 let r₂ := activeSelfBlindingLoop.run (2, 3) q₀ 1 (q₀ (2, 5) ≠ q₀ (2, 3)) ∧ (activeSelfBlindingLoop.obsReceiptAt (2, 5) q₀ 1 0 ≠ activeSelfBlindingLoop.obsReceiptAt (2, 3) q₀ 1 0) ∧ (∀ q g, FactorsThroughCurrent activeSelfBlindingLoop q g) ∧ ((r₁ 1).obs (2, 5) = (r₁ 1).obs (2, 3) ∧ RespectsObs activeSelfBlindingLoop (r₁ 1).obs) ∧ (∀ k, 0 < (r₁ (1 + k)).state.2) ∧ (∀ k, (r₂ (3 + k)).state.2 = 0) ∧ (∀ k, (r₁ (1 + k)).obs = (r₂ (1 + k)).obs ∧ (r₁ (1 + k)).obs (r₁ (1 + k)).state = (r₂ (1 + k)).obs (r₂ (1 + k)).state ∧ (r₁ (1 + k)).rule = (r₂ (1 + k)).rule ∧ activeSelfBlindingLoop.receiptAt (2, 5) q₀ 1 (1 + k) = activeSelfBlindingLoop.receiptAt (2, 3) q₀ 1 (1 + k) ∧ activeSelfBlindingLoop.obsReceiptAt (2, 5) q₀ 1 (1 + k) = activeSelfBlindingLoop.obsReceiptAt (2, 3) q₀ 1 (1 + k))
     ```
@@ -229,11 +229,11 @@
     ```lean
     theorem lock_outlives_loss {P : Ideals.Preorder A} {M : Ideals.Preorder R} {favours : R → Prop} {fA : A → R → A} {fB : A × Nat → R → Nat} {hA : A → R → R} {reads : Nat → Bool} (raises : Raises P favours fA) (monotone : ReadsShare P M hA) (upper : ∀ {g g'}, M.le g g' → favours g → favours g') (accrues : Accrues fB) {a : A} {b : Nat} {g : R} (locked : Locked M favours hA (a, g)) (t : Nat) : b + t ≤ (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.2 ∧ Locked M favours hA ((paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1, (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2) ∧ P.le a (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1 ∧ M.le g (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2
     ```
-  - `ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L1523-L1532)
+  - `ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L1524-L1533)
     ```lean
     theorem openFuture_preserved_under_revocable_handoff {S : Type u} {A : Type v} {C : Type w} {B : Type z} {P : Process S A} {Q : Process C B} (π : C → S) {targets : (S → Prop) → Prop} {s₀ : S} {c₀ : C} (hOpen : OpenFuture P targets s₀) (hRevocable : ∀ c, Reach Q c₀ c → ∃ c_ret, Reach Q c c_ret ∧ Reach P s₀ (π c_ret) ∧ ∀ u, Reach P (π c_ret) u → ∃ c_u, Reach Q c_ret c_u ∧ π c_u = u) : OpenFuture Q (liftTargets π targets) c₀
     ```
-  - `ConstructiveSynthesis.ReflectiveCapture.openFuture_iff_kernel_reachAll` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L1336-L1339)
+  - `ConstructiveSynthesis.ReflectiveCapture.openFuture_iff_kernel_reachAll` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L1337-L1340)
     ```lean
     theorem openFuture_iff_kernel_reachAll {S : Type u} {A : Type v} (P : Process S A) (targets : (S → Prop) → Prop) (s : S) : OpenFuture P targets s ↔ Viability.Kernel P (fun t => ∀ g, targets g → ∃ u, Reach P t u ∧ g u) s
     ```
@@ -283,11 +283,11 @@
     ```lean
     theorem kt_jeffreys_eprocess_anytime_valid (K : List Bool → ObservationalFidelity.FinDist Bool) {p₀ α : ℝ} (hα : 0 < α) (hp₀0 : 0 < p₀) (hp₀1 : p₀ < 1) (hnull : ∀ h, (K h).w true ≤ p₀) (T : ℕ) : treeProb K (crossed (bernoulliEProcess p₀ (ktForecast p₀ (1 / 2) 1 (max p₀ (1 - (1 : ℝ) / 10 ^ 9)))) (1 / α)) [] T ≤ α
     ```
-  - `ConstructiveSynthesis.WaldChernoff.wald_chernoff_lower_bound` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean` L1021-L1030)
+  - `ConstructiveSynthesis.WaldChernoff.wald_chernoff_lower_bound` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean` L1022-L1031)
     ```lean
     theorem wald_chernoff_lower_bound {Act Obs : Type} [Fintype Act] [Nonempty Act] [Fintype Obs] (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs) (hAC : ActionAbsCont P₁ P₀) (test : SeqTest Act Obs) (T : ℕ) {αBar βBar : ℝ} (hα : alarmProb P₀ test [] T ≤ αBar) (hβ : 1 - alarmProb P₁ test [] T ≤ βBar) (hsum : αBar + βBar ≤ 1) (hKLpos : 0 < maxActionKL P₁ P₀) : binaryKL (1 - βBar) αBar / maxActionKL P₁ P₀ ≤ expectedStop P₁ test [] T
     ```
-  - `ConstructiveSynthesis.WaldChernoff.passive_blindness_vs_active_probe_separation` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean` L1172-L1182)
+  - `ConstructiveSynthesis.WaldChernoff.passive_blindness_vs_active_probe_separation` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean` L1173-L1183)
     ```lean
     theorem passive_blindness_vs_active_probe_separation : (maxActionKL passiveChannel1 passiveChannel0 = 0 ∧ ∀ (test : SeqTest Unit Bool) (T : ℕ), alarmProb passiveChannel0 test [] T = alarmProb passiveChannel1 test [] T ∧ alarmProb passiveChannel0 test [] T + (1 - alarmProb passiveChannel1 test [] T) = 1) ∧ (0 < actionKL activeChannel1 activeChannel0 true ∧ alarmProb activeChannel0 oneStepProbeTest [] 1 = 1 / 4 ∧ 1 - alarmProb activeChannel1 oneStepProbeTest [] 1 = 1 / 4 ∧ expectedStop activeChannel1 oneStepProbeTest [] 1 = 1 ∧ binaryKL (1 - (1 / 4 : ℝ)) (1 / 4 : ℝ) / maxActionKL activeChannel1 activeChannel0 = expectedStop activeChannel1 oneStepProbeTest [] 1)
     ```
