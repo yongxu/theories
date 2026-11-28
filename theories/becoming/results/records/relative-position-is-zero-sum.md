@@ -109,6 +109,7 @@ States the counting half of the opening's sentence on the game of winning (OPENI
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
 
 Aliases: `the game of relative position`, `相对位置的博弈`, `zero-sum game of relative position`, `relative position is zero-sum`, `相对位置是零和的`, `position does not protect`, `Becoming.RelativePosition.change_balances`, `Becoming.RelativePosition.not_all_rise`, `Becoming.Flow.race_ends_greatest`, `Becoming.Flow.ends_at_race_end`
 

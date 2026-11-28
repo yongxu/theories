@@ -308,17 +308,17 @@
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
       "role": "integration",
-      "sha256": "fa227a9ffe8f68087e10707421bbb98dcac23ea20df80d9dc8ea9168a68021bb"
+      "sha256": "be57708ea1ea57368bf7d55cdcf74ba53c2c37e340ec2caecf5185007072962f"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/DELEGATED-CHOICES.md",
       "role": "integration",
-      "sha256": "541c19af25c1fb7ab02ddfbe7b26fc13390bebdfb3417c5c802ef2d8bbd1d9af"
+      "sha256": "f88d3a33d8f62ec91eb668c0e3c02993abb6b592fe9afe1dffa0db0380c8ec47"
     },
     {
       "path": "theories/becoming/chapters/02-MAP.md",
       "role": "statement",
-      "sha256": "269cd7fdc87dcf92022b01ec2f9505a4ebe6783794ec6b7573702ae43a1cfe3b"
+      "sha256": "d48b405c4bb23d697733c947b16ead068b927c85a63141fbbc231e18de717aea"
     },
     {
       "path": "theories/becoming/THE-THEORY-OF-BECOMING.md",
@@ -333,7 +333,7 @@
     {
       "path": "theories/meta-attractor/README.md",
       "role": "statement",
-      "sha256": "c3b62b7c7fb1aced4bf0ca55e83eb4a2b587c815e367bab0ada4efd070e54592"
+      "sha256": "263d2105764d4fdfdd89d8caa43bb0fba06bd3b7f9ac0c692abf66d4c5c5a6f0"
     },
     {
       "path": "sources/15-codex-theory-conversations/2026-10-22-push-meta-attractor-further.md",
@@ -358,12 +358,18 @@
       "role": "receipt",
       "sha256": "dac80f65775ddd4cadc4f15f5eb5a29a9f0d246bf62cb7617bf0082401271366",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
+      "role": "receipt",
+      "sha256": "7e74819e6fb8c71a90c92298494c9b62e153faac13587a0f9fcea388ed14d2da",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.ClosedCapture",
       "success_pointer": "/status",
       "success_value": "passed"

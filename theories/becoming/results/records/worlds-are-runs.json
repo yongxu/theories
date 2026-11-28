@@ -511,7 +511,7 @@
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
       "role": "integration",
-      "sha256": "8289d1696cd87a708c1dc0b4455fd32eefe6b5266afb97ae4764cb5522274093"
+      "sha256": "be57708ea1ea57368bf7d55cdcf74ba53c2c37e340ec2caecf5185007072962f"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/development/p130-frontier-on-base/REPORT.md",
@@ -731,6 +731,12 @@
       "role": "receipt",
       "sha256": "9181dc647c396b87d2aaaab0a352f44515cf36c8f11d47d1f96e4fc455a79c93",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
+      "role": "receipt",
+      "sha256": "7e74819e6fb8c71a90c92298494c9b62e153faac13587a0f9fcea388ed14d2da",
+      "declarations": []
     }
   ],
   "proof_bindings": [
@@ -820,14 +826,14 @@
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.Recurrence",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
       "sha256_pointer": "/source_sha256/Becoming.Frame",
       "success_pointer": "/status",
       "success_value": "passed"

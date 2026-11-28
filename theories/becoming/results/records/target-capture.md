@@ -106,7 +106,7 @@ Ren on 10 October spoke of nature hijacked “by what they "got nurtured"”, an
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261015T192014.437564Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261015T150956.178111Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261016T121942.514802Z/verification.json) | — |
-| proof | [SeekingRuns.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeekingRuns.lean) | `Becoming.SeekingRuns.captured_state_returns`, `Becoming.SeekingRuns.captured_rule_changes`, `Becoming.Law.perturbation_reabsorbed` |
+| proof | [SeekingRuns.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeekingRuns.lean) | `Becoming.SeekingRuns.captured_state_returns`, `Becoming.SeekingRuns.captured_rule_changes` |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261017T071851.986246Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261017T113233.209872Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261018T183920.923524Z/verification.json) | — |
@@ -132,6 +132,8 @@ Ren on 10 October spoke of nature hijacked “by what they "got nurtured"”, an
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T214533.564191Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T215831.788727Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json) | — |
+| proof | [PaceCore.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PaceCore.lean) | `Becoming.Law.perturbation_reabsorbed` |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
 
 Aliases: `Becoming.share_not_lower`, `Becoming.share_rises`, `Becoming.Flow.descent_needs_unrun`, `Becoming.Flow.descent_exhausted`, `Becoming.Law.perturbation_reabsorbed`, `hijacking`, `劫持`, `capture`, `捕获`, `selection of minds`, `winner rewrites the test`, `Becoming.CaptureWorlds.unsupported_leave_none`, `Becoming.CaptureWorlds.share_rises_of_unsupported`, `Becoming.CaptureWorlds.share_not_lower_of_unsupported`, `Becoming.SeekingRuns.captured_state_returns`, `Becoming.SeekingRuns.captured_rule_changes`
 

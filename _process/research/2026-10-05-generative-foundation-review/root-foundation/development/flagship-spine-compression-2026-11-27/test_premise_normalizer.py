@@ -49,22 +49,22 @@ class TestPremiseNormalizer(unittest.TestCase):
     def test_exact_counts_and_parity(self) -> None:
         pv = self.plan["parity_verification"]
         self.assertTrue(pv["exact_parity_verified"])
-        self.assertEqual(pv["measured_total_record_files"], 619)
-        self.assertEqual(pv["measured_live_records"], 611)
+        self.assertEqual(pv["measured_total_record_files"], 620)
+        self.assertEqual(pv["measured_live_records"], 612)
         self.assertEqual(pv["measured_non_live_records"], 8)
-        self.assertEqual(pv["measured_live_hypotheses"], 1443)
-        self.assertEqual(pv["measured_distinct_wordings"], 1363)
-        self.assertEqual(pv["measured_matched_top25"], 1342)
+        self.assertEqual(pv["measured_live_hypotheses"], 1445)
+        self.assertEqual(pv["measured_distinct_wordings"], 1365)
+        self.assertEqual(pv["measured_matched_top25"], 1344)
         self.assertEqual(pv["measured_residuals"], 101)
-        self.assertEqual(pv["joins_md_live_hypotheses"], 1443)
-        self.assertEqual(pv["joins_md_distinct_wordings"], 1363)
+        self.assertEqual(pv["joins_md_live_hypotheses"], 1445)
+        self.assertEqual(pv["joins_md_distinct_wordings"], 1365)
 
         self.assertEqual(len(self.plan["all_25_template_hit_counts"]), 25)
         self.assertEqual(len(self.plan["explicit_residuals"]), 101)
-        self.assertEqual(len(self.plan["per_record_plans"]), 611)
+        self.assertEqual(len(self.plan["per_record_plans"]), 612)
         self.assertEqual(
             sum(r["raw_hypotheses_count"] for r in self.plan["per_record_plans"]),
-            1443,
+            1445,
         )
 
         cs = self.plan["corpus_compression_summary"]

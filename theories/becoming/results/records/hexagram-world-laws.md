@@ -121,7 +121,7 @@ Laws H1 to H5 of the review of the earlier 生生不息 repository (SSBX review,
 | proof | [Attraction.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Attraction.lean) | `Becoming.Law.Absorbing`, `Becoming.Law.DrawnInto`, `Becoming.Law.Absorbing.orbit`, `Becoming.Law.Drawn.not_returns` |
 | proof | [Branching.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Branching.lean) | `Becoming.Branching.law_returns_iff`, `Becoming.Branching.law_merges_iff`, `Becoming.Branching.law_keeps_iff` |
 | proof | [Learning.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Learning.lean) | `Becoming.Learning.Lumped` |
-| proof | [LearningRuns.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LearningRuns.lean) | `Becoming.Learning.goAlike_iff_lumped` |
+| proof | [LearningRuns.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LearningRuns.lean) | — |
 | proof | [Mechanism.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Mechanism.lean) | — |
 | proof | [Laws.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Laws.lean) | `Becoming.GoAlike` |
 | proof | [Recurrence.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean) | `Becoming.Law.orbit`, `Becoming.Law.orbit_add`, `Becoming.Law.orbit_shift`, `Becoming.Law.orbit_mul`, `Becoming.Law.Lossless`, `Becoming.Law.Returns`, `Becoming.Law.Merges`, `Becoming.Branching.law_reach_iff`, `Becoming.Law.process`, `Becoming.Law.run`, `Becoming.Law.run_state` |
@@ -160,7 +160,8 @@ Laws H1 to H5 of the review of the earlier 生生不息 repository (SSBX review,
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261121T212524.793950Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json) | — |
+| proof | [LumpingCore.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LumpingCore.lean) | `Becoming.Learning.goAlike_iff_lumped` |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
 
 Aliases: `the nuclear law`, `互`, `互卦`, `中爻`, `the cast`, `之卦`, `老少`, `用九`, `用六`, `錯綜`, `错综`, `錯`, `綜`, `the four symmetries`, `Klein four-group`, `the counter adding one`, `加一`, `the six orbits of waxing and waning`, `消息之六轨`, `changes around`, `Becoming.Hexagram.returns_iff_attractor`, `Becoming.Hexagram.process_returns_iff_ends`, `Becoming.Hexagram.basin_counts`, `Becoming.Hexagram.class_census`, `Becoming.Hexagram.MarkedLines.returns_iff`, `Becoming.Hexagram.addOne_one_orbit`, `Becoming.Hexagram.orbit_census`
 

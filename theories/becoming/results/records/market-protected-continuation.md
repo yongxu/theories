@@ -94,6 +94,7 @@ Quantities represent the specified market relations and supports; essential desi
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261121T212524.793950Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
 
 Aliases: `MarketGenerativity.safe_history_never_fails`, `Becoming.Viability.kernel_iff_certificate`, `Becoming.Viability.never_leaves_iff_certificate`, `Becoming.Viability.guarded_never_fails_iff`, `Becoming.MarketInstances.never_fails_iff`, `Becoming.MarketInstances.safe_never_fails`
 

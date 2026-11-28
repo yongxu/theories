@@ -112,6 +112,7 @@ Successors derive from actual remaining connections; Lean compares the old chain
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261109T164551.067705Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
 
 Aliases: `GrownFragmentation.certificate_exact_split`, `Becoming.closure_iff_certified`, `Becoming.not_within_of_closed`, `Becoming.PreparationCorrespondence.bond_cut_separates`, `Becoming.PreparationCorrespondence.aggregate_cut_unchanged_iff`, `GrownFragmentation.every_tree_cut_certified`, `GrownFragmentation.only_equal_tree_cuts`, `GrownFragmentation.fragmentation_changes_prepared_return`, `GrownFragmentation.oldest_cut_reverses_ranking`, `GrownFragmentation.no_parent_summary_predictor`, `GrownFragmentation.bypass_survives_cut`, `GrownFragmentation.cut_spends_without_fragmenting`
 

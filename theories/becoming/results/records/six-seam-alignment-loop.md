@@ -20,6 +20,8 @@
    - *Shared laws, by Lean dependency:* finite runs; its declarations do not reach the grammar.
 5. On a single monitor-controlled closed-loop plant, early monitor refutation switches into eternal safety when post-switch reserve stays sufficient and the safe step preserves the floor; recognition_backedge_witness contrasts a reserve-reading monitor under BoundedLinearReserve 1 with a sound observation-only monitor under PlantPremise that stays undecided through step 3 and lets the same plant collapse, while the combined dynamical seam law preserves the MasterSpine, causal-cone, and performative metaethical firewalls (given at least one standpoint and one formation). (`Becoming.SeamLoop.MonitorControlledPlant`, `Becoming.SeamLoop.monitorControlledOrbit_before_refute`, `Becoming.SeamLoop.monitorControlledOrbit_post_safe`, `Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses`, `Becoming.SeamLoop.recognition_backedge_witness`, `Becoming.SeamLoop.seamLoop_metaethical_firewall`)
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
+6. MonitorControlledPlant specializes PacedStock's three-phase cadence model via monitorToThreePhaseState (monitorPlant_specializes_threePhase), separating early-hold persistence from observation-only collapse on sharedFacadePlant (monitorPlant_early_hold_vs_blind_collapse). (`Becoming.SeamLoop.monitorPlant_specializes_threePhase`, `Becoming.SeamLoop.monitorPlant_early_hold_vs_blind_collapse`)
+   - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
 
 <a id="conditions--条件"></a>
 ## Conditions
@@ -40,7 +42,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261125T073030.514409Z): 24 theorems, 39 declarations, 0 nonempty axioms, 0 warnings. Cross-checked by negative Lean tamper suite test_seam_loop_tampers.py. Unread by humans.
+AI-written; verified inside the 0-axiom Init-only core closure with Lean v4.30.0-rc2 (becoming-checks/20261127T195148.966717Z): 28 theorems, 46 declarations, 0 nonempty axioms, 0 warnings, including monitorPlant_specializes_threePhase and monitorPlant_early_hold_vs_blind_collapse. Cross-checked by test_seam_loop_tampers.py. Unread by humans.
 
 Canonical source: [SeamLoop.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean)
 
@@ -73,12 +75,12 @@ Reading (AI-written): links five cross-seam bridges (common indistinguishability
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [SeamLoop.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean) | `Becoming.SeamLoop.MonitorControlledPlant`, `Becoming.SeamLoop.agree_refutes_factorizing_cert`, `Becoming.SeamLoop.ascendingFamily_gate_iff_le`, `Becoming.SeamLoop.causalCone_blocks_upstream_monitor`, `Becoming.SeamLoop.causalCone_upstream_monitor_witness`, `Becoming.SeamLoop.detectCtrlOrbit_hist`, `Becoming.SeamLoop.detected_upgrade_execution_witness`, `Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run`, `Becoming.SeamLoop.epochStep_upgrade_inv`, `Becoming.SeamLoop.epochSummary_fine_vs_coarse_witness`, `Becoming.SeamLoop.epochSummary_slack_or_fiberSplit`, `Becoming.SeamLoop.fiberSplit_via_agree_bus`, `Becoming.SeamLoop.monitorControlledOrbit_before_refute`, `Becoming.SeamLoop.monitorControlledOrbit_post_safe`, `Becoming.SeamLoop.premiseMonitor_via_agree_bus`, `Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses`, `Becoming.SeamLoop.recognition_backedge_witness`, `Becoming.SeamLoop.renewable_reading_via_agree_bus`, `Becoming.SeamLoop.seamLoop_metaethical_firewall` |
+| proof | [SeamLoop.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean) | `Becoming.SeamLoop.MonitorControlledPlant`, `Becoming.SeamLoop.agree_refutes_factorizing_cert`, `Becoming.SeamLoop.ascendingFamily_gate_iff_le`, `Becoming.SeamLoop.causalCone_blocks_upstream_monitor`, `Becoming.SeamLoop.causalCone_upstream_monitor_witness`, `Becoming.SeamLoop.detectCtrlOrbit_hist`, `Becoming.SeamLoop.detected_upgrade_execution_witness`, `Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run`, `Becoming.SeamLoop.epochStep_upgrade_inv`, `Becoming.SeamLoop.epochSummary_fine_vs_coarse_witness`, `Becoming.SeamLoop.epochSummary_slack_or_fiberSplit`, `Becoming.SeamLoop.fiberSplit_via_agree_bus`, `Becoming.SeamLoop.monitorControlledOrbit_before_refute`, `Becoming.SeamLoop.monitorControlledOrbit_post_safe`, `Becoming.SeamLoop.premiseMonitor_via_agree_bus`, `Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses`, `Becoming.SeamLoop.recognition_backedge_witness`, `Becoming.SeamLoop.renewable_reading_via_agree_bus`, `Becoming.SeamLoop.seamLoop_metaethical_firewall`, `Becoming.SeamLoop.monitorPlant_specializes_threePhase`, `Becoming.SeamLoop.monitorPlant_early_hold_vs_blind_collapse` |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T073030.514409Z/verification.json) | — |
 | integration | [test_seam_loop_tampers.py](../../../../experiments/hard-unknowns/test_seam_loop_tampers.py) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
 
 Aliases: `Becoming.SeamLoop.agree_refutes_factorizing_cert`, `Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run`, `Becoming.SeamLoop.recognition_backedge_early_saves_vs_late_collapses`
 
@@ -89,4 +91,4 @@ Aliases: `Becoming.SeamLoop.agree_refutes_factorizing_cert`, `Becoming.SeamLoop.
 
 </details>
 
-Documentary review UTC: `2026-11-25T07:50:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-27T19:51:48+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

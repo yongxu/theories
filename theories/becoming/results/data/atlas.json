@@ -357,7 +357,7 @@
   "E": 10,
   "F": 24,
   "G": 18,
-  "H": 66
+  "H": 67
  },
  "dynamics": [
   {
@@ -63969,6 +63969,16 @@
        "Becoming.Viability.Certificate.kernel",
        "Becoming.Viability.kernel_iff_held"
       ]
+     },
+     {
+      "dynamics": [
+       "lax-multi-scale-viability"
+      ],
+      "chain": [
+       "Becoming.PolyComposition.coupled_closed_lax_kernel",
+       "Becoming.PolyComposition.laxSim_trace_epoch",
+       "Becoming.LaxSim.epoch_trace"
+      ]
      }
     ],
     "used_by": [
@@ -74918,7 +74928,8 @@
     "GenerativeViability.operational_widening_qubit_witness",
     "GenerativeViability.commutative_subalgebra_reduces_to_partition",
     "GenerativeViability.incompatible_probe_raises_l3_burden",
-    "GenerativeViability.generative_viability_not_entails"
+    "GenerativeViability.generative_viability_not_entails",
+    "GenerativeViability.universal_tension_split_opens_correction"
    ],
    "base": "any type",
    "hypotheses": [
@@ -74926,7 +74937,7 @@
      "record": "generative-viability-core",
      "index": 1,
      "text": {
-      "en": "Lean v4.30.0-rc2 Tier B #21 package (202 theorems / 417 declarations across 5 source submodules + root re-export): Core and CognitiveFlow have 0 axioms (compiler-generated structure .mk.injEq constants on propext unused by source declarations); ContinuousFEPBridge, DynamicSubalgebraBoundary, and CognitiveBridges import prebuilt Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext]."
+      "en": "Lean v4.30.0-rc2 Tier B #21 package (329 theorems / 637 declarations across 7 source submodules + root re-export): Core (83 thms / 178 decls), CognitiveFlow (125 thms / 261 decls), and LoveField (33 thms / 66 decls) have 0 axioms; L2/L3 bridge modules import Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext]."
      }
     },
     {
@@ -74989,7 +75000,8 @@
       "GenerativeViability.operational_widening_qubit_witness",
       "GenerativeViability.commutative_subalgebra_reduces_to_partition",
       "GenerativeViability.incompatible_probe_raises_l3_burden",
-      "GenerativeViability.generative_viability_not_entails"
+      "GenerativeViability.generative_viability_not_entails",
+      "GenerativeViability.universal_tension_split_opens_correction"
      ]
     },
     "no_row": {
@@ -75269,7 +75281,13 @@
     "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
     "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
     "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
-    "GenerativeViability.material_cognitive_metacognitive_periodic_table"
+    "GenerativeViability.material_cognitive_metacognitive_periodic_table",
+    "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
+    "GenerativeViability.bidirectional_material_attentional_coupling",
+    "GenerativeViability.scale_inhibitory_hold_widens_headroom",
+    "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
+    "GenerativeViability.l3_parametric_commuting_vs_pauli_wall",
+    "GenerativeViability.cf2_precision_agility_tradeoff_l2"
    ],
    "base": "any type",
    "hypotheses": [
@@ -75277,14 +75295,14 @@
      "record": "material-cognitive-flow-and-metacognition",
      "index": 1,
      "text": {
-      "en": "GenerativeViability.CognitiveFlow imports Init, Becoming, and GenerativeViability.Core only, with strictly zero axioms on every source declaration and compiler helper; GenerativeViability.CognitiveBridges imports prebuilt Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa under Lean v4.30.0-rc2 with standard axioms [Classical.choice, Quot.sound, propext]."
+      "en": "GenerativeViability.CognitiveFlow imports Init, Becoming, and Core only (0 axioms); CognitiveBridges imports Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa and UniversalKernel.Base under Lean v4.30.0-rc2 with standard axioms [Classical.choice, Quot.sound, propext]."
      }
     },
     {
      "record": "material-cognitive-flow-and-metacognition",
      "index": 2,
      "text": {
-      "en": "Discrete steps, natural-number reserves/draws/windows in L1, positive floor (0 < floor) and post-redirect sustainability (dSafe <= renewSafe) for exact iff flow-steering characterizations, finite-support probability distributions and real-valued expected draw / smooth quadratic curvature margins in L2, and finite-dimensional Type I matrix subalgebras in L3."
+      "en": "OrderedScale V parameterizes L1 Nat, L2 R (finite-support distributions, Fin T_pre -> Bool Bernoulli trajectories, quadratic curvature), and L3 finite-dimensional Type I matrix subalgebras."
      }
     }
    ],
@@ -75397,7 +75415,171 @@
       "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
       "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
       "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
-      "GenerativeViability.material_cognitive_metacognitive_periodic_table"
+      "GenerativeViability.material_cognitive_metacognitive_periodic_table",
+      "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
+      "GenerativeViability.bidirectional_material_attentional_coupling",
+      "GenerativeViability.scale_inhibitory_hold_widens_headroom",
+      "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
+      "GenerativeViability.l3_parametric_commuting_vs_pauli_wall",
+      "GenerativeViability.cf2_precision_agility_tradeoff_l2"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    }
+   }
+  },
+  {
+   "id": "non-possessive-generative-coupling-and-love-field",
+   "name": {
+    "en": "Non-possessive generative coupling and the Love Field across L1, L2, and L3"
+   },
+   "family": "H",
+   "mechanism": {
+    "en": "Bounds caring viability inside the two-sided duty-cycle care cone (P * dB <= give <= P * sA) with anti-martyrdom burnout collapse and coalition load-sharing; proves possessive capture and enabling autonomy agree identically on coupled reserves yet split on post-exit survival; separates destructive assimilation from plural complementarity and irreconcilable mixed-preference coexistence; contrasts sole-carer indispensability against self-effacing succession; upgrades strictNonDrainGate to the symmetric vulnerability-tolerant careFieldGate alongside the L2 stochastic capacity phase boundary pVuln <= sAct / (sAct + dVuln), L2 coarse Markov defect wall, L3 non-commutative intrusive-definition disturbance break, and universal evaluative firewall."
+   },
+   "records": [
+    "non-possessive-generative-coupling-and-love-field"
+   ],
+   "standing": [
+    {
+     "record": "non-possessive-generative-coupling-and-love-field",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
+    "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
+    "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue",
+    "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
+    "GenerativeViability.openInterface_preserves_internal_autonomy",
+    "GenerativeViability.assimilation_collapses_while_plurality_survives",
+    "GenerativeViability.plural_mixed_preferences_coexist_viably",
+    "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
+    "GenerativeViability.strictNonDrainGate_excludes_vulnerable_member",
+    "GenerativeViability.unguarded_field_predator_drain_wall",
+    "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
+    "GenerativeViability.loveField_evaluative_firewall",
+    "GenerativeViability.l2_stochastic_care_field_capacity_iff",
+    "GenerativeViability.l2_assimilation_coarse_defect_vs_plural_refinement",
+    "GenerativeViability.l3_intrusive_definition_disturbs_other_vs_commuting_care",
+    "GenerativeViability.love_field_cross_layer_periodic_table"
+   ],
+   "base": "any type",
+   "hypotheses": [
+    {
+     "record": "non-possessive-generative-coupling-and-love-field",
+     "index": 1,
+     "text": {
+      "en": "GenerativeViability.LoveField imports Init, Becoming, and GenerativeViability.Core only, with strictly zero axioms across all 33 theorems and 66 declarations; GenerativeViability.LoveFieldBridges imports Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa under Lean v4.30.0-rc2 with standard axioms [Classical.choice, Quot.sound, propext]."
+     }
+    },
+    {
+     "record": "non-possessive-generative-coupling-and-love-field",
+     "index": 2,
+     "text": {
+      "en": "Discrete steps, natural-number reserves, draws, and periods in L1, real-valued population shares and finite-support distributions in L2, and finite-dimensional Type I matrix subalgebras in L3."
+     }
+    }
+   ],
+   "forbids": {
+    "en": "Certifying partner autonomy from coupled-reserve trajectories alone, equating continuous self-depleting martyrdom with sustainable care, treating rigid strictNonDrainGate exclusion as compatible with temporary vulnerability, or deriving unrestricted concern from structural care-field viability."
+   },
+   "exits": [],
+   "transitions": [],
+   "tests": [],
+   "open": [
+    {
+     "en": "Correlated vulnerability crises exceeding sAct / (sAct + dVuln), stealth vulnerability-flag spoofing below verification cadence (experiments/love-field-lab/RESULTS.md), affective phenomenology of human love, and endogenous emergence of unrestricted concern remain outside structural dynamics.",
+     "source": "theories/becoming/chapters/07-SIGNIFICANCE.md#open"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": {
+    "en": "Zero-axiom L1 LoveField + Mathlib L2/L3 LoveFieldBridges inside Tier B #21 GenerativeViability."
+   },
+   "sources": [
+    "theories/becoming/chapters/07-SIGNIFICANCE.md#r-non-possessive-generative-coupling-and-love-field"
+   ],
+   "standing_without_record": null,
+   "premises": [
+    {
+     "law": "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
+     "takes": [
+      "card-discrete-steps",
+      "lf-two-sided-care-cone-and-symmetric-field-gate"
+     ]
+    },
+    {
+     "law": "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
+     "takes": [
+      "card-discrete-steps",
+      "lf-two-sided-care-cone-and-symmetric-field-gate"
+     ]
+    },
+    {
+     "law": "GenerativeViability.assimilation_collapses_while_plurality_survives",
+     "takes": [
+      "card-discrete-steps",
+      "lf-two-sided-care-cone-and-symmetric-field-gate"
+     ]
+    },
+    {
+     "law": "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
+     "takes": [
+      "card-discrete-steps",
+      "lf-two-sided-care-cone-and-symmetric-field-gate"
+     ]
+    },
+    {
+     "law": "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
+     "takes": [
+      "card-discrete-steps",
+      "lf-two-sided-care-cone-and-symmetric-field-gate"
+     ]
+    },
+    {
+     "law": "GenerativeViability.l2_stochastic_care_field_capacity_iff",
+     "takes": [
+      "lf-two-sided-care-cone-and-symmetric-field-gate"
+     ]
+    },
+    {
+     "law": "GenerativeViability.love_field_cross_layer_periodic_table",
+     "takes": [
+      "card-discrete-steps",
+      "lf-two-sided-care-cone-and-symmetric-field-gate"
+     ]
+    }
+   ],
+   "uses_between_proofs": {
+    "read": 0,
+    "uses": [],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
+      "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
+      "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue",
+      "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
+      "GenerativeViability.openInterface_preserves_internal_autonomy",
+      "GenerativeViability.assimilation_collapses_while_plurality_survives",
+      "GenerativeViability.plural_mixed_preferences_coexist_viably",
+      "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
+      "GenerativeViability.strictNonDrainGate_excludes_vulnerable_member",
+      "GenerativeViability.unguarded_field_predator_drain_wall",
+      "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
+      "GenerativeViability.loveField_evaluative_firewall",
+      "GenerativeViability.l2_stochastic_care_field_capacity_iff",
+      "GenerativeViability.l2_assimilation_coarse_defect_vs_plural_refinement",
+      "GenerativeViability.l3_intrusive_definition_disturbs_other_vs_commuting_care",
+      "GenerativeViability.love_field_cross_layer_periodic_table"
      ]
     },
     "no_row": {
@@ -113845,7 +114027,12 @@
     "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap",
     "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates",
     "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
-    "GenerativeViability.material_cognitive_metacognitive_periodic_table"
+    "GenerativeViability.material_cognitive_metacognitive_periodic_table",
+    "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
+    "GenerativeViability.bidirectional_material_attentional_coupling",
+    "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
+    "GenerativeViability.l3_parametric_commuting_vs_pauli_wall",
+    "GenerativeViability.cf2_precision_agility_tradeoff_l2"
    ],
    "holds_in": [
     "GenerativeViability.genuineCognitiveFlowLaw_inhabited"
@@ -113859,6 +114046,37 @@
     "Lean"
    ],
    "page": "theories/becoming/results/atlas/premises/d.md"
+  },
+  {
+   "id": "lf-two-sided-care-cone-and-symmetric-field-gate",
+   "name": {
+    "en": "positive viability floors, duty-cycle care cone (P * dB <= give <= P * sA), enabling autonomy (drawB <= soloRenewEnab), and collective surplus covering verified vulnerability (dBase + vulnCap <= Y)"
+   },
+   "statement": {
+    "en": "duty_cycle_care_cone_viable_and_rescues assumes 0 < period, drawA <= renewA, renewB <= drawB, initial headroom, and P * (drawB - renewB) <= give <= P * (renewA - drawA); possessive_vs_enabling_coupled_reserve_fiber_split assumes soloRenewPoss < drawB <= soloRenewEnab; symmetric_careFieldGate_admits_vulnerability_and_blocks_predation assumes floor <= R0, dBase + vulnCap <= Y, and downstreamSupport < feedbackSupport; l2_stochastic_care_field_capacity_iff assumes real-valued rates sAct, pVuln, dVuln, pPred, dPred."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
+    "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
+    "GenerativeViability.assimilation_collapses_while_plurality_survives",
+    "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
+    "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
+    "GenerativeViability.l2_stochastic_care_field_capacity_iff",
+    "GenerativeViability.love_field_cross_layer_periodic_table"
+   ],
+   "holds_in": [
+    "GenerativeViability.genuineLoveFieldLaw_inhabited"
+   ],
+   "fails_in": [
+    "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
+    "GenerativeViability.unguarded_field_predator_drain_wall"
+   ],
+   "home": "theories/becoming/results/records/non-possessive-generative-coupling-and-love-field.md#conditions--条件",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/h.md"
   }
  ],
  "bindings": [
@@ -218402,19 +218620,19 @@
   "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "printed_from": {
-   "commit": "302d051adab9188eb9f73e0d32caf77787751f78",
-   "core_run": "20261127T204313.731940Z"
+   "commit": "5a9eb4cb6472177f25dd575a082dc105a7620ad6",
+   "core_run": "20261127T234731.448026Z"
   },
-  "core_sources_sha256": "0a3ec2de6f5d49a623214c8aaac1bd3d93bccaee24604521f0fd01fe836163a4",
+  "core_sources_sha256": "13ee0551762e25eaa0288e853106dc68fa6e15f320eb56a1a0656e5c08c25d4e",
   "counts": {
-   "modules": 452,
-   "theorems": 23520,
-   "uses_without_row": 64
+   "modules": 469,
+   "theorems": 23581,
+   "uses_without_row": 65
   },
   "counted": {
-   "modules": 452,
-   "theorems": 23520,
-   "uses_without_row": 64
+   "modules": 469,
+   "theorems": 23581,
+   "uses_without_row": 65
   },
   "binds_receipt": true,
   "modules_behind": []

@@ -2408,28 +2408,28 @@ Definitions and types:
 
 `experiments/shared-encounter/lean/Becoming/SharedEncounter.lean`
 
-Imports: `Becoming.Viability`, `Becoming.SeamLoop`, `Becoming.CoreHelpers`
+Imports: `Becoming.Viability`, `Becoming.DownstreamFirewall`, `Becoming.CoreHelpers`
 
 | Theorem or lemma | Line |
 |---|---:|
 | [Becoming.SharedEncounter.probe_obs_split_refutes](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L87) | 87 |
-| [Becoming.SharedEncounter.soloA_cannot_decide_errA2](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L116) | 116 |
-| [Becoming.SharedEncounter.soloB_cannot_decide_errB2](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L135) | 135 |
-| [Becoming.SharedEncounter.uniform_copy_cannot_decide_errB2](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L154) | 154 |
-| [Becoming.SharedEncounter.pool_catches_err1_but_fails_round2](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L166) | 166 |
-| [Becoming.SharedEncounter.mutualPolicy_correct](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L177) | 177 |
-| [Becoming.SharedEncounter.mutual_encounter_creates_both_capacities](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L183) | 183 |
-| [Becoming.SharedEncounter.unilateral_helps_B_leaves_A_blind](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L194) | 194 |
-| [Becoming.SharedEncounter.confounded_encounter_fails](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L206) | 206 |
-| [Becoming.SharedEncounter.sub_lt_floor_of_lt_add](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L223) | 223 |
-| [Becoming.SharedEncounter.overcostly_encounter_severs_substrate](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L234) | 234 |
-| [Becoming.SharedEncounter.timely_turn_saves_vs_late_discovery_collapses](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L261) | 261 |
-| [Becoming.SharedEncounter.timely_vs_late_witness](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L288) | 288 |
-| [Becoming.SharedEncounter.mutual_timely_selfSafe_loses_dependent_vs_allSafe_keeps](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L321) | 321 |
-| [Becoming.SharedEncounter.timelyPlant_holds](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L341) | 341 |
-| [Becoming.SharedEncounter.sharedEncounter_metaethical_firewall](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L346) | 346 |
-| [Becoming.SharedEncounter.boolEq_self](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L426) | 426 |
-| [Becoming.SharedEncounter.same_run_mutual_encounter_turns_and_saves](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L441) | 441 |
+| [Becoming.SharedEncounter.soloA_cannot_decide_errA2](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L109) | 109 |
+| [Becoming.SharedEncounter.soloB_cannot_decide_errB2](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L128) | 128 |
+| [Becoming.SharedEncounter.uniform_copy_cannot_decide_errB2](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L147) | 147 |
+| [Becoming.SharedEncounter.pool_catches_err1_but_fails_round2](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L159) | 159 |
+| [Becoming.SharedEncounter.mutualPolicy_correct](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L170) | 170 |
+| [Becoming.SharedEncounter.mutual_encounter_creates_both_capacities](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L176) | 176 |
+| [Becoming.SharedEncounter.unilateral_helps_B_leaves_A_blind](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L187) | 187 |
+| [Becoming.SharedEncounter.confounded_encounter_fails](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L199) | 199 |
+| [Becoming.SharedEncounter.sub_lt_floor_of_lt_add](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L212) | 212 |
+| [Becoming.SharedEncounter.overcostly_encounter_severs_substrate](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L218) | 218 |
+| [Becoming.SharedEncounter.timely_turn_saves_vs_late_discovery_collapses](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L245) | 245 |
+| [Becoming.SharedEncounter.timely_vs_late_witness](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L272) | 272 |
+| [Becoming.SharedEncounter.mutual_timely_selfSafe_loses_dependent_vs_allSafe_keeps](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L305) | 305 |
+| [Becoming.SharedEncounter.timelyPlant_holds](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L325) | 325 |
+| [Becoming.SharedEncounter.sharedEncounter_metaethical_firewall](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L330) | 330 |
+| [Becoming.SharedEncounter.boolEq_self](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L408) | 408 |
+| [Becoming.SharedEncounter.same_run_mutual_encounter_turns_and_saves](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L423) | 423 |
 
 Definitions and types:
 
@@ -2440,25 +2440,90 @@ Definitions and types:
 - `def` [Becoming.SharedEncounter.errB2](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L73) (L73)
 - `structure` [Becoming.SharedEncounter.ProbePolicy](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L77) (L77)
 - `def` [Becoming.SharedEncounter.runProbe](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L81) (L81)
-- `def` [Becoming.SharedEncounter.poolRound1](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L162) (L162)
-- `def` [Becoming.SharedEncounter.mutualPolicy](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L174) (L174)
-- `def` [Becoming.SharedEncounter.resAfterEncounter](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L221) (L221)
-- `structure` [Becoming.SharedEncounter.ReservePlant](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L241) (L241)
-- `def` [Becoming.SharedEncounter.totalTurnDraw](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L250) (L250)
-- `def` [Becoming.SharedEncounter.resAtSwitch](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L253) (L253)
-- `def` [Becoming.SharedEncounter.postSwitchRes](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L256) (L256)
-- `def` [Becoming.SharedEncounter.timelyPlant](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L279) (L279)
-- `def` [Becoming.SharedEncounter.latePlant](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L282) (L282)
-- `structure` [Becoming.SharedEncounter.DependentPlant](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L305) (L305)
-- `def` [Becoming.SharedEncounter.depResAfter](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L312) (L312)
-- `def` [Becoming.SharedEncounter.oneWayDependentWitness](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L315) (L315)
-- `def` [Becoming.SharedEncounter.EncounterTimelyAndMutual](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L338) (L338)
-- `structure` [Becoming.SharedEncounter.EncounterWorld](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L365) (L365)
-- `structure` [Becoming.SharedEncounter.ClosedEncounterState](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L376) (L376)
-- `def` [Becoming.SharedEncounter.initEncounterState](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L382) (L382)
-- `def` [Becoming.SharedEncounter.boolEq](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L393) (L393)
-- `def` [Becoming.SharedEncounter.closedEncounterStep](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L399) (L399)
-- `def` [Becoming.SharedEncounter.closedEncounterOrbit](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L422) (L422)
+- `def` [Becoming.SharedEncounter.poolRound1](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L155) (L155)
+- `def` [Becoming.SharedEncounter.mutualPolicy](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L167) (L167)
+- `def` [Becoming.SharedEncounter.resAfterEncounter](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L210) (L210)
+- `structure` [Becoming.SharedEncounter.ReservePlant](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L225) (L225)
+- `def` [Becoming.SharedEncounter.totalTurnDraw](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L234) (L234)
+- `def` [Becoming.SharedEncounter.resAtSwitch](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L237) (L237)
+- `def` [Becoming.SharedEncounter.postSwitchRes](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L240) (L240)
+- `def` [Becoming.SharedEncounter.timelyPlant](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L263) (L263)
+- `def` [Becoming.SharedEncounter.latePlant](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L266) (L266)
+- `structure` [Becoming.SharedEncounter.DependentPlant](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L289) (L289)
+- `def` [Becoming.SharedEncounter.depResAfter](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L296) (L296)
+- `def` [Becoming.SharedEncounter.oneWayDependentWitness](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L299) (L299)
+- `def` [Becoming.SharedEncounter.EncounterTimelyAndMutual](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L322) (L322)
+- `structure` [Becoming.SharedEncounter.EncounterWorld](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L347) (L347)
+- `structure` [Becoming.SharedEncounter.ClosedEncounterState](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L358) (L358)
+- `def` [Becoming.SharedEncounter.initEncounterState](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L364) (L364)
+- `def` [Becoming.SharedEncounter.boolEq](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L375) (L375)
+- `def` [Becoming.SharedEncounter.closedEncounterStep](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L381) (L381)
+- `def` [Becoming.SharedEncounter.closedEncounterOrbit](../../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean#L404) (L404)
+
+</details>
+
+<a id="module-767a13b4658f"></a>
+
+<details>
+<summary>SharedGrammarCoordination.lean — 46 explicit declarations</summary>
+
+[Source](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean) · [Package notes](../../../../experiments/shared-grammar-coordination/README.md)
+
+`experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean`
+
+Imports: `Becoming.Frame`, `Becoming.CommonResponse`, `Becoming.Viability`, `Becoming.ClosedCapture`, `Becoming.PacedStock`, `Becoming.DownstreamConcernAndMediatedReturn`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.SharedGrammarCoordination.common_response_both_iff_union](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L105) | 105 |
+| [Becoming.SharedGrammarCoordination.public_grammar_blind_of_fiber_split](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L120) | 120 |
+| [Becoming.SharedGrammarCoordination.faithful_public_grammar_iff_fibers](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L135) | 135 |
+| [Becoming.SharedGrammarCoordination.widening_public_grammar_heals_iff](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L143) | 143 |
+| [Becoming.SharedGrammarCoordination.slogan_reading_eq](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L157) | 157 |
+| [Becoming.SharedGrammarCoordination.slogan_adds_no_viability](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L164) | 164 |
+| [Becoming.SharedGrammarCoordination.xorBool_left_cancel](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L183) | 183 |
+| [Becoming.SharedGrammarCoordination.isLowReserve_ge_four](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L194) | 194 |
+| [Becoming.SharedGrammarCoordination.writtenReserve_eq_isLow](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L221) | 221 |
+| [Becoming.SharedGrammarCoordination.stLowFalse_healthy](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L254) | 254 |
+| [Becoming.SharedGrammarCoordination.stHighFalse_healthy](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L257) | 257 |
+| [Becoming.SharedGrammarCoordination.stLowTrue_healthy](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L260) | 260 |
+| [Becoming.SharedGrammarCoordination.one_step_not_safe](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L263) | 263 |
+| [Becoming.SharedGrammarCoordination.no_always_false_policy_viable](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L270) | 270 |
+| [Becoming.SharedGrammarCoordination.no_always_true_policy_viable](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L277) | 277 |
+| [Becoming.SharedGrammarCoordination.no_obsA_policy_closed_loop_viable](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L284) | 284 |
+| [Becoming.SharedGrammarCoordination.no_obsB_policy_closed_loop_viable](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L305) | 305 |
+| [Becoming.SharedGrammarCoordination.paradigmA_alone_has_no_common_response](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L325) | 325 |
+| [Becoming.SharedGrammarCoordination.unbridged_local_union_has_no_common_response](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L335) | 335 |
+| [Becoming.SharedGrammarCoordination.no_obsA_with_slogan_policy_closed_loop_viable](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L343) | 343 |
+| [Becoming.SharedGrammarCoordination.published_invariant_admits_common_response](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L377) | 377 |
+| [Becoming.SharedGrammarCoordination.pooled_written_invariant_certificate](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L397) | 397 |
+| [Becoming.SharedGrammarCoordination.pooled_written_invariant_viable_forever](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L430) | 430 |
+| [Becoming.SharedGrammarCoordination.paced_grammar_slack_certifies_fine_kernel](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L440) | 440 |
+| [Becoming.SharedGrammarCoordination.paced_grammar_cadence_dichotomy_witness](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L458) | 458 |
+| [Becoming.SharedGrammarCoordination.captured_grammar_outlives_unread_loss](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L483) | 483 |
+| [Becoming.SharedGrammarCoordination.loss_witness_turns_captured_grammar](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L501) | 501 |
+| [Becoming.SharedGrammarCoordination.shared_grammar_one_way_firewall](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L522) | 522 |
+
+Definitions and types:
+
+- `abbrev` [Becoming.SharedGrammarCoordination.readingOf](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L94) (L94)
+- `abbrev` [Becoming.SharedGrammarCoordination.unionReading](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L100) (L100)
+- `def` [Becoming.SharedGrammarCoordination.IsConstantSlogan](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L152) (L152)
+- `def` [Becoming.SharedGrammarCoordination.xorBool](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L177) (L177)
+- `def` [Becoming.SharedGrammarCoordination.isLowReserve](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L187) (L187)
+- `structure` [Becoming.SharedGrammarCoordination.PlantState](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L197) (L197)
+- `def` [Becoming.SharedGrammarCoordination.PlantSafe](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L203) (L203)
+- `def` [Becoming.SharedGrammarCoordination.PlantHealthy](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L207) (L207)
+- `def` [Becoming.SharedGrammarCoordination.obsA](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L211) (L211)
+- `def` [Becoming.SharedGrammarCoordination.obsB](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L214) (L214)
+- `def` [Becoming.SharedGrammarCoordination.writtenReserve](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L217) (L217)
+- `def` [Becoming.SharedGrammarCoordination.SafeAct](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L226) (L226)
+- `def` [Becoming.SharedGrammarCoordination.plantStep](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L236) (L236)
+- `def` [Becoming.SharedGrammarCoordination.stLowFalse](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L250) (L250)
+- `def` [Becoming.SharedGrammarCoordination.stHighFalse](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L251) (L251)
+- `def` [Becoming.SharedGrammarCoordination.stLowTrue](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L252) (L252)
+- `def` [Becoming.SharedGrammarCoordination.bridgedObsA](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L372) (L372)
+- `def` [Becoming.SharedGrammarCoordination.bridgedObsB](../../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean#L373) (L373)
 
 </details>
 

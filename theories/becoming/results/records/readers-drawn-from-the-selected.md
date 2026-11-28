@@ -96,6 +96,7 @@ The meta-attractor corpus's "selecting the selectors", the passage from being se
 | provenance | [2026-10-24-alignment-of-the-joint-selection.md](../../../../sources/15-codex-theory-conversations/2026-10-24-alignment-of-the-joint-selection.md) | — |
 | proof | [Prelude.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean) | `Becoming.Naturals.add_regroup` |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
 
 Aliases: `readers drawn from the selected`, `从所选者中抽出的读者`, `selecting the selectors`, `选择选择者`, `the pool reads the share`, `a loss read late by thinned readers`, `Becoming.ClosedCapture.Drawn.pool_reads_iff`, `Becoming.ClosedCapture.Thinned.kept_iff`, `Becoming.ClosedCapture.Thinned.turned_iff`
 

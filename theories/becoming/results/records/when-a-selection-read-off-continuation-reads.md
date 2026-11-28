@@ -84,11 +84,13 @@ Detection latency: a threshold reader registers a disturbance only once it has a
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [ReadOffInTime.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadOffInTime.lean) | `Becoming.Web.alikeThroughAll_thresholdOnly_iff`, `Becoming.Web.FirstApart`, `Becoming.Web.FirstApart.alike_before`, `Becoming.Web.FirstApart.separates`, `Becoming.Web.FirstApart.unique`, `Becoming.first_of_decided`, `Becoming.Web.firstApart_of_apart`, `Becoming.Web.TellsApartAt`, `Becoming.Web.TellsApartAt.not_before`, `Becoming.Web.selectsAlike_unreached`, `Becoming.Web.FirstApart.not_unreached`, `Becoming.Web.admits_of_gap_within_margin`, `Becoming.Web.admits_iff_gap_within_margin` |
+| proof | [ReadOffInTime.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadOffInTime.lean) | `Becoming.Web.selectsAlike_unreached`, `Becoming.Web.FirstApart.not_unreached`, `Becoming.Web.admits_of_gap_within_margin`, `Becoming.Web.admits_iff_gap_within_margin` |
 | integration | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/k3-reading-in-time/NOTE.md) | — |
 | statement | [07-SIGNIFICANCE.md](../../chapters/07-SIGNIFICANCE.md) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T120322.270026Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T132301.088622Z/verification.json) | — |
+| proof | [DeadlineCore.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeadlineCore.lean) | `Becoming.Web.alikeThroughAll_thresholdOnly_iff`, `Becoming.Web.FirstApart`, `Becoming.Web.FirstApart.alike_before`, `Becoming.Web.FirstApart.separates`, `Becoming.Web.FirstApart.unique`, `Becoming.first_of_decided`, `Becoming.Web.firstApart_of_apart`, `Becoming.Web.TellsApartAt`, `Becoming.Web.TellsApartAt.not_before` |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
 
 Aliases: `when a selection read off continuation can first read`, `读自延续之选择最早何时能读`, `Becoming.Web.FirstApart`
 

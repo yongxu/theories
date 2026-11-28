@@ -90,6 +90,7 @@ OPENING note collective: "a collective made of lives that each end goes on only 
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T214533.564191Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T215831.788727Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
 
 Aliases: `a whole that draws its parts' arising beyond its renewal ends`, `a collective consuming what it goes on through`, `ending parts end together without arising`, `汲取其部分之生起超过更新的整体终结`, `Becoming.Web.Whole.family_excess_ends`, `Becoming.Web.Whole.joint_excess_ends`, `Becoming.Web.Listed.end_without_arising`, `Becoming.Web.Whole.ends_without_arising`
 

@@ -86,6 +86,7 @@ Formalizes WenHeHua v7 Appendix G / v9 formal/61 observational TV theory in Math
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261125T124818.181422Z/verification.json) | — |
 | review | [PAPER-ATTACK.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/learner-bridge-2026-11-25/PAPER-ATTACK.md) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261125T172931.969604Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-checks/20261127T232055.297429Z/verification.json) | — |
 
 Aliases: —
 

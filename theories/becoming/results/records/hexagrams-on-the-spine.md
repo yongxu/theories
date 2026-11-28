@@ -104,7 +104,7 @@ Ren, 19 October 2026, asked whether the relation of the work to the 周易, abov
 | proof | [Attraction.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Attraction.lean) | `Becoming.Law.Absorbing`, `Becoming.Law.DrawnInto`, `Becoming.Law.DrawnInto.never_back`, `Becoming.Law.Drawn.not_returns` |
 | proof | [Branching.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Branching.lean) | `Becoming.Branching.law_returns_iff`, `Becoming.Branching.law_merges_iff`, `Becoming.Branching.law_keeps_iff`, `Becoming.Branching.law_lossless_iff` |
 | proof | [Learning.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Learning.lean) | `Becoming.Learning.Lumped` |
-| proof | [LearningRuns.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LearningRuns.lean) | `Becoming.Learning.goAlike_iff_lumped` |
+| proof | [LearningRuns.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LearningRuns.lean) | — |
 | proof | [Unfolding.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Unfolding.lean) | `Becoming.Frame.claims_recur_iff`, `Becoming.Frame.arises_iff` |
 | statement | [YI-ZHUAN-AND-BECOMING.md](../../history/YI-ZHUAN-AND-BECOMING.md) | — |
 | integration | [passages.json](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/y1-changes/passages.json) | — |
@@ -133,6 +133,8 @@ Ren, 19 October 2026, asked whether the relation of the work to the 周易, abov
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T215831.788727Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261121T212524.793950Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json) | — |
+| proof | [LumpingCore.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LumpingCore.lean) | `Becoming.Learning.goAlike_iff_lumped` |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
 
 Aliases: `the sixty-four hexagrams on the spine`, `六十四卦在脊柱上`, `周易`, `易传`, `易傳`, `消息`, `十二消息卦`, `无往不復`, `非覆即變`, `law of waxing and waning`, `twisted ring counter`, `Becoming.Hexagram.waxWane_returns`, `Becoming.Hexagram.every_returns_iff`, `Becoming.Hexagram.order_paired`, `Becoming.Hexagram.pairs_goAlike`, `Becoming.Hexagram.order_paired_by_law`
 

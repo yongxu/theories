@@ -130,7 +130,7 @@ Closes the seventh gap the record chinese-sources-on-the-spine found (the hexagr
 | proof | [Recurrence.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean) | `Becoming.Law.Lossless`, `Becoming.Law.orbit`, `Becoming.Law.orbit_shift`, `Becoming.Law.process`, `Becoming.Law.run` |
 | proof | [Seeking.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Seeking.lean) | `Becoming.RestsAt` |
 | proof | [Learning.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Learning.lean) | `Becoming.Learning.Lumped` |
-| proof | [LearningRuns.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LearningRuns.lean) | `Becoming.Learning.goAlike_iff_lumped` |
+| proof | [LearningRuns.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LearningRuns.lean) | — |
 | proof | [Mechanism.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Mechanism.lean) | — |
 | proof | [Laws.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Laws.lean) | `Becoming.GoAlike` |
 | proof | [Frame.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean) | `Becoming.Run` |
@@ -184,7 +184,8 @@ Closes the seventh gap the record chinese-sources-on-the-spine found (the hexagr
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261109T164551.067705Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json) | — |
+| proof | [LumpingCore.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LumpingCore.lean) | `Becoming.Learning.goAlike_iff_lumped` |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
 
 Aliases: `序卦`, `雜卦`, `杂卦`, `卦變`, `卦变`, `損下益上`, `損上益下`, `陽卦奇`, `陰卦偶`, `帝出乎震`, `天地交`, `泰否之交`, `終止則亂`, `the received order as a run`, `exchange of two lines`, `parity of the count`, `Becoming.Hexagram.runsOrder_reads`, `Becoming.Hexagram.runsOrder_not_commutes`, `Becoming.Hexagram.across_exchange`, `Becoming.Hexagram.yangOdd_goAlike`, `Becoming.Hexagram.zagua_partners`, `Becoming.Hexagram.never_comes_to_rest`
 

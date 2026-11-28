@@ -102,7 +102,7 @@ Continues hexagrams-on-the-spine (Y1), which listed the relations of the places 
 | proof | [Context.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Context.lean) | `Becoming.Contextual`, `Becoming.Contextual.Glues` |
 | proof | [ContextArrivalTraces.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ContextArrivalTraces.lean) | `Becoming.Contextual.indexed`, `Becoming.Contextual.indexed_fits`, `Becoming.Contextual.FitsFree`, `Becoming.Contextual.fitsFree_iff` |
 | proof | [Learning.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Learning.lean) | `Becoming.Learning.Lumped` |
-| proof | [LearningRuns.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LearningRuns.lean) | `Becoming.Learning.goAlike_iff_lumped` |
+| proof | [LearningRuns.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LearningRuns.lean) | — |
 | proof | [Mechanism.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Mechanism.lean) | — |
 | proof | [Laws.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Laws.lean) | `Becoming.GoAlike` |
 | proof | [Recurrence.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean) | `Becoming.Law.orbit`, `Becoming.Law.orbit_add`, `Becoming.Law.process`, `Becoming.Law.run` |
@@ -138,7 +138,8 @@ Continues hexagrams-on-the-spine (Y1), which listed the relations of the places 
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261109T164551.067705Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json) | — |
+| proof | [LumpingCore.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LumpingCore.lean) | `Becoming.Learning.goAlike_iff_lumped` |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
 
 Aliases: `the relations of the places`, `爻位之关系`, `應`, `应`, `比`, `中`, `正`, `當位`, `当位`, `敵應`, `承`, `乘`, `中正`, `剛中而應`, `六位時成`, `readings of the places in context`, `Becoming.Hexagram.halves_glues_iff`, `Becoming.Hexagram.opposed_iff_phase`, `Becoming.Hexagram.phaseCount_waxWane`, `Becoming.Hexagram.opposition_goAlike`, `Becoming.Hexagram.placeStatements_agree`
 

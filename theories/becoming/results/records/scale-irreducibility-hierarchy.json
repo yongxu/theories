@@ -9,7 +9,7 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-27T17:14:55+00:00",
   "statement": {
-    "en": "ScaleIrreducibility (Tier B #22, 6 files, 110 theorems / 158 declarations) unifies general scale irreducibility (#1: k >= 2 anti-ranking, m-capped (m+1)^k interface bounds, withdrawal cascades), learned probe/encounter interfaces, and a causal scale-lift hierarchy (#2: k -> k+1 lifts across L1-L3) with Periodic Table."
+    "en": "ScaleIrreducibility (Tier B #22, 6 files, 110 theorems / 158 declarations) unifies scale irreducibility (k >= 2 anti-ranking, (m+1)^k interface bounds, withdrawal cascades), learned probe/encounter interfaces, and k -> k+1 causal lifts across L1-L3 with Periodic Table."
   },
   "laws": [
     {

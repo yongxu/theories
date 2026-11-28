@@ -50,16 +50,16 @@ class TestFlagshipAnalyzer(unittest.TestCase):
 
     def test_import_graph_metrics_match_worktree(self) -> None:
         igm = self.spine_spec["import_graph_metrics"]
-        self.assertEqual(igm["total_becoming_files"], 449)
-        self.assertEqual(igm["total_becoming_lines"], 375389)
-        self.assertEqual(igm["leaf_count"], 117)
-        self.assertEqual(igm["closure_MasterSpine"], 238)
-        self.assertEqual(igm["closure_AlignmentSpine"], 205)
-        self.assertEqual(igm["closure_SeamLoop"], 223)
-        self.assertEqual(igm["closure_union_Master_Align_Seam"], 249)
-        self.assertEqual(igm["outside_spine_union_count"], 200)
-        self.assertEqual(igm["bv_core_closure_count"], 452)
-        self.assertEqual(igm["bv_total_theorems"], 22642)
+        self.assertEqual(igm["total_becoming_files"], 466)
+        self.assertEqual(igm["total_becoming_lines"], 377288)
+        self.assertEqual(igm["leaf_count"], 122)
+        self.assertEqual(igm["closure_MasterSpine"], 246)
+        self.assertEqual(igm["closure_AlignmentSpine"], 209)
+        self.assertEqual(igm["closure_SeamLoop"], 112)
+        self.assertEqual(igm["closure_union_Master_Align_Seam"], 256)
+        self.assertEqual(igm["outside_spine_union_count"], 210)
+        self.assertEqual(igm["bv_core_closure_count"], 469)
+        self.assertEqual(igm["bv_total_theorems"], 22711)
 
     def test_flagship_spine_modules_exist_and_pending_tags_explicit(self) -> None:
         modules = self.spine_spec["flagship_spine"]["modules"]
@@ -109,43 +109,39 @@ class TestFlagshipAnalyzer(unittest.TestCase):
 
         self.assertEqual(by_name["GenerativeViability"]["status"], "landed-on-main")
         self.assertEqual(by_name["GenerativeViability"]["periphery_manifest_number"], 21)
-        self.assertEqual(by_name["GenerativeViability"]["direct_theorems"], 202)
+        self.assertEqual(by_name["GenerativeViability"]["direct_theorems"], 329)
 
     def test_extended_ledger_accounts_for_all_remaining_modules(self) -> None:
         ext = self.spine_spec["extended_ledger"]
         summary = self.spine_spec["flagship_spine"]["summary"]
-        self.assertEqual(summary["landed_core_modules"] + ext["remaining_becoming_count"], 449)
+        self.assertEqual(summary["landed_core_modules"] + ext["remaining_becoming_count"], 466)
         self.assertEqual(summary["landed_periphery_modules"] + ext["remaining_periphery_count"], 22)
         self.assertEqual(sum(ext["group_counts"].values()), ext["remaining_becoming_count"])
 
     def test_leaf_and_k3_and_zero_of_five_exact_counts(self) -> None:
         audit = self.spine_spec["leaf_and_k3_audit"]
-        self.assertEqual(audit["leaf_count"], 117)
-        self.assertEqual(len(audit["leaves"]), 117)
+        self.assertEqual(audit["leaf_count"], 122)
+        self.assertEqual(len(audit["leaves"]), 122)
         comp = audit["completion_audit"]
         self.assertEqual(comp["central_shared_law_covered"], 87)
         self.assertEqual(comp["central_shared_law_total"], 126)
         self.assertEqual(comp["zero_of_five_declared_count"], 39)
         self.assertEqual(comp["zero_of_five_parsed_count"], 39)
-        self.assertEqual(len(comp["extension_k3_findings"]), 3)
-        k3_decls = [x["declaration"] for x in comp["extension_k3_findings"]]
-        self.assertTrue(any("UnifiedDrawdown.parametric_local_accounts_depletion" in d for d in k3_decls))
-        self.assertTrue(any("EndogenousOrder.assorted_wide_scope_emerges" in d for d in k3_decls))
-        self.assertTrue(any("EvolutionaryDrawdown.derived_surplus_drawdown_collapse" in d for d in k3_decls))
+        self.assertEqual(len(comp["extension_k3_findings"]), 0)
 
     def test_hypothesis_counts_match_joins_and_premises_json(self) -> None:
         rs = self.hyp_clusters["record_summary"]
-        self.assertEqual(rs["total_record_json_files"], 619)
-        self.assertEqual(rs["live_records"], 611)
-        self.assertEqual(rs["live_hypotheses_count"], 1443)
-        self.assertEqual(rs["distinct_live_wordings"], 1363)
+        self.assertEqual(rs["total_record_json_files"], 620)
+        self.assertEqual(rs["live_records"], 612)
+        self.assertEqual(rs["live_hypotheses_count"], 1445)
+        self.assertEqual(rs["distinct_live_wordings"], 1365)
         self.assertEqual(len(self.hyp_clusters["top_25_templates"]), 25)
 
         premises_raw = json.loads(
             (analyzer.WORKTREE_ROOT / "theories/becoming/results/atlas/entries/premises.json").read_text(encoding="utf-8")
         )
         self.assertEqual(self.hyp_clusters["premises_json_summary"]["total_entries"], len(premises_raw))
-        self.assertEqual(self.hyp_clusters["premises_json_summary"]["total_entries"], 1786)
+        self.assertEqual(self.hyp_clusters["premises_json_summary"]["total_entries"], 1787)
 
     def test_ast_hygiene_no_side_effects_in_assert_and_no_forbidden_imports(self) -> None:
         for py_file in (HERE / "analyze_spine_and_hypotheses.py", HERE / "test_flagship_analyzer.py"):

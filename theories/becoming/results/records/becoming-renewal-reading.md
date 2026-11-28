@@ -138,6 +138,7 @@ Formations and conditions are analytic roles in one unfolding, not independent e
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T172100.128611Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
 
 Aliases: `Becoming.falls_not_recurring`, `Becoming.Run.not_of_depletion`, `Becoming.no_execution_of_depletion`, `Becoming.Run.renewal_recurs`, `Becoming.Conditions.drawdown_not_recurring`, `Becoming.Renewable.class_belongs_to_the_run`, `Becoming.Conditions.living_iff_relational`
 

@@ -82,6 +82,7 @@ Reading (AI-written): serves as the single top-level culmination of the 0-axiom 
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T134442.125070Z/verification.json) | — |
 | review | [AUDIT-AND-BLUEPRINT.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/core-surgery-2026-11-25/AUDIT-AND-BLUEPRINT.md) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T204313.731940Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
 
 Aliases: —
 

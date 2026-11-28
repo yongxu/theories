@@ -93,7 +93,7 @@ RO's chapter on the Chinese sources found the spine lacking a law of a code form
 - related, not a proved adapter: [what-finitely-many-labels-fix](what-finitely-many-labels-fix.md). A code read off finitely many labels of a given feature: supplied to one side, where here the code forms between formations.
 - related, not a proved adapter: [historical-source-binding](historical-source-binding.md). Dated controls separate rival histories; here records kept from before are what bar a reading written back (kept_bars).
 
-**Used by:** [a-code-held-as-counts](a-code-held-as-counts.md) · [civilization-thought-on-the-spine](civilization-thought-on-the-spine.md) (interpretive) · [imposing-a-code-breaks-the-symmetry](imposing-a-code-breaks-the-symmetry.md) · [synonyms-and-coined-forms](synonyms-and-coined-forms.md) · [taking-what-most-hold](taking-what-most-hold.md)
+**Used by:** [a-code-held-as-counts](a-code-held-as-counts.md) · [civilization-thought-on-the-spine](civilization-thought-on-the-spine.md) (interpretive) · [imposing-a-code-breaks-the-symmetry](imposing-a-code-breaks-the-symmetry.md) · [non-possessive-generative-coupling-and-love-field](non-possessive-generative-coupling-and-love-field.md) · [synonyms-and-coined-forms](synonyms-and-coined-forms.md) · [taking-what-most-hold](taking-what-most-hold.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -128,6 +128,7 @@ RO's chapter on the Chinese sources found the spine lacking a law of a code form
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261101T094230.205342Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261101T161537.177111Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
 
 Aliases: `a code formed between formations`, `shared codes`, `约定俗成`, `在形成之间形成的编码`, `agreement needs a broken symmetry`, `Becoming.SharedCodes.kept_iff`, `Becoming.SharedCodes.run_agrees_every_start_iff`, `Becoming.SharedCodes.never_agrees_of_both`, `Becoming.SharedCodes.run_from_imposition`, `Becoming.SharedCodes.written_rests`, `Becoming.SharedCodes.Path.never_agree`
 

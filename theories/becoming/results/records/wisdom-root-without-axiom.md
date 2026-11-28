@@ -145,7 +145,7 @@ Ren’s reading of 理 and the formal integration of the laws are retained. Corr
 | proof | [Runaway.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Runaway.lean) | `Becoming.Web.break_not_bounded`, `Becoming.Web.observed_raise_couples` |
 | proof | [Mechanism.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Mechanism.lean) | `Becoming.carries_law_iff`, `Becoming.adaptive_state_law_iff` |
 | proof | [Learning.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Learning.lean) | `Becoming.Learning.no_prefix_fixes_next`, `Becoming.Learning.every_determines_nothing`, `Becoming.Learning.determines_lumped_iff`, `Becoming.Learning.lumped_right_iff`, `Becoming.Learning.held_byElimination_bounded`, `Becoming.Learning.held_rest_unrefuted`, `Becoming.Learning.no_prefix_fixes_next_finite`, `Becoming.Learning.diagonal_misses`, `Becoming.Learning.diagonal_open`, `Becoming.Learning.Training.loss_through`, `Becoming.Learning.Training.unselected_beyond_data`, `Becoming.Learning.merged_bound`, `Becoming.Learning.merged_unrested` |
-| proof | [LearningRuns.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LearningRuns.lean) | `Becoming.Learning.goAlike_iff_lumped` |
+| proof | [LearningRuns.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LearningRuns.lean) | — |
 | proof | [LearningCorrespondence.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/LearningCorrespondence.lean) | `Becoming.LearningCorrespondence.uniform_determines`, `Becoming.LearningCorrespondence.hebbian_activity_law_iff`, `Becoming.LearningCorrespondence.updating_network_law_iff`, `Becoming.LearningCorrespondence.responsive_learns` |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T094743.528770Z/verification.json) | — |
 | receipt | [learning-correspondence-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/learning-correspondence-verification.json) | — |
@@ -178,6 +178,8 @@ Ren’s reading of 理 and the formal integration of the laws are retained. Corr
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/learning-correspondence-checks/20261031T131847.549129Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json) | — |
+| proof | [LumpingCore.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LumpingCore.lean) | `Becoming.Learning.goAlike_iff_lumped` |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
 
 Aliases: `root of wisdom, Part I`, `智慧之根（第一部分）`
 

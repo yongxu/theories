@@ -73,6 +73,7 @@ Reading (AI-written): formalizes in Mathlib ℝ the exact quantitative penalties
 | integration | [check_alignment_reals.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/check_alignment_reals.py) | — |
 | receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261123T181321.317303Z/verification.json) | — |
 | review | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-wave2-l1-l4-2026-11-24/NOTE.md) | — |
+| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/alignment-reals-checks/20261127T230632.700888Z/verification.json) | — |
 
 Aliases: `Becoming.AlignmentReals.inertia_lag_headroom_penalty`, `Becoming.AlignmentReals.inertia_witness_phase2`, `Becoming.AlignmentReals.stochastic_delay_survival_bound`, `Becoming.AlignmentReals.metric_laxSim_contraction_tube`, `Becoming.AlignmentReals.metric_to_discrete_kernel_of_strict_margin`, `Becoming.AlignmentReals.linear_fa_leakage_hysteresis`, `Becoming.AlignmentReals.linear_fa_witness_rho_4_5`
 
