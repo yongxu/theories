@@ -79,7 +79,12 @@ jobs:
           if not receipt.is_file() or not cache.is_dir():
               sys.exit(0)
           keep = set(json.loads(receipt.read_text()).get("lean_steps", {}).get("keys", {}).values())
+          # Preserve non-step namespaces (e.g. runs/, scratch/, steps/) and only prune 64-hex step entries.
+          import re
+          step_hex = re.compile(r"^[0-9a-f]{64}(?:\.json)?$")
           for p in cache.iterdir():
+              if not step_hex.match(p.name):
+                  continue
               key = p.name[:-5] if p.name.endswith(".json") else p.name
               if key not in keep:
                   shutil.rmtree(p) if p.is_dir() else p.unlink()

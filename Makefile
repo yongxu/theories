@@ -1,4 +1,4 @@
-.PHONY: research-check research-check-strict research-render research-find research-test research-imports research-links research-secrets lean-check lean-check-periphery lean-check-all lean-check-stale lean-lake-kernel lean-lake-build gate gate-plan gate-push
+.PHONY: research-check research-check-strict research-render research-find research-test research-imports research-links research-secrets experiment-test artifacts-check lean-check lean-check-periphery lean-check-all lean-check-stale lean-lake-kernel lean-lake-build gate gate-plan gate-push
 export QUERY
 
 lean-check:
@@ -44,6 +44,12 @@ research-links:
 
 research-secrets:
 	python3 -B tools/research/research.py secrets
+
+experiment-test:
+	python3 -B -O tools/research/run_experiment_tests.py
+
+artifacts-check:
+	python3 -B -O tools/research/research.py artifacts --staged
 
 # A landing's gate: the checks its changed paths can reach, a pass kept per tree, heavy runs in the
 # slots this repository's worktrees share (tools/research/gate.py). FULL=1 runs every check, reusing only passes on

@@ -24,6 +24,15 @@ SOURCES = {"GenerativeCore": CORE, "FormativeCapacity": HERE / "FormativeCapacit
 STANDARD_AXIOMS = {"propext", "Quot.sound", "Classical.choice"}
 
 
+class VerificationError(RuntimeError):
+    """Explicit -O-safe verification failure (never stripped under python3 -O)."""
+
+
+def _require(condition, detail):
+    if not condition:
+        raise VerificationError(str(detail))
+
+
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -68,7 +77,7 @@ def code_only(source):
         else:
             output.append(char)
             i += 1
-    assert not depth and not quoted, "Unclosed source comment/string"
+    _require(not depth and not quoted, "Unclosed source comment/string")
     return "".join(output)
 
 
@@ -97,11 +106,14 @@ def scan(source):
     of the module's constants covers them. Constants Lean generates (constructors,
     projections, `injEq`, deriving) are not source declarations and are not listed."""
     code = code_only(source)
-    assert not re.search(
-        r"\b(sorry|admit|axiom|unsafe|native_decide|implemented_by)\b|debug\.skipKernelTC", code
-    ), "Proof escape in source"
+    _require(
+        not re.search(
+            r"\b(sorry|admit|axiom|unsafe|native_decide|implemented_by)\b|debug\.skipKernelTC", code
+        ),
+        "Proof escape in source",
+    )
     imports = re.findall(r"^import\s+(.+)$", code, re.M)
-    assert all(item.strip() in {"Std", "GenerativeCore"} for item in imports), imports
+    _require(all(item.strip() in {"Std", "GenerativeCore"} for item in imports), imports)
     scopes, named, private, unnamed = [], [], [], []
     for number, line in enumerate(code.splitlines(), 1):
         scope = SCOPE_OPEN.match(line)
@@ -112,7 +124,7 @@ def scan(source):
             scopes.append(("mutual", ""))
             continue
         if SCOPE_END.match(line):
-            assert scopes, (number, line)
+            _require(scopes, (number, line))
             scopes.pop()
             continue
         declaration = DECLARATION.match(line)
@@ -123,7 +135,7 @@ def scan(source):
             rest = re.sub(r"^\(priority\s*:=[^)]*\)\s*", "", rest)
         name = DECLARED_NAME.match(rest)
         if not name:
-            assert kind == "instance", (number, line)
+            _require(kind == "instance", (number, line))
             unnamed.append(number)
             continue
         name = name[0].split(".{")[0].rstrip(".")
@@ -134,9 +146,9 @@ def scan(source):
             full = prefix + "." + name if prefix else name
         (private if re.search(r"\bprivate\b", modifiers) else named).append({"kind": kind, "name": full})
     # A section may stay open to the end of the file; a namespace may not.
-    assert not [s for s in scopes if s[0] != "section"], scopes
-    assert named
-    assert len({item["name"] for item in named}) == len(named)
+    _require(not [s for s in scopes if s[0] != "section"], scopes)
+    _require(named, "No declarations found in source")
+    _require(len({item["name"] for item in named}) == len(named), "Duplicate declaration names in source")
     return {"declarations": named, "private": private, "unnamed_instances": unnamed}
 
 
@@ -175,12 +187,12 @@ def main():
                 p = subprocess.run(command + args, cwd=work, env=env, text=True,
                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
                 (retained / log).write_text(p.stdout)
-                assert p.returncode == 0, p.stdout
-                assert not re.search(r"\b(?:error|warning):", p.stdout), p.stdout
+                _require(p.returncode == 0, p.stdout)
+                _require(not re.search(r"\b(?:error|warning):", p.stdout), p.stdout)
                 return p.stdout
 
             receipt["lean_version"] = run(["--version"], "version.log").strip()
-            assert "version 4.29.1" in receipt["lean_version"]
+            _require("version 4.29.1" in receipt["lean_version"], receipt["lean_version"])
             for name, data in sources.items():
                 (work / (name + ".lean")).write_bytes(data)
             for name in sources:
@@ -198,9 +210,9 @@ def main():
                         axioms = []
                     else:
                         match = re.search(r"'" + re.escape(full) + r"' depends on axioms:\s*\[([^]]*)\]", output)
-                        assert match, (full, output)
+                        _require(match, (full, output))
                         axioms = [a.strip() for a in match[1].split(",") if a.strip()]
-                    assert set(axioms) <= STANDARD_AXIOMS, (full, axioms)
+                    _require(set(axioms) <= STANDARD_AXIOMS, (full, axioms))
                     dependencies[full] = axioms
                 records.append({
                     "module": name, "theorems": sum(x["kind"] == "theorem" for x in registry[name]),
@@ -209,8 +221,8 @@ def main():
                 })
         receipt["source_unchanged_during_check"] = all(
             SOURCES[name].read_bytes() == data for name, data in sources.items())
-        assert receipt["source_unchanged_during_check"], "Source changed; only snapshot checked"
-        assert Path(__file__).read_bytes() == checker, "Checker changed during run"
+        _require(receipt["source_unchanged_during_check"], "Source changed; only snapshot checked")
+        _require(Path(__file__).read_bytes() == checker, "Checker changed during run")
         receipt["modules"] = records
         receipt["artifact_sha256"] = {
             p.name: digest(p.read_bytes()) for p in sorted(retained.iterdir()) if p.is_file()

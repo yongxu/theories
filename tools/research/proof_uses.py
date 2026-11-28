@@ -693,7 +693,9 @@ def plan(cb, receipt, stub):
 def build(root, tree):
     """Build the stub with the package's scratch_build.py, which restores every cached step and runs the rest in the
     machine's Lean slots. Returns its report. Raises Refused where it fails or a step is not clean."""
-    done = subprocess.run([sys.executable, '-B', str(Path(root) / PACKAGE / 'scratch_build.py'), str(tree), STUB],
+    build_dir = tree / '.build'
+    done = subprocess.run([sys.executable, '-B', str(Path(root) / PACKAGE / 'scratch_build.py'),
+                           '--tree', str(tree), '--build-dir', str(build_dir), STUB],
                           stdout=subprocess.PIPE, encoding='utf-8')
     try:
         report = json.loads(done.stdout)
@@ -702,7 +704,7 @@ def build(root, tree):
     if done.returncode != 0 or not isinstance(report, dict) or report.get('failed') or report.get('unclean'):
         raise Refused(f'{LEAN_SHORT}the scratch build of the stub did not pass (exit {done.returncode}): '
                       f'{done.stdout[-1500:]}')
-    if not (tree / '.build' / (STUB + '.olean')).is_file():
+    if not (build_dir / (STUB + '.olean')).is_file():
         raise Refused(LEAN_SHORT + 'the scratch build passed and left no compiled stub in the tree')
     return report
 

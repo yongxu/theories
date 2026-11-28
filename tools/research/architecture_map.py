@@ -461,7 +461,33 @@ def build_svg(lang: str) -> str:
     ln, pm, rt, at, rc = m['lean'], m['periphery'], m['runtime'], m['atlas'], m['records']
     s = dict(SPEC[lang])
     if lang == 'en':
-        kmods = ln.get('kernel_modules') or '11'
+        kmods = ln.get('kernel_modules') or '16'
+        s['subtitle'] = (
+            f"Four tiers supporting 3 Strata + 2 Firewalls + 1 Orthogonal Plane "
+            f"(Core I {kmods}-mod 0-ax + Core II OperationalSpace + ConstructiveSynthesis · {ln['toolchain']})"
+        )
+        s['l1a_head'] = (
+            f"TIER A  ·  CORE KERNEL I: 0-AXIOM RELATIONAL CORE "
+            f"({kmods}-mod Becoming.Kernel.* · Init-only, 0 sorry, no Mathlib)"
+        )
+        s['l1b_head'] = (
+            f"TIER B  ·  CORE KERNEL II & {pm['total']}-MODULE STACK "
+            f"({pm['mathlib']} Mathlib incl. OperationalSpace, OpenOntology & Synthesis + {pm['non_mathlib']} legacy, 0 stale)"
+        )
+        s['desc'] = (
+            f"Four-tier verification stack supporting 3 Strata + 2 Firewalls + 1 Orthogonal Plane: "
+            f"Tier A 0-axiom relational core ({ln['closure_modules']} closure, {ln['core_modules']} core modules, "
+            f"{kmods} closed L0 kernel modules, {ln['declarations']} decls, {ln['theorems']} thms, {ln['axioms']} axioms, {ln['toolchain']}) "
+            f"from one relational root through 5 shared laws and 6 alignment pillars to AlignmentSpine, MasterSpine, SeamLoop, and SharpnessSuite; "
+            f"Tier B layered {pm['total']}-module extensions ({pm['mathlib']} Mathlib incl. {pm.get('l0_universal', 2)} L0-universal, "
+            f"{pm.get('l1_l3_constructive', 4)} L1-L3 constructive, {pm.get('l2_continuous', 9)} L2-continuous, {pm.get('l3_operator', 1)} L3-operator, "
+            f"{pm.get('bridges_domain', 7)} domain bridges + {pm['non_mathlib']} legacy bridges, unified {pm['toolchain']}, 0 stale); "
+            f"Rule 2 model-to-world gap; "
+            f"Tier C stylised {rt['checks']}-check runtime + anytime-valid Ville trajectory auditor ({rt['tests']} tests) and empirical/stress walls with failures first "
+            f"({at['bindings']} bound tests, {at['dynamics']} dynamics across {at['families']} families); "
+            f"dashed crimson not_entails firewall; "
+            f"Tier D Stratum 3 ethics of 生生, {at['crosswalk']} wisdom crosswalk entries, and human cold-read boundary."
+        )
         s['metrics_1'] = (
             f"{ln['closure_modules']} closure ({ln['core_modules']} core, {kmods} L0 kernel) · "
             f"{ln['declarations']} decls · {ln['theorems']} thms · {ln['axioms']} axioms "
@@ -479,7 +505,25 @@ def build_svg(lang: str) -> str:
             f"(stdlib only, zero scripts, zero external URLs). Live receipt {ln['receipt']}."
         )
     else:
-        kmods = ln.get('kernel_modules') or '11'
+        kmods = ln.get('kernel_modules') or '16'
+        s['subtitle'] = (
+            f"四重核验层级支撑三阶两墙一平面（Core I {kmods} 模块 0 公理核 + Core II OperationalSpace + ConstructiveSynthesis · {ln['toolchain']}）"
+        )
+        s['l1a_head'] = (
+            f"层级 A  ·  Core Kernel I 零公理关系核心（{kmods} 模块 Becoming.Kernel.* · 仅引入 Init，0 sorry，不含 Mathlib）"
+        )
+        s['l1b_head'] = (
+            f"层级 B  ·  Core Kernel II 与 {pm['total']} 模块扩展栈（{pm['mathlib']} Mathlib 含 OperationalSpace、OpenOntology 与 Synthesis + {pm['non_mathlib']} 遗留，0 过期）"
+        )
+        s['desc'] = (
+            f"支撑三阶两墙一平面的四重核验层级图："
+            f"层级 A 为零公理关系核心（{ln['closure_modules']} 闭包、{ln['core_modules']} 核心模块、{kmods} 闭合 L0 核模块、{ln['declarations']} 声明、{ln['theorems']} 定理、{ln['axioms']} 公理，{ln['toolchain']}），"
+            f"由单一关系之根经五条共律与六大结构支柱汇入 AlignmentSpine、MasterSpine、SeamLoop 与 SharpnessSuite；"
+            f"层级 B 为分层 {pm['total']} 模块扩展（{pm['mathlib']} Mathlib 含 {pm.get('l0_universal', 2)} L0 通用、{pm.get('l1_l3_constructive', 4)} L1-L3 建设性、{pm.get('l2_continuous', 9)} 连续、{pm.get('l3_operator', 1)} L3 算子、{pm.get('bridges_domain', 7)} 领域桥 + {pm['non_mathlib']} 遗留桥，统一 {pm['toolchain']}，0 过期）；"
+            f"规则二（Rule 2）识别边界；层级 C 为拟制 {rt['checks']} 项守卫对齐运行时 + 任意时刻有效 Ville 轨迹审计器（{rt['tests']} 单测）与失败先报的经验/压力壁垒"
+            f"（{at['bindings']} 项绑定检验，{at['dynamics']} 条动态分属 {at['families']} 族）；"
+            f"虚线深红 not_entails 防火墙；层级 D 为第 3 层“生生”伦理、{at['crosswalk']} 条智慧对照表与待人工冷读边界。"
+        )
         s['metrics_1'] = (
             f"核心：{ln['closure_modules']} 闭包（{ln['core_modules']} 核心，{kmods} L0 核）· "
             f"{ln['declarations']} 声明 · {ln['theorems']} 定理 · {ln['axioms']} 公理"

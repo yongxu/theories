@@ -579,6 +579,8 @@ def main():
                    help='move without rewriting references: the vacated paths receive new files afterwards (H1-replace, H6-replace)')
     p = sub.add_parser('evidence', add_help=False, help='Content-addressed store for checker run folders: plan, pack, restore, verify (tools/research/evidence_store.py)')
     p.add_argument('evidence_args', nargs=argparse.REMAINDER)
+    p = sub.add_parser('artifacts', add_help=False, help='Git-object admission gate rejecting new snapshot/build/oversized artifacts (tools/research/artifacts_policy.py)')
+    p.add_argument('artifacts_args', nargs=argparse.REMAINDER)
     p = sub.add_parser('links', help='Check relative links and #anchors in live Markdown files')
     p.add_argument('--paths', nargs='+', help='limit to these files or directories')
     p.add_argument('--live-only', action='store_true', help='leave generated pages out')
@@ -594,6 +596,9 @@ def main():
         # The evidence store has its own subcommands and help; pass its arguments through.
         from tools.research import evidence_store
         return evidence_store.main(sys.argv[2:])
+    if sys.argv[1:2] == ['artifacts']:
+        from tools.research import artifacts_policy
+        return artifacts_policy.main(sys.argv[2:])
     args = parser.parse_args()
     if args.command == 'find':
         if not args.query.strip():

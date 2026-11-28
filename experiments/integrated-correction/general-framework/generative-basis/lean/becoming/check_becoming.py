@@ -4245,15 +4245,24 @@ def ring_direction(index):
     return wrong
 
 
+class VerificationError(RuntimeError):
+    """Explicit -O-safe verification failure (never stripped under python3 -O)."""
+
+
+def _require(condition, detail):
+    if not condition:
+        raise VerificationError(str(detail))
+
+
 def closure(index, roots=CHECKED):
     order, seen = [], set()
 
     def visit(name, stack):
-        assert name not in stack, ("import cycle", stack + [name])
+        _require(name not in stack, ("import cycle", stack + [name]))
         if name in seen:
             return
         paths = index.get(name, [])
-        assert len(paths) == 1, (name, [str(p) for p in paths])
+        _require(len(paths) == 1, (name, [str(p) for p in paths]))
         for dependency in imports_of(paths[0].read_bytes()):
             visit(dependency, stack + [name])
         seen.add(name)
@@ -4281,7 +4290,7 @@ def step_key(context, label, data, keys):
     imported = []
     for name in imports_of(data):
         if name not in keys:
-            assert name.split(".")[0] in EXTERNAL_ROOTS, ("import without a key", label, name)
+            _require(name.split(".")[0] in EXTERNAL_ROOTS, ("import without a key", label, name))
         imported.append(keys.get(name, name))
     h = hashlib.sha256()
     for part in [*context, "runner " + RUNNER, label, data, *imported]:
@@ -4599,7 +4608,7 @@ def run_graph(tasks, jobs=JOBS):
             raise
     if failure is not None:
         raise failure
-    assert not waiting, ("tasks whose needs never finished", sorted(waiting))
+    _require(not waiting, ("tasks whose needs never finished", sorted(waiting)))
     return results
 
 
@@ -4696,10 +4705,12 @@ def held_in_main(files):
     return commit, held
 
 
-def passed_receipts(exclude=(RECEIPT, RETAINED)):
+def passed_receipts(exclude=(RECEIPT, RETAINED), include_snapshots=False):
     """The passed receipts under the Lean root, by path relative to it, parsed: a JSON object
     whose `status` is "passed" or whose `passed` is true. `exclude` names the receipt files
-    and run folders left out: by default this checker's own."""
+    and run folders left out: by default this checker's own. By default, disposable snapshot
+    archives (`*-checks/`, `verification-history/`, `verification-runs/`) are pruned so named
+    receipts stay compact and never accumulate quadratic historical path lists."""
     exclude = [Path(p).resolve() for p in exclude]
     receipts = []
     for root, dirs, files in os.walk(LEAN_ROOT):
@@ -4707,6 +4718,10 @@ def passed_receipts(exclude=(RECEIPT, RETAINED)):
         kept_dirs = []
         for d in sorted(dirs):
             if d in {".lake", ".git", "__pycache__"} or d.startswith("."):
+                continue
+            if not include_snapshots and (
+                d.endswith("-checks") or d in {"verification-history", "verification-runs"}
+            ):
                 continue
             resolved_dir = (root_path / d).resolve()
             if any(resolved_dir == p or p in resolved_dir.parents for p in exclude):
@@ -4851,12 +4866,32 @@ def resolve_lean(folder=HERE, toolchain=None, default=DEFAULT_LEAN):
 
 
 # `BECOMING_OUT=<dir>`: the run folder and the receipt go to that directory, not the repository.
+# Without `BECOMING_OUT`, disposable run folders default outside Git under `CACHE / "runs" / <name>`
+# so working checkouts are never polluted by `*-checks/` snapshots (pass `BECOMING_IN_TREE_RUNS=1`
+# only for explicit legacy compatibility tests).
 OUT = Path(os.environ["BECOMING_OUT"]).expanduser().resolve() if os.environ.get("BECOMING_OUT") else None
+IN_TREE_RUNS = os.environ.get("BECOMING_IN_TREE_RUNS") == "1"
 
 
 def output_paths(receipt, retained):
-    """Where this run writes its receipt and run folders: the repository's, or under `BECOMING_OUT`."""
-    return (OUT / receipt.name, OUT / retained.name) if OUT else (receipt, retained)
+    """Where this run writes its receipt and disposable run folder: external cache by default."""
+    if OUT:
+        return (OUT / receipt.name, OUT / retained.name)
+    if IN_TREE_RUNS:
+        return (receipt, retained)
+    return (receipt, CACHE / "runs" / retained.name)
+
+
+def publish_receipt(receipt_path, retained_dir, receipt):
+    """Always persist `verification.json` inside `retained_dir`; atomically promote `receipt_path`
+    ONLY when `status == 'passed'` so failed/interrupted runs never clobber the last passing receipt."""
+    serialized = json.dumps(receipt, indent=2, ensure_ascii=False) + "\n"
+    (retained_dir / "verification.json").write_text(serialized, encoding="utf-8")
+    if receipt.get("status") == "passed":
+        receipt_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = receipt_path.with_name(f".{receipt_path.name}.{os.getpid()}.tmp")
+        tmp.write_text(serialized, encoding="utf-8")
+        os.replace(tmp, receipt_path)
 
 
 def shown(path):
@@ -5070,15 +5105,15 @@ def main():
                                      "seconds": {}}
     try:
         kernel_closure = closure(index, KERNEL)
-        assert sorted(kernel_closure) == sorted(KERNEL), ("L0 kernel imports outside KERNEL", kernel_closure)
-        assert sorted(core_closure) == sorted(PURE), ("core imports outside the core", core_closure)
-        assert not set(CORE) & set(RING) and len(set(RING)) == len(RING), ("ring lists overlap", sorted(set(CORE) & set(RING)))
-        assert not ring_direction(index), ("import against the ring's direction", ring_direction(index))
+        _require(sorted(kernel_closure) == sorted(KERNEL), ("L0 kernel imports outside KERNEL", kernel_closure))
+        _require(sorted(core_closure) == sorted(PURE), ("core imports outside the core", core_closure))
+        _require(not set(CORE) & set(RING) and len(set(RING)) == len(RING), ("ring lists overlap", sorted(set(CORE) & set(RING))))
+        _require(not ring_direction(index), ("import against the ring's direction", ring_direction(index)))
         # A superseded module stays out of the run, and the core modules said to state it are core.
-        assert not set(SUPERSEDED) & set(order), ("superseded module in the run", sorted(set(SUPERSEDED) & set(order)))
+        _require(not set(SUPERSEDED) & set(order), ("superseded module in the run", sorted(set(SUPERSEDED) & set(order))))
         for name, stated_by in SUPERSEDED.items():
-            assert len(index.get(name, [])) == 1, ("superseded module not found once", name)
-            assert stated_by and all(m in PURE for m in stated_by), ("superseded module not stated by the core", name, stated_by)
+            _require(len(index.get(name, [])) == 1, ("superseded module not found once", name))
+            _require(stated_by and all(m in PURE for m in stated_by), ("superseded module not stated by the core", name, stated_by))
         receipt["superseded_modules"] = {
             name: {"source_path": str(index[name][0].relative_to(LEAN_ROOT)),
                    "source_sha256": audit_support.digest(index[name][0].read_bytes()),
@@ -5091,7 +5126,7 @@ def main():
         matches = {}
         for name in inherited:
             found = receipts_for(name, paths[name], receipt["source_sha256"][name], receipts)
-            assert found, ("inherited module has no passed receipt for its current bytes", name)
+            _require(found, ("inherited module has no passed receipt for its current bytes", name))
             matches[name] = found
         receipt["inherited_receipts"] = matches
         scans = {name: scanned(data) for name, data in sources.items()}
@@ -5125,15 +5160,16 @@ def main():
                     steps["reused"][step.log] = outcome.reused_from
                     return outcome.output
                 (retained / step.log).write_text(outcome.output)
-                assert outcome.returncode == 0, outcome.output
-                assert not re.search(r"\b(?:error|warning):", outcome.output), outcome.output
+                _require(outcome.returncode == 0, outcome.output)
+                _require(not re.search(r"\b(?:error|warning):", outcome.output), outcome.output)
                 steps["ran"].append(step.log)
                 steps["seconds"][step.log] = outcome.seconds
                 return outcome.output
 
             started = time.perf_counter()
             receipt["lean_version"] = run(Step("version", [], ["--version"], "version.log", "", None, [], None, None)).strip()
-            assert f"version {TOOLCHAIN.split(':')[-1].lstrip('v')}" in receipt["lean_version"]
+            _require(f"version {TOOLCHAIN.split(':')[-1].lstrip('v')}" in receipt["lean_version"],
+                     ("unexpected lean version", receipt["lean_version"], TOOLCHAIN))
             # Constants Lean generates are not source declarations; audit them as well, and the
             # bridge's own constants by the same driver: its imports may use axioms.
             extra = [("environment", "EnvironmentAudit.lean", ENVIRONMENT_AUDIT.format(
@@ -5166,10 +5202,10 @@ def main():
                         axioms = []
                     else:
                         match = re.search(r"'" + re.escape(full) + r"' depends on axioms:\s*\[([^]]*)\]", output)
-                        assert match, (full, output)
+                        _require(match, (full, output))
                         axioms = [a.strip() for a in match[1].split(",") if a.strip()]
-                    assert set(axioms) <= {"propext", "Quot.sound", "Classical.choice"}, (full, axioms)
-                    assert name not in SPINE + PURE or not axioms, (full, axioms)
+                    _require(set(axioms) <= {"propext", "Quot.sound", "Classical.choice"}, (full, axioms))
+                    _require(name not in SPINE + PURE or not axioms, (full, axioms))
                     dependencies[full] = axioms
                 records.append({
                     "module": name, "spine": name in SPINE,
@@ -5185,13 +5221,13 @@ def main():
                 """Every constant of `modules` has an empty axiom report, apart from generated
                 injectivity lemmas (`injEq`) on `propext` that no source declaration is."""
                 constants = {m: int(n) for m, n in re.findall(r"CONSTANTS (\S+) (\d+)", output)}
-                assert sorted(constants) == sorted(modules), (constants, modules)
+                _require(sorted(constants) == sorted(modules), (constants, modules))
                 generated = {n: [a.strip() for a in axs.split(",") if a.strip()]
                              for n, axs in re.findall(r"AXIOMS (\S+) \[([^]]*)\]", output)}
                 sources_named = {item["name"] for name in modules for item in registry[name]}
                 for full, axioms in generated.items():
-                    assert full.endswith(".injEq") and axioms == ["propext"], (full, axioms)
-                    assert full not in sources_named, full
+                    _require(full.endswith(".injEq") and axioms == ["propext"], (full, axioms))
+                    _require(full not in sources_named, full)
                 return constants, generated
 
             constants, generated = environment_audit(outputs["environment"], core_closure)
@@ -5211,8 +5247,9 @@ def main():
             ]
         receipt["source_unchanged_during_check"] = all(
             paths[name].read_bytes() == data for name, data in sources.items())
-        assert receipt["source_unchanged_during_check"], "Source changed; only snapshot checked"
-        assert all((retained / name).read_bytes() == data for name, data in copied.items())
+        _require(receipt["source_unchanged_during_check"], "Source changed; only snapshot checked")
+        _require(all((retained / name).read_bytes() == data for name, data in copied.items()),
+                 "Copied source snapshot differed from checked source")
         receipt["modules"] = records
         receipt["artifact_sha256"] = {
             p.name: audit_support.digest(p.read_bytes()) for p in sorted(retained.iterdir()) if p.is_file()
@@ -5223,9 +5260,7 @@ def main():
         receipt["error"] = str(error)
         raise
     finally:
-        serialized = json.dumps(receipt, indent=2, ensure_ascii=False) + "\n"
-        (retained / "verification.json").write_text(serialized)
-        receipt_path.write_text(serialized)
+        publish_receipt(receipt_path, retained, receipt)
     spine = [r for r in records if r["spine"]]
     print(json.dumps({
         "status": receipt["status"],

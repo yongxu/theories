@@ -18,12 +18,25 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import importlib.util
+
 ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import run_open_ontology_lab as runner  # noqa: E402
-import sim_core as sc  # noqa: E402
+
+def _load_local_module(mod_name: str, filename: str):
+    spec = importlib.util.spec_from_file_location(mod_name, ROOT / filename)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Could not load local module {filename} from {ROOT}")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[mod_name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+sc = _load_local_module("_oo_lab_sim_core", "sim_core.py")
+runner = _load_local_module("_oo_lab_run_open_ontology_lab", "run_open_ontology_lab.py")
 
 
 def _forbidden_market_tokens() -> set[str]:

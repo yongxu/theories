@@ -138,9 +138,10 @@ def main() -> int:
     results = []
     failed = []
     env = os.environ.copy()
+    selected_names = {e["module"] for e in targets}
     for e in targets:
         checker = LEAN_ROOT / e["checker"]
-        proc = subprocess.run([sys.executable, "-B", str(checker)], env=env, text=True,
+        proc = subprocess.run([sys.executable, "-B", str(checker)], cwd=str(LEAN_ROOT), env=env, text=True,
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         last_line = proc.stdout.strip().splitlines()[-1] if proc.stdout.strip() else ""
         ok = proc.returncode == 0
@@ -157,15 +158,20 @@ def main() -> int:
 
     post_audits = [audit_entry(e, ws_tc) for e in entries]
     stale_after = [a["module"] for a in post_audits if a["stale"]]
+    selected_stale_after = [m for m in stale_after if m in selected_names]
+    unrelated_stale_after = [m for m in stale_after if m not in selected_names]
+    fail_on_stale = bool(stale_after) if (args.all or args.stale_only) else bool(selected_stale_after)
     print(json.dumps({
         "toolchain": ws_tc,
         "ran": [r["module"] for r in results],
         "failed": failed,
         "stale_after_count": len(stale_after),
         "stale_after": stale_after,
+        "selected_stale_after": selected_stale_after,
+        "unrelated_stale_after": unrelated_stale_after,
         "results": results,
     }, indent=2))
-    return 0 if not failed else 1
+    return 0 if (not failed and not fail_on_stale) else 1
 
 
 if __name__ == "__main__":

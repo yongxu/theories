@@ -280,6 +280,11 @@ TESTS = {
                        'theories/becoming/WISDOM-KERNEL*.md', 'theories/becoming/DAOLI-ROSETTA*.md',
                        'theories/becoming/BREAKAGE-ATLAS*.md', BECOMING + '/becoming-verification.json',
                        LEAN + '/periphery-manifest.json', LEAN + '/*/*verification.json'),
+    'test_systemic_root_causes': (BECOMING + '/check_becoming.py', BECOMING + '/scratch_build.py',
+                                  LEAN + '/module_checker.py', LEAN + '/check_periphery.py',
+                                  LEAN + '/periphery-manifest.json',
+                                  LEAN + '/universal-ethics/generative-capacity/check.py',
+                                  'experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/situated-recovery/fetch_sources.py'),
 }
 TEST_DERIVED = {'test_featured_results': 'timed_paths', 'test_registry': 'registry_sources', 'test_schema2': 'draft_paths',
                 'test_review_packet': 'review_reads'}
@@ -346,7 +351,7 @@ class Step:
 
 STEPS: tuple[Step, ...] = (
     Step('core run', f'python3 -B tools/research/gate.py hold -- python3 -B {BECOMING}/check_becoming.py', (LEAN + '/**',),
-         'commit its receipt and run folder; a record bound to a changed Lean file fails the strict check until then'),
+         'keep run logs outside git (BECOMING_OUT / ~/.cache/becoming-lean/runs) and commit only the named receipt; a record bound to a changed Lean file fails the strict check until then'),
     Step('shared laws', 'python3 -B tools/research/gate.py hold -- python3 -B tools/research/shared_laws.py',
          (LEAN + '/**', 'theories/becoming/results/completion/COVERAGE.json',
           '_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/**',
@@ -1116,6 +1121,11 @@ def run(base='main', full=False, fresh=False, only=None, checks=CHECKS, train=()
     if unclean and keep_passes:
         return 1, {'errors': ['the tree has uncommitted or untracked files; commit them or move them aside, so a pass '
                               'belongs to one tree'] + unclean[:20]}
+    from tools.research import artifacts_policy
+    art_res = artifacts_policy.check_range(ROOT, f'{base}..HEAD', grandfather_ref=base)
+    if not art_res['ok']:
+        return 1, {'errors': [f"artifact admission policy rejected {art_res['violation_count']} introduced object(s) in {base}..HEAD"],
+                   'artifacts': art_res}
     planned = plan(base, checks, train)
     if planned['stale_rules']:
         return 1, {'errors': ['a rule names what the tree lacks; fix the rule (GATE.md §3.1)'] + planned['stale_rules']}
@@ -1326,7 +1336,12 @@ def push(tip='HEAD', base=None) -> tuple[int, dict]:
                                                       if any(l.startswith('not a fast-forward') for l in lines) else {})
     unacked = [b for b in binaries if b not in ack]
     large_unacked = [f for f in large if f not in ack and f not in receipts]
-    code = 0 if run_.returncode == 0 or (not other and not unacked and not large_unacked) else 1
+    # Fail closed: if push_screen.sh exited nonzero without reporting recognized binary/large
+    # findings (e.g. script error, missing binary, or unexpected output), never convert to pass.
+    recognized_findings = bool(binaries or large or other)
+    if run_.returncode != 0 and not recognized_findings:
+        other = {'push_screen_error': lines or [f'push_screen.sh exited with code {run_.returncode}']}
+    code = 0 if run_.returncode == 0 or (recognized_findings and not other and not unacked and not large_unacked) else 1
     return code, {'base': base[:12], 'tip': git('rev-parse', '--short', tip).strip(), 'screen': lines,
                   'binaries_acknowledged': sorted(set(binaries) & ack), 'binaries_to_look_at': unacked,
                   'core_receipts_passed': receipts, 'large_acknowledged': sorted(set(large) & ack - set(receipts)),

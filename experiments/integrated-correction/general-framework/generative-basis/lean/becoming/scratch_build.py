@@ -23,6 +23,8 @@ and the environment audit and the controls run only in the checker. Writes only 
 TREE/.build and the cache.
 """
 from datetime import datetime, timezone
+import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -40,23 +42,73 @@ TIMEOUT = int(os.environ.get("LEAN_TIMEOUT", "1800"))
 
 
 def overlay(tree):
-    """The modules in TREE by name, read from their paths below it."""
+    """The modules in TREE by name, read from their paths below it (skipping hidden/.build dirs)."""
     found = {}
-    for path in sorted(tree.rglob("*.lean")):
-        relative = path.relative_to(tree)
-        if not any(part.startswith(".") for part in relative.parts):
+    for root, dirs, files in os.walk(tree):
+        dirs[:] = sorted(d for d in dirs if not d.startswith("."))
+        for fname in sorted(files):
+            if not fname.endswith(".lean"):
+                continue
+            path = Path(root) / fname
+            relative = path.relative_to(tree)
             found[".".join(relative.with_suffix("").parts)] = path
     return found
 
 
-def main():
-    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
-        print(__doc__)
+def _default_build_dir(tree: Path) -> Path:
+    """Place scratch .olean/driver products in external cache rather than polluting working trees."""
+    digest = hashlib.sha256(str(tree).encode("utf-8")).hexdigest()[:16]
+    return cb.CACHE / "scratch" / f"{tree.name}-{digest}"
+
+
+def _parse_args(argv):
+    parser = argparse.ArgumentParser(
+        description="Build changed or new Becoming modules in scratch, sharing check_becoming's step cache.",
+    )
+    parser.add_argument("--tree", dest="tree_flag", help="Existing overlay directory containing .lean files")
+    parser.add_argument("--build-dir", dest="build_dir", help="Explicit build output directory (default: external cache)")
+    parser.add_argument("--module", dest="modules_flag", action="append", default=[], help="Module name to build (repeatable)")
+    parser.add_argument("positional", nargs="*", help="Legacy positional form: TREE [MODULE ...]")
+    args = parser.parse_args(argv)
+    if args.tree_flag is not None:
+        tree_raw = args.tree_flag
+        modules = list(args.modules_flag) + list(args.positional)
+    else:
+        if not args.positional:
+            parser.error("supply an existing overlay directory via --tree DIR or positional TREE")
+        tree_raw = args.positional[0]
+        modules = list(args.modules_flag) + list(args.positional[1:])
+    return tree_raw, modules, args.build_dir
+
+
+def main(argv=None):
+    tree_raw, req_modules, build_dir_arg = _parse_args(sys.argv[1:] if argv is None else argv)
+    tree = Path(tree_raw).expanduser().resolve()
+    if not tree.is_dir():
+        print(
+            json.dumps(
+                {
+                    "error": f"overlay tree does not exist or is not a directory: {tree_raw}",
+                    "resolved_tree": str(tree),
+                },
+                ensure_ascii=False,
+                indent=2,
+            ),
+            file=sys.stderr,
+        )
         return 2
-    tree = Path(sys.argv[1]).resolve()
     mine = overlay(tree)
-    targets = sys.argv[2:] or sorted(mine)
-    assert targets, ("no modules to build in", str(tree))
+    targets = req_modules or sorted(mine)
+    if not targets:
+        print(
+            json.dumps(
+                {"error": "no modules to build in overlay tree", "tree": str(tree)},
+                ensure_ascii=False,
+                indent=2,
+            ),
+            file=sys.stderr,
+        )
+        return 2
     index = cb.module_index()
     for name, path in mine.items():
         index[name] = [path]
@@ -67,10 +119,10 @@ def main():
     tc = getattr(cb, "TOOLCHAIN", cb.audit_support.TOOLCHAIN)
     context = [tc, cb.audit_support.digest(binary.read_bytes())]
     keys = cb.module_keys(context, sources, order)
-    build = tree / ".build"
+    build = Path(build_dir_arg).expanduser().resolve() if build_dir_arg else _default_build_dir(tree)
     origin = {"utc": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ"),
               "retained": "scratch build, not retained: " + str(tree)}
-    report = {"tree": str(tree), "modules": len(order), "ran": [], "reused": 0, "unclean": [], "audits": {},
+    report = {"tree": str(tree), "build_dir": str(build), "modules": len(order), "ran": [], "reused": 0, "unclean": [], "audits": {},
               "seconds": {}}
     registries = {name: cb.declarations(sources[name]) for name in targets}
     # Named modules the checker's core closure holds (with TREE's modules in place) are compiled from the
@@ -121,6 +173,7 @@ def main():
     if "failed" in report:
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return 1
+    missing_audits = []
     for name in targets:
         registry, output = registries[name], outputs["audit " + name]
         axioms = {}
@@ -129,11 +182,19 @@ def main():
             if "'" + full + "' does not depend on any axioms" in output:
                 continue
             match = re.search(r"'" + re.escape(full) + r"' depends on axioms:\s*\[([^]]*)\]", output)
-            axioms[full] = [a.strip() for a in match[1].split(",") if a.strip()] if match else ["not reported"]
+            if match:
+                axioms[full] = [a.strip() for a in match[1].split(",") if a.strip()]
+            else:
+                axioms[full] = ["not reported"]
+                missing_audits.append(full)
         report["audits"][name] = {
             "theorems": sum(item["kind"] == "theorem" for item in registry),
             "declarations": len(registry), "with_axioms": axioms}
+    if missing_audits:
+        report["missing_audits"] = missing_audits
     print(json.dumps(report, ensure_ascii=False, indent=2))
+    if report["unclean"] or missing_audits:
+        return 1
     return 0
 
 

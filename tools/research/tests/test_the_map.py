@@ -251,7 +251,8 @@ class RepositoryTests(unittest.TestCase):
         if cls.archived:
             return
         loaded, errors = the_map.load()
-        assert not errors, errors
+        if errors:
+            raise AssertionError(errors)
         cls.web, cls.cards, cls.cases, cls.dyn, cls.ledger, cls.folders = loaded
         cls.model = the_map.join(cls.web, cls.cards, cls.cases, cls.dyn, cls.ledger)
         cls.pages, cls.errors = the_map.render()

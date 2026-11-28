@@ -853,9 +853,7 @@ def main(argv: list[str] | None = None) -> None:
         receipt["error"] = str(error)
         raise
     finally:
-        serialized = json.dumps(receipt, indent=2, ensure_ascii=False) + "\n"
-        (retained / "verification.json").write_text(serialized, encoding="utf-8")
-        receipt_path.write_text(serialized, encoding="utf-8")
+        core.publish_receipt(receipt_path, retained, receipt)
 
     per_mod_axioms = {
         r["module"]: sorted({a for aa in r["axiom_dependencies"].values() for a in aa})

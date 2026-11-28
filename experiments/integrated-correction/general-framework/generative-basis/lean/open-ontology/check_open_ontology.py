@@ -736,7 +736,8 @@ def run_verification(with_tampers: bool = False) -> dict:
     registries = scan_package_sources(sources)
 
     utc = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
-    retained_run_dir = RETAINED_DIR / utc
+    out_receipt, out_runs = core.output_paths(RECEIPT_FILE, RETAINED_DIR)
+    retained_run_dir = out_runs / utc
     retained_run_dir.mkdir(parents=True, exist_ok=False)
 
     t_start = time.monotonic()
@@ -858,8 +859,14 @@ def run_verification(with_tampers: bool = False) -> dict:
                         encoding="utf-8",
                     )
                 tampers_checked = True
-    except Exception:
-        shutil.rmtree(retained_run_dir, ignore_errors=True)
+    except Exception as exc:
+        failed_receipt = {
+            "status": "failed",
+            "utc": utc,
+            "target_module": TARGET_MODULE,
+            "error": str(exc),
+        }
+        core.publish_receipt(out_receipt, retained_run_dir, failed_receipt)
         raise
 
     post_sha = {name: sha256_file(paths[name]) for name in order}
@@ -882,13 +889,18 @@ def run_verification(with_tampers: bool = False) -> dict:
         if p.is_file()
     }
 
+    retained_label = (
+        str(retained_run_dir.relative_to(PACKAGE_DIR))
+        if PACKAGE_DIR in retained_run_dir.parents
+        else str(retained_run_dir)
+    )
     receipt = {
         "status": "passed",
         "utc": utc,
         "toolchain": TOOLCHAIN,
         "mathlib_revision": DEFAULT_MATHLIB_REVISION,
         "python_optimize": bool(sys.flags.optimize),
-        "retained_run": str(retained_run_dir.relative_to(PACKAGE_DIR)),
+        "retained_run": retained_label,
         "target_module": TARGET_MODULE,
         "bridge_module": BRIDGE_MODULE,
         "package_modules": list(PACKAGE_MODULES),
@@ -916,7 +928,7 @@ def run_verification(with_tampers: bool = False) -> dict:
         "elapsed_seconds": round(time.monotonic() - t_start, 3),
         "artifact_sha256": artifact_sha,
     }
-    RECEIPT_FILE.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    core.publish_receipt(out_receipt, retained_run_dir, receipt)
     return receipt
 
 

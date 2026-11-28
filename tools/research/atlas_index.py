@@ -693,36 +693,79 @@ def render(records, atlas_json: str | None, graph_json: str | None) -> tuple[dic
     return {REPORT: body}, []
 
 
+def _is_owned_atlas_db(path: Path) -> bool:
+    """True only if `path` is a readable SQLite database created by atlas_index."""
+    try:
+        with sqlite3.connect(f'file:{path}?mode=ro', uri=True) as conn:
+            tables = {
+                row[0] for row in conn.execute(
+                    "SELECT name FROM sqlite_master WHERE type = 'table'"
+                ).fetchall()
+            }
+        return {'records', 'dynamics'}.issubset(tables)
+    except sqlite3.Error:
+        return False
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--db', default=DB, help=f'where to write the index (default {DB}, which the repository ignores)')
+    ap.add_argument('--db', default=None, help=f'where to write the index (default {DB} when building; :memory: under --check)')
     ap.add_argument('--sql', help='run one query on the index after building it, and print its rows')
     ap.add_argument('--check', action='store_true', help='compare the page with the committed file as well')
     a = ap.parse_args(argv)
     started = time.monotonic()
     src = load()
-    path = Path(a.db) if Path(a.db).is_absolute() else ROOT / a.db
-    path.parent.mkdir(parents=True, exist_ok=True)
-    if path.exists():
-        path.unlink()
-    conn = sqlite3.connect(path)
-    build(conn, src, full=True)
-    m = measure(conn)
-    body = page(m, src['atlas'], src['families'])
-    summary = {'db': str(path), 'seconds': round(time.monotonic() - started, 1),
-               'tables': {t: _one(conn, f'SELECT count(*) FROM "{t}"') for (t,) in
-                          _all(conn, "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'text_fts_%' ORDER BY name")},
-               'exits_naming_a_destination': m['exits_to_dynamic'] + m['exits_to_text'],
-               'exits_naming_a_destination_with_no_law': m['exits_named_without_law'], 'exits': m['exits'],
-               'tests_joined_to_records': {'exact': m['tests_record_exact'], 'shared_folder': m['tests_record_ambiguous'],
-                                           'mention_only': m['tests_record_mention_only'], 'none': m['tests_record_none']},
-               'crosswalk_targets_resolved': m['targets_record'] + m['targets_home_only'], 'crosswalk_targets': m['targets'],
-               'uncited_live_theorems': m['uncited'], 'live_theorems': m['live_theorems']}
-    if a.check:
-        summary['page_differs'] = not (ROOT / REPORT).is_file() or (ROOT / REPORT).read_text() != body
-    if a.sql:
-        summary['rows'] = [list(r) for r in conn.execute(a.sql).fetchall()]
+    use_memory = a.check and a.db is None
+    if use_memory:
+        db_label = ':memory:'
+        conn = sqlite3.connect(':memory:')
+        tmp_path = None
+        target_path = None
+    else:
+        raw_db = a.db if a.db is not None else DB
+        target_path = Path(raw_db) if Path(raw_db).is_absolute() else ROOT / raw_db
+        if a.check:
+            # Never overwrite or unlink a user-supplied --db path during --check.
+            db_label = ':memory:'
+            conn = sqlite3.connect(':memory:')
+            tmp_path = None
+            target_path = None
+        else:
+            if target_path.exists() and (target_path.is_dir() or not _is_owned_atlas_db(target_path)):
+                raise RuntimeError(
+                    f'refusing to overwrite non-atlas-index target: {target_path}'
+                )
+            target_path.parent.mkdir(parents=True, exist_ok=True)
+            tmp_path = target_path.with_name(f'.{target_path.name}.{os.getpid()}.tmp')
+            if tmp_path.exists():
+                tmp_path.unlink()
+            db_label = str(target_path)
+            conn = sqlite3.connect(tmp_path)
+    try:
+        build(conn, src, full=True)
+        m = measure(conn)
+        body = page(m, src['atlas'], src['families'])
+        summary = {'db': db_label, 'seconds': round(time.monotonic() - started, 1),
+                   'tables': {t: _one(conn, f'SELECT count(*) FROM "{t}"') for (t,) in
+                              _all(conn, "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'text_fts_%' ORDER BY name")},
+                   'exits_naming_a_destination': m['exits_to_dynamic'] + m['exits_to_text'],
+                   'exits_naming_a_destination_with_no_law': m['exits_named_without_law'], 'exits': m['exits'],
+                   'tests_joined_to_records': {'exact': m['tests_record_exact'], 'shared_folder': m['tests_record_ambiguous'],
+                                               'mention_only': m['tests_record_mention_only'], 'none': m['tests_record_none']},
+                   'crosswalk_targets_resolved': m['targets_record'] + m['targets_home_only'], 'crosswalk_targets': m['targets'],
+                   'uncited_live_theorems': m['uncited'], 'live_theorems': m['live_theorems']}
+        if a.check:
+            summary['page_differs'] = not (ROOT / REPORT).is_file() or (ROOT / REPORT).read_text() != body
+        if a.sql:
+            summary['rows'] = [list(r) for r in conn.execute(a.sql).fetchall()]
+    except Exception:
+        conn.close()
+        if tmp_path is not None and tmp_path.exists():
+            tmp_path.unlink()
+        raise
     conn.close()
+    if tmp_path is not None and target_path is not None:
+        os.replace(tmp_path, target_path)
     print(json.dumps(summary, ensure_ascii=False, indent=1))
     return 1 if summary.get('page_differs') else 0
 

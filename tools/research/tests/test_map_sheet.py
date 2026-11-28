@@ -248,7 +248,8 @@ class RepositoryTests(unittest.TestCase):
         if cls.archived:
             return
         (cls.d, cls.dyn, cls.tests), errs = map_sheet.load()
-        assert not errs, errs
+        if errs:
+            raise AssertionError(errs)
         cls.m = map_sheet.build(cls.d); cls.m['dyn_names'] = cls.dyn; cls.m['totals'] = map_sheet.totals()
         cls.pages, cls.errors = map_sheet.render()
 

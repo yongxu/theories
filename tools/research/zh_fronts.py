@@ -162,8 +162,9 @@ def editions(root: Path = ROOT) -> tuple[dict, list[str]]:
     path = root / EDITIONS
     try:
         held = json.loads(path.read_text(encoding='utf-8'))['editions']
-        assert isinstance(held, dict)
-    except (OSError, ValueError, KeyError, TypeError, AssertionError) as e:
+        if not isinstance(held, dict):
+            raise TypeError(f'expected dict for editions, got {type(held).__name__}')
+    except (OSError, ValueError, KeyError, TypeError) as e:
         return {}, [f'zh fronts: {EDITIONS} is not a JSON object with "editions": {e!r}']
     errors = [f'zh fronts: {EDITIONS} has no entry for {p}' for p in tracked() if p not in held]
     errors += [f'zh fronts: {EDITIONS} names a file that is no translated front: {p}' for p in held if p not in tracked()]

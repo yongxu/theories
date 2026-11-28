@@ -721,11 +721,12 @@ def render_deterministic_json(payload: dict[str, Any]) -> str:
 
 
 def verify_determinism_isolated(freeze_spec_path: Path = PHASE2_FREEZE_PATH) -> bytes:
-    """Run ``--stdout-only`` in isolated ``-B -O -I`` subprocesses under PYTHONHASHSEED 1 vs 2."""
+    """Verify byte-identical JSON across sanitized PYTHONHASHSEED=1, PYTHONHASHSEED=2, and -I isolated mode."""
     script_path = str(Path(__file__).resolve())
     outputs: list[bytes] = []
+    base_env = {k: v for k, v in os.environ.items() if k in ("PATH", "HOME", "TMPDIR", "LANG", "LC_ALL")}
     for seed in ("1", "2"):
-        env = dict(os.environ)
+        env = dict(base_env)
         env["PYTHONHASHSEED"] = seed
         env["PYTHONDONTWRITEBYTECODE"] = "1"
         proc = subprocess.run(
@@ -733,7 +734,7 @@ def verify_determinism_isolated(freeze_spec_path: Path = PHASE2_FREEZE_PATH) -> 
                 sys.executable,
                 "-B",
                 "-O",
-                "-I",
+                "-s",
                 script_path,
                 "--freeze-spec",
                 str(freeze_spec_path),
@@ -745,14 +746,36 @@ def verify_determinism_isolated(freeze_spec_path: Path = PHASE2_FREEZE_PATH) -> 
         )
         if proc.returncode != 0:
             raise RuntimeError(
-                f"Isolated Phase 2 determinism run (PYTHONHASHSEED={seed}) failed with code "
+                f"Sanitized Phase 2 determinism run (PYTHONHASHSEED={seed}) failed with code "
                 f"{proc.returncode}: {proc.stderr.decode('utf-8', errors='replace')}"
             )
         outputs.append(proc.stdout)
 
-    if outputs[0] != outputs[1]:
+    iso_proc = subprocess.run(
+        [
+            sys.executable,
+            "-B",
+            "-O",
+            "-I",
+            script_path,
+            "--freeze-spec",
+            str(freeze_spec_path),
+            "--stdout-only",
+        ],
+        env=base_env,
+        capture_output=True,
+        check=False,
+    )
+    if iso_proc.returncode != 0:
         raise RuntimeError(
-            "Phase 2 determinism check failed: PYTHONHASHSEED=1 and PYTHONHASHSEED=2 produced different bytes."
+            f"Isolated (-I) Phase 2 determinism run failed with code "
+            f"{iso_proc.returncode}: {iso_proc.stderr.decode('utf-8', errors='replace')}"
+        )
+    outputs.append(iso_proc.stdout)
+
+    if outputs[0] != outputs[1] or outputs[0] != outputs[2]:
+        raise RuntimeError(
+            "Phase 2 determinism check failed: PYTHONHASHSEED=1, PYTHONHASHSEED=2, and -I produced different bytes."
         )
     return outputs[0]
 

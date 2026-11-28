@@ -669,9 +669,7 @@ def run_module_check(
         receipt["error"] = str(error)
         raise
     finally:
-        serialized = json.dumps(receipt, indent=2, ensure_ascii=False) + "\n"
-        (retained / "verification.json").write_text(serialized, encoding="utf-8")
-        out_receipt.write_text(serialized, encoding="utf-8")
+        core.publish_receipt(out_receipt, retained, receipt)
 
     summary = {
         "status": receipt["status"],
