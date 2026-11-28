@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [中文](ONE-PAGE.zh.md) · **Read** · [One page](ONE-PAGE.md) · [The theory](THE-THEORY-OF-BECOMING.md) · [Chapters](chapters/README.md) · [Uses](USES.md) · **Check** · [Tests](../../TESTS.md) · [Results](../../RESULTS.md) · [Proofs](../../MAP.md#check-the-proofs-yourself) · [Open questions](../../OPEN-QUESTIONS.md) · [Reviewers](review/README.md) · **See** · [Atlas](results/atlas/ATLAS.md) · [Graph](results/THEORY-GRAPH.md) · [Connections](results/atlas/CROSSWALK.md) · [How it grew](../LINEAGE.md) · [Glossary](../../GLOSSARY.md) · [Where everything is](../../MAP.md)
 
-[Canonical map](CANONICAL-MAP.md) · [Map of Wisdom](THE-MAP-OF-WISDOM.md) · [Daoli Rosetta](DAOLI-ROSETTA.md) · [Lenses](LENSES.md) · [Alignment foundation](ALIGNMENT-FOUNDATION.md) · [1-hour audit guide](HUMAN-AUDIT-GUIDE.md) · [Guarded runtime](../../experiments/guarded-alignment-runtime/README.md) · [Neural stress lab](../../experiments/neural-alignment-stress-lab/RESULTS.md)
+[Formal kernel](KERNEL.md) · [Wisdom kernel](WISDOM-KERNEL.md) · [Canonical map](CANONICAL-MAP.md) · [Map of Wisdom](THE-MAP-OF-WISDOM.md) · [Daoli Rosetta](DAOLI-ROSETTA.md) · [Alignment foundation](ALIGNMENT-FOUNDATION.md) · [1-hour audit guide](HUMAN-AUDIT-GUIDE.md) · [Guarded runtime](../../experiments/guarded-alignment-runtime/README.md) · [Neural stress lab](../../experiments/neural-alignment-stress-lab/RESULTS.md)
 
 *Sixteen to twenty minutes to read. A shorter route: **What it is**, **One case**, the table and **The ethics** (eight to ten minutes). Next: [the canonical map](CANONICAL-MAP.md#quick-tour) (five-to-seven-minute tour), or [the overview](THE-THEORY-OF-BECOMING.md) (eighty-nine to a hundred and fifteen minutes).*
 

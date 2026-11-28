@@ -57,6 +57,18 @@ QOL_MODULES = [
     "QuantumOperatorLayer.EvaluativeFirewallBridge",
     "QuantumOperatorLayer",
 ]
+OPERATIONAL_SPACE_ROOT = LEAN_ROOT / "operational-space"
+OPERATIONAL_SPACE_MODULES = [
+    "OperationalSpace.Base",
+    "OperationalSpace.Classicality",
+    "OperationalSpace.DonskerVaradhan",
+    "OperationalSpace.WillemsDissipative",
+    "OperationalSpace.PureMarginalFactorization",
+    "OperationalSpace.Models.ClassicalL2",
+    "OperationalSpace.Models.QuantumL3",
+    "OperationalSpace.PeriodicTable",
+    "OperationalSpace",
+]
 RECEIPT = HERE / "universal-kernel-verification.json"
 RETAINED = HERE / "universal-kernel-checks"
 TOOLCHAIN = mc.TOOLCHAIN
@@ -67,16 +79,19 @@ STANDARD_AXIOMS = mc.STANDARD_AXIOMS
 TIMEOUT = int(os.environ.get("LEAN_TIMEOUT", "900"))
 
 SCOPE = (
-    "UniversalKernel (Tier 0b, downward-inverted onto L0): substrate-independent AdmissibleMap, "
-    "Distinguishability -> L0 QuasiDist over realOrderedScale, IsNonExpansiveDPI / IsContractiveMap "
-    "(dpi_id / dpi_comp / dpi_iter derived as 1-line corollaries of 0-axiom Becoming.Viability), "
-    "constructive ContractiveTube -> Becoming.Viability.ScaleTube -> Becoming.Viability.Certificate "
-    "derivation, L3 SubalgebraBoundary commutant-drain viability split & widening calling Tier 0a "
-    "Becoming.agree_refutes_factorizing_cert and Becoming.widening_heals_pair_breaks_agree, standalone "
-    "MetaethicalFirewallWitness grounded in Becoming.dynamicsLaw_cannot_entail_unrestricted, "
-    "four separated Tier +1 predicates (JointPOVMCompatiblePair, ProjectiveNonDisturbing, "
-    "UniversalBellLocality, UniversalBroadcastable with rational no-cloning separation), and "
-    "L1/L2/L3 instances including downward l2_kernel_tv_dpi_from_quantum."
+    "UniversalKernel (Tier 0b, downward-inverted onto Core Kernel II OperationalSpace & L0): "
+    "substrate-independent AdmissibleMap, Distinguishability -> L0 QuasiDist over realOrderedScale, "
+    "IsNonExpansiveDPI / IsContractiveMap (dpi_id / dpi_comp / dpi_iter derived directly from "
+    "OperationalSpace.Base and 0-axiom Becoming.Viability), constructive ContractiveTube -> "
+    "Becoming.Viability.ScaleTube -> Becoming.Viability.Certificate derivation, L3 SubalgebraBoundary "
+    "commutant-drain viability split & widening calling Tier 0a Becoming.agree_refutes_factorizing_cert "
+    "and Becoming.widening_heals_pair_breaks_agree, standalone MetaethicalFirewallWitness grounded in "
+    "Becoming.dynamicsLaw_cannot_entail_unrestricted, four separated Tier +1 predicates "
+    "(JointPOVMCompatiblePair, ProjectiveNonDisturbing, UniversalBellLocality, UniversalBroadcastable "
+    "with l3_no_universal_quantum_cloning derived downward from OperationalSpace.no_broadcasting_of_dist_expansion), "
+    "and L1/L2/L3 instances backed directly by OperationalSpace.Models.{ClassicalL2,QuantumL3} "
+    "(l2_kernel_tv_dpi_via_operational_space, compatibility wrapper l2_kernel_tv_dpi_from_quantum, "
+    "and l3_kraus_obeys_dpi)."
 )
 
 SCOPE_OPEN = re.compile(r"^\s*(namespace|section)\s+([^\s]+)")
@@ -142,7 +157,7 @@ def code_only(source: str) -> str:
 
 
 def module_index() -> dict[str, list[Path]]:
-    """Combine `lean/` module index with explicit `UniversalKernel.*` and `QuantumOperatorLayer.*` paths."""
+    """Combine `lean/` module index with explicit `UniversalKernel.*`, `QuantumOperatorLayer.*`, and `OperationalSpace.*` paths."""
     index = core.module_index()
     for mod in UNIVERSAL_MODULES:
         path = HERE / (mod.replace(".", "/") + ".lean")
@@ -151,6 +166,10 @@ def module_index() -> dict[str, list[Path]]:
     for mod in QOL_MODULES:
         path = QOL_ROOT / (mod.replace(".", "/") + ".lean")
         require(path.is_file(), ("Missing QuantumOperatorLayer module file", str(path)))
+        index[mod] = [path]
+    for mod in OPERATIONAL_SPACE_MODULES:
+        path = OPERATIONAL_SPACE_ROOT / (mod.replace(".", "/") + ".lean")
+        require(path.is_file(), ("Missing OperationalSpace module file", str(path)))
         index[mod] = [path]
     return index
 

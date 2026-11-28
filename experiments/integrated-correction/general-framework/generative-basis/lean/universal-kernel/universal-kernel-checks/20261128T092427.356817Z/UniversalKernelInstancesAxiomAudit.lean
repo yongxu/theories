@@ -1,0 +1,22 @@
+import UniversalKernel.Instances
+#print axioms UniversalKernel.discreteDistinguishability
+#print axioms UniversalKernel.l1_discrete_map_trivial_dpi
+#print axioms UniversalKernel.l1InvariantTube
+#print axioms UniversalKernel.l1_seamloop_factorizing_via_frame
+#print axioms UniversalKernel.l2FinDistMetric
+#print axioms UniversalKernel.l2FinKernelMap
+#print axioms UniversalKernel.l2_kernel_tv_dpi_via_operational_space
+#print axioms UniversalKernel.l2_kernel_tv_dpi_from_quantum
+#print axioms UniversalKernel.metricLaxContractiveTube
+#print axioms UniversalKernel.l3DensityMetric
+#print axioms UniversalKernel.l3KrausMap
+#print axioms UniversalKernel.l3_kraus_obeys_dpi
+#print axioms UniversalKernel.mixDensity
+#print axioms UniversalKernel.traceNormSplit_real_smul_le
+#print axioms UniversalKernel.l3_mixDensity_contractive
+#print axioms UniversalKernel.l3MixDensityContractiveTube
+#print axioms UniversalKernel.LocalSubalgebraAgree
+#print axioms UniversalKernel.quantumExpectGuard
+#print axioms UniversalKernel.WidenedSubalgebraAgree
+#print axioms UniversalKernel.l3_commutant_drain_viability_split
+#print axioms UniversalKernel.l3_commutant_widening_heals

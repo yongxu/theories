@@ -1,0 +1,66 @@
+ENV_CONST	ConstructiveSynthesis.Ville.treeProb_congr	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.crossed_congr_iff	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.anytime_ville_inequality	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.bernoulliDist	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.treeExp_add	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.treeExp_stopped_le	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.thresh_mul_indicator_le_stoppedWealth	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.stoppedWealth_cons	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.bernoulliBetFactor_nonneg	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.kt_bernoulli_eprocess_is_supermartingale	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.treeProb_mono	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.sharpVilleWealth_isNonnegSupermartingale	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.crossed_iff_exists_drop	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.bernoulliBetFactor	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.ktForecast	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.bernoulliBetFactor.match_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.Ville.kt_bernoulli_eprocess_anytime_valid	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.stoppedWealth_of_not_crossed	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.stoppedWealth_nonneg	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.bernoulliEProcess_nonneg	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.pathProb	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.treeExp_congr	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.stoppedWealth_step_of_crossed	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.ville_inequality_live	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.treeProb_nonneg	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.treeExp	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.sharpVilleWealth	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.treeProb	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.stoppedWealth_supermartingale_step	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.crossed_step_mono	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.stoppedWealth_step_of_not_crossed	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.countTrue	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.treeExp_nonneg	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.pathProb_nonneg	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.treeExp_le_of_additive_slack	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.bernoulliEProcess	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.bernoulliBetFactor_expected_le_one	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.treeExp_succ	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.treeExp_one	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.treeExp_le_of_additive_slack._simp_1_1	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.Ville.kt_jeffreys_eprocess_anytime_valid	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.bernoulliDist._proof_2	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.Ville.stoppedWealth	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.treeProb_crossed_mono_step	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.anytime_ville_inequality_sharp	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.crossed	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.treeProb_crossed_mono_horizon	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.treeProb_le_one	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.sharpVilleWealth_nonneg	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.bernoulliDist.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.Ville.treeExp_zero	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.stoppedWealth_isNonnegSupermartingale	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.treeExp_smul	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.treeExp_const	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.treeExp_const._simp_1_1	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.Ville.IsNonnegSupermartingale	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.crossed_of_ge	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.treeExp_le_of_supermartingale	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.ktForecast_bounds	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.sharpVilleWealth.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.Ville.bernoulliDist._proof_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.Ville.thresh_le_stoppedWealth_of_crossed	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.bernoulliEProcess_cons	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.anytime_ville_inequality_live	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.Ville.treeExp_mono	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_AUDIT_DONE COUNT=65

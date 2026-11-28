@@ -1,0 +1,78 @@
+'ConstructiveSynthesis.Ville.pathProb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.pathProb_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.treeExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.treeExp_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.treeExp_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.treeExp_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.treeExp_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.treeExp_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.treeExp_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.treeExp_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.treeExp_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.treeExp_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.treeProb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.treeProb_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.treeProb_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.treeProb_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.treeProb_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.crossed_step_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.crossed_of_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.crossed_iff_exists_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.crossed_congr_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.treeProb_crossed_mono_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.treeProb_crossed_mono_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.stoppedWealth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.stoppedWealth_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.stoppedWealth_of_not_crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.stoppedWealth_step_of_crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.stoppedWealth_step_of_not_crossed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.Ville.thresh_le_stoppedWealth_of_crossed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.Ville.stoppedWealth_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.thresh_mul_indicator_le_stoppedWealth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.Ville.IsNonnegSupermartingale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.stoppedWealth_supermartingale_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.Ville.stoppedWealth_isNonnegSupermartingale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.Ville.treeExp_le_of_additive_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.treeExp_le_of_supermartingale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.treeExp_stopped_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.ville_inequality_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.anytime_ville_inequality_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.anytime_ville_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.bernoulliDist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.sharpVilleWealth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.sharpVilleWealth_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.sharpVilleWealth_isNonnegSupermartingale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.Ville.anytime_ville_inequality_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.bernoulliBetFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.bernoulliBetFactor_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.bernoulliBetFactor_expected_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.Ville.bernoulliEProcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.bernoulliEProcess_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.bernoulliEProcess_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.kt_bernoulli_eprocess_is_supermartingale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.Ville.kt_bernoulli_eprocess_anytime_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.Ville.countTrue' does not depend on any axioms
+'ConstructiveSynthesis.Ville.ktForecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.ktForecast_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.Ville.kt_jeffreys_eprocess_anytime_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

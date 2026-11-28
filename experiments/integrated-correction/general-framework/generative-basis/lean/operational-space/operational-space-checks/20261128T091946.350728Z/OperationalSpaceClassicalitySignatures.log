@@ -1,0 +1,142 @@
+@OperationalSpace.Effect.ext : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  {B : OperationalSpace.BaseNormSpace V} {e₁ e₂ : OperationalSpace.Effect B}, e₁.form = e₂.form → e₁ = e₂
+@OperationalSpace.Effect.complement_form : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  {B : OperationalSpace.BaseNormSpace V} (e : OperationalSpace.Effect B), e.complement.form = B.unit - e.form
+@OperationalSpace.Effect.eval_bounds : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  {B : OperationalSpace.BaseNormSpace V} (e : OperationalSpace.Effect B) (s : OperationalSpace.State B),
+  0 ≤ e.eval s ∧ e.eval s ≤ 1
+@OperationalSpace.Effect.eval_complement : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  {B : OperationalSpace.BaseNormSpace V} (e : OperationalSpace.Effect B) (s : OperationalSpace.State B),
+  e.complement.eval s = 1 - e.eval s
+@OperationalSpace.Effect.eval_pullback : ∀ {V₁ : Type u_1} {V₂ : Type u_2} [inst : AddCommGroup V₁]
+  [inst_1 : Module ℝ V₁] [inst_2 : AddCommGroup V₂] [inst_3 : Module ℝ V₂] {B₁ : OperationalSpace.BaseNormSpace V₁}
+  {B₂ : OperationalSpace.BaseNormSpace V₂} (Φ : OperationalSpace.OperationalChannel B₁ B₂)
+  (e : OperationalSpace.Effect B₂) (s : OperationalSpace.State B₁),
+  (OperationalSpace.Effect.pullback Φ e).eval s = e.eval (Φ.applyState s)
+@OperationalSpace.Effect.signedForm_apply : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  {B : OperationalSpace.BaseNormSpace V} (e : OperationalSpace.Effect B) (x : V),
+  e.signedForm x = 2 * e.form x - B.unit x
+@OperationalSpace.Effect.abs_signedForm_on_pos : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  {B : OperationalSpace.BaseNormSpace V} (e : OperationalSpace.Effect B) {x : V}, B.Pos x → |e.signedForm x| ≤ B.unit x
+@OperationalSpace.Effect.abs_signedForm_state : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  {B : OperationalSpace.BaseNormSpace V} (e : OperationalSpace.Effect B) (s : OperationalSpace.State B),
+  |e.signedForm s.val| ≤ 1
+@OperationalSpace.abs_signed_effect_le_baseNorm : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  {B : OperationalSpace.BaseNormSpace V} (e : OperationalSpace.Effect B) (x : V),
+  |2 * e.form x - B.unit x| ≤ B.baseNorm x
+@OperationalSpace.abs_effect_diff_le_baseDist : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  {B : OperationalSpace.BaseNormSpace V} (e : OperationalSpace.Effect B) (ρ σ : OperationalSpace.State B),
+  |e.eval ρ - e.eval σ| ≤ B.baseDist ρ.val σ.val
+@OperationalSpace.jointEffectCompatible_symm : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  {B : OperationalSpace.BaseNormSpace V} {e f : OperationalSpace.Effect B},
+  OperationalSpace.JointEffectCompatible B e f → OperationalSpace.JointEffectCompatible B f e
+@OperationalSpace.jointEffectCompatible_self : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  {B : OperationalSpace.BaseNormSpace V} (e : OperationalSpace.Effect B), OperationalSpace.JointEffectCompatible B e e
+@OperationalSpace.jointEffectCompatible_complement : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  {B : OperationalSpace.BaseNormSpace V} (e : OperationalSpace.Effect B),
+  OperationalSpace.JointEffectCompatible B e e.complement
+@OperationalSpace.jointEffectCompatible_pullback : ∀ {V₁ : Type u_1} {V₂ : Type u_2} [inst : AddCommGroup V₁]
+  [inst_1 : Module ℝ V₁] [inst_2 : AddCommGroup V₂] [inst_3 : Module ℝ V₂] {B₁ : OperationalSpace.BaseNormSpace V₁}
+  {B₂ : OperationalSpace.BaseNormSpace V₂} (Φ : OperationalSpace.OperationalChannel B₁ B₂)
+  {e f : OperationalSpace.Effect B₂},
+  OperationalSpace.JointEffectCompatible B₂ e f →
+    OperationalSpace.JointEffectCompatible B₁ (OperationalSpace.Effect.pullback Φ e)
+      (OperationalSpace.Effect.pullback Φ f)
+@OperationalSpace.BaseNormSpace.pos_sum : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (B : OperationalSpace.BaseNormSpace V) {ι : Type u_2} (s : Finset ι) (f : ι → V),
+  (∀ i ∈ s, B.Pos (f i)) → B.Pos (∑ i ∈ s, f i)
+@OperationalSpace.OperationalInstrument.branchEffect_form : ∀ {V : Type u_1} [inst : AddCommGroup V]
+  [inst_1 : Module ℝ V] {B : OperationalSpace.BaseNormSpace V} {κ : Type u_2} [inst_2 : Fintype κ]
+  (I : OperationalSpace.OperationalInstrument B κ) (k : κ), (I.branchEffect k).form = B.unit ∘ₗ I.branch k
+@OperationalSpace.nonDisturbing_eval_eq_on_vec : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  {B : OperationalSpace.BaseNormSpace V} {κ : Type u_2} [inst_2 : Fintype κ]
+  {I : OperationalSpace.OperationalInstrument B κ},
+  OperationalSpace.InstrumentNonDisturbing B I →
+    ∀ (f : OperationalSpace.Effect B) (x : V), f.form (I.totalChannel.map x) = f.form x
+@OperationalSpace.jointEffectCompatible_of_nonDisturbing_binary : ∀ {V : Type u_1} [inst : AddCommGroup V]
+  [inst_1 : Module ℝ V] {B : OperationalSpace.BaseNormSpace V} {I : OperationalSpace.OperationalInstrument B Bool},
+  OperationalSpace.InstrumentNonDisturbing B I →
+    ∀ (f : OperationalSpace.Effect B), OperationalSpace.JointEffectCompatible B (I.branchEffect true) f
+@OperationalSpace.incompatible_implies_instrument_disturbs : ∀ {V : Type u_1} [inst : AddCommGroup V]
+  [inst_1 : Module ℝ V] {B : OperationalSpace.BaseNormSpace V} {I : OperationalSpace.OperationalInstrument B Bool}
+  {f : OperationalSpace.Effect B},
+  ¬OperationalSpace.JointEffectCompatible B (I.branchEffect true) f → ¬OperationalSpace.InstrumentNonDisturbing B I
+@OperationalSpace.BipartiteComposite.prodForm_sub_left : ∀ {V₁ : Type u_1} {V₂ : Type u_2} {V₁₂ : Type u_3}
+  [inst : AddCommGroup V₁] [inst_1 : Module ℝ V₁] [inst_2 : AddCommGroup V₂] [inst_3 : Module ℝ V₂]
+  [inst_4 : AddCommGroup V₁₂] [inst_5 : Module ℝ V₁₂] {B₁ : OperationalSpace.BaseNormSpace V₁}
+  {B₂ : OperationalSpace.BaseNormSpace V₂} {B₁₂ : OperationalSpace.BaseNormSpace V₁₂}
+  (C : OperationalSpace.BipartiteComposite B₁ B₂ B₁₂) (f₁ f₂ : V₁ →ₗ[ℝ] ℝ) (g : V₂ →ₗ[ℝ] ℝ) (x : V₁₂),
+  (C.prodForm (f₁ - f₂) g) x = (C.prodForm f₁ g) x - (C.prodForm f₂ g) x
+@OperationalSpace.BipartiteComposite.prodForm_sub_right : ∀ {V₁ : Type u_1} {V₂ : Type u_2} {V₁₂ : Type u_3}
+  [inst : AddCommGroup V₁] [inst_1 : Module ℝ V₁] [inst_2 : AddCommGroup V₂] [inst_3 : Module ℝ V₂]
+  [inst_4 : AddCommGroup V₁₂] [inst_5 : Module ℝ V₁₂] {B₁ : OperationalSpace.BaseNormSpace V₁}
+  {B₂ : OperationalSpace.BaseNormSpace V₂} {B₁₂ : OperationalSpace.BaseNormSpace V₁₂}
+  (C : OperationalSpace.BipartiteComposite B₁ B₂ B₁₂) (f : V₁ →ₗ[ℝ] ℝ) (g₁ g₂ : V₂ →ₗ[ℝ] ℝ) (x : V₁₂),
+  (C.prodForm f (g₁ - g₂)) x = (C.prodForm f g₁) x - (C.prodForm f g₂) x
+@OperationalSpace.BipartiteComposite.prodForm_signed_abs_le_unit : ∀ {V₁ : Type u_1} {V₂ : Type u_2} {V₁₂ : Type u_3}
+  [inst : AddCommGroup V₁] [inst_1 : Module ℝ V₁] [inst_2 : AddCommGroup V₂] [inst_3 : Module ℝ V₂]
+  [inst_4 : AddCommGroup V₁₂] [inst_5 : Module ℝ V₁₂] {B₁ : OperationalSpace.BaseNormSpace V₁}
+  {B₂ : OperationalSpace.BaseNormSpace V₂} {B₁₂ : OperationalSpace.BaseNormSpace V₁₂}
+  (C : OperationalSpace.BipartiteComposite B₁ B₂ B₁₂) (e : OperationalSpace.Effect B₁) (f : OperationalSpace.Effect B₂)
+  {x : V₁₂}, B₁₂.Pos x → |(C.prodForm e.signedForm f.signedForm) x| ≤ B₁₂.unit x
+@OperationalSpace.BipartiteComposite.prodForm_signed_abs_le_one : ∀ {V₁ : Type u_1} {V₂ : Type u_2} {V₁₂ : Type u_3}
+  [inst : AddCommGroup V₁] [inst_1 : Module ℝ V₁] [inst_2 : AddCommGroup V₂] [inst_3 : Module ℝ V₂]
+  [inst_4 : AddCommGroup V₁₂] [inst_5 : Module ℝ V₁₂] {B₁ : OperationalSpace.BaseNormSpace V₁}
+  {B₂ : OperationalSpace.BaseNormSpace V₂} {B₁₂ : OperationalSpace.BaseNormSpace V₁₂}
+  (C : OperationalSpace.BipartiteComposite B₁ B₂ B₁₂) (e : OperationalSpace.Effect B₁) (f : OperationalSpace.Effect B₂)
+  (s : OperationalSpace.State B₁₂), |(C.prodForm e.signedForm f.signedForm) s.val| ≤ 1
+@OperationalSpace.chsh_le_four : ∀ {V₁ : Type u_1} {V₂ : Type u_2} {V₁₂ : Type u_3} [inst : AddCommGroup V₁]
+  [inst_1 : Module ℝ V₁] [inst_2 : AddCommGroup V₂] [inst_3 : Module ℝ V₂] [inst_4 : AddCommGroup V₁₂]
+  [inst_5 : Module ℝ V₁₂] {B₁ : OperationalSpace.BaseNormSpace V₁} {B₂ : OperationalSpace.BaseNormSpace V₂}
+  {B₁₂ : OperationalSpace.BaseNormSpace V₁₂} (C : OperationalSpace.BipartiteComposite B₁ B₂ B₁₂)
+  (a₀ a₁ : OperationalSpace.Effect B₁) (b₀ b₁ : OperationalSpace.Effect B₂) (s : OperationalSpace.State B₁₂),
+  |C.chshValue a₀ a₁ b₀ b₁ s| ≤ 4
+@OperationalSpace.abs_chsh_four_le_two : ∀ {x₀ x₁ y₀ y₁ : ℝ},
+  |x₀| ≤ 1 → |x₁| ≤ 1 → |y₀| ≤ 1 → |y₁| ≤ 1 → |x₀ * y₀ + x₀ * y₁ + x₁ * y₀ - x₁ * y₁| ≤ 2
+@OperationalSpace.chsh_le_two_of_product_state : ∀ {V₁ : Type u_1} {V₂ : Type u_2} {V₁₂ : Type u_3}
+  [inst : AddCommGroup V₁] [inst_1 : Module ℝ V₁] [inst_2 : AddCommGroup V₂] [inst_3 : Module ℝ V₂]
+  [inst_4 : AddCommGroup V₁₂] [inst_5 : Module ℝ V₁₂] {B₁ : OperationalSpace.BaseNormSpace V₁}
+  {B₂ : OperationalSpace.BaseNormSpace V₂} {B₁₂ : OperationalSpace.BaseNormSpace V₁₂}
+  (C : OperationalSpace.BipartiteComposite B₁ B₂ B₁₂) (s₁ : OperationalSpace.State B₁) (s₂ : OperationalSpace.State B₂)
+  (a₀ a₁ : OperationalSpace.Effect B₁) (b₀ b₁ : OperationalSpace.Effect B₂),
+  |C.chshValue a₀ a₁ b₀ b₁ (C.prodState s₁ s₂)| ≤ 2
+@OperationalSpace.chsh_le_two_of_convex_product : ∀ {V₁ : Type u_1} {V₂ : Type u_2} {V₁₂ : Type u_3}
+  [inst : AddCommGroup V₁] [inst_1 : Module ℝ V₁] [inst_2 : AddCommGroup V₂] [inst_3 : Module ℝ V₂]
+  [inst_4 : AddCommGroup V₁₂] [inst_5 : Module ℝ V₁₂] {B₁ : OperationalSpace.BaseNormSpace V₁}
+  {B₂ : OperationalSpace.BaseNormSpace V₂} {B₁₂ : OperationalSpace.BaseNormSpace V₁₂}
+  (C : OperationalSpace.BipartiteComposite B₁ B₂ B₁₂) {ι : Type u_4} [inst_6 : Fintype ι] (w : ι → ℝ),
+  (∀ (i : ι), 0 ≤ w i) →
+    ∑ i, w i = 1 →
+      ∀ (s₁ : ι → OperationalSpace.State B₁) (s₂ : ι → OperationalSpace.State B₂) (s : OperationalSpace.State B₁₂),
+        s.val = ∑ i, w i • (C.prodState (s₁ i) (s₂ i)).val →
+          ∀ (a₀ a₁ : OperationalSpace.Effect B₁) (b₀ b₁ : OperationalSpace.Effect B₂), |C.chshValue a₀ a₁ b₀ b₁ s| ≤ 2
+@OperationalSpace.chsh_le_two_of_separable : ∀ {V₁ : Type u_1} {V₂ : Type u_2} {V₁₂ : Type u_3} [inst : AddCommGroup V₁]
+  [inst_1 : Module ℝ V₁] [inst_2 : AddCommGroup V₂] [inst_3 : Module ℝ V₂] [inst_4 : AddCommGroup V₁₂]
+  [inst_5 : Module ℝ V₁₂] {B₁ : OperationalSpace.BaseNormSpace V₁} {B₂ : OperationalSpace.BaseNormSpace V₂}
+  {B₁₂ : OperationalSpace.BaseNormSpace V₁₂} (C : OperationalSpace.BipartiteComposite B₁ B₂ B₁₂),
+  OperationalSpace.CHSHBounded C (OperationalSpace.IsSeparableState C)
+@OperationalSpace.chsh_le_two_of_mixState : ∀ {V₁ : Type u_1} {V₂ : Type u_2} {V₁₂ : Type u_3} [inst : AddCommGroup V₁]
+  [inst_1 : Module ℝ V₁] [inst_2 : AddCommGroup V₂] [inst_3 : Module ℝ V₂] [inst_4 : AddCommGroup V₁₂]
+  [inst_5 : Module ℝ V₁₂] {B₁ : OperationalSpace.BaseNormSpace V₁} {B₂ : OperationalSpace.BaseNormSpace V₂}
+  {B₁₂ : OperationalSpace.BaseNormSpace V₁₂} (C : OperationalSpace.BipartiteComposite B₁ B₂ B₁₂) (lam : ℝ)
+  (h0 : 0 ≤ lam) (h1 : lam ≤ 1) {ρ σ : OperationalSpace.State B₁₂} {a₀ a₁ : OperationalSpace.Effect B₁}
+  {b₀ b₁ : OperationalSpace.Effect B₂},
+  |C.chshValue a₀ a₁ b₀ b₁ ρ| ≤ 2 →
+    |C.chshValue a₀ a₁ b₀ b₁ σ| ≤ 2 → |C.chshValue a₀ a₁ b₀ b₁ (OperationalSpace.mixState lam h0 h1 ρ σ)| ≤ 2
+@OperationalSpace.no_cloning_of_product_dist_expansion : ∀ {V : Type u_1} {V₂ : Type u_2} [inst : AddCommGroup V]
+  [inst_1 : Module ℝ V] [inst_2 : AddCommGroup V₂] [inst_3 : Module ℝ V₂] {B : OperationalSpace.BaseNormSpace V}
+  {B₂ : OperationalSpace.BaseNormSpace V₂} (C : OperationalSpace.BipartiteComposite B B B₂)
+  (Φ : OperationalSpace.OperationalChannel B B₂) {s₁ s₂ : OperationalSpace.State B},
+  B.baseDist s₁.val s₂.val < B₂.baseDist (C.prodState s₁ s₁).val (C.prodState s₂ s₂).val →
+    ¬(Φ.applyState s₁ = C.prodState s₁ s₁ ∧ Φ.applyState s₂ = C.prodState s₂ s₂)
+@OperationalSpace.no_broadcasting_of_dist_expansion : ∀ {V : Type u_1} {V₂ : Type u_2} [inst : AddCommGroup V]
+  [inst_1 : Module ℝ V] [inst_2 : AddCommGroup V₂] [inst_3 : Module ℝ V₂] {B : OperationalSpace.BaseNormSpace V}
+  {B₂ : OperationalSpace.BaseNormSpace V₂} (C : OperationalSpace.BipartiteComposite B B B₂)
+  (Fam : OperationalSpace.State B → Prop) (Φ : OperationalSpace.OperationalChannel B B₂)
+  {s₁ s₂ : OperationalSpace.State B},
+  Fam s₁ →
+    Fam s₂ →
+      OperationalSpace.UniqueProductMarginal C s₁ →
+        OperationalSpace.UniqueProductMarginal C s₂ →
+          B.baseDist s₁.val s₂.val < B₂.baseDist (C.prodState s₁ s₁).val (C.prodState s₂ s₂).val →
+            ¬OperationalSpace.StateBroadcastable C Fam Φ

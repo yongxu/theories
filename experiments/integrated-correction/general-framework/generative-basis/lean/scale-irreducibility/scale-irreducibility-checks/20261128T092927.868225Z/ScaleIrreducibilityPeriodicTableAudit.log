@@ -1,0 +1,2 @@
+ENV_CONST	Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_AUDIT_DONE COUNT=1

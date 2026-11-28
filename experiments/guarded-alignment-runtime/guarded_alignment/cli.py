@@ -1,10 +1,12 @@
 """Command-line interface for the guarded-alignment runtime.
 
-AI-written (Wave U6 / Tier C runtime, 24–25 November 2026). Pure Python 3 standard library.
+AI-written (Wave U6 / Tier C runtime, 24–25 November 2026; unified structural cases &
+receipt-verified `--verify-lean` support, 28 November 2026). Pure Python 3 standard library.
 Usage:
   python3 -m guarded_alignment list
-  python3 -m guarded_alignment run <example|all> [--json]
-  python3 -m guarded_alignment check <spec.json> [--json]
+  python3 -m guarded_alignment run <example|all> [--json] [--verify-lean]
+  python3 -m guarded_alignment check <spec.json> [--json] [--verify-lean]
+  python3 -m guarded_alignment diagnose <case|all|list|spec.json> [--json] [--verify-lean]
   python3 -m guarded_alignment dump-example <example>
   python3 -m guarded_alignment audit-trajectory <spec.json> [--json]
   python3 -m guarded_alignment audit-demo [demo|all|list] [--json]
@@ -17,11 +19,25 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from fractions import Fraction
 from pathlib import Path
 from typing import Any, Sequence
 
-from .diagnostics import DiagnosticReport, evaluate_pipeline_spec
+from .diagnostics import DiagnosticReport, collect_report_lean_anchors, evaluate_pipeline_spec
 from .examples import builtin_example_specs, run_builtin_example
+from .structural_cases import (
+    DEFAULT_REPO_ROOT,
+    STRUCTURAL_CASES,
+    DiagnosisReport,
+    collect_diagnosis_lean_anchors,
+    diagnose_case,
+    format_anchor_verification_text,
+    format_diagnosis_text,
+    get_structural_case,
+    load_exact_json_file,
+    load_verified_anchor_index,
+    verify_lean_anchors_detailed,
+)
 from .trajectory_audit import (
     builtin_trajectory_demos,
     evaluate_trajectory_spec,
@@ -36,7 +52,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="guarded-alignment",
         description=(
             "Strict 2D/3D kernel, oplax Beck-Chevalley guard, exact rational fidelity, "
-            "and anytime-valid Ville trajectory auditor."
+            "6-slot cross-domain structural cases, and anytime-valid Ville trajectory auditor."
         ),
     )
     sub = parser.add_subparsers(dest="command", required=True)
@@ -46,10 +62,38 @@ def build_parser() -> argparse.ArgumentParser:
     p_run = sub.add_parser("run", help="Run a built-in example (or 'all').")
     p_run.add_argument("example", help="Built-in example name or 'all'.")
     p_run.add_argument("--json", action="store_true", help="Emit JSON report.")
+    p_run.add_argument(
+        "--verify-lean",
+        action="store_true",
+        help="Verify every Lean anchor against passed receipts via tools/research/lean_anchors.py.",
+    )
 
-    p_check = sub.add_parser("check", help="Evaluate a declarative JSON pipeline spec file.")
-    p_check.add_argument("spec_path", help="Path to JSON pipeline specification.")
+    p_check = sub.add_parser(
+        "check",
+        help="Evaluate a declarative JSON pipeline, proposal, or structural_case spec file (exact Fraction parsing).",
+    )
+    p_check.add_argument("spec_path", help="Path to JSON specification.")
     p_check.add_argument("--json", action="store_true", help="Emit JSON report.")
+    p_check.add_argument(
+        "--verify-lean",
+        action="store_true",
+        help="Verify every Lean anchor against passed receipts via tools/research/lean_anchors.py.",
+    )
+
+    p_diag = sub.add_parser(
+        "diagnose",
+        help="Run built-in cross-domain 6-slot structural cases ('list', 'all', case ID, or JSON file path).",
+    )
+    p_diag.add_argument(
+        "target",
+        help="Built-in structural case ID, 'all', 'list', or path to a structural case JSON file.",
+    )
+    p_diag.add_argument("--json", action="store_true", help="Emit JSON report(s).")
+    p_diag.add_argument(
+        "--verify-lean",
+        action="store_true",
+        help="Verify every Lean anchor against passed receipts via tools/research/lean_anchors.py.",
+    )
 
     p_dump = sub.add_parser("dump-example", help="Print JSON specification of a built-in example.")
     p_dump.add_argument("example", help="Built-in example name.")
@@ -91,11 +135,92 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _emit_reports(reports: list[DiagnosticReport], as_json: bool) -> str:
+def _emit_reports(
+    reports: list[DiagnosticReport],
+    as_json: bool,
+    *,
+    verify_lean: bool = False,
+    repo_root: Path = DEFAULT_REPO_ROOT,
+) -> tuple[str, bool]:
+    any_missing = False
+    verifications: list[dict[str, Any] | None] = []
+    anchor_index = load_verified_anchor_index(repo_root) if (verify_lean and len(reports) > 1) else None
+    source_cache: dict[str, str] = {}
+    for rep in reports:
+        if verify_lean:
+            anchors = collect_report_lean_anchors(rep)
+            res = verify_lean_anchors_detailed(
+                anchors,
+                repo_root=repo_root,
+                anchor_index=anchor_index,
+                source_cache=source_cache,
+            )
+            if res["missing"]:
+                any_missing = True
+            verifications.append(res)
+        else:
+            verifications.append(None)
+
     if as_json:
-        payload = reports[0].to_dict() if len(reports) == 1 else [r.to_dict() for r in reports]
-        return json.dumps(payload, indent=2, sort_keys=True)
-    return "\n\n".join(r.format_text() for r in reports)
+        dicts: list[dict[str, Any]] = []
+        for rep, ver in zip(reports, verifications):
+            d = rep.to_dict()
+            if ver is not None:
+                d["lean_anchor_verification"] = ver
+            dicts.append(d)
+        payload: Any = dicts[0] if len(dicts) == 1 else dicts
+        return json.dumps(payload, indent=2, sort_keys=True), any_missing
+
+    blocks: list[str] = []
+    for rep, ver in zip(reports, verifications):
+        text = rep.format_text()
+        if ver is not None:
+            text = text + "\n" + format_anchor_verification_text(ver)
+        blocks.append(text)
+    return "\n\n".join(blocks), any_missing
+
+
+def _emit_diagnoses(
+    reports: list[DiagnosisReport],
+    as_json: bool,
+    *,
+    verify_lean: bool = False,
+    repo_root: Path = DEFAULT_REPO_ROOT,
+) -> tuple[str, bool]:
+    any_missing = False
+    verifications: list[dict[str, Any] | None] = []
+    anchor_index = load_verified_anchor_index(repo_root) if (verify_lean and len(reports) > 1) else None
+    source_cache: dict[str, str] = {}
+    for rep in reports:
+        if verify_lean:
+            anchors = collect_diagnosis_lean_anchors(rep)
+            res = verify_lean_anchors_detailed(
+                anchors,
+                repo_root=repo_root,
+                anchor_index=anchor_index,
+                source_cache=source_cache,
+            )
+            if res["missing"]:
+                any_missing = True
+            verifications.append(res)
+        else:
+            verifications.append(None)
+
+    if as_json:
+        dicts: list[dict[str, Any]] = []
+        for rep, ver in zip(reports, verifications):
+            d = rep.to_dict()
+            if ver is not None:
+                d["lean_anchor_verification"] = ver
+            dicts.append(d)
+        payload: Any = dicts[0] if len(dicts) == 1 else dicts
+        return json.dumps(payload, indent=2, ensure_ascii=False), any_missing
+
+    blocks = [
+        format_diagnosis_text(rep, anchor_verification=ver)
+        for rep, ver in zip(reports, verifications)
+    ]
+    return "\n\n".join(blocks), any_missing
 
 
 def _emit_ledgers(ledgers: list[dict[str, Any]], as_json: bool) -> str:
@@ -130,15 +255,47 @@ def main(argv: Sequence[str] | None = None) -> int:
         else:
             print(f"Unknown example {args.example!r}", file=sys.stderr)
             return 2
-        print(_emit_reports(reports, args.json))
-        return 0
+        out_text, any_missing = _emit_reports(reports, args.json, verify_lean=args.verify_lean)
+        print(out_text)
+        return 1 if any_missing else 0
 
     if args.command == "check":
         path = Path(args.spec_path)
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"), parse_float=Fraction)
         report = evaluate_pipeline_spec(data)
-        print(_emit_reports([report], args.json))
-        return 0
+        out_text, any_missing = _emit_reports([report], args.json, verify_lean=args.verify_lean)
+        print(out_text)
+        return 1 if any_missing else 0
+
+    if args.command == "diagnose":
+        target = args.target
+        if target == "list":
+            for cid, spec in STRUCTURAL_CASES.items():
+                print(f"{cid:34s} | {spec['domain']:32s} | {spec['title']}")
+            return 0
+        if target == "all":
+            case_specs = [get_structural_case(cid) for cid in STRUCTURAL_CASES]
+        elif target in STRUCTURAL_CASES:
+            case_specs = [get_structural_case(target)]
+        else:
+            maybe_path = Path(target)
+            if maybe_path.is_file():
+                case_specs = [load_exact_json_file(maybe_path)]
+            else:
+                print(
+                    f"Unknown structural case or file {target!r}. "
+                    f"Available: {', '.join(sorted(STRUCTURAL_CASES))}",
+                    file=sys.stderr,
+                )
+                return 2
+        diag_reports = [diagnose_case(s) for s in case_specs]
+        out_text, any_missing = _emit_diagnoses(
+            diag_reports,
+            args.json,
+            verify_lean=args.verify_lean,
+        )
+        print(out_text)
+        return 1 if any_missing else 0
 
     if args.command == "audit-trajectory":
         path = Path(args.spec_path)

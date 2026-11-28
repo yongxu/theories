@@ -1,0 +1,2 @@
+import ConstructiveSynthesis
+#print axioms ConstructiveSynthesis.constructive_synthesis_master_theorem

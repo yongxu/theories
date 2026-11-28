@@ -174,6 +174,7 @@ def mathlib_paths(
 def build_module_index() -> dict[str, list[Path]]:
     index = core.module_index()
     package_roots = (
+        LEAN_ROOT / "operational-space",
         LEAN_ROOT / "universal-kernel",
         LEAN_ROOT / "quantum-operator-layer",
         LEAN_ROOT / "generative-viability",

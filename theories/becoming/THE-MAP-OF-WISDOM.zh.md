@@ -1,6 +1,6 @@
 # 道理地图（The Map of Wisdom）
 
-[English](THE-MAP-OF-WISDOM.md) · [首页](../../README.zh.md) · [十二条道理罗塞塔图谱](DAOLI-ROSETTA.zh.md) · [一页](ONE-PAGE.zh.md) · [规范地图](CANONICAL-MAP.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [检验](../../TESTS.zh.md)
+[English](THE-MAP-OF-WISDOM.md) · [首页](../../README.zh.md) · [形式数学核](KERNEL.zh.md) · [十二条道理罗塞塔图谱](DAOLI-ROSETTA.zh.md) · [一页](ONE-PAGE.zh.md) · [规范地图](CANONICAL-MAP.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [检验](../../TESTS.zh.md)
 
 *AI 撰写的零黑话人类主读本（2026 年 11 月 28 日；约 10 分钟读完）。不用内部实验代号，不堆砌工程回执，也没有高高在上的守门人——只把我们正在测绘的核心结构讲透，并把每一处判断直接链回底层的机器证明与现实撞墙记录。严格留存本地（[AGENTS.md](../../AGENTS.md) 规则 7）。*
 
@@ -60,7 +60,7 @@
 1. **切得太粗（盲区之墙）：** 把本该区分的差异混成一桶——单一僵化指标、抹平差异的大一统、粗糙的平均数——结果同一个动作被迫应付相互冲突的需求，最坏情况下的储备消耗骤然飙升。
 2. **切得太细（耗竭之墙）：** 为了消除一切意外，把每个微观细节都切碎监控，结果维护传感器、审计、会议、探针与协调本身的开销，把底线之上的储备活活吃光。
 
-真正的存活性，只落在两堵墙之间的**锥体**里：
+真正的存活性，只落在两堵墙之间的**存活性锥**里：
 
 $$\text{生存底线} + \text{最坏动作消耗} + \text{监控维护开销} \le \text{当前储备}$$
 
@@ -130,8 +130,9 @@ $$\text{生存底线} + \text{最坏动作消耗} + \text{监控维护开销} \l
 
 | 如果你想…… | 直接从这里进 |
 |---|---|
+| **直接阅读纯粹的第 1 层形式数学规范（最小双核 + 七大建设性支柱 + 两道防火墙）** | [形式数学核](KERNEL.zh.md)（[English](KERNEL.md)） |
 | **一眼看清十二条根本道理横跨传统、科学与 AI 的总对照** | [十二条道理罗塞塔图谱](DAOLI-ROSETTA.zh.md)（[English](DAOLI-ROSETTA.md)） |
-| **把真实 AI 管线、公司制度或古文读法放进精确有理数检验器核对** | [`experiments/daoli-translator/`](../../experiments/daoli-translator/README.md)（5 份案例规格 + 命令行工具） |
+| **把真实 AI 管线、公司制度或古文读法放进精确有理数检验器核对** | [`tools/daoli.py`](../../tools/daoli.py) · [守卫对齐运行时](../../experiments/guarded-alignment-runtime/README.md)（`python3 -B -O tools/daoli.py diagnose all --verify-lean`） |
 | **查看零公理闭环协调证明与 1,960 回合本地压测账簿** | [`experiments/shared-grammar-coordination/`](../../experiments/shared-grammar-coordination/README.md) |
 | **深潜完整技术脊柱、跨基底元素周期表与核验总账** | [规范地图](CANONICAL-MAP.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) |
 | **在 60 分钟内自己跑一遍证明与失败记录** | [1 小时人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [检验总表](../../TESTS.zh.md) |

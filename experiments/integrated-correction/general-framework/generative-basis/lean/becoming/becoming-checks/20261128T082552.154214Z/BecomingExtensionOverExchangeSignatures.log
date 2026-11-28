@@ -1,0 +1,215 @@
+@Becoming.World.withRest_assorted_wide_scope_emerges : ∀ {w : Becoming.World} {α F_n C_n K_n F_w C_w K_w Y : Type}
+  (gs : List (List α)) (fit a : α → Nat) {B s q K m : Nat},
+  (∀ (g : List α), g ∈ gs → g.length = m) →
+    (∀ (g : List α), g ∈ gs → ∀ (p : α), p ∈ g → fit p + K * a p = B + s * a p + q * Becoming.total g a) →
+      K * Becoming.SelectionTerm.concord (Becoming.SelectionLevels.whole gs) a a <
+          s * Becoming.SelectionTerm.concord (Becoming.SelectionLevels.whole gs) a a +
+            m * q * Becoming.SelectionLevels.concordAmong gs a a →
+        ∀ {G : Becoming.SelectionTerm.Generations w.withRest.Relatum},
+          Becoming.SelectionTerm.Flow.Descended w.withRest.flow w.withRest.web G →
+            ∀ {lgs : List (List w.withRest.Relatum)},
+              Becoming.SelectionLevels.whole lgs = G.family 0 →
+                (∀ (t : Nat), Becoming.SelectionTerm.Exact (G.family t) (G.kids t) (G.amount t) (G.amount (t + 1))) →
+                  ∀ {v : List w.withRest.Relatum → Nat},
+                    (∀ (g : List w.withRest.Relatum),
+                        g ∈ lgs → ∀ (p : w.withRest.Relatum), p ∈ g → G.amount 0 p = v g) →
+                      ∀ {t : Nat},
+                        (∀ (g h : List w.withRest.Relatum),
+                            g ∈ lgs →
+                              h ∈ lgs →
+                                v h < v g →
+                                  ∀ (p : w.withRest.Relatum),
+                                    p ∈ Becoming.SelectionLevels.lineage G h t → ¬w.withRest.web.active t p) →
+                          ∀ {g h : List w.withRest.Relatum},
+                            g ∈ lgs →
+                              h ∈ lgs →
+                                v h < v g →
+                                  ∀ {p q' : w.withRest.Relatum},
+                                    p ∈ Becoming.SelectionLevels.lineage G g t →
+                                      q' ∈ Becoming.SelectionLevels.lineage G h t →
+                                        0 < G.offspringNumber t p →
+                                          ∀ (sys : Becoming.ScopeDynamics.MutualFateSystem F_n C_n K_n F_w C_w K_w Y),
+                                            Becoming.SelectionTerm.discord (Becoming.SelectionLevels.whole gs) fit a <
+                                                Becoming.SelectionTerm.concord (Becoming.SelectionLevels.whole gs) fit
+                                                  a ∧
+                                              G.Raises t ∧
+                                                (∀ (k : Nat) (y : Y),
+                                                    ¬y ∈
+                                                        sys.narrowLin.G.family
+                                                          (sys.narrowLin.T + sys.narrowLin.n + k + 1)) ∧
+                                                  ∀ (s' : Nat),
+                                                    sys.wide.S_safe ≤ sys.wide.sub.level s' ∧
+                                                      sys.wide.sub.level s' ≤ sys.wide.hi
+@Becoming.World.ReadOffExchange.parametric_local_accounts_depletion : ∀ {w : Becoming.World},
+  w.ReadOffExchange →
+    ∀ {α : Type} [inst : DecidableEq w.withRest.Relatum] {obs : w.withRest.Relatum → w.withRest.Relatum → Prop}
+      {agents : List α},
+      Becoming.Distinct agents →
+        ∀ (toF : α → w.withRest.Relatum),
+          (∀ (i j : α), i ∈ agents → j ∈ agents → toF i = toF j → i = j) →
+            ∀ (fam : α → List w.withRest.Relatum) (cSub : w.withRest.Relatum) (lose : α → Nat)
+              (model : α → Becoming.FreeEnergyGuarantees.RiskAndNeeds.Chooser Nat) {n k m d : Nat}
+              {g : w.withRest.Relatum},
+              0 < d →
+                (∀ (t : Nat), t < n → ∀ (i : α), i ∈ agents → toF i ∈ w.withRest.flow.present t) →
+                  (∀ (t : Nat), t < n → Becoming.Distinct (w.withRest.flow.present t)) →
+                    (∀ (j : Nat) (f : w.withRest.Relatum),
+                        j < n + k →
+                          f ∈ w.withRest.flow.present j →
+                            0 < w.withRest.flow.give j f cSub →
+                              w.withRest.web.requires j f cSub ∧ m ≤ w.withRest.web.need j f cSub) →
+                      (∀ (t : Nat),
+                          t < n →
+                            ∀ (i : α),
+                              i ∈ agents →
+                                ∀ (q : w.withRest.Relatum),
+                                  q ∈ w.withRest.flow.present t →
+                                    ¬q = toF i →
+                                      ∀ (x : w.withRest.Relatum),
+                                        x ∈ fam i → w.withRest.flow.take t q x = 0 ∧ w.withRest.flow.give t q x = 0) →
+                        (∀ (t : Nat),
+                            t < n →
+                              ∀ (i : α),
+                                i ∈ agents → w.withRest.web.stock (fam i) (t + 1) = w.withRest.web.stock (fam i) t) →
+                          (∀ (t : Nat), t < n → ∀ (i : α), i ∈ agents → w.withRest.flow.give t (toF i) cSub = 0) →
+                            (∀ (t : Nat),
+                                t < n →
+                                  ∀ (i : α),
+                                    i ∈ agents →
+                                      lose i + Becoming.total (fam i) (w.withRest.flow.give t (toF i)) +
+                                          w.withRest.flow.give t (toF i) cSub =
+                                        Becoming.total (fam i) (w.withRest.flow.take t (toF i)) +
+                                          w.withRest.flow.take t (toF i) cSub) →
+                              (∀ (i : α) (s a : Nat), (model i).predict s a = s + a - lose i) →
+                                (∀ (t : Nat),
+                                    t < n →
+                                      ∀ (i : α),
+                                        i ∈ agents →
+                                          w.withRest.flow.take t (toF i) cSub =
+                                            (model i).chosen (w.withRest.web.stock (fam i) t)) →
+                                  (∀ (t : Nat),
+                                      t < n →
+                                        ∀ (i : α), i ∈ agents → (model i).preferred = w.withRest.web.stock (fam i) t) →
+                                    (∀ (i : α), i ∈ agents → lose i = (model i).first ∨ lose i ∈ (model i).others) →
+                                      (∀ (t : Nat),
+                                          t < n →
+                                            ∀ (i : α),
+                                              i ∈ agents →
+                                                w.withRest.flow.take t (toF i) cSub ≤ w.withRest.flow.given t cSub) →
+                                        (∀ (t : Nat),
+                                            t < n →
+                                              ∀ (q : w.withRest.Relatum),
+                                                q ∈ w.withRest.flow.present t →
+                                                  (∀ (i : α), i ∈ agents → q ≠ toF i) →
+                                                    w.withRest.flow.take t q cSub ≤ w.withRest.flow.given t cSub) →
+                                          (∀ (t : Nat),
+                                              t < n →
+                                                w.withRest.flow.restGiven
+                                                      (Becoming.UnifiedDrawdown.holdersOf agents toF) t cSub +
+                                                    d ≤
+                                                  Becoming.AdaptiveLoops.sumDraws agents (fun i x => lose i) ()) →
+                                            w.withRest.web.level 0 cSub < n * d + m →
+                                              w.withRest.web.requires (n + k) g cSub →
+                                                m ≤ w.withRest.web.need (n + k) g cSub →
+                                                  (∀ (i : α) (x : w.withRest.Relatum),
+                                                      i ∈ agents →
+                                                        w.withRest.web.CoupledInto obs (toF i) x → x ∈ fam i) →
+                                                    (∀ (i : α), i ∈ agents → ¬cSub ∈ fam i) →
+                                                      (∀ (t : Nat),
+                                                          t < n →
+                                                            ∀ (i : α),
+                                                              i ∈ agents →
+                                                                w.withRest.web.stock (fam i) (t + 1) =
+                                                                    w.withRest.web.stock (fam i) t +
+                                                                        w.withRest.flow.take t (toF i) cSub -
+                                                                      lose i ∧
+                                                                  w.withRest.flow.take t (toF i) cSub = lose i ∧
+                                                                    Becoming.UnifiedDrawdown.localError (model i)
+                                                                          (fun u => w.withRest.web.stock (fam i) u)
+                                                                          (fun u => w.withRest.flow.take u (toF i) cSub)
+                                                                          t =
+                                                                        0 ∧
+                                                                      (model i).risk (w.withRest.web.stock (fam i) t)
+                                                                          (w.withRest.flow.take t (toF i) cSub) =
+                                                                        0) ∧
+                                                        (∀ (t : Nat),
+                                                            t < n →
+                                                              w.withRest.flow.WithinOwn t cSub ∧
+                                                                ¬w.withRest.flow.WithinJoint t cSub) ∧
+                                                          (∀ (i : α),
+                                                              i ∈ agents →
+                                                                ¬w.withRest.web.CoupledInto obs (toF i) cSub) ∧
+                                                            (∀ (l_safe : Nat → w.withRest.Relatum → Nat),
+                                                                (∀ (s : Nat),
+                                                                    s ≤ n →
+                                                                      ∀ (i : α),
+                                                                        i ∈ agents →
+                                                                          ∀ (x : w.withRest.Relatum),
+                                                                            x ∈ fam i →
+                                                                              l_safe s x = w.withRest.web.level s x) →
+                                                                  w.withRest.web.AlikeThroughAll obs
+                                                                      (fun f =>
+                                                                        Becoming.UnifiedDrawdown.holdersOf agents toF
+                                                                            f =
+                                                                          true)
+                                                                      w.withRest.web.level l_safe n ∧
+                                                                    ∀
+                                                                      (select :
+                                                                        (Nat → w.withRest.Relatum → Nat) → Prop),
+                                                                      w.withRest.web.SelectsThroughAll obs
+                                                                          (fun f =>
+                                                                            Becoming.UnifiedDrawdown.holdersOf agents
+                                                                                toF f =
+                                                                              true)
+                                                                          n select →
+                                                                        (select w.withRest.web.level ↔ select l_safe)) ∧
+                                                              w.withRest.web.level n cSub < m ∧
+                                                                (∀ (t₁ t₂ : Nat),
+                                                                    t₁ ≤ t₂ →
+                                                                      t₂ ≤ n →
+                                                                        w.withRest.web.level t₂ cSub + (t₂ - t₁) * d ≤
+                                                                          w.withRest.web.level t₁ cSub) ∧
+                                                                  (∀ (t₁ t₂ : Nat),
+                                                                      t₁ < t₂ →
+                                                                        t₂ ≤ n →
+                                                                          w.withRest.web.level t₂ cSub <
+                                                                            w.withRest.web.level t₁ cSub) ∧
+                                                                    ¬w.withRest.web.active (n + k) g
+@Becoming.World.ReadOffExchange.derived_surplus_drawdown_collapse : ∀ {w : Becoming.World},
+  w.ReadOffExchange →
+    ∀ {G : Becoming.SelectionTerm.Generations w.withRest.Relatum} {ds : List w.withRest.Relatum} {m R m_need T n : Nat},
+      (∀ (t : Nat), w.withRest.flow.replenishment ds t ≤ R) →
+        (∀ (p : w.withRest.Relatum),
+            p ∈ G.family (T + (R + 1) + n) →
+              w.withRest.web.active (T + (R + 1) + n) p →
+                ∃ e,
+                  e ∈ ds ∧
+                    w.withRest.web.requires (T + (R + 1) + n) p e ∧
+                      m_need ≤ w.withRest.web.need (T + (R + 1) + n) p e) →
+          Becoming.EvolutionaryDrawdown.EmbodiedConversion w.withRest.flow w.withRest.web G ds m →
+            (∀ (t : Nat),
+                t < T + (R + 1) → ∀ (p : w.withRest.Relatum), p ∈ G.family t → G.amount t p = G.offspringNumber t p) →
+              (∀ (t : Nat),
+                  t < T + (R + 1) →
+                    ∀ (p : w.withRest.Relatum),
+                      p ∈ G.family t →
+                        w.withRest.web.Supported t p →
+                          ∀ (q : w.withRest.Relatum), q ∈ G.family t → G.amount t q ≤ G.amount t p) →
+                (∀ (t : Nat),
+                    t < T + (R + 1) →
+                      Becoming.SelectionTerm.Exact (G.family t) (G.kids t) (G.amount t) (G.amount (t + 1))) →
+                  G.size 0 ≤ G.size 1 →
+                    G.size 0 * G.sum T ≠ G.size T * G.sum 0 →
+                      (∀ (k : Nat), k < n → R + 1 ≤ G.size (T + (R + 1) + k + 1)) →
+                        w.withRest.web.stock ds (T + (R + 1)) < n + m_need →
+                          have T_ex := T + (R + 1);
+                          (∃ t, t < T ∧ G.discordAt t < G.concordAt t) ∧
+                            R + 2 ≤ G.size T_ex ∧
+                              (∀ (k : Nat),
+                                  k < n →
+                                    w.withRest.flow.replenishment ds (T_ex + k) <
+                                      w.withRest.flow.uptake ds (T_ex + k)) ∧
+                                w.withRest.web.stock ds (T_ex + n) < m_need ∧
+                                  (∀ (p : w.withRest.Relatum),
+                                      p ∈ G.family (T_ex + n) → ¬w.withRest.web.active (T_ex + n) p) ∧
+                                    G.size (T_ex + n + 1) = 0

@@ -1,0 +1,99 @@
+'OperationalSpace.Willems.RelDissipative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.RelDissipative.ofDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.RelDissipative.toProcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.RelDissipative.storage_step_le_of_nonpos_supply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Willems.RelDissipative.storage_nonincreasing_of_nonpos_supply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Willems.RelDissipative.storage_trace_le_of_nonpos_supply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Willems.RelDissipative.sublevel_to_viability_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Willems.RelDissipative.sublevel_certifies_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Willems.RelDissipative.run_dissipation_telescope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Willems.CyclicNetwork' depends on axioms: [propext, Quot.sound]
+'OperationalSpace.Willems.CyclicNetwork.totalStorage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.CyclicNetwork.networkProcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.CyclicNetwork.totalStorage_step_dissipative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Willems.CyclicNetwork.toRelDissipative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.CyclicNetwork.toRelDissipative_step_allowed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Willems.CyclicNetwork.totalStorage_step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.CyclicNetwork.sublevel_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.CyclicNetwork.sublevel_to_viability_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Willems.CyclicNetwork.sublevel_certifies_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Willems.CyclicNetwork.totalStorage_trace_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Willems.CyclicNetwork.run_dissipation_telescope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Willems.CyclicNetwork.run_totalStorage_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.CyclicNetwork.run_stays_viable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.smallGainWeight₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.smallGainWeight₂_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.smallGainWeight₂_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.quadratic_small_gain_supply_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.quadratic_small_gain_supply_le_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Willems.quadratic_small_gain_supply_lt_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Willems.crossFeedbackAllowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.crossFeedbackProcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.smallGainStorage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.pairToBool' does not depend on any axioms
+'OperationalSpace.Willems.pairToBoolFun' does not depend on any axioms
+'OperationalSpace.Willems.smallGainNetwork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.smallGainNetwork_totalStorage_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.crossFeedback_reach_to_smallGainNetwork' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Willems.smallGainNetwork_certifies_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.quadratic_small_gain_step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.quadratic_small_gain_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.quadratic_small_gain_certifies_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Willems.gainComp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.gainLoopStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.gainLoopState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.gainLoopRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.gainLoopState_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.one_add_mul_le_pow_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.small_gain_gt_one_escapes_parametric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Willems.stableComp₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.stableComp₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.stableFeedbackRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.quadratic_small_gain_nonvacuous_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Willems.escapeComp₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.escapeComp₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.escapeRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.small_gain_gt_one_escapes_any_positive_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Willems.small_gain_gt_one_escapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.reserveComponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.reserve_sublevel_iff_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.reserve_headroom_is_willems' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Willems.reserve_headroom_certifies_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]

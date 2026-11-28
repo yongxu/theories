@@ -759,6 +759,24 @@
       "plan_entry": "theories/becoming/chapters/LEARNING-ROUTE-REVISION.md"
     },
     {
+      "old_path": "theories/becoming/LENSES.md",
+      "new_path": "theories/becoming/history/LENSES-2026-11-28.md",
+      "sha256": "015ac30d8a066b8c5568a8797f6b93b3502af40badf3084859f840a6abf958f0",
+      "blob": "274478e995ba2bdd73ca87846d86786d81295f3d",
+      "batch": "moves-2026-11-28-wave4-subtraction",
+      "reason": "Superseded by Stratum-1 KERNEL.md + single-compiler wisdom-ir.json WISDOM-KERNEL.md and DAOLI-ROSETTA.md",
+      "plan_entry": "theories/becoming/LENSES.md"
+    },
+    {
+      "old_path": "theories/becoming/LENSES.zh.md",
+      "new_path": "theories/becoming/history/LENSES-2026-11-28.zh.md",
+      "sha256": "a87b8ebde6fd1e465305b8e44fd6011eefd66f693d12fa46ceac8da58424e509",
+      "blob": "f0c895712570bd0e0c78cd2afb602fa6fa456c41",
+      "batch": "moves-2026-11-28-wave4-subtraction",
+      "reason": "Superseded by Stratum-1 KERNEL.zh.md + single-compiler wisdom-ir.json WISDOM-KERNEL.zh.md and DAOLI-ROSETTA.zh.md",
+      "plan_entry": "theories/becoming/LENSES.zh.md"
+    },
+    {
       "old_path": "theories/becoming/chapters/LIANGZHI-EVOLUTION.md",
       "new_path": "theories/becoming/history/LIANGZHI-EVOLUTION.md",
       "sha256": "aab50a09814217f9f0b89e42ebb1b141d7187611ba673356333db9b02706626b",

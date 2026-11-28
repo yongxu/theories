@@ -1,0 +1,104 @@
+@OperationalSpace.dpi_id : ∀ {S : Type u_1} (dS : OperationalSpace.Distinguishability S),
+  OperationalSpace.IsNonExpansiveDPI dS dS (OperationalSpace.AdmissibleMap.id S)
+@OperationalSpace.dpi_comp : ∀ {S : Type u_1} {T : Type u_2} {W : Type u_3} {dS : OperationalSpace.Distinguishability S}
+  {dT : OperationalSpace.Distinguishability T} {dW : OperationalSpace.Distinguishability W}
+  {g : OperationalSpace.AdmissibleMap T W} {f : OperationalSpace.AdmissibleMap S T},
+  OperationalSpace.IsNonExpansiveDPI dT dW g →
+    OperationalSpace.IsNonExpansiveDPI dS dT f → OperationalSpace.IsNonExpansiveDPI dS dW (g.comp f)
+@OperationalSpace.iterMap_eq_iterate : ∀ {S : Type u_1} (g : S → S) (n : ℕ) (x : S),
+  Becoming.Viability.iterMap g n x = g^[n] x
+@OperationalSpace.dpi_iter : ∀ {S : Type u_1} {dS : OperationalSpace.Distinguishability S}
+  {f : OperationalSpace.AdmissibleMap S S},
+  OperationalSpace.IsNonExpansiveDPI dS dS f →
+    ∀ (n : ℕ) (x y : S), dS.dist (f.apply^[n] x) (f.apply^[n] y) ≤ dS.dist x y
+@OperationalSpace.contractive_iter : ∀ {S : Type u_1} {dS : OperationalSpace.Distinguishability S}
+  {f : OperationalSpace.AdmissibleMap S S} {α : ℝ},
+  0 ≤ α →
+    OperationalSpace.IsContractiveMap dS dS α f →
+      ∀ (n : ℕ) (x y : S), dS.dist (f.apply^[n] x) (f.apply^[n] y) ≤ α ^ n * dS.dist x y
+@OperationalSpace.ContractiveTube.toViabilityInvariant : ∀ {S : Type u_1} (T : OperationalSpace.ContractiveTube S),
+  Becoming.Invariant (OperationalSpace.detProcess T.step) T.tubeSet
+@OperationalSpace.ContractiveTube.toViabilityCertificate : ∀ {S : Type u_1} (T : OperationalSpace.ContractiveTube S),
+  Becoming.Viability.Certificate (OperationalSpace.detProcess T.step) T.viable T.tubeSet
+@OperationalSpace.ContractiveTube.certifies_kernel : ∀ {S : Type u_1} (T : OperationalSpace.ContractiveTube S) {s : S},
+  T.tubeSet s → Becoming.Viability.Kernel (OperationalSpace.detProcess T.step) T.viable s
+@OperationalSpace.metaethical_firewall_universal : ∀ {Pos F D : Type}
+  (w : OperationalSpace.MetaethicalFirewallWitness Pos F D),
+  (¬∀ (d' : D) (sig : Pos → ℕ → F → Prop), w.Law d' → Becoming.Unrestricted sig) ∧ ¬Becoming.Unrestricted w.adverseEval
+@OperationalSpace.BaseNormSpace.splitSet_nonempty : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (B : OperationalSpace.BaseNormSpace V) (x : V), (B.splitSet x).Nonempty
+@OperationalSpace.BaseNormSpace.splitSet_bddBelow : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (B : OperationalSpace.BaseNormSpace V) (x : V), BddBelow (B.splitSet x)
+@OperationalSpace.BaseNormSpace.baseNorm_nonneg : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (B : OperationalSpace.BaseNormSpace V) (x : V), 0 ≤ B.baseNorm x
+@OperationalSpace.BaseNormSpace.baseNorm_le_of_split : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (B : OperationalSpace.BaseNormSpace V) {x p q : V}, B.Pos p → B.Pos q → x = p - q → B.baseNorm x ≤ B.unit p + B.unit q
+@OperationalSpace.BaseNormSpace.le_baseNorm : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (B : OperationalSpace.BaseNormSpace V) {x : V} {a : ℝ},
+  (∀ (p q : V), B.Pos p → B.Pos q → x = p - q → a ≤ B.unit p + B.unit q) → a ≤ B.baseNorm x
+@OperationalSpace.BaseNormSpace.baseNorm_zero : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (B : OperationalSpace.BaseNormSpace V), B.baseNorm 0 = 0
+@OperationalSpace.BaseNormSpace.abs_unit_le_baseNorm : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (B : OperationalSpace.BaseNormSpace V) (x : V), |B.unit x| ≤ B.baseNorm x
+@OperationalSpace.BaseNormSpace.baseNorm_of_pos : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (B : OperationalSpace.BaseNormSpace V) {x : V}, B.Pos x → B.baseNorm x = B.unit x
+@OperationalSpace.BaseNormSpace.baseNorm_neg : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (B : OperationalSpace.BaseNormSpace V) (x : V), B.baseNorm (-x) = B.baseNorm x
+@OperationalSpace.BaseNormSpace.baseNorm_add_le : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (B : OperationalSpace.BaseNormSpace V) (x y : V), B.baseNorm (x + y) ≤ B.baseNorm x + B.baseNorm y
+@OperationalSpace.BaseNormSpace.baseNorm_sub_le : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (B : OperationalSpace.BaseNormSpace V) (x y : V), B.baseNorm (x - y) ≤ B.baseNorm x + B.baseNorm y
+@OperationalSpace.BaseNormSpace.baseNorm_smul_nonneg_le : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (B : OperationalSpace.BaseNormSpace V) {c : ℝ}, 0 ≤ c → ∀ (x : V), B.baseNorm (c • x) ≤ c * B.baseNorm x
+@OperationalSpace.BaseNormSpace.baseNorm_smul_nonneg : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (B : OperationalSpace.BaseNormSpace V) {c : ℝ}, 0 ≤ c → ∀ (x : V), B.baseNorm (c • x) = c * B.baseNorm x
+@OperationalSpace.BaseNormSpace.baseNorm_smul : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (B : OperationalSpace.BaseNormSpace V) (c : ℝ) (x : V), B.baseNorm (c • x) = |c| * B.baseNorm x
+@OperationalSpace.State.ext : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  {B : OperationalSpace.BaseNormSpace V} {ρ σ : OperationalSpace.State B}, ρ.val = σ.val → ρ = σ
+@OperationalSpace.mixState_val : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  {B : OperationalSpace.BaseNormSpace V} (lam : ℝ) (h0 : 0 ≤ lam) (h1 : lam ≤ 1) (ρ σ : OperationalSpace.State B),
+  (OperationalSpace.mixState lam h0 h1 ρ σ).val = (1 - lam) • ρ.val + lam • σ.val
+@OperationalSpace.BaseNormSpace.baseDist_nonneg : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (B : OperationalSpace.BaseNormSpace V) (x y : V), 0 ≤ B.baseDist x y
+@OperationalSpace.BaseNormSpace.baseDist_self : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (B : OperationalSpace.BaseNormSpace V) (x : V), B.baseDist x x = 0
+@OperationalSpace.BaseNormSpace.baseDist_symm : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (B : OperationalSpace.BaseNormSpace V) (x y : V), B.baseDist x y = B.baseDist y x
+@OperationalSpace.BaseNormSpace.baseDist_triangle : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  (B : OperationalSpace.BaseNormSpace V) (x y z : V), B.baseDist x z ≤ B.baseDist x y + B.baseDist y z
+@OperationalSpace.baseDist_mixState_eq : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  {B : OperationalSpace.BaseNormSpace V} (lam : ℝ) (h0 : 0 ≤ lam) (h1 : lam ≤ 1) (ρ σ σ₀ : OperationalSpace.State B),
+  B.baseDist (OperationalSpace.mixState lam h0 h1 ρ σ₀).val (OperationalSpace.mixState lam h0 h1 σ σ₀).val =
+    (1 - lam) * B.baseDist ρ.val σ.val
+@OperationalSpace.baseDist_mixState_le : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  {B : OperationalSpace.BaseNormSpace V} (lam : ℝ) (h0 : 0 ≤ lam) (h1 : lam ≤ 1) (ρ σ σ₀ : OperationalSpace.State B),
+  B.baseDist (OperationalSpace.mixState lam h0 h1 ρ σ₀).val (OperationalSpace.mixState lam h0 h1 σ σ₀).val ≤
+    (1 - lam) * B.baseDist ρ.val σ.val
+@OperationalSpace.baseDist_mixState_pair_le : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  {B : OperationalSpace.BaseNormSpace V} (lam : ℝ) (h0 : 0 ≤ lam) (h1 : lam ≤ 1)
+  (ρ₁ ρ₂ σ₁ σ₂ : OperationalSpace.State B),
+  B.baseDist (OperationalSpace.mixState lam h0 h1 ρ₁ σ₁).val (OperationalSpace.mixState lam h0 h1 ρ₂ σ₂).val ≤
+    (1 - lam) * B.baseDist ρ₁.val ρ₂.val + lam * B.baseDist σ₁.val σ₂.val
+@OperationalSpace.mixState_isContractiveMap : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  {B : OperationalSpace.BaseNormSpace V} (lam : ℝ) (h0 : 0 ≤ lam) (h1 : lam ≤ 1) (σ₀ : OperationalSpace.State B),
+  OperationalSpace.IsContractiveMap B.stateDistinguishability B.stateDistinguishability (1 - lam)
+    { apply := fun ρ => OperationalSpace.mixState lam h0 h1 ρ σ₀ }
+OperationalSpace.strict_pos_not_implies_separated : ∃ B,
+  (∀ (v : ℝ × ℝ), B.Pos v → v ≠ 0 → 0 < B.unit v) ∧ ¬B.IsSeparated
+@OperationalSpace.OperationalChannel.baseNorm_dpi : ∀ {V₁ : Type u_1} {V₂ : Type u_2} [inst : AddCommGroup V₁]
+  [inst_1 : Module ℝ V₁] [inst_2 : AddCommGroup V₂] [inst_3 : Module ℝ V₂] {B₁ : OperationalSpace.BaseNormSpace V₁}
+  {B₂ : OperationalSpace.BaseNormSpace V₂} (Φ : OperationalSpace.OperationalChannel B₁ B₂) (x : V₁),
+  B₂.baseNorm (Φ.map x) ≤ B₁.baseNorm x
+@OperationalSpace.OperationalChannel.baseDist_vec_dpi : ∀ {V₁ : Type u_1} {V₂ : Type u_2} [inst : AddCommGroup V₁]
+  [inst_1 : Module ℝ V₁] [inst_2 : AddCommGroup V₂] [inst_3 : Module ℝ V₂] {B₁ : OperationalSpace.BaseNormSpace V₁}
+  {B₂ : OperationalSpace.BaseNormSpace V₂} (Φ : OperationalSpace.OperationalChannel B₁ B₂) (x y : V₁),
+  B₂.baseDist (Φ.map x) (Φ.map y) ≤ B₁.baseDist x y
+@OperationalSpace.OperationalChannel.baseDist_dpi : ∀ {V₁ : Type u_1} {V₂ : Type u_2} [inst : AddCommGroup V₁]
+  [inst_1 : Module ℝ V₁] [inst_2 : AddCommGroup V₂] [inst_3 : Module ℝ V₂] {B₁ : OperationalSpace.BaseNormSpace V₁}
+  {B₂ : OperationalSpace.BaseNormSpace V₂} (Φ : OperationalSpace.OperationalChannel B₁ B₂)
+  (ρ σ : OperationalSpace.State B₁), B₂.baseDist (Φ.applyState ρ).val (Φ.applyState σ).val ≤ B₁.baseDist ρ.val σ.val
+@OperationalSpace.OperationalChannel.isNonExpansiveDPI : ∀ {V₁ : Type u_1} {V₂ : Type u_2} [inst : AddCommGroup V₁]
+  [inst_1 : Module ℝ V₁] [inst_2 : AddCommGroup V₂] [inst_3 : Module ℝ V₂] {B₁ : OperationalSpace.BaseNormSpace V₁}
+  {B₂ : OperationalSpace.BaseNormSpace V₂} (Φ : OperationalSpace.OperationalChannel B₁ B₂),
+  OperationalSpace.IsNonExpansiveDPI B₁.stateDistinguishability B₂.stateDistinguishability Φ.toAdmissibleMap

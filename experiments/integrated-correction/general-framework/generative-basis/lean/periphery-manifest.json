@@ -272,6 +272,20 @@
       "record": "quantum-operator-layer-three-layer-architecture"
     },
     {
+      "module": "OperationalSpace",
+      "region": "knowing",
+      "layer": "L0-universal",
+      "package": "BecomingUniversal",
+      "role": "operational-space-kernel",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "operational-space/OperationalSpace.lean",
+      "receipt": "operational-space/operational-space-verification.json",
+      "checker": "operational-space/check_operational_space.py",
+      "record": "universal-process-kernel-and-periodic-table"
+    },
+    {
       "module": "UniversalKernel",
       "region": "knowing",
       "layer": "L0-universal",
@@ -312,6 +326,20 @@
       "receipt": "scale-irreducibility/scale-irreducibility-verification.json",
       "checker": "scale-irreducibility/check_scale_irreducibility.py",
       "record": "scale-irreducibility-hierarchy"
+    },
+    {
+      "module": "ConstructiveSynthesis",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "constructive-stochastic-synthesis",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "constructive-synthesis/ConstructiveSynthesis.lean",
+      "receipt": "constructive-synthesis/constructive-synthesis-verification.json",
+      "checker": "constructive-synthesis/check_constructive_synthesis.py",
+      "record": "generative-viability-core"
     }
   ]
 }

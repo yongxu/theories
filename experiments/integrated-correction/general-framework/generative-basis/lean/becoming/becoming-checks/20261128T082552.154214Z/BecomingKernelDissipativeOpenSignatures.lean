@@ -1,0 +1,12 @@
+import Becoming.Kernel.DissipativeOpen
+#check @Becoming.Kernel.DissipativeOpen.natOrderedScale_rightCancellative
+#check @Becoming.Kernel.DissipativeOpen.DiscreteDissipative.storage_step_le
+#check @Becoming.Kernel.DissipativeOpen.DiscreteDissipative.storage_trace_le
+#check @Becoming.Kernel.DissipativeOpen.neutral_pair_invariant
+#check @Becoming.Kernel.DissipativeOpen.neutral_pair_postFixed
+#check @Becoming.Kernel.DissipativeOpen.neutral_pair_gfp_viability
+#check @Becoming.Kernel.DissipativeOpen.nat_neutral_pair_invariant
+#check @Becoming.Kernel.DissipativeOpen.nat_stretch_balance
+#check @Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant
+#check @Becoming.Kernel.DissipativeOpen.weighted_cyclic_pair_dissipative_invariant
+#check @Becoming.Kernel.DissipativeOpen.cyclic_pair_nonvacuous_witness

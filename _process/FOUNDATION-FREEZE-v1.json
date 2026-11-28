@@ -5,7 +5,7 @@
   "authorship": "AI-written",
   "created_utc": "2026-11-25",
   "baseline_commit": "772ee41b0",
-  "core_receipt_utc": "20261127T234731.448026Z",
+  "core_receipt_utc": "20261128T082552.154214Z",
   "paths": {
     "charter_markdown": "_process/FOUNDATION-FREEZE-v1.md",
     "core_verification": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
@@ -148,6 +148,11 @@
           "Becoming.Grammar",
           "Becoming.GrammarLaws",
           "Becoming.GrammarMap",
+          "Becoming.Kernel.Diagonal",
+          "Becoming.Kernel.DissipativeOpen",
+          "Becoming.Kernel.Enriched",
+          "Becoming.Kernel.FiniteCounting",
+          "Becoming.Kernel.Modal",
           "Becoming.PredicateIteration",
           "Becoming.Prelude",
           "Becoming.RelSpan",
@@ -155,17 +160,17 @@
           "GenerativeCore"
         ],
         "producer_script": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py",
-        "expected_core_receipt_utc": "20261127T234731.448026Z"
+        "expected_core_receipt_utc": "20261128T082552.154214Z"
       },
       "tier_b": {
-        "expected_entries": 22,
+        "expected_entries": 24,
         "max_stale_entries": 0,
-        "expected_mathlib_entries": 20,
+        "expected_mathlib_entries": 22,
         "expected_non_mathlib_entries": 2,
         "require_unified_toolchain": true,
         "expected_layers": {
-          "L0-universal": 1,
-          "L1-L3-constructive": 2,
+          "L0-universal": 2,
+          "L1-L3-constructive": 3,
           "L2-continuous": 9,
           "L3-operator": 1,
           "bridges-domain": 7,
@@ -186,7 +191,10 @@
           "tools/research/tests/test_universal_kernel_tampers.py",
           "experiments/hard-unknowns/test_evaluative_independence_tampers.py",
           "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py",
-          "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py"
+          "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/test_core_kernel_i_rule9.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/test_operational_space_tampers.py",
+          "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/test_constructive_synthesis_tampers.py"
         ]
       }
     },

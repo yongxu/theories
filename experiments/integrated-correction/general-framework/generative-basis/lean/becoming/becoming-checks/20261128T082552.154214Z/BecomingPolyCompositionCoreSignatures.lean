@@ -1,0 +1,11 @@
+import Becoming.PolyCompositionCore
+#check @Becoming.PolyComposition.sumPortDraws_le
+#check @Becoming.PolyComposition.sumPortDraws_map
+#check @Becoming.PolyComposition.sumPortDraws_append
+#check @Becoming.PolyComposition.poly_close_viable_on_K
+#check @Becoming.PolyComposition.poly_close_viable
+#check @Becoming.PolyComposition.poly_close_kernel
+#check @Becoming.PolyComposition.poly_close_kernel_allModes
+#check @Becoming.PolyComposition.anchored_selfMod_viable
+#check @Becoming.PolyComposition.poly_close_kernel_allModes_on_K
+#check @Becoming.PolyComposition.monotone_selfWidening_viable

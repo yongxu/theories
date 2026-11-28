@@ -8,9 +8,9 @@
 
 | Step | Time | What You Verify Directly |
 |---|---:|---|
-| [Step 1](#step-1-10-min--core-0-axiom-receipt--authored-vs-generated-axiom-audit) | ~10 min | Core `0`-axiom receipt (`469` closure / `448` core / `32,389` decls / `22,711` thms / `0` authored axioms) + separate `generated_axiom_dependencies` audit |
-| [Step 2](#step-2-10-min--follow-one-connected-claim-end-to-end-seamlooprecognition_backedge_witness) | ~10 min | One connected claim end-to-end (`SeamLoop.recognition_backedge_witness`): record → Lean proof → tamper suites → periphery isolation (`22/22`, `0` stale) |
-| [Step 3](#step-3-15-min--run-the-guarded-runtime--anti-green-light-trajectory-auditor) | ~15 min | Guarded runtime (`8` checks, `16` examples, `9` stylised proposals), Ville trajectory auditor (`NEVER_CERTIFIED_BY_FINITE_LOGS`), and `74/74` unit tests under `-O` |
+| [Step 1](#step-1-10-min--core-0-axiom-receipt--authored-vs-generated-axiom-audit) | ~10 min | Core `0`-axiom receipt (`474` closure / `453` core / `32,560` decls / `22,829` thms / `0` authored axioms) + separate `generated_axiom_dependencies` audit |
+| [Step 2](#step-2-10-min--follow-one-connected-claim-end-to-end-seamlooprecognition_backedge_witness) | ~10 min | One connected claim end-to-end (`SeamLoop.recognition_backedge_witness`): record → Lean proof → tamper suites → periphery isolation (`24/24`, `0` stale) |
+| [Step 3](#step-3-15-min--run-the-guarded-runtime--anti-green-light-trajectory-auditor) | ~15 min | Guarded runtime (`8` checks, `16` examples, `9` stylised proposals) + unified `tools/daoli.py`, Ville trajectory auditor (`NEVER_CERTIFIED_BY_FINITE_LOGS`), and `83/83` unit tests under `-O` |
 | [Step 4](#step-4-15-min--recover-a-failed-prediction--its-original-scope) | ~15 min | Failed empirical predictions & stress walls kept upfront (`UE31b`, `B4`/`B5` + `b5_controls.py`, and Prospective Real-Learner Study `chosen_m = null` / `online_passed = false`) |
 | [Step 5](#step-5-10-min--inspect-the-two-firewalls--complete-the-reviewer-scorecard) | ~10 min | Normative firewall (`not_entails`), empirical recognition boundary (Rule 2), and independent cold-read scorecard |
 
@@ -40,10 +40,10 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 ```
 
 **Confirm:**
-- `status= passed`, `toolchain= leanprover/lean4:v4.30.0-rc2`, `retained_run= becoming-checks/20261127T234731.448026Z`, `prelude_only= True`.
-- `closure= 469`, `core= 448`, `decls= 32389`, `thms= 22711`, and `authored_axioms= 0`.
-- `generated_axiom_entries= 416` (`['propext']`): auto-generated Lean `injEq`/structural helpers tracked separately from authored core declarations and unused by any authored core declaration.
-- *(Optional, outside the 60-minute window)*: to rebuild all `469` closure modules (`448` core) from scratch on your own machine via `make lean-check` or `BECOMING_FRESH=1`, follow the single rebuild reference in [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself).
+- `status= passed`, `toolchain= leanprover/lean4:v4.30.0-rc2`, `retained_run= becoming-checks/20261128T082552.154214Z`, `prelude_only= True`.
+- `closure= 474`, `core= 453`, `decls= 32560`, `thms= 22829`, and `authored_axioms= 0`.
+- `generated_axiom_entries= 426` (`['propext']`): auto-generated Lean `injEq`/structural helpers tracked separately from authored core declarations and unused by any authored core declaration.
+- *(Optional, outside the 60-minute window)*: to rebuild all `474` closure modules (`453` core) from scratch on your own machine via `make lean-check` or `BECOMING_FRESH=1`, follow the single rebuild reference in [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself).
 
 ---
 
@@ -67,7 +67,7 @@ python3 -B experiments/integrated-correction/general-framework/generative-basis/
 
 **Confirm:**
 - All `6` tests in [`test_seam_loop_tampers.py`](../../experiments/hard-unknowns/test_seam_loop_tampers.py), all `6` tests in [`test_universal_kernel_tampers.py`](../../tools/research/tests/test_universal_kernel_tampers.py), all `18` tests in [`test_evaluative_independence_tampers.py`](../../experiments/hard-unknowns/test_evaluative_independence_tampers.py), and all `14` tampers in [`test_scale_irreducibility_tampers.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py) pass — confirming clean `0`-axiom baseline compilation, downward Rule 9 dependency onto `Becoming.Frame`, universal parameter-independence `not_entails`, `ScaleIrreducibility` `L1`–`L3` bounds, and rejection of weakened-hypothesis tampers.
-- `check_periphery.py --check-stale` reports `"total": 22, "stale_count": 0` across all `20` Mathlib `v4.30.0-rc2` modules (`1` `L0-universal` `UniversalKernel` + `2` `L1-L3-constructive` [`GenerativeViability`, `ScaleIrreducibility`] + `9` `L2-continuous` + `1` `L3-operator` `QuantumOperatorLayer` + `7` `bridges-domain`) and `2` non-Mathlib `v4.30.0-rc2` modules (`bridges-legacy`) in [`periphery-manifest.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json).
+- `check_periphery.py --check-stale` reports `"total": 24, "stale_count": 0` across all `22` Mathlib `v4.30.0-rc2` modules (`2` `L0-universal` [`OperationalSpace`, `UniversalKernel`] + `3` `L1-L3-constructive` [`GenerativeViability`, `ScaleIrreducibility`, `ConstructiveSynthesis`] + `9` `L2-continuous` + `1` `L3-operator` `QuantumOperatorLayer` + `7` `bridges-domain`) and `2` non-Mathlib `v4.30.0-rc2` modules (`bridges-legacy`) in [`periphery-manifest.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json).
 
 ---
 
@@ -89,7 +89,7 @@ Run the zero-dependency Python runtime ([`experiments/guarded-alignment-runtime/
 - `proposal_performative_facade_obstructed` emits `OBSTRUCTED` on `performative_anti_gaming`: `effort_base + m * effort_fake = 2 + 2 * 3 = 8 <= effort_keep = 10` (`m=2 < m*=3`), predictable static schedule leaves `2` unprobed slots `>= initial_reserve = 2`, and single/redundant channels miss XOR split facades.
 - `proposal_guarded_open_alignment` emits `GUARDED` (`8/8` checks) — and explicitly carries the Rule 2 boundary warning (stylised AI-authored flags, self-checked; never claims real-world `PROVED`).
 - Every demo in `audit-demo all --json` reports `"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"`.
-- `unittest` passes **`74/74`** tests under `-O`.
+- `unittest` passes **`83/83`** tests under `-O` (including `tools/daoli.py` unified structural-case and IR verification).
 - Optionally read [`LLM-AUDIT-RESULTS.md`](../../experiments/guarded-alignment-runtime/LLM-AUDIT-RESULTS.md) against its [pre-registered protocol](../../experiments/guarded-alignment-runtime/PRE-REGISTERED-LLM-AUDIT.md): `audit-llm` reports `0` registered defeats over two on-disk, already-summarized LLM archives, which tests the adapter and engine first and the models only secondarily, and still reports `NEVER_CERTIFIED_BY_FINITE_LOGS`.
 
 ---

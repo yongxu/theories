@@ -1,0 +1,257 @@
+@OperationalSpace.Willems.RelDissipative.storage_step_le_of_nonpos_supply : ∀ {X : Type u_1} {U : Type u_2}
+  {Y : Type u_3} (C : OperationalSpace.Willems.RelDissipative X U Y) {Allowed : X → U → Prop},
+  (∀ (x : X) (u : U), Allowed x u → C.supplyRate u (C.out x u) ≤ 0) →
+    ∀ {x x' : X} {u : U}, (C.toProcess Allowed).step x u x' → C.storage x' ≤ C.storage x
+@OperationalSpace.Willems.RelDissipative.storage_nonincreasing_of_nonpos_supply : ∀ {X : Type u_1} {U : Type u_2}
+  {Y : Type u_3} (C : OperationalSpace.Willems.RelDissipative X U Y) {Allowed : X → U → Prop} (R : ℝ),
+  (∀ (x : X) (u : U), Allowed x u → C.supplyRate u (C.out x u) ≤ 0) →
+    Becoming.Invariant (C.toProcess Allowed) fun x => C.storage x ≤ R
+@OperationalSpace.Willems.RelDissipative.storage_trace_le_of_nonpos_supply : ∀ {X : Type u_1} {U : Type u_2}
+  {Y : Type u_3} (C : OperationalSpace.Willems.RelDissipative X U Y) {Allowed : X → U → Prop},
+  (∀ (x : X) (u : U), Allowed x u → C.supplyRate u (C.out x u) ≤ 0) →
+    ∀ {x x' : X} {us : List U}, Generative.Trace (C.toProcess Allowed) x us x' → C.storage x' ≤ C.storage x
+@OperationalSpace.Willems.RelDissipative.sublevel_to_viability_certificate : ∀ {X : Type u_1} {U : Type u_2}
+  {Y : Type u_3} (C : OperationalSpace.Willems.RelDissipative X U Y) {Allowed : X → U → Prop} (R : ℝ)
+  {guard : X → Prop},
+  (∀ (x : X) (u : U), Allowed x u → C.supplyRate u (C.out x u) ≤ 0) →
+    (∀ (x : X), C.storage x ≤ R → guard x) →
+      Becoming.Viability.Certificate (C.toProcess Allowed) guard fun x => C.storage x ≤ R
+@OperationalSpace.Willems.RelDissipative.sublevel_certifies_kernel : ∀ {X : Type u_1} {U : Type u_2} {Y : Type u_3}
+  (C : OperationalSpace.Willems.RelDissipative X U Y) {Allowed : X → U → Prop} (R : ℝ) {guard : X → Prop},
+  (∀ (x : X) (u : U), Allowed x u → C.supplyRate u (C.out x u) ≤ 0) →
+    (∀ (x : X), C.storage x ≤ R → guard x) →
+      ∀ {x : X}, C.storage x ≤ R → Becoming.Viability.Kernel (C.toProcess Allowed) guard x
+@OperationalSpace.Willems.RelDissipative.run_dissipation_telescope : ∀ {X : Type u_1} {U : Type u_2} {Y : Type u_3}
+  (C : OperationalSpace.Willems.RelDissipative X U Y) {Allowed : X → U → Prop} (r : Becoming.Run (C.toProcess Allowed))
+  (n : ℕ),
+  C.storage (r.state n) - C.storage (r.state 0) ≤
+    ∑ k ∈ Finset.range n, C.supplyRate (r.act k) (C.out (r.state k) (r.act k))
+@OperationalSpace.Willems.CyclicNetwork.totalStorage_step_dissipative : ∀ {ι : Type u_1} [inst : Fintype ι]
+  (N : OperationalSpace.Willems.CyclicNetwork ι) {x x' : (i : ι) → N.X i} {u : (i : ι) → N.U i},
+  (∀ (i : ι), (N.comp i).step (x i) (u i) (x' i)) →
+    N.totalStorage x' - N.totalStorage x ≤ ∑ i, N.weight i * (N.comp i).supplyRate (u i) ((N.comp i).out (x i) (u i))
+@OperationalSpace.Willems.CyclicNetwork.toRelDissipative_step_allowed : ∀ {ι : Type u_1} [inst : Fintype ι]
+  (N : OperationalSpace.Willems.CyclicNetwork ι) {x x' : (i : ι) → N.X i} {u : (i : ι) → N.U i},
+  N.toRelDissipative.step x u x' → N.Allowed x u
+@OperationalSpace.Willems.CyclicNetwork.totalStorage_step_le : ∀ {ι : Type u_1} [inst : Fintype ι]
+  (N : OperationalSpace.Willems.CyclicNetwork ι) {x x' : (i : ι) → N.X i} {u : (i : ι) → N.U i},
+  N.networkProcess.step x u x' → N.totalStorage x' ≤ N.totalStorage x
+@OperationalSpace.Willems.CyclicNetwork.sublevel_invariant : ∀ {ι : Type u_1} [inst : Fintype ι]
+  (N : OperationalSpace.Willems.CyclicNetwork ι) (R : ℝ),
+  Becoming.Invariant N.networkProcess fun x => N.totalStorage x ≤ R
+@OperationalSpace.Willems.CyclicNetwork.sublevel_to_viability_certificate : ∀ {ι : Type u_1} [inst : Fintype ι]
+  (N : OperationalSpace.Willems.CyclicNetwork ι) (R : ℝ) {guard : ((i : ι) → N.X i) → Prop},
+  (∀ (x : (i : ι) → N.X i), N.totalStorage x ≤ R → guard x) →
+    Becoming.Viability.Certificate N.networkProcess guard fun x => N.totalStorage x ≤ R
+@OperationalSpace.Willems.CyclicNetwork.sublevel_certifies_kernel : ∀ {ι : Type u_1} [inst : Fintype ι]
+  (N : OperationalSpace.Willems.CyclicNetwork ι) (R : ℝ) {guard : ((i : ι) → N.X i) → Prop},
+  (∀ (x : (i : ι) → N.X i), N.totalStorage x ≤ R → guard x) →
+    ∀ {x : (i : ι) → N.X i}, N.totalStorage x ≤ R → Becoming.Viability.Kernel N.networkProcess guard x
+@OperationalSpace.Willems.CyclicNetwork.totalStorage_trace_le : ∀ {ι : Type u_1} [inst : Fintype ι]
+  (N : OperationalSpace.Willems.CyclicNetwork ι) {x x' : (i : ι) → N.X i} {us : List ((i : ι) → N.U i)},
+  Generative.Trace N.networkProcess x us x' → N.totalStorage x' ≤ N.totalStorage x
+@OperationalSpace.Willems.CyclicNetwork.run_dissipation_telescope : ∀ {ι : Type u_1} [inst : Fintype ι]
+  (N : OperationalSpace.Willems.CyclicNetwork ι) (r : Becoming.Run N.networkProcess) (n : ℕ),
+  N.totalStorage (r.state n) - N.totalStorage (r.state 0) ≤
+    ∑ k ∈ Finset.range n, ∑ i, N.weight i * (N.comp i).supplyRate (r.act k i) ((N.comp i).out (r.state k i) (r.act k i))
+@OperationalSpace.Willems.CyclicNetwork.run_totalStorage_le : ∀ {ι : Type u_1} [inst : Fintype ι]
+  (N : OperationalSpace.Willems.CyclicNetwork ι) (r : Becoming.Run N.networkProcess) (n : ℕ),
+  N.totalStorage (r.state n) ≤ N.totalStorage (r.state 0)
+@OperationalSpace.Willems.CyclicNetwork.run_stays_viable : ∀ {ι : Type u_1} [inst : Fintype ι]
+  (N : OperationalSpace.Willems.CyclicNetwork ι) (R : ℝ) {guard : ((i : ι) → N.X i) → Prop},
+  (∀ (x : (i : ι) → N.X i), N.totalStorage x ≤ R → guard x) →
+    ∀ (r : Becoming.Run N.networkProcess), N.totalStorage (r.state 0) ≤ R → ∀ (n : ℕ), guard (r.state n)
+OperationalSpace.Willems.smallGainWeight₂_pos : ∀ (γ₁ γ₂ : ℝ), 0 < OperationalSpace.Willems.smallGainWeight₂ γ₁ γ₂
+OperationalSpace.Willems.smallGainWeight₂_nonneg : ∀ (γ₁ γ₂ : ℝ), 0 ≤ OperationalSpace.Willems.smallGainWeight₂ γ₁ γ₂
+OperationalSpace.Willems.quadratic_small_gain_supply_eq : ∀ (γ₁ γ₂ y₁ y₂ : ℝ),
+  1 * (γ₁ ^ 2 * y₂ ^ 2 - y₁ ^ 2) + OperationalSpace.Willems.smallGainWeight₂ γ₁ γ₂ * (γ₂ ^ 2 * y₁ ^ 2 - y₂ ^ 2) =
+    -((1 - (γ₁ * γ₂) ^ 2) / (1 + γ₂ ^ 2)) * (y₁ ^ 2 + y₂ ^ 2)
+@OperationalSpace.Willems.quadratic_small_gain_supply_le_zero : ∀ {γ₁ γ₂ y₁ y₂ : ℝ},
+  0 ≤ γ₁ →
+    0 ≤ γ₂ →
+      γ₁ * γ₂ ≤ 1 →
+        1 * (γ₁ ^ 2 * y₂ ^ 2 - y₁ ^ 2) + OperationalSpace.Willems.smallGainWeight₂ γ₁ γ₂ * (γ₂ ^ 2 * y₁ ^ 2 - y₂ ^ 2) ≤
+          0
+@OperationalSpace.Willems.quadratic_small_gain_supply_lt_zero : ∀ {γ₁ γ₂ y₁ y₂ : ℝ},
+  0 ≤ γ₁ →
+    0 ≤ γ₂ →
+      γ₁ * γ₂ < 1 →
+        (y₁, y₂) ≠ (0, 0) →
+          1 * (γ₁ ^ 2 * y₂ ^ 2 - y₁ ^ 2) +
+              OperationalSpace.Willems.smallGainWeight₂ γ₁ γ₂ * (γ₂ ^ 2 * y₁ ^ 2 - y₂ ^ 2) <
+            0
+@OperationalSpace.Willems.smallGainNetwork_totalStorage_eq : ∀ {X₁ X₂ : Type u_1}
+  (C₁ : OperationalSpace.Willems.RelDissipative X₁ ℝ ℝ) (C₂ : OperationalSpace.Willems.RelDissipative X₂ ℝ ℝ)
+  (γ₁ γ₂ : ℝ) (hγ₁ : 0 ≤ γ₁) (hγ₂ : 0 ≤ γ₂) (hProd : γ₁ * γ₂ ≤ 1)
+  (hSup₁ : ∀ (u y : ℝ), C₁.supplyRate u y ≤ γ₁ ^ 2 * u ^ 2 - y ^ 2)
+  (hSup₂ : ∀ (u y : ℝ), C₂.supplyRate u y ≤ γ₂ ^ 2 * u ^ 2 - y ^ 2)
+  (z : (b : Bool) → (OperationalSpace.Willems.smallGainNetwork C₁ C₂ γ₁ γ₂ hγ₁ hγ₂ hProd hSup₁ hSup₂).X b),
+  (OperationalSpace.Willems.smallGainNetwork C₁ C₂ γ₁ γ₂ hγ₁ hγ₂ hProd hSup₁ hSup₂).totalStorage z =
+    OperationalSpace.Willems.smallGainStorage C₁ C₂ γ₁ γ₂ (z false, z true)
+@OperationalSpace.Willems.crossFeedback_reach_to_smallGainNetwork : ∀ {X₁ X₂ : Type u_1}
+  (C₁ : OperationalSpace.Willems.RelDissipative X₁ ℝ ℝ) (C₂ : OperationalSpace.Willems.RelDissipative X₂ ℝ ℝ)
+  (γ₁ γ₂ : ℝ) (hγ₁ : 0 ≤ γ₁) (hγ₂ : 0 ≤ γ₂) (hProd : γ₁ * γ₂ ≤ 1)
+  (hSup₁ : ∀ (u y : ℝ), C₁.supplyRate u y ≤ γ₁ ^ 2 * u ^ 2 - y ^ 2)
+  (hSup₂ : ∀ (u y : ℝ), C₂.supplyRate u y ≤ γ₂ ^ 2 * u ^ 2 - y ^ 2) {x x' : X₁ × X₂},
+  Becoming.Reach (OperationalSpace.Willems.crossFeedbackProcess C₁ C₂) x x' →
+    Becoming.Reach (OperationalSpace.Willems.smallGainNetwork C₁ C₂ γ₁ γ₂ hγ₁ hγ₂ hProd hSup₁ hSup₂).networkProcess
+      (OperationalSpace.Willems.pairToBool x) (OperationalSpace.Willems.pairToBool x')
+@OperationalSpace.Willems.smallGainNetwork_certifies_kernel : ∀ {X₁ X₂ : Type u_1}
+  (C₁ : OperationalSpace.Willems.RelDissipative X₁ ℝ ℝ) (C₂ : OperationalSpace.Willems.RelDissipative X₂ ℝ ℝ)
+  (γ₁ γ₂ R : ℝ) (hγ₁ : 0 ≤ γ₁) (hγ₂ : 0 ≤ γ₂) (hProd : γ₁ * γ₂ ≤ 1)
+  (hSup₁ : ∀ (u y : ℝ), C₁.supplyRate u y ≤ γ₁ ^ 2 * u ^ 2 - y ^ 2)
+  (hSup₂ : ∀ (u y : ℝ), C₂.supplyRate u y ≤ γ₂ ^ 2 * u ^ 2 - y ^ 2)
+  {guard : ((b : Bool) → (OperationalSpace.Willems.smallGainNetwork C₁ C₂ γ₁ γ₂ hγ₁ hγ₂ hProd hSup₁ hSup₂).X b) → Prop},
+  (∀ (x : (i : Bool) → (OperationalSpace.Willems.smallGainNetwork C₁ C₂ γ₁ γ₂ hγ₁ hγ₂ hProd hSup₁ hSup₂).X i),
+      (OperationalSpace.Willems.smallGainNetwork C₁ C₂ γ₁ γ₂ hγ₁ hγ₂ hProd hSup₁ hSup₂).totalStorage x ≤ R → guard x) →
+    ∀ {x : (b : Bool) → (OperationalSpace.Willems.smallGainNetwork C₁ C₂ γ₁ γ₂ hγ₁ hγ₂ hProd hSup₁ hSup₂).X b},
+      (OperationalSpace.Willems.smallGainNetwork C₁ C₂ γ₁ γ₂ hγ₁ hγ₂ hProd hSup₁ hSup₂).totalStorage x ≤ R →
+        Becoming.Viability.Kernel
+          (OperationalSpace.Willems.smallGainNetwork C₁ C₂ γ₁ γ₂ hγ₁ hγ₂ hProd hSup₁ hSup₂).networkProcess guard x
+@OperationalSpace.Willems.quadratic_small_gain_step_le : ∀ {X₁ X₂ : Type u_1}
+  (C₁ : OperationalSpace.Willems.RelDissipative X₁ ℝ ℝ) (C₂ : OperationalSpace.Willems.RelDissipative X₂ ℝ ℝ)
+  (γ₁ γ₂ : ℝ),
+  0 ≤ γ₁ →
+    0 ≤ γ₂ →
+      γ₁ * γ₂ ≤ 1 →
+        (∀ (u y : ℝ), C₁.supplyRate u y ≤ γ₁ ^ 2 * u ^ 2 - y ^ 2) →
+          (∀ (u y : ℝ), C₂.supplyRate u y ≤ γ₂ ^ 2 * u ^ 2 - y ^ 2) →
+            ∀ {x x' : X₁ × X₂} {u : ℝ × ℝ},
+              (OperationalSpace.Willems.crossFeedbackProcess C₁ C₂).step x u x' →
+                OperationalSpace.Willems.smallGainStorage C₁ C₂ γ₁ γ₂ x' ≤
+                  OperationalSpace.Willems.smallGainStorage C₁ C₂ γ₁ γ₂ x
+@OperationalSpace.Willems.quadratic_small_gain_certificate : ∀ {X₁ X₂ : Type u_1}
+  (C₁ : OperationalSpace.Willems.RelDissipative X₁ ℝ ℝ) (C₂ : OperationalSpace.Willems.RelDissipative X₂ ℝ ℝ)
+  (γ₁ γ₂ R : ℝ),
+  0 ≤ γ₁ →
+    0 ≤ γ₂ →
+      γ₁ * γ₂ ≤ 1 →
+        (∀ (u y : ℝ), C₁.supplyRate u y ≤ γ₁ ^ 2 * u ^ 2 - y ^ 2) →
+          (∀ (u y : ℝ), C₂.supplyRate u y ≤ γ₂ ^ 2 * u ^ 2 - y ^ 2) →
+            ∀ {guard : X₁ × X₂ → Prop},
+              (∀ (x : X₁ × X₂), OperationalSpace.Willems.smallGainStorage C₁ C₂ γ₁ γ₂ x ≤ R → guard x) →
+                Becoming.Viability.Certificate (OperationalSpace.Willems.crossFeedbackProcess C₁ C₂) guard fun x =>
+                  OperationalSpace.Willems.smallGainStorage C₁ C₂ γ₁ γ₂ x ≤ R
+@OperationalSpace.Willems.quadratic_small_gain_certifies_kernel : ∀ {X₁ X₂ : Type u_1}
+  (C₁ : OperationalSpace.Willems.RelDissipative X₁ ℝ ℝ) (C₂ : OperationalSpace.Willems.RelDissipative X₂ ℝ ℝ)
+  (γ₁ γ₂ R : ℝ),
+  0 ≤ γ₁ →
+    0 ≤ γ₂ →
+      γ₁ * γ₂ ≤ 1 →
+        (∀ (u y : ℝ), C₁.supplyRate u y ≤ γ₁ ^ 2 * u ^ 2 - y ^ 2) →
+          (∀ (u y : ℝ), C₂.supplyRate u y ≤ γ₂ ^ 2 * u ^ 2 - y ^ 2) →
+            ∀ {guard : X₁ × X₂ → Prop},
+              (∀ (x : X₁ × X₂), OperationalSpace.Willems.smallGainStorage C₁ C₂ γ₁ γ₂ x ≤ R → guard x) →
+                ∀ {x : X₁ × X₂},
+                  OperationalSpace.Willems.smallGainStorage C₁ C₂ γ₁ γ₂ x ≤ R →
+                    Becoming.Viability.Kernel (OperationalSpace.Willems.crossFeedbackProcess C₁ C₂) guard x
+OperationalSpace.Willems.gainLoopState_two_mul : ∀ (γ₁ γ₂ : ℝ) (x₀ : ℝ × ℝ) (k : ℕ),
+  OperationalSpace.Willems.gainLoopState γ₁ γ₂ x₀ (2 * k) = ((γ₁ * γ₂) ^ k * x₀.1, (γ₁ * γ₂) ^ k * x₀.2)
+@OperationalSpace.Willems.one_add_mul_le_pow_real : ∀ {δ : ℝ}, 0 ≤ δ → ∀ (k : ℕ), 1 + ↑k * δ ≤ (1 + δ) ^ k
+@OperationalSpace.Willems.small_gain_gt_one_escapes_parametric : ∀ {γ₁ γ₂ : ℝ},
+  0 < γ₁ →
+    0 < γ₂ →
+      1 < γ₁ * γ₂ →
+        ∀ {x₀ : ℝ × ℝ},
+          x₀ ≠ (0, 0) →
+            ∀ {w₁ w₂ : ℝ},
+              0 < w₁ →
+                0 < w₂ →
+                  ∀ (R : ℝ),
+                    (∃ k,
+                        Becoming.Reach
+                            (OperationalSpace.Willems.crossFeedbackProcess (OperationalSpace.Willems.gainComp γ₁)
+                              (OperationalSpace.Willems.gainComp γ₂))
+                            x₀ ((OperationalSpace.Willems.gainLoopRun γ₁ γ₂ x₀).state (2 * k)) ∧
+                          R <
+                            w₁ *
+                                (OperationalSpace.Willems.gainComp γ₁).storage
+                                  ((OperationalSpace.Willems.gainLoopRun γ₁ γ₂ x₀).state (2 * k)).1 +
+                              w₂ *
+                                (OperationalSpace.Willems.gainComp γ₂).storage
+                                  ((OperationalSpace.Willems.gainLoopRun γ₁ γ₂ x₀).state (2 * k)).2) ∧
+                      ¬Becoming.Viability.Kernel
+                          (OperationalSpace.Willems.crossFeedbackProcess (OperationalSpace.Willems.gainComp γ₁)
+                            (OperationalSpace.Willems.gainComp γ₂))
+                          (fun x =>
+                            w₁ * (OperationalSpace.Willems.gainComp γ₁).storage x.1 +
+                                w₂ * (OperationalSpace.Willems.gainComp γ₂).storage x.2 ≤
+                              R)
+                          x₀
+OperationalSpace.Willems.quadratic_small_gain_nonvacuous_witness : ∀ (x₀ : ℝ × ℝ) (R : ℝ),
+  OperationalSpace.Willems.smallGainStorage OperationalSpace.Willems.stableComp₁ OperationalSpace.Willems.stableComp₂
+        (1 / 2) 1 x₀ ≤
+      R →
+    Becoming.Viability.Kernel
+        (OperationalSpace.Willems.crossFeedbackProcess OperationalSpace.Willems.stableComp₁
+          OperationalSpace.Willems.stableComp₂)
+        (fun x =>
+          OperationalSpace.Willems.smallGainStorage OperationalSpace.Willems.stableComp₁
+              OperationalSpace.Willems.stableComp₂ (1 / 2) 1 x ≤
+            R)
+        x₀ ∧
+      ∀ (n : ℕ),
+        OperationalSpace.Willems.smallGainStorage OperationalSpace.Willems.stableComp₁
+            OperationalSpace.Willems.stableComp₂ (1 / 2) 1 ((OperationalSpace.Willems.stableFeedbackRun x₀).state n) ≤
+          R
+@OperationalSpace.Willems.small_gain_gt_one_escapes_any_positive_weights : ∀ {x₀ : ℝ × ℝ},
+  x₀ ≠ (0, 0) →
+    ∀ {w₁ w₂ : ℝ},
+      0 < w₁ →
+        0 < w₂ →
+          ∀ (R : ℝ),
+            (∃ n x',
+                Becoming.Reach
+                    (OperationalSpace.Willems.crossFeedbackProcess OperationalSpace.Willems.escapeComp₁
+                      OperationalSpace.Willems.escapeComp₂)
+                    x₀ x' ∧
+                  x' = (OperationalSpace.Willems.escapeRun x₀).state n ∧
+                    R <
+                      w₁ * OperationalSpace.Willems.escapeComp₁.storage x'.1 +
+                        w₂ * OperationalSpace.Willems.escapeComp₂.storage x'.2) ∧
+              ¬Becoming.Viability.Kernel
+                  (OperationalSpace.Willems.crossFeedbackProcess OperationalSpace.Willems.escapeComp₁
+                    OperationalSpace.Willems.escapeComp₂)
+                  (fun x =>
+                    w₁ * OperationalSpace.Willems.escapeComp₁.storage x.1 +
+                        w₂ * OperationalSpace.Willems.escapeComp₂.storage x.2 ≤
+                      R)
+                  x₀
+@OperationalSpace.Willems.small_gain_gt_one_escapes : ∀ {x₀ : ℝ × ℝ},
+  x₀ ≠ (0, 0) →
+    ∀ (R : ℝ),
+      (∃ n x',
+          Becoming.Reach
+              (OperationalSpace.Willems.crossFeedbackProcess OperationalSpace.Willems.escapeComp₁
+                OperationalSpace.Willems.escapeComp₂)
+              x₀ x' ∧
+            x' = (OperationalSpace.Willems.escapeRun x₀).state n ∧
+              R <
+                OperationalSpace.Willems.smallGainStorage OperationalSpace.Willems.escapeComp₁
+                  OperationalSpace.Willems.escapeComp₂ 2 1 x') ∧
+        ¬Becoming.Viability.Kernel
+            (OperationalSpace.Willems.crossFeedbackProcess OperationalSpace.Willems.escapeComp₁
+              OperationalSpace.Willems.escapeComp₂)
+            (fun x =>
+              OperationalSpace.Willems.smallGainStorage OperationalSpace.Willems.escapeComp₁
+                  OperationalSpace.Willems.escapeComp₂ 2 1 x ≤
+                R)
+            x₀
+OperationalSpace.Willems.reserve_sublevel_iff_floor : ∀ (res floor : ℕ),
+  OperationalSpace.Willems.reserveComponent.storage res ≤ -↑floor ↔ floor ≤ res
+OperationalSpace.Willems.reserve_headroom_is_willems : ∀ (res res' draw renewal floor : ℕ),
+  draw ≤ res + renewal →
+    res' = res + renewal - draw →
+      OperationalSpace.Willems.reserveComponent.step res (draw, renewal) res' ∧
+        OperationalSpace.Willems.reserveComponent.storage res' - OperationalSpace.Willems.reserveComponent.storage res ≤
+            OperationalSpace.Willems.reserveComponent.supplyRate (draw, renewal)
+              (OperationalSpace.Willems.reserveComponent.out res (draw, renewal)) ∧
+          (OperationalSpace.Willems.reserveComponent.storage res ≤ -↑floor ↔ floor ≤ res)
+@OperationalSpace.Willems.reserve_headroom_certifies_kernel : ∀ {Allowed : ℕ → ℕ × ℕ → Prop},
+  (∀ (res : ℕ) (u : ℕ × ℕ), Allowed res u → u.1 ≤ u.2) →
+    ∀ (floor : ℕ) {res : ℕ},
+      floor ≤ res →
+        (Becoming.Viability.Certificate (OperationalSpace.Willems.reserveComponent.toProcess Allowed)
+            (fun r => floor ≤ r) fun r => OperationalSpace.Willems.reserveComponent.storage r ≤ -↑floor) ∧
+          Becoming.Viability.Kernel (OperationalSpace.Willems.reserveComponent.toProcess Allowed) (fun r => floor ≤ r)
+            res

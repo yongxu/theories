@@ -1,0 +1,55 @@
+@Becoming.Kernel.Diagonal.gap_unsaid : ∀ {A : Type u_1} {B : Type u_2} {same : B → B → Prop} {f : B → B},
+  Becoming.Kernel.Diagonal.Moves same f →
+    ∀ (ψ : A → A → B), ¬Becoming.Kernel.Diagonal.Says same ψ (Becoming.Kernel.Diagonal.gap f ψ)
+@Becoming.Kernel.Diagonal.fixed_of_complete : ∀ {A : Type u_1} {B : Type u_2} {same : B → B → Prop} (ψ : A → A → B),
+  (∀ (g : A → B), Becoming.Kernel.Diagonal.Says same ψ g) → ∀ (f : B → B), ∃ b, same b (f b)
+@Becoming.Kernel.Diagonal.Says.congr : ∀ {A : Type u_1} {B : Type u_2} {same : B → B → Prop},
+  (∀ (b b' b'' : B), same b b' → same b' b'' → same b b'') →
+    ∀ {ψ : A → A → B} {g g' : A → B},
+      Becoming.Kernel.Diagonal.Says same ψ g → (∀ (x : A), same (g x) (g' x)) → Becoming.Kernel.Diagonal.Says same ψ g'
+Becoming.Kernel.Diagonal.moves_not : Becoming.Kernel.Diagonal.Moves Iff Not
+@Becoming.Kernel.Diagonal.claims_incomplete : ∀ {A : Type u_1} (ψ : A → A → Prop),
+  ¬∀ (g : A → Prop), Becoming.Kernel.Diagonal.Says Iff ψ g
+@Becoming.Kernel.Diagonal.claims_gap : ∀ {A : Type u_1} (ψ : A → A → Prop),
+  ¬Becoming.Kernel.Diagonal.Says Iff ψ fun x => ¬ψ x x
+@Becoming.Kernel.Diagonal.alike_of_complete : ∀ {A : Type u_1} {B : Type u_2} (ψ : A → A → B),
+  (∀ (g : A → B), Becoming.Kernel.Diagonal.Says Eq ψ g) → ∀ (b b' : B) (decided : (x : B) → Decidable (x = b)), b' = b
+@Becoming.Kernel.Diagonal.complete_of_alike : ∀ {A : Type u_1} {B : Type u_2} (a₀ : A) (b₀ : B),
+  (∀ (b b' : B), b = b') → ∃ ψ, ∀ (g : A → B), Becoming.Kernel.Diagonal.Says Eq ψ g
+@Becoming.Kernel.Diagonal.complete_iff_alike : ∀ {A : Type u_1} {B : Type u_2} [DecidableEq B] (a₀ : A) (b₀ : B),
+  (∃ ψ, ∀ (g : A → B), Becoming.Kernel.Diagonal.Says Eq ψ g) ↔ ∀ (b b' : B), b = b'
+@Becoming.Kernel.Diagonal.Unfolds.keeps_on : ∀ {A : Type u_1} {B : Type u_2} {same : B → B → Prop} {f : B → B}
+  {φ : Nat → A → A → B},
+  Becoming.Kernel.Diagonal.Unfolds same f φ →
+    ∀ {g : A → B} (n k : Nat),
+      Becoming.Kernel.Diagonal.Says same (φ n) g → Becoming.Kernel.Diagonal.Says same (φ (n + k)) g
+@Becoming.Kernel.Diagonal.Unfolds.incomplete : ∀ {A : Type u_1} {B : Type u_2} {same : B → B → Prop} {f : B → B}
+  {φ : Nat → A → A → B},
+  Becoming.Kernel.Diagonal.Unfolds same f φ →
+    Becoming.Kernel.Diagonal.Moves same f →
+      ∀ (n : Nat), ¬Becoming.Kernel.Diagonal.Says same (φ n) (Becoming.Kernel.Diagonal.gap f (φ n))
+@Becoming.Kernel.Diagonal.Unfolds.gap_new : ∀ {A : Type u_1} {B : Type u_2} {same : B → B → Prop} {f : B → B}
+  {φ : Nat → A → A → B},
+  Becoming.Kernel.Diagonal.Unfolds same f φ →
+    Becoming.Kernel.Diagonal.Moves same f →
+      ∀ (m k : Nat), ¬Becoming.Kernel.Diagonal.Says same (φ m) (Becoming.Kernel.Diagonal.gap f (φ (m + k)))
+@Becoming.Kernel.Diagonal.Unfolds.gaps_differ : ∀ {A : Type u_1} {B : Type u_2} {same : B → B → Prop} {f : B → B}
+  {φ : Nat → A → A → B},
+  Becoming.Kernel.Diagonal.Unfolds same f φ →
+    Becoming.Kernel.Diagonal.Moves same f →
+      (∀ (b b' b'' : B), same b b' → same b' b'' → same b b'') →
+        ∀ (m k : Nat),
+          ¬∀ (x : A), same (Becoming.Kernel.Diagonal.gap f (φ m) x) (Becoming.Kernel.Diagonal.gap f (φ (m + 1 + k)) x)
+@Becoming.Kernel.Diagonal.Unfolds.never_returns : ∀ {A : Type u_1} {B : Type u_2} {same : B → B → Prop} {f : B → B}
+  {φ : Nat → A → A → B},
+  Becoming.Kernel.Diagonal.Unfolds same f φ →
+    Becoming.Kernel.Diagonal.Moves same f →
+      ∀ (n k : Nat),
+        ¬∀ (g : A → B),
+            Becoming.Kernel.Diagonal.Says same (φ (n + 1 + k)) g → Becoming.Kernel.Diagonal.Says same (φ n) g
+Becoming.Kernel.Diagonal.unfolding_fresh : ∀ (n a : Nat),
+  n < a → ∀ (x : Nat), Becoming.Kernel.Diagonal.unfolding n a x = false
+Becoming.Kernel.Diagonal.unfolding_zero : ∀ (n x : Nat), Becoming.Kernel.Diagonal.unfolding n 0 x = false
+Becoming.Kernel.Diagonal.flip_moves : Becoming.Kernel.Diagonal.Moves Eq fun b => !b
+Becoming.Kernel.Diagonal.unfolding_unfolds : Becoming.Kernel.Diagonal.Unfolds Eq (fun b => !b)
+  Becoming.Kernel.Diagonal.unfolding

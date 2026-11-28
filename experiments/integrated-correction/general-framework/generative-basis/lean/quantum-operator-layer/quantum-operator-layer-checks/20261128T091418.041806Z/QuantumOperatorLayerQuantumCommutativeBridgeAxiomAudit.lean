@@ -1,0 +1,21 @@
+import QuantumOperatorLayer.QuantumCommutativeBridge
+#print axioms QuantumOperatorLayer.diagState
+#print axioms QuantumOperatorLayer.diagState_eq_diagDensity
+#print axioms QuantumOperatorLayer.diagState_mat
+#print axioms QuantumOperatorLayer.diagState_traceDist_eq_tvDist
+#print axioms QuantumOperatorLayer.diagPosSpectralWitness
+#print axioms QuantumOperatorLayer.diagPosSpectralWitness_sqrt_apply
+#print axioms QuantumOperatorLayer.diagPosSpectralWitness_invSqrt_apply
+#print axioms QuantumOperatorLayer.diagState_chi2_eq_pearson
+#print axioms QuantumOperatorLayer.kernelToKraus
+#print axioms QuantumOperatorLayer.kernelToKraus_apply_diag
+#print axioms QuantumOperatorLayer.kernelToKraus_applyDensity_diag
+#print axioms QuantumOperatorLayer.diagPushPosSpectralWitness
+#print axioms QuantumOperatorLayer.diagPushPosSpectralWitness_invSqrt_apply
+#print axioms QuantumOperatorLayer.petz_specializes_to_bayes
+#print axioms QuantumOperatorLayer.petz_specializes_to_bayes_any
+#print axioms QuantumOperatorLayer.diagState_prod_isSeparable
+#print axioms QuantumOperatorLayer.compBasisDiagState
+#print axioms QuantumOperatorLayer.diagonal_state_obeys_chsh_two
+#print axioms QuantumOperatorLayer.commutative_subalgebra_induced_openComponent
+#print axioms QuantumOperatorLayer.three_layer_operator_synthesis

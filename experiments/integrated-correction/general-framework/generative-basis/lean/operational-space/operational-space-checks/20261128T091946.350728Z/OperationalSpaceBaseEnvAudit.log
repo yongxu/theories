@@ -1,0 +1,225 @@
+ENV_CONST	OperationalSpace.State.recOn	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.baseDist_self	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.ContractiveTube.rec	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.ContractiveTube.α	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.OperationalChannel.isNonExpansiveDPI	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.OperationalChannel._sizeOf_inst	[propext, Classical.choice, Quot.sound]	true	false	false
+ENV_CONST	OperationalSpace.OperationalChannel.id	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.Distinguishability.casesOn	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.baseDist._proof_1	[propext]	false	false	false
+ENV_CONST	OperationalSpace.mixState	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.mixState_val	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.mk.sizeOf_spec	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.baseDist_mixState_le	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.MetaethicalFirewallWitness.noConfusion	[]	false	true	false
+ENV_CONST	OperationalSpace.Distinguishability.mk.sizeOf_spec	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.dpi_id	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.State.mk.sizeOf_spec	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.ContractiveTube.hStepContract	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.baseNorm_nonneg	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.State.noConfusionType	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.BaseNormSpace.stateDistinguishability._proof_2	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.baseDist_mixState_eq	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.OperationalChannel.mk	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.State.ctorIdx	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.ContractiveTube.mk	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.ContractiveTube.noConfusion	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.AdmissibleMap	[]	false	true	false
+ENV_CONST	OperationalSpace.OperationalChannel.comp._proof_3	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.ContractiveTube.ε	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.metaethical_firewall_universal	[]	false	true	false
+ENV_CONST	OperationalSpace.Distinguishability	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_STRUCT	OperationalSpace.Distinguishability	[dist, dist_nonneg, dist_self, dist_symm, dist_triangle]
+ENV_CONST	OperationalSpace.ContractiveTube.mk._flat_ctor	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.OperationalChannel.recOn	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.ContractiveTube.step	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.OperationalChannel.mk.injEq	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.ContractiveTube.casesOn	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.generating	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.State	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_STRUCT	OperationalSpace.State	[val, pos, unit_one]
+ENV_CONST	OperationalSpace.BaseNormSpace.ctorIdx	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.nonSeparatedCounterexample._proof_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.OperationalChannel.baseDist_dpi	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.MetaethicalFirewallWitness.Law	[]	false	true	false
+ENV_CONST	OperationalSpace.State.rec	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.strict_pos_not_implies_separated	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.nonSeparatedCounterexample._proof_3	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.contractive_iter	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.realOrderedScale._proof_3	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.OperationalChannel.applyState._proof_2	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.BaseNormSpace.baseNorm_smul	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.Distinguishability.toQuasiDist	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.mixState._proof_2	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.OperationalChannel.mk.sizeOf_spec	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.MetaethicalFirewallWitness.mk.inj	[]	false	false	false
+ENV_CONST	OperationalSpace.ContractiveTube.noConfusionType	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.mixState._proof_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.Distinguishability.rec	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.MetaethicalFirewallWitness.holds	[]	false	true	false
+ENV_CONST	OperationalSpace.ContractiveTube.hAlphaNonneg	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.baseNorm_nonneg.match_1_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.OperationalChannel.comp._proof_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.BaseNormSpace.mk.inj	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.MetaethicalFirewallWitness._sizeOf_1	[]	false	false	false
+ENV_CONST	OperationalSpace.OperationalChannel.toAdmissibleMap	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.abs_unit_le_baseNorm	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.State.mk.inj	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.BaseNormSpace.baseDist_toQuasiDist	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.ContractiveTube.certifies_kernel	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.OperationalChannel.maps_pos	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.OperationalChannel.noConfusionType	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.BaseNormSpace.pos_add	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.OperationalChannel.comp	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.OperationalChannel.preserves_unit	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.State.ext	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.baseNorm	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.mk.injEq	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.MetaethicalFirewallWitness.mk._flat_ctor	[]	false	false	false
+ENV_CONST	OperationalSpace.BaseNormSpace.Pos	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.State.casesOn	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.ContractiveTube.tubeSet	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.MetaethicalFirewallWitness.ctorIdx	[]	false	false	false
+ENV_CONST	OperationalSpace.Distinguishability.ctorIdx	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.detProcess	[]	false	true	false
+ENV_CONST	OperationalSpace.realOrderedScale._proof_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.nonSeparatedCounterexample	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.OperationalChannel.map	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.mixState_isContractiveMap	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.ContractiveTube.hRadiusClosed	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.State.val	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.Distinguishability.dist	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.Distinguishability._sizeOf_inst	[propext, Classical.choice, Quot.sound]	true	false	false
+ENV_CONST	OperationalSpace.realOrderedScale	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.ContractiveTube.metric	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.MetaethicalFirewallWitness.casesOn	[]	false	true	false
+ENV_CONST	OperationalSpace.OperationalChannel.mk._flat_ctor	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.BaseNormSpace.pos_zero	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.baseNorm_neg	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.ContractiveTube.ctorIdx	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.BaseNormSpace.baseNorm_smul_nonneg	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.baseNorm_sub_le	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.ContractiveTube.radius	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.recOn	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.MetaethicalFirewallWitness.mk.noConfusion	[]	false	true	false
+ENV_CONST	OperationalSpace.AdmissibleMap.comp	[]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.mk	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace._sizeOf_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.MetaethicalFirewallWitness.rec	[]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.toDistinguishability	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.OperationalChannel.baseNorm_dpi	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace._sizeOf_inst	[propext, Classical.choice, Quot.sound]	true	false	false
+ENV_CONST	OperationalSpace.ContractiveTube.mk.noConfusion	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.splitSet_nonempty	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.splitSet_bddBelow	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.baseNorm_zero	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.pos_smul	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.IsSeparated	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.State.mk.noConfusion	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.Distinguishability.mk.injEq	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.nonSeparatedCounterexample._proof_5	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.BaseNormSpace.mk.noConfusion	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.le_baseNorm	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.baseDist	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.ContractiveTube.toViabilityInvariant	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.Distinguishability.mk.inj	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.Distinguishability.mk._flat_ctor	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.ContractiveTube.viable	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.stateDistinguishability._proof_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.ContractiveTube.toScaleTube._proof_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.contractive_iter._f	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.BaseNormSpace.baseDist_nonneg	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.contractive_iter.match_1_1	[]	false	false	false
+ENV_CONST	OperationalSpace.OperationalChannel.applyState._proof_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.OperationalChannel.ctorIdx	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.OperationalChannel.rec	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.noConfusion	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.realOrderedScale._proof_2	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.nonSeparatedCounterexample._proof_2	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.BaseNormSpace.unit	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.Distinguishability.dist_nonneg	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.Distinguishability.mk	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.State.mk.injEq	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.Distinguishability._sizeOf_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.BaseNormSpace.le_baseNorm.match_1_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.MetaethicalFirewallWitness.notUnrestricted	[]	false	true	false
+ENV_CONST	OperationalSpace.State.pos	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.baseDist_triangle	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.Distinguishability.dist_symm	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.OperationalChannel.applyState	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.MetaethicalFirewallWitness.adverseEval	[]	false	true	false
+ENV_CONST	OperationalSpace.MetaethicalFirewallWitness.p	[]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.stateDistinguishability._proof_3	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.BaseNormSpace.unit_nonneg	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_STRUCT	OperationalSpace.BaseNormSpace	[Pos, pos_zero, pos_add, pos_smul, generating, unit, unit_nonneg]
+ENV_CONST	OperationalSpace.Distinguishability.dist_triangle	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.OperationalChannel.mk.inj	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.Distinguishability.noConfusion	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.iterMap_eq_iterate._f	[]	false	false	false
+ENV_CONST	OperationalSpace.State._sizeOf_inst	[propext, Classical.choice, Quot.sound]	true	false	false
+ENV_CONST	OperationalSpace.ContractiveTube.ref	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.ContractiveTube._sizeOf_inst	[propext, Classical.choice, Quot.sound]	true	false	false
+ENV_CONST	OperationalSpace.Distinguishability.noConfusionType	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.OperationalChannel.casesOn	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.baseDist_mixState_pair_le	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.ContractiveTube	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_STRUCT	OperationalSpace.ContractiveTube	[metric, step, ref, viable, α, ε, radius, hAlphaNonneg, hAlphaLtOne, hEpsNonneg, hRadiusClosed, hStepContract, hTubeSound]
+ENV_CONST	OperationalSpace.Distinguishability.recOn	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.OperationalChannel	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_STRUCT	OperationalSpace.OperationalChannel	[map, maps_pos, preserves_unit]
+ENV_CONST	OperationalSpace.dpi_iter	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.IsContractiveMap	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.iterMap_eq_iterate.match_1_1	[]	false	false	false
+ENV_CONST	OperationalSpace.OperationalChannel.comp._proof_2	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.State.noConfusion	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.noConfusionType	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.MetaethicalFirewallWitness.noConfusionType	[]	false	false	false
+ENV_CONST	OperationalSpace.Distinguishability.mk.noConfusion	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.OperationalChannel.id._proof_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.ContractiveTube.mk.injEq	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.MetaethicalFirewallWitness.f	[]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.baseDist.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.OperationalChannel._sizeOf_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.ContractiveTube.hTubeSound	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.MetaethicalFirewallWitness.recOn	[]	false	true	false
+ENV_CONST	OperationalSpace.ContractiveTube._sizeOf_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.BaseNormSpace.baseNorm_smul_nonneg_le	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.State.unit_one	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.baseNorm_le_of_split	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.stateDistinguishability._proof_4	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.OperationalChannel.noConfusion	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.MetaethicalFirewallWitness	[]	false	true	false
+ENV_STRUCT	OperationalSpace.MetaethicalFirewallWitness	[Law, d, holds, p, f, adverseEval, notUnrestricted]
+ENV_CONST	OperationalSpace.BaseNormSpace.stateDistinguishability	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.rec	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.mk._flat_ctor	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.BaseNormSpace.casesOn	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.baseNorm_add_le	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.MetaethicalFirewallWitness._sizeOf_inst	[]	true	false	false
+ENV_CONST	OperationalSpace.MetaethicalFirewallWitness.mk	[]	false	true	false
+ENV_CONST	OperationalSpace.State.mk._flat_ctor	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.BaseNormSpace.splitSet	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.iterMap_eq_iterate	[]	false	true	false
+ENV_CONST	OperationalSpace.MetaethicalFirewallWitness.d	[]	false	true	false
+ENV_CONST	OperationalSpace.IsNonExpansiveDPI	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.baseDist_symm	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.ContractiveTube.toScaleTube	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.MetaethicalFirewallWitness.mk.sizeOf_spec	[]	false	false	false
+ENV_CONST	OperationalSpace.AdmissibleMap.id	[]	false	true	false
+ENV_CONST	OperationalSpace.ContractiveTube.mk.inj	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.Distinguishability.dist_self	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.ContractiveTube.hAlphaLtOne	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.OperationalChannel.mk.noConfusion	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.State._sizeOf_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.nonSeparatedCounterexample._proof_4	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.MetaethicalFirewallWitness.mk.injEq	[propext]	false	false	false
+ENV_CONST	OperationalSpace.ContractiveTube.mk.sizeOf_spec	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.State.mk	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.OperationalChannel.baseDist_vec_dpi	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.ContractiveTube.recOn	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.ContractiveTube.hEpsNonneg	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.dpi_comp	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.ContractiveTube.toViabilityCertificate	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.BaseNormSpace.baseNorm_of_pos	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_AUDIT_DONE COUNT=218

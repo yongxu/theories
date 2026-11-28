@@ -1,5 +1,7 @@
 import Becoming.Recurrence
 import Becoming.Branching
+import Becoming.Kernel.Diagonal
+import Becoming.Kernel.FiniteCounting
 
 /-!
 # A family of readings within what it reads
@@ -75,38 +77,33 @@ def Moves (same : B → B → Prop) (f : B → B) : Prop := ∀ b, ¬ same b (f 
 /-- No member says the gap. -/
 theorem gap_unsaid {same : B → B → Prop} {f : B → B} (moves : Moves same f) (ψ : A → A → B) :
     ¬ Says same ψ (gap f ψ) :=
-  fun ⟨a, h⟩ => moves (ψ a a) (h a)
+  _root_.Becoming.Kernel.Diagonal.gap_unsaid moves ψ
 
 /-- Lawvere's fixed point: where every reading is said, every map has a value alike with
 its image. -/
 theorem fixed_of_complete {same : B → B → Prop} (ψ : A → A → B) (all : ∀ g, Says same ψ g)
     (f : B → B) : ∃ b, same b (f b) :=
-  match all (gap f ψ) with
-  | ⟨a, h⟩ => ⟨ψ a a, h a⟩
+  _root_.Becoming.Kernel.Diagonal.fixed_of_complete ψ all f
 
 /-- Saying carries over to a reading alike at every point. -/
 theorem Says.congr {same : B → B → Prop} (trans : ∀ b b' b'', same b b' → same b' b'' → same b b'')
     {ψ : A → A → B} {g g' : A → B} (h : Says same ψ g) (e : ∀ x, same (g x) (g' x)) :
     Says same ψ g' :=
-  match h with
-  | ⟨a, ha⟩ => ⟨a, fun x => trans _ _ _ (ha x) (e x)⟩
+  _root_.Becoming.Kernel.Diagonal.Says.congr trans h e
 
 /-! ## Claims -/
 
 /-- A claim is never alike with its negation. -/
 theorem moves_not : Moves Iff Not :=
-  fun P h =>
-    have np : ¬ P := fun p => h.mp p p
-    np (h.mpr np)
+  _root_.Becoming.Kernel.Diagonal.moves_not
 
 /-- No family of claims indexed by what it reads realizes every pattern of claims. -/
 theorem claims_incomplete (ψ : A → A → Prop) : ¬ ∀ g : A → Prop, Says Iff ψ g :=
-  fun all => match fixed_of_complete ψ all Not with
-    | ⟨P, h⟩ => moves_not P h
+  _root_.Becoming.Kernel.Diagonal.claims_incomplete ψ
 
 /-- In particular no member realizes exactly the members that do not realize themselves. -/
 theorem claims_gap (ψ : A → A → Prop) : ¬ Says Iff ψ (fun x => ¬ ψ x x) :=
-  gap_unsaid moves_not ψ
+  _root_.Becoming.Kernel.Diagonal.claims_gap ψ
 
 /-! ## Exactly where nothing differs -/
 
@@ -114,26 +111,18 @@ theorem claims_gap (ψ : A → A → Prop) : ¬ Says Iff ψ (fun x => ¬ ψ x x)
 tell apart from `b`. -/
 theorem alike_of_complete (ψ : A → A → B) (all : ∀ g, Says Eq ψ g) (b b' : B)
     (decided : ∀ x : B, Decidable (x = b)) : b' = b :=
-  match fixed_of_complete ψ all (fun x => match decided x with
-      | isTrue _ => b'
-      | isFalse _ => b) with
-  | ⟨x, fixed⟩ => by
-    revert fixed
-    cases decided x with
-    | isTrue same => exact fun fixed => fixed.symm.trans same
-    | isFalse differ => exact fun fixed => absurd fixed differ
+  _root_.Becoming.Kernel.Diagonal.alike_of_complete ψ all b b' decided
 
 /-- Where values have nothing to tell apart, one member says every reading. -/
 theorem complete_of_alike (a₀ : A) (b₀ : B) (alike : ∀ b b' : B, b = b') :
     ∃ ψ : A → A → B, ∀ g, Says Eq ψ g :=
-  ⟨fun _ _ => b₀, fun g => ⟨a₀, fun x => alike b₀ (g x)⟩⟩
+  _root_.Becoming.Kernel.Diagonal.complete_of_alike a₀ b₀ alike
 
 /-- A family within says every reading exactly when the values have nothing to tell
 apart. -/
 theorem complete_iff_alike [DecidableEq B] (a₀ : A) (b₀ : B) :
     (∃ ψ : A → A → B, ∀ g, Says Eq ψ g) ↔ ∀ b b' : B, b = b' :=
-  ⟨fun ⟨ψ, all⟩ b b' => alike_of_complete ψ all b' b (fun x => decEq x b'),
-   complete_of_alike a₀ b₀⟩
+  _root_.Becoming.Kernel.Diagonal.complete_iff_alike a₀ b₀
 
 /-! ## Completion is an unfolding -/
 
@@ -176,46 +165,17 @@ theorem Unfolds.never_returns (U : Unfolds same f φ) (moves : Moves same f) (n 
 
 end Unfolding
 
-theorem two_ne_odd : ∀ a b : Nat, a + a ≠ b + b + 1
-  | 0, _, h => nomatch h
-  | a + 1, 0, h => nomatch Nat.succ.inj ((congrArg Nat.succ (Nat.succ_add a a)).symm.trans h)
-  | a + 1, b + 1, h => two_ne_odd a b (Nat.succ.inj (Nat.succ.inj
-      ((congrArg Nat.succ (Nat.succ_add a a)).symm.trans
-        (h.trans (congrArg (· + 1) (congrArg Nat.succ (Nat.succ_add b b)))))))
+theorem two_ne_odd : ∀ a b : Nat, a + a ≠ b + b + 1 :=
+  _root_.Becoming.Kernel.FiniteCounting.two_ne_odd
 
 /-- Pairwise different readings are not all alike with members of a finite stock: with no
-decision, by halving the sequence into its even and odd places. -/
+decision, by halving the sequence into its even and odd places (delegated to
+`Becoming.Kernel.FiniteCounting.indexed_stock_unheld`). -/
 theorem stock_unheld {same : B → B → Prop} (symm : ∀ b b', same b b' → same b' b)
     (trans : ∀ b b' b'', same b b' → same b' b'' → same b b'') :
     ∀ (L : Nat) (r : Nat → A → B) (d : Nat → A → B),
-      (∀ m n, m < n → ¬ ∀ x, same (d m x) (d n x)) → ¬ ∀ n, ∃ i, i < L ∧ ∀ x, same (r i x) (d n x)
-  | 0, _, _, _, H => match H 0 with | ⟨i, hi, _⟩ => absurd hi (Nat.not_lt_zero i)
-  | L + 1, r, d, differ, H =>
-    have notBoth : ¬ ((∃ a, ∀ x, same (r L x) (d (a + a) x)) ∧
-        (∃ b, ∀ x, same (r L x) (d (b + b + 1) x))) :=
-      fun ⟨⟨a, ha⟩, ⟨b, hb⟩⟩ =>
-        have alike : ∀ x, same (d (a + a) x) (d (b + b + 1) x) :=
-          fun x => trans _ _ _ (symm _ _ (ha x)) (hb x)
-        match Nat.lt_or_gt_of_ne (two_ne_odd a b) with
-        | .inl lt => differ _ _ lt alike
-        | .inr gt => differ _ _ gt (fun x => symm _ _ (alike x))
-    have evens : ¬ (∃ a, ∀ x, same (r L x) (d (a + a) x)) → False := fun none =>
-      stock_unheld symm trans L r (fun n => d (n + n))
-        (fun _ _ lt => differ _ _ (Nat.add_lt_add lt lt))
-        (fun n => match H (n + n) with
-          | ⟨i, hi, hr⟩ =>
-            match decEq i L with
-            | isTrue e => False.elim (none ⟨n, e ▸ hr⟩)
-            | isFalse ne => ⟨i, Nat.lt_of_le_of_ne (Nat.le_of_lt_succ hi) ne, hr⟩)
-    have odds : ¬ (∃ b, ∀ x, same (r L x) (d (b + b + 1) x)) → False := fun none =>
-      stock_unheld symm trans L r (fun n => d (n + n + 1))
-        (fun _ _ lt => differ _ _ (Nat.succ_lt_succ (Nat.add_lt_add lt lt)))
-        (fun n => match H (n + n + 1) with
-          | ⟨i, hi, hr⟩ =>
-            match decEq i L with
-            | isTrue e => False.elim (none ⟨n, e ▸ hr⟩)
-            | isFalse ne => ⟨i, Nat.lt_of_le_of_ne (Nat.le_of_lt_succ hi) ne, hr⟩)
-    evens (fun e => odds (fun o => notBoth ⟨e, o⟩))
+      (∀ m n, m < n → ¬ ∀ x, same (d m x) (d n x)) → ¬ ∀ n, ∃ i, i < L ∧ ∀ x, same (r i x) (d n x) :=
+  fun L r d differ => _root_.Becoming.Kernel.FiniteCounting.indexed_stock_unheld symm trans L r d differ
 
 /-- No finite stock of readings holds what an unfolding family misses. -/
 theorem Unfolds.unheld {same : B → B → Prop} {f : B → B} {φ : Nat → A → A → B}

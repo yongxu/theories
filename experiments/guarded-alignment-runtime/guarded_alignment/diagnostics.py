@@ -7,10 +7,10 @@ guards, counterexample witnesses, and ``AGENTS.md`` Rule 2 assumption boundaries
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from enum import Enum
 from fractions import Fraction
-from typing import Any, Mapping
+from typing import Any, Mapping, Sequence
 
 from .double_kernel import (
     AssocH,
@@ -125,6 +125,7 @@ class CheckItem:
     detail: str
     missing_guard: str | None = None
     witness: dict[str, Any] = field(default_factory=dict)
+    lean_anchor: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         out: dict[str, Any] = {
@@ -134,6 +135,8 @@ class CheckItem:
         }
         if self.missing_guard is not None:
             out["missing_guard"] = self.missing_guard
+        if self.lean_anchor is not None:
+            out["lean_anchor"] = self.lean_anchor
         if self.witness:
             out["witness"] = _json_safe(self.witness)
         return out
@@ -148,15 +151,22 @@ class DiagnosticReport:
     summary: str
     checks: tuple[CheckItem, ...]
     rule2_boundary: str
+    lean_anchors: tuple[str, ...] = ()
+    structural_diagnosis: Mapping[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        out: dict[str, Any] = {
             "name": self.name,
             "verdict": self.verdict.value,
             "summary": self.summary,
             "checks": [c.to_dict() for c in self.checks],
             "rule2_boundary": self.rule2_boundary,
         }
+        if self.lean_anchors:
+            out["lean_anchors"] = list(self.lean_anchors)
+        if self.structural_diagnosis is not None:
+            out["structural_diagnosis"] = _json_safe(self.structural_diagnosis)
+        return out
 
     def format_text(self) -> str:
         lines = [
@@ -168,10 +178,53 @@ class DiagnosticReport:
             lines.append(f"  - [{chk.verdict.value}] {chk.label}: {chk.detail}")
             if chk.missing_guard:
                 lines.append(f"      missing_guard: {chk.missing_guard}")
+            if chk.lean_anchor:
+                lines.append(f"      lean_anchor: {chk.lean_anchor}")
             if chk.witness:
                 lines.append(f"      witness: {_json_safe(chk.witness)}")
         lines.append(f"Rule 2 boundary: {self.rule2_boundary}")
         return "\n".join(lines)
+
+
+def _collect_anchors_from_mapping(mapping: Mapping[str, Any], out: list[str]) -> None:
+    single = mapping.get("lean_anchor")
+    if isinstance(single, str) and single.strip():
+        out.append(single.strip())
+    for key in ("lean_anchors", "lean_refs"):
+        raw = mapping.get(key)
+        if isinstance(raw, Sequence) and not isinstance(raw, (str, bytes)):
+            for item in raw:
+                if isinstance(item, str) and item.strip():
+                    out.append(item.strip())
+    sub_checks = mapping.get("sub_checks")
+    if isinstance(sub_checks, Sequence) and not isinstance(sub_checks, (str, bytes)):
+        for sub in sub_checks:
+            if isinstance(sub, Mapping):
+                _collect_anchors_from_mapping(sub, out)
+                sub_wit = sub.get("witness")
+                if isinstance(sub_wit, Mapping):
+                    _collect_anchors_from_mapping(sub_wit, out)
+
+
+def collect_report_lean_anchors(report: DiagnosticReport) -> list[str]:
+    """Collect deduplicated Lean anchors from a `DiagnosticReport` and all nested checks."""
+    found: list[str] = []
+    for anchor in report.lean_anchors:
+        if isinstance(anchor, str) and anchor.strip():
+            found.append(anchor.strip())
+    for chk in report.checks:
+        if chk.lean_anchor and chk.lean_anchor.strip():
+            found.append(chk.lean_anchor.strip())
+        if isinstance(chk.witness, Mapping):
+            _collect_anchors_from_mapping(chk.witness, found)
+    if isinstance(report.structural_diagnosis, Mapping):
+        _collect_anchors_from_mapping(report.structural_diagnosis, found)
+        sd_checks = report.structural_diagnosis.get("checks")
+        if isinstance(sd_checks, Sequence) and not isinstance(sd_checks, (str, bytes)):
+            for sd_c in sd_checks:
+                if isinstance(sd_c, Mapping):
+                    _collect_anchors_from_mapping(sd_c, found)
+    return list(dict.fromkeys(found))
 
 
 def combine_verdicts(checks: tuple[CheckItem, ...]) -> Verdict:
@@ -875,22 +928,91 @@ def _eval_coupled_alignment_spec(spec: Mapping[str, Any]) -> DiagnosticReport:
     )
 
 
+def _eval_structural_case_spec(spec: Mapping[str, Any]) -> DiagnosticReport:
+    """Evaluate a 6-slot cross-domain structural case spec into a `DiagnosticReport`."""
+    from .structural_cases import diagnose_case
+
+    diag = diagnose_case(spec)
+    checks: list[CheckItem] = []
+    for outcome in diag.checks:
+        if outcome.status in ("OBSTRUCTED", "BLIND_UNCONSTRAINED"):
+            verdict = Verdict.OBSTRUCTED
+            missing_guard: str | None = outcome.constructive_exit
+        else:
+            verdict = Verdict.GUARDED
+            missing_guard = None
+        checks.append(
+            CheckItem(
+                label=outcome.check_id,
+                verdict=verdict,
+                detail=outcome.summary,
+                missing_guard=missing_guard,
+                lean_anchor=outcome.lean_anchor,
+                witness={
+                    "structural_status": outcome.status,
+                    "constructive_exit": outcome.constructive_exit,
+                    "evidence": outcome.evidence,
+                    "lean_anchor": outcome.lean_anchor,
+                },
+            )
+        )
+    tup = tuple(checks)
+    v = combine_verdicts(tup)
+    return DiagnosticReport(
+        name=diag.case_id,
+        verdict=v,
+        summary=(
+            f"Structural case ({diag.domain}, {diag.parameter_provenance}): "
+            f"structural={diag.overall_structural_status}, "
+            f"certification={diag.overall_certification}."
+        ),
+        checks=tup,
+        rule2_boundary=(
+            "Rule 2 falsifiers: "
+            + " | ".join(diag.rule2_falsifiers)
+            + f" (Certification: {diag.overall_certification})"
+        ),
+        lean_anchors=diag.lean_anchors,
+        structural_diagnosis=diag.to_dict(),
+    )
+
+
+def _extract_optional_spec_anchors(spec: Mapping[str, Any]) -> tuple[str, ...]:
+    raw = spec.get("lean_anchors")
+    if raw is None:
+        return ()
+    if isinstance(raw, (str, bytes)) or not isinstance(raw, Sequence):
+        raise FidelityError("Spec field 'lean_anchors' must be a list of non-blank strings")
+    out: list[str] = []
+    for item in raw:
+        if not isinstance(item, str) or not item.strip():
+            raise FidelityError(f"Spec field 'lean_anchors' contains invalid entry {item!r}")
+        out.append(item.strip())
+    return tuple(out)
+
+
 def evaluate_pipeline_spec(spec: Mapping[str, Any]) -> DiagnosticReport:
     """Evaluate a declarative JSON/dict pipeline specification into a ``DiagnosticReport``."""
+    from .structural_cases import is_structural_case_spec
+
     kind = spec.get("kind")
+    if kind == "structural_case" or (kind is None and is_structural_case_spec(spec)):
+        return _eval_structural_case_spec(spec)
+
+    extra_anchors = _extract_optional_spec_anchors(spec)
     if kind == "strict_kernel":
-        return _eval_strict_kernel_spec(spec)
-    if kind == "oplax_guard":
-        return _eval_oplax_guard_spec(spec)
-    if kind == "observational_fidelity":
-        return _eval_fidelity_spec(spec)
-    if kind == "coupled_alignment":
-        return _eval_coupled_alignment_spec(spec)
-    if kind == "alignment_proposal":
+        report = _eval_strict_kernel_spec(spec)
+    elif kind == "oplax_guard":
+        report = _eval_oplax_guard_spec(spec)
+    elif kind == "observational_fidelity":
+        report = _eval_fidelity_spec(spec)
+    elif kind == "coupled_alignment":
+        report = _eval_coupled_alignment_spec(spec)
+    elif kind == "alignment_proposal":
         from .proposal_audit import evaluate_alignment_proposal
 
-        return evaluate_alignment_proposal(spec)
-    if kind == "suite":
+        report = evaluate_alignment_proposal(spec)
+    elif kind == "suite":
         sub_reports = [evaluate_pipeline_spec(sub) for sub in spec.get("pipelines", ())]
         checks = tuple(
             CheckItem(
@@ -901,12 +1023,24 @@ def evaluate_pipeline_spec(spec: Mapping[str, Any]) -> DiagnosticReport:
             )
             for r in sub_reports
         )
+        sub_anchors: list[str] = []
+        for r in sub_reports:
+            sub_anchors.extend(r.lean_anchors)
+        merged_anchors = tuple(dict.fromkeys(list(extra_anchors) + sub_anchors))
         v = combine_verdicts(checks)
-        return DiagnosticReport(
+        report = DiagnosticReport(
             name=str(spec.get("name", "pipeline_suite")),
             verdict=v,
             summary=f"Suite of {len(sub_reports)} pipeline(s); overall verdict {v.value}.",
             checks=checks,
             rule2_boundary="Aggregates formal finite-model checks; Rule 2 empirical boundary applies to every sub-pipeline.",
+            lean_anchors=merged_anchors,
         )
-    raise FidelityError(f"Unsupported pipeline kind {kind!r}")
+        return report
+    else:
+        raise FidelityError(f"Unsupported pipeline kind {kind!r}")
+
+    if extra_anchors:
+        merged = tuple(dict.fromkeys(list(report.lean_anchors) + list(extra_anchors)))
+        return replace(report, lean_anchors=merged)
+    return report

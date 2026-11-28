@@ -93,7 +93,7 @@ import check as audit_support  # noqa: E402
 # The foundation the core builds on: three modules, checked with the core and not counted in it, in
 # no layer (08 §3).
 FOUNDATION = ["GenerativeCore", "InquirySufficiency", "RelationalRenewal"]
-# L0 closed relational kernel (11 Init-only modules: Grammar, Frame, CommonResponse, PredicateIteration, RelSpan, Viability).
+# L0 closed relational kernel (16 Init-only modules: Grammar, Core Kernel I, Frame, CommonResponse, PredicateIteration, RelSpan, Viability).
 KERNEL = [
     "GenerativeCore",
     "Becoming.Prelude",
@@ -101,6 +101,11 @@ KERNEL = [
     "Becoming.Grammar",
     "Becoming.GrammarMap",
     "Becoming.GrammarLaws",
+    "Becoming.Kernel.Modal",
+    "Becoming.Kernel.DissipativeOpen",
+    "Becoming.Kernel.Enriched",
+    "Becoming.Kernel.Diagonal",
+    "Becoming.Kernel.FiniteCounting",
     "Becoming.Frame",
     "Becoming.CommonResponse",
     "Becoming.PredicateIteration",
@@ -111,7 +116,7 @@ KERNEL = [
 # unfolding's records, a world being a run of the frame) with every module of the package it
 # imports; then L1 and L2. With the foundation's `import Std` removed, the core compiles from the
 # prelude alone. Compile order comes from the imports.
-CORE = ["Becoming.Grammar", "Becoming.GrammarReadings", "Becoming.GrammarMap", "Becoming.GrammarTesting", "Becoming.GrammarCandidates", "Becoming.MapInstances", "Becoming.MapRegions", "Becoming.Prelude", "Becoming.CoreHelpers", "Becoming.GrammarLaws", "Becoming.GrammarConditionals", "Becoming.CommonResponse", "Becoming.GrammarTransport", "Becoming.ShownOrder", "Becoming.World", "Becoming.Witnesses", "Becoming.Frame", "Becoming.Laws", "Becoming.Labelled", "Becoming.Inquiry", "Becoming.Derivation", "Becoming.ClassifiedBeliefProcesses", "Becoming.MoveOutcomeProcesses", "Becoming.Recurrence", "Becoming.Diagonal", "Becoming.Context", "Becoming.ContextArrivalTraces", "Becoming.Quantum", "Becoming.Renewal", "Becoming.Dependence",
+CORE = ["Becoming.Grammar", "Becoming.GrammarReadings", "Becoming.GrammarMap", "Becoming.GrammarTesting", "Becoming.GrammarCandidates", "Becoming.MapInstances", "Becoming.MapRegions", "Becoming.Prelude", "Becoming.CoreHelpers", "Becoming.GrammarLaws", "Becoming.Kernel.Modal", "Becoming.Kernel.DissipativeOpen", "Becoming.Kernel.Enriched", "Becoming.Kernel.Diagonal", "Becoming.Kernel.FiniteCounting", "Becoming.GrammarConditionals", "Becoming.CommonResponse", "Becoming.GrammarTransport", "Becoming.ShownOrder", "Becoming.World", "Becoming.Witnesses", "Becoming.Frame", "Becoming.Laws", "Becoming.Labelled", "Becoming.Inquiry", "Becoming.Derivation", "Becoming.ClassifiedBeliefProcesses", "Becoming.MoveOutcomeProcesses", "Becoming.Recurrence", "Becoming.Diagonal", "Becoming.Context", "Becoming.ContextArrivalTraces", "Becoming.Quantum", "Becoming.Renewal", "Becoming.Dependence",
         "Becoming.Restoration", "Becoming.Horizon", "Becoming.Joint", "Becoming.Experiment", "Becoming.Mechanism", "Becoming.Unfolding", "Becoming.Irreversibility", "Becoming.LawAlongRun", "Becoming.Histories", "Becoming.Branching", "Becoming.Listing", "Becoming.Stuttering", "Becoming.Reordering", "Becoming.IdleRemoval", "Becoming.OrderNormal", "Becoming.OneStep", "Becoming.Weighted", "Becoming.Transmission", "Becoming.Succession", "Becoming.Attraction",
         "Becoming.Substitution",
         "Becoming.Arising", "Becoming.Flow", "Becoming.Stock", "Becoming.Change", "Becoming.Population",

@@ -1,0 +1,16 @@
+'Generative.Conditional.Renewal.link_add_one_comm' does not depend on any axioms
+'Generative.Conditional.Renewal.link_le_of_add_eq' does not depend on any axioms
+'Generative.Conditional.Renewal.mem_aged' does not depend on any axioms
+'Generative.Conditional.Renewal.mem_formed' does not depend on any axioms
+'Generative.Conditional.Renewal.token_origin' does not depend on any axioms
+'Generative.Conditional.Renewal.le_maxOver' does not depend on any axioms
+'Generative.Conditional.Renewal.History.settled_within' does not depend on any axioms
+'Generative.Conditional.Renewal.step_within' does not depend on any axioms
+'Generative.Conditional.Renewal.execution_within' does not depend on any axioms
+'Generative.Conditional.Renewal.execution_formation_supported' does not depend on any axioms
+'Generative.Conditional.Renewal.live_has_alive_token' does not depend on any axioms
+'Generative.Conditional.Renewal.alive_token_recent_formation' does not depend on any axioms
+'Generative.Conditional.Renewal.live_late_has_recent_formation' does not depend on any axioms
+'Generative.Conditional.Renewal.live_late_descends_from_realized_closure' does not depend on any axioms
+'Generative.Conditional.Renewal.find_or_none' does not depend on any axioms
+'Generative.Conditional.Renewal.endless_renewal_needs_closure_and_adequate_kind' does not depend on any axioms

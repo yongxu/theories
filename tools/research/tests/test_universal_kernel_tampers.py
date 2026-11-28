@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """-O-safe negative tamper and Board Rule 9 downward-call suite for UniversalKernel.
 
-AI-written (Phase C2 + ECW1 Downward Inversion, 27 November 2026).
+AI-written (Phase C2 + ECW1 Downward Inversion + Wave 1 Core Kernel II Inversion,
+27–28 November 2026).
 
 Verifies:
 1. Downward call-graph proofs in Lean's compiled environment (`lake env lean`):
@@ -10,12 +11,17 @@ Verifies:
    - `Becoming.SeamLoop.agree_refutes_factorizing_cert` invokes `Becoming.agree_refutes_factorizing_cert` (Frame Tier 0a)
    - `UniversalKernel.l3_commutant_drain_viability_split` invokes `Becoming.agree_refutes_factorizing_cert`
    - `UniversalKernel.l3_commutant_widening_heals` invokes `Becoming.widening_heals_iff`
-   - `UniversalKernel.l2_kernel_tv_dpi_from_quantum` invokes `QuantumOperatorLayer.traceDist_data_processing`
+   - `UniversalKernel.l2_kernel_tv_dpi_via_operational_space` invokes `OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm`
+   - `UniversalKernel.l2_kernel_tv_dpi_from_quantum` delegates to `UniversalKernel.l2_kernel_tv_dpi_via_operational_space` (no quantum/Cholesky detour)
+   - `UniversalKernel.l3_kraus_obeys_dpi` invokes `OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm`
+   - `UniversalKernel.l3_no_universal_quantum_cloning` invokes `OperationalSpace.no_broadcasting_of_dist_expansion`
    - `UniversalKernel.metaethical_firewall_universal` invokes `Becoming.dynamicsLaw_cannot_entail_unrestricted`
-2. Structural `L0` & `UniversalKernel` downward import isolation:
+2. Structural `L0`, `OperationalSpace`, & `UniversalKernel` downward import isolation:
    - `Becoming.Viability` does not import `Becoming.World` or `Becoming.Witnesses`.
    - `UniversalKernel.Base` and `UniversalKernel.UniversalLaws` do not import `Becoming.MasterSpine`,
      `Becoming.SeamLoop`, `ObservationalFidelity`, `AlignmentReals`, or `QuantumOperatorLayer`.
+   - `OperationalSpace.Base` and `OperationalSpace.Models.ClassicalL2` do not import
+     `QuantumOperatorLayer` or `UniversalKernel`.
 3. Hypothesis-weakening negative tampers fail Lean typechecking (non-contractive `α = 1`, omitted
    `Respects` hypothesis, false positivity on rank-deficient PSD witness).
 """
@@ -34,6 +40,8 @@ LEAN_DIR = REPO / "experiments/integrated-correction/general-framework/generativ
 VIABILITY_FILE = LEAN_DIR / "becoming/Becoming/Viability.lean"
 UK_BASE_FILE = LEAN_DIR / "universal-kernel/UniversalKernel/Base.lean"
 UK_LAWS_FILE = LEAN_DIR / "universal-kernel/UniversalKernel/UniversalLaws.lean"
+OS_BASE_FILE = LEAN_DIR / "operational-space/OperationalSpace/Base.lean"
+OS_CLASSICAL_L2_FILE = LEAN_DIR / "operational-space/OperationalSpace/Models/ClassicalL2.lean"
 
 
 def _require(cond: bool, msg: str) -> None:
@@ -77,6 +85,21 @@ class UniversalKernelTamperTests(unittest.TestCase):
             ):
                 self.assertNotIn(forbidden_imp, text, f"{path.name} must not {forbidden_imp}")
 
+    def test_operational_space_base_and_classical_l2_isolation(self) -> None:
+        for path in (OS_BASE_FILE, OS_CLASSICAL_L2_FILE):
+            text = path.read_text(encoding="utf-8")
+            import_lines = [
+                line.strip()
+                for line in text.splitlines()
+                if line.lstrip().startswith("import ")
+            ]
+            for line in import_lines:
+                for forbidden_prefix in ("import QuantumOperatorLayer", "import UniversalKernel"):
+                    self.assertFalse(
+                        line.startswith(forbidden_prefix),
+                        f"{path.name} must not have `{forbidden_prefix}` (found `{line}`)",
+                    )
+
     def test_downward_rule9_constant_dependencies(self) -> None:
         snippet = """import Lean
 import UniversalKernel
@@ -92,9 +115,10 @@ open Lean in
     (`UniversalKernel.l3_commutant_drain_viability_split, `QuantumOperatorLayer.commutant_drain_blind_to_local),
     (`UniversalKernel.l3_commutant_widening_heals, `Becoming.widening_heals_iff),
     (`UniversalKernel.l3_commutant_widening_heals, `Becoming.widening_heals_pair_breaks_agree),
-    (`UniversalKernel.l2_kernel_tv_dpi_from_quantum, `QuantumOperatorLayer.traceDist_data_processing),
-    (`UniversalKernel.l2_kernel_tv_dpi_from_quantum, `QuantumOperatorLayer.diagState_traceDist_eq_tvDist),
-    (`UniversalKernel.l2_kernel_tv_dpi_from_quantum, `QuantumOperatorLayer.kernelToKraus_applyDensity_diag),
+    (`UniversalKernel.l2_kernel_tv_dpi_via_operational_space, `OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm),
+    (`UniversalKernel.l2_kernel_tv_dpi_from_quantum, `UniversalKernel.l2_kernel_tv_dpi_via_operational_space),
+    (`UniversalKernel.l3_kraus_obeys_dpi, `OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm),
+    (`UniversalKernel.l3_no_universal_quantum_cloning, `OperationalSpace.no_broadcasting_of_dist_expansion),
     (`UniversalKernel.metaethical_firewall_universal, `Becoming.dynamicsLaw_cannot_entail_unrestricted),
     (`UniversalKernel.l3_pauli_not_joint_povm_compatible, `QuantumOperatorLayer.pauli_xz_no_joint_povm),
     (`UniversalKernel.l3_full_quantum_violates_bell_local, `QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two)
@@ -105,6 +129,11 @@ open Lean in
     let used := info.getUsedConstantsAsSet
     unless used.contains callee do
       throwError "Rule 9 violation: {caller} does not directly reference {callee}"
+  let some compatInfo := env.find? `UniversalKernel.l2_kernel_tv_dpi_from_quantum
+    | throwError "missing caller UniversalKernel.l2_kernel_tv_dpi_from_quantum"
+  let compatUsed := compatInfo.getUsedConstantsAsSet
+  if compatUsed.contains `QuantumOperatorLayer.kernelToKraus_applyDensity_diag then
+    throwError "Wave 1 regression: l2_kernel_tv_dpi_from_quantum still calls QuantumOperatorLayer.kernelToKraus_applyDensity_diag"
   IO.println "RULE9_DEPENDENCIES_OK"
 """
         res = _run_lean_snippet(snippet)

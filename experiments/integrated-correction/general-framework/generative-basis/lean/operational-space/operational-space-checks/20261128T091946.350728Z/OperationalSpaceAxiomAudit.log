@@ -1,0 +1,1 @@
+'OperationalSpace.core_kernel_ii_master_synthesis' depends on axioms: [propext, Classical.choice, Quot.sound]

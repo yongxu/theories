@@ -1,13 +1,14 @@
 import UniversalKernel.UniversalLaws
 import ObservationalFidelity
 import QuantumOperatorLayer
+import OperationalSpace.Models.QuantumL3
 
 /-!
 # Periodic Table — Tier +1 Classical/Commutative Separation (`UniversalKernel.PeriodicTable`)
 
-AI-written (Phase C2, 27 November 2026). Separates **four distinct Tier +1 predicates**
-(never conflated via `OR`, since separable quantum states already satisfy `CHSH ≤ 2` and
-single-state marginals admit product couplings):
+AI-written (Phase C2 + Wave 1 Core Kernel II Downward Inversion, 27–28 November 2026). Separates
+**four distinct Tier +1 predicates** (never conflated via `OR`, since separable quantum states
+already satisfy `CHSH ≤ 2` and single-state marginals admit product couplings):
 
 1. **`JointPOVMCompatiblePair`:** Joint positive operator-valued measurement realizing two
    prescribed projective measurements cleanly (`commuting_observables_joint_dist` holds vs.
@@ -19,8 +20,9 @@ single-state marginals admit product couplings):
    (holds for classical LHV & diagonal/separable states; violated by `bellPhiPlus` at `2√2 > 2`).
 4. **`UniversalBroadcastable`:** Admissible channel broadcasting every state with exact
    marginals (holds for every classical `FinDist U` via `pushforward (fun x => (x, x))`;
-   refuted for `KrausChannel` cloning of non-orthogonal states `|0⟩⟨0|` and `|+⟩⟨+|` directly
-   via `traceDist_data_processing`, using purely rational trace-norm bounds).
+   refuted for `KrausChannel` cloning of non-orthogonal states `|0⟩⟨0|` and `|+⟩⟨+|` downward
+   from `OperationalSpace.no_broadcasting_of_dist_expansion` via
+   `OperationalSpace.Models.QuantumL3`).
 -/
 
 namespace UniversalKernel
@@ -310,17 +312,81 @@ theorem traceDist_prod_zero_plus_ge :
   linarith
 
 /-- **Tier +1 Separation 4 (`l3_no_universal_quantum_cloning`):**
-No CPTP `KrausChannel` on qubits can clone even the two pure states `|0⟩⟨0|` and `|+⟩⟨+|`,
-since cloning strictly expands trace distance (`169/220 < 6/7`), violating `traceDist_data_processing`. -/
+No CPTP `KrausChannel` on qubits can clone even the two pure states `|0⟩⟨0|` and `|+⟩⟨+|`.
+Derived downward from the matrix-free universal obstruction
+`OperationalSpace.no_broadcasting_of_dist_expansion` (backed directly by
+`OperationalChannel.baseDist_dpi`) via `OperationalSpace.Models.QuantumL3`. -/
 theorem l3_no_universal_quantum_cloning {ι : Type*} [Fintype ι]
     (Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)) :
     ¬ (Φ.applyDensity zeroQubitState = prodDensity zeroQubitState zeroQubitState ∧
        Φ.applyDensity plusState = prodDensity plusState plusState) := by
   rintro ⟨h0, h1⟩
-  have hdpi := traceDist_data_processing Φ zeroQubitState plusState
-  rw [h0, h1] at hdpi
-  have hU := traceDist_zero_plus_le
-  have hL := traceDist_prod_zero_plus_ge
-  linarith
+  have hZeroEq : zeroQubitState = OperationalSpace.Quantum.zeroQubit := by
+    apply DensityState.ext
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [zeroQubitState, OperationalSpace.Quantum.zeroQubit, ket0State, ket0,
+        DensityState.pure, Matrix.vecMulVec_apply]
+  have hProdEq : ∀ (ρ σ : DensityState (Fin 2)),
+      prodDensity ρ σ = OperationalSpace.Quantum.prodDensity ρ σ :=
+    fun _ _ => DensityState.ext rfl
+  let C := OperationalSpace.Models.QuantumL3.quantumBipartiteComposite (Fin 2) (Fin 2)
+  let s₀ := OperationalSpace.Models.QuantumL3.densityToState OperationalSpace.Quantum.zeroQubit
+  let s₁ := OperationalSpace.Models.QuantumL3.densityToState plusState
+  have hApply0 : (OperationalSpace.Models.QuantumL3.krausOperationalChannel Φ).applyState s₀ =
+      C.prodState s₀ s₀ := by
+    rw [OperationalSpace.Models.QuantumL3.krausOperationalChannel_applyState, ← hZeroEq, h0,
+      hProdEq, hZeroEq]
+    dsimp only [C, s₀, OperationalSpace.Models.QuantumL3.quantumBipartiteComposite]
+    rw [OperationalSpace.Models.QuantumL3.stateToDensity_densityToState]
+  have hApply1 : (OperationalSpace.Models.QuantumL3.krausOperationalChannel Φ).applyState s₁ =
+      C.prodState s₁ s₁ := by
+    rw [OperationalSpace.Models.QuantumL3.krausOperationalChannel_applyState, h1, hProdEq]
+    dsimp only [C, s₁, OperationalSpace.Models.QuantumL3.quantumBipartiteComposite]
+    rw [OperationalSpace.Models.QuantumL3.stateToDensity_densityToState]
+  have hBroadcast : OperationalSpace.StateBroadcastable C (fun s => s = s₀ ∨ s = s₁)
+      (OperationalSpace.Models.QuantumL3.krausOperationalChannel Φ) := by
+    rintro s (rfl | rfl)
+    · rw [hApply0]
+      exact ⟨C.margLeft_prod s₀ s₀, C.margRight_prod s₀ s₀⟩
+    · rw [hApply1]
+      exact ⟨C.margLeft_prod s₁ s₁, C.margRight_prod s₁ s₁⟩
+  have hexpand :
+      (OperationalSpace.Models.QuantumL3.quantumBaseNormSpace (Fin 2)).baseDist s₀.val s₁.val <
+      (OperationalSpace.Models.QuantumL3.quantumBaseNormSpace (Fin 2 × Fin 2)).baseDist
+        (C.prodState s₀ s₀).val (C.prodState s₁ s₁).val := by
+    have hDist1 :
+        (OperationalSpace.Models.QuantumL3.quantumBaseNormSpace (Fin 2)).baseDist s₀.val s₁.val =
+          traceDist OperationalSpace.Quantum.zeroQubit plusState :=
+      OperationalSpace.Models.QuantumL3.quantum_baseDist_eq_traceDist
+        OperationalSpace.Quantum.zeroQubit plusState
+    have hDist2 :
+        (OperationalSpace.Models.QuantumL3.quantumBaseNormSpace (Fin 2 × Fin 2)).baseDist
+          (C.prodState s₀ s₀).val (C.prodState s₁ s₁).val =
+        traceDist
+          (OperationalSpace.Quantum.prodDensity
+            OperationalSpace.Quantum.zeroQubit OperationalSpace.Quantum.zeroQubit)
+          (OperationalSpace.Quantum.prodDensity plusState plusState) := by
+      have hp0 : C.prodState s₀ s₀ =
+          OperationalSpace.Models.QuantumL3.densityToState
+            (OperationalSpace.Quantum.prodDensity
+              OperationalSpace.Quantum.zeroQubit OperationalSpace.Quantum.zeroQubit) := by
+        dsimp only [C, s₀, OperationalSpace.Models.QuantumL3.quantumBipartiteComposite]
+        rw [OperationalSpace.Models.QuantumL3.stateToDensity_densityToState]
+      have hpp : C.prodState s₁ s₁ =
+          OperationalSpace.Models.QuantumL3.densityToState
+            (OperationalSpace.Quantum.prodDensity plusState plusState) := by
+        dsimp only [C, s₁, OperationalSpace.Models.QuantumL3.quantumBipartiteComposite]
+        rw [OperationalSpace.Models.QuantumL3.stateToDensity_densityToState]
+      rw [hp0, hpp, OperationalSpace.Models.QuantumL3.quantum_baseDist_eq_traceDist]
+    rw [hDist1, hDist2]
+    linarith [OperationalSpace.Quantum.traceDist_zeroQubit_plusState_le,
+      OperationalSpace.Quantum.traceDist_prod_zeroQubit_plusState_ge]
+  exact OperationalSpace.no_broadcasting_of_dist_expansion C (fun s => s = s₀ ∨ s = s₁)
+    (OperationalSpace.Models.QuantumL3.krausOperationalChannel Φ)
+    (Or.inl rfl) (Or.inr rfl)
+    (OperationalSpace.Models.QuantumL3.pure_uniqueProductMarginal ket0 ket0_norm)
+    (OperationalSpace.Models.QuantumL3.pure_uniqueProductMarginal plusVec plusVec_norm)
+    hexpand hBroadcast
 
 end UniversalKernel

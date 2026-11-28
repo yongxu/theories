@@ -1,0 +1,62 @@
+'OperationalSpace.Models.ClassicalL2.real_eq_pos_sub_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.ClassicalL2.abs_eq_pos_add_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.ClassicalL2.classicalUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.ClassicalL2.classicalUnit_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.ClassicalL2.classicalBaseNormSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.ClassicalL2.classical_baseNorm_eq_l1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.ClassicalL2.classical_isSeparated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.ClassicalL2.finDistToState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.ClassicalL2.stateToFinDist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.ClassicalL2.stateToFinDist_finDistToState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.ClassicalL2.finDistToState_stateToFinDist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.ClassicalL2.classical_baseDist_eq_tvDist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.ClassicalL2.finKernelChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.ClassicalL2.finKernelChannel_applyState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.ClassicalL2.classicalDiracVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.ClassicalL2.classicalDiracState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.ClassicalL2.vec_eq_sum_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.ClassicalL2.linearMap_classical_eq_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.ClassicalL2.classicalWeightForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.ClassicalL2.l2_all_effects_joint_compatible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.ClassicalL2.classicalReadoutInstrument' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.ClassicalL2.classicalReadoutInstrument_totalChannel_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.ClassicalL2.l2_projective_instrument_nondisturbing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.ClassicalL2.classicalMargLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.ClassicalL2.classicalMargRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.ClassicalL2.classicalProdState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.ClassicalL2.classicalProdForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.ClassicalL2.classicalBipartiteComposite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.ClassicalL2.l2_bipartite_chsh_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.ClassicalL2.classicalBroadcastChannel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.ClassicalL2.l2_universal_broadcastable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

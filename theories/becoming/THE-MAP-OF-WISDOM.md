@@ -1,6 +1,6 @@
 # The Map of Wisdom (Mapping 道理)
 
-[Home](../../README.md) · [中文](THE-MAP-OF-WISDOM.zh.md) · [12-Invariant Rosetta Map](DAOLI-ROSETTA.md) · [One page](ONE-PAGE.md) · [Canonical map](CANONICAL-MAP.md) · [Alignment foundation](ALIGNMENT-FOUNDATION.md) · [Tests](../../TESTS.md)
+[Home](../../README.md) · [中文](THE-MAP-OF-WISDOM.zh.md) · [Formal Kernel](KERNEL.md) · [12-Invariant Rosetta Map](DAOLI-ROSETTA.md) · [One page](ONE-PAGE.md) · [Canonical map](CANONICAL-MAP.md) · [Alignment foundation](ALIGNMENT-FOUNDATION.md) · [Tests](../../TESTS.md)
 
 *AI-written human reader (28 November 2026; ~10 minutes to read). Plain language, zero internal code names, no guardians—just the core patterns we are mapping, linked directly to the machine-checked proofs and real-world limits underneath. Strictly local per [AGENTS.md](../../AGENTS.md) Rule 7.*
 
@@ -51,7 +51,7 @@ Seeing a problem takes time. Switching course takes time and draws down reserve.
 
 ---
 
-## 3. The Living Cone: How Open Systems Endure (*和实生物，同则不继*)
+## 3. The Viability Cone: How Open Systems Endure (*和实生物，同则不继*)
 
 If the map stopped at failure modes, it would only catalog despair. The deeper question is **constructive**: *how do living, learning systems actually survive and evolve across scales?*
 
@@ -60,7 +60,7 @@ Inside any model with finite reserves, action drawdown, and monitoring upkeep, e
 1. **Too coarse (Blindness):** Collapse distinct realities into one bucket—one rigid metric, one homogenized standard, one coarse average—and a single action is forced onto conflicting needs. Worst-case reserve draw shoots up.
 2. **Too fine (Interface Exhaustion):** Split every micro-detail to erase all surprise, and the upkeep of sensors, audits, meetings, probes, and memory consumes the very reserve needed to stay alive.
 
-Viability exists only inside the **living cone** between both walls:
+Viability exists only inside the **viability cone** between both walls:
 
 $$\text{survival floor} + \text{worst-case action draw} + \text{monitoring upkeep} \le \text{current reserve}$$
 
@@ -95,7 +95,7 @@ Yet honesty demands testing the limits of our own tool. Both our `0`-axiom forma
 - **Captured shared language is worse than staying siloed:** When the shared vocabulary's alarm thresholds are refitted solely from high-throughput winners, centralizing onto that captured language silences local stewards completely (`0/40` joint viability in our benchmark, *worse* than decentralized local stewardship at `17/40`)—and recovers (`40/40`) only when external loss witnesses re-enter the rule.
 - **Noisy or aliased shared channels degrade fast:** When severe measurement noise corrupts the shared signal, live centralized coordination again trails independent local stewards (`1/40` vs. `26/40`).
 
-Shared grammar is therefore a **living bridge, never a magic spell**: it outperforms silos only while it stays coupled to real reserves, faster than drawdown, clean of heavy distortion, and open to external dissent.
+Checkable shared invariants are therefore a **living bridge, never a magic spell**: they outperform silos only while they stay coupled to real reserves, faster than drawdown, clean of heavy distortion, and open to external dissent.
 
 ---
 
@@ -130,8 +130,9 @@ A map that hides its own broken predictions is propaganda, not wisdom. Alongside
 
 | If you want to... | Start here |
 |---|---|
+| **Read the pure Stratum-1 mathematical specification (Dual Core + 7 Constructive Pillars + 2 Firewalls)** | [Formal Kernel](KERNEL.md) ([中文](KERNEL.zh.md)) |
 | **See all 12 core invariants mapped across traditions, science & AI** | [The 12-Invariant Rosetta Map](DAOLI-ROSETTA.md) ([中文](DAOLI-ROSETTA.zh.md)) |
-| **Check a real AI loop, institution, or classical reading against exact rational bounds** | [`experiments/daoli-translator/`](../../experiments/daoli-translator/README.md) (5 worked specs + CLI) |
+| **Check a real AI loop, institution, or classical reading against exact rational bounds** | [`tools/daoli.py`](../../tools/daoli.py) · [Guarded Alignment Runtime](../../experiments/guarded-alignment-runtime/README.md) (`python3 -B -O tools/daoli.py diagnose all --verify-lean`) |
 | **Inspect the 0-axiom closed-loop coordination proof & 1,960-episode benchmark** | [`experiments/shared-grammar-coordination/`](../../experiments/shared-grammar-coordination/README.md) |
 | **Dive into the full technical spine, Periodic Table & verification ledger** | [Canonical Map](CANONICAL-MAP.md) · [Alignment Foundation](ALIGNMENT-FOUNDATION.md) |
 | **Audit proofs and empirical failures yourself in 60 minutes** | [1-Hour Human Audit Guide](HUMAN-AUDIT-GUIDE.md) · [Tests](../../TESTS.md) |

@@ -1,0 +1,136 @@
+@Becoming.Kernel.Modal.box_mono : ∀ {S : Type u_1} {R : S → S → Prop} {P Q : S → Prop},
+  (∀ (x : S), P x → Q x) → ∀ {x : S}, Becoming.Kernel.Modal.Box R P x → Becoming.Kernel.Modal.Box R Q x
+@Becoming.Kernel.Modal.box_antitone_rel : ∀ {S : Type u_1} {R R' : S → S → Prop},
+  (∀ (x y : S), R' x y → R x y) →
+    ∀ {P : S → Prop} {x : S}, Becoming.Kernel.Modal.Box R P x → Becoming.Kernel.Modal.Box R' P x
+@Becoming.Kernel.Modal.box_iff_grammar_held : ∀ {S : Type u_1} {R : Becoming.«际» S} {P : S → Prop} {x : S},
+  Becoming.Kernel.Modal.Box R P x ↔ Becoming.«承» (Becoming.«逆» R) P x
+@Becoming.Kernel.Modal.closed_iff_grammar_closed : ∀ {S : Type u_1} {R : Becoming.«际» S} {P : S → Prop},
+  Becoming.Kernel.Modal.Closed R P ↔ Becoming.«闭» R P
+@Becoming.Kernel.Modal.closed_iff_respects : ∀ {S : Type u_1} {R : S → S → Prop} {P : S → Prop},
+  Becoming.Kernel.Modal.Closed R P ↔ ∀ (x y : S), R x y → P x → P y
+@Becoming.Kernel.Modal.closed_antitone_rel : ∀ {S : Type u_1} {R R' : S → S → Prop},
+  (∀ (x y : S), R' x y → R x y) → ∀ {P : S → Prop}, Becoming.Kernel.Modal.Closed R P → Becoming.Kernel.Modal.Closed R' P
+@Becoming.Kernel.Modal.closed_closure : ∀ {S : Type u_1} {R : Becoming.«际» S} {P : S → Prop},
+  Becoming.Kernel.Modal.Closed R P → ∀ {x y : S}, P x → Becoming.«所闭» R x y → P y
+@Becoming.Kernel.Modal.closed_iff_process_invariant : ∀ {S : Type u_1} {A : Type u_2} {P : Generative.Process S A}
+  {I : S → Prop},
+  Becoming.Kernel.Modal.Closed (Becoming.Kernel.Modal.procStepRel P) I ↔
+    ∀ (s : S) (a : A) (t : S), P.step s a t → I s → I t
+@Becoming.Kernel.Modal.factorizing_cert_iff_closed : ∀ {U : Type u_1} {Agree : U → U → Prop} {PropU : U → Prop},
+  (∃ cert, Becoming.Kernel.Modal.Closed Agree cert ∧ ∀ (u : U), cert u ↔ PropU u) ↔
+    Becoming.Kernel.Modal.Closed Agree PropU
+@Becoming.Kernel.Modal.agree_refutes_closed_cert : ∀ {U : Type u_1} {Agree : U → U → Prop} {PropU : U → Prop}
+  {u₁ u₂ : U},
+  Agree u₁ u₂ →
+    PropU u₁ →
+      ¬PropU u₂ →
+        ∀ (cert : U → Prop),
+          Becoming.Kernel.Modal.Closed Agree cert →
+            ((∀ (u : U), cert u → PropU u) → ¬cert u₁) ∧
+              ((∀ (u : U), PropU u → cert u) → cert u₂) ∧ ¬((∀ (u : U), PropU u → cert u) ∧ ∀ (u : U), cert u → PropU u)
+@Becoming.Kernel.Modal.widening_preserves_closed : ∀ {U : Type u_1} {AgreeCoarse AgreeWide : U → U → Prop}
+  {P : U → Prop},
+  (∀ (x y : U), AgreeWide x y → AgreeCoarse x y) →
+    Becoming.Kernel.Modal.Closed AgreeCoarse P → Becoming.Kernel.Modal.Closed AgreeWide P
+@Becoming.Kernel.Modal.widening_pair_breaks_agree : ∀ {U : Type u_1} {AgreeWide : U → U → Prop} {PropU : U → Prop}
+  {u₁ u₂ : U}, PropU u₁ → ¬PropU u₂ → Becoming.Kernel.Modal.Closed AgreeWide PropU → ¬AgreeWide u₁ u₂
+@Becoming.Kernel.Modal.widening_refines_separates : ∀ {U : Type u_1} {AgreeCoarse AgreeWide : U → U → Prop}
+  {PropU : U → Prop},
+  (∀ (x y : U), AgreeWide x y → AgreeCoarse x y) →
+    ∀ {u₁ u₂ : U},
+      AgreeCoarse u₁ u₂ →
+        PropU u₁ →
+          ¬PropU u₂ →
+            (∃ cert, Becoming.Kernel.Modal.Closed AgreeWide cert ∧ ∀ (u : U), cert u ↔ PropU u) →
+              (∀ (cert : U → Prop),
+                  Becoming.Kernel.Modal.Closed AgreeCoarse cert → Becoming.Kernel.Modal.Closed AgreeWide cert) ∧
+                (¬∃ cert, Becoming.Kernel.Modal.Closed AgreeCoarse cert ∧ ∀ (u : U), cert u ↔ PropU u) ∧
+                  ¬AgreeWide u₁ u₂ ∧ ∃ x y, AgreeCoarse x y ∧ ¬AgreeWide x y
+@Becoming.Kernel.Modal.contextEq_is_grammar_class : ∀ {C : Type u_1} {S : Type u_2} (live : C → S → Prop),
+  Becoming.«类» (Becoming.Kernel.Modal.ContextEq live)
+@Becoming.Kernel.Modal.exactSummary_iff_fibers : ∀ {C : Type u_1} {S : Type u_2} {Q : Type u_3} (live : C → S → Prop)
+  (q : S → Q),
+  Becoming.Kernel.Modal.ExactSummary live q ↔ ∀ (s t : S), q s = q t → Becoming.Kernel.Modal.ContextEq live s t
+@Becoming.Kernel.Modal.exactSummary_iff_closed_fibers : ∀ {C : Type u_1} {S : Type u_2} {Q : Type u_3}
+  (live : C → S → Prop) (q : S → Q),
+  Becoming.Kernel.Modal.ExactSummary live q ↔ ∀ (c : C), Becoming.Kernel.Modal.Closed (fun s t => q s = q t) (live c)
+@Becoming.Kernel.Modal.Closed.not_entails : ∀ {U : Type u_1} {R : U → U → Prop} {P Target : U → Prop},
+  Becoming.Kernel.Modal.Closed R P → (∀ (u : U), P u → Target u) → ∀ {u u₀ : U}, R u u₀ → ¬Target u₀ → ¬P u
+@Becoming.Kernel.Modal.Closed.cannot_entail : ∀ {U : Type u_1} {R : U → U → Prop} {P Target : U → Prop},
+  Becoming.Kernel.Modal.Closed R P → ∀ {u u₀ : U}, P u → R u u₀ → ¬Target u₀ → ¬∀ (x : U), P x → Target x
+@Becoming.Kernel.Modal.paramIndep_iff_closed : ∀ {D : Type u_1} {V : Type u_2} (law : D → V → Prop),
+  Becoming.Kernel.Modal.ParamIndep law ↔
+    Becoming.Kernel.Modal.Closed (fun p q => p.fst = q.fst) fun p => law p.fst p.snd
+@Becoming.Kernel.Modal.paramIndep_of_dynamics : ∀ {D : Type u_1} {V : Type u_2} (law : D → Prop),
+  Becoming.Kernel.Modal.ParamIndep fun d x => law d
+@Becoming.Kernel.Modal.ParamIndep.admits_rival : ∀ {D : Type u_1} {V : Type u_2} {law : D → V → Prop},
+  Becoming.Kernel.Modal.ParamIndep law →
+    ∀ {Target : V → Prop} {d : D} {v : V}, law d v → ∀ {v₀ : V}, ¬Target v₀ → law d v₀ ∧ ¬Target v₀
+@Becoming.Kernel.Modal.ParamIndep.not_entails : ∀ {D : Type u_1} {V : Type u_2} {law : D → V → Prop},
+  Becoming.Kernel.Modal.ParamIndep law →
+    ∀ {Target : V → Prop},
+      (∀ (d : D) (v : V), law d v → Target v) → ∀ {v₀ : V}, ¬Target v₀ → ∀ {d : D} {v : V}, ¬law d v
+@Becoming.Kernel.Modal.ParamIndep.not_entails_dep : ∀ {D : Type u_1} {V : Type u_2} {law : D → V → Prop},
+  Becoming.Kernel.Modal.ParamIndep law →
+    ∀ {Target : D → V → Prop},
+      (∀ (d : D) (v : V), law d v → Target d v) → ∀ {d : D} {v₀ : V}, ¬Target d v₀ → ∀ {v : V}, ¬law d v
+@Becoming.Kernel.Modal.ParamIndep.cannot_entail : ∀ {D : Type u_1} {V : Type u_2} {law : D → V → Prop},
+  Becoming.Kernel.Modal.ParamIndep law →
+    ∀ {Target : V → Prop} {d : D} {v : V},
+      law d v → ∀ {v₀ : V}, ¬Target v₀ → ¬∀ (d' : D) (v' : V), law d' v' → Target v'
+@Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep : ∀ {D : Type u_1} {V : Type u_2} {law : D → V → Prop},
+  Becoming.Kernel.Modal.ParamIndep law →
+    ∀ {Target : D → V → Prop} {d : D} {v : V},
+      law d v → ∀ {v₀ : V}, ¬Target d v₀ → ¬∀ (d' : D) (v' : V), law d' v' → Target d' v'
+@Becoming.Kernel.Modal.ParamIndep.entails_iff_universal : ∀ {D : Type u_1} {V : Type u_2} {law : D → V → Prop},
+  Becoming.Kernel.Modal.ParamIndep law →
+    ∀ {Target : V → Prop} {d : D} {v : V},
+      law d v → ((∀ (d' : D) (v' : V), law d' v' → Target v') ↔ ∀ (v' : V), Target v')
+@Becoming.Kernel.Modal.ParamIndep.entails_iff_universal_at_dep : ∀ {D : Type u_1} {V : Type u_2} {law : D → V → Prop},
+  Becoming.Kernel.Modal.ParamIndep law →
+    ∀ {Target : D → V → Prop} {d : D} {v : V},
+      law d v → ((∀ (v' : V), law d v' → Target d v') ↔ ∀ (v' : V), Target d v')
+@Becoming.Kernel.Modal.ParamIndep.implies_target : ∀ {D : Type u_1} {V : Type u_2} {help : D → V → Prop},
+  Becoming.Kernel.Modal.ParamIndep help →
+    ∀ {Target premise : V → Prop} {d : D},
+      (∀ (v : V), premise v → help d v → Target v) → ∀ {v₀ : V}, help d v₀ → ∀ {v : V}, premise v → Target v
+@Becoming.Kernel.Modal.ParamIndep.not_strictly_weaker : ∀ {D : Type u_1} {V : Type u_2} {help : D → V → Prop},
+  Becoming.Kernel.Modal.ParamIndep help →
+    ∀ {Target premise : V → Prop} {d : D},
+      (∀ (v : V), premise v → help d v → Target v) → ∀ {v₀ : V}, help d v₀ → ¬∃ v, premise v ∧ ¬Target v
+@Becoming.Kernel.Modal.ParamIndep.iff_of_weaker : ∀ {D : Type u_1} {V : Type u_2} {help : D → V → Prop},
+  Becoming.Kernel.Modal.ParamIndep help →
+    ∀ {Target premise : V → Prop} {d : D},
+      (∀ (v : V), premise v → help d v → Target v) →
+        ∀ {v₀ : V}, help d v₀ → (∀ (v : V), Target v → premise v) → ∀ (v : V), premise v ↔ Target v
+@Becoming.Kernel.Modal.gfp_greatest : ∀ {S : Type u_1} {F : (S → Prop) → S → Prop} {K : S → Prop},
+  Becoming.Kernel.Modal.PostFixed F K → ∀ (x : S), K x → Becoming.Kernel.Modal.Gfp F x
+@Becoming.Kernel.Modal.gfp_postfixed : ∀ {S : Type u_1} {F : (S → Prop) → S → Prop},
+  Becoming.Kernel.Modal.MonotoneOp F → Becoming.Kernel.Modal.PostFixed F (Becoming.Kernel.Modal.Gfp F)
+@Becoming.Kernel.Modal.gfp_prefixed : ∀ {S : Type u_1} {F : (S → Prop) → S → Prop},
+  Becoming.Kernel.Modal.MonotoneOp F → ∀ (x : S), F (Becoming.Kernel.Modal.Gfp F) x → Becoming.Kernel.Modal.Gfp F x
+@Becoming.Kernel.Modal.gfp_fixed : ∀ {S : Type u_1} {F : (S → Prop) → S → Prop},
+  Becoming.Kernel.Modal.MonotoneOp F → ∀ (x : S), Becoming.Kernel.Modal.Gfp F x ↔ F (Becoming.Kernel.Modal.Gfp F) x
+@Becoming.Kernel.Modal.gfp_mono : ∀ {S : Type u_1} {F G : (S → Prop) → S → Prop},
+  (∀ (P : S → Prop) (x : S), F P x → G P x) → ∀ (x : S), Becoming.Kernel.Modal.Gfp F x → Becoming.Kernel.Modal.Gfp G x
+@Becoming.Kernel.Modal.guardBoxOp_mono : ∀ {S : Type u_1} (R : S → S → Prop) (guard : S → Prop),
+  Becoming.Kernel.Modal.MonotoneOp (Becoming.Kernel.Modal.guardBoxOp R guard)
+@Becoming.Kernel.Modal.postFixed_guardBoxOp_iff : ∀ {S : Type u_1} (R : S → S → Prop) (guard K : S → Prop),
+  Becoming.Kernel.Modal.PostFixed (Becoming.Kernel.Modal.guardBoxOp R guard) K ↔
+    (∀ (x : S), K x → guard x) ∧ Becoming.Kernel.Modal.Closed R K
+@Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure : ∀ {S : Type u_1} (R : Becoming.«际» S) (guard : S → Prop)
+  (x : S),
+  Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.guardBoxOp R guard) x ↔ ∀ (y : S), Becoming.«所闭» R x y → guard y
+@Becoming.Kernel.Modal.postFixed_trace_preserved : ∀ {S : Type u_1} {A : Type u_2} {P : Generative.Process S A}
+  {guard K : S → Prop},
+  Becoming.Kernel.Modal.PostFixed (Becoming.Kernel.Modal.guardBoxOp (Becoming.Kernel.Modal.procStepRel P) guard) K →
+    ∀ {s t : S} {as : List A}, Generative.Trace P s as t → K s → K t
+@Becoming.Kernel.Modal.gfp_step_viability : ∀ {S : Type u_1} {A : Type u_2} (P : Generative.Process S A)
+  (guard : S → Prop) (s : S),
+  Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.guardBoxOp (Becoming.Kernel.Modal.procStepRel P) guard) s ↔
+    ∀ (t : S), (∃ as, Generative.Trace P s as t) → guard t
+@Becoming.Kernel.Modal.gfp_step_viability_iff_cert : ∀ {S : Type u_1} {A : Type u_2} (P : Generative.Process S A)
+  (guard : S → Prop) (s : S),
+  Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.guardBoxOp (Becoming.Kernel.Modal.procStepRel P) guard) s ↔
+    ∃ K, K s ∧ (∀ (x : S), K x → guard x) ∧ ∀ (x : S) (a : A) (y : S), P.step x a y → K x → K y

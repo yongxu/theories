@@ -263,10 +263,21 @@ def periphery_paths() -> set[str]:
             for entry in data.get("modules", []) if isinstance(entry.get("source"), str)}
 
 
+@lru_cache(maxsize=1)
+def periphery_dirs() -> tuple[str, ...]:
+    """Submodule directory prefixes for active periphery/core-II packages in periphery-manifest.json."""
+    out: set[str] = set()
+    for p in periphery_paths():
+        parent = Path(p).parent
+        stem = Path(p).stem
+        out.add((parent / stem).as_posix() + "/")
+    return tuple(sorted(out))
+
+
 def group(path: str) -> str:
     if path in receipt_layers():
         return RECEIPT_GROUPS[receipt_layers()[path][0]]
-    if path in periphery_paths() or "/quantum-operator-layer/QuantumOperatorLayer/" in path or "/universal-kernel/UniversalKernel/" in path or "/generative-viability/GenerativeViability/" in path or "/scale-irreducibility/ScaleIrreducibility/" in path:
+    if path in periphery_paths() or any(path.startswith(d) for d in periphery_dirs()):
         return "becoming-periphery"
     if "/universal-ethics/" in path:
         return "ethics"

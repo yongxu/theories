@@ -6,6 +6,11 @@ import Becoming.GrammarCandidates
 import Becoming.MapInstances
 import Becoming.MapRegions
 import Becoming.GrammarLaws
+import Becoming.Kernel.Modal
+import Becoming.Kernel.DissipativeOpen
+import Becoming.Kernel.Enriched
+import Becoming.Kernel.Diagonal
+import Becoming.Kernel.FiniteCounting
 import Becoming.GrammarConditionals
 import Becoming.CommonResponse
 import Becoming.GrammarTransport

@@ -386,11 +386,19 @@ class FirstScreenTests(unittest.TestCase):
         self.assertNotIn('\n#', '\n' + screen)
         for required in (
             'Lean 4 proofs as its core',
+            '3 Strata + 2 Firewalls + 1 Orthogonal Plane',
+            'Stratum 1',
+            'Firewall 1',
+            'Stratum 2',
+            'Firewall 2',
+            'Stratum 3',
+            'Orthogonal Plane',
+            'KERNEL.md',
             'Four faces of Wisdom',
             'Compositional theory of adaptive systems across scales',
             'AI alignment and escaping the meta-attractor',
             'checkable public map with no guardian',
-            'Shared life, world traditions, and the ethics of 生生',
+            'ethics of 生生',
             'not_entails',
             'there is no should beyond becoming',
             '08-METHOD.md#known-results',
@@ -399,6 +407,7 @@ class FirstScreenTests(unittest.TestCase):
             'neural-alignment-stress-lab/RESULTS.md',
         ):
             self.assertIn(required, screen)
+        self.assertNotIn('LENSES.md', screen)
         self.assertIn(agents_aim(), screen)
         for stale in (
             'This version is still being revised',

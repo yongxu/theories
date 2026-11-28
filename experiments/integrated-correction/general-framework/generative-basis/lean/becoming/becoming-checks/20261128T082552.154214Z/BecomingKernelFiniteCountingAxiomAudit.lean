@@ -1,0 +1,19 @@
+import Becoming.Kernel.FiniteCounting
+#print axioms Becoming.Kernel.FiniteCounting.two_ne_odd
+#print axioms Becoming.Kernel.FiniteCounting.stock_unheld
+#print axioms Becoming.Kernel.FiniteCounting.indexed_stock_unheld
+#print axioms Becoming.Kernel.FiniteCounting.no_injective_into_shorter_list
+#print axioms Becoming.Kernel.FiniteCounting.distinct_of_distinctUnder
+#print axioms Becoming.Kernel.FiniteCounting.eq_of_rel_of_distinctUnder
+#print axioms Becoming.Kernel.FiniteCounting.card_lower_bound_of_pairwise_sep
+#print axioms Becoming.Kernel.FiniteCounting.upto_length
+#print axioms Becoming.Kernel.FiniteCounting.nat_pigeonhole_bounded
+#print axioms Becoming.Kernel.FiniteCounting.WithinWindow
+#print axioms Becoming.Kernel.FiniteCounting.no_two_three_collision
+#print axioms Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap
+#print axioms Becoming.Kernel.FiniteCounting.add_six_mod_two
+#print axioms Becoming.Kernel.FiniteCounting.add_six_mod_three
+#print axioms Becoming.Kernel.FiniteCounting.mul_six_add_mod_two
+#print axioms Becoming.Kernel.FiniteCounting.mul_six_add_mod_three
+#print axioms Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap_from
+#print axioms Becoming.Kernel.FiniteCounting.no_disjoint_periodic_two_three

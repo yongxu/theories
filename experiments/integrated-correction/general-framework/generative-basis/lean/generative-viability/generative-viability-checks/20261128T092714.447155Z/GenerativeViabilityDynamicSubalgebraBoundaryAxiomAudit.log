@@ -1,0 +1,59 @@
+'GenerativeViability.MeasurablePOVM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.povmStateDebit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.povmWorstDebit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.subalgebraHeadroom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.maxDisturbDraw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.ifaceDraw_L3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.projMeasTotalBurden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.exists_pos_outcome_of_povm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.le_povmStateDebit_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.povmStateDebit_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.le_povmWorstDebit_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.povmWorstDebit_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.subalgebraHeadroom_eq_inf_of_remedies_nil' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GenerativeViability.subalgebraHeadroom_le_of_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.le_subalgebraHeadroom_of_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.maxDisturbDraw_eq_zero_of_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.luders_disturbance_enters_ifaceDraw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.incompatible_probe_raises_l3_burden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.drainMinusState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.condExpChannel_drainWitness_eq_drainMinus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GenerativeViability.localSubalgebra_indistinguishable_plus_minus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GenerativeViability.drainWitnessOp_sq_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.drainWitnessOp_cube_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.witnessProjPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.witnessProjMinus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.witnessProjPlus_isStarProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.witnessProjPlus_mem_widened' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.witnessProjMinus_mem_widened' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.drainWitnessOp_mul_plus_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.drainWitnessOp_mul_minus_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.drainWitnessOp_sq_mul_states_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.witnessRemDebit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.witnessProjFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.witnessProjFamily_isOrthoProjFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.witnessProjFamily_commutes_drainWitnessOp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GenerativeViability.operational_subalgebra_widening_lowers_burden' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GenerativeViability.operational_widening_qubit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.diagPure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.edgeLaw_diagPure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.sectorPartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.sectorPartition_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.l3ListToFinsetNonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.l3LeFoldExtMin_of_all' does not depend on any axioms
+'GenerativeViability.l3FoldExtMax_eq_fin_sup'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.l3FoldExtMin_eq_fin_inf'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.fiberHeadroom_singleton_eq' does not depend on any axioms
+'GenerativeViability.commutative_subalgebra_reduces_to_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

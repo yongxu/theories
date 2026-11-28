@@ -1,0 +1,9 @@
+import Becoming.RecognitionRaceBridges
+#check @Becoming.PerformativeRecognition.split_facade_beats_single_and_redundant_auditors
+#check @Becoming.PerformativeRecognition.split_facade_endogenous_detection_join
+#check @Becoming.HandoffOptionEntry.allBoolPairs_pairwise
+#check @Becoming.HandoffOptionEntry.pairUnitBool_pairwise
+#check @Becoming.HandoffOptionEntry.unitBoolEq_true_iff
+#check @Becoming.HandoffOptionEntry.xor_complementary_pair_and_redundant_control
+#check @Becoming.HandoffOptionEntry.xor_viable_kernel
+#check @Becoming.HandoffOptionEntry.xor_operational_deadline_separation

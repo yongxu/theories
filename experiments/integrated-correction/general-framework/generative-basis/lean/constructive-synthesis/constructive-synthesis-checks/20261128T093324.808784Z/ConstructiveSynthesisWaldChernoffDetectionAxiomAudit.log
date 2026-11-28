@@ -1,0 +1,109 @@
+'ConstructiveSynthesis.WaldChernoff.ActionAbsCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.actionKL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.actionKL_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.actionKL_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.maxActionKL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.actionKL_le_maxActionKL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.maxActionKL_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.maxActionKL_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.bernWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.bernWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.sum_bernWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.binaryKL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.binaryKL_eq_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.binaryKL_eq_log_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.binaryKL_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.binaryKL_pos_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.binaryKL_anti_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.binaryKL_mono_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.binaryKL_mono_error_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.SeqTest' does not depend on any axioms
+'ConstructiveSynthesis.WaldChernoff.stoppedLeaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.stoppedLeaves_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.stoppedLeaves_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.reverse_prefix_of_mem_stoppedLeaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.length_le_of_mem_stoppedLeaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.stoppedLeaves_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.leafWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.leafWeight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.leafWeight_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.leafWeight_eq_zero_of_not_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.leafWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.leafWeight_step_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.sum_leafWeight_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.leafWeight_absCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.alarmProb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.alarmProb_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.alarmProb_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.alarmProb_eq_sum_stoppedLeaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.one_sub_alarmProb_eq_sum_stoppedLeaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.alarmProb_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.alarmProb_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.alarmProb_zero_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.alarmProb_one_of_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.expectedStop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.expectedStop_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.expectedStop_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.expectedStop_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.expectedStop_eq_sum_stoppedLeaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.leafKL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.treeKL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.treeKL_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.treeKL_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.adaptive_kl_chain_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.treeKL_le_expectedStop_mul_maxActionKL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.leafKL_le_expectedStop_mul_maxActionKL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.log_sum_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.binary_kl_dpi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.wald_chernoff_product_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.wald_chernoff_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.alarmProb_eq_of_channels_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.zero_maxActionKL_forces_blindness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.bernFinDist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.fairCoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.probeDist0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.probeDist1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.passiveChannel0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.passiveChannel1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.activeChannel0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.activeChannel1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.oneStepProbeTest' does not depend on any axioms
+'ConstructiveSynthesis.WaldChernoff.passive_actionAbsCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.active_actionAbsCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.active_probe_actionKL_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.active_maxActionKL_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.passive_blindness_vs_active_probe_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.stochastic_competing_clocks_necessary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.WaldChernoff.stochastic_competing_clocks_impossibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

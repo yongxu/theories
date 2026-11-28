@@ -1,0 +1,39 @@
+OperationalSpace.core_kernel_ii_master_synthesis : (OperationalSpace.PeriodicTable.QuadrantIUniversal ∧
+    OperationalSpace.PeriodicTable.QuadrantIIClassical ∧
+      OperationalSpace.PeriodicTable.QuadrantIIIQuantum ∧ OperationalSpace.PeriodicTable.QuadrantIVRecovery) ∧
+  OperationalSpace.PeriodicTable.coreKernelRow.Holds ∧
+    (∀ (U : Type) [inst : Fintype U], (OperationalSpace.Models.ClassicalL2.classicalBaseNormSpace U).IsSeparated) ∧
+      (∀ (n : Type) [inst : Fintype n] [inst_1 : DecidableEq n],
+          (OperationalSpace.Models.QuantumL3.quantumBaseNormSpace n).IsSeparated) ∧
+        (∀ {x₀ : ℝ × ℝ},
+            x₀ ≠ (0, 0) →
+              ∀ (R : ℝ),
+                (∃ n x',
+                    Becoming.Reach
+                        (OperationalSpace.Willems.crossFeedbackProcess OperationalSpace.Willems.escapeComp₁
+                          OperationalSpace.Willems.escapeComp₂)
+                        x₀ x' ∧
+                      x' = (OperationalSpace.Willems.escapeRun x₀).state n ∧
+                        R <
+                          OperationalSpace.Willems.smallGainStorage OperationalSpace.Willems.escapeComp₁
+                            OperationalSpace.Willems.escapeComp₂ 2 1 x') ∧
+                  ¬Becoming.Viability.Kernel
+                      (OperationalSpace.Willems.crossFeedbackProcess OperationalSpace.Willems.escapeComp₁
+                        OperationalSpace.Willems.escapeComp₂)
+                      (fun x =>
+                        OperationalSpace.Willems.smallGainStorage OperationalSpace.Willems.escapeComp₁
+                            OperationalSpace.Willems.escapeComp₂ 2 1 x ≤
+                          R)
+                      x₀) ∧
+          OperationalSpace.Quantum.partialTraceRightDensity
+                (OperationalSpace.Quantum.zBasisBroadcastChannel.applyDensity OperationalSpace.Quantum.zeroQubit) =
+              OperationalSpace.Quantum.zeroQubit ∧
+            OperationalSpace.Quantum.partialTraceLeftDensity
+                  (OperationalSpace.Quantum.zBasisBroadcastChannel.applyDensity OperationalSpace.Quantum.zeroQubit) =
+                OperationalSpace.Quantum.zeroQubit ∧
+              OperationalSpace.Quantum.partialTraceRightDensity
+                    (OperationalSpace.Quantum.zBasisBroadcastChannel.applyDensity QuantumOperatorLayer.ket1State) =
+                  QuantumOperatorLayer.ket1State ∧
+                OperationalSpace.Quantum.partialTraceLeftDensity
+                    (OperationalSpace.Quantum.zBasisBroadcastChannel.applyDensity QuantumOperatorLayer.ket1State) =
+                  QuantumOperatorLayer.ket1State

@@ -3,19 +3,20 @@ import UniversalKernel.Base
 /-!
 # Universal Process Kernel — Proved-Once Cross-Substrate Laws (`UniversalKernel.UniversalLaws`)
 
-AI-written (Phase C2 + ECW1 Downward Inversion, 27 November 2026). Derives Tier 0b
-substrate-independent DPI and contractive-tube viability laws as 1-line corollaries of
-`0`-axiom `L0` (`Becoming.Viability.ScaleTube` and `Becoming.Viability.dpi_scale_*`), with zero
+AI-written (Phase C2 + ECW1 Downward Inversion + Wave 1 Core Kernel II Inversion,
+27–28 November 2026). Derives Tier 0b substrate-independent DPI and contractive-tube
+viability laws directly above `OperationalSpace.Base` and `0`-axiom `L0`
+(`Becoming.Viability.ScaleTube` and `Becoming.Viability.dpi_scale_*`), with zero
 upward imports into `L1` wave spine modules or `L2`/`L3` periphery packages:
 
 1. **Typed Data Processing (`dpi_id`, `dpi_comp`, `dpi_iter`, `contractive_iter`):**
-   `dpi_id`, `dpi_comp`, and `dpi_iter` specialize `0`-axiom `Becoming.Viability.dpi_scale_id`,
-   `dpi_scale_comp`, and `dpi_scale_iter` to `realOrderedScale`; `contractive_iter` proves
-   exponential `α ^ n` decay for strict real contractions.
+   `dpi_id` and `dpi_comp` directly specialize `0`-axiom `Becoming.Viability.dpi_scale_id`
+   and `dpi_scale_comp` over `OperationalSpace.Base`; `iterMap_eq_iterate`, `dpi_iter`, and
+   `contractive_iter` delegate in one line to `OperationalSpace.Base`.
 2. **Contractive Tube → Inductive Viability Certificate (`ContractiveTube.toViabilityInvariant`,
    `ContractiveTube.toViabilityCertificate`, `ContractiveTube.certifies_kernel`):**
    1-line specializations of `0`-axiom `Becoming.Viability.ScaleTube.toViabilityInvariant`,
-   `toViabilityCertificate`, and `certifies_kernel`.
+   `toViabilityCertificate`, and `certifies_kernel` via `OperationalSpace.ContractiveTube.toScaleTube`.
 3. **Standalone Metaethical Firewall (`metaethical_firewall_universal`):**
    Grounds `MetaethicalFirewallWitness` directly in `Becoming.dynamicsLaw_cannot_entail_unrestricted`
    (`Becoming.Significance`), detaching `UniversalKernel` from `Becoming.MasterSpine`.
@@ -25,7 +26,7 @@ namespace UniversalKernel
 
 universe u v w
 
-/-! ## Section 1: Typed Data Processing Composition & Iteration (Downward from `L0` `Becoming.Viability`) -/
+/-! ## Section 1: Typed Data Processing Composition & Iteration (Downward from `OperationalSpace.Base` & `L0`) -/
 
 /-- Identity maps obey non-expansive DPI on every `Distinguishability` (`L0` `dpi_scale_id`). -/
 theorem dpi_id {S : Type u} (dS : Distinguishability S) :
@@ -41,40 +42,32 @@ theorem dpi_comp {S : Type u} {T : Type v} {W : Type w}
   Becoming.Viability.dpi_scale_comp
     (dS := dS.toQuasiDist) (dT := dT.toQuasiDist) (dW := dW.toQuasiDist) hg hf
 
-/-- `Becoming.Viability.iterMap` coincides pointwise with `Nat.iterate`. -/
+/-- `Becoming.Viability.iterMap` coincides pointwise with `Nat.iterate` (`OperationalSpace.iterMap_eq_iterate`). -/
 theorem iterMap_eq_iterate {S : Type u} (g : S → S) :
-    ∀ (n : ℕ) (x : S), Becoming.Viability.iterMap g n x = Nat.iterate g n x
-  | 0, _ => rfl
-  | n + 1, x => iterMap_eq_iterate g n (g x)
+    ∀ (n : ℕ) (x : S), Becoming.Viability.iterMap g n x = Nat.iterate g n x :=
+  OperationalSpace.iterMap_eq_iterate g
 
-/-- `n`-step iteration of a non-expansive self-map preserves non-expansiveness (`L0` `dpi_scale_iter`). -/
+/-- `n`-step iteration of a non-expansive self-map preserves non-expansiveness (`OperationalSpace.dpi_iter`). -/
 theorem dpi_iter {S : Type u} {dS : Distinguishability S}
     {f : AdmissibleMap S S} (hf : IsNonExpansiveDPI dS dS f) :
-    ∀ (n : ℕ) (x y : S), dS.dist (Nat.iterate f.apply n x) (Nat.iterate f.apply n y) ≤ dS.dist x y := by
-  intro n x y
-  rw [← iterMap_eq_iterate f.apply n x, ← iterMap_eq_iterate f.apply n y]
-  exact Becoming.Viability.dpi_scale_iter (dS := dS.toQuasiDist) hf n x y
+    ∀ (n : ℕ) (x y : S), dS.dist (Nat.iterate f.apply n x) (Nat.iterate f.apply n y) ≤ dS.dist x y :=
+  OperationalSpace.dpi_iter hf
 
-/-- `n`-step iteration of an `α`-contractive self-map scales distinguishability by `α ^ n`. -/
+/-- `n`-step iteration of an `α`-contractive self-map scales distinguishability by `α ^ n`
+(`OperationalSpace.contractive_iter`). -/
 theorem contractive_iter {S : Type u} {dS : Distinguishability S}
     {f : AdmissibleMap S S} {α : ℝ} (hα : 0 ≤ α)
     (hf : IsContractiveMap dS dS α f) :
     ∀ (n : ℕ) (x y : S),
-      dS.dist (Nat.iterate f.apply n x) (Nat.iterate f.apply n y) ≤ α ^ n * dS.dist x y
-  | 0, x, y => by simp
-  | n + 1, x, y => by
-    rw [Function.iterate_succ_apply', Function.iterate_succ_apply', pow_succ']
-    calc
-      dS.dist (f.apply (Nat.iterate f.apply n x)) (f.apply (Nat.iterate f.apply n y))
-          ≤ α * dS.dist (Nat.iterate f.apply n x) (Nat.iterate f.apply n y) := hf _ _
-      _ ≤ α * (α ^ n * dS.dist x y) := mul_le_mul_of_nonneg_left (contractive_iter hα hf n x y) hα
-      _ = (α * α ^ n) * dS.dist x y := (mul_assoc _ _ _).symm
+      dS.dist (Nat.iterate f.apply n x) (Nat.iterate f.apply n y) ≤ α ^ n * dS.dist x y :=
+  OperationalSpace.contractive_iter hα hf
 
-/-! ## Section 2: Contractive Tube Constructively Certifies Viability (Downward from `L0` `ScaleTube`) -/
+/-! ## Section 2: Contractive Tube Constructively Certifies Viability (Downward from `OperationalSpace.Base` & `L0`) -/
 
-/-- Closed metric band `{s | dist s (ref s) ≤ radius}` of a `ContractiveTube`. -/
-def ContractiveTube.tubeSet {S : Type u} (T : ContractiveTube S) (s : S) : Prop :=
-  T.metric.dist s (T.ref s) ≤ T.radius
+/-- Closed metric band `{s | dist s (ref s) ≤ radius}` of a `ContractiveTube`
+(`OperationalSpace.ContractiveTube.tubeSet`). -/
+abbrev ContractiveTube.tubeSet {S : Type u} (T : ContractiveTube S) (s : S) : Prop :=
+  OperationalSpace.ContractiveTube.tubeSet T s
 
 /-- The contractive tube band is an inductive invariant of `detProcess T.step` (`L0` `ScaleTube.toViabilityInvariant`). -/
 theorem ContractiveTube.toViabilityInvariant {S : Type u} (T : ContractiveTube S) :

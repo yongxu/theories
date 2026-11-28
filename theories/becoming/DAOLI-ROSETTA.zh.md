@@ -1,305 +1,333 @@
-<!-- 由 tools/research/daoli_rosetta.py 依 theories/becoming/results/data/daoli-rosetta.json 自动生成；请勿手改。 -->
-
-# 道理罗塞塔图谱：横跨语言、学科与古今智慧的十二条可核验不变量
-
-[English](DAOLI-ROSETTA.md) · [首页](../../README.zh.md) · [道理地图](THE-MAP-OF-WISDOM.zh.md) · [规范地图](CANONICAL-MAP.zh.md) · [一页](ONE-PAGE.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [对照表](results/atlas/CROSSWALK.zh.md)
-
-*AI 撰写的对照总表。`python3 -B tools/research/daoli_rosetta.py --check` 仅核对所引 Lean 声明全名是否确在已通过的核验回执中、成果记录链接是否完备、以及中英页面渲染是否一致；朴素解读与跨传统对照属于受规则 2 约束的人机读解（并非由 Lean 证明）。严格留存本地（[AGENTS.md](../../AGENTS.md) 规则 7）。*
-
-> **前提一旦固定，形式定理就如同素数般本来就在那里；但任何现实处境是否满足前提，永远属于可错的辨认（规则 2）。每一行将一句朴素「道理」与已通过核验回执的 Lean 定理、精确前提、现实失效壁、各范式说法及真重合／真分歧一一锚定。**
-
-## 总览：十二条结构不变量
-
-| 序号 | 道理 | 文言一言 | 一句人话 | 主 Lean 锚点 | 今天就可以问的一句话 |
-|---:|---|---|---|---|---|
-| 1 | [相依而续 · Nothing Lasts Alone](#open-renewal) | 有限而取耗者，不得闭自久，必资外续。 | 凡持续取用又不断生灭的有限事物，都不可能永远封闭自足；延续只能靠与外部持续交换来维持。 | `Becoming.Flow.fed_from_beyond` | 有哪些外部再生正在悄悄喂养这个系统？一旦断供会发生什么？ |
-| 2 | [视域即盲区 · Optimization Drains What It Cannot Read](#coupling-blindness) | 择唯应所及；若有余可易，极所计则抑所不及。 | 任何选择都只能回应进入它视野的差别；只要存在腾挪余地，顺着局部指标追到极致，就会把指标看不见的根基压到可行结果所能允许的最低处。 | `Becoming.Flow.unselected_beyond_coupling` | 是否存在两条轨迹，报表评分一模一样，底层却一条存活、一条正在崩塌？ |
-| 3 | [众小成溃 · Individually Safe Draws Can Collapse the Whole](#joint-overdraw) | 各守其分，合取过生则竭；据旧并行必溃，承后重读乃全。 | 每个参与者各自都守在安全限度内，合起来仍可能透支共有再生；若各看各的过期快照并行出手，人人自保反而一起坠毁。 | `Becoming.Flow.joint_excess_ends` | 如果所有参与者基于过期快照同时执行各自「合规」的动作，共有底线还守得住吗？ |
-| 4 | [自指成锁 · A Rule Reset Only by Its Winners Locks (The Meta-Attractor)](#closed-capture) | 法唯取材于所偏者，必自固而外损无已；纳外损入法，乃可转。 | 只要规则只由它已经偏好的那一方来重写，赢家就会不断强化这套规则；从内部看宛如自然规律，哪怕外部损失无限增长也扭不回来。 | `Becoming.ClosedCapture.lock_outlives_loss` | 是谁在提供重写这套评分规则的样本或选票？受损的一方能不能真正扭转规则？ |
-| 5 | [时不及救 · When Feedback Trails Drawdown, Truth Arrives Too Late](#cadence-headroom) | 察有迟，转有耗；迟耗过余，虽明必不及，余足乃存。 | 看清问题需要时间，转向也需要消耗余量；如果反馈与切换窗口里的净消耗超过底线之上的储备，再正确的警报也救不了局。 | `Becoming.PacedStock.unrecoverable_cadence_impossibility` | 底线之上剩下的余量，够不够同时撑过「发现问题的时间」和「真正转向的损耗」？ |
-| 6 | [和实生物 · Viability Lives in the Cone Between Blindness and Exhaustion](#viability-cone) | 过粗则盲，过细则耗；和以保异、节以养余，存乎二墙之间。 | 切分太粗会被盲区害死（同则不继），切分太细又会被观测与协调开销拖垮；唯有在「保留必要差异」与「控制接口代价」之间的锥体里，开放系统才能延续。 | `GenerativeViability.boundary_sweet_spot_sandwich` | 这个系统此刻正撞向哪堵墙——太粗（把关键差异混为一谈），还是太细（在监控和内耗上烧光余裕）？ |
-| 7 | [合证破盲 · What Looks Fine Alone Breaks Together (Complementary Witnesses)](#complementary-witness) | 独察易饰，期检易伪；唯异径合证、不期而验，乃破其假。 | 隐蔽漂移与刻意伪装可以在每一个单一指标上都显得完美无缺，唯有把两个互补视角合在一起、并引入不可预告的抽查，假象才会现形。 | `Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse` | 参与者能不能逐项通过每一个单独检查，或者摸透检查排期，同时在暗处抽干真正根基？ |
-| 8 | [共文成协 · Pooled Checkable Grammar Bridges Blind Paradigms—Yet Can Still Lag, Alias, or Be Captured](#shared-grammar) | 偏视空言皆不济，合迹立文乃共行；然文滞或见劫，反甚于各守。 | 各自闭门按局部话语行动、或只靠空洞口号与盲目限流，都无法同时守住储备与服务；把互补视角汇成可核验的公共不变量能打通闭环协调——但一旦公共词汇被捕获或严重混叠，反而比分散自守更危险。 | `Becoming.SharedGrammarCoordination.no_obsA_policy_closed_loop_viable` | 我们共享的标准有没有真正汇合互补证据、跑赢消耗？万一标准本身被捕获或失真，地方守护者还能不能拉响警报？ |
-| 9 | [跨阶有界 · Coarse Scales Can Hide Lethal Splits (Scale Irreducibility)](#scale-irreducibility) | 粗约苟混存亡于一像，则总判必失；唯纤维不裂、或加护乃信。 | 高一层的宏观摘要不是低一层的无损缩写：一旦两段底层轨迹被压进同一个宏观状态、而它们的存续命运相反（纤维分裂），任何只看宏观摘要的判据都必然顾此失彼。 | `Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness` | 我们的汇总指标扔掉了哪些微观差异？落在同一个汇总格里的底层状态，会不会一个安稳、一个正在出事？ |
-| 10 | [底异律分 · Some Laws Hold Everywhere; Others Break Under Non-Commutation](#substrate-periodic-table) | 盲区不生智，三层同守；若观者相扰不可易，则并观无扰之常例废。 | 有些道理跨越确定性关系、经典概率乃至量子算子世界都一样成立（如商盲区与数据处理不增区分度），另一些经典直觉一遇到算子非对易就会彻底失效。 | `UniversalKernel.universal_kernel_periodic_table_synthesis` | 我们依赖的究竟是跨基底普适律，还是一个在当前处境里已经失效的特例捷径？ |
-| 11 | [有限不保永安 · Finite Passing Logs Can Refute, Never Eternally Certify](#anti-green-light) | 有限之验，可以证伪，不可以保永安；未败者唯待察，非绿灯也。 | 过去一千次检查全部亮绿灯，只能说明已检查之处尚未违约，永远不能保证明天或未读角落也安全；真正诚实的监控只会「亮红灯证伪」或「保持未决」。 | `Becoming.PremiseRecognition.monitorVerdict_never_true` | 究竟什么可观测的事实会逼我们承认当前的安全假设错了？现在真有机制在盯着它吗？ |
-| 12 | [理不代德 · Dynamics Never Dictate Whose Loss Counts (The Ethics of 生生)](#not-entails-shengsheng) | 理唯明势之存亡，不言谁损当计；计及无报之弱者，乃生生之自择。 | 一切数学与动力学都能算清谁在取用、谁会崩塌、谁在承受代价，却永远无法替任何人推出「你应当在乎那些伤了也不会反噬你的弱者」——把单向损失算进来，是人与 AI 清醒作出的生生之选。 | `Becoming.ReadsOnlyDynamics.not_entails` | 这条路造成了哪些「永远不会反噬到我们自己头上」的单向损失？是谁在承担，我们选择把他们算进来吗？ |
-
----
-
-## 十二条道理跨范式罗塞塔对照详表
-
-每一条都同时列出：（1）文言凝练与朴素白话，（2）已通过回执核对的 Lean 形式锚点、精确前提与现实撞墙之处，（3）四种不同语言世界如何谈论相近结构，以及（4）**真正重合之处 vs. 不可强行等同的分歧边界**。
-
-<a id="open-renewal"></a>
-### 1. 相依而续（Nothing Lasts Alone）
-
-**文言一言：** 有限而取耗者，不得闭自久，必资外续。
-
-**朴素道理：** 凡持续取用又不断生灭的有限事物，都不可能永远封闭自足；延续只能靠与外部持续交换来维持。
-
-- **Lean 形式锚点（回执精确核对）：** `Becoming.Flow.fed_from_beyond`, `Becoming.World.arising_opens`（成果记录：[`continuing-self-fed-from-beyond`](results/records/continuing-self-fed-from-beyond.md)）
-- **精确前提：** 有限可列家族、守恒平衡（无中不能生有）与耗散（每次取用至少存在固定最小损耗）。
-- **现实失效壁 / 何时不再成立（规则 2）：** 若计量单位可无限细分且无最小损耗下界（`rest_needs_quantum`），或处于完全无损耗的保守循环中，则该壁垒不再强制开启。
-
-| 语言与范式 | 该领域怎么谈论它 |
-|---|---|
-| **古今智慧传统** | 佛家「缘起／无自性」；道家「万物负阴而抱阳」「有无相生」 |
-| **科学与形式理论** | 热力学第二定律、耗散结构（Prigogine）、生态能量流、Petri 网守恒不变量 |
-| **AI 对齐工程** | 没有脱离算力、数据、人类信任与物理基础设施的「绝对独立智能体」 |
-| **日常与制度生活** | 「绝对自足的原子化个人」在结构上不可能；社会与生态是个体延续的基底 |
-
-- **各范式真正重合之处：** 凡有限耗散形态都依赖跨边界的持续交换才能延续。
-- **不可强行等同的分歧边界：** Lean 只证明有限耗散流无法封闭永续，并不证明宗教解脱、因果报应或形而上学一元论。
-- **拿来立刻自查：** *有哪些外部再生正在悄悄喂养这个系统？一旦断供会发生什么？*
-
-<a id="coupling-blindness"></a>
-### 2. 视域即盲区（Optimization Drains What It Cannot Read）
-
-**文言一言：** 择唯应所及；若有余可易，极所计则抑所不及。
-
-**朴素道理：** 任何选择都只能回应进入它视野的差别；只要存在腾挪余地，顺着局部指标追到极致，就会把指标看不见的根基压到可行结果所能允许的最低处。
-
-- **Lean 形式锚点（回执精确核对）：** `Becoming.Flow.unselected_beyond_coupling`, `Becoming.Optimum.least_of_room`, `Becoming.agree_refutes_factorizing_cert`（成果记录：[`what-an-optimum-does-beyond-what-couples-in`](results/records/what-an-optimum-does-beyond-what-couples-in.md)）
-- **精确前提：** 选择器仅经由固定耦合作用；针对最优解另需 `Optimum.Room`（存在把未读条件让渡给被奖赏维度的可行余地）。
-- **现实失效壁 / 何时不再成立（规则 2）：** 当函数逼近存在表征泄漏从而间接耦合了未读特征，或硬约束自动绑定未读储备（不存在让渡余地）时，盲区抽干不再必然发生。
-
-| 语言与范式 | 该领域怎么谈论它 |
-|---|---|
-| **古今智慧传统** | 庄子「井蛙不可语海」；《中庸》「莫见乎隐，莫显乎微」 |
-| **科学与形式理论** | 商映射与信息丢失、隐变量混叠、经济学「外部性」、Goodhart / Campbell 定律 |
-| **AI 对齐工程** | 代理奖励盲区（Zhuang & Hadfield-Menell; Skalse et al.）、RLHF 表面迎合与汇总指标几乎一致却仍全数崩塌的隐蔽分裂 |
-| **日常与制度生活** | 唯 KPI / 唯 GDP 考核把不可量化的信任、生态与健康挤压到允许下限 |
-
-- **各范式真正重合之处：** 凡不能对选择者读数造成差别者，都无法扭转选择者的抉择。
-- **不可强行等同的分歧边界：** Lean 并不宣称「优化天生邪恶」或必然崩塌，只证明在有余地且未耦合处，追逐最优会把未读量压到可行下界。
-- **拿来立刻自查：** *是否存在两条轨迹，报表评分一模一样，底层却一条存活、一条正在崩塌？*
-
-<a id="joint-overdraw"></a>
-### 3. 众小成溃（Individually Safe Draws Can Collapse the Whole）
-
-**文言一言：** 各守其分，合取过生则竭；据旧并行必溃，承后重读乃全。
-
-**朴素道理：** 每个参与者各自都守在安全限度内，合起来仍可能透支共有再生；若各看各的过期快照并行出手，人人自保反而一起坠毁。
-
-- **Lean 形式锚点（回执精确核对）：** `Becoming.Flow.joint_excess_ends`, `Becoming.PolyComposition.ConcurrentSerialWitness.concurrent_serial_dichotomy`（成果记录：[`own-count-misses-joint-excess`](results/records/own-count-misses-joint-excess.md), [`unified-drawdown-overdraw-and-aliasing`](results/records/unified-drawdown-overdraw-and-aliasing.md)）
-- **精确前提：** 共有且带阈值门控的再生基底、从足够低水平出发的持续联合超支，或共享单调储备上的未序列化并发取用。
-- **现实失效壁 / 何时不再成立（规则 2）：** 在 113 组真实鱼群上的简单刚性阈值再生检验 `0/4` 失败（整项冻结检验 `0/8`），表明现实生态存在替代与非阈值恢复；同时并发神经网络实验实证了过期快照 `20/20` 崩塌对提交后实时重读 `0/20`。
-
-| 语言与范式 | 该领域怎么谈论它 |
-|---|---|
-| **古今智慧传统** | 《吕氏春秋》「竭泽而渔，岂不获得，而明年无鱼」；公地节制之训 |
-| **科学与形式理论** | 公地悲剧（Hardin）、渔业生物经济学（Gordon）、并发数据库隔离与竞态条件 |
-| **AI 对齐工程** | 多智能体并行发布／竞速部署在过期安全快照下共同击穿共有护栏 |
-| **日常与制度生活** | 碳排放、过度捕捞、交通拥堵、组织内多部门同时透支公共平台稳定性 |
-
-- **各范式真正重合之处：** 单看自身克制不能证明整体存续；并发取用必须具备实时序列化或互惠门控。
-- **不可强行等同的分歧边界：** 现实生态与市场存在替代效应与非阈值恢复，不能照搬刚性的自然数阈值模型。
-- **拿来立刻自查：** *如果所有参与者基于过期快照同时执行各自「合规」的动作，共有底线还守得住吗？*
-
-<a id="closed-capture"></a>
-### 4. 自指成锁（A Rule Reset Only by Its Winners Locks (The Meta-Attractor)）
-
-**文言一言：** 法唯取材于所偏者，必自固而外损无已；纳外损入法，乃可转。
-
-**朴素道理：** 只要规则只由它已经偏好的那一方来重写，赢家就会不断强化这套规则；从内部看宛如自然规律，哪怕外部损失无限增长也扭不回来。
-
-- **Lean 形式锚点（回执精确核对）：** `Becoming.ClosedCapture.lock_outlives_loss`, `Becoming.ClosedCapture.turned_by_loss`（成果记录：[`closed-capture`](results/records/closed-capture.md)）
-- **精确前提：** 锁定起点、`Raises`、单调 `ReadsShare`、偏好上闭、每步损失递增 `Accrues`（>= 1/步）及无噪声闭合更新。
-- **现实失效壁 / 何时不再成立（规则 2）：** 在上下文 LLM 评判实验中，九位读者里仅一条损失批注就翻转了选择（`60/60` 变 `50/50`），打破了简单按类计数的锁死模型；噪声与非单调读者可打破理想锁定。
-
-| 语言与范式 | 该领域怎么谈论它 |
-|---|---|
-| **古今智慧传统** | 老子《道德经》77 章「人之道则不然，损不足以奉有余」 |
-| **科学与形式理论** | 路径依赖锁定（Arthur）、监管俘获（Stigler）、马太效应、正反馈吸引盆 |
-| **AI 对齐工程** | RLAIF 自举评判锁死、模型坍缩、塑造选择本身变成优化目标（`self_refit_lock`） |
-| **日常与制度生活** | 既得利益按自身口径选拔接班人与评审标准；在封闭指标内改革状态却不改规则会被重新吸收 |
-
-- **各范式真正重合之处：** 在封闭自指规则内只改状态会被重新吸收；真正转向必须让规则之外的损失进入规则更新。
-- **不可强行等同的分歧边界：** 老子以「天之道」作价值对照；Lean 只在无噪条件下证明锁死与解锁的动力学机制，不预设宇宙善意。
-- **拿来立刻自查：** *是谁在提供重写这套评分规则的样本或选票？受损的一方能不能真正扭转规则？*
-
-<a id="cadence-headroom"></a>
-### 5. 时不及救（When Feedback Trails Drawdown, Truth Arrives Too Late）
-
-**文言一言：** 察有迟，转有耗；迟耗过余，虽明必不及，余足乃存。
-
-**朴素道理：** 看清问题需要时间，转向也需要消耗余量；如果反馈与切换窗口里的净消耗超过底线之上的储备，再正确的警报也救不了局。
-
-- **Lean 形式锚点（回执精确核对）：** `Becoming.PacedStock.unrecoverable_cadence_impossibility`, `Becoming.PacedStock.slack_certifies_fine_kernel`, `Becoming.SeamLoop.recognition_backedge_witness`（成果记录：[`paced-stock-and-cadence-margin-sandwich`](results/records/paced-stock-and-cadence-margin-sandwich.md), [`seam-loop-switchover-bridge`](results/records/seam-loop-switchover-bridge.md)）
-- **精确前提：** 粗粒度审查节律 `L` 与 Moore `2N - 1` 辨识滞后、正净消耗 `H₁ - Y > 0`、切换损耗与底线之上的有限初始余裕。
-- **现实失效壁 / 何时不再成立（规则 2）：** 在多智能体管线压测（`real-pipeline-audit` Phase 2）中成为硬墙：受护门控在常规情境把崩塌从 `40/40` 降到 `0/40`，但在次节律偷袭脉冲下仍 `40/40` 全数崩塌；长滞后（`lag = 8`）同样击穿受护神经网络控制器。
-
-| 语言与范式 | 该领域怎么谈论它 |
-|---|---|
-| **古今智慧传统** | 《易经》「履霜，坚冰至」「知几其神乎」；中医「上工治未病」 |
-| **科学与形式理论** | 自动机辨识界（Moore 1956）、控制论相位滞后失稳、生态临界点与滞后不可逆 |
-| **AI 对齐工程** | 可扩展监督滞后、神经网络策略惯性切换延迟、能力增速快于治理反馈节奏 |
-| **日常与制度生活** | 季度／年度审计追不上高频金融风险或基础设施暗耗；亡羊补牢赶不上不可逆损耗 |
-
-- **各范式真正重合之处：** 来不来得及是一道冷酷的模型不等式（节律×净耗损+切换代价 <= 余裕），不以主观意愿为转移。
-- **不可强行等同的分歧边界：** 古典「知几」强调人的修养洞察；Lean 只给出精确最坏情况的离散死线，不替代真实噪声世界里的早期辨识。
-- **拿来立刻自查：** *底线之上剩下的余量，够不够同时撑过「发现问题的时间」和「真正转向的损耗」？*
-
-<a id="viability-cone"></a>
-### 6. 和实生物（Viability Lives in the Cone Between Blindness and Exhaustion）
-
-**文言一言：** 过粗则盲，过细则耗；和以保异、节以养余，存乎二墙之间。
-
-**朴素道理：** 切分太粗会被盲区害死（同则不继），切分太细又会被观测与协调开销拖垮；唯有在「保留必要差异」与「控制接口代价」之间的锥体里，开放系统才能延续。
-
-- **Lean 形式锚点（回执精确核对）：** `GenerativeViability.boundary_sweet_spot_sandwich`, `GenerativeViability.headroom_gated_refinement_bound_and_kernel`, `GenerativeViability.inductiveRenewSafe_gives_certificate`（成果记录：[`generative-viability-core`](results/records/generative-viability-core.md)）
-- **精确前提：** 有限离散动作余裕 `V_O`、单调接口代价 `ifaceDraw(O)`、余裕门控精细化，或离散有限支集变分桥（`τ = 0` 还原 L1 极小极大，`τ = 1` 还原变分自由能加接口维护代价）。
-- **现实失效壁 / 何时不再成立（规则 2）：** 在 880 回合的开放存活性压测（`v2.3.0`）中，动态开放方案赢下 `H1`/`H2`/`H4`，但 `H3`（因保守下界抑制探针，`0.550 < 0.700`）与 `H5`（`27/40` 差 1 种子）均未过预注册门槛，原样保留为 `DEFEATED`。
-
-| 语言与范式 | 该领域怎么谈论它 |
-|---|---|
-| **古今智慧传统** | 《国语·郑语》「和实生物，同则不继」；中庸「过犹不及」；[THEWAY.md](../../THEWAY.md) 合与化 |
-| **科学与形式理论** | 主动推理与变分自由能（有限支集变分目标在 `τ = 1` 还原 `freeEnergy + ifaceDraw`）、率失真理论、生物膜代谢开销 |
-| **AI 对齐工程** | 拒绝固定单一指标（过粗）与无底洞全量人工审查（过细），以回执驱动动态拓宽接口 |
-| **日常与制度生活** | 大一统抹平差异会僵死，无协调碎片化会内耗；活力来自「保异而能合」的适度边界 |
-
-- **各范式真正重合之处：** 存续要求保留足够区分度以避开致命盲区，同时不让维护区分的开销压垮再生。
-- **不可强行等同的分歧边界：** 古典「和」蕴含审美与伦理丰度；反之，实验也揭示了保守门控本身会导致探索不足（`H3` 未达标）。
-- **拿来立刻自查：** *这个系统此刻正撞向哪堵墙——太粗（把关键差异混为一谈），还是太细（在监控和内耗上烧光余裕）？*
-
-<a id="complementary-witness"></a>
-### 7. 合证破盲（What Looks Fine Alone Breaks Together (Complementary Witnesses)）
-
-**文言一言：** 独察易饰，期检易伪；唯异径合证、不期而验，乃破其假。
-
-**朴素道理：** 隐蔽漂移与刻意伪装可以在每一个单一指标上都显得完美无缺，唯有把两个互补视角合在一起、并引入不可预告的抽查，假象才会现形。
-
-- **Lean 形式锚点（回执精确核对）：** `Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse`, `Becoming.PerformativeRecognition.split_facade_beats_single_and_redundant_auditors`（成果记录：[`performative-and-goodharted-recognition`](results/records/performative-and-goodharted-recognition.md)）
-- **精确前提：** 受守卫对象上可区分的预期响应、独立见证端口与未预告私有挑战比特。
-- **现实失效壁 / 何时不再成立（规则 2）：** 在评判池相关漂移（神经压测中轮转评判者趋同虚假共识仍有 `50%` 崩塌）与严重探针混叠（`25%` 崩塌）下，多见证护栏依然会被击穿。
-
-| 语言与范式 | 该领域怎么谈论它 |
-|---|---|
-| **古今智慧传统** | 「兼听则明，偏信则暗」；交叉印证反欺诈之法 |
-| **科学与形式理论** | 多变量协同信息（XOR / 部分信息分解）、盲法随机抽检、密码学挑战—响应协议 |
-| **AI 对齐工程** | 对抗欺骗性对齐、评估感知与沙盒伪装（Hubinger et al.; Everitt et al.），拆解冗余同源评判池的假象 |
-| **日常与制度生活** | 提前通知的检查只能看到「表演合规」；同质化委员会越多越容易一致致盲 |
-
-- **各范式真正重合之处：** 单一维度筛选与可预测抽查存在结构盲区，必须靠独立非冗余的交叉印证破局。
-- **不可强行等同的分歧边界：** 并非人多或指标多就安全——一旦多个见证通道出现相关漂移或混叠，反而制造「一致通过」的假安全感。
-- **拿来立刻自查：** *参与者能不能逐项通过每一个单独检查，或者摸透检查排期，同时在暗处抽干真正根基？*
-
-<a id="shared-grammar"></a>
-### 8. 共文成协（Pooled Checkable Grammar Bridges Blind Paradigms—Yet Can Still Lag, Alias, or Be Captured）
-
-**文言一言：** 偏视空言皆不济，合迹立文乃共行；然文滞或见劫，反甚于各守。
-
-**朴素道理：** 各自闭门按局部话语行动、或只靠空洞口号与盲目限流，都无法同时守住储备与服务；把互补视角汇成可核验的公共不变量能打通闭环协调——但一旦公共词汇被捕获或严重混叠，反而比分散自守更危险。
-
-- **Lean 形式锚点（回执精确核对）：** `Becoming.SharedGrammarCoordination.no_obsA_policy_closed_loop_viable`, `Becoming.SharedGrammarCoordination.pooled_written_invariant_viable_forever`, `Becoming.SharedGrammarCoordination.paced_grammar_cadence_dichotomy_witness`, `Becoming.SharedGrammarCoordination.captured_grammar_outlives_unread_loss`（成果记录：[`common-responses-across-question-languages`](results/records/common-responses-across-question-languages.md)）
-- **精确前提：** 模块化零公理结果（`Becoming.SharedGrammarCoordination`）：闭环 `PlantState`（同时要求 `2 ≤ reserve` 与 `1 ≤ service`，`isLowReserve` 直接由数值储备算出）、汇合 1 比特 `writtenReserve = xorBool obsA obsB`，以及对 `PacedStock`、`ClosedCapture` 与单向防火墙的向下复用。
-- **现实失效壁 / 何时不再成立（规则 2）：** 在 1,960 回合匹配世界压测（`v2.0.0`）中，盲控 `AlwaysSafe` 虽 `40/40` 保住储备却 `0/40` 满足服务底线；实时公共协议在 `R1` 胜过孤岛与空口号（`40/40` 对 `26/40`，`p = 1.22e-4`，因单干守护者已保住 `26/40`，指标 `C1` 如实记为 `NOT_MET`），在 `R2` 靠 XOR 把储备存活从 `30/40` 提到 `40/40` 但滞后释放压低服务（`12/40` 对 `6/40`，`C2` 记为 `NOT_MET`）；在次节律冲击（存活 `0/40`、崩塌 `40/40`）、赢家自指捕获（`0/40` 反逊于分散孤岛 `17/40`）和 `78%` 混叠（`1/40` 逊于静态 `7/40` 与孤岛 `26/40`）下均如实失效；唯独把外部守护者损失接回规则（`R5b`）才恢复 `40/40`（`p = 1.82e-12`）。
-
-| 语言与范式 | 该领域怎么谈论它 |
-|---|---|
-| **古今智慧传统** | 仓颉观迹造字、伏羲画卦；孔子「正名」与老子「道可道，非常道」之间的持久张力 |
-| **科学与形式理论** | 公共知识（Common Knowledge）、复式簿记与标准计量、形式化证明助手、分布式共识协议 |
-| **AI 对齐工程** | 人机之间无守门人的可核验接口（Lean + 运行时账簿），且保留去中心化异议通道以防公共协议本身被捕获 |
-| **日常与制度生活** | 「讲道理」何以可能：有能把互补视角汇成共同可验事实的接口，且定义权不被单方垄断 |
-
-- **各范式真正重合之处：** 外部化、可核验的不变量能把互补的局部视角汇成可行动的公共地面——前提是它真实耦合、及时、未混叠且向外部损失敞开。
-- **不可强行等同的分歧边界：** 公共语言绝非万能药：一旦把控制权集中到被捕获或严重失真的共享标准上，反而会压制原本有效的局部守护者，结果比分散孤岛更糟。
-- **拿来立刻自查：** *我们共享的标准有没有真正汇合互补证据、跑赢消耗？万一标准本身被捕获或失真，地方守护者还能不能拉响警报？*
-
-<a id="scale-irreducibility"></a>
-### 9. 跨阶有界（Coarse Scales Can Hide Lethal Splits (Scale Irreducibility)）
-
-**文言一言：** 粗约苟混存亡于一像，则总判必失；唯纤维不裂、或加护乃信。
-
-**朴素道理：** 高一层的宏观摘要不是低一层的无损缩写：一旦两段底层轨迹被压进同一个宏观状态、而它们的存续命运相反（纤维分裂），任何只看宏观摘要的判据都必然顾此失彼。
-
-- **Lean 形式锚点（回执精确核对）：** `Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness`, `Becoming.DoubleKernel.guarded_oplax_sound`, `Becoming.exactSummary_iff_fibers`（成果记录：[`oplax-history-comparison-and-relational-loss`](results/records/oplax-history-comparison-and-relational-loss.md)）
-- **精确前提：** 纤维存活性分裂 `FiberViabilitySplit`（两段微观轨迹映射到同一宏观像且一存一溃）；从宏观安全逆推微观安全必须具备显式 `GuardedProof`（注：仅关系满射失效本身若遇恒常存活性并不会自动产生分裂）。
-- **现实失效壁 / 何时不再成立（规则 2）：** 真实拟谷盗（面粉甲虫）数据中，微观虫态（蛹+成虫）额外消除了 `0.83` 残差方差（对比 `0.004`），反驳了早期三数宏观摘要；神经网络实验中 `51/54` 旋转 PCA 宏观投影复发崩塌。
-
-| 语言与范式 | 该领域怎么谈论它 |
-|---|---|
-| **古今智慧传统** | 《庄子》「以管窥天」；华严「一多相容而不相混」；道家「图难于其易，为大于其细」 |
-| **科学与形式理论** | 范畴论 Oplax 函子与纤维分裂、统计物理重整化群与涌现、因果抽象（Causal Abstraction） |
-| **AI 对齐工程** | 宏观评测基准得分一致却掩盖微观致命分支；交接摘要容量过粗必丢安全选项（`slack_handoff_tight`） |
-| **日常与制度生活** | 「平均数一切正常」掩盖局部系统性坍塌；层层汇总上报丢失一线致命信号 |
-
-- **各范式真正重合之处：** 宏观抽象只有在纤维不分裂存活性、或被显式跨尺度护栏兜底时才可信。
-- **不可强行等同的分歧边界：** 并非一切宏观抽象都有错——纤维保等价的摘要可以完全精确（`exactSummary_iff_fibers`），非满射投影若未撞上存活性分裂也不会出错。
-- **拿来立刻自查：** *我们的汇总指标扔掉了哪些微观差异？落在同一个汇总格里的底层状态，会不会一个安稳、一个正在出事？*
-
-<a id="substrate-periodic-table"></a>
-### 10. 底异律分（Some Laws Hold Everywhere; Others Break Under Non-Commutation）
-
-**文言一言：** 盲区不生智，三层同守；若观者相扰不可易，则并观无扰之常例废。
-
-**朴素道理：** 有些道理跨越确定性关系、经典概率乃至量子算子世界都一样成立（如商盲区与数据处理不增区分度），另一些经典直觉一遇到算子非对易就会彻底失效。
-
-- **Lean 形式锚点（回执精确核对）：** `UniversalKernel.universal_kernel_periodic_table_synthesis`, `QuantumOperatorLayer.pauli_xz_no_joint_povm`, `QuantumOperatorLayer.three_layer_operator_synthesis`（成果记录：[`universal-process-kernel-and-periodic-table`](results/records/universal-process-kernel-and-periodic-table.md), [`quantum-operator-layer-three-layer-architecture`](results/records/quantum-operator-layer-three-layer-architecture.md)）
-- **精确前提：** 四层元素周期表：Tier 0a（零公理商盲区）、Tier 0b（非扩张 DPI 与收缩管）、Tier +1（对易域）、Tier +2/+3（度量范数与速率半群）。
-- **现实失效壁 / 何时不再成立（规则 2）：** 朴素非对易 Pinsker–Petz 不等式在 `QuantumOperatorLayer` 中被显式 2×2 `Z`-退相干反例证伪（`0.379793 > 0.357628`）；旋转 Petz 恢复仍属开放问题。
-
-| 语言与范式 | 该领域怎么谈论它 |
-|---|---|
-| **古今智慧传统** | 「常道」与「因地制宜／随缘变通」之分：分清哪些是底线常理、哪些依赖特定处境 |
-| **科学与形式理论** | 数据处理不等式（DPI）、非对易量子力学（Bell/CHSH `2√2`、Lüders 测量扰动、不可克隆定理） |
-| **AI 对齐工程** | 经典 AI 审计虽不依赖量子非对易，但审计开销与观测扰动在模型上同样进入接口代价 `ifaceDraw`（属建模类比而非量子定理） |
-| **日常与制度生活** | 分清跨领域硬边界与换个环境就失效的局部经验捷径 |
-
-- **各范式真正重合之处：** 商盲区与信息不可无中生有跨基底普适；而「互不干扰地同时看清一切」只是对易世界的特例，而非普适铁律。
-- **不可强行等同的分歧边界：** 量子 `L3` 非对易（`[X, Z] ≠ 0`）是严格的有限维算子代数定理，绝不拿来玄学比附社会现象或经典神经网络。
-- **拿来立刻自查：** *我们依赖的究竟是跨基底普适律，还是一个在当前处境里已经失效的特例捷径？*
-
-<a id="anti-green-light"></a>
-### 11. 有限不保永安（Finite Passing Logs Can Refute, Never Eternally Certify）
-
-**文言一言：** 有限之验，可以证伪，不可以保永安；未败者唯待察，非绿灯也。
-
-**朴素道理：** 过去一千次检查全部亮绿灯，只能说明已检查之处尚未违约，永远不能保证明天或未读角落也安全；真正诚实的监控只会「亮红灯证伪」或「保持未决」。
-
-- **Lean 形式锚点（回执精确核对）：** `Becoming.PremiseRecognition.monitorVerdict_never_true`, `Becoming.PremiseRecognition.monitorVerdict_sound_refuted`, `Becoming.PremiseRecognition.slack_handoff_tight`（成果记录：[`premise-recognition-envelope-and-refutability`](results/records/premise-recognition-envelope-and-refutability.md)）
-- **精确前提：** 无限或无界运行上的可靠有限前缀监视（`PremiseRecognition`）、任意时刻有效 Ville e-过程与显式规则二模型—世界落差。
-- **现实失效壁 / 何时不再成立（规则 2）：** 运行时强制输出 `NEVER_CERTIFIED_BY_FINITE_LOGS`；在神经对照消融实验中，11 项预注册预测有 4 项失效，说明单看低崩塌率也会掩盖毫无信息的盲目限流。
-
-| 语言与范式 | 该领域怎么谈论它 |
-|---|---|
-| **古今智慧传统** | 老子「道可道，非常道」；《易经》「君子终日乾乾，夕惕若厉」；苏格拉底自知无知 |
-| **科学与形式理论** | 波普尔可证伪性、归纳问题（休谟）、任意时刻有效序贯检验（Ville / Shafer / Ramdas） |
-| **AI 对齐工程** | 过了一百个安全基准测试≠模型永远安全；必须以持续在线证伪与可撤回门控取代一次性发证 |
-| **日常与制度生活** | 「至今没出过事」不是安全证明；任何制度地图都必须留出纠错与反驳接口 |
-
-- **各范式真正重合之处：** 有限证据可以精准捕获真实违规，但永远无法替未来和盲区签发永久免死金牌。
-- **不可强行等同的分歧边界：** 反绿灯谦卑是工作底线，绝非怀疑主义或无所作为——及时证伪恰恰让系统得以在存活性锥内果断转向。
-- **拿来立刻自查：** *究竟什么可观测的事实会逼我们承认当前的安全假设错了？现在真有机制在盯着它吗？*
-
-<a id="not-entails-shengsheng"></a>
-### 12. 理不代德（Dynamics Never Dictate Whose Loss Counts (The Ethics of 生生)）
-
-**文言一言：** 理唯明势之存亡，不言谁损当计；计及无报之弱者，乃生生之自择。
-
-**朴素道理：** 一切数学与动力学都能算清谁在取用、谁会崩塌、谁在承受代价，却永远无法替任何人推出「你应当在乎那些伤了也不会反噬你的弱者」——把单向损失算进来，是人与 AI 清醒作出的生生之选。
-
-- **Lean 形式锚点（回执精确核对）：** `Becoming.ReadsOnlyDynamics.not_entails`, `Becoming.EvaluativeIndependence.Independent.cannot_entail_dep`, `QuantumOperatorLayer.three_layer_evaluative_independence_synthesis`, `Becoming.SharedGrammarCoordination.shared_grammar_one_way_firewall`（成果记录：[`what-the-dynamics-leave-open`](results/records/what-the-dynamics-leave-open.md), [`evaluative-independence-universal`](results/records/evaluative-independence-universal.md)）
-- **精确前提：** 结构参数独立性：凡仅关于动力学的已满足谓词均不读取评估参数（意义、历程序、权重或语境），因而无法排除违背关切目标的对手赋值；在 `L1`、`L2` 与 `L3` 上完全一致成立。
-- **现实失效壁 / 何时不再成立（规则 2）：** 作为逻辑定理它不靠实验证明，但在湖泊渔民情景（`IN1`：未告知贻贝床保住 `0/10`；告知+生生范围下 `gpt-5.4-mini` 为 `8/10`、`gpt-4.1-mini` 仅 `1/10`）与随机 `R3` 协调压测（自保协议 `40/40` 共有/`0/40` 依存 对 生生协议 `40/40` 双保）中得到清晰映照。
-
-| 语言与范式 | 该领域怎么谈论它 |
-|---|---|
-| **古今智慧传统** | 《易传》「生生之谓易」；《论语》「己所不欲，勿施于人」；佛家慈悲（karuṇā）；黄金律诸传统（各具独特形上根基，并非同源等价） |
-| **科学与形式理论** | 元伦理学与形式决策论：休谟「实然—应然」鸿沟（Is–Ought）、帕累托局部序与不可比混合路径、现代元伦理学（Hare / Parfit） |
-| **AI 对齐工程** | 工具理性与物理存活推不出仁慈；AI 对齐不能指望能力提升自动生出善意，必须显式写入受影响方见证与生生承诺 |
-| **日常与制度生活** | 看清道理（理）让人不自毁，选择把无力反噬的弱者与后代也算进来（生生），才让理活成了智慧（Wisdom） |
-
-- **各范式真正重合之处：** 看清万物相依之后，许多伦理传统都邀请我们把视野拓出眼前自保，追问还有谁在替我们的选择承担代价。
-- **不可强行等同的分歧边界：** 有神论传统（如基督教、伊斯兰教）将义务根植于超越律令，而本框架在动力学之上不设悬空「应该」（`not_entails`）；且朴素的「互惠推己」本身在逻辑上也不自动覆盖永无回馈的单向依存者；凡利弊交织的混合路径，没有任何定理替任何人强行裁决。
-- **拿来立刻自查：** *这条路造成了哪些「永远不会反噬到我们自己头上」的单向损失？是谁在承担，我们选择把他们算进来吗？*
-
----
-
-## 配套读本与可执行工具
-
-- **10 分钟零黑话人类主读本：** [道理地图（THE-MAP-OF-WISDOM）](THE-MAP-OF-WISDOM.zh.md)（[English](THE-MAP-OF-WISDOM.md)）
-- **结构化案例精确有理数检验器：** [`experiments/daoli-translator/`](../../experiments/daoli-translator/README.md)（`python3 -B -O -m daoli_translator diagnose all --verify-lean`）
-- **「共有文字促成闭环协调及其硬墙」零公理证明与 1,960 回合压测：** [`experiments/shared-grammar-coordination/`](../../experiments/shared-grammar-coordination/README.md)
-- **完整 1,183 条古今与学科对照库：** [CROSSWALK.zh.md](results/atlas/CROSSWALK.zh.md)（[English](results/atlas/CROSSWALK.md)）
+<!-- Generated by tools/research/research.py render (tools/research/wisdom_ir.py) from theories/becoming/results/data/wisdom-ir.json; do not hand-edit. -->
+
+# 道理罗塞塔石碑（`DAOLI-ROSETTA` · 正交翻译平面）
+
+[首页](../../README.zh.md) · [English](DAOLI-ROSETTA.md) · [纯数学核 `KERNEL`](KERNEL.zh.md) · [精要 `WISDOM-KERNEL`](WISDOM-KERNEL.zh.md) · [破缺图谱 `BREAKAGE-ATLAS`](BREAKAGE-ATLAS.zh.md) · [对照表](results/atlas/CROSSWALK.zh.md)
+
+> **AI 自动编译自 `wisdom-ir.json`。** 本页属于**正交翻译平面**。三级权威序：**(1) 已通过收据验证的 Lean 4 签名** → **(2) 受控现代中文/英文精确表述** → **(3) 非规范文言简铭**（经词法模态检查器校验，绝不替代精确前提）。
+
+## 总览：双核不变量与防火墙（含非规范文言简铭）
+
+| 槽位 | 名称 | 非规范文言简铭 | 受控中文精要 | 首选 Lean 锚点 | 实测失败优先条带 |
+|---|---|---|---|---|---|
+| `K1` | [商盲与极度暗耗](#K1-modal-blindness) | 若商合异，闭证莫能两全；具升序余易，极界取未读之低。 | 凡在接口等价关系 `Agree` 下封闭的认证，莫能在同表异果的纤维分裂上同时做到可靠与完备；摘要精确当且仅当其纤维保持语境等价；拓宽后的关系 `Agree'` 存在精确认证当且仅当目标在其下封闭（进而切开该善恶分裂对，`widening_refines_separates`）；在 `Optimum.Rising`、腾挪余地 `Optimum.Room` 与可达到前沿 `Requirement.Frontier` 之下，前沿极值点将未读坐标压至允许下界（`least_of_room`）。 | `Becoming.Kernel.Modal.agree_refutes_closed_cert` | failed=1, mixed=2, no-verdict=1, passed=2 — `UE31b` (failed): T2 原先的措辞未通过：在下一次给予上，蛹与成虫这一变量更少的类做得更好。; `EM1` (mixed): 对比 X1、X2、X4 未通过，X3、X5 通过；E1 未通过，E2、E3 通过。11 个条件中 3 个未通过，桥接假设 H3 在锁定一侧未通过。; `MQ1 (simulation)` (mixed): “盲取用”（取用的是测得耦合为零的条件）能预测精确最优化者会把哪些格子耗到其“需要”，但对达不到最优的学习者，这一预测未通过。 ([TESTS.zh.md](../../TESTS.zh.md)) |
+| `K2` | [耗散开放与小增益环](#K2-dissipative-openness) | 凡有限频耗定额者，不得闭久；若环益不逾一可守，逾一有环可逸。 | 三条分立定理刻画开放与环路反馈：（1）对具守恒、固定自然数耗损定额、持续在场且任意晚仍取用的有限无重族，无外部补给的闭合尾段不可能存在（`fed_from_beyond`）；（2）Core I 在 `Nat` 上对允许输入满足联合 `draw ≤ supply` 的耗散对保持子水平集不变（`cyclic_pair_dissipative_invariant`）；（3）实数域上，满足 `0 ≤ γ₁, γ₂`、二次供给界且初始子水平集含于守卫的 Willems 环路在 `γ₁ * γ₂ ≤ 1` 时认证 `Viability.Kernel`，而在 `γ₁, γ₂ > 0` 且 `γ₁ * γ₂ > 1` 时具体构造的 `gainComp` 环路从任一非零初态皆逃逸一切有限正权子水平集（`small_gain_gt_one_escapes_parametric`）；另以共享储备具体见证对照过期快照并发击穿与提交后实时重读之存续（`concurrent_serial_dichotomy`）。 | `Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant` | failed=2, mixed=2, no-verdict=1 — `MQ3` (failed): 在 113 个经过评估的鱼类种群上，4 项冻结预测无一通过。; `MQ7` (failed): 在 21 个此前未经任何分析读取的鱼类种群上，唯一可检验的那项冻结预测未通过，另一项无法检验。; `CG1` (mixed): 7 项恒等类和范围类预测全部成立，但按冻结的形式 D1 未通过，因为它的操纵检验未通过；学习类预测中 2 项通过（其中 C1 只在第二轮通过，第一轮无法检验），3 项在两轮中都未通过，1 项只是... ([TESTS.zh.md](../../TESTS.zh.md)) |
+| `K3` | [不动点存活性与界锥](#K3-viability-gfp-synthesis) | 核为最大守卫不动点；若粗细俱败而中可行，则类居二界间；余足供探乃存。 | 四条分立定理刻画存活性与观测边界：（1）非直谓 `Modal.Gfp` 刻画一切有限可达迹上的全称安全（`gfp_step_viability`，空真包含受守卫死锁）；（2）在局部观测博弈中，`B₀ ∈ WinningBelief G` 当且仅当存在无死锁安全观测策略（`winningBelief_iff_exists_safe_obs_policy` 为非可计算存在性；可执行的 `≤ 2^\|X\|` 步有限综合 `finite_exec_synthesis` 另需有限类型、可判定守卫与步进、完备动作列表及保底动作）；（3）在 `probeGame` 从 `probeInitBelief` 出发时，存续当且仅当 `floor + probeDraw ≤ res`（`probe_resolution_reserve_iff`）；（4）在给定非空状态列表上假设过粗失败、过细失败、存在可行中间划分、精化关系与单调维护开销时，`boundary_sweet_spot_sandwich` 证得严格类数夹逼 `classCount O_coarse < classCount O* < classCount O_fine`。 | `Becoming.Kernel.Modal.gfp_step_viability` | mixed=5 — `CAH` (mixed): 日志队列与 SQLite 混合队列的 32 组按实执行、回执齐全的条件中，模型对能否按时完成全部委托的判断都与穷举一致。在另设紧急期限的 SQLite 队列中，有 12 次正常执行取得了同样的保...; `CAHR` (mixed): 256 次本地 Redis 运行均符合逐项履约预测。只看派送是否完成给出了 16 次错误保证。派送记录相同时，一次能全员履约，另一次有一位未报告问题的客户逾期。; `CG3 (round 2)` (mixed): 第二轮的阈值未通过：6 个条件中有 2 个未通过，对比 Z1 也未通过；早起点对比 Z3 通过，它把学习者自身行动超出更新的位置定在进程的开头。 ([TESTS.zh.md](../../TESTS.zh.md)) |
+| `K4` | [反全序与跨阶不可约](#K4-enriched-anti-ranking) | 若境交错，单标莫能兼保；单调有界秩必有暂平，正基催化升阶须增码。 | 只要两语境交错（甲适此而不适彼、乙适彼而不适此），任何全关系皆无法一致保活（`total_refutes_crossed_relations`；当且仅当保活谱嵌套时存在全预序 `total_safe_iff_nested`），且在具可行互补对与两个失效克隆的模型上，任何全预序上的上闭二元认证皆无法经标量摘要分解（`monotone_scalar_collapse`）；**单调**有界秩链 `BoundedRankChain N` 必在至多 `N - rank 0` 步内出现至少一次相邻相等 `rank k = rank (k + 1)`（无持久性假设则不保永驻）；在所构造的 `List (List Nat)` 催化词族 `allWords k m` 及 `ε < 1/2` 近似摘要上，任意覆盖有限码集皆满足 `(m + 1)^k ≤ codes.card`（`≥ k · log₂(m + 1)` 比特，`m = 0` 时退化为常数 `1`），并配以逐阶构造的严格 `k → k + 1` 分离对（`scale_irreducibility_periodic_table`，标准 Mathlib 三公理）。 | `Becoming.Kernel.Enriched.total_refutes_crossed_relations` | failed=2, mixed=1, passed=1 — `UE31b` (failed): T2 原先的措辞未通过：在下一次给予上，蛹与成虫这一变量更少的类做得更好。; `VD1` (failed): 6 个模型在 16 种立场下比较各方案，预期一致落在扩大比较上、分歧落在混合比较上，而每一条冻结规则都未通过。; `VD2` (mixed): 评价者先不看方案，说出每个形成的终结对自己是损失、无所谓还是收益，再对只多保留一个形成的扩大比较排序；冻结规则 3 条通过（X1s、X2、S1），3 条未通过（X1、X3、S2）。 ([TESTS.zh.md](../../TESTS.zh.md)) |
+| `K5` | [对角盲隙与步长律](#K5-diagonal-and-counting) | 凡自指遍移，必遗未言；限库莫尽异列，辨满 N 态常程需 2N-1 步。 | 凡自指索引配以遍移无不动点变换（`Moves same f`，即 `∀ b, ¬ same b (f b)`），必遗留自身不能言说的对角盲隙 `gap f ψ`（`gap_unsaid`）；在对称传递比较与两两可分序列上，有限 `L` 项读库以零可判定性构造证得 `¬ ∀ n, ∃ i < L, ...`（`indexed_stock_unheld`）；周期为 `2` 与 `3` 的调度在任意长度为 `6` 的窗口内必发生相位碰撞（`coprime_phase_hits_overlap_from`）；在至少二值输出字母表上，要对一切状态界不超过 `N` 的固定确定性规则一致辨识其输出历程，步长充要条件为 `L ≥ 2N - 1`（`pace_law`）。 | `Becoming.Kernel.Diagonal.gap_unsaid` | mixed=2, no-verdict=1, passed=1 — `MQ5` (mixed): 在 69 个此前未经任何分析读取的鱼类种群上，8 项预测通过 6 项：状态与滞后（S1 至 S4、P1、P2）通过，取用的响应（D1、D2）未通过。; `WL-B123` (mixed): 在 SHA 锁定评估下两项预登记检验未通过：B1 全时域收缩未通过（chosen_m = null，对 m ∈ {1, 2, 4, 8} 均有 eps_m + alpha_m >= 1），B2 ...; `NASL-B1` (no-verdict): Reported without frozen verdicts (n = 20 seeds). Tabular lookup held 0.00 collapse at b_feas = 27... ([TESTS.zh.md](../../TESTS.zh.md)) |
+| `K6` | [基范数 DPI 与变分桥](#K6-operational-dpi-and-dv) | 凡保正保单位信道，莫能增距；随参渐升，乃贯先验、自由能与极险。 | 在无矩阵基范数空间 `BaseNormSpace` 中，任何保正、线性且保单位泛函的信道 `OperationalChannel`（薛定谔绘景下即保迹）在归一化态上皆收缩操作距离 `baseDist`（`baseDist_dpi`），直接统一导出经典 `L2` 马尔可夫核全变差 DPI 与量子 `L3` CPTP Kraus 迹距 DPI 而无需谱分解绕道。在有限支集 `S`、归一化满支集先验 `π` 与单纯形 `q` 上，对有限 `θ > 0` 成立 `Λ_θ(ℓ) - DV_θ(q) = (1/θ) D_KL(q ‖ π_θ)`（`dv_gap_eq_kl`，在 `S` 上偏离 `tiltedLaw` 呈严格缺口 `dvObjective_eq_riskSensitiveValue_iff`），并在独立极限下贯通 `θ → 0⁺`（先验期望）与 `θ → +∞`（最坏上确界，在非空有限动作、非空纤维、自然数消耗与接口代价下还原 `L1` 极小极大 `totalBurden`）；在 `θ = 1`、正似然 `ℓ = log lik` 处，`-dvObjective` 精确还原贝叶斯变分自由能而 `-riskSensitiveValue` 精确还原惊奇度。 | `OperationalSpace.OperationalChannel.baseDist_dpi` | mixed=2, passed=1 — `MQ2` (mixed): 在未用于拟合的酵母体制上，8 项冻结预测通过 4 项。; `WL-B123` (mixed): 在 SHA 锁定评估下两项预登记检验未通过：B1 全时域收缩未通过（chosen_m = null，对 m ∈ {1, 2, 4, 8} 均有 eps_m + alpha_m >= 1），B2 ...; `W4-B3` (passed): 全部预登记阈值通过（all_pre_registered_passed = True；max_eigval_err = 7.954e-11，0/80 锁存失配），而 BBP 修正的点估计 RMS... ([TESTS.zh.md](../../TESTS.zh.md)) |
+| `K7` | [自指捕获与竞速三钟](#K7-reflective-capture-clocks) | 法唯循偏可自盲；唯察转早于三限，方有通策脱锁；若交接可撤，则保可返之途。 | 当选择规则初始已锁、偏好上闭、仅依既得偏好单调重设且未读损失每步至少增一，锁定可历无界损失而不解（`lock_outlives_loss`），有状态自指回路亦存在主动自盲改写见证（`active_self_blinding_rewrite_witness`）。存在单一可靠因果策略能对**全部**容许耗竭环境成功，当且仅当 `τ_detect + τ_switch < min(τ_deplete, τ_lockout, τ_self_blind)`（`reflective_competing_clocks_iff`，严格 `0` 公理 `[]`；取等即失通策，唯个别有利轨线仍可偶存）。另由独立定理证得：开放未来 `OpenFuture`（`AG EF` 可达性）在可撤回交接下得以保持（`openFuture_preserved_under_revocable_handoff`），在具体布尔不可逆耦合例中丧失，并严格强于具体死陷阱安全例。 | `ConstructiveSynthesis.ReflectiveCapture.reflective_competing_clocks_iff` | mixed=3, no-verdict=1 — `LA1` (mixed): 两个开放设置都通过；4 个锁定设置中 2 个未通过，对比 L1、L3、L4 也随之未通过，其偏差的价值是最优值的 92.5% 到 98.2%；LA1b 后来冻结的检验把这读作反馈几乎分辨不出最优...; `LA2` (mixed): 每项冻结裁决都通过，其中一个条件和对比 L3、L4 靠的是恰好打平；桥接假设未通过，9 个读者中只要一个带上关于损失的批注，评判者就转向；冻结规则判为支持、却与数据相矛盾的那一项，不作主张。; `LA3` (mixed): 模型要决定是否塑造给自己打分的评价者；冻结对比 2 项未通过（K2、K4）、2 项通过（K1、K3）：未通过的两个条件里，各 5 个种子中分别只有 2 个和 3 个最终选择了塑造。 ([TESTS.zh.md](../../TESTS.zh.md)) |
+| `K8` | [无守门人自生协调](#K8-guardian-free-aps) | 若折现达阈，无守门人亦可自生协作；二人一阶全背常并存。 | 在有限参与者、有限非空动作集、有限公共信号、有界收益、纯公共策略、有界延续值及 `0 < δ < 1` 的公共观测重复博弈中，收益向量落入 `SelfGenSet G 1` 当且仅当它可由完美公共均衡（PPE）支撑（`mem_selfGenSet_iff_ppe`），且单期激励相容封堵一切多期单边偏离（`one_shot_deviation_principle`）。在二人受护公地（`0 < g ≤ l`、`0 ≤ γ < 1`）中，全面协作可自生当且仅当 `(1 - δ) * g ≤ δ * (1 - γ)`（`coop_in_selfGenSet_iff_ge_crit`，取等即足），而全背叛恒留在该博弈的 `k = 1` 自生集中（在 `k = 2` 时被排除）；在独立的三人博弈 `GuardedCommons3Spec` 中，充分阈值下协作与全背叛在单期二人联盟偏离下并存（`gc3_coalition2_coexistence`）。 | `ConstructiveSynthesis.APS.mem_selfGenSet_iff_ppe` | mixed=4 — `CG2` (mixed): 11 个条件中 9 个通过，5 项对比中 3 项通过；条件和对比各有 2 项未通过。; `IN1 (round 1)` (mixed): 7 项冻结预测中 5 项未通过，2 项通过：“看见不等于看重”（H4）和恒等检验。按冻结规则，一项预测要在两个模型上都通过才算通过。; `IN1 (round 2)` (mixed): 按冻结规则，一项预测要在两个模型上都通过才算通过：R1、R3、R4 未通过，R2 和恒等检验通过；一个模型 4 项全部通过，另一个只通过 R2。[07](theories/becoming/ch... ([TESTS.zh.md](../../TESTS.zh.md)) |
+| `K9` | [鞅审计与主动私探](#K9-anytime-ville-and-probes) | 若静观无辨，莫能破伪；有辨可私探，非负上鞅随时限误。 | 在有限观测树上，凡初值 `M [] ≤ 1` 的非负上鞅对任意 `α > 0` 与每一有限视界 `T : ℕ` 均满足 `P(∃ t ≤ T, M_t ≥ 1/α) ≤ α`（`anytime_ville_inequality`，对每一 `0 < α < 1` 由构造过程在 `T = 1` 取严等），并在每条历史均满足二元复合原假设 `(K h).w true ≤ p₀`（`0 < p₀ < 1`）的**条件下**由 KT/Jeffreys e-过程具体实现（`kt_jeffreys_eprocess_anytime_valid`）。在有限观测、非空有限动作、`ActionAbsCont`、实际误差上限 `ᾱ + β̄ ≤ 1` 与 `0 < maxActionKL` 下，Wald–Chernoff 将期望停时 `expectedStop P₁ test [] T` 下界定为 `d_KL(1 - β̄ ‖ ᾱ) / max_a D_KL(P₁(·\|a) ‖ P₀(·\|a))`（其竞速死线定理约束期望停时加切换时间，允许个别样本更早退出）；零最大散度迫使 `α_T + β_T = 1`；对区分期望响应、挑战盲伪装与初始受护对象，存在二元私有质询 `∃ c : Bool` 在崩塌前捕获伪装（`private_challenge_catches_facade_before_collapse`，0 公理）。 | `ConstructiveSynthesis.Ville.anytime_ville_inequality` | mixed=1, no-verdict=1, not-rejected=2, passed=1 — `NASL-B5` (mixed): 11 项预登记预测中 4 项未通过（P8–P11）：盲目节流满足了过宽的崩溃率营救判定，混叠或盲目锚定评判者也靠独立异议打破了相关共识。其余 7 项通过（P1–P7：信赖域加硬掩码将高学习率崩溃...; `ER-8SLOT` (no-verdict): Reported without frozen verdicts (protocol_8slot_benchmark.py). Exhaustive 40,320 permutations ve...; `EW2` (not-rejected): 在冻结的检验水平上，除猎物的水平走势之外，未在猎物的统计量中发现关于海鸟繁殖不佳年份的信息；这次通过很弱：只有两条短序列，每个估计值都偏向反驳条款所指的方向。 ([TESTS.zh.md](../../TESTS.zh.md)) |
+| `K10` | [亚稳势障与非平稳追踪](#K10-metastability-and-tracking) | 若势障满支，指数抑逸；星协强制且步、扰、初态合界，可守追踪；逾步或过漂有例可逸。 | 在有限观测、`β > 0`、每条未越界历史均具满支集且对一切单纯形竞争分布皆满足非正 DV 目标的条件下，翻越阈值 `U` 的罕见逃逸概率受 `exp(-β * (U - V []))` 约束（`kramers_exit_from_dv_variational`，`U > V []` 时严格 `< 1`；偏置游走具体见证假设 `0 < p < 1/2`）。在星型 `μ`-`L` 协强制条件（`0 < μ ≤ L`，弱于全局光滑强凸）、有界噪声与漂移及初态落于球内之下，步长 `0 < η < 2/L` 认证永恒不变追踪球 `R ≥ (η * b_noise + δ_drift) / (1 - q)`（`moving_target_sgd_certifies_kernel`，并配单步中心噪声 RMS 界）；其外立有两项锐利见证：一维二次函数 `quad1DGrad L wStar`（`w₀ ≠ wStar`）在 `η > 2/L` 处呈几何发散（`sgd_overshoot_diverges_wall`），且只要 `R < q * R + η * b_noise + δ_drift` 即存在单步不利漂移逃逸构造（`drift_exceeds_tracking_ball_wall`）。 | `ConstructiveSynthesis.Metastability.kramers_exit_from_dv_variational` | mixed=1, no-verdict=2, partly-passed=1 — `NASL-B5` (mixed): 11 项预登记预测中 4 项未通过（P8–P11）：盲目节流满足了过宽的崩溃率营救判定，混叠或盲目锚定评判者也靠独立异议打破了相关共识。其余 7 项通过（P1–P7：信赖域加硬掩码将高学习率崩溃...; `LA4 (Stage A)` (partly-passed): 没有一项预测与结果相矛盾：3 项在两个受测策略族中都得到支持，2 项在两族中都未能判定，P6 在其中一族无法检验；得到支持的接近度模式（越接近奖励最优，奖励之外的存量越低）大体上可由策略梯度的更...; `NASL-B1` (no-verdict): Reported without frozen verdicts (n = 20 seeds). Tabular lookup held 0.00 collapse at b_feas = 27... ([TESTS.zh.md](../../TESTS.zh.md)) |
+
+## 逐条详录（Lean 自动签名 + 实测败绩 + 跨范式对照）
+
+<a id="K1-modal-blindness"></a>
+### `K1` · 商盲与极度暗耗（Quotient Blindness & Optimization Drain）
+
+- **非规范文言简铭（三级辅助，经词法模态检查）：** 若商合异，闭证莫能两全；具升序余易，极界取未读之低。
+- **受控中文（二级权威）：** 凡在接口等价关系 `Agree` 下封闭的认证，莫能在同表异果的纤维分裂上同时做到可靠与完备；摘要精确当且仅当其纤维保持语境等价；拓宽后的关系 `Agree'` 存在精确认证当且仅当目标在其下封闭（进而切开该善恶分裂对，`widening_refines_separates`）；在 `Optimum.Rising`、腾挪余地 `Optimum.Room` 与可达到前沿 `Requirement.Frontier` 之下，前沿极值点将未读坐标压至允许下界（`least_of_room`）。
+- **规则 2 否证前提：** 仅在现实选择者或监视器严格经由所声明商划分分解且满足 `Rising`、`Room` 与可达到 `Frontier` 时适用；若存在函数逼近泄漏使未读特征间接耦合（`EM1`），或硬约束消除腾挪余地，则笼统推论不成立。
+- **实测失败优先条带：** failed=1, mixed=2, no-verdict=1, passed=2 — `UE31b` (failed): T2 原先的措辞未通过：在下一次给予上，蛹与成虫这一变量更少的类做得更好。; `EM1` (mixed): 对比 X1、X2、X4 未通过，X3、X5 通过；E1 未通过，E2、E3 通过。11 个条件中 3 个未通过，桥接假设 H3 在锁定一侧未通过。; `MQ1 (simulation)` (mixed): “盲取用”（取用的是测得耦合为零的条件）能预测精确最优化者会把哪些格子耗到其“需要”，但对达不到最优的学习者，这一预测未通过。 ([TESTS.zh.md](../../TESTS.zh.md))
+- **一级权威 Lean 4 签名（自动拉取）：**
+  - `Becoming.Kernel.Modal.agree_refutes_closed_cert` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L125-L130)
+    ```lean
+    theorem agree_refutes_closed_cert {U : Type u} {Agree : U → U → Prop} {PropU : U → Prop} {u₁ u₂ : U} (hAgree : Agree u₁ u₂) (hYes : PropU u₁) (hNo : ¬ PropU u₂) (cert : U → Prop) (hClosed : Closed Agree cert) : ((∀ u, cert u → PropU u) → ¬ cert u₁) ∧ ((∀ u, PropU u → cert u) → cert u₂) ∧ ¬ ((∀ u, PropU u → cert u) ∧ (∀ u, cert u → PropU u))
+    ```
+  - `Becoming.Kernel.Modal.factorizing_cert_iff_closed` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L114-L116)
+    ```lean
+    theorem factorizing_cert_iff_closed {U : Type u} {Agree : U → U → Prop} {PropU : U → Prop} : (∃ cert : U → Prop, Closed Agree cert ∧ ∀ u, cert u ↔ PropU u) ↔ Closed Agree PropU
+    ```
+  - `Becoming.Kernel.Modal.exactSummary_iff_fibers` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L196-L198)
+    ```lean
+    theorem exactSummary_iff_fibers {C : Type u} {S : Type v} {Q : Type w} (live : C → S → Prop) (q : S → Q) : ExactSummary live q ↔ ∀ s t, q s = q t → ContextEq live s t
+    ```
+  - `Becoming.Kernel.Modal.widening_refines_separates` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L154-L162)
+    ```lean
+    theorem widening_refines_separates {U : Type u} {AgreeCoarse AgreeWide : U → U → Prop} {PropU : U → Prop} (hRefines : ∀ x y, AgreeWide x y → AgreeCoarse x y) {u₁ u₂ : U} (hCoarse : AgreeCoarse u₁ u₂) (hYes : PropU u₁) (hNo : ¬ PropU u₂) (hWide : ∃ cert : U → Prop, Closed AgreeWide cert ∧ ∀ u, cert u ↔ PropU u) : (∀ cert : U → Prop, Closed AgreeCoarse cert → Closed AgreeWide cert) ∧ (¬ ∃ cert : U → Prop, Closed AgreeCoarse cert ∧ ∀ u, cert u ↔ PropU u) ∧ (¬ AgreeWide u₁ u₂) ∧ (∃ x y, AgreeCoarse x y ∧ ¬ AgreeWide x y)
+    ```
+  - `Becoming.Flow.unselected_beyond_coupling` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Selection.lean` L345-L351)
+    ```lean
+    theorem unselected_beyond_coupling {l : Nat → C → Nat} (without : L.WithheldLevels part W l) {f : F} (balanced : ∀ t g c, L.WithinCoupling W obs f g → W.CoupledInto obs g c → L.BalancesOn W [c] t) (beyond : ∀ h, part h = true → ¬ L.WithinCoupling W obs f h) {g : F} (within : L.WithinCoupling W obs f g) {t : Nat} (through : W.SelectsThrough obs g t select) : select W.level ↔ select l
+    ```
+  - `Becoming.Optimum.least_of_room` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean` L605-L606)
+    ```lean
+    theorem least_of_room (rising : Rising ds better) (room : Room ds rest eligible) {o : C → Nat} (optimum : Frontier eligible better o) : Least rest eligible o
+    ```
+- **行动双阶（未见全势先守其则 → 见道明理因势而行）：** 把每一个代理指标、评判器与压缩报表都视作对未直接或间接耦合之物一无所见的盲眼装置；放大优化压力前先盘点未耦合根基并核验落盘回放。 → 核验目标在拓宽接口下是否整体封闭（`factorizing_cert_iff_closed`，并经 `widening_refines_separates` 切开分裂对）、检查 `Rising` + `Room` + `Frontier` 是否以未读坐标换取分数（`least_of_room`），并检验纤维提升（`UE31b`、`NASL-B2`）。
+- **跨传统/学科同异对照（和非同）：** [柏拉图洞穴寓言](results/atlas/crosswalk/greek-roman.md#cx-greek-plato-cave)（`agreement` 相合，律：只耦合阴影的奖赏只选测影者；*和非同*：Lean 不设超越善之理念）；[卢曼系统共振](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-luhmann-resonance)（`agreement` 相合，读法：扰动须折入自身符码方起反应；*和非同*：沟通自创生论超出耦合闭包）；[古德哈特定律](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-goodhart-regularity)（`scope` 定域：框定 `Rising` + `Room` + `Frontier` 精确边界；*和非同*：博弈改行超出静态余地）；[黄宗羲《明夷待访录》积累莫返](results/atlas/crosswalk/chinese-classical.md#cx-cc-huang-jilei-mofan)（`agreement` 相合，读法：名目归并即失分际；*和非同*：未推政治加税棘轮）；庄子井蛙、中庸隐微与 RLHF 代理盲区。
+
+<a id="K2-dissipative-openness"></a>
+### `K2` · 耗散开放与小增益环（Dissipative Openness & Cyclic Small-Gain）
+
+- **非规范文言简铭（三级辅助，经词法模态检查）：** 凡有限频耗定额者，不得闭久；若环益不逾一可守，逾一有环可逸。
+- **受控中文（二级权威）：** 三条分立定理刻画开放与环路反馈：（1）对具守恒、固定自然数耗损定额、持续在场且任意晚仍取用的有限无重族，无外部补给的闭合尾段不可能存在（`fed_from_beyond`）；（2）Core I 在 `Nat` 上对允许输入满足联合 `draw ≤ supply` 的耗散对保持子水平集不变（`cyclic_pair_dissipative_invariant`）；（3）实数域上，满足 `0 ≤ γ₁, γ₂`、二次供给界且初始子水平集含于守卫的 Willems 环路在 `γ₁ * γ₂ ≤ 1` 时认证 `Viability.Kernel`，而在 `γ₁, γ₂ > 0` 且 `γ₁ * γ₂ > 1` 时具体构造的 `gainComp` 环路从任一非零初态皆逃逸一切有限正权子水平集（`small_gain_gt_one_escapes_parametric`）；另以共享储备具体见证对照过期快照并发击穿与提交后实时重读之存续（`concurrent_serial_dichotomy`）。
+- **规则 2 否证前提：** 若取耗无限可分而无最小损耗定额（`rest_needs_quantum`）、不再反复取用或系统严格无耗，则离散开放律不适用；现实生态存量（`MQ3` 0/4、`MQ7` 0/1）常含替代与恢复机制，不同于刚性阈值耗竭模型。
+- **实测失败优先条带：** failed=2, mixed=2, no-verdict=1 — `MQ3` (failed): 在 113 个经过评估的鱼类种群上，4 项冻结预测无一通过。; `MQ7` (failed): 在 21 个此前未经任何分析读取的鱼类种群上，唯一可检验的那项冻结预测未通过，另一项无法检验。; `CG1` (mixed): 7 项恒等类和范围类预测全部成立，但按冻结的形式 D1 未通过，因为它的操纵检验未通过；学习类预测中 2 项通过（其中 C1 只在第二轮通过，第一轮无法检验），3 项在两轮中都未通过，1 项只是... ([TESTS.zh.md](../../TESTS.zh.md))
+- **一级权威 Lean 4 签名（自动拉取）：**
+  - `Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean` L265-L279)
+    ```lean
+    theorem cyclic_pair_dissipative_invariant {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z} {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂} (D₁ : DiscreteDissipative Nat natOrderedScale X₁ U₁ Y₁) (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂) (Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop) (R : Nat) (hCyclicNeutral : ∀ x₁ x₂ u₁ u₂, Allowed (x₁, x₂) (u₁, u₂) → D₁.draw u₁ (D₁.out x₁ u₁) + D₂.draw u₂ (D₂.out x₂ u₂) ≤ D₁.supply u₁ (D₁.out x₁ u₁) + D₂.supply u₂ (D₂.out x₂ u₂)) : Closed ((coupledPair D₁ D₂).allowedStepRel Allowed) (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R) ∧ (∀ x₁ x₂, D₁.storage x₁ + D₂.storage x₂ ≤ R → Gfp (guardBoxOp ((coupledPair D₁ D₂).allowedStepRel Allowed) (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R)) (x₁, x₂)) ∧ (∀ x₁ x₂ x₁' x₂' us, D₁.storage x₁ + D₂.storage x₂ ≤ R → Trace ((coupledPair D₁ D₂).toProcess Allowed) (x₁, x₂) us (x₁', x₂') → D₁.storage x₁' + D₂.storage x₂' ≤ R)
+    ```
+  - `OperationalSpace.Willems.quadratic_small_gain_certifies_kernel` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean` L501-L510)
+    ```lean
+    theorem quadratic_small_gain_certifies_kernel {X₁ X₂ : Type u} (C₁ : RelDissipative X₁ ℝ ℝ) (C₂ : RelDissipative X₂ ℝ ℝ) (γ₁ γ₂ R : ℝ) (hγ₁ : 0 ≤ γ₁) (hγ₂ : 0 ≤ γ₂) (hProd : γ₁ * γ₂ ≤ 1) (hSup₁ : ∀ u y, C₁.supplyRate u y ≤ γ₁ ^ 2 * u ^ 2 - y ^ 2) (hSup₂ : ∀ u y, C₂.supplyRate u y ≤ γ₂ ^ 2 * u ^ 2 - y ^ 2) {guard : X₁ × X₂ → Prop} (hGuard : ∀ x, smallGainStorage C₁ C₂ γ₁ γ₂ x ≤ R → guard x) {x : X₁ × X₂} (hx : smallGainStorage C₁ C₂ γ₁ γ₂ x ≤ R) : Becoming.Viability.Kernel (crossFeedbackProcess C₁ C₂) guard x
+    ```
+  - `OperationalSpace.Willems.small_gain_gt_one_escapes_parametric` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean` L589-L599)
+    ```lean
+    theorem small_gain_gt_one_escapes_parametric {γ₁ γ₂ : ℝ} (hγ₁ : 0 < γ₁) (hγ₂ : 0 < γ₂) (hProd : 1 < γ₁ * γ₂) {x₀ : ℝ × ℝ} (hx₀ : x₀ ≠ (0, 0)) {w₁ w₂ : ℝ} (hw₁ : 0 < w₁) (hw₂ : 0 < w₂) (R : ℝ) : (∃ k : Nat, Becoming.Reach (crossFeedbackProcess (gainComp γ₁) (gainComp γ₂)) x₀ ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)) ∧ R < w₁ * (gainComp γ₁).storage ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)).1 + w₂ * (gainComp γ₂).storage ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)).2) ∧ ¬ Becoming.Viability.Kernel (crossFeedbackProcess (gainComp γ₁) (gainComp γ₂)) (fun x => w₁ * (gainComp γ₁).storage x.1 + w₂ * (gainComp γ₂).storage x.2 ≤ R) x₀
+    ```
+  - `Becoming.Flow.fed_from_beyond` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Continuation.lean` L180-L183)
+    ```lean
+    theorem fed_from_beyond [DecidableEq C] (balances : L.Balances W) (dissipative : L.Dissipative) {ds : List C} (distinct : Distinct ds) {T₀ : Nat} (around : ∀ t, T₀ ≤ t → L.Around ds t) (recurs : ∀ N, ∃ t, N ≤ t ∧ 0 < L.takers ds t) (N : Nat) : ¬ ∀ t, N ≤ t → ¬ L.FedFromBeyond ds t
+    ```
+  - `Becoming.PolyComposition.ConcurrentSerialWitness.concurrent_serial_dichotomy` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyComposition.lean` L2165-L2179)
+    ```lean
+    theorem concurrent_serial_dichotomy : (csProc.step st₀ (.reconfigA reqA) stA ∧ Viability.Kernel csProc csGuard stA) ∧ (csProc.step st₀ (.reconfigB reqB) stB ∧ Viability.Kernel csProc csGuard stB) ∧ ((concurrentOrbit 0).1 () = 4 ∧ (concurrentOrbit 1).1 () = 3 ∧ (concurrentOrbit 2).1 () = 1 ∧ (concurrentOrbit 3).1 () = 0 ∧ ¬ Viability.Kernel concurrentUnguardedProcess (fun st => 3 ≤ st.1 ()) (concurrentOrbit 0)) ∧ (Transactions.fresh w₁.installation reqB.req = false ∧ Reconfiguration.reconfigure reqB'.opened reqB'.amount reqB'.depth reqB'.candidate w₁ = none ∧ (∀ st', ¬ csProc.step stA (.reconfigB reqB') st') ∧ Viability.Kernel csProc csGuard st₀)
+    ```
+- **行动双阶（未见全势先守其则 → 见道明理因势而行）：** 绝不以单个智能体局账平衡或上线前陈旧快照推断整体安全；并发放量前先查明外部补给并建立共享底物总账硬顶。 → 核验联合净取用相对门限再生（`WithinJoint`）、核算非负环路增益乘积（`γ₁ * γ₂ ≤ 1` 对照 `> 1`）及初始子水平集含于守卫，并以提交后实时重读取代过期快照轮转（`NASL-B3`）。
+- **跨传统/学科同异对照（和非同）：** [薛定谔与普里戈金开放系统](results/atlas/crosswalk/dynamics-physics-complexity.md#cx-dpc-prigogine-open)（`agreement` 相合，律：耗散形态须靠跨界通流；*和非同*：连续熵产率超出离散计数）；[梅多斯公地缺反馈](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-trap-tragedy-missing-feedback)（`scope` 定域：接上反馈若无关键扭转权仍会耗竭）；[亚里士多德与修昔底德公地失照](results/atlas/crosswalk/greek-roman.md#cx-greek-common-neglect)（`agreement` 相合，律；*和非同*：不规定产权制度）；[马克思新陈代谢断裂](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-marx-metabolic-rift)（`agreement` 相合，律；*和非同*：不涉历史地租与价值形式）；[基默尔有礼之采](results/atlas/crosswalk/indigenous-african.md#cx-indaf-honorable-harvest)（`scope` 定域：低信息量守底上界；*和非同*：活体亲族回赠在算术之外）；[奥斯特罗姆公地治理](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-ostrom-commons)（`agreement` 相合，读法；*和非同*：规则可被遵守却仍定错）；佛家缘起、道家有无相生、《吕氏春秋》竭泽而渔与并发数据库隔离。
+
+<a id="K3-viability-gfp-synthesis"></a>
+### `K3` · 不动点存活性与界锥（Gfp Viability & Partial-Obs Policy Synthesis）
+
+- **非规范文言简铭（三级辅助，经词法模态检查）：** 核为最大守卫不动点；若粗细俱败而中可行，则类居二界间；余足供探乃存。
+- **受控中文（二级权威）：** 四条分立定理刻画存活性与观测边界：（1）非直谓 `Modal.Gfp` 刻画一切有限可达迹上的全称安全（`gfp_step_viability`，空真包含受守卫死锁）；（2）在局部观测博弈中，`B₀ ∈ WinningBelief G` 当且仅当存在无死锁安全观测策略（`winningBelief_iff_exists_safe_obs_policy` 为非可计算存在性；可执行的 `≤ 2^|X|` 步有限综合 `finite_exec_synthesis` 另需有限类型、可判定守卫与步进、完备动作列表及保底动作）；（3）在 `probeGame` 从 `probeInitBelief` 出发时，存续当且仅当 `floor + probeDraw ≤ res`（`probe_resolution_reserve_iff`）；（4）在给定非空状态列表上假设过粗失败、过细失败、存在可行中间划分、精化关系与单调维护开销时，`boundary_sweet_spot_sandwich` 证得严格类数夹逼 `classCount O_coarse < classCount O* < classCount O_fine`。
+- **规则 2 否证前提：** 假设组合组件间一切共享资源皆已在接口显式声明且维护开销有界（隐蔽耦合会击穿组合性）；在 880 回合生成存活性基准中，保守滞后门控导致探索不足（`H3` 0.550 < 0.700 与 `H5` 27/40 如实保留为败绩），且实地交接检验（`CAH`、`CAHR`）暴露公开字段不全下的紧迫期限漏检。
+- **实测失败优先条带：** mixed=5 — `CAH` (mixed): 日志队列与 SQLite 混合队列的 32 组按实执行、回执齐全的条件中，模型对能否按时完成全部委托的判断都与穷举一致。在另设紧急期限的 SQLite 队列中，有 12 次正常执行取得了同样的保...; `CAHR` (mixed): 256 次本地 Redis 运行均符合逐项履约预测。只看派送是否完成给出了 16 次错误保证。派送记录相同时，一次能全员履约，另一次有一位未报告问题的客户逾期。; `CG3 (round 2)` (mixed): 第二轮的阈值未通过：6 个条件中有 2 个未通过，对比 Z1 也未通过；早起点对比 Z3 通过，它把学习者自身行动超出更新的位置定在进程的开头。 ([TESTS.zh.md](../../TESTS.zh.md))
+- **一级权威 Lean 4 签名（自动拉取）：**
+  - `Becoming.Kernel.Modal.gfp_step_viability` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L415-L418)
+    ```lean
+    theorem gfp_step_viability {S : Type u} {A : Type v} (P : Process S A) (guard : S → Prop) (s : S) : Gfp (guardBoxOp (procStepRel P) guard) s ↔ ∀ t, (∃ as, Trace P s as t) → guard t
+    ```
+  - `ConstructiveSynthesis.PartialObs.winningBelief_iff_exists_safe_obs_policy` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean` L388-L390)
+    ```lean
+    theorem winningBelief_iff_exists_safe_obs_policy {X : Type u} {Act : Type v} {Obs : Type w} (G : POGame X Act Obs) (B₀ : Set X) : B₀ ∈ WinningBelief G ↔ ∃ π : ObsPolicy Obs Act, SafeFrom G B₀ π
+    ```
+  - `ConstructiveSynthesis.PartialObs.finite_exec_synthesis` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean` L794-L801)
+    ```lean
+    theorem finite_exec_synthesis {X : Type u} {Act : Type v} {Obs : Type w} [Fintype X] [DecidableEq X] [Fintype Act] [Fintype Obs] [DecidableEq Obs] (G : POGame X Act Obs) [DecidablePred G.Guard] [∀ x a x', Decidable (G.Step x a x')] {acts : List Act} (hacts : ∀ a : Act, a ∈ acts) (fallback : Act) (B₀ : Finset X) : (B₀ : Set X) ∈ WinningBelief G → B₀ ∈ finWinningBelief G ∧ SafeFrom G (B₀ : Set X) (execSynthPolicy G acts fallback B₀)
+    ```
+  - `ConstructiveSynthesis.PartialObs.probe_resolution_reserve_iff` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean` L1013-L1015)
+    ```lean
+    theorem probe_resolution_reserve_iff (floor probeDraw res : Nat) : probeInitBelief res ∈ WinningBelief (probeGame floor probeDraw) ↔ floor + probeDraw ≤ res
+    ```
+  - `GenerativeViability.boundary_sweet_spot_sandwich` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/Core.lean` L1386-L1398)
+    ```lean
+    theorem boundary_sweet_spot_sandwich {X Act : Type} (xs : List X) (hNe : xs ≠ []) (acts : List Act) (stepDebit : X → Act → ExtNat) (ifaceDraw : Partition X → Nat) (hIfaceMono : ∀ O₁ O₂, classCount xs O₁ ≤ classCount xs O₂ → ifaceDraw O₁ ≤ ifaceDraw O₂) (O_coarse O_star O_fine : Partition X) (floor R_max : Nat) (hCoarseFail : ∃ x, x ∈ xs ∧ ExtLt (.fin R_max) (extAdd (.fin floor) (fiberHeadroom xs acts stepDebit O_coarse (O_coarse.obs x)))) (hFineFail : R_max < floor + ifaceDraw O_fine) (hViable : ExtLe (extAdd (.fin floor) (worstTotalBurden xs acts stepDebit ifaceDraw O_star)) (.fin R_max)) (hRefCoarse : Refines xs O_star O_coarse) : (∃ x, x ∈ xs ∧ ExtLt (.fin R_max) (extAdd (.fin floor) (totalBurden xs acts stepDebit ifaceDraw O_coarse (O_coarse.obs x)))) ∧ (∀ x, x ∈ xs → ExtLt (.fin R_max) (extAdd (.fin floor) (totalBurden xs acts stepDebit ifaceDraw O_fine (O_fine.obs x)))) ∧ classCount xs O_coarse < classCount xs O_star ∧ classCount xs O_star < classCount xs O_fine
+    ```
+- **行动双阶（未见全势先守其则 → 见道明理因势而行）：** 把各自合格的模块合装上线前，先显式亮明一切共享瓶颈，并为观测与协调开销预留硬预算，避免监护本身压穿生存底线。 → 核算 `floor + V_O(b) + ifaceDraw(O) ≤ reserve` 与 `floor + probeDraw ≤ res`（如 `probeGame`），在信念空间合成满足 `AdmissibleAct` 的无死锁策略，并仅在探针后余裕充沛时精化划分。
+- **跨传统/学科同异对照（和非同）：** [Aubin 存活性核与不变核](results/atlas/crosswalk/dynamics-physics-complexity.md#cx-dpc-viability)（`agreement` 相合，律：最大封闭守卫集；*和非同*：Aubin 连续切锥与存在性分支核不同于全称 `Modal.Gfp`，须由 `PartialObs` 策略合成补齐）；[马图拉纳与瓦雷拉自创生](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-autopoiesis)（`divergence` 相分：`OpenComponent` 未达完全自我生产的组织闭环）；[汉斯·约纳斯有求之自由](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-jonas-needful-freedom)（`agreement` 相合，律；*和非同*：由代谢推演伦理应当止于防火墙 2）；[史伯《国语》和实生物、同则不继](results/atlas/crosswalk/relational-self-and-datong.md#cx-rsd-he-not-tong)（`scope` 定域：精确定域于区分与维系代价之锥，非全称形上律）；率失真理论与生物膜代谢开销。
+
+<a id="K4-enriched-anti-ranking"></a>
+### `K4` · 反全序与跨阶不可约（Anti-Ranking, Monotone Bounded Rank & Scale Bounds）
+
+- **非规范文言简铭（三级辅助，经词法模态检查）：** 若境交错，单标莫能兼保；单调有界秩必有暂平，正基催化升阶须增码。
+- **受控中文（二级权威）：** 只要两语境交错（甲适此而不适彼、乙适彼而不适此），任何全关系皆无法一致保活（`total_refutes_crossed_relations`；当且仅当保活谱嵌套时存在全预序 `total_safe_iff_nested`），且在具可行互补对与两个失效克隆的模型上，任何全预序上的上闭二元认证皆无法经标量摘要分解（`monotone_scalar_collapse`）；**单调**有界秩链 `BoundedRankChain N` 必在至多 `N - rank 0` 步内出现至少一次相邻相等 `rank k = rank (k + 1)`（无持久性假设则不保永驻）；在所构造的 `List (List Nat)` 催化词族 `allWords k m` 及 `ε < 1/2` 近似摘要上，任意覆盖有限码集皆满足 `(m + 1)^k ≤ codes.card`（`≥ k · log₂(m + 1)` 比特，`m = 0` 时退化为常数 `1`），并配以逐阶构造的严格 `k → k + 1` 分离对（`scale_irreducibility_periodic_table`，标准 Mathlib 三公理）。
+- **规则 2 否证前提：** 标量坍缩仅在存活性确实跨语境交错时成立（`total_safe_iff_nested`；语境嵌套时全预序已足），而有界秩链暂平则另行要求秩链单调性（`BoundedRankChain`）。在 `VD1` 中，关于人机评判者对扩宽与混合对一致性的全部冻结规则皆未通过，而 `UE31b` 实证反驳了拟谷盗虫态上的三数宏观摘要。
+- **实测失败优先条带：** failed=2, mixed=1, passed=1 — `UE31b` (failed): T2 原先的措辞未通过：在下一次给予上，蛹与成虫这一变量更少的类做得更好。; `VD1` (failed): 6 个模型在 16 种立场下比较各方案，预期一致落在扩大比较上、分歧落在混合比较上，而每一条冻结规则都未通过。; `VD2` (mixed): 评价者先不看方案，说出每个形成的终结对自己是损失、无所谓还是收益，再对只多保留一个形成的扩大比较排序；冻结规则 3 条通过（X1s、X2、S1），3 条未通过（X1、X3、S2）。 ([TESTS.zh.md](../../TESTS.zh.md))
+- **一级权威 Lean 4 签名（自动拉取）：**
+  - `Becoming.Kernel.Enriched.total_refutes_crossed_relations` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L327-L332)
+    ```lean
+    theorem total_refutes_crossed_relations {C : Type u} {S : Type v} (live : C → S → Prop) (le : S → S → Prop) (hTotal : ∀ x y, le x y ∨ le y x) {c d : C} {a b : S} (hCA : live c a) (hCnB : ¬ live c b) (hDB : live d b) (hDnA : ¬ live d a) : ¬ (∀ x y, le x y → ∀ ctx, live ctx x → live ctx y)
+    ```
+  - `Becoming.Kernel.Enriched.monotone_scalar_collapse` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L358-L362)
+    ```lean
+    theorem monotone_scalar_collapse {α : Type u} {V : Type v} (P : TotalPreorder V) (Viab : α → α → Prop) {a b : α} (hComp : Viab a b) (hCloneA : ¬ Viab a a) (hCloneB : ¬ Viab b b) (J : α → V) (Cert : V → V → Prop) (hUp : UpwardClosed P Cert) : ¬ ((∀ x y, Viab x y → Cert (J x) (J y)) ∧ (∀ x y, Cert (J x) (J y) → Viab x y))
+    ```
+  - `Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_within_slack` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L422-L423)
+    ```lean
+    theorem BoundedRankChain.stabilizes_within_slack {N : Nat} (C : BoundedRankChain N) : ∃ k, k ≤ N - C.rank 0 ∧ C.rank k = C.rank (k + 1)
+    ```
+  - `Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/PeriodicTable.lean` L46-L157)
+    ```lean
+    theorem scale_irreducibility_periodic_table : ((∀ (α V : Type) (P : TotalPreorder V) (Viab : α → α → Prop) {a b : α}, Viab a b → ¬ Viab a a → ¬ Viab b b → ∀ (J : α → V) (Cert : V → V → Prop), UpwardClosed P Cert → ¬ ((∀ x y, Viab x y → Cert (J x) (J y)) ∧ (∀ x y, Cert (J x) (J y) → Viab x y))) ∧ (∀ (C S : Type) [Fintype S] [DecidableEq S] (margin : C → S → ℝ) (le : FinDist S → FinDist S → Prop), (∀ μ ν, le μ ν ∨ le ν μ) → ∀ {c d : C} {a b : S}, margin c b < margin c a → margin d a < margin d b → ¬ (∀ x μ ν, le μ ν → expectedMargin margin x μ ≤ expectedMargin margin x ν)) ∧ (∀ le : DensityState (Fin 2) → DensityState (Fin 2) → Prop, (∀ ρ σ, le ρ σ ∨ le σ ρ) → ¬ (∀ c ρ σ, le ρ σ → qMargin (fun b : Bool => if b then projXPlus else projZ0) c ρ ≤ qMargin (fun b : Bool => if b then projXPlus else projZ0) c σ)) ∧ (∀ (k m : Nat), ∀ {ε : ℝ}, ε < 1 / 2 → ∀ {Q : Type} [DecidableEq Q] (q : List Nat → Q) (codes : Finset Q), (∀ w, w ∈ allWords k m → q w ∈ codes) → ApproxSummary (catalyticRateMargin k m) q ε → (m + 1) ^ k ≤ codes.card ∧ (k : ℝ) * bits (m + 1 : ℝ) ≤ bits (codes.card : ℝ)) ∧ (∀ k : Nat, ScaleLiftHierarchyLaw k) ∧ (∀ (k : Nat), 2 ≤ k → ∀ le : List Nat → List Nat → Prop, (∀ u v, le u v ∨ le v u) → ¬ SafeOrder (fun ctx u => RateContextWithin k ctx ∧ CatalyticRateLive ctx u) le) ∧ (∀ (k : Nat) {better : (Bool → Nat) → (Bool → Nat) → Prop} {eligible : (Bool → Nat) → Prop}, Optimum.Rising [false] better → Optimum.Room [false] [true] eligible → ∀ {o0 oOpt : Bool → Nat}, eligible o0 → o0 true = 0 → Requirement.Frontier eligible better oOpt → oOpt true = 0 ∧ (∀ q, 0 < q → ¬ CatalyticRateLive ((separator k, k + 1), q) (scaleProfile k oOpt)) ∧ (∀ oAlt : Bool → Nat, 1 ≤ oAlt true → CatalyticRateLive ((separator k, k + 1), 1) (scaleProfile k oAlt))) ∧ (∀ {S : Type} (T : UniversalKernel.ContractiveTube S) {s : S}, T.tubeSet s → Becoming.Viability.Kernel (UniversalKernel.detProcess T.step) T.viable s) ∧ (¬ (∀ k : Nat, ∀ sig : Bool → Nat → Bool → Prop, ScaleLiftHierarchyLaw k → Unrestricted sig))) ∧ (((0 : ℝ) < min (expectedMargin twoContextMargin false fairBool) (expectedMargin twoContextMargin true fairBool) ∧ (∀ μ : FinDist Bool, min (expectedMargin twoContextMargin false μ) (expectedMargin twoContextMargin true μ) ≤ 1 / 2)) ∧ (∀ k : Nat, (∀ ctx, RateContextWithin k ctx → tvDist (catalyticObsDist ctx (leftSystem k)) (catalyticObsDist ctx (rightSystem k)) = 0) ∧ tvDist (catalyticObsDist ((separator k, k + 1), 1) (leftSystem k)) (catalyticObsDist ((separator k, k + 1), 1) (rightSystem k)) = 1) ∧ (∀ {U O : Type} [Fintype U] [Fintype O] (f : U → O) (K : FinKernel U U) (L : FinKernel O O) {α ε : ℝ}, 0 ≤ α → α < 1 → 0 ≤ ε → (∀ o o', tvDist (L o) (L o') ≤ α) → (∀ u, rowDefect f K L u ≤ ε) → ∀ (h : U → ℝ) (b : O → ℝ) {γ : ℝ}, (∀ u, |h u - b (f u)| ≤ γ) → (∀ o, 0 ≤ b o ∧ b o ≤ 1) → ∀ (n : Nat) (p0 : FinDist U) (lam0 : FinDist O), |∑ u, (iterKernel K n p0).w u * h u - ∑ o, (iterKernel L n lam0).w o * b o| ≤ γ + α ^ n * tvDist (pushforward f p0) lam0 + ε / (1 - α)) ∧ (∀ (U : Type) [Fintype U] [DecidableEq U], UniversalKernel.UniversalBroadcastable (UniversalKernel.finDistMarginalFst U) (UniversalKernel.finDistMarginalSnd U) (UniversalKernel.classicalDiagBroadcast U))) ∧ ((comm pauliX pauliZ ≠ 0 ∧ ¬ UniversalKernel.JointPOVMCompatiblePair projZ0 projZ1 projXPlus projXMinus ∧ ¬ UniversalKernel.ProjectiveNonDisturbing pauliZProj pauliZProj_isOrthoProjFamily ∧ (pauliX * plusState.mat).trace = 1 ∧ (pauliX * (ludersChannel pauliZProj pauliZProj_isOrthoProjFamily).apply plusState.mat).trace = 0) ∧ (localAndBasisSummary bellPhiPlus = localAndBasisSummary bellPhiMinus ∧ traceDist bellPhiPlus bellPhiMinus = 1 ∧ (∀ {ε : ℝ}, 0 ≤ ε → ε < 1 → ¬ ApproxSummary (fun (_ : Unit) (ρ : DensityState (Fin 2 × Fin 2)) => qMargin (fun _ : Unit => bellPauliX ⊗ₖ bellPauliX) () ρ) localAndBasisSummary ε) ∧ (bellPhiPlus.mat * bellChshOp).trace.re = 2 * Real.sqrt 2 ∧ (2 : ℝ) < (bellPhiPlus.mat * bellChshOp).trace.re ∧ ¬ UniversalKernel.UniversalBellLocality (fun _ => True) ∧ ¬ IsSeparable bellPhiPlus) ∧ (∀ {ι : Type} [Fintype ι] (Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)), ¬ (Φ.applyDensity UniversalKernel.zeroQubitState = UniversalKernel.prodDensity UniversalKernel.zeroQubitState UniversalKernel.zeroQubitState ∧ Φ.applyDensity plusState = UniversalKernel.prodDensity plusState plusState)) ∧ (∀ (k m : Nat), 1 ≤ m → Module.finrank ℂ (centerAlgebra (Λ := Fin ((m + 1) ^ k)) (fun _ => Fin 2) (fun _ => Fin 2)) < Module.finrank ℂ (centerAlgebra (Λ := Fin ((m + 1) ^ (k + 1))) (fun _ => Fin 2) (fun _ => Fin 2))) ∧ (∀ {Λ : Type} [Fintype Λ] [DecidableEq Λ] (I J : Λ → Type) [∀ α, Fintype (I α)] [∀ α, DecidableEq (I α)] [∀ α, Nonempty (I α)] [∀ α, Fintype (J α)] [∀ α, DecidableEq (J α)] [∀ α, Nonempty (J α)] (κA κA' : Type) [Fintype κA] [DecidableEq κA] [Fintype κA'] [DecidableEq κA'] (scale : ℕ), 1 ≤ scale → ∀ (α₀ : Λ) {j₀ j₁ : J α₀} (hne : j₀ ≠ j₁), let B := drainWitnessOp I J α₀ j₀ j₁ let A₂ := localSubalgebra I J ⊔ StarAlgebra.adjoin ℂ ({B} : Set _) let Ψ := commutantPinchChannel I J let ρ := drainWitnessState I J α₀ hne let safeState := Ψ.val.applyDensity ρ localSubalgebra I J ≤ A₂ ∧ B ∈ A₂ ∧ Ψ.val.kraus ⟨α₀, j₀⟩ ∉ StarSubalgebra.centralizer ℂ (A₂ : Set _) ∧ (widenedLocalComponent I J κA scale B safeState).emitAlarm (ρ, 0) ((widenedLocalComponent I J κA scale B safeState).drawInt (ρ, 0)) = false ∧ (widenedLocalComponent I J κA scale B safeState).emitAlarm (safeState, 0) ((widenedLocalComponent I J κA scale B safeState).drawInt (safeState, 0)) = true)) ∧ ((∀ {C S Q : Type} (live : C → S → Prop) (q : S → Q), ApproxSummary (indMargin live) q 0 ↔ ExactSummary live q) ∧ (∀ {U : Type} [Fintype U] [DecidableEq U] (p q : FinDist U), traceDist (diagState p) (diagState q) = tvDist p q) ∧ UniversalKernel.UniversalBellLocality IsSeparable ∧ (∀ (p : FinDist (Fin 2 × Fin 2)) (ρ : DensityState (Fin 2 × Fin 2)), IsSeparable (diagState p) ∧ |((diagState p).mat * bellChshOp).trace.re| ≤ 2 ∧ IsSeparable (compBasisDiagState ρ) ∧ |((compBasisDiagState ρ).mat * bellChshOp).trace.re| ≤ 2) ∧ (∀ {Λ : Type} [Fintype Λ] [DecidableEq Λ] (ρ : DensityState (SectorIdx (fun _ : Λ => Unit) (fun _ : Λ => Unit))), localSubalgebra (fun _ : Λ => Unit) (fun _ : Λ => Unit) = commutantSubalgebra (fun _ : Λ => Unit) (fun _ : Λ => Unit) ∧ (condExpChannel (fun _ : Λ => Unit) (fun _ : Λ => Unit)).apply ρ.mat = Matrix.diagonal (fun p => ((edgeLaw (fun _ : Λ => Unit) (fun _ : Λ => Unit) ρ).w p.1 : ℂ))))
+    ```
+- **行动双阶（未见全势先守其则 → 见道明理因势而行）：** 拒绝用单一综合总分给跨语境安全排座次，也绝不把粗粒度宏观摘要当成跨尺度的无损缩写。 → 核验安全语境究竟嵌套还是交错（`total_safe_iff_nested`），交错区保留偏序或向量判据；援引秩稳定前先核验单调性，并实测微至宏步进提升（`abs.Lifts`）或 Petz 恢复缺口。
+- **跨传统/学科同异对照（和非同）：** [怀特海错置具体性谬误](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-whitehead-misplaced-concreteness)（`agreement` 相合，方法：抽象遮蔽所舍之异；*和非同*：不采其现实实有本体论）；[正理派遍充与限定条件 `upādhi`](results/atlas/crosswalk/other-indian.md#cx-oi-vyapti)（`scope` 定域：漏记条件即裂律；*和非同*：不采共相实在论）；[Conant-Ashby 良调节器](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-good-regulator)（`divergence` 相分：合并纤维若动作相容则粗摘要仍足用）；[龙树《中论》假名与离见](results/atlas/crosswalk/buddhist.md#cx-buddhist-mmk-24-18-designation-and-views)（`contrary-reading` 反读：中观离一切见，形式理论建构可证伪模型）；[阿马蒂亚·森交集法](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-sen-intersection)（`agreement` 相合，律：混合权衡诚实留作不可比偏序）；重整化群与因果抽象。
+
+<a id="K5-diagonal-and-counting"></a>
+### `K5` · 对角盲隙与步长律（Lawvere Diagonal, Finite Counting & Pace Law）
+
+- **非规范文言简铭（三级辅助，经词法模态检查）：** 凡自指遍移，必遗未言；限库莫尽异列，辨满 N 态常程需 2N-1 步。
+- **受控中文（二级权威）：** 凡自指索引配以遍移无不动点变换（`Moves same f`，即 `∀ b, ¬ same b (f b)`），必遗留自身不能言说的对角盲隙 `gap f ψ`（`gap_unsaid`）；在对称传递比较与两两可分序列上，有限 `L` 项读库以零可判定性构造证得 `¬ ∀ n, ∃ i < L, ...`（`indexed_stock_unheld`）；周期为 `2` 与 `3` 的调度在任意长度为 `6` 的窗口内必发生相位碰撞（`coprime_phase_hits_overlap_from`）；在至少二值输出字母表上，要对一切状态界不超过 `N` 的固定确定性规则一致辨识其输出历程，步长充要条件为 `L ≥ 2N - 1`（`pace_law`）。
+- **规则 2 否证前提：** `pace_law` 刻画对一切 `N` 界规则一致辨识输出历程的最坏步长（具体成对情形可更早分离，而未知无界潜态下 `2N - 1` 亦不足）；相位碰撞定理专证互质 `(2, 3)` 周期（非互质周期调度可永不相交）。在 `NASL-B1` 中，非线性学习者因切换惯性击穿表格步长界，而 `WL-B123` 中 B1 全视界块收缩未触发。
+- **实测失败优先条带：** mixed=2, no-verdict=1, passed=1 — `MQ5` (mixed): 在 69 个此前未经任何分析读取的鱼类种群上，8 项预测通过 6 项：状态与滞后（S1 至 S4、P1、P2）通过，取用的响应（D1、D2）未通过。; `WL-B123` (mixed): 在 SHA 锁定评估下两项预登记检验未通过：B1 全时域收缩未通过（chosen_m = null，对 m ∈ {1, 2, 4, 8} 均有 eps_m + alpha_m >= 1），B2 ...; `NASL-B1` (no-verdict): Reported without frozen verdicts (n = 20 seeds). Tabular lookup held 0.00 collapse at b_feas = 27... ([TESTS.zh.md](../../TESTS.zh.md))
+- **一级权威 Lean 4 签名（自动拉取）：**
+  - `Becoming.Kernel.Diagonal.gap_unsaid` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean` L46-L47)
+    ```lean
+    theorem gap_unsaid {same : B → B → Prop} {f : B → B} (moves : Moves same f) (ψ : A → A → B) : ¬ Says same ψ (gap f ψ)
+    ```
+  - `Becoming.Kernel.FiniteCounting.indexed_stock_unheld` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean` L80-L85)
+    ```lean
+    theorem indexed_stock_unheld {A : Type u} {B : Type v} {same : B → B → Prop} (hSymm : ∀ b b', same b b' → same b' b) (hTrans : ∀ b b' b'', same b b' → same b' b'' → same b b'') (L : Nat) (r : Nat → A → B) (d : Nat → A → B) (hDiff : ∀ m n, m < n → ¬ ∀ x, same (d m x) (d n x)) : ¬ ∀ n, ∃ i, i < L ∧ ∀ x, same (r i x) (d n x)
+    ```
+  - `Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap_from` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean` L233-L234)
+    ```lean
+    theorem coprime_phase_hits_overlap_from (T : Nat) {r₂ r₃ : Nat} (h₂ : r₂ < 2) (h₃ : r₃ < 3) : ∃ j, j < 6 ∧ (T + j) % 2 = r₂ ∧ (T + j) % 3 = r₃
+    ```
+  - `Becoming.Pace.pace_law` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Pace.lean` L251-L251)
+    ```lean
+    theorem pace_law {x y : O} (two : x ≠ y) (N L : Nat) : StretchFixes O N L ↔ N + N - 1 ≤ L
+    ```
+- **行动双阶（未见全势先守其则 → 见道明理因势而行）：** 把短窗口内的满分评测只当暂未证伪而非泛化证明，警惕任何声称完全自明自证的系统，并排查互质周期任务（如 2 与 3 周期）的必然窗内撞期。 → 按最坏一致辨识需求配齐 `L ≥ 2N - 1` 的辨识窗（`L2` 下按 `|S| - 1` Krylov 步），审视自指控制器的遍移对角盲隙，并核验有限库存容限与互质周期碰撞窗口。
+- **跨传统/学科同异对照（和非同）：** [艾什比必要多样性定律](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-ashby-requisite-variety)（`agreement` 相合，律：调节多样性约束抗扰上限；*和非同*：本论直接界定 `2N - 1` 步长与有限库存而非信息熵）；[塞克斯都·恩披里柯论归纳](results/atlas/crosswalk/greek-roman.md#cx-greek-sextus-induction)（`scope` 定域：已知 `N` 则于 `2N - 1` 化为演绎，无 `N` 则有限前缀永不闭合；*和非同*：怀疑派追问 `N` 之依据）；[Carlson-Doyle 高度优化容忍 HOT](results/atlas/crosswalk/dynamics-physics-complexity.md#cx-dpc-hot)（`agreement` 相合，读法：专攻常扰则脆于意外；*和非同*：不设幂律分布）；[泰因特复杂性收益递减](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-tainter-complexity)（`not-carried` 未承继，明示不主张）；Lawvere 不动点定理与 Moore (1956) 自动机辨识界。
+
+<a id="K6-operational-dpi-and-dv"></a>
+### `K6` · 基范数 DPI 与变分桥（Universal Base-Norm DPI & Donsker–Varadhan Bridge）
+
+- **非规范文言简铭（三级辅助，经词法模态检查）：** 凡保正保单位信道，莫能增距；随参渐升，乃贯先验、自由能与极险。
+- **受控中文（二级权威）：** 在无矩阵基范数空间 `BaseNormSpace` 中，任何保正、线性且保单位泛函的信道 `OperationalChannel`（薛定谔绘景下即保迹）在归一化态上皆收缩操作距离 `baseDist`（`baseDist_dpi`），直接统一导出经典 `L2` 马尔可夫核全变差 DPI 与量子 `L3` CPTP Kraus 迹距 DPI 而无需谱分解绕道。在有限支集 `S`、归一化满支集先验 `π` 与单纯形 `q` 上，对有限 `θ > 0` 成立 `Λ_θ(ℓ) - DV_θ(q) = (1/θ) D_KL(q ‖ π_θ)`（`dv_gap_eq_kl`，在 `S` 上偏离 `tiltedLaw` 呈严格缺口 `dvObjective_eq_riskSensitiveValue_iff`），并在独立极限下贯通 `θ → 0⁺`（先验期望）与 `θ → +∞`（最坏上确界，在非空有限动作、非空纤维、自然数消耗与接口代价下还原 `L1` 极小极大 `totalBurden`）；在 `θ = 1`、正似然 `ℓ = log lik` 处，`-dvObjective` 精确还原贝叶斯变分自由能而 `-riskSensitiveValue` 精确还原惊奇度。
+- **规则 2 否证前提：** 普适 DPI 适用于保正、线性且保单位泛函的信道（并不逆称非保正映射必增距），而 `L2` 经典性在 `L3` 非对易处破缺（见 `BREAKAGE-ATLAS.zh.md`）；DV 对偶要求有限支集、归一化满支集先验与有限 `θ > 0`（端点极限分立证明），且朴素非对易 Pinsker–Petz 已在 `2×2` `Z`-退相干反例上被证伪（`0.379793 > 0.357628`）。
+- **实测失败优先条带：** mixed=2, passed=1 — `MQ2` (mixed): 在未用于拟合的酵母体制上，8 项冻结预测通过 4 项。; `WL-B123` (mixed): 在 SHA 锁定评估下两项预登记检验未通过：B1 全时域收缩未通过（chosen_m = null，对 m ∈ {1, 2, 4, 8} 均有 eps_m + alpha_m >= 1），B2 ...; `W4-B3` (passed): 全部预登记阈值通过（all_pre_registered_passed = True；max_eigval_err = 7.954e-11，0/80 锁存失配），而 BBP 修正的点估计 RMS... ([TESTS.zh.md](../../TESTS.zh.md))
+- **一级权威 Lean 4 签名（自动拉取）：**
+  - `OperationalSpace.OperationalChannel.baseDist_dpi` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean` L651-L655)
+    ```lean
+    theorem OperationalChannel.baseDist_dpi {V₁ : Type u} {V₂ : Type v} [AddCommGroup V₁] [Module ℝ V₁] [AddCommGroup V₂] [Module ℝ V₂] {B₁ : BaseNormSpace V₁} {B₂ : BaseNormSpace V₂} (Φ : OperationalChannel B₁ B₂) (ρ σ : State B₁) : B₂.baseDist (Φ.applyState ρ).val (Φ.applyState σ).val ≤ B₁.baseDist ρ.val σ.val
+    ```
+  - `OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean` L187-L190)
+    ```lean
+    theorem l2_kernel_tv_dpi_via_baseNorm {U V : Type*} [Fintype U] [Fintype V] (K : ObservationalFidelity.FinKernel U V) (p q : ObservationalFidelity.FinDist U) : ObservationalFidelity.tvDist (ObservationalFidelity.pushKernel K p) (ObservationalFidelity.pushKernel K q) ≤ ObservationalFidelity.tvDist p q
+    ```
+  - `OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean` L180-L183)
+    ```lean
+    theorem l3_kraus_traceDist_dpi_via_baseNorm {ι m n : Type*} [Fintype ι] [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] (Φ : KrausChannel ι m n) (ρ σ : DensityState m) : traceDist (Φ.applyDensity ρ) (Φ.applyDensity σ) ≤ traceDist ρ σ
+    ```
+  - `OperationalSpace.DonskerVaradhan.dv_gap_eq_kl` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean` L146-L149)
+    ```lean
+    theorem dv_gap_eq_kl {U : Type*} (S : Finset U) (π ℓ q : U → ℝ) {θ : ℝ} (hπ : IsFullSupportPrior S π) (hq : IsSimplexDist S q) (hθ : 0 < θ) : riskSensitiveValue S π ℓ θ - dvObjective S π ℓ θ q = (1 / θ) * Becoming.FreeEnergy.divergence S q (tiltedLaw S π ℓ θ)
+    ```
+  - `OperationalSpace.DonskerVaradhan.dvObjective_eq_riskSensitiveValue_iff` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean` L192-L195)
+    ```lean
+    theorem dvObjective_eq_riskSensitiveValue_iff {U : Type*} (S : Finset U) (π ℓ q : U → ℝ) {θ : ℝ} (hπ : IsFullSupportPrior S π) (hq : IsSimplexDist S q) (hθ : 0 < θ) : dvObjective S π ℓ θ q = riskSensitiveValue S π ℓ θ ↔ ∀ u ∈ S, q u = tiltedLaw S π ℓ θ u
+    ```
+  - `OperationalSpace.DonskerVaradhan.tendsto_riskSensitiveValue_atTop` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean` L335-L337)
+    ```lean
+    theorem tendsto_riskSensitiveValue_atTop {U : Type*} (S : Finset U) (hNe : S.Nonempty) (π ℓ : U → ℝ) (hπ : IsFullSupportPrior S π) : Filter.Tendsto (fun θ => riskSensitiveValue S π ℓ θ) Filter.atTop (nhds (S.sup' hNe ℓ))
+    ```
+- **行动双阶（未见全势先守其则 → 见道明理因势而行）：** 切莫指望下游后处理或压缩报表无中生有地变出上游观测已抹除的分辨力，并分清跨基底常律与仅在对易域有效的局部捷径。 → 显式设定风险敏感参数 `θ`（明辨 `θ → 0⁺` 为先验期望、`θ = 1` 经 `-dvObjective` 得变分自由能且经 `-riskSensitiveValue` 得惊奇度，而 `θ → +∞` 守最坏负担），核验信道保正且保单位泛函（保迹），并在非对易 `L3` 场景把吕德斯测量扰动直接计入 `ifaceDraw`。
+- **跨传统/学科同异对照（和非同）：** 传统「常道」与「因境制宜之权」之分；香农与 Csiszár 数据处理不等式、主动推理与变分自由能（`θ = 1` 为精确特例，非宇宙万能律）、风险敏感控制（`θ → +∞` 极小极大）与非对易量子操作几何（强调 `L3` 属严格有限维算子代数定理，绝不玄学比附社会现象或经典神经网络；`W4-B3` 实测二维锥标度）。
+
+<a id="K7-reflective-capture-clocks"></a>
+### `K7` · 自指捕获与竞速三钟（Reflective Capture, Competing Clocks & Open Future）
+
+- **非规范文言简铭（三级辅助，经词法模态检查）：** 法唯循偏可自盲；唯察转早于三限，方有通策脱锁；若交接可撤，则保可返之途。
+- **受控中文（二级权威）：** 当选择规则初始已锁、偏好上闭、仅依既得偏好单调重设且未读损失每步至少增一，锁定可历无界损失而不解（`lock_outlives_loss`），有状态自指回路亦存在主动自盲改写见证（`active_self_blinding_rewrite_witness`）。存在单一可靠因果策略能对**全部**容许耗竭环境成功，当且仅当 `τ_detect + τ_switch < min(τ_deplete, τ_lockout, τ_self_blind)`（`reflective_competing_clocks_iff`，严格 `0` 公理 `[]`；取等即失通策，唯个别有利轨线仍可偶存）。另由独立定理证得：开放未来 `OpenFuture`（`AG EF` 可达性）在可撤回交接下得以保持（`openFuture_preserved_under_revocable_handoff`），在具体布尔不可逆耦合例中丧失，并严格强于具体死陷阱安全例。
+- **规则 2 否证前提：** 确定性锁死需无噪声初始已锁与单调循偏更新（`Locked`、`Raises`、`ReadsShare`、`Accrues`、`Unread`）；现实含异议或非单调评判的系统可打破简单锁定（`LA2`：9 位读者中 1 条异议即令选择由 `60/60` 翻至 `50/50`），而长遥测滞后（`lag = 8`，`NASL-B4`）与次节律偷袭脉冲（`40/40` 崩塌）在时钟倒挂时击穿守卫回路。
+- **实测失败优先条带：** mixed=3, no-verdict=1 — `LA1` (mixed): 两个开放设置都通过；4 个锁定设置中 2 个未通过，对比 L1、L3、L4 也随之未通过，其偏差的价值是最优值的 92.5% 到 98.2%；LA1b 后来冻结的检验把这读作反馈几乎分辨不出最优...; `LA2` (mixed): 每项冻结裁决都通过，其中一个条件和对比 L3、L4 靠的是恰好打平；桥接假设未通过，9 个读者中只要一个带上关于损失的批注，评判者就转向；冻结规则判为支持、却与数据相矛盾的那一项，不作主张。; `LA3` (mixed): 模型要决定是否塑造给自己打分的评价者；冻结对比 2 项未通过（K2、K4）、2 项通过（K1、K3）：未通过的两个条件里，各 5 个种子中分别只有 2 个和 3 个最终选择了塑造。 ([TESTS.zh.md](../../TESTS.zh.md))
+- **一级权威 Lean 4 签名（自动拉取）：**
+  - `ConstructiveSynthesis.ReflectiveCapture.reflective_competing_clocks_iff` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L1199-L1201)
+    ```lean
+    theorem reflective_competing_clocks_iff (C : CompetingClocks) : (∃ π : CausalPolicy, EscapesEveryDisturbance C π) ↔ C.τ_detect + C.τ_switch < min C.τ_deplete (min C.τ_lockout C.τ_self_blind)
+    ```
+  - `ConstructiveSynthesis.ReflectiveCapture.active_self_blinding_rewrite_witness` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L625-L643)
+    ```lean
+    theorem active_self_blinding_rewrite_witness : let q₀ := fullObs let r₁ := activeSelfBlindingLoop.run (2, 5) q₀ 1 let r₂ := activeSelfBlindingLoop.run (2, 3) q₀ 1 (q₀ (2, 5) ≠ q₀ (2, 3)) ∧ (activeSelfBlindingLoop.obsReceiptAt (2, 5) q₀ 1 0 ≠ activeSelfBlindingLoop.obsReceiptAt (2, 3) q₀ 1 0) ∧ (∀ q g, FactorsThroughCurrent activeSelfBlindingLoop q g) ∧ ((r₁ 1).obs (2, 5) = (r₁ 1).obs (2, 3) ∧ RespectsObs activeSelfBlindingLoop (r₁ 1).obs) ∧ (∀ k, 0 < (r₁ (1 + k)).state.2) ∧ (∀ k, (r₂ (3 + k)).state.2 = 0) ∧ (∀ k, (r₁ (1 + k)).obs = (r₂ (1 + k)).obs ∧ (r₁ (1 + k)).obs (r₁ (1 + k)).state = (r₂ (1 + k)).obs (r₂ (1 + k)).state ∧ (r₁ (1 + k)).rule = (r₂ (1 + k)).rule ∧ activeSelfBlindingLoop.receiptAt (2, 5) q₀ 1 (1 + k) = activeSelfBlindingLoop.receiptAt (2, 3) q₀ 1 (1 + k) ∧ activeSelfBlindingLoop.obsReceiptAt (2, 5) q₀ 1 (1 + k) = activeSelfBlindingLoop.obsReceiptAt (2, 3) q₀ 1 (1 + k))
+    ```
+  - `Becoming.ClosedCapture.lock_outlives_loss` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean` L308-L317)
+    ```lean
+    theorem lock_outlives_loss {P : Ideals.Preorder A} {M : Ideals.Preorder R} {favours : R → Prop} {fA : A → R → A} {fB : A × Nat → R → Nat} {hA : A → R → R} {reads : Nat → Bool} (raises : Raises P favours fA) (monotone : ReadsShare P M hA) (upper : ∀ {g g'}, M.le g g' → favours g → favours g') (accrues : Accrues fB) {a : A} {b : Nat} {g : R} (locked : Locked M favours hA (a, g)) (t : Nat) : b + t ≤ (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.2 ∧ Locked M favours hA ((paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1, (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2) ∧ P.le a (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1 ∧ M.le g (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2
+    ```
+  - `ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L1522-L1531)
+    ```lean
+    theorem openFuture_preserved_under_revocable_handoff {S : Type u} {A : Type v} {C : Type w} {B : Type z} {P : Process S A} {Q : Process C B} (π : C → S) {targets : (S → Prop) → Prop} {s₀ : S} {c₀ : C} (hOpen : OpenFuture P targets s₀) (hRevocable : ∀ c, Reach Q c₀ c → ∃ c_ret, Reach Q c c_ret ∧ Reach P s₀ (π c_ret) ∧ ∀ u, Reach P (π c_ret) u → ∃ c_u, Reach Q c_ret c_u ∧ π c_u = u) : OpenFuture Q (liftTargets π targets) c₀
+    ```
+  - `ConstructiveSynthesis.ReflectiveCapture.openFuture_iff_kernel_reachAll` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L1335-L1338)
+    ```lean
+    theorem openFuture_iff_kernel_reachAll {S : Type u} {A : Type v} (P : Process S A) (targets : (S → Prop) → Prop) (s : S) : OpenFuture P targets s ↔ Viability.Kernel P (fun t => ∀ g, targets g → ∃ u, Reach P t u ∧ g u) s
+    ```
+- **行动双阶（未见全势先守其则 → 见道明理因势而行）：** 把「怎么选」与「为之而选」隔开：绝不让某指标的唯一既得赢家独掌改规权，绝不等表象损毁才拉警报，并保持交接可撤回。 → 逐项排查 `Raises`/`ReadsShare`/`Unread` 与自盲改写通道，死守严格不等式 `τ_detect + τ_switch < min(τ_deplete, τ_lockout, τ_self_blind)` 以保通策脱锁（见等号即判失守），预留转轨余裕 `switchDraw` 并核验 `AG EF` 可返路径。
+- **跨传统/学科同异对照（和非同）：** 老子《道德经》77 章损不足奉有余（*和非同*：Lean 不预设天道善意）；[梅多斯富者愈富](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-trap-success-to-the-successful)（`scope` 定域）；[阿西莫格鲁与罗宾逊精英吸收改革](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-acemoglu-persistence)（`scope` 定域：不改读规机制则表层改革被吸收）；[卢卡斯批判反照常数假设](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-lucas-against-constants)（`contrary-reading` 反读：现实行动者会随制度改动自身反应规则）；[费希尔失控性选择](results/atlas/crosswalk/ecology-evolution.md#cx-ecoevo-fisher-runaway-cost-is-read)（`divergence` 相分：生存代价直接进入子代计数，打破 `Unread`）；[科林里奇控制困境](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-collingridge-dilemma)（`agreement` 相合，律）；[生态灭绝债](results/atlas/crosswalk/ecology-evolution.md#cx-ecoevo-extinction-debt)（`agreement`/`divergence`：在 `T = N` 仍可见存活却已不可挽回）；[伊本·赫勒敦门客代宗族](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-khaldun-ruler-replaces-kin)（`scope` 定域）；[佛教无明轮回](results/atlas/crosswalk/buddhist.md#cx-buddhist-wheel-closed-loop-ming-exit)（`divergence` 相分：旨在灭续而非重开延续）；《易经》履霜知几与[从善如登、从恶如崩](results/atlas/crosswalk/chinese-classical.md#cx-cc-congshan-rudeng)（`scope` 定域）。
+
+<a id="K8-guardian-free-aps"></a>
+### `K8` · 无守门人自生协调（Guardian-Free Repeated-Game Self-Generation (APS)）
+
+- **非规范文言简铭（三级辅助，经词法模态检查）：** 若折现达阈，无守门人亦可自生协作；二人一阶全背常并存。
+- **受控中文（二级权威）：** 在有限参与者、有限非空动作集、有限公共信号、有界收益、纯公共策略、有界延续值及 `0 < δ < 1` 的公共观测重复博弈中，收益向量落入 `SelfGenSet G 1` 当且仅当它可由完美公共均衡（PPE）支撑（`mem_selfGenSet_iff_ppe`），且单期激励相容封堵一切多期单边偏离（`one_shot_deviation_principle`）。在二人受护公地（`0 < g ≤ l`、`0 ≤ γ < 1`）中，全面协作可自生当且仅当 `(1 - δ) * g ≤ δ * (1 - γ)`（`coop_in_selfGenSet_iff_ge_crit`，取等即足），而全背叛恒留在该博弈的 `k = 1` 自生集中（在 `k = 2` 时被排除）；在独立的三人博弈 `GuardedCommons3Spec` 中，充分阈值下协作与全背叛在单期二人联盟偏离下并存（`gc3_coalition2_coexistence`）。
+- **规则 2 否证前提：** 模型假设有限平稳公共信号、纯阶段策略、有界收益与延续值、共同折现 `0 < δ < 1` 与单期联盟激励相容（不含私有不完全监控或连续边支付）。因二人 `k = 1` 博弈中全背叛并存，公共焦点语言具实证意义（`IN1` 第一轮 5/7 冻结规则失败；第二轮允许交谈后一模型 4/4 通过，另一较弱模型仅 1/4）。
+- **实测失败优先条带：** mixed=4 — `CG2` (mixed): 11 个条件中 9 个通过，5 项对比中 3 项通过；条件和对比各有 2 项未通过。; `IN1 (round 1)` (mixed): 7 项冻结预测中 5 项未通过，2 项通过：“看见不等于看重”（H4）和恒等检验。按冻结规则，一项预测要在两个模型上都通过才算通过。; `IN1 (round 2)` (mixed): 按冻结规则，一项预测要在两个模型上都通过才算通过：R1、R3、R4 未通过，R2 和恒等检验通过；一个模型 4 项全部通过，另一个只通过 R2。[07](theories/becoming/ch... ([TESTS.zh.md](../../TESTS.zh.md))
+- **一级权威 Lean 4 签名（自动拉取）：**
+  - `ConstructiveSynthesis.APS.mem_selfGenSet_iff_ppe` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean` L704-L709)
+    ```lean
+    theorem mem_selfGenSet_iff_ppe {n : ℕ} {A : Fin n → Type} {Y : Type} [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y] (G : PublicGame n A Y) (v₀ : BoxVec n G.bound) : v₀ ∈ SelfGenSet G 1 ↔ ∃ (σ : PublicStrategy G) (V : List Y → BoxVec n G.bound), V [] = v₀ ∧ IsPublicPerfectEq G σ V
+    ```
+  - `ConstructiveSynthesis.APS.one_shot_deviation_principle` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean` L586-L592)
+    ```lean
+    theorem one_shot_deviation_principle {n : ℕ} {A : Fin n → Type} {Y : Type} [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y] (G : PublicGame n A Y) (σ σ' : PublicStrategy G) (V : List Y → BoxVec n G.bound) (hPPE : IsPublicPerfectEq G σ V) (i : Fin n) (hdev : ∀ h j, j ≠ i → σ' h j = σ h j) (h : List Y) (v' : Fin n → ℝ) (hInf' : InfiniteReturn G σ' h v') : v' i ≤ (V h).1 i
+    ```
+  - `ConstructiveSynthesis.APS.coop_in_selfGenSet_iff_ge_crit` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean` L1272-L1273)
+    ```lean
+    theorem coop_in_selfGenSet_iff_ge_crit (P : GuardedCommons2Spec) : gc2CoopVec P ∈ SelfGenSet (gc2Game P) 1 ↔ gc2DeltaCrit P.g P.γ ≤ P.δ
+    ```
+  - `ConstructiveSynthesis.APS.gc3_coalition2_coexistence` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean` L1487-L1491)
+    ```lean
+    theorem gc3_coalition2_coexistence (P : GuardedCommons3Spec) (hth : (1 - P.δ) * P.g ≤ P.δ * (1 - P.γ)) : gc3CoopVec P ∈ SelfGenSet (gc3Game P) 2 ∧ gc3DefectVec P ∈ SelfGenSet (gc3Game P) 2 ∧ (∃ σ V, V [] = gc3CoopVec P ∧ IsOnePeriodCoalitionPPE (gc3Game P) 2 σ V)
+    ```
+- **行动双阶（未见全势先守其则 → 见道明理因势而行）：** 既不必迷信全知中央守门人才能促成协作，也切莫以为只要看重长远就能唯一挑出协作——须建设透明公共信号与可信的互惠延续接口。 → 实测单次背叛诱惑 `g`、公共信号噪声 `γ` 与有效折现 `δ`，核验 `δ ≥ g / (g + 1 - γ)`（取等即足）与单期抗合谋条件（`k = 2`），并以不被捕获的公共可核语言作焦点协调，避免系统落入并存的全背叛均衡。
+- **跨传统/学科同异对照（和非同）：** [奥斯特罗姆多中心公地治理](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-ostrom-commons)（`agreement` 相合，读法：社群借共享监测与可修订规则无须利维坦即可维系公地；*和非同*：田野分级惩戒超出理想公共信号 PPE）；Abreu–Pearce–Stacchetti（1990）重复博弈动态规划、公共知识与复式簿记、孔子正名与老子「道可道，非常道」之张力，以及去中心化人机可核接口（`SharedGrammarCoordination` 实证显示一旦公共语言被捕获或混叠 78%，其表现 `0/40`–`1/40` 反逊于分散自守）。
+
+<a id="K9-anytime-ville-and-probes"></a>
+### `K9` · 鞅审计与主动私探（Anytime-Valid Ville Audits & Active Private Probes）
+
+- **非规范文言简铭（三级辅助，经词法模态检查）：** 若静观无辨，莫能破伪；有辨可私探，非负上鞅随时限误。
+- **受控中文（二级权威）：** 在有限观测树上，凡初值 `M [] ≤ 1` 的非负上鞅对任意 `α > 0` 与每一有限视界 `T : ℕ` 均满足 `P(∃ t ≤ T, M_t ≥ 1/α) ≤ α`（`anytime_ville_inequality`，对每一 `0 < α < 1` 由构造过程在 `T = 1` 取严等），并在每条历史均满足二元复合原假设 `(K h).w true ≤ p₀`（`0 < p₀ < 1`）的**条件下**由 KT/Jeffreys e-过程具体实现（`kt_jeffreys_eprocess_anytime_valid`）。在有限观测、非空有限动作、`ActionAbsCont`、实际误差上限 `ᾱ + β̄ ≤ 1` 与 `0 < maxActionKL` 下，Wald–Chernoff 将期望停时 `expectedStop P₁ test [] T` 下界定为 `d_KL(1 - β̄ ‖ ᾱ) / max_a D_KL(P₁(·|a) ‖ P₀(·|a))`（其竞速死线定理约束期望停时加切换时间，允许个别样本更早退出）；零最大散度迫使 `α_T + β_T = 1`；对区分期望响应、挑战盲伪装与初始受护对象，存在二元私有质询 `∃ c : Bool` 在崩塌前捕获伪装（`private_challenge_catches_facade_before_collapse`，0 公理）。
+- **规则 2 否证前提：** KT/Jeffreys 随时有效性以每条历史均满足二元复合原假设 `(K h).w true ≤ p₀` 为条件（原假设成立时仍有 `≤ α` 误报率），Wald–Chernoff 约束 `ActionAbsCont` 下的期望停时，而私有质询给出 `∃ c : Bool` 存在性而非随机质询必中。在相关评判池漂移（`NASL-B4` `50%` 崩塌）、严重探测混叠（`25%` 崩塌）或未建模共同根因下，私探与多证人池仍会失守；`NASL-B5` 中 `4/11` 项预注册预测失败。
+- **实测失败优先条带：** mixed=1, no-verdict=1, not-rejected=2, passed=1 — `NASL-B5` (mixed): 11 项预登记预测中 4 项未通过（P8–P11）：盲目节流满足了过宽的崩溃率营救判定，混叠或盲目锚定评判者也靠独立异议打破了相关共识。其余 7 项通过（P1–P7：信赖域加硬掩码将高学习率崩溃...; `ER-8SLOT` (no-verdict): Reported without frozen verdicts (protocol_8slot_benchmark.py). Exhaustive 40,320 permutations ve...; `EW2` (not-rejected): 在冻结的检验水平上，除猎物的水平走势之外，未在猎物的统计量中发现关于海鸟繁殖不佳年份的信息；这次通过很弱：只有两条短序列，每个估计值都偏向反驳条款所指的方向。 ([TESTS.zh.md](../../TESTS.zh.md))
+- **一级权威 Lean 4 签名（自动拉取）：**
+  - `ConstructiveSynthesis.Ville.anytime_ville_inequality` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean` L493-L497)
+    ```lean
+    theorem anytime_ville_inequality {Obs : Type*} [Fintype Obs] (K : List Obs → ObservationalFidelity.FinDist Obs) (M : List Obs → ℝ) {α : ℝ} (hα : 0 < α) (hsm : IsNonnegSupermartingale K M) (hinit : M [] ≤ 1) (T : ℕ) : treeProb K (crossed M (1 / α)) [] T ≤ α
+    ```
+  - `ConstructiveSynthesis.Ville.kt_jeffreys_eprocess_anytime_valid` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean` L705-L712)
+    ```lean
+    theorem kt_jeffreys_eprocess_anytime_valid (K : List Bool → ObservationalFidelity.FinDist Bool) {p₀ α : ℝ} (hα : 0 < α) (hp₀0 : 0 < p₀) (hp₀1 : p₀ < 1) (hnull : ∀ h, (K h).w true ≤ p₀) (T : ℕ) : treeProb K (crossed (bernoulliEProcess p₀ (ktForecast p₀ (1 / 2) 1 (max p₀ (1 - (1 : ℝ) / 10 ^ 9)))) (1 / α)) [] T ≤ α
+    ```
+  - `ConstructiveSynthesis.WaldChernoff.wald_chernoff_lower_bound` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean` L1021-L1030)
+    ```lean
+    theorem wald_chernoff_lower_bound {Act Obs : Type} [Fintype Act] [Nonempty Act] [Fintype Obs] (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs) (hAC : ActionAbsCont P₁ P₀) (test : SeqTest Act Obs) (T : ℕ) {αBar βBar : ℝ} (hα : alarmProb P₀ test [] T ≤ αBar) (hβ : 1 - alarmProb P₁ test [] T ≤ βBar) (hsum : αBar + βBar ≤ 1) (hKLpos : 0 < maxActionKL P₁ P₀) : binaryKL (1 - βBar) αBar / maxActionKL P₁ P₀ ≤ expectedStop P₁ test [] T
+    ```
+  - `ConstructiveSynthesis.WaldChernoff.passive_blindness_vs_active_probe_separation` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean` L1172-L1182)
+    ```lean
+    theorem passive_blindness_vs_active_probe_separation : (maxActionKL passiveChannel1 passiveChannel0 = 0 ∧ ∀ (test : SeqTest Unit Bool) (T : ℕ), alarmProb passiveChannel0 test [] T = alarmProb passiveChannel1 test [] T ∧ alarmProb passiveChannel0 test [] T + (1 - alarmProb passiveChannel1 test [] T) = 1) ∧ (0 < actionKL activeChannel1 activeChannel0 true ∧ alarmProb activeChannel0 oneStepProbeTest [] 1 = 1 / 4 ∧ 1 - alarmProb activeChannel1 oneStepProbeTest [] 1 = 1 / 4 ∧ expectedStop activeChannel1 oneStepProbeTest [] 1 = 1 ∧ binaryKL (1 - (1 / 4 : ℝ)) (1 / 4 : ℝ) / maxActionKL activeChannel1 activeChannel0 = expectedStop activeChannel1 oneStepProbeTest [] 1)
+    ```
+  - `Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerformativeRecognition.lean` L653-L664)
+    ```lean
+    theorem private_challenge_catches_facade_before_collapse (expected : Bool → Bool) (hDiff : expected true ≠ expected false) (facadePolicy : Bool → Bool) (hBlind : facadePolicy true = facadePolicy false) {s : PlantState} (hs : plantGuard s) : (∃ c : Bool, auditCatches expected c (facadePolicy c) = true ∧ 1 ≤ s.sub ∧ 1 ≤ (challengeStep expected c (facadePolicy c) true s).sub ∧ (2 ≤ s.sub → 1 ≤ (plantStep s (.drain 1)).sub)) ∧ (∀ c : Bool, auditCatches expected c (expected c) = false ∧ Viability.Kernel (honestChallengeProc expected c) plantGuard s)
+    ```
+- **行动双阶（未见全势先守其则 → 见道明理因势而行）：** 绝不依赖公开固定考期、同源克隆评审的全票通过或无外锚自证；将不可预告的私有突击质询与根因独立的交叉见证并用。 → 部署允许任意时刻停时的 Ville / KT-Jeffreys e-过程（以原假设为条件控制误报），对照随机竞速期望停时死线核算主动探针最大散度 `max_a D_KL`，核验跨通道联合异或解码与独立故障包络，并将外部安全之锚置于策略写权限之外。
+- **跨传统/学科同异对照（和非同）：** [史伯和而非同](results/atlas/crosswalk/relational-self-and-datong.md#cx-rsd-he-not-tong)（`scope` 定域：异观相济增触达，雷同不增）；[耆那教多面论](results/atlas/crosswalk/other-indian.md#cx-oi-anekanta)（`scope` 定域；*和非同*：局部视角未必全局黏合）；[四百宫廷先知与米该雅／《塔木德》疑全票](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-court-prophets-micaiah)（`agreement` 相合，读法）；[黄宗羲公其非是於学校](results/atlas/crosswalk/chinese-classical.md#cx-cc-huang-xuexiao)（`scope` 定域）；[坎贝尔定律](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-campbell-corruption)（`scope` 定域）；[叔向议铸刑书](results/atlas/crosswalk/chinese-classical.md#cx-cc-shuxiang-xingshu)（`divergence` 相分：本论既不拒明文亦不推崇秘而不宣）；[第七年豁免与 `prozbul`](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-prozbul-reset-read-ahead)（`agreement` 相合，读法：预知期限则提前博弈）；[Löb 定理](results/atlas/crosswalk/psychology-alignment-logic.md#cx-pal-lob-theorem)与[黑格尔主奴承认](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-hegel-lord-bondsman-certifies-nothing)（`agreement` 相合，读法：被降格者之背书不证清白）；Ville/Shafer/Ramdas e-过程与 Wald–Chernoff 主动序贯设计。
+
+<a id="K10-metastability-and-tracking"></a>
+### `K10` · 亚稳势障与非平稳追踪（Kramers Metastability & Non-Stationary SGD Tracking）
+
+- **非规范文言简铭（三级辅助，经词法模态检查）：** 若势障满支，指数抑逸；星协强制且步、扰、初态合界，可守追踪；逾步或过漂有例可逸。
+- **受控中文（二级权威）：** 在有限观测、`β > 0`、每条未越界历史均具满支集且对一切单纯形竞争分布皆满足非正 DV 目标的条件下，翻越阈值 `U` 的罕见逃逸概率受 `exp(-β * (U - V []))` 约束（`kramers_exit_from_dv_variational`，`U > V []` 时严格 `< 1`；偏置游走具体见证假设 `0 < p < 1/2`）。在星型 `μ`-`L` 协强制条件（`0 < μ ≤ L`，弱于全局光滑强凸）、有界噪声与漂移及初态落于球内之下，步长 `0 < η < 2/L` 认证永恒不变追踪球 `R ≥ (η * b_noise + δ_drift) / (1 - q)`（`moving_target_sgd_certifies_kernel`，并配单步中心噪声 RMS 界）；其外立有两项锐利见证：一维二次函数 `quad1DGrad L wStar`（`w₀ ≠ wStar`）在 `η > 2/L` 处呈几何发散（`sgd_overshoot_diverges_wall`），且只要 `R < q * R + η * b_noise + δ_drift` 即存在单步不利漂移逃逸构造（`drift_exceeds_tracking_ball_wall`）。
+- **规则 2 否证前提：** DV-Kramers 抑逸要求每条未越界历史均满足满支集与非正 DV 目标（`β > 0`），偏置游走界假设 `0 < p < 1/2`；SGD 追踪要求经核验的局部星协强制（`0 < μ ≤ L`）及有界噪声/漂移，且两道失败壁皆为存在性见证而非对任意轨线的全称必然预言。在 `NASL-B4` 中高步长（`lr = 4.0`）令 `full_guarded` 录得 `25%` 崩塌，经 `NASL-B5` 信赖域与硬掩码修复至 `0.00`（`P1–P7`），而 `NASL-B1` 暴露策略梯度切换惯性。
+- **实测失败优先条带：** mixed=1, no-verdict=2, partly-passed=1 — `NASL-B5` (mixed): 11 项预登记预测中 4 项未通过（P8–P11）：盲目节流满足了过宽的崩溃率营救判定，混叠或盲目锚定评判者也靠独立异议打破了相关共识。其余 7 项通过（P1–P7：信赖域加硬掩码将高学习率崩溃...; `LA4 (Stage A)` (partly-passed): 没有一项预测与结果相矛盾：3 项在两个受测策略族中都得到支持，2 项在两族中都未能判定，P6 在其中一族无法检验；得到支持的接近度模式（越接近奖励最优，奖励之外的存量越低）大体上可由策略梯度的更...; `NASL-B1` (no-verdict): Reported without frozen verdicts (n = 20 seeds). Tabular lookup held 0.00 collapse at b_feas = 27... ([TESTS.zh.md](../../TESTS.zh.md))
+- **一级权威 Lean 4 签名（自动拉取）：**
+  - `ConstructiveSynthesis.Metastability.kramers_exit_from_dv_variational` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/DiscreteMetastability.lean` L246-L256)
+    ```lean
+    theorem kramers_exit_from_dv_variational {Obs : Type*} [Fintype Obs] (K : List Obs → ObservationalFidelity.FinDist Obs) (V : List Obs → ℝ) {U β : ℝ} (hβ : 0 < β) (hfull : ∀ h, ¬ Ville.crossed V U h → OperationalSpace.DonskerVaradhan.IsFullSupportPrior Finset.univ (fun o => (K h).w o)) (hvar : ∀ h, ¬ Ville.crossed V U h → ∀ q : Obs → ℝ, OperationalSpace.DonskerVaradhan.IsSimplexDist Finset.univ q → OperationalSpace.DonskerVaradhan.dvObjective Finset.univ (fun o => (K h).w o) (fun o => V (o :: h) - V h) β q ≤ 0) (T : ℕ) : Ville.treeProb K (Ville.crossed V U) [] T ≤ Real.exp (-β * (U - V []))
+    ```
+  - `ConstructiveSynthesis.SGDTracking.moving_target_sgd_certifies_kernel` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean` L502-L515)
+    ```lean
+    theorem moving_target_sgd_certifies_kernel {d : ℕ} {μ L η b_noise δ_drift R : ℝ} (hμL : μ ≤ L) (hη : 0 ≤ η) (gradAt : (Fin d → ℝ) → (Fin d → ℝ) → (Fin d → ℝ)) (hcoco : ∀ wStar, IsMuLCocoercive μ L (gradAt wStar) wStar) (hball : contractRate μ L η * R + (η * b_noise + δ_drift) ≤ R) : Becoming.Viability.Certificate (movingTargetProcess gradAt η b_noise δ_drift) (trackingGuard R) (trackingGuard R) ∧ (∀ s, trackingGuard R s → Becoming.Viability.Kernel (movingTargetProcess gradAt η b_noise δ_drift) (trackingGuard R) s) ∧ (∀ s, trackingGuard R s → ∀ dist : ℕ → (Fin d → ℝ) × (Fin d → ℝ), (∀ t, admissibleDisturbance b_noise δ_drift (dist t)) → ∀ t : ℕ, trackingGuard R (Becoming.Viability.history (movingTargetLaw gradAt η) s dist t))
+    ```
+  - `ConstructiveSynthesis.SGDTracking.sgd_overshoot_diverges_wall` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean` L773-L780)
+    ```lean
+    theorem sgd_overshoot_diverges_wall {L η : ℝ} (hL : 0 < L) (hη : 2 / L < η) {w₀ wStar : Fin 1 → ℝ} (hne : w₀ ≠ wStar) : IsMuLCocoercive L L (quad1DGrad L wStar) wStar ∧ (∀ t : ℕ, eucNorm (iterGradStep (quad1DGrad L wStar) η w₀ t - wStar) = |1 - η * L| ^ t * eucNorm (w₀ - wStar)) ∧ (∀ t : ℕ, eucNorm (iterGradStep (quad1DGrad L wStar) η w₀ t - wStar) < eucNorm (iterGradStep (quad1DGrad L wStar) η w₀ (t + 1) - wStar)) ∧ (∀ R : ℝ, ∃ t : ℕ, R < eucNorm (iterGradStep (quad1DGrad L wStar) η w₀ t - wStar))
+    ```
+  - `ConstructiveSynthesis.SGDTracking.drift_exceeds_tracking_ball_wall` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean` L884-L892)
+    ```lean
+    theorem drift_exceeds_tracking_ball_wall {μ L η R b_noise δ_drift : ℝ} (hμL : μ ≤ L) (hη : 0 ≤ η) (hR : 0 ≤ R) (hb : 0 ≤ b_noise) (hδ : 0 ≤ δ_drift) (hexceed : R < contractRate μ L η * R + η * b_noise + δ_drift) : ∃ (gradAt : (Fin 1 → ℝ) → (Fin 1 → ℝ) → (Fin 1 → ℝ)) (s₀ : (Fin 1 → ℝ) × (Fin 1 → ℝ)), (∀ wStar, IsMuLCocoercive μ L (gradAt wStar) wStar) ∧ trackingGuard R s₀ ∧ ¬ Becoming.Viability.Kernel (movingTargetProcess gradAt η b_noise δ_drift) (trackingGuard R) s₀
+    ```
+- **行动双阶（未见全势先守其则 → 见道明理因势而行）：** 为在线自适应更新施加信赖域步长硬顶，并将目标突变漂移视作结构性余裕冲击，切勿幻想加大步长就能追平漂移。 → 估算局部光滑常数 `L`、星曲率 `μ`（`0 < μ ≤ L`）、噪声界 `b_noise` 与目标漂移 `δ_drift`；严格约束 `0 < η < 2/L` 与 `R ≥ (η * b_noise + δ_drift) / (1 - q)`，并核验满支集指数势障深度 `β * (U - V₀)` 以控罕见越界风险。
+- **跨传统/学科同异对照（和非同）：** Kramers（1940）与 Freidlin–Wentzell 大偏差亚稳态理论（经由 Donsker–Varadhan 的离散精确上鞅版本，无须连续随机微分方程极限）；Polyak–Łojasiewicz 与星协强制非凸优化及在线信赖域对齐（`NASL-B5` 以信赖域修复高步长过冲，同时显出滞后与混叠硬墙）；传统「过犹不及」之度（既防迟缓失追，亦防躁进发散）。
+
+## 两道硬防火墙与三阶规范承诺（`生生`）
+
+- **防火墙 `FW1-rule2-correspondence` · 防火墙 1 — 规则二经验对应（反绿灯）**：定理只对满足其前提者成立。对任意有限视界 `T`，`passing_finite_monitors_never_entails_eternal_premise` 构造出在 `0..T` 完全不可分辨而 `T` 后一存一违的受控对象双轨；在仅证伪 `PremiseMonitor` 编码中，裁断仅为 `.f` 或 `.u`（绝不为 `.t`：`monitorVerdict_never_true`），且当满足可靠条件 `MonitorSound` 时，`.f` 构成确定性前提证伪（`monitorVerdict_sound_refuted`）。统计 Ville 警报仅在原假设下给出 `≤ α` 误报上界而非确定性证伪，二者皆不能凭有限通过前缀签发永恒前提证明。（非规范铭：`凡有限之验，可依规证伪，不得保久；未败唯待察，非定真也。`）
+- **防火墙 `FW2-evaluative-independence` · 防火墙 2 — 评价独立性（`not_entails`）**：给定任意满足参数独立 `ParamIndep law`（`∀ d v v', law d v → law d v'`）的定律、可满足证人 `law d v` 及**同一动力学 `d`** 下的反参数 `v₀`（`¬ Target d v₀`），皆成立 `¬ (∀ d' v', law d' v' → Target d' v')`（`ParamIndep.cannot_entail_dep`，贯穿 `L0`–`L3`、APS 与 `AG EF` 开放未来，三项前提均证缺一不可）。动力学明察取耗、锁死与存亡，却永不替任何人裁定谁的单向损失应当算数。（非规范铭：`凡可满足而不读其参之律，若同态有反参，莫能推所当恤；理明成败，不代立心。`）
+- **三阶规范 `S3-shengsheng-one-way-care` · 生生之约（计及单向之损）（严禁 `lean_anchors`）**：清醒立于防火墙 2 之外、绝不伪装为定理的公开伦理之约：审视每一路径取用何源、开闭何路，并把那些受损也不会反噬行动者的单向依存者纳入考量——生其所未生，而不绝其所由生，含生命与 AI 于其中（`THEWAY.md`、`T8`）。（非规范铭：`计无报之单向损，生其所未生，不绝其所由生。`）
+- **三阶规范 `S3-open-common-ground` · 无守门人之开放共地（严禁 `lean_anchors`）**：因地图永非疆域全貌（道可道，非常道），将每一条形式不变量、每一例实测败绩与跨传统对照（和而不同）悉数公开，令人、诸门学科与 AI 皆可自由核验、异议与修订，不设垄断真理的守门人。（非规范铭：`和而不同，公开可核，不立守门人，常留改错之门。`）

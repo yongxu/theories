@@ -1,0 +1,411 @@
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeAct.ctorIdx	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.mem_finWinningBelief_iff	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	_private.ConstructiveSynthesis.PartialObsSynthesis.0.ConstructiveSynthesis.PartialObs.probeStep.match_1.eq_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.iterFinSafety_antitone_step.match_1_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs._sizeOf_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledBus_ignoring_coupling_fails._proof_1_5	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledProbeState.noConfusion	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs.hidden.sizeOf_spec	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.execTrackBelief.congr_simp	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeAct.act0	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.iterFinSafety_stationary._f	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledProbeState.mk.noConfusion	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.iterFinSafety_card_drop._f	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.safeFrom_closedLoop_certificate	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.execTrackBelief.match_1	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledProbeState.alive	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.POGame.obs	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.belief_nonempty_of_beliefNext_nonempty	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeState.m1.sizeOf_spec	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledClosedLoopProcess	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledProbeState.mk.injEq	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledBus_ignoring_coupling_fails._proof_1_4	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledLocalNext	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.iterFinSafety.eq_def	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeAct.recOn	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.execTrackBelief.eq_2	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeState.mk.injEq	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.beliefAlong_snoc	[propext]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.finWinningBelief.congr_simp	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	_private.ConstructiveSynthesis.PartialObsSynthesis.0.ConstructiveSynthesis.PartialObs.probeStep.match_1.splitter	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledWiring.mk._flat_ctor	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs.seenMode1	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs.seenMode1.sizeOf_spec	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeState.toCtorIdx	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledWiring.mk.noConfusion	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeState.mk	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeAct.ctorElim	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.POGame.mk._flat_ctor	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.finSafetyStep_mono	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.initObsFibre	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.twoModeGuard	[propext]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeState._sizeOf_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledLocal_winning_iff._proof_1_8	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ObsRun	[]	false	true	false
+ENV_INDUCT	ConstructiveSynthesis.PartialObs.ObsRun	[ConstructiveSynthesis.PartialObs.ObsRun.init, ConstructiveSynthesis.PartialObs.ObsRun.step]
+ENV_CONST	ConstructiveSynthesis.PartialObs.finSafetyStep_stabilizes	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledProbeState._sizeOf_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledLocalGuard	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs.ctorElimType	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeState._sizeOf_inst	[]	true	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.POGame.mk.noConfusion	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.mem_iterFinSafety_of_winningBelief._f	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.beliefFrom._unsafe_rec	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ObsRun.recOn	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs.failed.sizeOf_spec	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.execTrackBelief._sunfold	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.beliefFrom	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.chooseWinningAct_spec	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeAct.noConfusion	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.twoModeStep.match_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledWiring._sizeOf_inst	[]	true	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledProbeState	[]	false	true	false
+ENV_STRUCT	ConstructiveSynthesis.PartialObs.CoupledProbeState	[mode, revealed, partnerSagged, alive, res]
+ENV_INDUCT	ConstructiveSynthesis.PartialObs.CoupledProbeState	[ConstructiveSynthesis.PartialObs.CoupledProbeState.mk]
+ENV_CONST	ConstructiveSynthesis.PartialObs.trackBeliefFrom.eq_2	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.iterFinSafety_stationary.match_1_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs.noConfusionType	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledProbeState.revealed	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.winningBelief_closedLoop_viability_kernel	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.iterFinSafety_card_drop.match_1_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.busSagFlag_eq_true_imp_unsagged	[propext]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledLocal_winning_iff	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledWiring.recOn	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.trackBeliefFrom.match_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledLocalNext.eq_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledWiring.proj₂	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs.seenMode0.sizeOf_spec	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.chooseWinningAct._proof_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeState.mk.noConfusion	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs.hidden.elim	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeAct.toCtorIdx	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.finBeliefNext.congr_simp	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.execChooseAct_spec._simp_1_2	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.winningBelief_iff_exists_safe_obs_policy	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ObsRun.below.step	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.POGame.mk.sizeOf_spec	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.execTrackBelief.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coe_finBeliefNext	[propext, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeAct.act0.sizeOf_spec	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.twoModeGuard._sparseCasesOn_1	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.iterFinSafety	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.probeStep.eq_3	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.execTrackBelief._f	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.trackBeliefFrom.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	_private.ConstructiveSynthesis.PartialObsSynthesis.0.ConstructiveSynthesis.PartialObs.iterFinSafety.match_1.splitter	[]	false	false	false
+ENV_CONST	_private.ConstructiveSynthesis.PartialObsSynthesis.0.ConstructiveSynthesis.PartialObs.isProbeAct.match_1.eq_2	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.beliefFrom.eq_def	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeState.noConfusion	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.mem_iterFinSafety_of_winningBelief._simp_1_8	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.isProbeAct.eq_2	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.synthBelief_snoc	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs.noConfusion	[]	false	true	false
+ENV_CONST	_private.ConstructiveSynthesis.PartialObsSynthesis.0.ConstructiveSynthesis.PartialObs.isProbeAct.match_1.eq_1	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledWiring.mk	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeState.rec	[]	false	true	false
+ENV_CONST	_private.ConstructiveSynthesis.PartialObsSynthesis.0.ConstructiveSynthesis.PartialObs.beliefFrom.match_1.splitter	[]	false	false	false
+ENV_CONST	_private.ConstructiveSynthesis.PartialObsSynthesis.0.ConstructiveSynthesis.PartialObs.trackBeliefFrom.match_1.eq_2	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeState.revealed	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.trackBeliefFrom	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledWiring.proj₁	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.finSafetyStep_subset_allBeliefs	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeAct.act1.elim	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs.toCtorIdx	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.FinGoodAct	[propext, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeAct.recOn	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeState.recOn	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeState.rec	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.execTrackBelief	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.admissibleAct_mono	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.synthBelief_nil	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeAct.ctorElimType	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeState.res	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.finite_exec_synthesis	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledProbeState.mk	[]	false	true	false
+ENV_CONST	_private.ConstructiveSynthesis.PartialObsSynthesis.0.ConstructiveSynthesis.PartialObs.beliefFrom.match_1.eq_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledLocal_winning_iff._proof_1_7	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.isProbeAct.eq_1	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledWiring.CoupledStep	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupled_partial_obs_nonblocking_viability	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeState._sizeOf_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeAct.act1.sizeOf_spec	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.mem_iterFinSafety_of_winningBelief	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeAct.toCtorIdx	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupled_paired_storage_viability.match_1_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.probe_headroom_strict_separation._proof_1_1	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeState.mk._flat_ctor	[]	false	false	false
+ENV_CONST	_private.ConstructiveSynthesis.PartialObsSynthesis.0.ConstructiveSynthesis.PartialObs.iterFinSafety.match_1.eq_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledWiring.ctorIdx	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeAct.act0.sizeOf_spec	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledProbeState.mk.inj	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeAct.ctorIdx	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeState.ctorElim	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coarseTwoMode_no_safe_policy	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledProbeState.recOn	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ObsRun.casesOn	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.chooseWinningAct	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.finBeliefNext	[propext, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.beliefNext_nonempty_of_step	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledBusWiring	[propext]	false	true	false
+ENV_CONST	_private.ConstructiveSynthesis.PartialObsSynthesis.0.ConstructiveSynthesis.PartialObs.execTrackBelief.match_1.eq_2	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledWiring.mk.inj	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledLocal_winning_iff._proof_1_5	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.POGame._sizeOf_inst	[]	true	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.iterFinSafety._sunfold	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeState.m0	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledBus_ignoring_coupling_fails._proof_1_1	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.isProbeAct	[propext]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.beliefFrom.match_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledWiring.noConfusion	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.probe_exists_safe_policy_iff	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledBusWiring._proof_3	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs.seenMode1.elim	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.POGame.Step	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.execChooseAct_spec	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeAct._sizeOf_inst	[]	true	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.probe_resolution_reserve_iff	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeAct.noConfusionType	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledProbeState.noConfusionType	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ObsRun.below.casesOn	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.beliefFrom.eq_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.deadlock_state_not_winning	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.twoModeGuard.match_1	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.POGame.mk.injEq	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeAct.ctorElimType	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.mem_iterFinSafety_of_winningBelief.match_1_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeState.m0.sizeOf_spec	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledLocal_winning_iff._proof_1_6	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ObsRun.rec	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledWiring.noConfusionType	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.POGame._sizeOf_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeAct.rec	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.trackBeliefFrom._sunfold	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeState.mode	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.finite_exec_synthesis._simp_1_2	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.POGame	[]	false	true	false
+ENV_STRUCT	ConstructiveSynthesis.PartialObs.POGame	[Step, obs, Guard]
+ENV_INDUCT	ConstructiveSynthesis.PartialObs.POGame	[ConstructiveSynthesis.PartialObs.POGame.mk]
+ENV_CONST	ConstructiveSynthesis.PartialObs.card_allBeliefs	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledBusWiring._proof_1	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.synthPolicy	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledWiring.casesOn	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeState.m0.elim	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coe_execTrackBelief	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledLocalInitBelief	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.probeStep.eq_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledLocalGame	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.beliefNext	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.synthBelief_mem_winning_of_nonempty	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.beliefFrom.eq_2	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeState.sink	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupled_paired_storage_viability	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeAct.act0.elim	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeState.sink.elim	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs.failed	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeAct.act0.elim	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.iterFinSafety_stationary	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.iterFinSafety_card_drop._proof_1_6	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledProbeState.mk._flat_ctor	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.POGame.noConfusionType	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.execTrackBelief._unsafe_rec	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledPOGame	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.safetyOp	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledWiring.mk.injEq	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.fullTwoModeGame.eq_1	[propext]	false	false	false
+ENV_CONST	_private.ConstructiveSynthesis.PartialObsSynthesis.0.ConstructiveSynthesis.PartialObs.beliefFrom.match_1.eq_2	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.execTrackBelief_mem_finWinning_of_nonempty	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs.recOn	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeState.mk.sizeOf_spec	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeState.sink.sizeOf_spec	[]	false	false	false
+ENV_CONST	_private.ConstructiveSynthesis.PartialObsSynthesis.0.ConstructiveSynthesis.PartialObs.probeStep.match_1.eq_2	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledLocal_winning_iff._proof_1_3	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledLocalObs	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.iterFinSafety_antitone_step._f	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.iterFinSafety_card_drop	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.safetyOp_mono	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.probeInitBelief	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.allBeliefs	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.beliefFrom._sunfold	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeState.alive	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledWiring.mk.sizeOf_spec	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.finSafetyStep.congr_simp	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.probe_headroom_strict_separation._proof_1_2	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeState.mk.inj	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.beliefNext_mono	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledWiring._sizeOf_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupled_paired_storage_viability.match_1_5	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.execSynthPolicy.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.probe_headroom_strict_separation._proof_1_3	[propext, Quot.sound]	false	false	false
+ENV_CONST	_private.ConstructiveSynthesis.PartialObsSynthesis.0.ConstructiveSynthesis.PartialObs.trackBeliefFrom.match_1.splitter	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.busSagFlag.eq_1	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.POGame.Guard	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs.casesOn	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.iterFinSafety._unsafe_rec	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupled_paired_storage_viability.match_1_3	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.fullTwoModeGame	[propext]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.probeStep	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.SafeFrom	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.finAdmissibleAct_iff	[propext, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.finSafetyStep.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledWiring	[]	false	true	false
+ENV_STRUCT	ConstructiveSynthesis.PartialObs.CoupledWiring	[CoupledStep, proj₁, proj₂, jointNonblocking]
+ENV_INDUCT	ConstructiveSynthesis.PartialObs.CoupledWiring	[ConstructiveSynthesis.PartialObs.CoupledWiring.mk]
+ENV_CONST	ConstructiveSynthesis.PartialObs.exists_run_of_nonblocking_invariant	[Classical.choice]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledProbeState.res	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.probeGame	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledLocal_winning_iff._proof_1_4	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.winningBelief_unfold	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.POGame.mk	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledBusWiring._proof_2	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.execChooseAct	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	_private.ConstructiveSynthesis.PartialObsSynthesis.0.ConstructiveSynthesis.PartialObs.isProbeAct.match_1.splitter	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeState.noConfusion	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeAct	[]	false	true	false
+ENV_INDUCT	ConstructiveSynthesis.PartialObs.ProbeAct	[ConstructiveSynthesis.PartialObs.ProbeAct.act0, ConstructiveSynthesis.PartialObs.ProbeAct.act1, ConstructiveSynthesis.PartialObs.ProbeAct.actProbe]
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs	[]	false	true	false
+ENV_INDUCT	ConstructiveSynthesis.PartialObs.ProbeObs	[ConstructiveSynthesis.PartialObs.ProbeObs.hidden, ConstructiveSynthesis.PartialObs.ProbeObs.seenMode0, ConstructiveSynthesis.PartialObs.ProbeObs.seenMode1, ConstructiveSynthesis.PartialObs.ProbeObs.failed]
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeAct.act1.sizeOf_spec	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledBusFeedback_viability	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeAct.noConfusion	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupled_partial_obs_nonblocking_viability.match_1_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeAct._sizeOf_inst	[]	true	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.twoModeStep	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ObsPolicy	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeAct.act1	[]	false	true	false
+ENV_CONST	_private.ConstructiveSynthesis.PartialObsSynthesis.0.ConstructiveSynthesis.PartialObs.probeStep.match_1.eq_3	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.probeStep.match_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeAct.actProbe.elim	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledLocal_winning_iff._proof_1_2	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeAct._sizeOf_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.probe_resolution_reserve_iff._proof_1_6	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs.ctorIdx	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ObsRun.below.init	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.probeGuard	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledWiring.rec	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs.failed.elim	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeAct.act1	[]	false	true	false
+ENV_CONST	_private.ConstructiveSynthesis.PartialObsSynthesis.0.ConstructiveSynthesis.PartialObs.trackBeliefFrom.match_1.eq_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.trackBeliefFrom_append	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	_private.ConstructiveSynthesis.PartialObsSynthesis.0.ConstructiveSynthesis.PartialObs.execTrackBelief.match_1.splitter	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledProbeState.mode	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.probeGame.eq_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeAct.noConfusionType	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeState.m1	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeState.casesOn	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.POGame.noConfusion	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.probeObs	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.iterFinSafety.congr_simp	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeState.noConfusionType	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeState.ctorIdx	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.isProbeAct._sparseCasesOn_1	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.execTrackBelief_append	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.iterFinSafety._f	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.iterFinSafety.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ObsRun.brecOn	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.POGame.mk.inj	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledLocalGame.eq_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledBus_winning_iff	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.winningBelief_mono_of_obs_refinement	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs.hidden	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ObsRun.step	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.iterFinSafety.eq_2	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeAct.actProbe.sizeOf_spec	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeAct._sizeOf_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledProbeState.mk.sizeOf_spec	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.mem_finWinningBelief_iff._simp_1_2	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeState	[]	false	true	false
+ENV_INDUCT	ConstructiveSynthesis.PartialObs.TwoModeState	[ConstructiveSynthesis.PartialObs.TwoModeState.m0, ConstructiveSynthesis.PartialObs.TwoModeState.m1, ConstructiveSynthesis.PartialObs.TwoModeState.sink]
+ENV_CONST	ConstructiveSynthesis.PartialObs.beliefFrom._f	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.probe_headroom_strict_separation	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.WinningBelief	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coarseTwoModeGame	[propext]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledBus_ignoring_coupling_fails	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeAct.rec	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeAct	[]	false	true	false
+ENV_INDUCT	ConstructiveSynthesis.PartialObs.TwoModeAct	[ConstructiveSynthesis.PartialObs.TwoModeAct.act0, ConstructiveSynthesis.PartialObs.TwoModeAct.act1]
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs._sizeOf_inst	[]	true	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ObsRun.below.rec	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.FinAdmissibleAct	[propext, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.safetyOp_mono.match_1_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeState.noConfusionType	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.winningBelief_guard	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.beliefAlong_nil	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledProbeState.rec	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.FinGoodAct.congr_simp	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.POGame.rec	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeAct.act1.elim	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeState.ctorIdx	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeState.ctorElimType	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.finWinningBelief	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.execSynthPolicy	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.busSagFlag	[propext]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.postfixed_subset_winningBelief	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	_private.ConstructiveSynthesis.PartialObsSynthesis.0.ConstructiveSynthesis.PartialObs.execTrackBelief.match_1.eq_1	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeState	[]	false	true	false
+ENV_STRUCT	ConstructiveSynthesis.PartialObs.ProbeState	[mode, revealed, alive, res]
+ENV_INDUCT	ConstructiveSynthesis.PartialObs.ProbeState	[ConstructiveSynthesis.PartialObs.ProbeState.mk]
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeState.casesOn	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.synthBelief	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.trackBeliefFrom.eq_def	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.exists_init_obs_policy_iff	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.probeStep.eq_2	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeAct.casesOn	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ObsRun.init	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.mem_beliefAlong_iff_obsRun	[propext]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ObsRun.below	[]	false	false	false
+ENV_INDUCT	ConstructiveSynthesis.PartialObs.ObsRun.below	[ConstructiveSynthesis.PartialObs.ObsRun.below.init, ConstructiveSynthesis.PartialObs.ObsRun.below.step]
+ENV_CONST	ConstructiveSynthesis.PartialObs.finWinningBelief_iff_exists_safe_obs_policy	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeAct.act0	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.beliefAlong	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.finSafetyStep_stabilizes._proof_1_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.beliefNext.eq_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.execTrackBelief.eq_def	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.synthPolicy_safeFrom	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.iterFinSafety.match_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.fullTwoMode_winning_modes._simp_1_3	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeState.recOn	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.isProbeAct.match_1	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.POGame.ctorIdx	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledProbeState._sizeOf_inst	[]	true	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeAct.actProbe	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.finSafetyStep_mono._simp_1_2	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeAct.ctorElim	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.fullTwoMode_winning_modes	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs.ctorElim	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs.rec	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledProbeState.casesOn	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupled_winningBelief_prod	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.TwoModeState.m1.elim	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.iterFinSafety_antitone_step	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.closedLoopProcess	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.execChooseAct.congr_simp	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.isProbeAct._sparseCasesOn_1.else_eq	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.probe_resolution_reserve_iff._proof_1_7	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.probeObs.eq_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.winningBelief_downward_closed	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.allBeliefs.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledLocalStep	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs.seenMode0.elim	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.finBeliefNext.eq_1	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.beliefAlong_synthPolicy	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.safetyOrderHom	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledBus_winning_iff._proof_1_2	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeAct.casesOn	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeObs.seenMode0	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledProbeState.partnerSagged	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.AdmissibleAct	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coarseTwoMode_ambiguous_not_winning	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.beliefNext_mono.match_1_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledLocalObs.eq_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.coupledBus_ignoring_coupling_fails.match_1_2	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.trackBeliefFrom._f	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.beliefFrom_append	[propext]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledWiring.jointNonblocking	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.POGame.casesOn	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.POGame.recOn	[]	false	true	false
+ENV_CONST	_private.ConstructiveSynthesis.PartialObsSynthesis.0.ConstructiveSynthesis.PartialObs.iterFinSafety.match_1.eq_2	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.CoupledProbeState.ctorIdx	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.ProbeState._sizeOf_inst	[]	true	false	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.finSafetyStep	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.PartialObs.beliefNext_empty	[propext, Quot.sound]	false	true	false
+ENV_AUDIT_DONE COUNT=396

@@ -1,0 +1,61 @@
+'GenerativeViability.l2EcologySpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.l2FlowSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.l2FlowSpec_consumeRev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.realLeBool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.realLeBool_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.l2_fep_freeEnergy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.l2_macro_refinement_flow_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GenerativeViability.l3FlowSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.l3_commuting_widens_via_ordered_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.l3_parametric_commuting_vs_pauli_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.l3_introspection_disturbance_vs_commuting_widening' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GenerativeViability.bernoulliProb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.bernoulliProb_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.sum_bernoulliProb_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.bernoulliProb_single_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.bernoulliProb_pair_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.preHoldDraw_1tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.cf2Fst' does not depend on any axioms
+'GenerativeViability.cf2Snd' depends on axioms: [propext, Quot.sound]
+'GenerativeViability.cf2Fst_ne_cf2Snd' depends on axioms: [propext, Quot.sound]
+'GenerativeViability.preHoldDraw_2tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.resetConfirmCount' depends on axioms: [propext]
+'GenerativeViability.preHoldDraw_2tick_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.expectedResetCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.expectedResetCount_succ_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.bernoulliProb_succ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.sum_fin_succ_bool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.expected_resetConfirmCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.expected_preHoldDraw_2tick_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.expected_preHoldDraw_1tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.expected_preHoldDraw_2tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.expected_preHoldDraw_2tick_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.expected_preHoldDraw_2tick_lt_1tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.hazardHoldDraw_1tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.hazardHoldDraw_2tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.hazardHoldDraw_2tick_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.cf2_precision_agility_tradeoff_l2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.l2_stochastic_hold_precision_calibration_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GenerativeViability.cf2_calibration_iff_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenerativeViability.l2_plasticity_learning_rate_viability_sandwich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GenerativeViability.l2_network_propagation_diameter_headroom_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GenerativeViability.l2_imagination_horizon_error_compounding_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GenerativeViability.material_cognitive_metacognitive_periodic_table' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

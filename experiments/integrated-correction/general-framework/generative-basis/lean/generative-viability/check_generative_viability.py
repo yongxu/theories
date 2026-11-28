@@ -80,6 +80,17 @@ UNIVERSAL_MODULES = [
     "UniversalKernel.Instances",
     "UniversalKernel",
 ]
+OPERATIONAL_SPACE_MODULES = [
+    "OperationalSpace.Base",
+    "OperationalSpace.Classicality",
+    "OperationalSpace.DonskerVaradhan",
+    "OperationalSpace.WillemsDissipative",
+    "OperationalSpace.PureMarginalFactorization",
+    "OperationalSpace.Models.ClassicalL2",
+    "OperationalSpace.Models.QuantumL3",
+    "OperationalSpace.PeriodicTable",
+    "OperationalSpace",
+]
 
 RECEIPT = HERE / "generative-viability-verification.json"
 RETAINED = HERE / "generative-viability-checks"
@@ -421,12 +432,17 @@ def resolve_lean_binary() -> Path:
 
 
 def module_index() -> dict[str, list[Path]]:
-    """Combine `lean/` module index with `QuantumOperatorLayer`, `UniversalKernel`, and `GenerativeViability` modules."""
+    """Combine `lean/` module index with `QuantumOperatorLayer`, `OperationalSpace`, `UniversalKernel`, and `GenerativeViability` modules."""
     index = core.module_index()
     qol_root = LEAN_ROOT / "quantum-operator-layer"
     for mod in QUANTUM_MODULES:
         path = qol_root / (mod.replace(".", "/") + ".lean")
         require(path.is_file(), ("Missing QuantumOperatorLayer module file", str(path)))
+        index[mod] = [path]
+    os_root = LEAN_ROOT / "operational-space"
+    for mod in OPERATIONAL_SPACE_MODULES:
+        path = os_root / (mod.replace(".", "/") + ".lean")
+        require(path.is_file(), ("Missing OperationalSpace module file", str(path)))
         index[mod] = [path]
     uk_root = LEAN_ROOT / "universal-kernel"
     for mod in UNIVERSAL_MODULES:

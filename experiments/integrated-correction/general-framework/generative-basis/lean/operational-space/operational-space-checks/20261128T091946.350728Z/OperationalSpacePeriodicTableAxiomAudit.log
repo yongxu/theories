@@ -1,0 +1,13 @@
+'OperationalSpace.PeriodicTable.PeriodicDomainRow' does not depend on any axioms
+'OperationalSpace.PeriodicTable.PeriodicDomainRow.Holds' does not depend on any axioms
+'OperationalSpace.PeriodicTable.QuadrantIUniversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.PeriodicTable.QuadrantIIClassical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.PeriodicTable.QuadrantIIIQuantum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.PeriodicTable.QuadrantIVRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.PeriodicTable.quadrantI_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.PeriodicTable.quadrantII_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.PeriodicTable.quadrantIII_quantum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.PeriodicTable.quadrantIV_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.PeriodicTable.unified_periodic_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.PeriodicTable.coreKernelRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.PeriodicTable.coreKernelRow_holds' depends on axioms: [propext, Classical.choice, Quot.sound]

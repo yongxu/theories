@@ -1,6 +1,7 @@
 import Becoming.Prelude
 import Becoming.GrammarLaws
 import GenerativeCore
+import Becoming.Kernel.Modal
 
 /-!
 # The Becoming spine: one frame for the whole unfolding
@@ -316,9 +317,15 @@ exists iff `PropU` itself respects `Agree`. -/
 theorem factorizing_cert_iff_respects {U : Type u} {Agree : U → U → Prop} {PropU : U → Prop} :
     (∃ cert : U → Prop, Respects Agree cert ∧ ∀ u, cert u ↔ PropU u) ↔
     Respects Agree PropU :=
-  ⟨fun ⟨_, hResp, hEq⟩ x y hAgree hx =>
-     (hEq y).mp (hResp x y hAgree ((hEq x).mpr hx)),
-   fun hResp => ⟨PropU, hResp, fun _ => Iff.rfl⟩⟩
+  ⟨fun ⟨cert, hResp, hEq⟩ =>
+     _root_.Becoming.Kernel.Modal.closed_iff_respects.mp
+       (_root_.Becoming.Kernel.Modal.factorizing_cert_iff_closed.mp
+         ⟨cert, _root_.Becoming.Kernel.Modal.closed_iff_respects.mpr hResp, hEq⟩),
+   fun hResp =>
+     match _root_.Becoming.Kernel.Modal.factorizing_cert_iff_closed.mpr
+         (_root_.Becoming.Kernel.Modal.closed_iff_respects.mpr hResp) with
+     | ⟨cert, hClosed, hEq⟩ =>
+         ⟨cert, _root_.Becoming.Kernel.Modal.closed_iff_respects.mp hClosed, hEq⟩⟩
 
 /-- **Tier 0a Common Indistinguishability Bus (`agree_refutes_factorizing_cert`):**
 Whenever `u₁, u₂ : U` agree under `Agree` while disagreeing on `PropU`, any `Agree`-invariant
@@ -330,12 +337,13 @@ theorem agree_refutes_factorizing_cert {U : Type u} {Agree : U → U → Prop} {
     ((∀ u, cert u → PropU u) → ¬ cert u₁) ∧
     ((∀ u, PropU u → cert u) → cert u₂) ∧
     ¬ ((∀ u, PropU u → cert u) ∧ (∀ u, cert u → PropU u)) :=
-  ⟨fun hSound hc₁ => hNo (hSound u₂ (hResp u₁ u₂ hAgree hc₁)),
-   fun hComp => hResp u₁ u₂ hAgree (hComp u₁ hYes),
-   fun ⟨hComp, hSound⟩ => hNo (hSound u₂ (hResp u₁ u₂ hAgree (hComp u₁ hYes)))⟩
+  _root_.Becoming.Kernel.Modal.agree_refutes_closed_cert hAgree hYes hNo cert
+    (_root_.Becoming.Kernel.Modal.closed_iff_respects.mpr hResp)
 
 /-- Quotient widening iff-law: a finer relation `AgreeWide` (refining `AgreeCoarse`) admits a
-pointwise-exact factorizing certificate iff `PropU` respects `AgreeWide`. -/
+pointwise-exact factorizing certificate iff `PropU` respects `AgreeWide`. Retained for backward
+compatibility; see `widening_refines_separates` for the strict separation form that genuinely
+consumes `hRefines`. -/
 theorem widening_heals_iff {U : Type u} {AgreeCoarse AgreeWide : U → U → Prop} {PropU : U → Prop}
     (_hRefines : ∀ x y, AgreeWide x y → AgreeCoarse x y) :
     (∃ cert : U → Prop, Respects AgreeWide cert ∧ ∀ u, cert u ↔ PropU u) ↔
@@ -348,7 +356,35 @@ theorem widening_heals_pair_breaks_agree {U : Type u} {AgreeWide : U → U → P
     {PropU : U → Prop} {u₁ u₂ : U} (hYes : PropU u₁) (hNo : ¬ PropU u₂)
     (hRespect : Respects AgreeWide PropU) :
     ¬ AgreeWide u₁ u₂ :=
-  fun hAgree => hNo (hRespect u₁ u₂ hAgree hYes)
+  _root_.Becoming.Kernel.Modal.widening_pair_breaks_agree hYes hNo
+    (_root_.Becoming.Kernel.Modal.closed_iff_respects.mpr hRespect)
+
+/-- **Strict Widening Separation (`widening_refines_separates`):**
+When `AgreeWide` refines `AgreeCoarse` (`hRefines`), `AgreeCoarse` merges a witnessed split
+`(u₁, u₂)` (`PropU u₁ ∧ ¬ PropU u₂`), and `AgreeWide` admits an exact respecting certificate for
+`PropU`: (1) every `AgreeCoarse`-respecting certificate remains `AgreeWide`-respecting (using
+`hRefines`), (2) `AgreeCoarse` admits no exact respecting certificate for `PropU`,
+(3) `¬ AgreeWide u₁ u₂`, and (4) `AgreeWide` strictly refines `AgreeCoarse`. -/
+theorem widening_refines_separates {U : Type u} {AgreeCoarse AgreeWide : U → U → Prop}
+    {PropU : U → Prop}
+    (hRefines : ∀ x y, AgreeWide x y → AgreeCoarse x y)
+    {u₁ u₂ : U} (hCoarse : AgreeCoarse u₁ u₂) (hYes : PropU u₁) (hNo : ¬ PropU u₂)
+    (hWide : ∃ cert : U → Prop, Respects AgreeWide cert ∧ ∀ u, cert u ↔ PropU u) :
+    (∀ cert : U → Prop, Respects AgreeCoarse cert → Respects AgreeWide cert) ∧
+    (¬ ∃ cert : U → Prop, Respects AgreeCoarse cert ∧ ∀ u, cert u ↔ PropU u) ∧
+    (¬ AgreeWide u₁ u₂) ∧
+    (∃ x y, AgreeCoarse x y ∧ ¬ AgreeWide x y) :=
+  have hModal := _root_.Becoming.Kernel.Modal.widening_refines_separates hRefines hCoarse hYes hNo
+    (match hWide with
+     | ⟨cert, hResp, hEq⟩ =>
+         ⟨cert, _root_.Becoming.Kernel.Modal.closed_iff_respects.mpr hResp, hEq⟩)
+  ⟨fun cert hC =>
+     _root_.Becoming.Kernel.Modal.closed_iff_respects.mp
+       (hModal.1 cert (_root_.Becoming.Kernel.Modal.closed_iff_respects.mpr hC)),
+   fun ⟨cert, hC, hEq⟩ =>
+     hModal.2.1 ⟨cert, _root_.Becoming.Kernel.Modal.closed_iff_respects.mpr hC, hEq⟩,
+   hModal.2.2.1,
+   hModal.2.2.2⟩
 
 /-! ## Deterministic Maps, Operational Maps, Contextual Summaries & Parameter Independence (`L0`) -/
 
@@ -369,6 +405,11 @@ def AdmissibleMap.comp {S : Type u} {T : Type v} {W : Type w}
     (g : AdmissibleMap T W) (f : AdmissibleMap S T) : AdmissibleMap S W :=
   ⟨fun s => g.apply (f.apply s)⟩
 
+/-- View a `Becoming.AdmissibleMap` as a `Becoming.Kernel.Modal.AdmissibleMap`. -/
+def AdmissibleMap.toKernelMap {S : Type u} {T : Type v}
+    (f : AdmissibleMap S T) : _root_.Becoming.Kernel.Modal.AdmissibleMap S T :=
+  ⟨f.apply⟩
+
 /-- Contextual indistinguishability across a family of predicates `live : C → S → Prop`. -/
 def ContextEq {C : Type u} {S : Type v} (live : C → S → Prop) (s t : S) : Prop :=
   ∀ c, live c s ↔ live c t
@@ -385,9 +426,7 @@ def ExactSummary {C : Type u} {S : Type v} {Q : Type w}
 /-- Contextual equivalence `ContextEq live` forms a grammar equivalence class (`«类»`). -/
 theorem contextEq_is_grammar_class {C : Type u} {S : Type v} (live : C → S → Prop) :
     «类» (ContextEq live) :=
-  { refl := fun _ _ => ⟨fun h => h, fun h => h⟩
-    symm := fun h c => ⟨fun hc => (h c).mpr hc, fun hc => (h c).mp hc⟩
-    trans := fun h1 h2 c => ⟨fun hc => (h2 c).mp ((h1 c).mp hc), fun hc => (h1 c).mpr ((h2 c).mpr hc)⟩ }
+  _root_.Becoming.Kernel.Modal.contextEq_is_grammar_class live
 
 /-- **Zero-Axiom Contextual Summary Factorization (`exactSummary_iff_fibers`):**
 `q : S → Q` admits a pointwise-exact decoder across all contexts `c : C` iff `q`-fibers preserve
@@ -396,14 +435,7 @@ theorem contextEq_is_grammar_class {C : Type u} {S : Type v} (live : C → S →
 theorem exactSummary_iff_fibers {C : Type u} {S : Type v} {Q : Type w}
     (live : C → S → Prop) (q : S → Q) :
     ExactSummary live q ↔ ∀ s t, q s = q t → ContextEq live s t :=
-  ⟨fun ⟨_, hDec⟩ s t hEq c =>
-     ⟨fun hs => (hDec c t).mp (hEq ▸ (hDec c s).mpr hs),
-      fun ht => (hDec c s).mp (hEq.symm ▸ (hDec c t).mpr ht)⟩,
-   fun hFib =>
-     ⟨fun c z => ∃ s, q s = z ∧ live c s,
-      fun c s =>
-        ⟨fun ⟨s', hEq, hLive⟩ => (hFib s' s hEq c).mp hLive,
-         fun hs => ⟨s, rfl, hs⟩⟩⟩⟩
+  _root_.Becoming.Kernel.Modal.exactSummary_iff_fibers live q
 
 /-- Universal parameter independence (`L0` firewall primitive): a law `law : D → V → Prop` does not
 vary with the parameter `v : V`. -/
@@ -413,14 +445,14 @@ def ParamIndependent {D : Type u} {V : Type v} (law : D → V → Prop) : Prop :
 /-- Any predicate over `D` alone is independent of every parameter type `V`. -/
 theorem paramIndependent_of_dynamics {D : Type u} {V : Type v} (law : D → Prop) :
     ParamIndependent (fun d (_ : V) => law d) :=
-  fun _ _ _ holds => holds
+  _root_.Becoming.Kernel.Modal.paramIndep_of_dynamics law
 
 /-- Any parameter-independent law holding at `(d, v)` admits every rival parameter `v₀` violating `Target`. -/
 theorem ParamIndependent.admits_rival {D : Type u} {V : Type v} {law : D → V → Prop}
     (ind : ParamIndependent law) {Target : V → Prop} {d : D} {v : V}
     (holds : law d v) {v₀ : V} (fails : ¬ Target v₀) :
     law d v₀ ∧ ¬ Target v₀ :=
-  ⟨ind d v v₀ holds, fails⟩
+  _root_.Becoming.Kernel.Modal.ParamIndep.admits_rival ind holds fails
 
 /-- Universal `not_entails`: if `law` is independent of `V` and some `v₀` violates `Target`, then any
 `law` entailing `Target` holds of no `d` at any `v`. -/
@@ -429,7 +461,7 @@ theorem ParamIndependent.not_entails {D : Type u} {V : Type v} {law : D → V �
     (entails : ∀ d v, law d v → Target v)
     {v₀ : V} (fails : ¬ Target v₀) {d : D} {v : V} :
     ¬ law d v :=
-  fun holds => fails (entails d v₀ (ind d v v₀ holds))
+  _root_.Becoming.Kernel.Modal.ParamIndep.not_entails ind entails fails
 
 /-- Instance-dependent `not_entails` for `Target : D → V → Prop`. -/
 theorem ParamIndependent.not_entails_dep {D : Type u} {V : Type v} {law : D → V → Prop}
@@ -437,28 +469,27 @@ theorem ParamIndependent.not_entails_dep {D : Type u} {V : Type v} {law : D → 
     (entails : ∀ d v, law d v → Target d v)
     {d : D} {v₀ : V} (fails : ¬ Target d v₀) {v : V} :
     ¬ law d v :=
-  fun holds => fails (entails d v₀ (ind d v v₀ holds))
+  _root_.Becoming.Kernel.Modal.ParamIndep.not_entails_dep ind entails fails
 
 /-- Refutation form: no satisfiable parameter-independent law entails `Target` when a counter-parameter exists. -/
 theorem ParamIndependent.cannot_entail {D : Type u} {V : Type v} {law : D → V → Prop}
     (ind : ParamIndependent law) {Target : V → Prop}
     {d : D} {v : V} (holds : law d v) {v₀ : V} (fails : ¬ Target v₀) :
     ¬ (∀ d' v', law d' v' → Target v') :=
-  fun entails => ind.not_entails entails fails holds
+  _root_.Becoming.Kernel.Modal.ParamIndep.cannot_entail ind holds fails
 
 /-- Instance-dependent refutation form for `Target : D → V → Prop`. -/
 theorem ParamIndependent.cannot_entail_dep {D : Type u} {V : Type v} {law : D → V → Prop}
     (ind : ParamIndependent law) {Target : D → V → Prop}
     {d : D} {v : V} (holds : law d v) {v₀ : V} (fails : ¬ Target d v₀) :
     ¬ (∀ d' v', law d' v' → Target d' v') :=
-  fun entails => ind.not_entails_dep entails fails holds
+  _root_.Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep ind holds fails
 
 /-- Sharp holding-witness biconditional: a satisfiable `V`-independent law entails `Target` iff `∀ v', Target v'`. -/
 theorem ParamIndependent.entails_iff_universal {D : Type u} {V : Type v} {law : D → V → Prop}
     (ind : ParamIndependent law) {Target : V → Prop} {d : D} {v : V} (holds : law d v) :
     (∀ d' v', law d' v' → Target v') ↔ ∀ v', Target v' :=
-  ⟨fun entails v' => entails d v' (ind d v v' holds),
-   fun univ _ v' _ => univ v'⟩
+  _root_.Becoming.Kernel.Modal.ParamIndep.entails_iff_universal ind holds
 
 /-! ## Observation-Prefix Lockstep & Constructive Complementary Resolution (`L0`, `0` Axioms) -/
 

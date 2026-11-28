@@ -1,0 +1,51 @@
+ENV_CONST	OperationalSpace.DonskerVaradhan.isSimplexDist_of_isFullSupportPrior	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.tendsto_riskSensitiveValue_atTop	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.tiltedLaw	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.interpolation_strict_witness	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.le_foldExtMin_of_all._f	[]	false	false	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.le_riskSensitiveValue_of_mem	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.riskSensitiveValue_le_sup._simp_1_4	[propext]	false	false	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.nonempty_of_isFullSupportPrior	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.IsSimplexDist	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.FreeEnergy.divergence.eq_1	[propext, Classical.choice, Quot.sound]	false	false	true
+ENV_CONST	OperationalSpace.DonskerVaradhan.partitionFn_zero	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.hasDerivAt_log_partitionFn_zero	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.partitionFn.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.donsker_varadhan_isLUB	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.riskSensitiveValue_le_sup._simp_1_6	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.IsFullSupportPrior	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.riskSensitiveValue_le_sup._simp_1_5	[propext]	false	false	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.tiltedLaw_pos	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.dv_atTop_min_act_recovers_totalBurden	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.riskSensitiveValue	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.riskSensitiveValue_mono_theta	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.le_foldExtMin_of_all.match_1_1	[]	false	false	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.partitionFn_pos	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.sum_tiltedLaw	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.riskSensitiveValue_le_sup._simp_1_3	[propext]	false	false	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.foldExtMin_eq_fin_inf'	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.nonempty_of_isSimplexDist	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.hasDerivAt_partitionFn_zero	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.riskSensitiveValue_le_sup._simp_1_2	[propext]	false	false	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.dvObjective_le_riskSensitiveValue	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.riskSensitiveValue.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.donsker_varadhan_sSup	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.riskSensitiveValue_le_sup	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.partitionFn	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.riskSensitiveValue_sandwich_sup	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.dvObjective_tiltedLaw	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.tiltedLaw_isFullSupportPrior	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.expected_le_riskSensitiveValue	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.tendsto_finset_inf'	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.dvObjective_eq_riskSensitiveValue_iff	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.tendsto_riskSensitiveValue_zero_right	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.tiltedLaw_isSimplexDist	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.dv_at_one_recovers_freeEnergy	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.foldExtMax_eq_fin_sup'	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.le_foldExtMin_of_all	[]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.listToFinset_nonempty	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.dv_gap_eq_kl	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.dvObjective	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.riskSensitiveValue_le_sup._simp_1_7	[propext]	false	false	false
+ENV_CONST	OperationalSpace.DonskerVaradhan.riskSensitiveValue_le_sup._simp_1_1	[propext]	false	false	false
+ENV_AUDIT_DONE COUNT=50

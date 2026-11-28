@@ -1,4 +1,5 @@
 import Becoming.Prelude
+import Becoming.Kernel.Modal
 
 /-!
 # Universal Evaluative Independence, Coupled Value Dynamics, and the Six-Rung Scope Preorder (`Becoming.EvaluativeIndependence`)
@@ -99,14 +100,14 @@ def Independent {D : Type u} {V : Type v} (law : D → V → Prop) : Prop :=
 /-- Any predicate over `D` alone is trivially independent of any evaluative parameter `V`. -/
 theorem independent_of_dynamics {D : Type u} {V : Type v} (law : D → Prop) :
     Independent (fun d (_ : V) => law d) :=
-  fun _ _ _ holds => holds
+  _root_.Becoming.Kernel.Modal.paramIndep_of_dynamics law
 
 /-- Any parameter-independent law holding at `d` admits every rival parameter `v₀` violating `Target`. -/
 theorem Independent.admits_rival {D : Type u} {V : Type v} {law : D → V → Prop}
     (ind : Independent law) {Target : V → Prop} {d : D} {v : V}
     (holds : law d v) {v₀ : V} (fails : ¬ Target v₀) :
     law d v₀ ∧ ¬ Target v₀ :=
-  ⟨ind d v v₀ holds, fails⟩
+  _root_.Becoming.Kernel.Modal.ParamIndep.admits_rival ind holds fails
 
 /-- Universal `not_entails`: if `law` is independent of `V` and there exists a rival `v₀` violating
     `Target`, then any `law` entailing `Target` holds of no `d : D` at any `v : V`. -/
@@ -115,7 +116,7 @@ theorem Independent.not_entails {D : Type u} {V : Type v} {law : D → V → Pro
     (entails : ∀ d v, law d v → Target v)
     {v₀ : V} (fails : ¬ Target v₀) {d : D} {v : V} :
     ¬ law d v :=
-  fun holds => fails (entails d v₀ (ind d v v₀ holds))
+  _root_.Becoming.Kernel.Modal.ParamIndep.not_entails ind entails fails
 
 /-- Instance-dependent `not_entails`: for `Target : D → V → Prop`, if `law` is independent of `V`
     and `Target d v₀` fails at instance `d`, then no `law` entailing `Target` can hold at `(d, v)`. -/
@@ -124,7 +125,7 @@ theorem Independent.not_entails_dep {D : Type u} {V : Type v} {law : D → V →
     (entails : ∀ d v, law d v → Target d v)
     {d : D} {v₀ : V} (fails : ¬ Target d v₀) {v : V} :
     ¬ law d v :=
-  fun holds => fails (entails d v₀ (ind d v v₀ holds))
+  _root_.Becoming.Kernel.Modal.ParamIndep.not_entails_dep ind entails fails
 
 /-- Refutation form: no satisfiable parameter-independent law entails `Target` whenever a counter-parameter
     `v₀` exists. -/
@@ -132,7 +133,7 @@ theorem Independent.cannot_entail {D : Type u} {V : Type v} {law : D → V → P
     (ind : Independent law) {Target : V → Prop}
     {d : D} {v : V} (holds : law d v) {v₀ : V} (fails : ¬ Target v₀) :
     ¬ (∀ d' v', law d' v' → Target v') :=
-  fun entails => ind.not_entails entails fails holds
+  _root_.Becoming.Kernel.Modal.ParamIndep.cannot_entail ind holds fails
 
 /-- Instance-dependent refutation form: if `law d v` holds and `¬ Target d v₀`, then `law` cannot
     entail `Target d' v'` across all `(d', v')`. -/
@@ -140,7 +141,7 @@ theorem Independent.cannot_entail_dep {D : Type u} {V : Type v} {law : D → V �
     (ind : Independent law) {Target : D → V → Prop}
     {d : D} {v : V} (holds : law d v) {v₀ : V} (fails : ¬ Target d v₀) :
     ¬ (∀ d' v', law d' v' → Target d' v') :=
-  fun entails => ind.not_entails_dep entails fails holds
+  _root_.Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep ind holds fails
 
 /-- Sharp global holding-witness biconditional (`Target : V → Prop`): when `law` is independent
     of `V` AND satisfied by a witness `(d, v)`, `law` entails `Target` across all `(d', v')` iff
@@ -148,8 +149,7 @@ theorem Independent.cannot_entail_dep {D : Type u} {V : Type v} {law : D → V �
 theorem Independent.entails_iff_universal {D : Type u} {V : Type v} {law : D → V → Prop}
     (ind : Independent law) {Target : V → Prop} {d : D} {v : V} (holds : law d v) :
     (∀ d' v', law d' v' → Target v') ↔ ∀ v', Target v' :=
-  ⟨fun entails v' => entails d v' (ind d v v' holds),
-   fun univ _ v' _ => univ v'⟩
+  _root_.Becoming.Kernel.Modal.ParamIndep.entails_iff_universal ind holds
 
 /-- Sharp fixed-instance biconditional (`Target : D → V → Prop`): when `law` is independent of
     `V` and holds at `(d, v)`, `law d` entails `Target d` iff `∀ v', Target d v'`. -/
@@ -157,8 +157,7 @@ theorem Independent.entails_iff_universal_at_dep {D : Type u} {V : Type v}
     {law : D → V → Prop} (ind : Independent law) {Target : D → V → Prop}
     {d : D} {v : V} (holds : law d v) :
     (∀ v', law d v' → Target d v') ↔ ∀ v', Target d v' :=
-  ⟨fun entails v' => entails v' (ind d v v' holds),
-   fun univ v' _ => univ v'⟩
+  _root_.Becoming.Kernel.Modal.ParamIndep.entails_iff_universal_at_dep ind holds
 
 /-- Help-irrelevance (generalizing `RoutesToC`): beside a `V`-independent helper holding at `d`,
     any premise `premise : V → Prop` that entails `Target` together with `help d` already implies
@@ -168,7 +167,7 @@ theorem Independent.implies_target {D : Type u} {V : Type v} {help : D → V →
     (entails : ∀ v, premise v → help d v → Target v)
     {v₀ : V} (holds : help d v₀) {v : V} (given : premise v) :
     Target v :=
-  entails v given (ind d v₀ v holds)
+  _root_.Becoming.Kernel.Modal.ParamIndep.implies_target ind entails holds given
 
 /-- No premise met by some `v` violating `Target` can entail `Target` even with `V`-independent help. -/
 theorem Independent.not_strictly_weaker {D : Type u} {V : Type v} {help : D → V → Prop}
@@ -176,7 +175,7 @@ theorem Independent.not_strictly_weaker {D : Type u} {V : Type v} {help : D → 
     (entails : ∀ v, premise v → help d v → Target v)
     {v₀ : V} (holds : help d v₀) :
     ¬ ∃ v, premise v ∧ ¬ Target v :=
-  fun ⟨_, given, fails⟩ => fails (ind.implies_target entails holds given)
+  _root_.Becoming.Kernel.Modal.ParamIndep.not_strictly_weaker ind entails holds
 
 /-- Any premise implied by `Target` that entails `Target` beside `V`-independent help is equivalent
     to `Target`. -/
@@ -185,7 +184,7 @@ theorem Independent.iff_of_weaker {D : Type u} {V : Type v} {help : D → V → 
     (entails : ∀ v, premise v → help d v → Target v)
     {v₀ : V} (holds : help d v₀) (weaker : ∀ v, Target v → premise v) (v : V) :
     premise v ↔ Target v :=
-  ⟨ind.implies_target entails holds, weaker v⟩
+  _root_.Becoming.Kernel.Modal.ParamIndep.iff_of_weaker ind entails holds weaker v
 
 /-! ### Five Named Semantic Necessity Countermodels (Verified by the Lean Kernel) -/
 

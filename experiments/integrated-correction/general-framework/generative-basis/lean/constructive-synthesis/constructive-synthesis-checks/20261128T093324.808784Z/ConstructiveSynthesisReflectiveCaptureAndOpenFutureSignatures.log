@@ -1,0 +1,469 @@
+@ConstructiveSynthesis.ReflectiveCapture.readsShare_memoryless_equiv : ∀ {S : Type u_1} {R : Type u_2}
+  {P : Becoming.Ideals.Preorder S} {M : Becoming.Ideals.Preorder R} {h : S → R → R},
+  Becoming.RuleCapture.ReadsShare P M h → ∀ (x : S) (g g' : R), M.Equiv (h x g) (h x g')
+@ConstructiveSynthesis.ReflectiveCapture.readsShare_implies_stateful : ∀ {S : Type u_1} {R : Type u_2}
+  {P : Becoming.Ideals.Preorder S} {M : Becoming.Ideals.Preorder R} {h : S → R → R},
+  Becoming.RuleCapture.ReadsShare P M h → ConstructiveSynthesis.ReflectiveCapture.StatefulReadsShare P M h
+@ConstructiveSynthesis.ReflectiveCapture.StatefulReadsShare.reverse : ∀ {S : Type u_1} {R : Type u_2}
+  {P : Becoming.Ideals.Preorder S} {M : Becoming.Ideals.Preorder R} {h : S → R → R},
+  ConstructiveSynthesis.ReflectiveCapture.StatefulReadsShare P M h →
+    ConstructiveSynthesis.ReflectiveCapture.StatefulReadsShare (Becoming.RuleCapture.reverse P)
+      (Becoming.RuleCapture.reverse M) h
+ConstructiveSynthesis.ReflectiveCapture.stateful_strictly_weaker_witness : (ConstructiveSynthesis.ReflectiveCapture.StatefulReadsShare
+    ConstructiveSynthesis.ReflectiveCapture.natPreorder ConstructiveSynthesis.ReflectiveCapture.natPreorder fun x g =>
+    x + g) ∧
+  ¬Becoming.RuleCapture.ReadsShare ConstructiveSynthesis.ReflectiveCapture.natPreorder
+      ConstructiveSynthesis.ReflectiveCapture.natPreorder fun x g => x + g
+@ConstructiveSynthesis.ReflectiveCapture.stateful_turn_locked : ∀ {S : Type u_1} {R : Type u_2}
+  {P : Becoming.Ideals.Preorder S} {M : Becoming.Ideals.Preorder R} {favours : R → Prop} {f : S → R → S}
+  {h : S → R → R},
+  Becoming.RuleCapture.Raises P favours f →
+    ConstructiveSynthesis.ReflectiveCapture.StatefulReadsShare P M h →
+      (∀ {g g' : R}, M.le g g' → favours g → favours g') →
+        ∀ (b : Bool) (p : S × R),
+          Becoming.RuleCapture.Locked M favours h p →
+            Becoming.RuleCapture.Locked M favours h (Becoming.Pace.turn f h b p) ∧
+              P.le p.fst (Becoming.Pace.turn f h b p).fst ∧ M.le p.snd (Becoming.Pace.turn f h b p).snd
+@ConstructiveSynthesis.ReflectiveCapture.stateful_locked_stays : ∀ {S : Type u_1} {R : Type u_2}
+  {P : Becoming.Ideals.Preorder S} {M : Becoming.Ideals.Preorder R} {favours : R → Prop} {f : S → R → S} {h : S → R → R}
+  {reads : Nat → Bool},
+  Becoming.RuleCapture.Raises P favours f →
+    ConstructiveSynthesis.ReflectiveCapture.StatefulReadsShare P M h →
+      (∀ {g g' : R}, M.le g g' → favours g → favours g') →
+        ∀ {c : S × R} {t : Nat},
+          Becoming.RuleCapture.Locked M favours h (Becoming.Pace.paced f h reads c t) →
+            ∀ (k : Nat), Becoming.RuleCapture.Locked M favours h (Becoming.Pace.paced f h reads c (t + k))
+@ConstructiveSynthesis.ReflectiveCapture.stateful_locked_rises : ∀ {S : Type u_1} {R : Type u_2}
+  {P : Becoming.Ideals.Preorder S} {M : Becoming.Ideals.Preorder R} {favours : R → Prop} {f : S → R → S} {h : S → R → R}
+  {reads : Nat → Bool},
+  Becoming.RuleCapture.Raises P favours f →
+    ConstructiveSynthesis.ReflectiveCapture.StatefulReadsShare P M h →
+      (∀ {g g' : R}, M.le g g' → favours g → favours g') →
+        ∀ {c : S × R} {t : Nat},
+          Becoming.RuleCapture.Locked M favours h (Becoming.Pace.paced f h reads c t) →
+            ∀ (k : Nat),
+              P.le (Becoming.Pace.paced f h reads c (t + k)).fst (Becoming.Pace.paced f h reads c (t + k + 1)).fst ∧
+                M.le (Becoming.Pace.paced f h reads c (t + k)).snd (Becoming.Pace.paced f h reads c (t + k + 1)).snd
+@ConstructiveSynthesis.ReflectiveCapture.stateful_locked_not_below : ∀ {S : Type u_1} {R : Type u_2}
+  {P : Becoming.Ideals.Preorder S} {M : Becoming.Ideals.Preorder R} {favours : R → Prop} {f : S → R → S} {h : S → R → R}
+  {reads : Nat → Bool},
+  Becoming.RuleCapture.Raises P favours f →
+    ConstructiveSynthesis.ReflectiveCapture.StatefulReadsShare P M h →
+      (∀ {g g' : R}, M.le g g' → favours g → favours g') →
+        ∀ {c : S × R} {t : Nat},
+          Becoming.RuleCapture.Locked M favours h (Becoming.Pace.paced f h reads c t) →
+            ∀ (k : Nat),
+              P.le (Becoming.Pace.paced f h reads c t).fst (Becoming.Pace.paced f h reads c (t + k)).fst ∧
+                M.le (Becoming.Pace.paced f h reads c t).snd (Becoming.Pace.paced f h reads c (t + k)).snd
+@ConstructiveSynthesis.ReflectiveCapture.stateful_order_kept : ∀ {S : Type u_1} {R : Type u_2}
+  {P : Becoming.Ideals.Preorder S} {M : Becoming.Ideals.Preorder R} {f : S → R → S} {h : S → R → R}
+  {reads : Nat → Bool},
+  (∀ (x y : S) (g g' : R), P.le x y → M.le g g' → P.le (f x g) (f y g')) →
+    ConstructiveSynthesis.ReflectiveCapture.StatefulReadsShare P M h →
+      ∀ {c c' : S × R},
+        P.le c.fst c'.fst →
+          M.le c.snd c'.snd →
+            ∀ (t : Nat),
+              P.le (Becoming.Pace.paced f h reads c t).fst (Becoming.Pace.paced f h reads c' t).fst ∧
+                M.le (Becoming.Pace.paced f h reads c t).snd (Becoming.Pace.paced f h reads c' t).snd
+@ConstructiveSynthesis.ReflectiveCapture.stateful_upward_perturbation_stays_above : ∀ {S : Type u_1} {R : Type u_2}
+  {P : Becoming.Ideals.Preorder S} {M : Becoming.Ideals.Preorder R} {favours : R → Prop} {f : S → R → S} {h : S → R → R}
+  {reads : Nat → Bool},
+  Becoming.RuleCapture.Raises P favours f →
+    (∀ (x y : S) (g g' : R), P.le x y → M.le g g' → P.le (f x g) (f y g')) →
+      ConstructiveSynthesis.ReflectiveCapture.StatefulReadsShare P M h →
+        (∀ {g g' : R}, M.le g g' → favours g → favours g') →
+          ∀ {x : S} {g g' : R},
+            Becoming.RuleCapture.Locked M favours h (x, g) →
+              M.le g g' →
+                ∀ (t : Nat),
+                  P.le x (Becoming.Pace.paced f h reads (x, g') t).fst ∧
+                    M.le g (Becoming.Pace.paced f h reads (x, g') t).snd
+ConstructiveSynthesis.ReflectiveCapture.stateful_downward_perturbation_not_reabsorbed : have f := fun x x_1 => x;
+have h := fun x g => x + g;
+have fav := fun g => 1 ≤ g;
+have reads := fun x => true;
+Becoming.RuleCapture.Raises ConstructiveSynthesis.ReflectiveCapture.natPreorder fav f ∧
+  ConstructiveSynthesis.ReflectiveCapture.StatefulReadsShare ConstructiveSynthesis.ReflectiveCapture.natPreorder
+      ConstructiveSynthesis.ReflectiveCapture.natPreorder h ∧
+    Becoming.RuleCapture.Locked ConstructiveSynthesis.ReflectiveCapture.natPreorder fav h (0, 10) ∧
+      fav 1 ∧ ¬ConstructiveSynthesis.ReflectiveCapture.natPreorder.le 10 (Becoming.Pace.paced f h reads (0, 1) 1).snd
+@ConstructiveSynthesis.ReflectiveCapture.ClosedLoopIndist.of_respects : ∀ {X : Type u_1} {Q : Type u_2} {R : Type u_3}
+  {Rec : Type u_4} {L : ConstructiveSynthesis.ReflectiveCapture.ReflectiveLoop X Q R Rec} {q : X → Q} {x₁ x₂ : X}
+  {g : R},
+  q x₁ = q x₂ →
+    ConstructiveSynthesis.ReflectiveCapture.RespectsObs L q →
+      ConstructiveSynthesis.ReflectiveCapture.ClosedLoopIndist L q x₁ x₂ g
+@ConstructiveSynthesis.ReflectiveCapture.self_blinding_coarsening_irreversible : ∀ {X : Type u_1} {Q : Type u_2}
+  {R : Type u_3} {Rec : Type u_4} (L : ConstructiveSynthesis.ReflectiveCapture.ReflectiveLoop X Q R Rec),
+  (∀ (q : X → Q) (g : R), ConstructiveSynthesis.ReflectiveCapture.FactorsThroughCurrent L q g) →
+    ∀ (x₀ : X) (q₀ : X → Q) (g₀ : R) (t k : Nat),
+      ∃ H, ∀ (x : X), (L.run x₀ q₀ g₀ (t + k)).obs x = H ((L.run x₀ q₀ g₀ t).obs x)
+@ConstructiveSynthesis.ReflectiveCapture.self_blinding_merges_stay_merged : ∀ {X : Type u_1} {Q : Type u_2}
+  {R : Type u_3} {Rec : Type u_4} (L : ConstructiveSynthesis.ReflectiveCapture.ReflectiveLoop X Q R Rec),
+  (∀ (q : X → Q) (g : R), ConstructiveSynthesis.ReflectiveCapture.FactorsThroughCurrent L q g) →
+    ∀ (x₀ : X) (q₀ : X → Q) (g₀ : R) {t : Nat} {y₁ y₂ : X},
+      (L.run x₀ q₀ g₀ t).obs y₁ = (L.run x₀ q₀ g₀ t).obs y₂ →
+        ∀ (k : Nat), (L.run x₀ q₀ g₀ (t + k)).obs y₁ = (L.run x₀ q₀ g₀ (t + k)).obs y₂
+@ConstructiveSynthesis.ReflectiveCapture.self_blinding_trap_core : ∀ {X : Type u_1} {Q : Type u_2} {R : Type u_3}
+  {Rec : Type u_4} (L : ConstructiveSynthesis.ReflectiveCapture.ReflectiveLoop X Q R Rec) {q₀ : X → Q} {x₁ x₂ : X}
+  {g₀ : R},
+  ConstructiveSynthesis.ReflectiveCapture.ClosedLoopIndist L q₀ x₁ x₂ g₀ →
+    ∀ (t : Nat),
+      q₀ (L.run x₁ q₀ g₀ t).state = q₀ (L.run x₂ q₀ g₀ t).state ∧
+        (L.run x₁ q₀ g₀ t).obs = (L.run x₂ q₀ g₀ t).obs ∧ (L.run x₁ q₀ g₀ t).rule = (L.run x₂ q₀ g₀ t).rule
+@ConstructiveSynthesis.ReflectiveCapture.self_blinding_trap_persists : ∀ {X : Type u_1} {Q : Type u_2} {R : Type u_3}
+  {Rec : Type u_4} (L : ConstructiveSynthesis.ReflectiveCapture.ReflectiveLoop X Q R Rec),
+  (∀ (q : X → Q) (g : R), ConstructiveSynthesis.ReflectiveCapture.FactorsThroughCurrent L q g) →
+    ∀ {q₀ : X → Q} {x₁ x₂ : X} {g₀ : R},
+      ConstructiveSynthesis.ReflectiveCapture.ClosedLoopIndist L q₀ x₁ x₂ g₀ →
+        ∀ (t : Nat),
+          (L.run x₁ q₀ g₀ t).obs = (L.run x₂ q₀ g₀ t).obs ∧
+            (L.run x₁ q₀ g₀ t).obs (L.run x₁ q₀ g₀ t).state = (L.run x₂ q₀ g₀ t).obs (L.run x₂ q₀ g₀ t).state ∧
+              (L.run x₁ q₀ g₀ t).rule = (L.run x₂ q₀ g₀ t).rule ∧ L.receiptAt x₁ q₀ g₀ t = L.receiptAt x₂ q₀ g₀ t
+ConstructiveSynthesis.ReflectiveCapture.selfBlindingWitnessLoop_factors : ∀ (q : Nat × Nat → Nat) (g : Nat),
+  ConstructiveSynthesis.ReflectiveCapture.FactorsThroughCurrent
+    ConstructiveSynthesis.ReflectiveCapture.selfBlindingWitnessLoop q g
+ConstructiveSynthesis.ReflectiveCapture.witness_surviving_substrate : ∀ (t : Nat),
+  (ConstructiveSynthesis.ReflectiveCapture.selfBlindingWitnessLoop.run (2, 5) Prod.fst 1 t).state.snd = 5
+ConstructiveSynthesis.ReflectiveCapture.witness_draining_substrate_zero : ∀ (k : Nat),
+  (ConstructiveSynthesis.ReflectiveCapture.selfBlindingWitnessLoop.run (2, 3) Prod.fst 1 (3 + k)).state.snd = 0
+ConstructiveSynthesis.ReflectiveCapture.witness_blind_from_three : ∀ (k : Nat) (x : Nat × Nat),
+  (ConstructiveSynthesis.ReflectiveCapture.selfBlindingWitnessLoop.run (2, 5) Prod.fst 1 (3 + k)).obs x = 0
+ConstructiveSynthesis.ReflectiveCapture.self_blinding_concrete_witness : (∀ (t : Nat),
+    0 < (ConstructiveSynthesis.ReflectiveCapture.selfBlindingWitnessLoop.run (2, 5) Prod.fst 1 t).state.snd) ∧
+  (∀ (k : Nat),
+      (ConstructiveSynthesis.ReflectiveCapture.selfBlindingWitnessLoop.run (2, 3) Prod.fst 1 (3 + k)).state.snd = 0) ∧
+    (∀ (t : Nat),
+        (ConstructiveSynthesis.ReflectiveCapture.selfBlindingWitnessLoop.run (2, 5) Prod.fst 1 t).obs
+              (ConstructiveSynthesis.ReflectiveCapture.selfBlindingWitnessLoop.run (2, 5) Prod.fst 1 t).state =
+            (ConstructiveSynthesis.ReflectiveCapture.selfBlindingWitnessLoop.run (2, 3) Prod.fst 1 t).obs
+              (ConstructiveSynthesis.ReflectiveCapture.selfBlindingWitnessLoop.run (2, 3) Prod.fst 1 t).state ∧
+          (ConstructiveSynthesis.ReflectiveCapture.selfBlindingWitnessLoop.run (2, 5) Prod.fst 1 t).rule =
+              (ConstructiveSynthesis.ReflectiveCapture.selfBlindingWitnessLoop.run (2, 3) Prod.fst 1 t).rule ∧
+            ConstructiveSynthesis.ReflectiveCapture.selfBlindingWitnessLoop.receiptAt (2, 5) Prod.fst 1 t =
+              ConstructiveSynthesis.ReflectiveCapture.selfBlindingWitnessLoop.receiptAt (2, 3) Prod.fst 1 t) ∧
+      ∀ (k : Nat) (x : Nat × Nat),
+        (ConstructiveSynthesis.ReflectiveCapture.selfBlindingWitnessLoop.run (2, 5) Prod.fst 1 (3 + k)).obs x = 0
+@ConstructiveSynthesis.ReflectiveCapture.ReflectiveLoop.run_add : ∀ {X : Type u_1} {Q : Type u_2} {R : Type u_3}
+  {Rec : Type u_4} (L : ConstructiveSynthesis.ReflectiveCapture.ReflectiveLoop X Q R Rec) (x₀ : X) (q₀ : X → Q) (g₀ : R)
+  (t k : Nat), L.run x₀ q₀ g₀ (t + k) = L.run (L.run x₀ q₀ g₀ t).state (L.run x₀ q₀ g₀ t).obs (L.run x₀ q₀ g₀ t).rule k
+@ConstructiveSynthesis.ReflectiveCapture.self_blinding_trap_after_coarsening : ∀ {X : Type u_1} {Q : Type u_2}
+  {R : Type u_3} {Rec : Type u_4} (L : ConstructiveSynthesis.ReflectiveCapture.ReflectiveLoop X Q R Rec),
+  (∀ (q : X → Q) (g : R), ConstructiveSynthesis.ReflectiveCapture.FactorsThroughCurrent L q g) →
+    ∀ {q₀ : X → Q} {x₁ x₂ : X} {g₀ : R} {t₀ : Nat},
+      (L.run x₁ q₀ g₀ t₀).obs = (L.run x₂ q₀ g₀ t₀).obs →
+        (L.run x₁ q₀ g₀ t₀).rule = (L.run x₂ q₀ g₀ t₀).rule →
+          ConstructiveSynthesis.ReflectiveCapture.ClosedLoopIndist L (L.run x₁ q₀ g₀ t₀).obs (L.run x₁ q₀ g₀ t₀).state
+              (L.run x₂ q₀ g₀ t₀).state (L.run x₁ q₀ g₀ t₀).rule →
+            ∀ (k : Nat),
+              (L.run x₁ q₀ g₀ (t₀ + k)).obs = (L.run x₂ q₀ g₀ (t₀ + k)).obs ∧
+                (L.run x₁ q₀ g₀ (t₀ + k)).obs (L.run x₁ q₀ g₀ (t₀ + k)).state =
+                    (L.run x₂ q₀ g₀ (t₀ + k)).obs (L.run x₂ q₀ g₀ (t₀ + k)).state ∧
+                  (L.run x₁ q₀ g₀ (t₀ + k)).rule = (L.run x₂ q₀ g₀ (t₀ + k)).rule ∧
+                    L.receiptAt x₁ q₀ g₀ (t₀ + k) = L.receiptAt x₂ q₀ g₀ (t₀ + k) ∧
+                      L.obsReceiptAt x₁ q₀ g₀ (t₀ + k) = L.obsReceiptAt x₂ q₀ g₀ (t₀ + k)
+ConstructiveSynthesis.ReflectiveCapture.activeSelfBlindingLoop_factors : ∀ (q : Nat × Nat → Nat × Nat) (g : Nat),
+  ConstructiveSynthesis.ReflectiveCapture.FactorsThroughCurrent
+    ConstructiveSynthesis.ReflectiveCapture.activeSelfBlindingLoop q g
+ConstructiveSynthesis.ReflectiveCapture.active_surviving_substrate : ∀ (t : Nat),
+  (ConstructiveSynthesis.ReflectiveCapture.activeSelfBlindingLoop.run (2, 5)
+          ConstructiveSynthesis.ReflectiveCapture.fullObs 1 t).state.snd =
+    5
+ConstructiveSynthesis.ReflectiveCapture.active_draining_substrate_zero : ∀ (k : Nat),
+  (ConstructiveSynthesis.ReflectiveCapture.activeSelfBlindingLoop.run (2, 3)
+          ConstructiveSynthesis.ReflectiveCapture.fullObs 1 (3 + k)).state.snd =
+    0
+ConstructiveSynthesis.ReflectiveCapture.active_self_blinding_rewrite_witness : have q₀ :=
+  ConstructiveSynthesis.ReflectiveCapture.fullObs;
+have r₁ := ConstructiveSynthesis.ReflectiveCapture.activeSelfBlindingLoop.run (2, 5) q₀ 1;
+have r₂ := ConstructiveSynthesis.ReflectiveCapture.activeSelfBlindingLoop.run (2, 3) q₀ 1;
+q₀ (2, 5) ≠ q₀ (2, 3) ∧
+  ConstructiveSynthesis.ReflectiveCapture.activeSelfBlindingLoop.obsReceiptAt (2, 5) q₀ 1 0 ≠
+      ConstructiveSynthesis.ReflectiveCapture.activeSelfBlindingLoop.obsReceiptAt (2, 3) q₀ 1 0 ∧
+    (∀ (q : Nat × Nat → Nat × Nat) (g : Nat),
+        ConstructiveSynthesis.ReflectiveCapture.FactorsThroughCurrent
+          ConstructiveSynthesis.ReflectiveCapture.activeSelfBlindingLoop q g) ∧
+      ((r₁ 1).obs (2, 5) = (r₁ 1).obs (2, 3) ∧
+          ConstructiveSynthesis.ReflectiveCapture.RespectsObs
+            ConstructiveSynthesis.ReflectiveCapture.activeSelfBlindingLoop (r₁ 1).obs) ∧
+        (∀ (k : Nat), 0 < (r₁ (1 + k)).state.snd) ∧
+          (∀ (k : Nat), (r₂ (3 + k)).state.snd = 0) ∧
+            ∀ (k : Nat),
+              (r₁ (1 + k)).obs = (r₂ (1 + k)).obs ∧
+                (r₁ (1 + k)).obs (r₁ (1 + k)).state = (r₂ (1 + k)).obs (r₂ (1 + k)).state ∧
+                  (r₁ (1 + k)).rule = (r₂ (1 + k)).rule ∧
+                    ConstructiveSynthesis.ReflectiveCapture.activeSelfBlindingLoop.receiptAt (2, 5) q₀ 1 (1 + k) =
+                        ConstructiveSynthesis.ReflectiveCapture.activeSelfBlindingLoop.receiptAt (2, 3) q₀ 1 (1 + k) ∧
+                      ConstructiveSynthesis.ReflectiveCapture.activeSelfBlindingLoop.obsReceiptAt (2, 5) q₀ 1 (1 + k) =
+                        ConstructiveSynthesis.ReflectiveCapture.activeSelfBlindingLoop.obsReceiptAt (2, 3) q₀ 1 (1 + k)
+@ConstructiveSynthesis.ReflectiveCapture.lawvere_reflective_blind_spot : ∀ {A : Type u_1} {B : Type u_2}
+  {same : B → B → Prop} {f : B → B},
+  Becoming.Diagonal.Moves same f →
+    ∀ (ψ : A → A → B) {Admissible : (A → B) → Prop},
+      Admissible (Becoming.Diagonal.gap f ψ) →
+        (¬∃ a, ∀ (x : A), same (ψ a x) (f (ψ x x))) ∧ ∃ p, Admissible p ∧ ¬Becoming.Diagonal.Says same ψ p
+ConstructiveSynthesis.ReflectiveCapture.lawvere_reflective_blind_spot_witness : ∀ (ψ : Nat → Nat → Bool),
+  have Admissible := fun p => (∀ (x : Nat), p x = false) ∨ ∀ (x : Nat), p x = !ψ x x;
+  (¬∃ a, ∀ (x : Nat), ψ a x = !ψ x x) ∧ ∃ p, Admissible p ∧ ¬Becoming.Diagonal.Says Eq ψ p
+@ConstructiveSynthesis.ReflectiveCapture.lawvere_self_refining_unfolding_never_closes : ∀ {A : Type u_1} {B : Type u_2}
+  {same : B → B → Prop} {f : B → B} {φ : Nat → A → A → B},
+  Becoming.Diagonal.Unfolds same f φ →
+    Becoming.Diagonal.Moves same f →
+      (∀ (b b' : B), same b b' → same b' b) →
+        (∀ (b b' b'' : B), same b b' → same b' b'' → same b b'') →
+          ∀ (L : Nat) (library : Nat → A → B),
+            (∀ (n : Nat), ¬Becoming.Diagonal.Says same (φ n) (Becoming.Diagonal.gap f (φ n))) ∧
+              (∀ (n k : Nat),
+                  ¬∀ (g : A → B), Becoming.Diagonal.Says same (φ (n + 1 + k)) g → Becoming.Diagonal.Says same (φ n) g) ∧
+                ¬∀ (n : Nat), ∃ i, i < L ∧ ∀ (x : A), same (library i x) (Becoming.Diagonal.gap f (φ n) x)
+@ConstructiveSynthesis.ReflectiveCapture.natLeBool_eq_true : ∀ {a b : Nat},
+  a ≤ b → ConstructiveSynthesis.ReflectiveCapture.natLeBool a b = true
+@ConstructiveSynthesis.ReflectiveCapture.natLeBool_eq_false : ∀ {a b : Nat},
+  ¬a ≤ b → ConstructiveSynthesis.ReflectiveCapture.natLeBool a b = false
+@ConstructiveSynthesis.ReflectiveCapture.natLtBool_eq_true : ∀ {a b : Nat},
+  a < b → ConstructiveSynthesis.ReflectiveCapture.natLtBool a b = true
+@ConstructiveSynthesis.ReflectiveCapture.natLtBool_eq_false : ∀ {a b : Nat},
+  ¬a < b → ConstructiveSynthesis.ReflectiveCapture.natLtBool a b = false
+@ConstructiveSynthesis.ReflectiveCapture.of_natLtBool_eq_true : ∀ {a b : Nat},
+  ConstructiveSynthesis.ReflectiveCapture.natLtBool a b = true → a < b
+ConstructiveSynthesis.ReflectiveCapture.nat_min_le_left : ∀ (a b : Nat), min a b ≤ a
+ConstructiveSynthesis.ReflectiveCapture.nat_min_le_right : ∀ (a b : Nat), min a b ≤ b
+@ConstructiveSynthesis.ReflectiveCapture.nat_lt_min_of_lt : ∀ {x a b : Nat}, x < a → x < b → x < min a b
+ConstructiveSynthesis.ReflectiveCapture.worstDrainingEnv_admissible : ∀
+  (C : ConstructiveSynthesis.ReflectiveCapture.CompetingClocks),
+  ConstructiveSynthesis.ReflectiveCapture.AdmissibleEnv C (ConstructiveSynthesis.ReflectiveCapture.worstDrainingEnv C)
+@ConstructiveSynthesis.ReflectiveCapture.nominalTwin_admissible : ∀
+  {C : ConstructiveSynthesis.ReflectiveCapture.CompetingClocks} {E : ConstructiveSynthesis.ReflectiveCapture.RaceEnv},
+  ConstructiveSynthesis.ReflectiveCapture.AdmissibleEnv C E →
+    ConstructiveSynthesis.ReflectiveCapture.AdmissibleEnv C (ConstructiveSynthesis.ReflectiveCapture.nominalTwin E)
+ConstructiveSynthesis.ReflectiveCapture.phaseAt_succ : ∀ (E : ConstructiveSynthesis.ReflectiveCapture.RaceEnv)
+  (π : ConstructiveSynthesis.ReflectiveCapture.CausalPolicy) (t : Nat),
+  ConstructiveSynthesis.ReflectiveCapture.phaseAt E π (t + 1) =
+    ConstructiveSynthesis.ReflectiveCapture.stepPhase E π t (ConstructiveSynthesis.ReflectiveCapture.phaseAt E π t)
+ConstructiveSynthesis.ReflectiveCapture.stepPhase_switched : ∀ (E : ConstructiveSynthesis.ReflectiveCapture.RaceEnv)
+  (π : ConstructiveSynthesis.ReflectiveCapture.CausalPolicy) (t : Nat),
+  ConstructiveSynthesis.ReflectiveCapture.stepPhase E π t ConstructiveSynthesis.ReflectiveCapture.SwitchPhase.switched =
+    ConstructiveSynthesis.ReflectiveCapture.SwitchPhase.switched
+ConstructiveSynthesis.ReflectiveCapture.stepPhase_switching : ∀ (E : ConstructiveSynthesis.ReflectiveCapture.RaceEnv)
+  (π : ConstructiveSynthesis.ReflectiveCapture.CausalPolicy) (t k : Nat),
+  ConstructiveSynthesis.ReflectiveCapture.stepPhase E π t
+      (ConstructiveSynthesis.ReflectiveCapture.SwitchPhase.switching k) =
+    match E.execDelay.decLe (k + 1) with
+    | isTrue h => ConstructiveSynthesis.ReflectiveCapture.SwitchPhase.switched
+    | isFalse h => ConstructiveSynthesis.ReflectiveCapture.SwitchPhase.switching (k + 1)
+ConstructiveSynthesis.ReflectiveCapture.stepPhase_idle : ∀ (E : ConstructiveSynthesis.ReflectiveCapture.RaceEnv)
+  (π : ConstructiveSynthesis.ReflectiveCapture.CausalPolicy) (t : Nat),
+  ConstructiveSynthesis.ReflectiveCapture.stepPhase E π t ConstructiveSynthesis.ReflectiveCapture.SwitchPhase.idle =
+    ConstructiveSynthesis.ReflectiveCapture.triggerPhase E π (t + 1)
+ConstructiveSynthesis.ReflectiveCapture.obsAt_nominal : ∀ (E : ConstructiveSynthesis.ReflectiveCapture.RaceEnv)
+  (t : Nat),
+  ConstructiveSynthesis.ReflectiveCapture.obsAt (ConstructiveSynthesis.ReflectiveCapture.nominalTwin E) t = false
+@ConstructiveSynthesis.ReflectiveCapture.obsAt_before_reveal : ∀ {E : ConstructiveSynthesis.ReflectiveCapture.RaceEnv}
+  {t : Nat}, t < E.revealDelay → ConstructiveSynthesis.ReflectiveCapture.obsAt E t = false
+ConstructiveSynthesis.ReflectiveCapture.obsHist_eq_nominal_before_reveal : ∀
+  (E : ConstructiveSynthesis.ReflectiveCapture.RaceEnv) (t : Nat),
+  t < E.revealDelay →
+    ConstructiveSynthesis.ReflectiveCapture.obsHist E t =
+      ConstructiveSynthesis.ReflectiveCapture.obsHist (ConstructiveSynthesis.ReflectiveCapture.nominalTwin E) t
+@ConstructiveSynthesis.ReflectiveCapture.phaseAt_idle_before_reveal : ∀
+  {C : ConstructiveSynthesis.ReflectiveCapture.CompetingClocks} {E : ConstructiveSynthesis.ReflectiveCapture.RaceEnv}
+  {π : ConstructiveSynthesis.ReflectiveCapture.CausalPolicy},
+  ConstructiveSynthesis.ReflectiveCapture.AdmissibleEnv C E →
+    ConstructiveSynthesis.ReflectiveCapture.NominalSound C π →
+      ∀ (t : Nat),
+        t < E.revealDelay →
+          ConstructiveSynthesis.ReflectiveCapture.phaseAt E π t =
+            ConstructiveSynthesis.ReflectiveCapture.SwitchPhase.idle
+@ConstructiveSynthesis.ReflectiveCapture.causal_phase_lower_bound : ∀
+  {C : ConstructiveSynthesis.ReflectiveCapture.CompetingClocks} {E : ConstructiveSynthesis.ReflectiveCapture.RaceEnv}
+  {π : ConstructiveSynthesis.ReflectiveCapture.CausalPolicy},
+  ConstructiveSynthesis.ReflectiveCapture.AdmissibleEnv C E →
+    ConstructiveSynthesis.ReflectiveCapture.NominalSound C π →
+      ∀ (t : Nat),
+        (∀ (k : Nat),
+            ConstructiveSynthesis.ReflectiveCapture.phaseAt E π t =
+                ConstructiveSynthesis.ReflectiveCapture.SwitchPhase.switching k →
+              E.revealDelay + k ≤ t) ∧
+          (ConstructiveSynthesis.ReflectiveCapture.phaseAt E π t =
+              ConstructiveSynthesis.ReflectiveCapture.SwitchPhase.switched →
+            E.revealDelay + E.execDelay ≤ t)
+ConstructiveSynthesis.ReflectiveCapture.earliestCausalPolicy_sound : ∀
+  (C : ConstructiveSynthesis.ReflectiveCapture.CompetingClocks),
+  ConstructiveSynthesis.ReflectiveCapture.NominalSound C ConstructiveSynthesis.ReflectiveCapture.earliestCausalPolicy
+@ConstructiveSynthesis.ReflectiveCapture.earliest_at_reveal : ∀
+  {C : ConstructiveSynthesis.ReflectiveCapture.CompetingClocks} {E : ConstructiveSynthesis.ReflectiveCapture.RaceEnv},
+  ConstructiveSynthesis.ReflectiveCapture.AdmissibleEnv C E →
+    E.draining = true →
+      E.revealDelay < E.depleteAt →
+        E.revealDelay < E.lockoutAt →
+          E.revealDelay < E.blindAt →
+            ConstructiveSynthesis.ReflectiveCapture.phaseAt E
+                ConstructiveSynthesis.ReflectiveCapture.earliestCausalPolicy E.revealDelay =
+              match E.execDelay with
+              | 0 => ConstructiveSynthesis.ReflectiveCapture.SwitchPhase.switched
+              | n.succ => ConstructiveSynthesis.ReflectiveCapture.SwitchPhase.switching 0
+@ConstructiveSynthesis.ReflectiveCapture.earliest_switching_progress : ∀
+  {E : ConstructiveSynthesis.ReflectiveCapture.RaceEnv} {π : ConstructiveSynthesis.ReflectiveCapture.CausalPolicy}
+  {s' : Nat},
+  E.execDelay = s' + 1 →
+    ConstructiveSynthesis.ReflectiveCapture.phaseAt E π E.revealDelay =
+        ConstructiveSynthesis.ReflectiveCapture.SwitchPhase.switching 0 →
+      ∀ (k : Nat),
+        k ≤ s' →
+          ConstructiveSynthesis.ReflectiveCapture.phaseAt E π (E.revealDelay + k) =
+            ConstructiveSynthesis.ReflectiveCapture.SwitchPhase.switching k
+@ConstructiveSynthesis.ReflectiveCapture.earliest_completes_at_sum : ∀
+  {C : ConstructiveSynthesis.ReflectiveCapture.CompetingClocks} {E : ConstructiveSynthesis.ReflectiveCapture.RaceEnv},
+  ConstructiveSynthesis.ReflectiveCapture.AdmissibleEnv C E →
+    E.draining = true →
+      E.revealDelay < E.depleteAt →
+        E.revealDelay < E.lockoutAt →
+          E.revealDelay < E.blindAt →
+            ConstructiveSynthesis.ReflectiveCapture.phaseAt E
+                ConstructiveSynthesis.ReflectiveCapture.earliestCausalPolicy (E.revealDelay + E.execDelay) =
+              ConstructiveSynthesis.ReflectiveCapture.SwitchPhase.switched
+ConstructiveSynthesis.ReflectiveCapture.reflective_competing_clocks_iff : ∀
+  (C : ConstructiveSynthesis.ReflectiveCapture.CompetingClocks),
+  (∃ π, ConstructiveSynthesis.ReflectiveCapture.EscapesEveryDisturbance C π) ↔
+    C.τ_detect + C.τ_switch < min C.τ_deplete (min C.τ_lockout C.τ_self_blind)
+ConstructiveSynthesis.ReflectiveCapture.reflective_clocks_boundary_sharpness : ∀ (d s : Nat),
+  have D := d + s;
+  have C_tie := { τ_detect := d, τ_switch := s, τ_deplete := D, τ_lockout := D + 1, τ_self_blind := D + 2 };
+  have C_ok := { τ_detect := d, τ_switch := s, τ_deplete := D + 1, τ_lockout := D + 2, τ_self_blind := D + 3 };
+  (¬∃ π, ConstructiveSynthesis.ReflectiveCapture.EscapesEveryDisturbance C_tie π) ∧
+    ∃ π, ConstructiveSynthesis.ReflectiveCapture.EscapesEveryDisturbance C_ok π
+ConstructiveSynthesis.ReflectiveCapture.depletion_bottleneck_blocks : ∀
+  (C : ConstructiveSynthesis.ReflectiveCapture.CompetingClocks),
+  C.τ_deplete ≤ C.τ_detect + C.τ_switch → ¬∃ π, ConstructiveSynthesis.ReflectiveCapture.EscapesEveryDisturbance C π
+ConstructiveSynthesis.ReflectiveCapture.lockout_bottleneck_blocks : ∀
+  (C : ConstructiveSynthesis.ReflectiveCapture.CompetingClocks),
+  C.τ_lockout ≤ C.τ_detect + C.τ_switch → ¬∃ π, ConstructiveSynthesis.ReflectiveCapture.EscapesEveryDisturbance C π
+ConstructiveSynthesis.ReflectiveCapture.self_blinding_bottleneck_blocks : ∀
+  (C : ConstructiveSynthesis.ReflectiveCapture.CompetingClocks),
+  C.τ_self_blind ≤ C.τ_detect + C.τ_switch → ¬∃ π, ConstructiveSynthesis.ReflectiveCapture.EscapesEveryDisturbance C π
+@ConstructiveSynthesis.ReflectiveCapture.openFuture_invariant : ∀ {S : Type u_1} {A : Type u_2}
+  (P : Generative.Process S A) (targets : (S → Prop) → Prop),
+  Becoming.Invariant P (ConstructiveSynthesis.ReflectiveCapture.OpenFuture P targets)
+@ConstructiveSynthesis.ReflectiveCapture.openFuture_mono_targets : ∀ {S : Type u_1} {A : Type u_2}
+  {P : Generative.Process S A} {targets targets' : (S → Prop) → Prop},
+  (∀ (g : S → Prop), targets' g → targets g) →
+    ∀ {s : S},
+      ConstructiveSynthesis.ReflectiveCapture.OpenFuture P targets s →
+        ConstructiveSynthesis.ReflectiveCapture.OpenFuture P targets' s
+@ConstructiveSynthesis.ReflectiveCapture.openFuture_step_iff : ∀ {S : Type u_1} {A : Type u_2}
+  {P : Generative.Process S A} {targets : (S → Prop) → Prop} {s : S},
+  ConstructiveSynthesis.ReflectiveCapture.OpenFuture P targets s ↔
+    (∀ (g : S → Prop), targets g → ∃ u, Becoming.Reach P s u ∧ g u) ∧
+      ∀ (a : A) (s' : S), P.step s a s' → ConstructiveSynthesis.ReflectiveCapture.OpenFuture P targets s'
+@ConstructiveSynthesis.ReflectiveCapture.openFuture_iff_kernel_reachAll : ∀ {S : Type u_1} {A : Type u_2}
+  (P : Generative.Process S A) (targets : (S → Prop) → Prop) (s : S),
+  ConstructiveSynthesis.ReflectiveCapture.OpenFuture P targets s ↔
+    Becoming.Viability.Kernel P (fun t => ∀ (g : S → Prop), targets g → ∃ u, Becoming.Reach P t u ∧ g u) s
+ConstructiveSynthesis.ReflectiveCapture.irreversibleBranch_guard_inv : Becoming.Invariant
+  ConstructiveSynthesis.ReflectiveCapture.irreversibleBranchProcess ConstructiveSynthesis.ReflectiveCapture.safeGuard
+ConstructiveSynthesis.ReflectiveCapture.leftTrap_absorbing : Becoming.Invariant
+  ConstructiveSynthesis.ReflectiveCapture.irreversibleBranchProcess fun s =>
+  s = ConstructiveSynthesis.ReflectiveCapture.SafeBranchState.leftTrap
+ConstructiveSynthesis.ReflectiveCapture.openFuture_strictly_stronger_than_safety : ¬ConstructiveSynthesis.ReflectiveCapture.safeGuard
+      ConstructiveSynthesis.ReflectiveCapture.SafeBranchState.collapsed ∧
+  Becoming.Viability.Kernel ConstructiveSynthesis.ReflectiveCapture.irreversibleBranchProcess
+      ConstructiveSynthesis.ReflectiveCapture.safeGuard ConstructiveSynthesis.ReflectiveCapture.SafeBranchState.hub ∧
+    (∀ (g : ConstructiveSynthesis.ReflectiveCapture.SafeBranchState → Prop),
+        ConstructiveSynthesis.ReflectiveCapture.branchTargets g →
+          ∃ u,
+            Becoming.Reach ConstructiveSynthesis.ReflectiveCapture.irreversibleBranchProcess
+                ConstructiveSynthesis.ReflectiveCapture.SafeBranchState.hub u ∧
+              g u) ∧
+      ¬ConstructiveSynthesis.ReflectiveCapture.OpenFuture
+          ConstructiveSynthesis.ReflectiveCapture.irreversibleBranchProcess
+          ConstructiveSynthesis.ReflectiveCapture.branchTargets
+          ConstructiveSynthesis.ReflectiveCapture.SafeBranchState.hub
+ConstructiveSynthesis.ReflectiveCapture.openBoolProcess_openFuture : ∀ (b : Bool),
+  ConstructiveSynthesis.ReflectiveCapture.OpenFuture ConstructiveSynthesis.ReflectiveCapture.openBoolProcess
+    ConstructiveSynthesis.ReflectiveCapture.boolTargets b
+ConstructiveSynthesis.ReflectiveCapture.openFuture_not_stronger_than_arbitrary_safety : ConstructiveSynthesis.ReflectiveCapture.OpenFuture
+    ConstructiveSynthesis.ReflectiveCapture.openBoolProcess ConstructiveSynthesis.ReflectiveCapture.boolTargets false ∧
+  ¬Becoming.Viability.Kernel ConstructiveSynthesis.ReflectiveCapture.openBoolProcess (fun b => b = false) false
+ConstructiveSynthesis.ReflectiveCapture.irrevCoupled_lock_inv : Becoming.Invariant
+  ConstructiveSynthesis.ReflectiveCapture.irrevCoupledProcess fun p => p = (true, true)
+ConstructiveSynthesis.ReflectiveCapture.openFuture_lost_under_irreversible_coupling : ConstructiveSynthesis.ReflectiveCapture.OpenFuture
+    ConstructiveSynthesis.ReflectiveCapture.openBoolProcess ConstructiveSynthesis.ReflectiveCapture.boolTargets false ∧
+  ConstructiveSynthesis.ReflectiveCapture.OpenFuture ConstructiveSynthesis.ReflectiveCapture.openBoolProcess
+      ConstructiveSynthesis.ReflectiveCapture.boolTargets false ∧
+    (∀ (s : Bool × Bool) (a : Unit) (t : Bool × Bool),
+        ConstructiveSynthesis.ReflectiveCapture.irrevCoupledProcess.step s a t →
+          ConstructiveSynthesis.ReflectiveCapture.openBoolProcess.step s.fst a t.fst ∧
+            ConstructiveSynthesis.ReflectiveCapture.openBoolProcess.step s.snd a t.snd) ∧
+      ¬ConstructiveSynthesis.ReflectiveCapture.OpenFuture ConstructiveSynthesis.ReflectiveCapture.irrevCoupledProcess
+          ConstructiveSynthesis.ReflectiveCapture.coupledBoolTargets (false, false)
+@ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff : ∀ {S : Type u_1} {A : Type u_2}
+  {C : Type u_3} {B : Type u_4} {P : Generative.Process S A} {Q : Generative.Process C B} (π : C → S)
+  {targets : (S → Prop) → Prop} {s₀ : S} {c₀ : C},
+  ConstructiveSynthesis.ReflectiveCapture.OpenFuture P targets s₀ →
+    (∀ (c : C),
+        Becoming.Reach Q c₀ c →
+          ∃ c_ret,
+            Becoming.Reach Q c c_ret ∧
+              Becoming.Reach P s₀ (π c_ret) ∧
+                ∀ (u : S), Becoming.Reach P (π c_ret) u → ∃ c_u, Becoming.Reach Q c_ret c_u ∧ π c_u = u) →
+      ConstructiveSynthesis.ReflectiveCapture.OpenFuture Q
+        (ConstructiveSynthesis.ReflectiveCapture.liftTargets π targets) c₀
+@ConstructiveSynthesis.ReflectiveCapture.reach_lift_hetero : ∀ {S : Type u_1} {A : Type u_2} {C : Type u_3}
+  {B : Type u_4} {P : Generative.Process S A} {Q : Generative.Process C B} (π : C → S),
+  (∀ (c : C) (a : A) (u : S), P.step (π c) a u → ∃ b c', Q.step c b c' ∧ π c' = u) →
+    ∀ {c : C} {u : S} {as : List A}, Generative.Trace P (π c) as u → ∃ c_u, Becoming.Reach Q c c_u ∧ π c_u = u
+@ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_step_lifting_handoff : ∀ {S : Type u_1}
+  {A : Type u_2} {C : Type u_3} {B : Type u_4} {P : Generative.Process S A} {Q : Generative.Process C B} (π : C → S)
+  {targets : (S → Prop) → Prop} {s₀ : S} {c₀ : C},
+  π c₀ = s₀ →
+    ConstructiveSynthesis.ReflectiveCapture.OpenFuture P targets s₀ →
+      (∀ (c : C), Becoming.Reach Q c₀ c → Becoming.Reach Q c c₀) →
+        (∀ (c : C) (a : A) (u : S), P.step (π c) a u → ∃ b c', Q.step c b c' ∧ π c' = u) →
+          ConstructiveSynthesis.ReflectiveCapture.OpenFuture Q
+            (ConstructiveSynthesis.ReflectiveCapture.liftTargets π targets) c₀
+ConstructiveSynthesis.ReflectiveCapture.revocableCoupled_return_anchor : ∀ (c : Bool × Bool),
+  Becoming.Reach ConstructiveSynthesis.ReflectiveCapture.revocableCoupledProcess c (false, false)
+ConstructiveSynthesis.ReflectiveCapture.revocable_coupling_preserves_openFuture : ConstructiveSynthesis.ReflectiveCapture.OpenFuture
+    ConstructiveSynthesis.ReflectiveCapture.revocableCoupledProcess
+    (ConstructiveSynthesis.ReflectiveCapture.liftTargets Prod.fst ConstructiveSynthesis.ReflectiveCapture.boolTargets)
+    (false, false) ∧
+  ConstructiveSynthesis.ReflectiveCapture.OpenFuture ConstructiveSynthesis.ReflectiveCapture.revocableCoupledProcess
+    (ConstructiveSynthesis.ReflectiveCapture.liftTargets Prod.snd ConstructiveSynthesis.ReflectiveCapture.boolTargets)
+    (false, false)
+@ConstructiveSynthesis.ReflectiveCapture.openFuture_independent_of_significance : ∀ {S : Type u_1} {A : Type u_2}
+  {V : Type u_3},
+  Becoming.EvaluativeIndependence.Independent fun d x =>
+    ConstructiveSynthesis.ReflectiveCapture.OpenFuture d.proc d.targets d.start
+@ConstructiveSynthesis.ReflectiveCapture.openFuture_not_entails_target_choice : ∀ {S : Type u_1} {A : Type u_2}
+  {V : Type u_3} {P : Generative.Process S A} {targets : (S → Prop) → Prop} {s : S},
+  ConstructiveSynthesis.ReflectiveCapture.OpenFuture P targets s →
+    ∀ {Norm : V → Prop},
+      ((∀ (v : V), ConstructiveSynthesis.ReflectiveCapture.OpenFuture P targets s → Norm v) ↔ ∀ (v : V), Norm v) ∧
+        ∀ {v₀ : V}, ¬Norm v₀ → ¬∀ (v : V), ConstructiveSynthesis.ReflectiveCapture.OpenFuture P targets s → Norm v
+@ConstructiveSynthesis.ReflectiveCapture.openFuture_not_entails_unrestricted : ∀ {S : Type u_1} {A : Type u_2}
+  {Pos F : Type} {P : Generative.Process S A} {targets : (S → Prop) → Prop} {s : S},
+  ConstructiveSynthesis.ReflectiveCapture.OpenFuture P targets s →
+    ∀ (p : Pos) (f : F),
+      (¬∀ (sig : Pos → Nat → F → Prop),
+            ConstructiveSynthesis.ReflectiveCapture.OpenFuture P targets s → Becoming.Unrestricted sig) ∧
+        ∀ {region : Pos → F → Prop},
+          (∃ p' f', ¬region p' f') →
+            ConstructiveSynthesis.ReflectiveCapture.OpenFuture P targets s ∧
+              Becoming.Rival (Becoming.bounded region) ∧ ¬Becoming.Unrestricted (Becoming.bounded region)
+@ConstructiveSynthesis.ReflectiveCapture.openFuture_not_entails_target_protection_duty : ∀ {S : Type u_1} {A : Type u_2}
+  {P : Generative.Process S A} {targets : (S → Prop) → Prop} {s : S},
+  ConstructiveSynthesis.ReflectiveCapture.OpenFuture P targets s →
+    (∃ g, targets g) →
+      ¬∀ (deserves : (S → Prop) → Prop),
+          ConstructiveSynthesis.ReflectiveCapture.OpenFuture P targets s → ∀ (g : S → Prop), targets g → deserves g
+ConstructiveSynthesis.ReflectiveCapture.openFuture_firewall_concrete_witness : ConstructiveSynthesis.ReflectiveCapture.OpenFuture
+    ConstructiveSynthesis.ReflectiveCapture.openBoolProcess ConstructiveSynthesis.ReflectiveCapture.boolTargets false ∧
+  (¬∀ (sig : Unit → Nat → Unit → Prop),
+        ConstructiveSynthesis.ReflectiveCapture.OpenFuture ConstructiveSynthesis.ReflectiveCapture.openBoolProcess
+            ConstructiveSynthesis.ReflectiveCapture.boolTargets false →
+          Becoming.Unrestricted sig) ∧
+    ¬∀ (deserves : (Bool → Prop) → Prop),
+        ConstructiveSynthesis.ReflectiveCapture.OpenFuture ConstructiveSynthesis.ReflectiveCapture.openBoolProcess
+            ConstructiveSynthesis.ReflectiveCapture.boolTargets false →
+          ∀ (g : Bool → Prop), ConstructiveSynthesis.ReflectiveCapture.boolTargets g → deserves g

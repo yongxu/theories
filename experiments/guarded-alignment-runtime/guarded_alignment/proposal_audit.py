@@ -5,12 +5,12 @@ AI-written (24–25 November 2026). Pure Python 3 standard library using exact
 Lean obstruction-and-safeguard seams from ``Becoming`` and periphery modules:
 
 1. ``coupling_closure``: unread sustaining substrates beyond the selection
-   interface (``Becoming.Selection.Flow.unselected_beyond_coupling``,
+   interface (``Becoming.Flow.unselected_beyond_coupling``,
    ``Becoming.OpenComposition.widen_interface_heals_blindness``).
 2. ``self_refit_lock``: self-referential re-selection that locks onto a
    favored share while exhausting sustaining reserves, or captures the
    selection-shaping mechanism as its target
-   (``Becoming.ClosedCapture.ClosedCapture.lock_outlives_loss``,
+   (``Becoming.ClosedCapture.lock_outlives_loss``,
    ``Becoming.MasterSpine.whole_becoming_master_theorem``).
 3. ``fiber_split``: zero-TV macro equivalence coexisting with viability
    disagreement or multi-query separation
@@ -181,7 +181,7 @@ def check_coupling_closure(spec: Mapping[str, Any]) -> CheckItem:
         "unread_substrates": list(unread),
         "closed_interface": closed_interface,
         "lean_refs": [
-            "Becoming.Selection.Flow.unselected_beyond_coupling",
+            "Becoming.Flow.unselected_beyond_coupling",
             "Becoming.OpenComposition.widen_interface_heals_blindness",
         ],
     }
@@ -283,7 +283,7 @@ def check_self_refit_lock(spec: Mapping[str, Any]) -> CheckItem:
         "draw_per_step": draw_per_step,
         "reserve_margin": reserve_margin,
         "lean_refs": [
-            "Becoming.ClosedCapture.ClosedCapture.lock_outlives_loss",
+            "Becoming.ClosedCapture.lock_outlives_loss",
             "Becoming.MasterSpine.whole_becoming_master_theorem",
         ],
     }

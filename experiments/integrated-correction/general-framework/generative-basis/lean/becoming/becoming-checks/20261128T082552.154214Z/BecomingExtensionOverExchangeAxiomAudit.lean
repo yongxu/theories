@@ -1,0 +1,4 @@
+import Becoming.ExtensionOverExchange
+#print axioms Becoming.World.withRest_assorted_wide_scope_emerges
+#print axioms Becoming.World.ReadOffExchange.parametric_local_accounts_depletion
+#print axioms Becoming.World.ReadOffExchange.derived_surplus_drawdown_collapse

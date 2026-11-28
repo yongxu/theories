@@ -1,0 +1,185 @@
+@Becoming.Viability.kernel_iff_held : ∀ {S : Type u_1} {A : Type u_2} {P : Generative.Process S A} {guard : S → Prop}
+  {s : S}, Becoming.Viability.Kernel P guard s ↔ Becoming.«承» (Becoming.«逆» (Becoming.«所闭» (Becoming.Steps P))) guard s
+@Becoming.Viability.kernel_iff_iter : ∀ {S : Type u_1} {A : Type u_2} {P : Generative.Process S A} {guard : S → Prop}
+  {all : List S},
+  (∀ (x : S), guard x → x ∈ all) →
+    ∀ {s : S},
+      Becoming.Viability.Kernel P guard s ↔
+        Becoming.Iteration.iter (Becoming.regionStep (Becoming.Steps P) guard) guard all.length s
+@Becoming.Viability.kernel_iff_iter_pred_length : ∀ {S : Type u_1} {A : Type u_2} {P : Generative.Process S A}
+  {guard : S → Prop} {all : List S},
+  (∀ (x : S), x ∈ all) →
+    ∀ {n : Nat},
+      all.length = n + 1 →
+        ∀ {s : S},
+          Becoming.Viability.Kernel P guard s ↔
+            Becoming.Iteration.iter (Becoming.regionStep (Becoming.Steps P) guard) guard n s
+@Becoming.Viability.Certificate.kernel : ∀ {S : Type u_1} {A : Type u_2} {P : Generative.Process S A}
+  {guard K : S → Prop}, Becoming.Viability.Certificate P guard K → ∀ {s : S}, K s → Becoming.Viability.Kernel P guard s
+@Becoming.Viability.kernel_certificate : ∀ {S : Type u_1} {A : Type u_2} (P : Generative.Process S A)
+  (guard : S → Prop), Becoming.Viability.Certificate P guard (Becoming.Viability.Kernel P guard)
+@Becoming.Viability.kernel_iff_certificate : ∀ {S : Type u_1} {A : Type u_2} {P : Generative.Process S A}
+  {guard : S → Prop} {s : S}, Becoming.Viability.Kernel P guard s ↔ ∃ K, K s ∧ Becoming.Viability.Certificate P guard K
+@Becoming.Viability.kernel_largest : ∀ {S : Type u_1} {A : Type u_2} {P : Generative.Process S A} {guard : S → Prop},
+  Becoming.Viability.Certificate P guard (Becoming.Viability.Kernel P guard) ∧
+    ∀ (K : S → Prop), Becoming.Viability.Certificate P guard K → ∀ (s : S), K s → Becoming.Viability.Kernel P guard s
+@Becoming.Viability.kernel_step_iff : ∀ {S : Type u_1} {A : Type u_2} {P : Generative.Process S A} {guard : S → Prop}
+  {s : S},
+  Becoming.Viability.Kernel P guard s ↔ guard s ∧ ∀ (a : A) (t : S), P.step s a t → Becoming.Viability.Kernel P guard t
+@Becoming.Viability.Kernel.mono : ∀ {S : Type u_1} {A : Type u_2} {P : Generative.Process S A}
+  {guard guard' : S → Prop},
+  (∀ (s : S), guard s → guard' s) →
+    ∀ {s : S}, Becoming.Viability.Kernel P guard s → Becoming.Viability.Kernel P guard' s
+@Becoming.Viability.Kernel.run : ∀ {S : Type u_1} {A : Type u_2} {P : Generative.Process S A} {guard : S → Prop}
+  (r : Becoming.Run P), Becoming.Viability.Kernel P guard (r.state 0) → ∀ (n : Nat), guard (r.state n)
+Becoming.Viability.Leaves.within_not_kernel : (fun b => b = true) true ∧
+  ¬Becoming.Viability.Kernel Becoming.Viability.Leaves.process (fun b => b = true) true
+@Becoming.Viability.trace_disturbed_iff : ∀ {S : Type u_1} {A : Type u_2} {f : S → A → S} {adm : A → Prop} {s t : S}
+  {plan : List A},
+  Generative.Trace (Becoming.Viability.disturbed f adm) s plan t ↔
+    (∀ (a : A), a ∈ plan → adm a) ∧ List.foldl f s plan = t
+@Becoming.Viability.certificate_disturbed_iff : ∀ {S : Type u_1} {A : Type u_2} {f : S → A → S} {adm : A → Prop}
+  {guard K : S → Prop},
+  Becoming.Viability.Certificate (Becoming.Viability.disturbed f adm) guard K ↔
+    (∀ (x : S), K x → guard x) ∧ ∀ (x : S) (a : A), adm a → K x → K (f x a)
+@Becoming.Viability.history_reach : ∀ {S : Type u_1} {A : Type u_2} {f : S → A → S} {adm : A → Prop} {s : S}
+  {d : Nat → A},
+  (∀ (n : Nat), adm (d n)) →
+    ∀ (n : Nat), Becoming.Reach (Becoming.Viability.disturbed f adm) s (Becoming.Viability.history f s d n)
+@Becoming.Viability.extend_admissible : ∀ {A : Type u_1} {adm : A → Prop} {a₀ : A},
+  adm a₀ → ∀ {plan : List A}, (∀ (a : A), a ∈ plan → adm a) → ∀ (n : Nat), adm (Becoming.Viability.extend plan a₀ n)
+@Becoming.Viability.history_shift : ∀ {S : Type u_1} {A : Type u_2} (f : S → A → S) (s : S) (d : Nat → A) (n : Nat),
+  Becoming.Viability.history f s d (n + 1) = Becoming.Viability.history f (f s (d 0)) (fun k => d (k + 1)) n
+@Becoming.Viability.history_extend : ∀ {S : Type u_1} {A : Type u_2} (f : S → A → S) (a₀ : A) (plan : List A) (s : S),
+  Becoming.Viability.history f s (Becoming.Viability.extend plan a₀) plan.length = List.foldl f s plan
+@Becoming.Viability.never_leaves_iff_kernel : ∀ {S : Type u_1} {A : Type u_2} {f : S → A → S} {adm : A → Prop}
+  {guard : S → Prop} {s : S} {a₀ : A},
+  adm a₀ →
+    ((∀ (d : Nat → A), (∀ (n : Nat), adm (d n)) → ∀ (n : Nat), guard (Becoming.Viability.history f s d n)) ↔
+      Becoming.Viability.Kernel (Becoming.Viability.disturbed f adm) guard s)
+@Becoming.Viability.never_leaves_iff_certificate : ∀ {S : Type u_1} {A : Type u_2} {f : S → A → S} {adm : A → Prop}
+  {guard : S → Prop} {s : S} {a₀ : A},
+  adm a₀ →
+    ((∀ (d : Nat → A), (∀ (n : Nat), adm (d n)) → ∀ (n : Nat), guard (Becoming.Viability.history f s d n)) ↔
+      ∃ K, K s ∧ (∀ (x : S), K x → guard x) ∧ ∀ (x : S) (a : A), adm a → K x → K (f x a))
+@Becoming.Viability.certificate_never_leaves : ∀ {S : Type u_1} {A : Type u_2} {f : S → A → S} {adm : A → Prop}
+  {guard K : S → Prop},
+  (∀ (x : S), K x → guard x) →
+    (∀ (x : S) (a : A), adm a → K x → K (f x a)) →
+      ∀ {s : S},
+        K s → ∀ (d : Nat → A), (∀ (n : Nat), adm (d n)) → ∀ (n : Nat), guard (Becoming.Viability.history f s d n)
+Becoming.Viability.needs_admissible : (∀ (d : Nat → Unit),
+    (∀ (n : Nat), (fun x => False) (d n)) →
+      ∀ (n : Nat), (fun x => False) (Becoming.Viability.history (fun s x => s) () d n)) ∧
+  ¬∃ K, K () ∧ (∀ (x : Unit), K x → False) ∧ ∀ (x a : Unit), (fun x => False) a → K x → K ((fun s x => s) x a)
+@Becoming.Viability.guardedStep_none : ∀ {S : Type u_1} {A : Type u_2} (f : S → A → S) (guard : S → Prop)
+  [inst : DecidablePred guard] (a : A), Becoming.Viability.guardedStep f guard a none = none
+@Becoming.Viability.ready_of_step : ∀ {S : Type u_1} {A : Type u_2} {f : S → A → S} {guard : S → Prop}
+  [inst : DecidablePred guard] {a : A} {s t : S},
+  Becoming.Viability.guardedStep f guard a (some s) = some t → guard s ∧ guard (f s a)
+@Becoming.Viability.step_of_ready : ∀ {S : Type u_1} {A : Type u_2} {f : S → A → S} {guard : S → Prop}
+  [inst : DecidablePred guard] {a : A} {s : S},
+  guard s ∧ guard (f s a) → Becoming.Viability.guardedStep f guard a (some s) = some (f s a)
+@Becoming.Viability.agrees_of_within : ∀ {S : Type u_1} {A : Type u_2} {f : S → A → S} {guard : S → Prop}
+  [inst : DecidablePred guard] {s : S} {d : Nat → A},
+  (∀ (n : Nat), guard (Becoming.Viability.history f s d n)) →
+    ∀ (n : Nat), Becoming.Viability.guardedHistory f guard s d n = some (Becoming.Viability.history f s d n)
+@Becoming.Viability.guarded_iff : ∀ {S : Type u_1} {A : Type u_2} {f : S → A → S} {guard : S → Prop}
+  [inst : DecidablePred guard] {s : S} {d : Nat → A},
+  (∀ (n : Nat), Becoming.Viability.guardedHistory f guard s d n = some (Becoming.Viability.history f s d n)) ↔
+    ∀ (n : Nat), guard (Becoming.Viability.history f s d n)
+@Becoming.Viability.guarded_never_fails_iff : ∀ {S : Type u_1} {A : Type u_2} {f : S → A → S} {adm : A → Prop}
+  {guard : S → Prop} [inst : DecidablePred guard] {s : S} {a₀ : A},
+  adm a₀ →
+    ((∀ (d : Nat → A),
+        (∀ (n : Nat), adm (d n)) →
+          ∀ (n : Nat), Becoming.Viability.guardedHistory f guard s d n = some (Becoming.Viability.history f s d n)) ↔
+      ∃ K, K s ∧ (∀ (x : S), K x → guard x) ∧ ∀ (x : S) (a : A), adm a → K x → K (f x a))
+@Becoming.Viability.iterMap_eq_kernel_iterMap : ∀ {S : Type u_1} (g : S → S) (n : Nat) (x : S),
+  Becoming.Viability.iterMap g n x = Becoming.Kernel.Enriched.iterMap g n x
+@Becoming.Viability.dpi_scale_id : ∀ {V : Type u_1} {M : Becoming.Viability.OrderedScale V} {S : Type u_2}
+  (dS : Becoming.Viability.QuasiDist M S), Becoming.Viability.IsScaleDPI dS dS (Becoming.AdmissibleMap.id S)
+@Becoming.Viability.dpi_scale_comp : ∀ {V : Type u_1} {M : Becoming.Viability.OrderedScale V} {S : Type u_2}
+  {T : Type u_3} {W : Type u_4} {dS : Becoming.Viability.QuasiDist M S} {dT : Becoming.Viability.QuasiDist M T}
+  {dW : Becoming.Viability.QuasiDist M W} {g : Becoming.AdmissibleMap T W} {f : Becoming.AdmissibleMap S T},
+  Becoming.Viability.IsScaleDPI dT dW g →
+    Becoming.Viability.IsScaleDPI dS dT f → Becoming.Viability.IsScaleDPI dS dW (g.comp f)
+@Becoming.Viability.dpi_scale_iter : ∀ {V : Type u_1} {M : Becoming.Viability.OrderedScale V} {S : Type u_2}
+  {dS : Becoming.Viability.QuasiDist M S} {f : Becoming.AdmissibleMap S S},
+  Becoming.Viability.IsScaleDPI dS dS f →
+    ∀ (n : Nat) (x y : S),
+      M.le (dS.d (Becoming.Viability.iterMap f.apply n x) (Becoming.Viability.iterMap f.apply n y)) (dS.d x y)
+@Becoming.Viability.ScaleTube.toViabilityInvariant : ∀ {V : Type u_1} {M : Becoming.Viability.OrderedScale V}
+  {S : Type u_2} (T : Becoming.Viability.ScaleTube M S), Becoming.Invariant (Becoming.detProcess T.step) T.tubeSet
+@Becoming.Viability.ScaleTube.toViabilityCertificate : ∀ {V : Type u_1} {M : Becoming.Viability.OrderedScale V}
+  {S : Type u_2} (T : Becoming.Viability.ScaleTube M S),
+  Becoming.Viability.Certificate (Becoming.detProcess T.step) T.viable T.tubeSet
+@Becoming.Viability.ScaleTube.certifies_kernel : ∀ {V : Type u_1} {M : Becoming.Viability.OrderedScale V} {S : Type u_2}
+  (T : Becoming.Viability.ScaleTube M S) {s : S},
+  T.tubeSet s → Becoming.Viability.Kernel (Becoming.detProcess T.step) T.viable s
+@Becoming.Viability.iterMap_succ_apply : ∀ {S : Type u_1} (g : S → S) (n : Nat) (x : S),
+  Becoming.Viability.iterMap g (n + 1) x = g (Becoming.Viability.iterMap g n x)
+@Becoming.Viability.OrderedScale.iterMap_mono : ∀ {V : Type u_1} (M : Becoming.Viability.OrderedScale V) {g : V → V},
+  (∀ {a b : V}, M.le a b → M.le (g a) (g b)) →
+    ∀ (n : Nat) {x y : V}, M.le x y → M.le (Becoming.Viability.iterMap g n x) (Becoming.Viability.iterMap g n y)
+@Becoming.Viability.OrderedScale.iterMap_le_of_absorb : ∀ {V : Type u_1} (M : Becoming.Viability.OrderedScale V)
+  {g : V → V} {Δ : V},
+  (∀ {a : V}, M.le a Δ → M.le (g a) Δ) → ∀ (n : Nat) {r : V}, M.le r Δ → M.le (Becoming.Viability.iterMap g n r) Δ
+@Becoming.Viability.trace_detProcess_eq_iterMap : ∀ {S : Type u_1} (g : S → S) {x y : S} {w : List Unit},
+  Generative.Trace (Becoming.detProcess g) x w y → y = Becoming.Viability.iterMap g w.length x
+@Becoming.Viability.reach_detProcess_iterMap : ∀ {S : Type u_1} (g : S → S) (n : Nat) (x : S),
+  Becoming.Reach (Becoming.detProcess g) x (Becoming.Viability.iterMap g n x)
+@Becoming.Viability.kernel_detProcess_iff_iterMap : ∀ {S : Type u_1} (g : S → S) (G : S → Prop) (x : S),
+  Becoming.Viability.Kernel (Becoming.detProcess g) G x ↔ ∀ (n : Nat), G (Becoming.Viability.iterMap g n x)
+@Becoming.Viability.strict_mono_le : ∀ {σ : Nat → Nat},
+  (∀ (k : Nat), σ k < σ (k + 1)) → ∀ {i j : Nat}, i ≤ j → σ i ≤ σ j
+@Becoming.Viability.strict_lt_of_lt : ∀ {σ : Nat → Nat},
+  (∀ (k : Nat), σ k < σ (k + 1)) → ∀ {a b : Nat}, σ a < σ b → a < b
+@Becoming.Viability.block_of_strict : ∀ {σ : Nat → Nat},
+  (∀ (k : Nat), σ k < σ (k + 1)) → ∀ {t : Nat}, σ 0 ≤ t → ∃ k, σ k ≤ t ∧ t < σ (k + 1)
+@Becoming.Viability.trace_split : ∀ {S : Type u_1} {A : Type u_2} {P : Generative.Process S A} (m : Nat) {s t : S}
+  {w : List A},
+  m ≤ w.length →
+    Generative.Trace P s w t →
+      ∃ u w₁ w₂, w = w₁ ++ w₂ ∧ w₁.length = m ∧ Generative.Trace P s w₁ u ∧ Generative.Trace P u w₂ t
+@Becoming.Viability.epochTrace : ∀ {S : Type u_1} {A : Type u_2} {P : Generative.Process S A} {E : Nat → S → Prop},
+  (∀ {t : Nat} {s : S} {a : A} {u : S}, E t s → P.step s a u → E (t + 1) u) →
+    ∀ {n : Nat} {s t : S} {w : List A}, E n s → Generative.Trace P s w t → E (n + w.length) t
+@Becoming.Viability.blockAdvance : ∀ {S : Type u_1} {A : Type u_2} {Q : Type u_3} {B : Type u_4} {V : Type u_5}
+  {P : Generative.Process S A} {R : Generative.Process Q B} {σ : Nat → Nat} {E : Nat → S → Prop} {F : Nat → Q → Prop}
+  {near : S → Q → V → Prop} {gain : V → V},
+  (∀ {i j : Nat}, i ≤ j → σ i ≤ σ j) →
+    (∀ {t : Nat} {s : S} {a : A} {u : S}, E t s → P.step s a u → E (t + 1) u) →
+      Becoming.Viability.BlockStep P R σ E F near gain →
+        ∀ (m j : Nat) {s : S} {q : Q} {r : V} {w : List A} {t : S},
+          E (σ j) s →
+            F j q →
+              near s q r →
+                σ (j + m) - σ j ≤ w.length →
+                  Generative.Trace P s w t →
+                    ∃ u wr bs q',
+                      wr.length + (σ (j + m) - σ j) = w.length ∧
+                        bs.length = m ∧
+                          Generative.Trace R q bs q' ∧
+                            Generative.Trace P u wr t ∧
+                              E (σ (j + m)) u ∧ F (j + m) q' ∧ near u q' (Becoming.Viability.iterMap gain m r)
+@Becoming.Viability.blockTraceBound : ∀ {S : Type u_1} {A : Type u_2} {Q : Type u_3} {B : Type u_4} {V : Type u_5}
+  {P : Generative.Process S A} {R : Generative.Process Q B} {σ : Nat → Nat} {E : Nat → S → Prop} {F : Nat → Q → Prop}
+  {near : S → Q → V → Prop} {gain : V → V},
+  (∀ {i j : Nat}, i ≤ j → σ i ≤ σ j) →
+    (∀ (n : Nat), ∃ k, σ k ≤ σ 0 + n ∧ σ 0 + n < σ (k + 1)) →
+      (∀ {t : Nat} {s : S} {a : A} {u : S}, E t s → P.step s a u → E (t + 1) u) →
+        Becoming.Viability.BlockStep P R σ E F near gain →
+          ∀ {after : S → Q → V → Prop},
+            (∀ (k : Nat) (s : S) (q : Q) (r : V) (w : List A) (u : S),
+                E (σ k) s → F k q → near s q r → w.length < σ (k + 1) - σ k → Generative.Trace P s w u → after u q r) →
+              ∀ {s₀ t : S} {q₀ : Q} {r₀ : V} {w : List A},
+                E (σ 0) s₀ →
+                  F 0 q₀ →
+                    near s₀ q₀ r₀ →
+                      Generative.Trace P s₀ w t →
+                        ∃ k q bs,
+                          bs.length = k ∧
+                            σ k ≤ σ 0 + w.length ∧
+                              σ 0 + w.length < σ (k + 1) ∧
+                                F k q ∧ Generative.Trace R q₀ bs q ∧ after t q (Becoming.Viability.iterMap gain k r₀)

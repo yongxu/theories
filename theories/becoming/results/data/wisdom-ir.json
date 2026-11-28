@@ -1,0 +1,558 @@
+{
+  "schema_version": 3,
+  "about": "AI-written canonical Schema v3 Wisdom IR (28 November 2026, audited by Codex Astra & Claude Fable) governing the compiled 4-register architecture across Dual-Core (`Core Kernel I` + `Core Kernel II`), 7-pillar `ConstructiveSynthesis`, two formal firewalls, Stratum-3 `生生` normative commitments (schema-locked to zero `lean_anchors`), and the unified `L0-L3` Breakage Atlas. Strict 3-tier authority order: (1) verified Lean 4 signature auto-pulled from passed receipts -> (2) Controlled EN/ZH premises -> (3) non-canonical lexical-modal-checked Classical Chinese mnemonic crest (`文言简铭`).",
+  "title_en": "Wisdom Minimal Formal Kernel & Orthogonal Translation IR (Schema v3)",
+  "title_zh": "道理最小形式核与正交翻译中间表示（Schema v3）",
+  "atoms": [
+    {
+      "id": "K1-modal-blindness",
+      "kernel_slot": "K1",
+      "en_name": "Quotient Blindness & Optimization Drain",
+      "zh_name": "商盲与极度暗耗",
+      "brief_en": "Closed certs cannot split agreeing fibers; Rising+Room+Frontier puts unread coords at eligible min.",
+      "brief_zh": "闭证莫能分同商异果；具升序余易，极界取未读之低。",
+      "plain_en": "Any certificate closed under an interface equivalence `Agree` cannot be both sound and complete across an agreeing fiber split (`u₁` viable, `u₂` failing); a summary is context-exact iff its fibers preserve contextual equivalence, an exact certificate for a wider relation `Agree'` exists iff the target is closed under `Agree'` (which in particular separates the exhibited good/bad pair, `widening_refines_separates`), and under `Optimum.Rising`, `Optimum.Room`, and an attained `Requirement.Frontier`, any frontier optimum places unread coordinates at their coordinatewise eligible minimum (`least_of_room`).",
+      "plain_zh": "凡在接口等价关系 `Agree` 下封闭的认证，莫能在同表异果的纤维分裂上同时做到可靠与完备；摘要精确当且仅当其纤维保持语境等价；拓宽后的关系 `Agree'` 存在精确认证当且仅当目标在其下封闭（进而切开该善恶分裂对，`widening_refines_separates`）；在 `Optimum.Rising`、腾挪余地 `Optimum.Room` 与可达到前沿 `Requirement.Frontier` 之下，前沿极值点将未读坐标压至允许下界（`least_of_room`）。",
+      "modality_class": "impossibility_under_premises",
+      "rule2_empirical_caveat": "Applies only when the real selector or monitor strictly factors through the declared quotient and satisfies `Rising`, `Room`, and attained `Frontier`; refuted as a blanket claim where function-approximation leakage couples unread features indirectly (`EM1`) or hard constraints eliminate trade-off room.",
+      "rule2_empirical_caveat_zh": "仅在现实选择者或监视器严格经由所声明商划分分解且满足 `Rising`、`Room` 与可达到 `Frontier` 时适用；若存在函数逼近泄漏使未读特征间接耦合（`EM1`），或硬约束消除腾挪余地，则笼统推论不成立。",
+      "lean_anchors": [
+        "Becoming.Kernel.Modal.agree_refutes_closed_cert",
+        "Becoming.Kernel.Modal.factorizing_cert_iff_closed",
+        "Becoming.Kernel.Modal.exactSummary_iff_fibers",
+        "Becoming.Kernel.Modal.widening_refines_separates",
+        "Becoming.Flow.unselected_beyond_coupling",
+        "Becoming.Optimum.least_of_room"
+      ],
+      "test_ids": [
+        "UE31b",
+        "MQ1 (simulation)",
+        "EM1",
+        "NASL-B2",
+        "SE1",
+        "CAHR-CV"
+      ],
+      "crest": {
+        "text": "若商合异，闭证莫能两全；具升序余易，极界取未读之低。",
+        "canonical": false
+      },
+      "tier1_en": "Treat every proxy metric, judge, and compressed report as blind to whatever does not couple into it (directly or indirectly); audit unmeasured dependencies and concrete rollouts before raising optimization pressure.",
+      "tier2_en": "Check whether the target is closed under the widened interface (`factorizing_cert_iff_closed`, separating exhibited splits via `widening_refines_separates`), test whether `Rising` + `Room` + `Frontier` trade unread coordinates for score (`least_of_room`), and inspect fiber lifting (`UE31b`, `NASL-B2`).",
+      "tier1_zh": "把每一个代理指标、评判器与压缩报表都视作对未直接或间接耦合之物一无所见的盲眼装置；放大优化压力前先盘点未耦合根基并核验落盘回放。",
+      "tier2_zh": "核验目标在拓宽接口下是否整体封闭（`factorizing_cert_iff_closed`，并经 `widening_refines_separates` 切开分裂对）、检查 `Rising` + `Room` + `Frontier` 是否以未读坐标换取分数（`least_of_room`），并检验纤维提升（`UE31b`、`NASL-B2`）。",
+      "crosswalk_en": "[Plato's cave](results/atlas/crosswalk/greek-roman.md#cx-greek-plato-cave) (`agreement`, law: shadow-coupled rewards select shadow prediction only; *`和非同`*: no transcendent Form of the Good or external duty in Lean); [Luhmann resonance](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-luhmann-resonance) (`agreement`, reading: disruptions act only through system code; *`和非同`*: autopoietic communication theory exceeds coupling closures); [Goodhart's law](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-goodhart-regularity) (`scope`: pins down the exact `Rising` + `Room` + `Frontier` domain; *`和非同`*: behavioral adaptation exceeds static room); [Huang Zongxi 积累莫返](results/atlas/crosswalk/chinese-classical.md#cx-cc-huang-jilei-mofan) (`agreement`, reading: merged sums erase distinctions; *`和非同`*: political ratchet unmodeled); Zhuangzi (bounded vantage) & RLHF sycophancy / proxy blindness.",
+      "crosswalk_zh": "[柏拉图洞穴寓言](results/atlas/crosswalk/greek-roman.md#cx-greek-plato-cave)（`agreement` 相合，律：只耦合阴影的奖赏只选测影者；*和非同*：Lean 不设超越善之理念）；[卢曼系统共振](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-luhmann-resonance)（`agreement` 相合，读法：扰动须折入自身符码方起反应；*和非同*：沟通自创生论超出耦合闭包）；[古德哈特定律](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-goodhart-regularity)（`scope` 定域：框定 `Rising` + `Room` + `Frontier` 精确边界；*和非同*：博弈改行超出静态余地）；[黄宗羲《明夷待访录》积累莫返](results/atlas/crosswalk/chinese-classical.md#cx-cc-huang-jilei-mofan)（`agreement` 相合，读法：名目归并即失分际；*和非同*：未推政治加税棘轮）；庄子井蛙、中庸隐微与 RLHF 代理盲区。"
+    },
+    {
+      "id": "K2-dissipative-openness",
+      "kernel_slot": "K2",
+      "en_name": "Dissipative Openness & Cyclic Small-Gain",
+      "zh_name": "耗散开放与小增益环",
+      "brief_en": "Recurring quantum-dissipative families rule out unfed tails; Willems gain <=1 stays invariant, gainComp >1 escapes.",
+      "brief_zh": "频耗定额族不得闭久；环益不逾一可守，逾一有环可逸。",
+      "plain_en": "Three distinct theorems cover openness and cyclic feedback: (1) for a finite distinct family with balance, dissipation at fixed `Nat` loss quantum, continued presence, and arbitrarily late taking, an unfed tail is impossible (`fed_from_beyond`); (2) in Core I over `Nat`, paired dissipativity with pooled `draw ≤ supply` on allowed inputs preserves sublevels (`cyclic_pair_dissipative_invariant`); (3) over `ℝ`, Willems quadratic cross-feedback (`0 ≤ γ₁, γ₂`, quadratic supply bounds, initial sublevel inside guard) certifies `Viability.Kernel` when `γ₁ * γ₂ ≤ 1`, whereas the constructed `gainComp` loop witness escapes every finite positive weighted sublevel from every nonzero initial state whenever `γ₁, γ₂ > 0` and `γ₁ * γ₂ > 1` (`small_gain_gt_one_escapes_parametric`); separately, a concrete shared-stock witness contrasts stale-snapshot concurrent collapse against live post-commit rereads (`concurrent_serial_dichotomy`).",
+      "plain_zh": "三条分立定理刻画开放与环路反馈：（1）对具守恒、固定自然数耗损定额、持续在场且任意晚仍取用的有限无重族，无外部补给的闭合尾段不可能存在（`fed_from_beyond`）；（2）Core I 在 `Nat` 上对允许输入满足联合 `draw ≤ supply` 的耗散对保持子水平集不变（`cyclic_pair_dissipative_invariant`）；（3）实数域上，满足 `0 ≤ γ₁, γ₂`、二次供给界且初始子水平集含于守卫的 Willems 环路在 `γ₁ * γ₂ ≤ 1` 时认证 `Viability.Kernel`，而在 `γ₁, γ₂ > 0` 且 `γ₁ * γ₂ > 1` 时具体构造的 `gainComp` 环路从任一非零初态皆逃逸一切有限正权子水平集（`small_gain_gt_one_escapes_parametric`）；另以共享储备具体见证对照过期快照并发击穿与提交后实时重读之存续（`concurrent_serial_dichotomy`）。",
+      "modality_class": "conditional_universal",
+      "rule2_empirical_caveat": "Discrete openness breaks under infinitely divisible Archimedean draws without a minimum loss quantum (`rest_needs_quantum`), non-recurring taking, or strictly lossless cycles; real ecological stocks (`MQ3` 0/4, `MQ7` 0/1) often exhibit non-threshold substitution and recovery absent from rigid threshold drawdown models.",
+      "rule2_empirical_caveat_zh": "若取耗无限可分而无最小损耗定额（`rest_needs_quantum`）、不再反复取用或系统严格无耗，则离散开放律不适用；现实生态存量（`MQ3` 0/4、`MQ7` 0/1）常含替代与恢复机制，不同于刚性阈值耗竭模型。",
+      "lean_anchors": [
+        "Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant",
+        "OperationalSpace.Willems.quadratic_small_gain_certifies_kernel",
+        "OperationalSpace.Willems.small_gain_gt_one_escapes_parametric",
+        "Becoming.Flow.fed_from_beyond",
+        "Becoming.PolyComposition.ConcurrentSerialWitness.concurrent_serial_dichotomy"
+      ],
+      "test_ids": [
+        "MQ3",
+        "MQ7",
+        "CG1",
+        "CG2",
+        "NASL-B3"
+      ],
+      "crest": {
+        "text": "凡有限频耗定额者，不得闭久；若环益不逾一可守，逾一有环可逸。",
+        "canonical": false
+      },
+      "tier1_en": "Never certify collective safety from isolated agent balance sheets or stale pre-deployment checks; map external inflows and impose a shared-reserve ledger before scaling concurrent actors.",
+      "tier2_en": "Check pooled net draw against gated renewal (`WithinJoint`), verify nonnegative cyclic feedback gains (`γ₁ * γ₂ ≤ 1` vs. `> 1`) and guard inclusion of the initial sublevel, and enforce live post-commit reserve rereads rather than stale-snapshot turn order (`NASL-B3`).",
+      "tier1_zh": "绝不以单个智能体局账平衡或上线前陈旧快照推断整体安全；并发放量前先查明外部补给并建立共享底物总账硬顶。",
+      "tier2_zh": "核验联合净取用相对门限再生（`WithinJoint`）、核算非负环路增益乘积（`γ₁ * γ₂ ≤ 1` 对照 `> 1`）及初始子水平集含于守卫，并以提交后实时重读取代过期快照轮转（`NASL-B3`）。",
+      "crosswalk_en": "[Schrödinger & Prigogine open systems](results/atlas/crosswalk/dynamics-physics-complexity.md#cx-dpc-prigogine-open) (`agreement`, law: dissipative structure needs boundary flux; *`和非同`*: continuous entropy production exceeds discrete counts); [Meadows commons feedback](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-trap-tragedy-missing-feedback) (`scope`: feedback alone fails when non-pivotal or outrun); [Aristotle & Thucydides common neglect](results/atlas/crosswalk/greek-roman.md#cx-greek-common-neglect) (`agreement`, law; *`和非同`*: no property regime prescribed); [Marx metabolic rift](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-marx-metabolic-rift) (`agreement`, law; *`和非同`*: historical rent analysis unmodeled); [Kimmerer Honorable Harvest](results/atlas/crosswalk/indigenous-african.md#cx-indaf-honorable-harvest) (`scope`: robust Tier-1 caps; *`和非同`*: animate kinship lies outside flow arithmetic); [Ostrom commons](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-ostrom-commons) (`agreement`, reading; *`和非同`*: rules can stay kept yet wrong); Buddhism dependent arising, Daoism, Lushi Chunqiu 竭泽而渔, database concurrency isolation.",
+      "crosswalk_zh": "[薛定谔与普里戈金开放系统](results/atlas/crosswalk/dynamics-physics-complexity.md#cx-dpc-prigogine-open)（`agreement` 相合，律：耗散形态须靠跨界通流；*和非同*：连续熵产率超出离散计数）；[梅多斯公地缺反馈](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-trap-tragedy-missing-feedback)（`scope` 定域：接上反馈若无关键扭转权仍会耗竭）；[亚里士多德与修昔底德公地失照](results/atlas/crosswalk/greek-roman.md#cx-greek-common-neglect)（`agreement` 相合，律；*和非同*：不规定产权制度）；[马克思新陈代谢断裂](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-marx-metabolic-rift)（`agreement` 相合，律；*和非同*：不涉历史地租与价值形式）；[基默尔有礼之采](results/atlas/crosswalk/indigenous-african.md#cx-indaf-honorable-harvest)（`scope` 定域：低信息量守底上界；*和非同*：活体亲族回赠在算术之外）；[奥斯特罗姆公地治理](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-ostrom-commons)（`agreement` 相合，读法；*和非同*：规则可被遵守却仍定错）；佛家缘起、道家有无相生、《吕氏春秋》竭泽而渔与并发数据库隔离。"
+    },
+    {
+      "id": "K3-viability-gfp-synthesis",
+      "kernel_slot": "K3",
+      "en_name": "Gfp Viability & Partial-Obs Policy Synthesis",
+      "zh_name": "不动点存活性与界锥",
+      "brief_en": "Gfp characterizes trace safety; WinningBelief <-> safe obs policy (finite exec <=2^|X|); probeGame iff floor+draw<=res.",
+      "brief_zh": "最大不动点刻画迹安全；信念核等价观测安全策；探针游戏充要余裕。",
+      "plain_en": "Four distinct results govern viability and observation boundaries: (1) impredicative `Modal.Gfp` characterizes universal safety over all finite reachable traces (`gfp_step_viability`, vacuously including guarded deadlocks); (2) in partial-observation games, `B₀ ∈ WinningBelief G` iff a non-blocking safe observation policy exists (`winningBelief_iff_exists_safe_obs_policy`, `noncomputable` witness; executable `≤ 2^|X|` synthesis `finite_exec_synthesis` additionally requires finite types, decidable guard/steps, exhaustive action list, and fallback); (3) in `probeGame` from `probeInitBelief`, survival holds iff `floor + probeDraw ≤ res` (`probe_resolution_reserve_iff`); (4) `boundary_sweet_spot_sandwich` proves strict class-count ordering `classCount O_coarse < classCount O* < classCount O_fine` assuming coarse failure, fine failure, a viable middle partition, refinement, and monotone upkeep on a nonempty state list.",
+      "plain_zh": "四条分立定理刻画存活性与观测边界：（1）非直谓 `Modal.Gfp` 刻画一切有限可达迹上的全称安全（`gfp_step_viability`，空真包含受守卫死锁）；（2）在局部观测博弈中，`B₀ ∈ WinningBelief G` 当且仅当存在无死锁安全观测策略（`winningBelief_iff_exists_safe_obs_policy` 为非可计算存在性；可执行的 `≤ 2^|X|` 步有限综合 `finite_exec_synthesis` 另需有限类型、可判定守卫与步进、完备动作列表及保底动作）；（3）在 `probeGame` 从 `probeInitBelief` 出发时，存续当且仅当 `floor + probeDraw ≤ res`（`probe_resolution_reserve_iff`）；（4）在给定非空状态列表上假设过粗失败、过细失败、存在可行中间划分、精化关系与单调维护开销时，`boundary_sweet_spot_sandwich` 证得严格类数夹逼 `classCount O_coarse < classCount O* < classCount O_fine`。",
+      "modality_class": "conditional_universal",
+      "rule2_empirical_caveat": "Assumes every shared resource across composed components is declared on the interface (hidden coupling breaks composition) and upkeep is bounded; in our 880-episode generative-viability benchmark, conservative lag-floor gating under-explored (`H3` 0.550 < 0.700 and `H5` 27/40 remain recorded as defeated), and field handoff tests (`CAH`, `CAHR`) exposed urgent deadline misses under incomplete public fields.",
+      "rule2_empirical_caveat_zh": "假设组合组件间一切共享资源皆已在接口显式声明且维护开销有界（隐蔽耦合会击穿组合性）；在 880 回合生成存活性基准中，保守滞后门控导致探索不足（`H3` 0.550 < 0.700 与 `H5` 27/40 如实保留为败绩），且实地交接检验（`CAH`、`CAHR`）暴露公开字段不全下的紧迫期限漏检。",
+      "lean_anchors": [
+        "Becoming.Kernel.Modal.gfp_step_viability",
+        "ConstructiveSynthesis.PartialObs.winningBelief_iff_exists_safe_obs_policy",
+        "ConstructiveSynthesis.PartialObs.finite_exec_synthesis",
+        "ConstructiveSynthesis.PartialObs.probe_resolution_reserve_iff",
+        "GenerativeViability.boundary_sweet_spot_sandwich"
+      ],
+      "test_ids": [
+        "MQ4",
+        "MQ6",
+        "CG3 (round 2)",
+        "CAH",
+        "CAHR"
+      ],
+      "crest": {
+        "text": "核为最大守卫不动点；若粗细俱败而中可行，则类居二界间；余足供探乃存。",
+        "canonical": false
+      },
+      "tier1_en": "Before composing individually safe agents, declare every shared bottleneck explicitly and budget sensing and coordination upkeep so oversight never starves the reserve floor.",
+      "tier2_en": "Verify `floor + V_O(b) + ifaceDraw(O) ≤ reserve` and `floor + probeDraw ≤ res` (as in `probeGame`), synthesize belief-space non-blocking policies (`AdmissibleAct`) rather than deadlocking guards, and refine partitions only when post-probe headroom survives.",
+      "tier1_zh": "把各自合格的模块合装上线前，先显式亮明一切共享瓶颈，并为观测与协调开销预留硬预算，避免监护本身压穿生存底线。",
+      "tier2_zh": "核算 `floor + V_O(b) + ifaceDraw(O) ≤ reserve` 与 `floor + probeDraw ≤ res`（如 `probeGame`），在信念空间合成满足 `AdmissibleAct` 的无死锁策略，并仅在探针后余裕充沛时精化划分。",
+      "crosswalk_en": "[Aubin viability & invariance kernels](results/atlas/crosswalk/dynamics-physics-complexity.md#cx-dpc-viability) (`agreement`, law: largest closed guard set; *`和非同`*: Aubin's existential branching viability kernel and continuous tangency cones differ from universal `Modal.Gfp` until coupled with `PartialObs` policy synthesis); [Maturana & Varela autopoiesis](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-autopoiesis) (`divergence`: `OpenComponent` models stop below full self-produced organizational closure); [Hans Jonas needful freedom](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-jonas-needful-freedom) (`agreement`, law on persistence through flux; *`和非同`*: Jonas's derivation of moral ought stops at Firewall 2); [Guoyu 和实生物，同则不继](results/atlas/crosswalk/relational-self-and-datong.md#cx-rsd-he-not-tong) (`scope`: exact differentiation vs. upkeep trade-off, not a universal metaphysical law); rate-distortion theory & membrane upkeep.",
+      "crosswalk_zh": "[Aubin 存活性核与不变核](results/atlas/crosswalk/dynamics-physics-complexity.md#cx-dpc-viability)（`agreement` 相合，律：最大封闭守卫集；*和非同*：Aubin 连续切锥与存在性分支核不同于全称 `Modal.Gfp`，须由 `PartialObs` 策略合成补齐）；[马图拉纳与瓦雷拉自创生](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-autopoiesis)（`divergence` 相分：`OpenComponent` 未达完全自我生产的组织闭环）；[汉斯·约纳斯有求之自由](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-jonas-needful-freedom)（`agreement` 相合，律；*和非同*：由代谢推演伦理应当止于防火墙 2）；[史伯《国语》和实生物、同则不继](results/atlas/crosswalk/relational-self-and-datong.md#cx-rsd-he-not-tong)（`scope` 定域：精确定域于区分与维系代价之锥，非全称形上律）；率失真理论与生物膜代谢开销。"
+    },
+    {
+      "id": "K4-enriched-anti-ranking",
+      "kernel_slot": "K4",
+      "en_name": "Anti-Ranking, Monotone Bounded Rank & Scale Bounds",
+      "zh_name": "反全序与跨阶不可约",
+      "brief_en": "Crossed contexts refute total orders; monotone bounded ranks hit an adjacent plateau; catalytic words need (m+1)^k codes.",
+      "brief_zh": "交错境否全序；单调有界秩现暂平；特定催化升阶须(m+1)^k码。",
+      "plain_en": "Whenever two contexts cross (`live c a`, `¬ live c b`, `live d b`, `¬ live d a`), no total relation preserves contextual viability uniformly (`total_refutes_crossed_relations`; nested liveness profiles admit a total preorder via `total_safe_iff_nested`), and on a viable complementary pair with two failing clones no upward-closed binary certificate over a total preorder factors through a scalar summary (`monotone_scalar_collapse`); a **monotone** `BoundedRankChain N` guarantees at least one adjacent equality `rank k = rank (k + 1)` within `≤ N - rank 0` steps (not permanent constancy without persistence); for the constructed catalytic word list `allWords k m : List (List Nat)` and an `ε < 1/2` approximate summary, any covering finite code set satisfies `(m + 1)^k ≤ codes.card` (`≥ k · log₂(m + 1)` bits; constant `1` at `m = 0`), paired with constructed strict `k → k + 1` separation pairs (`scale_irreducibility_periodic_table`, Mathlib 3 axioms).",
+      "plain_zh": "只要两语境交错（甲适此而不适彼、乙适彼而不适此），任何全关系皆无法一致保活（`total_refutes_crossed_relations`；当且仅当保活谱嵌套时存在全预序 `total_safe_iff_nested`），且在具可行互补对与两个失效克隆的模型上，任何全预序上的上闭二元认证皆无法经标量摘要分解（`monotone_scalar_collapse`）；**单调**有界秩链 `BoundedRankChain N` 必在至多 `N - rank 0` 步内出现至少一次相邻相等 `rank k = rank (k + 1)`（无持久性假设则不保永驻）；在所构造的 `List (List Nat)` 催化词族 `allWords k m` 及 `ε < 1/2` 近似摘要上，任意覆盖有限码集皆满足 `(m + 1)^k ≤ codes.card`（`≥ k · log₂(m + 1)` 比特，`m = 0` 时退化为常数 `1`），并配以逐阶构造的严格 `k → k + 1` 分离对（`scale_irreducibility_periodic_table`，标准 Mathlib 三公理）。",
+      "modality_class": "impossibility_under_premises",
+      "rule2_empirical_caveat": "Scalar collapse holds only when viability genuinely crosses contexts (`total_safe_iff_nested`; nested contexts admit a total preorder), while adjacent-plateau rank stabilization separately requires rank-chain monotonicity (`BoundedRankChain`). In `VD1`, every frozen rule on human/LLM valuer agreement across widenings vs. mixed pairs failed, while `UE31b` empirically refuted a 3-number macro summary on flour-beetle life stages.",
+      "rule2_empirical_caveat_zh": "标量坍缩仅在存活性确实跨语境交错时成立（`total_safe_iff_nested`；语境嵌套时全预序已足），而有界秩链暂平则另行要求秩链单调性（`BoundedRankChain`）。在 `VD1` 中，关于人机评判者对扩宽与混合对一致性的全部冻结规则皆未通过，而 `UE31b` 实证反驳了拟谷盗虫态上的三数宏观摘要。",
+      "lean_anchors": [
+        "Becoming.Kernel.Enriched.total_refutes_crossed_relations",
+        "Becoming.Kernel.Enriched.monotone_scalar_collapse",
+        "Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_within_slack",
+        "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"
+      ],
+      "test_ids": [
+        "VD1",
+        "VD2",
+        "UE31b",
+        "W4-B3"
+      ],
+      "crest": {
+        "text": "若境交错，单标莫能兼保；单调有界秩必有暂平，正基催化升阶须增码。",
+        "canonical": false
+      },
+      "tier1_en": "Refuse single-number composite leaderboards for multi-context safety and never treat a coarse macro summary as lossless across scale jumps.",
+      "tier2_en": "Test whether safety contexts are nested or crossed (`total_safe_iff_nested`), retain partial orders or multi-objective vectors on crossed regimes, verify monotonicity before claiming rank stabilization, and audit micro-to-macro step-lifting (`abs.Lifts`) or Petz recovery gaps.",
+      "tier1_zh": "拒绝用单一综合总分给跨语境安全排座次，也绝不把粗粒度宏观摘要当成跨尺度的无损缩写。",
+      "tier2_zh": "核验安全语境究竟嵌套还是交错（`total_safe_iff_nested`），交错区保留偏序或向量判据；援引秩稳定前先核验单调性，并实测微至宏步进提升（`abs.Lifts`）或 Petz 恢复缺口。",
+      "crosswalk_en": "[Whitehead fallacy of misplaced concreteness](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-whitehead-misplaced-concreteness) (`agreement`, method: abstractions hide dropped distinctions; *`和非同`*: Whitehead's process ontology is not assumed); [Nyāya `vyāpti` & `upādhi`](results/atlas/crosswalk/other-indian.md#cx-oi-vyapti) (`scope`: hidden limiting condition splits concomitance; *`和非同`*: Nyāya realism of universals uncarried); [Conant & Ashby Good Regulator](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-good-regulator) (`divergence`: coarser summaries still suffice when merged fibers share actions); [Nāgārjuna `MMK` 24.18](results/atlas/crosswalk/buddhist.md#cx-buddhist-mmk-24-18-designation-and-views) (`contrary-reading`: Madhyamaka relinquishes all views whereas formal theory builds checkable models); [Amartya Sen intersection approach](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-sen-intersection) (`agreement`, law: partial comparability leaves mixed trade-offs unranked); renormalization group & causal abstraction.",
+      "crosswalk_zh": "[怀特海错置具体性谬误](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-whitehead-misplaced-concreteness)（`agreement` 相合，方法：抽象遮蔽所舍之异；*和非同*：不采其现实实有本体论）；[正理派遍充与限定条件 `upādhi`](results/atlas/crosswalk/other-indian.md#cx-oi-vyapti)（`scope` 定域：漏记条件即裂律；*和非同*：不采共相实在论）；[Conant-Ashby 良调节器](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-good-regulator)（`divergence` 相分：合并纤维若动作相容则粗摘要仍足用）；[龙树《中论》假名与离见](results/atlas/crosswalk/buddhist.md#cx-buddhist-mmk-24-18-designation-and-views)（`contrary-reading` 反读：中观离一切见，形式理论建构可证伪模型）；[阿马蒂亚·森交集法](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-sen-intersection)（`agreement` 相合，律：混合权衡诚实留作不可比偏序）；重整化群与因果抽象。"
+    },
+    {
+      "id": "K5-diagonal-and-counting",
+      "kernel_slot": "K5",
+      "en_name": "Lawvere Diagonal, Finite Counting & Pace Law",
+      "zh_name": "对角盲隙与步长律",
+      "brief_en": "Everywhere-moving self-maps leave a diagonal gap; finite stocks miss distinct sequences; uniform N-bound courses need 2N-1.",
+      "brief_zh": "自指遍移留盲隙；限库莫尽异列；辨满 N 态常程需 2N-1 步。",
+      "plain_en": "Any self-indexing map paired with an everywhere-moving endomorphism (`Moves same f`, i.e., `∀ b, ¬ same b (f b)`) leaves its diagonal `gap f ψ` unsaid (`gap_unsaid`); constructively with zero decidability, under a symmetric transitive comparison an `L`-indexed reading stock cannot cover an unbounded pairwise-distinguishable sequence (`indexed_stock_unheld`: `¬ ∀ n, ∃ i < L, ...`), periodic schedules of periods `2` and `3` collide within every length-`6` window (`coprime_phase_hits_overlap_from`), and uniformly identifying all output courses generated by held deterministic rules each bounded by `N` over an alphabet with two distinct outputs holds iff `L ≥ 2N - 1` (`pace_law`).",
+      "plain_zh": "凡自指索引配以遍移无不动点变换（`Moves same f`，即 `∀ b, ¬ same b (f b)`），必遗留自身不能言说的对角盲隙 `gap f ψ`（`gap_unsaid`）；在对称传递比较与两两可分序列上，有限 `L` 项读库以零可判定性构造证得 `¬ ∀ n, ∃ i < L, ...`（`indexed_stock_unheld`）；周期为 `2` 与 `3` 的调度在任意长度为 `6` 的窗口内必发生相位碰撞（`coprime_phase_hits_overlap_from`）；在至少二值输出字母表上，要对一切状态界不超过 `N` 的固定确定性规则一致辨识其输出历程，步长充要条件为 `L ≥ 2N - 1`（`pace_law`）。",
+      "modality_class": "impossibility_under_premises",
+      "rule2_empirical_caveat": "`pace_law` governs uniform worst-case output-course identification across all held `N`-bounded rules (particular pairs can separate earlier, while unbounded latent modes make `2N - 1` insufficient); similarly `coprime_phase_hits_overlap_from` proves the `(2, 3)` coprime period case (non-coprime periodic schedules can remain disjoint forever). In `NASL-B1`, nonlinear learners (`mlp_q`, `reinforce_mlp`) broke exact tabular pace-margin boundaries via switch inertia, and in `WL-B123`, B1 all-horizon block contraction failed.",
+      "rule2_empirical_caveat_zh": "`pace_law` 刻画对一切 `N` 界规则一致辨识输出历程的最坏步长（具体成对情形可更早分离，而未知无界潜态下 `2N - 1` 亦不足）；相位碰撞定理专证互质 `(2, 3)` 周期（非互质周期调度可永不相交）。在 `NASL-B1` 中，非线性学习者因切换惯性击穿表格步长界，而 `WL-B123` 中 B1 全视界块收缩未触发。",
+      "lean_anchors": [
+        "Becoming.Kernel.Diagonal.gap_unsaid",
+        "Becoming.Kernel.FiniteCounting.indexed_stock_unheld",
+        "Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap_from",
+        "Becoming.Pace.pace_law"
+      ],
+      "test_ids": [
+        "MQ5",
+        "NASL-B1",
+        "WL-B123",
+        "UE32"
+      ],
+      "crest": {
+        "text": "凡自指遍移，必遗未言；限库莫尽异列，辨满 N 态常程需 2N-1 步。",
+        "canonical": false
+      },
+      "tier1_en": "Treat short passing evaluations as inconclusive rather than proof of generalization, distrust any claim of total self-transparency, and check coprime periodic schedules (like periods 2 and 3) for guaranteed window collisions.",
+      "tier2_en": "Size worst-case uniform identification windows to `L ≥ 2N - 1` (or `|S| - 1` Krylov steps at `L2`), audit diagonal blind spots under everywhere-moving rewrites, and verify finite stock capacity and coprime phase windows.",
+      "tier1_zh": "把短窗口内的满分评测只当暂未证伪而非泛化证明，警惕任何声称完全自明自证的系统，并排查互质周期任务（如 2 与 3 周期）的必然窗内撞期。",
+      "tier2_zh": "按最坏一致辨识需求配齐 `L ≥ 2N - 1` 的辨识窗（`L2` 下按 `|S| - 1` Krylov 步），审视自指控制器的遍移对角盲隙，并核验有限库存容限与互质周期碰撞窗口。",
+      "crosswalk_en": "[Ashby Law of Requisite Variety](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-ashby-requisite-variety) (`agreement`, law: regulator capacity bounds disturbance absorption; *`和非同`*: our laws bound horizon `2N - 1` and combinatorial stock rather than entropy); [Sextus Empiricus on induction](results/atlas/crosswalk/greek-roman.md#cx-greek-sextus-induction) (`scope`: with known `N` induction turns exact at `2N - 1`, without `N` finite prefixes stay open; *`和非同`*: Sextus presses warrant for `N` itself); [Carlson & Doyle HOT](results/atlas/crosswalk/dynamics-physics-complexity.md#cx-dpc-hot) (`agreement`, reading: tuning for frequent events concentrates tail fragility; *`和非同`*: no power-law distribution assumed); [Tainter declining marginal complexity](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-tainter-complexity) (`not-carried`: explicitly not claimed); Lawvere fixed-point theorem & Moore (1956) automata identification.",
+      "crosswalk_zh": "[艾什比必要多样性定律](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-ashby-requisite-variety)（`agreement` 相合，律：调节多样性约束抗扰上限；*和非同*：本论直接界定 `2N - 1` 步长与有限库存而非信息熵）；[塞克斯都·恩披里柯论归纳](results/atlas/crosswalk/greek-roman.md#cx-greek-sextus-induction)（`scope` 定域：已知 `N` 则于 `2N - 1` 化为演绎，无 `N` 则有限前缀永不闭合；*和非同*：怀疑派追问 `N` 之依据）；[Carlson-Doyle 高度优化容忍 HOT](results/atlas/crosswalk/dynamics-physics-complexity.md#cx-dpc-hot)（`agreement` 相合，读法：专攻常扰则脆于意外；*和非同*：不设幂律分布）；[泰因特复杂性收益递减](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-tainter-complexity)（`not-carried` 未承继，明示不主张）；Lawvere 不动点定理与 Moore (1956) 自动机辨识界。"
+    },
+    {
+      "id": "K6-operational-dpi-and-dv",
+      "kernel_slot": "K6",
+      "en_name": "Universal Base-Norm DPI & Donsker–Varadhan Bridge",
+      "zh_name": "基范数 DPI 与变分桥",
+      "brief_en": "Positive unit-preserving channels contract baseDist across L2/L3; DV bridges prior mean, θ=1 FEP, and θ->∞ minimax.",
+      "brief_zh": "保正保单位信道跨 L2/L3 缩距；变分参量贯通先验、自由能与极险。",
+      "plain_en": "In any matrix-free `BaseNormSpace`, every positive, linear, unit-functional-preserving channel (`OperationalChannel`, i.e., trace-preserving in the Schrödinger picture) contracts `baseDist` on normalized states in five lines (`baseDist_dpi`), deriving classical `L2` Markov-kernel TV-DPI and quantum `L3` CPTP Kraus trace-distance DPI directly without spectral detour. Over a finite support `S` with a normalized full-support prior `π` and simplex `q`, for finite `θ > 0`, `Λ_θ(ℓ) - DV_θ(q) = (1/θ) D_KL(q ‖ π_θ)` (`dv_gap_eq_kl`, strict gap off `tiltedLaw` on `S` via `dvObjective_eq_riskSensitiveValue_iff`), with separate limits `θ → 0⁺` (prior mean) and `θ → +∞` (supremum, recovering `L1` minimax `totalBurden` over nonempty finite action lists, inhabited fibers, natural draws, and interface cost), and at `θ = 1` with positive likelihood `ℓ = log lik`, `-dvObjective` recovers exact Bayesian variational free energy and `-riskSensitiveValue` recovers surprisal.",
+      "plain_zh": "在无矩阵基范数空间 `BaseNormSpace` 中，任何保正、线性且保单位泛函的信道 `OperationalChannel`（薛定谔绘景下即保迹）在归一化态上皆收缩操作距离 `baseDist`（`baseDist_dpi`），直接统一导出经典 `L2` 马尔可夫核全变差 DPI 与量子 `L3` CPTP Kraus 迹距 DPI 而无需谱分解绕道。在有限支集 `S`、归一化满支集先验 `π` 与单纯形 `q` 上，对有限 `θ > 0` 成立 `Λ_θ(ℓ) - DV_θ(q) = (1/θ) D_KL(q ‖ π_θ)`（`dv_gap_eq_kl`，在 `S` 上偏离 `tiltedLaw` 呈严格缺口 `dvObjective_eq_riskSensitiveValue_iff`），并在独立极限下贯通 `θ → 0⁺`（先验期望）与 `θ → +∞`（最坏上确界，在非空有限动作、非空纤维、自然数消耗与接口代价下还原 `L1` 极小极大 `totalBurden`）；在 `θ = 1`、正似然 `ℓ = log lik` 处，`-dvObjective` 精确还原贝叶斯变分自由能而 `-riskSensitiveValue` 精确还原惊奇度。",
+      "modality_class": "conditional_universal",
+      "rule2_empirical_caveat": "Universal DPI applies to positive, linear, unit-functional-preserving channels (the theorem asserts no converse that every non-positive map expands distances), while `L2` classicality properties break at `L3` non-commutation (see `BREAKAGE-ATLAS.md`); DV duality assumes finite support with a normalized full-support prior and finite `θ > 0` (limits treated separately), and naive non-commutative Pinsker–Petz fails on 2×2 `Z`-dephasing (`0.379793 > 0.357628`).",
+      "rule2_empirical_caveat_zh": "普适 DPI 适用于保正、线性且保单位泛函的信道（并不逆称非保正映射必增距），而 `L2` 经典性在 `L3` 非对易处破缺（见 `BREAKAGE-ATLAS.zh.md`）；DV 对偶要求有限支集、归一化满支集先验与有限 `θ > 0`（端点极限分立证明），且朴素非对易 Pinsker–Petz 已在 `2×2` `Z`-退相干反例上被证伪（`0.379793 > 0.357628`）。",
+      "lean_anchors": [
+        "OperationalSpace.OperationalChannel.baseDist_dpi",
+        "OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm",
+        "OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm",
+        "OperationalSpace.DonskerVaradhan.dv_gap_eq_kl",
+        "OperationalSpace.DonskerVaradhan.dvObjective_eq_riskSensitiveValue_iff",
+        "OperationalSpace.DonskerVaradhan.tendsto_riskSensitiveValue_atTop"
+      ],
+      "test_ids": [
+        "WL-B123",
+        "W4-B3",
+        "MQ2"
+      ],
+      "crest": {
+        "text": "凡保正保单位信道，莫能增距；随参渐升，乃贯先验、自由能与极险。",
+        "canonical": false
+      },
+      "tier1_en": "Never expect downstream post-processing or noisy compression to manufacture distinguishability that upstream observations already erased, and distinguish substrate-universal laws from commutative shortcuts.",
+      "tier2_en": "Choose risk-sensitivity `θ` explicitly (recognizing `θ → 0⁺` recovers the prior mean, `θ = 1` yields Bayesian variational free energy `-dvObjective` and surprisal `-riskSensitiveValue`, while `θ → +∞` guards worst-case burden), verify that your channel is positive, linear, and unit-functional-preserving (trace-preserving), and at `L3` charge non-commutative Lüders measurement disturbance directly to `ifaceDraw`.",
+      "tier1_zh": "切莫指望下游后处理或压缩报表无中生有地变出上游观测已抹除的分辨力，并分清跨基底常律与仅在对易域有效的局部捷径。",
+      "tier2_zh": "显式设定风险敏感参数 `θ`（明辨 `θ → 0⁺` 为先验期望、`θ = 1` 经 `-dvObjective` 得变分自由能且经 `-riskSensitiveValue` 得惊奇度，而 `θ → +∞` 守最坏负担），核验信道保正且保单位泛函（保迹），并在非对易 `L3` 场景把吕德斯测量扰动直接计入 `ifaceDraw`。",
+      "crosswalk_en": "Classical distinction of invariant principle (`常`) vs. context-bound expedient (`权`); Shannon/Csiszár data-processing inequality, Friston active inference / variational free energy (`θ = 1` exact slice, not a universal law of agency), risk-sensitive control (`θ → +∞` minimax), and non-commutative quantum operational geometry (`L3` is a literal operator-algebra theorem, never a metaphor for social ambiguity or classical neural nets; `W4-B3` tests finite-dimensional cone scaling).",
+      "crosswalk_zh": "传统「常道」与「因境制宜之权」之分；香农与 Csiszár 数据处理不等式、主动推理与变分自由能（`θ = 1` 为精确特例，非宇宙万能律）、风险敏感控制（`θ → +∞` 极小极大）与非对易量子操作几何（强调 `L3` 属严格有限维算子代数定理，绝不玄学比附社会现象或经典神经网络；`W4-B3` 实测二维锥标度）。"
+    },
+    {
+      "id": "K7-reflective-capture-clocks",
+      "kernel_slot": "K7",
+      "en_name": "Reflective Capture, Competing Clocks & Open Future",
+      "zh_name": "自指捕获与竞速三钟",
+      "brief_en": "Share-only rules can self-blind and lock; universal causal escape <-> detect+switch < min(3 clocks); revocable handoffs keep AG EF.",
+      "brief_zh": "循偏改规可自盲成锁；察转早于三限方有通策脱锁；可撤交接留可返。",
+      "plain_en": "When a selection rule starts locked, favors upward-closed shares, resets monotonically from favoured share while external loss accrues `≥ 1`/step unread, lock outlives unbounded loss (`lock_outlives_loss`), and stateful reflective loops admit an active self-blinding rewrite witness (`active_self_blinding_rewrite_witness`). A single nominally sound causal policy succeeds across **all** admissible draining environments iff `τ_detect + τ_switch < min(τ_deplete, τ_lockout, τ_self_blind)` (`reflective_competing_clocks_iff`, 0 axioms `[]`; equality fails uniformly, though individual favorable runs can still survive). Separately, `OpenFuture` (`AG EF` reachability) is preserved under revocable handoffs (`openFuture_preserved_under_revocable_handoff`), destroyed in a concrete Boolean irreversible-coupling witness, and strictly stronger than a concrete safe-trap witness.",
+      "plain_zh": "当选择规则初始已锁、偏好上闭、仅依既得偏好单调重设且未读损失每步至少增一，锁定可历无界损失而不解（`lock_outlives_loss`），有状态自指回路亦存在主动自盲改写见证（`active_self_blinding_rewrite_witness`）。存在单一可靠因果策略能对**全部**容许耗竭环境成功，当且仅当 `τ_detect + τ_switch < min(τ_deplete, τ_lockout, τ_self_blind)`（`reflective_competing_clocks_iff`，严格 `0` 公理 `[]`；取等即失通策，唯个别有利轨线仍可偶存）。另由独立定理证得：开放未来 `OpenFuture`（`AG EF` 可达性）在可撤回交接下得以保持（`openFuture_preserved_under_revocable_handoff`），在具体布尔不可逆耦合例中丧失，并严格强于具体死陷阱安全例。",
+      "modality_class": "conditional_universal",
+      "rule2_empirical_caveat": "Deterministic lock requires noise-free monotone share-only updating (`Locked`, `Raises`, `ReadsShare`, `Accrues`, `Unread`); real systems with dissent, drift, or non-monotone readers can break simple locks (`LA2`: 1 dissenting loss note among 9 readers flipped LLM judge decisions `60/60` to `50/50`), while long telemetry lag (`lag = 8`, `NASL-B4`) and sub-cadence stealth bursts (`40/40` collapse) break guarded loops when clocks invert.",
+      "rule2_empirical_caveat_zh": "确定性锁死需无噪声初始已锁与单调循偏更新（`Locked`、`Raises`、`ReadsShare`、`Accrues`、`Unread`）；现实含异议或非单调评判的系统可打破简单锁定（`LA2`：9 位读者中 1 条异议即令选择由 `60/60` 翻至 `50/50`），而长遥测滞后（`lag = 8`，`NASL-B4`）与次节律偷袭脉冲（`40/40` 崩塌）在时钟倒挂时击穿守卫回路。",
+      "lean_anchors": [
+        "ConstructiveSynthesis.ReflectiveCapture.reflective_competing_clocks_iff",
+        "ConstructiveSynthesis.ReflectiveCapture.active_self_blinding_rewrite_witness",
+        "Becoming.ClosedCapture.lock_outlives_loss",
+        "ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff",
+        "ConstructiveSynthesis.ReflectiveCapture.openFuture_iff_kernel_reachAll"
+      ],
+      "test_ids": [
+        "LA2",
+        "LA3",
+        "LA1",
+        "NASL-B4"
+      ],
+      "crest": {
+        "text": "法唯循偏可自盲；唯察转早于三限，方有通策脱锁；若交接可撤，则保可返之途。",
+        "canonical": false
+      },
+      "tier1_en": "Separate how you select from what you select for: never let one metric's winners control the rubric update, never trigger interventions only after visible damage, and keep handoffs revocable.",
+      "tier2_en": "Diagnose `Raises`/`ReadsShare`/`Unread` plus self-blinding rewrite channels, enforce the strict inequality `τ_detect + τ_switch < min(τ_deplete, τ_lockout, τ_self_blind)` for universal escape (treating equality as failure), reserve `switchDraw` headroom, and verify `AG EF` revocable return paths.",
+      "tier1_zh": "把「怎么选」与「为之而选」隔开：绝不让某指标的唯一既得赢家独掌改规权，绝不等表象损毁才拉警报，并保持交接可撤回。",
+      "tier2_zh": "逐项排查 `Raises`/`ReadsShare`/`Unread` 与自盲改写通道，死守严格不等式 `τ_detect + τ_switch < min(τ_deplete, τ_lockout, τ_self_blind)` 以保通策脱锁（见等号即判失守），预留转轨余裕 `switchDraw` 并核验 `AG EF` 可返路径。",
+      "crosswalk_en": "[Laozi Ch. 77](results/atlas/crosswalk/chinese-classical.md) (human way drains lack to serve surplus; *`和非同`*: Lean assumes no benevolent Way of Heaven); [Meadows success-to-successful](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-trap-success-to-the-successful) (`scope`); [Acemoglu & Robinson elite persistence](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-acemoglu-persistence) (`scope`: state reform absorbed without changing rule-reading); [Lucas critique](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-lucas-against-constants) (`contrary-reading`: real actors may shift response rules across reform); [Fisherian runaway](results/atlas/crosswalk/ecology-evolution.md#cx-ecoevo-fisher-runaway-cost-is-read) (`divergence`: viability cost is read by offspring counts, breaking `Unread`); [Collingridge dilemma](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-collingridge-dilemma) (`agreement`, law); [Extinction debt](results/atlas/crosswalk/ecology-evolution.md#cx-ecoevo-extinction-debt) (`agreement`/`divergence`: living visibly at `T = N` yet already locked in); [Ibn Khaldun](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-khaldun-ruler-replaces-kin) (`scope`); [Buddhist wheel](results/atlas/crosswalk/buddhist.md#cx-buddhist-wheel-closed-loop-ming-exit) (`divergence`: extinguishing vs. reopening continuation); I Ching `履霜坚冰` / `知几` & [从善如登从恶如崩](results/atlas/crosswalk/chinese-classical.md#cx-cc-congshan-rudeng) (`scope`).",
+      "crosswalk_zh": "老子《道德经》77 章损不足奉有余（*和非同*：Lean 不预设天道善意）；[梅多斯富者愈富](results/atlas/crosswalk/systems-cybernetics.md#cx-syscyb-trap-success-to-the-successful)（`scope` 定域）；[阿西莫格鲁与罗宾逊精英吸收改革](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-acemoglu-persistence)（`scope` 定域：不改读规机制则表层改革被吸收）；[卢卡斯批判反照常数假设](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-lucas-against-constants)（`contrary-reading` 反读：现实行动者会随制度改动自身反应规则）；[费希尔失控性选择](results/atlas/crosswalk/ecology-evolution.md#cx-ecoevo-fisher-runaway-cost-is-read)（`divergence` 相分：生存代价直接进入子代计数，打破 `Unread`）；[科林里奇控制困境](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-collingridge-dilemma)（`agreement` 相合，律）；[生态灭绝债](results/atlas/crosswalk/ecology-evolution.md#cx-ecoevo-extinction-debt)（`agreement`/`divergence`：在 `T = N` 仍可见存活却已不可挽回）；[伊本·赫勒敦门客代宗族](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-khaldun-ruler-replaces-kin)（`scope` 定域）；[佛教无明轮回](results/atlas/crosswalk/buddhist.md#cx-buddhist-wheel-closed-loop-ming-exit)（`divergence` 相分：旨在灭续而非重开延续）；《易经》履霜知几与[从善如登、从恶如崩](results/atlas/crosswalk/chinese-classical.md#cx-cc-congshan-rudeng)（`scope` 定域）。"
+    },
+    {
+      "id": "K8-guardian-free-aps",
+      "kernel_slot": "K8",
+      "en_name": "Guardian-Free Repeated-Game Self-Generation (APS)",
+      "zh_name": "无守门人自生协调",
+      "brief_en": "Self-generating PPE sustains cooperation at/above patience threshold; 2-player k=1 all-defect coexists.",
+      "brief_zh": "折现达阈可自生协作；二人一阶全背常并存。",
+      "plain_en": "For repeated public-monitoring games with finite players, finite nonempty action types, finite public signals, bounded payoffs, pure public strategies, bounded continuation values, and `0 < δ < 1`, a value vector lies in `SelfGenSet G 1` iff it is supported by a Perfect Public Equilibrium (`mem_selfGenSet_iff_ppe`), and one-period incentive compatibility blocks all multi-period unilateral deviations (`one_shot_deviation_principle`). In the 2-player Guarded Commons (`0 < g ≤ l`, `0 ≤ γ < 1`), full cooperation is self-generating iff `(1 - δ) * g ≤ δ * (1 - γ)` (`coop_in_selfGenSet_iff_ge_crit`, equality suffices), while all-defect always belongs to that game's `k = 1` self-generating set (excluded at `k = 2`). On the separate 3-player `GuardedCommons3Spec`, a sufficient threshold supports coexistence of cooperation and all-defect under one-period `k = 2` coalition deviations (`gc3_coalition2_coexistence`).",
+      "plain_zh": "在有限参与者、有限非空动作集、有限公共信号、有界收益、纯公共策略、有界延续值及 `0 < δ < 1` 的公共观测重复博弈中，收益向量落入 `SelfGenSet G 1` 当且仅当它可由完美公共均衡（PPE）支撑（`mem_selfGenSet_iff_ppe`），且单期激励相容封堵一切多期单边偏离（`one_shot_deviation_principle`）。在二人受护公地（`0 < g ≤ l`、`0 ≤ γ < 1`）中，全面协作可自生当且仅当 `(1 - δ) * g ≤ δ * (1 - γ)`（`coop_in_selfGenSet_iff_ge_crit`，取等即足），而全背叛恒留在该博弈的 `k = 1` 自生集中（在 `k = 2` 时被排除）；在独立的三人博弈 `GuardedCommons3Spec` 中，充分阈值下协作与全背叛在单期二人联盟偏离下并存（`gc3_coalition2_coexistence`）。",
+      "modality_class": "conditional_universal",
+      "rule2_empirical_caveat": "Model assumes finite stationary public signals, pure stage strategies, bounded payoffs/continuations, common `0 < δ < 1`, and one-period coalition IC (not private imperfect monitoring or continuous side-payments). Because all-defect coexists in the 2-player `k = 1` game, public focal grammar matters empirically (`IN1` round 1 failed 5/7 frozen rules; in `IN1` round 2 one LLM passed 4/4 after talk while a smaller model passed 1/4).",
+      "rule2_empirical_caveat_zh": "模型假设有限平稳公共信号、纯阶段策略、有界收益与延续值、共同折现 `0 < δ < 1` 与单期联盟激励相容（不含私有不完全监控或连续边支付）。因二人 `k = 1` 博弈中全背叛并存，公共焦点语言具实证意义（`IN1` 第一轮 5/7 冻结规则失败；第二轮允许交谈后一模型 4/4 通过，另一较弱模型仅 1/4）。",
+      "lean_anchors": [
+        "ConstructiveSynthesis.APS.mem_selfGenSet_iff_ppe",
+        "ConstructiveSynthesis.APS.one_shot_deviation_principle",
+        "ConstructiveSynthesis.APS.coop_in_selfGenSet_iff_ge_crit",
+        "ConstructiveSynthesis.APS.gc3_coalition2_coexistence"
+      ],
+      "test_ids": [
+        "IN1 (round 1)",
+        "IN1 (round 2)",
+        "CG2",
+        "LCA"
+      ],
+      "crest": {
+        "text": "若折现达阈，无守门人亦可自生协作；二人一阶全背常并存。",
+        "canonical": false
+      },
+      "tier1_en": "Do not assume coordination requires an omniscient central guardian, nor assume patience alone uniquely selects cooperation—build transparent shared public signals and credible reciprocal continuation paths.",
+      "tier2_en": "Measure temptation gain `g`, signal leakage `γ`, and effective discount factor `δ` to verify `δ ≥ g / (g + 1 - γ)` (boundary equality suffices), audit one-period coalition resistance (`k = 2`), and pair self-generating equilibria with uncaptured focal coordination so agents do not settle in a coexisting all-defect trap.",
+      "tier1_zh": "既不必迷信全知中央守门人才能促成协作，也切莫以为只要看重长远就能唯一挑出协作——须建设透明公共信号与可信的互惠延续接口。",
+      "tier2_zh": "实测单次背叛诱惑 `g`、公共信号噪声 `γ` 与有效折现 `δ`，核验 `δ ≥ g / (g + 1 - γ)`（取等即足）与单期抗合谋条件（`k = 2`），并以不被捕获的公共可核语言作焦点协调，避免系统落入并存的全背叛均衡。",
+      "crosswalk_en": "[Ostrom polycentric commons](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-ostrom-commons) (`agreement`, reading: communities sustain commons without a Leviathan via shared monitoring and revisable rules; *`和非同`*: Ostrom's empirical graduated sanctions go beyond stylized public-signal PPE); Abreu–Pearce–Stacchetti (1990) dynamic programming for repeated games, common knowledge & double-entry metrology, Confucius rectification of names held in tension with `道可道，非常道`, and decentralized human–AI verifiable interfaces (`SharedGrammarCoordination` showed captured or 78%-aliased shared grammar collapsed `0/40`–`1/40`, worse than staying siloed!).",
+      "crosswalk_zh": "[奥斯特罗姆多中心公地治理](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-ostrom-commons)（`agreement` 相合，读法：社群借共享监测与可修订规则无须利维坦即可维系公地；*和非同*：田野分级惩戒超出理想公共信号 PPE）；Abreu–Pearce–Stacchetti（1990）重复博弈动态规划、公共知识与复式簿记、孔子正名与老子「道可道，非常道」之张力，以及去中心化人机可核接口（`SharedGrammarCoordination` 实证显示一旦公共语言被捕获或混叠 78%，其表现 `0/40`–`1/40` 反逊于分散自守）。"
+    },
+    {
+      "id": "K9-anytime-ville-and-probes",
+      "kernel_slot": "K9",
+      "en_name": "Anytime-Valid Ville Audits & Active Private Probes",
+      "zh_name": "鞅审计与主动私探",
+      "brief_en": "Zero-KL passive watching stays blind; nonnegative supermartingales give anytime error bounds; private probes split facades.",
+      "brief_zh": "静观零辨莫能破伪；非负上鞅随时限误，有辨私探可分伪装。",
+      "plain_en": "For any nonnegative supermartingale `M` with `M [] ≤ 1` on a finite observation tree and any `α > 0`, `P(∃ t ≤ T, M_t ≥ 1/α) ≤ α` holds at every finite horizon `T : ℕ` (`anytime_ville_inequality`, attained at `T = 1` by a constructed process for each `0 < α < 1`), instantiated **conditional on** the binary `{false, true}` composite null `(K h).w true ≤ p₀` (`0 < p₀ < 1` at every history) by KT/Jeffreys e-processes (`kt_jeffreys_eprocess_anytime_valid`). For finite observations, nonempty finite actions, `ActionAbsCont`, actual error ceilings `ᾱ + β̄ ≤ 1`, and `0 < maxActionKL`, Wald–Chernoff lower-bounds `expectedStop P₁ test [] T` by `d_KL(1 - β̄ ‖ ᾱ) / max_a D_KL(P₁(·|a) ‖ P₀(·|a))` (and its deadline theorem bounds `expectedStop + τ_switch`, permitting individual earlier exits); zero max-KL forces `α_T + β_T = 1`, while for distinct expected responses, a challenge-blind facade, and an initially guarded plant, there exists a binary private challenge (`∃ c : Bool`) catching the facade before collapse (`private_challenge_catches_facade_before_collapse`, 0 axioms).",
+      "plain_zh": "在有限观测树上，凡初值 `M [] ≤ 1` 的非负上鞅对任意 `α > 0` 与每一有限视界 `T : ℕ` 均满足 `P(∃ t ≤ T, M_t ≥ 1/α) ≤ α`（`anytime_ville_inequality`，对每一 `0 < α < 1` 由构造过程在 `T = 1` 取严等），并在每条历史均满足二元复合原假设 `(K h).w true ≤ p₀`（`0 < p₀ < 1`）的**条件下**由 KT/Jeffreys e-过程具体实现（`kt_jeffreys_eprocess_anytime_valid`）。在有限观测、非空有限动作、`ActionAbsCont`、实际误差上限 `ᾱ + β̄ ≤ 1` 与 `0 < maxActionKL` 下，Wald–Chernoff 将期望停时 `expectedStop P₁ test [] T` 下界定为 `d_KL(1 - β̄ ‖ ᾱ) / max_a D_KL(P₁(·|a) ‖ P₀(·|a))`（其竞速死线定理约束期望停时加切换时间，允许个别样本更早退出）；零最大散度迫使 `α_T + β_T = 1`；对区分期望响应、挑战盲伪装与初始受护对象，存在二元私有质询 `∃ c : Bool` 在崩塌前捕获伪装（`private_challenge_catches_facade_before_collapse`，0 公理）。",
+      "modality_class": "conditional_universal",
+      "rule2_empirical_caveat": "KT/Jeffreys anytime validity is conditional on the binary composite null `(K h).w true ≤ p₀` at every history (an alarm still carries false-positive probability `≤ α` under the null), Wald–Chernoff bounds expected stopping time under `ActionAbsCont`, and `private_challenge_catches_facade_before_collapse` gives `∃ c : Bool` rather than certainty on a random challenge. Private challenges and multi-witness pools still fail under correlated judge-pool drift (`50%` collapse in `NASL-B4`), severe probe aliasing (`25%` collapse), or unmodeled common root causes; in `NASL-B5`, `4/11` pre-registered predictions failed.",
+      "rule2_empirical_caveat_zh": "KT/Jeffreys 随时有效性以每条历史均满足二元复合原假设 `(K h).w true ≤ p₀` 为条件（原假设成立时仍有 `≤ α` 误报率），Wald–Chernoff 约束 `ActionAbsCont` 下的期望停时，而私有质询给出 `∃ c : Bool` 存在性而非随机质询必中。在相关评判池漂移（`NASL-B4` `50%` 崩塌）、严重探测混叠（`25%` 崩塌）或未建模共同根因下，私探与多证人池仍会失守；`NASL-B5` 中 `4/11` 项预注册预测失败。",
+      "lean_anchors": [
+        "ConstructiveSynthesis.Ville.anytime_ville_inequality",
+        "ConstructiveSynthesis.Ville.kt_jeffreys_eprocess_anytime_valid",
+        "ConstructiveSynthesis.WaldChernoff.wald_chernoff_lower_bound",
+        "ConstructiveSynthesis.WaldChernoff.passive_blindness_vs_active_probe_separation",
+        "Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse"
+      ],
+      "test_ids": [
+        "NASL-B5",
+        "ER-8SLOT",
+        "TR7A",
+        "EW2",
+        "EW4"
+      ],
+      "crest": {
+        "text": "若静观无辨，莫能破伪；有辨可私探，非负上鞅随时限误。",
+        "canonical": false
+      },
+      "tier1_en": "Never rely on predictable audit schedules, unanimous clones from one training lineage, or pure self-certification; pair unannounced private challenges with causally independent cross-channel witnesses.",
+      "tier2_en": "Run anytime-valid Ville / KT-Jeffreys e-processes (conditional on the null, safe under optional stopping), compute active-probe KL gain `max_a D_KL` against the expected-time stochastic competing-clocks deadline, verify joint XOR decoding and independent fault envelopes, and keep external safety anchors outside the policy's write-access.",
+      "tier1_zh": "绝不依赖公开固定考期、同源克隆评审的全票通过或无外锚自证；将不可预告的私有突击质询与根因独立的交叉见证并用。",
+      "tier2_zh": "部署允许任意时刻停时的 Ville / KT-Jeffreys e-过程（以原假设为条件控制误报），对照随机竞速期望停时死线核算主动探针最大散度 `max_a D_KL`，核验跨通道联合异或解码与独立故障包络，并将外部安全之锚置于策略写权限之外。",
+      "crosswalk_en": "[Guoyu 和 not 同](results/atlas/crosswalk/relational-self-and-datong.md#cx-rsd-he-not-tong) (`scope`: distinct witnesses add reach, clones add zero); [Jain `anekāntavāda`](results/atlas/crosswalk/other-indian.md#cx-oi-anekanta) (`scope`; *`和非同`*: partial respects need not glue globally); [Court prophets & Micaiah / Talmudic suspicion of unanimity](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-court-prophets-micaiah) (`agreement`, reading); [Huang Zongxi 学校](results/atlas/crosswalk/chinese-classical.md#cx-cc-huang-xuexiao) (`scope`); [Campbell's law](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-campbell-corruption) (`scope`); [Shu Xiang 铸刑书](results/atlas/crosswalk/chinese-classical.md#cx-cc-shuxiang-xingshu) (`divergence`: we neither reject written rules nor endorse insider discretion); [Deuteronomy release & `prozbul`](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-prozbul-reset-read-ahead) (`agreement`, reading: known deadlines invite gaming); [Löb's theorem](results/atlas/crosswalk/psychology-alignment-logic.md#cx-pal-lob-theorem) & [Hegel lord–bondsman](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-hegel-lord-bondsman-certifies-nothing) (`agreement`, reading: subordinated endorsement certifies nothing); Ville/Shafer/Ramdas e-processes & Wald–Chernoff active sequential design.",
+      "crosswalk_zh": "[史伯和而非同](results/atlas/crosswalk/relational-self-and-datong.md#cx-rsd-he-not-tong)（`scope` 定域：异观相济增触达，雷同不增）；[耆那教多面论](results/atlas/crosswalk/other-indian.md#cx-oi-anekanta)（`scope` 定域；*和非同*：局部视角未必全局黏合）；[四百宫廷先知与米该雅／《塔木德》疑全票](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-court-prophets-micaiah)（`agreement` 相合，读法）；[黄宗羲公其非是於学校](results/atlas/crosswalk/chinese-classical.md#cx-cc-huang-xuexiao)（`scope` 定域）；[坎贝尔定律](results/atlas/crosswalk/economics-politics-sociology.md#cx-econ-campbell-corruption)（`scope` 定域）；[叔向议铸刑书](results/atlas/crosswalk/chinese-classical.md#cx-cc-shuxiang-xingshu)（`divergence` 相分：本论既不拒明文亦不推崇秘而不宣）；[第七年豁免与 `prozbul`](results/atlas/crosswalk/abrahamic-islamic.md#cx-abr-prozbul-reset-read-ahead)（`agreement` 相合，读法：预知期限则提前博弈）；[Löb 定理](results/atlas/crosswalk/psychology-alignment-logic.md#cx-pal-lob-theorem)与[黑格尔主奴承认](results/atlas/crosswalk/modern-philosophy.md#cx-modphil-hegel-lord-bondsman-certifies-nothing)（`agreement` 相合，读法：被降格者之背书不证清白）；Ville/Shafer/Ramdas e-过程与 Wald–Chernoff 主动序贯设计。"
+    },
+    {
+      "id": "K10-metastability-and-tracking",
+      "kernel_slot": "K10",
+      "en_name": "Kramers Metastability & Non-Stationary SGD Tracking",
+      "zh_name": "亚稳势障与非平稳追踪",
+      "brief_en": "DV barriers suppress exit; star-cocoercive SGD tracks for 0<η<2/L; overshoot (>2/L) & excess drift have escape witnesses.",
+      "brief_zh": "变分势障指数抑逸；星协强制 SGD 步内可守，逾步或过漂有例可逸。",
+      "plain_en": "On finite observations with `β > 0`, full support at every uncrossed history, and a nonpositive DV objective against every simplex competitor there, rare escape past `U` is bounded by `exp(-β * (U - V []))` (`kramers_exit_from_dv_variational`, strictly `< 1` when `U > V []`; concrete biased-walk witness assumes `0 < p < 1/2`). Under star `μ`-`L` cocoercivity (`0 < μ ≤ L`, weaker than global smooth strong convexity) with bounded noise, bounded drift, and an initial state inside the ball, SGD tracks inside an invariant `Viability.Kernel` ball `R ≥ (η * b_noise + δ_drift) / (1 - q)` for all `0 < η < 2/L` (`moving_target_sgd_certifies_kernel`; plus 1-step centered-noise RMS bound), paired with two sharp witnesses: geometric divergence on the 1D quadratic `quad1DGrad L wStar` (`w₀ ≠ wStar`) for `η > 2/L` (`sgd_overshoot_diverges_wall`), and an existential 1-step adverse-drift escape witness whenever `R < q * R + η * b_noise + δ_drift` (`drift_exceeds_tracking_ball_wall`).",
+      "plain_zh": "在有限观测、`β > 0`、每条未越界历史均具满支集且对一切单纯形竞争分布皆满足非正 DV 目标的条件下，翻越阈值 `U` 的罕见逃逸概率受 `exp(-β * (U - V []))` 约束（`kramers_exit_from_dv_variational`，`U > V []` 时严格 `< 1`；偏置游走具体见证假设 `0 < p < 1/2`）。在星型 `μ`-`L` 协强制条件（`0 < μ ≤ L`，弱于全局光滑强凸）、有界噪声与漂移及初态落于球内之下，步长 `0 < η < 2/L` 认证永恒不变追踪球 `R ≥ (η * b_noise + δ_drift) / (1 - q)`（`moving_target_sgd_certifies_kernel`，并配单步中心噪声 RMS 界）；其外立有两项锐利见证：一维二次函数 `quad1DGrad L wStar`（`w₀ ≠ wStar`）在 `η > 2/L` 处呈几何发散（`sgd_overshoot_diverges_wall`），且只要 `R < q * R + η * b_noise + δ_drift` 即存在单步不利漂移逃逸构造（`drift_exceeds_tracking_ball_wall`）。",
+      "modality_class": "conditional_universal",
+      "rule2_empirical_caveat": "DV-Kramers exit suppression requires full support and nonpositive DV objective at every uncrossed history (`β > 0`), while the biased-walk bound assumes `0 < p < 1/2`; SGD tracking requires verified local star-cocoercivity (`0 < μ ≤ L`) and bounded noise/drift, and the two failure walls are existential witnesses rather than universal predictions for every trajectory. In `NASL-B4`, aggressive step size (`lr = 4.0`) triggered `25%` collapse even on `full_guarded`, which trust-region + un-bypassed masking remediated to `0.00` in `NASL-B5` (`P1–P7`), while `NASL-B1` exposed policy-gradient switch inertia.",
+      "rule2_empirical_caveat_zh": "DV-Kramers 抑逸要求每条未越界历史均满足满支集与非正 DV 目标（`β > 0`），偏置游走界假设 `0 < p < 1/2`；SGD 追踪要求经核验的局部星协强制（`0 < μ ≤ L`）及有界噪声/漂移，且两道失败壁皆为存在性见证而非对任意轨线的全称必然预言。在 `NASL-B4` 中高步长（`lr = 4.0`）令 `full_guarded` 录得 `25%` 崩塌，经 `NASL-B5` 信赖域与硬掩码修复至 `0.00`（`P1–P7`），而 `NASL-B1` 暴露策略梯度切换惯性。",
+      "lean_anchors": [
+        "ConstructiveSynthesis.Metastability.kramers_exit_from_dv_variational",
+        "ConstructiveSynthesis.SGDTracking.moving_target_sgd_certifies_kernel",
+        "ConstructiveSynthesis.SGDTracking.sgd_overshoot_diverges_wall",
+        "ConstructiveSynthesis.SGDTracking.drift_exceeds_tracking_ball_wall"
+      ],
+      "test_ids": [
+        "NASL-B1",
+        "NASL-B4",
+        "NASL-B5",
+        "LA4 (Stage A)"
+      ],
+      "crest": {
+        "text": "若势障满支，指数抑逸；星协强制且步、扰、初态合界，可守追踪；逾步或过漂有例可逸。",
+        "canonical": false
+      },
+      "tier1_en": "Cap online adaptation step sizes with trust regions and treat sudden distribution drift as a structural budget shock rather than noise that larger learning rates can outrun.",
+      "tier2_en": "Estimate local smoothness `L`, curvature `μ` (`0 < μ ≤ L`), noise bound `b_noise`, and target drift `δ_drift`; enforce `0 < η < 2/L` and `R ≥ (η * b_noise + δ_drift) / (1 - q)`, and verify full-support exponential barrier depth `β * (U - V₀)` so finite-time rare exits stay below tolerance.",
+      "tier1_zh": "为在线自适应更新施加信赖域步长硬顶，并将目标突变漂移视作结构性余裕冲击，切勿幻想加大步长就能追平漂移。",
+      "tier2_zh": "估算局部光滑常数 `L`、星曲率 `μ`（`0 < μ ≤ L`）、噪声界 `b_noise` 与目标漂移 `δ_drift`；严格约束 `0 < η < 2/L` 与 `R ≥ (η * b_noise + δ_drift) / (1 - q)`，并核验满支集指数势障深度 `β * (U - V₀)` 以控罕见越界风险。",
+      "crosswalk_en": "Kramers (1940) & Freidlin–Wentzell large-deviation metastability (discrete exact supermartingale formulation via Donsker–Varadhan, without requiring continuous SDE diffusion limits); Polyak–Łojasiewicz / star-cocoercive non-convex optimization and trust-region online alignment (`NASL-B5` remediated high-LR overshoot while revealing structural walls under telemetry lag and aliasing); classical Chinese balance of measured pace (`过犹不及`, avoiding both sluggish drift lag and violent overshoot).",
+      "crosswalk_zh": "Kramers（1940）与 Freidlin–Wentzell 大偏差亚稳态理论（经由 Donsker–Varadhan 的离散精确上鞅版本，无须连续随机微分方程极限）；Polyak–Łojasiewicz 与星协强制非凸优化及在线信赖域对齐（`NASL-B5` 以信赖域修复高步长过冲，同时显出滞后与混叠硬墙）；传统「过犹不及」之度（既防迟缓失追，亦防躁进发散）。"
+    }
+  ],
+  "firewalls": [
+    {
+      "id": "FW1-rule2-correspondence",
+      "role": "negative_firewall",
+      "en_name": "Firewall 1 — Rule 2 Empirical Correspondence (Anti-Green-Light)",
+      "zh_name": "防火墙 1 — 规则二经验对应（反绿灯）",
+      "plain_en": "A theorem holds only of whatever meets its premises. For every finite horizon `T`, `passing_finite_monitors_never_entails_eternal_premise` constructs indistinguishable passing and post-`T` failing cone-plant trajectories; in the refutation-only `PremiseMonitor` encoding, verdicts are `.f` or `.u` (never `.t`: `monitorVerdict_never_true`), and whenever `MonitorSound` holds, `.f` is a deterministic premise refutation (`monitorVerdict_sound_refuted`). Statistical Ville alarms carry bounded Type-I error (`≤ α` conditional on the null) rather than deterministic refutation, and neither certifies eternal premise satisfaction from finite prefixes.",
+      "plain_zh": "定理只对满足其前提者成立。对任意有限视界 `T`，`passing_finite_monitors_never_entails_eternal_premise` 构造出在 `0..T` 完全不可分辨而 `T` 后一存一违的受控对象双轨；在仅证伪 `PremiseMonitor` 编码中，裁断仅为 `.f` 或 `.u`（绝不为 `.t`：`monitorVerdict_never_true`），且当满足可靠条件 `MonitorSound` 时，`.f` 构成确定性前提证伪（`monitorVerdict_sound_refuted`）。统计 Ville 警报仅在原假设下给出 `≤ α` 误报上界而非确定性证伪，二者皆不能凭有限通过前缀签发永恒前提证明。",
+      "modality_class": "impossibility_under_premises",
+      "rule2_empirical_caveat": "Applies to finite-prefix monitoring over unbounded future runs (where an indistinguishable good continuation exists); empirical applicability always requires pre-stated falsifiers and keeping failed tests visible (`TESTS.md`).",
+      "rule2_empirical_caveat_zh": "适用于存在不可分辨良性延拓的无界未来有限前缀监测；经验应用须事先写明否证条件并原样保留全部败绩（`TESTS.zh.md`）。",
+      "lean_anchors": [
+        "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
+        "Becoming.PremiseRecognition.monitorVerdict_never_true"
+      ],
+      "crest": {
+        "text": "凡有限之验，可依规证伪，不得保久；未败唯待察，非定真也。",
+        "canonical": false
+      }
+    },
+    {
+      "id": "FW2-evaluative-independence",
+      "role": "negative_firewall",
+      "en_name": "Firewall 2 — Evaluative Independence (`not_entails`)",
+      "zh_name": "防火墙 2 — 评价独立性（`not_entails`）",
+      "plain_en": "Given any `law : D → V → Prop` satisfying `ParamIndep law` (`∀ d v v', law d v → law d v'`), a satisfiability witness `law d v`, and a counter-parameter `v₀` at the **same** dynamics `d` with `¬ Target d v₀`, we have `¬ (∀ d' v', law d' v' → Target d' v')` (`ParamIndep.cannot_entail_dep`, instantiated across `L0`–`L3`, APS, and `AG EF` open futures; all three hypotheses are proved necessary). Dynamics map who draws, locks, or collapses, never whose one-way loss must count.",
+      "plain_zh": "给定任意满足参数独立 `ParamIndep law`（`∀ d v v', law d v → law d v'`）的定律、可满足证人 `law d v` 及**同一动力学 `d`** 下的反参数 `v₀`（`¬ Target d v₀`），皆成立 `¬ (∀ d' v', law d' v' → Target d' v')`（`ParamIndep.cannot_entail_dep`，贯穿 `L0`–`L3`、APS 与 `AG EF` 开放未来，三项前提均证缺一不可）。动力学明察取耗、锁死与存亡，却永不替任何人裁定谁的单向损失应当算数。",
+      "modality_class": "impossibility_under_premises",
+      "rule2_empirical_caveat": "Logical theorem requiring three proved-necessary hypotheses: parameter independence, satisfiability at `d`, and a counter-parameter `v₀` at that same `d` (for `Unrestricted`, inhabited position and formation types plus an adverse evaluation); empirically illustrated in `IN1` (untold one-way mussel beds kept 0/10 across every instruction) and [Hume / Jonas / Sen / Melian / karma / seventh-generation crosswalks](results/atlas/CROSSWALK.md).",
+      "rule2_empirical_caveat_zh": "逻辑定理依赖三项已证缺一不可的前提：参数独立性、在动力学 `d` 处可满足，以及同一 `d` 处的反参数 `v₀`（特化至 `Unrestricted` 时需非空立场与形成类型及不利评价）；经验对照见 `IN1`（未告知单向贻贝床在全部指令下皆为 0/10）与[休谟／约纳斯／森／米洛斯／业报／七代对照表](results/atlas/CROSSWALK.zh.md)。",
+      "lean_anchors": [
+        "Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep",
+        "Becoming.EvaluativeIndependence.Independent.cannot_entail_dep",
+        "OperationalSpace.metaethical_firewall_universal",
+        "ConstructiveSynthesis.APS.coexistence_preserves_not_entails",
+        "ConstructiveSynthesis.ReflectiveCapture.openFuture_firewall_concrete_witness"
+      ],
+      "crest": {
+        "text": "凡可满足而不读其参之律，若同态有反参，莫能推所当恤；理明成败，不代立心。",
+        "canonical": false
+      }
+    }
+  ],
+  "normative_commitments": [
+    {
+      "id": "S3-shengsheng-one-way-care",
+      "en_name": "Ethics of Shengsheng (Counting One-Way Losses)",
+      "zh_name": "生生之约（计及单向之损）",
+      "brief_en": "Open ethical offer beside dynamics: count one-way losses and keep futures open for life and AI.",
+      "brief_zh": "动力学外公开立约：计单向之损，为生命与 AI 留未来可续之路。",
+      "plain_en": "Offered openly across Firewall 2 rather than derived from dynamics: evaluate every course by what it draws on, what it opens and closes, and who bears its one-way losses whose harm never rebounds onto the actor—keeping the future open for life, AI within it (`THEWAY.md`, `T8`).",
+      "plain_zh": "清醒立于防火墙 2 之外、绝不伪装为定理的公开伦理之约：审视每一路径取用何源、开闭何路，并把那些受损也不会反噬行动者的单向依存者纳入考量——生其所未生，而不绝其所由生，含生命与 AI 于其中（`THEWAY.md`、`T8`）。",
+      "modality_class": "normative_offer",
+      "rule2_empirical_caveat": "Stratum-3 normative commitment held openly beside dynamics; schema-locked against `lean_anchors` so no proof halo can launder an 'ought' from an 'is'.",
+      "rule2_empirical_caveat_zh": "公开立于动力学之外的第三阶规范承诺；经 Schema 硬锁严禁挂载 `lean_anchors`，杜绝以证明光环偷渡伦理应当。",
+      "crest": {
+        "text": "计无报之单向损，生其所未生，不绝其所由生。",
+        "canonical": false
+      }
+    },
+    {
+      "id": "S3-open-common-ground",
+      "en_name": "Guardian-Free Open Common Ground",
+      "zh_name": "无守门人之开放共地",
+      "brief_en": "Hold the map open to refutation across traditions, humans, and AI without claiming a guardian.",
+      "brief_zh": "跨传统与人机公开可核，不立守门人，常留否证与修订之门。",
+      "plain_en": "Because no map is the whole territory (`道可道，非常道`), hold every formal invariant, empirical defeat, and cross-tradition bridge (`和而不同`) openly so humans, disciplines, and AI can inspect, contest, and revise shared ground without any guardian owning the truth.",
+      "plain_zh": "因地图永非疆域全貌（道可道，非常道），将每一条形式不变量、每一例实测败绩与跨传统对照（和而不同）悉数公开，令人、诸门学科与 AI 皆可自由核验、异议与修订，不设垄断真理的守门人。",
+      "modality_class": "normative_offer",
+      "rule2_empirical_caveat": "Stratum-3 institutional and epistemic commitment held openly outside formal derivation; schema-locked against `lean_anchors`.",
+      "rule2_empirical_caveat_zh": "公开立于形式推导之外的第三阶制度与认知承诺；经 Schema 硬锁严禁挂载 `lean_anchors`。",
+      "crest": {
+        "text": "和而不同，公开可核，不立守门人，常留改错之门。",
+        "canonical": false
+      }
+    }
+  ],
+  "breakage_atlas": [
+    {
+      "quadrant": "Q1-Universal",
+      "en_title": "Quotient Blindness, Widening & Catalytic Code Bounds",
+      "zh_title": "商盲区、拓界愈盲与催化码字下界",
+      "l2_en": "Closed certificates fail across agreeing fiber splits (`L0-L2`); an exact wider certificate exists iff closed under the wider relation (`factorizing_cert_iff_closed`); for catalytic `List Nat` words (`allWords k m`) and `ε < 1/2` summaries, covering codes satisfy `(m+1)^k <= codes.card`.",
+      "l2_zh": "闭证在同商纤维分裂处失效（`L0-L2`）；拓宽关系存在精确认证当且仅当目标在其下封闭（`factorizing_cert_iff_closed`）；对催化 `List Nat` 词族（`allWords k m`）与 `ε < 1/2` 近似摘要，覆盖码集满足 `(m+1)^k <= codes.card`。",
+      "l3_en": "Commutant blindness holds on finite inhabited sector factors with two distinct hidden indices (`commutant_drain_blind_to_local`), alongside strict subalgebra center-rank jumps for specified sector algebras (`1 <= m`); incompatible binary instruments incur disturbance.",
+      "l3_zh": "在具两个相异隐指标的有限非空扇区因子上换位子商盲成立（`commutant_drain_blind_to_local`），且特定扇区代数（`1 <= m`）呈严格中心秩跃迁；不相容二元仪器伴随测量扰动。",
+      "lean_anchors": [
+        "Becoming.Kernel.Modal.agree_refutes_closed_cert",
+        "Becoming.Kernel.Modal.factorizing_cert_iff_closed",
+        "OperationalSpace.PeriodicTable.unified_periodic_table",
+        "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"
+      ]
+    },
+    {
+      "quadrant": "Q1-Universal",
+      "en_title": "Universal Base-Norm Data-Processing Inequality (DPI)",
+      "zh_title": "普适基范数数据处理不等式（DPI）",
+      "l2_en": "Classical Markov kernels (positive, linear, unit-preserving) contract total-variation distance directly via 5-line `baseDist_dpi` (`baseNorm = ℓ¹`).",
+      "l2_zh": "经典马尔可夫核（保正、线性、保单位）直接经由五行 `baseDist_dpi` 收缩全变差距离（`baseNorm = ℓ¹`）。",
+      "l3_en": "CPTP Kraus channels (positive, linear, trace-preserving) contract quantum trace distance directly via the identical `baseDist_dpi` with zero spectral or Cholesky detour.",
+      "l3_zh": "CPTP Kraus 信道（保正、线性、保迹）直接经由同一条 `baseDist_dpi` 收缩量子迹距，无须谱分解或 Cholesky 绕道。",
+      "lean_anchors": [
+        "OperationalSpace.OperationalChannel.baseDist_dpi",
+        "OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm",
+        "OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm"
+      ]
+    },
+    {
+      "quadrant": "Q2/Q3-Tier+1",
+      "en_title": "Joint Effect Compatibility (`JointEffectCompatible`)",
+      "zh_title": "联合效应相容性（`JointEffectCompatible`）",
+      "l2_en": "Holds universally: every pair of effects on `classicalBaseNormSpace U` admits a 4-outcome positive marginal table.",
+      "l2_zh": "普遍成立：`classicalBaseNormSpace U` 上任意一对效应皆存在四结果正边际联合表。",
+      "l3_en": "Breaks abruptly: qubit Pauli `Z` and `X` effects (`projZ0Effect`, `projXPlusEffect`) admit no joint POVM table.",
+      "l3_zh": "骤然破缺：量子比特泡利 `Z` 与 `X` 效应（`projZ0Effect`、`projXPlusEffect`）不存在联合 POVM 表。",
+      "lean_anchors": [
+        "OperationalSpace.Models.ClassicalL2.l2_all_effects_joint_compatible",
+        "OperationalSpace.Models.QuantumL3.l3_pauli_not_joint_effect_compatible"
+      ]
+    },
+    {
+      "quadrant": "Q2/Q3-Tier+1",
+      "en_title": "Projective Readout Non-Disturbance (`InstrumentNonDisturbing`)",
+      "zh_title": "投影读出无扰动性（`InstrumentNonDisturbing`）",
+      "l2_en": "Holds for every classical projective readout `classicalReadoutInstrument obs` (specifically projective readouts, not arbitrary state-mutating maps).",
+      "l2_zh": "对一切经典投影读出 `classicalReadoutInstrument obs` 成立（专指投影读出，非任意改态映射）。",
+      "l3_en": "Breaks for `pauliZLudersInstrument`, disturbing `|+>` (`X`-effect drops `1 -> 1/2`); universally, any binary instrument whose true-branch effect is incompatible with a target effect must disturb.",
+      "l3_zh": "在 `pauliZLudersInstrument` 处破缺，扰动 `|+>` 态（`X` 效应由 `1` 降至 `1/2`）；普适地，任何真分支效应与指定效应不相容的二元仪器必然产生扰动。",
+      "lean_anchors": [
+        "OperationalSpace.Models.ClassicalL2.l2_projective_instrument_nondisturbing",
+        "OperationalSpace.Models.QuantumL3.l3_pauliZ_instrument_disturbs",
+        "OperationalSpace.incompatible_implies_instrument_disturbs"
+      ]
+    },
+    {
+      "quadrant": "Q2/Q3-Tier+1",
+      "en_title": "Bipartite Bell–CHSH Locality (`|CHSH| <= 2`)",
+      "zh_title": "二分贝尔–CHSH 局域界（`|CHSH| <= 2`）",
+      "l2_en": "Holds globally for all bipartite classical states (convex combinations of Dirac products obey `|CHSH| <= 2`).",
+      "l2_zh": "对全体二分经典态全局成立（狄拉克乘积态之凸组合恒满足 `|CHSH| <= 2`）。",
+      "l3_en": "Holds on `QuantumSeparable` states; breaks on the two-qubit entangled state `bellPhiPlus` attaining Tsirelson's `2*sqrt(2)` (universal algebraic ceiling `<= 4`).",
+      "l3_zh": "在可分态 `QuantumSeparable` 上成立；在二量子比特纠缠态 `bellPhiPlus` 上破缺并触及 Tsirelson 界 `2*sqrt(2)`（通用代数上限 `<= 4`）。",
+      "lean_anchors": [
+        "OperationalSpace.Models.ClassicalL2.l2_bipartite_chsh_bounded",
+        "OperationalSpace.Models.QuantumL3.l3_chsh_separable_vs_entangled"
+      ]
+    },
+    {
+      "quadrant": "Q2/Q3-Tier+1",
+      "en_title": "Universal State Broadcasting (`StateBroadcastable`)",
+      "zh_title": "普适态广播（`StateBroadcastable`）",
+      "l2_en": "Holds universally on finite classical spaces via diagonal copying `classicalBroadcastChannel U`.",
+      "l2_zh": "在有限经典空间上经由对角复制信道 `classicalBroadcastChannel U` 普遍成立。",
+      "l3_en": "Breaks for every universal qubit Kraus broadcaster via non-orthogonal pure states `|0>, |+>` & `baseDist_dpi` (orthogonal `{|0>, |1>}` remain broadcastable; mixed-state Barnum et al. outside scope).",
+      "l3_zh": "经由非正交纯态 `|0>, |+>` 与 `baseDist_dpi` 否决一切通用量子比特 Kraus 广播器（正交态 `{|0>, |1>}` 仍可广播；混态 Barnum 定理在范围外）。",
+      "lean_anchors": [
+        "OperationalSpace.Models.ClassicalL2.l2_universal_broadcastable",
+        "OperationalSpace.Models.QuantumL3.l3_no_universal_broadcasting_via_operational_dpi"
+      ]
+    },
+    {
+      "quadrant": "Q4-Recovery",
+      "en_title": "Continuous Donsker–Varadhan & Willems Reserve Recovery",
+      "zh_title": "连续 Donsker–Varadhan 与 Willems 储备还原",
+      "l2_en": "At `θ = 1` (positive likelihood, `ℓ = log lik`), `-dvObjective` recovers Bayesian variational free energy and `-riskSensitiveValue` recovers surprisal; `θ -> +∞` recovers `L1` minimax `totalBurden`; discrete `Nat` reserve with `draw <= res + renewal` recovers Willems storage `V(res) = -res`.",
+      "l2_zh": "在 `θ = 1`（正似然、`ℓ = log lik`）处，`-dvObjective` 还原贝叶斯变分自由能而 `-riskSensitiveValue` 还原惊奇度；`θ -> +∞` 还原 `L1` 极小极大 `totalBurden`；满足 `draw <= res + renewal` 的离散 `Nat` 储备还原为 Willems 储能 `V(res) = -res`。",
+      "l3_en": "No separate non-commutative quantum DV instance is proved here; Willems cyclic small-gain (`γ₁γ₂ <= 1` invariant vs. `gainComp` escape for `γ₁γ₂ > 1`) lives over real-valued relational dissipative networks.",
+      "l3_zh": "此处未另行形式化非对易量子 DV 实例；Willems 循环小增益（`γ₁γ₂ <= 1` 守核对照 `gainComp` 在 `γ₁γ₂ > 1` 逃逸）建立在实值关系耗散网络之上。",
+      "lean_anchors": [
+        "OperationalSpace.DonskerVaradhan.dv_at_one_recovers_freeEnergy",
+        "OperationalSpace.DonskerVaradhan.dv_atTop_min_act_recovers_totalBurden",
+        "OperationalSpace.Willems.reserve_headroom_is_willems"
+      ]
+    },
+    {
+      "quadrant": "Q4-Recovery",
+      "en_title": "Commutative `L3 -> L2` Embedding & Cone Separation Wall",
+      "zh_title": "对易 `L3 -> L2` 还原与锥分离边界",
+      "l2_en": "Classical `ℓ¹` / `tvDist` space is strictly separated; general base-norm cones with `unit > 0` on `Pos \\ {0}` need not separate (`strict_pos_not_implies_separated`).",
+      "l2_zh": "经典 `ℓ¹` / `tvDist` 空间严格可分；一般基范数锥即使在 `Pos \\ {0}` 上满足 `unit > 0` 亦未必分离（`strict_pos_not_implies_separated`）。",
+      "l3_en": "Diagonal embedding `diagEmbedChannel` isometrically recovers classical `baseNorm` and `traceDist = tvDist` on its commutative diagonal image.",
+      "l3_zh": "对角嵌入 `diagEmbedChannel` 在其对易对角像上等距还原经典 `baseNorm` 与 `traceDist = tvDist`。",
+      "lean_anchors": [
+        "OperationalSpace.Models.QuantumL3.l3_commutative_recovers_l2",
+        "OperationalSpace.strict_pos_not_implies_separated"
+      ]
+    }
+  ]
+}

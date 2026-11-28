@@ -1,0 +1,97 @@
+@Becoming.OplaxHistory.flatSpanToTrace : ∀ {S A : Type} (P : Generative.Process S A) {n : Nat}
+  (x : (Becoming.OplaxHistory.constFlatSpan (Becoming.OplaxHistory.processStepSpan P) n).W),
+  ∃ w,
+    w.length = n ∧
+      Generative.Trace P ((Becoming.OplaxHistory.constFlatSpan (Becoming.OplaxHistory.processStepSpan P) n).left x) w
+        ((Becoming.OplaxHistory.constFlatSpan (Becoming.OplaxHistory.processStepSpan P) n).right x)
+@Becoming.OplaxHistory.traceToFlatSpan : ∀ {S A : Type} {P : Generative.Process S A} {n : Nat} {s s' : S} {w : List A},
+  w.length = n →
+    Generative.Trace P s w s' →
+      ∃ x,
+        (Becoming.OplaxHistory.constFlatSpan (Becoming.OplaxHistory.processStepSpan P) n).left x = s ∧
+          (Becoming.OplaxHistory.constFlatSpan (Becoming.OplaxHistory.processStepSpan P) n).right x = s'
+@Becoming.OplaxHistory.trace_equiv_flatChain : ∀ {S A : Type} (P : Generative.Process S A) (n : Nat) (s s' : S),
+  (∃ x,
+      (Becoming.OplaxHistory.constFlatSpan (Becoming.OplaxHistory.processStepSpan P) n).left x = s ∧
+        (Becoming.OplaxHistory.constFlatSpan (Becoming.OplaxHistory.processStepSpan P) n).right x = s') ↔
+    ∃ w, w.length = n ∧ Generative.Trace P s w s'
+@Becoming.OplaxHistory.ProcessStepWitness.ext : ∀ {S A : Type} {P : Generative.Process S A}
+  {w₁ w₂ : Becoming.OplaxHistory.ProcessStepWitness P}, w₁.src = w₂.src → w₁.act = w₂.act → w₁.dst = w₂.dst → w₁ = w₂
+@Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness : ∀ {U V : Type} {chiMap : U → V} {K : U → Prop},
+  Becoming.OplaxHistory.FiberViabilitySplit chiMap K →
+    ∀ (Kq : V → Prop), ¬((∀ (u : U), K u → Kq (chiMap u)) ∧ ∀ (u : U), Kq (chiMap u) → K u)
+Becoming.OplaxHistory.C2CoupledAlignmentWitness.uInPhase_kernel : Becoming.Viability.Kernel
+  Becoming.OplaxHistory.C2CoupledAlignmentWitness.proc Becoming.OplaxHistory.C2CoupledAlignmentWitness.guardS
+  Becoming.OplaxHistory.C2CoupledAlignmentWitness.uInPhase
+Becoming.OplaxHistory.C2CoupledAlignmentWitness.uAntiPhase_not_kernel : ¬Becoming.Viability.Kernel
+    Becoming.OplaxHistory.C2CoupledAlignmentWitness.proc Becoming.OplaxHistory.C2CoupledAlignmentWitness.guardS
+    Becoming.OplaxHistory.C2CoupledAlignmentWitness.uAntiPhase
+Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2_coupled_fiber_split : Becoming.OplaxHistory.FiberViabilitySplit
+  Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2ProjMicro
+  (Becoming.Viability.Kernel Becoming.OplaxHistory.C2CoupledAlignmentWitness.proc
+    Becoming.OplaxHistory.C2CoupledAlignmentWitness.guardS)
+Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2_coupled_no_macro_soundness : ∀ (Kq : Nat → Prop),
+  ¬((∀ (s : Becoming.OplaxHistory.C2CoupledAlignmentWitness.CoupledState),
+        Becoming.Viability.Kernel Becoming.OplaxHistory.C2CoupledAlignmentWitness.proc
+            Becoming.OplaxHistory.C2CoupledAlignmentWitness.guardS s →
+          Kq (Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2ProjMicro s)) ∧
+      ∀ (s : Becoming.OplaxHistory.C2CoupledAlignmentWitness.CoupledState),
+        Kq (Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2ProjMicro s) →
+          Becoming.Viability.Kernel Becoming.OplaxHistory.C2CoupledAlignmentWitness.proc
+            Becoming.OplaxHistory.C2CoupledAlignmentWitness.guardS s)
+Becoming.OplaxHistory.coprod_strong_vs_time_oplax : ∀ (S : Becoming.OplaxHistory.SumPreservingFunctor)
+  {A D C A' D' C' : Type} (H : Becoming.OplaxHistory.RelSpan A D) (K : Becoming.OplaxHistory.RelSpan D C)
+  (H' : Becoming.OplaxHistory.RelSpan A' D') (K' : Becoming.OplaxHistory.RelSpan D' C'),
+  (∀ (u : S.toFunctor.obj (Becoming.OplaxHistory.PullbackElem H.right K.left)),
+      (S.sumBij H.W H'.W).toFun
+            ((Becoming.OplaxHistory.chi S.toFunctor (Becoming.OplaxHistory.coprodSpan H H')
+                    (Becoming.OplaxHistory.coprodSpan K K')).map
+                (S.toFunctor.map (Becoming.OplaxHistory.coprod_pullback_iso H K H' K').toFun
+                  (S.toFunctor.map Sum.inl u))).fst =
+          Sum.inl ((Becoming.OplaxHistory.chi S.toFunctor H K).map u).fst ∧
+        (S.sumBij K.W K'.W).toFun
+            ((Becoming.OplaxHistory.chi S.toFunctor (Becoming.OplaxHistory.coprodSpan H H')
+                    (Becoming.OplaxHistory.coprodSpan K K')).map
+                (S.toFunctor.map (Becoming.OplaxHistory.coprod_pullback_iso H K H' K').toFun
+                  (S.toFunctor.map Sum.inl u))).snd =
+          Sum.inl ((Becoming.OplaxHistory.chi S.toFunctor H K).map u).snd) ∧
+    ∀ (v : S.toFunctor.obj (Becoming.OplaxHistory.PullbackElem H'.right K'.left)),
+      (S.sumBij H.W H'.W).toFun
+            ((Becoming.OplaxHistory.chi S.toFunctor (Becoming.OplaxHistory.coprodSpan H H')
+                    (Becoming.OplaxHistory.coprodSpan K K')).map
+                (S.toFunctor.map (Becoming.OplaxHistory.coprod_pullback_iso H K H' K').toFun
+                  (S.toFunctor.map Sum.inr v))).fst =
+          Sum.inr ((Becoming.OplaxHistory.chi S.toFunctor H' K').map v).fst ∧
+        (S.sumBij K.W K'.W).toFun
+            ((Becoming.OplaxHistory.chi S.toFunctor (Becoming.OplaxHistory.coprodSpan H H')
+                    (Becoming.OplaxHistory.coprodSpan K K')).map
+                (S.toFunctor.map (Becoming.OplaxHistory.coprod_pullback_iso H K H' K').toFun
+                  (S.toFunctor.map Sum.inr v))).snd =
+          Sum.inr ((Becoming.OplaxHistory.chi S.toFunctor H' K').map v).snd
+Becoming.OplaxHistory.sumPreserving_empty_isEmpty : ∀ (S : Becoming.OplaxHistory.SumPreservingFunctor)
+  (u : S.toFunctor.obj Empty), False
+Becoming.OplaxHistory.prodUnitToF_natural : ∀ (F : Becoming.OplaxHistory.SpanFunctor) {X Y : Type} (g : X → Y) (x : X)
+  (t : F.obj Unit),
+  F.map g (Becoming.OplaxHistory.prodUnitToF F X (x, t)) = Becoming.OplaxHistory.prodUnitToF F Y (g x, t)
+Becoming.OplaxHistory.prodUnitToF_isBijective : ∀ (S : Becoming.OplaxHistory.SumPreservingFunctor) {X : Type}
+  (px : Becoming.OplaxHistory.FinPres X),
+  Becoming.OplaxHistory.IsBijective (Becoming.OplaxHistory.prodUnitToF S.toFunctor X)
+Becoming.OplaxHistory.sumPreserving_finPres_chi_bijective : ∀ (S : Becoming.OplaxHistory.SumPreservingFunctor)
+  {A D C : Type} (H : Becoming.OplaxHistory.RelSpan A D) (K : Becoming.OplaxHistory.RelSpan D C)
+  (pW : Becoming.OplaxHistory.FinPres H.W) (pV : Becoming.OplaxHistory.FinPres K.W)
+  (pD : Becoming.OplaxHistory.FinPres D)
+  (pPB : Becoming.OplaxHistory.FinPres (Becoming.OplaxHistory.PullbackElem H.right K.left)),
+  Becoming.OplaxHistory.IsBijective (Becoming.OplaxHistory.chi S.toFunctor H K).map
+Becoming.OplaxHistory.inhabitedOptionFunctor_chi_not_surjective : ¬Becoming.OplaxHistory.Surj
+    (Becoming.OplaxHistory.chi Becoming.OplaxHistory.inhabitedOptionFunctor
+        Becoming.OplaxHistory.inhabitedOptionLeftSpan Becoming.OplaxHistory.inhabitedOptionRightSpan).map
+Becoming.OplaxHistory.guarded_interchange_upgrades_iff_bc : ∀ (F : Becoming.OplaxHistory.SpanFunctor) {A D C : Type}
+  (H : Becoming.OplaxHistory.RelSpan A D) (K : Becoming.OplaxHistory.RelSpan D C),
+  (Becoming.OplaxHistory.IsBijective (Becoming.OplaxHistory.chi F H K).map ↔
+      Becoming.OplaxHistory.FImageIsPullback F H K) ∧
+    (Becoming.OplaxHistory.IsBijective (Becoming.OplaxHistory.chi F H K).map ↔
+      ∀ (E : F.obj H.W → Type) (v : F.obj K.W),
+        Becoming.OplaxHistory.IsBijective (Becoming.OplaxHistory.bcMap F H K E v))
+@Becoming.OplaxHistory.span_step_grammar_lumping : ∀ {S Q A : Type} (P : Generative.Process S A) (π : S → Q),
+  Becoming.«定后» (Becoming.«像» π fun s s' => ∃ a, P.step s a s') ↔
+    Becoming.«同行» (fun s s' => ∃ a, P.step s a s') fun s s' => π s = π s'

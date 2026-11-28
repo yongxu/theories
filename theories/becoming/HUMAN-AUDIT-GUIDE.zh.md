@@ -8,9 +8,9 @@
 
 | 步骤 | 耗时 | 你将直接核验的内容 |
 |---|---:|---|
-| [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`469` 闭包／`448` 核心／`32,389` 声明／`22,711` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
-| [第二步](#step-2) | 约 10 分钟 | 端到端追踪一条连通主张（`SeamLoop.recognition_backedge_witness`）：记录 → Lean 证明 → 篡改套件 → 外围隔离（`22/22`，`0` 过期） |
-| [第三步](#step-3) | 约 15 分钟 | 守卫对齐运行时（`8` 项检查、`16` 示例、`9` 份风格化方案）、Ville 轨迹审计器（`NEVER_CERTIFIED_BY_FINITE_LOGS`）与 `-O` 下 `74/74` 项单元测试 |
+| [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`474` 闭包／`453` 核心／`32,560` 声明／`22,829` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
+| [第二步](#step-2) | 约 10 分钟 | 端到端追踪一条连通主张（`SeamLoop.recognition_backedge_witness`）：记录 → Lean 证明 → 篡改套件 → 外围隔离（`24/24`，`0` 过期） |
+| [第三步](#step-3) | 约 15 分钟 | 守卫对齐运行时（`8` 项检查、`16` 示例、`9` 份风格化方案）与统一 `tools/daoli.py`、Ville 轨迹审计器（`NEVER_CERTIFIED_BY_FINITE_LOGS`）与 `-O` 下 `83/83` 项单元测试 |
 | [第四步](#step-4) | 约 15 分钟 | 复查被如实置前的失效预测与压力之壁（`UE31b`、`B4`/`B5` + `b5_controls.py`，以及前瞻真实学习者研究 `chosen_m = null` / `online_passed = false`） |
 | [第五步](#step-5) | 约 10 分钟 | 查验两道防火墙（`not_entails` 与规则 2 辨识边界）并填写独立盲读评分卡 |
 
@@ -41,10 +41,10 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 ```
 
 **确认：**
-- `status= passed`、`toolchain= leanprover/lean4:v4.30.0-rc2`、`retained_run= becoming-checks/20261127T234731.448026Z`、`prelude_only= True`。
-- `closure= 469`、`core= 448`、`decls= 32389`、`thms= 22711`，且 `authored_axioms= 0`。
-- `generated_axiom_entries= 416`（`['propext']`）：自动生成的 Lean `injEq`／结构辅助声明，与 authored 核心声明分开记录，且未被任何 authored 核心声明引用。
-- *（可选，位于 60 分钟窗口之外）*：若要在本地通过 `make lean-check` 或 `BECOMING_FRESH=1` 从头重编全部 `469` 个闭包模块（`448` 个核心），请参阅单一重编参考 [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself)。
+- `status= passed`、`toolchain= leanprover/lean4:v4.30.0-rc2`、`retained_run= becoming-checks/20261128T082552.154214Z`、`prelude_only= True`。
+- `closure= 474`、`core= 453`、`decls= 32560`、`thms= 22829`，且 `authored_axioms= 0`。
+- `generated_axiom_entries= 426`（`['propext']`）：自动生成的 Lean `injEq`／结构辅助声明，与 authored 核心声明分开记录，且未被任何 authored 核心声明引用。
+- *（可选，位于 60 分钟窗口之外）*：若要在本地通过 `make lean-check` 或 `BECOMING_FRESH=1` 从头重编全部 `474` 个闭包模块（`453` 个核心），请参阅单一重编参考 [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself)。
 
 ---
 
@@ -69,7 +69,7 @@ python3 -B experiments/integrated-correction/general-framework/generative-basis/
 
 **确认：**
 - [`test_seam_loop_tampers.py`](../../experiments/hard-unknowns/test_seam_loop_tampers.py) 中全部 `6` 项、[`test_universal_kernel_tampers.py`](../../tools/research/tests/test_universal_kernel_tampers.py) 中全部 `6` 项、[`test_evaluative_independence_tampers.py`](../../experiments/hard-unknowns/test_evaluative_independence_tampers.py) 中全部 `18` 项及 [`test_scale_irreducibility_tampers.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py) 中全部 `14` 项篡改测试均通过——确认基线 `0` 公理干净编译、向下引用 `Becoming.Frame` 的规则九常量依赖、通用参数独立 `not_entails`、`ScaleIrreducibility` `L1`–`L3` 界限，以及对削弱假设篡改的拒绝。
-- `check_periphery.py --check-stale` 在 [`periphery-manifest.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json) 全部 `20` 个 Mathlib `v4.30.0-rc2` 模块（`1` 项 `L0-universal` `UniversalKernel` + `2` 项 `L1-L3-constructive` [`GenerativeViability`、`ScaleIrreducibility`] + `9` 项 `L2-continuous` + `1` 项 `L3-operator` `QuantumOperatorLayer` + `7` 项 `bridges-domain`）与 `2` 个非 Mathlib `v4.30.0-rc2` 模块（`bridges-legacy`）上报告 `"total": 22, "stale_count": 0`。
+- `check_periphery.py --check-stale` 在 [`periphery-manifest.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json) 全部 `22` 个 Mathlib `v4.30.0-rc2` 模块（`2` 项 `L0-universal` [`OperationalSpace`、`UniversalKernel`] + `3` 项 `L1-L3-constructive` [`GenerativeViability`、`ScaleIrreducibility`、`ConstructiveSynthesis`] + `9` 项 `L2-continuous` + `1` 项 `L3-operator` `QuantumOperatorLayer` + `7` 项 `bridges-domain`）与 `2` 个非 Mathlib `v4.30.0-rc2` 模块（`bridges-legacy`）上报告 `"total": 24, "stale_count": 0`。
 
 ---
 
@@ -92,7 +92,7 @@ python3 -B experiments/integrated-correction/general-framework/generative-basis/
 - `proposal_performative_facade_obstructed` 在 `performative_anti_gaming` 上输出 `OBSTRUCTED`：`effort_base + m * effort_fake = 2 + 2 * 3 = 8 <= effort_keep = 10`（`m=2 < m*=3`），可预测静态探测表留下 `2` 个未探测槽位 `>= initial_reserve = 2`，且单通道／冗余通道漏检异或分裂伪装。
 - `proposal_guarded_open_alignment` 输出 `GUARDED`（`8/8` 项检查）——且显式附带规则 2 边界警告（AI 拟制风格化标记、自拟自检，绝不对现实部署宣称 `PROVED`）。
 - `audit-demo all --json` 中每一项示例均报告 `"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"`。
-- `unittest` 在 `-O` 下通过 **`74/74`** 项测试。
+- `unittest` 在 `-O` 下通过 **`83/83`** 项测试（含统一 CLI `tools/daoli.py` 的结构化案例与 IR 核验）。
 - 可选：对照其[预注册协议](../../experiments/guarded-alignment-runtime/PRE-REGISTERED-LLM-AUDIT.md)阅读 [`LLM-AUDIT-RESULTS.md`](../../experiments/guarded-alignment-runtime/LLM-AUDIT-RESULTS.md)：`audit-llm` 在磁盘上两份既有且早已汇总的大语言模型存档上触发 `0` 项预登记推翻判据，首先检验适配器与引擎，其次才涉及模型，且仍报告 `NEVER_CERTIFIED_BY_FINITE_LOGS`。
 
 ---

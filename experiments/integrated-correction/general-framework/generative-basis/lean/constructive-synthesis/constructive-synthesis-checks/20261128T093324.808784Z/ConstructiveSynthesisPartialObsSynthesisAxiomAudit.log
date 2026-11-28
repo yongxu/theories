@@ -1,0 +1,153 @@
+'ConstructiveSynthesis.PartialObs.POGame' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.AdmissibleAct' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.admissibleAct_mono' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.beliefNext' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.beliefNext_mono' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.beliefNext_empty' depends on axioms: [propext, Quot.sound]
+'ConstructiveSynthesis.PartialObs.beliefNext_nonempty_of_step' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.belief_nonempty_of_beliefNext_nonempty' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.safetyOp' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.safetyOp_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.safetyOrderHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.WinningBelief' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.winningBelief_unfold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.postfixed_subset_winningBelief' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.PartialObs.winningBelief_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.deadlock_state_not_winning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.winningBelief_downward_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.PartialObs.winningBelief_mono_of_obs_refinement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.PartialObs.ObsPolicy' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.ObsRun' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.SafeFrom' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.beliefFrom' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.beliefAlong' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.beliefFrom_append' depends on axioms: [propext]
+'ConstructiveSynthesis.PartialObs.beliefAlong_nil' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.beliefAlong_snoc' depends on axioms: [propext]
+'ConstructiveSynthesis.PartialObs.mem_beliefAlong_iff_obsRun' depends on axioms: [propext]
+'ConstructiveSynthesis.PartialObs.chooseWinningAct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.chooseWinningAct_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.trackBeliefFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.trackBeliefFrom_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.synthBelief' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.synthPolicy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.synthBelief_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.synthBelief_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.beliefAlong_synthPolicy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.synthBelief_mem_winning_of_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.PartialObs.synthPolicy_safeFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.winningBelief_iff_exists_safe_obs_policy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.PartialObs.initObsFibre' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.exists_init_obs_policy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.closedLoopProcess' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.exists_run_of_nonblocking_invariant' depends on axioms: [Classical.choice]
+'ConstructiveSynthesis.PartialObs.safeFrom_closedLoop_certificate' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.winningBelief_closedLoop_viability_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.PartialObs.allBeliefs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.card_allBeliefs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.finBeliefNext' depends on axioms: [propext, Quot.sound]
+'ConstructiveSynthesis.PartialObs.coe_finBeliefNext' depends on axioms: [propext, Quot.sound]
+'ConstructiveSynthesis.PartialObs.FinAdmissibleAct' depends on axioms: [propext, Quot.sound]
+'ConstructiveSynthesis.PartialObs.finAdmissibleAct_iff' depends on axioms: [propext, Quot.sound]
+'ConstructiveSynthesis.PartialObs.FinGoodAct' depends on axioms: [propext, Quot.sound]
+'ConstructiveSynthesis.PartialObs.finSafetyStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.finSafetyStep_subset_allBeliefs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.PartialObs.finSafetyStep_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.iterFinSafety' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.iterFinSafety_antitone_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.PartialObs.iterFinSafety_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.iterFinSafety_card_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.finWinningBelief' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.finSafetyStep_stabilizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.mem_iterFinSafety_of_winningBelief' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.PartialObs.mem_finWinningBelief_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.execChooseAct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.execChooseAct_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.execTrackBelief' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.execTrackBelief_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.execSynthPolicy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.coe_execTrackBelief' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.execTrackBelief_mem_finWinning_of_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.PartialObs.finite_exec_synthesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.finWinningBelief_iff_exists_safe_obs_policy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.PartialObs.TwoModeState' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.TwoModeAct' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.twoModeStep' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.twoModeGuard' depends on axioms: [propext]
+'ConstructiveSynthesis.PartialObs.fullTwoModeGame' depends on axioms: [propext]
+'ConstructiveSynthesis.PartialObs.coarseTwoModeGame' depends on axioms: [propext]
+'ConstructiveSynthesis.PartialObs.fullTwoMode_winning_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.coarseTwoMode_ambiguous_not_winning' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.PartialObs.coarseTwoMode_no_safe_policy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.PartialObs.ProbeState' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.ProbeAct' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.ProbeObs' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.probeObs' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.probeGuard' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.probeStep' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.probeGame' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.probeInitBelief' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.probe_resolution_reserve_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.PartialObs.probe_exists_safe_policy_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.PartialObs.probe_headroom_strict_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.PartialObs.CoupledWiring' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.coupledPOGame' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.coupled_winningBelief_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.coupledClosedLoopProcess' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.coupled_partial_obs_nonblocking_viability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.PartialObs.coupled_paired_storage_viability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.PartialObs.CoupledProbeState' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.coupledLocalObs' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.coupledLocalGuard' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.coupledLocalNext' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.coupledLocalStep' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.coupledLocalGame' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.coupledLocalInitBelief' does not depend on any axioms
+'ConstructiveSynthesis.PartialObs.coupledLocal_winning_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.isProbeAct' depends on axioms: [propext]
+'ConstructiveSynthesis.PartialObs.busSagFlag' depends on axioms: [propext]
+'ConstructiveSynthesis.PartialObs.busSagFlag_eq_true_imp_unsagged' depends on axioms: [propext]
+'ConstructiveSynthesis.PartialObs.coupledBusWiring' depends on axioms: [propext]
+'ConstructiveSynthesis.PartialObs.coupledBus_winning_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveSynthesis.PartialObs.coupledBus_ignoring_coupling_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveSynthesis.PartialObs.coupledBusFeedback_viability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

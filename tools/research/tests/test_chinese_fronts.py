@@ -269,11 +269,19 @@ class LandingPageTests(unittest.TestCase):
         self.assertIn('人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的', text)
         for required in (
             'Lean 4 形式化证明为核心',
+            '三层两墙一正交面',
+            '第 1 层',
+            '防火墙 1',
+            '第 2 层',
+            '防火墙 2',
+            '第 3 层',
+            '正交平面',
+            'KERNEL.zh.md',
             '「道理」的四面（理 · 用 · 公 · 道）',
             '跨尺度的适应系统组合理论',
             '面向 AI 对齐与跳出元吸引子',
             '无需守护者的可核验公共地图',
-            '共同生活、诸传统对照与生生伦理',
+            '生生伦理',
             'not_entails',
             '生灭变化之外没有应当',
             '规则 2',
@@ -281,6 +289,7 @@ class LandingPageTests(unittest.TestCase):
             'neural-alignment-stress-lab/RESULTS.md',
         ):
             self.assertIn(required, text)
+        self.assertNotIn('LENSES.zh.md', text)
         self.assertEqual(text.count('义以英文版为准'), 1)
         self.assertEqual(text.count('以所链接之处为准'), 1)
         self.assertEqual(text.count('尚无独立的人工审查记录'), 1)

@@ -1,0 +1,346 @@
+@ConstructiveSynthesis.PartialObs.admissibleAct_mono : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  {G : ConstructiveSynthesis.PartialObs.POGame X Act Obs} {B₁ B₂ : Set X} {a : Act},
+  B₁ ⊆ B₂ →
+    ConstructiveSynthesis.PartialObs.AdmissibleAct G B₂ a → ConstructiveSynthesis.PartialObs.AdmissibleAct G B₁ a
+@ConstructiveSynthesis.PartialObs.beliefNext_mono : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  {G : ConstructiveSynthesis.PartialObs.POGame X Act Obs} {B₁ B₂ : Set X},
+  B₁ ⊆ B₂ →
+    ∀ (a : Act) (o : Obs),
+      ConstructiveSynthesis.PartialObs.beliefNext G B₁ a o ⊆ ConstructiveSynthesis.PartialObs.beliefNext G B₂ a o
+@ConstructiveSynthesis.PartialObs.beliefNext_empty : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) (a : Act) (o : Obs),
+  ConstructiveSynthesis.PartialObs.beliefNext G ∅ a o = ∅
+@ConstructiveSynthesis.PartialObs.beliefNext_nonempty_of_step : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  {G : ConstructiveSynthesis.PartialObs.POGame X Act Obs} {B : Set X} {a : Act} {x x' : X},
+  x ∈ B → G.Step x a x' → (ConstructiveSynthesis.PartialObs.beliefNext G B a (G.obs x')).Nonempty
+@ConstructiveSynthesis.PartialObs.belief_nonempty_of_beliefNext_nonempty : ∀ {X : Type u_1} {Act : Type u_2}
+  {Obs : Type u_3} {G : ConstructiveSynthesis.PartialObs.POGame X Act Obs} {B : Set X} {a : Act} {o : Obs},
+  (ConstructiveSynthesis.PartialObs.beliefNext G B a o).Nonempty → B.Nonempty
+@ConstructiveSynthesis.PartialObs.safetyOp_mono : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs), Monotone (ConstructiveSynthesis.PartialObs.safetyOp G)
+@ConstructiveSynthesis.PartialObs.winningBelief_unfold : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs),
+  ConstructiveSynthesis.PartialObs.WinningBelief G =
+    ConstructiveSynthesis.PartialObs.safetyOp G (ConstructiveSynthesis.PartialObs.WinningBelief G)
+@ConstructiveSynthesis.PartialObs.postfixed_subset_winningBelief : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  {G : ConstructiveSynthesis.PartialObs.POGame X Act Obs} {W : Set (Set X)},
+  W ⊆ ConstructiveSynthesis.PartialObs.safetyOp G W → W ⊆ ConstructiveSynthesis.PartialObs.WinningBelief G
+@ConstructiveSynthesis.PartialObs.winningBelief_guard : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  {G : ConstructiveSynthesis.PartialObs.POGame X Act Obs} {B : Set X},
+  B ∈ ConstructiveSynthesis.PartialObs.WinningBelief G → ∀ x ∈ B, G.Guard x
+@ConstructiveSynthesis.PartialObs.deadlock_state_not_winning : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) {B : Set X} {x : X},
+  x ∈ B → (∀ (a : Act) (x' : X), ¬G.Step x a x') → B ∉ ConstructiveSynthesis.PartialObs.WinningBelief G
+@ConstructiveSynthesis.PartialObs.winningBelief_downward_closed : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  {G : ConstructiveSynthesis.PartialObs.POGame X Act Obs} {B' B : Set X},
+  B' ⊆ B → B ∈ ConstructiveSynthesis.PartialObs.WinningBelief G → B' ∈ ConstructiveSynthesis.PartialObs.WinningBelief G
+@ConstructiveSynthesis.PartialObs.winningBelief_mono_of_obs_refinement : ∀ {X : Type u_1} {Act : Type u_2}
+  {Obs₁ : Type u_3} {Obs₂ : Type u_4} {G_coarse : ConstructiveSynthesis.PartialObs.POGame X Act Obs₁}
+  {G_fine : ConstructiveSynthesis.PartialObs.POGame X Act Obs₂},
+  G_fine.Step = G_coarse.Step →
+    G_fine.Guard = G_coarse.Guard →
+      (∀ (x y : X), G_fine.obs x = G_fine.obs y → G_coarse.obs x = G_coarse.obs y) →
+        ConstructiveSynthesis.PartialObs.WinningBelief G_coarse ⊆ ConstructiveSynthesis.PartialObs.WinningBelief G_fine
+@ConstructiveSynthesis.PartialObs.beliefFrom_append : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) (π : ConstructiveSynthesis.PartialObs.ObsPolicy Obs Act)
+  (xs ys pre : List Obs) (B : Set X),
+  ConstructiveSynthesis.PartialObs.beliefFrom G π pre B (xs ++ ys) =
+    ConstructiveSynthesis.PartialObs.beliefFrom G π (pre ++ xs)
+      (ConstructiveSynthesis.PartialObs.beliefFrom G π pre B xs) ys
+@ConstructiveSynthesis.PartialObs.beliefAlong_nil : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) (B₀ : Set X)
+  (π : ConstructiveSynthesis.PartialObs.ObsPolicy Obs Act), ConstructiveSynthesis.PartialObs.beliefAlong G B₀ π [] = B₀
+@ConstructiveSynthesis.PartialObs.beliefAlong_snoc : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) (B₀ : Set X)
+  (π : ConstructiveSynthesis.PartialObs.ObsPolicy Obs Act) (hist : List Obs) (o : Obs),
+  ConstructiveSynthesis.PartialObs.beliefAlong G B₀ π (hist ++ [o]) =
+    ConstructiveSynthesis.PartialObs.beliefNext G (ConstructiveSynthesis.PartialObs.beliefAlong G B₀ π hist) (π hist) o
+@ConstructiveSynthesis.PartialObs.mem_beliefAlong_iff_obsRun : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) (B₀ : Set X)
+  (π : ConstructiveSynthesis.PartialObs.ObsPolicy Obs Act) (hist : List Obs) (x : X),
+  x ∈ ConstructiveSynthesis.PartialObs.beliefAlong G B₀ π hist ↔ ConstructiveSynthesis.PartialObs.ObsRun G B₀ π hist x
+@ConstructiveSynthesis.PartialObs.chooseWinningAct_spec : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) (fallback : Act) {B : Set X},
+  B ∈ ConstructiveSynthesis.PartialObs.WinningBelief G →
+    ConstructiveSynthesis.PartialObs.AdmissibleAct G B
+        (ConstructiveSynthesis.PartialObs.chooseWinningAct G fallback B) ∧
+      ∀ (o : Obs),
+        (ConstructiveSynthesis.PartialObs.beliefNext G B
+              (ConstructiveSynthesis.PartialObs.chooseWinningAct G fallback B) o).Nonempty →
+          ConstructiveSynthesis.PartialObs.beliefNext G B
+              (ConstructiveSynthesis.PartialObs.chooseWinningAct G fallback B) o ∈
+            ConstructiveSynthesis.PartialObs.WinningBelief G
+@ConstructiveSynthesis.PartialObs.trackBeliefFrom_append : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) (fallback : Act) (xs ys : List Obs) (B : Set X),
+  ConstructiveSynthesis.PartialObs.trackBeliefFrom G fallback B (xs ++ ys) =
+    ConstructiveSynthesis.PartialObs.trackBeliefFrom G fallback
+      (ConstructiveSynthesis.PartialObs.trackBeliefFrom G fallback B xs) ys
+@ConstructiveSynthesis.PartialObs.synthBelief_nil : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) (fallback : Act) (B₀ : Set X),
+  ConstructiveSynthesis.PartialObs.synthBelief G fallback B₀ [] = B₀
+@ConstructiveSynthesis.PartialObs.synthBelief_snoc : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) (fallback : Act) (B₀ : Set X) (hist : List Obs) (o : Obs),
+  ConstructiveSynthesis.PartialObs.synthBelief G fallback B₀ (hist ++ [o]) =
+    ConstructiveSynthesis.PartialObs.beliefNext G (ConstructiveSynthesis.PartialObs.synthBelief G fallback B₀ hist)
+      (ConstructiveSynthesis.PartialObs.synthPolicy G fallback B₀ hist) o
+@ConstructiveSynthesis.PartialObs.beliefAlong_synthPolicy : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) (fallback : Act) (B₀ : Set X) (hist : List Obs),
+  ConstructiveSynthesis.PartialObs.beliefAlong G B₀ (ConstructiveSynthesis.PartialObs.synthPolicy G fallback B₀) hist =
+    ConstructiveSynthesis.PartialObs.synthBelief G fallback B₀ hist
+@ConstructiveSynthesis.PartialObs.synthBelief_mem_winning_of_nonempty : ∀ {X : Type u_1} {Act : Type u_2}
+  {Obs : Type u_3} (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) (fallback : Act) {B₀ : Set X},
+  B₀ ∈ ConstructiveSynthesis.PartialObs.WinningBelief G →
+    ∀ (hist : List Obs),
+      (ConstructiveSynthesis.PartialObs.synthBelief G fallback B₀ hist).Nonempty →
+        ConstructiveSynthesis.PartialObs.synthBelief G fallback B₀ hist ∈
+          ConstructiveSynthesis.PartialObs.WinningBelief G
+@ConstructiveSynthesis.PartialObs.synthPolicy_safeFrom : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) (fallback : Act) {B₀ : Set X},
+  B₀ ∈ ConstructiveSynthesis.PartialObs.WinningBelief G →
+    ConstructiveSynthesis.PartialObs.SafeFrom G B₀ (ConstructiveSynthesis.PartialObs.synthPolicy G fallback B₀)
+@ConstructiveSynthesis.PartialObs.winningBelief_iff_exists_safe_obs_policy : ∀ {X : Type u_1} {Act : Type u_2}
+  {Obs : Type u_3} (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) (B₀ : Set X),
+  B₀ ∈ ConstructiveSynthesis.PartialObs.WinningBelief G ↔ ∃ π, ConstructiveSynthesis.PartialObs.SafeFrom G B₀ π
+@ConstructiveSynthesis.PartialObs.exists_init_obs_policy_iff : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) (S₀ : Set X),
+  (∀ (o₀ : Obs),
+      ConstructiveSynthesis.PartialObs.initObsFibre G S₀ o₀ ∈ ConstructiveSynthesis.PartialObs.WinningBelief G) ↔
+    ∃ π,
+      ∀ (o₀ : Obs),
+        ConstructiveSynthesis.PartialObs.SafeFrom G (ConstructiveSynthesis.PartialObs.initObsFibre G S₀ o₀) (π o₀)
+@ConstructiveSynthesis.PartialObs.exists_run_of_nonblocking_invariant : ∀ {S : Type u_1} {P : Generative.Process S Unit}
+  {K : S → Prop},
+  Becoming.Invariant P K →
+    (∀ (s : S), K s → ∃ s', P.step s () s') → ∀ {s₀ : S}, K s₀ → ∃ r, r.state 0 = s₀ ∧ ∀ (n : ℕ), K (r.state n)
+@ConstructiveSynthesis.PartialObs.safeFrom_closedLoop_certificate : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  {G : ConstructiveSynthesis.PartialObs.POGame X Act Obs} {B₀ : Set X}
+  {π : ConstructiveSynthesis.PartialObs.ObsPolicy Obs Act},
+  ConstructiveSynthesis.PartialObs.SafeFrom G B₀ π →
+    Becoming.Viability.Certificate (ConstructiveSynthesis.PartialObs.closedLoopProcess G π) (fun p => G.Guard p.2)
+      fun p => ConstructiveSynthesis.PartialObs.ObsRun G B₀ π p.1 p.2
+@ConstructiveSynthesis.PartialObs.winningBelief_closedLoop_viability_kernel : ∀ {X : Type u_1} {Act : Type u_2}
+  {Obs : Type u_3} {G : ConstructiveSynthesis.PartialObs.POGame X Act Obs} {B₀ : Set X},
+  B₀ ∈ ConstructiveSynthesis.PartialObs.WinningBelief G →
+    ∃ π,
+      (∀ x₀ ∈ B₀,
+          Becoming.Viability.Kernel (ConstructiveSynthesis.PartialObs.closedLoopProcess G π) (fun p => G.Guard p.2)
+            ([], x₀)) ∧
+        (∀ x₀ ∈ B₀,
+            ∀ (s : List Obs × X),
+              Becoming.Reach (ConstructiveSynthesis.PartialObs.closedLoopProcess G π) ([], x₀) s →
+                G.Guard s.2 ∧ ∃ s', (ConstructiveSynthesis.PartialObs.closedLoopProcess G π).step s () s') ∧
+          ∀ x₀ ∈ B₀, ∃ r, r.state 0 = ([], x₀) ∧ ∀ (n : ℕ), G.Guard (r.state n).2
+ConstructiveSynthesis.PartialObs.card_allBeliefs : ∀ (X : Type u_1) [inst : Fintype X],
+  (ConstructiveSynthesis.PartialObs.allBeliefs X).card = 2 ^ Fintype.card X
+@ConstructiveSynthesis.PartialObs.coe_finBeliefNext : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  [inst : Fintype X] [inst_1 : DecidableEq Obs] (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs)
+  [inst_2 : (x : X) → (a : Act) → (x' : X) → Decidable (G.Step x a x')] (B : Finset X) (a : Act) (o : Obs),
+  ↑(ConstructiveSynthesis.PartialObs.finBeliefNext G B a o) = ConstructiveSynthesis.PartialObs.beliefNext G (↑B) a o
+@ConstructiveSynthesis.PartialObs.finAdmissibleAct_iff : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) (B : Finset X) (a : Act),
+  ConstructiveSynthesis.PartialObs.FinAdmissibleAct G B a ↔ ConstructiveSynthesis.PartialObs.AdmissibleAct G (↑B) a
+@ConstructiveSynthesis.PartialObs.finSafetyStep_subset_allBeliefs : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  [inst : Fintype X] [inst_1 : DecidableEq X] [inst_2 : Fintype Act] [inst_3 : Fintype Obs] [inst_4 : DecidableEq Obs]
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) [inst_5 : DecidablePred G.Guard]
+  [inst_6 : (x : X) → (a : Act) → (x' : X) → Decidable (G.Step x a x')] (W : Finset (Finset X)),
+  ConstructiveSynthesis.PartialObs.finSafetyStep G W ⊆ ConstructiveSynthesis.PartialObs.allBeliefs X
+@ConstructiveSynthesis.PartialObs.finSafetyStep_mono : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  [inst : Fintype X] [inst_1 : DecidableEq X] [inst_2 : Fintype Act] [inst_3 : Fintype Obs] [inst_4 : DecidableEq Obs]
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) [inst_5 : DecidablePred G.Guard]
+  [inst_6 : (x : X) → (a : Act) → (x' : X) → Decidable (G.Step x a x')] {W₁ W₂ : Finset (Finset X)},
+  W₁ ⊆ W₂ → ConstructiveSynthesis.PartialObs.finSafetyStep G W₁ ⊆ ConstructiveSynthesis.PartialObs.finSafetyStep G W₂
+@ConstructiveSynthesis.PartialObs.iterFinSafety_antitone_step : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  [inst : Fintype X] [inst_1 : DecidableEq X] [inst_2 : Fintype Act] [inst_3 : Fintype Obs] [inst_4 : DecidableEq Obs]
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) [inst_5 : DecidablePred G.Guard]
+  [inst_6 : (x : X) → (a : Act) → (x' : X) → Decidable (G.Step x a x')] (n : ℕ),
+  ConstructiveSynthesis.PartialObs.iterFinSafety G (n + 1) ⊆ ConstructiveSynthesis.PartialObs.iterFinSafety G n
+@ConstructiveSynthesis.PartialObs.iterFinSafety_stationary : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  [inst : Fintype X] [inst_1 : DecidableEq X] [inst_2 : Fintype Act] [inst_3 : Fintype Obs] [inst_4 : DecidableEq Obs]
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) [inst_5 : DecidablePred G.Guard]
+  [inst_6 : (x : X) → (a : Act) → (x' : X) → Decidable (G.Step x a x')] {j : ℕ},
+  ConstructiveSynthesis.PartialObs.iterFinSafety G (j + 1) = ConstructiveSynthesis.PartialObs.iterFinSafety G j →
+    ∀ (m : ℕ),
+      ConstructiveSynthesis.PartialObs.iterFinSafety G (j + m) = ConstructiveSynthesis.PartialObs.iterFinSafety G j
+@ConstructiveSynthesis.PartialObs.iterFinSafety_card_drop : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  [inst : Fintype X] [inst_1 : DecidableEq X] [inst_2 : Fintype Act] [inst_3 : Fintype Obs] [inst_4 : DecidableEq Obs]
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) [inst_5 : DecidablePred G.Guard]
+  [inst_6 : (x : X) → (a : Act) → (x' : X) → Decidable (G.Step x a x')] (k : ℕ),
+  (∀ j < k,
+      ConstructiveSynthesis.PartialObs.iterFinSafety G (j + 1) ≠ ConstructiveSynthesis.PartialObs.iterFinSafety G j) →
+    (ConstructiveSynthesis.PartialObs.iterFinSafety G k).card + k ≤ (ConstructiveSynthesis.PartialObs.allBeliefs X).card
+@ConstructiveSynthesis.PartialObs.finSafetyStep_stabilizes : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  [inst : Fintype X] [inst_1 : DecidableEq X] [inst_2 : Fintype Act] [inst_3 : Fintype Obs] [inst_4 : DecidableEq Obs]
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) [inst_5 : DecidablePred G.Guard]
+  [inst_6 : (x : X) → (a : Act) → (x' : X) → Decidable (G.Step x a x')],
+  ConstructiveSynthesis.PartialObs.finSafetyStep G (ConstructiveSynthesis.PartialObs.finWinningBelief G) =
+    ConstructiveSynthesis.PartialObs.finWinningBelief G
+@ConstructiveSynthesis.PartialObs.mem_iterFinSafety_of_winningBelief : ∀ {X : Type u_1} {Act : Type u_2}
+  {Obs : Type u_3} [inst : Fintype X] [inst_1 : DecidableEq X] [inst_2 : Fintype Act] [inst_3 : Fintype Obs]
+  [inst_4 : DecidableEq Obs] (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) [inst_5 : DecidablePred G.Guard]
+  [inst_6 : (x : X) → (a : Act) → (x' : X) → Decidable (G.Step x a x')] (n : ℕ) (B : Finset X),
+  ↑B ∈ ConstructiveSynthesis.PartialObs.WinningBelief G → B ∈ ConstructiveSynthesis.PartialObs.iterFinSafety G n
+@ConstructiveSynthesis.PartialObs.mem_finWinningBelief_iff : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  [inst : Fintype X] [inst_1 : DecidableEq X] [inst_2 : Fintype Act] [inst_3 : Fintype Obs] [inst_4 : DecidableEq Obs]
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) [inst_5 : DecidablePred G.Guard]
+  [inst_6 : (x : X) → (a : Act) → (x' : X) → Decidable (G.Step x a x')] (B : Finset X),
+  B ∈ ConstructiveSynthesis.PartialObs.finWinningBelief G ↔ ↑B ∈ ConstructiveSynthesis.PartialObs.WinningBelief G
+@ConstructiveSynthesis.PartialObs.execChooseAct_spec : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  [inst : Fintype X] [inst_1 : DecidableEq X] [inst_2 : Fintype Act] [inst_3 : Fintype Obs] [inst_4 : DecidableEq Obs]
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) [inst_5 : DecidablePred G.Guard]
+  [inst_6 : (x : X) → (a : Act) → (x' : X) → Decidable (G.Step x a x')] {acts : List Act},
+  (∀ (a : Act), a ∈ acts) →
+    ∀ (fallback : Act) {B : Finset X},
+      B ∈ ConstructiveSynthesis.PartialObs.finWinningBelief G →
+        ConstructiveSynthesis.PartialObs.FinGoodAct G (ConstructiveSynthesis.PartialObs.finWinningBelief G) B
+          (ConstructiveSynthesis.PartialObs.execChooseAct G acts fallback B)
+@ConstructiveSynthesis.PartialObs.execTrackBelief_append : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  [inst : Fintype X] [inst_1 : DecidableEq X] [inst_2 : Fintype Act] [inst_3 : Fintype Obs] [inst_4 : DecidableEq Obs]
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) [inst_5 : DecidablePred G.Guard]
+  [inst_6 : (x : X) → (a : Act) → (x' : X) → Decidable (G.Step x a x')] (acts : List Act) (fallback : Act)
+  (xs ys : List Obs) (B : Finset X),
+  ConstructiveSynthesis.PartialObs.execTrackBelief G acts fallback B (xs ++ ys) =
+    ConstructiveSynthesis.PartialObs.execTrackBelief G acts fallback
+      (ConstructiveSynthesis.PartialObs.execTrackBelief G acts fallback B xs) ys
+@ConstructiveSynthesis.PartialObs.coe_execTrackBelief : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  [inst : Fintype X] [inst_1 : DecidableEq X] [inst_2 : Fintype Act] [inst_3 : Fintype Obs] [inst_4 : DecidableEq Obs]
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) [inst_5 : DecidablePred G.Guard]
+  [inst_6 : (x : X) → (a : Act) → (x' : X) → Decidable (G.Step x a x')] (acts : List Act) (fallback : Act)
+  (B₀ : Finset X) (hist : List Obs),
+  ↑(ConstructiveSynthesis.PartialObs.execTrackBelief G acts fallback B₀ hist) =
+    ConstructiveSynthesis.PartialObs.beliefAlong G (↑B₀)
+      (ConstructiveSynthesis.PartialObs.execSynthPolicy G acts fallback B₀) hist
+@ConstructiveSynthesis.PartialObs.execTrackBelief_mem_finWinning_of_nonempty : ∀ {X : Type u_1} {Act : Type u_2}
+  {Obs : Type u_3} [inst : Fintype X] [inst_1 : DecidableEq X] [inst_2 : Fintype Act] [inst_3 : Fintype Obs]
+  [inst_4 : DecidableEq Obs] (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) [inst_5 : DecidablePred G.Guard]
+  [inst_6 : (x : X) → (a : Act) → (x' : X) → Decidable (G.Step x a x')] {acts : List Act},
+  (∀ (a : Act), a ∈ acts) →
+    ∀ (fallback : Act) {B₀ : Finset X},
+      B₀ ∈ ConstructiveSynthesis.PartialObs.finWinningBelief G →
+        ∀ (hist : List Obs),
+          (ConstructiveSynthesis.PartialObs.execTrackBelief G acts fallback B₀ hist).Nonempty →
+            ConstructiveSynthesis.PartialObs.execTrackBelief G acts fallback B₀ hist ∈
+              ConstructiveSynthesis.PartialObs.finWinningBelief G
+@ConstructiveSynthesis.PartialObs.finite_exec_synthesis : ∀ {X : Type u_1} {Act : Type u_2} {Obs : Type u_3}
+  [inst : Fintype X] [inst_1 : DecidableEq X] [inst_2 : Fintype Act] [inst_3 : Fintype Obs] [inst_4 : DecidableEq Obs]
+  (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) [inst_5 : DecidablePred G.Guard]
+  [inst_6 : (x : X) → (a : Act) → (x' : X) → Decidable (G.Step x a x')] {acts : List Act},
+  (∀ (a : Act), a ∈ acts) →
+    ∀ (fallback : Act) (B₀ : Finset X),
+      ↑B₀ ∈ ConstructiveSynthesis.PartialObs.WinningBelief G →
+        B₀ ∈ ConstructiveSynthesis.PartialObs.finWinningBelief G ∧
+          ConstructiveSynthesis.PartialObs.SafeFrom G (↑B₀)
+            (ConstructiveSynthesis.PartialObs.execSynthPolicy G acts fallback B₀)
+@ConstructiveSynthesis.PartialObs.finWinningBelief_iff_exists_safe_obs_policy : ∀ {X : Type u_1} {Act : Type u_2}
+  {Obs : Type u_3} [inst : Fintype X] [inst_1 : DecidableEq X] [inst_2 : Fintype Act] [inst_3 : Fintype Obs]
+  [inst_4 : DecidableEq Obs] (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) [inst_5 : DecidablePred G.Guard]
+  [inst_6 : (x : X) → (a : Act) → (x' : X) → Decidable (G.Step x a x')] (B₀ : Finset X),
+  B₀ ∈ ConstructiveSynthesis.PartialObs.finWinningBelief G ↔ ∃ π, ConstructiveSynthesis.PartialObs.SafeFrom G (↑B₀) π
+ConstructiveSynthesis.PartialObs.fullTwoMode_winning_modes : {ConstructiveSynthesis.PartialObs.TwoModeState.m0} ∈
+    ConstructiveSynthesis.PartialObs.WinningBelief ConstructiveSynthesis.PartialObs.fullTwoModeGame ∧
+  {ConstructiveSynthesis.PartialObs.TwoModeState.m1} ∈
+    ConstructiveSynthesis.PartialObs.WinningBelief ConstructiveSynthesis.PartialObs.fullTwoModeGame
+ConstructiveSynthesis.PartialObs.coarseTwoMode_ambiguous_not_winning : {ConstructiveSynthesis.PartialObs.TwoModeState.m0,
+    ConstructiveSynthesis.PartialObs.TwoModeState.m1} ∉
+  ConstructiveSynthesis.PartialObs.WinningBelief ConstructiveSynthesis.PartialObs.coarseTwoModeGame
+ConstructiveSynthesis.PartialObs.coarseTwoMode_no_safe_policy : ¬∃ π,
+    ConstructiveSynthesis.PartialObs.SafeFrom ConstructiveSynthesis.PartialObs.coarseTwoModeGame
+      {ConstructiveSynthesis.PartialObs.TwoModeState.m0, ConstructiveSynthesis.PartialObs.TwoModeState.m1} π
+ConstructiveSynthesis.PartialObs.probe_resolution_reserve_iff : ∀ (floor probeDraw res : ℕ),
+  ConstructiveSynthesis.PartialObs.probeInitBelief res ∈
+      ConstructiveSynthesis.PartialObs.WinningBelief (ConstructiveSynthesis.PartialObs.probeGame floor probeDraw) ↔
+    floor + probeDraw ≤ res
+ConstructiveSynthesis.PartialObs.probe_exists_safe_policy_iff : ∀ (floor probeDraw res : ℕ),
+  (∃ π,
+      ConstructiveSynthesis.PartialObs.SafeFrom (ConstructiveSynthesis.PartialObs.probeGame floor probeDraw)
+        (ConstructiveSynthesis.PartialObs.probeInitBelief res) π) ↔
+    floor + probeDraw ≤ res
+ConstructiveSynthesis.PartialObs.probe_headroom_strict_separation : (∀
+    x ∈ ConstructiveSynthesis.PartialObs.probeInitBelief 4, ConstructiveSynthesis.PartialObs.probeGuard 3 x) ∧
+  ConstructiveSynthesis.PartialObs.probeInitBelief 4 ∉
+      ConstructiveSynthesis.PartialObs.WinningBelief (ConstructiveSynthesis.PartialObs.probeGame 3 2) ∧
+    ConstructiveSynthesis.PartialObs.probeInitBelief 5 ∈
+        ConstructiveSynthesis.PartialObs.WinningBelief (ConstructiveSynthesis.PartialObs.probeGame 3 2) ∧
+      ConstructiveSynthesis.PartialObs.probeInitBelief 1 ∉
+        ConstructiveSynthesis.PartialObs.WinningBelief (ConstructiveSynthesis.PartialObs.probeGame 0 2)
+@ConstructiveSynthesis.PartialObs.coupled_winningBelief_prod : ∀ {X₁ : Type u_1} {Act₁ : Type u_2} {Obs₁ : Type u_3}
+  {X₂ : Type u_4} {Act₂ : Type u_5} {Obs₂ : Type u_6} {G₁ : ConstructiveSynthesis.PartialObs.POGame X₁ Act₁ Obs₁}
+  {G₂ : ConstructiveSynthesis.PartialObs.POGame X₂ Act₂ Obs₂} (W : ConstructiveSynthesis.PartialObs.CoupledWiring G₁ G₂)
+  {B₁ : Set X₁} {B₂ : Set X₂},
+  B₁ ∈ ConstructiveSynthesis.PartialObs.WinningBelief G₁ →
+    B₂ ∈ ConstructiveSynthesis.PartialObs.WinningBelief G₂ →
+      B₁ ×ˢ B₂ ∈ ConstructiveSynthesis.PartialObs.WinningBelief (ConstructiveSynthesis.PartialObs.coupledPOGame W)
+@ConstructiveSynthesis.PartialObs.coupled_partial_obs_nonblocking_viability : ∀ {X₁ : Type u_1} {Act₁ : Type u_2}
+  {Obs₁ : Type u_3} {X₂ : Type u_4} {Act₂ : Type u_5} {Obs₂ : Type u_6}
+  {G₁ : ConstructiveSynthesis.PartialObs.POGame X₁ Act₁ Obs₁}
+  {G₂ : ConstructiveSynthesis.PartialObs.POGame X₂ Act₂ Obs₂} (W : ConstructiveSynthesis.PartialObs.CoupledWiring G₁ G₂)
+  {B₁ : Set X₁} {B₂ : Set X₂},
+  B₁ ∈ ConstructiveSynthesis.PartialObs.WinningBelief G₁ →
+    B₂ ∈ ConstructiveSynthesis.PartialObs.WinningBelief G₂ →
+      ∀ (res₁ : X₁ → ℕ) (res₂ : X₂ → ℕ) (floor₁ floor₂ : ℕ),
+        (∀ (x₁ : X₁), G₁.Guard x₁ → floor₁ ≤ res₁ x₁) →
+          (∀ (x₂ : X₂), G₂.Guard x₂ → floor₂ ≤ res₂ x₂) →
+            ∃ π₁ π₂,
+              have P := ConstructiveSynthesis.PartialObs.coupledClosedLoopProcess W π₁ π₂;
+              have JointGuard := fun s => G₁.Guard s.2.1 ∧ G₂.Guard s.2.2 ∧ floor₁ + floor₂ ≤ res₁ s.2.1 + res₂ s.2.2;
+              (∀ x₁ ∈ B₁, ∀ x₂ ∈ B₂, Becoming.Viability.Kernel P JointGuard (([], []), x₁, x₂)) ∧
+                (∀ x₁ ∈ B₁,
+                    ∀ x₂ ∈ B₂,
+                      ∀ (s : (List Obs₁ × List Obs₂) × X₁ × X₂),
+                        Becoming.Reach P (([], []), x₁, x₂) s → JointGuard s ∧ ∃ s', P.step s () s') ∧
+                  ∀ x₁ ∈ B₁, ∀ x₂ ∈ B₂, ∃ r, r.state 0 = (([], []), x₁, x₂) ∧ ∀ (n : ℕ), JointGuard (r.state n)
+@ConstructiveSynthesis.PartialObs.coupled_paired_storage_viability : ∀ {X₁ : Type u_1} {Act₁ : Type u_2}
+  {Obs₁ : Type u_3} {X₂ : Type u_4} {Act₂ : Type u_5} {Obs₂ : Type u_6}
+  {G₁ : ConstructiveSynthesis.PartialObs.POGame X₁ Act₁ Obs₁}
+  {G₂ : ConstructiveSynthesis.PartialObs.POGame X₂ Act₂ Obs₂} (W : ConstructiveSynthesis.PartialObs.CoupledWiring G₁ G₂)
+  {B₁ : Set X₁} {B₂ : Set X₂},
+  B₁ ∈ ConstructiveSynthesis.PartialObs.WinningBelief G₁ →
+    B₂ ∈ ConstructiveSynthesis.PartialObs.WinningBelief G₂ →
+      ∀ (V₁ : X₁ → ℕ) (V₂ : X₂ → ℕ) (R₁ R₂ : ℕ),
+        (∀ (x₁ : X₁), G₁.Guard x₁ → V₁ x₁ ≤ R₁) →
+          (∀ (x₂ : X₂), G₂.Guard x₂ → V₂ x₂ ≤ R₂) →
+            ∃ π₁ π₂,
+              have P := ConstructiveSynthesis.PartialObs.coupledClosedLoopProcess W π₁ π₂;
+              have StorageGuard := fun s => G₁.Guard s.2.1 ∧ G₂.Guard s.2.2 ∧ V₁ s.2.1 + V₂ s.2.2 ≤ R₁ + R₂;
+              (∀ x₁ ∈ B₁, ∀ x₂ ∈ B₂, Becoming.Viability.Kernel P StorageGuard (([], []), x₁, x₂)) ∧
+                ∀ x₁ ∈ B₁, ∀ x₂ ∈ B₂, ∃ r, r.state 0 = (([], []), x₁, x₂) ∧ ∀ (n : ℕ), StorageGuard (r.state n)
+ConstructiveSynthesis.PartialObs.coupledLocal_winning_iff : ∀ (floor probeDraw crossDraw res : ℕ),
+  ConstructiveSynthesis.PartialObs.coupledLocalInitBelief res ∈
+      ConstructiveSynthesis.PartialObs.WinningBelief
+        (ConstructiveSynthesis.PartialObs.coupledLocalGame floor probeDraw crossDraw) ↔
+    floor + probeDraw + crossDraw ≤ res
+@ConstructiveSynthesis.PartialObs.busSagFlag_eq_true_imp_unsagged : ∀
+  {s : ConstructiveSynthesis.PartialObs.CoupledProbeState} {a : ConstructiveSynthesis.PartialObs.ProbeAct},
+  ConstructiveSynthesis.PartialObs.busSagFlag s a = true → s.partnerSagged = false
+ConstructiveSynthesis.PartialObs.coupledBus_winning_iff : ∀ (floor₁ draw₁ cross₁ res₁ floor₂ draw₂ cross₂ res₂ : ℕ),
+  ConstructiveSynthesis.PartialObs.coupledLocalInitBelief res₁ ×ˢ
+        ConstructiveSynthesis.PartialObs.coupledLocalInitBelief res₂ ∈
+      ConstructiveSynthesis.PartialObs.WinningBelief
+        (ConstructiveSynthesis.PartialObs.coupledPOGame
+          (ConstructiveSynthesis.PartialObs.coupledBusWiring floor₁ draw₁ cross₁ floor₂ draw₂ cross₂)) ↔
+    floor₁ + draw₁ + cross₁ ≤ res₁ ∧ floor₂ + draw₂ + cross₂ ≤ res₂
+ConstructiveSynthesis.PartialObs.coupledBus_ignoring_coupling_fails : ConstructiveSynthesis.PartialObs.probeInitBelief
+      5 ∈
+    ConstructiveSynthesis.PartialObs.WinningBelief (ConstructiveSynthesis.PartialObs.probeGame 3 2) ∧
+  ConstructiveSynthesis.PartialObs.coupledLocalInitBelief 5 ×ˢ
+        ConstructiveSynthesis.PartialObs.coupledLocalInitBelief 5 ∉
+      ConstructiveSynthesis.PartialObs.WinningBelief
+        (ConstructiveSynthesis.PartialObs.coupledPOGame
+          (ConstructiveSynthesis.PartialObs.coupledBusWiring 3 2 2 3 2 2)) ∧
+    ConstructiveSynthesis.PartialObs.coupledLocalInitBelief 7 ×ˢ
+        ConstructiveSynthesis.PartialObs.coupledLocalInitBelief 7 ∈
+      ConstructiveSynthesis.PartialObs.WinningBelief
+        (ConstructiveSynthesis.PartialObs.coupledPOGame (ConstructiveSynthesis.PartialObs.coupledBusWiring 3 2 2 3 2 2))
+ConstructiveSynthesis.PartialObs.coupledBusFeedback_viability : ∀
+  (floor₁ draw₁ cross₁ res₁ floor₂ draw₂ cross₂ res₂ : ℕ),
+  floor₁ + draw₁ + cross₁ ≤ res₁ →
+    floor₂ + draw₂ + cross₂ ≤ res₂ →
+      have G₁ := ConstructiveSynthesis.PartialObs.coupledLocalGame floor₁ draw₁ cross₁;
+      have G₂ := ConstructiveSynthesis.PartialObs.coupledLocalGame floor₂ draw₂ cross₂;
+      have W := ConstructiveSynthesis.PartialObs.coupledBusWiring floor₁ draw₁ cross₁ floor₂ draw₂ cross₂;
+      have B₁ := ConstructiveSynthesis.PartialObs.coupledLocalInitBelief res₁;
+      have B₂ := ConstructiveSynthesis.PartialObs.coupledLocalInitBelief res₂;
+      ∃ π₁ π₂,
+        have P := ConstructiveSynthesis.PartialObs.coupledClosedLoopProcess W π₁ π₂;
+        have JointGuard := fun s => G₁.Guard s.2.1 ∧ G₂.Guard s.2.2 ∧ floor₁ + floor₂ ≤ s.2.1.res + s.2.2.res;
+        (∀ x₁ ∈ B₁, ∀ x₂ ∈ B₂, Becoming.Viability.Kernel P JointGuard (([], []), x₁, x₂)) ∧
+          ∀ x₁ ∈ B₁, ∀ x₂ ∈ B₂, ∃ r, r.state 0 = (([], []), x₁, x₂) ∧ ∀ (n : ℕ), JointGuard (r.state n)

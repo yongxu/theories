@@ -1,0 +1,24 @@
+import Becoming.Kernel.DissipativeOpen
+#print axioms Becoming.Kernel.DissipativeOpen.OrderedScale
+#print axioms Becoming.Kernel.DissipativeOpen.natOrderedScale
+#print axioms Becoming.Kernel.DissipativeOpen.RightCancellative
+#print axioms Becoming.Kernel.DissipativeOpen.natOrderedScale_rightCancellative
+#print axioms Becoming.Kernel.DissipativeOpen.DiscreteDissipative
+#print axioms Becoming.Kernel.DissipativeOpen.DiscreteDissipative.ofDet
+#print axioms Becoming.Kernel.DissipativeOpen.DiscreteDissipative.toProcess
+#print axioms Becoming.Kernel.DissipativeOpen.DiscreteDissipative.allowedStepRel
+#print axioms Becoming.Kernel.DissipativeOpen.DiscreteDissipative.sublevel
+#print axioms Becoming.Kernel.DissipativeOpen.DiscreteDissipative.storage_step_le
+#print axioms Becoming.Kernel.DissipativeOpen.DiscreteDissipative.storage_trace_le
+#print axioms Becoming.Kernel.DissipativeOpen.neutral_pair_invariant
+#print axioms Becoming.Kernel.DissipativeOpen.neutral_pair_postFixed
+#print axioms Becoming.Kernel.DissipativeOpen.neutral_pair_gfp_viability
+#print axioms Becoming.Kernel.DissipativeOpen.nat_neutral_pair_invariant
+#print axioms Becoming.Kernel.DissipativeOpen.nat_stretch_balance
+#print axioms Becoming.Kernel.DissipativeOpen.coupledPair
+#print axioms Becoming.Kernel.DissipativeOpen.weightedCoupledPair
+#print axioms Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant
+#print axioms Becoming.Kernel.DissipativeOpen.weighted_cyclic_pair_dissipative_invariant
+#print axioms Becoming.Kernel.DissipativeOpen.natBufferComponent
+#print axioms Becoming.Kernel.DissipativeOpen.symmetricTransferAllowed
+#print axioms Becoming.Kernel.DissipativeOpen.cyclic_pair_nonvacuous_witness

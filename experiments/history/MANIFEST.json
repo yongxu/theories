@@ -2055,6 +2055,60 @@
       "plan_entry": "experiments/integrated-correction/viability-control"
     },
     {
+      "old_path": "experiments/daoli-translator/README.md",
+      "new_path": "experiments/history/2026-11-28-daoli-translator/README.md",
+      "sha256": "52b55350bd3e1ee0ee49d6c3556f9d836ab7662f0c95016c226b8ace14277d08",
+      "blob": "f076521bee1ee91d65e03332a88f438973d101d9",
+      "batch": "moves-2026-11-28-wave4-subtraction",
+      "reason": "Absorbed into guarded-alignment-runtime structural_cases.py and unified CLI tools/daoli.py",
+      "plan_entry": "experiments/daoli-translator/README.md"
+    },
+    {
+      "old_path": "experiments/daoli-translator/daoli_translator/__init__.py",
+      "new_path": "experiments/history/2026-11-28-daoli-translator/daoli_translator/__init__.py",
+      "sha256": "06018b3d27fd58e2a5c76ba7ad6924e14cc2c33b5cc1d3df2c42df00aea006a1",
+      "blob": "96cfc28011693ab464601845f736e614b39c614d",
+      "batch": "moves-2026-11-28-wave4-subtraction",
+      "reason": "Absorbed into guarded-alignment-runtime structural_cases.py and unified CLI tools/daoli.py",
+      "plan_entry": "experiments/daoli-translator/daoli_translator/__init__.py"
+    },
+    {
+      "old_path": "experiments/daoli-translator/daoli_translator/__main__.py",
+      "new_path": "experiments/history/2026-11-28-daoli-translator/daoli_translator/__main__.py",
+      "sha256": "c8cdb23fa2d3428cfaed0cbafb01ab38413ac5ad7a34d363b2f9c00543e620c9",
+      "blob": "67059e926f9c684c6137bc21c4d7986b44578384",
+      "batch": "moves-2026-11-28-wave4-subtraction",
+      "reason": "Absorbed into guarded-alignment-runtime structural_cases.py and unified CLI tools/daoli.py",
+      "plan_entry": "experiments/daoli-translator/daoli_translator/__main__.py"
+    },
+    {
+      "old_path": "experiments/daoli-translator/daoli_translator/cases.py",
+      "new_path": "experiments/history/2026-11-28-daoli-translator/daoli_translator/cases.py",
+      "sha256": "636745cd945c2ad3f0e0eb3b71bb086bbbca4997ce09e67f19f84b4a609ac53c",
+      "blob": "c60a7e410262b16e2870ed254c1d15d36024e657",
+      "batch": "moves-2026-11-28-wave4-subtraction",
+      "reason": "Absorbed into guarded-alignment-runtime structural_cases.py and unified CLI tools/daoli.py",
+      "plan_entry": "experiments/daoli-translator/daoli_translator/cases.py"
+    },
+    {
+      "old_path": "experiments/daoli-translator/daoli_translator/core.py",
+      "new_path": "experiments/history/2026-11-28-daoli-translator/daoli_translator/core.py",
+      "sha256": "62ed882e6448b55d6a775094bfe1bc4a636afe04dbce31e1297c3988cec082fe",
+      "blob": "09c4f9becd2645b21f2c18642b11af8099eba6fe",
+      "batch": "moves-2026-11-28-wave4-subtraction",
+      "reason": "Absorbed into guarded-alignment-runtime structural_cases.py and unified CLI tools/daoli.py",
+      "plan_entry": "experiments/daoli-translator/daoli_translator/core.py"
+    },
+    {
+      "old_path": "experiments/daoli-translator/tests/test_daoli_translator.py",
+      "new_path": "experiments/history/2026-11-28-daoli-translator/tests/test_daoli_translator.py",
+      "sha256": "81a5eff466f18f2209fe127a8464d4d7072eb67a4545186e4585b9e665ee8885",
+      "blob": "610712c1eddbfcc84ac1bb1bb8d05dab254d7394",
+      "batch": "moves-2026-11-28-wave4-subtraction",
+      "reason": "Absorbed into guarded-alignment-runtime structural_cases.py and unified CLI tools/daoli.py",
+      "plan_entry": "experiments/daoli-translator/tests/test_daoli_translator.py"
+    },
+    {
       "old_path": "experiments/README.md",
       "new_path": "experiments/history/README-2026-10-07.md",
       "sha256": "f9dad42369cafeaabde101d45a56e11d9411ae65931ab0f60fccd1d8684a2633",

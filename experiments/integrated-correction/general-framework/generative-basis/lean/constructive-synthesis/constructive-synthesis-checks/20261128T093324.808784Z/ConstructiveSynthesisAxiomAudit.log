@@ -1,0 +1,1 @@
+'ConstructiveSynthesis.constructive_synthesis_master_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]

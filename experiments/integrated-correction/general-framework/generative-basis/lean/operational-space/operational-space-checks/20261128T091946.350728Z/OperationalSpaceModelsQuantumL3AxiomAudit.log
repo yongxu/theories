@@ -1,0 +1,100 @@
+'OperationalSpace.Models.QuantumL3.HermMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.herm_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.herm_smul_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.quantumUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.quantumBaseNormSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.quantum_baseNorm_eq_traceNormSplit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.QuantumL3.quantum_isSeparated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.densityToState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.stateToDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.stateToDensity_densityToState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.QuantumL3.densityToState_stateToDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.QuantumL3.quantum_baseDist_eq_traceDist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.QuantumL3.krausOperationalChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.krausOperationalChannel_applyState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.QuantumL3.elemMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.elemMat_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.symMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.symMat_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.symMat_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.symBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.skewMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.skewMat_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.skewMat_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.skewBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.symBasis_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.skewBasis_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.herm_eq_sum_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.rieszHerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.rieszHerm_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.rieszHerm_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.rieszHerm_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.rieszHerm_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.vecMulVec_self_isPosSemidef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.QuantumL3.trace_mul_vecMulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.rieszHerm_eq_of_trace_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.rieszHerm_psd_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.rieszHerm_quantumUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.kronecker_add_left_mat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.kronecker_smul_left_mat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.quantumProdForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.quantumBipartiteComposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.effectOfMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.rieszHerm_effectOfMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.projZ0Effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.projXPlusEffect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.l3_pauli_not_joint_effect_compatible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.QuantumL3.pauliZLudersInstrument' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.pauliZLudersInstrument_branchEffect_true' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.QuantumL3.pauliZLudersInstrument_totalChannel_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.QuantumL3.l3_pauliZ_instrument_disturbs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.QuantumL3.l3_pauliZ_instrument_disturbs_plusState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.QuantumL3.QuantumSeparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.quantumSeparable_iff_isSeparableState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.QuantumL3.involutionEffect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.rieszHerm_involutionEffect_signedForm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.QuantumL3.l3_chsh_separable_vs_entangled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.QuantumL3.pure_uniqueProductMarginal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.QuantumL3.l3_no_universal_broadcasting_via_operational_dpi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.QuantumL3.diagEmbedChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalSpace.Models.QuantumL3.diagEmbedChannel_applyState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperationalSpace.Models.QuantumL3.l3_commutative_recovers_l2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

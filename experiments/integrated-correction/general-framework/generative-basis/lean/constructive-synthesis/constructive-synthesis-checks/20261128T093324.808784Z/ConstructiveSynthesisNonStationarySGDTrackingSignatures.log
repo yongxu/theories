@@ -1,0 +1,302 @@
+@ConstructiveSynthesis.SGDTracking.eucDot_comm : ∀ {d : ℕ} (x y : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucDot x y = ConstructiveSynthesis.SGDTracking.eucDot y x
+@ConstructiveSynthesis.SGDTracking.eucDot_zero_left : ∀ {d : ℕ} (y : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucDot 0 y = 0
+@ConstructiveSynthesis.SGDTracking.eucDot_zero_right : ∀ {d : ℕ} (x : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucDot x 0 = 0
+@ConstructiveSynthesis.SGDTracking.eucDot_add_left : ∀ {d : ℕ} (x y z : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucDot (x + y) z =
+    ConstructiveSynthesis.SGDTracking.eucDot x z + ConstructiveSynthesis.SGDTracking.eucDot y z
+@ConstructiveSynthesis.SGDTracking.eucDot_add_right : ∀ {d : ℕ} (x y z : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucDot x (y + z) =
+    ConstructiveSynthesis.SGDTracking.eucDot x y + ConstructiveSynthesis.SGDTracking.eucDot x z
+@ConstructiveSynthesis.SGDTracking.eucDot_sub_left : ∀ {d : ℕ} (x y z : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucDot (x - y) z =
+    ConstructiveSynthesis.SGDTracking.eucDot x z - ConstructiveSynthesis.SGDTracking.eucDot y z
+@ConstructiveSynthesis.SGDTracking.eucDot_sub_right : ∀ {d : ℕ} (x y z : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucDot x (y - z) =
+    ConstructiveSynthesis.SGDTracking.eucDot x y - ConstructiveSynthesis.SGDTracking.eucDot x z
+@ConstructiveSynthesis.SGDTracking.eucDot_neg_left : ∀ {d : ℕ} (x y : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucDot (-x) y = -ConstructiveSynthesis.SGDTracking.eucDot x y
+@ConstructiveSynthesis.SGDTracking.eucDot_neg_right : ∀ {d : ℕ} (x y : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucDot x (-y) = -ConstructiveSynthesis.SGDTracking.eucDot x y
+@ConstructiveSynthesis.SGDTracking.eucDot_smul_left : ∀ {d : ℕ} (c : ℝ) (x y : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucDot (c • x) y = c * ConstructiveSynthesis.SGDTracking.eucDot x y
+@ConstructiveSynthesis.SGDTracking.eucDot_smul_right : ∀ {d : ℕ} (c : ℝ) (x y : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucDot x (c • y) = c * ConstructiveSynthesis.SGDTracking.eucDot x y
+@ConstructiveSynthesis.SGDTracking.eucSqNorm_nonneg : ∀ {d : ℕ} (x : Fin d → ℝ),
+  0 ≤ ConstructiveSynthesis.SGDTracking.eucSqNorm x
+@ConstructiveSynthesis.SGDTracking.eucSqNorm_zero : ∀ {d : ℕ}, ConstructiveSynthesis.SGDTracking.eucSqNorm 0 = 0
+@ConstructiveSynthesis.SGDTracking.eucSqNorm_neg : ∀ {d : ℕ} (x : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucSqNorm (-x) = ConstructiveSynthesis.SGDTracking.eucSqNorm x
+@ConstructiveSynthesis.SGDTracking.eucSqNorm_eq_zero_iff : ∀ {d : ℕ} (x : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucSqNorm x = 0 ↔ x = 0
+@ConstructiveSynthesis.SGDTracking.eucSqNorm_add : ∀ {d : ℕ} (x y : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucSqNorm (x + y) =
+    ConstructiveSynthesis.SGDTracking.eucSqNorm x + 2 * ConstructiveSynthesis.SGDTracking.eucDot x y +
+      ConstructiveSynthesis.SGDTracking.eucSqNorm y
+@ConstructiveSynthesis.SGDTracking.eucSqNorm_sub : ∀ {d : ℕ} (x y : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucSqNorm (x - y) =
+    ConstructiveSynthesis.SGDTracking.eucSqNorm x - 2 * ConstructiveSynthesis.SGDTracking.eucDot x y +
+      ConstructiveSynthesis.SGDTracking.eucSqNorm y
+@ConstructiveSynthesis.SGDTracking.eucSqNorm_smul : ∀ {d : ℕ} (c : ℝ) (x : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucSqNorm (c • x) = c ^ 2 * ConstructiveSynthesis.SGDTracking.eucSqNorm x
+@ConstructiveSynthesis.SGDTracking.eucNorm_nonneg : ∀ {d : ℕ} (x : Fin d → ℝ),
+  0 ≤ ConstructiveSynthesis.SGDTracking.eucNorm x
+@ConstructiveSynthesis.SGDTracking.eucNorm_sq : ∀ {d : ℕ} (x : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucNorm x ^ 2 = ConstructiveSynthesis.SGDTracking.eucSqNorm x
+@ConstructiveSynthesis.SGDTracking.eucNorm_zero : ∀ {d : ℕ}, ConstructiveSynthesis.SGDTracking.eucNorm 0 = 0
+@ConstructiveSynthesis.SGDTracking.eucNorm_neg : ∀ {d : ℕ} (x : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucNorm (-x) = ConstructiveSynthesis.SGDTracking.eucNorm x
+@ConstructiveSynthesis.SGDTracking.eucNorm_sub_comm : ∀ {d : ℕ} (x y : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucNorm (x - y) = ConstructiveSynthesis.SGDTracking.eucNorm (y - x)
+@ConstructiveSynthesis.SGDTracking.eucNorm_smul : ∀ {d : ℕ} (c : ℝ) (x : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucNorm (c • x) = |c| * ConstructiveSynthesis.SGDTracking.eucNorm x
+@ConstructiveSynthesis.SGDTracking.eucNorm_eq_zero_iff : ∀ {d : ℕ} (x : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucNorm x = 0 ↔ x = 0
+@ConstructiveSynthesis.SGDTracking.eucNorm_pos_of_ne_zero : ∀ {d : ℕ} {x : Fin d → ℝ},
+  x ≠ 0 → 0 < ConstructiveSynthesis.SGDTracking.eucNorm x
+ConstructiveSynthesis.SGDTracking.eucNorm_fin1 : ∀ (x : Fin 1 → ℝ), ConstructiveSynthesis.SGDTracking.eucNorm x = |x 0|
+@ConstructiveSynthesis.SGDTracking.eucDot_sq_le_mul_eucSqNorm : ∀ {d : ℕ} (x y : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucDot x y ^ 2 ≤
+    ConstructiveSynthesis.SGDTracking.eucSqNorm x * ConstructiveSynthesis.SGDTracking.eucSqNorm y
+@ConstructiveSynthesis.SGDTracking.abs_eucDot_le_mul_eucNorm : ∀ {d : ℕ} (x y : Fin d → ℝ),
+  |ConstructiveSynthesis.SGDTracking.eucDot x y| ≤
+    ConstructiveSynthesis.SGDTracking.eucNorm x * ConstructiveSynthesis.SGDTracking.eucNorm y
+@ConstructiveSynthesis.SGDTracking.eucDot_le_mul_eucNorm : ∀ {d : ℕ} (x y : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucDot x y ≤
+    ConstructiveSynthesis.SGDTracking.eucNorm x * ConstructiveSynthesis.SGDTracking.eucNorm y
+@ConstructiveSynthesis.SGDTracking.eucNorm_add_le : ∀ {d : ℕ} (x y : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucNorm (x + y) ≤
+    ConstructiveSynthesis.SGDTracking.eucNorm x + ConstructiveSynthesis.SGDTracking.eucNorm y
+@ConstructiveSynthesis.SGDTracking.eucNorm_sub_le : ∀ {d : ℕ} (x y : Fin d → ℝ),
+  ConstructiveSynthesis.SGDTracking.eucNorm (x - y) ≤
+    ConstructiveSynthesis.SGDTracking.eucNorm x + ConstructiveSynthesis.SGDTracking.eucNorm y
+@ConstructiveSynthesis.SGDTracking.isMuLCocoercive_iff_inner_product : ∀ {d : ℕ} {μ L : ℝ},
+  μ ≤ L →
+    ∀ (grad : (Fin d → ℝ) → Fin d → ℝ) (wStar : Fin d → ℝ),
+      ConstructiveSynthesis.SGDTracking.IsMuLCocoercive μ L grad wStar ↔
+        ∀ (w : Fin d → ℝ),
+          ConstructiveSynthesis.SGDTracking.eucSqNorm (grad w) +
+              μ * L * ConstructiveSynthesis.SGDTracking.eucSqNorm (w - wStar) ≤
+            (L + μ) * ConstructiveSynthesis.SGDTracking.eucDot (grad w) (w - wStar)
+ConstructiveSynthesis.SGDTracking.contractRate_nonneg : ∀ (μ L η : ℝ),
+  0 ≤ ConstructiveSynthesis.SGDTracking.contractRate μ L η
+ConstructiveSynthesis.SGDTracking.abs_add_eq_max_abs : ∀ (a b : ℝ), 0 ≤ b → |a| + b = max |a + b| |a - b|
+@ConstructiveSynthesis.SGDTracking.cocoercive_implies_grad_step_contraction : ∀ {d : ℕ} {μ L η : ℝ},
+  μ ≤ L →
+    ∀ {grad : (Fin d → ℝ) → Fin d → ℝ} {wStar : Fin d → ℝ},
+      ConstructiveSynthesis.SGDTracking.IsMuLCocoercive μ L grad wStar →
+        ∀ (w : Fin d → ℝ),
+          ConstructiveSynthesis.SGDTracking.eucNorm (w - η • grad w - wStar) ≤
+            ConstructiveSynthesis.SGDTracking.contractRate μ L η * ConstructiveSynthesis.SGDTracking.eucNorm (w - wStar)
+@ConstructiveSynthesis.SGDTracking.contractRate_lt_one : ∀ {μ L η : ℝ},
+  0 < μ →
+    μ ≤ L →
+      0 < η →
+        η < 2 / L →
+          0 ≤ ConstructiveSynthesis.SGDTracking.contractRate μ L η ∧
+            ConstructiveSynthesis.SGDTracking.contractRate μ L η < 1
+@ConstructiveSynthesis.SGDTracking.contractRate_optimal_step : ∀ {μ L : ℝ},
+  0 < μ → μ ≤ L → ConstructiveSynthesis.SGDTracking.contractRate μ L (2 / (L + μ)) = (L - μ) / (L + μ)
+@ConstructiveSynthesis.SGDTracking.moving_target_one_step_tracking : ∀ {d : ℕ} {μ L η b_noise δ_drift : ℝ},
+  μ ≤ L →
+    0 ≤ η →
+      ∀ {grad : (Fin d → ℝ) → Fin d → ℝ} {w wStar wStarNext noise : Fin d → ℝ},
+        ConstructiveSynthesis.SGDTracking.IsMuLCocoercive μ L grad wStar →
+          ConstructiveSynthesis.SGDTracking.eucNorm noise ≤ b_noise →
+            ConstructiveSynthesis.SGDTracking.eucNorm (wStarNext - wStar) ≤ δ_drift →
+              ConstructiveSynthesis.SGDTracking.eucNorm
+                  (ConstructiveSynthesis.SGDTracking.noisyGradStep grad η w noise - wStarNext) ≤
+                ConstructiveSynthesis.SGDTracking.contractRate μ L η *
+                      ConstructiveSynthesis.SGDTracking.eucNorm (w - wStar) +
+                    η * b_noise +
+                  δ_drift
+@ConstructiveSynthesis.SGDTracking.moving_target_sgd_certifies_kernel : ∀ {d : ℕ} {μ L η b_noise δ_drift R : ℝ},
+  μ ≤ L →
+    0 ≤ η →
+      ∀ (gradAt : (Fin d → ℝ) → (Fin d → ℝ) → Fin d → ℝ),
+        (∀ (wStar : Fin d → ℝ), ConstructiveSynthesis.SGDTracking.IsMuLCocoercive μ L (gradAt wStar) wStar) →
+          ConstructiveSynthesis.SGDTracking.contractRate μ L η * R + (η * b_noise + δ_drift) ≤ R →
+            Becoming.Viability.Certificate
+                (ConstructiveSynthesis.SGDTracking.movingTargetProcess gradAt η b_noise δ_drift)
+                (ConstructiveSynthesis.SGDTracking.trackingGuard R)
+                (ConstructiveSynthesis.SGDTracking.trackingGuard R) ∧
+              (∀ (s : (Fin d → ℝ) × (Fin d → ℝ)),
+                  ConstructiveSynthesis.SGDTracking.trackingGuard R s →
+                    Becoming.Viability.Kernel
+                      (ConstructiveSynthesis.SGDTracking.movingTargetProcess gradAt η b_noise δ_drift)
+                      (ConstructiveSynthesis.SGDTracking.trackingGuard R) s) ∧
+                ∀ (s : (Fin d → ℝ) × (Fin d → ℝ)),
+                  ConstructiveSynthesis.SGDTracking.trackingGuard R s →
+                    ∀ (dist : ℕ → (Fin d → ℝ) × (Fin d → ℝ)),
+                      (∀ (t : ℕ), ConstructiveSynthesis.SGDTracking.admissibleDisturbance b_noise δ_drift (dist t)) →
+                        ∀ (t : ℕ),
+                          ConstructiveSynthesis.SGDTracking.trackingGuard R
+                            (Becoming.Viability.history (ConstructiveSynthesis.SGDTracking.movingTargetLaw gradAt η) s
+                              dist t)
+@ConstructiveSynthesis.SGDTracking.moving_target_asymptotic_radius_certifies_kernel : ∀ {d : ℕ}
+  {μ L η b_noise δ_drift R : ℝ},
+  0 < μ →
+    μ ≤ L →
+      0 < η →
+        η < 2 / L →
+          ∀ (gradAt : (Fin d → ℝ) → (Fin d → ℝ) → Fin d → ℝ),
+            (∀ (wStar : Fin d → ℝ), ConstructiveSynthesis.SGDTracking.IsMuLCocoercive μ L (gradAt wStar) wStar) →
+              (η * b_noise + δ_drift) / (1 - ConstructiveSynthesis.SGDTracking.contractRate μ L η) ≤ R →
+                Becoming.Viability.Certificate
+                    (ConstructiveSynthesis.SGDTracking.movingTargetProcess gradAt η b_noise δ_drift)
+                    (ConstructiveSynthesis.SGDTracking.trackingGuard R)
+                    (ConstructiveSynthesis.SGDTracking.trackingGuard R) ∧
+                  ∀ (s : (Fin d → ℝ) × (Fin d → ℝ)),
+                    ConstructiveSynthesis.SGDTracking.trackingGuard R s →
+                      Becoming.Viability.Kernel
+                        (ConstructiveSynthesis.SGDTracking.movingTargetProcess gradAt η b_noise δ_drift)
+                        (ConstructiveSynthesis.SGDTracking.trackingGuard R) s
+@ConstructiveSynthesis.SGDTracking.expected_sq_norm_zero_mean_noise : ∀ {d : ℕ} {Ξ : Type} [inst : Fintype Ξ]
+  (ν : ObservationalFidelity.FinDist Ξ) (noise : Ξ → Fin d → ℝ),
+  ∑ ξ, ν.w ξ • noise ξ = 0 →
+    ∀ (v : Fin d → ℝ) (η : ℝ),
+      ∑ ξ, ν.w ξ * ConstructiveSynthesis.SGDTracking.eucSqNorm (v - η • noise ξ) =
+        ConstructiveSynthesis.SGDTracking.eucSqNorm v +
+          η ^ 2 * ∑ ξ, ν.w ξ * ConstructiveSynthesis.SGDTracking.eucSqNorm (noise ξ)
+@ConstructiveSynthesis.SGDTracking.stochastic_rms_tracking_step : ∀ {d : ℕ} {Ξ : Type} [inst : Fintype Ξ]
+  {μ L η σ δ_drift : ℝ},
+  μ ≤ L →
+    0 ≤ δ_drift →
+      ∀ {grad : (Fin d → ℝ) → Fin d → ℝ} {w wStar wStarNext : Fin d → ℝ},
+        ConstructiveSynthesis.SGDTracking.IsMuLCocoercive μ L grad wStar →
+          ∀ (ν : ObservationalFidelity.FinDist Ξ) (noise : Ξ → Fin d → ℝ),
+            ∑ ξ, ν.w ξ • noise ξ = 0 →
+              ∑ ξ, ν.w ξ * ConstructiveSynthesis.SGDTracking.eucSqNorm (noise ξ) ≤ σ ^ 2 →
+                ConstructiveSynthesis.SGDTracking.eucNorm (wStarNext - wStar) ≤ δ_drift →
+                  √(∑ ξ,
+                        ν.w ξ *
+                          ConstructiveSynthesis.SGDTracking.eucSqNorm
+                            (ConstructiveSynthesis.SGDTracking.noisyGradStep grad η w (noise ξ) - wStarNext)) ≤
+                    √(ConstructiveSynthesis.SGDTracking.contractRate μ L η ^ 2 *
+                            ConstructiveSynthesis.SGDTracking.eucSqNorm (w - wStar) +
+                          η ^ 2 * σ ^ 2) +
+                      δ_drift
+@ConstructiveSynthesis.SGDTracking.stochastic_rms_linear_step : ∀ {d : ℕ} {Ξ : Type} [inst : Fintype Ξ]
+  {μ L η σ δ_drift : ℝ},
+  μ ≤ L →
+    0 ≤ η →
+      0 ≤ σ →
+        0 ≤ δ_drift →
+          ∀ {grad : (Fin d → ℝ) → Fin d → ℝ} {w wStar wStarNext : Fin d → ℝ},
+            ConstructiveSynthesis.SGDTracking.IsMuLCocoercive μ L grad wStar →
+              ∀ (ν : ObservationalFidelity.FinDist Ξ) (noise : Ξ → Fin d → ℝ),
+                ∑ ξ, ν.w ξ • noise ξ = 0 →
+                  ∑ ξ, ν.w ξ * ConstructiveSynthesis.SGDTracking.eucSqNorm (noise ξ) ≤ σ ^ 2 →
+                    ConstructiveSynthesis.SGDTracking.eucNorm (wStarNext - wStar) ≤ δ_drift →
+                      √(∑ ξ,
+                            ν.w ξ *
+                              ConstructiveSynthesis.SGDTracking.eucSqNorm
+                                (ConstructiveSynthesis.SGDTracking.noisyGradStep grad η w (noise ξ) - wStarNext)) ≤
+                        ConstructiveSynthesis.SGDTracking.contractRate μ L η *
+                              ConstructiveSynthesis.SGDTracking.eucNorm (w - wStar) +
+                            η * σ +
+                          δ_drift
+@ConstructiveSynthesis.SGDTracking.stochastic_rms_ball_invariant : ∀ {d : ℕ} {Ξ : Type} [inst : Fintype Ξ]
+  {μ L η σ δ_drift R : ℝ},
+  μ ≤ L →
+    0 ≤ η →
+      0 ≤ σ →
+        0 ≤ δ_drift →
+          ∀ {grad : (Fin d → ℝ) → Fin d → ℝ} {w wStar wStarNext : Fin d → ℝ},
+            ConstructiveSynthesis.SGDTracking.IsMuLCocoercive μ L grad wStar →
+              ∀ (ν : ObservationalFidelity.FinDist Ξ) (noise : Ξ → Fin d → ℝ),
+                ∑ ξ, ν.w ξ • noise ξ = 0 →
+                  ∑ ξ, ν.w ξ * ConstructiveSynthesis.SGDTracking.eucSqNorm (noise ξ) ≤ σ ^ 2 →
+                    ConstructiveSynthesis.SGDTracking.eucNorm (wStarNext - wStar) ≤ δ_drift →
+                      ConstructiveSynthesis.SGDTracking.eucNorm (w - wStar) ≤ R →
+                        ConstructiveSynthesis.SGDTracking.contractRate μ L η * R + η * σ + δ_drift ≤ R →
+                          √(∑ ξ,
+                                ν.w ξ *
+                                  ConstructiveSynthesis.SGDTracking.eucSqNorm
+                                    (ConstructiveSynthesis.SGDTracking.noisyGradStep grad η w (noise ξ) - wStarNext)) ≤
+                            R
+@ConstructiveSynthesis.SGDTracking.quad1DGrad_cocoercive : ∀ {μ κ L : ℝ},
+  μ ≤ κ →
+    κ ≤ L →
+      ∀ (wStar : Fin 1 → ℝ),
+        ConstructiveSynthesis.SGDTracking.IsMuLCocoercive μ L (ConstructiveSynthesis.SGDTracking.quad1DGrad κ wStar)
+          wStar
+ConstructiveSynthesis.SGDTracking.iterGradStep_quad1D_sub : ∀ (L η : ℝ) (w₀ wStar : Fin 1 → ℝ) (t : ℕ),
+  ConstructiveSynthesis.SGDTracking.iterGradStep (ConstructiveSynthesis.SGDTracking.quad1DGrad L wStar) η w₀ t - wStar =
+    (1 - η * L) ^ t • (w₀ - wStar)
+ConstructiveSynthesis.SGDTracking.eucNorm_iterGradStep_quad1D : ∀ (L η : ℝ) (w₀ wStar : Fin 1 → ℝ) (t : ℕ),
+  ConstructiveSynthesis.SGDTracking.eucNorm
+      (ConstructiveSynthesis.SGDTracking.iterGradStep (ConstructiveSynthesis.SGDTracking.quad1DGrad L wStar) η w₀ t -
+        wStar) =
+    |1 - η * L| ^ t * ConstructiveSynthesis.SGDTracking.eucNorm (w₀ - wStar)
+ConstructiveSynthesis.SGDTracking.bernoulli_pow_ge : ∀ (t : ℕ) {c : ℝ}, 0 ≤ c → 1 + ↑t * c ≤ (1 + c) ^ t
+@ConstructiveSynthesis.SGDTracking.sgd_overshoot_diverges_wall : ∀ {L η : ℝ},
+  0 < L →
+    2 / L < η →
+      ∀ {w₀ wStar : Fin 1 → ℝ},
+        w₀ ≠ wStar →
+          ConstructiveSynthesis.SGDTracking.IsMuLCocoercive L L (ConstructiveSynthesis.SGDTracking.quad1DGrad L wStar)
+              wStar ∧
+            (∀ (t : ℕ),
+                ConstructiveSynthesis.SGDTracking.eucNorm
+                    (ConstructiveSynthesis.SGDTracking.iterGradStep
+                        (ConstructiveSynthesis.SGDTracking.quad1DGrad L wStar) η w₀ t -
+                      wStar) =
+                  |1 - η * L| ^ t * ConstructiveSynthesis.SGDTracking.eucNorm (w₀ - wStar)) ∧
+              (∀ (t : ℕ),
+                  ConstructiveSynthesis.SGDTracking.eucNorm
+                      (ConstructiveSynthesis.SGDTracking.iterGradStep
+                          (ConstructiveSynthesis.SGDTracking.quad1DGrad L wStar) η w₀ t -
+                        wStar) <
+                    ConstructiveSynthesis.SGDTracking.eucNorm
+                      (ConstructiveSynthesis.SGDTracking.iterGradStep
+                          (ConstructiveSynthesis.SGDTracking.quad1DGrad L wStar) η w₀ (t + 1) -
+                        wStar)) ∧
+                ∀ (R : ℝ),
+                  ∃ t,
+                    R <
+                      ConstructiveSynthesis.SGDTracking.eucNorm
+                        (ConstructiveSynthesis.SGDTracking.iterGradStep
+                            (ConstructiveSynthesis.SGDTracking.quad1DGrad L wStar) η w₀ t -
+                          wStar)
+@ConstructiveSynthesis.SGDTracking.moving_target_tracking_bound_sharp : ∀ {μ L η R b_noise δ_drift : ℝ},
+  μ ≤ L →
+    0 ≤ η →
+      0 ≤ R →
+        0 ≤ b_noise →
+          0 ≤ δ_drift →
+            ∃ gradAt w₀ wStar₀ noise drift,
+              (∀ (wStar : Fin 1 → ℝ), ConstructiveSynthesis.SGDTracking.IsMuLCocoercive μ L (gradAt wStar) wStar) ∧
+                ConstructiveSynthesis.SGDTracking.eucNorm (w₀ - wStar₀) = R ∧
+                  ConstructiveSynthesis.SGDTracking.eucNorm noise = b_noise ∧
+                    ConstructiveSynthesis.SGDTracking.eucNorm drift = δ_drift ∧
+                      ConstructiveSynthesis.SGDTracking.eucNorm
+                          (ConstructiveSynthesis.SGDTracking.noisyGradStep (gradAt wStar₀) η w₀ noise -
+                            (wStar₀ + drift)) =
+                        ConstructiveSynthesis.SGDTracking.contractRate μ L η * R + η * b_noise + δ_drift
+@ConstructiveSynthesis.SGDTracking.drift_exceeds_tracking_ball_wall : ∀ {μ L η R b_noise δ_drift : ℝ},
+  μ ≤ L →
+    0 ≤ η →
+      0 ≤ R →
+        0 ≤ b_noise →
+          0 ≤ δ_drift →
+            R < ConstructiveSynthesis.SGDTracking.contractRate μ L η * R + η * b_noise + δ_drift →
+              ∃ gradAt s₀,
+                (∀ (wStar : Fin 1 → ℝ), ConstructiveSynthesis.SGDTracking.IsMuLCocoercive μ L (gradAt wStar) wStar) ∧
+                  ConstructiveSynthesis.SGDTracking.trackingGuard R s₀ ∧
+                    ¬Becoming.Viability.Kernel
+                        (ConstructiveSynthesis.SGDTracking.movingTargetProcess gradAt η b_noise δ_drift)
+                        (ConstructiveSynthesis.SGDTracking.trackingGuard R) s₀
+@ConstructiveSynthesis.SGDTracking.pure_drift_exceeds_tracking_ball_wall : ∀ {μ L η R δ_drift : ℝ},
+  μ ≤ L →
+    0 ≤ η →
+      0 ≤ R →
+        0 ≤ δ_drift →
+          R < ConstructiveSynthesis.SGDTracking.contractRate μ L η * R + δ_drift →
+            ∃ gradAt s₀,
+              (∀ (wStar : Fin 1 → ℝ), ConstructiveSynthesis.SGDTracking.IsMuLCocoercive μ L (gradAt wStar) wStar) ∧
+                ConstructiveSynthesis.SGDTracking.trackingGuard R s₀ ∧
+                  ¬Becoming.Viability.Kernel (ConstructiveSynthesis.SGDTracking.movingTargetProcess gradAt η 0 δ_drift)
+                      (ConstructiveSynthesis.SGDTracking.trackingGuard R) s₀

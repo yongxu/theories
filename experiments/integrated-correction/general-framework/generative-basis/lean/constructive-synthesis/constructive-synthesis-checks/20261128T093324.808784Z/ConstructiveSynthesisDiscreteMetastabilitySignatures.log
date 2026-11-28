@@ -1,0 +1,152 @@
+@ConstructiveSynthesis.Metastability.expWealth_nil : ∀ {Obs : Type u_1} (V : List Obs → ℝ) (β : ℝ),
+  ConstructiveSynthesis.Metastability.expWealth V β [] = 1
+@ConstructiveSynthesis.Metastability.expWealth_pos : ∀ {Obs : Type u_1} (V : List Obs → ℝ) (β : ℝ) (h : List Obs),
+  0 < ConstructiveSynthesis.Metastability.expWealth V β h
+@ConstructiveSynthesis.Metastability.expWealth_nonneg : ∀ {Obs : Type u_1} (V : List Obs → ℝ) (β : ℝ) (h : List Obs),
+  0 ≤ ConstructiveSynthesis.Metastability.expWealth V β h
+@ConstructiveSynthesis.Metastability.expWealth_ge_iff : ∀ {Obs : Type u_1} (V : List Obs → ℝ) {U β : ℝ},
+  0 < β → ∀ (h : List Obs), Real.exp (β * (U - V [])) ≤ ConstructiveSynthesis.Metastability.expWealth V β h ↔ U ≤ V h
+@ConstructiveSynthesis.Metastability.crossed_expWealth_iff : ∀ {Obs : Type u_1} (V : List Obs → ℝ) {U β : ℝ},
+  0 < β →
+    ∀ (h : List Obs),
+      ConstructiveSynthesis.Ville.crossed (ConstructiveSynthesis.Metastability.expWealth V β)
+          (Real.exp (β * (U - V []))) h ↔
+        ConstructiveSynthesis.Ville.crossed V U h
+@ConstructiveSynthesis.Metastability.expWealth_live_step_le : ∀ {Obs : Type u_1} [inst : Fintype Obs]
+  (K : List Obs → ObservationalFidelity.FinDist Obs) (V : List Obs → ℝ) {U β : ℝ},
+  ConstructiveSynthesis.Metastability.ExpSupermartingaleBarrier K V U β →
+    ∀ {h : List Obs},
+      ¬ConstructiveSynthesis.Ville.crossed V U h →
+        ∑ o, (K h).w o * ConstructiveSynthesis.Metastability.expWealth V β (o :: h) ≤
+          ConstructiveSynthesis.Metastability.expWealth V β h
+@ConstructiveSynthesis.Metastability.stopped_expWealth_supermartingale_step : ∀ {Obs : Type u_1} [inst : Fintype Obs]
+  (K : List Obs → ObservationalFidelity.FinDist Obs) (V : List Obs → ℝ) {U β : ℝ},
+  0 < β →
+    ConstructiveSynthesis.Metastability.ExpSupermartingaleBarrier K V U β →
+      ∀ (h : List Obs),
+        ∑ o,
+            (K h).w o *
+              ConstructiveSynthesis.Ville.stoppedWealth (ConstructiveSynthesis.Metastability.expWealth V β)
+                (Real.exp (β * (U - V []))) (o :: h) ≤
+          ConstructiveSynthesis.Ville.stoppedWealth (ConstructiveSynthesis.Metastability.expWealth V β)
+            (Real.exp (β * (U - V []))) h
+@ConstructiveSynthesis.Metastability.kramers_exponential_barrier_exit : ∀ {Obs : Type u_1} [inst : Fintype Obs]
+  (K : List Obs → ObservationalFidelity.FinDist Obs) (V : List Obs → ℝ) {U β : ℝ},
+  0 < β →
+    ConstructiveSynthesis.Metastability.ExpSupermartingaleBarrier K V U β →
+      ∀ (T : ℕ),
+        ConstructiveSynthesis.Ville.treeProb K (ConstructiveSynthesis.Ville.crossed V U) [] T ≤
+          Real.exp (-β * (U - V []))
+@ConstructiveSynthesis.Metastability.kramers_barrier_strict_lt_one : ∀ {Obs : Type u_1} (V : List Obs → ℝ) {U β : ℝ},
+  0 < β → V [] < U → Real.exp (-β * (U - V [])) < 1
+@ConstructiveSynthesis.Metastability.partitionFn_pos_of_finDist : ∀ {Obs : Type u_1} [inst : Fintype Obs]
+  (p : ObservationalFidelity.FinDist Obs) (ℓ : Obs → ℝ) (β : ℝ),
+  0 < OperationalSpace.DonskerVaradhan.partitionFn Finset.univ p.w ℓ β
+@ConstructiveSynthesis.Metastability.riskSensitiveValue_nonpos_iff_exp_moment_le_one : ∀ {Obs : Type u_1}
+  [inst : Fintype Obs] (p : ObservationalFidelity.FinDist Obs) (ℓ : Obs → ℝ) {β : ℝ},
+  0 < β →
+    (OperationalSpace.DonskerVaradhan.riskSensitiveValue Finset.univ p.w ℓ β ≤ 0 ↔ ∑ o, p.w o * Real.exp (β * ℓ o) ≤ 1)
+@ConstructiveSynthesis.Metastability.exp_barrier_from_donsker_varadhan : ∀ {Obs : Type u_1} [inst : Fintype Obs]
+  (K : List Obs → ObservationalFidelity.FinDist Obs) (V : List Obs → ℝ) {U β : ℝ},
+  0 < β →
+    (∀ (h : List Obs),
+        ¬ConstructiveSynthesis.Ville.crossed V U h →
+          OperationalSpace.DonskerVaradhan.riskSensitiveValue Finset.univ (fun o => (K h).w o)
+              (fun o => V (o :: h) - V h) β ≤
+            0) →
+      ConstructiveSynthesis.Metastability.ExpSupermartingaleBarrier K V U β
+@ConstructiveSynthesis.Metastability.kramers_exit_from_donsker_varadhan : ∀ {Obs : Type u_1} [inst : Fintype Obs]
+  (K : List Obs → ObservationalFidelity.FinDist Obs) (V : List Obs → ℝ) {U β : ℝ},
+  0 < β →
+    (∀ (h : List Obs),
+        ¬ConstructiveSynthesis.Ville.crossed V U h →
+          OperationalSpace.DonskerVaradhan.riskSensitiveValue Finset.univ (fun o => (K h).w o)
+              (fun o => V (o :: h) - V h) β ≤
+            0) →
+      ∀ (T : ℕ),
+        ConstructiveSynthesis.Ville.treeProb K (ConstructiveSynthesis.Ville.crossed V U) [] T ≤
+          Real.exp (-β * (U - V []))
+@ConstructiveSynthesis.Metastability.kramers_exit_from_dv_variational : ∀ {Obs : Type u_1} [inst : Fintype Obs]
+  (K : List Obs → ObservationalFidelity.FinDist Obs) (V : List Obs → ℝ) {U β : ℝ},
+  0 < β →
+    (∀ (h : List Obs),
+        ¬ConstructiveSynthesis.Ville.crossed V U h →
+          OperationalSpace.DonskerVaradhan.IsFullSupportPrior Finset.univ fun o => (K h).w o) →
+      (∀ (h : List Obs),
+          ¬ConstructiveSynthesis.Ville.crossed V U h →
+            ∀ (q : Obs → ℝ),
+              OperationalSpace.DonskerVaradhan.IsSimplexDist Finset.univ q →
+                OperationalSpace.DonskerVaradhan.dvObjective Finset.univ (fun o => (K h).w o)
+                    (fun o => V (o :: h) - V h) β q ≤
+                  0) →
+        ∀ (T : ℕ),
+          ConstructiveSynthesis.Ville.treeProb K (ConstructiveSynthesis.Ville.crossed V U) [] T ≤
+            Real.exp (-β * (U - V []))
+@ConstructiveSynthesis.Metastability.unnormExp_nonneg : ∀ {Obs : Type u_1} (V : List Obs → ℝ) (β : ℝ) (h : List Obs),
+  0 ≤ ConstructiveSynthesis.Metastability.unnormExp V β h
+@ConstructiveSynthesis.Metastability.unnormExp_ge_iff : ∀ {Obs : Type u_1} (V : List Obs → ℝ) {U β : ℝ},
+  0 < β → ∀ (h : List Obs), Real.exp (β * U) ≤ ConstructiveSynthesis.Metastability.unnormExp V β h ↔ U ≤ V h
+@ConstructiveSynthesis.Metastability.crossed_unnormExp_iff : ∀ {Obs : Type u_1} (V : List Obs → ℝ) {U β : ℝ},
+  0 < β →
+    ∀ (h : List Obs),
+      ConstructiveSynthesis.Ville.crossed (ConstructiveSynthesis.Metastability.unnormExp V β) (Real.exp (β * U)) h ↔
+        ConstructiveSynthesis.Ville.crossed V U h
+@ConstructiveSynthesis.Metastability.exp_additive_slack_from_exp_barrier : ∀ {Obs : Type u_1} [inst : Fintype Obs]
+  (K : List Obs → ObservationalFidelity.FinDist Obs) (V : List Obs → ℝ) {U β : ℝ},
+  ConstructiveSynthesis.Metastability.ExpSupermartingaleBarrier K V U β →
+    ConstructiveSynthesis.Metastability.ExpAdditiveSlackBarrier K V U β 0
+@ConstructiveSynthesis.Metastability.stopped_unnormExp_additive_slack_step : ∀ {Obs : Type u_1} [inst : Fintype Obs]
+  (K : List Obs → ObservationalFidelity.FinDist Obs) (V : List Obs → ℝ) {U β ε : ℝ},
+  0 < β →
+    0 ≤ ε →
+      ConstructiveSynthesis.Metastability.ExpAdditiveSlackBarrier K V U β ε →
+        ∀ (h : List Obs),
+          ∑ o,
+              (K h).w o *
+                ConstructiveSynthesis.Ville.stoppedWealth (ConstructiveSynthesis.Metastability.unnormExp V β)
+                  (Real.exp (β * U)) (o :: h) ≤
+            ConstructiveSynthesis.Ville.stoppedWealth (ConstructiveSynthesis.Metastability.unnormExp V β)
+                (Real.exp (β * U)) h +
+              ε
+@ConstructiveSynthesis.Metastability.treeExp_stopped_unnormExp_le : ∀ {Obs : Type u_1} [inst : Fintype Obs]
+  (K : List Obs → ObservationalFidelity.FinDist Obs) (V : List Obs → ℝ) {U β ε : ℝ},
+  0 < β →
+    0 ≤ ε →
+      ConstructiveSynthesis.Metastability.ExpAdditiveSlackBarrier K V U β ε →
+        ∀ (T : ℕ),
+          ConstructiveSynthesis.Ville.treeExp K
+              (ConstructiveSynthesis.Ville.stoppedWealth (ConstructiveSynthesis.Metastability.unnormExp V β)
+                (Real.exp (β * U)))
+              [] T ≤
+            Real.exp (β * V []) + ↑T * ε
+@ConstructiveSynthesis.Metastability.kramers_additive_slack_exit_bound : ∀ {Obs : Type u_1} [inst : Fintype Obs]
+  (K : List Obs → ObservationalFidelity.FinDist Obs) (V : List Obs → ℝ) {U β ε : ℝ},
+  0 < β →
+    0 ≤ ε →
+      ConstructiveSynthesis.Metastability.ExpAdditiveSlackBarrier K V U β ε →
+        ∀ (T : ℕ),
+          ConstructiveSynthesis.Ville.treeProb K (ConstructiveSynthesis.Ville.crossed V U) [] T ≤
+            (1 + ↑T * ε * Real.exp (-β * V [])) * Real.exp (-β * (U - V []))
+ConstructiveSynthesis.Metastability.biasedWalkStorage_nil : ConstructiveSynthesis.Metastability.biasedWalkStorage [] = 0
+ConstructiveSynthesis.Metastability.biasedWalkStorage_true : ∀ (h : List Bool),
+  ConstructiveSynthesis.Metastability.biasedWalkStorage (true :: h) =
+    ConstructiveSynthesis.Metastability.biasedWalkStorage h + 1
+ConstructiveSynthesis.Metastability.biasedWalkStorage_false : ∀ (h : List Bool),
+  ConstructiveSynthesis.Metastability.biasedWalkStorage (false :: h) =
+    ConstructiveSynthesis.Metastability.biasedWalkStorage h - 1
+@ConstructiveSynthesis.Metastability.biasedWalk_riskSensitiveValue_eq_zero : ∀ {p : ℝ} (hp0 : 0 < p)
+  (hpHalf : p < 1 / 2) (h : List Bool),
+  have K := fun x => ConstructiveSynthesis.Ville.bernoulliDist p ⋯ ⋯;
+  have β := Real.log ((1 - p) / p);
+  OperationalSpace.DonskerVaradhan.riskSensitiveValue Finset.univ (fun o => (K h).w o)
+      (fun o =>
+        ConstructiveSynthesis.Metastability.biasedWalkStorage (o :: h) -
+          ConstructiveSynthesis.Metastability.biasedWalkStorage h)
+      β =
+    0
+@ConstructiveSynthesis.Metastability.biasedWalk_kramers_exit_bound : ∀ {p : ℝ} (hp0 : 0 < p) (hpHalf : p < 1 / 2)
+  (k T : ℕ),
+  have K := fun x => ConstructiveSynthesis.Ville.bernoulliDist p ⋯ ⋯;
+  ConstructiveSynthesis.Ville.treeProb K
+      (ConstructiveSynthesis.Ville.crossed ConstructiveSynthesis.Metastability.biasedWalkStorage ↑k) [] T ≤
+    (p / (1 - p)) ^ k

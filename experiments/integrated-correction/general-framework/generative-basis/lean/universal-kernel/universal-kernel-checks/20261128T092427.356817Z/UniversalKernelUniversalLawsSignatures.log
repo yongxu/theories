@@ -1,0 +1,26 @@
+@UniversalKernel.dpi_id : ∀ {S : Type u_1} (dS : UniversalKernel.Distinguishability S),
+  UniversalKernel.IsNonExpansiveDPI dS dS (UniversalKernel.AdmissibleMap.id S)
+@UniversalKernel.dpi_comp : ∀ {S : Type u_1} {T : Type u_2} {W : Type u_3} {dS : UniversalKernel.Distinguishability S}
+  {dT : UniversalKernel.Distinguishability T} {dW : UniversalKernel.Distinguishability W}
+  {g : UniversalKernel.AdmissibleMap T W} {f : UniversalKernel.AdmissibleMap S T},
+  UniversalKernel.IsNonExpansiveDPI dT dW g →
+    UniversalKernel.IsNonExpansiveDPI dS dT f → UniversalKernel.IsNonExpansiveDPI dS dW (g.comp f)
+@UniversalKernel.iterMap_eq_iterate : ∀ {S : Type u_1} (g : S → S) (n : ℕ) (x : S),
+  Becoming.Viability.iterMap g n x = g^[n] x
+@UniversalKernel.dpi_iter : ∀ {S : Type u_1} {dS : UniversalKernel.Distinguishability S}
+  {f : UniversalKernel.AdmissibleMap S S},
+  UniversalKernel.IsNonExpansiveDPI dS dS f → ∀ (n : ℕ) (x y : S), dS.dist (f.apply^[n] x) (f.apply^[n] y) ≤ dS.dist x y
+@UniversalKernel.contractive_iter : ∀ {S : Type u_1} {dS : UniversalKernel.Distinguishability S}
+  {f : UniversalKernel.AdmissibleMap S S} {α : ℝ},
+  0 ≤ α →
+    UniversalKernel.IsContractiveMap dS dS α f →
+      ∀ (n : ℕ) (x y : S), dS.dist (f.apply^[n] x) (f.apply^[n] y) ≤ α ^ n * dS.dist x y
+@UniversalKernel.ContractiveTube.toViabilityInvariant : ∀ {S : Type u_1} (T : UniversalKernel.ContractiveTube S),
+  Becoming.Invariant (UniversalKernel.detProcess T.step) T.tubeSet
+@UniversalKernel.ContractiveTube.toViabilityCertificate : ∀ {S : Type u_1} (T : UniversalKernel.ContractiveTube S),
+  Becoming.Viability.Certificate (UniversalKernel.detProcess T.step) T.viable T.tubeSet
+@UniversalKernel.ContractiveTube.certifies_kernel : ∀ {S : Type u_1} (T : UniversalKernel.ContractiveTube S) {s : S},
+  T.tubeSet s → Becoming.Viability.Kernel (UniversalKernel.detProcess T.step) T.viable s
+@UniversalKernel.metaethical_firewall_universal : ∀ {Pos F D : Type}
+  (w : UniversalKernel.MetaethicalFirewallWitness Pos F D),
+  (¬∀ (d' : D) (sig : Pos → ℕ → F → Prop), w.Law d' → Becoming.Unrestricted sig) ∧ ¬Becoming.Unrestricted w.adverseEval

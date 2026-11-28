@@ -1,0 +1,16 @@
+import Becoming.DeadlineCore
+#check @Becoming.Web.alikeThroughAll_thresholdOnly_iff
+#check @Becoming.Web.FirstApart.alike_before
+#check @Becoming.Web.FirstApart.separates
+#check @Becoming.Web.FirstApart.unique
+#check @Becoming.Web.TellsApartAt.not_before
+#check @Becoming.first_of_decided
+#check @Becoming.Web.firstApart_of_apart
+#check @Becoming.Recoverable.earlier
+#check @Becoming.NoReturnAt.recoverable_iff
+#check @Becoming.NoReturnAt.unique
+#check @Becoming.NoReturnAt.parts
+#check @Becoming.noReturnAt_of_past
+#check @Becoming.Web.readableInTime_iff
+#check @Becoming.Web.ReadsInTime.readable
+#check @Becoming.Web.too_late_of_alike

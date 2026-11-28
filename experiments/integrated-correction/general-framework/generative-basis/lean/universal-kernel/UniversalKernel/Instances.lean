@@ -1,12 +1,14 @@
 import UniversalKernel.PeriodicTable
 import Becoming.SeamLoop
+import OperationalSpace.Models.ClassicalL2
+import OperationalSpace.Models.QuantumL3
 
 /-!
 # Cross-Layer Instances & Board Rule 9 Downward Derivations (`UniversalKernel.Instances`)
 
-AI-written (Phase C2, 27 November 2026). Instantiates `UniversalKernel`'s Tier 0b structures across
-`L1`, `L2`, and `L3`, and derives concrete existing cross-layer laws downward from universal
-theorems (Board Rule 9):
+AI-written (Phase C2 + Wave 1 Core Kernel II Downward Inversion, 27–28 November 2026). Instantiates
+`UniversalKernel`'s Tier 0b structures across `L1`, `L2`, and `L3`, and derives concrete cross-layer
+laws directly downward from `OperationalSpace` (Core Kernel II) and `Becoming.Frame` (Board Rule 9):
 
 * **`L1` Discrete Relational Embedding:**
   - `discreteDistinguishability` (`{0, 1}` discrete metric via classical decidability — explicit
@@ -17,16 +19,19 @@ theorems (Board Rule 9):
 * **`L2` Classical Stochastic Kernels & Real Metrics:**
   - `l2FinDistMetric`: `ObservationalFidelity.tvDist` as a `Distinguishability (FinDist U)`.
   - `l2FinKernelMap`: `ObservationalFidelity.pushKernel K` as an `AdmissibleMap (FinDist U) (FinDist V)`.
-  - **`l2_kernel_tv_dpi_from_quantum` (Board Rule 9 Golden Test):** proves finite-kernel classical
-    TV data processing (`tvDist (pushKernel K p) (pushKernel K q) ≤ tvDist p q`) directly **downward**
-    from quantum `QuantumOperatorLayer.traceDist_data_processing` through
-    `kernelToKraus_applyDensity_diag` and `diagState_traceDist_eq_tvDist`!
+  - **`l2_kernel_tv_dpi_via_operational_space` (Core Kernel II Direct Downward Derivation):** proves
+    finite-kernel classical TV data processing (`tvDist (pushKernel K p) (pushKernel K q) ≤ tvDist p q`)
+    directly downward from `OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm`
+    (zero quantum/Cholesky detour).
+  - `l2_kernel_tv_dpi_from_quantum`: compatibility wrapper delegating directly in one line to
+    `l2_kernel_tv_dpi_via_operational_space`.
   - `l2MetricLaxContractiveTube`: constructs a `ContractiveTube` on any real pseudo-metric step
     system meeting `α * R + ε ≤ R`, proving eternal kernel safety via `ContractiveTube.certifies_kernel`.
 * **`L3` Quantum Operator Algebra & Strictly Contractive CPTP Channels:**
   - `l3DensityMetric`: `QuantumOperatorLayer.traceDist` as a `Distinguishability (DensityState n)`.
   - `l3KrausMap`: index-erased `AdmissibleMap (DensityState m) (DensityState n)` from any `KrausChannel`.
-  - `l3_kraus_obeys_dpi`: every `KrausChannel` satisfies `IsNonExpansiveDPI`.
+  - `l3_kraus_obeys_dpi`: every `KrausChannel` satisfies `IsNonExpansiveDPI`, derived directly
+    downward from `OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm`.
   - `l3_mixDensity_contractive_tube`: strictly contractive convex depolarizing/replacer map
     `mixDensity λ ρ σ₀ = (1 - λ) • ρ + λ • σ₀` (`0 < λ ≤ 1`) obeys `IsContractiveMap` at rate
     `1 - λ < 1` and yields an explicit `ContractiveTube` & eternal `Viability.Kernel` around `σ₀`.
@@ -58,7 +63,7 @@ theorem l1_discrete_map_trivial_dpi {S T : Type*} (g : S → T) :
     IsNonExpansiveDPI (discreteDistinguishability S) (discreteDistinguishability T) ⟨g⟩ := by
   intro x y
   classical
-  dsimp only [IsNonExpansiveDPI, discreteDistinguishability]
+  dsimp only [OperationalSpace.IsNonExpansiveDPI, discreteDistinguishability]
   by_cases hxy : x = y
   · subst hxy; simp
   · simp only [if_neg hxy]
@@ -126,24 +131,24 @@ noncomputable def l2FinKernelMap {U V : Type*} [Fintype U] [Fintype V]
     (K : FinKernel U V) : AdmissibleMap (FinDist U) (FinDist V) :=
   ⟨ObservationalFidelity.pushKernel K⟩
 
-/-- **Board Rule 9 Cross-Layer Downward Derivation (`l2_kernel_tv_dpi_from_quantum`):**
+/-- **Core Kernel II Direct Downward Derivation (`l2_kernel_tv_dpi_via_operational_space`):**
 Derives finite-kernel classical total-variation data processing `IsNonExpansiveDPI` (`tvDist`)
-directly **from** `QuantumOperatorLayer.traceDist_data_processing` via `kernelToKraus_applyDensity_diag`
-and `diagState_traceDist_eq_tvDist`. -/
+directly downward from `OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm`
+(`OperationalChannel.baseDist_dpi`), with zero quantum/Cholesky detour. -/
+theorem l2_kernel_tv_dpi_via_operational_space {U V : Type*} [Fintype U] [Fintype V]
+    (K : FinKernel U V) :
+    IsNonExpansiveDPI (l2FinDistMetric U) (l2FinDistMetric V) (l2FinKernelMap K) :=
+  fun p q => OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm K p q
+
+/-- **Compatibility Wrapper (`l2_kernel_tv_dpi_from_quantum`):**
+Historically proved via quantum Cholesky embedding (`QuantumOperatorLayer.kernelToKraus`);
+now derived directly downward from `l2_kernel_tv_dpi_via_operational_space`
+(`OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm`) with zero quantum detour,
+preserving exact declaration name and type signature compatibility. -/
 theorem l2_kernel_tv_dpi_from_quantum {U V : Type*} [Fintype U] [DecidableEq U]
     [Fintype V] [DecidableEq V] (K : FinKernel U V) :
-    IsNonExpansiveDPI (l2FinDistMetric U) (l2FinDistMetric V) (l2FinKernelMap K) := by
-  intro p q
-  change ObservationalFidelity.tvDist (ObservationalFidelity.pushKernel K p)
-      (ObservationalFidelity.pushKernel K q) ≤ ObservationalFidelity.tvDist p q
-  rw [← QuantumOperatorLayer.diagState_traceDist_eq_tvDist p q,
-      ← QuantumOperatorLayer.diagState_traceDist_eq_tvDist
-        (ObservationalFidelity.pushKernel K p) (ObservationalFidelity.pushKernel K q),
-      ← QuantumOperatorLayer.kernelToKraus_applyDensity_diag K p,
-      ← QuantumOperatorLayer.kernelToKraus_applyDensity_diag K q]
-  exact QuantumOperatorLayer.traceDist_data_processing
-    (QuantumOperatorLayer.kernelToKraus K) (QuantumOperatorLayer.diagState p)
-    (QuantumOperatorLayer.diagState q)
+    IsNonExpansiveDPI (l2FinDistMetric U) (l2FinDistMetric V) (l2FinKernelMap K) :=
+  l2_kernel_tv_dpi_via_operational_space K
 
 /-- Construct a `ContractiveTube` from any `Distinguishability` satisfying one-step `(α, ε)` contraction
 into a closed guard radius `R`, immediately yielding a `Becoming.Viability.Kernel`. -/
@@ -184,11 +189,12 @@ noncomputable def l3KrausMap {ι m n : Type*} [Fintype ι] [Fintype m] [Decidabl
     AdmissibleMap (DensityState m) (DensityState n) :=
   ⟨Φ.applyDensity⟩
 
-/-- Every finite-dimensional CPTP `KrausChannel` satisfies non-expansive `traceDist` DPI (`coeff ≤ 1`). -/
+/-- Every finite-dimensional CPTP `KrausChannel` satisfies non-expansive `traceDist` DPI (`coeff ≤ 1`),
+derived directly downward from `OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm`. -/
 theorem l3_kraus_obeys_dpi {ι m n : Type*} [Fintype ι] [Fintype m] [DecidableEq m]
     [Fintype n] [DecidableEq n] (Φ : KrausChannel ι m n) :
     IsNonExpansiveDPI (l3DensityMetric m) (l3DensityMetric n) (l3KrausMap Φ) :=
-  fun ρ σ => traceDist_data_processing Φ ρ σ
+  fun ρ σ => OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm Φ ρ σ
 
 /-- Convex depolarizing / replacer CPTP mixing map `(1 - λ) • ρ + λ • σ₀` with `0 ≤ λ ≤ 1`. -/
 noncomputable def mixDensity {n : Type*} [Fintype n] [DecidableEq n]

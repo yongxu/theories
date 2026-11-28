@@ -283,6 +283,18 @@ def main(argv: list[str] | None = None) -> int:
     if not (args.verify or args.render or args.check):
         args.check = True
 
+    # Single-compiler delegation: once schema-v3 `wisdom-ir.json` is present, delegate
+    # `DAOLI-ROSETTA(.zh).md` verification/rendering strictly to `tools/research/wisdom_ir.py`.
+    ir_path = ROOT / "theories/becoming/results/data/wisdom-ir.json"
+    if ir_path.is_file():
+        here = str(Path(__file__).resolve().parent)
+        if here not in sys.path:
+            sys.path.insert(0, here)
+        import wisdom_ir as wir
+
+        flag = ["--render"] if args.render else (["--check"] if args.check else ["--verify"])
+        return wir.main(flag)
+
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     errors = verify_data(data, ROOT)
     if errors:

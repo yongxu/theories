@@ -1,0 +1,160 @@
+@OperationalSpace.DonskerVaradhan.isSimplexDist_of_isFullSupportPrior : ∀ {U : Type u_1} {S : Finset U} {π : U → ℝ},
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π → OperationalSpace.DonskerVaradhan.IsSimplexDist S π
+@OperationalSpace.DonskerVaradhan.nonempty_of_isSimplexDist : ∀ {U : Type u_1} {S : Finset U} {q : U → ℝ},
+  OperationalSpace.DonskerVaradhan.IsSimplexDist S q → S.Nonempty
+@OperationalSpace.DonskerVaradhan.nonempty_of_isFullSupportPrior : ∀ {U : Type u_1} {S : Finset U} {π : U → ℝ},
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π → S.Nonempty
+@OperationalSpace.DonskerVaradhan.partitionFn_pos : ∀ {U : Type u_1} (S : Finset U) (π ℓ : U → ℝ) (θ : ℝ),
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π → 0 < OperationalSpace.DonskerVaradhan.partitionFn S π ℓ θ
+@OperationalSpace.DonskerVaradhan.tiltedLaw_pos : ∀ {U : Type u_1} (S : Finset U) (π ℓ : U → ℝ) (θ : ℝ),
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π →
+    ∀ {u : U}, u ∈ S → 0 < OperationalSpace.DonskerVaradhan.tiltedLaw S π ℓ θ u
+@OperationalSpace.DonskerVaradhan.sum_tiltedLaw : ∀ {U : Type u_1} (S : Finset U) (π ℓ : U → ℝ) (θ : ℝ),
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π →
+    ∑ u ∈ S, OperationalSpace.DonskerVaradhan.tiltedLaw S π ℓ θ u = 1
+@OperationalSpace.DonskerVaradhan.tiltedLaw_isFullSupportPrior : ∀ {U : Type u_1} (S : Finset U) (π ℓ : U → ℝ) (θ : ℝ),
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π →
+    OperationalSpace.DonskerVaradhan.IsFullSupportPrior S (OperationalSpace.DonskerVaradhan.tiltedLaw S π ℓ θ)
+@OperationalSpace.DonskerVaradhan.tiltedLaw_isSimplexDist : ∀ {U : Type u_1} (S : Finset U) (π ℓ : U → ℝ) (θ : ℝ),
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π →
+    OperationalSpace.DonskerVaradhan.IsSimplexDist S (OperationalSpace.DonskerVaradhan.tiltedLaw S π ℓ θ)
+@OperationalSpace.DonskerVaradhan.dv_gap_eq_kl : ∀ {U : Type u_1} (S : Finset U) (π ℓ q : U → ℝ) {θ : ℝ},
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π →
+    OperationalSpace.DonskerVaradhan.IsSimplexDist S q →
+      0 < θ →
+        OperationalSpace.DonskerVaradhan.riskSensitiveValue S π ℓ θ -
+            OperationalSpace.DonskerVaradhan.dvObjective S π ℓ θ q =
+          1 / θ * Becoming.FreeEnergy.divergence S q (OperationalSpace.DonskerVaradhan.tiltedLaw S π ℓ θ)
+@OperationalSpace.DonskerVaradhan.dvObjective_le_riskSensitiveValue : ∀ {U : Type u_1} (S : Finset U) (π ℓ q : U → ℝ)
+  {θ : ℝ},
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π →
+    OperationalSpace.DonskerVaradhan.IsSimplexDist S q →
+      0 < θ →
+        OperationalSpace.DonskerVaradhan.dvObjective S π ℓ θ q ≤
+          OperationalSpace.DonskerVaradhan.riskSensitiveValue S π ℓ θ
+@OperationalSpace.DonskerVaradhan.dvObjective_eq_riskSensitiveValue_iff : ∀ {U : Type u_1} (S : Finset U)
+  (π ℓ q : U → ℝ) {θ : ℝ},
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π →
+    OperationalSpace.DonskerVaradhan.IsSimplexDist S q →
+      0 < θ →
+        (OperationalSpace.DonskerVaradhan.dvObjective S π ℓ θ q =
+            OperationalSpace.DonskerVaradhan.riskSensitiveValue S π ℓ θ ↔
+          ∀ u ∈ S, q u = OperationalSpace.DonskerVaradhan.tiltedLaw S π ℓ θ u)
+@OperationalSpace.DonskerVaradhan.dvObjective_tiltedLaw : ∀ {U : Type u_1} (S : Finset U) (π ℓ : U → ℝ) {θ : ℝ},
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π →
+    0 < θ →
+      OperationalSpace.DonskerVaradhan.dvObjective S π ℓ θ (OperationalSpace.DonskerVaradhan.tiltedLaw S π ℓ θ) =
+        OperationalSpace.DonskerVaradhan.riskSensitiveValue S π ℓ θ
+@OperationalSpace.DonskerVaradhan.donsker_varadhan_isLUB : ∀ {U : Type u_1} (S : Finset U) (π ℓ : U → ℝ) {θ : ℝ},
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π →
+    0 < θ →
+      IsLUB
+        {r |
+          ∃ q,
+            OperationalSpace.DonskerVaradhan.IsSimplexDist S q ∧
+              r = OperationalSpace.DonskerVaradhan.dvObjective S π ℓ θ q}
+        (OperationalSpace.DonskerVaradhan.riskSensitiveValue S π ℓ θ)
+@OperationalSpace.DonskerVaradhan.donsker_varadhan_sSup : ∀ {U : Type u_1} (S : Finset U) (π ℓ : U → ℝ) {θ : ℝ},
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π →
+    0 < θ →
+      sSup
+          {r |
+            ∃ q,
+              OperationalSpace.DonskerVaradhan.IsSimplexDist S q ∧
+                r = OperationalSpace.DonskerVaradhan.dvObjective S π ℓ θ q} =
+        OperationalSpace.DonskerVaradhan.riskSensitiveValue S π ℓ θ
+@OperationalSpace.DonskerVaradhan.expected_le_riskSensitiveValue : ∀ {U : Type u_1} (S : Finset U) (π ℓ : U → ℝ)
+  {θ : ℝ},
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π →
+    0 < θ → ∑ u ∈ S, π u * ℓ u ≤ OperationalSpace.DonskerVaradhan.riskSensitiveValue S π ℓ θ
+@OperationalSpace.DonskerVaradhan.riskSensitiveValue_mono_theta : ∀ {U : Type u_1} (S : Finset U) (π ℓ : U → ℝ)
+  {θ₁ θ₂ : ℝ},
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π →
+    0 < θ₁ →
+      θ₁ ≤ θ₂ →
+        OperationalSpace.DonskerVaradhan.riskSensitiveValue S π ℓ θ₁ ≤
+          OperationalSpace.DonskerVaradhan.riskSensitiveValue S π ℓ θ₂
+@OperationalSpace.DonskerVaradhan.le_riskSensitiveValue_of_mem : ∀ {U : Type u_1} (S : Finset U) (π ℓ : U → ℝ),
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π →
+    ∀ {u : U},
+      u ∈ S → ∀ {θ : ℝ}, 0 < θ → ℓ u + Real.log (π u) / θ ≤ OperationalSpace.DonskerVaradhan.riskSensitiveValue S π ℓ θ
+@OperationalSpace.DonskerVaradhan.riskSensitiveValue_le_sup : ∀ {U : Type u_1} (S : Finset U) (hNe : S.Nonempty)
+  (π ℓ : U → ℝ),
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π →
+    ∀ {θ : ℝ}, 0 < θ → OperationalSpace.DonskerVaradhan.riskSensitiveValue S π ℓ θ ≤ S.sup' hNe ℓ
+@OperationalSpace.DonskerVaradhan.riskSensitiveValue_sandwich_sup : ∀ {U : Type u_1} (S : Finset U) (hNe : S.Nonempty)
+  (π ℓ : U → ℝ),
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π →
+    ∀ {uMax : U},
+      uMax ∈ S →
+        ℓ uMax = S.sup' hNe ℓ →
+          ∀ {θ : ℝ},
+            0 < θ →
+              S.sup' hNe ℓ + Real.log (π uMax) / θ ≤ OperationalSpace.DonskerVaradhan.riskSensitiveValue S π ℓ θ ∧
+                OperationalSpace.DonskerVaradhan.riskSensitiveValue S π ℓ θ ≤ S.sup' hNe ℓ
+@OperationalSpace.DonskerVaradhan.tendsto_riskSensitiveValue_atTop : ∀ {U : Type u_1} (S : Finset U) (hNe : S.Nonempty)
+  (π ℓ : U → ℝ),
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π →
+    Filter.Tendsto (fun θ => OperationalSpace.DonskerVaradhan.riskSensitiveValue S π ℓ θ) Filter.atTop
+      (nhds (S.sup' hNe ℓ))
+@OperationalSpace.DonskerVaradhan.partitionFn_zero : ∀ {U : Type u_1} (S : Finset U) (π ℓ : U → ℝ),
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π → OperationalSpace.DonskerVaradhan.partitionFn S π ℓ 0 = 1
+@OperationalSpace.DonskerVaradhan.hasDerivAt_partitionFn_zero : ∀ {U : Type u_1} (S : Finset U) (π ℓ : U → ℝ),
+  HasDerivAt (fun θ => OperationalSpace.DonskerVaradhan.partitionFn S π ℓ θ) (∑ u ∈ S, π u * ℓ u) 0
+@OperationalSpace.DonskerVaradhan.hasDerivAt_log_partitionFn_zero : ∀ {U : Type u_1} (S : Finset U) (π ℓ : U → ℝ),
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π →
+    HasDerivAt (fun θ => Real.log (OperationalSpace.DonskerVaradhan.partitionFn S π ℓ θ)) (∑ u ∈ S, π u * ℓ u) 0
+@OperationalSpace.DonskerVaradhan.tendsto_riskSensitiveValue_zero_right : ∀ {U : Type u_1} (S : Finset U) (π ℓ : U → ℝ),
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π →
+    Filter.Tendsto (fun θ => OperationalSpace.DonskerVaradhan.riskSensitiveValue S π ℓ θ) (nhdsWithin 0 (Set.Ioi 0))
+      (nhds (∑ u ∈ S, π u * ℓ u))
+OperationalSpace.DonskerVaradhan.interpolation_strict_witness : let S := Finset.univ;
+have π := fun x => 1 / 2;
+have ℓ := fun b => if b = true then 1 else 0;
+have hNe := ⋯;
+OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π ∧
+  ∑ u ∈ S, π u * ℓ u = 1 / 2 ∧
+    S.sup' hNe ℓ = 1 ∧
+      ∑ u ∈ S, π u * ℓ u < OperationalSpace.DonskerVaradhan.riskSensitiveValue S π ℓ 1 ∧
+        OperationalSpace.DonskerVaradhan.riskSensitiveValue S π ℓ 1 < S.sup' hNe ℓ
+@OperationalSpace.DonskerVaradhan.dv_at_one_recovers_freeEnergy : ∀ {U : Type u_1} (S : Finset U) (π lik q : U → ℝ),
+  OperationalSpace.DonskerVaradhan.IsFullSupportPrior S π →
+    (∀ u ∈ S, 0 < lik u) →
+      have ℓ := fun u => Real.log (lik u);
+      have p := fun u => π u * lik u;
+      -OperationalSpace.DonskerVaradhan.dvObjective S π ℓ 1 q = Becoming.FreeEnergy.freeEnergy S q p ∧
+        -OperationalSpace.DonskerVaradhan.riskSensitiveValue S π ℓ 1 = Becoming.FreeEnergy.surprisal (∑ u ∈ S, p u) ∧
+          ∀ u ∈ S, OperationalSpace.DonskerVaradhan.tiltedLaw S π ℓ 1 u = Becoming.FreeEnergy.posterior S p u
+@OperationalSpace.DonskerVaradhan.listToFinset_nonempty : ∀ {α : Type u_1} [inst : DecidableEq α] {l : List α},
+  l ≠ [] → l.toFinset.Nonempty
+@OperationalSpace.DonskerVaradhan.le_foldExtMin_of_all : ∀ {α : Type} {f : α → Becoming.EndogenousHeadroomDP.ExtNat}
+  {c : Becoming.EndogenousHeadroomDP.ExtNat} {xs : List α},
+  (∀ x ∈ xs, Becoming.EndogenousHeadroomDP.ExtLe c (f x)) →
+    Becoming.EndogenousHeadroomDP.ExtLe c (Becoming.EndogenousHeadroomDP.foldExtMin xs f)
+@OperationalSpace.DonskerVaradhan.foldExtMax_eq_fin_sup' : ∀ {U : Type} [inst : DecidableEq U] (l : List U)
+  (hNe : l ≠ []) (f : U → ℕ),
+  (Becoming.EndogenousHeadroomDP.foldExtMax l fun y => Becoming.EndogenousHeadroomDP.ExtNat.fin (f y)) =
+    Becoming.EndogenousHeadroomDP.ExtNat.fin (l.toFinset.sup' ⋯ f)
+@OperationalSpace.DonskerVaradhan.foldExtMin_eq_fin_inf' : ∀ {Act : Type} [inst : DecidableEq Act] (l : List Act)
+  (hNe : l ≠ []) (f : Act → ℕ),
+  (Becoming.EndogenousHeadroomDP.foldExtMin l fun a => Becoming.EndogenousHeadroomDP.ExtNat.fin (f a)) =
+    Becoming.EndogenousHeadroomDP.ExtNat.fin (l.toFinset.inf' ⋯ f)
+@OperationalSpace.DonskerVaradhan.tendsto_finset_inf' : ∀ {α : Type u_1} {β : Type u_2} {l : Filter α} (s : Finset β)
+  (hs : s.Nonempty) (f : β → α → ℝ) (g : β → ℝ),
+  (∀ b ∈ s, Filter.Tendsto (f b) l (nhds (g b))) →
+    Filter.Tendsto (fun x => s.inf' hs fun b => f b x) l (nhds (s.inf' hs g))
+@OperationalSpace.DonskerVaradhan.dv_atTop_min_act_recovers_totalBurden : ∀ {U Act : Type} [inst : DecidableEq U]
+  [inst_1 : DecidableEq Act] (xs : List U) (acts : List Act) (hActs : acts ≠ []) (stepDraw : U → Act → ℕ)
+  (ifaceDraw : GenerativeViability.Partition U → ℕ) (O : GenerativeViability.Partition U) (b : ℕ),
+  GenerativeViability.fiber xs O b ≠ [] →
+    ∀ (π : U → ℝ),
+      OperationalSpace.DonskerVaradhan.IsFullSupportPrior (GenerativeViability.fiber xs O b).toFinset π →
+        have F := (GenerativeViability.fiber xs O b).toFinset;
+        have hActsNe := ⋯;
+        have actValue := fun θ a =>
+          OperationalSpace.DonskerVaradhan.riskSensitiveValue F π (fun u => ↑(stepDraw u a)) θ + ↑(ifaceDraw O);
+        ∃ v,
+          GenerativeViability.totalBurden xs acts (fun u a => Becoming.EndogenousHeadroomDP.ExtNat.fin (stepDraw u a))
+                ifaceDraw O b =
+              Becoming.EndogenousHeadroomDP.ExtNat.fin v ∧
+            Filter.Tendsto (fun θ => acts.toFinset.inf' hActsNe (actValue θ)) Filter.atTop (nhds ↑v)

@@ -1,6 +1,9 @@
 import Becoming.Frame
 import Becoming.CommonResponse
 import Becoming.CoreHelpers
+import Becoming.Kernel.Modal
+import Becoming.Kernel.DissipativeOpen
+import Becoming.Kernel.Enriched
 
 /-!
 # Viability: where no course leaves a guard
@@ -367,12 +370,32 @@ def natOrderedScale : OrderedScale Nat where
   add_zero := Nat.add_zero
   add_le_add := @Nat.add_le_add
 
+/-- View an `OrderedScale` as a `Becoming.Kernel.DissipativeOpen.OrderedScale`. -/
+def OrderedScale.toKernelScale {V : Type u} (M : OrderedScale V) :
+    _root_.Becoming.Kernel.DissipativeOpen.OrderedScale V where
+  zero := M.zero
+  add := M.add
+  le := M.le
+  le_refl := M.le_refl
+  le_trans := M.le_trans
+  zero_add := M.zero_add
+  add_zero := M.add_zero
+  add_le_add := M.add_le_add
+
 /-- Directed quasi-pseudometric over `OrderedScale V` (omits symmetry so asymmetric drawdown
 `SlackDist.drop` and symmetric `tvDist` / `traceDist` share one `L0` structure). -/
 structure QuasiDist {V : Type u} (M : OrderedScale V) (S : Type v) where
   d : S → S → V
   refl : ∀ x, d x x = M.zero
   tri : ∀ x y z, M.le (d x z) (M.add (d x y) (d y z))
+
+/-- View a `QuasiDist` as a `Becoming.Kernel.Enriched.QuasiDist`. -/
+def QuasiDist.toKernelQuasiDist {V : Type u} {M : OrderedScale V} {S : Type v}
+    (dS : QuasiDist M S) :
+    _root_.Becoming.Kernel.Enriched.QuasiDist M.toKernelScale S where
+  d := dS.d
+  refl := dS.refl
+  tri := dS.tri
 
 /-- Non-expansive Data Processing Inequality (`coeff ≤ 1`) over any `OrderedScale`. -/
 def IsScaleDPI {V : Type u} {M : OrderedScale V} {S : Type v} {T : Type w}
@@ -384,10 +407,16 @@ def iterMap {S : Type u} (g : S → S) : Nat → S → S
   | 0, x => x
   | n + 1, x => iterMap g n (g x)
 
+/-- Pointwise agreement between `Viability.iterMap` and `Becoming.Kernel.Enriched.iterMap`. -/
+theorem iterMap_eq_kernel_iterMap {S : Type u} (g : S → S) :
+    ∀ (n : Nat) (x : S), iterMap g n x = _root_.Becoming.Kernel.Enriched.iterMap g n x
+  | 0, _ => rfl
+  | n + 1, x => iterMap_eq_kernel_iterMap g n (g x)
+
 /-- Identity maps obey non-expansive DPI on every `QuasiDist`. -/
 theorem dpi_scale_id {V : Type u} {M : OrderedScale V} {S : Type v} (dS : QuasiDist M S) :
     IsScaleDPI dS dS (AdmissibleMap.id S) :=
-  fun x y => M.le_refl (dS.d x y)
+  _root_.Becoming.Kernel.Enriched.dpi_scale_id dS.toKernelQuasiDist
 
 /-- Composition of non-expansive DPI maps preserves non-expansive DPI across typed carriers. -/
 theorem dpi_scale_comp {V : Type u} {M : OrderedScale V} {S : Type v} {T : Type w} {W : Type z}
@@ -395,14 +424,19 @@ theorem dpi_scale_comp {V : Type u} {M : OrderedScale V} {S : Type v} {T : Type 
     {g : AdmissibleMap T W} {f : AdmissibleMap S T}
     (hg : IsScaleDPI dT dW g) (hf : IsScaleDPI dS dT f) :
     IsScaleDPI dS dW (g.comp f) :=
-  fun x y => M.le_trans (hg (f.apply x) (f.apply y)) (hf x y)
+  _root_.Becoming.Kernel.Enriched.dpi_scale_comp
+    (dS := dS.toKernelQuasiDist) (dT := dT.toKernelQuasiDist) (dW := dW.toKernelQuasiDist)
+    (g := g.toKernelMap) (f := f.toKernelMap) hg hf
 
 /-- `n`-step iteration of a non-expansive self-map preserves non-expansiveness. -/
 theorem dpi_scale_iter {V : Type u} {M : OrderedScale V} {S : Type v}
     {dS : QuasiDist M S} {f : AdmissibleMap S S} (hf : IsScaleDPI dS dS f) :
-    ∀ (n : Nat) (x y : S), M.le (dS.d (iterMap f.apply n x) (iterMap f.apply n y)) (dS.d x y)
-  | 0, x, y => M.le_refl (dS.d x y)
-  | n + 1, x, y => M.le_trans (dpi_scale_iter hf n (f.apply x) (f.apply y)) (hf x y)
+    ∀ (n : Nat) (x y : S), M.le (dS.d (iterMap f.apply n x) (iterMap f.apply n y)) (dS.d x y) :=
+  fun n x y =>
+    (iterMap_eq_kernel_iterMap f.apply n x).symm ▸
+      (iterMap_eq_kernel_iterMap f.apply n y).symm ▸
+        _root_.Becoming.Kernel.Enriched.dpi_scale_iter
+          (dS := dS.toKernelQuasiDist) (f := f.toKernelMap) hf n x y
 
 /-- Carrier-polymorphic contractive/absorbing tube around `ref : S → S` with monotone gain `gain`
 and excursion `ε` satisfying `M.le (M.add (gain radius) ε) radius` (`0` axioms). -/
@@ -424,15 +458,29 @@ def ScaleTube.tubeSet {V : Type u} {M : OrderedScale V} {S : Type v}
     (T : ScaleTube M S) (s : S) : Prop :=
   M.le (T.metric.d s (T.ref s)) T.radius
 
+/-- View a `ScaleTube` as a `Becoming.Kernel.Enriched.ScaleTube`. -/
+def ScaleTube.toKernelScaleTube {V : Type u} {M : OrderedScale V} {S : Type v}
+    (T : ScaleTube M S) :
+    _root_.Becoming.Kernel.Enriched.ScaleTube M.toKernelScale S where
+  metric := T.metric.toKernelQuasiDist
+  step := T.step
+  ref := T.ref
+  viable := T.viable
+  gain := T.gain
+  ε := T.ε
+  radius := T.radius
+  gain_mono := T.gain_mono
+  radius_closed := T.radius_closed
+  step_contract := T.step_contract
+  tube_sound := T.tube_sound
+
 /-- **Proved-Once `L0` Tube Invariance (`ScaleTube.toViabilityInvariant`):**
-The tube band is an inductive `Frame.Invariant` of `detProcess T.step` (`0` axioms). -/
+The tube band is an inductive `Frame.Invariant` of `detProcess T.step` (`0` axioms;
+delegated downward to `Becoming.Kernel.Enriched.ScaleTube.closed`). -/
 theorem ScaleTube.toViabilityInvariant {V : Type u} {M : OrderedScale V} {S : Type v}
     (T : ScaleTube M S) :
     Invariant (detProcess T.step) T.tubeSet :=
-  fun s _ _ hstep hs => by
-    subst hstep
-    exact M.le_trans (T.step_contract s)
-      (M.le_trans (M.add_le_add (T.gain_mono hs) (M.le_refl T.ε)) T.radius_closed)
+  _root_.Becoming.Kernel.Modal.closed_iff_process_invariant.mp T.toKernelScaleTube.closed
 
 /-- **Proved-Once `L0` Tube Certificate (`ScaleTube.toViabilityCertificate`):**
 Constructive `Viability.Certificate` built directly from `ScaleTube` (`0` axioms). -/
@@ -441,11 +489,13 @@ theorem ScaleTube.toViabilityCertificate {V : Type u} {M : OrderedScale V} {S : 
     Certificate (detProcess T.step) T.viable T.tubeSet :=
   ⟨T.tube_sound, T.toViabilityInvariant⟩
 
-/-- Every state in `T.tubeSet` belongs to the eternal `Viability.Kernel` of `detProcess T.step`. -/
+/-- Every state in `T.tubeSet` belongs to the eternal `Viability.Kernel` of `detProcess T.step`
+(delegated downward via `Becoming.Kernel.Enriched.ScaleTube.certifies_gfp` and `Modal.gfp_step_viability`). -/
 theorem ScaleTube.certifies_kernel {V : Type u} {M : OrderedScale V} {S : Type v}
     (T : ScaleTube M S) {s : S} (hs : T.tubeSet s) :
     Kernel (detProcess T.step) T.viable s :=
-  (T.toViabilityCertificate).kernel hs
+  (_root_.Becoming.Kernel.Modal.gfp_step_viability (detProcess T.step) T.viable s).mp
+    (T.toKernelScaleTube.certifies_gfp hs)
 
 /-! ## Universal `iterMap` Algebra & Sampled Block-Trace Lax Simulation (`L0`, `0` Axioms) -/
 

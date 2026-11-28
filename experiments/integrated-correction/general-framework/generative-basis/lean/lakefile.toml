@@ -39,7 +39,16 @@ roots = ["SupportNecessity"]
 [[lean_lib]]
 name = "BecomingKernel"
 srcDir = "becoming"
-roots = ["Becoming.RelSpan", "Becoming.CoreHelpers", "Becoming.Viability"]
+roots = [
+  "Becoming.Kernel.Modal",
+  "Becoming.Kernel.DissipativeOpen",
+  "Becoming.Kernel.Enriched",
+  "Becoming.Kernel.Diagonal",
+  "Becoming.Kernel.FiniteCounting",
+  "Becoming.RelSpan",
+  "Becoming.CoreHelpers",
+  "Becoming.Viability",
+]
 
 [[lean_lib]]
 name = "BecomingSpine"
@@ -120,6 +129,18 @@ roots = ["MovingFeatureCone"]
 name = "QuantumOperatorLayer"
 srcDir = "quantum-operator-layer"
 roots = ["QuantumOperatorLayer"]
+
+# --- Core Kernel II: Operational State-Effect Space, Donsker-Varadhan & Willems (Mathlib) ---
+
+[[lean_lib]]
+name = "OperationalSpace"
+srcDir = "operational-space"
+roots = ["OperationalSpace"]
+
+[[lean_lib]]
+name = "ConstructiveSynthesis"
+srcDir = "constructive-synthesis"
+roots = ["ConstructiveSynthesis"]
 
 # --- L0-Universal Cross-Substrate Kernel (Mathlib) ---
 

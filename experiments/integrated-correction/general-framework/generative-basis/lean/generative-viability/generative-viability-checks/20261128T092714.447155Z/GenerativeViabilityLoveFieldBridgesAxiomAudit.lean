@@ -1,0 +1,5 @@
+import GenerativeViability.LoveFieldBridges
+#print axioms GenerativeViability.l2_stochastic_care_field_capacity_iff
+#print axioms GenerativeViability.l2_assimilation_coarse_defect_vs_plural_refinement
+#print axioms GenerativeViability.l3_intrusive_definition_disturbs_other_vs_commuting_care
+#print axioms GenerativeViability.love_field_cross_layer_periodic_table

@@ -2,6 +2,7 @@ import GenerativeViability.Core
 import ObservationalFidelity
 import FreeEnergyReals
 import ExpectedFreeEnergyReals
+import OperationalSpace.DonskerVaradhan
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Finset.Basic
 import Mathlib.Algebra.BigOperators.Field
@@ -48,6 +49,14 @@ Layer 2 (`L2`) bridge leaf connecting `GenerativeViability.Core` (`L1`) to
      named fixed partitions `O₀ = {p0}|{p1a,p1b}` (drains `4 → 7 → 2 → 0 < 1`) and
      `O_fine = {p0}|{p1a}|{p1b}` (violates at `t = 0`: `5 > 4`), noting that the alternative
      fixed partition `{p0, p1a}|{p1b}` stays viable.
+4. **Continuous Donsker–Varadhan Unification (`θ ∈ (0, ∞]`, additive Core Kernel II bridge):**
+   - `l2Burden_eq_neg_dvObjective_add_iface` & `donskerVaradhan_supersedes_binary_tau_switch`:
+     links `l2Burden` at `τ = 1` to `-OperationalSpace.DonskerVaradhan.dvObjective` at `θ = 1`
+     (exact Bayesian free energy, surprisal, and tilted posterior), links the `τ = 0` minimax
+     (`variational_burden_minimax_at_zero` / `totalBurden`) to the continuous `θ → +∞` limit
+     (`dv_atTop_min_act_recovers_totalBurden`), and exposes the `θ > 0` risk-neutral expectation
+     floor (`expected_le_riskSensitiveValue`), `θ`-monotonicity, and `θ → 0⁺` limit
+     (`tendsto_riskSensitiveValue_zero_right`).
 -/
 
 namespace GenerativeViability
@@ -820,5 +829,114 @@ theorem phase_coupled_fixed_partition_wall :
     exact (Becoming.CoreHelpers.natBle_true_iff _ _).mp
       (Becoming.EndogenousHeadroomDP.extLe_trans (extLe_add_left phasePlant.floor _) hSafe)
   exact ⟨rfl, rfl, rfl, rfl, by decide, rfl, hKernel, rfl, rfl, rfl, hFloorAll⟩
+
+/-! ## 4. Continuous Donsker–Varadhan Unification (`θ ∈ (0, ∞]`) -/
+
+/-- Exact pointwise duality between `l2Burden` at `τ = 1 / θ` with negated observable `-ℓ`
+and `-OperationalSpace.DonskerVaradhan.dvObjective` plus interface draw `ifaceDraw O`. -/
+theorem l2Burden_eq_neg_dvObjective_add_iface {U Act : Type}
+    (S : Finset U) (q π ℓ : U → ℝ) (ifaceDraw : Partition U → Nat) (O : Partition U)
+    (a : Act) (θ : ℝ) :
+    l2Burden S q π (fun u _ => -ℓ u) ifaceDraw O a (1 / θ) =
+      -OperationalSpace.DonskerVaradhan.dvObjective S π ℓ θ q + (ifaceDraw O : ℝ) := by
+  unfold l2Burden OperationalSpace.DonskerVaradhan.dvObjective
+  simp only [mul_neg, Finset.sum_neg_distrib]
+  ring
+
+/-- **Continuous Donsker–Varadhan Unification (`donskerVaradhan_supersedes_binary_tau_switch`):**
+The single-parameter risk-sensitive family `OperationalSpace.DonskerVaradhan` (`θ ∈ (0, ∞]`)
+continuously supersedes the binary `τ ∈ {0, 1}` switch of `l2Burden` on any inhabited fiber
+`F := (fiber xs O b).toFinset` with full-support prior `π`:
+1. **Bayesian Endpoint (`τ = 1` ↔ `θ = 1`):** `l2Burden` at `τ = 1` with `-Real.log ∘ lik`
+   equals `-dvObjective` at `θ = 1` plus `cO` (exact `freeEnergy + cO`), with exact infimum
+   `-riskSensitiveValue (θ = 1) + cO = surprisal + cO` attained at `tiltedLaw (θ = 1) = posterior`.
+2. **Worst-Case Viability Endpoint (`τ = 0` ↔ `θ → +∞`):** the `τ = 0` minimax value of
+   `l2Burden` (`variational_burden_minimax_at_zero`) equals the continuous `θ → +∞` limit of
+   `min_a (riskSensitiveValue + cO)` (`dv_atTop_min_act_recovers_totalBurden`), both recovering
+   exact `L1` `Core.totalBurden`.
+3. **Risk-Neutral Floor & High-Temperature Limit (`θ → 0⁺`):** for every action `a`,
+   `riskSensitiveValue` dominates the prior expectation `∑ u ∈ F, π u * stepDraw u a` for all
+   `θ > 0` (`expected_le_riskSensitiveValue`), increases monotonically in `θ`
+   (`riskSensitiveValue_mono_theta`), and converges to the prior expectation as `θ → 0⁺`
+   (`tendsto_riskSensitiveValue_zero_right`). -/
+theorem donskerVaradhan_supersedes_binary_tau_switch {U Act : Type}
+    [DecidableEq U] [DecidableEq Act]
+    (xs : List U) (acts : List Act) (hActs : acts ≠ [])
+    (stepDraw : U → Act → Nat) (ifaceDraw : Partition U → Nat)
+    (O : Partition U) (b : Nat) (hFibNe : fiber xs O b ≠ [])
+    (π lik q : U → ℝ)
+    (hπ : OperationalSpace.DonskerVaradhan.IsFullSupportPrior (fiber xs O b).toFinset π)
+    (hlik : ∀ u ∈ (fiber xs O b).toFinset, 0 < lik u)
+    (hq : IsDistOn (fiber xs O b).toFinset q)
+    (a₀ : Act) :
+    let F := (fiber xs O b).toFinset
+    let cO : ℝ := (ifaceDraw O : ℝ)
+    let logLik : U → ℝ := fun u => Real.log (lik u)
+    let negLogLik : U → Act → ℝ := fun u _ => -Real.log (lik u)
+    let p : U → ℝ := fun u => π u * lik u
+    let stepLoss : U → Act → ℝ := fun u a => (stepDraw u a : ℝ)
+    let actBurdenZero : Act → ℝ := fun a =>
+      sSup { r : ℝ | ∃ q' : U → ℝ, IsDistOn F q' ∧ r = l2Burden F q' π stepLoss ifaceDraw O a 0 }
+    let actRiskSensitive : ℝ → Act → ℝ := fun θ a =>
+      OperationalSpace.DonskerVaradhan.riskSensitiveValue F π (fun u => stepLoss u a) θ + cO
+    (l2Burden F q π negLogLik ifaceDraw O a₀ 1 =
+        -OperationalSpace.DonskerVaradhan.dvObjective F π logLik 1 q + cO ∧
+      l2Burden F q π negLogLik ifaceDraw O a₀ 1 = freeEnergy F q p + cO ∧
+      -OperationalSpace.DonskerVaradhan.riskSensitiveValue F π logLik 1 =
+        surprisal (∑ u ∈ F, p u) ∧
+      l2Burden F (OperationalSpace.DonskerVaradhan.tiltedLaw F π logLik 1) π negLogLik
+          ifaceDraw O a₀ 1 =
+        -OperationalSpace.DonskerVaradhan.riskSensitiveValue F π logLik 1 + cO ∧
+      (∀ u ∈ F, OperationalSpace.DonskerVaradhan.tiltedLaw F π logLik 1 u = posterior F p u)) ∧
+    (∃ v : Nat,
+      totalBurden xs acts (fun u a => .fin (stepDraw u a)) ifaceDraw O b = .fin v ∧
+      acts.toFinset.inf' (l2ListToFinsetNonempty hActs) actBurdenZero = (v : ℝ) ∧
+      Filter.Tendsto
+        (fun θ => acts.toFinset.inf' (l2ListToFinsetNonempty hActs) (actRiskSensitive θ))
+        Filter.atTop (nhds (v : ℝ))) ∧
+    (∀ (a : Act) {θ : ℝ}, 0 < θ →
+      (∑ u ∈ F, π u * stepLoss u a) ≤
+        OperationalSpace.DonskerVaradhan.riskSensitiveValue F π (fun u => stepLoss u a) θ) ∧
+    (∀ (a : Act) {θ₁ θ₂ : ℝ}, 0 < θ₁ → θ₁ ≤ θ₂ →
+      OperationalSpace.DonskerVaradhan.riskSensitiveValue F π (fun u => stepLoss u a) θ₁ ≤
+        OperationalSpace.DonskerVaradhan.riskSensitiveValue F π (fun u => stepLoss u a) θ₂) ∧
+    (∀ a : Act,
+      Filter.Tendsto
+        (fun θ => OperationalSpace.DonskerVaradhan.riskSensitiveValue F π (fun u => stepLoss u a) θ)
+        (nhdsWithin 0 (Set.Ioi 0))
+        (nhds (∑ u ∈ F, π u * stepLoss u a))) := by
+  intro F cO logLik negLogLik p stepLoss actBurdenZero actRiskSensitive
+  have hPointDv :
+      l2Burden F q π negLogLik ifaceDraw O a₀ 1 =
+        -OperationalSpace.DonskerVaradhan.dvObjective F π logLik 1 q + cO := by
+    simpa [negLogLik, logLik, cO] using
+      l2Burden_eq_neg_dvObjective_add_iface F q π logLik ifaceDraw O a₀ 1
+  have hDvOne := OperationalSpace.DonskerVaradhan.dv_at_one_recovers_freeEnergy F π lik q hπ hlik
+  have hFep := variational_burden_freeEnergy_and_cone_iff F q π lik ifaceDraw O a₀ 0 0
+    hπ.1 (fun u hu => (hlik u hu).le) (fun u hu hz => absurd hz (hlik u hu).ne') hq.1 hq.2
+  have hTiltVal :
+      l2Burden F (OperationalSpace.DonskerVaradhan.tiltedLaw F π logLik 1) π negLogLik
+          ifaceDraw O a₀ 1 =
+        -OperationalSpace.DonskerVaradhan.riskSensitiveValue F π logLik 1 + cO := by
+    have hTiltPt := l2Burden_eq_neg_dvObjective_add_iface F
+      (OperationalSpace.DonskerVaradhan.tiltedLaw F π logLik 1) π logLik ifaceDraw O a₀ 1
+    have hTiltDv := OperationalSpace.DonskerVaradhan.dvObjective_tiltedLaw F π logLik hπ zero_lt_one
+    simpa [negLogLik, logLik, cO, hTiltDv] using hTiltPt
+  obtain ⟨_, v0, hTot0, hInf0⟩ :=
+    variational_burden_minimax_at_zero xs acts hActs stepDraw ifaceDraw O b hFibNe π
+  obtain ⟨v1, hTot1, hLim1⟩ :=
+    OperationalSpace.DonskerVaradhan.dv_atTop_min_act_recovers_totalBurden
+      xs acts hActs stepDraw ifaceDraw O b hFibNe π hπ
+  have hvEq : v0 = v1 := by
+    injection hTot0.symm.trans hTot1
+  subst hvEq
+  refine ⟨⟨hPointDv, hFep.1, hDvOne.2.1, hTiltVal, hDvOne.2.2⟩,
+    ⟨v0, hTot0, hInf0, hLim1⟩,
+    fun a _ hθ =>
+      OperationalSpace.DonskerVaradhan.expected_le_riskSensitiveValue F π (fun u => stepLoss u a) hπ hθ,
+    fun a _ _ hθ₁ hle =>
+      OperationalSpace.DonskerVaradhan.riskSensitiveValue_mono_theta F π (fun u => stepLoss u a) hπ hθ₁ hle,
+    fun a =>
+      OperationalSpace.DonskerVaradhan.tendsto_riskSensitiveValue_zero_right F π (fun u => stepLoss u a) hπ⟩
 
 end GenerativeViability

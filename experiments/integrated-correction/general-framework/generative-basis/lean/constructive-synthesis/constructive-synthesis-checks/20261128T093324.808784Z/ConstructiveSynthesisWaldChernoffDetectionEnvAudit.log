@@ -1,0 +1,150 @@
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.SeqTest.mk.inj	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.treeKL_le_expectedStop_mul_maxActionKL	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.alarmProb_eq_sum_stoppedLeaves.match_1_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.leafWeight	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.leafWeight_eq_zero_of_not_mem._simp_1_3	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.binaryKL_nonneg	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.probeDist1._proof_2	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.zero_maxActionKL_forces_blindness	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.maxActionKL	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.bernWeight_nonneg	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.oneStepProbeTest.eq_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.alarmProb_eq_of_channels_eq	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.alarmProb_succ	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.stoppedLeaves	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.expectedStop_nonneg	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.probeDist0	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.stochastic_competing_clocks_impossibility	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.fairCoin._proof_3	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.activeChannel1.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.bernWeight.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.SeqTest.stop	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.probeDist0._proof_1	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.leafWeight_eq_zero_of_not_mem.match_1_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.alarmProb_eq_of_channels_eq._f	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.reverse_prefix_of_mem_stoppedLeaves	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.actionKL	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.expectedStop_nonneg._f	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.alarmProb_eq_sum_stoppedLeaves._f	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.binaryKL_pos_of_ne	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.maxActionKL_nonneg	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.alarmProb_zero	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.probeDist1._proof_3	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.length_le_of_mem_stoppedLeaves	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.SeqTest._sizeOf_inst	[]	true	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.leafKL.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.expectedStop	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	Becoming.FreeEnergy.divergence.eq_1	[propext, Classical.choice, Quot.sound]	false	false	true
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.expectedStop_eq_sum_stoppedLeaves._proof_1_3	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.actionKL_eq_zero_iff	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.treeKL_succ	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.SeqTest.recOn	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.passiveChannel1	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.fairCoin._proof_2	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.SeqTest.casesOn	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.actionKL_le_maxActionKL	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.alarmProb_le_one	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.reverse_prefix_of_mem_stoppedLeaves._simp_1_4	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.wald_chernoff_lower_bound	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.SeqTest.act	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.ActionAbsCont	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.SeqTest.mk._flat_ctor	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.adaptive_kl_chain_rule._f	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.adaptive_kl_chain_rule	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.leafWeight_nonneg._f	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.binary_kl_dpi	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.alarmProb_eq_sum_stoppedLeaves	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.SeqTest.noConfusionType	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.alarmProb	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.maxActionKL_eq_zero_iff	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.stochastic_competing_clocks_necessary	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.expectedStop_eq_sum_stoppedLeaves.match_1_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.SeqTest.mk.sizeOf_spec	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.length_le_of_mem_stoppedLeaves._proof_1_1	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.alarmProb_one_of_one	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.leafWeight_eq_zero_of_not_mem._f	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.activeChannel1	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.activeChannel0	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.binaryKL_mono_error_bounds	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.binaryKL_mono_left	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.expectedStop_succ	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.active_probe_actionKL_eq	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.leafWeight_succ	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.binaryKL_eq_log_div	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.stoppedLeaves_disjoint	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.sum_bernWeight	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.SeqTest.mk.injEq	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.fairCoin	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.sum_leafWeight_eq_one._f	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.fairCoin._proof_1	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.sum_leafWeight_eq_one.match_1_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.probeDist1	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.probeDist0.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.leafWeight_eq_zero_of_not_mem._simp_1_5	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.leafWeight_nonneg.match_1_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.reverse_prefix_of_mem_stoppedLeaves._f	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.sum_leafWeight_eq_one	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.activeChannel0.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.probeDist1.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.one_sub_alarmProb_eq_sum_stoppedLeaves	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.leafWeight_absCont.match_1_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.alarmProb_nonneg	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.SeqTest._sizeOf_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.SeqTest.mk	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.stoppedLeaves_zero	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.leafWeight_nonneg	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.binaryKL_eq_sub	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.SeqTest.mk.noConfusion	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.leafKL	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.oneStepProbeTest	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.SeqTest.noConfusion	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.SeqTest	[]	false	true	false
+ENV_STRUCT	ConstructiveSynthesis.WaldChernoff.SeqTest	[stop, act, decide]
+ENV_INDUCT	ConstructiveSynthesis.WaldChernoff.SeqTest	[ConstructiveSynthesis.WaldChernoff.SeqTest.mk]
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.alarmProb_zero_of_zero	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.actionKL_nonneg	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.treeKL_le_expectedStop_mul_maxActionKL._f	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.bernWeight	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.leafWeight_step_of_mem	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.log_sum_ineq	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.SeqTest.decide	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.leafWeight_eq_zero_of_not_mem._simp_1_4	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.bernFinDist	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.alarmProb_eq_of_channels_eq.match_1_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.bernFinDist.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.probeDist0._proof_2	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.passive_actionAbsCont	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.passiveChannel0	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.leafWeight_absCont._simp_1_3	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.leafWeight_absCont._simp_1_4	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.expectedStop_nonneg.match_1_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.leafWeight_eq_zero_of_not_mem._simp_1_6	[propext, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.stoppedLeaves_succ	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.expectedStop_eq_sum_stoppedLeaves._f	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.actionKL.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.leafWeight_absCont	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.adaptive_kl_chain_rule.match_1_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.leafKL_le_expectedStop_mul_maxActionKL	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.binaryKL_anti_right	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.treeKL	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.leafWeight_zero	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.SeqTest.rec	[]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.passive_blindness_vs_active_probe_separation	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.fairCoin.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.wald_chernoff_product_bound	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.active_maxActionKL_eq	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.treeKL_le_expectedStop_mul_maxActionKL.match_1_1	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.probeDist1._proof_1	[propext]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.SeqTest.ctorIdx	[]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.active_actionAbsCont	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.reverse_prefix_of_mem_stoppedLeaves._simp_1_3	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.binaryKL	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.binaryKL.eq_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.treeKL_zero	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.reverse_prefix_of_mem_stoppedLeaves.match_1_1	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.expectedStop_zero	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.expectedStop_eq_sum_stoppedLeaves	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.leafWeight_eq_zero_of_not_mem	[propext, Classical.choice, Quot.sound]	false	true	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.leafWeight_absCont._f	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_CONST	ConstructiveSynthesis.WaldChernoff.probeDist0._proof_3	[propext, Classical.choice, Quot.sound]	false	false	false
+ENV_AUDIT_DONE COUNT=147

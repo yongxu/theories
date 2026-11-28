@@ -146,7 +146,12 @@ def Raises (P : Ideals.Preorder S) (favours : R → Prop) (f : S → R → S) : 
   ∀ x g, favours g → P.le x (f x g)
 
 /-- **The rule read is a monotone function of the share alone.** The rule read at a share not lower
-is not lower, whatever rules the two readings meet. -/
+is not lower, whatever rules the two readings meet.
+
+Note: by reflexivity of `P` (`P.refl x`), `ReadsShare P M h` forces `M.le (h x g) (h x g')` and
+`M.le (h x g') (h x g)` for all `g, g'`, so up to `M`-equivalence `h` depends only on the fast
+state `x` (ignoring the prior rule `g`). See `ConstructiveSynthesis.ReflectiveCapture.StatefulReadsShare`
+for the genuinely stateful generalization where `h` retains dependence on the prior rule `g`. -/
 def ReadsShare (P : Ideals.Preorder S) (M : Ideals.Preorder R) (h : S → R → R) : Prop :=
   ∀ x y g g', P.le x y → M.le (h x g) (h y g')
 

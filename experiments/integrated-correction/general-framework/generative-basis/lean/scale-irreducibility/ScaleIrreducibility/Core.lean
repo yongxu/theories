@@ -1,3 +1,4 @@
+import Becoming.Kernel.Modal
 import Becoming.Viability
 import Becoming.DownstreamFirewall
 import Becoming.Optimum
@@ -173,41 +174,24 @@ theorem kernel_projects_of_adversaryLift {X W A B : Type}
   rw [← hProj]
   exact guardReflect w' (hKern w' hWReach)
 
-def ContextEq {C S : Type} (live : C → S → Prop) (s t : S) : Prop :=
-  ∀ c, live c s ↔ live c t
+abbrev ContextEq {C S : Type} (live : C → S → Prop) (s t : S) : Prop :=
+  _root_.Becoming.Kernel.Modal.ContextEq live s t
 
-def ContextDominates {C S : Type} (live : C → S → Prop) (s t : S) : Prop :=
-  ∀ c, live c s → live c t
+abbrev ContextDominates {C S : Type} (live : C → S → Prop) (s t : S) : Prop :=
+  _root_.Becoming.Kernel.Modal.ContextDominates live s t
 
-def ExactSummary {C S Q : Type} (live : C → S → Prop) (q : S → Q) : Prop :=
-  ∃ decode : C → Q → Prop, ∀ c s, decode c (q s) ↔ live c s
+abbrev ExactSummary {C S Q : Type} (live : C → S → Prop) (q : S → Q) : Prop :=
+  _root_.Becoming.Kernel.Modal.ExactSummary live q
 
 theorem contextEq_is_grammar_class {C S : Type} (live : C → S → Prop) :
     «类» (ContextEq live) :=
-  { refl := fun _ _ => ⟨fun h => h, fun h => h⟩
-    symm := fun h c => ⟨fun hc => (h c).mpr hc, fun hc => (h c).mp hc⟩
-    trans := fun h1 h2 c => ⟨fun hc => (h2 c).mp ((h1 c).mp hc), fun hc => (h1 c).mpr ((h2 c).mpr hc)⟩ }
+  _root_.Becoming.Kernel.Modal.contextEq_is_grammar_class live
 
-/-- Pointwise exactness theorem (`0` axioms, no `propext`, `funext`, or `Quot`). -/
+/-- Pointwise exactness theorem (`0` axioms, no `propext`, `funext`, or `Quot`;
+delegated downward to `Becoming.Kernel.Modal.exactSummary_iff_fibers`). -/
 theorem exactSummary_iff_fibers {C S Q : Type} (live : C → S → Prop) (q : S → Q) :
-    ExactSummary live q ↔ ∀ s t, q s = q t → ContextEq live s t := by
-  refine ⟨?_, ?_⟩
-  · rintro ⟨decode, hDec⟩ s t hEq c
-    refine ⟨fun hs => ?_, fun ht => ?_⟩
-    · have h1 := (hDec c s).mpr hs
-      rw [hEq] at h1
-      exact (hDec c t).mp h1
-    · have h1 := (hDec c t).mpr ht
-      rw [← hEq] at h1
-      exact (hDec c s).mp h1
-  · intro hFib
-    refine ⟨fun c z => ∃ s, q s = z ∧ live c s, ?_⟩
-    intro c s
-    refine ⟨?_, ?_⟩
-    · rintro ⟨s', hEq, hLive⟩
-      exact (hFib s' s hEq c).mp hLive
-    · intro hs
-      exact ⟨s, rfl, hs⟩
+    ExactSummary live q ↔ ∀ s t, q s = q t → ContextEq live s t :=
+  _root_.Becoming.Kernel.Modal.exactSummary_iff_fibers live q
 
 theorem nonExact_gives_fiberSplit {C S Q : Type} (live : C → S → Prop) (q : S → Q)
     {s t : S} {c : C} (hEq : q s = q t) (hs : live c s) (hnt : ¬ live c t) :

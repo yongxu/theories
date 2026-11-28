@@ -1,0 +1,125 @@
+@Becoming.Kernel.Enriched.iterMap_succ_apply : ∀ {S : Type u_1} (g : S → S) (n : Nat) (x : S),
+  Becoming.Kernel.Enriched.iterMap g (n + 1) x = g (Becoming.Kernel.Enriched.iterMap g n x)
+@Becoming.Kernel.Enriched.iterMap_mono : ∀ {V : Type u_1} (M : Becoming.Kernel.DissipativeOpen.OrderedScale V)
+  {g : V → V},
+  (∀ {a b : V}, M.le a b → M.le (g a) (g b)) →
+    ∀ (n : Nat) {x y : V},
+      M.le x y → M.le (Becoming.Kernel.Enriched.iterMap g n x) (Becoming.Kernel.Enriched.iterMap g n y)
+@Becoming.Kernel.Enriched.iterMap_le_of_absorb : ∀ {V : Type u_1} (M : Becoming.Kernel.DissipativeOpen.OrderedScale V)
+  {g : V → V} {Δ : V},
+  (∀ {a : V}, M.le a Δ → M.le (g a) Δ) → ∀ (n : Nat) {r : V}, M.le r Δ → M.le (Becoming.Kernel.Enriched.iterMap g n r) Δ
+@Becoming.Kernel.Enriched.dpi_scale_id : ∀ {V : Type u_1} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
+  {S : Type u_2} (dS : Becoming.Kernel.Enriched.QuasiDist M S),
+  Becoming.Kernel.Enriched.IsScaleDPI dS dS (Becoming.Kernel.Modal.AdmissibleMap.id S)
+@Becoming.Kernel.Enriched.dpi_scale_comp : ∀ {V : Type u_1} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
+  {S : Type u_2} {T : Type u_3} {W : Type u_4} {dS : Becoming.Kernel.Enriched.QuasiDist M S}
+  {dT : Becoming.Kernel.Enriched.QuasiDist M T} {dW : Becoming.Kernel.Enriched.QuasiDist M W}
+  {g : Becoming.Kernel.Modal.AdmissibleMap T W} {f : Becoming.Kernel.Modal.AdmissibleMap S T},
+  Becoming.Kernel.Enriched.IsScaleDPI dT dW g →
+    Becoming.Kernel.Enriched.IsScaleDPI dS dT f → Becoming.Kernel.Enriched.IsScaleDPI dS dW (g.comp f)
+@Becoming.Kernel.Enriched.dpi_scale_iter : ∀ {V : Type u_1} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
+  {S : Type u_2} {dS : Becoming.Kernel.Enriched.QuasiDist M S} {f : Becoming.Kernel.Modal.AdmissibleMap S S},
+  Becoming.Kernel.Enriched.IsScaleDPI dS dS f →
+    ∀ (n : Nat) (x y : S),
+      M.le (dS.d (Becoming.Kernel.Enriched.iterMap f.apply n x) (Becoming.Kernel.Enriched.iterMap f.apply n y))
+        (dS.d x y)
+@Becoming.Kernel.Enriched.BoundaryCone.closed : ∀ {V : Type u_1} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
+  {S : Type u_2} {A : Type u_3} (B : Becoming.Kernel.Enriched.BoundaryCone M S A),
+  Becoming.Kernel.Modal.Closed (Becoming.Kernel.Modal.procStepRel B.proc) B.coneSet
+@Becoming.Kernel.Enriched.BoundaryCone.postFixed : ∀ {V : Type u_1} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
+  {S : Type u_2} {A : Type u_3} (B : Becoming.Kernel.Enriched.BoundaryCone M S A),
+  Becoming.Kernel.Modal.PostFixed (Becoming.Kernel.Modal.guardBoxOp (Becoming.Kernel.Modal.procStepRel B.proc) B.viable)
+    B.coneSet
+@Becoming.Kernel.Enriched.BoundaryCone.certifies_gfp : ∀ {V : Type u_1}
+  {M : Becoming.Kernel.DissipativeOpen.OrderedScale V} {S : Type u_2} {A : Type u_3}
+  (B : Becoming.Kernel.Enriched.BoundaryCone M S A) {s : S},
+  B.coneSet s →
+    Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.guardBoxOp (Becoming.Kernel.Modal.procStepRel B.proc) B.viable) s
+@Becoming.Kernel.Enriched.ScaleTube.closed : ∀ {V : Type u_1} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
+  {S : Type u_2} (T : Becoming.Kernel.Enriched.ScaleTube M S),
+  Becoming.Kernel.Modal.Closed (Becoming.Kernel.Modal.procStepRel T.detProc) T.tubeSet
+@Becoming.Kernel.Enriched.ScaleTube.certifies_gfp : ∀ {V : Type u_1}
+  {M : Becoming.Kernel.DissipativeOpen.OrderedScale V} {S : Type u_2} (T : Becoming.Kernel.Enriched.ScaleTube M S)
+  {s : S},
+  T.tubeSet s →
+    Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.guardBoxOp (Becoming.Kernel.Modal.procStepRel T.detProc) T.viable)
+      s
+@Becoming.Kernel.Enriched.ScaleTube.iter_stays_in_tube : ∀ {V : Type u_1}
+  {M : Becoming.Kernel.DissipativeOpen.OrderedScale V} {S : Type u_2} (T : Becoming.Kernel.Enriched.ScaleTube M S)
+  (n : Nat) {s : S}, T.tubeSet s → T.tubeSet (Becoming.Kernel.Enriched.iterMap T.step n s)
+@Becoming.Kernel.Enriched.ScaleTube.iter_viable : ∀ {V : Type u_1} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
+  {S : Type u_2} (T : Becoming.Kernel.Enriched.ScaleTube M S) (n : Nat) {s : S},
+  T.tubeSet s → T.viable (Becoming.Kernel.Enriched.iterMap T.step n s)
+@Becoming.Kernel.Enriched.VSimulation.trace_sim : ∀ {V : Type u_1} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
+  {S : Type u_2} {A : Type u_3} {Q : Type u_4} {B : Type u_5} {P : Generative.Process S A} {R : Generative.Process Q B}
+  (sim : Becoming.Kernel.Enriched.VSimulation M P R) {s s' : S} {as : List A} {q : Q} {r : V},
+  Generative.Trace P s as s' →
+    sim.near s q r →
+      ∃ bs q',
+        bs.length = as.length ∧
+          Generative.Trace R q bs q' ∧ sim.near s' q' (Becoming.Kernel.Enriched.iterMap sim.gain as.length r)
+@Becoming.Kernel.Enriched.VSimulation.absorb_step : ∀ {V : Type u_1}
+  {M : Becoming.Kernel.DissipativeOpen.OrderedScale V} {S : Type u_2} {A : Type u_3} {Q : Type u_4} {B : Type u_5}
+  {P : Generative.Process S A} {R : Generative.Process Q B} (sim : Becoming.Kernel.Enriched.VSimulation M P R)
+  {radius : V},
+  (∀ {r : V}, M.le r radius → M.le (sim.gain r) radius) →
+    ∀ {s : S} {a : A} {s' : S} {q : Q},
+      P.step s a s' → sim.near s q radius → ∃ b q', R.step q b q' ∧ sim.near s' q' radius
+@Becoming.Kernel.Enriched.VSimulation.absorbing_closed : ∀ {V : Type u_1}
+  {M : Becoming.Kernel.DissipativeOpen.OrderedScale V} {S : Type u_2} {A : Type u_3} {Q : Type u_4} {B : Type u_5}
+  {P : Generative.Process S A} {R : Generative.Process Q B} (sim : Becoming.Kernel.Enriched.VSimulation M P R)
+  {radius : V},
+  (∀ {r : V}, M.le r radius → M.le (sim.gain r) radius) →
+    ∀ {K : Q → Prop},
+      Becoming.Kernel.Modal.Closed (Becoming.Kernel.Modal.procStepRel R) K →
+        Becoming.Kernel.Modal.Closed (Becoming.Kernel.Modal.procStepRel P) fun s => ∃ q, K q ∧ sim.near s q radius
+@Becoming.Kernel.Enriched.VSimulation.absorbing_radius_transfer : ∀ {V : Type u_1}
+  {M : Becoming.Kernel.DissipativeOpen.OrderedScale V} {S : Type u_2} {A : Type u_3} {Q : Type u_4} {B : Type u_5}
+  {P : Generative.Process S A} {R : Generative.Process Q B} (sim : Becoming.Kernel.Enriched.VSimulation M P R)
+  {radius : V},
+  (∀ {r : V}, M.le r radius → M.le (sim.gain r) radius) →
+    ∀ {guardS : S → Prop} {guardQ : Q → Prop},
+      (∀ (s : S) (q : Q), guardQ q → sim.near s q radius → guardS s) →
+        ∀ {s : S} {q : Q} {r₀ : V},
+          Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.guardBoxOp (Becoming.Kernel.Modal.procStepRel R) guardQ) q →
+            sim.near s q r₀ →
+              M.le r₀ radius →
+                Becoming.Kernel.Modal.Gfp
+                    (Becoming.Kernel.Modal.guardBoxOp (Becoming.Kernel.Modal.procStepRel P) guardS) s ∧
+                  ∀ (s' : S), (∃ as, Generative.Trace P s as s') → guardS s'
+@Becoming.Kernel.Enriched.total_refutes_crossed_relations : ∀ {C : Type u_1} {S : Type u_2} (live : C → S → Prop)
+  (le : S → S → Prop),
+  (∀ (x y : S), le x y ∨ le y x) →
+    ∀ {c d : C} {a b : S},
+      live c a → ¬live c b → live d b → ¬live d a → ¬∀ (x y : S), le x y → ∀ (ctx : C), live ctx x → live ctx y
+@Becoming.Kernel.Enriched.total_safe_iff_nested : ∀ {C : Type u_1} {S : Type u_2} (live : C → S → Prop),
+  (∃ P, Becoming.Kernel.Enriched.SafeOrder live P.le) ↔ Becoming.Kernel.Enriched.NestedProfiles live
+@Becoming.Kernel.Enriched.monotone_scalar_collapse : ∀ {α : Type u_1} {V : Type u_2}
+  (P : Becoming.Kernel.Enriched.TotalPreorder V) (Viab : α → α → Prop) {a b : α},
+  Viab a b →
+    ¬Viab a a →
+      ¬Viab b b →
+        ∀ (J : α → V) (Cert : V → V → Prop),
+          Becoming.Kernel.Enriched.UpwardClosed P Cert →
+            ¬((∀ (x y : α), Viab x y → Cert (J x) (J y)) ∧ ∀ (x y : α), Cert (J x) (J y) → Viab x y)
+@Becoming.Kernel.Enriched.monotone_aggregator_clone_dominates : ∀ {α : Type u_1} {V : Type u_2} {W : Type u_3}
+  (P : Becoming.Kernel.Enriched.TotalPreorder V) (Q : Becoming.Kernel.Enriched.Preorder W) (G : V → V → W),
+  (∀ (x1 x2 y1 y2 : V), P.le x1 x2 → P.le y1 y2 → Q.le (G x1 y1) (G x2 y2)) →
+    ∀ (J : α → V) (a b : α), Q.le (G (J a) (J b)) (G (J a) (J a)) ∨ Q.le (G (J a) (J b)) (G (J b) (J b))
+Becoming.Kernel.Enriched.monotone_chain_stabilizes_within : ∀ (f : Nat → Nat) (N : Nat),
+  (∀ (k : Nat), f k ≤ f (k + 1)) →
+    (∀ (k : Nat), f k ≤ N) → ∀ (s j : Nat), N - f j ≤ s → ∃ k, k ≤ j + s ∧ f k = f (k + 1)
+@Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_within_slack : ∀ {N : Nat}
+  (C : Becoming.Kernel.Enriched.BoundedRankChain N), ∃ k, k ≤ N - C.rank 0 ∧ C.rank k = C.rank (k + 1)
+@Becoming.Kernel.Enriched.BoundedRankChain.stabilizes : ∀ {N : Nat} (C : Becoming.Kernel.Enriched.BoundedRankChain N),
+  ∃ k, k ≤ N ∧ C.rank k = C.rank (k + 1)
+@Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_pred : ∀ {N : Nat}
+  (C : Becoming.Kernel.Enriched.BoundedRankChain N), 1 ≤ C.rank 0 → ∃ k, k ≤ N - 1 ∧ C.rank k = C.rank (k + 1)
+@Becoming.Kernel.Enriched.BoundedRankChain.strict_ascent_lower_bound : ∀ {N : Nat}
+  (C : Becoming.Kernel.Enriched.BoundedRankChain N) (L : Nat),
+  (∀ (k : Nat), k < L → C.rank k < C.rank (k + 1)) → C.rank 0 + L ≤ C.rank L
+@Becoming.Kernel.Enriched.BoundedRankChain.strict_ascent_length_le : ∀ {N : Nat}
+  (C : Becoming.Kernel.Enriched.BoundedRankChain N) {L : Nat}, (∀ (k : Nat), k < L → C.rank k < C.rank (k + 1)) → L ≤ N
+Becoming.Kernel.Enriched.antitone_le_zero : ∀ (f : Nat → Nat), (∀ (k : Nat), f (k + 1) ≤ f k) → ∀ (k : Nat), f k ≤ f 0
+Becoming.Kernel.Enriched.antitone_chain_stabilizes : ∀ (f : Nat → Nat),
+  (∀ (k : Nat), f (k + 1) ≤ f k) → ∃ k, k ≤ f 0 ∧ f (k + 1) = f k

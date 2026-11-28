@@ -1,0 +1,313 @@
+@ConstructiveSynthesis.WaldChernoff.actionKL_nonneg : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs),
+  ConstructiveSynthesis.WaldChernoff.ActionAbsCont P₁ P₀ →
+    ∀ (a : Act), 0 ≤ ConstructiveSynthesis.WaldChernoff.actionKL P₁ P₀ a
+@ConstructiveSynthesis.WaldChernoff.actionKL_eq_zero_iff : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs),
+  ConstructiveSynthesis.WaldChernoff.ActionAbsCont P₁ P₀ →
+    ∀ (a : Act), ConstructiveSynthesis.WaldChernoff.actionKL P₁ P₀ a = 0 ↔ P₁ a = P₀ a
+@ConstructiveSynthesis.WaldChernoff.actionKL_le_maxActionKL : ∀ {Act Obs : Type} [inst : Fintype Act]
+  [inst_1 : Nonempty Act] [inst_2 : Fintype Obs] (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs) (a : Act),
+  ConstructiveSynthesis.WaldChernoff.actionKL P₁ P₀ a ≤ ConstructiveSynthesis.WaldChernoff.maxActionKL P₁ P₀
+@ConstructiveSynthesis.WaldChernoff.maxActionKL_nonneg : ∀ {Act Obs : Type} [inst : Fintype Act] [inst_1 : Nonempty Act]
+  [inst_2 : Fintype Obs] (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs),
+  ConstructiveSynthesis.WaldChernoff.ActionAbsCont P₁ P₀ → 0 ≤ ConstructiveSynthesis.WaldChernoff.maxActionKL P₁ P₀
+@ConstructiveSynthesis.WaldChernoff.maxActionKL_eq_zero_iff : ∀ {Act Obs : Type} [inst : Fintype Act]
+  [inst_1 : Nonempty Act] [inst_2 : Fintype Obs] (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs),
+  ConstructiveSynthesis.WaldChernoff.ActionAbsCont P₁ P₀ →
+    (ConstructiveSynthesis.WaldChernoff.maxActionKL P₁ P₀ = 0 ↔ ∀ (a : Act), P₁ a = P₀ a)
+@ConstructiveSynthesis.WaldChernoff.bernWeight_nonneg : ∀ {p : ℝ},
+  0 ≤ p → p ≤ 1 → ∀ (b : Bool), 0 ≤ ConstructiveSynthesis.WaldChernoff.bernWeight p b
+ConstructiveSynthesis.WaldChernoff.sum_bernWeight : ∀ (p : ℝ),
+  ∑ b, ConstructiveSynthesis.WaldChernoff.bernWeight p b = 1
+ConstructiveSynthesis.WaldChernoff.binaryKL_eq_sub : ∀ (p q : ℝ),
+  ConstructiveSynthesis.WaldChernoff.binaryKL p q =
+    p * (Real.log p - Real.log q) + (1 - p) * (Real.log (1 - p) - Real.log (1 - q))
+@ConstructiveSynthesis.WaldChernoff.binaryKL_eq_log_div : ∀ {p q : ℝ},
+  (q = 0 → p = 0) →
+    (q = 1 → p = 1) →
+      ConstructiveSynthesis.WaldChernoff.binaryKL p q = p * Real.log (p / q) + (1 - p) * Real.log ((1 - p) / (1 - q))
+@ConstructiveSynthesis.WaldChernoff.binaryKL_nonneg : ∀ {p q : ℝ},
+  0 ≤ p →
+    p ≤ 1 → 0 ≤ q → q ≤ 1 → (q = 0 → p = 0) → (q = 1 → p = 1) → 0 ≤ ConstructiveSynthesis.WaldChernoff.binaryKL p q
+@ConstructiveSynthesis.WaldChernoff.binaryKL_pos_of_ne : ∀ {p q : ℝ},
+  0 ≤ p → p ≤ 1 → 0 < q → q < 1 → p ≠ q → 0 < ConstructiveSynthesis.WaldChernoff.binaryKL p q
+@ConstructiveSynthesis.WaldChernoff.binaryKL_anti_right : ∀ {p q₁ q₂ : ℝ},
+  0 < q₁ →
+    q₁ ≤ q₂ →
+      q₂ ≤ p →
+        p ≤ 1 → ConstructiveSynthesis.WaldChernoff.binaryKL p q₂ ≤ ConstructiveSynthesis.WaldChernoff.binaryKL p q₁
+@ConstructiveSynthesis.WaldChernoff.binaryKL_mono_left : ∀ {p₁ p₂ q : ℝ},
+  0 < q →
+    q ≤ p₁ →
+      p₁ ≤ p₂ →
+        p₂ ≤ 1 → ConstructiveSynthesis.WaldChernoff.binaryKL p₁ q ≤ ConstructiveSynthesis.WaldChernoff.binaryKL p₂ q
+@ConstructiveSynthesis.WaldChernoff.binaryKL_mono_error_bounds : ∀ {α β αBar βBar : ℝ},
+  0 ≤ α →
+    α ≤ αBar →
+      0 ≤ β →
+        β ≤ βBar →
+          αBar + βBar ≤ 1 →
+            (α = 0 → 1 - β = 0) →
+              ConstructiveSynthesis.WaldChernoff.binaryKL (1 - βBar) αBar ≤
+                ConstructiveSynthesis.WaldChernoff.binaryKL (1 - β) α
+@ConstructiveSynthesis.WaldChernoff.stoppedLeaves_zero : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (h : List Obs),
+  ConstructiveSynthesis.WaldChernoff.stoppedLeaves test h 0 = {h}
+@ConstructiveSynthesis.WaldChernoff.stoppedLeaves_succ : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (h : List Obs) (n : ℕ),
+  ConstructiveSynthesis.WaldChernoff.stoppedLeaves test h (n + 1) =
+    if test.stop h = true then {h}
+    else Finset.univ.biUnion fun o => ConstructiveSynthesis.WaldChernoff.stoppedLeaves test (o :: h) n
+@ConstructiveSynthesis.WaldChernoff.reverse_prefix_of_mem_stoppedLeaves : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (n : ℕ) (h leaf : List Obs),
+  leaf ∈ ConstructiveSynthesis.WaldChernoff.stoppedLeaves test h n → ∃ ext, h.reverse ++ ext = leaf.reverse
+@ConstructiveSynthesis.WaldChernoff.length_le_of_mem_stoppedLeaves : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) {n : ℕ} {h leaf : List Obs},
+  leaf ∈ ConstructiveSynthesis.WaldChernoff.stoppedLeaves test h n → h.length ≤ leaf.length
+@ConstructiveSynthesis.WaldChernoff.stoppedLeaves_disjoint : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (h : List Obs) (n : ℕ) {o₁ o₂ : Obs},
+  o₁ ≠ o₂ →
+    Disjoint (ConstructiveSynthesis.WaldChernoff.stoppedLeaves test (o₁ :: h) n)
+      (ConstructiveSynthesis.WaldChernoff.stoppedLeaves test (o₂ :: h) n)
+@ConstructiveSynthesis.WaldChernoff.leafWeight_zero : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P : Act → ObservationalFidelity.FinDist Obs) (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs)
+  (h leaf : List Obs), ConstructiveSynthesis.WaldChernoff.leafWeight P test h 0 leaf = if leaf = h then 1 else 0
+@ConstructiveSynthesis.WaldChernoff.leafWeight_succ : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P : Act → ObservationalFidelity.FinDist Obs) (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs)
+  (h : List Obs) (n : ℕ) (leaf : List Obs),
+  ConstructiveSynthesis.WaldChernoff.leafWeight P test h (n + 1) leaf =
+    if test.stop h = true then if leaf = h then 1 else 0
+    else ∑ o, (P (test.act h)).w o * ConstructiveSynthesis.WaldChernoff.leafWeight P test (o :: h) n leaf
+@ConstructiveSynthesis.WaldChernoff.leafWeight_eq_zero_of_not_mem : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P : Act → ObservationalFidelity.FinDist Obs) (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (n : ℕ)
+  (h leaf : List Obs),
+  leaf ∉ ConstructiveSynthesis.WaldChernoff.stoppedLeaves test h n →
+    ConstructiveSynthesis.WaldChernoff.leafWeight P test h n leaf = 0
+@ConstructiveSynthesis.WaldChernoff.leafWeight_nonneg : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P : Act → ObservationalFidelity.FinDist Obs) (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (n : ℕ)
+  (h leaf : List Obs), 0 ≤ ConstructiveSynthesis.WaldChernoff.leafWeight P test h n leaf
+@ConstructiveSynthesis.WaldChernoff.leafWeight_step_of_mem : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P : Act → ObservationalFidelity.FinDist Obs) (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs)
+  {h leaf : List Obs} {n : ℕ} {o : Obs},
+  test.stop h = false →
+    leaf ∈ ConstructiveSynthesis.WaldChernoff.stoppedLeaves test (o :: h) n →
+      ConstructiveSynthesis.WaldChernoff.leafWeight P test h (n + 1) leaf =
+        (P (test.act h)).w o * ConstructiveSynthesis.WaldChernoff.leafWeight P test (o :: h) n leaf
+@ConstructiveSynthesis.WaldChernoff.sum_leafWeight_eq_one : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P : Act → ObservationalFidelity.FinDist Obs) (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (n : ℕ)
+  (h : List Obs),
+  ∑ leaf ∈ ConstructiveSynthesis.WaldChernoff.stoppedLeaves test h n,
+      ConstructiveSynthesis.WaldChernoff.leafWeight P test h n leaf =
+    1
+@ConstructiveSynthesis.WaldChernoff.leafWeight_absCont : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs),
+  ConstructiveSynthesis.WaldChernoff.ActionAbsCont P₁ P₀ →
+    ∀ (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (n : ℕ) (h leaf : List Obs),
+      ConstructiveSynthesis.WaldChernoff.leafWeight P₀ test h n leaf = 0 →
+        ConstructiveSynthesis.WaldChernoff.leafWeight P₁ test h n leaf = 0
+@ConstructiveSynthesis.WaldChernoff.alarmProb_zero : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P : Act → ObservationalFidelity.FinDist Obs) (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs)
+  (h : List Obs), ConstructiveSynthesis.WaldChernoff.alarmProb P test h 0 = if test.decide h = true then 1 else 0
+@ConstructiveSynthesis.WaldChernoff.alarmProb_succ : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P : Act → ObservationalFidelity.FinDist Obs) (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs)
+  (h : List Obs) (n : ℕ),
+  ConstructiveSynthesis.WaldChernoff.alarmProb P test h (n + 1) =
+    if test.stop h = true then if test.decide h = true then 1 else 0
+    else ∑ o, (P (test.act h)).w o * ConstructiveSynthesis.WaldChernoff.alarmProb P test (o :: h) n
+@ConstructiveSynthesis.WaldChernoff.alarmProb_eq_sum_stoppedLeaves : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P : Act → ObservationalFidelity.FinDist Obs) (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (n : ℕ)
+  (h : List Obs),
+  ConstructiveSynthesis.WaldChernoff.alarmProb P test h n =
+    ∑ leaf ∈ ConstructiveSynthesis.WaldChernoff.stoppedLeaves test h n,
+      if test.decide leaf = true then ConstructiveSynthesis.WaldChernoff.leafWeight P test h n leaf else 0
+@ConstructiveSynthesis.WaldChernoff.one_sub_alarmProb_eq_sum_stoppedLeaves : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P : Act → ObservationalFidelity.FinDist Obs) (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs)
+  (h : List Obs) (n : ℕ),
+  1 - ConstructiveSynthesis.WaldChernoff.alarmProb P test h n =
+    ∑ leaf ∈ ConstructiveSynthesis.WaldChernoff.stoppedLeaves test h n,
+      if test.decide leaf = false then ConstructiveSynthesis.WaldChernoff.leafWeight P test h n leaf else 0
+@ConstructiveSynthesis.WaldChernoff.alarmProb_nonneg : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P : Act → ObservationalFidelity.FinDist Obs) (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs)
+  (h : List Obs) (n : ℕ), 0 ≤ ConstructiveSynthesis.WaldChernoff.alarmProb P test h n
+@ConstructiveSynthesis.WaldChernoff.alarmProb_le_one : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P : Act → ObservationalFidelity.FinDist Obs) (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs)
+  (h : List Obs) (n : ℕ), ConstructiveSynthesis.WaldChernoff.alarmProb P test h n ≤ 1
+@ConstructiveSynthesis.WaldChernoff.alarmProb_zero_of_zero : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs),
+  ConstructiveSynthesis.WaldChernoff.ActionAbsCont P₁ P₀ →
+    ∀ (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (h : List Obs) (n : ℕ),
+      ConstructiveSynthesis.WaldChernoff.alarmProb P₀ test h n = 0 →
+        ConstructiveSynthesis.WaldChernoff.alarmProb P₁ test h n = 0
+@ConstructiveSynthesis.WaldChernoff.alarmProb_one_of_one : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs),
+  ConstructiveSynthesis.WaldChernoff.ActionAbsCont P₁ P₀ →
+    ∀ (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (h : List Obs) (n : ℕ),
+      ConstructiveSynthesis.WaldChernoff.alarmProb P₀ test h n = 1 →
+        ConstructiveSynthesis.WaldChernoff.alarmProb P₁ test h n = 1
+@ConstructiveSynthesis.WaldChernoff.expectedStop_zero : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P : Act → ObservationalFidelity.FinDist Obs) (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs)
+  (h : List Obs), ConstructiveSynthesis.WaldChernoff.expectedStop P test h 0 = 0
+@ConstructiveSynthesis.WaldChernoff.expectedStop_succ : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P : Act → ObservationalFidelity.FinDist Obs) (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs)
+  (h : List Obs) (n : ℕ),
+  ConstructiveSynthesis.WaldChernoff.expectedStop P test h (n + 1) =
+    if test.stop h = true then 0
+    else 1 + ∑ o, (P (test.act h)).w o * ConstructiveSynthesis.WaldChernoff.expectedStop P test (o :: h) n
+@ConstructiveSynthesis.WaldChernoff.expectedStop_nonneg : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P : Act → ObservationalFidelity.FinDist Obs) (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (n : ℕ)
+  (h : List Obs), 0 ≤ ConstructiveSynthesis.WaldChernoff.expectedStop P test h n
+@ConstructiveSynthesis.WaldChernoff.expectedStop_eq_sum_stoppedLeaves : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P : Act → ObservationalFidelity.FinDist Obs) (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (n : ℕ)
+  (h : List Obs),
+  ConstructiveSynthesis.WaldChernoff.expectedStop P test h n =
+    ∑ leaf ∈ ConstructiveSynthesis.WaldChernoff.stoppedLeaves test h n,
+      ↑(leaf.length - h.length) * ConstructiveSynthesis.WaldChernoff.leafWeight P test h n leaf
+@ConstructiveSynthesis.WaldChernoff.treeKL_zero : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs) (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs)
+  (h : List Obs), ConstructiveSynthesis.WaldChernoff.treeKL P₁ P₀ test h 0 = 0
+@ConstructiveSynthesis.WaldChernoff.treeKL_succ : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs) (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs)
+  (h : List Obs) (n : ℕ),
+  ConstructiveSynthesis.WaldChernoff.treeKL P₁ P₀ test h (n + 1) =
+    if test.stop h = true then 0
+    else
+      ConstructiveSynthesis.WaldChernoff.actionKL P₁ P₀ (test.act h) +
+        ∑ o, (P₁ (test.act h)).w o * ConstructiveSynthesis.WaldChernoff.treeKL P₁ P₀ test (o :: h) n
+@ConstructiveSynthesis.WaldChernoff.adaptive_kl_chain_rule : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs),
+  ConstructiveSynthesis.WaldChernoff.ActionAbsCont P₁ P₀ →
+    ∀ (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (n : ℕ) (h : List Obs),
+      ConstructiveSynthesis.WaldChernoff.leafKL P₁ P₀ test h n =
+        ConstructiveSynthesis.WaldChernoff.treeKL P₁ P₀ test h n
+@ConstructiveSynthesis.WaldChernoff.treeKL_le_expectedStop_mul_maxActionKL : ∀ {Act Obs : Type} [inst : Fintype Act]
+  [inst_1 : Nonempty Act] [inst_2 : Fintype Obs] (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs)
+  (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (n : ℕ) (h : List Obs),
+  ConstructiveSynthesis.WaldChernoff.treeKL P₁ P₀ test h n ≤
+    ConstructiveSynthesis.WaldChernoff.expectedStop P₁ test h n * ConstructiveSynthesis.WaldChernoff.maxActionKL P₁ P₀
+@ConstructiveSynthesis.WaldChernoff.leafKL_le_expectedStop_mul_maxActionKL : ∀ {Act Obs : Type} [inst : Fintype Act]
+  [inst_1 : Nonempty Act] [inst_2 : Fintype Obs] (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs),
+  ConstructiveSynthesis.WaldChernoff.ActionAbsCont P₁ P₀ →
+    ∀ (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (h : List Obs) (n : ℕ),
+      ConstructiveSynthesis.WaldChernoff.leafKL P₁ P₀ test h n ≤
+        ConstructiveSynthesis.WaldChernoff.expectedStop P₁ test h n *
+          ConstructiveSynthesis.WaldChernoff.maxActionKL P₁ P₀
+@ConstructiveSynthesis.WaldChernoff.log_sum_ineq : ∀ {ι : Type u_1} (s : Finset ι) (q p : ι → ℝ),
+  (∀ i ∈ s, 0 ≤ q i) →
+    (∀ i ∈ s, 0 ≤ p i) →
+      (∀ i ∈ s, p i = 0 → q i = 0) →
+        (∑ i ∈ s, q i) * (Real.log (∑ i ∈ s, q i) - Real.log (∑ i ∈ s, p i)) ≤
+          ∑ i ∈ s, q i * (Real.log (q i) - Real.log (p i))
+@ConstructiveSynthesis.WaldChernoff.binary_kl_dpi : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs),
+  ConstructiveSynthesis.WaldChernoff.ActionAbsCont P₁ P₀ →
+    ∀ (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (h : List Obs) (n : ℕ),
+      ConstructiveSynthesis.WaldChernoff.binaryKL (ConstructiveSynthesis.WaldChernoff.alarmProb P₁ test h n)
+          (ConstructiveSynthesis.WaldChernoff.alarmProb P₀ test h n) ≤
+        ConstructiveSynthesis.WaldChernoff.leafKL P₁ P₀ test h n
+@ConstructiveSynthesis.WaldChernoff.wald_chernoff_product_bound : ∀ {Act Obs : Type} [inst : Fintype Act]
+  [inst_1 : Nonempty Act] [inst_2 : Fintype Obs] (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs),
+  ConstructiveSynthesis.WaldChernoff.ActionAbsCont P₁ P₀ →
+    ∀ (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (T : ℕ),
+      ConstructiveSynthesis.WaldChernoff.binaryKL (1 - (1 - ConstructiveSynthesis.WaldChernoff.alarmProb P₁ test [] T))
+            (ConstructiveSynthesis.WaldChernoff.alarmProb P₀ test [] T) ≤
+          ConstructiveSynthesis.WaldChernoff.treeKL P₁ P₀ test [] T ∧
+        ConstructiveSynthesis.WaldChernoff.treeKL P₁ P₀ test [] T ≤
+          ConstructiveSynthesis.WaldChernoff.expectedStop P₁ test [] T *
+            ConstructiveSynthesis.WaldChernoff.maxActionKL P₁ P₀
+@ConstructiveSynthesis.WaldChernoff.wald_chernoff_lower_bound : ∀ {Act Obs : Type} [inst : Fintype Act]
+  [inst_1 : Nonempty Act] [inst_2 : Fintype Obs] (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs),
+  ConstructiveSynthesis.WaldChernoff.ActionAbsCont P₁ P₀ →
+    ∀ (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (T : ℕ) {αBar βBar : ℝ},
+      ConstructiveSynthesis.WaldChernoff.alarmProb P₀ test [] T ≤ αBar →
+        1 - ConstructiveSynthesis.WaldChernoff.alarmProb P₁ test [] T ≤ βBar →
+          αBar + βBar ≤ 1 →
+            0 < ConstructiveSynthesis.WaldChernoff.maxActionKL P₁ P₀ →
+              ConstructiveSynthesis.WaldChernoff.binaryKL (1 - βBar) αBar /
+                  ConstructiveSynthesis.WaldChernoff.maxActionKL P₁ P₀ ≤
+                ConstructiveSynthesis.WaldChernoff.expectedStop P₁ test [] T
+@ConstructiveSynthesis.WaldChernoff.alarmProb_eq_of_channels_eq : ∀ {Act Obs : Type} [inst : Fintype Obs]
+  (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs),
+  (∀ (a : Act), P₁ a = P₀ a) →
+    ∀ (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (n : ℕ) (h : List Obs),
+      ConstructiveSynthesis.WaldChernoff.alarmProb P₀ test h n =
+        ConstructiveSynthesis.WaldChernoff.alarmProb P₁ test h n
+@ConstructiveSynthesis.WaldChernoff.zero_maxActionKL_forces_blindness : ∀ {Act Obs : Type} [inst : Fintype Act]
+  [inst_1 : Nonempty Act] [inst_2 : Fintype Obs] (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs),
+  ConstructiveSynthesis.WaldChernoff.ActionAbsCont P₁ P₀ →
+    ConstructiveSynthesis.WaldChernoff.maxActionKL P₁ P₀ = 0 →
+      ∀ (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (T : ℕ),
+        ConstructiveSynthesis.WaldChernoff.alarmProb P₀ test [] T =
+            ConstructiveSynthesis.WaldChernoff.alarmProb P₁ test [] T ∧
+          ConstructiveSynthesis.WaldChernoff.alarmProb P₀ test [] T +
+              (1 - ConstructiveSynthesis.WaldChernoff.alarmProb P₁ test [] T) =
+            1
+ConstructiveSynthesis.WaldChernoff.passive_actionAbsCont : ConstructiveSynthesis.WaldChernoff.ActionAbsCont
+  ConstructiveSynthesis.WaldChernoff.passiveChannel1 ConstructiveSynthesis.WaldChernoff.passiveChannel0
+ConstructiveSynthesis.WaldChernoff.active_actionAbsCont : ConstructiveSynthesis.WaldChernoff.ActionAbsCont
+  ConstructiveSynthesis.WaldChernoff.activeChannel1 ConstructiveSynthesis.WaldChernoff.activeChannel0
+ConstructiveSynthesis.WaldChernoff.active_probe_actionKL_eq : ConstructiveSynthesis.WaldChernoff.actionKL
+    ConstructiveSynthesis.WaldChernoff.activeChannel1 ConstructiveSynthesis.WaldChernoff.activeChannel0 true =
+  1 / 2 * Real.log 3
+ConstructiveSynthesis.WaldChernoff.active_maxActionKL_eq : ConstructiveSynthesis.WaldChernoff.maxActionKL
+    ConstructiveSynthesis.WaldChernoff.activeChannel1 ConstructiveSynthesis.WaldChernoff.activeChannel0 =
+  1 / 2 * Real.log 3
+ConstructiveSynthesis.WaldChernoff.passive_blindness_vs_active_probe_separation : (ConstructiveSynthesis.WaldChernoff.maxActionKL
+        ConstructiveSynthesis.WaldChernoff.passiveChannel1 ConstructiveSynthesis.WaldChernoff.passiveChannel0 =
+      0 ∧
+    ∀ (test : ConstructiveSynthesis.WaldChernoff.SeqTest Unit Bool) (T : ℕ),
+      ConstructiveSynthesis.WaldChernoff.alarmProb ConstructiveSynthesis.WaldChernoff.passiveChannel0 test [] T =
+          ConstructiveSynthesis.WaldChernoff.alarmProb ConstructiveSynthesis.WaldChernoff.passiveChannel1 test [] T ∧
+        ConstructiveSynthesis.WaldChernoff.alarmProb ConstructiveSynthesis.WaldChernoff.passiveChannel0 test [] T +
+            (1 -
+              ConstructiveSynthesis.WaldChernoff.alarmProb ConstructiveSynthesis.WaldChernoff.passiveChannel1 test []
+                T) =
+          1) ∧
+  0 <
+      ConstructiveSynthesis.WaldChernoff.actionKL ConstructiveSynthesis.WaldChernoff.activeChannel1
+        ConstructiveSynthesis.WaldChernoff.activeChannel0 true ∧
+    ConstructiveSynthesis.WaldChernoff.alarmProb ConstructiveSynthesis.WaldChernoff.activeChannel0
+          ConstructiveSynthesis.WaldChernoff.oneStepProbeTest [] 1 =
+        1 / 4 ∧
+      1 -
+            ConstructiveSynthesis.WaldChernoff.alarmProb ConstructiveSynthesis.WaldChernoff.activeChannel1
+              ConstructiveSynthesis.WaldChernoff.oneStepProbeTest [] 1 =
+          1 / 4 ∧
+        ConstructiveSynthesis.WaldChernoff.expectedStop ConstructiveSynthesis.WaldChernoff.activeChannel1
+              ConstructiveSynthesis.WaldChernoff.oneStepProbeTest [] 1 =
+            1 ∧
+          ConstructiveSynthesis.WaldChernoff.binaryKL (1 - 1 / 4) (1 / 4) /
+              ConstructiveSynthesis.WaldChernoff.maxActionKL ConstructiveSynthesis.WaldChernoff.activeChannel1
+                ConstructiveSynthesis.WaldChernoff.activeChannel0 =
+            ConstructiveSynthesis.WaldChernoff.expectedStop ConstructiveSynthesis.WaldChernoff.activeChannel1
+              ConstructiveSynthesis.WaldChernoff.oneStepProbeTest [] 1
+@ConstructiveSynthesis.WaldChernoff.stochastic_competing_clocks_necessary : ∀ {Act Obs : Type} [inst : Fintype Act]
+  [inst_1 : Nonempty Act] [inst_2 : Fintype Obs] (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs),
+  ConstructiveSynthesis.WaldChernoff.ActionAbsCont P₁ P₀ →
+    ∀ (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (T : ℕ) {αBar βBar τ_switch τ_deplete : ℝ},
+      ConstructiveSynthesis.WaldChernoff.alarmProb P₀ test [] T ≤ αBar →
+        1 - ConstructiveSynthesis.WaldChernoff.alarmProb P₁ test [] T ≤ βBar →
+          αBar + βBar < 1 →
+            0 < ConstructiveSynthesis.WaldChernoff.maxActionKL P₁ P₀ →
+              ConstructiveSynthesis.WaldChernoff.expectedStop P₁ test [] T + τ_switch < τ_deplete →
+                0 <
+                    ConstructiveSynthesis.WaldChernoff.binaryKL (1 - βBar) αBar /
+                      ConstructiveSynthesis.WaldChernoff.maxActionKL P₁ P₀ ∧
+                  ConstructiveSynthesis.WaldChernoff.binaryKL (1 - βBar) αBar /
+                        ConstructiveSynthesis.WaldChernoff.maxActionKL P₁ P₀ +
+                      τ_switch <
+                    τ_deplete
+@ConstructiveSynthesis.WaldChernoff.stochastic_competing_clocks_impossibility : ∀ {Act Obs : Type} [inst : Fintype Act]
+  [inst_1 : Nonempty Act] [inst_2 : Fintype Obs] (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs),
+  ConstructiveSynthesis.WaldChernoff.ActionAbsCont P₁ P₀ →
+    ∀ {αBar βBar τ_switch τ_deplete : ℝ},
+      αBar + βBar < 1 →
+        0 < ConstructiveSynthesis.WaldChernoff.maxActionKL P₁ P₀ →
+          τ_deplete ≤
+              ConstructiveSynthesis.WaldChernoff.binaryKL (1 - βBar) αBar /
+                  ConstructiveSynthesis.WaldChernoff.maxActionKL P₁ P₀ +
+                τ_switch →
+            ∀ (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (T : ℕ),
+              ConstructiveSynthesis.WaldChernoff.alarmProb P₀ test [] T ≤ αBar →
+                1 - ConstructiveSynthesis.WaldChernoff.alarmProb P₁ test [] T ≤ βBar →
+                  τ_deplete ≤ ConstructiveSynthesis.WaldChernoff.expectedStop P₁ test [] T + τ_switch

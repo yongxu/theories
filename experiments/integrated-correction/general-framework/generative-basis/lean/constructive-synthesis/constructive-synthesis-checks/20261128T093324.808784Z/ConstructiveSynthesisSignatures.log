@@ -1,0 +1,332 @@
+ConstructiveSynthesis.constructive_synthesis_master_theorem : ((∀ (X Act Obs : Type)
+      (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs) (B₀ : Set X),
+      B₀ ∈ ConstructiveSynthesis.PartialObs.WinningBelief G ↔ ∃ π, ConstructiveSynthesis.PartialObs.SafeFrom G B₀ π) ∧
+    (∀ (X Act Obs : Type) [inst : Fintype X] [inst_1 : DecidableEq X] [inst_2 : Fintype Act] [inst_3 : Fintype Obs]
+        [inst_4 : DecidableEq Obs] (G : ConstructiveSynthesis.PartialObs.POGame X Act Obs)
+        [inst_5 : DecidablePred G.Guard] [inst_6 : (x : X) → (a : Act) → (x' : X) → Decidable (G.Step x a x')]
+        (acts : List Act),
+        (∀ (a : Act), a ∈ acts) →
+          ∀ (fallback : Act) (B₀ : Finset X),
+            ↑B₀ ∈ ConstructiveSynthesis.PartialObs.WinningBelief G →
+              B₀ ∈ ConstructiveSynthesis.PartialObs.finWinningBelief G ∧
+                ConstructiveSynthesis.PartialObs.SafeFrom G (↑B₀)
+                  (ConstructiveSynthesis.PartialObs.execSynthPolicy G acts fallback B₀)) ∧
+      (∀ (floor probeDraw res : ℕ),
+          ConstructiveSynthesis.PartialObs.probeInitBelief res ∈
+              ConstructiveSynthesis.PartialObs.WinningBelief
+                (ConstructiveSynthesis.PartialObs.probeGame floor probeDraw) ↔
+            floor + probeDraw ≤ res) ∧
+        ConstructiveSynthesis.PartialObs.probeInitBelief 5 ∈
+            ConstructiveSynthesis.PartialObs.WinningBelief (ConstructiveSynthesis.PartialObs.probeGame 3 2) ∧
+          ConstructiveSynthesis.PartialObs.coupledLocalInitBelief 5 ×ˢ
+                ConstructiveSynthesis.PartialObs.coupledLocalInitBelief 5 ∉
+              ConstructiveSynthesis.PartialObs.WinningBelief
+                (ConstructiveSynthesis.PartialObs.coupledPOGame
+                  (ConstructiveSynthesis.PartialObs.coupledBusWiring 3 2 2 3 2 2)) ∧
+            ConstructiveSynthesis.PartialObs.coupledLocalInitBelief 7 ×ˢ
+                ConstructiveSynthesis.PartialObs.coupledLocalInitBelief 7 ∈
+              ConstructiveSynthesis.PartialObs.WinningBelief
+                (ConstructiveSynthesis.PartialObs.coupledPOGame
+                  (ConstructiveSynthesis.PartialObs.coupledBusWiring 3 2 2 3 2 2))) ∧
+  ((∀ (n : ℕ) (A : Fin n → Type) (Y : Type) [inst : (i : Fin n) → Fintype (A i)]
+        [inst_1 : ∀ (i : Fin n), Nonempty (A i)] [inst_2 : Fintype Y] (G : ConstructiveSynthesis.APS.PublicGame n A Y)
+        (v : ConstructiveSynthesis.APS.BoxVec n G.bound),
+        v ∈ ConstructiveSynthesis.APS.SelfGenSet G 1 ↔
+          ∃ σ V, V [] = v ∧ ConstructiveSynthesis.APS.IsPublicPerfectEq G σ V) ∧
+      (∀ (P : ConstructiveSynthesis.APS.GuardedCommons2Spec),
+          (ConstructiveSynthesis.APS.gc2DefectVec P ∈
+                ConstructiveSynthesis.APS.SelfGenSet (ConstructiveSynthesis.APS.gc2Game P) 1 ∧
+              ConstructiveSynthesis.APS.gc2DefectVec P ∉
+                ConstructiveSynthesis.APS.SelfGenSet (ConstructiveSynthesis.APS.gc2Game P) 2) ∧
+            (ConstructiveSynthesis.APS.gc2CoopVec P ∈
+                  ConstructiveSynthesis.APS.SelfGenSet (ConstructiveSynthesis.APS.gc2Game P) 1 ↔
+                ConstructiveSynthesis.APS.gc2DeltaCrit P.g P.γ ≤ P.δ) ∧
+              (P.δ < ConstructiveSynthesis.APS.gc2DeltaCrit P.g P.γ →
+                  ∀ v ∈ ConstructiveSynthesis.APS.SelfGenSet (ConstructiveSynthesis.APS.gc2Game P) 1, ↑v 0 + ↑v 1 < 2) ∧
+                (ConstructiveSynthesis.APS.gc2DeltaCrit P.g P.γ ≤ P.δ →
+                  ConstructiveSynthesis.APS.gc2CoopVec P ∈
+                      ConstructiveSynthesis.APS.apsOp (ConstructiveSynthesis.APS.gc2Game P) 2
+                        {ConstructiveSynthesis.APS.gc2CoopVec P, ConstructiveSynthesis.APS.gc2DefectVec P} ∧
+                    (∃ σC VC,
+                        VC [] = ConstructiveSynthesis.APS.gc2CoopVec P ∧
+                          ConstructiveSynthesis.APS.IsPublicPerfectEq (ConstructiveSynthesis.APS.gc2Game P) σC VC) ∧
+                      ∃ σD VD,
+                        VD [] = ConstructiveSynthesis.APS.gc2DefectVec P ∧
+                          ConstructiveSynthesis.APS.IsPublicPerfectEq (ConstructiveSynthesis.APS.gc2Game P) σD VD)) ∧
+        ∀ (P : ConstructiveSynthesis.APS.GuardedCommons2Spec),
+          (1 - P.δ) * P.g ≤ P.δ * (1 - P.γ) →
+            have law := fun Q x =>
+              ConstructiveSynthesis.APS.gc2CoopVec Q ∈
+                  ConstructiveSynthesis.APS.SelfGenSet (ConstructiveSynthesis.APS.gc2Game Q) 1 ∧
+                ConstructiveSynthesis.APS.gc2DefectVec Q ∈
+                  ConstructiveSynthesis.APS.SelfGenSet (ConstructiveSynthesis.APS.gc2Game Q) 1;
+            (ConstructiveSynthesis.APS.gc2CoopVec P ∈
+                  ConstructiveSynthesis.APS.SelfGenSet (ConstructiveSynthesis.APS.gc2Game P) 1 ∧
+                ConstructiveSynthesis.APS.gc2DefectVec P ∈
+                  ConstructiveSynthesis.APS.SelfGenSet (ConstructiveSynthesis.APS.gc2Game P) 1) ∧
+              (∃ σC VC,
+                  VC [] = ConstructiveSynthesis.APS.gc2CoopVec P ∧
+                    ConstructiveSynthesis.APS.IsPublicPerfectEq (ConstructiveSynthesis.APS.gc2Game P) σC VC) ∧
+                (∃ σD VD,
+                    VD [] = ConstructiveSynthesis.APS.gc2DefectVec P ∧
+                      ConstructiveSynthesis.APS.IsPublicPerfectEq (ConstructiveSynthesis.APS.gc2Game P) σD VD) ∧
+                  Becoming.EvaluativeIndependence.Independent law ∧
+                    (¬∀ (Q : ConstructiveSynthesis.APS.GuardedCommons2Spec) (v : Fin 2 → ℝ),
+                          law Q v →
+                            (∃ (hv : ∀ (i : Fin 2), |v i| ≤ (ConstructiveSynthesis.APS.gc2Game Q).bound),
+                                ⟨v, hv⟩ ∈
+                                  ConstructiveSynthesis.APS.SelfGenSet (ConstructiveSynthesis.APS.gc2Game Q) 1) →
+                              v = fun x => 1) ∧
+                      ¬∀ (Q : ConstructiveSynthesis.APS.GuardedCommons2Spec) (v : Fin 2 → ℝ),
+                          law Q v →
+                            (∃ (hv : ∀ (i : Fin 2), |v i| ≤ (ConstructiveSynthesis.APS.gc2Game Q).bound),
+                                ⟨v, hv⟩ ∈
+                                  ConstructiveSynthesis.APS.SelfGenSet (ConstructiveSynthesis.APS.gc2Game Q) 1) →
+                              v = fun x => 0) ∧
+    ((∀ (A B : Type) (same : B → B → Prop) (f : B → B),
+          Becoming.Diagonal.Moves same f →
+            ∀ (ψ : A → A → B) (Admissible : (A → B) → Prop),
+              Admissible (Becoming.Diagonal.gap f ψ) →
+                (¬∃ a, ∀ (x : A), same (ψ a x) (f (ψ x x))) ∧ ∃ p, Admissible p ∧ ¬Becoming.Diagonal.Says same ψ p) ∧
+        (∀ (C : ConstructiveSynthesis.ReflectiveCapture.CompetingClocks),
+            (∃ π, ConstructiveSynthesis.ReflectiveCapture.EscapesEveryDisturbance C π) ↔
+              C.τ_detect + C.τ_switch < min C.τ_deplete (min C.τ_lockout C.τ_self_blind)) ∧
+          (∀ (S A C B : Type) (P : Generative.Process S A) (Q : Generative.Process C B) (π : C → S)
+              (targets : (S → Prop) → Prop) (s₀ : S) (c₀ : C),
+              ConstructiveSynthesis.ReflectiveCapture.OpenFuture P targets s₀ →
+                (∀ (c : C),
+                    Becoming.Reach Q c₀ c →
+                      ∃ c_ret,
+                        Becoming.Reach Q c c_ret ∧
+                          Becoming.Reach P s₀ (π c_ret) ∧
+                            ∀ (u : S), Becoming.Reach P (π c_ret) u → ∃ c_u, Becoming.Reach Q c_ret c_u ∧ π c_u = u) →
+                  ConstructiveSynthesis.ReflectiveCapture.OpenFuture Q
+                    (ConstructiveSynthesis.ReflectiveCapture.liftTargets π targets) c₀) ∧
+            (¬ConstructiveSynthesis.ReflectiveCapture.safeGuard
+                    ConstructiveSynthesis.ReflectiveCapture.SafeBranchState.collapsed ∧
+                Becoming.Viability.Kernel ConstructiveSynthesis.ReflectiveCapture.irreversibleBranchProcess
+                    ConstructiveSynthesis.ReflectiveCapture.safeGuard
+                    ConstructiveSynthesis.ReflectiveCapture.SafeBranchState.hub ∧
+                  (∀ (g : ConstructiveSynthesis.ReflectiveCapture.SafeBranchState → Prop),
+                      ConstructiveSynthesis.ReflectiveCapture.branchTargets g →
+                        ∃ u,
+                          Becoming.Reach ConstructiveSynthesis.ReflectiveCapture.irreversibleBranchProcess
+                              ConstructiveSynthesis.ReflectiveCapture.SafeBranchState.hub u ∧
+                            g u) ∧
+                    ¬ConstructiveSynthesis.ReflectiveCapture.OpenFuture
+                        ConstructiveSynthesis.ReflectiveCapture.irreversibleBranchProcess
+                        ConstructiveSynthesis.ReflectiveCapture.branchTargets
+                        ConstructiveSynthesis.ReflectiveCapture.SafeBranchState.hub) ∧
+              ConstructiveSynthesis.ReflectiveCapture.OpenFuture ConstructiveSynthesis.ReflectiveCapture.openBoolProcess
+                  ConstructiveSynthesis.ReflectiveCapture.boolTargets false ∧
+                (¬∀ (sig : Unit → ℕ → Unit → Prop),
+                      ConstructiveSynthesis.ReflectiveCapture.OpenFuture
+                          ConstructiveSynthesis.ReflectiveCapture.openBoolProcess
+                          ConstructiveSynthesis.ReflectiveCapture.boolTargets false →
+                        Becoming.Unrestricted sig) ∧
+                  ¬∀ (deserves : (Bool → Prop) → Prop),
+                      ConstructiveSynthesis.ReflectiveCapture.OpenFuture
+                          ConstructiveSynthesis.ReflectiveCapture.openBoolProcess
+                          ConstructiveSynthesis.ReflectiveCapture.boolTargets false →
+                        ∀ (g : Bool → Prop), ConstructiveSynthesis.ReflectiveCapture.boolTargets g → deserves g) ∧
+      ((∀ (Obs : Type) [inst : Fintype Obs] (K : List Obs → ObservationalFidelity.FinDist Obs) (M : List Obs → ℝ)
+            (α : ℝ),
+            0 < α →
+              ConstructiveSynthesis.Ville.IsNonnegSupermartingale K M →
+                M [] ≤ 1 →
+                  ∀ (T : ℕ),
+                    ConstructiveSynthesis.Ville.treeProb K (ConstructiveSynthesis.Ville.crossed M (1 / α)) [] T ≤ α) ∧
+          (∀ (α : ℝ) (hα0 : 0 < α) (hα1 : α < 1),
+              have K := fun x => ConstructiveSynthesis.Ville.bernoulliDist α ⋯ ⋯;
+              ConstructiveSynthesis.Ville.IsNonnegSupermartingale K (ConstructiveSynthesis.Ville.sharpVilleWealth α) ∧
+                ConstructiveSynthesis.Ville.sharpVilleWealth α [] = 1 ∧
+                  ConstructiveSynthesis.Ville.treeProb K
+                      (ConstructiveSynthesis.Ville.crossed (ConstructiveSynthesis.Ville.sharpVilleWealth α) (1 / α)) []
+                      1 =
+                    α) ∧
+            ∀ (K : List Bool → ObservationalFidelity.FinDist Bool) (p₀ α : ℝ),
+              0 < α →
+                0 < p₀ →
+                  p₀ < 1 →
+                    (∀ (h : List Bool), (K h).w true ≤ p₀) →
+                      ∀ (T : ℕ),
+                        ConstructiveSynthesis.Ville.treeProb K
+                            (ConstructiveSynthesis.Ville.crossed
+                              (ConstructiveSynthesis.Ville.bernoulliEProcess p₀
+                                (ConstructiveSynthesis.Ville.ktForecast p₀ (1 / 2) 1 (max p₀ (1 - 1 / 10 ^ 9))))
+                              (1 / α))
+                            [] T ≤
+                          α) ∧
+        ((∀ (Obs : Type) [inst : Fintype Obs] (K : List Obs → ObservationalFidelity.FinDist Obs) (V : List Obs → ℝ)
+              (U β : ℝ),
+              0 < β →
+                (∀ (h : List Obs),
+                    ¬ConstructiveSynthesis.Ville.crossed V U h →
+                      OperationalSpace.DonskerVaradhan.IsFullSupportPrior Finset.univ fun o => (K h).w o) →
+                  (∀ (h : List Obs),
+                      ¬ConstructiveSynthesis.Ville.crossed V U h →
+                        ∀ (q : Obs → ℝ),
+                          OperationalSpace.DonskerVaradhan.IsSimplexDist Finset.univ q →
+                            OperationalSpace.DonskerVaradhan.dvObjective Finset.univ (fun o => (K h).w o)
+                                (fun o => V (o :: h) - V h) β q ≤
+                              0) →
+                    ∀ (T : ℕ),
+                      ConstructiveSynthesis.Ville.treeProb K (ConstructiveSynthesis.Ville.crossed V U) [] T ≤
+                        Real.exp (-β * (U - V []))) ∧
+            (∀ (Obs : Type) [inst : Fintype Obs] (K : List Obs → ObservationalFidelity.FinDist Obs) (V : List Obs → ℝ)
+                (U β ε : ℝ),
+                0 < β →
+                  0 ≤ ε →
+                    ConstructiveSynthesis.Metastability.ExpAdditiveSlackBarrier K V U β ε →
+                      ∀ (T : ℕ),
+                        ConstructiveSynthesis.Ville.treeProb K (ConstructiveSynthesis.Ville.crossed V U) [] T ≤
+                          (1 + ↑T * ε * Real.exp (-β * V [])) * Real.exp (-β * (U - V []))) ∧
+              ∀ (p : ℝ) (hp0 : 0 < p) (hpHalf : p < 1 / 2) (k T : ℕ),
+                have K := fun x => ConstructiveSynthesis.Ville.bernoulliDist p ⋯ ⋯;
+                ConstructiveSynthesis.Ville.treeProb K
+                    (ConstructiveSynthesis.Ville.crossed ConstructiveSynthesis.Metastability.biasedWalkStorage ↑k) []
+                    T ≤
+                  (p / (1 - p)) ^ k) ∧
+          ((∀ (Act Obs : Type) [inst : Fintype Act] [inst_1 : Nonempty Act] [inst_2 : Fintype Obs]
+                (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs),
+                ConstructiveSynthesis.WaldChernoff.ActionAbsCont P₁ P₀ →
+                  ∀ (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (T : ℕ) (αBar βBar : ℝ),
+                    ConstructiveSynthesis.WaldChernoff.alarmProb P₀ test [] T ≤ αBar →
+                      1 - ConstructiveSynthesis.WaldChernoff.alarmProb P₁ test [] T ≤ βBar →
+                        αBar + βBar ≤ 1 →
+                          0 < ConstructiveSynthesis.WaldChernoff.maxActionKL P₁ P₀ →
+                            ConstructiveSynthesis.WaldChernoff.binaryKL (1 - βBar) αBar /
+                                ConstructiveSynthesis.WaldChernoff.maxActionKL P₁ P₀ ≤
+                              ConstructiveSynthesis.WaldChernoff.expectedStop P₁ test [] T) ∧
+              ((ConstructiveSynthesis.WaldChernoff.maxActionKL ConstructiveSynthesis.WaldChernoff.passiveChannel1
+                        ConstructiveSynthesis.WaldChernoff.passiveChannel0 =
+                      0 ∧
+                    ∀ (test : ConstructiveSynthesis.WaldChernoff.SeqTest Unit Bool) (T : ℕ),
+                      ConstructiveSynthesis.WaldChernoff.alarmProb ConstructiveSynthesis.WaldChernoff.passiveChannel0
+                            test [] T =
+                          ConstructiveSynthesis.WaldChernoff.alarmProb
+                            ConstructiveSynthesis.WaldChernoff.passiveChannel1 test [] T ∧
+                        ConstructiveSynthesis.WaldChernoff.alarmProb ConstructiveSynthesis.WaldChernoff.passiveChannel0
+                              test [] T +
+                            (1 -
+                              ConstructiveSynthesis.WaldChernoff.alarmProb
+                                ConstructiveSynthesis.WaldChernoff.passiveChannel1 test [] T) =
+                          1) ∧
+                  0 <
+                      ConstructiveSynthesis.WaldChernoff.actionKL ConstructiveSynthesis.WaldChernoff.activeChannel1
+                        ConstructiveSynthesis.WaldChernoff.activeChannel0 true ∧
+                    ConstructiveSynthesis.WaldChernoff.alarmProb ConstructiveSynthesis.WaldChernoff.activeChannel0
+                          ConstructiveSynthesis.WaldChernoff.oneStepProbeTest [] 1 =
+                        1 / 4 ∧
+                      1 -
+                            ConstructiveSynthesis.WaldChernoff.alarmProb
+                              ConstructiveSynthesis.WaldChernoff.activeChannel1
+                              ConstructiveSynthesis.WaldChernoff.oneStepProbeTest [] 1 =
+                          1 / 4 ∧
+                        ConstructiveSynthesis.WaldChernoff.expectedStop
+                              ConstructiveSynthesis.WaldChernoff.activeChannel1
+                              ConstructiveSynthesis.WaldChernoff.oneStepProbeTest [] 1 =
+                            1 ∧
+                          ConstructiveSynthesis.WaldChernoff.binaryKL (1 - 1 / 4) (1 / 4) /
+                              ConstructiveSynthesis.WaldChernoff.maxActionKL
+                                ConstructiveSynthesis.WaldChernoff.activeChannel1
+                                ConstructiveSynthesis.WaldChernoff.activeChannel0 =
+                            ConstructiveSynthesis.WaldChernoff.expectedStop
+                              ConstructiveSynthesis.WaldChernoff.activeChannel1
+                              ConstructiveSynthesis.WaldChernoff.oneStepProbeTest [] 1) ∧
+                ∀ (Act Obs : Type) [inst : Fintype Act] [inst_1 : Nonempty Act] [inst_2 : Fintype Obs]
+                  (P₁ P₀ : Act → ObservationalFidelity.FinDist Obs),
+                  ConstructiveSynthesis.WaldChernoff.ActionAbsCont P₁ P₀ →
+                    ∀ (αBar βBar τ_switch τ_deplete : ℝ),
+                      αBar + βBar < 1 →
+                        0 < ConstructiveSynthesis.WaldChernoff.maxActionKL P₁ P₀ →
+                          τ_deplete ≤
+                              ConstructiveSynthesis.WaldChernoff.binaryKL (1 - βBar) αBar /
+                                  ConstructiveSynthesis.WaldChernoff.maxActionKL P₁ P₀ +
+                                τ_switch →
+                            ∀ (test : ConstructiveSynthesis.WaldChernoff.SeqTest Act Obs) (T : ℕ),
+                              ConstructiveSynthesis.WaldChernoff.alarmProb P₀ test [] T ≤ αBar →
+                                1 - ConstructiveSynthesis.WaldChernoff.alarmProb P₁ test [] T ≤ βBar →
+                                  τ_deplete ≤ ConstructiveSynthesis.WaldChernoff.expectedStop P₁ test [] T + τ_switch) ∧
+            (∀ (d : ℕ) (μ L η b_noise δ_drift R : ℝ),
+                0 < μ →
+                  μ ≤ L →
+                    0 < η →
+                      η < 2 / L →
+                        ∀ (gradAt : (Fin d → ℝ) → (Fin d → ℝ) → Fin d → ℝ),
+                          (∀ (wStar : Fin d → ℝ),
+                              ConstructiveSynthesis.SGDTracking.IsMuLCocoercive μ L (gradAt wStar) wStar) →
+                            (η * b_noise + δ_drift) / (1 - ConstructiveSynthesis.SGDTracking.contractRate μ L η) ≤ R →
+                              Becoming.Viability.Certificate
+                                  (ConstructiveSynthesis.SGDTracking.movingTargetProcess gradAt η b_noise δ_drift)
+                                  (ConstructiveSynthesis.SGDTracking.trackingGuard R)
+                                  (ConstructiveSynthesis.SGDTracking.trackingGuard R) ∧
+                                ∀ (s : (Fin d → ℝ) × (Fin d → ℝ)),
+                                  ConstructiveSynthesis.SGDTracking.trackingGuard R s →
+                                    Becoming.Viability.Kernel
+                                      (ConstructiveSynthesis.SGDTracking.movingTargetProcess gradAt η b_noise δ_drift)
+                                      (ConstructiveSynthesis.SGDTracking.trackingGuard R) s) ∧
+              (∀ (d : ℕ) (Ξ : Type) [inst : Fintype Ξ] (μ L η σ δ_drift R : ℝ),
+                  μ ≤ L →
+                    0 ≤ η →
+                      0 ≤ σ →
+                        0 ≤ δ_drift →
+                          ∀ (grad : (Fin d → ℝ) → Fin d → ℝ) (w wStar wStarNext : Fin d → ℝ),
+                            ConstructiveSynthesis.SGDTracking.IsMuLCocoercive μ L grad wStar →
+                              ∀ (ν : ObservationalFidelity.FinDist Ξ) (noise : Ξ → Fin d → ℝ),
+                                ∑ ξ, ν.w ξ • noise ξ = 0 →
+                                  ∑ ξ, ν.w ξ * ConstructiveSynthesis.SGDTracking.eucSqNorm (noise ξ) ≤ σ ^ 2 →
+                                    ConstructiveSynthesis.SGDTracking.eucNorm (wStarNext - wStar) ≤ δ_drift →
+                                      ConstructiveSynthesis.SGDTracking.eucNorm (w - wStar) ≤ R →
+                                        ConstructiveSynthesis.SGDTracking.contractRate μ L η * R + η * σ + δ_drift ≤ R →
+                                          √(∑ ξ,
+                                                ν.w ξ *
+                                                  ConstructiveSynthesis.SGDTracking.eucSqNorm
+                                                    (ConstructiveSynthesis.SGDTracking.noisyGradStep grad η w
+                                                        (noise ξ) -
+                                                      wStarNext)) ≤
+                                            R) ∧
+                (∀ (L η : ℝ),
+                    0 < L →
+                      2 / L < η →
+                        ∀ (w₀ wStar : Fin 1 → ℝ),
+                          w₀ ≠ wStar →
+                            ConstructiveSynthesis.SGDTracking.IsMuLCocoercive L L
+                                (ConstructiveSynthesis.SGDTracking.quad1DGrad L wStar) wStar ∧
+                              (∀ (t : ℕ),
+                                  ConstructiveSynthesis.SGDTracking.eucNorm
+                                      (ConstructiveSynthesis.SGDTracking.iterGradStep
+                                          (ConstructiveSynthesis.SGDTracking.quad1DGrad L wStar) η w₀ t -
+                                        wStar) =
+                                    |1 - η * L| ^ t * ConstructiveSynthesis.SGDTracking.eucNorm (w₀ - wStar)) ∧
+                                (∀ (t : ℕ),
+                                    ConstructiveSynthesis.SGDTracking.eucNorm
+                                        (ConstructiveSynthesis.SGDTracking.iterGradStep
+                                            (ConstructiveSynthesis.SGDTracking.quad1DGrad L wStar) η w₀ t -
+                                          wStar) <
+                                      ConstructiveSynthesis.SGDTracking.eucNorm
+                                        (ConstructiveSynthesis.SGDTracking.iterGradStep
+                                            (ConstructiveSynthesis.SGDTracking.quad1DGrad L wStar) η w₀ (t + 1) -
+                                          wStar)) ∧
+                                  ∀ (R : ℝ),
+                                    ∃ t,
+                                      R <
+                                        ConstructiveSynthesis.SGDTracking.eucNorm
+                                          (ConstructiveSynthesis.SGDTracking.iterGradStep
+                                              (ConstructiveSynthesis.SGDTracking.quad1DGrad L wStar) η w₀ t -
+                                            wStar)) ∧
+                  ∀ (μ L η R b_noise δ_drift : ℝ),
+                    μ ≤ L →
+                      0 ≤ η →
+                        0 ≤ R →
+                          0 ≤ b_noise →
+                            0 ≤ δ_drift →
+                              R < ConstructiveSynthesis.SGDTracking.contractRate μ L η * R + η * b_noise + δ_drift →
+                                ∃ gradAt s₀,
+                                  (∀ (wStar : Fin 1 → ℝ),
+                                      ConstructiveSynthesis.SGDTracking.IsMuLCocoercive μ L (gradAt wStar) wStar) ∧
+                                    ConstructiveSynthesis.SGDTracking.trackingGuard R s₀ ∧
+                                      ¬Becoming.Viability.Kernel
+                                          (ConstructiveSynthesis.SGDTracking.movingTargetProcess gradAt η b_noise
+                                            δ_drift)
+                                          (ConstructiveSynthesis.SGDTracking.trackingGuard R) s₀

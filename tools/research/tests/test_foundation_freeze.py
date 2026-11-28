@@ -177,51 +177,62 @@ def _build_synthetic_repo(root: Path, *, post_surgery_clean: bool = True) -> dic
         },
     )
 
+    tier_b_cfg = bar3.get("tier_b") or {}
+    expected_layers = tier_b_cfg.get("expected_layers") or {
+        "L2-continuous": 9,
+        "L3-operator": 1,
+        "bridges-domain": 7,
+        "bridges-legacy": 2,
+        "L0-universal": 2,
+        "L1-L3-constructive": 3,
+    }
+    pkg_for_layer = {
+        "L2-continuous": "BecomingMath",
+        "L3-operator": "BecomingQuantum",
+        "bridges-domain": "BecomingBridges",
+        "bridges-legacy": "BecomingLegacyBridges",
+        "L0-universal": "BecomingUniversal",
+        "L1-L3-constructive": "BecomingConstructive",
+    }
     periph_entries = []
-    for i in range(22):
-        mod = f"PeriphMod{i:02d}"
-        src_rel = f"periph_{i:02d}/{mod}.lean"
-        rec_rel = f"periph_{i:02d}/{mod.lower()}-verification.json"
-        if i < 9:
-            layer, pkg = "L2-continuous", "BecomingMath"
-        elif i == 9:
-            layer, pkg = "L3-operator", "BecomingQuantum"
-        elif i < 17:
-            layer, pkg = "bridges-domain", "BecomingBridges"
-        elif i < 19:
-            layer, pkg = "bridges-legacy", "BecomingLegacyBridges"
-        elif i == 19:
-            layer, pkg = "L0-universal", "BecomingUniversal"
-        else:
-            layer, pkg = "L1-L3-constructive", "BecomingConstructive"
-        src_body = f"-- {mod}\ntheorem ok_{i} : True := trivial\n"
-        _write_text(lean_root / src_rel, src_body)
-        _write_json(
-            lean_root / rec_rel,
-            {
-                "status": "passed",
-                "utc": "20261126T161000.000000Z",
-                "toolchain": expected_tc,
-                "bridge_module": mod,
-                "modules": [{"module": mod}],
-                "source_paths": {mod: src_rel},
-                "source_sha256": {mod: _sha256(src_body)},
-            },
-        )
-        periph_entries.append(
-            {
-                "module": mod,
-                "region": "knowing",
-                "layer": layer,
-                "package": pkg,
-                "toolchain": expected_tc,
-                "mathlib": (i < 17 or i >= 19),
-                "source": src_rel,
-                "receipt": rec_rel,
-                "checker": f"periph_{i:02d}/check.py",
-                "record": f"rec-{i:02d}",
-            }
-        )
+    idx = 0
+    for layer, count in expected_layers.items():
+        pkg = pkg_for_layer.get(layer, "BecomingMath")
+        is_mathlib = layer != "bridges-legacy"
+        for _ in range(int(count)):
+            i = idx
+            idx += 1
+            mod = f"PeriphMod{i:02d}"
+            src_rel = f"periph_{i:02d}/{mod}.lean"
+            rec_rel = f"periph_{i:02d}/{mod.lower()}-verification.json"
+            src_body = f"-- {mod}\ntheorem ok_{i} : True := trivial\n"
+            _write_text(lean_root / src_rel, src_body)
+            _write_json(
+                lean_root / rec_rel,
+                {
+                    "status": "passed",
+                    "utc": "20261126T161000.000000Z",
+                    "toolchain": expected_tc,
+                    "bridge_module": mod,
+                    "modules": [{"module": mod}],
+                    "source_paths": {mod: src_rel},
+                    "source_sha256": {mod: _sha256(src_body)},
+                },
+            )
+            periph_entries.append(
+                {
+                    "module": mod,
+                    "region": "knowing",
+                    "layer": layer,
+                    "package": pkg,
+                    "toolchain": expected_tc,
+                    "mathlib": is_mathlib,
+                    "source": src_rel,
+                    "receipt": rec_rel,
+                    "checker": f"periph_{i:02d}/check.py",
+                    "record": f"rec-{i:02d}",
+                }
+            )
     _write_json(
         root / spec["paths"]["periphery_manifest"],
         {"version": 2, "toolchain": expected_tc, "modules": periph_entries},
@@ -454,43 +465,46 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             manifest_path = root / spec["paths"]["periphery_manifest"]
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             lean_root = manifest_path.parent
+            exp_total = len(manifest["modules"])
+            exp_mathlib = sum(1 for m in manifest["modules"] if m.get("mathlib") is True)
 
-            src22 = "periph_22/PeriphMod22.lean"
-            rec22 = "periph_22/periphmod22-verification.json"
-            body22 = "-- PeriphMod22\ntheorem ok_22 : True := trivial\n"
-            _write_text(lean_root / src22, body22)
+            extra_idx = exp_total
+            src_extra = f"periph_{extra_idx}/PeriphMod{extra_idx}.lean"
+            rec_extra = f"periph_{extra_idx}/periphmod{extra_idx}-verification.json"
+            body_extra = f"-- PeriphMod{extra_idx}\ntheorem ok_{extra_idx} : True := trivial\n"
+            _write_text(lean_root / src_extra, body_extra)
             _write_json(
-                lean_root / rec22,
+                lean_root / rec_extra,
                 {
                     "status": "passed",
                     "utc": "20261126T161000.000000Z",
                     "toolchain": "leanprover/lean4:v4.30.0-rc2",
-                    "bridge_module": "PeriphMod22",
-                    "modules": [{"module": "PeriphMod22"}],
-                    "source_paths": {"PeriphMod22": src22},
-                    "source_sha256": {"PeriphMod22": _sha256(body22)},
+                    "bridge_module": f"PeriphMod{extra_idx}",
+                    "modules": [{"module": f"PeriphMod{extra_idx}"}],
+                    "source_paths": {f"PeriphMod{extra_idx}": src_extra},
+                    "source_sha256": {f"PeriphMod{extra_idx}": _sha256(body_extra)},
                 },
             )
             manifest["modules"].append(
                 {
-                    "module": "PeriphMod22",
+                    "module": f"PeriphMod{extra_idx}",
                     "region": "knowing",
                     "layer": "L2-continuous",
                     "package": "BecomingMath",
                     "toolchain": "leanprover/lean4:v4.30.0-rc2",
                     "mathlib": True,
-                    "source": src22,
-                    "receipt": rec22,
-                    "checker": "periph_22/check.py",
-                    "record": "rec-22",
+                    "source": src_extra,
+                    "receipt": rec_extra,
+                    "checker": f"periph_{extra_idx}/check.py",
+                    "record": f"rec-{extra_idx}",
                 }
             )
             _write_json(manifest_path, manifest)
 
             rep = cff.evaluate_freeze(root, strict_post_surgery=False)
             self.assertFalse(rep["base_invariants_ok"])
-            self.assertTrue(any("expected exactly 22" in e for e in rep["base_errors"]))
-            self.assertTrue(any("expected exactly 20" in e for e in rep["base_errors"]))
+            self.assertTrue(any(f"expected exactly {exp_total}" in e for e in rep["base_errors"]), rep["base_errors"])
+            self.assertTrue(any(f"expected exactly {exp_mathlib}" in e for e in rep["base_errors"]), rep["base_errors"])
 
     def test_tamper_tier_c_missing_suite_rejected(self) -> None:
         with tempfile.TemporaryDirectory(prefix="freeze-tier-c-") as tmp:
@@ -2487,9 +2501,10 @@ class FoundationFreezeVerifierTest(unittest.TestCase):
             self.assertFalse(rep_split["base_invariants_ok"])
             self.assertTrue(any("toolchain" in e for e in rep_split["base_errors"]))
 
-            # 2. Wrong layer distribution (10 L2-continuous, 6 bridges-domain)
+            # 2. Wrong layer distribution (move one bridges-domain module into L2-continuous)
             wrong_layer = copy.deepcopy(orig_manifest)
-            wrong_layer["modules"][9]["layer"] = "L2-continuous"
+            target_bd = next(m for m in wrong_layer["modules"] if m["layer"] == "bridges-domain")
+            target_bd["layer"] = "L2-continuous"
             _write_json(manifest_path, wrong_layer)
             rep_layer = cff.evaluate_freeze(root, strict_post_surgery=False)
             self.assertFalse(rep_layer["base_invariants_ok"])

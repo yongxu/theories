@@ -255,6 +255,31 @@ TESTS = {
     'test_theory_graph': (RECORDS, DATA + 'regions.json', CORPUS + '/**', ROOTF + '/development/one-unfolding-root/classify/**',
                           ROOTF + '/development/ou2-candidates/outcomes.tsv', ROOTF + '/development/ou7-conditional-laws/data/groups.tsv',
                           REVIEW + '/*.md', 'theories/becoming/chapters/*.md', BECOMING + '/Becoming/**'),
+    'test_atlas_index': (RECORDS, 'theories/becoming/results/atlas/**', DATA + 'tests.json', BECOMING + '/becoming-verification.json'),
+    'test_daoli_rosetta': (DATA + 'daoli-rosetta.json', '?' + DATA + 'wisdom-ir.json', 'theories/becoming/DAOLI-ROSETTA*.md',
+                           BECOMING + '/becoming-verification.json', LEAN + '/periphery-manifest.json', LEAN + '/*/*verification.json'),
+    'test_foundation_freeze': ('_process/FOUNDATION-FREEZE-*.json', '_process/FOUNDATION-FREEZE-*.md',
+                               BECOMING + '/becoming-verification.json', BECOMING + '/check_becoming.py',
+                               LEAN + '/periphery-manifest.json', LEAN + '/lean-architecture.json', LEAN + '/lakefile.toml',
+                               LEAN + '/lean-toolchain', LEAN + '/*/*verification.json',
+                               'theories/becoming/results/completion/**', 'theories/becoming/chapters/08-METHOD.md'),
+    'test_front_consistency': (BECOMING + '/becoming-verification.json', LEAN + '/periphery-manifest.json',
+                               'theories/becoming/CANONICAL-MAP.md', 'theories/becoming/ALIGNMENT-FOUNDATION.md',
+                               'theories/becoming/HUMAN-AUDIT-GUIDE.md', 'theories/becoming/chapters/08-METHOD.md',
+                               '_process/navigation/REPOSITORY.md', 'README.md', '_process/BRIEF.md',
+                               'experiments/guarded-alignment-runtime/**'),
+    'test_mirror': ('_process/research-config.json',),
+    'test_site': ('_process/research-config.json', 'tools/publishing/**', 'theories/becoming/*.md', 'README*.md', '?THEWAY.md'),
+    'test_tests_page': (DATA + 'tests.json', DATA + 'tests.zh.json', 'TESTS.md', 'TESTS.zh.md', 'theories/becoming/chapters/08-METHOD.md'),
+    'test_universal_kernel_tampers': (LEAN + '/universal-kernel/**', LEAN + '/operational-space/**',
+                                      BECOMING + '/Becoming/Viability.lean', BECOMING + '/Becoming/Frame.lean',
+                                      LEAN + '/quantum-operator-layer/**'),
+    'test_uses_pages': ('theories/becoming/USES*.md', 'theories/becoming/ONE-PAGE*.md', '_process/navigation/**'),
+    'test_wave4_checkers': (LEAN + '/interface-bits/**', LEAN + '/moving-feature-cone/**', LEAN + '/periphery-manifest.json'),
+    'test_wisdom_ir': ('?' + DATA + 'wisdom-ir.json', DATA + 'tests.json', DATA + 'tests.zh.json',
+                       'theories/becoming/WISDOM-KERNEL*.md', 'theories/becoming/DAOLI-ROSETTA*.md',
+                       'theories/becoming/BREAKAGE-ATLAS*.md', BECOMING + '/becoming-verification.json',
+                       LEAN + '/periphery-manifest.json', LEAN + '/*/*verification.json'),
 }
 TEST_DERIVED = {'test_featured_results': 'timed_paths', 'test_registry': 'registry_sources', 'test_schema2': 'draft_paths',
                 'test_review_packet': 'review_reads'}
@@ -981,7 +1006,7 @@ def receipt_check(base='main') -> dict:
                 rerun.append(problem)
         if own and own not in (f'{LEAN}/{rel}' for rel in (v.get('source_paths') or {}).values()):
             errors.append(f'{r}: own source {own} is missing from source_paths')
-    errors += [f'{p}: a module under Becoming/ that no receipt lists' for p in tracked(BECOMING + '/Becoming/*.lean') if p not in listed]
+    errors += [f'{p}: a module under Becoming/ that no receipt lists' for p in tracked(BECOMING + '/Becoming/**/*.lean') if p not in listed]
     return {'errors': errors, 'area_checks_to_rerun': sorted({x.split(':', 1)[0] for x in rerun}),
             'stale': len(rerun), 'receipts': seen}
 
