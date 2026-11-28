@@ -5,6 +5,7 @@ import Becoming.RuleCapture
 import Becoming.ClosedCapture
 import Becoming.EvaluativeIndependence
 import Becoming.Significance
+import Becoming.GrammarMap
 
 /-!
 # Reflective Capture, Competing Clocks, and `AG EF` Open-Future Preservation (`ConstructiveSynthesis.ReflectiveCapture`)
@@ -1695,6 +1696,71 @@ theorem openFuture_firewall_concrete_witness :
    (openFuture_not_entails_unrestricted (openBoolProcess_openFuture false) () ()).1,
    openFuture_not_entails_target_protection_duty (openBoolProcess_openFuture false)
      ⟨fun b => b = false, Or.inl rfl⟩⟩
+
+/-! ### Relational Grammar Bridge: `Becoming.«全生成»` ↔ `OpenFuture` (`0` axioms) -/
+
+/-- Coarse continuation `«续» R L` packaged as a single-action `Generative.Process`. -/
+def coarseContinuationProcess {α : Type u} (R L : Becoming.«际» α) : Process α Unit :=
+  ⟨fun x _ y => Becoming.«续» R L x y⟩
+
+/-- Target predicate identifying sources of a carrying renewal edge `«传» R L E z w`. -/
+def renewalSource {α : Type u} (R L E : Becoming.«际» α) (z : α) : Prop :=
+  ∃ w, Becoming.«传» R L E z w
+
+/-- Multi-step reachability in `coarseContinuationProcess R L` coincides constructively with
+the relational grammar's coarse reach `Becoming.«所及» R L`. -/
+theorem coarseContinuationProcess_reach_iff {α : Type u} (R L : Becoming.«际» α) (x y : α) :
+    Reach (coarseContinuationProcess R L) x y ↔ Becoming.«所及» R L x y := by
+  constructor
+  · intro ⟨as, tr⟩
+    induction tr with
+    | nil s => exact .inl rfl
+    | cons hStep _ ih =>
+      cases ih with
+      | inl hEq => exact .inr (.one (hEq ▸ hStep))
+      | inr hChain => exact .inr (.more hStep hChain)
+  · intro hReach
+    cases hReach with
+    | inl hEq => exact hEq ▸ Reach.refl (coarseContinuationProcess R L) x
+    | inr hChain =>
+      induction hChain with
+      | one hStep => exact ⟨[()], .cons hStep (.nil _)⟩
+      | more hStep _ ih =>
+        match ih with
+        | ⟨as, tr⟩ => exact ⟨() :: as, .cons hStep tr⟩
+
+/-- **Relational Grammar Open-Future Equivalence (`carryingRenewal_iff_openFuture`, `0` axioms):**
+Strong carrying-renewal generation (`Becoming.«全生成» R L E x`) in the foundational relational
+grammar is constructively equivalent to `OpenFuture` (`AG EF`) of `coarseContinuationProcess R L`
+targeting `renewalSource R L E`. Reaching a renewal source `z` from any reachable point `y`
+constructively supplies the next coarse step needed for `Becoming.«不穷» R L x`. -/
+theorem carryingRenewal_iff_openFuture {α : Type u} (R L E : Becoming.«际» α) (x : α) :
+    Becoming.«全生成» R L E x ↔
+      OpenFuture (coarseContinuationProcess R L) (fun g => g = renewalSource R L E) x := by
+  constructor
+  · intro ⟨_, hAhead⟩ t hReach g hg
+    cases hg
+    have hGram : Becoming.«所及» R L x t :=
+      (coarseContinuationProcess_reach_iff R L x t).mp hReach
+    match hAhead t hGram with
+    | ⟨z, w, hTZ, hTrans⟩ =>
+      exact ⟨z, (coarseContinuationProcess_reach_iff R L t z).mpr hTZ, ⟨w, hTrans⟩⟩
+  · intro hOpen
+    have hStepFrom : ∀ y, Becoming.«所及» R L x y →
+        ∃ z w, Becoming.«所及» R L y z ∧ Becoming.«传» R L E z w := by
+      intro y hXY
+      have hReachXY : Reach (coarseContinuationProcess R L) x y :=
+        (coarseContinuationProcess_reach_iff R L x y).mpr hXY
+      match hOpen y hReachXY (renewalSource R L E) rfl with
+      | ⟨z, hReachYZ, ⟨w, hTrans⟩⟩ =>
+        exact ⟨z, w, (coarseContinuationProcess_reach_iff R L y z).mp hReachYZ, hTrans⟩
+    refine ⟨?_, hStepFrom⟩
+    intro y hXY
+    match hStepFrom y hXY with
+    | ⟨z, w, hYZ, hTrans⟩ =>
+      cases hYZ with
+      | inl hEq => exact ⟨w, hEq ▸ hTrans.1⟩
+      | inr hChain => exact Becoming.«及之首步» hChain
 
 end OpenFuturePreservation
 

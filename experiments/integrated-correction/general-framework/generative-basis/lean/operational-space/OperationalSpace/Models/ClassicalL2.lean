@@ -1,6 +1,7 @@
 import OperationalSpace.Base
 import OperationalSpace.Classicality
 import ObservationalFidelity
+import Becoming.HandoffOptionEntry
 
 /-!
 # Core Kernel II — Model A: Classical Finite Probability (`OperationalSpace.Models.ClassicalL2`)
@@ -517,5 +518,110 @@ theorem l2_universal_broadcastable (U : Type*) [Fintype U] [DecidableEq U] :
     funext v
     change ∑ u : U, (if u = v then s.val u else 0) = s.val v
     simp
+
+/-! ## Section 4: `Becoming.HandoffOptionEntry` Join — Option-Value Loss as Exact Base-Norm DPI -/
+
+/-- Deterministic coarse-graining pushforward `g_* : (O → ℝ) → (Z → ℝ)` realized as an
+`OperationalChannel` between classical base-norm spaces. -/
+def coarsePushChannel {O Z : Type*} [Fintype O] [Fintype Z] [DecidableEq Z] (g : O → Z) :
+    OperationalChannel (classicalBaseNormSpace O) (classicalBaseNormSpace Z) where
+  map :=
+    { toFun := fun f z => ∑ o : O, if g o = z then f o else 0
+      map_add' := fun f₁ f₂ => funext fun z => by
+        simp only [Pi.add_apply]
+        rw [← Finset.sum_add_distrib]
+        refine Finset.sum_congr rfl fun o _ => ?_
+        split_ifs <;> ring
+      map_smul' := fun c f => funext fun z => by
+        simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun o _ => ?_
+        split_ifs <;> ring }
+  maps_pos hf z := Finset.sum_nonneg fun o _ => by
+    split_ifs
+    · exact hf o
+    · exact le_rfl
+  preserves_unit f := by
+    change ∑ z : Z, ∑ o : O, (if g o = z then f o else 0) = ∑ o : O, f o
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun o _ => ?_
+    simp
+
+/-- Clipped optimal threshold-decision surplus `∑ o, max (v o) 0` for a signed payoff vector `v`. -/
+def optSurplus {O : Type*} [Fintype O] (v : O → ℝ) : ℝ :=
+  ∑ o : O, max (v o) 0
+
+/-- Exact pointwise algebraic identity `2 * max x 0 = |x| + x`. -/
+theorem two_mul_max_zero (x : ℝ) : 2 * max x 0 = |x| + x := by
+  rcases le_total 0 x with hx | hx
+  · rw [max_eq_left hx, abs_of_nonneg hx]; ring
+  · rw [max_eq_right hx, abs_of_nonpos hx]; ring
+
+/-- Doubled clipped surplus equals `baseNorm v + unit v` on `classicalBaseNormSpace O`. -/
+theorem two_mul_optSurplus_eq_baseNorm_add_unit {O : Type*} [Fintype O] (v : O → ℝ) :
+    2 * optSurplus v =
+      (classicalBaseNormSpace O).baseNorm v + (classicalBaseNormSpace O).unit v := by
+  unfold optSurplus
+  rw [classical_baseNorm_eq_l1]
+  change 2 * ∑ o : O, max (v o) 0 = (∑ o : O, |v o|) + ∑ o : O, v o
+  rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun o _ => two_mul_max_zero (v o)
+
+/-- **Exact Base-Norm DPI Identity for Option-Value Loss (`optionValue_loss_eq_half_baseNorm_drop`):**
+For ANY finite observation coarsening `g : O → Z` and ANY signed net-payoff vector `v : O → ℝ`,
+twice the option-value coarsening loss equals the exact base-norm drop `‖v‖₁ - ‖g_* v‖₁`. -/
+theorem optionValue_loss_eq_half_baseNorm_drop {O Z : Type*} [Fintype O] [Fintype Z] [DecidableEq Z]
+    (g : O → Z) (v : O → ℝ) :
+    2 * (optSurplus v - optSurplus ((coarsePushChannel g).map v)) =
+      (classicalBaseNormSpace O).baseNorm v -
+        (classicalBaseNormSpace Z).baseNorm ((coarsePushChannel g).map v) := by
+  have hFine := two_mul_optSurplus_eq_baseNorm_add_unit v
+  have hCoarse := two_mul_optSurplus_eq_baseNorm_add_unit ((coarsePushChannel g).map v)
+  have hUnit : (classicalBaseNormSpace Z).unit ((coarsePushChannel g).map v) =
+      (classicalBaseNormSpace O).unit v :=
+    (coarsePushChannel g).preserves_unit v
+  linarith
+
+/-- **Core Kernel II Derivation of Option-Value Monotonicity (`coarse_graining_optSurplus_le_via_baseNorm_dpi`):**
+Option-value monotonicity under coarse-graining follows in two lines directly from
+`OperationalChannel.baseNorm_dpi`. -/
+theorem coarse_graining_optSurplus_le_via_baseNorm_dpi {O Z : Type*}
+    [Fintype O] [Fintype Z] [DecidableEq Z] (g : O → Z) (v : O → ℝ) :
+    optSurplus ((coarsePushChannel g).map v) ≤ optSurplus v := by
+  have hId := optionValue_loss_eq_half_baseNorm_drop g v
+  have hDpi := (coarsePushChannel g).baseNorm_dpi v
+  linarith
+
+/-- Pointwise cast bridge between `Nat` truncated subtraction in `Becoming.HandoffOptionEntry`
+and real `max (a - b) 0`. -/
+theorem nat_sub_cast_eq_max_sub (a b : Nat) :
+    ((a - b : Nat) : ℝ) = max ((a : ℝ) - (b : ℝ)) 0 := by
+  rcases le_total b a with hba | hab
+  · rw [Nat.cast_sub hba, max_eq_left (sub_nonneg.mpr (Nat.cast_le.mpr hba))]
+  · rw [Nat.sub_eq_zero_of_le hab, Nat.cast_zero,
+      max_eq_right (sub_nonpos.mpr (Nat.cast_le.mpr hab))]
+
+/-- **Exact Join with `Becoming.HandoffOptionEntry` (`handoffOptionEntry_netVec_baseNorm_bridge`):**
+For the signed payoff vector `v_o = D * P_o - k * T_o` from `Becoming.HandoffOptionEntry.posMass`
+and `totMass`, clipped `Nat` cell optima cast identically to `max (v o) 0`, and twice the
+coarse-graining option-value loss equals the exact Core Kernel II base-norm drop
+`baseNorm v - baseNorm ((coarsePushChannel g).map v)`. -/
+theorem handoffOptionEntry_netVec_baseNorm_bridge {W O Z : Type}
+    [Fintype O] [Fintype Z] [DecidableEq Z]
+    (ws : List (W × Nat)) (eqO : O → O → Bool) (f : W → O) (g : O → Z) (Q : W → Bool)
+    (k D : Nat) :
+    let v : O → ℝ := fun o =>
+      (D : ℝ) * (Becoming.HandoffOptionEntry.posMass ws eqO f Q o : ℝ) -
+        (k : ℝ) * (Becoming.HandoffOptionEntry.totMass ws eqO f o : ℝ)
+    (∀ o : O,
+      ((D * Becoming.HandoffOptionEntry.posMass ws eqO f Q o -
+        k * Becoming.HandoffOptionEntry.totMass ws eqO f o : Nat) : ℝ) = max (v o) 0) ∧
+    2 * (optSurplus v - optSurplus ((coarsePushChannel g).map v)) =
+      (classicalBaseNormSpace O).baseNorm v -
+        (classicalBaseNormSpace Z).baseNorm ((coarsePushChannel g).map v) ∧
+    optSurplus ((coarsePushChannel g).map v) ≤ optSurplus v := by
+  intro v
+  refine ⟨fun o => ?_, optionValue_loss_eq_half_baseNorm_drop g v,
+    coarse_graining_optSurplus_le_via_baseNorm_dpi g v⟩
+  rw [nat_sub_cast_eq_max_sub, Nat.cast_mul, Nat.cast_mul]
 
 end OperationalSpace.Models.ClassicalL2

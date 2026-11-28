@@ -1,4 +1,6 @@
 import Becoming.Kernel.Modal
+import Becoming.Kernel.Enriched
+import Becoming.Kernel.FiniteCounting
 import Becoming.Viability
 import Becoming.DownstreamFirewall
 import Becoming.Optimum
@@ -220,108 +222,79 @@ def SafeOrder {C S : Type} (live : C → S → Prop) (le : S → S → Prop) : P
 def NestedProfiles {C S : Type} (live : C → S → Prop) : Prop :=
   ∀ s t, ContextDominates live s t ∨ ContextDominates live t s
 
-/-- Crossed contexts defeat every context-independent total preorder. -/
+/-- Crossed contexts defeat every context-independent total preorder (Rule 9 fold onto
+`Becoming.Kernel.Enriched.total_refutes_crossed_relations`). -/
 theorem crossed_contexts_no_total_safe {C S : Type} (live : C → S → Prop)
     (le : S → S → Prop) (total : ∀ s t, le s t ∨ le t s)
     {c d : C} {a b : S}
     (hCA : live c a) (hCnB : ¬ live c b) (hDB : live d b) (hDnA : ¬ live d a) :
-    ¬ SafeOrder live le := by
-  intro hSafe
-  cases total a b with
-  | inl hAB => exact hCnB (hSafe c a b hAB hCA)
-  | inr hBA => exact hDnA (hSafe d b a hBA hDB)
+    ¬ SafeOrder live le :=
+  fun hSafe =>
+    _root_.Becoming.Kernel.Enriched.total_refutes_crossed_relations live le total
+      hCA hCnB hDB hDnA (fun x y hxy ctx hx => hSafe ctx x y hxy hx)
 
 theorem total_safe_iff_nested_profiles {C S : Type} (live : C → S → Prop) :
     (∃ P : TotalPreorder S, SafeOrder live P.le) ↔ NestedProfiles live := by
+  have hK := _root_.Becoming.Kernel.Enriched.total_safe_iff_nested live
   refine ⟨?_, ?_⟩
-  · rintro ⟨P, hSafe⟩ s t
-    cases P.total s t with
-    | inl hST => exact .inl (fun c hc => hSafe c s t hST hc)
-    | inr hTS => exact .inr (fun c hc => hSafe c t s hTS hc)
+  · rintro ⟨P, hSafe⟩
+    exact hK.mp ⟨⟨P.le, P.refl, P.trans, P.total⟩, fun x y hxy c hx => hSafe c x y hxy hx⟩
   · intro hNest
-    refine ⟨{ le := ContextDominates live
-              refl := fun _ _ h => h
-              trans := fun h1 h2 c hc => h2 c (h1 c hc)
-              total := hNest }, ?_⟩
-    intro c s t hDom hs
-    exact hDom c hs
+    obtain ⟨P, hSafe⟩ := hK.mpr hNest
+    exact ⟨⟨P.le, P.refl, P.trans, P.total⟩, fun c x y hxy hx => hSafe x y hxy c hx⟩
 
 def UpwardClosed {V : Type} (P : TotalPreorder V) (Cert : V → V → Prop) : Prop :=
   ∀ x1 x2 y1 y2, P.le x1 x2 → P.le y1 y2 → Cert x1 y1 → Cert x2 y2
 
-/-- Monotone scalar collapse: defeats ANY total-preorder solo score + upward-closed cert. -/
+/-- Monotone scalar collapse: defeats ANY total-preorder solo score + upward-closed cert
+(Rule 9 fold onto `Becoming.Kernel.Enriched.monotone_scalar_collapse`). -/
 theorem monotone_scalar_collapse {α V : Type}
     (P : TotalPreorder V) (Viab : α → α → Prop)
     {a b : α} (hComp : Viab a b) (hCloneA : ¬ Viab a a) (hCloneB : ¬ Viab b b)
     (J : α → V) (Cert : V → V → Prop) (hUp : UpwardClosed P Cert) :
-    ¬ ((∀ x y, Viab x y → Cert (J x) (J y)) ∧ (∀ x y, Cert (J x) (J y) → Viab x y)) := by
-  intro ⟨hCompC, hSoundC⟩
-  have hCab : Cert (J a) (J b) := hCompC a b hComp
-  cases P.total (J a) (J b) with
-  | inl hAB =>
-      have hCbb : Cert (J b) (J b) := hUp (J a) (J b) (J b) (J b) hAB (P.refl (J b)) hCab
-      exact hCloneB (hSoundC b b hCbb)
-  | inr hBA =>
-      have hCaa : Cert (J a) (J a) := hUp (J a) (J a) (J b) (J a) (P.refl (J a)) hBA hCab
-      exact hCloneA (hSoundC a a hCaa)
+    ¬ ((∀ x y, Viab x y → Cert (J x) (J y)) ∧ (∀ x y, Cert (J x) (J y) → Viab x y)) :=
+  _root_.Becoming.Kernel.Enriched.monotone_scalar_collapse
+    ⟨P.le, P.refl, P.trans, P.total⟩ Viab hComp hCloneA hCloneB J Cert hUp
 
 /-- Monotone aggregator collapse: any componentwise-monotone `G : V → V → W` scores some clone at
-least as high as the complementary pair `(a, b)`. -/
+least as high as the complementary pair `(a, b)` (Rule 9 fold onto
+`Becoming.Kernel.Enriched.monotone_aggregator_clone_dominates`). -/
 theorem monotone_aggregator_clone_dominates {α V W : Type}
     (P : TotalPreorder V) (Q : Preorder W) (G : V → V → W)
     (hMono : ∀ x1 x2 y1 y2, P.le x1 x2 → P.le y1 y2 → Q.le (G x1 y1) (G x2 y2))
     (J : α → V) (a b : α) :
-    Q.le (G (J a) (J b)) (G (J a) (J a)) ∨ Q.le (G (J a) (J b)) (G (J b) (J b)) := by
-  cases P.total (J a) (J b) with
-  | inl hAB => exact .inr (hMono (J a) (J b) (J b) (J b) hAB (P.refl (J b)))
-  | inr hBA => exact .inl (hMono (J a) (J a) (J b) (J a) (P.refl (J a)) hBA)
+    Q.le (G (J a) (J b)) (G (J a) (J a)) ∨ Q.le (G (J a) (J b)) (G (J b) (J b)) :=
+  _root_.Becoming.Kernel.Enriched.monotone_aggregator_clone_dominates
+    ⟨P.le, P.refl, P.trans, P.total⟩ ⟨Q.le, Q.refl, Q.trans⟩ G hMono J a b
 
 def PairwiseContextDistinct {C S : Type} (live : C → S → Prop) : List S → Prop
   | [] => True
   | x :: xs => (∀ y, y ∈ xs → ¬ ContextEq live x y) ∧ PairwiseContextDistinct live xs
 
-theorem distinct_of_pairwiseContextDistinct {C S : Type} {live : C → S → Prop} :
-    ∀ {xs : List S}, PairwiseContextDistinct live xs → Distinct xs
+theorem distinctUnder_of_pairwiseContextDistinct {C S : Type} {live : C → S → Prop} :
+    ∀ {xs : List S}, PairwiseContextDistinct live xs → DistinctUnder (ContextEq live) xs
   | [], _ => trivial
-  | x :: _, ⟨hApart, hRest⟩ =>
-      ⟨fun hMem => hApart x hMem ((contextEq_is_grammar_class live).refl x),
-       distinct_of_pairwiseContextDistinct hRest⟩
+  | _ :: _, ⟨hApart, hRest⟩ => ⟨hApart, distinctUnder_of_pairwiseContextDistinct hRest⟩
 
-/-- Constructive `0`-axiom summary lower bound via `Becoming.length_le_of_matched`. -/
+theorem distinct_of_pairwiseContextDistinct {C S : Type} {live : C → S → Prop}
+    {xs : List S} (h : PairwiseContextDistinct live xs) : Distinct xs :=
+  _root_.Becoming.Kernel.FiniteCounting.distinct_of_distinctUnder
+    (contextEq_is_grammar_class live).refl
+    (distinctUnder_of_pairwiseContextDistinct h)
+
+/-- Constructive `0`-axiom summary lower bound (Rule 9 fold onto
+`Becoming.Kernel.FiniteCounting.card_lower_bound_of_pairwise_sep`). -/
 theorem exactSummary_card_lower_bound {C S Q : Type} (live : C → S → Prop)
     (q : S → Q) (xs : List S) (codes : List Q)
     (hDistinct : PairwiseContextDistinct live xs)
     (hCover : ∀ x, x ∈ xs → q x ∈ codes)
     (hExact : ExactSummary live q) :
-    xs.length ≤ codes.length := by
-  have hDist : Distinct xs := distinct_of_pairwiseContextDistinct hDistinct
-  have hFib : ∀ s t, q s = q t → ContextEq live s t := (exactSummary_iff_fibers live q).mp hExact
-  have hWalk : ∀ {l : List S}, PairwiseContextDistinct live l →
-      ∀ a b', a ∈ l → b' ∈ l → ContextEq live a b' → a = b' := by
-    intro l
-    induction l with
-    | nil =>
-        intro _ _ _ ha
-        exact nomatch ha
-    | cons hd tl ih =>
-        intro ⟨hHdApart, hTlDist⟩ a b' ha hb' hC
-        cases ListTests.mem_cons_iff.mp ha with
-        | inl haHd =>
-            cases ListTests.mem_cons_iff.mp hb' with
-            | inl hbHd => exact haHd.trans hbHd.symm
-            | inr hbTl =>
-                have hC' : ContextEq live hd b' := haHd ▸ hC
-                exact absurd hC' (hHdApart b' hbTl)
-        | inr haTl =>
-            cases ListTests.mem_cons_iff.mp hb' with
-            | inl hbHd =>
-                have hC' : ContextEq live hd a :=
-                  (contextEq_is_grammar_class live).symm (hbHd ▸ hC)
-                exact absurd hC' (hHdApart a haTl)
-            | inr hbTl => exact ih hTlDist a b' haTl hbTl hC
-  exact length_le_of_matched (S := fun x b => q x = b) hDist
-    (fun x hx => ⟨q x, hCover x hx, rfl⟩)
-    (fun x y b hx hy hqx hqy => hWalk hDistinct x y hx hy (hFib x y (hqx.trans hqy.symm)))
+    xs.length ≤ codes.length :=
+  _root_.Becoming.Kernel.FiniteCounting.card_lower_bound_of_pairwise_sep
+    (contextEq_is_grammar_class live).refl
+    (fun h => (contextEq_is_grammar_class live).symm h)
+    (distinctUnder_of_pairwiseContextDistinct hDistinct) q hCover
+    (fun x y _ _ hEq => (exactSummary_iff_fibers live q).mp hExact x y hEq)
 
 def rangeList : Nat → List Nat
   | 0 => []
@@ -442,33 +415,11 @@ theorem findCollidingPair_none (J : Nat → Nat) :
               | inr hbrest =>
                   exact findCollidingPair_none J h a b harest hbrest hEqJ
 
-/-- Constructive `0`-axiom pigeonhole for `J : Nat → Nat` bounded below `M`. -/
+/-- Constructive `0`-axiom pigeonhole for `J : Nat → Nat` bounded below `M` (Rule 9 fold onto
+`Becoming.Kernel.FiniteCounting.nat_pigeonhole_bounded`). -/
 theorem nat_pigeonhole_bounded (M : Nat) (J : Nat → Nat) (hBound : ∀ i, i ≤ M → J i < M) :
-    ∃ i j, i < j ∧ j ≤ M ∧ J i = J j := by
-  let xs : List Nat := rangeList (M + 1)
-  let codes : List Nat := rangeList M
-  cases hColl : findCollidingPair J xs with
-  | some p =>
-      obtain ⟨ha, hb, hNe, hEqJ⟩ := findCollidingPair_some J (distinct_rangeList (M + 1)) hColl
-      have haLe : p.1 ≤ M := Nat.le_of_lt_succ (mem_rangeList_iff.mp ha)
-      have hbLe : p.2 ≤ M := Nat.le_of_lt_succ (mem_rangeList_iff.mp hb)
-      cases Nat.lt_or_ge p.1 p.2 with
-      | inl hLt => exact ⟨p.1, p.2, hLt, hbLe, hEqJ⟩
-      | inr hGe =>
-          cases Nat.eq_or_lt_of_le hGe with
-          | inl hEq => exact absurd hEq.symm hNe
-          | inr hGt => exact ⟨p.2, p.1, hGt, haLe, hEqJ.symm⟩
-  | none =>
-      have hInj := findCollidingPair_none J hColl
-      have hCov : ∀ x, x ∈ xs → ∃ c, c ∈ codes ∧ J x = c := by
-        intro x hx
-        have hxLe : x ≤ M := Nat.le_of_lt_succ (mem_rangeList_iff.mp hx)
-        exact ⟨J x, mem_rangeList_iff.mpr (hBound x hxLe), rfl⟩
-      have hLen : xs.length ≤ codes.length :=
-        length_le_of_matched (S := fun x c => J x = c) (distinct_rangeList (M + 1)) hCov
-          (fun x y _ hx hy hqx hqy => hInj x y hx hy (hqx.trans hqy.symm))
-      rw [rangeList_length (M + 1), rangeList_length M] at hLen
-      exact absurd hLen (Nat.not_le_of_gt (Nat.lt_succ_self M))
+    ∃ i j, i < j ∧ j ≤ M ∧ J i = J j :=
+  _root_.Becoming.Kernel.FiniteCounting.nat_pigeonhole_bounded M J hBound
 
 /-- Finite-code complementarity wall: any `M`-valued solo code on `M + 1` pairwise complementary
 lineages merges some `i < j`, refuting every `Cert : Nat → Nat → Prop` via `SeamLoop`. -/

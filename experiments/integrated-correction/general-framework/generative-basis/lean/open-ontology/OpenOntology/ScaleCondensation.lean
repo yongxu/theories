@@ -1,6 +1,7 @@
 import OpenOntology.Core
 import Becoming.Laws
 import Becoming.ProjectedLaws
+import Becoming.Refinement
 
 /-!
 # Endogenous Scale Condensation & Downward Emergence (`OpenOntology.ScaleCondensation`)
@@ -1872,5 +1873,88 @@ theorem condensation_two_wall_necessity_cone :
   have hMacTrue := macroConeStage_kernel_of_reserve (macroBlockTrue, 3) (Nat.le_refl 3)
   exact ⟨hSw.1, rfl, hSw.2.1, rfl, hSw.2.2.1, hSw.2.2.2, rfl, rfl,
     ⟨hMacFalse, hMacTrue⟩, microConeStage_exhausts_at_reserve_3.2.1, ⟨rfl, rfl⟩⟩
+
+/-! ## Part 7: Constructive Finite Stabilization Bridge (`Becoming.Refinement` Join) -/
+
+/-- `behavRefineEq` forms a `Becoming.Refining` chain of equivalences (`0` axioms). -/
+theorem behavRefineEq_refining {S Act : Type} (acts : List Act)
+    (guardB : S → Bool) (debitB : S → Act → Nat) (next : S → Act → S) :
+    Becoming.Refining (fun k x y => behavRefineEq acts guardB debitB next k x y = true) where
+  refl k x := (behavRefineEq_equiv acts guardB debitB next k).refl x
+  symm := fun {k _ _} h => (behavRefineEq_equiv acts guardB debitB next k).symm h
+  trans := fun {k _ _ _} h1 h2 => (behavRefineEq_equiv acts guardB debitB next k).trans h1 h2
+  finer := fun {_ _ _} h => ListTests.and_left h
+
+/-- Boolean equality on `behavRefineEq` is constructively `Becoming.Decided`. -/
+theorem behavRefineEq_decided {S Act : Type} (acts : List Act)
+    (guardB : S → Bool) (debitB : S → Act → Nat) (next : S → Act → S)
+    (k : Nat) (x y : S) :
+    Becoming.Decided (behavRefineEq acts guardB debitB next k x y = true) :=
+  match behavRefineEq acts guardB debitB next k x y with
+  | true => .inl rfl
+  | false => .inr (fun hTrue => Bool.noConfusion hTrue)
+
+/-- **Constructive Finite Stabilization (`behavRefineEq_stabilizes_within`, `Becoming.Refinement` Join):**
+Discharges the stabilization premise `hStab` of `behavRefineEq_stabilized_congruent` constructively
+via `Becoming.Refining.steady_within`: for any finite domain `dom` and initially distinguishable
+seeds `seeds ⊆ dom`, iterative Moore/bisimulation refinement stabilizes at some round `k` with
+`k + seeds.length ≤ dom.length`. -/
+theorem behavRefineEq_stabilizes_within {S Act : Type} (dom : List S) (acts : List Act)
+    (guardB : S → Bool) (debitB : S → Act → Nat) (next : S → Act → S)
+    (seeds : List S)
+    (hApart : Becoming.DistinctUnder
+      (fun x y => behavRefineEq acts guardB debitB next 0 x y = true) seeds)
+    (hSub : ∀ x, x ∈ seeds → x ∈ dom) :
+    ∃ k : Nat, k + seeds.length ≤ dom.length ∧
+      ∀ x y, x ∈ dom → y ∈ dom →
+        behavRefineEq acts guardB debitB next k x y = true →
+        behavRefineEq acts guardB debitB next (k + 1) x y = true :=
+  (behavRefineEq_refining acts guardB debitB next).steady_within
+    (fun k x y _ _ => behavRefineEq_decided acts guardB debitB next k x y)
+    hApart hSub
+
+/-- **Unconditional Finite-Domain Endogenous Congruence Synthesis (`behavRefineEq_exists_congruent`):**
+Eliminates the assumed `hStab` hypothesis of `behavRefineEq_stabilized_congruent`: given any finite
+domain `dom` and initially pairwise-apart `seeds ⊆ dom`, there constructively exists a round
+`k` with `k + seeds.length ≤ dom.length` at which `behavRefineEq ... k` is an equivalence,
+congruent on `dom × acts` (and globally `MicroCongruent` when `dom` and `acts` cover), and
+invariant on guards and debits (`0` axioms). -/
+theorem behavRefineEq_exists_congruent {S Act : Type} (dom : List S) (acts : List Act)
+    (guardB : S → Bool) (debitB : S → Act → Nat) (next : S → Act → S)
+    (seeds : List S)
+    (hApart : Becoming.DistinctUnder
+      (fun x y => behavRefineEq acts guardB debitB next 0 x y = true) seeds)
+    (hSub : ∀ x, x ∈ seeds → x ∈ dom) :
+    ∃ k : Nat, k + seeds.length ≤ dom.length ∧
+      let eqB := behavRefineEq acts guardB debitB next k
+      BoolEquiv eqB ∧
+      (∀ x y, x ∈ dom → y ∈ dom → eqB x y = true →
+        ∀ a, a ∈ acts → eqB (next x a) (next y a) = true) ∧
+      (∀ x y, eqB x y = true →
+        guardB x = guardB y ∧ ∀ a, a ∈ acts → debitB x a = debitB y a) ∧
+      ((∀ x, x ∈ dom) → (∀ a, a ∈ acts) → MicroCongruent next eqB) :=
+  match behavRefineEq_stabilizes_within dom acts guardB debitB next seeds hApart hSub with
+  | ⟨k, hBound, hStab⟩ =>
+    ⟨k, hBound, behavRefineEq_stabilized_congruent dom acts guardB debitB next k hStab⟩
+
+/-- Nonempty-domain corollary: any `x₀ ∈ dom` yields constructive stabilization within
+`k ≤ dom.length - 1` rounds (`Becoming.DistinctUnder.single` + `le_pred_of_succ_le`). -/
+theorem behavRefineEq_exists_congruent_nonempty {S Act : Type} (dom : List S) (acts : List Act)
+    (guardB : S → Bool) (debitB : S → Act → Nat) (next : S → Act → S)
+    {x₀ : S} (hx₀ : x₀ ∈ dom) :
+    ∃ k : Nat, k ≤ dom.length - 1 ∧
+      let eqB := behavRefineEq acts guardB debitB next k
+      BoolEquiv eqB ∧
+      (∀ x y, x ∈ dom → y ∈ dom → eqB x y = true →
+        ∀ a, a ∈ acts → eqB (next x a) (next y a) = true) ∧
+      (∀ x y, eqB x y = true →
+        guardB x = guardB y ∧ ∀ a, a ∈ acts → debitB x a = debitB y a) ∧
+      ((∀ x, x ∈ dom) → (∀ a, a ∈ acts) → MicroCongruent next eqB) :=
+  match behavRefineEq_exists_congruent dom acts guardB debitB next [x₀]
+      (Becoming.DistinctUnder.single x₀)
+      (fun _ hMem => match ListTests.mem_cons_iff.mp hMem with
+        | .inl hEq => hEq ▸ hx₀
+        | .inr hNil => nomatch hNil) with
+  | ⟨k, hBound, hRes⟩ => ⟨k, Becoming.le_pred_of_succ_le hBound, hRes⟩
 
 end OpenOntology.ScaleCondensation

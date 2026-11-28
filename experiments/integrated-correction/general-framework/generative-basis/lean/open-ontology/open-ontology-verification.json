@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "utc": "20261128T114927.102323Z",
+  "utc": "20261128T183108.466361Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
-  "python_optimize": false,
-  "retained_run": "open-ontology-checks/20261128T114927.102323Z",
+  "python_optimize": true,
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/open-ontology-checks/20261128T183108.466361Z",
   "target_module": "OpenOntology",
   "bridge_module": "OpenOntology",
   "package_modules": [
@@ -655,9 +655,9 @@
     "Becoming.Lexical": "1c326a77df4cea25bf95130c834195d8d5faa9e809e2f340bf6ceae95634c6db",
     "Becoming.Frontier": "bf3ecf28d3d7dd5b196ff64a69e1a8cfc7fcd329c7c35732aa77f650c6648525",
     "Becoming.Optimum": "3a4917cc1dc7ac5b0a2787083f7dcd408fb48f722b97c19305ae70d45d0ece34",
-    "ScaleIrreducibility.Core": "b93c4ec469190cf82a5b411432276301fbeb9f8367641b1497f46b10e893411a",
+    "ScaleIrreducibility.Core": "5efaa5f4b10ee5c2417eb0b34171a73ba691fd88839c64523d600e04b6f24ae6",
     "OpenOntology.Core": "ca6c000458901d958dac37ba3bbacbe6a2c43faa99d4e01f02bd92ee7ec9cd5a",
-    "OpenOntology.ScaleCondensation": "23d6905ca43e2b81d45179e13e82142e302d50091989984ccb2538a619113bb8",
+    "OpenOntology.ScaleCondensation": "3af931d067705d9663d08dd579bb8f38eecadad5d5d744d9c9658c8d3248533e",
     "OperationalSpace.Base": "c61b3353bab6378a710d7538b2f85e13dacf4f52f875fd467d9805f48ad76455",
     "UniversalKernel.Base": "ae56e8137e4f0f6f2ea76a950cb9a0dc5230c6c9b9e488e496efb2020be2eaed",
     "UniversalKernel.UniversalLaws": "9911e5057e17b4f9b97d0a758e0ef6a9b9c9284663c0dd9798abcd1786817969",
@@ -736,7 +736,7 @@
     "QuantumOperatorLayer": "20718b592c743c64d0d701900602f2cbf110e5485a91aac2e8fa015f90b739e8",
     "OperationalSpace.Classicality": "dc23c622b868420a79cc8a7cdfdf452d84f81668cd65b2516bf97cc55875df3a",
     "OperationalSpace.PureMarginalFactorization": "ca7d1edbf73f6d4981d54701198e9538d7695c56268703185a239d76e3a61f7b",
-    "OperationalSpace.Models.ClassicalL2": "791f666667a54be5f07a6f97de055237884ba28da1a9241ea0367778708faf0f",
+    "OperationalSpace.Models.ClassicalL2": "5983b778918a64bdbcd4774e86ee0eac9f438bd81865b21a1285169c9fb921d0",
     "OperationalSpace.Models.QuantumL3": "ee267f121b13056166006138629146256d6244dd7d8c4852826468ee761ba9ed",
     "UniversalKernel.PeriodicTable": "5d8eca56748949f3b008295c5edf727b093aabc3c4751d34e427af3621aa6144",
     "Becoming.PerformativeRecognition": "c6720a8e60a249fcf69809d46772a30e193a395177365cbaa5c4d0a3b28e5ac4",
@@ -750,1713 +750,1713 @@
     "OpenOntology.PeriodicTable": "8247f08d9d24f3386cc3cc0c3433ed4188d108604c84c7d8e1ace68f5fd8adb1",
     "OpenOntology": "ee446685cabcecce094d77d263b00ba58c7f735c4c57f44a78aed62ed3fad385"
   },
-  "checker_sha256": "aabaa7a9e090d2a63023a1f94214d60c97bf9a4aa7666e48bcebbb852114f13c",
+  "checker_sha256": "5e4009e08af9bbf46b5c408580a4c78f94dc007200fcd638526d8f63787988c6",
   "tamper_script_sha256": "c15d91af09d6e89a0d2d2591c05ab5b27b4528df3e478b84c247f4f5aec531bc",
   "frozen_core_receipt_utc": "20261128T082552.154214Z",
   "frozen_core_receipt_expected_utc": "20261128T082552.154214Z",
   "frozen_core_receipt_expected_sha256": "d7cec5c6878694a61b973047175fb7eaad1f8327085aac3a6f4fdc9df27e5f24",
   "frozen_core_receipt_verified": true,
   "frozen_core_receipt_sha256": "d7cec5c6878694a61b973047175fb7eaad1f8327085aac3a6f4fdc9df27e5f24",
-  "source_commit": "a00a8c7fe4354ce09c544747eaa3f21fef8504e3",
+  "source_commit": "5d326807f313e60bcdb8e50da5b30188530155e3",
   "scope": "L1-L3-constructive (Core & ScaleCondensation strictly 0 authored axioms, Mathlib-isolated compile & kernel import audit; ContinuousCondensation/OperatorTower/PeriodicTable standard Mathlib axioms)",
   "lean_steps": [
     {
       "module": "Becoming.Prelude",
-      "seconds": 4.913,
+      "seconds": 9.368,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.CoreHelpers",
-      "seconds": 1.183,
+      "seconds": 3.393,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Grammar",
-      "seconds": 4.459,
+      "seconds": 7.93,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.GrammarMap",
-      "seconds": 0.73,
+      "seconds": 2.533,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.GrammarLaws",
-      "seconds": 2.622,
+      "seconds": 9.334,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "GenerativeCore",
-      "seconds": 4.71,
+      "seconds": 8.401,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Kernel.Modal",
-      "seconds": 1.638,
+      "seconds": 3.85,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Frame",
-      "seconds": 1.361,
+      "seconds": 2.904,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.PredicateIteration",
-      "seconds": 0.826,
+      "seconds": 3.533,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.CommonResponse",
-      "seconds": 1.407,
+      "seconds": 3.678,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Kernel.DissipativeOpen",
-      "seconds": 1.422,
+      "seconds": 2.724,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Kernel.Enriched",
-      "seconds": 2.645,
+      "seconds": 4.838,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Viability",
-      "seconds": 2.188,
+      "seconds": 2.92,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Recurrence",
-      "seconds": 1.884,
+      "seconds": 4.774,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "RelationalRenewal",
-      "seconds": 4.235,
+      "seconds": 7.097,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Amounts",
-      "seconds": 1.301,
+      "seconds": 3.199,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Renewal",
-      "seconds": 0.575,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.World",
-      "seconds": 1.072,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Witnesses",
-      "seconds": 2.044,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Dependence",
-      "seconds": 2.254,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Restoration",
-      "seconds": 1.046,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Arising",
-      "seconds": 1.417,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Labelled",
-      "seconds": 1.179,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Laws",
-      "seconds": 1.902,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Joint",
-      "seconds": 1.203,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Experiment",
-      "seconds": 1.198,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Mechanism",
-      "seconds": 1.023,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Flow",
-      "seconds": 1.53,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Change",
-      "seconds": 1.1,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Evolution",
-      "seconds": 1.946,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Population",
-      "seconds": 1.749,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Dissipation",
-      "seconds": 1.724,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Locality",
-      "seconds": 1.158,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Roles",
-      "seconds": 1.546,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Reserve",
-      "seconds": 1.624,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.InAmounts",
-      "seconds": 1.775,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Space",
-      "seconds": 2.608,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Unfolding",
-      "seconds": 0.869,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Attraction",
-      "seconds": 1.48,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Capture",
-      "seconds": 0.748,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Branching",
-      "seconds": 1.554,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Kernel.Diagonal",
-      "seconds": 1.075,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Kernel.FiniteCounting",
-      "seconds": 0.833,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Diagonal",
-      "seconds": 1.059,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.RelSpan",
-      "seconds": 3.108,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.OplaxHistory",
-      "seconds": 1.43,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Histories",
-      "seconds": 1.291,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Decidedness",
-      "seconds": 1.472,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Refinement",
-      "seconds": 1.016,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Likeness",
-      "seconds": 4.084,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Lasting",
-      "seconds": 1.977,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Seeking",
-      "seconds": 0.802,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.PaceCore",
-      "seconds": 0.871,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.SeekingRuns",
-      "seconds": 0.954,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Enough",
-      "seconds": 1.26,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Settling",
-      "seconds": 1.336,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.LastChange",
-      "seconds": 1.121,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.BandRest",
-      "seconds": 0.858,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.RegimeMargin",
-      "seconds": 3.697,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Premises",
-      "seconds": 2.03,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Sampling",
-      "seconds": 1.6,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.MultiScaleViability",
-      "seconds": 3.014,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.OpenComposition",
-      "seconds": 3.885,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.PolyCompositionCore",
-      "seconds": 1.883,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.OpenEndedComposition",
-      "seconds": 4.37,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Admission",
-      "seconds": 1.116,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Regions",
-      "seconds": 0.952,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Retaining",
-      "seconds": 1.406,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Continuation",
-      "seconds": 1.95,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Clearing",
-      "seconds": 1.301,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Metaethics",
-      "seconds": 1.108,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.EvaluativeIndependence",
-      "seconds": 1.778,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Significance",
-      "seconds": 1.228,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Interdependence",
-      "seconds": 1.147,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Feedback",
-      "seconds": 1.788,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.BoundedSignificance",
-      "seconds": 0.834,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "InquirySufficiency",
-      "seconds": 1.206,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Inquiry",
-      "seconds": 1.564,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.Extension",
-      "seconds": 0.992,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "Becoming.ValuationFrames",
       "seconds": 1.354,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
+      "module": "Becoming.World",
+      "seconds": 2.858,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Witnesses",
+      "seconds": 2.956,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Dependence",
+      "seconds": 4.281,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Restoration",
+      "seconds": 1.279,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Arising",
+      "seconds": 1.684,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Labelled",
+      "seconds": 2.33,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Laws",
+      "seconds": 3.254,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Joint",
+      "seconds": 4.776,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Experiment",
+      "seconds": 3.695,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Mechanism",
+      "seconds": 3.959,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Flow",
+      "seconds": 2.109,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Change",
+      "seconds": 3.599,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Evolution",
+      "seconds": 5.873,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Population",
+      "seconds": 6.981,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Dissipation",
+      "seconds": 6.245,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Locality",
+      "seconds": 2.571,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Roles",
+      "seconds": 5.674,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Reserve",
+      "seconds": 5.017,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.InAmounts",
+      "seconds": 4.917,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Space",
+      "seconds": 5.07,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Unfolding",
+      "seconds": 4.688,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Attraction",
+      "seconds": 2.886,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Capture",
+      "seconds": 2.234,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Branching",
+      "seconds": 5.513,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Kernel.Diagonal",
+      "seconds": 1.768,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Kernel.FiniteCounting",
+      "seconds": 2.166,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Diagonal",
+      "seconds": 2.968,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.RelSpan",
+      "seconds": 9.652,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.OplaxHistory",
+      "seconds": 2.373,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Histories",
+      "seconds": 5.047,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Decidedness",
+      "seconds": 5.812,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Refinement",
+      "seconds": 3.654,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Likeness",
+      "seconds": 23.573,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Lasting",
+      "seconds": 4.784,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Seeking",
+      "seconds": 1.937,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.PaceCore",
+      "seconds": 2.674,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.SeekingRuns",
+      "seconds": 3.387,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Enough",
+      "seconds": 3.775,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Settling",
+      "seconds": 3.383,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.LastChange",
+      "seconds": 3.999,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.BandRest",
+      "seconds": 3.209,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.RegimeMargin",
+      "seconds": 14.563,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Premises",
+      "seconds": 9.062,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Sampling",
+      "seconds": 6.446,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.MultiScaleViability",
+      "seconds": 10.24,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.OpenComposition",
+      "seconds": 11.268,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.PolyCompositionCore",
+      "seconds": 13.278,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.OpenEndedComposition",
+      "seconds": 6.481,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Admission",
+      "seconds": 6.727,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Regions",
+      "seconds": 3.57,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Retaining",
+      "seconds": 5.175,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Continuation",
+      "seconds": 6.533,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Clearing",
+      "seconds": 4.057,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Metaethics",
+      "seconds": 1.254,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.EvaluativeIndependence",
+      "seconds": 4.751,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Significance",
+      "seconds": 4.264,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Interdependence",
+      "seconds": 5.872,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Feedback",
+      "seconds": 11.192,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.BoundedSignificance",
+      "seconds": 2.955,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "InquirySufficiency",
+      "seconds": 4.264,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Inquiry",
+      "seconds": 2.515,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.Extension",
+      "seconds": 5.363,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.ValuationFrames",
+      "seconds": 3.749,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false
+    },
+    {
       "module": "Becoming.Correspondence",
-      "seconds": 1.026,
+      "seconds": 2.217,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Descent",
-      "seconds": 1.097,
+      "seconds": 4.026,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Standpoints",
-      "seconds": 1.04,
+      "seconds": 4.278,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Boundaries",
-      "seconds": 1.45,
+      "seconds": 3.774,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.SelectionTerm",
-      "seconds": 1.286,
+      "seconds": 5.658,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Integers",
-      "seconds": 0.821,
+      "seconds": 2.177,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Reproduction",
-      "seconds": 1.778,
+      "seconds": 5.345,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.SelectionLevels",
-      "seconds": 3.417,
+      "seconds": 7.716,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.GroupEnding",
-      "seconds": 1.375,
+      "seconds": 2.484,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Weightings",
-      "seconds": 7.34,
+      "seconds": 12.813,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.StrainWorldCore",
-      "seconds": 1.485,
+      "seconds": 4.498,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Testing",
-      "seconds": 1.843,
+      "seconds": 5.21,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Response",
-      "seconds": 1.324,
+      "seconds": 6.395,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Counterfactual",
-      "seconds": 1.406,
+      "seconds": 3.909,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Selection",
-      "seconds": 1.277,
+      "seconds": 3.918,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Learning",
-      "seconds": 1.783,
+      "seconds": 11.25,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Readout",
-      "seconds": 0.855,
+      "seconds": 1.875,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.ProjectedLaws",
-      "seconds": 0.754,
+      "seconds": 3.421,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.CausalAbstraction",
-      "seconds": 2.503,
+      "seconds": 17.881,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.DownstreamFirewall",
-      "seconds": 0.719,
+      "seconds": 2.665,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.CausalConeDownstream",
-      "seconds": 2.157,
+      "seconds": 4.995,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.StrainWorldConeBridge",
-      "seconds": 0.959,
+      "seconds": 1.883,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Ideals",
-      "seconds": 4.69,
+      "seconds": 8.81,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.RuleCapture",
-      "seconds": 2.436,
+      "seconds": 5.588,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Context",
-      "seconds": 1.329,
+      "seconds": 3.116,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Description",
-      "seconds": 1.229,
+      "seconds": 3.598,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Identification",
-      "seconds": 13.297,
+      "seconds": 76.66,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.LumpingCore",
-      "seconds": 0.929,
+      "seconds": 3.03,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.ClosedCapture",
-      "seconds": 1.179,
+      "seconds": 4.831,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Pace",
-      "seconds": 0.919,
+      "seconds": 3.167,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Joining",
-      "seconds": 1.859,
+      "seconds": 6.931,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Segmentation",
-      "seconds": 4.085,
+      "seconds": 6.491,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Granularity",
-      "seconds": 2.023,
+      "seconds": 4.169,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Keeping",
-      "seconds": 1.623,
+      "seconds": 1.893,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.JointKeeping",
-      "seconds": 0.943,
+      "seconds": 4.017,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.WayStepCore",
-      "seconds": 1.249,
+      "seconds": 2.385,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.PacedStock",
-      "seconds": 4.063,
+      "seconds": 6.845,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.EndogenousDetectionRace",
-      "seconds": 4.015,
+      "seconds": 26.665,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.EndogenousHeadroomDP",
-      "seconds": 1.227,
+      "seconds": 8.254,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.ShownOrder",
-      "seconds": 0.741,
+      "seconds": 3.138,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Weighted",
-      "seconds": 1.484,
+      "seconds": 2.679,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Typicality",
-      "seconds": 1.305,
+      "seconds": 1.616,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.ConditionalWeights",
-      "seconds": 1.42,
+      "seconds": 1.704,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Blanket",
-      "seconds": 1.153,
+      "seconds": 4.381,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Narrowing",
-      "seconds": 1.348,
+      "seconds": 1.77,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.ReadingLoop",
-      "seconds": 1.609,
+      "seconds": 3.581,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.RevisionRoutes",
-      "seconds": 0.755,
+      "seconds": 2.468,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.RevisionPlans",
-      "seconds": 1.369,
+      "seconds": 3.212,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.HeldForReading",
-      "seconds": 2.853,
+      "seconds": 5.062,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Undecided",
-      "seconds": 1.329,
+      "seconds": 5.053,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.PremiseRecognition",
-      "seconds": 2.065,
+      "seconds": 5.185,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.HandoffOptionEntry",
-      "seconds": 2.119,
+      "seconds": 22.923,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.PulseSiteCapDiscovery",
-      "seconds": 1.556,
+      "seconds": 7.635,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.DynamicSiteCapDiscovery",
-      "seconds": 1.326,
+      "seconds": 6.428,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.IntegerOrder",
-      "seconds": 0.589,
+      "seconds": 1.763,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Acceptance",
-      "seconds": 0.649,
+      "seconds": 1.466,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.GuardHorizon",
-      "seconds": 1.592,
+      "seconds": 17.983,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Stock",
-      "seconds": 1.457,
+      "seconds": 2.715,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Revision",
-      "seconds": 1.341,
+      "seconds": 13.72,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.OpenedCorrection",
-      "seconds": 0.863,
+      "seconds": 4.297,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "GenerativeViability.Core",
-      "seconds": 2.859,
+      "seconds": 23.466,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Openness",
-      "seconds": 1.934,
+      "seconds": 12.544,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Resolution",
-      "seconds": 2.821,
+      "seconds": 8.303,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Entropy",
-      "seconds": 2.243,
+      "seconds": 9.44,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.SelectionReach",
-      "seconds": 0.792,
+      "seconds": 4.019,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.DrawnBeyond",
-      "seconds": 1.404,
+      "seconds": 5.408,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Lexical",
-      "seconds": 1.303,
+      "seconds": 3.845,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Frontier",
-      "seconds": 1.193,
+      "seconds": 4.887,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Optimum",
-      "seconds": 8.664,
+      "seconds": 30.335,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "ScaleIrreducibility.Core",
-      "seconds": 1.803,
+      "seconds": 11.674,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "OpenOntology.Core",
-      "seconds": 1.851,
+      "seconds": 12.948,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": true
     },
     {
       "module": "OpenOntology.ScaleCondensation",
-      "seconds": 1.721,
+      "seconds": 7.986,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": true
     },
     {
       "module": "OperationalSpace.Base",
-      "seconds": 9.607,
+      "seconds": 139.697,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "UniversalKernel.Base",
-      "seconds": 5.384,
+      "seconds": 90.065,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "UniversalKernel.UniversalLaws",
-      "seconds": 4.812,
+      "seconds": 142.971,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "FiniteProbKrylov",
-      "seconds": 32.918,
+      "seconds": 139.752,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.RuleShaping",
-      "seconds": 1.373,
+      "seconds": 5.775,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.PoolFromCourse",
-      "seconds": 1.056,
+      "seconds": 4.522,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.SelectionGap",
-      "seconds": 0.78,
+      "seconds": 3.605,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.SelectionPoolCore",
-      "seconds": 0.675,
+      "seconds": 3.052,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.SelectionPool",
-      "seconds": 1.167,
+      "seconds": 2.073,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.CoupledDrawers",
-      "seconds": 1.47,
+      "seconds": 5.952,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Horizon",
-      "seconds": 1.055,
+      "seconds": 3.882,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Distinguishing",
-      "seconds": 1.14,
+      "seconds": 3.163,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Parting",
-      "seconds": 1.459,
+      "seconds": 6.359,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Onward",
-      "seconds": 0.895,
+      "seconds": 6.72,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.LawAlongRun",
-      "seconds": 1.26,
+      "seconds": 5.522,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Bundles",
-      "seconds": 0.952,
+      "seconds": 4.814,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Identity",
-      "seconds": 2.466,
+      "seconds": 9.752,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Persistence",
-      "seconds": 2.181,
+      "seconds": 4.406,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.ContinuedClasses",
-      "seconds": 1.932,
+      "seconds": 5.918,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.EventualWidening",
-      "seconds": 0.934,
+      "seconds": 4.857,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.ReachableRanges",
-      "seconds": 2.153,
+      "seconds": 8.772,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.TimedResponse",
-      "seconds": 1.158,
+      "seconds": 4.54,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Junctures",
-      "seconds": 1.059,
+      "seconds": 6.692,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Learnable",
-      "seconds": 1.072,
+      "seconds": 4.711,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.HistoryLanguages",
-      "seconds": 1.093,
+      "seconds": 3.822,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.HistoryIdeals",
-      "seconds": 1.839,
+      "seconds": 8.175,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Verification",
-      "seconds": 1.494,
+      "seconds": 5.107,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.LimitVerification",
-      "seconds": 1.529,
+      "seconds": 5.758,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.LearnableRuns",
-      "seconds": 0.889,
+      "seconds": 3.098,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.LearningRuns",
-      "seconds": 0.968,
+      "seconds": 4.634,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Commuting",
-      "seconds": 0.7,
+      "seconds": 2.729,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.JointPlans",
-      "seconds": 0.608,
+      "seconds": 1.728,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Exclusion",
-      "seconds": 1.099,
+      "seconds": 4.644,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Propagation",
-      "seconds": 1.572,
+      "seconds": 6.286,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Regulation",
-      "seconds": 3.258,
+      "seconds": 8.326,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.SetPointOptimum",
-      "seconds": 1.996,
+      "seconds": 6.839,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.FreeEnergyGuarantees",
-      "seconds": 1.995,
+      "seconds": 5.003,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Composition",
-      "seconds": 1.337,
+      "seconds": 2.649,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.AdaptiveLoops",
-      "seconds": 3.977,
+      "seconds": 6.184,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "AlignmentReals",
-      "seconds": 18.837,
+      "seconds": 150.373,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.FreeEnergyCounting",
-      "seconds": 1.711,
+      "seconds": 4.536,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "FreeEnergyReals",
-      "seconds": 9.761,
+      "seconds": 59.209,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.LumpedSeeking",
-      "seconds": 0.911,
+      "seconds": 3.085,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "ExpectedFreeEnergyReals",
-      "seconds": 10.893,
+      "seconds": 62.152,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "CellsUnderNoise",
-      "seconds": 7.508,
+      "seconds": 66.823,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "LinearBlankets",
-      "seconds": 28.457,
+      "seconds": 205.363,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "EntropyProduction",
-      "seconds": 10.975,
+      "seconds": 60.504,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "RegimeReals",
-      "seconds": 9.141,
+      "seconds": 51.197,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Loops",
-      "seconds": 2.89,
+      "seconds": 7.608,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Remainder",
-      "seconds": 1.414,
+      "seconds": 4.911,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Closing",
-      "seconds": 1.311,
+      "seconds": 3.76,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Frequency",
-      "seconds": 1.391,
+      "seconds": 7.42,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Representation",
-      "seconds": 9.624,
+      "seconds": 51.173,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "SlowingDown",
-      "seconds": 9.248,
+      "seconds": 76.766,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "BecomingReals",
-      "seconds": 9.471,
+      "seconds": 118.427,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.ContingentPlans",
-      "seconds": 1.709,
+      "seconds": 2.852,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Actuation",
-      "seconds": 2.43,
+      "seconds": 3.536,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.TreeSearch",
-      "seconds": 1.385,
+      "seconds": 3.893,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.FaultEnvelopes",
-      "seconds": 0.701,
+      "seconds": 1.921,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Transactions",
-      "seconds": 1.746,
+      "seconds": 7.669,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.Reconfiguration",
-      "seconds": 1.752,
+      "seconds": 11.039,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.PolyComposition",
-      "seconds": 7.641,
+      "seconds": 17.259,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.OplaxHistoryBridges",
-      "seconds": 1.415,
+      "seconds": 3.746,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "ObservationalFidelity",
-      "seconds": 6.193,
+      "seconds": 139.479,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "ScaleIrreducibility.ContinuousMargin",
-      "seconds": 9.629,
+      "seconds": 137.561,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "OperationalSpace.DonskerVaradhan",
-      "seconds": 5.646,
+      "seconds": 136.618,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "GenerativeViability.ContinuousFEPBridge",
-      "seconds": 9.891,
+      "seconds": 143.164,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "OpenOntology.ContinuousCondensation",
-      "seconds": 6.508,
+      "seconds": 143.957,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "QuantumOperatorLayer.QuantumOperatorBase",
-      "seconds": 32.9,
+      "seconds": 131.664,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "QuantumOperatorLayer.IncompatibleObservables",
-      "seconds": 12.845,
+      "seconds": 150.758,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "QuantumOperatorLayer.SubalgebraBoundary",
-      "seconds": 23.53,
+      "seconds": 197.198,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "QuantumOperatorLayer.BellBlindness",
-      "seconds": 15.942,
+      "seconds": 166.685,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "QuantumOperatorLayer.PetzRecovery",
-      "seconds": 23.06,
+      "seconds": 195.967,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "QuantumOperatorLayer.QuantumCommutativeBridge",
-      "seconds": 6.504,
+      "seconds": 104.663,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "QuantumOperatorLayer.EvaluativeFirewallBridge",
-      "seconds": 6.161,
+      "seconds": 135.344,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "QuantumOperatorLayer",
-      "seconds": 5.339,
+      "seconds": 184.481,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "OperationalSpace.Classicality",
-      "seconds": 7.518,
+      "seconds": 98.386,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "OperationalSpace.PureMarginalFactorization",
-      "seconds": 7.017,
+      "seconds": 238.326,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "OperationalSpace.Models.ClassicalL2",
-      "seconds": 11.316,
+      "seconds": 144.968,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "OperationalSpace.Models.QuantumL3",
-      "seconds": 7.849,
+      "seconds": 218.307,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "UniversalKernel.PeriodicTable",
-      "seconds": 10.0,
+      "seconds": 198.277,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.PerformativeRecognition",
-      "seconds": 1.28,
+      "seconds": 6.495,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "Becoming.SeamLoop",
-      "seconds": 1.889,
+      "seconds": 12.267,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "UniversalKernel.Instances",
-      "seconds": 4.206,
+      "seconds": 122.582,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "UniversalKernel",
-      "seconds": 3.328,
+      "seconds": 179.926,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "GenerativeViability.DynamicSubalgebraBoundary",
-      "seconds": 9.103,
+      "seconds": 113.424,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "ScaleIrreducibility.OperatorBoundary",
-      "seconds": 4.722,
+      "seconds": 122.579,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "OpenOntology.OperatorTower",
-      "seconds": 8.185,
+      "seconds": 227.892,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "ScaleIrreducibility.PeriodicTable",
-      "seconds": 3.702,
+      "seconds": 179.916,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "OpenOntology.PeriodicTable",
-      "seconds": 5.306,
+      "seconds": 184.498,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "OpenOntology",
-      "seconds": 3.112,
+      "seconds": 146.597,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
@@ -3103,8 +3103,8 @@
       "axioms": [
         "propext"
       ],
-      "theorems": 56,
-      "declaration_count": 114,
+      "theorems": 61,
+      "declaration_count": 119,
       "declarations": [
         {
           "name": "OpenOntology.ScaleCondensation.BoolEquiv",
@@ -3675,10 +3675,35 @@
           "name": "OpenOntology.ScaleCondensation.condensation_two_wall_necessity_cone",
           "kind": "theorem",
           "axioms": []
+        },
+        {
+          "name": "OpenOntology.ScaleCondensation.behavRefineEq_refining",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "OpenOntology.ScaleCondensation.behavRefineEq_decided",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "OpenOntology.ScaleCondensation.behavRefineEq_stabilizes_within",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "OpenOntology.ScaleCondensation.behavRefineEq_exists_congruent",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "OpenOntology.ScaleCondensation.behavRefineEq_exists_congruent_nonempty",
+          "kind": "theorem",
+          "axioms": []
         }
       ],
       "environment_audit": {
-        "module_constants": 234,
+        "module_constants": 244,
         "source_private_declarations": 0,
         "compiler_private_constants": 3,
         "axioms": [
@@ -3687,6 +3712,7 @@
         "kernel_direct_imports": [
           "Becoming.Laws",
           "Becoming.ProjectedLaws",
+          "Becoming.Refinement",
           "Init",
           "OpenOntology.Core"
         ],
@@ -4974,9 +5000,572 @@
       "kernel_checked": true
     }
   ],
-  "tampers_checked": false,
-  "tamper_report": null,
-  "elapsed_seconds": 209.817,
+  "tampers_checked": true,
+  "tamper_report": {
+    "status": "passed",
+    "positive_controls_passed": 5,
+    "positive_controls_total": 5,
+    "positive_controls": [
+      {
+        "module": "OpenOntology.Core",
+        "source": "Core.lean",
+        "exit": 0,
+        "clean_output": true,
+        "passed": true
+      },
+      {
+        "module": "OpenOntology.ScaleCondensation",
+        "source": "ScaleCondensation.lean",
+        "exit": 0,
+        "clean_output": true,
+        "passed": true
+      },
+      {
+        "module": "OpenOntology.ContinuousCondensation",
+        "source": "ContinuousCondensation.lean",
+        "exit": 0,
+        "clean_output": true,
+        "passed": true
+      },
+      {
+        "module": "OpenOntology.OperatorTower",
+        "source": "OperatorTower.lean",
+        "exit": 0,
+        "clean_output": true,
+        "passed": true
+      },
+      {
+        "module": "OpenOntology.PeriodicTable",
+        "source": "PeriodicTable.lean",
+        "exit": 0,
+        "clean_output": true,
+        "passed": true
+      }
+    ],
+    "probe_positive_controls_passed": 4,
+    "probe_positive_controls_total": 4,
+    "probe_positive_controls": [
+      {
+        "name": "T1_drop_proj_source_in_source_obligation",
+        "module": "OpenOntology.Core",
+        "target_decl": "admissibleHandoff_preserves_source_obligation_probe",
+        "target_line_span": [
+          1657,
+          1679
+        ],
+        "exit": 0,
+        "clean_output": true,
+        "passed": true
+      },
+      {
+        "name": "T11_weaken_fast_contraction_in_decay",
+        "module": "OpenOntology.ContinuousCondensation",
+        "target_decl": "fastSlow_exact_decay_to_manifold_probe",
+        "target_line_span": [
+          1065,
+          1126
+        ],
+        "exit": 0,
+        "clean_output": true,
+        "passed": true
+      },
+      {
+        "name": "T19_drop_reserve_after_switch_in_overdraft",
+        "module": "OpenOntology.Core",
+        "target_decl": "switchover_overdraft_rejected_probe",
+        "target_line_span": [
+          1657,
+          1663
+        ],
+        "exit": 0,
+        "clean_output": true,
+        "passed": true
+      },
+      {
+        "name": "T20_relax_micro_exhaustion_iface_draw",
+        "module": "OpenOntology.ScaleCondensation",
+        "target_decl": "microConeStage_exhausts_at_reserve_3_probe",
+        "target_line_span": [
+          1961,
+          1968
+        ],
+        "exit": 0,
+        "clean_output": true,
+        "passed": true
+      }
+    ],
+    "tampers_passed": 20,
+    "tampers_total": 20,
+    "tampers": [
+      {
+        "name": "T1_drop_proj_source_in_source_obligation",
+        "module": "OpenOntology.Core",
+        "target_decl": "admissibleHandoff_preserves_source_obligation_probe",
+        "mode": "append_probe_replace",
+        "mutation_summary": "Drop proj_source (pullback.projState s₂ = s₁) inside positive-controlled admissibleHandoff_preserves_source_obligation_probe",
+        "target_line_span": [
+          1657,
+          1679
+        ],
+        "first_error_line": 1674,
+        "first_diagnostic": "Core.lean:1674:21: error: Type mismatch",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T2_drop_headroom_cone_in_handoff_derivation",
+        "module": "OpenOntology.Core",
+        "target_decl": "headroom_handoff_derives_kernel",
+        "mode": "replace",
+        "mutation_summary": "Drop hCone premise in headroom_handoff_derives_kernel",
+        "target_line_span": [
+          279,
+          313
+        ],
+        "first_error_line": 307,
+        "first_diagnostic": "Core.lean:307:23: error: Type mismatch",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T3_flip_non_sealing_to_sealing",
+        "module": "OpenOntology.Core",
+        "target_decl": "open_ontology_universal_non_sealing",
+        "mode": "replace",
+        "mutation_summary": "Flip ¬ SealingConstraint ext to SealingConstraint ext in open_ontology_universal_non_sealing",
+        "target_line_span": [
+          441,
+          502
+        ],
+        "first_error_line": 500,
+        "first_diagnostic": "Core.lean:500:17: error: Application type mismatch: The argument",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T4_drop_diagonal_negation_in_guard_split",
+        "module": "OpenOntology.Core",
+        "target_decl": "diagonal_guard_relevant_extension",
+        "mode": "replace",
+        "mutation_summary": "Drop ¬ vocab s₁ s₁ antidiagonal premise in diagonal_guard_relevant_extension",
+        "target_line_span": [
+          1083,
+          1108
+        ],
+        "first_error_line": 1097,
+        "first_diagnostic": "Core.lean:1097:55: error: Type mismatch",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T5_inflate_sharp_carrier_count",
+        "module": "OpenOntology.Core",
+        "target_decl": "open_ontology_tower_exceeds_every_fixed_carrier",
+        "mode": "replace",
+        "mutation_summary": "Inflate sharp towerLiveStates length from B + 1 to B + 2 in open_ontology_tower_exceeds_every_fixed_carrier",
+        "target_line_span": [
+          967,
+          1029
+        ],
+        "first_error_line": 999,
+        "first_diagnostic": "Core.lean:999:38: error: Application type mismatch: The argument",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T6_drop_anchor_flag_in_epoch_adapter",
+        "module": "OpenOntology.Core",
+        "target_decl": "epochHandoff_to_admissibleHandoff",
+        "mode": "replace",
+        "mutation_summary": "Weaken anchored := true to false in epochHandoff_to_admissibleHandoff",
+        "target_line_span": [
+          1281,
+          1325
+        ],
+        "first_error_line": 1302,
+        "first_diagnostic": "Core.lean:1302:53: error: Application type mismatch: The argument",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T7_drop_micro_congruence",
+        "module": "OpenOntology.ScaleCondensation",
+        "target_decl": "condense_commutes_macroNext",
+        "mode": "replace",
+        "mutation_summary": "Drop MicroCongruent next eqB premise in condense_commutes_macroNext",
+        "target_line_span": [
+          458,
+          473
+        ],
+        "first_error_line": 467,
+        "first_diagnostic": "ScaleCondensation.lean:467:7: error: Function expected at",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T8_drop_guard_invariance_in_kernel_iff",
+        "module": "OpenOntology.ScaleCondensation",
+        "target_decl": "condensedProcess_kernel_iff",
+        "mode": "replace",
+        "mutation_summary": "Drop eqB-guard invariance hGuardResp in condensedProcess_kernel_iff",
+        "target_line_span": [
+          558,
+          573
+        ],
+        "first_error_line": 568,
+        "first_diagnostic": "ScaleCondensation.lean:568:10: error: Function expected at",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T9_drop_bool_equiv_in_canonRep",
+        "module": "OpenOntology.ScaleCondensation",
+        "target_decl": "canonRep_eq_iff",
+        "mode": "replace",
+        "mutation_summary": "Drop BoolEquiv eqB premise in canonRep_eq_iff",
+        "target_line_span": [
+          102,
+          121
+        ],
+        "first_error_line": 106,
+        "first_diagnostic": "ScaleCondensation.lean:106:30: error: Application type mismatch: The argument",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T10_tighten_w1_sharp_cone_ceiling",
+        "module": "OpenOntology.ScaleCondensation",
+        "target_decl": "condensation_two_wall_necessity_cone",
+        "mode": "replace",
+        "mutation_summary": "Tighten sharp W1 worstTotalBurden ceiling from .fin 3 to .fin 2 in condensation_two_wall_necessity_cone",
+        "target_line_span": [
+          1841,
+          1876
+        ],
+        "first_error_line": 1874,
+        "first_diagnostic": "ScaleCondensation.lean:1874:62: error: Application type mismatch: The argument",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T11_weaken_fast_contraction_in_decay",
+        "module": "OpenOntology.ContinuousCondensation",
+        "target_decl": "fastSlow_exact_decay_to_manifold_probe",
+        "mode": "append_probe_replace",
+        "mutation_summary": "Weaken lamFast < 1 to lamFast ≤ 1 inside positive-controlled fastSlow_exact_decay_to_manifold_probe",
+        "target_line_span": [
+          1065,
+          1126
+        ],
+        "first_error_line": 1101,
+        "first_diagnostic": "ContinuousCondensation.lean:1101:23: error: Type mismatch",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T12_relax_leakage_slack_bound",
+        "module": "OpenOntology.ContinuousCondensation",
+        "target_decl": "approxCondensation_transfers_viability_kernel",
+        "mode": "replace",
+        "mutation_summary": "Relax leakage slack C.δ ≤ (1 - C.lamMacro) * Δ by + 1 in approxCondensation_transfers_viability_kernel",
+        "target_line_span": [
+          271,
+          291
+        ],
+        "first_error_line": 287,
+        "first_diagnostic": "ContinuousCondensation.lean:287:24: error: Application type mismatch: The argument",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T13_weaken_tower_native_disturbance_scale",
+        "module": "OpenOntology.OperatorTower",
+        "target_decl": "tower_stage_noncommuting_disturbance_wall",
+        "mode": "replace",
+        "mutation_summary": "Weaken 1 ≤ scale to 0 ≤ scale in tower-native tower_stage_noncommuting_disturbance_wall",
+        "target_line_span": [
+          808,
+          950
+        ],
+        "first_error_line": 946,
+        "first_diagnostic": "OperatorTower.lean:946:59: error: Application type mismatch: The argument",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T14_weaken_l3_center_growth_branching",
+        "module": "OpenOntology.OperatorTower",
+        "target_decl": "l3_inductive_typeI_center_growth",
+        "mode": "replace",
+        "mutation_summary": "Weaken 1 ≤ m to 0 ≤ m in l3_inductive_typeI_center_growth",
+        "target_line_span": [
+          447,
+          463
+        ],
+        "first_error_line": 458,
+        "first_diagnostic": "OperatorTower.lean:458:98: error: Application type mismatch: The argument",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T15_drop_inhabited_witness_on_multi_dim_firewall",
+        "module": "OpenOntology.PeriodicTable",
+        "target_decl": "openOntology_multi_dim_firewall",
+        "mode": "replace",
+        "mutation_summary": "Drop (hInhab : ∃ w, law w) in openOntology_multi_dim_firewall",
+        "target_line_span": [
+          667,
+          783
+        ],
+        "first_error_line": 754,
+        "first_diagnostic": "PeriodicTable.lean:754:56: error(lean.unknownIdentifier): Unknown identifier `hw₀`",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T16_drop_independent_on_coupled_firewall",
+        "module": "OpenOntology.PeriodicTable",
+        "target_decl": "openOntology_coupled_firewall_of_independent",
+        "mode": "replace",
+        "mutation_summary": "Drop (hInd : EvaluativeIndependence.Independent law) in openOntology_coupled_firewall_of_independent",
+        "target_line_span": [
+          784,
+          809
+        ],
+        "first_error_line": 797,
+        "first_diagnostic": "PeriodicTable.lean:797:29: error(lean.invalidField): Invalid field `entails_iff_universal`: The environment does not contain `True.entails_iff_universal`, so it is not possible to project the field `entails_iff_universal` from an expression",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T17_relax_w1_partition_uniqueness_ceiling",
+        "module": "OpenOntology.ScaleCondensation",
+        "target_decl": "condensation_unique_viable_partition_of_dom4",
+        "mode": "replace",
+        "mutation_summary": "Relax sharp ceiling .fin 3 to .fin 6 in condensation_unique_viable_partition_of_dom4 (where 4-class micro partition also fits)",
+        "target_line_span": [
+          1620,
+          1840
+        ],
+        "first_error_line": 1672,
+        "first_diagnostic": "ScaleCondensation.lean:1672:10: error: Application type mismatch: The argument",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T18_drop_stabilization_in_behavRefineEq",
+        "module": "OpenOntology.ScaleCondensation",
+        "target_decl": "behavRefineEq_stabilized_congruent",
+        "mode": "replace",
+        "mutation_summary": "Drop stabilization premise hStab in behavRefineEq_stabilized_congruent",
+        "target_line_span": [
+          427,
+          448
+        ],
+        "first_error_line": 441,
+        "first_diagnostic": "ScaleCondensation.lean:441:39: error: Function expected at",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T19_drop_reserve_after_switch_in_overdraft",
+        "module": "OpenOntology.Core",
+        "target_decl": "switchover_overdraft_rejected_probe",
+        "mode": "append_probe_replace",
+        "mutation_summary": "Replace additive reserve_after_switch (4 + O₂.reserve s₂ ≤ 3) with saturating subtraction (O₂.reserve s₂ ≤ 3 - 4) inside positive-controlled probe",
+        "target_line_span": [
+          1657,
+          1663
+        ],
+        "first_error_line": 1660,
+        "first_diagnostic": "Core.lean:1660:72: error: Application type mismatch: The argument",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T20_relax_micro_exhaustion_iface_draw",
+        "module": "OpenOntology.ScaleCondensation",
+        "target_decl": "microConeStage_exhausts_at_reserve_3_probe",
+        "mode": "append_probe_replace",
+        "mutation_summary": "Relax micro interface draw from iDraw = 4 to condensed iDraw = 1 inside positive-controlled microConeStage_exhausts_at_reserve_3_probe",
+        "target_line_span": [
+          1961,
+          1968
+        ],
+        "first_error_line": 1967,
+        "first_diagnostic": "ScaleCondensation.lean:1967:2: error: Type mismatch",
+        "exit": 1,
+        "passed": true
+      }
+    ],
+    "rule9_joins_passed": 18,
+    "rule9_joins_total": 18,
+    "rule9_joins": [
+      {
+        "target": "OpenOntology.diagonal_context_extension_escapes_any_fixed_vocabulary",
+        "target_module": "OpenOntology.Core",
+        "dependency": "Becoming.Diagonal.claims_gap",
+        "dependency_module": "Becoming.Diagonal",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.diagonal_obs_extension_escapes_any_internal_probe",
+        "target_module": "OpenOntology.Core",
+        "dependency": "Becoming.Diagonal.gap_unsaid",
+        "dependency_module": "Becoming.Diagonal",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.diagonal_guard_relevant_extension",
+        "target_module": "OpenOntology.Core",
+        "dependency": "Becoming.agree_refutes_factorizing_cert",
+        "dependency_module": "Becoming.Frame",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.stageOfEpoch_kernel_of_cert",
+        "target_module": "OpenOntology.Core",
+        "dependency": "Becoming.OpenEndedComposition.switchoverChain_viability_kernel_on_K",
+        "dependency_module": "Becoming.OpenEndedComposition",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.unitEpoch_recovers_openChain",
+        "target_module": "OpenOntology.Core",
+        "dependency": "Becoming.OpenEndedComposition.unitEpochFamily",
+        "dependency_module": "Becoming.OpenEndedComposition",
+        "in_proof_body": true,
+        "in_type": true,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.openOntology_evaluative_firewall",
+        "target_module": "OpenOntology.Core",
+        "dependency": "Becoming.EvaluativeIndependence.independent_of_dynamics",
+        "dependency_module": "Becoming.EvaluativeIndependence",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.PeriodicTable.openOntology_multi_dim_firewall",
+        "target_module": "OpenOntology.PeriodicTable",
+        "dependency": "Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails",
+        "dependency_module": "Becoming.EvaluativeIndependence",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.ScaleCondensation.contextEq_core_is_coarsest_lumpable_class",
+        "target_module": "OpenOntology.ScaleCondensation",
+        "dependency": "Becoming.«定后遍后则核为其内最粗同行之类»",
+        "dependency_module": "Becoming.GrammarLaws",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.ScaleCondensation.condense_commutes_macroNext",
+        "target_module": "OpenOntology.ScaleCondensation",
+        "dependency": "Becoming.ProjectedLaws.reduced_law_exists_iff",
+        "dependency_module": "Becoming.Laws",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.ScaleCondensation.condensation_two_wall_necessity_cone",
+        "target_module": "OpenOntology.ScaleCondensation",
+        "dependency": "GenerativeViability.boundary_sweet_spot_sandwich",
+        "dependency_module": "GenerativeViability.Core",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.open_ontology_tower_exceeds_every_fixed_carrier",
+        "target_module": "OpenOntology.Core",
+        "dependency": "Becoming.ScaleIrreducibility.exactSummary_card_lower_bound",
+        "dependency_module": "ScaleIrreducibility.Core",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.PeriodicTable.openOntology_l2_metricLaxSim_tube",
+        "target_module": "OpenOntology.PeriodicTable",
+        "dependency": "ObservationalFidelity.kernel_contraction_tube_via_metricLaxSim",
+        "dependency_module": "ObservationalFidelity",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel",
+        "target_module": "OpenOntology.ContinuousCondensation",
+        "dependency": "GenerativeViability.viable_kernel_via_slack_refinement",
+        "dependency_module": "GenerativeViability.ContinuousFEPBridge",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.ContinuousCondensation.fastSlow_induces_macro_contractive_tube",
+        "target_module": "OpenOntology.ContinuousCondensation",
+        "dependency": "UniversalKernel.ContractiveTube.certifies_kernel",
+        "dependency_module": "UniversalKernel.UniversalLaws",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening",
+        "target_module": "OpenOntology.OperatorTower",
+        "dependency": "QuantumOperatorLayer.widening_subalgebra_heals_blindness",
+        "dependency_module": "QuantumOperatorLayer.SubalgebraBoundary",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.PeriodicTable.open_ontology_periodic_table",
+        "target_module": "OpenOntology.PeriodicTable",
+        "dependency": "QuantumOperatorLayer.luders_nondisturb_iff_commute",
+        "dependency_module": "QuantumOperatorLayer.IncompatibleObservables",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.PeriodicTable.open_ontology_periodic_table",
+        "target_module": "OpenOntology.PeriodicTable",
+        "dependency": "UniversalKernel.universal_kernel_periodic_table_synthesis",
+        "dependency_module": "UniversalKernel",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.PeriodicTable.open_ontology_periodic_table",
+        "target_module": "OpenOntology.PeriodicTable",
+        "dependency": "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table",
+        "dependency_module": "ScaleIrreducibility.PeriodicTable",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      }
+    ]
+  },
+  "elapsed_seconds": 4141.971,
   "artifact_sha256": {
     "OpenOntology.ContinuousCondensation.lean": "1d333600fd63675c69f8b23b55b96b185e9d709cdbf23138f75868bef209083e",
     "OpenOntology.ContinuousCondensation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -4986,7 +5575,7 @@
     "OpenOntology.OperatorTower.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OpenOntology.PeriodicTable.lean": "8247f08d9d24f3386cc3cc0c3433ed4188d108604c84c7d8e1ace68f5fd8adb1",
     "OpenOntology.PeriodicTable.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "OpenOntology.ScaleCondensation.lean": "23d6905ca43e2b81d45179e13e82142e302d50091989984ccb2538a619113bb8",
+    "OpenOntology.ScaleCondensation.lean": "3af931d067705d9663d08dd579bb8f38eecadad5d5d744d9c9658c8d3248533e",
     "OpenOntology.ScaleCondensation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OpenOntology.lean": "ee446685cabcecce094d77d263b00ba58c7f735c4c57f44a78aed62ed3fad385",
     "OpenOntology.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -5001,8 +5590,9 @@
     "OpenOntologyPeriodicTableAudit.lean": "8075fc1274a11a9c0d7fc2683e38167b65cb07d3fa860bf4c102099e31c56f41",
     "OpenOntologyPeriodicTableAudit.log": "cdd1ab4b0ebfbaef22ed930e40e0ba63b3626f9b08aa9dbebe43243e2416332a",
     "OpenOntologyScaleCondensationAudit.lean": "3b7765cfefff446f4d3d29e3ea198e96affee940af6e2233863e5873c1f643c2",
-    "OpenOntologyScaleCondensationAudit.log": "1088ab33f97f1daa0d611bd2cee86c04839e1b468b938ed47b7d55bc02d9a151",
-    "check_open_ontology.py": "aabaa7a9e090d2a63023a1f94214d60c97bf9a4aa7666e48bcebbb852114f13c",
+    "OpenOntologyScaleCondensationAudit.log": "ea7945360f6c047b29c2546f25a244bec409ebee941e5b409c40b269a31c423b",
+    "check_open_ontology.py": "5e4009e08af9bbf46b5c408580a4c78f94dc007200fcd638526d8f63787988c6",
+    "tamper-report.json": "eed990b14eba92981cf9476f85765b96a9f063aef4f9d9efa0ef3d6c3a1a5272",
     "test_open_ontology_tampers.py": "c15d91af09d6e89a0d2d2591c05ab5b27b4528df3e478b84c247f4f5aec531bc",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }

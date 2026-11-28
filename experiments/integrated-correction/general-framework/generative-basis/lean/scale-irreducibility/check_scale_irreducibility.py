@@ -486,6 +486,21 @@ def run_verification(with_tampers: bool = False) -> dict:
                 deps = {dep for dep in core.imports_of(sources[name]) if dep in order_set}
                 needs_map[name] = deps
 
+            lean_bin_sha = sha256_file(binary)
+            upstream_keys: dict[str, str] = {}
+            for name in order:
+                dep_keys = [upstream_keys[d] for d in sorted(needs_map[name])]
+                upstream_keys[name] = sha256_bytes(json.dumps({
+                    "v": 1,
+                    "toolchain": TOOLCHAIN,
+                    "lean_bin": lean_bin_sha,
+                    "mathlib_rev": DEFAULT_MATHLIB_REVISION,
+                    "module": name,
+                    "source": pre_sha[name],
+                    "deps": dep_keys,
+                    "isolated": name in CORE_ONLY_MODULES,
+                }, sort_keys=True).encode("utf-8"))
+
             lock = threading.Lock()
 
             def compile_task(mod_name: str) -> dict:
@@ -493,6 +508,19 @@ def run_verification(with_tampers: bool = False) -> dict:
                 out_olean = build_dir / (mod_name.replace(".", "/") + ".olean")
                 out_olean.parent.mkdir(parents=True, exist_ok=True)
                 is_pkg = mod_name.startswith("ScaleIrreducibility")
+                if not is_pkg:
+                    reused = core.reuse(upstream_keys[mod_name], [out_olean], runner="upstream-olean-v1")
+                    if reused is not None:
+                        step = {
+                            "module": mod_name,
+                            "seconds": 0.0,
+                            "exit": 0,
+                            "clean_output": True,
+                            "reused_from": reused[1],
+                        }
+                        with lock:
+                            lean_steps.append(step)
+                        return step
                 mod_root = src_path.parents[len(mod_name.split(".")) - 1]
                 run_cwd = PACKAGE_DIR if is_pkg else mod_root
                 src_arg = (mod_name.replace(".", "/") + ".lean") if is_pkg else str(src_path.relative_to(mod_root))
@@ -516,6 +544,14 @@ def run_verification(with_tampers: bool = False) -> dict:
                     require(
                         proc.returncode == 0 and "error:" not in combined and "warning:" not in combined,
                         f"Upstream Lean build failed for {mod_name} (exit={proc.returncode}):\n{combined}",
+                    )
+                    core.store(
+                        upstream_keys[mod_name],
+                        [out_olean],
+                        "",
+                        {"utc": utc, "checker": "scale-irreducibility"},
+                        seconds=dt,
+                        runner="upstream-olean-v1",
                     )
                 if mod_name.startswith("ScaleIrreducibility"):
                     (retained_run_dir / f"{mod_name}.lean").write_bytes(sources[mod_name])

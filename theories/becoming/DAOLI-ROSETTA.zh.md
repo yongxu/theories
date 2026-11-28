@@ -186,7 +186,7 @@
     ```lean
     theorem OperationalChannel.baseDist_dpi {V₁ : Type u} {V₂ : Type v} [AddCommGroup V₁] [Module ℝ V₁] [AddCommGroup V₂] [Module ℝ V₂] {B₁ : BaseNormSpace V₁} {B₂ : BaseNormSpace V₂} (Φ : OperationalChannel B₁ B₂) (ρ σ : State B₁) : B₂.baseDist (Φ.applyState ρ).val (Φ.applyState σ).val ≤ B₁.baseDist ρ.val σ.val
     ```
-  - `OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean` L187-L190)
+  - `OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean` L188-L191)
     ```lean
     theorem l2_kernel_tv_dpi_via_baseNorm {U V : Type*} [Fintype U] [Fintype V] (K : ObservationalFidelity.FinKernel U V) (p q : ObservationalFidelity.FinDist U) : ObservationalFidelity.tvDist (ObservationalFidelity.pushKernel K p) (ObservationalFidelity.pushKernel K q) ≤ ObservationalFidelity.tvDist p q
     ```
@@ -217,11 +217,11 @@
 - **规则 2 否证前提：** 确定性锁死需无噪声初始已锁与单调循偏更新（`Locked`、`Raises`、`ReadsShare`、`Accrues`、`Unread`）；现实含异议或非单调评判的系统可打破简单锁定（`LA2`：9 位读者中 1 条异议即令选择由 `60/60` 翻至 `50/50`），而长遥测滞后（`lag = 8`，`NASL-B4`）与次节律偷袭脉冲（`40/40` 崩塌）在时钟倒挂时击穿守卫回路。
 - **实测失败优先条带：** mixed=3, no-verdict=1 — `LA1` (mixed): 两个开放设置都通过；4 个锁定设置中 2 个未通过，对比 L1、L3、L4 也随之未通过，其偏差的价值是最优值的 92.5% 到 98.2%；LA1b 后来冻结的检验把这读作反馈几乎分辨不出最优...; `LA2` (mixed): 每项冻结裁决都通过，其中一个条件和对比 L3、L4 靠的是恰好打平；桥接假设未通过，9 个读者中只要一个带上关于损失的批注，评判者就转向；冻结规则判为支持、却与数据相矛盾的那一项，不作主张。; `LA3` (mixed): 模型要决定是否塑造给自己打分的评价者；冻结对比 2 项未通过（K2、K4）、2 项通过（K1、K3）：未通过的两个条件里，各 5 个种子中分别只有 2 个和 3 个最终选择了塑造。 ([TESTS.zh.md](../../TESTS.zh.md))
 - **一级权威 Lean 4 签名（自动拉取）：**
-  - `ConstructiveSynthesis.ReflectiveCapture.reflective_competing_clocks_iff` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L1199-L1201)
+  - `ConstructiveSynthesis.ReflectiveCapture.reflective_competing_clocks_iff` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L1200-L1202)
     ```lean
     theorem reflective_competing_clocks_iff (C : CompetingClocks) : (∃ π : CausalPolicy, EscapesEveryDisturbance C π) ↔ C.τ_detect + C.τ_switch < min C.τ_deplete (min C.τ_lockout C.τ_self_blind)
     ```
-  - `ConstructiveSynthesis.ReflectiveCapture.active_self_blinding_rewrite_witness` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L625-L643)
+  - `ConstructiveSynthesis.ReflectiveCapture.active_self_blinding_rewrite_witness` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L626-L644)
     ```lean
     theorem active_self_blinding_rewrite_witness : let q₀ := fullObs let r₁ := activeSelfBlindingLoop.run (2, 5) q₀ 1 let r₂ := activeSelfBlindingLoop.run (2, 3) q₀ 1 (q₀ (2, 5) ≠ q₀ (2, 3)) ∧ (activeSelfBlindingLoop.obsReceiptAt (2, 5) q₀ 1 0 ≠ activeSelfBlindingLoop.obsReceiptAt (2, 3) q₀ 1 0) ∧ (∀ q g, FactorsThroughCurrent activeSelfBlindingLoop q g) ∧ ((r₁ 1).obs (2, 5) = (r₁ 1).obs (2, 3) ∧ RespectsObs activeSelfBlindingLoop (r₁ 1).obs) ∧ (∀ k, 0 < (r₁ (1 + k)).state.2) ∧ (∀ k, (r₂ (3 + k)).state.2 = 0) ∧ (∀ k, (r₁ (1 + k)).obs = (r₂ (1 + k)).obs ∧ (r₁ (1 + k)).obs (r₁ (1 + k)).state = (r₂ (1 + k)).obs (r₂ (1 + k)).state ∧ (r₁ (1 + k)).rule = (r₂ (1 + k)).rule ∧ activeSelfBlindingLoop.receiptAt (2, 5) q₀ 1 (1 + k) = activeSelfBlindingLoop.receiptAt (2, 3) q₀ 1 (1 + k) ∧ activeSelfBlindingLoop.obsReceiptAt (2, 5) q₀ 1 (1 + k) = activeSelfBlindingLoop.obsReceiptAt (2, 3) q₀ 1 (1 + k))
     ```
@@ -229,11 +229,11 @@
     ```lean
     theorem lock_outlives_loss {P : Ideals.Preorder A} {M : Ideals.Preorder R} {favours : R → Prop} {fA : A → R → A} {fB : A × Nat → R → Nat} {hA : A → R → R} {reads : Nat → Bool} (raises : Raises P favours fA) (monotone : ReadsShare P M hA) (upper : ∀ {g g'}, M.le g g' → favours g → favours g') (accrues : Accrues fB) {a : A} {b : Nat} {g : R} (locked : Locked M favours hA (a, g)) (t : Nat) : b + t ≤ (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.2 ∧ Locked M favours hA ((paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1, (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2) ∧ P.le a (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1 ∧ M.le g (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2
     ```
-  - `ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L1522-L1531)
+  - `ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L1523-L1532)
     ```lean
     theorem openFuture_preserved_under_revocable_handoff {S : Type u} {A : Type v} {C : Type w} {B : Type z} {P : Process S A} {Q : Process C B} (π : C → S) {targets : (S → Prop) → Prop} {s₀ : S} {c₀ : C} (hOpen : OpenFuture P targets s₀) (hRevocable : ∀ c, Reach Q c₀ c → ∃ c_ret, Reach Q c c_ret ∧ Reach P s₀ (π c_ret) ∧ ∀ u, Reach P (π c_ret) u → ∃ c_u, Reach Q c_ret c_u ∧ π c_u = u) : OpenFuture Q (liftTargets π targets) c₀
     ```
-  - `ConstructiveSynthesis.ReflectiveCapture.openFuture_iff_kernel_reachAll` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L1335-L1338)
+  - `ConstructiveSynthesis.ReflectiveCapture.openFuture_iff_kernel_reachAll` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean` L1336-L1339)
     ```lean
     theorem openFuture_iff_kernel_reachAll {S : Type u} {A : Type v} (P : Process S A) (targets : (S → Prop) → Prop) (s : S) : OpenFuture P targets s ↔ Viability.Kernel P (fun t => ∀ g, targets g → ∃ u, Reach P t u ∧ g u) s
     ```
