@@ -5058,7 +5058,7 @@ def code_digest(functions):
 # `lean_step` keeps names it, so the steps this runner reuses are steps it ran: an entry another tool
 # stored under the same key with its own code is not taken. The rest of the checker (what a receipt
 # reports, the locks and slots) is not in it.
-RUNNER_FUNCTIONS = (resolve_lean, source_file, imports_of, _imports, step_key, module_keys, reuse, store,
+RUNNER_FUNCTIONS = (_require, resolve_lean, source_file, imports_of, _imports, step_key, module_keys, reuse, store,
                     lean_plan, write_files, lean_step, run_lean)
 RUNNER = code_digest(RUNNER_FUNCTIONS)
 
