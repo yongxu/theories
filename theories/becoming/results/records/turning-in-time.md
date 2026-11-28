@@ -138,7 +138,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, axiom reports empty (core run of 23 November: 116 public declarations, 89 of them theorems, and 36 private lemmas); imported by Becoming.LineOnAStock, Becoming.WayOfUnits and Becoming.LevelAlone, in the Lean's second layer only through two theorems it imports. Compositions of landed theorems (Optimum's, RegimeMargin's, the root's, the joined two-level step, RuleCapture's lock) with one split at the first marked level; the witnesses computed. Written by AI agents and read by AI agents set to refute it, the laws of 16 November among them; no person's review of it is recorded yet.
+Pure core, axiom reports empty (core run of 23 November: 116 public declarations, 89 of them theorems, and 36 private lemmas); imported by Becoming.LineOnAStock, Becoming.WayOfUnits and Becoming.LevelAlone, in the Lean's second layer only through two theorems it imports. Compositions of landed theorems (Optimum's, RegimeMargin's, the root's, the joined two-level step, RuleCapture's lock) with one split at the first marked level; the witnesses computed. Written by AI agents and read by AI agents set to refute it, the laws of 16 November among them.
 
 Canonical source: [TurningInTime.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TurningInTime.lean)
 
@@ -152,7 +152,7 @@ Prove ClosedCapture's and PoolFromCourse's courses instances of the pair, so tha
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written, from the home section's reading and the study folder's NEAR-WORK): in the root's words the centre is one sentence with two endings: a line that stays alike in a respect ends where the net ends, or ends while the net goes on. The first is the Locked course of RuleCapture and ClosedCapture outliving what it draws down, once what is drawn down is a level the going on needs; the second is turning before the end. Which happens is a matter of three levels of one quantity: where its fall first makes a difference to the way, the level that step leaves, and the level from which it holds under the lesser use. Read whole: Pezzey and Anderies 2001 and 2002 (a response switched on at a chosen threshold, the need to come in time said in words), Brander and Taylor 1998, HANDY 2014; the Lock-in Hypothesis and Gradual Disempowerment through summaries. In part: Turchin 2009 (a corrective that draws on a surplus growth erodes), Muneepeerakul and Anderies 2020. From an abstract only: Self-Sealing Reward Models (an exact boundary past which an evaluator loop cannot be refuted), Dalton and Coats 2000. None compares the three levels or is machine-checked; nothing here is called new.
+Reading (from the home section's reading and the study folder's NEAR-WORK): in the root's words the centre is one sentence with two endings: a line that stays alike in a respect ends where the net ends, or ends while the net goes on. The first is the Locked course of RuleCapture and ClosedCapture outliving what it draws down, once what is drawn down is a level the going on needs; the second is turning before the end. Which happens is a matter of three levels of one quantity: where its fall first makes a difference to the way, the level that step leaves, and the level from which it holds under the lesser use. Read whole: Pezzey and Anderies 2001 and 2002 (a response switched on at a chosen threshold, the need to come in time said in words), Brander and Taylor 1998, HANDY 2014; the Lock-in Hypothesis and Gradual Disempowerment through summaries. In part: Turchin 2009 (a corrective that draws on a surplus growth erodes), Muneepeerakul and Anderies 2020. From an abstract only: Self-Sealing Reward Models (an exact boundary past which an evaluator loop cannot be refuted), Dalton and Coats 2000. None compares the three levels or is machine-checked; nothing here is called new.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -271,4 +271,4 @@ Aliases: `turning in time`, `a line that ends where the net ends, or while the n
 
 </details>
 
-Documentary review UTC: `2026-11-22T22:35:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:28:17+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

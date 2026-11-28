@@ -60,7 +60,7 @@ Several joins at once and the cycle law; added conditions with more than two tak
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-GrownFragmentation proved its bypass and its certified tree cuts for two hand-built bodies by kernel computation. Ren, 19 October 2026, asked "why these numbers? is this really a proof?", then which of its theorems are general laws, then "let's make these limited, non general laws, into general ones". Reading (the AI's): a link is needed by a closure exactly where nothing else carries what it carries; growth by attachment alone makes every link needed, and a link that closes a loop makes needless exactly the links on it.
+GrownFragmentation proved its bypass and its certified tree cuts for two hand-built bodies by kernel computation. Ren, 19 October 2026, asked "why these numbers? is this really a proof?", then which of its theorems are general laws, then "let's make these limited, non general laws, into general ones". Reading: a link is needed by a closure exactly where nothing else carries what it carries; growth by attachment alone makes every link needed, and a link that closes a loop makes needless exactly the links on it.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -119,4 +119,4 @@ Aliases: `which links a closure needs`, `闭包需要哪些联系`, `cut changes
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

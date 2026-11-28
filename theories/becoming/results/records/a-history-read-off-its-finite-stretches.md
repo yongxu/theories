@@ -94,7 +94,7 @@ Readings verifiable or refutable in the limit on the order of stretches; an inde
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Decision D45 (4) joined IdealWarrant with CompletionRole and HistoryIdeals as one core family under structural names (board item A4-L). Ren, 19 October 2026: “integrate all, the theory is a whole, not stitched pieces, go ahead”; his “(a)” of 16 October had kept IdealWarrant outside the spine (study section 153). The ideals of the order of finite stretches are the ideal completion of domain theory (Abramsky and Jung 1994); on runs the closed classes are the safety properties of Alpern and Schneider (1985), and refutation from finite data is that of Kelly (1996), as what-a-finite-history-refutes notes. Classically finite refutability and Scott closure coincide (IdealWarrant's W1); constructively each direction is a step that, asked of every order and class, is exactly double-negation elimination. Readings (the AI's): not being refuted by any finite stretch is not belonging; a history known not to lie within a closed class does not thereby show the stretch at which it leaves; telling whether a history ends is deciding whether it changes again.
+Decision D45 (4) joined IdealWarrant with CompletionRole and HistoryIdeals as one core family under structural names (board item A4-L). Ren, 19 October 2026: “integrate all, the theory is a whole, not stitched pieces, go ahead”; his “(a)” of 16 October had kept IdealWarrant outside the spine (study section 153). The ideals of the order of finite stretches are the ideal completion of domain theory (Abramsky and Jung 1994); on runs the closed classes are the safety properties of Alpern and Schneider (1985), and refutation from finite data is that of Kelly (1996), as what-a-finite-history-refutes notes. Classically finite refutability and Scott closure coincide (IdealWarrant's W1); constructively each direction is a step that, asked of every order and class, is exactly double-negation elimination. Readings: not being refuted by any finite stretch is not belonging; a history known not to lie within a closed class does not thereby show the stretch at which it leaves; telling whether a history ends is deciding whether it changes again.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -167,4 +167,4 @@ Aliases: `a history read off its finite stretches`, `从有限片段读出的历
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

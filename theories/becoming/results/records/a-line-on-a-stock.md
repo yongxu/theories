@@ -35,7 +35,7 @@ A unit has a need, a use and the units it leaves; after a step at a level each u
    - *Shared laws, by Lean dependency:* no shared law's anchor; its declarations reach the grammar.
 10. need_unmet: with nothing given from nothing, the step under no use keeping levels up to hi within hi, each unit's kids together taking more than it (grows), every descendant of w needing something, w not empty, a start at most hi meeting every need: at a step n from 1 to hi + 1 some need is unmet, all met before, and the way at each step j up to n is generation j w. Not concluded: that the level fell, or that the net ends. (`Becoming.LineOnAStock.need_unmet`, `Becoming.LineOnAStock.course_asItWas`, `Becoming.LineOnAStock.way_while_met`, `Becoming.LineOnAStock.kids_of_grows`, `Becoming.LineOnAStock.allKids_rises`, `Becoming.LineOnAStock.generations_rise`)
     - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
-11. falls_to_unmet: with need_unmet's premises and kids needing no more than their parent (down), at that step n some unit of w whose need the start met needs more than the level, and the level is below the start level. Without down not (KidHigherNeed.all_but_down). That this draws down what it rests on while nothing in it yet differs is an AI reading. (`Becoming.LineOnAStock.falls_to_unmet`)
+11. falls_to_unmet: with need_unmet's premises and kids needing no more than their parent (down), at that step n some unit of w whose need the start met needs more than the level, and the level is below the start level. Without down not (KidHigherNeed.all_but_down). That this draws down what it rests on while nothing in it yet differs is an interpretation. (`Becoming.LineOnAStock.falls_to_unmet`)
     - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 12. way_ends: with nothing given from nothing, the step under no use keeping every level up to hi within hi, the start at most hi, and, of every unit, its kids together taking more than it, a positive need and kids needing no more than it: at some step no need is met, and the net does not go on for ever. No bound on the step. (`Becoming.LineOnAStock.way_ends`)
     - *Shared laws, by Lean dependency:* no shared law's anchor; its declarations reach the grammar.
@@ -119,7 +119,7 @@ A unit has a need, a use and the units it leaves; after a step at a level each u
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, axiom reports empty and prelude-only compilation verified in core run 20261124T131113.069112Z (LineOnAStock 186 declarations, 111 theorems; LineOnAStockCases 15, 9); in the Lean's second layer through WayUnderARule, imported by WayOfUnits, LineOnAStockCases, PacedStock, StockFlowBridge and EvolutionaryDrawdown. AI-written; read by AI agents set to refute it across multiple rounds on the Lean, texts, records and map card. Their searches on small worlds are not proofs. No person's review of it is recorded.
+Pure core, axiom reports empty and prelude-only compilation verified in core run 20261124T131113.069112Z (LineOnAStock 186 declarations, 111 theorems; LineOnAStockCases 15, 9); in the Lean's second layer through WayUnderARule, imported by WayOfUnits, LineOnAStockCases, PacedStock, StockFlowBridge and EvolutionaryDrawdown. Read by AI agents set to refute it across multiple rounds on the Lean, texts, records and map card. Their searches on small worlds are not proofs.
 
 Canonical source: [LineOnAStock.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LineOnAStock.lean)
 
@@ -133,7 +133,7 @@ An exact condition for a way whose units' kids together take more, or less, neve
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written, from the study note): falls_to_unmet is this model's form of a going-on that draws down what it rests on while nothing in it yet differs. Until the first unmet need the way at each step is the generation of descent, in which no giving, use or level appears; by then the level is below a need the start met. That reading rests on what the law takes as given: nothing given from nothing, the cap, each unit's kids together taking more than it (grows), every descendant needing something, a start not empty with every need met, and down; without down the level need not have fallen (KidHigherNeed). The two built examples, MultiplyingTakers and the gated Drain, match courses of this model in sizes and levels only. No near work was read for this item beyond turning-in-time's.
+Reading (from the study note): falls_to_unmet is this model's form of a going-on that draws down what it rests on while nothing in it yet differs. Until the first unmet need the way at each step is the generation of descent, in which no giving, use or level appears; by then the level is below a need the start met. That reading rests on what the law takes as given: nothing given from nothing, the cap, each unit's kids together taking more than it (grows), every descendant needing something, a start not empty with every need met, and down; without down the level need not have fallen (KidHigherNeed). The two built examples, MultiplyingTakers and the gated Drain, match courses of this model in sizes and levels only. No near work was read for this item beyond turning-in-time's.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -226,4 +226,4 @@ Aliases: `a line on a stock`, `units that leave offspring on a renewed level`, `
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

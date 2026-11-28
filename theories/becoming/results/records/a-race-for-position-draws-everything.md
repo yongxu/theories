@@ -54,7 +54,7 @@ Drawing at once ranking position; floors under a race for position; drawers mixi
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The ranking is the count of RelativePosition read on the draws: a game zero-sum in positions, as relative-payoff maximizers in evolutionary game theory (Schaffer 1988) and spite (Hamilton 1970), here over a stock renewed by any law; with own draws ranked the drain is the open-access outcome of drawers in turn. Reading (the AI's): where position is what counts, keeping a stock for later pays no drawer, and what one leaves is kept only to deny it to another.
+The ranking is the count of RelativePosition read on the draws: a game zero-sum in positions, as relative-payoff maximizers in evolutionary game theory (Schaffer 1988) and spite (Hamilton 1970), here over a stock renewed by any law; with own draws ranked the drain is the open-access outcome of drawers in turn. Reading: where position is what counts, keeping a stock for later pays no drawer, and what one leaves is kept only to deny it to another.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -92,4 +92,4 @@ Aliases: `a race for position draws everything`, `争位次的轮流抽取者全
 
 </details>
 
-Documentary review UTC: `2026-10-22T13:10:31+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

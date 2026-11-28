@@ -50,7 +50,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T103820.622467Z): Becoming.ChoiceCountCapture, 45 declarations, every one with an empty axiom report, all cited here. Built in one session; an independent read-only review by a separate AI agent, its findings taken and the revision re-checked, in study section 406; no person's review recorded.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T103820.622467Z): Becoming.ChoiceCountCapture, 45 declarations, every one with an empty axiom report, all cited here. Built in one session; an independent read-only review by a separate AI agent, its findings taken and the revision re-checked, in study section 406.
 
 Canonical source: [ChoiceCountCapture.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ChoiceCountCapture.lean)
 
@@ -64,7 +64,7 @@ A law with a bound for additive counting; SPM's prior and its split among equall
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Active inference (Friston, FitzGerald, Rigoli, Schwartenbeck, O'Doherty and Pezzulo 2016, 'Active inference and learning', Neuroscience & Biobehavioral Reviews 68): the prior over policies counts beliefs about the selected policy at the end of each trial (§2.4; SPM12's spm_MDP_VB adds the end-of-trial posterior over policies); devalued after the habit has formed (trial 48) the habit persists and strengthens itself with repeated execution, devalued after 16 trials the agent switches at once (§5.2). The lock is the lock-in of increasing returns (Arthur 1989, The Economic Journal 99); counting the action taken is the value-free habit (Miller, Shenhav and Ludvig 2019, Psychological Review 126). Overtraining and insensitivity to devaluation in rats (Adams 1982; Dickinson 1985); five failures to induce it in humans (de Wit and others 2018, Journal of Experimental Psychology: General 147). The free-energy principle's sparse coupling read as the couplings; shared generative models (Friston and others 2024, 'Designing ecosystems of intelligence from first principles', Collective Intelligence 3) as pooled couplings at most. Its own laws restate; its third parts are related records: identical cells, risk minimization, what seeking cannot separate and a code held as counts. The readings are the AI's, in development/ue1-fep-bridge/NOTE.md, the review in REVIEW-UE1.md.
+Active inference (Friston, FitzGerald, Rigoli, Schwartenbeck, O'Doherty and Pezzulo 2016, 'Active inference and learning', Neuroscience & Biobehavioral Reviews 68): the prior over policies counts beliefs about the selected policy at the end of each trial (§2.4; SPM12's spm_MDP_VB adds the end-of-trial posterior over policies); devalued after the habit has formed (trial 48) the habit persists and strengthens itself with repeated execution, devalued after 16 trials the agent switches at once (§5.2). The lock is the lock-in of increasing returns (Arthur 1989, The Economic Journal 99); counting the action taken is the value-free habit (Miller, Shenhav and Ludvig 2019, Psychological Review 126). Overtraining and insensitivity to devaluation in rats (Adams 1982; Dickinson 1985); five failures to induce it in humans (de Wit and others 2018, Journal of Experimental Psychology: General 147). The free-energy principle's sparse coupling read as the couplings; shared generative models (Friston and others 2024, 'Designing ecosystems of intelligence from first principles', Collective Intelligence 3) as pooled couplings at most. Its own laws restate; its third parts are related records: identical cells, risk minimization, what seeking cannot separate and a code held as counts. The readings are recorded in development/ue1-fep-bridge/NOTE.md, the review in REVIEW-UE1.md.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -119,4 +119,4 @@ Aliases: `A chooser reading what couples in, its rule read from the count of its
 
 </details>
 
-Documentary review UTC: `2026-10-25T10:41:18+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

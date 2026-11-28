@@ -28,7 +28,7 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- Conveyance as related is a correspondence premise (an AI reading, D12): it counts as a formed relation along which relational neutrality transmits, as interaction, living on and descent do.
+- Conveyance as related is a correspondence premise (an interpretation, D12): it counts as a formed relation along which relational neutrality transmits, as interaction, living on and descent do.
 - The one-kind reading: conditions and formations share an index, and which condition is which relatum is supplied by it (see life-as-condition-of-life).
 - The crossing theorems need balance, dissipation, no repetition, enclosure around, recurring taking and decided equality, as in continuing-self-fed-from-beyond.
 - Relational neutrality for conveyance, significance passing along conveyance to living events, is a hypothesis of reaching the source, taken only there.
@@ -62,7 +62,7 @@ State an ordered conveyance sensitive to whether what is conveyed sustains the r
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren's proposal says that the whole is perspective-dependent: “how much does one consider something to be a part of its system dynamics”. continuing-self-fed-from-beyond says that a continuing family is fed from beyond; this result reads that conveyance as a relation: with conveyance as related, a continuing family's region is formed but no cut, so no boundary along conveyance. Unlike interaction (one draws, the other depends), living on (drawing and depending) and descent (giving as something comes to stand), conveyance relates the two ends a formation carries between: what it takes from and what it gives to. A reading (the AI's argument): a system's boundary is crossed by the flow of what it depends on, so with conveyance as a relation, valuing one's own continuation reaches the source conveyed into it (under relational neutrality). This is a reading of relations, not an axiom; it does not make an unheld source held. As under living on a region is no cut either, being no cut is not itself new; what is new is the relation between conditions, and region_not_a_cut is distinctive in the direction of inflow (an AI reading). The names (conveyance, Cut and others) are an AI wording.
+Ren's proposal says that the whole is perspective-dependent: “how much does one consider something to be a part of its system dynamics”. continuing-self-fed-from-beyond says that a continuing family is fed from beyond; this result reads that conveyance as a relation: with conveyance as related, a continuing family's region is formed but no cut, so no boundary along conveyance. Unlike interaction (one draws, the other depends), living on (drawing and depending) and descent (giving as something comes to stand), conveyance relates the two ends a formation carries between: what it takes from and what it gives to. A reading (the argument here): a system's boundary is crossed by the flow of what it depends on, so with conveyance as a relation, valuing one's own continuation reaches the source conveyed into it (under relational neutrality). This is a reading of relations, not an axiom; it does not make an unheld source held. As under living on a region is no cut either, being no cut is not itself new; what is new is the relation between conditions, and region_not_a_cut is distinctive in the direction of inflow (an interpretation). The names (conveyance, Cut and others) are an AI wording.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -155,4 +155,4 @@ Aliases: `Becoming.Flow.conveyance`, `Becoming.Flow.conveyance_idle`, `Becoming.
 
 </details>
 
-Documentary review UTC: `2026-10-31T12:15:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

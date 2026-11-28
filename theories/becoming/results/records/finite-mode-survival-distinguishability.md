@@ -41,7 +41,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; machine-checked by Lean 4.30.0-rc2 Mathlib checker (receipt 20261124T172918.063622Z): all 24 declaration audits (16 theorems, 0 private) pass under standard axioms [Classical.choice, Quot.sound, propext] with 0 sorryAx and 0 forbidden market words; 16/16 periphery fresh. Frozen-Q local CPU deterministic replay on the 63 x 63 alive-state operator (|S_alive| = 63, theorem cutoff 62; 500 seeds/arm, -O-safe --pred-sha enforced via ValueError) passed all Wilson, normal-band, Hoeffding, and disjoint-Wilson separation criteria (same-commit provenance noted).
+Machine-checked by Lean 4.30.0-rc2 Mathlib checker (receipt 20261124T172918.063622Z): all 24 declaration audits (16 theorems, 0 private) pass under standard axioms [Classical.choice, Quot.sound, propext] with 0 sorryAx and 0 forbidden market words; 16/16 periphery fresh. Frozen-Q local CPU deterministic replay on the 63 x 63 alive-state operator (|S_alive| = 63, theorem cutoff 62; 500 seeds/arm, -O-safe --pred-sha enforced via ValueError) passed all Wilson, normal-band, Hoeffding, and disjoint-Wilson separation criteria (same-commit provenance noted).
 
 Canonical source: [SurvivalDistinguishability.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean)
 
@@ -88,4 +88,4 @@ Aliases: `SurvivalDistinguishability.survival_indistinguishable_iff_le_card_pred
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

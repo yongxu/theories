@@ -59,7 +59,7 @@ Tracking without a list holding the world, where turning a guess into an extrapo
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The twentieth review's G5 found two theories of learning in the limit, Learnable with Unrolling and Labels, and LimitVerification, unjoined. Learnable's target changes with the step, so the exact bridge is tracking, of which LimitVerification's identification is the case of a constant target. Reading (the AI's): to learn through a map is to come, from the record alone, to say rightly what the feature is now, not what it was at the start; the two agree only where the unfolding leaves the feature as it is.
+The twentieth review's G5 found two theories of learning in the limit, Learnable with Unrolling and Labels, and LimitVerification, unjoined. Learnable's target changes with the step, so the exact bridge is tracking, of which LimitVerification's identification is the case of a constant target. Reading: to learn through a map is to come, from the record alone, to say rightly what the feature is now, not what it was at the start; the two agree only where the unfolding leaves the feature as it is.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -108,4 +108,4 @@ Aliases: `learning is tracking in the limit`, `学习是极限中的跟随`, `tr
 
 </details>
 
-Documentary review UTC: `2026-10-25T14:49:05+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

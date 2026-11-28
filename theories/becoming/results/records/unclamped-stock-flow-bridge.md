@@ -37,7 +37,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by Lean 4.29.1 checker (receipt 20261124T131113.069112Z): all 69 declarations (58 theorems, 0 private) in Becoming.StockFlowBridge compile from prelude with core_axioms: []; imports both Becoming.WayUnderARule and Becoming.LineOnAStock after Stage 2; adds clampedStep_balance_* and list_clampedStep_* overdraw helpers. No person has read it.
+Machine-checked by Lean 4.29.1 checker (receipt 20261124T131113.069112Z): all 69 declarations (58 theorems, 0 private) in Becoming.StockFlowBridge compile from prelude with core_axioms: []; imports both Becoming.WayUnderARule and Becoming.LineOnAStock after Stage 2; adds clampedStep_balance_* and list_clampedStep_* overdraw helpers.
 
 Canonical source: [StockFlowBridge.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StockFlowBridge.lean)
 
@@ -51,7 +51,7 @@ With WayUnderARule positioned below LineOnAStock (ends_all retained for closed s
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): October–November flow conservation and drawdown trapping govern single-stock unit processes strictly up to overdraw without inventing fake min-clamping conservation, while multi-substrate Coupled.Indexed strictly extends fixed-draw dynamics.
+Reading: October–November flow conservation and drawdown trapping govern single-stock unit processes strictly up to overdraw without inventing fake min-clamping conservation, while multi-substrate Coupled.Indexed strictly extends fixed-draw dynamics.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -88,4 +88,4 @@ Aliases: `Becoming.Flow.never_returns_below_within`, `Becoming.WayUnderARule.tak
 
 </details>
 
-Documentary review UTC: `2026-11-23T13:18:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

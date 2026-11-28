@@ -62,7 +62,7 @@ The policy form where others respond to the stock; measurement with error.
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren's “wisdoms to avoid run away feedbacks”; testing-within-couplings read a runaway as a loop running inside a blindness and marked it a heuristic; after experiment-needs-return the AI proposed stating it at the level of policies, and Ren answered “no extra review needed, merge, then continue”. Readings (the AI's, adopted on Ren's delegation): a runaway is a loop through whose own couplings, before the break, the world is alike with a world with as much more stock as one likes; its policy cannot use a margin coupled into it by threshold only; avoiding it without forgoing what is there needs measurement, a model (理) or another formation's couplings; this reads Ren's words of 4 October that reason must regulate the heart so that its positive feedback loop does not run out of control.
+Ren's “wisdoms to avoid run away feedbacks”; testing-within-couplings read a runaway as a loop running inside a blindness and marked it a heuristic; after experiment-needs-return the AI proposed stating it at the level of policies, and Ren answered “no extra review needed, merge, then continue”. Readings (adopted on Ren's delegation): a runaway is a loop through whose own couplings, before the break, the world is alike with a world with as much more stock as one likes; its policy cannot use a margin coupled into it by threshold only; avoiding it without forgoing what is there needs measurement, a model (理) or another formation's couplings; this reads Ren's words of 4 October that reason must regulate the heart so that its positive feedback loop does not run out of control.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -162,4 +162,4 @@ Aliases: `Becoming.Flow.PolicyThrough`, `Becoming.Flow.exchangeFollows_of_policy
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

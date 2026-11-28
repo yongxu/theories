@@ -63,7 +63,7 @@ Prove the instance theorems connecting these laws to the periphery's RootCoverag
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Following Ren's “push the frontier, as far as possible” of 12 October 2026. The periphery's RootCoverageBoundary (mathematical abstraction, CoverageBoundary.lean, importing Std) has the function and predicate forms of the same diagonal (fixed_point_of_complete, diagonal_extension_strict); here it is restated in the core with no axiom, with completeness exactly where nothing differs, the completing unfolding and the rhythm added. It tests the “from within” half of Ren's speculation: any given truth can be said at the next step, not all from one situation, and the limit is the projection's. The negation's two states are read off revision_never_rests (Negation.two_states). Readings (AI readings): Zhuangzi's 一与言为二，二与一为三 has the regress form of Unfolds; a self-prediction announced into its loop has no still right value; the earlier reading of 道可道 as “说不尽” was the AI's, not Ren's.
+Following Ren's “push the frontier, as far as possible” of 12 October 2026. The periphery's RootCoverageBoundary (mathematical abstraction, CoverageBoundary.lean, importing Std) has the function and predicate forms of the same diagonal (fixed_point_of_complete, diagonal_extension_strict); here it is restated in the core with no axiom, with completeness exactly where nothing differs, the completing unfolding and the rhythm added. It tests the “from within” half of Ren's speculation: any given truth can be said at the next step, not all from one situation, and the limit is the projection's. The negation's two states are read off revision_never_rests (Negation.two_states). Readings (interpretations): Zhuangzi's 一与言为二，二与一为三 has the regress form of Unfolds; a self-prediction announced into its loop has no still right value; the earlier reading of 道可道 as “说不尽” was the AI's, not Ren's.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -141,4 +141,4 @@ Aliases: `Becoming.Diagonal.gap_unsaid`, `Becoming.Diagonal.fixed_of_complete`, 
 
 </details>
 
-Documentary review UTC: `2026-10-28T12:01:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

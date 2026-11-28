@@ -69,7 +69,7 @@ Unbounded reorderings and continuous-time correspondence remain open; the least 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (the AI's, adopted on Ren's delegation): within the order, what shows is the order of exchanges joined through a relatum or a dependence; exchanges joined by neither may be taken in either order. The order the laws need would then be a partial order of exchanges, not a sequence of steps; the converse that makes this exact is in order-of-exchanges-is-the-invariant.
+Reading (adopted on Ren's delegation): within the order, what shows is the order of exchanges joined through a relatum or a dependence; exchanges joined by neither may be taken in either order. The order the laws need would then be a partial order of exchanges, not a sequence of steps; the converse that makes this exact is in order-of-exchanges-is-the-invariant.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -153,4 +153,4 @@ Aliases: `Becoming.Flow.Commuted`, `Becoming.Web.Commuted`, `Becoming.Web.Split`
 
 </details>
 
-Documentary review UTC: `2026-10-14T13:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -62,7 +62,7 @@ Offspring numbers tied to what a formation gives, so that the share laws' premis
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The accounting is a conservation law on a closed whole, as in material-flow and ecological budgets; the slack is the buffer of the dependences there, so a draw within it is absorbed and past it breaks one (compare thresholds in Becoming.Tolerance). The share law is the selection term proper of Price's equation on an indicator, with zero discordance. Readings (the AI's): the selection that rewards a rise rewards, past the slack beyond, ending or changing what it cannot see; reaching beyond spreads as far as it is carried and, closed, no further than the beyond holds.
+The accounting is a conservation law on a closed whole, as in material-flow and ecological budgets; the slack is the buffer of the dependences there, so a draw within it is absorbed and past it breaks one (compare thresholds in Becoming.Tolerance). The share law is the selection term proper of Price's equation on an indicator, with zero discordance. Readings: the selection that rewards a rise rewards, past the slack beyond, ending or changing what it cannot see; reaching beyond spreads as far as it is carried and, closed, no further than the beyond holds.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -129,4 +129,4 @@ Aliases: `what a rise draws from beyond`, `上升从其外汲取什么`, `a rise
 
 </details>
 
-Documentary review UTC: `2026-10-25T17:03:04+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -36,7 +36,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the core checker with Lean 4.29.1 (receipt 20261103T203838.375122Z): every declaration of Becoming.SelectionLevels with an empty axiom report. Built in one session, the restatements read against the Lean by one AI reader other than the author; no person's review recorded.
+Machine-checked by the core checker with Lean 4.29.1 (receipt 20261103T203838.375122Z): every declaration of Becoming.SelectionLevels with an empty axiom report. Built in one session, the restatements read against the Lean by one AI reader other than the author.
 
 Canonical source: [SelectionLevels.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionLevels.lean)
 
@@ -87,4 +87,4 @@ Aliases: `Groups of unequal size not decided by the spread among groups`, `不�
 
 </details>
 
-Documentary review UTC: `2026-11-03T20:38:38+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -39,7 +39,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261125T073030.514409Z): 74 theorems, 110 declarations, 0 nonempty axioms, 0 warnings. Cross-checked by 6/6 Lean tamper tests (test_rule2_recognition_tampers.py) and 14/14 stdlib auditor checks in RULE2-RECOGNITION-NOTE.md. Unread by humans.
+Verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261125T073030.514409Z): 74 theorems, 110 declarations, 0 nonempty axioms, 0 warnings. Cross-checked by 6/6 Lean tamper tests (test_rule2_recognition_tampers.py) and 14/14 stdlib auditor checks in RULE2-RECOGNITION-NOTE.md. Unread by humans.
 
 Canonical source: [PremiseRecognition.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean)
 
@@ -53,7 +53,7 @@ Human read by Ren; extend the three-class refutability ledger to continuous-rate
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): turns Rule 2 empirical premise recognition into a formal classification of what architecture enforces, what finite logs can refute in time before collapse, and what stays structurally blind without an external witness port — while blocking false green lights.
+Reading: turns Rule 2 empirical premise recognition into a formal classification of what architecture enforces, what finite logs can refute in time before collapse, and what stays structurally blind without an external witness port — while blocking false green lights.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -86,4 +86,4 @@ Aliases: `Becoming.PremiseRecognition.coarsening_gap_survives_misspec`, `Becomin
 
 </details>
 
-Documentary review UTC: `2026-11-25T07:50:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

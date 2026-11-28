@@ -57,7 +57,7 @@ Selection in sampled generations; mutation with drift; the time to fixation; an 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The Moran process with selection (Moran 1958): fixation probability (1 - (b/a)^i) / (1 - (b/a)^N), here the potential's ratio with denominators cleared, by the harmonic-function argument for birth-death chains. Readings (the AI's): selection bends the potential the histories keep.
+The Moran process with selection (Moran 1958): fixation probability (1 - (b/a)^i) / (1 - (b/a)^N), here the potential's ratio with denominators cleared, by the harmonic-function argument for birth-death chains. Readings: selection bends the potential the histories keep.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -102,4 +102,4 @@ Aliases: `fixation with selection`, `Moran fixation probability`, `replacement o
 
 </details>
 
-Documentary review UTC: `2026-11-03T10:27:39+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

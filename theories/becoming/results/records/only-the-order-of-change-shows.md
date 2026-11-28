@@ -74,7 +74,7 @@ Prove that the significance predicates the continuation condition uses are invar
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Following Ren's “move towards 100%” of 12 October 2026, the zero-premise plan lists a shared discrete index of steps among the commitments of the representation, to be re-founded as the starting point was. This gives the converse of Sampling's strictly increasing reading: inserting idle steps. Reading (the AI's): for the laws of one step, the totals and counts over a stretch, and recurrence, the step index carries nothing beyond the order of change; an idle step shows nothing; what is counted per step is relative to the unit of the reading, as with coarser steps.
+Following Ren's “move towards 100%” of 12 October 2026, the zero-premise plan lists a shared discrete index of steps among the commitments of the representation, to be re-founded as the starting point was. This gives the converse of Sampling's strictly increasing reading: inserting idle steps. Reading: for the laws of one step, the totals and counts over a stretch, and recurrence, the step index carries nothing beyond the order of change; an idle step shows nothing; what is counted per step is relative to the unit of the reading, as with coarser steps.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -147,4 +147,4 @@ Aliases: `Becoming.Stutter`, `Becoming.World.stutter_premises_iff`, `Becoming.st
 
 </details>
 
-Documentary review UTC: `2026-10-28T05:45:05+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

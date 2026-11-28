@@ -51,7 +51,7 @@ Superseded by [a-law-through-a-projection-along-one-run](a-law-through-a-project
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The chapter's open programme (section 8.2, Selection, causes and experiment) named "the instance of the criterion along one run with Becoming.Testing's registration as the projection"; a-law-through-a-projection-along-one-run left it in does_not_show. Registration is now called coupling (Web.AlikeThrough); it is a relation, and an equality of what is coupled would need propext, so the criterion is stated up to a relation. Ren, 18 October 2026: "Yes: claim G4 on the board — the criterion along one run with Becoming.Testing's registration as the projection — and prove it in scratch while the queue runs.". Reading (the AI's): a formation's own course is evidence of a law at its coupling exactly as far as it agrees with itself; where what it does not couple into decides its next coupling, it meets no law at its coupling, only a record.
+The chapter's open programme (section 8.2, Selection, causes and experiment) named "the instance of the criterion along one run with Becoming.Testing's registration as the projection"; a-law-through-a-projection-along-one-run left it in does_not_show. Registration is now called coupling (Web.AlikeThrough); it is a relation, and an equality of what is coupled would need propext, so the criterion is stated up to a relation. Ren, 18 October 2026: "Yes: claim G4 on the board — the criterion along one run with Becoming.Testing's registration as the projection — and prove it in scratch while the queue runs.". Reading: a formation's own course is evidence of a law at its coupling exactly as far as it agrees with itself; where what it does not couple into decides its next coupling, it meets no law at its coupling, only a record.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -149,4 +149,4 @@ Aliases: —
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

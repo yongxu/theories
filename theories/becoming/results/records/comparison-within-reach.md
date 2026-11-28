@@ -39,7 +39,7 @@
 - Balance (Flow.Balances).
 - A part is a decided family (part : F → Bool).
 - Comparisons with and without a part use withheld levels (Flow.WithheldLevels): the levels with the part withheld and the rest of the exchange unchanged, a choice of the representation; a comparison of two flows is given the second flow.
-- The general theorems do not use the continuation condition; Unrestricted appears only as a hypothesis of three witnesses (Trophic.mediated_uncoupled, responsive_mixed, mixed_part); its reading is an AI reading (D16).
+- The general theorems do not use the continuation condition; Unrestricted appears only as a hypothesis of three witnesses (Trophic.mediated_uncoupled, responsive_mixed, mixed_part); its reading is an interpretation (D16).
 - For the Trophic, Clearing and Margin results: the witnesses' flows, webs and parts (Trophic.wolvesPart, Trophic.withoutWolves, Trophic.farWolvesPart, Clearing.sourcePart, Margin.flow, Margin.web, Margin.takerPart).
 - Discrete steps, counted from step 0; natural-number levels, needs and amounts.
 
@@ -71,7 +71,7 @@ Give a comparison whose responses the dynamics give without supplying that the r
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren's long-term objectives: “I want to push the frontier as strong as possible, in terms of human knowledge, or have the full truth set(still need situational awareness), the universal ethics”; Ren asked to “pursue the strongest claims and complete proof”. Ren's levels: “i think it should be the whole, and a weaker version is within the system that one is in, then the self”. The reading (an AI argument): the influence closure reads what a formation's own feedback can carry once effects pass through the support and activity of others; the reach closure reads Ren's intermediate “the system that one is in” (the feeding closure was earlier read as the system one is in; that reading is withdrawn); the system, the closure under sharing a condition, bounds every effect but does not read that level: one common condition makes it the whole, and systems partition the formations, with no nesting and no center; “situational awareness” reads as a center knowing what its part reaches beyond its feedback. The names (ClosedUnder, WithinClosure, AffectedBy, WithinInfluence, Affects, WithinReach, TakesPart, Shares, WithinSystem, Reaches, ReachesBefore, DiffersBefore, Trophic and others) are the AI's, chosen by Ren's naming standard; trophic cascade is the ecological term.
+Ren's long-term objectives: “I want to push the frontier as strong as possible, in terms of human knowledge, or have the full truth set(still need situational awareness), the universal ethics”; Ren asked to “pursue the strongest claims and complete proof”. Ren's levels: “i think it should be the whole, and a weaker version is within the system that one is in, then the self”. The reading (an argument): the influence closure reads what a formation's own feedback can carry once effects pass through the support and activity of others; the reach closure reads Ren's intermediate “the system that one is in” (the feeding closure was earlier read as the system one is in; that reading is withdrawn); the system, the closure under sharing a condition, bounds every effect but does not read that level: one common condition makes it the whole, and systems partition the formations, with no nesting and no center; “situational awareness” reads as a center knowing what its part reaches beyond its feedback. The names (ClosedUnder, WithinClosure, AffectedBy, WithinInfluence, Affects, WithinReach, TakesPart, Shares, WithinSystem, Reaches, ReachesBefore, DiffersBefore, Trophic and others) follow Ren's naming standard; trophic cascade is the ecological term.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -101,7 +101,7 @@ Ren's long-term objectives: “I want to push the frontier as strong as possible
   - Input: Clearing.system_counts_dweller and reach_counts_dweller.
   - Preserved conditions: None. [Regions.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Regions.lean)
 - related, not a proved adapter: [closure-verdict-meets-continuation-condition](closure-verdict-meets-continuation-condition.md). Advances it: there the comparison bounded by a region needs every formation the other path admits to lie in the region or be admitted by the first (Web.retains_bounded_iff_includes); here that condition follows from the dynamics wherever significance covers what the part has reached before each step.
-- related, not a proved adapter: [whole-and-regions-and-bounded-centers](whole-and-regions-and-bounded-centers.md). Ren's weaker version reads: significance covering what a center reaches gives the continuation condition's comparison on every part within that reach whose levels without it exist, with the rest of the exchange fixed (an AI reading).
+- related, not a proved adapter: [whole-and-regions-and-bounded-centers](whole-and-regions-and-bounded-centers.md). Ren's weaker version reads: significance covering what a center reaches gives the continuation condition's comparison on every part within that reach whose levels without it exist, with the rest of the exchange fixed (an interpretation).
 
 **Used by:** [comparison-where-the-rest-responds](comparison-where-the-rest-responds.md) · [presupposition-scopes](presupposition-scopes.md)
 
@@ -193,4 +193,4 @@ Aliases: `Becoming.Flow.Balances.retains_transfer`, `Becoming.Flow.Balances.not_
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

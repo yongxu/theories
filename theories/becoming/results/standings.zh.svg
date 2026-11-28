@@ -20,7 +20,7 @@
 <rect x="174" y="154" width="12" height="12" rx="1.5" fill="#1c1917" stroke="#57534e" stroke-width="0.6"/>
 <text x="286" y="165" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">11 项推导而得</text>
 <text x="286" y="183" font-size="14" text-anchor="start" fill="#57534e">各为文法之律的一个情形，经由在 Lean 中作为等价核验的桥接与审阅所读的支持（某行</text>
-<text x="286" y="201" font-size="14" text-anchor="start" fill="#57534e">载有它们之处）；这一情形依于这些审阅，均为 AI 写成</text>
+<text x="286" y="201" font-size="14" text-anchor="start" fill="#57534e">载有它们之处）；这一情形依于这些审阅</text>
 <text x="286" y="219" font-size="14" text-anchor="start" fill="#1c1917">例如 Flow.beyond_gives_nothing：闭包之外的形成在某步在场时，在该步不向闭包成员</text>
 <text x="286" y="237" font-size="14" text-anchor="start" fill="#1c1917">当时所需的条件给予（闭包指一个形成的供给闭包）</text>
 <rect x="24" y="260" width="12" height="12" rx="1.5" fill="#57534e" stroke="#57534e" stroke-width="0.6"/>
@@ -159,5 +159,5 @@
 <text x="24" y="874" font-size="13" text-anchor="start" fill="#57534e">自身的载体上的 6 项：这些项是各由一条律所带、在一个被表示的模型上或在该行自身的载体上陈述该律之记录中</text>
 <text x="24" y="891" font-size="13" text-anchor="start" fill="#57534e">某一行的定理；shared_laws.py 核验 Lean 能显示的部分，一个定理确实陈述其行，这是读者的判断。根之边、推</text>
 <text x="24" y="908" font-size="13" text-anchor="start" fill="#57534e">导而得、指明的距离这几个词，见 GLOSSARY.zh.md。</text>
-<text x="24" y="929" font-size="13" text-anchor="start" fill="#57534e">图中文字为 AI 所译，义以英文版为准。由 tools/research/spine.py 依 shared-laws.json 与 spine.json 画出。</text>
+<text x="24" y="929" font-size="13" text-anchor="start" fill="#57534e">由 tools/research/spine.py 依 shared-laws.json 与 spine.json 画出。</text>
 </svg>

@@ -35,7 +35,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, axiom reports empty; a leaf. Written by an AI; an AI reader of another model read the design before the Lean, and the statements against the Lean, this record and the home section, cold, for overclaim (READER in the study folder); no human audit. Near-definitional laws and compositions of landed laws, with the witness computed on its model; none is new as mathematics.
+Pure core, axiom reports empty; a leaf. Written by an AI; an AI reader of another model read the design before the Lean, and the statements against the Lean, this record and the home section, cold, for overclaim (READER in the study folder). Near-definitional laws and compositions of landed laws, with the witness computed on its model; none is new as mathematics.
 
 Canonical source: [ReadOffInTime.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadOffInTime.lean)
 
@@ -92,4 +92,4 @@ Aliases: `the potential route is the relation in time`, `可能之路即时间�
 
 </details>
 
-Documentary review UTC: `2026-11-10T12:04:56+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

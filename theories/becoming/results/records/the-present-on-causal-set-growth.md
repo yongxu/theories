@@ -100,7 +100,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261028T054831.888463Z): all 190 declarations of Becoming.Presence, each with an empty axiom report. Built in one session; an independent read-only review by another AI agent (REVIEW-UE14, 18 findings, every one taken) and a re-check, study section 432; no person's review recorded. Most laws restate the order theory of linear extensions.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261028T054831.888463Z): all 190 declarations of Becoming.Presence, each with an empty axiom report. Built in one session; an independent read-only review by another AI agent (REVIEW-UE14, 18 findings, every one taken) and a re-check, study section 432. Most laws restate the order theory of linear extensions.
 
 Canonical source: [Presence.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Presence.lean)
 
@@ -163,4 +163,4 @@ Aliases: `The present on causal-set growth`, `因果集生长上之现在`, `pre
 
 </details>
 
-Documentary review UTC: `2026-10-28T05:54:17+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -53,7 +53,7 @@ Bind Phase 2 CPU empirical stress tests directly against L4 periphery theorems i
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): formalizes in Mathlib ℝ the exact quantitative penalties (inertia headroom, heavy-tail/binomial delay variance, metric contraction radius, and feature-leakage aliasing lag) observed in continuous/stochastic neural testbeds.
+Reading: formalizes in Mathlib ℝ the exact quantitative penalties (inertia headroom, heavy-tail/binomial delay variance, metric contraction radius, and feature-leakage aliasing lag) observed in continuous/stochastic neural testbeds.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -85,4 +85,4 @@ Aliases: `Becoming.AlignmentReals.inertia_lag_headroom_penalty`, `Becoming.Align
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

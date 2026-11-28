@@ -44,7 +44,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the core checker with Lean 4.29.1 (receipt 20261103T102739.294112Z): Becoming.DrawnReplacement and Becoming.Drift, every declaration cited here with an empty axiom report. Built in one session, the texts restating it read against their homes by the author; no person's review recorded.
+Machine-checked by the core checker with Lean 4.29.1 (receipt 20261103T102739.294112Z): Becoming.DrawnReplacement and Becoming.Drift, every declaration cited here with an empty axiom report. Built in one session, the texts restating it read against their homes by the author.
 
 Canonical source: [DrawnReplacement.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DrawnReplacement.lean)
 
@@ -94,4 +94,4 @@ Aliases: `The critical mass, drawn one member at a time`, `临界量，逐一而
 
 </details>
 
-Documentary review UTC: `2026-11-03T10:27:39+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

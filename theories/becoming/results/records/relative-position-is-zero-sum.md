@@ -57,7 +57,7 @@ Positions read as ranks or shares; a race dynamic in which parts behind raise th
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-States the counting half of the opening's sentence on the game of winning (OPENING, Ren's voice), which read "a zero-sum game of relative position, which, as I see it, all its winners will lose" and whose note [^aligned] had called the zero-sum "a matter of counting, not yet stated on the formal spine", and proves the second half under a stated dependence (board item Z1; v7 proposal, edits (j), (ee), (oo) and (oo′)). With this landing, by Ren's agreement to the proposal's third pass, the body reads "a zero-sum game of relative position, which all its winners will lose wherever they live on what it draws down" (oo) and "A race of position cannot raise everyone" (oo′), and the notes [^aligned] and [^race] cite this record. "Winner" is read as a greatest part by the reading of positions, the AI's reading; the note's sentence is in study section 200.
+States the counting half of the opening's sentence on the game of winning (OPENING, Ren's voice), which read "a zero-sum game of relative position, which, as I see it, all its winners will lose" and whose note [^aligned] had called the zero-sum "a matter of counting, not yet stated on the formal spine", and proves the second half under a stated dependence (board item Z1; v7 proposal, edits (j), (ee), (oo) and (oo′)). With this landing, by Ren's agreement to the proposal's third pass, the body reads "a zero-sum game of relative position, which all its winners will lose wherever they live on what it draws down" (oo) and "A race of position cannot raise everyone" (oo′), and the notes [^aligned] and [^race] cite this record. "Winner" is read as a greatest part by the reading of positions, the proposed reading; the note's sentence is in study section 200.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -130,4 +130,4 @@ Aliases: `the game of relative position`, `相对位置的博弈`, `zero-sum gam
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

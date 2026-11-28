@@ -53,7 +53,7 @@ Forgiveness with a probability on the pair's run, so that generous tit-for-tat i
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Noise in repeated games (Wu and Axelrod 1995), and a chain with a reachable absorbing state reaching it with probability one. Generous tit-for-tat (Molander 1985; Nowak and Sigmund 1992) has no such absorbing state, since it can give after mutual withholding; here that is by hand. Readings (the AI's): under chance errors that only withhold the window delays total withholding and does not prevent it; the field's noise need not be one-way.
+Noise in repeated games (Wu and Axelrod 1995), and a chain with a reachable absorbing state reaching it with probability one. Generous tit-for-tat (Molander 1985; Nowak and Sigmund 1992) has no such absorbing state, since it can give after mutual withholding; here that is by hand. Readings: under chance errors that only withhold the window delays total withholding and does not prevent it; the field's noise need not be one-way.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -82,4 +82,4 @@ Aliases: `errors by chance in a pair keeping mutual withholding`, `Becoming.Pair
 
 </details>
 
-Documentary review UTC: `2026-11-05T20:42:24+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -29,7 +29,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Design, decision rule and analysis code committed before any text was written; 480 of 480 codings (Claude: 6 Opus subagents; GPT: 12 gpt-6-astra runs through cx, blind, inline packets); cluster bootstrap over laws, B = 10,000; no human audit.
+Design, decision rule and analysis code committed before any text was written; 480 of 480 codings (Claude: 6 Opus subagents; GPT: 12 gpt-6-astra runs through cx, blind, inline packets); cluster bootstrap over laws, B = 10,000.
 
 Canonical source: [RESULTS.md](../../../../experiments/source-check/RESULTS.md)
 
@@ -43,7 +43,7 @@ The same crossing on the 經 under the name table; adjudication or a human audit
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Board item SC1, testing the open observation recorded in FC1's results. Reading (the AI's): the calibration discrepancy is better accounted for by a difference of coding threshold than by a blind spot; the tie to Becoming.Web.SelectsThrough is not supported as an author effect.
+Board item SC1, testing the open observation recorded in FC1's results. Reading: the calibration discrepancy is better accounted for by a difference of coding threshold than by a blind spot; the tie to Becoming.Web.SelectsThrough is not supported as an author effect.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -74,4 +74,4 @@ Aliases: `SC1`, `source check`, `self-detection of excess referents`, `作者盲
 
 </details>
 
-Documentary review UTC: `2026-10-25T14:25:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

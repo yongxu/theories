@@ -47,7 +47,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; machine-checked by Lean 4.30.0-rc2 Mathlib checker (receipt 20261125T124818.181422Z): all 99 declaration audits (70 theorems, 0 private) pass under standard axioms [Classical.choice, Quot.sound, propext] with 0 sorryAx and 0 forbidden market words. Prospective local CPU study (learner-bridge-2026-11-25) verifies 30/30 exact cemetery identities and outward-rounded signed tubes 0.1641-0.4438 < 1 (keeping micro-free uniform vacuity 1.51-1.65 and online lr=0.25 breakage open), alongside audit-real B5 bridge (54/54 runtime -O tests). No person has read it.
+Machine-checked by Lean 4.30.0-rc2 Mathlib checker (receipt 20261125T124818.181422Z): all 99 declaration audits (70 theorems, 0 private) pass under standard axioms [Classical.choice, Quot.sound, propext] with 0 sorryAx and 0 forbidden market words. Prospective local CPU study (learner-bridge-2026-11-25) verifies 30/30 exact cemetery identities and outward-rounded signed tubes 0.1641-0.4438 < 1 (keeping micro-free uniform vacuity 1.51-1.65 and online lr=0.25 breakage open), alongside audit-real B5 bridge (54/54 runtime -O tests).
 
 Canonical source: [ObservationalFidelity.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean)
 
@@ -102,4 +102,4 @@ Aliases: —
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

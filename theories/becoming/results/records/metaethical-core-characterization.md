@@ -75,7 +75,7 @@ An independent review of A's externalist defence and of the argument for the neu
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-`living` reads 生生 (an AI reading); matching living significance uses the relational reading of renewing formation (relational-renewal-classification, relational-reading-comparison), a correspondence and not a Lean result of this module. `related` is a nonzero formed relation (conditioning, dependence, descent, cooperation) needing evidence in each application; a position's access can be a realized claim (AccessAt). The finite model's two standpoints and three lives serve minimality only. On the Becoming layer, the readings of `living` and `related` are taken from one run (becoming-renewal-reading, becoming-stepwise-reading), so connection and the application of universal_reason are relative to that run; a run-independent reading is not yet given.
+`living` reads 生生 (an interpretation); matching living significance uses the relational reading of renewing formation (relational-renewal-classification, relational-reading-comparison), a correspondence and not a Lean result of this module. `related` is a nonzero formed relation (conditioning, dependence, descent, cooperation) needing evidence in each application; a position's access can be a realized claim (AccessAt). The finite model's two standpoints and three lives serve minimality only. On the Becoming layer, the readings of `living` and `related` are taken from one run (becoming-renewal-reading, becoming-stepwise-reading), so connection and the application of universal_reason are relative to that run; a run-independent reading is not yet given.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -162,4 +162,4 @@ Aliases: `Becoming.Valuation.significant_iff`, `Becoming.Valuation.significant_o
 
 </details>
 
-Documentary review UTC: `2026-10-30T17:41:46+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

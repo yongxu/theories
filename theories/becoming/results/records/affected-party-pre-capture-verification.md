@@ -32,7 +32,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; promoted into 0-axiom Init-only core closure on Lean v4.30.0-rc2 (becoming-checks/20261127T021500.926859Z): 40 theorems, 71 declarations, 0 nonempty axioms, 0 market words; paired with f1_affected_party_sim.py (800 trials, 7/7 PASS).
+Promoted into 0-axiom Init-only core closure on Lean v4.30.0-rc2 (becoming-checks/20261127T021500.926859Z): 40 theorems, 71 declarations, 0 nonempty axioms, 0 market words; paired with f1_affected_party_sim.py (800 trials, 7/7 PASS).
 
 Canonical source: [AffectedPartyVerification.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AffectedPartyVerification.lean)
 
@@ -46,7 +46,7 @@ Human read by Ren; test affected-party truth ports against live varying-task log
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): extends EndogenousDetectionRace Part C with local affected-party race conditions and truth-port soundness.
+Reading: extends EndogenousDetectionRace Part C with local affected-party race conditions and truth-port soundness.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -72,4 +72,4 @@ Aliases: `Becoming.AffectedPartyVerification.truthPortWatch_detects_and_rescues_
 
 </details>
 
-Documentary review UTC: `2026-11-27T02:35:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

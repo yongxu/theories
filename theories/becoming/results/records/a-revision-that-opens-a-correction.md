@@ -58,7 +58,7 @@ A supplied controller's run along which an opening is taken; an institution's ru
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-AI reading: for an institution, the link is its rule of reading what its members report, by which line rather than how many, the stock what that reading draws on, and the correction the repair a report calls for. Revising an observation map is one formal mechanism that may take part in organizational learning; its relation to double-loop learning (Argyris and Schön 1978) depends on whether inquiry changes a governing norm or assumption, and here the acceptability is fixed and the law concerns uniform-policy existence along a course. Replacing a reading by one read off it through a supplied map, gaining no executability and with the acceptability fixed, opens no correction. With selection-under-registration-revision, where discrimination, support and enactment come apart, this states in policy form the correction they open. These are readings, not containments.
+Interpretation: for an institution, the link is its rule of reading what its members report, by which line rather than how many, the stock what that reading draws on, and the correction the repair a report calls for. Revising an observation map is one formal mechanism that may take part in organizational learning; its relation to double-loop learning (Argyris and Schön 1978) depends on whether inquiry changes a governing norm or assumption, and here the acceptability is fixed and the law concerns uniform-policy existence along a course. Replacing a reading by one read off it through a supplied map, gaining no executability and with the acceptability fixed, opens no correction. With selection-under-registration-revision, where discrimination, support and enactment come apart, this states in policy form the correction they open. These are readings, not containments.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -92,4 +92,4 @@ Aliases: `opening a correction`, `开更正`, `a correctable configuration`, `�
 
 </details>
 
-Documentary review UTC: `2026-10-29T20:07:38+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

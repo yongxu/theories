@@ -54,7 +54,7 @@ Several optimizers ranking courses whose capacities limit a draw, or drawing at 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Open access dissipates the rent of a common stock, what one harvester leaves being taken by another (Gordon 1954); in the dynamic commons each player's far-sight is cut by the others' draws, the equilibrium stock falling as players are added (Levhari and Mirman 1980; Clark 1990). On the spine, one optimizer's side, exact for every order rising with the weighted draw: the threshold for ending the base at once moves from what the base renews to what the others' leaving renews, and the same order that rebuilds the base alone ends it among others. The far-sighted laws hold over any law of what stands, decay and changing renewal among the cases. Reading (the AI's): keeping a shared base is not one optimizer's to give; the destruction comes from the relation, not from any change in the optimizer.
+Open access dissipates the rent of a common stock, what one harvester leaves being taken by another (Gordon 1954); in the dynamic commons each player's far-sight is cut by the others' draws, the equilibrium stock falling as players are added (Levhari and Mirman 1980; Clark 1990). On the spine, one optimizer's side, exact for every order rising with the weighted draw: the threshold for ending the base at once moves from what the base renews to what the others' leaving renews, and the same order that rebuilds the base alone ends it among others. The far-sighted laws hold over any law of what stands, decay and changing renewal among the cases. Reading: keeping a shared base is not one optimizer's to give; the destruction comes from the relation, not from any change in the optimizer.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -142,4 +142,4 @@ Aliases: `others drawing first end the base`, `over every law of what stands`, `
 
 </details>
 
-Documentary review UTC: `2026-10-25T14:28:37+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

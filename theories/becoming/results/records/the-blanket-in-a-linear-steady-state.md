@@ -67,7 +67,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the periphery checker check_linear_blankets.py with Lean 4.30.0-rc2 and the pinned Mathlib (receipt 20261031T183915.457765Z): 62 theorems in 92 declarations of LinearBlankets, each on Lean's standard axioms only, every core module of its closure matching a passed core receipt. Reviewed by other AI agents: the design (REVIEW-UE26-DESIGN, fifteen findings), the literature, the revised kit (RECHECK-UE26, twelve) and the Lean and landing texts (REVIEW-UE26-LANDING, nineteen, and its recheck, six), every finding taken; study section 484; no person's review recorded.
+Machine-checked by the periphery checker check_linear_blankets.py with Lean 4.30.0-rc2 and the pinned Mathlib (receipt 20261031T183915.457765Z): 62 theorems in 92 declarations of LinearBlankets, each on Lean's standard axioms only, every core module of its closure matching a passed core receipt. Reviewed by other AI agents: the design (REVIEW-UE26-DESIGN, fifteen findings), the literature, the revised kit (RECHECK-UE26, twelve) and the Lean and landing texts (REVIEW-UE26-LANDING, nineteen, and its recheck, six), every finding taken; study section 484.
 
 Canonical source: [LinearBlankets.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean)
 
@@ -81,7 +81,7 @@ Nonlinear flows and densities; the stochastic time-unrolled blanket on path meas
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The Ornstein–Uhlenbeck steady state: the Lyapunov equation and the Helmholtz form (standard); a zero precision entry as Gaussian conditional independence (Lauritzen 1996); Heins and Da Costa 2022, eq. 13 (its scalar case) and eq. 14 (the normal form) with the condition under it, eq. 15; the 2023 paper's eq. 9 and footnotes 10 and 13 (Friston, Da Costa, Sajid, Heins, Ueltzhöffer, Pavliotis and Parr 2023); sparse coupling without the statistical blanket (Biehl, Pollock and Kanai 2021, Observation 1), of which the relay is a witness; a zero entry with the drift reading across (Da Costa, Friston, Heins and Pavliotis 2021, Remark 3.1); the Euler–Maruyama steady law's order-h bias (standard). AI reading: under the paper's own term-by-term definition the linear zero is definitional, and the losses are where sparse coupling is read as a zero drift entry and in the theory's synchronous steps. The readings are the AI's, in development/ue26-blankets-at-a-steady-state/DESIGN.md.
+The Ornstein–Uhlenbeck steady state: the Lyapunov equation and the Helmholtz form (standard); a zero precision entry as Gaussian conditional independence (Lauritzen 1996); Heins and Da Costa 2022, eq. 13 (its scalar case) and eq. 14 (the normal form) with the condition under it, eq. 15; the 2023 paper's eq. 9 and footnotes 10 and 13 (Friston, Da Costa, Sajid, Heins, Ueltzhöffer, Pavliotis and Parr 2023); sparse coupling without the statistical blanket (Biehl, Pollock and Kanai 2021, Observation 1), of which the relay is a witness; a zero entry with the drift reading across (Da Costa, Friston, Heins and Pavliotis 2021, Remark 3.1); the Euler–Maruyama steady law's order-h bias (standard). Interpretation: under the paper's own term-by-term definition the linear zero is definitional, and the losses are where sparse coupling is read as a zero drift entry and in the theory's synchronous steps. The readings are recorded in development/ue26-blankets-at-a-steady-state/DESIGN.md.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -120,4 +120,4 @@ Aliases: `The blanket in a linear steady state`, `线性稳态之毯`, `Helmholt
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

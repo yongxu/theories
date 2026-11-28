@@ -62,7 +62,7 @@ Derive from the flow, through taking, support and giving, that taking more yield
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren on 10 October spoke of nature hijacked “by what they "got nurtured"”, and on 11 October answered “b5”. B5 of the 无明 boundary plan: where winning buys more power to win, targets that cannot rest are taken more and passed on more until enclosure binds, and the winners write the rule by which seeking is judged. Three parts are stated here: the share (the counting core of the meta-attractor's selection of minds, differential persistence and compounding), where descent does not recur, and the rule holding the outcome (“the winner rewrites the test” and the leverage-point argument). The share laws are the selection term of Price's equation (1970) for a two-valued target. Readings (the AI's): hijacking is a target formed and passed on by a selection that rewards what cannot rest, held in place by a rule its winners write; Ren's “even rationality is self-interest” (10 October) reads as the rule reaching the standard of reason itself.
+Ren on 10 October spoke of nature hijacked “by what they "got nurtured"”, and on 11 October answered “b5”. B5 of the 无明 boundary plan: where winning buys more power to win, targets that cannot rest are taken more and passed on more until enclosure binds, and the winners write the rule by which seeking is judged. Three parts are stated here: the share (the counting core of the meta-attractor's selection of minds, differential persistence and compounding), where descent does not recur, and the rule holding the outcome (“the winner rewrites the test” and the leverage-point argument). The share laws are the selection term of Price's equation (1970) for a two-valued target. Readings: hijacking is a target formed and passed on by a selection that rewards what cannot rest, held in place by a rule its winners write; Ren's “even rationality is self-interest” (10 October) reads as the rule reaching the standard of reason itself.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -169,4 +169,4 @@ Aliases: `Becoming.share_not_lower`, `Becoming.share_rises`, `Becoming.Flow.desc
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

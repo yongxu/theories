@@ -67,7 +67,7 @@ Offspring numbers bounded by what a parent takes from the conditions it depends 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Fisher's fundamental theorem (Fisher 1930) in its case of exact transmission: the change of mean fitness is the variance of fitness over its mean. With n_t the size of generation t, number_variation and ByNumber.step say n_t n_(t+2) - n_(t+1)^2 = concordance + n_t(raised - lowered), the concordance over ordered pairs being n_t^2 times the variance of offspring number; Price (1972) reads the general theorem as the partial change, the rest left to the environment. That a finite closed resource ends reproduction is the Malthusian bound. Readings (the AI's): selection on offspring number never lowers its mean; where nothing flows in, transmission must.
+Fisher's fundamental theorem (Fisher 1930) in its case of exact transmission: the change of mean fitness is the variance of fitness over its mean. With n_t the size of generation t, number_variation and ByNumber.step say n_t n_(t+2) - n_(t+1)^2 = concordance + n_t(raised - lowered), the concordance over ordered pairs being n_t^2 times the variance of offspring number; Price (1972) reads the general theorem as the partial change, the rest left to the environment. That a finite closed resource ends reproduction is the Malthusian bound. Readings: selection on offspring number never lowers its mean; where nothing flows in, transmission must.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -118,4 +118,4 @@ Aliases: `what bounds offspring numbers`, `什么约束后代数`, `selection on
 
 </details>
 
-Documentary review UTC: `2026-10-20T09:13:46+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

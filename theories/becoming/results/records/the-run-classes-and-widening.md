@@ -58,7 +58,7 @@ Identity from continuity rather than naming, on which a class over a run depends
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The twentieth review's D2 and F13 asked how a part's class over a run relates to its widening, under named premises with Preemption as the boundary. The answer is one direction each: renewal over the run closes nothing where only active formations take, and a consumed dependence narrows where the levels without the part meet it; the stepwise class and the consuming class alone each have a witness against them. Reading (the AI's, D2 revised): renewing and consuming are classes of a formation over a run, related to how a part changes what can form by these laws, not the formation-level meaning of generative and degenerative.
+The twentieth review's D2 and F13 asked how a part's class over a run relates to its widening, under named premises with Preemption as the boundary. The answer is one direction each: renewal over the run closes nothing where only active formations take, and a consumed dependence narrows where the levels without the part meet it; the stepwise class and the consuming class alone each have a witness against them. Reading (D2 revised): renewing and consuming are classes of a formation over a run, related to how a part changes what can form by these laws, not the formation-level meaning of generative and degenerative.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -111,4 +111,4 @@ Aliases: `the run classes and widening`, `整段的类与扩大`, `Becoming.Flow
 
 </details>
 
-Documentary review UTC: `2026-10-25T14:52:56+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

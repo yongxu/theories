@@ -58,7 +58,7 @@ Returns with synergy; how assortment changes over generations; an independent re
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Hamilton (1964) for kin and Hamilton (1975) reading the Price equation's among-group share through relatedness within groups; the equivalence of multilevel and inclusive-fitness accounts for additive returns (Queller 1992; Okasha 2006). Here in counts, nothing subtracted and no regression coefficient formed. Readings (the AI's): the verdict turns on how the groups whose members give to each other are founded.
+Hamilton (1964) for kin and Hamilton (1975) reading the Price equation's among-group share through relatedness within groups; the equivalence of multilevel and inclusive-fitness accounts for additive returns (Queller 1992; Okasha 2006). Here in counts, nothing subtracted and no regression coefficient formed. Readings: the verdict turns on how the groups whose members give to each other are founded.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -124,4 +124,4 @@ Aliases: `returns to groupmates`, `Hamilton's rule`, `assortment below one`, `gr
 
 </details>
 
-Documentary review UTC: `2026-11-03T20:38:38+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

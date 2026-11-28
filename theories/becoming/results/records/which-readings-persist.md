@@ -43,7 +43,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, axiom report empty; a leaf. The law is act_courses_unselected_throughout with standing late as the selection, near-definitional; the witness has finitely many relata, balance and the lines' fates proved for all steps, every premise of the law discharged. Written by an AI; readers of two other models read it cold (READER); no human audit.
+Pure core, axiom report empty; a leaf. The law is act_courses_unselected_throughout with standing late as the selection, near-definitional; the witness has finitely many relata, balance and the lines' fates proved for all steps, every premise of the law discharged. Written by an AI; readers of two other models read it cold (READER).
 
 Canonical source: [ReadingsPersist.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingsPersist.lean)
 
@@ -57,7 +57,7 @@ Several lines carrying different readings under selection by share, read off the
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (the AI's, from its knowledge): a trait whose content leaves the bearer's fitness unchanged has no covariance with it (Price 1970); a cost borne beyond the bearer's coupling is an externality the bearer's own persistence does not register (Pigou 1920); where the cost returns through the bearer's own source, it is the tragedy of the commons read on one line (Hardin 1968).
+Reading (from recollection): a trait whose content leaves the bearer's fitness unchanged has no covariance with it (Price 1970); a cost borne beyond the bearer's coupling is an externality the bearer's own persistence does not register (Pigou 1920); where the cost returns through the bearer's own source, it is the tragedy of the commons read on one line (Hardin 1968).
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -98,4 +98,4 @@ Aliases: `which readings persist`, `standing late selects no reading beyond the 
 
 </details>
 
-Documentary review UTC: `2026-11-09T16:28:51+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

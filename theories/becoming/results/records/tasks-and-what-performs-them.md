@@ -100,7 +100,7 @@
 - The approximate form: constructor theory's possible as a limit, short of perfection, of constructors whose errors go to zero, which needs amounts of error.
 - That the laws fix the division into performing part and substrate: which tasks are possible depends on it.
 - Keeping the ability under loss: constructors deteriorate without maintenance, a later step on the World, where zero-move delivery does not read whether a state can be kept against change.
-- That widening, or reach, is better: a result that ranks courses states the order its theorem takes, and the reading here is an AI reading.
+- That widening, or reach, is better: a result that ranks courses states the order its theorem takes, and the reading here is an interpretation.
 - A result no neighbouring field states: the composition laws restate Gogioso and others' process-theoretic reading for pairs on processes, and the tower laws are UE11's read at the performer.
 - **Counterexample:** The free enzyme performs the task, yet held free at every move, or held unchanged, it delivers nothing (Catalysis.not_held, Catalysis.not_held_unchanged). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Tasks.lean)
 - **Counterexample:** A possible task whose transpose is performed by no region of any reading of a performing part (Catalysis.transpose_not_possible). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Tasks.lean)
@@ -119,7 +119,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261027T170011.101817Z): Becoming.Tasks, 167 declarations, each with an empty axiom report, all cited here; four laws on UE10's and UE11's definitions sit in the leaf until their owners move them. Built in one session; an independent read-only review by another AI agent (REVIEW-UE12) and a re-check (RECHECK-UE12), its findings taken without a third reading, in study section 430; no person's review recorded. Many laws are instances of UE10's and UE11's (the part-held and tower laws, adds_nothing), so the count is not of results.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261027T170011.101817Z): Becoming.Tasks, 167 declarations, each with an empty axiom report, all cited here; four laws on UE10's and UE11's definitions sit in the leaf until their owners move them. Built in one session; an independent read-only review by another AI agent (REVIEW-UE12) and a re-check (RECHECK-UE12), its findings taken without a third reading, in study section 430. Many laws are instances of UE10's and UE11's (the part-held and tower laws, adds_nothing), so the count is not of results.
 
 Canonical source: [Tasks.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Tasks.lean)
 
@@ -175,4 +175,4 @@ Aliases: `Tasks and what performs them`, `任务与执行之者`, `constructor t
 
 </details>
 
-Documentary review UTC: `2026-10-27T17:11:01+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

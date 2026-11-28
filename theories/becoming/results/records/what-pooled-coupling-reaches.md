@@ -68,7 +68,7 @@ Which formations pool, and how a pool forms, lasts and resists rules written by 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The chapter's section 7.4, restated by M1 on 18 October 2026, read "alignment for all is pooled coupling across intelligences" as an open AI reading, adopted on 19 October 2026 by its place in one account (DELEGATED-CHOICES D45), and section 7.3 bounded pooled coupling only for a pool within one formation's coupling closure (Flow.unselected_beyond_coupling_all). Ren, 18 October 2026: "what is the light, how can we hold the light to enlight others, and use it as an alignment for all, and what is still missing from it?" and "please make your own pareto frontier decisions, and push the frontier"; the AI chose the item. Reading (the AI's, adopted in one account with the scope of chapter section 7, DELEGATED-CHOICES D45): no pool, however wide, selects what its own joint act does beyond its joint coupling closure; that is selected only through formations beyond it that couple the difference apart, such as those whose support the act changes.
+The chapter's section 7.4, restated by M1 on 18 October 2026, read "alignment for all is pooled coupling across intelligences" as an open Interpretation, adopted on 19 October 2026 by its place in one account (DELEGATED-CHOICES D45), and section 7.3 bounded pooled coupling only for a pool within one formation's coupling closure (Flow.unselected_beyond_coupling_all). Ren, 18 October 2026: "what is the light, how can we hold the light to enlight others, and use it as an alignment for all, and what is still missing from it?" and "please make your own pareto frontier decisions, and push the frontier"; the AI chose the item. Reading (adopted in one account with the scope of chapter section 7, DELEGATED-CHOICES D45): no pool, however wide, selects what its own joint act does beyond its joint coupling closure; that is selected only through formations beyond it that couple the difference apart, such as those whose support the act changes.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -161,4 +161,4 @@ Aliases: `what pooled coupling reaches`, `合起来的耦合及于什么`, `the 
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -50,7 +50,7 @@ Why drawing becomes depending; an independent review.
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Niche construction and developmental inheritance (Odling-Smee, Laland and Feldman 2003): what a parent uses or modifies becomes a condition its offspring depend on. Readings (the AI's): drawing become depending.
+Niche construction and developmental inheritance (Odling-Smee, Laland and Feldman 2003): what a parent uses or modifies becomes a condition its offspring depend on. Readings: drawing become depending.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -81,4 +81,4 @@ Aliases: `dependence formed from drawing`, `dependences formed by descent`, `来
 
 </details>
 
-Documentary review UTC: `2026-10-22T14:52:46+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

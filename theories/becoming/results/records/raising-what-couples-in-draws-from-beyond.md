@@ -50,7 +50,7 @@ Offspring numbers tied to what a formation gives (record what-a-rise-draws-from-
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The chapter's open programme (section 8.2, Selection, causes and experiment) named "the general form of favouring what reaches beyond". Becoming.Selection had it in the witness Diversion, and Dissipation's rising_draws_in, for rising recurring at arbitrarily late steps under dissipation, in a negative form. Here one step, the weaker premise of gaining nothing (Becoming.Entropy), and a named formation and condition. Ren, 18 October 2026: "please see what else is there to do - keep pushing the frontier till finishing". Reading (the AI's, adopted in one account with the scope of chapter section 7, DELEGATED-CHOICES D45): where nothing comes from nothing, a selection rewarding what it couples into rewards drawing on what lies beyond its coupling, which by Becoming.SelectionGap it does not see; the favour is structural, not intended.
+The chapter's open programme (section 8.2, Selection, causes and experiment) named "the general form of favouring what reaches beyond". Becoming.Selection had it in the witness Diversion, and Dissipation's rising_draws_in, for rising recurring at arbitrarily late steps under dissipation, in a negative form. Here one step, the weaker premise of gaining nothing (Becoming.Entropy), and a named formation and condition. Ren, 18 October 2026: "please see what else is there to do - keep pushing the frontier till finishing". Reading (adopted in one account with the scope of chapter section 7, DELEGATED-CHOICES D45): where nothing comes from nothing, a selection rewarding what it couples into rewards drawing on what lies beyond its coupling, which by Becoming.SelectionGap it does not see; the favour is structural, not intended.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -117,4 +117,4 @@ Aliases: `favouring what reaches beyond`, `偏向伸出`, `raising what couples 
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

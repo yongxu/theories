@@ -141,4 +141,4 @@ Aliases: `Becoming.Commutes`, `Becoming.KeepsOrder`, `Becoming.Orients`, `Becomi
 
 </details>
 
-Documentary review UTC: `2026-10-28T05:42:01+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

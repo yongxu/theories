@@ -49,7 +49,7 @@ Recurrence's Marks law derived as a case (board rule 9) at that module's next ch
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The pigeonhole principle, and termination of a ranking function on a finite state space (Floyd 1967). Physically: where a bounded system has finitely many distinguishable states at the resolution an amount is read, a function of the state that never rises strictly falls only finitely often, with no floor on the size of a fall; exponential relaxation without end needs ever finer distinctions. Reading (the AI's): what the whole numbers carried in the rest family can be carried instead by finitely many configurations read.
+The pigeonhole principle, and termination of a ranking function on a finite state space (Floyd 1967). Physically: where a bounded system has finitely many distinguishable states at the resolution an amount is read, a function of the state that never rises strictly falls only finitely often, with no floor on the size of a fall; exponential relaxation without end needs ever finer distinctions. Reading: what the whole numbers carried in the rest family can be carried instead by finitely many configurations read.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -101,4 +101,4 @@ Aliases: `rest from a finite reading`, `由有限的读取而停息`, `rest with
 
 </details>
 
-Documentary review UTC: `2026-10-21T12:45:50+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

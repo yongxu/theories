@@ -57,7 +57,7 @@ An independent review.
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren, 14 October 2026: “why do we need "World"? wasn't this about the whole and its parts, about everything?”, “no hard role has to be so - right now i think we are trapped by our speculative conditions”, “for us, non-Euclidean, or causality, still work”; and, to the relation-first re-founding in three steps, “please, finish all”. This result is the second step: the rest adopted as a relatum, activity and dependence read off the exchange, and the tying premises re-proved as definitions or theorems, leaving local states. Readings (the AI's, adopted on Ren's delegation): balance, only active relata giving, only active relata taking what they draw on, and activity needing support tie readings of one exchange together; the independence of World.independent is the freedom of separately chosen readings: in its witnesses for these four premises (unbalanced, strained, scatter, morsel) a reading is chosen apart from the exchange it reads.
+Ren, 14 October 2026: “why do we need "World"? wasn't this about the whole and its parts, about everything?”, “no hard role has to be so - right now i think we are trapped by our speculative conditions”, “for us, non-Euclidean, or causality, still work”; and, to the relation-first re-founding in three steps, “please, finish all”. This result is the second step: the rest adopted as a relatum, activity and dependence read off the exchange, and the tying premises re-proved as definitions or theorems, leaving local states. Readings (adopted on Ren's delegation): balance, only active relata giving, only active relata taking what they draw on, and activity needing support tie readings of one exchange together; the independence of World.independent is the freedom of separately chosen readings: in its witnesses for these four premises (unbalanced, strained, scatter, morsel) a reading is chosen apart from the exchange it reads.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -145,4 +145,4 @@ Aliases: `tying premises read off the exchange`, `联结的前提从交换读出
 
 </details>
 
-Documentary review UTC: `2026-10-16T00:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -54,7 +54,7 @@ The premises measured on human valuers: presentation invariance by rewording and
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Invariance of description and dominance (Tversky and Kahneman 1986): dominance is obeyed where transparent and violated where masked; here a dominance violation is exactly a failure of invariance on the pair or an item at zero or below. Preferential independence (Debreu 1960; Keeney and Raiffa 1976): for two-valued attributes a net weighting's increment at an item is context-free, and Interacting is an order where it is not. Separate and joint evaluation (Hsee 1996): the sign measured apart predicts the joint ranking exactly under the link premise. Reading (the AI's): the three causes thesis T5 names, a misread, a framing and a weight below zero, are the only ones; VD2's X1s and X2 measured the link holding where the sign was strongly positive, and X3 its failure for gains.
+Invariance of description and dominance (Tversky and Kahneman 1986): dominance is obeyed where transparent and violated where masked; here a dominance violation is exactly a failure of invariance on the pair or an item at zero or below. Preferential independence (Debreu 1960; Keeney and Raiffa 1976): for two-valued attributes a net weighting's increment at an item is context-free, and Interacting is an order where it is not. Separate and joint evaluation (Hsee 1996): the sign measured apart predicts the joint ranking exactly under the link premise. Reading: the three causes thesis T5 names, a misread, a framing and a weight below zero, are the only ones; VD2's X1s and X2 measured the link holding where the sign was strongly positive, and X3 its failure for gains.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -111,4 +111,4 @@ Aliases: `a narrowing above its widening`, `缩小排在其扩大之上`, `Becom
 
 </details>
 
-Documentary review UTC: `2026-10-22T14:40:29+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

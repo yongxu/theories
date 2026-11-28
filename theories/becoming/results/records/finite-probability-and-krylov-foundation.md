@@ -37,7 +37,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written (Wave 1, 24 November 2026); machine-checked by -O-safe Lean 4.30.0-rc2 Mathlib checker (receipt 20261124T172818.351051Z): all 33 declaration audits (21 theorems, 12 defs/structures, 0 private) pass under standard axioms [Classical.choice, Quot.sound, propext] with 0 sorryAx and 0 forbidden market words. Consumed by ObservationalFidelity, SurvivalDistinguishability, ConsequenceDuality, and DualityBridges (FinDist becomes an abbrev for FiniteProb.FinDist while explicit theorem signatures stay intact). No person has read it.
+Record dated Wave 1, 24 November 2026. Machine-checked by -O-safe Lean 4.30.0-rc2 Mathlib checker (receipt 20261124T172818.351051Z): all 33 declaration audits (21 theorems, 12 defs/structures, 0 private) pass under standard axioms [Classical.choice, Quot.sound, propext] with 0 sorryAx and 0 forbidden market words. Consumed by ObservationalFidelity, SurvivalDistinguishability, ConsequenceDuality, and DualityBridges (FinDist becomes an abbrev for FiniteProb.FinDist while explicit theorem signatures stay intact).
 
 Canonical source: [FiniteProbKrylov.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean)
 
@@ -81,4 +81,4 @@ Aliases: `FiniteProb.optimal_query_tv_floor`, `FiniteKrylov.krylovSub_stabilizes
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

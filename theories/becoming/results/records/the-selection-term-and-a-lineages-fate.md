@@ -95,7 +95,7 @@ Two fates for every course of terms through a horizon on Descended courses read 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Price's equation (Price 1970) and Fisher's fundamental theorem in its exact case (Fisher 1930) supply the selection term these laws read. The laws state, in counts and on the map's regions, the classical distinction between relative and absolute fitness: the term reads how offspring numbers differ, not how many there are, which decides persistence; its classical cases are evolutionary rescue and evolutionary suicide, or Darwinian extinction. Readings (the AI's): the regions on lineages are demographic, so a lineage whose descendants all change kind ends at the kind grain while descent goes on, which is pseudo-extinction; selection decides what rises among the members, not whether any go on.
+Price's equation (Price 1970) and Fisher's fundamental theorem in its exact case (Fisher 1930) supply the selection term these laws read. The laws state, in counts and on the map's regions, the classical distinction between relative and absolute fitness: the term reads how offspring numbers differ, not how many there are, which decides persistence; its classical cases are evolutionary rescue and evolutionary suicide, or Darwinian extinction. Readings: the regions on lineages are demographic, so a lineage whose descendants all change kind ends at the kind grain while descent goes on, which is pseudo-extinction; selection decides what rises among the members, not whether any go on.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -142,4 +142,4 @@ Aliases: `Becoming.SelectionShift.Generations.shift_step`, `Becoming.SelectionSh
 
 </details>
 
-Documentary review UTC: `2026-11-01T11:06:48+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

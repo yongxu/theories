@@ -55,7 +55,7 @@ Prove for weights in general that keeping the course restores a weighting of ste
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Answers Ren's question of 12 October 2026: “how how accurate can we do that uh what is the limitation do we have losses”. Reading (an AI reading, D30): the limits of accuracy are these four losses, each a theorem: a truncation misses exactly what it drops; possibility cannot see a cancellation (amplitudes cancel, possibility does not); a weighting that depends on how one came must have what it needs kept in the configuration, the loss being in the description, not the unfolding; loops multiply courses without bound, so a sum over every horizon has no finite value without more structure.
+Answers Ren's question of 12 October 2026: “how how accurate can we do that uh what is the limitation do we have losses”. Reading (D30): the limits of accuracy are these four losses, each a theorem: a truncation misses exactly what it drops; possibility cannot see a cancellation (amplitudes cancel, possibility does not); a weighting that depends on how one came must have what it needs kept in the configuration, the loss being in the description, not the unfolding; loops multiply courses without bound, so a sum over every horizon has no finite value without more structure.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -125,4 +125,4 @@ Aliases: `Becoming.counting_truncation_le`, `Becoming.signed`, `Becoming.Interfe
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

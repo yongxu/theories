@@ -56,7 +56,7 @@ Restate in the forms that never stop the other recurrence laws that use decidedn
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren, 11 October 2026: “give me more context, but i intuitively feel decidability is too dualist, also proved solutions and their pro/cons”, and “please” to the proposal that decidability be made local, no longer a commitment of the representation. Reading (an AI reading, D30): the forms that never stop are recurrence doubly negated, naming no step but excluding “none from some step on”; this is the proved boundary: naming an end, a step after which nothing arises (World.lpo_of_finite_ends) or a formation is active (Web.lpo_of_ending), or a list of every member that ever holds (Listed.lpo_of_few), needs the limited principle of omniscience even with activity decided at each step, and asking recurrence of every finite world without decidedness needs excluded middle (World.law_iff_em).
+Ren, 11 October 2026: “give me more context, but i intuitively feel decidability is too dualist, also proved solutions and their pro/cons”, and “please” to the proposal that decidability be made local, no longer a commitment of the representation. Reading (D30): the forms that never stop are recurrence doubly negated, naming no step but excluding “none from some step on”; this is the proved boundary: naming an end, a step after which nothing arises (World.lpo_of_finite_ends) or a formation is active (Web.lpo_of_ending), or a list of every member that ever holds (Listed.lpo_of_few), needs the limited principle of omniscience even with activity decided at each step, and asking recurrence of every finite world without decidedness needs excluded middle (World.law_iff_em).
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -148,4 +148,4 @@ Aliases: `Becoming.holds_on`, `Becoming.comes_once`, `Becoming.ceases_once_of`, 
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

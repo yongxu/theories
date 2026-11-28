@@ -109,7 +109,7 @@ More tiers, each tier's capacity read off its own supply; the degree of need acr
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The ecological Self (Næss 1987): self-concern for a self drawn widely is care for all; here only the centers need depend on one another. The convergence hypothesis (Norton 1984, 1991) and its critics (Steverson 1995; Westra 1997): anthropocentric and nonanthropocentric policy converge within what humans need and part beyond it; here the de se and de dicto readings agree within the common closure. Transmission of reasons to necessary means (Kiesewetter 2015) against facilitative means (Raz 2005): need against feeding, parting where the others could together give what a feeder gives. Ecological redundancy (Walker 1992, 1995). Reading (the AI's, D64): human beings now plausibly lie within one another's feeding closures through one atmosphere, one biosphere and one economy.
+The ecological Self (Næss 1987): self-concern for a self drawn widely is care for all; here only the centers need depend on one another. The convergence hypothesis (Norton 1984, 1991) and its critics (Steverson 1995; Westra 1997): anthropocentric and nonanthropocentric policy converge within what humans need and part beyond it; here the de se and de dicto readings agree within the common closure. Transmission of reasons to necessary means (Kiesewetter 2015) against facilitative means (Raz 2005): need against feeding, parting where the others could together give what a feeder gives. Ecological redundancy (Walker 1992, 1995). Reading (D64): human beings now plausibly lie within one another's feeding closures through one atmosphere, one biosphere and one economy.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -179,4 +179,4 @@ Aliases: `self-concern through dependence`, `经由依存的自我关切`, `Beco
 
 </details>
 
-Documentary review UTC: `2026-10-25T04:20:19+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

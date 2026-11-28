@@ -61,7 +61,7 @@ Correspondences: whether actual agents meet P2 read with the split (each alike o
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Read with the path's P2: a self's regularity of its own is constancy up to the net's end at its own class. Of a self that acts and holds its effects it requires, however what one leaves out is divided, that every occurrence alike to it condition only what is alike to it, so its line continues from every alike occurrence that conditions anything. Of a self drawn by intention, read with the split of itself from the rest, it requires that where any alike occurrence conditions something in its class, or something outside, every alike occurrence that conditions anything does too, which holds where each both conditions something in its class and leaves something outside. The path itself asks less: that the class hold the effects of the self and of each stage of its line; given that the self holds its effects and acts, P2 gives this and also holds the effects of every occurrence alike to the self, off its line included. The reading is the AI's.
+Read with the path's P2: a self's regularity of its own is constancy up to the net's end at its own class. Of a self that acts and holds its effects it requires, however what one leaves out is divided, that every occurrence alike to it condition only what is alike to it, so its line continues from every alike occurrence that conditions anything. Of a self drawn by intention, read with the split of itself from the rest, it requires that where any alike occurrence conditions something in its class, or something outside, every alike occurrence that conditions anything does too, which holds where each both conditions something in its class and leaves something outside. The path itself asks less: that the class hold the effects of the self and of each stage of its line; given that the self holds its effects and acts, P2 gives this and also holds the effects of every occurrence alike to the self, off its line included. This is a proposed reading.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -100,4 +100,4 @@ Aliases: `Constancy read at a member's class`, `于员之类之至终有常`, `B
 
 </details>
 
-Documentary review UTC: `2026-10-27T13:50:53+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

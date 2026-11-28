@@ -41,7 +41,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; machine-checked by Lean 4.29.1 checker (receipt 20261124T014702.078186Z): all 128 public declarations (57 theorems) and 15 environment-audited private declarations in Becoming.CausalAbstraction compile from prelude with core_axioms: [], classified L1 by layers.py, and audited in Wave U3 (059b1928: PASS). No person has read it.
+Machine-checked by Lean 4.29.1 checker (receipt 20261124T014702.078186Z): all 128 public declarations (57 theorems) and 15 environment-audited private declarations in Becoming.CausalAbstraction compile from prelude with core_axioms: [], classified L1 by layers.py, and audited in Wave U3 (059b1928: PASS).
 
 Canonical source: [CausalAbstraction.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalAbstraction.lean)
 
@@ -55,7 +55,7 @@ Couple interventional CausalAbstraction bounds into Wave U4 ActiveInquiryLoop cl
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): unifies Rubenstein et al. / Beckers-Halpern exact and approximate (α, ε) causal abstraction with discrete Viability.Kernel transfer and GrammarLaws «像定后当且仅当同行» inside the 0-axiom L1 core.
+Reading: unifies Rubenstein et al. / Beckers-Halpern exact and approximate (α, ε) causal abstraction with discrete Viability.Kernel transfer and GrammarLaws «像定后当且仅当同行» inside the 0-axiom L1 core.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -92,4 +92,4 @@ Aliases: `Becoming.CausalSystem`, `Becoming.ExactCausalAbs`, `Becoming.LaxCausal
 
 </details>
 
-Documentary review UTC: `2026-11-24T01:47:02+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -51,7 +51,7 @@ The inflow read off a law of exchange rather than supplied with the flow; which 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Stock accounting over an open system: a stock rises by at most what flows in and what is drawn from its surroundings, as in material-flow and energy budgets. Reading (the AI's): an open whole is not exempt from drawing on what lies beyond what couples in; only the part of a rise that its inflow covers need not come from beyond.
+Stock accounting over an open system: a stock rises by at most what flows in and what is drawn from its surroundings, as in material-flow and energy budgets. Reading: an open whole is not exempt from drawing on what lies beyond what couples in; only the part of a rise that its inflow covers need not come from beyond.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -98,4 +98,4 @@ Aliases: `a rise past the inflow is drawn from beyond`, `超过流入的上升�
 
 </details>
 
-Documentary review UTC: `2026-10-22T13:10:31+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

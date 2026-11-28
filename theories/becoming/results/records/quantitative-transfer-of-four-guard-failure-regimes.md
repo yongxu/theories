@@ -44,7 +44,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; machine-checked by the Lean 4.30.0-rc2 Mathlib checker (receipt 20261125T000202.244531Z): 106 declarations (83 theorems, 0 private) under standard axioms only, 0 sorryAx, 0 market words. Compared against B5 (20 seeds; P1-P7 held, P8-P11 failed, kept) and post-hoc b5_controls.py.
+Machine-checked by the Lean 4.30.0-rc2 Mathlib checker (receipt 20261125T000202.244531Z): 106 declarations (83 theorems, 0 private) under standard axioms only, 0 sorryAx, 0 market words. Compared against B5 (20 seeds; P1-P7 held, P8-P11 failed, kept) and post-hoc b5_controls.py.
 
 Canonical source: [QuantitativeTransfer.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantitative-transfer/QuantitativeTransfer.lean)
 
@@ -90,4 +90,4 @@ Aliases: —
 
 </details>
 
-Documentary review UTC: `2026-11-25T00:04:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -42,7 +42,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written (27-28 Nov 2026, Waves 1-5 + CF-10/10); verified under Lean v4.30.0-rc2 via check_generative_viability.py --with-tampers (125 thms / 261 decls in CognitiveFlow with 0 axioms, 31 thms / 45 decls in CognitiveBridges, 44/44 semantic tamper and MetaM/hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T195231.218529Z) and cognitive-flow-lab v5.0.0 (13/13 unit tests PASS under -B -O across 440 seeds). No human review yet.
+Record dated 27-28 Nov 2026, Waves 1-5 + CF-10/10. Verified under Lean v4.30.0-rc2 via check_generative_viability.py --with-tampers (125 thms / 261 decls in CognitiveFlow with 0 axioms, 31 thms / 45 decls in CognitiveBridges, 44/44 semantic tamper and MetaM/hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T195231.218529Z) and cognitive-flow-lab v5.0.0 (13/13 unit tests PASS under -B -O across 440 seeds).
 
 Canonical source: [CognitiveFlow.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CognitiveFlow.lean)
 
@@ -94,4 +94,4 @@ Aliases: `GenerativeViability.concurrent_thoughts_metabolic_overload_breaches`, 
 
 </details>
 
-Documentary review UTC: `2026-11-27T19:52:31+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

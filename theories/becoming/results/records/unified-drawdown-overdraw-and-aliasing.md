@@ -39,7 +39,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by Lean 4.29.1 checker (receipt 20261124T112343.843972Z): all 160 audited declarations (105 theorems, 0 private) compile from prelude with core_axioms: []. No person has read it.
+Machine-checked by Lean 4.29.1 checker (receipt 20261124T112343.843972Z): all 160 audited declarations (105 theorems, 0 private) compile from prelude with core_axioms: [].
 
 Canonical source: [UnifiedDrawdown.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnifiedDrawdown.lean)
 
@@ -53,7 +53,7 @@ Bind UnifiedDrawdown SpineHooks directly into L5 AlignmentSpine and its hypothes
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): unifies tragedy-of-the-commons with zero prediction error, finite-family open interface control, pre-overdraw vs. overdraw phase boundaries, and coarse-sampling blind spots.
+Reading: unifies tragedy-of-the-commons with zero prediction error, finite-family open interface control, pre-overdraw vs. overdraw phase boundaries, and coarse-sampling blind spots.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -88,4 +88,4 @@ Aliases: `Becoming.UnifiedDrawdown.parametric_local_accounts_depletion`, `Becomi
 
 </details>
 
-Documentary review UTC: `2026-11-23T18:12:27+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

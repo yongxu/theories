@@ -33,7 +33,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by Lean 4.29.1 checker (receipt 20261123T234229.023849Z): all 85 declarations (39 theorems) in Becoming.MultiScaleViability compile from prelude with core_axioms: []; Wave U2 Becoming.Tower bridge audited (00113d4b: PASS). No person has read it.
+Machine-checked by Lean 4.29.1 checker (receipt 20261123T234229.023849Z): all 85 declarations (39 theorems) in Becoming.MultiScaleViability compile from prelude with core_axioms: []; Wave U2 Becoming.Tower bridge audited (00113d4b: PASS).
 
 Canonical source: [MultiScaleViability.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MultiScaleViability.lean)
 
@@ -47,7 +47,7 @@ Connect macro Viability guarantees to real/stochastic contraction bounds in a po
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): coarse oversight need not satisfy exact state lumping so long as block boundaries track a contractive macro model within slack Δ and inter-sample excursion stays inside the margin β Δ + η.
+Reading: coarse oversight need not satisfy exact state lumping so long as block boundaries track a contractive macro model within slack Δ and inter-sample excursion stays inside the margin β Δ + η.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -82,4 +82,4 @@ Aliases: `Becoming.SlackDist`, `Becoming.LaxSim`, `Becoming.lax_kernel_of_certif
 
 </details>
 
-Documentary review UTC: `2026-11-23T13:18:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

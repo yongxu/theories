@@ -81,7 +81,7 @@ An invariant law for sampled speech, UE24's kernel law for the exchange of agent
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Curie's principle (1894) for codes held as counts: a symmetric cause, the start and the law, gives a symmetric effect. Conventions are equilibria symmetry does not select (Lewis 1969); signalling dynamics reach one by chance or an asymmetry (Skyrms 2010), with sampled reinforcement in the two-state Lewis game (Argiento, Pemantle, Skyrms and Volkov 2009). The Dirichlet update is the principle's learning of the likelihood (Friston, FitzGerald, Rigoli, Schwartenbeck, O'Doherty and Pezzulo 2016). AI reading: against language as an emergent property of free-energy minimization (Friston, Parr and others 2024), read universally, with the ecosystems paper's §4.1 (Friston, Ramstead and others 2024) as its general form; the paper's simulation, from random parameters, stands; the duet (Friston and Frith 2015) stays under the code law. The readings are the AI's, in development/ue25-communicating-agents/NOTE.md, the review in REVIEW-UE25.md.
+Curie's principle (1894) for codes held as counts: a symmetric cause, the start and the law, gives a symmetric effect. Conventions are equilibria symmetry does not select (Lewis 1969); signalling dynamics reach one by chance or an asymmetry (Skyrms 2010), with sampled reinforcement in the two-state Lewis game (Argiento, Pemantle, Skyrms and Volkov 2009). The Dirichlet update is the principle's learning of the likelihood (Friston, FitzGerald, Rigoli, Schwartenbeck, O'Doherty and Pezzulo 2016). Interpretation: against language as an emergent property of free-energy minimization (Friston, Parr and others 2024), read universally, with the ecosystems paper's §4.1 (Friston, Ramstead and others 2024) as its general form; the paper's simulation, from random parameters, stands; the duet (Friston and Frith 2015) stays under the code law. The readings are recorded in development/ue25-communicating-agents/NOTE.md, the review in REVIEW-UE25.md.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -120,4 +120,4 @@ Aliases: `a code held as counts`, `以计数持之码`, `counted codes`, `commun
 
 </details>
 
-Documentary review UTC: `2026-10-30T23:29:37+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

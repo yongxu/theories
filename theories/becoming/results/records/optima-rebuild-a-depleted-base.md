@@ -55,7 +55,7 @@ An overcompensating renewal or a gain with several peaks; an order valuing what 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The most rapid approach path: with a linear objective, the optimal path from a stock below its optimal level harvests nothing until the level is reached, then holds it (Spence and Starrett 1975; Clark 1976). On the spine every optimum of every order rising with the weighted draw rebuilds, under any weighting whose gain rises with the level; the reference is any course gaining the most against every open course, the earlier holding laws its case; the restoration of what depends on the base is a law of the dependence web; the witness shows the strict premise needed. Reading (the AI's): far-sight repairs damage to its own base where its weighting falls slower than the base renews, up to the level its order favours.
+The most rapid approach path: with a linear objective, the optimal path from a stock below its optimal level harvests nothing until the level is reached, then holds it (Spence and Starrett 1975; Clark 1976). On the spine every optimum of every order rising with the weighted draw rebuilds, under any weighting whose gain rises with the level; the reference is any course gaining the most against every open course, the earlier holding laws its case; the restoration of what depends on the base is a law of the dependence web; the witness shows the strict premise needed. Reading: far-sight repairs damage to its own base where its weighting falls slower than the base renews, up to the level its order favours.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -134,4 +134,4 @@ Aliases: `every optimum rebuilds a depleted base`, `rebuilding from below`, `the
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

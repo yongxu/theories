@@ -65,7 +65,7 @@ Being drawn in within a bound; use the weightings of Becoming.Weighted for a mea
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-This answers attraction for processes that are not determined, a next step of attraction-is-not-returning. Reading (the AI's, adopted on Ren's delegation): possibly and necessarily drawn come apart exactly where the course is open: a configuration can be drawn in on one course and come back on another; what every course draws in is what does not return, what some course draws in is what can lose itself. Capture read as attraction: perturbation of the state alone is drawn back into what the rule holds, and the attractor moves only with the rule.
+This answers attraction for processes that are not determined, a next step of attraction-is-not-returning. Reading (adopted on Ren's delegation): possibly and necessarily drawn come apart exactly where the course is open: a configuration can be drawn in on one course and come back on another; what every course draws in is what does not return, what some course draws in is what can lose itself. Capture read as attraction: perturbation of the state alone is drawn back into what the rule holds, and the attractor moves only with the rule.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -154,4 +154,4 @@ Aliases: `Becoming.Branching.PossiblyDrawnInto`, `Becoming.Branching.Necessarily
 
 </details>
 
-Documentary review UTC: `2026-10-14T15:37:24+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

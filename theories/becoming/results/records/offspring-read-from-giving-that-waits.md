@@ -35,7 +35,7 @@
 - Discrete, natural-numbered steps; giving and errors decided Bools, bridged to Prop only for the windowed course; each run starts from a history of mutual giving; an error turns an intended giving into withholding at that step and nothing else.
 - The pairing is supplied, a cohort listed as pairs, not formed. Offspring a + β·received + γ·withheld are a supplied formula with natural factors, read while a formation is supported; that it is supported over the run is a premise of the reading, not checked here.
 - Cohorts are read one at a time: no law here is of a course of cohorts. Complete assortment is read with a positive.
-- (AI reading.) β is what a received step brings the receiver's support and descent, γ what a withheld step keeps for the withholder's, so what a giving takes from the giver; β ≤ γ reads as giving moving what it draws.
+- (Interpretation.) β is what a received step brings the receiver's support and descent, γ what a withheld step keeps for the withholder's, so what a giving takes from the giver; β ≤ γ reads as giving moving what it draws.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -68,7 +68,7 @@ The exact condition for a mixed cohort under a supplied error pattern and the fo
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reciprocity in evolutionary game theory (Trivers 1971; Axelrod and Hamilton 1981): the formula a + β·received + γ·withheld stands where that literature takes a fixed benefit and cost, here supplied and read as a relation of the giving, not as amounts owned by two parties (AI reading). The window's disadvantage beside alternators is read as the familiar exploit of tit-for-two-tats by a formation withholding at every other step, a reading with no stability law stated; neutrality among laws giving after mutual giving is one arc of the known cycles (Imhof, Fudenberg and Nowak 2005), which need drift with selection as a course.
+Reciprocity in evolutionary game theory (Trivers 1971; Axelrod and Hamilton 1981): the formula a + β·received + γ·withheld stands where that literature takes a fixed benefit and cost, here supplied and read as a relation of the giving, not as amounts owned by two parties (Interpretation). The window's disadvantage beside alternators is read as the familiar exploit of tit-for-two-tats by a formation withholding at every other step, a reading with no stability law stated; neutrality among laws giving after mutual giving is one arc of the known cycles (Imhof, Fudenberg and Nowak 2005), which need drift with selection as a course.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -103,4 +103,4 @@ Aliases: `offspring read from giving that waits`, `Becoming.PairSelection.never_
 
 </details>
 
-Documentary review UTC: `2026-10-31T23:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

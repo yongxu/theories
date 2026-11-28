@@ -65,7 +65,7 @@ The additive part of Fisher's theorem; a witness of selection proper on a flow w
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Price's equation (Price 1970): with mean offspring number w̄, w̄Δz̄ = Cov(w, z) + E(wΔz). Divided by the square of the number of parents, offspring_covariation is this identity; concordance less discordance over ordered pairs is n² Cov(w, z), the pair form of covariance also used for Kendall's concordance. The counting of a moved mean through an unbalanced step is the counting form of the response to selection over generations (Frank 2012). Readings (the AI's): the selection term proper is how far more offspring go with more of an amount; where only the supported give, what reads support is never selected against.
+Price's equation (Price 1970): with mean offspring number w̄, w̄Δz̄ = Cov(w, z) + E(wΔz). Divided by the square of the number of parents, offspring_covariation is this identity; concordance less discordance over ordered pairs is n² Cov(w, z), the pair form of covariance also used for Kendall's concordance. The counting of a moved mean through an unbalanced step is the counting form of the response to selection over generations (Frank 2012). Readings: the selection term proper is how far more offspring go with more of an amount; where only the supported give, what reads support is never selected against.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -114,4 +114,4 @@ Aliases: `the selection term proper, over generations`, `真正的选择项及�
 
 </details>
 
-Documentary review UTC: `2026-10-20T07:28:57+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

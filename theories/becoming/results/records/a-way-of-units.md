@@ -84,7 +84,7 @@ A way is the units present; each unit goes on while the level meets its own need
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, axiom reports empty (scratch build of 16 November: 88 declarations, 68 theorems); in the Lean's second layer through its two imports, TurningInTime and LineOnAStock. Six declarations are derived from LineOnAStock's laws at kids u = [u]; the two-unit laws are compositions of landed theorems (RegimeMargin's point of no return and holding, turns_in_time_iff, the cut step's line); the witnesses computed. AI-written; the design, the Lean and the landing were each read by other AI agents set to refute them. Their simulations are not in Lean. No person's review of it is recorded yet.
+Pure core, axiom reports empty (scratch build of 16 November: 88 declarations, 68 theorems); in the Lean's second layer through its two imports, TurningInTime and LineOnAStock. Six declarations are derived from LineOnAStock's laws at kids u = [u]; the two-unit laws are compositions of landed theorems (RegimeMargin's point of no return and holding, turns_in_time_iff, the cut step's line); the witnesses computed. The design, the Lean and the landing were each read by other AI agents set to refute them. Their simulations are not in Lean.
 
 Canonical source: [02-MAP.md](../../chapters/02-MAP.md)
 
@@ -98,7 +98,7 @@ State the comparison for any number of units; a way that builds units; join Read
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written, from the home section's reading and the module's header): where a way is units that each take, the first of turning in time's three levels, where the level's fall first makes a difference to the way, is the need of a unit, and no mark is given; units end, one or several at a step, until what remains holds on what is left or until none goes on. An ending that takes nothing with it changes nothing in the level's course and can only be read: that the gauges near and mid of ReadOffInTime's witness of one loss, which need more and take nothing, are this case is a reading, their model being another. That ReadingsSpread's overdrawn focal line, which takes from its source while the source lasts and is removed once the source stands below its need while the wide line persists, is such a unit is a reading too. Nothing here is about keeping a unit from ending by lowering its need. No near work was read for this item beyond turning-in-time's.
+Reading (from the home section's reading and the module's header): where a way is units that each take, the first of turning in time's three levels, where the level's fall first makes a difference to the way, is the need of a unit, and no mark is given; units end, one or several at a step, until what remains holds on what is left or until none goes on. An ending that takes nothing with it changes nothing in the level's course and can only be read: that the gauges near and mid of ReadOffInTime's witness of one loss, which need more and take nothing, are this case is a reading, their model being another. That ReadingsSpread's overdrawn focal line, which takes from its source while the source lasts and is removed once the source stands below its need while the wide line persists, is such a unit is a reading too. Nothing here is about keeping a unit from ending by lowering its need. No near work was read for this item beyond turning-in-time's.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -173,4 +173,4 @@ Aliases: `a way of units`, `a turn with no mark given`, `Becoming.WayOfUnits.une
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

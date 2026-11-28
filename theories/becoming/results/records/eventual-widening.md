@@ -59,7 +59,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T152131.281884Z): Becoming.EventualWidening and Becoming.EventualWideningInstances, 142 declarations, every one with an empty axiom report, all cited here. Built in one session; an independent read-only review by a separate AI agent, its findings taken and the revision re-checked, in study section 410; no person's review recorded.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T152131.281884Z): Becoming.EventualWidening and Becoming.EventualWideningInstances, 142 declarations, every one with an empty axiom report, all cited here. Built in one session; an independent read-only review by a separate AI agent, its findings taken and the revision re-checked, in study section 410.
 
 Canonical source: [EventualWidening.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EventualWidening.lean)
 
@@ -73,7 +73,7 @@ The lag is decided by widening with a lag and by a tail order containing eventua
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-A tail criterion in inclusion form: a criterion reading only tails is a dictatorship of the future (Chichilnisky 1996, 'An axiomatic approach to sustainable development', Social Choice and Welfare 13); on counts, with finitely many admissions at each step, eventual widening entails the overtaking criterion (von Weizsäcker 1965; Gale 1967), an argument not proved in Lean. The density of its verdicts is liveness in the sense of Alpern and Schneider (1985, 'Defining liveness', Information Processing Letters 21). The question it answers in part is THE-CORE's: a range whose widening keeps widening against one merely wider now, whose nearest neighbour is Kauffman's adjacent possible (Investigations, 2000). The readings are the AI's, stated in development/ue4-second-order/DESIGN.md with the review in REVIEW-UE4.md.
+A tail criterion in inclusion form: a criterion reading only tails is a dictatorship of the future (Chichilnisky 1996, 'An axiomatic approach to sustainable development', Social Choice and Welfare 13); on counts, with finitely many admissions at each step, eventual widening entails the overtaking criterion (von Weizsäcker 1965; Gale 1967), an argument not proved in Lean. The density of its verdicts is liveness in the sense of Alpern and Schneider (1985, 'Defining liveness', Information Processing Letters 21). The question it answers in part is THE-CORE's: a range whose widening keeps widening against one merely wider now, whose nearest neighbour is Kauffman's adjacent possible (Investigations, 2000). The readings are recorded in development/ue4-second-order/DESIGN.md with the review in REVIEW-UE4.md.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -135,4 +135,4 @@ Aliases: `Widening on late tails, and what carries a widening`, `在晚期尾段
 
 </details>
 
-Documentary review UTC: `2026-10-25T15:28:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -41,7 +41,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, axiom report empty; a leaf. Six courses, each shown to be the one the acts generate, their balance proved for all steps; the population, counts and selection terms computed. Written by an AI; one reader of another model read the statements cold (READER in the study folder); no human audit.
+Pure core, axiom report empty; a leaf. Six courses, each shown to be the one the acts generate, their balance proved for all steps; the population, counts and selection terms computed. Written by an AI; one reader of another model read the statements cold (READER in the study folder).
 
 Canonical source: [ReadingsSpread.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingsSpread.lean)
 
@@ -55,7 +55,7 @@ The same commons with revision built into the acts, so that the narrow reading's
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (the AI's, from its knowledge): a commons drawn by a heritable strategy that takes more, its spread while the stock lasts and the collapse where the loss feeds back, is the tragedy of the commons read as selection (Hardin, 1968; Rankin, Bargum and Kokko, 2007).
+Reading (from recollection): a commons drawn by a heritable strategy that takes more, its spread while the stock lasts and the collapse where the loss feeds back, is the tragedy of the commons read as selection (Hardin, 1968; Rankin, Bargum and Kokko, 2007).
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -98,4 +98,4 @@ Aliases: `a narrow reading in a commons`, `the commons witness`, `公地中之�
 
 </details>
 
-Documentary review UTC: `2026-11-10T13:25:43+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

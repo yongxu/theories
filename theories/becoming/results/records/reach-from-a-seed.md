@@ -52,7 +52,7 @@ Restate reach from seeds on the grammar, as the closure under 缘 of a region of
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reach from a set of initial configurations is the least invariant containing them: the inductive-invariant characterization of reachable states in program verification and model checking. The reachable set itself separates every unreachable configuration with no classical principle (unreached_has_invariant); the converse, from no separation to reach, is where double-negation elimination enters; that the need reads as reaching needing a path is the AI's reading.
+Reach from a set of initial configurations is the least invariant containing them: the inductive-invariant characterization of reachable states in program verification and model checking. The reachable set itself separates every unreachable configuration with no classical principle (unreached_has_invariant); the converse, from no separation to reach, is where double-negation elimination enters; that the need reads as reaching needing a path is the proposed reading.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -82,4 +82,4 @@ Aliases: `reach from a seed`, `自种子之所及`, `reach from seeds is the lea
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

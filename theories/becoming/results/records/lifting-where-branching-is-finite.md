@@ -59,7 +59,7 @@ An independent review.
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren, 16 October 2026, chose “Closest gaps first” on the I4 classification table. The table read FiniteBranching as a join candidate: Becoming.Lasting stated that every admissible course stays (Lasts, kernel_iff_lasts), not that some course goes on. This result states it, with FiniteBranching's lifting as the instance of the process with one move; its classical steps are EitherThroughout and a selection. Readings (the AI's, which Ren took on 16 October 2026 and confirmed on 18 October 2026, DELEGATED-CHOICES D43): courses of every length are not yet one course going on; where branching is finite, what lies between them is exactly knowing which of two branches goes on throughout (the AI's note: that is for one successor with courses of every length; lifting to a whole run takes a selection as well). The finite case is König's lemma (1927); constructively, weak König's lemma is equivalent to the lesser limited principle of omniscience (Ishihara 1990; Bridges and Richman 1987).
+Ren, 16 October 2026, chose “Closest gaps first” on the I4 classification table. The table read FiniteBranching as a join candidate: Becoming.Lasting stated that every admissible course stays (Lasts, kernel_iff_lasts), not that some course goes on. This result states it, with FiniteBranching's lifting as the instance of the process with one move; its classical steps are EitherThroughout and a selection. Readings (which Ren took on 16 October 2026 and confirmed on 18 October 2026, DELEGATED-CHOICES D43): courses of every length are not yet one course going on; where branching is finite, what lies between them is exactly knowing which of two branches goes on throughout (the AI's note: that is for one successor with courses of every length; lifting to a whole run takes a selection as well). The finite case is König's lemma (1927); constructively, weak König's lemma is equivalent to the lesser limited principle of omniscience (Ishihara 1990; Bridges and Richman 1987).
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -135,4 +135,4 @@ Aliases: `Becoming.Lasting.lifting`, `Becoming.Lasting.step_iff_either`, `Becomi
 
 </details>
 
-Documentary review UTC: `2026-10-16T18:25:05+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

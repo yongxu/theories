@@ -40,7 +40,7 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- That the texts state these laws or their authors meant them: a reading stands or is revised by its place in one account, and no person's review of these readings is recorded.
+- That the texts state these laws or their authors meant them: a reading stands or is revised by its place in one account.
 - That ending gives altering, or altering passing through, with no premise, or any order in time: what ends can cease, what alters can fail to pass through; alone a step need not reverse, and for what has ended, premises joined, all are one. Witness: `Becoming.«异而不通之例»`.
 - Which 變 the text means, which it does not say: the 疏 and the commentators who borrow it are near change at the limit; 上十二 has words near alternation, its example from 亢 to 通; as alternation at every step (上十一), 窮 selects no place.
 - That the order is every recension's: the 音義 at the sentence's own place records one without 變則通.
@@ -114,4 +114,4 @@ Aliases: `the corpus's conditional laws`, `丙一之律`, `conditional laws of t
 
 </details>
 
-Documentary review UTC: `2026-11-02T18:53:19+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:28:17+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

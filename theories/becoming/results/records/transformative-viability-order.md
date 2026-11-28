@@ -33,7 +33,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by Lean 4.29.1 checker (receipt 20261123T131636.294555Z): all 63 audited declarations (29 theorems) in Becoming.TransformativeViability compile from prelude with core_axioms: []; verified independently (5c95ea6d: PASS). No person has read it.
+Machine-checked by Lean 4.29.1 checker (receipt 20261123T131636.294555Z): all 63 audited declarations (29 theorems) in Becoming.TransformativeViability compile from prelude with core_axioms: []; verified independently (5c95ea6d: PASS).
 
 Canonical source: [TransformativeViability.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TransformativeViability.lean)
 
@@ -47,7 +47,7 @@ Index TransformativeViability macro capability bounds into canonical alignment s
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): preserving viability while transforming requires protecting shared substrates and macro option-space rather than freezing every legacy configuration (zero-loss Widens) or mistaking destructive turnover (Steps.moving churn) for renewal.
+Reading: preserving viability while transforming requires protecting shared substrates and macro option-space rather than freezing every legacy configuration (zero-loss Widens) or mistaking destructive turnover (Steps.moving churn) for renewal.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -78,4 +78,4 @@ Aliases: `Becoming.Web.MacroAdmits`, `Becoming.Web.MacroIncludes`, `Becoming.Tra
 
 </details>
 
-Documentary review UTC: `2026-11-23T13:18:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

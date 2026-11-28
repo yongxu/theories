@@ -53,7 +53,7 @@ Graded orders, how much a standpoint's own continuation weighs, under which comp
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Monotonicity in the opportunity-set literature, relocated to one's own continuation. Jonas (1979): the existence of humanity as a whole is never to be staked; here a condition everyone needs, with no second copy, has its ending ranked below by every standpoint's self-concern, with no impartial premise. Ergodicity (Peters 2019) and systemic ruin (Taleb and others 2014): with one copy there is no average over copies; not formalized here. Reading (the AI's, D64): an order increasing in its own continuation is the monotonicity of a self-concerned standpoint.
+Monotonicity in the opportunity-set literature, relocated to one's own continuation. Jonas (1979): the existence of humanity as a whole is never to be staked; here a condition everyone needs, with no second copy, has its ending ranked below by every standpoint's self-concern, with no impartial premise. Ergodicity (Peters 2019) and systemic ruin (Taleb and others 2014): with one copy there is no average over copies; not formalized here. Reading (D64): an order increasing in its own continuation is the monotonicity of a self-concerned standpoint.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -114,4 +114,4 @@ Aliases: `what self-concern alone ranks`, `单凭自我关切排出什么`, `Bec
 
 </details>
 
-Documentary review UTC: `2026-10-23T07:08:56+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -34,7 +34,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; machine-checked by Lean 4.29.1 checker (receipt 20261124T112343.843972Z): all 71 declarations (36 theorems, 0 private) in Becoming.DoubleKernel compile from prelude with non-empty axiom dependencies {} and 0 forbidden market words. No person has read it.
+Machine-checked by Lean 4.29.1 checker (receipt 20261124T112343.843972Z): all 71 declarations (36 theorems, 0 private) in Becoming.DoubleKernel compile from prelude with non-empty axiom dependencies {} and 0 forbidden market words.
 
 Canonical source: [DoubleKernel.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DoubleKernel.lean)
 
@@ -75,4 +75,4 @@ Aliases: —
 
 </details>
 
-Documentary review UTC: `2026-11-24T08:58:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

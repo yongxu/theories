@@ -42,7 +42,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; verified inside the 0-axiom Init-only core closure with Lean v4.30.0-rc2 (becoming-checks/20261127T195148.966717Z): 28 theorems, 46 declarations, 0 nonempty axioms, 0 warnings, including monitorPlant_specializes_threePhase and monitorPlant_early_hold_vs_blind_collapse. Cross-checked by test_seam_loop_tampers.py. Unread by humans.
+Verified inside the 0-axiom Init-only core closure with Lean v4.30.0-rc2 (becoming-checks/20261127T195148.966717Z): 28 theorems, 46 declarations, 0 nonempty axioms, 0 warnings, including monitorPlant_specializes_threePhase and monitorPlant_early_hold_vs_blind_collapse. Cross-checked by test_seam_loop_tampers.py. Unread by humans.
 
 Canonical source: [SeamLoop.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean)
 
@@ -56,7 +56,7 @@ Human read by Ren; test closed-loop recognition-to-upgrade coupling against stoc
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): links five cross-seam bridges (common indistinguishability bus, causal-cone blindness, detector-branched epoch upgrade, coarse-summary option loss, and closed-loop recognition rescue) plus the unified metaethical firewall in one 0-axiom module, without attempting to unify unrelated core modules such as PacedStock or AdaptiveLoops.
+Reading: links five cross-seam bridges (common indistinguishability bus, causal-cone blindness, detector-branched epoch upgrade, coarse-summary option loss, and closed-loop recognition rescue) plus the unified metaethical firewall in one 0-axiom module, without attempting to unify unrelated core modules such as PacedStock or AdaptiveLoops.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -91,4 +91,4 @@ Aliases: `Becoming.SeamLoop.agree_refutes_factorizing_cert`, `Becoming.SeamLoop.
 
 </details>
 
-Documentary review UTC: `2026-11-27T19:51:48+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

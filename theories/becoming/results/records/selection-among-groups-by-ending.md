@@ -59,7 +59,7 @@ Mixing between groups; how groups form; an independent review.
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Group selection by differential extinction (Wright 1945; Levins 1970 on metapopulation extinction; Wilson and Sober 1994): groups whose members overuse a resource of their own go extinct, while within each group selection may favour overuse. Here extinction is the gated ending of the group's own condition, and the shared-condition corollary is the tragedy of the commons read with descent (Hardin 1968). Readings (the AI's): a condition of one's own is what lets ending select among groups; a commons shared by all ends all.
+Group selection by differential extinction (Wright 1945; Levins 1970 on metapopulation extinction; Wilson and Sober 1994): groups whose members overuse a resource of their own go extinct, while within each group selection may favour overuse. Here extinction is the gated ending of the group's own condition, and the shared-condition corollary is the tragedy of the commons read with descent (Hardin 1968). Readings: a condition of one's own is what lets ending select among groups; a commons shared by all ends all.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -112,4 +112,4 @@ Aliases: `selection among groups by ending`, `经由终止的组间选择`, `gro
 
 </details>
 
-Documentary review UTC: `2026-10-20T09:46:23+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

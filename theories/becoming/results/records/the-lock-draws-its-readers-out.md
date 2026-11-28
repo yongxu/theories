@@ -42,7 +42,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, axiom report empty; a leaf. Short compositions of the lock laws of capture through the rule and of closed capture, near-definitional; the witnesses computed on small counts, their lasting outcomes by the laws. Written by an AI; readers of other models read it cold (READER); no human audit.
+Pure core, axiom report empty; a leaf. Short compositions of the lock laws of capture through the rule and of closed capture, near-definitional; the witnesses computed on small counts, their lasting outcomes by the laws. Written by an AI; readers of other models read it cold (READER).
 
 Canonical source: [PoolFromCourse.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolFromCourse.lean)
 
@@ -56,7 +56,7 @@ The same read in time: when a reading of a loss reaches the rule before the lock
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (the AI's, from its knowledge): a resource capture whose rents fund the removal of those who bear and report its costs (an extractive regime's critics leaving or silenced as the extraction grows); for trained systems, a feedback channel staffed by those whose standing the deployment erodes. The window is Collingridge's dilemma with the readers' presence, not only their information, timed by the course.
+Reading (from recollection): a resource capture whose rents fund the removal of those who bear and report its costs (an extractive regime's critics leaving or silenced as the extraction grows); for trained systems, a feedback channel staffed by those whose standing the deployment erodes. The window is Collingridge's dilemma with the readers' presence, not only their information, timed by the course.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -105,4 +105,4 @@ Aliases: `readers a loss removes`, `the lock drawing its readers out`, `损失�
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -90,7 +90,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261027T050540.882212Z): Becoming.ReachableRanges, 196 declarations, every one with an empty axiom report, all cited here; Web.KeepsWidening.chain, .of_chain, .not_listed_via_chain, Web.keepsWidening_iff_chain and Law.runs_agree sit in the leaf until the owners of the definitions they concern move them. Built in one session; an independent read-only review by a separate AI agent (REVIEW-UE10) and two re-checks (RECHECK-UE10, RECHECK2-UE10), in study section 424; no person's review recorded.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261027T050540.882212Z): Becoming.ReachableRanges, 196 declarations, every one with an empty axiom report, all cited here; Web.KeepsWidening.chain, .of_chain, .not_listed_via_chain, Web.keepsWidening_iff_chain and Law.runs_agree sit in the leaf until the owners of the definitions they concern move them. Built in one session; an independent read-only review by a separate AI agent (REVIEW-UE10) and two re-checks (RECHECK-UE10, RECHECK2-UE10), in study section 424.
 
 Canonical source: [ReachableRanges.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReachableRanges.lean)
 
@@ -180,4 +180,4 @@ Aliases: `What a course keeps reachable`, `进程保持可达者`, `covering`, `
 
 </details>
 
-Documentary review UTC: `2026-10-27T05:09:26+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

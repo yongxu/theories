@@ -57,7 +57,7 @@ Responses to levels at earlier steps by dependence alone; several levels with th
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Settles, at the step of the exchange, the conjecture observation-is-a-route kept: that observation is no second relation beside dependence, obs derivable from dependence. Known mathematics read on the spine's relations: the layer cake; stack filters and threshold decomposition (Wendt, Coyle and Gallagher 1986); monotone Boolean functions and negation normal form; dual-rail logic (Qian and Winfree 2011). Reading (the AI's): observing a level is depending on it and on where its amount goes; conservation supplies the second rail in a closed pair at a fixed total.
+Settles, at the step of the exchange, the conjecture observation-is-a-route kept: that observation is no second relation beside dependence, obs derivable from dependence. Known mathematics read on the spine's relations: the layer cake; stack filters and threshold decomposition (Wendt, Coyle and Gallagher 1986); monotone Boolean functions and negation normal form; dual-rail logic (Qian and Winfree 2011). Reading: observing a level is depending on it and on where its amount goes; conservation supplies the second rail in a closed pair at a fixed total.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -108,4 +108,4 @@ Aliases: `what dependence alone carries of a level`, `observation from dependenc
 
 </details>
 
-Documentary review UTC: `2026-10-20T21:07:37+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

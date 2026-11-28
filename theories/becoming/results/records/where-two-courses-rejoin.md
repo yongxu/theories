@@ -57,7 +57,7 @@ Which law closes rather than widens a difference, and how a member's law comes t
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-what-a-pools-acts-respond-to left open which responses to what a pool separates "correct" the act; the chapter's section 7.7 listed "Which responses correct". Ren, 18 October 2026: "what is the light, how can we hold the light to enlight others, and use it as an alignment for all, and what is still missing from it?" and "please make your own pareto frontier decisions, and push the frontier"; the AI chose the item. Ren, 19 October 2026, on the item first named "which responses correct": "correct? this is a dualist word, are we drifting off?" The AI agreed: "correct" makes the course without the act a standard, so the item states where the two courses rejoin, the course without the act a comparison. Reading (the AI's): closing a difference and widening it are both loops through another's coupling and response; coupling makes either possible and the law followed decides which happens.
+what-a-pools-acts-respond-to left open which responses to what a pool separates "correct" the act; the chapter's section 7.7 listed "Which responses correct". Ren, 18 October 2026: "what is the light, how can we hold the light to enlight others, and use it as an alignment for all, and what is still missing from it?" and "please make your own pareto frontier decisions, and push the frontier"; the AI chose the item. Ren, 19 October 2026, on the item first named "which responses correct": "correct? this is a dualist word, are we drifting off?" The AI agreed: "correct" makes the course without the act a standard, so the item states where the two courses rejoin, the course without the act a comparison. Reading: closing a difference and widening it are both loops through another's coupling and response; coupling makes either possible and the law followed decides which happens.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -132,4 +132,4 @@ Aliases: `where two courses rejoin`, `两个进程在何处重合`, `rejoining m
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

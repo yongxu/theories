@@ -59,7 +59,7 @@ An independent review; the same law where the map's entries are relations betwee
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren, 16 October 2026, chose “Closest gaps first” on the I4 classification table; PluralRecords and TieBreaking were read as join candidates, and the names follow Ren's rule of the same day for joined modules. The result was first titled “Selection by the record alone”. Ren corrected it the same day: “it is about the cognitive model, not just record, which feels as long as we remember all pasts we can move forward without wisdom”, and approved the reframing. Reading (the AI's reading of Ren's correction, approved by Ren): what a model lumps, no selection through it can separate; separating them takes a finer model, and whether that model is right is its fit to what matters, which remembering more does not supply. Equivariance under exchanging options is the neutrality condition of May (1952), and the tie is the Buridan symmetry. The earlier reading, that a further recorded relation such as an order of arrival parts a tie, is withdrawn.
+Ren, 16 October 2026, chose “Closest gaps first” on the I4 classification table; PluralRecords and TieBreaking were read as join candidates, and the names follow Ren's rule of the same day for joined modules. The result was first titled “Selection by the record alone”. Ren corrected it the same day: “it is about the cognitive model, not just record, which feels as long as we remember all pasts we can move forward without wisdom”, and approved the reframing. Reading (the proposed reading of Ren's correction, approved by Ren): what a model lumps, no selection through it can separate; separating them takes a finer model, and whether that model is right is its fit to what matters, which remembering more does not supply. Equivariance under exchanging options is the neutrality condition of May (1952), and the tie is the Buridan symmetry. The earlier reading, that a further recorded relation such as an order of arrival parts a tie, is withdrawn.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -132,4 +132,4 @@ Aliases: `Becoming.Relabel.selected_alike_iff`, `Becoming.Relabel.singled_iff_un
 
 </details>
 
-Documentary review UTC: `2026-10-16T00:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

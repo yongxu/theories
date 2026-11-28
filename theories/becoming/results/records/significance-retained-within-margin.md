@@ -46,7 +46,7 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- The continuation condition: Unrestricted sig, that from every standpoint the continuation of anything has significance at every step (boundary neutrality over the index (p, t, f)). It is a hypothesis of the theorems and is not proved here; reading “for anything, its continuation into the future has significance” as Unrestricted is an AI reading (D16).
+- The continuation condition: Unrestricted sig, that from every standpoint the continuation of anything has significance at every step (boundary neutrality over the index (p, t, f)). It is a hypothesis of the theorems and is not proved here; reading “for anything, its continuation into the future has significance” as Unrestricted is an interpretation (D16).
 - Balance (Flow.Balances); the levels with the part withheld exist (WithheldLevels, given by each witness).
 - What is compared is the formations admitted, step by step; renewal capacity and richness of relations are not compared.
 - Discrete steps, counted from step 0; natural-number levels, needs and amounts.
@@ -60,7 +60,7 @@
 - Withholding a part keeps the rest of the exchange as it was: the comparison's counterfactual is a choice of representation.
 - The level at which formations are individuated, members or lineages, fixes what counts as a loss, and the representation gives it here.
 - In Preemption the later need is a choice of representation: it shows that the two readings differ, not that preemption loses something in every model. Witness: `Becoming.Preemption.not_undermining_yet_loses`.
-- Living significance uses no reading of living; this is an AI reading, open to revision.
+- Living significance uses no reading of living; this is an interpretation, open to revision.
 - **Counterexample:** The two readings of not harm differ: a preempting drawer is active and not undermining, yet closes a formation that needs the condition later (Preemption.not_undermining_yet_loses). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean)
 - **Counterexample:** A mixed part is unordered (Transfer.unordered): ordering it needs a measure, a further premise. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean)
 
@@ -83,7 +83,7 @@ A measure ordering mixed parts, and comparison over several steps.
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The condition's source is Ren's sentence “for anything, its continuation into the future has significance(doesn't have to be positive, we could argue as long as not harm), or continuation into the future needs to create more significance(being generative)”. Ren also wrote that a center and its boundary exist only within cognitive structure and dynamics, “so there isn't really who's continuation matters, which requires axiom”, and that “not harm” is “a phase transition with a clear boundary”. The reading (an AI argument, D16): the formation index reads “anything”, a formation's continuation at a step reads “its continuation into the future”, and the standpoint index reads “has significance” unqualified, with no center privileged; retaining reads “as long as not harm”, and adding reads “create more significance”. The names (Unrestricted, Retains, Adds, Preemption and others) are the AI's, chosen by Ren's naming standard.
+The condition's source is Ren's sentence “for anything, its continuation into the future has significance(doesn't have to be positive, we could argue as long as not harm), or continuation into the future needs to create more significance(being generative)”. Ren also wrote that a center and its boundary exist only within cognitive structure and dynamics, “so there isn't really who's continuation matters, which requires axiom”, and that “not harm” is “a phase transition with a clear boundary”. The reading (an argument, D16): the formation index reads “anything”, a formation's continuation at a step reads “its continuation into the future”, and the standpoint index reads “has significance” unqualified, with no center privileged; retaining reads “as long as not harm”, and adding reads “create more significance”. The names (Unrestricted, Retains, Adds, Preemption and others) follow Ren's naming standard.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -194,4 +194,4 @@ Aliases: `Becoming.Web.Retains`, `Becoming.Web.Adds`, `Becoming.Web.Retains.not_
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

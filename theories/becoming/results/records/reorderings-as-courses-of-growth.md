@@ -69,7 +69,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261028T083434.601834Z): all 76 declarations of Becoming.ReorderingGrowth, each with an empty axiom report. Drafted by an AI agent and read in the session; an independent read-only review by another AI agent (REVIEW-UE15) and a re-check, study section 438; no person's review recorded. Most laws compose landed theorems.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261028T083434.601834Z): all 76 declarations of Becoming.ReorderingGrowth, each with an empty axiom report. Drafted by an AI agent and read in the session; an independent read-only review by another AI agent (REVIEW-UE15) and a re-check, study section 438. Most laws compose landed theorems.
 
 Canonical source: [ReorderingGrowth.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReorderingGrowth.lean)
 
@@ -124,4 +124,4 @@ Aliases: `A world's reorderings as courses of growth`, `世界之重排作为生
 
 </details>
 
-Documentary review UTC: `2026-10-28T08:36:49+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

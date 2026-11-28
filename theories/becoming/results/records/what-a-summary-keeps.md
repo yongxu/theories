@@ -53,7 +53,7 @@ Join the access model to the spine: state the exact summary of feasibility under
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Exact abstraction by one-step preservation and fibrewise lifting is the bisimulation-style criterion for a quotient to keep a transition system's finite traces; that a summary keeping word feasibility must separate configurations with different futures is the Myhill–Nerode-style lower bound on states; the history process of a prefix-closed language is its prefix-tree automaton. Reading the access model as access relations that can still form is the AI's reading.
+Exact abstraction by one-step preservation and fibrewise lifting is the bisimulation-style criterion for a quotient to keep a transition system's finite traces; that a summary keeping word feasibility must separate configurations with different futures is the Myhill–Nerode-style lower bound on states; the history process of a prefix-closed language is its prefix-tree automaton. Reading the access model as access relations that can still form is the proposed reading.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -88,4 +88,4 @@ Aliases: `what a summary keeps`, `摘要保留什么`, `Generative.local_exact_i
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

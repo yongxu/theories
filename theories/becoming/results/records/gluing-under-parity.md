@@ -66,7 +66,7 @@ Contextuality beyond parity: the exact obstruction for general finite possibilit
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren asked on 12 October 2026 whether what a frame loses is like “wave/particle”, and agreed with the reply reading a value as what a context shows; on 15 October 2026: “please make best of your judgement, and push the frontier of completeness”. This result is the next step of claims-shown-in-context, “the general parity obstruction; probabilistic contextuality”: for parity constraints, “context-free claims are a commitment of the representation” becomes an exact law, the commitment failing exactly at a checkable obstruction, which gives a Bell-type bound. The parity law is Gaussian elimination over GF(2), the Fredholm alternative for linear systems; all-versus-nothing parity proofs are Mermin's (1990) and the Mermin–Peres square's, the cohomological parity criterion is Abramsky, Barbosa, Kishida, Lal and Mansfield's (2015, “Contextuality, cohomology and paradox”), and parity games are Arkhipov's (2012). Readings (the AI's, adopted on Ren's delegation of 15 October 2026, DELEGATED-CHOICES D33): the difference between m − 1 and m is what the context carries; a value is what a context shows, a relation.
+Ren asked on 12 October 2026 whether what a frame loses is like “wave/particle”, and agreed with the reply reading a value as what a context shows; on 15 October 2026: “please make best of your judgement, and push the frontier of completeness”. This result is the next step of claims-shown-in-context, “the general parity obstruction; probabilistic contextuality”: for parity constraints, “context-free claims are a commitment of the representation” becomes an exact law, the commitment failing exactly at a checkable obstruction, which gives a Bell-type bound. The parity law is Gaussian elimination over GF(2), the Fredholm alternative for linear systems; all-versus-nothing parity proofs are Mermin's (1990) and the Mermin–Peres square's, the cohomological parity criterion is Abramsky, Barbosa, Kishida, Lal and Mansfield's (2015, “Contextuality, cohomology and paradox”), and parity games are Arkhipov's (2012). Readings (adopted on Ren's delegation of 15 October 2026, DELEGATED-CHOICES D33): the difference between m − 1 and m is what the context carries; a value is what a context shows, a relation.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -150,4 +150,4 @@ Aliases: `when readings in context glue, for parity`, `奇偶约束下语境中�
 
 </details>
 
-Documentary review UTC: `2026-10-25T14:49:05+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

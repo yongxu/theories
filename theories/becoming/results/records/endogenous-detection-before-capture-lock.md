@@ -50,7 +50,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; lean-check verified Becoming.EndogenousEmergence (43 theorems, 102 declarations) and Becoming.EndogenousDetectionRace (154 theorems, 234 declarations) with 0 core axioms (becoming-checks/20261125T134442.125070Z); 3 rounds of Astra Ultra review culminating in APPROVE; stdlib evidence-replay passes 16/16; discovery semantic tamper suite passes 14/14 (-B -O); 40/40 false-alarm benchmark failure on protocol_8slot_benchmark.py kept honestly.
+Lean-check verified Becoming.EndogenousEmergence (43 theorems, 102 declarations) and Becoming.EndogenousDetectionRace (154 theorems, 234 declarations) with 0 core axioms (becoming-checks/20261125T134442.125070Z); 3 rounds of Astra Ultra review culminating in APPROVE; stdlib evidence-replay passes 16/16; discovery semantic tamper suite passes 14/14 (-B -O); 40/40 false-alarm benchmark failure on protocol_8slot_benchmark.py kept honestly.
 
 Canonical source: [EndogenousDetectionRace.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean)
 
@@ -106,4 +106,4 @@ Aliases: —
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

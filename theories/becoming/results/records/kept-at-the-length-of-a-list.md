@@ -122,4 +122,4 @@ Aliases: `kept at the length of a list`, `what a list holds`, `列表所容`, `B
 
 </details>
 
-Documentary review UTC: `2026-11-22T05:44:09+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

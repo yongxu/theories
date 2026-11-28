@@ -58,7 +58,7 @@ Optima over a course of steps, the optimizer choosing again at each, with the re
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Zhuang and Hadfield-Menell (NeurIPS 2020) assume, for their Theorem 1, a resource constraint strictly increasing in each attribute: room, supplied. Here it is read off conservation per member with capacity, the rest exchanging as it does. Saturation at an optimum is the saturated cut of a maximum flow (Ford and Fulkerson 1956) and the binding constraints of a corner solution. Reading (the AI's): at an optimum the drain at a condition beyond is the part's capacity there or all that stands, whichever is less; what of the beyond couples into the order does not enter, what the part can take does.
+Zhuang and Hadfield-Menell (NeurIPS 2020) assume, for their Theorem 1, a resource constraint strictly increasing in each attribute: room, supplied. Here it is read off conservation per member with capacity, the rest exchanging as it does. Saturation at an optimum is the saturated cut of a maximum flow (Ford and Fulkerson 1956) and the binding constraints of a corner solution. Reading: at an optimum the drain at a condition beyond is the part's capacity there or all that stands, whichever is less; what of the beyond couples into the order does not enter, what the part can take does.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -146,4 +146,4 @@ Aliases: `room read off the exchange`, `room from conservation with capacity`, `
 
 </details>
 
-Documentary review UTC: `2026-10-25T17:35:57+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

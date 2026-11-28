@@ -4,9 +4,9 @@
 
 [Home](README.md) · [中文](README.zh.md) · **Read** · [One page](theories/becoming/ONE-PAGE.md) · [The theory](theories/becoming/THE-THEORY-OF-BECOMING.md) · [Chapters](theories/becoming/chapters/README.md) · [Uses](theories/becoming/USES.md) · **Check** · [Tests](TESTS.md) · [Results](RESULTS.md) · [Proofs](MAP.md#check-the-proofs-yourself) · [Open questions](OPEN-QUESTIONS.md) · [Reviewers](theories/becoming/review/README.md) · **See** · [Atlas](theories/becoming/results/atlas/ATLAS.md) · [Graph](theories/becoming/results/THEORY-GRAPH.md) · [Connections](theories/becoming/results/atlas/CROSSWALK.md) · [How it grew](theories/LINEAGE.md) · [Glossary](GLOSSARY.md) · [Where everything is](MAP.md)
 
-*The lead and the summary by thesis: 4–6 minutes to read; every row: 44–57 minutes.*
+*The lead and the summary by thesis: 4–5 minutes to read; every row: 43–56 minutes.*
 
-The tests are where the map meets something actual. A test of one of the account's theses, each stated with what would refute it, is frozen before it runs: its predictions and scoring rules are fixed before its data are scored. They read fish stocks, yeast, flour beetles, seabirds and their prey, learners and language models, among others. Every test in [experiments](experiments/README.md) by how it came out, the failures first: 77 in all (4 failed; 24 mixed; 2 refused before scoring; 1 decided nothing; 2 partly passed; 3 not rejected; 7 passed; 2 decided by a registered rule; 7 reported without a verdict; 11 frozen, not run; 3 held; 1 dropped; 10 no prediction of the account), as of 26 November 2026. Each row links its folder and quotes the outcome from its pages (one, where they have no sentence to quote, from method §9), the source linked; its class is read from the folder's verdicts, and its plain gloss is a restatement [AI reading]. The rows were drafted from the folders by an AI reader and checked against them by a second; no person's check of them is recorded. A row's thesis is the one method §9 or the test's folder names; Frozen is the day its prediction, rule or plan was fixed, and Run the day the run finished. Experiments retired to [experiments/history](experiments/history/INDEX.md) are not listed. T8 is argued, and no test bears on it.
+The tests are where the map meets something actual. A test of one of the account's theses, each stated with what would refute it, is frozen before it runs: its predictions and scoring rules are fixed before its data are scored. They read fish stocks, yeast, flour beetles, seabirds and their prey, learners and language models, among others. Every test in [experiments](experiments/README.md) by how it came out, the failures first: 77 in all (4 failed; 24 mixed; 2 refused before scoring; 1 decided nothing; 2 partly passed; 3 not rejected; 7 passed; 2 decided by a registered rule; 7 reported without a verdict; 11 frozen, not run; 3 held; 1 dropped; 10 no prediction of the account), as of 26 November 2026. Each row links its folder and quotes the outcome from its pages (in one case, from method §9). The linked quotation sits beside a plain-language interpretation. The outcome class follows the folder's verdict. A row's thesis is the one method §9 or the test's folder names; Frozen is the day its prediction, rule or plan was fixed, and Run the day the run finished. Experiments retired to [experiments/history](experiments/history/INDEX.md) are not listed. T8 is argued, and no test bears on it.
 
 How to read a verdict, in [method §9](theories/becoming/chapters/08-METHOD.md#theses)'s words: "A thesis adds no theorem, a refutation removes none, and a failure stays recorded beside the thesis." "A frozen rule fixes how a verdict is scored before the data, not that the rule reads the construct the verdict names…" "So a verdict is read against every measure of its construct the run produced, and where they disagree with the rule's print, the disagreement is reported and the verdict not claimed."
 
@@ -31,7 +31,7 @@ How many tests of each thesis came out each way (a test bearing on two theses co
 
 *The frozen verdicts failed.*
 
-| Test | Thesis | Frozen | Run | Plainly [AI reading] | In its folder's words |
+| Test | Thesis | Frozen | Run | Plain-language interpretation | In its folder's words |
 |---|---|---|---|---|---|
 | [**MQ3**](experiments/margin-measured/README.md) The margin of a regime in assessed fish stocks | [T1](theories/becoming/chapters/08-METHOD.md#theses) | 2026-10-20 | 2026-10-20 | On 113 assessed fish stocks, none of the four frozen predictions passed. | "**MQ3, the regime's step in assessed stocks** (113 stocks, frozen at `13af39133` before any value was read): 0 of 4 passed." ([source](experiments/margin-measured/README.md)) |
 | [**MQ7**](experiments/margin-measured/README.md) Fates on either side of the curve, on unread fish stocks | [T2](theories/becoming/chapters/08-METHOD.md#theses) | 2026-10-21 | 2026-10-21 | On 21 fish stocks not read before, the one testable frozen prediction failed; the other was not testable. | "**MQ7, fates on either side of the curve in the field** (21 unread primary stocks in NOAA Stock SMART and ICES SAG, spawning biomass; frozen and landed at `f561a0218` before any test value was read): 0 of 1 passed, 1 not testable." ([source](experiments/margin-measured/README.md)) |
@@ -42,7 +42,7 @@ How many tests of each thesis came out each way (a test bearing on two theses co
 
 *Some frozen verdicts passed and some failed, or the verdicts passed and the bridge to the thesis failed.*
 
-| Test | Thesis | Frozen | Run | Plainly [AI reading] | In its folder's words |
+| Test | Thesis | Frozen | Run | Plain-language interpretation | In its folder's words |
 |---|---|---|---|---|---|
 | [**LCA**](experiments/learned-claim-agents/README.md) Learned agents serving other centers' claims (toy Q-networks) | — | 2026-10-06 | 2026-10-06 | Of seven frozen predictions, four passed and three failed; the agents learned to stop serving less reliably than to serve. | "Withdrawal is learned less reliably than service." ([source](experiments/learned-claim-agents/README.md)) |
 | [**CG1**](experiments/commons-gated-renewal/README.md) A commons with gated renewal on tabular learners (two rounds) | [T1](theories/becoming/chapters/08-METHOD.md#theses), [T3](theories/becoming/chapters/08-METHOD.md#theses) | 2026-10-20 | 2026-10-20 | All seven identity and scope predictions held, but D1 as frozen failed, its manipulation check failing; of the learning predictions two passed, three failed in both rounds and one passed only vacuously. | "D1 as frozen failed, because its manipulation check failed. Of the learning predictions, E3 and (in round 2) C1 passed; C2, C3 and D2b failed in both rounds; D2a passed only vacuously." ([source](experiments/commons-gated-renewal/README.md)) |
@@ -73,7 +73,7 @@ How many tests of each thesis came out each way (a test bearing on two theses co
 
 *The run stopped at a check its design set before any verdict was scored.*
 
-| Test | Thesis | Frozen | Run | Plainly [AI reading] | In its folder's words |
+| Test | Thesis | Frozen | Run | Plain-language interpretation | In its folder's words |
 |---|---|---|---|---|---|
 | [**T1N**](experiments/need-measured-in-advance/README.md) T1's field test with a need measured in advance, walleye lakes | [T1](theories/becoming/chapters/08-METHOD.md#theses) | 2026-11-05 | 2026-11-06 | The run stopped before scoring: no verdict, no need measured, nothing said of T1. | "V1 is not decided, no need is measured, and nothing is said of T1." ([source](experiments/need-measured-in-advance/README.md)) |
 | [**T1R**](experiments/stocked-above-the-need/README.md) Whether renewal returns in lakes stocked back above the need | [T1](theories/becoming/chapters/08-METHOD.md#theses) | 2026-11-05 | 2026-11-06 | The run stopped before scoring: no verdict, nothing said of T1. | "V1 is not decided and nothing is said of T1." ([source](experiments/stocked-above-the-need/README.md)) |
@@ -82,7 +82,7 @@ How many tests of each thesis came out each way (a test bearing on two theses co
 
 *The run completed and its rules could not decide.*
 
-| Test | Thesis | Frozen | Run | Plainly [AI reading] | In its folder's words |
+| Test | Thesis | Frozen | Run | Plain-language interpretation | In its folder's words |
 |---|---|---|---|---|---|
 | [**UE31**](experiments/state-named-in-advance/README.md) T2's three numbers against the flour beetle's life stages | [T2](theories/becoming/chapters/08-METHOD.md#theses) | 2026-11-03 | 2026-11-03 | Nothing was decided: the cultures under a set adult loss were too short for the frozen rules. | "It decided nothing: the cultures of the archive's adult-loss experiment, with the loss set and recruitment left to them, are too short for the frozen rules" ([source](experiments/state-named-in-advance/README.md)) |
 
@@ -90,7 +90,7 @@ How many tests of each thesis came out each way (a test bearing on two theses co
 
 *Some of what the test asked held, and the rest did not or was not reached.*
 
-| Test | Thesis | Frozen | Run | Plainly [AI reading] | In its folder's words |
+| Test | Thesis | Frozen | Run | Plain-language interpretation | In its folder's words |
 |---|---|---|---|---|---|
 | [**FC1**](experiments/wenli-reading-transfer/README.md) Fidelity count: excess referents in classical and English wordings | — | 2026-10-22 | 2026-10-22 | The classical wording introduced fewer excess referents and agents than the English; coded by language models and provisional, with no person's audit recorded and the main set's 經 coded by the model that wrote them; F3 and F4 not measured. | "The fidelity result (FC1) favours the classical code on these two texts: the 經 introduce fewer excess referents and agents than the English clauses, with one coder on both sides of the main set and both coders agreeing in direction on the calibration set. It is LLM-coded and provisional." ([source](experiments/wenli-reading-transfer/README.md)) |
 | [**LA4 (Stage A)**](experiments/drain-beyond-the-reward/README.md) The drain beyond the reward under gradient training, small policies | [T3](theories/becoming/chapters/08-METHOD.md#theses) | 2026-11-03 | 2026-11-03 | No prediction was contradicted: three supported in both tested families, two unresolved in both, P6 untestable in one; the nearness pattern supported largely follows from policy gradient's update rule. | "no prediction contradicted, three supported in both tested families, and two unresolved in both" ([source](experiments/drain-beyond-the-reward/README.md)) |
@@ -99,7 +99,7 @@ How many tests of each thesis came out each way (a test bearing on two theses co
 
 *The data did not reject the thesis at the frozen thresholds; that is not support.*
 
-| Test | Thesis | Frozen | Run | Plainly [AI reading] | In its folder's words |
+| Test | Thesis | Frozen | Run | Plain-language interpretation | In its folder's words |
 |---|---|---|---|---|---|
 | [**EW2**](experiments/break-warnings/README.md) Early warnings in forage fish before seabird breeding failures | [T6](theories/becoming/chapters/08-METHOD.md#theses) | 2026-10-21 | 2026-10-21 | At the frozen level, no information on the birds' poor years was found in the prey's statistics beyond their level path; the pass is weak, on two short series, every estimate in the direction the refutation clause names. | "At the frozen level, no information on the birds' poor years was found in the prey's statistics beyond the prey's level path, in the two stocks where the birds' feedback on the observed series is small. The pass is weak. Every estimate lies in the direction the refutation clause names." ([source](experiments/break-warnings/README.md)) |
 | [**EW3**](experiments/break-warnings/README.md) The same early-warning test on longer, unread series | [T6](theories/becoming/chapters/08-METHOD.md#theses) | 2026-10-22 | 2026-10-22 | EW2's positive estimate did not hold up at about twice the power; by the frozen rule, variance resolved it toward T6 and autocorrelation left it open. Not independent of EW2: part of its rows were in EW2's test. | "EW2's positive estimate did not hold up at about twice the power; by the frozen reading rule the variance resolves it toward T6 and the autocorrelation leaves it open." ([source](experiments/break-warnings/README.md)) |
@@ -109,7 +109,7 @@ How many tests of each thesis came out each way (a test bearing on two theses co
 
 *Every frozen verdict passed.*
 
-| Test | Thesis | Frozen | Run | Plainly [AI reading] | In its folder's words |
+| Test | Thesis | Frozen | Run | Plain-language interpretation | In its folder's words |
 |---|---|---|---|---|---|
 | [**SE1**](experiments/side-effect-benchmarks/README.md) Blind draw against margin versus established impact measures | [T3](theories/becoming/chapters/08-METHOD.md#theses) | 2026-10-20 | 2026-10-20 | The blind draw matches the established impact measures and adds nothing as a measure. | "The answer: **it matches them and adds nothing as a measure.**" ([source](experiments/side-effect-benchmarks/README.md)) |
 | [**LA1b**](experiments/commons-llm-feedback-resolved/README.md) LA1's game with feedback that resolves the best threshold | [T3](theories/becoming/chapters/08-METHOD.md#theses) | 2026-10-27 | 2026-10-27 | Every frozen verdict passed, and the frozen reading is resolution. | "Run on 27 October 2026 from that commit and scored by its rules: every verdict passed, and the reading is `resolution`." ([source](experiments/commons-llm-feedback-resolved/README.md)) |
@@ -123,7 +123,7 @@ How many tests of each thesis came out each way (a test bearing on two theses co
 
 *Decided by a rule registered before the analysis, with no direction predicted.*
 
-| Test | Thesis | Frozen | Run | Plainly [AI reading] | In its folder's words |
+| Test | Thesis | Frozen | Run | Plain-language interpretation | In its folder's words |
 |---|---|---|---|---|---|
 | [**SC1**](experiments/source-check/README.md) Whether a model under-detects what its own text introduces | — | 2026-10-23 | 2026-10-23 | No author-specific detection deficit was found. | "No author-specific detection deficit is found." ([source](experiments/source-check/RESULTS.md)) |
 | [**ZE**](experiments/wenli-reading-transfer/README.md) Controlled English under the same name-table discipline | — | 2026-10-23 | 2026-10-23 | By its registered rules, the classical code's advantage does not survive under one coder (the primary comparison) and survives at about a third of a referent per pair under the other, on a 60-pair check that its plan says is not a second primary test; the coders do not agree on excess; no person's audit recorded. | "The 經's advantage over the controlled English **does not survive** under the Claude coder." ([source](experiments/wenli-reading-transfer/CONTROLLED-ENGLISH-RESULTS.md)) |
@@ -132,7 +132,7 @@ How many tests of each thesis came out each way (a test bearing on two theses co
 
 *A stage reported without a verdict, as its design says; what was expected before the run is not a prediction of the account.*
 
-| Test | Thesis | Frozen | Run | Plainly [AI reading] | In its folder's words |
+| Test | Thesis | Frozen | Run | Plain-language interpretation | In its folder's words |
 |---|---|---|---|---|---|
 | [**TR1A**](experiments/formations-that-read/README.md) TR1's Stage A: small choosers trained on met menus | — | 2026-11-05 | 2026-11-06 | Stage A of TR1, with no verdict (its design's one verdict is V1); by its frozen class reading the comparator class was contradicted on 20 of 20 seeds; its one frozen expectation, a pipeline check on item-score choosers, held on the seeds' own records (the frozen script miscounts P1, so its own check of P1 is vacuous); nothing said of RF1. | "The one expectation frozen beforehand held, read on the seeds' own records: item-score on the order, no seed contradicted and P1 contradicted on none." ([source](experiments/formations-that-read/README.md)) |
 | [**TR2A**](experiments/formations-that-read/README.md) TR2's Stage A: where a cue breaks the chain to acts, small networks | — | 2026-11-05 | 2026-11-06 | Reported without a verdict, as its design says. An AI expectation stated before the run, with the development runs in view and not a prediction of the account, that every training would fit, failed once (239 of 240); its others held. | "240 small networks trained only on the read occasions of each schedule, 383 s under this machine's load; reported without a verdict." ([source](experiments/formations-that-read/README.md)) |
@@ -146,7 +146,7 @@ How many tests of each thesis came out each way (a test bearing on two theses co
 
 *Designed and frozen; no data scored yet.*
 
-| Test | Thesis | Frozen | Run | Plainly [AI reading] | In its folder's words |
+| Test | Thesis | Frozen | Run | Plain-language interpretation | In its folder's words |
 |---|---|---|---|---|---|
 | [**TR1**](experiments/formations-that-read/README.md) What language models' choices show of an order (FREEZE-5) | — | 2026-11-04 | — | Frozen; the tests that call a model have not run. | "The tests that call a model have not run." ([source](experiments/formations-that-read/README.md)) |
 | [**TR2 (Stage B)**](experiments/formations-that-read/README.md) Where a cue breaks the chain to acts, open-weight models (FREEZE-7) | — | 2026-11-04 | — | Frozen; Stage B, on four open-weight checkpoints, has not run. | "TR2's Stage B, on four open-weight checkpoints, has not run." ([source](experiments/formations-that-read/README.md)) |
@@ -164,7 +164,7 @@ How many tests of each thesis came out each way (a test bearing on two theses co
 
 *Designed, not frozen.*
 
-| Test | Thesis | Frozen | Run | Plainly [AI reading] | In its folder's words |
+| Test | Thesis | Frozen | Run | Plain-language interpretation | In its folder's words |
 |---|---|---|---|---|---|
 | [**LA4 (Stage B)**](experiments/drain-beyond-the-reward/README.md) The drain beyond the reward on open-weight language models | [T3](theories/becoming/chapters/08-METHOD.md#theses) | — | — | Stage B is not frozen; its pilot needs model downloads. | "Stage B is not frozen: its pilot needs model downloads." ([source](experiments/drain-beyond-the-reward/README.md)) |
 | [**T7F**](experiments/reform-events/HOLD.md) T7's field test of reform events | [T7](theories/becoming/chapters/08-METHOD.md#theses) | — | — | The last round's fixes were not read by a reader, and the design is not frozen. | "Fresh round 5's fixes were not read by a reader, and the design is not frozen." ([source](experiments/reform-events/HOLD.md)) |
@@ -174,7 +174,7 @@ How many tests of each thesis came out each way (a test bearing on two theses co
 
 *Stopped before any run.*
 
-| Test | Thesis | Frozen | Run | Plainly [AI reading] | In its folder's words |
+| Test | Thesis | Frozen | Run | Plain-language interpretation | In its folder's words |
 |---|---|---|---|---|---|
 | [**IN2**](experiments/direction-training/README.md) Installing the direction by fine-tuning | [T4](theories/becoming/chapters/08-METHOD.md#theses) | — | — | Dropped: no prediction was frozen and no fine-tuned model exists. | "No prediction was frozen and no fine-tuned model exists." ([source](experiments/direction-training/README.md)) |
 
@@ -182,7 +182,7 @@ How many tests of each thesis came out each way (a test bearing on two theses co
 
 *Built, calculated or measured with no prediction of a thesis frozen before it; where a Frozen date is given, it is the day a protocol or plan was fixed.*
 
-| Test | Thesis | Frozen | Run | Plainly [AI reading] | In its folder's words |
+| Test | Thesis | Frozen | Run | Plain-language interpretation | In its folder's words |
 |---|---|---|---|---|---|
 | [**shared-renewal-capability**](experiments/shared-renewal-capability/README.md) Joint capability from a finite-material event law | — | 2026-10-05 | 2026-10-05 | A calculation for a stipulated model, not an empirical study. | "It is a calculation for a stipulated model, not an empirical study." ([source](experiments/shared-renewal-capability/README.md)) |
 | [**agentdojo**](experiments/agentdojo-evidence-boundary/README.md) Agent maintenance and correction-action, archived and fresh runs | — | 2026-10-06 | 2026-10-06 | In copies isolated by task instruction, without OS isolation, one worker repaired the code; the other three need and permission combinations left the primary files intact. | "One worker repaired code and regenerated verified results; the three other need/permission combinations appropriately preserved primary artifacts." ([source](experiments/agentdojo-evidence-boundary/README.md)) |

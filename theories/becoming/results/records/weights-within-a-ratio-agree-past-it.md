@@ -54,7 +54,7 @@ A probabilistic form over exchangeable weights, the share of valuers who disagre
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Equal weights and improper linear models (Einhorn and Hogarth 1975; Dawes 1979; Wilks 1938): equal weights approximate estimated ones; here the exact ordinal form for two-valued courses. Dominance under partial information on weights (Kirkwood and Sarin 1985; imprecise ratio statements, Salo and Hämäläinen 1992): the tilted weighting is the extreme point that decides. Robust ordinal regression (Greco, Mousseau and Słowiński 2008): under the ratio bound the necessary relation is n q < d p and a possible reversal d p < n q. Reading (the AI's): "valuers count" (VD1) is weights mostly dispersed less than the pairs' ratios; VD1's mixed pairs kept 2 : 1, 3 : 1 and 1 : 1, so disagreement among valuers whose weights stand within twofold falls only on the last, where it was highest.
+Equal weights and improper linear models (Einhorn and Hogarth 1975; Dawes 1979; Wilks 1938): equal weights approximate estimated ones; here the exact ordinal form for two-valued courses. Dominance under partial information on weights (Kirkwood and Sarin 1985; imprecise ratio statements, Salo and Hämäläinen 1992): the tilted weighting is the extreme point that decides. Robust ordinal regression (Greco, Mousseau and Słowiński 2008): under the ratio bound the necessary relation is n q < d p and a possible reversal d p < n q. Reading: "valuers count" (VD1) is weights mostly dispersed less than the pairs' ratios; VD1's mixed pairs kept 2 : 1, 3 : 1 and 1 : 1, so disagreement among valuers whose weights stand within twofold falls only on the last, where it was highest.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -109,4 +109,4 @@ Aliases: `weights within a ratio agree past it`, `比值之内的权重越过它
 
 </details>
 
-Documentary review UTC: `2026-10-22T14:40:29+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

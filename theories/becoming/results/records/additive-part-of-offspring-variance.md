@@ -53,7 +53,7 @@ The equality case; Fisher's identity with rational amounts; an independent revie
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Fisher 1930's fundamental theorem in its general form, read by Price 1972: the change in mean fitness by selection is the additive genetic variance in fitness over mean fitness, the additive variance being the variance of the regression of fitness on what is carried. Through one carried amount the additive variance is Cov(w, a)^2 / Var(a), at most Var(w) by Cauchy-Schwarz, equal where fitness is affine in the amount. Readings (the AI's): how fast selection moves what is carried is bounded by how much offspring numbers and the amount vary.
+Fisher 1930's fundamental theorem in its general form, read by Price 1972: the change in mean fitness by selection is the additive genetic variance in fitness over mean fitness, the additive variance being the variance of the regression of fitness on what is carried. Through one carried amount the additive variance is Cov(w, a)^2 / Var(a), at most Var(w) by Cauchy-Schwarz, equal where fitness is affine in the amount. Readings: how fast selection moves what is carried is bounded by how much offspring numbers and the amount vary.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -101,4 +101,4 @@ Aliases: `additive part of Fisher's theorem`, `additive genetic variance`, `Cauc
 
 </details>
 
-Documentary review UTC: `2026-10-20T17:08:18+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

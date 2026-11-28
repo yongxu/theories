@@ -37,7 +37,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, axiom report empty; a leaf. Arithmetic on the rule after shaping, the strict fall of the share under a rule giving the shapers less, and closed it stays closed, near-definitional; the witness computed on small counts, its lasting outcome by the laws. Written by an AI; readers of other models read it cold (READER); no human audit.
+Pure core, axiom report empty; a leaf. Arithmetic on the rule after shaping, the strict fall of the share under a rule giving the shapers less, and closed it stays closed, near-definitional; the witness computed on small counts, its lasting outcome by the laws. Written by an AI; readers of other models read it cold (READER).
 
 Canonical source: [PoolFromCourse.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolFromCourse.lean)
 
@@ -51,7 +51,7 @@ Who bears the loss read off the course too, the shaping choosing where its losse
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (the AI's, from its knowledge): liability and internalized externalities (a polluter-pays rule) turn the loss into a cost the shapers read; an externality borne by those the rule already disfavours strengthens the lock instead.
+Reading (from recollection): liability and internalized externalities (a polluter-pays rule) turn the loss into a cost the shapers read; an externality borne by those the rule already disfavours strengthens the lock instead.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -89,4 +89,4 @@ Aliases: `on whom the loss falls`, `a loss borne by the shapers or the others`, 
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

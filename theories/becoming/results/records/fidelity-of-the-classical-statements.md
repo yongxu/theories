@@ -44,7 +44,7 @@ The second coder on the main-set 經 and a human audit; F3, F4 and the reading t
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Board item FC1, on Ren's request to run the fidelity count; the scope was cut by his direction during the run. Reading (the AI's, D63): the classical statements are the more exact reading code of the two compared, not the best expression.
+Board item FC1, on Ren's request to run the fidelity count; the scope was cut by his direction during the run. Reading (D63): the classical statements are the more exact reading code of the two compared, not the best expression.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -82,4 +82,4 @@ Aliases: `the fidelity count`, `忠实之测`, `FC1`, `excess referents`
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

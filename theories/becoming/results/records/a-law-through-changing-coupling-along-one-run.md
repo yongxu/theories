@@ -52,7 +52,7 @@ Superseded by [a-law-through-a-projection-along-one-run](a-law-through-a-project
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The chapter's open programme (section 8.2, Selection, causes and experiment) named "the criterion through coupling that changes along the run", which a-law-through-coupling-along-one-run left in does_not_show. Ren, 18 October 2026: "you have permission now, please see what else is there to do - keep pushing the frontier till finishing"; 19 October: "continue"; the AI chose the item. Reading (the AI's): a law at a formation's coupling along a course is a law at the coupling it has on each occasion; reading the course through the dependence of one moment can find a law its own coupling does not carry, or miss one it does.
+The chapter's open programme (section 8.2, Selection, causes and experiment) named "the criterion through coupling that changes along the run", which a-law-through-coupling-along-one-run left in does_not_show. Ren, 18 October 2026: "you have permission now, please see what else is there to do - keep pushing the frontier till finishing"; 19 October: "continue"; the AI chose the item. Reading: a law at a formation's coupling along a course is a law at the coupling it has on each occasion; reading the course through the dependence of one moment can find a law its own coupling does not carry, or miss one it does.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -143,4 +143,4 @@ Aliases: —
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -50,7 +50,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, axiom reports empty; a leaf. Written by an AI; one AI reader of another model read the statements against the Lean, this record and the home section, cold, for overclaim, then the corrections (READER in the study folder); no human audit. Every law is a short composition of the closure laws, the one substantive step being the existing law that a returning formation lies in every formation's reach on finitely many; none is new as mathematics.
+Pure core, axiom reports empty; a leaf. Written by an AI; one AI reader of another model read the statements against the Lean, this record and the home section, cold, for overclaim, then the corrections (READER in the study folder). Every law is a short composition of the closure laws, the one substantive step being the existing law that a returning formation lies in every formation's reach on finitely many; none is new as mathematics.
 
 Canonical source: [FlowCenters.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FlowCenters.lean)
 
@@ -108,4 +108,4 @@ Aliases: `the standpoints read off a flow`, `standpoints and relation read off a
 
 </details>
 
-Documentary review UTC: `2026-11-09T15:00:40+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

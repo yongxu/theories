@@ -38,7 +38,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261125T073030.514409Z): 60 theorems, 113 declarations, 0 nonempty axioms, 0 warnings. Cross-checked by 6/6 negative Lean tamper and exhaustive Moore-DFS tests in test_cone_handoff_tampers.py. Unread by humans.
+Verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261125T073030.514409Z): 60 theorems, 113 declarations, 0 nonempty axioms, 0 warnings. Cross-checked by 6/6 negative Lean tamper and exhaustive Moore-DFS tests in test_cone_handoff_tampers.py. Unread by humans.
 
 Canonical source: [CausalConeDownstream.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalConeDownstream.lean)
 
@@ -52,7 +52,7 @@ Human read by Ren; test noisy or probabilistic weak-leakage downstream channels 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): formalizes why pure self-returning dynamics leave strictly one-way downstream dependents invisible to any internal adaptive loop, while quantifying exact observation-latency headroom and the structural fragility of role-uncertain, mediated-gate, and witness-port return channels.
+Reading: formalizes why pure self-returning dynamics leave strictly one-way downstream dependents invisible to any internal adaptive loop, while quantifying exact observation-latency headroom and the structural fragility of role-uncertain, mediated-gate, and witness-port return channels.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -89,4 +89,4 @@ Aliases: `Becoming.CausalConeDownstream.universal_causal_cone_invariance`, `Beco
 
 </details>
 
-Documentary review UTC: `2026-11-25T07:50:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

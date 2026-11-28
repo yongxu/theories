@@ -70,7 +70,7 @@ A renewal growing with the level; an optimizer ranking courses; conditions withi
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Open-access depletion (Gordon 1954) and its dynamics with critical depensation (Clark, Mathematical Bioeconomics, 1976): lost exactly where the draw exceeds the renewal, for good, whatever the renewal below the need. Pumping above an inflow independent of the store, as groundwater recharge (Theis 1940), is the ungated case: the store empties and the take goes on at the inflow. The maximum sustainable yield (Schaefer 1954) is the largest draw kept; the sole owner ranking the course (Scott 1955) is not stated; the dynamic commons (Levhari and Mirman 1980) is read step by step. On the spine, T1's joint excess (Flow.joint_excess_ends) follows for optimizers. Reading (the AI's): raising the capacity of optimizers blind to a renewing dependence is safe exactly up to the renewal, the threshold set by their joint capacity; whether their own returns fall when it is lost turns on whether the renewal depends on what is drained, so those returns are no signal of the loss.
+Open-access depletion (Gordon 1954) and its dynamics with critical depensation (Clark, Mathematical Bioeconomics, 1976): lost exactly where the draw exceeds the renewal, for good, whatever the renewal below the need. Pumping above an inflow independent of the store, as groundwater recharge (Theis 1940), is the ungated case: the store empties and the take goes on at the inflow. The maximum sustainable yield (Schaefer 1954) is the largest draw kept; the sole owner ranking the course (Scott 1955) is not stated; the dynamic commons (Levhari and Mirman 1980) is read step by step. On the spine, T1's joint excess (Flow.joint_excess_ends) follows for optimizers. Reading: raising the capacity of optimizers blind to a renewing dependence is safe exactly up to the renewal, the threshold set by their joint capacity; whether their own returns fall when it is lost turns on whether the renewal depends on what is drained, so those returns are no signal of the loss.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -163,4 +163,4 @@ Aliases: `re-optimizing above a renewal ends it`, `a course of re-optimizing ste
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

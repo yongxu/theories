@@ -79,7 +79,7 @@ State learning where the values through the map are themselves not decided, give
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-On 12 October 2026 Ren asked how completely the meta level, artificial neural networks, cognition and the wisdom about learning are explained; to the AI's answer (none complete, induction undissolved) Ren replied “please, fully complete, 我觉得理更像是对结构和变化的规律的建模 finish wisdom root, and resolve the undissolved”. The AI reads it as completing the three proposed steps and resolving the problem of induction. Readings (AI readings): induction is resolved into laws rather than certified; Hume's problem sits at no_prefix_fixes_next; extrapolation by elimination is identification in the limit in Gold's sense, its rest not showing; the meta level is learning again, with no top (the reading of merged_unrested); wisdom is never a completed extrapolation. The main theorems are known results of learning theory in the spine's form: Putnam's diagonal (1963), identification in the limit after Gold (1967) and Putnam (1965), Gold's enumeration method, and the reading of induction as convergence without certainty after Kelly (1996); the spine's own part is their integration with coupling, experiment, mechanism and selection.
+On 12 October 2026 Ren asked how completely the meta level, artificial neural networks, cognition and the wisdom about learning are explained; to the AI's answer (none complete, induction undissolved) Ren replied “please, fully complete, 我觉得理更像是对结构和变化的规律的建模 finish wisdom root, and resolve the undissolved”. The AI reads it as completing the three proposed steps and resolving the problem of induction. Readings (interpretations): induction is resolved into laws rather than certified; Hume's problem sits at no_prefix_fixes_next; extrapolation by elimination is identification in the limit in Gold's sense, its rest not showing; the meta level is learning again, with no top (the reading of merged_unrested); wisdom is never a completed extrapolation. The main theorems are known results of learning theory in the spine's form: Putnam's diagonal (1963), identification in the limit after Gold (1967) and Putnam (1965), Gold's enumeration method, and the reading of induction as convergence without certainty after Kelly (1996); the spine's own part is their integration with coupling, experiment, mechanism and selection.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -167,4 +167,4 @@ Aliases: `problem of induction`, `归纳问题`, `identification in the limit`
 
 </details>
 
-Documentary review UTC: `2026-10-28T12:06:59+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

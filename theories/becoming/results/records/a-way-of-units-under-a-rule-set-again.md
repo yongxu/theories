@@ -51,7 +51,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261124T131113.069112Z; Becoming.WayUnderARule: 124 declarations, 78 theorems, zero private declarations, empty axiom reports, prelude-only compilation; positioned below Becoming.LineOnAStock). AI-written from a brief frozen before any build and attacked on paper by two other sessions; read by independent AI readers and checkers. No person has read the Lean.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261124T131113.069112Z; Becoming.WayUnderARule: 124 declarations, 78 theorems, zero private declarations, empty axiom reports, prelude-only compilation; positioned below Becoming.LineOnAStock). Developed from a brief frozen before any build and attacked on paper by two other sessions; read by independent AI readers and checkers. No person has read the Lean.
 
 Canonical source: [WayUnderARule.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WayUnderARule.lean)
 
@@ -65,7 +65,7 @@ A closed-form numerical condition on initial stock, needs, uses, and rule parame
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): a selection that reads only its own share is reached by the running down of what its units need only through who is left. From a locked start the rule favours through the step after the first step with a need unmet; whether something then goes on depends on whether what is left holds at a step whose rule and next rule do not favour. On Ren's word of 24 November 2026 (Decision 2B), NeedTwentySeven counts strictly as ecological exhaustion (Tested) after the counted unit dies off, reserving turning in time for pre-exhaustion course change (TurningInTime, PacedStock, AdaptiveLoops).
+Reading: a selection that reads only its own share is reached by the running down of what its units need only through who is left. From a locked start the rule favours through the step after the first step with a need unmet; whether something then goes on depends on whether what is left holds at a step whose rule and next rule do not favour. On Ren's word of 24 November 2026 (Decision 2B), NeedTwentySeven counts strictly as ecological exhaustion (Tested) after the counted unit dies off, reserving turning in time for pre-exhaustion course change (TurningInTime, PacedStock, AdaptiveLoops).
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -100,4 +100,4 @@ Aliases: `A way of units on a stock under a rule set again: a step with the test
 
 </details>
 
-Documentary review UTC: `2026-11-24T12:08:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -40,7 +40,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Checked by the core checker with Lean 4.29.1 from the prelude: Becoming.GrammarReadings, 13 theorems in 18 declarations, each with an empty axiom report. The sentences come from the frozen first-batch corpus as classified by four Opus coders; no person's audit recorded. The OU6 corrections were reviewed against the Lean by GPT astra and Opus reviewers.
+Checked by the core checker with Lean 4.29.1 from the prelude: Becoming.GrammarReadings, 13 theorems in 18 declarations, each with an empty axiom report. The sentences come from the frozen first-batch corpus as classified by four Opus coders. The OU6 corrections were reviewed against the Lean by GPT astra and Opus reviewers.
 
 Canonical source: [GrammarReadings.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarReadings.lean)
 
@@ -88,4 +88,4 @@ Aliases: `Becoming.«两向有常则通»`, `Becoming.«化»`, `Becoming.«化�
 
 </details>
 
-Documentary review UTC: `2026-11-01T09:47:31+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

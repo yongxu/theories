@@ -145,4 +145,4 @@ Aliases: `what the step across standpoints reaches`, `跨立场的一步达到�
 
 </details>
 
-Documentary review UTC: `2026-10-22T14:40:29+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

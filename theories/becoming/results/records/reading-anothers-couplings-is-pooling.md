@@ -58,7 +58,7 @@ The converse for acts under laws of natural-number exchanges, where the reader i
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Interpretability-based oversight (Olah et al. 2020; Elhage et al. 2021) and eliciting latent knowledge (Christiano, Cotra and Xu 2021) read a system's internal states. Read with those states as conditions the system couples into (the AI's reading), the law says such reading reaches no further than pooling with the system: it gives evidence of which law the system follows, and closes nothing beyond the union of the closures.
+Interpretability-based oversight (Olah et al. 2020; Elhage et al. 2021) and eliciting latent knowledge (Christiano, Cotra and Xu 2021) read a system's internal states. Read with those states as conditions the system couples into (the proposed reading), the law says such reading reaches no further than pooling with the system: it gives evidence of which law the system follows, and closes nothing beyond the union of the closures.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -109,4 +109,4 @@ Aliases: `reading another's couplings`, `reading is pooling`, `reading a system`
 
 </details>
 
-Documentary review UTC: `2026-10-20T19:04:10+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

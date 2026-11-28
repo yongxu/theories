@@ -49,7 +49,7 @@ A reading of count as energy, so that Landauer's bound on the heat an erasure ex
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Landauer (1961): a logically irreversible step compresses the phase space of the information-bearing degrees of freedom, and Liouville's theorem makes the rest expand. The law is that phase-space count, with Bennett's history (1973) as its witness. Bennett (1973; SHPMP 34, 2003, "in a sense ... a restatement of the Second Law"); Ladyman, Presnell, Short and Groisman (SHPMP 38, 2007; disputed by Norton). The finite-rest floor is the counting shadow of Reeb and Wolf's finite-bath correction (NJP 16, 2014) and Masanes and Oppenheim's unattainability (Nat. Commun. 8, 2017). Reading (the AI's): a part that keeps itself narrow, as an organized system does, passes the distinctions it loses into its surroundings, and in a finite world it can do so only so far.
+Landauer (1961): a logically irreversible step compresses the phase space of the information-bearing degrees of freedom, and Liouville's theorem makes the rest expand. The law is that phase-space count, with Bennett's history (1973) as its witness. Bennett (1973; SHPMP 34, 2003, "in a sense ... a restatement of the Second Law"); Ladyman, Presnell, Short and Groisman (SHPMP 38, 2007; disputed by Norton). The finite-rest floor is the counting shadow of Reeb and Wolf's finite-bath correction (NJP 16, 2014) and Masanes and Oppenheim's unattainability (Nat. Commun. 8, 2017). Reading: a part that keeps itself narrow, as an organized system does, passes the distinctions it loses into its surroundings, and in a finite world it can do so only so far.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -91,4 +91,4 @@ Aliases: `a part's merge kept by the rest`, `部分的合并由其余部分承�
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

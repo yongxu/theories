@@ -77,7 +77,7 @@ The three cases of the demarcation assessment read on actual inquiries; an indep
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Open classes of ideals are the Scott-open sets, on runs the open sets of the topology of runs; verifiable and refutable readings are the open and closed classes of formal learning theory (Kelly 1996); the split is the decomposition of every property into a safety and a liveness property (Alpern and Schneider 1985), the remainder its largest liveness part. Readings (the AI's): a verification must find a stretch it is only known not to miss; systematic insulation of a favoured verdict, the pattern the demarcation assessment of SCIENTIFIC-PHILOSOPHY names, keeps a verdict no finite record refutes; separating what a reading says that a record can count against from what none can is deciding, at each stretch, whether it can still hold.
+Open classes of ideals are the Scott-open sets, on runs the open sets of the topology of runs; verifiable and refutable readings are the open and closed classes of formal learning theory (Kelly 1996); the split is the decomposition of every property into a safety and a liveness property (Alpern and Schneider 1985), the remainder its largest liveness part. Readings: a verification must find a stretch it is only known not to miss; systematic insulation of a favoured verdict, the pattern the demarcation assessment of SCIENTIFIC-PHILOSOPHY names, keeps a verdict no finite record refutes; separating what a reading says that a record can count against from what none can is deciding, at each stretch, whether it can still hold.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -134,4 +134,4 @@ Aliases: `what a finite stretch verifies`, `有限片段所证实者`, `open cla
 
 </details>
 
-Documentary review UTC: `2026-10-19T13:11:06+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

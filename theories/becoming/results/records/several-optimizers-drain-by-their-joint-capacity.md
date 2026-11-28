@@ -53,7 +53,7 @@ Conditions within some optimizer's family, where each bears a share; existence o
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The tragedy of the commons (Hardin 1968), open access (Gordon 1954) and the overappropriation of common-pool resource games (Ostrom, Gardner and Walker 1994), in the limit where the condition couples into no optimizer: the drain is the whole joint capacity. Reading (the AI's): a commons none of its users couples into is drained by the sum of their capacities, whether they act each alone or together; what keeps it is a coupling into it or a lowered capacity, which the rules, monitoring and graduated sanctions Ostrom (1990) found communities use can supply, those means themselves not modelled here; over a horizon a coupling for each step met keeps it, among drawers in turn, only where it reaches the need, and drawing at once with no pivotal drawer the drain stays perfect at every coupling.
+The tragedy of the commons (Hardin 1968), open access (Gordon 1954) and the overappropriation of common-pool resource games (Ostrom, Gardner and Walker 1994), in the limit where the condition couples into no optimizer: the drain is the whole joint capacity. Reading: a commons none of its users couples into is drained by the sum of their capacities, whether they act each alone or together; what keeps it is a coupling into it or a lowered capacity, which the rules, monitoring and graduated sanctions Ostrom (1990) found communities use can supply, those means themselves not modelled here; over a horizon a coupling for each step met keeps it, among drawers in turn, only where it reaches the need, and drawing at once with no pivotal drawer the drain stays perfect at every coupling.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -140,4 +140,4 @@ Aliases: `several optimizers drain by their joint capacity`, `a mutual best resp
 
 </details>
 
-Documentary review UTC: `2026-10-25T14:28:37+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

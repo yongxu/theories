@@ -62,7 +62,7 @@ Restate with counts as relations the laws that count by a decision procedure's m
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren, 11 October 2026: “give me more context, but i intuitively feel decidability is too dualist, also proved solutions and their pro/cons”, and “please” to the AI's suggestion that decidability be made local, no longer a commitment of the representation (zero-premise plan, section 1.4 (b2)). The AI's reading: “too dualist” is the yes/no split imposed on becoming; “local” is at the states counted only, as that law's own condition. The laws between counts hold of whatever counts exist, without asking that they exist; a statement that needs a count states decidedness as its condition, at what it counts.
+Ren, 11 October 2026: “give me more context, but i intuitively feel decidability is too dualist, also proved solutions and their pro/cons”, and “please” to the AI's suggestion that decidability be made local, no longer a commitment of the representation (zero-premise plan, section 1.4 (b2)). The proposed reading: “too dualist” is the yes/no split imposed on becoming; “local” is at the states counted only, as that law's own condition. The laws between counts hold of whatever counts exist, without asking that they exist; a statement that needs a count states decidedness as its condition, at what it counts.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -145,4 +145,4 @@ Aliases: `Becoming.Decided`, `Becoming.not_not_decided`, `Becoming.Decided.of_no
 
 </details>
 
-Documentary review UTC: `2026-10-28T12:30:49+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

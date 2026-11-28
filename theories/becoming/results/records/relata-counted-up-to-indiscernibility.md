@@ -67,7 +67,7 @@ Relate the indiscernibility of a world's relata to the likeness of configuration
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Provenance as for the record of listing once. Reading (the AI's): identity itself is read off the relations only up to indiscernibility, and the core's names give one decided identity more than the relations do: asked of every world, the count through relations is fixed only under excluded middle, as in the law_iff_em of the record of counts. Read by occurrence, listing once fixes what one taking part is and restricts nothing for the amounts. See the integration document.
+Provenance as for the record of listing once. Reading: identity itself is read off the relations only up to indiscernibility, and the core's names give one decided identity more than the relations do: asked of every world, the count through relations is fixed only under excluded middle, as in the law_iff_em of the record of counts. Read by occurrence, listing once fixes what one taking part is and restricts nothing for the amounts. See the integration document.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -145,4 +145,4 @@ Aliases: `Becoming.listsOnce_all_iff`, `Becoming.World.Indiscernible`, `Becoming
 
 </details>
 
-Documentary review UTC: `2026-10-28T12:30:49+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

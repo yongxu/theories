@@ -58,7 +58,7 @@ When loops of read strengths form, for every law; the runaway of the actual gap 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-On 16 October 2026 Ren took P118's third reading in its refined form, “which loops a world has is part of its situation; loops form and dissolve within the unfolding, and the theorems take them as they stand at each step”, and said “leave it pending until a loop-formation theorem exists”; the same day Ren asked for “a theorem showing how loops form within the unfolding … let's finish both”. This result is that theorem. Readings (the AI's, agreed by Ren on 16 October 2026; the third revised on 26 October 2026, board item DF1b, since Closing.Onset.unforeseen is a witness): loops form within the unfolding by closing, at the step some exchange comes to respond to a level downstream of the condition it gives to; with strengths read off the course the loops are part of what the unfolding forms; a loop's formation need not be foreseen from the amounts before it, which meets Becoming.Runaway: what carries it is what the couplings themselves couple into. How loops dissolve is P120's (couplings that stop).
+On 16 October 2026 Ren took P118's third reading in its refined form, “which loops a world has is part of its situation; loops form and dissolve within the unfolding, and the theorems take them as they stand at each step”, and said “leave it pending until a loop-formation theorem exists”; the same day Ren asked for “a theorem showing how loops form within the unfolding … let's finish both”. This result is that theorem. Readings (agreed by Ren on 16 October 2026; the third revised on 26 October 2026, board item DF1b, since Closing.Onset.unforeseen is a witness): loops form within the unfolding by closing, at the step some exchange comes to respond to a level downstream of the condition it gives to; with strengths read off the course the loops are part of what the unfolding forms; a loop's formation need not be foreseen from the amounts before it, which meets Becoming.Runaway: what carries it is what the couplings themselves couple into. How loops dissolve is P120's (couplings that stop).
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -163,4 +163,4 @@ Aliases: `how loops form`, `回路怎样形成`, `loop formation`, `回路的形
 
 </details>
 
-Documentary review UTC: `2026-10-16T18:25:05+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

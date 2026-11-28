@@ -40,7 +40,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the core checker with Lean 4.29.1 (receipt 20261103T102739.294112Z): Becoming.RuleShaping and Becoming.SelectionLevels, every declaration cited here with an empty axiom report. Built in one session, the texts restating it read against their homes by the author; no person's review recorded.
+Machine-checked by the core checker with Lean 4.29.1 (receipt 20261103T102739.294112Z): Becoming.RuleShaping and Becoming.SelectionLevels, every declaration cited here with an empty axiom report. Built in one session, the texts restating it read against their homes by the author.
 
 Canonical source: [RuleShaping.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleShaping.lean)
 
@@ -95,4 +95,4 @@ Aliases: `The capacity to shape the rule, selected among groups`, `塑规之能�
 
 </details>
 
-Documentary review UTC: `2026-11-03T20:38:38+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

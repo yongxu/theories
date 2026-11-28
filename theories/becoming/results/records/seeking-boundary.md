@@ -64,7 +64,7 @@ How targets form and pass between formations, and how winning that brings more p
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren on 10 October 2026: “the seeking system got locked in, what they are pursuing is illusion(in south asia and Buddhism)” and “find the boundary condition for 无明”; on 11 October 2026: “yes let's do 无明” (sources/15-codex-theory-conversations, 2026-10-10-truth-exists-opening and 2026-10-11-wisdom-from-registration). B1 (enough) and B2 (expansion or exhaustion) of the 无明 boundary plan are stated here; B3 (feedback) and B4 (明) are theorems already on the spine, read for seeking, not restated; B5 (hijacking) is not stated here. AI readings: 无明 is seeking locked onto a target that cannot be met at rest, grounded in, and not the same as, the position every formation selects from, and its boundary is B1; 明 is coupling that lets in what support does not mark; 知足 and 知止 are targets within the boundary; dominance as such is not the target ruled out. See §83 of the integration note.
+Ren on 10 October 2026: “the seeking system got locked in, what they are pursuing is illusion(in south asia and Buddhism)” and “find the boundary condition for 无明”; on 11 October 2026: “yes let's do 无明” (sources/15-codex-theory-conversations, 2026-10-10-truth-exists-opening and 2026-10-11-wisdom-from-registration). B1 (enough) and B2 (expansion or exhaustion) of the 无明 boundary plan are stated here; B3 (feedback) and B4 (明) are theorems already on the spine, read for seeking, not restated; B5 (hijacking) is not stated here. interpretations: 无明 is seeking locked onto a target that cannot be met at rest, grounded in, and not the same as, the position every formation selects from, and its boundary is B1; 明 is coupling that lets in what support does not mark; 知足 and 知止 are targets within the boundary; dominance as such is not the target ruled out. See §83 of the integration note.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -157,4 +157,4 @@ Aliases: `Becoming.Law.rests_iff`, `Becoming.more_needs_open`, `Becoming.aboveAl
 
 </details>
 
-Documentary review UTC: `2026-10-28T11:59:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -49,7 +49,7 @@ Separate read and change footprints; courses without end; a correspondence with 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The open programme of the chapter left open "deriving the shared index of steps from relations, or saying why it is a commitment of the representation". Ren, 18 October 2026: "currently i have no problem of heading to your direction ... please continue". The result answers the formal half for finite courses of a local law: the index is derived where every two exchanges share a relatum and is otherwise a choice the configurations do not read. This is the converse direction of Mazurkiewicz traces (Mazurkiewicz 1977; Cartier and Foata 1969): there a trace is the class of words under commuting independent letters; here the class is given by its projections to the relata and the scheduler builds a representative. Reading (the AI's, taken by Ren on 18 October 2026, DELEGATED-CHOICES D43): the shared index of steps is a reading of the relations, not their ground.
+The open programme of the chapter left open "deriving the shared index of steps from relations, or saying why it is a commitment of the representation". Ren, 18 October 2026: "currently i have no problem of heading to your direction ... please continue". The result answers the formal half for finite courses of a local law: the index is derived where every two exchanges share a relatum and is otherwise a choice the configurations do not read. This is the converse direction of Mazurkiewicz traces (Mazurkiewicz 1977; Cartier and Foata 1969): there a trace is the class of words under commuting independent letters; here the class is given by its projections to the relata and the scheduler builds a representative. Reading (taken by Ren on 18 October 2026, DELEGATED-CHOICES D43): the shared index of steps is a reading of the relations, not their ground.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -98,4 +98,4 @@ Aliases: `the step index from own courses`, `步指标读自自身进程`, `inte
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

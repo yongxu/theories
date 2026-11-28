@@ -27,7 +27,7 @@
 ## Does not show
 
 - The direction: a loss coupled in can turn the selection either way. Witness: `Becoming.Clearing.read_not_direction`.
-- That the shapers of a rule keep a reader of the loss: in the home section that is the AI's reading, and the witnesses have the shape under which their own selection would not supply it.
+- That the shapers of a rule keep a reader of the loss: in the home section that is the proposed reading, and the witnesses have the shape under which their own selection would not supply it.
 - That the loss is read in time, before it passes its point of no return.
 - That any actual rule, institution or training process couples in those who bear its losses.
 - **Counterexample:** Against the candidate that coupling the dweller in turns the joint selection against its loss: the selection that the dweller is ended is read off the clearer's and the dweller's continuations and holds in the cleared world and not the spared one (Clearing.read_not_direction). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BeyondCoupling.lean)
@@ -37,7 +37,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, axiom report empty; a leaf. Near-definitional: the class of a history is a selection read off what it reads; with the selection-side law it gives the condition under which the blindness lifts. Written by an AI; a reader of another model read the statements cold against this record and its home; no human audit.
+Pure core, axiom report empty; a leaf. Near-definitional: the class of a history is a selection read off what it reads; with the selection-side law it gives the condition under which the blindness lifts. Written by an AI; a reader of another model read the statements cold against this record and its home.
 
 Canonical source: [BeyondCoupling.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BeyondCoupling.lean)
 
@@ -51,7 +51,7 @@ Joined to AJ's models of who reads: a reader whose couplings carry the loss, dra
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (the AI's): the first condition of generative alignment asks that where shaping the rule is selected by what comes back to the shapers, the rule still reads what lies beyond their share so that a loss there can turn it; AJ's models take what the rule reads from the readers' premise. On the flow that premise is this law: the rule reads the loss where the dweller, or the condition its continuation depends on, couples into a reader. Ostrom's third design principle, that most of those affected by the rules take part in changing them (1990), has this shape; the account adds that coupling in leaves the direction open.
+Reading: the first condition of generative alignment asks that where shaping the rule is selected by what comes back to the shapers, the rule still reads what lies beyond their share so that a loss there can turn it; AJ's models take what the rule reads from the readers' premise. On the flow that premise is this law: the rule reads the loss where the dweller, or the condition its continuation depends on, couples into a reader. Ostrom's third design principle, that most of those affected by the rules take part in changing them (1990), has this shape; the account adds that coupling in leaves the direction open.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -96,4 +96,4 @@ Aliases: `where the blindness lifts`, `the loss coupled in`, `盲何处解除`, 
 
 </details>
 
-Documentary review UTC: `2026-11-09T13:34:10+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

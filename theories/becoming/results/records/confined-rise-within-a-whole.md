@@ -57,7 +57,7 @@ Wholes founded by several parts (with assortment below one); removal of parts by
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Buss 1987 and Michod 1999 (with Michod and Roze 2001) read the transitions in individuality through selection within and among organisms: a single-cell bottleneck (Grosberg and Strathmann 1998) reduces variation within, a sequestered germ line reduces the within-organism change in what founding transmits, and within-organism selection enters the organism level as transmission bias (the transmission term of Price 1970, 1972). Aktipis et al. 2015 read cancer as cheating on the foundations of multicellular cooperation; Metzger et al. 2015 report transmissible cancers. Readings (the AI's): ConfinedRise as cancer, Sequestered as a germ line where it does not vary, Founded with one founder as the bottleneck, a rise whose confinement fails as a transmissible cancer.
+Buss 1987 and Michod 1999 (with Michod and Roze 2001) read the transitions in individuality through selection within and among organisms: a single-cell bottleneck (Grosberg and Strathmann 1998) reduces variation within, a sequestered germ line reduces the within-organism change in what founding transmits, and within-organism selection enters the organism level as transmission bias (the transmission term of Price 1970, 1972). Aktipis et al. 2015 read cancer as cheating on the foundations of multicellular cooperation; Metzger et al. 2015 report transmissible cancers. Readings: ConfinedRise as cancer, Sequestered as a germ line where it does not vary, Founded with one founder as the bottleneck, a rise whose confinement fails as a transmissible cancer.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -119,4 +119,4 @@ Aliases: `confined rise`, `rise within a whole`, `cancer`, `germ line`, `sequest
 
 </details>
 
-Documentary review UTC: `2026-10-22T14:24:32+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

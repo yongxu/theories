@@ -75,7 +75,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, every axiom report empty (receipt 20261123T234229.023849Z): Becoming.BlanketCouplings (74 theorems in 147 declarations) imports Blanket, Histories, IdentificationRuns, and OpenComposition (via Option 2 B4-B5 bridges), with Wave U2 diff audit (00113d4b: PASS); no person's review recorded.
+Pure core, every axiom report empty (receipt 20261123T234229.023849Z): Becoming.BlanketCouplings (74 theorems in 147 declarations) imports Blanket, Histories, IdentificationRuns, and OpenComposition (via Option 2 B4-B5 bridges), with Wave U2 diff audit (00113d4b: PASS).
 
 Canonical source: [BlanketCouplings.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BlanketCouplings.lean)
 
@@ -89,7 +89,7 @@ A formation's records other than its level as the internal part of a blanketed l
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The principle defines a thing by its Markov blanket (Friston 2013, 2019; Kirchhoff and others 2018). That a blanket depends on how a partition is read is argued in words: Pearl's blankets, fixed within a model, against Friston's, read as a thing's boundary (Bruineberg, Dołęga, Dewhurst and Baltieri 2022). Wider: a formalism for any domain explains life and mind less than claimed (Raja and others 2021); statistical and dynamical blankets differ (Biehl, Pollock and Kanai 2021); its proponents concede the existence claim is not strictly falsifiable (Ramstead and others 2023). The coupling form is the deterministic time-unrolled blanket (Virgo, Rosas and Biehl 2022), which compares courses from one start, so a single run constrains nothing under it; a single run can refute a law the same at every step on the agent's side, which that blanket does not require, read by a partition fixed apart (ReadsExternal, of Hexagram.runsOrder_reads' kind; for a formation's level, PhasedDrain). The level's condition is the elementary one for one trajectory of a time-invariant deterministic state machine, here on the World's exchange. AI reading: which blanket a thing has is how its parts are read.
+The principle defines a thing by its Markov blanket (Friston 2013, 2019; Kirchhoff and others 2018). That a blanket depends on how a partition is read is argued in words: Pearl's blankets, fixed within a model, against Friston's, read as a thing's boundary (Bruineberg, Dołęga, Dewhurst and Baltieri 2022). Wider: a formalism for any domain explains life and mind less than claimed (Raja and others 2021); statistical and dynamical blankets differ (Biehl, Pollock and Kanai 2021); its proponents concede the existence claim is not strictly falsifiable (Ramstead and others 2023). The coupling form is the deterministic time-unrolled blanket (Virgo, Rosas and Biehl 2022), which compares courses from one start, so a single run constrains nothing under it; a single run can refute a law the same at every step on the agent's side, which that blanket does not require, read by a partition fixed apart (ReadsExternal, of Hexagram.runsOrder_reads' kind; for a formation's level, PhasedDrain). The level's condition is the elementary one for one trajectory of a time-invariant deterministic state machine, here on the World's exchange. Interpretation: which blanket a thing has is how its parts are read.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -140,4 +140,4 @@ Aliases: `A formation's couplings as its blanket`, `形成之耦合为其毯`, `
 
 </details>
 
-Documentary review UTC: `2026-11-01T04:52:47+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

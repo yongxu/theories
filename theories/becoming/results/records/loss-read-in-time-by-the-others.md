@@ -69,7 +69,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T200926.001323Z): Becoming.ReadInTime, 39 declarations, every one with an empty axiom report, all cited here. Built in one session; one independent read-only review by a separate AI agent, its findings taken as the kit note says (its probes kept in the kit), study section 420; no person's review recorded.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T200926.001323Z): Becoming.ReadInTime, 39 declarations, every one with an empty axiom report, all cited here. Built in one session; one independent read-only review by a separate AI agent, its findings taken as the kit note says (its probes kept in the kit), study section 420.
 
 Canonical source: [ReadInTime.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadInTime.lean)
 
@@ -132,4 +132,4 @@ Aliases: `The loss read in time by the others, joined to the critical mass`, `�
 
 </details>
 
-Documentary review UTC: `2026-10-25T20:11:43+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

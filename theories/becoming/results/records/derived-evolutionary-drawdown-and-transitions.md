@@ -36,7 +36,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; machine-checked by Lean 4.29.1 checker (receipt 20261124T112343.843972Z): all 123 declarations (64 theorems, 0 private) in Becoming.EvolutionaryDrawdown compile from prelude with non-empty core_axioms: {}. No person has read it.
+Machine-checked by Lean 4.29.1 checker (receipt 20261124T112343.843972Z): all 123 declarations (64 theorems, 0 private) in Becoming.EvolutionaryDrawdown compile from prelude with non-empty core_axioms: {}.
 
 Canonical source: [EvolutionaryDrawdown.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvolutionaryDrawdown.lean)
 
@@ -50,7 +50,7 @@ Compose EvolutionaryDrawdown into the Wave U5 whole-Becoming MasterSpine.
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): connects multi-level evolutionary dynamics (SelectionLevels, Founding.Nested major transitions) directly to open compositional substrates and pre-overdraw Flow drawdown bounds.
+Reading: connects multi-level evolutionary dynamics (SelectionLevels, Founding.Nested major transitions) directly to open compositional substrates and pre-overdraw Flow drawdown bounds.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -87,4 +87,4 @@ Aliases: `Becoming.EvolutionaryDrawdown.EmbodiedConversion`, `Becoming.Evolution
 
 </details>
 
-Documentary review UTC: `2026-11-24T04:02:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

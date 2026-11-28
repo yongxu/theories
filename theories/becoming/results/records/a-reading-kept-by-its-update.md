@@ -66,7 +66,7 @@ The existence of a history policy as a choice along the histories it generates; 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-A safety composition related to possibilistic belief interpretations of regulation (Virgo, Biehl, Baltieri and Capucci 2025), whose closure is under the policy chosen, as keeps_of_leadsInto takes it, where KeptBy asks it under every act; with GuardHorizon's choice from readings it is requisite variety along a loop. AI reading: the history form says what a regulator acting from what couples in must meet: safety and enabledness at every world compatible with its own history and the starts, the least reading kept by recording; a coarser reading can suffice where its further worlds ask compatible acts, and verifying a given policy is not finding one. The good regulator theorem (Conant and Ashby 1970) concerns simplest optimal regulation and is not reproduced. These are readings, not containments.
+A safety composition related to possibilistic belief interpretations of regulation (Virgo, Biehl, Baltieri and Capucci 2025), whose closure is under the policy chosen, as keeps_of_leadsInto takes it, where KeptBy asks it under every act; with GuardHorizon's choice from readings it is requisite variety along a loop. Interpretation: the history form says what a regulator acting from what couples in must meet: safety and enabledness at every world compatible with its own history and the starts, the least reading kept by recording; a coarser reading can suffice where its further worlds ask compatible acts, and verifying a given policy is not finding one. The good regulator theorem (Conant and Ashby 1970) concerns simplest optimal regulation and is not reproduced. These are readings, not containments.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -101,4 +101,4 @@ Aliases: `a kept reading`, `所守之读`, `the worlds possible after a history`
 
 </details>
 
-Documentary review UTC: `2026-11-01T09:47:31+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

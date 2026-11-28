@@ -56,7 +56,7 @@ Say what the added relatum is in an actual becoming, its exchange being read off
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The construction counts the imbalance as a relatum and first proves it a representation equivalent to the current one. Its provenance: Ren's “please” of 11 October 2026 to the AI's suggestion of that order, for a re-founding the zero-premise plan proposed, and his “please, finish all” of 14 October 2026 to the relation-first re-founding, which adopts it. An AI reading: with the imbalance counted, balance is a property of the representation, and what it said of a world is said instead by the inactivity of one relatum. The laws of the core keep Flow.BalancesOn as a local hypothesis; the equivalence of representations makes reading it as the added relatum idle lossless.
+The construction counts the imbalance as a relatum and first proves it a representation equivalent to the current one. Its provenance: Ren's “please” of 11 October 2026 to the AI's suggestion of that order, for a re-founding the zero-premise plan proposed, and his “please, finish all” of 14 October 2026 to the relation-first re-founding, which adopts it. An interpretation: with the imbalance counted, balance is a property of the representation, and what it said of a world is said instead by the inactivity of one relatum. The laws of the core keep Flow.BalancesOn as a local hypothesis; the equivalence of representations makes reading it as the added relatum idle lossless.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -135,4 +135,4 @@ Aliases: `Becoming.sub_eq_zero_of_le`, `Becoming.le_of_sub_eq_zero`, `Becoming.m
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

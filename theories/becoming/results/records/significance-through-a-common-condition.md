@@ -37,7 +37,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T212948.819150Z): the cited declarations of Becoming.ValuationFrames and Becoming.Metaethics have empty axiom reports; core purity verified. The laws were first registered within becoming-renewal-reading's claim; the record was read against the current Lean; no person's review recorded.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T212948.819150Z): the cited declarations of Becoming.ValuationFrames and Becoming.Metaethics have empty axiom reports; core purity verified. The laws were first registered within becoming-renewal-reading's claim; the record was read against the current Lean.
 
 Canonical source: [ValuationFrames.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ValuationFrames.lean)
 
@@ -85,4 +85,4 @@ Aliases: `Significance through a common condition`, `经共同条件的意义`, 
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

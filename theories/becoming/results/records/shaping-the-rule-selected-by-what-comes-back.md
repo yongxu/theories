@@ -50,7 +50,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T071027.387418Z): Becoming.RuleShaping, 58 declarations, every one with an empty axiom report, all cited here. Built in one session; one independent read-only review by a separate AI agent, taken in study section 403; no person's review recorded.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T071027.387418Z): Becoming.RuleShaping, 58 declarations, every one with an empty axiom report, all cited here. Built in one session; one independent read-only review by a separate AI agent, taken in study section 403.
 
 Canonical source: [RuleShaping.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleShaping.lean)
 
@@ -116,4 +116,4 @@ Aliases: `The capacity to shape the rule, selected by what comes back to it`, `�
 
 </details>
 
-Documentary review UTC: `2026-11-03T10:27:39+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

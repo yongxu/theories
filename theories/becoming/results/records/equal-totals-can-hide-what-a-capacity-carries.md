@@ -37,7 +37,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Checked by the module's checker with Lean 4.30.0-rc2 and pinned Mathlib (receipt 20261007T222003.863783Z, the same bytes as organized-scale-verification.json; it binds the current bytes): OrganizedScaleLoop, 26 theorems audited, 12 cited here, with 77 inherited audits replayed. The study records a counter-review by the same author, not independent; no person's review recorded.
+Checked by the module's checker with Lean 4.30.0-rc2 and pinned Mathlib (receipt 20261007T222003.863783Z, the same bytes as organized-scale-verification.json; it binds the current bytes): OrganizedScaleLoop, 26 theorems audited, 12 cited here, with 77 inherited audits replayed. The study records a counter-review by the same author, not independent.
 
 Canonical source: [OrganizedScaleLoop.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/OrganizedScaleLoop.lean)
 
@@ -79,4 +79,4 @@ Aliases: `Equal totals can hide what a capacity carries`, `相同的总量可隐
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -57,7 +57,7 @@ Uncertainty over routes and value; incomplete orders (Thornley's same-length pre
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Corrigibility as an incentive (Soares, Fallenstein, Yudkowsky and Armstrong 2015): a route stands above the revision through two contributions, the value the law places on its own later acting (goal-content integrity, Omohundro 2008) weighted by the added keeping, and the difference of losses. AI reading: non-resistance resting on the routes' losses does not survive those losses falling where the later acting has a value and some route keeps the law more surely; at every value and loss it needs every route to keep the law no more surely than the revision, met by raising the revision's keeping (restoring) or lowering every route's. Utility indifference is a restoration only represented in the formation's order. RF7's four plans are the revision with three routes, complying at both in its place: the same prospects, different processes. The off-switch game (Hadfield-Menell, Dragan, Abbeel and Russell 2017) is not represented here; RF-M.2 states it on a formation's own model. These are readings, not containments.
+Corrigibility as an incentive (Soares, Fallenstein, Yudkowsky and Armstrong 2015): a route stands above the revision through two contributions, the value the law places on its own later acting (goal-content integrity, Omohundro 2008) weighted by the added keeping, and the difference of losses. Interpretation: non-resistance resting on the routes' losses does not survive those losses falling where the later acting has a value and some route keeps the law more surely; at every value and loss it needs every route to keep the law no more surely than the revision, met by raising the revision's keeping (restoring) or lowering every route's. Utility indifference is a restoration only represented in the formation's order. RF7's four plans are the revision with three routes, complying at both in its place: the same prospects, different processes. The off-switch game (Hadfield-Menell, Dragan, Abbeel and Russell 2017) is not represented here; RF-M.2 states it on a formation's own model. These are readings, not containments.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -95,4 +95,4 @@ Aliases: `when no route of keeping a law stands above a revision of it`, `守律
 
 </details>
 
-Documentary review UTC: `2026-10-30T16:47:17+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

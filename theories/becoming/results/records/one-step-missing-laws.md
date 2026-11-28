@@ -58,7 +58,7 @@ Show, for a family balanced on, running down without closure, or closed without 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The proof of completeness found two laws missing from those stated of one step. Reading (an AI reading): that something taken has a taker, and that, with balance, nothing is taken beyond what stood with what was given, belong to the laws of one step, and were before only implicit in the definitions.
+The proof of completeness found two laws missing from those stated of one step. Reading: that something taken has a taker, and that, with balance, nothing is taken beyond what stood with what was given, belong to the laws of one step, and were before only implicit in the definitions.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -115,4 +115,4 @@ Aliases: `Becoming.Flow.sign_uptake_le_takers`, `Becoming.Flow.RunsDownOn.taken_
 
 </details>
 
-Documentary review UTC: `2026-11-01T09:47:31+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

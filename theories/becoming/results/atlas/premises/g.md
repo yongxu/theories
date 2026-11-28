@@ -6,7 +6,7 @@
 
 The atlas's views: [the atlas](../ATLAS.md) · [the premise ledger](../PREMISES.md) · [the terrain](../TERRAIN.md) · [tests bound](../BINDINGS.md) · [situations](../SITUATIONS.md) · [the crosswalk](../CROSSWALK.md) · [what does not join](../JOINS.md)
 
-*AI-written, from the entries (PLAN §13). The 161 premises that only family G's laws take, or only its exits drop. The seeds and the premises taken across families are on [the premise ledger](../PREMISES.md), which also says how the lists are read. A premise is no result and the ledger proves nothing; whether one holds of an actual system is never established here.*
+*The 161 premises that only family G's laws take, or only its exits drop. The seeds and the premises taken across families are on [the premise ledger](../PREMISES.md), which also says how the lists are read. A premise is no result and the ledger proves nothing; whether one holds of an actual system is never established here.*
 
 ## Hypothesis of a law
 

@@ -62,7 +62,7 @@ Joins at the limit levels; whether the diagonal laws need Markov's principle; ac
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Readings verified in the limit are the Σ⁰₂ classes and those refuted in the limit the Π⁰₂ classes of the topology of runs; verification and refutation in the limit are those of formal learning theory (Putnam 1965, Gold 1967, Kelly 1996), stated with the positive form of refutation. Readings (the AI's): "this has stopped changing" is a claim inquiry can come to make by watching each step, though no step tells it the claim has become final; "this changes again and again" cannot be come to even in the limit; locating where a run stopped, from its not going on, is deciding.
+Readings verified in the limit are the Σ⁰₂ classes and those refuted in the limit the Π⁰₂ classes of the topology of runs; verification and refutation in the limit are those of formal learning theory (Putnam 1965, Gold 1967, Kelly 1996), stated with the positive form of refutation. Readings: "this has stopped changing" is a claim inquiry can come to make by watching each step, though no step tells it the claim has become final; "this changes again and again" cannot be come to even in the limit; locating where a run stopped, from its not going on, is deciding.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -126,4 +126,4 @@ Aliases: `what a method comes to say in the limit`, `方法在极限中所能说
 
 </details>
 
-Documentary review UTC: `2026-10-25T14:49:05+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

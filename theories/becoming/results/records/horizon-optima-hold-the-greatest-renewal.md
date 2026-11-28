@@ -62,7 +62,7 @@ An order with a terminal value whose most left is not regrown in one step; sever
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The maximum sustainable yield at the level of greatest renewal, half of room in the logistic law (Schaefer 1954); the sole owner ranking the whole course keeps the stock (Scott 1955); a finite horizon with no value on what is left ends in depletion (Clark, Mathematical Bioeconomics, 1976); single-species management of a forage stock for its own yield leaves its predators' needs uncounted (Pikitch and others 2012); instrumental convergence, that a long-horizon agent keeps its resources (Omohundro 2008; Turner and others 2021). On the spine the identity is conservation over the horizon, for every course and every renewal bounded by r, and the optimum covers every order rising with the draw. Reading (the AI's): what a course draws takes in its levels only through what is renewed there; keeping one's resource base is real, and it is not alignment with what else depends on the condition.
+The maximum sustainable yield at the level of greatest renewal, half of room in the logistic law (Schaefer 1954); the sole owner ranking the whole course keeps the stock (Scott 1955); a finite horizon with no value on what is left ends in depletion (Clark, Mathematical Bioeconomics, 1976); single-species management of a forage stock for its own yield leaves its predators' needs uncounted (Pikitch and others 2012); instrumental convergence, that a long-horizon agent keeps its resources (Omohundro 2008; Turner and others 2021). On the spine the identity is conservation over the horizon, for every course and every renewal bounded by r, and the optimum covers every order rising with the draw. Reading: what a course draws takes in its levels only through what is renewed there; keeping one's resource base is real, and it is not alignment with what else depends on the condition.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -150,4 +150,4 @@ Aliases: `horizon optima hold the greatest renewal`, `courses ranked over a hori
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

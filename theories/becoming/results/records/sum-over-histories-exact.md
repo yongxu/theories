@@ -60,7 +60,7 @@ Instances of real and complex weightings in the periphery (probabilities and amp
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Answering Ren's question of 12 October 2026 on laws that are not determined: “this is somewhat like quantum dynamics. For examples, Fermi's diagrams. … we can still find a way to to integrate so we can still calculate this effects but how how accurate can we do that”. The core's laws that are not determined state what is possible, not how much; this result states what a weighting adds and proves the sum over histories exact, for any number of courses, with finitely many configurations and a bounded horizon, and exact through a description exactly where the description is lumpable at one step (the weighted form of carries_law_iff). An AI reading: “Fermi's diagrams” is read as Feynman diagrams, whose sum over histories has this shape: the weight of a history is composed of its steps' weights, and alternatives add.
+Answering Ren's question of 12 October 2026 on laws that are not determined: “this is somewhat like quantum dynamics. For examples, Fermi's diagrams. … we can still find a way to to integrate so we can still calculate this effects but how how accurate can we do that”. The core's laws that are not determined state what is possible, not how much; this result states what a weighting adds and proves the sum over histories exact, for any number of courses, with finitely many configurations and a bounded horizon, and exact through a description exactly where the description is lumpable at one step (the weighted form of carries_law_iff). An interpretation: “Fermi's diagrams” is read as Feynman diagrams, whose sum over histories has this shape: the weight of a history is composed of its steps' weights, and alternatives add.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -135,4 +135,4 @@ Aliases: `Becoming.Weights`, `Becoming.Weights.sum_courses`, `Becoming.Weights.t
 
 </details>
 
-Documentary review UTC: `2026-10-28T11:54:51+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

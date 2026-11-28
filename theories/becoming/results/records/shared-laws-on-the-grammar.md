@@ -86,7 +86,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Lean 4.29.1 core receipt 20261101T161537.177111Z: GrammarLaws, 223 theorems in 252 declarations; 40 representation and bridge declarations in 14 models; derivations in 14 more (OU3c, OU3e, OU3f) and in Mechanism, Response, SelectionPool, Locality, Decidedness and Identity (HE, HE2, U4d); axiom reports empty, all cited. Statements unchanged but, per the history, laws taken to any universe, renames, one law widened, an instance dropped from eight laws, two hypotheses dropped from the census of a run. Read-only AI reviews of each item, all findings taken, five twice; no person's review recorded.
+Lean 4.29.1 core receipt 20261101T161537.177111Z: GrammarLaws, 223 theorems in 252 declarations; 40 representation and bridge declarations in 14 models; derivations in 14 more (OU3c, OU3e, OU3f) and in Mechanism, Response, SelectionPool, Locality, Decidedness and Identity (HE, HE2, U4d); axiom reports empty, all cited. Statements unchanged but, per the history, laws taken to any universe, renames, one law widened, an instance dropped from eight laws, two hypotheses dropped from the census of a run. Read-only AI reviews of each item, all findings taken, five twice.
 
 Canonical source: [GrammarLaws.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean)
 
@@ -100,7 +100,7 @@ A derivation of balance where a model's balance is read under a relation other t
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Closure is the reflexive-transitive closure of a relation read as the least closed region; balance on the grammar is the cardinality reading of a natural-number equation by a bijection of finite lists; return and being drawn are the finite-state facts of a relation's paths, by pigeonhole; going alike (R˘;E;R ⊆ E) is the relational condition under which a quotient of a deterministic system is again one, as in lumpability; widening is strict inclusion with a witness. The readings are the AI's, in development/ou3b-master-laws-on-the-grammar (DESIGN, OU3b2-NOTES, AUDIT), with its three reviews.
+Closure is the reflexive-transitive closure of a relation read as the least closed region; balance on the grammar is the cardinality reading of a natural-number equation by a bijection of finite lists; return and being drawn are the finite-state facts of a relation's paths, by pigeonhole; going alike (R˘;E;R ⊆ E) is the relational condition under which a quotient of a deterministic system is again one, as in lumpability; widening is strict inclusion with a witness. The readings are recorded in development/ou3b-master-laws-on-the-grammar (DESIGN, OU3b2-NOTES, AUDIT), with its three reviews.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -255,4 +255,4 @@ Aliases: `The shared laws on the grammar`, `文法上的共律`, `shared laws on
 
 </details>
 
-Documentary review UTC: `2026-11-01T09:47:31+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

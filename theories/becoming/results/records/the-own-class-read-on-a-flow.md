@@ -51,7 +51,7 @@ With centers read off a flow, whether the formations that hold standpoints are t
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Read with the class of what a formation can represent, the path stays within its coupling closure; with coupling by threshold only it reaches no further than route (b)'s outer bound, the influence closure: its line is its loop, within what can affect it, and the reach the path asks is that its acts return. Along dated occurrences, a net going forward in time and so without cycles («后则无环»), the line under the class of what can reach an occurrence is the occurrence alone («无环则返之所及唯己»). The path's wider reach needs a class that holds what does not come back. The reading is the AI's.
+Read with the class of what a formation can represent, the path stays within its coupling closure; with coupling by threshold only it reaches no further than route (b)'s outer bound, the influence closure: its line is its loop, within what can affect it, and the reach the path asks is that its acts return. Along dated occurrences, a net going forward in time and so without cycles («后则无环»), the line under the class of what can reach an occurrence is the occurrence alone («无环则返之所及唯己»). The path's wider reach needs a class that holds what does not come back. This is a proposed reading.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -83,4 +83,4 @@ Aliases: `The own class read on a flow`, `于流上读己之类`, `Becoming.Flow
 
 </details>
 
-Documentary review UTC: `2026-11-09T14:12:08+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

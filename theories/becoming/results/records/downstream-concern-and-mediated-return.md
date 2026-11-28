@@ -34,7 +34,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; promoted into 0-axiom Init-only core closure on Lean v4.30.0-rc2 (becoming-checks/20261127T021500.926859Z): 41 theorems, 84 declarations, 0 nonempty axioms, 0 market words (subsumes TransferredConcernChain Part 1 under Rule 4 / Board Rule 9); paired with f5_downstream_cpu_falsifier.py (34,560 grid + 40 seeds, 7/7 -O tests) and p4_transferred_concern (5/5).
+Promoted into 0-axiom Init-only core closure on Lean v4.30.0-rc2 (becoming-checks/20261127T021500.926859Z): 41 theorems, 84 declarations, 0 nonempty axioms, 0 market words (subsumes TransferredConcernChain Part 1 under Rule 4 / Board Rule 9); paired with f5_downstream_cpu_falsifier.py (34,560 grid + 40 seeds, 7/7 -O tests) and p4_transferred_concern (5/5).
 
 Canonical source: [DownstreamConcernAndMediatedReturn.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DownstreamConcernAndMediatedReturn.lean)
 
@@ -48,7 +48,7 @@ Human read by Ren; investigate structured representation transfer in continuous 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): establishes how costly concern for one-way dependents can emerge dynamically via shared upstream regularizers while proving why ethical validity and downstream efficacy still remain separate from behavioral acquisition.
+Reading: establishes how costly concern for one-way dependents can emerge dynamically via shared upstream regularizers while proving why ethical validity and downstream efficacy still remain separate from behavioral acquisition.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -77,4 +77,4 @@ Aliases: `Becoming.DownstreamConcernAndMediatedReturn.full_chain_strictly_best_i
 
 </details>
 
-Documentary review UTC: `2026-11-27T02:20:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

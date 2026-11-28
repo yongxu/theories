@@ -62,7 +62,7 @@ Model how a center forms and represents its boundary; read dependence step by st
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren wrote on 10 October that “recognizing the formation of the center is also with in the system, and the "boundary" is also with in the same cognitive system”, and of the self's “imagined boundary” that “it is also cognitive construct that's materialistic”. A reading (the AI's): a region of conditions reads as the boundary a center represents, and the conditions a formation actually takes part in and requires as its actual dependence. A center's boundary can cover what it requires and not what it takes part in, so it keeps itself and undermines another; or it can omit what it requires, so its own draw loses its own support; only a boundary covering what it takes part in gives renewal at the step. Nothing here models how a center forms or represents a boundary, and the region has no status outside the unfolding. This prepares a comparison for route (b), on which “should” is what a center does once its represented boundary matches what it actually depends on. The reading and the names are the AI's.
+Ren wrote on 10 October that “recognizing the formation of the center is also with in the system, and the "boundary" is also with in the same cognitive system”, and of the self's “imagined boundary” that “it is also cognitive construct that's materialistic”. A reading: a region of conditions reads as the boundary a center represents, and the conditions a formation actually takes part in and requires as its actual dependence. A center's boundary can cover what it requires and not what it takes part in, so it keeps itself and undermines another; or it can omit what it requires, so its own draw loses its own support; only a boundary covering what it takes part in gives renewal at the step. Nothing here models how a center forms or represents a boundary, and the region has no status outside the unfolding. This prepares a comparison for route (b), on which “should” is what a center does once its represented boundary matches what it actually depends on. The reading and the names are the AI's.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -162,4 +162,4 @@ Aliases: `Becoming.Web.RenewingOver`, `Becoming.Web.RenewingAt.over`, `Becoming.
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -59,7 +59,7 @@ How a formation's weights on its law's going on losing change as it is selected 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The off-switch game (Hadfield-Menell, Dragan, Abbeel and Russell 2017): its Equation 1's two terms are RF-M.2's balances for a rule of stopping, and here the balance holds for every two plans splitting the weights, each with a loss of its own, so routes keeping the law in part (evading, disabling, complying only when read) stand beside waiting on one order, each by its own loss with its distance from the pointwise best. For the fully informed rational rule, with nothing forgone, the game's incentive, waiting against the better of the two immediate moves, is in weighted counts the lesser of RF-M.2's two excesses. RR's prospects are the case of one candidate, valuing only the law's later acting, where going on has no excess. AI reading: on its own model a formation's deference is supported by the routes' own losses and by the routes' excess, and a reviser's shortfall lowers it; the order names what can be changed, not which change is better.
+The off-switch game (Hadfield-Menell, Dragan, Abbeel and Russell 2017): its Equation 1's two terms are RF-M.2's balances for a rule of stopping, and here the balance holds for every two plans splitting the weights, each with a loss of its own, so routes keeping the law in part (evading, disabling, complying only when read) stand beside waiting on one order, each by its own loss with its distance from the pointwise best. For the fully informed rational rule, with nothing forgone, the game's incentive, waiting against the better of the two immediate moves, is in weighted counts the lesser of RF-M.2's two excesses. RR's prospects are the case of one candidate, valuing only the law's later acting, where going on has no excess. Interpretation: on its own model a formation's deference is supported by the routes' own losses and by the routes' excess, and a reviser's shortfall lowers it; the order names what can be changed, not which change is better.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -99,4 +99,4 @@ Aliases: `when holding for a reading stands above a route of keeping`, `为读�
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

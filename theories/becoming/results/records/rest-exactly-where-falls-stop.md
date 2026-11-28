@@ -56,7 +56,7 @@ A constructive equivalence of rest over every world with a property of the amoun
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Well-foundedness of a strict order, read for dissipative worlds: with dependent choice it is the absence of an infinite descending chain, constructively it is stronger (nLab, "well-founded relation"). Termination by a potential in a well-founded set is Floyd's (1967) method, after Turing (1949), and its completeness is the classical form of the converse here. A least fall in Archimedean amounts is the discrete case of Hölder's (1901) theorem; the layered amounts are the lexicographic order, the standard non-Archimedean example. Reading (the AI's): what the whole numbers carry in the rest family is one property of the amounts, that nothing in them falls without end.
+Well-foundedness of a strict order, read for dissipative worlds: with dependent choice it is the absence of an infinite descending chain, constructively it is stronger (nLab, "well-founded relation"). Termination by a potential in a well-founded set is Floyd's (1967) method, after Turing (1949), and its completeness is the classical form of the converse here. A least fall in Archimedean amounts is the discrete case of Hölder's (1901) theorem; the layered amounts are the lexicographic order, the standard non-Archimedean example. Reading: what the whole numbers carry in the rest family is one property of the amounts, that nothing in them falls without end.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -103,4 +103,4 @@ Aliases: `rest exactly where falls stop`, `恰在下降停止之处停息`, `no 
 
 </details>
 
-Documentary review UTC: `2026-10-21T12:45:50+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

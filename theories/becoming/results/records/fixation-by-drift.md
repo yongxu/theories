@@ -55,7 +55,7 @@ Drift with selection in one draw (the fixing share with selection); mutation (tr
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The neutral fixation probability of the Wright-Fisher model (Kimura 1962; Moran 1958 for the overlapping case): the allele count is a martingale, the ends absorb, so the probability of fixation is the starting frequency; heterozygosity decays geometrically (Wright 1931). Readings (the AI's): drift gives no direction and ends variation, as ending among groups uses up the differences it acts on; variation is kept only where something renews it.
+The neutral fixation probability of the Wright-Fisher model (Kimura 1962; Moran 1958 for the overlapping case): the allele count is a martingale, the ends absorb, so the probability of fixation is the starting frequency; heterozygosity decays geometrically (Wright 1931). Readings: drift gives no direction and ends variation, as ending among groups uses up the differences it acts on; variation is kept only where something renews it.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -103,4 +103,4 @@ Aliases: `fixation by drift`, `neutral fixation probability`, `漂变导致的�
 
 </details>
 
-Documentary review UTC: `2026-10-20T16:52:16+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

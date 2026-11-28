@@ -84,7 +84,7 @@ Tie needs to the amounts taken and given, so that the bound δ on how far a desc
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Provenance: Ren's ‘move towards 100%’ of 12 October 2026 and the open step of deriving transmission, until then a premise, from how dependence forms. Reading (an AI reading, D31, adopted on Ren's delegation): transmission is not an extra assumption about the whole but a law of how dependence forms at one descent; it lets descent vary a need without adding what is depended on, so young coming to depend on their parents through descent is outside it, a matter of correspondence. The world's Transmitting (every giver) is kept rather than weakened to TransmitsFromSome (some supported giver), which is stated as the weaker law where it binds (D31, Ren's delegation the provenance). The names (InheritsAt, NeedsWithinAt, TransmitsFromSome and others) are an AI wording. See the integration document §105.
+Provenance: Ren's ‘move towards 100%’ of 12 October 2026 and the open step of deriving transmission, until then a premise, from how dependence forms. Reading (D31, adopted on Ren's delegation): transmission is not an extra assumption about the whole but a law of how dependence forms at one descent; it lets descent vary a need without adding what is depended on, so young coming to depend on their parents through descent is outside it, a matter of correspondence. The world's Transmitting (every giver) is kept rather than weakened to TransmitsFromSome (some supported giver), which is stated as the weaker law where it binds (D31, Ren's delegation the provenance). The names (InheritsAt, NeedsWithinAt, TransmitsFromSome and others) are an AI wording. See the integration document §105.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -149,4 +149,4 @@ Aliases: `Becoming.Web.InheritsAt`, `Becoming.Web.NeedsWithinAt`, `Becoming.Web.
 
 </details>
 
-Documentary review UTC: `2026-10-28T12:29:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
