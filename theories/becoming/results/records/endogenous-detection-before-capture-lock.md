@@ -85,13 +85,11 @@ Observation-only emergence coupled to ClosedCapture turning windows and distribu
 | proof | [EndogenousEmergence.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousEmergence.lean) | `Becoming.EndogenousEmergence.emergent_order_firewall`, `Becoming.EndogenousEmergence.endogenous_emergence_sufficiency`, `Becoming.EndogenousEmergence.item12_endogenous_emergence_and_oplax_master_bridge`, `Becoming.EndogenousEmergence.runToFlatSpanFrom_guarded_oplax_sound` |
 | proof | [StrainWorldCore.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StrainWorldCore.lean) | `Becoming.EndogenousEmergence.one_probe_universal_insufficiency`, `Becoming.EndogenousEmergence.silent_cliff_universal_collapse`, `Becoming.EndogenousEmergence.thin_strain_band_universal_collapse` |
 | proof | [MasterSpine.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean) | `Becoming.MasterSpine.wholeArchitecture_oplax_guarded_bridge` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261124T233040.232087Z/verification.json) | — |
 | integration | [test_split_evidence_capture_race.py](../../../../experiments/evidence-replay/test_split_evidence_capture_race.py) | — |
 | review | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier1-endogenous-capture-2026-11-24/NOTE.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T134442.125070Z/verification.json) | — |
 | integration | [test_endogenous_discovery_tampers.py](../../../../experiments/hard-unknowns/test_endogenous_discovery_tampers.py) | — |
 | review | [PAPER-ATTACK.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/endogenous-discovery-2026-11-25/PAPER-ATTACK.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: —
 

@@ -72,10 +72,9 @@ The deterministic form of an information cascade (Bikhchandani, Hirshleifer and 
 |---|---|---|
 | proof | [ReachedCascade.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReachedCascade.lean) | `Becoming.Turns.LawAlikeAlong`, `Becoming.Turns.ReadsOnlyActsAlong`, `Becoming.Turns.Unreached.along`, `Becoming.Turns.Unreached.law`, `Becoming.Turns.Unreached.not_from`, `Becoming.Turns.Unreached.turns`, `Becoming.Turns.act_alike_along`, `Becoming.Turns.acts_alike_along`, `Becoming.Turns.cascade_through_along`, `Becoming.Turns.lawAlikeAlong_of_along`, `Becoming.Turns.law_alike_along`, `Becoming.Turns.readsOnlyActsAlong_of_from` |
 | proof | [Cascade.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Cascade.lean) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261103T211917.845905Z/verification.json) | — |
 | integration | [REST-TR3-TR6.md](../../../../experiments/formations-that-read/REST-TR3-TR6.md) | — |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names section [507](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/507.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `a cascade at the histories reached`, `所至之历上之级联`, `cascade along the run`, `Becoming.Turns.acts_alike_along`, `Becoming.Turns.LawAlikeAlong`, `Becoming.Turns.ReadsOnlyActsAlong`
 

@@ -65,9 +65,9 @@ Learned pathogen avoidance in C. elegans after intestinal distention, through in
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [OrganizedScaleLoop.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/OrganizedScaleLoop.lean) | `OrganizedScaleLoop.material_step`, `OrganizedScaleLoop.work_step`, `OrganizedScaleLoop.finite_history_accounts`, `OrganizedScaleLoop.acquisition_amount`, `OrganizedScaleLoop.unsupported_acquisition`, `OrganizedScaleLoop.disrupted_acquisition`, `OrganizedScaleLoop.acquisition_withdrawal`, `OrganizedScaleLoop.withdrawal_changes_next_exposure`, `OrganizedScaleLoop.history_changes_choice`, `OrganizedScaleLoop.no_memoryless_choice_readout`, `OrganizedScaleLoop.same_organ_amount_distinct_signal`, `OrganizedScaleLoop.no_amount_only_acquisition` |
-| receipt | [receipt.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/organized-scale-checks/20261007T222003.863783Z/receipt.json) | — |
 | statement | [04-LIFE.md](../../chapters/04-LIFE.md) | — |
 | integration | [ORGANIZED-SCALES-INTEGRATION.md](../../../../_process/research/2026-10-05-generative-foundation-review/history/root-foundation/ORGANIZED-SCALES-INTEGRATION.md) | — |
+| receipt | [organized-scale-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/organized-scale-verification.json) | — |
 
 Aliases: `Equal totals can hide what a capacity carries`, `相同的总量可隐去能力所承载者`, `OrganizedScaleLoop.no_memoryless_choice_readout`, `OrganizedScaleLoop.no_amount_only_acquisition`
 

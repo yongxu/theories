@@ -307,32 +307,21 @@
       "sha256": "e0ed9da2a4727b6fcf0b6f15e0133b1ba3f93fd9f3d3d0e0c99ad785ecfae351"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T125647.945308Z/verification.json",
-      "role": "receipt",
-      "sha256": "34f112a16bdce40ce00e3583e98a48ec9d2344b8ff9903dbd508a2523ca8bdbf"
-    },
-    {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/p1a-paced-stock-2026-11-23/NOTE.md",
       "role": "review",
-      "sha256": "c4db8a5fa710a23f5bcbb819e5555abcbc70daa8f8334f25f8e9f2267b2a6819"
+      "sha256": "eab4fb3727381cbbf791c8334ade86099a852863618e101dcd9cccde27f58c8b"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "edc4bd28767ae27f9f295e5bb8cf0dcfe3c35e3a1f7ec04781814d68ac5c2883",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
-      "role": "receipt",
-      "sha256": "7e74819e6fb8c71a90c92298494c9b62e153faac13587a0f9fcea388ed14d2da",
+      "sha256": "d7cec5c6878694a61b973047175fb7eaad1f8327085aac3a6f4fdc9df27e5f24",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.PacedStock",
       "success_pointer": "/status",
       "success_value": "passed"

@@ -205,12 +205,6 @@
       ]
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/drift-margins-checks/20261008T114955.171898Z/verification.json",
-      "role": "receipt",
-      "sha256": "fb69aa5bbabbedfa16cbe61c6e432d77f97316345954fd853191f421c45651f5",
-      "declarations": []
-    },
-    {
       "path": "theories/becoming/chapters/04-LIFE.md",
       "role": "statement",
       "sha256": "592d3ac59d2fc80689c76382d7171ef21dc3c07cacaed72502f50122f1915813",
@@ -239,33 +233,39 @@
       "role": "integration",
       "sha256": "7c82de505727804f2e6bbab12bc42ac0c1eaf121aaea2ad6f642ee24f278ed86",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/drift-margins-verification.json",
+      "role": "receipt",
+      "sha256": "fb69aa5bbabbedfa16cbe61c6e432d77f97316345954fd853191f421c45651f5",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/ConnectionistRecovery.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/drift-margins-checks/20261008T114955.171898Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/drift-margins-verification.json",
       "sha256_pointer": "/modules/0/source_sha256",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/DevelopmentalMemory.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/drift-margins-checks/20261008T114955.171898Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/drift-margins-verification.json",
       "sha256_pointer": "/modules/1/source_sha256",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/UpdaterConsequences.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/drift-margins-checks/20261008T114955.171898Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/drift-margins-verification.json",
       "sha256_pointer": "/modules/2/source_sha256",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/DriftMargins.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/drift-margins-checks/20261008T114955.171898Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/drift-margins-verification.json",
       "sha256_pointer": "/modules/5/source_sha256",
       "success_pointer": "/status",
       "success_value": "passed"

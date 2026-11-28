@@ -1,5 +1,0 @@
-@Becoming.Web.member_separates_all : ∀ {F C : Type} {W : Becoming.Web F C} {obs : F → C → Prop} {group : F → Prop}
-  {g : F} {l l' : Nat → C → Nat} {t : Nat},
-  group g →
-    ¬W.AlikeThroughUpTo obs g l l' t →
-      ∃ select, W.SelectsThrough obs g t select ∧ W.SelectsThroughAll obs group t select ∧ select l ∧ ¬select l'

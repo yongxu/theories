@@ -1,4 +1,0 @@
-import GenerativeViability.CognitiveBridges
-#check @GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability
-#check @GenerativeViability.l3_introspection_disturbance_vs_commuting_widening
-#check @GenerativeViability.material_cognitive_metacognitive_periodic_table

@@ -140,7 +140,7 @@
       "sha256": "ba6511391b9ec50b9e96604982c84c3a3fc9a0dc2cb931acbb7979bfbd874911"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/reconfigurable-logic-checks/20261008T105809.742208Z/receipt.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/reconfigurable-logic/20261008T105809.742208Z/receipt.json",
       "role": "receipt",
       "sha256": "2b53c3994335fa24df27b90e8c83bd7e9f9c626d3486e02ee8d8ff4b6006e78a"
     },
@@ -158,7 +158,7 @@
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ReconfigurableSupportLogic.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/reconfigurable-logic-checks/20261008T105809.742208Z/receipt.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/reconfigurable-logic/20261008T105809.742208Z/receipt.json",
       "sha256_pointer": "/modules/1/sha256",
       "success_pointer": "/passed",
       "success_value": true

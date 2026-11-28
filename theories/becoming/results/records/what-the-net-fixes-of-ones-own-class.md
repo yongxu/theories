@@ -83,8 +83,7 @@ Read de se: where one's own class meets the path's two conditions, the net fixes
 | provenance | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/zc-own-class/NOTE.md) | — |
 | provenance | [2026-11-09-route-b-ethics-forms.md](../../../../sources/15-codex-theory-conversations/2026-11-09-route-b-ethics-forms.md) | — |
 | review | [COLD-READ.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/zc-own-class/COLD-READ.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261109T141048.279821Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261109T164551.067705Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `What the net fixes of one's own class`, `网于己之类所定者`, `Becoming.«后类»`, `Becoming.«后类最细»`, `Becoming.«本类常闭当且仅当类闭»`, `Becoming.«本类常闭之交»`, `Becoming.«本类常闭则所及即一之所及»`
 

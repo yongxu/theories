@@ -269,9 +269,16 @@ def main():
         rebuilt = 'excerpt rebuilt from the packages and agrees'
 
     # 4. declarations
-    checks = PKG / 'becoming-checks'
-    receipt = args.receipt or max(checks.glob('*/verification.json'))
-    audited = {d['name'] for m in json.loads(receipt.read_text())['modules'] for d in m['declarations']}
+    default_receipt = PKG / 'becoming-verification.json'
+    if args.receipt:
+        receipt = args.receipt
+    elif default_receipt.is_file():
+        receipt = default_receipt
+    else:
+        receipt = max((PKG / 'becoming-checks').glob('*/verification.json'))
+    receipt_data = json.loads(receipt.read_text())
+    receipt_label = receipt_data.get('utc') or receipt.parent.name
+    audited = {d['name'] for m in receipt_data['modules'] for d in m['declarations']}
     kit_sources = set()
     for path in (HERE / 'Becoming').glob('*.lean') if (HERE / 'Becoming').exists() else []:
         landed = PKG / 'Becoming' / path.name
@@ -338,7 +345,7 @@ def main():
     print(f"{len(passages)} passages ({kinds['agreement']} agreement, {kinds['scope']} scope, "
           f"{kinds['divergence']} divergence), {sum(len(p['fragments']) for p in passages)} fragments in "
           f"{len(bound)} files bound, {len(decls)} declarations, {len(recs)} records, {len(cited)} atlas ids; "
-          f"receipt {receipt.parent.name}; {rebuilt}"
+          f"receipt {receipt_label}; {rebuilt}"
           + (f'; {len(by_source)} names checked against the kit modules, not yet in the receipt' if by_source else ''))
     print('by tradition: ' + ', '.join(f'{t} {n}' for t, n in per.items() if n))
     print(f'chapter {args.chapter.name}: {n_rows} of {len(TRADITIONS) + 1} rows of its table of counts agree')

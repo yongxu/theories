@@ -108,7 +108,7 @@
     "en": "The dynamic commons with linear payoffs (Levhari and Mirman 1980): with no limit on a draw the subgame-perfect outcome is immediate exhaustion, here for every perfect profile of drawers in turn, by backward induction (Kuhn 1953; Selten 1965).",
     "zh": "线性收益的动态公地（Levhari 与 Mirman 1980）：抽取无限制时子博弈完美的结果是立即耗尽，此处对轮流抽取者的每个完美组合成立，由逆向归纳（Kuhn 1953；Selten 1965）。"
   },
-  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T040548.209667Z/Becoming.Optimum.lean",
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261022T040548.209667Z/Becoming.Optimum.lean",
   "aliases": [
     "drawers in turn draw everything",
     "the others' rule derived",
@@ -135,7 +135,7 @@
           "en": "No capacity limiting a draw.",
           "zh": "无容量限制抽取。"
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T040548.209667Z/Becoming.Optimum.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261022T040548.209667Z/Becoming.Optimum.lean"
       }
     },
     {
@@ -158,7 +158,7 @@
           "en": "The gate from the dweller's need.",
           "zh": "自居者所需出发的门控。"
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T040548.209667Z/Becoming.Optimum.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261022T040548.209667Z/Becoming.Optimum.lean"
       }
     }
   ],
@@ -194,7 +194,7 @@
   ],
   "references": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T040548.209667Z/Becoming.Optimum.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261022T040548.209667Z/Becoming.Optimum.lean",
       "role": "provenance",
       "declarations": [
         "Becoming.Optimum.Holding.gate",
@@ -223,14 +223,9 @@
       "sha256": "350b9e9a3935b0aea89d896f8c95a82a43a19040d9539141879a52dc9718b87c"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261021T184941.328469Z/verification.json",
-      "role": "receipt",
-      "sha256": "271775d0167cb1a8468ba5cf6975c11ff145dc1d8868046d33a4f110e127b9ae"
-    },
-    {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
       "role": "integration",
-      "sha256": "e5f1e8b42c4c1e736b65875297cb764004d0ecab1e27a893e5c3f21cc2fb4929"
+      "sha256": "e79c8a6f7d26927eaf300c3ce7a673f6ade9ed6b099298791ce1166c67426c77"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-SIGNIFICANCE-REVIEW.md",
@@ -241,24 +236,6 @@
       "path": "theories/becoming/history/THE-THEORY-OF-BECOMING.md",
       "role": "statement",
       "sha256": "0f0af9391df4c30ece1f642d21665f06f7128b83663fa60632e58477e6d20878"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261021T213117.130056Z/verification.json",
-      "role": "receipt",
-      "sha256": "dc32210cb9097648288ee1bb87b274883428747de6279faafd9d154d352d043f",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261021T221434.504947Z/verification.json",
-      "role": "receipt",
-      "sha256": "b8fdc6970f0440b71b6aee8a0eb438a962dc76cd97684430c56be2c94a4be82b",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T040548.209667Z/verification.json",
-      "role": "receipt",
-      "sha256": "2df21afb87f40cc1d5a2be2ed77cbab2bd7712fe6085c8d599e8f2f2b684b8b1",
-      "declarations": []
     }
   ],
   "proof_bindings": [],

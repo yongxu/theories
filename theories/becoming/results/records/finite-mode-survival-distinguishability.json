@@ -182,16 +182,16 @@
       "sha256": "f445d512247e5089dcd6420d055de17bb0eba854cac60a6d0b85755c9eacfc38"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/survival-distinguishability-checks/20261124T172918.063622Z/verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/survival-distinguishability-verification.json",
       "role": "receipt",
-      "sha256": "f37ae66a8c6e7ca53b9684b77fe38a83c0778c11be9be96132c3b06f0acb9132",
+      "sha256": "2c5abc1f335ba7db01b483b3078374298fcc399b076df24ee051344134dce4ca",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/survival-distinguishability-checks/20261124T172918.063622Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/survival-distinguishability-verification.json",
       "sha256_pointer": "/source_sha256/SurvivalDistinguishability",
       "success_pointer": "/status",
       "success_value": "passed"

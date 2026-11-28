@@ -39,7 +39,7 @@
 
 Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261021T213117.130056Z): the 15 declarations Becoming.Optimum gained have empty axiom reports; the checker verifies core purity. Built and reviewed in one session; author review in study section 326; not independently reviewed by a person.
 
-Canonical source: [Becoming.Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T040548.209667Z/Becoming.Optimum.lean)
+Canonical source: [Becoming.Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261022T040548.209667Z/Becoming.Optimum.lean)
 
 <a id="next--下一步"></a>
 ## Next
@@ -59,20 +59,17 @@ Best-response dynamics settles on the backward-induction outcome in finite games
 - **formal-reuse**: [drawers-in-turn-draw-everything](drawers-in-turn-draw-everything.md). The profile, its draws, perfect profiles and drawing everything are reused; its open item is answered.
   - Output: Perfect, perfect_of_zero, zero_of_le_sub.
   - Input: How drawers come to the perfect profile.
-  - Preserved conditions: Best-response revision. [Becoming.Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T040548.209667Z/Becoming.Optimum.lean)
+  - Preserved conditions: Best-response revision. [Becoming.Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261022T040548.209667Z/Becoming.Optimum.lean)
 
 <a id="sources--来源"></a>
 ### Sources
 
 | Role | Source | Declarations |
 |---|---|---|
-| provenance | [Becoming.Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T040548.209667Z/Becoming.Optimum.lean) | `Becoming.Optimum.Holding.gate`, `Becoming.Optimum.Holding.gated_restraint_keeps`, `Becoming.Optimum.Holding.gated_revised`, `Becoming.Optimum.InTurn.BestAt`, `Becoming.Optimum.InTurn.Many.perfect_levels`, `Becoming.Optimum.InTurn.Perfect`, `Becoming.Optimum.InTurn.Revises`, `Becoming.Optimum.InTurn.bestUpTo`, `Becoming.Optimum.InTurn.bestUpTo_le`, `Becoming.Optimum.InTurn.bestUpTo_max`, `Becoming.Optimum.InTurn.firstDrawn`, `Becoming.Optimum.InTurn.levels`, `Becoming.Optimum.InTurn.levels_of_zero`, `Becoming.Optimum.InTurn.perfect_of_zero`, `Becoming.Optimum.InTurn.reviseFirst`, `Becoming.Optimum.InTurn.reviseSecond`, `Becoming.Optimum.InTurn.revise_revises`, `Becoming.Optimum.InTurn.revised`, `Becoming.Optimum.InTurn.revised_draw_all`, `Becoming.Optimum.InTurn.revisions_end`, `Becoming.Optimum.InTurn.secondDrawn`, `Becoming.Optimum.InTurn.secondDrawn_of_zero`, `Becoming.Optimum.InTurn.zero_of_le_sub`, `Becoming.Web.revised_broken` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261021T213117.130056Z/verification.json) | — |
+| provenance | [Becoming.Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261022T040548.209667Z/Becoming.Optimum.lean) | `Becoming.Optimum.Holding.gate`, `Becoming.Optimum.Holding.gated_restraint_keeps`, `Becoming.Optimum.Holding.gated_revised`, `Becoming.Optimum.InTurn.BestAt`, `Becoming.Optimum.InTurn.Many.perfect_levels`, `Becoming.Optimum.InTurn.Perfect`, `Becoming.Optimum.InTurn.Revises`, `Becoming.Optimum.InTurn.bestUpTo`, `Becoming.Optimum.InTurn.bestUpTo_le`, `Becoming.Optimum.InTurn.bestUpTo_max`, `Becoming.Optimum.InTurn.firstDrawn`, `Becoming.Optimum.InTurn.levels`, `Becoming.Optimum.InTurn.levels_of_zero`, `Becoming.Optimum.InTurn.perfect_of_zero`, `Becoming.Optimum.InTurn.reviseFirst`, `Becoming.Optimum.InTurn.reviseSecond`, `Becoming.Optimum.InTurn.revise_revises`, `Becoming.Optimum.InTurn.revised`, `Becoming.Optimum.InTurn.revised_draw_all`, `Becoming.Optimum.InTurn.revisions_end`, `Becoming.Optimum.InTurn.secondDrawn`, `Becoming.Optimum.InTurn.secondDrawn_of_zero`, `Becoming.Optimum.InTurn.zero_of_le_sub`, `Becoming.Web.revised_broken` |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names sections [326](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/326.md), [335](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/335.md) | — |
 | integration | [BECOMING-SIGNIFICANCE-REVIEW.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-SIGNIFICANCE-REVIEW.md) | — |
 | statement | [THE-THEORY-OF-BECOMING.md](../../history/THE-THEORY-OF-BECOMING.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261021T221434.504947Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T040548.209667Z/verification.json) | — |
 
 Aliases: `revision comes to drawing everything`, `how drawers come to a mutual best response`, `修订达到全部抽取`
 

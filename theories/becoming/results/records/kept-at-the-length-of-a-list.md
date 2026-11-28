@@ -101,15 +101,7 @@ A law of the formal model. Reading it onto an actual situation asks two recognit
 | proof | [Attraction.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Attraction.lean) | `Becoming.Branching.iter_iff_reachable`, `Becoming.Branching.predStep`, `Becoming.Branching.reachable_iff_all`, `Becoming.Law.drawn_iff_not_reachable_count`, `Becoming.Law.returns_iff_reachable_count` |
 | proof | [KeepableStep.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/KeepableStep.lean) | `Becoming.Viability.keepStep`, `Becoming.Viability.keepable_iff_count` |
 | proof | [ReachableRanges.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReachableRanges.lean) | `Becoming.Reaching.guarded_not_keepsWidening`, `Becoming.Reaching.iter_reach_iff_trace`, `Becoming.Reaching.possible_iff_within_of_pred_le`, `Becoming.Reaching.trace_within_pred_length` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261121T212524.793950Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261121T223556.393134Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261122T094514.036246Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T212116.218407Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T123436.147575Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261128T082552.154214Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `kept at the length of a list`, `what a list holds`, `列表所容`, `Becoming.Iteration.iter_persists`, `Becoming.Iteration.iter_largest`, `Becoming.Iteration.iter_gives_persists`
 

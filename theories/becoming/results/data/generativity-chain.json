@@ -910,7 +910,7 @@
               "label_en": "Bounded joint-realization refinement"
             },
             {
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/relational-becoming-checks/20261008T181112.046979Z/verification.json",
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/relational-becoming/20261008T181112.046979Z/verification.json",
               "label_zh": "精确源码实查回执",
               "label_en": "Source-bound checked receipt"
             },
@@ -940,7 +940,7 @@
               "label_en": "Joint cross contribution and exact reduction"
             },
             {
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/relational-reduction-checks/20261008T185413.598553Z/verification.json",
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/relational-reduction/20261008T185413.598553Z/verification.json",
               "label_zh": "10 月 8 日（UTC）的源码绑定实查",
               "label_en": "Source-bound check of 8 October (UTC)"
             },
@@ -950,7 +950,7 @@
               "label_en": "Support and finite repair"
             },
             {
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/renewal-recovery-checks/20261008T190800.542303Z/verification.json",
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/renewal-recovery/20261008T190800.542303Z/verification.json",
               "label_zh": "修复的源码绑定实查",
               "label_en": "Source-bound recovery check"
             }
@@ -2668,7 +2668,7 @@
               "label_en": "Eight P91/P93 content adapters"
             },
             {
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T125626.097616Z/verification.json",
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T125626.097616Z/verification.json",
               "label_zh": "最初四项接通的核心回执",
               "label_en": "Original four-adapter core receipt"
             },
@@ -2678,12 +2678,12 @@
               "label_en": "Claim-content and configuration preservation"
             },
             {
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T132140.261612Z/verification.json",
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T132140.261612Z/verification.json",
               "label_zh": "八项内容接通的核心回执",
               "label_en": "Eight-adapter core receipt"
             },
             {
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T125626.097616Z/Becoming.RegroupingSelection.lean",
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T125626.097616Z/Becoming.RegroupingSelection.lean",
               "label_zh": "最初四项接通的冻结源码",
               "label_en": "Frozen original four-adapter source"
             },
@@ -2698,7 +2698,7 @@
               "label_en": "Original continuing-revision and retirement proof"
             },
             {
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T131556.258659Z/verification.json",
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T131556.258659Z/verification.json",
               "label_zh": "P103原保存回执",
               "label_en": "Original retained P103 receipt"
             },
@@ -2738,7 +2738,7 @@
               "label_en": "Original proofs supplying present realization, and the ranking boundary"
             },
             {
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T094743.528770Z/verification.json",
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T094743.528770Z/verification.json",
               "label_zh": "Relevance原通过回执",
               "label_en": "Original passing Relevance receipt"
             },
@@ -2773,12 +2773,12 @@
               "label_en": "Existing multivalued common structure"
             },
             {
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-joining-contexts-checks/20261008T124028.366028Z/receipt.json",
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/explanatory-joining-contexts/20261008T124028.366028Z/receipt.json",
               "label_zh": "原接合证明回执",
               "label_en": "Original joining proof receipt"
             },
             {
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-joining-branches-checks/20261008T130611.816353Z/receipt.json",
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/explanatory-joining-branches/20261008T130611.816353Z/receipt.json",
               "label_zh": "原多结果证明回执",
               "label_en": "Original multivalued proof receipt"
             },
@@ -2793,7 +2793,7 @@
               "label_en": "One relation for content and continuation"
             },
             {
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T145624.509021Z/verification.json",
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T145624.509021Z/verification.json",
               "label_zh": "三项新增适配核心回执",
               "label_en": "Core receipt for three added adapters"
             },
@@ -2803,7 +2803,7 @@
               "label_en": "Original test recovery and branching boundary"
             },
             {
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T132140.261612Z/Becoming.RegroupingSelection.lean",
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T132140.261612Z/Becoming.RegroupingSelection.lean",
               "label_zh": "保留的八项适配源码",
               "label_en": "Preserved eight-adapter source"
             },
@@ -4023,7 +4023,7 @@
               "label_en": "Adapters on the shared spine"
             },
             {
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T102207.009826Z/verification.json",
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T102207.009826Z/verification.json",
               "label_zh": "P89源绑定冻结回执",
               "label_en": "P89 source-bound frozen receipt"
             },
@@ -4038,7 +4038,7 @@
               "label_en": "Regrouping proofs on the common core"
             },
             {
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T104720.812252Z/verification.json",
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T104720.812252Z/verification.json",
               "label_zh": "P91 冻结证明回执",
               "label_en": "P91 frozen proof receipt"
             },
@@ -4073,7 +4073,7 @@
               "label_en": "Repair comparison on the shared spine"
             },
             {
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T122128.341270Z/verification.json",
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T122128.341270Z/verification.json",
               "label_zh": "P100 最终源绑定检查",
               "label_en": "P100 final source-bound check"
             },
@@ -4422,7 +4422,7 @@
             {
               "label_zh": "原生接续检查回执",
               "label_en": "Native-composition receipt",
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/fallible-inquiry-checks/20261013T110231.056199Z/verification.json"
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/fallible-inquiry/20261013T110231.056199Z/verification.json"
             },
             {
               "label_zh": "平衡前提的检验与推广",
@@ -4432,7 +4432,7 @@
             {
               "label_zh": "前提检验冻结回执",
               "label_en": "Premise-test retained receipt",
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/fallible-inquiry-checks/20261013T113924.930862Z/verification.json"
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/fallible-inquiry/20261013T113924.930862Z/verification.json"
             },
             {
               "label_zh": "结论开放的研究指令",
@@ -4477,12 +4477,12 @@
             {
               "label_zh": "逐时核心冻结回执",
               "label_en": "Retained timed-core receipt",
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T125224.520783Z/verification.json"
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T125224.520783Z/verification.json"
             },
             {
               "label_zh": "逐时统计冻结回执",
               "label_en": "Retained timed-statistical receipt",
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/fallible-inquiry-checks/20261013T125313.109762Z/verification.json"
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/fallible-inquiry/20261013T125313.109762Z/verification.json"
             },
             {
               "label_zh": "科学性判断与更强结论",
@@ -4860,12 +4860,12 @@
               "label_en": "Reference-plan and actual-use proofs"
             },
             {
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T120722.092811Z/verification.json",
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T120722.092811Z/verification.json",
               "label_zh": "参考计划核心检查",
               "label_en": "Reference-plan core check"
             },
             {
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T122414.398959Z/verification.json",
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T122414.398959Z/verification.json",
               "label_zh": "最终参考计划与漂移历史检查",
               "label_en": "Final reference-plan and drift-history check"
             },
@@ -4885,7 +4885,7 @@
               "label_en": "Completion ledger and counterreview"
             },
             {
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T125907.288531Z/verification.json",
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T125907.288531Z/verification.json",
               "label_zh": "反复修订核心检查",
               "label_en": "Recurring-revision core check"
             }
@@ -5392,7 +5392,7 @@
             {
               "label_zh": "冻结试点回执",
               "label_en": "Frozen pilot receipt",
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/generated-contraction-checks/20261008T101759.536385Z/receipt.json"
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/generated-contraction/20261008T101759.536385Z/receipt.json"
             },
             {
               "path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ContextualWisdom.lean",
@@ -5427,7 +5427,7 @@
             {
               "label_zh": "第二轮冻结回执",
               "label_en": "Frozen continuation receipt",
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/contextual-logic-checks/20261008T103742.401003Z/receipt.json"
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/contextual-logic/20261008T103742.401003Z/receipt.json"
             },
             {
               "label_zh": "改接关系整合与反审",
@@ -5442,7 +5442,7 @@
             {
               "label_zh": "第三轮冻结回执",
               "label_en": "Frozen reconfiguration receipt",
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/reconfigurable-logic-checks/20261008T105809.742208Z/receipt.json"
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/reconfigurable-logic/20261008T105809.742208Z/receipt.json"
             },
             {
               "label_zh": "读取到执行整合与反审",
@@ -5462,7 +5462,7 @@
             {
               "label_zh": "第四轮冻结回执",
               "label_en": "Frozen acquisition-use receipt",
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/acquired-support-use-checks/20261008T112000.799032Z/receipt.json"
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/acquired-support-use/20261008T112000.799032Z/receipt.json"
             },
             {
               "label_zh": "同一规则奠基与反审",
@@ -5477,7 +5477,7 @@
             {
               "label_zh": "同一规则冻结回执",
               "label_en": "Frozen identity audit receipt",
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/reflective-identity-checks/20261008T114343.985843Z/receipt.json"
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/reflective-identity/20261008T114343.985843Z/receipt.json"
             },
             {
               "path": "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/RECOGNITIONAL-BINDING-INTEGRATION.md",
@@ -5490,7 +5490,7 @@
               "label_en": "Source-free transport and identity uniqueness"
             },
             {
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/recognitional-binding-checks/20261008T120159.334011Z/receipt.json",
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/recognitional-binding/20261008T120159.334011Z/receipt.json",
               "label_zh": "绑定审计冻结回执",
               "label_en": "Frozen binding audit receipt"
             },
@@ -5520,7 +5520,7 @@
               "label_en": "Nested substitution and capture controls"
             },
             {
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/inferential-substitution-checks/20261008T181823.552825Z/receipt.json",
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/inferential-substitution/20261008T181823.552825Z/receipt.json",
               "label_zh": "代入实查冻结回执",
               "label_en": "Frozen substitution receipt"
             },
@@ -6348,7 +6348,7 @@
             {
               "label_zh": "完整实查回执",
               "label_en": "Fresh complete receipt",
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/unfolding-preservation-checks/20261007T225350.404286Z/receipt.json"
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/unfolding-preservation/20261007T225350.404286Z/receipt.json"
             },
             {
               "label_zh": "部分接合源码",
@@ -6388,7 +6388,7 @@
             {
               "label_zh": "新六模块实查回执",
               "label_en": "New six-module receipt",
-              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/formed-effective-law-checks/20261007T231137.825236Z/receipt.json"
+              "path": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/formed-effective-law/20261007T231137.825236Z/receipt.json"
             },
             {
               "label_zh": "普遍唯一性、最小反例与障碍",
@@ -7669,7 +7669,7 @@
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/UNFOLDING-PRESERVATION-REVIEW.md": "abd3e6245cd256333e1182089928b5698b16253360e000b5bb030ab990fe8f06",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/UnfoldingPreservation.lean": "19ac73d41d6534617337f24e0d4a313a046e0e7bc2a82f2f8ce95bb7dedf37d6",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/FormedUnfoldingPreservation.lean": "26c1a578b00b74065df6bc214e71eb2383319761ca9440ebf9a9e4703f216462",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/unfolding-preservation-checks/20261007T225350.404286Z/receipt.json": "57a38f199bdfff852dd1327f7634160580e0619f2dc69de3325f77331f08d103",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/unfolding-preservation/20261007T225350.404286Z/receipt.json": "57a38f199bdfff852dd1327f7634160580e0619f2dc69de3325f77331f08d103",
     "_process/research/2026-10-05-generative-foundation-review/root-foundation/MAT-HISTORY-INTEGRATION.md": "b8d7156393a08b1123e3624c8d6ebb7dfaee614c5ca9c785ea071936f4324201",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/EXPLANATORY-JOINING-INTEGRATION.md": "2e0cfd0475c25fd02702c8b43516a510deed175377fc74264ecb9496d8972353",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean": "1149035f2cc534f133664e6e1377f96761a16d532fe01af8639063ab4503176d",
@@ -7684,7 +7684,7 @@
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/LAW-CORRESPONDENCE-EVIDENCE.md": "a337b38416bd7eb034a9c1df0f715c30d1e48af7aa275abf7d99c304d26198fd",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/LAW-CORRESPONDENCE-REVIEW.md": "910f66aad0f1254a04ed59e7bae004d64972d4e0f91ed474ca4f337384c7e56a",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/FormedEffectiveLaw.lean": "21284b216aff9e15bc2378b958245db37a8ee6da0623def59f5fc6b4c085df89",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/formed-effective-law-checks/20261007T231137.825236Z/receipt.json": "dfc050b7cabc3862db0a9cbc520ed3e611f54539141b5d48e332b10c4fe4a061",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/formed-effective-law/20261007T231137.825236Z/receipt.json": "dfc050b7cabc3862db0a9cbc520ed3e611f54539141b5d48e332b10c4fe4a061",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/PREDICTIVE-CALIBRATION-INTEGRATION.md": "7dfa990ffd64f4a616e6c8ce507dbeca4417ccb6e5cf5e4ca6641d3ac1a14c61",
     "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/predictive-calibration-checks.json": "92db332ccad8b3b3e10baafab0a698cce5b44b7ade98055337ba9386c1083064",
     "_process/research/2026-10-05-generative-foundation-review/root-foundation/SITUATED-KITCHEN-EVIDENCE.md": "4df3c55fab536e841fbd3a6a9e7f256073f002220cdca8b4865c3b2709f04675",
@@ -7789,7 +7789,7 @@
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/compare_observation_repair.py": "f532cfca226b93dff7d67dd2940fe410dc451065971039519a45a15cc2cbcc0f",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/observation-repair-model-checks.json": "f88e24c036ac1546ddf4ea8e42eebbc154731721a457998fb01e0e28ee42459e",
     "theories/becoming/history/ETHICAL-LEARNING.md": "bf220ade443da1bf5f9c87a650b011d8d35525ce20d5b7cff9acd61eb58ab112",
-    "_process/research/2026-10-05-generative-foundation-review/root-foundation/ETHICAL-LEARNING-INTEGRATION.md": "1086cc6f52d2b6ccd9286f9307b8b2e1f033fdc451fae798366eeb75f4a82564",
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/ETHICAL-LEARNING-INTEGRATION.md": "2505ed11f73268288c7edaa7a3473b8e9b740a5f80fda33db116041f4ac58452",
     "theories/becoming/history/CONCERN-AND-NEW-REASONS.md": "afe58ed9ef40cd923ca6081528b9e65197d0e15cb976a0180b30525596b95794",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/CONCERN-EXTENSION-INTEGRATION.md": "5384d506c989ca57c94b1f5d3a64e3f88cb505cb9af180db35268dd580cf9240",
     "sources/15-codex-theory-conversations/2026-10-08-concern-expansion-theory.md": "26fae7747ea36f2390b11cffb461c333615d5a43ba3f61a5f4784142d869ed1c",
@@ -7948,7 +7948,7 @@
     "sources/15-codex-theory-conversations/2026-10-08-generative-logic-investigation.md": "1508261e4e9249b4e3c6b9c45f21f3c9a57522bebb1bb22f959507212cf120fc",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/GeneratedContraction.lean": "ffa574a7ae94df345084ef54c5dd63485b6675ad256798473a2057faf90759d6",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ContractionMechanisms.lean": "5e754b828bb829a48c09e3711c0633c1af9106e4464468a768ba349c4bbf6647",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/generated-contraction-checks/20261008T101759.536385Z/receipt.json": "36bb98ff82ac94fa4aaeef8311b2bff7cff2cad43626ebe8296439a1d8d6883c",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/generated-contraction/20261008T101759.536385Z/receipt.json": "36bb98ff82ac94fa4aaeef8311b2bff7cff2cad43626ebe8296439a1d8d6883c",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/UNEQUAL-BASIC-LOSSES-PROTOCOL.md": "350d2d1dca2d0cb9150bd26443bdfa1a441eee53db37620e1838d009941591bd",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/UNEQUAL-BASIC-LOSSES-ARGUMENT.md": "a40b4cc4cb1c5206d6eb44f6d70c63f50127ae2a83b9e8cb06674e0c07744743",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/UNEQUAL-BASIC-LOSSES-PROOF.md": "cf6fe8e11cfa90412e28a819e8ccc1f8cf7976c5bcce08202ba5eaf32d7cdcd7",
@@ -7991,7 +7991,7 @@
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/CROSSED-CLAIMS-PROOF.md": "5729ddd785443a15fd52474c8b5347afaedc2598f77e614e8eaaac61bc6725e0",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/CROSSED-CLAIMS-REVIEW.md": "4e5f2941f387f758f19197dd82bea83ad391bb3358ff6ec1687a2b9d1b301ad8",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/CROSSED-CLAIMS-SOURCES.md": "7e0c13f6bc385500fb181d5c7450232384ad808a78f8cd9aa48911b2f88d8b77",
-    "_process/research/2026-10-05-generative-foundation-review/root-foundation/CROSSED-CLAIMS-INTEGRATION.md": "786d4332ed7c908ecb5a98838d4affda6401ab338c0f1e29ba655078e5645062",
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/CROSSED-CLAIMS-INTEGRATION.md": "a15eda43f25b6694429fd57958881eda371e17f5ddfff0d4cd6e5860cb3c9c72",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/crossed-claims-verification.json": "72eb6e26cb03ed1df17cb432ed40054f2a40656138fd710f937600a5700edf99",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/BasicRiskSharing.lean": "341753b826c4d697b6c26f30ae2abf87371b3a64c81f0832bb72aa2e81f49d6b",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/check_basic_risk_sharing.py": "e6f8887ca4c6530d06d6864ce19d5c89c051c14e7b789c1f69b0d5ea07825712",
@@ -8003,7 +8003,7 @@
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ContextualWisdom.lean": "25cb25904731565b4146680af403f8cfba112ea83a42ebd115592afa757a1ea9",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/check_contextual_wisdom.py": "fe553fb1a53068f79119133a5328335fb957205df4ac7e3ab19bec42a3312b16",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/contextual-wisdom-verification.json": "3c47d6e6a66206776a335d816c1737b602a8d41c1c8cea13c91fd5cd57428a88",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/contextual-wisdom-checks/20261008T103919.364903Z/receipt.json": "8d1c98300893afad189f9a8cbde803226bd263b97e81036f17db176bdd9c55c7",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/contextual-wisdom/20261008T103919.364903Z/receipt.json": "8d1c98300893afad189f9a8cbde803226bd263b97e81036f17db176bdd9c55c7",
     "sources/15-codex-theory-conversations/2026-10-08-math-core-and-historical-wisdom.md": "12fd4ef6d4b99443d8921ed6772eebad83895ac9a43594e0870dbe55186c79ee",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/META-ATTRACTOR-ADMISSION.md": "98e49f6cdf41c0303be44dfc39832fea71df5491be8d3ea5162df79cca35cb0b",
     "experiments/market-generativity/meta-attractor/admission-verification.json": "16902bcace22b0b474c8f4846a1118b066881e0a1fc6c5b7ee949ae1319c9c2d",
@@ -8013,7 +8013,7 @@
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/CONTEXTUAL-LOGIC-INTEGRATION.md": "335e9b474c9548f71689477d17d5950ace917521b5c384b189b613a8907a9176",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ContextualLeaseRules.lean": "7105d9d506367dc010b68b176c1844bb568ea686274574e8ca7a6e0ebbf4cd5f",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ContextualLogicAbstraction.lean": "b8dd4b55e9a81331d755e73cc1e93c31b9b2df5efd1ca169ee829a67a5648309",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/contextual-logic-checks/20261008T103742.401003Z/receipt.json": "dccae00a40a1e777c15d248e9db63d4fc33f2ea6dbbc16c859398d116c8f8503",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/contextual-logic/20261008T103742.401003Z/receipt.json": "dccae00a40a1e777c15d248e9db63d4fc33f2ea6dbbc16c859398d116c8f8503",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/CORRECTION-RECONFIGURATION-INTEGRATION.md": "e5b6cace4ab4e7e7cbb764310124a1f966a59f901f4790b2c6a9bec01901da16",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/CorrectionReconfiguration.lean": "4bd7160762f4bb697c72293133c91934e3622674f75990f6328d186abd7425e7",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/CorrectionReconfigurationCases.lean": "68e1e61448103f78379e90ae6b15bc8577e846043a4636cb76ec0345e67aea99",
@@ -8043,7 +8043,7 @@
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanation-discharge-verification.json": "ace32f105746d80837e835447e02a7f60d85214939ae3853cbbe5e9307199955",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/RECONFIGURABLE-LOGIC-INTEGRATION.md": "ae034ecb39067ebf266719f37c3781066fb01660252369e5e9e92d95397f6e77",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ReconfigurableSupportLogic.lean": "ba6511391b9ec50b9e96604982c84c3a3fc9a0dc2cb931acbb7979bfbd874911",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/reconfigurable-logic-checks/20261008T105809.742208Z/receipt.json": "2b53c3994335fa24df27b90e8c83bd7e9f9c626d3486e02ee8d8ff4b6006e78a",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/reconfigurable-logic/20261008T105809.742208Z/receipt.json": "2b53c3994335fa24df27b90e8c83bd7e9f9c626d3486e02ee8d8ff4b6006e78a",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/CHANCE-GROUNDING-PROTOCOL.md": "f86e07cb52ea08b514be4e0ce56ecd9501052c4647ebb14d303463a822f2a645",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/CHANCE-GROUNDING-ARGUMENT.md": "49dec384d04c6fb450aa91b7e2d94a47e8e39bf83bfbe00663c4db1def760d35",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/CHANCE-GROUNDING-PROOF.md": "550016f5f491fb3f4a4847224dc8ecdc6a99ca9fdcfd7e5053fad084b400c111",
@@ -8065,7 +8065,7 @@
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/correction-versioned-model-checks.json": "b08358e545470e193024c8697e5dd90d9cc569cb3349dbb6e9f21bddf67cd20e",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/META-ATTRACTOR-TESTING.md": "a7541ec304b4360eb71711c7c067c2c4b5df19106742ee48601c26dc43524639",
     "experiments/market-generativity/meta-attractor/testing-verification.json": "5e982b2bad139b312f7b810b56475698deb973fb710215d615263f470a663724",
-    "_process/research/2026-10-05-generative-foundation-review/root-foundation/CORE-CONSTRAINT-AND-WISDOM.md": "ef91a208328b5a12eb5b126ca5f882c90cc0606403eb5897c8f97fd51e705d51",
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/CORE-CONSTRAINT-AND-WISDOM.md": "de879a78f84363040da7e8e5a83f11d8a260a8e46240ee494c780e73c3f4b2e1",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/WISDOM-PAPER-POSITIONING.md": "1b2cefdbcb0284607fb7a900c207757e153fe0772347159a60540a069fd79eba",
     "sources/15-codex-theory-conversations/2026-10-08-wisdom-paper-direction.md": "4a87d84f3f7331d83d01c4f8a04b3c212d95a576fbbe477db232c6f1eff4b2dc",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/BoundedRiskRevision.lean": "1c0b8ba07bb5e726b594f89af4f99503b85f04c232c9e9998a14421214fab6e2",
@@ -8097,7 +8097,7 @@
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/ACQUIRED-SUPPORT-USE-INTEGRATION.md": "278f38c08993eeacfd3a621abad9351626184db0d7ee97e9d80842a89661766f",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/AcquiredSupportUse.lean": "57acaccb8dfe5c6d406a50a17105a86ece0818d1f5bebcffa19ddb5224e5de2e",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/AcquiredSupportUseCases.lean": "74c46d71ed670ded087e39bf7255b3f4d7aae595e393066af29c5972d4cade3e",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/acquired-support-use-checks/20261008T112000.799032Z/receipt.json": "01e8c4edef0f23782bd49bc8132e6630027cdf7abd5bef2f651df495094ddeaf",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/acquired-support-use/20261008T112000.799032Z/receipt.json": "01e8c4edef0f23782bd49bc8132e6630027cdf7abd5bef2f651df495094ddeaf",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/FALLIBLE-INSPECTION-INTEGRATION.md": "1c4f3fe5a5d1af3a71e1432d9e0ed8325050af59748c1b0610c1d5944d50720f",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/FallibleInspection.lean": "998bca3b8a24fd84c957e11b5b3cf9ef838fba5f76a432b0cbb35255a18c6aa3",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/FallibleInspectionCases.lean": "00b2fe297b7c72f1695692a786bcc4e1d1e7c427b02187e037d204e8c15b09ee",
@@ -8134,7 +8134,7 @@
     "experiments/market-generativity/meta-attractor/correction-commitment-experiment.json": "80332c36fbf349dddf6584c7ca752edd64c605a83f7fd430898f3447743b14bf",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/REFLECTIVE-IDENTITY-INTEGRATION.md": "0a0a84e3af126e4ab3500d853242abb6a016bc13600c60146e221e2c56ad30f9",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ReflectiveIdentity.lean": "e7464670584780a38222ec0f406599c525e6243aed58efdb8589bd4ad0e669f6",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/reflective-identity-checks/20261008T114343.985843Z/receipt.json": "d11f16b8667017d1513994aefd00bc57320a6adc7456ca7c0bc4949fc8fc79ee",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/reflective-identity/20261008T114343.985843Z/receipt.json": "d11f16b8667017d1513994aefd00bc57320a6adc7456ca7c0bc4949fc8fc79ee",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/EVOLUTION-DRIFT-MARGINS.md": "7c82de505727804f2e6bbab12bc42ac0c1eaf121aaea2ad6f642ee24f278ed86",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/EVOLUTION-DRIFT-MARGINS-PROTOCOL.md": "ee1cd33e3819a5f6c5955c5b8b409643b8cf3d58bf2233ff60210b85077e20bb",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/DriftMargins.lean": "07493b4ca85648750b0290290f23ecbc5039bb0079cb216c8420e6bfeaa4257d",
@@ -8146,14 +8146,14 @@
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/WisdomResponseStructure.lean": "2760db38cbfb9eaa2b2ad969be9124d8e6c28a1389ed2c5fa7c26223fa7a878c",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/check_wisdom_response_structure.py": "81160af0c0943f91da20e0c3c8b86527c3af670886bb96c305e61ee6c2e2db23",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/wisdom-response-structure-verification.json": "35f9255b34e8cccb3a2f689949a60654ab054a0a405b1cd12674f289dce7b74c",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/wisdom-response-structure-checks/20261008T114755.558742Z/receipt.json": "a0f1d21e4de2e85bb936b872f11f69358bf9f8bac192f60639b39f4a2d78e806",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/wisdom-response-structure/20261008T114755.558742Z/receipt.json": "a0f1d21e4de2e85bb936b872f11f69358bf9f8bac192f60639b39f4a2d78e806",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/TEMPORAL-INSPECTION-INTEGRATION.md": "d8a979b502e4ad9e4a8750eb4b2d34963c746bce4223e98d538d3a7ae76ca898",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/TemporalInspection.lean": "4916c6b1d5cbf38b7cebdd378fa508c799e279c56daaf5359334c4a73bf48694",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/TemporalInspectionCases.lean": "2d8e90d222e37d41ef41bb17d18a4bb08b38b560eb8fa8fe45532044724a6c63",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/check_temporal_inspection.py": "2bc49cb6a4cda027eef96960c7ebe3c94dcd3342272bdd28ed73c6a365c9db29",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/temporal-inspection-verification.json": "b77a27c5f4fc4f904fc9a6e94052d0cf6098fae17f3c318fb8fa73f4560833b8",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/TEMPORAL-INSPECTION.md": "e752757b789cefbd6de304f8bcfee40543db9c07da017233abec89af4903525c",
-    "_process/research/2026-10-05-generative-foundation-review/root-foundation/RISK-CONDITIONING-INTEGRATION.md": "00dcf78a080f74a1c8513c038e8ba2e6a3e1a36e8b882f906e6232dc6ba79bb1",
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/RISK-CONDITIONING-INTEGRATION.md": "a79a03b3cc3e643df872c77518b582ae7461b57e83f3c98373192674e1659175",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/RiskConditioning.lean": "7f26d67c47ee6f716d56be6fe3d79ffa769110bc976f3732bdd6256e672f3edb",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/check_risk_conditioning.py": "c82d4b226a4af4329490d1f1c2f3548797d2eff6f2cea540b585e683ea413b5e",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/risk-conditioning-verification.json": "b12c3a89da82472f706b837371088ee1ba3c069da9f798d6f3a3299889766c27",
@@ -8176,7 +8176,7 @@
     "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/evidence-through-change-verification.json": "ab48db504cd5f6b439bcff210d4a086b96f67bddfa8a2c4a61db8ff9d1520030",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/RECOGNITIONAL-BINDING-INTEGRATION.md": "7565fa3f6e3f74a2775c05afdc8bd47ce3c02ae1a1fcd53e0f3a6a2370d6f1a0",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/RecognitionalBinding.lean": "94c770bd95a8b19c13c8e74dd95b19ac01884f8f261e5284e23034eb2c4c95bc",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/recognitional-binding-checks/20261008T120159.334011Z/receipt.json": "54433618b963ad102e467a5ff0f5410a884daa9ad707bb7d47b0521fe53d99d3",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/recognitional-binding/20261008T120159.334011Z/receipt.json": "54433618b963ad102e467a5ff0f5410a884daa9ad707bb7d47b0521fe53d99d3",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/COMPOSITIONAL-FORMATION-INTEGRATION.md": "c58332d8df28dfa4d887ea7034ebfdc3cecced0154adb80797e2516da52ec46e",
     "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/CompositionalFormation.lean": "975e7affcf982c64b42b9795e0129b1504441d71c4ff47069e0ba57d19a26be5",
     "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/check_compositional_formation.py": "9feef9b27a21dc97a3f58718a230951b3599a2ebb95ea431fd53f2262303ec3a",
@@ -8185,7 +8185,7 @@
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/WisdomGoalGrounds.lean": "1eb4a318afbb649fbb20dc133677541c5842a08c6c779bb89d362194d6779317",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/check_wisdom_goal_grounds.py": "f91fffab40f7d6482c1f031d371964bad2c73a57b103f611d49ba93c2a9f6b89",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/wisdom-goal-grounds-verification.json": "d963eb0e14e4830eefa2f7e4f92e4f589f607227b093917ac887326eec82eb6a",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/wisdom-goal-grounds-checks/20261008T120426.039061Z/verification.json": "d963eb0e14e4830eefa2f7e4f92e4f589f607227b093917ac887326eec82eb6a",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/universal-ethics/generative-capacity/wisdom-goal-grounds/20261008T120426.039061Z/verification.json": "d963eb0e14e4830eefa2f7e4f92e4f589f607227b093917ac887326eec82eb6a",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/EXPLANATORY-FIRST-ORDER-WALL-INTEGRATION.md": "ec319e412ed69b42f998bd8344a8781b4fa05d50c38dafbcb33d926b3ca68fb0",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryFiniteLogic.lean": "7d64efd29e60a27e78f0589d1889e75fbac8bb4d0bd5c3408827233ddce37fdc",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryCardinalityWall.lean": "519527d787fdf7581712e943458ee20277d862cc5ec6ccba8b30ed71e7fe5da3",
@@ -8214,13 +8214,13 @@
     "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/check_compositional_transmission.py": "78cfb31f5f3ce0b1708b18c869d75c140cdd203f68e50b3050accf06243f13d7",
     "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/compositional-transmission-verification.json": "523492219e8c724fb9e16c165cdd94bf47d4b6d926ff316acd64a1ce3b734c59",
     "theories/meta-attractor/COMMON-ORGANIZATION.md": "5b6e24935a66a61e37ddcf0ba371716bf8c1584aaccc3b209f2ddcc09a61b9b5",
-    "_process/research/2026-10-05-generative-foundation-review/root-foundation/META-ATTRACTOR-RECONCILIATION.md": "4d67672ab7df1ee71c3cf111d46fb4999bc0fd8ba7e331ad09b75418aa670f03",
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/META-ATTRACTOR-RECONCILIATION.md": "caa433adf7d66250b08ad34306026ef7452d7ef7de39b05c565793c2817a62be",
     "experiments/market-generativity/meta-attractor/reconciliation-verification.json": "5f858f139cf6d0b8f95505617b6d8aebba75b97ca4ead19965b24dbdf6ca7207",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/WISDOM-FALLIBLE-JUDGMENT.md": "f5c69c32f6bcf032dae8149ea877ab136c8fc821c3572570a430d2e26ca68bf6",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/WisdomFallibleJudgment.lean": "3c04364b3c56f6157b5f9a822cf1a7853da8e0fcad0a79a3bd92184a791aaa3a",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/check_wisdom_fallible_judgment.py": "361785e6f177fc11b520a6633af3c53cbe4658cb39218abdda565845328595f5",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/wisdom-fallible-judgment-verification.json": "f8bd314268102eaa6026c4dccd65ca07a07d2ef1894bff1438034a8eb6c87d8b",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/wisdom-fallible-judgment-checks/20261008T122517.399770Z/receipt.json": "d7a472e1d2757c88c16c8678d1d35bfd40bd83aac62f5a8cc2246f471b8ecfa8",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/wisdom-fallible-judgment/20261008T122517.399770Z/receipt.json": "d7a472e1d2757c88c16c8678d1d35bfd40bd83aac62f5a8cc2246f471b8ecfa8",
     "_process/research/2026-10-05-generative-foundation-review/root-foundation/SITUATED-RECOVERY-EXPERIMENTAL-EVIDENCE.md": "6245b63214a3278422754d3a71faa6009591aa0d0c52487bb4fa8249d1083944",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/SITUATED-RECOVERY-EXPERIMENTAL-EVIDENCE.json": "f468cbc1e22d0782861cac71766e727436601828e9fe5434518baf93a1fe81fd",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/RELATIONAL-GROUNDING-INTEGRATION.md": "984896144a37c75461ab4d2c3103fa63ce41cf9801c6a010e3292cf4f00a4f7c",
@@ -8228,7 +8228,7 @@
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/RELATIONAL-GROUNDING-REVIEW.md": "8ecbd3cf9a6fbb3fb4df1409e47bc3a65f96a053c21a0d7122989c83c9b5b4a0",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/RELATIONAL-GROUNDING-ARGUMENT.md": "234a1025bf1e82dadf7030ac59bc5683b884945847cc1c63c107325a6d73c670",
     "sources/15-codex-theory-conversations/2026-10-08-monist-relational-ontology-first.md": "54a19521ba6c1345c86060b8379965c42da0429ad3015adc75f326510e98e5c1",
-    "_process/research/2026-10-05-generative-foundation-review/root-foundation/EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md": "a78b40420146e1035b468b39f60faf9ac2a768db1df8f63adcdf4b13a3dee56f",
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md": "df602a027a356ae65b41bd7a2ec33e2563b5a35dbc7533db56cd252c350af7c5",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningContexts.lean": "ce2396e989a8476f9c3871e825a723b378b8864a115d43f98d27b94af9f31cbd",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryContextualStructure.lean": "1b28083176e41d2e73b5e764b67e12503e693e22df3c40552b2e0f1a40e22571",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryHistoryInterfaces.lean": "dc86c689d1d5a07db6a198474fdd3b27c12e4081db5649da1d1888df69d9268c",
@@ -8269,7 +8269,7 @@
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/open-future-revision-verification.json": "8e672ea784ac96083e56f04bfc2c565e1440e89371013e204b639819a5f12877",
     "theories/becoming/results/records/open-form-realization-under-revision.json": "f5d01d2be1f72a790a8b0d19455c52380ea9b4c058e9bee100a73e3ab23e21e3",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/recurrent-assembly-verification/README.md": "0b5d8d8c5b5bbf9817520aa207ca1691ad48a24acf56eb44641994353112c760",
-    "theories/becoming/results/records/recurrent-chain-assembly.json": "f6afca3c294140414aa16ba97112bf6eb92bed74a8755645b5b0a4a2330f9fa9",
+    "theories/becoming/results/records/recurrent-chain-assembly.json": "fffcd8bce42fc5c4378076cc05865f235318d3e8ae16ab76a40e0f86ef0f26e4",
     "theories/becoming/results/records/classification-robust-generative-comparison.json": "2a4706a7c97e32d81e65ebbd4448c99e705257f74d4f5841c346afd93e351903",
     "theories/becoming/results/records/classification-robust-generative-comparison.md": "3fd43df73444ea5ccccc7005b2cd5b3cfeb8619c10732e1b7115be0c6fe942a9",
     "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/EncounterChoice.lean": "d84dc3dc2793dd3be45dabde2a242777da47d35394883e0ec04ce23658164d94",
@@ -8285,7 +8285,7 @@
     "experiments/market-generativity/formal/PartialRegimeTransition.lean": "2ae6d489b9692387cc7cedbc45eb62bfe70bb7de7a657b8eded3627b50f09092",
     "experiments/market-generativity/formal/partial-transition-verification.json": "5d0c86821db7fa30020a829b624b7ebde50f3127892816f8875031ea8fd8df8d",
     "experiments/market-generativity/formal/check_partial_transition.py": "0fbe5f8f29e1e76f9f4e42d3b09191b5631bf3dee49ea6f51b23ae75dfdf0882",
-    "_process/research/2026-10-05-generative-foundation-review/root-foundation/SCIENTIFIC-INQUIRY-CONDITIONS.md": "dc3a549bc748c5830c07fb370506dbd20f060b982a010fee238420f45e76b0ef",
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/SCIENTIFIC-INQUIRY-CONDITIONS.md": "d590cc7a847d13a097ea0dd3eb566c75127280f6003b984d236fbe4f651b717b",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/SCIENTIFIC-PHILOSOPHY-SOURCES.md": "85adae0cbe0da4364d73eedb00ea07c78d86924fdc07cc53863b42ff4e62ebf1",
     "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/ScientificInquiryNecessity.lean": "d46f15d2e512aca17541c493f224860ab4489f6da5ed8c1fd21bcd1b379e3c14",
     "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/check_scientific_inquiry_necessity.py": "9c56041847cd19af88a4f86de698e10fc7313dca078866f2cb99e00b7b9d1024",
@@ -8310,16 +8310,16 @@
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryGranularity.lean": "527e39410f2a75eac547216163b388f41b6e24c414315cf3d4728d0d88e0dd94",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryGranularityBoundary.lean": "e9609b527616c11ffa74b1fe2aec175ade80da79978d4e6346e5e20e193e89ec",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/check_explanatory_granularity.py": "e13f12d6254af96ed1799926d7419034cc184a82e07dfa1959ef30ae56953838",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-granularity-checks/20261008T181446.359434Z/receipt.json": "26ac4c6011432c220e356eaf77c89db6481f90330790ddafa775712528e86273",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/explanatory-granularity/20261008T181446.359434Z/receipt.json": "26ac4c6011432c220e356eaf77c89db6481f90330790ddafa775712528e86273",
     "theories/becoming/results/records/finite-granularity-question-recovery.json": "c278b416eda9780355157ba7d7981d217ad565fd9e2f978bb1c2353f18f2baaa",
     "theories/becoming/results/records/prefix-observation-loss.json": "4019f9cd1c528aa853f0fdeeae79f2d4a517500e1d945d58ac86992be1d31e5b",
     "theories/becoming/results/records/derived-history-law-exactness.json": "51ab2f7e3b72930d098123d517bbfe9673a1b478b890fca3994797d82265228c",
     "theories/becoming/history/BECOMING-FOUNDATION.md": "d629319ff3f1e3d0235e98ea3a3f962e824bd30d5e4519fe197c4eeec6552324",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/becoming-compatibility-verification.json": "e65455d516b7a25086c50adc4680e7204b0974d17fe3f5b6960b083870e264ae",
     "sources/15-codex-theory-conversations/2026-10-09-systems-subsystems-evolution.md": "ca84e13960e6127fe12fe5511afe33be91d65422a7c7a727169593e3e1c684da",
-    "_process/research/2026-10-05-generative-foundation-review/root-foundation/RELATIONAL-BECOMING-INTEGRATION.md": "ef73b555d35257c387de925b7712f9c96655a6ce8c5a1e6a92a9a8a275a2c9ab",
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/RELATIONAL-BECOMING-INTEGRATION.md": "705225e20095cbb53520079d71512f52e3a96c3281aeaf6f668c312ae21ca7ed",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/RelationalBecoming.lean": "8e7be2b1a9773e75c1f3a222b77d4ed39256cae98baf3eb5acb1894b7a199be7",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/relational-becoming-checks/20261008T181112.046979Z/verification.json": "e610e56b6768e4861f75137df9ccca198ec350765d512d5158083d170b891e7b",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/relational-becoming/20261008T181112.046979Z/verification.json": "e610e56b6768e4861f75137df9ccca198ec350765d512d5158083d170b891e7b",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/REGENERATIVE-POSSIBILITY-INTERFACE.md": "4946e23fad19116eabfd5ed4e2b6733e7736b165d383e817dbef3ce0ef5e170e",
     "theories/becoming/results/records/finite-joining-tree-lifting.json": "25f3e2c7613206d7457a763343d290253f3ddbb7397d649bfc6a3543128ce88f",
     "theories/becoming/results/records/functional-joining-common-structure.json": "b58ce24447e7eca9007e294c84f4a8eb95376f254821396e2bf2ef0496935330",
@@ -8330,7 +8330,7 @@
     "theories/becoming/results/records/retained-reference-joining-recovery.json": "7aebaca2067deb838cb5b9bb765df25b80156c5b447397cef44be9c4324ef905",
     "theories/becoming/results/records/unanchored-incidence-collapse.json": "716c9fcf1daed8285486ec486de2305008da941792f68603bc917ebe4d2f11b3",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/InferentialSubstitution.lean": "ae06bdfe05171b55c56b935c56499ea7e6c572c360d21aa0970c77b382ad4a0b",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/inferential-substitution-checks/20261008T181823.552825Z/receipt.json": "8b574d92284e38f21c192d0ce2258921ca0f5d42bee254af20db5d4525bb7811",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/inferential-substitution/20261008T181823.552825Z/receipt.json": "8b574d92284e38f21c192d0ce2258921ca0f5d42bee254af20db5d4525bb7811",
     "theories/becoming/results/records/binding-preserving-substitution.json": "fbf00ff151c0cebd468b7409e779521ee82f05270277b456bff6d9bd794fef64",
     "experiments/market-generativity/formal/FiniteSupportObstruction.lean": "4d5e2ef8cc147600698d945180d7f402a39d0072120723f8578deebaaaf3230a",
     "experiments/market-generativity/formal/finite-support-verification.json": "ebd25fd80d23ce9de8c12b18128c44c0630d1293cc69f8b11f1477048b24232b",
@@ -8347,10 +8347,10 @@
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/check_recoverable_control.py": "99bb5496244d7b79d5ecd0f2eca907e6375aa0563268868bb3b9a2d349f825c9",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/recoverable-control-verification.json": "10d57250f0263bffd2f32e71d30c54134d7053f601f5e8434ccf2ab54564658f",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/RECOVERABLE-CONTROL.md": "26c5845650116e2e28849f0355aed74687ef236916cac2dc410f7cddee17266f",
-    "theories/becoming/results/records/mediated-evidence-transport.json": "c4b7b40310ef3ad735470081833e7723f0e73e880b4f89ebe2109c091f304f82",
-    "theories/becoming/results/records/recoverable-mediated-change.json": "77e60951251ee208a5e2172e5140859c4066a2cef5368de16c8b633cb2d9fbe7",
+    "theories/becoming/results/records/mediated-evidence-transport.json": "25b0f9548a53f83f7981d00460cb151c6c0a4ebbfae05eba3f29397d6d81ba23",
+    "theories/becoming/results/records/recoverable-mediated-change.json": "2db00250a90f9cae8792bd0f9ae013d48c7087bac5b7506db0dd0e11a3c02082",
     "theories/becoming/results/records/recoverable-mediated-change.md": "9e6e96d0ef184b03039e8b41c24b69723e4d102fcff2d6a0c7cfc5438f5d6fc0",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/README.md": "846d28107ba6124859d911f99f714e5f3213872797528cf104c9b8afe9a8a454",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/README.md": "f078d1b4f958941b7b8dedb07c0ac1c09be2fb30df7bdaf5082ccacf9b0a943f",
     "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/HistoricalBinding.lean": "d9acb084e22fd2abb430b0ddf1591514ecdf69e8f3281eff8030d8273a7524bd",
     "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/historical-binding-verification.json": "096fedbaed6c761463fc77feef25016d18a56dc547aec74b525eda57bb9ba4f0",
     "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/check_historical_binding.py": "5d8b142d68883385b8eb8f701b614a81a4e3561172c8bf176a401bea98713bb6",
@@ -8361,14 +8361,14 @@
     "theories/becoming/results/records/historical-source-binding.md": "c6eda58e74222e3b5109c853f9e1d84c6c0b7303faa54846081008976e1db2bd",
     "theories/becoming/history/THEORY-OF-BECOMING.md": "10b5d1faa826473427818718e609cd5a7ccb253748ffa5154dd43b04d0577160",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/PORT-RENEWAL-LAW-CLOSURE.md": "8850662e88fde2e29e43016c2224677367f9596436f0b07658c065fff2c1978f",
-    "theories/becoming/results/records/joint-practice-forms-continuation.json": "93cb2575e1aed5e557803cfdfe6f38a57411c15970f6673293427d39b5e1816d",
+    "theories/becoming/results/records/joint-practice-forms-continuation.json": "8f7175eca9cffc2b4a653f71bda917a57e21bb137a9e87490a1f416fa4cdf488",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/joint-practice-continuation-verification/README.md": "8d734b6dbab0a741edb51ebd57f8f46858605241ad7d06e7f5384c4ccb2c5788",
     "sources/evolutionary-selection/organizational-inheritance/SYSTEMS-READING.md": "693686b4ae18f564ffa6c760703dfa91ce6b406ada4d1d7662104788acdb52cd",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryGuardedPrograms.lean": "95a0e0b420df43f5d98e182f9325d68078c23a6e01ceb6da4cd02ec6705a3b33",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryResiduals.lean": "56ee4da9d685171d035f4b8c86bc4042360025ccc58f6ef9e263390b48bd77bd",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryResumptionCases.lean": "139eb664804cabc291d9c961a6a421c5307b2be6206d35d4200fae4ef15cda38",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/check_explanatory_resumption.py": "606dbb8d8bac906cf4211e8fce59ecf0eea1be23b96e50e27554fb2afd17757c",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-resumption-checks/20261008T183544.703004Z/receipt.json": "48274e139ebf513fc435b9dc3433c04fc31aa9b032f5df951cb5d6e5881bc2cf",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/explanatory-resumption/20261008T183544.703004Z/receipt.json": "48274e139ebf513fc435b9dc3433c04fc31aa9b032f5df951cb5d6e5881bc2cf",
     "theories/becoming/results/records/guarded-program-question-recovery.json": "68aa1ade73febfd2d3a0e0f4cfe8fa86a272ec1755e01a30a712da208156cf6b",
     "theories/becoming/results/records/residual-continuation-correspondence.json": "4989161c00eb2baef14c2483e7d5ee3c5f861b4bab3fc83c6b3e8bcc60d8c832",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/structural-copying-verification/README.md": "accf8d1fbb9d0d8cb7db28d8bd223a07a623b4419d9d2ba3b4167f1a20835c2d",
@@ -8392,14 +8392,14 @@
     "theories/becoming/results/records/reserved-shutdown-during-recovery.json": "3ea033544bce2723a4662ed8602025856e68c43f4b6f8cc4964bd59b593fc800",
     "theories/becoming/results/records/reserved-shutdown-during-recovery.md": "534b6ac32eb903912b99a730da8d7902ec8eb0e6cd5e31ec346bf008086bb077",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/RelationalReduction.lean": "06894fa52b7758335ba720c8b51df037cd21286c4db1461fc28fb70699898a9b",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/relational-reduction-checks/20261008T185413.598553Z/verification.json": "6be2a6a159b4903f6495badde969dc1cb414b72e080ad1c66f1d4efb75ad0953",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/relational-reduction/20261008T185413.598553Z/verification.json": "6be2a6a159b4903f6495badde969dc1cb414b72e080ad1c66f1d4efb75ad0953",
     "sources/market-generativity/api-transition/README.md": "39e935ff5c9d4ee9f0f06949a57f9965e630f287a0f327cb487f895fd7835697",
     "sources/market-generativity/api-transition/manifest.json": "4a6090f630c67758c1cbe9f50e2b34a36b3117d4c426eec89142689ec9f486d1",
     "experiments/market-generativity/formation-correspondence/api-transition-source-checks.json": "cbf044e7780ca06c013baf2d88e2f21dff780b35a61a35183f5aee763fbd249f",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/copying-registration-verification/README.md": "dc738392a0c6e2c49bb860ec8d63eae56a82f7074f44abd106ef114397754d93",
     "theories/becoming/results/records/growth-constrained-fragmentation.json": "eb9308c9b2b8d8551633044f87fbb34dd303004834b1580b8e6299eb5ba195ce",
     "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/RenewalRecovery.lean": "693840cd3b0ff85e82cd093994e748255a2d407498cd89745a62ba3b9b70cfa3",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/renewal-recovery-checks/20261008T190800.542303Z/verification.json": "b01d0a46b0231f2316d658be5799d8aac67ec95d620d2398afcc0dce325a4f91",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/renewal-recovery/20261008T190800.542303Z/verification.json": "b01d0a46b0231f2316d658be5799d8aac67ec95d620d2398afcc0dce325a4f91",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/copying-correction-verification/README.md": "710639e71537d29525e526f60e389f99dc7761aadc5ea6d6bd53b20bc2eca4c7",
     "theories/becoming/results/records/formed-copying-correction.json": "d57b8d74e7a817dfd995450fa787c98127159f45ae9ab30dac85ba0afcfb9d68",
     "sources/evolutionary-selection/copying-correction/README.md": "8eff15156f6a32444ab9afcb073e8538ad941769b3221820fc76364718436267",
@@ -8414,55 +8414,55 @@
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/LEARNED-PROCEDURE-TRANSMISSION.md": "e11f4462141f3b0e48e9168e44dcbeba66bab4401261cabea20e8b5e4faa3024",
     "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/check_learned_procedure_transmission.py": "ee6c0e44fe414c5c2b2d0b2c48590bf6b2918585e933a6ee72e51a2b50aa030f",
     "experiments/integrated-correction/general-framework/generative-basis/lean/history/becoming/Becoming/Bridge.lean": "1c90a7f2788e21264c20a65e979ead06c0b3c5b4ce1d0b2831fe452f060eab36",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T102207.009826Z/verification.json": "b4b0d6b2ce654b05ee8b4731faee4f8332834ed22dac0de2adb9e6b1a1d14bb0",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T102207.009826Z/verification.json": "b4b0d6b2ce654b05ee8b4731faee4f8332834ed22dac0de2adb9e6b1a1d14bb0",
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Regrouping.lean": "db44669cad44018e864d9921184c7887303a4da5a473a81338c5a47cbe06de6f",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T104720.812252Z/verification.json": "f4eee5e5cdb9244b1ab905e51a67a1a2f1e5930b9f03cc8dfb3a0a5344e6a032",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T104720.812252Z/verification.json": "f4eee5e5cdb9244b1ab905e51a67a1a2f1e5930b9f03cc8dfb3a0a5344e6a032",
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FallibleInquiry.lean": "84ea8ff9ff91703d1b5e3f9d7cb064dc93481b0a9b732c35b0ede02ddfdbf5b9",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/fallible-inquiry-checks/20261013T110231.056199Z/verification.json": "66492a0e15e19fe0e2e02614a9097af23a201ab3a39b497777440a9faeddb3d6",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/fallible-inquiry/20261013T110231.056199Z/verification.json": "66492a0e15e19fe0e2e02614a9097af23a201ab3a39b497777440a9faeddb3d6",
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_fallible_inquiry.py": "0aa6cdbe96eeca37dc7e0c607702bd503e1143b9a804bad3a19b5abaf86a3d57",
     "theories/becoming/results/records/finite-fallible-inquiry-necessity.md": "5daa8963740dda5098a1f93ee1d9ba42118a1103d6424b13269c2a013b152b4f",
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Revision.lean": "364b4b03df4f7c539e5f56bb978962afab2d7797f481a057e136f4ca1e192caf",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/fallible-inquiry-checks/20261013T113924.930862Z/verification.json": "c9bdc73b20cd5ffb3b08f0b354dd5107205cb3ed2de8399ee91a7671cb9892e0",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/fallible-inquiry/20261013T113924.930862Z/verification.json": "c9bdc73b20cd5ffb3b08f0b354dd5107205cb3ed2de8399ee91a7671cb9892e0",
     "sources/15-codex-theory-conversations/2026-10-13-scientific-foundation-as-testable-hypothesis.md": "979077ca6c1b833c99ffe2bbc984a686ceb8be1970ecf754dee9c3f437c3a534",
     "theories/becoming/results/records/universal-practical-warrant.json": "5f2f034033c9853ea944fe3c657ba5a9822af839c4ecb5053c3f71b309e4558c",
     "sources/15-codex-theory-conversations/2026-10-13-universal-normative-grounding-focus.md": "cf6883462d6709528232cf5512bb9f649149aa0b2c5a930e091b851f4a6e4ab8",
     "_process/research/2026-10-05-generative-foundation-review/root-foundation/SCIENTIFIC-INQUIRY-EVIDENCE.md": "b24072f6b633e544a9d9bbfa9ee2064588b37fc86f418d6a50d7f5c5d97a3f61",
     "theories/becoming/results/records/consequence-revised-reference-plan.md": "78563f1380c32a81dd879cce311b090d020cc1a66d4a4d51e455ae2436da9720",
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReferencePlan.lean": "a3462e8741f4992b1056ae6a6a124603e0f9ebad899d6e2e1208a08a67326da1",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T120722.092811Z/verification.json": "cd9846eb8a2de8f5d9e88738de039b411d0b3cd30bc8b3c4da2fe99e2a843fdf",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T120722.092811Z/verification.json": "cd9846eb8a2de8f5d9e88738de039b411d0b3cd30bc8b3c4da2fe99e2a843fdf",
     "experiments/integrated-correction/general-framework/generative-basis/lean/history/becoming/Becoming/RepairComparison.lean": "c4ab73db434b95c6a49415326aca0670b55166e1735a2baa4ce83c6177f8ba8d",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T122128.341270Z/verification.json": "f30fd393a060e81fd5b19bb761a565eee3ba24ae4d765e051b75b0b99e4a85e9",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T122128.341270Z/verification.json": "f30fd393a060e81fd5b19bb761a565eee3ba24ae4d765e051b75b0b99e4a85e9",
     "sources/15-codex-theory-conversations/2026-10-13-nondual-normative-grounding-correction.md": "acf7ec065778fb7fae18e86a0c68b8ce1f6f12db6c6ae7810f6ebbc993d6ccb1",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T122414.398959Z/verification.json": "f3cd00d272dcaf69b53a64b189b1eb5cdb5c7672302643c581a5421de0d84db3",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T122414.398959Z/verification.json": "f3cd00d272dcaf69b53a64b189b1eb5cdb5c7672302643c581a5421de0d84db3",
     "sources/15-codex-theory-conversations/2026-10-13-one-theory-normativity-meta-attractor.md": "f12a4d5acc0570bb6be953e288b5ee0b2e3b45e244ae9388eaa1ba44b7442fdc",
     "sources/15-codex-theory-conversations/2026-10-13-wisdom-within-one-theory.md": "82bf0b36f70e39b3a4a5ac7bc1734010bca5b11f0dd26880467c34676c864ce2",
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RegroupingSelection.lean": "2ef4713ff88f5c3a153dadbe9d8ee76758a69812f37e301b2988e438f0df93de",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T125626.097616Z/verification.json": "80a4a7a093eff3dc2c77c70bb66d59e84b8db00ef465a805ac1465a8f889f21b",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T125626.097616Z/verification.json": "80a4a7a093eff3dc2c77c70bb66d59e84b8db00ef465a805ac1465a8f889f21b",
     "theories/becoming/results/records/timely-response-necessity.md": "464ab9501ff95347146392eeb423464dee808ace286abc52add00886aa221a0f",
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean": "247d0910222d42c9d23862f7828f1b966613e47e1552e40d419dfc9329008a1f",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T125224.520783Z/verification.json": "0205856745327282355991c56a883268ff603f0c980fb7f83a03ee3d0883faf4",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/fallible-inquiry-checks/20261013T125313.109762Z/verification.json": "27cf7417826cc785919b437d7e2708bd32672cd7ff84d57bf3cf477c0b8ce55e",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T125224.520783Z/verification.json": "0205856745327282355991c56a883268ff603f0c980fb7f83a03ee3d0883faf4",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/fallible-inquiry/20261013T125313.109762Z/verification.json": "27cf7417826cc785919b437d7e2708bd32672cd7ff84d57bf3cf477c0b8ce55e",
     "theories/becoming/results/records/recurring-reference-revision.md": "742bcd6b8c3bb52492a9a7c1374b8e4404f4d3ec8eff041bdbc6550d79223ac0",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T125907.288531Z/verification.json": "d153aa9fe9e0ea44fe32ffc8f4b17b61f549ccbf4958185bf9a6acb3be03e7dc",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T125907.288531Z/verification.json": "d153aa9fe9e0ea44fe32ffc8f4b17b61f549ccbf4958185bf9a6acb3be03e7dc",
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ContinuingRevision.lean": "76859d099381090ca6d3767d948cca91ac6d053667c94af995363eaeaacecf5a",
     "theories/meta-attractor/README.md": "3fdc218da45d1cb5ecff6ba160fbc6aa8e9566ac745c854d9bef207e6e0a1cfc",
     "_process/research/2026-10-05-generative-foundation-review/root-foundation/SCIENTIFIC-INQUIRY-DEMARCATION-REVIEW.json": "bc2795f8ab4262a541923667f401d48d84ea016893de2b549e3ece3fe3c235f1",
-    "theories/becoming/results/records/scientific-inquiry-foundation.json": "94d6e7e25ef70386ca944350201e36f8ed72104bae24f62ae857fc98f0607c28",
+    "theories/becoming/results/records/scientific-inquiry-foundation.json": "2798f2c21d01f6b4bfea8d0c2f576cd33db0d5b2bd5275c2b814dc50e3dfc65c",
     "theories/becoming/results/records/finite-fallible-inquiry-necessity.json": "8e63b51204497ba0ca2f1808b4e93e97cbd6e6e90e1fa24d2ce399d3f451f988",
-    "theories/becoming/results/records/timely-response-necessity.json": "d45451712844e41f176a9c148e47869b0ba8f1e62b19022ec39bf245aa30fec5",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T132140.261612Z/verification.json": "0455824c2a71bf51745e124004e1570d7bb620e8fded613b9a746c2ad1c86b00",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T125626.097616Z/Becoming.RegroupingSelection.lean": "7a8d9601f8c22864cffdc6cac474abf21a818c6589a9ebb6564ffc6ff5e186a1",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T131556.258659Z/verification.json": "2fcc5eb6da246749b076d5251708ece2e84d060d89bf2592fa9993b5f6e0649e",
+    "theories/becoming/results/records/timely-response-necessity.json": "85d22513226d7fbc2d881de6be976cdff77a188ad90e4f829ff8cb3a8e11b6b5",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T132140.261612Z/verification.json": "0455824c2a71bf51745e124004e1570d7bb620e8fded613b9a746c2ad1c86b00",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T125626.097616Z/Becoming.RegroupingSelection.lean": "7a8d9601f8c22864cffdc6cac474abf21a818c6589a9ebb6564ffc6ff5e186a1",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T131556.258659Z/verification.json": "2fcc5eb6da246749b076d5251708ece2e84d060d89bf2592fa9993b5f6e0649e",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/WHOLE-PROCESS-REALIZATION-ARGUMENT.md": "eb1e8c2739c6ab77454a4b0bc783b85d68c169839436f63dd11129c7070ab2dd",
     "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/MATHEMATICS-GROUNDING-RESOLUTION.md": "dd17a096576d981e06771c28757f7addd189f3c99b97ac0708a23d64b2a1de24",
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Relevance.lean": "e18ba1c238856a73be60ca86b178d6c1699d8be601f09b16391ddb81529bc946",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T094743.528770Z/verification.json": "48fd7efd02436ec3e2dfd904771bdf1a44f18edaeb55fcc23256e24523a59d19",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-joining-contexts-checks/20261008T124028.366028Z/receipt.json": "26402c57ca37b8f231da0f05e992c23835ee526ff387ee13a171983b16243e4a",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-joining-branches-checks/20261008T130611.816353Z/receipt.json": "ee0939ec4f4f14674312e91690ccd6bf9d436dca03b0d6664ec00c5fde832533",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T094743.528770Z/verification.json": "48fd7efd02436ec3e2dfd904771bdf1a44f18edaeb55fcc23256e24523a59d19",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/explanatory-joining-contexts/20261008T124028.366028Z/receipt.json": "26402c57ca37b8f231da0f05e992c23835ee526ff387ee13a171983b16243e4a",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/deeper/explanatory-joining-branches/20261008T130611.816353Z/receipt.json": "ee0939ec4f4f14674312e91690ccd6bf9d436dca03b0d6664ec00c5fde832533",
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Unfolding.lean": "40e3a36f79faf60560037490d9b849c89349ba9210c42d96fadcca0252004b7c",
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Histories.lean": "8c23a374071dcca7da22894475ddc902dcf8e89fdd5a936e5cfee6a79d49f8e9",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T145624.509021Z/verification.json": "56724d8ceb2dbe4bf3f4e292590ac7c8e5ee9401deca7c636e4b852e44ee6f82",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261013T132140.261612Z/Becoming.RegroupingSelection.lean": "77735599f724d9061a49cde83d08ffb32f5313d4c50698ad98c0b41756913df9",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T145624.509021Z/verification.json": "56724d8ceb2dbe4bf3f4e292590ac7c8e5ee9401deca7c636e4b852e44ee6f82",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261013T132140.261612Z/Becoming.RegroupingSelection.lean": "77735599f724d9061a49cde83d08ffb32f5313d4c50698ad98c0b41756913df9",
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Experiment.lean": "7634077005d8a36d9d0a9c0f85fc408aa7a13a97aa6db60b43a5c4c722086045",
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Mechanism.lean": "f67cb54e2bedbfae9997b9178832403ae85ec84f21dc92b8d6d2635af68e622a",
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Response.lean": "4cde6ed0d047d5bfbb031bed6c65ea04492d29327780a564eb9e68adfdffcaf8",

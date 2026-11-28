@@ -41,7 +41,7 @@
 
 Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261021T184941.328469Z): the 15 declarations Becoming.Optimum gained have empty axiom reports; the checker verifies core purity. Built and reviewed in one session; author review in study section 324; not independently reviewed by a person.
 
-Canonical source: [Becoming.Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T040548.209667Z/Becoming.Optimum.lean)
+Canonical source: [Becoming.Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261022T040548.209667Z/Becoming.Optimum.lean)
 
 <a id="next--下一步"></a>
 ## Next
@@ -61,11 +61,11 @@ The dynamic commons with linear payoffs (Levhari and Mirman 1980): with no limit
 - **formal-reuse**: [others-drawing-first-end-the-base](others-drawing-first-end-the-base.md). The law of what stands and the others drawing first are reused; the rule supplied there is derived for two drawers in turn.
   - Output: leftBy, frontier_ends_drawn_first.
   - Input: The others' rule as a best response.
-  - Preserved conditions: No capacity limiting a draw. [Becoming.Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T040548.209667Z/Becoming.Optimum.lean)
+  - Preserved conditions: No capacity limiting a draw. [Becoming.Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261022T040548.209667Z/Becoming.Optimum.lean)
 - **formal-reuse**: [horizon-optima-hold-the-greatest-renewal](horizon-optima-hold-the-greatest-renewal.md). The optimum alone under the gate, keeping the dweller, is the contrast.
   - Output: gated_alike.
   - Input: The witness in turn.
-  - Preserved conditions: The gate from the dweller's need. [Becoming.Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T040548.209667Z/Becoming.Optimum.lean)
+  - Preserved conditions: The gate from the dweller's need. [Becoming.Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261022T040548.209667Z/Becoming.Optimum.lean)
 - related, not a proved adapter: [several-optimizers-drain-by-their-joint-capacity](several-optimizers-drain-by-their-joint-capacity.md). At one step several optimizers at a mutual best response drain by their joint capacity; here over courses.
 - related, not a proved adapter: [revision-comes-to-drawing-everything](revision-comes-to-drawing-everything.md). Revising toward best responses, from any profile, drawers in turn come to drawing everything within 2N rounds.
 - related, not a proved adapter: [drawers-in-turn-within-capacities](drawers-in-turn-within-capacities.md). With capacities limiting a draw, each draws to capacity at the last step, and a limit on the other's draw can make restraint the best response.
@@ -78,14 +78,10 @@ The dynamic commons with linear payoffs (Levhari and Mirman 1980): with no limit
 
 | Role | Source | Declarations |
 |---|---|---|
-| provenance | [Becoming.Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T040548.209667Z/Becoming.Optimum.lean) | `Becoming.Optimum.Holding.gate`, `Becoming.Optimum.Holding.gated_alike`, `Becoming.Optimum.Holding.gated_in_turn`, `Becoming.Optimum.Holding.onSource`, `Becoming.Optimum.InTurn.BestAt`, `Becoming.Optimum.InTurn.Many.ends_at`, `Becoming.Optimum.InTurn.Many.perfect_ends`, `Becoming.Optimum.InTurn.Many.perfect_levels`, `Becoming.Optimum.InTurn.Many.step_ends`, `Becoming.Optimum.InTurn.Perfect`, `Becoming.Optimum.InTurn.firstDrawn`, `Becoming.Optimum.InTurn.levels`, `Becoming.Optimum.InTurn.next`, `Becoming.Optimum.InTurn.perfect_of_zero`, `Becoming.Optimum.InTurn.secondDrawn`, `Becoming.Optimum.InTurn.zero_of_le_sub`, `Becoming.Optimum.InTurn.zero_secondDrawn`, `Becoming.Optimum.Next.frontier_ends_drawn_first`, `Becoming.Optimum.Next.leftBy`, `Becoming.Optimum.OpenCourse`, `Becoming.Optimum.byDrawn`, `Becoming.Web.perfect_broken` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261021T184941.328469Z/verification.json) | — |
+| provenance | [Becoming.Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261022T040548.209667Z/Becoming.Optimum.lean) | `Becoming.Optimum.Holding.gate`, `Becoming.Optimum.Holding.gated_alike`, `Becoming.Optimum.Holding.gated_in_turn`, `Becoming.Optimum.Holding.onSource`, `Becoming.Optimum.InTurn.BestAt`, `Becoming.Optimum.InTurn.Many.ends_at`, `Becoming.Optimum.InTurn.Many.perfect_ends`, `Becoming.Optimum.InTurn.Many.perfect_levels`, `Becoming.Optimum.InTurn.Many.step_ends`, `Becoming.Optimum.InTurn.Perfect`, `Becoming.Optimum.InTurn.firstDrawn`, `Becoming.Optimum.InTurn.levels`, `Becoming.Optimum.InTurn.next`, `Becoming.Optimum.InTurn.perfect_of_zero`, `Becoming.Optimum.InTurn.secondDrawn`, `Becoming.Optimum.InTurn.zero_of_le_sub`, `Becoming.Optimum.InTurn.zero_secondDrawn`, `Becoming.Optimum.Next.frontier_ends_drawn_first`, `Becoming.Optimum.Next.leftBy`, `Becoming.Optimum.OpenCourse`, `Becoming.Optimum.byDrawn`, `Becoming.Web.perfect_broken` |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names sections [324](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/324.md), [326](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/326.md), [329](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/329.md), [332](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/332.md), [335](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/335.md) | — |
 | integration | [BECOMING-SIGNIFICANCE-REVIEW.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-SIGNIFICANCE-REVIEW.md) | — |
 | statement | [THE-THEORY-OF-BECOMING.md](../../history/THE-THEORY-OF-BECOMING.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261021T213117.130056Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261021T221434.504947Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T040548.209667Z/verification.json) | — |
 
 Aliases: `drawers in turn draw everything`, `the others' rule derived`, `轮流的抽取者全部抽取`
 

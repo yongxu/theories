@@ -74,17 +74,10 @@ Actual joint effects must remain covered by local laws; every subsequent observa
 | integration | [JOINT-CONTINUATION-INTEGRATION.md](../../../../_process/research/2026-10-05-generative-foundation-review/history/root-foundation/JOINT-CONTINUATION-INTEGRATION.md) | — |
 | provenance | [2026-10-08-result-centered-repository.md](../../../../sources/15-codex-theory-conversations/2026-10-08-result-centered-repository.md) | — |
 | proof | [Keeping.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean) | `Becoming.Viability.Plan`, `Becoming.Viability.Plan.Keeps`, `Becoming.Viability.Plan.zip`, `Becoming.Viability.jointSense`, `Becoming.Viability.Plan.Compatible`, `Becoming.Viability.Plan.zip_keeps`, `Becoming.Viability.Plan.compatible_of_zip_keeps` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261015T150956.178111Z/verification.json) | — |
 | proof | [ContinuationCorrespondence.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/ContinuationCorrespondence.lean) | `Becoming.ContinuationCorrespondence.toPlan`, `Becoming.ContinuationCorrespondence.toPlan_zip`, `Becoming.ContinuationCorrespondence.compatible_iff`, `Becoming.ContinuationCorrespondence.joint_plan_composition_by_core`, `Becoming.ContinuationCorrespondence.compatibility_necessary_by_core` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/continuation-correspondence-checks/20261015T151901.978501Z/verification.json) | — |
 | provenance | [check_continuation_correspondence.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/check_continuation_correspondence.py) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261018T062828.251326Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261018T235724.886433Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/continuation-correspondence-checks/20261020T161935.181496Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/continuation-correspondence-checks/20261031T132923.838546Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261101T112708.430596Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261121T212524.793950Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T212116.218407Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
+| receipt | [continuation-correspondence-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/continuation-correspondence-verification.json) | — |
 
 Aliases: `JointContinuation.joint_plan_composition`, `Becoming.Viability.Plan.zip_keeps`, `Becoming.Viability.Plan.compatible_of_zip_keeps`
 

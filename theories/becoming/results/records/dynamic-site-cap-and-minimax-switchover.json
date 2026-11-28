@@ -118,21 +118,21 @@
       ]
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T021500.926859Z/verification.json",
-      "role": "receipt",
-      "sha256": "a5408d1ab2c6797746a5b55f3c97473c54f02381a05613269078462ea3eca361",
-      "declarations": []
-    },
-    {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontiers-convergence-2026-11-25/f2-dynamic-site-cap/LEAN-VERIFICATION.md",
       "role": "review",
       "sha256": "b129961723403c7fa263c5aa1cfec5d46edfd1176fbfc7e42668485468409256"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "d7cec5c6878694a61b973047175fb7eaad1f8327085aac3a6f4fdc9df27e5f24",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DynamicSiteCapDiscovery.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T021500.926859Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.DynamicSiteCapDiscovery",
       "success_pointer": "/status",
       "success_value": "passed"

@@ -69,11 +69,10 @@ In a finite digraph every vertex reaches a sink strongly connected component, on
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [FlowCenters.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FlowCenters.lean) | `Becoming.Flow.covered_by_returning`, `Becoming.Flow.unrestricted_of_returning_standpointInvariant`, `Becoming.Flow.returning_influence_unrestricted_iff`, `Becoming.Flow.returning_influence_unrestricted_iff_invariant`, `Becoming.Flow.covering_of_acting`, `Becoming.Clearing.dweller_feeding_closed`, `Becoming.Clearing.clearer_beyond_returning_feeding` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261109T124151.227669Z/verification.json) | — |
 | review | [READER.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/za-g1-centers/READER.md) | — |
 | integration | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/za-g1-centers/NOTE.md) | — |
 | statement | [07-SIGNIFICANCE.md](../../chapters/07-SIGNIFICANCE.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261109T164551.067705Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `covering by the returning formations`, `由回返构成的覆盖`, `Becoming.Flow.covered_by_returning`, `Becoming.Flow.returning_influence_unrestricted_iff`
 

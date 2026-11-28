@@ -35,8 +35,11 @@ def main():
         fail.append('columns %s, expected %s' % (list(en[0].keys()), COLS))
     if len(en) != len(zh):
         fail.append('%d rows, the name table has %d' % (len(en), len(zh)))
-    receipt = args.receipt or max((PKG / 'becoming-checks').glob('*/verification.json'))
+    receipt = args.receipt or PKG / 'becoming-verification.json'
+    if args.receipt is None and not receipt.is_file():
+        receipt = max((PKG / 'becoming-checks').glob('*/verification.json'))
     rec = json.loads(receipt.read_text())
+    run = rec.get('utc') or receipt.parent.name
     decls = {d['name'] for m in rec['modules'] for d in m['declarations']}
     modules = {m['module'] for m in rec['modules']} | {d.rsplit('.', 1)[0] for d in decls}
     periphery = set()
@@ -63,7 +66,7 @@ def main():
         for a in [a.strip() for a in z['锚'].split('；') if a.strip() not in ('', '—')]:
             n_anchor += 1
             if not decl_ok(a):
-                fail.append('%s: anchor %s not in receipt %s' % (tag, a, receipt.parent.name))
+                fail.append('%s: anchor %s not in receipt %s' % (tag, a, run))
         for f_ in ('name_en', 'sense_en', 'not_carried_en'):
             if not (e.get(f_) or '').strip():
                 fail.append('%s: empty %s' % (tag, f_))
@@ -78,7 +81,7 @@ def main():
     for x in fail:
         print('FAIL', x)
     print('%d rows, %d distinct English names, %d anchors resolved against %s, %d names taken from the glossary; %s'
-          % (len(en), len(seen), n_anchor, receipt.parent.name, n_gloss, 'FAILED %d' % len(fail) if fail else 'ok'))
+          % (len(en), len(seen), n_anchor, run, n_gloss, 'FAILED %d' % len(fail) if fail else 'ok'))
     sys.exit(1 if fail else 0)
 
 

@@ -74,17 +74,10 @@ Fragments, joining and its questions interpret relations within the same activit
 |---|---|---|
 | provenance | [ExplanatoryJoiningBranches.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean) | `Generative.ExplanatoryJoiningBranches.questions_survive_encoding` |
 | proof | [JoiningCodes.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JoiningCodes.lean) | `Becoming.Joining.FiniteOutcomes.lifts_of_exact` |
-| receipt | [receipt.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/explanatory-joining-branches-checks/20261008T130611.816353Z/receipt.json) | — |
 | integration | [EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md) | — |
 | proof | [Joining.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Joining.lean) | `Becoming.Joining.holds_image_iff`, `Becoming.Joining`, `Becoming.Joining.image`, `Becoming.Joining.Lifts`, `Becoming.Joining.frame`, `Becoming.Joining.lifts_iff`, `Becoming.Joining.mapPartners`, `Becoming.Joining.FiniteOutcomes` |
 | provenance | [JoiningBridge.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/history/becoming/Becoming/JoiningBridge.lean) | `Becoming.Joining.ofQuestion`, `Becoming.Joining.toQuestion`, `Becoming.Joining.questions_survive_encoding_of_em` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261015T192014.437564Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261018T222948.779875Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T160413.543456Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T213206.644158Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T231053.882924Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261020T051144.879480Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `Generative.ExplanatoryJoiningBranches.questions_survive_encoding (retired module)`, `Becoming.Joining.questions_survive_encoding_of_em (retired module)`, `Becoming.Joining.holds_image_iff`
 

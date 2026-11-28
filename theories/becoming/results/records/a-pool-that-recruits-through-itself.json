@@ -156,11 +156,6 @@
       "sha256": "a9c556cf9a875397133c51264faa56b84756558c0ec2683363b62ad5b94d35cd"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T132056.171285Z/verification.json",
-      "role": "receipt",
-      "sha256": "765980088a75fd76884c5b8b9882714526ab907cf6416b81e18abe2f2fe3a684"
-    },
-    {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
       "role": "integration",
       "sha256": "8289d1696cd87a708c1dc0b4455fd32eefe6b5266afb97ae4764cb5522274093"
@@ -174,12 +169,18 @@
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/cr1-coupling-correspondence/CORRESPONDENCE.md",
       "role": "statement",
       "sha256": "71b2d6874b5e902707e8c6303586cb024c36e3fbafceb595f7939a9998df395f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "d7cec5c6878694a61b973047175fb7eaad1f8327085aac3a6f4fdc9df27e5f24",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolCourse.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T132056.171285Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.PoolCourse",
       "success_pointer": "/status",
       "success_value": "passed"

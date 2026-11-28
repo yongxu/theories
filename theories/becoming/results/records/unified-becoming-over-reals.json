@@ -181,21 +181,21 @@
       "sha256": "f5a9f7f941503d62fc11bb54b6987a2444c4680c2cce9c843ac9e9878fa86914"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/becoming-reals-checks/20261124T062021.570166Z/verification.json",
-      "role": "receipt",
-      "sha256": "fb757534396764b1b21be8eb1dda8668734a935c476c6f9b8d4f1384c50d2f92",
-      "declarations": []
-    },
-    {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u5-2026-11-24/NOTE.md",
       "role": "review",
       "sha256": "bc64b515ec14accc77e1b0c450a0614410eda3a008b157739c03d225c2596d11"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/becoming-reals-verification.json",
+      "role": "receipt",
+      "sha256": "d17c2d68b1c3587b70cf9a3c762efb8f45aebc177b08ad6470cf41eaf165e460",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/BecomingReals.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/becoming-reals-checks/20261124T062021.570166Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/becoming-reals-verification.json",
       "sha256_pointer": "/source_sha256/BecomingReals",
       "success_pointer": "/status",
       "success_value": "passed"

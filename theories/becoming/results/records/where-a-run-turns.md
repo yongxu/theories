@@ -74,13 +74,12 @@ Asked by dialectics' 物极必反 and 反者道之动, read as a turn: on a regi
 |---|---|---|
 | proof | [RunTurns.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RunTurns.lean) | `Becoming.RunTurns.turns_where_order_breaks`, `Becoming.RunTurns.turns_names_levels`, `Becoming.RunTurns.regime_turn_overcompensates`, `Becoming.RunTurns.orbit_twice`, `Becoming.RunTurns.step_after_twice`, `Becoming.RunTurns.reversing_period_two`, `Becoming.RunTurns.ThreeCycle.giving`, `Becoming.RunTurns.ThreeCycle.keeps`, `Becoming.RunTurns.ThreeCycle.cycle`, `Becoming.RunTurns.ThreeCycle.returns`, `Becoming.RunTurns.ThreeCycle.neither` |
 | proof | [BandRest.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BandRest.lean) | `Becoming.BandRest.keeps_one_way`, `Becoming.BandRest.rests_on_band` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T010039.815631Z/verification.json) | — |
 | provenance | [04-joint-reading.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/tm-traditions-onto-the-map/readings/04-joint-reading.md) | — |
 | provenance | [CY-RULE9.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/tm-traditions-onto-the-map/CY-RULE9.md) | — |
 | review | [cy-reader-1.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/tm-traditions-onto-the-map/cy-reader-1.md) | — |
 | review | [cy-reader-2.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/tm-traditions-onto-the-map/cy-reader-2.md) | — |
 | provenance | [2026-11-10-traditions-onto-the-map.md](../../../../sources/15-codex-theory-conversations/2026-11-10-traditions-onto-the-map.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `where a run turns`, `a turn is where the step breaks the order`, `运行何处转向`, `rest on a band`, `a step keeping a relation never turns a run starting in it`, `Becoming.BandRest.keeps_one_way`, `Becoming.RunTurns.turns_where_order_breaks`, `Becoming.RunTurns.regime_turn_overcompensates`, `Becoming.RunTurns.reversing_period_two`, `Becoming.BandRest.rests_on_band`
 

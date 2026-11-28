@@ -39,7 +39,7 @@
 
 Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261021T221434.504947Z): the 13 declarations Becoming.Optimum gained have empty axiom reports; the checker verifies core purity. Built and reviewed in one session; author review in study section 329; not independently reviewed by a person.
 
-Canonical source: [Becoming.Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T040548.209667Z/Becoming.Optimum.lean)
+Canonical source: [Becoming.Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261022T040548.209667Z/Becoming.Optimum.lean)
 
 <a id="next--下一步"></a>
 ## Next
@@ -59,19 +59,17 @@ The alternating-move dynamic commons depletes the stock at its subgame-perfect o
 - **formal-reuse**: [drawers-in-turn-draw-everything](drawers-in-turn-draw-everything.md). The profile, its draws and perfect profiles are reused; perfect within capacities with no floor is its perfect, and its open item on capacities is answered in part.
   - Output: Perfect, BestAt, perfect_ends, zero_of_le_sub, Web.perfect_broken.
   - Input: Drawers whose capacity limits a draw.
-  - Preserved conditions: Floors at each step and level. [Becoming.Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T040548.209667Z/Becoming.Optimum.lean)
+  - Preserved conditions: Floors at each step and level. [Becoming.Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261022T040548.209667Z/Becoming.Optimum.lean)
 
 <a id="sources--来源"></a>
 ### Sources
 
 | Role | Source | Declarations |
 |---|---|---|
-| provenance | [Becoming.Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T040548.209667Z/Becoming.Optimum.lean) | `Becoming.Optimum.Holding.doubling_capacity`, `Becoming.Optimum.Holding.keepsFirst`, `Becoming.Optimum.Holding.keepsFirst_best`, `Becoming.Optimum.Holding.keepsFirst_le`, `Becoming.Optimum.Holding.only_three`, `Becoming.Optimum.Holding.twice_sum`, `Becoming.Optimum.InTurn.BestAt`, `Becoming.Optimum.InTurn.BestWithin`, `Becoming.Optimum.InTurn.Many.perfect_ends`, `Becoming.Optimum.InTurn.Perfect`, `Becoming.Optimum.InTurn.PerfectWithin`, `Becoming.Optimum.InTurn.eq_of_sub_le_sub`, `Becoming.Optimum.InTurn.firstDrawn`, `Becoming.Optimum.InTurn.first_at_floor`, `Becoming.Optimum.InTurn.last_at_floor`, `Becoming.Optimum.InTurn.levels`, `Becoming.Optimum.InTurn.secondDrawn`, `Becoming.Optimum.InTurn.second_at_floor`, `Becoming.Optimum.InTurn.within_zero_iff`, `Becoming.Optimum.InTurn.zero_of_le_sub`, `Becoming.Optimum.sub_le_sub_left_of_le`, `Becoming.Web.perfect_broken` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261021T221434.504947Z/verification.json) | — |
+| provenance | [Becoming.Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261022T040548.209667Z/Becoming.Optimum.lean) | `Becoming.Optimum.Holding.doubling_capacity`, `Becoming.Optimum.Holding.keepsFirst`, `Becoming.Optimum.Holding.keepsFirst_best`, `Becoming.Optimum.Holding.keepsFirst_le`, `Becoming.Optimum.Holding.only_three`, `Becoming.Optimum.Holding.twice_sum`, `Becoming.Optimum.InTurn.BestAt`, `Becoming.Optimum.InTurn.BestWithin`, `Becoming.Optimum.InTurn.Many.perfect_ends`, `Becoming.Optimum.InTurn.Perfect`, `Becoming.Optimum.InTurn.PerfectWithin`, `Becoming.Optimum.InTurn.eq_of_sub_le_sub`, `Becoming.Optimum.InTurn.firstDrawn`, `Becoming.Optimum.InTurn.first_at_floor`, `Becoming.Optimum.InTurn.last_at_floor`, `Becoming.Optimum.InTurn.levels`, `Becoming.Optimum.InTurn.secondDrawn`, `Becoming.Optimum.InTurn.second_at_floor`, `Becoming.Optimum.InTurn.within_zero_iff`, `Becoming.Optimum.InTurn.zero_of_le_sub`, `Becoming.Optimum.sub_le_sub_left_of_le`, `Becoming.Web.perfect_broken` |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names sections [329](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/329.md), [335](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/335.md) | — |
 | integration | [BECOMING-SIGNIFICANCE-REVIEW.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-SIGNIFICANCE-REVIEW.md) | — |
 | statement | [THE-THEORY-OF-BECOMING.md](../../history/THE-THEORY-OF-BECOMING.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261022T040548.209667Z/verification.json) | — |
 
 Aliases: `drawers in turn within capacities`, `capacity limits a draw`, `容量内的轮流抽取者`
 

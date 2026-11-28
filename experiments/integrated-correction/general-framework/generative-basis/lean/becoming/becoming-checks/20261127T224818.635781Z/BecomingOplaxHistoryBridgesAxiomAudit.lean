@@ -1,8 +1,0 @@
-import Becoming.OplaxHistoryBridges
-#print axioms Becoming.OplaxHistory.exactAbsChainWithEnds
-#print axioms Becoming.OplaxHistory.exactAbsChainMap
-#print axioms Becoming.OplaxHistory.exactAbsChainMap_endpoints
-#print axioms Becoming.OplaxHistory.exactCausal_lifts_implies_chain_lift
-#print axioms Becoming.OplaxHistory.exactCausal_lifts_implies_chi_surjective
-#print axioms Becoming.OplaxHistory.causalGoodhart_chi_non_surjective
-#print axioms Becoming.OplaxHistory.reserve_disjoint_vs_serial_reconfig

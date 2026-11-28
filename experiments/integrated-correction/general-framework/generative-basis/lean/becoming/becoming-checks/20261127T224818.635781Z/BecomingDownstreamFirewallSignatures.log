@@ -1,7 +1,0 @@
-@Becoming.CausalConeDownstream.causal_cone_metaethical_firewall : ∀ {Pos F D : Type} (p : Pos) (f : F) (Law : D → Prop)
-  {d : D},
-  Law d →
-    (Becoming.Rival (Becoming.bounded Becoming.CausalConeDownstream.downstreamExcludedRegion) ∧
-        ¬Becoming.Unrestricted (Becoming.bounded Becoming.CausalConeDownstream.downstreamExcludedRegion)) ∧
-      (Becoming.Clearing.valuation.Held ∧ ¬Becoming.Clearing.valuation.Significant) ∧
-        ¬∀ (d' : D) (sig : Pos → Nat → F → Prop), Law d' → Becoming.Unrestricted sig

@@ -68,13 +68,9 @@ On a graded acyclic digraph, a vertex from which every vertex is reachable is th
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [ConditionInTime.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConditionInTime.lean) | `Becoming.Recurring.oneCenter_counts`, `Becoming.TwoSources.apart`, `Becoming.TwoSources.forward`, `Becoming.Web.continuationStep_returns_iff`, `Becoming.ownClosure_unrestricted_atReturning_acyclic_iff`, `Becoming.returnsAlong_iff_sink`, `Becoming.returnsAlong_of_sink`, `Becoming.«及则后»`, `Becoming.«后则无环»`, `Becoming.«独则同一中心»`, `Becoming.«续无外于后»`, `Becoming.«续无外则续无外于后»`, `Becoming.«续无外当且仅当后与独»` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261109T150154.198993Z/verification.json) | — |
 | integration | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/j3-condition-in-time/NOTE.md) | — |
 | statement | [07-SIGNIFICANCE.md](../../chapters/07-SIGNIFICANCE.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261109T164551.067705Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T144413.928617Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T150330.459906Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T172100.128611Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `what the one-center bound counts`, `单一中心之界所计为何`, `Becoming.«续无外当且仅当后与独»`, `Becoming.«续无外于后»`, `Becoming.returnsAlong_iff_sink`
 

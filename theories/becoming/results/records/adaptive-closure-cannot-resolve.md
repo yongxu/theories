@@ -65,9 +65,9 @@ Abstaining where the view does not settle the answer is the reject option (Chow 
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [NormativeActivity.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/NormativeActivity.lean) | `Generative.NormativeActivity.view`, `Generative.NormativeActivity.target`, `Generative.NormativeActivity.settled`, `Generative.NormativeActivity.changed`, `Generative.NormativeActivity.reachable_closed_disagreement`, `Generative.NormativeActivity.ClosedLocal`, `Generative.NormativeActivity.adapt`, `Generative.NormativeActivity.adaptive_closed_invariant`, `Generative.NormativeActivity.adaptive_closed_cannot_resolve`, `Generative.NormativeActivity.closed_continuations_remain_unresolved`, `Generative.NormativeActivity.closed_domain_not_resolving`, `Generative.NormativeActivity.sound_closed_answer_abstains`, `Generative.NormativeActivity.historical_truth_present_error`, `Generative.NormativeActivity.reopening_and_inspection_repair`, `Generative.NormativeActivity.reopening_without_inspection_does_not_repair`, `Generative.NormativeActivity.exhausted_reopening_does_not_repair` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/normative-activity-checks/20261007T204714.495458Z/verification.json) | — |
 | statement | [03-KNOWING.md](../../chapters/03-KNOWING.md) | — |
 | integration | [DEFECTS-FOUND.md](../../../../_process/research/2026-10-05-repository-reconciliation/architecture/DEFECTS-FOUND.md) | — |
+| receipt | [normative-activity-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/normative-activity-verification.json) | — |
 
 Aliases: `adaptive closure`, `适应性封闭`, `Generative.NormativeActivity.adaptive_closed_cannot_resolve`
 

@@ -63,17 +63,10 @@ Read with a class drawn by what a member intends, the agential self of the path:
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [GrammarPath.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarPath.lean) | `Becoming.CleanStep.Occ`, `Becoming.CleanStep.intended`, `Becoming.CleanStep.not_constant_to_end`, `Becoming.CleanStep.own`, `Becoming.CleanStep.own_class`, `Becoming.CleanStep.step`, `Becoming.FiniteWake.Occ`, `Becoming.FiniteWake.constant_to_end`, `Becoming.FiniteWake.line`, `Becoming.FiniteWake.not_constant`, `Becoming.FiniteWake.not_held`, `Becoming.FiniteWake.own`, `Becoming.FiniteWake.own_class`, `Becoming.FiniteWake.step`, `Becoming.FiniteWake.wake_follows`, `Becoming.«出类不随则不至终有常»`, `Becoming.«出类随线»`, `Becoming.«出类随行»` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261025T133822.941968Z/verification.json) | — |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names sections [407](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/407.md), [408](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/408.md), [411](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/411.md), [425](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/425.md) | — |
 | provenance | [PHILOSOPHY-ROUND-2.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/pf-path-and-crux/PHILOSOPHY-ROUND-2.md) | — |
 | statement | [07-SIGNIFICANCE.md](../../chapters/07-SIGNIFICANCE.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261025T140233.595881Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261025T160649.851818Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261027T133815.484194Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261029T184601.050950Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261031T202201.956842Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261112T175519.814370Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `What leaves a class follows its line`, `出类者随其线`, `Becoming.«出类随线»`, `Becoming.«出类随行»`
 

@@ -74,10 +74,9 @@ Reading (AI-written): formalizes why pure self-returning dynamics leave strictly
 | proof | [DownstreamFirewall.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DownstreamFirewall.lean) | `Becoming.CausalConeDownstream.causal_cone_metaethical_firewall` |
 | proof | [CausalConeScopeBridge.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalConeScopeBridge.lean) | `Becoming.CausalConeDownstream.commons_downstream_coupling`, `Becoming.CausalConeDownstream.mediated_gate_joins_reciprocal_stability`, `Becoming.CausalConeDownstream.uncoordCommonsWitness_downstream_collapses` |
 | proof | [StrainWorldConeBridge.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StrainWorldConeBridge.lean) | `Becoming.CausalConeDownstream.embedUnguided_roundTrip`, `Becoming.CausalConeDownstream.extractUnguided_roundTrip`, `Becoming.CausalConeDownstream.strainWorld_coneOrbit_eq_closedOrbit`, `Becoming.CausalConeDownstream.strainWorld_upOrbit_eq_closedOrbit` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261125T073030.514409Z/verification.json) | — |
 | review | [CONE-HANDOFF-NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/CONE-HANDOFF-NOTE.md) | — |
 | integration | [test_cone_handoff_tampers.py](../../../../experiments/hard-unknowns/test_cone_handoff_tampers.py) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T234731.448026Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `Becoming.CausalConeDownstream.universal_causal_cone_invariance`, `Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h`, `Becoming.CausalConeDownstream.causal_cone_metaethical_firewall`
 

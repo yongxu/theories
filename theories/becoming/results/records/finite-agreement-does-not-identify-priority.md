@@ -63,8 +63,8 @@ Decision theory: lexicographic orders and their approximation by weighted sums o
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [PracticalPriorityIdentification.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/PracticalPriorityIdentification.lean) | `PracticalPriorityIdentification.History`, `PracticalPriorityIdentification.LexLe`, `PracticalPriorityIdentification.score`, `PracticalPriorityIdentification.FiniteLe`, `PracticalPriorityIdentification.lex_refl`, `PracticalPriorityIdentification.lex_trans`, `PracticalPriorityIdentification.bounded_comparison_agreement`, `PracticalPriorityIdentification.secondaryBound`, `PracticalPriorityIdentification.member_bounded`, `PracticalPriorityIdentification.every_finite_sample_agrees`, `PracticalPriorityIdentification.no_fixed_finite_weight_is_lexical`, `PracticalPriorityIdentification.finite_agreement_without_global_identification`, `PracticalPriorityIdentification.outside_sample_reversal`, `PracticalPriorityIdentification.reversing_history_unobserved` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/priority-identification-checks/20261007T193051.511909Z/verification.json) | — |
 | statement | [07-SIGNIFICANCE.md](../../chapters/07-SIGNIFICANCE.md) | — |
+| receipt | [priority-identification-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/priority-identification-verification.json) | — |
 
 Aliases: `Finite agreement does not identify lexical priority`, `有限一致不识别词典式优先`, `PracticalPriorityIdentification.finite_agreement_without_global_identification`, `PracticalPriorityIdentification.no_fixed_finite_weight_is_lexical`
 

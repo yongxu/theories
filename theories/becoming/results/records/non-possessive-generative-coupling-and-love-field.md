@@ -87,7 +87,7 @@ Formalizes the structural grammar of non-possessive love (Ren's Love Field sourc
 | provenance | [test_love_field_lab.py](../../../../experiments/love-field-lab/test_love_field_lab.py) | — |
 | review | [RESULTS.md](../../../../experiments/love-field-lab/RESULTS.md) | — |
 | provenance | [2026-11-28-love-frontier-and-non-possessive-coupling.md](../../../../sources/15-codex-theory-conversations/2026-11-28-love-frontier-and-non-possessive-coupling.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-checks/20261127T234025.115856Z/verification.json) | — |
+| receipt | [generative-viability-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json) | — |
 
 Aliases: `GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent`, `GenerativeViability.duty_cycle_care_cone_viable_and_rescues`, `GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue`, `GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split`, `GenerativeViability.openInterface_preserves_internal_autonomy`, `GenerativeViability.assimilation_collapses_while_plurality_survives`, `GenerativeViability.indispensability_trap_vs_self_effacing_handoff`, `GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation`, `GenerativeViability.loveField_evaluative_firewall`, `GenerativeViability.l2_stochastic_care_field_capacity_iff`, `GenerativeViability.love_field_cross_layer_periodic_table`
 

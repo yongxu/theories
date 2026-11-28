@@ -118,7 +118,6 @@ A process is a labelled transition system, and its moves' relations are its labe
 | proof | [Experiment.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Experiment.lean) | — |
 | proof | [Recurrence.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean) | — |
 | proof | [Arising.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Arising.lean) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261029T142634.455566Z/verification.json) | — |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names sections [447](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/447.md), [455](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/455.md) | — |
 | integration | [DESIGN.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/process-representation/DESIGN.md) | — |
 | integration | [REVIEW-WRP.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/process-representation/REVIEW-WRP.md) | — |
@@ -126,12 +125,7 @@ A process is a labelled transition system, and its moves' relations are its labe
 | integration | [measure.json](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/process-representation/measure.json) | — |
 | integration | [signatures.json](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/process-representation/signatures.json) | — |
 | statement | [01-ROOT.md](../../chapters/01-ROOT.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261029T184601.050950Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261031T054654.692180Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261101T094230.205342Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261101T161537.177111Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261123T234229.023849Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `The processes' representation theorem`, `过程之表示定理`, `the model with the move inside`, `着在其内之模型`, `Becoming.renaming_of_withMove`, `Becoming.forall_steps_iff`, `Becoming.trace_iff_li`, `Becoming.yan_line_iff_dependentChoice`
 

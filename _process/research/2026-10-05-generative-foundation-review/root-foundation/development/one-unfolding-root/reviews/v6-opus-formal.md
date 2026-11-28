@@ -1,6 +1,6 @@
 # Review of PLAN.md v6: formal monism (Claude Opus 5.5 subagent, read-only)
 
-23 October 2026. Brief: [BRIEF.md](BRIEF.md), with the formal-design angle. Scratch Lean checks: [../review-checks/Root.lean](../review-checks/Root.lean), [../review-checks/HM.lean](../review-checks/HM.lean) (rechecked by the session: `one`, `Within.trans`, `within_stage`, `stable_closure`, `stable_not_closure`, `back_of_symm` have empty axiom reports; `HM.limit_gives_llpo` uses `propext` and `Quot.sound` from `omega`/`simp`, which do not prove LLPO). Text as returned.
+23 October 2026. Brief: [BRIEF.md](BRIEF.md), with the formal-design angle. Scratch Lean checks: [../review-checks/Root.lean](../review-scripts/Root.lean), [../review-checks/HM.lean](../review-scripts/HM.lean) (rechecked by the session: `one`, `Within.trans`, `within_stage`, `stable_closure`, `stable_not_closure`, `back_of_symm` have empty axiom reports; `HM.limit_gives_llpo` uses `propext` and `Quot.sound` from `omega`/`simp`, which do not prove LLPO). Text as returned.
 
 ---
 

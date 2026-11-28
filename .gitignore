@@ -25,3 +25,9 @@ node_modules/
 
 # Local-only project (gitlink without a remote; untracked 19 October 2026, R20)
 experiments/guardian-anarchy/
+
+# Disposable verification snapshot trees (Wave 3 migration; new runs default to
+# ~/.cache/becoming-lean/runs/ and are rejected from Git by artifacts_policy.py)
+*-checks/
+verification-history/
+verification-runs/

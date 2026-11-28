@@ -66,26 +66,11 @@ In the source model, each draw is the work an activity needs to stop without its
 | receipt | [correction-dependence-verification.json](../../../../experiments/market-generativity/meta-attractor/correction-dependence-verification.json) | — |
 | provenance | [2026-10-08-result-centered-repository.md](../../../../sources/15-codex-theory-conversations/2026-10-08-result-centered-repository.md) | — |
 | proof | [Weighted.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weighted.lean) | `Becoming.mass`, `Becoming.every_event_within_iff`, `Becoming.entries_within_not_together` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261015T192014.437564Z/verification.json) | — |
 | proof | [SharedStockInstances.lean](../../../../experiments/market-generativity/meta-attractor/SharedStockInstances.lean) | `SharedStockInstances.firstDraws`, `SharedStockInstances.selectedTotal_eq_mass`, `SharedStockInstances.total_eq_mass`, `SharedStockInstances.every_selection_within_iff_total_within`, `SharedStockInstances.each_within_alone_not_together` |
-| receipt | [verification.json](../../../../experiments/market-generativity/meta-attractor/shared-stock-instances-checks/20261015T151857.892080Z/verification.json) | — |
 | provenance | [check_shared_stock_instances.py](../../../../experiments/market-generativity/meta-attractor/check_shared_stock_instances.py) | — |
 | proof | [Courses.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Courses.lean) | `Becoming.Courses.supported_not_together`, `Becoming.Courses.twoDrawers` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261015T172257.067968Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261016T121942.514802Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261017T113233.209872Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261018T235724.886433Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T160413.543456Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T181519.226999Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T185632.962707Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T194851.524223Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T213206.644158Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261019T231053.882924Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261020T051144.879480Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/market-generativity/meta-attractor/shared-stock-instances-checks/20261020T161930.665727Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/market-generativity/meta-attractor/shared-stock-instances-checks/20261031T132907.790736Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261106T132906.779148Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261127T155643.471411Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
+| receipt | [shared-stock-instances-verification.json](../../../../experiments/market-generativity/meta-attractor/shared-stock-instances-verification.json) | — |
 
 Aliases: `CorrectionDependence.every_selection_within_iff_total_within`, `aggregate-exit-funding`, `Becoming.every_event_within_iff`, `Becoming.entries_within_not_together`, `Becoming.Courses.supported_not_together`
 

@@ -1,2 +1,0 @@
-import ConstructiveSynthesis
-#check @ConstructiveSynthesis.constructive_synthesis_master_theorem

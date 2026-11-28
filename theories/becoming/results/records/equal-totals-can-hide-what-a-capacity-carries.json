@@ -135,12 +135,6 @@
       ]
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/organized-scale-checks/20261007T222003.863783Z/receipt.json",
-      "role": "receipt",
-      "sha256": "97e920eef0c368987a3c00a26474382ec7ecd6208c292dfbfb6979ae572f2134",
-      "declarations": []
-    },
-    {
       "path": "theories/becoming/chapters/04-LIFE.md",
       "role": "statement",
       "sha256": "592d3ac59d2fc80689c76382d7171ef21dc3c07cacaed72502f50122f1915813",
@@ -151,12 +145,18 @@
       "role": "integration",
       "sha256": "8deed694601b5f91447e262d6e34035b56e328d2d47f8d6490bad0c2cc980d0c",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/organized-scale-verification.json",
+      "role": "receipt",
+      "sha256": "97e920eef0c368987a3c00a26474382ec7ecd6208c292dfbfb6979ae572f2134",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/OrganizedScaleLoop.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/organized-scale-checks/20261007T222003.863783Z/receipt.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/organized-scale-verification.json",
       "sha256_pointer": "/modules/4/source_sha256",
       "success_pointer": "/status",
       "success_value": "passed"

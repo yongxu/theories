@@ -91,14 +91,11 @@ Reading (the AI's, from its knowledge): a selection read off the bearer's contin
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [BeyondCoupling.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BeyondCoupling.lean) | `Becoming.ActReadsWithin`, `Becoming.Clearing.DwellerKept`, `Becoming.Clearing.counting`, `Becoming.Clearing.countingLevel`, `Becoming.Clearing.counting_dweller_unselected`, `Becoming.Diversion.counting`, `Becoming.Diversion.countingLevel`, `Becoming.Diversion.counting_selected_against`, `Becoming.Flow.returning_pool_covers`, `Becoming.Flow.returning_pool_covers_either`, `Becoming.Web.ReadOffContinuations`, `Becoming.Web.ReadOffContinuations.couplings`, `Becoming.Web.ReadOffCouplings`, `Becoming.Web.ReadOffCouplings.mono`, `Becoming.Web.SelectsThrough.readOffCouplings`, `Becoming.Web.SelectsThroughAll.readOffCouplings`, `Becoming.Web.readOffCouplings_alike_of_steps`, `Becoming.Web.readOffCouplings_thresholdOnly_iff`, `Becoming.act_courses_unselected_throughout`, `Becoming.not_tracks_of_alike`, `Becoming.significance_courses_unselected` |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261109T133249.498674Z/verification.json) | — |
 | integration | [NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/zb-beyond-coupling/NOTE.md) | — |
 | review | [READER.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/zb-beyond-coupling/READER.md) | — |
 | statement | [07-SIGNIFICANCE.md](../../chapters/07-SIGNIFICANCE.md) | — |
 | provenance | [2026-11-09-route-b-ethics-forms.md](../../../../sources/15-codex-theory-conversations/2026-11-09-route-b-ethics-forms.md) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T144413.928617Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T150330.459906Z/verification.json) | — |
-| receipt | [verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-checks/20261110T172100.128611Z/verification.json) | — |
+| receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `selection read off a continuation`, `no selection read off a continuation selects beyond the coupling`, `读自延续的选择`, `Becoming.act_courses_unselected_throughout`, `Becoming.significance_courses_unselected`, `Becoming.Web.ReadOffContinuations`
 

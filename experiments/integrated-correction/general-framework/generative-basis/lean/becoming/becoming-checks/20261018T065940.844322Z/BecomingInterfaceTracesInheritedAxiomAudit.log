@@ -1,4 +1,0 @@
-'Becoming.InterfaceTracesInherited.false_iff_not' does not depend on any axioms
-'Becoming.InterfaceTracesInherited.selected_iff_completes' depends on axioms: [propext, Quot.sound]
-'Becoming.InterfaceTracesInherited.none_selected_iff' depends on axioms: [propext, Quot.sound]
-'Becoming.InterfaceTracesInherited.selected_completes' depends on axioms: [propext, Quot.sound]

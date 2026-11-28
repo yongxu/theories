@@ -206,11 +206,6 @@
       "sha256": "f1305abe3b8cf360b2ca0f05fb022f29d925838c3e8f77004a5ff8d9bac0fa57"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/slowing-down-checks/20261123T213101.896904Z/verification.json",
-      "role": "receipt",
-      "sha256": "b3dd38739afb8f8ccc466c3d91f917b235514bfcf4df8499a9917c6d0a66de87"
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/check_slowing_down.py",
       "role": "integration",
       "sha256": "42849d0ae9b82baf8e757371ab20e0b9dd705a0150d372ed46abe3e236bfddc1"
@@ -218,18 +213,24 @@
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
       "role": "integration",
-      "sha256": "e5f1e8b42c4c1e736b65875297cb764004d0ecab1e27a893e5c3f21cc2fb4929"
+      "sha256": "e79c8a6f7d26927eaf300c3ce7a673f6ade9ed6b099298791ce1166c67426c77"
     },
     {
       "path": "theories/becoming/history/THE-THEORY-OF-BECOMING.md",
       "role": "statement",
       "sha256": "e9c7cf980a8ec9c0e6cbf83a838853a8deac0225d2dfaa9fabe286ba4399ee39"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/slowing-down-verification.json",
+      "role": "receipt",
+      "sha256": "992837cccf79ac33d12577af47b5bec1c19befc595756e1f1a0b62465e3f91ff",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/SlowingDown.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/slowing-down-checks/20261123T213101.896904Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/slowing-down-verification.json",
       "sha256_pointer": "/source_sha256/SlowingDown",
       "success_pointer": "/status",
       "success_value": "passed"
