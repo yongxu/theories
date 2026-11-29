@@ -96,14 +96,6 @@ FORBIDDEN_ZERO_AXIOM_PREFIXES = (
     "GenerativeViability",
     "ScaleIrreducibility",
 )
-PACKAGE_ROOTS = (
-    ("ConstructiveSynthesis", HERE),
-    ("OperationalSpace", LEAN_ROOT / "operational-space"),
-    ("QuantumOperatorLayer", LEAN_ROOT / "quantum-operator-layer"),
-    ("GenerativeViability", LEAN_ROOT / "generative-viability"),
-    ("ScaleIrreducibility", LEAN_ROOT / "scale-irreducibility"),
-    ("UniversalKernel", LEAN_ROOT / "universal-kernel"),
-)
 
 RECEIPT = HERE / "constructive-synthesis-verification.json"
 RETAINED = HERE / "constructive-synthesis-checks"
@@ -160,37 +152,10 @@ def require(cond: bool, msg: object) -> None:
         raise RuntimeError(f"VERIFICATION FAILURE: {msg}")
 
 
-def _register_package(index: dict[str, list[Path]], pkg_name: str, pkg_root: Path) -> None:
-    """Register `<pkg_name>` and all dotted `<pkg_name>.*` Lean modules under `pkg_root`."""
-    if not pkg_root.is_dir():
-        return
-    root_file = pkg_root / f"{pkg_name}.lean"
-    if root_file.is_file():
-        index[pkg_name] = [root_file]
-    sub_dir = pkg_root / pkg_name
-    if not sub_dir.is_dir():
-        return
-    for walk_root, dirs, files in os.walk(sub_dir):
-        walk_path = Path(walk_root)
-        dirs[:] = sorted(
-            d for d in dirs
-            if not d.startswith(".") and d != "__pycache__" and not core.ARCHIVE.search(d)
-        )
-        for fname in sorted(files):
-            if not fname.endswith(".lean"):
-                continue
-            fpath = walk_path / fname
-            mod = ".".join(fpath.relative_to(pkg_root).with_suffix("").parts)
-            index[mod] = [fpath]
-
-
 def module_index(require_all_constructive: bool = True) -> dict[str, list[Path]]:
-    """Combine `lean/` module index with explicit package paths for `ConstructiveSynthesis.*`,
-    `OperationalSpace.*`, `QuantumOperatorLayer.*`, `GenerativeViability.*`,
-    `ScaleIrreducibility.*`, and `UniversalKernel.*`."""
+    """The `lean/` module index, which names `ConstructiveSynthesis.*` and the other periphery packages by
+    their dotted names; with `require_all`, each listed module resolves to its one file."""
     index = core.module_index()
-    for pkg_name, pkg_root in PACKAGE_ROOTS:
-        _register_package(index, pkg_name, pkg_root)
     if require_all_constructive:
         for mod in CONSTRUCTIVE_MODULES:
             expected = HERE / (mod.replace(".", "/") + ".lean")
@@ -198,7 +163,7 @@ def module_index(require_all_constructive: bool = True) -> dict[str, list[Path]]
                 expected.is_file(),
                 ("Missing ConstructiveSynthesis module file", mod, str(expected)),
             )
-            index[mod] = [expected]
+            require(index.get(mod) == [expected], ("ConstructiveSynthesis module not resolved to its one file", mod, [str(p) for p in index.get(mod, [])]))
     return index
 
 

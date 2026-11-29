@@ -450,27 +450,27 @@ def resolve_lean_binary() -> Path:
 
 
 def module_index() -> dict[str, list[Path]]:
-    """Combine `lean/` module index with `QuantumOperatorLayer`, `OperationalSpace`, `UniversalKernel`, and `GenerativeViability` modules."""
+    """The `lean/` module index; each listed `QuantumOperatorLayer`, `OperationalSpace`, `UniversalKernel` and `GenerativeViability` module resolves to its one file."""
     index = core.module_index()
     qol_root = LEAN_ROOT / "quantum-operator-layer"
     for mod in QUANTUM_MODULES:
         path = qol_root / (mod.replace(".", "/") + ".lean")
         require(path.is_file(), ("Missing QuantumOperatorLayer module file", str(path)))
-        index[mod] = [path]
+        require(index.get(mod) == [path], ("QuantumOperatorLayer module not resolved to its one file", mod, [str(p) for p in index.get(mod, [])]))
     os_root = LEAN_ROOT / "operational-space"
     for mod in OPERATIONAL_SPACE_MODULES:
         path = os_root / (mod.replace(".", "/") + ".lean")
         require(path.is_file(), ("Missing OperationalSpace module file", str(path)))
-        index[mod] = [path]
+        require(index.get(mod) == [path], ("OperationalSpace module not resolved to its one file", mod, [str(p) for p in index.get(mod, [])]))
     uk_root = LEAN_ROOT / "universal-kernel"
     for mod in UNIVERSAL_MODULES:
         path = uk_root / (mod.replace(".", "/") + ".lean")
         require(path.is_file(), ("Missing UniversalKernel module file", str(path)))
-        index[mod] = [path]
+        require(index.get(mod) == [path], ("UniversalKernel module not resolved to its one file", mod, [str(p) for p in index.get(mod, [])]))
     for mod in PACKAGE_MODULES:
         path = HERE / (mod.replace(".", "/") + ".lean")
         require(path.is_file(), ("Missing GenerativeViability module file", str(path)))
-        index[mod] = [path]
+        require(index.get(mod) == [path], ("GenerativeViability module not resolved to its one file", mod, [str(p) for p in index.get(mod, [])]))
     return index
 
 

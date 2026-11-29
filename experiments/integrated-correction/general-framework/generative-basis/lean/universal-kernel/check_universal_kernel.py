@@ -162,20 +162,20 @@ def code_only(source: str) -> str:
 
 
 def module_index() -> dict[str, list[Path]]:
-    """Combine `lean/` module index with explicit `UniversalKernel.*`, `QuantumOperatorLayer.*`, and `OperationalSpace.*` paths."""
+    """The `lean/` module index; each listed `UniversalKernel.*`, `QuantumOperatorLayer.*` and `OperationalSpace.*` module resolves to its one file."""
     index = core.module_index()
     for mod in UNIVERSAL_MODULES:
         path = HERE / (mod.replace(".", "/") + ".lean")
         require(path.is_file(), ("Missing UniversalKernel module file", str(path)))
-        index[mod] = [path]
+        require(index.get(mod) == [path], ("UniversalKernel module not resolved to its one file", mod, [str(p) for p in index.get(mod, [])]))
     for mod in QOL_MODULES:
         path = QOL_ROOT / (mod.replace(".", "/") + ".lean")
         require(path.is_file(), ("Missing QuantumOperatorLayer module file", str(path)))
-        index[mod] = [path]
+        require(index.get(mod) == [path], ("QuantumOperatorLayer module not resolved to its one file", mod, [str(p) for p in index.get(mod, [])]))
     for mod in OPERATIONAL_SPACE_MODULES:
         path = OPERATIONAL_SPACE_ROOT / (mod.replace(".", "/") + ".lean")
         require(path.is_file(), ("Missing OperationalSpace module file", str(path)))
-        index[mod] = [path]
+        require(index.get(mod) == [path], ("OperationalSpace module not resolved to its one file", mod, [str(p) for p in index.get(mod, [])]))
     return index
 
 

@@ -205,26 +205,8 @@ def mathlib_paths(
 
 
 def build_module_index() -> dict[str, list[Path]]:
-    index = core.module_index()
-    package_roots = (
-        LEAN_ROOT / "operational-space",
-        LEAN_ROOT / "universal-kernel",
-        LEAN_ROOT / "quantum-operator-layer",
-        LEAN_ROOT / "generative-viability",
-        LEAN_ROOT / "scale-irreducibility",
-        (LEAN_ROOT.parent.parent.parent.parent / "shared-encounter" / "lean").resolve(),
-        PACKAGE_DIR,
-    )
-    for pkg_root in package_roots:
-        if not pkg_root.is_dir():
-            continue
-        for p in sorted(pkg_root.rglob("*.lean")):
-            rel = p.relative_to(pkg_root)
-            if any(part.startswith(".") or part.endswith("-checks") for part in rel.parts):
-                continue
-            mod_name = ".".join(rel.with_suffix("").parts)
-            index[mod_name] = [p]
-    return index
+    """The `lean/` module index, which names every periphery package's modules by their dotted names."""
+    return core.module_index()
 
 
 def resolve_closure(index: dict[str, list[Path]], target: str) -> tuple[list[str], list[str]]:

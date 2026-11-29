@@ -245,12 +245,12 @@ def resolve_lean_binary() -> Path:
 
 
 def module_index() -> dict[str, list[Path]]:
-    """Combine `lean/` module index with explicit Layer 3 `QuantumOperatorLayer` module paths."""
+    """The `lean/` module index; each listed Layer 3 `QuantumOperatorLayer` module resolves to its one file."""
     index = core.module_index()
     for mod in LAYER3_MODULES:
         path = HERE / (mod.replace(".", "/") + ".lean")
         require(path.is_file(), ("Missing Layer 3 module file", str(path)))
-        index[mod] = [path]
+        require(index.get(mod) == [path], ("Layer 3 module not resolved to its one file", mod, [str(p) for p in index.get(mod, [])]))
     return index
 
 

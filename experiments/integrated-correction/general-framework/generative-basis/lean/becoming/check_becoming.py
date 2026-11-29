@@ -4332,7 +4332,7 @@ def module_index():
             name = ".".join(path.relative_to(HERE).with_suffix("").parts) if HERE in path.parents else path.stem
             index.setdefault(name, []).append(path)
             if HERE not in path.parents:
-                for package in path.relative_to(LEAN_ROOT).parents:
+                for package in reversed(path.relative_to(LEAN_ROOT).parents):
                     folder = LEAN_ROOT / package
                     if package.name and folder.with_suffix(".lean").is_file():
                         dotted = ".".join(path.relative_to(folder.parent).with_suffix("").parts)
