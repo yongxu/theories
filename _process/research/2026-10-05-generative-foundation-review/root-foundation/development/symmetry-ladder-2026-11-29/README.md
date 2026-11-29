@@ -2,6 +2,8 @@
 
 *AI-written, 29 November 2026. Nothing here is landed, registered or counted on any front.*
 
+**Start with [FRONT.md](FRONT.md)** (30 November, about 12 minutes): the question, the answer, seven findings, what is known and what is ours, and where the line ends; every proved claim is listed in [INDEX.md](INDEX.md). It was read by four readers (`review/READ-7-*.md`, `review/READ-8-final.md`) and corrected. [NOTE.md](NOTE.md) is the earlier, longer page, kept as history.
+
 - [NOTE.md](NOTE.md): the page for Ren's read. What was found, the ladder as an arrangement, the five tests and their outcomes, what is weak, what waits.
 - [HIS-WORDS.md](HIS-WORDS.md): Ren's eight messages of the session, verbatim, for the coordinator to file.
 - [BRIEF.md](BRIEF.md): the brief the five implementer lanes worked from.
