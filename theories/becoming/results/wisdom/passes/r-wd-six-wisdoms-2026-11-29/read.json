@@ -3,11 +3,11 @@
   "reader": "Codex astra (high effort), for row WD; checked by the row's session",
   "date": "2026-11-29",
   "scope": "Sayings of row WD's six wisdoms (ruin and time, judging together, reversal, measure, repair, passing on): row WT's 34 hand-off passages, the Chinese sayings the domains were named by, and quoted claims in the crosswalk entries for these domains.",
-  "method": "Each Chinese saying searched by exact characters in sources/; stored where found (path and sha256), cited with work and locator otherwise; texts in copyright withheld with edition and locator; row WT's sayings cited by WT's ids, not copied; validated with row WS's validator against WT's folder.",
+  "method": "Each Chinese saying searched by exact characters in sources/; stored where found (path and sha256), cited with work and locator otherwise; texts in copyright withheld with edition and locator; row WT's sayings cited by WT's ids, not copied; validated with row WS's validator against WT's folder. Revised 30 Nov at the blind second read of 27 sampled links (r-ws-second-reader-2026-11-30): the reader's relation and reason are taken on the 18 links it changed, where the saying meets part of the law and asks for more than the law carries (a duty, a design demand, a ground), read as divergence, and two the other way; the 95 sayings from the project's own corpus (theories/ and sources/) were wrongly marked withheld for copyright and now carry their text verbatim from their files. The 172 unsampled links keep their relations until row WS writes the line between scope and divergence; they are then re-read under it and a fresh sample is drawn.",
   "absent": [
     "an independent dated source for 'never stake what you cannot lose' (recalled, owed)",
-    "a stored original of Seneca's De Clementia (cited through row WT's saying)",
-    "a record id for Generative.CompositionalTransmission (no standalone record)"
+    "a record id for Generative.CompositionalTransmission (no standalone record)",
+    "the text of Quaker faith & practice 3.06 (in copyright; withheld, so the second reader could not judge its link)"
   ],
   "summary": {
     "en": "117 sayings of this row in 4 languages and 7 system roots, 199 links to the six wisdoms with their cases' record ids, 7 terms keyed by headword; 78 links cite row WT's sayings.",
