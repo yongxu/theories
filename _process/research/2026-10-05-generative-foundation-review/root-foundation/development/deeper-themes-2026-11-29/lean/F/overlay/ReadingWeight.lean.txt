@@ -1,0 +1,116 @@
+import Becoming.ReadingAge
+
+/-! # Mean age and the sharp error of weighted readings
+
+The finite sums compare errors before division by total weight.
+They also apply when the total weight is zero. -/
+
+namespace Becoming
+namespace ReadingWeight
+
+/-- For any finite list of readings dated no later than the present, with natural
+weights and values `base + d * date`, the weighted sum falls short of the
+present value times total weight by exactly `d` times the weighted sum of ages. -/
+theorem lag_eq_weighted_age {α : Type} {now : Nat} (samples : List α)
+    (date : α → Fin (now + 1)) (weight : α → Nat) (base d : Nat) :
+    total samples (fun a => (base + d * (date a).val) * weight a) +
+      d * total samples (fun a => (now - (date a).val) * weight a) =
+      (base + d * now) * total samples weight := by
+  rw [← total_mul, ← total_add, ← total_mul]
+  apply total_congr
+  intro a
+  have before : (date a).val ≤ now := Nat.le_of_lt_succ (date a).isLt
+  rw [← mul_assoc_nat, ← add_mul_split, Nat.add_assoc, ← Nat.mul_add,
+    add_sub_of_le before]
+
+/-- On the globally admissible course rising by `d` from zero, the absolute
+error numerator equals `d` times weighted age for every list of past readings. -/
+theorem ramp_gap_eq_weighted_age {α : Type} {now : Nat} (samples : List α)
+    (date : α → Fin (now + 1)) (weight : α → Nat) (d : Nat) :
+    gap (total samples (fun a => d * (date a).val * weight a))
+      (d * now * total samples weight) =
+      d * total samples (fun a => (now - (date a).val) * weight a) := by
+  have attains := lag_eq_weighted_age samples date weight 0 d
+  have values := total_congr (fun a => congrArg (· * weight a) (Nat.zero_add (d * (date a).val))) samples
+  rw [values, Nat.zero_add] at attains
+  rw [← attains, gap_comm, gap_add_self]
+
+/-- A scaled error margin holds for every natural course moving at most d at
+each step through the present exactly when it covers d times the weighted age
+of the listed readings. A course rising by d every step attains that bound. -/
+theorem tracks_all_courses_iff {α : Type} {now : Nat} (samples : List α)
+    (date : α → Fin (now + 1)) (weight : α → Nat) (d margin : Nat) :
+    (∀ x : Nat → Nat, (∀ t, t < now → gap (x t) (x (t + 1)) ≤ d) →
+      gap (total samples (fun a => x (date a).val * weight a))
+        (x now * total samples weight) ≤ margin) ↔
+      d * total samples (fun a => (now - (date a).val) * weight a) ≤ margin := by
+  constructor
+  · intro allCourses
+    have ramp := allCourses (fun t => d * t) fun t _ =>
+      Nat.le_of_eq ((gap_comm _ _).trans (gap_add_self (d * t) d))
+    exact Nat.le_trans (Nat.le_of_eq (ramp_gap_eq_weighted_age samples date weight d).symm) ramp
+  · intro bound x step
+    have one (a : α) :
+        gap (x (date a).val * weight a) (x now * weight a) ≤
+          d * ((now - (date a).val) * weight a) := by
+      have ends := add_sub_of_le (Nat.le_of_lt_succ (date a).isLt)
+      have change := ReadingAge.newest_error_le x (date a).val (now - (date a).val) d fun i hi =>
+        step _ (Nat.lt_of_lt_of_le (Nat.add_lt_add_left hi _) (Nat.le_of_eq ends))
+      rw [ends] at change
+      rw [Nat.mul_comm (x (date a).val), Nat.mul_comm (x now), ← mul_assoc_nat,
+        Nat.mul_comm (d * _)]
+      exact Nat.le_trans (gap_mul_le _ _ _) (Nat.mul_le_mul_left _ change)
+    rw [← total_mul (x now) weight samples]
+    exact Nat.le_trans (gap_total _ _ _) (Nat.le_trans (total_le _ fun a _ => one a)
+      (Nat.le_trans (Nat.le_of_eq (total_mul _ _ _)) bound))
+
+/-- At step `n+1`, true denotes the newest reading and false its predecessor. -/
+def adjacentDate (n : Nat) : Bool → Fin ((n + 1) + 1)
+  | true => ⟨n + 1, Nat.lt_succ_self _⟩
+  | false => ⟨n, Nat.lt_trans (Nat.lt_succ_self _) (Nat.lt_succ_self _)⟩
+
+/-- A single unit of weight on the newest reading and n+1 on its predecessor. -/
+def adjacentWeight (n : Nat) : Bool → Nat
+  | true => 1
+  | false => n + 1
+
+/-- At every step both weights are positive, and the newest share eventually
+falls below every positive reciprocal. The sharp error bound for all courses
+moving by at most d is `d * (n+1)` on denominator `n+2`. Every rising ramp attains it,
+and at every date it is strictly less than one step of positive drift. -/
+theorem vanishing_newest_share_with_bounded_lag :
+    (∀ n, 0 < adjacentWeight n true ∧ 0 < adjacentWeight n false ∧
+      total [false, true] (adjacentWeight n) = n + 2) ∧
+    (∀ k, ∃ T, ∀ n, T ≤ n →
+      k * adjacentWeight n true < total [false, true] (adjacentWeight n)) ∧
+    (∀ n d, (∀ base, total [false, true]
+        (fun a => (base + d * (adjacentDate n a).val) * adjacentWeight n a) +
+        d * (n + 1) = (base + d * (n + 1)) * (n + 2)) ∧
+      ∀ x : Nat → Nat, (∀ t, t < n + 1 → gap (x t) (x (t + 1)) ≤ d) →
+        let error := gap (total [false, true] (fun a => x (adjacentDate n a).val * adjacentWeight n a))
+          (x (n + 1) * (n + 2))
+        error ≤ d * (n + 1) ∧ (0 < d → error < d * (n + 2))) := by
+  refine ⟨fun n => ⟨Nat.zero_lt_one, Nat.succ_pos n, rfl⟩, ?_, ?_⟩
+  · intro k
+    refine ⟨k, fun n after => ?_⟩
+    change k * 1 < n + 2
+    rw [Nat.mul_one]
+    exact Nat.lt_trans (Nat.lt_succ_of_le after) (Nat.lt_succ_self _)
+  · intro n d
+    have ages : total [false, true]
+        (fun a => (n + 1 - (adjacentDate n a).val) * adjacentWeight n a) = n + 1 := by
+      change (n + 1 - n) * (n + 1) + ((n + 1 - (n + 1)) * 1 + 0) = n + 1
+      rw [succ_sub_self, Nat.sub_self, Nat.one_mul, Nat.zero_mul, Nat.add_zero]
+    constructor
+    · intro base
+      have eqn := lag_eq_weighted_age [false, true] (adjacentDate n) (adjacentWeight n) base d
+      rw [ages] at eqn
+      exact eqn
+    · intro x moves
+      have sharp := (tracks_all_courses_iff [false, true] (adjacentDate n) (adjacentWeight n) d _).2
+        (Nat.le_of_eq (congrArg (d * ·) ages)) x moves
+      exact ⟨sharp, fun positive => Nat.lt_of_le_of_lt sharp
+        (Nat.mul_lt_mul_of_pos_left (Nat.lt_succ_self (n + 1)) positive)⟩
+
+end ReadingWeight
+end Becoming

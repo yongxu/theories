@@ -1,0 +1,81 @@
+{
+  "tree": "/Users/ren/theories/tmp/deeper-themes-2026-11-29/F/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-240d57ee58473446",
+  "modules": 55,
+  "ran": [
+    "Becoming.IntermittentReading",
+    "BecomingIntermittentReadingAxiomAudit",
+    "Becoming.ReadingLagAndCensus",
+    "BecomingReadingLagAndCensusAxiomAudit"
+  ],
+  "reused": 63,
+  "unclean": [],
+  "audits": {
+    "Becoming.ActingOnReadingAge": {
+      "theorems": 1,
+      "declarations": 1,
+      "with_axioms": {}
+    },
+    "Becoming.CensusFirewall": {
+      "theorems": 4,
+      "declarations": 4,
+      "with_axioms": {}
+    },
+    "Becoming.FadingReading": {
+      "theorems": 1,
+      "declarations": 1,
+      "with_axioms": {}
+    },
+    "Becoming.FixedShareReading": {
+      "theorems": 5,
+      "declarations": 6,
+      "with_axioms": {}
+    },
+    "Becoming.IntermittentReading": {
+      "theorems": 1,
+      "declarations": 1,
+      "with_axioms": {}
+    },
+    "Becoming.ReadingAge": {
+      "theorems": 3,
+      "declarations": 3,
+      "with_axioms": {}
+    },
+    "Becoming.ReadingLag": {
+      "theorems": 2,
+      "declarations": 2,
+      "with_axioms": {}
+    },
+    "Becoming.ReadingLagAndCensus": {
+      "theorems": 0,
+      "declarations": 0,
+      "with_axioms": {}
+    },
+    "Becoming.ReadingSettling": {
+      "theorems": 2,
+      "declarations": 2,
+      "with_axioms": {}
+    },
+    "Becoming.ReadingWeight": {
+      "theorems": 4,
+      "declarations": 6,
+      "with_axioms": {}
+    },
+    "Becoming.WeightedReadingExcess": {
+      "theorems": 2,
+      "declarations": 2,
+      "with_axioms": {}
+    },
+    "Becoming.WithheldReading": {
+      "theorems": 1,
+      "declarations": 1,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.IntermittentReading": 0.529,
+    "BecomingIntermittentReadingAxiomAudit": 0.248,
+    "Becoming.ReadingLagAndCensus": 0.465,
+    "BecomingReadingLagAndCensusAxiomAudit": 0.428
+  }
+}

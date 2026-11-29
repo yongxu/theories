@@ -1,0 +1,85 @@
+import Becoming.Propagation
+
+namespace Becoming.ReadingAge
+
+/-- If the course moves by at most `d` on the steps between reading and acting,
+returning the reading incurs at most `d * age` error. -/
+theorem newest_error_le (x : Nat → Nat) (t age d : Nat)
+    (moves : ∀ i, i < age → gap (x (t + i)) (x (t + i + 1)) ≤ d) :
+    gap (x t) (x (t + age)) ≤ d * age := by
+  induction age with
+  | zero => exact Nat.le_of_eq (gap_self _)
+  | succ k ih =>
+    exact Nat.le_trans (gap_triangle _ (x (t + k)) _) (Nat.add_le_add
+      (ih fun i hi => moves i (Nat.lt_succ_of_lt hi)) (moves k (Nat.lt_succ_self k)))
+
+/-- Holding a course at its initial level through `t` preserves its step bound. -/
+private theorem delayed_moves (x : Nat → Nat) (t d : Nat)
+    (moves : ∀ i, gap (x i) (x (i + 1)) ≤ d) (k : Nat) :
+    gap (x (k - t)) (x (k + 1 - t)) ≤ d := by
+  cases Nat.lt_or_ge k t with
+  | inl earlier =>
+    rw [sub_eq_zero_of_le (Nat.le_of_lt earlier), sub_eq_zero_of_le earlier, gap_self]
+    exact Nat.zero_le _
+  | inr later =>
+    obtain ⟨j, rfl⟩ := le_dest later
+    rw [Naturals.add_sub_cancel_left t j, Nat.add_assoc, Naturals.add_sub_cancel_left]
+    exact moves j
+
+/-- A rule seeing only the history through `t` must err by at least `d * age`
+on some course moving by at most `d` per step, even with a prescribed constant
+prefix of level `d * age`. Errors are compared at the rule's fixed scale. -/
+theorem some_course_error_ge_on_constant_history (t age d scale : Nat)
+    (act : (Nat → Nat) → Nat)
+    (readsThrough : ∀ x y : Nat → Nat, (∀ i, i ≤ t → x i = y i) → act x = act y) :
+    ∃ x : Nat → Nat, (∀ k, gap (x k) (x (k + 1)) ≤ d) ∧
+      (∀ i, i ≤ t → x i = d * age) ∧
+      scale * (d * age) ≤ gap (act x) (scale * x (t + age)) := by
+  let r := d * age
+  let up := fun k => r + d * (k - t)
+  let down := fun k => r - d * (k - t)
+  have upPrefix (i : Nat) (hi : i ≤ t) : up i = r := by
+    change r + d * (i - t) = r
+    rw [sub_eq_zero_of_le hi]
+    rfl
+  have downPrefix (i : Nat) (hi : i ≤ t) : down i = r := by
+    change r - d * (i - t) = r
+    rw [sub_eq_zero_of_le hi]
+    rfl
+  have same := readsThrough up down fun i hi => (upPrefix i hi).trans (downPrefix i hi).symm
+  cases Nat.le_total (scale * r) (act up) with
+  | inl high =>
+    refine ⟨down, delayed_moves (fun j => r - d * j) t d (fun j => ?_), downPrefix, ?_⟩
+    · change gap (r - d * j) (r - d * (j + 1)) ≤ d
+      rw [Nat.mul_succ, ← Naturals.sub_sub]
+      apply gap_le_of
+      · exact match Nat.le_total d (r - d * j) with
+        | .inl h => Nat.le_of_eq (Naturals.sub_add_cancel h).symm
+        | .inr h => Nat.le_trans h (Nat.le_add_left _ _)
+      · exact Nat.le_trans (Naturals.sub_antitone _ (Nat.zero_le d)) (Nat.le_add_right _ _)
+    · change scale * r ≤ gap (act down) (scale * (r - d * (t + age - t)))
+      rw [Naturals.add_sub_cancel_left, show r - d * age = 0 from Nat.sub_self r,
+        Nat.mul_zero, gap_zero, ← same]
+      exact high
+  | inr low =>
+    refine ⟨up, delayed_moves (fun j => r + d * j) t d (fun j => ?_), upPrefix, ?_⟩
+    · change gap (r + d * j) (r + d * (j + 1)) ≤ d
+      rw [Nat.mul_succ, ← Nat.add_assoc]
+      exact Nat.le_of_eq ((gap_comm _ _).trans (gap_add_self _ _))
+    · change scale * r ≤ gap (act up) (scale * (r + d * (t + age - t)))
+      rw [Naturals.add_sub_cancel_left, Nat.mul_add]
+      let twice := scale * r + scale * r
+      rw [gap_comm]
+      exact Naturals.le_of_add_le_add_left (Nat.le_trans (le_add_gap twice (act up))
+        (Nat.add_le_add_right low (gap twice (act up))))
+
+/-- Every scaled rule determined by readings through `t` incurs error at least
+`scale * (d * age)` on some course with step bound `d`. -/
+theorem some_course_error_ge (t age d scale : Nat) (act : (Nat → Nat) → Nat)
+    (readsThrough : ∀ x y : Nat → Nat, (∀ i, i ≤ t → x i = y i) → act x = act y) :
+    ∃ x : Nat → Nat, (∀ k, gap (x k) (x (k + 1)) ≤ d) ∧
+      scale * (d * age) ≤ gap (act x) (scale * x (t + age)) := by
+  obtain ⟨x, moves, _, far⟩ := some_course_error_ge_on_constant_history t age d scale act readsThrough
+  exact ⟨x, moves, far⟩
+
+end Becoming.ReadingAge

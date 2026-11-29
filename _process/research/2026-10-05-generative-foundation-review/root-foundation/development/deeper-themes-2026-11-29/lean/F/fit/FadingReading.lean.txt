@@ -1,0 +1,83 @@
+import Becoming.Prelude
+
+/-! # A moving target and a fading share for each new reading
+
+The nonnegative lag is the fraction `lag n / scale n`. When the target moves
+ahead by `d`, the previous estimate is behind by the old lag plus `d`.
+Mixing that estimate and the new target in ratio `kept n : fresh n` retains
+the fraction `kept n / (kept n + fresh n)` of this gap. Cross multiplication
+lets each step choose its own positive denominator, with no rounding.
+-/
+
+namespace Becoming.FadingReading
+
+/-- For a positive natural drift, a nonnegative rational lag eventually stays above
+every bound if each update leaves at least the proportionally retained gap, the
+weights have positive sum, and the fresh share eventually falls below every
+positive threshold. All fractions are compared by their positive denominators. -/
+theorem lag_escapes_of_fading_new_share
+    {d : Nat} {lag scale kept fresh : Nat → Nat} (drift : 0 < d)
+    (den : ∀ n, 0 < scale n) (weights : ∀ n, 0 < kept n + fresh n)
+    (step : ∀ n, kept n * ((lag n + d * scale n) * scale (n + 1)) ≤
+      (kept n + fresh n) * (lag (n + 1) * scale n))
+    (fades : ∀ k, ∃ t, ∀ n, t ≤ n → k * fresh n ≤ kept n)
+    (bound : Nat) : ∃ t, ∀ n, t ≤ n → bound * scale n < lag n := by
+  let length := 2 * bound + 1
+  obtain ⟨t, small⟩ := fades length
+  -- Across any late stretch of at most this length, gain at least half a unit
+  -- per elapsed step relative to the zero lower bound at the stretch's start.
+  have stretch (s : Nat) (late : t ≤ s) :
+      ∀ j, j ≤ length → j * scale (s + j) ≤ 2 * lag (s + j) := by
+    intro j
+    induction j with
+    | zero => intro _; exact (Nat.zero_mul _).symm ▸ Nat.zero_le _
+    | succ j ih =>
+      intro hj
+      let n := s + j
+      have share := Nat.le_trans (Nat.mul_le_mul_right (fresh n) hj)
+        (small n (Nat.le_trans late (Nat.le_add_right s j)))
+      have ratio : (j + 1) * (kept n + fresh n) ≤ (j + 2) * kept n := calc
+        _ = (j + 1) * kept n + (j + 1) * fresh n := Nat.mul_add _ _ _
+        _ ≤ (j + 1) * kept n + kept n := Nat.add_le_add_left share _
+        _ = (j + 2) * kept n := (Nat.succ_mul _ _).symm
+      have moves : scale n ≤ d * scale n := calc
+        _ = 1 * scale n := (Nat.one_mul _).symm
+        _ ≤ _ := Nat.mul_le_mul_right _ drift
+      have gain : (j + 2) * scale n ≤ 2 * (lag n + d * scale n) := calc
+        _ = j * scale n + 2 * scale n := add_mul_split _ _ _
+        _ ≤ 2 * lag n + 2 * (d * scale n) := Nat.add_le_add
+          (ih (Nat.le_trans (Nat.le_succ j) hj)) (Nat.mul_le_mul_left 2 moves)
+        _ = 2 * (lag n + d * scale n) := (Nat.mul_add _ _ _).symm
+      change (j + 1) * scale (n + 1) ≤ 2 * lag (n + 1)
+      apply Nat.le_of_mul_le_mul_left (c := (kept n + fresh n) * scale n) _
+        (Nat.mul_pos (weights n) (den n))
+      calc
+        _ = ((j + 1) * (kept n + fresh n) * scale n) * scale (n + 1) := by
+          rw [mul_turn ((kept n + fresh n) * scale n) (j + 1),
+            ← mul_assoc_nat (j + 1) ((kept n + fresh n) * scale n),
+            ← mul_assoc_nat (j + 1) (kept n + fresh n)]
+        _ ≤ ((j + 2) * kept n * scale n) * scale (n + 1) :=
+          Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ ratio)
+        _ = kept n * ((j + 2) * scale n) * scale (n + 1) := by
+          rw [Nat.mul_comm (j + 2) (kept n), mul_assoc_nat (kept n)]
+        _ ≤ kept n * (2 * (lag n + d * scale n)) * scale (n + 1) :=
+          Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ gain)
+        _ = 2 * (kept n * ((lag n + d * scale n) * scale (n + 1))) := by
+          rw [mul_turn (kept n) 2, mul_assoc_nat 2, mul_assoc_nat (kept n)]
+        _ ≤ 2 * ((kept n + fresh n) * (lag (n + 1) * scale n)) :=
+          Nat.mul_le_mul_left 2 (step n)
+        _ = _ := by
+          rw [Nat.mul_comm (lag (n + 1)) (scale n),
+            ← mul_assoc_nat (kept n + fresh n) (scale n),
+            mul_turn 2 ((kept n + fresh n) * scale n)]
+  refine ⟨t + length, ?_⟩
+  intro n hn
+  obtain ⟨extra, split⟩ := exists_add_of_le hn
+  have enough := stretch (extra + t) (Nat.le_add_left _ _) length (Nat.le_refl _)
+  rw [Nat.add_assoc, ← split] at enough
+  have gt := Nat.lt_of_lt_of_le
+    (Nat.mul_lt_mul_of_pos_right (Nat.lt_succ_self (2 * bound)) (den n)) enough
+  rw [mul_assoc_nat 2 bound] at gt
+  exact Naturals.lt_of_mul_lt_mul_left gt
+
+end Becoming.FadingReading
