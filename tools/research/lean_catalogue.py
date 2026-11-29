@@ -300,15 +300,39 @@ def group(path: str) -> str:
     return "other"
 
 
+@lru_cache(maxsize=1)
+def _document_targets(root: Path) -> set[str] | None:
+    """Git-visible files and directories for this document scan; a plain export uses its files on disk."""
+    if not (root / ".git").exists():
+        return None
+    if not __package__ and str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from tools.research import moves
+    files = moves.inventory(root)
+    return set(files) | moves.directories(files) | {"."}
+
+
 @lru_cache(maxsize=None)
 def local_link(doc: str, target: str) -> str | None:
     target = target.strip("<>")
     parsed = urlsplit(target)
     if parsed.scheme or parsed.netloc or not parsed.path:
         return None
-    resolved = (ROOT / doc).parent.joinpath(unquote(parsed.path)).resolve()
+    path = (ROOT / doc).parent.joinpath(unquote(parsed.path))
+    resolved = path.resolve()
+    visible = _document_targets(ROOT)
     try:
         relative = resolved.relative_to(ROOT).as_posix()
+        if visible is not None:
+            if relative not in visible:
+                return None
+            # An ignored symlink to a public file is also absent from a clean checkout.
+            if os.path.normpath(path) != str(resolved):
+                for part in (path, *path.parents):
+                    if part == ROOT:
+                        break
+                    if part.is_symlink() and (part.parent.resolve() / part.name).relative_to(ROOT).as_posix() not in visible:
+                        return None
     except ValueError:
         return None
     return relative if resolved.exists() else None
@@ -317,6 +341,7 @@ def local_link(doc: str, target: str) -> str | None:
 def documents() -> tuple[dict, dict]:
     # A page this render writes did not exist at the first scan; the cached answer would keep it missing.
     local_link.cache_clear()
+    _document_targets.cache_clear()
     docs = {}
     backlinks = defaultdict(list)
     mirrored = tuple(f + "/" for f in set(_mirror_folders().values()))
