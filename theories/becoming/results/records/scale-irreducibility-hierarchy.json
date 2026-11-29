@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T00:39:21+00:00",
+  "reviewed_at_utc": "2026-11-29T15:02:32+00:00",
   "statement": {
     "en": "Exact interfaces distinguish every required drain profile. Above depth one, crossed contexts defeat a universal ranking. A reserve surplus and controlled loss under coarse observation can lift a viable interface to the next scale."
   },
@@ -84,7 +84,7 @@
       "en": "Finite counting assumes capped profiles. The continuous lift takes its stated metric, error and reserve bounds. The core and learned-interface modules use the isolated L1 environment."
     },
     {
-      "en": "Pre-registered scale-irreducibility-lab (v1.0.0, freeze 87d9abebe, seeds 6001..6040) supports H3 pooling rescue (1.000 vs 0.000 withdrawal) while keeping DEFEATED walls where k*mu > S_ext (H1, H2: 0.000) and under std=0.95 noise + 1.15/tick stealth drain (H4: 0.000)."
+      "en": "Pre-registered scale-irreducibility-lab (v1.0.0, freeze 87d9abebe, seeds 6001..6040): every arm survived 0/40 in H1, H2 and H4, so those frozen predictions failed; H1 and H2 were infeasible for every arm by construction (lift caps bind before the horizon). H3's 1.000 vs 0.000 follows from arm constants that differ in more than pooling, an arithmetic illustration of symmetric_harvest_pooling_rescues."
     }
   ],
   "not_required": [
@@ -130,15 +130,15 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md#what-this-proves-together-uniting-1-and-2"
     },
     {
-      "en": "Ran pre-registered scale-irreducibility-lab (v1.0.0, SHA 87d9abebe, seeds 6001..6040): H3 pooling SUPPORTED (1.000 vs 0.000); H1, H2, and H4 stress wall DEFEATED (0.000).",
-      "source": "experiments/scale-irreducibility-lab/RESULTS.md#failures-and-stress-walls-first"
+      "en": "Ran scale-irreducibility-lab (v1.0.0, SHA 87d9abebe, seeds 6001..6040): it prints H3 SUPPORTED and H1, H2, H4 DEFEATED; its README's correction of 29 November 2026 finds H1, H2 infeasible by construction and H3 fixed by arm constants.",
+      "source": "experiments/scale-irreducibility-lab/README.md#correction-29-november-2026"
     }
   ],
   "correspondence": {
     "en": "Unites impossibility of flat scalar reductions (#1) with a constructive causal recipe (#2) requiring S_ext >= k*mu + q, preserved export margin across lifts, log_2(m+1)-bit interface growth per depth, and local operator widening."
   },
   "validation_scope": {
-    "en": "Receipt 20261129T003303.700269Z verifies 116 theorems and 165 declarations with 14 optimized semantic mutations. The L1 core and learned-interface module use zero authored axioms. The separate held-out scale lab supported pooling rescue and retained the H1, H2 and H4 defeat walls."
+    "en": "Receipt 20261129T003303.700269Z verifies 116 theorems and 165 declarations with 14 optimized semantic mutations. The L1 core and learned-interface module use zero authored axioms. In the separate scale lab every arm failed H1, H2 and H4; H1 and H2 were infeasible for every arm by construction, and H3's pooled result is fixed by arm constants that differ in more than pooling (lab README, correction of 29 November 2026)."
   },
   "next_delta": {
     "en": "Independent human cold read by Ren; study dynamic headroom-feasibility guarantees across H1/H2 inflow ceilings and explicit cross-depth Type I functorial lifts."
@@ -194,7 +194,7 @@
     {
       "path": "experiments/scale-irreducibility-lab/RESULTS.md",
       "detail": {
-        "en": "Pre-registered held-out empirical stress lab (v1.0.0, seeds 6001..6040) keeping three defeated walls unmodified: H1/H2 (0.000 survival where multi-depth step draw exceeds external inflow S_ext, matching dissipation_depth_ceiling) and H4 (0.000 survival under std=0.95 observation aliasing + 1.15/tick stealth drain)."
+        "en": "Pre-registered held-out empirical stress lab (v1.0.0, seeds 6001..6040) keeping three defeated frozen predictions unmodified: H1/H2 (0.000 survival for every arm, infeasible by construction because each arm passes at most 0.92 of its lift allocation into depth 1 against a draw of 2.46 per step at depths 1 to 3; a frozen survival >= 0.85 prediction that failed, testing no lift or interface mechanism, not an outcome matching dissipation_depth_ceiling) and H4 (0.000 survival under std=0.95 observation aliasing + 1.15/tick stealth drain)."
       }
     }
   ],
@@ -299,6 +299,12 @@
       "role": "counterexample",
       "declarations": [],
       "sha256": "1502d6b8d3dfb80ad0da9c51bc9adb856eb4094269acc59374151b059b9c8f52"
+    },
+    {
+      "path": "experiments/scale-irreducibility-lab/README.md",
+      "role": "review",
+      "declarations": [],
+      "sha256": "5baca4d0935f7761db2a192f6ed0ebe11add55b1e67abc1c449242c5910ff796"
     }
   ],
   "proof_bindings": [
@@ -326,6 +332,9 @@
     },
     {
       "en": "29 November 2026 (AI-written). Reconciled the inherited kernel folds and continuous summary bounds with the current package and source-bound receipt."
+    },
+    {
+      "en": "29 November 2026. The lab's retelling was corrected to its README's correction of that day: H1 and H2 were infeasible for every arm by construction, so their failure tests no lift or interface mechanism and no longer reads as matching dissipation_depth_ceiling, and H3's 1.000 against 0.000 follows from arm constants that differ in more than the pooling rule, so it no longer reads as a supported pooling rescue. The lab README is added as a hashed reference. Declarations, source hashes and proof bindings are unchanged."
     }
   ]
 }

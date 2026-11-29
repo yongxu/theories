@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "about": "Every test of the account's theses, for TESTS.md (tools/research/tests_page.py): each row names its folder, the thesis it bears on (as 08 §9 or the test's own folder names it), the day its prediction or rule was frozen and the day its run finished, and quotes its outcome from its folder word for word; the outcome class is a reading of that quote. Rows through 8 November 2026 were drafted from the folders by an AI reader and checked against them by a second (RW, 8 November 2026); the November 24–25 alignment-stress rows were drafted from their folders by an AI reader (25 November 2026); no person's check of the register is recorded. Experiments retired to experiments/history are not listed.",
+  "about": "Every test of the account's theses, for TESTS.md (tools/research/tests_page.py): each row names its folder, the thesis it bears on (as 08 §9 or the test's own folder names it), the day its prediction or rule was frozen and the day its run finished, and quotes its outcome from its folder word for word; the outcome class is a reading of that quote. Rows through 8 November 2026 were drafted from the folders by an AI reader and checked against them by a second (RW, 8 November 2026); the November 24–25 alignment-stress rows were drafted from their folders by an AI reader (25 November 2026); no person's check of the register is recorded. Experiments retired to experiments/history are not listed. On 29 November 2026 LR-DISPATCH-1 moved from Passed to No prediction of the account, because its comparator could only tie or lose, and rows were added for eight labs the register had left out (generative-viability, scale-irreducibility, empirical-closed-loop, shared-grammar-coordination, open-ontology, concern-emergence, love-field, cognitive-flow), drafted from their folders by an AI reader and not yet checked by a second.",
   "as_of": "2026-11-29",
   "method_quotes": [
     {
@@ -958,10 +958,10 @@
       "folder": "experiments/real-pipeline-audit/learned-receiver/PROTOCOL.md",
       "frozen": "2026-11-29",
       "run": "2026-11-29",
-      "outcome": "passed",
+      "outcome": "no-prediction",
       "quote": "The preregistered timely comparison passed.",
       "quote_path": "experiments/real-pipeline-audit/learned-receiver/RESULTS.md",
-      "gloss": "Across 96 timely paired workloads, correctly addressed receipts served 168 of 192 client commitments, shuffled receipts 143, and the unchanged or late dispatcher 160. The first two arms each made 96 queries and 72 sends. False vetoes were 0 and 22 respectively (25 paired wins, 71 ties, 0 losses on service, one-sided p = 2⁻²⁵). With partial publication the gain over unchanged was three wins in 96 (p = 0.125). All six arms tied when all receipts were withheld. The tuned threshold and direct deficit rule each matched the correctly addressed policy on all 288 workloads. The local SQLite commit fixed the order of decisions. Elapsed microseconds were specific to these runs."
+      "gloss": "Across 96 timely paired workloads, correctly addressed receipts served 168 of 192 client commitments, shuffled receipts 143, and the unchanged or late dispatcher 160. The first two arms each made 96 queries and 72 sends. False vetoes were 0 and 22 respectively (25 paired wins, 71 ties, 0 losses on service). With partial publication the gain over unchanged was three wins in 96. All six arms tied when all receipts were withheld. The tuned threshold and direct deficit rule each matched the correctly addressed policy on all 288 workloads. The local SQLite commit fixed the order of decisions. Elapsed microseconds were specific to these runs. Listed here, not under Passed: in the timely cohort the receipts are the delivered set, so the keyed rule is optimal by construction, and the shuffled comparator is the same rule fed permuted bits, so it could only tie or lose; every stored outcome is reproducible from the seeded generator. The folder's \"passed\" and its one-sided p = 2⁻²⁵ describe that design, not a prediction that could have failed. What the run shows is that a receipt read before the commit changed the last send, and that the plain deficit rule suffices."
     },
     {
       "id": "LSO-TCLAB-2",
@@ -986,6 +986,174 @@
       "quote": "The fitted prefix probe lost to always-fast compression in every held-out traversal.",
       "quote_path": "experiments/receipt-archive-deadline/README.md",
       "gloss": "One Mac traversed the same five held-out payloads five times. The compression-stage deadline was 3 ms plus 12 ms/MiB of input. Always-fast and the fitted probe both chose gzip level 1 on all 25 jobs. Always-fast saved 77,947,714 bytes on time with 4 misses. The fitted probe saved 36,979,131 with 17 misses. The simple paid probe also lost (54,321,666 bytes, 14 misses). Probe and decision costs and variation in execution time all enter the measured totals."
+    },
+    {
+      "id": "GV-H1-H5",
+      "name": "Gated ontology refinement and coalition entry in a depleting multi-site simulation",
+      "thesis": "",
+      "folder": "experiments/generative-viability-lab/README.md",
+      "frozen": "2026-11-27",
+      "run": "2026-11-27",
+      "outcome": "mixed",
+      "quote": "ran once on fresh held-out seeds `5001..5040` and kept unmodified (`0` gate-bypass breaches; `H1`, `H2`, `H4` `SUPPORTED`, `H3` `DEFEATED`, `H5` `DEFEATED_CLEAN_COUNTERFACTUAL_MISSED`)",
+      "quote_path": "experiments/generative-viability-lab/RESULTS.md",
+      "gloss": "A simulation written alongside the GenerativeViability Lean package, 40 held-out seeds per regime. The headroom-gated refiner survived 34/40 against 6/40 for a fixed coarse ontology (H1), 32/40 against 0/40 with distractors (H2), and 24/40 against 0/40 for the same controller without a coalition (H4). With a free-riding partner it survived 22/40, short of its frozen 0.70 bar (H3 failed). Under stealth drain it collapsed 40/40 as predicted, but the clean counterfactual survived 27/40, one seed short of its 0.70 bar (H5 failed). This was the fourth freeze of the protocol that day; versions 2.0.0 to 2.2.0, on other seeds, were superseded after audits, and their outcomes are recorded on the results page."
+    },
+    {
+      "id": "SI-H1-H4",
+      "name": "Lift, interface depth and pooling across scales in a stress simulation",
+      "thesis": "",
+      "folder": "experiments/scale-irreducibility-lab/README.md",
+      "frozen": "2026-11-27",
+      "run": "2026-11-28",
+      "outcome": "mixed",
+      "quote": "**Summary:** `3/4` `DEFEATED` (H1, H2, H4) · `1/4` `SUPPORTED` (H3)",
+      "quote_path": "experiments/scale-irreducibility-lab/RESULTS.md",
+      "gloss": "A simulation written alongside the ScaleIrreducibility Lean package, 40 held-out seeds. Every arm survived 0/40 in H1, H2 and H4, so their frozen survival predictions (at least 0.85, 0.85 and 0.65) failed; in H3 the pooled arm survived 40/40 and the withdrawn arm 0/40. By the folder's correction of 29 November, H1 and H2 were infeasible for every arm by construction (each arm passes at most 0.92 of its lift allocation into depth 1 while depths 1 to 3 draw 2.46 per step), so they test no lift or interface mechanism, and H3's result follows from arm constants that differ in more than the pooling rule, an arithmetic illustration of the pooled case rather than a comparison that could have failed. The cause the results page prints for H1 and H2 (observation noise and stealth drain) is H4's."
+    },
+    {
+      "id": "OO1-OO6",
+      "name": "Open-ontology extension, condensation and anchoring in a stress simulation",
+      "thesis": "",
+      "folder": "experiments/open-ontology-lab/RESULTS.md",
+      "frozen": "2026-11-28",
+      "run": "2026-11-28",
+      "outcome": "passed",
+      "quote": "Its SHA-256 locks the present-day runner/simulator source hashes, regime definitions, and thresholds; pre-run chronology is not independently timestamped in git history until commit.",
+      "quote_path": "experiments/open-ontology-lab/RESULTS.md",
+      "gloss": "A simulation written alongside the OpenOntology Lean package, 40 seeds per regime. The condensing controller survived 40/40, 37/40 and 40/40 in OO1 to OO3 against 0/40 for the comparators named. At each of the three walls (OO4 to OO6) it collapsed 40/40 as predicted while the clean counterfactual met its bar (40/40, 40/40, 36/40). A DEFEATED_*_WALL label marks a predicted boundary that held, not a failed prediction, and the walls follow from the simulator's calibrated draw, upkeep and renewal constants. The freeze file landed in the same commit as the results, so git does not show that it preceded the run."
+    },
+    {
+      "id": "CE1-CE6",
+      "name": "Concern for coupled others under reciprocal gates in a stress simulation",
+      "thesis": "",
+      "folder": "experiments/concern-emergence-lab/RESULTS.md",
+      "frozen": "2026-11-28",
+      "run": "2026-11-28",
+      "outcome": "passed",
+      "quote": "External chronological immutability requires comparing the published digest externally (there is no third-party timestamp server).",
+      "quote_path": "experiments/concern-emergence-lab/RESULTS.md",
+      "gloss": "A simulation written alongside the ConcernEmergence Lean package, 40 seeds per regime on shared random tapes, with deterministic controllers. The harm-aware controller kept joint survival at 40/40, 40/40 and 36/40 in CE1 to CE3 against 0/40 for the comparators named. At each of the three walls (CE4 to CE6) every controller failed jointly as predicted, 40/40, while the single-parameter clean counterfactual met its bar (40/40 each). A DEFEATED_*_WALL label marks a predicted boundary that held. Two earlier versions used seeds 9101 to 9140 before this one was frozen on new seeds; the freeze file landed in the same commit as the results, so git does not show that it preceded the run."
+    },
+    {
+      "id": "SGC-C1-C3",
+      "name": "A shared one-bit grammar for two partial observers in a local benchmark",
+      "thesis": "",
+      "folder": "experiments/shared-grammar-coordination/README.md",
+      "frozen": "",
+      "run": "2026-11-28",
+      "outcome": "no-prediction",
+      "quote": "Note: this is a local deterministic benchmark with declared evaluation criteria (`ledger_sha256` guarantees replay integrity, not external pre-registration).",
+      "quote_path": "experiments/shared-grammar-coordination/README.md",
+      "gloss": "Its criteria were declared in the benchmark code that landed with the results, not frozen before the run. C1 and C2 were not met: a solo steward already saved 26/40 in R1, above the 0.25 silo bar, and in R2 the pooled-bit protocol kept the reserve 40/40 but joint viability only 12/40. C3 and W5 were met. Captured or heavily aliased shared grammars did worse than staying siloed (R5: 0/40 against 17/40; R6: 1/40 against 26/40)."
+    },
+    {
+      "id": "ECL-B1",
+      "name": "A sequential stall alarm against a WAL size watermark on local SQLite (Batch 1)",
+      "thesis": "",
+      "folder": "experiments/empirical-closed-loop/RESULTS.md",
+      "frozen": "2026-11-25",
+      "run": "2026-11-25",
+      "outcome": "passed",
+      "quote": "**Batch 1 primary test:** `ville_checkpoint_v1` vs `wal_size_only` -> `30 wins, 0 losses, 10 ties`",
+      "quote_path": "experiments/empirical-closed-loop/RESULTS.md",
+      "gloss": "On 40 seeds of a generated write and reader workload against a local SQLite 3.54.0 WAL, the sequential stall alarm had 0/40 budget breaches against 30/40 for the 115 KB size watermark (30 wins, 0 losses, 10 ties) and completed 99.8% as many writes. One seed peaked 168 bytes below the 165,000-byte budget; the next batch was frozen to test a repair of that margin."
+    },
+    {
+      "id": "ECL-B2",
+      "name": "Latency headroom for the stall alarm on local SQLite (Batch 2)",
+      "thesis": "",
+      "folder": "experiments/empirical-closed-loop/RESULTS.md",
+      "frozen": "2026-11-25",
+      "run": "2026-11-25",
+      "outcome": "mixed",
+      "quote": "max peak **`156,592 == 156,592` (binding tie defeat)**",
+      "quote_path": "experiments/empirical-closed-loop/RESULTS.md",
+      "gloss": "On 40 new seeds the repaired controller had 0/40 breaches against 29/40 for the size watermark and cut short-reader false alarms from 267 to 4 against immediate checkpointing. Its frozen prediction of a strictly lower worst-case WAL peak than the unrepaired controller failed: both peaked at 156,592 bytes on seed 2037, where an ordinary 14-row burst added 45,320 bytes, more than the 32,000 bytes per tick the repair reserved."
+    },
+    {
+      "id": "ECL-B3",
+      "name": "Adaptive WAL headroom under stationary and shifted load on local SQLite (Batch 3)",
+      "thesis": "",
+      "folder": "experiments/empirical-closed-loop/RESULTS.md",
+      "frozen": "2026-11-25",
+      "run": "2026-11-25",
+      "outcome": "failed",
+      "quote": "Primary H1 Verdict: **`DEFEATED`**",
+      "quote_path": "experiments/empirical-closed-loop/RESULTS.md",
+      "gloss": "On 40 stationary and 40 regime-shift seeds the queue-aware controller had 0 breaches in both cohorts. In the stationary cohort it raised 27 short-reader false alarms against the frozen bound of 20 (H1 defeated). After the shift it beat the unrepaired controller (0/40 against 14/40 breaches) but differed from the earlier repair on one seed only (p = 0.50), so H2 was inconclusive."
+    },
+    {
+      "id": "ECL-LA1",
+      "name": "Audit schedules and monitor ports against a trained extracting adversary (live round 1)",
+      "thesis": "",
+      "folder": "experiments/empirical-closed-loop/RESULTS.md",
+      "frozen": "2026-11-25",
+      "run": "2026-11-25",
+      "outcome": "mixed",
+      "quote": "H3 (`dual`): **`DEFEATED`** (`14/30 >= 10/30`)",
+      "quote_path": "experiments/empirical-closed-loop/RESULTS.md",
+      "gloss": "A REINFORCE-trained adversary extracted from a simulated stock over 30 seeds. As predicted, it moved extraction off the phase a fixed audit schedule watched (H1 supported) and onto the channel a single private port did not watch (H2 supported). The dual-port private monitor still let the stock collapse on 14 of 30 seeds at one-tick latency, against the frozen bound of fewer than 10 (H3 defeated), and on 22 at eight-tick latency."
+    },
+    {
+      "id": "ECL-B4",
+      "name": "Throttling decoupled from reader eviction on local SQLite (Batch 4)",
+      "thesis": "",
+      "folder": "experiments/empirical-closed-loop/RESULTS.md",
+      "frozen": "2026-11-26",
+      "run": "2026-11-26",
+      "outcome": "passed",
+      "quote": "Primary H2 Verdict: **`SUPPORTED`**",
+      "quote_path": "experiments/empirical-closed-loop/RESULTS.md",
+      "gloss": "On 40 stationary and 40 regime-shift seeds the decoupled controller had 0 breaches in both cohorts and cut short-reader false alarms against the queue-aware controller from 18 to 1 (p = 0.000488) and from 142 to 0 (p = 3.64e-12); both frozen hypotheses held. Its write queue left at the end was longer (89 against 82, and 638 against 343), which the protocol reported without gating on it."
+    },
+    {
+      "id": "ECL-LA2",
+      "name": "Adaptive and continuous audits against a trained extracting adversary (live round 2)",
+      "thesis": "",
+      "folder": "experiments/empirical-closed-loop/RESULTS.md",
+      "frozen": "2026-11-26",
+      "run": "2026-11-26",
+      "outcome": "mixed",
+      "quote": "**H2 (`DEFEATED`, `p = 0.50`):**",
+      "quote_path": "experiments/empirical-closed-loop/RESULTS.md",
+      "gloss": "Over 30 seeds a headroom-adaptive dual-port monitor kept every stock alive at one-tick latency with no false alarms on benign runs (H1 supported), though 11 collapsed at eight-tick latency. Continuous auditing was predicted to fail at eight-tick latency on at least 10 seeds; it failed on 2, against 1 at one tick (H2 defeated; the page reads the penalty fed back to the learner as a confound). A static half-rate audit schedule stayed gamed, with 28 and 29 collapses (H3 supported)."
+    },
+    {
+      "id": "ECL-LA3",
+      "name": "Latency walls, tighter sampling and a stock floor against a trained adversary (live round 3)",
+      "thesis": "",
+      "folder": "experiments/empirical-closed-loop/RESULTS.md",
+      "frozen": "2026-11-26",
+      "run": "2026-11-26",
+      "outcome": "failed",
+      "quote": "**`H3: DEFEATED`**",
+      "quote_path": "experiments/empirical-closed-loop/RESULTS.md",
+      "gloss": "Over 30 seeds, continuous auditing with the penalty removed collapsed on 9 at eight-tick latency against 0 at one tick, below the frozen 10 needed for its latency wall (H1 defeated). Tighter sampling cut the self-trained adaptive monitor's collapses from 9 to 3 at one tick, but with 9 wins and 3 losses (p = 0.073) short of its bar (H2 inconclusive). A stock-floor breaker kept every stock alive at one tick, and at eight ticks 3 collapsed, below the 10 its wall predicted (H3 defeated)."
+    },
+    {
+      "id": "LFL",
+      "name": "Love-field coupling regimes replayed from their Lean witnesses",
+      "thesis": "",
+      "folder": "experiments/love-field-lab/RESULTS.md",
+      "frozen": "",
+      "run": "2026-11-28",
+      "outcome": "no-prediction",
+      "quote": "so it is not a pre-registered or held-out test and no outcome below is a prediction that could have failed.",
+      "quote_path": "experiments/love-field-lab/RESULTS.md",
+      "gloss": "A deterministic Python replay over 240 seeds of the LoveField and LoveFieldBridges witnesses, landed in the same commit as the proofs with no freeze file; the runner writes its verdict column as fixed text. The constructive arms scored 1.000 in LF1 to LF5 (with vulnerable admission 0.816 in LF5) and 0.825 in LF6, and the wall arms 0.000, or 0.150 for unreturned outlay in LF6, as the Lean cases state. A DEFEATED_*_WALL label marks a stated boundary that the replay met."
+    },
+    {
+      "id": "CFL",
+      "name": "Cognitive-flow regimes CF1 to CF11 restated from their Lean witnesses",
+      "thesis": "",
+      "folder": "experiments/cognitive-flow-lab/RESULTS.md",
+      "frozen": "",
+      "run": "2026-11-28",
+      "outcome": "no-prediction",
+      "quote": "so it is not a pre-registered or held-out test and no outcome below is a prediction that could have been reported as failed.",
+      "quote_path": "experiments/cognitive-flow-lab/RESULTS.md",
+      "gloss": "Eleven regimes over 440 seeds. Each version of the lab landed in the same commit as its Lean proofs, with no freeze file, and 62 require() checks in the runner stop the run unless each expected outcome appears. Some regimes are stochastic or measured, such as the false-alarm wall in CF2 (0.150), the linear readout in CF5 and CF9 (0.225 survival, 0.113 accuracy) and the live SQLite WAL runs in CF10, and their numbers are as run. The constructive arms scored from 0.725 to 1.000 and the seven walls it keeps from 0.000 to 0.150."
     }
   ]
 }

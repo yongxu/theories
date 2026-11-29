@@ -585,9 +585,9 @@ def run_all() -> dict:
 def render_results_md(summary: dict) -> str:
     r1, r2, r3, r4, r5, r6 = summary["regimes"]
     lines = [
-        "# Love Field Empirical Falsifier Lab (`love-field-lab` v1.0.0)",
+        "# Love Field Lab: Replays of the Lean Witnesses (`love-field-lab` v1.0.0)",
         "",
-        "*AI-written deterministic falsifier suite (`240` held-out seeds `8001..8240`, `40` seeds/regime, pure Python stdlib, `-O`-safe) testing constructive predictions and explicit Rule 2 failure walls for `GenerativeViability.LoveField` (`L1`, `0` axioms) and `GenerativeViability.LoveFieldBridges` (`L2`/`L3`).*",
+        "*A deterministic replay of the Lean witnesses of `GenerativeViability.LoveField` (`L1`, `0` axioms) and `GenerativeViability.LoveFieldBridges` (`L2`/`L3`) over `240` seeds `8001..8240` (`40` per regime, pure Python stdlib, `-O`-safe). It landed in the same commit as those proofs, with no freeze file, and the verdict column below is fixed text in the runner, so it is not a pre-registered or held-out test and no outcome below is a prediction that could have failed. A `DEFEATED_*_WALL` label marks a boundary the Lean case states, which the replay met.*",
         "",
         "## Summary Table (Constructive Regimes & Kept Failure Walls)",
         "",

@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-11-29T07:46:49+00:00",
+  "reviewed_at_utc": "2026-11-29T15:02:32+00:00",
   "statement": {
     "en": "In L1 (zero axioms), duty-cycle care cones avoid burnout, enabling care splits from possessive capture on exit, plurality beats assimilation, and a symmetric gate absorbs bounded vulnerability. An arithmetic capacity threshold and reused free-energy (L2) and Pauli (L3) facts stand beside them."
   },
@@ -89,7 +89,7 @@
     },
     {
       "kind": "correspondence",
-      "en": "Falsifier lab (love-field-lab, 240 seeds) supports LF1-LF6 while keeping explicit defeats for correlated crisis above 1/3 (0.000), stealth vulnerability spoofing (0.000), premature exit (0.000), and excess coordination overhead (0.000)."
+      "en": "love-field-lab is a deterministic replay of the LoveField witnesses, landed with the proofs, with no freeze file and a fixed verdict column; it is not a falsifier or held-out test, and its walls are boundaries the Lean cases state."
     }
   ],
   "counterexamples": [
@@ -102,7 +102,7 @@
     {
       "path": "experiments/love-field-lab/RESULTS.md",
       "detail": {
-        "en": "LF5 correlated crisis p_vuln = 0.50 > 1/3 (0.000 unbounded), LF6 stealth vulnerability-flag spoofing (0.000), LF2 premature exit t < K (0.000), and LF3 excess coordination overhead (0.000) establish explicit empirical failure walls."
+        "en": "LF5 correlated crisis p_vuln = 0.50 > 1/3 (0.000 unbounded), LF6 stealth vulnerability-flag spoofing (0.000), LF2 premature exit t < K (0.000), and LF3 excess coordination overhead (0.000) replay the failure walls the Lean cases state; the lab is a deterministic replay with no freeze file, not an empirical test."
       }
     }
   ],
@@ -115,7 +115,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Verified under Lean v4.30.0-rc2 via check_generative_viability.py --with-tampers (33 theorems / 66 declarations in LoveField with 0 axioms, 4 theorems in LoveFieldBridges, 30/30 semantic tamper and hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T223853.126661Z) and empirically tested in experiments/love-field-lab/ (8/8 unit tests PASS under -B -O across 240 held-out seeds 8001..8240)."
+    "en": "Verified under Lean v4.30.0-rc2 via check_generative_viability.py --with-tampers (33 theorems / 66 declarations in LoveField with 0 axioms, 4 theorems in LoveFieldBridges, 30/30 semantic tamper and hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T223853.126661Z) and replayed in experiments/love-field-lab/ (8/8 unit tests PASS under -B -O across 240 seeds 8001..8240; a deterministic replay of the Lean witnesses with no freeze file, not a held-out test)."
   },
   "next_delta": {
     "en": "Human read by Ren; pair careFieldGate with reserve-residual cadence verification to close the stealth vulnerability-spoofing wall, and test adaptive reserve buffering across correlated crisis shocks."
@@ -233,7 +233,7 @@
     {
       "path": "experiments/love-field-lab/run_love_field_lab.py",
       "role": "integration",
-      "sha256": "4cd64b9480230669d8cdec9e0eadee819bcc76f5cdad1d74f1a6cb19bbc321ff"
+      "sha256": "50918929a7466cf0a62b5e874d517531a04c012f7ef448db80542eef8253331d"
     },
     {
       "path": "experiments/love-field-lab/test_love_field_lab.py",
@@ -243,7 +243,7 @@
     {
       "path": "experiments/love-field-lab/RESULTS.md",
       "role": "review",
-      "sha256": "fe9cd9ab94ad61d51672a5c0671bfd8a97cdbee96df2719886e5e65a907bd404"
+      "sha256": "0a8a953b3d4180040d42d3e47e72930d452aee0bb74af489235ab357bfa95692"
     },
     {
       "path": "sources/15-codex-theory-conversations/2026-11-28-love-frontier-and-non-possessive-coupling.md",
@@ -279,6 +279,9 @@
     },
     {
       "en": "29 November 2026. The statement changed to carry the headline at L1, where the love-field laws are proved. The L2/L3 item is restated as facts placed beside the L1 laws: a real-number threshold with no formal link to careFieldGate, and reused ContinuousFEPBridge and DynamicSubalgebraBoundary facts. One does_not_show item added: no L1 love-field law is lifted to L2 or L3. The correspondence reads the L2/L3 facts beside the L1 grammar. Declarations, source hashes and proof bindings are unchanged."
+    },
+    {
+      "en": "29 November 2026. The love-field-lab is now described as what it is: a deterministic replay of the Lean witnesses, landed with the proofs, with no freeze file and a fixed verdict column, so not a falsifier or a held-out test; the does_not_show item, the validation scope and the lab counterexample were corrected, and the lab page's first lines and its runner's template say the same. Declarations, Lean source hashes and proof bindings are unchanged."
     }
   ]
 }
