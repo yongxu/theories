@@ -1,0 +1,75 @@
+{
+  "source_commit": "779cb3f3a4fa6d0101db4b3f2bc5317ed8da663c",
+  "cohorts": {
+    "pilot": [
+      {
+        "family": "wal",
+        "path": "experiments/empirical-closed-loop/results/batch1_sqlite_wal.json",
+        "git_blob": "5067d15225d536c164452df2b1cb69d812731bc4",
+        "bytes": 7250695
+      },
+      {
+        "family": "wal",
+        "path": "experiments/empirical-closed-loop/results/batch4_stationary_sqlite_wal.json",
+        "git_blob": "c824f6e93538ff1b0d4f9c1988cb3122a1d563f7",
+        "bytes": 9110100
+      },
+      {
+        "family": "plant-analysis",
+        "path": "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/memory-results.json",
+        "git_blob": "cff49b106793fa71ae3d8a676469f25209c18bea",
+        "bytes": 6639087
+      },
+      {
+        "family": "acquisition",
+        "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/applicability/results.json",
+        "git_blob": "c7863d1289d2862a7e7a50a0fc89b6a36a7d051d",
+        "bytes": 4971277
+      },
+      {
+        "family": "acquisition",
+        "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/feedback/recipe-grounding/results.json",
+        "git_blob": "0c5c183931dc62757d1c9e7bd0fc39c4c53eb719",
+        "bytes": 2701531
+      },
+      {
+        "family": "commons-renewal",
+        "path": "experiments/commons-gated-renewal/results/round2/d1.json",
+        "git_blob": "67ca7a3e11989bb4b5314aeba0617b830372a9b3",
+        "bytes": 2607604
+      }
+    ],
+    "validation": [
+      {
+        "family": "atlas",
+        "path": "theories/becoming/results/data/atlas.json",
+        "git_blob": "c43410c7c3964be4ab7d1031b840dbf7348dcd1b",
+        "bytes": 9119649
+      },
+      {
+        "family": "concern-emergence",
+        "path": "experiments/concern-emergence-lab/results.json",
+        "git_blob": "c1277c9be1d9ce6aa723a7ec274c83db0e7a950f",
+        "bytes": 2655596
+      },
+      {
+        "family": "mechanical-verification",
+        "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+        "git_blob": "e6702428944e74b5b3b1319350c7c066cff8bb3d",
+        "bytes": 6441379
+      },
+      {
+        "family": "recipient-correction",
+        "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+        "git_blob": "719dd33ecbaa310bc0e5031fe9657688f1ba525b",
+        "bytes": 3977705
+      },
+      {
+        "family": "margin-measured",
+        "path": "experiments/margin-measured/results/b.json",
+        "git_blob": "04497cd79e256024b0dae0a85c882b6abb4fe807",
+        "bytes": 1076692
+      }
+    ]
+  }
+}
