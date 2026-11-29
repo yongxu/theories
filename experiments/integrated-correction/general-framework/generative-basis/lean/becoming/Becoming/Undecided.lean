@@ -410,9 +410,8 @@ end Counting
 
 /-! ## Revision of a system of sentences -/
 
-theorem upto_length : ∀ n, (upto n).length = n
-  | 0 => rfl
-  | n + 1 => congrArg Nat.succ (upto_length n)
+theorem upto_length : ∀ n, (upto n).length = n :=
+  _root_.Becoming.Kernel.FiniteCounting.upto_length
 
 /-- A system of sentences: sentence `i` says `sys i`. One revision gives each sentence the value
 of what it says. -/
