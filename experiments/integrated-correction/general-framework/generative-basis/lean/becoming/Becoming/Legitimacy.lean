@@ -26,9 +26,11 @@ it, and J4 (legitimate feasible choice) stays supplied. What is proved:
    passes only what `BestSound` passes; a witness shows self-endorsement exact for a target that
    reads the standard itself.
 3. **Re-revisable by those it acts on** (`ReRevisable`): only the moves of those the current
-   standard acts on change it (`Gated.KeptByAt`), and from a recoverable failing state some course
+   standard acts on change it (`Gated.KeptByAt`, so every change splits at a move of one the standard then in force acts
+   on), and from a recoverable failing state some course
    repairs it and keeps what it is for. A recoverable state in the failure kernel refutes it
-   (`gfp_step_viability`); `RuleCapture`'s lock is a case (`ReRevisable.not_of_ruleCapture`).
+   (`gfp_step_viability`); `RuleCapture`'s lock is a case, for any failure every favouring rule
+   meets (`ReRevisable.not_of_ruleCapture`).
    Repairable at every failure need not settle (`reRevisable_never_settles`).
 
 §4 reads J3's frontier through `Agree`. §5 composes: pooling and finer readings keep soundness, a
@@ -92,12 +94,15 @@ theorem SoundFor.refuses_blurred {Agree : U → U → Prop} {S T : U → Prop}
 end Sound
 
 /-- **The best selection read off a group's couplings that is sound for `T` is itself read off
-them** (`Web.readOffCouplings_iff_closed`, `best_soundFor`). -/
-theorem Web.best_readOffCouplings {F C : Type} {W : Web F C} {obs : F → C → Prop}
+them, and every sound selection read off them passes only what it passes**
+(`Web.readOffCouplings_iff_closed`, `best_soundFor`, `SoundFor.within_best`). -/
+theorem _root_.Becoming.Web.best_readOffCouplings {F C : Type} {W : Web F C} {obs : F → C → Prop}
     {group : F → Prop} (T : (Nat → C → Nat) → Prop) :
-    W.ReadOffCouplings obs group
-      (BestSound (fun l l' => ∀ g, group g → ∀ t, W.AlikeThrough obs g l l' t) T) :=
-  Web.readOffCouplings_iff_closed.mpr (best_soundFor _ T).1
+    W.ReadOffCouplings obs group (BestSound (W.CouplingsAlike obs group) T) ∧
+      ∀ select, W.ReadOffCouplings obs group select → (∀ l, select l → T l) →
+        ∀ l, select l → BestSound (W.CouplingsAlike obs group) T l :=
+  ⟨Web.readOffCouplings_iff_closed.mpr (best_soundFor _ T).1,
+   fun _ reads sound => SoundFor.within_best ⟨Web.readOffCouplings_iff_closed.mp reads, sound⟩⟩
 
 /-! ## 2. A standard's verdict on the formation that produced it -/
 
@@ -112,7 +117,7 @@ def SelfEndorses (form : X → St) (eval : St → X → Prop) (x : X) : Prop :=
 
 /-- **Where the standard formed and its verdict read only a view of the formation,
 self-endorsement cannot authorize a target that fails at a formation with the same view**
-(`Closed.cannot_entail`, closedness derived from what the shaping reads). -/
+(`SoundFor.refuses_blurred`, closedness derived from what the shaping reads). -/
 theorem selfEndorsement_cannot_authorize_of_reads {V : Type w} {form : X → St}
     {eval : St → X → Prop} (view : X → V)
     (formReads : ∀ x y, view x = view y → form x = form y)
@@ -120,12 +125,11 @@ theorem selfEndorsement_cannot_authorize_of_reads {V : Type w} {form : X → St}
     {Target : X → Prop} {x x₀ : X} (holds : SelfEndorses form eval x) (same : view x = view x₀)
     (fails : ¬ Target x₀) :
     ¬ ∀ y, SelfEndorses form eval y → Target y :=
-  Closed.cannot_entail (R := fun a b => view a = view b)
-    (fun a ha b eq => by
+  fun sound => SoundFor.refuses_blurred (Agree := fun a b => view a = view b)
+    ⟨fun a ha b eq => by
       show eval (form b) b
       rw [← formReads a b eq]
-      exact (evalReads (form a) a b eq).mp ha)
-    holds same fails
+      exact (evalReads (form a) a b eq).mp ha, sound⟩ same fails holds
 
 /-- **Closed self-endorsement authorizes `T` exactly when it passes only what the best sound
 standard passes.** -/
@@ -208,14 +212,16 @@ def Voiced (P : Process S A) (mover : A → Ag) (actsOn : R → Ag → Prop) (q 
     (Fails : R → Prop) : Prop :=
   ∀ s g, Fails (q s) → actsOn (q s) g → ∃ a t, mover a = g ∧ P.step s a t
 
-/-- **Every change of a re-revisable standard is made by one it acts on**
-(`Gated.KeptByAt.change_passes`). -/
+/-- **Every change of a re-revisable standard is made, on the course, by one the standard then in
+force acts on** (`Gated.KeptByAt.change_passes`): the course splits at a configuration where the
+standard is still as it was, and a step from it by a move of an agent that standard acts on. -/
 theorem ReRevisable.change_by_actedOn {P : Process S A} {mover : A → Ag}
-    {actsOn : R → Ag → Prop} [∀ r g, Decidable (actsOn r g)] {q : S → R} {Fails : R → Prop}
-    {keeps : S → Prop} (rr : ReRevisable P mover actsOn q Fails keeps) {s t : S} {plan : List A}
-    (path : Trace P s plan t) (changed : q t ≠ q s) :
-    ∃ m a, a ∈ plan ∧ actsOn (q m) (mover a) :=
-  rr.only.change_passes path changed
+    {actsOn : R → Ag → Prop} (decides : ∀ r g, actsOn r g ∨ ¬ actsOn r g) {q : S → R}
+    {Fails : R → Prop} {keeps : S → Prop} (rr : ReRevisable P mover actsOn q Fails keeps)
+    {s t : S} {plan : List A} (path : Trace P s plan t) (changed : q t ≠ q s) :
+    ∃ pre a post m m', plan = pre ++ a :: post ∧ Trace P s pre m ∧ q m = q s ∧ P.step m a m' ∧
+      actsOn (q m) (mover a) ∧ Trace P m' post t :=
+  rr.only.change_passes (fun x a => decides (q x) (mover a)) path changed
 
 /-- **A state in the failure kernel refutes re-revisability**: where every course from a
 recoverable state keeps the standard failing (`gfp_step_viability`), nothing repairs it. -/
@@ -281,19 +287,22 @@ where `b` is `true`. The standard is the rule in force. -/
 def turnProcess (f : S → R → S) (h : S → R → R) : Process (S × R) Bool :=
   ⟨fun p b p' => p' = turn f h b p⟩
 
-/-- **A captured rule is not re-revisable.** Where the favoured rule raises the share (`Raises`),
-the rule is read monotonely off the share (`ReadsShare`) and favouring passes upward, a locked
-configuration stays locked at every turn (`RuleCapture.turn_locked`), so a recoverable locked
-configuration refutes re-revisability with failure "the rule favours", whoever the rule acts on. -/
+/-- **A captured rule is not re-revisable.** Where the favoured rule does not lower the share
+(`Raises`), the rule is read monotonely off the share (`ReadsShare`) and favouring passes upward,
+a locked configuration stays locked at every turn (`RuleCapture.turn_locked`). So, for any
+failure that every favouring rule meets (`failsOf`), a recoverable locked configuration refutes
+re-revisability, whoever the rule acts on. That a rule favouring the shapers fails what it is for
+is a reading, the premise `failsOf`. -/
 theorem ReRevisable.not_of_ruleCapture {P : Ideals.Preorder S} {M : Ideals.Preorder R}
     {favours : R → Prop} {f : S → R → S} {h : S → R → R} (raises : Raises P favours f)
     (monotone : ReadsShare P M h) (upper : ∀ {g g'}, M.le g g' → favours g → favours g')
+    {Fails : R → Prop} (failsOf : ∀ g, favours g → Fails g)
     {mover : Bool → Ag} {actsOn : R → Ag → Prop} {keeps : S × R → Prop} {p : S × R}
     (lock : Locked M favours h p) (rec : RecoverableBy (turnProcess f h) keeps p) :
-    ¬ ReRevisable (turnProcess f h) mover actsOn Prod.snd favours keeps :=
+    ¬ ReRevisable (turnProcess f h) mover actsOn Prod.snd Fails keeps :=
   ReRevisable.not_of_locked (L := Locked M favours h)
     (fun x lx _ ⟨b, step⟩ => step ▸ (turn_locked raises monotone upper b x lx).1)
-    (fun _ lx => lx.1) lock rec
+    (fun x lx => failsOf x.2 lx.1) lock rec
 
 end RuleCaptureLock
 
@@ -349,9 +358,10 @@ theorem SoundFor.refine {A A' : U → U → Prop} {S T : U → Prop}
     (finer : ∀ x y, A' x y → A x y) (h : SoundFor A S T) : SoundFor A' S T :=
   ⟨closed_antitone_rel finer h.1, h.2⟩
 
-/-- **A coarser reading loses what the finer passed.** Where a standard sound through `A` passes
-`u₁` and a coarser reading joins `u₁` to a failure `u₂`, the finer reading kept the two apart,
-and no standard sound through the coarser one passes `u₁`. -/
+/-- **A reading that joins what another kept apart loses what the other passed.** Where a standard
+sound through `A` passes `u₁` and a reading `A'` joins `u₁` to a failure `u₂`, `A` kept the two
+apart, and no standard sound through `A'` passes `u₁`: a summary that blurs a pair loses its good
+case. -/
 theorem SoundFor.lost_coarser {A A' : U → U → Prop} {S T : U → Prop} (h : SoundFor A S T)
     {u₁ u₂ : U} (passes : S u₁) (joined : A' u₁ u₂) (no : ¬ T u₂) :
     ¬ A u₁ u₂ ∧ ∀ S', SoundFor A' S' T → ¬ S' u₁ :=

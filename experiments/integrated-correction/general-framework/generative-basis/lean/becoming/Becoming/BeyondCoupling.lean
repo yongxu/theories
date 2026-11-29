@@ -34,7 +34,8 @@ relation and centers supplied. No ranking or axiom enters.
   both courses are feasible. Then every selection read off what couples into a pool (`pool`)
   within that closure selects the two courses alike. The courses, their levels and the rest's response come from the
   laws, through balance at every step; none is supplied. So no such selection holds exactly where
-  a property of the act holds, where it holds of one and not the other (`not_tracks_of_alike`).
+  a property of the act holds, where it holds of one and not the other (`not_tracks_of_alike`;
+  on the World's own reading, `Web.not_tracks_of_alike_couplings`).
 * **Significance enters selection only through the act.** Let the part act by the law its
   significance gives, and let that act read significance only within the closure on what couples
   in (`ActReadsWithin`, a premise on how significance acts, not a law). Then two significances
@@ -149,6 +150,11 @@ def ReadOffCouplings (obs : F → C → Prop) (group : F → Prop) (select : (Na
     Prop :=
   ∀ l l', (∀ g, group g → ∀ t, W.AlikeThrough obs g l l' t) → (select l ↔ select l')
 
+/-- Alike through every member's couplings at every step: what a selection read off a group's
+couplings cannot tell apart. -/
+def CouplingsAlike (obs : F → C → Prop) (group : F → Prop) (l l' : Nat → C → Nat) : Prop :=
+  ∀ g, group g → ∀ t, W.AlikeThrough obs g l l' t
+
 /-- The class of histories admitting every member as `l` does, at every step. -/
 def ContinuationClass (group : F → Prop) (l : Nat → C → Nat) : (Nat → C → Nat) → Prop :=
   fun m => ∀ g, group g → ∀ t, W.Admits (l t) t g ↔ W.Admits (m t) t g
@@ -209,7 +215,7 @@ theorem readOffCouplings_alike_iff {l l' : Nat → C → Nat} :
 member's couplings.** -/
 theorem readOffCouplings_iff_closed :
     W.ReadOffCouplings obs group select ↔
-      Kernel.Modal.Closed (fun l l' => ∀ g, group g → ∀ t, W.AlikeThrough obs g l l' t) select :=
+      Kernel.Modal.Closed (W.CouplingsAlike obs group) select :=
   ⟨fun reads l sel l' alike => (reads l l' alike).mp sel,
    fun closed l l' alike =>
      ⟨fun sel => closed l sel l' alike,
@@ -220,22 +226,21 @@ property telling it apart**: `Kernel.Modal.agree_refutes_closed_cert` with the W
 alike through the couplings. -/
 theorem not_tracks_of_alike_couplings {ι : Type} {level : ι → Nat → C → Nat}
     (reads : W.ReadOffCouplings obs group select) {i j : ι}
-    (alike : ∀ g, group g → ∀ t, W.AlikeThrough obs g (level i) (level j) t)
+    (alike : W.CouplingsAlike obs group (level i) (level j))
     {P : ι → Prop} (holds : P i) (fails : ¬ P j) : ¬ ∀ k, select (level k) ↔ P k :=
   fun tracks =>
     (Kernel.Modal.agree_refutes_closed_cert
-      (Agree := fun k k' => ∀ g, group g → ∀ t, W.AlikeThrough obs g (level k) (level k') t)
+      (Agree := fun k k' => W.CouplingsAlike obs group (level k) (level k'))
       alike holds fails (fun k => select (level k))
       (fun k sel k' al => (reads (level k) (level k') al).mp sel)).2.2
       ⟨fun k p => (tracks k).mpr p, fun k sel => (tracks k).mp sel⟩
 
 /-- **A selection read off what couples in that passes only histories meeting `T` refuses every
 history alike through the couplings with one that fails `T`** (`Kernel.Modal.Closed.not_entails`):
-the cost of soundness. -/
+what soundness asks. -/
 theorem sound_refuses_alike {T : (Nat → C → Nat) → Prop}
     (reads : W.ReadOffCouplings obs group select) (sound : ∀ l, select l → T l)
-    {l l' : Nat → C → Nat} (alike : ∀ g, group g → ∀ t, W.AlikeThrough obs g l l' t)
-    (no : ¬ T l') : ¬ select l :=
+    {l l' : Nat → C → Nat} (alike : W.CouplingsAlike obs group l l') (no : ¬ T l') : ¬ select l :=
   Kernel.Modal.Closed.not_entails (readOffCouplings_iff_closed.mp reads) sound alike no
 
 /-- **A selection read off continuations is turned exactly by a change in some member's
@@ -265,11 +270,17 @@ theorem separates_continuations {l l' : Nat → C → Nat} {g : F} (member : gro
 end Web
 
 /-- What is selected alike is tracked by no selection telling the two apart: a selection taking
-two indices alike holds exactly where a property holds at neither or at both. -/
+two indices alike holds exactly where a property holds at neither or at both. The generic case of
+`Kernel.Modal.agree_refutes_closed_cert`, with `Agree` "selected alike"; on the World, with `Agree`
+alike through the couplings, it is `Web.not_tracks_of_alike_couplings`. -/
 theorem not_tracks_of_alike {S X : Type} {level : S → X} {select : X → Prop} {s s' : S}
     (alike : select (level s) ↔ select (level s')) {P : S → Prop} (holds : P s) (fails : ¬ P s') :
     ¬ ∀ σ, select (level σ) ↔ P σ :=
-  fun tracks => fails ((tracks s').mp (alike.mp ((tracks s).mpr holds)))
+  fun tracks =>
+    (Kernel.Modal.agree_refutes_closed_cert
+      (Agree := fun σ σ' => select (level σ) ↔ select (level σ')) alike holds fails
+      (fun σ => select (level σ)) (fun _ sel _ same => same.mp sel)).2.2
+      ⟨fun σ p => (tracks σ).mpr p, fun σ sel => (tracks σ).mp sel⟩
 
 /-! ## No selection read off a continuation selects between acts alike on what couples in -/
 
