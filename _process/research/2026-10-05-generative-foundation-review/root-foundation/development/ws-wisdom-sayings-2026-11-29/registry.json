@@ -1,0 +1,1110 @@
+{
+ "about": "Row WS closed lists (29 Nov 2026, AI-written). Open by addition: a language, script or system root not listed is a warning, never an error; add it here. lang is ISO 639-3 (sign, ancient and constructed languages included; zxx for no linguistic content, und for undetermined); script is ISO 15924; the build composes BCP 47 tags (lang-Script) for pages. Ren's principle: \"The system itself should fit all languages and all symbols.\"",
+ "langs": {
+  "lzh": {
+   "name": "Literary (Classical) Chinese",
+   "scripts": [
+    "Hant",
+    "Hans",
+    "Jpan",
+    "Kore"
+   ]
+  },
+  "och": {
+   "name": "Old Chinese",
+   "scripts": [
+    "Hant"
+   ]
+  },
+  "ltc": {
+   "name": "Late Middle Chinese",
+   "scripts": [
+    "Hant"
+   ]
+  },
+  "cmn": {
+   "name": "Mandarin Chinese",
+   "scripts": [
+    "Hans",
+    "Hant",
+    "Latn"
+   ]
+  },
+  "yue": {
+   "name": "Cantonese",
+   "scripts": [
+    "Hant",
+    "Hans"
+   ]
+  },
+  "zho": {
+   "name": "Chinese (macrolanguage)",
+   "scripts": [
+    "Hans",
+    "Hant"
+   ]
+  },
+  "jpn": {
+   "name": "Japanese",
+   "scripts": [
+    "Jpan",
+    "Latn"
+   ]
+  },
+  "kor": {
+   "name": "Korean",
+   "scripts": [
+    "Kore",
+    "Hang",
+    "Latn"
+   ]
+  },
+  "okm": {
+   "name": "Middle Korean",
+   "scripts": [
+    "Kore"
+   ]
+  },
+  "vie": {
+   "name": "Vietnamese",
+   "scripts": [
+    "Latn",
+    "Hani"
+   ]
+  },
+  "bod": {
+   "name": "Tibetan",
+   "scripts": [
+    "Tibt",
+    "Latn"
+   ]
+  },
+  "xct": {
+   "name": "Classical Tibetan",
+   "scripts": [
+    "Tibt",
+    "Latn"
+   ]
+  },
+  "mon": {
+   "name": "Mongolian",
+   "scripts": [
+    "Cyrl",
+    "Mong"
+   ]
+  },
+  "cmg": {
+   "name": "Classical Mongolian",
+   "scripts": [
+    "Mong"
+   ]
+  },
+  "mnc": {
+   "name": "Manchu",
+   "scripts": [
+    "Mong"
+   ]
+  },
+  "san": {
+   "name": "Sanskrit",
+   "scripts": [
+    "Deva",
+    "Latn",
+    "Beng",
+    "Sidd",
+    "Gran",
+    "Telu",
+    "Knda",
+    "Mlym",
+    "Brah"
+   ]
+  },
+  "pli": {
+   "name": "Pāli",
+   "scripts": [
+    "Latn",
+    "Sinh",
+    "Thai",
+    "Mymr",
+    "Khmr",
+    "Deva",
+    "Laoo"
+   ]
+  },
+  "pra": {
+   "name": "Prakrit languages",
+   "scripts": [
+    "Deva",
+    "Brah",
+    "Latn"
+   ]
+  },
+  "hin": {
+   "name": "Hindi",
+   "scripts": [
+    "Deva"
+   ]
+  },
+  "urd": {
+   "name": "Urdu",
+   "scripts": [
+    "Arab"
+   ]
+  },
+  "ben": {
+   "name": "Bengali",
+   "scripts": [
+    "Beng"
+   ]
+  },
+  "tam": {
+   "name": "Tamil",
+   "scripts": [
+    "Taml"
+   ]
+  },
+  "oty": {
+   "name": "Old Tamil",
+   "scripts": [
+    "Taml"
+   ]
+  },
+  "tel": {
+   "name": "Telugu",
+   "scripts": [
+    "Telu"
+   ]
+  },
+  "kan": {
+   "name": "Kannada",
+   "scripts": [
+    "Knda"
+   ]
+  },
+  "mal": {
+   "name": "Malayalam",
+   "scripts": [
+    "Mlym"
+   ]
+  },
+  "mar": {
+   "name": "Marathi",
+   "scripts": [
+    "Deva"
+   ]
+  },
+  "guj": {
+   "name": "Gujarati",
+   "scripts": [
+    "Gujr"
+   ]
+  },
+  "pan": {
+   "name": "Punjabi",
+   "scripts": [
+    "Guru",
+    "Arab"
+   ]
+  },
+  "sin": {
+   "name": "Sinhala",
+   "scripts": [
+    "Sinh"
+   ]
+  },
+  "nep": {
+   "name": "Nepali",
+   "scripts": [
+    "Deva"
+   ]
+  },
+  "tha": {
+   "name": "Thai",
+   "scripts": [
+    "Thai"
+   ]
+  },
+  "khm": {
+   "name": "Khmer",
+   "scripts": [
+    "Khmr"
+   ]
+  },
+  "mya": {
+   "name": "Burmese",
+   "scripts": [
+    "Mymr"
+   ]
+  },
+  "lao": {
+   "name": "Lao",
+   "scripts": [
+    "Laoo"
+   ]
+  },
+  "ind": {
+   "name": "Indonesian",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "msa": {
+   "name": "Malay",
+   "scripts": [
+    "Latn",
+    "Arab"
+   ]
+  },
+  "jav": {
+   "name": "Javanese",
+   "scripts": [
+    "Latn",
+    "Java"
+   ]
+  },
+  "kaw": {
+   "name": "Kawi (Old Javanese)",
+   "scripts": [
+    "Kawi",
+    "Latn"
+   ]
+  },
+  "tgl": {
+   "name": "Tagalog",
+   "scripts": [
+    "Latn",
+    "Tglg"
+   ]
+  },
+  "hbo": {
+   "name": "Ancient Hebrew",
+   "scripts": [
+    "Hebr"
+   ]
+  },
+  "heb": {
+   "name": "Hebrew",
+   "scripts": [
+    "Hebr"
+   ]
+  },
+  "arc": {
+   "name": "Official Aramaic",
+   "scripts": [
+    "Armi",
+    "Hebr",
+    "Syrc"
+   ]
+  },
+  "syc": {
+   "name": "Classical Syriac",
+   "scripts": [
+    "Syrc"
+   ]
+  },
+  "arb": {
+   "name": "Standard Arabic",
+   "scripts": [
+    "Arab"
+   ]
+  },
+  "ara": {
+   "name": "Arabic (macrolanguage)",
+   "scripts": [
+    "Arab"
+   ]
+  },
+  "fas": {
+   "name": "Persian",
+   "scripts": [
+    "Arab"
+   ]
+  },
+  "pal": {
+   "name": "Middle Persian (Pahlavi)",
+   "scripts": [
+    "Phli",
+    "Latn"
+   ]
+  },
+  "ave": {
+   "name": "Avestan",
+   "scripts": [
+    "Avst",
+    "Latn"
+   ]
+  },
+  "peo": {
+   "name": "Old Persian",
+   "scripts": [
+    "Xpeo"
+   ]
+  },
+  "akk": {
+   "name": "Akkadian",
+   "scripts": [
+    "Xsux",
+    "Latn"
+   ]
+  },
+  "sux": {
+   "name": "Sumerian",
+   "scripts": [
+    "Xsux",
+    "Latn"
+   ]
+  },
+  "egy": {
+   "name": "Ancient Egyptian",
+   "scripts": [
+    "Egyp",
+    "Latn"
+   ]
+  },
+  "cop": {
+   "name": "Coptic",
+   "scripts": [
+    "Copt"
+   ]
+  },
+  "grc": {
+   "name": "Ancient Greek",
+   "scripts": [
+    "Grek",
+    "Latn"
+   ]
+  },
+  "gmy": {
+   "name": "Mycenaean Greek",
+   "scripts": [
+    "Linb"
+   ]
+  },
+  "ell": {
+   "name": "Modern Greek",
+   "scripts": [
+    "Grek"
+   ]
+  },
+  "lat": {
+   "name": "Latin",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "ota": {
+   "name": "Ottoman Turkish",
+   "scripts": [
+    "Arab"
+   ]
+  },
+  "tur": {
+   "name": "Turkish",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "hye": {
+   "name": "Armenian",
+   "scripts": [
+    "Armn"
+   ]
+  },
+  "kat": {
+   "name": "Georgian",
+   "scripts": [
+    "Geor"
+   ]
+  },
+  "gez": {
+   "name": "Geez",
+   "scripts": [
+    "Ethi",
+    "Latn"
+   ]
+  },
+  "amh": {
+   "name": "Amharic",
+   "scripts": [
+    "Ethi"
+   ]
+  },
+  "eng": {
+   "name": "English",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "enm": {
+   "name": "Middle English",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "ang": {
+   "name": "Old English",
+   "scripts": [
+    "Latn",
+    "Runr"
+   ]
+  },
+  "fra": {
+   "name": "French",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "deu": {
+   "name": "German",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "ita": {
+   "name": "Italian",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "spa": {
+   "name": "Spanish",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "por": {
+   "name": "Portuguese",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "nld": {
+   "name": "Dutch",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "rus": {
+   "name": "Russian",
+   "scripts": [
+    "Cyrl"
+   ]
+  },
+  "pol": {
+   "name": "Polish",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "chu": {
+   "name": "Church Slavonic",
+   "scripts": [
+    "Cyrs",
+    "Glag"
+   ]
+  },
+  "non": {
+   "name": "Old Norse",
+   "scripts": [
+    "Latn",
+    "Runr"
+   ]
+  },
+  "gle": {
+   "name": "Irish",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "sga": {
+   "name": "Old Irish",
+   "scripts": [
+    "Latn",
+    "Ogam"
+   ]
+  },
+  "fin": {
+   "name": "Finnish",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "dan": {
+   "name": "Danish",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "swe": {
+   "name": "Swedish",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "swa": {
+   "name": "Swahili",
+   "scripts": [
+    "Latn",
+    "Arab"
+   ]
+  },
+  "yor": {
+   "name": "Yoruba",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "ibo": {
+   "name": "Igbo",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "zul": {
+   "name": "Zulu",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "xho": {
+   "name": "Xhosa",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "sot": {
+   "name": "Southern Sotho",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "tsn": {
+   "name": "Tswana",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "aka": {
+   "name": "Akan",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "twi": {
+   "name": "Twi",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "hau": {
+   "name": "Hausa",
+   "scripts": [
+    "Latn",
+    "Arab"
+   ]
+  },
+  "ful": {
+   "name": "Fula",
+   "scripts": [
+    "Latn",
+    "Adlm",
+    "Arab"
+   ]
+  },
+  "bam": {
+   "name": "Bambara",
+   "scripts": [
+    "Latn",
+    "Nkoo"
+   ]
+  },
+  "wol": {
+   "name": "Wolof",
+   "scripts": [
+    "Latn",
+    "Arab"
+   ]
+  },
+  "lin": {
+   "name": "Lingala",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "kin": {
+   "name": "Kinyarwanda",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "lug": {
+   "name": "Ganda",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "som": {
+   "name": "Somali",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "orm": {
+   "name": "Oromo",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "tir": {
+   "name": "Tigrinya",
+   "scripts": [
+    "Ethi"
+   ]
+  },
+  "vai": {
+   "name": "Vai",
+   "scripts": [
+    "Vaii"
+   ]
+  },
+  "tzm": {
+   "name": "Central Atlas Tamazight",
+   "scripts": [
+    "Tfng",
+    "Latn"
+   ]
+  },
+  "nci": {
+   "name": "Classical Nahuatl",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "nah": {
+   "name": "Nahuatl languages",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "myn": {
+   "name": "Mayan languages",
+   "scripts": [
+    "Maya",
+    "Latn"
+   ]
+  },
+  "quc": {
+   "name": "Kʼicheʼ",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "yua": {
+   "name": "Yucatec Maya",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "que": {
+   "name": "Quechua",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "aym": {
+   "name": "Aymara",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "grn": {
+   "name": "Guarani",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "nav": {
+   "name": "Navajo",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "chr": {
+   "name": "Cherokee",
+   "scripts": [
+    "Cher",
+    "Latn"
+   ]
+  },
+  "oji": {
+   "name": "Ojibwe",
+   "scripts": [
+    "Latn",
+    "Cans"
+   ]
+  },
+  "cre": {
+   "name": "Cree",
+   "scripts": [
+    "Cans",
+    "Latn"
+   ]
+  },
+  "iku": {
+   "name": "Inuktitut",
+   "scripts": [
+    "Cans",
+    "Latn"
+   ]
+  },
+  "lkt": {
+   "name": "Lakota",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "moh": {
+   "name": "Mohawk",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "haw": {
+   "name": "Hawaiian",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "mri": {
+   "name": "Māori",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "smo": {
+   "name": "Samoan",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "fij": {
+   "name": "Fijian",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "pjt": {
+   "name": "Pitjantjatjara",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "wbp": {
+   "name": "Warlpiri",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "sme": {
+   "name": "Northern Sami",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "ase": {
+   "name": "American Sign Language",
+   "scripts": [
+    "Sgnw",
+    "Zxxx"
+   ]
+  },
+  "bfi": {
+   "name": "British Sign Language",
+   "scripts": [
+    "Sgnw",
+    "Zxxx"
+   ]
+  },
+  "csl": {
+   "name": "Chinese Sign Language",
+   "scripts": [
+    "Sgnw",
+    "Zxxx"
+   ]
+  },
+  "jsl": {
+   "name": "Japanese Sign Language",
+   "scripts": [
+    "Sgnw",
+    "Zxxx"
+   ]
+  },
+  "ins": {
+   "name": "Indian Sign Language",
+   "scripts": [
+    "Sgnw",
+    "Zxxx"
+   ]
+  },
+  "asf": {
+   "name": "Auslan",
+   "scripts": [
+    "Sgnw",
+    "Zxxx"
+   ]
+  },
+  "epo": {
+   "name": "Esperanto",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "zxx": {
+   "name": "No linguistic content (formal systems, figures)",
+   "scripts": [
+    "Zmth",
+    "Zsym",
+    "Zyyy",
+    "Latn"
+   ]
+  },
+  "und": {
+   "name": "Undetermined",
+   "scripts": []
+  },
+  "mul": {
+   "name": "Multiple languages",
+   "scripts": []
+  },
+  "mis": {
+   "name": "Uncoded languages",
+   "scripts": []
+  },
+  "fil": {
+   "name": "Filipino",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "tmr": {
+   "name": "Jewish Babylonian Aramaic",
+   "scripts": [
+    "Hebr"
+   ]
+  },
+  "jrb": {
+   "name": "Judeo-Arabic",
+   "scripts": [
+    "Hebr",
+    "Arab"
+   ]
+  },
+  "emy": {
+   "name": "Epigraphic Mayan",
+   "scripts": [
+    "Maya",
+    "Latn"
+   ]
+  },
+  "ono": {
+   "name": "Onondaga",
+   "scripts": [
+    "Latn"
+   ]
+  },
+  "ban": {
+   "name": "Balinese",
+   "scripts": [
+    "Bali",
+    "Latn"
+   ]
+  },
+  "ktz": {
+   "name": "Juǀʼhoan",
+   "scripts": [
+    "Latn"
+   ]
+  }
+ },
+ "scripts": {
+  "Latn": "Latin",
+  "Latf": "Latin (Fraktur)",
+  "Grek": "Greek",
+  "Cyrl": "Cyrillic",
+  "Cyrs": "Old Church Slavonic Cyrillic",
+  "Glag": "Glagolitic",
+  "Armn": "Armenian",
+  "Geor": "Georgian",
+  "Runr": "Runic",
+  "Ogam": "Ogham",
+  "Goth": "Gothic",
+  "Ital": "Old Italic",
+  "Copt": "Coptic",
+  "Hebr": "Hebrew",
+  "Arab": "Arabic",
+  "Syrc": "Syriac",
+  "Armi": "Imperial Aramaic",
+  "Samr": "Samaritan",
+  "Mand": "Mandaic",
+  "Phnx": "Phoenician",
+  "Avst": "Avestan",
+  "Phli": "Inscriptional Pahlavi",
+  "Xpeo": "Old Persian",
+  "Xsux": "Cuneiform, Sumero-Akkadian",
+  "Ugar": "Ugaritic",
+  "Egyp": "Egyptian hieroglyphs",
+  "Egyh": "Egyptian hieratic",
+  "Egyd": "Egyptian demotic",
+  "Ethi": "Ethiopic (Geʻez)",
+  "Tfng": "Tifinagh",
+  "Nkoo": "N’Ko",
+  "Vaii": "Vai",
+  "Adlm": "Adlam",
+  "Bamu": "Bamum",
+  "Deva": "Devanagari",
+  "Beng": "Bengali",
+  "Guru": "Gurmukhi",
+  "Gujr": "Gujarati",
+  "Orya": "Oriya",
+  "Taml": "Tamil",
+  "Telu": "Telugu",
+  "Knda": "Kannada",
+  "Mlym": "Malayalam",
+  "Sinh": "Sinhala",
+  "Brah": "Brahmi",
+  "Khar": "Kharoshthi",
+  "Sidd": "Siddham",
+  "Gran": "Grantha",
+  "Shrd": "Sharada",
+  "Tibt": "Tibetan",
+  "Phag": "Phags-pa",
+  "Mong": "Mongolian",
+  "Thai": "Thai",
+  "Laoo": "Lao",
+  "Khmr": "Khmer",
+  "Mymr": "Myanmar",
+  "Java": "Javanese",
+  "Bali": "Balinese",
+  "Kawi": "Kawi",
+  "Tglg": "Tagalog (Baybayin)",
+  "Hani": "Han",
+  "Hans": "Han (Simplified)",
+  "Hant": "Han (Traditional)",
+  "Bopo": "Bopomofo",
+  "Hira": "Hiragana",
+  "Kana": "Katakana",
+  "Jpan": "Japanese (Han + Hiragana + Katakana)",
+  "Hang": "Hangul",
+  "Kore": "Korean (Hangul + Han)",
+  "Yiii": "Yi",
+  "Tang": "Tangut",
+  "Kits": "Khitan small script",
+  "Nshu": "Nüshu",
+  "Linb": "Linear B",
+  "Lina": "Linear A",
+  "Cprt": "Cypriot syllabary",
+  "Maya": "Mayan hieroglyphs",
+  "Cher": "Cherokee",
+  "Cans": "Unified Canadian Aboriginal Syllabics",
+  "Sgnw": "SignWriting",
+  "Brai": "Braille",
+  "Dsrt": "Deseret",
+  "Zmth": "Mathematical notation",
+  "Zsym": "Symbols",
+  "Zsye": "Symbols (emoji)",
+  "Zinh": "Inherited",
+  "Zyyy": "Common (undetermined script)",
+  "Zxxx": "Unwritten",
+  "Zzzz": "Uncoded script"
+ },
+ "forms": [
+  "text",
+  "formula",
+  "figure",
+  "image",
+  "audio",
+  "video",
+  "gesture",
+  "oral-record"
+ ],
+ "bases": [
+  "stored",
+  "cited",
+  "recalled",
+  "checked"
+ ],
+ "withheld": [
+  "copyright",
+  "community-protocol",
+  "other"
+ ],
+ "relations": [
+  "agreement",
+  "scope",
+  "divergence",
+  "contrary-reading",
+  "no-counterpart"
+ ],
+ "derive_kinds": [
+  "translation",
+  "commentary",
+  "quotation",
+  "paraphrase",
+  "school"
+ ],
+ "notion_relations": [
+  "same",
+  "narrower",
+  "wider",
+  "differs"
+ ],
+ "system_roots": [
+  "chinese",
+  "buddhist",
+  "indian",
+  "greek",
+  "roman",
+  "abrahamic",
+  "tibetan",
+  "japanese",
+  "korean",
+  "southeast-asian",
+  "persian",
+  "near-eastern",
+  "african",
+  "indigenous",
+  "mesoamerican",
+  "andean",
+  "oceanian",
+  "arctic",
+  "european",
+  "islamic",
+  "science",
+  "mathematics",
+  "economics",
+  "philosophy",
+  "psychology",
+  "cybernetics",
+  "ai-alignment",
+  "law",
+  "medicine",
+  "formal",
+  "mesopotamian",
+  "tamil",
+  "pacific",
+  "austronesian",
+  "ancient-egyptian",
+  "slavic",
+  "celtic",
+  "norse",
+  "caribbean",
+  "central-asian",
+  "himalayan"
+ ],
+ "formal_systems": [
+  "formal/lean4",
+  "formal/math",
+  "formal/logic",
+  "formal/petri-net"
+ ]
+}
