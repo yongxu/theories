@@ -237,4 +237,247 @@ theorem sure_crossing_prob_zero {Obs : Type*} [Fintype Obs]
           treeExp_congr K (fun h' => if_neg (hnot h')) [] T
     _ = 0 := treeExp_const K 0 [] T
 
+/-! ## 5. Composition: two components dissipative in expectation, coupled
+
+AI-written (Round A, lane B4, 29 November 2026).
+
+The stochastic form of the kernel's `coupledPair` / `cyclic_pair_dissipative_invariant`. Two
+storages on the *same* history tree (one shared kernel `K`) that are each expected-dissipative
+compose: the sum of storages is expected-dissipative with the summed draw and supply. The proof is
+linearity of the one-step expectation (`treeExp_add` at horizon `1`). Under *pooled* neutrality
+(`draw₁ + draw₂ ≤ supply₁ + supply₂`, neither component neutral alone) the file's own
+`stochastic_sublevel_exit_bound`, applied to the composed component, bounds the probability that
+the summed storage reaches a threshold. -/
+
+/-- **Stochastic coupled pair (`ExpectedDissipative.add`).** Two expected-dissipative components
+over the same kernel `K` compose into one with storage `V₁ + V₂`, draw `draw₁ + draw₂` and supply
+`supply₁ + supply₂`. The step is `treeExp_add` at horizon `1`. -/
+theorem ExpectedDissipative.add {Obs : Type*} [Fintype Obs]
+    {K : List Obs → ObservationalFidelity.FinDist Obs}
+    {V₁ draw₁ supply₁ V₂ draw₂ supply₂ : List Obs → ℝ}
+    (h₁ : ExpectedDissipative K V₁ draw₁ supply₁)
+    (h₂ : ExpectedDissipative K V₂ draw₂ supply₂) :
+    ExpectedDissipative K (fun h => V₁ h + V₂ h) (fun h => draw₁ h + draw₂ h)
+      (fun h => supply₁ h + supply₂ h) := by
+  refine ⟨fun h => add_nonneg (h₁.nonneg h) (h₂.nonneg h), fun h => ?_⟩
+  have hlin : (∑ o : Obs, (K h).w o * (V₁ (o :: h) + V₂ (o :: h))) =
+      (∑ o : Obs, (K h).w o * V₁ (o :: h)) + ∑ o : Obs, (K h).w o * V₂ (o :: h) := by
+    rw [stepExp_eq_treeExp_one K (fun h' => V₁ h' + V₂ h') h, treeExp_add K V₁ V₂ h 1,
+      ← stepExp_eq_treeExp_one K V₁ h, ← stepExp_eq_treeExp_one K V₂ h]
+  show (∑ o : Obs, (K h).w o * (V₁ (o :: h) + V₂ (o :: h))) + (supply₁ h + supply₂ h) ≤
+    (V₁ h + V₂ h) + (draw₁ h + draw₂ h)
+  rw [hlin]
+  linarith [h₁.dissipative h, h₂.dissipative h]
+
+/-- A nonnegative constant multiple of an expected-dissipative component is expected-dissipative
+(storage, draw and supply scaled alike). The step is `treeExp_smul` at horizon `1`. -/
+theorem ExpectedDissipative.smul {Obs : Type*} [Fintype Obs]
+    {K : List Obs → ObservationalFidelity.FinDist Obs} {V draw supply : List Obs → ℝ}
+    (hD : ExpectedDissipative K V draw supply) {a : ℝ} (ha : 0 ≤ a) :
+    ExpectedDissipative K (fun h => a * V h) (fun h => a * draw h) (fun h => a * supply h) := by
+  refine ⟨fun h => mul_nonneg ha (hD.nonneg h), fun h => ?_⟩
+  have hlin : (∑ o : Obs, (K h).w o * (a * V (o :: h))) = a * ∑ o : Obs, (K h).w o * V (o :: h) := by
+    rw [stepExp_eq_treeExp_one K (fun h' => a * V h') h, treeExp_smul K a V h 1,
+      ← stepExp_eq_treeExp_one K V h]
+  show (∑ o : Obs, (K h).w o * (a * V (o :: h))) + a * supply h ≤ a * V h + a * draw h
+  rw [hlin, ← mul_add, ← mul_add]
+  exact mul_le_mul_of_nonneg_left (hD.dissipative h) ha
+
+/-- **Stochastic weighted coupled pair (`ExpectedDissipative.weighted`).** With nonnegative real
+weights `a, b`, the weighted storage `a V₁ + b V₂` is expected-dissipative with the weighted draw
+and supply: `ExpectedDissipative.smul` twice, then `ExpectedDissipative.add`. -/
+theorem ExpectedDissipative.weighted {Obs : Type*} [Fintype Obs]
+    {K : List Obs → ObservationalFidelity.FinDist Obs}
+    {V₁ draw₁ supply₁ V₂ draw₂ supply₂ : List Obs → ℝ}
+    (h₁ : ExpectedDissipative K V₁ draw₁ supply₁)
+    (h₂ : ExpectedDissipative K V₂ draw₂ supply₂) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    ExpectedDissipative K (fun h => a * V₁ h + b * V₂ h) (fun h => a * draw₁ h + b * draw₂ h)
+      (fun h => a * supply₁ h + b * supply₂ h) :=
+  (h₁.smul ha).add (h₂.smul hb)
+
+/-- **Pooled exit bound (`coupled_stochastic_sublevel_exit_bound`).** If the pooled draw is within
+the pooled supply at every history (neither component need be neutral alone), the probability that
+`V₁ + V₂` reaches `c > 0` within any horizon is at most `(V₁ [] + V₂ []) / c`. Proof: the file's
+`stochastic_sublevel_exit_bound` applied to the composed component `ExpectedDissipative.add`. -/
+theorem coupled_stochastic_sublevel_exit_bound {Obs : Type*} [Fintype Obs]
+    {K : List Obs → ObservationalFidelity.FinDist Obs}
+    {V₁ draw₁ supply₁ V₂ draw₂ supply₂ : List Obs → ℝ}
+    (h₁ : ExpectedDissipative K V₁ draw₁ supply₁)
+    (h₂ : ExpectedDissipative K V₂ draw₂ supply₂)
+    (hPooled : ∀ h, draw₁ h + draw₂ h ≤ supply₁ h + supply₂ h)
+    {c : ℝ} (hc : 0 < c) (T : ℕ) :
+    treeProb K (crossed (fun h => V₁ h + V₂ h) c) [] T ≤ (V₁ [] + V₂ []) / c :=
+  stochastic_sublevel_exit_bound (h₁.add h₂) hPooled hc T
+
+/-- Weighted pooled exit bound: under pooled weighted neutrality, the probability that
+`a V₁ + b V₂` reaches `c > 0` is at most `(a V₁ [] + b V₂ []) / c`; again the existing exit bound
+applied to `ExpectedDissipative.weighted`. -/
+theorem weighted_stochastic_sublevel_exit_bound {Obs : Type*} [Fintype Obs]
+    {K : List Obs → ObservationalFidelity.FinDist Obs}
+    {V₁ draw₁ supply₁ V₂ draw₂ supply₂ : List Obs → ℝ}
+    (h₁ : ExpectedDissipative K V₁ draw₁ supply₁)
+    (h₂ : ExpectedDissipative K V₂ draw₂ supply₂) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hPooled : ∀ h, a * draw₁ h + b * draw₂ h ≤ a * supply₁ h + b * supply₂ h)
+    {c : ℝ} (hc : 0 < c) (T : ℕ) :
+    treeProb K (crossed (fun h => a * V₁ h + b * V₂ h) c) [] T ≤ (a * V₁ [] + b * V₂ []) / c :=
+  stochastic_sublevel_exit_bound (h₁.weighted h₂ ha hb) hPooled hc T
+
+/-! ### n components indexed by a finite type -/
+
+/-- **Finite family (`ExpectedDissipative.finsetSum`).** Expected-dissipative components indexed by
+a `Fintype` on one shared kernel compose: the summed storage is expected-dissipative with the
+summed draw and supply. The step exchanges the two finite sums (`Finset.sum_comm`). -/
+theorem ExpectedDissipative.finsetSum {Obs ι : Type*} [Fintype Obs] [Fintype ι]
+    {K : List Obs → ObservationalFidelity.FinDist Obs}
+    {V draw supply : ι → List Obs → ℝ}
+    (hD : ∀ i, ExpectedDissipative K (V i) (draw i) (supply i)) :
+    ExpectedDissipative K (fun h => ∑ i, V i h) (fun h => ∑ i, draw i h)
+      (fun h => ∑ i, supply i h) := by
+  refine ⟨fun h => Finset.sum_nonneg fun i _ => (hD i).nonneg h, fun h => ?_⟩
+  have hlin : (∑ o : Obs, (K h).w o * ∑ i, V i (o :: h)) =
+      ∑ i, ∑ o : Obs, (K h).w o * V i (o :: h) := by
+    simp only [Finset.mul_sum]
+    exact Finset.sum_comm
+  show (∑ o : Obs, (K h).w o * ∑ i, V i (o :: h)) + ∑ i, supply i h ≤
+    (∑ i, V i h) + ∑ i, draw i h
+  rw [hlin, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+  exact Finset.sum_le_sum fun i _ => (hD i).dissipative h
+
+/-- Pooled exit bound for a finite family: if the summed draw is within the summed supply at
+every history, the probability that the summed storage reaches `c > 0` is at most
+`(∑ i, V i []) / c`, by `stochastic_sublevel_exit_bound` on `ExpectedDissipative.finsetSum`. -/
+theorem finset_stochastic_sublevel_exit_bound {Obs ι : Type*} [Fintype Obs] [Fintype ι]
+    {K : List Obs → ObservationalFidelity.FinDist Obs}
+    {V draw supply : ι → List Obs → ℝ}
+    (hD : ∀ i, ExpectedDissipative K (V i) (draw i) (supply i))
+    (hPooled : ∀ h, ∑ i, draw i h ≤ ∑ i, supply i h)
+    {c : ℝ} (hc : 0 < c) (T : ℕ) :
+    treeProb K (crossed (fun h => ∑ i, V i h) c) [] T ≤ (∑ i, V i []) / c :=
+  stochastic_sublevel_exit_bound (ExpectedDissipative.finsetSum hD) hPooled hc T
+
+/-! ### A non-vacuous witness: the bound holds for the pair and not for a part
+
+On a fair coin, two components pass a unit of storage back and forth by the parity of the history
+length. Component 1 holds `0` at even length and `2` at odd length; component 2 the reverse. Each
+alone rises in expectation at some history (it is not a supermartingale, and its own draw exceeds
+its own supply there), but the pair is pooled-neutral and its summed storage is the constant `2`. -/
+
+/-- The fair coin on `Bool`, the same kernel at every history. -/
+noncomputable def fairCoin : List Bool → ObservationalFidelity.FinDist Bool :=
+  fun _ => bernoulliDist (1 / 2) (by norm_num) (by norm_num)
+
+/-- Storage of component 1: `0` at even history length, `2` at odd. -/
+noncomputable def pingV₁ (h : List Bool) : ℝ := if h.length % 2 = 0 then 0 else 2
+/-- Storage of component 2: `2` at even history length, `0` at odd. -/
+noncomputable def pingV₂ (h : List Bool) : ℝ := if h.length % 2 = 0 then 2 else 0
+/-- Component 1 draws `2` at even length (it receives) and nothing at odd. -/
+noncomputable def pingDraw₁ (h : List Bool) : ℝ := if h.length % 2 = 0 then 2 else 0
+/-- Component 1 supplies `2` at odd length (it passes the unit on) and nothing at even. -/
+noncomputable def pingSupply₁ (h : List Bool) : ℝ := if h.length % 2 = 0 then 0 else 2
+/-- Component 2 draws `2` at odd length. -/
+noncomputable def pingDraw₂ (h : List Bool) : ℝ := if h.length % 2 = 0 then 0 else 2
+/-- Component 2 supplies `2` at even length. -/
+noncomputable def pingSupply₂ (h : List Bool) : ℝ := if h.length % 2 = 0 then 2 else 0
+
+private theorem parity_cons (o : Bool) (h : List Bool) :
+    ((o :: h).length % 2 = 0) ↔ ¬ (h.length % 2 = 0) := by
+  simp only [List.length_cons]
+  omega
+
+private theorem stepExp_const_of {Obs : Type*} [Fintype Obs]
+    (K : List Obs → ObservationalFidelity.FinDist Obs) (V : List Obs → ℝ) (h : List Obs) (r : ℝ)
+    (hV : ∀ o, V (o :: h) = r) :
+    (∑ o : Obs, (K h).w o * V (o :: h)) = r := by
+  simp only [hV, ← Finset.sum_mul, (K h).sum_eq_one, one_mul]
+
+theorem ping₁_expectedDissipative :
+    ExpectedDissipative fairCoin pingV₁ pingDraw₁ pingSupply₁ := by
+  refine ⟨fun h => by unfold pingV₁; split_ifs <;> norm_num, fun h => ?_⟩
+  by_cases he : h.length % 2 = 0
+  · rw [stepExp_const_of fairCoin pingV₁ h 2 fun o => by
+      unfold pingV₁; rw [if_neg ((parity_cons o h).not.mpr (not_not.mpr he))]]
+    unfold pingV₁ pingDraw₁ pingSupply₁; simp only [if_pos he]; norm_num
+  · rw [stepExp_const_of fairCoin pingV₁ h 0 fun o => by
+      unfold pingV₁; rw [if_pos ((parity_cons o h).mpr he)]]
+    unfold pingV₁ pingDraw₁ pingSupply₁; simp only [if_neg he]; norm_num
+
+theorem ping₂_expectedDissipative :
+    ExpectedDissipative fairCoin pingV₂ pingDraw₂ pingSupply₂ := by
+  refine ⟨fun h => by unfold pingV₂; split_ifs <;> norm_num, fun h => ?_⟩
+  by_cases he : h.length % 2 = 0
+  · rw [stepExp_const_of fairCoin pingV₂ h 0 fun o => by
+      unfold pingV₂; rw [if_neg ((parity_cons o h).not.mpr (not_not.mpr he))]]
+    unfold pingV₂ pingDraw₂ pingSupply₂; simp only [if_pos he]; norm_num
+  · rw [stepExp_const_of fairCoin pingV₂ h 2 fun o => by
+      unfold pingV₂; rw [if_pos ((parity_cons o h).mpr he)]]
+    unfold pingV₂ pingDraw₂ pingSupply₂; simp only [if_neg he]; norm_num
+
+/-- **The pair is pooled-neutral** at every history (with equality). -/
+theorem ping_pooled_neutral :
+    ∀ h, pingDraw₁ h + pingDraw₂ h ≤ pingSupply₁ h + pingSupply₂ h := by
+  intro h
+  unfold pingDraw₁ pingDraw₂ pingSupply₁ pingSupply₂
+  split_ifs <;> norm_num
+
+/-- **Neither part is neutral alone**: component 1's draw exceeds its supply at `[]`, component 2's
+at every one-step history. -/
+theorem ping_parts_not_neutral :
+    pingSupply₁ [] < pingDraw₁ [] ∧ ∀ o : Bool, pingSupply₂ [o] < pingDraw₂ [o] := by
+  refine ⟨by unfold pingSupply₁ pingDraw₁; norm_num, fun o => ?_⟩
+  unfold pingSupply₂ pingDraw₂; norm_num
+
+/-- **Neither part is a supermartingale** under the fair coin. -/
+theorem ping_parts_not_supermartingale :
+    ¬ IsNonnegSupermartingale fairCoin pingV₁ ∧ ¬ IsNonnegSupermartingale fairCoin pingV₂ := by
+  constructor
+  · rintro ⟨_, hsm⟩
+    have h0 := hsm []
+    rw [stepExp_const_of fairCoin pingV₁ [] 2 fun o => by unfold pingV₁; norm_num] at h0
+    unfold pingV₁ at h0; norm_num at h0
+  · rintro ⟨_, hsm⟩
+    have h0 := hsm [true]
+    rw [stepExp_const_of fairCoin pingV₂ [true] 2 fun o => by unfold pingV₂; norm_num] at h0
+    unfold pingV₂ at h0; norm_num at h0
+
+/-- **The bound holds for the sum** (`ping_pair_exit_bound`): by
+`coupled_stochastic_sublevel_exit_bound`, the probability that `pingV₁ + pingV₂` reaches `c > 0`
+within any horizon is at most `(pingV₁ [] + pingV₂ []) / c = 2 / c`. -/
+theorem ping_pair_exit_bound {c : ℝ} (hc : 0 < c) (T : ℕ) :
+    treeProb fairCoin (crossed (fun h => pingV₁ h + pingV₂ h) c) [] T ≤
+      (pingV₁ [] + pingV₂ []) / c :=
+  coupled_stochastic_sublevel_exit_bound ping₁_expectedDissipative ping₂_expectedDissipative
+    ping_pooled_neutral hc T
+
+/-- **The same bound fails for a part** (`ping_part_exit_bound_fails`): component 1 starts at
+`pingV₁ [] = 0`, so its own Ville bound would be `0 / 1 = 0`, yet it reaches `1` within one step
+with probability `1`. -/
+theorem ping_part_exit_bound_fails :
+    pingV₁ [] / 1 < treeProb fairCoin (crossed pingV₁ 1) [] 1 := by
+  have hcr : ∀ o : Bool, (if crossed pingV₁ 1 [o] then (1 : ℝ) else 0) = 1 := fun o =>
+    if_pos (crossed_of_ge pingV₁ 1 (by unfold pingV₁; norm_num))
+  have hP : treeProb fairCoin (crossed pingV₁ 1) [] 1 = 1 :=
+    stepExp_const_of fairCoin (fun h => if crossed pingV₁ 1 h then (1 : ℝ) else 0) [] 1 hcr
+  rw [hP]
+  unfold pingV₁
+  norm_num
+
+/-- **The three facts together (`stochastic_pair_nonvacuous_witness`).** On the fair coin:
+(1) each part is expected-dissipative, yet neither is neutral alone nor a supermartingale;
+(2) the pair is pooled-neutral; (3) the exit bound holds for the sum and fails for a part. -/
+theorem stochastic_pair_nonvacuous_witness :
+    (ExpectedDissipative fairCoin pingV₁ pingDraw₁ pingSupply₁ ∧
+      ExpectedDissipative fairCoin pingV₂ pingDraw₂ pingSupply₂ ∧
+      pingSupply₁ [] < pingDraw₁ [] ∧ (∀ o : Bool, pingSupply₂ [o] < pingDraw₂ [o]) ∧
+      ¬ IsNonnegSupermartingale fairCoin pingV₁ ∧ ¬ IsNonnegSupermartingale fairCoin pingV₂) ∧
+    (∀ h, pingDraw₁ h + pingDraw₂ h ≤ pingSupply₁ h + pingSupply₂ h) ∧
+    ((∀ {c : ℝ}, 0 < c → ∀ T : ℕ,
+        treeProb fairCoin (crossed (fun h => pingV₁ h + pingV₂ h) c) [] T ≤
+          (pingV₁ [] + pingV₂ []) / c) ∧
+      pingV₁ [] / 1 < treeProb fairCoin (crossed pingV₁ 1) [] 1) :=
+  ⟨⟨ping₁_expectedDissipative, ping₂_expectedDissipative, ping_parts_not_neutral.1,
+      ping_parts_not_neutral.2, ping_parts_not_supermartingale.1,
+      ping_parts_not_supermartingale.2⟩,
+    ping_pooled_neutral,
+    ⟨fun hc T => ping_pair_exit_bound hc T, ping_part_exit_bound_fails⟩⟩
+
 end ConstructiveSynthesis.StochasticDissipativity
