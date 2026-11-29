@@ -72,7 +72,8 @@ def Decodes (π : S → K) (f : S → V) (g : K → V) : Prop := ∀ s, f s = g 
 /-- A decoder exists only where the observable goes alike across what is merged. -/
 theorem lumped_of_decodes {π : S → K} {f : S → V} {g : K → V} (decodes : Decodes π f g) :
     Lumped π f :=
-  fun s s' same => (decodes s).trans ((congrArg g same).trans (decodes s').symm)
+  fun s s' same => Becoming.Kernel.Modal.merged_reads_alike (reads := fun w a => a = w)
+    (fun _ _ _ h h' => h.trans h'.symm) same (decodes s) (decodes s')
 
 /-- **Where the reduction has a section, a decoder exists exactly where the observable goes alike
 across what is merged.** -/
@@ -85,7 +86,8 @@ theorem decodes_iff_of_section {π : S → K} {f : S → V} (sec : K → S)
 exists exactly when the observable agrees there.** -/
 theorem decoder_pair_iff {π : S → K} {f : S → V} {s s' : S} (merged : π s = π s') :
     (∃ g : K → V, g (π s) = f s ∧ g (π s') = f s') ↔ f s = f s' :=
-  ⟨fun ⟨g, at_s, at_s'⟩ => at_s.symm.trans ((congrArg g merged).trans at_s'),
+  ⟨fun ⟨_, at_s, at_s'⟩ =>
+    Becoming.Kernel.Modal.merged_reads_alike (fun _ _ _ h h' => h.symm.trans h') merged at_s at_s',
    fun same => ⟨fun _ => f s, rfl, same⟩⟩
 
 /-- A reduction has no inverse on two different configurations it merges. -/
@@ -247,7 +249,7 @@ def Judges (family : List S) (π : S → K) (f : S → V) (judge : K → V) : Pr
 /-- A judge exists only where `f` goes alike across the members `π` merges. -/
 theorem lumpedOn_of_judges {family : List S} {π : S → K} {f : S → V} {judge : K → V}
     (judges : Judges family π f judge) : LumpedOn family π f :=
-  fun s s' mem mem' same => (judges s mem).symm.trans ((congrArg judge same).trans (judges s' mem'))
+  Becoming.Kernel.Modal.judge_alike_on (fun _ _ _ h h' => h.symm.trans h') judges
 
 variable [DecidableEq K]
 
@@ -283,7 +285,7 @@ observable tells apart.** -/
 theorem no_judge_of_merged {family : List S} {π : S → K} {f : S → V} {s s' : S}
     (mem : s ∈ family) (mem' : s' ∈ family) (merged : π s = π s') (apart : f s ≠ f s') :
     ¬ ∃ judge, Judges family π f judge :=
-  fun ⟨_, judges⟩ => apart (lumpedOn_of_judges judges s s' mem mem' merged)
+  Becoming.Kernel.Modal.merged_refutes_judge (fun _ _ _ h h' => h.symm.trans h') mem mem' merged apart
 
 /-! ## Readings through parts -/
 

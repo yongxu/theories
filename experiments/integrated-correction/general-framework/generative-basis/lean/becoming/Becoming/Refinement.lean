@@ -1,6 +1,7 @@
 import Becoming.Decidedness
 import Becoming.PredicateIteration
 import Becoming.Kernel.FiniteCounting
+import Becoming.Kernel.Enriched
 
 /-!
 # Refinement: a chain of equivalences stops within its classes
@@ -113,24 +114,24 @@ theorem Refining.steady_or_grown (refining : Refining R)
     (decided : ∀ k x y, x ∈ l → y ∈ l → Decided (R k x y)) {s : List X}
     (apart : DistinctUnder (R 0) s) (within : ∀ x, x ∈ s → x ∈ l) :
     ∀ j, (∃ k, k + s.length ≤ l.length ∧ SteadyAt R l k) ∨
-      ∃ r, DistinctUnder (R j) r ∧ (∀ x, x ∈ r → x ∈ l) ∧ s.length + j ≤ r.length
-  | 0 => .inr ⟨s, apart, within, Nat.le_refl _⟩
-  | j + 1 => match Refining.steady_or_grown refining decided apart within j with
-    | .inl found => .inl found
-    | .inr ⟨r, apart', within', long⟩ =>
-      have bound : j + s.length ≤ l.length :=
-        Eq.subst (motive := fun n => n ≤ l.length) (Nat.add_comm s.length j)
-          (Nat.le_trans long (apart'.length_le (refining.refl j) within'))
+      ∃ r, DistinctUnder (R j) r ∧ (∀ x, x ∈ r → x ∈ l) ∧ s.length + j ≤ r.length :=
+  Kernel.Enriched.witnessed_rank_steady_or_grown
+    (G := fun j m => ∃ r, DistinctUnder (R j) r ∧ (∀ x, x ∈ r → x ∈ l) ∧ m ≤ r.length)
+    (Steady := SteadyAt R l)
+    (fun j _ ⟨_, apart', within', long⟩ =>
+      Nat.le_trans long (apart'.length_le (refining.refl j) within'))
+    (fun j _ ⟨r, apart', within', long⟩ =>
       match Decided.exists_listed (l := l) (fun x mem => Decided.exists_listed (l := l)
           fun y mem' => (decided j x y mem mem').and (decided (j + 1) x y mem mem').not) with
-      | .inr absent => .inl ⟨j, bound, fun x y mem mem' joined =>
-        (decided (j + 1) x y mem mem').of_not_not fun parted => absent ⟨x, mem, y, mem', joined, parted⟩⟩
+      | .inr absent => .inl fun x y mem mem' joined =>
+        (decided (j + 1) x y mem mem').of_not_not fun parted => absent ⟨x, mem, y, mem', joined, parted⟩
       | .inl ⟨_, mem, _, mem', joined, parted⟩ =>
         match refining.grow decided apart' within' mem mem' joined parted with
         | ⟨z, inside, apart''⟩ => .inr ⟨z :: r, apart'', fun w mem'' =>
           match mem_cons_cases mem'' with
           | .inl same => Eq.subst (motive := fun v => v ∈ l) same.symm inside
-          | .inr later => within' w later, Nat.succ_le_succ long⟩
+          | .inr later => within' w later, Nat.succ_le_succ long⟩)
+    ⟨s, apart, within, Nat.le_refl _⟩
 
 /-- **The chain stops within its classes.** Where a list of `N` members holds the configurations,
 each step's relation is decided among them and `c` of them are pairwise apart at the first step,
@@ -139,11 +140,22 @@ theorem Refining.steady_within (refining : Refining R)
     (decided : ∀ k x y, x ∈ l → y ∈ l → Decided (R k x y)) {s : List X}
     (apart : DistinctUnder (R 0) s) (within : ∀ x, x ∈ s → x ∈ l) :
     ∃ k, k + s.length ≤ l.length ∧ SteadyAt R l k :=
-  match refining.steady_or_grown decided apart within (l.length + 1) with
-  | .inl found => found
-  | .inr ⟨_, apart', within', long⟩ =>
-    absurd (Nat.le_trans (Nat.le_add_left (l.length + 1) s.length)
-      (Nat.le_trans long (apart'.length_le (refining.refl _) within'))) (Nat.not_succ_le_self _)
+  Kernel.Enriched.witnessed_rank_stabilizes
+    (G := fun j m => ∃ r, DistinctUnder (R j) r ∧ (∀ x, x ∈ r → x ∈ l) ∧ m ≤ r.length)
+    (fun j _ ⟨_, apart', within', long⟩ =>
+      Nat.le_trans long (apart'.length_le (refining.refl j) within'))
+    (fun j _ ⟨r, apart', within', long⟩ =>
+      match Decided.exists_listed (l := l) (fun x mem => Decided.exists_listed (l := l)
+          fun y mem' => (decided j x y mem mem').and (decided (j + 1) x y mem mem').not) with
+      | .inr absent => .inl fun x y mem mem' joined =>
+        (decided (j + 1) x y mem mem').of_not_not fun parted => absent ⟨x, mem, y, mem', joined, parted⟩
+      | .inl ⟨_, mem, _, mem', joined, parted⟩ =>
+        match refining.grow decided apart' within' mem mem' joined parted with
+        | ⟨z, inside, apart''⟩ => .inr ⟨z :: r, apart'', fun w mem'' =>
+          match mem_cons_cases mem'' with
+          | .inl same => Eq.subst (motive := fun v => v ∈ l) same.symm inside
+          | .inr later => within' w later, Nat.succ_le_succ long⟩)
+    ⟨s, apart, within, Nat.le_refl _⟩
 
 /-- A single member is apart from nothing. -/
 theorem DistinctUnder.single {R : X → X → Prop} (x : X) : DistinctUnder R [x] :=
