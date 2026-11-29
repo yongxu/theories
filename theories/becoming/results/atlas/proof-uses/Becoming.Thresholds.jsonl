@@ -25,7 +25,7 @@
 {"name": "Becoming.couplesAt_of_reads", "uses": ["Becoming.Thresholds.pos_cond"]}
 {"name": "Becoming.couplesAt_reads", "uses": ["Becoming.Thresholds.cond_pos"]}
 {"name": "Becoming.couples_reads", "uses": ["Becoming.couplesAt_reads", "Becoming.couples_iff_couplesAt"]}
-{"name": "Becoming.held_while", "uses": ["Becoming.Flow.totals_alike_of_each", "Becoming.Thresholds.raise_step", "Becoming.Thresholds.same_step", "Becoming.le_succ_cases"]}
+{"name": "Becoming.held_while", "uses": ["Becoming.Flow.levels_related_until", "Becoming.Flow.totals_alike_of_each", "Becoming.Thresholds.raise_step", "Becoming.Thresholds.same_step"]}
 {"name": "Becoming.not_onLoop_unread", "uses": ["Becoming.couples_reads"]}
 {"name": "Becoming.offStock_other", "uses": []}
 {"name": "Becoming.offStock_stock", "uses": []}
