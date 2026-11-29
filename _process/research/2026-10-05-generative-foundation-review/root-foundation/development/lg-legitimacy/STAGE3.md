@@ -1,6 +1,6 @@
 # LG stage 3: joined to the package
 
-29 November 2026, at Ren's word "Start stage 3". AI-written. The payload is branch `claude/lg-stage3-20261129` at `8baa0f87b`, ready for the integrator's batch. No core run was made and no receipt moved. The core run, the proof-uses print and the render belong to the batch.
+29 November 2026, at Ren's word "Start stage 3". AI-written. The payload is branch `claude/lg-stage3-20261129` at `20c795584`, ready for the integrator's batch. The leaf was first named `Becoming.Legitimacy`; at Ren's word "soundness is much better" it is `Becoming.Soundness`, and below the new name is used. No core run was made and no receipt moved. The core run, the proof-uses print and the render belong to the batch.
 
 ## What changed
 
@@ -18,7 +18,7 @@
 - `Web.sound_refuses_alike` follows from `Closed.not_entails`.
 - The old `not_tracks_of_alike` keeps its statement, since record `selection-read-off-continuations` names it. It is now proved as the generic case of the same kernel law.
 
-**`Becoming/Legitimacy.lean`: a new leaf.** It is registered in `Becoming.lean`, in `check_becoming.py`'s `CORE`, and in `regions.json` (region `significance`, base `general`).
+**`Becoming/Soundness.lean`: a new leaf.** It is registered in `Becoming.lean`, in `check_becoming.py`'s `CORE`, and in `regions.json` (region `significance`, base `general`).
 - `SoundFor` and `BestSound` are Kernel I's guarded box and its greatest fixed point.
 - `Web.best_readOffCouplings`: the best selection read off a group's couplings is itself read off them, and contains every sound one.
 - Self-endorsement through a view, with `ClosedCapture`'s loop as a case.
@@ -28,7 +28,7 @@
 
 ## Checks
 
-- **Compile.** `scratch_build.py` built the three changed modules and the seven direct importers of the two edited ones (`AlignmentSpine`, `Copying`, `FromTheDynamics`, `HeldPossible`, `ReadingsPersist`, `ReadOffInTime`, `RuleHandoff`). That run covered 54 modules. All were clean, with empty axiom reports, and the signature checks of `Gated` and `BeyondCoupling` passed. Gated has 19 theorems, BeyondCoupling 30 and Legitimacy 24.
+- **Compile.** `scratch_build.py` built the three changed modules and the seven direct importers of the two edited ones (`AlignmentSpine`, `Copying`, `FromTheDynamics`, `HeldPossible`, `ReadingsPersist`, `ReadOffInTime`, `RuleHandoff`). That run covered 54 modules. All were clean, with empty axiom reports, and the signature checks of `Gated` and `BeyondCoupling` passed. Gated has 19 theorems, BeyondCoupling 30 and Soundness 24; after the rename, `Becoming.Soundness` was built again (clean, empty axiom report) and `test_theory_graph` passed again.
 - **Theory graph.** `test_theory_graph` was run on the payload tree: 16 tests OK. A reader found that it would have failed without the `regions.json` entry.
 - **Not run:** the core run, the other dependents of `Gated` (63 in all) and `BeyondCoupling` (21), and the full gate. Statements are unchanged, so dependents should not move, but only the core run shows it.
 
@@ -51,7 +51,7 @@ One Opus reader read the folds without building.
 - **`origin`/`ReflectedBy` and `change_located` are not generalized** the same way. It would be consistent, but nothing here needs it.
 - **No obstruction yet uses `ReRevisable.only`.** That is the handoff witness: a failing state from which no reachable move is allowed, with `RuleHandoff` narrowing who can revise.
 - **`SoundFor` stays outside Kernel I** while the KJ/RA batch holds `Kernel/Modal.lean`. Once that batch lands, moving `SoundFor` and `refuses_blurred` into Modal in the next batch that touches Modal costs no extra rebuild. `Web.sound_refuses_alike` then becomes `refuses_blurred`'s case.
-- **KJ/RA's `merged_refutes_judge`/`fiberDecode_exact_iff` refute exact judges, and `selfEndorsement_cannot_authorize_of_reads` refutes sound authorization.** Neither is a case of the other, and both rest on the same kernel law. Once both land, Legitimacy can cite them.
+- **KJ/RA's `merged_refutes_judge`/`fiberDecode_exact_iff` refute exact judges, and `selfEndorsement_cannot_authorize_of_reads` refutes sound authorization.** Neither is a case of the other, and both rest on the same kernel law. Once both land, Soundness can cite them.
 - **`odd` is defined a third time.** Two copies already exist, each in its own namespace.
 
 **Changed from STAGE2's plan:**

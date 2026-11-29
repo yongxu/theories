@@ -16,3 +16,9 @@ Asked whether to reword the line where it stands and to claim a row for legitima
 > Yes, do both
 
 Context. What the Lean shows is narrower than "no theorem evaluates": a statement reading only the dynamics entails no significance (`ReadsOnlyDynamics.not_entails`), and ranking theorems rank under an order they name (`Web.extension_ranked_of_increasingInOwn`, `Weighting.widens_iff_every_positive`). Legitimacy entered until now only as the supplied premise J4. The rewording is in [07 §1](../../theories/becoming/chapters/07-SIGNIFICANCE.md#with-respect-to); the row is LG on [the board](../../_process/BECOMING-WORKBOARD.md).
+
+After the sweep and stages 2 and 3, with the stage-3 leaf module named `Becoming.Legitimacy`, Ren wrote:
+
+> Legitimacy is a bad name - soundness is much better
+
+The module was renamed `Becoming.Soundness`. Its central notion is a standard sound for what it is for, through what it reads (`SoundFor`); it does not define legitimacy, which stays the row's question and the supplied premise J4.
