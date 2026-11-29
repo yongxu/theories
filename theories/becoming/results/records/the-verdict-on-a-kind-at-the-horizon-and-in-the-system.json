@@ -160,8 +160,8 @@
     "discrete-steps"
   ],
   "validation_scope": {
-    "en": "The scratch build compiled the joined Becoming.SelectionHorizon module. Its axiom audit reports 83 declarations across both halves, including 60 theorems, with empty axiom lists (tmp/ev17-1129/final/BUILD.json). The combined-tree receipt and source bindings are pending.",
-    "zh": "暂存构建已编译合并后的 Becoming.SelectionHorizon 模块。其公理审计报告列出两部分共 83 项声明，其中 60 项为定理，公理列表均为空（tmp/ev17-1129/final/BUILD.json）。合并树的回执与源码绑定待补。"
+    "en": "The scratch build compiled the joined Becoming.SelectionHorizon module. Its axiom audit reports 83 declarations across both halves, including 60 theorems, with empty axiom lists (tmp/ev17-1129/final/BUILD.json). The combined-tree core receipt `20261129T191502.046872Z` binds each cited module's source hash, with an empty authored axiom report.",
+    "zh": "暂存构建已编译合并后的 Becoming.SelectionHorizon 模块。其公理审计报告列出两部分共 83 项声明，其中 60 项为定理，公理列表均为空（tmp/ev17-1129/final/BUILD.json）。合并树的核心回执 `20261129T191502.046872Z` 绑定所引模块的源码哈希，作者公理报告为空。"
   },
   "next_delta": {
     "en": "Construct a descended World course with distinct drawing parents and actual transfers whose two-group offspring counts realise the witnessed reversal at its first gate failure.",
@@ -337,9 +337,10 @@
       "sha256": "d926fa9a205ec32409a525b3dd49731296d61b1d42205b3e6583d0bfac04668b"
     },
     {
-      "path": "TO-BIND",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "TO-BIND"
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "declarations": []
     }
   ],
   "proof_bindings": [
