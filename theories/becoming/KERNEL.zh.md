@@ -4,7 +4,7 @@
 
 [English](KERNEL.md) · [首页](../../README.zh.md) · **形式数学核** · [规范地图](CANONICAL-MAP.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [检验](../../TESTS.zh.md)
 
-*2026 年 11 月 29 日版，通读约需 41–54 分钟。*
+*2026 年 11 月 29 日版，通读约需 44–57 分钟。*
 
 把几个过程接起来，或换一个尺度看，哪些性质还能保留？假设一个信号经过两步处理。如果每一步都不会拉大两个可能输入之间的距离，那么把两步接起来，也不会拉大这个距离。这条结构规律只用到了大小关系的传递性。数学核的操作部分进一步证明哪些信道满足这个前提。保正且保持归一化的线性信道不会增大两个态之间的基距离。在有限概率分布上，得到的是总变差距离不增。对有限维量子态，若信道由一组有限的 Kraus 算子给出，则经过信道后迹距离不增。[组合律证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean) · [信道定理证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean)
 
@@ -32,7 +32,7 @@
 
 以下十项基本构造分布在 `Becoming.Kernel.*`（Core Kernel I）的五个锚点文件中。它们所在的闭合层共 16 个模块，只用 Lean 自带的基础库 `Init` 和仓库内的定义。读者因此可以独立于 Mathlib 检查这些关系规律。公理依赖另行核验，各项证明的公理清单均为空。五个文件除相互引用外，还用到 `Becoming.Prelude`、`Becoming.CoreHelpers`、`Becoming.GrammarLaws` 和 `GenerativeCore`。
 
-后续模块的证明调用了以下构造：闭包与分解定律（第 1–2 项）、参数独立性（第 3 项）、`gfp_step_viability`（第 4 项）、有序标度、非扩张映射与 `ScaleTube`（第 5–6 项）、交叉语境诸定理（第 7 项）、对角化（第 9 项），以及存量、鸽笼与 `(2, 3)` 冲突引理（第 10 项）。`DiscreteDissipative`、`BoundaryCone`、`VSimulation`、`BoundedRankChain`、一般的 `Gfp` 理论和互素相位引理，目前在 `Becoming/Kernel/` 之外还没有被用到；§1.2 的 Willems 网络与第 3 节的信念博弈不动点是另行证明的，前者在实数上，后者用 Mathlib 的 `OrderHom.gfp`。
+在核心包中，证明调用打印列出内核文件的 171 个定理与证明字段，其中 81 个在 `Becoming/Kernel/` 之外 27 个模块的证明中被直接调用。这些调用涉及：闭包与分解定律（第 1–2 项）、参数独立性（第 3 项）、不动点（第 4 项：`gfp_step_viability` 与 `gfp_fixed` 给出 `Viability.kernel_iff_gfp` 与 `kernel_step_iff`，`gfp_guardBoxOp_iff_within_closure` 给出 `held_iff_iter`）、轨迹律与网络律（第 5 项：`Stock.trace_balance` 与 `trace_falls` 是 `DiscreteDissipative.trace_paired_le` 的特例）、非扩张映射、`iterMap` 与 `ScaleTube`（第 6 项）、秩的稳定（第 8 项）、对角化（第 9 项：`Becoming.Diagonal` 的展开就是内核的展开），以及存量、鸽笼与 `(2, 3)` 冲突引理（第 10 项）。在核心包里，内核之外没有任何证明调用 `BoundaryCone`、`VSimulation`、交叉语境诸定理（第 7 项）、互素相位引理、`Network.pooled_le` 或双组件诸定律。其他包的情况按源码读出：`ScaleIrreducibility` 调用交叉语境诸定理，§1.2 的 Willems 定律中有五条是对 `Network.pooled_le` 与单组件定律的调用；第 3 节的信念博弈不动点建立在 Mathlib 的 `OrderHom.gfp` 上，并与内核的 `Gfp` 等同（`mem_winningBelief_iff_gfp`）；该包的回执在 Mathlib 的三条标准公理下核验了这一连接。
 
 1. **关系模态方框与闭包（`Modal.lean`）：**
    $$\mathrm{Box}_R(P)(x) :\equiv \forall y,\; R(x, y) \to P(y), \qquad \mathrm{Closed}_R(P) :\equiv \forall x,\; P(x) \to \mathrm{Box}_R(P)(x).$$
@@ -65,7 +65,7 @@
   - `θ → 0⁺`：先验期望 `∑ u ∈ S, π u * ℓ u`（`tendsto_riskSensitiveValue_zero_right`）；
   - `θ = 1`：在正似然与 `ℓ = log lik` 下，经 `-dvObjective` 精确还原贝叶斯变分自由能、经 `-riskSensitiveValue` 精确还原惊奇度（`dv_at_one_recovers_freeEnergy`）；
   - `θ → +∞`：精确收敛至最坏情形上确界 `S.sup' hNe ℓ`（`tendsto_riskSensitiveValue_atTop`），并在非空有限动作列表、非空纤维、有限自然数消耗与接口代价下精确还原 `L1` 极小极大负荷 `GenerativeViability.totalBurden`（`dv_atTop_min_act_recovers_totalBurden`）。
-- **Willems 耗散环路网络与紧小增益阈值（`WillemsDissipative.lean`）：** 关系耗散组件 `RelDissipative`（`storage x' - storage x ≤ supplyRate u (out x u)`）可经 `CyclicNetwork.toRelDissipative` 在有限反馈网络上组合。取非负组件权重。若所有接线允许的状态与输入的加权总供给均 ≤ 0，每个允许步就保持加权储能上界。若初态属于某个子水平集，且该集包含于守卫范围，`sublevel_certifies_kernel` 保证所有有限步可达状态（含初态）满足守卫。给定始于该初态的无穷轨线，`run_stays_viable` 将此结论用于每一时刻。对二组件二次交叉反馈（`0 ≤ γ₁, γ₂`，`supplyRate ≤ γᵢ² u² - y²`），严格正权重 $\lambda_2(\gamma_1, \gamma_2) := (1 + \gamma_1^2)/(1 + \gamma_2^2)$（其分母在 $\gamma_2 = 0$ 处仍严格为正）给出精确代数消去恒等式
+- **Willems 耗散环路网络与紧小增益阈值（`WillemsDissipative.lean`）：** 关系耗散组件 `RelDissipative`（`storage x' - storage x ≤ supplyRate u (out x u)`）可经 `CyclicNetwork.toRelDissipative` 在有限反馈网络上组合。以实数作为内核有序标度（`realScale`），组件即内核组件，网络即内核网络，其中五条定律是对内核定律的调用：三条单组件定律分别调用 `DiscreteDissipative.storage_step_le`、`neutral_pair_invariant` 与 `DiscreteDissipative.storage_trace_le`，网络的加权单步不等式调用 `Network.pooled_le`，网络的单步定律则是单组件定律用于合成后的网络。取非负组件权重。若所有接线允许的状态与输入的加权总供给均 ≤ 0，每个允许步就保持加权储能上界。若初态属于某个子水平集，且该集包含于守卫范围，`sublevel_certifies_kernel` 保证所有有限步可达状态（含初态）满足守卫。给定始于该初态的无穷轨线，`run_stays_viable` 将此结论用于每一时刻。对二组件二次交叉反馈（`0 ≤ γ₁, γ₂`，`supplyRate ≤ γᵢ² u² - y²`），严格正权重 $\lambda_2(\gamma_1, \gamma_2) := (1 + \gamma_1^2)/(1 + \gamma_2^2)$（其分母在 $\gamma_2 = 0$ 处仍严格为正）给出精确代数消去恒等式
   $$(\gamma_1^2 y_2^2 - y_1^2) + \lambda_2(\gamma_1, \gamma_2)(\gamma_2^2 y_1^2 - y_2^2) = -\frac{1 - (\gamma_1\gamma_2)^2}{1 + \gamma_2^2}(y_1^2 + y_2^2),$$
   在 `γ₁ * γ₂ ≤ 1` 时认证永恒 `Viability.Kernel`（`quadratic_small_gain_certifies_kernel`）；并配对具体 `gainComp` 环路在**任意** `γ₁, γ₂ > 0, γ₁ * γ₂ > 1`、非零初态与正储能权重下的参数化逃逸证人（`small_gain_gt_one_escapes_parametric`，具体 `(2, 1)` 证人 `small_gain_gt_one_escapes`）与离散 `Nat` 储备桥（`reserve_headroom_is_willems`，在 `draw ≤ res + renewal` 下 `V(res) = -(res : ℝ)`）。
 - **统一四象限周期表（`PeriodicTable.lean`、`Classicality.lean`、`PureMarginalFactorization.lean`、`Models/{ClassicalL2,QuantumL3}.lean`）：** `unified_periodic_table` 是四组各自已证命题的合取（`core_kernel_ii_master_synthesis` 另加已登记的周期表行、两个模型的基范数分离性和两个证人）：基底无关定律（**第 I 象限**：基范数 DPI、`ContractiveTube`、Willems 环路网络与小增益、通用 Helstrom 界 `abs_effect_diff_le_baseDist`、通用信息—扰动联系 `incompatible_implies_instrument_disturbs`、第 4 节所述的防火墙 2）、分离**第 II 象限**（`ClassicalL2`）与**第 III 象限**（`QuantumL3`）的四项无矩阵 **Tier +1** 经典性谓词，以及精确向下还原（**第 IV 象限**）：
@@ -89,7 +89,9 @@
 - **两个相互耦合的部分（`PolyComposition.coupled_closed_lax_kernel`）。** 给定基底以及两个取用它的组件各自的松弛模拟（采样步长有界）、耦合粗过程的证书、合成增益的小增益吸收条件 `α Δ + ε ≤ Δ`，以及底线余裕，即得耦合闭环系统的存续核。[记录（英文）](results/records/polynomial-dynamic-interfaces-and-coupled-laxity.md)
 - **升级（`epochChain_viability_kernel`）。** 只要第一个时期有证书和余裕，无论经过多少次由闸门把关的升级，系统都守住第一个时期的底线和当前时期的守卫。升级可以更换状态空间、接口、传感器和包络；每道闸门要求新时期有证书、底线不降，并在当前储备下留有余裕；基底规律保持不变。[记录（英文）](results/records/open-ended-epoch-handoff.md)
 
-尚未证明的有两项：一是三层及以上、写明余裕如何累积的定律；二是耦合组合的封闭性，它的结果是一个闭系统，还不是可以再参与组合的组件。
+另有两项定律推广了上述结果。沿一族细化、由任意多个收缩型松弛环节组成的链，其累积的边界余裕与偏移余裕可由各环节的数据写成闭式；只要有一个半径在最粗一层的增益下吸收这份累积余裕，并且守卫在累积偏移余裕之内仍然成立，第 0 层的证书就在任意深度给出存续核（`LaxSim.chain_eps`、`LaxSim.chain_eta`、`lax_kernel_of_chain_certificate`）。这一条件是充分而非必要的，所给余量也不声称可达；已构造的实例的模都是恒等映射，因此模的复合虽已证明，却还没有实例用到。[记录（英文）](results/records/lax-multi-scale-viability.md) 共用一个基底的两个开放松弛模拟，其乘积仍是开放松弛模拟（`OpenSubLaxSim.compose`）。因此，上面的两部分定律就是同一条开放组件封闭定律（`closed_lax_kernel`）作用于这个乘积；共用一个基底的 N 个部分，在由各部分模的和与最大值写成的同一个条件下封闭（`composeList_closed_lax_kernel`）。它的三部分实例只说明定律适用，并不说明定律必需；所有实例的块步长都是 1，因此偏移余裕的累积没有被检验。[记录（英文）](results/records/polynomial-dynamic-interfaces-and-coupled-laxity.md)
+
+尚未证明的有：把一个自带基底的封闭集群当作外层基底上的组件，以及上述任何条件的必要性。链的实例中，也还没有一个的模不是恒等映射。
 
 ---
 
