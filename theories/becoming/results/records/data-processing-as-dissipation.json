@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T12:33:42+00:00",
+  "reviewed_at_utc": "2026-11-29T13:03:20+00:00",
   "statement": {
     "en": "A map that keeps the distance between two states within what it was makes the pair a dissipative system, with the distance as storage and zero supply, so states within a bound stay within it. Under coarse-graining, relative entropy stays within its value before, by the variational law."
   },
@@ -100,7 +100,22 @@
     "OperationalSpace.DPIAsDissipation.indistinguishable_stays_indistinguishable",
     "OperationalSpace.RelativeEntropyDPI.divergence_push_le"
   ],
-  "dependencies": [],
+  "dependencies": [
+    {
+      "id": "free-energy-bounds-surprisal",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The relative-entropy data-processing theorems are stated on that record's finite divergence, Becoming.FreeEnergy.divergence, and their proofs unfold it."
+      }
+    },
+    {
+      "id": "market-protected-continuation",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The pairs within a bound are stated as a certificate and as lying in the invariance kernel of that record's law, Becoming.Viability.Certificate and Becoming.Viability.Kernel."
+      }
+    }
+  ],
   "related": [],
   "references": [
     {
@@ -157,6 +172,9 @@
   "history": [
     {
       "en": "29 November 2026 (row RA): created with the module. Built by an AI implementer from a brief, compiled alone, then with the round's other modules; the statements were read against the source by the session that wrote the brief. Receipt hashes and the validation scope are bound after the joined core run and the package checks."
+    },
+    {
+      "en": "29 November 2026: dependencies added on free-energy-bounds-surprisal (the divergence its relative-entropy theorems are stated on) and market-protected-continuation (the invariance kernel and certificate its bounded pairs are stated in), read from the Lean sources; the base-norm, Willems and Donsker–Varadhan laws its proofs call are held by no record, so no edge names them."
     }
   ]
 }

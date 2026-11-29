@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T12:33:42+00:00",
+  "reviewed_at_utc": "2026-11-29T13:03:20+00:00",
   "statement": {
     "en": "Where a storage of at least zero, with what is supplied, is on average within what it was with what is drawn, and the draw is within the supply, the storage reaches a threshold with probability at most its starting value over the threshold."
   },
@@ -102,7 +102,15 @@
     "ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound",
     "ConstructiveSynthesis.StochasticDissipativity.sure_crossing_prob_zero"
   ],
-  "dependencies": [],
+  "dependencies": [
+    {
+      "id": "a-network-of-dissipative-parts-is-one-part",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The sure case builds its real-valued scale as that record's ordered scale, Becoming.Kernel.DissipativeOpen.OrderedScale, and closes sublevels with the kernel's neutral_pair_invariant from the same module."
+      }
+    }
+  ],
   "related": [],
   "references": [
     {
@@ -147,6 +155,9 @@
   "history": [
     {
       "en": "29 November 2026 (row RA): created with the module. Built by an AI implementer from a brief, compiled alone, then with the round's other modules; the statements were read against the source by the session that wrote the brief. Receipt hashes and the validation scope are bound after the joined core run and the package checks."
+    },
+    {
+      "en": "29 November 2026: dependency added on a-network-of-dissipative-parts-is-one-part (the kernel's ordered scale the sure case is built on), read from the Lean source; neutral_pair_invariant is in that record's module but not among its declarations, and the Ville laws its proofs call are held by no record, so no edge names them."
     }
   ]
 }
