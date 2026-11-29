@@ -1045,7 +1045,7 @@ def network_wiring_probe (S : ConcernInterpretation N) (T : ConcernInterpretatio
             "mode": "replace",
             "end_marker": "end ConcernEmergence.PeriodicTable",
             "target_decl": "dualCoreConstructiveRow_decoder_probe",
-            "mutation_summary": "Condition the row theorem on affordability of the full micro partition. Its proof body still checks, but an affordable observer loses its decoder.",
+            "mutation_summary": "Condition the row theorem on affordability of the full micro partition. The proof body still checks. The original consumer can no longer project the decoder using the stated affordability premise alone.",
             "target": "theorem dualCoreConstructiveRow_holds : dualCoreConstructiveRow.Holds",
             "replacement": "theorem dualCoreConstructiveRow_holds (_micro : w3FitsReserve w3OMicro) : dualCoreConstructiveRow.Holds",
             "positive_snippet": """

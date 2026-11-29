@@ -170,9 +170,9 @@ def coordinatedNetworkHandoff (S : ConcernInterpretation N) (T : ConcernInterpre
     pullback_agree := rfl
     allowed_headroom := joint }
 
-/-- At a coordinated two-port handoff the physical pair process preserves the target
-small-gain sublevel and both stages' obligations at every reachable state. The extra draw
-is confined to the switch itself. -/
+/-- A concern handoff into the small-gain network bounds the reserve after the switch.
+From an initial pair in the storage sublevel, every reachable pair stays in that sublevel
+and satisfies the target full guard and the source anchor guard under projection. -/
 theorem quadratic_handoff_certifies_kernel {X₁ X₂ : Type}
     (C₁ : RelDissipative X₁ ℝ ℝ) (C₂ : RelDissipative X₂ ℝ ℝ) (γ₁ γ₂ R : ℝ)
     (h₁ : 0 ≤ γ₁) (h₂ : 0 ≤ γ₂) (hp : γ₁ * γ₂ ≤ 1)

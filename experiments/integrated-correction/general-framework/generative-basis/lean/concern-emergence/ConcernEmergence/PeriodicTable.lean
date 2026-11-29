@@ -53,9 +53,9 @@ synthesis uniting:
      condensation & quantum-trace equivalence on the 2-block `eqLeft` quotient with a non-constant
      observable (`0 ≠ 1`), while minority-harm protection (3-block `w3HarmEq`), continuous phase
      transitions, and non-commuting Pauli disturbance (`l3DisturbScale` / `towerPlusState`) live in
-     the companion `ConcernPhaseRegimeBundle`. The separate `w3_three_block_bridge` transports all
-     three W3 blocks through one Kraus step into the stage-two center. Its FT projector measures
-     the probability of minority harm under action A.
+     the companion `ConcernPhaseRegimeBundle`. The separate `w3_three_block_bridge` uses the measured
+     Kraus output on the three W3 labels to prepare a stage-two central state. Its FT projector
+     gives the probability of landing where action A would harm the minority.
 3. **Companion Regime-Specific Phase Bundle (`ConcernPhaseRegimeBundle` &
    `ConcernPhaseRegimeBundleLaw`, `Section 2B`):**
    Explicitly separated from `CoupledThreeLayerCoreLaw` as a bundle of **companion regime-specific

@@ -9,7 +9,7 @@ The network state is a dependent product. Its entities form a tagged sum. A targ
 | Theorems or constructions | Guarantee and boundary |
 |---|---|
 | `networkAnchorPullback`, `networkConcernPullback`, `network_reach_projects` | Every joint history projects to a local history. Preserving tagged harm requires extending a local harm witness to one allowed tuple. |
-| `network_sublevel_and_components_certify`, `coordinatedNetworkHandoff`, `quadratic_handoff_certifies_kernel` | Local certificates protect the individual floors. Membership in the target sublevel protects the joint guard. The two-port specialization needs nonnegative gains with product at most one. Each switch draw appears once in the summed balance. |
+| `network_sublevel_and_components_certify`, `coordinatedNetworkHandoff`, `quadratic_handoff_certifies_kernel` | Local certificates protect the individual floors. Membership in the target sublevel protects the joint guard. The two-port theorem takes a concern handoff into a small-gain network, an initial pair in the sublevel, and nonnegative gains with product at most one. It bounds the reserve after switching. The network construction sums each component draw once. |
 | `synchronized_tower_handoff` | Two components sharing a port each debit one unit. Total reserve falls from eight to six and an infinite target run exists. |
 | `asynchronous_small_gain_escape`, `asynchronous_boundary_step` | Both coordinated modes have unit gain product. Sustaining the intermediate mode (2,2) lets every nonzero starting pair escape every finite positive-weight quadratic sublevel. One mixed-mode step already raises the original storage from one to sixteen. |
 
@@ -24,7 +24,7 @@ The reserve model uses a separate reading and true reserve. The flow theorems qu
 | `measured_error_tube`, `measured_error_tube_attained`, `measured_handoff_product_floor`, `measured_handoff_invariant_radius` | The exact upper envelope weights each defect by every subsequent multiplier. An equality trajectory exists for every nonnegative multiplier sequence, including zeros. For 0 ≤ λ < 1, an initial error ≤ R and λR + ε ≤ R suffice for a floor margin of R throughout the run. |
 | `storage_antitone_of_supply_nonpos`, `weighted_storage_antitone`, `storage_le_gronwallBound` | Nonpositive supply bounds signed storage on the interval. A finite network needs nonnegative weights and nonpositive weighted net supply. Affine upper drift bounds storage by the scalar Grönwall solution with the stated initial value. |
 | `replicatorODE_local_exists`, `scalarFlow_eq_of_hits_equilibrium`, `scalarFlow_equilibrium_barrier`, `replicatorODE_unit_interval` | Picard–Lindelöf gives a positive local existence interval for every affine advantage. Two-sided uniqueness for a continuously differentiable scalar field prevents crossing or reaching an equilibrium from a different initial value within a solution interval. Starting in [0,1] preserves both bounds. |
-| `assortmentODE_drift`, `synergyODE_basin_drift` | The sign of assortment advantage determines monotonicity. For admissible bistable parameters, solutions below (c − b₀)/s drift downward and those above drift upward. Endpoint and threshold starts are included. Long-time convergence would additionally need continuation. |
+| `assortmentODE_drift`, `synergyODE_basin_drift` | For a solution starting in [0,1], nonnegative assortment advantage gives a nondecreasing share and nonpositive advantage a nonincreasing share. With admissible bistable parameters, initial shares in [0,(c − b₀)/s] stay there and are nonincreasing. Initial shares in [(c − b₀)/s,1] stay there and are nondecreasing. Long-time convergence would additionally need continuation. |
 
 ## Broadcasting finite density states
 
@@ -41,9 +41,9 @@ The closed micro step and its macro quotient both update with probability 3/4 an
 
 | Theorems | Guarantee and boundary |
 |---|---|
-| `w3_ft_iff_minority_harm`, `w3Sector_injective`, `w3_post_channel_row` | The FT label detects exactly when action A harms the minority. All three labels occupy distinct sectors. Measuring after the channel reproduces the macro transition row. |
+| `w3_ft_iff_minority_harm`, `w3Sector_injective`, `w3_post_channel_row` | The FT label identifies the destination states where choosing action A would harm the minority. All three labels occupy distinct sectors. Measuring after the channel reproduces the macro transition row. |
 | `w3_tower_edge_law`, `w3_tower_unused_mass`, `w3_tower_label_trace` | For any distribution on the three labels the central tower law is its pushforward. Every occupied projector has complex trace equal to its probability, and TT has zero probability. |
-| `w3_three_block_bridge`, `w3_minority_harm_trace`, `w3_merge_ff_ft_breaks_trace` | For each of the four micro inputs the same distribution is recovered at each layer. Merging FF and FT forbids an exact decoder for the FT trace. Their post-step minority-harm probabilities differ by 1/2. |
+| `w3_three_block_bridge`, `w3_minority_harm_trace`, `w3_merge_ff_ft_breaks_trace` | For each of the four micro inputs the same distribution is recovered at each layer. Merging FF and FT forbids an exact decoder for the FT trace. Their probabilities of landing where A would harm the minority differ by 1/2. |
 
 ## Method §12
 
