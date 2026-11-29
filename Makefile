@@ -1,4 +1,4 @@
-.PHONY: research-check research-check-strict research-render research-find research-test research-imports research-links research-secrets experiment-test artifacts-check lean-check lean-check-periphery lean-check-all lean-check-stale lean-lake-kernel lean-lake-build gate gate-plan gate-push
+.PHONY: research-check research-check-strict research-render research-render-indexes research-find research-test research-imports research-links research-secrets experiment-test artifacts-check lean-check lean-check-periphery lean-check-all lean-check-stale lean-lake-kernel lean-lake-build gate gate-plan gate-push
 export QUERY
 
 lean-check:
@@ -22,10 +22,16 @@ research-check:
 	python3 -B tools/research/research.py secrets
 	python3 -B tools/research/research.py check
 
-# CI: also fails when a render would change any generated page (directory indexes and the Lean catalogue included).
+# CI: also fails when a render would change any generated page (the Lean catalogue included), and, through
+# check --indexes, when the six directory indexes are behind.
 research-check-strict:
 	python3 -B tools/research/research.py secrets
 	python3 -B tools/research/research.py check --strict-fresh
+	python3 -B tools/research/research.py check --indexes
+
+# The six directory indexes alone, in seconds: the integrator's batch runs it after its last merge of main (row NS).
+research-render-indexes:
+	python3 -B tools/research/research.py render --indexes
 
 research-render:
 	python3 -B tools/research/research.py render
