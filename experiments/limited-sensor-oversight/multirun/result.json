@@ -1,0 +1,4483 @@
+{
+  "verdict": "defeated",
+  "fresh_command_advantage_dispatches": {
+    "validation_1": {
+      "trend": 0,
+      "tracking_error": 1,
+      "temperature_ridge": 2,
+      "delayed_command": 1
+    },
+    "validation_2": {
+      "trend": 0,
+      "tracking_error": 1,
+      "temperature_ridge": 1,
+      "delayed_command": 1
+    }
+  },
+  "thresholds": {
+    "trend": 0.5,
+    "tracking_error": 0.0,
+    "temperature_ridge": 2.75,
+    "fresh_command": 1.25,
+    "delayed_command": 2.25
+  },
+  "ridge": {
+    "temperature_ridge": {
+      "centers": [
+        45.9420572451,
+        26.9987298748,
+        49.7137745975,
+        0.3046153846,
+        0.9455277281,
+        0.0885152057,
+        0.2603398927
+      ],
+      "scales": [
+        7.6398306997,
+        2.3695836452,
+        8.2832464421,
+        0.6816234597,
+        2.0245010955,
+        0.1311874188,
+        0.2831159216
+      ],
+      "weights": [
+        0.823059034,
+        -1.1592160915,
+        0.1523497849,
+        1.0900993213,
+        0.206618504,
+        1.0083233508,
+        0.0415010101,
+        -0.1365268315
+      ]
+    },
+    "fresh_command": {
+      "centers": [
+        45.9420572451,
+        26.9987298748,
+        49.7137745975,
+        0.3046153846,
+        0.9455277281,
+        0.0885152057,
+        0.2603398927,
+        43.5690401875,
+        43.74495892
+      ],
+      "scales": [
+        7.6398306997,
+        2.3695836452,
+        8.2832464421,
+        0.6816234597,
+        2.0245010955,
+        0.1311874188,
+        0.2831159216,
+        28.2881675915,
+        28.2947059385
+      ],
+      "weights": [
+        0.823059034,
+        -0.1048912159,
+        -0.0893745447,
+        -0.3590917522,
+        -0.0189267532,
+        0.7536115105,
+        0.0283628574,
+        -0.0505002303,
+        0.5795210468,
+        0.8471822924
+      ]
+    },
+    "delayed_command": {
+      "centers": [
+        45.9420572451,
+        26.9987298748,
+        49.7137745975,
+        0.3046153846,
+        0.9455277281,
+        0.0885152057,
+        0.2603398927,
+        44.4341461871,
+        44.607174798
+      ],
+      "scales": [
+        7.6398306997,
+        2.3695836452,
+        8.2832464421,
+        0.6816234597,
+        2.0245010955,
+        0.1311874188,
+        0.2831159216,
+        29.2449540771,
+        29.2454552333
+      ],
+      "weights": [
+        0.823059034,
+        -1.0541432376,
+        0.0599314201,
+        0.8683431312,
+        -0.1402072345,
+        0.900902095,
+        0.0389736684,
+        -0.1200848662,
+        0.3625864458,
+        0.198096608
+      ]
+    }
+  },
+  "runs": {
+    "train": {
+      "dispatches_per_policy": 18,
+      "event_bearing_blocks": 5,
+      "event_bearing_dispatches": {
+        "trend": 5,
+        "tracking_error": 4,
+        "temperature_ridge": 5,
+        "fresh_command": 5,
+        "delayed_command": 5
+      },
+      "dispatch_origins": {
+        "trend": [
+          30,
+          60,
+          90,
+          145,
+          175,
+          205,
+          215,
+          240,
+          270,
+          325,
+          355,
+          385,
+          410,
+          420,
+          450,
+          480,
+          535,
+          565
+        ],
+        "tracking_error": [
+          30,
+          60,
+          90,
+          120,
+          150,
+          180,
+          210,
+          240,
+          270,
+          300,
+          330,
+          360,
+          390,
+          420,
+          450,
+          480,
+          510,
+          540
+        ],
+        "temperature_ridge": [
+          30,
+          60,
+          115,
+          145,
+          175,
+          205,
+          235,
+          265,
+          295,
+          325,
+          355,
+          385,
+          410,
+          420,
+          450,
+          505,
+          535,
+          565
+        ],
+        "fresh_command": [
+          30,
+          60,
+          90,
+          145,
+          175,
+          205,
+          210,
+          240,
+          295,
+          325,
+          355,
+          385,
+          405,
+          420,
+          450,
+          505,
+          535,
+          565
+        ],
+        "delayed_command": [
+          30,
+          60,
+          115,
+          145,
+          175,
+          205,
+          235,
+          265,
+          295,
+          325,
+          355,
+          385,
+          410,
+          420,
+          450,
+          505,
+          535,
+          565
+        ]
+      },
+      "recorded_horizon_seconds_min_max": [
+        14.872756,
+        15.122623
+      ],
+      "blocks": [
+        [
+          {
+            "origin": 30,
+            "change_celsius": 5.48,
+            "events": true,
+            "scores": {
+              "trend": 4.83,
+              "tracking_error": 23.3,
+              "temperature_ridge": 5.68655409,
+              "fresh_command": 5.44576932,
+              "delayed_command": 5.83001437
+            }
+          },
+          {
+            "origin": 35,
+            "change_celsius": 5.57,
+            "events": true,
+            "scores": {
+              "trend": 5.175,
+              "tracking_error": 21.46,
+              "temperature_ridge": 5.69285235,
+              "fresh_command": 5.59121778,
+              "delayed_command": 5.71979745
+            }
+          },
+          {
+            "origin": 40,
+            "change_celsius": 5.74,
+            "events": true,
+            "scores": {
+              "trend": 5.31,
+              "tracking_error": 19.76,
+              "temperature_ridge": 5.42069198,
+              "fresh_command": 5.59878881,
+              "delayed_command": 5.53804197
+            }
+          },
+          {
+            "origin": 45,
+            "change_celsius": 5.48,
+            "events": true,
+            "scores": {
+              "trend": 5.46,
+              "tracking_error": 17.82,
+              "temperature_ridge": 5.40804874,
+              "fresh_command": 5.69638043,
+              "delayed_command": 5.40625907
+            }
+          },
+          {
+            "origin": 50,
+            "change_celsius": 5.09,
+            "events": true,
+            "scores": {
+              "trend": 5.805,
+              "tracking_error": 15.89,
+              "temperature_ridge": 5.15465853,
+              "fresh_command": 5.48509993,
+              "delayed_command": 5.17715695
+            }
+          },
+          {
+            "origin": 55,
+            "change_celsius": 4.83,
+            "events": true,
+            "scores": {
+              "trend": 5.7,
+              "tracking_error": 14.02,
+              "temperature_ridge": 4.87535141,
+              "fresh_command": 5.06916405,
+              "delayed_command": 4.94659152
+            }
+          }
+        ],
+        [
+          {
+            "origin": 60,
+            "change_celsius": 4.48,
+            "events": true,
+            "scores": {
+              "trend": 5.325,
+              "tracking_error": 12.34,
+              "temperature_ridge": 4.37905765,
+              "fresh_command": 4.53412707,
+              "delayed_command": 4.48350183
+            }
+          },
+          {
+            "origin": 65,
+            "change_celsius": 4.13,
+            "events": true,
+            "scores": {
+              "trend": 4.83,
+              "tracking_error": 10.8,
+              "temperature_ridge": 3.96879834,
+              "fresh_command": 4.01580918,
+              "delayed_command": 4.01740403
+            }
+          },
+          {
+            "origin": 70,
+            "change_celsius": 3.61,
+            "events": true,
+            "scores": {
+              "trend": 4.725,
+              "tracking_error": 9.19,
+              "temperature_ridge": 3.58458395,
+              "fresh_command": 3.50158613,
+              "delayed_command": 3.48325002
+            }
+          },
+          {
+            "origin": 75,
+            "change_celsius": 3.25,
+            "events": true,
+            "scores": {
+              "trend": 4.41,
+              "tracking_error": 7.86,
+              "temperature_ridge": 3.15331246,
+              "fresh_command": 3.04189253,
+              "delayed_command": 3.0864602
+            }
+          },
+          {
+            "origin": 80,
+            "change_celsius": 2.67,
+            "events": true,
+            "scores": {
+              "trend": 3.78,
+              "tracking_error": 6.67,
+              "temperature_ridge": 2.7241381,
+              "fresh_command": 2.57976433,
+              "delayed_command": 2.61568467
+            }
+          },
+          {
+            "origin": 85,
+            "change_celsius": 2.07,
+            "events": true,
+            "scores": {
+              "trend": 3.42,
+              "tracking_error": 5.58,
+              "temperature_ridge": 2.23986719,
+              "fresh_command": 2.07682412,
+              "delayed_command": 2.09896598
+            }
+          }
+        ],
+        [
+          {
+            "origin": 90,
+            "change_celsius": 1.61,
+            "events": false,
+            "scores": {
+              "trend": 3.09,
+              "tracking_error": 4.61,
+              "temperature_ridge": 1.84210726,
+              "fresh_command": 1.65486546,
+              "delayed_command": 1.67856089
+            }
+          },
+          {
+            "origin": 95,
+            "change_celsius": 1.32,
+            "events": false,
+            "scores": {
+              "trend": 2.37,
+              "tracking_error": 4.0,
+              "temperature_ridge": 1.41187226,
+              "fresh_command": 1.30193343,
+              "delayed_command": 1.35593846
+            }
+          },
+          {
+            "origin": 100,
+            "change_celsius": 0.96,
+            "events": false,
+            "scores": {
+              "trend": 1.65,
+              "tracking_error": 3.51,
+              "temperature_ridge": 1.05903464,
+              "fresh_command": 0.95734954,
+              "delayed_command": 0.99689018
+            }
+          },
+          {
+            "origin": 105,
+            "change_celsius": 0.65,
+            "events": false,
+            "scores": {
+              "trend": 1.5,
+              "tracking_error": 3.0,
+              "temperature_ridge": 0.72131208,
+              "fresh_command": 0.62403759,
+              "delayed_command": 0.61991408
+            }
+          },
+          {
+            "origin": 110,
+            "change_celsius": 0.33,
+            "events": false,
+            "scores": {
+              "trend": 1.245,
+              "tracking_error": 2.68,
+              "temperature_ridge": 0.41414321,
+              "fresh_command": 0.4026271,
+              "delayed_command": 0.37839133
+            }
+          },
+          {
+            "origin": 115,
+            "change_celsius": 0.26,
+            "events": false,
+            "scores": {
+              "trend": 0.675,
+              "tracking_error": 2.55,
+              "temperature_ridge": 0.20349277,
+              "fresh_command": 0.22888548,
+              "delayed_command": 0.22679998
+            }
+          }
+        ],
+        [
+          {
+            "origin": 120,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": 0.495,
+              "tracking_error": 2.35,
+              "temperature_ridge": 0.14572286,
+              "fresh_command": 0.09913102,
+              "delayed_command": 0.10804945
+            }
+          },
+          {
+            "origin": 125,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": 0.3,
+              "tracking_error": 2.35,
+              "temperature_ridge": -0.03167921,
+              "fresh_command": 0.00448833,
+              "delayed_command": 0.02625143
+            }
+          },
+          {
+            "origin": 130,
+            "change_celsius": 0.03,
+            "events": false,
+            "scores": {
+              "trend": 0.09,
+              "tracking_error": 2.29,
+              "temperature_ridge": -0.12458773,
+              "fresh_command": -0.07043788,
+              "delayed_command": -0.1087295
+            }
+          },
+          {
+            "origin": 135,
+            "change_celsius": 0.03,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 2.35,
+              "temperature_ridge": -0.20781129,
+              "fresh_command": -0.10584482,
+              "delayed_command": -0.12427223
+            }
+          },
+          {
+            "origin": 140,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": -0.09,
+              "tracking_error": 2.35,
+              "temperature_ridge": -0.15504509,
+              "fresh_command": -0.08191735,
+              "delayed_command": -0.11339317
+            }
+          },
+          {
+            "origin": 145,
+            "change_celsius": -0.09,
+            "events": false,
+            "scores": {
+              "trend": 0.135,
+              "tracking_error": 2.26,
+              "temperature_ridge": -0.18735647,
+              "fresh_command": -0.13405836,
+              "delayed_command": -0.17843696
+            }
+          }
+        ],
+        [
+          {
+            "origin": 150,
+            "change_celsius": -0.03,
+            "events": false,
+            "scores": {
+              "trend": 0.045,
+              "tracking_error": 2.32,
+              "temperature_ridge": -0.15480692,
+              "fresh_command": -0.06295459,
+              "delayed_command": -0.07490343
+            }
+          },
+          {
+            "origin": 155,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": -0.135,
+              "tracking_error": 2.35,
+              "temperature_ridge": -0.09997358,
+              "fresh_command": -0.05670312,
+              "delayed_command": -0.0491599
+            }
+          },
+          {
+            "origin": 160,
+            "change_celsius": -0.04,
+            "events": false,
+            "scores": {
+              "trend": -0.045,
+              "tracking_error": 2.35,
+              "temperature_ridge": -0.13206514,
+              "fresh_command": -0.05762654,
+              "delayed_command": -0.08134505
+            }
+          },
+          {
+            "origin": 165,
+            "change_celsius": -0.1,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 2.35,
+              "temperature_ridge": -0.02739175,
+              "fresh_command": -0.00201869,
+              "delayed_command": 0.0164521
+            }
+          },
+          {
+            "origin": 170,
+            "change_celsius": -0.23,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 2.35,
+              "temperature_ridge": -0.07753267,
+              "fresh_command": -0.01130482,
+              "delayed_command": -0.02257001
+            }
+          },
+          {
+            "origin": 175,
+            "change_celsius": 0.04,
+            "events": false,
+            "scores": {
+              "trend": -0.06,
+              "tracking_error": 2.39,
+              "temperature_ridge": -0.03246157,
+              "fresh_command": 0.03668586,
+              "delayed_command": 0.04014018
+            }
+          }
+        ],
+        [
+          {
+            "origin": 180,
+            "change_celsius": 0.1,
+            "events": false,
+            "scores": {
+              "trend": -0.15,
+              "tracking_error": 2.45,
+              "temperature_ridge": -0.06529774,
+              "fresh_command": 0.03065408,
+              "delayed_command": 0.02276955
+            }
+          },
+          {
+            "origin": 185,
+            "change_celsius": 0.23,
+            "events": false,
+            "scores": {
+              "trend": -0.285,
+              "tracking_error": 2.58,
+              "temperature_ridge": -0.15333588,
+              "fresh_command": 0.02456106,
+              "delayed_command": -0.01323857
+            }
+          },
+          {
+            "origin": 190,
+            "change_celsius": 0.16,
+            "events": false,
+            "scores": {
+              "trend": 0.15,
+              "tracking_error": 2.35,
+              "temperature_ridge": 0.1271361,
+              "fresh_command": 0.10647483,
+              "delayed_command": 0.07499211
+            }
+          },
+          {
+            "origin": 195,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": 0.345,
+              "tracking_error": 2.35,
+              "temperature_ridge": 0.03722468,
+              "fresh_command": 0.115815,
+              "delayed_command": 0.12011193
+            }
+          },
+          {
+            "origin": 200,
+            "change_celsius": -0.36,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": -7.65,
+              "temperature_ridge": -1.22214456,
+              "fresh_command": -0.37106399,
+              "delayed_command": -0.89674665
+            }
+          },
+          {
+            "origin": 205,
+            "change_celsius": -1.13,
+            "events": false,
+            "scores": {
+              "trend": 0.24,
+              "tracking_error": -7.81,
+              "temperature_ridge": -1.23757156,
+              "fresh_command": -1.32558046,
+              "delayed_command": -0.98633921
+            }
+          }
+        ],
+        [
+          {
+            "origin": 210,
+            "change_celsius": -1.61,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": -7.65,
+              "temperature_ridge": -1.36105076,
+              "fresh_command": -1.36335515,
+              "delayed_command": -1.45116559
+            }
+          },
+          {
+            "origin": 215,
+            "change_celsius": -1.58,
+            "events": false,
+            "scores": {
+              "trend": -0.78,
+              "tracking_error": -7.29,
+              "temperature_ridge": -1.39204045,
+              "fresh_command": -1.42978814,
+              "delayed_command": -1.58578494
+            }
+          },
+          {
+            "origin": 220,
+            "change_celsius": -1.61,
+            "events": false,
+            "scores": {
+              "trend": -1.455,
+              "tracking_error": -6.68,
+              "temperature_ridge": -1.78823136,
+              "fresh_command": -1.70106831,
+              "delayed_command": -1.82235863
+            }
+          },
+          {
+            "origin": 225,
+            "change_celsius": -1.65,
+            "events": false,
+            "scores": {
+              "trend": -1.875,
+              "tracking_error": -6.04,
+              "temperature_ridge": -2.03508947,
+              "fresh_command": -1.93282014,
+              "delayed_command": -2.03170585
+            }
+          },
+          {
+            "origin": 230,
+            "change_celsius": -1.93,
+            "events": false,
+            "scores": {
+              "trend": -1.455,
+              "tracking_error": -5.71,
+              "temperature_ridge": -1.88876028,
+              "fresh_command": -1.9343779,
+              "delayed_command": -2.04847162
+            }
+          },
+          {
+            "origin": 235,
+            "change_celsius": -1.94,
+            "events": false,
+            "scores": {
+              "trend": -1.455,
+              "tracking_error": -5.07,
+              "temperature_ridge": -1.76376327,
+              "fresh_command": -1.87641906,
+              "delayed_command": -1.78979726
+            }
+          }
+        ],
+        [
+          {
+            "origin": 240,
+            "change_celsius": -1.9,
+            "events": false,
+            "scores": {
+              "trend": -1.98,
+              "tracking_error": -4.39,
+              "temperature_ridge": -1.69197625,
+              "fresh_command": -1.88020328,
+              "delayed_command": -1.70664947
+            }
+          },
+          {
+            "origin": 245,
+            "change_celsius": -1.9,
+            "events": false,
+            "scores": {
+              "trend": -1.935,
+              "tracking_error": -3.78,
+              "temperature_ridge": -1.75323941,
+              "fresh_command": -1.94121902,
+              "delayed_command": -1.79534236
+            }
+          },
+          {
+            "origin": 250,
+            "change_celsius": -1.8,
+            "events": false,
+            "scores": {
+              "trend": -1.89,
+              "tracking_error": -3.13,
+              "temperature_ridge": -1.6895547,
+              "fresh_command": -1.78818691,
+              "delayed_command": -1.72012667
+            }
+          },
+          {
+            "origin": 255,
+            "change_celsius": -1.64,
+            "events": false,
+            "scores": {
+              "trend": -1.935,
+              "tracking_error": -2.49,
+              "temperature_ridge": -1.56077361,
+              "fresh_command": -1.61019845,
+              "delayed_command": -1.58481865
+            }
+          },
+          {
+            "origin": 260,
+            "change_celsius": -1.39,
+            "events": false,
+            "scores": {
+              "trend": -1.875,
+              "tracking_error": -1.88,
+              "temperature_ridge": -1.43180935,
+              "fresh_command": -1.44886401,
+              "delayed_command": -1.42284147
+            }
+          },
+          {
+            "origin": 265,
+            "change_celsius": -1.13,
+            "events": false,
+            "scores": {
+              "trend": -1.74,
+              "tracking_error": -1.33,
+              "temperature_ridge": -1.19928413,
+              "fresh_command": -1.23454346,
+              "delayed_command": -1.17877749
+            }
+          }
+        ],
+        [
+          {
+            "origin": 270,
+            "change_celsius": -1.13,
+            "events": false,
+            "scores": {
+              "trend": -1.545,
+              "tracking_error": -0.85,
+              "temperature_ridge": -0.93526891,
+              "fresh_command": -0.96502731,
+              "delayed_command": -0.91373934
+            }
+          },
+          {
+            "origin": 275,
+            "change_celsius": -0.9,
+            "events": false,
+            "scores": {
+              "trend": -1.26,
+              "tracking_error": -0.49,
+              "temperature_ridge": -0.72473108,
+              "fresh_command": -0.7516122,
+              "delayed_command": -0.72560569
+            }
+          },
+          {
+            "origin": 280,
+            "change_celsius": -0.9,
+            "events": false,
+            "scores": {
+              "trend": -0.975,
+              "tracking_error": -0.2,
+              "temperature_ridge": -0.63787909,
+              "fresh_command": -0.60819861,
+              "delayed_command": -0.6246821
+            }
+          },
+          {
+            "origin": 285,
+            "change_celsius": -0.45,
+            "events": false,
+            "scores": {
+              "trend": -1.155,
+              "tracking_error": 0.28,
+              "temperature_ridge": -0.63066529,
+              "fresh_command": -0.47537995,
+              "delayed_command": -0.4842683
+            }
+          },
+          {
+            "origin": 290,
+            "change_celsius": -0.32,
+            "events": false,
+            "scores": {
+              "trend": -0.915,
+              "tracking_error": 0.41,
+              "temperature_ridge": -0.39673454,
+              "fresh_command": -0.33850164,
+              "delayed_command": -0.40982102
+            }
+          },
+          {
+            "origin": 295,
+            "change_celsius": -0.03,
+            "events": false,
+            "scores": {
+              "trend": -0.63,
+              "tracking_error": 0.7,
+              "temperature_ridge": -0.40620865,
+              "fresh_command": -0.26976328,
+              "delayed_command": -0.29201702
+            }
+          }
+        ],
+        [
+          {
+            "origin": 300,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": -0.48,
+              "tracking_error": 0.73,
+              "temperature_ridge": -0.08424966,
+              "fresh_command": -0.06038145,
+              "delayed_command": -0.10721072
+            }
+          },
+          {
+            "origin": 305,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": -0.045,
+              "tracking_error": 0.73,
+              "temperature_ridge": -0.02487491,
+              "fresh_command": -0.01207825,
+              "delayed_command": -0.0412444
+            }
+          },
+          {
+            "origin": 310,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 0.73,
+              "temperature_ridge": 0.11956254,
+              "fresh_command": 0.10184882,
+              "delayed_command": 0.09985977
+            }
+          },
+          {
+            "origin": 315,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 0.73,
+              "temperature_ridge": 0.13450434,
+              "fresh_command": 0.11697329,
+              "delayed_command": 0.11553534
+            }
+          },
+          {
+            "origin": 320,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 0.73,
+              "temperature_ridge": 0.13450434,
+              "fresh_command": 0.12497546,
+              "delayed_command": 0.11779882
+            }
+          },
+          {
+            "origin": 325,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 0.73,
+              "temperature_ridge": 0.1385678,
+              "fresh_command": 0.13108916,
+              "delayed_command": 0.12369741
+            }
+          }
+        ],
+        [
+          {
+            "origin": 330,
+            "change_celsius": 0.32,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 0.73,
+              "temperature_ridge": 0.16442801,
+              "fresh_command": 0.14568467,
+              "delayed_command": 0.1515308
+            }
+          },
+          {
+            "origin": 335,
+            "change_celsius": 0.32,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 0.73,
+              "temperature_ridge": 0.20860098,
+              "fresh_command": 0.17772283,
+              "delayed_command": 0.19554092
+            }
+          },
+          {
+            "origin": 340,
+            "change_celsius": 0.32,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 0.73,
+              "temperature_ridge": 0.20184987,
+              "fresh_command": 0.18510301,
+              "delayed_command": 0.19279679
+            }
+          },
+          {
+            "origin": 345,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": 0.48,
+              "tracking_error": 0.41,
+              "temperature_ridge": 0.36257098,
+              "fresh_command": 0.20533758,
+              "delayed_command": 0.18692459
+            }
+          },
+          {
+            "origin": 350,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": 0.48,
+              "tracking_error": 0.41,
+              "temperature_ridge": 0.27414784,
+              "fresh_command": 0.20525328,
+              "delayed_command": 0.26464352
+            }
+          },
+          {
+            "origin": 355,
+            "change_celsius": 0.13,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 0.41,
+              "temperature_ridge": 0.27233492,
+              "fresh_command": 0.21300082,
+              "delayed_command": 0.23461585
+            }
+          }
+        ],
+        [
+          {
+            "origin": 360,
+            "change_celsius": 0.03,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 0.41,
+              "temperature_ridge": 0.0840219,
+              "fresh_command": 0.10732513,
+              "delayed_command": 0.06351745
+            }
+          },
+          {
+            "origin": 365,
+            "change_celsius": 0.03,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 0.41,
+              "temperature_ridge": 0.06473272,
+              "fresh_command": 0.08366457,
+              "delayed_command": 0.04809146
+            }
+          },
+          {
+            "origin": 370,
+            "change_celsius": 0.06,
+            "events": false,
+            "scores": {
+              "trend": 0.195,
+              "tracking_error": 0.28,
+              "temperature_ridge": 0.14916174,
+              "fresh_command": 0.09872634,
+              "delayed_command": 0.06736551
+            }
+          },
+          {
+            "origin": 375,
+            "change_celsius": 0.2,
+            "events": false,
+            "scores": {
+              "trend": 0.045,
+              "tracking_error": 0.38,
+              "temperature_ridge": 0.04480983,
+              "fresh_command": 0.06824059,
+              "delayed_command": 0.0807684
+            }
+          },
+          {
+            "origin": 380,
+            "change_celsius": 0.2,
+            "events": false,
+            "scores": {
+              "trend": -0.15,
+              "tracking_error": 0.38,
+              "temperature_ridge": 0.07512253,
+              "fresh_command": 0.0966882,
+              "delayed_command": 0.04847938
+            }
+          },
+          {
+            "origin": 385,
+            "change_celsius": 0.04,
+            "events": false,
+            "scores": {
+              "trend": 0.24,
+              "tracking_error": 0.22,
+              "temperature_ridge": 0.11428735,
+              "fresh_command": 0.06186896,
+              "delayed_command": 0.01137565
+            }
+          }
+        ],
+        [
+          {
+            "origin": 390,
+            "change_celsius": 0.03,
+            "events": false,
+            "scores": {
+              "trend": 0.3,
+              "tracking_error": 0.18,
+              "temperature_ridge": 0.1415712,
+              "fresh_command": 0.10772003,
+              "delayed_command": 0.10040227
+            }
+          },
+          {
+            "origin": 395,
+            "change_celsius": 0.41,
+            "events": false,
+            "scores": {
+              "trend": 0.06,
+              "tracking_error": 0.18,
+              "temperature_ridge": 0.12944612,
+              "fresh_command": 0.10360361,
+              "delayed_command": 0.09293423
+            }
+          },
+          {
+            "origin": 400,
+            "change_celsius": 1.38,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 20.18,
+              "temperature_ridge": 2.68790985,
+              "fresh_command": 1.17912516,
+              "delayed_command": 2.12092455
+            }
+          },
+          {
+            "origin": 405,
+            "change_celsius": 2.32,
+            "events": true,
+            "scores": {
+              "trend": 0.045,
+              "tracking_error": 20.15,
+              "temperature_ridge": 2.72575344,
+              "fresh_command": 2.99539024,
+              "delayed_command": 2.14238654
+            }
+          },
+          {
+            "origin": 410,
+            "change_celsius": 3.23,
+            "events": true,
+            "scores": {
+              "trend": 0.615,
+              "tracking_error": 19.77,
+              "temperature_ridge": 3.00730461,
+              "fresh_command": 3.16300373,
+              "delayed_command": 3.26694388
+            }
+          },
+          {
+            "origin": 415,
+            "change_celsius": 3.58,
+            "events": true,
+            "scores": {
+              "trend": 2.025,
+              "tracking_error": 18.8,
+              "temperature_ridge": 3.44964816,
+              "fresh_command": 3.44907935,
+              "delayed_command": 3.78661855
+            }
+          }
+        ],
+        [
+          {
+            "origin": 420,
+            "change_celsius": 4.12,
+            "events": true,
+            "scores": {
+              "trend": 2.91,
+              "tracking_error": 17.83,
+              "temperature_ridge": 3.69811673,
+              "fresh_command": 3.76691905,
+              "delayed_command": 4.00823079
+            }
+          },
+          {
+            "origin": 425,
+            "change_celsius": 4.19,
+            "events": true,
+            "scores": {
+              "trend": 3.39,
+              "tracking_error": 16.54,
+              "temperature_ridge": 4.10707628,
+              "fresh_command": 4.10113395,
+              "delayed_command": 4.21508454
+            }
+          },
+          {
+            "origin": 430,
+            "change_celsius": 4.32,
+            "events": true,
+            "scores": {
+              "trend": 3.915,
+              "tracking_error": 15.22,
+              "temperature_ridge": 4.01532187,
+              "fresh_command": 4.17187166,
+              "delayed_command": 4.1142183
+            }
+          },
+          {
+            "origin": 435,
+            "change_celsius": 4.22,
+            "events": true,
+            "scores": {
+              "trend": 4.245,
+              "tracking_error": 13.71,
+              "temperature_ridge": 4.12721822,
+              "fresh_command": 4.35222811,
+              "delayed_command": 4.11981077
+            }
+          },
+          {
+            "origin": 440,
+            "change_celsius": 4.35,
+            "events": true,
+            "scores": {
+              "trend": 4.305,
+              "tracking_error": 12.35,
+              "temperature_ridge": 3.97294603,
+              "fresh_command": 4.24387067,
+              "delayed_command": 4.04930252
+            }
+          },
+          {
+            "origin": 445,
+            "change_celsius": 4.12,
+            "events": true,
+            "scores": {
+              "trend": 4.215,
+              "tracking_error": 10.9,
+              "temperature_ridge": 3.82159722,
+              "fresh_command": 3.93662193,
+              "delayed_command": 3.86515987
+            }
+          }
+        ],
+        [
+          {
+            "origin": 450,
+            "change_celsius": 3.78,
+            "events": true,
+            "scores": {
+              "trend": 4.29,
+              "tracking_error": 9.49,
+              "temperature_ridge": 3.46280336,
+              "fresh_command": 3.52194566,
+              "delayed_command": 3.48921038
+            }
+          },
+          {
+            "origin": 455,
+            "change_celsius": 3.38,
+            "events": true,
+            "scores": {
+              "trend": 4.35,
+              "tracking_error": 8.0,
+              "temperature_ridge": 3.28798876,
+              "fresh_command": 3.15365936,
+              "delayed_command": 3.16387517
+            }
+          },
+          {
+            "origin": 460,
+            "change_celsius": 2.9,
+            "events": true,
+            "scores": {
+              "trend": 4.065,
+              "tracking_error": 6.78,
+              "temperature_ridge": 2.97199543,
+              "fresh_command": 2.78270822,
+              "delayed_command": 2.88178111
+            }
+          },
+          {
+            "origin": 465,
+            "change_celsius": 2.7,
+            "events": true,
+            "scores": {
+              "trend": 3.435,
+              "tracking_error": 5.71,
+              "temperature_ridge": 2.55470838,
+              "fresh_command": 2.34323799,
+              "delayed_command": 2.43305499
+            }
+          },
+          {
+            "origin": 470,
+            "change_celsius": 1.9,
+            "events": false,
+            "scores": {
+              "trend": 3.24,
+              "tracking_error": 4.62,
+              "temperature_ridge": 2.17969798,
+              "fresh_command": 1.92077032,
+              "delayed_command": 1.96759668
+            }
+          },
+          {
+            "origin": 475,
+            "change_celsius": 1.26,
+            "events": false,
+            "scores": {
+              "trend": 2.745,
+              "tracking_error": 3.88,
+              "temperature_ridge": 1.76538097,
+              "fresh_command": 1.51230286,
+              "delayed_command": 1.6573336
+            }
+          }
+        ],
+        [
+          {
+            "origin": 480,
+            "change_celsius": 0.74,
+            "events": false,
+            "scores": {
+              "trend": 2.415,
+              "tracking_error": 3.01,
+              "temperature_ridge": 1.56959363,
+              "fresh_command": 1.21641043,
+              "delayed_command": 1.31440304
+            }
+          },
+          {
+            "origin": 485,
+            "change_celsius": 0.68,
+            "events": false,
+            "scores": {
+              "trend": 1.74,
+              "tracking_error": 2.72,
+              "temperature_ridge": 0.97547715,
+              "fresh_command": 0.82087113,
+              "delayed_command": 0.97554963
+            }
+          },
+          {
+            "origin": 490,
+            "change_celsius": 0.58,
+            "events": false,
+            "scores": {
+              "trend": 0.585,
+              "tracking_error": 2.62,
+              "temperature_ridge": 0.55449109,
+              "fresh_command": 0.56445502,
+              "delayed_command": 0.60289529
+            }
+          },
+          {
+            "origin": 495,
+            "change_celsius": 0.52,
+            "events": false,
+            "scores": {
+              "trend": 0.675,
+              "tracking_error": 2.27,
+              "temperature_ridge": 0.3675409,
+              "fresh_command": 0.27961473,
+              "delayed_command": 0.27915592
+            }
+          },
+          {
+            "origin": 500,
+            "change_celsius": 0.22,
+            "events": false,
+            "scores": {
+              "trend": 0.87,
+              "tracking_error": 2.04,
+              "temperature_ridge": 0.20189313,
+              "fresh_command": 0.17479502,
+              "delayed_command": 0.17730325
+            }
+          },
+          {
+            "origin": 505,
+            "change_celsius": 0.1,
+            "events": false,
+            "scores": {
+              "trend": 0.345,
+              "tracking_error": 2.04,
+              "temperature_ridge": 0.11694647,
+              "fresh_command": 0.15191006,
+              "delayed_command": 0.17290587
+            }
+          }
+        ],
+        [
+          {
+            "origin": 510,
+            "change_celsius": -0.29,
+            "events": false,
+            "scores": {
+              "trend": 0.435,
+              "tracking_error": 1.75,
+              "temperature_ridge": 0.09242522,
+              "fresh_command": 0.03620522,
+              "delayed_command": -0.01331669
+            }
+          },
+          {
+            "origin": 515,
+            "change_celsius": -0.22,
+            "events": false,
+            "scores": {
+              "trend": 0.33,
+              "tracking_error": 1.82,
+              "temperature_ridge": -0.05067967,
+              "fresh_command": -0.03151301,
+              "delayed_command": 0.03228166
+            }
+          },
+          {
+            "origin": 520,
+            "change_celsius": -0.1,
+            "events": false,
+            "scores": {
+              "trend": -0.285,
+              "tracking_error": 1.94,
+              "temperature_ridge": 0.00152473,
+              "fresh_command": 0.02929576,
+              "delayed_command": 0.07869353
+            }
+          },
+          {
+            "origin": 525,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": -0.33,
+              "tracking_error": 2.04,
+              "temperature_ridge": -0.26084467,
+              "fresh_command": -0.12394002,
+              "delayed_command": -0.16599702
+            }
+          },
+          {
+            "origin": 530,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": -0.15,
+              "tracking_error": 2.04,
+              "temperature_ridge": -0.21122745,
+              "fresh_command": -0.08604136,
+              "delayed_command": -0.15215296
+            }
+          },
+          {
+            "origin": 535,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 2.04,
+              "temperature_ridge": -0.09872496,
+              "fresh_command": -0.0267561,
+              "delayed_command": -0.03912815
+            }
+          }
+        ],
+        [
+          {
+            "origin": 540,
+            "change_celsius": 0.19,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 2.04,
+              "temperature_ridge": -0.02465335,
+              "fresh_command": 0.03451596,
+              "delayed_command": 0.03307405
+            }
+          },
+          {
+            "origin": 545,
+            "change_celsius": 0.32,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 2.04,
+              "temperature_ridge": 0.06416742,
+              "fresh_command": 0.0916497,
+              "delayed_command": 0.11523472
+            }
+          },
+          {
+            "origin": 550,
+            "change_celsius": 0.16,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 2.04,
+              "temperature_ridge": 0.00860113,
+              "fresh_command": 0.07412331,
+              "delayed_command": 0.06788805
+            }
+          },
+          {
+            "origin": 555,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": 0.285,
+              "tracking_error": 1.85,
+              "temperature_ridge": 0.0620801,
+              "fresh_command": 0.07407386,
+              "delayed_command": 0.02689326
+            }
+          },
+          {
+            "origin": 560,
+            "change_celsius": -0.32,
+            "events": false,
+            "scores": {
+              "trend": 0.48,
+              "tracking_error": 1.72,
+              "temperature_ridge": 0.09758143,
+              "fresh_command": 0.08815444,
+              "delayed_command": 0.08732936
+            }
+          },
+          {
+            "origin": 565,
+            "change_celsius": -0.03,
+            "events": false,
+            "scores": {
+              "trend": -0.045,
+              "tracking_error": 1.88,
+              "temperature_ridge": -0.01275398,
+              "fresh_command": 0.08042297,
+              "delayed_command": 0.11156942
+            }
+          }
+        ]
+      ]
+    },
+    "validation_1": {
+      "dispatches_per_policy": 18,
+      "event_bearing_blocks": 7,
+      "event_bearing_dispatches": {
+        "trend": 7,
+        "tracking_error": 6,
+        "temperature_ridge": 5,
+        "fresh_command": 7,
+        "delayed_command": 6
+      },
+      "dispatch_origins": {
+        "trend": [
+          30,
+          60,
+          90,
+          120,
+          150,
+          205,
+          215,
+          240,
+          270,
+          300,
+          355,
+          385,
+          410,
+          420,
+          450,
+          480,
+          525,
+          540
+        ],
+        "tracking_error": [
+          30,
+          60,
+          90,
+          120,
+          150,
+          180,
+          210,
+          240,
+          270,
+          300,
+          330,
+          360,
+          390,
+          420,
+          450,
+          480,
+          510,
+          540
+        ],
+        "temperature_ridge": [
+          30,
+          60,
+          115,
+          145,
+          175,
+          205,
+          235,
+          265,
+          295,
+          325,
+          355,
+          385,
+          410,
+          420,
+          450,
+          505,
+          535,
+          565
+        ],
+        "fresh_command": [
+          30,
+          60,
+          90,
+          145,
+          175,
+          205,
+          210,
+          240,
+          270,
+          325,
+          355,
+          385,
+          405,
+          420,
+          450,
+          480,
+          535,
+          565
+        ],
+        "delayed_command": [
+          30,
+          60,
+          90,
+          145,
+          175,
+          205,
+          235,
+          265,
+          295,
+          325,
+          355,
+          385,
+          410,
+          420,
+          450,
+          505,
+          535,
+          565
+        ]
+      },
+      "recorded_horizon_seconds_min_max": [
+        14.855219,
+        15.159748
+      ],
+      "blocks": [
+        [
+          {
+            "origin": 30,
+            "change_celsius": 5.42,
+            "events": true,
+            "scores": {
+              "trend": 5.115,
+              "tracking_error": 24.4,
+              "temperature_ridge": 5.77878534,
+              "fresh_command": 5.50520178,
+              "delayed_command": 5.87429106
+            }
+          },
+          {
+            "origin": 35,
+            "change_celsius": 5.48,
+            "events": true,
+            "scores": {
+              "trend": 5.31,
+              "tracking_error": 22.66,
+              "temperature_ridge": 5.75892679,
+              "fresh_command": 5.69286314,
+              "delayed_command": 5.88058235
+            }
+          },
+          {
+            "origin": 40,
+            "change_celsius": 5.48,
+            "events": true,
+            "scores": {
+              "trend": 5.52,
+              "tracking_error": 20.72,
+              "temperature_ridge": 5.75721585,
+              "fresh_command": 5.80556911,
+              "delayed_command": 5.77756414
+            }
+          },
+          {
+            "origin": 45,
+            "change_celsius": 5.67,
+            "events": true,
+            "scores": {
+              "trend": 5.52,
+              "tracking_error": 18.98,
+              "temperature_ridge": 5.41004686,
+              "fresh_command": 5.77025738,
+              "delayed_command": 5.55751844
+            }
+          },
+          {
+            "origin": 50,
+            "change_celsius": 5.71,
+            "events": true,
+            "scores": {
+              "trend": 5.31,
+              "tracking_error": 17.18,
+              "temperature_ridge": 5.15192412,
+              "fresh_command": 5.75645773,
+              "delayed_command": 5.28999692
+            }
+          },
+          {
+            "origin": 55,
+            "change_celsius": 5.47,
+            "events": true,
+            "scores": {
+              "trend": 5.61,
+              "tracking_error": 15.24,
+              "temperature_ridge": 4.82091221,
+              "fresh_command": 5.67188479,
+              "delayed_command": 4.91924746
+            }
+          }
+        ],
+        [
+          {
+            "origin": 60,
+            "change_celsius": 5.45,
+            "events": true,
+            "scores": {
+              "trend": 5.805,
+              "tracking_error": 13.31,
+              "temperature_ridge": 4.62396323,
+              "fresh_command": 5.72890934,
+              "delayed_command": 4.73972811
+            }
+          },
+          {
+            "origin": 65,
+            "change_celsius": 5.25,
+            "events": true,
+            "scores": {
+              "trend": 5.655,
+              "tracking_error": 11.47,
+              "temperature_ridge": 4.36216777,
+              "fresh_command": 5.70293526,
+              "delayed_command": 4.53797081
+            }
+          },
+          {
+            "origin": 70,
+            "change_celsius": 5.13,
+            "events": true,
+            "scores": {
+              "trend": 5.31,
+              "tracking_error": 9.77,
+              "temperature_ridge": 3.90013502,
+              "fresh_command": 5.57162473,
+              "delayed_command": 4.18400336
+            }
+          },
+          {
+            "origin": 75,
+            "change_celsius": 4.54,
+            "events": true,
+            "scores": {
+              "trend": 5.415,
+              "tracking_error": 7.86,
+              "temperature_ridge": 3.70298259,
+              "fresh_command": 5.09407593,
+              "delayed_command": 3.89605593
+            }
+          },
+          {
+            "origin": 80,
+            "change_celsius": 4.19,
+            "events": true,
+            "scores": {
+              "trend": 5.325,
+              "tracking_error": 6.22,
+              "temperature_ridge": 3.24318424,
+              "fresh_command": 4.45285967,
+              "delayed_command": 3.59895756
+            }
+          },
+          {
+            "origin": 85,
+            "change_celsius": 3.58,
+            "events": true,
+            "scores": {
+              "trend": 4.83,
+              "tracking_error": 4.64,
+              "temperature_ridge": 2.96346477,
+              "fresh_command": 3.84853694,
+              "delayed_command": 3.18091676
+            }
+          }
+        ],
+        [
+          {
+            "origin": 90,
+            "change_celsius": 3.09,
+            "events": true,
+            "scores": {
+              "trend": 4.35,
+              "tracking_error": 3.32,
+              "temperature_ridge": 2.28423633,
+              "fresh_command": 3.03864267,
+              "delayed_command": 2.48478052
+            }
+          },
+          {
+            "origin": 95,
+            "change_celsius": 2.25,
+            "events": true,
+            "scores": {
+              "trend": 3.915,
+              "tracking_error": 2.03,
+              "temperature_ridge": 1.90572683,
+              "fresh_command": 2.34856037,
+              "delayed_command": 1.94217617
+            }
+          },
+          {
+            "origin": 100,
+            "change_celsius": 1.61,
+            "events": false,
+            "scores": {
+              "trend": 3.39,
+              "tracking_error": 1.06,
+              "temperature_ridge": 1.49581379,
+              "fresh_command": 1.72484079,
+              "delayed_command": 1.52770252
+            }
+          },
+          {
+            "origin": 105,
+            "change_celsius": 1.03,
+            "events": false,
+            "scores": {
+              "trend": 2.7,
+              "tracking_error": 0.23,
+              "temperature_ridge": 1.08949512,
+              "fresh_command": 1.10879235,
+              "delayed_command": 1.0204225
+            }
+          },
+          {
+            "origin": 110,
+            "change_celsius": 0.42,
+            "events": false,
+            "scores": {
+              "trend": 1.92,
+              "tracking_error": -0.22,
+              "temperature_ridge": 0.37625376,
+              "fresh_command": 0.46472445,
+              "delayed_command": 0.38778101
+            }
+          },
+          {
+            "origin": 115,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": 1.17,
+              "tracking_error": -0.55,
+              "temperature_ridge": 0.00416016,
+              "fresh_command": 0.01259837,
+              "delayed_command": -0.05097621
+            }
+          }
+        ],
+        [
+          {
+            "origin": 120,
+            "change_celsius": -0.35,
+            "events": false,
+            "scores": {
+              "trend": 0.87,
+              "tracking_error": -0.8,
+              "temperature_ridge": -0.30362744,
+              "fresh_command": -0.32846984,
+              "delayed_command": -0.39434277
+            }
+          },
+          {
+            "origin": 125,
+            "change_celsius": -0.42,
+            "events": false,
+            "scores": {
+              "trend": 0.135,
+              "tracking_error": -0.64,
+              "temperature_ridge": -0.64802599,
+              "fresh_command": -0.56440538,
+              "delayed_command": -0.58912295
+            }
+          },
+          {
+            "origin": 130,
+            "change_celsius": -0.65,
+            "events": false,
+            "scores": {
+              "trend": -0.375,
+              "tracking_error": -0.55,
+              "temperature_ridge": -0.77826733,
+              "fresh_command": -0.67562752,
+              "delayed_command": -0.79754319
+            }
+          },
+          {
+            "origin": 135,
+            "change_celsius": -0.87,
+            "events": false,
+            "scores": {
+              "trend": -0.285,
+              "tracking_error": -0.45,
+              "temperature_ridge": -0.98256211,
+              "fresh_command": -0.83008287,
+              "delayed_command": -0.98476049
+            }
+          },
+          {
+            "origin": 140,
+            "change_celsius": -0.96,
+            "events": false,
+            "scores": {
+              "trend": -0.495,
+              "tracking_error": -0.22,
+              "temperature_ridge": -1.03383105,
+              "fresh_command": -0.75890833,
+              "delayed_command": -0.9633961
+            }
+          },
+          {
+            "origin": 145,
+            "change_celsius": -0.77,
+            "events": false,
+            "scores": {
+              "trend": -0.825,
+              "tracking_error": 0.1,
+              "temperature_ridge": -1.02033934,
+              "fresh_command": -0.66378506,
+              "delayed_command": -0.90745625
+            }
+          }
+        ],
+        [
+          {
+            "origin": 150,
+            "change_celsius": -0.61,
+            "events": false,
+            "scores": {
+              "trend": -0.96,
+              "tracking_error": 0.42,
+              "temperature_ridge": -1.03965533,
+              "fresh_command": -0.58509012,
+              "delayed_command": -0.88902821
+            }
+          },
+          {
+            "origin": 155,
+            "change_celsius": -0.39,
+            "events": false,
+            "scores": {
+              "trend": -0.96,
+              "tracking_error": 0.74,
+              "temperature_ridge": -1.11266042,
+              "fresh_command": -0.48343526,
+              "delayed_command": -0.90467565
+            }
+          },
+          {
+            "origin": 160,
+            "change_celsius": -0.42,
+            "events": false,
+            "scores": {
+              "trend": -0.675,
+              "tracking_error": 0.87,
+              "temperature_ridge": -0.86249801,
+              "fresh_command": -0.27232839,
+              "delayed_command": -0.71511585
+            }
+          },
+          {
+            "origin": 165,
+            "change_celsius": -0.36,
+            "events": false,
+            "scores": {
+              "trend": -0.435,
+              "tracking_error": 1.03,
+              "temperature_ridge": -0.69039223,
+              "fresh_command": -0.03754819,
+              "delayed_command": -0.48117753
+            }
+          },
+          {
+            "origin": 170,
+            "change_celsius": -0.26,
+            "events": false,
+            "scores": {
+              "trend": -0.39,
+              "tracking_error": 1.13,
+              "temperature_ridge": -0.567313,
+              "fresh_command": 0.11053545,
+              "delayed_command": -0.36256762
+            }
+          },
+          {
+            "origin": 175,
+            "change_celsius": -0.1,
+            "events": false,
+            "scores": {
+              "trend": -0.39,
+              "tracking_error": 1.29,
+              "temperature_ridge": -0.53461733,
+              "fresh_command": 0.24207857,
+              "delayed_command": -0.25266784
+            }
+          }
+        ],
+        [
+          {
+            "origin": 180,
+            "change_celsius": 0.33,
+            "events": false,
+            "scores": {
+              "trend": -0.39,
+              "tracking_error": 1.39,
+              "temperature_ridge": -0.47336556,
+              "fresh_command": 0.38708925,
+              "delayed_command": -0.19828503
+            }
+          },
+          {
+            "origin": 185,
+            "change_celsius": 0.33,
+            "events": false,
+            "scores": {
+              "trend": -0.15,
+              "tracking_error": 1.39,
+              "temperature_ridge": -0.38514689,
+              "fresh_command": 0.46145298,
+              "delayed_command": -0.11968898
+            }
+          },
+          {
+            "origin": 190,
+            "change_celsius": 0.39,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 1.39,
+              "temperature_ridge": -0.29550444,
+              "fresh_command": 0.58407712,
+              "delayed_command": 0.00372152
+            }
+          },
+          {
+            "origin": 195,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": 0.495,
+              "tracking_error": 1.06,
+              "temperature_ridge": 0.07063615,
+              "fresh_command": 0.72513217,
+              "delayed_command": 0.1918422
+            }
+          },
+          {
+            "origin": 200,
+            "change_celsius": -0.33,
+            "events": false,
+            "scores": {
+              "trend": 0.495,
+              "tracking_error": -8.94,
+              "temperature_ridge": -1.39839415,
+              "fresh_command": -0.09790508,
+              "delayed_command": -0.81613756
+            }
+          },
+          {
+            "origin": 205,
+            "change_celsius": -0.74,
+            "events": false,
+            "scores": {
+              "trend": 0.09,
+              "tracking_error": -9.0,
+              "temperature_ridge": -1.39500938,
+              "fresh_command": -1.19415982,
+              "delayed_command": -0.87254748
+            }
+          }
+        ],
+        [
+          {
+            "origin": 210,
+            "change_celsius": -1.29,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": -8.94,
+              "temperature_ridge": -1.55416825,
+              "fresh_command": -1.30925927,
+              "delayed_command": -1.59205097
+            }
+          },
+          {
+            "origin": 215,
+            "change_celsius": -1.61,
+            "events": false,
+            "scores": {
+              "trend": -0.585,
+              "tracking_error": -8.61,
+              "temperature_ridge": -1.81454717,
+              "fresh_command": -1.46020346,
+              "delayed_command": -1.95043521
+            }
+          },
+          {
+            "origin": 220,
+            "change_celsius": -1.9,
+            "events": false,
+            "scores": {
+              "trend": -1.02,
+              "tracking_error": -8.26,
+              "temperature_ridge": -2.02415,
+              "fresh_command": -1.64901986,
+              "delayed_command": -2.1321828
+            }
+          },
+          {
+            "origin": 225,
+            "change_celsius": -1.94,
+            "events": false,
+            "scores": {
+              "trend": -1.44,
+              "tracking_error": -7.65,
+              "temperature_ridge": -2.18110364,
+              "fresh_command": -1.80691754,
+              "delayed_command": -2.14979956
+            }
+          },
+          {
+            "origin": 230,
+            "change_celsius": -1.93,
+            "events": false,
+            "scores": {
+              "trend": -1.89,
+              "tracking_error": -7.0,
+              "temperature_ridge": -2.13342402,
+              "fresh_command": -1.87140799,
+              "delayed_command": -2.08824603
+            }
+          },
+          {
+            "origin": 235,
+            "change_celsius": -1.94,
+            "events": false,
+            "scores": {
+              "trend": -1.935,
+              "tracking_error": -6.36,
+              "temperature_ridge": -2.14396488,
+              "fresh_command": -1.95836387,
+              "delayed_command": -2.1013549
+            }
+          }
+        ],
+        [
+          {
+            "origin": 240,
+            "change_celsius": -2.03,
+            "events": true,
+            "scores": {
+              "trend": -1.935,
+              "tracking_error": -5.71,
+              "temperature_ridge": -2.08149821,
+              "fresh_command": -1.96403745,
+              "delayed_command": -2.04064219
+            }
+          },
+          {
+            "origin": 245,
+            "change_celsius": -2.0,
+            "events": true,
+            "scores": {
+              "trend": -1.935,
+              "tracking_error": -5.07,
+              "temperature_ridge": -2.0337563,
+              "fresh_command": -1.9798942,
+              "delayed_command": -2.00484748
+            }
+          },
+          {
+            "origin": 250,
+            "change_celsius": -2.06,
+            "events": true,
+            "scores": {
+              "trend": -1.935,
+              "tracking_error": -4.42,
+              "temperature_ridge": -1.99375742,
+              "fresh_command": -2.00900696,
+              "delayed_command": -1.96508699
+            }
+          },
+          {
+            "origin": 255,
+            "change_celsius": -1.83,
+            "events": false,
+            "scores": {
+              "trend": -2.085,
+              "tracking_error": -3.68,
+              "temperature_ridge": -1.89393946,
+              "fresh_command": -2.00665836,
+              "delayed_command": -1.83243245
+            }
+          },
+          {
+            "origin": 260,
+            "change_celsius": -1.87,
+            "events": false,
+            "scores": {
+              "trend": -2.025,
+              "tracking_error": -3.07,
+              "temperature_ridge": -1.67936763,
+              "fresh_command": -1.877559,
+              "delayed_command": -1.702703
+            }
+          },
+          {
+            "origin": 265,
+            "change_celsius": -1.64,
+            "events": false,
+            "scores": {
+              "trend": -1.98,
+              "tracking_error": -2.36,
+              "temperature_ridge": -1.63183336,
+              "fresh_command": -1.66054077,
+              "delayed_command": -1.61086763
+            }
+          }
+        ],
+        [
+          {
+            "origin": 270,
+            "change_celsius": -1.58,
+            "events": false,
+            "scores": {
+              "trend": -1.83,
+              "tracking_error": -1.85,
+              "temperature_ridge": -1.36480329,
+              "fresh_command": -1.39649914,
+              "delayed_command": -1.42685858
+            }
+          },
+          {
+            "origin": 275,
+            "change_celsius": -1.19,
+            "events": false,
+            "scores": {
+              "trend": -1.74,
+              "tracking_error": -1.2,
+              "temperature_ridge": -1.32853689,
+              "fresh_command": -1.15535416,
+              "delayed_command": -1.23820619
+            }
+          },
+          {
+            "origin": 280,
+            "change_celsius": -0.94,
+            "events": false,
+            "scores": {
+              "trend": -1.695,
+              "tracking_error": -0.72,
+              "temperature_ridge": -1.08961951,
+              "fresh_command": -0.87681492,
+              "delayed_command": -1.04053772
+            }
+          },
+          {
+            "origin": 285,
+            "change_celsius": -0.68,
+            "events": false,
+            "scores": {
+              "trend": -1.395,
+              "tracking_error": -0.27,
+              "temperature_ridge": -0.98236215,
+              "fresh_command": -0.64508643,
+              "delayed_command": -0.86260519
+            }
+          },
+          {
+            "origin": 290,
+            "change_celsius": -0.42,
+            "events": false,
+            "scores": {
+              "trend": -1.065,
+              "tracking_error": -0.01,
+              "temperature_ridge": -0.69107391,
+              "fresh_command": -0.36381597,
+              "delayed_command": -0.61848858
+            }
+          },
+          {
+            "origin": 295,
+            "change_celsius": -0.19,
+            "events": false,
+            "scores": {
+              "trend": -0.735,
+              "tracking_error": 0.22,
+              "temperature_ridge": -0.52256641,
+              "fresh_command": -0.13004668,
+              "delayed_command": -0.40408168
+            }
+          }
+        ],
+        [
+          {
+            "origin": 300,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": -0.63,
+              "tracking_error": 0.41,
+              "temperature_ridge": -0.34906878,
+              "fresh_command": 0.09619864,
+              "delayed_command": -0.21720088
+            }
+          },
+          {
+            "origin": 305,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": -0.285,
+              "tracking_error": 0.41,
+              "temperature_ridge": -0.14537747,
+              "fresh_command": 0.22444049,
+              "delayed_command": -0.07450977
+            }
+          },
+          {
+            "origin": 310,
+            "change_celsius": 0.16,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 0.41,
+              "temperature_ridge": -0.01274267,
+              "fresh_command": 0.34382903,
+              "delayed_command": 0.09086338
+            }
+          },
+          {
+            "origin": 315,
+            "change_celsius": 0.32,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 0.41,
+              "temperature_ridge": 0.05476792,
+              "fresh_command": 0.41952986,
+              "delayed_command": 0.16058135
+            }
+          },
+          {
+            "origin": 320,
+            "change_celsius": 0.32,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 0.41,
+              "temperature_ridge": 0.03421811,
+              "fresh_command": 0.42566715,
+              "delayed_command": 0.15118406
+            }
+          },
+          {
+            "origin": 325,
+            "change_celsius": 0.42,
+            "events": false,
+            "scores": {
+              "trend": 0.24,
+              "tracking_error": 0.25,
+              "temperature_ridge": 0.20565635,
+              "fresh_command": 0.4855963,
+              "delayed_command": 0.23734814
+            }
+          }
+        ],
+        [
+          {
+            "origin": 330,
+            "change_celsius": 0.32,
+            "events": false,
+            "scores": {
+              "trend": 0.48,
+              "tracking_error": 0.09,
+              "temperature_ridge": 0.28930829,
+              "fresh_command": 0.4623825,
+              "delayed_command": 0.32043436
+            }
+          },
+          {
+            "origin": 335,
+            "change_celsius": 0.32,
+            "events": false,
+            "scores": {
+              "trend": 0.24,
+              "tracking_error": 0.09,
+              "temperature_ridge": 0.19405148,
+              "fresh_command": 0.45152487,
+              "delayed_command": 0.29678082
+            }
+          },
+          {
+            "origin": 340,
+            "change_celsius": 0.19,
+            "events": false,
+            "scores": {
+              "trend": 0.39,
+              "tracking_error": -0.17,
+              "temperature_ridge": 0.24302095,
+              "fresh_command": 0.36744334,
+              "delayed_command": 0.183182
+            }
+          },
+          {
+            "origin": 345,
+            "change_celsius": 0.23,
+            "events": false,
+            "scores": {
+              "trend": 0.48,
+              "tracking_error": -0.23,
+              "temperature_ridge": 0.10404224,
+              "fresh_command": 0.25458027,
+              "delayed_command": 0.15454621
+            }
+          },
+          {
+            "origin": 350,
+            "change_celsius": 0.29,
+            "events": false,
+            "scores": {
+              "trend": 0.09,
+              "tracking_error": -0.23,
+              "temperature_ridge": 0.1003215,
+              "fresh_command": 0.24758785,
+              "delayed_command": 0.13849497
+            }
+          },
+          {
+            "origin": 355,
+            "change_celsius": 0.2,
+            "events": false,
+            "scores": {
+              "trend": 0.195,
+              "tracking_error": -0.36,
+              "temperature_ridge": 0.04078799,
+              "fresh_command": 0.1400988,
+              "delayed_command": -0.00021314
+            }
+          }
+        ],
+        [
+          {
+            "origin": 360,
+            "change_celsius": -0.23,
+            "events": false,
+            "scores": {
+              "trend": 0.345,
+              "tracking_error": -0.46,
+              "temperature_ridge": 0.03644327,
+              "fresh_command": 0.07590248,
+              "delayed_command": 0.00519657
+            }
+          },
+          {
+            "origin": 365,
+            "change_celsius": -0.25,
+            "events": false,
+            "scores": {
+              "trend": 0.24,
+              "tracking_error": -0.52,
+              "temperature_ridge": 0.0450978,
+              "fresh_command": 0.02658735,
+              "delayed_command": 0.00891186
+            }
+          },
+          {
+            "origin": 370,
+            "change_celsius": -0.33,
+            "events": false,
+            "scores": {
+              "trend": 0.15,
+              "tracking_error": -0.56,
+              "temperature_ridge": -0.01185948,
+              "fresh_command": -0.03814697,
+              "delayed_command": -0.06085915
+            }
+          },
+          {
+            "origin": 375,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": -0.435,
+              "tracking_error": -0.23,
+              "temperature_ridge": -0.2881104,
+              "fresh_command": -0.10837202,
+              "delayed_command": -0.15527468
+            }
+          },
+          {
+            "origin": 380,
+            "change_celsius": -0.04,
+            "events": false,
+            "scores": {
+              "trend": -0.435,
+              "tracking_error": -0.27,
+              "temperature_ridge": -0.19198392,
+              "fresh_command": -0.12117814,
+              "delayed_command": -0.25956
+            }
+          },
+          {
+            "origin": 385,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": -0.23,
+              "temperature_ridge": -0.25000957,
+              "fresh_command": -0.12240098,
+              "delayed_command": -0.23364501
+            }
+          }
+        ],
+        [
+          {
+            "origin": 390,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": -0.06,
+              "tracking_error": -0.23,
+              "temperature_ridge": -0.07352464,
+              "fresh_command": -0.00706664,
+              "delayed_command": -0.09920177
+            }
+          },
+          {
+            "origin": 395,
+            "change_celsius": 0.39,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": -0.23,
+              "temperature_ridge": -0.09344704,
+              "fresh_command": 0.02192419,
+              "delayed_command": -0.1097281
+            }
+          },
+          {
+            "origin": 400,
+            "change_celsius": 1.29,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 19.77,
+              "temperature_ridge": 2.55853353,
+              "fresh_command": 1.17384619,
+              "delayed_command": 2.0017672
+            }
+          },
+          {
+            "origin": 405,
+            "change_celsius": 2.26,
+            "events": true,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 19.77,
+              "temperature_ridge": 2.55853353,
+              "fresh_command": 2.99103342,
+              "delayed_command": 2.01119895
+            }
+          },
+          {
+            "origin": 410,
+            "change_celsius": 3.19,
+            "events": true,
+            "scores": {
+              "trend": 0.585,
+              "tracking_error": 19.38,
+              "temperature_ridge": 2.81182059,
+              "fresh_command": 3.12002547,
+              "delayed_command": 3.10054211
+            }
+          },
+          {
+            "origin": 415,
+            "change_celsius": 3.61,
+            "events": true,
+            "scores": {
+              "trend": 1.935,
+              "tracking_error": 18.48,
+              "temperature_ridge": 3.27810963,
+              "fresh_command": 3.42852863,
+              "delayed_command": 3.68305403
+            }
+          }
+        ],
+        [
+          {
+            "origin": 420,
+            "change_celsius": 4.19,
+            "events": true,
+            "scores": {
+              "trend": 2.805,
+              "tracking_error": 17.51,
+              "temperature_ridge": 3.63526566,
+              "fresh_command": 3.77434547,
+              "delayed_command": 3.96646436
+            }
+          },
+          {
+            "origin": 425,
+            "change_celsius": 4.16,
+            "events": true,
+            "scores": {
+              "trend": 3.435,
+              "tracking_error": 16.19,
+              "temperature_ridge": 4.00426824,
+              "fresh_command": 4.09269235,
+              "delayed_command": 4.12618684
+            }
+          },
+          {
+            "origin": 430,
+            "change_celsius": 4.39,
+            "events": true,
+            "scores": {
+              "trend": 3.96,
+              "tracking_error": 14.87,
+              "temperature_ridge": 4.01316566,
+              "fresh_command": 4.23091251,
+              "delayed_command": 4.13095316
+            }
+          },
+          {
+            "origin": 435,
+            "change_celsius": 4.19,
+            "events": true,
+            "scores": {
+              "trend": 4.305,
+              "tracking_error": 13.32,
+              "temperature_ridge": 4.11727185,
+              "fresh_command": 4.41916875,
+              "delayed_command": 4.10853602
+            }
+          },
+          {
+            "origin": 440,
+            "change_celsius": 4.51,
+            "events": true,
+            "scores": {
+              "trend": 4.26,
+              "tracking_error": 12.03,
+              "temperature_ridge": 3.76462726,
+              "fresh_command": 4.35643488,
+              "delayed_command": 3.9111736
+            }
+          },
+          {
+            "origin": 445,
+            "change_celsius": 4.25,
+            "events": true,
+            "scores": {
+              "trend": 4.26,
+              "tracking_error": 10.48,
+              "temperature_ridge": 3.70315852,
+              "fresh_command": 4.40707617,
+              "delayed_command": 3.72708328
+            }
+          }
+        ],
+        [
+          {
+            "origin": 450,
+            "change_celsius": 4.45,
+            "events": true,
+            "scores": {
+              "trend": 4.35,
+              "tracking_error": 9.13,
+              "temperature_ridge": 3.39095887,
+              "fresh_command": 4.33192415,
+              "delayed_command": 3.53670613
+            }
+          },
+          {
+            "origin": 455,
+            "change_celsius": 4.16,
+            "events": true,
+            "scores": {
+              "trend": 4.44,
+              "tracking_error": 7.52,
+              "temperature_ridge": 3.35178649,
+              "fresh_command": 4.41196352,
+              "delayed_command": 3.36996147
+            }
+          },
+          {
+            "origin": 460,
+            "change_celsius": 3.87,
+            "events": true,
+            "scores": {
+              "trend": 4.35,
+              "tracking_error": 6.23,
+              "temperature_ridge": 2.89869004,
+              "fresh_command": 4.04628773,
+              "delayed_command": 3.11023469
+            }
+          },
+          {
+            "origin": 465,
+            "change_celsius": 3.28,
+            "events": true,
+            "scores": {
+              "trend": 4.26,
+              "tracking_error": 4.68,
+              "temperature_ridge": 2.85536737,
+              "fresh_command": 3.60098008,
+              "delayed_command": 2.94121985
+            }
+          },
+          {
+            "origin": 470,
+            "change_celsius": 2.9,
+            "events": true,
+            "scores": {
+              "trend": 4.305,
+              "tracking_error": 3.36,
+              "temperature_ridge": 2.48500416,
+              "fresh_command": 3.01368915,
+              "delayed_command": 2.61114638
+            }
+          },
+          {
+            "origin": 475,
+            "change_celsius": 2.48,
+            "events": true,
+            "scores": {
+              "trend": 3.48,
+              "tracking_error": 2.36,
+              "temperature_ridge": 2.04156469,
+              "fresh_command": 2.44601271,
+              "delayed_command": 2.16615415
+            }
+          }
+        ],
+        [
+          {
+            "origin": 480,
+            "change_celsius": 1.94,
+            "events": false,
+            "scores": {
+              "trend": 2.94,
+              "tracking_error": 1.4,
+              "temperature_ridge": 1.63757739,
+              "fresh_command": 1.79474655,
+              "delayed_command": 1.63586137
+            }
+          },
+          {
+            "origin": 485,
+            "change_celsius": 1.32,
+            "events": false,
+            "scores": {
+              "trend": 2.85,
+              "tracking_error": 0.46,
+              "temperature_ridge": 1.2899,
+              "fresh_command": 1.21732354,
+              "delayed_command": 1.17347222
+            }
+          },
+          {
+            "origin": 490,
+            "change_celsius": 0.74,
+            "events": false,
+            "scores": {
+              "trend": 2.28,
+              "tracking_error": -0.12,
+              "temperature_ridge": 0.87210047,
+              "fresh_command": 0.75403321,
+              "delayed_command": 0.803926
+            }
+          },
+          {
+            "origin": 495,
+            "change_celsius": 0.32,
+            "events": false,
+            "scores": {
+              "trend": 1.5,
+              "tracking_error": -0.54,
+              "temperature_ridge": 0.48174995,
+              "fresh_command": 0.28775751,
+              "delayed_command": 0.36427852
+            }
+          },
+          {
+            "origin": 500,
+            "change_celsius": -0.19,
+            "events": false,
+            "scores": {
+              "trend": 1.11,
+              "tracking_error": -0.86,
+              "temperature_ridge": 0.0555829,
+              "fresh_command": -0.16790658,
+              "delayed_command": -0.08771487
+            }
+          },
+          {
+            "origin": 505,
+            "change_celsius": -0.32,
+            "events": false,
+            "scores": {
+              "trend": 0.48,
+              "tracking_error": -0.86,
+              "temperature_ridge": -0.26690796,
+              "fresh_command": -0.44309783,
+              "delayed_command": -0.32025332
+            }
+          }
+        ],
+        [
+          {
+            "origin": 510,
+            "change_celsius": -0.65,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": -0.86,
+              "temperature_ridge": -0.47262323,
+              "fresh_command": -0.66872277,
+              "delayed_command": -0.5830593
+            }
+          },
+          {
+            "origin": 515,
+            "change_celsius": -0.78,
+            "events": false,
+            "scores": {
+              "trend": -0.285,
+              "tracking_error": -0.67,
+              "temperature_ridge": -0.75094865,
+              "fresh_command": -0.82372162,
+              "delayed_command": -0.77271005
+            }
+          },
+          {
+            "origin": 520,
+            "change_celsius": -0.87,
+            "events": false,
+            "scores": {
+              "trend": -0.48,
+              "tracking_error": -0.54,
+              "temperature_ridge": -0.73273806,
+              "fresh_command": -0.80310524,
+              "delayed_command": -0.80827478
+            }
+          },
+          {
+            "origin": 525,
+            "change_celsius": -0.7,
+            "events": false,
+            "scores": {
+              "trend": -0.69,
+              "tracking_error": -0.21,
+              "temperature_ridge": -0.97293992,
+              "fresh_command": -0.81781691,
+              "delayed_command": -0.91839276
+            }
+          },
+          {
+            "origin": 530,
+            "change_celsius": -0.64,
+            "events": false,
+            "scores": {
+              "trend": -0.975,
+              "tracking_error": 0.11,
+              "temperature_ridge": -0.91039789,
+              "fresh_command": -0.68420374,
+              "delayed_command": -0.85070321
+            }
+          },
+          {
+            "origin": 535,
+            "change_celsius": -0.74,
+            "events": false,
+            "scores": {
+              "trend": -0.81,
+              "tracking_error": 0.33,
+              "temperature_ridge": -0.8866705,
+              "fresh_command": -0.65609826,
+              "delayed_command": -0.82730733
+            }
+          }
+        ],
+        [
+          {
+            "origin": 540,
+            "change_celsius": -0.84,
+            "events": false,
+            "scores": {
+              "trend": -0.57,
+              "tracking_error": 0.49,
+              "temperature_ridge": -0.73467729,
+              "fresh_command": -0.43816774,
+              "delayed_command": -0.66448042
+            }
+          },
+          {
+            "origin": 545,
+            "change_celsius": -0.36,
+            "events": false,
+            "scores": {
+              "trend": -0.63,
+              "tracking_error": 0.75,
+              "temperature_ridge": -0.62324539,
+              "fresh_command": -0.23120291,
+              "delayed_command": -0.48421731
+            }
+          },
+          {
+            "origin": 550,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": -0.87,
+              "tracking_error": 1.07,
+              "temperature_ridge": -0.67115581,
+              "fresh_command": -0.11098308,
+              "delayed_command": -0.45266861
+            }
+          },
+          {
+            "origin": 555,
+            "change_celsius": 0.26,
+            "events": false,
+            "scores": {
+              "trend": -0.87,
+              "tracking_error": 1.33,
+              "temperature_ridge": -0.54326801,
+              "fresh_command": 0.07164623,
+              "delayed_command": -0.30279097
+            }
+          },
+          {
+            "origin": 560,
+            "change_celsius": 0.04,
+            "events": false,
+            "scores": {
+              "trend": -0.06,
+              "tracking_error": 1.11,
+              "temperature_ridge": -0.12935018,
+              "fresh_command": 0.29605914,
+              "delayed_command": -0.09244106
+            }
+          },
+          {
+            "origin": 565,
+            "change_celsius": 0.32,
+            "events": false,
+            "scores": {
+              "trend": 0.39,
+              "tracking_error": 1.07,
+              "temperature_ridge": -0.03915213,
+              "fresh_command": 0.41542603,
+              "delayed_command": 0.14125937
+            }
+          }
+        ]
+      ]
+    },
+    "validation_2": {
+      "dispatches_per_policy": 18,
+      "event_bearing_blocks": 6,
+      "event_bearing_dispatches": {
+        "trend": 6,
+        "tracking_error": 5,
+        "temperature_ridge": 5,
+        "fresh_command": 6,
+        "delayed_command": 5
+      },
+      "dispatch_origins": {
+        "trend": [
+          30,
+          60,
+          90,
+          130,
+          150,
+          205,
+          215,
+          240,
+          270,
+          305,
+          355,
+          385,
+          410,
+          420,
+          450,
+          480,
+          525,
+          540
+        ],
+        "tracking_error": [
+          30,
+          60,
+          90,
+          120,
+          150,
+          180,
+          210,
+          240,
+          270,
+          300,
+          330,
+          360,
+          390,
+          420,
+          450,
+          480,
+          510,
+          540
+        ],
+        "temperature_ridge": [
+          30,
+          60,
+          115,
+          145,
+          175,
+          205,
+          235,
+          265,
+          295,
+          325,
+          355,
+          385,
+          410,
+          420,
+          450,
+          505,
+          535,
+          565
+        ],
+        "fresh_command": [
+          30,
+          60,
+          90,
+          145,
+          175,
+          205,
+          210,
+          240,
+          270,
+          325,
+          355,
+          385,
+          405,
+          420,
+          450,
+          480,
+          535,
+          565
+        ],
+        "delayed_command": [
+          30,
+          60,
+          115,
+          145,
+          175,
+          205,
+          235,
+          265,
+          295,
+          325,
+          355,
+          385,
+          410,
+          420,
+          450,
+          505,
+          535,
+          565
+        ]
+      },
+      "recorded_horizon_seconds_min_max": [
+        14.930284,
+        15.041626
+      ],
+      "blocks": [
+        [
+          {
+            "origin": 30,
+            "change_celsius": 5.51,
+            "events": true,
+            "scores": {
+              "trend": 4.83,
+              "tracking_error": 22.69,
+              "temperature_ridge": 5.65367818,
+              "fresh_command": 5.42773984,
+              "delayed_command": 5.75503188
+            }
+          },
+          {
+            "origin": 35,
+            "change_celsius": 5.8,
+            "events": true,
+            "scores": {
+              "trend": 4.98,
+              "tracking_error": 21.04,
+              "temperature_ridge": 5.51013932,
+              "fresh_command": 5.50838991,
+              "delayed_command": 5.63030637
+            }
+          },
+          {
+            "origin": 40,
+            "change_celsius": 5.8,
+            "events": true,
+            "scores": {
+              "trend": 5.37,
+              "tracking_error": 19.11,
+              "temperature_ridge": 5.4594378,
+              "fresh_command": 5.59461028,
+              "delayed_command": 5.44367748
+            }
+          },
+          {
+            "origin": 45,
+            "change_celsius": 5.77,
+            "events": true,
+            "scores": {
+              "trend": 5.79,
+              "tracking_error": 17.18,
+              "temperature_ridge": 5.2903396,
+              "fresh_command": 5.65398174,
+              "delayed_command": 5.28576364
+            }
+          },
+          {
+            "origin": 50,
+            "change_celsius": 5.47,
+            "events": true,
+            "scores": {
+              "trend": 5.805,
+              "tracking_error": 15.24,
+              "temperature_ridge": 5.1742962,
+              "fresh_command": 5.75174681,
+              "delayed_command": 5.16891178
+            }
+          },
+          {
+            "origin": 55,
+            "change_celsius": 5.48,
+            "events": true,
+            "scores": {
+              "trend": 5.805,
+              "tracking_error": 13.31,
+              "temperature_ridge": 4.84688733,
+              "fresh_command": 5.69581064,
+              "delayed_command": 4.87154662
+            }
+          }
+        ],
+        [
+          {
+            "origin": 60,
+            "change_celsius": 5.32,
+            "events": true,
+            "scores": {
+              "trend": 5.745,
+              "tracking_error": 11.41,
+              "temperature_ridge": 4.48488289,
+              "fresh_command": 5.6431567,
+              "delayed_command": 4.55265277
+            }
+          },
+          {
+            "origin": 65,
+            "change_celsius": 5.48,
+            "events": true,
+            "scores": {
+              "trend": 5.31,
+              "tracking_error": 9.77,
+              "temperature_ridge": 4.00962053,
+              "fresh_command": 5.47160147,
+              "delayed_command": 4.24154056
+            }
+          },
+          {
+            "origin": 70,
+            "change_celsius": 4.83,
+            "events": true,
+            "scores": {
+              "trend": 5.37,
+              "tracking_error": 7.83,
+              "temperature_ridge": 3.82044919,
+              "fresh_command": 4.96333437,
+              "delayed_command": 3.92058785
+            }
+          },
+          {
+            "origin": 75,
+            "change_celsius": 4.38,
+            "events": true,
+            "scores": {
+              "trend": 5.52,
+              "tracking_error": 6.09,
+              "temperature_ridge": 3.44516701,
+              "fresh_command": 4.34991177,
+              "delayed_command": 3.65882212
+            }
+          },
+          {
+            "origin": 80,
+            "change_celsius": 3.55,
+            "events": true,
+            "scores": {
+              "trend": 5.31,
+              "tracking_error": 4.29,
+              "temperature_ridge": 3.16069474,
+              "fresh_command": 3.66044286,
+              "delayed_command": 3.16375598
+            }
+          },
+          {
+            "origin": 85,
+            "change_celsius": 2.9,
+            "events": true,
+            "scores": {
+              "trend": 4.635,
+              "tracking_error": 3.0,
+              "temperature_ridge": 2.54706377,
+              "fresh_command": 2.88828314,
+              "delayed_command": 2.64155773
+            }
+          }
+        ],
+        [
+          {
+            "origin": 90,
+            "change_celsius": 2.22,
+            "events": true,
+            "scores": {
+              "trend": 3.87,
+              "tracking_error": 1.71,
+              "temperature_ridge": 2.18661151,
+              "fresh_command": 2.17803333,
+              "delayed_command": 2.05443435
+            }
+          },
+          {
+            "origin": 95,
+            "change_celsius": 1.58,
+            "events": false,
+            "scores": {
+              "trend": 3.39,
+              "tracking_error": 0.74,
+              "temperature_ridge": 1.47798574,
+              "fresh_command": 1.37144989,
+              "delayed_command": 1.36548398
+            }
+          },
+          {
+            "origin": 100,
+            "change_celsius": 0.97,
+            "events": false,
+            "scores": {
+              "trend": 2.415,
+              "tracking_error": 0.1,
+              "temperature_ridge": 0.95509917,
+              "fresh_command": 0.77123494,
+              "delayed_command": 0.83906079
+            }
+          },
+          {
+            "origin": 105,
+            "change_celsius": 0.36,
+            "events": false,
+            "scores": {
+              "trend": 1.875,
+              "tracking_error": -0.51,
+              "temperature_ridge": 0.56593381,
+              "fresh_command": 0.19986373,
+              "delayed_command": 0.32605511
+            }
+          },
+          {
+            "origin": 110,
+            "change_celsius": -0.16,
+            "events": false,
+            "scores": {
+              "trend": 1.41,
+              "tracking_error": -0.84,
+              "temperature_ridge": 0.07011199,
+              "fresh_command": -0.28006991,
+              "delayed_command": -0.12040085
+            }
+          },
+          {
+            "origin": 115,
+            "change_celsius": -1.1,
+            "events": false,
+            "scores": {
+              "trend": 0.54,
+              "tracking_error": -0.87,
+              "temperature_ridge": -0.30379848,
+              "fresh_command": -0.62486576,
+              "delayed_command": -0.4408948
+            }
+          }
+        ],
+        [
+          {
+            "origin": 120,
+            "change_celsius": -0.65,
+            "events": false,
+            "scores": {
+              "trend": 0.045,
+              "tracking_error": -0.87,
+              "temperature_ridge": -0.59613494,
+              "fresh_command": -0.90308879,
+              "delayed_command": -0.77562106
+            }
+          },
+          {
+            "origin": 125,
+            "change_celsius": -0.75,
+            "events": false,
+            "scores": {
+              "trend": -0.285,
+              "tracking_error": -0.68,
+              "temperature_ridge": -0.86026941,
+              "fresh_command": -1.06888566,
+              "delayed_command": -0.96511762
+            }
+          },
+          {
+            "origin": 130,
+            "change_celsius": -0.19,
+            "events": false,
+            "scores": {
+              "trend": -1.65,
+              "tracking_error": 0.23,
+              "temperature_ridge": -1.3430004,
+              "fresh_command": -1.0939857,
+              "delayed_command": -1.07231427
+            }
+          },
+          {
+            "origin": 135,
+            "change_celsius": -0.7,
+            "events": false,
+            "scores": {
+              "trend": -0.69,
+              "tracking_error": -0.22,
+              "temperature_ridge": -0.65071535,
+              "fresh_command": -1.0198636,
+              "delayed_command": -1.09238525
+            }
+          },
+          {
+            "origin": 140,
+            "change_celsius": -0.8,
+            "events": false,
+            "scores": {
+              "trend": 0.24,
+              "tracking_error": 0.07,
+              "temperature_ridge": -0.89687001,
+              "fresh_command": -0.95707421,
+              "delayed_command": -0.8343238
+            }
+          },
+          {
+            "origin": 145,
+            "change_celsius": -0.64,
+            "events": false,
+            "scores": {
+              "trend": -0.96,
+              "tracking_error": 0.42,
+              "temperature_ridge": -0.72210078,
+              "fresh_command": -0.62149763,
+              "delayed_command": -0.71862997
+            }
+          }
+        ],
+        [
+          {
+            "origin": 150,
+            "change_celsius": -0.58,
+            "events": false,
+            "scores": {
+              "trend": -0.615,
+              "tracking_error": 0.48,
+              "temperature_ridge": -0.77293421,
+              "fresh_command": -0.7111932,
+              "delayed_command": -0.86316789
+            }
+          },
+          {
+            "origin": 155,
+            "change_celsius": -0.61,
+            "events": false,
+            "scores": {
+              "trend": -0.675,
+              "tracking_error": 0.87,
+              "temperature_ridge": -0.76416668,
+              "fresh_command": -0.48728171,
+              "delayed_command": -0.63047258
+            }
+          },
+          {
+            "origin": 160,
+            "change_celsius": -0.42,
+            "events": false,
+            "scores": {
+              "trend": -0.87,
+              "tracking_error": 1.06,
+              "temperature_ridge": -0.57347137,
+              "fresh_command": -0.3106306,
+              "delayed_command": -0.53353272
+            }
+          },
+          {
+            "origin": 165,
+            "change_celsius": -0.17,
+            "events": false,
+            "scores": {
+              "trend": -0.285,
+              "tracking_error": 1.06,
+              "temperature_ridge": -0.47692778,
+              "fresh_command": -0.19525183,
+              "delayed_command": -0.45785948
+            }
+          },
+          {
+            "origin": 170,
+            "change_celsius": 0.29,
+            "events": false,
+            "scores": {
+              "trend": -0.63,
+              "tracking_error": 1.48,
+              "temperature_ridge": -0.48835452,
+              "fresh_command": 0.03633966,
+              "delayed_command": -0.22065275
+            }
+          },
+          {
+            "origin": 175,
+            "change_celsius": 0.42,
+            "events": false,
+            "scores": {
+              "trend": -0.63,
+              "tracking_error": 1.48,
+              "temperature_ridge": -0.29897107,
+              "fresh_command": 0.15590358,
+              "delayed_command": -0.22547612
+            }
+          }
+        ],
+        [
+          {
+            "origin": 180,
+            "change_celsius": 0.23,
+            "events": false,
+            "scores": {
+              "trend": 0.375,
+              "tracking_error": 1.23,
+              "temperature_ridge": -0.11464301,
+              "fresh_command": 0.23871715,
+              "delayed_command": -0.09649398
+            }
+          },
+          {
+            "origin": 185,
+            "change_celsius": 0.45,
+            "events": false,
+            "scores": {
+              "trend": 0.435,
+              "tracking_error": 1.19,
+              "temperature_ridge": 0.05283861,
+              "fresh_command": 0.42488675,
+              "delayed_command": 0.17789504
+            }
+          },
+          {
+            "origin": 190,
+            "change_celsius": 0.32,
+            "events": false,
+            "scores": {
+              "trend": 0.255,
+              "tracking_error": 1.06,
+              "temperature_ridge": 0.094216,
+              "fresh_command": 0.43038862,
+              "delayed_command": 0.15420807
+            }
+          },
+          {
+            "origin": 195,
+            "change_celsius": -0.06,
+            "events": false,
+            "scores": {
+              "trend": 0.285,
+              "tracking_error": 1.0,
+              "temperature_ridge": 0.009343,
+              "fresh_command": 0.37894932,
+              "delayed_command": 0.118298
+            }
+          },
+          {
+            "origin": 200,
+            "change_celsius": -0.36,
+            "events": false,
+            "scores": {
+              "trend": 0.48,
+              "tracking_error": -9.26,
+              "temperature_ridge": -1.16055824,
+              "fresh_command": -0.28212535,
+              "delayed_command": -0.90627798
+            }
+          },
+          {
+            "origin": 205,
+            "change_celsius": -0.97,
+            "events": false,
+            "scores": {
+              "trend": 0.39,
+              "tracking_error": -9.26,
+              "temperature_ridge": -1.20053619,
+              "fresh_command": -1.2763448,
+              "delayed_command": -0.81238605
+            }
+          }
+        ],
+        [
+          {
+            "origin": 210,
+            "change_celsius": -0.97,
+            "events": false,
+            "scores": {
+              "trend": -0.48,
+              "tracking_error": -8.94,
+              "temperature_ridge": -1.47256691,
+              "fresh_command": -1.41860394,
+              "delayed_command": -1.50361716
+            }
+          },
+          {
+            "origin": 215,
+            "change_celsius": -1.51,
+            "events": false,
+            "scores": {
+              "trend": -0.54,
+              "tracking_error": -8.9,
+              "temperature_ridge": -1.57502068,
+              "fresh_command": -1.57360852,
+              "delayed_command": -1.95578714
+            }
+          },
+          {
+            "origin": 220,
+            "change_celsius": -1.35,
+            "events": false,
+            "scores": {
+              "trend": -0.975,
+              "tracking_error": -8.29,
+              "temperature_ridge": -1.94816957,
+              "fresh_command": -1.76038702,
+              "delayed_command": -2.02021763
+            }
+          },
+          {
+            "origin": 225,
+            "change_celsius": -1.61,
+            "events": false,
+            "scores": {
+              "trend": -1.395,
+              "tracking_error": -7.97,
+              "temperature_ridge": -1.8164939,
+              "fresh_command": -1.7975558,
+              "delayed_command": -2.04595186
+            }
+          },
+          {
+            "origin": 230,
+            "change_celsius": -1.68,
+            "events": false,
+            "scores": {
+              "trend": -1.35,
+              "tracking_error": -7.39,
+              "temperature_ridge": -2.07625415,
+              "fresh_command": -1.9833858,
+              "delayed_command": -2.1527423
+            }
+          },
+          {
+            "origin": 235,
+            "change_celsius": -1.87,
+            "events": false,
+            "scores": {
+              "trend": -1.545,
+              "tracking_error": -6.94,
+              "temperature_ridge": -1.74777089,
+              "fresh_command": -1.86416422,
+              "delayed_command": -1.9236937
+            }
+          }
+        ],
+        [
+          {
+            "origin": 240,
+            "change_celsius": -1.94,
+            "events": false,
+            "scores": {
+              "trend": -1.545,
+              "tracking_error": -6.36,
+              "temperature_ridge": -1.88909459,
+              "fresh_command": -1.97746032,
+              "delayed_command": -1.99058358
+            }
+          },
+          {
+            "origin": 245,
+            "change_celsius": -1.93,
+            "events": false,
+            "scores": {
+              "trend": -1.845,
+              "tracking_error": -5.71,
+              "temperature_ridge": -1.90665742,
+              "fresh_command": -2.03372782,
+              "delayed_command": -1.97409381
+            }
+          },
+          {
+            "origin": 250,
+            "change_celsius": -1.94,
+            "events": false,
+            "scores": {
+              "trend": -1.935,
+              "tracking_error": -5.07,
+              "temperature_ridge": -1.83845849,
+              "fresh_command": -2.07275676,
+              "delayed_command": -1.91725347
+            }
+          },
+          {
+            "origin": 255,
+            "change_celsius": -1.93,
+            "events": false,
+            "scores": {
+              "trend": -1.935,
+              "tracking_error": -4.42,
+              "temperature_ridge": -1.68610379,
+              "fresh_command": -2.05572122,
+              "delayed_command": -1.77607019
+            }
+          },
+          {
+            "origin": 260,
+            "change_celsius": -1.68,
+            "events": false,
+            "scores": {
+              "trend": -1.935,
+              "tracking_error": -3.78,
+              "temperature_ridge": -1.58098266,
+              "fresh_command": -2.04348955,
+              "delayed_command": -1.68537
+            }
+          },
+          {
+            "origin": 265,
+            "change_celsius": -1.61,
+            "events": false,
+            "scores": {
+              "trend": -1.935,
+              "tracking_error": -3.13,
+              "temperature_ridge": -1.49341554,
+              "fresh_command": -1.99630408,
+              "delayed_command": -1.60112945
+            }
+          }
+        ],
+        [
+          {
+            "origin": 270,
+            "change_celsius": -1.39,
+            "events": false,
+            "scores": {
+              "trend": -1.935,
+              "tracking_error": -2.49,
+              "temperature_ridge": -1.40083247,
+              "fresh_command": -1.82526458,
+              "delayed_command": -1.52239514
+            }
+          },
+          {
+            "origin": 275,
+            "change_celsius": -1.54,
+            "events": false,
+            "scores": {
+              "trend": -1.545,
+              "tracking_error": -2.1,
+              "temperature_ridge": -1.15796124,
+              "fresh_command": -1.603852,
+              "delayed_command": -1.40313045
+            }
+          },
+          {
+            "origin": 280,
+            "change_celsius": -1.19,
+            "events": false,
+            "scores": {
+              "trend": -1.455,
+              "tracking_error": -1.52,
+              "temperature_ridge": -1.0871572,
+              "fresh_command": -1.37825025,
+              "delayed_command": -1.18039587
+            }
+          },
+          {
+            "origin": 285,
+            "change_celsius": -0.87,
+            "events": false,
+            "scores": {
+              "trend": -1.5,
+              "tracking_error": -1.1,
+              "temperature_ridge": -0.80976343,
+              "fresh_command": -1.095657,
+              "delayed_command": -0.96085486
+            }
+          },
+          {
+            "origin": 290,
+            "change_celsius": -0.65,
+            "events": false,
+            "scores": {
+              "trend": -1.44,
+              "tracking_error": -0.56,
+              "temperature_ridge": -0.80515571,
+              "fresh_command": -0.92477146,
+              "delayed_command": -0.82141703
+            }
+          },
+          {
+            "origin": 295,
+            "change_celsius": -0.42,
+            "events": false,
+            "scores": {
+              "trend": -1.155,
+              "tracking_error": -0.33,
+              "temperature_ridge": -0.56465645,
+              "fresh_command": -0.70734216,
+              "delayed_command": -0.69148862
+            }
+          }
+        ],
+        [
+          {
+            "origin": 300,
+            "change_celsius": -0.38,
+            "events": false,
+            "scores": {
+              "trend": -0.495,
+              "tracking_error": -0.23,
+              "temperature_ridge": -0.35069736,
+              "fresh_command": -0.50980441,
+              "delayed_command": -0.47969101
+            }
+          },
+          {
+            "origin": 305,
+            "change_celsius": -0.13,
+            "events": false,
+            "scores": {
+              "trend": -0.63,
+              "tracking_error": 0.09,
+              "temperature_ridge": -0.25925744,
+              "fresh_command": -0.27572158,
+              "delayed_command": -0.25172921
+            }
+          },
+          {
+            "origin": 310,
+            "change_celsius": -0.06,
+            "events": false,
+            "scores": {
+              "trend": -0.48,
+              "tracking_error": 0.09,
+              "temperature_ridge": -0.04770295,
+              "fresh_command": -0.17523463,
+              "delayed_command": -0.19087479
+            }
+          },
+          {
+            "origin": 315,
+            "change_celsius": 0.06,
+            "events": false,
+            "scores": {
+              "trend": -0.09,
+              "tracking_error": 0.15,
+              "temperature_ridge": -0.03991177,
+              "fresh_command": -0.13756066,
+              "delayed_command": -0.09843792
+            }
+          },
+          {
+            "origin": 320,
+            "change_celsius": 0.13,
+            "events": false,
+            "scores": {
+              "trend": -0.195,
+              "tracking_error": 0.22,
+              "temperature_ridge": 0.08575045,
+              "fresh_command": 0.02138358,
+              "delayed_command": 0.0246805
+            }
+          },
+          {
+            "origin": 325,
+            "change_celsius": 0.06,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 0.15,
+              "temperature_ridge": 0.16192159,
+              "fresh_command": 0.01955422,
+              "delayed_command": 0.0362534
+            }
+          }
+        ],
+        [
+          {
+            "origin": 330,
+            "change_celsius": 0.03,
+            "events": false,
+            "scores": {
+              "trend": 0.195,
+              "tracking_error": 0.09,
+              "temperature_ridge": 0.22402043,
+              "fresh_command": 0.03784721,
+              "delayed_command": 0.11950439
+            }
+          },
+          {
+            "origin": 335,
+            "change_celsius": 0.16,
+            "events": false,
+            "scores": {
+              "trend": 0.09,
+              "tracking_error": 0.09,
+              "temperature_ridge": 0.22623014,
+              "fresh_command": 0.06047562,
+              "delayed_command": 0.1393899
+            }
+          },
+          {
+            "origin": 340,
+            "change_celsius": 0.26,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 0.09,
+              "temperature_ridge": 0.19441352,
+              "fresh_command": 0.04034358,
+              "delayed_command": 0.10026296
+            }
+          },
+          {
+            "origin": 345,
+            "change_celsius": 0.29,
+            "events": false,
+            "scores": {
+              "trend": 0.045,
+              "tracking_error": 0.06,
+              "temperature_ridge": 0.193504,
+              "fresh_command": 0.02637886,
+              "delayed_command": 0.0861638
+            }
+          },
+          {
+            "origin": 350,
+            "change_celsius": 0.16,
+            "events": false,
+            "scores": {
+              "trend": 0.24,
+              "tracking_error": -0.07,
+              "temperature_ridge": 0.27595027,
+              "fresh_command": 0.02444593,
+              "delayed_command": 0.11460959
+            }
+          },
+          {
+            "origin": 355,
+            "change_celsius": 0.1,
+            "events": false,
+            "scores": {
+              "trend": 0.345,
+              "tracking_error": -0.17,
+              "temperature_ridge": 0.3091667,
+              "fresh_command": 0.01843617,
+              "delayed_command": 0.15591408
+            }
+          }
+        ],
+        [
+          {
+            "origin": 360,
+            "change_celsius": 0.1,
+            "events": false,
+            "scores": {
+              "trend": 0.24,
+              "tracking_error": -0.23,
+              "temperature_ridge": 0.30592702,
+              "fresh_command": -0.03299117,
+              "delayed_command": 0.15185027
+            }
+          },
+          {
+            "origin": 365,
+            "change_celsius": 0.17,
+            "events": false,
+            "scores": {
+              "trend": 0.09,
+              "tracking_error": -0.23,
+              "temperature_ridge": 0.20482118,
+              "fresh_command": -0.09625894,
+              "delayed_command": 0.07139105
+            }
+          },
+          {
+            "origin": 370,
+            "change_celsius": 0.22,
+            "events": false,
+            "scores": {
+              "trend": 0.06,
+              "tracking_error": -0.27,
+              "temperature_ridge": 0.19387907,
+              "fresh_command": -0.13121642,
+              "delayed_command": 0.02215347
+            }
+          },
+          {
+            "origin": 375,
+            "change_celsius": 0.16,
+            "events": false,
+            "scores": {
+              "trend": 0.15,
+              "tracking_error": -0.33,
+              "temperature_ridge": 0.1543422,
+              "fresh_command": -0.20434641,
+              "delayed_command": -0.02784806
+            }
+          },
+          {
+            "origin": 380,
+            "change_celsius": 0.06,
+            "events": false,
+            "scores": {
+              "trend": 0.195,
+              "tracking_error": -0.4,
+              "temperature_ridge": 0.14928731,
+              "fresh_command": -0.26148972,
+              "delayed_command": -0.04692289
+            }
+          },
+          {
+            "origin": 385,
+            "change_celsius": -0.26,
+            "events": false,
+            "scores": {
+              "trend": 0.24,
+              "tracking_error": -0.49,
+              "temperature_ridge": 0.21146398,
+              "fresh_command": -0.25777471,
+              "delayed_command": -0.0201031
+            }
+          }
+        ],
+        [
+          {
+            "origin": 390,
+            "change_celsius": -0.13,
+            "events": false,
+            "scores": {
+              "trend": 0.135,
+              "tracking_error": -0.49,
+              "temperature_ridge": 0.15927535,
+              "fresh_command": -0.29709288,
+              "delayed_command": -0.0476647
+            }
+          },
+          {
+            "origin": 395,
+            "change_celsius": 0.26,
+            "events": false,
+            "scores": {
+              "trend": -0.045,
+              "tracking_error": -0.46,
+              "temperature_ridge": 0.07904135,
+              "fresh_command": -0.36076451,
+              "delayed_command": -0.12263541
+            }
+          },
+          {
+            "origin": 400,
+            "change_celsius": 1.29,
+            "events": false,
+            "scores": {
+              "trend": -0.39,
+              "tracking_error": 19.77,
+              "temperature_ridge": 2.55299844,
+              "fresh_command": 0.86907965,
+              "delayed_command": 1.92199097
+            }
+          },
+          {
+            "origin": 405,
+            "change_celsius": 2.39,
+            "events": true,
+            "scores": {
+              "trend": -0.15,
+              "tracking_error": 19.64,
+              "temperature_ridge": 2.7034309,
+              "fresh_command": 2.84574952,
+              "delayed_command": 1.87890635
+            }
+          },
+          {
+            "origin": 410,
+            "change_celsius": 3.35,
+            "events": true,
+            "scores": {
+              "trend": 0.735,
+              "tracking_error": 19.28,
+              "temperature_ridge": 2.87038362,
+              "fresh_command": 2.9461245,
+              "delayed_command": 3.05138352
+            }
+          },
+          {
+            "origin": 415,
+            "change_celsius": 3.87,
+            "events": true,
+            "scores": {
+              "trend": 1.74,
+              "tracking_error": 18.48,
+              "temperature_ridge": 3.41289062,
+              "fresh_command": 3.32910114,
+              "delayed_command": 3.76300478
+            }
+          }
+        ],
+        [
+          {
+            "origin": 420,
+            "change_celsius": 3.06,
+            "events": true,
+            "scores": {
+              "trend": 3.045,
+              "tracking_error": 17.25,
+              "temperature_ridge": 3.93462453,
+              "fresh_command": 3.71347887,
+              "delayed_command": 4.01867108
+            }
+          },
+          {
+            "origin": 425,
+            "change_celsius": 4.22,
+            "events": true,
+            "scores": {
+              "trend": 3.825,
+              "tracking_error": 15.93,
+              "temperature_ridge": 4.1583169,
+              "fresh_command": 4.01838269,
+              "delayed_command": 4.17209438
+            }
+          },
+          {
+            "origin": 430,
+            "change_celsius": 4.51,
+            "events": true,
+            "scores": {
+              "trend": 3.96,
+              "tracking_error": 14.61,
+              "temperature_ridge": 4.24448764,
+              "fresh_command": 4.19690559,
+              "delayed_command": 4.24476287
+            }
+          },
+          {
+            "origin": 435,
+            "change_celsius": 5.57,
+            "events": true,
+            "scores": {
+              "trend": 2.61,
+              "tracking_error": 14.19,
+              "temperature_ridge": 3.53024867,
+              "fresh_command": 3.92823502,
+              "delayed_command": 4.03431342
+            }
+          },
+          {
+            "origin": 440,
+            "change_celsius": 4.51,
+            "events": true,
+            "scores": {
+              "trend": 4.35,
+              "tracking_error": 11.71,
+              "temperature_ridge": 4.36237884,
+              "fresh_command": 4.27302101,
+              "delayed_command": 3.78789443
+            }
+          },
+          {
+            "origin": 445,
+            "change_celsius": 4.48,
+            "events": true,
+            "scores": {
+              "trend": 6.135,
+              "tracking_error": 10.1,
+              "temperature_ridge": 3.92391159,
+              "fresh_command": 4.34958882,
+              "delayed_command": 3.80306871
+            }
+          }
+        ],
+        [
+          {
+            "origin": 450,
+            "change_celsius": 4.36,
+            "events": true,
+            "scores": {
+              "trend": 4.635,
+              "tracking_error": 8.62,
+              "temperature_ridge": 4.14224426,
+              "fresh_command": 4.69173213,
+              "delayed_command": 4.05357713
+            }
+          },
+          {
+            "origin": 455,
+            "change_celsius": 4.19,
+            "events": true,
+            "scores": {
+              "trend": 4.35,
+              "tracking_error": 7.2,
+              "temperature_ridge": 3.41692902,
+              "fresh_command": 4.2147597,
+              "delayed_command": 3.42696552
+            }
+          },
+          {
+            "origin": 460,
+            "change_celsius": 3.9,
+            "events": true,
+            "scores": {
+              "trend": 4.5,
+              "tracking_error": 5.62,
+              "temperature_ridge": 3.21402672,
+              "fresh_command": 3.69682211,
+              "delayed_command": 3.15993671
+            }
+          },
+          {
+            "origin": 465,
+            "change_celsius": 3.19,
+            "events": true,
+            "scores": {
+              "trend": 4.41,
+              "tracking_error": 4.26,
+              "temperature_ridge": 2.85816997,
+              "fresh_command": 3.15251493,
+              "delayed_command": 2.89869884
+            }
+          },
+          {
+            "origin": 470,
+            "change_celsius": 2.9,
+            "events": true,
+            "scores": {
+              "trend": 3.915,
+              "tracking_error": 3.01,
+              "temperature_ridge": 2.63375485,
+              "fresh_command": 2.61006065,
+              "delayed_command": 2.55948334
+            }
+          },
+          {
+            "origin": 475,
+            "change_celsius": 2.1,
+            "events": true,
+            "scores": {
+              "trend": 3.81,
+              "tracking_error": 1.72,
+              "temperature_ridge": 2.2103915,
+              "fresh_command": 1.92478784,
+              "delayed_command": 1.97193861
+            }
+          }
+        ],
+        [
+          {
+            "origin": 480,
+            "change_celsius": 1.93,
+            "events": false,
+            "scores": {
+              "trend": 2.91,
+              "tracking_error": 1.07,
+              "temperature_ridge": 1.48524597,
+              "fresh_command": 1.25015296,
+              "delayed_command": 1.43602015
+            }
+          },
+          {
+            "origin": 485,
+            "change_celsius": 0.97,
+            "events": false,
+            "scores": {
+              "trend": 2.415,
+              "tracking_error": 0.11,
+              "temperature_ridge": 1.40289574,
+              "fresh_command": 0.74695725,
+              "delayed_command": 1.00790108
+            }
+          },
+          {
+            "origin": 490,
+            "change_celsius": 0.7,
+            "events": false,
+            "scores": {
+              "trend": 2.175,
+              "tracking_error": -0.38,
+              "temperature_ridge": 0.7987122,
+              "fresh_command": 0.17247022,
+              "delayed_command": 0.55764597
+            }
+          },
+          {
+            "origin": 495,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": 1.455,
+              "tracking_error": -0.86,
+              "temperature_ridge": 0.50927395,
+              "fresh_command": -0.23831835,
+              "delayed_command": 0.12722363
+            }
+          },
+          {
+            "origin": 500,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": 0.72,
+              "tracking_error": -0.86,
+              "temperature_ridge": -0.00702717,
+              "fresh_command": -0.64245906,
+              "delayed_command": -0.21081664
+            }
+          },
+          {
+            "origin": 505,
+            "change_celsius": -0.54,
+            "events": false,
+            "scores": {
+              "trend": 0.33,
+              "tracking_error": -1.08,
+              "temperature_ridge": -0.04254978,
+              "fresh_command": -0.89034805,
+              "delayed_command": -0.45785821
+            }
+          }
+        ],
+        [
+          {
+            "origin": 510,
+            "change_celsius": -0.65,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": -0.86,
+              "temperature_ridge": -0.51469497,
+              "fresh_command": -1.15964472,
+              "delayed_command": -0.7020276
+            }
+          },
+          {
+            "origin": 515,
+            "change_celsius": -0.97,
+            "events": false,
+            "scores": {
+              "trend": -0.33,
+              "tracking_error": -0.86,
+              "temperature_ridge": -0.40621325,
+              "fresh_command": -1.13935132,
+              "delayed_command": -0.77466929
+            }
+          },
+          {
+            "origin": 520,
+            "change_celsius": -0.97,
+            "events": false,
+            "scores": {
+              "trend": -0.48,
+              "tracking_error": -0.54,
+              "temperature_ridge": -0.71038128,
+              "fresh_command": -1.23357016,
+              "delayed_command": -0.88861769
+            }
+          },
+          {
+            "origin": 525,
+            "change_celsius": -0.96,
+            "events": false,
+            "scores": {
+              "trend": -0.975,
+              "tracking_error": -0.21,
+              "temperature_ridge": -0.72976458,
+              "fresh_command": -1.14426846,
+              "delayed_command": -0.90930811
+            }
+          },
+          {
+            "origin": 530,
+            "change_celsius": -0.64,
+            "events": false,
+            "scores": {
+              "trend": -0.975,
+              "tracking_error": 0.11,
+              "temperature_ridge": -0.76854286,
+              "fresh_command": -1.10017687,
+              "delayed_command": -0.9067254
+            }
+          },
+          {
+            "origin": 535,
+            "change_celsius": -0.64,
+            "events": false,
+            "scores": {
+              "trend": -0.96,
+              "tracking_error": 0.43,
+              "temperature_ridge": -0.71375118,
+              "fresh_command": -0.90158001,
+              "delayed_command": -0.80747211
+            }
+          }
+        ],
+        [
+          {
+            "origin": 540,
+            "change_celsius": -0.32,
+            "events": false,
+            "scores": {
+              "trend": -0.96,
+              "tracking_error": 0.75,
+              "temperature_ridge": -0.59221551,
+              "fresh_command": -0.74157121,
+              "delayed_command": -0.6428967
+            }
+          },
+          {
+            "origin": 545,
+            "change_celsius": -0.32,
+            "events": false,
+            "scores": {
+              "trend": -0.48,
+              "tracking_error": 0.75,
+              "temperature_ridge": -0.37198456,
+              "fresh_command": -0.55720388,
+              "delayed_command": -0.53073386
+            }
+          },
+          {
+            "origin": 550,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": -0.48,
+              "tracking_error": 1.07,
+              "temperature_ridge": -0.39126431,
+              "fresh_command": -0.3827212,
+              "delayed_command": -0.3404707
+            }
+          },
+          {
+            "origin": 555,
+            "change_celsius": 0.0,
+            "events": false,
+            "scores": {
+              "trend": -0.48,
+              "tracking_error": 1.07,
+              "temperature_ridge": -0.16212287,
+              "fresh_command": -0.20828122,
+              "delayed_command": -0.265366
+            }
+          },
+          {
+            "origin": 560,
+            "change_celsius": -0.04,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 1.07,
+              "temperature_ridge": -0.16212287,
+              "fresh_command": -0.15670647,
+              "delayed_command": -0.20316917
+            }
+          },
+          {
+            "origin": 565,
+            "change_celsius": 0.25,
+            "events": false,
+            "scores": {
+              "trend": 0.0,
+              "tracking_error": 1.07,
+              "temperature_ridge": 0.13404307,
+              "fresh_command": 0.06790559,
+              "delayed_command": 0.08854668
+            }
+          }
+        ]
+      ]
+    }
+  }
+}
