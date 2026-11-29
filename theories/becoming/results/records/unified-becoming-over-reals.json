@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-24T06:25:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "BecomingReals unites all nine Mathlib v4.30.0-rc2 periphery modules across slowing-down inertia collapse, exergy fluctuation survival, exchangeable Gibbs variational optimality, operator-norm linear blanket runaway versus hysteresis, and one concrete witness."
   },
@@ -76,13 +76,13 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; machine-checked by Lean 4.30.0-rc2 Mathlib checker (receipt 20261124T062021.570166Z): all 39 declarations (31 theorems, 0 private) pass under standard axioms using scoped LocalMatrixOpNorm; audited PASS in Wave U5 Commit A (6180e3f6). No person has read it."
+    "en": "Machine-checked by Lean 4.30.0-rc2 Mathlib checker (receipt 20261124T062021.570166Z): all 39 declarations (31 theorems, 0 private) pass under standard axioms using scoped LocalMatrixOpNorm; audited PASS in Wave U5 Commit A (6180e3f6)."
   },
   "next_delta": {
     "en": "Human read by Ren; continuous-time stochastic differential and empirical neural-network norm calibrations if moved beyond periphery."
   },
   "correspondence": {
-    "en": "Reading (AI-written): shows the 9 real-valued periphery modules are mutually compatible inside one Mathlib Lean file without touching the 0-axiom core."
+    "en": "Reading: shows the 9 real-valued periphery modules are mutually compatible inside one Mathlib Lean file without touching the 0-axiom core."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/BecomingReals.lean",
   "aliases": [],

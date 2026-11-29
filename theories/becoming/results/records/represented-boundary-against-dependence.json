@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "在条件区域上的更新，只在区域覆盖其参与时是该步的更新。覆盖其所需且要求不收紧时保住自身支持，仍可侵蚀他者；遗漏其所需时，可以经自身的汲取失去自身支持。",
     "en": "Renewal over a region of conditions is renewal at the step where the region covers what the formation takes part in. Covering what it requires, with requirements not tightening, it keeps its own support yet can undermine another; omitting what it requires, its own draw can lose its own support."
@@ -157,8 +157,8 @@
     "zh": "模型中心怎样形成并表示其边界；按步、按时间先后读依存，而供给闭包是在形成层面上读它。"
   },
   "correspondence": {
-    "zh": "Ren 10 月 10 日写道：“recognizing the formation of the center is also with in the system, and the \"boundary\" is also with in the same cognitive system”，又写道自我的“imagined boundary”“it is also cognitive construct that's materialistic”。读法（AI 的）：一个条件区域读作一个中心所表示的边界，形成实际参与与所需的条件读作它的实际依存。一个中心的边界可以覆盖其所需而不覆盖其参与，于是保住自身而侵蚀他者；也可以遗漏其所需，于是经自身的汲取失去自身支持；只有覆盖其参与的边界给出该步的更新。这里没有模型中心怎样形成或表示边界，区域在展开之外没有地位。这为路线 (b) 准备了比较：“应当”是中心在其所表示的边界与其实际依存一致时所做的。读法与名称是 AI 的。",
-    "en": "Ren wrote on 10 October that “recognizing the formation of the center is also with in the system, and the \"boundary\" is also with in the same cognitive system”, and of the self's “imagined boundary” that “it is also cognitive construct that's materialistic”. A reading (the AI's): a region of conditions reads as the boundary a center represents, and the conditions a formation actually takes part in and requires as its actual dependence. A center's boundary can cover what it requires and not what it takes part in, so it keeps itself and undermines another; or it can omit what it requires, so its own draw loses its own support; only a boundary covering what it takes part in gives renewal at the step. Nothing here models how a center forms or represents a boundary, and the region has no status outside the unfolding. This prepares a comparison for route (b), on which “should” is what a center does once its represented boundary matches what it actually depends on. The reading and the names are the AI's."
+    "zh": "Ren 10 月 10 日写道：“recognizing the formation of the center is also with in the system, and the \"boundary\" is also with in the same cognitive system”，又写道自我的“imagined boundary”“it is also cognitive construct that's materialistic”。读法：一个条件区域读作一个中心所表示的边界，形成实际参与与所需的条件读作它的实际依存。一个中心的边界可以覆盖其所需而不覆盖其参与，于是保住自身而侵蚀他者；也可以遗漏其所需，于是经自身的汲取失去自身支持；只有覆盖其参与的边界给出该步的更新。这里没有模型中心怎样形成或表示边界，区域在展开之外没有地位。这为路线 (b) 准备了比较：“应当”是中心在其所表示的边界与其实际依存一致时所做的。读法与名称是 AI 的。",
+    "en": "Ren wrote on 10 October that “recognizing the formation of the center is also with in the system, and the \"boundary\" is also with in the same cognitive system”, and of the self's “imagined boundary” that “it is also cognitive construct that's materialistic”. A reading: a region of conditions reads as the boundary a center represents, and the conditions a formation actually takes part in and requires as its actual dependence. A center's boundary can cover what it requires and not what it takes part in, so it keeps itself and undermines another; or it can omit what it requires, so its own draw loses its own support; only a boundary covering what it takes part in gives renewal at the step. Nothing here models how a center forms or represents a boundary, and the region has no status outside the unfolding. This prepares a comparison for route (b), on which “should” is what a center does once its represented boundary matches what it actually depends on. The reading and the names are the AI's."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Regions.lean",
   "aliases": [

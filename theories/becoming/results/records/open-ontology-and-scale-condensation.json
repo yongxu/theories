@@ -176,7 +176,7 @@
     "en": "Formalizes how open adaptive systems extend beyond fixed state/action/observation carriers via contravariant AnchorPullback handoffs, endogenous Moore/bisimulation scale condensation inside a two-wall viability cone, slow-manifold contraction in L2, and inductive Type I subalgebra towers with non-commuting disturbance walls in L3."
   },
   "validation_scope": {
-    "en": "AI-written. Receipt 20261129T003740.354727Z verifies 6 modules, 176 theorems and 339 declarations, including 113 L1 theorems with zero authored axioms. Optimized validation passed 5 module controls, 4 probe controls, 20 localized mutations and 18 proof-body joins against the current core. The held-out v1.0.0 lab covered 1,080 episodes with 15 tests, supporting OO1–OO3 and retaining the three OO4–OO6 defeat walls."
+    "en": "Receipt 20261129T003740.354727Z verifies 6 modules, 176 theorems and 339 declarations, including 113 L1 theorems with zero authored axioms. Optimized validation passed 5 module controls, 4 probe controls, 20 localized mutations and 18 proof-body joins against the current core. The held-out v1.0.0 lab covered 1,080 episodes with 15 tests, supporting OO1–OO3 and retaining the three OO4–OO6 defeat walls."
   },
   "next_delta": {
     "en": "Ren’s cold read can test the distinction between a theorem about open-stage handoffs and recognition of its premises in a particular system."

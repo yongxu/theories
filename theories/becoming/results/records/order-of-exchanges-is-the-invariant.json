@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "With a footprint containing the exchanges, commuting unjoined neighbours keeps the partial order of joined exchanges and reaches every renumbering of a finite stretch keeping it; a world with the same exchanges, footprints and changes so ordered, from one start, agrees stepwise with a reordering.",
     "zh": "有包含交换的足迹时，交换相邻而不相连的交换，在重新编号下保持相连交换的偏序，并达到有限一段上保持它的每个重新编号；以这样的次序有相同交换、足迹与变化、起点相同的世界，每步都与一个重排一致。"
@@ -133,8 +133,8 @@
     "zh": "构造不相连交换同时取之层的 Foata 正规形、无名或无界之段上的正规形，以及交换次序与连续时间的对应。"
   },
   "correspondence": {
-    "en": "The partial order of exchanges as an object, and the converse, following Ren's “move towards 100%” of 12 October 2026. Reading (an AI reading, D30): given a footprint, what the laws need is the partial order of joined exchanges, not a sequence of steps; this is Mazurkiewicz's trace theorem with footprints as the independence relation.",
-    "zh": "把交换的偏序作为对象，并证明逆方向，按 Ren 2026-10-12 的“move towards 100%”。读法（AI 的读法，D30）：给定足迹，规律所需的是相连交换的偏序，不是步的序列；这是以足迹为独立关系的 Mazurkiewicz 迹定理。"
+    "en": "The partial order of exchanges as an object, and the converse, following Ren's “move towards 100%” of 12 October 2026. Reading (D30): given a footprint, what the laws need is the partial order of joined exchanges, not a sequence of steps; this is Mazurkiewicz's trace theorem with footprints as the independence relation.",
+    "zh": "把交换的偏序作为对象，并证明逆方向，按 Ren 2026-10-12 的“move towards 100%”。读法（D30）：给定足迹，规律所需的是相连交换的偏序，不是步的序列；这是以足迹为独立关系的 Mazurkiewicz 迹定理。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reordering.lean",
   "aliases": [

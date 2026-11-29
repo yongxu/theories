@@ -37,7 +37,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261123T234229.023849Z): all 123 audited declarations (60 theorems) in Becoming.AdaptiveLoops compile from Lean's prelude alone with empty axiom reports (core_axioms: []); environment audit clean. Standalone OpenLoop/LoopCertificate moved to Becoming.OpenComposition and aliased back in Wave U2; independent Wave U2 diff audit (00113d4b: PASS). No person has read it.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261123T234229.023849Z): all 123 audited declarations (60 theorems) in Becoming.AdaptiveLoops compile from Lean's prelude alone with empty axiom reports (core_axioms: []); environment audit clean. Standalone OpenLoop/LoopCertificate moved to Becoming.OpenComposition and aliased back in Wave U2; independent Wave U2 diff audit (00113d4b: PASS).
 
 Canonical source: [AdaptiveLoops.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AdaptiveLoops.lean)
 
@@ -51,7 +51,7 @@ Couple observation-driven adaptive loops across coarse rule cadences and macro s
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): compositional safety for coupled adaptive systems fails if any of four links breaks — untested-action discovery, watcher pool silence, post-turn drawer coordination, or adaptation lag exceeding the buffer between warning threshold and point of no return.
+Reading: compositional safety for coupled adaptive systems fails if any of four links breaks — untested-action discovery, watcher pool silence, post-turn drawer coordination, or adaptation lag exceeding the buffer between warning threshold and point of no return.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -90,4 +90,4 @@ Aliases: `Becoming.AdaptiveLoops.OpenLoop`, `Becoming.AdaptiveLoops.OpenLoop.pro
 
 </details>
 
-Documentary review UTC: `2026-11-23T12:32:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

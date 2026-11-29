@@ -57,7 +57,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written (28 Nov 2026); dual-audited by Claude Opus & Codex Astra (01a22232-b602-7842-9eb5-12a5f2e2146f, 3 rounds, 0 P0, all P1s closed); Lean v4.30.0-rc2 check_concern_emergence.py --with-tampers passed (20261128T152717.524756Z: 139 thms / 323 decls / 1,431 env, 66 L1 0-authored-axiom thms, 5/5+14/14 controls, 24/24 localized tampers, 20/20 Rule 9, fail-closed core) & concern-emergence-lab v1.1.1 (9201..9240, 1,360 eps, 19/19 -O tests, CE1-CE3 SUPPORTED, CE4-CE6 DEFEATED_*_WALL). No human review yet.
+Record dated 28 Nov 2026. Dual-audited by Claude Opus & Codex Astra (01a22232-b602-7842-9eb5-12a5f2e2146f, 3 rounds, 0 P0, all P1s closed); Lean v4.30.0-rc2 check_concern_emergence.py --with-tampers passed (20261128T152717.524756Z: 139 thms / 323 decls / 1,431 env, 66 L1 0-authored-axiom thms, 5/5+14/14 controls, 24/24 localized tampers, 20/20 Rule 9, fail-closed core) & concern-emergence-lab v1.1.1 (9201..9240, 1,360 eps, 19/19 -O tests, CE1-CE3 SUPPORTED, CE4-CE6 DEFEATED_*_WALL).
 
 Canonical source: [ConcernEmergence.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence.lean)
 
@@ -113,4 +113,4 @@ Aliases: `ConcernEmergence.concernHandoff_preserves_concern_obligations`, `Conce
 
 </details>
 
-Documentary review UTC: `2026-11-28T15:27:17+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -42,7 +42,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261110T010039.815631Z): the declarations of Becoming.RunTurns and Becoming.BandRest have empty axiom reports, RegimeMargin.rests_within is derived from the band law and RegimeMargin's four one-way runs cite the first law, their statements unchanged, and the checker verifies core purity. One reader of another model family read the Lean, this record and its home; its findings were taken. No independent human review is recorded yet.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261110T010039.815631Z): the declarations of Becoming.RunTurns and Becoming.BandRest have empty axiom reports, RegimeMargin.rests_within is derived from the band law and RegimeMargin's four one-way runs cite the first law, their statements unchanged, and the checker verifies core purity. One reader of another model family read the Lean, this record and its home; its findings were taken.
 
 Canonical source: [RunTurns.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RunTurns.lean)
 
@@ -92,4 +92,4 @@ Aliases: `where a run turns`, `a turn is where the step breaks the order`, `运�
 
 </details>
 
-Documentary review UTC: `2026-11-10T01:08:21+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:28:17+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

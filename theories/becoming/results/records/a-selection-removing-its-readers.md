@@ -43,7 +43,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, axiom report empty; a leaf. The laws are near-definitional; the reader kept alike is act_courses_unselected_throughout with a reader's standing as the selection; the witnesses have finitely many relata, their courses proved for all steps. Written by an AI; readers of two other models read it cold (READER); no human audit.
+Pure core, axiom report empty; a leaf. The laws are near-definitional; the reader kept alike is act_courses_unselected_throughout with a reader's standing as the selection; the witnesses have finitely many relata, their courses proved for all steps. Written by an AI; readers of two other models read it cold (READER).
 
 Canonical source: [ReadingsPersist.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingsPersist.lean)
 
@@ -57,7 +57,7 @@ Selection by share among lines carrying different readings, read off the pool th
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (the AI's, from its knowledge): survivorship read off the survivors is survivorship bias as a selection rule (Wald's armour problem, 1943); a regime that removes its critics and is then judged by those who remain is its institutional shape; for trained systems, an evaluation read off the outputs a policy still produces.
+Reading (from recollection): survivorship read off the survivors is survivorship bias as a selection rule (Wald's armour problem, 1943); a regime that removes its critics and is then judged by those who remain is its institutional shape; for trained systems, an evaluation read off the outputs a policy still produces.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -97,4 +97,4 @@ Aliases: `a selection removing its own readers`, `the meta-attractor's shape, th
 
 </details>
 
-Documentary review UTC: `2026-11-09T16:28:51+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

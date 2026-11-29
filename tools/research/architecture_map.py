@@ -249,10 +249,10 @@ SPEC = {
             'Tier B layered 19-module extensions (9 L2-continuous + 1 L3-operator QuantumOperatorLayer + 7 domain bridges + 2 legacy bridges, unified v4.30.0-rc2, 0 stale) centered on FiniteProbKrylov across 3 semantic layers (Relations -> Classical Prob -> Non-Commutative Operators) '
             'plus 0-axiom standalone tracks (BecomingSpec 26 targets, EncounterEntry 35 thms, RelSpanEncounterAdapter 7 thms) and Mathlib-backed ConsequenceDuality tracks; '
             'Rule 2 model-to-world gap; '
-            'Tier C stylised 8-test runtime (AI-authored hand-set flags) + anytime-valid trajectory auditor (39 tests) and empirical/stress walls with failures first '
+            'Tier C stylised 8-test runtime (self-assessment with hand-set flags) + anytime-valid trajectory auditor (39 tests) and empirical/stress walls with failures first '
             '(MQ3, UE31b, VD1, MQ7, EM1, IN1, LA2, B4 25-50% collapses, B5 4/11 failures P8-P11, Wave 2 B1/B2 bounds, Wave 4 BBP contrast, 16/16 replay); '
             'dashed crimson not_entails firewall (given >=1 standpoint & formation, no satisfiable dynamics-only law entails Unrestricted for every significance); '
-            'Tier D Layer 3 ethics of 生生, 1,183 wisdom crosswalk entries, and human cold-read boundary.'
+            'Tier D Layer 3 ethics of 生生, 1,183 wisdom crosswalk entries, and materials for independent review.'
         ),
         'subtitle': 'Four tiers supporting 3 Strata + 2 Firewalls + 1 Orthogonal Plane (Core I 16-mod 0-ax + Core II OperationalSpace + ConstructiveSynthesis · v4.30.0-rc2)',
         'metrics_1': '474 closure (453 core, 16 L0 kernel) · 32,560 decls · 22,829 thms · 0 axioms (v4.30.0-rc2) · 620 results (589 checked)',
@@ -306,7 +306,7 @@ SPEC = {
         'rule2_pill': 'RULE 2 RECOGNITION GAP  —  Lean proves: if premises hold, conclusion holds; matching real systems stays fallible',
         'l2_head': 'TIER C  ·  STYLISED 8-TEST RUNTIME, TRAJECTORY AUDITOR & STRESS WALLS (Rule 2 Gap)',
         'rt_title': 'guarded-alignment-runtime (8-Test Grammar + Trajectory Auditor)',
-        'rt_sub': 'Stylised AI specs + Ville e-process (never log-certified; 39 tests)',
+        'rt_sub': 'Stylised specs + Ville e-process (never log-certified; 39 tests)',
         'rt_checks': [
             '1. coupling_closure',
             '2. self_refit_lock',
@@ -337,12 +337,12 @@ SPEC = {
             (
                 'Wisdom Crosswalk (1,183 Entries)',
                 '28 groups · 248 Ch.06 classical passages',
-                'AI-read agreements & gaps; speaks for no tradition',
+                'Proposed agreements, differences and gaps',
             ),
             (
-                'Human Cold Read & Rule 7 Boundary',
-                'No independent human review recorded yet',
-                '1-hr Audit Guide · 6 Dossiers · Mac-local hold',
+                'Independent Review Materials',
+                'Trace a claim to its evidence',
+                '1-hour audit guide · 6 dossiers',
             ),
         ],
         'footer': 'Generated deterministically by tools/research/architecture_map.py (stdlib only, zero scripts, zero external URLs). Synced to main receipt 20261125T073030.514409Z.',
@@ -355,9 +355,9 @@ SPEC = {
             '由单一关系之根经五条共律与六大结构支柱汇入 AlignmentSpine、MasterSpine、SeamLoop 与 SharpnessSuite；'
             '层级 B 为分层 19 模块扩展（9 连续概率 + 1 L3 非对易算子层 QuantumOperatorLayer + 7 领域桥 + 2 遗留桥，统一 v4.30.0-rc2，0 过期），将语义从关系与经典概率扩展至非对易算子代数，'
             '锚定共享基叶 FiniteProbKrylov，并列零公理独立轨 BecomingSpec（26 目标）、EncounterEntry（35 定理）与 RelSpanEncounterAdapter（7 定理）及 Mathlib 支撑的对偶轨；'
-            '规则二（Rule 2）识别边界；层级 C 为拟制 8 项守卫对齐运行时（AI 拟制手设旗标自评）+ 任意时刻有效轨迹审计器（39 单测）与失败先报的经验/压力壁垒'
+            '规则二（Rule 2）识别边界；层级 C 为拟制 8 项守卫对齐运行时（手设旗标自评）+ 任意时刻有效轨迹审计器（39 单测）与失败先报的经验/压力壁垒'
             '（66 绑定检验中 4 败 20 混 5 过 37 其他、B4 25–50% 崩溃、B5 4/11 预测失败、Wave 2 B1/B2 边界、Wave 4 BBP 对照、16/16 证据重放）；'
-            '虚线深红 not_entails 防火墙（在至少一立场与一形成前提下，无只读动力学可满足律对一切意义蕴涵 Unrestricted）；层级 D 为第 3 层“生生”伦理、1,183 条智慧对照表与待人工冷读边界。'
+            '虚线深红 not_entails 防火墙（在至少一立场与一形成前提下，无只读动力学可满足律对一切意义蕴涵 Unrestricted）；层级 D 为第 3 层“生生”伦理、1,183 条智慧对照表与独立审查材料。'
         ),
         'subtitle': '四重核验层级支撑三阶两墙一平面（Core I 16 模块 0 公理核 + Core II OperationalSpace + ConstructiveSynthesis · v4.30.0-rc2）',
         'metrics_1': '核心：474 闭包（453 核心，16 L0 核）· 32,560 声明 · 22,829 定理 · 0 公理（v4.30.0-rc2）· 620 登记（589 已核）',
@@ -411,7 +411,7 @@ SPEC = {
         'rule2_pill': '规则二边界 — Lean 只核验：前提成立则结论成立；实际系统是否满足前提，是可错的辨识（规则 2）',
         'l2_head': '层级 C  ·  拟制 8 项守卫对齐运行时、轨迹审计器与经验壁垒（规则二鸿沟）',
         'rt_title': '守卫对齐运行时（8 项提案文法 + 轨迹审计器）',
-        'rt_sub': 'AI 拟制规格 + 任意时刻 Ville e-过程（永不凭有限日志认证；39 单测）',
+        'rt_sub': '拟制规格 + 任意时刻 Ville e-过程（永不凭有限日志认证；39 单测）',
         'rt_checks': [
             '1. 耦合闭包 coupling_closure',
             '2. 自重拟合锁 self_refit_lock',
@@ -442,15 +442,15 @@ SPEC = {
             (
                 '智慧对照表（1,183 条）',
                 '28 组对照 · 第六章 248 段古文',
-                'AI 试读之相合与分歧；不代表各传统发言',
+                '读法中的相合、分歧与空缺',
             ),
             (
-                '人工冷读与规则七边界',
-                '尚无独立人工审查记录',
-                '人工审计指南 · 六份审阅材料 · Mac 本地留存',
+                '独立审查材料',
+                '从主张追查依据',
+                '一小时审查指南 · 六份审阅材料',
             ),
         ],
-        'footer': '由 tools/research/architecture_map.py 确定性生成（仅用 Python 标准库，不含脚本，无外部链接）。图内中文为 AI 所写，英文与核心回执以 20261125T073030.514409Z 为准。',
+        'footer': '由 tools/research/architecture_map.py 确定性生成（仅用 Python 标准库，不含脚本，无外部链接）。核心核验记录编号为 20261125T073030.514409Z。',
     },
 }
 
@@ -486,7 +486,7 @@ def build_svg(lang: str) -> str:
             f"Tier C stylised {rt['checks']}-check runtime + anytime-valid Ville trajectory auditor ({rt['tests']} tests) and empirical/stress walls with failures first "
             f"({at['bindings']} bound tests, {at['dynamics']} dynamics across {at['families']} families); "
             f"dashed crimson not_entails firewall; "
-            f"Tier D Stratum 3 ethics of 生生, {at['crosswalk']} wisdom crosswalk entries, and human cold-read boundary."
+            f"Tier D Stratum 3 ethics of 生生, {at['crosswalk']} wisdom crosswalk entries, and materials for independent review."
         )
         s['metrics_1'] = (
             f"{ln['closure_modules']} closure ({ln['core_modules']} core, {kmods} L0 kernel) · "
@@ -499,7 +499,7 @@ def build_svg(lang: str) -> str:
             f"{at['dynamics']} dynamics ({at['families']} families) · {at['bindings']} bound tests · "
             f"{at['situations']} situations · {at['crosswalk']} crosswalk"
         )
-        s['rt_sub'] = f"Stylised AI specs + Ville e-process (never log-certified; {rt['tests']} tests)"
+        s['rt_sub'] = f"Stylised specs + Ville e-process (never log-certified; {rt['tests']} tests)"
         s['footer'] = (
             "Generated deterministically by tools/research/architecture_map.py "
             f"(stdlib only, zero scripts, zero external URLs). Live receipt {ln['receipt']}."
@@ -522,7 +522,7 @@ def build_svg(lang: str) -> str:
             f"层级 B 为分层 {pm['total']} 模块扩展（{pm['mathlib']} Mathlib 含 {pm.get('l0_universal', 2)} L0 通用、{pm.get('l1_l3_constructive', 4)} L1-L3 建设性、{pm.get('l2_continuous', 9)} 连续、{pm.get('l3_operator', 1)} L3 算子、{pm.get('bridges_domain', 7)} 领域桥 + {pm['non_mathlib']} 遗留桥，统一 {pm['toolchain']}，0 过期）；"
             f"规则二（Rule 2）识别边界；层级 C 为拟制 {rt['checks']} 项守卫对齐运行时 + 任意时刻有效 Ville 轨迹审计器（{rt['tests']} 单测）与失败先报的经验/压力壁垒"
             f"（{at['bindings']} 项绑定检验，{at['dynamics']} 条动态分属 {at['families']} 族）；"
-            f"虚线深红 not_entails 防火墙；层级 D 为第 3 层“生生”伦理、{at['crosswalk']} 条智慧对照表与待人工冷读边界。"
+            f"虚线深红 not_entails 防火墙；层级 D 为第 3 层“生生”伦理、{at['crosswalk']} 条智慧对照表与独立审查材料。"
         )
         s['metrics_1'] = (
             f"核心：{ln['closure_modules']} 闭包（{ln['core_modules']} 核心，{kmods} L0 核）· "
@@ -535,10 +535,10 @@ def build_svg(lang: str) -> str:
             f"{at['dynamics']} 条动态（{at['families']} 族）· {at['bindings']} 项绑定检验 · "
             f"{at['situations']} 情境 · {at['crosswalk']} 条智慧对照"
         )
-        s['rt_sub'] = f"AI 拟制规格 + 任意时刻 Ville e-过程（永不凭有限日志认证；{rt['tests']} 单测）"
+        s['rt_sub'] = f"拟制规格 + 任意时刻 Ville e-过程（永不凭有限日志认证；{rt['tests']} 单测）"
         s['footer'] = (
             "由 tools/research/architecture_map.py 确定性生成（仅用 Python 标准库，不含脚本，无外部链接）。"
-            f"图内中文为 AI 所写，英文与核心回执以 {ln['receipt']} 为准。"
+            f"核心核验记录编号为 {ln['receipt']}。"
         )
     svg = SvgBuilder(W, lang, s['title'], s['desc'])
     mx = 24

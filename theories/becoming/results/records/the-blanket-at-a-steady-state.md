@@ -61,7 +61,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, every axiom report empty (core receipt 20261031T183655.254131Z): BlanketWeights (46 theorems in 90 declarations) imports Blanket and Flow, a leaf; the witnesses evaluate by decide over full nested matches. Reviewed by other AI agents: the design (REVIEW-UE26-DESIGN, fifteen findings), the literature, the revised kit (RECHECK-UE26, twelve) and the Lean and landing texts (REVIEW-UE26-LANDING, nineteen, and its recheck, six), every finding taken; study section 484; no person's review recorded.
+Pure core, every axiom report empty (core receipt 20261031T183655.254131Z): BlanketWeights (46 theorems in 90 declarations) imports Blanket and Flow, a leaf; the witnesses evaluate by decide over full nested matches. Reviewed by other AI agents: the design (REVIEW-UE26-DESIGN, fifteen findings), the literature, the revised kit (RECHECK-UE26, twelve) and the Lean and landing texts (REVIEW-UE26-LANDING, nineteen, and its recheck, six), every finding taken; study section 484.
 
 Canonical source: [BlanketWeights.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BlanketWeights.lean)
 
@@ -75,7 +75,7 @@ Entropy production of the lag relay, joining EntropyProduction; a discrete law f
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The principle's statistical blanket (Friston 2019; Friston, Da Costa, Sajid, Heins, Ueltzhöffer, Pavliotis and Parr 2023, Physics Reports, §4): internal and external states independent given the present blanket state at a steady state. The sufficient condition is Kelly's proof that the equilibrium of a reversible spatial process is a Markov field (Kelly 1979, Theorem 9.3; Liggett 1985, §IV.2) at the internal site, with rate ratios: the closure is his condition (iii), the moves present at every external state what remains of (ii). The relay's loss: sparse coupling without the statistical blanket is known (Biehl, Pollock and Kanai 2021, Observation 1; Aguilera, Millidge, Tschantz and Buckley 2022), and the relay is a witness of it. The coupling form is the deterministic case of the time-unrolled blanket (Virgo, Rosas and Biehl 2022). AI reading: the theory's agent laws need only the coupling form; the principle's inference reading needs the statistical form, which holds under conditions each of which is known. The readings are the AI's, in development/ue26-blankets-at-a-steady-state/DESIGN.md.
+The principle's statistical blanket (Friston 2019; Friston, Da Costa, Sajid, Heins, Ueltzhöffer, Pavliotis and Parr 2023, Physics Reports, §4): internal and external states independent given the present blanket state at a steady state. The sufficient condition is Kelly's proof that the equilibrium of a reversible spatial process is a Markov field (Kelly 1979, Theorem 9.3; Liggett 1985, §IV.2) at the internal site, with rate ratios: the closure is his condition (iii), the moves present at every external state what remains of (ii). The relay's loss: sparse coupling without the statistical blanket is known (Biehl, Pollock and Kanai 2021, Observation 1; Aguilera, Millidge, Tschantz and Buckley 2022), and the relay is a witness of it. The coupling form is the deterministic case of the time-unrolled blanket (Virgo, Rosas and Biehl 2022). Interpretation: the theory's agent laws need only the coupling form; the principle's inference reading needs the statistical form, which holds under conditions each of which is known. The readings are recorded in development/ue26-blankets-at-a-steady-state/DESIGN.md.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -113,4 +113,4 @@ Aliases: `The blanket at a steady state`, `稳态之毯`, `statistical blanket`,
 
 </details>
 
-Documentary review UTC: `2026-10-31T18:39:50+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

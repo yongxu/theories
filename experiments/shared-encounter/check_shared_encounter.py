@@ -7,9 +7,14 @@ never relying on `assert` statements for test logic).
 from __future__ import annotations
 
 import argparse
+import hashlib
 import itertools
 import json
+import os
+from pathlib import Path
+import subprocess
 import sys
+import tempfile
 from typing import Callable, Dict, Iterable, List, Sequence, Tuple
 
 
@@ -341,15 +346,93 @@ def format_table(summary: Dict[str, object]) -> str:
     return "\n".join(lines)
 
 
+def check_terminal_policies() -> None:
+    """Enumerate policies on reachable records, holding the calibrated runs fixed under erasure."""
+    starts = tuple(itertools.product((0, 1), repeat=3))  # mechanism, first setting, terminal reading
+    for retain, erase, decoders, expected in (
+        (False, False, (0,), 0), (True, False, (0,), 1),
+        (True, True, (0,), 0), (True, False, (0, 1), 0),
+    ):
+        cases = []
+        for mechanism, setting, reading in starts:
+            feedback = setting ^ mechanism
+            stored = err1(setting, feedback) if retain else None
+            observation = (reading, None if erase else stored)
+            for flipped in decoders:
+                needed = err2(mechanism, reading, 1 - reading) ^ flipped
+                cases.append((observation, needed))
+        observations = tuple(dict.fromkeys(obs for obs, _ in cases))
+        wins = 0
+        for tokens in itertools.product((0, 1), repeat=len(observations)):
+            policy = dict(zip(observations, tokens))
+            wins += all(policy[obs] == needed for obs, needed in cases)
+        if wins != expected:
+            raise RuntimeError(f"Matched handoff {retain=}, {erase=}, {decoders=}: {wins=}, {expected=}")
+
+
+def verify_matched_handoff(package: Path, write_receipt: bool) -> None:
+    """Compile both theorems, audit all declarations, and bind the transitive Lean sources."""
+    study = Path(__file__).resolve().parent
+    module = "Becoming.MatchedHandoff"
+    with tempfile.TemporaryDirectory(prefix="matched-handoff-") as scratch:
+        build = Path(scratch)
+        command = [sys.executable, "-B", str(package / "scratch_build.py"),
+                   "--build-dir", str(build), str(study / "lean"), module]
+        run = subprocess.run(command, check=True, stdout=subprocess.PIPE, text=True)
+        report = json.loads(run.stdout)
+        audit = report["audits"][module]
+        if audit["with_axioms"] or report["unclean"]:
+            raise RuntimeError(f"Handoff proof audit failed: {audit}")
+        source_paths = [olean.with_suffix(".lean") for olean in sorted(build.rglob("*.olean"))]
+        sources = {path.relative_to(build).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+                   for path in source_paths}
+        if len(sources) != report["modules"]:
+            raise RuntimeError("Incomplete handoff import closure")
+        # Re-elaborate the source and check both advertised declarations after a cache hit.
+        sys.path.insert(0, str(package))
+        import check_becoming
+        lean, _, _ = check_becoming.resolve_lean()
+        pin = (package / "lean-toolchain").read_text().strip()
+        version = subprocess.check_output(lean + ["--version"], cwd=package, text=True)
+        if not version.startswith(f"Lean (version {pin.rsplit(':v', 1)[-1]},"):
+            raise RuntimeError(f"Expected {pin}, received {version.strip()}")
+        names = [f"{module}.matched_handoff", f"{module}.silent_decoder_flip_refutes"]
+        program = f"import {module}\n" + "".join(f"#print axioms {name}\n" for name in names)
+        env = dict(os.environ, LEAN_PATH=str(build))
+        subprocess.run(lean + [str(study / "lean/Becoming/MatchedHandoff.lean")],
+                       cwd=package, env=env, check=True)
+        direct = subprocess.run(lean + ["--stdin"], cwd=package, env=env, input=program,
+                                capture_output=True, text=True, check=True)
+        if any(f"'{name}' does not depend on any axioms" not in direct.stdout for name in names):
+            raise RuntimeError(direct.stdout + direct.stderr)
+        receipt = {"toolchain": pin,
+                   "audited": audit, "theorems_checked_by_name": names, "source_sha256": sources}
+    receipt_path = study / "matched-handoff-verification.json"
+    if write_receipt:
+        receipt_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+    elif receipt != json.loads(receipt_path.read_text()):
+        raise RuntimeError("Handoff proof receipt differs from this compilation")
+    print(f"Matched handoff: {len(sources)} bound Lean sources, {len(names)} named zero-axiom conclusions",
+          file=sys.stderr)
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Verify the Shared Encounter model exhaustively.")
     parser.add_argument("--test", action="store_true", help="Assert all pre-registered predictions (-O safe).")
     parser.add_argument("--json", action="store_true", help="Emit JSON summary.")
+    parser.add_argument("--verify-handoff", action="store_true", help="Replay the matched handoff Lean receipt.")
+    parser.add_argument("--write-handoff-receipt", action="store_true", help="Record a verified handoff proof update.")
+    parser.add_argument("--core-package", type=Path, default=Path(__file__).resolve().parents[1] /
+                        "integrated-correction/general-framework/generative-basis/lean/becoming",
+                        help="Path to the pinned Becoming package (for sparse study checkouts).")
     args = parser.parse_args(argv)
+    if args.verify_handoff or args.write_handoff_receipt:
+        verify_matched_handoff(args.core_package.resolve(), args.write_handoff_receipt)
 
     summary = run_all_checks()
     if args.test:
         verify_predictions(summary)
+        check_terminal_policies()
     if args.json:
         print(json.dumps(summary, indent=2))
     else:

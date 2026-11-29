@@ -58,7 +58,7 @@ Groups read on the base as lineages within their own families, with what each dr
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The multilevel form of Price's equation (Price 1972; Hamilton 1975), the law of total covariance: with equal group sizes, Cov(w, z) = E_g[Cov_g(w, z)] + Cov_g(E[w], E[z]). levels is this with denominators cleared over ordered pairs (the whole's pairs number (km)^2, a group's m^2, the groups' k^2). Readings (the AI's): where selection within each group goes against what keeps a shared condition, the whole keeps it only through selection among groups.
+The multilevel form of Price's equation (Price 1972; Hamilton 1975), the law of total covariance: with equal group sizes, Cov(w, z) = E_g[Cov_g(w, z)] + Cov_g(E[w], E[z]). levels is this with denominators cleared over ordered pairs (the whole's pairs number (km)^2, a group's m^2, the groups' k^2). Readings: where selection within each group goes against what keeps a shared condition, the whole keeps it only through selection among groups.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -101,4 +101,4 @@ Aliases: `selection within groups and among them`, `组内选择与组间选择`
 
 </details>
 
-Documentary review UTC: `2026-10-20T09:46:22+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

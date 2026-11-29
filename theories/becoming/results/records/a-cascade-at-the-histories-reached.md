@@ -54,7 +54,7 @@ A position that depends on the world, with persistence; the total-variation form
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The deterministic form of an information cascade (Bikhchandani, Hirshleifer and Welch 1992; Banerjee 1992) as a chooser meets it: one who stops reading a private signal only once the public acts it is shown outweigh it need not ignore that signal on lists of acts it is never shown. Such a chooser meets the premise at a world whose acts before k already outweigh the signal, so the laws for two worlds apply there; at every world, as the selection law needs, it meets it for no fixed k unless the acts before k are fixed (TR3's scripted prefix). AI reading, not a containment.
+The deterministic form of an information cascade (Bikhchandani, Hirshleifer and Welch 1992; Banerjee 1992) as a chooser meets it: one who stops reading a private signal only once the public acts it is shown outweigh it need not ignore that signal on lists of acts it is never shown. Such a chooser meets the premise at a world whose acts before k already outweigh the signal, so the laws for two worlds apply there; at every world, as the selection law needs, it meets it for no fixed k unless the acts before k are fixed (TR3's scripted prefix). Interpretation, not a containment.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -86,4 +86,4 @@ Aliases: `a cascade at the histories reached`, `所至之历上之级联`, `casc
 
 </details>
 
-Documentary review UTC: `2026-11-03T21:40:30+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

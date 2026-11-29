@@ -54,7 +54,7 @@ Join the calculus to the spine: state derivation and contraction on the core's p
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Contraction is one of the structural rules of the sequent calculus; logics without it are the linear and affine logics, and reading resources by reachability recalls Petri nets and their linear-logic reading. That a rule of logic is here valid exactly where a step of the process is reachable is the AI's reading.
+Contraction is one of the structural rules of the sequent calculus; logics without it are the linear and affine logics, and reading resources by reachability recalls Petri nets and their linear-logic reading. That a rule of logic is here valid exactly where a step of the process is reachable is the proposed reading.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -83,4 +83,4 @@ Aliases: `contraction is admissible exactly where duplication is reachable`, `�
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

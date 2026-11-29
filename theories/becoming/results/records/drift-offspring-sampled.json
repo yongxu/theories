@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-20T16:36:56+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A next generation sampled from listed offspring keeps the listed share on average with an exact spread; the samplings undoing a step's selection, ending among groups included, weigh at most a share falling as 1/n and at least q^n.",
     "zh": "从所列后代中抽样的下一代平均保持所列份额，离散度精确；撤销一步之选择（包括组间终止）的抽样之权重至多为随 1/n 下降的份额，至少为 q^n。"
@@ -117,8 +117,8 @@
     "zh": "同一次抽取中的漂变与选择；突变（不精确的传递）；独立审查。"
   },
   "correspondence": {
-    "en": "Wright-Fisher sampling (Fisher 1930; Wright 1931): binomial sampling of a two-allele population, unbiased with variance p q/((p + q)^2 n) of the share; the bound is Chebyshev's inequality for the sampled share falling back by delta = p/(p + q) - h/N, p q/((p + q)^2 delta^2 n). Selection is effective where the population size times the selection differential is large (Kimura): here n delta^2 against p q/(p + q)^2. Readings (the AI's): a rise by ending among groups is subject to the same drift as any other.",
-    "zh": "Wright-Fisher 抽样（Fisher 1930；Wright 1931）：两等位基因群体的二项抽样，无偏，份额方差 p q/((p + q)^2 n)；本界是抽样份额退回 delta = p/(p + q) - h/N 的 Chebyshev 不等式，p q/((p + q)^2 delta^2 n)。种群大小乘选择差大时选择有效（Kimura）：此处为 n delta^2 对 p q/(p + q)^2。读法（AI 的）：组间终止带来的上升与其他上升一样受漂变影响。"
+    "en": "Wright-Fisher sampling (Fisher 1930; Wright 1931): binomial sampling of a two-allele population, unbiased with variance p q/((p + q)^2 n) of the share; the bound is Chebyshev's inequality for the sampled share falling back by delta = p/(p + q) - h/N, p q/((p + q)^2 delta^2 n). Selection is effective where the population size times the selection differential is large (Kimura): here n delta^2 against p q/(p + q)^2. Readings: a rise by ending among groups is subject to the same drift as any other.",
+    "zh": "Wright-Fisher 抽样（Fisher 1930；Wright 1931）：两等位基因群体的二项抽样，无偏，份额方差 p q/((p + q)^2 n)；本界是抽样份额退回 delta = p/(p + q) - h/N 的 Chebyshev 不等式，p q/((p + q)^2 delta^2 n)。种群大小乘选择差大时选择有效（Kimura）：此处为 n delta^2 对 p q/(p + q)^2。读法：组间终止带来的上升与其他上升一样受漂变影响。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Drift.lean",
   "aliases": [

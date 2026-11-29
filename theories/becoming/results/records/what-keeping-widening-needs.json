@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-10-30T17:41:46+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A course keeping widening by name with fixed finite requirements needs unbounded stock, fed from beyond; under upkeep, renewers multiply; passing support makes opened by the opened a recency bound; along a reading, keeping opening needs new beginnings, and 全生成 and keeping widening can hold together.",
     "zh": "按名持续扩大、需求有限而固定的进程超出一切界并由外而喂；有维持时其更新者增多；支撑之传递把由已开者所开定为近期之界；沿任一读法，持续开出需其新的起始；于一读法上全生成与持续扩大并立。"
@@ -548,8 +548,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261029T184601.050950Z): Becoming.KeepingWidening, 306 declarations, Dissipation's total_eq_of_supports and Population's length_le_count, every one with an empty axiom report, all cited here; every earlier statement of the module prints unchanged (signature audit). Built in sessions; independent read-only reviews by a separate AI agent, REVIEW-UE7 (study section 419) and REVIEW-GW-LEAN with its re-check (study section 448), every finding taken but one of the first; no person's review recorded.",
-    "zh": "Lean 4.29.1 检查器实查（回执 20261029T184601.050950Z）：Becoming.KeepingWidening 之 306 项声明、Dissipation 之 total_eq_of_supports 与 Population 之 length_le_count，公理报告皆空，皆引；本模块之旧陈述所印不变（签名审查）。另一 AI 代理独立只读审查：REVIEW-UE7（第 419 节）与 REVIEW-GW-LEAN 及其复查（第 448 节），所见除首次一项外皆采；尚无人审之记录。"
+    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261029T184601.050950Z): Becoming.KeepingWidening, 306 declarations, Dissipation's total_eq_of_supports and Population's length_le_count, every one with an empty axiom report, all cited here; every earlier statement of the module prints unchanged (signature audit). Built in sessions; independent read-only reviews by a separate AI agent, REVIEW-UE7 (study section 419) and REVIEW-GW-LEAN with its re-check (study section 448), every finding taken but one of the first.",
+    "zh": "Lean 4.29.1 检查器实查（回执 20261029T184601.050950Z）：Becoming.KeepingWidening 之 306 项声明、Dissipation 之 total_eq_of_supports 与 Population 之 length_le_count，公理报告皆空，皆引；本模块之旧陈述所印不变（签名审查）。另一 AI 代理独立只读审查：REVIEW-UE7（第 419 节）与 REVIEW-GW-LEAN 及其复查（第 448 节），所见除首次一项外皆采。"
   },
   "next_delta": {
     "en": "Comparing two courses on admitted ranges and on what they keep reachable is done (comparing-two-courses-on-what-they-admit, what-a-course-keeps-reachable), what carries their openings remaining; growth by kinds not given in advance; which reading the widening order counts, beyond names; review by a person.",
@@ -557,7 +557,7 @@
   },
   "correspondence": {
     "en": "Open systems (Prigogine; Schrödinger) and finite recurrence; open-ended evolution measured against an isolated system's recurrence (Bedau and others 2000; Adams and others 2017); the TAP equation (Cortês and others), whose logistic variant limits innovation, and assembly theory (Sharma and others 2023), which notes mass constraints, so the gain bridge is the conservation they leave out as stated; autocatalytic sets, food-generated (Steel 2000; Hordijk and Steel 2004; Vasas and others 2012); maintenance and depreciation, break-even investment (Solow 1956) and the maintenance coefficient (Pirt 1965), which semi-endogenous growth (Jones 1995) leaves out as stated; demography with a maximal lifespan for the uniform form; biogenesis for the exclusion. Graded in development/ue7-what-keeps-widening/NOTE.md and REVIEW-UE7.md; the readings are the AI's.",
-    "zh": "开放系统（Prigogine；Schrödinger）与有限回复；以孤立系统之回复衡量的开放式演化（Bedau 等 2000；Adams 等 2017）；TAP 方程（Cortês 等），其逻辑斯谛变体限制创新，与组装理论（Sharma 等 2023），其注意到质量约束，故增益之桥即其所述略去之守恒；自催化集，由食物生成（Steel 2000；Hordijk 与 Steel 2004；Vasas 等 2012）；维持与折旧，收支平衡之投资（Solow 1956）与维持系数（Pirt 1965），半内生增长（Jones 1995）所述略去之；一致形式对应有最大寿命的人口学；排除律对应生源说。分级见 development/ue7-what-keeps-widening/NOTE.md 与 REVIEW-UE7.md；读法皆 AI 之读。"
+    "zh": "开放系统（Prigogine；Schrödinger）与有限回复；以孤立系统之回复衡量的开放式演化（Bedau 等 2000；Adams 等 2017）；TAP 方程（Cortês 等），其逻辑斯谛变体限制创新，与组装理论（Sharma 等 2023），其注意到质量约束，故增益之桥即其所述略去之守恒；自催化集，由食物生成（Steel 2000；Hordijk 与 Steel 2004；Vasas 等 2012）；维持与折旧，收支平衡之投资（Solow 1956）与维持系数（Pirt 1965），半内生增长（Jones 1995）所述略去之；一致形式对应有最大寿命的人口学；排除律对应生源说。分级见 development/ue7-what-keeps-widening/NOTE.md 与 REVIEW-UE7.md；均属文本解读。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/KeepingWidening.lean",
   "aliases": [
@@ -1080,7 +1080,7 @@
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
       "role": "statement",
-      "sha256": "32ae6da01932c264cb8b73eadb17bddf713f7ff185d1afe00b7c4672558746f1"
+      "sha256": "ee7b6c6c7d782bd27685b7ddfed8a9c2f26d5c9e1406e8e405bf2cd5ae4b31d1"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/gw-generation-and-widening/NOTE.md",

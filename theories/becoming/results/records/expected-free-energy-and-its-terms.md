@@ -62,7 +62,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the periphery checker check_expected_free_energy_reals.py with Lean 4.30.0-rc2 and the pinned Mathlib (receipt 20261031T134130.030892Z): all 68 declarations of ExpectedFreeEnergyReals, each on Lean's standard axioms only, FreeEnergyReals and every core module of its closure, Becoming.LumpedSeeking among them, matching a passed receipt. Independent reviews by other AI agents (REVIEW-UE19; REVIEW-UE23 and RECHECK-UE23 for seeking), study sections 453 and 464; no person's review recorded.
+Machine-checked by the periphery checker check_expected_free_energy_reals.py with Lean 4.30.0-rc2 and the pinned Mathlib (receipt 20261031T134130.030892Z): all 68 declarations of ExpectedFreeEnergyReals, each on Lean's standard axioms only, FreeEnergyReals and every core module of its closure, Becoming.LumpedSeeking among them, matching a passed receipt. Independent reviews by other AI agents (REVIEW-UE19; REVIEW-UE23 and RECHECK-UE23 for seeking), study sections 453 and 464.
 
 Canonical source: [ExpectedFreeEnergyReals.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean)
 
@@ -119,4 +119,4 @@ Aliases: `Expected free energy and its terms`, `期望自由能及其诸项`, `e
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

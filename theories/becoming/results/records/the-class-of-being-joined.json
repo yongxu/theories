@@ -218,7 +218,7 @@
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
       "role": "statement",
-      "sha256": "32ae6da01932c264cb8b73eadb17bddf713f7ff185d1afe00b7c4672558746f1"
+      "sha256": "ee7b6c6c7d782bd27685b7ddfed8a9c2f26d5c9e1406e8e405bf2cd5ae4b31d1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

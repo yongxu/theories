@@ -54,7 +54,7 @@ drift with selection in one draw; mutation (transmission not exact); an independ
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Wright-Fisher sampling (Fisher 1930; Wright 1931): binomial sampling of a two-allele population, unbiased with variance p q/((p + q)^2 n) of the share; the bound is Chebyshev's inequality for the sampled share falling back by delta = p/(p + q) - h/N, p q/((p + q)^2 delta^2 n). Selection is effective where the population size times the selection differential is large (Kimura): here n delta^2 against p q/(p + q)^2. Readings (the AI's): a rise by ending among groups is subject to the same drift as any other.
+Wright-Fisher sampling (Fisher 1930; Wright 1931): binomial sampling of a two-allele population, unbiased with variance p q/((p + q)^2 n) of the share; the bound is Chebyshev's inequality for the sampled share falling back by delta = p/(p + q) - h/N, p q/((p + q)^2 delta^2 n). Selection is effective where the population size times the selection differential is large (Kimura): here n delta^2 against p q/(p + q)^2. Readings: a rise by ending among groups is subject to the same drift as any other.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -106,4 +106,4 @@ Aliases: `drift`, `genetic drift`, `Wright-Fisher sampling`, `漂变`, `offsprin
 
 </details>
 
-Documentary review UTC: `2026-10-20T16:36:56+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -51,7 +51,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, axiom report empty; a leaf composing the four pieces and the general laws moved below them. Near-definitional: it adopts own closure as significance and composes the connection and survivor results; with significance free no statement reading only the dynamics entails the condition, and that theorem does not limit other accounts of how significance forms within the dynamics. Each law is a short composition; the witnesses are checked on their models. Written by an AI; a reader of another model read the statements cold against this record; no human audit.
+Pure core, axiom report empty; a leaf composing the four pieces and the general laws moved below them. Near-definitional: it adopts own closure as significance and composes the connection and survivor results; with significance free no statement reading only the dynamics entails the condition, and that theorem does not limit other accounts of how significance forms within the dynamics. Each law is a short composition; the witnesses are checked on their models. Written by an AI; a reader of another model read the statements cold against this record.
 
 Canonical source: [FromTheDynamics.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FromTheDynamics.lean)
 
@@ -65,7 +65,7 @@ A chooser formed by the flow, not supplied, so that the order and the scope are 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (the AI's): persisting's filter, keeping above ending, is the self-preservation half of instrumental convergence wherever a reward channel or an operator's assent is among what a line depends on; with the bound, the drain beyond what couples in, it is the pair AJ's plan names for convergence. One dynamics, named by where its closure reaches: the route shows how far self-concern reaches under an adopted marking; the ethics offered asks that losses count even where they do not return, and scope does not settle how counted losses are ranked or acted on.
+Reading: persisting's filter, keeping above ending, is the self-preservation half of instrumental convergence wherever a reward channel or an operator's assent is among what a line depends on; with the bound, the drain beyond what couples in, it is the pair AJ's plan names for convergence. One dynamics, named by where its closure reaches: the route shows how far self-concern reaches under an adopted marking; the ethics offered asks that losses count even where they do not return, and scope does not settle how counted losses are ranked or acted on.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -116,4 +116,4 @@ Aliases: `route (b) joined`, `路线 (b) 合观`, `Becoming.Flow.returning_downs
 
 </details>
 
-Documentary review UTC: `2026-11-09T18:04:40+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

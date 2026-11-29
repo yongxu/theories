@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "For every weighting a truncation misses exactly what it drops; on one configuration with two moves back to it, possibility misses a cancellation that signed counts show, a weighting remembering the last move is no step weighting there but one where configurations keep it, and the courses double.",
     "zh": "对每个赋权，截断恰好漏掉所弃的部分；在有两个回到自身之动作的一个配置上，可能性看不见带符号计数所显示的抵消，记住上一动作的赋权在那里不是步的赋权，而在保留该动作的配置上是，历程逐步倍增。"
@@ -113,8 +113,8 @@
     "en": "Prove for weights in general that keeping the course restores a weighting of steps, and give an instance of cancellation with phased amplitudes in the periphery."
   },
   "correspondence": {
-    "en": "Answers Ren's question of 12 October 2026: “how how accurate can we do that uh what is the limitation do we have losses”. Reading (an AI reading, D30): the limits of accuracy are these four losses, each a theorem: a truncation misses exactly what it drops; possibility cannot see a cancellation (amplitudes cancel, possibility does not); a weighting that depends on how one came must have what it needs kept in the configuration, the loss being in the description, not the unfolding; loops multiply courses without bound, so a sum over every horizon has no finite value without more structure.",
-    "zh": "回应 Ren 2026-10-12 的问题：“how how accurate can we do that uh what is the limitation do we have losses”。读法（AI 的读法，D30）：精度的界限就是这四种损失，各是一条定理：截断恰好漏掉所弃者；可能性看不见抵消（振幅可抵消，可能性不能）；依赖来路的权重须把所需保留在配置中，损失在描述而不在展开；回路使历程无界地增多，无界视野上的和没有更多结构就没有有限值。"
+    "en": "Answers Ren's question of 12 October 2026: “how how accurate can we do that uh what is the limitation do we have losses”. Reading (D30): the limits of accuracy are these four losses, each a theorem: a truncation misses exactly what it drops; possibility cannot see a cancellation (amplitudes cancel, possibility does not); a weighting that depends on how one came must have what it needs kept in the configuration, the loss being in the description, not the unfolding; loops multiply courses without bound, so a sum over every horizon has no finite value without more structure.",
+    "zh": "回应 Ren 2026-10-12 的问题：“how how accurate can we do that uh what is the limitation do we have losses”。读法（D30）：精度的界限就是这四种损失，各是一条定理：截断恰好漏掉所弃者；可能性看不见抵消（振幅可抵消，可能性不能）；依赖来路的权重须把所需保留在配置中，损失在描述而不在展开；回路使历程无界地增多，无界视野上的和没有更多结构就没有有限值。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weighted.lean",
   "aliases": [

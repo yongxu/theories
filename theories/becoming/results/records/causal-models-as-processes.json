@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F11",
-  "reviewed_at_utc": "2026-10-28T11:49:51+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "x′ = F(x, u, ε) 是动作为输入与噪声的确定过程。干预是未取的动作，模型固定它，有两个不同配置时记录不固定它；噪声是未表示的动作，忘掉它时过程恰在噪声不造成差别之处仍确定。",
     "en": "x′ = F(x, u, ε) is a determined process whose move is input and noise. An intervention is a move not taken, fixed by the model and, where configurations differ, not by the record; noise is a move not represented; with it forgotten the process stays determined exactly where it makes no difference."
@@ -132,8 +132,8 @@
     "zh": "把多个变量的结构方程陈述为带投影的过程之积，找出经投影的实验何时从变动的输入识别 F 在一个类上的值（Run.generalizes），并以同样方式安置不确定与随机的过程。"
   },
   "correspondence": {
-    "zh": "Ren 2026-10-12 问 cause–effect system 与本理论相比如何，贴入作者未注明的说明（其中“changing an input through an intervention can change the resulting state”不是 Ren 的话），对 AI 的五项提议答：“Great, let's finish all of them, you can spawn sub agents in a wise order if needed”。本记录是其中第五项。读法（AI 的读法）：干预是未取的动作，由模型而不由记录固定；retarget 是在一个配置与一个动作上替换一条结构方程；噪声是未表示的动作；Joint 中冲击作为动作（Shock）与写进步骤（Hidden）的对照，是忘掉噪声的见证；Coarse 可读作噪声被忘掉的过程。",
-    "en": "On 12 October 2026 Ren asked how a cause–effect system compares with the theory, pasted an explanation whose author is not stated (its “changing an input through an intervention can change the resulting state” is not Ren's wording), and to the AI's five proposals answered “Great, let's finish all of them, you can spawn sub agents in a wise order if needed”; this record is the fifth of those proposals. Readings (AI readings): an intervention is a move not taken, fixed by a model and not by the record; retarget replaces one structural equation at one configuration and move; noise is a move not represented; Joint's contrast between a shock as a move (Shock) and written into the step (Hidden) witnesses forgetting the noise; Coarse reads as a process with its noise forgotten."
+    "zh": "Ren 2026-10-12 问 cause–effect system 与本理论相比如何，贴入作者未注明的说明（其中“changing an input through an intervention can change the resulting state”不是 Ren 的话），对 AI 的五项提议答：“Great, let's finish all of them, you can spawn sub agents in a wise order if needed”。本记录是其中第五项。读法：干预是未取的动作，由模型而不由记录固定；retarget 是在一个配置与一个动作上替换一条结构方程；噪声是未表示的动作；Joint 中冲击作为动作（Shock）与写进步骤（Hidden）的对照，是忘掉噪声的见证；Coarse 可读作噪声被忘掉的过程。",
+    "en": "On 12 October 2026 Ren asked how a cause–effect system compares with the theory, pasted an explanation whose author is not stated (its “changing an input through an intervention can change the resulting state” is not Ren's wording), and to the AI's five proposals answered “Great, let's finish all of them, you can spawn sub agents in a wise order if needed”; this record is the fifth of those proposals. Readings (interpretations): an intervention is a move not taken, fixed by a model and not by the record; retarget replaces one structural equation at one configuration and move; noise is a move not represented; Joint's contrast between a shock as a move (Shock) and written into the step (Hidden) witnesses forgetting the noise; Coarse reads as a process with its noise forgotten."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Mechanism.lean",
   "aliases": [

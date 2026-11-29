@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [中文](KERNEL.zh.md) · **Formal Kernel** · [Canonical Map](CANONICAL-MAP.md) · [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [Human Audit Guide](HUMAN-AUDIT-GUIDE.md) · [Tests](../../TESTS.md)
 
-*AI-written formal technical specification (29 November 2026); strictly local per [AGENTS.md](../../AGENTS.md) Rule 7. Estimated read: 35–45 minutes. Toolchain: `leanprover/lean4:v4.30.0-rc2` (pinned Mathlib `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa` for Core Kernel II and the Mathlib pillars of `ConstructiveSynthesis`; pure `Init`-only `0`-axiom base for Core Kernel I and Pillar 3).*
+*AI-written specification, 29 November 2026. Allow 35–45 minutes. Toolchain: `leanprover/lean4:v4.30.0-rc2` (pinned Mathlib `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa` for Core Kernel II and the Mathlib pillars of `ConstructiveSynthesis`; pure `Init`-only `0`-axiom base for Core Kernel I and Pillar 3).*
 
 The two cores connect five constructive packages in one checked row. A quotient that projects paths and lifts them from every representative preserves which macro targets stay reachable after every history (AG EF). In the four-state W3 model this gives a decoder within the reserve budget. The row also uses independent witnesses from a Bell pair and a two-channel reserve plant (ConePlant).
 

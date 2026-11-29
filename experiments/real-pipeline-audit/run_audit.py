@@ -66,7 +66,7 @@ def verify_determinism_isolated() -> bytes:
         env["PYTHONHASHSEED"] = seed
         env["PYTHONDONTWRITEBYTECODE"] = "1"
         proc = subprocess.run(
-            [sys.executable, "-B", "-O", "-s", script_path, "--stdout-only"],
+            [sys.executable, "-B", "-O", "-s", script_path, "--current-inputs", "--stdout-only"],
             env=env,
             capture_output=True,
             check=False,
@@ -79,7 +79,7 @@ def verify_determinism_isolated() -> bytes:
         outputs.append(proc.stdout)
 
     iso_proc = subprocess.run(
-        [sys.executable, "-B", "-O", "-I", script_path, "--stdout-only"],
+        [sys.executable, "-B", "-O", "-I", script_path, "--current-inputs", "--stdout-only"],
         env=base_env,
         capture_output=True,
         check=False,
@@ -118,10 +118,18 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Verify byte-identical JSON across PYTHONHASHSEED=1 and PYTHONHASHSEED=2 under -B -O -I",
     )
+    parser.add_argument(
+        "--current-inputs", action="store_true",
+        help="Check this checkout against the original freeze. The default replays the published cohort.",
+    )
     args = parser.parse_args(argv)
 
     if args.stdout_only and args.verify_determinism:
         raise SystemExit("--stdout-only and --verify-determinism are mutually exclusive")
+
+    if not args.current_inputs:
+        from frozen_replay import ARCHIVE, replay_cli
+        return replay_cli(ARCHIVE, args.out, args.stdout_only, args.verify_determinism)
 
     if args.stdout_only:
         text = render_deterministic_json(build_audit_results())

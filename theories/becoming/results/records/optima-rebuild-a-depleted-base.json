@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Below a level out of one step's reach, where the next level and the weighted gain rise with the level, every optimum of a far-sighted order rebuilds the base as fast as it renews, drawing nothing, and restores every dependence whose need the rising level meets.",
     "zh": "在一步不可及的水平之下，下一水平与加权增益都随水平上升时，远见之序的每个最优都按更新尽快重建基础、不抽取，并恢复其需要为上升水平所满足的每个依存。"
@@ -135,8 +135,8 @@
     "zh": "过度补偿的更新或多峰的增益；以最多所留不能一步再生的价值对视野末所留赋值之序；多个对过程排序的优化者；独立审查。"
   },
   "correspondence": {
-    "en": "The most rapid approach path: with a linear objective, the optimal path from a stock below its optimal level harvests nothing until the level is reached, then holds it (Spence and Starrett 1975; Clark 1976). On the spine every optimum of every order rising with the weighted draw rebuilds, under any weighting whose gain rises with the level; the reference is any course gaining the most against every open course, the earlier holding laws its case; the restoration of what depends on the base is a law of the dependence web; the witness shows the strict premise needed. Reading (the AI's): far-sight repairs damage to its own base where its weighting falls slower than the base renews, up to the level its order favours.",
-    "zh": "最快趋近路径：目标对收获为线性时，自低于最优水平的存量出发，最优路径在达到该水平前不收获，之后保持（Spence 与 Starrett 1975；Clark 1976）。在脊柱上，随加权抽取升高之序的每个最优都在增益随水平上升的任一权重下重建；参照是对每个开放进程增益最大的任一进程，先前的保持之律是其情形；依存于基础者的恢复是依存网之律；见证表明严格前提必要。读法（AI 的）：远见在权重下降慢于基础更新时修复对自身基础的损伤，直至其序所偏好的水平。"
+    "en": "The most rapid approach path: with a linear objective, the optimal path from a stock below its optimal level harvests nothing until the level is reached, then holds it (Spence and Starrett 1975; Clark 1976). On the spine every optimum of every order rising with the weighted draw rebuilds, under any weighting whose gain rises with the level; the reference is any course gaining the most against every open course, the earlier holding laws its case; the restoration of what depends on the base is a law of the dependence web; the witness shows the strict premise needed. Reading: far-sight repairs damage to its own base where its weighting falls slower than the base renews, up to the level its order favours.",
+    "zh": "最快趋近路径：目标对收获为线性时，自低于最优水平的存量出发，最优路径在达到该水平前不收获，之后保持（Spence 与 Starrett 1975；Clark 1976）。在脊柱上，随加权抽取升高之序的每个最优都在增益随水平上升的任一权重下重建；参照是对每个开放进程增益最大的任一进程，先前的保持之律是其情形；依存于基础者的恢复是依存网之律；见证表明严格前提必要。读法：远见在权重下降慢于基础更新时修复对自身基础的损伤，直至其序所偏好的水平。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
   "aliases": [

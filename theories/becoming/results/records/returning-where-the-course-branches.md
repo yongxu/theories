@@ -64,7 +64,7 @@ State within how many steps a configuration is drawn into a region where courses
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Following Ren's “move towards 100%” of 12 October 2026: the three-way equivalence of determined change (recurrence-without-premise) fails for laws that are not determined (with a→a, a→b, b→c, c→c, b never returns); Ren then compared this with Feynman diagrams. This states those laws for every process. An AI reading: where the course branches, returning asks more than keeping every possibility; “losing nothing is returning” is a law of determined change within finitely many configurations, and under every process it holds along each run.
+Following Ren's “move towards 100%” of 12 October 2026: the three-way equivalence of determined change (recurrence-without-premise) fails for laws that are not determined (with a→a, a→b, b→c, c→c, b never returns); Ren then compared this with Feynman diagrams. This states those laws for every process. An interpretation: where the course branches, returning asks more than keeping every possibility; “losing nothing is returning” is a law of determined change within finitely many configurations, and under every process it holds along each run.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -127,4 +127,4 @@ Aliases: `Becoming.Branching.Reachable`, `Becoming.Branching.Returns`, `Becoming
 
 </details>
 
-Documentary review UTC: `2026-10-28T12:24:56+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

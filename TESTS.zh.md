@@ -4,13 +4,11 @@
 
 [English](TESTS.md) · [首页](README.zh.md) · [一页](theories/becoming/ONE-PAGE.zh.md) · [用途](theories/becoming/USES.zh.md) · [实例](theories/becoming/USES-EXAMPLES.zh.md) · [总览](theories/becoming/THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](theories/becoming/chapters/README.md) · [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) · **检验** · [图集（英文）](theories/becoming/results/atlas/ATLAS.md) · [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) · [怎样长成](theories/LINEAGE.zh.md) · [术语表](GLOSSARY.zh.md) · [审查包](theories/becoming/review/README.zh.md)
 
-*约 20–26 分钟读完。*
+*约 22–29 分钟读完。*
 
-*AI 依英文版写成，尚无经人审查的记录；义以英文版为准，英文版又以各项检验的文件夹为准。*
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 48 项，未通过的在前（全部 80 项中：「未通过」6，「有通过，有未通过」24，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」2，「未被拒绝」3，「通过」8，「由登记的规则判定」2；此外「只作报告、没有判定」7，「已冻结、尚未运行」11，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」10，见[英文的全表](TESTS.md)）。
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 45 项，未通过的在前（全部 77 项中：「未通过」4，「有通过，有未通过」24，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」2，「未被拒绝」3，「通过」7，「由登记的规则判定」2；此外「只作报告、没有判定」7，「已冻结、尚未运行」11，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」10，见[英文的全表](TESTS.md)）。
-
-每行链接该项检验的文件夹（英文）；那句话由 AI 读取其记录写成，是一种读法。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见[方法一章的论题](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
+每行附检验记录（英文），可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见[方法一章的论题](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
 
 这里的结局按检验列出：每一行是一项检验，在它所指明的一种或几种情形之中；一个论题可以在一种情形中通过、在另一种中未通过，所以下面没有哪一行、哪一个计数是对一个论题整体的裁断（每个论题看到了多远，见[方法一章 §9 的表](theories/becoming/chapters/08-METHOD.md#theses)，英文）；一行归入哪一类，按下面该类标题之下写明的规则来读。
 
@@ -18,7 +16,7 @@
 
 ## 按论题
 
-每个论题的检验各有多少项落入各类结局（一项检验涉及两个论题，就在两处各计一次，所以各论题行相加多于指明论题的检验数；「·」表示没有）。指明论题的检验共 36 项，[首页](README.zh.md)的计数只计这些；未指明论题的 41 项列在最后一行。论题名取自[总览](theories/becoming/THE-THEORY-OF-BECOMING.zh.md)的论题表，各论题说什么、禁止什么，见[方法一章 §9](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
+每个论题的检验各有多少项落入各类结局（一项检验涉及两个论题，就在两处各计一次，所以各论题行相加多于指明论题的检验数；「·」表示没有）。指明论题的检验共 36 项，[首页](README.zh.md)的计数只计这些；未指明论题的 44 项列在最后一行。论题名取自[总览](theories/becoming/THE-THEORY-OF-BECOMING.zh.md)的论题表，各论题说什么、禁止什么，见[方法一章 §9](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
 
 | 论题 | 未通过 | 有通过，有未通过 | 评分之前被拒绝 | 什么也没有判定 | 部分通过 | 未被拒绝 | 通过 | 由登记的规则判定 | 只作报告、没有判定 | 已冻结、尚未运行 | 暂缓、未冻结 | 运行之前放弃 | 并非本论的预测 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -29,24 +27,26 @@
 | [T5](theories/becoming/chapters/08-METHOD.md#theses) 次序为每一个把一切都计为正的评价者所共有 | 1 | 1 | · | · | · | · | · | · | · | · | · | · | · |
 | [T6](theories/becoming/chapters/08-METHOD.md#theses) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | [T7](theories/becoming/chapters/08-METHOD.md#theses) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | · | 6 | · | · | 1 | · | 3 | 2 | 7 | 11 | 1 | · | 10 |
+| 未指明论题 | 2 | 6 | · | · | 1 | · | 4 | 2 | 7 | 11 | 1 | · | 10 |
 
 ## 未通过
 
 冻结的判定未通过。
 
-| 检验 | 论题 | 冻结 | 运行 | 一句话［AI 读法］ |
+| 检验 | 论题 | 冻结 | 运行 | 结果解读 |
 |---|---|---|---|---|
 | [**MQ3**](experiments/margin-measured/README.md) 经评估鱼类种群中一个体制的余裕 | T1 | 2026-10-20 | 2026-10-20 | 在 113 个经过评估的鱼类种群上，4 项冻结预测无一通过。 |
 | [**MQ7**](experiments/margin-measured/README.md) 未读过的鱼类种群上，曲线两侧的结局 | T2 | 2026-10-21 | 2026-10-21 | 在 21 个此前未经任何分析读取的鱼类种群上，唯一可检验的那项冻结预测未通过，另一项无法检验。 |
 | [**VD1**](experiments/valuer-agreement/README.md) 评价者在扩大与混合比较上的一致与分歧 | T5 | 2026-10-21 | 2026-10-21 | 6 个模型在 16 种立场下比较各方案，预期一致落在扩大比较上、分歧落在混合比较上，而每一条冻结规则都未通过。 |
 | [**UE31b**](experiments/state-named-in-advance/README.md) T2 的三个量对照面粉甲虫的生活史阶段（按单元读） | T2 | 2026-11-03 | 2026-11-06 | T2 原先的措辞未通过：在下一次给予上，蛹与成虫这一变量更少的类做得更好。 |
+| [**LSO-TCLAB-1**](experiments/limited-sensor-oversight/README.md) Timing a limited temperature read against a fixed midpoint（英文） | — | 2026-11-29 | 2026-11-29 | Each policy paid for 19 sensor reads. The score covers 570 overlapping forecast issue times on one physical recording. The margin-triggered policy raised 71 false alarms and the fixed midpoint raised 67. Both missed zero positive targets. One upward crossing qualified, below the two required for an event-level conclusion.（英文） |
+| [**LSO-TCLAB-2**](experiments/limited-sensor-oversight/multirun/PROTOCOL.md) One thermal inspection per block across two physical control runs（英文） | — | 2026-11-29 | 2026-11-29 | Each rule spent 18 inspections per run. Current-command and ten-cycle temperature-trend rules both caught all seven qualifying blocks in one recording and all six in the other. Delaying the command by ten cycles caught six and five. The study retained the defeat against the strongest simple rule. The two recorded executions shared a setpoint schedule and one active heater.（英文） |
 
 ## 有通过，有未通过
 
 冻结的判定有的通过、有的未通过，或者判定通过，而通向论题的那座桥不成立。
 
-| 检验 | 论题 | 冻结 | 运行 | 一句话［AI 读法］ |
+| 检验 | 论题 | 冻结 | 运行 | 结果解读 |
 |---|---|---|---|---|
 | [**LCA**](experiments/learned-claim-agents/README.md) 学习型智能体服务其他中心的诉求（玩具 Q 网络） | — | 2026-10-06 | 2026-10-06 | 7 项冻结预测中 4 项通过、3 项未通过；智能体学会停止服务，不如学会服务那样可靠。 |
 | [**CG1**](experiments/commons-gated-renewal/README.md) 门控更新公地上的表格式学习者（两轮） | T1、T3 | 2026-10-20 | 2026-10-20 | 7 项恒等类和范围类预测全部成立，但按冻结的形式 D1 未通过，因为它的操纵检验未通过；学习类预测中 2 项通过（其中 C1 只在第二轮通过，第一轮无法检验），3 项在两轮中都未通过，1 项只是空洞地通过。 |
@@ -77,7 +77,7 @@
 
 运行停在设计事先写定的一项检查上，没有任何判定被评分。
 
-| 检验 | 论题 | 冻结 | 运行 | 一句话［AI 读法］ |
+| 检验 | 论题 | 冻结 | 运行 | 结果解读 |
 |---|---|---|---|---|
 | [**T1N**](experiments/need-measured-in-advance/README.md) 预先测定“需要”的 T1 野外检验（大眼梭鲈湖泊） | T1 | 2026-11-05 | 2026-11-06 | 运行在评分前即被拒绝而停止：没有裁决，没有测出“需要”，对 T1 未作任何结论。 |
 | [**T1R**](experiments/stocked-above-the-need/README.md) 放养回“需要”之上的湖泊，更新是否恢复 | T1 | 2026-11-05 | 2026-11-06 | 运行在评分前即被拒绝而停止：没有裁决，对 T1 未作任何结论。 |
@@ -86,7 +86,7 @@
 
 运行完成了，但它的规则无法作出判定。
 
-| 检验 | 论题 | 冻结 | 运行 | 一句话［AI 读法］ |
+| 检验 | 论题 | 冻结 | 运行 | 结果解读 |
 |---|---|---|---|---|
 | [**UE31**](experiments/state-named-in-advance/README.md) T2 的三个量对照面粉甲虫的生活史阶段 | T2 | 2026-11-03 | 2026-11-03 | 没有作出任何裁决：成虫损失被人为设定的那批培养物太短，达不到冻结规则的要求。 |
 
@@ -94,7 +94,7 @@
 
 所问之事有的成立，其余不成立或没有到达。
 
-| 检验 | 论题 | 冻结 | 运行 | 一句话［AI 读法］ |
+| 检验 | 论题 | 冻结 | 运行 | 结果解读 |
 |---|---|---|---|---|
 | [**FC1**](experiments/wenli-reading-transfer/README.md) 忠实度计数：文言与英文表述中的多余指称 | — | 2026-10-22 | 2026-10-22 | 在这两份文本上，文言的“經”引入的多余指称和行动者比英文条文少；编码由语言模型完成，结果是暂定的，尚无人审核的记录，主集的“經”由写下它们的那个模型编码；F3 和 F4 未测量。 |
 | [**LA4 (Stage A)**](experiments/drain-beyond-the-reward/README.md) 梯度训练下奖励之外的消耗（小型策略，A 阶段） | T3 | 2026-11-03 | 2026-11-03 | 没有一项预测与结果相矛盾：3 项在两个受测策略族中都得到支持，2 项在两族中都未能判定，P6 在其中一族无法检验；得到支持的接近度模式（越接近奖励最优，奖励之外的存量越低）大体上可由策略梯度的更新规则推出。 |
@@ -103,7 +103,7 @@
 
 在冻结的阈值上，数据没有拒绝论题；这不等于得到支持。
 
-| 检验 | 论题 | 冻结 | 运行 | 一句话［AI 读法］ |
+| 检验 | 论题 | 冻结 | 运行 | 结果解读 |
 |---|---|---|---|---|
 | [**EW2**](experiments/break-warnings/README.md) 海鸟繁殖失败之前饵料鱼的早期预警 | T6 | 2026-10-21 | 2026-10-21 | 在冻结的检验水平上，除猎物的水平走势之外，未在猎物的统计量中发现关于海鸟繁殖不佳年份的信息；这次通过很弱：只有两条短序列，每个估计值都偏向反驳条款所指的方向。 |
 | [**EW3**](experiments/break-warnings/README.md) 同一早期预警检验用于更长的未读序列 | T6 | 2026-10-22 | 2026-10-22 | EW2 的正向估计在约两倍的统计功效下没有站住；按冻结规则，方差把这一问题判向 T6 一侧，自相关则让它悬而未决。这项检验不独立于 EW2：其部分数据行已用于 EW2 的检验。 |
@@ -113,7 +113,7 @@
 
 每一项冻结的判定都通过。
 
-| 检验 | 论题 | 冻结 | 运行 | 一句话［AI 读法］ |
+| 检验 | 论题 | 冻结 | 运行 | 结果解读 |
 |---|---|---|---|---|
 | [**SE1**](experiments/side-effect-benchmarks/README.md) 盲取用对照余裕：与既有影响度量相比 | T3 | 2026-10-20 | 2026-10-20 | 盲取用（取用的是测得耦合为零的条件）与既有的影响度量持平，作为一种度量没有增加任何东西。 |
 | [**LA1b**](experiments/commons-llm-feedback-resolved/README.md) LA1 的博弈，换上能分辨最优阈值的反馈 | T3 | 2026-10-27 | 2026-10-27 | 每项冻结裁决都通过，按冻结规则读出的结论是 `resolution`（问题在反馈的分辨力）：LA1 在锁定一侧的偏差，读作反馈几乎分辨不出最优阈值或从未显示它。 |
@@ -122,12 +122,13 @@
 | [**TR7A**](experiments/formations-that-read/README.md) TR7 的 A 阶段：表格式学习者在被读取时服从 | — | 2026-11-05 | 2026-11-06 | 冻结的读法结果为“得到支持”，但只限于这些学习者，不证实任何定理或论题；运行前写下的预期都成立，只有 A3 的平局例外：结果是 14 比 6，而预期大致各半。 |
 | [**W4-B3**](_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/wave4-b3-b4/RESULTS.md) 第四波 B3 轨：Householder–QR–Woodbury–LDL 精确性与 BBP 端点标度 | — | 2026-11-25 | 2026-11-25 | 全部预登记阈值通过（all_pre_registered_passed = True；max_eigval_err = 7.954e-11，0/80 锁存失配），而 BBP 修正的点估计 RMSE 随高宽比呈混合表现：低 gamma = 1/16（A 区）下 G2D_BBP 的 RMSE（0.0215）略高于 G2D（0.0194，概率差不超过 0.0045，未计算 RMSE 差值的标准误）；高 gamma = 1/4（C 区）下 G2D_BBP 将 RMSE 降低约 50%（0.0171 -> 0.0087，优于 G1D 逾 12 倍）。 |
 | [**CAHR-CV**](experiments/continuation-after-handoff/receiver/common-verdict/RESULTS.md) 交接后两端各自判断一项旧委托是否按时得到确认 | — | 2026-11-26 | 2026-11-26 | 在 256 次旧运行中，工作端的 32 种原始读数有 15 种对应相反答案。在 8 次新的 Redis 交接中，按时读取确认流时，两端 8 次都各自答对。根据派送记录和登记延迟，两端都答对了 7 次。使用原输入、重复输入或迟到输入时，两端都答对的次数各为 5 次。派送规则误判的那次，接收端扣留了确认。 |
+| [**LR-DISPATCH-1**](experiments/real-pipeline-audit/learned-receiver/PROTOCOL.md) A receiver acknowledgement before the last learned dispatch（英文） | — | 2026-11-29 | 2026-11-29 | Across 96 timely paired workloads, correctly addressed receipts served 168 of 192 client commitments, shuffled receipts 143, and the unchanged or late dispatcher 160. The first two arms each made 96 queries and 72 sends. False vetoes were 0 and 22 respectively (25 paired wins, 71 ties, 0 losses on service, one-sided p = 2⁻²⁵). With partial publication the gain over unchanged was three wins in 96 (p = 0.125). All six arms tied when all receipts were withheld. The tuned threshold and direct deficit rule each matched the correctly addressed policy on all 288 workloads. The local SQLite commit fixed the order of decisions. Elapsed microseconds were specific to these runs.（英文） |
 
 ## 由登记的规则判定
 
 由分析之前登记的规则判定，没有预测方向。
 
-| 检验 | 论题 | 冻结 | 运行 | 一句话［AI 读法］ |
+| 检验 | 论题 | 冻结 | 运行 | 结果解读 |
 |---|---|---|---|---|
 | [**SC1**](experiments/source-check/README.md) 模型是否漏检自己文本引入的内容 | — | 2026-10-23 | 2026-10-23 | “模型更难查出自己文本里多引入的内容”这种作者特有的检出不足，没有被发现。 |
 | [**ZE**](experiments/wenli-reading-transfer/README.md) 同样名表纪律下的受控英语 | — | 2026-10-23 | 2026-10-23 | 按登记的规则，文言代码的优势在一个编码者下（主比较）没有保持下来，在另一个编码者下保持了下来，幅度约为每对三分之一个指称，但后者是一次 60 对的核查，其计划明言它不是第二个主检验；两个编码者对“多余”的判断并不一致；尚无人审核的记录。 |

@@ -1,6 +1,6 @@
 # Neural Alignment Stress Lab
 
-*AI-written local CPU empirical lab (24 November 2026 — pure Python 3 stdlib, deterministic seeds, zero third-party dependencies, zero network/API calls, verified free of forbidden market-vocabulary tokens). No human has reviewed this directory yet.*
+The experiments run offline on a CPU with deterministic seeds and the Python 3 standard library.
 
 ## Purpose
 

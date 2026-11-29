@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Through a run's conditions, a condition all living formations take part in connects the whole; with a living event, living significance is exactly a seed with both neutralities; under relational neutrality valuing a consumer's event reaches each living event of some formation it leaves unsupported.",
     "zh": "经一次运行之条件，每个活的形成都参与之条件使整体连通；有一活的事件时，生生之意义恰为种子加两种中立；在关系中立下，珍视消耗者之事件，及于其使之失去支持之某一形成的每个活的事件。"
@@ -90,8 +90,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T212948.819150Z): the cited declarations of Becoming.ValuationFrames and Becoming.Metaethics have empty axiom reports; core purity verified. The laws were first registered within becoming-renewal-reading's claim; the record was read against the current Lean; no person's review recorded.",
-    "zh": "Lean 4.29.1 合并检查器实查（回执 20261025T212948.819150Z）：Becoming.ValuationFrames 与 Becoming.Metaethics 中所引声明公理报告皆空；核心纯净已核对。诸律先登于 becoming-renewal-reading 之主张中；本记录对照当前 Lean 读过；尚无人审之记录。"
+    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T212948.819150Z): the cited declarations of Becoming.ValuationFrames and Becoming.Metaethics have empty axiom reports; core purity verified. The laws were first registered within becoming-renewal-reading's claim; the record was read against the current Lean.",
+    "zh": "Lean 4.29.1 合并检查器实查（回执 20261025T212948.819150Z）：Becoming.ValuationFrames 与 Becoming.Metaethics 中所引声明公理报告皆空；核心纯净已核对。诸律先登于 becoming-renewal-reading 之主张中；本记录对照当前 Lean 读过。"
   },
   "next_delta": {
     "en": "The same laws under a time-ordered or amount-bearing relation between events, and a reading of living that includes further generation.",
@@ -99,7 +99,7 @@
   },
   "correspondence": {
     "en": "Read by the AI: the common condition is the shared resource of a commons (Ostrom 1990), and the law says that, under relational neutrality, valuing one user of a drawn resource reaches every living event of a user whose support the drawing fails; the transmission is the closure of significance under a relation, as in the characterization of living significance on a connected whole.",
-    "zh": "依 AI 之读：共同条件即公地之共享资源（Ostrom 1990）；此律说，在关系中立下，珍视被汲取资源之一使用者，及于因之失去支持之使用者的每个活的事件；传递是意义在一关系下之闭包，如连通整体上生生之意义之刻画。"
+    "zh": "依 文本解读：共同条件即公地之共享资源（Ostrom 1990）；此律说，在关系中立下，珍视被汲取资源之一使用者，及于因之失去支持之使用者的每个活的事件；传递是意义在一关系下之闭包，如连通整体上生生之意义之刻画。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ValuationFrames.lean",
   "aliases": [
@@ -174,7 +174,7 @@
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
       "role": "statement",
-      "sha256": "32ae6da01932c264cb8b73eadb17bddf713f7ff185d1afe00b7c4672558746f1"
+      "sha256": "ee7b6c6c7d782bd27685b7ddfed8a9c2f26d5c9e1406e8e405bf2cd5ae4b31d1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

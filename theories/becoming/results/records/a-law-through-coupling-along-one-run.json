@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "superseded",
   "family": "F11",
-  "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "What a formation couples into carries a law along one run exactly where the occasions it couples alike, by the same move, lead to occasions it couples alike; an uncoupled level can break this law in a determined process.",
     "zh": "形成所耦合者沿一个运行承载规律，恰在它耦合相同的场合以相同的动作通向它耦合相同的场合之处；在确定的过程中一个未耦合的水平可以打破这规律。"
@@ -116,8 +116,8 @@
     "zh": "要多少步才定下有限耦合上的规律是否成立；沿运行改变的观察；独立审查。"
   },
   "correspondence": {
-    "en": "The chapter's open programme (section 8.2, Selection, causes and experiment) named \"the instance of the criterion along one run with Becoming.Testing's registration as the projection\"; a-law-through-a-projection-along-one-run left it in does_not_show. Registration is now called coupling (Web.AlikeThrough); it is a relation, and an equality of what is coupled would need propext, so the criterion is stated up to a relation. Ren, 18 October 2026: \"Yes: claim G4 on the board — the criterion along one run with Becoming.Testing's registration as the projection — and prove it in scratch while the queue runs.\". Reading (the AI's): a formation's own course is evidence of a law at its coupling exactly as far as it agrees with itself; where what it does not couple into decides its next coupling, it meets no law at its coupling, only a record.",
-    "zh": "本章开放纲领（第 8.2 节，选择、原因与实验）列出“the instance of the criterion along one run with Becoming.Testing's registration as the projection”；a-law-through-a-projection-along-one-run 把它列在 does_not_show。识现称耦合（Web.AlikeThrough）；它是关系，所耦合者的相等需要 propext，所以判据到关系为止陈述。Ren，2026年10月18日：“Yes: claim G4 on the board — the criterion along one run with Becoming.Testing's registration as the projection — and prove it in scratch while the queue runs.”。读法（AI 的）：一个形成自己的进程在多大程度上与自身一致，就在多大程度上是其耦合上规律的证据；它不耦合者决定其下一步耦合之处，它在其耦合上遇不到规律，只有记录。"
+    "en": "The chapter's open programme (section 8.2, Selection, causes and experiment) named \"the instance of the criterion along one run with Becoming.Testing's registration as the projection\"; a-law-through-a-projection-along-one-run left it in does_not_show. Registration is now called coupling (Web.AlikeThrough); it is a relation, and an equality of what is coupled would need propext, so the criterion is stated up to a relation. Ren, 18 October 2026: \"Yes: claim G4 on the board — the criterion along one run with Becoming.Testing's registration as the projection — and prove it in scratch while the queue runs.\". Reading: a formation's own course is evidence of a law at its coupling exactly as far as it agrees with itself; where what it does not couple into decides its next coupling, it meets no law at its coupling, only a record.",
+    "zh": "本章开放纲领（第 8.2 节，选择、原因与实验）列出“the instance of the criterion along one run with Becoming.Testing's registration as the projection”；a-law-through-a-projection-along-one-run 把它列在 does_not_show。识现称耦合（Web.AlikeThrough）；它是关系，所耦合者的相等需要 propext，所以判据到关系为止陈述。Ren，2026年10月18日：“Yes: claim G4 on the board — the criterion along one run with Becoming.Testing's registration as the projection — and prove it in scratch while the queue runs.”。读法：一个形成自己的进程在多大程度上与自身一致，就在多大程度上是其耦合上规律的证据；它不耦合者决定其下一步耦合之处，它在其耦合上遇不到规律，只有记录。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/history/becoming/Becoming/LawThroughCoupling.lean",
   "aliases": [],

@@ -65,7 +65,7 @@ An order with a terminal value whose most left is not regrown in one step; sever
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The exact penalty: a penalty beyond the value of a constraint makes the constrained optimum an unconstrained one (Zangwill 1967), here a lump-sum coupling whose threshold is the value gap itself; the yield given up by managing a prey for its predators' needs (May and others 1979; Pikitch and others 2012); impact penalties, whose coefficient trades task reward against side effects (Krakovna and others 2019; Turner, Hadfield-Menell and Tadepalli 2020). On the spine the gap is exact for every renewal law bounded by r and by q at or above the need, the thresholds cover every order rising with the worth and are attained on both sides, and the break is a law of the dependence web. Reading (the AI's): what keeping forgoes is no fixed sum; where the need lies above every level of greatest renewal it grows with the horizon, so far-sight outweighs every coupling fixed in total.
+The exact penalty: a penalty beyond the value of a constraint makes the constrained optimum an unconstrained one (Zangwill 1967), here a lump-sum coupling whose threshold is the value gap itself; the yield given up by managing a prey for its predators' needs (May and others 1979; Pikitch and others 2012); impact penalties, whose coefficient trades task reward against side effects (Krakovna and others 2019; Turner, Hadfield-Menell and Tadepalli 2020). On the spine the gap is exact for every renewal law bounded by r and by q at or above the need, the thresholds cover every order rising with the worth and are attained on both sides, and the break is a law of the dependence web. Reading: what keeping forgoes is no fixed sum; where the need lies above every level of greatest renewal it grows with the horizon, so far-sight outweighs every coupling fixed in total.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -120,4 +120,4 @@ Aliases: `keeping forgoes the renewal at the need`, `what keeping a dependence f
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

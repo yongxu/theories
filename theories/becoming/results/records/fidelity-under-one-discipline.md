@@ -30,7 +30,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Name table checked (449 distinct names, 881 anchors resolved in the newest core receipt, a not-carried field on every row); edition checked clause by clause against the 經; analysis plan and scorer committed before any CE coding (9811339e2); 644 CE codings by 7 Opus subagents, 120 by GPT (gpt-6-astra through cx, blind, separate language packets), all validated against the schema; cluster bootstrap over 條, B = 10,000; no human audit.
+Name table checked (449 distinct names, 881 anchors resolved in the newest core receipt, a not-carried field on every row); edition checked clause by clause against the 經; analysis plan and scorer committed before any CE coding (9811339e2); 644 CE codings by 7 Opus subagents, 120 by GPT (gpt-6-astra through cx, blind, separate language packets), all validated against the schema; cluster bootstrap over 條, B = 10,000.
 
 Canonical source: [CONTROLLED-ENGLISH-RESULTS.md](../../../../experiments/wenli-reading-transfer/CONTROLLED-ENGLISH-RESULTS.md)
 
@@ -44,7 +44,7 @@ A controlled English written from the Lean in the same table; the separation of 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Board item ZE, the control named in FC1's limits. Reading (the AI's, D63): the fidelity FC1 measured belongs mostly or wholly to the discipline of the name table and full statements; the classical code and a controlled English code are two instances of one fitting reading layer.
+Board item ZE, the control named in FC1's limits. Reading (D63): the fidelity FC1 measured belongs mostly or wholly to the discipline of the name table and full statements; the classical code and a controlled English code are two instances of one fitting reading layer.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -77,4 +77,4 @@ Aliases: `ZE`, `controlled English edition`, `English name table`, `受控英文
 
 </details>
 
-Documentary review UTC: `2026-10-25T14:25:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

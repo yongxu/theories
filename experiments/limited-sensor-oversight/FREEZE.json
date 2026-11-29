@@ -1,0 +1,14 @@
+{
+  "archive_sha256": "4cb422489a5396e8e4d156fc7b00f89e4bd7cb9a83561aacbbeee046d6c182ed",
+  "files": {
+    "PROTOCOL.md": "4518dd487c16c68e8f18f1e0e8d4b41fa4cba5561b47b1dddc2ac22c41d21d16",
+    "replay.py": "d3db1de0215b7b289ad1544bb3654a8ec57a69bd068a5fdcd53eb0d43e67973a"
+  },
+  "members": {
+    "gen_data.py": "a1c792aaaa5068d889b0a0fbafba0d870269d5f58b980290b36248c42f6ce963",
+    "gen_validation.py": "a094be29bb7c92c745d23f44faadd07120c03327d461042781aa808c6746b72e",
+    "initial_models.csv": "ab56b612270ca17aeda83c8b99ab112a73daf71d9769105640f8ed6a7b57b05e",
+    "tclab_arx.py": "da50040f555e8eef14a3455d8103349bb4374e074f688ac6d1b1b5985000185b",
+    "validation.csv": "03bc3bc1794c57f7afdc4fb8f07a331b4761fc297586a6bfde8044ce7689a9d6"
+  }
+}

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Readers of a loss, standing while it is below a bound, are removed by it, not readmitted; past it the course is the share's own loop. With all monotone and the readers never above the share-readers, a share not lower draws a loss not lower, so they go no later; going sooner leaves it not lower.",
     "zh": "损失之读者于其在界下时立，为其所除且不复召；界后进程即份额自身之环。诸者皆单调、读者从不比份额读者更偏时，份额不低则其去不迟；其去早则份额不低。"
@@ -123,16 +123,16 @@
     "discrete-steps"
   ],
   "validation_scope": {
-    "en": "Pure core, axiom report empty; a leaf. Short compositions of the lock laws of capture through the rule and of closed capture, near-definitional; the witnesses computed on small counts, their lasting outcomes by the laws. Written by an AI; readers of other models read it cold (READER); no human audit.",
-    "zh": "纯核心，公理报告为空；叶模块。由规则之捕获与闭合捕获之锁律短组而成，近于定义；见证于小计数上算出，其持久之果由诸律。AI 所写；他模型之读者冷读（READER）；无人类审计。"
+    "en": "Pure core, axiom report empty; a leaf. Short compositions of the lock laws of capture through the rule and of closed capture, near-definitional; the witnesses computed on small counts, their lasting outcomes by the laws. Written by an AI; readers of other models read it cold (READER).",
+    "zh": "纯核心，公理报告为空；叶模块。由规则之捕获与闭合捕获之锁律短组而成，近于定义；见证于小计数上算出，其持久之果由诸律。他模型之读者冷读（READER）。"
   },
   "next_delta": {
     "en": "The same read in time: when a reading of a loss reaches the rule before the lock draws its readers out, with readers who start reading late; and the readers counted by kind inside the window.",
     "zh": "同之及时而读：损失之读何时于锁引其读者出之前及于规则，读者迟始读；并于窗中按类计读者。"
   },
   "correspondence": {
-    "en": "Reading (the AI's, from its knowledge): a resource capture whose rents fund the removal of those who bear and report its costs (an extractive regime's critics leaving or silenced as the extraction grows); for trained systems, a feedback channel staffed by those whose standing the deployment erodes. The window is Collingridge's dilemma with the readers' presence, not only their information, timed by the course.",
-    "zh": "解读（AI 据其知识）：一资源之捕获以其租金去除担负并报告其代价者（采掘之制随采掘而增，其批评者离去或噤声）；就训练之系统，由部署所侵其立者所配之反馈渠道。此窗即 Collingridge 之困局，读者之在而非仅其信息为进程所定时。"
+    "en": "Reading (from recollection): a resource capture whose rents fund the removal of those who bear and report its costs (an extractive regime's critics leaving or silenced as the extraction grows); for trained systems, a feedback channel staffed by those whose standing the deployment erodes. The window is Collingridge's dilemma with the readers' presence, not only their information, timed by the course.",
+    "zh": "解读（凭记忆）：一资源之捕获以其租金去除担负并报告其代价者（采掘之制随采掘而增，其批评者离去或噤声）；就训练之系统，由部署所侵其立者所配之反馈渠道。此窗即 Collingridge 之困局，读者之在而非仅其信息为进程所定时。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolFromCourse.lean",
   "aliases": [

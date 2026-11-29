@@ -66,7 +66,7 @@ VOCABULARY = {
     'agreement_of': [{'en': 'law'}, {'en': 'thesis-or-method'}, {'en': 'reading'}],
     'target_roles': [{'en': 'carries'}, {'en': 'neighbour'}, {'en': 'limit'}],
     'group_kinds': [{'en': 'theory'}, {'en': 'domain'}],
-    'source_bases': [{'en': 'read-in-repo'}, {'en': 'ai-knowledge'}],
+    'source_bases': [{'en': 'read-in-repo'}, {'en': 'unverified-recollection'}, {'en': 'ai-knowledge'}],
 }
 
 
@@ -312,6 +312,15 @@ class RenderTests(AtlasCase):
         self.assertEqual(pages, {})
         self.assertOne(errors, 'atlas: dynamics: closed-capture: family:')
 
+    def test_a_historical_mechanism_starts_with_the_claim_and_keeps_its_source(self):
+        original = 'AI-written entry from verified record (Kernel.Modal). A change outside the frame is missed.'
+        self.write_atlas(capture(mechanism={'en': original}))
+        pages, errors = atlas.render(RECORDS)
+        self.assertEqual(errors, [])
+        self.assertIn('**Mechanism.** A change outside the frame is missed. Source: verified record (Kernel.Modal).',
+                      pages[atlas.FAMILY_PAGES + '/c.md'])
+        self.assertEqual(json.loads(pages[atlas.DATA])['dynamics'][0]['mechanism']['en'], original)
+
     def test_the_pages_link_entries_and_records_and_every_link_resolves(self):
         self.write_atlas(capture(), carriers(family='G', exits=[exit_(to='closed-capture')]))
         pages, errors = atlas.render(RECORDS)
@@ -471,7 +480,8 @@ class CorrespondenceTests(AtlasCase):
         self.assertOne(self.problems(reading(absence={'searched': ['grep x']})), 'absence:', 'only for')
 
     def test_a_label_and_three_reads_are_required(self):
-        self.assertOne(self.problems(reading(labels=[])), 'labels:', 'AI reading')
+        self.assertOne(self.problems(reading(labels=[])), 'labels:', 'reading')
+        self.assertEqual(self.problems(reading(labels=['reading'])), [])
         self.assertOne(self.problems(reading(reads=['map'])), 'reads:')
 
     def test_a_target_cites_the_live_account(self):
@@ -505,7 +515,8 @@ class CorrespondenceTests(AtlasCase):
         self.assertOne(self.problems(reading(quote='words not there')), 'quote:', 'verbatim')
         self.assertOne(self.problems(reading(source={'work': 'A book', 'locator': 'ch. 1', 'basis': 'ai-knowledge'}, quote='words')),
                        'quote:', 'paraphrase')
-        self.assertEqual(self.problems(reading(source={'work': 'A book', 'locator': 'ch. 1', 'basis': 'ai-knowledge'})), [])
+        for basis in ('unverified-recollection', 'ai-knowledge'):
+            self.assertEqual(self.problems(reading(source={'work': 'A book', 'locator': 'ch. 1', 'basis': basis})), [])
 
     def test_a_domain_says_what_is_present_and_absent(self):
         bare = group(id='cxg-greek', domain='greek-roman', kind='domain')
@@ -526,8 +537,8 @@ class CorrespondenceTests(AtlasCase):
         index, page = pages[atlas.CROSSWALK], pages[atlas.CROSSWALK_PAGES + '/early.md']
         for body in (index, page):
             self.assertTrue(body.startswith(atlas.GENERATED + '\n'))
-            self.assertIn('A shared word is not a correspondence', body)  # a reader may come to a folder's page first
-        self.assertLess(page.index('Its own sense'), page.index('Reading [AI reading]'))
+            self.assertIn('compare the structures, the meanings and the limits', body)  # a reader may come to a folder's page first
+        self.assertLess(page.index('Its own sense'), page.index('  - Reading:'))
         self.assertIn('| <a id="cxg-early"></a><a id="an-earlier-folder"></a><a id="cx-early-claim"></a><a id="cx-early-other"></a>'
                       '<a id="cx-early-gone"></a>[An earlier folder](crosswalk/early.md) | 3 | 2 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 0 |', index)
         self.assertNotIn('Its own sense', index)
@@ -596,8 +607,8 @@ class CheckTests(AtlasCase):
         pages, errors = atlas.render(RECORDS)
         self.assertEqual(errors, [])
         page = pages[atlas.CROSSWALK]
-        self.assertLess(page.index('How far to trust it'), page.index('entries in 0 groups'))
-        self.assertIn('7.5% with a wrong reading over all 40', page)
+        self.assertLess(page.index('Sample check'), page.index('entries in 0 groups'))
+        self.assertIn('7.5% with a reading error', page)
         self.assertIn('gives no rate', page)
         self.assertEqual(json.loads(pages[atlas.DATA])['crosswalk_checks']['second_critic']['sampled'], 10)
         self.assertIn(self.root / atlas.CHECKS, atlas.inputs())
@@ -1638,7 +1649,7 @@ class UsesBetweenProofsPageTests(AtlasCase):
         self.assertLess(terrain.index('## Laws given as cases of one law'), terrain.index('## Uses between proofs'))
         self.assertIn('uses-between-proofs', reading_catalogue.anchors_from_text(terrain))
         section = terrain[terrain.index('## Uses between proofs'):]
-        self.assertTrue(section.split('\n')[2].startswith('*AI-written. Computed at each render from what Lean printed'))
+        self.assertTrue(section.split('\n')[2].startswith('*Computed at each render from what Lean printed'))
         self.assertIn('5 of the 6 theorems in the print are listed under a dynamic, so these lines are of those', section)
         self.assertIn('of the 1 pair of dynamics with an exit from one to the other, 0 have no line of this kind', section)
         self.assertIn('0 theorems of the print are listed under more than one dynamic', section)

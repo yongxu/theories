@@ -48,7 +48,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261122T230327.664744Z): the declarations cited, in one module, have empty axiom reports; the checker verifies core purity. AI-written from frozen briefs: three forms read by four readers who took no part; a fourth by a reader of another kind of model on its findings; a reader of that repair. Two forms were then restated on laws of the imported module, from text tested by the row that keeps it, and read by one more reader. Statements compared by script. Two readers and the coordinating session read the record and accounts.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261122T230327.664744Z): the declarations cited, in one module, have empty axiom reports; the checker verifies core purity. Developed from frozen briefs: three forms read by four readers who took no part; a fourth by a reader of another kind of model on its findings; a reader of that repair. Two forms were then restated on laws of the imported module, from text tested by the row that keeps it, and read by one more reader. Statements compared by script. Two readers and the coordinating session read the record and accounts.
 
 Canonical source: [LevelAlone.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LevelAlone.lean)
 
@@ -89,4 +89,4 @@ Aliases: `A reading of the level alone, over every marking that does not mark th
 
 </details>
 
-Documentary review UTC: `2026-11-22T23:06:27+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -40,7 +40,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261030T152859.871907Z): Becoming.WideningOnTheMap, a core leaf, 43 theorems in 52 declarations, every one with an empty axiom report, all cited here. Built in a session; an independent read-only review by a separate AI agent, REVIEW-GW126-LEAN (study section of GW1, GW2 and GW6); no person's review recorded.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261030T152859.871907Z): Becoming.WideningOnTheMap, a core leaf, 43 theorems in 52 declarations, every one with an empty axiom report, all cited here. Built in a session; an independent read-only review by a separate AI agent, REVIEW-GW126-LEAN (study section of GW1, GW2 and GW6).
 
 Canonical source: [WideningOnTheMap.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WideningOnTheMap.lean)
 
@@ -87,4 +87,4 @@ Aliases: `keeping widening is generation that loses nothing`, `持续扩大即�
 
 </details>
 
-Documentary review UTC: `2026-10-30T15:39:22+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

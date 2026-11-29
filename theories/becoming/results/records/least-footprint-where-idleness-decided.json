@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-28T05:47:54+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Where idleness is decided at every step and relatum, the least footprint touches exactly what is not idle and lies in every containing footprint; with equality of relata decided, a least footprint exists exactly where idleness is decided.",
     "zh": "每步每个关系项的闲置可判定时，最小足迹恰触及非闲置者，且在每个包含足迹之内；关系项相等可判定时，最小足迹恰在闲置可判定时存在。"
@@ -129,8 +129,8 @@
     "en": "A concrete boundary world with undecidable idleness, non-Boolean footprints and continuous-time correspondence."
   },
   "correspondence": {
-    "en": "This result connects the footprint supplied in the laws of the order of exchanges (exchanges-commute-unless-joined, order-of-exchanges-is-the-invariant) to idleness in the world: first state how relations remain unmoved across a step, then use the decision to read off the least touched region. The formal condition does not establish that actual worlds have this decision. The reading is the AI's.",
-    "zh": "本结果把交换次序之律（exchanges-commute-unless-joined、order-of-exchanges-is-the-invariant）中给定的足迹接到世界的闲置关系：先刻画关系怎样跨步不变，再由判定读出最小触及范围。不是从形式条件推出实际世界必然可判定。读法由 AI 提出。"
+    "en": "This result connects the footprint supplied in the laws of the order of exchanges (exchanges-commute-unless-joined, order-of-exchanges-is-the-invariant) to idleness in the world: first state how relations remain unmoved across a step, then use the decision to read off the least touched region. The formal condition does not establish that actual worlds have this decision. This is a proposed reading.",
+    "zh": "本结果把交换次序之律（exchanges-commute-unless-joined、order-of-exchanges-is-the-invariant）中给定的足迹接到世界的闲置关系：先刻画关系怎样跨步不变，再由判定读出最小触及范围。不是从形式条件推出实际世界必然可判定。此处的对应是一种读法。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OrderNormal.lean",
   "aliases": [

@@ -736,6 +736,7 @@ def verify_determinism_isolated(freeze_spec_path: Path = PHASE2_FREEZE_PATH) -> 
                 "-O",
                 "-s",
                 script_path,
+                "--current-inputs",
                 "--freeze-spec",
                 str(freeze_spec_path),
                 "--stdout-only",
@@ -758,6 +759,7 @@ def verify_determinism_isolated(freeze_spec_path: Path = PHASE2_FREEZE_PATH) -> 
             "-O",
             "-I",
             script_path,
+            "--current-inputs",
             "--freeze-spec",
             str(freeze_spec_path),
             "--stdout-only",
@@ -806,10 +808,18 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Verify byte-identical JSON across PYTHONHASHSEED=1 and PYTHONHASHSEED=2 under -B -O -I",
     )
+    parser.add_argument(
+        "--current-inputs", action="store_true",
+        help="Check this checkout against the original freeze. The default replays the published cohort.",
+    )
     args = parser.parse_args(argv)
 
     if args.stdout_only and args.verify_determinism:
         raise SystemExit("--stdout-only and --verify-determinism are mutually exclusive")
+
+    if not args.current_inputs:
+        from frozen_replay import QUEUE, replay_cli
+        return replay_cli(QUEUE, args.out, args.stdout_only, args.verify_determinism, args.freeze_spec)
 
     if args.stdout_only:
         text = render_deterministic_json(build_phase2_results(freeze_spec_path=args.freeze_spec))

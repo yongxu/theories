@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-25T15:09:23+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A schedule keeps a condition within its margin exactly where it reads it within its window; one reader's windows for conditions distinct by name have reciprocals summing to at most one; below one need not suffice (windows 2, 3, M); one half suffices where whole weights certify it, by a binary code.",
     "zh": "日程恰在窗口内读到一个条件时才使它保持在余量之内；一个读者承载的、按名相异之诸条件的窗口倒数之和至多为一；低于一未必足够（窗口 2、3、M）；有整数权重为证时二分之一足够，由二进码构成。"
@@ -126,8 +126,8 @@
     "zh": "在脊柱上证明二分之一与六分之五之间的密度阈值；每步汲取随水平变化的汲取者；集中的单次行为与随机读取；实际监督者的余量与汲取上界的测量；独立审查。"
   },
   "correspondence": {
-    "en": "Pinwheel scheduling (Holte, Mok, Rosier, Tulchinsky and Varvel 1989), motivated by a ground station reading satellites one at a time: the counting bound, the instance 2, 3, M and the one-half theorem are known there, and the five-sixths threshold is Kawamura's (2024). Deterministic patrolling with penetration times is the same window condition with travel. Keeping as reading within the window is delay observability (Park and Cho 2007) for one counter with a threshold. Reading (the AI's): oversight capacity is a pinwheel density, and spare attention does not show that a set of conditions can be kept.",
-    "zh": "轮转调度（Holte、Mok、Rosier、Tulchinsky 与 Varvel 1989），源自一个地面站一次读一颗卫星：计数界、2、3、M 的情形与二分之一定理在那里已知，六分之五的阈值属于 Kawamura（2024）。带渗透时间的确定性巡逻是同一窗口条件加上移动。保持即在窗口内读到，是一个带阈值的计数器上的延迟可观测性（Park 与 Cho 2007）。读法（AI 的）：监督能力是轮转调度的密度，空闲的注意力不能表明一组条件可以被保持。"
+    "en": "Pinwheel scheduling (Holte, Mok, Rosier, Tulchinsky and Varvel 1989), motivated by a ground station reading satellites one at a time: the counting bound, the instance 2, 3, M and the one-half theorem are known there, and the five-sixths threshold is Kawamura's (2024). Deterministic patrolling with penetration times is the same window condition with travel. Keeping as reading within the window is delay observability (Park and Cho 2007) for one counter with a threshold. Reading: oversight capacity is a pinwheel density, and spare attention does not show that a set of conditions can be kept.",
+    "zh": "轮转调度（Holte、Mok、Rosier、Tulchinsky 与 Varvel 1989），源自一个地面站一次读一颗卫星：计数界、2、3、M 的情形与二分之一定理在那里已知，六分之五的阈值属于 Kawamura（2024）。带渗透时间的确定性巡逻是同一窗口条件加上移动。保持即在窗口内读到，是一个带阈值的计数器上的延迟可观测性（Park 与 Cho 2007）。读法：监督能力是轮转调度的密度，空闲的注意力不能表明一组条件可以被保持。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean",
   "aliases": [

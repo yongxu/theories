@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:28:17+00:00",
   "statement": {
     "en": "Six two-valued lines are a world of the spine. The change of one line returns every configuration and merges; the law of waxing and waning merges nothing, so every configuration returns, and a law of hexagrams returns everything exactly where it merges nothing. Complement pairs carry the law.",
     "zh": "六爻二值的构形是脊柱上的一个世界。一爻之变下每一构形皆复返而过程有合并；消息之律不合并，故每一构形皆复返；六十四卦上的律处处复返，恰当它不合并。错卦之对承载律。"
@@ -170,7 +170,7 @@
   "does_not_show": [
     {
       "en": "What any passage of the 周易 or the 易传 claims beyond these laws; the passage map of the chapter states, passage by passage, agreement, exact scope or divergence, and its readings are the AI's.",
-      "zh": "周易或易传的任何一段在这些律之外所说的；章节的逐句对应逐段写明相合、定域或相分，其读法是 AI 读法。",
+      "zh": "周易或易传的任何一段在这些律之外所说的；章节的逐句对应逐段写明相合、定域或相分。这些对应是对原文的解释。",
       "kind": "correspondence"
     },
     {
@@ -202,8 +202,8 @@
     "zh": "与王弼、程颐、朱熹之读法的比较；与刻本对校；独立审查。"
   },
   "correspondence": {
-    "en": "Ren, 19 October 2026, asked whether the relation of the work to the 周易, above all the 易传, can be seen and built, then: “我要你把这个系统完全建立起来，要变成库的一部分，要确保它在spine上有明确的mapping”. The chapter on the 易传 maps 44 passages, quoted from preserved revisions, to the declarations they correspond to: 24 agreements, 14 exact scopes and 6 divergences. Reading (the AI's, D47): 无往不復 holds exactly where a law merges nothing, and 日新 is the same law with its history kept; 窮則變 is not a law; 生生之謂易 is a scope, change being wider than 生生; 繼之者善 and the ranks of 天尊地卑 diverge.",
-    "zh": "Ren，2026年10月19日，问我们的工作与周易、尤其易传的关系能否看见、能否建立，然后说：“我要你把这个系统完全建立起来，要变成库的一部分，要确保它在spine上有明确的mapping”。论易传的一章把 44 段文字（取自保存的版本）对应到相应的声明：相合 24、定域 14、相分 6。读法（AI 的，D47）：无往不复恰在律不合并之处成立，日新是同一律带着历史；穷则变不是律；生生之谓易是定域，变化比生生宽；继之者善与天尊地卑之等相分。"
+    "en": "Ren, 19 October 2026, asked whether the relation of the work to the 周易, above all the 易传, can be seen and built, then: “我要你把这个系统完全建立起来，要变成库的一部分，要确保它在spine上有明确的mapping”. The chapter on the 易传 maps 44 passages, quoted from preserved revisions, to the declarations they correspond to: 24 agreements, 14 exact scopes and 6 divergences. Reading (D47): 无往不復 holds exactly where a law merges nothing, and 日新 is the same law with its history kept; 窮則變 is not a law; 生生之謂易 is a scope, change being wider than 生生; 繼之者善 and the ranks of 天尊地卑 diverge.",
+    "zh": "Ren，2026年10月19日，问我们的工作与周易、尤其易传的关系能否看见、能否建立，然后说：“我要你把这个系统完全建立起来，要变成库的一部分，要确保它在spine上有明确的mapping”。论易传的一章把 44 段文字（取自保存的版本）对应到相应的声明：相合 24、定域 14、相分 6。读法（D47）：无往不复恰在律不合并之处成立，日新是同一律带着历史；穷则变不是律；生生之谓易是定域，变化比生生宽；继之者善与天尊地卑之等相分。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Hexagrams.lean",
   "aliases": [

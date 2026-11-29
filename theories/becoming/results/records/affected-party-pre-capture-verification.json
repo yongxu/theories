@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-27T02:35:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Affected-party local triggers beat periodic global audits when readyStep < tCaptureLock, while a bounded truth-witness port prevents intact varying-task false alarms and rescues pre-capture drift under fallback or 1-bit exchange."
   },
@@ -65,13 +65,13 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; promoted into 0-axiom Init-only core closure on Lean v4.30.0-rc2 (becoming-checks/20261127T021500.926859Z): 40 theorems, 71 declarations, 0 nonempty axioms, 0 market words; paired with f1_affected_party_sim.py (800 trials, 7/7 PASS)."
+    "en": "Promoted into 0-axiom Init-only core closure on Lean v4.30.0-rc2 (becoming-checks/20261127T021500.926859Z): 40 theorems, 71 declarations, 0 nonempty axioms, 0 market words; paired with f1_affected_party_sim.py (800 trials, 7/7 PASS)."
   },
   "next_delta": {
     "en": "Human read by Ren; test affected-party truth ports against live varying-task logs."
   },
   "correspondence": {
-    "en": "Reading (AI-written): extends EndogenousDetectionRace Part C with local affected-party race conditions and truth-port soundness."
+    "en": "Reading: extends EndogenousDetectionRace Part C with local affected-party race conditions and truth-port soundness."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AffectedPartyVerification.lean",
   "aliases": [

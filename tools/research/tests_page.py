@@ -227,10 +227,8 @@ def render_page(data):
         'refute it, is frozen before it runs: its predictions and scoring rules are fixed before its data are scored. They read fish '
         'stocks, yeast, flour beetles, seabirds and their prey, learners and language models, among others. '
         f'Every test in [experiments](experiments/README.md) by how it came out, the failures first: {len(rows)} in all '
-        f'({counts}), as of {day(data["as_of"])}. Each row links its folder and quotes the outcome from its pages (one, '
-        'where they have no sentence to quote, from method §9), the source linked; its class is read from the folder\'s '
-        'verdicts, and its plain gloss is a restatement [AI reading]. The rows were drafted from the folders by an AI reader '
-        'and checked against them by a second; no person\'s check of them is recorded. A row\'s thesis is the one method §9 or the '
+        f'({counts}), as of {day(data["as_of"])}. Each row links its folder and quotes the outcome from its pages (in one case, from method §9). The linked quotation sits beside a plain-language '
+        'interpretation. The outcome class follows the folder\'s verdict. A row\'s thesis is the one method §9 or the '
         'test\'s folder names; Frozen is the day its prediction, rule or plan was fixed, and Run the day the run finished. '
         'Experiments retired to [experiments/history](experiments/history/INDEX.md) are not listed. T8 is argued, and no '
         'test bears on it.',
@@ -253,7 +251,7 @@ def render_page(data):
         group = by[key]
         if not group:
             continue
-        body += [f'## {label}', '', f'*{gloss}*', '', '| Test | Thesis | Frozen | Run | Plainly [AI reading] | In its folder\'s words |',
+        body += [f'## {label}', '', f'*{gloss}*', '', '| Test | Thesis | Frozen | Run | Plain-language interpretation | In its folder\'s words |',
                  '|---|---|---|---|---|---|']
         for r in sorted(group, key=lambda r: (r['run'] or r['frozen'] or '9999', r['id'])):
             body.append(f"| [**{cell(r['id'])}**]({r['folder']}) {cell(r['name'])} | {theses(r['thesis'])} | {r['frozen'] or '—'} "

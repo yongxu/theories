@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-28T12:30:49+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "一个列表恰在其成员之间同一已定时能列出一次，按成员的和与计数于是唯一；处处列出一次时否证某事的律，对该列表不加前提地否证它。",
     "en": "A list can be listed once exactly where identity among its members is decided, and sums and counts once per member are then one number; a law refuting something wherever a list is listed once refutes it of the list with no premise."
@@ -222,8 +222,8 @@
     "zh": "在相似已定处，按相似计数有限框架的配置，如这里按同一计数关系项。"
   },
   "correspondence": {
-    "zh": "依 Ren 2026-10-12 的“move towards 100%”：零前提计划把每个关系项列出一次、家族不重复（Distinct；类 (b) 第 4 项）列为表示的承诺。如计数之记录对可判定性所做，这里找出该承诺是什么：在取和或计数处成员之间同一已定，一个局部条件。清点：15 个模块中 169 项声明直接使用 Distinct；30 项不需前提（6 项在 Becoming.Listing、22 项在 Becoming.ListingRefutations 作为推论证明，2 项是见证内部、列表按构造不重复的规律），33 项是按成员一次求和的局部条件，31 项是计数关系项的局部条件，9 项按出现重新奠基，其余是数、工具或见证。既有定义保持不变，证明与其已定同一的形式等价。AI 的读法：列出一次的承诺不多于此。见整合文档。",
-    "en": "Following Ren's “move towards 100%” of 12 October 2026: the zero-premise plan lists among the commitments of the representation that each relatum is listed once and families are without repetition (Distinct; class (b), item 4). As the record of counts did for decidedness, this finds what the commitment is: identity decided among the members where a sum or count is taken, a local condition. Inventory: 169 declarations in 15 modules use Distinct directly; 30 need no premise (6 proved as corollaries in Becoming.Listing, 22 in Becoming.ListingRefutations, 2 laws inside witnesses whose lists are without repetition by construction), 33 are local conditions of a sum once per member, 31 local conditions of a count of relata, 9 are re-founded by occurrence, and the rest are numbers, tools or witnesses. The existing definitions are kept and proved equivalent to their forms with decided identity. The AI's reading: listing once commits to no more than this. See the integration document."
+    "zh": "依 Ren 2026-10-12 的“move towards 100%”：零前提计划把每个关系项列出一次、家族不重复（Distinct；类 (b) 第 4 项）列为表示的承诺。如计数之记录对可判定性所做，这里找出该承诺是什么：在取和或计数处成员之间同一已定，一个局部条件。清点：15 个模块中 169 项声明直接使用 Distinct；30 项不需前提（6 项在 Becoming.Listing、22 项在 Becoming.ListingRefutations 作为推论证明，2 项是见证内部、列表按构造不重复的规律），33 项是按成员一次求和的局部条件，31 项是计数关系项的局部条件，9 项按出现重新奠基，其余是数、工具或见证。既有定义保持不变，证明与其已定同一的形式等价。此处的读法：列出一次的承诺不多于此。见整合文档。",
+    "en": "Following Ren's “move towards 100%” of 12 October 2026: the zero-premise plan lists among the commitments of the representation that each relatum is listed once and families are without repetition (Distinct; class (b), item 4). As the record of counts did for decidedness, this finds what the commitment is: identity decided among the members where a sum or count is taken, a local condition. Inventory: 169 declarations in 15 modules use Distinct directly; 30 need no premise (6 proved as corollaries in Becoming.Listing, 22 in Becoming.ListingRefutations, 2 laws inside witnesses whose lists are without repetition by construction), 33 are local conditions of a sum once per member, 31 local conditions of a count of relata, 9 are re-founded by occurrence, and the rest are numbers, tools or witnesses. The existing definitions are kept and proved equivalent to their forms with decided identity. The proposed reading: listing once commits to no more than this. See the integration document."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Listing.lean",
   "aliases": [

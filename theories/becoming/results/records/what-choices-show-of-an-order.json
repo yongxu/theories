@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-04T20:05:01+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Strict choices come from some strict order exactly where nothing they show returns; then the positive comparisons every such order shares are exactly the reach of the relation they show, and beyond that reach no comparison is forced.",
     "zh": "严择出于某一严序，恰当其所示无返；其时每一此序所共有之正比较，恰为其所示之关系之及；及之外，无比较为所迫。"
@@ -187,8 +187,8 @@
     "zh": "可实现之类：训练装入一搜之任一序；预测、选择、修订与干预之有限机制，内对齐与协助于其上陈述（RF 第二轮）；择者之对应之冻结检验之运行，即择者依一严序以严胜而择（TR1）；人之审查。"
   },
   "correspondence": {
-    "en": "Rationalizing strict choices by a strict partial order, through the least transitive relation holding what they show, is close to Richter's theorem (1966) without completeness: a strict partial order, not a complete preference, so no extension principle (Szpilrajn 1930) is needed; it is not Afriat's theorem (1967), which concerns expenditure data and utility. AI reading: read with training, where the training restricts the orders no further, comparisons beyond the shown reach stay open, goal misgeneralization located exactly as a possibility, not shown (Langosco and others 2022; Shah and others 2022), and inner alignment (Hubinger and others 2019) for searches by an order; the kernel on a law's own courses is what training installs. Read with a helper, what strict choices alone fix of an order: maximal choices force none, the order form of the degenerate reward (Ng and Russell 2000); that behaviour fixes a planner and a reward together only under assumptions on the planner (Armstrong and Mindermann 2018) lies outside: the law assumes strict dominance at the occasions shown and does not represent how choices are computed. These are readings, not containments.",
-    "zh": "以所示者之最小传递关系由严偏序合理化严择，近于 Richter 定理（1966）而无完备：为严偏序而非完备之偏好，故无需扩张之原理（Szpilrajn 1930）；非 Afriat 定理（1967），彼关支出资料与效用。AI 解读：与训练并读，训练于序不另加限，则所示之及外之比较仍开：目标误泛化为确定其处之可能，非所示（Langosco 等 2022；Shah 等 2022），内对齐（Hubinger 等 2019）为依序之搜；律自行之迹上之核为训练所装者。与助者并读，为唯严择于序所定者：极大之择不迫任何比较，为退化报酬之序形（Ng 与 Russell 2000）；行为唯于择者之设下方合定择者与报酬（Armstrong 与 Mindermann 2018），在外：此律设所择于所示之时严胜，未表择之所算。皆为读，非包含。"
+    "en": "Rationalizing strict choices by a strict partial order, through the least transitive relation holding what they show, is close to Richter's theorem (1966) without completeness: a strict partial order, not a complete preference, so no extension principle (Szpilrajn 1930) is needed; it is not Afriat's theorem (1967), which concerns expenditure data and utility. Interpretation: read with training, where the training restricts the orders no further, comparisons beyond the shown reach stay open, goal misgeneralization located exactly as a possibility, not shown (Langosco and others 2022; Shah and others 2022), and inner alignment (Hubinger and others 2019) for searches by an order; the kernel on a law's own courses is what training installs. Read with a helper, what strict choices alone fix of an order: maximal choices force none, the order form of the degenerate reward (Ng and Russell 2000); that behaviour fixes a planner and a reward together only under assumptions on the planner (Armstrong and Mindermann 2018) lies outside: the law assumes strict dominance at the occasions shown and does not represent how choices are computed. These are readings, not containments.",
+    "zh": "以所示者之最小传递关系由严偏序合理化严择，近于 Richter 定理（1966）而无完备：为严偏序而非完备之偏好，故无需扩张之原理（Szpilrajn 1930）；非 Afriat 定理（1967），彼关支出资料与效用。解读：与训练并读，训练于序不另加限，则所示之及外之比较仍开：目标误泛化为确定其处之可能，非所示（Langosco 等 2022；Shah 等 2022），内对齐（Hubinger 等 2019）为依序之搜；律自行之迹上之核为训练所装者。与助者并读，为唯严择于序所定者：极大之择不迫任何比较，为退化报酬之序形（Ng 与 Russell 2000）；行为唯于择者之设下方合定择者与报酬（Armstrong 与 Mindermann 2018），在外：此律设所择于所示之时严胜，未表择之所算。皆为读，非包含。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ShownOrder.lean",
   "aliases": [
@@ -215,8 +215,8 @@
     {
       "id": "what-training-installs",
       "detail": {
-        "en": "AI reading, with training: where a trained law chooses strictly by a strict order and the training reads only its choices and restricts the orders no further, the comparisons every according order shares are the shown reach; a narrower class can fix more; what a training installs is not established.",
-        "zh": "AI 解读，与训练并读：已训之律依一严序严择，而训练唯读其择、于序不另加限，则每一相合之序所共有之比较为所示之及；较窄之类可定更多；训练所装者未立。"
+        "en": "Interpretation, with training: where a trained law chooses strictly by a strict order and the training reads only its choices and restricts the orders no further, the comparisons every according order shares are the shown reach; a narrower class can fix more; what a training installs is not established.",
+        "zh": "解读，与训练并读：已训之律依一严序严择，而训练唯读其择、于序不另加限，则每一相合之序所共有之比较为所示之及；较窄之类可定更多；训练所装者未立。"
       }
     },
     {
@@ -322,7 +322,7 @@
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",
       "role": "statement",
-      "sha256": "b1072a44ae2f14bd2428d932c4134be6d46f990f98f5c8ab444190ebbf528eaf"
+      "sha256": "794a09a293902e3a8cfc8b15f9606832ebc545acada1522465e0ff1ce4881b76"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

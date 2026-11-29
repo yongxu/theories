@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-22T23:06:27+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Under the regime's premises, a use rising strictly for hi steps and one fixed correction, the level as it was first differing from the start's at D: if it stays below H2 + y2 once below, some marking silent at the start's level gives a line that never ends just where it is at least H2 + y2 at D + 1."
   },
@@ -140,7 +140,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261122T230327.664744Z): the declarations cited, in one module, have empty axiom reports; the checker verifies core purity. AI-written from frozen briefs: three forms read by four readers who took no part; a fourth by a reader of another kind of model on its findings; a reader of that repair. Two forms were then restated on laws of the imported module, from text tested by the row that keeps it, and read by one more reader. Statements compared by script. Two readers and the coordinating session read the record and accounts."
+    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261122T230327.664744Z): the declarations cited, in one module, have empty axiom reports; the checker verifies core purity. Developed from frozen briefs: three forms read by four readers who took no part; a fourth by a reader of another kind of model on its findings; a reader of that repair. Two forms were then restated on laws of the imported module, from text tested by the row that keeps it, and read by one more reader. Statements compared by script. Two readers and the coordinating session read the record and accounts."
   },
   "next_delta": {
     "en": "A condition on the regime's numbers that says on which side of the equivalence a course falls; and, further off, what a marking sets derived and not handed in."

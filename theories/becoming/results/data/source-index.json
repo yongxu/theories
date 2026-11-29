@@ -2718,6 +2718,7 @@
         "experiments/history/README-2026-10-07.md",
         "experiments/integrated-correction/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
+        "experiments/learned-claim-agents/PROTOCOL.md",
         "experiments/learned-claim-agents/README.md",
         "experiments/margin-measured/README.md",
         "experiments/market-generativity/README.md",
@@ -5641,7 +5642,10 @@
       "title": "The Shared Encounter: Can Two Different Perspectives Create New Capacity for Both—and Turn in Time?",
       "local_links": [
         "THEWAY.md",
-        "experiments/shared-encounter/lean/Becoming/SharedEncounter.lean"
+        "experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean",
+        "experiments/shared-encounter/lean/Becoming/SharedEncounter.lean",
+        "experiments/shared-encounter/matched-handoff-verification.json",
+        "experiments/wenli-reading-transfer/TwoRoundGrid.lean"
       ]
     },
     "experiments/shared-grammar-coordination/README.md": {
@@ -6274,7 +6278,12 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean",
+        "experiments/limited-sensor-oversight/README.md",
+        "experiments/limited-sensor-oversight/multirun/README.md",
         "experiments/neural-alignment-stress-lab/RESULTS.md",
+        "experiments/real-pipeline-audit/learned-receiver/PROTOCOL.md",
+        "experiments/real-pipeline-audit/learned-receiver/RESULTS.md",
+        "experiments/real-pipeline-audit/learned-receiver/score.py",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/CANONICAL-MAP.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.md",
@@ -6334,7 +6343,12 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean",
+        "experiments/limited-sensor-oversight/README.md",
+        "experiments/limited-sensor-oversight/multirun/README.md",
         "experiments/neural-alignment-stress-lab/RESULTS.md",
+        "experiments/real-pipeline-audit/learned-receiver/PROTOCOL.md",
+        "experiments/real-pipeline-audit/learned-receiver/RESULTS.md",
+        "experiments/real-pipeline-audit/learned-receiver/score.py",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/CANONICAL-MAP.md",
         "theories/becoming/CANONICAL-MAP.zh.md",
@@ -6531,7 +6545,6 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",
         "experiments/neural-alignment-stress-lab/RESULTS.md",
-        "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/CANONICAL-MAP.md",
         "theories/becoming/CANONICAL-MAP.zh.md",
@@ -6545,7 +6558,6 @@
     "theories/becoming/KERNEL.md": {
       "title": "Formal Mathematical Kernel: Minimal Dual Core & Constructive Synthesis",
       "local_links": [
-        "AGENTS.md",
         "README.md",
         "TESTS.md",
         "THEWAY.md",
@@ -6584,7 +6596,6 @@
     "theories/becoming/KERNEL.zh.md": {
       "title": "形式数学最小核：最小双核与建设性综合层",
       "local_links": [
-        "AGENTS.md",
         "README.zh.md",
         "TESTS.zh.md",
         "THEWAY.md",
@@ -10898,12 +10909,13 @@
       ]
     },
     "theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md": {
-      "title": "Alignment Review Addendum: 23–25 November 2026 (AI-Written)",
+      "title": "Alignment review addendum, 23–25 November 2026",
       "local_links": [
         "AGENTS.md",
         "RESULTS.md",
         "TESTS.md",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/review-packet/FREEZE-STEPS.md",
         "experiments/evidence-replay/README.md",
         "experiments/evidence-replay/RESULTS.md",
         "experiments/evidence-replay/test_replay_suite.py",

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-10-28T11:35:45+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Interaction alone relates through a condition: one event draws on it and the other depends on it at a positive level. Adjoining an idle condition changes no connection, and connection is made by living use.",
     "zh": "只有交互经由条件相关：一个事件汲取该条件，另一个以正水平依存于它。加入惰性条件不改变连通，连通由活的使用造成。"
@@ -214,8 +214,8 @@
     "zh": "排定时间、对效果敏感的交互（汲取不晚于依存，且水平随汲取而异）及其连通类，在它之下一次使用不再使每个网连通；对整段读法陈述同一关系；在关系层读法上也排除惰性条件，那里的 related 同样可以不经使用而连通。"
   },
   "correspondence": {
-    "zh": "纪律是公开的对应选择，不是展开的推论。交互是结构上的共现：一方汲取、另一方以正水平依存于同一个能使之落空的条件，在任何步上；它还不是“一方的汲取落在另一方的支持上”，那需要排定时间、对效果敏感的版本，开放。共同依存，即两个形成依存于同一条件，是纪律所省略的关系（经由共同条件的共同构成），不是没有关系；Shared 显示省略它所失去的，应用若要把它算作关系，须写出它。纪律排除的是结构上不能承载交互的条件，不是虚假的汲取或依存声明：一个被更新、人人以正水平依存、被一个活的事件使用一次的条件，在网上与真实的共同条件（例如人人呼吸的空气）无法区分，它给出的连通是一个须由应用检验的事实主张。共同参与这一读法及其后果（惰性条件给出的连通）仍并存于核心上；保留的读法是交互（AI 的读法，交托的选择 D10）。",
-    "en": "The discipline is a disclosed correspondence choice, not a consequence of the unfolding. Interaction is a structural coincidence: one draws on, and the other depends at a positive level on, one condition that can fail it, at any steps. It is not yet one formation's drawing bearing on another's support; that needs an ordered, effect-sensitive version, which is open. Co-dependence, two formations depending on one condition, is a relation the discipline omits (co-constitution through a common condition), not an absence of relation; Shared exhibits what omitting it loses, and an application that counts it must write it out. The discipline excludes conditions that structurally cannot carry interaction, not false claims of drawing or dependence: a renewed condition on which every formation depends at a positive level, used once by a living event, is indistinguishable on the web from a genuine common condition (say, the air everyone breathes), and the connection it gives is a factual claim that application must check. Co-participation and its consequence, connection by an inert condition, stay on the core beside it; interaction is the reading kept (an AI reading, delegated choice D10)."
+    "zh": "纪律是公开的对应选择，不是展开的推论。交互是结构上的共现：一方汲取、另一方以正水平依存于同一个能使之落空的条件，在任何步上；它还不是“一方的汲取落在另一方的支持上”，那需要排定时间、对效果敏感的版本，开放。共同依存，即两个形成依存于同一条件，是纪律所省略的关系（经由共同条件的共同构成），不是没有关系；Shared 显示省略它所失去的，应用若要把它算作关系，须写出它。纪律排除的是结构上不能承载交互的条件，不是虚假的汲取或依存声明：一个被更新、人人以正水平依存、被一个活的事件使用一次的条件，在网上与真实的共同条件（例如人人呼吸的空气）无法区分，它给出的连通是一个须由应用检验的事实主张。共同参与这一读法及其后果（惰性条件给出的连通）仍并存于核心上；保留的读法是交互（此处的读法，交托的选择 D10）。",
+    "en": "The discipline is a disclosed correspondence choice, not a consequence of the unfolding. Interaction is a structural coincidence: one draws on, and the other depends at a positive level on, one condition that can fail it, at any steps. It is not yet one formation's drawing bearing on another's support; that needs an ordered, effect-sensitive version, which is open. Co-dependence, two formations depending on one condition, is a relation the discipline omits (co-constitution through a common condition), not an absence of relation; Shared exhibits what omitting it loses, and an application that counts it must write it out. The discipline excludes conditions that structurally cannot carry interaction, not false claims of drawing or dependence: a renewed condition on which every formation depends at a positive level, used once by a living event, is indistinguishable on the web from a genuine common condition (say, the air everyone breathes), and the connection it gives is a factual claim that application must check. Co-participation and its consequence, connection by an inert condition, stay on the core beside it; interaction is the reading kept (an interpretation, delegated choice D10)."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Correspondence.lean",
   "aliases": [

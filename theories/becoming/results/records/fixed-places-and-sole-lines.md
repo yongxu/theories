@@ -72,7 +72,7 @@ The other rulers 王弼 names (a middle line, a line in place, a line answered a
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Continues place-relations-in-context (Y2), which listed 初上无位, the line answered by all others and 王弼's 《周易略例》 as not done, on Ren's request of 19 October 2026, “我要你把这个系统完全建立起来，要变成库的一部分，要确保它在spine上有明确的mapping”. The chapter on the 易传 maps 23 passages that cite this module: 14 agreements, 5 exact scopes and 4 divergences. Reading (the AI's, D53): the 彖 and the 象 speak of place by the second relation, and 王弼's argument for it is a law of their statements; 需's top line moves from divergence to agreement under it while the parity of six places stays as stated; 上下應之, 乘五剛 and 成卦之體，在斯一爻 read one line against all the others; 王弼's 主 is taken as that relation and his 治眾, 貴賤 and 美 diverge.
+Continues place-relations-in-context (Y2), which listed 初上无位, the line answered by all others and 王弼's 《周易略例》 as not done, on Ren's request of 19 October 2026, “我要你把这个系统完全建立起来，要变成库的一部分，要确保它在spine上有明确的mapping”. The chapter on the 易传 maps 23 passages that cite this module: 14 agreements, 5 exact scopes and 4 divergences. Reading (D53): the 彖 and the 象 speak of place by the second relation, and 王弼's argument for it is a law of their statements; 需's top line moves from divergence to agreement under it while the parity of six places stays as stated; 上下應之, 乘五剛 and 成卦之體，在斯一爻 read one line against all the others; 王弼's 主 is taken as that relation and his 治眾, 貴賤 and 美 diverge.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -153,4 +153,4 @@ Aliases: `初上无位`, `初上無位`, `初上无阴阳定位`, `辯位`, `卦
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:28:17+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

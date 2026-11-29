@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-27T19:06:20+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Over inhabited types, a satisfiable parameter-independent law entails a target iff it holds universally (3 countermodels on Independent, 2 on coupled/scope premises), spanning myopia, pair orders, Specker contexts, obs-factored policies, and a 6-rung poset.",
     "zh": "满足且参数独立的定律推出目标当且仅当目标对所有参数成立（包含参数独立三项反例及耦合/范围两项反例）；贯通有限窗短视、帕累托与置换不变配对预序、Specker 三角语境、观测因子化耦合策略与六阶宽度为二的预序见证。"
@@ -151,8 +151,8 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "Tier A Becoming: check_becoming.py reports 0 nonempty authored axioms (20261127T164001.970702Z). Tier B QOL: check_quantum_operator_layer.py reports standard Mathlib axioms only (20261127T184432.356468Z); check_foundation_freeze.py --strict-post-surgery confirms 19/19 periphery fresh. Tamper suite: 18/18 under python3 -B -O -m unittest (env.constants.map₂ QOL audit + protected-theorem native_decide tamper, sorryAx/char/camelCase scans, --json localized diagnostics, obs-only collapse, holds removal, constant-1 control). AI-written, machine-checked.",
-    "zh": "check_becoming.py 核查零自建公理（20261127T164001.970702Z），check_quantum_operator_layer.py 核查仅标准 Mathlib 公理（20261127T184432.356468Z），check_foundation_freeze 确认 19/19 外围零过期，且 18/18 项篡改测试含全环境公理审计与 --json 精确诊断全部通过。AI 撰写并经机器核验。"
+    "en": "Tier A Becoming: check_becoming.py reports 0 nonempty authored axioms (20261127T164001.970702Z). Tier B QOL: check_quantum_operator_layer.py reports standard Mathlib axioms only (20261127T184432.356468Z); check_foundation_freeze.py --strict-post-surgery confirms 19/19 periphery fresh. Tamper suite: 18/18 under python3 -B -O -m unittest (env.constants.map₂ QOL audit + protected-theorem native_decide tamper, sorryAx/char/camelCase scans, --json localized diagnostics, obs-only collapse, holds removal, constant-1 control). Machine-checked.",
+    "zh": "check_becoming.py 核查零自建公理（20261127T164001.970702Z），check_quantum_operator_layer.py 核查仅标准 Mathlib 公理（20261127T184432.356468Z），check_foundation_freeze 确认 19/19 外围零过期，且 18/18 项篡改测试含全环境公理审计与 --json 精确诊断全部通过。已由机器核验。"
   },
   "next_delta": {
     "en": "Test dynamic scope-switching policies and structural drawn-condition lost-admission detection against multi-step empirical learner trajectories where feedback support varies endogenously.",

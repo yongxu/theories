@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-21T12:45:50+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Over any amounts, a balanced, dissipated family stops changing exactly where its total stops falling, and a world rests where its census total does. A least fall in Archimedean amounts or a finite reading gives this; along an amount falling at every step a world never rests.",
     "zh": "在任何量上，平衡且被耗散的族恰在其总量停止下降之处停止变化，普查总量停止下降之处世界停息。阿基米德量中的最小下降或有限的读取给出这一点；沿着每步都下降的量，世界从不停息。"
@@ -145,8 +145,8 @@
     "zh": "所有世界的停息与量的某一性质的构造等价，或证明它需要选择；流、依存网与世界的其他规律在任何量上的形式；独立审查。"
   },
   "correspondence": {
-    "en": "Well-foundedness of a strict order, read for dissipative worlds: with dependent choice it is the absence of an infinite descending chain, constructively it is stronger (nLab, \"well-founded relation\"). Termination by a potential in a well-founded set is Floyd's (1967) method, after Turing (1949), and its completeness is the classical form of the converse here. A least fall in Archimedean amounts is the discrete case of Hölder's (1901) theorem; the layered amounts are the lexicographic order, the standard non-Archimedean example. Reading (the AI's): what the whole numbers carry in the rest family is one property of the amounts, that nothing in them falls without end.",
-    "zh": "严格序的良基性，为耗散世界而读：借助依赖选择，它就是没有无穷下降链；在构造上它更强（nLab，\"well-founded relation\"）。以良基集中的势证明终止是 Floyd（1967）的方法，在 Turing（1949）之后，其完备性是这里反面的经典形式。阿基米德量中的最小下降是 Hölder（1901）定理的离散情形；分层量是字典序，标准的非阿基米德例子。读法（AI 的）：自然数在停息族中承载的，是量的一个性质：其中没有什么无尽地下降。"
+    "en": "Well-foundedness of a strict order, read for dissipative worlds: with dependent choice it is the absence of an infinite descending chain, constructively it is stronger (nLab, \"well-founded relation\"). Termination by a potential in a well-founded set is Floyd's (1967) method, after Turing (1949), and its completeness is the classical form of the converse here. A least fall in Archimedean amounts is the discrete case of Hölder's (1901) theorem; the layered amounts are the lexicographic order, the standard non-Archimedean example. Reading: what the whole numbers carry in the rest family is one property of the amounts, that nothing in them falls without end.",
+    "zh": "严格序的良基性，为耗散世界而读：借助依赖选择，它就是没有无穷下降链；在构造上它更强（nLab，\"well-founded relation\"）。以良基集中的势证明终止是 Floyd（1967）的方法，在 Turing（1949）之后，其完备性是这里反面的经典形式。阿基米德量中的最小下降是 Hölder（1901）定理的离散情形；分层量是字典序，标准的非阿基米德例子。读法：自然数在停息族中承载的，是量的一个性质：其中没有什么无尽地下降。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InAmounts.lean",
   "aliases": [

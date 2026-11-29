@@ -573,7 +573,7 @@ def start_here_lines(records, path, homes):
     chosen = [by_id[i] for i in START_HERE if i in by_id]
     if not chosen:
         return []
-    lines = ['## Start here', '', 'Results ' + link(ONE_PAGE, path, 'the one page') + ' leans on, chosen by an AI reader: a way in, not a ranking. '
+    lines = ['## Start here', '', 'Results ' + link(ONE_PAGE, path, 'the one page') + ' leans on. '
              'Each opens with the one page\'s plain line, then its record\'s statement and how far it has been seen, in its homes\' words, and holds under the hypotheses its record states. '
              'Four of them answer, on their models, questions the work asks of any reward, judge, market or vote: what it reaches (selection through the couplings), '
              'what doing best on what it reads drains beyond it where there is room (an optimum beyond what couples in), what takers each within a renewal can '
@@ -713,7 +713,6 @@ OPEN_LEAD = {
     'not-own': (CH07, 'Neither the condition nor self-concern stands above becoming: each represents a scope or a property of an order within the account, used as a hypothesis where a theorem takes it, and whether and how formations come to hold them is the open target; the results say what follows where they are held.'),
     'crux': (CH07, 'whether all of one\'s effects are one\'s own, in the sense of whose losses count, argued for and against and not settled.'),
     'crux-laws': (CH07, 'The theorems do not answer it.'),
-    'crux-standing': (CH07, 'An AI reading throughout: argued, not proved.'),
     'c-question': (CH08, 'How scope and order form within the dynamics, as dynamics connected to the rest of the map: among them, whether and how a life forms a self-concerned order, and how far standpoints count past their own line (the step of invariance, which fixes scope); which formations come to hold such orders, and how the orders spread, lock and fare.'),
     'c-definition': (CH08, 'C\'s no-loss extension is widening by definition, so the definition carries no "better"'),
     'c-open': (CH08, 'which other scopes can count, the step of invariance among them, argued and not settled by formal work; and how a self-concerned order forms within the dynamics, not yet shown'),
@@ -748,7 +747,7 @@ def open_lead_lines(path):
     q = lambda key: OPEN_LEAD[key][1]
     return ['## The crux, and how scope and order form', '',
             f'{q("life")} {q("scope-order")} (' + link(CH07 + '#scope-and-order', path, 'chapter 7, section 4') + f'). {q("not-own")} {q("premises")}', '',  # "Neither" after the scope and the order it names
-            '- **The crux** (' + link(CH07 + '#crux', path, 'chapter 7, section 4.7') + f'; {q("crux-standing")[0].lower() + q("crux-standing")[1:-1]}). "{q("crux")}" "{q("crux-laws")}"',
+            '- **The crux** (' + link(CH07 + '#crux', path, 'chapter 7, section 4.7') + f'). "{q("crux")}" "{q("crux-laws")}"',
             f'- **How the order and the scope form.** "{q("c-question")}" (' + link(CH08 + '#open-items-ranked', path, 'method, open item 12') + f') "{q("c-definition")}" ('
             + link(CH08 + '#philosophical-warrant', path, 'method, philosophical questions') + f'). Open: "{q("c-open")}" (' + link(CH08 + '#open-items-ranked', path, 'item 12') + ').', '']
 
@@ -857,8 +856,8 @@ def dependency_lines(records, path):
     edges = [(r['id'], e['id']) for r in with_edges for e in r['dependencies']]
     ids = numbered([f'{c}--{p}' for c, p in edges])
     lines = [counts(records) + f' {len(edges)} curated edges join {len(with_edges)} results to the results they draw on.', '',
-             'Each line names a result, then, after ←, the results it draws on. A plain edge is `formal-reuse`: the consumer\'s proof uses the producer\'s theorem, as the AI-written records assign the kind; the registry checks that an interface has its fields and cites a reviewed source, and nothing checks that the Lean there uses the cited result; '
-             '*interpretive* and *application* edges are marked. Each edge has a stable anchor `consumer--producer`. The edge\'s detail, '
+             'Each line names a result and, after ←, the results it draws on. A plain edge means the result record reports that its proof uses the cited theorem (`formal-reuse`). The registry checks the interface fields and source citation. Checking reuse in the Lean proof is a separate step. '
+             'Edges marked *interpretive* or *application* give the other kinds of connection. Each edge has a stable anchor `consumer--producer`. The edge\'s detail, '
              'the producer\'s output, the consumer\'s input, the retained conditions and the connection evidence are on the consumer\'s record page, '
              'whose "Used by" line lists the reverse edges. Curated edges retain their exact interpretation; file imports can be explored with '
              '`make research-find QUERY=GenerativeCore`, and an import is not itself a proof of scientific composition.', '',
@@ -1003,11 +1002,10 @@ def render_views(records):
             unmarked = [g for g in goal_records if g.get('state') == 'unmarked']
             lines += anchor_lines('decisions-pending-ren')
             lines += [H('##', 'Beyond the readings', 'Beyond the readings'), '',
-                      'The direction is the aim the author holds and shares, argued with him where his words seem wrong. Readings are decided by argument, '
-                      'reading his words where they bear on them and asking him only where a consequential ambiguity remains, and a better argument revises them. '
-                      'Beyond the direction, what waits on him is his authorizations and releases: the goal scopes and their states, the licence, pushing to the public remote, '
-                      'who is sent what, and money or machine time for runs. The body of the opening and the curated generativity chain began as the author\'s text '
-                      'and are revised on argument, the opening\'s revisions named under its heading and the chain\'s in its maintenance record. The choice of results featured on the home page is open to revision on argument.', '']
+                      'A reading can change when a better argument accounts for the evidence. The chapters and result records give the grounds '
+                      'for each claim, including the results featured on the home page. Project decisions about scope, releases, licensing, '
+                      'external sharing and resources are recorded separately in ' + link('GOALS.md', path, 'the project goals') + ' and '
+                      + link('AGENTS.md#what-to-work-on', path, 'the project rules') + '.', '']
             lines += ['- ' + link(x['path'], path, x['label']) for x in groups['pending_ren']]
             if unmarked:
                 lines += ['- The state of each scope not yet marked: ' + ', '.join(link('GOALS.md#' + g['id'], path, en(g['title'])) for g in unmarked) + '.']

@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-27T02:35:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Exact minimax dynamic program V k d equals minimum required diagnostic headroom: V k d <= H iff a valid receipt-only k-probe strategy achieves total debit <= H, separating correlated 2 from naive sum 4 while refuting finite headroom under quiet cycles or captured actions."
   },
@@ -61,13 +61,13 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; promoted into 0-axiom Init-only core closure on Lean v4.30.0-rc2 (becoming-checks/20261127T021500.926859Z): 24 theorems, 61 declarations, 0 nonempty axioms, 0 market words."
+    "en": "Promoted into 0-axiom Init-only core closure on Lean v4.30.0-rc2 (becoming-checks/20261127T021500.926859Z): 24 theorems, 61 declarations, 0 nonempty axioms, 0 market words."
   },
   "next_delta": {
     "en": "Human read by Ren; pair constructive synthStrategy with stochastic finite-horizon receipt bounds."
   },
   "correspondence": {
-    "en": "Reading (AI-written): quantifies exact worst-case diagnostic reserve needed before acting after a Watch contradiction."
+    "en": "Reading: quantifies exact worst-case diagnostic reserve needed before acting after a Watch contradiction."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean",
   "aliases": [

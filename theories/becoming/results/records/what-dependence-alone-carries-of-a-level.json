@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-20T21:07:37+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "At the step of the exchange, dependence alone, with activity needing support, carries of a level exactly the responses rising with it, and a fall only where some level falls; with a complement at a fixed total it carries every response.",
     "zh": "在交换之步，单凭依存（活动需要支持）承载一个水平，恰是随它升高的回应，下降只在某水平下降处；有总量固定的补时，承载每个回应。"
@@ -140,8 +140,8 @@
     "zh": "单凭依存对较早之步水平的回应；几个水平连同其补；总量随损失而变的补；独立审查。"
   },
   "correspondence": {
-    "en": "Settles, at the step of the exchange, the conjecture observation-is-a-route kept: that observation is no second relation beside dependence, obs derivable from dependence. Known mathematics read on the spine's relations: the layer cake; stack filters and threshold decomposition (Wendt, Coyle and Gallagher 1986); monotone Boolean functions and negation normal form; dual-rail logic (Qian and Winfree 2011). Reading (the AI's): observing a level is depending on it and on where its amount goes; conservation supplies the second rail in a closed pair at a fixed total.",
-    "zh": "在交换之步解决 observation-is-a-route 保留的猜想：观察不是依存之外的第二种关系，obs 可由依存推出。读于脊柱诸关系的已知数学：层饼表示；堆栈滤波与阈分解（Wendt、Coyle 与 Gallagher 1986）；单调布尔函数与否定范式；双轨逻辑（Qian 与 Winfree 2011）。读法（AI 的）：观察一个水平，就是依存于它及其量之所去；总量固定的闭合一对中，守恒供给第二条轨。"
+    "en": "Settles, at the step of the exchange, the conjecture observation-is-a-route kept: that observation is no second relation beside dependence, obs derivable from dependence. Known mathematics read on the spine's relations: the layer cake; stack filters and threshold decomposition (Wendt, Coyle and Gallagher 1986); monotone Boolean functions and negation normal form; dual-rail logic (Qian and Winfree 2011). Reading: observing a level is depending on it and on where its amount goes; conservation supplies the second rail in a closed pair at a fixed total.",
+    "zh": "在交换之步解决 observation-is-a-route 保留的猜想：观察不是依存之外的第二种关系，obs 可由依存推出。读于脊柱诸关系的已知数学：层饼表示；堆栈滤波与阈分解（Wendt、Coyle 与 Gallagher 1986）；单调布尔函数与否定范式；双轨逻辑（Qian 与 Winfree 2011）。读法：观察一个水平，就是依存于它及其量之所去；总量固定的闭合一对中，守恒供给第二条轨。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LevelCoupling.lean",
   "aliases": [

@@ -58,7 +58,7 @@ The converse of the steps between (each step on a course from the start to the r
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The four laws were listed as candidates (W1–W4) by the review of the exploratory repository 生生不息 (SSBX-REPOSITORY-REVIEW §3.3). Reading (the AI's): support and Interference.unseen bound each other from either side; an exact order regroups alternatives by how many responses a course takes, so it needs them to commute, while the cumulative orders keep the listed order; the steps between are the coupling that carries, read off the courses with no prior order of cause and effect. Classical: the support of a weighted automaton, the Chapman–Kolmogorov equation, the trim (accessible and co-accessible) part, the binomial expansion of (G + K)^n.
+The four laws were listed as candidates (W1–W4) by the review of the exploratory repository 生生不息 (SSBX-REPOSITORY-REVIEW §3.3). Reading: support and Interference.unseen bound each other from either side; an exact order regroups alternatives by how many responses a course takes, so it needs them to commute, while the cumulative orders keep the listed order; the steps between are the coupling that carries, read off the courses with no prior order of cause and effect. Classical: the support of a weighted automaton, the Chapman–Kolmogorov equation, the trim (accessible and co-accessible) part, the binomial expansion of (G + K)^n.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -115,4 +115,4 @@ Aliases: `sums over histories by support, horizon and exact order`, `历史之�
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

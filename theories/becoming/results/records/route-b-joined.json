@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-11-09T18:04:40+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "At formations returning along affecting, each under its least class, the de se condition is exactly mutual dependence; they count nothing beyond their coupling closures; orders persisting choices allow meet C on listed paths met; under activity, support and descent, the course taken is never listed.",
     "zh": "于沿影响其举回返之形成处，各在其最细类下，从己之延续条件恰为相互依赖；其耦合闭包外者从它们无意义；存续之择所容之序，于同遇之列出路径上给出 C 之所求；在活动、支撑与传承之下，所取之程从不被列出。"
@@ -181,16 +181,16 @@
     "discrete-steps"
   ],
   "validation_scope": {
-    "en": "Pure core, axiom report empty; a leaf composing the four pieces and the general laws moved below them. Near-definitional: it adopts own closure as significance and composes the connection and survivor results; with significance free no statement reading only the dynamics entails the condition, and that theorem does not limit other accounts of how significance forms within the dynamics. Each law is a short composition; the witnesses are checked on their models. Written by an AI; a reader of another model read the statements cold against this record; no human audit.",
-    "zh": "纯核心，公理报告为空；叶模块，合四部分及移至其下之通律。近于定义：以自身闭包为意义，合连接与存续之果；意义自由时唯读动力之陈述皆不蕴含条件，此定理不限其他关于意义如何于动力中形成之说。各律皆短组合；诸例于其模型上查验。AI 所写；另一模型之读者冷读对照本记录；无人类审计。"
+    "en": "Pure core, axiom report empty; a leaf composing the four pieces and the general laws moved below them. Near-definitional: it adopts own closure as significance and composes the connection and survivor results; with significance free no statement reading only the dynamics entails the condition, and that theorem does not limit other accounts of how significance forms within the dynamics. Each law is a short composition; the witnesses are checked on their models. Written by an AI; a reader of another model read the statements cold against this record.",
+    "zh": "纯核心，公理报告为空；叶模块，合四部分及移至其下之通律。近于定义：以自身闭包为意义，合连接与存续之果；意义自由时唯读动力之陈述皆不蕴含条件，此定理不限其他关于意义如何于动力中形成之说。各律皆短组合；诸例于其模型上查验。另一模型之读者冷读对照本记录。"
   },
   "next_delta": {
     "en": "A chooser formed by the flow, not supplied, so that the order and the scope are read at one center (no theorem identifies the four pieces' centers); the join read in time, along the dated relation of the-condition-in-time; selection by share among lines carrying different readings, read off the course, where the meta-attractor can be stated.",
     "zh": "由流形成而非所给之择者，使次序与范围读于同一中心（无定理认同四部分之中心）；沿 the-condition-in-time 之带时关系按时间读此合观；携不同读法之诸系间以份额之选择，读自其程，元吸引子于彼可陈。"
   },
   "correspondence": {
-    "en": "Reading (the AI's): persisting's filter, keeping above ending, is the self-preservation half of instrumental convergence wherever a reward channel or an operator's assent is among what a line depends on; with the bound, the drain beyond what couples in, it is the pair AJ's plan names for convergence. One dynamics, named by where its closure reaches: the route shows how far self-concern reaches under an adopted marking; the ethics offered asks that losses count even where they do not return, and scope does not settle how counted losses are ranked or acted on.",
-    "zh": "解读（AI 的）：存续之筛，存居终上，凡奖励通道或操作者之认可在系之所依中，即工具性趋同之自保一半；与界（耦合入者外之耗取）合，即 AJ 计划为趋同所名之一对。一个动力，依其闭包所及而命名：此路示自我关切于所采之标记下所及之远；所提供之伦理要求损失即使不回返亦计入，而范围不定已计入之损失如何排序或如何应之。"
+    "en": "Reading: persisting's filter, keeping above ending, is the self-preservation half of instrumental convergence wherever a reward channel or an operator's assent is among what a line depends on; with the bound, the drain beyond what couples in, it is the pair AJ's plan names for convergence. One dynamics, named by where its closure reaches: the route shows how far self-concern reaches under an adopted marking; the ethics offered asks that losses count even where they do not return, and scope does not settle how counted losses are ranked or acted on.",
+    "zh": "解读：存续之筛，存居终上，凡奖励通道或操作者之认可在系之所依中，即工具性趋同之自保一半；与界（耦合入者外之耗取）合，即 AJ 计划为趋同所名之一对。一个动力，依其闭包所及而命名：此路示自我关切于所采之标记下所及之远；所提供之伦理要求损失即使不回返亦计入，而范围不定已计入之损失如何排序或如何应之。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FromTheDynamics.lean",
   "aliases": [
@@ -429,7 +429,7 @@
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
       "role": "statement",
-      "sha256": "9f381d24f864e340618628fb771db454693608d8b0f438ad6189829d5d75b364"
+      "sha256": "ee7b6c6c7d782bd27685b7ddfed8a9c2f26d5c9e1406e8e405bf2cd5ae4b31d1"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/j1-route-b-joined/NOTE.md",

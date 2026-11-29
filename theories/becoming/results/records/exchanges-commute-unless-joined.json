@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-14T13:00:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "两侧分开两步时，交换其次序保持平衡、耗散、体现、总量与计数，在任意次这样的交换下也如此；次序恰经共享的关系项或依存显出。",
     "en": "Where sides split two steps, swapping the exchanges keeps balance, dissipation, embodiment, totals and counts, under any number of such commutations too; the order shows through a shared relatum or a dependence."
@@ -198,8 +198,8 @@
     "en": "Unbounded reorderings and continuous-time correspondence remain open; the least footprint is in least-footprint-where-idleness-decided."
   },
   "correspondence": {
-    "zh": "读法（AI 的，依 Ren 的交托采用）：在次序之内，显出的是经关系项或依存相连的交换的次序；两者都不相连的交换可以任意次序取。于是规律所需的次序会是交换的偏序而不是步的序列；使之精确的逆方向见 order-of-exchanges-is-the-invariant。",
-    "en": "Reading (the AI's, adopted on Ren's delegation): within the order, what shows is the order of exchanges joined through a relatum or a dependence; exchanges joined by neither may be taken in either order. The order the laws need would then be a partial order of exchanges, not a sequence of steps; the converse that makes this exact is in order-of-exchanges-is-the-invariant."
+    "zh": "读法（依 Ren 的交托采用）：在次序之内，显出的是经关系项或依存相连的交换的次序；两者都不相连的交换可以任意次序取。于是规律所需的次序会是交换的偏序而不是步的序列；使之精确的逆方向见 order-of-exchanges-is-the-invariant。",
+    "en": "Reading (adopted on Ren's delegation): within the order, what shows is the order of exchanges joined through a relatum or a dependence; exchanges joined by neither may be taken in either order. The order the laws need would then be a partial order of exchanges, not a sequence of steps; the converse that makes this exact is in order-of-exchanges-is-the-invariant."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reordering.lean",
   "aliases": [

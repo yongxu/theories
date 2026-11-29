@@ -54,7 +54,7 @@ The other laws of flows, webs and worlds over any amounts where a law needs more
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Termination of a finite-state system under a potential that never rises and falls strictly at every change: a ranking function on a finite state space (Floyd 1967), the discrete LaSalle principle with a Lyapunov function (LaSalle 1976; Mei and Bullo 2017, arXiv 1710.03710), the potential arguments for chip-firing termination (Björner, Lovász and Shor 1991). The dense counterexample is a discrete Zeno behaviour: infinitely many switches with summable losses. Physically: a dissipative system with finitely many distinguishable states at the resolution its total is read stops changing; one whose losses shrink without floor and whose states are ever finer distinctions need not. Reading (the AI's): the rest theorem needs whole numbers only where its total is read off configurations no list holds.
+Termination of a finite-state system under a potential that never rises and falls strictly at every change: a ranking function on a finite state space (Floyd 1967), the discrete LaSalle principle with a Lyapunov function (LaSalle 1976; Mei and Bullo 2017, arXiv 1710.03710), the potential arguments for chip-firing termination (Björner, Lovász and Shor 1991). The dense counterexample is a discrete Zeno behaviour: infinitely many switches with summable losses. Physically: a dissipative system with finitely many distinguishable states at the resolution its total is read stops changing; one whose losses shrink without floor and whose states are ever finer distinctions need not. Reading: the rest theorem needs whole numbers only where its total is read off configurations no list holds.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -98,4 +98,4 @@ Aliases: `rest theorem in any amounts`, `任何量中的停息定理`, `world in
 
 </details>
 
-Documentary review UTC: `2026-10-21T12:45:50+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

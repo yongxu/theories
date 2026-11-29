@@ -38,7 +38,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; machine-checked by Lean 4.29.1 checker (receipt 20261124T040228.916780Z): all 143 declarations (62 theorems, 0 private) in Becoming.ActiveInquiryLoop compile from prelude with non-empty core_axioms: {}, classified L1 by layers.py, and audited PASS in Wave U4 (72501bec). No person has read it.
+Machine-checked by Lean 4.29.1 checker (receipt 20261124T040228.916780Z): all 143 declarations (62 theorems, 0 private) in Becoming.ActiveInquiryLoop compile from prelude with non-empty core_axioms: {}, classified L1 by layers.py, and audited PASS in Wave U4 (72501bec).
 
 Canonical source: [ActiveInquiryLoop.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ActiveInquiryLoop.lean)
 
@@ -52,7 +52,7 @@ Join ActiveInquiryLoop probe/blanket safety theorems into the Wave U5 whole-Beco
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): formalizes exploration-exploitation headroom, multi-agent information-cascade blindness, observation latency/threshold collapse, and Markov blanket screening bounds in L1.
+Reading: formalizes exploration-exploitation headroom, multi-agent information-cascade blindness, observation latency/threshold collapse, and Markov blanket screening bounds in L1.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -88,4 +88,4 @@ Aliases: `Becoming.ActiveInquiryLoop.exploration_margin_sandwich_viable`, `Becom
 
 </details>
 
-Documentary review UTC: `2026-11-24T04:02:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

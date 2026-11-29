@@ -67,7 +67,7 @@ The strengths an actual world reads off its course and when their loops form; ti
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren, 12 October 2026, the goal: “move towards 100%, you can spawn a few agents for help, pick the "What would move it most next" first, and don't stop until we are 100%”; Ren the same day: “there are no two realities”. This result answers the integration finding of the release-readiness review: the frontier (Propagation and the modules after it) was stated on coupling arrays and on every two balanced flows, not on the base. Readings (the AI's, taken by Ren on 18 October 2026, DELEGATED-CHOICES D43): how much difference arrives is the difference between two worlds of one law, the actual one and one an act not taken generates, not two flows supplied side by side; both are runs of the law of exchange, so the frontier's laws are laws of the one unfolding's runs; the carried amount is attained by worlds, the most that can arrive between what happens and what would have happened under the same law; where strengths are read off a world's own standing, which loops form, and when, is read off the world itself.
+Ren, 12 October 2026, the goal: “move towards 100%, you can spawn a few agents for help, pick the "What would move it most next" first, and don't stop until we are 100%”; Ren the same day: “there are no two realities”. This result answers the integration finding of the release-readiness review: the frontier (Propagation and the modules after it) was stated on coupling arrays and on every two balanced flows, not on the base. Readings (taken by Ren on 18 October 2026, DELEGATED-CHOICES D43): how much difference arrives is the difference between two worlds of one law, the actual one and one an act not taken generates, not two flows supplied side by side; both are runs of the law of exchange, so the frontier's laws are laws of the one unfolding's runs; the carried amount is attained by worlds, the most that can arrive between what happens and what would have happened under the same law; where strengths are read off a world's own standing, which loops form, and when, is read off the world itself.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -141,4 +141,4 @@ Aliases: `the difference between two acts' worlds`, `两种作为之世界的差
 
 </details>
 
-Documentary review UTC: `2026-10-16T18:25:05+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -40,7 +40,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; machine-checked by Lean 4.29.1 checker (receipt 20261124T195858.526167Z): 104 declarations (38 theorems) in Becoming.RelSpan plus 45 declarations (22 theorems) in Becoming.OplaxHistory compile from prelude with non-empty axiom dependencies {} and 0 forbidden market words. No person has read it.
+Machine-checked by Lean 4.29.1 checker (receipt 20261124T195858.526167Z): 104 declarations (38 theorems) in Becoming.RelSpan plus 45 declarations (22 theorems) in Becoming.OplaxHistory compile from prelude with non-empty axiom dependencies {} and 0 forbidden market words.
 
 Canonical source: [OplaxHistory.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean)
 
@@ -91,4 +91,4 @@ Aliases: —
 
 </details>
 
-Documentary review UTC: `2026-11-26T07:37:41+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

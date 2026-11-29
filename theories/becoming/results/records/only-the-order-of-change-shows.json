@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-28T05:45:05+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "插入空步时，关系项之相等可判定、每一步每个关系项各列一次，前提、复现以及总量与计数不变；在移动之步给定时移除世界在其上空转的空步，不需这两个条件即保持前提、总量与计数；生起与止息之计数需活动已判定；速率与储备承载多久相对于读法的单位。",
     "en": "Inserting idle steps, relata compared decidedly and listed once per step, keeps premises, recurrence, totals and counts; removing those the world idles at, moving steps given, keeps premises, totals and counts with neither; arising or ceasing counts take activity decided; rates depend on the unit."
@@ -223,8 +223,8 @@
     "zh": "证明延续条件所用的意义谓词在停顿下不变；活动可判定时推出停顿的移动之步；陈述移除空步下的复现。"
   },
   "correspondence": {
-    "en": "Following Ren's “move towards 100%” of 12 October 2026, the zero-premise plan lists a shared discrete index of steps among the commitments of the representation, to be re-founded as the starting point was. This gives the converse of Sampling's strictly increasing reading: inserting idle steps. Reading (the AI's): for the laws of one step, the totals and counts over a stretch, and recurrence, the step index carries nothing beyond the order of change; an idle step shows nothing; what is counted per step is relative to the unit of the reading, as with coarser steps.",
-    "zh": "按 Ren 2026-10-12 的“move towards 100%”：零前提计划把共享的离散步序号列为表示的承诺，像出发点那样重新奠基。这里给出 Sampling 的严格递增读法的逆：插入空步。读法（AI 的）：对一步的规律、段上的总量与计数以及复现，步序号不携带变化次序以外的东西；空步什么也不显出；每步所计的相对于读法的单位，正如较粗的步。"
+    "en": "Following Ren's “move towards 100%” of 12 October 2026, the zero-premise plan lists a shared discrete index of steps among the commitments of the representation, to be re-founded as the starting point was. This gives the converse of Sampling's strictly increasing reading: inserting idle steps. Reading: for the laws of one step, the totals and counts over a stretch, and recurrence, the step index carries nothing beyond the order of change; an idle step shows nothing; what is counted per step is relative to the unit of the reading, as with coarser steps.",
+    "zh": "按 Ren 2026-10-12 的“move towards 100%”：零前提计划把共享的离散步序号列为表示的承诺，像出发点那样重新奠基。这里给出 Sampling 的严格递增读法的逆：插入空步。读法：对一步的规律、段上的总量与计数以及复现，步序号不携带变化次序以外的东西；空步什么也不显出；每步所计的相对于读法的单位，正如较粗的步。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Stuttering.lean",
   "aliases": [

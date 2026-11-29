@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-16T18:25:05+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "到 T + 1 形成的回路，是到 T 形成的回路与经过在第 T 步作用、闭合一条链的耦合的回路；条件全部列出时，形成之前增长至多是多项式，且未必显示它何时形成；强度从进程读出时，回路的形成从展开读出。",
     "en": "The loops formed by T + 1 are those formed by T and those through a coupling acting at T that closes a chain; with every condition listed, growth before one forms is at most polynomial and need not show when it will; with strengths read off the course, formation is read off the unfolding."
@@ -180,8 +180,8 @@
     "en": "When loops of read strengths form, for every law; the runaway of the actual gap after formation (lower bounds on responses); an independent review."
   },
   "correspondence": {
-    "zh": "Ren 2026-10-16 取了 P118 第三项读法的精炼形式：“一个世界有哪些回路是其情境的一部分；回路在展开中形成与消解，定理按每步所立者取之”，并说“leave it pending until a loop-formation theorem exists”；同日说“a theorem showing how loops form within the unfolding … let's finish both”。本结果是那条定理。读法（AI 的，Ren 2026-10-16 同意；第三项于 2026-10-26 按工作板条目 DF1b 修订，因 Closing.Onset.unforeseen 是见证）：回路在展开中由闭合而形成，在某个交换开始回应它所给的条件下游的一个水平之步；强度从进程读出时回路是展开所形成的一部分；回路的形成未必能从它之前的量预见，这与 Becoming.Runaway 相遇：能承载它的是耦合入耦合本身者。回路的消解见 P120（停止的耦合）。",
-    "en": "On 16 October 2026 Ren took P118's third reading in its refined form, “which loops a world has is part of its situation; loops form and dissolve within the unfolding, and the theorems take them as they stand at each step”, and said “leave it pending until a loop-formation theorem exists”; the same day Ren asked for “a theorem showing how loops form within the unfolding … let's finish both”. This result is that theorem. Readings (the AI's, agreed by Ren on 16 October 2026; the third revised on 26 October 2026, board item DF1b, since Closing.Onset.unforeseen is a witness): loops form within the unfolding by closing, at the step some exchange comes to respond to a level downstream of the condition it gives to; with strengths read off the course the loops are part of what the unfolding forms; a loop's formation need not be foreseen from the amounts before it, which meets Becoming.Runaway: what carries it is what the couplings themselves couple into. How loops dissolve is P120's (couplings that stop)."
+    "zh": "Ren 2026-10-16 取了 P118 第三项读法的精炼形式：“一个世界有哪些回路是其情境的一部分；回路在展开中形成与消解，定理按每步所立者取之”，并说“leave it pending until a loop-formation theorem exists”；同日说“a theorem showing how loops form within the unfolding … let's finish both”。本结果是那条定理。读法（Ren 2026-10-16 同意；第三项于 2026-10-26 按工作板条目 DF1b 修订，因 Closing.Onset.unforeseen 是见证）：回路在展开中由闭合而形成，在某个交换开始回应它所给的条件下游的一个水平之步；强度从进程读出时回路是展开所形成的一部分；回路的形成未必能从它之前的量预见，这与 Becoming.Runaway 相遇：能承载它的是耦合入耦合本身者。回路的消解见 P120（停止的耦合）。",
+    "en": "On 16 October 2026 Ren took P118's third reading in its refined form, “which loops a world has is part of its situation; loops form and dissolve within the unfolding, and the theorems take them as they stand at each step”, and said “leave it pending until a loop-formation theorem exists”; the same day Ren asked for “a theorem showing how loops form within the unfolding … let's finish both”. This result is that theorem. Readings (agreed by Ren on 16 October 2026; the third revised on 26 October 2026, board item DF1b, since Closing.Onset.unforeseen is a witness): loops form within the unfolding by closing, at the step some exchange comes to respond to a level downstream of the condition it gives to; with strengths read off the course the loops are part of what the unfolding forms; a loop's formation need not be foreseen from the amounts before it, which meets Becoming.Runaway: what carries it is what the couplings themselves couple into. How loops dissolve is P120's (couplings that stop)."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Closing.lean",
   "aliases": [

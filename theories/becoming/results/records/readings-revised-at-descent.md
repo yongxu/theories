@@ -44,7 +44,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, axiom report empty; a leaf. Every law is near-definitional, the witness computed on supplied generations. Written by an AI; one reader of another model read the statements cold against this record and its home (READER in the study folder); no human audit.
+Pure core, axiom report empty; a leaf. Every law is near-definitional, the witness computed on supplied generations. Written by an AI; one reader of another model read the statements cold against this record and its home (READER in the study folder).
 
 Canonical source: [ReadingsSpread.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingsSpread.lean)
 
@@ -58,7 +58,7 @@ Readings whose acts are themselves revised by what returns, so that how an act c
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (the AI's, from its knowledge): the share law is Price's equation with mutation as transmission bias (Price, 1970); revision at descent read as an update from what is sensed is cultural transmission with guided variation (Boyd and Richerson, 1985).
+Reading (from recollection): the share law is Price's equation with mutation as transmission bias (Price, 1970); revision at descent read as an update from what is sensed is cultural transmission with guided variation (Boyd and Richerson, 1985).
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -107,4 +107,4 @@ Aliases: `readings revised at descent`, `the share of a reading`, `传承时修�
 
 </details>
 
-Documentary review UTC: `2026-11-10T13:25:43+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

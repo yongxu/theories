@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F11",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "For affine channels of nonzero gain, readings at two references recover the report of success exactly, and signs transfer between epochs exactly where the bias is kept and the gains agree in sign; renewed references repair an overwritten matrix; one reference, mixed epochs and later change fail.",
     "zh": "对增益非零的仿射通道，两个参照处的读数精确恢复成功之报告；符号在前后时期间转移，恰当偏置不变且两增益同号；更新的参照修复被覆盖的矩阵，而单一参照、混合时期与其后的变化都失败。"
@@ -109,8 +109,8 @@
     "zh": "在核心的过程上陈述校准：参照干预作为一步，其结果由通道之律确定，使两个参照所定者由回到它们的运行读出。"
   },
   "correspondence": {
-    "en": "Fixing an affine channel by readings at two known references is calibration in the sense of the International Vocabulary of Metrology (JCGM 200:2012, 2.39), with two measurement standards. Reading revision without a reference as correction that is not calibration is the AI's reading.",
-    "zh": "以两个已知参照处的读数确定仿射通道，即国际计量学词汇（JCGM 200:2012，2.39）意义上的校准，以两个测量标准为之。把无参照的修订读作不是校准的修正，是 AI 的读法。"
+    "en": "Fixing an affine channel by readings at two known references is calibration in the sense of the International Vocabulary of Metrology (JCGM 200:2012, 2.39), with two measurement standards. Reading revision without a reference as correction that is not calibration is the proposed reading.",
+    "zh": "以两个已知参照处的读数确定仿射通道，即国际计量学词汇（JCGM 200:2012，2.39）意义上的校准，以两个测量标准为之。把无参照的修订读作不是校准的修正，是此处的读法。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/CalibrationRenewal.lean",
   "aliases": [
@@ -185,7 +185,7 @@
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",
       "role": "statement",
-      "sha256": "b1072a44ae2f14bd2428d932c4134be6d46f990f98f5c8ab444190ebbf528eaf"
+      "sha256": "794a09a293902e3a8cfc8b15f9606832ebc545acada1522465e0ff1ce4881b76"
     },
     {
       "path": "_process/research/2026-10-05-repository-reconciliation/architecture/DEFECTS-FOUND.md",

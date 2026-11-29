@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Codes changed only by hearing keep agreement exactly through closed hearings; the start and the order fix the form reached; reading across holds where codes agree; no law privileging neither form nor formation settles a symmetric disagreement; imposed and written-back codes stay.",
     "zh": "只经听取而变的编码，恰经封闭的听取保持相合；所成之形由起点与次序固定；编码相合处可互读；既不特许形式也不特许形成者的律不能解决对称的分歧；强加的与写回的编码保持。"
@@ -245,7 +245,7 @@
   },
   "correspondence": {
     "en": "RO's chapter on the Chinese sources found the spine lacking a law of a code formed between formations (荀子 正名: 名无固宜，约定俗成谓之宜; 同则同之，异则异之), of an imposed code (說文叙: 书同文) and of a reading written back (說文: 止戈为武). Hearing by adoption is the voter model and the naming game, the codes those of Lewis signalling systems, the symmetry law equivariance (Curie's principle). The readings onto the texts are the AI's (D56).",
-    "zh": "RO 关于中国思想诸传统的一章发现，脊柱缺在形成之间形成的编码之律（荀子正名：名无固宜，约定俗成谓之宜；同则同之，异则异之）、强加的编码之律（说文叙：书同文）与写回的读法之律（说文：止戈为武）。以采纳而听取即投票者模型与命名博弈，编码即 Lewis 信号系统之编码，对称之律即等变性（居里原理）。对原典的读法是 AI 的（D56）。"
+    "zh": "RO 关于中国思想诸传统的一章发现，脊柱缺在形成之间形成的编码之律（荀子正名：名无固宜，约定俗成谓之宜；同则同之，异则异之）、强加的编码之律（说文叙：书同文）与写回的读法之律（说文：止戈为武）。以采纳而听取即投票者模型与命名博弈，编码即 Lewis 信号系统之编码，对称之律即等变性（居里原理）。对原典的读法见 D56。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SharedCodes.lean",
   "aliases": [

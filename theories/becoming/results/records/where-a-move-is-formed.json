@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-16T18:25:05+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "在整体之内形成的一个动作耦合部分与其余：它是部分的恰当它是部分的策略，是其余的亦然，两者都是只在它处处相同时；每个运行都是一个整体中部分的进程，其余形成其动作；一段进程只在某个配置复现而动作不同之处固定动作是谁的。",
     "en": "One move formed in a whole couples a part and the rest: it is the part's exactly where it is the part's policy, the rest's likewise, both only if constant; every run is a part's course whose moves a rest forms; a course fixes whose move it is only where a configuration recurs with the move varied."
@@ -212,8 +212,8 @@
     "en": "The part's share of a move stated on this record's runs; the counterfactual's act read through the part's own couplings; what forms the successor of a law that is not determined; continuous time; an independent review."
   },
   "correspondence": {
-    "zh": "Ren 2026-10-12 对律与历史是同一展开的两种读法：“yes, i do agree with your reading, there are no two realities”；2026-10-14 对从关系开始的重建：“please, finish all”。本结果回答 process-and-frame-as-readings 与 counterfactual-is-the-course 的 next_delta：动作何时在展开之内形成（总可如此读，其余形成它），何时是部分自己的（恰当它经部分的配置形成；一段进程只在配置复现而动作不同之处固定这一点）。读法（AI 的，依 Ren 的交托采用）：行与受是同一个动作的两面；输入是其余的配置，外来的标签是表示略去其形成的动作；动作是谁的是关于未走之进程的主张；读得越多，越多是自己的；封闭不是自己的；所做之事的新需要开放或增长。",
-    "en": "Ren, 12 October 2026, on law and history as one unfolding read two ways: “yes, i do agree with your reading, there are no two realities”; 14 October 2026, on the relation-first re-founding: “please, finish all”. This result answers the next_delta of process-and-frame-as-readings and counterfactual-is-the-course: when a move is formed within the unfolding (it can always be read so, its rest forming it) and when it is the part's own (exactly where it is formed through the part's configuration; one course fixes this only where a configuration recurs with the move varied). Readings (the AI's, adopted on Ren's delegation): acting and undergoing are one move read from its two sides; an input is the rest's configuration, and a label from outside is a move whose forming the representation leaves out; whose move it is, is a claim about courses not taken; reading more, more is one's own; closed is not own; novelty in what is done needs openness or growth."
+    "zh": "Ren 2026-10-12 对律与历史是同一展开的两种读法：“yes, i do agree with your reading, there are no two realities”；2026-10-14 对从关系开始的重建：“please, finish all”。本结果回答 process-and-frame-as-readings 与 counterfactual-is-the-course 的 next_delta：动作何时在展开之内形成（总可如此读，其余形成它），何时是部分自己的（恰当它经部分的配置形成；一段进程只在配置复现而动作不同之处固定这一点）。读法（依 Ren 的交托采用）：行与受是同一个动作的两面；输入是其余的配置，外来的标签是表示略去其形成的动作；动作是谁的是关于未走之进程的主张；读得越多，越多是自己的；封闭不是自己的；所做之事的新需要开放或增长。",
+    "en": "Ren, 12 October 2026, on law and history as one unfolding read two ways: “yes, i do agree with your reading, there are no two realities”; 14 October 2026, on the relation-first re-founding: “please, finish all”. This result answers the next_delta of process-and-frame-as-readings and counterfactual-is-the-course: when a move is formed within the unfolding (it can always be read so, its rest forming it) and when it is the part's own (exactly where it is formed through the part's configuration; one course fixes this only where a configuration recurs with the move varied). Readings (adopted on Ren's delegation): acting and undergoing are one move read from its two sides; an input is the rest's configuration, and a label from outside is a move whose forming the representation leaves out; whose move it is, is a claim about courses not taken; reading more, more is one's own; closed is not own; novelty in what is done needs openness or growth."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MoveFormation.lean",
   "aliases": [

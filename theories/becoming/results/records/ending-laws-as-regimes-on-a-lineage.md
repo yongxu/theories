@@ -82,7 +82,7 @@ Whether every decider of a lineage's region is one of the three regimes, or a fu
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The stock as a horizon is the Malthusian bound of a finite closed resource read on a lineage's region: the stock sets when the regime ends the line; it does not by itself set whether a lineage can go on, both fates occurring at each positive stock. The draw on a condition given nothing is growth that at least doubles against a finite pool, lasting at most log₂ of the level plus one. The gate answers only how long the formations' end lasts: a line from before the step the excess reaches, where its reach so depends, does not continue past it whatever renews it, a sun among them, and a formation so renewed can be active again. Readings (the AI's): among these laws, what ends a lineage is a regime, not the level alone.
+The stock as a horizon is the Malthusian bound of a finite closed resource read on a lineage's region: the stock sets when the regime ends the line; it does not by itself set whether a lineage can go on, both fates occurring at each positive stock. The draw on a condition given nothing is growth that at least doubles against a finite pool, lasting at most log₂ of the level plus one. The gate answers only how long the formations' end lasts: a line from before the step the excess reaches, where its reach so depends, does not continue past it whatever renews it, a sun among them, and a formation so renewed can be active again. Readings: among these laws, what ends a lineage is a regime, not the level alone.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -124,4 +124,4 @@ Aliases: `Becoming.LineageRegimes.degeneration_of_family_excess`, `Becoming.Line
 
 </details>
 
-Documentary review UTC: `2026-11-05T20:42:24+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

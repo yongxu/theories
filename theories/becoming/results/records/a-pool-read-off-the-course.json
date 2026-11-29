@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Where the rule is read through a pool whose readers of what lies beyond the share are present only where the course leaves them, a lock read off the share is kept along every stretch whose reading steps read as the share-readers do and whose share does not fall; closed, it stays closed.",
     "zh": "规则经一池而读、池中读份额之外者唯于进程留之处而在时，由份额而读之锁沿凡读步皆如份额读者所读、份额不降之段而保；已闭则常闭。"
@@ -104,16 +104,16 @@
     "discrete-steps"
   ],
   "validation_scope": {
-    "en": "Pure core, axiom report empty; a leaf. Short compositions of the lock laws of capture through the rule and of closed capture, near-definitional; the witnesses computed on small counts, their lasting outcomes by the laws. Written by an AI; readers of other models read it cold (READER); no human audit.",
-    "zh": "纯核心，公理报告为空；叶模块。由规则之捕获与闭合捕获之锁律短组而成，近于定义；见证于小计数上算出，其持久之果由诸律。AI 所写；他模型之读者冷读（READER）；无人类审计。"
+    "en": "Pure core, axiom report empty; a leaf. Short compositions of the lock laws of capture through the rule and of closed capture, near-definitional; the witnesses computed on small counts, their lasting outcomes by the laws. Written by an AI; readers of other models read it cold (READER).",
+    "zh": "纯核心，公理报告为空；叶模块。由规则之捕获与闭合捕获之锁律短组而成，近于定义；见证于小计数上算出，其持久之果由诸律。他模型之读者冷读（READER）。"
   },
   "next_delta": {
     "en": "The pool's presence read off lines carrying readings under selection by share, so that how many read and variation at descent, a readmission, enter.",
     "zh": "以份额之选择下携读法之诸系读池之在，使几者读与传承之变（一种复召）得入。"
   },
   "correspondence": {
-    "en": "Reading (the AI's, from its knowledge): a rule whose critics or auditors are removed by the course it favours, and then read by those who remain, as in regulatory capture once the regulated staff the regulator; for trained systems, an evaluation whose raters are drawn from the outputs it selects.",
-    "zh": "解读（AI 据其知识）：一规则之批评者或审计者为其所偏向之进程所除、而后由余者读之，如受规管者为规管者配员后之规管俘获；就训练之系统，评分者取自其所选之输出之评估。"
+    "en": "Reading (from recollection): a rule whose critics or auditors are removed by the course it favours, and then read by those who remain, as in regulatory capture once the regulated staff the regulator; for trained systems, an evaluation whose raters are drawn from the outputs it selects.",
+    "zh": "解读（凭记忆）：一规则之批评者或审计者为其所偏向之进程所除、而后由余者读之，如受规管者为规管者配员后之规管俘获；就训练之系统，评分者取自其所选之输出之评估。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolFromCourse.lean",
   "aliases": [

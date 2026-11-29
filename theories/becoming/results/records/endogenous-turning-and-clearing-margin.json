@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-23T18:12:27+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Frontier selection over marginal-yield options derives substrate overdraw; non-oracle ServiceTaskModel thresholds turn endogenously within open Clearing and OpenComposition interfaces while epistemic silence breaks turning."
   },
@@ -115,7 +115,7 @@
     "en": "Compose L1 endogenous turning into the L5 AlignmentSpine master theorem and hypothesis-dropping sharpness suite."
   },
   "correspondence": {
-    "en": "Reading (AI-written): models Goodhart-like proxy overdraw and structural turning deadlines where feedback latency must fit inside resource headroom above the no-return threshold."
+    "en": "Reading: models Goodhart-like proxy overdraw and structural turning deadlines where feedback latency must fit inside resource headroom above the no-return threshold."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousTurning.lean",
   "aliases": [

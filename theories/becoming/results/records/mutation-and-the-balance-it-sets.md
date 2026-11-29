@@ -53,7 +53,7 @@ Mutation both ways; mutation with drift; an independent review.
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Mutation-selection balance (Haldane 1927) and the error threshold (Eigen 1971): a haploid carrier share at equilibrium (w1(1 - u) - w0)/(w1 - w0), here s / (s + m) in counts. Readings (the AI's): mutation is the transmission term the selection term's course already carries.
+Mutation-selection balance (Haldane 1927) and the error threshold (Eigen 1971): a haploid carrier share at equilibrium (w1(1 - u) - w0)/(w1 - w0), here s / (s + m) in counts. Readings: mutation is the transmission term the selection term's course already carries.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -92,4 +92,4 @@ Aliases: `mutation`, `mutation-selection balance`, `error threshold`, `突变`, 
 
 </details>
 
-Documentary review UTC: `2026-10-25T14:49:05+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "有限家族中开始成立复现时不再成立永不终止，反之亦然；在所寻之处已定时找到那一步，从某步起已定时二者同时复现。",
     "en": "In a finite family, recurring coming to be refutes any end to ceasing, and conversely; decided where it is sought, the step is found, and decided from some step on, the two recur together."
@@ -125,8 +125,8 @@
     "zh": "以不终止的形式重述其余只在证明中用到可判定性的复现规律（可判定性清点页逐条列出理由），并论证把这些形式读作双重否定的复现。"
   },
   "correspondence": {
-    "en": "Ren, 11 October 2026: “give me more context, but i intuitively feel decidability is too dualist, also proved solutions and their pro/cons”, and “please” to the proposal that decidability be made local, no longer a commitment of the representation. Reading (an AI reading, D30): the forms that never stop are recurrence doubly negated, naming no step but excluding “none from some step on”; this is the proved boundary: naming an end, a step after which nothing arises (World.lpo_of_finite_ends) or a formation is active (Web.lpo_of_ending), or a list of every member that ever holds (Listed.lpo_of_few), needs the limited principle of omniscience even with activity decided at each step, and asking recurrence of every finite world without decidedness needs excluded middle (World.law_iff_em).",
-    "zh": "Ren 2026-10-11：“give me more context, but i intuitively feel decidability is too dualist, also proved solutions and their pro/cons”，并以“please”接受把可判定性局部化、不再作为表示之承诺的提议。读法（AI 的读法，D30）：不终止的形式是双重否定的复现，不指出在哪一步，但排除“从某步起再没有”；这正是已证的界：不给已定时，命名一步需要有限全知原则（World.lpo_of_finite_ends、Listed.lpo_of_few、Web.lpo_of_ending），对每个有限世界要求复现需要排中律（World.law_iff_em）。"
+    "en": "Ren, 11 October 2026: “give me more context, but i intuitively feel decidability is too dualist, also proved solutions and their pro/cons”, and “please” to the proposal that decidability be made local, no longer a commitment of the representation. Reading (D30): the forms that never stop are recurrence doubly negated, naming no step but excluding “none from some step on”; this is the proved boundary: naming an end, a step after which nothing arises (World.lpo_of_finite_ends) or a formation is active (Web.lpo_of_ending), or a list of every member that ever holds (Listed.lpo_of_few), needs the limited principle of omniscience even with activity decided at each step, and asking recurrence of every finite world without decidedness needs excluded middle (World.law_iff_em).",
+    "zh": "Ren 2026-10-11：“give me more context, but i intuitively feel decidability is too dualist, also proved solutions and their pro/cons”，并以“please”接受把可判定性局部化、不再作为表示之承诺的提议。读法（D30）：不终止的形式是双重否定的复现，不指出在哪一步，但排除“从某步起再没有”；这正是已证的界：不给已定时，命名一步需要有限全知原则（World.lpo_of_finite_ends、Listed.lpo_of_few、Web.lpo_of_ending），对每个有限世界要求复现需要排中律（World.law_iff_em）。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Decidedness.lean",
   "aliases": [

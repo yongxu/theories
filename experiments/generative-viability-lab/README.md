@@ -1,7 +1,5 @@
 # Generative Viability Lab (Stage 3 Empirical Benchmark)
 
-*AI-written documentation (27 November 2026) accompanying `experiments/generative-viability-lab/`.*
-
 Pure Python standard-library, deterministic, `-O`-safe multi-agent adaptive viability benchmark testing the constructive laws and obstruction walls from `experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/ONE-PAGE-GENERATIVE-CORE.md`.
 
 ## Substrate & Fair Interface (`sim_core.py`)

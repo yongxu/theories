@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-03T10:27:39+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Where the carriers of a selection shape its rule, at a step the rule favours them exactly where what comes back to them alone covers its cost, whatever all receive; across a stretch the counts of steps before and with it decide; monotone in their share and covering the cost, the loop locks.",
     "zh": "选择之携带者塑其规则时，一步之内规则偏向之恰当独返于塑造者之所得覆盖其成本，与众人同得者无关；跨一段，有所返之前与之同时之步数定之；所返随份额单调且覆盖成本，则回路锁定。"
@@ -188,8 +188,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T071027.387418Z): Becoming.RuleShaping, 58 declarations, every one with an empty axiom report, all cited here. Built in one session; one independent read-only review by a separate AI agent, taken in study section 403; no person's review recorded.",
-    "zh": "Lean 4.29.1 合并检查器实查（回执 20261025T071027.387418Z）：Becoming.RuleShaping，58 项声明，公理报告皆空，本记录全引。于一会话中构建；另一 AI 代理作一次独立只读审查，见研究第 403 节；尚无人审之记录。"
+    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T071027.387418Z): Becoming.RuleShaping, 58 declarations, every one with an empty axiom report, all cited here. Built in one session; one independent read-only review by a separate AI agent, taken in study section 403.",
+    "zh": "Lean 4.29.1 合并检查器实查（回执 20261025T071027.387418Z）：Becoming.RuleShaping，58 项声明，公理报告皆空，本记录全引。于一会话中构建；另一 AI 代理作一次独立只读审查，见研究第 403 节。"
   },
   "next_delta": {
     "en": "Graded capacities; a gain growing with the number of domains captured (the ratchet); gains passing between domains; a frozen test of whether what comes back decides the direction; an independent review by a person.",

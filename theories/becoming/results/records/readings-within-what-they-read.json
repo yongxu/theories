@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-28T12:01:33+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Over inhabited types with values' equality decided, some family of readings indexed by what it reads is complete exactly where nothing differs; where a map moves every value, completing it is an unfolding incomplete at every step, not returning, held by no finite stock; the liar has no still value.",
     "zh": "在类型非空、值的相等可判定时，某个以所读者为索引的读法族恰在没有差别处完备；映射移动每个值时，补全它是每一步都不完备、从不返回、不被有限储存持有的展开；说谎者没有静值。"
@@ -156,8 +156,8 @@
     "zh": "证明把这些规律接到外围 RootCoverageBoundary 与 Learning 之对角线（没有外推在每个历程上停息）的实例定理。"
   },
   "correspondence": {
-    "zh": "按 Ren 2026-10-12 的“push the frontier, as far as possible”。外围 RootCoverageBoundary（数学抽象，CoverageBoundary.lean，导入 Std）有同一对角线的函数与谓词形式（fixed_point_of_complete、diagonal_extension_strict）；这里在核心中不用公理重述，并加上完备恰在没有差别处、补全的展开与节律。检验 Ren 的推测中“从内部”的一半：任何给定的真可以在下一步说出，不能从一个情境全部说出，限制在投影。由 revision_never_rests 读出否定的两个状态（Negation.two_states）。读法（AI 的读法）：庄子的“一与言为二，二与一为三”有 Unfolds 的回退形式；宣布进循环的自我预测没有停息的对；早先把道可道读作“说不尽”是 AI 的读法，不是 Ren 的。",
-    "en": "Following Ren's “push the frontier, as far as possible” of 12 October 2026. The periphery's RootCoverageBoundary (mathematical abstraction, CoverageBoundary.lean, importing Std) has the function and predicate forms of the same diagonal (fixed_point_of_complete, diagonal_extension_strict); here it is restated in the core with no axiom, with completeness exactly where nothing differs, the completing unfolding and the rhythm added. It tests the “from within” half of Ren's speculation: any given truth can be said at the next step, not all from one situation, and the limit is the projection's. The negation's two states are read off revision_never_rests (Negation.two_states). Readings (AI readings): Zhuangzi's 一与言为二，二与一为三 has the regress form of Unfolds; a self-prediction announced into its loop has no still right value; the earlier reading of 道可道 as “说不尽” was the AI's, not Ren's."
+    "zh": "按 Ren 2026-10-12 的“push the frontier, as far as possible”。外围 RootCoverageBoundary（数学抽象，CoverageBoundary.lean，导入 Std）有同一对角线的函数与谓词形式（fixed_point_of_complete、diagonal_extension_strict）；这里在核心中不用公理重述，并加上完备恰在没有差别处、补全的展开与节律。检验 Ren 的推测中“从内部”的一半：任何给定的真可以在下一步说出，不能从一个情境全部说出，限制在投影。由 revision_never_rests 读出否定的两个状态（Negation.two_states）。读法：庄子的“一与言为二，二与一为三”有 Unfolds 的回退形式；宣布进循环的自我预测没有停息的对；早先把道可道读作“说不尽”是此处的读法，不是 Ren 的。",
+    "en": "Following Ren's “push the frontier, as far as possible” of 12 October 2026. The periphery's RootCoverageBoundary (mathematical abstraction, CoverageBoundary.lean, importing Std) has the function and predicate forms of the same diagonal (fixed_point_of_complete, diagonal_extension_strict); here it is restated in the core with no axiom, with completeness exactly where nothing differs, the completing unfolding and the rhythm added. It tests the “from within” half of Ren's speculation: any given truth can be said at the next step, not all from one situation, and the limit is the projection's. The negation's two states are read off revision_never_rests (Negation.two_states). Readings (interpretations): Zhuangzi's 一与言为二，二与一为三 has the regress form of Unfolds; a self-prediction announced into its loop has no still right value; the earlier reading of 道可道 as “说不尽” was the AI's, not Ren's."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Diagonal.lean",
   "aliases": [

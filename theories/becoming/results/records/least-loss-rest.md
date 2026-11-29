@@ -69,7 +69,7 @@ The other laws of flows and worlds over any amounts where a law needs more than 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The outside review of 19 October 2026 (R20) and an outside reader named the rest laws' dependence on whole-number amounts as the main gap between the spine and our universe: with real-valued amounts losses can shrink geometrically. Reading (the AI's): what the whole numbers carry is a floor on the cost of each change counted, and the stock's being finitely many floors deep; where change has no floor a closed system can change ever more slightly for ever without exhausting what it has.
+The outside review of 19 October 2026 (R20) and an outside reader named the rest laws' dependence on whole-number amounts as the main gap between the spine and our universe: with real-valued amounts losses can shrink geometrically. Reading: what the whole numbers carry is a floor on the cost of each change counted, and the stock's being finitely many floors deep; where change has no floor a closed system can change ever more slightly for ever without exhausting what it has.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -136,4 +136,4 @@ Aliases: `least loss`, `最小损失`, `approach to rest`, `趋近停息`, `expo
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

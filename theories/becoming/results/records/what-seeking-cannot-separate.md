@@ -50,7 +50,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261029T164943.729811Z): all 27 declarations of Becoming.LumpedSeeking, each with an empty axiom report. Drafted by an AI agent; an independent read-only review by another AI agent (REVIEW-UE19) and a re-check (RECHECK-UE19), study section 453; no person's review recorded.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261029T164943.729811Z): all 27 declarations of Becoming.LumpedSeeking, each with an empty axiom report. Drafted by an AI agent; an independent read-only review by another AI agent (REVIEW-UE19) and a re-check (RECHECK-UE19), study section 453.
 
 Canonical source: [LumpedSeeking.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LumpedSeeking.lean)
 
@@ -99,4 +99,4 @@ Aliases: `What seeking cannot separate`, `探求所不能分者`, `identificatio
 
 </details>
 
-Documentary review UTC: `2026-10-29T16:55:21+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

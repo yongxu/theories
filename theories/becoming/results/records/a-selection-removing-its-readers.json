@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-09T16:28:51+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "With the pool read off the course, selection by persistence read off it passes every course whose lines settle, one removing every line included, while read off a fixed pool it is turned by every removal; a reader whose coupling closure the alternatives agree on is kept or removed alike.",
     "zh": "池读自其程时，诸系有定处读自其池之以存续之选择不记任何移除，移去诸系亦然；读自定池则为每一移除所转；诸选项于其耦合闭包皆一致之读者两程同留或同去。"
@@ -123,16 +123,16 @@
     "discrete-steps"
   ],
   "validation_scope": {
-    "en": "Pure core, axiom report empty; a leaf. The laws are near-definitional; the reader kept alike is act_courses_unselected_throughout with a reader's standing as the selection; the witnesses have finitely many relata, their courses proved for all steps. Written by an AI; readers of two other models read it cold (READER); no human audit.",
-    "zh": "纯核心，公理报告为空；叶模块。诸律近于定义；两程无别之读者为以读者之立为选择之 act_courses_unselected_throughout；见证之关系项有限，其诸程证于每一步。AI 所写；另两模型之读者冷读（READER）；无人类审计。"
+    "en": "Pure core, axiom report empty; a leaf. The laws are near-definitional; the reader kept alike is act_courses_unselected_throughout with a reader's standing as the selection; the witnesses have finitely many relata, their courses proved for all steps. Written by an AI; readers of two other models read it cold (READER).",
+    "zh": "纯核心，公理报告为空；叶模块。诸律近于定义；两程无别之读者为以读者之立为选择之 act_courses_unselected_throughout；见证之关系项有限，其诸程证于每一步。另两模型之读者冷读（READER）。"
   },
   "next_delta": {
     "en": "Selection by share among lines carrying different readings, read off the pool the course gives and joined to RuleShaping's counts, to state the meta-attractor as a rule coming to select for control; and the same read in time.",
     "zh": "携不同读法之诸系间以份额之选择，读自程所给之池并接 RuleShaping 之计数，以述元吸引子为渐选控制之规则；并及时读之。"
   },
   "correspondence": {
-    "en": "Reading (the AI's, from its knowledge): survivorship read off the survivors is survivorship bias as a selection rule (Wald's armour problem, 1943); a regime that removes its critics and is then judged by those who remain is its institutional shape; for trained systems, an evaluation read off the outputs a policy still produces.",
-    "zh": "解读（AI 据其知识）：读自存者之存续，即作为选择规则之幸存者偏差（Wald 之装甲问题，1943）；移除其批评者、而后由余者评判之体制，为其制度之形；就训练之系统，读自策略尚产生之输出之评估。"
+    "en": "Reading (from recollection): survivorship read off the survivors is survivorship bias as a selection rule (Wald's armour problem, 1943); a regime that removes its critics and is then judged by those who remain is its institutional shape; for trained systems, an evaluation read off the outputs a policy still produces.",
+    "zh": "解读（凭记忆）：读自存者之存续，即作为选择规则之幸存者偏差（Wald 之装甲问题，1943）；移除其批评者、而后由余者评判之体制，为其制度之形；就训练之系统，读自策略尚产生之输出之评估。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingsPersist.lean",
   "aliases": [
@@ -247,7 +247,7 @@
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
       "role": "statement",
-      "sha256": "32ae6da01932c264cb8b73eadb17bddf713f7ff185d1afe00b7c4672558746f1"
+      "sha256": "ee7b6c6c7d782bd27685b7ddfed8a9c2f26d5c9e1406e8e405bf2cd5ae4b31d1"
     },
     {
       "path": "sources/15-codex-theory-conversations/2026-11-09-route-b-ethics-forms.md",

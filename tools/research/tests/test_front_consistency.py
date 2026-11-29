@@ -42,7 +42,7 @@ class FrontConsistencyTest(unittest.TestCase):
         closure, core = lean['closure_modules'], lean['core_modules']
         thms, decls = lean['theorems'], lean['declarations']
         canonical = self.pages['CANONICAL-MAP.md']
-        self.check_line(canonical, '*AI-written synthesis', f'core receipt `{utc}`')
+        self.check_line(canonical, '*Verification ledger', f'core receipt `{utc}`')
         self.check_line(canonical, '*Generated deterministically', f"receipt `{lean['receipt']}`")
         for name, prefix, qualifier in [('CANONICAL-MAP.md', '| **Core Lean Spine', 'core closure'),
                                         ('ALIGNMENT-FOUNDATION.md', '- **`0`-Axiom Core Spine', 'closure')]:

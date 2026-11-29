@@ -20,18 +20,18 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2331,
-    "distinct_byte_contents": 1944,
+    "lean_paths": 2332,
+    "distinct_byte_contents": 1945,
     "byte_identical_duplicate_groups": 121,
     "roles": {
       "audit-driver": 13,
       "development-attempt": 1138,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1154
+      "working-source": 1155
     },
-    "working_named_theorem_lemma_occurrences": 37213,
-    "working_explicit_named_declaration_occurrences": 55921,
+    "working_named_theorem_lemma_occurrences": 37221,
+    "working_explicit_named_declaration_occurrences": 55938,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 456,
@@ -42,7 +42,7 @@
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
-      "other": 52,
+      "other": 53,
       "renewal": 12,
       "shared": 66,
       "valuation": 19
@@ -22472,6 +22472,17 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean",
+      "sha256": "d53633ec5f1df9eb157cb782fa479a5ec6a28d448eb08e08a6a62884e653f42e",
+      "role": "working-source",
+      "group": "other",
+      "package_readme": "experiments/shared-encounter/README.md",
+      "direct_documentation_links_from": [
+        "experiments/shared-encounter/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/shared-encounter/lean/Becoming/SharedEncounter.lean",
       "sha256": "2002518355bb1134c088fb1c847a7d294e19647810f19217ecea835fa53c82ed",
       "role": "working-source",
@@ -26824,6 +26835,7 @@
       "group": "other",
       "package_readme": "experiments/wenli-reading-transfer/README.md",
       "direct_documentation_links_from": [
+        "experiments/shared-encounter/README.md",
         "experiments/wenli-reading-transfer/TWO-ROUND.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
@@ -530980,6 +530992,131 @@
         "def": 53,
         "inductive": 7,
         "theorem": 61
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "d53633ec5f1df9eb157cb782fa479a5ec6a28d448eb08e08a6a62884e653f42e": {
+      "byte_size": 6681,
+      "line_count": 137,
+      "imports": [
+        "Becoming.SharedEncounter",
+        "Becoming.GuardHorizon"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "Start",
+          "qualified_name_hint": "Becoming.MatchedHandoff.Start",
+          "line": 15
+        },
+        {
+          "kind": "def",
+          "name": "encounter",
+          "qualified_name_hint": "Becoming.MatchedHandoff.encounter",
+          "line": 22
+        },
+        {
+          "kind": "structure",
+          "name": "Handoff",
+          "qualified_name_hint": "Becoming.MatchedHandoff.Handoff",
+          "line": 34
+        },
+        {
+          "kind": "def",
+          "name": "firstStep",
+          "qualified_name_hint": "Becoming.MatchedHandoff.firstStep",
+          "line": 38
+        },
+        {
+          "kind": "theorem",
+          "name": "acquired",
+          "qualified_name_hint": "Becoming.MatchedHandoff.acquired",
+          "line": 42
+        },
+        {
+          "kind": "theorem",
+          "name": "first_task_matched",
+          "qualified_name_hint": "Becoming.MatchedHandoff.first_task_matched",
+          "line": 47
+        },
+        {
+          "kind": "def",
+          "name": "read",
+          "qualified_name_hint": "Becoming.MatchedHandoff.read",
+          "line": 53
+        },
+        {
+          "kind": "def",
+          "name": "eraseSample",
+          "qualified_name_hint": "Becoming.MatchedHandoff.eraseSample",
+          "line": 56
+        },
+        {
+          "kind": "structure",
+          "name": "Outcome",
+          "qualified_name_hint": "Becoming.MatchedHandoff.Outcome",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "finish",
+          "qualified_name_hint": "Becoming.MatchedHandoff.finish",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "same_command_opportunities",
+          "qualified_name_hint": "Becoming.MatchedHandoff.same_command_opportunities",
+          "line": 70
+        },
+        {
+          "kind": "def",
+          "name": "Good",
+          "qualified_name_hint": "Becoming.MatchedHandoff.Good",
+          "line": 73
+        },
+        {
+          "kind": "theorem",
+          "name": "good_iff_decoded",
+          "qualified_name_hint": "Becoming.MatchedHandoff.good_iff_decoded",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "retained_wins",
+          "qualified_name_hint": "Becoming.MatchedHandoff.retained_wins",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "erased_cannot_win",
+          "qualified_name_hint": "Becoming.MatchedHandoff.erased_cannot_win",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "matched_handoff",
+          "qualified_name_hint": "Becoming.MatchedHandoff.matched_handoff",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "silent_decoder_flip_refutes",
+          "qualified_name_hint": "Becoming.MatchedHandoff.silent_decoder_flip_refutes",
+          "line": 124
+        }
+      ],
+      "declaration_counts": {
+        "def": 6,
+        "structure": 3,
+        "theorem": 8
       },
       "textual_markers": {
         "sorry": [],

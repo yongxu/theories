@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-31T18:39:50+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Independence given the blanket is the cross form on states each listed once; positive weights with the internal moves in detailed balance, joined by moves present at every external state whose rate ratios read none, give it; circulation can lose it and need not.",
     "zh": "于每态列一次之列，予毯之独立即交叉形式；权皆正，内部诸移细致平衡，由每一外部态皆在、率比不读外部态之移相连，则予之；环流能失之，亦未必失之。"
@@ -261,16 +261,16 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Pure core, every axiom report empty (core receipt 20261031T183655.254131Z): BlanketWeights (46 theorems in 90 declarations) imports Blanket and Flow, a leaf; the witnesses evaluate by decide over full nested matches. Reviewed by other AI agents: the design (REVIEW-UE26-DESIGN, fifteen findings), the literature, the revised kit (RECHECK-UE26, twelve) and the Lean and landing texts (REVIEW-UE26-LANDING, nineteen, and its recheck, six), every finding taken; study section 484; no person's review recorded.",
-    "zh": "纯核，公理报告皆空（核心回执 20261031T183655.254131Z）：BlanketWeights 引 Blanket 与 Flow，为叶；见证以 decide 于完整之嵌套匹配求值。他 AI 代理审之：设计（REVIEW-UE26-DESIGN，十五条）、文献、修订之件（RECHECK-UE26，十二条）、Lean 与落地文本（REVIEW-UE26-LANDING，十九条，复核六条），凡所见皆取；研究第 484 节；尚无人审之记录。"
+    "en": "Pure core, every axiom report empty (core receipt 20261031T183655.254131Z): BlanketWeights (46 theorems in 90 declarations) imports Blanket and Flow, a leaf; the witnesses evaluate by decide over full nested matches. Reviewed by other AI agents: the design (REVIEW-UE26-DESIGN, fifteen findings), the literature, the revised kit (RECHECK-UE26, twelve) and the Lean and landing texts (REVIEW-UE26-LANDING, nineteen, and its recheck, six), every finding taken; study section 484.",
+    "zh": "纯核，公理报告皆空（核心回执 20261031T183655.254131Z）：BlanketWeights 引 Blanket 与 Flow，为叶；见证以 decide 于完整之嵌套匹配求值。他 AI 代理审之：设计（REVIEW-UE26-DESIGN，十五条）、文献、修订之件（RECHECK-UE26，十二条）、Lean 与落地文本（REVIEW-UE26-LANDING，十九条，复核六条），凡所见皆取；研究第 484 节。"
   },
   "next_delta": {
     "en": "Entropy production of the lag relay, joining EntropyProduction; a discrete law for footnote 13's set of internal and active states; a chain's steady weights computed from its rates; review by a person.",
     "zh": "滞后之传递之熵产生，接于 EntropyProduction；脚注 13 之内部与主动诸态之集之离散之律；自一链之率求其稳态之权；人之审查。"
   },
   "correspondence": {
-    "en": "The principle's statistical blanket (Friston 2019; Friston, Da Costa, Sajid, Heins, Ueltzhöffer, Pavliotis and Parr 2023, Physics Reports, §4): internal and external states independent given the present blanket state at a steady state. The sufficient condition is Kelly's proof that the equilibrium of a reversible spatial process is a Markov field (Kelly 1979, Theorem 9.3; Liggett 1985, §IV.2) at the internal site, with rate ratios: the closure is his condition (iii), the moves present at every external state what remains of (ii). The relay's loss: sparse coupling without the statistical blanket is known (Biehl, Pollock and Kanai 2021, Observation 1; Aguilera, Millidge, Tschantz and Buckley 2022), and the relay is a witness of it. The coupling form is the deterministic case of the time-unrolled blanket (Virgo, Rosas and Biehl 2022). AI reading: the theory's agent laws need only the coupling form; the principle's inference reading needs the statistical form, which holds under conditions each of which is known. The readings are the AI's, in development/ue26-blankets-at-a-steady-state/DESIGN.md.",
-    "zh": "原理之统计之毯（Friston 2019；Friston、Da Costa、Sajid、Heins、Ueltzhöffer、Pavliotis、Parr 2023，Physics Reports，§4）：稳态时予当下毯态内部与外部诸态独立。充分条件即 Kelly 证可逆空间过程之平衡为 Markov 场（Kelly 1979，定理 9.3；Liggett 1985，§IV.2）于内部之位、以率比而行：闭包即其条件 (iii)，每一外部态皆在之移即 (ii) 之余。传递之失：稀疏耦合而无统计之毯已知（Biehl、Pollock、Kanai 2021，观察 1；Aguilera 等 2022），传递为其见证。耦合之形即时间展开之毯之确定情形（Virgo、Rosas、Biehl 2022）。AI 之读：理论之主体之律唯需耦合之形；原理之推断之读需统计之形，其成立之条件皆已知。读法皆 AI 之读，载于 DESIGN.md。"
+    "en": "The principle's statistical blanket (Friston 2019; Friston, Da Costa, Sajid, Heins, Ueltzhöffer, Pavliotis and Parr 2023, Physics Reports, §4): internal and external states independent given the present blanket state at a steady state. The sufficient condition is Kelly's proof that the equilibrium of a reversible spatial process is a Markov field (Kelly 1979, Theorem 9.3; Liggett 1985, §IV.2) at the internal site, with rate ratios: the closure is his condition (iii), the moves present at every external state what remains of (ii). The relay's loss: sparse coupling without the statistical blanket is known (Biehl, Pollock and Kanai 2021, Observation 1; Aguilera, Millidge, Tschantz and Buckley 2022), and the relay is a witness of it. The coupling form is the deterministic case of the time-unrolled blanket (Virgo, Rosas and Biehl 2022). Interpretation: the theory's agent laws need only the coupling form; the principle's inference reading needs the statistical form, which holds under conditions each of which is known. The readings are recorded in development/ue26-blankets-at-a-steady-state/DESIGN.md.",
+    "zh": "原理之统计之毯（Friston 2019；Friston、Da Costa、Sajid、Heins、Ueltzhöffer、Pavliotis、Parr 2023，Physics Reports，§4）：稳态时予当下毯态内部与外部诸态独立。充分条件即 Kelly 证可逆空间过程之平衡为 Markov 场（Kelly 1979，定理 9.3；Liggett 1985，§IV.2）于内部之位、以率比而行：闭包即其条件 (iii)，每一外部态皆在之移即 (ii) 之余。传递之失：稀疏耦合而无统计之毯已知（Biehl、Pollock、Kanai 2021，观察 1；Aguilera 等 2022），传递为其见证。耦合之形即时间展开之毯之确定情形（Virgo、Rosas、Biehl 2022）。文本解读：理论之主体之律唯需耦合之形；原理之推断之读需统计之形，其成立之条件皆已知。读法见 DESIGN.md。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BlanketWeights.lean",
   "aliases": [
@@ -455,12 +455,12 @@
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",
       "role": "statement",
-      "sha256": "b1072a44ae2f14bd2428d932c4134be6d46f990f98f5c8ab444190ebbf528eaf"
+      "sha256": "794a09a293902e3a8cfc8b15f9606832ebc545acada1522465e0ff1ce4881b76"
     },
     {
       "path": "theories/becoming/FREE-ENERGY-PRINCIPLE.md",
       "role": "integration",
-      "sha256": "8c28fc56c0e9f37414e432d808b3e326b919aa827ce974ee5e219ca8425d2b7e"
+      "sha256": "f4b0fbaf273cf40a52f7f12e064b7fa812eba080bf7c555cf85b461f738972bb"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Population.lean",

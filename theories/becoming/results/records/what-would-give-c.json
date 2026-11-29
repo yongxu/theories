@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Beside what reads no order and holds, a premise giving C implies it. On a listing, widening is what no chooser, over every valuation, does worse from and some better from; where every item is someone's own, what every self-concerned profile not ranking it below ranks by Pareto. Each reads an order.",
     "zh": "在不读次序且成立者旁，给出 C 的前提蕴含 C。在列举上，扩大是遍及每个赋值时无选择者更差且有选择者更好之处；每项都为某立场所有时，也是每个不把扩大排在下面的自我关切剖面以帕累托关系所排者。每条路仍读次序。"
@@ -239,16 +239,16 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Pure core, axiom reports empty; a leaf. Written by an AI; AI readers, in rounds, against the Lean, findings taken or answered (READER in the study folder); no human audit. Attributions checked by an AI reader: Strotz read in the source; Foster in his working papers (OPHI WP35, WP34's abstract); Nehring and Puppe in selected pages of working paper 97-7; Kreps, Luce, Gul and Pesendorfer 2001, Schelling, Arrow and Fisher, Braess through abstracts, excerpts or others' accounts; G. Dworkin 1982 by its listing only.",
-    "zh": "纯核心，公理报告为空；叶模块。AI 所写；AI 读者分轮对照 Lean，发现已处理或作答（见目录 READER）；无人类审计。文献由 AI 读者核对：Strotz 读原文；Foster 读其工作论文（OPHI WP35、WP34 摘要）；Nehring 与 Puppe 读工作论文 97-7 的选页；Kreps、Luce、Gul 与 Pesendorfer 2001、Schelling、Arrow 与 Fisher、Braess 经摘要、摘录或他人转述；G. Dworkin 1982 仅据书目。"
+    "en": "Pure core, axiom reports empty; a leaf. Written by an AI; AI readers, in rounds, against the Lean, findings taken or answered (READER in the study folder). Attributions checked by an AI reader: Strotz read in the source; Foster in his working papers (OPHI WP35, WP34's abstract); Nehring and Puppe in selected pages of working paper 97-7; Kreps, Luce, Gul and Pesendorfer 2001, Schelling, Arrow and Fisher, Braess through abstracts, excerpts or others' accounts; G. Dworkin 1982 by its listing only.",
+    "zh": "纯核心，公理报告为空；叶模块。AI 读者分轮对照 Lean，发现已处理或作答（见目录 READER）。文献由 AI 读者核对：Strotz 读原文；Foster 读其工作论文（OPHI WP35、WP34 摘要）；Nehring 与 Puppe 读工作论文 97-7 的选页；Kreps、Luce、Gul 与 Pesendorfer 2001、Schelling、Arrow 与 Fisher、Braess 经摘要、摘录或他人转述；G. Dworkin 1982 仅据书目。"
   },
   "next_delta": {
     "en": "Several choosers compared by C on courses, joining Optimum.MutualBest, which has them on a flow, to the menu witness, to say whether it bears on C and on the drains; a chooser who learns, joined to holding for a reading; refusal at a price; people who have read it saying whether any of these premises is easier to hold than C.",
     "zh": "以 C 在进程上比较多个选择者，把流上已有的 Optimum.MutualBest 与菜单之见证相连，以判后者是否关乎 C 与汲取；会学习的选择者，与为一读而持相连；有代价的拒绝；读过的人说这些前提是否比 C 更易持守。"
   },
   "correspondence": {
-    "en": "Choosers: Foster's effective freedom (1993; 2011) with every preference admitted, set inclusion, on a list, with refusal an item in every menu; what a chooser reaches is one state's term in Kreps's (1979) representation of a preference for flexibility, which aggregates what this intersects; the range's law is Nehring and Puppe's (1999) condition for an element to add strictly, at every listed item. Another's order: the shape of Strotz's inconsistency (1955-56), a discount shifting with the date rather than tastes changing unexpectedly, and of temptation without self-control (Gul and Pesendorfer 2001); the witness has no time and does not say the two orders are one person's. Several choosers: the prisoner's dilemma read as a menu, the shape also of Braess's paradox (1968), and against the thesis G. Dworkin (1982) examines; that a chooser can gain by having fewer options is older than Schelling: Strotz has it against one's later self, by precluding future options; Schelling (1960) has it toward another, by binding oneself in a threat or a promise. Standpoints: the Pareto relation over self-concerned orders. One item at a time: an order's verdict made uniform; that an order need not tell small steps apart is the idea of Luce's semiorders (1956); the order here is one on at most three listed items and not from four (by enumeration, not in Lean), a mixed pair staying unranked however large its difference. Reading (the AI's): beside help that reads no order, \"weaker\" has other data or scope open; the range of valuations does the work positivity does.",
-    "zh": "选择者：Foster 的有效自由（1993；2011）在容纳一切偏好时的情形，即集合包含，在列表上，以拒绝为每个菜单中的一项；所及是 Kreps（1979）灵活性偏好表示中一个状态的项，Kreps 聚合这些项，此处取其交；范围之律是 Nehring 与 Puppe（1999）所述元素严格增值的条件，用于每个所列项。他者的次序：Strotz（1955-56）之不一致的形状（贴现随日期移动，非品味意外改变），亦是诱惑（Gul 与 Pesendorfer 2001）无自制情形之形；见证本身无时间，也不说两序属同一人。多个选择者：作菜单读的囚徒困境，亦是 Braess 悖论（1968）之形，并反对 G. Dworkin（1982）所考察的论点；选项更少可使一方得益早于 Schelling：Strotz（1955-56）用于对后来之己的预先承诺；Schelling（1960）用于对他方的约束，或威胁或承诺。立场：自我关切次序上的帕累托关系。一项一项：次序判定之一律；次序不必分清小步是 Luce 半序（1956）的想法；此处的次序在至多三个所列项上是半序，自四项起不是（枚举所得，未入 Lean）：混合的一对无论差多大都不排。解读（AI 的）：在不读次序的助力旁，“更弱”尚可在别的数据或范围上；赋值的范围做了正性所做的事。"
+    "en": "Choosers: Foster's effective freedom (1993; 2011) with every preference admitted, set inclusion, on a list, with refusal an item in every menu; what a chooser reaches is one state's term in Kreps's (1979) representation of a preference for flexibility, which aggregates what this intersects; the range's law is Nehring and Puppe's (1999) condition for an element to add strictly, at every listed item. Another's order: the shape of Strotz's inconsistency (1955-56), a discount shifting with the date rather than tastes changing unexpectedly, and of temptation without self-control (Gul and Pesendorfer 2001); the witness has no time and does not say the two orders are one person's. Several choosers: the prisoner's dilemma read as a menu, the shape also of Braess's paradox (1968), and against the thesis G. Dworkin (1982) examines; that a chooser can gain by having fewer options is older than Schelling: Strotz has it against one's later self, by precluding future options; Schelling (1960) has it toward another, by binding oneself in a threat or a promise. Standpoints: the Pareto relation over self-concerned orders. One item at a time: an order's verdict made uniform; that an order need not tell small steps apart is the idea of Luce's semiorders (1956); the order here is one on at most three listed items and not from four (by enumeration, not in Lean), a mixed pair staying unranked however large its difference. Reading: beside help that reads no order, \"weaker\" has other data or scope open; the range of valuations does the work positivity does.",
+    "zh": "选择者：Foster 的有效自由（1993；2011）在容纳一切偏好时的情形，即集合包含，在列表上，以拒绝为每个菜单中的一项；所及是 Kreps（1979）灵活性偏好表示中一个状态的项，Kreps 聚合这些项，此处取其交；范围之律是 Nehring 与 Puppe（1999）所述元素严格增值的条件，用于每个所列项。他者的次序：Strotz（1955-56）之不一致的形状（贴现随日期移动，非品味意外改变），亦是诱惑（Gul 与 Pesendorfer 2001）无自制情形之形；见证本身无时间，也不说两序属同一人。多个选择者：作菜单读的囚徒困境，亦是 Braess 悖论（1968）之形，并反对 G. Dworkin（1982）所考察的论点；选项更少可使一方得益早于 Schelling：Strotz（1955-56）用于对后来之己的预先承诺；Schelling（1960）用于对他方的约束，或威胁或承诺。立场：自我关切次序上的帕累托关系。一项一项：次序判定之一律；次序不必分清小步是 Luce 半序（1956）的想法；此处的次序在至多三个所列项上是半序，自四项起不是（枚举所得，未入 Lean）：混合的一对无论差多大都不排。解读：在不读次序的助力旁，“更弱”尚可在别的数据或范围上；赋值的范围做了正性所做的事。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RoutesToC.lean",
   "aliases": [
@@ -543,12 +543,12 @@
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
       "role": "statement",
-      "sha256": "32ae6da01932c264cb8b73eadb17bddf713f7ff185d1afe00b7c4672558746f1"
+      "sha256": "ee7b6c6c7d782bd27685b7ddfed8a9c2f26d5c9e1406e8e405bf2cd5ae4b31d1"
     },
     {
       "path": "theories/becoming/chapters/08-METHOD.md",
       "role": "statement",
-      "sha256": "32fe8f40a2c18e97cf3b5880bcfa75722388152e0c15d9e6723217f44ca2b3ca"
+      "sha256": "1bebb2fb468dbb5d20e5199aeea0d680ffb75dfd80fc63bf519a37d42be4ae54"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

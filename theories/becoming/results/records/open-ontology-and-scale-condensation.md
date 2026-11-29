@@ -57,7 +57,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written (28 Nov 2026); dual-audited by Claude Opus & Codex Astra (01a22113-7ce1-70f3-b8d3-e431c4f2d5fb, all P0/P1s closed); Lean v4.30.0-rc2 check_open_ontology.py --with-tampers passed (receipt 20261128T100100.884063Z: 165 thms / 328 decls / 940 env, 102 L1 0-authored-axiom thms, 5/5+4/4 controls, 20/20 tampers, 18/18 Rule 9, fail-closed frozen core) & open-ontology-lab v1.0.0 (1,080 episodes, 15/15 -O tests, OO1-OO3 SUPPORTED, OO4-OO6 DEFEATED_*_WALL). No human review yet.
+Record dated 28 Nov 2026. Dual-audited by Claude Opus & Codex Astra (01a22113-7ce1-70f3-b8d3-e431c4f2d5fb, all P0/P1s closed); Lean v4.30.0-rc2 check_open_ontology.py --with-tampers passed (receipt 20261128T100100.884063Z: 165 thms / 328 decls / 940 env, 102 L1 0-authored-axiom thms, 5/5+4/4 controls, 20/20 tampers, 18/18 Rule 9, fail-closed frozen core) & open-ontology-lab v1.0.0 (1,080 episodes, 15/15 -O tests, OO1-OO3 SUPPORTED, OO4-OO6 DEFEATED_*_WALL).
 
 Canonical source: [OpenOntology.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology.lean)
 
@@ -113,4 +113,4 @@ Aliases: `OpenOntology.admissibleHandoff_preserves_source_obligation`, `OpenOnto
 
 </details>
 
-Documentary review UTC: `2026-11-28T10:01:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

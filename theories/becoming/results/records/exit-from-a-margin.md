@@ -41,7 +41,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T163242.561061Z): Becoming.ConditionalWeights, 110 declarations, every one with an empty axiom report; this record cites 32 of them and conditioning-by-restriction the other 78; Typicality.typical_throughout in the same receipt. Built in one session; an independent read-only review by a separate AI agent with a Lean rebuild, its findings taken and the revision re-checked, in study section 412; no person's review recorded.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T163242.561061Z): Becoming.ConditionalWeights, 110 declarations, every one with an empty axiom report; this record cites 32 of them and conditioning-by-restriction the other 78; Typicality.typical_throughout in the same receipt. Built in one session; an independent read-only review by a separate AI agent with a Lean rebuild, its findings taken and the revision re-checked, in study section 412.
 
 Canonical source: [ConditionalWeights.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConditionalWeights.lean)
 
@@ -55,7 +55,7 @@ The one-sided (Cantelli) form of the bound, never above one; exits for a level w
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Kolmogorov's maximal inequality (1928), restated in counting form for a balanced walk on two values, with Chebyshev's bound (1867) its last step. Read with the free-energy principle, the bound is the unregulated case its reading of persisting is measured against: a balanced level that nothing reads leaves a margin m within n steps on at most n·p·q/m² of the weight, so leaving has surprisal at least log (m·m / (n·p·q)) where m·m exceeds n·p·q, and persisting longer needs a giving that reads the level. The record law is the independence of the steps given the weighting, read as the seen half of T6 with the weighting as its independently warranted model. The readings are the AI's, stated in development/ue2-conditional-weights/NOTE.md, with the review in REVIEW-UE2.md.
+Kolmogorov's maximal inequality (1928), restated in counting form for a balanced walk on two values, with Chebyshev's bound (1867) its last step. Read with the free-energy principle, the bound is the unregulated case its reading of persisting is measured against: a balanced level that nothing reads leaves a margin m within n steps on at most n·p·q/m² of the weight, so leaving has surprisal at least log (m·m / (n·p·q)) where m·m exceeds n·p·q, and persisting longer needs a giving that reads the level. The record law is the independence of the steps given the weighting, read as the seen half of T6 with the weighting as its independently warranted model. The readings are recorded in development/ue2-conditional-weights/NOTE.md, with the review in REVIEW-UE2.md.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -90,4 +90,4 @@ Aliases: `The exit from a margin, and what a record of the course says of it`, `
 
 </details>
 
-Documentary review UTC: `2026-10-25T16:34:54+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

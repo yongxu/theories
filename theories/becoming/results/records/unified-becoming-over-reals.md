@@ -35,7 +35,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; machine-checked by Lean 4.30.0-rc2 Mathlib checker (receipt 20261124T062021.570166Z): all 39 declarations (31 theorems, 0 private) pass under standard axioms using scoped LocalMatrixOpNorm; audited PASS in Wave U5 Commit A (6180e3f6). No person has read it.
+Machine-checked by Lean 4.30.0-rc2 Mathlib checker (receipt 20261124T062021.570166Z): all 39 declarations (31 theorems, 0 private) pass under standard axioms using scoped LocalMatrixOpNorm; audited PASS in Wave U5 Commit A (6180e3f6).
 
 Canonical source: [BecomingReals.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/BecomingReals.lean)
 
@@ -49,7 +49,7 @@ Human read by Ren; continuous-time stochastic differential and empirical neural-
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): shows the 9 real-valued periphery modules are mutually compatible inside one Mathlib Lean file without touching the 0-axiom core.
+Reading: shows the 9 real-valued periphery modules are mutually compatible inside one Mathlib Lean file without touching the 0-axiom core.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -85,4 +85,4 @@ Aliases: —
 
 </details>
 
-Documentary review UTC: `2026-11-24T06:25:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

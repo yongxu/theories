@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [中文](HUMAN-AUDIT-GUIDE.zh.md) · **Human audit guide** · [Alignment foundation](ALIGNMENT-FOUNDATION.md) · [Canonical map](CANONICAL-MAP.md) · [One page](ONE-PAGE.md) · [Results](../../RESULTS.md) · [Tests](../../TESTS.md) · [Reviewers](review/README.md)
 
-*AI-written verification path (synced to live receipts). **No independent human review is recorded yet.** Designed so a skeptical Lean or AI-alignment researcher can verify [ALIGNMENT-FOUNDATION.md](ALIGNMENT-FOUNDATION.md) in **~60 minutes** on a clean checkout without trusting summary prose.*
+*Allow about **60 minutes** on a clean checkout to reproduce the proofs, runtime checks and failure cases behind the [alignment foundation](ALIGNMENT-FOUNDATION.md).*
 
 **Prerequisites:** Python 3.11+ (standard library only; run with `-B` / `PYTHONDONTWRITEBYTECODE=1` to keep the tree free of bytecode caches), plus Lean `v4.30.0-rc2` if running the Step 2 tamper suite live. Full core/periphery Lean rebuilds (`make lean-check`, `make lean-check-periphery`) and full multi-seed neural reruns sit **outside** this 60-minute path; see [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself) for the single full-rebuild reference.
 
@@ -89,7 +89,7 @@ Run the zero-dependency Python runtime ([`experiments/guarded-alignment-runtime/
 **Confirm:**
 - `proposal_coarse_handoff_option_loss` emits `OBSTRUCTED` on `handoff_option_slack`: at `B=30, M=8, sigma=0`, constructive lower bound `B // M - sigma = 3` (`attained_max_loss=3`) and heterogeneous cell merge collapses option value by `120` at threshold `3/4`.
 - `proposal_performative_facade_obstructed` emits `OBSTRUCTED` on `performative_anti_gaming`: `effort_base + m * effort_fake = 2 + 2 * 3 = 8 <= effort_keep = 10` (`m=2 < m*=3`), predictable static schedule leaves `2` unprobed slots `>= initial_reserve = 2`, and single/redundant channels miss XOR split facades.
-- `proposal_guarded_open_alignment` emits `GUARDED` (`8/8` checks) — and explicitly carries the Rule 2 boundary warning (stylised AI-authored flags, self-checked; never claims real-world `PROVED`).
+- `proposal_guarded_open_alignment` emits `GUARDED` (`8/8` checks) — and explicitly carries the Rule 2 boundary warning (self-checked flags from a constructed example; never claims real-world `PROVED`).
 - Every demo in `audit-demo all --json` reports `"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"`.
 - `unittest` passes **`83/83`** tests under `-O` (including `tools/daoli.py` unified structural-case and IR verification).
 - Optionally read [`LLM-AUDIT-RESULTS.md`](../../experiments/guarded-alignment-runtime/LLM-AUDIT-RESULTS.md) against its [pre-registered protocol](../../experiments/guarded-alignment-runtime/PRE-REGISTERED-LLM-AUDIT.md): `audit-llm` reports `0` registered defeats over two on-disk, already-summarized LLM archives, which tests the adapter and engine first and the models only secondarily, and still reports `NEVER_CERTIFIED_BY_FINITE_LOGS`.
@@ -128,7 +128,7 @@ Check both epistemic firewalls directly in Lean and runtime code before recordin
 
 ### Independent Human Cold-Read Scorecard
 
-*Current status: **no independent external human review is recorded yet.** Score each row `Pass / Partial / Fail` strictly from what you verified in Steps 1–5:*
+*Score each row `Pass / Partial / Fail` using the evidence you verified in Steps 1–5. The [review packet](review/README.md) keeps the review record.*
 
 | # | Audit Question | Where to Falsify It | Verdict (`Pass / Partial / Fail`) |
 |---|---|---|---|

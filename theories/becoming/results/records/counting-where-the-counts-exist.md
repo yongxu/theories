@@ -55,7 +55,7 @@ Using the counted statements where the decided ones are used; the laws read on d
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The open programme of the chapter named one exception to the localized decidability: the counting laws take decidability of activity for every relatum and step, and hold for pointwise properties only. Ren, 18 October 2026: "Start R2: localize the counting laws' decidability of activity.". The counted laws remove both conditions for the laws under the premises, each selection, enclosure and finite worlds: counts are relations, as Becoming.Decidedness reads them (the AI's reading, taken by Ren on 18 October 2026, DELEGATED-CHOICES D43), so a law needs a decision only where a count exists, and the uniqueness of counts makes every property respect them. Ren, 18 October 2026: "Start R2b: restate the binding family of the counting laws over counted censuses.". The binding laws and the rest of the family follow, the same witnesses read as counts.
+The open programme of the chapter named one exception to the localized decidability: the counting laws take decidability of activity for every relatum and step, and hold for pointwise properties only. Ren, 18 October 2026: "Start R2: localize the counting laws' decidability of activity.". The counted laws remove both conditions for the laws under the premises, each selection, enclosure and finite worlds: counts are relations, as Becoming.Decidedness reads them (the proposed reading, taken by Ren on 18 October 2026, DELEGATED-CHOICES D43), so a law needs a decision only where a count exists, and the uniqueness of counts makes every property respect them. Ren, 18 October 2026: "Start R2b: restate the binding family of the counting laws over counted censuses.". The binding laws and the rest of the family follow, the same witnesses read as counts.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -106,4 +106,4 @@ Aliases: `counting where the counts exist`, `计数存在之处的计数`, `coun
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

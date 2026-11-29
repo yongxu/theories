@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F10",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "In a declared history a stronger arrangement absent at the start can form by reconfiguring an existing one; reconstruction, where it runs, rebuilds as many daughters as the actual output allows; every admitted history keeps material and total support and is no longer than its starting support.",
     "zh": "在所声明的历史中，起初不存在的更强排列可经重组既有排列而形成；重构进行时按实际产出所容许的数目重建子代；每段被允许的历史保持物质与支持总量，其长度不超过起始的可用支持。"
@@ -89,8 +89,8 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Checked by the module's checker with Lean 4.29.1 (receipt generated-selection-recurrence-verification, passed 7 October 2026, fresh temporary build, source unchanged during the check; it binds the current bytes): GeneratedSelectionRecurrence, 26 declarations audited, 15 with empty reports, its 16 theorems all cited here. The study records a review by the implementing author, no independent review; no person's review recorded.",
-    "zh": "以模块检查器与 Lean 4.29.1 检查（回执 generated-selection-recurrence-verification，2026年10月7日通过，新鲜临时构建，检查期间源码未变；绑定当前字节）：GeneratedSelectionRecurrence 审计 26 项声明，15 项报告为空，其 16 条定理此处皆引。研究记有实现者自审，无独立审查；尚无人审之记录。"
+    "en": "Checked by the module's checker with Lean 4.29.1 (receipt generated-selection-recurrence-verification, passed 7 October 2026, fresh temporary build, source unchanged during the check; it binds the current bytes): GeneratedSelectionRecurrence, 26 declarations audited, 15 with empty reports, its 16 theorems all cited here. The study records a review by the implementing author, no independent review.",
+    "zh": "以模块检查器与 Lean 4.29.1 检查（回执 generated-selection-recurrence-verification，2026年10月7日通过，新鲜临时构建，检查期间源码未变；绑定当前字节）：GeneratedSelectionRecurrence 审计 26 项声明，15 项报告为空，其 16 条定理此处皆引。研究记有实现者自审，无独立审查。"
   },
   "next_delta": {
     "en": "Derive the reconstruction recipe or the timing of reconfiguration from the history instead of supplying them, and join the recipe to the core's copying law by an instance theorem.",
@@ -98,7 +98,7 @@
   },
   "correspondence": {
     "en": "On the slice with no loose carriers the counts follow a deterministic two-type linear recurrence, a diagonal projection matrix apart from the rounding that pooled remainders bring (Caswell 2001, Matrix Population Models). Multicellular organization evolved in Chlamydomonas under predation by Paramecium (Herron et al. 2019, Scientific Reports 9:2328) motivates studying reconstruction formed in a history, without identifying the rates or recipe. Reading the reconfiguration as a change of organization rather than a mutation is the AI's.",
-    "zh": "在没有散置承载者的切片上，计数服从确定性的两类线性递推，除合并余数带来的取整外是对角投影矩阵（Caswell 2001，Matrix Population Models）。衣藻在草履虫捕食下演化出的多细胞组织（Herron 等 2019，Scientific Reports 9:2328）促使研究在历史中形成的重构，但不确定其速率或配方。把重组读作组织的改变而非突变，是 AI 的解读。"
+    "zh": "在没有散置承载者的切片上，计数服从确定性的两类线性递推，除合并余数带来的取整外是对角投影矩阵（Caswell 2001，Matrix Population Models）。衣藻在草履虫捕食下演化出的多细胞组织（Herron 等 2019，Scientific Reports 9:2328）促使研究在历史中形成的重构，但不确定其速率或配方。把重组读作组织的改变而非突变，是此处的解读。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/GeneratedSelectionRecurrence.lean",
   "aliases": [

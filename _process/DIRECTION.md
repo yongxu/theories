@@ -1,7 +1,5 @@
 # The direction
 
-*AI-written live front (upgraded 28 November 2026 to **3 Strata + 2 Firewalls + 1 Orthogonal Plane** atop the Level-1 Dual-Core convergence on Ren's authorization, [Level-1 Dual-Core & 3-Strata master plan](../sources/15-codex-theory-conversations/2026-11-28-level1-dual-core-master-plan.md) · [world position](../sources/15-codex-theory-conversations/2026-11-28-world-position-mapping-daoli-wisdom.md) · [doorplates & four faces](../sources/15-codex-theory-conversations/2026-11-28-wisdom-daoli-doorplates-and-four-faces.md), building on the 27 November reorientation, [his words](../sources/15-codex-theory-conversations/2026-11-27-true-objectives-and-front-reorientation.md); held loosely). Prior verbatim direction snapshots stand in [before 3-Strata upgrade (28 Nov four faces)](history/direction/DIRECTION-2026-11-28-four-faces.md) and [the earlier dated archive](history/direction/2026-11-15_to_2026-11-23.md). Read [AGENTS.md](../AGENTS.md) for the rules.*
-
 <a id="where-we-are-heading"></a>
 ## Where we are heading — 3 Strata + 2 Firewalls + 1 Orthogonal Plane
 
@@ -32,6 +30,10 @@ Following Ren's 27 November correction calling out the *"Three Honest Alignment 
 
 ## What we are trying next (True Priorities)
 
+Ren’s 29 November instruction appoints the Codex coordinator, establishes English as the operational language and requires six individual 9/10 decisions. The [working record](reviews/2026-11-29/COORDINATION.md) tracks the three project dimensions and independent scientist, mathematician and alignment-researcher reviews.
+
+The [working frontier plan · 前沿推进计划](FRONTIER-PLAN.md) locates the relevant proofs and experiments, identifies which questions can use them now, and names the evidence that would move each next question forward.
+
 Every milestone must advance one of the strata cleanly without blurring the two firewalls—clearing the ungameable bar (net simplification/bridge, genuinely derived constructive or compositional law, real-system friction, or human cold-read clarity):
 
 1. **Wave 4 Consolidation & Level-2 Classical Chinese Distillation (Orthogonal Plane):** Complete `WISDOM-KERNEL(.zh).md` + `wisdom-ir.json` schema-locked Firewall-2 generation, archive legacy front sprawl (`LENSES(.zh).md`, retired `daoli-translator` duplication), and distill modal-checked non-canonical Classical Chinese (`文言简铭`) strictly at Tier 3 behind Lean signatures and controlled EN/ZH.
@@ -57,3 +59,7 @@ Every milestone must advance one of the strata cleanly without blurring the two 
 - **Empirical & deep-learning transfer (Firewall 1):** How cleanly finite-support priors, star-cocoercivity, and public-monitoring hypotheses transfer to overparameterized deep RLHF learners and real-world human institutions under correlated drift and non-Markovian shocks.
 - **Equilibrium selection across Firewall 2:** `APSSelfGeneration` proves cooperative equilibria can be self-generating without a guardian at or above the patience threshold, while all-defect stays in the 2-player `k = 1` set for every allowed `δ` and coexists with cooperation at/above the threshold (`coexistence_preserves_not_entails`); what real institutional and training-loop designs steer trajectories into cooperative basins without smuggling values into dynamics.
 - **Cross-substrate universality limits:** The necessity direction of the general Barnum theorem for arbitrary mixed pairs, beyond the commuting-family construction and the verified obstruction for a faithful noncommuting qubit pair and extensions beyond finite-dimensional Type I algebras (e.g., JRS rotated Petz / Umegaki DPI once Mathlib supports Lieb/CFC).
+
+## Direction history
+
+*Revised on 28 November 2026 to **3 Strata + 2 Firewalls + 1 Orthogonal Plane**. See the [Level-1 Dual-Core & 3-Strata master plan](../sources/15-codex-theory-conversations/2026-11-28-level1-dual-core-master-plan.md) · [world position](../sources/15-codex-theory-conversations/2026-11-28-world-position-mapping-daoli-wisdom.md) · [doorplates & four faces](../sources/15-codex-theory-conversations/2026-11-28-wisdom-daoli-doorplates-and-four-faces.md), building on the 27 November reorientation, [27 November direction](../sources/15-codex-theory-conversations/2026-11-27-true-objectives-and-front-reorientation.md). Prior verbatim direction snapshots stand in [before 3-Strata upgrade (28 Nov four faces)](history/direction/DIRECTION-2026-11-28-four-faces.md) and [the earlier dated archive](history/direction/2026-11-15_to_2026-11-23.md). Read [AGENTS.md](../AGENTS.md) for the rules.*

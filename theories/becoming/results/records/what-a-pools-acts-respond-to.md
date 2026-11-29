@@ -71,7 +71,7 @@ Which law closes rather than widens a difference a pool separates (where the two
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The chapter's section 7.4 read that what any member's acts do beyond its own coupling closure couples into some member of the pool "and can be corrected there", and what-pooled-coupling-reaches left open whether a pool's selection responds to what it separates; section 7.7 listed "Coupling is not compliance". Ren, 18 October 2026: "what is the light, how can we hold the light to enlight others, and use it as an alignment for all, and what is still missing from it?" and "please make your own pareto frontier decisions, and push the frontier"; the AI chose the item. Reading (the AI's, adopted in one account with the scope of chapter section 7, DELEGATED-CHOICES D45): what a pool does is a selection through its pooled coupling, so its acts respond to nothing beyond the union of its members' coupling closures, and within it only through members that couple a difference apart; a response reaches an actor's own act only through the actor's coupling closure, the structure that closing a difference and widening it share.
+The chapter's section 7.4 read that what any member's acts do beyond its own coupling closure couples into some member of the pool "and can be corrected there", and what-pooled-coupling-reaches left open whether a pool's selection responds to what it separates; section 7.7 listed "Coupling is not compliance". Ren, 18 October 2026: "what is the light, how can we hold the light to enlight others, and use it as an alignment for all, and what is still missing from it?" and "please make your own pareto frontier decisions, and push the frontier"; the AI chose the item. Reading (adopted in one account with the scope of chapter section 7, DELEGATED-CHOICES D45): what a pool does is a selection through its pooled coupling, so its acts respond to nothing beyond the union of its members' coupling closures, and within it only through members that couple a difference apart; a response reaches an actor's own act only through the actor's coupling closure, the structure that closing a difference and widening it share.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -148,4 +148,4 @@ Aliases: `what a pool's acts respond to`, `一组的动作回应什么`, `the ga
 
 </details>
 
-Documentary review UTC: `2026-11-09T04:32:28+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

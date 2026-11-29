@@ -41,7 +41,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Checked by the drift-margins checker with Lean 4.30.0-rc2 and pinned Mathlib (receipt 20261008T114955.171898Z, six modules rebuilt against a pinned Mathlib cache, 307 audits; it binds the current bytes of all four modules): ConnectionistRecovery 29, DevelopmentalMemory 28, UpdaterConsequences 36 and DriftMargins 42 theorems, 24 cited here. Each study records a counter-review by its author, not independent; no person's review recorded.
+Checked by the drift-margins checker with Lean 4.30.0-rc2 and pinned Mathlib (receipt 20261008T114955.171898Z, six modules rebuilt against a pinned Mathlib cache, 307 audits; it binds the current bytes of all four modules): ConnectionistRecovery 29, DevelopmentalMemory 28, UpdaterConsequences 36 and DriftMargins 42 theorems, 24 cited here. Each study records a counter-review by its author, not independent.
 
 Canonical source: [ConnectionistRecovery.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/ConnectionistRecovery.lean)
 
@@ -90,4 +90,4 @@ Aliases: `The updater line: development, memory, replacement and margins of a le
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

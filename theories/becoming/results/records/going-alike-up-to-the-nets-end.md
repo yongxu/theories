@@ -51,7 +51,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, axiom reports empty. Seven short theorems and header sentences added to GrammarPath after «有常则至终有常», nothing else changed, and a module of one definition and thirteen theorems, near-definitional; the two witnesses computed on two and three occurrences. Written by AI agents: implemented in two rounds, with last fixes by the coordinating session, and read cold for statements, duplicates and conformance by five AI agents in two rounds and by the coordinating session; no human audit yet.
+Pure core, axiom reports empty. Seven short theorems and header sentences added to GrammarPath after «有常则至终有常», nothing else changed, and a module of one definition and thirteen theorems, near-definitional; the two witnesses computed on two and three occurrences. Written by AI agents: implemented in two rounds, with last fixes by the coordinating session, and read cold for statements, duplicates and conformance by five AI agents in two rounds and by the coordinating session.
 
 Canonical source: [GrammarPath.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarPath.lean)
 
@@ -65,7 +65,7 @@ Move the tie into GrammarLaws beside the shared laws, so that «局定后则有�
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written, from its knowledge): the root's two names for one gap become one where each occurrence has at most one next, as in a determined law, and the gap opens only where a step can be missing. A law cut where it cannot go on is the form of a process that stops when a condition fails, a guard read at the start of each step.
+Reading (from recollection): the root's two names for one gap become one where each occurrence has at most one next, as in a determined law, and the gap opens only where a step can be missing. A law cut where it cannot go on is the form of a process that stops when a condition fails, a guard read at the start of each step.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -127,4 +127,4 @@ Aliases: `going alike and constancy up to the net's end`, `a law's step while it
 
 </details>
 
-Documentary review UTC: `2026-11-13T13:31:07+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

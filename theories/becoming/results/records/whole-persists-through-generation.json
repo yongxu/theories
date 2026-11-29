@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-28T12:29:59+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "部分短暂，或部分终结且同时活跃的部分有限时，持续的整体需要部分不断生起。",
     "en": "Where parts are brief, or end with finitely many active at once, a persisting whole needs its parts to keep arising."
@@ -209,8 +209,8 @@
     "zh": "陈述整体的依存、汲取与侵蚀怎样由部分的关系构成（如一个汲取侵蚀成员而不侵蚀谱系，或反之），成员资格随步变化，并在耗散与数目增长（“更多”）之下读部分与整体。"
   },
   "correspondence": {
-    "en": "The fifth independent review found that a lineage and its members are two levels of one unfolding, the part–whole relation being what a single level of naming omits, and wrote that a representation with a part–whole relation among formations would make it a theorem, which this result gives. Ren's words (7 October 2026) are “生生不息 - 一种整体的，不断创造更多生的方向” (a whole direction of unceasingly creating more 生). Where parts are brief, or end with finitely many active at once, persistence read at the level of the whole (the lineage) needs unceasing arising at the level of its members: the two levels are not alternatives, and the whole's 不息 goes through its parts' 生生 (an AI reading and argument; the seventh independent review corrected the earlier “is” and “made of”: Whole is only coincidence of activity). Under Brief this needs only the same members arising again (Layered); under Ends and Listed it needs ever new members (needs_new); neither needs their number to grow, so “unceasingly creating more” in Ren's words does not follow from it; it neither replaces Ren's words nor shows that it is good, and reading 生生不息 at the whole's level is an AI reading.",
-    "zh": "第五次独立审查指出，谱系与成员是同一展开的两个层次，部分与整体的关系是单一命名层次所省略的关系，并写道：一个含形成之间部分与整体关系的表示，会使它成为定理。本结果给出这一表示与定理。Ren 的原话（2026年10月7日）是“生生不息 - 一种整体的，不断创造更多生的方向”。在部分短暂，或部分终结且同时活跃的部分有限的前提下，读到整体（谱系）层次的持续，需要成员层次的不息生起：两个层次不是二选一，整体的“不息”经由部分的“生生”（AI 的读法与论证；第七次独立审查更正了此前“就是”与“构成”的说法：Whole 只是活动的重合）。在 Brief 之下，这只要求同样的成员反复生起（Layered）；在 Ends 与 Listed 之下，要求不断新的成员（needs_new）；两者都不要求数目增长，原话中的“不断创造更多”没有由此推出；它不替代 Ren 的原话，也不推出它是好的；把“生生不息”读在整体的层次是 AI 的读法。"
+    "en": "The fifth independent review found that a lineage and its members are two levels of one unfolding, the part–whole relation being what a single level of naming omits, and wrote that a representation with a part–whole relation among formations would make it a theorem, which this result gives. Ren's words (7 October 2026) are “生生不息 - 一种整体的，不断创造更多生的方向” (a whole direction of unceasingly creating more 生). Where parts are brief, or end with finitely many active at once, persistence read at the level of the whole (the lineage) needs unceasing arising at the level of its members: the two levels are not alternatives, and the whole's 不息 goes through its parts' 生生 (an interpretation and argument; the seventh independent review corrected the earlier “is” and “made of”: Whole is only coincidence of activity). Under Brief this needs only the same members arising again (Layered); under Ends and Listed it needs ever new members (needs_new); neither needs their number to grow, so “unceasingly creating more” in Ren's words does not follow from it; it neither replaces Ren's words nor shows that it is good, and reading 生生不息 at the whole's level is an interpretation.",
+    "zh": "第五次独立审查指出，谱系与成员是同一展开的两个层次，部分与整体的关系是单一命名层次所省略的关系，并写道：一个含形成之间部分与整体关系的表示，会使它成为定理。本结果给出这一表示与定理。Ren 的原话（2026年10月7日）是“生生不息 - 一种整体的，不断创造更多生的方向”。在部分短暂，或部分终结且同时活跃的部分有限的前提下，读到整体（谱系）层次的持续，需要成员层次的不息生起：两个层次不是二选一，整体的“不息”经由部分的“生生”（此处的读法与论证；第七次独立审查更正了此前“就是”与“构成”的说法：Whole 只是活动的重合）。在 Brief 之下，这只要求同样的成员反复生起（Layered）；在 Ends 与 Listed 之下，要求不断新的成员（needs_new）；两者都不要求数目增长，原话中的“不断创造更多”没有由此推出；它不替代 Ren 的原话，也不推出它是好的；把“生生不息”读在整体的层次是此处的读法。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Wholes.lean",
   "aliases": [

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-10-29T20:07:38+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A course of a process opens a correction where it leads to a configuration with a fitting uniform policy through the reading in force from one lacking it, acceptability fixed; on Revising's process, rebuilding the link from off opens it where a unit of stock remains after.",
     "zh": "一过程之历程开一更正，当其自经所行之读缺合之一致策略之形态，至有之之形态，可受者守定；于 Revising 之过程，初始联断时重建其联而后尚余一储处开之。"
@@ -127,8 +127,8 @@
     "zh": "一所予之控者沿之而取所开之历程；制度读成员所报之规为其己之过程，并成员之行；冻结检验之运行：语言模型之制度是否唯经其簿所陈之读而更正，具计划之对照（TR4）；人之审查。"
   },
   "correspondence": {
-    "en": "AI reading: for an institution, the link is its rule of reading what its members report, by which line rather than how many, the stock what that reading draws on, and the correction the repair a report calls for. Revising an observation map is one formal mechanism that may take part in organizational learning; its relation to double-loop learning (Argyris and Schön 1978) depends on whether inquiry changes a governing norm or assumption, and here the acceptability is fixed and the law concerns uniform-policy existence along a course. Replacing a reading by one read off it through a supplied map, gaining no executability and with the acceptability fixed, opens no correction. With selection-under-registration-revision, where discrimination, support and enactment come apart, this states in policy form the correction they open. These are readings, not containments.",
-    "zh": "AI 解读：于一制度，联即其读成员所报之规（依何线而非几何），储为此读所耗者，更正为报告所求之修。修订一观察之映射为可参与组织之学之一形式机制；其与双环之学（Argyris 与 Schön 1978）之关系，视探究是否改所循之规或所设；此处可受者守定，律所关者为沿一历程之一致策略之存在。以经所予之映射由之读出之读代之，而不增可行者且可受者守定，无所开。与「注册修订下之选」并：彼处辨、支与施各异，此以策略之形陈其所开之更正。皆为读，非包含。"
+    "en": "Interpretation: for an institution, the link is its rule of reading what its members report, by which line rather than how many, the stock what that reading draws on, and the correction the repair a report calls for. Revising an observation map is one formal mechanism that may take part in organizational learning; its relation to double-loop learning (Argyris and Schön 1978) depends on whether inquiry changes a governing norm or assumption, and here the acceptability is fixed and the law concerns uniform-policy existence along a course. Replacing a reading by one read off it through a supplied map, gaining no executability and with the acceptability fixed, opens no correction. With selection-under-registration-revision, where discrimination, support and enactment come apart, this states in policy form the correction they open. These are readings, not containments.",
+    "zh": "解读：于一制度，联即其读成员所报之规（依何线而非几何），储为此读所耗者，更正为报告所求之修。修订一观察之映射为可参与组织之学之一形式机制；其与双环之学（Argyris 与 Schön 1978）之关系，视探究是否改所循之规或所设；此处可受者守定，律所关者为沿一历程之一致策略之存在。以经所予之映射由之读出之读代之，而不增可行者且可受者守定，无所开。与「注册修订下之选」并：彼处辨、支与施各异，此以策略之形陈其所开之更正。皆为读，非包含。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenedCorrection.lean",
   "aliases": [
@@ -218,7 +218,7 @@
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",
       "role": "statement",
-      "sha256": "b1072a44ae2f14bd2428d932c4134be6d46f990f98f5c8ab444190ebbf528eaf"
+      "sha256": "794a09a293902e3a8cfc8b15f9606832ebc545acada1522465e0ff1ce4881b76"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

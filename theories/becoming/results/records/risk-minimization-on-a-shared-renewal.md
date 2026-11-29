@@ -56,7 +56,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261029T153820.435638Z): 58 of the 98 declarations of Becoming.FreeEnergyGuarantees, the rest cited by its sibling record, each with an empty axiom report. Drafted by an AI agent and read in the session; an independent read-only review by another AI agent (REVIEW-UE16) and a re-check, study section 449; no person's review recorded. The laws apply landed theorems.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261029T153820.435638Z): 58 of the 98 declarations of Becoming.FreeEnergyGuarantees, the rest cited by its sibling record, each with an empty axiom report. Drafted by an AI agent and read in the session; an independent read-only review by another AI agent (REVIEW-UE16) and a re-check, study section 449. The laws apply landed theorems.
 
 Canonical source: [FreeEnergyGuarantees.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeEnergyGuarantees.lean)
 
@@ -108,4 +108,4 @@ Aliases: `Risk minimization on a shared renewal`, `共享更新上之风险最�
 
 </details>
 
-Documentary review UTC: `2026-10-29T15:42:56+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

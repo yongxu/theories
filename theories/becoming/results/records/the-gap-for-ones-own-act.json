@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Where the rest follows a law of exchange reading through coupling, an act whose difference stays beyond the actor's coupling closure is selected alike, with and without it, by every selection through any member of the closure; with both acts laws nothing is supplied.",
     "zh": "其余部分遵循经耦合而读的交换律时，差别留在行动者耦合闭包之外的动作，有它与无它，被经闭包任一成员的每个选择选得相同；两个动作都是律时，无一给出。"
@@ -82,8 +82,8 @@
     "zh": "由流导出后代更多者归于升高者；独立审查。"
   },
   "correspondence": {
-    "en": "The chapter's open programme (section 8.2, Selection, causes and experiment) named \"The gap for one's own act as a general theorem\". Becoming.Selection had it in one world (Clearing, from an instance of the closure lemma) and in general only with the second flow and the response supplied (Flow.unselected_beyond_coupling_responsive). Here the response is derived from a law of exchange (ExchangeLaw.Through.responds, counterfactual-is-the-course), and in the course form the second flow is the law's own course. Ren, 18 October 2026: \"please see what else is there to do - keep pushing the frontier till finishing\". Reading (the AI's, adopted in one account with the scope of chapter section 7, DELEGATED-CHOICES D45): what a formation can select for or against is bounded by its coupling closure, not by its reach; responding to an act whose consequences lie beyond takes a coupling that reaches them (Clearing.selected_pooled).",
-    "zh": "本章开放纲领（第 8.2 节，选择、原因与实验）列出“The gap for one's own act as a general theorem”。Becoming.Selection 在一个世界中有它（Clearing，来自闭包引理的实例），一般地只在给出第二条流与回应时有它（Flow.unselected_beyond_coupling_responsive）。这里回应由交换律推出（ExchangeLaw.Through.responds，counterfactual-is-the-course），进程形式中第二条流是律自己的进程。Ren，2026年10月18日：“please see what else is there to do - keep pushing the frontier till finishing”。读法（AI 的，以理论第 7 节的范围在一个说明中采用，DELEGATED-CHOICES D45）：一个形成所能选取或排斥的，以其耦合闭包为界，不以其所及为界；回应后果在闭包之外的动作，需要及于后果的耦合（Clearing.selected_pooled）。"
+    "en": "The chapter's open programme (section 8.2, Selection, causes and experiment) named \"The gap for one's own act as a general theorem\". Becoming.Selection had it in one world (Clearing, from an instance of the closure lemma) and in general only with the second flow and the response supplied (Flow.unselected_beyond_coupling_responsive). Here the response is derived from a law of exchange (ExchangeLaw.Through.responds, counterfactual-is-the-course), and in the course form the second flow is the law's own course. Ren, 18 October 2026: \"please see what else is there to do - keep pushing the frontier till finishing\". Reading (adopted in one account with the scope of chapter section 7, DELEGATED-CHOICES D45): what a formation can select for or against is bounded by its coupling closure, not by its reach; responding to an act whose consequences lie beyond takes a coupling that reaches them (Clearing.selected_pooled).",
+    "zh": "本章开放纲领（第 8.2 节，选择、原因与实验）列出“The gap for one's own act as a general theorem”。Becoming.Selection 在一个世界中有它（Clearing，来自闭包引理的实例），一般地只在给出第二条流与回应时有它（Flow.unselected_beyond_coupling_responsive）。这里回应由交换律推出（ExchangeLaw.Through.responds，counterfactual-is-the-course），进程形式中第二条流是律自己的进程。Ren，2026年10月18日：“please see what else is there to do - keep pushing the frontier till finishing”。读法（以理论第 7 节的范围在一个说明中采用，DELEGATED-CHOICES D45）：一个形成所能选取或排斥的，以其耦合闭包为界，不以其所及为界；回应后果在闭包之外的动作，需要及于后果的耦合（Clearing.selected_pooled）。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionGap.lean",
   "aliases": [

@@ -271,7 +271,7 @@ class OpeningTests(unittest.TestCase):
         root = views['README.md']
         self.assertTrue(root.startswith('# Wisdom\n'))
         self.assertLess(root.index('[Home]'), root.index('> Ongoing work.'))
-        screen, lead = 'A unified, machine-checked theory of how complex adaptive systems', "The map's laws are checked in Lean"
+        screen, lead = '**What this is.**', "The map's laws are checked in Lean"
         self.assertLess(root.index('> Ongoing work.'), root.index(screen))
         self.assertLess(root.index(screen), root.index('## Truth exists'))
         # the ways in stand between the screen and the rule above the opening
@@ -365,17 +365,6 @@ class FirstScreenTests(unittest.TestCase):
         self.assertEqual(adapt('[q](../../README.md?x=1#a) [r](../../README.md)', here, 'README.md'), '[q](README.md?x=1#a) [r](README.md)')
         self.assertEqual(adapt('[o](../../README.md#truth-exists)', here, '_process/BRIEF.md'), '[o](../README.md#truth-exists)')
 
-    def assert_making_said_once(self, text):
-        """A front page names no person and says once, briefly, that the work was made with AI, never that no person has
-        read it (Ren, 8 November 2026: sources/15-codex-theory-conversations/2026-11-08-ai-briefly-and-read.md). People and
-        AI are the map's subject (AGENTS.md, 9 November 2026), so the screen may name AI as what the map is for, as many
-        times as it says so; what it says once is the making, and no other label says who wrote, read or reviewed a part."""
-        self.assertNotRegex(text, r'\b(Ren|Claude|Fable|astra|Codex|GPT)\b')
-        self.assertEqual(len(re.findall(r'(?i)\bmade with AI\b', text)), 1)
-        self.assertNotRegex(text, r'(?i)\bAI[- ](written|authored|generated|drafted|readings?|readers?|reviews?|reviewers?|translat\w*)\b'
-                                  r'|\b(written|authored|drafted|generated|translated|read|reviewed|checked|made) (with|by) (an )?AI\b(?<!made with AI)')
-        self.assertNotRegex(text, r'(?i)no human review|no person has (yet )?(read|reviewed)|no human has|nobody|no one has|not (been )?(reviewed|checked) by (a|any) person')
-
     def test_the_repository_first_screen_fills(self):
         # The real first screen, aligned to _process/DIRECTION.md (25 November 2026):
         # every dynamic field filled, no headings (## Ways in ends the screen for the site builder),
@@ -418,18 +407,13 @@ class FirstScreenTests(unittest.TestCase):
             'proved to lock',
         ):
             self.assertNotIn(stale, screen)
-        self.assert_making_said_once(screen)
-        self.assertIn('The work was made with AI', screen)
-        self.assertIn('the person who directs it has read its important parts', screen)
-        self.assertIn('no independent human review is recorded', screen)
-        paragraphs = screen.split('\n\n')
-        at = next(k for k, p in enumerate(paragraphs) if p.startswith('**What this is.**'))
-        self.assertTrue(
-            any(p.startswith('The work was made with AI') for p in paragraphs[at + 1:at + 3]),
-            'AI making disclosure must appear right after What this is.',
-        )
-        above = re.sub(r'<!--.*?-->', '', (registry.ROOT / 'README.md').read_text().split('\n## Ways in\n', 1)[0], flags=re.S)
-        self.assert_making_said_once(above)
+        self.assertIn('[Wisdom belongs to everyone.](COMMONS.md)', screen)
+        self.assertIn('**Explore and contribute.**', screen)
+        self.assertNotIn('The work was made with AI', screen)
+        self.assertNotIn('the person who directs it', screen)
+        credit = 'Initial contributors / 初版贡献者 · Ren & AI collaborators'
+        self.assertEqual((registry.ROOT / 'COMMONS.md').read_text().count(credit), 1)
+        self.assertNotIn(credit, screen)
         lead = navigation.markdown_file('readme_lead', 'README.md')
         self.assertNotIn('is an account of', lead)
         self.assertNotIn('two premises', lead)

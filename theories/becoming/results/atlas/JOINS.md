@@ -6,7 +6,7 @@
 
 The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) · [the terrain](TERRAIN.md) · [tests bound](BINDINGS.md) · [situations](SITUATIONS.md) · [the crosswalk](CROSSWALK.md) · **what does not join**
 
-*AI-written tool (AA's next phase, step 1, 9 November 2026). Every number below is counted at each render from the records, the atlas, the tests table, the theory graph and the core receipt; none is typed. A join counted is a key matched, not a correspondence checked, and nothing here is a result.*
+*Every number below is counted at each render from the records, the atlas, the tests table, the theory graph and the core receipt; none is typed. A join counted is a key matched, not a correspondence checked, and nothing here is a result.*
 
 The map lives in five stores built apart. `tools/research/atlas_index.py` reads them into one SQLite index (`python3 -B tools/research/atlas_index.py` writes it to `tmp/atlas-index.sqlite`, never committed) and counts where they meet. This page is what that index finds missing: the gaps [the map-structures joint reading](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/map-structures/readings/04-joint-reading.md) measured once, on a fixed copy of main (its §1), counted here on every render so that the next steps of [the atlas plan](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/aa-attractor-atlas/PLAN.md#13-the-next-phase-the-maps-structures-9-november-2026) (§13) can be seen to close them.
 
@@ -20,11 +20,11 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | Transitions that name what they lie between | 105 of 110 |
 | Exits that say which premise they drop (none, where they leave within the premises) | 333 of 488 |
 | Dynamics read for the premises their laws take | 254 of 254 |
-| Tests bound to the dynamics they bear on, by the atlas's bindings (only dynamics read for their premises are bound) | 68 of 77 |
-| Tests joined to records exactly: a record cites a file in a folder holding that test alone | 11 of 77 |
-| Tests joined to records only through a folder other tests share | 31 of 77 |
-| Tests joined to a dynamic (the atlas links their folder), exactly or through a shared folder | 58 of 77 |
-| Tests the index joins to no record and no dynamic by any route | 8 of 77 |
+| Tests bound to the dynamics they bear on, by the atlas's bindings (only dynamics read for their premises are bound) | 68 of 80 |
+| Tests joined to records exactly: a record cites a file in a folder holding that test alone | 11 of 80 |
+| Tests joined to records only through a folder other tests share | 31 of 80 |
+| Tests joined to a dynamic (the atlas links their folder), exactly or through a shared folder | 58 of 80 |
+| Tests the index joins to no record and no dynamic by any route | 11 of 80 |
 | Crosswalk targets that resolve to a record (named, or by its home anchor) | 2,200 of 3,772 |
 | Crosswalk entries none of whose targets resolves to a record (or with no target) | 277 of 1,183 |
 | Crosswalk entries that reach a dynamic through a record | 832 of 1,183 |
@@ -545,13 +545,13 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 
 ## Tests
 
-The tests table has 77 rows, and none of them names a record or a dynamic. 68 are bound to the dynamics they bear on by the atlas's own entries ([the bindings](BINDINGS.md)). Beside those, the index joins the rows by three routes, none of them a field of the table:
+The tests table has 80 rows, and none of them names a record or a dynamic. 68 are bound to the dynamics they bear on by the atlas's own entries ([the bindings](BINDINGS.md)). Beside those, the index joins the rows by three routes, none of them a field of the table:
 
 - *by the records*: a record cites a file in the test's folder (its references);
 - *by the atlas*: a dynamic's test link names the test's folder;
 - *by mention*: a record's text names the test's id as a whole word (a candidate only; short ids can be named for something else).
 
-Where a folder holds several tests, a join through it cannot tell which: 10 folders hold 44 rows. By the records, 11 tests join exactly, 31 only through a shared folder, 5 by mention alone, and 30 not at all. By the atlas, 19 join exactly and 39 through a shared folder; 19 join no dynamic. Of the atlas's 64 test links, 26 fall in a shared folder and 1 matches no row of the table.
+Where a folder holds several tests, a join through it cannot tell which: 10 folders hold 44 rows. By the records, 11 tests join exactly, 31 only through a shared folder, 5 by mention alone, and 33 not at all. By the atlas, 19 join exactly and 39 through a shared folder; 22 join no dynamic. Of the atlas's 64 test links, 26 fall in a shared folder and 1 matches no row of the table.
 
 | Test | Outcome | Folder | Records citing the folder | Dynamics linking it | Records naming the id |
 |---|---|---|---:|---:|---:|
@@ -632,6 +632,9 @@ Where a folder holds several tests, a join through it cannot tell which: 10 fold
 | CAH | mixed | [continuation-after-handoff](../../../../experiments/continuation-after-handoff/RESULTS.md) | 4 | 0 | 0 |
 | CAHR | mixed | [receiver](../../../../experiments/continuation-after-handoff/receiver/RESULTS.md) | 2 | 0 | 0 |
 | CAHR-CV | passed | [common-verdict](../../../../experiments/continuation-after-handoff/receiver/common-verdict/RESULTS.md) | 1 | 0 | 0 |
+| LSO-TCLAB-1 | failed | [limited-sensor-oversight](../../../../experiments/limited-sensor-oversight/README.md) | 0 | 0 | 0 |
+| LR-DISPATCH-1 | passed | [learned-receiver](../../../../experiments/real-pipeline-audit/learned-receiver/PROTOCOL.md) | 0 | 0 | 0 |
+| LSO-TCLAB-2 | failed | [multirun](../../../../experiments/limited-sensor-oversight/multirun/PROTOCOL.md) | 0 | 0 | 0 |
 
 **Test links in the atlas that match no row:** [encounter-selection-and-revision](families/d.md#encounter-selection-and-revision) → `experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/contingent-learning`.
 

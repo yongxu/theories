@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-05T20:42:24+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Three ending laws, read as deciding a lineage's region under a premise on the line's reach, are regimes whose horizon the stock sets: renewal run past, dissipation within the family, a draw on a condition given nothing. At each positive stock both fates occur; the first needs no gate.",
     "zh": "世界的三条终结之律，各在关于线之所及的前提下读作世系之域的判定者，皆是其视界由存量设定的态：更新被越过、族内耗散、对无所给予之条件的汲取。在每一正存量下两种命运皆出现；第一态无需门控。"
@@ -335,8 +335,8 @@
     "zh": "世系之域的每个判定者是否都是三种态之一，或另有一种有其自身视界的态；共同过度终结更新的世系读法；以及在见证之外于地图上读倍增的取者。"
   },
   "correspondence": {
-    "en": "The stock as a horizon is the Malthusian bound of a finite closed resource read on a lineage's region: the stock sets when the regime ends the line; it does not by itself set whether a lineage can go on, both fates occurring at each positive stock. The draw on a condition given nothing is growth that at least doubles against a finite pool, lasting at most log₂ of the level plus one. The gate answers only how long the formations' end lasts: a line from before the step the excess reaches, where its reach so depends, does not continue past it whatever renews it, a sun among them, and a formation so renewed can be active again. Readings (the AI's): among these laws, what ends a lineage is a regime, not the level alone.",
-    "zh": "作为视界的存量，是有限封闭资源的马尔萨斯界在世系之域上的读法：存量设定态何时终结线；单凭存量不设定世系能否延续，在每一正存量下两种命运皆出现。对无所给予之条件的汲取，是面对有限之池至少倍增的增长，至多延续水平加一的 log₂。门控只决定形成之终结持续多久：过度所及之步以前起的线，在其所及如此依存之处，无论何者（太阳在内）更新它都不越过该步，而如此更新的形成可再活跃。读法（AI 的）：在这些律中，使世系终结的是态，而非单凭水平。"
+    "en": "The stock as a horizon is the Malthusian bound of a finite closed resource read on a lineage's region: the stock sets when the regime ends the line; it does not by itself set whether a lineage can go on, both fates occurring at each positive stock. The draw on a condition given nothing is growth that at least doubles against a finite pool, lasting at most log₂ of the level plus one. The gate answers only how long the formations' end lasts: a line from before the step the excess reaches, where its reach so depends, does not continue past it whatever renews it, a sun among them, and a formation so renewed can be active again. Readings: among these laws, what ends a lineage is a regime, not the level alone.",
+    "zh": "作为视界的存量，是有限封闭资源的马尔萨斯界在世系之域上的读法：存量设定态何时终结线；单凭存量不设定世系能否延续，在每一正存量下两种命运皆出现。对无所给予之条件的汲取，是面对有限之池至少倍增的增长，至多延续水平加一的 log₂。门控只决定形成之终结持续多久：过度所及之步以前起的线，在其所及如此依存之处，无论何者（太阳在内）更新它都不越过该步，而如此更新的形成可再活跃。读法：在这些律中，使世系终结的是态，而非单凭水平。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LineageRegimes.lean",
   "aliases": [

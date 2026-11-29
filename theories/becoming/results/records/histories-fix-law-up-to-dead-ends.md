@@ -58,7 +58,7 @@ The same correspondence for weighted laws and their sums over histories (see sum
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Following Ren's “move towards 100%” of 12 October 2026: completeness in the strong sense, the laws of a kind being all its laws, held before for counting only (tally_iff_counted). The case of one history showed that a history fixes the law it shows and named where the correspondence is not an identity, dead ends and splices; this shows that these two are the whole of it. An AI reading: law and history are one unfolding read two ways, the law read off the unfolding (its source, Ren's “there are no two realities” of 12 October 2026, is in the references); with this result, a law read off histories is a family of histories holding its splices and nothing else; what a law set over the unfolding can add are dead ends, which no history shows; the splice is memory's absence: a law answers from where one is, not from how one came there.
+Following Ren's “move towards 100%” of 12 October 2026: completeness in the strong sense, the laws of a kind being all its laws, held before for counting only (tally_iff_counted). The case of one history showed that a history fixes the law it shows and named where the correspondence is not an identity, dead ends and splices; this shows that these two are the whole of it. An interpretation: law and history are one unfolding read two ways, the law read off the unfolding (its source, Ren's “there are no two realities” of 12 October 2026, is in the references); with this result, a law read off histories is a family of histories holding its splices and nothing else; what a law set over the unfolding can add are dead ends, which no history shows; the splice is memory's absence: a law answers from where one is, not from how one came there.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -118,4 +118,4 @@ Aliases: `Becoming.Admits`, `Becoming.ShownBy`, `Becoming.SpliceClosed`, `Becomi
 
 </details>
 
-Documentary review UTC: `2026-10-28T11:54:51+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

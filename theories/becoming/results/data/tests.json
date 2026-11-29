@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "about": "Every test of the account's theses, for TESTS.md (tools/research/tests_page.py): each row names its folder, the thesis it bears on (as 08 §9 or the test's own folder names it), the day its prediction or rule was frozen and the day its run finished, and quotes its outcome from its folder word for word; the outcome class is a reading of that quote. Rows through 8 November 2026 were drafted from the folders by an AI reader and checked against them by a second (RW, 8 November 2026); the November 24–25 alignment-stress rows were drafted from their folders by an AI reader (25 November 2026); no person's check of the register is recorded. Experiments retired to experiments/history are not listed.",
-  "as_of": "2026-11-26",
+  "as_of": "2026-11-29",
   "method_quotes": [
     {
       "text": "A thesis adds no theorem, a refutation removes none, and a failure stays recorded beside the thesis."
@@ -938,6 +938,42 @@
       "quote": "With the closed acknowledgement stream available to the worker, both endpoint judges correctly determined in all eight histories whether confirmation was timely. Dispatch records and registered delay sufficed on the four ordinary histories and gave the wrong answer once when the receiver withheld confirmation.",
       "quote_path": "experiments/continuation-after-handoff/receiver/common-verdict/RESULTS.md",
       "gloss": "Of 32 original worker reads in 256 archived runs, 15 admitted opposite answers. Across eight fresh Redis histories both judges were correct in eight with the on-time acknowledgement feed, seven with dispatch and registered delay, and five each with the baseline, duplicate and late inputs. A withheld acknowledgement defeated the dispatch rule."
+    },
+    {
+      "id": "LSO-TCLAB-1",
+      "name": "Timing a limited temperature read against a fixed midpoint",
+      "thesis": "",
+      "folder": "experiments/limited-sensor-oversight/README.md",
+      "frozen": "2026-11-29",
+      "run": "2026-11-29",
+      "outcome": "failed",
+      "quote": "A fixed midpoint read issued four fewer false alarms than the map-guided read on this run.",
+      "quote_path": "experiments/limited-sensor-oversight/README.md",
+      "gloss": "Each policy paid for 19 sensor reads. The score covers 570 overlapping forecast issue times on one physical recording. The margin-triggered policy raised 71 false alarms and the fixed midpoint raised 67. Both missed zero positive targets. One upward crossing qualified, below the two required for an event-level conclusion."
+    },
+    {
+      "id": "LR-DISPATCH-1",
+      "name": "A receiver acknowledgement before the last learned dispatch",
+      "thesis": "",
+      "folder": "experiments/real-pipeline-audit/learned-receiver/PROTOCOL.md",
+      "frozen": "2026-11-29",
+      "run": "2026-11-29",
+      "outcome": "passed",
+      "quote": "The preregistered timely comparison passed.",
+      "quote_path": "experiments/real-pipeline-audit/learned-receiver/RESULTS.md",
+      "gloss": "Across 96 timely paired workloads, correctly addressed receipts served 168 of 192 client commitments, shuffled receipts 143, and the unchanged or late dispatcher 160. The first two arms each made 96 queries and 72 sends. False vetoes were 0 and 22 respectively (25 paired wins, 71 ties, 0 losses on service, one-sided p = 2⁻²⁵). With partial publication the gain over unchanged was three wins in 96 (p = 0.125). All six arms tied when all receipts were withheld. The tuned threshold and direct deficit rule each matched the correctly addressed policy on all 288 workloads. The local SQLite commit fixed the order of decisions. Elapsed microseconds were specific to these runs."
+    },
+    {
+      "id": "LSO-TCLAB-2",
+      "name": "One thermal inspection per block across two physical control runs",
+      "thesis": "",
+      "folder": "experiments/limited-sensor-oversight/multirun/PROTOCOL.md",
+      "frozen": "2026-11-29",
+      "run": "2026-11-29",
+      "outcome": "failed",
+      "quote": "The prespecified improvement was defeated on both held-out recordings.",
+      "quote_path": "experiments/limited-sensor-oversight/multirun/README.md",
+      "gloss": "Each rule spent 18 inspections per run. Current-command and ten-cycle temperature-trend rules both caught all seven qualifying blocks in one recording and all six in the other. Delaying the command by ten cycles caught six and five. The study retained the defeat against the strongest simple rule. The two recorded executions shared a setpoint schedule and one active heater."
     }
   ]
 }

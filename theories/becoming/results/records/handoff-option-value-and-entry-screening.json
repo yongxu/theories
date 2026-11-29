@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-25T07:50:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Coarsening a finite weighted table keeps threshold option value at every ratio iff conditional ratios match across merged fibers; greedy screening rejects each XOR entrant alone, yet joint entry raises value at every interior threshold; safe M-code pre-proposal handoffs lose >= B/M at some reserve."
   },
@@ -94,13 +94,13 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261125T073030.514409Z): 49 theorems, 79 declarations, 0 nonempty axioms, 0 warnings. Cross-checked by 6/6 negative Lean tamper and exact rational/31^3 combinatorial checks in test_cone_handoff_tampers.py. Unread by humans."
+    "en": "Verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261125T073030.514409Z): 49 theorems, 79 declarations, 0 nonempty axioms, 0 warnings. Cross-checked by 6/6 negative Lean tamper and exact rational/31^3 combinatorial checks in test_cone_handoff_tampers.py. Unread by humans."
   },
   "next_delta": {
     "en": "Human read by Ren; evaluate multi-party complementary entry screening under noisy empirical hazard estimates."
   },
   "correspondence": {
-    "en": "Reading (AI-written): formalizes why a summary adequate for a fixed current act can still destroy option value for shifted downstream tradeoffs, why marginal single-entrant gates miss complementary newcomers, and why post-proposal revocable gating retains option space lost by static pre-proposal quotas."
+    "en": "Reading: formalizes why a summary adequate for a fixed current act can still destroy option value for shifted downstream tradeoffs, why marginal single-entrant gates miss complementary newcomers, and why post-proposal revocable gating retains option space lost by static pre-proposal quotas."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean",
   "aliases": [

@@ -62,7 +62,7 @@ an order with a terminal value whose most left is not regrown in one step; sever
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The end of a finite horizon: in finitely repeated play cooperation sustained by later play fails at the last period and unravels by backward induction (Luce and Raiffa 1957; Selten 1978); an owner with a finite horizon depletes the stock at the end (Clark 1976); impact penalties applied at each step (Krakovna and others 2019; Turner, Hadfield-Menell and Tadepalli 2020). On the spine the rate a coupling a step needs is exact and free of the horizon, r − q, for every renewal law bounded by r and by q at or above the need; the thresholds cover every order rising with the worth and have optima in every case; the end effect stays at the last step above that rate, since each met step's coupling is direct. Reading (the AI's): a coupling sized to a horizon is outrun by a longer one (SG6); a coupling sized to a step is not.
+The end of a finite horizon: in finitely repeated play cooperation sustained by later play fails at the last period and unravels by backward induction (Luce and Raiffa 1957; Selten 1978); an owner with a finite horizon depletes the stock at the end (Clark 1976); impact penalties applied at each step (Krakovna and others 2019; Turner, Hadfield-Menell and Tadepalli 2020). On the spine the rate a coupling a step needs is exact and free of the horizon, r − q, for every renewal law bounded by r and by q at or above the need; the thresholds cover every order rising with the worth and have optima in every case; the end effect stays at the last step above that rate, since each met step's coupling is direct. Reading: a coupling sized to a horizon is outrun by a longer one (SG6); a coupling sized to a step is not.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -122,4 +122,4 @@ Aliases: `a coupling a step keeps a dependence at every horizon`, `a coupling ad
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

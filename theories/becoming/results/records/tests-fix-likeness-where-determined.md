@@ -77,7 +77,7 @@ In the periphery, a model where the principle of law 9 holds and whether a decid
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (the AI's): what linear tests cannot see is exactly where the unfolding branches (law 12); only tests that branch see it. In the periphery, branching tests fix likeness for image-finite models (same_iff_bisimilar, classically), stated in the core with excluded middle a named hypothesis (alike_iff_sameBranchingTests_of_em); in the core they fix it constructively on finite decided frames, and deciding likeness for every finite frame is excluded middle. The principle of law 9 is, by its standard name, the lesser limited principle of omniscience (LLPO), here in a form for decreasing families; law 11's form, de Morgan's law for two decided existentials, is a standard equivalent; that whether a decided family holds nowhere is decided is, by its standard name, the weak limited principle of omniscience (WLPO); the Lean names stay structural, and neither is a premise. See §98 of the integration note and its section on Becoming.Likeness.
+Reading: what linear tests cannot see is exactly where the unfolding branches (law 12); only tests that branch see it. In the periphery, branching tests fix likeness for image-finite models (same_iff_bisimilar, classically), stated in the core with excluded middle a named hypothesis (alike_iff_sameBranchingTests_of_em); in the core they fix it constructively on finite decided frames, and deciding likeness for every finite frame is excluded middle. The principle of law 9 is, by its standard name, the lesser limited principle of omniscience (LLPO), here in a form for decreasing families; law 11's form, de Morgan's law for two decided existentials, is a standard equivalent; that whether a decided family holds nowhere is decided is, by its standard name, the weak limited principle of omniscience (WLPO); the Lean names stay structural, and neither is a premise. See §98 of the integration note and its section on Becoming.Likeness.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -152,4 +152,4 @@ Aliases: `Becoming.SameTests`, `Becoming.Alike.sameTests`, `Becoming.sameTests_b
 
 </details>
 
-Documentary review UTC: `2026-11-21T21:27:36+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

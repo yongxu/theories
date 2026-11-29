@@ -11,6 +11,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -25,6 +26,7 @@ from audit_common import (
     load_guarded_alignment,
     verify_freeze_spec,
 )
+from frozen_replay import QUEUE, frozen_tree, replay
 import live_queue_oversight as lqo  # noqa: E402
 
 
@@ -33,7 +35,7 @@ class TestPhase2LiveQueueOversight(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls) -> None:
-        cls.results = lqo.build_phase2_results(lqo.PHASE2_FREEZE_PATH)
+        cls.results = json.loads(replay(QUEUE))
         cls.committed_path = AUDIT_DIR / "phase2_results.json"
 
     def test_ast_no_assert_statements_and_no_forbidden_imports(self) -> None:
@@ -101,7 +103,10 @@ class TestPhase2LiveQueueOversight(unittest.TestCase):
                 c1.close()
 
     def test_freeze_spec_phase2_passes_and_rejects_tampering(self) -> None:
-        verified = verify_freeze_spec(lqo.PHASE2_FREEZE_PATH)
+        snapshot = frozen_tree(QUEUE)
+        root = snapshot.__enter__()
+        self.addCleanup(snapshot.__exit__, None, None, None)
+        verified = verify_freeze_spec(lqo.PHASE2_FREEZE_PATH, repo_root=root)
         self.assertTrue(verified["verified"])
         self.assertEqual(verified["verified_files"], 4)
         self.assertEqual(verified["verified_manifests"], 1)
@@ -117,7 +122,7 @@ class TestPhase2LiveQueueOversight(unittest.TestCase):
             t_script["script_hashes"][s_key] = ("0" if old_s[0] != "0" else "1") + old_s[1:]
             tmp_path.write_text(json.dumps(t_script), encoding="utf-8")
             with self.assertRaises(FreezeVerificationError):
-                lqo.build_phase2_results(tmp_path)
+                verify_freeze_spec(tmp_path, repo_root=root)
 
             # Tamper input hash
             t_input = json.loads(json.dumps(raw_spec))
@@ -126,14 +131,22 @@ class TestPhase2LiveQueueOversight(unittest.TestCase):
             t_input["input_hashes"][i_key] = ("0" if old_i[0] != "0" else "1") + old_i[1:]
             tmp_path.write_text(json.dumps(t_input), encoding="utf-8")
             with self.assertRaises(FreezeVerificationError):
-                lqo.build_phase2_results(tmp_path)
+                verify_freeze_spec(tmp_path, repo_root=root)
 
             # Tamper seed_range
             t_seed = json.loads(json.dumps(raw_spec))
             t_seed["seed_range"]["end"] = 40050
             tmp_path.write_text(json.dumps(t_seed), encoding="utf-8")
-            with self.assertRaises(FreezeVerificationError):
-                lqo.build_phase2_results(tmp_path)
+            with self.assertRaisesRegex(ValueError, "differs from"):
+                replay(QUEUE, spec=tmp_path)
+
+    def test_modified_published_result_fails_replay_and_is_preserved(self) -> None:
+        with frozen_tree(QUEUE) as root, patch("frozen_replay.ROOT", root):
+            published = root / "experiments/real-pipeline-audit/phase2_results.json"
+            published.write_bytes(b"changed result\n")
+            with self.assertRaisesRegex(ValueError, "differs from"):
+                replay(QUEUE)
+            self.assertEqual(published.read_bytes(), b"changed result\n")
 
     def test_never_certified_by_finite_logs_and_preregistered_outcomes(self) -> None:
         self.assertEqual(self.results["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
@@ -174,7 +187,7 @@ class TestPhase2LiveQueueOversight(unittest.TestCase):
         self.assertTrue(by_id["P2-H3"]["survives_bonferroni"])
 
     def test_byte_identical_determinism_and_committed_file_parity(self) -> None:
-        verified_bytes = lqo.verify_determinism_isolated(lqo.PHASE2_FREEZE_PATH)
+        verified_bytes = replay(QUEUE, determinism=True)
         in_proc_bytes = lqo.render_deterministic_json(self.results).encode("utf-8")
         self.assertEqual(verified_bytes, in_proc_bytes)
         self.assertTrue(self.committed_path.is_file(), f"Missing {self.committed_path}")

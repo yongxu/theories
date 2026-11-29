@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F10",
-  "reviewed_at_utc": "2026-10-16T18:25:05+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "对任何过程与动作上的已定之门：非门控步反映的性质，终于其成立处的进程或始于其成立处，或经一个之后它成立的门控步，不判定该性质；离开非门控步保持的性质经过门。对每个过程都要求时，以命题为门使这一律恰是双重否定消去。",
     "en": "For any process and decided gate: if ungated steps reflect a property, a course ending where it holds starts there or passes a gated step after which it does, the property undecided; leaving a preserved one passes it. Asked of every process, propositional gates make this double-negation elimination."
@@ -109,8 +109,8 @@
     "en": "An independent review; the first origin step where p is decided."
   },
   "correspondence": {
-    "zh": "Ren 2026-10-16 对 I4 归类表选择“Closest gaps first”。归类表把 LivingOrganization 读作待接入的律：Becoming.Gated 要求未经门的步双向保持，单向的轨迹律未陈述。本结果陈述它，并把 Gated 的旧律作为其情形。读法（AI 的，Ren 2026-10-16 已取）：门定位起源能从哪里进入；反映即“后有则前有”，一个组织的池或早已在，或经一次进入而在。",
-    "en": "Ren, 16 October 2026, chose “Closest gaps first” on the I4 classification table. The table read LivingOrganization as a join candidate: Becoming.Gated asked for keeping in both directions, and the one-directional trace law was unstated. This result states it, with the earlier Gated law as its case. Readings (the AI's, which Ren took on 16 October 2026): the gate locates where an origin can enter; reflecting is \"present after only if present before\", and an organization's pool was either there already or came in through an entry."
+    "zh": "Ren 2026-10-16 对 I4 归类表选择“Closest gaps first”。归类表把 LivingOrganization 读作待接入的律：Becoming.Gated 要求未经门的步双向保持，单向的轨迹律未陈述。本结果陈述它，并把 Gated 的旧律作为其情形。读法（Ren 2026-10-16 已取）：门定位起源能从哪里进入；反映即“后有则前有”，一个组织的池或早已在，或经一次进入而在。",
+    "en": "Ren, 16 October 2026, chose “Closest gaps first” on the I4 classification table. The table read LivingOrganization as a join candidate: Becoming.Gated asked for keeping in both directions, and the one-directional trace law was unstated. This result states it, with the earlier Gated law as its case. Readings (which Ren took on 16 October 2026): the gate locates where an origin can enter; reflecting is \"present after only if present before\", and an organization's pool was either there already or came in through an entry."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Gated.lean",
   "aliases": [

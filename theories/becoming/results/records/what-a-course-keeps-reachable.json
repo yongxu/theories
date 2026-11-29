@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-10-27T05:09:26+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Covering, comparing what courses keep reachable offset by offset, implies inclusion now, so only the lagged order puts a range that keeps widening above one wider now that starts a course, a verdict C leaves open. On a branching witness realized and reachable widening relate a pair oppositely.",
     "zh": "覆盖即逐偏移比较进程保持可达者，它蕴含当下之包含，故仅带滞后之序才把持续扩大的范围置于起进程且当下更宽者之上，此判定 C 不定。在一分支见证上，实现之扩大与可达之扩大于一对进程方向相反。"
@@ -482,8 +482,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261027T050540.882212Z): Becoming.ReachableRanges, 196 declarations, every one with an empty axiom report, all cited here; Web.KeepsWidening.chain, .of_chain, .not_listed_via_chain, Web.keepsWidening_iff_chain and Law.runs_agree sit in the leaf until the owners of the definitions they concern move them. Built in one session; an independent read-only review by a separate AI agent (REVIEW-UE10) and two re-checks (RECHECK-UE10, RECHECK2-UE10), in study section 424; no person's review recorded.",
-    "zh": "Lean 4.29.1 合并检查器实查（回执 20261027T050540.882212Z）：Becoming.ReachableRanges 之 196 项声明，公理报告皆空，本记录全引；按名持续扩大之链之律诸定理与 Law.runs_agree 暂居此叶，待其所涉定义之主移之。于一会话中构建；另一 AI 代理作独立只读审查（REVIEW-UE10）并两次复查（RECHECK-UE10、RECHECK2-UE10），见研究第 424 节；尚无人审之记录。"
+    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261027T050540.882212Z): Becoming.ReachableRanges, 196 declarations, every one with an empty axiom report, all cited here; Web.KeepsWidening.chain, .of_chain, .not_listed_via_chain, Web.keepsWidening_iff_chain and Law.runs_agree sit in the leaf until the owners of the definitions they concern move them. Built in one session; an independent read-only review by a separate AI agent (REVIEW-UE10) and two re-checks (RECHECK-UE10, RECHECK2-UE10), in study section 424.",
+    "zh": "Lean 4.29.1 合并检查器实查（回执 20261027T050540.882212Z）：Becoming.ReachableRanges 之 196 项声明，公理报告皆空，本记录全引；按名持续扩大之链之律诸定理与 Law.runs_agree 暂居此叶，待其所涉定义之主移之。于一会话中构建；另一 AI 代理作独立只读审查（REVIEW-UE10）并两次复查（RECHECK-UE10、RECHECK2-UE10），见研究第 424 节。"
   },
   "next_delta": {
     "en": "What carries a course's openings, 07's remaining candidate; a branching witness for keeping the possible within a horizon widening; a reason, or a premise, for a rule of precedence between realized and reachable widening, or for a lag's verdict; review by a person.",
@@ -491,7 +491,7 @@
   },
   "correspondence": {
     "en": "Covering is the lower (Hoare) preorder of the families of course ranges, exactly dominance for every criterion closed upward under inclusion; read by the AI, the unanimous ordinal form of a preference for flexibility (Kreps 1979). With options unordered it is the inclusion opportunity-set rankings share (Jones and Sugden 1982; Bossert, Pattanaik and Xu 1994) and Foster's effective freedom with every preference admitted (1993; 2011), while Pattanaik and Xu (1990) count options. Nothing added to the whole possible is the irreversibility premise of Arrow and Fisher (1974) and Henry (1974); quasi-option value, needing learning and deferral, is not captured, covering being linear-time (van Glabbeek 1990). The possible within a horizon restates Kauffman's adjacent possible (2000) for a prestated space, not the one that cannot be prestated (Longo, Montévil and Kauffman 2012); no listed range keeping widening is the pigeonhole of finite recurrence, with the open-ended evolution papers (Bedau and others 2000; Taylor and others 2016; Adams and others 2017) as neighbours. The lexical order is the two-tier order, near Sen's achievement and freedom (1985); assembly theory is an analogy. Graded in UE10's NOTE, REVIEW-UE10 and RECHECK-UE10.",
-    "zh": "覆盖是进程范围之族的下（Hoare）预序，恰为对每一向上封闭于包含之判据的支配；依 AI 之读，即偏好灵活性之一致序形式（Kreps 1979）。选项无序时即机会集排序共有之包含（Jones 与 Sugden 1982；Bossert、Pattanaik 与 Xu 1994），亦即 Foster 的有效自由在容纳一切偏好时的情形（1993；2011），Pattanaik 与 Xu（1990）则计选项。全部可能无所增即 Arrow 与 Fisher（1974）及 Henry（1974）之不可逆前提；准选择价值需学习与延迟，未被捕捉，覆盖为线性时间（van Glabbeek 1990）。视界内之可能为预先陈述之空间重述 Kauffman 之邻近可能（2000），非不可预先陈述者（Longo、Montévil 与 Kauffman 2012）；无列表之范围持续扩大即有限复现之鸽巢原理，开放式演化诸文为近邻。字典序即二层之序，近 Sen 之成就与自由（1985）；组装理论为类比。分级见 UE10 之 NOTE、REVIEW-UE10 与 RECHECK-UE10。"
+    "zh": "覆盖是进程范围之族的下（Hoare）预序，恰为对每一向上封闭于包含之判据的支配；依 文本解读，即偏好灵活性之一致序形式（Kreps 1979）。选项无序时即机会集排序共有之包含（Jones 与 Sugden 1982；Bossert、Pattanaik 与 Xu 1994），亦即 Foster 的有效自由在容纳一切偏好时的情形（1993；2011），Pattanaik 与 Xu（1990）则计选项。全部可能无所增即 Arrow 与 Fisher（1974）及 Henry（1974）之不可逆前提；准选择价值需学习与延迟，未被捕捉，覆盖为线性时间（van Glabbeek 1990）。视界内之可能为预先陈述之空间重述 Kauffman 之邻近可能（2000），非不可预先陈述者（Longo、Montévil 与 Kauffman 2012）；无列表之范围持续扩大即有限复现之鸽巢原理，开放式演化诸文为近邻。字典序即二层之序，近 Sen 之成就与自由（1985）；组装理论为类比。分级见 UE10 之 NOTE、REVIEW-UE10 与 RECHECK-UE10。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReachableRanges.lean",
   "aliases": [
@@ -941,7 +941,7 @@
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
       "role": "statement",
-      "sha256": "32ae6da01932c264cb8b73eadb17bddf713f7ff185d1afe00b7c4672558746f1"
+      "sha256": "ee7b6c6c7d782bd27685b7ddfed8a9c2f26d5c9e1406e8e405bf2cd5ae4b31d1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

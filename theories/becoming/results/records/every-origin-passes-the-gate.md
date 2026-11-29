@@ -53,7 +53,7 @@ An independent review; the first origin step where p is decided.
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren, 16 October 2026, chose “Closest gaps first” on the I4 classification table. The table read LivingOrganization as a join candidate: Becoming.Gated asked for keeping in both directions, and the one-directional trace law was unstated. This result states it, with the earlier Gated law as its case. Readings (the AI's, which Ren took on 16 October 2026): the gate locates where an origin can enter; reflecting is "present after only if present before", and an organization's pool was either there already or came in through an entry.
+Ren, 16 October 2026, chose “Closest gaps first” on the I4 classification table. The table read LivingOrganization as a join candidate: Becoming.Gated asked for keeping in both directions, and the one-directional trace law was unstated. This result states it, with the earlier Gated law as its case. Readings (which Ren took on 16 October 2026): the gate locates where an origin can enter; reflecting is "present after only if present before", and an organization's pool was either there already or came in through an entry.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -103,4 +103,4 @@ Aliases: `Becoming.Gated.origin`, `Becoming.Gated.leaving_passes_gate`, `Becomin
 
 </details>
 
-Documentary review UTC: `2026-10-16T18:25:05+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

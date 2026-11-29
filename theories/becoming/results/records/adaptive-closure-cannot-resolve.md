@@ -49,7 +49,7 @@ State the law on the core's processes for any reference outside what is retained
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Abstaining where the view does not settle the answer is the reject option (Chow 1970) and the "I don't know" answer of KWIK learning (Li, Littman and Walsh 2008); reading closure as activity that no longer meets its reference is the AI's reading.
+Abstaining where the view does not settle the answer is the reject option (Chow 1970) and the "I don't know" answer of KWIK learning (Li, Littman and Walsh 2008); reading closure as activity that no longer meets its reference is the proposed reading.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -79,4 +79,4 @@ Aliases: `adaptive closure`, `适应性封闭`, `Generative.NormativeActivity.ad
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

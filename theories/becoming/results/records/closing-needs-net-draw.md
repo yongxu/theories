@@ -62,7 +62,7 @@ State the margin where the rest adjust (the others' taking responding to the lev
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren's first confirmed reading: possibilities are what can form next from what exists, and a formation's contribution is the future with it minus the future without it. Here what can form next is read as the formations the levels admit at each step, and without it as the part withheld with the rest of the exchange unchanged; Ren confirmed the reading, and this formalization is the AI's, adopted on Ren's delegation. Ren said that “not harm” is “a phase transition with a clear boundary, not some "outside will or belief"”. A reading (an AI argument): the boundary between closing and not closing is fixed by the part's own net exchange on required conditions, and a part that has given back at least what it took up to a step closes nothing at that step, with no will or belief from outside the dynamics. The reading and the names, such as admission, withholding and net draw, are the AI's; the reading is adopted on Ren's delegation, and the names are adopted under Ren's naming rule (DELEGATED-CHOICES D35, D36).
+Ren's first confirmed reading: possibilities are what can form next from what exists, and a formation's contribution is the future with it minus the future without it. Here what can form next is read as the formations the levels admit at each step, and without it as the part withheld with the rest of the exchange unchanged; Ren confirmed the reading, and this formalization is adopted under the recorded delegation. Ren said that “not harm” is “a phase transition with a clear boundary, not some "outside will or belief"”. A reading (an argument): the boundary between closing and not closing is fixed by the part's own net exchange on required conditions, and a part that has given back at least what it took up to a step closes nothing at that step, with no will or belief from outside the dynamics. The reading and the names, such as admission, withholding and net draw, are the AI's; the reading is adopted on Ren's delegation, and the names are adopted under Ren's naming rule (DELEGATED-CHOICES D35, D36).
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -127,4 +127,4 @@ Aliases: `Becoming.Web.Admits`, `Becoming.Web.supported_iff_admits`, `Becoming.W
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

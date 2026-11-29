@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-10-25T21:32:44+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "On a two-sided web, ranking every course keeping widening by name above every course admitting alike, wider at first and mixed with it, closes a cycle, only with unlisted static courses. Widening with a lag decides UE4's lag, as does a tail order; it and eventual widening relate one pair oppositely.",
     "zh": "在两侧之网上，把每个按名持续扩大的进程排在每个所纳相同、起初更宽且与之混杂者之上便闭成一环，仅在静态所纳无列表时。带滞后的扩大判定 UE4 的滞后，尾序亦然；带滞后的扩大与最终扩大于一对进程方向相反。"
@@ -487,8 +487,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T212948.819150Z): Becoming.ComparingCourses, 244 declarations, every one with an empty axiom report, all cited here; Web.Linked.append generalizes the landed Web.Linked.snoc and sits beside it until moved below. Built in one session; an independent read-only review by a separate AI agent (REVIEW-UE9), every finding taken, and a re-check (RECHECK-UE9), every finding taken but one, in study section 421; no person's review recorded.",
-    "zh": "Lean 4.29.1 合并检查器实查（回执 20261025T212948.819150Z）：Becoming.ComparingCourses 之 244 项声明，公理报告皆空，本记录全引；Web.Linked.append 推广已落地之 Web.Linked.snoc，移至下层前与之并存。于一会话中构建；另一 AI 代理作独立只读审查（REVIEW-UE9），其所见皆采，并作复查（RECHECK-UE9），其所见除一项外皆采，见研究第 421 节；尚无人审之记录。"
+    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261025T212948.819150Z): Becoming.ComparingCourses, 244 declarations, every one with an empty axiom report, all cited here; Web.Linked.append generalizes the landed Web.Linked.snoc and sits beside it until moved below. Built in one session; an independent read-only review by a separate AI agent (REVIEW-UE9), every finding taken, and a re-check (RECHECK-UE9), every finding taken but one, in study section 421.",
+    "zh": "Lean 4.29.1 合并检查器实查（回执 20261025T212948.819150Z）：Becoming.ComparingCourses 之 244 项声明，公理报告皆空，本记录全引；Web.Linked.append 推广已落地之 Web.Linked.snoc，移至下层前与之并存。于一会话中构建；另一 AI 代理作独立只读审查（REVIEW-UE9），其所见皆采，并作复查（RECHECK-UE9），其所见除一项外皆采，见研究第 421 节。"
   },
   "next_delta": {
     "en": "What a course keeps reachable is read (what-a-course-keeps-reachable): with a lag it is built as this record's lagged order is, on families of courses; what carries a course's openings remains; a reason, or a premise, for counting early steps or reading only tails; review by a person.",
@@ -496,7 +496,7 @@
   },
   "correspondence": {
     "en": "Infinite ethics and social choice: law 1's one-pair form has the shape of Askell's (2018) incomparability argument, in which Pareto, transitivity, permutability and invariance across qualitative duplicates force incomparability between infinite worlds, here in one direction only; the exchange is an instance of relative anonymity, or permutation invariance (Sen 1984; Asheim, d'Aspremont and Banerjee 2010; Goodman and Lederman 2024); Diamond (1965) and Basu and Mitra (2003) are distant; ranking by the number of options (Pattanaik and Xu 1990) is the neighbour for counting scale. Suzumura consistency (1976) and Szpilrajn's extension theorem (1930) are vocabulary only. Read by the AI, eventual widening is decided by tails, like a dictatorship of the future (Chichilnisky 1996). Delayed simulation for Büchi automata (Etessami, Wilke and Schuller 2001; 2005) is the analogue of a lag for each admission, delay games with bounded lookahead (Hosch and Landweber 1972; Holtmann, Kaiser and Thomas 2012) of a uniform lag; overtaking and catching up (Atsumi 1965; von Weizsäcker 1965; Gale 1967; Brock 1970) are scalar and distant. Graded in UE9's NOTE and REVIEW-UE9; the readings are the AI's.",
-    "zh": "无限伦理与社会选择：律一之单对形式具 Askell（2018）不可比论证之形，此处只在一个方向上；交换是相对匿名或置换不变之一例（Sen 1984；Asheim、d'Aspremont 与 Banerjee 2010；Goodman 与 Lederman 2024）；Diamond（1965）与 Basu、Mitra（2003）较远；按选项数目排序（Pattanaik 与 Xu 1990）是计规模之近邻。Suzumura 一致性与 Szpilrajn 延拓定理只是用语。依 AI 之读，最终扩大由尾决定，如未来之独裁（Chichilnisky 1996）。延迟模拟（Etessami、Wilke 与 Schuller 2001）类于每次所纳各自之滞后，有界前瞻之延迟博弈（Hosch 与 Landweber 1972）类于一致之滞后；超越与追赶（Atsumi 1965；von Weizsäcker 1965）为标量，较远。分级见 UE9 之 NOTE.md 与 REVIEW-UE9.md；读法皆 AI 之读。"
+    "zh": "无限伦理与社会选择：律一之单对形式具 Askell（2018）不可比论证之形，此处只在一个方向上；交换是相对匿名或置换不变之一例（Sen 1984；Asheim、d'Aspremont 与 Banerjee 2010；Goodman 与 Lederman 2024）；Diamond（1965）与 Basu、Mitra（2003）较远；按选项数目排序（Pattanaik 与 Xu 1990）是计规模之近邻。Suzumura 一致性与 Szpilrajn 延拓定理只是用语。依 文本解读，最终扩大由尾决定，如未来之独裁（Chichilnisky 1996）。延迟模拟（Etessami、Wilke 与 Schuller 2001）类于每次所纳各自之滞后，有界前瞻之延迟博弈（Hosch 与 Landweber 1972）类于一致之滞后；超越与追赶（Atsumi 1965；von Weizsäcker 1965）为标量，较远。分级见 UE9 之 NOTE.md 与 REVIEW-UE9.md；均属文本解读。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ComparingCourses.lean",
   "aliases": [
@@ -910,7 +910,7 @@
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
       "role": "statement",
-      "sha256": "32ae6da01932c264cb8b73eadb17bddf713f7ff185d1afe00b7c4672558746f1"
+      "sha256": "ee7b6c6c7d782bd27685b7ddfed8a9c2f26d5c9e1406e8e405bf2cd5ae4b31d1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

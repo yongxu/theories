@@ -8,15 +8,15 @@
   "kind": "assessment",
   "status": "reviewed-scoped",
   "family": "F04",
-  "reviewed_at_utc": "2026-10-22T13:22:29+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "In each published way of selecting a deployed model's behaviour the signal is a function of what its deciders read, so the selection laws' premise holds by construction; three published measurements find optimizing through that coupling lowering what the deciders do not read, the third in part.",
     "zh": "已发表之每一选择已部署模型行为之法，其信号皆为决定者所读者之函数，故选择之律之前提依构造成立；三项已发表之测量见经决定者之耦合优化，升其所读而降其所不读者，第三项仅部分如此。"
   },
   "hypotheses": [
     {
-      "en": "The identification of each pipeline as a web (formations, conditions, coupling) is the AI reading of its published construction; figures are from the papers abstracts, read 22 October 2026; section 2's Constitutional AI figures and section 1's note on Sharma et al. are from the papers' bodies, read 8 November 2026.",
-      "zh": "将每一流程识别为网（形成、条件、耦合）为对其已发表构造之 AI 读法；数字取自论文摘要，2026年10月22日所读；第 2 节宪法式 AI 之数字与第 1 节关于 Sharma 等之附记取自论文正文，2026年11月8日所读。"
+      "en": "The identification of each pipeline as a web (formations, conditions, coupling) is the interpretation of its published construction; figures are from the papers abstracts, read 22 October 2026; section 2's Constitutional AI figures and section 1's note on Sharma et al. are from the papers' bodies, read 8 November 2026.",
+      "zh": "将每一流程识别为网（形成、条件、耦合）为对其已发表构造之 读法；数字取自论文摘要，2026年10月22日所读；第 2 节宪法式 AI 之数字与第 1 节关于 Sharma 等之附记取自论文正文，2026年11月8日所读。"
     }
   ],
   "correspondence": {

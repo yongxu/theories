@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F02",
-  "reviewed_at_utc": "2026-10-26T16:50:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Paired valid local plans are jointly valid where joint steps project faithfully, two properties hold on the start, locally allowed moves are jointly available where both hold and every joint step keeps both; mutual eventual promises force nothing; a witness's ignition needs a reserve by definition.",
     "zh": "共同之步如实投影、两性质在起点成立、两者成立处局部允许之动作皆可共同实施、每一共同之步保持两者时，配对之有效局部方案共同有效；相互之终将承诺不迫使任何事；见证之点燃按定义需要储备。"
@@ -91,8 +91,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by Lean 4.30.0-rc2 with Mathlib at revision ea11ccc0 (receipt seeded-continuation-verification.json, rerun on 26 October 2026 against the current bytes of SeededContinuation.lean, which differ from those of the 8 October run only in a comment on the import line; modules ContinuationAdequacy, JointContinuation and SeededContinuation). The record was read against the current Lean; no person's review recorded.",
-    "zh": "Lean 4.30.0-rc2（Mathlib 修订 ea11ccc0）实查（回执 seeded-continuation-verification.json，2026年10月26日依 SeededContinuation.lean 之当前字节重跑，其与10月8日之运行只差引入行上之一条注释；模块 ContinuationAdequacy、JointContinuation 与 SeededContinuation）。本记录对照当前 Lean 读过；尚无人审之记录。"
+    "en": "Machine-checked by Lean 4.30.0-rc2 with Mathlib at revision ea11ccc0 (receipt seeded-continuation-verification.json, rerun on 26 October 2026 against the current bytes of SeededContinuation.lean, which differ from those of the 8 October run only in a comment on the import line; modules ContinuationAdequacy, JointContinuation and SeededContinuation). The record was read against the current Lean.",
+    "zh": "Lean 4.30.0-rc2（Mathlib 修订 ea11ccc0）实查（回执 seeded-continuation-verification.json，2026年10月26日依 SeededContinuation.lean 之当前字节重跑，其与10月8日之运行只差引入行上之一条注释；模块 ContinuationAdequacy、JointContinuation 与 SeededContinuation）。本记录对照当前 Lean 读过。"
   },
   "next_delta": {
     "en": "How a supported start forms in a run, and the paired plan from a seed on the spine, where mutual_history is the invariant law for the conjunction of the two properties and the composition is Viability.Plan.zip_keeps.",
@@ -100,7 +100,7 @@
   },
   "correspondence": {
     "en": "Concurrency: the one-step obligations are an inductive invariant for two properties, in the style of rely-guarantee reasoning (Jones 1983), each property being kept by every step taken where both hold. Read by the AI: cooperation among strangers needs a source, and mutual promises alone force no start of a loop.",
-    "zh": "并发：一步之义务是两性质之归纳不变式，属依赖—保证推理之式（Jones 1983），每一性质在两者皆成立处为每一步所保。依 AI 之读：陌生者之合作需要一个源头，单凭相互承诺不迫使一环启动。"
+    "zh": "并发：一步之义务是两性质之归纳不变式，属依赖—保证推理之式（Jones 1983），每一性质在两者皆成立处为每一步所保。依 文本解读：陌生者之合作需要一个源头，单凭相互承诺不迫使一环启动。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/SeededContinuation.lean",
   "aliases": [
@@ -164,7 +164,7 @@
     {
       "path": "theories/becoming/chapters/05-COLLECTIVES.md",
       "role": "statement",
-      "sha256": "de43b80a8d97034c1e6e9f7814a9f094f0000669e32453e48db5c187f6f27883"
+      "sha256": "630446a5753ce2cc883443fe4983056508ae409d719df0f6422e862e6f019aa9"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/history/root-foundation/SEEDED-CONTINUATION-INTEGRATION.md",

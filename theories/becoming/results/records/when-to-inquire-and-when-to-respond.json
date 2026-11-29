@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F02",
-  "reviewed_at_utc": "2026-11-26T05:04:44+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Given a choice over the readings, good moves chosen from readings exist exactly where each reading has one move good at every configuration giving it. Inquiry can resolve a conflict within a reading but changes the history the response occurs in, as the checked dosing case shows.",
     "zh": "在读数上有选择时，由读数选出的好动作存在，恰当每个读数都有一个在给出它的每个构形上都好的动作。探究能化解一个读数之内的冲突，却改变回应所在的历史，如所检查的给药例所示。"
@@ -146,8 +146,8 @@
     "zh": "在核心上陈述给药例：探究作为一个过程的动作，其读数由其自身之步形成，使探究何时有助于回应由可达读数读出，而非由具名数值。"
   },
   "correspondence": {
-    "en": "Choosing from observation classes is an observation-based (memoryless) policy for a partially observed system; that probing changes what the later response meets is the dual effect of control (Feldbaum 1960). Reading inquiry as a move within the same unfolding is the AI's reading. The worker-handoff study checks the common-response question by exhaustive replay against individual client deadlines on a journal and SQLite queue.",
-    "zh": "由观察类作出选择，是部分可观系统中基于观察（无记忆）的策略；探测改变后来回应之所遇，是控制的对偶效应（Feldbaum 1960）。把探究读作同一展开中的一步，是 AI 的读法。 工作进程交接研究在日志队列与 SQLite 队列上穷举回放，把共同行动能否奏效核对到每项委托的期限。"
+    "en": "Choosing from observation classes is an observation-based (memoryless) policy for a partially observed system; that probing changes what the later response meets is the dual effect of control (Feldbaum 1960). Reading inquiry as a move within the same unfolding is the proposed reading. The worker-handoff study checks the common-response question by exhaustive replay against individual client deadlines on a journal and SQLite queue.",
+    "zh": "由观察类作出选择，是部分可观系统中基于观察（无记忆）的策略；探测改变后来回应之所遇，是控制的对偶效应（Feldbaum 1960）。把探究读作同一展开中的一步，是此处的读法。 工作进程交接研究在日志队列与 SQLite 队列上穷举回放，把共同行动能否奏效核对到每项委托的期限。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/InquiryChoice.lean",
   "aliases": [
@@ -245,7 +245,7 @@
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",
       "role": "statement",
-      "sha256": "b1072a44ae2f14bd2428d932c4134be6d46f990f98f5c8ab444190ebbf528eaf"
+      "sha256": "794a09a293902e3a8cfc8b15f9606832ebc545acada1522465e0ff1ce4881b76"
     },
     {
       "path": "_process/research/2026-10-05-repository-reconciliation/architecture/DEFECTS-FOUND.md",

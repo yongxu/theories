@@ -65,7 +65,7 @@ The premises a measure for mixed parts would need (a premise beyond the continua
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren wrote that being generative is that “its existence creates more possibilities of becoming - more future, not less”, and that degenerative, neutral and generative dynamics can be identified (“degenerative/neutral/generative”). Ren confirmed that one future has more than another when it keeps everything the other has and adds some, and that the whole is never any center's model of it, so comparison by inclusion licenses no imposed ending; licensing one needs a measure that trades possibilities, a further premise. A reading (the AI's argument): widening reads as generative, narrowing as degenerative and keeping the same as neutral; the mixed case shows that the three are not exhaustive under inclusion, in line with Ren's second confirmed reading: ordering a mixed part needs a measure. What is compared is which formations are admitted; renewal capacity and richness of relations, which Ren also named, are not compared. The reading and the names are the AI's.
+Ren wrote that being generative is that “its existence creates more possibilities of becoming - more future, not less”, and that degenerative, neutral and generative dynamics can be identified (“degenerative/neutral/generative”). Ren confirmed that one future has more than another when it keeps everything the other has and adds some, and that the whole is never any center's model of it, so comparison by inclusion licenses no imposed ending; licensing one needs a measure that trades possibilities, a further premise. A reading (the argument here): widening reads as generative, narrowing as degenerative and keeping the same as neutral; the mixed case shows that the three are not exhaustive under inclusion, in line with Ren's second confirmed reading: ordering a mixed part needs a measure. What is compared is which formations are admitted; renewal capacity and richness of relations, which Ren also named, are not compared. The reading and the names are the AI's.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -133,4 +133,4 @@ Aliases: `Becoming.Web.Includes`, `Becoming.Web.Exceeds`, `Becoming.Web.Includes
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

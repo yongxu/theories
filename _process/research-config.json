@@ -223,6 +223,8 @@
     "description_zh": "把本来就在那里的道理测绘成跨语言、跨学科、人机可共同核验的公共地图：以三阶、两道硬防火墙与正交的生生伦理组织 Lean 4 耦合适应系统组合理论，联通十六模块零公理关系核心、二十六模块连续与算子外围双核及开放本体、构造性综合与关切涌现、统一校验运行时，并经不可蕴涵防火墙让智慧与生生伦理同动力学清晰并立。",
     "pages": [
       "README.zh.md",
+      "COMMONS.md",
+      "_process/RESULT-WORKFLOW.md",
       "MAP.md",
       "theories/becoming/ONE-PAGE.md",
       "theories/becoming/ONE-PAGE.zh.md",
@@ -256,6 +258,17 @@
       "theories/README.md",
       "theories/becoming/review/README.md",
       "theories/becoming/review/README.zh.md",
+      "experiments/wenli-reading-transfer/PUBLIC-MAP-TRANSFER.md",
+      "experiments/wenli-reading-transfer/PUBLIC-MAP-TRANSFER-KEY.md",
+      "experiments/wenli-reading-transfer/REPAIR-COOP-TRANSFER.md",
+      "experiments/wenli-reading-transfer/REPAIR-COOP-TRANSFER.zh.md",
+      "experiments/wenli-reading-transfer/REPAIR-COOP-TRANSFER-KEY.zh.md",
+      "experiments/wenli-reading-transfer/REPAIR-COOP-TRANSFER-KEY.md",
+      "experiments/real-pipeline-audit/learned-receiver/PROTOCOL.md",
+      "experiments/real-pipeline-audit/learned-receiver/RESULTS.md",
+      "experiments/limited-sensor-oversight/README.md",
+      "experiments/limited-sensor-oversight/multirun/README.md",
+      "experiments/limited-sensor-oversight/multirun/PROTOCOL.md",
       "theories/becoming/review/LOGIC.md",
       "theories/becoming/review/PHILOSOPHY.md",
       "theories/becoming/review/ALIGNMENT.md",
@@ -344,8 +357,8 @@
       },
       {
         "page": "theories/becoming/results/atlas/CROSSWALK.zh.md",
-        "pattern": "可在\\[读者网站\\]\\(https://yongxu\\.github\\.io/theories/connections\\.html\\)上打开\\[连接图\\]\\(map\\.html\\)，也可在本地克隆中打开；GitHub 只显示它的源码",
-        "to": "可打开[连接图](map.html)"
+        "pattern": "\\[互动图\\]\\(https://yongxu\\.github\\.io/theories/connections\\.html\\)",
+        "to": "[互动图](map.html)"
       },
       {
         "page": "theories/becoming/results/atlas/CROSSWALK.zh.md",

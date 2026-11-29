@@ -1127,6 +1127,26 @@ class RepositoryConfigTests(unittest.TestCase):
         for source, target in cfg.get('aliases', {}).items():
             self.assertTrue(target.split('#')[0] in site.SPECIAL or target.split('#')[0] in pages, (source, target))
 
+    def test_both_homepages_link_to_the_contribution_route(self):
+        cfg = site.site_config()
+        files = site.tracked_files()
+        pages = set(site.expand_pages(cfg['pages'], files))
+        links = site.Links(pages, set(cfg['assets']), files, site.tracked_dirs(files),
+                           cfg['repository'], COMMIT, cfg.get('aliases'))
+        rules = site.compile_rewrites(cfg, pages)
+        for name in ('README.md', 'README.zh.md'):
+            with self.subTest(page=name):
+                source = (ROOT / name).read_text()
+                if name == 'README.md':
+                    source = site.first_screen(site.rewritten(name, source, rules))
+                else:
+                    source = site.site_text(name, source, rules)
+                body = site.Page(name, source, links, {}).html
+                for target in ('COMMONS.html', '_process/RESULT-WORKFLOW.html',
+                               f'https://github.com/{cfg["repository"]}/fork',
+                               f'https://github.com/{cfg["repository"]}/compare'):
+                    self.assertIn(f'href="{target}"', body, target)
+
     def test_card_times_do_not_mislead(self):
         cfg = site.site_config()
         cards = {w['label']: w for w in cfg['ways_in']}
@@ -1216,9 +1236,9 @@ class RepositoryConfigTests(unittest.TestCase):
         self.assertEqual(site.rewritten('MAP.md', where, rules), 'on its own:')
         zh = '（正文约十分钟）· [可搜索的读者网站](https://yongxu.github.io/theories/)。'
         self.assertEqual(site.rewritten('README.zh.md', zh, rules), '（正文约十分钟）。')
-        caption = '要浏览同一份数据，可在[读者网站](https://yongxu.github.io/theories/connections.html)上打开[连接图](map.html)，也可在本地克隆中打开；GitHub 只显示它的源码。'
+        caption = '可在[英文图](connections.svg)或[互动图](https://yongxu.github.io/theories/connections.html)中查看。'
         zh_page = site.rewritten('theories/becoming/results/atlas/CROSSWALK.zh.md', '# 对照表\n\n' + caption, rules)  # its other rule needs the title
-        self.assertTrue(zh_page.endswith('要浏览同一份数据，可打开[连接图](map.html)。'), zh_page)
+        self.assertTrue(zh_page.endswith('可在[英文图](connections.svg)或[互动图](map.html)中查看。'), zh_page)
 
     def test_no_page_of_the_site_says_the_site_is_yet_to_come(self):
         cfg = site.site_config()

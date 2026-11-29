@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Inclusion implies retaining what is significant, a preorder, and adding implies exceeding, equivalently from every standpoint under the continuation condition. A balanced flow's part loses a significant continuation exactly where the levels without it admit it and not all its needs fit the margin.",
     "zh": "包含蕴涵保留有意义者（一个预序），增加蕴涵超出；延续条件之下二者从每个立场都成为等价。平衡的流中，部分恰在无它时的水平接纳、而并非每个所需都在余量之内之处失去一个有意义的延续。"
@@ -152,8 +152,8 @@
   ],
   "hypotheses": [
     {
-      "en": "The continuation condition: Unrestricted sig, that from every standpoint the continuation of anything has significance at every step (boundary neutrality over the index (p, t, f)). It is a hypothesis of the theorems and is not proved here; reading “for anything, its continuation into the future has significance” as Unrestricted is an AI reading (D16).",
-      "zh": "延续条件：Unrestricted sig，即从每个立场，任何东西在每一步的延续都有意义（对指标 (p, t, f) 的边界中立）。它是定理的假设，此处不加证明；把“for anything, its continuation into the future has significance”读作 Unrestricted 是 AI 的读法（D16）。"
+      "en": "The continuation condition: Unrestricted sig, that from every standpoint the continuation of anything has significance at every step (boundary neutrality over the index (p, t, f)). It is a hypothesis of the theorems and is not proved here; reading “for anything, its continuation into the future has significance” as Unrestricted is an interpretation (D16).",
+      "zh": "延续条件：Unrestricted sig，即从每个立场，任何东西在每一步的延续都有意义（对指标 (p, t, f) 的边界中立）。它是定理的假设，此处不加证明；把“for anything, its continuation into the future has significance”读作 Unrestricted 是此处的读法（D16）。"
     },
     {
       "en": "Balance (Flow.Balances); the levels with the part withheld exist (WithheldLevels, given by each witness).",
@@ -202,8 +202,8 @@
       "witness": "Becoming.Preemption.not_undermining_yet_loses"
     },
     {
-      "en": "Living significance uses no reading of living; this is an AI reading, open to revision.",
-      "zh": "生生之意义不用 living 的读法；这是 AI 的读法，可以修订。",
+      "en": "Living significance uses no reading of living; this is an interpretation, open to revision.",
+      "zh": "生生之意义不用 living 的读法；这是此处的读法，可以修订。",
       "kind": "correspondence"
     }
   ],
@@ -236,8 +236,8 @@
     "zh": "为混合部分定序的度量，以及多步的比较。"
   },
   "correspondence": {
-    "zh": "条件的来源是 Ren 的句子“for anything, its continuation into the future has significance(doesn't have to be positive, we could argue as long as not harm), or continuation into the future needs to create more significance(being generative)”。Ren 又写道，中心及其边界只存在于认知的结构与动力学中，“so there isn't really who's continuation matters, which requires axiom”，并说“not harm”是“a phase transition with a clear boundary”。读法（AI 论证，D16）：形成的索引读“anything”，形成在一步的延续读“its continuation into the future”，立场的索引读“has significance”不加限定、没有哪个中心特殊；保留读“as long as not harm”，增加读“create more significance”。名称（Unrestricted、Retains、Adds、Preemption 等）是 AI 按 Ren 的命名准则所选。",
-    "en": "The condition's source is Ren's sentence “for anything, its continuation into the future has significance(doesn't have to be positive, we could argue as long as not harm), or continuation into the future needs to create more significance(being generative)”. Ren also wrote that a center and its boundary exist only within cognitive structure and dynamics, “so there isn't really who's continuation matters, which requires axiom”, and that “not harm” is “a phase transition with a clear boundary”. The reading (an AI argument, D16): the formation index reads “anything”, a formation's continuation at a step reads “its continuation into the future”, and the standpoint index reads “has significance” unqualified, with no center privileged; retaining reads “as long as not harm”, and adding reads “create more significance”. The names (Unrestricted, Retains, Adds, Preemption and others) are the AI's, chosen by Ren's naming standard."
+    "zh": "条件的来源是 Ren 的句子“for anything, its continuation into the future has significance(doesn't have to be positive, we could argue as long as not harm), or continuation into the future needs to create more significance(being generative)”。Ren 又写道，中心及其边界只存在于认知的结构与动力学中，“so there isn't really who's continuation matters, which requires axiom”，并说“not harm”是“a phase transition with a clear boundary”。读法（D16）：形成的索引读“anything”，形成在一步的延续读“its continuation into the future”，立场的索引读“has significance”不加限定、没有哪个中心特殊；保留读“as long as not harm”，增加读“create more significance”。名称（Unrestricted、Retains、Adds、Preemption 等）依所列命名准则选取。",
+    "en": "The condition's source is Ren's sentence “for anything, its continuation into the future has significance(doesn't have to be positive, we could argue as long as not harm), or continuation into the future needs to create more significance(being generative)”. Ren also wrote that a center and its boundary exist only within cognitive structure and dynamics, “so there isn't really who's continuation matters, which requires axiom”, and that “not harm” is “a phase transition with a clear boundary”. The reading (an argument, D16): the formation index reads “anything”, a formation's continuation at a step reads “its continuation into the future”, and the standpoint index reads “has significance” unqualified, with no center privileged; retaining reads “as long as not harm”, and adding reads “create more significance”. The names (Unrestricted, Retains, Adds, Preemption and others) follow Ren's naming standard."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean",
   "aliases": [

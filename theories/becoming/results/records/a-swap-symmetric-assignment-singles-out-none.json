@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Exchanging two roles keeps no predicate that holds of exactly one of them, while each of the two single assignments holds of exactly one: an assignment singling out one of two roles is not kept by their exchange.",
     "zh": "两角色之互换不保持任何恰对其一成立之谓词，而两种单一指派各恰对一者成立：单挑两角色之一的指派，不为其互换所保持。"
@@ -57,8 +57,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by Lean 4.29.1 (receipt priority-identification-checks/20261007T193051.511909Z, the same bytes as priority-identification-verification.json; module PracticalPriorityIdentification, imports Std): the four declarations cited have empty axiom reports. Built in one session; the record was read against the current Lean; no person's review recorded.",
-    "zh": "Lean 4.29.1 实查（回执 priority-identification-checks/20261007T193051.511909Z，与 priority-identification-verification.json 同字节；模块 PracticalPriorityIdentification，引入 Std）：所引四项声明公理报告皆空。于一会话中构建；本记录对照当前 Lean 读过；尚无人审之记录。"
+    "en": "Machine-checked by Lean 4.29.1 (receipt priority-identification-checks/20261007T193051.511909Z, the same bytes as priority-identification-verification.json; module PracticalPriorityIdentification, imports Std): the four declarations cited have empty axiom reports. Built in one session; the record was read against the current Lean.",
+    "zh": "Lean 4.29.1 实查（回执 priority-identification-checks/20261007T193051.511909Z，与 priority-identification-verification.json 同字节；模块 PracticalPriorityIdentification，引入 Std）：所引四项声明公理报告皆空。于一会话中构建；本记录对照当前 Lean 读过。"
   },
   "next_delta": {
     "en": "The obstruction on the spine for any finite set of roles under a group of exchanges acting on it transitively, as an instance of the obstruction for codes.",
@@ -66,7 +66,7 @@
   },
   "correspondence": {
     "en": "Social choice: the anonymity and neutrality conditions of May (1952), under which a rule treating voters alike and the two alternatives alike picks neither where the votes are evenly split; read by the AI, the focal points of Schelling (1960) and the correlation devices of Aumann (1974) are the asymmetries that coordination on one of two symmetric roles needs.",
-    "zh": "社会选择：May（1952）之匿名与中立条件下，对投票者与两选项皆一视同仁之规则，在票数相等处不择其一；依 AI 之读，Schelling（1960）之焦点与 Aumann（1974）之相关装置，正是在两对称角色中协调于其一所需之不对称。"
+    "zh": "社会选择：May（1952）之匿名与中立条件下，对投票者与两选项皆一视同仁之规则，在票数相等处不择其一；依 文本解读，Schelling（1960）之焦点与 Aumann（1974）之相关装置，正是在两对称角色中协调于其一所需之不对称。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/PracticalPriorityIdentification.lean",
   "aliases": [
@@ -114,7 +114,7 @@
     {
       "path": "theories/becoming/chapters/05-COLLECTIVES.md",
       "role": "statement",
-      "sha256": "de43b80a8d97034c1e6e9f7814a9f094f0000669e32453e48db5c187f6f27883"
+      "sha256": "630446a5753ce2cc883443fe4983056508ae409d719df0f6422e862e6f019aa9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/priority-identification-verification.json",

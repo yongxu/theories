@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-28T12:30:49+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "每个世界的每个列表都有按不可分辨计的关系项数，恰是排中律；名字可以计二而关系计一；按出现读，每个流都把参与者列出一次而数量不变。",
     "en": "That every list of every world has a number of relata up to indiscernibility is exactly excluded middle, and names can count two where relations count one; read by occurrence, every flow lists what takes part once with its amounts unchanged."
@@ -179,8 +179,8 @@
     "zh": "把世界关系项的不可分辨与跨框架的配置相似联系起来，使关系项与配置按同一种相似计数。"
   },
   "correspondence": {
-    "zh": "缘起同列出一次之记录。读法（AI 的）：同一本身经关系只能读到不可分辨为止，核心的名字比关系多给一份已定的同一：对每个世界问，经关系的计数只在排中律下固定，正如计数之记录中的 law_iff_em。按出现读，列出一次固定的是“一次参与”是什么，对数量不限制任何东西。见整合文档。",
-    "en": "Provenance as for the record of listing once. Reading (the AI's): identity itself is read off the relations only up to indiscernibility, and the core's names give one decided identity more than the relations do: asked of every world, the count through relations is fixed only under excluded middle, as in the law_iff_em of the record of counts. Read by occurrence, listing once fixes what one taking part is and restricts nothing for the amounts. See the integration document."
+    "zh": "缘起同列出一次之记录。读法：同一本身经关系只能读到不可分辨为止，核心的名字比关系多给一份已定的同一：对每个世界问，经关系的计数只在排中律下固定，正如计数之记录中的 law_iff_em。按出现读，列出一次固定的是“一次参与”是什么，对数量不限制任何东西。见整合文档。",
+    "en": "Provenance as for the record of listing once. Reading: identity itself is read off the relations only up to indiscernibility, and the core's names give one decided identity more than the relations do: asked of every world, the count through relations is fixed only under excluded middle, as in the law_iff_em of the record of counts. Read by occurrence, listing once fixes what one taking part is and restricts nothing for the amounts. See the integration document."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Listing.lean",
   "aliases": [

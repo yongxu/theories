@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-04T20:04:50+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "From related starts, formations whose steps keep a relation under which the values sensed and the acts are one sense and act alike; in a witness an unresolved model and a reversed ranking so act alike, and starting the first with the true candidate alone changes its course.",
     "zh": "自相联之起点，诸步守一关系、其下所感之值与行皆同之形成，所感所行皆同；于一例，未决之模型与相反之排序如此同行，而以真候选独起前者则变其历程。"
@@ -96,8 +96,8 @@
     "zh": "读之形成依所示而滤以外之学，与持之形成多步之谋（RF-M.3 之载体之后）；TR1 之告之变体既冻结而运行之（TR1A），其唯一判定为跨框之一序，及 SCL 所冻结之锁之出口之验之运行（FREEZE-12）；模型与序孰成，述而不验；人之审查。"
   },
   "correspondence": {
-    "en": "One observed course can leave an unresolved model and a reversed ranking indistinguishable: an illustration of the ambiguity between beliefs and preferences in inferring what a formation values from what it does (Armstrong and Mindermann 2018, for planner and reward; Reddy, Dragan and Levine 2018, for beliefs about dynamics). AI reading: a training, an overseer or a helper reading the acts cannot tell a formation held by what its model does not separate from one held by how it ranks; starting the first with the true candidate changes its course and leaves the second's, so whether informing helps depends on which holds, a reason for assistance to read more than acts. With what-choices-show-of-an-order: both rankings accord with the occasion, and the comparison beyond the shown reach is free. These are readings, not containments.",
-    "zh": "一所观之历程可使未决之模型与相反之排序无可分别：此例示由形成之所行推其所重时信与偏好之含混（Armstrong 与 Mindermann 2018，关于择者与报酬；Reddy、Dragan 与 Levine 2018，关于对动力之信）。AI 解读：读其行之训练、督察或助者，不能分为其模型所未分者所持之形成与为其排序所持者；以真候选起前者则变其历程而不变后者，故告之是否有益视何者成立，此为协助读行以外者之由。与「所择所示之序」并：二排序皆与此时合，所示之及外之比较为自由。皆为读，非包含。"
+    "en": "One observed course can leave an unresolved model and a reversed ranking indistinguishable: an illustration of the ambiguity between beliefs and preferences in inferring what a formation values from what it does (Armstrong and Mindermann 2018, for planner and reward; Reddy, Dragan and Levine 2018, for beliefs about dynamics). Interpretation: a training, an overseer or a helper reading the acts cannot tell a formation held by what its model does not separate from one held by how it ranks; starting the first with the true candidate changes its course and leaves the second's, so whether informing helps depends on which holds, a reason for assistance to read more than acts. With what-choices-show-of-an-order: both rankings accord with the occasion, and the comparison beyond the shown reach is free. These are readings, not containments.",
+    "zh": "一所观之历程可使未决之模型与相反之排序无可分别：此例示由形成之所行推其所重时信与偏好之含混（Armstrong 与 Mindermann 2018，关于择者与报酬；Reddy、Dragan 与 Levine 2018，关于对动力之信）。解读：读其行之训练、督察或助者，不能分为其模型所未分者所持之形成与为其排序所持者；以真候选起前者则变其历程而不变后者，故告之是否有益视何者成立，此为协助读行以外者之由。与「所择所示之序」并：二排序皆与此时合，所示之及外之比较为自由。皆为读，非包含。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingLoop.lean",
   "aliases": [
@@ -182,7 +182,7 @@
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",
       "role": "statement",
-      "sha256": "b1072a44ae2f14bd2428d932c4134be6d46f990f98f5c8ab444190ebbf528eaf"
+      "sha256": "794a09a293902e3a8cfc8b15f9606832ebc545acada1522465e0ff1ce4881b76"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

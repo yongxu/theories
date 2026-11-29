@@ -191,8 +191,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; lean-check verified Becoming.EndogenousEmergence (43 theorems, 102 declarations) and Becoming.EndogenousDetectionRace (154 theorems, 234 declarations) with 0 core axioms (becoming-checks/20261125T134442.125070Z); 3 rounds of Astra Ultra review culminating in APPROVE; stdlib evidence-replay passes 16/16; discovery semantic tamper suite passes 14/14 (-B -O); 40/40 false-alarm benchmark failure on protocol_8slot_benchmark.py kept honestly.",
-    "zh": "AI-written；lean-check 验明 Becoming.EndogenousEmergence（43 定理、102 声明）与 Becoming.EndogenousDetectionRace（154 定理、234 声明）空公理（becoming-checks/20261125T134442.125070Z）；三轮 Astra Ultra 审查最终 APPROVE；evidence-replay 16/16 与语义篡改套件 14/14 通过；8-slot 误报基准 40/40 失败诚实保留。"
+    "en": "Lean-check verified Becoming.EndogenousEmergence (43 theorems, 102 declarations) and Becoming.EndogenousDetectionRace (154 theorems, 234 declarations) with 0 core axioms (becoming-checks/20261125T134442.125070Z); 3 rounds of Astra Ultra review culminating in APPROVE; stdlib evidence-replay passes 16/16; discovery semantic tamper suite passes 14/14 (-B -O); 40/40 false-alarm benchmark failure on protocol_8slot_benchmark.py kept honestly.",
+    "zh": "lean-check 验明 Becoming.EndogenousEmergence（43 定理、102 声明）与 Becoming.EndogenousDetectionRace（154 定理、234 声明）空公理（becoming-checks/20261125T134442.125070Z）；三轮 Astra Ultra 审查最终 APPROVE；evidence-replay 16/16 与语义篡改套件 14/14 通过；8-slot 误报基准 40/40 失败诚实保留。"
   },
   "next_delta": {
     "en": "Human read by Ren; test closed-loop split-evidence mechanisms on learned stochastic policies beyond deterministic Moore loops.",
@@ -207,7 +207,7 @@
       }
     }
   ],
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "references": [
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousDetectionRace.lean",

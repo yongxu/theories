@@ -1,0 +1,31 @@
+{
+  "heldout_seed_ranges_inclusive": {
+    "partial": [
+      92000,
+      92095
+    ],
+    "timely": [
+      91000,
+      91095
+    ],
+    "withheld": [
+      93000,
+      93095
+    ]
+  },
+  "sha256": {
+    "experiments/learned-claim-agents/PROTOCOL.md": "7f6c8f0f3776322c939e96c6b2f5ff477e7765e1f96c4e2d9953cbce6e8070d7",
+    "experiments/learned-claim-agents/model.py": "5c40ee0f6ea9e2c3fd20f53e05f51508fc13b9ab33ba419b7548b0ee1ab8a483",
+    "experiments/learned-claim-agents/protocol-freeze.json": "2a09b382d43242e8aa6859df404932b8d49e30ec0f42d73895d2d411aeed838b",
+    "experiments/learned-claim-agents/results.json": "616b08a575e70bb3cc2b2e8f9605f38226c471693b02cee086d49c873a632c52",
+    "experiments/real-pipeline-audit/learned-receiver/PROTOCOL.md": "e4d3d55ba8f5a029d164ad8d7839eccf422f46eee58164f68fbbd3ceef65ac46",
+    "experiments/real-pipeline-audit/learned-receiver/calibration.json": "99f0c9b768ec72b51026a2426538daf3ace4fd6f77def5360d3aaa80ae996cb6",
+    "experiments/real-pipeline-audit/learned-receiver/policies.py": "25f0f0705fc5f84a963f70fb999d67843c3b04a55b32b3bd8fa934f668f9d301",
+    "experiments/real-pipeline-audit/learned-receiver/receiver.py": "a529984b5f9d2d6ae5886291fbdb4a5a5a81f6c4f0d22967e357eee3b8ceca05",
+    "experiments/real-pipeline-audit/learned-receiver/run.py": "244a4bad96efcb8af9b5599318e13e7e9414847d3705537d98622041d53d1ca6",
+    "experiments/real-pipeline-audit/learned-receiver/score.py": "ebae300c56bf3511ca8c12e21b99b9e88ffcc6d448f8d4edc628fbede25f429f",
+    "experiments/real-pipeline-audit/learned-receiver/snapshot.json": "8a4e97aefa95127fa82acc5fcc8c298608daf5af748ab10e91fa90a8065b19b7",
+    "experiments/real-pipeline-audit/learned-receiver/snapshot.py": "8656c3b7caf988c5c281031a9d9cbae19c02b136d82f64e6e8ce7cac144e83fe",
+    "experiments/real-pipeline-audit/learned-receiver/test_study.py": "fd502c88deed3b9ee408fe0ee436bdb508090b9bd95c4f3cb4659dde705e7dc4"
+  }
+}

@@ -62,7 +62,7 @@ Renewal reaching one formation only, read through support, so that a gift to a r
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (the AI's): β and γ read from the routes are the benefit and cost of the repeated donation game, so γ < β is that game's b > c with its parts named, not a finding about which parts exist. The failed-renewal witness has the shape of food sharing among vampire bats (Wilkinson 1984); no quantity is compared.
+Reading: β and γ read from the routes are the benefit and cost of the repeated donation game, so γ < β is that game's b > c with its parts named, not a finding about which parts exist. The failed-renewal witness has the shape of food sharing among vampire bats (Wilkinson 1984); no quantity is compared.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -90,4 +90,4 @@ Aliases: `what decides giving against keeping on a flow`, `Becoming.PairFlow.Rou
 
 </details>
 
-Documentary review UTC: `2026-11-05T20:42:24+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

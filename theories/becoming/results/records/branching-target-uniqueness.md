@@ -55,7 +55,7 @@ Tests include conditions, negation, conjunction and action successors; their app
 
 - none
 - related, not a proved adapter: [joint-target-uniqueness](joint-target-uniqueness.md). Similar header, different tests and models; no adapter between these lemmas is asserted.
-- related, not a proved adapter: [configurations-alike-by-relation](configurations-alike-by-relation.md). Alike.functional: where likeness tells a frame's configurations apart, a configuration is alike to at most one of them; with the identity of configurations read as likeness (an AI reading), this is that identity.
+- related, not a proved adapter: [configurations-alike-by-relation](configurations-alike-by-relation.md). Alike.functional: where likeness tells a frame's configurations apart, a configuration is alike to at most one of them; with the identity of configurations read as likeness (an interpretation), this is that identity.
 
 <a id="sources--来源"></a>
 ### Sources
@@ -91,4 +91,4 @@ Aliases: `Generative.ExplanatoryBranching.same_functional (retired module)`, `Be
 
 </details>
 
-Documentary review UTC: `2026-10-28T11:53:56+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

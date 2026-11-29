@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F11",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Iterating the binary product from a seed keeps, both ways, the seed's being empty, inhabited or of at most one element, and the diagonal keeps distinct elements of the seed distinct; reachability is the least reflexive-transitive relation containing the steps, and with no steps it is equality.",
     "zh": "自种子迭代二元积，双向保持种子之为空、非空或至多一元，对角映射使种子中不同的元素保持不同；可达是含诸步的最小自反传递关系，无步时即相等。"
@@ -91,7 +91,7 @@
   },
   "correspondence": {
     "en": "The tower is the iterated cartesian square; that products keep emptiness and subsingletons is elementary type theory. Reachability as the reflexive-transitive closure of a step relation, its leastness and its triviality without steps are standard. The reading that type formation keeps the seed's boundary and gives no dynamics is the AI's.",
-    "zh": "塔即迭代的笛卡尔平方；积保持空与至多一元，是初等类型论。可达作为步关系的自反传递闭包、其最小性及无步时之平凡，皆属标准。把类型构造读作保持种子之界而不给出动力学，是 AI 的读法。"
+    "zh": "塔即迭代的笛卡尔平方；积保持空与至多一元，是初等类型论。可达作为步关系的自反传递闭包、其最小性及无步时之平凡，皆属标准。把类型构造读作保持种子之界而不给出动力学，是此处的读法。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ProductTower.lean",
   "aliases": [

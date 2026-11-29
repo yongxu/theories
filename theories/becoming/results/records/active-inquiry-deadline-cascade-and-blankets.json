@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-24T04:02:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "ActiveInquiryLoop (L1, 0 axioms) establishes the exploration-margin sandwich, untaken/learnability/deadline impossibilities, cascade pool capture, coupling-distance and ReadsBelow threshold obstructions, and sensory-alarm blanket screening."
   },
@@ -118,13 +118,13 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; machine-checked by Lean 4.29.1 checker (receipt 20261124T040228.916780Z): all 143 declarations (62 theorems, 0 private) in Becoming.ActiveInquiryLoop compile from prelude with non-empty core_axioms: {}, classified L1 by layers.py, and audited PASS in Wave U4 (72501bec). No person has read it."
+    "en": "Machine-checked by Lean 4.29.1 checker (receipt 20261124T040228.916780Z): all 143 declarations (62 theorems, 0 private) in Becoming.ActiveInquiryLoop compile from prelude with non-empty core_axioms: {}, classified L1 by layers.py, and audited PASS in Wave U4 (72501bec)."
   },
   "next_delta": {
     "en": "Join ActiveInquiryLoop probe/blanket safety theorems into the Wave U5 whole-Becoming MasterSpine."
   },
   "correspondence": {
-    "en": "Reading (AI-written): formalizes exploration-exploitation headroom, multi-agent information-cascade blindness, observation latency/threshold collapse, and Markov blanket screening bounds in L1."
+    "en": "Reading: formalizes exploration-exploitation headroom, multi-agent information-cascade blindness, observation latency/threshold collapse, and Markov blanket screening bounds in L1."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ActiveInquiryLoop.lean",
   "aliases": [

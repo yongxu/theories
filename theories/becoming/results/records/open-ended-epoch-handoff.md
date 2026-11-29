@@ -40,7 +40,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261125T073030.514409Z): 123 theorems, 238 declarations, 0 nonempty axioms, 0 warnings. Adversarial review by f2-critic, deltas-critic, and horizon-critic (PASS).
+Verified inside the 0-axiom Init-only core closure with Lean 4.29.1 (becoming-checks/20261125T073030.514409Z): 123 theorems, 238 declarations, 0 nonempty axioms, 0 warnings. Adversarial review by f2-critic, deltas-critic, and horizon-critic (PASS).
 
 Canonical source: [OpenEndedComposition.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean)
 
@@ -54,7 +54,7 @@ Human read by Ren; couple EpochFamily upgrades to stochastic pre-breach discover
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): what is evolvable (modes, sensors, capabilities, envelopes) and what is anchored (substrate law, floors in scope, environment bounds) must be separated, and the anchored side may only tighten; moving a floor to the evolvable side is the wireheading route, and freezing capabilities on the anchored side is lock-in.
+Reading: what is evolvable (modes, sensors, capabilities, envelopes) and what is anchored (substrate law, floors in scope, environment bounds) must be separated, and the anchored side may only tighten; moving a floor to the evolvable side is the wireheading route, and freezing capabilities on the anchored side is lock-in.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -87,4 +87,4 @@ Aliases: —
 
 </details>
 
-Documentary review UTC: `2026-11-25T07:50:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

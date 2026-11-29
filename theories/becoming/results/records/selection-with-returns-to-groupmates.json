@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-03T20:38:38+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Where each unit kept gives b to every other member of the keeper's group and takes c from the keeper, in groups of m members, the whole selects for keeping exactly where b + c times the whole's spread falls short of m b times the spread among groups: Hamilton's rule, with the assortment that share.",
     "zh": "每保留一单位给保留者之组每个其他成员 b、从保留者取走 c 时，在 m 个成员的等大之组中，整体恰在 b + c 乘整体离散小于 m b 乘组间离散时选择保留：即以该份额为同类聚合的 Hamilton 规则。"
@@ -149,8 +149,8 @@
     "zh": "有协同的回报；聚合在世代中如何变化；独立审查。"
   },
   "correspondence": {
-    "en": "Hamilton (1964) for kin and Hamilton (1975) reading the Price equation's among-group share through relatedness within groups; the equivalence of multilevel and inclusive-fitness accounts for additive returns (Queller 1992; Okasha 2006). Here in counts, nothing subtracted and no regression coefficient formed. Readings (the AI's): the verdict turns on how the groups whose members give to each other are founded.",
-    "zh": "Hamilton（1964）论亲缘，Hamilton（1975）以组内亲缘读 Price 方程的组间份额；可加回报下多层选择与广义适合度两种说明等价（Queller 1992；Okasha 2006）。此处以计数陈述，不作减法，不形成回归系数。读法（AI 的）：判定取决于彼此给予的成员所在之组如何建立。"
+    "en": "Hamilton (1964) for kin and Hamilton (1975) reading the Price equation's among-group share through relatedness within groups; the equivalence of multilevel and inclusive-fitness accounts for additive returns (Queller 1992; Okasha 2006). Here in counts, nothing subtracted and no regression coefficient formed. Readings: the verdict turns on how the groups whose members give to each other are founded.",
+    "zh": "Hamilton（1964）论亲缘，Hamilton（1975）以组内亲缘读 Price 方程的组间份额；可加回报下多层选择与广义适合度两种说明等价（Queller 1992；Okasha 2006）。此处以计数陈述，不作减法，不形成回归系数。读法：判定取决于彼此给予的成员所在之组如何建立。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionLevels.lean",
   "aliases": [

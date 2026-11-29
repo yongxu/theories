@@ -35,7 +35,7 @@
 ## Conditions
 
 - Resolution: the unit splits into split t + 1 finer units across each step, refining and never coarsening; amounts at each step stay natural numbers of that step's unit. This is a hypothesis of the theorems, not an axiom.
-- Counting the refinement as a formation that gives is a reading, not a theorem (an AI reading): an amount is a difference made, so a finer distinction is itself a becoming that something must give. The theorems hold under either reading: balance at the refining unit is the counted flow's balance by an identity, and the laws without counting the refinement are stated too.
+- Counting the refinement as a formation that gives is a reading, not a theorem (an interpretation): an amount is a difference made, so a finer distinction is itself a becoming that something must give. The theorems hold under either reading: balance at the refining unit is the counted flow's balance by an identity, and the laws without counting the refinement are stated too.
 - The world premises: a census of activity and every relatum embodied, as in the rest theorem (continued-change-needs-openness); dissipation and enclosure with the refinement counted are the spine's dissipation and enclosure, applied to the flow with the refinement counted.
 
 <a id="does-not-show--未表明"></a>
@@ -133,4 +133,4 @@ Aliases: `Becoming.Flow.withRefinement`, `Becoming.Web.withRefinement`, `Becomin
 
 </details>
 
-Documentary review UTC: `2026-10-28T12:34:32+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

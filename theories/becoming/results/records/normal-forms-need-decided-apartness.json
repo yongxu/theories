@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-28T05:42:01+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "With joining symmetric, two arrangements of a finite stretch are connected by commuting unjoined neighbours exactly where they order joined pairs alike; a complete invariant on the stretch exists exactly where apartness of distinct exchanges is decided, the normal form giving one.",
     "zh": "相连对称时，有限段的两个安排经相邻不相连交换互达，恰当它们对相连之对给出同样先后；段上的完整不变量恰在不同交换的不相连可判定时存在，正规形给出一个。"
@@ -215,7 +215,7 @@
   },
   "correspondence": {
     "en": "This result reuses the sorting and order of “The order of exchanges as the invariant”, without counting the reused converse as an independent result. Its output is the canonical representative of finite named arrangements and the exact decision boundary, connected to worlds through Footprinted. The reading is AI-authored.",
-    "zh": "本结果复用“交换的次序作为不变量”的排序与偏序，不重算逆定理为独立成果。产出是有限、有名安排的规范代表与所需判定的精确边界；原世界的关系通过 Footprinted 实例接入。读法由 AI 提出。"
+    "zh": "本结果复用“交换的次序作为不变量”的排序与偏序，不重算逆定理为独立成果。产出是有限、有名安排的规范代表与所需判定的精确边界；原世界的关系通过 Footprinted 实例接入。此处的对应是一种读法。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OrderNormal.lean",
   "aliases": [

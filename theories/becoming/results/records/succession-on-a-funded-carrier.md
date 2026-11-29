@@ -35,7 +35,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by Lean 4.29.1 in the alignment-continuity run (receipt alignment-continuity-checks/20261008T085311.995516Z, the same bytes as alignment-continuity-verification.json), which binds the current bytes of AlignmentSuccession.lean at its live path under market-generativity/meta-attractor; every cited theorem reports propext, Quot.sound and Classical.choice. The record was read against the current Lean; no person's review recorded.
+Machine-checked by Lean 4.29.1 in the alignment-continuity run (receipt alignment-continuity-checks/20261008T085311.995516Z, the same bytes as alignment-continuity-verification.json), which binds the current bytes of AlignmentSuccession.lean at its live path under market-generativity/meta-attractor; every cited theorem reports propext, Quot.sound and Classical.choice. The record was read against the current Lean.
 
 Canonical source: [AlignmentSuccession.lean](../../../../experiments/market-generativity/meta-attractor/AlignmentSuccession.lean)
 
@@ -77,4 +77,4 @@ Aliases: `Succession on a carrier provided for migration`, `为迁移所备之�
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

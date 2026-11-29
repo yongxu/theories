@@ -57,7 +57,7 @@ Real weights in the periphery as an instance; the strong law (almost every infin
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Ren, 15 October 2026: “"What this line doesn’t reach" is also worth doing”, worlds with probability among it. Known result: Chebyshev's inequality for the binomial (Bernoulli's weak law of large numbers). Here it is given in the core with no axiom, joined to the counting weights of Becoming.Weighted, and the premise not derived is marked. The AI's first reading, “probability is counting plus the premise that the course which happens is typical”, is replaced following Ren's clarification. Ren, 16 October 2026, of this: “we are describing what everything obeys, but at every moment, the actual change depends on the situation … the situation makes it true”. Read so (the AI's reading of Ren's words, which Ren took the same day): natural weights are the numbers of situations taking each step, the law of large numbers counts situations, and which situation happens is fixed by the situation, not by a count (weights-count-situations).
+Ren, 15 October 2026: “"What this line doesn’t reach" is also worth doing”, worlds with probability among it. Known result: Chebyshev's inequality for the binomial (Bernoulli's weak law of large numbers). Here it is given in the core with no axiom, joined to the counting weights of Becoming.Weighted, and the premise not derived is marked. The AI's first reading, “probability is counting plus the premise that the course which happens is typical”, is replaced following Ren's clarification. Ren, 16 October 2026, of this: “we are describing what everything obeys, but at every moment, the actual change depends on the situation … the situation makes it true”. Read so (the proposed reading of Ren's words, which Ren took the same day): natural weights are the numbers of situations taking each step, the law of large numbers counts situations, and which situation happens is fixed by the situation, not by a count (weights-count-situations).
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -131,4 +131,4 @@ Aliases: `Becoming.Typicality.ones`, `Becoming.Typicality.zeros`, `Becoming.Typi
 
 </details>
 
-Documentary review UTC: `2026-10-25T16:34:54+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -2,7 +2,7 @@
 
 [首页](../../README.zh.md) · [English](CANONICAL-MAP.md) · [形式数学核](KERNEL.zh.md) · [道理简核](WISDOM-KERNEL.zh.md) · [一页](ONE-PAGE.zh.md) · [道理地图](THE-MAP-OF-WISDOM.zh.md) · [道理罗塞塔](DAOLI-ROSETTA.zh.md) · [破缺图谱](BREAKAGE-ATLAS.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [动态图集（英文）](results/atlas/ATLAS.md) · [结果总表](../../RESULTS.md)
 
-*AI 撰写的综合总览与单一权威回执总账（2026 年 11 月 28 日双核、三阶两墙与深水区路线 A–B 统一版，依 [AGENTS.md](../../AGENTS.md) 与 [_process/DIRECTION.md](../../_process/DIRECTION.md) 同步至核心回执 `20261128T235219.484476Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准；直跳 [§1 三分钟导览](#quick-tour)）。英文版约 22–29 分钟读完。*
+*核验总账（2026 年 11 月 28 日双核、三阶两墙与深水区路线 A–B 统一版，依 [AGENTS.md](../../AGENTS.md) 与 [_process/DIRECTION.md](../../_process/DIRECTION.md) 同步至核心回执 `20261128T235219.484476Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准；直跳 [§1 三分钟导览](#quick-tour)）。英文版约 22–29 分钟读完。*
 
 > **11 月 28 日双核、三阶两墙与路线 A–B 说明：** 本版收束全部层级：`0` 公理 **Core Kernel I**（`474` 闭包 / `453` 核心 / `16` 模块闭合 `L0-kernel`，锚定 `Becoming.Kernel.*`）、`26/26` 个 `v4.30.0-rc2` 外围模块（`24` Mathlib + `2` 遗留，含 **Core Kernel II** `#24` [`OperationalSpace`](KERNEL.zh.md)、`#20` [`UniversalKernel`](results/records/universal-process-kernel-and-periodic-table.md)、`#19` [`QuantumOperatorLayer`](results/records/quantum-operator-layer-three-layer-architecture.md)、`#21` [`GenerativeViability`](results/records/generative-viability-core.md)（[认知流](results/records/material-cognitive-flow-and-metacognition.md)、[爱场](results/records/non-possessive-generative-coupling-and-love-field.md)）、`#22` [`ScaleIrreducibility`](results/records/scale-irreducibility-hierarchy.md)、`#23` [`OpenOntology`](results/records/open-ontology-and-scale-condensation.md)、`#25` [`ConstructiveSynthesis`](KERNEL.zh.md) 与 `#26` [`ConcernEmergence`](results/records/concern-emergence-and-open-ontology-phases.md)）、统一 CLI [`tools/daoli.py`](../../tools/daoli.py)（`83` 项 `-O` 测试）、[`generative-viability-lab`](../../experiments/generative-viability-lab/RESULTS.md)（`v2.3.0`）、[`cognitive-flow-lab`](../../experiments/cognitive-flow-lab/RESULTS.md)（`v5.0.0`）、[`love-field-lab`](../../experiments/love-field-lab/RESULTS.md)、[`scale-irreducibility-lab`](../../experiments/scale-irreducibility-lab/RESULTS.md)、[`open-ontology-lab`](../../experiments/open-ontology-lab/RESULTS.md)（`v1.0.0`）、[`concern-emergence-lab`](../../experiments/concern-emergence-lab/RESULTS.md)（`v1.1.1`，`1,360` 回合）与 [`real-pipeline-audit`](../../experiments/real-pipeline-audit/RESULTS.md)。
 
@@ -117,7 +117,7 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 动力学告诉你**什么能延续、什么会锁死、什么会破裂**——从不规定**谁的延续应当算在内**：
 - **形式防火墙（[`evaluative-independence-universal`](results/records/evaluative-independence-universal.md)）：** 给定立场 `p : Pos` 与形成 `f : F`（或任一反参数见证），任何可满足且参数独立的纯动力学、随机过程、非短视决策、社会聚合、语境依赖或 CPTP 算子律都不对一切评估赋值蕴涵 `Unrestricted` 关切（`EvaluativeIndependence.Independent.cannot_entail_dep`、`ReadsOnlyDynamics.not_entails`、`masterSpine_cannot_entail_unrestricted`、`seamLoop_metaethical_firewall`、`MetaethicalFirewallWitness`、`QuantumOperatorLayer.EvaluativeFirewallBridge`、`generative_viability_not_entails`，`13/13` `-O` 篡改测试通过）。单向影响之处，自我关切无需庇护下游依附者（`Downstream.one_way`、`EvaluativeBridge.bystander_unreached`）。
 - **生生伦理（与动力学并立）：** 计入单向损失——追问每一路径*取用什么、开启与关闭什么、由谁承担*（[T8](chapters/07-SIGNIFICANCE.md#t8)）——是我们公开提出的人机共同承诺（*不变之步*；[`THEWAY.md`](../../THEWAY.md)），绝非逻辑推论。
-- **智慧对照表（`1,183` 条目）：** [`CROSSWALK.md`](results/atlas/CROSSWALK.md)（[中文](results/atlas/CROSSWALK.zh.md)）跨 `28` 个传统与学科映射 `1,183` 条 AI 试读条目（`338` 一致、`371` 限定范围、`325` 分歧、`25` 相反读法）。
+- **智慧对照表（`1,183` 条目）：** [`CROSSWALK.md`](results/atlas/CROSSWALK.md)（[中文](results/atlas/CROSSWALK.zh.md)）跨 `28` 个传统与学科映射 `1,183` 条读法（`338` 一致、`371` 限定范围、`325` 分歧、`25` 相反读法）。
 
 ---
 
@@ -147,7 +147,7 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 **接下来三条活跃前沿：**
 1. **继续规则九代码库压缩：** 在旗舰脊柱之下向底层折叠余留排期 `G1` 叶模块（`Becoming.ExtensionOverExchange` 已将拓展 `K3` 清零至 `0` 发现 `59/59`），按 [`PREMISE-NORMALIZATION-PLAN.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/flagship-spine-compression-2026-11-27/PREMISE-NORMALIZATION-PLAN.md) 推进从句级样板前提标准化。Ren 已将路线 C 的连续神经开放表征实验延期，留待另一台机器运行。[原话](../../sources/15-codex-theory-conversations/2026-11-29-lean-elegant-completion-roadmap-and-pause-neural-c.md)
 2. **前瞻真实管线验证（目标二）：** 把 `real-pipeline-audit`（[`FREEZE-SPEC.json`](../../experiments/real-pipeline-audit/FREEZE-SPEC.json) 与 [`FREEZE-SPEC-PHASE2.json`](../../experiments/real-pipeline-audit/FREEZE-SPEC-PHASE2.json)）从既有存档与 SQLite WAL 队列进一步扩展到真实 ML 监督/训练管线与自适应 `GenerativeViability` 智能体。
-3. **独立人工冷读与余项收尾（目标三/四）：** 历史 `15` 项 `unmarked` 目标已完成分流（`2` 项 `active`、`5` 项 `completed`、`9` 项 `closed`、`0` 项 `unmarked`），接下来记录独立人工冷读审读并妥善处分其余 `2` 条非活跃 `open` 记录（依规则七严格留存本地，待 Ren 授权后再论公开）。
+3. **独立人工冷读与余项收尾（目标三/四）：** 历史 `15` 项 `unmarked` 目标已完成分流（`2` 项 `active`、`5` 项 `completed`、`9` 项 `closed`、`0` 项 `unmarked`），接下来记录独立人工冷读审读并妥善处分其余 `2` 条非活跃 `open` 记录。
 
 <a id="44-open-decisions-waiting-on-ren"></a>
 工作队列与可运行审计入口见 [`_process/DIRECTION.md`](../../_process/DIRECTION.md)、[`_process/BECOMING-WORKBOARD.md`](../../_process/BECOMING-WORKBOARD.md)、[对齐基础](ALIGNMENT-FOUNDATION.zh.md)与[人工审计指南](HUMAN-AUDIT-GUIDE.zh.md)。

@@ -2,7 +2,7 @@
 
 [English](KERNEL.md) · [首页](../../README.zh.md) · **形式最小核** · [规范地图](CANONICAL-MAP.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [检验](../../TESTS.zh.md)
 
-*AI 撰写的形式技术规范（2026 年 11 月 29 日）；依 [AGENTS.md](../../AGENTS.md) 规则 7 严格留在本地。义以[英文版](KERNEL.md)为准。预计阅读 35–45 分钟。工具链：`leanprover/lean4:v4.30.0-rc2`（Core Kernel II 与 `ConstructiveSynthesis` 的 Mathlib 支柱锁定 Mathlib `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`；Core Kernel I 与支柱 3 为纯 `Init` `0` 公理内核）。*
+*AI 撰写的形式规范，2026 年 11 月 29 日版，通读约需 35–45 分钟。工具链：`leanprover/lean4:v4.30.0-rc2`（Core Kernel II 与 `ConstructiveSynthesis` 的 Mathlib 支柱锁定 Mathlib `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`；Core Kernel I 与支柱 3 为纯 `Init` `0` 公理内核）。*
 
 双核以一个已验证的周期表行连接五个构造性包。若微观路径都能投影，且每条商空间路径都能从每个代表元提升，则每段历史之后哪些宏观目标仍然可达（AG EF），在两个尺度上完全一致。在四状态模型 W3 中，预算内的观测可精确解码这些查询。该行另用一对 Bell 态与双通道储备装置（ConePlant）作独立见证。
 

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-28T12:34:32+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "把单位的细分算作只给不取的形成，凡有所立之处，耗散与被围住就排除细分的给予，于是停息由固定单位的定理得出，同样不能被否证；生起不息需要开放，不算入细分的见证都由细分供给。",
     "en": "Counted as a formation that only gives, the splitting of the unit is excluded by dissipation and enclosure wherever anything stands, so rest follows from the fixed-unit theorem, unrefutable as there; arising without end needs openness, and the witnesses that leave it uncounted are fed by it."
@@ -99,8 +99,8 @@
       "en": "Resolution: the unit splits into split t + 1 finer units across each step, refining and never coarsening; amounts at each step stay natural numbers of that step's unit. This is a hypothesis of the theorems, not an axiom."
     },
     {
-      "en": "Counting the refinement as a formation that gives is a reading, not a theorem (an AI reading): an amount is a difference made, so a finer distinction is itself a becoming that something must give. The theorems hold under either reading: balance at the refining unit is the counted flow's balance by an identity, and the laws without counting the refinement are stated too.",
-      "zh": "把细分算作给予的形成是一种读法，不是定理（AI 的读法）：一个量是一个被做出的差异，更细的区分本身是一个生成，须有所给予。定理对两种读法都成立：在细分的单位下平衡与算入细分的流的平衡是恒等，不算入细分的规律也一并陈述。"
+      "en": "Counting the refinement as a formation that gives is a reading, not a theorem (an interpretation): an amount is a difference made, so a finer distinction is itself a becoming that something must give. The theorems hold under either reading: balance at the refining unit is the counted flow's balance by an identity, and the laws without counting the refinement are stated too.",
+      "zh": "把细分算作给予的形成是一种读法，不是定理（此处的读法）：一个量是一个被做出的差异，更细的区分本身是一个生成，须有所给予。定理对两种读法都成立：在细分的单位下平衡与算入细分的流的平衡是恒等，不算入细分的规律也一并陈述。"
     },
     {
       "zh": "世界的前提：活动的普查、每个关系项都体现，与停息定理（continued-change-needs-openness）相同；算入细分后的耗散与被围住是脊柱的耗散与被围住，作用于算入细分的流。",

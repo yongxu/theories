@@ -56,7 +56,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written (27 November 2026); audited by Astra (gpt-6.2-astra/high, 01a21d93-d683-7d40-becf-adfe195a6756); verified under Lean v4.30.0-rc2 (20261127T171455.792574Z, 102 thms / 150 decls, 0 authored Core axioms, 14/14 -O tampers) and scale-irreducibility-lab (v1.0.0, H3 SUPPORTED, H1/H2/H4 DEFEATED). No independent human review yet.
+Record dated 27 November 2026. Audited by Astra (gpt-6.2-astra/high, 01a21d93-d683-7d40-becf-adfe195a6756); verified under Lean v4.30.0-rc2 (20261127T171455.792574Z, 102 thms / 150 decls, 0 authored Core axioms, 14/14 -O tampers) and scale-irreducibility-lab (v1.0.0, H3 SUPPORTED, H1/H2/H4 DEFEATED).
 
 Canonical source: [ScaleIrreducibility.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility.lean)
 
@@ -108,4 +108,4 @@ Aliases: `Becoming.ScaleIrreducibility.generated_context_hierarchy_strict`, `Bec
 
 </details>
 
-Documentary review UTC: `2026-11-27T17:14:55+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

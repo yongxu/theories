@@ -74,6 +74,13 @@ class PayloadTests(unittest.TestCase):
         self.assertEqual([(p['key'], p['groups'], p['differ']) for p in d['points']], [('r1', 2, True)])
         self.assertEqual(d['totals']['from_knowledge'], 1)
 
+    def test_both_recollection_bases_count_as_unchecked_sources(self):
+        d = self.data(entry('cx-a', 'cxg-early', basis='ai-knowledge'),
+                      entry('cx-b', 'cxg-early', basis='unverified-recollection'),
+                      entry('cx-c', 'cxg-greek'))
+        self.assertEqual(d['totals']['from_knowledge'], 2)
+        self.assertEqual({g['id']: g['from_knowledge'] for g in d['groups']}, {'cxg-early': 2, 'cxg-greek': 0})
+
     def test_only_a_carrying_target_draws_a_thread_or_a_meeting(self):
         d = self.data(entry('cx-a', 'cxg-early', role='neighbour', of='reading'), entry('cx-b', 'cxg-greek', role='limit', of='reading'))
         self.assertEqual(d['warp'], [])
@@ -211,7 +218,7 @@ class OverviewTests(unittest.TestCase):
         self.assertIn('<title id="cx-title">', self.svg)
 
     def test_it_says_what_every_thread_is_and_gives_the_counts(self):
-        self.assertIn('Every dot is an AI reading, no person’s.', self.svg)
+        self.assertIn('Each dot represents a reading.', self.svg)
         for k, label in cm.STATS:
             self.assertIn(f'>{self.data["totals"]["carried"].get(k, 0):,}</tspan> {label}', self.svg)
 

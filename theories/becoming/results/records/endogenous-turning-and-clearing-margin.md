@@ -52,7 +52,7 @@ Compose L1 endogenous turning into the L5 AlignmentSpine master theorem and hypo
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): models Goodhart-like proxy overdraw and structural turning deadlines where feedback latency must fit inside resource headroom above the no-return threshold.
+Reading: models Goodhart-like proxy overdraw and structural turning deadlines where feedback latency must fit inside resource headroom above the no-return threshold.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -81,4 +81,4 @@ Aliases: `Becoming.EndogenousTurning.proxy_optimum_overdraw_collapse`, `Becoming
 
 </details>
 
-Documentary review UTC: `2026-11-23T18:12:27+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

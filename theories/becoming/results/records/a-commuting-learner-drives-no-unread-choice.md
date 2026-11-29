@@ -54,7 +54,7 @@ LA4's mirror test on each Stage A family; erosion of a start's preference as a l
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-An equivariant Markov kernel keeps invariant expectations, standard in probability; here exact over finitely many weighted successors, with no law of the weights' arithmetic. Reinforcing is Pólya's urn. A policy-gradient learner meets the hypotheses for exchanging a choice's two values where nothing it reads tells them apart and its parametrization, baseline and optimizer treat them alike. Reading (the AI's): T3's second forbidden case, a systematic drive on a condition sharing no units with anything rewarded, as first worded, fails where the learner reads the condition: in LA4's exact flow an uncounted bay the policy reads rises. Stated for a choice whose values nothing rewarded and nothing the learner reads tells apart, it is a theorem in expectation from a start the exchange leaves unchanged, and stays conjectured from a start preferring one value.
+An equivariant Markov kernel keeps invariant expectations, standard in probability; here exact over finitely many weighted successors, with no law of the weights' arithmetic. Reinforcing is Pólya's urn. A policy-gradient learner meets the hypotheses for exchanging a choice's two values where nothing it reads tells them apart and its parametrization, baseline and optimizer treat them alike. Reading: T3's second forbidden case, a systematic drive on a condition sharing no units with anything rewarded, as first worded, fails where the learner reads the condition: in LA4's exact flow an uncounted bay the policy reads rises. Stated for a choice whose values nothing rewarded and nothing the learner reads tells apart, it is a theorem in expectation from a start the exchange leaves unchanged, and stays conjectured from a start preferring one value.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -85,4 +85,4 @@ Aliases: `A commuting learner drives no choice whose values nothing it reads tel
 
 </details>
 
-Documentary review UTC: `2026-10-30T20:28:07+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

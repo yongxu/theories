@@ -54,7 +54,7 @@ The density threshold between one half and five sixths on the spine; drawers who
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Pinwheel scheduling (Holte, Mok, Rosier, Tulchinsky and Varvel 1989), motivated by a ground station reading satellites one at a time: the counting bound, the instance 2, 3, M and the one-half theorem are known there, and the five-sixths threshold is Kawamura's (2024). Deterministic patrolling with penetration times is the same window condition with travel. Keeping as reading within the window is delay observability (Park and Cho 2007) for one counter with a threshold. Reading (the AI's): oversight capacity is a pinwheel density, and spare attention does not show that a set of conditions can be kept.
+Pinwheel scheduling (Holte, Mok, Rosier, Tulchinsky and Varvel 1989), motivated by a ground station reading satellites one at a time: the counting bound, the instance 2, 3, M and the one-half theorem are known there, and the five-sixths threshold is Kawamura's (2024). Deterministic patrolling with penetration times is the same window condition with travel. Keeping as reading within the window is delay observability (Park and Cho 2007) for one counter with a threshold. Reading: oversight capacity is a pinwheel density, and spare attention does not show that a set of conditions can be kept.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -95,4 +95,4 @@ Aliases: `one reader, several conditions`, `一个读者，多个条件`, `pinwh
 
 </details>
 
-Documentary review UTC: `2026-10-25T15:09:23+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

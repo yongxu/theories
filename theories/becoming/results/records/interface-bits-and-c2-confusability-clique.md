@@ -36,7 +36,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written (Wave 4 B4 + Wave II harvest, 25 Nov 2026); -O Lean 4.30.0-rc2 check passed (receipt 20261125T062216.446944Z; prior 20261124T223913.429973Z kept): all 88 source decls (55 thms, 459 lines) and 163 env constants (0 source-private; 3 compiler-private auxiliaries) pass under standard axioms, inheriting Becoming.RelSpan. Unread.
+Record dated Wave 4 B4 + Wave II harvest, 25 Nov 2026. -O Lean 4.30.0-rc2 check passed (receipt 20261125T062216.446944Z; prior 20261124T223913.429973Z kept): all 88 source decls (55 thms, 459 lines) and 163 env constants (0 source-private; 3 compiler-private auxiliaries) pass under standard axioms, inheriting Becoming.RelSpan. Unread.
 
 Canonical source: [InterfaceBits.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean)
 
@@ -76,4 +76,4 @@ Aliases: `Becoming.InterfaceBits.c2_collapse_clique`, `Becoming.InterfaceBits.c7
 
 </details>
 
-Documentary review UTC: `2026-11-25T07:50:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

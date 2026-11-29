@@ -41,7 +41,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261110T022612.306837Z): the declarations of Becoming.DrawHistory have empty axiom reports, and the checker verifies core purity. One reader of another model family read the Lean, this record and its home; its findings were taken. No independent human review is recorded yet.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261110T022612.306837Z): the declarations of Becoming.DrawHistory have empty axiom reports, and the checker verifies core purity. One reader of another model family read the Lean, this record and its home; its findings were taken.
 
 Canonical source: [DrawHistory.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DrawHistory.lean)
 
@@ -88,4 +88,4 @@ Aliases: `the draws before`, `collapse and recovery thresholds`, `one draw, two 
 
 </details>
 
-Documentary review UTC: `2026-11-10T02:31:55+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:28:17+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

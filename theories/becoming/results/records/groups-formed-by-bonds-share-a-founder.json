@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Where division copies the parent's retention state and founder, adding a bond while retention is active, every history of division, retention change and detachment from a lineage-consistent start keeps positions joined by bonds on one founder: group ancestry derived from bonds rather than a listing.",
     "zh": "分裂复制亲代的保留状态与始祖，保留活跃时加一条键；则从世系一致的起点出发、由分裂、保留改变与脱离构成的每段历史中，由键相连的位置有同一始祖：组的世系出自键，而非出自列表。"
@@ -94,8 +94,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Checked by the module's checker with Lean 4.29.1 (receipt developmental-association-verification, passed 7 October 2026, fresh temporary build, source unchanged during the check; it binds the current bytes, which later receipts of other modules re-check): DevelopmentalAssociation, 41 declarations audited, 19 theorems, 15 cited here. The study records a review by the implementing author, no independent review; no person's review recorded.",
-    "zh": "以模块检查器与 Lean 4.29.1 检查（回执 developmental-association-verification，2026年10月7日通过，新鲜临时构建，检查期间源码未变；绑定当前字节，其他模块的后续回执复查之）：DevelopmentalAssociation 审计 41 项声明、19 条定理，此处引 15 条。研究记有实现者自审，无独立审查；尚无人审之记录。"
+    "en": "Checked by the module's checker with Lean 4.29.1 (receipt developmental-association-verification, passed 7 October 2026, fresh temporary build, source unchanged during the check; it binds the current bytes, which later receipts of other modules re-check): DevelopmentalAssociation, 41 declarations audited, 19 theorems, 15 cited here. The study records a review by the implementing author, no independent review.",
+    "zh": "以模块检查器与 Lean 4.29.1 检查（回执 developmental-association-verification，2026年10月7日通过，新鲜临时构建，检查期间源码未变；绑定当前字节，其他模块的后续回执复查之）：DevelopmentalAssociation 审计 41 项声明、19 条定理，此处引 15 条。研究记有实现者自审，无独立审查。"
   },
   "next_delta": {
     "en": "Differential continuation caused by the developed association, with ecological input, the draw of attachment, fragmentation and replenishment told apart, against a conventional model with the same structural information.",
@@ -103,7 +103,7 @@
   },
   "correspondence": {
     "en": "Snowflake yeast (Ratcliff et al. 2015, Nature Communications 6): impaired cell separation keeps mother and daughter attached, so clusters grow clonally, the case in which bonds alone give a common founder; no rate is fitted. Aggregative multicellularity falls under the excluded case, where aggregation_breaks_clonal_conclusion shows the common founder can fail. Reading founder as genealogy rather than genotype is the AI's.",
-    "zh": "雪花酵母（Ratcliff 等 2015，Nature Communications 6）：细胞分离受损使母子相连，簇以克隆方式生长，此即仅由键便给出共同始祖之例；未拟合速率。聚合型多细胞性属于被排除的情形，aggregation_breaks_clonal_conclusion 显示其中共同始祖可以不成立。把始祖读作谱系而非基因型，是 AI 的解读。"
+    "zh": "雪花酵母（Ratcliff 等 2015，Nature Communications 6）：细胞分离受损使母子相连，簇以克隆方式生长，此即仅由键便给出共同始祖之例；未拟合速率。聚合型多细胞性属于被排除的情形，aggregation_breaks_clonal_conclusion 显示其中共同始祖可以不成立。把始祖读作谱系而非基因型，是此处的解读。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/DevelopmentalAssociation.lean",
   "aliases": [

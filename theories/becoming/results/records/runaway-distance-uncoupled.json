@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "每个经耦合、其余交换固定的策略保持支持就永不动用只经阈耦合入它的较多储量；对这样的储量，断裂之前，断裂还有多远不耦合入。",
     "en": "Every policy through the couplings, with the rest of the exchange fixed, that keeps its support leaves unused any larger stock coupled into it by threshold only; for such a stock, how far off the break is does not couple in before the break."
@@ -148,8 +148,8 @@
     "en": "The policy form where others respond to the stock; measurement with error."
   },
   "correspondence": {
-    "zh": "Ren 的“wisdoms to avoid run away feedbacks”；testing-within-couplings 把失控读作在一种不见之中运行的回路，并标为启发；experiment-needs-return 之后 AI 提议在策略的层面陈述，Ren 答“no extra review needed, merge, then continue”。读法（AI 的，依 Ren 的交托采用）：失控是这样的回路：断裂之前，经它自身的耦合，世界与储量多出任意多的世界无别；它的策略不能用上只经阈耦合入它的余量；要避免它而又不放弃所有的，需要量度、模型（理）或另一形成的耦合；合于 Ren 10 月 4 日“理须调节心，使其正反馈循环不失控”。",
-    "en": "Ren's “wisdoms to avoid run away feedbacks”; testing-within-couplings read a runaway as a loop running inside a blindness and marked it a heuristic; after experiment-needs-return the AI proposed stating it at the level of policies, and Ren answered “no extra review needed, merge, then continue”. Readings (the AI's, adopted on Ren's delegation): a runaway is a loop through whose own couplings, before the break, the world is alike with a world with as much more stock as one likes; its policy cannot use a margin coupled into it by threshold only; avoiding it without forgoing what is there needs measurement, a model (理) or another formation's couplings; this reads Ren's words of 4 October that reason must regulate the heart so that its positive feedback loop does not run out of control."
+    "zh": "Ren 的“wisdoms to avoid run away feedbacks”；testing-within-couplings 把失控读作在一种不见之中运行的回路，并标为启发；experiment-needs-return 之后 AI 提议在策略的层面陈述，Ren 答“no extra review needed, merge, then continue”。读法（依 Ren 的交托采用）：失控是这样的回路：断裂之前，经它自身的耦合，世界与储量多出任意多的世界无别；它的策略不能用上只经阈耦合入它的余量；要避免它而又不放弃所有的，需要量度、模型（理）或另一形成的耦合；合于 Ren 10 月 4 日“理须调节心，使其正反馈循环不失控”。",
+    "en": "Ren's “wisdoms to avoid run away feedbacks”; testing-within-couplings read a runaway as a loop running inside a blindness and marked it a heuristic; after experiment-needs-return the AI proposed stating it at the level of policies, and Ren answered “no extra review needed, merge, then continue”. Readings (adopted on Ren's delegation): a runaway is a loop through whose own couplings, before the break, the world is alike with a world with as much more stock as one likes; its policy cannot use a margin coupled into it by threshold only; avoiding it without forgoing what is there needs measurement, a model (理) or another formation's couplings; this reads Ren's words of 4 October that reason must regulate the heart so that its positive feedback loop does not run out of control."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Runaway.lean",
   "aliases": [

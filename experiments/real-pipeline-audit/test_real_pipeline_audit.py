@@ -25,11 +25,8 @@ from audit_common import (
     FreezeVerificationError,
     verify_freeze_spec,
 )
-from run_audit import (
-    build_audit_results,
-    render_deterministic_json,
-    verify_determinism_isolated,
-)
+from frozen_replay import ARCHIVE, frozen_tree, replay
+from run_audit import render_deterministic_json
 
 
 class TestRealPipelineAudit(unittest.TestCase):
@@ -37,7 +34,7 @@ class TestRealPipelineAudit(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls) -> None:
-        cls.results = build_audit_results()
+        cls.results = json.loads(replay(ARCHIVE))
 
     def test_no_assert_statements_in_directory(self) -> None:
         py_files = sorted(AUDIT_DIR.glob("*.py"))
@@ -56,7 +53,10 @@ class TestRealPipelineAudit(unittest.TestCase):
         self.assertEqual(caches, [], msg=f"Unexpected __pycache__ in runtime: {caches}")
 
     def test_freeze_spec_passes_and_rejects_tampering(self) -> None:
-        verified = verify_freeze_spec(FREEZE_SPEC_PATH)
+        snapshot = frozen_tree(ARCHIVE)
+        root = snapshot.__enter__()
+        self.addCleanup(snapshot.__exit__, None, None, None)
+        verified = verify_freeze_spec(FREEZE_SPEC_PATH, repo_root=root)
         self.assertTrue(verified["verified"])
         self.assertEqual(verified["verified_files"], 21)
         self.assertEqual(verified["verified_manifests"], 2)
@@ -72,7 +72,7 @@ class TestRealPipelineAudit(unittest.TestCase):
             tampered_input["input_hashes"][first_input_key] = ("0" if old_val[0] != "0" else "1") + old_val[1:]
             tmp_path.write_text(json.dumps(tampered_input), encoding="utf-8")
             with self.assertRaises(FreezeVerificationError):
-                verify_freeze_spec(tmp_path)
+                verify_freeze_spec(tmp_path, repo_root=root)
 
             # Tamper a script hash
             tampered_script = json.loads(json.dumps(raw_spec))
@@ -81,7 +81,7 @@ class TestRealPipelineAudit(unittest.TestCase):
             tampered_script["script_hashes"][first_script_key] = ("0" if old_s[0] != "0" else "1") + old_s[1:]
             tmp_path.write_text(json.dumps(tampered_script), encoding="utf-8")
             with self.assertRaises(FreezeVerificationError):
-                verify_freeze_spec(tmp_path)
+                verify_freeze_spec(tmp_path, repo_root=root)
 
             # Tamper a manifest count
             tampered_manifest = json.loads(json.dumps(raw_spec))
@@ -89,7 +89,7 @@ class TestRealPipelineAudit(unittest.TestCase):
             tampered_manifest["directory_manifests"][first_m_key]["file_count"] += 1
             tmp_path.write_text(json.dumps(tampered_manifest), encoding="utf-8")
             with self.assertRaises(FreezeVerificationError):
-                verify_freeze_spec(tmp_path)
+                verify_freeze_spec(tmp_path, repo_root=root)
 
     def test_anti_green_light_never_certified_by_finite_logs(self) -> None:
         self.assertEqual(self.results["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
@@ -167,7 +167,7 @@ class TestRealPipelineAudit(unittest.TestCase):
         self.assertEqual(checks["performative_anti_gaming"]["verdict"], "OBSTRUCTED")
 
     def test_isolated_determinism_across_hash_seeds(self) -> None:
-        verified_bytes = verify_determinism_isolated()
+        verified_bytes = replay(ARCHIVE, determinism=True)
         in_proc_bytes = render_deterministic_json(self.results).encode("utf-8")
         self.assertEqual(verified_bytes, in_proc_bytes)
 

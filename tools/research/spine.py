@@ -83,7 +83,7 @@ WORDS = {
         'results': '{n} results', 'within': '{n} within',
         'read': 'How to read it',
         'size': 'Circle: a chapter, its area by its results; its number inside it; beside it, its name, its results and the formal-reuse uses within it.',
-        'formal': 'A use recorded as formal-reuse, a kind kept for “a verified inference using the cited result”: the arrow points to the chapter whose results are used; the number beside a curve counts its uses, written where it is {m} or more. The AI-written records assign the kind; the registry checks that an interface has its fields and cites a file among the record’s hashed references (on {k} of all {n} such edges; each cites a Lean file); nothing checks that the Lean there uses the cited result.',
+        'formal': 'A use recorded as formal-reuse, a kind kept for “a verified inference using the cited result”: the arrow points to the chapter whose results are used; the number beside a curve counts its uses, written where it is {m} or more. The result records assign this label. The registry checks that an interface has its fields and cites a file among the record’s hashed references (on {k} of all {n} such edges; each cites a Lean file); this check does not establish a Lean proof dependency.',
         'numbering': 'The chapters are numbered for reading, not as an order of proof: {b} of the {t} uses between chapters run backward, an earlier chapter’s results using a later one’s (the darker curves; only formal-reuse curves of pairs with {m} or more are drawn).',
         'backward': 'The same, darker where an earlier chapter’s results use a later one’s.',
         'interpretive': 'interpretive, kept for “an argument dependency” (dashed; pairs with {m} or more).',
@@ -106,7 +106,7 @@ WORDS = {
         'results': '{n} 项结果', 'within': '章内使用 {n}',
         'read': '怎样读这幅图',
         'size': '圆：一章，面积按其结果数；圆内是章号；圆旁是章名、结果数与章内 formal-reuse 使用数。',
-        'formal': '记为 formal-reuse 的使用（这一类留给使用所引结果的已核验推理）：箭头指向被使用其结果的那一章；曲线旁的数字为其使用次数，{m} 次及以上才标出。这一类由 AI 写成的记录指定；登记检查核对接口具备其字段、且其所引是记录中带散列的参考文献之一（全部 {n} 条这样的边中有 {k} 条，所引的都是 Lean 文件）；没有任何检查核对那里的 Lean 是否确实使用所引的结果。',
+        'formal': '记为 formal-reuse 的使用（这一类留给使用所引结果的已核验推理）：箭头指向被使用其结果的那一章；曲线旁的数字为其使用次数，{m} 次及以上才标出。结果记录标明这一类别。登记检查核对接口具备其字段、且其所引是记录中带散列的参考文献之一（全部 {n} 条这样的边中有 {k} 条，所引的都是 Lean 文件）；这项检查不验证所引结果是否用于 Lean 证明。',
         'numbering': '章的编号是为阅读，不是证明的次序：章与章之间的 {t} 次使用中，{b} 次是逆向的，即章序在前的一章的结果使用章序在后的一章的结果（较深的曲线；formal-reuse 的实线只画出有 {m} 次或以上的配对）。',
         'backward': '同上；章序在前的一章的结果使用章序在后的一章的结果时，线色较深。',
         'interpretive': '诠释（interpretive），用于论证上的依赖（虚线；{m} 次及以上的配对）。',
@@ -120,7 +120,7 @@ WORDS = {
         'theses': '论题',
         'theses_note': 'T1 到 T8 在其所属之处；各自主张什么、看到了多远、检验如何：见理论图“各章一览”的中文版（THEORY-GRAPH.zh.md）中的论题表。',
         'premises': '排序结果所取的假设',
-        'footer': '图中文字为 AI 所译，义以英文版为准。由 tools/research/spine.py 依 theory-graph.json 与 spine.json 画出；它显示什么、不显示什么，见 THEORY-GRAPH.zh.md 的“这幅图显示什么、不显示什么”。',
+        'footer': '由 tools/research/spine.py 依 theory-graph.json 与 spine.json 画出；它显示什么、不显示什么，见 THEORY-GRAPH.zh.md 的“这幅图显示什么、不显示什么”。',
     },
 }
 
@@ -1291,13 +1291,13 @@ def picture_key(s, lang, page='theories/becoming/ONE-PAGE.md'):
     total, d, h, c, rest = n['117'], n['11'], n['1'], n['6'], n['99']
     if lang == 'zh':
         return (f'文法在中央，八章围绕它排成一圈，每个圆按其结果数定大小；辐条的粗细是该章核心模块中在文法上陈述其定理者所占的比例。'
-                f'实线计一章的结果使用另一章结果、由 AI 写成的记录归为 formal-reuse 的次数（没有任何检查核对一次使用是否见于 Lean），'
+                f'实线计一章的结果使用另一章结果、记录归为 formal-reuse 的次数（图本身未核验 Lean 中的使用），'
                 f'章序在前的一章的结果使用章序在后的一章的结果时较深。T1 到 T8 位于其所属之处，按检验结局着色（T8 已论证，无检验）。'
                 f'{total} 项核心声明中，{d} 项[推导而得]({gl}#derived)，{h} 项为一个根形式的一步情形、在一个所述的假设之下，{c} 项为计数之定理、位于文法以下，'
                 f'{rest} 项处于一个[指明的距离]({gl}#named-distance)、各有其理由（[这幅图显示什么、不显示什么]({tg}#the-spine-what-it-shows-and-does-not-show)）。')
     return (f'The grammar is at the centre and the eight chapters on a ring around it, each circle sized by its results; a spoke\'s width '
             f'is the share of the chapter\'s core modules that state their theorems on the grammar. A solid curve counts one chapter\'s uses of '
-            f'another\'s results that the AI-written records class as formal-reuse (nothing checks a use against the Lean), darker where an '
+            f'another\'s results that the records class as formal-reuse (the graph does not verify the use in Lean), darker where an '
             f'earlier chapter\'s results use a later one\'s. T1 to T8 stand at their homes, coloured by how their tests came out (T8, argued, '
             f'has none). Of the {total} central declarations, {d} are [derived]({gl}#derived), {h} is a '
             f'root form at one step under a stated hypothesis, {c} are counting theorems, below the grammar, and {rest} stand at a '
@@ -1319,15 +1319,15 @@ def how_to_read(s, lang, page='theories/becoming/ONE-PAGE.md'):
     if lang == 'zh':
         about = '约十分之一' if 0.085 <= share <= 0.115 else f'{d + h} 项'
         return (f'每个圆是一章，按其结果数定大小，围绕中央的文法排成一圈；辐条的粗细标出比例、章旁的计数标出数目：该章核心模块中在文法上陈述其定理者。'
-                f'从一章到另一章的实线，计其结果使用另一章结果、记为 formal-reuse 的次数，[RESULT-WORKFLOW]({wf}) 把这一类留给已核验的推理，这里由 AI 写成的记录指定，'
-                f'没有任何检查核对一次使用是否见于 Lean；章与章之间的虚线与点线是别种依赖，较深的曲线是章序在前的一章的结果使用章序在后的一章的结果，章的编号是为阅读。'
+                f'从一章到另一章的实线，计其结果使用另一章结果、记为 formal-reuse 的次数，[RESULT-WORKFLOW]({wf}) 把这一类留给已核验的推理，结果记录标明这一类别。'
+                f'图本身未核验 Lean 中的使用。章与章之间的虚线与点线是别种依赖，较深的曲线是章序在前的一章的结果使用章序在后的一章的结果，章的编号是为阅读。'
                 f'{total} 项核心声明中，{about}被读作文法之律或根形式的情形：{d} 项[推导而得]({gl}#derived)，为文法之律的情形，{h} 项为一个根形式（root form）的一步情形，'
                 f'在一个所述的假设之下；其余或为计数之定理，位于文法以下（{c} 项），或处于一个[指明的距离]({gl}#named-distance)，各有其指明的理由（{rest} 项）。')
     about = 'About a tenth' if 0.085 <= share <= 0.115 else f'{d + h}'
     return (f'Each circle is a chapter, sized by its results, on a ring around the grammar at the centre; a spoke\'s width gives the share, '
             f'and the count beside its chapter the number, of the chapter\'s core modules that state their theorems on the grammar. A solid curve '
             f'from one chapter to another counts the uses of the other\'s results recorded as formal-reuse, the kind [RESULT-WORKFLOW]({wf}) '
-            f'keeps for verified inferences, here assigned by the AI-written records with no check against the Lean; dashed and dotted curves '
+            f'keeps for verified inferences, as labelled in the result records. The graph does not verify the use in Lean. Dashed and dotted curves '
             f'between chapters are other dependences, and a darker curve is an earlier chapter\'s results using a later one\'s, the chapters '
             f'being numbered for reading. {about} of the {total} central declarations are read as cases of grammar theorems or of a root form: '
             f'{d} [derived]({gl}#derived), cases of grammar theorems, and {h}, a root form at one step, under a stated hypothesis; the rest are '
@@ -1420,10 +1420,10 @@ def lead(graph, page_path):
                   f'hypothesis, counting and, by reason, at a named distance, with an example for {examples_drawn(s)[0]} of the classes' + (' and the single declaration of the class of one' if examples_drawn(s)[1] else '') + f', in its record\'s words, the derived one with the glossary\'s note on its closure]({rel(FIRST["en"])})', '',
                   f'*Generated by `tools/research/spine.py` from [the shared-laws data]({rel(registry.SHARED_LAWS)}) and [spine.json]({rel(DATA)}); '
                   f'[in Chinese]({rel(FIRST["zh"])}).*', '',
-                  f'**The eleven derived**, each read as a case of grammar theorems by an AI-written review ([of the record]({rel(REVIEW_U4)}), [of `Listed.coming_of_ceasing`\'s row]({rel(REVIEW_U4C)})); '
-                  f'every recorded review so far is by AI ([08]({rel(m08, "review-status")})). Eight of them, all but the last three rows below, are, in 08 §7\'s words, "the eight connected rows that the '
+                  f'**The eleven derived**, each classified as a case of grammar theorems in the reviews ([of the record]({rel(REVIEW_U4)}), [of `Listed.coming_of_ceasing`\'s row]({rel(REVIEW_U4C)})). '
+                  f'Eight of them, all but the last three rows below, are, in 08 §7\'s words, "the eight connected rows that the '
                   f'reading of connected rows took as derived": a row that reaches the grammar, without balance in its statement, is connected by the rule '
-                  f'([DESIGN-BOUNDARY]({rel(DESIGN_BOUNDARY)}) §2, rules 1 and 2), and [the reading of connected rows]({rel(CONNECTED_READING)}), also AI-written, '
+                  f'([DESIGN-BOUNDARY]({rel(DESIGN_BOUNDARY)}) §2, rules 1 and 2), and [the reading of connected rows]({rel(CONNECTED_READING)}) '
                   f'marks the cases. Each «…» is a law stated in '
                   f'[`Becoming.GrammarLaws`]({rel(GRAMMAR_LAWS)}); the second column gives it in English by the first words of its Lean docstring.', '',
                   '| Declaration | A case of (the law\'s docstring, its first words) | First sentence of the record\'s basis (the last row also its place) | Named in the laws of |', '|---|---|---|---|']
@@ -1474,8 +1474,8 @@ def section(graph, page_path):
              f'**What it shows.** Each circle is a chapter\'s region, its area proportional to the results the region '
              f'holds; the centre is the grammar ({concepts} concepts). A solid curve from one chapter to another counts uses of '
              f'the second\'s results by the first\'s under `formal-reuse`, which [RESULT-WORKFLOW]({rel(WORKFLOW)}) keeps '
-             f'for "a verified inference using the cited result": the records, made with AI ("Made with AI, proofs included", [the one page]({rel("theories/becoming/ONE-PAGE.md")})), assign the kind, the registry checks that an interface has its fields '
-             f'and cites a file among the record\'s hashed references (on {iface:,} of all {formal:,} such edges; each cites a Lean file), and nothing checks that the Lean there uses the cited result. Darker curves are an earlier chapter\'s results using a '
+             f'for "a verified inference using the cited result". The result records assign this label. The registry checks that an interface has its fields '
+             f'and cites a file among the record\'s hashed references (on {iface:,} of all {formal:,} such edges; each cites a Lean file), and this check does not establish a Lean proof dependency. Darker curves are an earlier chapter\'s results using a '
              f'later one\'s: {len(back)} of the {len(drawn)} pairs drawn'
              + (f', the largest {name[biggest[0]].lower()} to {name[biggest[1]].lower()} with '
                 f'{between[biggest]["formal-reuse"]}' if biggest else '') + '. '
@@ -1588,7 +1588,7 @@ def zh_page(graph):
             f'徽标 T1 到 T8 是各论题，位于陈述它们的那一章，按其冻结检验的结局着色，下表以各自所在行的话给出它们。', '',
             f'![八章及各章彼此之间有记录的使用：圆按结果数定大小，实线计各章结果之间记为 formal-reuse 的使用，章与章之间的虚线与点线是别种依赖，核心声明的位置之下是五条共律，延续条件、自我关切与 C 作为假设进入第七章，T1 到 T8 '
             f'在其所属之处按检验结局着色]({rel(SVG["zh"])})', '',
-            f'*由 `tools/research/spine.py` 依理论图与 [spine.json]({rel(DATA)}) 画出，图中文字为 AI 所译；[英文图]({rel(SVG["en"])})。*', '',
+            f'*由 `tools/research/spine.py` 依理论图与 [spine.json]({rel(DATA)}) 画出。[英文图]({rel(SVG["en"])})。*', '',
             f'**核心声明相对于根之边的位置**（[08 §7]({rel(m08, "r-one-root-to-its-edge")})），即图顶端那一行，下面较简的图每项画一个方块：', '',
             '| 相对于根之边的位置 | 声明数 | 08 §7 的话（译文） |', '|---|---:|---|']
     for label, n in (('推导而得', '11'), ('在一个所述的假设之下', '1'), ('计数，位于文法以下', '6'), ('处于一个指明的距离', '99')):
@@ -1598,11 +1598,11 @@ def zh_page(graph):
              f'其余 {central_total() - edge_bases()[0]} 项是规则所给的标签。凡其律中列有某项声明的记录，其页面印出该声明的位置：推导而得者印出其律、桥接与支持，在一个所述的假设之下的那一行印出其形式、假设与反模型，读法印出其依据，其余印出规则的理由。99 项中每一项都有其指明的理由：其类别，其中 {edge_bases()[1]} 项另有文字的依据。'
              f'一项[核心声明]({rel("GLOSSARY.zh.md")}#核心声明)是覆盖文件的某一行所指明的 Lean 陈述；一项结果的平实说法在其记录中。', '',
              f'![{central_total()} 项核心声明，每项一个方块，按其相对于根之边的位置排列：推导而得、在一个所述的假设之下、计数，以及按理由分列的处于一个指明的距离者，其中 {examples_drawn(s)[0]} 类各附一例' + ('，单独一项的那一类写出该项' if examples_drawn(s)[1] else '') + f'，皆用其记录的话，推导而得的一例附词汇表对其闭包的说明]({rel(FIRST["zh"])})', '',
-             f'*由 `tools/research/spine.py` 依[共律数据]({rel(registry.SHARED_LAWS)})与 [spine.json]({rel(DATA)}) 画出，图中文字为 AI 所译；[英文图]({rel(FIRST["en"])})。*', '',
-             f'**十一项推导而得者**，各由一次 AI 写成的审阅读作文法之律的一个情形（[对该记录的审阅]({rel(REVIEW_U4)})，[对 `Listed.coming_of_ceasing` 一行的审阅]({rel(REVIEW_U4C)})）；'
-             f'迄今有记录的审阅都出自 AI（[08]({rel(m08, "review-status")})）。其中八项（除表中最后三行外），用 08 §7 的话说，是“the eight connected rows that the reading of connected rows took as derived”'
+             f'*由 `tools/research/spine.py` 依[共律数据]({rel(registry.SHARED_LAWS)})与 [spine.json]({rel(DATA)}) 画出。[英文图]({rel(FIRST["en"])})。*', '',
+             f'**十一项推导而得者**，均有审阅记录说明如何将其读作文法之律的情形（[对该记录的审阅]({rel(REVIEW_U4)})，[对 `Listed.coming_of_ceasing` 一行的审阅]({rel(REVIEW_U4C)})）。'
+             f'其中八项（除表中最后三行外），用 08 §7 的话说，是“the eight connected rows that the reading of connected rows took as derived”'
              f'（对连接行的读法取为推导而得的八个连接行）：一行达到文法、且其陈述中没有平衡，按规则即为连接行（[DESIGN-BOUNDARY]({rel(DESIGN_BOUNDARY)}) §2，规则 1 与 2），'
-             f'[对连接行的读法]({rel(CONNECTED_READING)})（也是 AI 写成的）标出其中的情形。每个 «…» 都是 [`Becoming.GrammarLaws`]({rel(GRAMMAR_LAWS)}) 中陈述的一条律；第二栏在律名后引其 Lean 文档字符串的开头（英文原文），一如英文版。', '',
+             f'[对连接行的读法]({rel(CONNECTED_READING)})标出其中的情形。每个 «…» 都是 [`Becoming.GrammarLaws`]({rel(GRAMMAR_LAWS)}) 中陈述的一条律；第二栏在律名后引其 Lean 文档字符串的开头（英文原文），一如英文版。', '',
              '| 声明 | 所属情形（律名；其文档字符串的开头，英文原文） | 记录依据的第一句（末行另引说其位置的一句；英文原文） | 其律中列有它的结果 |', '|---|---|---|---|',
              *[f'| `{decl}` | {"；".join(f"`{x}`（{law_english(x)}）" for x in laws)} | {first} | '
                + '、'.join(f'[{x}]({rel(str(Path(EDGE_RECORD).parent) + "/" + x + ".md")})' for x in stating) + ' |'
@@ -1618,7 +1618,7 @@ def zh_page(graph):
     body += ['', '### 这幅图显示什么、不显示什么', '<a id="the-spine-what-it-shows-and-does-not-show"></a>', '',
              f'**它显示什么。** 每个圆是一章的区域，面积与该区域所含结果数成正比；中央是文法（{concepts} 个概念）。从甲章到乙章的'
              f'实线，计甲章的结果在 `formal-reuse` 之下使用乙章结果的次数，[RESULT-WORKFLOW]({rel(WORKFLOW)}) 把这一类留给'
-             f'“使用所引结果的已核验推理”：这一类由借助 AI 做成的记录指定（[一页](../ONE-PAGE.zh.md)说本论“借助 AI 做成，证明也在内”）；登记检查核对接口具备其字段、且其所引是记录中带散列的参考文献之一（全部 {formal_edges} 条这样的边中有 {iface} 条，所引的都是 Lean 文件）；没有任何检查核对那里的 Lean 是否确实使用所引的结果。较深的曲线是章序在前的一章的结果使用章序在后的一章的结果：所画 {len(drawn)} 个配对中有 {len(back)} 个'
+             f'“使用所引结果的已核验推理”：结果记录标明这一类别。登记检查核对接口具备其字段、且其所引是记录中带散列的参考文献之一（全部 {formal_edges} 条这样的边中有 {iface} 条，所引的都是 Lean 文件）；这项检查不验证所引结果是否用于 Lean 证明。较深的曲线是章序在前的一章的结果使用章序在后的一章的结果：所画 {len(drawn)} 个配对中有 {len(back)} 个'
              + (f'，最大的是「{zname(biggest[0])}」到「{zname(biggest[1])}」，{formal[biggest]} 次' if biggest else '') + '。'
              f'章与章之间的虚线是 `interpretive`，留给“论证上的依赖”；点线是 `application`；`related` 是 RESULT-WORKFLOW 留给类比的，不画出'
              f'（{related} 条边）。不画作 formal-reuse 曲线的：少于 {DRAW_MIN} 次 formal-reuse 使用的 {len(small)} 个配对（共 '
@@ -1653,7 +1653,7 @@ def zh_page(graph):
             'theories/becoming/results/data/spine.json; edit those, not this page. -->', '',
             '# 理论图：各章一览', '', zh_fronts.nav_line(PAGE_ZH), '', '{time}', '',
             f'本页是[理论图](THEORY-GRAPH.md)中“各章一览”的中文版：这幅图、怎样读它、核心声明的位置、五条共律与论题、它显示什么与不显示什么，'
-            f'以及各章之间边的种类表；各区域的结果、模块与文本的列表只在英文版中。本页由 AI 翻译；引自英文文本的话，除标明为英文原文者外，都是译文，未经核对，以英文原文为准。', '']
+            f'以及各章之间边的种类表；各区域的结果、模块与文本的列表只在英文版中。所引文字可循链接核对英文原文。', '']
     text = '\n'.join(head + body).rstrip() + '\n'
     time = navigation.reading_time(text).replace(' minutes', ' 分钟').replace('a minute', '一分钟')
     return text.replace('{time}', f'*约 {time}读完。*', 1)

@@ -37,7 +37,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written (Wave 4 B3 + Wave II harvest, 25 Nov 2026); MovingFeatureCone (468 lines, 16 thms/22 decls, 27 env consts) passed -O Lean 4.30.0-rc2 check (receipt 20261125T073734.445535Z; prior 20261124T224118.483231Z kept) under standard axioms. Pre-registered b3_de_ldl_check.py passed in 11.191s CPU (0/80 Jacobi mismatches, max err 7.954e-11; gamma=1/4 RMSE 0.0087 vs G2D 0.0171 / G1D 0.1083). Unread.
+Record dated Wave 4 B3 + Wave II harvest, 25 Nov 2026. MovingFeatureCone (468 lines, 16 thms/22 decls, 27 env consts) passed -O Lean 4.30.0-rc2 check (receipt 20261125T073734.445535Z; prior 20261124T224118.483231Z kept) under standard axioms. Pre-registered b3_de_ldl_check.py passed in 11.191s CPU (0/80 Jacobi mismatches, max err 7.954e-11; gamma=1/4 RMSE 0.0087 vs G2D 0.0171 / G1D 0.1083). Unread.
 
 Canonical source: [MovingFeatureCone.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/MovingFeatureCone.lean)
 
@@ -85,4 +85,4 @@ Aliases: `Becoming.MovingFeatureCone.top_cone_iff`, `Becoming.MovingFeatureCone.
 
 </details>
 
-Documentary review UTC: `2026-11-25T07:50:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

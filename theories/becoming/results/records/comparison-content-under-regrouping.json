@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-10-28T12:30:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Regrouping keeps a frame's process and merges claims: each realization is recovered exactly where a group's members hold alike, and fidelity at both ends keeps the comparison; with requirements decided, merging is lossless on all level paths exactly when grouped formations share least requirements.",
     "zh": "重新分组保持框架的过程并合并主张：同组成员同样成立处恰能逐项恢复原实现，两端都保真时比较不变；所需可判定时，合并在所有水平路径上无损，恰当同组形成的最低所需相同。"
@@ -168,8 +168,8 @@
     "zh": "让接纳以外的内容连同其对应进入比较：形成的共同维持、沿路线变化的需要，或对混合得失有根据的比较。"
   },
   "correspondence": {
-    "en": "Contents are read from support and exchange within one unfolding before description and comparison are tested; minimum requirements characterize admission, not separate value owners, actual identity or complete generative significance (an AI reading).",
-    "zh": "先由共同展开中的支持、给予与取用说明内容，再检验描述和比较；最低所需刻画接纳内容，不把不同生活归约成独立价值所有者，也不等同实际身份或完整生成意义（AI 的读法）。"
+    "en": "Contents are read from support and exchange within one unfolding before description and comparison are tested; minimum requirements characterize admission, not separate value owners, actual identity or complete generative significance (an interpretation).",
+    "zh": "先由共同展开中的支持、给予与取用说明内容，再检验描述和比较；最低所需刻画接纳内容，不把不同生活归约成独立价值所有者，也不等同实际身份或完整生成意义（此处的读法）。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Regrouping.lean",
   "aliases": [

@@ -8,7 +8,7 @@
   "kind": "argument",
   "status": "reviewed-scoped",
   "family": "F11",
-  "reviewed_at_utc": "2026-10-16T18:25:05+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "耦合与识（一个形成经其耦合所成之归并的历程）、理、检验、学习与推广、经耦合的选择与训练、够、失控、判断与元层次的已检查规律及形成路线，对每个外推与保留相同内容的每个表示成立（核心中不用公理）：这是目标 wisdom-root 的形式支撑。",
     "en": "The checked laws of coupling and 识, 理, testing, learning and generalization, selection and training, enough, runaway, judgment and the meta level, and the routes of formation hold of every extrapolation and representation with the same content, axiom-free in the core: wisdom-root's formal support."
@@ -130,8 +130,8 @@
       "en": "No premise is added; the core uses no axiom, and the periphery learning bridge (LearningCorrespondence's hebbian_activity_law_iff, updating_network_law_iff and responsive_learns) uses propext, Quot.sound and Classical.choice; each law's conditions stay in its theorems (balance only where used, the rest of the exchange fixed, decided values, a world held by a list and so on), as in the respective records."
     },
     {
-      "zh": "把规律对到智慧的各面（耦合与识、理、检验、学习、明、够、失控、代理、判断、元）是 AI 的读法，理依 Ren；“明”在这里只指看见耦合入自身者之外要他者的耦合，不取其全部古典含义；“对每个表示成立”指每个外推都受这些规律约束，不指有智慧者显式持有一个模型。",
-      "en": "Matching the laws to aspects of wisdom (coupling and 识, 理, testing, learning, 明, enough, runaway, proxies, judgment, meta level) is the AI's reading (理 is Ren's); 明 here means only that seeing beyond what couples into oneself needs another's couplings, not its whole classical sense; “holding of every representation” means every extrapolation is bound by these laws, not that the wise hold an explicit model."
+      "zh": "把规律对到智慧的各面（耦合与识、理、检验、学习、明、够、失控、代理、判断、元）是此处的读法，理依 Ren；“明”在这里只指看见耦合入自身者之外要他者的耦合，不取其全部古典含义；“对每个表示成立”指每个外推都受这些规律约束，不指有智慧者显式持有一个模型。",
+      "en": "Matching the laws to aspects of wisdom (coupling and 识, 理, testing, learning, 明, enough, runaway, proxies, judgment, meta level) is the proposed reading (理 is Ren's); 明 here means only that seeing beyond what couples into oneself needs another's couplings, not its whole classical sense; “holding of every representation” means every extrapolation is bound by these laws, not that the wise hold an explicit model."
     },
     {
       "zh": "“对每个表示成立”保持各定理的类型与条件。应用于智慧须另说明判断内容、根据、范围、强度及 E；不表示所有智慧活动都具有每个模块的功能或必须继续修改。",

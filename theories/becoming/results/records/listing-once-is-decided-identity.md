@@ -73,7 +73,7 @@ Count the configurations of finite frames up to likeness where likeness is decid
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Following Ren's “move towards 100%” of 12 October 2026: the zero-premise plan lists among the commitments of the representation that each relatum is listed once and families are without repetition (Distinct; class (b), item 4). As the record of counts did for decidedness, this finds what the commitment is: identity decided among the members where a sum or count is taken, a local condition. Inventory: 169 declarations in 15 modules use Distinct directly; 30 need no premise (6 proved as corollaries in Becoming.Listing, 22 in Becoming.ListingRefutations, 2 laws inside witnesses whose lists are without repetition by construction), 33 are local conditions of a sum once per member, 31 local conditions of a count of relata, 9 are re-founded by occurrence, and the rest are numbers, tools or witnesses. The existing definitions are kept and proved equivalent to their forms with decided identity. The AI's reading: listing once commits to no more than this. See the integration document.
+Following Ren's “move towards 100%” of 12 October 2026: the zero-premise plan lists among the commitments of the representation that each relatum is listed once and families are without repetition (Distinct; class (b), item 4). As the record of counts did for decidedness, this finds what the commitment is: identity decided among the members where a sum or count is taken, a local condition. Inventory: 169 declarations in 15 modules use Distinct directly; 30 need no premise (6 proved as corollaries in Becoming.Listing, 22 in Becoming.ListingRefutations, 2 laws inside witnesses whose lists are without repetition by construction), 33 are local conditions of a sum once per member, 31 local conditions of a count of relata, 9 are re-founded by occurrence, and the rest are numbers, tools or witnesses. The existing definitions are kept and proved equivalent to their forms with decided identity. The proposed reading: listing once commits to no more than this. See the integration document.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -142,4 +142,4 @@ Aliases: `Becoming.IdentityDecided`, `Becoming.ListsOnce`, `Becoming.listsOnce_i
 
 </details>
 
-Documentary review UTC: `2026-10-28T12:30:49+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

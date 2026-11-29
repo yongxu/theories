@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-10-20T19:04:10+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A formation coupled by level into everything another couples into selects through at least their pooled coupling, and its coupling closure is the union of the two closures where the other exchanges with what it couples into; beyond that union it is blind.",
     "zh": "以水平耦合入另一形成所耦合入的一切者，至少经二者合起来的耦合选择；当后者与其所耦合入者交换时，其耦合闭包为二者闭包之并；在此并之外它是盲的。"
@@ -126,8 +126,8 @@
     "zh": "读取者较粗时、自然数交换之律下动作的逆命题（需该类可判定）；训练出的系统哪些内部状态是其所耦合入的条件的对应；独立审查。"
   },
   "correspondence": {
-    "en": "Interpretability-based oversight (Olah et al. 2020; Elhage et al. 2021) and eliciting latent knowledge (Christiano, Cotra and Xu 2021) read a system's internal states. Read with those states as conditions the system couples into (the AI's reading), the law says such reading reaches no further than pooling with the system: it gives evidence of which law the system follows, and closes nothing beyond the union of the closures.",
-    "zh": "基于可解释性的监督（Olah 等 2020；Elhage 等 2021）与引出潜在知识（Christiano、Cotra 与 Xu 2021）读取系统的内部状态。以这些状态为系统所耦合入的条件来读（AI 的读法），此律说这种读取所及不超过与系统合起来：它给出系统遵循哪个律的证据，而不弥合闭包之并以外的任何东西。"
+    "en": "Interpretability-based oversight (Olah et al. 2020; Elhage et al. 2021) and eliciting latent knowledge (Christiano, Cotra and Xu 2021) read a system's internal states. Read with those states as conditions the system couples into (the proposed reading), the law says such reading reaches no further than pooling with the system: it gives evidence of which law the system follows, and closes nothing beyond the union of the closures.",
+    "zh": "基于可解释性的监督（Olah 等 2020；Elhage 等 2021）与引出潜在知识（Christiano、Cotra 与 Xu 2021）读取系统的内部状态。以这些状态为系统所耦合入的条件来读（此处的读法），此律说这种读取所及不超过与系统合起来：它给出系统遵循哪个律的证据，而不弥合闭包之并以外的任何东西。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionPool.lean",
   "aliases": [

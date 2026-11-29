@@ -46,7 +46,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261027T195912.152773Z): 36 of Becoming.CausalGrowth's 212 declarations, each with an empty axiom report, cited here, the others by what-can-be-born-next. Built in one session; an independent read-only review by another AI agent (REVIEW-UE13) and a re-check (RECHECK-UE13), study section 431; no person's review recorded. Many laws restate known order theory.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261027T195912.152773Z): 36 of Becoming.CausalGrowth's 212 declarations, each with an empty axiom report, cited here, the others by what-can-be-born-next. Built in one session; an independent read-only review by another AI agent (REVIEW-UE13) and a re-check (RECHECK-UE13), study section 431. Many laws restate known order theory.
 
 Canonical source: [CausalGrowth.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalGrowth.lean)
 
@@ -95,4 +95,4 @@ Aliases: `Precedence and its links`, `先后与其覆盖`, `links of a causal se
 
 </details>
 
-Documentary review UTC: `2026-10-27T20:05:52+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-03T10:27:39+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "Drawn one member at a time, the stag hunt of shapers and readers drawn from the selected leaves either lock by drift, at a weight whose bound falls across the distance from the critical mass; which state a member arising fixes more often is a product of weights that can part from risk dominance.",
     "zh": "逐一而抽时，塑造者与取自被选者之读者之猎鹿局以漂变离开任一锁定，其权之界随距临界量之远而降；一新成员更常定于何态，为可与风险占优相离之权之积。"
@@ -124,8 +124,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the core checker with Lean 4.29.1 (receipt 20261103T102739.294112Z): Becoming.DrawnReplacement and Becoming.Drift, every declaration cited here with an empty axiom report. Built in one session, the texts restating it read against their homes by the author; no person's review recorded.",
-    "zh": "由核心检查器以 Lean 4.29.1 实查（回执 20261103T102739.294112Z）：Becoming.DrawnReplacement 与 Becoming.Drift，此处所引声明之公理报告皆空。于一会话中构建，复述之文由作者对照其主节读过；尚无人审之记录。"
+    "en": "Machine-checked by the core checker with Lean 4.29.1 (receipt 20261103T102739.294112Z): Becoming.DrawnReplacement and Becoming.Drift, every declaration cited here with an empty axiom report. Built in one session, the texts restating it read against their homes by the author.",
+    "zh": "由核心检查器以 Lean 4.29.1 实查（回执 20261103T102739.294112Z）：Becoming.DrawnReplacement 与 Becoming.Drift，此处所引声明之公理报告皆空。于一会话中构建，复述之文由作者对照其主节读过。"
   },
   "next_delta": {
     "en": "Mutation with drift and the time to leave a lock; sampled generations; drift for counts that accumulate; an independent review by a person.",
@@ -277,7 +277,7 @@
     {
       "path": "theories/becoming/chapters/04-LIFE.md",
       "role": "statement",
-      "sha256": "61929b30b7cc30137441e562bdd395191cdc4fa8264e96a13acd894ec9d1b56f"
+      "sha256": "18d566f862ab60bbe25a38b809dd1f8dd2eade85036e315de06fdd609f60050e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

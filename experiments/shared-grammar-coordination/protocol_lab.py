@@ -562,7 +562,7 @@ def render_readme(data: dict[str, Any], lean_audit: dict[str, Any] | None = None
         "",
         "# Shared Grammar Coordination: Closed-Loop Formal Separation, Core Reuses, and Local Stress Lab",
         "",
-        f"*AI-written (28 November 2026). Combines a strictly `0`-axiom Lean 4 module ([`Becoming.SharedGrammarCoordination`](lean/Becoming/SharedGrammarCoordination.lean), `{thms}` theorems / `{decls}` declarations, audit receipt [`lean-audit.json`](lean-audit.json) `sha256 {lean_sha}`) with a deterministic `{data['episodes_total']}`-episode local benchmark ([`protocol_lab.py`](protocol_lab.py), `v{data['version']}`, `ledger_sha256: {data['ledger_sha256'][:16]}...`). Strictly local per [AGENTS.md](../../AGENTS.md) Rule 7; zero paid APIs.*",
+        f"*This study combines a `0`-axiom Lean 4 module ([`Becoming.SharedGrammarCoordination`](lean/Becoming/SharedGrammarCoordination.lean), `{thms}` theorems / `{decls}` declarations, audit receipt [`lean-audit.json`](lean-audit.json) `sha256 {lean_sha}`) with a deterministic `{data['episodes_total']}`-episode local benchmark ([`protocol_lab.py`](protocol_lab.py), `v{data['version']}`, `ledger_sha256: {data['ledger_sha256'][:16]}...`). Strictly local per [AGENTS.md](../../AGENTS.md) Rule 7; zero paid APIs.*",
         "",
         "## 1. The Exact Structural Result",
         "",

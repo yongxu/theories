@@ -232,9 +232,8 @@ class UsesCells(unittest.TestCase):
         self.assertNotIn('that is not a finding that', text)
         self.assertNotIn("no person's review", text)
         last = text.split('## What this page does\n', 1)[1]
-        self.assertEqual(text.count('no independent human review is recorded yet'), 1)
-        self.assertIn('the person who directs the work has read its important parts, and no independent human review is '
-                      'recorded yet', last)
+        self.assertIn('(review/README.md)', last)
+        self.assertNotIn('no independent human review is recorded yet', text)
         for anchor in ('why-this-matters', 'the-full-table', 'coordination', 'locks-in-shared-life',
                        'exits-and-design-laws-at-their-standing', 'what-each-field-already-has', 'what-this-page-does-not-do'):
             self.assertIn(f'<a id="{anchor}"></a>', text)
@@ -287,7 +286,7 @@ class UsesCells(unittest.TestCase):
                        'basic condition (`Priority.comparison`)',
                        'keeping every basic condition and gain the other has and adding a gain'):
             self.assertIn(phrase, handover)
-        handover_line = next(l for l in text.splitlines() if l.startswith('*Constructed, not observed: an AI-written case'))
+        handover_line = next(l for l in text.splitlines() if l.startswith('*Constructed, not observed: a handover case'))
         self.assertIn('offered under the continuation condition, J1–J4 and a correspondence to actual systems; its rankings take J1/J2 and '
                       'compare plans by what they admit, without using the condition', handover_line)
         lake = next(p for p in text.split('\n\n') if p.startswith('**What the theorems say.**'))
@@ -361,7 +360,7 @@ class WhatEachFieldAdds(unittest.TestCase):
     def test_credits_prior_literature_and_links_08(self):
         uses = page(USES)
         self.assertIn('chapters/08-METHOD.md#known-results', known_intro(uses))
-        self.assertIn('no central theorem is new mathematics', known_intro(uses))
+        self.assertIn('traces the central theorems to known mathematics', known_intro(uses))
         block = section(uses, FIELDS_BLOCK, '\n## ')
         for credit in ('Goodhart (1975)', 'Ostrom (1990)', 'Goguen & Meseguer (1982)',
                        'Blackwell (1953)', 'Aubin (1991)', 'Ramadge & Wonham (1987)'):
@@ -432,7 +431,7 @@ class Examples(unittest.TestCase):
         for start, end in (('### Auditing a language-model judge', '### The judge audit as a sheet'),
                            ('### An audit on paper', '### Three environments')):
             last = section(text, start, end).strip().split('\n\n')[-1]
-            self.assertRegex(last, r"\*\*What is left, and what (a|the) pipeline's owner would check next\*\* \[AI reading\]")
+            self.assertRegex(last, r"\*\*What is left, and what (a|the) pipeline's owner would check next\*\*\.")
 
     def test_fishers_labelled_a_commons_among_agents_told_what_to_do(self):
         self.assertIn('(USES-EXAMPLES.md#the-fishers-and-the-mussel-bed)', page(USES))
@@ -458,16 +457,15 @@ class AuditSheet(unittest.TestCase):
 
     def test_a_form_at_its_standing(self):
         standing = self.sheet.strip().split('\n\n')[0]
-        self.assertTrue(standing.startswith('*A form for the five questions above, not a test design'), standing[:60])
-        for phrase in ("the uses pages' AI reading", 'settles no other empirical question',
-                       "reads a pipeline's own documents and, in rows 1, 2, 3 and 5, the logs, runs or measures it already has"):
+        self.assertTrue(standing.startswith('*This worksheet applies the five questions above to a pipeline.'), standing[:60])
+        for phrase in ('pipeline’s documentation', 'rows 1, 2, 3 and 5', 'existing logs, runs or measurements',
+                       'can show that a premise fails', 'Other empirical questions stay open'):
             self.assertIn(phrase, standing)
         audit = section(self.text, '### Auditing a language-model judge', '### The judge audit as a sheet')
         self.assertIn('no test designed from the theory on a deployed pipeline has run', audit)
         head = self.text.split('## ', 1)[0]
-        self.assertIn('the person who directs the work has read its important parts, and no independent human review is '
-                      'recorded yet', head)
-        self.assertNotIn("no person's review", head)
+        self.assertIn('(USES.md#why-this-matters)', head)
+        self.assertNotIn('Made with AI:', head)
         self.assertIn('it does not say the theorem is false. Where a row says so, an answer may instead count against a '
                       "conjecture (T3's clause, in row 3).", self.sheet)
 

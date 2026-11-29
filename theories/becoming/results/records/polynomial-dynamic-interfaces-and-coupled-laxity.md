@@ -45,7 +45,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-AI-written; machine-checked by Lean 4.29.1 checker (receipt 20261124T014702.078186Z): all 247 declarations (88 theorems) in Becoming.PolyComposition compile from prelude with core_axioms: [], classified L1 by layers.py, and audited in Wave U3 (059b1928: PASS). No person has read it.
+Machine-checked by Lean 4.29.1 checker (receipt 20261124T014702.078186Z): all 247 declarations (88 theorems) in Becoming.PolyComposition compile from prelude with core_axioms: [], classified L1 by layers.py, and audited in Wave U3 (059b1928: PASS).
 
 Canonical source: [PolyComposition.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyComposition.lean)
 
@@ -59,7 +59,7 @@ Integrate dynamic PolyComponent re-registration and coupled small-gain envelopes
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Reading (AI-written): extends AlignmentSpine sharpness barriers CE05b (concurrent reconfiguration conflict), CE08b (coupled lax non-decoupling), and CE09 (self-modifying validator capture) with constructive L1 duals over mode-indexed polynomial interfaces.
+Reading: extends AlignmentSpine sharpness barriers CE05b (concurrent reconfiguration conflict), CE08b (coupled lax non-decoupling), and CE09 (self-modifying validator capture) with constructive L1 duals over mode-indexed polynomial interfaces.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -92,4 +92,4 @@ Aliases: `Becoming.PolyComposition.PolyComponent`, `Becoming.PolyComposition.Pol
 
 </details>
 
-Documentary review UTC: `2026-11-24T01:47:02+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

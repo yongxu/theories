@@ -491,7 +491,7 @@ def page(m: dict, atlas_data: dict, family_names: dict) -> str:
     families = {f['id']: f['en'] for f in atlas_data['vocabulary']['families']}
     out = ['# What the map does not join', '', GENERATED, '',
            atlas.navigation.nav_line(atlas.JOINS), '', atlas.views_line(atlas.JOINS, atlas_data), '',
-           "*AI-written tool (AA's next phase, step 1, 9 November 2026). Every number below is counted at each render from the "
+           "*Every number below is counted at each render from the "
            'records, the atlas, the tests table, the theory graph and the core receipt; none is typed. A join counted is a key '
            'matched, not a correspondence checked, and nothing here is a result.*', '',
            'The map lives in five stores built apart. `tools/research/atlas_index.py` reads them into one SQLite index '

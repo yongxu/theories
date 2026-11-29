@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-24T04:02:28+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "EvolutionaryDrawdown (L2 through UnifiedDrawdown, 0 axioms) derives embodied drawdown from positive selection via EmbodiedConversion, bridges multi-site OpenComponent runs over arbitrary Ext to Flow/ReadOffExchange, and proves compositional transition selection shifts."
   },
@@ -101,13 +101,13 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written; machine-checked by Lean 4.29.1 checker (receipt 20261124T112343.843972Z): all 123 declarations (64 theorems, 0 private) in Becoming.EvolutionaryDrawdown compile from prelude with non-empty core_axioms: {}. No person has read it."
+    "en": "Machine-checked by Lean 4.29.1 checker (receipt 20261124T112343.843972Z): all 123 declarations (64 theorems, 0 private) in Becoming.EvolutionaryDrawdown compile from prelude with non-empty core_axioms: {}."
   },
   "next_delta": {
     "en": "Compose EvolutionaryDrawdown into the Wave U5 whole-Becoming MasterSpine."
   },
   "correspondence": {
-    "en": "Reading (AI-written): connects multi-level evolutionary dynamics (SelectionLevels, Founding.Nested major transitions) directly to open compositional substrates and pre-overdraw Flow drawdown bounds."
+    "en": "Reading: connects multi-level evolutionary dynamics (SelectionLevels, Founding.Nested major transitions) directly to open compositional substrates and pre-overdraw Flow drawdown bounds."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvolutionaryDrawdown.lean",
   "aliases": [

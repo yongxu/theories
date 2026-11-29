@@ -213,12 +213,12 @@
 <text x="506" y="1353.6" font-size="14" text-anchor="start" fill="#1c1917">verified inference using the cited result”: the</text>
 <text x="506" y="1371.6" font-size="14" text-anchor="start" fill="#1c1917">arrow points to the chapter whose results are</text>
 <text x="506" y="1389.6" font-size="14" text-anchor="start" fill="#1c1917">used; the number beside a curve counts its uses,</text>
-<text x="506" y="1407.6" font-size="14" text-anchor="start" fill="#1c1917">written where it is 15 or more. The AI-written</text>
-<text x="506" y="1425.6" font-size="14" text-anchor="start" fill="#1c1917">records assign the kind; the registry checks that</text>
-<text x="506" y="1443.6" font-size="14" text-anchor="start" fill="#1c1917">an interface has its fields and cites a file among</text>
+<text x="506" y="1407.6" font-size="14" text-anchor="start" fill="#1c1917">written where it is 15 or more. The result records</text>
+<text x="506" y="1425.6" font-size="14" text-anchor="start" fill="#1c1917">assign this label. The registry checks that an</text>
+<text x="506" y="1443.6" font-size="14" text-anchor="start" fill="#1c1917">interface has its fields and cites a file among</text>
 <text x="506" y="1461.6" font-size="14" text-anchor="start" fill="#1c1917">the record’s hashed references (on 891 of all</text>
-<text x="506" y="1479.6" font-size="14" text-anchor="start" fill="#1c1917">1,527 such edges; each cites a Lean file); nothing</text>
-<text x="506" y="1497.6" font-size="14" text-anchor="start" fill="#1c1917">checks that the Lean there uses the cited result.</text>
+<text x="506" y="1479.6" font-size="14" text-anchor="start" fill="#1c1917">1,527 such edges; each cites a Lean file); this</text>
+<text x="506" y="1497.6" font-size="14" text-anchor="start" fill="#1c1917">check does not establish a Lean proof dependency.</text>
 <line x1="470" y1="1514.6" x2="496" y2="1514.6" stroke="#1c1917" stroke-width="3.2" marker-end="url(#back)"/>
 <text x="506" y="1519.6" font-size="14" text-anchor="start" fill="#1c1917">The same, darker where an earlier chapter’s</text>
 <text x="506" y="1537.6" font-size="14" text-anchor="start" fill="#1c1917">results use a later one’s.</text>

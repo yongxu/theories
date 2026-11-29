@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-23T13:18:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "When exact ProjectedLaws fibre-lumping fails under micro-phase wobble, lax (π, σ) simulation with boundary/excursion slack bounds (LaxSim) transfers macro Viability kernels downward and composes vertically along Sampling towers with epoch compatibility and Lipschitz slack bounds."
   },
@@ -109,13 +109,13 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by Lean 4.29.1 checker (receipt 20261123T234229.023849Z): all 85 declarations (39 theorems) in Becoming.MultiScaleViability compile from prelude with core_axioms: []; Wave U2 Becoming.Tower bridge audited (00113d4b: PASS). No person has read it."
+    "en": "Machine-checked by Lean 4.29.1 checker (receipt 20261123T234229.023849Z): all 85 declarations (39 theorems) in Becoming.MultiScaleViability compile from prelude with core_axioms: []; Wave U2 Becoming.Tower bridge audited (00113d4b: PASS)."
   },
   "next_delta": {
     "en": "Connect macro Viability guarantees to real/stochastic contraction bounds in a post-core Mathlib periphery module."
   },
   "correspondence": {
-    "en": "Reading (AI-written): coarse oversight need not satisfy exact state lumping so long as block boundaries track a contractive macro model within slack Δ and inter-sample excursion stays inside the margin β Δ + η."
+    "en": "Reading: coarse oversight need not satisfy exact state lumping so long as block boundaries track a contractive macro model within slack Δ and inter-sample excursion stays inside the margin β Δ + η."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MultiScaleViability.lean",
   "aliases": [

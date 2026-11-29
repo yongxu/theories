@@ -75,7 +75,7 @@ Derive transmission where levels are unbounded, where the need half has no bound
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Following Ren's ‘move towards 100%’ of 12 October 2026. Reading (an AI reading): the seven other premises only limit dependence and never require one; transmission requires the giver's, so it cannot follow from them, and any derivation needs a law requiring some dependence to exist. Drawing being depending is a candidate for such a law; it enters the derivation as a hypothesis and is not adopted as a law of forming.
+Following Ren's ‘move towards 100%’ of 12 October 2026. Reading: the seven other premises only limit dependence and never require one; transmission requires the giver's, so it cannot follow from them, and any derivation needs a law requiring some dependence to exist. Drawing being depending is a candidate for such a law; it enters the derivation as a hypothesis and is not adopted as a law of forming.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -132,4 +132,4 @@ Aliases: `Becoming.Web.drop`, `Becoming.World.drop`, `Becoming.Web.drop_dependen
 
 </details>
 
-Documentary review UTC: `2026-10-28T12:01:19+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

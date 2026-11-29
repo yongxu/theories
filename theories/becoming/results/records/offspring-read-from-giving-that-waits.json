@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-10-31T23:52:00+00:00",
+  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "en": "A pair's run counts what each received and withheld. Read as offspring with supplied factors β and γ: where β ≤ γ no kind rises against withholders in a cohort of pairs, under any giving or errors; under complete assortment over a step or more, waiting on giving is weakly favoured just where γ ≤ β.",
     "zh": "一对的运行计出每方所收与所扣。以给定因子 β、γ 读作后代：β ≤ γ 时，在按对列出的群中，不论何种给出、何种差错，都没有种类在扣留者面前上升；完全同类配对下、至少一步中，等待给出弱受偏向恰当 γ ≤ β。"
@@ -200,8 +200,8 @@
       "zh": "群逐一读取：此处没有关于群之进程的定律。读完全同类配对时 a 为正。"
     },
     {
-      "en": "(AI reading.) β is what a received step brings the receiver's support and descent, γ what a withheld step keeps for the withholder's, so what a giving takes from the giver; β ≤ γ reads as giving moving what it draws.",
-      "zh": "（AI 读法。）β 是收到的一步给收者的支持与世系带来的，γ 是扣留的一步为扣留者保留的，即一次给出从给者取走的；β ≤ γ 读作给出只移动其所汲取。"
+      "en": "(Interpretation.) β is what a received step brings the receiver's support and descent, γ what a withheld step keeps for the withholder's, so what a giving takes from the giver; β ≤ γ reads as giving moving what it draws.",
+      "zh": "（读法。）β 是收到的一步给收者的支持与世系带来的，γ 是扣留的一步为扣留者保留的，即一次给出从给者取走的；β ≤ γ 读作给出只移动其所汲取。"
     }
   ],
   "does_not_show": [
@@ -272,8 +272,8 @@
     "zh": "给定差错模式下混合之群的确切条件及其四项的闭式；跨视野的群之进程：两条进程在计数与结论上一致，而一条延续、另一条终止。"
   },
   "correspondence": {
-    "en": "Reciprocity in evolutionary game theory (Trivers 1971; Axelrod and Hamilton 1981): the formula a + β·received + γ·withheld stands where that literature takes a fixed benefit and cost, here supplied and read as a relation of the giving, not as amounts owned by two parties (AI reading). The window's disadvantage beside alternators is read as the familiar exploit of tit-for-two-tats by a formation withholding at every other step, a reading with no stability law stated; neutrality among laws giving after mutual giving is one arc of the known cycles (Imhof, Fudenberg and Nowak 2005), which need drift with selection as a course.",
-    "zh": "演化博弈论中的互惠（Trivers 1971；Axelrod 与 Hamilton 1981）：公式 a + β·所收 + γ·所扣 处在该文献取固定收益与成本之位，此处为给定，读作给出的关系，而非两方所有的量（AI 读法）。窗口在交替者旁的劣势读作两报还一报被隔步扣留者利用的熟知情形，这是读法，未陈述稳定性定律；相互给出后仍给出之律间的中性是已知循环（Imhof、Fudenberg 与 Nowak 2005）的一段，循环作为进程需要带选择的漂变。"
+    "en": "Reciprocity in evolutionary game theory (Trivers 1971; Axelrod and Hamilton 1981): the formula a + β·received + γ·withheld stands where that literature takes a fixed benefit and cost, here supplied and read as a relation of the giving, not as amounts owned by two parties (Interpretation). The window's disadvantage beside alternators is read as the familiar exploit of tit-for-two-tats by a formation withholding at every other step, a reading with no stability law stated; neutrality among laws giving after mutual giving is one arc of the known cycles (Imhof, Fudenberg and Nowak 2005), which need drift with selection as a course.",
+    "zh": "演化博弈论中的互惠（Trivers 1971；Axelrod 与 Hamilton 1981）：公式 a + β·所收 + γ·所扣 处在该文献取固定收益与成本之位，此处为给定，读作给出的关系，而非两方所有的量（读法）。窗口在交替者旁的劣势读作两报还一报被隔步扣留者利用的熟知情形，这是读法，未陈述稳定性定律；相互给出后仍给出之律间的中性是已知循环（Imhof、Fudenberg 与 Nowak 2005）的一段，循环作为进程需要带选择的漂变。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairSelection.lean",
   "aliases": [

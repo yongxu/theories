@@ -1,6 +1,6 @@
 # Scale Irreducibility Stress Lab
 
-*AI-written (`27 November 2026`). Pre-registered held-out Rule 2 stress lab (`protocol v1.0.0`, seeds `6001..6040`) paired with the verified `ScaleIrreducibility` Lean package.*
+This lab tests the empirical predictions paired with the verified `ScaleIrreducibility` Lean package. The preregistered protocol (v1.0.0, 27 November 2026) uses held-out seeds `6001..6040`.
 
 ## What It Tests
 

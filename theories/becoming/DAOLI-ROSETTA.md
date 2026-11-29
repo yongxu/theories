@@ -4,7 +4,7 @@
 
 [Home](../../README.md) · [中文](DAOLI-ROSETTA.zh.md) · [Pure Math `KERNEL`](KERNEL.md) · [Brief `WISDOM-KERNEL`](WISDOM-KERNEL.md) · [`BREAKAGE-ATLAS`](BREAKAGE-ATLAS.md) · [Crosswalk](results/atlas/CROSSWALK.md)
 
-> **AI auto-compiled from `wisdom-ir.json`.** Orthogonal translation plane. Strict 3-tier authority order: **(1) Verified Lean 4 signature** -> **(2) Controlled EN/ZH statement** -> **(3) Non-canonical Classical Chinese mnemonic crest** (lexical modal-checked; never governs exact premises).
+> Start with a familiar expression and follow it to the corresponding theorem. The verified Lean declaration sets the premises, the controlled English and Chinese statements explain the theorem, and the Classical Chinese line is a mnemonic. Each entry also names an observation that would count against the proposed correspondence.
 
 ## Dual-Core Minimal Invariants Overview
 

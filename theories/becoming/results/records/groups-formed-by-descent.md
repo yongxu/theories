@@ -53,7 +53,7 @@ How assortment changes over generations; migration between lineages; inexact tra
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Hamilton 1975 read the Price equation's among-group share through assortment (relatedness within groups): with groups formed by descent from uniform founders (clonal groups, the haystack limit) the within-group part vanishes and selection is among groups alone. Readings (the AI's): whether selection among groups accumulates or falls back is fixed by how the next groups are formed.
+Hamilton 1975 read the Price equation's among-group share through assortment (relatedness within groups): with groups formed by descent from uniform founders (clonal groups, the haystack limit) the within-group part vanishes and selection is among groups alone. Readings: whether selection among groups accumulates or falls back is fixed by how the next groups are formed.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -103,4 +103,4 @@ Aliases: `groups formed by descent`, `lineages`, `assortment`, `complete assortm
 
 </details>
 
-Documentary review UTC: `2026-10-20T18:18:37+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
