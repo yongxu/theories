@@ -3117,97 +3117,97 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean`
 
-Imports: `Becoming.Regulation`, `Becoming.Retaining`
+Imports: `Becoming.Kernel.FiniteCounting`, `Becoming.Regulation`, `Becoming.Retaining`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [Becoming.ReadingSchedule.shift_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L73) | 73 |
-| [Becoming.ReadingSchedule.shift_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L78) | 78 |
-| [Becoming.ReadingSchedule.ite_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L82) | 82 |
-| [Becoming.ReadingSchedule.Within.mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L96) | 96 |
-| [Becoming.ReadingSchedule.Within.unread_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L102) | 102 |
-| [Becoming.ReadingSchedule.read_or_unread](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L110) | 110 |
-| [Becoming.ReadingSchedule.within_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L122) | 122 |
-| [Becoming.ReadingSchedule.total_of_stretch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L133) | 133 |
-| [Becoming.ReadingSchedule.total_steps_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L156) | 156 |
-| [Becoming.ReadingSchedule.total_le_of_inside](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L169) | 169 |
-| [Becoming.ReadingSchedule.total_prefix_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L177) | 177 |
-| [Becoming.ReadingSchedule.Within.pool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L188) | 188 |
-| [Becoming.ReadingSchedule.one_le_times](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L198) | 198 |
-| [Becoming.ReadingSchedule.total_is_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L203) | 203 |
-| [Becoming.ReadingSchedule.one_le_total_steps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L216) | 216 |
-| [Becoming.ReadingSchedule.PoolWithin.count](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L226) | 226 |
-| [Becoming.ReadingSchedule.pool_density](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L240) | 240 |
-| [Becoming.ReadingSchedule.density](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L265) | 265 |
-| [Becoming.ReadingSchedule.no_two_three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L278) | 278 |
-| [Becoming.ReadingSchedule.two_three_room](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L302) | 302 |
-| [Becoming.ReadingSchedule.weave_even](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L318) | 318 |
-| [Becoming.ReadingSchedule.weave_odd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L322) | 322 |
-| [Becoming.ReadingSchedule.halves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L327) | 327 |
-| [Becoming.ReadingSchedule.double_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L333) | 333 |
-| [Becoming.ReadingSchedule.even_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L336) | 336 |
-| [Becoming.ReadingSchedule.odd_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L338) | 338 |
-| [Becoming.ReadingSchedule.odd_add_odd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L341) | 341 |
-| [Becoming.ReadingSchedule.weave_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L346) | 346 |
-| [Becoming.ReadingSchedule.weave_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L356) | 356 |
-| [Becoming.ReadingSchedule.Code.At.reads](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L389) | 389 |
-| [Becoming.ReadingSchedule.pair_lift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L408) | 408 |
-| [Becoming.ReadingSchedule.pair_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L419) | 419 |
-| [Becoming.ReadingSchedule.leaves_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L442) | 442 |
-| [Becoming.ReadingSchedule.deeper_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L447) | 447 |
-| [Becoming.ReadingSchedule.leaves_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L453) | 453 |
-| [Becoming.ReadingSchedule.weight_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L460) | 460 |
-| [Becoming.ReadingSchedule.weight_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L473) | 473 |
-| [Becoming.ReadingSchedule.two_pow_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L479) | 479 |
-| [Becoming.ReadingSchedule.build_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L487) | 487 |
-| [Becoming.ReadingSchedule.build_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L515) | 515 |
-| [Becoming.ReadingSchedule.first_of_short](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L532) | 532 |
-| [Becoming.ReadingSchedule.kraft_reads](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L544) | 544 |
-| [Becoming.ReadingSchedule.climb_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L564) | 564 |
-| [Becoming.ReadingSchedule.lg_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L576) | 576 |
-| [Becoming.ReadingSchedule.cap_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L585) | 585 |
-| [Becoming.ReadingSchedule.mul_lt_mul_left'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L590) | 590 |
-| [Becoming.ReadingSchedule.weight_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L597) | 597 |
-| [Becoming.ReadingSchedule.half_suffices](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L616) | 616 |
-| [Becoming.Flow.taken_of_read](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L645) | 645 |
-| [Becoming.Flow.Balances.retains_of_read](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L662) | 662 |
-| [Becoming.Flow.Balances.loses_of_unread](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L690) | 690 |
-| [Becoming.ReadingSchedule.keeps_of_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L744) | 744 |
-| [Becoming.ReadingSchedule.Drawer.partTaken_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L794) | 794 |
-| [Becoming.ReadingSchedule.Drawer.take_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L798) | 798 |
-| [Becoming.ReadingSchedule.Drawer.take_total](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L801) | 801 |
-| [Becoming.ReadingSchedule.Drawer.take_total_end](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L808) | 808 |
-| [Becoming.ReadingSchedule.Drawer.sub_add_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L821) | 821 |
-| [Becoming.ReadingSchedule.Drawer.balances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L827) | 827 |
-| [Becoming.ReadingSchedule.Drawer.withheld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L838) | 838 |
-| [Becoming.ReadingSchedule.within_of_keeps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L848) | 848 |
-| [Becoming.ReadingSchedule.keeps_iff_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L879) | 879 |
-| [Becoming.ReadingSchedule.keeps_density](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L887) | 887 |
-| [Becoming.ReadingSchedule.spare_not_enough](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L898) | 898 |
-| [Becoming.ReadingSchedule.keeps_of_half](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L912) | 912 |
+| [Becoming.ReadingSchedule.shift_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L74) | 74 |
+| [Becoming.ReadingSchedule.shift_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L79) | 79 |
+| [Becoming.ReadingSchedule.ite_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L83) | 83 |
+| [Becoming.ReadingSchedule.Within.mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L97) | 97 |
+| [Becoming.ReadingSchedule.Within.unread_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L103) | 103 |
+| [Becoming.ReadingSchedule.read_or_unread](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L111) | 111 |
+| [Becoming.ReadingSchedule.within_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L123) | 123 |
+| [Becoming.ReadingSchedule.total_of_stretch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L134) | 134 |
+| [Becoming.ReadingSchedule.total_steps_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L157) | 157 |
+| [Becoming.ReadingSchedule.total_le_of_inside](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L170) | 170 |
+| [Becoming.ReadingSchedule.total_prefix_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L178) | 178 |
+| [Becoming.ReadingSchedule.Within.pool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L189) | 189 |
+| [Becoming.ReadingSchedule.one_le_times](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L199) | 199 |
+| [Becoming.ReadingSchedule.total_is_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L204) | 204 |
+| [Becoming.ReadingSchedule.one_le_total_steps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L217) | 217 |
+| [Becoming.ReadingSchedule.PoolWithin.count](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L227) | 227 |
+| [Becoming.ReadingSchedule.pool_density](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L241) | 241 |
+| [Becoming.ReadingSchedule.density](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L266) | 266 |
+| [Becoming.ReadingSchedule.no_two_three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L279) | 279 |
+| [Becoming.ReadingSchedule.two_three_room](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L287) | 287 |
+| [Becoming.ReadingSchedule.weave_even](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L303) | 303 |
+| [Becoming.ReadingSchedule.weave_odd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L307) | 307 |
+| [Becoming.ReadingSchedule.halves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L312) | 312 |
+| [Becoming.ReadingSchedule.double_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L318) | 318 |
+| [Becoming.ReadingSchedule.even_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L321) | 321 |
+| [Becoming.ReadingSchedule.odd_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L323) | 323 |
+| [Becoming.ReadingSchedule.odd_add_odd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L326) | 326 |
+| [Becoming.ReadingSchedule.weave_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L331) | 331 |
+| [Becoming.ReadingSchedule.weave_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L341) | 341 |
+| [Becoming.ReadingSchedule.Code.At.reads](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L374) | 374 |
+| [Becoming.ReadingSchedule.pair_lift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L393) | 393 |
+| [Becoming.ReadingSchedule.pair_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L404) | 404 |
+| [Becoming.ReadingSchedule.leaves_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L427) | 427 |
+| [Becoming.ReadingSchedule.deeper_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L432) | 432 |
+| [Becoming.ReadingSchedule.leaves_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L438) | 438 |
+| [Becoming.ReadingSchedule.weight_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L445) | 445 |
+| [Becoming.ReadingSchedule.weight_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L458) | 458 |
+| [Becoming.ReadingSchedule.two_pow_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L464) | 464 |
+| [Becoming.ReadingSchedule.build_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L472) | 472 |
+| [Becoming.ReadingSchedule.build_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L500) | 500 |
+| [Becoming.ReadingSchedule.first_of_short](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L517) | 517 |
+| [Becoming.ReadingSchedule.kraft_reads](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L529) | 529 |
+| [Becoming.ReadingSchedule.climb_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L549) | 549 |
+| [Becoming.ReadingSchedule.lg_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L561) | 561 |
+| [Becoming.ReadingSchedule.cap_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L570) | 570 |
+| [Becoming.ReadingSchedule.mul_lt_mul_left'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L575) | 575 |
+| [Becoming.ReadingSchedule.weight_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L582) | 582 |
+| [Becoming.ReadingSchedule.half_suffices](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L601) | 601 |
+| [Becoming.Flow.taken_of_read](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L630) | 630 |
+| [Becoming.Flow.Balances.retains_of_read](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L647) | 647 |
+| [Becoming.Flow.Balances.loses_of_unread](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L675) | 675 |
+| [Becoming.ReadingSchedule.keeps_of_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L729) | 729 |
+| [Becoming.ReadingSchedule.Drawer.partTaken_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L779) | 779 |
+| [Becoming.ReadingSchedule.Drawer.take_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L783) | 783 |
+| [Becoming.ReadingSchedule.Drawer.take_total](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L786) | 786 |
+| [Becoming.ReadingSchedule.Drawer.take_total_end](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L793) | 793 |
+| [Becoming.ReadingSchedule.Drawer.sub_add_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L806) | 806 |
+| [Becoming.ReadingSchedule.Drawer.balances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L812) | 812 |
+| [Becoming.ReadingSchedule.Drawer.withheld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L823) | 823 |
+| [Becoming.ReadingSchedule.within_of_keeps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L833) | 833 |
+| [Becoming.ReadingSchedule.keeps_iff_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L864) | 864 |
+| [Becoming.ReadingSchedule.keeps_density](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L872) | 872 |
+| [Becoming.ReadingSchedule.spare_not_enough](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L883) | 883 |
+| [Becoming.ReadingSchedule.keeps_of_half](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L897) | 897 |
 
 Definitions and types:
 
-- `def` [Becoming.ReadingSchedule.Within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L88) (L88)
-- `def` [Becoming.ReadingSchedule.Unread](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L92) (L92)
-- `def` [Becoming.ReadingSchedule.PoolWithin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L184) (L184)
-- `def` [Becoming.ReadingSchedule.times](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L194) (L194)
-- `def` [Becoming.ReadingSchedule.weave](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L313) (L313)
-- `inductive` [Becoming.ReadingSchedule.Code](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L369) (L369)
-- `def` [Becoming.ReadingSchedule.Code.reader](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L377) (L377)
-- `inductive` [Becoming.ReadingSchedule.Code.At](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L383) (L383)
-- `def` [Becoming.ReadingSchedule.pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L402) (L402)
-- `def` [Becoming.ReadingSchedule.leaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L425) (L425)
-- `def` [Becoming.ReadingSchedule.deeper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L431) (L431)
-- `def` [Becoming.ReadingSchedule.build](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L438) (L438)
-- `def` [Becoming.ReadingSchedule.first](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L528) (L528)
-- `def` [Becoming.ReadingSchedule.ofItems](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L539) (L539)
-- `def` [Becoming.ReadingSchedule.climb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L557) (L557)
-- `def` [Becoming.ReadingSchedule.lg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L562) (L562)
-- `def` [Becoming.ReadingSchedule.cap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L583) (L583)
-- `def` [Becoming.ReadingSchedule.Keeps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L732) (L732)
-- `def` [Becoming.ReadingSchedule.Drawer.flow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L784) (L784)
-- `def` [Becoming.ReadingSchedule.Drawer.web](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L790) (L790)
+- `def` [Becoming.ReadingSchedule.Within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L89) (L89)
+- `def` [Becoming.ReadingSchedule.Unread](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L93) (L93)
+- `def` [Becoming.ReadingSchedule.PoolWithin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L185) (L185)
+- `def` [Becoming.ReadingSchedule.times](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L195) (L195)
+- `def` [Becoming.ReadingSchedule.weave](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L298) (L298)
+- `inductive` [Becoming.ReadingSchedule.Code](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L354) (L354)
+- `def` [Becoming.ReadingSchedule.Code.reader](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L362) (L362)
+- `inductive` [Becoming.ReadingSchedule.Code.At](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L368) (L368)
+- `def` [Becoming.ReadingSchedule.pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L387) (L387)
+- `def` [Becoming.ReadingSchedule.leaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L410) (L410)
+- `def` [Becoming.ReadingSchedule.deeper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L416) (L416)
+- `def` [Becoming.ReadingSchedule.build](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L423) (L423)
+- `def` [Becoming.ReadingSchedule.first](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L513) (L513)
+- `def` [Becoming.ReadingSchedule.ofItems](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L524) (L524)
+- `def` [Becoming.ReadingSchedule.climb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L542) (L542)
+- `def` [Becoming.ReadingSchedule.lg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L547) (L547)
+- `def` [Becoming.ReadingSchedule.cap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L568) (L568)
+- `def` [Becoming.ReadingSchedule.Keeps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L717) (L717)
+- `def` [Becoming.ReadingSchedule.Drawer.flow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L769) (L769)
+- `def` [Becoming.ReadingSchedule.Drawer.web](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean#L775) (L775)
 
 </details>
 

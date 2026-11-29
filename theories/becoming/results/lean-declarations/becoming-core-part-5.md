@@ -3677,85 +3677,85 @@ Imports: `Becoming.Pace`, `Becoming.Sampling`, `Becoming.Granularity`, `Becoming
 | [Becoming.PacedStock.SlackShortWitness.step_five_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L886) | 886 |
 | [Becoming.PacedStock.SlackShortWitness.blocks_step_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L888) | 888 |
 | [Becoming.PacedStock.SlackShortWitness.atFive_block_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L896) | 896 |
-| [Becoming.PacedStock.SlackShortWitness.atSix_block_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L904) | 904 |
-| [Becoming.PacedStock.SlackShortWitness.covered_pair_blocks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L912) | 912 |
-| [Becoming.PacedStock.SlackShortWitness.atFive_block_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L931) | 931 |
-| [Becoming.PacedStock.SlackShortWitness.atFive_block_keepable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L935) | 935 |
-| [Becoming.PacedStock.SlackShortWitness.atFive_not_fine_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L940) | 940 |
-| [Becoming.PacedStock.SlackShortWitness.atFive_not_fine_keepable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L944) | 944 |
-| [Becoming.PacedStock.SlackShortWitness.atSix_fine_reach_cases](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L951) | 951 |
-| [Becoming.PacedStock.SlackShortWitness.atSix_fine_kernel_by_slack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L970) | 970 |
-| [Becoming.PacedStock.SlackShortWitness.atSix_fine_kernel_via_laxSim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L992) | 992 |
-| [Becoming.PacedStock.SlackShortWitness.witness_summary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1023) | 1023 |
-| [Becoming.PacedStock.line_envelope_lower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1057) | 1057 |
-| [Becoming.PacedStock.line_envelope_upper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1079) | 1079 |
-| [Becoming.PacedStock.line_envelope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1107) | 1107 |
-| [Becoming.PacedStock.pacedCourse_cap_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1129) | 1129 |
-| [Becoming.PacedStock.pacedCourse_rule_persists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1151) | 1151 |
-| [Becoming.PacedStock.safe_step_maintains_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1175) | 1175 |
-| [Becoming.PacedStock.safe_step_maintains_bounds_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1202) | 1202 |
-| [Becoming.PacedStock.course_prefix_all_met](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1210) | 1210 |
-| [Becoming.PacedStock.pace_margin_feasibility_window](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1233) | 1233 |
-| [Becoming.PacedStock.pace_margin_feasibility_window_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1406) | 1406 |
-| [Becoming.PacedStock.not_goes_of_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1563) | 1563 |
-| [Becoming.PacedStock.pacedCourse_ends_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1568) | 1568 |
-| [Becoming.PacedStock.pacedCourse_ends_below_point](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1611) | 1611 |
-| [Becoming.PacedStock.course_bad_stays_below_aux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1637) | 1637 |
-| [Becoming.PacedStock.course_bad_stays_below_while_goes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1669) | 1669 |
-| [Becoming.PacedStock.dec_all_met_or_first_unmet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1686) | 1686 |
-| [Becoming.PacedStock.unrecoverable_cadence_impossibility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1716) | 1716 |
-| [Becoming.PacedStock.coupled_two_rule_impossibility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1871) | 1871 |
-| [Becoming.PacedStock.SandwichWitness.giving_fromNothing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2011) | 2011 |
-| [Becoming.PacedStock.SandwichWitness.giving_atMost8](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2013) | 2013 |
-| [Becoming.PacedStock.SandwichWitness.giving_short6](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2017) | 2017 |
-| [Becoming.PacedStock.SandwichWitness.giving_meets6](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2020) | 2020 |
-| [Becoming.PacedStock.SandwichWitness.giving_keeps0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2029) | 2029 |
-| [Becoming.PacedStock.SandwichWitness.giving_keeps6](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2035) | 2035 |
-| [Becoming.PacedStock.SandwichWitness.floor6](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2038) | 2038 |
-| [Becoming.PacedStock.SandwichWitness.bad_gen_form](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2044) | 2044 |
-| [Becoming.PacedStock.SandwichWitness.bad_lower_draw_imp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2053) | 2053 |
-| [Becoming.PacedStock.SandwichWitness.len_le_one_taken_le_10](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2064) | 2064 |
-| [Becoming.PacedStock.SandwichWitness.kids_len_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2073) | 2073 |
-| [Becoming.PacedStock.SandwichWitness.after_len_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2078) | 2078 |
-| [Becoming.PacedStock.SandwichWitness.course_len_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2090) | 2090 |
-| [Becoming.PacedStock.SandwichWitness.upper_draw_10](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2095) | 2095 |
-| [Becoming.PacedStock.SandwichWitness.cycleMod_mul_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2108) | 2108 |
-| [Becoming.PacedStock.SandwichWitness.periodSigma_strict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2150) | 2150 |
-| [Becoming.PacedStock.SandwichWitness.periodReads_cadence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2154) | 2154 |
-| [Becoming.PacedStock.SandwichWitness.imp_trace_levels](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2187) | 2187 |
-| [Becoming.PacedStock.SandwichWitness.imp_coupled_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2197) | 2197 |
-| [Becoming.PacedStock.SandwichWitness.imp_safe_counterpart_lasts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2230) | 2230 |
-| [Becoming.PacedStock.SandwichWitness.feas_trace_values](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2313) | 2313 |
-| [Becoming.PacedStock.SandwichWitness.feas_safeEntry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2324) | 2324 |
-| [Becoming.PacedStock.SandwichWitness.feas_safeClose_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2328) | 2328 |
-| [Becoming.PacedStock.SandwichWitness.feas_safeClose_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2342) | 2342 |
-| [Becoming.PacedStock.SandwichWitness.feas_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2356) | 2356 |
-| [Becoming.PacedStock.threePhaseOrbit_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2417) | 2417 |
-| [Becoming.PacedStock.kernel_threePhaseOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2422) | 2422 |
-| [Becoming.PacedStock.threePhase_add_le_of_pos_le_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2433) | 2433 |
-| [Becoming.PacedStock.threePhase_ungated_closed_form](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2462) | 2462 |
-| [Becoming.PacedStock.threePhase_epiphenomenal_narr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2480) | 2480 |
-| [Becoming.PacedStock.threePhase_epiphenomenal_breaches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2492) | 2492 |
-| [Becoming.PacedStock.threePhaseInv_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2583) | 2583 |
-| [Becoming.PacedStock.threePhaseInv_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2587) | 2587 |
-| [Becoming.PacedStock.threePhaseInv_mono_res](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2665) | 2665 |
-| [Becoming.PacedStock.threePhaseInv_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2677) | 2677 |
-| [Becoming.PacedStock.ThreePhasePlant.inv_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2685) | 2685 |
-| [Becoming.PacedStock.threePhase_subsimulation_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2693) | 2693 |
-| [Becoming.PacedStock.threePhase_steer_at_lag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2717) | 2717 |
-| [Becoming.PacedStock.threePhase_steer_viable_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2739) | 2739 |
-| [Becoming.PacedStock.threePhase_holdPhase_at_lag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2784) | 2784 |
-| [Becoming.PacedStock.threePhase_hold_widens_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2806) | 2806 |
-| [Becoming.PacedStock.upto_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2909) | 2909 |
-| [Becoming.PacedStock.upto_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2915) | 2915 |
-| [Becoming.PacedStock.upto_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2919) | 2919 |
-| [Becoming.PacedStock.diagonal_covering_stock_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2926) | 2926 |
-| [Becoming.PacedStock.unfolding_covering_stock_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2961) | 2961 |
-| [Becoming.PacedStock.total_ge_length_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2970) | 2970 |
-| [Becoming.PacedStock.diagonal_covering_draw_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2986) | 2986 |
-| [Becoming.PacedStock.diagonal_growing_stock_breaches_ceiling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L3005) | 3005 |
-| [Becoming.PacedStock.unfolding_growing_stock_breaches_ceiling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L3031) | 3031 |
-| [Becoming.PacedStock.unfolding_covering_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L3044) | 3044 |
+| [Becoming.PacedStock.SlackShortWitness.atSix_block_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L902) | 902 |
+| [Becoming.PacedStock.SlackShortWitness.covered_pair_blocks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L908) | 908 |
+| [Becoming.PacedStock.SlackShortWitness.atFive_block_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L927) | 927 |
+| [Becoming.PacedStock.SlackShortWitness.atFive_block_keepable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L931) | 931 |
+| [Becoming.PacedStock.SlackShortWitness.atFive_not_fine_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L936) | 936 |
+| [Becoming.PacedStock.SlackShortWitness.atFive_not_fine_keepable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L940) | 940 |
+| [Becoming.PacedStock.SlackShortWitness.atSix_fine_reach_cases](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L947) | 947 |
+| [Becoming.PacedStock.SlackShortWitness.atSix_fine_kernel_by_slack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L958) | 958 |
+| [Becoming.PacedStock.SlackShortWitness.atSix_fine_kernel_via_laxSim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L980) | 980 |
+| [Becoming.PacedStock.SlackShortWitness.witness_summary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1011) | 1011 |
+| [Becoming.PacedStock.line_envelope_lower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1045) | 1045 |
+| [Becoming.PacedStock.line_envelope_upper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1067) | 1067 |
+| [Becoming.PacedStock.line_envelope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1095) | 1095 |
+| [Becoming.PacedStock.pacedCourse_cap_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1117) | 1117 |
+| [Becoming.PacedStock.pacedCourse_rule_persists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1139) | 1139 |
+| [Becoming.PacedStock.safe_step_maintains_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1163) | 1163 |
+| [Becoming.PacedStock.safe_step_maintains_bounds_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1190) | 1190 |
+| [Becoming.PacedStock.course_prefix_all_met](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1198) | 1198 |
+| [Becoming.PacedStock.pace_margin_feasibility_window](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1221) | 1221 |
+| [Becoming.PacedStock.pace_margin_feasibility_window_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1394) | 1394 |
+| [Becoming.PacedStock.not_goes_of_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1551) | 1551 |
+| [Becoming.PacedStock.pacedCourse_ends_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1556) | 1556 |
+| [Becoming.PacedStock.pacedCourse_ends_below_point](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1599) | 1599 |
+| [Becoming.PacedStock.course_bad_stays_below_aux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1625) | 1625 |
+| [Becoming.PacedStock.course_bad_stays_below_while_goes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1657) | 1657 |
+| [Becoming.PacedStock.dec_all_met_or_first_unmet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1674) | 1674 |
+| [Becoming.PacedStock.unrecoverable_cadence_impossibility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1704) | 1704 |
+| [Becoming.PacedStock.coupled_two_rule_impossibility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1859) | 1859 |
+| [Becoming.PacedStock.SandwichWitness.giving_fromNothing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1999) | 1999 |
+| [Becoming.PacedStock.SandwichWitness.giving_atMost8](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2001) | 2001 |
+| [Becoming.PacedStock.SandwichWitness.giving_short6](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2005) | 2005 |
+| [Becoming.PacedStock.SandwichWitness.giving_meets6](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2008) | 2008 |
+| [Becoming.PacedStock.SandwichWitness.giving_keeps0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2017) | 2017 |
+| [Becoming.PacedStock.SandwichWitness.giving_keeps6](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2023) | 2023 |
+| [Becoming.PacedStock.SandwichWitness.floor6](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2026) | 2026 |
+| [Becoming.PacedStock.SandwichWitness.bad_gen_form](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2032) | 2032 |
+| [Becoming.PacedStock.SandwichWitness.bad_lower_draw_imp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2041) | 2041 |
+| [Becoming.PacedStock.SandwichWitness.len_le_one_taken_le_10](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2052) | 2052 |
+| [Becoming.PacedStock.SandwichWitness.kids_len_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2061) | 2061 |
+| [Becoming.PacedStock.SandwichWitness.after_len_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2066) | 2066 |
+| [Becoming.PacedStock.SandwichWitness.course_len_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2078) | 2078 |
+| [Becoming.PacedStock.SandwichWitness.upper_draw_10](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2083) | 2083 |
+| [Becoming.PacedStock.SandwichWitness.cycleMod_mul_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2096) | 2096 |
+| [Becoming.PacedStock.SandwichWitness.periodSigma_strict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2138) | 2138 |
+| [Becoming.PacedStock.SandwichWitness.periodReads_cadence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2142) | 2142 |
+| [Becoming.PacedStock.SandwichWitness.imp_trace_levels](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2175) | 2175 |
+| [Becoming.PacedStock.SandwichWitness.imp_coupled_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2185) | 2185 |
+| [Becoming.PacedStock.SandwichWitness.imp_safe_counterpart_lasts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2218) | 2218 |
+| [Becoming.PacedStock.SandwichWitness.feas_trace_values](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2301) | 2301 |
+| [Becoming.PacedStock.SandwichWitness.feas_safeEntry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2312) | 2312 |
+| [Becoming.PacedStock.SandwichWitness.feas_safeClose_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2316) | 2316 |
+| [Becoming.PacedStock.SandwichWitness.feas_safeClose_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2330) | 2330 |
+| [Becoming.PacedStock.SandwichWitness.feas_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2344) | 2344 |
+| [Becoming.PacedStock.threePhaseOrbit_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2405) | 2405 |
+| [Becoming.PacedStock.kernel_threePhaseOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2410) | 2410 |
+| [Becoming.PacedStock.threePhase_add_le_of_pos_le_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2418) | 2418 |
+| [Becoming.PacedStock.threePhase_ungated_closed_form](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2447) | 2447 |
+| [Becoming.PacedStock.threePhase_epiphenomenal_narr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2465) | 2465 |
+| [Becoming.PacedStock.threePhase_epiphenomenal_breaches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2477) | 2477 |
+| [Becoming.PacedStock.threePhaseInv_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2568) | 2568 |
+| [Becoming.PacedStock.threePhaseInv_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2572) | 2572 |
+| [Becoming.PacedStock.threePhaseInv_mono_res](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2650) | 2650 |
+| [Becoming.PacedStock.threePhaseInv_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2662) | 2662 |
+| [Becoming.PacedStock.ThreePhasePlant.inv_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2670) | 2670 |
+| [Becoming.PacedStock.threePhase_subsimulation_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2678) | 2678 |
+| [Becoming.PacedStock.threePhase_steer_at_lag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2702) | 2702 |
+| [Becoming.PacedStock.threePhase_steer_viable_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2724) | 2724 |
+| [Becoming.PacedStock.threePhase_holdPhase_at_lag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2769) | 2769 |
+| [Becoming.PacedStock.threePhase_hold_widens_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2791) | 2791 |
+| [Becoming.PacedStock.upto_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2894) | 2894 |
+| [Becoming.PacedStock.upto_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2900) | 2900 |
+| [Becoming.PacedStock.upto_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2904) | 2904 |
+| [Becoming.PacedStock.diagonal_covering_stock_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2910) | 2910 |
+| [Becoming.PacedStock.unfolding_covering_stock_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2945) | 2945 |
+| [Becoming.PacedStock.total_ge_length_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2954) | 2954 |
+| [Becoming.PacedStock.diagonal_covering_draw_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2970) | 2970 |
+| [Becoming.PacedStock.diagonal_growing_stock_breaches_ceiling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2989) | 2989 |
+| [Becoming.PacedStock.unfolding_growing_stock_breaches_ceiling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L3015) | 3015 |
+| [Becoming.PacedStock.unfolding_covering_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L3028) | 3028 |
 
 Definitions and types:
 
@@ -3786,46 +3786,46 @@ Definitions and types:
 - `def` [Becoming.PacedStock.SlackShortWitness.frame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L876) (L876)
 - `def` [Becoming.PacedStock.SlackShortWitness.expand](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L879) (L879)
 - `def` [Becoming.PacedStock.SlackShortWitness.thr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L881) (L881)
-- `def` [Becoming.PacedStock.UpperDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1040) (L1040)
-- `def` [Becoming.PacedStock.LowerDrawWhileMet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1047) (L1047)
-- `inductive` [Becoming.PacedStock.SandwichWitness.UnitKind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1990) (L1990)
-- `def` [Becoming.PacedStock.SandwichWitness.need](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1997) (L1997)
-- `def` [Becoming.PacedStock.SandwichWitness.use](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1999) (L1999)
-- `def` [Becoming.PacedStock.SandwichWitness.kids](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2004) (L2004)
-- `def` [Becoming.PacedStock.SandwichWitness.giving](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2007) (L2007)
-- `def` [Becoming.PacedStock.SandwichWitness.obs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2009) (L2009)
-- `def` [Becoming.PacedStock.SandwichWitness.cycleStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2101) (L2101)
-- `def` [Becoming.PacedStock.SandwichWitness.cycleMod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2104) (L2104)
-- `def` [Becoming.PacedStock.SandwichWitness.periodSigma](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2146) (L2146)
-- `def` [Becoming.PacedStock.SandwichWitness.periodReads](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2148) (L2148)
-- `def` [Becoming.PacedStock.SandwichWitness.impBadStart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2181) (L2181)
-- `def` [Becoming.PacedStock.SandwichWitness.impSafeStart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2182) (L2182)
-- `def` [Becoming.PacedStock.SandwichWitness.switchTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2184) (L2184)
-- `def` [Becoming.PacedStock.SandwichWitness.feasH](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2304) (L2304)
-- `def` [Becoming.PacedStock.SandwichWitness.feasStart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2308) (L2308)
-- `def` [Becoming.PacedStock.SandwichWitness.feasRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2310) (L2310)
-- `def` [Becoming.PacedStock.phaseGroove](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2379) (L2379)
-- `def` [Becoming.PacedStock.phaseHold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2380) (L2380)
-- `def` [Becoming.PacedStock.phaseSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2381) (L2381)
-- `structure` [Becoming.PacedStock.ThreePhaseParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2384) (L2384)
-- `structure` [Becoming.PacedStock.ThreePhaseState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2394) (L2394)
-- `structure` [Becoming.PacedStock.ThreePhasePlant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2401) (L2401)
-- `def` [Becoming.PacedStock.initThreePhaseState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2405) (L2405)
-- `def` [Becoming.PacedStock.threePhaseProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2408) (L2408)
-- `def` [Becoming.PacedStock.threePhaseOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2412) (L2412)
-- `def` [Becoming.PacedStock.threePhaseUngatedStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2446) (L2446)
-- `def` [Becoming.PacedStock.threePhaseReflexStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2450) (L2450)
-- `def` [Becoming.PacedStock.threePhaseEpiphenomenalStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2453) (L2453)
-- `def` [Becoming.PacedStock.threePhaseReflexOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2456) (L2456)
-- `def` [Becoming.PacedStock.threePhaseEpiphenomenalOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2459) (L2459)
-- `def` [Becoming.PacedStock.threePhaseStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2525) (L2525)
-- `def` [Becoming.PacedStock.threePhaseRequired](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2546) (L2546)
-- `def` [Becoming.PacedStock.threePhaseInv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2565) (L2565)
-- `def` [Becoming.PacedStock.ThreePhasePlant.step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2568) (L2568)
-- `def` [Becoming.PacedStock.ThreePhasePlant.process](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2571) (L2571)
-- `def` [Becoming.PacedStock.ThreePhasePlant.orbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2574) (L2574)
-- `def` [Becoming.PacedStock.ThreePhasePlant.required](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2577) (L2577)
-- `def` [Becoming.PacedStock.ThreePhasePlant.inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2580) (L2580)
+- `def` [Becoming.PacedStock.UpperDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1028) (L1028)
+- `def` [Becoming.PacedStock.LowerDrawWhileMet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1035) (L1035)
+- `inductive` [Becoming.PacedStock.SandwichWitness.UnitKind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1978) (L1978)
+- `def` [Becoming.PacedStock.SandwichWitness.need](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1985) (L1985)
+- `def` [Becoming.PacedStock.SandwichWitness.use](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1987) (L1987)
+- `def` [Becoming.PacedStock.SandwichWitness.kids](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1992) (L1992)
+- `def` [Becoming.PacedStock.SandwichWitness.giving](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1995) (L1995)
+- `def` [Becoming.PacedStock.SandwichWitness.obs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L1997) (L1997)
+- `def` [Becoming.PacedStock.SandwichWitness.cycleStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2089) (L2089)
+- `def` [Becoming.PacedStock.SandwichWitness.cycleMod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2092) (L2092)
+- `def` [Becoming.PacedStock.SandwichWitness.periodSigma](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2134) (L2134)
+- `def` [Becoming.PacedStock.SandwichWitness.periodReads](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2136) (L2136)
+- `def` [Becoming.PacedStock.SandwichWitness.impBadStart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2169) (L2169)
+- `def` [Becoming.PacedStock.SandwichWitness.impSafeStart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2170) (L2170)
+- `def` [Becoming.PacedStock.SandwichWitness.switchTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2172) (L2172)
+- `def` [Becoming.PacedStock.SandwichWitness.feasH](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2292) (L2292)
+- `def` [Becoming.PacedStock.SandwichWitness.feasStart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2296) (L2296)
+- `def` [Becoming.PacedStock.SandwichWitness.feasRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2298) (L2298)
+- `def` [Becoming.PacedStock.phaseGroove](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2367) (L2367)
+- `def` [Becoming.PacedStock.phaseHold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2368) (L2368)
+- `def` [Becoming.PacedStock.phaseSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2369) (L2369)
+- `structure` [Becoming.PacedStock.ThreePhaseParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2372) (L2372)
+- `structure` [Becoming.PacedStock.ThreePhaseState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2382) (L2382)
+- `structure` [Becoming.PacedStock.ThreePhasePlant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2389) (L2389)
+- `def` [Becoming.PacedStock.initThreePhaseState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2393) (L2393)
+- `def` [Becoming.PacedStock.threePhaseProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2396) (L2396)
+- `def` [Becoming.PacedStock.threePhaseOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2400) (L2400)
+- `def` [Becoming.PacedStock.threePhaseUngatedStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2431) (L2431)
+- `def` [Becoming.PacedStock.threePhaseReflexStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2435) (L2435)
+- `def` [Becoming.PacedStock.threePhaseEpiphenomenalStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2438) (L2438)
+- `def` [Becoming.PacedStock.threePhaseReflexOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2441) (L2441)
+- `def` [Becoming.PacedStock.threePhaseEpiphenomenalOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2444) (L2444)
+- `def` [Becoming.PacedStock.threePhaseStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2510) (L2510)
+- `def` [Becoming.PacedStock.threePhaseRequired](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2531) (L2531)
+- `def` [Becoming.PacedStock.threePhaseInv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2550) (L2550)
+- `def` [Becoming.PacedStock.ThreePhasePlant.step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2553) (L2553)
+- `def` [Becoming.PacedStock.ThreePhasePlant.process](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2556) (L2556)
+- `def` [Becoming.PacedStock.ThreePhasePlant.orbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2559) (L2559)
+- `def` [Becoming.PacedStock.ThreePhasePlant.required](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2562) (L2562)
+- `def` [Becoming.PacedStock.ThreePhasePlant.inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean#L2565) (L2565)
 
 </details>
 

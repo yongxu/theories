@@ -4090,6 +4090,27 @@
         "theories/becoming/chapters/08-METHOD.md"
       ]
     },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md": {
+      "title": "Stage 1 Adversarial Paper Attack & Verified Contract: Concern-Order Emergence Across Open Ontologies & Scales (`#26 ConcernEmergence`)",
+      "local_links": [
+        "AGENTS.md",
+        "experiments/concern-emergence-lab/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/CompositionalOpen.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ContinuousPhase.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/PeriodicTable.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/QuantumConcern.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ScaleConcern.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/test_concern_emergence_tampers.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+        "sources/15-codex-theory-conversations/2026-11-28-concern-emergence-deep-water-track-b.md",
+        "theories/becoming/chapters/08-METHOD.md"
+      ]
+    },
     "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md": {
       "title": "Concern-Order Emergence Across Open Ontologies & Scales (`ConcernEmergence`, Tier B `#26`)",
       "local_links": [
@@ -4097,6 +4118,7 @@
         "experiments/concern-emergence-lab/RESULTS.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/CompositionalOpen.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ContinuousPhase.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/Core.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/PeriodicTable.lean",
@@ -4112,7 +4134,8 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean",
-        "sources/15-codex-theory-conversations/2026-11-28-concern-emergence-deep-water-track-b.md"
+        "sources/15-codex-theory-conversations/2026-11-28-concern-emergence-deep-water-track-b.md",
+        "sources/15-codex-theory-conversations/2026-11-29-lean-elegant-completion-roadmap-and-pause-neural-c.md"
       ]
     },
     "experiments/integrated-correction/general-framework/generative-basis/lean/conditional/README.md": {
@@ -4534,6 +4557,23 @@
         "sources/15-codex-theory-conversations/2026-10-06-ethical-naturalism-arguments.md"
       ]
     },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/PAPER-ATTACK.md": {
+      "title": "Stage 1 Adversarial Paper Attack & Verified Contract: Open Ontology & Endogenous Scale Condensation (`#23 OpenOntology`)",
+      "local_links": [
+        "AGENTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
+        "experiments/open-ontology-lab/RESULTS.md",
+        "sources/15-codex-theory-conversations/2026-11-28-open-ontology-deep-water-track-a.md",
+        "theories/becoming/chapters/08-METHOD.md"
+      ]
+    },
     "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md": {
       "title": "Open Ontology & Endogenous Scale Condensation (`OpenOntology`, Tier B `#23`)",
       "local_links": [
@@ -4550,9 +4590,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/PAPER-ATTACK.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/check_open_ontology.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/test_open_ontology_tampers.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean",
@@ -4566,6 +4604,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/LearnedInterface.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/OperatorBoundary.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/PeriodicTable.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json"
@@ -6430,6 +6469,7 @@
         "experiments/real-pipeline-audit/PHASE2-RESULTS.md",
         "experiments/real-pipeline-audit/RESULTS.md",
         "experiments/scale-irreducibility-lab/RESULTS.md",
+        "sources/15-codex-theory-conversations/2026-11-29-lean-elegant-completion-roadmap-and-pause-neural-c.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/BREAKAGE-ATLAS.md",
         "theories/becoming/CANONICAL-MAP.zh.md",
@@ -6475,6 +6515,7 @@
         "experiments/real-pipeline-audit/PHASE2-RESULTS.md",
         "experiments/real-pipeline-audit/RESULTS.md",
         "experiments/scale-irreducibility-lab/RESULTS.md",
+        "sources/15-codex-theory-conversations/2026-11-29-lean-elegant-completion-roadmap-and-pause-neural-c.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/BREAKAGE-ATLAS.zh.md",
         "theories/becoming/CANONICAL-MAP.md",
@@ -6561,6 +6602,7 @@
         "README.md",
         "TESTS.md",
         "THEWAY.md",
+        "_process/LEAN-ELEGANT-L2-RESULT.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean",
@@ -6568,6 +6610,11 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/CompositionalOpen.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ContinuousPhase.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/PeriodicTable.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ScaleConcern.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/DiscreteMetastability.lean",
@@ -6577,9 +6624,12 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/CommutingBroadcast.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
@@ -6587,6 +6637,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/CANONICAL-MAP.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.md",
@@ -6599,6 +6650,7 @@
         "README.zh.md",
         "TESTS.zh.md",
         "THEWAY.md",
+        "_process/LEAN-ELEGANT-L2-RESULT.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean",
@@ -6606,6 +6658,11 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/CompositionalOpen.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ContinuousPhase.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/PeriodicTable.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ScaleConcern.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/DiscreteMetastability.lean",
@@ -6615,9 +6672,12 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/CommutingBroadcast.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
@@ -6625,6 +6685,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/CANONICAL-MAP.zh.md",
         "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md",

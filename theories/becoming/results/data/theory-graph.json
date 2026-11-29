@@ -5,7 +5,7 @@
   "atlas_nodes": 0,
   "total_nodes": 3423,
   "formal_reuse_edges": 1527,
-  "total_edges": 7865,
+  "total_edges": 7866,
   "formal_reuse_proof_use_counts": {
    "confirmed_direct": 1104,
    "confirmed_reverse_only": 57,
@@ -38070,6 +38070,11 @@
   {
    "from": "module:Becoming.ReadingLoop",
    "to": "module:Becoming.ShownOrder",
+   "type": "imports"
+  },
+  {
+   "from": "module:Becoming.ReadingSchedule",
+   "to": "module:Becoming.Kernel.FiniteCounting",
    "type": "imports"
   },
   {

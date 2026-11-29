@@ -74731,7 +74731,7 @@
      "record": "universal-process-kernel-and-periodic-table",
      "index": 1,
      "text": {
-      "en": "Tier 0a (Becoming.Frame) is 0-axiom Init-only inside BecomingKernel (11 modules, receipt becoming-checks/20261127T123436.147575Z). Tier 0b (UniversalKernel, Tier B #20, package BecomingUniversal, layer L0-universal) compiles under unified Lean v4.30.0-rc2 + Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa using standard axioms [Classical.choice, Quot.sound, propext] across 5 modules (34 theorems, 69 declarations)."
+      "en": "Becoming.Frame supplies the Init-only relational laws. UniversalKernel and OperationalSpace use finite-dimensional density states, Kraus channels and the standard Lean axioms for their real and quantum results."
      }
     },
     {
@@ -75042,7 +75042,7 @@
      "record": "scale-irreducibility-hierarchy",
      "index": 1,
      "text": {
-      "en": "ScaleIrreducibility (Tier B #22, L1-L3-constructive) verifies under Lean v4.30.0-rc2 + Mathlib ea11ccc via check_scale_irreducibility.py --with-tampers (receipt 20261127T171455.792574Z): Core has 0 authored axioms across 115 decls (8 compiler *.mk.injEq on propext); L2/L3 use standard axioms; 14/14 tampers pass."
+      "en": "Finite counting assumes capped profiles. The continuous lift takes its stated metric, error and reserve bounds. The core and learned-interface modules use the isolated L1 environment."
      }
     },
     {
@@ -75630,7 +75630,7 @@
      "record": "open-ontology-and-scale-condensation",
      "index": 1,
      "text": {
-      "en": "OpenOntology (Tier B #23, L1-L3-constructive) verifies under Lean v4.30.0-rc2 + Mathlib ea11ccc (receipt 20261128T100100.884063Z): L1 Core (46 thms) and ScaleCondensation (56 thms) have 0 authored axioms in a Mathlib-isolated build; L2/L3 use standard Mathlib axioms; fail-closed Tier A UTC+SHA-256 check, kernel ctorInfo provenance, 5/5+4/4 controls, 20/20 tampers, and 18/18 Rule 9 joins pass."
+      "en": "The open-ontology core and scale-condensation laws use an isolated L1 environment. Continuous and operator instances take their respective metric contraction, disturbance and finite-dimensional operator hypotheses."
      }
     },
     {
@@ -75794,7 +75794,7 @@
      "record": "concern-emergence-and-open-ontology-phases",
      "index": 1,
      "text": {
-      "en": "ConcernEmergence (Tier B #26, L1-L3-constructive) verifies under Lean v4.30.0-rc2 + Mathlib ea11ccc (20261128T152717.524756Z): L1 Core (32 thms) & ScaleConcern (34 thms) have 0 authored axioms in a Mathlib-isolated build; L2 has 0 project-L3 imports; fail-closed core check, 5/5+14/14 controls, 24/24 localized tampers, 20/20 Rule 9 joins pass."
+      "en": "The L1 core and scale laws use an isolated Init-only environment. The W3 budget takes the specified floor, reserve and observation upkeep. The continuous bounds assume the derivative inequalities on the stated interval. The quantum readout uses the Kraus realization of the specified three-block kernel."
      }
     },
     {
@@ -219019,10 +219019,10 @@
   "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "printed_from": {
-   "commit": "f21f9dcc0cd5823ad7aea5d899c5d493c3c45b97",
-   "core_run": "20261128T082552.154214Z"
+   "commit": "c8c63f5bc21368022e3341baacc2495d1bb00d83",
+   "core_run": "20261128T235219.484476Z"
   },
-  "core_sources_sha256": "ab61b118b9cd33a46f516676781a4f7bb01fccbf8dbfffdd8131f4c0b61ef81c",
+  "core_sources_sha256": "d50c77834c1d8be807f4908d71ebb5c1a2840fa824c74554d39da0f169d7d250",
   "counts": {
    "modules": 474,
    "theorems": 23727,
