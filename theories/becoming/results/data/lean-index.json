@@ -20,12 +20,12 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 2334,
-    "distinct_byte_contents": 1947,
+    "lean_paths": 2335,
+    "distinct_byte_contents": 1948,
     "byte_identical_duplicate_groups": 121,
     "roles": {
       "audit-driver": 13,
-      "development-attempt": 1138,
+      "development-attempt": 1139,
       "historical-draft": 3,
       "imported-archive": 23,
       "working-source": 1157
@@ -3073,6 +3073,17 @@
       "group": "other",
       "package_readme": "_process/research/2026-10-05-generative-foundation-review/root-foundation/README.md",
       "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lg-legitimacy/lean/Becoming/Legitimacy.lean",
+      "sha256": "2f8beb8ffa549b560363ea3a47f1c8d8136480cb6ed20c2a856924817c454f62",
+      "role": "development-attempt",
+      "group": "other",
+      "package_readme": "_process/research/2026-10-05-generative-foundation-review/root-foundation/README.md",
+      "direct_documentation_links_from": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lg-legitimacy/STAGE2.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -134087,6 +134098,266 @@
       ],
       "declaration_counts": {
         "theorem": 14
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "2f8beb8ffa549b560363ea3a47f1c8d8136480cb6ed20c2a856924817c454f62": {
+      "byte_size": 23023,
+      "line_count": 418,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.BeyondCoupling",
+        "Becoming.Gated",
+        "Becoming.ClosedCapture",
+        "Becoming.Frontier"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "SoundFor",
+          "qualified_name_hint": "Becoming.Legitimacy.SoundFor",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "soundFor_iff_postFixed",
+          "qualified_name_hint": "Becoming.Legitimacy.soundFor_iff_postFixed",
+          "line": 60
+        },
+        {
+          "kind": "def",
+          "name": "BestSound",
+          "qualified_name_hint": "Becoming.Legitimacy.BestSound",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "SoundFor.within_best",
+          "qualified_name_hint": "Becoming.Legitimacy.SoundFor.within_best",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "best_soundFor",
+          "qualified_name_hint": "Becoming.Legitimacy.best_soundFor",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "best_iff_closure",
+          "qualified_name_hint": "Becoming.Legitimacy.best_iff_closure",
+          "line": 82
+        },
+        {
+          "kind": "theorem",
+          "name": "SoundFor.refuses_blurred",
+          "qualified_name_hint": "Becoming.Legitimacy.SoundFor.refuses_blurred",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "exact_exists_iff",
+          "qualified_name_hint": "Becoming.Legitimacy.exact_exists_iff",
+          "line": 94
+        },
+        {
+          "kind": "def",
+          "name": "AlikeThroughGroup",
+          "qualified_name_hint": "Becoming.Legitimacy.AlikeThroughGroup",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "alikeThroughGroup_symm",
+          "qualified_name_hint": "Becoming.Legitimacy.alikeThroughGroup_symm",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "Web.readOffCouplings_iff_closed",
+          "qualified_name_hint": "Becoming.Legitimacy.Web.readOffCouplings_iff_closed",
+          "line": 118
+        },
+        {
+          "kind": "theorem",
+          "name": "Web.sound_refuses_alike",
+          "qualified_name_hint": "Becoming.Legitimacy.Web.sound_refuses_alike",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "Web.best_readOffCouplings",
+          "qualified_name_hint": "Becoming.Legitimacy.Web.best_readOffCouplings",
+          "line": 136
+        },
+        {
+          "kind": "def",
+          "name": "SelfEndorses",
+          "qualified_name_hint": "Becoming.Legitimacy.SelfEndorses",
+          "line": 151
+        },
+        {
+          "kind": "theorem",
+          "name": "selfEndorsement_cannot_authorize_of_reads",
+          "qualified_name_hint": "Becoming.Legitimacy.selfEndorsement_cannot_authorize_of_reads",
+          "line": 157
+        },
+        {
+          "kind": "theorem",
+          "name": "selfEndorsement_authorizes_iff",
+          "qualified_name_hint": "Becoming.Legitimacy.selfEndorsement_authorizes_iff",
+          "line": 173
+        },
+        {
+          "kind": "theorem",
+          "name": "selfEndorsement_trivial",
+          "qualified_name_hint": "Becoming.Legitimacy.selfEndorsement_trivial",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "selfEndorsement_sound_witness",
+          "qualified_name_hint": "Becoming.Legitimacy.selfEndorsement_sound_witness",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "capture_selfEndorsement_cannot_authorize",
+          "qualified_name_hint": "Becoming.Legitimacy.capture_selfEndorsement_cannot_authorize",
+          "line": 211
+        },
+        {
+          "kind": "def",
+          "name": "KeptByAt",
+          "qualified_name_hint": "Becoming.Legitimacy.KeptByAt",
+          "line": 234
+        },
+        {
+          "kind": "theorem",
+          "name": "keptByAt_of_keptBy",
+          "qualified_name_hint": "Becoming.Legitimacy.keptByAt_of_keptBy",
+          "line": 237
+        },
+        {
+          "kind": "theorem",
+          "name": "KeptByAt.change_passes",
+          "qualified_name_hint": "Becoming.Legitimacy.KeptByAt.change_passes",
+          "line": 245
+        },
+        {
+          "kind": "def",
+          "name": "RecoverableBy",
+          "qualified_name_hint": "Becoming.Legitimacy.RecoverableBy",
+          "line": 257
+        },
+        {
+          "kind": "structure",
+          "name": "ReRevisable",
+          "qualified_name_hint": "Becoming.Legitimacy.ReRevisable",
+          "line": 264
+        },
+        {
+          "kind": "def",
+          "name": "Voiced",
+          "qualified_name_hint": "Becoming.Legitimacy.Voiced",
+          "line": 271
+        },
+        {
+          "kind": "theorem",
+          "name": "ReRevisable.change_by_actedOn",
+          "qualified_name_hint": "Becoming.Legitimacy.ReRevisable.change_by_actedOn",
+          "line": 276
+        },
+        {
+          "kind": "theorem",
+          "name": "ReRevisable.not_of_failure_kernel",
+          "qualified_name_hint": "Becoming.Legitimacy.ReRevisable.not_of_failure_kernel",
+          "line": 285
+        },
+        {
+          "kind": "theorem",
+          "name": "ReRevisable.not_of_locked",
+          "qualified_name_hint": "Becoming.Legitimacy.ReRevisable.not_of_locked",
+          "line": 298
+        },
+        {
+          "kind": "def",
+          "name": "odd",
+          "qualified_name_hint": "Becoming.Legitimacy.odd",
+          "line": 307
+        },
+        {
+          "kind": "def",
+          "name": "stepOrStay",
+          "qualified_name_hint": "Becoming.Legitimacy.stepOrStay",
+          "line": 312
+        },
+        {
+          "kind": "theorem",
+          "name": "reRevisable_never_settles",
+          "qualified_name_hint": "Becoming.Legitimacy.reRevisable_never_settles",
+          "line": 317
+        },
+        {
+          "kind": "theorem",
+          "name": "frontier_closed",
+          "qualified_name_hint": "Becoming.Legitimacy.frontier_closed",
+          "line": 345
+        },
+        {
+          "kind": "theorem",
+          "name": "frontier_cannot_entail",
+          "qualified_name_hint": "Becoming.Legitimacy.frontier_cannot_entail",
+          "line": 354
+        },
+        {
+          "kind": "theorem",
+          "name": "required_reaches",
+          "qualified_name_hint": "Becoming.Legitimacy.required_reaches",
+          "line": 362
+        },
+        {
+          "kind": "theorem",
+          "name": "SoundFor.pool",
+          "qualified_name_hint": "Becoming.Legitimacy.SoundFor.pool",
+          "line": 378
+        },
+        {
+          "kind": "theorem",
+          "name": "SoundFor.refine",
+          "qualified_name_hint": "Becoming.Legitimacy.SoundFor.refine",
+          "line": 385
+        },
+        {
+          "kind": "theorem",
+          "name": "SoundFor.lost_coarser",
+          "qualified_name_hint": "Becoming.Legitimacy.SoundFor.lost_coarser",
+          "line": 393
+        },
+        {
+          "kind": "theorem",
+          "name": "SoundFor.chain",
+          "qualified_name_hint": "Becoming.Legitimacy.SoundFor.chain",
+          "line": 403
+        },
+        {
+          "kind": "theorem",
+          "name": "exact_chain_closed",
+          "qualified_name_hint": "Becoming.Legitimacy.exact_chain_closed",
+          "line": 409
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "structure": 1,
+        "theorem": 29
       },
       "textual_markers": {
         "sorry": [],
