@@ -108,9 +108,27 @@ The reader's corrections to the first telling, all taken: "any non-null value" w
 
 In the session Ren's other thread continued, a sort of the proposal's laws by what their proofs ask of the values was drafted at his word "Yes, sort them" (`law-sort/` in the same tmp folder; that session's, not read here beyond its summary, and marked there as not yet told).
 
+## "Yes, sort them"
+
+In the first session, to "Should I sort the kernel laws by which property of the scale each proof uses?", Ren answered:
+
+> Yes, sort them
+
+What the session did (AI-written; scratch, no board claim, nothing landed). It wrote a Lean lister that walks each theorem's statement and proof through the package's constants down to the core lemmas it reaches, ran it over 27 theorems (the thirteen laws of the 29 November proposal by their first-named theorems, some relatives, and four kernel laws), and drafted a table of four nested rungs: nothing asked of the values, an order, addition, cancellation. An independent reader (Opus, read-only) read the lister, the print and the draft before it was told to him.
+
+**Outcome: the ladder is not shown.** The reader found a real but thin pattern and, beyond it, a ladder made largely by the session's choices; the session takes that verdict and rewrote the page to it.
+
+- Holds, thinly: the two laws among the eleven that pass from flows to a level (drawdown of a family, alike off the closure of a difference) use cancellation on amounts; the laws stated over predicates and relations alone reach no arithmetic lemma; the balance laws and the general descent law reach no cancellation lemma by name.
+- Does not hold: nesting (the five structures the laws are stated over are separate, with no maps between them, and `Amounts` already has cancellation as a field); rungs as a property of laws (the rank law, read as a corollary of descent, reaches subtraction and descent does not; the lock's proof is the kept-along-reach law with a predicate that mentions an order); "the diagonal and the firewall ask nothing of the values" (both demand something by premise, which the lister cannot see). One cell was wrong: coarse-to-fine composition adds its distances.
+- The session's earlier guess (one property of the values per law) failed for three of its five properties and holds for two: "is finite" sorts the pigeonhole and "can refer to itself" the diagonal.
+
+Computed from the same print after the read, with no second reader: of the 78 pairs among the thirteen laws, 58 share no package constant at all. No package constant lies in more than six of the thirteen closures; the two that lie in six are the grammar's definitions of a relation and of being closed under it, and counting the kernel's proved equivalence for its own `Closed`, that notion is in eight of thirteen. The diagonal, the pigeonhole and turning too late share nothing with any other law. The lock and coarse-to-fine composition both pass through `Invariant.reach`.
+
+So after three tries in one night (one inequality; one cancelling value, in the fork; this sort), no law has been found that the others are cases of, and what is most widely shared by proof is a definition. Whether one thing connects the whole picture is open.
+
 ## Where the checks are
 
-The three scratch files and one build log for their final bytes are in the git-ignored `tmp/fit-check-kept-two-valued-2026-11-30/` (`KeptTwoValued.lean`, 14 theorems; `KeptAnyProp.lean`, 1; `LobMeets.lean`, 5), with `OneInequality.lean` (11) and `Counted.lean` (16), each with its own build log, beside them. Row KP carries the first two into its study folder on its payload branch. `LobMeets.lean` is row MP's to take or leave. `OneInequality.lean` and `Counted.lean` have no owner; the first imports row MP's `Becoming.LobFrame`.
+The three scratch files and one build log for their final bytes are in the git-ignored `tmp/fit-check-kept-two-valued-2026-11-30/` (`KeptTwoValued.lean`, 14 theorems; `KeptAnyProp.lean`, 1; `LobMeets.lean`, 5), with `OneInequality.lean` (11) and `Counted.lean` (16), each with its own build log, beside them. Row KP carries the first two into its study folder on its payload branch. `LobMeets.lean` is row MP's to take or leave. `OneInequality.lean` and `Counted.lean` have no owner; the first imports row MP's `Becoming.LobFrame`. The sort is in `law-sort/` there (`LAW-SORT.md`, the lister, its print, and the script and output for what the laws share).
 
 ## Reading (AI-written; this session's, not his sentences)
 
