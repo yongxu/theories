@@ -314,7 +314,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Core run receipt 20261129T114252.395821Z (becoming-verification.json, status passed, 482 modules) binds PolyCompositionCore (30 declarations, 10 theorems), PolyComposition (213, 70) and OpenLaxComposition (51, 27) by source hash, every declaration with an empty axiom report. The interval box beside the three-part instance is checked by exhaustive enumeration outside Lean."
+    "en": "Core run receipt 20261129T151032.225585Z (becoming-verification.json, status passed, 483 modules) binds OpenComposition (120 declarations, 47 theorems), PolyCompositionCore (30, 10), PolyComposition (214, 71), OpenLaxComposition (51, 27) and SealedLaxComposition (57, 24) by source hash, every declaration with an empty axiom report. The interval box beside the three-part instance and the box beside the sealed pair are checked by exhaustive enumeration outside Lean."
   },
   "next_delta": {
     "en": "Depth beyond 2 as one theorem over depth, a sampling schedule per level, environment draws on hidden sites, and coupled instances with block stride at least 2 or where no small interval box closes, so that the N-part law or the depth-2 theorem is needed; then dynamic re-registration and coupled envelopes in the whole spine."
@@ -660,6 +660,13 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SealedLaxComposition.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.SealedLaxComposition",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenComposition.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.OpenComposition",
       "success_pointer": "/status",
       "success_value": "passed"
     }

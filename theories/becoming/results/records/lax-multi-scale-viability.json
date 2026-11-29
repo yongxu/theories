@@ -245,7 +245,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Core run receipt 20261129T114252.395821Z (becoming-verification.json, status passed, 482 modules) binds the five cited Lean sources by hash: MultiScaleViability (79 declarations, 38 theorems), MultiScaleTowerBridge (20, 11), Tower (9, 6), LaxChain (12, 8) and LaxChainWitness (52, 31), every declaration with an empty axiom report."
+    "en": "Core run receipt 20261129T151032.225585Z (becoming-verification.json, status passed, 483 modules) binds the five cited Lean sources by hash: MultiScaleViability (82 declarations, 41 theorems), MultiScaleTowerBridge (20, 11), Tower (9, 6), LaxChain (12, 8) and LaxChainWitness (91, 57), every declaration with an empty axiom report."
   },
   "next_delta": {
     "en": "Real or stochastic contraction bounds for the macro guarantees in a Mathlib periphery module."
