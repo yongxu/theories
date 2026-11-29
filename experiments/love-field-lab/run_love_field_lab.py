@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Deterministic failure-first falsifier suite for the Love Field (`LF1-LF6`).
+"""Seeded, reproducible simulation of the Love Field cases (`LF1-LF6`).
 
 AI-written (28 November 2026) on branch `feat/love-field-frontier-20261128`.
-Pure Python stdlib, strictly `-O`-safe (zero bare `assert`s), 240 held-out seeds
-(`8001..8240`, 40 seeds per regime). Tests both constructive viability regimes
-and honest Rule 2 failure walls corresponding to `GenerativeViability.LoveField`
+Pure Python stdlib, strictly `-O`-safe (zero bare `assert`s), 240 seeds
+(`8001..8240`, 40 seeds per regime), landed with the proofs, with no freeze file.
+Simulates constructive viability regimes and the boundary regimes of `GenerativeViability.LoveField`
 (`L1`) and `GenerativeViability.LoveFieldBridges` (`L2`/`L3`).
 """
 from __future__ import annotations
@@ -585,9 +585,9 @@ def run_all() -> dict:
 def render_results_md(summary: dict) -> str:
     r1, r2, r3, r4, r5, r6 = summary["regimes"]
     lines = [
-        "# Love Field Lab: Replays of the Lean Witnesses (`love-field-lab` v1.0.0)",
+        "# Love Field Lab: Seeded Simulations of the Lean Cases (`love-field-lab` v1.0.0)",
         "",
-        "*A deterministic replay of the Lean witnesses of `GenerativeViability.LoveField` (`L1`, `0` axioms) and `GenerativeViability.LoveFieldBridges` (`L2`/`L3`) over `240` seeds `8001..8240` (`40` per regime, pure Python stdlib, `-O`-safe). It landed in the same commit as those proofs, with no freeze file, and the verdict column below is fixed text in the runner, so it is not a pre-registered or held-out test and no outcome below is a prediction that could have failed. A `DEFEATED_*_WALL` label marks a boundary the Lean case states, which the replay met.*",
+        "*A seeded, reproducible simulation of the cases of `GenerativeViability.LoveField` (`L1`, `0` axioms) and `GenerativeViability.LoveFieldBridges` (`L2`/`L3`) over `240` seeds `8001..8240` (`40` per regime, pure Python stdlib, `-O`-safe). It landed in the same commit as those proofs, with no freeze file; the verdict column below is fixed text in the runner and the thresholds in `latest_summary.json` landed with the results, so it is not a pre-registered or held-out test and no outcome below is a prediction that could have failed. Its rates are sampled frequencies of seeded random events (`LF6` is a Moran birth–death process), which the Lean files do not state. A `DEFEATED_*_WALL` label marks the regime built for a boundary of a Lean case.*",
         "",
         "## Summary Table (Constructive Regimes & Kept Failure Walls)",
         "",

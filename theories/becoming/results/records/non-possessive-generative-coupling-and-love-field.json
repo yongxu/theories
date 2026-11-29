@@ -87,7 +87,7 @@
     },
     {
       "kind": "correspondence",
-      "en": "love-field-lab is a deterministic replay of the LoveField witnesses, landed with the proofs, with no freeze file and a fixed verdict column; it is not a falsifier or held-out test, and its walls are boundaries the Lean cases state."
+      "en": "love-field-lab is a seeded, reproducible simulation of the LoveField cases, landed with the proofs, with no freeze file, a fixed verdict column and thresholds that landed with the results; it is not a falsifier or held-out test, its rates are sampled frequencies the Lean files do not state, and its walls are regimes built for boundaries of the Lean cases."
     }
   ],
   "counterexamples": [
@@ -100,7 +100,7 @@
     {
       "path": "experiments/love-field-lab/RESULTS.md",
       "detail": {
-        "en": "LF5 correlated crisis p_vuln = 0.50 > 1/3 (0.000 unbounded), LF6 stealth vulnerability-flag spoofing (0.000), LF2 premature exit t < K (0.000), and LF3 excess coordination overhead (0.000) replay the failure walls the Lean cases state; the lab is a deterministic replay with no freeze file, not an empirical test."
+        "en": "LF5 correlated crisis p_vuln = 0.50 > 1/3 (0.000 unbounded), LF6 stealth vulnerability-flag spoofing (0.000), LF2 premature exit t < K (0.000), and LF3 excess coordination overhead (0.000) are regimes built for boundaries of the Lean cases; the lab is a seeded simulation with no freeze file, not an empirical test."
       }
     }
   ],
@@ -113,7 +113,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Verified under Lean v4.30.0-rc2 via check_generative_viability.py --with-tampers (33 theorems / 66 declarations in LoveField with 0 axioms, 4 theorems in LoveFieldBridges, 30/30 semantic tamper and hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T223853.126661Z) and replayed in experiments/love-field-lab/ (8/8 unit tests PASS under -B -O across 240 seeds 8001..8240; a deterministic replay of the Lean witnesses with no freeze file, not a held-out test)."
+    "en": "Verified under Lean v4.30.0-rc2 via check_generative_viability.py --with-tampers (33 theorems / 66 declarations in LoveField with 0 axioms, 4 theorems in LoveFieldBridges, 30/30 semantic tamper and hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T223853.126661Z) and simulated in experiments/love-field-lab/ (8/8 unit tests PASS under -B -O across 240 seeds 8001..8240; a seeded simulation of the Lean cases with no freeze file, not a held-out test)."
   },
   "next_delta": {
     "en": "Human read by Ren; pair careFieldGate with reserve-residual cadence verification to close the stealth vulnerability-spoofing wall, and test adaptive reserve buffering across correlated crisis shocks."
@@ -277,7 +277,7 @@
       "en": "29 November 2026. The statement changed to carry the headline at L1, where the love-field laws are proved. The L2/L3 item is restated as facts placed beside the L1 laws: a real-number threshold with no formal link to careFieldGate, and reused ContinuousFEPBridge and DynamicSubalgebraBoundary facts. One does_not_show item added: no L1 love-field law is lifted to L2 or L3. The correspondence reads the L2/L3 facts beside the L1 grammar. Declarations, source hashes and proof bindings are unchanged."
     },
     {
-      "en": "29 November 2026. The love-field-lab is now described as what it is: a deterministic replay of the Lean witnesses, landed with the proofs, with no freeze file and a fixed verdict column, so not a falsifier or a held-out test; the does_not_show item, the validation scope and the lab counterexample were corrected, and the lab page's first lines and its runner's template say the same. Declarations, Lean source hashes and proof bindings are unchanged."
+      "en": "29 November 2026. The love-field-lab is now described as what it is: a seeded, reproducible simulation of the Lean cases (its rates are sampled, and the Lean states none), landed with the proofs, with no freeze file and a fixed verdict column, so not a falsifier or a held-out test; the does_not_show item, the validation scope and the lab counterexample were corrected, and the lab page's first lines and its runner's template say the same. Declarations, Lean source hashes and proof bindings are unchanged."
     },
     {
       "en": "29 November 2026. Declaration lists changed. In LoveFieldBridges, l2_stochastic_care_field_capacity_iff is renamed three_class_mean_increment_identity_and_threshold, statement and proof unchanged: it is a real-number identity and threshold with no hypothesis. l2_assimilation_coarse_defect_vs_plural_refinement and l3_intrusive_definition_disturbs_other_vs_commuting_care are removed from the Lean, the L2/L3 law and the LoveFieldBridges reference: the first was a conjunction of ContinuousFEPBridge theorems and genuineLoveFieldLaw_inhabited whose third conjunct compared refinedMicroKernel with itself, the second restated conjuncts 1-2 of CognitiveBridges.l3_introspection_disturbance_vs_commuting_widening; neither had a Lean caller. The L2/L3 law now cites the theorems those two gathered (refined_macro_kernel_certifies_viability, variational_burden_freeEnergy_and_cone_iff, two_world_exteroceptive_wall, incompatible_probe_raises_l3_burden, operational_widening_qubit_witness), recorded in generative-viability-core."
