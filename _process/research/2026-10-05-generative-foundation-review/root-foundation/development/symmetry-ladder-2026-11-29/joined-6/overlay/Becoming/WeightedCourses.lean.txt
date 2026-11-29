@@ -1,0 +1,1535 @@
+import Becoming.Kernel.DissipativeOpen
+import Becoming.Gluing
+
+/-!
+# Weighted courses: storage over any ordered scale, and potentials with weights in a group
+
+AI-written draft for row SY, stage 2, 29 November 2026. Not landed.
+
+* **1. Storage over an ordered scale.** Steps with weights in any
+  `Kernel.DissipativeOpen.OrderedScale`, with associativity and commutativity of `add`
+  (`AddLaws`), right cancellation (`RightCancellative`) and antisymmetry of `le`
+  (`Antisymmetric`) as explicit premises where a proof needs them: a storage bounds every course
+  (`Storage.course`); a course returning to its start gives at most what it takes
+  (`Storage.cycle`), so one gaining cycle refutes every storage (`no_storage_of_gaining_cycle`);
+  storage both ways is conserving (`conserving_of_two_way`), and a conserving storage fixes the
+  net of a course by its ends (`Conserving.course`, `Conserving.same_net`). With no law at all:
+  the kernel's dissipative component is a storage over its scale (`dissipative_is_storage`), and
+  a storage pulls back along a map that carries steps to steps (`Storage.pullback`). The natural
+  numbers meet every law used (`natAddLaws`, `natAntisymmetric`, and the kernel's
+  `natOrderedScale_rightCancellative`); `Becoming.SymmetryLadder` section 4 is this section at
+  `natOrderedScale`, each of its theorems a call of the one here.
+* **2. Weights in a group.** A minimal group (`WeightGroup`), a course with the product of its
+  weights (`WCourse`), and a potential (`Potential`: `φ y = φ x · w x a` across each step).
+  (a) A potential fixes the product of every course by its ends (`Potential.course`), so a
+  closed course has product `one` (`Potential.cycle`). (b) Products chosen along courses from a
+  base, where all courses from the base to a point have one product, are a potential
+  (`potential_of_chosen`). (c) Where every step has a reverse step with the inverse weight,
+  courses from a base agree exactly where every closed course at the base has product `one`
+  (`agree_iff_loops_trivial`), so chosen products are a potential exactly there
+  (`potential_iff_loops_trivial`).
+* **3. The test against `Becoming.Gluing`.** Over the two-element group (`parityGroup`):
+  Specker's three boxes are exactly the potentials of a three-step process
+  (`Specker3.potential_iff`), and `Specker.noGlobal` is proved again from (a)
+  (`Specker3.noGlobal`); the CHSH game is exactly the potentials of a four-claim process with
+  steps both ways (`CHSH4.potential_iff`), and its no-global statement follows from (a)
+  (`CHSH4.noGlobal`). The other direction holds for the labelled cycles of `Gluing.Cycle`: the
+  potentials of the cycle's process are exactly its global assignments
+  (`CycleEdges.potential_iff`), so by `Gluing.Cycle.met_iff_even` a labelled cycle has a
+  two-valued potential exactly where it holds an even number of differ relations
+  (`CycleEdges.exists_potential_iff`; `even_of_potential` is one direction). What potentials
+  can read, through any map into any configurations, is closed under flipping every value
+  (`readings_flip`), so a parity constraint counting an odd number of claims is never such a set
+  (`oddCount_not_readings`); and two-valued potentials are closed under
+  `φ + ((φ + φ₁) && (φ + φ₂))` (`Potential.and_differences`), so no constraint counting three
+  or more listed claims is such a set either, where the claims are listed without repetition and
+  their equality is decided (`threeCounted_not_readings`). So, under those two premises, a
+  context's possibilities are a set of potential readings, hidden configurations allowed,
+  exactly where it counts no listed claim or two (`readings_iff_counted`); the "if" half needs
+  neither premise (`readings_of_counted`), the same holds with the claims themselves as the
+  configurations given one claim (`potential_set_iff_counted`), and the premise of no
+  repetition is needed (`readings_need_distinct`). No line of the Mermin–Peres square is such a
+  set, by flipping alone (`MerminPeres.line_not_edges`; `row_not_edges` is the first row with
+  the cells as the configurations). The square as a whole is not outside the form in this sense:
+  its global set is empty, and the empty set is the potential set of a self-step of weight
+  `true`. Which sets are two-valued potential sets of a process on the claims themselves (no map
+  from other configurations), on configurations with a point: the empty set and the sets of
+  assignments differing from a base alike across some relation are (`potential_set_of_form`);
+  every potential set is of the second form around each of its members, and so, up to a double
+  negation (whether it has a member), of one of the two (`form_of_potential_set`). Given whether
+  the set has a member, the two forms are exactly the potential sets (`potential_set_iff_form`);
+  without that premise the dichotomy gives the weak excluded middle (`dichotomy_gives_wem`), so it
+  characterizes the potential sets only classically. Which sets in general a process on other
+  configurations reads through a map is not characterized here.
+* **4. Walls.** Each premise of the course bounds (`Storage.course`, `Conserving.course`), the
+  cycle bound (`Storage.cycle`, `no_storage_of_gaining_cycle`), `conserving_of_two_way`,
+  `Conserving.same_net` and (c) is needed: associativity (`Walls.assoc_needed`, a commutative
+  loop of order six, for the course and cycle bounds and `same_net`), commutativity
+  (`Walls.course_needs_commuting` for the course bounds and `Walls.cycle_needs_commuting` for the
+  cycle bound and `same_net`, lists under concatenation), right cancellation
+  (`Walls.cancellation_needed`, `or` on `Bool`), antisymmetry (`Walls.antisymmetry_needed`),
+  reverse steps (`Walls.reverse_needed`). On two configurations with infinitely many parallel
+  steps, no gaining cycle does not give a storage (`Walls.finite_states_not_enough`), so a
+  converse of `no_storage_of_gaining_cycle` needs a premise beyond finitely many configurations,
+  such as a bound on what the parallel steps between two configurations give.
+-/
+
+namespace Becoming.WeightedCourses
+
+open Generative
+open Becoming.Kernel.DissipativeOpen
+
+universe u v w z r
+
+/-! ## 1. Storage over an ordered scale -/
+
+/-- Associativity and commutativity of an ordered scale's addition. -/
+structure AddLaws {V : Type w} (M : OrderedScale V) : Prop where
+  add_assoc : ∀ a b c, M.add (M.add a b) c = M.add a (M.add b c)
+  add_comm : ∀ a b, M.add a b = M.add b a
+
+/-- Antisymmetry of an ordered scale's order. -/
+def Antisymmetric {V : Type w} (M : OrderedScale V) : Prop :=
+  ∀ {a b : V}, M.le a b → M.le b a → a = b
+
+section Scale
+
+variable {V : Type w} {M : OrderedScale V}
+
+theorem AddLaws.right_comm (laws : AddLaws M) (a b c : V) :
+    M.add (M.add a b) c = M.add (M.add a c) b := by
+  rw [laws.add_assoc, laws.add_comm b c, ← laws.add_assoc]
+
+theorem AddLaws.add_add_add_comm (laws : AddLaws M) (a b c d : V) :
+    M.add (M.add a b) (M.add c d) = M.add (M.add a c) (M.add b d) := by
+  rw [laws.add_assoc, laws.add_assoc a c, ← laws.add_assoc b c d, laws.add_comm b c,
+    laws.add_assoc c b d]
+
+theorem AddLaws.front_to_back (laws : AddLaws M) (a b c : V) :
+    M.add a (M.add b c) = M.add (M.add a c) b := by
+  rw [laws.add_comm b c, laws.add_assoc]
+
+/-- Under right cancellation and antisymmetry, addition cancels on the right as an equation. -/
+theorem eq_of_add_right_eq (cancel : RightCancellative M) (anti : Antisymmetric M) {a b c : V}
+    (e : M.add a c = M.add b c) : a = b :=
+  have h₁ : M.le (M.add a c) (M.add b c) := by rw [e]; exact M.le_refl _
+  have h₂ : M.le (M.add b c) (M.add a c) := by rw [e]; exact M.le_refl _
+  anti (cancel h₁) (cancel h₂)
+
+end Scale
+
+section Weights
+
+variable {S : Type u} {A : Type v} {V : Type w} (M : OrderedScale V)
+
+/-- A storage over `M`: across each step, what stands after with what the step gives is within
+what stood before with what the step takes. -/
+def Storage (P : Process S A) (give take : S → A → V) (φ : S → V) : Prop :=
+  ∀ x a y, P.step x a y → M.le (M.add (φ y) (give x a)) (M.add (φ x) (take x a))
+
+/-- A course with what it gives and takes in all, added in `M`. -/
+inductive Course (P : Process S A) (give take : S → A → V) : S → S → V → V → Prop where
+  | nil (x : S) : Course P give take x x M.zero M.zero
+  | cons {x y z : S} {a : A} {g t : V} :
+      P.step x a y → Course P give take y z g t →
+      Course P give take x z (M.add (give x a) g) (M.add (take x a) t)
+
+/-- Conserving: the storage inequality as an equation. -/
+def Conserving (P : Process S A) (give take : S → A → V) (φ : S → V) : Prop :=
+  ∀ x a y, P.step x a y → M.add (φ y) (give x a) = M.add (φ x) (take x a)
+
+variable {M} {P : Process S A} {give take : S → A → V} {φ : S → V}
+
+/-- **A storage bounds every course**, where addition is associative and commutative: what stands
+at the end with what the course gives is within what stood at the start with what it takes. -/
+theorem Storage.course (laws : AddLaws M) (h : Storage M P give take φ) :
+    ∀ {x z : S} {g t : V}, Course M P give take x z g t →
+      M.le (M.add (φ z) g) (M.add (φ x) t) := by
+  intro x z g t c
+  induction c with
+  | nil x => exact M.le_refl _
+  | @cons x y z a g t st _ ih =>
+    have step₁ : M.le (M.add (M.add (φ z) g) (give x a)) (M.add (M.add (φ y) (give x a)) t) := by
+      rw [← laws.right_comm (φ y) t (give x a)]
+      exact M.add_le_add ih (M.le_refl _)
+    have step₂ : M.le (M.add (M.add (φ y) (give x a)) t) (M.add (M.add (φ x) (take x a)) t) :=
+      M.add_le_add (h x a y st) (M.le_refl _)
+    rw [laws.front_to_back (φ z) (give x a) g, ← laws.add_assoc (φ x) (take x a) t]
+    exact M.le_trans step₁ step₂
+
+/-- **A course returning to its start gives at most what it takes**, where addition is
+associative, commutative and cancels on the right. -/
+theorem Storage.cycle (laws : AddLaws M) (cancel : RightCancellative M)
+    (h : Storage M P give take φ) {x : S} {g t : V} (c : Course M P give take x x g t) :
+    M.le g t := by
+  have b := h.course laws c
+  rw [laws.add_comm (φ x) g, laws.add_comm (φ x) t] at b
+  exact cancel b
+
+/-- **One gaining cycle refutes every storage**: a course returning to its start that gives
+something not within what it takes, under the premises of `Storage.cycle`. -/
+theorem no_storage_of_gaining_cycle (laws : AddLaws M) (cancel : RightCancellative M)
+    {x : S} {g t : V} (c : Course M P give take x x g t) (gains : ¬ M.le g t) :
+    ¬ ∃ φ : S → V, Storage M P give take φ :=
+  fun ⟨_, h⟩ => gains (h.cycle laws cancel c)
+
+/-- **Storage both ways is conserving**, where the order is antisymmetric. -/
+theorem conserving_of_two_way (anti : Antisymmetric M) (h : Storage M P give take φ)
+    (back : ∀ x a y, P.step x a y → M.le (M.add (φ x) (take x a)) (M.add (φ y) (give x a))) :
+    Conserving M P give take φ :=
+  fun x a y st => anti (h x a y st) (back x a y st)
+
+/-- A conserving storage balances every course exactly, where addition is associative and
+commutative. -/
+theorem Conserving.course (laws : AddLaws M) (h : Conserving M P give take φ) :
+    ∀ {x z : S} {g t : V}, Course M P give take x z g t → M.add (φ z) g = M.add (φ x) t := by
+  intro x z g t c
+  induction c with
+  | nil x => rfl
+  | @cons x y z a g t st _ ih =>
+    rw [laws.front_to_back (φ z) (give x a) g, ih, laws.right_comm (φ y) t (give x a),
+      h x a y st, laws.add_assoc]
+
+/-- **Under a conserving storage the net of a course depends only on its ends**: two courses
+between the same ends give and take alike, crosswise, where addition is associative,
+commutative and cancels on the right and the order is antisymmetric. -/
+theorem Conserving.same_net (laws : AddLaws M) (cancel : RightCancellative M)
+    (anti : Antisymmetric M) (h : Conserving M P give take φ) {x z : S} {g₁ t₁ g₂ t₂ : V}
+    (c₁ : Course M P give take x z g₁ t₁) (c₂ : Course M P give take x z g₂ t₂) :
+    M.add g₁ t₂ = M.add g₂ t₁ :=
+  have e₁ : M.add (φ z) g₁ = M.add (φ x) t₁ := h.course laws c₁
+  have e₂ : M.add (φ z) g₂ = M.add (φ x) t₂ := h.course laws c₂
+  eq_of_add_right_eq cancel anti (c := M.add (φ z) (φ x)) <| by
+    rw [laws.add_comm (M.add g₁ t₂), laws.add_add_add_comm, e₁, ← e₂, laws.add_comm (M.add (φ x) t₁),
+      laws.add_comm (M.add g₂ t₁), laws.add_add_add_comm]
+
+end Weights
+
+/-- **A dissipative component is a storage**, over its own scale: the kernel's
+`DiscreteDissipative` with its supply as what a step gives and its draw as what it takes. -/
+theorem dissipative_is_storage {V : Type w} {M : OrderedScale V} {X : Type u} {U : Type v}
+    {Y : Type z} (D : DiscreteDissipative V M X U Y) :
+    Storage M ⟨D.step⟩ (fun x u => D.supply u (D.out x u)) (fun x u => D.draw u (D.out x u))
+      D.storage :=
+  fun x u x' hStep => D.dissipative x u x' hStep
+
+/-- **A storage pulls back along a map that carries steps to steps**, for the target's weights
+read through the map, over any scale. -/
+theorem Storage.pullback {S : Type u} {A : Type v} {S' : Type w} {A' : Type z} {V : Type r}
+    {M : OrderedScale V} {P : Process S A} {P' : Process S' A'} {give' take' : S' → A' → V}
+    {φ' : S' → V} (p : S → S') (α : S → A → A')
+    (carries : ∀ x a y, P.step x a y → P'.step (p x) (α x a) (p y))
+    (h : Storage M P' give' take' φ') :
+    Storage M P (fun x a => give' (p x) (α x a)) (fun x a => take' (p x) (α x a))
+      (fun x => φ' (p x)) :=
+  fun x a y st => h (p x) (α x a) (p y) (carries x a y st)
+
+/-! ### The natural numbers as a case -/
+
+/-- The natural numbers' addition is associative and commutative. -/
+theorem natAddLaws : AddLaws natOrderedScale :=
+  ⟨fun a b c => Nat.add_assoc a b c, fun a b => Nat.add_comm a b⟩
+
+/-- The natural numbers' order is antisymmetric. -/
+theorem natAntisymmetric : Antisymmetric natOrderedScale :=
+  fun h₁ h₂ => Nat.le_antisymm h₁ h₂
+
+/-! ## 2. Weights in a group -/
+
+/-- A group, given by its operations and laws. -/
+structure WeightGroup (G : Type z) where
+  mul : G → G → G
+  one : G
+  inv : G → G
+  mul_assoc : ∀ a b c, mul (mul a b) c = mul a (mul b c)
+  one_mul : ∀ a, mul one a = a
+  mul_one : ∀ a, mul a one = a
+  inv_mul : ∀ a, mul (inv a) a = one
+  mul_inv : ∀ a, mul a (inv a) = one
+
+namespace WeightGroup
+
+variable {G : Type z} (K : WeightGroup G)
+
+theorem cancel_left {a b c : G} (e : K.mul a b = K.mul a c) : b = c :=
+  calc b = K.mul K.one b := (K.one_mul b).symm
+    _ = K.mul (K.mul (K.inv a) a) b := by rw [K.inv_mul]
+    _ = K.mul (K.inv a) (K.mul a b) := K.mul_assoc _ _ _
+    _ = K.mul (K.inv a) (K.mul a c) := by rw [e]
+    _ = K.mul (K.mul (K.inv a) a) c := (K.mul_assoc _ _ _).symm
+    _ = K.mul K.one c := by rw [K.inv_mul]
+    _ = c := K.one_mul c
+
+theorem inv_one : K.inv K.one = K.one :=
+  (K.mul_one (K.inv K.one)).symm.trans (K.inv_mul K.one)
+
+theorem eq_inv_of_mul {a b : G} (e : K.mul a b = K.one) : b = K.inv a :=
+  K.cancel_left (e.trans (K.mul_inv a).symm)
+
+theorem inv_mul_rev (a b : G) : K.inv (K.mul a b) = K.mul (K.inv b) (K.inv a) :=
+  have e : K.mul (K.mul a b) (K.mul (K.inv b) (K.inv a)) = K.one :=
+    calc K.mul (K.mul a b) (K.mul (K.inv b) (K.inv a))
+        = K.mul a (K.mul b (K.mul (K.inv b) (K.inv a))) := K.mul_assoc _ _ _
+      _ = K.mul a (K.mul (K.mul b (K.inv b)) (K.inv a)) := by rw [K.mul_assoc b]
+      _ = K.mul a (K.inv a) := by rw [K.mul_inv, K.one_mul]
+      _ = K.one := K.mul_inv a
+  (K.eq_inv_of_mul e).symm
+
+theorem eq_of_mul_inv {a b : G} (e : K.mul a (K.inv b) = K.one) : a = b :=
+  calc a = K.mul a K.one := (K.mul_one a).symm
+    _ = K.mul a (K.mul (K.inv b) b) := by rw [K.inv_mul]
+    _ = K.mul (K.mul a (K.inv b)) b := (K.mul_assoc _ _ _).symm
+    _ = K.mul K.one b := by rw [e]
+    _ = b := K.one_mul b
+
+end WeightGroup
+
+section Group
+
+variable {S : Type u} {A : Type v} {G : Type z} (K : WeightGroup G)
+
+/-- A course with the product of its weights in `K`, first step leftmost. -/
+inductive WCourse (P : Process S A) (w : S → A → G) : S → S → G → Prop where
+  | nil (x : S) : WCourse P w x x K.one
+  | cons {x y z : S} {a : A} {g : G} :
+      P.step x a y → WCourse P w y z g → WCourse P w x z (K.mul (w x a) g)
+
+/-- A potential: across each step, the value after is the value before times the step's
+weight. -/
+def Potential (P : Process S A) (w : S → A → G) (φ : S → G) : Prop :=
+  ∀ x a y, P.step x a y → φ y = K.mul (φ x) (w x a)
+
+/-- Every step has a reverse step whose weight is the inverse. -/
+def Reversible (P : Process S A) (w : S → A → G) : Prop :=
+  ∀ x a y, P.step x a y → ∃ a', P.step y a' x ∧ w y a' = K.inv (w x a)
+
+variable {K} {P : Process S A} {w : S → A → G}
+
+theorem WCourse.transport {x z : S} {g g' : G} (c : WCourse K P w x z g) (e : g = g') :
+    WCourse K P w x z g' :=
+  e ▸ c
+
+/-- **(a) A potential fixes the product of every course by its ends.** -/
+theorem Potential.course {φ : S → G} (h : Potential K P w φ) :
+    ∀ {x z : S} {g : G}, WCourse K P w x z g → φ z = K.mul (φ x) g
+  | _, _, _, .nil x => (K.mul_one (φ x)).symm
+  | x, _, _, @WCourse.cons _ _ _ _ _ _ _ y _ a g st rest =>
+    (h.course rest).trans
+      ((congrArg (fun u => K.mul u g) (h x a y st)).trans (K.mul_assoc _ _ _))
+
+/-- **(a) So a course returning to its start has product `one`.** -/
+theorem Potential.cycle {φ : S → G} (h : Potential K P w φ) {x : S} {g : G}
+    (c : WCourse K P w x x g) : g = K.one :=
+  K.cancel_left ((h.course c).symm.trans (K.mul_one (φ x)).symm)
+
+/-- Under a potential, two courses between the same ends have one product. -/
+theorem Potential.same_product {φ : S → G} (h : Potential K P w φ) {x z : S} {g g' : G}
+    (c : WCourse K P w x z g) (c' : WCourse K P w x z g') : g = g' :=
+  K.cancel_left ((h.course c).symm.trans (h.course c'))
+
+/-- A closed course with a product other than `one` refutes every potential. -/
+theorem no_potential_of_cycle {x : S} {g : G} (c : WCourse K P w x x g) (ne : g ≠ K.one) :
+    ¬ ∃ φ : S → G, Potential K P w φ :=
+  fun ⟨_, h⟩ => ne (h.cycle c)
+
+/-- A potential multiplied on the left by any one element is a potential. -/
+theorem Potential.translate {φ : S → G} (h : Potential K P w φ) (c : G) :
+    Potential K P w (fun x => K.mul c (φ x)) :=
+  fun x a y st => (congrArg (K.mul c) (h x a y st)).trans (K.mul_assoc _ _ _).symm
+
+/-- A course extended by one step at its end. -/
+theorem WCourse.snoc {y z : S} {a : A} (st : P.step y a z) :
+    ∀ {x : S} {g : G}, WCourse K P w x y g → WCourse K P w x z (K.mul g (w y a))
+  | _, _, .nil _ => (WCourse.cons st (.nil z)).transport ((K.mul_one _).trans (K.one_mul _).symm)
+  | _, _, .cons st' rest => (WCourse.cons st' (snoc st rest)).transport (K.mul_assoc _ _ _).symm
+
+/-- Two courses joined end to start. -/
+theorem WCourse.append {y z : S} {h : G} (c₂ : WCourse K P w y z h) :
+    ∀ {x : S} {g : G}, WCourse K P w x y g → WCourse K P w x z (K.mul g h)
+  | _, _, .nil _ => c₂.transport (K.one_mul h).symm
+  | _, _, .cons st rest => (WCourse.cons st (append c₂ rest)).transport (K.mul_assoc _ _ _).symm
+
+/-- Where every step has a reverse step with the inverse weight, every course has a reverse
+course with the inverse product. -/
+theorem WCourse.reverse (rev : Reversible K P w) :
+    ∀ {x z : S} {g : G}, WCourse K P w x z g → WCourse K P w z x (K.inv g)
+  | _, _, _, .nil x => (WCourse.nil x).transport K.inv_one.symm
+  | _, _, _, @WCourse.cons _ _ _ _ _ _ x y _ a g st rest =>
+    match rev x a y st with
+    | ⟨_, st', e⟩ =>
+      (WCourse.snoc st' (reverse rev rest)).transport
+        ((congrArg (K.mul (K.inv g)) e).trans (K.inv_mul_rev (w x a) g).symm)
+
+/-- **(b) Chosen products are a potential.** Given a base `b`, a course from `b` to every point
+with product `ψ x`, and one product for all courses from `b` to any one point, `ψ` is a
+potential. -/
+theorem potential_of_chosen (b : S) (ψ : S → G) (chosen : ∀ x, WCourse K P w b x (ψ x))
+    (oneProduct : ∀ x g g', WCourse K P w b x g → WCourse K P w b x g' → g = g') :
+    Potential K P w ψ :=
+  fun x _ y st => oneProduct y _ _ (chosen y) (WCourse.snoc st (chosen x))
+
+/-- **(c) Agreement from a base is trivial loops at it.** Where every step has a reverse step
+with the inverse weight, all courses from `b` to any one point have one product exactly where
+every course from `b` back to `b` has product `one`. -/
+theorem agree_iff_loops_trivial (rev : Reversible K P w) (b : S) :
+    (∀ x g g', WCourse K P w b x g → WCourse K P w b x g' → g = g') ↔
+      ∀ g, WCourse K P w b b g → g = K.one :=
+  ⟨fun agree g c => agree b g K.one c (.nil b),
+   fun loops _ _ _ c c' => K.eq_of_mul_inv (loops _ (WCourse.append (WCourse.reverse rev c') c))⟩
+
+/-- **A potential exactly where loops are trivial.** Where every step has a reverse step with the
+inverse weight and `ψ x` is the product of a chosen course from `b` to each `x`, `ψ` is a
+potential exactly where every course from `b` back to `b` has product `one`. -/
+theorem potential_iff_loops_trivial (rev : Reversible K P w) (b : S) (ψ : S → G)
+    (chosen : ∀ x, WCourse K P w b x (ψ x)) :
+    Potential K P w ψ ↔ ∀ g, WCourse K P w b b g → g = K.one :=
+  ⟨fun h _ c => h.cycle c,
+   fun loops => potential_of_chosen b ψ chosen ((agree_iff_loops_trivial rev b).mpr loops)⟩
+
+end Group
+
+/-! ## 3. The test: the two-element group and `Becoming.Gluing` -/
+
+/-- The two-element group: parities added. -/
+def parityGroup : WeightGroup Bool where
+  mul := addParity
+  one := false
+  inv := fun b => b
+  mul_assoc := addParity_assoc
+  one_mul := fun _ => rfl
+  mul_one := addParity_false
+  inv_mul := addParity_self
+  mul_inv := addParity_self
+
+theorem flip_iff : ∀ x y : Bool, x ≠ y ↔ y = addParity x true := by decide
+theorem solve_right : ∀ a b c : Bool, addParity a b = c ↔ b = addParity a c := by decide
+theorem solve_left : ∀ a b c : Bool, addParity a b = c → a = addParity b c := by decide
+
+namespace Specker3
+
+open Specker
+
+/-- Each opening is a step from its first box to its second. -/
+def process : Process Box Opening := ⟨fun x k y => x = first k ∧ y = second k⟩
+
+/-- Every step differs. -/
+def weight : Box → Opening → Bool := fun _ _ => true
+
+/-- **Specker's three boxes are a cycle.** A placement is a potential of the three steps, each of
+weight `true`, exactly where it lies within every opening's possibilities. -/
+theorem potential_iff (v : Box → Bool) : Potential parityGroup process weight v ↔ ∀ k, support k v :=
+  ⟨fun pot k => (flip_iff _ _).mpr (pot (first k) k (second k) ⟨rfl, rfl⟩),
+   fun all _ k _ ⟨ex, ey⟩ => by subst ex; subst ey; exact (flip_iff _ _).mp (all k)⟩
+
+/-- Each opening is a step. -/
+theorem opens (k : Opening) : process.step (first k) k (second k) := ⟨rfl, rfl⟩
+
+/-- The closed course `a → b → c → a`, of product `true`. -/
+theorem around : WCourse parityGroup process weight Box.a Box.a true :=
+  .cons (opens .ab) (.cons (opens .bc) (.cons (opens .ca) (.nil _)))
+
+/-- **`Specker.noGlobal` from (a)**: a global placement would be a potential, and the closed
+course has product `true`. -/
+theorem noGlobal : NoGlobal support :=
+  fun ⟨v, all⟩ => Bool.noConfusion (((potential_iff v).mpr all).cycle around)
+
+end Specker3
+
+namespace CHSH4
+
+open CHSH
+
+/-- A pair of settings is a step from the first station's outcome to the second's, and back. -/
+inductive Step : Outcome → (Bool × Bool) × Bool → Outcome → Prop where
+  | fwd (x y : Bool) : Step (.left x) ((x, y), false) (.right y)
+  | bwd (x y : Bool) : Step (.right y) ((x, y), true) (.left x)
+
+def process : Process Outcome ((Bool × Bool) × Bool) := ⟨Step⟩
+
+/-- A step differs exactly where both settings are `true`. -/
+def weight : Outcome → (Bool × Bool) × Bool → Bool := fun _ k => k.1.1 && k.1.2
+
+/-- **The CHSH game is a cycle of edges both ways.** An assignment of outcomes is a potential
+exactly where it wins every pair of settings. -/
+theorem potential_iff (v : Outcome → Bool) :
+    Potential parityGroup process weight v ↔ ∀ k, paritySystem.support k v :=
+  ⟨fun pot k => match k with
+    | (x, y) => (support_iff x y v).mpr
+        ((solve_right _ _ _).mpr (pot (.left x) ((x, y), false) (.right y) (.fwd x y))),
+   fun all _ _ _ st => match st with
+    | .fwd x y => (solve_right _ _ _).mp ((support_iff x y v).mp (all (x, y)))
+    | .bwd x y => solve_left _ _ _ ((support_iff x y v).mp (all (x, y)))⟩
+
+/-- The closed course `left false → right false → left true → right true → left false`, of
+product `true`. -/
+theorem around : WCourse parityGroup process weight (.left false) (.left false) true :=
+  .cons (Step.fwd false false) (.cons (Step.bwd true false) (.cons (Step.fwd true true)
+    (.cons (Step.bwd false true) (.nil _))))
+
+/-- **The CHSH game's no-global statement from (a).** -/
+theorem noGlobal : NoGlobal paritySystem.support :=
+  fun ⟨v, all⟩ => Bool.noConfusion (((potential_iff v).mpr all).cycle around)
+
+end CHSH4
+
+namespace CycleEdges
+
+open Gluing.Cycle
+
+/-- The cycle `0 → 1 → … → n → 0` as steps: `some k` from `k` to `k + 1` for `k < n`, and `none`
+from `n` to `0`. -/
+inductive Step (n : Nat) : Nat → Option Nat → Nat → Prop where
+  | edge {k : Nat} : k < n → Step n k (some k) (k + 1)
+  | close : Step n n none 0
+
+def process (n : Nat) : Process Nat (Option Nat) := ⟨Step n⟩
+
+/-- The weight of a step: the relation's polarity. -/
+def weight (pol : Nat → Bool) (close : Bool) : Nat → Option Nat → Bool
+  | _, some k => pol k
+  | _, none => close
+
+/-- **A potential of the cycle's steps meets every relation of `Gluing.Cycle.system`.** -/
+theorem meets_of_potential {n : Nat} {pol : Nat → Bool} {close : Bool} {v : Nat → Bool}
+    (pot : Potential parityGroup (process n) (weight pol close) v) :
+    ∀ k, k ∈ edges n → (system n pol close).support k v
+  | none, _ => (value_pair n v (Nat.lt_succ_self n) (Nat.zero_lt_succ n)).trans
+      ((solve_right _ _ _).mpr (pot n none 0 .close))
+  | some _, .tail _ mem => match preimage_of_mem_map mem with
+    | ⟨k, below, same⟩ =>
+      Eq.subst (motive := fun j => (system n pol close).support j v) same
+        ((value_pair n v (Nat.lt_succ_of_lt (lt_of_mem_down below))
+          (Nat.succ_lt_succ (lt_of_mem_down below))).trans
+          ((solve_right _ _ _).mpr (pot k (some k) (k + 1) (.edge (lt_of_mem_down below)))))
+
+/-- **The other direction, for labelled cycles.** A cycle of equal and differ relations whose
+steps have a two-valued potential holds an even number of differ relations, by
+`Gluing.Cycle.met_iff_even` (whose proof calls `ParitySystem.unmet_of_contradicts`). -/
+theorem even_of_potential {n : Nat} {pol : Nat → Bool} {close : Bool} {v : Nat → Bool}
+    (pot : Potential parityGroup (process n) (weight pol close) v) :
+    polarity n pol close = false :=
+  (met_iff_even n pol close).mp ⟨v, meets_of_potential pot⟩
+
+/-- Below `n`, every `k` gives a relation `some k` of the cycle. -/
+theorem some_mem_map_down : ∀ {n k : Nat}, k < n → some k ∈ (down n).map some
+  | 0, _, lt => absurd lt (Nat.not_lt_zero _)
+  | n + 1, k, lt => match Nat.decEq k n with
+    | isTrue e => by rw [e]; exact List.Mem.head _
+    | isFalse ne =>
+      List.Mem.tail _ (some_mem_map_down (Nat.lt_of_le_of_ne (Nat.le_of_lt_succ lt) ne))
+
+theorem some_mem_edges {n k : Nat} (lt : k < n) : some k ∈ edges n :=
+  List.Mem.tail _ (some_mem_map_down lt)
+
+/-- **The cycle's potentials are exactly its global assignments.** A two-valued assignment is a
+potential of the cycle's steps exactly where it meets every relation of `Gluing.Cycle.system`. -/
+theorem potential_iff {n : Nat} {pol : Nat → Bool} {close : Bool} (v : Nat → Bool) :
+    Potential parityGroup (process n) (weight pol close) v ↔
+      ∀ k, k ∈ edges n → (system n pol close).support k v :=
+  ⟨meets_of_potential,
+   fun all _ _ _ st => match st with
+    | .edge lt => (solve_right _ _ _).mp
+        ((value_pair n v (Nat.lt_succ_of_lt lt) (Nat.succ_lt_succ lt)).symm.trans
+          (all _ (some_mem_edges lt)))
+    | .close => (solve_right _ _ _).mp
+        ((value_pair n v (Nat.lt_succ_self n) (Nat.zero_lt_succ n)).symm.trans
+          (all none (List.Mem.head _)))⟩
+
+/-- **A labelled cycle has a two-valued potential exactly where it holds an even number of differ
+relations**, by `potential_iff` with `Gluing.Cycle.met_iff_even`. Its → direction
+(`even_of_potential`) is the odd-cycle case of the `Z₂` All-vs-Nothing and cohomology obstruction
+(Abramsky–Mansfield–Barbosa 2012; Abramsky et al. 2015; review/LITERATURE.md S20, S21); its ←
+direction, that an even cycle has a potential, is the walk of `Gluing.Cycle.walk_meets`. -/
+theorem exists_potential_iff (n : Nat) (pol : Nat → Bool) (close : Bool) :
+    (∃ v, Potential parityGroup (process n) (weight pol close) v) ↔
+      polarity n pol close = false :=
+  ⟨fun ⟨_, pot⟩ => even_of_potential pot,
+   fun even => match (met_iff_even n pol close).mpr even with
+     | ⟨v, all⟩ => ⟨v, (potential_iff v).mpr all⟩⟩
+
+end CycleEdges
+
+/-! ### Two-valued potentials and parity constraints -/
+
+/-- **What potentials can read is closed under flipping every value.** For a process on any `C'`
+with weights in the two-element group and a map `ι` from the claims `C` to `C'`: where `X` is
+exactly the set of assignments read through `ι` from potentials, flipping every value of a member
+of `X` gives a member of `X`, by `Potential.translate` at `true`. -/
+theorem readings_flip {C : Type u} {C' : Type v} {A : Type w} {P : Process C' A}
+    {w : C' → A → Bool} (ι : C → C') {X : (C → Bool) → Prop}
+    (same : ∀ v, X v ↔ ∃ φ, Potential parityGroup P w φ ∧ ∀ c, v c = φ (ι c))
+    {v : C → Bool} (hv : X v) : X (fun c => addParity true (v c)) :=
+  match (same v).mp hv with
+  | ⟨φ, pot, e⟩ =>
+    (same _).mpr ⟨fun x => addParity true (φ x), pot.translate true,
+      fun c => congrArg (addParity true) (e c)⟩
+
+theorem and_addParity_true : ∀ a b : Bool, (a && addParity true b) = addParity a (a && b) := by
+  decide
+theorem addParity_true_ne : ∀ b : Bool, addParity true b ≠ b := by decide
+theorem addParity_true_of_ne : ∀ b o : Bool, b ≠ o → addParity true b = o := by decide
+
+/-- Where a context counts an odd number of the listed claims, flipping every value flips its
+parity. -/
+theorem parity_value_flip {K C : Type} (S : ParitySystem K C) {k : K}
+    (odd : oddOver S.claims (S.counts k) = true) (v : C → Bool) :
+    S.value k (fun c => addParity true (v c)) = addParity true (S.value k v) :=
+  (oddOver_congr (l := S.claims) fun c _ => and_addParity_true (S.counts k c) (v c)).trans
+    ((oddOver_add (S.counts k) (fun c => S.counts k c && v c) S.claims).trans
+      (congrArg (addParity · (S.value k v)) odd))
+
+/-- **A parity constraint on an odd number of claims is no set of potentials.** For a context `k`
+of a parity system that counts an odd number of the listed claims, no process with weights in the
+two-element group, on any configurations `C'` read through any map `ι` from the claims, has as
+its potentials' readings exactly the assignments within `k`'s possibilities. Those readings are
+closed under flipping every value (`readings_flip`), and flipping every value flips `k`'s parity
+(`parity_value_flip`), so the possibilities would be empty, while one of the all-`false`
+assignment and its flip lies within them. -/
+theorem oddCount_not_readings {K C : Type} (S : ParitySystem K C) {k : K}
+    (odd : oddOver S.claims (S.counts k) = true) :
+    ¬ ∃ (C' : Type u) (A : Type v) (P : Process C' A) (w : C' → A → Bool) (ι : C → C'),
+      ∀ v, S.support k v ↔ ∃ φ, Potential parityGroup P w φ ∧ ∀ c, v c = φ (ι c) :=
+  fun ⟨_, _, _, _, ι, same⟩ =>
+    have empty : ∀ v, ¬ S.support k v := fun v hv =>
+      addParity_true_ne (S.value k v)
+        (Eq.trans (Eq.symm (parity_value_flip S odd v))
+          (Eq.trans (readings_flip ι same hv) (Eq.symm hv)))
+    match Bool.decEq (S.value k (fun _ => false)) (S.odd k) with
+    | isTrue e => empty (fun _ => false) e
+    | isFalse ne => empty (fun c => addParity true ((fun _ => false) c))
+        (Eq.trans (parity_value_flip S odd (fun _ => false))
+          (addParity_true_of_ne (S.value k (fun _ => false)) (S.odd k) ne))
+
+/-! ### Which sets are two-valued potential sets -/
+
+theorem parity_shift : ∀ a b c d : Bool,
+    (b = addParity a (addParity c d)) ↔ addParity a c = addParity b d := by decide
+theorem addParity_true_ne' : ∀ b : Bool, addParity b true ≠ b := by decide
+
+/-- **Around a member, a potential set is a set of differences constant along the steps.** Where
+`v₀` is a potential of a process with weights in the two-element group, an assignment `v` is a
+potential exactly where `v` and `v₀` differ alike at the two ends of every step: two potentials
+differ by a function constant along the steps. This is related to the switching of a balanced
+gain (Zaslavsky; review/LITERATURE.md S24, reached through snippets only), which S24 states only
+as balance exactly where a potential exists. -/
+theorem potential_iff_of_member {C : Type u} {A : Type v} {P : Process C A} {w : C → A → Bool}
+    {v₀ : C → Bool} (h₀ : Potential parityGroup P w v₀) (v : C → Bool) :
+    Potential parityGroup P w v ↔
+      ∀ x y, (∃ a, P.step x a y) → addParity (v x) (v₀ x) = addParity (v y) (v₀ y) :=
+  ⟨fun pot x y ⟨a, st⟩ =>
+    have hw : w x a = addParity (v₀ x) (v₀ y) := (solve_right _ _ _).mp (h₀ x a y st).symm
+    (parity_shift _ _ _ _).mp ((pot x a y st).trans (congrArg (addParity (v x)) hw)),
+   fun const x a y st =>
+    have hw : w x a = addParity (v₀ x) (v₀ y) := (solve_right _ _ _).mp (h₀ x a y st).symm
+    ((parity_shift _ _ _ _).mpr (const x y ⟨a, st⟩)).trans (congrArg (addParity (v x)) hw).symm⟩
+
+/-- **Every relation and base assignment give a potential set**: the assignments that differ from
+`v₀` alike across each pair related by `E` are the potentials of the process with a step `x → y`
+for each `E x y`, of weight `v₀ x + v₀ y`. -/
+theorem potential_of_relation {C : Type u} (v₀ : C → Bool) (E : C → C → Prop) :
+    ∃ (A : Type u) (P : Process C A) (w : C → A → Bool), ∀ v,
+      Potential parityGroup P w v ↔
+        ∀ x y, E x y → addParity (v x) (v₀ x) = addParity (v y) (v₀ y) :=
+  ⟨C, ⟨fun x a y => E x y ∧ a = y⟩, fun x a => addParity (v₀ x) (v₀ a), fun v =>
+    ⟨fun pot x y e => (parity_shift _ _ _ _).mp (pot x y y ⟨e, rfl⟩),
+     fun const x a y ⟨e, ea⟩ => by
+       subst ea
+       exact (parity_shift _ _ _ _).mpr (const x _ e)⟩⟩
+
+/-- **The empty set is a potential set** wherever there is a configuration: one step from it to
+itself, of weight `true`, has no potential. -/
+theorem no_potential_of_point {C : Type u} (c₀ : C) :
+    ∃ (A : Type u) (P : Process C A) (w : C → A → Bool), ∀ v, ¬ Potential parityGroup P w v :=
+  ⟨C, ⟨fun x _ y => x = c₀ ∧ y = c₀⟩, fun _ _ => true, fun v pot =>
+    addParity_true_ne' (v c₀) (pot c₀ c₀ c₀ ⟨rfl, rfl⟩).symm⟩
+
+/-- **Which sets are two-valued potential sets: the two forms are potential sets.** On
+configurations with a point, an empty set, and a set of assignments differing from a base `v₀`
+alike across each pair of a relation, are each the potential set of a process with weights in the
+two-element group. -/
+theorem potential_set_of_form {C : Type u} (c₀ : C) {X : (C → Bool) → Prop}
+    (form : (∀ v, ¬ X v) ∨ ∃ (v₀ : C → Bool) (E : C → C → Prop),
+      ∀ v, X v ↔ ∀ x y, E x y → addParity (v x) (v₀ x) = addParity (v y) (v₀ y)) :
+    ∃ (A : Type u) (P : Process C A) (w : C → A → Bool),
+      ∀ v, X v ↔ Potential parityGroup P w v :=
+  form.elim
+    (fun empty => match no_potential_of_point c₀ with
+      | ⟨A, P, w, nopot⟩ =>
+        ⟨A, P, w, fun v => ⟨fun x => absurd x (empty v), fun p => absurd p (nopot v)⟩⟩)
+    (fun ⟨v₀, E, same⟩ => match potential_of_relation v₀ E with
+      | ⟨A, P, w, pot⟩ => ⟨A, P, w, fun v => (same v).trans (pot v).symm⟩)
+
+/-- **Which sets are two-valued potential sets: every potential set has one of the two forms**,
+around each of its members (`potential_iff_of_member`), and so, up to a double negation, it is
+empty or of the second form. Which form holds is whether the set has a member. With
+`potential_set_of_form` this characterizes, classically, the potential sets of two-valued
+weighted processes on the claims themselves; axiom-free, the characterization holds given
+whether the set has a member (`potential_set_iff_form`), and the double negation cannot be
+dropped otherwise (`dichotomy_gives_wem`). -/
+theorem form_of_potential_set {C : Type u} {A : Type v} {X : (C → Bool) → Prop}
+    {P : Process C A} {w : C → A → Bool} (rep : ∀ v, X v ↔ Potential parityGroup P w v) :
+    (∀ v₀, X v₀ → ∀ v, X v ↔
+      ∀ x y, (∃ a, P.step x a y) → addParity (v x) (v₀ x) = addParity (v y) (v₀ y)) ∧
+    ¬ ¬ ((∀ v, ¬ X v) ∨ ∃ (v₀ : C → Bool) (E : C → C → Prop),
+      ∀ v, X v ↔ ∀ x y, E x y → addParity (v x) (v₀ x) = addParity (v y) (v₀ y)) :=
+  have around : ∀ v₀, X v₀ → ∀ v, X v ↔
+      ∀ x y, (∃ a, P.step x a y) → addParity (v x) (v₀ x) = addParity (v y) (v₀ y) :=
+    fun v₀ h₀ v => (rep v).trans (potential_iff_of_member ((rep v₀).mp h₀) v)
+  ⟨around, fun neither =>
+    neither (Or.inl fun v₀ h₀ =>
+      neither (Or.inr ⟨v₀, fun x y => ∃ a, P.step x a y, around v₀ h₀⟩))⟩
+
+/-- **Given whether a set has a member, the two forms are exactly the potential sets** of
+two-valued processes on configurations with a point: `potential_set_of_form` one way, and
+`form_of_potential_set` around the member, or emptiness, the other. -/
+theorem potential_set_iff_form {C : Type u} (c₀ : C) {X : (C → Bool) → Prop}
+    (decided : (∃ v, X v) ∨ ¬ ∃ v, X v) :
+    (∃ (A : Type u) (P : Process C A) (w : C → A → Bool),
+      ∀ v, X v ↔ Potential parityGroup P w v) ↔
+      ((∀ v, ¬ X v) ∨ ∃ (v₀ : C → Bool) (E : C → C → Prop),
+        ∀ v, X v ↔ ∀ x y, E x y → addParity (v x) (v₀ x) = addParity (v y) (v₀ y)) :=
+  ⟨fun ⟨_, P, _, rep⟩ => decided.elim
+     (fun ⟨v₀, h₀⟩ =>
+       Or.inr ⟨v₀, fun x y => ∃ a, P.step x a y, (form_of_potential_set rep).1 v₀ h₀⟩)
+     (fun none => Or.inl fun v hv => none ⟨v, hv⟩),
+   potential_set_of_form c₀⟩
+
+/-- On `Unit`, one step that exists exactly where `Q` holds. -/
+def doubtProcess (Q : Prop) : Process Unit Unit := ⟨fun _ _ _ => Q⟩
+
+/-- **The dichotomy of `form_of_potential_set` without its double negation gives the weak
+excluded middle.** If every potential set of a two-valued process were empty or of the second
+form, every proposition would be refuted or not refuted. For `Q`, the potentials of
+`doubtProcess Q` with weight `true` are exactly the assignments where `Q` fails: emptiness gives
+`¬ ¬ Q`, and the second form makes its base a potential, which gives `¬ Q`. -/
+theorem dichotomy_gives_wem
+    (h : ∀ (C A : Type) (P : Process C A) (w : C → A → Bool) (X : (C → Bool) → Prop),
+      (∀ v, X v ↔ Potential parityGroup P w v) →
+      (∀ v, ¬ X v) ∨ ∃ (v₀ : C → Bool) (E : C → C → Prop),
+        ∀ v, X v ↔ ∀ x y, E x y → addParity (v x) (v₀ x) = addParity (v y) (v₀ y)) :
+    ∀ Q : Prop, ¬ Q ∨ ¬ ¬ Q :=
+  fun Q =>
+    have unrefuted : ∀ v : Unit → Bool,
+        ¬ Potential parityGroup (doubtProcess Q) (fun _ _ => true) v → ¬ ¬ Q :=
+      fun _ np nq => np fun _ _ _ q => absurd q nq
+    have refuted : ∀ v : Unit → Bool,
+        Potential parityGroup (doubtProcess Q) (fun _ _ => true) v → ¬ Q :=
+      fun v pot q => addParity_true_ne' (v ()) (pot () () () q).symm
+    match h Unit Unit (doubtProcess Q) (fun _ _ => true)
+        (fun v => Potential parityGroup (doubtProcess Q) (fun _ _ => true) v) (fun _ => Iff.rfl) with
+    | .inl empty => Or.inr (unrefuted (fun _ => false) (empty _))
+    | .inr ⟨v₀, _, same⟩ => Or.inl (refuted v₀ ((same v₀).mpr fun x y _ =>
+        (addParity_self (v₀ x)).trans (addParity_self (v₀ y)).symm))
+
+/-! ### Which parity contexts are sets of potential readings -/
+
+/-- The number of listed claims a context counts, each listing once. -/
+def countedClaims {K C : Type} (S : ParitySystem K C) (k : K) : Nat :=
+  total S.claims (fun c => cond (S.counts k c) 1 0)
+
+theorem and_true' : ∀ b : Bool, (b && true) = b := by decide
+theorem and_false' : ∀ b : Bool, (b && false) = false := by decide
+theorem and_addParity : ∀ a b d : Bool, (a && addParity b d) = addParity (a && b) (a && d) := by
+  decide
+theorem addParity_true_true : ∀ b : Bool, addParity (addParity b true) true = b := by decide
+theorem addParity_true_of_ne' : ∀ b o : Bool, b ≠ o → addParity b true = o := by decide
+theorem cond_pos : ∀ b : Bool, 0 < cond b 1 0 → b = true
+  | true, _ => rfl
+  | false, p => absurd p (Nat.lt_irrefl 0)
+
+section Counting
+
+variable {α : Type} {q : α → Bool}
+
+/-- Where a list counts none of its members, each member is uncounted. -/
+theorem uncounted_of_total_zero :
+    ∀ {l : List α}, total l (fun a => cond (q a) 1 0) = 0 → ∀ a, a ∈ l → q a = false
+  | [], _, _, mem => nomatch mem
+  | b :: l, h, a, mem => by
+    have h' : cond (q b) 1 0 + total l (fun a => cond (q a) 1 0) = 0 := h
+    cases hb : q b with
+    | true =>
+      rw [hb] at h'
+      exact absurd ((Nat.add_comm _ 1).trans h') (Naturals.succ_ne_zero _)
+    | false =>
+      rw [hb] at h'
+      cases mem_cons_cases mem with
+      | inl e => exact Eq.subst (motive := fun x => q x = false) e.symm hb
+      | inr mem' => exact uncounted_of_total_zero ((Nat.zero_add _).symm.trans h') a mem'
+
+/-- Where a list counts one of its members, the counted parity is odd. -/
+theorem oddOver_of_total_one :
+    ∀ {l : List α}, total l (fun a => cond (q a) 1 0) = 1 → oddOver l q = true
+  | [], h => absurd h.symm (Naturals.succ_ne_zero 0)
+  | b :: l, h => by
+    have h' : cond (q b) 1 0 + total l (fun a => cond (q a) 1 0) = 1 := h
+    show addParity (q b) (oddOver l q) = true
+    cases hb : q b with
+    | true =>
+      rw [hb] at h'
+      exact congrArg (addParity true)
+        (oddOver_false (uncounted_of_total_zero (Naturals.add_left_cancel (b := 0) (k := 1) h')))
+    | false =>
+      rw [hb] at h'
+      exact oddOver_of_total_one ((Nat.zero_add _).symm.trans h')
+
+/-- Where a list counts one of its members, the counted parity of an assignment is its value
+there. -/
+theorem one_of_total :
+    ∀ {l : List α}, total l (fun a => cond (q a) 1 0) = 1 →
+      ∃ c, c ∈ l ∧ ∀ v : α → Bool, oddOver l (fun a => q a && v a) = v c
+  | [], h => absurd h.symm (Naturals.succ_ne_zero 0)
+  | b :: l, h => by
+    have h' : cond (q b) 1 0 + total l (fun a => cond (q a) 1 0) = 1 := h
+    cases hb : q b with
+    | true =>
+      rw [hb] at h'
+      have none := uncounted_of_total_zero (Naturals.add_left_cancel (b := 0) (k := 1) h')
+      refine ⟨b, .head l, fun v => ?_⟩
+      show addParity (q b && v b) (oddOver l fun a => q a && v a) = v b
+      rw [hb, oddOver_false (l := l) (fun a mem => congrArg (· && v a) (none a mem))]
+      exact addParity_false (v b)
+    | false =>
+      rw [hb] at h'
+      match one_of_total ((Nat.zero_add _).symm.trans h') with
+      | ⟨c, mem, f⟩ =>
+        refine ⟨c, .tail b mem, fun v => ?_⟩
+        show addParity (q b && v b) (oddOver l fun a => q a && v a) = v c
+        rw [hb]
+        exact f v
+
+/-- Where a list counts two of its members, the counted parity of an assignment is the sum of its
+values at two members. -/
+theorem two_of_total :
+    ∀ {l : List α}, total l (fun a => cond (q a) 1 0) = 2 →
+      ∃ c₁ c₂, c₁ ∈ l ∧ c₂ ∈ l ∧
+        ∀ v : α → Bool, oddOver l (fun a => q a && v a) = addParity (v c₁) (v c₂)
+  | [], h => absurd h.symm (Naturals.succ_ne_zero 1)
+  | b :: l, h => by
+    have h' : cond (q b) 1 0 + total l (fun a => cond (q a) 1 0) = 2 := h
+    cases hb : q b with
+    | true =>
+      rw [hb] at h'
+      match one_of_total (Naturals.add_left_cancel (b := 1) (k := 1) h') with
+      | ⟨c, mem, f⟩ =>
+        refine ⟨b, c, .head l, .tail b mem, fun v => ?_⟩
+        show addParity (q b && v b) (oddOver l fun a => q a && v a) = addParity (v b) (v c)
+        rw [hb, f v]
+        rfl
+    | false =>
+      rw [hb] at h'
+      match two_of_total ((Nat.zero_add _).symm.trans h') with
+      | ⟨c₁, c₂, m₁, m₂, f⟩ =>
+        refine ⟨c₁, c₂, .tail b m₁, .tail b m₂, fun v => ?_⟩
+        show addParity (q b && v b) (oddOver l fun a => q a && v a) = addParity (v c₁) (v c₂)
+        rw [hb]
+        exact f v
+
+/-- A positive count has a counted member. -/
+theorem counted_of_pos {l : List α} (pos : 0 < total l (fun a => cond (q a) 1 0)) :
+    ∃ a, a ∈ l ∧ q a = true :=
+  match total_pos l pos with
+  | ⟨a, mem, p⟩ => ⟨a, mem, cond_pos (q a) p⟩
+
+/-- In a list without repetition, a count of at least two has two different counted members. -/
+theorem two_distinct :
+    ∀ {l : List α}, Distinct l → 2 ≤ total l (fun a => cond (q a) 1 0) →
+      ∃ c₁ c₂, (c₁ ∈ l ∧ q c₁ = true) ∧ (c₂ ∈ l ∧ q c₂ = true) ∧ c₁ ≠ c₂
+  | [], _, h => absurd h (Nat.not_succ_le_zero 1)
+  | b :: l, ⟨fresh, dl⟩, h => by
+    have h' : 2 ≤ cond (q b) 1 0 + total l (fun a => cond (q a) 1 0) := h
+    cases hb : q b with
+    | true =>
+      rw [hb] at h'
+      match counted_of_pos (Naturals.le_of_add_le_add_left (a := 1) (k := 1) h') with
+      | ⟨c, mem, qc⟩ =>
+        exact ⟨b, c, ⟨.head l, hb⟩, ⟨.tail b mem, qc⟩,
+          fun e => fresh (Eq.subst (motive := fun x => x ∈ l) e.symm mem)⟩
+    | false =>
+      rw [hb] at h'
+      match two_distinct dl (Nat.le_trans h' (Nat.le_of_eq (Nat.zero_add _))) with
+      | ⟨c₁, c₂, ⟨m₁, q₁⟩, ⟨m₂, q₂⟩, ne⟩ =>
+        exact ⟨c₁, c₂, ⟨.tail b m₁, q₁⟩, ⟨.tail b m₂, q₂⟩, ne⟩
+
+/-- In a list without repetition, a count of at least three has three different counted
+members. -/
+theorem three_distinct :
+    ∀ {l : List α}, Distinct l → 3 ≤ total l (fun a => cond (q a) 1 0) →
+      ∃ c₁ c₂ c₃, (c₁ ∈ l ∧ q c₁ = true) ∧ (c₂ ∈ l ∧ q c₂ = true) ∧ (c₃ ∈ l ∧ q c₃ = true) ∧
+        c₁ ≠ c₂ ∧ c₁ ≠ c₃ ∧ c₂ ≠ c₃
+  | [], _, h => absurd h (Nat.not_succ_le_zero 2)
+  | b :: l, ⟨fresh, dl⟩, h => by
+    have h' : 3 ≤ cond (q b) 1 0 + total l (fun a => cond (q a) 1 0) := h
+    cases hb : q b with
+    | true =>
+      rw [hb] at h'
+      match two_distinct dl (Naturals.le_of_add_le_add_left (a := 2) (k := 1) h') with
+      | ⟨c₂, c₃, ⟨m₂, q₂⟩, ⟨m₃, q₃⟩, ne⟩ =>
+        exact ⟨b, c₂, c₃, ⟨.head l, hb⟩, ⟨.tail b m₂, q₂⟩, ⟨.tail b m₃, q₃⟩,
+          fun e => fresh (Eq.subst (motive := fun x => x ∈ l) e.symm m₂),
+          fun e => fresh (Eq.subst (motive := fun x => x ∈ l) e.symm m₃), ne⟩
+    | false =>
+      rw [hb] at h'
+      match three_distinct dl (Nat.le_trans h' (Nat.le_of_eq (Nat.zero_add _))) with
+      | ⟨c₁, c₂, c₃, ⟨m₁, q₁⟩, ⟨m₂, q₂⟩, ⟨m₃, q₃⟩, n₁₂, n₁₃, n₂₃⟩ =>
+        exact ⟨c₁, c₂, c₃, ⟨.tail b m₁, q₁⟩, ⟨.tail b m₂, q₂⟩, ⟨.tail b m₃, q₃⟩, n₁₂, n₁₃, n₂₃⟩
+
+/-- In a list without repetition, the counted parity of the indicator of one member is whether
+that member is counted. -/
+theorem oddOver_single [DecidableEq α] {c : α} :
+    ∀ {l : List α}, Distinct l → c ∈ l → oddOver l (fun a => q a && decide (a = c)) = q c
+  | [], _, mem => nomatch mem
+  | b :: l, ⟨fresh, dl⟩, mem => by
+    show addParity (q b && decide (b = c)) (oddOver l fun a => q a && decide (a = c)) = q c
+    cases mem_cons_cases mem with
+    | inl e =>
+      have rest : oddOver l (fun a => q a && decide (a = c)) = false :=
+        oddOver_false (l := l) fun a m =>
+          (congrArg (q a && ·) (decide_eq_false fun ac =>
+            fresh (Eq.subst (motive := fun x => x ∈ l) (ac.trans e) m))).trans (and_false' (q a))
+      rw [rest, decide_eq_true e.symm, addParity_false, and_true', e]
+    | inr m =>
+      have ne : ¬ b = c := fun bc => fresh (Eq.subst (motive := fun x => x ∈ l) bc.symm m)
+      rw [decide_eq_false ne, and_false']
+      exact oddOver_single dl m
+
+end Counting
+
+/-- **Flipping one listed claim flips the parity by whether the context counts it**, where the
+claims are listed without repetition. -/
+theorem value_flip {K C : Type} [DecidableEq C] (S : ParitySystem K C)
+    (distinct : Distinct S.claims) (k : K) (v : C → Bool) {c₀ : C} (mem : c₀ ∈ S.claims) :
+    S.value k (fun c => addParity (v c) (decide (c = c₀))) =
+      addParity (S.value k v) (S.counts k c₀) :=
+  (oddOver_congr (l := S.claims) fun c _ => and_addParity (S.counts k c) (v c) (decide (c = c₀))).trans
+    ((oddOver_add (fun c => S.counts k c && v c) (fun c => S.counts k c && decide (c = c₀))
+      S.claims).trans
+      (congrArg (addParity (S.value k v)) (oddOver_single distinct mem)))
+
+theorem trick_step : ∀ a a₁ a₂ w : Bool,
+    addParity (addParity a w)
+        (addParity (addParity a w) (addParity a₁ w) && addParity (addParity a w) (addParity a₂ w)) =
+      addParity (addParity a (addParity a a₁ && addParity a a₂)) w := by decide
+
+theorem reading_step : ∀ v e₁ e₂ e₃ : Bool, (e₁ = true → e₂ = false) → (e₁ = true → e₃ = false) →
+    (e₂ = true → e₃ = false) →
+    addParity v e₁ = addParity v (addParity v (addParity (addParity v e₁) e₂) &&
+      addParity v (addParity (addParity v e₁) e₃)) := by decide
+
+/-- **Two-valued potentials are closed under `φ + ((φ + φ₁) && (φ + φ₂))`.** The differences of
+two potentials from a third are constant along the steps, so is their conjunction, and the third
+with it added is a potential. -/
+theorem Potential.and_differences {C' : Type u} {A : Type v} {P : Process C' A}
+    {w : C' → A → Bool} {φ φ₁ φ₂ : C' → Bool} (h : Potential parityGroup P w φ)
+    (h₁ : Potential parityGroup P w φ₁) (h₂ : Potential parityGroup P w φ₂) :
+    Potential parityGroup P w
+      (fun x => addParity (φ x) (addParity (φ x) (φ₁ x) && addParity (φ x) (φ₂ x))) :=
+  fun x a y st => by
+    show addParity (φ y) (addParity (φ y) (φ₁ y) && addParity (φ y) (φ₂ y)) =
+      addParity (addParity (φ x) (addParity (φ x) (φ₁ x) && addParity (φ x) (φ₂ x))) (w x a)
+    rw [h x a y st, h₁ x a y st, h₂ x a y st]
+    exact trick_step (φ x) (φ₁ x) (φ₂ x) (w x a)
+
+/-- **A parity constraint on three or more listed claims is no set of potential readings.** For a
+context `k` of a parity system whose claims are listed without repetition and have decided
+equality, counting at least three listed claims, no process with weights in the two-element
+group, on any configurations `C'` read through any map `ι` from the claims, has as its
+potentials' readings exactly the assignments within `k`'s possibilities. With three counted claims
+`c₁, c₂, c₃` and a member `v`, the flips of `v` at `c₁, c₂` and at `c₁, c₃` are members, and
+`Potential.and_differences` then reads the flip of `v` at `c₁` alone, whose parity differs. -/
+theorem threeCounted_not_readings {K C : Type} [DecidableEq C] (S : ParitySystem K C)
+    (distinct : Distinct S.claims) {k : K} (three : 3 ≤ countedClaims S k) :
+    ¬ ∃ (C' : Type u) (A : Type v) (P : Process C' A) (w : C' → A → Bool) (ι : C → C'),
+      ∀ v, S.support k v ↔ ∃ φ, Potential parityGroup P w φ ∧ ∀ c, v c = φ (ι c) :=
+  fun ⟨_, _, _, _, ι, same⟩ =>
+    match three_distinct (q := S.counts k) distinct three with
+    | ⟨c₁, c₂, c₃, ⟨m₁, q₁⟩, ⟨m₂, q₂⟩, ⟨m₃, q₃⟩, n₁₂, n₁₃, n₂₃⟩ =>
+      have member : ∃ v, S.support k v :=
+        match Bool.decEq (S.value k (fun _ => false)) (S.odd k) with
+        | isTrue e => ⟨fun _ => false, e⟩
+        | isFalse ne => ⟨fun c => addParity false (decide (c = c₁)),
+            ((value_flip S distinct k (fun _ => false) m₁).trans
+              (congrArg (addParity (S.value k fun _ => false)) q₁)).trans
+              (addParity_true_of_ne' _ _ ne)⟩
+      match member with
+      | ⟨v, hv⟩ =>
+        have twice : ∀ {c' c'' : C}, c' ∈ S.claims → c'' ∈ S.claims → S.counts k c' = true →
+            S.counts k c'' = true →
+            S.support k (fun c => addParity (addParity (v c) (decide (c = c'))) (decide (c = c''))) :=
+          fun {c' c''} m' m'' q' q'' =>
+            (value_flip S distinct k (fun c => addParity (v c) (decide (c = c'))) m'').trans
+              (by rw [value_flip S distinct k v m', q', q'']; exact (addParity_true_true _).trans hv)
+        match (same _).mp hv, (same _).mp (twice m₁ m₂ q₁ q₂), (same _).mp (twice m₁ m₃ q₁ q₃) with
+        | ⟨φ, pot, ev⟩, ⟨φ₁, pot₁, ev₁⟩, ⟨φ₂, pot₂, ev₂⟩ =>
+          have e₀ : ∀ c, v c = φ (ι c) := ev
+          have e₁ : ∀ c, addParity (addParity (v c) (decide (c = c₁))) (decide (c = c₂)) =
+              φ₁ (ι c) := ev₁
+          have e₂ : ∀ c, addParity (addParity (v c) (decide (c = c₁))) (decide (c = c₃)) =
+              φ₂ (ι c) := ev₂
+          have inside : S.support k (fun c => addParity (v c) (decide (c = c₁))) :=
+            (same _).mpr ⟨_, pot.and_differences pot₁ pot₂, fun c =>
+              (reading_step (v c) (decide (c = c₁)) (decide (c = c₂)) (decide (c = c₃))
+                (fun h => decide_eq_false fun e => n₁₂ ((of_decide_eq_true h).symm.trans e))
+                (fun h => decide_eq_false fun e => n₁₃ ((of_decide_eq_true h).symm.trans e))
+                (fun h => decide_eq_false fun e => n₂₃ ((of_decide_eq_true h).symm.trans e))).trans
+                (by rw [e₁ c, e₂ c, e₀ c])⟩
+          addParity_true_ne' (S.odd k)
+            ((congrArg (addParity · true) hv).symm.trans
+              ((congrArg (addParity (S.value k v)) q₁).symm.trans
+                ((value_flip S distinct k v m₁).symm.trans inside)))
+
+/-- **A context counting no listed claim or two is a set of potential readings**, with no premise
+on the listing. Counting none, its possibilities are every assignment (no steps, read one to one)
+or none (a self-step of weight `true`); counting two claims `c₁, c₂`, they are the potentials of
+one step from `c₁` to `c₂` whose weight is the required parity. -/
+theorem readings_of_counted {K C : Type} (S : ParitySystem K C) {k : K}
+    (counted : countedClaims S k = 0 ∨ countedClaims S k = 2) :
+    ∃ (C' : Type u) (A : Type v) (P : Process C' A) (w : C' → A → Bool) (ι : C → C'),
+      ∀ v, S.support k v ↔ ∃ φ, Potential parityGroup P w φ ∧ ∀ c, v c = φ (ι c) :=
+  counted.elim
+    (fun zero =>
+      have none : ∀ v, S.value k v = false := fun v =>
+        oddOver_false (l := S.claims) fun c mem =>
+          congrArg (· && v c) (uncounted_of_total_zero (q := S.counts k) zero c mem)
+      match ho : S.odd k with
+      | false => ⟨ULift.{u} C, PUnit.{v+1}, ⟨fun _ _ _ => False⟩, fun _ _ => false, ULift.up,
+          fun v => ⟨fun _ => ⟨fun x => v x.down, fun _ _ _ f => f.elim, fun _ => rfl⟩,
+            fun _ => (none v).trans ho.symm⟩⟩
+      | true => ⟨PUnit.{u+1}, PUnit.{v+1}, ⟨fun _ _ _ => True⟩, fun _ _ => true,
+          fun _ => PUnit.unit, fun v =>
+            ⟨fun hv => Bool.noConfusion ((none v).symm.trans (Eq.trans hv ho)),
+             fun ⟨φ, pot, _⟩ => absurd (pot PUnit.unit PUnit.unit PUnit.unit trivial).symm
+               (addParity_true_ne' (φ PUnit.unit))⟩⟩)
+    (fun two => match two_of_total (q := S.counts k) two with
+      | ⟨c₁, c₂, _, _, formula⟩ =>
+        ⟨ULift.{u} C, PUnit.{v+1}, ⟨fun x _ y => x = ULift.up c₁ ∧ y = ULift.up c₂⟩,
+          fun _ _ => S.odd k, ULift.up, fun v =>
+          ⟨fun hv => ⟨fun x => v x.down, fun x _ y ⟨ex, ey⟩ => by
+              subst ex; subst ey
+              exact (solve_right _ _ _).mp ((formula v).symm.trans hv),
+            fun _ => rfl⟩,
+           fun ⟨φ, pot, e⟩ => (formula v).trans ((solve_right (v c₁) (v c₂) (S.odd k)).mpr
+             ((e c₂).trans ((pot (ULift.up c₁) PUnit.unit (ULift.up c₂) ⟨rfl, rfl⟩).trans
+               (congrArg (addParity · (S.odd k)) (e c₁).symm))))⟩⟩)
+
+/-- **A parity context is a set of potential readings exactly where it counts no listed claim or
+two**, for claims listed without repetition and with decided equality, hidden configurations
+allowed: `readings_of_counted` one way; the other way a count of one is odd
+(`oddCount_not_readings`) and a count of three or more is `threeCounted_not_readings`. -/
+theorem readings_iff_counted {K C : Type} [DecidableEq C] (S : ParitySystem K C)
+    (distinct : Distinct S.claims) (k : K) :
+    (∃ (C' : Type u) (A : Type v) (P : Process C' A) (w : C' → A → Bool) (ι : C → C'),
+      ∀ v, S.support k v ↔ ∃ φ, Potential parityGroup P w φ ∧ ∀ c, v c = φ (ι c)) ↔
+      (countedClaims S k = 0 ∨ countedClaims S k = 2) :=
+  ⟨fun readings => match h : countedClaims S k with
+    | 0 => Or.inl rfl
+    | 1 => absurd readings (oddCount_not_readings S (oddOver_of_total_one (q := S.counts k) h))
+    | 2 => Or.inr rfl
+    | n + 3 => absurd readings (threeCounted_not_readings S distinct
+        (Nat.le_trans (Nat.le_add_left 3 n) (Nat.le_of_eq h.symm))),
+   readings_of_counted S⟩
+
+/-- **The same with the claims themselves as the configurations**, given one claim for the empty
+case: a context's possibilities are the potential set of a two-valued process on the claims
+exactly where it counts no listed claim or two. -/
+theorem potential_set_iff_counted {K C : Type} [DecidableEq C] (S : ParitySystem K C)
+    (distinct : Distinct S.claims) (k : K) (c₀ : C) :
+    (∃ (A : Type) (P : Process C A) (w : C → A → Bool),
+      ∀ v, S.support k v ↔ Potential parityGroup P w v) ↔
+      (countedClaims S k = 0 ∨ countedClaims S k = 2) :=
+  ⟨fun ⟨A, P, w, same⟩ => (readings_iff_counted.{0, 0} S distinct k).mp
+     ⟨C, A, P, w, fun c => c, fun v => (same v).trans
+       ⟨fun pot => ⟨v, pot, fun _ => rfl⟩,
+        fun ⟨_, pot, e⟩ x a y st =>
+          (e y).trans ((pot x a y st).trans (congrArg (addParity · (w x a)) (e x).symm))⟩⟩,
+   fun counted => counted.elim
+     (fun zero =>
+       have none : ∀ v, S.value k v = false := fun v =>
+         oddOver_false (l := S.claims) fun c mem =>
+           congrArg (· && v c) (uncounted_of_total_zero (q := S.counts k) zero c mem)
+       match ho : S.odd k with
+       | false => ⟨PUnit, ⟨fun _ _ _ => False⟩, fun _ _ => false, fun v =>
+           ⟨fun _ _ _ _ f => f.elim, fun _ => (none v).trans ho.symm⟩⟩
+       | true => match no_potential_of_point c₀ with
+         | ⟨A, P, w, nopot⟩ => ⟨A, P, w, fun v =>
+             ⟨fun hv => Bool.noConfusion ((none v).symm.trans (Eq.trans hv ho)),
+              fun pot => absurd pot (nopot v)⟩⟩)
+     (fun two => match two_of_total (q := S.counts k) two with
+       | ⟨c₁, c₂, _, _, formula⟩ =>
+         ⟨PUnit, ⟨fun x _ y => x = c₁ ∧ y = c₂⟩, fun _ _ => S.odd k, fun v =>
+           ⟨fun hv x _ y ⟨ex, ey⟩ => by
+              subst ex; subst ey
+              exact (solve_right _ _ _).mp ((formula v).symm.trans hv),
+            fun pot => (formula v).trans ((solve_right (v c₁) (v c₂) (S.odd k)).mpr
+              (pot c₁ PUnit.unit c₂ ⟨rfl, rfl⟩))⟩⟩)⟩
+
+/-- One claim listed four times, counted at each listing, with even parity required. -/
+def fourfold : ParitySystem Unit Unit := ⟨[(), (), (), ()], fun _ _ => true, fun _ => false⟩
+
+theorem addParity_four : ∀ b : Bool,
+    addParity b (addParity b (addParity b (addParity b false))) = false := by decide
+
+/-- **`readings_iff_counted` needs the claims listed without repetition.** In `fourfold` the
+context counts four listings of one claim, yet its possibilities are every assignment, the
+readings of the potentials of a process with no steps. -/
+theorem readings_need_distinct :
+    ¬ Distinct fourfold.claims ∧ countedClaims fourfold () = 4 ∧
+    ∃ (C' : Type) (A : Type) (P : Process C' A) (w : C' → A → Bool) (ι : Unit → C'),
+      ∀ v, fourfold.support () v ↔ ∃ φ, Potential parityGroup P w φ ∧ ∀ c, v c = φ (ι c) :=
+  ⟨fun ⟨fresh, _⟩ => fresh (.head _), rfl,
+   ⟨Unit, Unit, ⟨fun _ _ _ => False⟩, fun _ _ => false, fun c => c, fun v =>
+     ⟨fun _ => ⟨v, fun _ _ _ f => f.elim, fun _ => rfl⟩, fun _ => addParity_four (v ())⟩⟩⟩
+
+namespace MerminPeres
+
+open Square
+
+/-- Each line of the square counts three cells, an odd number. -/
+theorem line_counts_odd : ∀ l : Line, oddOver cells (counts l) = true
+  | .row ⟨0, _⟩ => rfl
+  | .row ⟨1, _⟩ => rfl
+  | .row ⟨2, _⟩ => rfl
+  | .row ⟨_ + 3, lt⟩ => (not_beyond lt).elim
+  | .column ⟨0, _⟩ => rfl
+  | .column ⟨1, _⟩ => rfl
+  | .column ⟨2, _⟩ => rfl
+  | .column ⟨_ + 3, lt⟩ => (not_beyond lt).elim
+
+/-- **No line of the Mermin–Peres square is a cycle of edges, hidden configurations allowed.** For
+every line, no process with weights in the two-element group, on any configurations `C'` read
+through any map `ι` from the cells, has as its potentials' readings exactly the line's
+possibilities: the case of `oddCount_not_readings` at the square's parity system, each line
+counting three cells. It rests on flipping alone: the readings of potentials are closed under
+flipping every value, and a constraint on three cells is not; nothing else about the square is
+used. The whole square is not outside the potential form in this sense: its set of
+global assignments is empty (`Square.noGlobal`), and the empty set is the potential set of one
+step of weight `true` from a configuration to itself. -/
+theorem line_not_edges (l : Line) :
+    ¬ ∃ (C' : Type u) (A : Type v) (P : Process C' A) (w : C' → A → Bool) (ι : Cell → C'),
+      ∀ v, support l v ↔ ∃ φ, Potential parityGroup P w φ ∧ ∀ c, v c = φ (ι c) :=
+  fun ⟨C', A, P, w, ι, same⟩ =>
+    oddCount_not_readings paritySystem (line_counts_odd l)
+      ⟨C', A, P, w, ι, fun v => (support_iff l v).trans (same v)⟩
+
+/-- **The first row of the Mermin–Peres square is not a cycle of edges.** No process on the cells
+with weights in the two-element group has as its potentials exactly the assignments within the
+first row's possibilities: the case of `line_not_edges` at the first row, with the cells as the
+configurations. -/
+theorem row_not_edges :
+    ¬ ∃ (A : Type) (P : Process Cell A) (w : Cell → A → Bool),
+      ∀ v, Potential parityGroup P w v ↔ support (.row i0) v :=
+  fun ⟨A, P, w, same⟩ =>
+    line_not_edges (.row i0) ⟨Cell, A, P, w, fun c => c, fun v =>
+      ⟨fun hv => ⟨v, (same v).mpr hv, fun _ => rfl⟩,
+       fun ⟨φ, pot, e⟩ => Square.local_ (.row i0) φ v (fun c _ => (e c).symm) ((same φ).mp pot)⟩⟩
+
+end MerminPeres
+
+/-! ## 4. Walls: each premise of the course and cycle bounds, of `conserving_of_two_way`, of
+`Conserving.same_net` and of (c) is needed -/
+
+namespace Walls
+
+/-! ### Commutativity of the addition, in `Storage.course` and `Conserving.course` -/
+
+theorem append_nil' : ∀ l : List Bool, l ++ [] = l
+  | [] => rfl
+  | a :: l => congrArg (a :: ·) (append_nil' l)
+
+theorem append_assoc' : ∀ a b c : List Bool, (a ++ b) ++ c = a ++ (b ++ c)
+  | [], _, _ => rfl
+  | x :: a, b, c => congrArg (x :: ·) (append_assoc' a b c)
+
+/-- Lists of `Bool` under concatenation, ordered by equality: an associative scale whose addition
+does not commute. -/
+def listScale : OrderedScale (List Bool) where
+  zero := []
+  add := fun a b => a ++ b
+  le := fun a b => a = b
+  le_refl := fun _ => rfl
+  le_trans := fun h₁ h₂ => h₁.trans h₂
+  zero_add := fun _ => rfl
+  add_zero := append_nil'
+  add_le_add := fun h₁ h₂ => congr (congrArg (fun x y => x ++ y) h₁) h₂
+
+/-- Two steps, `0 → 1` and `1 → 2`. -/
+inductive LineStep : Nat → Unit → Nat → Prop
+  | first : LineStep 0 () 1
+  | second : LineStep 1 () 2
+
+def lineProcess : Process Nat Unit := ⟨LineStep⟩
+
+def lineGive : Nat → Unit → List Bool
+  | 0, _ => [false]
+  | _, _ => []
+
+def lineTake : Nat → Unit → List Bool
+  | 0, _ => [true, false]
+  | _, _ => [true]
+
+def lineStore : Nat → List Bool
+  | 0 => []
+  | 1 => [true]
+  | _ => [true, true]
+
+/-- The second entry of a list. -/
+def second : List Bool → Bool
+  | [] => false
+  | [_] => false
+  | _ :: b :: _ => b
+
+/-- **`Storage.course` and `Conserving.course` need the addition to commute.** Over `listScale`,
+whose addition is associative, `lineStore` is conserving and so a storage across both steps, yet
+the course `0 → 1 → 2`, which gives `[false]` and takes `[true, false, true]`, breaks the course
+bound: `[true, true] ++ [false]` is not `[] ++ [true, false, true]`. So the commutativity in
+`AddLaws` is needed, and it fails here. -/
+theorem course_needs_commuting :
+    (∀ a b c, listScale.add (listScale.add a b) c = listScale.add a (listScale.add b c)) ∧
+    Conserving listScale lineProcess lineGive lineTake lineStore ∧
+    Storage listScale lineProcess lineGive lineTake lineStore ∧
+    Course listScale lineProcess lineGive lineTake 0 2 [false] [true, false, true] ∧
+    ¬ listScale.le (listScale.add (lineStore 2) [false])
+      (listScale.add (lineStore 0) [true, false, true]) ∧
+    ¬ AddLaws listScale :=
+  have cons : Conserving listScale lineProcess lineGive lineTake lineStore :=
+    fun _ _ _ st => match st with
+      | .first => rfl
+      | .second => rfl
+  have storage : Storage listScale lineProcess lineGive lineTake lineStore := cons
+  have course : Course listScale lineProcess lineGive lineTake 0 2 [false] [true, false, true] :=
+    .cons LineStep.first (.cons LineStep.second (.nil 2))
+  have broken : ¬ listScale.le (listScale.add (lineStore 2) [false])
+      (listScale.add (lineStore 0) [true, false, true]) :=
+    fun h => Bool.noConfusion (congrArg second h : true = false)
+  ⟨append_assoc', cons, storage, course, broken,
+   fun laws => broken (Storage.course laws storage course)⟩
+
+/-! ### Commutativity of the addition, in `Storage.cycle`, `no_storage_of_gaining_cycle` and
+`Conserving.same_net` -/
+
+/-- A list with one more value at its end is not empty. -/
+theorem append_singleton_ne_nil : ∀ (l : List Bool) (x : Bool), l ++ [x] ≠ []
+  | [], x, h => List.cons_ne_nil x [] h
+  | y :: l, x, h => List.cons_ne_nil y (l ++ [x]) h
+
+/-- A list joined in front of another gives that other only where it is empty. -/
+theorem append_self_eq : ∀ (c l : List Bool), l ++ c = c → l = []
+  | [], l, h => (append_nil' l).symm.trans h
+  | _ :: _, [], _ => rfl
+  | x :: c', _ :: l', h =>
+    absurd (append_self_eq c' (l' ++ [x]) ((append_assoc' l' [x] c').trans (List.cons.inj h).2))
+      (append_singleton_ne_nil l' x)
+
+/-- Lists cancel on the right. -/
+theorem append_right_cancel : ∀ (a b c : List Bool), a ++ c = b ++ c → a = b
+  | [], [], _, _ => rfl
+  | [], y :: b', c, h => absurd (append_self_eq c (y :: b') h.symm) (List.cons_ne_nil y b')
+  | x :: a', [], c, h => absurd (append_self_eq c (x :: a') h) (List.cons_ne_nil x a')
+  | _ :: a', _ :: b', c, h => match List.cons.inj h with
+    | ⟨e₁, e₂⟩ => congr (congrArg List.cons e₁) (append_right_cancel a' b' c e₂)
+
+/-- `listScale` cancels on the right. -/
+theorem listScale_rightCancellative : RightCancellative listScale :=
+  fun {a b c} h => append_right_cancel a b c h
+
+/-- Two configurations, with one step each way. -/
+inductive SwapStep : Bool → Unit → Bool → Prop
+  | there : SwapStep false () true
+  | back : SwapStep true () false
+
+def swapProcess : Process Bool Unit := ⟨SwapStep⟩
+
+def swapGive : Bool → Unit → List Bool
+  | false, _ => [false]
+  | true, _ => [true]
+
+def swapTake : Bool → Unit → List Bool
+  | false, _ => [true, false]
+  | true, _ => []
+
+def swapStore : Bool → List Bool
+  | false => []
+  | true => [true]
+
+/-- **`Storage.cycle`, `no_storage_of_gaining_cycle` and `Conserving.same_net` need the addition to
+commute.** Over `listScale`, whose addition is associative and cancels on the right and whose
+order (equality) is antisymmetric, `swapStore` is conserving and so a storage across the two
+steps of `swapProcess`, yet the course `false → true → false` gives `[false, true]` and takes
+`[true, false]`: the cycle bound fails, so does the conclusion of `no_storage_of_gaining_cycle`,
+and that course and the empty one carry different nets. So the commutativity in `AddLaws` is
+needed there too, and it fails here. -/
+theorem cycle_needs_commuting :
+    (∀ a b c, listScale.add (listScale.add a b) c = listScale.add a (listScale.add b c)) ∧
+    RightCancellative listScale ∧ Antisymmetric listScale ∧
+    Conserving listScale swapProcess swapGive swapTake swapStore ∧
+    Storage listScale swapProcess swapGive swapTake swapStore ∧
+    Course listScale swapProcess swapGive swapTake false false [false, true] [true, false] ∧
+    ¬ listScale.le [false, true] [true, false] ∧
+    listScale.add [false, true] listScale.zero ≠ listScale.add listScale.zero [true, false] ∧
+    ¬ AddLaws listScale :=
+  have cons : Conserving listScale swapProcess swapGive swapTake swapStore :=
+    fun _ _ _ st => match st with
+      | .there => rfl
+      | .back => rfl
+  have storage : Storage listScale swapProcess swapGive swapTake swapStore := cons
+  have around : Course listScale swapProcess swapGive swapTake false false [false, true]
+      [true, false] :=
+    .cons SwapStep.there (.cons SwapStep.back (.nil false))
+  have gains : ¬ listScale.le [false, true] [true, false] :=
+    fun h => Bool.noConfusion (congrArg second h : true = false)
+  ⟨append_assoc', listScale_rightCancellative, fun h _ => h, cons, storage, around, gains,
+   fun h => Bool.noConfusion (congrArg second h : true = false),
+   fun laws => gains (Storage.cycle laws listScale_rightCancellative storage around)⟩
+
+/-! ### Associativity of the addition, in the course and cycle bounds and `Conserving.same_net` -/
+
+/-- Six values. -/
+inductive Six
+  | o | a | b | c | d | e
+
+/-- A commutative loop of order six with identity `o`: each row of the table holds each value
+once. -/
+def sixAdd : Six → Six → Six
+  | .o, .o => .o  | .o, .a => .a  | .o, .b => .b  | .o, .c => .c  | .o, .d => .d  | .o, .e => .e
+  | .a, .o => .a  | .a, .a => .o  | .a, .b => .c  | .a, .c => .b  | .a, .d => .e  | .a, .e => .d
+  | .b, .o => .b  | .b, .a => .c  | .b, .b => .d  | .b, .c => .e  | .b, .d => .o  | .b, .e => .a
+  | .c, .o => .c  | .c, .a => .b  | .c, .b => .e  | .c, .c => .d  | .c, .d => .a  | .c, .e => .o
+  | .d, .o => .d  | .d, .a => .e  | .d, .b => .o  | .d, .c => .a  | .d, .d => .c  | .d, .e => .b
+  | .e, .o => .e  | .e, .a => .d  | .e, .b => .a  | .e, .c => .o  | .e, .d => .b  | .e, .e => .c
+
+/-- What added to `y` gives `r`. -/
+def sixSub : Six → Six → Six
+  | .o, .o => .o  | .o, .a => .a  | .o, .b => .d  | .o, .c => .e  | .o, .d => .b  | .o, .e => .c
+  | .a, .o => .a  | .a, .a => .o  | .a, .b => .e  | .a, .c => .d  | .a, .d => .c  | .a, .e => .b
+  | .b, .o => .b  | .b, .a => .c  | .b, .b => .o  | .b, .c => .a  | .b, .d => .e  | .b, .e => .d
+  | .c, .o => .c  | .c, .a => .b  | .c, .b => .a  | .c, .c => .o  | .c, .d => .d  | .c, .e => .e
+  | .d, .o => .d  | .d, .a => .e  | .d, .b => .b  | .d, .c => .c  | .d, .d => .o  | .d, .e => .a
+  | .e, .o => .e  | .e, .a => .d  | .e, .b => .c  | .e, .c => .b  | .e, .d => .a  | .e, .e => .o
+
+theorem sixAdd_comm : ∀ x y : Six, sixAdd x y = sixAdd y x := by
+  intro x y; cases x <;> cases y <;> rfl
+
+theorem sixSub_add : ∀ x y : Six, sixSub (sixAdd x y) y = x := by
+  intro x y; cases x <;> cases y <;> rfl
+
+theorem o_sixAdd : ∀ x : Six, sixAdd .o x = x := by
+  intro x; cases x <;> rfl
+
+theorem sixAdd_o : ∀ x : Six, sixAdd x .o = x := by
+  intro x; cases x <;> rfl
+
+/-- The loop as an ordered scale, ordered by equality. -/
+def sixScale : OrderedScale Six where
+  zero := .o
+  add := sixAdd
+  le := fun x y => x = y
+  le_refl := fun _ => rfl
+  le_trans := fun h₁ h₂ => h₁.trans h₂
+  zero_add := o_sixAdd
+  add_zero := sixAdd_o
+  add_le_add := fun h₁ h₂ => congr (congrArg sixAdd h₁) h₂
+
+/-- The loop cancels on the right, by `sixSub`. -/
+theorem sixScale_rightCancellative : RightCancellative sixScale :=
+  fun {x y z} h =>
+    (sixSub_add x z).symm.trans ((congrArg (fun r => sixSub r z) h).trans (sixSub_add y z))
+
+def sixGive : Bool → Unit → Six
+  | false, _ => .b
+  | true, _ => .o
+
+def sixTake : Bool → Unit → Six
+  | _, _ => .d
+
+def sixStore : Bool → Six
+  | false => .o
+  | true => .b
+
+/-- **Associativity is needed** in `Storage.course`, `Conserving.course`, `Storage.cycle`,
+`no_storage_of_gaining_cycle` and `Conserving.same_net`. Over `sixScale`, whose addition is
+commutative and cancels on the right and whose order (equality) is antisymmetric, but where
+`(b + b) + d = c` and `b + (b + d) = b`, `sixStore` is conserving and so a storage across the two
+steps of `swapProcess`, yet the course `false → true → false` gives `b` and takes `c`: the course
+bound at its ends, the cycle bound and the conclusion of `no_storage_of_gaining_cycle` fail, and
+that course and the empty one carry different nets. -/
+theorem assoc_needed :
+    (∀ x y, sixScale.add x y = sixScale.add y x) ∧ RightCancellative sixScale ∧
+    Antisymmetric sixScale ∧
+    Conserving sixScale swapProcess sixGive sixTake sixStore ∧
+    Storage sixScale swapProcess sixGive sixTake sixStore ∧
+    Course sixScale swapProcess sixGive sixTake false false .b .c ∧
+    ¬ sixScale.le (sixScale.add (sixStore false) .b) (sixScale.add (sixStore false) .c) ∧
+    ¬ sixScale.le .b .c ∧
+    sixScale.add .b sixScale.zero ≠ sixScale.add sixScale.zero .c ∧
+    sixScale.add (sixScale.add .b .b) .d ≠ sixScale.add .b (sixScale.add .b .d) ∧
+    ¬ ∀ x y z, sixScale.add (sixScale.add x y) z = sixScale.add x (sixScale.add y z) :=
+  have cons : Conserving sixScale swapProcess sixGive sixTake sixStore :=
+    fun _ _ _ st => match st with
+      | .there => rfl
+      | .back => rfl
+  have storage : Storage sixScale swapProcess sixGive sixTake sixStore := cons
+  have around : Course sixScale swapProcess sixGive sixTake false false .b .c :=
+    .cons SwapStep.there (.cons SwapStep.back (.nil false))
+  have gains : ¬ sixScale.le .b .c := fun h => Six.noConfusion (h : Six.b = Six.c)
+  ⟨sixAdd_comm, sixScale_rightCancellative, fun h _ => h, cons, storage, around,
+   fun h => Six.noConfusion (h : Six.b = Six.c), gains,
+   fun h => Six.noConfusion (h : Six.b = Six.c),
+   fun h => Six.noConfusion (h : Six.c = Six.b),
+   fun assoc => gains (Storage.cycle ⟨assoc, sixAdd_comm⟩ sixScale_rightCancellative storage around)⟩
+
+/-! ### Cancellation, in `Storage.cycle`, `no_storage_of_gaining_cycle` and `Conserving.same_net` -/
+
+theorem or_assoc' : ∀ a b c : Bool, ((a || b) || c) = (a || (b || c)) := by decide
+theorem or_comm' : ∀ a b : Bool, (a || b) = (b || a) := by decide
+theorem or_false' : ∀ a : Bool, (a || false) = a := by decide
+theorem or_mono : ∀ a b c d : Bool, (a = true → b = true) → (c = true → d = true) →
+    (a || c) = true → (b || d) = true := by decide
+theorem imp_antisymm : ∀ a b : Bool, (a = true → b = true) → (b = true → a = true) → a = b := by
+  decide
+
+/-- Booleans under `or`, ordered by implication: the max-plus scale on `{0, 1}`. Its addition is
+associative and commutative and its order antisymmetric; it does not cancel. -/
+def orScale : OrderedScale Bool where
+  zero := false
+  add := fun a b => a || b
+  le := fun a b => a = true → b = true
+  le_refl := fun _ h => h
+  le_trans := fun h₁ h₂ h => h₂ (h₁ h)
+  zero_add := fun _ => rfl
+  add_zero := or_false'
+  add_le_add := fun {a b c d} => or_mono a b c d
+
+/-- One configuration with one step to itself. -/
+def loop : Process Unit Unit := ⟨fun _ _ _ => True⟩
+
+/-- **`Storage.cycle`, `no_storage_of_gaining_cycle` and `Conserving.same_net` need
+cancellation.** Over `orScale`, whose addition is associative and commutative and whose order is
+antisymmetric, the step that gives `true` and takes `false` has the storage (indeed the
+conserving storage) `true`, yet the course around it gives `true` and takes `false`, and
+`true` is not within `false`; and that course and the empty one, between the same ends, carry
+different nets. So right cancellation fails here, and it is needed. -/
+theorem cancellation_needed :
+    AddLaws orScale ∧ Antisymmetric orScale ∧
+    Conserving orScale loop (fun _ _ => true) (fun _ _ => false) (fun _ => true) ∧
+    Storage orScale loop (fun _ _ => true) (fun _ _ => false) (fun _ => true) ∧
+    Course orScale loop (fun _ _ => true) (fun _ _ => false) () () true false ∧
+    Course orScale loop (fun _ _ => true) (fun _ _ => false) () () false false ∧
+    ¬ orScale.le true false ∧ orScale.add true false ≠ orScale.add false false ∧
+    ¬ RightCancellative orScale :=
+  have laws : AddLaws orScale := ⟨or_assoc', or_comm'⟩
+  have storage : Storage orScale loop (fun _ _ => true) (fun _ _ => false) (fun _ => true) :=
+    fun _ _ _ _ h => h
+  have around : Course orScale loop (fun _ _ => true) (fun _ _ => false) () () true false :=
+    .cons (a := ()) trivial (.nil ())
+  have gains : ¬ orScale.le true false := fun h => Bool.noConfusion (h rfl)
+  ⟨laws, fun {a b} => imp_antisymm a b, fun _ _ _ _ => rfl, storage, around, .nil (),
+   gains, fun h => Bool.noConfusion h,
+   fun cancel => gains (storage.cycle laws cancel around)⟩
+
+/-! ### Antisymmetry, in `conserving_of_two_way` and `Conserving.same_net` -/
+
+/-- Booleans under `or`, with every value within every other: addition associative and
+commutative, cancellation trivial, order not antisymmetric. -/
+def looseScale : OrderedScale Bool where
+  zero := false
+  add := fun a b => a || b
+  le := fun _ _ => True
+  le_refl := fun _ => trivial
+  le_trans := fun _ _ => trivial
+  zero_add := fun _ => rfl
+  add_zero := or_false'
+  add_le_add := fun _ _ => trivial
+
+/-- **`conserving_of_two_way` and `Conserving.same_net` need antisymmetry.** Over `looseScale`,
+where every value is within every other, `false` is a storage both ways across the step that gives
+`true` and takes `false`, and is not conserving; and under the conserving storage `true`, the
+course around the step and the empty course carry different nets, though addition is associative
+and commutative and cancels (trivially). -/
+theorem antisymmetry_needed :
+    AddLaws looseScale ∧ RightCancellative looseScale ∧ (∀ a b, looseScale.le a b) ∧
+    ¬ Conserving looseScale loop (fun _ _ => true) (fun _ _ => false) (fun _ => false) ∧
+    Conserving looseScale loop (fun _ _ => true) (fun _ _ => false) (fun _ => true) ∧
+    Course looseScale loop (fun _ _ => true) (fun _ _ => false) () () true false ∧
+    Course looseScale loop (fun _ _ => true) (fun _ _ => false) () () false false ∧
+    looseScale.add true false ≠ looseScale.add false false ∧
+    ¬ Antisymmetric looseScale :=
+  have notCons : ¬ Conserving looseScale loop (fun _ _ => true) (fun _ _ => false) (fun _ => false) :=
+    fun h => Bool.noConfusion (h () () () trivial)
+  ⟨⟨or_assoc', or_comm'⟩, fun _ => trivial, fun _ _ => trivial, notCons, fun _ _ _ _ => rfl,
+   .cons (a := ()) trivial (.nil ()), .nil (), fun h => Bool.noConfusion h,
+   fun anti => notCons (conserving_of_two_way anti (fun _ _ _ _ => trivial)
+     (fun _ _ _ _ => trivial))⟩
+
+/-! ### Reverse steps, in `agree_iff_loops_trivial` and `potential_iff_loops_trivial` -/
+
+/-- From `false` to `true`, one step for each weight; nothing enters `false`. -/
+def fork : Process Bool Bool := ⟨fun x _ y => x = false ∧ y = true⟩
+
+/-- A step's weight is its label. -/
+def forkWeight : Bool → Bool → Bool := fun _ a => a
+
+theorem fork_step (a : Bool) : fork.step false a true := ⟨rfl, rfl⟩
+
+/-- A course from `true` stays at `true`. -/
+theorem fork_stays : ∀ {y z g : Bool},
+    WCourse parityGroup fork forkWeight y z g → y = true → z = true
+  | _, _, _, .nil _, ey => ey
+  | _, _, _, .cons ⟨ex, _⟩ _, ey => Bool.noConfusion (ex.symm.trans ey)
+
+/-- The only closed course at `false` is the empty one. -/
+theorem fork_loops_trivial : ∀ g : Bool,
+    WCourse parityGroup fork forkWeight false false g → g = false
+  | _, .nil _ => rfl
+  | _, .cons ⟨_, ey⟩ rest => Bool.noConfusion (fork_stays rest ey)
+
+/-- **(c) needs reverse steps.** In `fork`, every closed course at `false` has product `false`,
+yet the two courses from `false` to `true` have products `false` and `true`; and the products
+chosen along the empty course and the step of weight `true` (`ψ x = x`) are not a potential. So
+`agree_iff_loops_trivial` and `potential_iff_loops_trivial` fail without `Reversible`, which
+`fork` does not meet. -/
+theorem reverse_needed :
+    (∀ g, WCourse parityGroup fork forkWeight false false g → g = false) ∧
+    WCourse parityGroup fork forkWeight false true false ∧
+    WCourse parityGroup fork forkWeight false true true ∧
+    ¬ Potential parityGroup fork forkWeight (fun x => x) ∧
+    ¬ Reversible parityGroup fork forkWeight :=
+  have c₀ : WCourse parityGroup fork forkWeight false true false :=
+    WCourse.cons (fork_step false) (.nil true)
+  have c₁ : WCourse parityGroup fork forkWeight false true true :=
+    WCourse.cons (fork_step true) (.nil true)
+  ⟨fork_loops_trivial, c₀, c₁,
+   fun pot => Bool.noConfusion (pot false false true (fork_step false)),
+   fun rev => Bool.noConfusion
+     ((agree_iff_loops_trivial rev false).mpr fork_loops_trivial true false true c₀ c₁)⟩
+
+/-! ### A finite configuration space is not enough for a converse of the cycle bound -/
+
+/-- From `false` to `true`, one step for each natural number. -/
+def ladder : Process Bool Nat := ⟨fun x _ y => x = false ∧ y = true⟩
+
+theorem ladder_stays : ∀ {y z : Bool} {g t : Nat},
+    Course natOrderedScale ladder (fun _ n => n) (fun _ _ => 0) y z g t → y = true → z = true
+  | _, _, _, _, .nil _, ey => ey
+  | _, _, _, _, .cons ⟨ex, _⟩ _, ey => Bool.noConfusion (ex.symm.trans ey)
+
+/-- **No gaining cycle does not give a storage, even on two configurations.** On `Bool` with one
+step from `false` to `true` for each `n`, giving `n` and taking nothing, every course returning
+to its start gives and takes nothing, yet no storage exists: it would need `φ true + n ≤ φ false`
+for every `n`. So a converse of `no_storage_of_gaining_cycle` needs a premise beyond finitely
+many configurations, such as a bound on what the parallel steps between two configurations give
+(for example finitely many actions); a proof by cycle removal would want a length on courses,
+which `Course` does not carry (argued, not shown). -/
+theorem finite_states_not_enough :
+    (∀ x g t, Course natOrderedScale ladder (fun _ n => n) (fun _ _ => 0) x x g t →
+      g = 0 ∧ t = 0) ∧
+    ¬ ∃ φ : Bool → Nat, Storage natOrderedScale ladder (fun _ n => n) (fun _ _ => 0) φ :=
+  ⟨fun _ _ _ c => match c with
+    | .nil _ => ⟨rfl, rfl⟩
+    | .cons ⟨ex, ey⟩ rest => Bool.noConfusion (ex.symm.trans (ladder_stays rest ey)),
+   fun ⟨φ, h⟩ =>
+    have step : φ true + (φ false + 1) ≤ φ false + 0 := h false (φ false + 1) true ⟨rfl, rfl⟩
+    Nat.not_succ_le_self (φ false) (Nat.le_trans (Nat.le_add_left (φ false + 1) (φ true)) step)⟩
+
+end Walls
+
+end Becoming.WeightedCourses

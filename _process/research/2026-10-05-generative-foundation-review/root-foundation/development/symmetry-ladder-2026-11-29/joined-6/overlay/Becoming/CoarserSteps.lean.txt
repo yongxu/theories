@@ -1,0 +1,396 @@
+import Becoming.SymmetryLadder
+
+/-!
+# Coarser steps of a determined law: what every scale erases (row SY, stages 4 and 1)
+
+AI-written draft, 29 November 2026. Not landed; nothing here is counted on any front.
+
+A determined law `T : S → S` read at a coarser scale takes `k` of its steps as one
+(`coarser T k`, the orbit of `T` at `k`). Two configurations are erased by a law (`Erased`) where
+some number of its steps brings them to one configuration.
+
+* **Every coarser step erases the same pairs.** For `k ≥ 1`, `coarser T k` erases exactly the
+  pairs `T` erases (`erased_coarser_iff`); the way back calls `Law.merged_stays` at the `n`-fold
+  law, `n` the number of steps that merged the pair. At `k = 0` it fails: the `0`-fold step is the
+  identity and erases nothing, while the merge `SymmetryLadder.Merge3.law` erases `a` and `b`
+  (`coarser_zero_wall`).
+* **Conserved readings only grow.** A reading conserved by `T` is conserved by every coarser step
+  (`conserved_coarser`), and the inclusion can be strict: at `k = 3` the three-cycle
+  `SymmetryLadder.Cycle3.law` becomes the identity, which conserves every reading, while the
+  identity reading is not conserved by the law itself (`cycle3_strict`).
+* **A reading conserved by a law reads erased pairs alike** (`conserved_reads_erased_alike`). The
+  converse fails at the law's own scale: the three-cycle erases no two distinct configurations and
+  conserves only constant readings (`cycle3_wall`).
+* **At an idempotent scale the converse holds.** Where `k ≥ 1` and the `k`-fold step taken twice
+  lands where it lands once (`IdempotentScale`), two configurations are erased exactly where that
+  step sends them to one configuration (`erased_iff_idem`), and that step, read as a reading, is
+  conserved by itself (`idem_conserved_self`, the field of `IdempotentScale` unfolded). So two
+  configurations are erased exactly where every reading conserved at that scale, into any space,
+  reads them alike (`erased_iff_all_conserved`), and a difference survives every coarser step
+  exactly where some reading conserved at that scale tells it apart (`survives_iff_told_apart`);
+  the step itself is always such a reading. This is
+  `OperationRoles.merged_iff_all_invariant_readings` (`L/deeper/OperationRoles.lean`, off the
+  build) at the idempotent map `coarser T k`, joined to `Erased`; it is not a new join.
+* **When an idempotent scale exists.** Exactly where some number `N` of steps and some `K ≥ 1`
+  have `N + K` steps land where `N` steps land, at every configuration (`idempotent_scale_iff`):
+  a uniform pre-period and a uniform period. A list holding every configuration `N` steps on is
+  enough (`idempotent_scale_of_image_list`), so an infinite space carried into a finite set after
+  `N` steps has one; a list holding every configuration is the case `N = 0`
+  (`idempotent_scale_of_list`), the idempotent power of an element of a finite semigroup
+  (ProofWiki, "Element has Idempotent Power in Finite Semigroup"; review/LITERATURE.md S14), here
+  at the monoid of the iterates of `T`. Some finiteness is needed: the successor on the natural
+  numbers has no idempotent scale (`succ_no_idempotent_scale`). Each orbit's period is the
+  landed lasso theorem `Learning.lasso_of_held` (the pigeonhole `revisits_within` inside it) at
+  the orbit from step `N` (`period_of_image_list`), a common period is built along the list
+  (`common_period`), and whole periods are `Identification.periodic_whole` (`periodic_mul`).
+  `orbit_lasso_of_list` is `Learning.lasso_of_held`, which needs only the orbit held, with the
+  lasso's start raised to the list's length. The bounded count of states this gives is landed
+  too: `Law.statesBelow_held` (`Identification`), at a list holding every configuration, gives
+  `StatesBelow (fun n => o (Law.orbit T x n)) l.length` for every orbit and every reading `o`.
+* **Stage 1 test.** `Law.Commutes.pairs_lumped` and `Law.Commutes.pairs_goAlike` are proved again
+  by calling `SymmetryLadder.fibreConsistent_of_symmetry` with the family of the powers of the
+  map (`pairs_lumped_by_symmetry`, `pairs_goAlike_by_symmetry`), under exactly their premises.
+  Both new proofs are longer than the existing ones. `Law.Commutes.keeps_fixed` and
+  `Relabel.Equivariant.tied` were not obtained this way; see the report of the lane.
+-/
+
+namespace Becoming.CoarserSteps
+
+open Becoming
+open Becoming.SymmetryLadder
+
+universe u v
+
+variable {S : Type u}
+
+/-! ## The coarser step and what it erases -/
+
+/-- The `k`-fold step of a determined law: `k` of its steps read as one. -/
+def coarser (T : S → S) (k : Nat) : S → S := fun x => Law.orbit T x k
+
+/-- `x` and `y` are erased by `T`: some number of steps of `T` brings them to one
+configuration. -/
+def Erased (T : S → S) (x y : S) : Prop := ∃ n, Law.orbit T x n = Law.orbit T y n
+
+/-- `n` steps of the `k`-fold step are `k * n` steps of the law. -/
+theorem orbit_coarser (T : S → S) (k : Nat) (x : S) :
+    ∀ n, Law.orbit (coarser T k) x n = Law.orbit T x (k * n)
+  | 0 => rfl
+  | n + 1 => (congrArg (fun z => Law.orbit T z k) (orbit_coarser T k x n)).trans
+      (Law.orbit_add T x (k * n) k).symm
+
+/-- **Every coarser step erases exactly the pairs the law erases**, for `k ≥ 1`. The way from
+the law to the coarser step is `Law.merged_stays` at the `n`-fold law, where `n` steps merged the
+pair. -/
+theorem erased_coarser_iff {T : S → S} {k : Nat} (pos : 1 ≤ k) {x y : S} :
+    Erased (coarser T k) x y ↔ Erased T x y :=
+  ⟨fun ⟨n, same⟩ =>
+     ⟨k * n, (orbit_coarser T k x n).symm.trans (same.trans (orbit_coarser T k y n))⟩,
+   fun ⟨n, same⟩ => match k, pos with
+    | 0, le => absurd le (Nat.not_succ_le_zero 0)
+    | j + 1, _ =>
+      have later : Law.orbit T x (n * (j + 1)) = Law.orbit T y (n * (j + 1)) :=
+        (orbit_coarser T n x (j + 1)).symm.trans
+          ((Law.merged_stays (next := coarser T n) same j).trans (orbit_coarser T n y (j + 1)))
+      ⟨n, (orbit_coarser T (j + 1) x n).trans
+        ((congrArg (Law.orbit T x) (Nat.mul_comm (j + 1) n)).trans
+          (later.trans ((congrArg (Law.orbit T y) (Nat.mul_comm (j + 1) n)).symm.trans
+            (orbit_coarser T (j + 1) y n).symm)))⟩⟩
+
+/-- The `0`-fold step is the identity at every number of its steps. -/
+theorem orbit_coarser_zero (T : S → S) (x : S) (n : Nat) : Law.orbit (coarser T 0) x n = x :=
+  (orbit_coarser T 0 x n).trans (congrArg (Law.orbit T x) (Nat.zero_mul n))
+
+/-- **The premise `1 ≤ k` of `erased_coarser_iff` is needed.** The merge erases `a` and `b`; its
+`0`-fold step, the identity, does not. -/
+theorem coarser_zero_wall :
+    Erased Merge3.law Three.a Three.b ∧ ¬ Erased (coarser Merge3.law 0) Three.a Three.b :=
+  ⟨⟨1, rfl⟩, fun ⟨n, same⟩ => Three.noConfusion
+    ((orbit_coarser_zero Merge3.law Three.a n).symm.trans
+      (same.trans (orbit_coarser_zero Merge3.law Three.b n)))⟩
+
+/-! ## Conserved readings at coarser steps -/
+
+/-- **A reading conserved by a law is conserved by every coarser step.** -/
+theorem conserved_coarser {Q : Type v} {T : S → S} {q : S → Q} (cons : Conserved T q) :
+    ∀ k, Conserved (coarser T k) q
+  | 0 => fun _ => rfl
+  | k + 1 => fun x => (cons (Law.orbit T x k)).trans (conserved_coarser cons k x)
+
+/-- **The inclusion can be strict.** Three steps of the three-cycle are the identity, so they
+conserve every reading; the identity reading is not conserved by the three-cycle itself. -/
+theorem cycle3_strict :
+    (∀ x, coarser Cycle3.law 3 x = x) ∧
+    (∀ (Q : Type) (q : Three → Q), Conserved (coarser Cycle3.law 3) q) ∧
+    ¬ Conserved Cycle3.law (fun x : Three => x) :=
+  have back : ∀ x, coarser Cycle3.law 3 x = x := fun x => by cases x <;> rfl
+  ⟨back, fun _ q x => congrArg q (back x),
+   fun h => Three.noConfusion (h Three.a : Three.b = Three.a)⟩
+
+/-- **A reading conserved by a law reads alike every pair the law erases.** -/
+theorem conserved_reads_erased_alike {Q : Type v} {T : S → S} {q : S → Q}
+    (cons : Conserved T q) {x y : S} : Erased T x y → q x = q y
+  | ⟨n, same⟩ =>
+    (conserved_coarser cons n x).symm.trans ((congrArg q same).trans (conserved_coarser cons n y))
+
+/-- The three-cycle merges nothing. -/
+theorem cycle3_lossless : Law.Lossless Cycle3.law := fun x y _ _ _ e₁ e₂ => by
+  subst e₁
+  cases x <;> cases y <;> first | rfl | exact Three.noConfusion e₂
+
+/-- **The converse fails at the law's own scale.** The three-cycle erases no two distinct
+configurations, and every reading it conserves is constant, so no reading conserved by it tells
+apart the pairs it does not erase. -/
+theorem cycle3_wall :
+    (∀ x y, Erased Cycle3.law x y → x = y) ∧
+    ∀ (Q : Type) (q : Three → Q), Conserved Cycle3.law q → ∀ x y, q x = q y :=
+  ⟨fun _ _ ⟨n, same⟩ => Law.Lossless.cancel cycle3_lossless n same,
+   Cycle3.symmetry_without_conserved.2.2⟩
+
+/-! ## An idempotent scale -/
+
+/-- An idempotent scale of `T`: `k ≥ 1`, and the `k`-fold step taken twice lands where it lands
+once, at every configuration. -/
+def IdempotentScale (T : S → S) (k : Nat) : Prop :=
+  1 ≤ k ∧ ∀ x, coarser T k (coarser T k x) = coarser T k x
+
+/-- Under an idempotent map every positive number of steps is one step. -/
+theorem orbit_of_idem {E : S → S} (idem : ∀ x, E (E x) = E x) (x : S) :
+    ∀ n, Law.orbit E x (n + 1) = E x
+  | 0 => rfl
+  | n + 1 => (congrArg E (orbit_of_idem idem x n)).trans (idem x)
+
+/-- **At an idempotent scale, erased is sent to one configuration.** Where `k` is an idempotent
+scale of `T`, `T` erases `x` and `y` exactly where the `k`-fold step sends them to one
+configuration. -/
+theorem erased_iff_idem {T : S → S} {k : Nat} (scale : IdempotentScale T k) {x y : S} :
+    Erased T x y ↔ coarser T k x = coarser T k y :=
+  ⟨fun erased => match (erased_coarser_iff scale.1).mpr erased with
+    | ⟨0, same⟩ => congrArg (coarser T k) same
+    | ⟨n + 1, same⟩ =>
+      (orbit_of_idem scale.2 x n).symm.trans (same.trans (orbit_of_idem scale.2 y n)),
+   fun same => (erased_coarser_iff scale.1).mp ⟨1, same⟩⟩
+
+/-- At an idempotent scale the `k`-fold step, read as a reading, is conserved by itself. -/
+theorem idem_conserved_self {T : S → S} {k : Nat} (scale : IdempotentScale T k) :
+    Conserved (coarser T k) (coarser T k) :=
+  scale.2
+
+/-- **What survives every coarser step is what a reading conserved at that scale tells apart.**
+Where `k` is an idempotent scale of `T`: `x` and `y` are not erased by `T` (equivalently, by
+`erased_coarser_iff`, by no coarser step) exactly where some reading conserved by the `k`-fold
+step reads them differently. The reading can always be taken to be the `k`-fold step itself.
+This is `OperationRoles.merged_iff_all_invariant_readings` (`L/deeper/OperationRoles.lean`, off
+the build) at the idempotent map `coarser T k`, read through `erased_iff_idem`; the general form,
+over readings into every space, is `erased_iff_all_conserved`. -/
+theorem survives_iff_told_apart {T : S → S} {k : Nat} (scale : IdempotentScale T k) {x y : S} :
+    ¬ Erased T x y ↔ ∃ q : S → S, Conserved (coarser T k) q ∧ q x ≠ q y :=
+  ⟨fun kept => ⟨coarser T k, idem_conserved_self scale,
+     fun same => kept ((erased_iff_idem scale).mpr same)⟩,
+   fun ⟨_, cons, apart⟩ erased =>
+     apart (conserved_reads_erased_alike cons ((erased_coarser_iff scale.1).mpr erased))⟩
+
+/-- **Erased is the meet of the conserved readings at an idempotent scale.** Where `k` is an
+idempotent scale of `T`, `T` erases `x` and `y` exactly where every reading conserved by the
+`k`-fold step, into any space of the universe of `S`, reads them alike. The way there is
+`conserved_reads_erased_alike` at the `k`-fold step with `erased_coarser_iff`; the way back takes
+the `k`-fold step itself as the reading. -/
+theorem erased_iff_all_conserved {T : S → S} {k : Nat} (scale : IdempotentScale T k) {x y : S} :
+    Erased T x y ↔ ∀ (Q : Type u) (q : S → Q), Conserved (coarser T k) q → q x = q y :=
+  ⟨fun erased _ _ cons =>
+     conserved_reads_erased_alike cons ((erased_coarser_iff scale.1).mpr erased),
+   fun alike => (erased_iff_idem scale).mpr (alike S (coarser T k) (idem_conserved_self scale))⟩
+
+/-! ## Where a list holds every configuration, an idempotent scale exists -/
+
+/-- Returned once after `p` steps from step `i`, the orbit repeats with period `p` from `i` on. -/
+theorem periodic_from {T : S → S} {x : S} {i p : Nat}
+    (back : Law.orbit T x (i + p) = Law.orbit T x i) :
+    ∀ n, Law.orbit T x (i + n + p) = Law.orbit T x (i + n) :=
+  fun n => (congrArg (Law.orbit T x) (Nat.add_right_comm i n p)).trans
+    ((Law.orbit_add T x (i + p) n).trans
+      ((congrArg (fun z => Law.orbit T z n) back).trans (Law.orbit_add T x i n).symm))
+
+/-- A period from `i` on is a period at every multiple: `Identification.periodic_whole` at the
+course `n ↦ Law.orbit T x (i + n)` (a period `0` is no period, and the statement holds at once). -/
+theorem periodic_mul {T : S → S} {x : S} {i p : Nat}
+    (per : ∀ n, Law.orbit T x (i + n + p) = Law.orbit T x (i + n)) :
+    ∀ c n, Law.orbit T x (i + n + p * c) = Law.orbit T x (i + n) :=
+  match p, per with
+  | 0, _ => fun c n => congrArg (fun z => Law.orbit T x (i + n + z)) (Nat.zero_mul c)
+  | q + 1, per => fun c n =>
+    (congrArg (Law.orbit T x) (Nat.add_assoc i n ((q + 1) * c))).trans
+      (Identification.periodic_whole (x := fun m => Law.orbit T x (i + m))
+        (fun m => (congrArg (Law.orbit T x) (Nat.add_assoc i m (q + 1))).symm.trans (per m)) n c)
+
+/-- A period from `i` on is one from every later step. -/
+theorem periodic_beyond {T : S → S} {x : S} {i p N : Nat}
+    (back : Law.orbit T x (i + p) = Law.orbit T x i) (le : i ≤ N) :
+    ∀ c n, Law.orbit T x (N + n + p * c) = Law.orbit T x (N + n) := by
+  intro c n
+  obtain ⟨d, rfl⟩ := le_dest le
+  rw [Nat.add_assoc i d n]
+  exact periodic_mul (periodic_from back) c (d + n)
+
+/-- **Where a list holds every configuration `N` steps on, each orbit has a positive period from
+step `N + l.length` on**: the landed lasso theorem `Learning.lasso_of_held` at the orbit of
+`Law.orbit T x N`, whose stages the list holds, gives a lasso from some step `i` with
+`i + p ≤ l.length`; `periodic_beyond` carries it to whole periods from step `N + l.length`. -/
+theorem period_of_image_list {T : S → S} {N : Nat} {l : List S}
+    (held : ∀ x, Law.orbit T x N ∈ l) (x : S) :
+    ∃ p, 1 ≤ p ∧ ∀ c n,
+      Law.orbit T x (N + l.length + n + p * c) = Law.orbit T x (N + l.length + n) :=
+  have shift : ∀ n, Law.orbit T x (N + n) = Law.orbit T (Law.orbit T x N) n :=
+    Law.orbit_add T x N
+  match Learning.lasso_of_held (next := T) (s := Law.orbit T x N) (l := l)
+      (fun n => Eq.subst (motive := fun z => z ∈ l)
+        ((Law.orbit_add T x n N).symm.trans
+          ((congrArg (Law.orbit T x) (Nat.add_comm n N)).trans (shift n)))
+        (held (Law.orbit T x n))) (fun y => y) with
+  | ⟨i, q, within, lasso⟩ =>
+    ⟨q + 1, Nat.le_add_left 1 q,
+     periodic_beyond (i := N + i)
+       ((congrArg (Law.orbit T x) (Nat.add_assoc N i (q + 1))).trans
+         ((shift (i + (q + 1))).trans ((lasso i (Nat.le_refl i)).trans (shift i).symm)))
+       (Nat.add_le_add_left (Nat.le_trans (Nat.le_add_right i q)
+         (Nat.le_trans (Nat.le_succ (i + q)) within)) N)⟩
+
+/-- Where a list holds every configuration, each orbit has a positive period from the list's
+length on: the case `N = 0` of `period_of_image_list`. -/
+theorem period_of_list {T : S → S} {l : List S} (all : ∀ x, x ∈ l) (x : S) :
+    ∃ p, 1 ≤ p ∧ ∀ c n, Law.orbit T x (l.length + n + p * c) = Law.orbit T x (l.length + n) :=
+  match period_of_image_list (T := T) (N := 0) (fun y => all y) x with
+  | ⟨p, pos, per⟩ => ⟨p, pos, fun c n =>
+      Eq.subst (motive := fun z => Law.orbit T x (z + n + p * c) = Law.orbit T x (z + n))
+        (Nat.zero_add l.length) (per c n)⟩
+
+/-- **A period from the list's length on is a lasso**, in the sense of `Learning.Lasso`: where a
+list holds every configuration, every orbit repeats with some period `q + 1` from step
+`l.length` on. This is the landed `Learning.lasso_of_held` (which needs only the orbit held and
+bounds the whole lasso, `i + q + 1 ≤ l.length`) with the lasso's start `i` raised to
+`l.length`; the bounded count of states it gives is landed as `Law.statesBelow_held`. -/
+theorem orbit_lasso_of_list {T : S → S} {l : List S} (all : ∀ x, x ∈ l) (x : S) :
+    ∃ q, Learning.Lasso (Law.orbit T x) l.length q :=
+  match Learning.lasso_of_held (next := T) (s := x) (fun _ => all _) (fun y => y) with
+  | ⟨i, q, within, lasso⟩ => ⟨q, fun u le => lasso u (Nat.le_trans
+      (Nat.le_trans (Nat.le_add_right i q) (Nat.le_trans (Nat.le_succ (i + q)) within)) le)⟩
+
+/-- Positive periods of the members of a list have a common positive multiple. -/
+theorem common_period (T : S → S) (N : Nat)
+    (per : ∀ x, ∃ p, 1 ≤ p ∧ ∀ c n, Law.orbit T x (N + n + p * c) = Law.orbit T x (N + n)) :
+    ∀ l : List S, ∃ K, 1 ≤ K ∧
+      ∀ x, x ∈ l → ∀ c n, Law.orbit T x (N + n + K * c) = Law.orbit T x (N + n)
+  | [] => ⟨1, Nat.le_refl 1, fun _ m => nomatch m⟩
+  | y :: l => match per y, common_period T N per l with
+    | ⟨p, pos, hy⟩, ⟨K, posK, hl⟩ =>
+      ⟨K * p, Nat.mul_le_mul posK pos, fun x m c n => match x, m with
+        | _, .head _ =>
+          (congrArg (fun z => Law.orbit T y (N + n + z))
+            ((mul_assoc_nat K p c).trans (mul_turn K p c))).trans (hy (K * c) n)
+        | _, .tail _ m' =>
+          (congrArg (fun z => Law.orbit T _ (N + n + z)) (mul_assoc_nat K p c)).trans
+            (hl _ m' (p * c) n)⟩
+
+/-- A common period from step `N` on gives an idempotent scale. -/
+theorem idem_of_period {T : S → S} {N K : Nat} (posK : 1 ≤ K)
+    (hK : ∀ x c n, Law.orbit T x (N + n + K * c) = Law.orbit T x (N + n)) :
+    IdempotentScale T (K * (N + 1)) := by
+  have big : N + 1 ≤ K * (N + 1) :=
+    Nat.le_trans (Nat.le_of_eq (Nat.one_mul (N + 1)).symm) (Nat.mul_le_mul_right (N + 1) posK)
+  refine ⟨Nat.le_trans (Nat.le_add_left 1 N) big, fun x => ?_⟩
+  obtain ⟨d, hd⟩ := le_dest (Nat.le_trans (Nat.le_succ N) big)
+  show Law.orbit T (Law.orbit T x (K * (N + 1))) (K * (N + 1)) = Law.orbit T x (K * (N + 1))
+  rw [← Law.orbit_add]
+  have h := hK x (N + 1) d
+  rw [← hd] at h
+  exact h
+
+/-- **When an idempotent scale exists.** A determined law `T` has an idempotent scale exactly
+where some `N` and some `K ≥ 1` have `N + K` steps land where `N` steps land, at every
+configuration: a uniform pre-period and a uniform period. The way there takes `N = K = k`; the way
+back is `periodic_beyond` and `idem_of_period`. -/
+theorem idempotent_scale_iff {T : S → S} :
+    (∃ k, IdempotentScale T k) ↔ ∃ N K, 1 ≤ K ∧ ∀ x, Law.orbit T x (N + K) = Law.orbit T x N :=
+  ⟨fun ⟨k, scale⟩ => ⟨k, k, scale.1, fun x => (Law.orbit_add T x k k).trans (scale.2 x)⟩,
+   fun ⟨N, _, posK, back⟩ =>
+     ⟨_, idem_of_period posK (fun x => periodic_beyond (back x) (Nat.le_refl N))⟩⟩
+
+/-- **Where a list holds every configuration `N` steps on, an idempotent scale exists.** Only
+the image of the `N`-fold step need be listed: an infinite space that the law carries into a
+listed set after `N` steps has an idempotent scale. -/
+theorem idempotent_scale_of_image_list {T : S → S} (N : Nat) (l : List S)
+    (held : ∀ x, Law.orbit T x N ∈ l) : ∃ k, IdempotentScale T k :=
+  match common_period T (N + l.length) (period_of_image_list held) l with
+  | ⟨K, posK, hK⟩ =>
+    have shift : ∀ x m, Law.orbit T x (N + (N + l.length) + m) =
+        Law.orbit T (Law.orbit T x N) (N + l.length + m) := fun x m =>
+      (congrArg (Law.orbit T x) (Nat.add_assoc N (N + l.length) m)).trans
+        (Law.orbit_add T x N (N + l.length + m))
+    ⟨_, idem_of_period (N := N + (N + l.length)) posK (fun x c n =>
+      (congrArg (Law.orbit T x) (Nat.add_assoc (N + (N + l.length)) n (K * c))).trans
+        ((shift x (n + K * c)).trans
+          ((congrArg (Law.orbit T (Law.orbit T x N)) (Nat.add_assoc (N + l.length) n (K * c)).symm).trans
+            ((hK (Law.orbit T x N) (held x) c n).trans (shift x n).symm))))⟩
+
+/-- **Where a list holds every configuration, an idempotent scale exists**: the idempotent power
+of an element of a finite semigroup (ProofWiki, "Element has Idempotent Power in Finite
+Semigroup"; review/LITERATURE.md S14) at the iterates of `T`. The case `N = 0` of
+`idempotent_scale_of_image_list`. -/
+theorem idempotent_scale_of_list (T : S → S) (l : List S) (all : ∀ x, x ∈ l) :
+    ∃ k, IdempotentScale T k :=
+  idempotent_scale_of_image_list (T := T) 0 l (fun x => all x)
+
+/-- **Some finiteness is needed.** The successor on the natural numbers has no idempotent scale:
+at one, the `k`-fold step of `0` would return after `k ≥ 1` steps, and under the successor
+nothing returns (`Law.succ_open`). -/
+theorem succ_no_idempotent_scale : ¬ ∃ k, IdempotentScale Nat.succ k :=
+  fun ⟨k, pos, idem⟩ =>
+    Law.succ_open.2.1 (coarser Nat.succ k 0) (Law.returns_iff.mpr ⟨k, pos, idem 0⟩)
+
+/-! ## Stage 1 test: commuting laws as cases of `fibreConsistent_of_symmetry` -/
+
+/-- The family of the powers of one map. -/
+def powers (σ : S → S) : MapFamily S where
+  mem := fun f => ∃ n, ∀ x, f x = Law.orbit σ x n
+  id_mem := ⟨0, fun _ => rfl⟩
+  comp_mem := fun {f _} hf hg => match hf, hg with
+    | ⟨m, ef⟩, ⟨n, eg⟩ =>
+      ⟨m + n, fun x => (eg (f x)).trans
+        ((congrArg (fun z => Law.orbit σ z n) (ef x)).trans (Law.orbit_add σ x m n).symm)⟩
+
+/-- A law commuting with a map commutes with each of its powers. -/
+theorem commutes_orbit {T σ : S → S} (c : Law.Commutes T σ) :
+    ∀ n x, T (Law.orbit σ x n) = Law.orbit σ (T x) n
+  | 0, _ => rfl
+  | n + 1, x => (c _).trans (congrArg σ (commutes_orbit c n x))
+
+/-- A law commuting with a map commutes with the family of its powers. -/
+theorem commutesWith_powers {T σ : S → S} (c : Law.Commutes T σ) : CommutesWith T (powers σ) :=
+  fun _ ⟨n, eg⟩ x => (congrArg T (eg x)).trans ((commutes_orbit c n x).trans (eg (T x)).symm)
+
+/-- `Law.Commutes.pairs_lumped`, under exactly its premises, by
+`SymmetryLadder.fibreConsistent_of_symmetry` at the family of the powers of `σ`: where `q` names
+`x` and `σ x` alike and nothing else with `x`, a law commuting with `σ` read through `q` goes
+alike. -/
+theorem pairs_lumped_by_symmetry {K : Type v} {T σ : S → S} (commutes : Law.Commutes T σ)
+    {q : S → K} (names : ∀ x y, q x = q y → y = x ∨ y = σ x) (named : ∀ x, q (σ x) = q x) :
+    Learning.Lumped q (fun x => q (T x)) :=
+  have named_orbit : ∀ n x, q (Law.orbit σ x n) = q x := fun n => Nat.rec (fun _ => rfl)
+    (fun _ ih x => (named _).trans (ih x)) n
+  have complete : ∀ x y, q x = q y ↔ (powers σ).Reaches x y := fun x y =>
+    ⟨fun same => match names x y same with
+      | .inl e => ⟨fun z => z, ⟨0, fun _ => rfl⟩, e.symm⟩
+      | .inr e => ⟨σ, ⟨1, fun _ => rfl⟩, e.symm⟩,
+     fun ⟨_, ⟨n, eg⟩, e⟩ =>
+       (named_orbit n x).symm.trans ((congrArg q (eg x)).symm.trans (congrArg q e))⟩
+  fun x y same =>
+    fibreConsistent_of_symmetry (next := fun s (_ : Unit) => T s)
+      (fun _ => commutesWith_powers commutes) complete x y same ()
+
+/-- `Law.Commutes.pairs_goAlike` by the same route. -/
+theorem pairs_goAlike_by_symmetry {K : Type v} {T σ : S → S} (commutes : Law.Commutes T σ)
+    {q : S → K} (names : ∀ x y, q x = q y → y = x ∨ y = σ x) (named : ∀ x, q (σ x) = q x) :
+    GoAlike (Law.process T) q :=
+  Learning.goAlike_iff_lumped.mpr (pairs_lumped_by_symmetry commutes names named)
+
+end Becoming.CoarserSteps

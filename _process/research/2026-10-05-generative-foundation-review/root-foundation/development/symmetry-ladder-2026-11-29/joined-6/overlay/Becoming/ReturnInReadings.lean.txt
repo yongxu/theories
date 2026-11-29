@@ -1,0 +1,795 @@
+import Becoming.RecurrentCore
+import Becoming.Kernel.Diagonal
+
+/-!
+# Return in readings: what replaces the returning core in an open system (row SY, fourth part, lane K)
+
+AI-written draft, 29 November 2026. Not landed; nothing here is counted on any front.
+
+Setting: a determined law `T : S → S` on any type, a reading `q : S → Q`, and a reduced law
+`T' : Q → Q` with `q (T s) = T' (q s)` at every `s` (`Reduces`; this is
+`ProjectedLaws.Commuting` at one action, `reduces_iff_commuting`, and such a `T'` exists exactly
+where the fibres of `q` are consistent, given a section: `reduces_of_fibreConsistent`, by
+`ProjectedLaws.reduced_law_exists_iff`).
+
+* **1. Every listed consistent reading is eventually returning.** Where a list holds every element
+  of `Q`, there is `k ≥ 1` such that, from step `k` on, the reading of every course returns under
+  `T'` and repeats with period `k` (`eventually_returning`; the form of the brief is
+  `reading_returns_at`). Only the one-step equation is used: commuting with iterates is
+  `reads_orbit`, by induction. The reduced law is needed: a computable reading of the successor
+  into `Bool`, true at the ends of ever longer blocks (`blockRead`), has no eventual period, no
+  pre-period `N` and period `p ≥ 1` (`blockRead_not_eventually_periodic`, from the diagonal form
+  `blockRead_not_periodic` by `Identification.periodic_whole`), so it has no reduced law
+  (`reduced_law_needed`, which uses the diagonal form).
+* **2. Every reading into a listed space is blind on a course that never returns.** If the
+  stages of a course are pairwise different, a reading whose values along the course a list
+  holds reads two different stages alike within every window of `l.length + 1` steps, from every
+  step on (`blind_from_every_step`). This is `revisits_from` of `Recurrence` at the course read
+  by the reading, sharpened by the window (`revisits_from_within`, the core's pigeonhole lemma
+  `revisits_within` read from step `N`), with the stages different by premise. If no iterate of
+  `s` returns under `T`, the stages of its course are pairwise different
+  (`RecurrentCore.new_of_never_returns`; the converse is `never_returns_of_new`), so among its
+  first `l.length + 1` stages two different ones are read alike by any reading into a space `l`
+  holds (`blind_on_open_course`, the case `N = 0`). The statement of `Law.present_forgets` of
+  `Recurrence` (the kept history read by its present) is restated here and proved by one call of
+  `blind_from_every_step` (`present_forgets_as_case`); `Law.present_forgets` itself keeps its own
+  proof by `revisits_from` until `revisits_from_within` is moved into `Recurrence`.
+  The form is plain, with no double negation. No reduced law and no consistent fibres are needed.
+  Both premises are needed: on the listed three-cycle every configuration returns and the
+  identity reading reads no two different stages alike (`cycle3_identity_not_blind`); on the
+  successor nothing returns, no list holds the numbers, and the identity reading is not blind
+  either (`succ_identity_not_blind`). With a reduced law the blindness recurs with one period:
+  from step `k` on, stages `k` apart differ and are read alike (`blind_from`). Two listed
+  readings together are one listed reading (`pairList_all`), so a pair of readings is blind too
+  (`two_readings_blind`). A list of readings into one listed space is one reading into tuples of
+  fixed length, listed by recursion (`allTuples_all`), so any finite family of such readings
+  reads two different stages alike under every reading at once (`family_blind_on_open_course`).
+* **3. The witness.** The successor on the natural numbers: no configuration returns
+  (`succ_never_returns`, which is `Law.succ_open`'s). For each `m`, the counter modulo `m + 1`
+  (`rd m`, with the reduced law `cyc m` on `Fin (m + 1)`) is a reading with consistent fibres
+  into a listed space, whose reduced law has every configuration in its core at the idempotent
+  scale `m + 1` (`counter_reading`); it is the remainder modulo `m + 1`: `(rd m n).val = n % (m + 1)`
+  (`rd_mod`), from the division form `rd_division`, whose remainder and quotient are unique
+  (`division_unique`). The `%` arithmetic is `CoreHelpers`', which brings no axiom. Two different
+  numbers are told apart by one of these readings (`told_apart`), while each reading alone reads
+  two different stages alike (`counter_blind`, a call of `blind_on_open_course`). All three in
+  `successor_witness`.
+* **4. Refinement.** Where `q₁ = g ∘ q₂` and both have reduced laws, a return of the finer
+  reading is a return of the coarser one, with the same period (`returns_coarser`); `g`
+  intertwines the reduced laws on the image of `q₂` (`intertwines_on_image`). The converse fails
+  (`refinement_strict`: the identity reading of the successor never returns, the counter does).
+* **5. The join with `Kernel.Diagonal.Unfolds`.** The stages of an unfolding are pairwise
+  different (`stages_new_of_unfolds`, by `Unfolds.never_returns`); so a determined course whose
+  stages, read as families, unfold never returns (`never_returns_of_unfolds`, through
+  `stages_new_of_unfolds`), and every reading of it into a listed space is blind
+  (`blind_of_unfolds`). The boolean unfolding of `Diagonal` never repeats a family
+  (`unfolding_new`, from `unfolding_unfolds`). It is a course of a determined law on
+  `Nat × (Nat → Nat → Bool)` (`unfoldLaw`); that law also carries a counter, which alone would
+  show it never returns, and `unfoldLaw_never_returns` is proved through the families instead, by
+  the second projection and `unfolding_new`.
+* **6. The group.** The residues modulo the scale are a group (`RecurrentCore.residueGroup`, a
+  `WeightedCourses.WeightGroup` on `Fin (m + 1)`, the arithmetic of `%` `CoreHelpers`', with no
+  axiom), and they act on the core through the family of the core law's powers and onto it
+  (`RecurrentCore.resAct`, `RecurrentCore.coreFamily_eq_resAct`). The action need not be faithful
+  (`RecurrentCore.resAct_not_faithful`), so the family's own group, cyclic of order the period, is
+  a quotient of `residueGroup` and is not built; as a group of maps its laws are equations of
+  functions and need function extensionality.
+
+*Reading.* In a closed listed space what persists is what returns. In an open system no single
+reading into a listed space holds a course that never returns: each such reading is eventually
+returning and blind somewhere along the course. What a family of returning readings can do is
+tell every two stages apart, one pair at a time (the counters on the successor). So the returning
+core is replaced by returning readings, none of which holds the course.
+
+Known mathematics (review/LITERATURE.md S15): that the counters modulo `m + 1` together tell
+every two numbers apart (`told_apart`, stated on the naturals) is the residual finiteness of ℤ,
+immediate from ⋂ (m + 1)ℤ = 0; the S15 pages (groupprops, "Residually finite group"; Wikipedia,
+"Profinite group") define residual finiteness and the profinite completion and do not state it
+for ℤ. The successor is the odometer's orbit of `0` (Wikipedia, "Markov odometer", S15). The
+blindness laws are pigeonhole.
+-/
+
+namespace Becoming.ReturnInReadings
+
+open Becoming
+open Becoming.SymmetryLadder
+open Becoming.CoarserSteps
+open Becoming.RecurrentCore
+
+universe u v w z
+
+/-! ## A reading with a reduced law -/
+
+section Readings
+
+variable {S : Type u} {Q : Type v}
+
+/-- `q` reads `T` by the reduced law `T'`: the reading of each step is the reduced step of the
+reading. -/
+def Reduces (T : S → S) (T' : Q → Q) (q : S → Q) : Prop := ∀ s, q (T s) = T' (q s)
+
+/-- `Reduces` is `ProjectedLaws.Commuting` at one action. -/
+theorem reduces_iff_commuting {T : S → S} {T' : Q → Q} {q : S → Q} :
+    Reduces T T' q ↔ ProjectedLaws.Commuting (fun s (_ : Unit) => T s) (fun y _ => T' y) q :=
+  ⟨fun h s _ => h s, fun h s => h s ()⟩
+
+/-- A reading with a reduced law has consistent fibres. -/
+theorem fibreConsistent_of_reduces {T : S → S} {T' : Q → Q} {q : S → Q} (h : Reduces T T' q) :
+    ProjectedLaws.FibreConsistent (fun s (_ : Unit) => T s) q :=
+  fun s t same _ => (h s).trans ((congrArg T' same).trans (h t).symm)
+
+/-- Given a section, a reading with consistent fibres has a reduced law:
+`ProjectedLaws.reduced_law_exists_iff`. -/
+theorem reduces_of_fibreConsistent {T : S → S} {q : S → Q} (sec : Q → S)
+    (back : ∀ y, q (sec y) = y)
+    (cons : ProjectedLaws.FibreConsistent (fun s (_ : Unit) => T s) q) :
+    ∃ T' : Q → Q, Reduces T T' q :=
+  match (ProjectedLaws.reduced_law_exists_iff (fun s (_ : Unit) => T s) q sec back).mpr cons with
+  | ⟨reduced, commutes⟩ => ⟨fun y => reduced y (), fun s => commutes s ()⟩
+
+/-- The reading of the `n`-th iterate is the `n`-th iterate of the reduced law. -/
+theorem reads_orbit {T : S → S} {T' : Q → Q} {q : S → Q} (h : Reduces T T' q) (s : S) :
+    ∀ n, q (Law.orbit T s n) = Law.orbit T' (q s) n
+  | 0 => rfl
+  | n + 1 => (h _).trans (congrArg T' (reads_orbit h s n))
+
+/-! ## 1. A listed consistent reading is eventually returning -/
+
+/-- **Every listed consistent reading is eventually returning.** Where `q` reads `T` by `T'` and a
+list holds every element of `Q`, there is `k ≥ 1` such that for every `s` and every `n`, the
+reading of the `(k + n)`-th iterate of `s` is in the core of `T'` at the scale `k`, returns
+under `T'`, and is read again `k` steps later. -/
+theorem eventually_returning {T : S → S} {T' : Q → Q} {q : S → Q} (h : Reduces T T' q)
+    (l : List Q) (all : ∀ y, y ∈ l) :
+    ∃ k, 1 ≤ k ∧ ∀ s n,
+      InCore T' k (q (Law.orbit T s (k + n))) ∧ Law.Returns T' (q (Law.orbit T s (k + n))) ∧
+      q (Law.orbit T s (k + n + k)) = q (Law.orbit T s (k + n)) :=
+  match idempotent_scale_of_list T' l all with
+  | ⟨k, scale⟩ => ⟨k, scale.1, fun s n =>
+    have core : InCore T' k (q (Law.orbit T s (k + n))) :=
+      Eq.subst (motive := InCore T' k)
+        ((Law.orbit_add T' (q s) k n).symm.trans (reads_orbit h s (k + n)).symm)
+        (inCore_orbit (coarser_inCore scale (q s)) n)
+    ⟨core, (inCore_iff_returns scale).mp core,
+     ((congrArg q (Law.orbit_add T s (k + n) k)).trans
+        (reads_orbit h (Law.orbit T s (k + n)) k)).trans core⟩⟩
+
+/-- The form of the brief: there is `k ≥ 1` such that for every `s`, the reading of the `k`-th
+iterate of `s` returns under `T'`. -/
+theorem reading_returns_at {T : S → S} {T' : Q → Q} {q : S → Q} (h : Reduces T T' q)
+    (l : List Q) (all : ∀ y, y ∈ l) :
+    ∃ k, 1 ≤ k ∧ ∀ s, Law.Returns T' (q (Law.orbit T s k)) :=
+  match eventually_returning h l all with
+  | ⟨k, pos, ret⟩ => ⟨k, pos, fun s => (ret s 0).2.1⟩
+
+/-! ## 2. A reading into a listed space is blind on a course that never returns -/
+
+/-- A course whose stages are pairwise different has no stage that returns (the converse of
+`RecurrentCore.new_of_never_returns`). -/
+theorem never_returns_of_new {T : S → S} {s : S}
+    (new : ∀ i j, i < j → Law.orbit T s i ≠ Law.orbit T s j) :
+    ∀ n, ¬ Law.Returns T (Law.orbit T s n) :=
+  fun n ret => match Law.returns_iff.mp ret with
+  | ⟨p, pos, back⟩ =>
+    new n (n + p) (Nat.add_lt_add_left pos n : n < n + p) ((Law.orbit_add T s n p).trans back).symm
+
+/-- No stage of a course returns exactly where its stages are pairwise different. -/
+theorem never_returns_iff_new {T : S → S} {s : S} :
+    (∀ n, ¬ Law.Returns T (Law.orbit T s n)) ↔
+      ∀ i j, i < j → Law.orbit T s i ≠ Law.orbit T s j :=
+  ⟨new_of_never_returns, never_returns_of_new⟩
+
+/-- **Revisiting within every window, from every step on.** A sequence whose values a list `l`
+holds takes one value twice within every window of `l.length + 1` steps: from any step `N` on
+there are `N ≤ i < j ≤ N + l.length` with `g i = g j`. This is `revisits_from` of
+`Becoming.Recurrence` sharpened by the window, and the core's pigeonhole lemma `revisits_within`
+(the case `N = 0`) read from step `N`. -/
+theorem revisits_from_within {g : Nat → Q} {l : List Q} (held : ∀ n, g n ∈ l) (N : Nat) :
+    ∃ i j, N ≤ i ∧ i < j ∧ j ≤ N + l.length ∧ g i = g j :=
+  match revisits_within l (fun n => g (N + n)) (fun n _ => held (N + n)) with
+  | ⟨i, j, lt, le, same⟩ =>
+    ⟨N + i, N + j, Nat.le_add_right N i, Nat.add_lt_add_left lt N, Nat.add_le_add_left le N, same⟩
+
+/-- **Blind in every window, from every step on.** Where the stages of the course of `s` under
+`T` are pairwise different and a list `l` holds the reading by `q` of every stage, then from any
+step `N` on, two different stages within the next `l.length + 1` steps are read alike. This is
+`revisits_from` of `Recurrence` at the course read by `q`, sharpened by the window
+(`revisits_from_within`), with `new` making the two stages different. Neither a list holding all
+of `Q` nor a reduced law is assumed. -/
+theorem blind_from_every_step {T : S → S} {s : S} (q : S → Q) (l : List Q)
+    (new : ∀ i j, i < j → Law.orbit T s i ≠ Law.orbit T s j)
+    (held : ∀ n, q (Law.orbit T s n) ∈ l) (N : Nat) :
+    ∃ i j, N ≤ i ∧ i < j ∧ j ≤ N + l.length ∧ Law.orbit T s i ≠ Law.orbit T s j ∧
+      q (Law.orbit T s i) = q (Law.orbit T s j) :=
+  match revisits_from_within (g := fun n => q (Law.orbit T s n)) held N with
+  | ⟨i, j, le, lt, within, same⟩ => ⟨i, j, le, lt, within, new i j lt, same⟩
+
+/-- **A reading into a listed space is blind on a course that never returns.** If no iterate of
+`s` returns under `T`, the stages of its course are pairwise different, and for any reading `q`
+into a space a list `l` holds, two different stages among the first `l.length + 1` are read
+alike. No reduced law is assumed. The case `N = 0` of `blind_from_every_step`. -/
+theorem blind_on_open_course {T : S → S} {s : S} (q : S → Q) (l : List Q) (all : ∀ y, y ∈ l)
+    (never : ∀ n, ¬ Law.Returns T (Law.orbit T s n)) :
+    (∀ i j, i < j → Law.orbit T s i ≠ Law.orbit T s j) ∧
+      ∃ i j, i < j ∧ j ≤ l.length ∧ Law.orbit T s i ≠ Law.orbit T s j ∧
+        q (Law.orbit T s i) = q (Law.orbit T s j) :=
+  ⟨new_of_never_returns never,
+   match blind_from_every_step q l (new_of_never_returns never) (fun _ => all _) 0 with
+   | ⟨i, j, _, lt, le, apart, same⟩ =>
+     ⟨i, j, lt, Nat.le_trans le (Nat.le_of_eq (Nat.zero_add l.length)), apart, same⟩⟩
+
+/-- **The statement of `Law.present_forgets`, restated and proved by the general law.** Where a
+list holds the configurations an unfolding passes through, from every step on two different kept
+histories share one present. The statement is letter for letter that of `Law.present_forgets` of
+`Becoming.Recurrence`; here it is proved by one call of `blind_from_every_step` at the kept
+history (`Law.withHistory`, whose stages never repeat, `Law.withHistory_new`) read by its
+present. `Law.present_forgets` itself keeps its own proof (by `revisits_from`) until
+`revisits_from_within` is moved into `Recurrence`, when it can become this call. -/
+theorem present_forgets_as_case {R : Type u} (next : R → R) {s : R} {l : List R}
+    (held : ∀ n, Law.orbit next s n ∈ l) (T : Nat) :
+    ∃ i j, T ≤ i ∧ i < j ∧
+      (Law.orbit (Law.withHistory next) (s, []) i).1 = (Law.orbit (Law.withHistory next) (s, []) j).1 ∧
+      Law.orbit (Law.withHistory next) (s, []) i ≠ Law.orbit (Law.withHistory next) (s, []) j :=
+  match blind_from_every_step (T := Law.withHistory next) (s := (s, [])) Prod.fst l
+      (fun _ _ lt => Law.withHistory_new next (s, []) lt)
+      (fun n => Eq.subst (motive := fun z => z ∈ l) (Law.present_orbit next (s, []) n).symm (held n))
+      T with
+  | ⟨i, j, le, lt, _, apart, same⟩ => ⟨i, j, le, lt, same, apart⟩
+
+/-- So no reading into a listed space is one-to-one on a course that never returns. -/
+theorem not_injective_on_open_course {T : S → S} {s : S} (q : S → Q) (l : List Q)
+    (all : ∀ y, y ∈ l) (never : ∀ n, ¬ Law.Returns T (Law.orbit T s n)) :
+    ¬ ∀ i j, q (Law.orbit T s i) = q (Law.orbit T s j) → Law.orbit T s i = Law.orbit T s j :=
+  fun inj => match (blind_on_open_course q l all never).2 with
+  | ⟨i, j, _, _, apart, same⟩ => apart (inj i j same)
+
+/-- **With a reduced law the blindness recurs.** Where `q` reads `T` by `T'`, a list holds `Q`,
+and no iterate of `s` returns, there is `k ≥ 1` such that at every step from `k` on, the stage
+and the stage `k` later are different and read alike. -/
+theorem blind_from {T : S → S} {T' : Q → Q} {q : S → Q} (h : Reduces T T' q)
+    (l : List Q) (all : ∀ y, y ∈ l) {s : S} (never : ∀ n, ¬ Law.Returns T (Law.orbit T s n)) :
+    ∃ k, 1 ≤ k ∧ ∀ n, Law.orbit T s (k + n) ≠ Law.orbit T s (k + n + k) ∧
+      q (Law.orbit T s (k + n)) = q (Law.orbit T s (k + n + k)) :=
+  match eventually_returning h l all with
+  | ⟨k, pos, ret⟩ => ⟨k, pos, fun n =>
+    ⟨new_of_never_returns never (k + n) (k + n + k)
+        (Nat.lt_of_lt_of_le (Nat.lt_succ_self (k + n)) (Nat.add_le_add_left pos (k + n))),
+     ((ret s n).2.2).symm⟩⟩
+
+end Readings
+
+/-! ## Two readings are one -/
+
+section Pairs
+
+variable {S : Type u} {Q : Type v} {R : Type w}
+
+/-- The list of pairs of members of two lists. -/
+def pairList (l₁ : List Q) (l₂ : List R) : List (Q × R) :=
+  l₁.flatMap (fun a => l₂.map (fun b => (a, b)))
+
+/-- Where two lists hold every element of `Q` and of `R`, their pair list holds every pair. -/
+theorem pairList_all {l₁ : List Q} {l₂ : List R} (all₁ : ∀ a, a ∈ l₁) (all₂ : ∀ b, b ∈ l₂) :
+    ∀ p : Q × R, p ∈ pairList l₁ l₂
+  | (a, b) => ListTests.mem_flatMap_iff.mpr ⟨a, all₁ a, ListTests.mem_map_of (all₂ b)⟩
+
+/-- Two readings with reduced laws read together have the pair of reduced laws. -/
+theorem reduces_pair {T : S → S} {T₁ : Q → Q} {T₂ : R → R} {q₁ : S → Q} {q₂ : S → R}
+    (h₁ : Reduces T T₁ q₁) (h₂ : Reduces T T₂ q₂) :
+    Reduces T (fun p => (T₁ p.1, T₂ p.2)) (fun s => (q₁ s, q₂ s)) :=
+  fun s => congr (congrArg Prod.mk (h₁ s)) (h₂ s)
+
+/-- **A pair of readings is blind too.** Two readings into listed spaces together read two
+different stages of a course that never returns alike. -/
+theorem two_readings_blind {T : S → S} {s : S} (q₁ : S → Q) (q₂ : S → R) {l₁ : List Q}
+    {l₂ : List R} (all₁ : ∀ a, a ∈ l₁) (all₂ : ∀ b, b ∈ l₂)
+    (never : ∀ n, ¬ Law.Returns T (Law.orbit T s n)) :
+    ∃ i j, i < j ∧ Law.orbit T s i ≠ Law.orbit T s j ∧
+      q₁ (Law.orbit T s i) = q₁ (Law.orbit T s j) ∧ q₂ (Law.orbit T s i) = q₂ (Law.orbit T s j) :=
+  match (blind_on_open_course (fun x => (q₁ x, q₂ x)) (pairList l₁ l₂)
+      (pairList_all all₁ all₂) never).2 with
+  | ⟨i, j, lt, _, apart, same⟩ => ⟨i, j, lt, apart, congrArg Prod.fst same, congrArg Prod.snd same⟩
+
+end Pairs
+
+/-! ## A finite family of readings is one reading -/
+
+section Families
+
+variable {S : Type u} {Q : Type v}
+
+/-- Tuples of length `n` over `Q`: `Tuple Q 0` is one point, `Tuple Q (n + 1)` is `Q × Tuple Q n`. -/
+def Tuple (Q : Type v) : Nat → Type v
+  | 0 => PUnit
+  | n + 1 => Q × Tuple Q n
+
+/-- The list of all tuples of length `n` over the members of `l`, by recursion on `n`. -/
+def allTuples (l : List Q) : (n : Nat) → List (Tuple Q n)
+  | 0 => [PUnit.unit]
+  | n + 1 => pairList l (allTuples l n)
+
+/-- Where `l` holds every element of `Q`, `allTuples l n` holds every tuple of length `n`. -/
+theorem allTuples_all {l : List Q} (all : ∀ y, y ∈ l) : ∀ (n : Nat) (t : Tuple Q n), t ∈ allTuples l n
+  | 0, _ => List.Mem.head []
+  | n + 1, t => pairList_all all (allTuples_all all n) t
+
+/-- A list of readings read together: the tuple of their values. -/
+def readAll : (qs : List (S → Q)) → S → Tuple Q qs.length
+  | [], _ => PUnit.unit
+  | q :: qs, x => ((q x, readAll qs x) : Q × Tuple Q qs.length)
+
+/-- Two configurations read alike by the list read together are read alike by each reading of
+the list. -/
+theorem readAll_same : ∀ (qs : List (S → Q)) {x y : S}, readAll qs x = readAll qs y →
+    ∀ q, q ∈ qs → q x = q y
+  | [], _, _, _, _, mem => nomatch mem
+  | _ :: qs, _, _, e, _, mem => match mem with
+    | List.Mem.head _ => congrArg (fun t : Q × Tuple Q qs.length => t.1) e
+    | List.Mem.tail _ m => readAll_same qs (congrArg (fun t : Q × Tuple Q qs.length => t.2) e) _ m
+
+/-- **Any finite family of readings is blind on a course that never returns.** If no iterate of
+`s` returns under `T`, then for any list `qs` of readings into a space a list `l` holds, there are
+two different stages of the course that every reading of `qs` reads alike. Proved by
+`blind_on_open_course` at the readings read together, into tuples of length `qs.length`. -/
+theorem family_blind_on_open_course {T : S → S} {s : S} (qs : List (S → Q)) (l : List Q)
+    (all : ∀ y, y ∈ l) (never : ∀ n, ¬ Law.Returns T (Law.orbit T s n)) :
+    ∃ i j, i < j ∧ Law.orbit T s i ≠ Law.orbit T s j ∧
+      ∀ q, q ∈ qs → q (Law.orbit T s i) = q (Law.orbit T s j) :=
+  match (blind_on_open_course (readAll qs) (allTuples l qs.length) (allTuples_all all qs.length)
+      never).2 with
+  | ⟨i, j, lt, _, apart, same⟩ => ⟨i, j, lt, apart, readAll_same qs same⟩
+
+end Families
+
+/-! ## 4. Refinement -/
+
+section Refinement
+
+variable {S : Type u} {Q₁ : Type v} {Q₂ : Type w}
+
+/-- Where `q₁ = g ∘ q₂` and both read `T`, `g` intertwines the reduced laws on the image of
+`q₂`. -/
+theorem intertwines_on_image {T : S → S} {T₁ : Q₁ → Q₁} {T₂ : Q₂ → Q₂} {q₁ : S → Q₁}
+    {q₂ : S → Q₂} (h₁ : Reduces T T₁ q₁) (h₂ : Reduces T T₂ q₂) (g : Q₂ → Q₁)
+    (fac : ∀ s, q₁ s = g (q₂ s)) (s : S) : g (T₂ (q₂ s)) = T₁ (g (q₂ s)) :=
+  (congrArg g (h₂ s)).symm.trans ((fac (T s)).symm.trans ((h₁ s).trans (congrArg T₁ (fac s))))
+
+/-- **The return of the finer reading is a return of the coarser.** Where `q₁ = g ∘ q₂` and both
+read `T` by reduced laws, a period `p ≥ 1` after which `T₂` brings `q₂ s` back is one after
+which `T₁` brings `q₁ s` back. -/
+theorem returns_coarser {T : S → S} {T₁ : Q₁ → Q₁} {T₂ : Q₂ → Q₂} {q₁ : S → Q₁} {q₂ : S → Q₂}
+    (h₁ : Reduces T T₁ q₁) (h₂ : Reduces T T₂ q₂) (g : Q₂ → Q₁) (fac : ∀ s, q₁ s = g (q₂ s))
+    {s : S} {p : Nat} (back : Law.orbit T₂ (q₂ s) p = q₂ s) : Law.orbit T₁ (q₁ s) p = q₁ s :=
+  (reads_orbit h₁ s p).symm.trans ((fac _).trans
+    ((congrArg g ((reads_orbit h₂ s p).trans back)).trans (fac s).symm))
+
+/-- In `Law.Returns` form. -/
+theorem returns_coarser' {T : S → S} {T₁ : Q₁ → Q₁} {T₂ : Q₂ → Q₂} {q₁ : S → Q₁} {q₂ : S → Q₂}
+    (h₁ : Reduces T T₁ q₁) (h₂ : Reduces T T₂ q₂) (g : Q₂ → Q₁) (fac : ∀ s, q₁ s = g (q₂ s))
+    {s : S} (ret : Law.Returns T₂ (q₂ s)) : Law.Returns T₁ (q₁ s) :=
+  match Law.returns_iff.mp ret with
+  | ⟨p, pos, back⟩ => Law.returns_iff.mpr ⟨p, pos, returns_coarser h₁ h₂ g fac back⟩
+
+end Refinement
+
+/-! ## 3. The witness: the successor and its counters -/
+
+/-- The counter modulo `m + 1`: one step on `Fin (m + 1)`, from `m` back to `0`. -/
+def cyc (m : Nat) (i : Fin (m + 1)) : Fin (m + 1) :=
+  if h : i.val = m then ⟨0, Nat.zero_lt_succ m⟩
+  else ⟨i.val + 1, Nat.succ_lt_succ (Nat.lt_of_le_of_ne (Nat.le_of_lt_succ i.isLt) h)⟩
+
+/-- The reading of a natural number by the counter modulo `m + 1`. -/
+def rd (m : Nat) : Nat → Fin (m + 1)
+  | 0 => ⟨0, Nat.zero_lt_succ m⟩
+  | n + 1 => cyc m (rd m n)
+
+/-- The counter reads the successor by `cyc`. -/
+theorem rd_reduces (m : Nat) : Reduces Nat.succ (cyc m) (rd m) := fun _ => rfl
+
+/-- `n` steps of the successor from `a` are `a + n`: `Law.succ_orbit`. -/
+theorem orbit_succ (a : Nat) : ∀ n, Law.orbit Nat.succ a n = a + n :=
+  Law.succ_orbit a
+
+/-- **Under the successor no configuration returns**: the second part of `Law.succ_open`. -/
+theorem succ_never_returns (n : Nat) : ¬ Law.Returns Nat.succ n :=
+  Law.succ_open.2.1 n
+
+/-- Up to `m`, the counter reads each number as itself. -/
+theorem rd_val (m : Nat) : ∀ j, j ≤ m → (rd m j).val = j
+  | 0, _ => rfl
+  | j + 1, le =>
+    have ih := rd_val m j (Nat.le_of_succ_le le)
+    have ne : (rd m j).val ≠ m := fun e => Nat.ne_of_lt le (ih.symm.trans e)
+    show (cyc m (rd m j)).val = j + 1 by
+      rw [cyc, dif_neg ne]
+      exact congrArg (· + 1) ih
+
+/-- Every member of `Fin (m + 1)` is the counter's reading of its value. -/
+theorem rd_of_fin (m : Nat) (y : Fin (m + 1)) : rd m y.val = y :=
+  Fin.eq_of_val_eq (rd_val m y.val (Nat.le_of_lt_succ y.isLt))
+
+/-- After `m + 1` steps the counter is back at `0`. -/
+theorem rd_wrap (m : Nat) : rd m (m + 1) = rd m 0 :=
+  show cyc m (rd m m) = ⟨0, Nat.zero_lt_succ m⟩ by
+    rw [cyc, dif_pos (rd_val m m (Nat.le_refl m))]
+
+/-- The counter repeats with period `m + 1`. -/
+theorem rd_shift (m : Nat) : ∀ j, rd m ((m + 1) + j) = rd m j
+  | 0 => rd_wrap m
+  | j + 1 => congrArg (cyc m) (rd_shift m j)
+
+/-- The reading of `n + j` is `j` steps of the counter from the reading of `n`. -/
+theorem rd_add (m n : Nat) : ∀ j, rd m (n + j) = Law.orbit (cyc m) (rd m n) j
+  | 0 => rfl
+  | j + 1 => congrArg (cyc m) (rd_add m n j)
+
+/-- `m + 1` steps of the counter are the identity. -/
+theorem cyc_period (m : Nat) (y : Fin (m + 1)) : Law.orbit (cyc m) y (m + 1) = y :=
+  calc Law.orbit (cyc m) y (m + 1)
+      = Law.orbit (cyc m) (rd m y.val) (m + 1) := congrArg (fun z => Law.orbit (cyc m) z (m + 1))
+          (rd_of_fin m y).symm
+    _ = rd m (y.val + (m + 1)) := (rd_add m y.val (m + 1)).symm
+    _ = rd m ((m + 1) + y.val) := congrArg (rd m) (Nat.add_comm _ _)
+    _ = rd m y.val := rd_shift m y.val
+    _ = y := rd_of_fin m y
+
+/-- The numbers `0, …, n`. -/
+def upto : Nat → List Nat
+  | 0 => [0]
+  | n + 1 => (n + 1) :: upto n
+
+theorem mem_upto : ∀ n j, j ≤ n → j ∈ upto n
+  | 0, _, le => Eq.subst (motive := fun z => z ∈ upto 0) (Nat.eq_zero_of_le_zero le).symm
+      (List.Mem.head [])
+  | n + 1, j, le => match decEq j (n + 1) with
+    | isTrue e => Eq.subst (motive := fun z => z ∈ upto (n + 1)) e.symm (List.Mem.head _)
+    | isFalse ne => List.Mem.tail _ (mem_upto n j (Nat.le_of_lt_succ (Nat.lt_of_le_of_ne le ne)))
+
+/-- The list of the members of `Fin (m + 1)`, as the counter's readings of `0, …, m`. -/
+def finList (m : Nat) : List (Fin (m + 1)) := (upto m).map (rd m)
+
+/-- `finList m` holds every member of `Fin (m + 1)`. -/
+theorem finList_all (m : Nat) (y : Fin (m + 1)) : y ∈ finList m :=
+  Eq.subst (motive := fun z => z ∈ finList m) (rd_of_fin m y)
+    (ListTests.mem_map_of (mem_upto m y.val (Nat.le_of_lt_succ y.isLt)))
+
+/-- **The counter is a listed consistent reading whose reduced law is all core.** For each `m`:
+the counter modulo `m + 1` reads the successor by `cyc m`, has consistent fibres, its space is
+held by a list, `m + 1` is an idempotent scale of `cyc m`, and every configuration of `Fin (m + 1)`
+is in the core there and returns. -/
+theorem counter_reading (m : Nat) :
+    Reduces Nat.succ (cyc m) (rd m) ∧
+      ProjectedLaws.FibreConsistent (fun s (_ : Unit) => Nat.succ s) (rd m) ∧
+      (∀ y, y ∈ finList m) ∧ IdempotentScale (cyc m) (m + 1) ∧
+      ∀ y, InCore (cyc m) (m + 1) y ∧ Law.Returns (cyc m) y :=
+  ⟨rd_reduces m, fibreConsistent_of_reduces (rd_reduces m), finList_all m,
+   ⟨Nat.le_add_left 1 m, fun y => congrArg (coarser (cyc m) (m + 1)) (cyc_period m y)⟩,
+   fun y => ⟨cyc_period m y, Law.returns_iff.mpr ⟨m + 1, Nat.succ_pos m, cyc_period m y⟩⟩⟩
+
+/-- **The counter is the remainder modulo `m + 1`**, in division form: the counter's reading
+`r` of `n` is below `m + 1` and `n = r + (m + 1) * d` for some `d`. The `%` form is `rd_mod`,
+and the division form is unique (`division_unique`). -/
+theorem rd_division (m : Nat) : ∀ n, (rd m n).val < m + 1 ∧ ∃ d, n = (rd m n).val + (m + 1) * d
+  | 0 => ⟨Nat.zero_lt_succ m, 0, rfl⟩
+  | n + 1 =>
+    match rd_division m n with
+    | ⟨_, d, hn⟩ =>
+      ⟨(rd m (n + 1)).isLt, show ∃ d, n + 1 = (cyc m (rd m n)).val + (m + 1) * d by
+        by_cases h : (rd m n).val = m
+        · refine ⟨d + 1, ?_⟩
+          rw [cyc, dif_pos h]
+          show n + 1 = 0 + ((m + 1) * d + (m + 1))
+          exact (congrArg (· + 1) (hn.trans (congrArg (· + (m + 1) * d) h))).trans
+            ((Nat.add_right_comm m _ 1).trans ((Nat.add_comm (m + 1) _).trans (Nat.zero_add _).symm))
+        · refine ⟨d, ?_⟩
+          rw [cyc, dif_neg h]
+          show n + 1 = (rd m n).val + 1 + (m + 1) * d
+          exact (congrArg (· + 1) hn).trans (Nat.add_right_comm _ _ 1)⟩
+
+/-- **The counter is `n % (m + 1)`.** From the division form `rd_division`, since whole periods
+drop out of a remainder (`RecurrentCore.add_mul_mod_succ`) and a number below `m + 1` is its own
+remainder (`CoreHelpers.mod_eq_self_of_lt`). No axiom: the remainder lemmas are `CoreHelpers`'. -/
+theorem rd_mod (m n : Nat) : (rd m n).val = n % (m + 1) :=
+  match rd_division m n with
+  | ⟨lt, d, hn⟩ =>
+    (CoreHelpers.mod_eq_self_of_lt (y := m + 1) (Nat.succ_pos m) lt).symm.trans
+      ((add_mul_mod_succ m (rd m n).val d).symm.trans (congrArg (· % (m + 1)) hn.symm))
+
+/-- Multiplying by `m + 1` tells numbers apart. -/
+theorem mul_succ_cancel (m : Nat) : ∀ {d d' : Nat}, (m + 1) * d = (m + 1) * d' → d = d'
+  | 0, 0, _ => rfl
+  | 0, _ + 1, e => Nat.noConfusion e
+  | _ + 1, 0, e => Nat.noConfusion e
+  | d + 1, d' + 1, e => congrArg (· + 1) (mul_succ_cancel m
+      (add_right_cancel (m + 1)
+        ((Nat.mul_succ (m + 1) d).symm.trans (e.trans (Nat.mul_succ (m + 1) d')))))
+
+/-- **The division form is unique.** A number below `m + 1` and a number of whole periods
+`m + 1` are fixed by their sum: where `r + (m + 1) * d = r' + (m + 1) * d'` with `r, r' < m + 1`,
+`r = r'` and `d = d'`. So the counter's reading is the remainder, and its quotient is fixed too. -/
+theorem division_unique {m r r' d d' : Nat} (lt : r < m + 1) (lt' : r' < m + 1)
+    (same : r + (m + 1) * d = r' + (m + 1) * d') : r = r' ∧ d = d' :=
+  have hr : r = r' :=
+    (CoreHelpers.mod_eq_self_of_lt (y := m + 1) (Nat.succ_pos m) lt).symm.trans
+      ((add_mul_mod_succ m r d).symm.trans
+        ((congrArg (· % (m + 1)) same).trans
+          ((add_mul_mod_succ m r' d').trans
+            (CoreHelpers.mod_eq_self_of_lt (y := m + 1) (Nat.succ_pos m) lt'))))
+  ⟨hr, mul_succ_cancel m (Naturals.add_left_cancel
+    (same.trans (congrArg (· + (m + 1) * d') hr.symm)))⟩
+
+/-- **The bounds are needed in `division_unique`.** For every `m`, the remainder `m + 1` with
+quotient `0` and the remainder `0` with quotient `1` give one number; `0 < m + 1` holds and
+`m + 1 < m + 1` fails, and the remainders differ (and so do the quotients). With `r` and `r'`
+swapped, the same witness shows the other bound is needed. -/
+theorem division_unique_lt_wall (m : Nat) :
+    (¬ m + 1 < m + 1) ∧ 0 < m + 1 ∧ (m + 1) + (m + 1) * 0 = 0 + (m + 1) * 1 ∧
+      ¬ (m + 1 = 0 ∧ (0 : Nat) = 1) :=
+  ⟨Nat.lt_irrefl (m + 1), Nat.succ_pos m,
+   ((congrArg (0 + ·) (Nat.mul_one (m + 1))).trans (Nat.zero_add (m + 1))).symm,
+   fun ⟨e, _⟩ => Nat.noConfusion e⟩
+
+/-- **Any two different numbers are told apart by one counter:** the counter modulo `a + b + 1`. -/
+theorem told_apart {a b : Nat} (ne : a ≠ b) : rd (a + b) a ≠ rd (a + b) b :=
+  fun e => ne ((rd_val (a + b) a (Nat.le_add_right a b)).symm.trans
+    ((congrArg Fin.val e).trans (rd_val (a + b) b (Nat.le_add_left b a))))
+
+/-- **Each counter alone is blind on the successor's course**: two different stages from `0`
+are read alike (`blind_on_open_course`). -/
+theorem counter_blind (m : Nat) :
+    ∃ i j, i < j ∧ Law.orbit Nat.succ 0 i ≠ Law.orbit Nat.succ 0 j ∧
+      rd m (Law.orbit Nat.succ 0 i) = rd m (Law.orbit Nat.succ 0 j) :=
+  match (blind_on_open_course (rd m) (finList m) (finList_all m)
+      (fun n => succ_never_returns (Law.orbit Nat.succ 0 n))).2 with
+  | ⟨i, j, lt, _, apart, same⟩ => ⟨i, j, lt, apart, same⟩
+
+/-- **The witness.** Under the successor no configuration returns; each counter is a listed
+consistent reading whose reduced law is all core; any two different numbers are told apart by
+some counter; and each counter reads two different stages of the course from `0` alike. -/
+theorem successor_witness :
+    (∀ n, ¬ Law.Returns Nat.succ n) ∧
+      (∀ m, Reduces Nat.succ (cyc m) (rd m) ∧
+        ProjectedLaws.FibreConsistent (fun s (_ : Unit) => Nat.succ s) (rd m) ∧
+        (∀ y, y ∈ finList m) ∧ IdempotentScale (cyc m) (m + 1) ∧
+        ∀ y, InCore (cyc m) (m + 1) y ∧ Law.Returns (cyc m) y) ∧
+      (∀ a b, a ≠ b → ∃ m, rd m a ≠ rd m b) ∧
+      (∀ m, ∃ i j, i < j ∧ Law.orbit Nat.succ 0 i ≠ Law.orbit Nat.succ 0 j ∧
+        rd m (Law.orbit Nat.succ 0 i) = rd m (Law.orbit Nat.succ 0 j)) :=
+  ⟨succ_never_returns, counter_reading, fun _ _ ne => ⟨_, told_apart ne⟩, counter_blind⟩
+
+/-- **Refinement is strict.** The identity reading of the successor (by the successor) refines
+every counter (`rd m = rd m ∘ id`), each counter's reading of `0` returns, and the identity's
+does not. -/
+theorem refinement_strict (m : Nat) :
+    Reduces Nat.succ Nat.succ (fun n => n) ∧ Law.Returns (cyc m) (rd m 0) ∧
+      ¬ Law.Returns Nat.succ 0 :=
+  ⟨fun _ => rfl, ((counter_reading m).2.2.2.2 (rd m 0)).2, succ_never_returns 0⟩
+
+/-! ## Walls: the premises of the blindness and of eventual return are needed -/
+
+/-- The three configurations, listed. -/
+theorem three_listed : ∀ x : Three, x ∈ [Three.a, Three.b, Three.c]
+  | .a => List.Mem.head _
+  | .b => List.Mem.tail _ (List.Mem.head _)
+  | .c => List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))
+
+/-- **The course must never return** in `blind_on_open_course` (and its stages must be new in
+`blind_from_every_step`). On the three-cycle, whose space a list holds, every configuration
+returns, and the identity reading reads no two different stages alike. -/
+theorem cycle3_identity_not_blind :
+    (∀ x : Three, x ∈ [Three.a, Three.b, Three.c]) ∧ (∀ x, Law.Returns Cycle3.law x) ∧
+      ∀ s : Three, ¬ ∃ i j, i < j ∧ Law.orbit Cycle3.law s i ≠ Law.orbit Cycle3.law s j ∧
+        (fun x : Three => x) (Law.orbit Cycle3.law s i) =
+          (fun x : Three => x) (Law.orbit Cycle3.law s j) :=
+  ⟨three_listed, fun x => (inCore_iff_returns cycle3_core.1).mp (cycle3_core.2 x),
+   fun _ ⟨_, _, _, apart, same⟩ => apart same⟩
+
+/-- **The reading's space must be listed** in `blind_on_open_course` (and its values held by a
+list in `blind_from_every_step`). Along the successor's course from `0` nothing returns, no list
+holds the natural numbers, and the identity reading reads no two different stages alike. -/
+theorem succ_identity_not_blind :
+    (∀ n, ¬ Law.Returns Nat.succ (Law.orbit Nat.succ 0 n)) ∧ (¬ ∃ l : List Nat, ∀ y, y ∈ l) ∧
+      ¬ ∃ i j, i < j ∧ Law.orbit Nat.succ 0 i ≠ Law.orbit Nat.succ 0 j ∧
+        (fun n : Nat => n) (Law.orbit Nat.succ 0 i) = (fun n : Nat => n) (Law.orbit Nat.succ 0 j) :=
+  ⟨fun _ => succ_never_returns _, unlisted_of_never_returns (x := 0) (fun _ => succ_never_returns _),
+   fun ⟨_, _, _, apart, same⟩ => apart same⟩
+
+/-- Blocks of growing length: `(j, c + 1)` counts down to `(j, c)`, and `(j, 0)`, the end of
+block `j`, opens block `j + 1` at `(j + 1, j + 1)`. -/
+def blockLaw : Nat × Nat → Nat × Nat
+  | (j, 0) => (j + 1, j + 1)
+  | (j, c + 1) => (j, c)
+
+/-- The end of a block reads `true`, every other stage `false`. -/
+def blockEnd : Nat × Nat → Bool
+  | (_, 0) => true
+  | (_, _ + 1) => false
+
+/-- **A computable reading of the numbers with no period**: `true` at `0, 2, 5, 9, 14, …`, the
+ends of the blocks of `blockLaw` run from `(0, 0)`. -/
+def blockRead (n : Nat) : Bool := blockEnd (Law.orbit blockLaw (0, 0) n)
+
+/-- Within a block the count goes down by one a step. -/
+theorem blockLaw_down (j c : Nat) : ∀ i, Law.orbit blockLaw (j, c + i) i = (j, c)
+  | 0 => rfl
+  | i + 1 => (Law.orbit_shift blockLaw (j, c + (i + 1)) i).trans (blockLaw_down j c i)
+
+/-- The step at which block `j` begins. -/
+def blockStart : Nat → Nat
+  | 0 => 0
+  | j + 1 => blockStart j + j + 1
+
+/-- Block `j` begins at `(j, j)`, `blockStart j` steps from `(0, 0)`. -/
+theorem blockLaw_start : ∀ j, Law.orbit blockLaw (0, 0) (blockStart j) = (j, j)
+  | 0 => rfl
+  | j + 1 => congrArg blockLaw ((Law.orbit_add blockLaw (0, 0) (blockStart j) j).trans
+      ((congrArg (fun p => Law.orbit blockLaw p j) (blockLaw_start j)).trans
+        (Eq.subst (motive := fun z => Law.orbit blockLaw (j, z) j = (j, 0)) (Nat.zero_add j)
+          (blockLaw_down j 0 j))))
+
+/-- Block `j` begins no earlier than step `j`. -/
+theorem blockStart_ge : ∀ j, j ≤ blockStart j
+  | 0 => Nat.le_refl 0
+  | j + 1 => Nat.le_add_left (j + 1) (blockStart j)
+
+/-- Inside block `K + K`, `K` steps after it begins the reading is that of `(K + K, K)`, and
+`K` steps later, at the end of the block, it is `true`. -/
+theorem blockRead_late (K d : Nat) (hB : blockStart (K + K) = K + d) :
+    blockRead (K + (d + K)) = blockEnd (K + K, K) ∧ blockRead (K + (d + K) + K) = true :=
+  have start : Law.orbit blockLaw (0, 0) (K + d) = (K + K, K + K) :=
+    Eq.subst (motive := fun z => Law.orbit blockLaw (0, 0) z = (K + K, K + K)) hB
+      (blockLaw_start (K + K))
+  ⟨congrArg blockEnd ((congrArg (Law.orbit blockLaw (0, 0)) (Nat.add_assoc K d K).symm).trans
+      ((Law.orbit_add blockLaw (0, 0) (K + d) K).trans
+        ((congrArg (fun p => Law.orbit blockLaw p K) start).trans (blockLaw_down (K + K) K K)))),
+   congrArg blockEnd ((congrArg (Law.orbit blockLaw (0, 0))
+      ((congrArg (· + K) (Nat.add_assoc K d K).symm).trans (Nat.add_assoc (K + d) K K))).trans
+      ((Law.orbit_add blockLaw (0, 0) (K + d) (K + K)).trans
+        ((congrArg (fun p => Law.orbit blockLaw p (K + K)) start).trans
+          (Eq.subst (motive := fun z => Law.orbit blockLaw (K + K, z) (K + K) = (K + K, 0))
+            (Nat.zero_add (K + K)) (blockLaw_down (K + K) 0 (K + K))))))⟩
+
+/-- **The block reading has no period `k` from step `k` on**: there is no `k ≥ 1` with the
+reading at `k + n` equal to the reading at `k + n + k` for every `n`. Inside block `k + k`, which
+begins no earlier than step `k`, a stage `k` steps before the end reads `false` and the end reads
+`true`. The form with any pre-period is `blockRead_not_eventually_periodic`. -/
+theorem blockRead_not_periodic :
+    ¬ ∃ k, 1 ≤ k ∧ ∀ n, blockRead (k + n) = blockRead (k + n + k) :=
+  fun ⟨k, pos, per⟩ => match k, pos, per with
+  | 0, le, _ => absurd le (Nat.not_succ_le_zero 0)
+  | j + 1, _, per =>
+    match le_dest (Nat.le_trans (Nat.le_add_right (j + 1) (j + 1))
+        (blockStart_ge ((j + 1) + (j + 1)))) with
+    | ⟨d, hB⟩ => match blockRead_late (j + 1) d hB with
+      | ⟨r1, r2⟩ => Bool.noConfusion (r1.symm.trans ((per (d + (j + 1))).trans r2) : false = true)
+
+/-- **The block reading has no eventual period**: there are no pre-period `N` and period `p ≥ 1`
+with the reading at `N + n + p` equal to the reading at `N + n` for every `n`. A period `p` from
+step `N` is, by whole periods (`Identification.periodic_whole`), a period `k = p * (N + 1)` from
+step `k`, which `blockRead_not_periodic` excludes. -/
+theorem blockRead_not_eventually_periodic :
+    ¬ ∃ N p, 1 ≤ p ∧ ∀ n, blockRead (N + n + p) = blockRead (N + n) :=
+  fun ⟨N, p, pos, per⟩ => match p, pos, per with
+  | 0, le, _ => absurd le (Nat.not_succ_le_zero 0)
+  | q + 1, _, per =>
+    have big : N ≤ (q + 1) * (N + 1) :=
+      Nat.le_trans (Nat.le_succ N) (Nat.le_trans (Nat.le_of_eq (Nat.one_mul (N + 1)).symm)
+        (Nat.mul_le_mul_right (N + 1) (Nat.le_add_left 1 q)))
+    match le_dest big with
+    | ⟨d, hk⟩ =>
+      have per' : ∀ m, blockRead (N + (m + (q + 1))) = blockRead (N + m) := fun m =>
+        (congrArg blockRead (Nat.add_assoc N m (q + 1))).symm.trans (per m)
+      blockRead_not_periodic ⟨(q + 1) * (N + 1),
+        Nat.mul_le_mul (Nat.le_add_left 1 q) (Nat.le_add_left 1 N), fun n =>
+        have e₁ : (q + 1) * (N + 1) + n = N + (d + n) :=
+          (congrArg (· + n) hk).trans (Nat.add_assoc N d n)
+        (congrArg blockRead e₁).trans
+          ((Identification.periodic_whole (x := fun m => blockRead (N + m)) per'
+              (d + n) (N + 1)).symm.trans
+            (congrArg blockRead ((Nat.add_assoc N (d + n) ((q + 1) * (N + 1))).symm.trans
+              (congrArg (· + (q + 1) * (N + 1)) e₁.symm))))⟩
+
+/-- The successor's course from `0` is the numbers themselves. -/
+theorem orbit_succ_zero (n : Nat) : Law.orbit Nat.succ 0 n = n :=
+  (orbit_succ 0 n).trans (Nat.zero_add n)
+
+/-- **A reduced law is needed** in `eventually_returning` and in `blind_from`. The block reading
+of the successor is into `Bool`, which a list holds, and nothing returns under the successor;
+yet the reading does not repeat with any period `k ≥ 1` from step `k` on, along the course from
+`0` (the part of the conclusion of `eventually_returning` that names no reduced law), nor do
+stages `k` apart from step `k` on read alike (the conclusion of `blind_from`). So the block
+reading has no reduced law. -/
+theorem reduced_law_needed :
+    (∀ y : Bool, y ∈ [true, false]) ∧ (∀ n, ¬ Law.Returns Nat.succ (Law.orbit Nat.succ 0 n)) ∧
+      (¬ ∃ k, 1 ≤ k ∧ ∀ s n, blockRead (Law.orbit Nat.succ s (k + n + k)) =
+        blockRead (Law.orbit Nat.succ s (k + n))) ∧
+      (¬ ∃ k, 1 ≤ k ∧ ∀ n, Law.orbit Nat.succ 0 (k + n) ≠ Law.orbit Nat.succ 0 (k + n + k) ∧
+        blockRead (Law.orbit Nat.succ 0 (k + n)) = blockRead (Law.orbit Nat.succ 0 (k + n + k))) ∧
+      ¬ ∃ T' : Bool → Bool, Reduces Nat.succ T' blockRead :=
+  have periodic : ¬ ∃ k, 1 ≤ k ∧ ∀ s n, blockRead (Law.orbit Nat.succ s (k + n + k)) =
+      blockRead (Law.orbit Nat.succ s (k + n)) := fun ⟨k, pos, per⟩ =>
+    blockRead_not_periodic ⟨k, pos, fun n =>
+      (congrArg blockRead (orbit_succ_zero (k + n))).symm.trans
+        ((per 0 n).symm.trans (congrArg blockRead (orbit_succ_zero (k + n + k))))⟩
+  ⟨ListTests.mem_bools, fun _ => succ_never_returns _, periodic,
+   fun ⟨k, pos, per⟩ => blockRead_not_periodic ⟨k, pos, fun n =>
+     (congrArg blockRead (orbit_succ_zero (k + n))).symm.trans
+       ((per n).2.trans (congrArg blockRead (orbit_succ_zero (k + n + k))))⟩,
+   fun ⟨_, h⟩ => match eventually_returning h [true, false] ListTests.mem_bools with
+    | ⟨k, pos, ret⟩ => periodic ⟨k, pos, fun s n => (ret s n).2.2⟩⟩
+
+/-! ## 5. The join with `Kernel.Diagonal.Unfolds` -/
+
+section Unfolding
+
+open Becoming.Kernel.Diagonal
+
+variable {A : Type u} {B : Type v}
+
+/-- **The stages of an unfolding are pairwise different.** Where `f` moves every value, no two
+stages of an unfolding are equal: `Unfolds.never_returns`. -/
+theorem stages_new_of_unfolds {same : B → B → Prop} {f : B → B} {φ : Nat → A → A → B}
+    (U : Unfolds same f φ) (moves : Moves same f) : ∀ i j, i < j → φ i ≠ φ j :=
+  fun i j lt e => match le_dest (lt : i + 1 ≤ j) with
+  | ⟨m, hj⟩ => U.never_returns moves i m (fun g h =>
+      Eq.subst (motive := fun ψ => Says same ψ g) (e.trans (congrArg φ hj)).symm h)
+
+/-- An unfolding carried stage by stage onto equal families is an unfolding. -/
+theorem unfolds_congr_stages {same : B → B → Prop} {f : B → B} {φ φ' : Nat → A → A → B}
+    (U : Unfolds same f φ) (e : ∀ n, φ' n = φ n) : Unfolds same f φ' where
+  keeps n g h := Eq.subst (motive := fun ψ => Says same ψ g) (e (n + 1)).symm
+    (U.keeps n g (Eq.subst (motive := fun ψ => Says same ψ g) (e n) h))
+  chases n := Eq.subst (motive := fun ψ => Says same ψ (gap f (φ' n))) (e (n + 1)).symm
+    (Eq.subst (motive := fun ψ => Says same (φ (n + 1)) (gap f ψ)) (e n).symm (U.chases n))
+
+variable {S : Type w}
+
+/-- **A course whose stages unfold never returns.** For a determined law `T` and a reading `fam`
+of configurations as families, where the families read along the course of `s` unfold under a
+map `f` that moves every value, no iterate of `s` returns. -/
+theorem never_returns_of_unfolds {same : B → B → Prop} {f : B → B} {T : S → S} {s : S}
+    (fam : S → A → A → B) (U : Unfolds same f (fun n => fam (Law.orbit T s n)))
+    (moves : Moves same f) : ∀ n, ¬ Law.Returns T (Law.orbit T s n) :=
+  never_returns_of_new (fun i j lt e => stages_new_of_unfolds U moves i j lt (congrArg fam e))
+
+/-- So every reading of such a course into a listed space reads two different stages alike. -/
+theorem blind_of_unfolds {Q : Type z} {same : B → B → Prop} {f : B → B} {T : S → S} {s : S}
+    (fam : S → A → A → B) (U : Unfolds same f (fun n => fam (Law.orbit T s n)))
+    (moves : Moves same f) (q : S → Q) (l : List Q) (all : ∀ y, y ∈ l) :
+    ∃ i j, i < j ∧ Law.orbit T s i ≠ Law.orbit T s j ∧ q (Law.orbit T s i) = q (Law.orbit T s j) :=
+  match (blind_on_open_course q l all (never_returns_of_unfolds fam U moves)).2 with
+  | ⟨i, j, lt, _, apart, same⟩ => ⟨i, j, lt, apart, same⟩
+
+end Unfolding
+
+/-- The boolean unfolding of `Kernel.Diagonal` as a determined law: from stage `n` with family
+`ψ`, the next stage assigns slot `n + 1` to the diagonal gap of `ψ`. -/
+def unfoldLaw : Nat × (Nat → Nat → Bool) → Nat × (Nat → Nat → Bool) :=
+  fun p => (p.1 + 1, fun a x => if a = p.1 + 1 then !(p.2 x x) else p.2 a x)
+
+/-- The course of `unfoldLaw` from stage `0` is `Diagonal.unfolding`. -/
+theorem unfoldLaw_orbit :
+    ∀ n, Law.orbit unfoldLaw (0, Kernel.Diagonal.unfolding 0) n = (n, Kernel.Diagonal.unfolding n)
+  | 0 => rfl
+  | n + 1 => congrArg unfoldLaw (unfoldLaw_orbit n)
+
+/-- **The boolean unfolding never repeats a family.** No two stages of `Diagonal.unfolding` are
+the same family: `stages_new_of_unfolds` at `Diagonal.unfolding_unfolds`, under the flip, which
+moves every value. -/
+theorem unfolding_new :
+    ∀ i j, i < j → Kernel.Diagonal.unfolding i ≠ Kernel.Diagonal.unfolding j :=
+  stages_new_of_unfolds Kernel.Diagonal.unfolding_unfolds Kernel.Diagonal.flip_moves
+
+/-- **The boolean unfolding's law never returns**, through its families: two equal stages of
+the course would have equal second coordinates, two equal families of `Diagonal.unfolding`,
+which `unfolding_new` excludes. (The stage counter alone would show it too. The fourth part's
+proof went through `never_returns_of_unfolds` at `Prod.snd`, with `unfolds_congr_stages`; this
+one does not.) -/
+theorem unfoldLaw_never_returns :
+    ∀ n, ¬ Law.Returns unfoldLaw (Law.orbit unfoldLaw (0, Kernel.Diagonal.unfolding 0) n) :=
+  never_returns_of_new (fun i j lt e => unfolding_new i j lt
+    ((congrArg Prod.snd (unfoldLaw_orbit i)).symm.trans
+      ((congrArg Prod.snd e).trans (congrArg Prod.snd (unfoldLaw_orbit j)))))
+
+end Becoming.ReturnInReadings
