@@ -1,0 +1,135 @@
+{
+  "schema_version": 2,
+  "id": "stabilization-from-witnessed-bounds",
+  "title": {
+    "en": "Stabilization from witnessed lower bounds"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-29T12:33:42+00:00",
+  "statement": {
+    "en": "Where each step either is steady or raises a witnessed lower bound by one, and every witnessed bound is at most a fixed number, some step within that number is steady. A rank that is computed is one case; a list that only exists is another."
+  },
+  "laws": [
+    {
+      "en": "With every witnessed bound at most N and a bound c witnessed at the start, at every step either an earlier step k with k + c at most N was steady, or the bound c plus the number of steps is witnessed; so some step k with k + c at most N is steady.",
+      "declarations": [
+        "Becoming.Kernel.Enriched.witnessed_rank_steady_or_grown",
+        "Becoming.Kernel.Enriched.witnessed_rank_stabilizes"
+      ]
+    },
+    {
+      "en": "A weakly rising sequence of whole numbers bounded by N is the case where a bound is witnessed when it is within the value, and a step is steady when the value repeats.",
+      "declarations": [
+        "Becoming.Kernel.Enriched.monotone_chain_stabilizes_within"
+      ]
+    },
+    {
+      "en": "A refining family of relations on a listed carrier is a case with no rank: the bound witnessed at a step is the length of a list of members pairwise apart there, and a steady step is one at which the relation stops refining on the list.",
+      "declarations": [
+        "Becoming.Refining.steady_or_grown",
+        "Becoming.Refining.steady_within"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Steps are indexed by whole numbers, and the witnessed bounds are whole numbers."
+    },
+    {
+      "en": "What is witnessed and what is steady are any propositions of a step; neither is computed."
+    },
+    {
+      "en": "Each witnessed step is steady or witnesses one more at the next step. In the refining case this uses that the relations are decided on the list."
+    },
+    {
+      "en": "No Lean axiom is used."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "One steady step is found; that every later step is steady is a separate law of each case."
+    },
+    {
+      "kind": "scope",
+      "en": "Laws that a fall happens only finitely often rest on the general law of amounts and are outside this one."
+    },
+    {
+      "kind": "scope",
+      "en": "Iteration over a shrinking predicate with a list from which members are removed has no bound that rises by one and is outside this law."
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "Machine-checked Lean proofs. The core receipt lean/becoming/becoming-verification.json (run 20261129T114252.395821Z, status passed, Lean 4.30.0-rc2) binds each cited source by its sha256 within the core closure, and its axiom report is empty for every cited declaration."
+  },
+  "next_delta": {
+    "en": "Find the form that also covers iteration by removal from a list, so that the finite-iteration laws and this one have a common statement."
+  },
+  "correspondence": {
+    "en": "This is the bounded-ascent argument for well-founded termination, stated for a witness of progress in place of a measure."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean",
+  "aliases": [
+    "Becoming.Kernel.Enriched.witnessed_rank_stabilizes"
+  ],
+  "dependencies": [],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean",
+      "role": "proof",
+      "sha256": "5ca95f9d0f0e502db76b49508a6b50f6110edf44b092cac2933413c416aebdbf",
+      "declarations": [
+        "Becoming.Kernel.Enriched.witnessed_rank_steady_or_grown",
+        "Becoming.Kernel.Enriched.witnessed_rank_stabilizes",
+        "Becoming.Kernel.Enriched.monotone_chain_stabilizes_within"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Refinement.lean",
+      "role": "proof",
+      "sha256": "03a7efe1984755b25fd44efc94e3518f1c4655843737502e55f397f76f29f6e0",
+      "declarations": [
+        "Becoming.Refining.steady_or_grown",
+        "Becoming.Refining.steady_within"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Kernel.Enriched",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Refinement.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Refinement",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "29 November 2026 (row RA, second part): created with the Lean. Built by an AI implementer from a brief, compiled alone and then with the round's other modules; the statements were read against the source by the session that wrote the brief. Receipt hashes and the validation scope are bound after the joined core run."
+    }
+  ]
+}

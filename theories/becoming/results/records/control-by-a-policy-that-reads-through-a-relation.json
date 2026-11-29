@@ -1,0 +1,171 @@
+{
+  "schema_version": 2,
+  "id": "control-by-a-policy-that-reads-through-a-relation",
+  "title": {
+    "en": "Control by a policy that reads only through a relation"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-29T12:33:42+00:00",
+  "statement": {
+    "en": "A policy whose offers are the same at states a reading holds alike keeps a guard on less than a policy that sees the state: strictly less where a step leads unseen to either of two states that need different acts. On the whole carrier such a policy is a response common over the reading."
+  },
+  "laws": [
+    {
+      "en": "The states held by a certificate whose policy reads through a relation and offers only allowed acts lie inside the control kernel. They grow as the reading grows finer, are the control kernel at the identity reading, and at the reading that holds everything alike are those kept by one act throughout.",
+      "declarations": [
+        "Becoming.ObservedControl.obsKernel_sub_ctrlKernel",
+        "Becoming.ObservedControl.obsKernel_mono",
+        "Becoming.ObservedControl.obsKernel_static_iff",
+        "Becoming.ObservedControl.obsKernel_one_iff",
+        "Becoming.ObservedControl.Offer.not_enough"
+      ]
+    },
+    {
+      "en": "In a five-state case a start is in the control kernel and in no observed certificate, since one step leads to either of two states held alike that need different acts; each of those two alone is observed, so the observed states are themselves the class of no observed certificate.",
+      "declarations": [
+        "Becoming.ObservedControl.Fork.strict",
+        "Becoming.ObservedControl.Fork.start_ctrl",
+        "Becoming.ObservedControl.Fork.start_not_observed",
+        "Becoming.ObservedControl.Fork.left_observed",
+        "Becoming.ObservedControl.Fork.right_observed",
+        "Becoming.ObservedControl.Fork.twins_apart",
+        "Becoming.ObservedControl.Fork.gfp_not_postFixed"
+      ]
+    },
+    {
+      "en": "With the policy fixed, an observed certificate is a class the closed loop takes into itself under the guard that an allowed act is offered; a state is observed exactly when some reading policy keeps that guard at every state reached.",
+      "declarations": [
+        "Becoming.ObservedControl.obsCert_iff_boxPostFixed",
+        "Becoming.ObservedControl.obsKernel_iff_policy_boxKernel",
+        "Becoming.ObservedControl.obsKernel_iff_closedLoop"
+      ]
+    },
+    {
+      "en": "On the whole carrier a policy reading through the relation and offering only allowed acts, with the guard everywhere, is exactly a response common over the reading within the allowed acts. On a class it is one over the closure of the reading drawn back to the class, for some policy.",
+      "declarations": [
+        "Becoming.ObservedControl.obsCert_whole_iff_common",
+        "Becoming.ObservedControl.obsCert_whole_exists_iff",
+        "Becoming.ObservedControl.obsCert_iff_common",
+        "Becoming.ObservedControl.obsCert_of_rule"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "The reading is any relation on states; a map's sameness of value is the usual case. The policy reads through it when an act offered at a state is offered at every state the relation joins it to."
+    },
+    {
+      "en": "An observed certificate offers only allowed acts on its class. Without this clause a policy offering every act would qualify, and a two-state case shows the correspondence with a common response then fails."
+    },
+    {
+      "en": "The policy is a relation and has no memory: what it offers depends on the present state through the reading only."
+    },
+    {
+      "en": "No Lean axiom is used."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "scope",
+      "en": "A policy that remembers what it has seen is outside this law; that case is the belief construction, which is proved over the library's sets."
+    },
+    {
+      "kind": "non-implication",
+      "en": "The step that defines observed certificates is shown to lack monotonicity, so the observed states are given by no largest class in the way the control kernel is."
+    },
+    {
+      "kind": "correspondence",
+      "en": "That an actual controller sees its situation only through a given reading is a recognition no theorem here gives."
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "Machine-checked Lean proofs. The core receipt lean/becoming/becoming-verification.json (run 20261129T114252.395821Z, status passed, Lean 4.30.0-rc2) binds each cited source by its sha256 within the core closure, and its axiom report is empty for every cited declaration."
+  },
+  "next_delta": {
+    "en": "Join the memoryless law to the belief construction: a policy on beliefs read as a policy with memory on states, with the memoryless case as the one where the belief is the class of the reading."
+  },
+  "correspondence": {
+    "en": "This is safety control under partial observation with memoryless observation-based strategies; the strictness case is the standard one where information is lost by an unobserved move, and the whole-carrier case is a one-shot decision under an information partition."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ObservedControl.lean",
+  "aliases": [
+    "Becoming.ObservedControl.Fork.strict",
+    "Becoming.ObservedControl.obsCert_whole_iff_common",
+    "Becoming.ObservedControl.obsKernel_iff_closedLoop"
+  ],
+  "dependencies": [
+    {
+      "id": "control-kernel-and-policy-certificate",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Observed certificates are policy certificates of the control kernel with a reading policy; the closed-loop law is its closed-loop law."
+      }
+    },
+    {
+      "id": "a-response-common-over-a-reading",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The whole-carrier case is the common-response law, called by name."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ObservedControl.lean",
+      "role": "proof",
+      "sha256": "34fb71e9e1106161212f36b7ee28159697110c97d3cc20b770f336853be1f320",
+      "declarations": [
+        "Becoming.ObservedControl.obsKernel_sub_ctrlKernel",
+        "Becoming.ObservedControl.obsKernel_mono",
+        "Becoming.ObservedControl.obsKernel_static_iff",
+        "Becoming.ObservedControl.obsKernel_one_iff",
+        "Becoming.ObservedControl.Offer.not_enough",
+        "Becoming.ObservedControl.Fork.strict",
+        "Becoming.ObservedControl.Fork.start_ctrl",
+        "Becoming.ObservedControl.Fork.start_not_observed",
+        "Becoming.ObservedControl.Fork.left_observed",
+        "Becoming.ObservedControl.Fork.right_observed",
+        "Becoming.ObservedControl.Fork.twins_apart",
+        "Becoming.ObservedControl.Fork.gfp_not_postFixed",
+        "Becoming.ObservedControl.obsCert_iff_boxPostFixed",
+        "Becoming.ObservedControl.obsKernel_iff_policy_boxKernel",
+        "Becoming.ObservedControl.obsKernel_iff_closedLoop",
+        "Becoming.ObservedControl.obsCert_whole_iff_common",
+        "Becoming.ObservedControl.obsCert_whole_exists_iff",
+        "Becoming.ObservedControl.obsCert_iff_common",
+        "Becoming.ObservedControl.obsCert_of_rule"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ObservedControl.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.ObservedControl",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "29 November 2026 (row RA, second part): created with the Lean. Built by an AI implementer from a brief, compiled alone and then with the round's other modules; the statements were read against the source by the session that wrote the brief. Receipt hashes and the validation scope are bound after the joined core run."
+    }
+  ]
+}

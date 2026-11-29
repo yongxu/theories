@@ -1,0 +1,162 @@
+{
+  "schema_version": 2,
+  "id": "data-processing-as-dissipation",
+  "title": {
+    "en": "Data processing as dissipation, and from the variational law"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-29T12:33:42+00:00",
+  "statement": {
+    "en": "A map that keeps the distance between two states within what it was makes the pair a dissipative system, with the distance as storage and zero supply, so states within a bound stay within it. Under coarse-graining, relative entropy stays within its value before, by the variational law."
+  },
+  "laws": [
+    {
+      "en": "For a family of channels on a base-norm space, or of non-expansive maps on any distinguishability, the pair of states under a common input is a dissipative system whose storage is their distance and whose supply is zero. Along every course the distance does not rise, and the pairs within a bound are a certificate for staying within it.",
+      "declarations": [
+        "OperationalSpace.DPIAsDissipation.pairSystem_supply_nonpos",
+        "OperationalSpace.DPIAsDissipation.pair_dist_trace_le",
+        "OperationalSpace.DPIAsDissipation.within_certificate",
+        "OperationalSpace.DPIAsDissipation.within_stays_within",
+        "OperationalSpace.DPIAsDissipation.dpi_is_zero_supply_dissipativity",
+        "OperationalSpace.DPIAsDissipation.channel_dist_trace_le",
+        "OperationalSpace.DPIAsDissipation.indistinguishable_stays_indistinguishable",
+        "OperationalSpace.DPIAsDissipation.state_indistinguishable_stays_indistinguishable"
+      ]
+    },
+    {
+      "en": "The reading is exact: for a single map, the pair system with zero supply is dissipative exactly when the map is non-expansive. Where each step shrinks the distance by a fixed factor below one, the distances along a course, summed and scaled by the shortfall of that factor, are within the first.",
+      "declarations": [
+        "OperationalSpace.DPIAsDissipation.pair_dissipative_iff_nonExpansive",
+        "OperationalSpace.DPIAsDissipation.contracting_summed_dist_le"
+      ]
+    },
+    {
+      "en": "For a full-support prior and a distribution on a finite set and a map into another, the relative entropy of the pushed-forward pair is within that of the pair, with no positivity asked of the pushed-forward distribution; so it does not rise along two maps in turn.",
+      "declarations": [
+        "OperationalSpace.RelativeEntropyDPI.divergence_push_le_of_pos",
+        "OperationalSpace.RelativeEntropyDPI.divergence_push_le",
+        "OperationalSpace.RelativeEntropyDPI.divergence_push_push_le"
+      ]
+    },
+    {
+      "en": "The same holds for a row-stochastic kernel in place of a map, through the joint weights on pairs projected to the second coordinate.",
+      "declarations": [
+        "OperationalSpace.RelativeEntropyDPI.divergence_kpush_le"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Channels are positive, normalisation-preserving linear maps between base-norm spaces; the abstract form asks only a distinguishability and a non-expansive map."
+    },
+    {
+      "en": "For relative entropy the sets are finite, the prior has full support on the source, and the map sends the source into the target. Along two maps the first is onto the middle set."
+    },
+    {
+      "en": "The entropy inequality is obtained from the finite Donsker–Varadhan bound at inverse temperature one, with the coarse log-ratio pulled back as the test function."
+    },
+    {
+      "en": "Lean's standard axioms are used, through the real numbers."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "scope",
+      "en": "No geometric decay of the distance is derived from the dissipation law; that bound is proved directly elsewhere, and the dissipation law gives only the summed form."
+    },
+    {
+      "kind": "non-implication",
+      "en": "The base-norm law rests on positivity and the entropy law on the variational law; neither is obtained from the other here."
+    },
+    {
+      "kind": "scope",
+      "en": "The entropy law is for finite sets and classical distributions; no quantum relative entropy is treated."
+    },
+    {
+      "kind": "correspondence",
+      "en": "That an actual processing step is a channel of this kind, or an actual summary a map between these sets, is a recognition."
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-evaluation",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "Machine-checked Lean proofs on Lean 4.30.0-rc2 with pinned Mathlib. The OperationalSpace receipt lean/operational-space/operational-space-verification.json (run 20261129T121701.584407Z, passed) binds DPIAsDissipation and RelativeEntropyDPI by their sha256; every cited declaration reports exactly propext, Quot.sound and Classical.choice."
+  },
+  "next_delta": {
+    "en": "Derive a contraction of a distinguishability from the entropy inequality, or the reverse, so that the two data-processing laws become one, and compose channel pair systems as nodes of a network."
+  },
+  "correspondence": {
+    "en": "The first law reads the data-processing inequality as Willems dissipativity with zero supply; the second is the classical monotonicity of relative entropy under a channel, by the Donsker–Varadhan route."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean",
+  "aliases": [
+    "OperationalSpace.DPIAsDissipation.dpi_is_zero_supply_dissipativity",
+    "OperationalSpace.DPIAsDissipation.indistinguishable_stays_indistinguishable",
+    "OperationalSpace.RelativeEntropyDPI.divergence_push_le"
+  ],
+  "dependencies": [],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean",
+      "role": "proof",
+      "sha256": "dbfa7abd2b060cd4725443c50f79119213ebd4fc15f50d2f7b9ef29b0311c435",
+      "declarations": [
+        "OperationalSpace.DPIAsDissipation.pairSystem_supply_nonpos",
+        "OperationalSpace.DPIAsDissipation.pair_dist_trace_le",
+        "OperationalSpace.DPIAsDissipation.within_certificate",
+        "OperationalSpace.DPIAsDissipation.within_stays_within",
+        "OperationalSpace.DPIAsDissipation.dpi_is_zero_supply_dissipativity",
+        "OperationalSpace.DPIAsDissipation.channel_dist_trace_le",
+        "OperationalSpace.DPIAsDissipation.indistinguishable_stays_indistinguishable",
+        "OperationalSpace.DPIAsDissipation.state_indistinguishable_stays_indistinguishable",
+        "OperationalSpace.DPIAsDissipation.pair_dissipative_iff_nonExpansive",
+        "OperationalSpace.DPIAsDissipation.contracting_summed_dist_le"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/RelativeEntropyDPI.lean",
+      "role": "proof",
+      "sha256": "4c1050e7e69e57caa080958ee8aead822e9af3b1517a832f7e9febe0804fea4b",
+      "declarations": [
+        "OperationalSpace.RelativeEntropyDPI.divergence_push_le_of_pos",
+        "OperationalSpace.RelativeEntropyDPI.divergence_push_le",
+        "OperationalSpace.RelativeEntropyDPI.divergence_push_push_le",
+        "OperationalSpace.RelativeEntropyDPI.divergence_kpush_le"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "role": "receipt",
+      "sha256": "30951611c266b80133352932216216a2f8b6e1f71d9e40778f83f20b70d26aa3",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "sha256_pointer": "/source_sha256/OperationalSpace.DPIAsDissipation",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/RelativeEntropyDPI.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "sha256_pointer": "/source_sha256/OperationalSpace.RelativeEntropyDPI",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "29 November 2026 (row RA): created with the module. Built by an AI implementer from a brief, compiled alone, then with the round's other modules; the statements were read against the source by the session that wrote the brief. Receipt hashes and the validation scope are bound after the joined core run and the package checks."
+    }
+  ]
+}
