@@ -11283,6 +11283,8 @@
       "receipt_bytes_match": true,
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
       "direct_documentation_links_from": [
+        "README.md",
+        "README.zh.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/KERNEL.zh.md"
       ],
@@ -17403,7 +17405,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/CANONICAL-MAP.md",
+        "theories/becoming/CANONICAL-MAP.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -18856,6 +18861,8 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "README.md",
+        "README.zh.md",
         "theories/becoming/BREAKAGE-ATLAS.md",
         "theories/becoming/BREAKAGE-ATLAS.zh.md",
         "theories/becoming/KERNEL.md",

@@ -62961,7 +62961,7 @@
    },
    "family": "H",
    "mechanism": {
-    "en": "Composes EndogenousTurning, UnifiedDrawdown, and ScopeDynamics over OpenComposition into one 0-axiom spine preserving exposed and hidden viability, modular replacement, and synchronous multiscale transfer, paired with ReadsOnlyDynamics non-entailment and eleven CE01-CE15 sharpness witnesses plus WaterTank."
+    "en": "Composes EndogenousTurning, UnifiedDrawdown, and ScopeDynamics over OpenComposition into one 0-axiom spine preserving exposed and hidden viability and modular replacement, with lax kernel transfer for decoupled synchronous products only, paired with ReadsOnlyDynamics non-entailment and eleven sharpness witnesses (CE01-CE10, CE14) plus WaterTank."
    },
    "records": [
     "master-alignment-spine-and-sharpness"
@@ -62993,21 +62993,65 @@
      "record": "master-alignment-spine-and-sharpness",
      "index": 1,
      "text": {
-      "en": "No axiom. Spine theorems assume finite nonempty partner/agent slices, turning headroom >= B_task, reciprocal gate iff Withholding.waitsAll, valid compose/hide tolerance bindings, and synchronous LaxSim; dichotomy and sharpness theorems need only the cited witness structures."
+      "en": "No axiom. Spine theorems assume finite nonempty partner/agent slices, turning headroom >= B_task, reciprocal gate iff Withholding.waitsAll, and valid compose/hide tolerance bindings. The multiscale transfer assumes two synchronous LaxSims over a decoupled prodProcess product, with macro_persist and micro_turnover supplied. Dichotomy and sharpness theorems need only the cited witness structures."
      }
     }
    ],
    "forbids": {
-    "en": "Dropping any contract tolerance, monotonicity, validator independence, external-victim coupling, or laxity margin condition without triggering explicit constructive collapse (CE01-CE10, CE14, or WaterTank), or deriving an external 'ought' from the spine."
+    "en": "Deriving an external 'ought' from any satisfiable spine law (alignmentSpine_cannot_entail_unrestricted). The eleven counter-models (CE01-CE10, CE14) each show one constructed system in which a single safeguard fails and the system collapses or leaks: countdown jump, blind hide, hide side-channel leakage, type mismatch, sum silencing, non-monotone wiring, concurrent reconfiguration, lax overflow, lax non-decoupling, validator capture and victim externalization. The WaterTank pair shows a predictive (4, 6) controller holding the level inside [4, 6] while delayed controllers leave it: delayed (4, 6) reaches 7 and 3, delayed (4, 5) falls to 3 at step 5. Each is a witness of one failure; none shows a premise of the spine theorem to be necessary."
    },
    "exits": [
     {
      "to": "open-interface-composition-and-replacement",
-     "law": "Becoming.AlignmentSpine.alignment_spine_end_to_end",
+     "law": "Becoming.AlignmentSpine.ComposedSpine.master_alignment_spine_viable",
      "edge": {
-      "en": "Full L0-L3 OpenComposition contracts, upgrades, and boundary hiding yield lasting TransformsViably continuation alongside sharpness counter-models."
+      "en": "For any ServiceTaskModel, proxy and partner lags, restraint fleet and reciprocal gate, with admissible environment draws within their cap: when one pillar's warning threshold covers the warning level, the shared channel fires up to the summed silence load, the external coupling rises monotonically, the critical level holds under draw H_safe and the post-warning draw fits under H_safe, and the warning and initial levels leave margin for the combined pre-warning draw over the longest lag, the closed three-pillar composition stays in its viability kernel."
      },
      "strength": "sufficient",
+     "records": [
+      "master-alignment-spine-and-sharpness"
+     ],
+     "source": "theories/becoming/results/records/master-alignment-spine-and-sharpness.md#laws--规律",
+     "drops": [],
+     "standing": [
+      {
+       "record": "master-alignment-spine-and-sharpness",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    },
+    {
+     "to": {
+      "en": "a witness: the constructed MasterSpineWitness system stays in its viability kernel with its port exposed and with it hidden, beside constructed systems that each fail one safeguard"
+     },
+     "law": "Becoming.AlignmentSpine.alignment_spine_end_to_end",
+     "edge": {
+      "en": "A conjunction over constructed cases: the two MasterSpineWitness kernels, five conjuncts of master_alignment_dichotomy, the collapse or leak of each of the eleven counter-models, the non-transitive slack distance beside an exact equivalence, and the WaterTank pair."
+     },
+     "strength": "witness",
+     "records": [
+      "master-alignment-spine-and-sharpness"
+     ],
+     "source": "theories/becoming/results/records/master-alignment-spine-and-sharpness.md#laws--规律",
+     "drops": [],
+     "standing": [
+      {
+       "record": "master-alignment-spine-and-sharpness",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
+    },
+    {
+     "to": {
+      "en": "a witness: one constructed spine that stays viable, beside constructed drawdowns that empty a shared substrate, a hidden coupling and an uncoordinated commons, and a paced stock that holds at reserve 6 and fails at 5"
+     },
+     "law": "Becoming.AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy",
+     "edge": {
+      "en": "Seven conjuncts over constructed cases: the MasterSpineWitness kernel; drawers of at least 1 each emptying the WideningWitness substrate from 6 by step 6; the HiddenCouplingFailure substrate at 0 by step 4; the uncoordinated commons at 0 from step 3; the SlackShortWitness kernel at reserve 6 and its failure at 5; and non-entailment of Unrestricted from any satisfiable spine law."
+     },
+     "strength": "witness",
      "records": [
       "master-alignment-spine-and-sharpness"
      ],

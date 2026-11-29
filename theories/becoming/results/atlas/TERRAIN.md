@@ -1319,7 +1319,7 @@ flowchart LR
 
 ## H. Kept regions, renewal, generation
 
-67 dynamics, 141 exits.
+67 dynamics, 143 exits.
 
 ```mermaid
 flowchart LR
@@ -1564,68 +1564,72 @@ flowchart LR
   n58 -->|sufficient| n55
   n59 -->|sufficient| n53
   n60 -->|sufficient| n55
+  e62(["a witness: the constructed MasterSpineWitness system stays in its…"])
+  n60 -.->|witness| e62
+  e63(["a witness: one constructed spine that stays viable, beside…"])
+  n60 -.->|witness| e63
   n61 ==>|exact| n55
-  e62(["Viability.Kernel of closedProcess (A ⊕ B) under composeContract and…"])
-  n61 -->|sufficient| e62
-  e63(["Viability.Kernel preserved across serialized epoch-reserve…"])
-  n61 -->|sufficient| e63
-  e64(["finite-step depletion inside blind mode when dynamic mode switching…"])
-  n61 -.->|witness| e64
-  e65(["restored unique restrained pure Nash equilibrium (r0, r0) on the…"])
-  n62 -->|sufficient| e65
+  e64(["Viability.Kernel of closedProcess (A ⊕ B) under composeContract and…"])
+  n61 -->|sufficient| e64
+  e65(["Viability.Kernel preserved across serialized epoch-reserve…"])
+  n61 -->|sufficient| e65
+  e66(["finite-step depletion inside blind mode when dynamic mode switching…"])
+  n61 -.->|witness| e66
+  e67(["restored unique restrained pure Nash equilibrium (r0, r0) on the…"])
+  n62 -->|sufficient| e67
   n62 -->|sufficient| n61
-  e66(["collapse of restrained symmetric pure Nash and non-entailment of…"])
-  n62 -->|sufficient| e66
+  e68(["collapse of restrained symmetric pure Nash and non-entailment of…"])
+  n62 -->|sufficient| e68
   n63 -->|sufficient| n60
-  e67(["full five-grammar unification, U1-U4 sharpness panorama, K6…"])
-  n63 -->|sufficient| e67
-  e68(["constructive arithmetic instantiation of every MasterSpine claim on…"])
-  n63 -.->|witness| e68
+  e69(["full five-grammar unification, U1-U4 sharpness panorama, K6…"])
+  n63 -->|sufficient| e69
+  e70(["constructive arithmetic instantiation of every MasterSpine claim on…"])
+  n63 -.->|witness| e70
   n64 -->|sufficient| n59
-  e69(["operator-norm stability (rate ' 1) paired with linear-FA leakage…"])
-  n64 -->|sufficient| e69
-  e70(["explicit cross-module real-valued parameter tuple witnessing all nine…"])
-  n64 -.->|witness| e70
-  e71(["Keepable (channelProcess law) Live c across all conditional renewal…"])
-  n65 ==>|exact| e71
-  e72(["no keepable generation of dead configurations…"])
-  n65 -->|sufficient| e72
-  e73(["soundness of EqCert rewrites across every StrictDoubleCat semantics…"])
-  n66 -->|sufficient| e73
+  e71(["operator-norm stability (rate ' 1) paired with linear-FA leakage…"])
+  n64 -->|sufficient| e71
+  e72(["explicit cross-module real-valued parameter tuple witnessing all nine…"])
+  n64 -.->|witness| e72
+  e73(["Keepable (channelProcess law) Live c across all conditional renewal…"])
+  n65 ==>|exact| e73
+  e74(["no keepable generation of dead configurations…"])
+  n65 -->|sufficient| e74
+  e75(["soundness of EqCert rewrites across every StrictDoubleCat semantics…"])
+  n66 -->|sufficient| e75
   n66 -->|sufficient| n67
-  e74(["non-invertible oplax chiStep rejected by strict equality certificates…"])
-  n66 -.->|witness| e74
+  e76(["non-invertible oplax chiStep rejected by strict equality certificates…"])
+  n66 -.->|witness| e76
   n68 ==>|exact| n54
-  e75(["preserved Viability.Kernel, non-weakening AnchorStep, and…"])
-  n68 -->|sufficient| e75
-  e76(["silent substrate drain to zero inside a self-modifying kernel once…"])
-  n68 -.->|witness| e76
-  n68 -->|sufficient| n61
-  e77(["one feasible serial schedule for outstanding claims in all reachable…"])
+  e77(["preserved Viability.Kernel, non-weakening AnchorStep, and…"])
   n68 -->|sufficient| e77
-  e78(["exact separation of two same-fiber states under alpha-aliased…"])
-  n69 ==>|exact| e78
+  e78(["silent substrate drain to zero inside a self-modifying kernel once…"])
+  n68 -.->|witness| e78
+  n68 -->|sufficient| n61
+  e79(["one feasible serial schedule for outstanding claims in all reachable…"])
+  n68 -->|sufficient| e79
+  e80(["exact separation of two same-fiber states under alpha-aliased…"])
+  n69 ==>|exact| e80
   n69 -->|sufficient| n59
-  e79(["guaranteed safety threshold crossing x_crit whenever continuous…"])
-  n69 -->|sufficient| e79
-  e80(["single unprojected gradient/policy step overshooting the contraction…"])
-  n69 -.->|witness| e80
+  e81(["guaranteed safety threshold crossing x_crit whenever continuous…"])
+  n69 -->|sufficient| e81
+  e82(["single unprojected gradient/policy step overshooting the contraction…"])
+  n69 -.->|witness| e82
   n70 -->|sufficient| n59
-  e81(["exact 2x2 top-eigenvector cone equivalence wv^2 '= tau * wu^2 iff 0…"])
-  n70 ==>|exact| e81
-  e82(["two-sided Schur-complement perturbation margin 2*eta_d +…"])
-  n70 -->|sufficient| e82
+  e83(["exact 2x2 top-eigenvector cone equivalence wv^2 '= tau * wu^2 iff 0…"])
+  n70 ==>|exact| e83
+  e84(["two-sided Schur-complement perturbation margin 2*eta_d +…"])
+  n70 -->|sufficient| e84
   n71 -->|sufficient| n68
   n71 -->|sufficient| n72
   n71 -->|sufficient| n73
   n71 -->|sufficient| n74
   n71 -->|sufficient| n63
-  e83(["serialized continuation fails at the second step when stock is…"])
-  n75 -.->|witness| e83
-  e84(["aggregation joins positions from distinct founders and breaks clonal…"])
-  n76 -.->|witness| e84
-  e85(["run terminates within starting support bound when precursor and…"])
-  n77 -->|sufficient| e85
+  e85(["serialized continuation fails at the second step when stock is…"])
+  n75 -.->|witness| e85
+  e86(["aggregation joins positions from distinct founders and breaks clonal…"])
+  n76 -.->|witness| e86
+  e87(["run terminates within starting support bound when precursor and…"])
+  n77 -->|sufficient| e87
   n78 ==>|exact| n79
   n78 -->|sufficient| n55
   n80 -->|sufficient| n68
@@ -1686,7 +1690,7 @@ flowchart LR
 | [Unified drawdown, parametric open fleet restraint, overdraw separation, and temporal aliasing (统一下行、参数化开放舰队约束、超取分离与时间混叠)](families/h.md#unified-drawdown-overdraw-and-aliasing) | 1. [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient)<br>2. [Fine-step stock under coarse rule cadences and the pace–margin sandwich (粗节律下之细步存量与节奏裕度夹击)](families/h.md#paced-stock-and-cadence-margin-sandwich) (sufficient) | [A pool that recruits through itself](families/d.md#a-pool-that-recruits-through-itself) (witness), [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) (reading), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (argued), [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient), [Fine-step stock under coarse rule cadences and the pace–margin sandwich (粗节律下之细步存量与节奏裕度夹击)](families/h.md#paced-stock-and-cadence-margin-sandwich) (sufficient), [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) (reading), [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) (argued), [Readings revised at descent: a share moving by selection and revision, locked where closed under revision](families/h.md#readings-revised-spread-and-locked) (reading), [A selection read off the pool its own course gives registers no removal](families/b.md#selection-read-off-its-own-survivors) (argued), [Several optimizers](families/b.md#several-optimizers-drain-by-their-joint-capacity) (argued), [The lock draws its readers out](families/c.md#the-lock-draws-its-readers-out) (argued), [The rest outruns the renewal](families/b.md#the-rest-outruns-the-renewal) (argued), [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient) |
 | [Dynamical scope selection, myopic invasion collapse, and reciprocal open-interface stability (动态视域选择、近视入侵崩溃与互惠开放接口稳定)](families/h.md#dynamical-scope-and-reciprocal-stability) | 1. [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient) | [A pool that recruits through itself](families/d.md#a-pool-that-recruits-through-itself) (witness), [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) (reading), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (argued), [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient), [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) (reading), [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) (argued), [Readings revised at descent: a share moving by selection and revision, locked where closed under revision](families/h.md#readings-revised-spread-and-locked) (reading), [A selection read off the pool its own course gives registers no removal](families/b.md#selection-read-off-its-own-survivors) (argued), [Several optimizers](families/b.md#several-optimizers-drain-by-their-joint-capacity) (argued), [The lock draws its readers out](families/c.md#the-lock-draws-its-readers-out) (argued), [The rest outruns the renewal](families/b.md#the-rest-outruns-the-renewal) (argued), [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient) |
 | [Continuous and stochastic alignment realizations over Mathlib reals (基于 Mathlib 实数的连续与随机对齐实现)](families/h.md#continuous-stochastic-alignment-reals) | 1. [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient) | [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient) |
-| [Composed zero-axiom master alignment spine and sharpness suite (零公理组合主对齐脊柱与边界锐度反例集)](families/h.md#master-alignment-spine-and-sharpness) | 1. [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient) | [A pool that recruits through itself](families/d.md#a-pool-that-recruits-through-itself) (witness), [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) (reading), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (argued), [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient), [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) (reading), [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) (argued), [Readings revised at descent: a share moving by selection and revision, locked where closed under revision](families/h.md#readings-revised-spread-and-locked) (reading), [A selection read off the pool its own course gives registers no removal](families/b.md#selection-read-off-its-own-survivors) (argued), [Several optimizers](families/b.md#several-optimizers-drain-by-their-joint-capacity) (argued), [The lock draws its readers out](families/c.md#the-lock-draws-its-readers-out) (argued), [The rest outruns the renewal](families/b.md#the-rest-outruns-the-renewal) (argued), [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient) |
+| [Composed zero-axiom master alignment spine and sharpness suite (零公理组合主对齐脊柱与边界锐度反例集)](families/h.md#master-alignment-spine-and-sharpness) | 1. [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient)<br>2. a witness: the constructed MasterSpineWitness system stays in its viability kernel with its port exposed and with it hidden, beside constructed systems that each fail one safeguard (witness)<br>3. a witness: one constructed spine that stays viable, beside constructed drawdowns that empty a shared substrate, a hidden coupling and an uncoordinated commons, and a paced stock that holds at reserve 6 and fails at 5 (witness) | [A pool that recruits through itself](families/d.md#a-pool-that-recruits-through-itself) (witness), [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) (reading), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (argued), [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient), [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) (reading), [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) (argued), [Readings revised at descent: a share moving by selection and revision, locked where closed under revision](families/h.md#readings-revised-spread-and-locked) (reading), [A selection read off the pool its own course gives registers no removal](families/b.md#selection-read-off-its-own-survivors) (argued), [Several optimizers](families/b.md#several-optimizers-drain-by-their-joint-capacity) (argued), [The lock draws its readers out](families/c.md#the-lock-draws-its-readers-out) (argued), [The rest outruns the renewal](families/b.md#the-rest-outruns-the-renewal) (argued), [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient) |
 | [Polynomial dynamic interfaces, serialized reconfiguration, and coupled laxity](families/h.md#polynomial-dynamic-interfaces-and-coupled-laxity) | 1. [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (exact)<br>2. Viability.Kernel of closedProcess (A ⊕ B) under composeContract and closedGuard (sufficient)<br>3. Viability.Kernel preserved across serialized epoch-reserve reconfiguration steps (sufficient)<br>4. finite-step depletion inside blind mode when dynamic mode switching stays unadapted (witness) | [A pool that recruits through itself](families/d.md#a-pool-that-recruits-through-itself) (witness), [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) (reading), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (argued), [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (exact), [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) (reading), [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) (argued), [Readings revised at descent: a share moving by selection and revision, locked where closed under revision](families/h.md#readings-revised-spread-and-locked) (reading), [A selection read off the pool its own course gives registers no removal](families/b.md#selection-read-off-its-own-survivors) (argued), [Several optimizers](families/b.md#several-optimizers-drain-by-their-joint-capacity) (argued), [The lock draws its readers out](families/c.md#the-lock-draws-its-readers-out) (argued), [The rest outruns the renewal](families/b.md#the-rest-outruns-the-renewal) (argued), [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient) |
 | [Endogenous order formation, scope co-evolution, course Nash obstruction, and firewall](families/h.md#endogenous-order-scope-coevolution-and-nash) | 1. restored unique restrained pure Nash equilibrium (r0, r0) on the widened menu {r0, d0} (sufficient)<br>2. [Polynomial dynamic interfaces, serialized reconfiguration, and coupled laxity](families/h.md#polynomial-dynamic-interfaces-and-coupled-laxity) (sufficient)<br>3. collapse of restrained symmetric pure Nash and non-entailment of Unrestricted under rival valuations (sufficient) | [A pool that recruits through itself](families/d.md#a-pool-that-recruits-through-itself) (witness), [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) (reading), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (argued), [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient), [Polynomial dynamic interfaces, serialized reconfiguration, and coupled laxity](families/h.md#polynomial-dynamic-interfaces-and-coupled-laxity) (sufficient), [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) (reading), [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) (argued), [Readings revised at descent: a share moving by selection and revision, locked where closed under revision](families/h.md#readings-revised-spread-and-locked) (reading), [A selection read off the pool its own course gives registers no removal](families/b.md#selection-read-off-its-own-survivors) (argued), [Several optimizers](families/b.md#several-optimizers-drain-by-their-joint-capacity) (argued), [The lock draws its readers out](families/c.md#the-lock-draws-its-readers-out) (argued), [The rest outruns the renewal](families/b.md#the-rest-outruns-the-renewal) (argued), [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient) |
 | [Unified zero-axiom Becoming master spine, grammar lifts, and K6 firewall](families/h.md#whole-becoming-master-spine) | 1. [Composed zero-axiom master alignment spine and sharpness suite (零公理组合主对齐脊柱与边界锐度反例集)](families/h.md#master-alignment-spine-and-sharpness) (sufficient)<br>2. full five-grammar unification, U1-U4 sharpness panorama, K6 compatibility, and Unrestricted non-entailment (given at least one standpoint and one formation) (sufficient)<br>3. constructive arithmetic instantiation of every MasterSpine claim on witnessArchitecture (witness) | [A pool that recruits through itself](families/d.md#a-pool-that-recruits-through-itself) (witness), [A reading kept by its update, and the reading its own history carries](families/d.md#a-reading-kept-by-its-update) (reading), [Lax multi-scale viability simulation and vertical tower composition (松弛多尺度存续模拟与塔式纵向复合)](families/h.md#lax-multi-scale-viability) (sufficient), [The loss read in time by the others, joined to the critical mass](families/c.md#loss-read-in-time-by-the-others) (reading), [The point of no return of a regime](families/a.md#margin-of-a-regime) (argued), [Composed zero-axiom master alignment spine and sharpness suite (零公理组合主对齐脊柱与边界锐度反例集)](families/h.md#master-alignment-spine-and-sharpness) (sufficient), [Open-interface composition, boundary hiding, structural replacement, and laxity (开放接口组合、边界隐藏、异构替换与松弛仿真)](families/h.md#open-interface-composition-and-replacement) (sufficient), [Readers drawn from the selected](families/c.md#readers-drawn-from-the-selected) (reading), [Reading in time: a selection read off continuation reads a loss before its point of no return, or too late](families/b.md#reading-a-loss-in-time) (argued), [Readings revised at descent: a share moving by selection and revision, locked where closed under revision](families/h.md#readings-revised-spread-and-locked) (reading), [A selection read off the pool its own course gives registers no removal](families/b.md#selection-read-off-its-own-survivors) (argued), [Several optimizers](families/b.md#several-optimizers-drain-by-their-joint-capacity) (argued), [The lock draws its readers out](families/c.md#the-lock-draws-its-readers-out) (argued), [The rest outruns the renewal](families/b.md#the-rest-outruns-the-renewal) (argued), [Selection blind beyond the coupling closure](families/b.md#unselected-beyond-the-coupling-closure) (sufficient) |

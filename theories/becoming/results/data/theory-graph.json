@@ -5,7 +5,7 @@
   "atlas_nodes": 0,
   "total_nodes": 3423,
   "formal_reuse_edges": 1527,
-  "total_edges": 7866,
+  "total_edges": 7867,
   "formal_reuse_proof_use_counts": {
    "confirmed_direct": 1104,
    "confirmed_reverse_only": 57,
@@ -1624,7 +1624,7 @@
    "id": "record:concern-emergence-and-open-ontology-phases",
    "type": "result",
    "record": "concern-emergence-and-open-ontology-phases",
-   "title": "Endogenous concern-order emergence across open ontologies and L1–L3 phases",
+   "title": "Concern-preserving handoffs and persistence of a prestated wide-concern type (L1–L3)",
    "title_zh": "",
    "status": "recorded-checked",
    "kind": "theorem",
@@ -61745,6 +61745,11 @@
     ]
    ],
    "proof_use_status": "confirmed_direct"
+  },
+  {
+   "from": "record:master-alignment-spine-and-sharpness",
+   "to": "record:polynomial-dynamic-interfaces-and-coupled-laxity",
+   "type": "related"
   },
   {
    "from": "record:master-alignment-spine-and-sharpness",

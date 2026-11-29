@@ -14,11 +14,11 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 
 | What | Measured |
 |---|---:|
-| Exits that name a destination (a dynamic, or a state in words) that a law shows | 471 of 488 |
-| Exits that name a destination no law shows (argued, conjectured, read or open) | 17 of 488 |
+| Exits that name a destination (a dynamic, or a state in words) that a law shows | 473 of 490 |
+| Exits that name a destination no law shows (argued, conjectured, read or open) | 17 of 490 |
 | Dynamics with no exit | 50 of 254 |
 | Transitions that name what they lie between | 105 of 110 |
-| Exits that say which premise they drop (none, where they leave within the premises) | 333 of 488 |
+| Exits that say which premise they drop (none, where they leave within the premises) | 335 of 490 |
 | Dynamics read for the premises their laws take | 254 of 254 |
 | Tests bound to the dynamics they bear on, by the atlas's bindings (only dynamics read for their premises are bound) | 68 of 81 |
 | Tests joined to records exactly: a record cites a file in a folder holding that test alone | 11 of 81 |
@@ -30,12 +30,12 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | Crosswalk entries that reach a dynamic through a record | 832 of 1,183 |
 | Live theorem records the atlas's dynamics do not cite | 119 of 592 |
 | Nodes of the theory graph that are a dynamic, exit, transition, test, premise or correspondence | 0 of 3,423 |
-| `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 1,527 of 7,866 |
+| `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 1,527 of 7,867 |
 | Live hypotheses, and their distinct wordings | 1,449, 1,369 |
 
 ## Exits and transitions
 
-488 exits on 254 dynamics. 130 name another dynamic as their destination and 358 name a state in words (17 of these 488 with no law showing it: argued, conjectured, read or open); 0 name none. 192 are witnesses: a constructed example that shows a course can leave, with no condition for it. 50 dynamics have no exit. 105 of 110 transitions name what they lie between (their `between`); the rest have a kind, a condition, declarations and records, and no ends yet.
+490 exits on 254 dynamics. 130 name another dynamic as their destination and 360 name a state in words (17 of these 490 with no law showing it: argued, conjectured, read or open); 0 name none. 194 are witnesses: a constructed example that shows a course can leave, with no condition for it. 50 dynamics have no exit. 105 of 110 transitions name what they lie between (their `between`); the rest have a kind, a condition, declarations and records, and no ends yet.
 
 | Family | Dynamics | With no exit | Exits | Naming a destination | Witnesses | Transitions |
 |---|---:|---:|---:|---:|---:|---:|
@@ -46,7 +46,7 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | E. Waiting and reciprocity | 10 | 3 | 15 | 15 | 4 | 5 |
 | F. Cycles and alternation | 24 | 15 | 11 | 11 | 2 | 7 |
 | G. Closure and stagnation | 18 | 0 | 60 | 60 | 36 | 0 |
-| H. Kept regions, renewal, generation | 67 | 10 | 141 | 141 | 45 | 25 |
+| H. Kept regions, renewal, generation | 67 | 10 | 143 | 143 | 47 | 25 |
 
 **The exits that name a destination.**
 
@@ -274,6 +274,8 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | [market-model-share-margin-and-ends](families/a.md#market-model-share-margin-and-ends) (exit 1) | where the margin M = α(1 − θ) − βλθ is negative, the floor is not protected: some level θ ≤ q ≤ 1 under some influence 0 ≤ w ≤ λ falls below θ at the next step | exact |
 | [market-model-share-margin-and-ends](families/a.md#market-model-share-margin-and-ends) (exit 2) | a witness: in the original example at β = 1/2 with no shocks, from the box about the maintenance end with stock at least 5, the guarded history never stops | witness |
 | [master-alignment-spine-and-sharpness](families/h.md#master-alignment-spine-and-sharpness) (exit 1) | [open-interface-composition-and-replacement](families/h.md#open-interface-composition-and-replacement) | sufficient |
+| [master-alignment-spine-and-sharpness](families/h.md#master-alignment-spine-and-sharpness) (exit 2) | a witness: the constructed MasterSpineWitness system stays in its viability kernel with its port exposed and with it hidden, beside constructed systems that each fail one safeguard | witness |
+| [master-alignment-spine-and-sharpness](families/h.md#master-alignment-spine-and-sharpness) (exit 3) | a witness: one constructed spine that stays viable, beside constructed drawdowns that empty a shared substrate, a hidden coupling and an uncoordinated commons, and a paced stock that holds at reserve 6 and fails at 5 | witness |
 | [merged-distinctions-stay-merged](families/g.md#merged-distinctions-stay-merged) (exit 1) | a merged distinction returns only where some formation outside the group does not hold the imposed form at the sense: where every formation, imposed on or kept, holds it at step n, all hold it at every later step | necessary |
 | [merged-distinctions-stay-merged](families/g.md#merged-distinctions-stay-merged) (exit 2) | after the step at which h, holding the imposed form at m', hears at m a formation j whose form there is not the imposed one, under the rule that always takes the form heard, h tells m from m' (r.state (n + 1) h m ≠ r.state (n + 1) h m') although the imposed code merges them | sufficient |
 | [merged-distinctions-stay-merged](families/g.md#merged-distinctions-stay-merged) (exit 3) | where all hold an imposed code, a form x coined by o at m, not the form the code gives m', broadcast to every formation under the rule always, leaves every formation telling m from m' | sufficient |
@@ -663,7 +665,7 @@ Where a folder holds several tests, a join through it cannot tell which: 10 fold
 
 The theory graph has 3,423 nodes (1,724 text, 622 result, 563 section, 470 module, 41 concept, 3 dossier), and none of them is a dynamic, exit, transition, test, premise or correspondence: the atlas and the graph share no node. They meet only through records: 247 of 254 dynamics cite a record that is a result node of the graph, and 7 cite no record ([four-routes-of-transition](families/a.md#four-routes-of-transition), reading; [capture-reaching-the-routes-of-correction](families/c.md#capture-reaching-the-routes-of-correction), reading; [selection-for-narrowing-what-couples-in](families/c.md#selection-for-narrowing-what-couples-in), reading; [self-reproducing-selection-across-carriers](families/c.md#self-reproducing-selection-across-carriers), open; [locked-seeking](families/d.md#locked-seeking), reading; [obscuration-and-reopening](families/d.md#obscuration-and-reopening), reading; [cooperation-read-as-giving-that-waits](families/e.md#cooperation-read-as-giving-that-waits), reading).
 
-> **Honesty warning (machine-generated):** `theory-graph.json` carries 0 of 3,423 atlas nodes (atlas entities live in `atlas.json` and meet the graph through records and chapter-section anchors) and 1,527 `formal-reuse` edges (of 7,866 total edges). Those `formal-reuse` edges are non-Lean-verified record metadata links (`dependencies` fields in record JSON), not checked against Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, read `THEOREM-CONNECTIVITY.json` and `theories/becoming/results/atlas/proof-uses/`.
+> **Honesty warning (machine-generated):** `theory-graph.json` carries 0 of 3,423 atlas nodes (atlas entities live in `atlas.json` and meet the graph through records and chapter-section anchors) and 1,527 `formal-reuse` edges (of 7,867 total edges). Those `formal-reuse` edges are non-Lean-verified record metadata links (`dependencies` fields in record JSON), not checked against Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, read `THEOREM-CONNECTIVITY.json` and `theories/becoming/results/atlas/proof-uses/`.
 
 ## Declarations
 

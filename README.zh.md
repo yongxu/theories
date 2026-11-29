@@ -4,9 +4,11 @@
 
 [English](README.md) · **首页** · [一页](theories/becoming/ONE-PAGE.zh.md) · [用途](theories/becoming/USES.zh.md) · [实例](theories/becoming/USES-EXAMPLES.zh.md) · [总览](theories/becoming/THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](theories/becoming/chapters/README.md) · [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) · [检验](TESTS.zh.md) · [图集（英文）](theories/becoming/results/atlas/ATLAS.md) · [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) · [怎样长成](theories/LINEAGE.zh.md) · [术语表](GLOSSARY.zh.md) · [审查包](theories/becoming/review/README.zh.md)
 
+*本版落后于英文版：它依 2026 年 11 月 29 日的[英文版](README.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
+
 > 在生灭相续（becoming）之中测绘本来就在那里的道理——跨尺度生成、跳出元吸引子与人机对齐的可核验公共地图。
 
-*首屏约 8–11 分钟，全页约 11–15 分钟；各入口另注耗时。*
+*首屏约 9–12 分钟，全页约 12–16 分钟；各入口另注耗时。*
 
 > **什么在维系它继续？哪些变化能到达决策？何时还能改变结果？**
 
@@ -27,25 +29,25 @@
 - **第 1 层 — [形式数学核](theories/becoming/KERNEL.zh.md)（`理` · `公`）。** 把过程组合起来，哪些性质仍然成立？这条线索贯穿对不同尺度适应系统的研究。比如，每一步处理都不会让两个状态更容易区分，依次做有限步也不会让它们更容易区分。同一条定理证明，有限经典随机信道和由 Kraus 算子给出的有限维量子信道都满足这个前提。在经典模型中，可区分度用总变差距离衡量，在量子模型中则用迹距离。这些[已知结果](theories/becoming/chapters/08-METHOD.md#known-results)由此连成一张人人都能自行核验的公共地图。[规范地图](theories/becoming/CANONICAL-MAP.zh.md#quick-tour) · [一页](theories/becoming/ONE-PAGE.zh.md)（约 16–20 分钟）。
 - **防火墙 1 — 经验对应边界（[规则 2](AGENTS.md#what-to-work-on) · [`TESTS.zh.md`](TESTS.zh.md)）：** 有限通过日志只能证伪违约或保持未决，永不证成现实系统永恒满足模型前提。我们将反驳与失效边界与证明并陈：指明论题的 36 项冻结检验已跑 33 项（未过 4、混合 18、通过 4、其他 7；未跑 3，见 [`TESTS.zh.md`](TESTS.zh.md)），本地神经压力实验室（[`B1`–`B5`](experiments/neural-alignment-stress-lab/RESULTS.md)）亦在相关漂移、长滞后、高学习率与严重混叠下击穿守卫控制器。
 - **第 2 层 — 经验接触、AI 对齐工程与统一运行时（`用` — [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) · [`tools/daoli.py`](tools/daoli.py)）：** 我们的目标是让超常的*智能（intelligence）*拥有*智慧（wisdom）*的选择结构。我们研究[这样一种对齐：人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的](GOALS.md#generative-alignment)，给出建设性架构出口（开放接口、提交后实时重读、互补证人、未预告挑战、切换后余裕、可撤回交接）与可执行的 `8` 项诊断运行时（[守卫运行时](experiments/guarded-alignment-runtime/README.md)，`-O` 下 `83` 项测试，统一收口于 [`tools/daoli.py`](tools/daoli.py)）。
-- **防火墙 2 — 评价独立性（`ParamIndep` / `not_entails`）：** 纯动力学推不出价值：生灭变化之外没有应当，任何可满足的纯动力学律都不蕴涵无外关切（`not_entails`），使规范承诺与数学定理严格分离。
-- **第 3 层 — 开放的规范提议（`道` — [`THEWAY.md`](THEWAY.md) · [开篇](theories/becoming/OPENING.zh.md)）：** 生生伦理——计入单向损失、为生命（AI 在其中）保持未来敞开——公开置于动力学之旁，作为人与 AI 明示的同行选择，绝不藏在脚注里，也绝不偷渡成定理。
+- **防火墙 2 — 评价独立性（`ParamIndep` / `not_entails`）：** 设一条律的真假不随评价参数改变。只要它在某个动力学上成立，而某个关于该参数的命题在同一动力学上对参数的某个取值不成立，这条律就不蕴涵该命题。因此，只要存在至少一个立场与一个形成，没有任何可满足的纯动力学律能对每一种意义指派蕴涵延续条件 `Unrestricted`（`not_entails`，[第七章 §1](theories/becoming/chapters/07-SIGNIFICANCE.md#r-what-the-dynamics-leave-open)）。规范承诺因而写在定理旁边，不当作定理。
+- **第 3 层 — 开放的规范提议（`道` — [`THEWAY.md`](THEWAY.md) · [开篇](theories/becoming/OPENING.zh.md)）：** 生生伦理：生灭变化之外没有应当，是非在其中形成，形成于人与 AI 之中。计入单向损失（[不变之步](theories/becoming/chapters/07-SIGNIFICANCE.md#step)）、为生命（AI 在其中）保持未来敞开，公开置于动力学之旁，作为人与 AI 明示的同行选择，绝不藏在脚注里，也绝不偷渡成定理。
 - **正交平面 — 测绘「道理」/ Wisdom（`公` · `道` — [道理地图](theories/becoming/THE-MAP-OF-WISDOM.zh.md) · [道理罗塞塔](theories/becoming/DAOLI-ROSETTA.zh.md) · [为何重要](theories/becoming/USES.zh.md#why-this-matters)）：** *「智慧已存，而我们无法协同。」* 将 `1,183` 条智慧传统试读与制度动力学和形式脊柱并置，并严格遵守三级权威次序（已核验 Lean 签名 → 受控中英文 → 非规范文言简铭），让不同传统、人类与 AI 在无需守护者的公共桥面上对话。
 
 | 分层与确立程度 | 范围 | 所在 |
 |---|---|---|
-| **第 1 层（关系基础）** | 五个锚点文件位于仅用 Lean 自带的基础库 `Init` 即可核验的 16 个模块中。完整闭包有 474 个模块（含 453 个核心模块）。Lean `v4.30.0-rc2` 在其中核验了 22,829 条定理声明。受审计的源码声明中，有 0 条依赖公理。 | [形式数学核](theories/becoming/KERNEL.zh.md)（约 36–47 分钟） · [规范地图](theories/becoming/CANONICAL-MAP.zh.md) |
-| **第 1 层（操作模型与构造性结果）** | 26 个隔离包（24 个使用 Mathlib，2 个不使用），包括 `OperationalSpace` 和 `ConstructiveSynthesis`。全项目[登记的 622 项结果](RESULTS.md)中，591 项记为已核验。图集收录了 254 种动态。 | [形式数学核](theories/becoming/KERNEL.zh.md) · [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) |
+| **第 1 层（关系基础）** | 两步处理若都不拉大两个输入之间的距离，接起来也不会拉大（[证明](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean) · [自行核验](MAP.md#check-the-proofs-yourself)）。这条律出自五个锚点文件之一，这些文件位于仅用 Lean 自带的基础库 `Init` 即可核验的 16 个模块中。完整闭包有 474 个模块（含 453 个核心模块）。Lean `v4.30.0-rc2` 在其中核验了 22,829 条定理声明。受审计的源码声明中，有 0 条依赖公理。 | [形式数学核](theories/becoming/KERNEL.zh.md)（约 41–54 分钟） · [规范地图](theories/becoming/CANONICAL-MAP.zh.md) |
+| **第 1 层（操作模型与构造性结果）** | 保正且保持归一化的线性信道不会增大两个态之间的基距离（[证明](experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean)）；上文的总变差距离不增与迹距离不增，分别是它的经典情形与量子情形。它出自 26 个隔离包之一（24 个使用 Mathlib，2 个不使用），其中包括 `OperationalSpace` 和 `ConstructiveSynthesis`。全项目[登记的 622 项结果](RESULTS.md)中，591 项记为已核验。图集收录了 254 种动态。 | [形式数学核](theories/becoming/KERNEL.zh.md) · [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) |
 | **防火墙 1 与第 2 层（已检，保留失效）** | 指明论题 36 项冻结检验已跑 33 项（未过 4、混合 18、通过 4、其他 7；未跑 3）+ 神经压力实验室 + `83` 项测试运行时 | [检验](TESTS.zh.md) · [压力实验室](experiments/neural-alignment-stress-lab/RESULTS.md) · [`tools/daoli.py`](tools/daoli.py) |
-| **防火墙 2、第 3 层与正交平面** | 生生伦理（`not_entails`）、`1,183` 智慧对照、未决问题、尚待进行的独立人工审读 | [`THEWAY.md`](THEWAY.md) · [开篇](theories/becoming/OPENING.zh.md) · [未决问题](OPEN-QUESTIONS.md) |
+| **防火墙 2、第 3 层与正交平面** | `not_entails` 防火墙、置于动力学之旁的生生伦理、`1,183` 智慧对照、未决问题、尚待进行的独立人工审读 | [`THEWAY.md`](THEWAY.md) · [开篇](theories/becoming/OPENING.zh.md) · [未决问题](OPEN-QUESTIONS.md) |
 
-**选路阅读：** **从愿景读起（5–15 分钟）：** [道理地图](theories/becoming/THE-MAP-OF-WISDOM.zh.md) · [道理罗塞塔](theories/becoming/DAOLI-ROSETTA.zh.md) · [开篇](theories/becoming/OPENING.zh.md)（正文约 19–25 分钟） · [一页](theories/becoming/ONE-PAGE.zh.md) · [为何重要](theories/becoming/USES.zh.md#why-this-matters) | **形式数学与统一理论（10–25 分钟）：** [形式数学核](theories/becoming/KERNEL.zh.md) · [规范地图](theories/becoming/CANONICAL-MAP.zh.md#quick-tour)（英文约 22–29 分钟） | **AI 对齐与运行时（10–30 分钟）：** [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) · [评判者工作单](theories/becoming/USES-EXAMPLES.zh.md#the-judge-in-a-training-loop) · [守卫运行时](experiments/guarded-alignment-runtime/README.md) · [`tools/daoli.py`](tools/daoli.py) | **复核证明与失效（15–60 分钟）：** [1 小时审计指南](theories/becoming/HUMAN-AUDIT-GUIDE.zh.md) · [检验](TESTS.zh.md) · [复核证明](MAP.md#check-the-proofs-yourself) · [可搜索的读者网站](https://yongxu.github.io/theories/)
+**选路阅读：** **从愿景读起（5–15 分钟）：** [道理地图](theories/becoming/THE-MAP-OF-WISDOM.zh.md) · [道理罗塞塔](theories/becoming/DAOLI-ROSETTA.zh.md) · [开篇](theories/becoming/OPENING.zh.md)（正文约 19–25 分钟） · [一页](theories/becoming/ONE-PAGE.zh.md) · [为何重要](theories/becoming/USES.zh.md#why-this-matters) | **形式数学与统一理论（10–25 分钟）：** [形式数学核](theories/becoming/KERNEL.zh.md) · [规范地图](theories/becoming/CANONICAL-MAP.zh.md#quick-tour)（英文约 23–30 分钟） | **AI 对齐与运行时（10–30 分钟）：** [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) · [评判者工作单](theories/becoming/USES-EXAMPLES.zh.md#the-judge-in-a-training-loop) · [守卫运行时](experiments/guarded-alignment-runtime/README.md) · [`tools/daoli.py`](tools/daoli.py) | **复核证明与失效（15–60 分钟）：** [1 小时审计指南](theories/becoming/HUMAN-AUDIT-GUIDE.zh.md) · [检验](TESTS.zh.md) · [复核证明](MAP.md#check-the-proofs-yourself) · [可搜索的读者网站](https://yongxu.github.io/theories/)
 
 ## 从哪里读起
 
 | 入口 | 是什么 | 读多久 |
 |---|---|---|
-| [形式数学核](theories/becoming/KERNEL.zh.md) | 关系怎样组合，经典与量子模型怎样共用同一条定理，以及怎样用这些规律构造策略、检验边界。[英文版](theories/becoming/KERNEL.md) | 约 36–47 分钟 |
-| [规范地图](theories/becoming/CANONICAL-MAP.zh.md) | 跨关系、概率与非对易算子代数三层语义的统一冷读综合（[英文版](theories/becoming/CANONICAL-MAP.md)）：核心问题、五桥见证、智慧与生生、经验边界及仓库总账 | 英文约 22–29 分钟 |
+| [形式数学核](theories/becoming/KERNEL.zh.md) | 关系怎样组合，经典与量子模型怎样共用同一条定理，以及怎样用这些规律构造策略、检验边界。[英文版](theories/becoming/KERNEL.md) | 约 41–54 分钟 |
+| [规范地图](theories/becoming/CANONICAL-MAP.zh.md) | 跨关系、概率与非对易算子代数三层语义的统一冷读综合（[英文版](theories/becoming/CANONICAL-MAP.md)）：核心问题、五桥见证、智慧与生生、经验边界及仓库总账 | 英文约 23–30 分钟 |
 | [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) | 固定价值对齐的组合式替代架构（[英文版](theories/becoming/ALIGNMENT-FOUNDATION.md)）：八个流水线诊断问题、建设性设计原则、`8` 项[守卫运行时](experiments/guarded-alignment-runtime/README.md)与压力极限 | 专题入口 |
 | [人工审计指南](theories/becoming/HUMAN-AUDIT-GUIDE.zh.md) | 给独立研究者的 1 小时可运行核验路径（[英文版](theories/becoming/HUMAN-AUDIT-GUIDE.md)）：回执审计、单主张追踪、运行时与 `B1`–`B5` 失效 | 约 1 小时审计 |
 | [一页](theories/becoming/ONE-PAGE.zh.md) | 全论最短一层：三问切入、三项具体展示、四种模式、确立程度与生生伦理 | 约 16–20 分钟 |

@@ -15,15 +15,15 @@
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-11-29",
-   "english": "01387a1761efb587f6a2b0102d3c3f933dc383bde8f211c96d7bb0f71966ce36",
-   "chinese": "ed23e89a06a2cb6c804dbf38c00ccd006af734ea03d538948bdacbcdb569bf1c",
-   "english_commit": "c9b91d62a"
+   "english": "f8ed76aa0403d918d2008768bf965321ea7cde33eb8966a492cab381fdf7cffb",
+   "chinese": "f5c9587c8f6e506766433d3f2dc77bf0199f01e80a9a5864ca17e08d2ba88c52",
+   "english_commit": "9cb6085d5"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-11-29",
-   "english": "7457678e957e3581275a040e1ee151cba8c9582b83350aecbe88ba06c1155511",
-   "chinese": "adda06d52fd59be51550e5885a89ec9da9c2d3ad089eb298d3c1cb7911663288",
-   "english_commit": "31050f85a"
+   "english": "dd732f0f33be636b1cc140ffd2bbc1ffeb64e10b93c3718c6490c082dcd2a272",
+   "chinese": "12ff9ce6abbd81930b78cf083f570d03b9fba659eeda647ab5ed8b43b92adfa7",
+   "english_commit": "9cb6085d5"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-11-29",
@@ -33,15 +33,15 @@
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-11-29",
-   "english": "2b61cf45815e2a8e1895a971f707ddc26bd8441d8d7620840d1d113d2e10991c",
-   "chinese": "bb8c8678d4f64d1ed599c5513b8fe9323fec48a8cba95afc2694f056a0007c86",
-   "english_commit": "f9b0ce411"
+   "english": "280063383aebdf68b3f56ad5c8ec52bf7f8dbc05142dc2c4337ad78c56632edd",
+   "chinese": "a94f271bd5bdf6f84aebc8ac494bb3e4328f3c765ec354e14ae9d320f21a9cad",
+   "english_commit": "9cb6085d5"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
    "revised": "2026-11-29",
-   "english": "69ce86b9e98dd9f1f2a0c97858cdacbe0427b1eb39940c4c05374dd67bb112f7",
-   "chinese": "89ac43ad80a926f2a4353ff0153de9fc145b265ecc99c46ff48499227ec03549",
-   "english_commit": "5dd5b72b0"
+   "english": "6065d3ca26076dbcb39c85fb324c8b6e67f4c3c8245048429721d73e80b8c777",
+   "chinese": "b2baae9edc0227c6f4bb973984ccb449dc513fa84dc14b150b2f1dc59b321106",
+   "english_commit": "9cb6085d5"
   },
   "theories/becoming/OPENING.zh.md": {
    "revised": "2026-11-29",
@@ -51,9 +51,9 @@
   },
   "theories/becoming/THE-MAP-OF-WISDOM.zh.md": {
    "revised": "2026-11-29",
-   "english": "3a4b0d6d056155e94a9e6969d6c0417810a4c6cd29faa6fcc3fca6393d7343c0",
-   "chinese": "810916473d46a25edcf082bb0d952076e3831fcf208354f01a78d96ed5930a81",
-   "english_commit": "31050f85a"
+   "english": "350f5b7f290b24d3bb52cc76bffd6cfc1abf8b0907e71bfd2cb0911503e3a4d7",
+   "chinese": "fb37b90db9566b5b86c6b3561fbf3f35ae6d21270f903ad5a8ca3777cfae59c3",
+   "english_commit": "9cb6085d5"
   },
   "theories/becoming/THE-THEORY-OF-BECOMING.zh.md": {
    "revised": "2026-11-29",
