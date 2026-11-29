@@ -6,7 +6,7 @@
 
 *AI 撰写的形式规范，2026 年 11 月 29 日版，通读约需 35–45 分钟。*
 
-把几个过程接起来，或换一个尺度看，哪些性质还能保留？假设一个信号经过两步处理。如果每一步都不会拉大两个可能输入之间的距离，那么把两步接起来，也不会拉大这个距离。这条结构规律只用到了大小关系的传递性。数学核的操作部分进一步证明哪些信道满足这个前提。保正且保持归一化的线性信道不会增大两个态之间的基距离。在有限概率分布上，得到的是总变差距离不增。在有限维量子态上，得到的是经过 Kraus 信道后迹距离不增。[组合律证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean) · [信道定理证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean)
+把几个过程接起来，或换一个尺度看，哪些性质还能保留？假设一个信号经过两步处理。如果每一步都不会拉大两个可能输入之间的距离，那么把两步接起来，也不会拉大这个距离。这条结构规律只用到了大小关系的传递性。数学核的操作部分进一步证明哪些信道满足这个前提。保正且保持归一化的线性信道不会增大两个态之间的基距离。在有限概率分布上，得到的是总变差距离不增。对有限维量子态，若信道由一组有限的 Kraus 算子给出，则经过信道后迹距离不增。[组合律证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean) · [信道定理证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean)
 
 换尺度时也可以问，哪些目标仍然可达？若微观路径都能投影，且每条商空间路径都能从每个代表元提升，则每段历史之后哪些宏观目标仍然可达（AG EF），在两个尺度上完全一致。在四状态模型 W3 中，预算内的观测可精确回答这些查询。五个构造性包在同一条经过核验的周期表行中汇合，另用一对 Bell 态与双通道储备装置（ConePlant）作独立见证。[五个构造性包共用的周期表行](#五个构造性包共用的周期表行)
 
