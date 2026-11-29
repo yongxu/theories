@@ -4,6 +4,8 @@ Ren, 30 November 2026, 03:09 WIB ([his words](../../../../sources/15-codex-theor
 
 So this page is the process, not the map. A paradigm here is any system of thought: a tradition, a school, a science or a framing, as `chinese/daoist/zhuangzi`, `greek/stoic`, `science/ecology/resilience` or `economics/institutional`. One run turns one paradigm into one or more reading passes in this store. It should reach the bar of the first passes (rows WT and DT, 29–30 November) without re-inventing their method or repeating their mistakes. Any session or agent lane can run it. Ren's part is his decisions, and his reading.
 
+**The first run: the pre-Qin writings.** Ren chose them at 03:14 WIB ([his words](../../../../sources/15-codex-theory-conversations/2026-11-30-the-pre-qin-writings-first.md): "我大概会选择先秦的文，嗯，但是其他的选择也可以"). It is one pass per school, since 先秦 holds many systems in one language. It begins with 墨子 (`chinese/mohist`), the major school least present on the map: one crosswalk entry, four mentions in the chapters, and no stored text yet. Its run tests every step, including the download of a public-domain text (step 3) and a system of argument and naming in the Canon (墨經).
+
 ## The steps
 
 | # | Step | What it produces | Tool | Gate |
