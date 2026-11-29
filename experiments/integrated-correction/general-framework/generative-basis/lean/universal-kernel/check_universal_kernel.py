@@ -59,6 +59,7 @@ QOL_MODULES = [
 ]
 OPERATIONAL_SPACE_ROOT = LEAN_ROOT / "operational-space"
 OPERATIONAL_SPACE_MODULES = [
+    "OperationalSpace.RealScale",
     "OperationalSpace.Base",
     "OperationalSpace.Classicality",
     "OperationalSpace.DonskerVaradhan",

@@ -1,0 +1,79 @@
+import Becoming.ReadingWindowChoice
+import Becoming.ReadingWindowExtremes
+
+/-! # Comparing the counted errors at one endpoint
+
+Each error counts independent signs. Products with the other window's
+denominator compare the two means even when their course counts differ. -/
+
+namespace Becoming.ReadingWindow
+
+/-- After n rises of size d, if the total rise exceeds 2B, the counted
+mean squared error of the whole stretch strictly exceeds B² at any noise amplitude. -/
+theorem whole_error_exceeds (q : Nat → Nat) (d e S n B : Nat)
+    (late : 2 * B < d * n) (rise : ∀ i, i < n → q (S+i+1) = q (S+i) + d) :
+    denominator n * (B * B) < error q e S n := by
+  let w := n + 1
+  apply Naturals.lt_of_mul_lt_mul_left (m := 4)
+  rw [ramp_error q d e S n rise]
+  change 4 * ((2^w * (w*w)) * (B*B)) < 2^w * (w * ReadingWindowOrder.numerator d (e*e) n)
+  calc
+    _ = 2^w * (w * (4 * (B*B) * w)) := by
+      rw [mul_assoc_nat (2^w), mul_turn 4 (2^w), mul_assoc_nat w w,
+        mul_turn 4 w, Nat.mul_comm w (B*B), mul_assoc_nat 4 (B*B) w]
+    _ < _ := Nat.mul_lt_mul_of_pos_left (Nat.mul_lt_mul_of_pos_left
+      (ReadingWindowOrder.whole_error_exceeds d (e*e) B n late) (Nat.succ_pos n))
+      (Naturals.two_pow_pos w)
+
+/-- After n+1 equal rises with n positive, the last two readings have strictly
+lower counted mean squared error than both the newest and the whole stretch at
+the same endpoint exactly when d² < 2e² < d²(n+2)². -/
+theorem two_better_than_both_iff (q : Nat → Nat) (d e S n : Nat) (later : 0 < n)
+    (rise : ∀ i, i < n+1 → q (S+i+1) = q (S+i) + d) :
+    (error q e (S+n) 1 * denominator 0 < error q e (S+n+1) 0 * denominator 1 ∧
+      error q e (S+n) 1 * denominator (n+1) < error q e S (n+1) * denominator 1) ↔
+      d*d < 2*(e*e) ∧ 2*(e*e) < d*d * ((n+2)*(n+2)) := by
+  have two (i : Nat) (h : i < 1) : q (S+n+i+1) = q (S+n+i) + d := by
+    have eq := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ h)
+    rw [eq]
+    exact rise n (Nat.lt_succ_self n)
+  have last (i : Nat) (h : i < 0) : q (S+n+1+i+1) = q (S+n+1+i) + d :=
+    False.elim (Nat.not_lt_zero _ h)
+  have a := ramp_lt_iff (e := e) two last
+  have b := ramp_lt_iff (e := e) two rise
+  have bounds := ReadingWindowOrder.two_better_than_both_iff d (e*e) (Nat.succ_lt_succ later)
+  exact ⟨fun wins => bounds.mp ⟨a.mp wins.1, b.mp wins.2⟩,
+    fun h => ⟨a.mpr (bounds.mpr h).1, b.mpr (bounds.mpr h).2⟩⟩
+
+/-- On a ramp with positive noise amplitude, give the newest reading weight d²+1
+and its predecessor one. Once the rise from time zero exceeds 2e, this pair has
+strictly lower counted mean squared error than both the newest and the whole
+history, all three evaluated at time n+1. -/
+theorem weighted_pair_beats_both (base d e n : Nat) (noisy : 0 < e)
+    (late : 2 * e < d * (n+1)) :
+    let m := d*d+1
+    let den := 4*((m+1)*(m+1))
+    let q := fun t => base + d*t
+    let pair := ReadingNoiseCourse.courseError [true, false] (ReadingWeight.adjacentDate n)
+      (fun fresh => if fresh then m else 1) e q
+    pair * denominator 0 < error q e (n+1) 0 * den ∧
+      pair * denominator (n+1) < error q e 0 (n+1) * den := by
+  intro m den q pair
+  have win : pair < den*(e*e) := weighted_pair_beats_newest base d e n noisy
+  have flip (a : Nat) : (den*(e*e))*a = (a*(e*e))*den := by
+    rw [Nat.mul_comm (den*(e*e)) a, Nat.mul_comm den (e*e), mul_assoc_nat a]
+  have high := whole_error_exceeds q d e 0 (n+1) e late fun i _ => by
+    dsimp only [q]
+    rw [Nat.mul_succ, Nat.add_assoc]
+  constructor
+  · rw [newest_error]
+    exact Nat.lt_of_lt_of_le (Nat.mul_lt_mul_of_pos_right win (by decide : 0 < 2))
+      (Nat.le_of_eq (flip 2))
+  · have pos : 0 < denominator (n+1) := Nat.mul_pos (Naturals.two_pow_pos _)
+      (Nat.mul_pos (Nat.succ_pos _) (Nat.succ_pos _))
+    calc
+      _ < (den*(e*e)) * denominator (n+1) := Nat.mul_lt_mul_of_pos_right win pos
+      _ = (denominator (n+1)*(e*e))*den := flip _
+      _ ≤ _ := Nat.mul_le_mul_right _ (Nat.le_of_lt high)
+
+end Becoming.ReadingWindow

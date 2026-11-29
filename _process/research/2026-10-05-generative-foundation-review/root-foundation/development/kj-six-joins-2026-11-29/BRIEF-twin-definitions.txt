@@ -1,0 +1,394 @@
+# Build brief: Replace the twin definitions with the kernel's
+
+Decision at design freeze: build_reduced. Build the Viability and Diagonal fold, reduced after the two attacks. Nothing was compiled; every point was re-read in the source.
+
+What survives is de-duplication, and it is real: four structure twins (OrderedScale, QuasiDist, ScaleTube, Unfolds) and two recursive twins (iterMap, unfolding) become the kernel's own constants under their old names; five declarations are deleted (four conversions and the second tubeSet); eight second proofs become one-constant kernel calls with unchanged names and statements. It is not a generalization: no theorem becomes more general and no downstream proof gets a kernel reason it lacked (grep: 0 uses of iter_viable, iter_stays_in_tube, RightCancellative, DiscreteDissipative, BoundaryCone, VSimulation outside Becoming/Kernel). It must be told as hygiene.
+
+Changes accepted from the attacks:
+- The core witness natGainTube and its two theorems are dropped. Checked: at radius 2 with reference 0 the gain r - 2 is 0 on the whole band and the step is constantly 1, the contrast theorem named no tube, and Kernel ScaleTube.iter_viable (Enriched.lean:204-214) uses no metric law. No new core declaration is added. The no-adapter typing fact moves to a throwaway driver (radius 5, where the gain is not constant) and to pairs in the existing rule-9 test.
+- Viability.ScaleTube.tubeSet is deleted instead of kept as a wrapper, so one band has one constant.
+- IsScaleDPI keeps its body until the Frame tier (it would otherwise put a conversion in front of the unifier at five Mathlib call sites for no gain).
+- Acceptance facts now include the computed proof-use and connectivity counts, with the eight alias edges and the field renames listed so they are not read as joins.
+- The three kernel docstring sentences that say "matches Viability ... field-for-field" are reworded in the same batch (+2 modules, both already upstream of Viability only).
+- The 'advances' sentence is corrected, and SlackDist, LaxSim.slack and the detProcess/detProc pair are recorded as twins left open.
+
+Held, by cost and not by doubt: the Frame tier (AdmissibleMap with id/comp, ContextEq, ContextDominates, ExactSummary, ParamIndependent, IsScaleDPI's body, toKernelMap) and EvaluativeIndependence.Independent. Frame has 518 importers; apart from AdmissibleMap those twins are already definitionally the kernel's.
+
+Overlap: neither unlanded branch has its own change to any file of this join (three-dot diff empty for Viability, Diagonal, Undecided, Kernel/*, WillemsDissipative, test_core_kernel_i_rule9.py); the Tier A fold of commit 5abb920f5 is already on main with identical blobs.
+
+## Acceptance facts to collect
+
+- Base state: blobs of Viability.lean, Diagonal.lean, Undecided.lean, Kernel/Enriched.lean, Kernel/DissipativeOpen.lean before the build (design read them at 6ade7eaa5, 9739e108c, 614f574e3, cc40e51b6, 23c1f4754), and the diff stat of the landing per file.
+- For each new pair in test_core_kernel_i_rule9.py, whether the caller's constant (getUsedConstantsAsSet) contains the callee: the ten definition pairs (Viability.OrderedScale, natOrderedScale, QuasiDist, ScaleTube, iterMap; Diagonal.Unfolds, unfolding, Says, gap, Moves) and the ten theorem pairs (Viability.iterMap_succ_apply, OrderedScale.iterMap_mono, OrderedScale.iterMap_le_of_absorb, dpi_scale_id, dpi_scale_iter; Diagonal.unfolding_fresh, unfolding_zero, flip_moves, unfolding_unfolds; Undecided.upto_length). On main none of the definition pairs holds.
+- Which of these names the environment still contains after the build: Viability.OrderedScale.toKernelScale, QuasiDist.toKernelQuasiDist, ScaleTube.toKernelScaleTube, iterMap_eq_kernel_iterMap, ScaleTube.tubeSet (Viability's), and the constructors Viability.OrderedScale.mk, QuasiDist.mk, ScaleTube.mk, Diagonal.Unfolds.mk.
+- Output of the throwaway driver on main and after the build, block by block: A (four type identities by rfl), B (ScaleTube.iter_viable at an arbitrary Viability tube; RightCancellative at Viability.natOrderedScale), C (probeTube and its three examples).
+- Numbers of the probe instance: radius 5, gain r - 2, excursion 1; radius condition (5 - 2) + 1 = 4 <= 5 (slack 1); gain on the band 0,0,0,1,2,3; step on the band 1,1,1,2,3,4; orbit 5,4,3,2,1,1; at radius 0 the radius condition reads 1 <= 0 and the step sends 0 to 1.
+- Which tube fields the kernel law used at the instance: gain_mono, radius_closed, step_contract, tube_sound and the scale's le_refl, le_trans, add_le_add (Enriched.lean:131-135, :204-214); metric.refl and metric.tri are not used by iter_viable.
+- The #print axioms line of every declaration edited in Viability.lean, Diagonal.lean and Undecided.lean, and of the five abbrevs.
+- Proof-uses print before and after for these names. Before (read from theories/becoming/results/atlas/proof-uses on main): Viability.iterMap_succ_apply [], OrderedScale.iterMap_mono [], OrderedScale.iterMap_le_of_absorb [], dpi_scale_iter [Kernel.Enriched.dpi_scale_iter, Viability.iterMap_eq_kernel_iterMap], ScaleTube.toViabilityCertificate [toViabilityInvariant, Viability.ScaleTube.tube_sound], Diagonal.Unfolds.keeps_on [Diagonal.Unfolds.chases, Diagonal.Unfolds.keeps, Kernel.Diagonal.Unfolds.keeps_on], Diagonal.unfolding_fresh [], unfolding_zero [], flip_moves [], unfolding_unfolds [Diagonal.unfolding_fresh, Diagonal.unfolding_zero], Diagonal.Unfolds.incomplete [Diagonal.gap_unsaid], Undecided.upto_length [].
+- The list of proof-use edges added by the landing whose target is in Becoming.Kernel.*, each classified as alias edge (expected eight: three iterMap laws, four of the unfolding block, upto_length) or field rename (Unfolds.keeps/.chases, ScaleTube fields), and formal_reuse_proof_use_counts in THEOREM-CONNECTIVITY.json before and after (tools/research/theory_graph.py:219, :353-366). Whether any page cites the change in these counts.
+- Becoming.Diagonal.Unfolds.incomplete after the build: its proof-use list (expected unchanged, Diagonal.gap_unsaid, which uses Kernel.Diagonal.gap_unsaid) and its #check line (binder unchanged).
+- The receipt's generated_axiom_dependencies count before (426) and after, and which entries left (expected the three Becoming.Viability.*.mk.injEq).
+- The diff of the Signatures (#check) logs for Becoming.Viability, Becoming.Diagonal, Becoming.Undecided and each rerun downstream module against the previous receipt: every differing line, listed (expected only the removed iterMap_eq_kernel_iterMap line).
+- Every downstream line edited to make the build pass, with file and line (expected: WillemsDissipative.lean:561; PolyComposition.lean:3481 only if needed), and whether the three hygiene definitions Says/gap/Moves were kept or reverted.
+- Whether T.tubeSet resolved to Kernel.Enriched.ScaleTube.tubeSet with the Viability definition deleted, or the abbrev fallback was used.
+- Counts by grep in becoming/Becoming after the build: declarations 'structure OrderedScale', 'structure QuasiDist', 'structure ScaleTube', 'structure Unfolds' and pattern-matching definitions of iterMap and unfolding, with the file of each (expected one each, in Becoming/Kernel/); 'structure AdmissibleMap' is expected twice until the Frame tier.
+- Occurrences of toKernelScale, toKernelQuasiDist, toKernelScaleTube, iterMap_eq_kernel_iterMap and of the re-packing ⟨U.keeps, U.chases⟩ in live Lean sources, and of toKernelMap (expected: Frame.lean:409 and three tokens in Viability.lean).
+- Number of modules rerun and how many were restored from the cache; which checks ran (scratch builds, the driver, test_core_kernel_i_rule9.py, core run, periphery receipts) and which were deliberately deferred (full gate, full suites).
+- Twins left after the build, as a list with locations: IsScaleDPI body, AdmissibleMap with id/comp and toKernelMap, ContextEq, ContextDominates, ExactSummary, ParamIndependent, Independent, SlackDist with toQuasiDist/ofQuasiDist, LaxSim.slack with slack_eq_iterMap, detProcess against detProc, the four spellings of closure.
+- The sentence used for this landing on the board and in any record, verbatim, to be read against: definitions said once, five declarations deleted, eight second proofs gone, no theorem more general.
+
+## Brief
+
+# Build brief: fold the Viability and Diagonal twins onto the kernel's constants
+
+Design only so far; nothing was compiled. Line numbers are for main 07d0a88fb (blobs: Viability.lean 6ade7eaa5, Diagonal.lean 9739e108c, Undecided.lean 614f574e3, Kernel/Enriched.lean cc40e51b6, Kernel/DissipativeOpen.lean 23c1f4754). Package root, repo-relative: `P = experiments/integrated-correction/general-framework/generative-basis/lean`. Lean toolchain v4.30.0-rc2.
+
+## 0. What this is, and how to tell it
+
+The kernel vocabulary is declared twice: once in `Becoming/Kernel/*` and once in `Becoming/Viability.lean` and `Becoming/Diagonal.lean`, joined by conversion maps and re-packings. This build makes the second copies the kernel's own constants under their old names.
+
+- It is de-duplication. No theorem becomes more general. No downstream proof is replaced by a kernel law. The kernel's laws were already reachable through one-token conversions; what changes is that a Viability-typed scale, distance or tube is a kernel object by typing, with no conversion term.
+- Say it this way on the board and in any record: "definitions said once; five declarations deleted; eight second proofs gone; no theorem more general". Do not raise any count of laws the kernel is the reason for.
+- Before any Lean is built, claim the row on the board (rule 6) and read AGENTS.md again.
+
+## 1. Edit `P/becoming/Becoming/Viability.lean`
+
+Lines 1-346 and 524-717 are not touched. Inside `namespace Becoming.Viability` the bare word `Kernel` is the viability kernel, so kernel modules are always written `_root_.Becoming.Kernel.…`.
+
+### 1a. Replace lines 351-414 (OrderedScale … iterMap_eq_kernel_iterMap) by
+
+```lean
+/-- Preordered additive scale. This is `Becoming.Kernel.DissipativeOpen.OrderedScale` under its
+`Viability` name: one structure, two names. -/
+abbrev OrderedScale (V : Type u) := _root_.Becoming.Kernel.DissipativeOpen.OrderedScale V
+
+/-- The `Nat` scale. This is `Becoming.Kernel.DissipativeOpen.natOrderedScale` under its
+`Viability` name. -/
+abbrev natOrderedScale : OrderedScale Nat :=
+  _root_.Becoming.Kernel.DissipativeOpen.natOrderedScale
+
+/-- Directed quasi-pseudometric over an `OrderedScale` (no symmetry, so the one-sided drawdown
+`SlackDist.drop` and symmetric distances share it). This is `Becoming.Kernel.Enriched.QuasiDist`
+under its `Viability` name. -/
+abbrev QuasiDist {V : Type u} (M : OrderedScale V) (S : Type v) :=
+  _root_.Becoming.Kernel.Enriched.QuasiDist M S
+
+/-- Non-expansive Data Processing Inequality (`coeff ≤ 1`) over any `OrderedScale`. -/
+def IsScaleDPI {V : Type u} {M : OrderedScale V} {S : Type v} {T : Type w}
+    (dS : QuasiDist M S) (dT : QuasiDist M T) (f : AdmissibleMap S T) : Prop :=
+  ∀ x y, M.le (dT.d (f.apply x) (f.apply y)) (dS.d x y)
+
+/-- `n`-step iteration of a self-map. This is `Becoming.Kernel.Enriched.iterMap` under its
+`Viability` name; the recursion is written once, in the kernel. -/
+def iterMap {S : Type u} (g : S → S) : Nat → S → S :=
+  _root_.Becoming.Kernel.Enriched.iterMap g
+```
+
+`IsScaleDPI` is unchanged text (it is listed only to show its place). Deleted here: `OrderedScale.toKernelScale` (374), `QuasiDist.toKernelQuasiDist` (393), `iterMap_eq_kernel_iterMap` (411).
+
+### 1b. Replace the three DPI proofs (lines 416-439); statements unchanged
+
+```lean
+theorem dpi_scale_id {V : Type u} {M : OrderedScale V} {S : Type v} (dS : QuasiDist M S) :
+    IsScaleDPI dS dS (AdmissibleMap.id S) :=
+  _root_.Becoming.Kernel.Enriched.dpi_scale_id dS
+
+theorem dpi_scale_comp {V : Type u} {M : OrderedScale V} {S : Type v} {T : Type w} {W : Type z}
+    {dS : QuasiDist M S} {dT : QuasiDist M T} {dW : QuasiDist M W}
+    {g : AdmissibleMap T W} {f : AdmissibleMap S T}
+    (hg : IsScaleDPI dT dW g) (hf : IsScaleDPI dS dT f) :
+    IsScaleDPI dS dW (g.comp f) :=
+  _root_.Becoming.Kernel.Enriched.dpi_scale_comp
+    (dS := dS) (dT := dT) (dW := dW)
+    (g := g.toKernelMap) (f := f.toKernelMap) hg hf
+
+theorem dpi_scale_iter {V : Type u} {M : OrderedScale V} {S : Type v}
+    {dS : QuasiDist M S} {f : AdmissibleMap S S} (hf : IsScaleDPI dS dS f) :
+    ∀ (n : Nat) (x y : S), M.le (dS.d (iterMap f.apply n x) (iterMap f.apply n y)) (dS.d x y) :=
+  fun n x y =>
+    _root_.Becoming.Kernel.Enriched.dpi_scale_iter (dS := dS) (f := f.toKernelMap) hf n x y
+```
+
+Keep the docstrings. `AdmissibleMap.toKernelMap` (Frame.lean:409) stays in use here: the two `AdmissibleMap` structures are still distinct until the Frame tier.
+
+### 1c. Replace lines 441-498 (ScaleTube … certifies_kernel) by
+
+```lean
+/-- Contractive tube around `ref : S → S` with monotone gain `gain` and excursion `ε` satisfying
+`M.le (M.add (gain radius) ε) radius`. This is `Becoming.Kernel.Enriched.ScaleTube` under its
+`Viability` name. Its band `{s | d(s, ref s) ≤ radius}` is
+`Becoming.Kernel.Enriched.ScaleTube.tubeSet`, written `T.tubeSet`. -/
+abbrev ScaleTube {V : Type u} (M : OrderedScale V) (S : Type v) :=
+  _root_.Becoming.Kernel.Enriched.ScaleTube M S
+
+theorem ScaleTube.toViabilityInvariant {V : Type u} {M : OrderedScale V} {S : Type v}
+    (T : ScaleTube M S) :
+    Invariant (detProcess T.step) T.tubeSet :=
+  _root_.Becoming.Kernel.Modal.closed_iff_process_invariant.mp
+    (_root_.Becoming.Kernel.Enriched.ScaleTube.closed T)
+
+theorem ScaleTube.toViabilityCertificate {V : Type u} {M : OrderedScale V} {S : Type v}
+    (T : ScaleTube M S) :
+    Certificate (detProcess T.step) T.viable T.tubeSet :=
+  ⟨T.tube_sound, T.toViabilityInvariant⟩
+
+theorem ScaleTube.certifies_kernel {V : Type u} {M : OrderedScale V} {S : Type v}
+    (T : ScaleTube M S) {s : S} (hs : T.tubeSet s) :
+    Kernel (detProcess T.step) T.viable s :=
+  (_root_.Becoming.Kernel.Modal.gfp_step_viability (detProcess T.step) T.viable s).mp
+    (_root_.Becoming.Kernel.Enriched.ScaleTube.certifies_gfp T hs)
+```
+
+Keep the three theorem docstrings, dropping only words that name the conversion. Deleted here: `ScaleTube.tubeSet` (457; `T.tubeSet` now resolves through the abbrev to the kernel's, Enriched.lean:165) and `ScaleTube.toKernelScaleTube` (462). The unifier still identifies `Becoming.detProcess T.step` (Frame.lean:391) with `T.detProc` (Enriched.lean:170); both unfold to the same structure literal, as today.
+
+Fallback if `T.tubeSet` does not resolve in the three statements: keep the name as
+`abbrev ScaleTube.tubeSet {V : Type u} {M : OrderedScale V} {S : Type v} (T : ScaleTube M S) (s : S) : Prop := _root_.Becoming.Kernel.Enriched.ScaleTube.tubeSet T s`, and report it as an alias left.
+
+### 1d. Replace the three recursions at lines 504-522; statements unchanged
+
+```lean
+/-- One more iteration is one application of `g` on the outside. This is
+`Becoming.Kernel.Enriched.iterMap_succ_apply` under its `Viability` name. -/
+theorem iterMap_succ_apply {S : Type u} (g : S → S) :
+    ∀ (n : Nat) (x : S), iterMap g (n + 1) x = g (iterMap g n x) :=
+  _root_.Becoming.Kernel.Enriched.iterMap_succ_apply g
+
+/-- Monotone self-map iteration on any `OrderedScale`
+(`Becoming.Kernel.Enriched.iterMap_mono` under its `Viability` name). -/
+theorem OrderedScale.iterMap_mono {V : Type u} (M : OrderedScale V) {g : V → V}
+    (hmono : ∀ {a b : V}, M.le a b → M.le (g a) (g b)) :
+    ∀ (n : Nat) {x y : V}, M.le x y → M.le (iterMap g n x) (iterMap g n y) :=
+  _root_.Becoming.Kernel.Enriched.iterMap_mono M hmono
+
+/-- Absorbing upper bound under iterated self-map on any `OrderedScale`
+(`Becoming.Kernel.Enriched.iterMap_le_of_absorb` under its `Viability` name). -/
+theorem OrderedScale.iterMap_le_of_absorb {V : Type u} (M : OrderedScale V) {g : V → V} {Δ : V}
+    (habsorb : ∀ {a : V}, M.le a Δ → M.le (g a) Δ) :
+    ∀ (n : Nat) {r : V}, M.le r Δ → M.le (iterMap g n r) Δ :=
+  _root_.Becoming.Kernel.Enriched.iterMap_le_of_absorb M habsorb
+```
+
+Kernel lemmas: Enriched.lean:68, :74, :81; binders match one for one. Each type differs from the expected one only by `Viability.iterMap g` against `Kernel.Enriched.iterMap g`, one delta step. The names stay under `Viability.OrderedScale.*`, so `Viability.natOrderedScale.iterMap_mono` (PolyComposition.lean:2473) and `.iterMap_le_of_absorb` (MultiScaleViability.lean:218, :286) resolve as before.
+
+## 2. Edit `P/becoming/Becoming/Diagonal.lean`
+
+### 2a. Lines 67-75: bodies become the kernel constants (hygiene; no typing judgement changes)
+
+```lean
+/-- Some member says `g`: its value is alike with `g`'s at every `x`
+(`Becoming.Kernel.Diagonal.Says` under its `Diagonal` name). -/
+def Says (same : B → B → Prop) (ψ : A → A → B) (g : A → B) : Prop :=
+  _root_.Becoming.Kernel.Diagonal.Says same ψ g
+
+/-- Each member's value at itself, moved by `f` (`Becoming.Kernel.Diagonal.gap`). -/
+def gap (f : B → B) (ψ : A → A → B) (x : A) : B := _root_.Becoming.Kernel.Diagonal.gap f ψ x
+
+/-- `f` leaves no value alike with its image (`Becoming.Kernel.Diagonal.Moves`). -/
+def Moves (same : B → B → Prop) (f : B → B) : Prop := _root_.Becoming.Kernel.Diagonal.Moves same f
+```
+
+These three are the lowest-priority items. If any downstream file fails because of them, revert these three definitions to their current bodies; do not edit downstream.
+
+### 2b. Lines 129-132: the structure becomes an abbreviation
+
+```lean
+/-- A family that keeps what it said and next says what it missed. This is
+`Becoming.Kernel.Diagonal.Unfolds` under its `Diagonal` name, with the same fields `keeps` and
+`chases`. -/
+abbrev Unfolds (same : B → B → Prop) (f : B → B) (φ : Nat → A → A → B) : Prop :=
+  _root_.Becoming.Kernel.Diagonal.Unfolds same f φ
+```
+
+### 2c. Lines 138-163: four proofs lose the re-packing; statements and docstrings unchanged
+
+```lean
+theorem Unfolds.keeps_on (U : Unfolds same f φ) {g : A → B} :
+    ∀ n k, Says same (φ n) g → Says same (φ (n + k)) g :=
+  _root_.Becoming.Kernel.Diagonal.Unfolds.keeps_on U (g := g)
+
+theorem Unfolds.gap_new (U : Unfolds same f φ) (moves : Moves same f) (m k : Nat) :
+    ¬ Says same (φ m) (gap f (φ (m + k))) :=
+  _root_.Becoming.Kernel.Diagonal.Unfolds.gap_new U moves m k
+
+theorem Unfolds.gaps_differ (U : Unfolds same f φ) (moves : Moves same f)
+    (trans : ∀ b b' b'', same b b' → same b' b'' → same b b'') (m k : Nat) :
+    ¬ ∀ x, same (gap f (φ m) x) (gap f (φ (m + 1 + k)) x) :=
+  _root_.Becoming.Kernel.Diagonal.Unfolds.gaps_differ U moves trans m k
+
+theorem Unfolds.never_returns (U : Unfolds same f φ) (moves : Moves same f) (n k : Nat) :
+    ¬ ∀ g, Says same (φ (n + 1 + k)) g → Says same (φ n) g :=
+  _root_.Becoming.Kernel.Diagonal.Unfolds.never_returns U moves n k
+```
+
+`Unfolds.incomplete` (145-148) is NOT edited: it is already a one-line call of `gap_unsaid`, its docstring says so, and its first binder is `_`.
+
+### 2d. Lines 193-226: the block proved twice is proved once; statements unchanged
+
+```lean
+/-- At step `n + 1` the member `n + 1` takes up the gap of step `n`; members not yet reached
+take `false`. This is `Becoming.Kernel.Diagonal.unfolding` under its `Diagonal` name. -/
+def unfolding : Nat → Nat → Nat → Bool := _root_.Becoming.Kernel.Diagonal.unfolding
+
+theorem unfolding_fresh : ∀ n a, n < a → ∀ x, unfolding n a x = false :=
+  _root_.Becoming.Kernel.Diagonal.unfolding_fresh
+
+theorem unfolding_zero : ∀ n x, unfolding n 0 x = false :=
+  _root_.Becoming.Kernel.Diagonal.unfolding_zero
+
+theorem flip_moves : Moves (@Eq Bool) (fun b => !b) :=
+  _root_.Becoming.Kernel.Diagonal.flip_moves
+
+theorem unfolding_unfolds : Unfolds Eq (fun b => !b) unfolding :=
+  _root_.Becoming.Kernel.Diagonal.unfolding_unfolds
+```
+
+Kernel lemmas: Kernel/Diagonal.lean:150, :154, :161, :167, :172. `unfolding_open` (229), `run_unfolds`, `unfolds_iff` (334-341) and `unfoldingRun` (381) are not edited; they use `.keeps`, `.chases`, `.incomplete`, `.never_returns`, `.unheld` and anonymous constructors, which go through the abbrev.
+
+## 3. Edit `P/becoming/Becoming/Undecided.lean` line 425 (one line; inside Diagonal's rerun set)
+
+```lean
+theorem upto_length : ∀ n, (upto n).length = n :=
+  _root_.Becoming.Kernel.FiniteCounting.upto_length
+```
+
+Kernel/FiniteCounting.lean:140 states it of the one `Becoming.Undecided.upto` (Prelude.lean:777). Undecided imports Diagonal, which imports Kernel.FiniteCounting.
+
+## 4. Downstream proof lines (no statement changes)
+
+- `P/operational-space/OperationalSpace/WillemsDissipative.lean:561`: `| 0 => by simp [gainLoopState, Becoming.Viability.iterMap, Becoming.Kernel.Enriched.iterMap]`. Certain: the old simp set now unfolds only to the kernel constant.
+- `P/becoming/Becoming/PolyComposition.lean:3481`: only if the following `decide` no longer closes, append `Kernel.Enriched.iterMap` (fully qualified if needed) to the `dsimp only` list.
+- A multi-line scan of every `simp`/`dsimp`/`rw`/`unfold`/`delta` bracket list in the tree found no other line that names a folded definition.
+
+## 5. Kernel docstrings (text only; +2 modules, both already upstream of Viability only)
+
+- `P/becoming/Becoming/Kernel/DissipativeOpen.lean:16`: replace "Matches `Becoming.Viability.OrderedScale` field-for-field so" by "`Becoming.Viability.OrderedScale` abbreviates this structure, so".
+- `P/becoming/Becoming/Kernel/Enriched.lean:20`: replace "(matching `Becoming.Viability.ScaleTube` field-for-field)" by "(`Becoming.Viability.ScaleTube` abbreviates it)".
+- `P/becoming/Becoming/Kernel/Enriched.lean:150`: replace "(matching `Becoming.Viability.ScaleTube`)" by "(`Becoming.Viability.ScaleTube` abbreviates this structure)".
+No declaration in a kernel file changes. If the cyclic-network join edits Kernel/DissipativeOpen.lean in the same batch, make the first edit there.
+
+## 6. Test edit: `P/becoming/test_core_kernel_i_rule9.py`
+
+In `test_rule9_downward_rewiring_chains`, extend `checks` (same `getUsedConstantsAsSet` probe; it already handles definitions, see the `ReadingSchedule.Within` pair) and add the pairs to the module docstring's list. Add `"Becoming.Undecided"` to `imports` if the probe reports the caller missing.
+
+Definitions: `Becoming.Viability.OrderedScale -> Becoming.Kernel.DissipativeOpen.OrderedScale`; `Becoming.Viability.natOrderedScale -> Becoming.Kernel.DissipativeOpen.natOrderedScale`; `Becoming.Viability.QuasiDist -> Becoming.Kernel.Enriched.QuasiDist`; `Becoming.Viability.ScaleTube -> Becoming.Kernel.Enriched.ScaleTube`; `Becoming.Viability.iterMap -> Becoming.Kernel.Enriched.iterMap`; `Becoming.Diagonal.Unfolds -> Becoming.Kernel.Diagonal.Unfolds`; `Becoming.Diagonal.unfolding -> Becoming.Kernel.Diagonal.unfolding`; `Becoming.Diagonal.{Says,gap,Moves}` to the kernel's.
+
+Theorems: `Becoming.Viability.iterMap_succ_apply`, `Becoming.Viability.OrderedScale.iterMap_mono`, `Becoming.Viability.OrderedScale.iterMap_le_of_absorb`, `Becoming.Viability.dpi_scale_id`, `Becoming.Viability.dpi_scale_iter`, each to `Becoming.Kernel.Enriched.<same last name>`; `Becoming.Diagonal.{unfolding_fresh,unfolding_zero,flip_moves,unfolding_unfolds}` to the kernel's; `Becoming.Undecided.upto_length -> Becoming.Kernel.FiniteCounting.upto_length`.
+
+In the same probe, add one loop that throws if `env.find?` finds any of `Becoming.Viability.OrderedScale.toKernelScale`, `Becoming.Viability.QuasiDist.toKernelQuasiDist`, `Becoming.Viability.ScaleTube.toKernelScaleTube`, `Becoming.Viability.iterMap_eq_kernel_iterMap`, `Becoming.Viability.OrderedScale.mk`, `Becoming.Viability.QuasiDist.mk`, `Becoming.Viability.ScaleTube.mk`, `Becoming.Diagonal.Unfolds.mk`. These pairs and absences are the durable pin; they replace a core witness. Keep the suite `-O`-safe (no bare `assert`).
+
+## 7. Old theorems that become calls (public name and statement stay; direct proof goes)
+
+| Theorem | At | Becomes | What its old proof argued |
+|---|---|---|---|
+| `Viability.iterMap_succ_apply` | Viability.lean:505 | `Kernel.Enriched.iterMap_succ_apply g` | no premise of the kernel law; the same two-case recursion, on a second copy of `iterMap` |
+| `Viability.OrderedScale.iterMap_mono` | :511 | `Kernel.Enriched.iterMap_mono M hmono` | none; the same recursion again |
+| `Viability.OrderedScale.iterMap_le_of_absorb` | :518 | `Kernel.Enriched.iterMap_le_of_absorb M habsorb` | none; the same recursion again |
+| `Viability.dpi_scale_iter` | :432 | the kernel call with no transport | that the two `iterMap`s agree pointwise (twice, by `▸`) |
+| `Diagonal.unfolding_fresh`, `unfolding_zero`, `flip_moves`, `unfolding_unfolds` | Diagonal.lean:199, :206, :212, :216 | the kernel theorems of the same names | none; the kernel's proofs verbatim about a second `unfolding` |
+| `Undecided.upto_length` | Undecided.lean:425 | `Kernel.FiniteCounting.upto_length` | none; the identical recursion |
+
+Already calls, now without a re-packing: `Viability.dpi_scale_id`, `dpi_scale_comp`, `ScaleTube.toViabilityInvariant`, `ScaleTube.certifies_kernel`, `Diagonal.Unfolds.keeps_on`, `gap_new`, `gaps_differ`, `never_returns`.
+
+Deleted, each would be the identity: `OrderedScale.toKernelScale`, `QuasiDist.toKernelQuasiDist`, `iterMap_eq_kernel_iterMap`, `ScaleTube.toKernelScaleTube`, and the second `ScaleTube.tubeSet`. No Lean file outside Viability.lean, no record and no test names them; only generated pages do (lean-index.json, lean-declarations part 8, proof-uses, the receipt, THEOREM-CONNECTIVITY.json).
+
+## 8. Acceptance probe: a throwaway driver, not landed
+
+Run once on main (expected: every block fails to elaborate) and once after (expected: silent). Any closing tactic is fine here; it is not core.
+
+```lean
+import Becoming.Viability
+import Becoming.Diagonal
+universe u v
+-- A. one structure, two names
+example (V : Type u) :
+    Becoming.Viability.OrderedScale V = Becoming.Kernel.DissipativeOpen.OrderedScale V := rfl
+example {V : Type u} (M : Becoming.Viability.OrderedScale V) (S : Type v) :
+    Becoming.Viability.QuasiDist M S = Becoming.Kernel.Enriched.QuasiDist M S := rfl
+example {V : Type u} (M : Becoming.Viability.OrderedScale V) (S : Type v) :
+    Becoming.Viability.ScaleTube M S = Becoming.Kernel.Enriched.ScaleTube M S := rfl
+example {A : Type u} {B : Type v} (same : B → B → Prop) (f : B → B) (φ : Nat → A → A → B) :
+    Becoming.Diagonal.Unfolds same f φ = Becoming.Kernel.Diagonal.Unfolds same f φ := rfl
+-- B. kernel-only laws at Viability-typed objects, no conversion term
+example {V : Type u} {S : Type v} {M : Becoming.Viability.OrderedScale V}
+    (T : Becoming.Viability.ScaleTube M S) (n : Nat) {s : S} (hs : T.tubeSet s) :
+    T.viable (Becoming.Viability.iterMap T.step n s) :=
+  Becoming.Kernel.Enriched.ScaleTube.iter_viable T n hs
+example : Becoming.Kernel.DissipativeOpen.RightCancellative Becoming.Viability.natOrderedScale :=
+  Becoming.Kernel.DissipativeOpen.natOrderedScale_rightCancellative
+-- C. a numeric instance
+def probeTube : Becoming.Viability.ScaleTube Becoming.Viability.natOrderedScale Nat where
+  metric := { d := fun x y => x - y
+              refl := fun x => Becoming.sub_eq_zero_of_le (Nat.le_refl x)
+              tri := fun x y z => Becoming.CoreHelpers.sub_le_add_sub_nat x y z }
+  step := fun s => (s - 2) + 1
+  ref := fun _ => 0
+  viable := fun s => s ≤ 5
+  gain := fun r => r - 2
+  ε := 1
+  radius := 5
+  gain_mono := fun h => Nat.sub_le_sub_right h 2
+  radius_closed := by decide
+  step_contract := fun _ => Nat.le_refl _
+  tube_sound := fun _ h => h
+example (n : Nat) {s : Nat} (hs : s ≤ 5) :
+    Becoming.Viability.iterMap (fun s => (s - 2) + 1) n s ≤ 5 :=
+  Becoming.Kernel.Enriched.ScaleTube.iter_viable probeTube n (s := s) hs
+-- contrast, stated on the tube's own fields: the band of radius 0 is not kept by the same step
+example : ¬ ∀ s : Nat, probeTube.metric.d s (probeTube.ref s) ≤ 0 →
+    probeTube.metric.d (probeTube.step s) (probeTube.ref (probeTube.step s)) ≤ 0 :=
+  fun h => Nat.not_succ_le_zero 0 (h 0 (Nat.le_refl 0))
+example : ¬ (probeTube.gain 0 + probeTube.ε ≤ 0) := by decide
+```
+
+Numbers of the instance: distance `d x y = x - y` (truncated), reference 0, step `s ↦ (s - 2) + 1`, gain `r ↦ r - 2`, excursion 1, radius 5.
+- Radius condition with slack one: `(5 - 2) + 1 = 4 ≤ 5`.
+- The gain is not constant on the band: for `r = 0..5` it is `0, 0, 0, 1, 2, 3`; the step is `1, 1, 1, 2, 3, 4`.
+- Orbits: `5 → 4 → 3 → 2 → 1 → 1`, and `0 → 1 → 1`.
+- Step contract is exact: both sides are `(s - 2) + 1`.
+- Contrast: at radius 0 the radius condition is `(0 - 2) + 1 = 1 ≤ 0`, false, and the band `{0}` is left in one step (`0 ↦ 1`). `gain_mono` and `step_contract` do not mention the radius, and `tube_sound` holds of `{0}`, so the radius condition is the one field that fails.
+- What the law uses: `iter_viable` (Enriched.lean:204-214, through `BoundaryCone.closed`, :131-135) uses `gain_mono`, `radius_closed`, `step_contract`, `tube_sound` and the scale's `le_refl`, `le_trans`, `add_le_add`. It uses neither `metric.refl` nor `metric.tri`. That is a fact about the kernel law, not something this fold changes.
+- Contrast for the fold: on main, block B and the `iter_viable probeTube` line are ill-typed (`Viability.ScaleTube …` is a different structure from `Kernel.Enriched.ScaleTube …`).
+
+No core witness is added. A core instance would be a new declaration beside the old ones, and no downstream theorem exists that could become the kernel law (0 uses of `iter_viable`, `iter_stays_in_tube`, `RightCancellative`, `DiscreteDissipative`, `BoundaryCone`, `VSimulation` outside `Becoming/Kernel`).
+
+## 9. Tactics and axioms
+
+- Every core replacement in sections 1-3 is a term: an `abbrev`/`def` whose body is one kernel constant, or one kernel theorem applied to the old arguments. No `by` block is added to a core file. No `simp`, `omega`, `decide`, `funext`, `propext`, `Classical`, `Quot`, `native_decide`.
+- Every edited declaration must keep an empty axiom report. The kernel declarations called have empty reports in the current receipt.
+- A step with a warning fails the checker: leave no unused variable or unused simp argument.
+- The one edited `simp` line (section 4) is in a Mathlib periphery package.
+
+## 10. What must not change
+
+- The name and the statement text of every theorem in Viability.lean, Diagonal.lean and Undecided.lean. Binder names included (this is why `Unfolds.incomplete` is left alone).
+- The names `Becoming.Viability.{OrderedScale, natOrderedScale, QuasiDist, IsScaleDPI, iterMap, ScaleTube}` and `Becoming.Diagonal.{Says, gap, Moves, Unfolds, unfolding}` stay as real declarations (`abbrev` or `def`), never `export`: the source scanner (`P/module_checker.py` DECL_HDR) registers only declared names, and the runtime, the tamper suites and the records bind to them.
+- Field names: `le`, `add`, `d`, `refl`, `tri`, `step`, `gain`, `keeps`, `chases` and the rest are the kernel's same names and resolve through the abbrevs.
+- Frame.lean, EvaluativeIndependence.lean and every kernel declaration.
+- Generated pages are regenerated, never hand-edited. A Lean landing runs `tools/research/proof_uses.py` after the core run and before the render.
+
+## 11. Not in this build (held; write-up for a batch that already reruns Frame)
+
+- `Becoming.AdmissibleMap`, `.id`, `.comp` (Frame.lean:396-406) become `abbrev`s of `Becoming.Kernel.Modal.AdmissibleMap`, `.id`, `.comp` (Kernel/Modal.lean:101-111); then `AdmissibleMap.toKernelMap` (Frame.lean:409) is deleted, the three `.toKernelMap` tokens in section 1b go, and `IsScaleDPI`'s body becomes `_root_.Becoming.Kernel.Enriched.IsScaleDPI dS dT f`.
+- `ContextEq`, `ContextDominates`, `ExactSummary`, `ParamIndependent` (Frame.lean:414-442) and `EvaluativeIndependence.Independent` (:97) get the kernel constant as body (`Kernel.Modal.ContextEq`, `ContextDominates`, `ExactSummary`, `ParamIndep`). They are already definitionally the kernel's; hygiene only.
+- Cost: Frame has 518 importers, 432 of the 472 core modules.
+- Twins found and left open, not designed: `Becoming.SlackDist` (MultiScaleViability.lean:83, with `toQuasiDist`/`ofQuasiDist` at :110, :117; 158 occurrences in 11 files; its fields are spelled with `Nat`'s `≤`, `+`, `0`, so folding changes field statements); `LaxSim.slack` with `slack_eq_iterMap` (MultiScaleViability.lean:197-205) and `metricSlack` (AlignmentReals.lean:997), further copies of the iteration; `Frame.detProcess` (Frame.lean:391) against `ScaleTube.detProc` (Enriched.lean:170); the four spellings of closure under a relation.
+
+## 12. Rerun set and order of checks
+
+- Viability has 212 importing files counted from `import` lines, 204 without the 8 snapshot files under `P/history/`; Diagonal 185 (177); Undecided 98, all inside Diagonal's set.
+- The union reruns 222 modules including the edited ones: 150 of the 472 core modules and 72 periphery modules in 22 packages (operational-space 10, constructive-synthesis 8, generative-viability 8, quantum-operator-layer 7, concern-emergence 7, open-ontology 6, scale-irreducibility 6, universal-kernel 5, free-energy 2, and 13 packages with one each). With the two kernel docstring edits: 224.
+- This Mac is shared and loaded. Check `uptime` and `ps` first; background each run with a log; never start a second copy.
+  1. Scratch build of `Becoming.Viability`, `Becoming.Diagonal`, `Becoming.Undecided` (`P/becoming/scratch_build.py`), then the throwaway driver.
+  2. Scratch build of the modules that touch the folded names directly: `Becoming.MultiScaleViability`, `Becoming.PolyComposition`, `Becoming.PacedStock`; then `OperationalSpace.Base`, `OperationalSpace.WillemsDissipative`, `UniversalKernel.Base`, `UniversalKernel.UniversalLaws`, `GenerativeViability.CognitiveFlow`, `GenerativeViability.CognitiveBridges`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`.
+  3. `test_core_kernel_i_rule9.py` alone.
+  4. The landing's core run and the eight Mathlib periphery receipts once, for the batch. Do not run the full gate or full suites for this change; say in the report that they were deferred.
+- Lines to read first if step 2 fails: `where` instances through the abbrevs (OperationalSpace/Base.lean:82, :93, :176; UniversalKernel/Base.lean:62; MultiScaleViability.lean:110, :117, :125; CognitiveFlow.lean:2850, :3590); dot calls (MultiScaleViability.lean:218, :286; PolyComposition.lean:2473; OperationalSpace/Base.lean:198, :204, :211; UniversalLaws.lean:75, :80, :86); DPI calls (OperationalSpace/Base.lean:114, :122, :138; UniversalLaws.lean:34, :42); the tactic lines that unfold `UniversalKernel.realOrderedScale` and rely on projection reduction (CognitiveBridges.lean:84, :87, :129, :132, :159, :235, :247, :256, :469, :532, :540); the Diagonal users (PacedStock.lean:2913-2940, :2973, :2992; ReflectiveCaptureAndOpenFuture.lean:696-702; CognitiveFlow.lean:1860-1904); the `rfl` probes in `P/generative-viability/test_generative_viability_tampers.py:971-974`.
+
+## 13. Risks and fallbacks
+
+- Field access, `where` instances and anonymous constructors through an `abbrev` of a structure are relied on throughout. The repo already does this: `UniversalKernel.ContractiveTube` and `Distinguishability` are abbrevs with `where` instances (UniversalKernel/Instances.lean:51, :77), and `OperationalSpace.AdmissibleMap` is an abbrev whose `f.apply` falls through (OperationalSpace/Base.lean:61-71, :100).
+- If `iterMap` breaks more than the two listed lines, it alone can stay a twin; then keep `iterMap_eq_kernel_iterMap` and the transports in `dpi_scale_iter`, and report it.
+- File overlap: the certificate-law join edits Viability.lean around lines 80-330 (this build edits 351-522); the cyclic-network join edits Kernel/DissipativeOpen.lean. Land in one batch with one build, this fold first. That join still needs its own bridge (OperationalSpace/WillemsDissipative.lean:66 is in subtraction form over ℝ; the kernel's `DiscreteDissipative` is paired-additive); this fold does not supply it.
+- Generated pages move: Viability loses five declarations (one theorem), five names change kind from `structure` to `abbrev`, and proof-use entries for generated fields are renamed to the kernel's. Any page or test that pins a count is regenerated by its generator.
+- The receipt's `generated_axiom_dependencies` (426 entries today) loses `Becoming.Viability.{OrderedScale, QuasiDist, ScaleTube}.mk.injEq`.

@@ -68,7 +68,7 @@
 {"name": "Becoming.LoopReturn.selfLoop_carried", "uses": ["Becoming.LoopReturn.geomBound_eq_course", "Becoming.Loops.SelfLoop.carried_eq"]}
 {"name": "Becoming.LoopReturn.selfLoop_gap", "uses": ["Becoming.LoopReturn.selfLoop_carried", "Becoming.carried_attained"]}
 {"name": "Becoming.LoopReturn.settled_or_fallen", "uses": ["Becoming.LoopReturn.never_rises"]}
-{"name": "Becoming.LoopReturn.settles_within", "uses": ["Becoming.LoopReturn.eq_zero_of_add_le", "Becoming.LoopReturn.never_rises", "Becoming.LoopReturn.settled_or_fallen", "Becoming.LoopReturn.stays_from_fixed"]}
+{"name": "Becoming.LoopReturn.settles_within", "uses": ["Becoming.Kernel.Enriched.antitone_chain_stabilizes", "Becoming.LoopReturn.never_rises", "Becoming.LoopReturn.stays_from_fixed"]}
 {"name": "Becoming.LoopReturn.settles_within_exact", "uses": ["Becoming.LoopReturn.closes_within_exact"]}
 {"name": "Becoming.LoopReturn.stays_from_fixed", "uses": []}
 {"name": "Becoming.LoopReturn.sub_const_closes", "uses": ["Becoming.LoopReturn.orbit_sub_const", "Becoming.sub_eq_zero_of_le"]}

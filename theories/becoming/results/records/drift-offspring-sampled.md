@@ -76,7 +76,7 @@ Wright-Fisher sampling (Fisher 1930; Wright 1931): binomial sampling of a two-al
 - related, not a proved adapter: [selection-among-groups-by-ending](selection-among-groups-by-ending.md). A rise by ending among groups, subject to drift.
 - related, not a proved adapter: [fixation-by-drift](fixation-by-drift.md). Many generations of sampling: the count kept, the still-varied histories bounded by a share falling geometrically, and the fixing share within that of the starting share.
 
-**Used by:** [fixation-by-drift](fixation-by-drift.md)
+**Used by:** [best-skill-under-independent-copying](best-skill-under-independent-copying.md) · [fixation-by-drift](fixation-by-drift.md)
 
 <a id="sources--来源"></a>
 ### Sources

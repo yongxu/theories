@@ -36,7 +36,7 @@
 {"name": "Becoming.Midway.prefixes_stuck", "uses": []}
 {"name": "Becoming.Midway.ready_no_begin", "uses": []}
 {"name": "Becoming.Midway.ready_stuck", "uses": ["Becoming.Midway.ready_no_begin"]}
-{"name": "Becoming.Midway.reduced_prefix_cannot_extend", "uses": ["Becoming.Midway.internal_loss", "Becoming.Midway.same_prefix_tests"]}
+{"name": "Becoming.Midway.reduced_prefix_cannot_extend", "uses": ["Becoming.Kernel.Modal.exactSummary_iff_fibers", "Becoming.Midway.internal_loss", "Becoming.Midway.same_prefix_tests"]}
 {"name": "Becoming.Midway.remainder_changes_continuation", "uses": []}
 {"name": "Becoming.Midway.remainder_codes_apart", "uses": ["Becoming.Midway.remainder_changes_continuation", "Becoming.Recipe.Resumes.codes_apart"]}
 {"name": "Becoming.Midway.resumption_recovers_loss", "uses": ["Becoming.Frame.holds_blocks", "Becoming.Midway.internal_loss"]}

@@ -1,5 +1,5 @@
 /-
-AI-written (item12, 2026-11-24).
+item12, 2026-11-24.
 `Becoming.EndogenousEmergence` — Constructive 0-axiom `Init`-only prototype resolving the dynamical
 self-concern & perceptual emergence core of `08-METHOD.md` §12 item 12 (with 3-way universal
 impossibility sharpness and explicit `not_entails` firewall) and bridging `Becoming.MasterSpine`

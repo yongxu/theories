@@ -1,3 +1,6 @@
+{"name": "Becoming.Amounts.network_sublevel_closed", "uses": ["Becoming.Amounts.toOrderedScale_interchange", "Becoming.Amounts.toOrderedScale_rightCancellative", "Becoming.Kernel.DissipativeOpen.Network.neutral_of_links", "Becoming.Kernel.DissipativeOpen.neutral_pair_invariant"]}
+{"name": "Becoming.Amounts.toOrderedScale_interchange", "uses": ["Becoming.Amounts.add_assoc", "Becoming.Amounts.add_comm"]}
+{"name": "Becoming.Amounts.toOrderedScale_rightCancellative", "uses": ["Becoming.Amounts.le_of_add_le_add_right"]}
 {"name": "Becoming.Run.draws_iff_replenishes", "uses": ["Becoming.Run.replenishes_of_draws", "Becoming.Run.step", "Becoming.Stock.draws_of_replenishes"]}
 {"name": "Becoming.Run.replenishes_of_draws", "uses": ["Becoming.Run.step", "Becoming.Stock.replenishes_of_draws"]}
 {"name": "Becoming.Run.stockFlow_balances", "uses": ["Becoming.Run.step", "Becoming.Run.stockFlow_balances_iff"]}
@@ -36,9 +39,9 @@
 {"name": "Becoming.Stock.search", "uses": ["Becoming.Amounts.unmarked_or_marked"]}
 {"name": "Becoming.Stock.total_append", "uses": ["Becoming.total_append"]}
 {"name": "Becoming.Stock.total_cycles", "uses": ["Becoming.Stock.total_append"]}
-{"name": "Becoming.Stock.trace_balance", "uses": []}
+{"name": "Becoming.Stock.trace_balance", "uses": ["Becoming.Kernel.DissipativeOpen.DiscreteDissipative.trace_paired_le", "Becoming.Kernel.DissipativeOpen.OrderedScale.le_refl", "Becoming.Kernel.DissipativeOpen.OrderedScale.sum_eq_total", "Becoming.Kernel.DissipativeOpen.natEqScale_interchange"]}
 {"name": "Becoming.Stock.trace_exhausts", "uses": []}
-{"name": "Becoming.Stock.trace_falls", "uses": []}
+{"name": "Becoming.Stock.trace_falls", "uses": ["Becoming.Kernel.DissipativeOpen.DiscreteDissipative.trace_paired_le", "Becoming.Kernel.DissipativeOpen.OrderedScale.sum_eq_total", "Becoming.Kernel.DissipativeOpen.natOrderedScale_interchange", "Becoming.total_zero"]}
 {"name": "Becoming.Stock.trace_repeat", "uses": ["Generative.trace_append_iff"]}
 {"name": "Becoming.Stock.zero_of_add_le", "uses": []}
 {"name": "Becoming.StockTraces.feasible_iff_prefix", "uses": ["Becoming.Stock.covered_iff_prefix", "Becoming.Stock.feasible_iff_covered"]}

@@ -1,0 +1,187 @@
+{
+  "schema_version": 2,
+  "id": "support-and-posterior-concentration",
+  "title": {
+    "en": "Support determines which evidence separates rules"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F11",
+  "reviewed_at_utc": "2026-11-29T17:46:00+00:00",
+  "statement": {
+    "en": "Under adaptive noiseless questions, positive likelihood on an available record is equivalent to fitting its labels. With independent finite observations, a positive-prior truth concentrates in probability when every positive-prior rival has a distinct law."
+  },
+  "laws": [
+    {
+      "en": "When policy and source give positive weight along the record, the rules of positive likelihood fit exactly. A listed model with positive prior has positive posterior part exactly when its rule survives narrowing.",
+      "declarations": [
+        "Becoming.SeekingOffSupport.seek_pos_iff_fits",
+        "Becoming.SeekingOffSupport.posterior_pos_iff_learn",
+        "Becoming.SeekingOffSupport.seek_on_support"
+      ]
+    },
+    {
+      "en": "For a positive-prior truth j, the probability that its posterior is at most 1−ε is bounded by the sum over rivals i of √(πᵢ/πⱼ) times their one-draw affinity to the power n, divided by √ε. The bound vanishes under separation. Tied laws keep prior odds on each record.",
+      "declarations": [
+        "ProbabilisticLearning.PosteriorConcentration.posterior_tail_le",
+        "ProbabilisticLearning.PosteriorConcentration.posterior_tail_tends_to_zero",
+        "ProbabilisticLearning.PosteriorConcentration.posterior_tied_odds"
+      ]
+    },
+    {
+      "en": "In the labelled model, equal observation laws agree on all questions of positive mass and conversely. Positive posterior on a bad fitting rule transfers the independent-draw survivor bound to the posterior.",
+      "declarations": [
+        "ProbabilisticLearning.PosteriorConcentration.labeledLaw_eq_iff",
+        "ProbabilisticLearning.PosteriorConcentration.posterior_bad_le"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "The noiseless likelihood gives all off-support answers weight zero. Candidate IDs are listed once. The candidate is listed with positive prior, the course is listed, and the history-dependent policy and source give positive weight to each recorded question."
+    },
+    {
+      "en": "For the tail, finite model and observation types, n independent draws from the true law, positive prior for the truth and ε > 0. Convergence requires a distinct observation law for each positive-prior rival."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "The concentration statement is in probability under independent draws. It supplies neither an almost-sure limit nor an affinity rate for arbitrary adaptive sampling.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeekingOffSupport.lean",
+      "detail": {
+        "en": "Labels on zero-weight questions can be prescribed together while keeping all supported answers. (Becoming.SeekingOffSupport.off_support_twin)"
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean",
+      "detail": {
+        "en": "When all laws coincide, the posterior equals the prior with probability one at every horizon. (ProbabilisticLearning.PosteriorConcentration.tied_posterior_eq_prior_prob_one)"
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean",
+      "detail": {
+        "en": "A model assigned zero prior has zero posterior on every record. (ProbabilisticLearning.PosteriorConcentration.posterior_zero_prior)"
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The bound verification receipts record the compiled signatures, source hashes and axiom dependencies for the cited modules."
+  },
+  "next_delta": {
+    "en": "Establish conditions for almost-sure posterior consistency."
+  },
+  "correspondence": {
+    "en": "Bhattacharyya (1943) supplies the affinity."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeekingOffSupport.lean",
+  "aliases": [
+    "Becoming.SeekingOffSupport.seek_pos_iff_fits"
+  ],
+  "dependencies": [
+    {
+      "id": "what-seeking-cannot-separate",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Agreement on supported questions gives equal adaptive course weights by the tied-seeking theorem."
+      }
+    },
+    {
+      "id": "survival-under-independent-draws",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The noiseless posterior bound applies the bad-survivor count under independent draws."
+      }
+    },
+    {
+      "id": "expected-free-energy-and-its-terms",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Tied observation laws keep prior odds by the course-posterior ratio theorem."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "learning-a-rule-by-narrowing",
+      "detail": {
+        "en": "Posterior support on positive-weight records identifies the same retained fitting rules."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeekingOffSupport.lean",
+      "role": "proof",
+      "sha256": "04ee3c1a90f36ad3d1060864039ba59c0cfb69db6d052b339e762093e7e07ed9",
+      "declarations": [
+        "Becoming.SeekingOffSupport.seek_pos_iff_fits",
+        "Becoming.SeekingOffSupport.posterior_pos_iff_learn",
+        "Becoming.SeekingOffSupport.seek_on_support",
+        "Becoming.SeekingOffSupport.off_support_twin"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean",
+      "role": "proof",
+      "sha256": "5a2eb657adafff06e418af7ebc30a62f274465dacf023fa125b75facddee3941",
+      "declarations": [
+        "ProbabilisticLearning.PosteriorConcentration.posterior_tail_le",
+        "ProbabilisticLearning.PosteriorConcentration.posterior_tail_tends_to_zero",
+        "ProbabilisticLearning.PosteriorConcentration.labeledLaw_eq_iff",
+        "ProbabilisticLearning.PosteriorConcentration.posterior_bad_le",
+        "ProbabilisticLearning.PosteriorConcentration.tied_posterior_eq_prior_prob_one",
+        "ProbabilisticLearning.PosteriorConcentration.posterior_zero_prior",
+        "ProbabilisticLearning.PosteriorConcentration.posterior_tied_odds"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/posterior-concentration-verification.json",
+      "role": "receipt",
+      "sha256": "921e2f75ecc3081f75f9c025ba4eeff24db4dc74b4df5eee279db18180bc97c8"
+    },
+    {
+      "path": "theories/becoming/chapters/03-KNOWING.md",
+      "role": "statement",
+      "sha256": "af5f926e325a79e47f1a47b6b37358feba4cae67e2a3e88149355416410923dc"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeekingOffSupport.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.SeekingOffSupport",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/posterior-concentration-verification.json",
+      "sha256_pointer": "/source_sha256/ProbabilisticLearning.PosteriorConcentration",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "29 November 2026. Row PL registered the reviewed proofs and their home in chapter 3."
+    },
+    {
+      "en": "29 November 2026 (UTC). Named the posterior support premises and the course-posterior ratio theorem used for tied laws."
+    }
+  ]
+}

@@ -40,7 +40,7 @@ The account restates thresholds, rest, recurrence, merges and openness in discre
 - Self-organized criticality, sandpile dynamics as such (only chip-firing termination is credited, and its order independence listed as not stated)
 - Percolation: a sharp threshold of connection or tolerance over an ensemble of webs (per-graph threshold laws are present)
 - Hopf bifurcation by name or as eigenvalue crossing; a law of when a regime cycles and with what period
-- Hysteresis in the live chapters (0 hits); 2 records use the word in correspondence fields. A band in a parameter is only proposed, in [cx-dpc-hysteresis](#cx-dpc-hysteresis), and no law runs a path through one
+- A path through a hysteresis band in the live chapters. Two-way switching after a temporary parameter change is proved on the periphery (ConcernEmergence's bistable laws), and on a monotone law with two rests the least pushes down and up are exact (when-success-spends-its-reserve); no chapter law runs a parameter loop
 - Rate-induced tipping by name, a critical rate of a regime, noise-induced transition, escape times beyond one pair's geometric bound
 - Bounded chaos: aperiodicity, one law's sensitive dependence, Lyapunov exponents in the live account (the live hits for 'Lyapunov' are the Lyapunov equation and stability credits; 'sensitivity' is coupling strength; the growth of a difference is present; chaos stands in history/SYSTEMS-COMPLEXITY-CHAOS.md)
 - Scaling, universality, renormalization, critical exponents, the thermodynamic limit, order parameters

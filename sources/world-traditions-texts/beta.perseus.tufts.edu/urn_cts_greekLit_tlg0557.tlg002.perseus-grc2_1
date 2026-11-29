@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>
+            
+    
+        Epictetus,
+    
+    The Handbook,
+    
+        ed. Heinrich Schenkl,
+    
+    1
+
+        </title>
+        <link rel="preconnect" href="https://rsms.me/">
+        <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+        <link href="/static/images/favicon.png"
+              rel="icon"
+              type="image/png" />
+        <link href="/static/css/output.css"
+              rel="stylesheet"
+              type="text/css" />
+    </head>
+    <body class="bg-base-200 min-h-screen">
+        
+    <header class="p-4">
+        <div class="text-base-content w-full flex items-center gap-4">
+            <a href="/" class="link" title="home">
+                <img class="w-24 h-24"
+                     src="/static/images/perseus-running-man.png" />
+            </a>
+            <div>
+                <h1 class="text-xl font-bold">
+                    Epictetus <em>The Handbook</em>
+                    <span class="text-base font-normal">1</span>
+                </h1>
+                
+                    <h2 class="text-lg font-bold">ed. Heinrich Schenkl</h2>
+                
+            </div>
+        </div>
+    </header>
+
+        <div class="navbar bg-primary text-primary-content font-bold">
+            <div class="navbar-start">
+                <div class="dropdown">
+                    <div tabindex="0" role="button" class="btn lg:hidden">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="h-5 w-5"
+                             fill="none"
+                             viewBox="0 0 24 24"
+                             stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+                        </svg>
+                    </div>
+                    <ul tabindex="-1"
+                        class="menu menu-sm dropdown-content bg-primary z-1 mt-3 w-52 p-2 shadow">
+                        
+    <li><a href="/" class="hover:text-primary-content">Home</a></li>
+    <li><a href="/collections/" class="hover:text-primary-content">Collections/Texts</a></li>
+    <li><a href="/search/" class="hover:text-primary-content">Search</a></li>
+    <li><a href="https://catalog.perseus.org" class="hover:text-primary-content">Perseus Catalog</a></li>
+    <li><a href="/research/" class="hover:text-primary-content">Research</a></li>
+    <li><a href="/grants/" class="hover:text-primary-content">Grants</a></li>
+    <li><a href="/open-source/" class="hover:text-primary-content">Open Source</a></li>
+    <li><a href="/about/" class="hover:text-primary-content">About</a></li>
+    <li><a href="/abbreviations/" class="hover:text-primary-content">Abbreviations</a></li>
+    <li><a href="/help/" class="hover:text-primary-content">Help</a></li>
+
+                    </ul>
+                </div>
+            </div>
+            <div class="navbar-center hidden lg:flex">
+                <ul class="menu menu-horizontal px-1">
+                    
+    <li><a href="/" class="hover:text-primary-content">Home</a></li>
+    <li><a href="/collections/" class="hover:text-primary-content">Collections/Texts</a></li>
+    <li><a href="/search/" class="hover:text-primary-content">Search</a></li>
+    <li><a href="https://catalog.perseus.org" class="hover:text-primary-content">Perseus Catalog</a></li>
+    <li><a href="/research/" class="hover:text-primary-content">Research</a></li>
+    <li><a href="/grants/" class="hover:text-primary-content">Grants</a></li>
+    <li><a href="/open-source/" class="hover:text-primary-content">Open Source</a></li>
+    <li><a href="/about/" class="hover:text-primary-content">About</a></li>
+    <li><a href="/abbreviations/" class="hover:text-primary-content">Abbreviations</a></li>
+    <li><a href="/help/" class="hover:text-primary-content">Help</a></li>
+
+                </ul>
+            </div>
+            <div class="navbar-end"></div>
+        </div>
+        
+    
+    <main class="py-4 px-2 lg:px-4 w-full lg:gap-4 flex flex-col lg:flex-row">
+        <!-- Mobile/tablet nav: collapsed into a slideout dropdown above the
+        main content. Hidden at lg+, where the static sidebar below takes over. -->
+        <div class="dropdown w-full lg:hidden mb-4">
+            <div tabindex="0"
+                 role="button"
+                 class="btn btn-block text-base-content justify-between font-bold bg-base-300 text-base-content">
+                Table of Contents
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     class="h-4 w-4"
+                     fill="none"
+                     viewBox="0 0 24 24"
+                     stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </div>
+            <div tabindex="-1"
+                 class="dropdown-content z-20 mt-2 w-full p-4 shadow text-xs bg-base-300 text-base-content">
+                <h3 class="font-bold">Search the Perseus Catalog for:</h3>
+                <ul class="mb-4">
+                    <li>
+                        <a href="//catalog.perseus.org/catalog/urn:cts:greekLit:tlg0557.tlg002" class="link">Editions/Translations</a>
+                    </li>
+                    <li>
+                        <a href="//catalog.perseus.org/catalog/urn:cts:greekLit:tlg0557" class="link">Author Group</a>
+                    </li>
+                </ul>
+                <iframe src="/urn:cts:greekLit:tlg0557.tlg002.perseus-grc2/_toc/"
+                        data-current-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1"
+                        title="Table of Contents"
+                        loading="lazy"
+                        class="w-full h-96 border-0 bg-base-300"></iframe>
+            </div>
+        </div>
+        <!-- Left nav: sticky + self-contained height so TOC open/close doesn't shift the page.
+        Static sidebar at lg+; hidden below lg in favor of the dropdown above. -->
+        <div class="hidden lg:flex text-base-content text-xs w-1/6 shrink-0 sticky top-0 h-[90vh] flex-col will-change-transform bg-base-300 text-base-content rounded-box shadow-md overflow-hidden border-l-4 border-primary">
+            <div class="p-4 mb-4">
+                <h3 class="font-bold">Search the Perseus Catalog for:</h3>
+                <ul>
+                    <li>
+                        <a href="//catalog.perseus.org/catalog/urn:cts:greekLit:tlg0557.tlg002" class="link">Editions/Translations</a>
+                    </li>
+                    <li>
+                        <a href="//catalog.perseus.org/catalog/urn:cts:greekLit:tlg0557" class="link">Author Group</a>
+                    </li>
+                </ul>
+            </div>
+            <!-- Table of contents lives in its own frozen page (one per
+            work+scheme, shared across every chunk) and is embedded here
+            rather than inlined, so its markup isn't duplicated into every
+            chunk page. The current chunk's urn is passed via a data-
+            attribute (not a URL fragment) so the fragment page's own script
+            can open the right <details> and scroll its own document into
+            view without triggering a fragment-navigation scroll on the
+            outer page. -->
+            <iframe src="/urn:cts:greekLit:tlg0557.tlg002.perseus-grc2/_toc/"
+                    data-current-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1"
+                    title="Table of Contents"
+                    class="w-full flex-1 border-0 bg-base-300"></iframe>
+        </div>
+        <div class="w-full px-2 sm:px-0 sm:grid sm:grid-cols-3 sm:gap-4 lg:flex-1 lg:min-w-0 text-sm lg:items-start">
+            <!-- Base text -->
+            <article data-lang="grc"
+                     class="col-span-2 lg:sticky lg:top-0 lg:max-h-screen lg:overflow-y-auto will-change-transform bg-base-100 rounded-box drop-shadow-xl p-4">
+                
+                <div class="flex justify-between mb-4 text-xs">
+                    
+                        <span></span>
+                    
+                    
+                        <a href="/urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:2/" class="link">Next &rarr;</a>
+                    
+                </div>
+                <div class="prose" dir="ltr">
+                    
+                        
+                            
+<div class="tei-elements tei">
+
+
+
+<div class="tei-div mb-4" data-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1" role="presentation">
+
+
+
+<div class="tei-div mb-4" data-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.1" role="presentation">
+
+<div class="tei-p flex justify-between gap-2 w-full mb-2">
+    <div><span class="no-morph-link select-none text-base-content/50">[1] </span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τῶν[1]">τῶν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ὄντων[1]">ὄντων</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τὰ[1]">τὰ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@μέν[1]">μέν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐστιν[1]">ἐστιν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐφʼ[1]">ἐφʼ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἡμῖν[1]">ἡμῖν</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.1">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τὰ[2]">τὰ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@δὲ[1]">δὲ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὐκ[1]">οὐκ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐφʼ[2]">ἐφʼ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἡμῖν[2]">ἡμῖν</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.1">.</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐφʼ[3]">ἐφʼ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἡμῖν[3]">ἡμῖν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@μὲν[1]">μὲν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ὑπόληψις[1]">ὑπόληψις</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.1">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ὁρμή[1]">ὁρμή</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.1">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ὄρεξις[1]">ὄρεξις</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.1">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἔκκλισις[1]">ἔκκλισις</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@καὶ[1]">καὶ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἑνὶ[1]">ἑνὶ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@λόγῳ[1]">λόγῳ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ὅσα[1]">ὅσα</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἡμέτερα[1]">ἡμέτερα</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἔργα[1]">ἔργα</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.1">·</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὐκ[2]">οὐκ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐφʼ[4]">ἐφʼ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἡμῖν[4]">ἡμῖν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@δὲ[2]">δὲ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τὸ[1]">τὸ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@σῶμα[1]">σῶμα</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.1">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἡ[1]">ἡ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@κτῆσις[1]">κτῆσις</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.1">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@δόξαι[1]">δόξαι</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.1">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἀρχαὶ[1]">ἀρχαὶ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@καὶ[2]">καὶ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἑνὶ[2]">ἑνὶ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@λόγῳ[2]">λόγῳ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ὅσα[2]">ὅσα</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὐχ[1]">οὐχ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἡμέτερα[2]">ἡμέτερα</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἔργα[2]">ἔργα</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.1">.</span> </div>
+    
+    
+</div></div>
+
+
+
+<div class="tei-div mb-4" data-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.2" role="presentation">
+
+<div class="tei-p flex justify-between gap-2 w-full mb-2">
+    <div><span class="no-morph-link select-none text-base-content/50">[2] </span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@καὶ[3]">καὶ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τὰ[3]">τὰ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@μὲν[2]">μὲν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐφʼ[5]">ἐφʼ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἡμῖν[5]">ἡμῖν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐστι[1]">ἐστι</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@φύσει[1]">φύσει</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐλεύθερα[1]">ἐλεύθερα</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.2">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἀκώλυτα[1]">ἀκώλυτα</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.2">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἀπαραπόδιστα[1]">ἀπαραπόδιστα</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.2">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τὰ[4]">τὰ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@δὲ[3]">δὲ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὐκ[3]">οὐκ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐφʼ[6]">ἐφʼ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἡμῖν[6]">ἡμῖν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἀσθενῆ[1]">ἀσθενῆ</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.2">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@δοῦλα[1]">δοῦλα</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.2">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@κωλυτά[1]">κωλυτά</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.2">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἀλλότρια[1]">ἀλλότρια</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.2">.</span> </div>
+    
+    
+</div></div>
+
+
+
+<div class="tei-div mb-4" data-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.3" role="presentation">
+
+<div class="tei-p flex justify-between gap-2 w-full mb-2">
+    <div><span class="no-morph-link select-none text-base-content/50">[3] </span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@μέμνησο[1]">μέμνησο</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὖν[1]">οὖν</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.3">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ὅτι[1]">ὅτι</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.3">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐὰν[1]">ἐὰν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τὰ[5]">τὰ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@φύσει[2]">φύσει</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@δοῦλα[2]">δοῦλα</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐλεύθερα[2]">ἐλεύθερα</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οἰηθῇς[1]">οἰηθῇς</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@καὶ[4]">καὶ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τὰ[6]">τὰ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἀλλότρια[2]">ἀλλότρια</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἴδια[1]">ἴδια</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.3">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐμποδισθήσῃ[1]">ἐμποδισθήσῃ</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.3">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@πενθήσεις[1]">πενθήσεις</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.3">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ταραχθήσῃ[1]">ταραχθήσῃ</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.3">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@μέμψῃ[1]">μέμψῃ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@καὶ[5]">καὶ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@θεοὺς[1]">θεοὺς</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@καὶ[6]">καὶ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἀνθρώπους[1]">ἀνθρώπους</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.3">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐὰν[2]">ἐὰν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@δὲ[4]">δὲ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τὸ[2]">τὸ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@σὸν[1]">σὸν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@μόνον[1]">μόνον</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οἰηθῇς[2]">οἰηθῇς</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@σὸν[2]">σὸν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@εἶναι[1]">εἶναι</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.3">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τὸ[3]">τὸ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@δὲ[5]">δὲ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἀλλότριον[1]">ἀλλότριον</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.3">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ὥσπερ[1]">ὥσπερ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐστίν[1]">ἐστίν</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.3">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἀλλότριον[2]">ἀλλότριον</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.3">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὐδείς[1]">οὐδείς</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@σε[1]">σε</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἀναγκάσει[1]">ἀναγκάσει</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὐδέποτε[1]">οὐδέποτε</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.3">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὐδείς[2]">οὐδείς</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@σε[2]">σε</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@κωλύσει[1]">κωλύσει</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.3">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὐ[1]">οὐ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@μέμψῃ[2]">μέμψῃ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὐδένα[1]">οὐδένα</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.3">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὐκ[4]">οὐκ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐγκαλέσεις[1]">ἐγκαλέσεις</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τινί[1]">τινί</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.3">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἄκων[1]">ἄκων</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@πράξεις[1]">πράξεις</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὐδὲ[1]">οὐδὲ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἕν[1]">ἕν</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.3">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὐδείς[3]">οὐδείς</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@σε[3]">σε</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@βλάψει[1]">βλάψει</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.3">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐχθρὸν[1]">ἐχθρὸν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὐχ[2]">οὐχ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἕξεις[1]">ἕξεις</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.3">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὐδὲ[2]">οὐδὲ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@γὰρ[1]">γὰρ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@βλαβερόν[1]">βλαβερόν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τι[1]">τι</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@πείσῃ[1]">πείσῃ</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.3">.</span> </div>
+    
+    
+</div></div>
+
+
+
+<div class="tei-div mb-4" data-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.4" role="presentation">
+
+<div class="tei-p flex justify-between gap-2 w-full mb-2">
+    <div><span class="no-morph-link select-none text-base-content/50">[4] </span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τηλικούτων[1]">τηλικούτων</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὖν[2]">οὖν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐφιέμενος[1]">ἐφιέμενος</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@μέμνησο[2]">μέμνησο</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.4">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ὅτι[2]">ὅτι</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὐ[2]">οὐ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@δεῖ[1]">δεῖ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@μετρίως[1]">μετρίως</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@κεκινημένον[1]">κεκινημένον</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἅπτεσθαι[1]">ἅπτεσθαι</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@αὐτῶν[1]">αὐτῶν</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.4">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἀλλὰ[1]">ἀλλὰ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τὰ[7]">τὰ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@μὲν[3]">μὲν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἀφιέναι[1]">ἀφιέναι</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@παντελῶς[1]">παντελῶς</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.4">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τὰ[8]">τὰ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@δʼ[1]">δʼ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ὑπερτίθεσθαι[1]">ὑπερτίθεσθαι</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@πρὸς[1]">πρὸς</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τὸ[4]">τὸ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@παρόν[1]">παρόν</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.4">.</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐὰν[3]">ἐὰν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@δὲ[6]">δὲ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@καὶ[7]">καὶ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ταῦτʼ[1]">ταῦτʼ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐθέλῃς[1]">ἐθέλῃς</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@καὶ[8]">καὶ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἄρχειν[1]">ἄρχειν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@καὶ[9]">καὶ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@πλουτεῖν[1]">πλουτεῖν</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.4">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τυχὸν[1]">τυχὸν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@μὲν[4]">μὲν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὐδʼ[1]">οὐδʼ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@αὐτῶν[2]">αὐτῶν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τούτων[1]">τούτων</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τεύξῃ[1]">τεύξῃ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@διὰ[1]">διὰ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τὸ[5]">τὸ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@καὶ[10]">καὶ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τῶν[2]">τῶν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@προτέρων[1]">προτέρων</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐφίεσθαι[1]">ἐφίεσθαι</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.4">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@πάντως[1]">πάντως</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@γε[1]">γε</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@μὴν[1]">μὴν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐκείνων[1]">ἐκείνων</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἀποτεύξη[1]">ἀποτεύξη</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.4">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@διʼ[1]">διʼ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ὧν[1]">ὧν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@μόνων[1]">μόνων</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐλευθερία[1]">ἐλευθερία</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@καὶ[11]">καὶ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@εὐδαιμονία[1]">εὐδαιμονία</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@περιγίνεται[1]">περιγίνεται</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.4">.</span> </div>
+    
+    
+</div></div>
+
+
+
+<div class="tei-div mb-4" data-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.5" role="presentation">
+
+<div class="tei-p flex justify-between gap-2 w-full mb-2">
+    <div><span class="no-morph-link select-none text-base-content/50">[5] </span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@εὐθὺς[1]">εὐθὺς</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὖν[3]">οὖν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@πάσῃ[1]">πάσῃ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@φαντασίᾳ[1]">φαντασίᾳ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τραχείᾳ[1]">τραχείᾳ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@μελέτα[1]">μελέτα</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐπιλέγειν[1]">ἐπιλέγειν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ὅτι[3]">ὅτι</span> 
+<span class="tei-q"><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@φαντασία[1]">φαντασία</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@εἶ[1]">εἶ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@καὶ[12]">καὶ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὐ[3]">οὐ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@πάντως[2]">πάντως</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τὸ[6]">τὸ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@φαινόμενον[1]">φαινόμενον</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.5">.</span> </span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἔπειτα[1]">ἔπειτα</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐξέταζε[1]">ἐξέταζε</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@αὐτὴν[1]">αὐτὴν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@καὶ[13]">καὶ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@δοκίμαζε[1]">δοκίμαζε</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τοῖς[1]">τοῖς</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@κανόσι[1]">κανόσι</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τούτοις[1]">τούτοις</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οἷς[1]">οἷς</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἔχεις[1]">ἔχεις</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.5">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@πρώτῳ[1]">πρώτῳ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@δὲ[7]">δὲ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τούτῳ[1]">τούτῳ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@καὶ[14]">καὶ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@μάλιστα[1]">μάλιστα</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.5">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@πότερον[1]">πότερον</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@περὶ[1]">περὶ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τὰ[9]">τὰ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐφʼ[7]">ἐφʼ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἡμῖν[7]">ἡμῖν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐστιν[2]">ἐστιν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἢ[1]">ἢ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@περὶ[2]">περὶ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τὰ[10]">τὰ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὐκ[5]">οὐκ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐφʼ[8]">ἐφʼ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἡμῖν[8]">ἡμῖν</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.5">·</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@κἂν[1]">κἂν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@περί[1]">περί</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τι[2]">τι</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τῶν[3]">τῶν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὐκ[6]">οὐκ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐφʼ[9]">ἐφʼ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἡμῖν[9]">ἡμῖν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ᾖ[1]">ᾖ</span><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1.5">,</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@πρόχειρον[1]">πρόχειρον</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἔστω[1]">ἔστω</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@τὸ[7]">τὸ</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@διότι[1]">διότι</span> 
+<span class="tei-q"><span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@οὐδὲν[1]">οὐδὲν</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@πρὸς[2]">πρὸς</span> <span  data-token-urn="urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1@ἐμέ[1]">ἐμέ</span></span></div>
+    
+    
+</div></div></div></div>
+                        
+                    
+                </div>
+                <div class="pt-8">
+                    <p class="mb-4">
+                        The Handbook.
+                        Epictetus.
+                        ed. Heinrich Schenkl.
+                        Leipzig.
+                        1916.
+                    </p>
+                    
+                        <p class="mb-4">Sponsored by Perseus Project, Tufts University.</p>
+                    
+                    
+                        <p class="mb-4">Funding provided by Tufts University.</p>
+                    
+                </div>
+            </article>
+            <!-- Paratexts / Editions / Translations -->
+            <div class="text-base-content lg:sticky lg:top-0 lg:max-h-screen lg:overflow-y-auto will-change-transform">
+                
+                
+                
+                    <!-- Current version -->
+                    <div class="mb-4 bg-base-100 rounded-box shadow-md border-l-4 border-primary">
+                        <div class="p-4">
+                            <h4 class="font-bold">
+                                Current edition
+                                
+                                <a href="/help/#curated-texts"
+       class="badge badge-xs badge-outline badge-primary align-middle no-underline"
+       title="A curated Perseus text">Perseus</a>
+                            </h4>
+                            
+                                <p>
+                                    Ἐγχειρίδιον
+                                    
+                                    
+                                        (Greek)
+                                    
+                                    (Epictetus. Epicteti dissertationes ab Arriano digestae, editio maior. Schenkl, Heinrich. editor. Leipzig: Teubner, 1916.)
+                                </p>
+                            
+                            
+                        </div>
+                    </div>
+                
+                
+                    <!-- Editions -->
+                    
+                    <!-- Translations -->
+                    
+                        <details class="mb-4 bg-base-100 rounded-box shadow-md border-l-4 border-success">
+                            <summary class="p-4 font-bold">Translations (2)</summary>
+                            
+                                <details>
+                                    <summary class="p-4 cursor-pointer font-bold">
+                                        The Encheiridion, or Manual
+                                        
+                                        <a href="/help/#curated-texts"
+       class="badge badge-xs badge-outline badge-primary align-middle no-underline"
+       title="A curated Perseus text">Perseus</a>
+                                        (Epictetus. The Discourses of Epictetus, with the Encheridion and Fragments. Long, George, translator. London: George Bell and Sons, 1887.)  — 1
+                                        <a href="/urn:cts:greekLit:tlg0557.tlg002.perseus-eng3:1/" class="link">focus</a>
+                                    </summary>
+                                    
+                                        
+                                        <div class="p-4" dir="ltr" data-sibling-fragments="[&#34;/urn:cts:greekLit:tlg0557.tlg002.perseus-eng3:1/_text/&#34;]">
+                                            <p class="italic">Loading…</p>
+                                        </div>
+                                    
+                                </details>
+                            
+                                <details>
+                                    <summary class="p-4 cursor-pointer font-bold">
+                                        The Enchiridion
+                                        
+                                        <a href="/help/#curated-texts"
+       class="badge badge-xs badge-outline badge-primary align-middle no-underline"
+       title="A curated Perseus text">Perseus</a>
+                                        (Epictetus. The Works of Epictetus, His Discourses, in Four Books, the Enchiridion, and Fragments. Higginson, Thomas Wentworth, translator. New York: Thomas Nelson and Sons. 1890.)  — 1
+                                        <a href="/urn:cts:greekLit:tlg0557.tlg002.perseus-eng4:1/" class="link">focus</a>
+                                    </summary>
+                                    
+                                        
+                                        <div class="p-4" dir="ltr" data-sibling-fragments="[&#34;/urn:cts:greekLit:tlg0557.tlg002.perseus-eng4:1/_text/&#34;]">
+                                            <p class="italic">Loading…</p>
+                                        </div>
+                                    
+                                </details>
+                            
+                        </details>
+                    
+                
+                <!-- Notes -->
+                
+                <!-- New Alexandria Commentaries -->
+                
+                
+                
+                <!-- Commentaries -->
+                
+                <!-- Stable identifiers -->
+                <div class="mb-4 hidden bg-base-200">
+                    <div class="flex justify-between p-4">
+                        <h4 class="font-bold">Stable identifiers</h4>
+                    </div>
+                    <div class="p-4 text-xs">
+                        <p>Citation URI: <a href="http://catalog.perseus.org/citations/urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1" class="link">http://catalog.perseus.org/citations/urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:1</a></p>
+                        <p>Text URI: <a href="http://catalog.perseus.org/texts/urn:cts:greekLit:tlg0557.tlg002.perseus-grc2" class="link">http://catalog.perseus.org/texts/urn:cts:greekLit:tlg0557.tlg002.perseus-grc2</a></p>
+                        <p>Work URI: <a href="http://catalog.perseus.org/texts/urn:cts:greekLit:tlg0557.tlg002" class="link">http://catalog.perseus.org/texts/urn:cts:greekLit:tlg0557.tlg002</a></p>
+                        <p>Catalog Record URI: <a href="http://catalog.perseus.org/catalog/urn:cts:greekLit:tlg0557.tlg002.perseus-grc2" class="link">http://catalog.perseus.org/catalog/urn:cts:greekLit:tlg0557.tlg002.perseus-grc2</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="text-xs p-4 bottom-0 bg-base-300 text-base-content">
+        <div class="rights_info">
+            
+            
+                <p class="mb-2">
+                    Digital edition
+                    published by Trustees of Tufts University, Medford, MA (Perseus Project), Perseus 3.0.
+                </p>
+            
+            
+            <p class="mb-2">
+                
+                    <a rel="license" class="link" href="https://creativecommons.org/licenses/by-sa/4.0/">Available under a Creative Commons Attribution-ShareAlike (CC BY-SA) license</a>.
+                
+                
+                
+                    Reuse must credit the Perseus Digital Library in a standard bibliographic format, including a link to https://www.perseus.tufts.edu/. Each text reused should be individually identified and linked to its source GitHub repository whenever possible, either in its citation or in an accompanying source list. All corrections must be offered to the Perseus Digital Library.
+                
+            </p>
+            
+            <p class="xml_download">
+                An <a href="https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/HEAD/data/tlg0557/tlg002/tlg0557.tlg002.perseus-grc2.xml" class="link">XML version</a>
+                of this text is available for download. Perseus welcomes
+                corrections and improvements, credits all accepted changes,
+                and stores new additions in a versioning system.
+            </p>
+            
+        </div>
+    </footer>
+
+        <footer class="p-4 text-center text-sm">
+            <button type="button" class="link" data-analytics-consent-open>Cookie preferences</button>
+        </footer>
+        <div class="toast toast-bottom toast-end z-50 hidden"
+             id="analytics-consent"
+             role="region"
+             aria-label="Cookie consent">
+            <div class="alert flex flex-col items-start gap-3 max-w-md whitespace-normal shadow-lg">
+                <p class="text-sm">
+                    We'd like to use Google Analytics cookies to understand how this site is used.
+                    No analytics cookies are set unless you accept, and you can change your mind
+                    at any time via "Cookie preferences" at the bottom of the page.
+                </p>
+                <div class="flex gap-2 self-end">
+                    <button type="button"
+                            class="btn btn-sm btn-ghost"
+                            data-analytics-consent="denied">Decline</button>
+                    <button type="button"
+                            class="btn btn-sm btn-primary"
+                            data-analytics-consent="granted">Accept</button>
+                </div>
+            </div>
+        </div>
+        <script type="module"
+                src="/static/js/analyticsConsent.js"
+                data-measurement-id="G-YK4J183583"></script>
+        
+    <script type="text/ecmascript"
+            src="/static/js/linkifyBiblRefs.js"></script>
+    <script type="text/ecmascript"
+            src="/static/js/siblingFragments.js"></script>
+    <script>
+(function () {
+    // /search results link to the exact word they found, as ?token=<the
+    // token's URN> (see static/js/corpusSearch.js); tokens carry their URN
+    // in data-token-urn (text_elements/token.html.jinja).
+    const tokenUrn = new URLSearchParams(window.location.search).get('token');
+    if (!tokenUrn) return;
+    const token = document.querySelector(`[data-token-urn="${CSS.escape(tokenUrn)}"]`);
+    if (!token) return;
+    token.classList.add('bg-accent/25', 'rounded-sm', 'outline-2', 'outline-accent/60');
+    token.scrollIntoView({ block: 'center' });
+}());
+(function () {
+    const lang = "grc";
+    const morphUrl = "https://mvp-dev.perseus.tufts.edu/morph";
+
+    linkifyBiblRefs(lang);
+
+    const MORPHABLE_LANGUAGES = ['grc', 'la', 'lat'];
+
+    if (!MORPHABLE_LANGUAGES.includes(lang)) return;
+
+    const stripPunct = /^[\p{P}\p{S}]+|[\p{P}\p{S}]+$/gu;
+
+    function linkifyTextNode(node) {
+        const text = node.nodeValue;
+        if (!text.trim()) return;
+
+        const frag = document.createDocumentFragment();
+        const splitText = text.split(/(\s+)/);
+        let prev = null;
+        for (let i = 0, l = splitText.length; i < l; i++) {
+            const part = splitText[i];
+
+            if (!part || /^\s+$/.test(part)) {
+                frag.appendChild(document.createTextNode(part));
+                continue;
+            }
+            const surface = part.replace(stripPunct, '');
+            if (!surface) {
+                frag.appendChild(document.createTextNode(part));
+                continue;
+            }
+            const a = document.createElement('a');
+            a.href = `${morphUrl}?word=${encodeURIComponent(surface)}&language=${lang}&document_id=tlg0557.tlg002.perseus-grc2`;
+
+            a.target = "_blank";
+
+            if (prev) {
+                a.href += `&prior_word=${encodeURIComponent(prev)}`
+            }
+
+            a.className = 'font-normal no-underline hover:underline';
+            a.textContent = part;
+
+            prev = surface;
+            frag.appendChild(a);
+        }
+        node.parentNode.replaceChild(frag, node);
+    }
+
+    const prose = document.querySelector('.prose');
+    if (!prose) return;
+
+    const walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT,
+        (textNode) => {
+            if (textNode.parentElement.closest(".tei-speaker") ||
+                textNode.parentElement.closest(".no-morph-link")) {
+                return NodeFilter.FILTER_SKIP;
+            }
+
+            return NodeFilter.FILTER_ACCEPT
+        });
+    const nodes = [];
+    let n = walker.nextNode();
+
+    while (n) {
+        nodes.push(n);
+        n = walker.nextNode()
+    }
+    nodes.forEach(linkifyTextNode);
+}());
+    </script>
+
+    </body>
+</html>

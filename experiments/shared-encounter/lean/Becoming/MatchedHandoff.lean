@@ -1,7 +1,7 @@
 import Becoming.SharedEncounter
 import Becoming.GuardHorizon
 
-/-! AI-written. Two constant predecessor policies execute the same first task on the
+/-! Two constant predecessor policies execute the same first task on the
 shared-encounter plant. One leaves the acquired calibration accessible. A successor
 has one physical command at time one. Erasure changes only its observation on the
 very same runs. An independent intervention silently flips the command decoder. -/

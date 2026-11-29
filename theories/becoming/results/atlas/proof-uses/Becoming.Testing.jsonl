@@ -10,7 +10,7 @@
 {"name": "Becoming.Clearing.tested_by_dweller", "uses": ["Becoming.Clearing.alike_for_clearer", "Becoming.Clearing.spared_dependent", "Becoming.Clearing.unsupported_with", "Becoming.Web.AlikeThroughUpTo.symm", "Becoming.Web.Excludes.not_of_alike", "Becoming.Web.admits_iff_supported_of_agree"]}
 {"name": "Becoming.Flow.BalancedHistory.agree", "uses": ["Becoming.add_right_cancel"]}
 {"name": "Becoming.Flow.alike_while_supported", "uses": ["Becoming.Flow.levelsAtLeast_while_alike", "Becoming.Web.alikeThrough_iff_of_levelsAtLeast"]}
-{"name": "Becoming.Flow.alike_within_closed", "uses": ["Becoming.Flow.exchange_agrees_within", "Becoming.add_right_cancel", "Becoming.total_congr_on"]}
+{"name": "Becoming.Flow.alike_within_closed", "uses": ["Becoming.Flow.exchange_agrees_within", "Becoming.Flow.keptByExchange_eq", "Becoming.Flow.levels_related_until", "Becoming.total_congr_on"]}
 {"name": "Becoming.Flow.alike_within_coupling", "uses": ["Becoming.Flow.alike_within_closed", "Becoming.WithinClosure.of_rel", "Becoming.WithinClosure.trans"]}
 {"name": "Becoming.Flow.balancedHistory_iff", "uses": []}
 {"name": "Becoming.Flow.beyond_coupling", "uses": ["Becoming.WithinClosure.not_rel"]}

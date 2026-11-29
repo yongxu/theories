@@ -1,0 +1,22 @@
+{
+  "tree": "/Users/ren/theories/tmp/wisdom-domains-2026-11-29/WD3-reversal/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-cd54621edcb2f6e7",
+  "modules": 88,
+  "ran": [
+    "Becoming.Reversal",
+    "BecomingReversalAxiomAudit"
+  ],
+  "reused": 87,
+  "unclean": [],
+  "audits": {
+    "Becoming.Reversal": {
+      "theorems": 13,
+      "declarations": 28,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.Reversal": 1.5,
+    "BecomingReversalAxiomAudit": 0.397
+  }
+}

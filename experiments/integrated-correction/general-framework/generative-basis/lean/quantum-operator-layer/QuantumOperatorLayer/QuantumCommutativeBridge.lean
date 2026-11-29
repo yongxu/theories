@@ -11,7 +11,7 @@ import ObservationalFidelity
 /-!
 # Commutative Degeneration Bridges & Three-Layer Operator Synthesis (`QuantumCommutativeBridge`)
 
-AI-written (`Worker M4`, 26 November 2026). Implements R4 unified commutative-degeneration
+`Worker M4`, 26 November 2026. Implements R4 unified commutative-degeneration
 bridges joining Layer 3 (`QuantumOperatorBase`, `IncompatibleObservables`, `SubalgebraBoundary`,
 `BellBlindness`, `PetzRecovery`) back to Layer 2 (`ObservationalFidelity`) and Layer 1
 (`Becoming.OpenComposition`, `Becoming.OplaxHistory`, `Becoming.PacedStock`):

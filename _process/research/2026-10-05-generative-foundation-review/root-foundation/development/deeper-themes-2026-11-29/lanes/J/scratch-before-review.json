@@ -1,0 +1,54 @@
+{
+  "tree": "/Users/ren/theories/tmp/deeper-themes-2026-11-29/J/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-824e6a9e4de267f4",
+  "modules": 87,
+  "ran": [
+    "Becoming.InquiryReadingFit",
+    "BecomingInquiryReadingFitAxiomAudit",
+    "Becoming.SelectionReadingFit",
+    "BecomingSelectionReadingFitAxiomAudit",
+    "Becoming.HoldingReadingFit",
+    "BecomingHoldingReadingFitAxiomAudit",
+    "Becoming.TimedReadingFit",
+    "BecomingTimedReadingFitAxiomAudit"
+  ],
+  "reused": 84,
+  "unclean": [],
+  "audits": {
+    "Becoming.InquiryReadingFit": {
+      "theorems": 2,
+      "declarations": 2,
+      "with_axioms": {}
+    },
+    "Becoming.SelectionReadingFit": {
+      "theorems": 4,
+      "declarations": 4,
+      "with_axioms": {}
+    },
+    "Becoming.OwnActReadingFit": {
+      "theorems": 3,
+      "declarations": 3,
+      "with_axioms": {}
+    },
+    "Becoming.HoldingReadingFit": {
+      "theorems": 3,
+      "declarations": 3,
+      "with_axioms": {}
+    },
+    "Becoming.TimedReadingFit": {
+      "theorems": 3,
+      "declarations": 4,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.InquiryReadingFit": 5.378,
+    "BecomingInquiryReadingFitAxiomAudit": 1.185,
+    "Becoming.SelectionReadingFit": 2.259,
+    "BecomingSelectionReadingFitAxiomAudit": 1.446,
+    "Becoming.HoldingReadingFit": 1.639,
+    "BecomingHoldingReadingFitAxiomAudit": 1.391,
+    "Becoming.TimedReadingFit": 1.55,
+    "BecomingTimedReadingFitAxiomAudit": 1.272
+  }
+}

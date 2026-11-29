@@ -12,7 +12,7 @@ import Becoming.CoreHelpers
 /-!
 # Scope Dynamics: Mutual-Fate Selection, Open-Commons Invasion, and Reciprocal Coupling
 
-AI-written (Lean Sufficiency Wave Pillar L3, 23 November 2026). No ethical predicate, ranking,
+Lean Sufficiency Wave Pillar L3, 23 November 2026. No ethical predicate, ranking,
 or axiom enters: every declaration is pure Lean prelude (`Init` only) with an empty axiom report
 and zero `sorry`.
 

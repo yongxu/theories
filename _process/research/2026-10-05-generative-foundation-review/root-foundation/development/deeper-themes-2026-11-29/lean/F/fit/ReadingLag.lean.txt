@@ -1,0 +1,53 @@
+import Becoming.Prelude
+
+/-! # Equally weighted readings on a rising course
+
+Both endpoints of the window are included. Multiplying by twice the number
+of readings gives the exact lag without rounding. -/
+
+namespace Becoming.ReadingLag
+
+/-- If the reading rises by d across each of n successive steps, the equally weighted
+mean of the n + 1 readings lags the last reading by exactly n·d/2, at every start S. -/
+theorem window_mean_lag (q : Nat → Nat) (d S : Nat) : ∀ n,
+    (∀ i, i < n → q (S + i + 1) = q (S + i) + d) →
+    2 * total (steps S (n + 1)) q + (n + 1) * (n * d) = (n + 1) * (2 * q (S + n))
+  | 0, _ => by
+    change 2 * (q S + 0) + 1 * (0 * d) = 1 * (2 * q S)
+    rw [Nat.zero_mul, Nat.mul_zero, Nat.one_mul, Nat.add_zero, Nat.add_zero]
+  | n + 1, rise => by
+    have previous := window_mean_lag q d S n fun i hi => rise i (Nat.lt_succ_of_lt hi)
+    have last := rise n (Nat.lt_succ_self n)
+    have width : (n + 2) * ((n + 1) * d) = (n + 1) * (n * d) + (n + 1) * (2 * d) := by
+      rw [mul_turn, add_mul_split n 2, Nat.mul_add]
+    calc
+      _ = (2 * total (steps S (n + 1)) q + (n + 1) * (n * d)) +
+          (2 * q (S + n + 1) + (n + 1) * (2 * d)) := by
+        rw [steps_last q S (n + 1), Nat.mul_add, width, Nat.add_add_add_comm,
+          Nat.add_assoc S n 1]
+      _ = (n + 1) * (2 * q (S + n) + 2 * d) + 2 * q (S + n + 1) := by
+        rw [previous, Nat.mul_add, Nat.add_comm (2 * q (S + n + 1))]
+        exact (Nat.add_assoc _ _ _).symm
+      _ = _ := by
+        rw [← Nat.mul_add, ← last, ← Nat.add_assoc S n 1]
+        exact (Nat.succ_mul (n + 1) _).symm
+
+/-- Take the whole mean since S, including the present. At every offset n past 2B its
+lag exceeds B when each of the n intervening steps rises by the same positive natural d.
+Only the observed stretch is constrained. -/
+theorem whole_mean_eventually_exceeds {q : Nat → Nat} {d : Nat}
+    (positive : 0 < d) (S B n : Nat) (late : 2 * B < n)
+    (rise : ∀ i, i < n → q (S + i + 1) = q (S + i) + d) :
+    total (steps S (n + 1)) q + (n + 1) * B < (n + 1) * q (S + n) := by
+  have below : 2 * B < n * d :=
+    Nat.lt_of_lt_of_le late (Nat.le_trans (Nat.le_of_eq (Nat.mul_one n).symm)
+      (Nat.mul_le_mul_left n positive))
+  apply Naturals.lt_of_mul_lt_mul_left (m := 2)
+  calc
+    _ = 2 * total (steps S (n + 1)) q + (n + 1) * (2 * B) := by rw [Nat.mul_add, mul_turn]
+    _ < 2 * total (steps S (n + 1)) q + (n + 1) * (n * d) :=
+      Nat.add_lt_add_left (Nat.mul_lt_mul_of_pos_left below (Nat.succ_pos n)) _
+    _ = (n + 1) * (2 * q (S + n)) := window_mean_lag q d S n rise
+    _ = _ := mul_turn _ _ _
+
+end Becoming.ReadingLag

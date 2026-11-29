@@ -1,0 +1,28 @@
+import Becoming.EventualWidening
+
+namespace Becoming.Web
+
+variable {F C : Type} {W : Web F C}
+
+/-- At arbitrarily late steps, every list of distinct formations admitted together has
+length at most the same bound. The formations may change from one such step to another. -/
+def ReturnsWithinAdmissionBound (W : Web F C) (course : Nat → C → Nat) : Prop :=
+  ∃ B, ∀ T, ∃ t, T ≤ t ∧ ∀ fs : List F, Distinct fs →
+    (∀ f, f ∈ fs → W.Admits (course t) t f) → fs.length ≤ B
+
+/-- If one course returns within an admission bound and a second keeps widening by name
+from some step, the first cannot include the second from any step onward. -/
+theorem not_includesFrom_of_admission_bound {outer inner : Nat → C → Nat} {T U : Nat}
+    (bounded : W.ReturnsWithinAdmissionBound outer) (keeps : W.KeepsWidening itself inner U) :
+    ¬ W.IncludesFrom T outer inner := by
+  intro includes
+  obtain ⟨B, returns⟩ := bounded
+  obtain ⟨fs, s, afterU, length, distinct, admitted⟩ := keeps.gathers (B + 1)
+  obtain ⟨t, afterSum, bound⟩ := returns (s + T)
+  have afterS := Nat.le_trans (Nat.le_add_right s T) afterSum
+  have afterT := Nat.le_trans (Nat.le_add_left T s) afterSum
+  have retain := (includesAcross_itself_iff afterS).mp (keeps.1 s t afterU afterS)
+  have small := bound fs distinct (fun f mem => includes t f afterT (retain f (admitted f mem)))
+  exact Nat.not_succ_le_self B (Eq.subst (motive := fun n => n ≤ B) length small)
+
+end Becoming.Web

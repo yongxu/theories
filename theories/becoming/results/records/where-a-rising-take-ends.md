@@ -62,6 +62,8 @@ The chapter's open programme (section 8.2, "Seeking, capture and runaway") named
 - related, not a proved adapter: [what-taking-all-excludes](what-taking-all-excludes.md). There a full taker that continues excludes every other taker; here a take more than now comes to take all that is given and does not continue.
 - related, not a proved adapter: [derived-extent-limits](derived-extent-limits.md). There the clearer's ending of the dweller is stipulated; here a seeker's ending is derived from balance and a bound on what is given.
 
+**Used by:** [when-success-spends-its-reserve](when-success-spends-its-reserve.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

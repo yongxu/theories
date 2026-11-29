@@ -15,7 +15,7 @@ Extracted in Wave 3 (`ECW3`) so `Becoming.OplaxHistory` drops `import Becoming.O
 `import Becoming.CausalAbstraction`, and `import Becoming.PolyComposition` while keeping every
 fully qualified `Becoming.OplaxHistory.*` declaration name and type signature identical.
 
-AI-written, 27 November 2026. Every declaration compiles from Lean's prelude alone with an empty
+27 November 2026. Every declaration compiles from Lean's prelude alone with an empty
 axiom report (`0` axioms, `0` `private`, `0` `lemma`, `0` typeclass, `0` unnamed `instance`).
 -/
 

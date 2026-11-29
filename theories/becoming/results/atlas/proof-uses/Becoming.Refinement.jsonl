@@ -1,12 +1,12 @@
-{"name": "Becoming.DistinctUnder.length_le", "uses": ["Becoming.remove_mem"]}
+{"name": "Becoming.DistinctUnder.length_le", "uses": ["Becoming.Kernel.FiniteCounting.distinct_of_distinctUnder", "Becoming.Kernel.FiniteCounting.no_injective_into_shorter_list"]}
 {"name": "Becoming.DistinctUnder.mono", "uses": []}
 {"name": "Becoming.DistinctUnder.single", "uses": []}
-{"name": "Becoming.DistinctUnder.unique", "uses": ["Becoming.mem_cons_cases"]}
+{"name": "Becoming.DistinctUnder.unique", "uses": ["Becoming.Kernel.FiniteCounting.eq_of_rel_of_distinctUnder"]}
 {"name": "Becoming.Refining.finer", "uses": []}
 {"name": "Becoming.Refining.grow", "uses": ["Becoming.Decided.exists_listed", "Becoming.DistinctUnder.mono", "Becoming.DistinctUnder.unique", "Becoming.Refining.finer", "Becoming.Refining.symm", "Becoming.Refining.trans"]}
 {"name": "Becoming.Refining.refl", "uses": []}
-{"name": "Becoming.Refining.steady_or_grown", "uses": ["Becoming.Decided.and", "Becoming.Decided.exists_listed", "Becoming.Decided.not", "Becoming.Decided.of_not_not", "Becoming.DistinctUnder.length_le", "Becoming.Refining.grow", "Becoming.Refining.refl", "Becoming.mem_cons_cases"]}
-{"name": "Becoming.Refining.steady_within", "uses": ["Becoming.DistinctUnder.length_le", "Becoming.Refining.refl", "Becoming.Refining.steady_or_grown"]}
+{"name": "Becoming.Refining.steady_or_grown", "uses": ["Becoming.Decided.and", "Becoming.Decided.exists_listed", "Becoming.Decided.not", "Becoming.Decided.of_not_not", "Becoming.DistinctUnder.length_le", "Becoming.Kernel.Enriched.witnessed_rank_steady_or_grown", "Becoming.Refining.grow", "Becoming.Refining.refl", "Becoming.mem_cons_cases"]}
+{"name": "Becoming.Refining.steady_within", "uses": ["Becoming.Decided.and", "Becoming.Decided.exists_listed", "Becoming.Decided.not", "Becoming.Decided.of_not_not", "Becoming.DistinctUnder.length_le", "Becoming.Kernel.Enriched.witnessed_rank_stabilizes", "Becoming.Refining.grow", "Becoming.Refining.refl", "Becoming.mem_cons_cases"]}
 {"name": "Becoming.Refining.symm", "uses": []}
 {"name": "Becoming.Refining.trans", "uses": []}
 {"name": "Becoming.le_pred_of_succ_le", "uses": []}

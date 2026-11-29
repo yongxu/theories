@@ -1,0 +1,46 @@
+{
+  "tree": "/Users/ren/theories/tmp/deeper-themes-2026-11-29/R/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-5fe4ca0931e9ea99",
+  "modules": 96,
+  "ran": [
+    "Becoming.CountedOpening",
+    "BecomingCountedOpeningAxiomAudit",
+    "Becoming.RenewalOpening",
+    "BecomingRenewalOpeningAxiomAudit"
+  ],
+  "reused": 130,
+  "unclean": [],
+  "audits": {
+    "Becoming.Novelty": {
+      "theorems": 23,
+      "declarations": 25,
+      "with_axioms": {}
+    },
+    "Becoming.OpeningCarrier": {
+      "theorems": 4,
+      "declarations": 4,
+      "with_axioms": {}
+    },
+    "Becoming.RecordedExchange": {
+      "theorems": 2,
+      "declarations": 10,
+      "with_axioms": {}
+    },
+    "Becoming.CountedOpening": {
+      "theorems": 2,
+      "declarations": 2,
+      "with_axioms": {}
+    },
+    "Becoming.RenewalOpening": {
+      "theorems": 17,
+      "declarations": 31,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.CountedOpening": 2.104,
+    "BecomingCountedOpeningAxiomAudit": 0.44,
+    "Becoming.RenewalOpening": 0.743,
+    "BecomingRenewalOpeningAxiomAudit": 0.386
+  }
+}

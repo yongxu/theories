@@ -7,7 +7,7 @@ import UniversalKernel.Instances
 /-!
 # Unified `L0–L3` Periodic Table of Scale Irreducibility & Constructive Hierarchy (`PeriodicTable`)
 
-AI-written (27 November 2026; unified across `#22 ScaleIrreducibility` and `#20 UniversalKernel`).
+27 November 2026; unified across `#22 ScaleIrreducibility` and `#20 UniversalKernel`.
 Single canonical Periodic Table uniting `L0`/`L1` (`Becoming.Viability`, `ScaleIrreducibility.Core`,
 `0` axioms), `L2` (`ScaleIrreducibility.ContinuousMargin`), and `L3`
 (`UniversalKernel.PeriodicTable` + `ScaleIrreducibility.OperatorBoundary`) across four quadrants:
@@ -62,7 +62,7 @@ theorem scale_irreducibility_periodic_table :
         (∀ w, w ∈ allWords k m → q w ∈ codes) →
         ApproxSummary (catalyticRateMargin k m) q ε →
         (m + 1) ^ k ≤ codes.card ∧ (k : ℝ) * bits (m + 1 : ℝ) ≤ bits (codes.card : ℝ)) ∧
-      (∀ k : Nat, ScaleLiftHierarchyLaw k) ∧
+      (∀ k : Nat, AlikeWithinDepthSeparatedAtNext k) ∧
       (∀ (k : Nat), 2 ≤ k → ∀ le : List Nat → List Nat → Prop, (∀ u v, le u v ∨ le v u) →
         ¬ SafeOrder (fun ctx u => RateContextWithin k ctx ∧ CatalyticRateLive ctx u) le) ∧
       (∀ (k : Nat) {better : (Bool → Nat) → (Bool → Nat) → Prop} {eligible : (Bool → Nat) → Prop},
@@ -76,7 +76,7 @@ theorem scale_irreducibility_periodic_table :
       (∀ {S : Type} (T : UniversalKernel.ContractiveTube S) {s : S},
         T.tubeSet s → Becoming.Viability.Kernel (UniversalKernel.detProcess T.step) T.viable s) ∧
       (¬ (∀ k : Nat, ∀ sig : Bool → Nat → Bool → Prop,
-        ScaleLiftHierarchyLaw k → Unrestricted sig))) ∧
+        AlikeWithinDepthSeparatedAtNext k → Unrestricted sig))) ∧
     -- Quadrant II: L1 -> L2 shifts (convex hedging 0 -> 1/2 <= 1/2, zero-TV split, Dobrushin, classical broadcast)
     (((0 : ℝ) < min (expectedMargin twoContextMargin false fairBool)
         (expectedMargin twoContextMargin true fairBool) ∧
@@ -160,7 +160,7 @@ theorem scale_irreducibility_periodic_table :
     fun le total => quantum_noncommuting_anti_ranking le total,
     fun k m {_} hεHalf {_} _ q codes hCover hApprox =>
       catalytic_hierarchy_approx_card_and_bit_bound k m hεHalf q codes hCover hApprox,
-    scaleLiftHierarchyLaw_holds,
+    alikeWithinDepthSeparatedAtNext_holds,
     fun k hk le total => catalyticRate_anti_ranking k hk le total,
     fun k {_} {_} hRising hRoom {_} {_} hElig hZ hOpt =>
       greedy_scale_k_drain_blocks_lift k hRising hRoom hElig hZ hOpt,

@@ -1,0 +1,75 @@
+import Becoming.GuardHorizon
+
+namespace Becoming.InquiryReadingFit
+
+open Generative GuardHorizon
+
+variable {S R O A : Type}
+
+-- The proposed basic equivalence and the stock admissibility case, at their
+-- original premises. Both fit without adding a declaration to the core.
+example (choose : Viability.ChoiceOver R A) (read : S → R) (good : S → A → Prop) :
+    (∃ f : R → A, ∀ s, good s (f (read s))) ↔ ∀ r, ∃ a, ∀ s, read s = r → good s a :=
+  uniform_policy_iff_fiber_feasible choose read good
+
+example (P : Process S A) (guard : S → Prop) (n : Nat)
+    (choose : Viability.ChoiceOver R A) (read : S → R) :
+    UniformPolicy read (Admissible P guard n) ↔
+      ∀ r, ∃ a, ∀ s, read s = r → Admissible P guard n s a :=
+  uniform_policy_iff_fiber_feasible choose read (Admissible P guard n)
+
+-- A fixed purpose survives compatible refinement. With two states that
+-- each require their own act the refinement from a single reading to the
+-- identity actually restores a rule.
+example (coarse : S → R) (fine : S → O) (forget : O → R)
+    (refines : ∀ s, forget (fine s) = coarse s) (good : S → A → Prop) :
+    UniformPolicy coarse good → UniformPolicy fine good :=
+  uniform_finer coarse fine forget refines good
+
+example : ¬ UniformPolicy (fun _ : Bool => ()) (fun s a => a = s) ∧
+    UniformPolicy (id : Bool → Bool) (fun s a => a = s) :=
+  ⟨statewise_not_uniform.2, discriminating_reading_uniform⟩
+
+/-- For fixed reading and act types in `Type`, choice between them is equivalent to
+turning every common response into a rule for every surjective reading from a
+configuration type in `Type`. The identity reading alone recovers choice. -/
+theorem common_to_rule_iff_choice :
+    (∀ (C : Type) (read : C → R), (∀ r, ∃ s, read s = r) → ∀ good : C → A → Prop,
+      (∃ J, «共应» (fun s t => read s = read t) (fun a s => good s a) J) →
+      UniformPolicy read good) ↔ Viability.ChoiceOver R A := by
+  constructor
+  · intro toRule good each
+    apply toRule R id (fun r => ⟨r, rfl⟩) good
+    exact («静之共应当且仅当遍» (fun a s => good s a)).mpr each
+  · intro choose C read given good
+    exact (uniform_policy_iff_common choose read given good).mpr
+
+/-- An inquiry retains the initial reading and adds an observation of its step.
+A rule that replies well at every reached successor from every designated start
+requires the inquiry to be enabled there and each paired reading to admit one
+good act throughout its reachable successors. Given choice from paired readings
+into acts, these conditions suffice. The inquiry may change the configuration. -/
+theorem inquiry_reply_iff (P : Process S A) (starts : S → Prop) (inquiry : A)
+    (read : S → R) (observe : S → S → O) (good : S → A → Prop)
+    (choose : Viability.ChoiceOver (R × O) A) :
+    (∃ reply : R × O → A, ∀ s, starts s → Enabled P s inquiry ∧
+      ∀ t, P.step s inquiry t → good t (reply (read s, observe s t))) ↔
+    (∀ s, starts s → Enabled P s inquiry) ∧ ∀ k : R × O, ∃ a,
+      ∀ t, Viability.Seen P (fun s _ t => (read s, observe s t)) starts inquiry k t → good t a := by
+  let Edge := {e : S × S // starts e.1 ∧ P.step e.1 inquiry e.2}
+  let view (e : Edge) := (read e.val.1, observe e.val.1 e.val.2)
+  let serves (e : Edge) (a : A) := good e.val.2 a
+  constructor
+  · intro ⟨reply, runs⟩
+    have cells := fiber_of_uniform view serves
+      ⟨reply, fun e => (runs _ e.property.1).2 _ e.property.2⟩
+    refine ⟨fun s h => (runs s h).1, fun k => ?_⟩
+    obtain ⟨a, onCell⟩ := cells k
+    exact ⟨a, fun t ⟨s, h, step, at_k⟩ => onCell ⟨(s, t), h, step⟩ at_k⟩
+  · intro ⟨enabled, each⟩
+    have cells : FiberFeasible view serves := fun k => match each k with
+      | ⟨a, onCell⟩ => ⟨a, fun e at_k => onCell _ ⟨e.val.1, e.property.1, e.property.2, at_k⟩⟩
+    obtain ⟨reply, valid⟩ := (uniform_policy_iff_fiber_feasible choose view serves).mpr cells
+    exact ⟨reply, fun s h => ⟨enabled s h, fun t step => valid ⟨(s, t), h, step⟩⟩⟩
+
+end Becoming.InquiryReadingFit

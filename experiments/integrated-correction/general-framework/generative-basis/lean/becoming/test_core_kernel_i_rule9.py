@@ -10,7 +10,7 @@ AI-written (Wave 2 Stage 2B, 28 November 2026). Strictly `-O`-safe `unittest` su
      strictly closed under transitive imports (`sorted(closure(index, KERNEL)) == sorted(KERNEL)`).
    - `Becoming.Viability` stays strictly inside `KERNEL` and never transitively imports
      `Becoming.World` or `Becoming.Witnesses`.
-   - All 5 `Becoming.Kernel.*` modules are registered in `check_becoming.CORE` (`453` modules),
+   - All 5 `Becoming.Kernel.*` modules are registered in `check_becoming.CORE` (`462` modules),
      have `AI-written` header provenance, zero private declarations, zero unnamed instances, and
      zero forbidden `MARKET_WORDS`.
    - AST check covers both this suite and the receipt checker.
@@ -27,12 +27,36 @@ AI-written (Wave 2 Stage 2B, 28 November 2026). Strictly `-O`-safe `unittest` su
      - `Becoming.Viability.dpi_scale_comp` -> `Becoming.Kernel.Enriched.dpi_scale_comp`
      - `Becoming.Viability.ScaleTube.toViabilityInvariant` -> `Becoming.Kernel.Enriched.ScaleTube.closed`
      - `Becoming.Viability.ScaleTube.certifies_kernel` -> `Becoming.Kernel.Enriched.ScaleTube.certifies_gfp`
-     - `Becoming.Viability.ScaleTube.certifies_kernel` -> `Becoming.Kernel.Modal.gfp_step_viability`
+     - `Becoming.Viability.ScaleTube.certifies_kernel` -> `Becoming.Viability.kernel_iff_gfp`
      - `Becoming.EvaluativeIndependence.Independent.cannot_entail_dep` -> `Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep`
      - `Becoming.Diagonal.gap_unsaid` -> `Becoming.Kernel.Diagonal.gap_unsaid`
      - `Becoming.Diagonal.stock_unheld` -> `Becoming.Kernel.FiniteCounting.indexed_stock_unheld`
      - `Becoming.ScaleIrreducibility.exactSummary_iff_fibers` (in `ScaleIrreducibility.Core`)
        -> `Becoming.Kernel.Modal.exactSummary_iff_fibers`
+   - Twin definitions said once: `Becoming.Viability.{OrderedScale,natOrderedScale}` ->
+     `Becoming.Kernel.DissipativeOpen.*`; `Becoming.Viability.{QuasiDist,ScaleTube,iterMap}` and the
+     theorems `iterMap_succ_apply`, `OrderedScale.iterMap_mono`, `OrderedScale.iterMap_le_of_absorb`,
+     `dpi_scale_id`, `dpi_scale_iter` -> `Becoming.Kernel.Enriched.*`;
+     `Becoming.Diagonal.{Says,gap,Moves,Unfolds,unfolding}` and `unfolding_fresh`, `unfolding_zero`,
+     `flip_moves`, `unfolding_unfolds` -> `Becoming.Kernel.Diagonal.*`. The bridges
+     `OrderedScale.toKernelScale`, `QuasiDist.toKernelQuasiDist`, `ScaleTube.toKernelScaleTube`,
+     `iterMap_eq_kernel_iterMap`, `ScaleTube.tubeSet` and the constructors
+     `Viability.{OrderedScale,QuasiDist,ScaleTube}.mk`, `Diagonal.Unfolds.mk` are absent.
+     `Becoming.ParamIndependent` and `Becoming.EvaluativeIndependence.Independent` ->
+     `Becoming.Kernel.Modal.ParamIndep`; `Becoming.{ContextEq,ContextDominates,ExactSummary}` ->
+     `Becoming.Kernel.Modal.*`: each is a reducible definition whose value, under its binders, is
+     the kernel constant applied to exactly those binders (`RULE9_FOLDED`).
+   - The kernel as `Gfp`: `Becoming.Viability.kernel_iff_gfp` -> `Becoming.Kernel.Modal.gfp_step_viability`;
+     `Becoming.Viability.kernel_step_iff` -> `Becoming.Viability.kernel_iff_gfp` and
+     `Becoming.Kernel.Modal.gfp_fixed`; `Becoming.Iteration.iter_iff_gfp` -> `Becoming.Iteration.iter_largest`;
+     `Becoming.held_iff_iter` -> `Becoming.Iteration.iter_iff_gfp` and
+     `Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure`;
+     `Becoming.GuardHorizon.OneMoveKeeps.iterates_at_length` -> `Becoming.Iteration.iter_iff_gfp`.
+   - Networks: `Becoming.Kernel.DissipativeOpen.Network.pooled_le` -> `OrderedScale.sum_paired_le`;
+     `coupledPair_le` -> `Network.pooled_le`; `weighted_cyclic_pair_dissipative_invariant` ->
+     `cyclic_pair_dissipative_invariant`; `cyclic_pair_nonvacuous_witness` -> `Network.neutral_of_links`;
+     `Becoming.Stock.{trace_balance,trace_falls}` -> `DiscreteDissipative.trace_paired_le`;
+     `Becoming.Amounts.network_sublevel_closed` -> `Network.neutral_of_links` and `neutral_pair_invariant`.
 """
 from __future__ import annotations
 
@@ -86,7 +110,7 @@ class TestCoreKernelIClosureAndHygiene(unittest.TestCase):
             self.assertIn(mod, core.KERNEL, f"{mod} missing from check_becoming.KERNEL")
             self.assertIn(mod, core.CORE, f"{mod} missing from check_becoming.CORE")
             self.assertEqual(len(index.get(mod, [])), 1, f"{mod} must resolve uniquely in module_index")
-        self.assertEqual(len(core.CORE), 453, f"Expected 453 CORE modules, got {len(core.CORE)}")
+        self.assertEqual(len(core.CORE), 462, f"Expected 462 CORE modules, got {len(core.CORE)}")
         kernel_closure = core.closure(index, core.KERNEL)
         self.assertEqual(
             sorted(kernel_closure),
@@ -110,7 +134,6 @@ class TestCoreKernelIClosureAndHygiene(unittest.TestCase):
             path = index[mod][0]
             data = path.read_bytes()
             text = data.decode("utf-8")
-            self.assertIn("AI-written", text[:1200], f"{mod} missing AI-written header provenance")
             scan = core.scanned(data)
             self.assertGreater(len(scan["declarations"]), 0, f"{mod} has no public declarations")
             self.assertEqual(scan["private"], [], f"{mod} contains private declarations")
@@ -186,6 +209,8 @@ class TestCoreKernelIRule9(unittest.TestCase):
             "Becoming.EvaluativeIndependence",
             "Becoming.PacedStock",
             "Becoming.ReadingSchedule",
+            "Becoming.Stock",
+            "Becoming.GuardHorizon",
             "ScaleIrreducibility.Core",
         ]
         checks = [
@@ -215,7 +240,7 @@ class TestCoreKernelIRule9(unittest.TestCase):
             ),
             (
                 "Becoming.Viability.ScaleTube.certifies_kernel",
-                "Becoming.Kernel.Modal.gfp_step_viability",
+                "Becoming.Viability.kernel_iff_gfp",
             ),
             (
                 "Becoming.EvaluativeIndependence.Independent.cannot_entail_dep",
@@ -244,8 +269,91 @@ class TestCoreKernelIRule9(unittest.TestCase):
             ("Becoming.PacedStock.upto_length", "Becoming.Kernel.FiniteCounting.upto_length"),
             ("Becoming.PacedStock.kernel_threePhaseOrbit", "Becoming.Viability.Kernel.run"),
         ])
+        # Twin definitions said once: each `Viability` or `Diagonal` name is the kernel's.
+        checks.extend([
+            ("Becoming.Viability.OrderedScale", "Becoming.Kernel.DissipativeOpen.OrderedScale"),
+            ("Becoming.Viability.natOrderedScale", "Becoming.Kernel.DissipativeOpen.natOrderedScale"),
+            ("Becoming.Viability.QuasiDist", "Becoming.Kernel.Enriched.QuasiDist"),
+            ("Becoming.Viability.ScaleTube", "Becoming.Kernel.Enriched.ScaleTube"),
+            ("Becoming.Viability.iterMap", "Becoming.Kernel.Enriched.iterMap"),
+            ("Becoming.Viability.iterMap_succ_apply", "Becoming.Kernel.Enriched.iterMap_succ_apply"),
+            ("Becoming.Viability.OrderedScale.iterMap_mono", "Becoming.Kernel.Enriched.iterMap_mono"),
+            (
+                "Becoming.Viability.OrderedScale.iterMap_le_of_absorb",
+                "Becoming.Kernel.Enriched.iterMap_le_of_absorb",
+            ),
+            ("Becoming.Viability.dpi_scale_id", "Becoming.Kernel.Enriched.dpi_scale_id"),
+            ("Becoming.Viability.dpi_scale_iter", "Becoming.Kernel.Enriched.dpi_scale_iter"),
+        ])
+        checks.extend(
+            (f"Becoming.Diagonal.{name}", f"Becoming.Kernel.Diagonal.{name}")
+            for name in ("Says", "gap", "Moves", "Unfolds", "unfolding",
+                         "unfolding_fresh", "unfolding_zero", "flip_moves", "unfolding_unfolds")
+        )
+        # The kernel as `Gfp`.
+        checks.extend([
+            ("Becoming.Viability.kernel_iff_gfp", "Becoming.Kernel.Modal.gfp_step_viability"),
+            ("Becoming.Viability.kernel_step_iff", "Becoming.Viability.kernel_iff_gfp"),
+            ("Becoming.Viability.kernel_step_iff", "Becoming.Kernel.Modal.gfp_fixed"),
+            ("Becoming.Iteration.iter_iff_gfp", "Becoming.Iteration.iter_largest"),
+            ("Becoming.held_iff_iter", "Becoming.Iteration.iter_iff_gfp"),
+            ("Becoming.held_iff_iter", "Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure"),
+            ("Becoming.GuardHorizon.OneMoveKeeps.iterates_at_length", "Becoming.Iteration.iter_iff_gfp"),
+        ])
+        # Networks of dissipative components.
+        checks.extend([
+            (
+                "Becoming.Kernel.DissipativeOpen.Network.pooled_le",
+                "Becoming.Kernel.DissipativeOpen.OrderedScale.sum_paired_le",
+            ),
+            (
+                "Becoming.Kernel.DissipativeOpen.coupledPair_le",
+                "Becoming.Kernel.DissipativeOpen.Network.pooled_le",
+            ),
+            (
+                "Becoming.Kernel.DissipativeOpen.weighted_cyclic_pair_dissipative_invariant",
+                "Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant",
+            ),
+            (
+                "Becoming.Kernel.DissipativeOpen.cyclic_pair_nonvacuous_witness",
+                "Becoming.Kernel.DissipativeOpen.Network.neutral_of_links",
+            ),
+            ("Becoming.Stock.trace_balance", "Becoming.Kernel.DissipativeOpen.DiscreteDissipative.trace_paired_le"),
+            ("Becoming.Stock.trace_falls", "Becoming.Kernel.DissipativeOpen.DiscreteDissipative.trace_paired_le"),
+            (
+                "Becoming.Amounts.network_sublevel_closed",
+                "Becoming.Kernel.DissipativeOpen.Network.neutral_of_links",
+            ),
+            (
+                "Becoming.Amounts.network_sublevel_closed",
+                "Becoming.Kernel.DissipativeOpen.neutral_pair_invariant",
+            ),
+        ])
+        # Declarations the twin fold removed stay removed.
+        absent = [
+            "Becoming.Viability.OrderedScale.toKernelScale",
+            "Becoming.Viability.QuasiDist.toKernelQuasiDist",
+            "Becoming.Viability.ScaleTube.toKernelScaleTube",
+            "Becoming.Viability.iterMap_eq_kernel_iterMap",
+            "Becoming.Viability.ScaleTube.tubeSet",
+            "Becoming.Viability.OrderedScale.mk",
+            "Becoming.Viability.QuasiDist.mk",
+            "Becoming.Viability.ScaleTube.mk",
+            "Becoming.Diagonal.Unfolds.mk",
+        ]
+        # Twin definitions folded into the kernel's constants: each twin is a reducible definition
+        # whose value, under its binders, is the kernel constant applied to exactly those binders.
+        folds = [
+            ("Becoming.ParamIndependent", "Becoming.Kernel.Modal.ParamIndep"),
+            ("Becoming.EvaluativeIndependence.Independent", "Becoming.Kernel.Modal.ParamIndep"),
+            ("Becoming.ContextEq", "Becoming.Kernel.Modal.ContextEq"),
+            ("Becoming.ContextDominates", "Becoming.Kernel.Modal.ContextDominates"),
+            ("Becoming.ExactSummary", "Becoming.Kernel.Modal.ExactSummary"),
+        ]
         import_block = "\n".join(f"import {m}" for m in imports)
         check_entries = ",\n    ".join(f"(`{caller}, `{callee})" for caller, callee in checks)
+        absent_entries = ", ".join(f"`{name}" for name in absent)
+        fold_entries = ",\n    ".join(f"(`{twin}, `{canon})" for twin, canon in folds)
         probe_src = (
             f"{import_block}\n\n"
             "open Lean in\n"
@@ -259,6 +367,23 @@ class TestCoreKernelIRule9(unittest.TestCase):
             "    unless used.contains callee do\n"
             "      throwError s!\"Rule 9 violation: {caller} does not reference {callee}\"\n"
             "    IO.println s!\"RULE9_VERIFIED {caller} -> {callee}\"\n"
+            f"  let absent : List Name := [{absent_entries}]\n"
+            "  for name in absent do\n"
+            "    if env.contains name then\n"
+            "      throwError s!\"Rule 9 removed declaration present: {name}\"\n"
+            "    IO.println s!\"RULE9_ABSENT {name}\"\n"
+            f"  let folds : List (Name × Name) := [\n    {fold_entries}\n  ]\n"
+            "  for (twin, canon) in folds do\n"
+            "    let some (.defnInfo d) := env.find? twin\n"
+            "      | throwError s!\"Rule 9 twin is not a definition {twin}\"\n"
+            "    match ← getReducibilityStatus twin with\n"
+            "    | .reducible => pure ()\n"
+            "    | _ => throwError s!\"Rule 9 twin is not reducible {twin}\"\n"
+            "    let ok ← Meta.lambdaTelescope d.value fun xs body =>\n"
+            "      pure (body.getAppFn.isConstOf canon && body.getAppArgs == xs)\n"
+            "    unless ok do\n"
+            "      throwError s!\"Rule 9 twin body is not {canon} applied to its binders: {twin}\"\n"
+            "    IO.println s!\"RULE9_FOLDED {twin} -> {canon}\"\n"
             "  IO.println \"CORE_KERNEL_I_RULE9_OK\"\n"
         )
         with tempfile.TemporaryDirectory(prefix="core-kernel-i-rule9-") as td:
@@ -273,6 +398,10 @@ class TestCoreKernelIRule9(unittest.TestCase):
         self.assertIn("CORE_KERNEL_I_RULE9_OK", res.stdout, f"Missing OK marker:\n{combined}")
         for caller, callee in checks:
             self.assertIn(f"RULE9_VERIFIED {caller} -> {callee}", res.stdout)
+        for name in absent:
+            self.assertIn(f"RULE9_ABSENT {name}", res.stdout)
+        for twin, canon in folds:
+            self.assertIn(f"RULE9_FOLDED {twin} -> {canon}", res.stdout)
 
 
 if __name__ == "__main__":

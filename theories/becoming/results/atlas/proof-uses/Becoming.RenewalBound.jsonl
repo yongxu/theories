@@ -10,7 +10,7 @@
 {"name": "Becoming.RenewalBound.renewal_after_of_accessible", "uses": []}
 {"name": "Becoming.RenewalBound.renewal_arbitrarily_late", "uses": ["Becoming.RenewalBound.renewal_after_of_accessible"]}
 {"name": "Becoming.RenewalBound.renewal_arbitrarily_late_of_decidable", "uses": ["Becoming.RenewalBound.renewal_arbitrarily_late"]}
-{"name": "Becoming.RenewalBound.renewal_within_rank_bound", "uses": []}
+{"name": "Becoming.RenewalBound.renewal_within_rank_bound", "uses": ["Becoming.Kernel.Enriched.witnessed_rank_stabilizes"]}
 {"name": "Becoming.RenewalBound.renewal_within_rank_plus_one_steps", "uses": ["Becoming.RenewalBound.renewal_within_rank_bound"]}
 {"name": "Becoming.RenewalBound.restoration_raises_rank", "uses": ["Becoming.RenewalBound.one_restoring_form"]}
 {"name": "Becoming.RenewalBound.restores_arbitrarily_late", "uses": ["Becoming.RenewalBound.nonrestoring_decreases", "Becoming.RenewalBound.rank_renewal_arbitrarily_late"]}

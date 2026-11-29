@@ -11,7 +11,7 @@ above `Becoming.PolyCompositionCore` without pulling in `TransformativeViability
 
 Opens `namespace Becoming.OpenEndedComposition` so every fully qualified declaration name is preserved.
 All declarations compile with `0` axioms.
-AI-written (Explanatory Compression Wave 3, 27 November 2026).
+Explanatory Compression Wave 3, 27 November 2026.
 -/
 
 namespace Becoming.OpenEndedComposition

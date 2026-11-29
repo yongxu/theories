@@ -17,8 +17,11 @@
 {"name": "Becoming.WitnessTwoScale.back₁", "uses": []}
 {"name": "Becoming.WitnessTwoScale.back₁₂", "uses": ["_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.div2_of_two_mul_add"]}
 {"name": "Becoming.WitnessTwoScale.back₂", "uses": ["_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.div2_of_two_mul_add"]}
+{"name": "Becoming.WitnessTwoScale.damp_block", "uses": ["Becoming.WitnessTwoScale.damp_lip", "Becoming.distNat_tri", "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.div2_mono"]}
+{"name": "Becoming.WitnessTwoScale.damp_double_close", "uses": ["Becoming.CoreHelpers.div_mul_add_rem", "Becoming.Naturals.add_sub_cancel_left", "Becoming.WitnessTwoScale.double_half_close", "Becoming.distNat_add_le", "Becoming.distNat_self", "Becoming.distNat_sub_le", "Becoming.le_dest", "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.damp_ge_of_ge", "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.damp_le_of_le", "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.div2_le_self", "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.two_mul_sub"]}
 {"name": "Becoming.WitnessTwoScale.damp_lip", "uses": ["Becoming.distNat_symm", "Becoming.sub_eq_zero_of_le", "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.damp_lip_ordered"]}
 {"name": "Becoming.WitnessTwoScale.distNat_div2", "uses": ["Becoming.SupportGated.sub_pos_of_lt", "Becoming.sub_eq_zero_of_le", "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.div2_mono", "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.sub_div2_le_half", "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.succ_div2_le_self"]}
+{"name": "Becoming.WitnessTwoScale.double_half_close", "uses": ["Becoming.CoreHelpers.div_mod_decomp", "Becoming.distNat_add_le", "Becoming.distNat_self", "Becoming.sub_eq_zero_of_le"]}
 {"name": "Becoming.WitnessTwoScale.kernel_cert", "uses": []}
 {"name": "Becoming.WitnessTwoScale.no_reduced_law₁", "uses": ["Becoming.ProjectedLaws.reduced_law_exists_iff", "Becoming.WitnessTwoScale.back₁", "Becoming.WitnessTwoScale.not_fibreConsistent₁"]}
 {"name": "Becoming.WitnessTwoScale.no_reduced_law₁₂", "uses": ["Becoming.ProjectedLaws.reduced_law_exists_iff", "Becoming.WitnessTwoScale.back₁₂", "Becoming.WitnessTwoScale.not_fibreConsistent₁₂"]}
@@ -75,4 +78,5 @@
 {"name": "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.sub_div2_le_half", "uses": ["Becoming.Naturals.sub_le_of_le_add", "Becoming.add_sub_of_le", "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.div2_add_le"]}
 {"name": "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.succ_div2_le_self", "uses": ["_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.div2_of_two_mul_add", "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.div2_rem"]}
 {"name": "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.succ_mod2_beq", "uses": ["_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.div2_rem", "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.mod2_of_two_mul_add"]}
+{"name": "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.two_mul_sub", "uses": ["Becoming.Naturals.add_sub_cancel", "Becoming.Naturals.sub_add_cancel"]}
 {"name": "_private.Becoming.MultiScaleViability.0.Becoming.coarsenAux_eq", "uses": ["Becoming.CoreHelpers.ite_neg'", "Becoming.CoreHelpers.ite_pos'", "Becoming.strict_mono_le"]}

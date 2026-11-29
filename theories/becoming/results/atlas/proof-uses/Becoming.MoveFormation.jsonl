@@ -42,12 +42,12 @@
 {"name": "Becoming.lumped_iff_singleValued", "uses": ["Becoming.Readout.reading_single_iff"]}
 {"name": "Becoming.lumped_of_finer", "uses": []}
 {"name": "Becoming.lumped_of_new", "uses": []}
-{"name": "Becoming.lumped_upto_iff", "uses": ["Becoming.policyUpto_agrees"]}
-{"name": "Becoming.no_policy_upto_iff", "uses": ["Becoming.policyUpto_taken", "Becoming.throughout_or_fails"]}
+{"name": "Becoming.lumped_upto_iff", "uses": ["Becoming.Kernel.Modal.judge_alike_on", "Becoming.policyUpto_agrees"]}
+{"name": "Becoming.no_policy_upto_iff", "uses": ["Becoming.Kernel.Modal.merged_refutes_judge", "Becoming.policyUpto_taken", "Becoming.throughout_or_fails"]}
 {"name": "Becoming.not_lumped_of_varied", "uses": []}
 {"name": "Becoming.partForms_and_restForms_iff", "uses": []}
 {"name": "Becoming.partForms_iff", "uses": []}
-{"name": "Becoming.policyUpto_agrees", "uses": []}
+{"name": "Becoming.policyUpto_agrees", "uses": ["Becoming.Kernel.Modal.realized_judge_exact", "Becoming.policyUpto_taken"]}
 {"name": "Becoming.policyUpto_taken", "uses": []}
 {"name": "Becoming.reading_le", "uses": []}
 {"name": "Becoming.restForms_iff", "uses": []}
