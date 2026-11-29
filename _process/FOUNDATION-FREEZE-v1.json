@@ -5,7 +5,7 @@
   "authorship": "AI-written",
   "created_utc": "2026-11-25",
   "baseline_commit": "772ee41b0",
-  "core_receipt_utc": "20261128T082552.154214Z",
+  "core_receipt_utc": "20261128T235219.484476Z",
   "paths": {
     "charter_markdown": "_process/FOUNDATION-FREEZE-v1.md",
     "core_verification": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
@@ -160,7 +160,7 @@
           "GenerativeCore"
         ],
         "producer_script": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py",
-        "expected_core_receipt_utc": "20261128T082552.154214Z"
+        "expected_core_receipt_utc": "20261128T235219.484476Z"
       },
       "tier_b": {
         "expected_entries": 26,
@@ -326,7 +326,7 @@
               "DIRECTION.md#what-we-do-not-know:3",
               "DIRECTION.md#what-we-do-not-know:5"
             ],
-            "rationale": "K4 covers listed Nat laws and Tier B (BecomingReals/AlignmentReals/ObservationalFidelity/QuantitativeTransfer) supplies key real/probabilistic bridges; lifting every remaining Nat core law, Landauer energy readings, and general ε-approximate stochastic coarse-graining transfers is deferred post-v1."
+            "rationale": "K4 covers the listed natural-number laws. Tier B gives the sharp product bound for measured reserve defects and Grönwall storage bounds along solution intervals. General dense and stochastic lifts, including energy readings, remain open."
           },
           {
             "id": "B4_world_theorems_onto_bare_grammar",
@@ -359,7 +359,7 @@
               "08-METHOD.md#open-items-ranked:11",
               "DIRECTION.md#what-we-do-not-know:1"
             ],
-            "rationale": "Further proofs for further-generation living readings (2), returning-loop persistence and multi-level dependence (3), mixed-part widening measures (5), law-of-exchange genesis and implicit bias (7), organizational identity continuations (8), drift-selection/synergy/rational evolution extensions (9), non-regrown/non-equilibrium beyond-draw optima (10), form of L under condition (11), and general endogenous drift detection beyond Part C are deferred post-v1."
+            "rationale": "W3 paths return under the specified selector, and two action-harm readings determine a successor block. Deterministic two-strategy ODEs have fixed-parameter assortment and synergy phase laws. Two outcome orders agree on singleton choices and disagree on mixed alternatives. The broader ranked questions remain open, including drift and mutation, group mixing, organizational identity, general outcome orders and endogenous drift beyond Part C."
           },
           {
             "id": "B7_legacy_scratch_and_inactive_branch_disposition",
@@ -368,7 +368,7 @@
               "BECOMING-WORKBOARD.md#open-claims",
               "BECOMING-WORKBOARD.md#decisions-pending-ren"
             ],
-            "rationale": "Disposition of older DJ scratch proofs, inactive branches (tm-traditions, fm-full-map-1121, gr-sampled-selection, t2o, refs/salvage/t1b/kit, parked inquiry-before-commitment), DW wording passes, and ONE-PAGE.md line 0(a) lock parenthesis wait post-v1 without blocking the Lean freeze (all preserved under Rule 5, zero pruning)."
+            "rationale": "The DJ atlas entry closed. ScratchPositionTerms was absorbed, ScratchBelowEndsUptake is an optional join, and ScratchTakesTheWhole, ScratchReach, ScratchCovering and ScratchMixedWay are archived evidence. The ONE-PAGE lock parenthesis was superseded on 26 November. The board retains tm-traditions, fm-full-map-1121, gr-sampled-selection, held t2o, refs/salvage/t1b/kit, parked inquiry-before-commitment and the inactive DW wording pass."
           }
         ]
       },
