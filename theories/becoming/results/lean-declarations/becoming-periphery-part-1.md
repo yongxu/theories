@@ -804,7 +804,7 @@ Imports: `ConstructiveSynthesis.PartialObsSynthesis`, `ConstructiveSynthesis.APS
 <details>
 <summary>APSSelfGeneration.lean — 85 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean) · [Theory](../../KERNEL.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean) · [Theory](../../KERNEL.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wisdom-domains-2026-11-29/scouts/WD5.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean`
 

@@ -1,0 +1,86 @@
+import Becoming.GuardHorizon
+import Becoming.HeldForReading
+
+namespace Becoming.HoldingReadingFit
+
+open HeldForReading
+
+variable {C A K : Type} {m : Model C} {acts : List A} {value : C → A → Nat}
+
+/-- Given choice on the reading cells and a policy best at every listed candidate, an open
+cell policy matches its total exactly when each cell admits one open act matching the best
+value on its positive-weight listed candidates. An unused cell must still get an open act. -/
+example {p : C → A} (choice : Viability.ChoiceOver K A)
+    (best : ∀ c, c ∈ m.listed → BestAt acts value p c) (own : C → K) :
+    (∃ f : K → A, (∀ k, f k ∈ acts) ∧ m.after value (fun c => f (own c)) = m.after value p) ↔
+      ∀ k, ∃ a, a ∈ acts ∧
+        ∀ c, c ∈ m.listed → own c = k → 0 < m.weight c → value c a = value c (p c) := by
+  let read : Sum K C → K := Sum.elim id own
+  let good : Sum K C → A → Prop := Sum.elim (fun _ a => a ∈ acts)
+    (fun c a => c ∈ m.listed → 0 < m.weight c → value c a = value c (p c))
+  have law := GuardHorizon.uniform_policy_iff_fiber_feasible choice read good
+  constructor
+  · rintro ⟨f, op, eq⟩ k
+    have serves : ∀ x, good x (f (read x))
+      | .inl k => op k
+      | .inr c => (after_eq_after_iff best (fun x _ => op (own x))).mp eq c
+    obtain ⟨a, servesCell⟩ := law.mp ⟨f, serves⟩ k
+    exact ⟨a, servesCell (.inl k) rfl, fun c hc hk hw => servesCell (.inr c) hk hc hw⟩
+  · intro each
+    have feasible : GuardHorizon.FiberFeasible read good := by
+      intro k
+      obtain ⟨a, op, onCell⟩ := each k
+      exact ⟨a, fun x => match x with
+        | .inl _ => fun _ => op
+        | .inr c => fun hk hc hw => onCell c hc hk hw⟩
+    obtain ⟨f, serves⟩ := law.mpr feasible
+    exact ⟨f, fun k => serves (.inl k), (after_eq_after_iff best
+      (fun c _ => serves (.inl (own c)))).mpr (fun c => serves (.inr c))⟩
+
+/-- Given a policy best at every listed candidate, if the reading cells do not all admit an
+open act matching its value on their positive-weight listed candidates, every rule choosing
+an open act in each cell has strictly smaller total. -/
+theorem held_reading_gains_of_not_all_cells_match {p : C → A} (own : C → K)
+    (best : ∀ c, c ∈ m.listed → BestAt acts value p c)
+    (fails : ¬ ∀ k, ∃ a, a ∈ acts ∧ ∀ c, c ∈ m.listed → own c = k → 0 < m.weight c →
+      value c a = value c (p c))
+    (f : K → A) (op : ∀ k, f k ∈ acts) :
+    m.after value (fun c => f (own c)) < m.after value p := by
+  apply Nat.lt_of_le_of_ne (after_le_after best (fun c _ => op (own c)))
+  intro eq
+  have tied := (after_eq_after_iff best (fun c _ => op (own c))).mp eq
+  exact fails fun k => ⟨f k, op k, fun c hc hk hw =>
+    (congrArg (fun j => value c (f j) = value c (p c)) hk).mp (tied c hc hw)⟩
+
+/-- Given choice over the reading cells into acts and a supplied policy best at every listed
+candidate, that policy strictly beats all open cell rules exactly when the cells do not all
+admit an open act matching its value on their positive-weight listed candidates. A reply to
+another reading enters as the composite policy taking each candidate to its reply. -/
+theorem held_reading_gains_iff {p : C → A} (choice : Viability.ChoiceOver K A) (own : C → K)
+    (best : ∀ c, c ∈ m.listed → BestAt acts value p c) :
+    (∀ f : K → A, (∀ k, f k ∈ acts) →
+      m.after value (fun c => f (own c)) < m.after value p) ↔
+    ¬ ∀ k, ∃ a, a ∈ acts ∧ ∀ c, c ∈ m.listed → own c = k → 0 < m.weight c →
+      value c a = value c (p c) :=
+  ⟨fun gains each => match (cell_policy_iff choice best own).mpr each with
+    | ⟨f, op, eq⟩ => Nat.ne_of_lt (gains f op) eq,
+   held_reading_gains_of_not_all_cells_match own best⟩
+
+/-- With a best policy at every listed candidate, reading the candidate strictly beats every
+open constant act exactly when no open act matches it at all positive-weight listed candidates. -/
+example {p : C → A} (best : ∀ c, c ∈ m.listed → BestAt acts value p c) :
+    (∀ a, a ∈ acts → m.committed value a < m.after value p) ↔
+      ¬ ∃ a, a ∈ acts ∧ ∀ c, c ∈ m.listed → 0 < m.weight c → value c a = value c (p c) := by
+  have choose : Viability.ChoiceOver Unit A := fun _ h => match h () with
+    | ⟨a, ha⟩ => ⟨fun _ => a, fun () => ha⟩
+  have gains := held_reading_gains_iff choose (fun _ => ()) best
+  constructor
+  · intro strict ⟨a, op, same⟩
+    exact (gains.mp (fun f hf => strict (f ()) (hf ())))
+      (fun _ => ⟨a, op, fun c hc _ hw => same c hc hw⟩)
+  · intro none a ha
+    exact gains.mpr (fun cells => match cells () with
+      | ⟨b, op, same⟩ => none ⟨b, op, fun c hc hw => same c hc rfl hw⟩)
+        (fun _ => a) (fun _ => ha)
+
+end Becoming.HoldingReadingFit

@@ -1,0 +1,26 @@
+import Becoming.Admission
+
+namespace Becoming.Flow
+
+variable {F C : Type} {L : Flow F C} {W : Web F C} {part : F → Bool}
+
+/-- Withholding a part from the same start leaves a condition at the same level at the reading
+step if balance holds there across all earlier steps and, on each such step, every present
+member of the part takes exactly what it gives to that condition. -/
+theorem level_eq_of_even_members {l : Nat → C → Nat} (without : L.WithheldLevels part W l)
+    {t : Nat} {c : C} (balance : ∀ s, s < t → L.BalancesOn W [c] s)
+    (even : ∀ s, s < t → ∀ f, f ∈ L.present s → part f = true → L.take s f c = L.give s f c) :
+    W.level t c = l t c := by
+  apply add_right_cancel (total (steps 0 t) fun s => L.partTaken part s c)
+  apply (withheld_at without t balance).trans
+  apply congrArg (l t c + ·)
+  apply total_congr_on
+  intro s earlier
+  apply total_congr_on
+  intro f present
+  change (if part f then L.give s f c else 0) = (if part f then L.take s f c else 0)
+  cases member : part f with
+  | false => rfl
+  | true => exact (even s ((Nat.zero_add t) ▸ steps_within earlier) f present member).symm
+
+end Becoming.Flow

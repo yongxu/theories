@@ -1,0 +1,29 @@
+# Lane S · The second order of widening
+
+**On the process of all sequences, no finite record decides a tail-invariant reading that holds on one sequence and fails on another.** Any finite prefix can continue with either witness’s tail.
+
+### What a finite stretch can tell
+
+`Sequences.neither_of_tail` proves this for any alphabet and any reading preserved when two sequences agree from some step onward. Given a member and a nonmember, both the reading and its complement meet every finite prefix. The reading is neither verifiable nor refutable. `Sequences.dense_of_tail` supplies the extensions using `Sequences.agree_iff`. The proof calls `verifiable_iff_verified`, `Verified.not_adheres_compl` and `not_refutable_of_adheres`. Shared proof (`tmp/deeper-themes-2026-11-29/opens/S/overlay/Becoming/RecordExtension.lean`)
+
+For a fixed web and continuation, a **keeper** has a tail on which every admission continues across every later stretch and each step is followed by an admission continuing none from that step. A **stopper** has no such tail.
+
+- `Web.widening_neither` applies the shared theorem to keeper status given one keeper and one stopper. `Web.KeepsWideningOnTail.of_agree` supplies invariance using `KeepsWidening.later`. On `OwnCondition.web`, `OwnCondition.keeping_widening_neither` discharges both premises by name with rising and full, using `OwnCondition.not_monotone`.
+- The fitted `Web.eventually_neither` applies the same theorem to “eventually widens this fixed course.” The premise supplies a member. The comparator itself is a nonmember by `EventuallyWidens.irrefl`. Invariance follows from `EventuallyWidens.of_agree_left`. The stock insulation result concerns this fixed comparator.
+- On all level sequences, `Web.widening_after_record` extends any prefix to match any given course’s status. `Web.widening_record_iff` says a prefix of a given run can certify a status exactly when all paths have it. Given both statuses and a comparison strictly ranking every keeper above every stopper, `Web.widening_comparison_record` extends every paired prefix to either strict ranking, so the comparison itself is neither verifiable nor refutable. It uses `Adheres.mono`, `not_verifiable_of_adheres` and `not_refutable_of_adheres`.
+
+### What the order ranks
+
+`Web.WidensByKeeping` is the near-definitional lexicographic order with status first and eventual widening second. Its constructive definition uses the implication “if the upper course stops, the lower stops.” `Web.widensByKeeping_order` instantiates `strictJoin_irrefl` and `strictJoin_trans` with the order laws `EventuallyWidens.irrefl` and `EventuallyWidens.trans`. It gives a strict partial order on all level paths for any web and continuation, without deciding status. `Web.widensByKeeping_of_keeps` puts each keeper above each stopper. `Web.widensByKeeping_iff_of_same` gives exact agreement with eventual widening whenever stopping on either path implies stopping on the other.
+
+**This order ranks rising above full although full widens rising at every step.** At step t, full includes every rising admission and also admits t + 1. `OwnCondition.rising_above_full` checks this by `not_monotone`, `full_admits` and `rising_iff`.
+
+- `Web.ranksWideningOnTail_iff` quantifies over relations on any supplied family’s index type. A strict order giving keepers priority can contain every eventual widening exactly when no stopper eventually widens a keeper. A violating pair forces a two-step cycle. `Web.ranksWideningOnTail_iff_no_reverse` gives the same boundary for a relation required only to avoid reversing any eventual widening and to give keepers priority. `OwnCondition.no_order_on_all_courses` makes the stock saturation reading of `not_monotone` a theorem for eventual widening, using `full_eventually_widens_rising`. The older `Sides.no_order_ranks_keeping_over_alike` uses ordinary widening on four courses. The two mirrored pairs each have a by-name keeper from step zero and a static course admitting infinitely many names. The static course is wider initially, and the pair satisfies `Web.Mixed`.
+- `Web.not_includesFrom_of_admission_bound` excludes eventual inclusion of a by-name keeper by a course with uniformly bounded simultaneous admissions at arbitrarily late steps. It uses `KeepsWidening.gathers` and `includesAcross_itself_iff`. If each by-name stopper has such a bound of its own, `Web.ranksWideningOnTail_of_admission_bounds` gives the full extension by `eventuallyWidens_iff`.
+- `LagWitness.rising_above_lagging_above_travelling` preserves rising above lagging by eventual widening and ranks lagging above travelling by status. Neither of the latter two eventually widens the other. Their verdict agrees with the stock `TailOrder` by `LagWitness.tailOrder_decides`. The witness also uses `Delayed.rising_widens`, `WidensWithoutEnd.eventually`, `length_le_of_sub`, `rising_iff`, `lagging_iff`, `travelling_iff`, `rising_keeps_widening` and `lagging_keeps_widening`.
+
+### Fit and verification
+
+The two verdicts are cases by proof term. `widening_neither` went from 5 proof lines to 2 and `eventually_neither` from 3 to 2. The shared proof adds 5, for a net increase of one proof line across the three. The two density fits went from 3 and 4 lines to 1 and 2, with 3 shared proof lines. The fit retires the unused `Web.splice`, `splice_before` and `splice_from` (8 nonblank Lean lines). The tracked result record still names them. The bounded-admission fit reduces `not_listed_includes_keeping` from 7 lines to 5, adding a 9-line general proof and one import.
+
+Both queued builds passed with `unclean: []` and every `with_axioms: {}`. The overlay contains 18 theorems. Which restricted observation processes distinguish statuses, and when keeper priority is warranted, remain open. Overlay build (`tmp/deeper-themes-2026-11-29/opens/S/build.json`) · Fit build (`tmp/deeper-themes-2026-11-29/opens/S/fit-build.json`)

@@ -1,0 +1,34 @@
+import Becoming.ReadingLag
+
+namespace Becoming.HandoffOptionEntry
+
+/-- For n ≤ D, the doubled sum of the distances below n on the D-point grid is n(n+1).
+Trimming and reversing the grid expresses this as the window sum for the identity
+course, starting at zero with unit increments. -/
+theorem two_mul_sum_upto_sub (D : Nat) :
+    ∀ n : Nat, n ≤ D → 2 * total (Undecided.upto D) (fun k => n - k) = n * (n + 1) := by
+  intro n within
+  have trim : total (Undecided.upto D) (fun k => n - k) =
+      total (Undecided.upto n) (fun k => n - k) := by
+    induction within with
+    | refl => rfl
+    | step le ih =>
+      change n - _ + _ = _
+      rw [sub_eq_zero_of_le le, Nat.zero_add, ih]
+  have reverse (m a : Nat) : total (Undecided.upto (m + 1)) (fun k => (a + m) - k) =
+      total (steps a (m + 1)) id := by
+    induction m generalizing a with
+    | zero => rfl
+    | succ m ih =>
+      change (a + (m + 1)) - (m + 1) + _ = a + _
+      rw [Naturals.add_sub_cancel, (Nat.add_assoc a m 1).symm.trans (Nat.add_right_comm a m 1), ih]
+  have reindex := reverse n 0
+  change (0 + n) - n + total (Undecided.upto n) _ = _ at reindex
+  rw [Nat.zero_add, Nat.sub_self, Nat.zero_add] at reindex
+  have mean := ReadingLag.window_mean_lag id 1 0 n (fun _ _ => rfl)
+  change 2 * total (steps 0 (n + 1)) id + (n + 1) * (n * 1) = (n + 1) * (2 * (0 + n)) at mean
+  rw [Nat.zero_add, Nat.mul_one, Naturals.two_mul n, Nat.mul_add] at mean
+  exact (congrArg (2 * ·) (trim.trans reindex)).trans
+    ((add_right_cancel _ mean).trans (Nat.mul_comm _ _))
+
+end Becoming.HandoffOptionEntry

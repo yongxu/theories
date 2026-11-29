@@ -1,0 +1,36 @@
+import Becoming.FixedShareReading
+import Becoming.Viability
+
+namespace Becoming.FixedShareReading
+
+/-- The finite tracking margin as a viability certificate. From a positive
+denominator and error at most M, every intervening step must have positive
+total weight, motion at most d and retained weight times d at most fresh
+weight times M. The certificate asks for the margin only through step n. -/
+theorem after_within_margin_via_certificate (x r f : Nat → Nat) (S : Nat) (initial : Nat × Nat)
+    (d M : Nat) (den : 0 < initial.2) (near : gap initial.1 (initial.2 * x S) ≤ initial.2*M) :
+    ∀ n, (∀ i, i < n → 0 < r (S+i) + f (S+i) ∧
+      gap (x (S+i)) (x (S+i+1)) ≤ d ∧ r (S+i)*d ≤ f (S+i)*M) →
+      let e := after x r f S initial n
+      0 < e.2 ∧ gap e.1 (e.2 * x (S+n)) ≤ e.2*M := by
+  intro n steps
+  let next := fun (st : Nat × Nat × Nat) (_ : Unit) =>
+    (st.1 + 1, after x r f (S + st.1) st.2 1)
+  let guard := fun (st : Nat × Nat × Nat) => st.1 ≤ n →
+    0 < st.2.2 ∧ gap st.2.1 (st.2.2 * x (S + st.1)) ≤ st.2.2*M
+  let cert : Viability.Certificate (Viability.disturbed next (fun _ => True)) guard guard :=
+    Viability.certificate_disturbed_iff.mpr ⟨fun _ h => h, fun ⟨i, e⟩ _ _ held within =>
+      let move := steps i within
+      let old := held (Nat.le_of_succ_le within)
+      ⟨Nat.mul_pos move.1 old.1,
+        (mix_keeps_margin_iff _ _ _ _).mpr move.2.2 _ _ _ _ old.2 move.2.1⟩⟩
+  let history := Viability.history next (0, initial) (fun _ => ())
+  have follows (i : Nat) : history i = (i, after x r f S initial i) := by
+    induction i with
+    | zero => rfl
+    | succ i ih => exact congrArg (fun st => next st ()) ih
+  have reached := Viability.history_reach (f := next) (s := (0, initial))
+    (adm := fun _ => True) (d := fun _ => ()) (fun _ => trivial) n
+  exact (follows n ▸ cert.kernel (fun _ => ⟨den, near⟩) (history n) reached : guard _) (Nat.le_refl n)
+
+end Becoming.FixedShareReading

@@ -1,0 +1,65 @@
+import Becoming.Gain
+
+/-! # The carrier of an opening
+
+Every carrier from which retained and recurring fresh admissions can be read takes
+arbitrarily many distinct values. When a finite family's levels carry the reading,
+its stock exceeds every bound and rises arbitrarily late.
+-/
+
+namespace Becoming
+
+/-- On a tail where admissions persist and a new admission follows every step, suppose
+equal carrier values carry later admissions back. For every n there are n steps of that
+tail with pairwise distinct carrier values, all at or before a common later step. -/
+theorem distinct_carrier_values_of_opening {X V : Type} {T : Nat} {Q : Nat → X → Prop}
+    {read : Nat → V} (retain : ∀ s t, T ≤ s → s ≤ t → ∀ x, Q s x → Q t x)
+    (opens : ∀ s, T ≤ s → ∃ t, s ≤ t ∧ ∃ x, Q t x ∧ ¬ Q s x)
+    (reads : ∀ s t, T ≤ s → s ≤ t → read s = read t → ∀ x, Q t x → Q s x) :
+    ∀ n, ∃ ss : List Nat, ∃ S, T ≤ S ∧ ss.length = n ∧
+      (∀ s, s ∈ ss → T ≤ s ∧ s ≤ S) ∧ Distinct (ss.map read)
+  | 0 => ⟨[], T, Nat.le_refl T, rfl, (fun _ mem => nomatch mem), trivial⟩
+  | n + 1 => by
+    obtain ⟨ss, S, fromT, length, within, distinct⟩ :=
+      distinct_carrier_values_of_opening retain opens reads n
+    obtain ⟨U, later, x, after, before⟩ := opens S fromT
+    exact ⟨U :: ss, U, Nat.le_trans fromT later, congrArg Nat.succ length,
+      fun s mem => match mem_cons_cases mem with
+        | .inl same => ⟨Nat.le_trans (Nat.le_trans fromT later) (Nat.le_of_eq same.symm), Nat.le_of_eq same⟩
+        | .inr prev => ⟨(within s prev).1, Nat.le_trans (within s prev).2 later⟩,
+      ⟨fun mem => match preimage_of_mem_map mem with
+        | ⟨s, prev, same⟩ =>
+          before (retain s S (within s prev).1 (within s prev).2 x
+            (reads s U (within s prev).1 (Nat.le_trans (within s prev).2 later) same x after)),
+       distinct⟩⟩
+
+/-- A bounded list of n steps with distinct readings for each n, as given by the
+carrier law on any tail from T, exhibits arbitrarily many values of the carrier. -/
+theorem UnboundedCarrierValues.of_distinct_steps {V : Type} {read : Nat → V} {T : Nat}
+    (steps : ∀ n, ∃ ss : List Nat, ∃ S, T ≤ S ∧ ss.length = n ∧
+      (∀ s, s ∈ ss → T ≤ s ∧ s ≤ S) ∧ Distinct (ss.map read)) :
+    UnboundedCarrierValues read :=
+  fun n => match steps n with
+  | ⟨ss, _, _, len, _, distinct⟩ => ⟨ss, len, distinct⟩
+
+variable {F C : Type} {W : Web F C} {cs : List C}
+
+/-- If a finite family's levels take arbitrarily many distinct configurations, its
+total stock rises across arbitrarily late steps. -/
+theorem Web.stock_rises_of_carrier_values (values : UnboundedCarrierValues (W.config cs))
+    (M : Nat) : ∃ t, M ≤ t ∧ W.stock cs t < W.stock cs (t + 1) :=
+  match Web.stock_unbounded_of_carrier_values values (W.stock cs M) M with
+  | ⟨_, later, over⟩ => match rises_between (q := W.stock cs) later over with
+    | ⟨t, late, _, up⟩ => ⟨t, late, up⟩
+
+/-- Under the first law, if the levels of a finite family without repetitions take
+arbitrarily many distinct configurations, arbitrarily late steps have a net gift from
+the rest or fail closure at the family's boundary. -/
+theorem Flow.from_rest_or_open_of_carrier_values {L : Flow F C}
+    (values : UnboundedCarrierValues (W.config cs)) (gainless : L.Gainless)
+    (distinct : Distinct cs) (M : Nat) :
+    ∃ t, M ≤ t ∧ ((L.withImbalance W).NetGiver cs t none ∨ ¬ L.ClosedAt cs t) :=
+  match Web.stock_rises_of_carrier_values values M with
+  | ⟨t, late, up⟩ => ⟨t, late, Flow.rise_from_rest_or_open gainless distinct up⟩
+
+end Becoming

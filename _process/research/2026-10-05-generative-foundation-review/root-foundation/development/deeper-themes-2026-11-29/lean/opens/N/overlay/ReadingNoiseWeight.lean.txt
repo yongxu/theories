@@ -1,0 +1,119 @@
+import Becoming.ReadingSpread
+
+/-! # Counting the error of weighted readings
+
+Two natural totals encode their signed difference. Each reading contributes
+its noise magnitude times its weight to one side or the other, independently.
+The squared gap at a leaf is the squared error numerator, even when adding
+the signed noise would take a noisy reading below zero. -/
+
+namespace Becoming.ReadingNoiseWeight
+
+/-- The sum of squared error numerators over all independent choices of sign.
+The two arguments at the leaf encode the unperturbed signed error as a difference. -/
+def countedError (e : Nat) : List Nat → Nat → Nat → Nat
+  | [], x, y => gap x y * gap x y
+  | w :: ws, x, y =>
+    countedError e ws (x + e * w) y + countedError e ws x (y + e * w)
+
+/-- Counting a run of n equally weighted readings branches over precisely the n-sign
+histories. After that run the same remaining readings are counted from each offset. -/
+theorem counted_block (e b : Nat) (ws : List Nat) : ∀ (n x y : Nat),
+    countedError e (List.replicate n b ++ ws) x y =
+      total (Typicality.courses n) (fun s => countedError e ws
+        (x + (e * b) * Typicality.ones s) (y + (e * b) * Typicality.zeros s))
+  | 0, _, _ => rfl
+  | n + 1, x, y => by
+    change countedError e (List.replicate n b ++ ws) (x + e * b) y +
+      countedError e (List.replicate n b ++ ws) x (y + e * b) = _
+    rw [counted_block e b ws n, counted_block e b ws n, ← Typicality.total_add,
+      Typicality.courses, Typicality.total_extend]
+    apply Becoming.total_congr
+    intro s
+    have step (z k : Nat) : (z + e * b) + (e * b) * k = z + (e * b) * (k + 1) := by
+      rw [Nat.mul_succ, Nat.add_assoc, Nat.add_comm (e * b) ((e * b) * k)]
+    rw [step, step]
+    rfl
+
+/-- At every length, the squared-error sum on sign histories equals the branching
+count for the same readings with unit weight, before evaluating either sum. -/
+theorem loss_eq_countedError (n e x y : Nat) :
+    total (Typicality.courses n) (ReadingSpread.loss e x y) =
+      countedError e (List.replicate n 1) x y := by
+  have same := counted_block e 1 [] n x y
+  rw [ListTests.append_nil, Nat.mul_one] at same
+  exact same.symm
+
+private abbrev Exact (e : Nat) (ws : List Nat) : Prop := ∀ x y,
+  countedError e ws x y =
+    2 ^ ws.length * (gap x y * gap x y + (e * e) * total ws (fun w => w * w))
+
+/-- If the remaining readings satisfy the weighted identity at every offset,
+a constant-weight run of any length preceding them satisfies it as well. -/
+private theorem extend_exact (e b n : Nat) (ws : List Nat) (tail : Exact e ws) :
+    Exact e (List.replicate n b ++ ws) := by
+  intro x y
+  rw [counted_block, Becoming.total_congr (fun s => tail
+    (x + (e * b) * Typicality.ones s) (y + (e * b) * Typicality.zeros s))]
+  change total (Typicality.courses n) (fun s => 2 ^ ws.length *
+    (ReadingSpread.loss (e * b) x y s + (e * e) * total ws (fun w => w * w))) = _
+  rw [Typicality.total_mul, Typicality.total_add, ReadingSpread.shifted_spread,
+    total_const, Typicality.courses_length, ListTests.length_append, GrammarLaws.length_replicate,
+    Naturals.pow_add, total_append, total_replicate, ← Nat.mul_add, ← mul_assoc_nat,
+    Nat.mul_comm (2 ^ ws.length) (2 ^ n), Nat.mul_add (e * e),
+    Naturals.mul_mul_mul_comm e b e b, mul_turn n (e * e), Nat.add_assoc]
+
+/-- For natural reading weights and any signed starting error x−y, independent fair
+noises ±e contribute e² times the sum of the squared weights to the mean squared
+numerator. Each consecutive run of one weight uses the spread at its full length. -/
+theorem weighted_error (e : Nat) (ws : List Nat) (x y : Nat) :
+    countedError e ws x y =
+      2 ^ ws.length * (gap x y * gap x y + (e * e) * total ws (fun w => w * w)) := by
+  have empty : Exact e [] := by
+    intro u v
+    change gap u v * gap u v = 1 * (gap u v * gap u v + e * e * 0)
+    rw [Nat.mul_zero, Nat.add_zero, Nat.one_mul]
+  have runs : ∀ (rest : List Nat) (b n : Nat), Exact e (List.replicate n b ++ rest) := by
+    intro rest
+    induction rest with
+    | nil => exact fun b n => extend_exact e b n [] empty
+    | cons w rest ih =>
+      intro b n
+      if same : b = w then
+        subst b
+        have joined := ih w (n + 1)
+        rw [GrammarLaws.replicate_succ_append, ListTests.append_assoc] at joined
+        exact joined
+      else
+        exact extend_exact e b n (w :: rest) (ih w 1)
+  cases ws with
+  | nil => exact empty x y
+  | cons w rest => exact runs rest w 1 x y
+
+/-- On a ramp of step d, giving weight m to the newest reading and one to the
+preceding reading improves on the newest alone exactly when d² < 2e²m.
+The four sign courses are counted, and both sides use denominator (m+1)². -/
+theorem previous_reading_helps_iff (e d m : Nat) :
+    countedError e [m, 1] d 0 < 4 * ((e * e) * ((m + 1) * (m + 1))) ↔
+      d * d < 2 * ((e * e) * m) := by
+  rw [weighted_error, gap_zero]
+  change 4 * (d * d + (e * e) * (m * m + 1)) < 4 * ((e * e) * ((m + 1) * (m + 1))) ↔ _
+  have sq : (m + 1) * (m + 1) = 2 * m + (m * m + 1) := by
+    rw [Nat.mul_succ, Nat.succ_mul, Naturals.two_mul]
+    rw [Nat.add_comm (m * m) m, Nat.add_add_add_comm m (m * m) m 1]
+  rw [sq, Nat.mul_add (e * e) (2 * m) (m * m + 1), mul_turn (e * e) 2]
+  exact ⟨fun h => Nat.lt_of_add_lt_add_right (Naturals.lt_of_mul_lt_mul_left h),
+    fun h => Nat.mul_lt_mul_of_pos_left (Nat.add_lt_add_right h _) (Nat.succ_pos 3)⟩
+
+/-- For every positive noise magnitude and every ramp step d, newest weight
+d²+1 and preceding weight one give strictly smaller counted mean squared error
+than the newest reading alone. -/
+theorem some_memory_helps (e d : Nat) (noisy : 0 < e) :
+    let m := d * d + 1
+    countedError e [m, 1] d 0 < 4 * ((e * e) * ((m + 1) * (m + 1))) := by
+  apply (previous_reading_helps_iff _ _ _).2
+  exact Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_trans
+    (Nat.le_mul_of_pos_left _ (Nat.mul_pos noisy noisy))
+    (Nat.le_mul_of_pos_left _ Nat.zero_lt_two))
+
+end Becoming.ReadingNoiseWeight
