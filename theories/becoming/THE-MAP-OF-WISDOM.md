@@ -109,7 +109,7 @@ At 50 tons, every dynamical condition for the fishers' own survival is satisfied
 
 Here our Lean core records a plain, strict logical boundary, whatever the model:
 
-> **A law that talks only about dynamics never mentions whose losses count—so no satisfiable dynamics-only law can ever logically force a mind to count a one-way dependent whose harm never returns.**
+> **A statement that talks only about dynamics never mentions whose losses count—so no satisfiable dynamics-only statement can ever logically force a mind to count a one-way dependent whose harm never returns.**
 
 There is no external "should" derived from dynamics alone. Right and wrong form inside becoming, in people and in AI.
 
@@ -130,7 +130,7 @@ A map that hides its own broken predictions is propaganda, not wisdom. Alongside
 
 | If you want to... | Start here |
 |---|---|
-| **Explore how the formal kernel connects relational laws to operational models, then follow the seven constructive pillars and two firewalls** | [Formal Kernel](KERNEL.md) ([中文](KERNEL.zh.md)) |
+| **Explore how the formal kernel connects relational theorems to operational models, then follow the seven constructive pillars and two firewalls** | [Formal Kernel](KERNEL.md) ([中文](KERNEL.zh.md)) |
 | **See the kernel's invariants and firewalls mapped across traditions, science & AI** | [The Daoli Rosetta](DAOLI-ROSETTA.md) ([中文](DAOLI-ROSETTA.zh.md)) |
 | **Check a real AI loop, institution, or classical reading against exact rational bounds** | [`tools/daoli.py`](../../tools/daoli.py) · [Guarded Alignment Runtime](../../experiments/guarded-alignment-runtime/README.md) (`python3 -B -O tools/daoli.py diagnose all --verify-lean`) |
 | **Inspect the 0-axiom closed-loop coordination proof & 1,960-episode benchmark** | [`experiments/shared-grammar-coordination/`](../../experiments/shared-grammar-coordination/README.md) |
