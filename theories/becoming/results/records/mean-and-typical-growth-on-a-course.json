@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T19:25:39+00:00",
+  "reviewed_at_utc": "2026-11-29T21:14:48Z",
   "statement": {
-    "en": "On shared independent draws the larger geometric block wins on a share tending to one. At even money with weights p>q>0, all-in uniquely maximizes mean wealth at every positive horizon, and the Kelly fraction (p−q)/(p+q) wins this comparison against each other stake on the p+q grid."
+    "en": "On shared independent draws the larger geometric block wins on a share tending to one, whatever the means; a block below holding ends below each fixed fraction of its start on a share tending to one. At a fixed horizon a capped stake reaches r times Kelly wealth on at most 1/r of the weight."
   },
   "laws": [
     {
@@ -46,14 +46,37 @@
         "Becoming.RuinAndTime.kelly",
         "Becoming.RuinAndTime.kelly_ahead"
       ]
+    },
+    {
+      "en": "A stake rule chooses the amount a staked out of c from the earlier course. If every stake is at most c, the n-step wealth numerators sum to (2c)ⁿ over all courses, however the rule adapts. A constant stake a has the course weight of (c+a,c−a). On the grid c=S with q≤p, the stake p−q has the numerators of weight (2p,2q).",
+      "declarations": [
+        "Becoming.RuinAndTime.stakeWealth",
+        "Becoming.RuinAndTime.stakeWealth_const",
+        "Becoming.RuinAndTime.adaptive_total",
+        "Becoming.RuinAndTime.kelly_wealth"
+      ]
+    },
+    {
+      "en": "For c>0, let A(w) be the wealth numerator of a stake rule capped at c and K(w) the course weight with factors 2p and 2q. At each horizon n and natural r, r times the mass of courses with r·K(w)·cⁿ≤A(w)·Sⁿ is at most Sⁿ. No edge or grid premise is used. At p=q=c=1, all-in attains equality for r=2ⁿ at every horizon.",
+      "declarations": [
+        "Becoming.RuinAndTime.kelly_numeraire",
+        "Becoming.RuinAndTime.numeraire_attained"
+      ]
+    },
+    {
+      "en": "If G(u,d)<G(c,c), then for all naturals r and f there is N such that for every n≥N, r times the mass of courses with cⁿ≤f·weight(u,d) is strictly below Sⁿ. For f>0, wealth ends below 1/f of its start on a share tending to one. The weighted endpoint sum is still (pu+qd)ⁿ, which can exceed (Sc)ⁿ: at p=q=1 and (u,d,c)=(15,6,10) it is 21ⁿ against 20ⁿ.",
+      "declarations": [
+        "Becoming.RuinAndTime.below_every_fraction",
+        "Becoming.RuinAndTime.mean"
+      ]
     }
   ],
   "hypotheses": [
     {
-      "en": "Two environments are drawn with fixed natural weights p and q. A course weighs the product of its step weights. Both types start equally, face the same course and multiply by fixed natural factors. Shares use p+q>0, which follows from a strict block gap."
+      "en": "Two environments are drawn with fixed natural weights p and q. A course weighs the product of its step weights. Both types start equally, face the same course and multiply by fixed natural factors. Shares use p+q>0: it follows from a strict block gap, and is its own premise for the numeraire bound."
     },
     {
-      "en": "An even-money stake a out of c multiplies wealth by (c+a)/c on a win and (c−a)/c on a loss. These fractions use c>0. The counting identities use natural factor numerators and allow c=0."
+      "en": "An even-money stake a out of c, fixed or chosen by a rule from the earlier course, multiplies wealth by (c+a)/c on a win and (c−a)/c on a loss, for c>0 and a≤c. The identities allow c=0; the numeraire bound needs c>0 and every stake at most c. Kelly's ratio K(w)/Sⁿ (K: course weight of factors 2p, 2q) is the proportional allocation p/S, q/S at every p, q; on c=S with q≤p the up stake p−q realizes it."
     }
   ],
   "does_not_show": [
@@ -68,14 +91,14 @@
       "witness": "Becoming.RuinAndTime.no_uniform_floor"
     },
     {
-      "en": "Copying one 2-to-1 draw gives all-in survival share 2/3 over two steps, while fresh draws give 4/9.",
+      "en": "Copying one 2-to-1 draw gives all-in survival share 2/3 over two steps, while fresh draws give 4/9; identical factors tie on every course, so equal blocks permit a winning share of zero.",
       "kind": "scope",
       "witness": "Becoming.RuinAndTime.boundaries"
     },
     {
-      "en": "Identical factors tie on every course, so equality of geometric blocks permits a winning share of zero.",
+      "en": "With no gap, at u=d=c and f=1, every course reaches its starting wealth, of weight Sⁿ at every horizon, so the fraction law needs the strict gap.",
       "kind": "scope",
-      "witness": "Becoming.RuinAndTime.boundaries"
+      "witness": "Becoming.RuinAndTime.fraction_without_gap"
     },
     {
       "en": "Equal win and loss weights let holding everything back tie the all-in mean at every horizon.",
@@ -86,37 +109,47 @@
       "en": "At p=1,q=2,c=3, staking zero satisfies Sa=c(p−q) in natural numbers while its scaled geometric block falls strictly below the bound.",
       "kind": "scope",
       "witness": "Becoming.RuinAndTime.kelly_equality_fails_below_even"
+    },
+    {
+      "en": "At grid size zero both one-step courses meet the numeraire threshold at r=2, and a stake of 2 out of 1, above the cap, meets it at r=3 on half the weight, so the bound needs c>0 and the cap.",
+      "kind": "scope",
+      "witness": "Becoming.RuinAndTime.numeraire_walls"
+    },
+    {
+      "en": "The numeraire bound holds at each fixed horizon and the fraction law at late finite horizons, in counts; neither states Breiman's almost-sure optimality or almost-sure ruin on infinite courses.",
+      "kind": "scope"
     }
   ],
   "counterexamples": [],
   "standard_boundaries": [],
   "validation_scope": {
-    "en": "The focused scratch build checked 24 declarations, including 22 named theorems, with an empty axiom report. The frozen endpoint enumeration passed 95,732 configurations and a further 4,572 supported configurations with zero parameters. The combined-tree core receipt `20261129T191502.046872Z` binds each cited module's source hash, with an empty authored axiom report."
+    "en": "The focused scratch build checked 37 declarations, including 34 theorems, with an empty axiom report. Decide checks in the module fix the adaptive stake test (wealths 12, 12, 10 and 2; threshold masses 4 and 0) and the fraction masses 11 of 16 and 42 of 64. The enumeration script agrees with each frozen instance, the all-in equality to n = 10 and both walls; its 95,732 positive-factor and 4,572 zero-parameter configurations test typical_order's reversed-endpoint bound."
   },
   "next_delta": {
     "en": "Compare environmental sequences whose successive draws depend on one another."
   },
   "correspondence": {
-    "en": "Read as offspring counts on shared environments, the two endpoint products give a bet-hedging comparison. Ergodicity economics reads the difference between growth over time and the ensemble mean here in the weighted shares at finite horizons. At even money with 0<q<p, all-in survives only the all-win courses, of weight pⁿ out of Sⁿ. Any a<c survives every finite course, though repeated losses at stake 1/3 take wealth below any positive floor. Kelly reserves 2q/S. Read beside 留有余地 (“leave room”) and the Athenian envoys’ warning to Melos (Thucydides, History of the Peloponnesian War V.103), finite survival gives a consequence of holding back. The saying and the warning go further in advising what one ought to risk."
+    "en": "Read as offspring counts on shared environments, the two endpoint products give a bet-hedging comparison. Ergodicity economics reads the difference between growth over time and the ensemble mean here in the weighted shares at finite horizons. At even money with 0<q<p, all-in survives only the all-win courses, of weight pⁿ out of Sⁿ. Any a<c survives every finite course, though repeated losses at stake 1/3 take wealth below any positive floor. Kelly reserves 2q/S. Read beside 留有余地 (“leave room”) and the Athenian envoys’ warning to Melos (Thucydides, History of the Peloponnesian War V.103), finite survival gives a consequence of holding back. The saying and the warning go further in advising what one ought to risk. The capped-rule bound is the fixed-horizon numeraire property of the Kelly stake in counts. With counts as outcome weights and stakes as bets, the free-energy bound in counts is the fully invested horse-race Kelly law at any fixed positive odds, which multiply every allocation's product alike; the even-money Kelly law is its two-part case. These are readings, not further theorems."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuinAndTime.lean",
   "aliases": [
     "Kelly fraction for even-money stakes",
-    "Bet-hedging on shared environments"
+    "Bet-hedging on shared environments",
+    "Fixed-horizon Kelly numeraire property"
   ],
   "dependencies": [
     {
       "id": "typicality-by-counting",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Course weights multiply and sum exactly. Frequency concentration bounds the weight of reversed endpoints."
+        "en": "Course weights multiply and sum exactly, and each history's two extensions sum the adaptive wealths. Frequency concentration bounds the weight of reversed endpoints."
       }
     },
     {
       "id": "free-energy-bound-in-counts",
       "relation": "formal-reuse",
       "detail": {
-        "en": "The two-part product bound and its proportional equality condition give the even-money growth optimum."
+        "en": "The two-part product bound and its proportional equality condition give the even-money growth optimum. Its Bernoulli inequality pays for lowering a scaled holding factor by one unit."
       }
     },
     {
@@ -130,7 +163,21 @@
       "id": "rest-at-every-resolution",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Outgrowth of successive natural powers supplies a finite block length and the repeated-loss witness."
+        "en": "Outgrowth of successive natural powers supplies a finite block length, the repeated-loss witness and the horizon at which a fixed fraction is absorbed."
+      }
+    },
+    {
+      "id": "conditioning-by-restriction",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "An event's weight is the total of its indicator-weighted course weights, which the numeraire bound sums against the wealth numerators."
+      }
+    },
+    {
+      "id": "fulfillment-chance-floor",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Mass follows inclusion: the fraction event lies inside the course-order event at rescaled factors, and the all-win event inside the attained threshold event."
       }
     }
   ],
@@ -146,21 +193,30 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuinAndTime.lean",
       "role": "proof",
-      "sha256": "1da0d25e7bdd232937327d3d03ffee578355cc32ec12a02b5d8d11d7e9689d66",
+      "sha256": "99ad85227733feed5f14384d3c52e82191272b60bc22a553aad18bd5699c4363",
       "declarations": [
         "Becoming.RuinAndTime.above_start_rises",
+        "Becoming.RuinAndTime.adaptive_total",
         "Becoming.RuinAndTime.allIn",
+        "Becoming.RuinAndTime.below_every_fraction",
         "Becoming.RuinAndTime.bet_hedging",
         "Becoming.RuinAndTime.bet_hedging_witness",
         "Becoming.RuinAndTime.boundaries",
+        "Becoming.RuinAndTime.fraction_without_gap",
         "Becoming.RuinAndTime.kelly",
         "Becoming.RuinAndTime.kelly_ahead",
         "Becoming.RuinAndTime.kelly_equality_fails_below_even",
+        "Becoming.RuinAndTime.kelly_numeraire",
+        "Becoming.RuinAndTime.kelly_wealth",
         "Becoming.RuinAndTime.mean",
         "Becoming.RuinAndTime.mean_max",
         "Becoming.RuinAndTime.mean_max_n",
         "Becoming.RuinAndTime.mean_max_tie",
         "Becoming.RuinAndTime.no_uniform_floor",
+        "Becoming.RuinAndTime.numeraire_attained",
+        "Becoming.RuinAndTime.numeraire_walls",
+        "Becoming.RuinAndTime.stakeWealth",
+        "Becoming.RuinAndTime.stakeWealth_const",
         "Becoming.RuinAndTime.survives",
         "Becoming.RuinAndTime.typical_order"
       ]
@@ -190,6 +246,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30N, row WD's install step 2): installed from lanes/WD1/record-draft.json; status recorded-checked; proofs bound to core receipt 20261129T191502.046872Z. AI-written."
+    },
+    {
+      "en": "Round 2 of row WD (30 Nov): kelly_numeraire (fixed-horizon numeraire property, Markov form) and below_every_fraction, proposed by row MP's critic, built and read; content installed by the row from its reviewed draft; proof bindings to be re-pointed by the next train's core run."
     }
   ]
 }
