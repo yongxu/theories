@@ -50,10 +50,10 @@ Implements an unindexed open-ontology protocol (no pre-declared global carrier `
    `stageOfEpoch`, `epochHandoff_to_admissibleHandoff`, `epochHandoffGate_to_admissibleHandoff`,
    `unitEpoch_recovers_openChain`, `stageOfPlant`, `plant_fiberViable_gives_headroom_cone`,
    `plantRefine_to_refiningExtension`.
-7. **Inhabited `GenuineOpenOntologyLaw` & universal `0`-authored-axiom evaluative firewall:**
+7. **Inhabited `OpenKeptNonSealingObsGrow` & universal `0`-authored-axiom evaluative firewall:**
    `OpenOntologyWitness` (binding `nextRefExt.pullback = nextHandoff.pullback`),
-   `GenuineOpenOntologyLaw` (with strict observation-cardinality growth), `canonicalOpenWitness`,
-   `genuineOpenOntologyLaw_inhabited`, `OpenTowerLaw`, `openTowerLaw_holds`,
+   `OpenKeptNonSealingObsGrow` (with strict observation-cardinality growth), `canonicalOpenWitness`,
+   `openKeptNonSealingObsGrow_towerStep`, `OpenTowerKeptNoSummaryWithinB`, `openTowerKeptNoSummaryWithinB_holds`,
    `openOntology_evaluative_firewall`.
 
 What is not shown: whether any empirical system satisfies anchor pullback, headroom cones, or
@@ -1524,7 +1524,7 @@ theorem plantRefine_candidateSplit_refutes_sealing {X Act : Type}
   have hEq := hSeal x₁ x₂ hCand.1
   exact hCand.2 (GenerativeViability.pairCode_inj hEq).2
 
-/-! ## Part 7: Inhabited `GenuineOpenOntologyLaw` & Universal `0`-Authored-Axiom Firewall -/
+/-! ## Part 7: Inhabited `OpenKeptNonSealingObsGrow` & Universal `0`-Authored-Axiom Firewall -/
 
 /-- Witness carrying an initial stage, current stage, complete unindexed `OpenChain`, and a
 next-stage admissible handoff paired with a refining extension sharing the EXACT same pullback
@@ -1542,11 +1542,11 @@ structure OpenOntologyWitness : Type 2 where
   nextRefExt : RefiningExtension stageCur stageNext
   pullback_agree : nextRefExt.pullback = nextHandoff.pullback
 
-/-- Non-hollow dynamical open-ontology law: the witness is eternally kernel-viable on `stageCur`,
-preserves its origin anchor and floor, breaks `SealingConstraint` on the SAME pullback used by
-`nextHandoff`, and exhibits strict observation-carrier cardinality expansion (ruling out trivial
-same-carrier identity witnesses). -/
-def GenuineOpenOntologyLaw (w : OpenOntologyWitness) : Prop :=
+/-- The witness is kernel-viable on `stageCur`, keeps its origin anchor and floor, its next
+extension (on the same pullback as `nextHandoff`) is not sealing, and its observation list grows:
+a full list of current observations is shorter than a distinct list of next-stage observations,
+which rules out same-carrier identity witnesses. -/
+def OpenKeptNonSealingObsGrow (w : OpenOntologyWitness) : Prop :=
   Viability.Kernel w.stageCur.proc w.stageCur.fullGuard w.cur ∧
   w.stage0.anchorGuard (w.chain.pullback.projState w.cur) ∧
   w.stage0.floor (w.chain.pullback.projState w.cur) ≤ w.stageCur.reserve w.cur ∧
@@ -1570,8 +1570,8 @@ def canonicalOpenWitness : OpenOntologyWitness where
   nextRefExt := towerStepRefining 1
   pullback_agree := rfl
 
-theorem genuineOpenOntologyLaw_inhabited :
-    GenuineOpenOntologyLaw canonicalOpenWitness := by
+theorem openKeptNonSealingObsGrow_towerStep :
+    OpenKeptNonSealingObsGrow canonicalOpenWitness := by
   have hPres := openChain_preserves_anchor_and_kernel (towerChain 1)
   have hAt := hPres.2 (topLiveState 1) (Reach.refl _ _)
   exact ⟨hPres.1, hAt.2.1, hAt.2.2.2,
@@ -1581,8 +1581,11 @@ theorem genuineOpenOntologyLaw_inhabited :
     towerStates_distinct 2,
     Nat.lt_succ_self 2⟩
 
-/-- `Type 0`-indexed dynamical tower law matching `Becoming.dynamicsLaw_cannot_entail_unrestricted`. -/
-def OpenTowerLaw (B : Nat) : Prop :=
+/-- Tower stage `B` is kernel-viable and keeps the origin anchor, its own observation is an exact
+summary, and no reading into at most `B` codes is; `Type 0`-indexed, in the form
+`Becoming.dynamicsLaw_cannot_entail_unrestricted` takes. -/
+
+def OpenTowerKeptNoSummaryWithinB (B : Nat) : Prop :=
   Viability.Kernel (towerStage B).proc (towerStage B).fullGuard (topLiveState B) ∧
   (towerStage 0).anchorGuard ((towerChain B).pullback.projState (topLiveState B)) ∧
   ExactSummary (towerStage B).live (towerStage B).obs ∧
@@ -1591,59 +1594,59 @@ def OpenTowerLaw (B : Nat) : Prop :=
     (∀ st, st ∈ towerLiveStates B → q st ∈ codes) →
     ¬ ExactSummary (towerStage B).live q)
 
-theorem openTowerLaw_holds (B : Nat) : OpenTowerLaw B :=
+theorem openTowerKeptNoSummaryWithinB_holds (B : Nat) : OpenTowerKeptNoSummaryWithinB B :=
   let h := open_ontology_tower_exceeds_every_fixed_carrier B
   ⟨h.1.1, h.1.2.1, h.1.2.2.1, h.2.1⟩
 
 /-- **Universal `0`-Authored-Axiom Evaluative Firewall (`openOntology_evaluative_firewall`):**
 Simultaneously proves:
-1. Both `GenuineOpenOntologyLaw` and `OpenTowerLaw` are non-vacuously inhabited,
-2. Every bounded rival significance is compatible with `OpenTowerLaw`,
-3. Neither `OpenTowerLaw` nor `GenuineOpenOntologyLaw` entails `Unrestricted` significance,
-4. `GenuineOpenOntologyLaw` does not entail `NonWindowMyopic` for any `(T, N, K)`,
-5. `GenuineOpenOntologyLaw` entails neither `BothSupported` preference nor either direction of
+1. Both `OpenKeptNonSealingObsGrow` and `OpenTowerKeptNoSummaryWithinB` are non-vacuously inhabited,
+2. Every bounded rival significance is compatible with `OpenTowerKeptNoSummaryWithinB`,
+3. Neither `OpenTowerKeptNoSummaryWithinB` nor `OpenKeptNonSealingObsGrow` entails `Unrestricted` significance,
+4. `OpenKeptNonSealingObsGrow` does not entail `NonWindowMyopic` for any `(T, N, K)`,
+5. `OpenKeptNonSealingObsGrow` entails neither `BothSupported` preference nor either direction of
    symmetric stochastic risk attitude. -/
 theorem openOntology_evaluative_firewall {Pos F : Type} (p : Pos) (f : F)
     (region : Pos → F → Prop) (outside : ∃ p' f', ¬ region p' f') (T N K : Nat) :
-    (GenuineOpenOntologyLaw canonicalOpenWitness ∧ OpenTowerLaw 1) ∧
-    (OpenTowerLaw 1 ∧
+    (OpenKeptNonSealingObsGrow canonicalOpenWitness ∧ OpenTowerKeptNoSummaryWithinB 1) ∧
+    (OpenTowerKeptNoSummaryWithinB 1 ∧
       Rival (Pos := Pos) (F := F) (bounded region) ∧
       ¬ Unrestricted (Pos := Pos) (F := F) (bounded region)) ∧
-    (¬ (∀ B : Nat, OpenTowerLaw B → ∀ sig : Pos → Nat → F → Prop, Unrestricted sig) ∧
+    (¬ (∀ B : Nat, OpenTowerKeptNoSummaryWithinB B → ∀ sig : Pos → Nat → F → Prop, Unrestricted sig) ∧
      ¬ (∀ (w : OpenOntologyWitness) (sig : Pos → Nat → F → Prop),
-        GenuineOpenOntologyLaw w → Unrestricted sig)) ∧
+        OpenKeptNonSealingObsGrow w → Unrestricted sig)) ∧
     (¬ (∀ (w : OpenOntologyWitness) (wt : Pos → Nat → F → Nat),
-        GenuineOpenOntologyLaw w →
+        OpenKeptNonSealingObsGrow w →
         EvaluativeIndependence.PositiveWeight wt →
         EvaluativeIndependence.NonWindowMyopic wt T N K)) ∧
     (¬ (∀ (w : OpenOntologyWitness)
           (ord : EvaluativeIndependence.TwoPartyProfile → EvaluativeIndependence.TwoPartyProfile → Prop),
-        GenuineOpenOntologyLaw w →
+        OpenKeptNonSealingObsGrow w →
         EvaluativeIndependence.StrictOrder ord →
         EvaluativeIndependence.StrictParetoMonotone ord →
         ∀ a b, EvaluativeIndependence.BothSupported b → ¬ EvaluativeIndependence.BothSupported a → ord b a) ∧
      ¬ (∀ (w : OpenOntologyWitness)
           (pref : EvaluativeIndependence.TwoOutcomeLottery → EvaluativeIndependence.TwoOutcomeLottery → Prop),
-        GenuineOpenOntologyLaw w →
+        OpenKeptNonSealingObsGrow w →
         EvaluativeIndependence.StrictOrder pref →
         EvaluativeIndependence.SwapInvariant pref →
         EvaluativeIndependence.StochasticDominanceMonotone pref →
         pref EvaluativeIndependence.riskyLottery EvaluativeIndependence.safeLottery) ∧
      ¬ (∀ (w : OpenOntologyWitness)
           (pref : EvaluativeIndependence.TwoOutcomeLottery → EvaluativeIndependence.TwoOutcomeLottery → Prop),
-        GenuineOpenOntologyLaw w →
+        OpenKeptNonSealingObsGrow w →
         EvaluativeIndependence.StrictOrder pref →
         EvaluativeIndependence.SwapInvariant pref →
         EvaluativeIndependence.StochasticDominanceMonotone pref →
         pref EvaluativeIndependence.safeLottery EvaluativeIndependence.riskyLottery)) := by
-  have hInh := genuineOpenOntologyLaw_inhabited
-  have hTow := openTowerLaw_holds 1
+  have hInh := openKeptNonSealingObsGrow_towerStep
+  have hTow := openTowerKeptNoSummaryWithinB_holds 1
   have hRival := Becoming.dynamicsLaw_admits_rival hTow outside
   have hNotUnrTow := Becoming.dynamicsLaw_cannot_entail_unrestricted hTow p f
   have hNotUnrWit : ¬ (∀ (w : OpenOntologyWitness) (sig : Pos → Nat → F → Prop),
-      GenuineOpenOntologyLaw w → Unrestricted sig) :=
+      OpenKeptNonSealingObsGrow w → Unrestricted sig) :=
     (EvaluativeIndependence.independent_of_dynamics
-      (D := OpenOntologyWitness) (V := Pos → Nat → F → Prop) GenuineOpenOntologyLaw).cannot_entail
+      (D := OpenOntologyWitness) (V := Pos → Nat → F → Prop) OpenKeptNonSealingObsGrow).cannot_entail
       (Target := Unrestricted) (v := fun _ _ _ => True) hInh
       (v₀ := fun _ _ _ => False) (fun u => u (p, 0, f))
   have hNotMyop := EvaluativeIndependence.nonWindowMyopic_not_entails

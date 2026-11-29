@@ -1,0 +1,22 @@
+{
+  "tree": "/Users/ren/theories/tmp/deeper-themes-2026-11-29/opens/K/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-e8e2d0dcd746467b",
+  "modules": 123,
+  "ran": [
+    "Becoming.FormedKinds",
+    "BecomingFormedKindsAxiomAudit"
+  ],
+  "reused": 122,
+  "unclean": [],
+  "audits": {
+    "Becoming.FormedKinds": {
+      "theorems": 26,
+      "declarations": 46,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.FormedKinds": 3.263,
+    "BecomingFormedKindsAxiomAudit": 0.444
+  }
+}

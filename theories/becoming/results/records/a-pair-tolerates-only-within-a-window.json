@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-29T19:18:22+00:00",
   "statement": {
     "en": "In a pair, keeping inclusion splits one-step laws restoring mutual giving after a withholding from those answering a constant withholder; a window of two or more does both and absorbs errors spaced within it; no window both absorbs one error and answers a formation never erring twice running.",
     "zh": "在一对中，保持包含把一次扣留后恢复相互给出的一步律与回应恒定扣留者的一步律分开；至少两步的窗口两者皆成，并吸收窗口内稀疏的差错；没有窗口既吸收一次差错、又回应一个从不连续两次出错的形成。"
@@ -314,11 +314,11 @@
     "zh": "由核心检查器以 Lean 4.29.1 从前奏检查：Becoming.WindowedWaiting，回执 20261101T024359.312453Z，181 个声明（130 条定理），公理报告均为空；经独立 AI 验证者四轮审查重新编译，所见皆采纳。"
   },
   "next_delta": {
-    "en": "Forgiveness with a probability, so that generous tit-for-tat is represented; laws of giving with amounts; how a pairing and its waiting form.",
+    "en": "Compare the window with PairForgiveness on shared histories, extend giving to amounts, and study how pairs and waits form.",
     "zh": "以概率的宽恕，使慷慨以牙还牙得以表示；带数量的给出之律；一对及其等待如何形成。"
   },
   "correspondence": {
-    "en": "Evolutionary game theory of reciprocity, as readings (Interpretation, not formal names): answers is tit-for-tat, the window of two tit-for-two-tats (Axelrod and Hamilton 1981; Axelrod 1984), agreement win-stay lose-shift (Kraines and Kraines 1989, Pavlov; Nowak and Sigmund 1993), waitsAll grim trigger, giving whatever comes unconditional cooperation. The window is a relative of forgiveness for errors spaced within it; generous tit-for-tat (Molander 1985; Nowak and Sigmund 1992) forgives with a probability, which is not represented, and where errors come by chance and only withhold the window ends in total withholding while it does not (the chance record, by hand); errors as a supplied pattern stand where that literature has noise (Wu and Axelrod 1995). The split by keeping inclusion is near-definitional, the monotone Boolean functions of two inputs. That agreement is the one law, among those giving after mutual giving, restoring and answering corresponds to win-stay lose-shift being the only memory-one strategy of the prisoner's dilemma, stochastic ones included, that is mutually cooperative, corrects errors and retaliates (Hilbe, Martinez-Vaquero, Chatterjee and Nowak 2017, Fig. 1B); the Lean covers the eight deterministic laws only, and the definitions are not yet compared clause by clause.",
+    "en": "Evolutionary game theory of reciprocity, as readings (Interpretation, not formal names): answers is tit-for-tat, the window of two tit-for-two-tats (Axelrod and Hamilton 1981; Axelrod 1984), agreement win-stay lose-shift (Kraines and Kraines 1989, Pavlov; Nowak and Sigmund 1993), waitsAll grim trigger, giving whatever comes unconditional cooperation. The window tolerates spaced errors, while PairForgiveness represents probabilistic pardon in generous tit-for-tat (Molander 1985, Nowak and Sigmund 1992) under one-way noise. Where errors come by chance and only withhold, the window ends in total withholding while generous tit-for-tat does not (the chance record, by hand); errors as a supplied pattern stand where that literature has noise (Wu and Axelrod 1995). The split by keeping inclusion is near-definitional, the monotone Boolean functions of two inputs. That agreement is the one law, among those giving after mutual giving, restoring and answering corresponds to win-stay lose-shift being the only memory-one strategy of the prisoner's dilemma, stochastic ones included, that is mutually cooperative, corrects errors and retaliates (Hilbe, Martinez-Vaquero, Chatterjee and Nowak 2017, Fig. 1B); the Lean covers the eight deterministic laws only, and the definitions are not yet compared clause by clause.",
     "zh": "互惠的演化博弈论，作为读法（读法，非形式名称）：answers 即以牙还牙，两步窗口即两报还一报（Axelrod 与 Hamilton 1981；Axelrod 1984），一致律即赢留输变（Kraines 与 Kraines 1989，Pavlov；Nowak 与 Sigmund 1993），waitsAll 即冷酷触发，不论如何都给出即无条件合作。窗口是对其内间隔之差错的宽恕之亲属；慷慨以牙还牙（Molander 1985；Nowak 与 Sigmund 1992）以概率宽恕，未被表示；差错随机且只扣留时窗口终于全面扣留，而它不然（见机会之记录，手算）；给定的差错模式处在该文献的噪声之位（Wu 与 Axelrod 1995）。按保持包含的划分近乎定义：二输入的单调布尔函数。在相互给出后仍给出的律中，一致律是唯一既恢复又回应之律，对应于赢留输变是囚徒困境中唯一相互合作、纠正差错且报复的一记忆策略，随机策略亦在其内（Hilbe、Martinez-Vaquero、Chatterjee 与 Nowak 2017，图 1B）；Lean 只涵盖八条确定之律，定义尚未逐条比较。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WindowedWaiting.lean",
@@ -579,7 +579,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
       "declarations": []
     }
   ],
@@ -623,6 +623,9 @@
     {
       "en": "9 November 2026, board item WB (the readers' fourth round): a ranking said to name its scope and order, the continuation condition and C being one pair of readings 07 examines, in place of 'ranked only under the two readings'; current Chinese fields brought to their English; no change to the claim, its hypotheses or its Lean.",
       "zh": "2026 年 11 月 9 日，工作板条目 WB（读者第四轮）：改「只在两种读法之下排定」为排序须指名其范围与次序，延续条件与 C 是第七章考察的一对读法；现行中文字段与其英文一致；主张、假设与 Lean 皆不变。"
+    },
+    {
+      "en": "30 November 2026 (train TR-30N, row WD's install step 4): the line that probabilistic forgiveness is not represented replaced by row WD's sentences (lanes/WD5/RESULT.md), since Becoming.PairForgiveness represents probabilistic pardon under one-way errors; the window's laws unchanged. AI-written."
     }
   ]
 }

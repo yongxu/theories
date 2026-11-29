@@ -1,0 +1,31 @@
+{"name": "Becoming.SurvivingDraws.bad_fit_survives", "uses": ["Becoming.ListTests.all_complete", "Becoming.ListTests.any_true_iff", "Becoming.ListTests.mem_filter_iff", "Becoming.ListTests.mem_map_of", "Becoming.Narrowing.beq_true_iff"]}
+{"name": "Becoming.SurvivingDraws.bad_survives_le", "uses": ["Becoming.ListTests.mem_filter_iff", "Becoming.Loops.pow_le_pow_base", "Becoming.SurvivingDraws.mass_all", "Becoming.SurvivingDraws.mass_any_le", "Becoming.total_const", "Becoming.total_le"]}
+{"name": "Becoming.SurvivingDraws.copied_does_not_decay", "uses": ["Becoming.ConditionalWeights.mass_congr", "Becoming.SurvivingDraws.copied_event"]}
+{"name": "Becoming.SurvivingDraws.copied_event", "uses": ["Becoming.ConditionalWeights.mass_congr", "Becoming.ConditionalWeights.mass_congr_mem", "Becoming.ConditionalWeights.mass_mul_left", "Becoming.SurvivingDraws.draw_mass_succ", "Becoming.SurvivingDraws.mass_dirac_at"]}
+{"name": "Becoming.SurvivingDraws.copied_keeps_law", "uses": ["Becoming.ConditionalWeights.mass_congr", "Becoming.SurvivingDraws.copied_event"]}
+{"name": "Becoming.SurvivingDraws.drawWeight_restrict", "uses": []}
+{"name": "Becoming.SurvivingDraws.draw_mass_succ", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.ConditionalWeights.mass_map", "Becoming.SurvivingDraws.draw_sum_succ", "Becoming.SurvivingDraws.draw_unit", "Becoming.SurvivingDraws.draws_map", "Becoming.total_congr"]}
+{"name": "Becoming.SurvivingDraws.draw_sum_succ", "uses": ["Becoming.Routes.total_joinMap", "Becoming.SurvivingDraws.unit_steps", "Becoming.mul_assoc_nat", "Becoming.total_congr", "Becoming.total_map", "Becoming.total_mul"]}
+{"name": "Becoming.SurvivingDraws.draw_support", "uses": ["Becoming.FinerTraces.of_mem_joinMap", "Becoming.ListTests.mem_map_iff", "Becoming.SurvivingDraws.unit_steps", "Becoming.mem_cons_cases"]}
+{"name": "Becoming.SurvivingDraws.draw_unit", "uses": []}
+{"name": "Becoming.SurvivingDraws.draws_map", "uses": []}
+{"name": "Becoming.SurvivingDraws.eighth_tail", "uses": ["Becoming.Loops.mul_swap", "Becoming.Loops.total_mul_const", "Becoming.Naturals.add_congr", "Becoming.Naturals.le_of_add_le_add_left", "Becoming.SurvivingDraws.sum_add", "Becoming.SurvivingDraws.sum_indicator", "Becoming.SurvivingDraws.sum_scale", "Becoming.mul_assoc_nat", "Becoming.total_le"]}
+{"name": "Becoming.SurvivingDraws.mass_all", "uses": ["Becoming.ConditionalWeights.mass_congr", "Becoming.ConditionalWeights.whole_restrict", "Becoming.SurvivingDraws.drawWeight_restrict", "Becoming.SurvivingDraws.whole_draws"]}
+{"name": "Becoming.SurvivingDraws.mass_any_le", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.ListTests.any_true_iff", "Becoming.le_total_of_mem", "Becoming.total_congr", "Becoming.total_le", "Becoming.total_swap"]}
+{"name": "Becoming.SurvivingDraws.mass_dirac_at", "uses": ["Becoming.ConditionalWeights.mass_congr", "Becoming.ConditionalWeights.mass_single"]}
+{"name": "Becoming.SurvivingDraws.output_bad_le", "uses": ["Becoming.SurvivingDraws.bad_survives_le", "Becoming.SurvivingDraws.output_bad_survives", "Becoming.mass_mono"]}
+{"name": "Becoming.SurvivingDraws.output_bad_survives", "uses": ["Becoming.ListTests.option_any_true_iff", "Becoming.Narrowing.mem_learn", "Becoming.SurvivingDraws.bad_fit_survives"]}
+{"name": "Becoming.SurvivingDraws.output_can_abstain", "uses": []}
+{"name": "Becoming.SurvivingDraws.output_exists", "uses": ["Becoming.ListTests.mem_map_iff", "Becoming.Narrowing.actual_retained"]}
+{"name": "Becoming.SurvivingDraws.record_agrees", "uses": []}
+{"name": "Becoming.SurvivingDraws.sample_certificate", "uses": ["Becoming.SurvivingDraws.output_bad_le", "Becoming.SurvivingDraws.whole_draws"]}
+{"name": "Becoming.SurvivingDraws.single_survives", "uses": ["Becoming.ConditionalWeights.mass_congr", "Becoming.SurvivingDraws.mass_all"]}
+{"name": "Becoming.SurvivingDraws.some_entry_ge", "uses": ["Becoming.ListTests.any_true_iff", "Becoming.total_lt_of_mem"]}
+{"name": "Becoming.SurvivingDraws.sum_add", "uses": ["Becoming.total_add", "Becoming.total_congr"]}
+{"name": "Becoming.SurvivingDraws.sum_congr", "uses": ["Becoming.total_congr"]}
+{"name": "Becoming.SurvivingDraws.sum_indicator", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.total_congr"]}
+{"name": "Becoming.SurvivingDraws.sum_scale", "uses": ["Becoming.mul_turn", "Becoming.total_congr", "Becoming.total_mul"]}
+{"name": "Becoming.SurvivingDraws.sum_swap", "uses": ["Becoming.mul_turn", "Becoming.total_congr", "Becoming.total_mul", "Becoming.total_swap"]}
+{"name": "Becoming.SurvivingDraws.two_draw_comparison", "uses": []}
+{"name": "Becoming.SurvivingDraws.unit_steps", "uses": []}
+{"name": "Becoming.SurvivingDraws.whole_draws", "uses": ["Becoming.ConditionalWeights.mass_map", "Becoming.ConditionalWeights.whole_courses", "Becoming.SurvivingDraws.unit_steps"]}

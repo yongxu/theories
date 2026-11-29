@@ -174,3 +174,22 @@ Skipped is not dropped. Each skipped text is listed with its edition and locator
 | Modern books, articles and speeches (Ramose, Tutu, Kimmerer, Whyte, Sukarno and others) | in copyright | none; their sayings stay `withheld: "copyright"` |
 
 **Sayings kept as withheld for copyright:** 104. Each keeps its edition and locator, so its place on the map is held. Further texts found to be in copyright, or of unclear licence, while the import list is made are added to this table, so the full list stands beside the manifest.
+
+## 8. The texts stored
+
+Ren approved tier A of the [import list](import/IMPORT-MANIFEST.md) in this session on 30 November: "Only a is enough". Tier A means public domain, or an open licence.
+
+**What is stored:**
+- [`sources/world-traditions-texts/`](../../../../../../sources/world-traditions-texts/README.md) holds 186 files (84 MB), each bound by its SHA-256 in its `PROVENANCE.json` with its source, retrieval time, licence and the sayings it serves.
+- Seven PDF scans (55 MB) are kept outside the repository, bound by hash, as the October archives were.
+- Removed before landing: two files that fail the criterion (the St Andrews Ptahhotep and a BaniDB response) and two Wikisource transclusion pages that hold no text.
+- Not fetched: tier B (non-commercial licences) and tier C (in copyright, or licence unclear, as in section 7).
+
+**What the check found.** Row WS's validator finds each stored saying's text verbatim (after NFC) in its file. 140 sayings are newly stored, so 183 of the 814 are now stored. Two lists in [`RECHECK-EXACT-TEXT.json`](RECHECK-EXACT-TEXT.json) hold the rest:
+- `recheck_after_import`, 50 sayings, to re-check against the stored edition:
+  - 23 where the stored edition differs in marks or punctuation (Mechon Mamre's commas against Sefaria's maqaf, quran.com's Uthmani marks against Tanzil's, SuttaCentral's dashes), or does not hold the quoted words;
+  - 27 found only in the decoded text (JSON segments, TEI, whitespace), not as a byte sequence of the file.
+- `owed_text_source_stored`, 208 sayings whose text was owed and whose source is now stored, so their text can be filled from the stored edition at its locator.
+
+The tools are [`tools/fetch_tier_a.py`](tools/fetch_tier_a.py) and [`tools/verify_wt.py`](tools/verify_wt.py), which reports the four levels of match. The earlier `tools/check_sayings.py` is superseded by row WS's validator.
+

@@ -97,7 +97,7 @@ On 12 October 2026 Ren asked how completely the meta level, artificial neural ne
 - related, not a proved adapter: [scientific-inquiry-foundation](scientific-inquiry-foundation.md). The laws of induction are part of the necessary relations of scientific inquiry; this record does not prove the whole core indispensable to science.
 - related, not a proved adapter: [learnable-through-a-map](learnable-through-a-map.md). Where the map does not tell configurations apart: some extrapolation rests at every configuration exactly where configurations with the same future through the map have features agreeing from some step on; the extrapolation still tells the values through the map apart.
 
-**Used by:** [identification-where-bounded](identification-where-bounded.md) · [identification-where-runs-part](identification-where-runs-part.md) · [learnable-through-a-map](learnable-through-a-map.md) · [scientific-inquiry-foundation](scientific-inquiry-foundation.md) (interpretive) · [where-a-move-is-formed](where-a-move-is-formed.md) · [wisdom-root-without-axiom](wisdom-root-without-axiom.md) (interpretive)
+**Used by:** [identification-where-bounded](identification-where-bounded.md) · [identification-where-runs-part](identification-where-runs-part.md) · [learnable-through-a-map](learnable-through-a-map.md) · [private-draws-and-diagonal-regret](private-draws-and-diagonal-regret.md) · [scientific-inquiry-foundation](scientific-inquiry-foundation.md) (interpretive) · [where-a-move-is-formed](where-a-move-is-formed.md) · [wisdom-root-without-axiom](wisdom-root-without-axiom.md) (interpretive)
 
 <a id="sources--来源"></a>
 ### Sources

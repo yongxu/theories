@@ -36659,7 +36659,7 @@
       "GenerativeViability.cf2_precision_agility_tradeoff_l2"
     ],
     "holds_in": [
-      "GenerativeViability.genuineCognitiveFlowLaw_inhabited"
+      "GenerativeViability.holdKeepsFloorSteerFalls_witness"
     ],
     "fails_in": [
       "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
@@ -36688,7 +36688,7 @@
       "GenerativeViability.love_field_cross_layer_periodic_table"
     ],
     "holds_in": [
-      "GenerativeViability.genuineLoveFieldLaw_inhabited"
+      "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
     ],
     "fails_in": [
       "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
@@ -36723,8 +36723,8 @@
       "OpenOntology.PeriodicTable.open_ontology_periodic_table"
     ],
     "holds_in": [
-      "OpenOntology.genuineOpenOntologyLaw_inhabited",
-      "OpenOntology.PeriodicTable.threeLayerOpenOntologyLaw_inhabited"
+      "OpenOntology.openKeptNonSealingObsGrow_towerStep",
+      "OpenOntology.PeriodicTable.openOntologyCondensesAcrossThreeLayers_canonical"
     ],
     "fails_in": [
       "OpenOntology.unanchored_extension_wireheads_floor",
@@ -36761,8 +36761,8 @@
     ],
     "holds_in": [
       "ConcernEmergence.concernKeptNonSealingEntitiesGrow_towerStep",
-      "ConcernEmergence.PeriodicTable.coupledThreeLayerCoreLaw_inhabited",
-      "ConcernEmergence.PeriodicTable.concernPhaseRegimeBundleLaw_inhabited"
+      "ConcernEmergence.PeriodicTable.nonConstantCondensesAcrossThreeLayers_canonical",
+      "ConcernEmergence.PeriodicTable.concernPhaseRegimeCells_canonical"
     ],
     "fails_in": [
       "ConcernEmergence.unanchored_amnesia_abandons_dependent",
@@ -36772,6 +36772,82 @@
       "ConcernEmergence.ContinuousPhase.excess_harm_leakage_breaks_minority_protection_witness"
     ],
     "home": "theories/becoming/results/records/concern-emergence-and-open-ontology-phases.md#conditions--条件",
+    "seeded_from": [
+      "Lean"
+    ]
+  },
+  {
+    "id": "seeking-positive-course",
+    "name": {
+      "en": "Positive question weight along the course"
+    },
+    "statement": {
+      "en": "Each recorded question has positive source weight and positive policy weight given the preceding questions and answers."
+    },
+    "kind": "hypothesis of a law",
+    "lean": [
+      "Becoming.SeekingOffSupport.questionWeight"
+    ],
+    "holds_in": [],
+    "fails_in": [],
+    "home": "theories/becoming/chapters/03-KNOWING.md#r-support-and-posterior-concentration",
+    "seeded_from": [
+      "Lean"
+    ]
+  },
+  {
+    "id": "seeking-support-agreement",
+    "name": {
+      "en": "Agreement on supported questions"
+    },
+    "statement": {
+      "en": "The two rules agree at every question with positive source weight."
+    },
+    "kind": "hypothesis of a law",
+    "lean": [
+      "Becoming.SeekingOffSupport.tied_on_support"
+    ],
+    "holds_in": [],
+    "fails_in": [],
+    "home": "theories/becoming/chapters/03-KNOWING.md#r-support-and-posterior-concentration",
+    "seeded_from": [
+      "Lean"
+    ]
+  },
+  {
+    "id": "seeking-listed-prior-course",
+    "name": {
+      "en": "Listed course and positive-prior candidate"
+    },
+    "statement": {
+      "en": "The course belongs to the course list, and the candidate belongs to the candidate list with strictly positive prior weight."
+    },
+    "kind": "hypothesis of a law",
+    "lean": [
+      "Becoming.SeekingOffSupport.posterior_pos_iff_learn"
+    ],
+    "holds_in": [],
+    "fails_in": [],
+    "home": "theories/becoming/chapters/03-KNOWING.md#r-support-and-posterior-concentration",
+    "seeded_from": [
+      "Lean"
+    ]
+  },
+  {
+    "id": "voting-listed-fit",
+    "name": {
+      "en": "A listed rule fits the course"
+    },
+    "statement": {
+      "en": "One rule in the voters’ initial list agrees with every recorded answer."
+    },
+    "kind": "hypothesis of a law",
+    "lean": [
+      "Becoming.Narrowing.Fits"
+    ],
+    "holds_in": [],
+    "fails_in": [],
+    "home": "theories/becoming/chapters/03-KNOWING.md#r-batch-and-online-shattering",
     "seeded_from": [
       "Lean"
     ]

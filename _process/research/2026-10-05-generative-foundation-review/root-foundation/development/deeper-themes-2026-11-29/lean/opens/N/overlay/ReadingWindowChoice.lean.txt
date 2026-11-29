@@ -1,0 +1,131 @@
+import Becoming.ReadingWindowError
+
+/-! # Choosing a width by counted squared error
+
+Cross multiplication compares two normalized errors. Each denominator includes
+both the number of sign histories and the square of that window's width.
+The starts can vary with the widths. -/
+
+namespace Becoming.ReadingWindow
+
+open ReadingWindowOrder (numerator lower threshold)
+
+/-- One factor of width less than the denominator of the counted mean. -/
+private def scale (n : Nat) := 2^(n+1) * (n+1)
+
+/-- The ramp identity clears the other window's denominator with a factor
+symmetric in the two widths. Only the first window's increments enter. -/
+private theorem scaled_cross {q : Nat → Nat} {d e S i : Nat}
+    (rise : ∀ k, k < i → q (S+k+1) = q (S+k) + d) (j : Nat) :
+    4 * (error q e S i * denominator j) =
+      (scale i * scale j) * (numerator d (e*e) i * (j+1)) := by
+  rw [← mul_assoc_nat 4 (error q e S i) (denominator j), ramp_error q d e S i rise,
+    ← mul_assoc_nat (2^(i+1)) (i+1), denominator, ← mul_assoc_nat (2^(j+1))]
+  exact Naturals.mul_mul_mul_comm _ _ _ _
+
+/-- For two stretches rising by the same slope, the normalized counted errors
+compare weakly exactly as their closed forms do, at any starts and widths. -/
+theorem ramp_le_iff {q r : Nat → Nat} {d e S T i j : Nat}
+    (left : ∀ k, k < i → q (S+k+1) = q (S+k) + d)
+    (right : ∀ k, k < j → r (T+k+1) = r (T+k) + d) :
+    (error q e S i * denominator j ≤ error r e T j * denominator i) ↔
+      ReadingWindowOrder.NoWorse d (e*e) i j := by
+  have pos (n : Nat) : 0 < scale n := Nat.mul_pos (Naturals.two_pow_pos _) (Nat.succ_pos n)
+  calc
+    _ ↔ 4 * (error q e S i * denominator j) ≤ 4 * (error r e T j * denominator i) :=
+      (Nat.mul_le_mul_left_iff (by decide : 0 < 4)).symm
+    _ ↔ _ := by
+      rw [scaled_cross left j, scaled_cross right i, Nat.mul_comm (scale j) (scale i)]
+      exact Nat.mul_le_mul_left_iff (Nat.mul_pos (pos i) (pos j))
+
+/-- For two stretches rising by the same slope, the normalized counted errors
+compare strictly exactly as their closed forms do, at any starts and widths. -/
+theorem ramp_lt_iff {q r : Nat → Nat} {d e S T i j : Nat}
+    (left : ∀ k, k < i → q (S+k+1) = q (S+k) + d)
+    (right : ∀ k, k < j → r (T+k+1) = r (T+k) + d) :
+    (error q e S i * denominator j < error r e T j * denominator i) ↔
+      numerator d (e*e) i * (j+1) < numerator d (e*e) j * (i+1) := by
+  have back := ramp_le_iff (e := e) right left
+  exact ⟨fun low => Nat.lt_of_not_ge fun ge => Nat.not_le_of_gt low (back.mpr ge),
+    fun high => Nat.lt_of_not_ge fun le => Nat.not_le_of_gt high (back.mp le)⟩
+
+/-- For shorter and longer stretches rising by the same d, the shorter has
+strictly smaller normalized counted error precisely above the pairwise threshold. -/
+theorem shorter_window_better_iff {q r : Nat → Nat} {d e S T i j : Nat} (later : i < j)
+    (left : ∀ k, k < i → q (S+k+1) = q (S+k) + d)
+    (right : ∀ k, k < j → r (T+k+1) = r (T+k) + d) :
+    (error q e S i * denominator j < error r e T j * denominator i) ↔
+      4*(e*e) < d*d*(i+j)*((i+1)*(j+1)) :=
+  (ramp_lt_iff (e := e) left right).trans (ReadingWindowOrder.shorter_window_better_iff d (e*e) later)
+
+/-- Across windows each rising by d, width n+1 minimizes normalized counted
+error exactly between its two cubic thresholds. Ties include both endpoints. -/
+theorem best_window_iff (q : Nat → Nat) (d e n : Nat) (start : Nat → Nat)
+    (rise : ∀ m k, k < m → q (start m+k+1) = q (start m+k) + d) :
+    (∀ m, error q e (start n) n * denominator m ≤ error q e (start m) m * denominator n) ↔
+      lower d n ≤ 4*(e*e) ∧ 4*(e*e) ≤ threshold d n := by
+  have best := ReadingWindowOrder.best_window_iff d (e*e) n
+  exact ⟨fun all => best.mp fun m => (ramp_le_iff (e := e) (rise n) (rise m)).mp (all m),
+    fun bounds m => (ramp_le_iff (e := e) (rise n) (rise m)).mpr (best.mpr bounds m)⟩
+
+/-- Across windows each rising by positive d there is a width with at most
+4e² older readings minimizing normalized counted error over all widths. -/
+theorem exists_best_window (q : Nat → Nat) {d : Nat} (positive : 0 < d) (e : Nat)
+    (start : Nat → Nat) (rise : ∀ m k, k < m → q (start m+k+1) = q (start m+k) + d) :
+    ∃ n, n ≤ 4*(e*e) ∧ ∀ m,
+      error q e (start n) n * denominator m ≤ error q e (start m) m * denominator n := by
+  obtain ⟨n, le, best⟩ := ReadingWindowOrder.exists_best_window positive (e*e)
+  exact ⟨n, le, fun m => (ramp_le_iff (e := e) (rise n) (rise m)).mpr (best m)⟩
+
+/-- Across windows each rising by d, some window strictly reduces the counted
+mean squared error of a single fresh reading exactly when d² < 2e². In that
+case width two suffices. -/
+theorem improves_newest_iff (q : Nat → Nat) (d e : Nat) (start : Nat → Nat)
+    (rise : ∀ m k, k < m → q (start m+k+1) = q (start m+k) + d) :
+    ((∃ n, error q e (start n) n * denominator 0 < error q e (start 0) 0 * denominator n) ↔
+      d*d < 2*(e*e)) ∧ (d*d < 2*(e*e) →
+        error q e (start 1) 1 * denominator 0 < error q e (start 0) 0 * denominator 1) := by
+  have criterion := ReadingWindowOrder.improves_newest_iff d (e*e)
+  have widthTwo := fun small => (ramp_lt_iff (e := e) (rise 1) (rise 0)).mpr (criterion.2 small)
+  exact ⟨⟨fun ⟨n, better⟩ => criterion.1.mp ⟨n, (ramp_lt_iff (e := e) (rise n) (rise 0)).mp better⟩,
+    fun small => ⟨1, widthTwo small⟩⟩, widthTwo⟩
+
+/-- Slope two and unit noise amplitude are positive. On that ramp, the newest
+reading minimizes the normalized counted error against every width at any starts. -/
+theorem newest_best_with_positive_noise (start : Nat → Nat) :
+    0 < (2 : Nat) ∧ 0 < (1 : Nat) ∧ ∀ m,
+      error (fun t => 2*t) 1 (start 0) 0 * denominator m ≤
+        error (fun t => 2*t) 1 (start m) m * denominator 0 := by
+  obtain ⟨hd, he, best⟩ := ReadingWindowOrder.newest_best_with_positive_noise
+  exact ⟨hd, he, fun m => (ramp_le_iff (d := 2) (fun _ _ => rfl) (fun _ _ => rfl)).mpr (best m)⟩
+
+/-- Size of each increment inside the specified window. -/
+def BoundedSteps (q : Nat → Nat) (d S n : Nat) : Prop :=
+  ∀ t, S ≤ t → t < S+n → gap (q t) (q (t+1)) ≤ d
+
+/-- A width minimizes worst-case counted mean squared error among fixed widths
+exactly when its two cubic thresholds bracket four variances. For every competing
+width and every admissible course on the chosen window, some admissible course on
+the competing window has at least its error. The ramp witnesses this comparison. -/
+theorem minimax_window_iff (d e n : Nat) (start : Nat → Nat) :
+    (∀ m (q : Nat → Nat), BoundedSteps q d (start n) n →
+      ∃ r : Nat → Nat, BoundedSteps r d (start m) m ∧
+        error q e (start n) n * denominator m ≤ error r e (start m) m * denominator n) ↔
+      lower d n ≤ 4*(e*e) ∧ 4*(e*e) ≤ threshold d n := by
+  let ramp := fun t => d*t
+  have admissible (S k : Nat) : BoundedSteps ramp d S k := fun t _ _ =>
+    Nat.le_of_eq ((gap_comm _ _).trans (gap_add_self (d*t) d))
+  have worst {q : Nat → Nat} {S k : Nat} (moves : BoundedSteps q d S k) :
+      error q e S k ≤ error ramp e S k := ReadingNoiseCourse.window_error_le_ramp q d e S k moves
+  have bracket := best_window_iff ramp d e n start fun _ _ _ => rfl
+  constructor
+  · intro best
+    apply bracket.mp
+    intro m
+    obtain ⟨r, moves, le⟩ := best m ramp (admissible _ _)
+    exact Nat.le_trans le (Nat.mul_le_mul_right _ (worst moves))
+  · intro bounds m q moves
+    exact ⟨ramp, admissible _ _, Nat.le_trans (Nat.mul_le_mul_right _ (worst moves))
+      (bracket.mpr bounds m)⟩
+
+end Becoming.ReadingWindow

@@ -19125,13 +19125,14 @@
     },
     "family": "D",
     "mechanism": {
-      "en": "Natural weights, listed hypotheses and records, exact posteriors; the tie fixed and pointwise. Two hypotheses a likelihood ties, its weights agreeing on them at every value of the record, keep their prior order given every record weighing something under them. A course of seeking chooses each experiment with a weight read from the course so far; the choice weights are the same under every hypothesis, so a pair every experiment ties is tied over every course, and where the prior weighs the false one strictly above the true one, no course of seeking corrects it, whatever the policy of choice. Choosing by a rule with natural weights reading expected free energy is one such policy (periphery). In a witness of three coins, seeking keeps the tied order with only the experiment reading agreement and turns it, from the same outcome, once an experiment reading both tosses is chosen: seeking corrects within what some experiment it can choose separates, and not beyond. That actual agents' likelihoods tie what matters is not shown."
+      "en": "Natural weights, listed hypotheses and records, exact posteriors; the tie fixed and pointwise. Two hypotheses a likelihood ties, its weights agreeing on them at every value of the record, keep their prior order given every record weighing something under them. A course of seeking chooses each experiment with a weight read from the course so far; the choice weights are the same under every hypothesis, so a pair every experiment ties is tied over every course, and where the prior weighs the false one strictly above the true one, no course of seeking corrects it, whatever the policy of choice. Choosing by a rule with natural weights reading expected free energy is one such policy (periphery). In a witness of three coins, seeking keeps the tied order with only the experiment reading agreement and turns it, from the same outcome, once an experiment reading both tosses is chosen: seeking corrects within what some experiment it can choose separates, and not beyond. That actual agents' likelihoods tie what matters is not shown. In the noiseless support model every answer off support has zero likelihood. Rules agreeing on all supported questions give every course the same weight under any history-dependent policy. If model IDs are listed once, a listed positive-prior rule has positive posterior weight on a listed course exactly when it fits every answer, provided the policy and the source give every recorded question positive weight."
     },
     "records": [
       "what-seeking-cannot-separate",
       "expected-free-energy-and-its-terms",
       "free-energy-bound-in-counts",
-      "free-energy-bounds-surprisal"
+      "free-energy-bounds-surprisal",
+      "support-and-posterior-concentration"
     ],
     "declarations": [
       "Becoming.LumpedSeeking.Tied",
@@ -19145,7 +19146,10 @@
       "Becoming.LumpedSeeking.Agree.keeps_tails",
       "Becoming.LumpedSeeking.Agree.seeking_keeps_tails",
       "Becoming.LumpedSeeking.Agree.seeking_turns_tails",
-      "Becoming.ExpectedFreeEnergy.efe_seeking_keeps_order"
+      "Becoming.ExpectedFreeEnergy.efe_seeking_keeps_order",
+      "Becoming.SeekingOffSupport.seek_pos_iff_fits",
+      "Becoming.SeekingOffSupport.seek_on_support",
+      "Becoming.SeekingOffSupport.posterior_pos_iff_learn"
     ],
     "base": "any type",
     "hypotheses": [
@@ -19164,6 +19168,10 @@
       {
         "record": "expected-free-energy-and-its-terms",
         "index": 5
+      },
+      {
+        "record": "support-and-posterior-concentration",
+        "index": 1
       }
     ],
     "forbids": {
@@ -19218,7 +19226,8 @@
     "sources": [
       "theories/becoming/chapters/03-KNOWING.md#r-what-seeking-cannot-separate",
       "theories/becoming/chapters/03-KNOWING.md#r-selection-when-the-lumping-changes",
-      "theories/becoming/chapters/03-KNOWING.md#r-expected-free-energy-and-its-terms"
+      "theories/becoming/chapters/03-KNOWING.md#r-expected-free-energy-and-its-terms",
+      "theories/becoming/chapters/03-KNOWING.md#r-support-and-posterior-concentration"
     ],
     "standing_without_record": null,
     "premises": [
@@ -19294,6 +19303,29 @@
           "expectedfreeenergyreals-weighs",
           "lumpedseeking-listed",
           "lumpedseeking-wrong"
+        ]
+      },
+      {
+        "law": "Becoming.SeekingOffSupport.seek_pos_iff_fits",
+        "takes": [
+          "k3-decided",
+          "seeking-positive-course"
+        ]
+      },
+      {
+        "law": "Becoming.SeekingOffSupport.seek_on_support",
+        "takes": [
+          "k3-decided",
+          "seeking-support-agreement"
+        ]
+      },
+      {
+        "law": "Becoming.SeekingOffSupport.posterior_pos_iff_learn",
+        "takes": [
+          "k3-decided",
+          "card-listed",
+          "seeking-positive-course",
+          "seeking-listed-prior-course"
         ]
       }
     ]
@@ -20983,10 +21015,12 @@
     },
     "family": "D",
     "mechanism": {
-      "en": "Any type; values decided only where an extrapolation needs them. An extrapolation maps a prefix of a course to a proposed value or silence. With two values no prefix fixes the next value: the prefix continues with either, and a proposal is not right on both, even among courses of worlds a list holds. For every extrapolation and every map moving each value, the diagonal course makes each value proposed miss, and no list holds its history-keeping realization. Extrapolation by elimination, the candidates supplied from outside the learning, never passes a candidate that accords. Over the lasso candidates in diagonal order, where a determined law's orbit is held by a list of length N, read through a map with decided values, it misses fewer than tri N times (a coarse bound), it is not the case that it misses at arbitrarily late steps, and that it has come to rest cannot be refuted, though no prefix shows when. Coming to rest is stated here only as a double negation; the step of rest is Identification's."
+      "en": "Any type; values decided only where an extrapolation needs them. An extrapolation maps a prefix of a course to a proposed value or silence. With two values no prefix fixes the next value: the prefix continues with either, and a proposal is not right on both, even among courses of worlds a list holds. For every extrapolation and every map moving each value, the diagonal course makes each value proposed miss, and no list holds its history-keeping realization. Extrapolation by elimination, the candidates supplied from outside the learning, never passes a candidate that accords. Over the lasso candidates in diagonal order, where a determined law's orbit is held by a list of length N, read through a map with decided values, it misses fewer than tri N times (a coarse bound), it is not the case that it misses at arbitrarily late steps, and that it has come to rest cannot be refuted, though no prefix shows when. Coming to rest is stated here only as a double negation; the step of rest is Identification's. If a listed rule fits the whole course, each majority-vote mistake leaves at most half the survivors. The Boolean cube has a realizable course attaining the bound. Every total deterministic Boolean predictor misses every round on its own diagonal, while the better constant misses at most half."
     },
     "records": [
-      "learning-by-refutation"
+      "learning-by-refutation",
+      "batch-and-online-shattering",
+      "private-draws-and-diagonal-regret"
     ],
     "declarations": [
       "Becoming.Learning.no_prefix_fixes_next",
@@ -21005,7 +21039,10 @@
       "Becoming.Learning.stable_unrefuted",
       "Becoming.Learning.merged_bound",
       "Becoming.Learning.merged_unrested",
-      "Becoming.Learning.Alternate.rests"
+      "Becoming.Learning.Alternate.rests",
+      "Becoming.VotedElimination.realizable_halving",
+      "Becoming.VotedElimination.cube_tight",
+      "Becoming.VotedElimination.two_constant_wall"
     ],
     "base": "any type",
     "hypotheses": [
@@ -21024,6 +21061,14 @@
       {
         "record": "learning-by-refutation",
         "index": 5
+      },
+      {
+        "record": "batch-and-online-shattering",
+        "index": 2
+      },
+      {
+        "record": "private-draws-and-diagonal-regret",
+        "index": 1
       }
     ],
     "forbids": null,
@@ -21102,7 +21147,9 @@
     "beyond": null,
     "sources": [
       "theories/becoming/chapters/03-KNOWING.md#r-learning-by-refutation",
-      "theories/becoming/chapters/03-KNOWING.md#refutation"
+      "theories/becoming/chapters/03-KNOWING.md#refutation",
+      "theories/becoming/chapters/03-KNOWING.md#r-batch-and-online-shattering",
+      "theories/becoming/chapters/03-KNOWING.md#r-private-draws-and-diagonal-regret"
     ],
     "standing_without_record": null,
     "premises": [
@@ -21220,6 +21267,20 @@
         "takes": [
           "learning-from-three"
         ]
+      },
+      {
+        "law": "Becoming.VotedElimination.realizable_halving",
+        "takes": [
+          "voting-listed-fit"
+        ]
+      },
+      {
+        "law": "Becoming.VotedElimination.cube_tight",
+        "takes": []
+      },
+      {
+        "law": "Becoming.VotedElimination.two_constant_wall",
+        "takes": []
       }
     ]
   },
@@ -48977,7 +49038,7 @@
     },
     "family": "B",
     "mechanism": {
-      "en": "Layers unindexed entity carriers, concern circles, per-entity floors/reserves, and harm predicates onto OpenOntology stages via contravariant ConcernPullback (anti-aliasing embed_inj, monotone concern, conservative non-inflation entity_reserve_le, harm_pullback) and OpenConcernChain (paired with the constructive Rule-2 diagonal sensor-grounding boundary), proves universal non-sealing, finite-circle tower escape, infinite diagonal live-context escape, and ScopeLadder escalation (1 -> 2 -> 4 -> 5); derives harm-aware Moore refinement (harmBehavRefineEq) separating 3-block w3HarmEq from 2-block dynamics-only eqLeft with exact minority-erasure wall vs eternal protection and all-15-partition uniqueness on dom4; establishes L2 assortment/bistable/discount phase thresholds and exact 1/8 leakage sharpness for paramLeakyHarmKernel (0 project-L3 imports); proves native L3 QuantumConcernStage commutant-hidden harm healing, non-commuting Z-monitoring harm, and Bell relational irreducibility; and separates the mutually coupled zero-free-side-parameter L1 <-> L2 <-> L3 CoupledThreeLayerCoreLaw from the companion ConcernPhaseRegimeBundleLaw under universal 4-dimension evaluative independence."
+      "en": "Layers unindexed entity carriers, concern circles, per-entity floors/reserves, and harm predicates onto OpenOntology stages via contravariant ConcernPullback (anti-aliasing embed_inj, monotone concern, conservative non-inflation entity_reserve_le, harm_pullback) and OpenConcernChain (paired with the constructive Rule-2 diagonal sensor-grounding boundary), proves universal non-sealing, finite-circle tower escape, infinite diagonal live-context escape, and ScopeLadder escalation (1 -> 2 -> 4 -> 5); derives harm-aware Moore refinement (harmBehavRefineEq) separating 3-block w3HarmEq from 2-block dynamics-only eqLeft with exact minority-erasure wall vs eternal protection and all-15-partition uniqueness on dom4; establishes L2 assortment/bistable/discount phase thresholds and exact 1/8 leakage sharpness for paramLeakyHarmKernel (0 project-L3 imports); proves native L3 QuantumConcernStage commutant-hidden harm healing, non-commuting Z-monitoring harm, and Bell relational irreducibility; and separates the mutually coupled zero-free-side-parameter L1 <-> L2 <-> L3 NonConstantCondensesAcrossThreeLayers from the companion ConcernPhaseRegimeCells under universal 4-dimension evaluative independence."
     },
     "records": [
       "concern-emergence-and-open-ontology-phases"
@@ -49003,7 +49064,7 @@
       "ConcernEmergence.QuantumConcern.quantumConcernStage_commutant_blind_then_healed",
       "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
       "ConcernEmergence.QuantumConcern.quantumConcernStage_bell_entangled_entity_irreducible",
-      "ConcernEmergence.PeriodicTable.coupledThreeLayerCoreLaw_inhabited",
+      "ConcernEmergence.PeriodicTable.nonConstantCondensesAcrossThreeLayers_canonical",
       "ConcernEmergence.PeriodicTable.concernEmergence_three_layer_combined_firewall",
       "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table"
     ],

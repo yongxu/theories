@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-11-29T15:02:32+00:00",
+  "reviewed_at_utc": "2026-11-29T19:17:16+00:00",
   "statement": {
     "en": "In L1 (zero axioms), duty-cycle care cones avoid burnout, enabling care splits from possessive capture on exit, plurality beats assimilation, and a symmetric gate absorbs bounded vulnerability. An arithmetic capacity threshold and reused free-energy (L2) and Pauli (L3) facts stand beside them."
   },
@@ -49,9 +49,9 @@
       ]
     },
     {
-      "en": "Universal metaethical firewall (L1): inhabiting all structural love-field laws admits bounded rivals and entails neither Unrestricted concern, nor NonWindowMyopic weights, nor BothSupported preference, nor either stochastic risk attitude (genuineLoveFieldLaw_inhabited, loveField_evaluative_firewall).",
+      "en": "Universal metaethical firewall (L1): inhabiting all structural love-field laws admits bounded rivals and entails neither Unrestricted concern, nor NonWindowMyopic weights, nor BothSupported preference, nor either stochastic risk attitude (careKeepsFloorsOnlyEnablingSurvivesExit_witness, loveField_evaluative_firewall).",
       "declarations": [
-        "GenerativeViability.genuineLoveFieldLaw_inhabited",
+        "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness",
         "GenerativeViability.loveField_evaluative_firewall"
       ]
     },
@@ -202,10 +202,10 @@
         "GenerativeViability.strictNonDrainGate_excludes_vulnerable_member",
         "GenerativeViability.unguarded_field_predator_drain_wall",
         "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
-        "GenerativeViability.genuineLoveFieldLaw_inhabited",
+        "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness",
         "GenerativeViability.loveField_evaluative_firewall"
       ],
-      "sha256": "6e16da2a5e729fb83c5fb8eb5224a5096929b83dd4da132a54bc686ac6e16465"
+      "sha256": "1c945da58ca7ca7259c66f1cbf926e16e5c08c1c60d33dafb83b672cb107b422"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveFieldBridges.lean",
@@ -214,7 +214,7 @@
         "GenerativeViability.three_class_mean_increment_identity_and_threshold",
         "GenerativeViability.love_field_cross_layer_periodic_table"
       ],
-      "sha256": "39440f388676d0c692d4ea88c6757c97dc9012dc5823269477de8bc782a251f2"
+      "sha256": "669b7cb191eb719cf4fab19b42e5ae7bb59f0c67791fcaeb9e57fdd0ba198554"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/check_generative_viability.py",
@@ -224,7 +224,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py",
       "role": "provenance",
-      "sha256": "12b3364e63f89973d48200e4abc2ccc389ea470fb40d3d3b57797e245ea84aba"
+      "sha256": "6040425ffdb0151a8704c571df96fb261cf7a076ae2fd25df26968b1750e97fe"
     },
     {
       "path": "experiments/love-field-lab/run_love_field_lab.py",
@@ -249,7 +249,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "role": "receipt",
-      "sha256": "283c3a8ce41acbfe4aa526536c8718a1f983a62b45107907c5c5dc8da60bd290",
+      "sha256": "64cf437c19e1411666029347243b070102563e9723b6db2db098dad5712ef466",
       "declarations": []
     }
   ],
@@ -280,7 +280,10 @@
       "en": "29 November 2026. The love-field-lab is now described as what it is: a seeded, reproducible simulation of the Lean cases (its rates are sampled, and the Lean states none), landed with the proofs, with no freeze file and a fixed verdict column, so not a falsifier or a held-out test; the does_not_show item, the validation scope and the lab counterexample were corrected, and the lab page's first lines and its runner's template say the same. Declarations, Lean source hashes and proof bindings are unchanged."
     },
     {
-      "en": "29 November 2026. Declaration lists changed. In LoveFieldBridges, l2_stochastic_care_field_capacity_iff is renamed three_class_mean_increment_identity_and_threshold, statement and proof unchanged: it is a real-number identity and threshold with no hypothesis. l2_assimilation_coarse_defect_vs_plural_refinement and l3_intrusive_definition_disturbs_other_vs_commuting_care are removed from the Lean, the L2/L3 law and the LoveFieldBridges reference: the first was a conjunction of ContinuousFEPBridge theorems and genuineLoveFieldLaw_inhabited whose third conjunct compared refinedMicroKernel with itself, the second restated conjuncts 1-2 of CognitiveBridges.l3_introspection_disturbance_vs_commuting_widening; neither had a Lean caller. The L2/L3 law now cites the theorems those two gathered (refined_macro_kernel_certifies_viability, variational_burden_freeEnergy_and_cone_iff, two_world_exteroceptive_wall, incompatible_probe_raises_l3_burden, operational_widening_qubit_witness), recorded in generative-viability-core."
+      "en": "29 November 2026. Declaration lists changed. In LoveFieldBridges, l2_stochastic_care_field_capacity_iff is renamed three_class_mean_increment_identity_and_threshold, statement and proof unchanged: it is a real-number identity and threshold with no hypothesis. l2_assimilation_coarse_defect_vs_plural_refinement and l3_intrusive_definition_disturbs_other_vs_commuting_care are removed from the Lean, the L2/L3 law and the LoveFieldBridges reference: the first was a conjunction of ContinuousFEPBridge theorems and careKeepsFloorsOnlyEnablingSurvivesExit_witness whose third conjunct compared refinedMicroKernel with itself, the second restated conjuncts 1-2 of CognitiveBridges.l3_introspection_disturbance_vs_commuting_widening; neither had a Lean caller. The L2/L3 law now cites the theorems those two gathered (refined_macro_kernel_certifies_viability, variational_burden_freeEnergy_and_cone_iff, two_world_exteroceptive_wall, incompatible_probe_raises_l3_burden, operational_widening_qubit_witness), recorded in generative-viability-core."
+    },
+    {
+      "en": "30 November 2026 (train TR-30N, row NP): the declarations renamed by row NP at what they state, statements and proofs unchanged, are named here by their new names: `genuineLoveFieldLaw_inhabited` → `careKeepsFloorsOnlyEnablingSurvivesExit_witness`. AI-written."
     }
   ]
 }

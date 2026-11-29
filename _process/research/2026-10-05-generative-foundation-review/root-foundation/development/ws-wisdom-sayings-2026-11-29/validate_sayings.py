@@ -8,9 +8,13 @@ terms*.jsonl / terms/*.jsonl, found recursively. Errors break the shape and fail
 warnings name what is owed or unlisted and never fail it. The registry is open by addition:
 a language, script or system root not listed is a warning, so every language and every
 symbol system can enter (Ren: "The system itself should fit all languages and all symbols.").
-Standard library only; reads files, writes nothing. AI-written, 29 November 2026.
+Text is compared as the source has it: up to canonical equivalence, with CJK compatibility ideographs held
+distinct (canon), and a stored file is read through the decoder and match its saying names (source.decoder:
+raw, html, tei, bilara, sefaria, mediawiki, plain-dehyphen; source.match: exact, ws-even, ws-free).
+Standard library only; reads files, writes nothing. AI-written, 29-30 November 2026 (v2 for row WS).
 """
-import argparse, collections, hashlib, json, os, re, sys, unicodedata
+import argparse, collections, functools, hashlib, html as _html, json, os, re, sys, unicodedata
+import xml.etree.ElementTree as _ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SAYING_ID = re.compile(r'^s-[a-z0-9]+(?:-[a-z0-9]+)*$')
@@ -19,6 +23,15 @@ LANG = re.compile(r'^[a-z]{3}$')
 SCRIPT = re.compile(r'^[A-Z][a-z]{3}$')
 SYSTEM = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)*$')
 SHA = re.compile(r'^[0-9a-f]{64}$')
+READ_ID = re.compile(r'^r-[a-z0-9]+(?:-[a-z0-9]+)*$')
+# CJK compatibility ideographs: canonically equivalent to unified ideographs in Unicode, yet sources use them for
+# real distinctions (Korean reading-specific duplicates, glyph variants), so text comparison holds them distinct.
+COMPAT = re.compile('([\uF900-\uFAFF\U0002F800-\U0002FA1F])')
+
+
+def canon(s):
+    """Text up to canonical equivalence (Greek oxia and tonos alike), with CJK compatibility ideographs kept as written."""
+    return ''.join(p if COMPAT.fullmatch(p) else unicodedata.normalize('NFC', p) for p in COMPAT.split(s))
 
 
 class Report:
@@ -69,11 +82,6 @@ def read_jsonl(path, rep):
             except json.JSONDecodeError as e:
                 rep.err(f'{path}:{n}', f'not JSON ({e.msg})')
     return rows
-
-
-def check_nfc(where, label, s, rep):
-    if isinstance(s, str) and s and unicodedata.normalize('NFC', s) != s:
-        rep.warn(where, f'{label} not NFC-normalized')
 
 
 def check_lang_script(where, d, reg, rep, need_script):
@@ -130,9 +138,134 @@ def decode(raw):
     return raw.decode('utf-8', errors='replace')
 
 
+TEI_SKIP = {'teiHeader', 'note', 'rdg', 'bibl', 'ref'}
+TEI_BREAK = {'lb', 'pb', 'cb'}
+
+
+def _local(tag):
+    return tag.rsplit('}', 1)[-1] if isinstance(tag, str) else ''
+
+
+def _tei(raw):
+    """TEI or EpiDoc XML: the text under <text>, without header, notes, variant readings or references;
+    <lb/>, <pb/> and <cb/> become a space unless break="no"; entities resolved by the parser."""
+    root = _ET.fromstring(raw)
+    body = next((e for e in root.iter() if _local(e.tag) == 'text'), root)
+    out = []
+
+    def walk(e):
+        name = _local(e.tag)
+        if name in TEI_SKIP:
+            if e.tail: out.append(e.tail)
+            return
+        if name in TEI_BREAK:
+            out.append('' if e.get('break') == 'no' else ' ')
+        if e.text: out.append(e.text)
+        for c in e: walk(c)
+        if e.tail: out.append(e.tail)
+    walk(body)
+    return ''.join(out)
+
+
+def _strip_markup(t):
+    t = re.sub(r'<rt>.*?</rt>|<rp>.*?</rp>', '', t, flags=re.S)
+    return _html.unescape(re.sub(r'<[^>]+>', '', t))
+
+
+def _bilara(raw):
+    """SuttaCentral bilara segments: the segment texts in the file's order."""
+    return ''.join(v for v in json.loads(raw).values() if isinstance(v, str))
+
+
+def _strings(o):
+    if isinstance(o, str): yield o
+    elif isinstance(o, list):
+        for x in o: yield from _strings(x)
+    elif isinstance(o, dict):
+        for x in o.values(): yield from _strings(x)
+
+
+def _sefaria(raw):
+    """Sefaria's API: each version's text, a nested list of verses, in order, markup stripped."""
+    d = json.loads(raw)
+    vs = d.get('versions') if isinstance(d, dict) else None
+    texts = [v.get('text') for v in vs] if vs else [d.get('text') or d.get('he')]
+    return '\n'.join(_strip_markup(' '.join(_strings(t))) for t in texts if t is not None)
+
+
+def _wikitext(t):
+    t = re.sub(r'<ref[^>]*/>|<ref[^>]*>.*?</ref>', '', t, flags=re.S)
+    # language-converter markup (zh): -{X}- protects X from variant conversion; keep X
+    t = re.sub(r'-\{(?:[^{}|]*\|)?([^{}]*)\}-', r'\1', t)
+    # list and indent markup at line starts (: * # ;)
+    t = re.sub(r'(?m)^[:*#;]+', '', t)
+    while True:
+        u = re.sub(r'\{\{[^{}]*\}\}', '', t)
+        if u == t: break
+        t = u
+    t = re.sub(r'\[\[(?:[^\]|]*\|)?([^\]]*)\]\]', r'\1', t)
+    t = t.replace("'''", '').replace("''", '')
+    return _strip_markup(t)
+
+
+def _mediawiki(raw):
+    """A MediaWiki API response (Wikisource): the page's wikitext or parsed HTML, markup stripped."""
+    d = json.loads(raw)
+    out = []
+    for page in (d.get('query') or {}).get('pages') or []:
+        for rev in page.get('revisions') or []:
+            main = (rev.get('slots') or {}).get('main') or rev
+            c = main.get('content') or main.get('*')
+            if isinstance(c, str): out.append(_wikitext(c))
+    parsed = (d.get('parse') or {}).get('text')
+    if isinstance(parsed, dict): parsed = parsed.get('*')
+    if isinstance(parsed, str): out.append(_strip_markup(parsed))
+    return '\n'.join(out)
+
+
+DECODERS = {
+    'raw': lambda raw: decode(raw),
+    'html': lambda raw: _strip_markup(decode(raw)),
+    'tei': _tei,
+    'bilara': _bilara,
+    'sefaria': _sefaria,
+    'mediawiki': _mediawiki,
+    'plain-dehyphen': lambda raw: re.sub(r'-\r?\n\s*', '', decode(raw)),
+}
+LEVELS = {
+    'exact': lambda t: t,
+    'ws-even': lambda t: re.sub(r'\s+', ' ', t).strip(),
+    'ws-free': lambda t: re.sub(r'\s+', '', t),
+}
+
+
+@functools.lru_cache(maxsize=64)
+def decoded(raw, decoder):
+    try:
+        return canon(DECODERS[decoder](raw))
+    except Exception:
+        return None
+
+
+def match_in(text, raw, decoder, level):
+    body = decoded(raw, decoder)
+    if body is None: return False
+    f = LEVELS[level]
+    return f(canon(text)) in f(body)
+
+
+def find_match(text, raw):
+    """The first (decoder, level) under which the text is found, cheapest first, or None."""
+    for level in LEVELS:
+        for dec in DECODERS:
+            if match_in(text, raw, dec, level):
+                return dec, level
+    return None
+
+
 def bodies(path, raw):
     """The decoded text, and for markup its text without tags (ruby readings dropped)."""
-    text = unicodedata.normalize('NFC', decode(raw))
+    text = canon(decode(raw))
     out = [text]
     if path.lower().endswith(('.html', '.htm', '.xml', '.xhtml')):
         plain = re.sub(r'<rt>.*?</rt>|<rp>.*?</rp>', '', text, flags=re.S)
@@ -163,7 +296,6 @@ def check_sayings(rows, reg, root, rep):
         if not isinstance(text, str):
             rep.err(where, 'text must be a string (empty where withheld or owed)')
             text = ''
-        check_nfc(where, 'text', text, rep)
         form = d.get('form', 'text')
         if form not in reg['forms']:
             rep.err(where, f'form {form!r} not in {reg["forms"]}')
@@ -209,15 +341,26 @@ def check_sayings(rows, reg, root, rep):
                     if full not in cache:
                         try:
                             raw = open(full, 'rb').read()
-                            cache[full] = (hashlib.sha256(raw).hexdigest(), bodies(full, raw))
+                            cache[full] = (hashlib.sha256(raw).hexdigest(), bodies(full, raw), raw)
                         except OSError as e:
                             rep.err(where, f'cannot read {p}: {e}')
                             continue
-                    got, texts = cache[full]
+                    got, texts, raw = cache[full]
                     if got != s:
                         rep.err(where, f'sha256 of {p} is {got}, not the one given')
-                    if text and not any(unicodedata.normalize('NFC', text) in b for b in texts):
-                        rep.err(where, f'text not found verbatim (after NFC, in any encoding) in {p}')
+                    dec = src.get('decoder') or d.get('decoder')
+                    lvl = src.get('match') or d.get('match') or 'exact'
+                    if text and dec is not None:
+                        if dec not in DECODERS or lvl not in LEVELS:
+                            rep.err(where, f'decoder {dec!r} or match {lvl!r} unknown: decoders {sorted(DECODERS)}, matches {list(LEVELS)}')
+                        elif not match_in(text, raw, dec, lvl):
+                            rep.err(where, f'text not found in {p} by its named decoder {dec} at match {lvl}')
+                    elif text and not any(canon(text) in b for b in texts):
+                        m = find_match(text, raw)
+                        if m:
+                            rep.warn(where, f'found only after decoding: name source.decoder and source.match (here {m[0]}, {m[1]})')
+                        else:
+                            rep.err(where, f'text not found verbatim (up to canonical equivalence, compatibility ideographs exact, by any decoder) in {p}')
         elif basis == 'cited' and not d.get('edition'):
             rep.warn(where, 'cited without an edition')
         if not text and wh is None and form == 'text' and basis != 'recalled':
@@ -230,7 +373,6 @@ def check_sayings(rows, reg, root, rep):
                 rep.err(where, f'rendering lang {r["lang"]!r} is not ISO 639-3')
             if not r.get('translator'):
                 rep.warn(where, 'rendering without translator')
-            check_nfc(where, 'rendering text', r.get('text'), rep)
         for t in d.get('transcriptions') or []:
             if not isinstance(t, dict) or not t.get('script') or not t.get('text'):
                 rep.err(where, 'a transcription needs script and text')
@@ -281,6 +423,11 @@ def check_links(rows, reg, said, recs, rep, elsewhere=None):
             rep.warn(where, 'checked should be true or false')
 
 
+ARABIC = {'ara', 'arb', 'jrb'}
+ARTICLE = ('\u0627\u0644', '\u0671\u0644')  # ال and ٱل
+LEXICALIZED = {'\u0627\u0644\u0644\u0647'}  # الله: the article is part of the word
+
+
 def check_terms(rows, reg, recs, rep):
     ids = {}
     for where, d in rows:
@@ -294,9 +441,14 @@ def check_terms(rows, reg, recs, rep):
             rep.err(where, f'duplicate id {tid} (first at {ids[tid]})')
         else:
             ids[tid] = where
-        if not d.get('word'):
-            rep.err(where, 'missing word')
-        check_nfc(where, 'word', d.get('word'), rep)
+        word = d.get('word')
+        if not word:
+            rep.err(where, 'missing word (the headword, in the form a dictionary of its language lists)')
+        elif d.get('lang') in ARABIC and word.startswith(ARTICLE) and word not in LEXICALIZED:
+            rep.warn(where, 'headword owed: an Arabic headword drops the article; keep the surface form under forms')
+        for f in d.get('forms') or []:
+            if not isinstance(f, dict) or not f.get('text'):
+                rep.err(where, 'a form needs text (the surface form as a saying has it) and, where known, saying')
         check_lang_script(where, d, reg, rep, need_script=False)
         check_system(where, d, reg, rep)
         sense = d.get('sense')
@@ -307,6 +459,36 @@ def check_terms(rows, reg, recs, rep):
                 rep.err(where, f'a notion needs relation in {reg["notion_relations"]}')
             elif recs is not None and n.get('notion') not in recs:
                 rep.warn(where, 'notion is not a record id (a grammar word or new node?)')
+    return ids
+
+
+def check_read(folder, said, rep):
+    """A reading pass's read.json, where the folder has one: its fields, and that every saying it asks to recheck is its own."""
+    path = os.path.join(folder, 'read.json')
+    if not os.path.isfile(path):
+        rep.warn(folder, 'read.json owed (scope, method, absent list, summary, recheck)')
+        return
+    try:
+        d = json.load(open(path, encoding='utf-8'))
+    except json.JSONDecodeError as e:
+        rep.err(path, f'not JSON ({e.msg})')
+        return
+    if not isinstance(d.get('id'), str) or not READ_ID.match(d['id']):
+        rep.err(path, 'id must be an ASCII slug starting r-')
+    for k in ('reader', 'date', 'scope', 'method'):
+        if not d.get(k):
+            rep.warn(path, f'read.json: {k} owed')
+    if not isinstance(d.get('absent'), list):
+        rep.warn(path, 'read.json: absent owed (what was searched for and not found, a list)')
+    sm = d.get('summary')
+    if not isinstance(sm, dict) or not sm.get('en') or not sm.get('zh'):
+        rep.warn(path, 'read.json: summary owed in en and zh')
+    for x in d.get('recheck') or []:
+        sid = x if isinstance(x, str) else (x.get('saying') if isinstance(x, dict) else None)
+        if not sid:
+            rep.err(path, 'recheck entries are a saying id, or {saying, why}')
+        elif sid not in said:
+            rep.err(path, f'recheck names {sid}, which is not a saying of this pass')
 
 
 def main():
@@ -327,19 +509,24 @@ def main():
     folder = os.path.abspath(a.folder)
     others = a.others if a.others is not None else [os.path.join(os.path.dirname(folder), x) for x in sorted(os.listdir(os.path.dirname(folder)))
                                                      if os.path.isdir(os.path.join(os.path.dirname(folder), x))]
-    elsewhere = {}
+    elsewhere, terms_elsewhere = {}, {}
     for o in others:
         if os.path.abspath(o) == folder:
             continue
-        for f in files_of(o, 'sayings'):
-            for w2, d2 in read_jsonl(f, Report()):
-                if isinstance(d2, dict) and isinstance(d2.get('id'), str):
-                    elsewhere.setdefault(d2['id'], w2)
+        for kind, into in (('sayings', elsewhere), ('terms', terms_elsewhere)):
+            for f in files_of(o, kind):
+                for w2, d2 in read_jsonl(f, Report()):
+                    if isinstance(d2, dict) and isinstance(d2.get('id'), str):
+                        into.setdefault(d2['id'], w2)
     for sid, w0 in said.items():
         if sid in elsewhere:
             rep.err(w0, f'saying {sid} is also held at {elsewhere[sid]}: cite it from one folder, do not copy it')
     check_links(rows['links'], reg, said, recs, rep, elsewhere)
-    check_terms(rows['terms'], reg, recs, rep)
+    termed = check_terms(rows['terms'], reg, recs, rep)
+    check_read(os.path.abspath(a.folder), said, rep)
+    for tid, w0 in termed.items():
+        if tid in terms_elsewhere:
+            rep.err(w0, f'term {tid} is also held at {terms_elsewhere[tid]}: one system\'s word is defined once; cite it, do not copy it')
     langs = collections.Counter(d.get('lang') for _, d in rows['sayings'] if isinstance(d, dict))
     systems = collections.Counter(str(d.get('system', '')).split('/')[0] for _, d in rows['sayings'] if isinstance(d, dict))
     print(f'sayings {len(rows["sayings"])}, links {len(rows["links"])}, terms {len(rows["terms"])}; '

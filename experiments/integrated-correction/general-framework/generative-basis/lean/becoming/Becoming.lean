@@ -54,6 +54,7 @@ import Becoming.Attraction
 import Becoming.Substitution
 import Becoming.Arising
 import Becoming.Flow
+import Becoming.LevelsRelated
 import Becoming.Stock
 import Becoming.Change
 import Becoming.Population
@@ -383,6 +384,11 @@ import Becoming.Bundles
 import Becoming.ActivationCapacity
 import Becoming.Narrowing
 import Becoming.NarrowingRuns
+import Becoming.SurvivingDraws
+import Becoming.UnseenOnAverage
+import Becoming.FreeMass
+import Becoming.SeekingOffSupport
+import Becoming.VotedElimination
 import Becoming.ReadingLoop
 import Becoming.RevisionPlans
 import Becoming.HeldForReading
@@ -430,6 +436,7 @@ import Becoming.TransformativeViability
 import Becoming.StockFlowBridge
 import Becoming.EndogenousTurning
 import Becoming.UnifiedDrawdown
+import Becoming.SelectionHorizon
 import Becoming.EvolutionaryDrawdown
 import Becoming.ScopeDynamics
 import Becoming.EndogenousOrder
@@ -478,6 +485,14 @@ import Becoming.StockFlowCore
 import Becoming.SelectionPoolCore
 import Becoming.DeadlineCore
 import Becoming.ExtensionOverExchange
+import Becoming.RuinAndTime
+import Becoming.JudgingTogether
+import Becoming.ArrowAggregation
+import Becoming.Reversal
+import Becoming.Measure
+import Becoming.PairForgiveness
+import Becoming.PassingOn
+import Becoming.Soundness
 
 /-!
 # The Theory of Becoming: the formal core
@@ -1093,6 +1108,7 @@ tagged instance or application.
   wherever a lineage founded higher leaves offspring beside a lower one with members. Witnesses:
   selection within the keeping group outweighed, and outweighing; mixed groups regrouped by
   descent falling back, and lineages keeping what ending selected.
+* `Becoming.SelectionHorizon` (L2, through `Becoming.SelectionShift` and `Becoming.UnifiedDrawdown`): what a selection favours depends on the horizon and the system one is in: read with the share a strict lock leaves the others below every bound, read against it both kinds keep a share exactly when the reading gaps are bounded (`band_iff_bounded_gaps`); on the World the drawers' selected rise ends their condition by a computed bound, the whole then selecting against drawing where the holders' condition is their own and ending every group where it is shared (`selected_draw_ends`, `own_condition_at_horizon`, `shared_condition_at_horizon`).
 * `Becoming.RootForms` (L1): rows stated on the grammar under named hypotheses. A root form's
   statement names only grammar terms and its own hypotheses, each a definition naming no model and
   no amount, and each shown needed by a countermodel over one point with its fit; a recovery at the
@@ -3360,6 +3376,11 @@ tagged instance or application.
   and, where it holds a rule, its greatest safe answer, the only one; along every run observing
   a candidate rule the answer from the record is the greatest safe answer and asserts the
   observed rule's values; re-encoding transports what the belief settles.
+* `Becoming.SurvivingDraws` (L1): One fitting rule survives independent draws with its agreement share raised to the sample size. Copying one draw preserves each marginal and removes the decay.
+* `Becoming.UnseenOnAverage` (L1): Product weights on a context and an unread fair bit give every total guess half the mass in misses, including guesses with independent private coins.
+* `Becoming.FreeMass` (L1): On each record the full Boolean lumped class attains the unread mass as fitting error. Its mean after m draws equals the expected singleton count in m+1 draws divided by m+1.
+* `Becoming.SeekingOffSupport` (L1): For adaptive questions answered only on the source support, positive likelihood on a possible record is equivalent to fitting every label.
+* `Becoming.VotedElimination` (L1): A realizable majority vote leaves at most half the surviving class at each mistake. The Boolean cube attains the bound and gives a batch lower bound on the same class.
 * `Becoming.ReadingLoop` (L1): the reading loop, sensing, predicting, choosing, acting and revising as
   one blanketed law. A region kept along every reach is closed (`ReadingLoop.kept_iff_closed`); with a
   reading its update keeps, a policy keeps a task and goes on exactly where each state's act is good and

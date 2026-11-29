@@ -40,8 +40,9 @@ under coarse-graining or a row-stochastic kernel, from the Donsker–Varadhan bo
 7. `OperationalSpace.Models.QuantumL3` — Model B: finite-dimensional quantum operator algebra,
    direct `L3` trace-distance DPI from `baseDist_dpi`, all four Tier +1 breaks, and `L3 → L2`
    commutative isometric recovery.
-8. `OperationalSpace.PeriodicTable` — extensible `PeriodicDomainRow` schema and the single unified
-   four-quadrant Periodic Table (`unified_periodic_table`).
+8. `OperationalSpace.PeriodicTable` — extensible `PeriodicDomainRow` schema and the conjunction of
+   the four separately proved quadrant theorems (`four_quadrants_hold`).
+
 9. `OperationalSpace.CommutingBroadcast` — simultaneous spectral decomposition and a Kraus channel
    reproducing both marginals of each commuting density matrix.
 
@@ -56,7 +57,7 @@ namespace OperationalSpace
 
 /-- **Core Kernel II Master Synthesis (`core_kernel_ii_master_synthesis`):**
 Top-level umbrella theorem uniting:
-1. All four quadrants of `PeriodicTable.unified_periodic_table` (Universal `L0`–`L3`, Classical `L2`
+1. All four quadrants of `PeriodicTable.four_quadrants_hold` (Universal `L0`–`L3`, Classical `L2`
    + Donsker–Varadhan, Quantum `L3` non-commutative breaks, and exact downward recovery + boundaries),
 2. The extensible `PeriodicTable.coreKernelRow.Holds` witness,
 3. Separation of both sister models (`classical_isSeparated`, `quantum_isSeparated`),
@@ -92,7 +93,7 @@ theorem core_kernel_ii_master_synthesis :
       Quantum.partialTraceLeftDensity
         (Quantum.zBasisBroadcastChannel.applyDensity QuantumOperatorLayer.ket1State) =
         QuantumOperatorLayer.ket1State) :=
-  ⟨PeriodicTable.unified_periodic_table,
+  ⟨PeriodicTable.four_quadrants_hold,
    PeriodicTable.coreKernelRow_holds,
    fun U => Models.ClassicalL2.classical_isSeparated U,
    fun n => Models.QuantumL3.quantum_isSeparated n,

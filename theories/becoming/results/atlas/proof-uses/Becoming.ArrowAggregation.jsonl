@@ -1,0 +1,36 @@
+{"name": "Becoming.ArrowAggregation.ChartAt.ab", "uses": []}
+{"name": "Becoming.ArrowAggregation.ChartAt.ac", "uses": []}
+{"name": "Becoming.ArrowAggregation.ChartAt.bc", "uses": []}
+{"name": "Becoming.ArrowAggregation.Place.ofNat_ctorIdx", "uses": []}
+{"name": "Becoming.ArrowAggregation.WO.total", "uses": []}
+{"name": "Becoming.ArrowAggregation.WO.trans", "uses": []}
+{"name": "Becoming.ArrowAggregation.arrow", "uses": ["Becoming.ArrowAggregation.WO.total", "Becoming.ArrowAggregation.split_blocs"]}
+{"name": "Becoming.ArrowAggregation.binary_view", "uses": []}
+{"name": "Becoming.ArrowAggregation.borda_points_strict", "uses": ["Becoming.ArrowAggregation.WO.total", "Becoming.ArrowAggregation.view_gt", "Becoming.ArrowAggregation.view_self", "Becoming.ArrowAggregation.weight_mono"]}
+{"name": "Becoming.ArrowAggregation.borda_reversal", "uses": []}
+{"name": "Becoming.ArrowAggregation.borda_wall", "uses": ["Becoming.ArrowAggregation.borda_points_strict", "Becoming.ArrowAggregation.borda_reversal"]}
+{"name": "Becoming.ArrowAggregation.chart_at", "uses": []}
+{"name": "Becoming.ArrowAggregation.decisive_of_polar", "uses": ["Becoming.ArrowAggregation.extend_pair", "Becoming.ArrowAggregation.forces_polar", "Becoming.ArrowAggregation.third"]}
+{"name": "Becoming.ArrowAggregation.extend_pair", "uses": ["Becoming.ArrowAggregation.ChartAt.ab", "Becoming.ArrowAggregation.ChartAt.ac", "Becoming.ArrowAggregation.ChartAt.bc", "Becoming.ArrowAggregation.insert_at", "Becoming.ArrowAggregation.level_facts", "Becoming.ArrowAggregation.strict_trans", "Becoming.ArrowAggregation.view_gt"]}
+{"name": "Becoming.ArrowAggregation.forces_polar", "uses": ["Becoming.ArrowAggregation.view_gt"]}
+{"name": "Becoming.ArrowAggregation.indifference_wall", "uses": []}
+{"name": "Becoming.ArrowAggregation.insert_at", "uses": ["Becoming.ArrowAggregation.chart_at"]}
+{"name": "Becoming.ArrowAggregation.level_facts", "uses": []}
+{"name": "Becoming.ArrowAggregation.lex_laws", "uses": ["Becoming.ArrowAggregation.lex_view"]}
+{"name": "Becoming.ArrowAggregation.lex_tie", "uses": []}
+{"name": "Becoming.ArrowAggregation.lex_view", "uses": []}
+{"name": "Becoming.ArrowAggregation.majorityTwo_view", "uses": ["Becoming.ArrowAggregation.binary_view", "Becoming.ArrowAggregation.view_self", "Becoming.ArrowAggregation.view_swap"]}
+{"name": "Becoming.ArrowAggregation.polar_of_profile", "uses": ["Becoming.ArrowAggregation.view_gt"]}
+{"name": "Becoming.ArrowAggregation.projection_laws", "uses": []}
+{"name": "Becoming.ArrowAggregation.read_pick", "uses": []}
+{"name": "Becoming.ArrowAggregation.restricted_majority", "uses": ["Becoming.ArrowAggregation.read_pick"]}
+{"name": "Becoming.ArrowAggregation.split_blocs", "uses": ["Becoming.ArrowAggregation.ChartAt.ab", "Becoming.ArrowAggregation.ChartAt.ac", "Becoming.ArrowAggregation.ChartAt.bc", "Becoming.ArrowAggregation.chart_at", "Becoming.ArrowAggregation.decisive_of_polar", "Becoming.ArrowAggregation.polar_of_profile", "Becoming.ArrowAggregation.view_gt", "Becoming.ArrowAggregation.view_lt", "Becoming.ArrowAggregation.weak_strict"]}
+{"name": "Becoming.ArrowAggregation.strict_trans", "uses": ["Becoming.ArrowAggregation.WO.total", "Becoming.ArrowAggregation.weak_strict"]}
+{"name": "Becoming.ArrowAggregation.third", "uses": []}
+{"name": "Becoming.ArrowAggregation.two_alternatives_majority", "uses": ["Becoming.ArrowAggregation.majorityTwo_view", "Becoming.ArrowAggregation.view_gt"]}
+{"name": "Becoming.ArrowAggregation.view_gt", "uses": []}
+{"name": "Becoming.ArrowAggregation.view_lt", "uses": ["Becoming.ArrowAggregation.WO.total"]}
+{"name": "Becoming.ArrowAggregation.view_self", "uses": ["Becoming.ArrowAggregation.WO.total"]}
+{"name": "Becoming.ArrowAggregation.view_swap", "uses": ["Becoming.ArrowAggregation.WO.total"]}
+{"name": "Becoming.ArrowAggregation.weak_strict", "uses": ["Becoming.ArrowAggregation.WO.trans"]}
+{"name": "Becoming.ArrowAggregation.weight_mono", "uses": ["Becoming.ArrowAggregation.WO.trans", "Becoming.ArrowAggregation.view_gt", "Becoming.ArrowAggregation.view_lt", "Becoming.ArrowAggregation.weak_strict"]}

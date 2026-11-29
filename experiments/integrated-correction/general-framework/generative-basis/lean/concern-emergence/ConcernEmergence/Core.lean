@@ -59,7 +59,7 @@ Implements unindexed open-ontology concern-order emergence across six parts:
 6. **Concern Kept, Non-Sealing, Entities Grow at the Tower Step & Universal 4-Dimension
    Evaluative Firewall:**
    `ConcernEmergenceWitness`, `ConcernKeptNonSealingEntitiesGrow`, `canonicalConcernWitness`,
-   `concernKeptNonSealingEntitiesGrow_towerStep`, `ConcernTowerLaw`, `concernTowerLaw_holds`,
+   `concernKeptNonSealingEntitiesGrow_towerStep`, `ConcernTowerKeptNoSummaryWithinB`, `concernTowerKeptNoSummaryWithinB_holds`,
    `concernEmergence_evaluative_firewall`.
 
 What is not shown: whether any empirical system meets anchor pullback, headroom cones, or
@@ -1060,13 +1060,13 @@ theorem hard_one_way_downstream_not_entails_wall {Pos F : Type} (p : Pos) (f : F
     ((∀ t, U_drain.posAt fb_drain t S.hops = 0) ∧
      ¬ (∀ (U' : EndogenousOrder.OrderUpdater Nat) (sig : Pos → Nat → F → Prop),
          (∀ t, U'.posAt fb_drain t S.hops = 0) → Unrestricted sig)) ∧
-    (DownstreamConcernAndMediatedReturn.ChainAcquiredLaw
+    (DownstreamConcernAndMediatedReturn.EvidenceAboveUpkeepGainAboveOutlay
         DownstreamConcernAndMediatedReturn.witnessChainGood ∧
-     DownstreamConcernAndMediatedReturn.ChainAcquiredLaw
+     DownstreamConcernAndMediatedReturn.EvidenceAboveUpkeepGainAboveOutlay
         DownstreamConcernAndMediatedReturn.witnessChainBad ∧
      ¬ (∀ (sys' : DownstreamConcernAndMediatedReturn.ChainAcquiredSystem)
            (sig : Pos → Nat → F → Prop),
-         DownstreamConcernAndMediatedReturn.ChainAcquiredLaw sys' → Unrestricted sig)) ∧
+         DownstreamConcernAndMediatedReturn.EvidenceAboveUpkeepGainAboveOutlay sys' → Unrestricted sig)) ∧
     (DownstreamConcernAndMediatedReturn.TripartiteEpistemicAndSelfConcern
         (DownstreamConcernAndMediatedReturn.witnessTripartiteSystem θ) ∧
      ¬ (∀ (sys' : DownstreamConcernAndMediatedReturn.DownstreamTripartiteSystem)
@@ -1895,8 +1895,10 @@ theorem concernKeptNonSealingEntitiesGrow_towerStep :
     OpenOntology.towerStates_distinct 2,
     Nat.lt_succ_self 2⟩
 
-/-- `Type 0`-indexed dynamical concern-tower law matching `Becoming.dynamicsLaw_cannot_entail_unrestricted`. -/
-def ConcernTowerLaw (B : Nat) : Prop :=
+/-- Concern-tower stage `B` is kernel-viable and keeps the origin anchor, its own observation is an
+exact summary, its concern step is not sealing, and no reading into at most `B` codes is an exact
+summary; `Type 0`-indexed, in the form `Becoming.dynamicsLaw_cannot_entail_unrestricted` takes. -/
+def ConcernTowerKeptNoSummaryWithinB (B : Nat) : Prop :=
   Viability.Kernel (concernTowerStage B).base.proc (concernTowerStage B).base.fullGuard
     (OpenOntology.topLiveState B) ∧
   (concernTowerStage 0).base.anchorGuard
@@ -1908,25 +1910,26 @@ def ConcernTowerLaw (B : Nat) : Prop :=
     (∀ st, st ∈ OpenOntology.towerLiveStates B → q st ∈ codes) →
     ¬ ExactSummary (concernTowerStage B).base.live q)
 
-theorem concernTowerLaw_holds (B : Nat) : ConcernTowerLaw B :=
+theorem concernTowerKeptNoSummaryWithinB_holds (B : Nat) : ConcernTowerKeptNoSummaryWithinB B :=
   let h := concern_tower_exceeds_every_fixed_circle B
   ⟨h.1.1, h.1.2.1, h.1.2.2.1, h.1.2.2.2.2.2.2, h.2.1⟩
 
 /-- **Universal `0`-Authored-Axiom 4-Dimension Evaluative Firewall (`concernEmergence_evaluative_firewall`):**
-Even the predicates `ConcernKeptNonSealingEntitiesGrow` (held at `canonicalConcernWitness`) and `ConcernTowerLaw`
-admits every bounded rival significance and entails NONE of:
-1. `Unrestricted` significance (on both `ConcernTowerLaw` and `ConcernKeptNonSealingEntitiesGrow`);
+The predicates `ConcernKeptNonSealingEntitiesGrow` (held at `canonicalConcernWitness`) and
+`ConcernTowerKeptNoSummaryWithinB` admit every bounded rival significance and entail none of:
+
+1. `Unrestricted` significance (on both `ConcernTowerKeptNoSummaryWithinB` and `ConcernKeptNonSealingEntitiesGrow`);
 2. `NonWindowMyopic` positive weights for any `(T, N, K)`;
 3. `BothSupported` preference under `StrictOrder` + `StrictParetoMonotone`;
 4. Either direction of symmetric stochastic risk attitude under `StrictOrder` + `SwapInvariant` +
    `StochasticDominanceMonotone`. -/
 theorem concernEmergence_evaluative_firewall {Pos F : Type} (p : Pos) (f : F)
     (region : Pos → F → Prop) (outside : ∃ p' f', ¬ region p' f') (T N K : Nat) :
-    (ConcernKeptNonSealingEntitiesGrow canonicalConcernWitness ∧ ConcernTowerLaw 1) ∧
-    (ConcernTowerLaw 1 ∧
+    (ConcernKeptNonSealingEntitiesGrow canonicalConcernWitness ∧ ConcernTowerKeptNoSummaryWithinB 1) ∧
+    (ConcernTowerKeptNoSummaryWithinB 1 ∧
       Rival (Pos := Pos) (F := F) (bounded region) ∧
       ¬ Unrestricted (Pos := Pos) (F := F) (bounded region)) ∧
-    (¬ (∀ B : Nat, ConcernTowerLaw B → ∀ sig : Pos → Nat → F → Prop, Unrestricted sig) ∧
+    (¬ (∀ B : Nat, ConcernTowerKeptNoSummaryWithinB B → ∀ sig : Pos → Nat → F → Prop, Unrestricted sig) ∧
      ¬ (∀ (w : ConcernEmergenceWitness) (sig : Pos → Nat → F → Prop),
         ConcernKeptNonSealingEntitiesGrow w → Unrestricted sig)) ∧
     (¬ (∀ (w : ConcernEmergenceWitness) (wt : Pos → Nat → F → Nat),
@@ -1954,7 +1957,7 @@ theorem concernEmergence_evaluative_firewall {Pos F : Type} (p : Pos) (f : F)
         EvaluativeIndependence.StochasticDominanceMonotone pref →
         pref EvaluativeIndependence.safeLottery EvaluativeIndependence.riskyLottery)) := by
   have hInh := concernKeptNonSealingEntitiesGrow_towerStep
-  have hTow := concernTowerLaw_holds 1
+  have hTow := concernTowerKeptNoSummaryWithinB_holds 1
   have hRival := Becoming.dynamicsLaw_admits_rival hTow outside
   have hNotUnrTow := Becoming.dynamicsLaw_cannot_entail_unrestricted hTow p f
   have hNotUnrWit : ¬ (∀ (w : ConcernEmergenceWitness) (sig : Pos → Nat → F → Prop),

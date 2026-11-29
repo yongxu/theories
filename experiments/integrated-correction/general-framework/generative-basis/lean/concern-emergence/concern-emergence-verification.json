@@ -1,11 +1,11 @@
 {
   "status": "passed",
   "package_number": 26,
-  "utc": "20261129T170717.036898Z",
+  "utc": "20261129T205009.403701Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "python_optimize": true,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261129T170717.036898Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/concern-emergence-checks/20261129T205009.403701Z",
   "target_module": "ConcernEmergence",
   "bridge_module": "ConcernEmergence",
   "package_modules": [
@@ -133,6 +133,7 @@
     "Becoming.GroupEnding",
     "Becoming.Weightings",
     "Becoming.StrainWorldCore",
+    "Becoming.LevelsRelated",
     "Becoming.Testing",
     "Becoming.Response",
     "Becoming.Counterfactual",
@@ -446,6 +447,7 @@
     "Becoming.GroupEnding": "becoming/Becoming/GroupEnding.lean",
     "Becoming.Weightings": "becoming/Becoming/Weightings.lean",
     "Becoming.StrainWorldCore": "becoming/Becoming/StrainWorldCore.lean",
+    "Becoming.LevelsRelated": "becoming/Becoming/LevelsRelated.lean",
     "Becoming.Testing": "becoming/Becoming/Testing.lean",
     "Becoming.Response": "becoming/Becoming/Response.lean",
     "Becoming.Counterfactual": "becoming/Becoming/Counterfactual.lean",
@@ -759,7 +761,8 @@
     "Becoming.GroupEnding": "2f0a1fa08ac31757e960a67b99a7e874c511de1a1d3ea187a6af336fa303501e",
     "Becoming.Weightings": "9a8bac45b7060135ebfc8ca24d9d1a6d3d183200a25e1ece545dbfa259221a02",
     "Becoming.StrainWorldCore": "4465ecf131972f1adc85780c18f89f3833cfecc870c0cb019d97b0b79676c253",
-    "Becoming.Testing": "aba84f9ec26501aedb0c4f266c90619fcca2305f268e843a82d5603468d51b44",
+    "Becoming.LevelsRelated": "379d8f0e7f908ece2c4d6bd8a5289dbd73938cfb2bb480716ced50a7aea9bbba",
+    "Becoming.Testing": "21af2b09e19eda779767e6579f2beb0101736bc8ba98ce02ea5acb06982c8c2c",
     "Becoming.Response": "4cde6ed0d047d5bfbb031bed6c65ea04492d29327780a564eb9e68adfdffcaf8",
     "Becoming.Counterfactual": "a7c605911fd5cc3c64f24928022a6b3a98b457859c6618eeeb733fb154419a61",
     "Becoming.Selection": "068eec35f455c8ea1e87b8dad5eb0b15b009767086adef96c7e895156854dc6b",
@@ -809,7 +812,7 @@
     "Becoming.Stock": "37efefc4afdd4ea21c31e60422ea63a4e8d74ce58e28bba1743512f1842bfa2c",
     "Becoming.Revision": "364b4b03df4f7c539e5f56bb978962afab2d7797f481a057e136f4ca1e192caf",
     "Becoming.OpenedCorrection": "b1d5b92dd61af5a0d12d3af51902c3f1c9f0f192cac2df358d0de23c299d360d",
-    "GenerativeViability.Core": "fa53706762531039a1a615d66b7124b37655063e32686028b9ce24e15a97a065",
+    "GenerativeViability.Core": "e113ed3701ac151db036fa5fb5dc7957777c6c88ed3d4e0506365e305a24a480",
     "Becoming.Openness": "ec4a8b29efb2d1dd30e59218e8e02f3dba09c5e71ff1b730ab38d4cc432553b6",
     "Becoming.Resolution": "683fc3406a4803da63e87011909d012a301a48918d877dca3ae685cc1bee3fde",
     "Becoming.Entropy": "9810b77792507396e7b036666e2bd0edbefb3502a25229687ab73d5c025e95da",
@@ -818,8 +821,8 @@
     "Becoming.Lexical": "1c326a77df4cea25bf95130c834195d8d5faa9e809e2f340bf6ceae95634c6db",
     "Becoming.Frontier": "bf3ecf28d3d7dd5b196ff64a69e1a8cfc7fcd329c7c35732aa77f650c6648525",
     "Becoming.Optimum": "3a4917cc1dc7ac5b0a2787083f7dcd408fb48f722b97c19305ae70d45d0ece34",
-    "ScaleIrreducibility.Core": "bf5b331979c56410a3e7ca39bce5fd7b881a73c6de7f8b8f85b413a32cdf1492",
-    "OpenOntology.Core": "927c5bfc600ad1bfe85dfbac891e48de85446ffb53f32a495e481c8757f10cc4",
+    "ScaleIrreducibility.Core": "69a58cc2bb9b444e568dcb183bb0a28bc4baae6e12946dadf3eb2062abd6656d",
+    "OpenOntology.Core": "ab2d4aaf2c3772fd684b486f015998455c9e452f7bb7802c57b76b3173da0a6b",
     "Becoming.Withholding": "5e6df01f535099b40bd9611dfa27c5f2fac038d52816a155c5958982325181fe",
     "Becoming.Identity": "49869703e523b506b003dcb3acd9c426af8c370719b329415c492f7c11517c95",
     "Becoming.Persistence": "34fae4a50c8cac4d89fb2ba69179b499bfbe00b9c9bd79b117efc0d584984352",
@@ -836,13 +839,13 @@
     "Becoming.Wholes": "f02bb25d687755fd7fb88f7a405c3725eadc38fea58f06b38241d3493d183d07",
     "Becoming.PatternPassing": "0905ca6aa5e3faf2672042fdb7a593b6c9b9f07c10f89feab3a262a9d73799e7",
     "Becoming.MapInstances": "a88f9b88a10d2c67ea799efd4c8e231025642ef5a5c257bbf8e3a1be13a41908",
-    "Becoming.TimedResponse": "247d0910222d42c9d23862f7828f1b966613e47e1552e40d419dfc9329008a1f",
+    "Becoming.TimedResponse": "329c6a46ecffde86cb3d0c1a141f6507aaf3d9c42e81add1d242111190fc3d4f",
     "Becoming.Propagation": "63f4de5abe36b4bb7d84a22b8a7083f38eb5f15e642aa54dfb415ac689257350",
     "Becoming.Loops": "93b46ef4b6b3669777af345a065e6dd032573ef652b01a606cb704e28d906a27",
     "Becoming.Remainder": "918e9e187be87ba671728282400ea19fdc045c4c0cf2a5b3a2a56c6c56c031ad",
     "Becoming.Closing": "41aada26368910822e4a09ba5693ff47cf8bf1dfd591259508dc2d5177c66b5e",
     "Becoming.Runaway": "b6892a213d02d0828c5b4139d9cbe68d075a3e3109d3a8368d3b924f1006da10",
-    "Becoming.Thresholds": "062babfffda150c6165c8bd8c120bcdd804c51960d19161109a418c6f5a4147d",
+    "Becoming.Thresholds": "dd28ec17345dff1552b36f7837f8d50afbe5f3b30ef67f9e3ff7bdca4de6836f",
     "Becoming.KeepingWidening": "590a35e49029e7a714eb0c0733bd299a707fa81074939f029943646c29b5985e",
     "Becoming.Distinguishing": "68d698f2eb47859f6ab1736c4031122514c4fd8c0d4e965505b2a4fd14252c4b",
     "Becoming.Parting": "f7a7954b6c674edbe28afd5117ca1aba9fbcbd30e874bd00df6d839ee03e302d",
@@ -850,7 +853,7 @@
     "Becoming.LawAlongRun": "0a7728f6891055ecd269f8ac70bb0bd2fb7e994866949e920f3a4f381b73d5bb",
     "Becoming.Bundles": "c50b918a311de36d35c6e3ff31f59dc173f9eed5fdf3a39236993df22236d4d3",
     "Becoming.ReachableRanges": "31b6bd683dcc9158c977a0cd7741c30f09e93691e50b60535be09d92958bac71",
-    "Becoming.Gated": "8abe067b1109a8f1d163addd0deb0a45ec275d36d91d78a6cb0facc4a7ca04d2",
+    "Becoming.Gated": "705cb839a43e23af3d1001cc0c9bc384afbaacc41373d672d1c2cde9d26bd82d",
     "Becoming.Junctures": "9610626b21f2599f0cafcbf772806cd58c5dfe73e8c0ff09176485b7b39c1a37",
     "Becoming.HeldPossible": "9efd2732d6aed37c9251b23d5928bd46e52742cd6e52bf1c04ec8b606b8d1f40",
     "Becoming.WideningOnTheMap": "2a6f27e0169d6166143e500d83bfc68aa725a39e92012ea0f0bd56bbc0ee4898",
@@ -894,7 +897,7 @@
     "Becoming.OwnClass": "b9fcde1a30b394e0998a24524a26951ed9ff1a84eed1431cc21ce52f4f67f18a",
     "Becoming.SampledSelection": "34afdf3160ff4978c1d8c8f88207d548f2b35956d9be70a15867373cca719205",
     "Becoming.DeadlineCore": "4f630e9869d64814d84c2dab6cd6b4368eb7db8e6981026f65242b9acd707fa2",
-    "Becoming.BeyondCoupling": "77f8818a0a69e8755b5f05afec3988440a61fb566b8d4d4ce485f4b12a33857e",
+    "Becoming.BeyondCoupling": "45019e84daad2186563944536932d7b2603208b23edb2689dc6c843bdc333fe2",
     "Becoming.PersistingChoices": "8089459b6bb219a665b9ce6fbce713a1d64f6d55558488322e6b3e2445624ad4",
     "Becoming.ConditionInTime": "9b3a6ef4399bab8d8e528f1e550a60604a3ddaffe0ae46ffd1e87474f1012d85",
     "Becoming.ReadOffInTime": "0173135c24dcfafa532638a2339488a7f106e520bec79eada292466708f67733",
@@ -918,13 +921,13 @@
     "Becoming.EndogenousOrder": "694c7d36797593ac0242f442001a07f2479921f177b181627a4ae2ca8fc07614",
     "Becoming.DoubleKernel": "23059aa4048c5ef2bff7b43df2a77229caafe42a166aaebee59925d82edc4acf",
     "Becoming.EndogenousEmergence": "17f5a6e94bbd612fcf1104b563d8244724c5f885c4620f5c7ce86495e36cbab5",
-    "Becoming.DownstreamConcernAndMediatedReturn": "bf7cedff9f52174247487dfeb65c960a8dd21ad0c4aac4f94aeb642e40530640",
+    "Becoming.DownstreamConcernAndMediatedReturn": "3a8ff5d68ca959454e58327070a7921dc48c5ddda948d2f61256dc33f39005a9",
     "Becoming.SharedCodes": "4aacee44931693591843a84d425f70af8e76e27ba3e7999e658b90995dc1b3e3",
     "Becoming.FrontierWorlds": "b115d5a1bbc9ed636f34cb82c5105dc69d53cbb16ea091fbadaeb58930201d40",
-    "GenerativeViability.LoveField": "6e16da2a5e729fb83c5fb8eb5224a5096929b83dd4da132a54bc686ac6e16465",
-    "ConcernEmergence.Core": "edd0d2f9489923bcc659aed2534f37ffe0356e1a6766ab4f2010800bd75b83e9",
+    "GenerativeViability.LoveField": "1c945da58ca7ca7259c66f1cbf926e16e5c08c1c60d33dafb83b672cb107b422",
+    "ConcernEmergence.Core": "0fb213c1577efe1fedbb3a272ae915e1a1121522e3d6b56cd74c477795970838",
     "OpenOntology.ScaleCondensation": "757800d8b0f140f5916e4ac7cc9f530576f562c29212da9efb2ccc42722ba8de",
-    "ConcernEmergence.ScaleConcern": "be6b1ee641e06d2698fac42769efc8a5a03d0e6b0e20b462cf24104376c68e11",
+    "ConcernEmergence.ScaleConcern": "e60e290ba59cf38aa9e52e5a34cc9faa482bc53d84a15e8b1397ad9be24b611a",
     "OperationalSpace.RealScale": "7375bc68272b5547295e8016fde49ba3f12e2519b799143a710912cd470370b0",
     "OperationalSpace.Base": "1896f4ebffe9bcdfd74c8df92c18be5168b4e2693769a7845bed0fa60bf66fa6",
     "UniversalKernel.Base": "280ad84ce0a068cf090ad1d8b193b60263170060842902e18072fbf0779c179b",
@@ -946,7 +949,7 @@
     "ObservationalFidelity": "794ccbb9f96c4bf11878ec8d9a8943d0433dde9da1c3c071d55d3b3534e79cef",
     "ScaleIrreducibility.ContinuousMargin": "92fdcf43009268e1976394f1822b1a671b634f384340e84f929c09dec7ec085f",
     "OperationalSpace.DonskerVaradhan": "2ed8eaeff74649ec3b0d12b11a8d0fb637cc0e75ae1adeaea2fb33318ff9c0e9",
-    "GenerativeViability.ContinuousFEPBridge": "8de2422e333a0ebe00ca86d96176057d79559985df9417076649a159fb335d19",
+    "GenerativeViability.ContinuousFEPBridge": "82a4cd9f3cf4781cd89933d1f2ebd012af450d1f613b8d5e5011c59871434573",
     "OpenOntology.ContinuousCondensation": "5befb33e4f261631b66144b8318b84a8ff77b267d4bcf2df85da0655152688e9",
     "ConcernEmergence.ContinuousPhase": "93ed9804a311b1b926a015f6a9b72a6a6cf140db34a2eb02eaaa53f0a3d38691",
     "OperationalSpace.WillemsDissipative": "f86d07c21541fc33bd8a40e6fa7648c5beb2495d9a98c477a6ba06e561955c01",
@@ -971,29 +974,29 @@
     "GenerativeViability.DynamicSubalgebraBoundary": "67b201b5cde2ad5909412b6e520e380d7d285ca4dd77fbba01d495ae4143affb",
     "ScaleIrreducibility.OperatorBoundary": "de63195581ee53182f97a2a60335a1037a6294e1ce5bd988ea54db156b552197",
     "OpenOntology.OperatorTower": "7939db16a49780857dd1d349904249a48c6c19129f45fe4a7c6bb483a4e44110",
-    "GenerativeViability.LoveFieldBridges": "39440f388676d0c692d4ea88c6757c97dc9012dc5823269477de8bc782a251f2",
+    "GenerativeViability.LoveFieldBridges": "669b7cb191eb719cf4fab19b42e5ae7bb59f0c67791fcaeb9e57fdd0ba198554",
     "ConcernEmergence.QuantumConcern": "857e2ffc56d0d3c15b494bdd72f43fff9cb32e2b2c5a60dfd4873e97b4f46e81",
     "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture": "fa01d1613f9580f4f5c9742b8e5c10a0f82c1fd71cc2c3b94ce767f0b93faedd",
-    "OperationalSpace.PeriodicTable": "92a22f17d01c16d6ec57ac5f866b080b4a0e188d6a5324fec04c174a912cd842",
-    "ScaleIrreducibility.PeriodicTable": "2e022621110c0b5f7389cebc18292df91e6ffe71066623a13354a0e704578878",
-    "OpenOntology.PeriodicTable": "8b7fa7b7fe510b46561c0a0041d4b5ca0be741d8568dbe23c90a5593e3e1bd2f",
-    "ConcernEmergence.PeriodicTable": "b17ce13d1ca2b683434dff1fca6a9673a12b289989c8282793df23c69489f2a0",
-    "ConcernEmergence": "2bede88a8e5dd8c0da3f70fef81c69ec8c70697a5338086628f61daab0d778dc"
+    "OperationalSpace.PeriodicTable": "b5fca555417ab9c1ab76713dc43f072cf21be57cf33229761202c08ffda03c65",
+    "ScaleIrreducibility.PeriodicTable": "ba9cdca4a1a3427be8c139c0229696a2cdd9f57446aae5e1e9a681a4044bf0b5",
+    "OpenOntology.PeriodicTable": "f91599ea8c3ac06fb0027ce4d95aa46a76459e9e8409a7b9299b9d80506f6d3b",
+    "ConcernEmergence.PeriodicTable": "835ebffbc88fdd4ace3f98d5f3bcc10914da3479fa17cd77c4bf2720f80dd27f",
+    "ConcernEmergence": "7883b157f92cceb63b2cfd5d587a21448577d053f2b84131f5ea95648fc8cc20"
   },
-  "checker_sha256": "a3327596e4e332ffe081d425d36f019ed45b8a9f3d93904c17ffa9e0b876d140",
-  "tamper_script_sha256": "90b77eeec708ba60e45a365bd62749c8779ae828373a13aece630889ea2deca7",
-  "tamper_report_sha256": "f1356682bfdc9ab45ebf5f5052c0f94071fb8bdc944a0ad1ba78efa87ca8f063",
-  "frozen_core_receipt_utc": "20261129T151032.225585Z",
-  "frozen_core_receipt_expected_utc": "20261129T151032.225585Z",
-  "frozen_core_receipt_expected_sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
+  "checker_sha256": "6fd121cfb507233fd33c6fcf9bf3d26b964568e531bdc99eb505e93a34565206",
+  "tamper_script_sha256": "ddf9d171d3f9ee035212614694a660bbb411a1c7ceb5df76859e156cce627e67",
+  "tamper_report_sha256": "7abfdd87d7651988e637b8109354bd2f894260a73e4bd3bb4263d8bd7fb2d536",
+  "frozen_core_receipt_utc": "20261129T191502.046872Z",
+  "frozen_core_receipt_expected_utc": "20261129T191502.046872Z",
+  "frozen_core_receipt_expected_sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
   "frozen_core_receipt_verified": true,
-  "frozen_core_receipt_sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
-  "frozen_core_live_sources_verified": 483,
-  "frozen_core_becoming_tree_audited": 481,
+  "frozen_core_receipt_sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+  "frozen_core_live_sources_verified": 498,
+  "frozen_core_becoming_tree_audited": 496,
   "frozen_core_legacy_bridges_verified": [
     "becoming/Becoming/FallibleInquiry.lean"
   ],
-  "source_commit": "23a724c7723c2c87f42ddc9deab90c760d963500",
+  "source_commit": "76ba47ed9e684d0cd6483bce7a4306ff44a590ef",
   "scope": "L1-L3-constructive (#26 ConcernEmergence: Core & ScaleConcern strictly 0 authored axioms, Mathlib-isolated compile & kernel import audit; ContinuousPhase and CompositionalOpen strictly L2 with 0 project-L3 direct/transitive imports — Mathlib Analysis transitively includes Mathlib.Analysis.CStarAlgebra.Basic; QuantumConcern & PeriodicTable standard Mathlib axioms)",
   "lean_steps": [
     {
@@ -1718,6 +1721,14 @@
     },
     {
       "module": "Becoming.StrainWorldCore",
+      "seconds": 0.0,
+      "exit": 0,
+      "clean_output": true,
+      "cached": true,
+      "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.LevelsRelated",
       "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
@@ -3030,7 +3041,7 @@
     },
     {
       "module": "ConcernEmergence.Core",
-      "seconds": 1.509,
+      "seconds": 1.826,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": true
@@ -3045,7 +3056,7 @@
     },
     {
       "module": "ConcernEmergence.ScaleConcern",
-      "seconds": 2.796,
+      "seconds": 2.628,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": true
@@ -3236,7 +3247,7 @@
     },
     {
       "module": "ConcernEmergence.ContinuousPhase",
-      "seconds": 32.921,
+      "seconds": 11.771,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
@@ -3251,7 +3262,7 @@
     },
     {
       "module": "ConcernEmergence.CompositionalOpen",
-      "seconds": 13.68,
+      "seconds": 3.617,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
@@ -3426,7 +3437,7 @@
     },
     {
       "module": "ConcernEmergence.QuantumConcern",
-      "seconds": 10.558,
+      "seconds": 14.742,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
@@ -3465,14 +3476,14 @@
     },
     {
       "module": "ConcernEmergence.PeriodicTable",
-      "seconds": 16.737,
+      "seconds": 12.556,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "ConcernEmergence",
-      "seconds": 25.244,
+      "seconds": 9.063,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
@@ -4006,12 +4017,12 @@
           "axioms": []
         },
         {
-          "name": "ConcernEmergence.ConcernTowerLaw",
+          "name": "ConcernEmergence.ConcernTowerKeptNoSummaryWithinB",
           "kind": "def",
           "axioms": []
         },
         {
-          "name": "ConcernEmergence.concernTowerLaw_holds",
+          "name": "ConcernEmergence.concernTowerKeptNoSummaryWithinB_holds",
           "kind": "theorem",
           "axioms": []
         },
@@ -4037,7 +4048,7 @@
           "Init",
           "OpenOntology.Core"
         ],
-        "kernel_transitive_import_count": 2396,
+        "kernel_transitive_import_count": 2397,
         "kernel_mathlib_direct_imports": [],
         "kernel_mathlib_transitive_count": 0,
         "kernel_l3_direct_imports": [],
@@ -4626,7 +4637,7 @@
           "Init",
           "OpenOntology.ScaleCondensation"
         ],
-        "kernel_transitive_import_count": 2398,
+        "kernel_transitive_import_count": 2399,
         "kernel_mathlib_direct_imports": [],
         "kernel_mathlib_transitive_count": 0,
         "kernel_l3_direct_imports": [],
@@ -5610,7 +5621,7 @@
           "UniversalKernel.Base",
           "UniversalKernel.UniversalLaws"
         ],
-        "kernel_transitive_import_count": 5790,
+        "kernel_transitive_import_count": 5791,
         "kernel_mathlib_direct_imports": [
           "Mathlib.Algebra.BigOperators.Field",
           "Mathlib.Analysis.ODE.DiscreteGronwall",
@@ -5825,7 +5836,7 @@
           "Init",
           "OperationalSpace.WillemsDissipative"
         ],
-        "kernel_transitive_import_count": 3388,
+        "kernel_transitive_import_count": 3389,
         "kernel_mathlib_direct_imports": [],
         "kernel_mathlib_transitive_count": 730,
         "kernel_l3_direct_imports": [],
@@ -6149,7 +6160,7 @@
           "ScaleIrreducibility.OperatorBoundary",
           "UniversalKernel"
         ],
-        "kernel_transitive_import_count": 5815,
+        "kernel_transitive_import_count": 5816,
         "kernel_mathlib_direct_imports": [
           "Mathlib.Algebra.Star.Subalgebra",
           "Mathlib.LinearAlgebra.Matrix.Kronecker",
@@ -6410,7 +6421,7 @@
           ]
         },
         {
-          "name": "ConcernEmergence.PeriodicTable.CoupledThreeLayerCoreLaw",
+          "name": "ConcernEmergence.PeriodicTable.NonConstantCondensesAcrossThreeLayers",
           "kind": "def",
           "axioms": [
             "Classical.choice",
@@ -6428,7 +6439,7 @@
           ]
         },
         {
-          "name": "ConcernEmergence.PeriodicTable.coupledThreeLayerCoreLaw_inhabited",
+          "name": "ConcernEmergence.PeriodicTable.nonConstantCondensesAcrossThreeLayers_canonical",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -6455,7 +6466,7 @@
           ]
         },
         {
-          "name": "ConcernEmergence.PeriodicTable.ConcernPhaseRegimeBundleLaw",
+          "name": "ConcernEmergence.PeriodicTable.ConcernPhaseRegimeCells",
           "kind": "def",
           "axioms": [
             "Classical.choice",
@@ -6473,7 +6484,7 @@
           ]
         },
         {
-          "name": "ConcernEmergence.PeriodicTable.concernPhaseRegimeBundleLaw_inhabited",
+          "name": "ConcernEmergence.PeriodicTable.concernPhaseRegimeCells_canonical",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -6700,7 +6711,7 @@
           "ScaleIrreducibility.PeriodicTable",
           "UniversalKernel"
         ],
-        "kernel_transitive_import_count": 5824,
+        "kernel_transitive_import_count": 5825,
         "kernel_mathlib_direct_imports": [],
         "kernel_mathlib_transitive_count": 3106,
         "kernel_l3_direct_imports": [
@@ -6772,7 +6783,7 @@
           "ConcernEmergence.ScaleConcern",
           "Init"
         ],
-        "kernel_transitive_import_count": 5825,
+        "kernel_transitive_import_count": 5826,
         "kernel_mathlib_direct_imports": [],
         "kernel_mathlib_transitive_count": 3106,
         "kernel_l3_direct_imports": [
@@ -6865,8 +6876,8 @@
         "module": "ConcernEmergence.Core",
         "target_decl": "cm1_drop_embed_inj_admits_entity_aliasing",
         "target_line_span": [
-          1992,
-          2017
+          1995,
+          2020
         ],
         "exit": 0,
         "clean_output": true,
@@ -6878,8 +6889,8 @@
         "module": "ConcernEmergence.Core",
         "target_decl": "cm2_drop_entity_reserve_le_admits_relabel_probeB",
         "target_line_span": [
-          1991,
-          2005
+          1994,
+          2008
         ],
         "exit": 0,
         "clean_output": true,
@@ -6891,8 +6902,8 @@
         "module": "ConcernEmergence.Core",
         "target_decl": "anchored_concernHandoff_rejects_entity_aliasing_probe",
         "target_line_span": [
-          1974,
-          1999
+          1977,
+          2002
         ],
         "exit": 0,
         "clean_output": true,
@@ -6904,8 +6915,8 @@
         "module": "ConcernEmergence.Core",
         "target_decl": "anchored_concernHandoff_rejects_relabel_probe",
         "target_line_span": [
-          1974,
-          1999
+          1977,
+          2002
         ],
         "exit": 0,
         "clean_output": true,
@@ -6982,8 +6993,8 @@
         "module": "ConcernEmergence.PeriodicTable",
         "target_decl": "coupled_core_nonzero_obs_probe",
         "target_line_span": [
-          1818,
-          1825
+          1822,
+          1829
         ],
         "exit": 0,
         "clean_output": true,
@@ -6995,8 +7006,8 @@
         "module": "ConcernEmergence.PeriodicTable",
         "target_decl": "coupled_core_nonconst_step_probe",
         "target_line_span": [
-          1818,
-          1824
+          1822,
+          1828
         ],
         "exit": 0,
         "clean_output": true,
@@ -7008,8 +7019,8 @@
         "module": "ConcernEmergence.PeriodicTable",
         "target_decl": "coupled_core_state_indexed_l3_probe",
         "target_line_span": [
-          1818,
-          1823
+          1822,
+          1827
         ],
         "exit": 0,
         "clean_output": true,
@@ -7021,8 +7032,8 @@
         "module": "ConcernEmergence.PeriodicTable",
         "target_decl": "concernEmergence_multi_dim_firewall_probe",
         "target_line_span": [
-          1818,
-          1828
+          1822,
+          1832
         ],
         "exit": 0,
         "clean_output": true,
@@ -7034,8 +7045,8 @@
         "module": "ConcernEmergence.PeriodicTable",
         "target_decl": "concernEmergence_coupled_firewall_of_independent_probe",
         "target_line_span": [
-          1818,
-          1825
+          1822,
+          1829
         ],
         "exit": 0,
         "clean_output": true,
@@ -7073,8 +7084,8 @@
         "module": "ConcernEmergence.PeriodicTable",
         "target_decl": "dualCoreConstructiveRow_decoder_probe",
         "target_line_span": [
-          1818,
-          1824
+          1822,
+          1828
         ],
         "exit": 0,
         "clean_output": true,
@@ -7092,16 +7103,16 @@
         "mode": "append_probe_replace",
         "mutation_summary": "Drop anti-aliasing embed_inj on w1AliasCollapseStage (where all 4 other ConcernPullback obligations hold) inside positive-controlled probe",
         "target_line_span": [
-          1974,
-          1999
+          1977,
+          2002
         ],
         "error_lines": [
-          1993
+          1996
         ],
         "foreign_or_unlocated_errors": [],
         "all_diagnostics_localized": true,
-        "first_error_line": 1993,
-        "first_diagnostic": "Core.lean:1993:23: error: Type mismatch",
+        "first_error_line": 1996,
+        "first_diagnostic": "Core.lean:1996:23: error: Type mismatch",
         "exit": 1,
         "passed": true
       },
@@ -7112,16 +7123,16 @@
         "mode": "append_probe_replace",
         "mutation_summary": "Drop entity_reserve_le on non-vacuous w1RelabelProbeBStage at (4,4) -> (5,4) (where base AdmissibleHandoff succeeds) inside positive-controlled probe",
         "target_line_span": [
-          1974,
-          1997
+          1977,
+          2000
         ],
         "error_lines": [
-          1994
+          1997
         ],
         "foreign_or_unlocated_errors": [],
         "all_diagnostics_localized": true,
-        "first_error_line": 1994,
-        "first_diagnostic": "Core.lean:1994:31: error: Type mismatch",
+        "first_error_line": 1997,
+        "first_diagnostic": "Core.lean:1997:31: error: Type mismatch",
         "exit": 1,
         "passed": true
       },
@@ -7475,18 +7486,18 @@
         "module": "ConcernEmergence.PeriodicTable",
         "target_decl": "coupled_core_nonzero_obs_probe",
         "mode": "append_probe_replace",
-        "mutation_summary": "Set l1MacroConcernObs := fun _ => 0 on CoupledThreeLayerCoreWitness (verifying CoupledThreeLayerCoreLaw kills the 0-observable loophole)",
+        "mutation_summary": "Set l1MacroConcernObs := fun _ => 0 on CoupledThreeLayerCoreWitness (verifying NonConstantCondensesAcrossThreeLayers kills the 0-observable loophole)",
         "target_line_span": [
-          1818,
-          1825
+          1822,
+          1829
         ],
         "error_lines": [
-          1824
+          1828
         ],
         "foreign_or_unlocated_errors": [],
         "all_diagnostics_localized": true,
-        "first_error_line": 1824,
-        "first_diagnostic": "PeriodicTable.lean:1824:2: error: Type mismatch",
+        "first_error_line": 1828,
+        "first_diagnostic": "PeriodicTable.lean:1828:2: error: Type mismatch",
         "exit": 1,
         "passed": true
       },
@@ -7495,18 +7506,18 @@
         "module": "ConcernEmergence.PeriodicTable",
         "target_decl": "coupled_core_nonconst_step_probe",
         "mode": "append_probe_replace",
-        "mutation_summary": "Replace w2ToggleMacroStep with constant fun _ => macroBlockFalse (verifying CoupledThreeLayerCoreLaw rejects constant macro dynamics)",
+        "mutation_summary": "Replace w2ToggleMacroStep with constant fun _ => macroBlockFalse (verifying NonConstantCondensesAcrossThreeLayers rejects constant macro dynamics)",
         "target_line_span": [
-          1818,
-          1824
+          1822,
+          1828
         ],
         "error_lines": [
-          1823
+          1827
         ],
         "foreign_or_unlocated_errors": [],
         "all_diagnostics_localized": true,
-        "first_error_line": 1823,
-        "first_diagnostic": "PeriodicTable.lean:1823:2: error: Type mismatch",
+        "first_error_line": 1827,
+        "first_diagnostic": "PeriodicTable.lean:1827:2: error: Type mismatch",
         "exit": 1,
         "passed": true
       },
@@ -7515,18 +7526,18 @@
         "module": "ConcernEmergence.PeriodicTable",
         "target_decl": "coupled_core_state_indexed_l3_probe",
         "mode": "append_probe_replace",
-        "mutation_summary": "Replace state-indexed l3StateOf with constant fun _ => towerPlusState 2 (verifying CoupledThreeLayerCoreLaw rejects broken L3 state agreement)",
+        "mutation_summary": "Replace state-indexed l3StateOf with constant fun _ => towerPlusState 2 (verifying NonConstantCondensesAcrossThreeLayers rejects broken L3 state agreement)",
         "target_line_span": [
-          1818,
-          1823
+          1822,
+          1827
         ],
         "error_lines": [
-          1822
+          1826
         ],
         "foreign_or_unlocated_errors": [],
         "all_diagnostics_localized": true,
-        "first_error_line": 1822,
-        "first_diagnostic": "PeriodicTable.lean:1822:2: error: Type mismatch",
+        "first_error_line": 1826,
+        "first_diagnostic": "PeriodicTable.lean:1826:2: error: Type mismatch",
         "exit": 1,
         "passed": true
       },
@@ -7537,16 +7548,16 @@
         "mode": "append_probe_replace",
         "mutation_summary": "Drop (hInhab : ∃ w, law w) inside positive-controlled concernEmergence_multi_dim_firewall_probe (0 downstream spill)",
         "target_line_span": [
-          1818,
-          1828
+          1822,
+          1832
         ],
         "error_lines": [
-          1827
+          1831
         ],
         "foreign_or_unlocated_errors": [],
         "all_diagnostics_localized": true,
-        "first_error_line": 1827,
-        "first_diagnostic": "PeriodicTable.lean:1827:56: error: Application type mismatch: The argument",
+        "first_error_line": 1831,
+        "first_diagnostic": "PeriodicTable.lean:1831:56: error: Application type mismatch: The argument",
         "exit": 1,
         "passed": true
       },
@@ -7557,16 +7568,16 @@
         "mode": "append_probe_replace",
         "mutation_summary": "Drop (hInd : EvaluativeIndependence.Independent law) inside positive-controlled concernEmergence_coupled_firewall_of_independent_probe (0 downstream spill)",
         "target_line_span": [
-          1818,
-          1825
+          1822,
+          1829
         ],
         "error_lines": [
-          1824
+          1828
         ],
         "foreign_or_unlocated_errors": [],
         "all_diagnostics_localized": true,
-        "first_error_line": 1824,
-        "first_diagnostic": "PeriodicTable.lean:1824:60: error: Application type mismatch: The argument",
+        "first_error_line": 1828,
+        "first_diagnostic": "PeriodicTable.lean:1828:60: error: Application type mismatch: The argument",
         "exit": 1,
         "passed": true
       },
@@ -7639,16 +7650,16 @@
         "mode": "replace",
         "mutation_summary": "Give the unused fourth stage-2 sector unit mass.",
         "target_line_span": [
-          1657,
-          1670
+          1661,
+          1674
         ],
         "error_lines": [
-          1661
+          1665
         ],
         "foreign_or_unlocated_errors": [],
         "all_diagnostics_localized": true,
-        "first_error_line": 1661,
-        "first_diagnostic": "PeriodicTable.lean:1661:2: error: Tactic `apply` failed: could not unify the conclusion of `@Finset.sum_eq_zero`",
+        "first_error_line": 1665,
+        "first_diagnostic": "PeriodicTable.lean:1665:2: error: Tactic `apply` failed: could not unify the conclusion of `@Finset.sum_eq_zero`",
         "exit": 1,
         "passed": true
       },
@@ -7659,16 +7670,16 @@
         "mode": "replace",
         "mutation_summary": "Remove the identification of FF with FT needed to refute exact trace decoding.",
         "target_line_span": [
-          1709,
-          1720
+          1713,
+          1724
         ],
         "error_lines": [
-          1717
+          1721
         ],
         "foreign_or_unlocated_errors": [],
         "all_diagnostics_localized": true,
-        "first_error_line": 1717,
-        "first_diagnostic": "PeriodicTable.lean:1717:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "first_error_line": 1721,
+        "first_diagnostic": "PeriodicTable.lean:1721:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
         "exit": 1,
         "passed": true
       },
@@ -7719,16 +7730,16 @@
         "mode": "replace",
         "mutation_summary": "Condition the row theorem on affordability of the full micro partition. The proof body still checks. The original consumer can no longer project the decoder using the stated affordability premise alone.",
         "target_line_span": [
-          1818,
-          1824
+          1822,
+          1828
         ],
         "error_lines": [
-          1823
+          1827
         ],
         "foreign_or_unlocated_errors": [],
         "all_diagnostics_localized": true,
-        "first_error_line": 1823,
-        "first_diagnostic": "PeriodicTable.lean:1823:2: error: Invalid projection: Projections cannot be used on functions, and",
+        "first_error_line": 1827,
+        "first_diagnostic": "PeriodicTable.lean:1827:2: error: Invalid projection: Projections cannot be used on functions, and",
         "exit": 1,
         "passed": true
       }
@@ -8815,7 +8826,7 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "ConcernEmergence.PeriodicTable.CoupledThreeLayerCoreLaw": [
+          "ConcernEmergence.PeriodicTable.NonConstantCondensesAcrossThreeLayers": [
             "propext",
             "Classical.choice",
             "Quot.sound"
@@ -8825,7 +8836,7 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "ConcernEmergence.PeriodicTable.coupledThreeLayerCoreLaw_inhabited": [
+          "ConcernEmergence.PeriodicTable.nonConstantCondensesAcrossThreeLayers_canonical": [
             "propext",
             "Classical.choice",
             "Quot.sound"
@@ -8840,7 +8851,7 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "ConcernEmergence.PeriodicTable.ConcernPhaseRegimeBundleLaw": [
+          "ConcernEmergence.PeriodicTable.ConcernPhaseRegimeCells": [
             "propext",
             "Classical.choice",
             "Quot.sound"
@@ -8850,7 +8861,7 @@
             "Classical.choice",
             "Quot.sound"
           ],
-          "ConcernEmergence.PeriodicTable.concernPhaseRegimeBundleLaw_inhabited": [
+          "ConcernEmergence.PeriodicTable.concernPhaseRegimeCells_canonical": [
             "propext",
             "Classical.choice",
             "Quot.sound"
@@ -9043,39 +9054,39 @@
       }
     }
   },
-  "elapsed_seconds": 407.527,
+  "elapsed_seconds": 246.451,
   "artifact_sha256": {
     "ConcernEmergence.CompositionalOpen.lean": "986602b32d6cbdfd6d1c7f8a8424724ce72032f8cf691312a726133b2e8ec9ab",
     "ConcernEmergence.CompositionalOpen.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ConcernEmergence.ContinuousPhase.lean": "93ed9804a311b1b926a015f6a9b72a6a6cf140db34a2eb02eaaa53f0a3d38691",
     "ConcernEmergence.ContinuousPhase.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "ConcernEmergence.Core.lean": "edd0d2f9489923bcc659aed2534f37ffe0356e1a6766ab4f2010800bd75b83e9",
+    "ConcernEmergence.Core.lean": "0fb213c1577efe1fedbb3a272ae915e1a1121522e3d6b56cd74c477795970838",
     "ConcernEmergence.Core.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "ConcernEmergence.PeriodicTable.lean": "b17ce13d1ca2b683434dff1fca6a9673a12b289989c8282793df23c69489f2a0",
+    "ConcernEmergence.PeriodicTable.lean": "835ebffbc88fdd4ace3f98d5f3bcc10914da3479fa17cd77c4bf2720f80dd27f",
     "ConcernEmergence.PeriodicTable.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ConcernEmergence.QuantumConcern.lean": "857e2ffc56d0d3c15b494bdd72f43fff9cb32e2b2c5a60dfd4873e97b4f46e81",
     "ConcernEmergence.QuantumConcern.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "ConcernEmergence.ScaleConcern.lean": "be6b1ee641e06d2698fac42769efc8a5a03d0e6b0e20b462cf24104376c68e11",
+    "ConcernEmergence.ScaleConcern.lean": "e60e290ba59cf38aa9e52e5a34cc9faa482bc53d84a15e8b1397ad9be24b611a",
     "ConcernEmergence.ScaleConcern.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "ConcernEmergence.lean": "2bede88a8e5dd8c0da3f70fef81c69ec8c70697a5338086628f61daab0d778dc",
+    "ConcernEmergence.lean": "7883b157f92cceb63b2cfd5d587a21448577d053f2b84131f5ea95648fc8cc20",
     "ConcernEmergence.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ConcernEmergenceAudit.lean": "69aa31050be65253fa59aaa1aa6840c0873c0e817442a5041fb82c3a21767f85",
-    "ConcernEmergenceAudit.log": "a2463810f1a3ba04b299287dc02b4d2c9e101946355ac6b356b0f82095cf0b84",
+    "ConcernEmergenceAudit.log": "2783a7f393409e61fc9fabbf7c4a5c572132ef20d127e33db1356c14297e80b0",
     "ConcernEmergenceCompositionalOpenAudit.lean": "d1d83b3720cf4400dc89e95fda9a8656e99efaf80215cdf3cc6cf3887a0f8dde",
-    "ConcernEmergenceCompositionalOpenAudit.log": "ae2e2a976e8403bdc5747b94f701065ef786d60006a250b2cc2dd878e59db9c6",
+    "ConcernEmergenceCompositionalOpenAudit.log": "e6ebcfa8a28ebf84710cf7f893e588a9b5bbe260fe013764c10d82ee40386898",
     "ConcernEmergenceContinuousPhaseAudit.lean": "972b56ef262252c483c97d097b56bb86183b6b1639bd1ff8b59b0a6f797d0880",
-    "ConcernEmergenceContinuousPhaseAudit.log": "ad3b4771f433f2435b29a85f418f09e840022386bfda73a42a6c10743dc84a72",
+    "ConcernEmergenceContinuousPhaseAudit.log": "b7b3c1ea9fdb973ec4ae46a9d8c8a28c6893781c775bbb2ef618d206f8b89ea0",
     "ConcernEmergenceCoreAudit.lean": "c922763d5774c1b5add30f4267ae6cf6e86fb27223c2b1720dd9f0df88e2178d",
-    "ConcernEmergenceCoreAudit.log": "f667d6f456f183a734b6056d285e7fbf75c1e608fc604db4f194148a93e0bcad",
+    "ConcernEmergenceCoreAudit.log": "02e6add102bac7dbcebd7500ed8fd4360e67ea291e3841846b507e8603cefae4",
     "ConcernEmergencePeriodicTableAudit.lean": "55263e3181cb1cd919a3493abceafb42fb0daa137418eec324e1bb23a3ea80a5",
-    "ConcernEmergencePeriodicTableAudit.log": "25cb8f44e340e56f40f6665ae3b6f3168413d0a95ce82dbd0588dec0e060f81f",
+    "ConcernEmergencePeriodicTableAudit.log": "9e8ba4211059dcadbb6f0fa30cbee3fc5ecddb5a08868f79477e360cf436b34e",
     "ConcernEmergenceQuantumConcernAudit.lean": "90d730f283487fb13998168903f816b1bb1b740a097c97eacde7d45cec6a64b3",
-    "ConcernEmergenceQuantumConcernAudit.log": "85e61059e3c8a489a359e14f01d1899ecb04d346423a4c0d76ae76f28f55fa2e",
+    "ConcernEmergenceQuantumConcernAudit.log": "8fb4344f065bce9cefc4fae72704eaa2f2824284c1034e25b0db9b9f174b1fdb",
     "ConcernEmergenceScaleConcernAudit.lean": "f5384fc0f29df0a1d06218f1fece91f10bd903a1bb70a1b9343ee4557ce513ff",
-    "ConcernEmergenceScaleConcernAudit.log": "d9308f8df2b7c0629c2809c0661f1d2ed57fec649b0a6d6bbb5f531c11edcf35",
-    "check_concern_emergence.py": "a3327596e4e332ffe081d425d36f019ed45b8a9f3d93904c17ffa9e0b876d140",
-    "tamper-report.json": "f1356682bfdc9ab45ebf5f5052c0f94071fb8bdc944a0ad1ba78efa87ca8f063",
-    "test_concern_emergence_tampers.py": "90b77eeec708ba60e45a365bd62749c8779ae828373a13aece630889ea2deca7",
+    "ConcernEmergenceScaleConcernAudit.log": "4ec094aec9da3333621ab649174ce7ca45a68e791ce1d01b5966fa1b595070b0",
+    "check_concern_emergence.py": "6fd121cfb507233fd33c6fcf9bf3d26b964568e531bdc99eb505e93a34565206",
+    "tamper-report.json": "7abfdd87d7651988e637b8109354bd2f894260a73e4bd3bb4263d8bd7fb2d536",
+    "test_concern_emergence_tampers.py": "ddf9d171d3f9ee035212614694a660bbb411a1c7ceb5df76859e156cce627e67",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

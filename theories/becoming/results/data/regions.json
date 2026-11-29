@@ -326,6 +326,11 @@
       "base": "general",
       "note": "RuleCapture: loop locks share and rule"
     },
+    "a-rule-read-with-or-against-its-share": {
+      "region": "life",
+      "base": "general",
+      "note": "SelectionHorizon: read with the share a strict lock leaves the others below every bound; read against it both kinds keep a share exactly when the reading gaps are bounded"
+    },
     "causal-models-as-processes": {
       "region": "knowing",
       "base": "frame",
@@ -1891,6 +1896,11 @@
       "base": "old-base",
       "note": "GroupEnding"
     },
+    "the-verdict-on-a-kind-at-the-horizon-and-in-the-system": {
+      "region": "life",
+      "base": "old-base",
+      "note": "SelectionHorizon: the drawers' selected rise ends their condition by a computed bound; the whole then selects against drawing where the holders' condition is their own, and every group ends where it is shared"
+    },
     "selection-right-exactly-where-read": {
       "region": "knowing",
       "base": "general",
@@ -3109,7 +3119,7 @@
     "concern-emergence-and-open-ontology-phases": {
       "region": "knowing",
       "base": "periphery",
-      "note": "ConcernEmergence (#26): 66 L1 0-authored-axiom thms for anti-aliasing/anti-relabel ConcernPullback, harm-aware Moore condensation & dom4 uniqueness, L2 replicator/bistable/discount phase transitions & 1/8 leakage sharpness, native L3 QuantumConcernStage, zero-free-parameter CoupledThreeLayerCoreLaw, and 4-dim firewall"
+      "note": "ConcernEmergence (#26): 66 L1 0-authored-axiom thms for anti-aliasing/anti-relabel ConcernPullback, harm-aware Moore condensation & dom4 uniqueness, L2 replicator/bistable/discount phase transitions & 1/8 leakage sharpness, native L3 QuantumConcernStage, zero-free-parameter NonConstantCondensesAcrossThreeLayers, and 4-dim firewall"
     },
     "a-selection-read-from-its-share-closed-over-its-reserve": {
       "region": "map",
@@ -3150,6 +3160,76 @@
       "region": "map",
       "base": "frame",
       "note": "observed control: strict inside the control kernel; common response as the whole-carrier case"
+    },
+    "unread-mass-and-singletons": {
+      "region": "knowing",
+      "base": "general",
+      "note": "The mean weight of unread lumps equals the worst fitting error in the full Boolean lumped class and the expected singleton count on one more draw divided by its length."
+    },
+    "survival-under-independent-draws": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "One fitting rule survives independent draws with its agreement share raised to the sample size. Copying one draw preserves each marginal and removes the decay."
+    },
+    "batch-and-online-shattering": {
+      "region": "knowing",
+      "base": "general",
+      "note": "A realizable majority vote halves the surviving class at each mistake. The Boolean cube attains the bound and gives a batch lower bound on the same class."
+    },
+    "private-draws-and-diagonal-regret": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Full-information exponential weights bound mixed and expected private-draw regret against each expert, including on a deterministic predictor’s diagonal."
+    },
+    "support-and-posterior-concentration": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Positive-prior rivals with separating observation laws lose posterior weight in probability at an affinity-power rate under independent draws."
+    },
+    "linear-updates-preserve-orthogonal-scores": {
+      "region": "significance",
+      "base": "periphery",
+      "note": "Feature-span updates preserve orthogonal scores. Shared prediction-based updates retain the initial query gap, with a sharp residual-norm bound."
+    },
+    "mean-and-typical-growth-on-a-course": {
+      "region": "knowing",
+      "base": "general",
+      "note": "multiplied stakes: the mean against the typical course; Kelly and bet-hedging (row WD1, 03)"
+    },
+    "odd-jury-error": {
+      "region": "collective",
+      "base": "general",
+      "note": "an odd jury of independent judges; copies keep one report's share (row WD2, 05)"
+    },
+    "arrow-aggregation": {
+      "region": "collective",
+      "base": "general",
+      "note": "Arrow's theorem on decidable weak orders, with its walls (row WD2b, 05)"
+    },
+    "when-success-spends-its-reserve": {
+      "region": "map",
+      "base": "general",
+      "note": "a funded rise turns and empties what it does not read; release and return; falling against rising (row WD3, 02)"
+    },
+    "stopping-at-a-peak-of-intake": {
+      "region": "map",
+      "base": "general",
+      "note": "past a peak a rising proxy lowers the condition; the prospective stop; one interval of beneficial doses (row WD4, 02)"
+    },
+    "mutual-giving-after-a-breach": {
+      "region": "collective",
+      "base": "general",
+      "note": "forgiveness with a weight: mutual giving returns with a floor share from every start (row WD5, 05)"
+    },
+    "best-skill-under-independent-copying": {
+      "region": "life",
+      "base": "general",
+      "note": "the best of a cohort after one handoff; the first size that rises (row WD6, 04)"
+    },
+    "levels-kept-related-off-what-a-difference-reaches": {
+      "region": "knowing",
+      "base": "general",
+      "note": "two runs kept related off what a difference reaches (row AU); four inductions of Testing, TimedResponse, Observation and Thresholds as cases"
     }
   },
   "modules": {
@@ -4142,6 +4222,11 @@
       "region": "map",
       "base": "old-base",
       "note": "where level couples into formation (OB1)"
+    },
+    "Becoming.LevelsRelated": {
+      "region": "knowing",
+      "base": "general",
+      "note": "related_until on processes; Flow.levels_related_until on flows; the four alike-off-reach laws as cases"
     },
     "Becoming.Lexical": {
       "region": "significance",
@@ -5668,6 +5753,96 @@
       "region": "map",
       "base": "general",
       "note": "the three-pillar alignment spine with LockedReserve as a fourth pillar on the same shared substrate; the shared warning still assumed"
+    },
+    "Becoming.SurvivingDraws": {
+      "region": "knowing",
+      "base": "general",
+      "note": "One fitting rule survives independent draws with its agreement share raised to the sample size. Copying one draw preserves each marginal and removes the decay."
+    },
+    "Becoming.UnseenOnAverage": {
+      "region": "knowing",
+      "base": "general",
+      "note": "Product weights on a context and an unread fair bit give every total guess half the mass in misses, including guesses with independent private coins."
+    },
+    "Becoming.FreeMass": {
+      "region": "knowing",
+      "base": "general",
+      "note": "The mean weight of unread lumps equals the worst fitting error in the full Boolean lumped class and the expected singleton count on one more draw divided by its length."
+    },
+    "Becoming.SeekingOffSupport": {
+      "region": "knowing",
+      "base": "general",
+      "note": "For adaptive questions answered only on the source support, positive likelihood on a possible record is equivalent to fitting every label."
+    },
+    "Becoming.VotedElimination": {
+      "region": "knowing",
+      "base": "general",
+      "note": "A realizable majority vote halves the surviving class at each mistake. The Boolean cube attains the bound and gives a batch lower bound on the same class."
+    },
+    "ProbabilisticLearning.Agnostic": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Finite-class uniform deviation and excess risk of empirical minimizers for independent bounded losses, with a copied-draw counterexample."
+    },
+    "ProbabilisticLearning.UpdatesKeepFree": {
+      "region": "significance",
+      "base": "periphery",
+      "note": "Feature-span updates preserve orthogonal scores. Shared prediction-based updates retain the initial query gap, with a sharp residual-norm bound."
+    },
+    "ProbabilisticLearning.Hedge": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Full-information exponential weights bound mixed and expected private-draw regret against each expert, including on a deterministic predictor’s diagonal."
+    },
+    "ProbabilisticLearning.PosteriorConcentration": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Positive-prior rivals with separating observation laws lose posterior weight in probability at an affinity-power rate under independent draws."
+    },
+    "Becoming.RuinAndTime": {
+      "region": "knowing",
+      "base": "general",
+      "note": "multiplied stakes: the mean against the typical course; Kelly and bet-hedging (row WD1, 03)"
+    },
+    "Becoming.JudgingTogether": {
+      "region": "collective",
+      "base": "general",
+      "note": "an odd jury of independent judges; copies keep one report's share (row WD2, 05)"
+    },
+    "Becoming.ArrowAggregation": {
+      "region": "collective",
+      "base": "general",
+      "note": "Arrow's theorem on decidable weak orders, with its walls (row WD2b, 05)"
+    },
+    "Becoming.Reversal": {
+      "region": "map",
+      "base": "general",
+      "note": "a funded rise turns and empties what it does not read; release and return; falling against rising (row WD3, 02)"
+    },
+    "Becoming.Measure": {
+      "region": "map",
+      "base": "general",
+      "note": "past a peak a rising proxy lowers the condition; the prospective stop; one interval of beneficial doses (row WD4, 02)"
+    },
+    "Becoming.PairForgiveness": {
+      "region": "collective",
+      "base": "general",
+      "note": "forgiveness with a weight: mutual giving returns with a floor share from every start (row WD5, 05)"
+    },
+    "Becoming.PassingOn": {
+      "region": "life",
+      "base": "general",
+      "note": "the best of a cohort after one handoff; the first size that rises (row WD6, 04)"
+    },
+    "Becoming.Soundness": {
+      "region": "significance",
+      "base": "general",
+      "note": "LG: soundness, a standard and what it is for: through a reading and its greatest fixed point, self-endorsement through a view, re-revisable by those it acts on"
+    },
+    "Becoming.SelectionHorizon": {
+      "region": "life",
+      "base": "general",
+      "note": "row EV17: on counts a strict rule read with or against its share (the lock, the band, Markov's principle); on the World the drawers' selected rise ends its condition by a computed bound (04 §5, §6)"
     }
   }
 }

@@ -1,0 +1,76 @@
+import Becoming.EventualWidening
+import Becoming.RecordExtension
+
+/-! # What a finite stretch tells of keeping widening
+
+The web and continuation are fixed. The observations are the levels at each step,
+and the process admits every sequence of levels.
+-/
+
+namespace Becoming.Web
+
+variable {F C : Type} {W : Web F C} {R : Nat → F → F → Prop}
+variable {l m : Nat → C → Nat}
+
+/-- From some step onward the course keeps its admissions along the continuation
+and opens again after every step. -/
+def KeepsWideningOnTail (W : Web F C) (R : Nat → F → F → Prop) (l : Nat → C → Nat) : Prop :=
+  ∃ T, W.KeepsWidening R l T
+
+/-- Courses with the same levels from some step onward inherit each other's
+widening from some step, for the same web and continuation. -/
+theorem KeepsWideningOnTail.of_agree {h : Nat} (agree : ∀ t, h ≤ t → l t = m t)
+    (keeps : W.KeepsWideningOnTail R l) : W.KeepsWideningOnTail R m := by
+  obtain ⟨T, keeps⟩ := keeps
+  let B := T + h
+  have kept := keeps.later (Nat.le_add_right T h)
+  have same {s : Nat} (after : B ≤ s) (f : F) :
+      W.Admits (l s) s f ↔ W.Admits (m s) s f :=
+    have eqv := agree s (Nat.le_trans (Nat.le_add_left h T) after)
+    ⟨Eq.subst (motive := fun v => W.Admits v s f) eqv,
+     Eq.subst (motive := fun v => W.Admits v s f) eqv.symm⟩
+  refine ⟨B, ?_, ?_⟩
+  · intro s u after later f admitted
+    obtain ⟨g, link, held⟩ := kept.1 s u after later f ((same after f).mpr admitted)
+    exact ⟨g, link, (same (Nat.le_trans after later) g).mp held⟩
+  · intro s after
+    obtain ⟨u, later, g, admitted, fresh⟩ := kept.2 s after
+    exact ⟨u, later, g, (same (Nat.le_trans after later) g).mp admitted,
+      fun f link held => fresh f link ((same after f).mpr held)⟩
+
+/-- Any finite record of levels extends to a course whose widening status
+equals that of any specified level path. -/
+theorem widening_after_record (r : Run (Sequences.process (C → Nat))) (h : Nat)
+    (m : Nat → C → Nat) :
+    ∃ q, r.AgreeUpTo h q ∧ (W.KeepsWideningOnTail R q.act ↔ W.KeepsWideningOnTail R m) := by
+  have dense := Sequences.dense_of_tail
+    (P := fun s => W.KeepsWideningOnTail R s ↔ W.KeepsWideningOnTail R m) m
+    (fun {h _} same =>
+      ⟨fun keeps => keeps.of_agree (h := h) (fun t after => (same t after).symm),
+       fun keeps => keeps.of_agree same⟩)
+  obtain ⟨q, same, agree⟩ := dense r h
+  exact ⟨q, agree, same⟩
+
+/-- On all sequences of levels a finite stretch of a run verifies keeping
+widening exactly when every course keeps widening. A stretch verifies failure
+exactly when every course fails. -/
+theorem widening_record_iff (r : Run (Sequences.process (C → Nat))) :
+    (Verified (fun q => W.KeepsWideningOnTail R q.act) r ↔ ∀ m, W.KeepsWideningOnTail R m) ∧
+    (Verified (fun q => ¬ W.KeepsWideningOnTail R q.act) r ↔ ∀ m, ¬ W.KeepsWideningOnTail R m) :=
+  ⟨⟨fun ⟨h, cert⟩ m => match widening_after_record (W := W) (R := R) r h m with
+      | ⟨q, agree, same⟩ => same.mp (cert q agree),
+    fun all => ⟨0, fun q _ => all q.act⟩⟩,
+   ⟨fun ⟨h, cert⟩ m => match widening_after_record (W := W) (R := R) r h m with
+      | ⟨q, agree, same⟩ => fun keeps => cert q agree (same.mpr keeps),
+    fun none_ => ⟨0, fun q _ => none_ q.act⟩⟩⟩
+
+/-- Given one course keeping widening from some step and another for which this
+fails, keeping widening from some step is neither verifiable nor refutable on
+the process of all level sequences. -/
+theorem widening_neither (keeps : W.KeepsWideningOnTail R l) (stops : ¬ W.KeepsWideningOnTail R m) :
+    ¬ Verifiable (fun r : Run (Sequences.process (C → Nat)) => W.KeepsWideningOnTail R r.act) ∧
+    ¬ Refutable (fun r : Run (Sequences.process (C → Nat)) => W.KeepsWideningOnTail R r.act) :=
+  (Sequences.neither_of_tail (P := W.KeepsWideningOnTail R)
+    (fun same => KeepsWideningOnTail.of_agree same) keeps stops).2
+
+end Becoming.Web

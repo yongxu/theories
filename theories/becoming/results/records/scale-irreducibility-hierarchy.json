@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T15:02:32+00:00",
+  "reviewed_at_utc": "2026-11-29T19:17:16+00:00",
   "statement": {
     "en": "Exact interfaces distinguish every required drain profile. Above depth one, crossed contexts defeat a universal ranking. A reserve surplus and controlled loss under coarse observation can lift a viable interface to the next scale."
   },
@@ -20,7 +20,7 @@
         "Becoming.ScaleIrreducibility.catalytic_flow_zero_depth_supply_bound",
         "Becoming.ScaleIrreducibility.dissipation_depth_ceiling",
         "Becoming.ScaleIrreducibility.monotone_scalar_collapse",
-        "Becoming.ScaleIrreducibility.scaleLiftHierarchyLaw_holds"
+        "Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
       ]
     },
     {
@@ -227,12 +227,12 @@
         "Becoming.ScaleIrreducibility.monotone_scalar_collapse",
         "Becoming.ScaleIrreducibility.conservative_mfold_clone_impossible",
         "Becoming.ScaleIrreducibility.conservative_mfold_route_inhabited",
-        "Becoming.ScaleIrreducibility.scaleLiftHierarchyLaw_holds",
+        "Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds",
         "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails",
         "Becoming.ScaleIrreducibility.additive_drain_breaches_pos",
         "Becoming.ScaleIrreducibility.additive_drain_breaches_pos_witness"
       ],
-      "sha256": "bf5b331979c56410a3e7ca39bce5fd7b881a73c6de7f8b8f85b413a32cdf1492"
+      "sha256": "69a58cc2bb9b444e568dcb183bb0a28bc4baae6e12946dadf3eb2062abd6656d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
@@ -268,7 +268,7 @@
       "declarations": [
         "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"
       ],
-      "sha256": "2e022621110c0b5f7389cebc18292df91e6ffe71066623a13354a0e704578878"
+      "sha256": "ba9cdca4a1a3427be8c139c0229696a2cdd9f57446aae5e1e9a681a4044bf0b5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/LearnedInterface.lean",
@@ -286,7 +286,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "a5a6dc9c8230e81f40048200b903929eff067fc8bf9e5406ed664bf3b0e25190"
+      "sha256": "2495303f597ccedea3f0dc1859eefb517b8f53989d0675c37395179f9372ed22"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",
@@ -335,6 +335,9 @@
     },
     {
       "en": "29 November 2026. The lab's retelling was corrected to its README's correction of that day: H1 and H2 were infeasible for every arm by construction, so their failure tests no lift or interface mechanism and no longer reads as matching dissipation_depth_ceiling, and H3's 1.000 against 0.000 follows from arm constants that differ in more than the pooling rule, so it no longer reads as a supported pooling rescue. The lab README is added as a hashed reference. Declarations, source hashes and proof bindings are unchanged."
+    },
+    {
+      "en": "30 November 2026 (train TR-30N, row NP): the declarations renamed by row NP at what they state, statements and proofs unchanged, are named here by their new names: `scaleLiftHierarchyLaw_holds` → `alikeWithinDepthSeparatedAtNext_holds`. AI-written."
     }
   ]
 }

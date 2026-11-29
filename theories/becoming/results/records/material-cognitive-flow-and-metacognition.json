@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-29T15:02:32+00:00",
+  "reviewed_at_utc": "2026-11-29T19:17:16+00:00",
   "statement": {
     "en": "Across L1 (zero axioms), L2 (FEP/CF2/plasticity/horizon), and L3 (Type I subalgebras), inhibitory hold buys probe steps to avoid mismatch debit, reserve and attentional schedule couple bidirectionally, and parametric OrderedScale laws span L1-L3."
   },
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "en": "Meta-cognition, 1-step, k-step delayed-trajectory, and relational feature synthesis, and evaluative firewall in L1 (GenerativeViability.CognitiveFlow, zero axioms): chasing complete self-transparency along Diagonal.unfolding_open under positive per-level draw exceeds every finite ceiling R_max whereas interior sweet-spot partitions stay viable (metacognitive_diagonal_tower_breaches_cone); a self-sealing meta-partition refined by the object partition (Refines xs O_obj O_meta) yields zero headroom gain, strictly raises total burden for positive overhead, and satisfies not OpenedCorrection.OpensAlong (self_sealing_metacog_worsens_burden_and_opens_nothing); post-step reserve divergence triggers splitBy (flow_tension_metacog_births_concept_and_opens_correction); with zero external probe bank, synthesizeResidualProbe forms 1-step behavioral concepts (endogenous_residual_synthesis_splits_without_probe_bank), synthesizeTrajectoryProbe forms multi-step k-horizon trajectory signatures resolving delayed traps where 1-step residuals stay blind within lookahead-headroom bounds (multi_step_trajectory_synthesis_resolves_delayed_trap), and synthesizeInteractionProbe binds primitive cues to escape the 1-probe XOR stall and open OpensAlong (interaction_synthesis_escapes_xor_stall_and_opens_correction); and inhabited GenuineCognitiveFlowLaw admits bounded rivals and never entails Unrestricted, NonWindowMyopic, BothSupported preference, or stochastic risk attitude (genuineCognitiveFlowLaw_inhabited, cognitiveFlow_evaluative_firewall).",
+      "en": "Meta-cognition, 1-step, k-step delayed-trajectory, and relational feature synthesis, and evaluative firewall in L1 (GenerativeViability.CognitiveFlow, zero axioms): chasing complete self-transparency along Diagonal.unfolding_open under positive per-level draw exceeds every finite ceiling R_max whereas interior sweet-spot partitions stay viable (metacognitive_diagonal_tower_breaches_cone); a self-sealing meta-partition refined by the object partition (Refines xs O_obj O_meta) yields zero headroom gain, strictly raises total burden for positive overhead, and satisfies not OpenedCorrection.OpensAlong (self_sealing_metacog_worsens_burden_and_opens_nothing); post-step reserve divergence triggers splitBy (flow_tension_metacog_births_concept_and_opens_correction); with zero external probe bank, synthesizeResidualProbe forms 1-step behavioral concepts (endogenous_residual_synthesis_splits_without_probe_bank), synthesizeTrajectoryProbe forms multi-step k-horizon trajectory signatures resolving delayed traps where 1-step residuals stay blind within lookahead-headroom bounds (multi_step_trajectory_synthesis_resolves_delayed_trap), and synthesizeInteractionProbe binds primitive cues to escape the 1-probe XOR stall and open OpensAlong (interaction_synthesis_escapes_xor_stall_and_opens_correction); and inhabited HoldKeepsFloorSteerFalls admits bounded rivals and never entails Unrestricted, NonWindowMyopic, BothSupported preference, or stochastic risk attitude (holdKeepsFloorSteerFalls_witness, cognitiveFlow_evaluative_firewall).",
       "declarations": [
         "GenerativeViability.metacognitive_diagonal_tower_breaches_cone",
         "GenerativeViability.self_sealing_metacog_worsens_burden_and_opens_nothing",
@@ -49,7 +49,7 @@
         "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
         "GenerativeViability.multi_step_trajectory_synthesis_resolves_delayed_trap",
         "GenerativeViability.interaction_synthesis_escapes_xor_stall_and_opens_correction",
-        "GenerativeViability.genuineCognitiveFlowLaw_inhabited",
+        "GenerativeViability.holdKeepsFloorSteerFalls_witness",
         "GenerativeViability.cognitiveFlow_evaluative_firewall"
       ]
     },
@@ -191,7 +191,7 @@
       "id": "evaluative-independence-universal",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Instantiates Becoming.EvaluativeIndependence (nonWindowMyopic_not_entails, bothSupported_preference_not_entails, risk_attitude_not_entails_both) on GenuineCognitiveFlowLaw."
+        "en": "Instantiates Becoming.EvaluativeIndependence (nonWindowMyopic_not_entails, bothSupported_preference_not_entails, risk_attitude_not_entails_both) on HoldKeepsFloorSteerFalls."
       }
     },
     {
@@ -239,7 +239,7 @@
         "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
         "GenerativeViability.multi_step_trajectory_synthesis_resolves_delayed_trap",
         "GenerativeViability.interaction_synthesis_escapes_xor_stall_and_opens_correction",
-        "GenerativeViability.genuineCognitiveFlowLaw_inhabited",
+        "GenerativeViability.holdKeepsFloorSteerFalls_witness",
         "GenerativeViability.cognitiveFlow_evaluative_firewall",
         "GenerativeViability.offline_imagination_safe_transfer",
         "GenerativeViability.modelResidualMismatch_sound",
@@ -255,7 +255,7 @@
         "GenerativeViability.nat_ecology_via_ordered_spec",
         "GenerativeViability.nat_flow_via_ordered_spec"
       ],
-      "sha256": "cdfa3bc1935645206630aac15ce9ac0e710d709e0cdbac1accc7dab4ebdb0de2"
+      "sha256": "20f9b4813da98a49ac467a5264e95f59bf62c2329f20d33d1ae52f4a0dbaa43b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CognitiveBridges.lean",
@@ -274,7 +274,7 @@
         "GenerativeViability.cf2_precision_agility_tradeoff_l2",
         "GenerativeViability.cf2_calibration_iff_alignment"
       ],
-      "sha256": "3f70461bca640d7066f318f2728fa97b6ecdfffe5cdc0fa73100cd2fc5c3a8ba"
+      "sha256": "a075c13dfebf1bd4c713307a05899f49b0adba4c2eb15e80c340eb23c34eef2a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/check_generative_viability.py",
@@ -284,7 +284,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py",
       "role": "provenance",
-      "sha256": "12b3364e63f89973d48200e4abc2ccc389ea470fb40d3d3b57797e245ea84aba"
+      "sha256": "6040425ffdb0151a8704c571df96fb261cf7a076ae2fd25df26968b1750e97fe"
     },
     {
       "path": "experiments/cognitive-flow-lab/run_cognitive_flow_lab.py",
@@ -309,7 +309,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "role": "receipt",
-      "sha256": "283c3a8ce41acbfe4aa526536c8718a1f983a62b45107907c5c5dc8da60bd290",
+      "sha256": "64cf437c19e1411666029347243b070102563e9723b6db2db098dad5712ef466",
       "declarations": []
     }
   ],
@@ -344,6 +344,9 @@
     },
     {
       "en": "29 November 2026. The cognitive-flow-lab is now described as an executable restatement of the Lean witnesses, landed with the proofs, with no freeze file and with require() checks that stop the run unless each outcome meets its expected value or bound, so not a pre-registered or held-out test; the does_not_show item and the lab page's first lines were corrected. Declarations, Lean source hashes and proof bindings are unchanged."
+    },
+    {
+      "en": "30 November 2026 (train TR-30N, row NP): the declarations renamed by row NP at what they state, statements and proofs unchanged, are named here by their new names: `GenuineCognitiveFlowLaw` → `HoldKeepsFloorSteerFalls`, `genuineCognitiveFlowLaw_inhabited` → `holdKeepsFloorSteerFalls_witness`. AI-written."
     }
   ]
 }

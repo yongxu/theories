@@ -1,0 +1,22 @@
+{
+  "tree": "/Users/ren/theories/tmp/deeper-themes-2026-11-29/opens/K/fit",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/fit-1b06a7a7101cae12",
+  "modules": 124,
+  "ran": [
+    "Becoming.FormedKindsFit",
+    "BecomingFormedKindsFitAxiomAudit"
+  ],
+  "reused": 123,
+  "unclean": [],
+  "audits": {
+    "Becoming.FormedKindsFit": {
+      "theorems": 1,
+      "declarations": 1,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.FormedKindsFit": 3.298,
+    "BecomingFormedKindsFitAxiomAudit": 0.384
+  }
+}

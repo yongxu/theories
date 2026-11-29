@@ -111,7 +111,7 @@ Price's equation (Price 1970) and Fisher's fundamental theorem in its exact case
 - related, not a proved adapter: [the-breeding-value](the-breeding-value.md). There the counted covariance is linear in the amount under a common shift; here a common shift of offspring numbers rests on the same excess identity and leaves the term unchanged.
 - related, not a proved adapter: [only-the-order-of-change-shows](only-the-order-of-change-shows.md). Becoming.excess_add_right: the identity both rest on, stated once.
 
-**Used by:** [ending-laws-as-regimes-on-a-lineage](ending-laws-as-regimes-on-a-lineage.md)
+**Used by:** [ending-laws-as-regimes-on-a-lineage](ending-laws-as-regimes-on-a-lineage.md) · [the-verdict-on-a-kind-at-the-horizon-and-in-the-system](the-verdict-on-a-kind-at-the-horizon-and-in-the-system.md)
 
 <a id="sources--来源"></a>
 ### Sources

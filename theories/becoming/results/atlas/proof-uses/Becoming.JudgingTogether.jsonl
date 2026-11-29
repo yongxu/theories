@@ -1,0 +1,20 @@
+{"name": "Becoming.JudgingTogether.binom_pos", "uses": ["Becoming.Loops.binom_zero"]}
+{"name": "Becoming.JudgingTogether.competence_and_tie_walls", "uses": []}
+{"name": "Becoming.JudgingTogether.copied_acts", "uses": ["Becoming.GrammarLaws.replicate_succ_append"]}
+{"name": "Becoming.JudgingTogether.copy_share", "uses": ["Becoming.ConditionalWeights.mass_congr", "Becoming.JudgingTogether.copied_acts", "Becoming.JudgingTogether.maj_copies"]}
+{"name": "Becoming.JudgingTogether.fair_stays_half", "uses": ["Becoming.JudgingTogether.jury_step", "Becoming.Naturals.pow_add", "Becoming.Naturals.two_mul", "Becoming.mul_turn"]}
+{"name": "Becoming.JudgingTogether.jury_balance", "uses": ["Becoming.JudgingTogether.tail_cut", "Becoming.JudgingTogether.tail_step", "Becoming.Naturals.mul_pow_eq", "Becoming.Naturals.two_mul", "Becoming.add_mul_split", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.JudgingTogether.jury_improves", "uses": ["Becoming.JudgingTogether.binom_pos", "Becoming.JudgingTogether.jury_step", "Becoming.Naturals.two_mul", "Becoming.SupportGated.sub_pos_of_lt"]}
+{"name": "Becoming.JudgingTogether.jury_share", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.ConditionalWeights.whole_typical", "Becoming.Typicality.mem_courses_iff", "Becoming.Typicality.total_congr_mem"]}
+{"name": "Becoming.JudgingTogether.jury_step", "uses": ["Becoming.JudgingTogether.jury_balance", "Becoming.add_right_cancel", "Becoming.add_sub_of_le"]}
+{"name": "Becoming.JudgingTogether.jury_tail", "uses": ["Becoming.JudgingTogether.jury_vs_one", "Becoming.Loops.pow_mul_nat", "Becoming.Naturals.mul_pow_eq", "Becoming.Naturals.two_mul", "Becoming.Typicality.concentrated", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.JudgingTogether.jury_vanishes", "uses": ["Becoming.JudgingTogether.jury_tail", "Becoming.Loops.pow_mul_nat", "Becoming.Naturals.two_mul", "Becoming.ReadInTime.powers_eq_pow", "Becoming.add_mul_split", "Becoming.le_dest", "Becoming.mul_assoc_nat", "Becoming.powers_outgrow"]}
+{"name": "Becoming.JudgingTogether.jury_vs_one", "uses": ["Becoming.JudgingTogether.jury_step", "Becoming.Naturals.pow_add", "Becoming.mul_turn"]}
+{"name": "Becoming.JudgingTogether.maj_copies", "uses": ["Becoming.GrammarLaws.length_replicate", "Becoming.Naturals.two_mul"]}
+{"name": "Becoming.JudgingTogether.majority_cycle", "uses": []}
+{"name": "Becoming.JudgingTogether.mixture_wall", "uses": []}
+{"name": "Becoming.JudgingTogether.tail_bound_fails", "uses": []}
+{"name": "Becoming.JudgingTogether.tail_cut", "uses": ["Becoming.JudgingTogether.tally_indicator", "Becoming.Naturals.add_left_cancel", "Becoming.Typicality.mem_courses_iff", "Becoming.Typicality.ones_add_zeros", "Becoming.Typicality.total_congr_mem", "Becoming.Typicality.total_mul_right", "Becoming.Typicality.weight_pow", "Becoming.add_right_cancel", "Becoming.total_add"]}
+{"name": "Becoming.JudgingTogether.tail_step", "uses": ["Becoming.Naturals.add_congr", "Becoming.Typicality.courses.eq_2", "Becoming.Typicality.total_extend", "Becoming.total_add", "Becoming.total_congr", "Becoming.total_mul"]}
+{"name": "Becoming.JudgingTogether.tally_indicator", "uses": ["Becoming.JudgingTogether.tally_step", "Becoming.Loops.binom_zero", "Becoming.Naturals.add_congr", "Becoming.Naturals.succ_ne_zero", "Becoming.total_add", "Becoming.total_congr"]}
+{"name": "Becoming.JudgingTogether.tally_step", "uses": ["Becoming.Typicality.courses.eq_2", "Becoming.Typicality.total_extend", "Becoming.total_congr"]}

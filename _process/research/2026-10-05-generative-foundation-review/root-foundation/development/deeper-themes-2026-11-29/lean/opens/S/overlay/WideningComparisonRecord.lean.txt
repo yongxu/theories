@@ -1,0 +1,46 @@
+import Becoming.WideningRecord
+
+namespace Becoming.Web
+
+variable {F C : Type} {W : Web F C} {R : Nat → F → F → Prop}
+
+/-- Read a comparison of two courses on the process that records both levels at each step. -/
+def PairedComparison (above : (Nat → C → Nat) → (Nat → C → Nat) → Prop)
+    (r : Run (Sequences.process ((C → Nat) × (C → Nat)))) : Prop :=
+  above (fun t => (r.act t).1) (fun t => (r.act t).2)
+
+/-- Suppose one course keeps widening on a tail and another fails to. If each such
+pair is ranked strictly in that direction, every finite paired record extends to a
+strict verdict in either direction. Ranking the first above the second is neither
+verifiable nor refutable on all paired level sequences. -/
+theorem widening_comparison_record {l m : Nat → C → Nat}
+    {above : (Nat → C → Nat) → (Nat → C → Nat) → Prop}
+    (keeps : W.KeepsWideningOnTail R l) (stops : ¬ W.KeepsWideningOnTail R m)
+    (rank : ∀ a b, W.KeepsWideningOnTail R a → ¬ W.KeepsWideningOnTail R b →
+      above a b ∧ ¬ above b a) :
+    Dense (PairedComparison (fun a b => above a b ∧ ¬ above b a)) ∧
+    Dense (PairedComparison (fun a b => above b a ∧ ¬ above a b)) ∧
+    ¬ Verifiable (PairedComparison above) ∧ ¬ Refutable (PairedComparison above) := by
+  let K := W.KeepsWideningOnTail R
+  have same {a x : Nat → C → Nat} {h : Nat} (agree : ∀ t, h ≤ t → x t = a t) :
+      K a ↔ K x :=
+    ⟨fun k => KeepsWideningOnTail.of_agree (fun t late => (agree t late).symm) k,
+     fun k => KeepsWideningOnTail.of_agree agree k⟩
+  have fill (x y : Nat → C → Nat) {out : (Nat → C → Nat) → (Nat → C → Nat) → Prop}
+      (force : ∀ a b, (K a ↔ K x) → (K b ↔ K y) → out a b) : Dense (PairedComparison out) :=
+    Sequences.dense_of_tail
+      (P := fun s : Nat → ((C → Nat) × (C → Nat)) => out (fun t => (s t).1) (fun t => (s t).2))
+      (fun t => (x t, y t)) fun {_} {_} agree => force _ _
+        (same fun t late => congrArg Prod.fst (agree t late))
+        (same fun t late => congrArg Prod.snd (agree t late))
+  have forward : Dense (PairedComparison (fun a b => above a b ∧ ¬ above b a)) :=
+    fill l m fun a b ha hb => rank a b (ha.mpr keeps) (fun k => stops (hb.mp k))
+  have back : Dense (PairedComparison (fun a b => above b a ∧ ¬ above a b)) :=
+    fill m l fun a b ha hb => rank b a (hb.mpr keeps) (fun k => stops (ha.mp k))
+  exact ⟨forward, back,
+    not_verifiable_of_adheres (r := Sequences.run (fun t => (l t, m t)))
+      (Adheres.mono (fun _ v => v.2) (back _)) (rank l m keeps stops).1,
+    not_refutable_of_adheres (r := Sequences.run (fun t => (m t, l t)))
+      (Adheres.mono (fun _ v => v.1) (forward _)) (rank l m keeps stops).2⟩
+
+end Becoming.Web

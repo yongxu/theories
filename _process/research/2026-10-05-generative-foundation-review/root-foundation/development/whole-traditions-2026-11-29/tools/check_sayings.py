@@ -54,12 +54,16 @@ for p in sorted((D / 'sayings').glob('*.jsonl')):
                 data = f.read_bytes()
                 if s.get('sha256') != hashlib.sha256(data).hexdigest(): errors.append(f'{where}: sha256 differs for {s["path"]}')
                 decoded = None
-                for enc in ('utf-8', 'cp932', 'gb18030', 'big5'):
+                import re as _re
+                m = _re.search(rb'charset=["\']?([A-Za-z0-9_-]+)', data[:4096])
+                encs = ['utf-8'] + ([m.group(1).decode('ascii', 'ignore')] if m else []) + ['cp1252', 'cp932', 'gb18030', 'big5']
+                for enc in encs:
                     try:
                         decoded = data.decode(enc); break
                     except UnicodeDecodeError:
                         pass
-                if text and (decoded is None or text not in decoded): errors.append(f'{where}: text not verbatim in {s["path"]}')
+                import unicodedata as _u
+                if text and (decoded is None or _u.normalize('NFC', text) not in _u.normalize('NFC', decoded)): errors.append(f'{where}: text not verbatim in {s["path"]}')
         elif b == 'cited':
             if not s.get('url') or not s.get('edition'): errors.append(f'{where}: cited without url or edition')
         elif b == 'recalled':
