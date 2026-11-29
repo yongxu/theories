@@ -179,7 +179,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
       "role": "proof",
-      "sha256": "a46f5971bf110b36f3bfd0d47560071b0bca8ccd0dd1062066734efee773aaae",
+      "sha256": "914ec6c781db561690e9ec9e67f0c7a5ff328f5564972f9aeababd5ace9a207a",
       "declarations": [
         "Becoming.Kernel.Modal.exactSummary_iff_fibers"
       ]

@@ -153,7 +153,7 @@
     {
       "role": "proof",
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CoreHelpers.lean",
-      "sha256": "20436ac0214103b074a3dff5eca5cc467015bf4724fe7b5949f2be606131b448",
+      "sha256": "158b265796c3b438d8331633057b6f978e11f966f0c3a3f6cc44b434a25a0ca4",
       "declarations": [
         "Becoming.CoreHelpers.div_mod_decomp",
         "Becoming.CoreHelpers.div_mul_add_rem",
@@ -179,7 +179,7 @@
     {
       "role": "statement",
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
-      "sha256": "c00684545b5f435540dcd19e74691e81706c3e5722e50e0a2ff5cb327f9a4d28",
+      "sha256": "7e07831d13a1b7cfc9a9558abd36f1477c111b3625cd0f86546be1c52043dcc5",
       "declarations": [
         "Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap_from",
         "Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap"
