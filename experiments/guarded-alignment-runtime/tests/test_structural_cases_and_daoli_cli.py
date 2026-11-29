@@ -279,6 +279,7 @@ class TestStructuralCasesAndDaoliCLI(unittest.TestCase):
         self.assertEqual(rep_raw.to_dict(), rep.to_dict())
 
     def test_lean_anchor_verification_uses_shared_resolver_pass_and_fail_closed(self) -> None:
+        self._assert_anchor_line_says_names_found_not_premises_checked()
         # Ensure structural_cases.py delegates to tools/research/lean_anchors.py (no duplicate receipt parser)
         sc_src = (PACKAGE_DIR / "guarded_alignment" / "structural_cases.py").read_text(encoding="utf-8")
         self.assertIn("lean_anchors.py", sc_src)
@@ -443,6 +444,9 @@ class TestStructuralCasesAndDaoliCLI(unittest.TestCase):
         self.assertEqual(demo_out["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
         self.assertIn("bucket_counts", demo_out)
 
+        # check exits 3 on an OBSTRUCTED proposal (the `verdict` path of daoli.py check)
+        self._assert_daoli_check_exits_3_on_obstructed_proposal()
+
         # 6. ir --verify and ir verify both delegate cleanly and succeed
         for ir_arg in ("--verify", "verify"):
             with self.subTest(ir_arg=ir_arg):
@@ -450,7 +454,7 @@ class TestStructuralCasesAndDaoliCLI(unittest.TestCase):
                 self.assertEqual(r_ir.returncode, 0, r_ir.stderr + r_ir.stdout)
                 self.assertIn("OK:", r_ir.stdout)
 
-    def test_anchor_line_says_names_found_not_premises_checked(self) -> None:
+    def _assert_anchor_line_says_names_found_not_premises_checked(self) -> None:
         from guarded_alignment.structural_cases import format_anchor_verification_text
 
         found = format_anchor_verification_text({"verified": ["A.x", "B.y"], "missing": []})
@@ -471,7 +475,7 @@ class TestStructuralCasesAndDaoliCLI(unittest.TestCase):
             self.assertIn("premises", cad.summary)
             self.assertIn("not computed by this check", cad.summary)
 
-    def test_daoli_check_exits_3_on_obstructed_proposal(self) -> None:
+    def _assert_daoli_check_exits_3_on_obstructed_proposal(self) -> None:
         with tempfile.TemporaryDirectory(prefix="daoli_check_obstructed_") as tmp:
             p = Path(tmp) / "closed.json"
             p.write_text(
