@@ -10951,21 +10951,6 @@
     ],
     "takes_unbound": {}
   },
-  "GenerativeViability.l2_stochastic_care_field_capacity_iff": {
-    "family": "H",
-    "source": "lister",
-    "binders": [
-      {
-        "position": 1,
-        "name": "h1",
-        "type": "lf-two-sided-care-cone-and-symmetric-field-gate",
-        "premises": [
-          "lf-two-sided-care-cone-and-symmetric-field-gate"
-        ]
-      }
-    ],
-    "takes_unbound": {}
-  },
   "GenerativeViability.love_field_cross_layer_periodic_table": {
     "family": "H",
     "source": "lister",
