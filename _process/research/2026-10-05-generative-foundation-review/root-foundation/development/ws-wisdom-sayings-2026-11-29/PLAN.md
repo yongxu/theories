@@ -45,7 +45,8 @@ Built at Ren's "long horizon, elegant outcome, please, finish", for the train af
   - the headword match key's IAST, ISO 15919 and Devanagari join;
   - Han variants by direct Unihan pairs;
   - the probable-duplicates view;
-  - the JOINS page's wisdom counts.
+  - the JOINS page's wisdom counts;
+  - stable line ids. A page now numbers a saying's independent line by its place among all lines, so adding row WD's pass moved a saying on the page Ren read from line 205 to line 320. The id should come from the line's first saying instead.
 - **Stage 5, smallest form, built:** one page per wisdom with a law, written by `wisdom.py pages`, which the train runs.
 
 ## Stage 1: the store, `stores.py` and the shared gate rule
