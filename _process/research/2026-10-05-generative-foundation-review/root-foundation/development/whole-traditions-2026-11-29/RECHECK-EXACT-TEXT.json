@@ -165,198 +165,6 @@
    "stored_file": "sources/world-traditions-texts/tanzil.net/quran-uthmani.xml",
    "level": "not-found",
    "why": "not found in the stored edition"
-  },
-  {
-   "saying": "s-buddhist-eightfold-middle-path",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn56.11_root-pli-ms.json",
-   "level": "marks",
-   "why": "the stored edition differs from the edition quoted in marks or punctuation"
-  },
-  {
-   "saying": "s-buddhist-three-cravings",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn56.11_root-pli-ms.json",
-   "level": "marks",
-   "why": "the stored edition differs from the edition quoted in marks or punctuation"
-  },
-  {
-   "saying": "s-buddhist-relinquishing-craving",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn56.11_root-pli-ms.json",
-   "level": "marks",
-   "why": "the stored edition differs from the edition quoted in marks or punctuation"
-  },
-  {
-   "saying": "s-greek-epictetus-control",
-   "stored_file": "sources/world-traditions-texts/beta.perseus.tufts.edu/urn_cts_greekLit_tlg0557.tlg002.perseus-grc2_1",
-   "level": "marks",
-   "why": "the stored edition differs from the edition quoted in marks or punctuation"
-  },
-  {
-   "saying": "s-science-hunt-induced-stress-response",
-   "stored_file": "sources/world-traditions-texts/journals.plos.org/article__id_10.1371_journal.pone.0021922",
-   "level": "marks",
-   "why": "the stored edition differs from the edition quoted in marks or punctuation"
-  },
-  {
-   "saying": "s-abrahamic-aquinas-mixed",
-   "stored_file": "sources/world-traditions-texts/thelatinlibrary.com/aquinas__q1.13.shtml",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-abrahamic-khomiakov-whole",
-   "stored_file": "sources/world-traditions-texts/ru.wikisource.org/Церковь_одна_(Хомяков).json",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-buddhist-twelve-links-arising",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.1_root-pli-ms.json",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-buddhist-twelve-links-cessation",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.1_root-pli-ms.json",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-buddhist-two-bundles-of-reeds",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.67_root-pli-ms.json",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-buddhist-remove-either-bundle",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.67_root-pli-ms.json",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-buddhist-unfed-fire",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.52_root-pli-ms.json",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-buddhist-form-resists-command",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn22.59_root-pli-ms.json",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-buddhist-disenchantment-and-release",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn22.59_root-pli-ms.json",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-buddhist-two-extremes-of-existence",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.15_root-pli-ms.json",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-buddhist-no-discernible-first-point",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn15.1_root-pli-ms.json",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-buddhist-specific-conditionality-stands",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.20_root-pli-ms.json",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-buddhist-gladness-to-concentration",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.23_root-pli-ms.json",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-buddhist-lute-and-effort",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/an6.55_root-pli-ms.json",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-buddhist-acknowledging-a-wrong",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/dn2_root-pli-ms.json",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-chinese-shijing-wenwang-changing-mandate",
-   "stored_file": "sources/world-traditions-texts/zh.wikisource.org/詩經__文王.json",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-chinese-lushi-zihuazi-ranks",
-   "stored_file": "sources/world-traditions-texts/zh.wikisource.org/呂氏春秋__卷二.json",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-greek-plato-stable-forms",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg004.perseus-grc2.xml",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-greek-aristotle-soul",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0086.tlg002.1st1K-grc2.xml",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-greek-sextus-reciprocity",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0544.tlg001.1st1K-grc1.xml",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-greek-sextus-criterion",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0544.tlg001.1st1K-grc1.xml",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-greek-sextus-induction",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0544.tlg001.1st1K-grc1.xml",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-roman-juvenal-guards-question",
-   "stored_file": "sources/world-traditions-texts/thelatinlibrary.com/juvenal__6.shtml",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-indigenous-parker-clan-removal",
-   "stored_file": "sources/world-traditions-texts/archive.org/constitutionoffi00parkuoft_djvu.txt",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-indigenous-parker-unborn",
-   "stored_file": "sources/world-traditions-texts/archive.org/constitutionoffi00parkuoft_djvu.txt",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-greek-galen-anatomy-as-hymn",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0057.tlg017.1st1K-grc1.xml",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
-  },
-  {
-   "saying": "s-greek-galen-breadth-of-health",
-   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0057.tlg009.1st1K-grc2.xml",
-   "level": "decoded-only",
-   "why": "found in the decoded text (JSON or TEI segments, whitespace evened) but not as a byte sequence of the stored file, which row WS's verbatim check requires"
   }
  ],
  "owed_text_source_stored": [
@@ -1191,6 +999,226 @@
   {
    "saying": "s-near-eastern-hammurabi-irrigation-damage-rate",
    "stored_file": "sources/world-traditions-texts/cdli.earth/atf"
+  }
+ ],
+ "decoder_matches_recorded": "30 Nov 2026: row WS's staged v2 validator matches these 31 sayings by a named decoder (source.decoder, source.match). They become basis \"stored\" with source {path, sha256, decoder, match} when v2 lands on main; main's v1 validator checks only raw byte sequences, so they stay cited until then. 18 remain in recheck_after_import for a reader.",
+ "decoder_matches_pending_v2": [
+  {
+   "saying": "s-abrahamic-aquinas-mixed",
+   "path": "sources/world-traditions-texts/thelatinlibrary.com/aquinas__q1.13.shtml",
+   "sha256": "e5dfb1e6820d05d7ff5966ff38976677435faf4b92f7a3d87a80da8903d00331",
+   "decoder": "raw",
+   "match": "ws-even"
+  },
+  {
+   "saying": "s-abrahamic-khomiakov-whole",
+   "path": "sources/world-traditions-texts/ru.wikisource.org/Церковь_одна_(Хомяков).json",
+   "sha256": "e6fa9f83946e4efeac755c0581cad7a76a518ab9ac1b5414424690942b999c61",
+   "decoder": "mediawiki",
+   "match": "exact"
+  },
+  {
+   "saying": "s-buddhist-twelve-links-arising",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.1_root-pli-ms.json",
+   "sha256": "a02ec93b89300078c7aae9ba0d944bd25d1b71ff6bb48f8573b39c3966cc2528",
+   "decoder": "bilara",
+   "match": "exact"
+  },
+  {
+   "saying": "s-buddhist-twelve-links-cessation",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.1_root-pli-ms.json",
+   "sha256": "a02ec93b89300078c7aae9ba0d944bd25d1b71ff6bb48f8573b39c3966cc2528",
+   "decoder": "bilara",
+   "match": "exact"
+  },
+  {
+   "saying": "s-buddhist-two-bundles-of-reeds",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.67_root-pli-ms.json",
+   "sha256": "028bdba671fd9bcdac6efeadf22ade00515bcfb010545c9d5fd3063ef2e8feda",
+   "decoder": "bilara",
+   "match": "exact"
+  },
+  {
+   "saying": "s-buddhist-remove-either-bundle",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.67_root-pli-ms.json",
+   "sha256": "028bdba671fd9bcdac6efeadf22ade00515bcfb010545c9d5fd3063ef2e8feda",
+   "decoder": "bilara",
+   "match": "exact"
+  },
+  {
+   "saying": "s-buddhist-eightfold-middle-path",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn56.11_root-pli-ms.json",
+   "sha256": "c733b9ad6007f88b95bedd8904599f76d9b7fa999be2d56b9cd87c5acb4550d7",
+   "decoder": "bilara",
+   "match": "exact"
+  },
+  {
+   "saying": "s-buddhist-three-cravings",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn56.11_root-pli-ms.json",
+   "sha256": "c733b9ad6007f88b95bedd8904599f76d9b7fa999be2d56b9cd87c5acb4550d7",
+   "decoder": "bilara",
+   "match": "exact"
+  },
+  {
+   "saying": "s-buddhist-relinquishing-craving",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn56.11_root-pli-ms.json",
+   "sha256": "c733b9ad6007f88b95bedd8904599f76d9b7fa999be2d56b9cd87c5acb4550d7",
+   "decoder": "bilara",
+   "match": "exact"
+  },
+  {
+   "saying": "s-buddhist-unfed-fire",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.52_root-pli-ms.json",
+   "sha256": "ac6ab00d3171a754303a3ba7554b786b5c41ecd562d1fb6506bfea43bd835658",
+   "decoder": "bilara",
+   "match": "exact"
+  },
+  {
+   "saying": "s-buddhist-form-resists-command",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn22.59_root-pli-ms.json",
+   "sha256": "bee5f0d60667161a14d78e4710b96710fca3bfc44025f4bffb0b0f61789ffbae",
+   "decoder": "bilara",
+   "match": "exact"
+  },
+  {
+   "saying": "s-buddhist-disenchantment-and-release",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn22.59_root-pli-ms.json",
+   "sha256": "bee5f0d60667161a14d78e4710b96710fca3bfc44025f4bffb0b0f61789ffbae",
+   "decoder": "bilara",
+   "match": "exact"
+  },
+  {
+   "saying": "s-buddhist-two-extremes-of-existence",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.15_root-pli-ms.json",
+   "sha256": "d4a413af2f647706d83cd0a0840ba7643f5971893c752b78d7ba5858ca4cae4d",
+   "decoder": "bilara",
+   "match": "exact"
+  },
+  {
+   "saying": "s-buddhist-no-discernible-first-point",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn15.1_root-pli-ms.json",
+   "sha256": "157a0ebcde42ccfa9cc46fcadfa171e3e5e824d8b436f2cf2c393e4a5fe6f210",
+   "decoder": "bilara",
+   "match": "exact"
+  },
+  {
+   "saying": "s-buddhist-specific-conditionality-stands",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.20_root-pli-ms.json",
+   "sha256": "2addcbe74e0120785c6c00d1747d8ca4d001b98300a46773a071a87b0a8a42dd",
+   "decoder": "bilara",
+   "match": "exact"
+  },
+  {
+   "saying": "s-buddhist-gladness-to-concentration",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.23_root-pli-ms.json",
+   "sha256": "71d49725eb60a17fa4320c78e7e451d738dfb3bccb21dff7389a44166bcb84a6",
+   "decoder": "bilara",
+   "match": "exact"
+  },
+  {
+   "saying": "s-buddhist-lute-and-effort",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/an6.55_root-pli-ms.json",
+   "sha256": "e78e5c54667c064b4f5089d9daa2c3370729d7f06ab2162fa2c7436f1c8b63b2",
+   "decoder": "bilara",
+   "match": "exact"
+  },
+  {
+   "saying": "s-buddhist-acknowledging-a-wrong",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/dn2_root-pli-ms.json",
+   "sha256": "618bd8b69cda5bc6f316ded24faed55753a59142d60a3452414633f19c72477e",
+   "decoder": "bilara",
+   "match": "exact"
+  },
+  {
+   "saying": "s-chinese-shijing-wenwang-changing-mandate",
+   "path": "sources/world-traditions-texts/zh.wikisource.org/詩經__文王.json",
+   "sha256": "9318ce48bb3c580de36fa3ea9b438644e6dbb893e9763bf70510c6bebd410898",
+   "decoder": "mediawiki",
+   "match": "exact"
+  },
+  {
+   "saying": "s-chinese-lushi-zihuazi-ranks",
+   "path": "sources/world-traditions-texts/zh.wikisource.org/呂氏春秋__卷二.json",
+   "sha256": "187b3f2db35c1ba3f2e5aeb66fb3325a20038ddbdb2c2e269c7d4a8f5ed846d1",
+   "decoder": "mediawiki",
+   "match": "exact"
+  },
+  {
+   "saying": "s-greek-plato-stable-forms",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg004.perseus-grc2.xml",
+   "sha256": "f7e26d7d4126e46f6546600ae9ad445836814fad8c3551e1a5b0f454f3e9e1a6",
+   "decoder": "raw",
+   "match": "ws-even"
+  },
+  {
+   "saying": "s-greek-aristotle-soul",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0086.tlg002.1st1K-grc2.xml",
+   "sha256": "ed8e8daed9f9d5139952052574cd8de06631ffeb648253b080ee5e08c595d8fa",
+   "decoder": "raw",
+   "match": "ws-even"
+  },
+  {
+   "saying": "s-greek-epictetus-control",
+   "path": "sources/world-traditions-texts/beta.perseus.tufts.edu/urn_cts_greekLit_tlg0557.tlg002.perseus-grc2_1",
+   "sha256": "aef33658f29d89c3154d2555adc02282f6f2acba2a255aac5ebe4197814a79f5",
+   "decoder": "html",
+   "match": "exact"
+  },
+  {
+   "saying": "s-greek-sextus-reciprocity",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0544.tlg001.1st1K-grc1.xml",
+   "sha256": "6aa8ff81867ed4fa78b8681ff38cb3305a47a76cd1f61209da9f66ddb88a9ddc",
+   "decoder": "raw",
+   "match": "ws-even"
+  },
+  {
+   "saying": "s-greek-sextus-criterion",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0544.tlg001.1st1K-grc1.xml",
+   "sha256": "6aa8ff81867ed4fa78b8681ff38cb3305a47a76cd1f61209da9f66ddb88a9ddc",
+   "decoder": "raw",
+   "match": "ws-even"
+  },
+  {
+   "saying": "s-greek-sextus-induction",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0544.tlg001.1st1K-grc1.xml",
+   "sha256": "6aa8ff81867ed4fa78b8681ff38cb3305a47a76cd1f61209da9f66ddb88a9ddc",
+   "decoder": "raw",
+   "match": "ws-even"
+  },
+  {
+   "saying": "s-roman-juvenal-guards-question",
+   "path": "sources/world-traditions-texts/thelatinlibrary.com/juvenal__6.shtml",
+   "sha256": "6509dc0986fe5dc97d8059548b93e88dc0c25edced9bbaac5724079f9565dcd3",
+   "decoder": "html",
+   "match": "ws-even"
+  },
+  {
+   "saying": "s-indigenous-parker-clan-removal",
+   "path": "sources/world-traditions-texts/archive.org/constitutionoffi00parkuoft_djvu.txt",
+   "sha256": "79016fde449390a3840250eb1ef3b0afda77dd60d6d1dd39cd0e2577cc87de7c",
+   "decoder": "raw",
+   "match": "ws-even"
+  },
+  {
+   "saying": "s-indigenous-parker-unborn",
+   "path": "sources/world-traditions-texts/archive.org/constitutionoffi00parkuoft_djvu.txt",
+   "sha256": "79016fde449390a3840250eb1ef3b0afda77dd60d6d1dd39cd0e2577cc87de7c",
+   "decoder": "raw",
+   "match": "ws-even"
+  },
+  {
+   "saying": "s-greek-galen-anatomy-as-hymn",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0057.tlg017.1st1K-grc1.xml",
+   "sha256": "c88d5b0a58305fc8454e93b2a4448f683d121fb44305b8858e1e68e6556b19c9",
+   "decoder": "html",
+   "match": "ws-even"
+  },
+  {
+   "saying": "s-greek-galen-breadth-of-health",
+   "path": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0057.tlg009.1st1K-grc2.xml",
+   "sha256": "4fc302a44beb51a73d50965a410aa1698c24608fac25e1ccba2670574dc5732f",
+   "decoder": "html",
+   "match": "ws-even"
   }
  ]
 }
