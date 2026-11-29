@@ -28,3 +28,11 @@ AI-written context. The coordinator received the handoff on 29 November and assi
 Ren also clarified how the two reviewers can check the work:
 
 > ohh, this is very important - we should allow claude and neon to be able to spawn subagents as well
+
+## Ren’s follow-up on testing batches
+
+> we have many sessions running together - we need to manage how they build and test - or it becomes very slow. \
+> so they only do minimal - and for you, once you merge a few - then run full test, and while you are running the test, you can let other sessions start to move forward. also leverage more parallelism
+>
+>
+> i think you get it - quite a few interruptions, you can also fork yourself or send it to a subagent to do some of the work, if needed
