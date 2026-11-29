@@ -21,6 +21,18 @@ ORDER = ('WT', 'DT', 'WD')
 PREFIX = {'WT': 'r-wt-', 'DT': 'r-dt-', 'WD': 'r-wd-'}
 
 
+def all_sayings():
+    """Every saying in the store, by id: a row's links may cite another row's sayings (cite, don't copy)."""
+    out = {}
+    for p in sorted(glob.glob(os.path.join(PASSES, '*', 'sayings.jsonl'))):
+        with open(p, encoding='utf-8') as fh:
+            for line in fh:
+                if line.strip():
+                    d = json.loads(line)
+                    out.setdefault(d['id'], d)
+    return out
+
+
 def rows_of(row):
     links, sayings = [], {}
     for folder in sorted(glob.glob(os.path.join(PASSES, PREFIX[row] + '*'))):
@@ -74,6 +86,7 @@ def main():
     ap.add_argument('--rows', nargs='+', default=list(ORDER))
     a = ap.parse_args()
     rng = random.Random(20261130)
+    everywhere = all_sayings()
     out = []
     for row in ORDER:
         links, sayings = rows_of(row)
@@ -85,7 +98,7 @@ def main():
         if row not in a.rows:
             continue
         for folder, d in sample:
-            s = sayings.get(d.get('saying')) or {}
+            s = sayings.get(d.get('saying')) or everywhere.get(d.get('saying')) or {}
             out.append({'row': row, 'pass': folder, 'link': d,
                         'saying': {k: s.get(k) for k in ('id', 'text', 'lang', 'script', 'scheme', 'system', 'work', 'locator',
                                                           'period', 'basis', 'withheld', 'renderings', 'note')},
