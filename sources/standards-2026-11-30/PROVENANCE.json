@@ -1,0 +1,39 @@
+{
+ "about": "Standard tables for row WS, downloaded at Ren's word (\"Yes, download\", 30 November 2026, 00:15 WIB) so that every language, every script and every Han variant is recognized from the start. Kept byte for byte; nothing here is edited. AI-written provenance.",
+ "retrieved_at_utc": "2026-11-29T17:16:09Z",
+ "files": [
+  {
+   "path": "iso-639-3.tab",
+   "publisher": "SIL International, ISO 639-3 Registration Authority",
+   "url": "https://iso639-3.sil.org/sites/iso639-3/files/downloads/iso-639-3.tab",
+   "last_modified": "Thu, 15 Oct 2026 20:56:55 GMT",
+   "bytes": 178362,
+   "sha256": "07ce5fed94472312bdd1a4bd7f297c83e7cd4ac4ff335dfbed0824a270f482ed",
+   "rows": 7928,
+   "terms": "SIL's terms of use for the ISO 639-3 code tables (iso639-3.sil.org): free to use, with attribution."
+  },
+  {
+   "path": "iso15924.txt",
+   "publisher": "Unicode Consortium, ISO 15924 Registration Authority",
+   "url": "https://www.unicode.org/iso15924/iso15924.txt",
+   "last_modified": "Fri, 25 Apr 2025 18:19:18 GMT",
+   "bytes": 14444,
+   "sha256": "98a9be293c706f7e6302e9a54ed959c36f15f53e4ca618356d80c10be2928426",
+   "codes": 226,
+   "terms": "Unicode terms of use, https://www.unicode.org/terms_of_use.html"
+  },
+  {
+   "path": "Unihan_Variants.txt",
+   "publisher": "Unicode Consortium, Unicode Character Database 18.0.0 (file dated 2026-07-31)",
+   "url": "https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip",
+   "member": "Unihan_Variants.txt",
+   "archive_bytes": 8340649,
+   "archive_sha256": "4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e",
+   "last_modified": "Wed, 05 Aug 2026 18:11:42 GMT",
+   "bytes": 726700,
+   "sha256": "4ccfd34b08ac7b9c14353f6668ba43e3796d85c4cdce7952b635be16015aafa2",
+   "terms": "Unicode License v3 and terms of use, https://www.unicode.org/terms_of_use.html",
+   "note": "Only this member of the archive is kept; the other seven Unihan files are not."
+  }
+ ]
+}
