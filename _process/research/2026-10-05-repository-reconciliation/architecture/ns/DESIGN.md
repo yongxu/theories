@@ -103,7 +103,7 @@ Each stage helps on its own and is undone by reverting its commit. Stage 1 alone
 
 ## What would count against it (said before any build)
 
-1. **Round trip at cut-over.** The view generated from the split files must equal the current board byte for byte. If it does not, the split is wrong: do not cut over.
+1. **Round trip at cut-over.** The view generated from the split files must equal the current board byte for byte. If it does not, the split is wrong: do not cut over. *Run before any build (30 Nov, 00:35 WIB), with the prototype [`prototype/board_split.py`](prototype/board_split.py). It reads a revision's board through git and writes only under `--out`. On main at `f652e9492` it gave 40 row files with unique ids and one verbatim queue file, and the rebuilt view was byte-identical. Replayed over every one of the 106 board versions committed since 29 November 00:00, it was byte-identical in all 106. The test must be run again at the cut-over itself.*
 2. **Sweeps.** In the first week after stage 1, a commit carries another session's board edit without the check flagging it. Or a `merge --ff-only` is refused on a path under `_process/board/` because of someone else's uncommitted edit.
 3. **Stale view.** A session acts on a stale view because a hook did not run (a plumbing commit, or a tool that skips hooks), and double-claims or misses a head. If this happens more than once, build the view on read instead of on commit.
 4. **A lost edit.** An edit to the view is lost without the guard catching it.
