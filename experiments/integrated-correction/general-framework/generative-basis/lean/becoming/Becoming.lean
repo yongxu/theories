@@ -233,6 +233,7 @@ import Becoming.ChanceFloors
 import Becoming.IntegerOrder
 import Becoming.Acceptance
 import Becoming.ControlKernel
+import Becoming.ObservedControl
 import Becoming.GuardHorizon
 import Becoming.OpenedCorrection
 import Becoming.Countdown
@@ -2068,6 +2069,7 @@ tagged instance or application.
   October 2026.
 * `Becoming.EvaluativeIndependence` (L1): AI-written; 0-axiom universal parameter independence (`Independent`, `RivalPredicate`), graded/myopic, mixed-Pareto, stochastic-risk, and context firewalls, endogenous `CoupledValueSystem` invariance and return vs. outlay selection, and the 6-rung `ScopeLadder`.
 * `Becoming.ControlKernel` (L1): 0-axiom control step (choose an act under a side condition, then every successor) with its largest safe region as `Kernel.Modal.Gfp` (`CtrlKernel`), a certificate as a relational policy (`ctrlKernel_iff_policy`), the closed loop as a box kernel (`ctrlKernel_iff_closedLoop`) and finite computation on a listed guard (`ctrlKernel_iff_iter`); `GuardHorizon` and the partial-observation winning region are its cases.
+* `Becoming.ObservedControl` (L1): 0-axiom control by a policy that reads through a relation (`Reads`, `ObsCert`, `ObsKernel`): inside the control kernel and strictly so where a step leads unseen to either of two states needing different acts (`Fork.strict`); the observed kernel is not itself a certificate (`Fork.twins_apart`); on the whole carrier an observed certificate is a response common over the reading (`obsCert_whole_iff_common`).
 * `Becoming.Significance` (L2): the continuation condition, the condition of chapter §6.15 (a hypothesis
   where a theorem takes it; Ren folded what was Part II into the theory without axiom as that conditional
   section on 16 October 2026).

@@ -3773,6 +3773,11 @@
       "base": "frame",
       "note": "control step at the kernel fixed point; policy certificate; closed loop as box kernel"
     },
+    "Becoming.ObservedControl": {
+      "region": "map",
+      "base": "frame",
+      "note": "control by a policy reading through a relation; strict inside the control kernel; common response as the whole-carrier case"
+    },
     "Becoming.GuardHorizon": {
       "region": "map",
       "base": "frame",
