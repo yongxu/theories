@@ -385,6 +385,7 @@ class FirstScreenTests(unittest.TestCase):
             'Orthogonal Plane',
             'KERNEL.md',
             'Four faces of Wisdom',
+            '[Formal mathematical kernel](theories/becoming/KERNEL.md)',
             'Compositional theory of adaptive systems across scales',
             'AI Alignment & Unified Runtime',
             'self-reinforcing races (the meta-attractor)',
