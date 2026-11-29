@@ -379,12 +379,12 @@ noncomputable def pingDraw₂ (h : List Bool) : ℝ := if h.length % 2 = 0 then 
 /-- Component 2 supplies `2` at even length. -/
 noncomputable def pingSupply₂ (h : List Bool) : ℝ := if h.length % 2 = 0 then 2 else 0
 
-private theorem parity_cons (o : Bool) (h : List Bool) :
+theorem parity_cons (o : Bool) (h : List Bool) :
     ((o :: h).length % 2 = 0) ↔ ¬ (h.length % 2 = 0) := by
   simp only [List.length_cons]
   omega
 
-private theorem stepExp_const_of {Obs : Type*} [Fintype Obs]
+theorem stepExp_const_of {Obs : Type*} [Fintype Obs]
     (K : List Obs → ObservationalFidelity.FinDist Obs) (V : List Obs → ℝ) (h : List Obs) (r : ℝ)
     (hV : ∀ o, V (o :: h) = r) :
     (∑ o : Obs, (K h).w o * V (o :: h)) = r := by
