@@ -1,0 +1,151 @@
+{
+  "schema_version": 2,
+  "id": "private-draws-and-diagonal-regret",
+  "title": {
+    "en": "Private expert draws on a deterministic predictor’s diagonal"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F11",
+  "reviewed_at_utc": "2026-11-29T17:02:18+00:00",
+  "statement": {
+    "en": "A deterministic hard-label predictor misses all T labels on its diagonal. On those labels the tuned two-expert mixture has regret at most √(T log 2/2). Sampling experts privately gives an expected-regret bound when the loss vector is fixed before each draw."
+  },
+  "laws": [
+    {
+      "en": "The opposing Boolean sequence gives T deterministic misses and at least T/2 regret to the better constant. On this same sequence the mixed loss of tuned Hedge exceeds the loss of either constant by at most √(T log 2/2).",
+      "declarations": [
+        "Becoming.VotedElimination.two_constant_wall",
+        "ProbabilisticLearning.Hedge.diagonal_escape"
+      ]
+    },
+    {
+      "en": "For N experts, expected sampled loss minus the terminal comparator’s cumulative loss is at most log(N)/η + ηT/8. With full mixed losses the same bound holds pathwise, and tuning the rate gives √(T log N/2).",
+      "declarations": [
+        "ProbabilisticLearning.Hedge.expected_regret_le",
+        "ProbabilisticLearning.Hedge.mixed_regret_le",
+        "ProbabilisticLearning.Hedge.mixed_regret_le_sqrt"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "The diagonal predictor returns a Boolean using only earlier labels. For Hedge, the initial expert law is uniform, N > 0, η > 0 and every full-information loss vector has entries in [0,1]."
+    },
+    {
+      "en": "For sampled regret each round’s loss vector can depend on earlier draws and is fixed before the current private draw. Tuning uses T > 0 and N > 1."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "The pathwise guarantee is for linear mixed loss. Sampling a hard prediction gives an expectation, and the loss vector may not depend on the current draw.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/VotedElimination.lean",
+      "detail": {
+        "en": "On a deterministic predictor’s own diagonal the better constant makes at most half as many mistakes. (Becoming.VotedElimination.two_constant_wall)"
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean",
+      "detail": {
+        "en": "One round with losses (0,B) gives the initial mixture excess B/2 over expert zero at every rate. (ProbabilisticLearning.Hedge.two_expert_range)"
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The bound verification receipts record the compiled signatures, source hashes and axiom dependencies for the cited modules."
+  },
+  "next_delta": {
+    "en": "Quantify sampled regret when only the chosen expert’s loss is observed."
+  },
+  "correspondence": {
+    "en": "Freund and Schapire (1997) introduced Hedge. Cesa-Bianchi and Lugosi (2006, Theorem 2.2) give the regret constants. The one-round exponential moment uses Hoeffding (1963)."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/VotedElimination.lean",
+  "aliases": [
+    "Becoming.VotedElimination.two_constant_wall"
+  ],
+  "dependencies": [
+    {
+      "id": "learning-by-refutation",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The deterministic lower bound applies the diagonal-misses theorem to a total hard-label predictor."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "batch-and-online-shattering",
+      "detail": {
+        "en": "A realizable cube gives a separate sharp case for halving."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/VotedElimination.lean",
+      "role": "proof",
+      "sha256": "dc22ad43775d379dba91131af3073a2230973099dc7d31b4af8ef838269ab981",
+      "declarations": [
+        "Becoming.VotedElimination.two_constant_wall"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean",
+      "role": "proof",
+      "sha256": "e0de9274d767e6fd57fa85225545f6699581fdee813d2419f47baa8007da319c",
+      "declarations": [
+        "ProbabilisticLearning.Hedge.diagonal_escape",
+        "ProbabilisticLearning.Hedge.expected_regret_le",
+        "ProbabilisticLearning.Hedge.mixed_regret_le",
+        "ProbabilisticLearning.Hedge.mixed_regret_le_sqrt",
+        "ProbabilisticLearning.Hedge.two_expert_range"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/hedge-verification.json",
+      "role": "receipt",
+      "sha256": "df2d90c97b49e471b50d77ee87d0e71030d1c2dff0b44c40ce69288f33ffb562"
+    },
+    {
+      "path": "theories/becoming/chapters/03-KNOWING.md",
+      "role": "statement",
+      "sha256": "af5f926e325a79e47f1a47b6b37358feba4cae67e2a3e88149355416410923dc"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/VotedElimination.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.VotedElimination",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Hedge.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/hedge-verification.json",
+      "sha256_pointer": "/source_sha256/ProbabilisticLearning.Hedge",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "29 November 2026. Row PL registered the reviewed proofs and their home in chapter 3."
+    }
+  ]
+}

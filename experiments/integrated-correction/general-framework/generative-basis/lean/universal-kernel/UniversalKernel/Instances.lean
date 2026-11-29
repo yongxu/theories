@@ -6,7 +6,7 @@ import OperationalSpace.Models.QuantumL3
 /-!
 # Cross-Layer Instances & Board Rule 9 Downward Derivations (`UniversalKernel.Instances`)
 
-AI-written (Phase C2 + Wave 1 Core Kernel II Downward Inversion, 27–28 November 2026). Instantiates
+Phase C2 + Wave 1 Core Kernel II Downward Inversion, 27–28 November 2026. Instantiates
 `UniversalKernel`'s Tier 0b structures across `L1`, `L2`, and `L3`, and derives concrete cross-layer
 laws directly downward from `OperationalSpace` (Core Kernel II) and `Becoming.Frame` (Board Rule 9):
 

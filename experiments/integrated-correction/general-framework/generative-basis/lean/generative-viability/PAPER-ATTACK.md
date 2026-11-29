@@ -178,7 +178,7 @@ Let `X, Act : Type`, `xs : List X` (`hNe : xs ≠ []`, `hNodup : xs.Nodup`, `eqX
    - `strictNonDrainGate` (`postProposalHeadroomGate ∧ d₂ ≤ c₂`): under `floor ≤ R₀` and `d₁ ≤ Y`, rejects any **individually net-draining partner** (`c₂ < d₂`) immediately so `R(t)` is never pulled down to `floor`.
 
 ### 1.5 Non-Hollow `not_entails` Firewall
-Define `GenViabilitySystem` bundling `(P, xs, acts, ifaceDraw, probes, fallback, O₀, x₀, res₀)` and `GenuineGenViabilityLaw (sys : GenViabilitySystem) : Prop` requiring `sys` to satisfy `headroom_gated_refinement_bound_and_kernel` (`Viability.Kernel` + `1 ≤ finalSt.splitsTaken`), prove `genuineGenViabilityLaw_inhabited` on a concrete nontrivial `Fin 3` plant (`R` splits, switches action, and preserves `floor`, contrasted with a failing unrefined run), and apply `Becoming.dynamicsLaw_admits_rival` (`Significance.lean:303`) and `Becoming.dynamicsLaw_cannot_entail_unrestricted` (`Significance.lean:316`).
+Define `GenViabilitySystem` bundling `(P, xs, acts, ifaceDraw, probes, fallback, O₀, x₀, res₀)` and `ClosedLoopKeepsFloorAndSplits (sys : GenViabilitySystem) : Prop` requiring `sys` to satisfy `headroom_gated_refinement_bound_and_kernel` (`Viability.Kernel` + `1 ≤ finalSt.splitsTaken`), prove `closedLoopKeepsFloorAndSplits_phaseSys` on a concrete nontrivial `Fin 3` plant (`R` splits, switches action, and preserves `floor`, contrasted with a failing unrefined run), and apply `Becoming.dynamicsLaw_admits_rival` (`Significance.lean:303`) and `Becoming.dynamicsLaw_cannot_entail_unrestricted` (`Significance.lean:316`).
 
 ---
 

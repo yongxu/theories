@@ -5,7 +5,7 @@ import ObservationalFidelity
 /-!
 # Quantum Entanglement Blindness & Three-Layer Separation (`BellBlindness`)
 
-AI-written (`Worker M3a`, 26 November 2026). Formalizes Capability 3 (`R3.3`) of the
+`Worker M3a`, 26 November 2026. Formalizes Capability 3 (`R3.3`) of the
 finite-dimensional non-commutative operator algebra layer (`QuantumOperatorLayer`):
 
 1. **Bipartite `Fin 2 × Fin 2` Bell States & Partial Traces:**
@@ -22,7 +22,8 @@ finite-dimensional non-commutative operator algebra layer (`QuantumOperatorLayer
 3. **Proposition 3B (`lhv_chsh_le_two`, `separable_chsh_le_two`, `bell_chsh_eq_two_sqrt_two`, `bell_not_separable`):**
    - Classical LHV bound `|∑ p(λ) (a₀b₀ + a₀b₁ + a₁b₀ - a₁b₁)| ≤ 2`,
    - Separable quantum bound `|Tr(ρ_sep * S_CHSH).re| ≤ 2` for arbitrary finite convex mixtures of product states,
-   - Tsirelson violation `(Tr(bellPhiPlus.mat * bellChshOp)).re = 2 * Real.sqrt 2 > 2` with explicit
+   - CHSH value `(Tr(bellPhiPlus.mat * bellChshOp)).re = 2 * Real.sqrt 2 > 2` at one Bell state with the
+     standard CHSH observables (the quantum upper bound `2 * Real.sqrt 2` is not proved), with explicit
      Hermitian involution certificates `A₀² = A₁² = B₀² = B₁² = 1`,
    - Non-separability proof `¬ IsSeparable bellPhiPlus` (and `¬ IsSeparable bellPhiMinus`).
 4. **Proposition 3C (`three_layer_blindness_separation`):**
@@ -657,21 +658,21 @@ theorem isSeparable_chsh_le_two {m n : Type*} [Fintype m] [DecidableEq m]
   rw [hmat]
   exact separable_chsh_le_two w σA σB hA₀ hA₁ hB₀ hB₁
 
-/-- Tsirelson observable `A₀ = Z`. -/
+/-- Standard CHSH observable `A₀ = Z`. -/
 def chshA₀ : Matrix (Fin 2) (Fin 2) ℂ := bellPauliZ
 
-/-- Tsirelson observable `A₁ = X`. -/
+/-- Standard CHSH observable `A₁ = X`. -/
 def chshA₁ : Matrix (Fin 2) (Fin 2) ℂ := bellPauliX
 
-/-- Tsirelson observable `B₀ = (Z + X) / √2`. -/
+/-- Standard CHSH observable `B₀ = (Z + X) / √2`. -/
 noncomputable def chshB₀ : Matrix (Fin 2) (Fin 2) ℂ :=
   ((1 / Real.sqrt 2 : ℝ) : ℂ) • (bellPauliZ + bellPauliX)
 
-/-- Tsirelson observable `B₁ = (Z - X) / √2`. -/
+/-- Standard CHSH observable `B₁ = (Z - X) / √2`. -/
 noncomputable def chshB₁ : Matrix (Fin 2) (Fin 2) ℂ :=
   ((1 / Real.sqrt 2 : ℝ) : ℂ) • (bellPauliZ - bellPauliX)
 
-/-- Tsirelson CHSH operator `S_CHSH` on `Fin 2 × Fin 2`. -/
+/-- CHSH operator `S_CHSH` of the standard observables on `Fin 2 × Fin 2`. -/
 noncomputable def bellChshOp : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=
   chshOp chshA₀ chshA₁ chshB₀ chshB₁
 
@@ -753,8 +754,10 @@ theorem bellPhiPlus_trace_XX :
     bellPhiPlus, bellPhiPlusMat, Matrix.of_apply, bellPauliX, Fintype.sum_prod_type, Fin.sum_univ_two]
   norm_num
 
-/-- **Quantum CHSH Tsirelson Violation (`bell_chsh_eq_two_sqrt_two`):**
-`bellPhiPlus` attains `Tr(ρ₊ * S_CHSH).re = 2 * √2 > 2` for verified involutions `A₀, A₁, B₀, B₁`. -/
+/-- **CHSH value `2 * √2` at one Bell state (`bell_chsh_eq_two_sqrt_two`):**
+`bellPhiPlus` gives `Tr(ρ₊ * S_CHSH).re = 2 * √2 > 2` for the standard observables `A₀, A₁, B₀, B₁`
+(verified involutions). Beside `lhv_chsh_le_two` and `separable_chsh_le_two` (both `≤ 2`); the
+quantum upper bound `2 * √2` over all states and observables is not proved. -/
 theorem bell_chsh_eq_two_sqrt_two :
     (bellPhiPlus.mat * bellChshOp).trace.re = 2 * Real.sqrt 2 ∧
     (2 : ℝ) < (bellPhiPlus.mat * bellChshOp).trace.re := by

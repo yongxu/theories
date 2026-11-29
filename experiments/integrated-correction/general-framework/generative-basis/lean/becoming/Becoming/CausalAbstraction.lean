@@ -11,7 +11,7 @@ import Becoming.RelSpan
 /-!
 # Causal Abstraction: Interventional Systems, Lax Viability Transfer, and Compositional Bounds
 
-AI-written (Lean Unification Wave U3, 24 November 2026). Every declaration compiles from Lean's
+Lean Unification Wave U3, 24 November 2026. Every declaration compiles from Lean's
 prelude alone (`0` axioms, `0` `sorry`, `0` warnings, `L1` layering).
 
 This module bridges interventional causal abstraction, multi-scale lax viability (`LaxSim`),

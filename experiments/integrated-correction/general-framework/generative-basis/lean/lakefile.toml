@@ -79,6 +79,11 @@ roots = ["Becoming"]
 # --- L2 Continuous & Stochastic Theory (Mathlib) ---
 
 [[lean_lib]]
+name = "ProbabilisticLearning"
+srcDir = "probabilistic-learning"
+roots = ["ProbabilisticLearning"]
+
+[[lean_lib]]
 name = "FiniteProbKrylov"
 srcDir = "finite-prob-krylov"
 roots = ["FiniteProbKrylov"]

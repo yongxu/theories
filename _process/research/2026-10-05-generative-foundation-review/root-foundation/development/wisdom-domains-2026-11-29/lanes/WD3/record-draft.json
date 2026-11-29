@@ -1,0 +1,210 @@
+{
+  "schema_version": 2,
+  "id": "when-success-spends-its-reserve",
+  "title": {
+    "en": "When success empties its reserve"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-29T16:53:12+00:00",
+  "statement": {
+    "en": "With capped inflow, take rises initially and reserve empties by step r(0) + 1, where taking stops by rule. With exactly b supplied per drawing step, take falls between drawing steps exactly when twice the earlier take exceeds the earlier reserve plus twice b."
+  },
+  "laws": [
+    {
+      "en": "Demand rises with success and each unit taken adds one to success. Balance bounds first depletion n by 2 ≤ n ≤ r(0) + 1. Take rises on the first step, and the stop rule sets it to zero at n. Comparing successive takes finds a weak rise followed immediately by a strict fall by n.",
+      "declarations": [
+        "Becoming.Reversal.funded_turn"
+      ]
+    },
+    {
+      "en": "With exactly b supplied, consecutive drawing steps satisfy r(t+1) + a(t) = r(t) + b. Take falls from t to t+1 exactly when 2a(t) > r(t) + 2b. At the first request above the available amount r(k) + b, the formation takes that amount and the next reserve is zero.",
+      "declarations": [
+        "Becoming.Reversal.drawing_accounts",
+        "Becoming.Reversal.paid_fall_iff"
+      ]
+    },
+    {
+      "en": "Both stocks balance on the course with unit refill. Under its release, refill and restart rules, if first depletion is at step n and initial capacity is M, the full starting state returns at every multiple of n + M.",
+      "declarations": [
+        "Becoming.Reversal.course_balances",
+        "Becoming.Reversal.cycle"
+      ]
+    },
+    {
+      "en": "A monotone step fixing only 0 and H on the band settles by H steps. For the least start θ reaching H, the least downward and upward pushes are H − θ + 1 and θ. The downward push is smaller iff H + 1 < 2θ, the upward iff 2θ ≤ H. For θ > 1 a unit added at θ − 1 reaches the high end, while a unit added at zero returns to zero.",
+      "declarations": [
+        "Becoming.Reversal.two_rest_cost"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Whole-number steps and stocks. The two stocks balance. The initial request b and first two reserves are positive. Demand increases strictly with visible success alone. At zero reserve payment stops."
+    },
+    {
+      "en": "Through each positive reserve prefix, total inflow to both stocks is at most b, payment equals the lesser of demand and reserve plus b, and each paid unit adds one to success."
+    },
+    {
+      "en": "For the exact fall test, reserve receives exactly b on each drawing step. Both steps being compared are drawing. The first step of the course starts at zero success with full reserve."
+    },
+    {
+      "en": "For the return, capacity is positive. Release clears spent success, restores one unit of reserve per step and restarts drawing at capacity."
+    },
+    {
+      "en": "For the two pushes, H is positive. The step preserves order on the band, fixes both endpoints and has no other fixed point there. The push changes the state once by an amount between zero and H."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "With ten reserve units and demand one above success, the amounts taken rise through 1, 2, 4, 7 and first fall to zero at depletion.",
+      "kind": "non-implication",
+      "witness": "Becoming.Reversal.rises_until_empty"
+    },
+    {
+      "en": "With the same demand and five units, take already falls from four to two while one reserve unit remains.",
+      "kind": "non-implication",
+      "witness": "Becoming.Reversal.frozen_run"
+    },
+    {
+      "en": "Matching supply to every request keeps each positive starting reserve intact.",
+      "kind": "non-implication",
+      "witness": "Becoming.Reversal.matching_inflow"
+    },
+    {
+      "en": "Leaving the empty state fixed holds reserve at zero from step four onward.",
+      "kind": "non-implication",
+      "witness": "Becoming.Reversal.empty_absorbs"
+    },
+    {
+      "en": "Unit refill without restart leaves the course permanently released at full reserve.",
+      "kind": "non-implication",
+      "witness": "Becoming.Reversal.refilled_absorbs"
+    },
+    {
+      "en": "Keeping accumulated success through refill restarts the course at full reserve with success nine, so the full starting state fails to return at step nine.",
+      "kind": "non-implication",
+      "witness": "Becoming.Reversal.uncleared_restart"
+    },
+    {
+      "en": "At height five, thresholds two, three and four make the upward push smaller than, equal to and larger than the downward push respectively.",
+      "kind": "non-implication",
+      "witness": "Becoming.Reversal.three_orders"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "discrete-steps",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The queued module scratch build checked 28 declarations, including 13 theorems, with an empty axiom report. Independent enumeration agrees on the two example paths, the three push orders and the exact fall condition on 640 constant-supply courses."
+  },
+  "next_delta": {
+    "en": "Test a course where the amount taken, the increase in success and the inflow to both stocks can each be measured."
+  },
+  "correspondence": {
+    "en": "Read 物极必反 (“things at their extreme reverse”) here as a formation’s rising demand exhausting the very reserve its requests do not read. A strict fall can wait until the stop. Read 否极泰来 (“adversity gives way to prosperity”) as a return conditional on clearing, unit refill and restart. The saying extends renewal beyond those premises. In Sima Guang’s Xun jian shi Kang, Zhang Wenjie’s household example, 由俭入奢易，由奢入俭难 describes an easier passage from frugality into luxury. Reading luxury as the high rest, that order holds exactly when 2θ ≤ H. The band also admits equality and the reverse order. Recognizing such a threshold in a household calls for evidence about its two basins."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean",
+  "aliases": [
+    "Becoming.Reversal.funded_turn",
+    "Becoming.Reversal.paid_fall_iff",
+    "Becoming.Reversal.course_balances",
+    "Becoming.Reversal.cycle",
+    "Becoming.Reversal.two_rest_cost"
+  ],
+  "dependencies": [
+    {
+      "id": "where-a-rising-take-ends",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Strict gains in credited success accumulate over the positive reserve prefix."
+      }
+    },
+    {
+      "id": "a-rise-past-the-inflow-is-drawn-from-beyond",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The bound on both stocks converts credited growth beyond inflow into a fall in reserve."
+      }
+    },
+    {
+      "id": "where-a-run-turns",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The relation compares paid takes at two time indices. An initial rise and later stop supply the order and its failure. Bounded rest also supplies a fixed endpoint in the push theorem."
+      }
+    },
+    {
+      "id": "supported-renewal-recovery",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Net giving during release reaches the refill target within the deficit."
+      }
+    },
+    {
+      "id": "recurrence-without-premise",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "A return of the full state repeats at every multiple of the return time."
+      }
+    },
+    {
+      "id": "threshold-in-the-state-plane",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The exact leading threshold separates the downward-closed basin of zero."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "turning-in-time",
+      "detail": {
+        "en": "Reserve-blind rising use first meets stock. Here payment changes success and therefore the next request."
+      }
+    },
+    {
+      "id": "derived-evolutionary-drawdown-and-transitions",
+      "detail": {
+        "en": "Cohort exhaustion uses selection, embodied conversion and a cohort floor."
+      }
+    },
+    {
+      "id": "the-draws-before",
+      "detail": {
+        "en": "Changing a past draw can change the eventual rest under a restored draw."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Reversal.funded_turn",
+        "Becoming.Reversal.course_balances",
+        "Becoming.Reversal.drawing_accounts",
+        "Becoming.Reversal.paid_fall_iff",
+        "Becoming.Reversal.cycle",
+        "Becoming.Reversal.two_rest_cost",
+        "Becoming.Reversal.frozen_run",
+        "Becoming.Reversal.rises_until_empty",
+        "Becoming.Reversal.matching_inflow",
+        "Becoming.Reversal.empty_absorbs",
+        "Becoming.Reversal.refilled_absorbs",
+        "Becoming.Reversal.uncleared_restart",
+        "Becoming.Reversal.three_orders"
+      ],
+      "sha256": "43eb96ffcea516ba460813c8a9435b69ec93a8f3d3c12908641cd6284126e916"
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    }
+  ]
+}

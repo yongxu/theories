@@ -179,7 +179,7 @@
         "Becoming.ScopeDynamics.OpenCompositionBridge.tighterGate_replace_witness",
         "Becoming.ScopeDynamics.OpenCompositionBridge.blindDefector_vs_reciprocal_open"
       ],
-      "sha256": "f1fafe7db631df2a5fd97b4aa4ac584d3e9e104724ca8b8c9af180df41d4fb94"
+      "sha256": "d5252265ad1a1212a93a41795f1a5b8c9cbb7fd31e70e6009e80e8c6610b879a"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-wave2-l1-l4-2026-11-24/NOTE.md",
@@ -189,7 +189,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
       "declarations": []
     }
   ],

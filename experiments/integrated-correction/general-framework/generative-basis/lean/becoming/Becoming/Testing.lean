@@ -1,3 +1,4 @@
+import Becoming.LevelsRelated
 import Becoming.Feedback
 import Becoming.Witnesses
 
@@ -546,38 +547,25 @@ theorem alike_within_closed {region : F → Prop}
       fun admits c requires => Nat.le_trans (admits c requires)
         (Nat.le_of_eq (same g member c (.inl ⟨t, requires⟩)).symm)⟩,
      fun c observed => same g member c (.inr observed)⟩
-  have levels : ∀ t, ∀ s, s ≤ t →
-      ∀ g, region g → ∀ c, W.CoupledInto obs g c → W.level s c = W'.level s c := fun t =>
-    Nat.rec (motive := fun t => ∀ s, s ≤ t →
-        ∀ g, region g → ∀ c, W.CoupledInto obs g c → W.level s c = W'.level s c)
-      (fun s le => match s, le with
-        | 0, _ => start
-        | _ + 1, le => absurd le (Nat.not_succ_le_zero _))
-      (fun t ih s le g member c registers =>
-        match Nat.lt_or_eq_of_le le with
-        | .inl before => ih s (Nat.le_of_lt_succ before) g member c registers
-        | .inr same => same ▸
-          have upTo : ∀ h, region h → W.AlikeThroughUpTo obs h W.level W'.level t :=
-            fun h inside r le' => alikeOf r (ih r le') h inside
-          have each : ∀ h, h ∈ L.present t →
-              L.take t h c = L'.take t h c ∧ L.give t h c = L'.give t h c := fun h mem =>
-            exchange_agrees_within closed closed' (present t) member registers mem
-              fun inside => responds h inside t (upTo h inside) g c member registers
-          have taken : L.taken t c = L'.taken t c :=
-            (total_congr_on fun h mem => (each h mem).1).trans
-              (congrArg (fun as => total as fun h => L'.take t h c) (present t))
-          have given : L.given t c = L'.given t c :=
-            (total_congr_on fun h mem => (each h mem).2).trans
-              (congrArg (fun as => total as fun h => L'.give t h c) (present t))
-          have now := ih t (Nat.le_refl t) g member c registers
-          add_right_cancel (L.taken t c)
-            ((balanced t g c member registers c (.head _)).trans
-              ((congrArg (· + L.given t c) now).trans
-                ((congrArg (W'.level t c + ·) given).trans
-                  ((balanced' t g c member registers c (.head _)).symm.trans
-                    (congrArg (W'.level (t + 1) c + ·) taken.symm))))))
-      t
-  fun t g member => alikeOf t (levels t t (Nat.le_refl t)) g member
+  fun t g member => alikeOf t (fun g' inside c registers =>
+    levels_related_until (L := L) (L' := L') (W := W) (W' := W') keptByExchange_eq
+      (A := fun _ c => ∃ g, region g ∧ W.CoupledInto obs g c) (N := t)
+      (fun s _ c ⟨g, m, r⟩ => balanced s g c m r c (.head _))
+      (fun s _ c ⟨g, m, r⟩ => balanced' s g c m r c (.head _))
+      (fun _ _ _ h => h)
+      (fun c ⟨g, m, r⟩ => start g m c r)
+      (fun s _ hist c ⟨g, m, r⟩ =>
+        have each : ∀ h, h ∈ L.present s →
+            L.take s h c = L'.take s h c ∧ L.give s h c = L'.give s h c := fun h mem =>
+          exchange_agrees_within closed closed' (present s) m r mem fun inside' =>
+            responds h inside' s
+              (fun q le => alikeOf q (fun g'' m'' d reg => hist q le d ⟨g'', m'', reg⟩) h inside')
+              g c m r
+        ⟨(total_congr_on fun h mem => (each h mem).1).trans
+            (congrArg (fun as => total as fun h => L'.take s h c) (present s)),
+         (total_congr_on fun h mem => (each h mem).2).trans
+            (congrArg (fun as => total as fun h => L'.give s h c) (present s))⟩)
+      t (Nat.le_refl t) c ⟨g', inside, registers⟩) g member
 
 /-- Reach blindness where the members respond, for `f`'s coupling closure drawn through both
 flows. -/

@@ -9,7 +9,7 @@ import Becoming.PacedStock
 /-!
 # Cross-Seam Unification Loop (`Becoming.SeamLoop`)
 
-AI-written (Wave II Core Convergence, 25 November 2026). Terminal `L2` 0-axiom core module
+Wave II Core Convergence, 25 November 2026. Terminal `L2` 0-axiom core module
 (`0` axioms, `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `funext`, `0` `sorry`,
 `0` `private`, `0` `lemma`, `0` `class`, `0` unnamed `instance`, `0` `native_decide`,
 `0` `MARKET_WORDS` in declaration names) closing five cross-seam bridges:
@@ -922,7 +922,7 @@ theorem seamLoop_metaethical_firewall {Pos F D : Type} (p : Pos) (f : F)
 
 end BackEdgeAndFirewall
 
-/-! ## Section 6: ThreePhasePlant Bridge (`section ThreePhaseBridge`, AI-written, 27 November 2026) -/
+/-! ## Section 6: ThreePhasePlant Bridge (`section ThreePhaseBridge`, 27 November 2026) -/
 
 section ThreePhaseBridge
 

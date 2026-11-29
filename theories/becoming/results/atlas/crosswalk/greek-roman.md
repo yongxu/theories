@@ -39,7 +39,7 @@ Greek and Roman thought on change, measure, form, ends, the good life and the ci
 - Natural ends, or regimes as a kind or a cycle
 - Stored source text for this domain: sources/ has no Greek or Latin text folder (61 entries listed), and a search by name finds only passing mentions, so no quote here can be checked and none was fetched
 - Natural law, or natural rank among persons
-- A need with an upper bound: too much of a thing as what ends a formation. A need here is met from below. Thin neighbours only: overcompensating giving can cycle for ever (02) and end levels above a top (review/SCIENCES.md), and the optimum laws of 05 name it as not shown
+- A need with an upper bound, read as too much of a thing ending a formation. A band exact on both sides stands where its cap is given (a-need-with-a-cap), and on an intake grid a bounded benefit with diminishing increments against a linear injury helps on exactly one initial interval of doses (stopping-at-a-peak-of-intake). That excess ends the formation needs a further premise and is not shown
 - Justice as a compact. The philosophy dossier (P-27) says contractualism appears only as an objection or not at all; Scanlon is cited there on aggregation only, and 05's thesis refuses bargaining as explanation
 
 ## Its entries

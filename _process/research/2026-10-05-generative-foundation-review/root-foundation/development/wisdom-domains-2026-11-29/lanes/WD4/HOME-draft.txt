@@ -1,0 +1,7 @@
+<!-- Append to 02-MAP.md#r-a-need-with-a-cap. -->
+Under the same premises, the actual level as cap gives the support floor by recognition (`Flow.supported_iff_within_margin_at`).
+
+<a id="r-stopping-at-a-peak-of-intake"></a>
+**Theorem** (whole-number intake). Let benefit bounded by `K` accrue from zero in nonincreasing increments. If the first increment exceeds positive unit injury `c`, benefit exceeds total injury exactly at doses 1…u. Then `cu < K`. Only u+1 can tie beyond u, and every later dose harms (`Measure.hormesis_interval`). Here the two processes determine the bounds. The preceding theorem assumes a band. On a finite grid assume grades rise strictly toward a reachable peak from either side. If the proxy rises from peak to bound, every optimum of a proxy-rising order on that flank has the least grade (`Measure.flank_least`). From zero, comparing the next grade stops at the peak (`Measure.peak_stop`). For stops `a < b`, equal readings at `a` preclude a common exact rule (`Measure.split_stop` by `Kernel.Modal.agree_refutes_closed_cert`, [record](../results/records/stopping-at-a-peak-of-intake.md)).
+
+**Reading.** Read 过犹不及 alongside the interval and 知止 as the look-ahead stop. *On Ancient Medicine* §9 seeks the measure in the patient’s experience, while ending a formation requires a further premise.

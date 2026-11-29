@@ -6,7 +6,7 @@ import UniversalKernel.Instances
 /-!
 # Universal Process Kernel (`UniversalKernel`)
 
-AI-written (Phase C2 + Wave 1 Core Kernel II Downward Inversion, 27–28 November 2026). Umbrella
+Phase C2 + Wave 1 Core Kernel II Downward Inversion, 27–28 November 2026. Umbrella
 module uniting Tier 0b operational interfaces delegated downward onto `OperationalSpace.Base`
 (`AdmissibleMap`, `Distinguishability`, `ContractiveTube`, `MetaethicalFirewallWitness`),
 proved-once universal laws (`dpi_comp`, `ContractiveTube.certifies_kernel`, `l3_commutant_drain_viability_split`,

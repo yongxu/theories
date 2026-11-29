@@ -830,9 +830,9 @@ theorem run_judges_iff [DecidableEq K] {V : Type x} (π : S → K) (f : S → V)
     (∃ judge : K → V, ∀ k, k < n → judge ((reducedRun π r).state k) = f (r.state k)) ↔
       ∀ j k, j < n → k < n → π (r.state j) = π (r.state k) → f (r.state j) = f (r.state k) := by
   constructor
-  · intro found j k lj lk same
-    match found with
-    | ⟨judge, judges⟩ => exact (judges j lj).symm.trans ((congrArg judge same).trans (judges k lk))
+  · exact fun ⟨_, judges⟩ => Kernel.Modal.judge_alike_on (D := fun i => i < n)
+      (q := fun i => π (r.state i)) (f := fun i => f (r.state i))
+      (fun _ _ _ h h' => h.symm.trans h') judges
   · intro lumped
     have onFamily : LumpedOn (visited r n) π f := fun _ _ mem mem' same =>
       match (mem_visited r).mp mem, (mem_visited r).mp mem' with
@@ -849,10 +849,8 @@ theorem no_run_judge_of_merged {V : Type x} (π : S → K) (f : S → V) (r : Ru
     (lj : j < n) (lk : k < n) (merged : π (r.state j) = π (r.state k))
     (apart : f (r.state j) ≠ f (r.state k)) :
     ¬ ∃ judge : K → V, ∀ i, i < n → judge ((reducedRun π r).state i) = f (r.state i) :=
-  fun ⟨judge, judges⟩ => no_judge_of_merged ((mem_visited r).mpr ⟨j, lj, rfl⟩)
-    ((mem_visited r).mpr ⟨k, lk, rfl⟩) merged apart
-    ⟨judge, fun _ mem => match (mem_visited r).mp mem with
-      | ⟨i, li, at_i⟩ => Eq.mp (congrArg (fun x => judge (π x) = f x) at_i) (judges i li)⟩
+  Kernel.Modal.merged_refutes_judge (D := fun i => i < n) (q := fun i => π (r.state i))
+    (f := fun i => f (r.state i)) (fun _ _ _ h h' => h.symm.trans h') lj lk merged apart
 
 end Readout
 

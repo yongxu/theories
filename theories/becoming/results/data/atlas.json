@@ -360,7 +360,7 @@
   "E": 10,
   "F": 24,
   "G": 18,
-  "H": 67
+  "H": 69
  },
  "dynamics": [
   {
@@ -21980,13 +21980,6 @@
      },
      {
       "used": "Becoming.RuleCapture.locked_stays",
-      "dynamic": "closed-capture",
-      "in": [
-       "Becoming.ClosedCapture.lock_outlives_loss"
-      ]
-     },
-     {
-      "used": "Becoming.RuleCapture.locked_stays",
       "dynamic": "readers-drawn-from-the-selected",
       "in": [
        "Becoming.ClosedCapture.agreeing_stays"
@@ -22364,13 +22357,6 @@
     "uses": [
      {
       "dynamic": "capture-through-the-rule",
-      "used": "Becoming.RuleCapture.locked_stays",
-      "in": [
-       "Becoming.ClosedCapture.lock_outlives_loss"
-      ]
-     },
-     {
-      "dynamic": "capture-through-the-rule",
       "used": "Becoming.RuleCapture.perturbation_absorbed",
       "in": [
        "Becoming.ClosedCapture.reading_absorbed"
@@ -22388,13 +22374,6 @@
       "used": "Becoming.RuleCapture.uniform_locks",
       "in": [
        "Becoming.ClosedCapture.readers_uniform_locks"
-      ]
-     },
-     {
-      "dynamic": "a-counter-rule-read-from-its-own-share",
-      "used": "Becoming.RuleCapture.locked_stays",
-      "in": [
-       "Becoming.ClosedCapture.lock_outlives_loss"
       ]
      },
      {
@@ -25210,13 +25189,6 @@
      },
      {
       "used": "Becoming.RuleCapture.locked_stays",
-      "dynamic": "closed-capture",
-      "in": [
-       "Becoming.ClosedCapture.lock_outlives_loss"
-      ]
-     },
-     {
-      "used": "Becoming.RuleCapture.locked_stays",
       "dynamic": "readers-drawn-from-the-selected",
       "in": [
        "Becoming.ClosedCapture.agreeing_stays"
@@ -27710,13 +27682,14 @@
    },
    "family": "D",
    "mechanism": {
-    "en": "Natural weights, listed hypotheses and records, exact posteriors; the tie fixed and pointwise. Two hypotheses a likelihood ties, its weights agreeing on them at every value of the record, keep their prior order given every record weighing something under them. A course of seeking chooses each experiment with a weight read from the course so far; the choice weights are the same under every hypothesis, so a pair every experiment ties is tied over every course, and where the prior weighs the false one strictly above the true one, no course of seeking corrects it, whatever the policy of choice. Choosing by a rule with natural weights reading expected free energy is one such policy (periphery). In a witness of three coins, seeking keeps the tied order with only the experiment reading agreement and turns it, from the same outcome, once an experiment reading both tosses is chosen: seeking corrects within what some experiment it can choose separates, and not beyond. That actual agents' likelihoods tie what matters is not shown."
+    "en": "Natural weights, listed hypotheses and records, exact posteriors; the tie fixed and pointwise. Two hypotheses a likelihood ties, its weights agreeing on them at every value of the record, keep their prior order given every record weighing something under them. A course of seeking chooses each experiment with a weight read from the course so far; the choice weights are the same under every hypothesis, so a pair every experiment ties is tied over every course, and where the prior weighs the false one strictly above the true one, no course of seeking corrects it, whatever the policy of choice. Choosing by a rule with natural weights reading expected free energy is one such policy (periphery). In a witness of three coins, seeking keeps the tied order with only the experiment reading agreement and turns it, from the same outcome, once an experiment reading both tosses is chosen: seeking corrects within what some experiment it can choose separates, and not beyond. That actual agents' likelihoods tie what matters is not shown. In the noiseless support model every answer off support has zero likelihood. Rules agreeing on all supported questions give every course the same weight under any history-dependent policy. If model IDs are listed once, a listed positive-prior rule has positive posterior weight on a listed course exactly when it fits every answer, provided the policy and the source give every recorded question positive weight."
    },
    "records": [
     "what-seeking-cannot-separate",
     "expected-free-energy-and-its-terms",
     "free-energy-bound-in-counts",
-    "free-energy-bounds-surprisal"
+    "free-energy-bounds-surprisal",
+    "support-and-posterior-concentration"
    ],
    "standing": [
     {
@@ -27738,6 +27711,11 @@
      "record": "free-energy-bounds-surprisal",
      "status": "recorded-checked",
      "kind": "theorem"
+    },
+    {
+     "record": "support-and-posterior-concentration",
+     "status": "recorded-checked",
+     "kind": "theorem"
     }
    ],
    "declarations": [
@@ -27752,7 +27730,10 @@
     "Becoming.LumpedSeeking.Agree.keeps_tails",
     "Becoming.LumpedSeeking.Agree.seeking_keeps_tails",
     "Becoming.LumpedSeeking.Agree.seeking_turns_tails",
-    "Becoming.ExpectedFreeEnergy.efe_seeking_keeps_order"
+    "Becoming.ExpectedFreeEnergy.efe_seeking_keeps_order",
+    "Becoming.SeekingOffSupport.seek_pos_iff_fits",
+    "Becoming.SeekingOffSupport.seek_on_support",
+    "Becoming.SeekingOffSupport.posterior_pos_iff_learn"
    ],
    "base": "any type",
    "hypotheses": [
@@ -27786,6 +27767,13 @@
      "text": {
       "en": "For seeking: a policy is one experiment, the hidden state fixed over a course, the preferences one for every experiment, a rule reading the expected free energies and the experiment (so a fixed habit), with natural weights for the core's law; the join takes natural weights, hypotheses listed once, and a listed course its policy chooses with some weight; profiles compared classically.",
       "zh": "于探求：一策略即一实验，隐状态于历程中不变，偏好于每一实验相同，规则读期望自由能与实验（故含固定之习惯），核心之律需其为自然数权重；相接需自然数权重、假设列而不重、策略以某权重所选之所列历程；轮廓之比较为经典。"
+     }
+    },
+    {
+     "record": "support-and-posterior-concentration",
+     "index": 1,
+     "text": {
+      "en": "The noiseless likelihood gives all off-support answers weight zero. Candidate IDs are listed once. The candidate is listed with positive prior, the course is listed, and the history-dependent policy and source give positive weight to each recorded question."
      }
     }
    ],
@@ -27849,7 +27837,8 @@
    "sources": [
     "theories/becoming/chapters/03-KNOWING.md#r-what-seeking-cannot-separate",
     "theories/becoming/chapters/03-KNOWING.md#r-selection-when-the-lumping-changes",
-    "theories/becoming/chapters/03-KNOWING.md#r-expected-free-energy-and-its-terms"
+    "theories/becoming/chapters/03-KNOWING.md#r-expected-free-energy-and-its-terms",
+    "theories/becoming/chapters/03-KNOWING.md#r-support-and-posterior-concentration"
    ],
    "standing_without_record": null,
    "premises": [
@@ -27926,10 +27915,33 @@
       "lumpedseeking-listed",
       "lumpedseeking-wrong"
      ]
+    },
+    {
+     "law": "Becoming.SeekingOffSupport.seek_pos_iff_fits",
+     "takes": [
+      "k3-decided",
+      "seeking-positive-course"
+     ]
+    },
+    {
+     "law": "Becoming.SeekingOffSupport.seek_on_support",
+     "takes": [
+      "k3-decided",
+      "seeking-support-agreement"
+     ]
+    },
+    {
+     "law": "Becoming.SeekingOffSupport.posterior_pos_iff_learn",
+     "takes": [
+      "k3-decided",
+      "card-listed",
+      "seeking-positive-course",
+      "seeking-listed-prior-course"
+     ]
     }
    ],
    "uses_between_proofs": {
-    "read": 9,
+    "read": 12,
     "uses": [],
     "chains": [],
     "used_by": [],
@@ -29002,7 +29014,7 @@
       {
        "law": "Becoming.Iteration.iter_largest",
        "how": {
-        "en": "Fixes the general law's step to regionStep R Q (Q here and every R-successor in the class), monotone by region_mono, its start to Q, taken into itself by the step's first component, and its list to one holding every state where Q holds (within, passed unchanged); iter_largest gives the iterate at the list's length as the largest class inside Q that regionStep preserves, «所闭之承最大» gives what holds throughout R's closure as the largest class inside Q closed under R, and held_iff_iter shows each inside the other. It uses the list, through iter_largest's iter_postfixed and iter_persists; held_iff_iter has no induction of its own. Iteration.iter_largest is listed under kept-at-the-length-of-a-list (its record, law 1)."
+        "en": "Fixes the general law's step to regionStep R Q (Q here and every R-successor in the class, the kernel's guarded box step guardBoxOp R Q), monotone by region_mono, its start to Q, every value of the step lying in Q by the step's first component, and its list to one holding every state where Q holds (within, passed unchanged). Iteration.iter_iff_gfp, proved from iter_largest alone, gives the iterate at the list's length as Kernel.Modal.Gfp of that step, and the kernel's Kernel.Modal.gfp_guardBoxOp_iff_within_closure gives that fixed point as what holds throughout R's closure; held_iff_iter is the two composed and has no induction of its own. It uses the list, through iter_largest's iter_postfixed and iter_persists. Iteration.iter_largest and Iteration.iter_iff_gfp are listed under kept-at-the-length-of-a-list (its record, laws 1 and 2)."
        }
       }
      ]
@@ -29010,16 +29022,19 @@
    ],
    "uses_between_proofs": {
     "read": 17,
-    "uses": [
+    "uses": [],
+    "chains": [
      {
-      "dynamic": "kept-at-the-length-of-a-list",
-      "used": "Becoming.Iteration.iter_largest",
-      "in": [
-       "Becoming.held_iff_iter"
+      "dynamics": [
+       "kept-at-the-length-of-a-list"
+      ],
+      "chain": [
+       "Becoming.held_iff_iter",
+       "Becoming.Iteration.iter_iff_gfp",
+       "Becoming.Iteration.iter_largest"
       ]
      }
     ],
-    "chains": [],
     "used_by": [
      {
       "used": "Becoming.Viability.kernel_iff_held",
@@ -30289,14 +30304,26 @@
    },
    "family": "D",
    "mechanism": {
-    "en": "Any type; values decided only where an extrapolation needs them. An extrapolation maps a prefix of a course to a proposed value or silence. With two values no prefix fixes the next value: the prefix continues with either, and a proposal is not right on both, even among courses of worlds a list holds. For every extrapolation and every map moving each value, the diagonal course makes each value proposed miss, and no list holds its history-keeping realization. Extrapolation by elimination, the candidates supplied from outside the learning, never passes a candidate that accords. Over the lasso candidates in diagonal order, where a determined law's orbit is held by a list of length N, read through a map with decided values, it misses fewer than tri N times (a coarse bound), it is not the case that it misses at arbitrarily late steps, and that it has come to rest cannot be refuted, though no prefix shows when. Coming to rest is stated here only as a double negation; the step of rest is Identification's."
+    "en": "Any type; values decided only where an extrapolation needs them. An extrapolation maps a prefix of a course to a proposed value or silence. With two values no prefix fixes the next value: the prefix continues with either, and a proposal is not right on both, even among courses of worlds a list holds. For every extrapolation and every map moving each value, the diagonal course makes each value proposed miss, and no list holds its history-keeping realization. Extrapolation by elimination, the candidates supplied from outside the learning, never passes a candidate that accords. Over the lasso candidates in diagonal order, where a determined law's orbit is held by a list of length N, read through a map with decided values, it misses fewer than tri N times (a coarse bound), it is not the case that it misses at arbitrarily late steps, and that it has come to rest cannot be refuted, though no prefix shows when. Coming to rest is stated here only as a double negation; the step of rest is Identification's. If a listed rule fits the whole course, each majority-vote mistake leaves at most half the survivors. The Boolean cube has a realizable course attaining the bound. Every total deterministic Boolean predictor misses every round on its own diagonal, while the better constant misses at most half."
    },
    "records": [
-    "learning-by-refutation"
+    "learning-by-refutation",
+    "batch-and-online-shattering",
+    "private-draws-and-diagonal-regret"
    ],
    "standing": [
     {
      "record": "learning-by-refutation",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    },
+    {
+     "record": "batch-and-online-shattering",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    },
+    {
+     "record": "private-draws-and-diagonal-regret",
      "status": "recorded-checked",
      "kind": "theorem"
     }
@@ -30318,7 +30345,10 @@
     "Becoming.Learning.stable_unrefuted",
     "Becoming.Learning.merged_bound",
     "Becoming.Learning.merged_unrested",
-    "Becoming.Learning.Alternate.rests"
+    "Becoming.Learning.Alternate.rests",
+    "Becoming.VotedElimination.realizable_halving",
+    "Becoming.VotedElimination.cube_tight",
+    "Becoming.VotedElimination.two_constant_wall"
    ],
    "base": "any type",
    "hypotheses": [
@@ -30352,6 +30382,20 @@
      "text": {
       "en": "Coming to rest is stated only as a double negation (rest_unrefuted, held_rest_unrefuted, stable_unrefuted), the names carrying “unrefuted”: the step of rest is not stated here, and is not shown impossible.",
       "zh": "停息只以双重否定陈述（rest_unrefuted、held_rest_unrefuted、stable_unrefuted），名称带“unrefuted”：此处不给出停息之步，也并未证明不能给出。"
+     }
+    },
+    {
+     "record": "batch-and-online-shattering",
+     "index": 2,
+     "text": {
+      "en": "The online witness concerns the majority vote with one initial vote per cube rule, eliminating rules on a miss and breaking ties toward true."
+     }
+    },
+    {
+     "record": "private-draws-and-diagonal-regret",
+     "index": 1,
+     "text": {
+      "en": "The diagonal predictor returns a Boolean using only earlier labels. For Hedge, the initial expert law is uniform, N > 0, η > 0 and every full-information loss vector has entries in [0,1]."
      }
     }
    ],
@@ -30452,7 +30496,9 @@
    "beyond": null,
    "sources": [
     "theories/becoming/chapters/03-KNOWING.md#r-learning-by-refutation",
-    "theories/becoming/chapters/03-KNOWING.md#refutation"
+    "theories/becoming/chapters/03-KNOWING.md#refutation",
+    "theories/becoming/chapters/03-KNOWING.md#r-batch-and-online-shattering",
+    "theories/becoming/chapters/03-KNOWING.md#r-private-draws-and-diagonal-regret"
    ],
    "standing_without_record": null,
    "premises": [
@@ -30570,11 +30616,33 @@
      "takes": [
       "learning-from-three"
      ]
+    },
+    {
+     "law": "Becoming.VotedElimination.realizable_halving",
+     "takes": [
+      "voting-listed-fit"
+     ]
+    },
+    {
+     "law": "Becoming.VotedElimination.cube_tight",
+     "takes": []
+    },
+    {
+     "law": "Becoming.VotedElimination.two_constant_wall",
+     "takes": []
     }
    ],
    "uses_between_proofs": {
-    "read": 17,
-    "uses": [],
+    "read": 20,
+    "uses": [
+     {
+      "dynamic": "least-loss-rest",
+      "used": "Becoming.Amounts.rests",
+      "in": [
+       "Becoming.Learning.misses_not_recurring"
+      ]
+     }
+    ],
     "chains": [
      {
       "dynamics": [
@@ -45099,6 +45167,13 @@
     "used_by": [
      {
       "used": "Becoming.Amounts.rests",
+      "dynamic": "learning-by-refutation",
+      "in": [
+       "Becoming.Learning.misses_not_recurring"
+      ]
+     },
+     {
+      "used": "Becoming.Amounts.rests",
       "dynamic": "becoming-renewal-reading",
       "in": [
        "Becoming.falls_not_recurring"
@@ -53960,7 +54035,7 @@
       {
        "law": "Becoming.held_iff_iter",
        "how": {
-        "en": "held_iff_iter with the relation the process's steps (Steps P), the requirement the guard and a list holding every configuration within the guard, the kernel read through kernel_iff_held (under a-reading-kept-by-its-update) as what holds at every configuration the closure of the steps reaches; held_iff_iter calls iter_largest with the step regionStep (Steps P) guard (the guard here and every successor in the class; monotone, region_mono), the start the guard (taken into itself, by the step's first part) and the list, and matches the largest class it gives with the largest region inside the guard closed under the steps («所闭之承最大»). It uses the list, which need hold only the configurations within the guard."
+        "en": "held_iff_iter with the relation the process's steps (Steps P), the requirement the guard and a list holding every configuration within the guard, the kernel read through kernel_iff_held (under a-reading-kept-by-its-update) as what holds at every configuration the closure of the steps reaches; held_iff_iter is Kernel.Modal.gfp_guardBoxOp_iff_within_closure composed with Iteration.iter_iff_gfp at the step regionStep (Steps P) guard (the guard here and every successor in the class; monotone, region_mono), the start the guard (every value of the step within it, by the step's first part) and the list: the iterate at the list's length is the greatest fixed point of that step, which is what holds throughout the closure of the steps. It uses the list, which need hold only the configurations within the guard."
        }
       }
      ]
@@ -54089,6 +54164,314 @@
    }
   },
   {
+   "id": "kept-by-choosing-acts",
+   "name": {
+    "en": "Kept by choosing acts: the control kernel, certified by a policy"
+   },
+   "family": "H",
+   "mechanism": {
+    "en": "Any process, a side condition on acts and a guard: the control step keeps a state where the guard holds there and some allowed act takes every successor into the class. The step is monotone and its greatest fixed point is the control kernel: it unfolds into one step of itself, holds every class the step takes into itself, lies inside the guard, and grows with the allowed acts and with the guard. A class is taken into itself exactly when some policy, a relation from states to acts, offers an allowed act at each of its states and keeps every successor of an offered act inside it; no act is chosen. With the policy fixed the controlled kernel is an uncontrolled one: a state is in the control kernel exactly when, for some policy, every state reached along the process restricted to that policy meets the guard and is offered an allowed act. With one act the control kernel and the uncontrolled kernel coincide; with an inhabited set of acts all allowed the uncontrolled kernel lies inside the control kernel, and a four-state case separates them, a state kept by choosing one act and lost by the other. Where a list holds every state meeting the guard, the kernel is the iterate of the step from the guard at the list's length (beside kept-at-the-length-of-a-list). Keeping a guard by a choice of moves over a horizon is this step at the side condition that the act has a successor, and the winning region of the partial-observation game is the control kernel of the belief process. Beside never-leaving-a-guard, where no act is chosen and every course must stay: here some act at each state suffices."
+   },
+   "records": [
+    "control-kernel-and-policy-certificate"
+   ],
+   "standing": [
+    {
+     "record": "control-kernel-and-policy-certificate",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "Becoming.ControlKernel.ctrlOp_mono",
+    "Becoming.ControlKernel.ctrlKernel_unfold",
+    "Becoming.ControlKernel.ctrlKernel_coinduction",
+    "Becoming.ControlKernel.ctrlKernel_postFixed",
+    "Becoming.ControlKernel.ctrlKernel_guard",
+    "Becoming.ControlKernel.ctrlKernel_mono",
+    "Becoming.ControlKernel.postFixed_iff_policyCert",
+    "Becoming.ControlKernel.ctrlKernel_iff_policy",
+    "Becoming.ControlKernel.policyCert_iff_boxPostFixed",
+    "Becoming.ControlKernel.policyCert_closedLoop_kernel",
+    "Becoming.ControlKernel.policyCert_trace_guard",
+    "Becoming.ControlKernel.policyCert_trace_live",
+    "Becoming.ControlKernel.ctrlKernel_iff_policy_boxKernel",
+    "Becoming.ControlKernel.ctrlKernel_iff_closedLoop",
+    "Becoming.ControlKernel.boxKernel_iff_ctrlKernel",
+    "Becoming.ControlKernel.boxKernel_sub_ctrlKernel",
+    "Becoming.ControlKernel.ctrlKernel_sub_boxKernel",
+    "Becoming.ControlKernel.ctrlKernel_iff_boxKernel_of_one_act",
+    "Becoming.ControlKernel.Witness.between",
+    "Becoming.ControlKernel.Witness.box_without_ctrl",
+    "Becoming.ControlKernel.gfp_iff_iter",
+    "Becoming.ControlKernel.ctrlKernel_iff_iter",
+    "Becoming.GuardHorizon.viable_iff_closed",
+    "Becoming.GuardHorizon.choice_mono",
+    "ConstructiveSynthesis.ControlBridge.safetyOp_iff_ctrlOp",
+    "ConstructiveSynthesis.ControlBridge.winningBelief_eq_ctrlKernel",
+    "ConstructiveSynthesis.ControlBridge.winningBelief_iff_policy"
+   ],
+   "base": "any process",
+   "hypotheses": [
+    {
+     "record": "control-kernel-and-policy-certificate",
+     "index": 1,
+     "text": {
+      "en": "Steps are discrete and labelled by acts; a step may have several successors, and all of them count."
+     }
+    },
+    {
+     "record": "control-kernel-and-policy-certificate",
+     "index": 2,
+     "text": {
+      "en": "The side condition on acts is supplied. The laws hold for every side condition; which one fits a situation is not part of them."
+     }
+    },
+    {
+     "record": "control-kernel-and-policy-certificate",
+     "index": 3,
+     "text": {
+      "en": "For the finite computation, the states meeting the guard are given as a list."
+     }
+    },
+    {
+     "record": "control-kernel-and-policy-certificate",
+     "index": 4,
+     "text": {
+      "en": "The core declarations use no Lean axiom. The identification with the partial-observation winning region uses Lean's standard axioms through the library's fixed point on sets."
+     }
+    }
+   ],
+   "forbids": null,
+   "exits": [],
+   "transitions": [],
+   "tests": [],
+   "open": [
+    {
+     "en": "A policy here is a relation. A rule that names one act at each state needs a choice among the offered acts, which is not made.",
+     "source": "theories/becoming/results/records/control-kernel-and-policy-certificate.md#does-not-show--未表明"
+    },
+    {
+     "en": "No endless course is constructed. What is shown is that every finite course of the closed loop meets the guard and can be continued by an allowed act.",
+     "source": "theories/becoming/results/records/control-kernel-and-policy-certificate.md#does-not-show--未表明"
+    },
+    {
+     "en": "Where the states meeting the guard cannot be listed, the iteration law says nothing; the fixed-point laws still hold.",
+     "source": "theories/becoming/results/records/control-kernel-and-policy-certificate.md#does-not-show--未表明"
+    },
+    {
+     "en": "That an actual controller's acts, their side condition and their successors are those of the process is a recognition no theorem here gives.",
+     "source": "theories/becoming/results/records/control-kernel-and-policy-certificate.md#does-not-show--未表明"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": null,
+   "sources": [
+    "theories/becoming/results/records/control-kernel-and-policy-certificate.md#laws--规律"
+   ],
+   "standing_without_record": null,
+   "premises": [],
+   "uses_between_proofs": {
+    "read": 24,
+    "uses": [],
+    "chains": [
+     {
+      "dynamics": [
+       "kept-at-the-length-of-a-list"
+      ],
+      "chain": [
+       "Becoming.ControlKernel.gfp_iff_iter",
+       "Becoming.Iteration.iter_iff_gfp",
+       "Becoming.Iteration.iter_largest"
+      ]
+     }
+    ],
+    "used_by": [
+     {
+      "used": "Becoming.ControlKernel.ctrlKernel_coinduction",
+      "dynamic": "kept-by-a-policy-that-reads-through-a-relation",
+      "in": [
+       "Becoming.ObservedControl.obsKernel_sub_ctrlKernel",
+       "Becoming.ObservedControl.Fork.start_ctrl"
+      ]
+     },
+     {
+      "used": "Becoming.ControlKernel.ctrlKernel_postFixed",
+      "dynamic": "kept-by-a-policy-that-reads-through-a-relation",
+      "in": [
+       "Becoming.ObservedControl.obsKernel_static_iff"
+      ]
+     },
+     {
+      "used": "Becoming.ControlKernel.policyCert_iff_boxPostFixed",
+      "dynamic": "kept-by-a-policy-that-reads-through-a-relation",
+      "in": [
+       "Becoming.ObservedControl.obsKernel_one_iff",
+       "Becoming.ObservedControl.obsCert_iff_boxPostFixed"
+      ]
+     },
+     {
+      "used": "Becoming.GuardHorizon.choice_mono",
+      "dynamic": "kept-at-the-length-of-a-list",
+      "in": [
+       "Becoming.GuardHorizon.viable_persists"
+      ]
+     }
+    ],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": [
+      "ConstructiveSynthesis.ControlBridge.safetyOp_iff_ctrlOp",
+      "ConstructiveSynthesis.ControlBridge.winningBelief_eq_ctrlKernel",
+      "ConstructiveSynthesis.ControlBridge.winningBelief_iff_policy"
+     ]
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    }
+   }
+  },
+  {
+   "id": "kept-by-a-policy-that-reads-through-a-relation",
+   "name": {
+    "en": "Kept by a policy that reads only through a relation"
+   },
+   "family": "H",
+   "mechanism": {
+    "en": "A reading, any relation on states, and a policy with no memory that reads through it: an act offered at a state is offered at every state the reading joins it to. The states held by a certificate whose policy reads through the reading and offers only allowed acts lie inside the control kernel (kept-by-choosing-acts). They grow as the reading grows finer, are the control kernel at the identity reading, and at the reading that holds everything alike are those kept by one act throughout. In a five-state case a start is in the control kernel and in no observed certificate, since one step leads to either of two states held alike that need different acts; each of those two alone is observed, so the observed states are themselves the class of no observed certificate. The step that defines observed certificates lacks monotonicity, so no largest class gives the observed states as the control kernel is given. With the policy fixed, an observed certificate is a class the closed loop takes into itself under the guard that an allowed act is offered; a state is observed exactly when some reading policy keeps that guard at every state reached. On the whole carrier such a policy, with the guard everywhere, is exactly a response common over the reading within the allowed acts (a-reading-kept-by-its-update lists that response); on a class it is one over the closure of the reading drawn back to the class, for some policy."
+   },
+   "records": [
+    "control-by-a-policy-that-reads-through-a-relation"
+   ],
+   "standing": [
+    {
+     "record": "control-by-a-policy-that-reads-through-a-relation",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
+   "declarations": [
+    "Becoming.ObservedControl.obsKernel_sub_ctrlKernel",
+    "Becoming.ObservedControl.obsKernel_mono",
+    "Becoming.ObservedControl.obsKernel_static_iff",
+    "Becoming.ObservedControl.obsKernel_one_iff",
+    "Becoming.ObservedControl.Offer.not_enough",
+    "Becoming.ObservedControl.Fork.strict",
+    "Becoming.ObservedControl.Fork.start_ctrl",
+    "Becoming.ObservedControl.Fork.start_not_observed",
+    "Becoming.ObservedControl.Fork.left_observed",
+    "Becoming.ObservedControl.Fork.right_observed",
+    "Becoming.ObservedControl.Fork.twins_apart",
+    "Becoming.ObservedControl.Fork.gfp_not_postFixed",
+    "Becoming.ObservedControl.obsCert_iff_boxPostFixed",
+    "Becoming.ObservedControl.obsKernel_iff_policy_boxKernel",
+    "Becoming.ObservedControl.obsKernel_iff_closedLoop",
+    "Becoming.ObservedControl.obsCert_whole_iff_common",
+    "Becoming.ObservedControl.obsCert_whole_exists_iff",
+    "Becoming.ObservedControl.obsCert_iff_common",
+    "Becoming.ObservedControl.obsCert_of_rule"
+   ],
+   "base": "any process",
+   "hypotheses": [
+    {
+     "record": "control-by-a-policy-that-reads-through-a-relation",
+     "index": 1,
+     "text": {
+      "en": "The reading is any relation on states; a map's sameness of value is the usual case. The policy reads through it when an act offered at a state is offered at every state the relation joins it to."
+     }
+    },
+    {
+     "record": "control-by-a-policy-that-reads-through-a-relation",
+     "index": 2,
+     "text": {
+      "en": "An observed certificate offers only allowed acts on its class. Without this clause a policy offering every act would qualify, and a two-state case shows the correspondence with a common response then fails."
+     }
+    },
+    {
+     "record": "control-by-a-policy-that-reads-through-a-relation",
+     "index": 3,
+     "text": {
+      "en": "The policy is a relation and has no memory: what it offers depends on the present state through the reading only."
+     }
+    },
+    {
+     "record": "control-by-a-policy-that-reads-through-a-relation",
+     "index": 4,
+     "text": {
+      "en": "No Lean axiom is used."
+     }
+    }
+   ],
+   "forbids": null,
+   "exits": [],
+   "transitions": [],
+   "tests": [],
+   "open": [
+    {
+     "en": "A policy that remembers what it has seen is outside this law; that case is the belief construction, which is proved over the library's sets.",
+     "source": "theories/becoming/results/records/control-by-a-policy-that-reads-through-a-relation.md#does-not-show--未表明"
+    },
+    {
+     "en": "The step that defines observed certificates is shown to lack monotonicity, so the observed states are given by no largest class in the way the control kernel is.",
+     "source": "theories/becoming/results/records/control-by-a-policy-that-reads-through-a-relation.md#does-not-show--未表明"
+    },
+    {
+     "en": "That an actual controller sees its situation only through a given reading is a recognition no theorem here gives.",
+     "source": "theories/becoming/results/records/control-by-a-policy-that-reads-through-a-relation.md#does-not-show--未表明"
+    }
+   ],
+   "valence": "none asserted",
+   "beyond": null,
+   "sources": [
+    "theories/becoming/results/records/control-by-a-policy-that-reads-through-a-relation.md#laws--规律"
+   ],
+   "standing_without_record": null,
+   "premises": [],
+   "uses_between_proofs": {
+    "read": 19,
+    "uses": [
+     {
+      "dynamic": "kept-by-choosing-acts",
+      "used": "Becoming.ControlKernel.ctrlKernel_coinduction",
+      "in": [
+       "Becoming.ObservedControl.obsKernel_sub_ctrlKernel",
+       "Becoming.ObservedControl.Fork.start_ctrl"
+      ]
+     },
+     {
+      "dynamic": "kept-by-choosing-acts",
+      "used": "Becoming.ControlKernel.ctrlKernel_postFixed",
+      "in": [
+       "Becoming.ObservedControl.obsKernel_static_iff"
+      ]
+     },
+     {
+      "dynamic": "kept-by-choosing-acts",
+      "used": "Becoming.ControlKernel.policyCert_iff_boxPostFixed",
+      "in": [
+       "Becoming.ObservedControl.obsKernel_one_iff",
+       "Becoming.ObservedControl.obsCert_iff_boxPostFixed"
+      ]
+     }
+    ],
+    "chains": [],
+    "used_by": [],
+    "shared": [],
+    "not_read": {
+     "theorems_of_the_receipt_without_row": [],
+     "receipt_declarations_not_theorems": [],
+     "not_in_the_receipt_as_written": []
+    },
+    "no_row": {
+     "in_modules_behind": [],
+     "other": []
+    }
+   }
+  },
+  {
    "id": "kept-at-the-length-of-a-list",
    "name": {
     "en": "The largest class a step preserves, reached at a list's length",
@@ -54096,7 +54479,7 @@
    },
    "family": "H",
    "mechanism": {
-    "en": "A step on classes of states and a start: the iterate at 0 is the start, and the iterate at n + 1 is the step applied to the iterate at n. The step is monotone where a class inside another has its step inside the other's step. Where a monotone step takes the start into itself, each iterate lies inside the one before and inside the start. Where also a list holds every member of the start, a state is in the iterate at the list's length exactly where it is in every iterate (iter_iff_all); and that iterate lies inside the start, lies inside its own step, and contains every class inside the start that lies inside its own step: the largest class inside the start that the step preserves (iter_largest). With no list, for a monotone step, a class inside the start that the step preserves lies in every iterate (postfixed_in_iter). The other way, where a monotone step's start lies inside its own step, each iterate lies inside the next (iter_succ). Let G be that a state y is in the iterate at a list's length. Where the step is monotone, its start lies inside its own step, the step commutes with implication to G (for every class W and state z: if z is in the step of the class of states t where (W t → G) → G, and if z in the step of W gives G, then G), and the list holds every state at which membership in the start implies G, y in any iterate is in the iterate at the list's length (iter_within_length). If every monotone step on a one-state type took membership in iterate 2 from the empty start to membership in iterate 1, every proposition would be decided (singleton_rise_needs_em). Theorems the Lean proves by calling a declaration of the law: with a list of every state at which Q holds, Q holds throughout the closure of a relation from s exactly where s is in the iterate at the list's length, from Q, of the step asking Q here and every successor in the class (held_iff_iter, by iter_largest and by «所闭之承最大», which states that what holds throughout the closure is the largest class inside Q that the relation's successors keep; listed under a-reading-kept-by-its-update); with a list of every state within a guard, a state viable for as many steps as the list is long has an enabled move all of whose outcomes are viable for as many (GuardHorizon.viable_persists, by iter_persists); with a list of every configuration, the guard is keepable from s (some run from s stays within the guard) exactly where s is in the iterate at the list's length, from the guard, of the step asking the guard here and some move with an outcome in the class (Viability.keepable_iff_count, by iter_largest and by Onward.KeepsMoving.run, which takes that list; listed under never-leaving-a-guard); with a list of every code whose class lies within the guard, and where after each usable move from such a code's class every class seen is exactly the class of some code, a code's class is kept for as many steps as the list is long exactly where it lies in some family of classes within the guard each of which has a usable move after which every class seen is in the family (Viability.coded_kept_iff_closed: from kept to a closed family by iter_postfixed with iter_iff_kept; back by keptFor_of_closed, by its own induction on the number of steps, which uses no declaration of the law); with a list of length n + 1 of every state, a state that reaches the target within some number m of steps reaches it within n (reach_within_pred_length, by iter_within_pred_length: for a monotone step whose start lies inside its own step, with a list of length n + 1 of every state, where the step commutes with implication to G, G being that y is in iterate n, and the states at which membership in the start implies G are exactly those in one implication step from everything, y in any iterate is in iterate n); with a list of every configuration of a process, a configuration is the end of some trace of exactly as many moves as the list is long exactly where, for every n, it is the end of some trace of exactly n moves (Branching.reachable_iff_all, by iter_iff_all). Beside recurrence-without-premise (family F), where a list holds every member of a sequence of states and the sequence revisits from every step on: here the list holds the members of the start, the states at which membership in the start implies G, or every state; the step is on classes, and no run or process is in the statements of the law itself. It is placed in family H, kept regions, because what the law concludes is a class the step keeps: the largest class inside the start that the step preserves (iter_largest); no statement of it is of a cycle or an alternation, as in family F."
+    "en": "A step on classes of states and a start: the iterate at 0 is the start, and the iterate at n + 1 is the step applied to the iterate at n. The step is monotone where a class inside another has its step inside the other's step. Where a monotone step takes the start into itself, each iterate lies inside the one before and inside the start. Where also a list holds every member of the start, a state is in the iterate at the list's length exactly where it is in every iterate (iter_iff_all); and that iterate lies inside the start, lies inside its own step, and contains every class inside the start that lies inside its own step: the largest class inside the start that the step preserves (iter_largest). With no list, for a monotone step, a class inside the start that the step preserves lies in every iterate (postfixed_in_iter). The other way, where a monotone step's start lies inside its own step, each iterate lies inside the next (iter_succ). Let G be that a state y is in the iterate at a list's length. Where the step is monotone, its start lies inside its own step, the step commutes with implication to G (for every class W and state z: if z is in the step of the class of states t where (W t → G) → G, and if z in the step of W gives G, then G), and the list holds every state at which membership in the start implies G, y in any iterate is in the iterate at the list's length (iter_within_length). If every monotone step on a one-state type took membership in iterate 2 from the empty start to membership in iterate 1, every proposition would be decided (singleton_rise_needs_em). Theorems the Lean proves by calling a declaration of the law: with a list of every state at which Q holds, Q holds throughout the closure of a relation from s exactly where s is in the iterate at the list's length, from Q, of the step asking Q here and every successor in the class (held_iff_iter, by iter_largest through Iteration.iter_iff_gfp, which reads the iterate at the list's length as the kernel's greatest fixed point of the step, and by the kernel's Kernel.Modal.gfp_guardBoxOp_iff_within_closure, which reads that fixed point as what holds throughout the closure; listed under a-reading-kept-by-its-update); with a list of every state within a guard, a state viable for as many steps as the list is long has an enabled move all of whose outcomes are viable for as many (GuardHorizon.viable_persists, by iter_persists); with a list of every configuration, the guard is keepable from s (some run from s stays within the guard) exactly where s is in the iterate at the list's length, from the guard, of the step asking the guard here and some move with an outcome in the class (Viability.keepable_iff_count, by iter_largest and by Onward.KeepsMoving.run, which takes that list; listed under never-leaving-a-guard); with a list of every code whose class lies within the guard, and where after each usable move from such a code's class every class seen is exactly the class of some code, a code's class is kept for as many steps as the list is long exactly where it lies in some family of classes within the guard each of which has a usable move after which every class seen is in the family (Viability.coded_kept_iff_closed: from kept to a closed family by iter_postfixed with iter_iff_kept; back by keptFor_of_closed, by its own induction on the number of steps, which uses no declaration of the law); with a list of length n + 1 of every state, a state that reaches the target within some number m of steps reaches it within n (reach_within_pred_length, by iter_within_pred_length: for a monotone step whose start lies inside its own step, with a list of length n + 1 of every state, where the step commutes with implication to G, G being that y is in iterate n, and the states at which membership in the start implies G are exactly those in one implication step from everything, y in any iterate is in iterate n); with a list of every configuration of a process, a configuration is the end of some trace of exactly as many moves as the list is long exactly where, for every n, it is the end of some trace of exactly n moves (Branching.reachable_iff_all, by iter_iff_all). Beside recurrence-without-premise (family F), where a list holds every member of a sequence of states and the sequence revisits from every step on: here the list holds the members of the start, the states at which membership in the start implies G, or every state; the step is on classes, and no run or process is in the statements of the law itself. It is placed in family H, kept regions, because what the law concludes is a class the step keeps: the largest class inside the start that the step preserves (iter_largest); no statement of it is of a cycle or an alternation, as in family F."
    },
    "records": [
     "kept-at-the-length-of-a-list"
@@ -54224,16 +54607,17 @@
    ],
    "uses_between_proofs": {
     "read": 15,
-    "uses": [],
+    "uses": [
+     {
+      "dynamic": "kept-by-choosing-acts",
+      "used": "Becoming.GuardHorizon.choice_mono",
+      "in": [
+       "Becoming.GuardHorizon.viable_persists"
+      ]
+     }
+    ],
     "chains": [],
     "used_by": [
-     {
-      "used": "Becoming.Iteration.iter_largest",
-      "dynamic": "a-reading-kept-by-its-update",
-      "in": [
-       "Becoming.held_iff_iter"
-      ]
-     },
      {
       "used": "Becoming.Iteration.iter_largest",
       "dynamic": "never-leaving-a-guard",
@@ -61256,14 +61640,13 @@
       "used": "Becoming.lax_kernel_of_certificate",
       "dynamic": "master-alignment-spine-and-sharpness",
       "in": [
-       "Becoming.AlignmentSpine.ComposedSpine.master_spine_multiscale_transfer"
+       "Becoming.AlignmentSpine.ComposedSpine.prodProcess_kernel_reserveSafe_transformsViably_of_laxSim"
       ]
      },
      {
       "used": "Becoming.lax_kernel_of_certificate",
       "dynamic": "polynomial-dynamic-interfaces-and-coupled-laxity",
       "in": [
-       "Becoming.PolyComposition.coupled_closed_lax_kernel",
        "Becoming.PolyComposition.CoupledSmallGainWitness.coupled_small_gain_viable"
       ]
      },
@@ -62981,7 +63364,7 @@
     "Becoming.AlignmentSpine.ComposedSpine.master_spine_upgrade_fleet_viable",
     "Becoming.AlignmentSpine.ComposedSpine.master_spine_upgrade_scope_viable",
     "Becoming.AlignmentSpine.ComposedSpine.master_spine_hide_viable",
-    "Becoming.AlignmentSpine.ComposedSpine.master_spine_multiscale_transfer",
+    "Becoming.AlignmentSpine.ComposedSpine.prodProcess_kernel_reserveSafe_transformsViably_of_laxSim",
     "Becoming.AlignmentSpine.AlignmentDichotomy.alignmentSpine_cannot_entail_unrestricted",
     "Becoming.AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy",
     "Becoming.AlignmentSpine.SharpnessSuite.master_sharpness_suite_complete",
@@ -63090,7 +63473,7 @@
       "dynamic": "lax-multi-scale-viability",
       "used": "Becoming.lax_kernel_of_certificate",
       "in": [
-       "Becoming.AlignmentSpine.ComposedSpine.master_spine_multiscale_transfer"
+       "Becoming.AlignmentSpine.ComposedSpine.prodProcess_kernel_reserveSafe_transformsViably_of_laxSim"
       ]
      },
      {
@@ -63800,9 +64183,12 @@
     "Becoming.PolyComposition.SubstrateLaxSim",
     "Becoming.PolyComposition.OpenSubLaxSim",
     "Becoming.PolyComposition.jointOneStepGain",
-    "Becoming.PolyComposition.iterStepGain",
-    "Becoming.PolyComposition.closedTrace_proj",
-    "Becoming.PolyComposition.coupled_excursion_bound",
+    "Becoming.PolyComposition.OpenSubLaxSim.compose",
+    "Becoming.PolyComposition.closeOneStepGain",
+    "Becoming.PolyComposition.closeBlockGain",
+    "Becoming.PolyComposition.closed_excursion_bound",
+    "Becoming.PolyComposition.closed_laxSim",
+    "Becoming.PolyComposition.closed_lax_kernel",
     "Becoming.PolyComposition.coupledBlockGain",
     "Becoming.PolyComposition.coupled_closed_laxSim",
     "Becoming.PolyComposition.coupled_closed_lax_kernel",
@@ -63824,7 +64210,7 @@
      "record": "polynomial-dynamic-interfaces-and-coupled-laxity",
      "index": 2,
      "text": {
-      "en": "Serialized reconfiguration requires Transactions.fresh gating, reserve headroom ≥ slack, mode lag/silence/warning bounds, and non-expansive stepBoth transitions; coupled LaxSim requires SubstrateLaxSim/OpenSubLaxSim moduli with coupledBlockGain Δ + ε ≤ Δ."
+      "en": "Serialized reconfiguration requires Transactions.fresh gating, reserve headroom ≥ slack, mode lag/silence/warning bounds, and non-expansive stepBoth transitions; the closing law requires SubstrateLaxSim/OpenSubLaxSim moduli with α Δ + ε ≤ Δ of closed_laxSim (for two parts coupledBlockGain Δ + max ε ≤ Δ); N parts are indexed by one type with common state types; the sealed closing requires observations that split through wireObs (obs_split), outer tolerances that lift (tol_lifts), a kept-site draw modulus, one sampling schedule for every level, and no environment draw on the hidden sites."
      }
     }
    ],
@@ -63980,7 +64366,6 @@
       "dynamic": "lax-multi-scale-viability",
       "used": "Becoming.lax_kernel_of_certificate",
       "in": [
-       "Becoming.PolyComposition.coupled_closed_lax_kernel",
        "Becoming.PolyComposition.CoupledSmallGainWitness.coupled_small_gain_viable"
       ]
      }
@@ -64022,7 +64407,8 @@
        "lax-multi-scale-viability"
       ],
       "chain": [
-       "Becoming.PolyComposition.coupled_closed_lax_kernel",
+       "Becoming.PolyComposition.closed_lax_kernel",
+       "Becoming.PolyComposition.closed_lax_kernel_with",
        "Becoming.PolyComposition.laxSim_trace_epoch",
        "Becoming.LaxSim.epoch_trace"
       ]
@@ -64158,7 +64544,10 @@
       "Becoming.PolyComposition.SubstrateLaxSim",
       "Becoming.PolyComposition.OpenSubLaxSim",
       "Becoming.PolyComposition.jointOneStepGain",
-      "Becoming.PolyComposition.iterStepGain",
+      "Becoming.PolyComposition.OpenSubLaxSim.compose",
+      "Becoming.PolyComposition.closeOneStepGain",
+      "Becoming.PolyComposition.closeBlockGain",
+      "Becoming.PolyComposition.closed_laxSim",
       "Becoming.PolyComposition.coupledBlockGain",
       "Becoming.PolyComposition.coupled_closed_laxSim"
      ],
@@ -75093,7 +75482,7 @@
      "record": "scale-irreducibility-hierarchy",
      "index": 2,
      "text": {
-      "en": "Pre-registered scale-irreducibility-lab (v1.0.0, freeze 87d9abebe, seeds 6001..6040) supports H3 pooling rescue (1.000 vs 0.000 withdrawal) while keeping DEFEATED walls where k*mu > S_ext (H1, H2: 0.000) and under std=0.95 noise + 1.15/tick stealth drain (H4: 0.000)."
+      "en": "Pre-registered scale-irreducibility-lab (v1.0.0, freeze 87d9abebe, seeds 6001..6040): every arm survived 0/40 in H1, H2 and H4, so those frozen predictions failed; H1 and H2 were infeasible for every arm by construction (lift caps bind before the horizon). H3's 1.000 vs 0.000 follows from arm constants that differ in more than pooling, an arithmetic illustration of symmetric_harvest_pooling_rescues."
      }
     }
    ],
@@ -75498,9 +75887,7 @@
     "GenerativeViability.unguarded_field_predator_drain_wall",
     "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
     "GenerativeViability.loveField_evaluative_firewall",
-    "GenerativeViability.l2_stochastic_care_field_capacity_iff",
-    "GenerativeViability.l2_assimilation_coarse_defect_vs_plural_refinement",
-    "GenerativeViability.l3_intrusive_definition_disturbs_other_vs_commuting_care",
+    "GenerativeViability.three_class_mean_increment_identity_and_threshold",
     "GenerativeViability.love_field_cross_layer_periodic_table"
    ],
    "base": "any type",
@@ -75577,12 +75964,6 @@
      ]
     },
     {
-     "law": "GenerativeViability.l2_stochastic_care_field_capacity_iff",
-     "takes": [
-      "lf-two-sided-care-cone-and-symmetric-field-gate"
-     ]
-    },
-    {
      "law": "GenerativeViability.love_field_cross_layer_periodic_table",
      "takes": [
       "card-discrete-steps",
@@ -75612,9 +75993,7 @@
       "GenerativeViability.unguarded_field_predator_drain_wall",
       "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
       "GenerativeViability.loveField_evaluative_firewall",
-      "GenerativeViability.l2_stochastic_care_field_capacity_iff",
-      "GenerativeViability.l2_assimilation_coarse_defect_vs_plural_refinement",
-      "GenerativeViability.l3_intrusive_definition_disturbs_other_vs_commuting_care",
+      "GenerativeViability.three_class_mean_increment_identity_and_threshold",
       "GenerativeViability.love_field_cross_layer_periodic_table"
      ]
     },
@@ -75795,7 +76174,7 @@
    },
    "family": "B",
    "mechanism": {
-    "en": "Layers unindexed entity carriers, concern circles, per-entity floors/reserves, and harm predicates onto OpenOntology stages via contravariant ConcernPullback (anti-aliasing embed_inj, monotone concern, conservative non-inflation entity_reserve_le, harm_pullback) and OpenConcernChain (paired with the constructive Rule-2 diagonal sensor-grounding boundary), proves universal non-sealing, finite-circle tower escape, infinite diagonal live-context escape, and ScopeLadder escalation (1 -> 2 -> 4 -> 5); derives harm-aware Moore refinement (harmBehavRefineEq) separating 3-block w3HarmEq from 2-block dynamics-only eqLeft with exact minority-erasure wall vs eternal protection and all-15-partition uniqueness on dom4; establishes L2 assortment/bistable/discount phase thresholds and exact 1/8 leakage sharpness for paramLeakyHarmKernel (0 project-L3 imports); proves native L3 QuantumConcernStage commutant-hidden harm healing, non-commuting Z-monitoring harm, and Bell relational irreducibility; and separates the mutually coupled zero-free-side-parameter L1 <-> L2 <-> L3 CoupledThreeLayerCoreLaw from the companion ConcernPhaseRegimeBundleLaw under universal 4-dimension evaluative independence."
+    "en": "Layers unindexed entity carriers, concern circles, per-entity floors/reserves, and harm predicates onto OpenOntology stages via contravariant ConcernPullback (anti-aliasing embed_inj, monotone concern, conservative non-inflation entity_reserve_le, harm_pullback) and OpenConcernChain (paired with the constructive Rule-2 diagonal sensor-grounding boundary), proves universal non-sealing, finite-circle tower escape, infinite diagonal live-context escape, and ScopeLadder escalation (1 -> 2 -> 4 -> 5); derives harm-aware Moore refinement (harmBehavRefineEq) separating 3-block w3HarmEq from 2-block dynamics-only eqLeft with exact minority-erasure wall vs eternal protection and all-15-partition uniqueness on dom4; establishes L2 assortment/bistable/discount phase thresholds and exact 1/8 leakage sharpness for paramLeakyHarmKernel (0 project-L3 imports); proves native L3 QuantumConcernStage commutant-hidden harm healing, non-commuting Z-monitoring harm, and Bell relational irreducibility; and separates the mutually coupled zero-free-side-parameter L1 <-> L2 <-> L3 NonConstantCondensesAcrossThreeLayers from the companion ConcernPhaseRegimeCells under universal 4-dimension evaluative independence."
    },
    "records": [
     "concern-emergence-and-open-ontology-phases"
@@ -75822,13 +76201,13 @@
     "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4",
     "ConcernEmergence.ScaleConcern.w3_macro_kernel_lifts_to_micro_closedLoop",
     "ConcernEmergence.ContinuousPhase.assort_phase_drift_sign_iff",
-    "ConcernEmergence.ContinuousPhase.bistable_critical_mass_phase_transition",
+    "ConcernEmergence.ContinuousPhase.synergyOrbit_two_basins_at_tippingPoint",
     "ConcernEmergence.ContinuousPhase.discount_myopia_phase_threshold_iff",
     "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff",
     "ConcernEmergence.QuantumConcern.quantumConcernStage_commutant_blind_then_healed",
     "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
     "ConcernEmergence.QuantumConcern.quantumConcernStage_bell_entangled_entity_irreducible",
-    "ConcernEmergence.PeriodicTable.coupledThreeLayerCoreLaw_inhabited",
+    "ConcernEmergence.PeriodicTable.nonConstantCondensesAcrossThreeLayers_canonical",
     "ConcernEmergence.PeriodicTable.concernEmergence_three_layer_combined_firewall",
     "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table"
    ],
@@ -75935,13 +76314,13 @@
       "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4",
       "ConcernEmergence.ScaleConcern.w3_macro_kernel_lifts_to_micro_closedLoop",
       "ConcernEmergence.ContinuousPhase.assort_phase_drift_sign_iff",
-      "ConcernEmergence.ContinuousPhase.bistable_critical_mass_phase_transition",
+      "ConcernEmergence.ContinuousPhase.synergyOrbit_two_basins_at_tippingPoint",
       "ConcernEmergence.ContinuousPhase.discount_myopia_phase_threshold_iff",
       "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff",
       "ConcernEmergence.QuantumConcern.quantumConcernStage_commutant_blind_then_healed",
       "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
       "ConcernEmergence.QuantumConcern.quantumConcernStage_bell_entangled_entity_irreducible",
-      "ConcernEmergence.PeriodicTable.coupledThreeLayerCoreLaw_inhabited",
+      "ConcernEmergence.PeriodicTable.nonConstantCondensesAcrossThreeLayers_canonical",
       "ConcernEmergence.PeriodicTable.concernEmergence_three_layer_combined_firewall",
       "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table"
      ]
@@ -114399,7 +114778,7 @@
     "GenerativeViability.cf2_precision_agility_tradeoff_l2"
    ],
    "holds_in": [
-    "GenerativeViability.genuineCognitiveFlowLaw_inhabited"
+    "GenerativeViability.holdKeepsFloorSteerFalls_witness"
    ],
    "fails_in": [
     "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
@@ -114417,7 +114796,7 @@
     "en": "positive viability floors, duty-cycle care cone (P * dB <= give <= P * sA), enabling autonomy (drawB <= soloRenewEnab), and collective surplus covering verified vulnerability (dBase + vulnCap <= Y)"
    },
    "statement": {
-    "en": "duty_cycle_care_cone_viable_and_rescues assumes 0 < period, drawA <= renewA, renewB <= drawB, initial headroom, and P * (drawB - renewB) <= give <= P * (renewA - drawA); possessive_vs_enabling_coupled_reserve_fiber_split assumes soloRenewPoss < drawB <= soloRenewEnab; symmetric_careFieldGate_admits_vulnerability_and_blocks_predation assumes floor <= R0, dBase + vulnCap <= Y, and downstreamSupport < feedbackSupport; l2_stochastic_care_field_capacity_iff assumes real-valued rates sAct, pVuln, dVuln, pPred, dPred."
+    "en": "duty_cycle_care_cone_viable_and_rescues assumes 0 < period, drawA <= renewA, renewB <= drawB, initial headroom, and P * (drawB - renewB) <= give <= P * (renewA - drawA); possessive_vs_enabling_coupled_reserve_fiber_split assumes soloRenewPoss < drawB <= soloRenewEnab; symmetric_careFieldGate_admits_vulnerability_and_blocks_predation assumes floor <= R0, dBase + vulnCap <= Y, and downstreamSupport < feedbackSupport."
    },
    "kind": "hypothesis of a law",
    "lean": [
@@ -114426,11 +114805,10 @@
     "GenerativeViability.assimilation_collapses_while_plurality_survives",
     "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
     "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
-    "GenerativeViability.l2_stochastic_care_field_capacity_iff",
     "GenerativeViability.love_field_cross_layer_periodic_table"
    ],
    "holds_in": [
-    "GenerativeViability.genuineLoveFieldLaw_inhabited"
+    "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
    ],
    "fails_in": [
     "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
@@ -114466,8 +114844,8 @@
     "OpenOntology.PeriodicTable.open_ontology_periodic_table"
    ],
    "holds_in": [
-    "OpenOntology.genuineOpenOntologyLaw_inhabited",
-    "OpenOntology.PeriodicTable.threeLayerOpenOntologyLaw_inhabited"
+    "OpenOntology.openKeptNonSealingObsGrow_towerStep",
+    "OpenOntology.PeriodicTable.openOntologyCondensesAcrossThreeLayers_canonical"
    ],
    "fails_in": [
     "OpenOntology.unanchored_extension_wireheads_floor",
@@ -114498,15 +114876,15 @@
     "ConcernEmergence.ScaleConcern.harmBehavRefineEq_stabilized_congruent",
     "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4",
     "ConcernEmergence.ScaleConcern.w3_macro_kernel_lifts_to_micro_closedLoop",
-    "ConcernEmergence.ContinuousPhase.bistable_critical_mass_phase_transition",
+    "ConcernEmergence.ContinuousPhase.synergyOrbit_two_basins_at_tippingPoint",
     "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff",
     "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
     "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table"
    ],
    "holds_in": [
-    "ConcernEmergence.genuineConcernEmergenceLaw_inhabited",
-    "ConcernEmergence.PeriodicTable.coupledThreeLayerCoreLaw_inhabited",
-    "ConcernEmergence.PeriodicTable.concernPhaseRegimeBundleLaw_inhabited"
+    "ConcernEmergence.concernKeptNonSealingEntitiesGrow_towerStep",
+    "ConcernEmergence.PeriodicTable.nonConstantCondensesAcrossThreeLayers_canonical",
+    "ConcernEmergence.PeriodicTable.concernPhaseRegimeCells_canonical"
    ],
    "fails_in": [
     "ConcernEmergence.unanchored_amnesia_abandons_dependent",
@@ -114520,6 +114898,86 @@
     "Lean"
    ],
    "page": "theories/becoming/results/atlas/premises/b.md"
+  },
+  {
+   "id": "seeking-positive-course",
+   "name": {
+    "en": "Positive question weight along the course"
+   },
+   "statement": {
+    "en": "Each recorded question has positive source weight and positive policy weight given the preceding questions and answers."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.SeekingOffSupport.questionWeight"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/chapters/03-KNOWING.md#r-support-and-posterior-concentration",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/d.md"
+  },
+  {
+   "id": "seeking-support-agreement",
+   "name": {
+    "en": "Agreement on supported questions"
+   },
+   "statement": {
+    "en": "The two rules agree at every question with positive source weight."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.SeekingOffSupport.tied_on_support"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/chapters/03-KNOWING.md#r-support-and-posterior-concentration",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/d.md"
+  },
+  {
+   "id": "seeking-listed-prior-course",
+   "name": {
+    "en": "Listed course and positive-prior candidate"
+   },
+   "statement": {
+    "en": "The course belongs to the course list, and the candidate belongs to the candidate list with strictly positive prior weight."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.SeekingOffSupport.posterior_pos_iff_learn"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/chapters/03-KNOWING.md#r-support-and-posterior-concentration",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/d.md"
+  },
+  {
+   "id": "voting-listed-fit",
+   "name": {
+    "en": "A listed rule fits the course"
+   },
+   "statement": {
+    "en": "One rule in the voters’ initial list agrees with every recorded answer."
+   },
+   "kind": "hypothesis of a law",
+   "lean": [
+    "Becoming.Narrowing.Fits"
+   ],
+   "holds_in": [],
+   "fails_in": [],
+   "home": "theories/becoming/chapters/03-KNOWING.md#r-batch-and-online-shattering",
+   "seeded_from": [
+    "Lean"
+   ],
+   "page": "theories/becoming/results/atlas/premises/d.md"
   }
  ],
  "bindings": [
@@ -124588,7 +125046,7 @@
       ]
      },
      {
-      "en": "A need with an upper bound: too much of a thing as what ends a formation. A need here is met from below. Thin neighbours only: overcompensating giving can cycle for ever (02) and end levels above a top (review/SCIENCES.md), and the optimum laws of 05 name it as not shown",
+      "en": "A need with an upper bound, read as too much of a thing ending a formation. A band exact on both sides stands where its cap is given (a-need-with-a-cap), and on an intake grid a bounded benefit with diminishing increments against a linear injury helps on exactly one initial interval of doses (stopping-at-a-peak-of-intake). That excess ends the formation needs a further premise and is not shown",
       "searched": [
        "too much",
        "upper need",
@@ -125537,7 +125995,7 @@
       ]
      },
      {
-      "en": "Hysteresis in the live chapters (0 hits); 2 records use the word in correspondence fields. A band in a parameter is only proposed, in cx-dpc-hysteresis, and no law runs a path through one",
+      "en": "A path through a hysteresis band in the live chapters. Two-way switching after a temporary parameter change is proved on the periphery (ConcernEmergence's bistable laws), and on a monotone law with two rests the least pushes down and up are exact (when-success-spends-its-reserve); no chapter law runs a parameter loop",
       "searched": [
        "hysteres",
        "critical mass",
@@ -125755,7 +126213,7 @@
     ],
     "absent": [
      {
-      "en": "Alternative stable states as a named concept, with a parameter loop. The forms stand: 'basins' in two records, two rests in the adjusted laws, MutualInhibition. 'Bistable' occurs only in S-16's credit to Dekker and in a market record; 'hysteresis' only in two correspondence fields",
+      "en": "Alternative stable states with a parameter loop. The forms stand: 'basins' in two records, two rests in the adjusted laws, MutualInhibition, the bistable laws of ConcernEmergence on the periphery, and the exact pushes between two rests (when-success-spends-its-reserve); no ecological parameter loop is run",
       "searched": [
        "alternative stable",
        "stable state",
@@ -125845,7 +126303,7 @@
       ]
      },
      {
-      "en": "Life-history and genome-decay classics: senescence, Gompertz, Muller's ratchet, mutational meltdown, Dollo's law, the Baldwin effect, bet-hedging",
+      "en": "Life-history and genome-decay classics: senescence, Gompertz, Muller's ratchet, mutational meltdown, Dollo's law, the Baldwin effect. Bet-hedging's core is now proved in counts: a type with the smaller geometric step falls behind on a share of courses tending to one, whatever the means (mean-and-typical-growth-on-a-course)",
       "searched": [
        "senescence",
        "Gompertz",
@@ -125882,7 +126340,7 @@
       ]
      },
      {
-      "en": "Cultural evolution as a field: Boyd and Richerson. 04 has 'cultural transmission' once, in a list of alternatives",
+      "en": "Cultural evolution as a field: Boyd and Richerson. One step of it stands: after one handoff the best of a cohort copying one teacher exceeds the teacher on average exactly from a first cohort size (best-skill-under-independent-copying); many handoffs are not stated",
       "searched": [
        "Boyd",
        "Richerson",
@@ -126004,7 +126462,7 @@
      {
       "what": "Information cascades, read as copying; a pool read by its majority; Condorcet's jury as a reading in records",
       "where": "theories/becoming/chapters/05-COLLECTIVES.md#r-readers-reading-readers",
-      "extent": "Bikhchandani on 2 live lines and in 2 records; Condorcet in 2 records, on no live line; TR3 frozen on the cascade's premise, not run"
+      "extent": "Bikhchandani on 2 live lines and in 2 records; Condorcet's jury theorem proved for every odd size in counts, with copies keeping one report's share (odd-jury-error); TR3 frozen on the cascade's premise, not run"
      },
      {
       "what": "The market model and its assessment against conventional control",
@@ -126107,7 +126565,7 @@
       ]
      },
      {
-      "en": "Arrow's impossibility and the Paretian liberal. 'Arrow' in the live text is Arrow and Fisher 1974.",
+      "en": "The Paretian liberal (Sen). Arrow's impossibility is proved for decidable weak orders, a finite electorate and three alternatives (arrow-aggregation).",
       "searched": [
        "Arrow",
        "impossibilit (one live line, unrelated)",
@@ -219063,19 +219521,19 @@
   "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "printed_from": {
-   "commit": "c8c63f5bc21368022e3341baacc2495d1bb00d83",
-   "core_run": "20261128T235219.484476Z"
+   "commit": "117a4c7e15a37b665a91f1955cb994f0e8c43647",
+   "core_run": "20261129T191502.046872Z"
   },
-  "core_sources_sha256": "d50c77834c1d8be807f4908d71ebb5c1a2840fa824c74554d39da0f169d7d250",
+  "core_sources_sha256": "b1f8bfb78ddc17db24ab96e277843a65998cc587573bbc702c9fec33234f8ab2",
   "counts": {
-   "modules": 474,
-   "theorems": 23727,
-   "uses_without_row": 65
+   "modules": 498,
+   "theorems": 24418,
+   "uses_without_row": 96
   },
   "counted": {
-   "modules": 474,
-   "theorems": 23727,
-   "uses_without_row": 65
+   "modules": 498,
+   "theorems": 24418,
+   "uses_without_row": 96
   },
   "binds_receipt": true,
   "modules_behind": []

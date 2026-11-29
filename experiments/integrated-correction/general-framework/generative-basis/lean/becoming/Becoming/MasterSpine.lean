@@ -1,5 +1,5 @@
 /-
-AI-written (Wave U5, 2026-11-24).
+Wave U5, 2026-11-24.
 `Becoming.MasterSpine` — End-to-end 0-axiom `Init`-only compositional master spine.
 
 No incomplete proofs, zero axioms (0 `propext`, 0 `Classical.choice`, 0 `Quot.sound`, 0 Streicher K),
@@ -21,7 +21,7 @@ import Becoming.GrammarMap
 /-!
 # Becoming Master Spine (`Becoming.MasterSpine`)
 
-AI-written (Wave U5) constructive 0-axiom core integration joining:
+Wave U5 constructive 0-axiom core integration joining:
 
 1. **Section 1 — Constructive Compositional Adapters:**
    Uniform-carrier polynomial-to-open lifting (`polyUniformToOpenComponent`,

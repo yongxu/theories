@@ -183,7 +183,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenEndedComposition.lean",
       "role": "proof",
-      "sha256": "cc76973c46a675a7eff142e15d8d8d4fe1f7c90ea1b451611bfd5ddc908ba047",
+      "sha256": "be3c754e4ff63da12a1f06673b91fca0f3887dfa04c8850cf5211c9007e2b9e6",
       "declarations": [
         "Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.epochChain_certifies_upgrade",
         "Becoming.OpenEndedComposition.BlindSensorUpgradeWitness.no_static_anchoredSelfMod_envelope",
@@ -257,7 +257,7 @@
         "Becoming.OpenEndedComposition.constantEpoch_iff_transformsViably",
         "Becoming.OpenEndedComposition.unanchored_selfRevision_certifies_any_collapse"
       ],
-      "sha256": "44f8aa31e5aab9dfdf456dcd1c15010f3dc6a7e76034e4ab09f976ca771d4321"
+      "sha256": "7d56189b2310167fa34c017b0cb74fd2c8265695d6a38518fe078b707851ee36"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier2-open-ended-composition-2026-11-24/NOTE.md",
@@ -267,7 +267,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
       "declarations": []
     }
   ],

@@ -3,8 +3,8 @@ import UniversalKernel.Base
 /-!
 # Universal Process Kernel — Proved-Once Cross-Substrate Laws (`UniversalKernel.UniversalLaws`)
 
-AI-written (Phase C2 + ECW1 Downward Inversion + Wave 1 Core Kernel II Inversion,
-27–28 November 2026). Derives Tier 0b substrate-independent DPI and contractive-tube
+Phase C2 + ECW1 Downward Inversion + Wave 1 Core Kernel II Inversion,
+27–28 November 2026. Derives Tier 0b substrate-independent DPI and contractive-tube
 viability laws directly above `OperationalSpace.Base` and `0`-axiom `L0`
 (`Becoming.Viability.ScaleTube` and `Becoming.Viability.dpi_scale_*`), with zero
 upward imports into `L1` wave spine modules or `L2`/`L3` periphery packages:

@@ -99,18 +99,12 @@ theorem levels_alike_before {D : Nat}
       W.AlikeThroughUpTo obs h W.level W'.level t →
       ∀ c, L.take t h c = L'.take t h c ∧ L.give t h c = L'.give t h c) :
     ∀ t, t ≤ D → ∀ c, ¬ Spread L L' W obs source t c →
-      W.level t c = W'.level t c := by
-  intro t
-  induction t using Nat.strongRecOn with
-  | ind t ih =>
-    intro within c outside
-    cases t with
-    | zero => exact start c
-    | succ t =>
-      have before : t < D := Nat.lt_of_lt_of_le (Nat.lt_succ_self t) within
-      have earlier : ∀ s, s ≤ t → ∀ d,
-          ¬ Spread L L' W obs source s d → W.level s d = W'.level s d :=
-        fun s le => ih s (Nat.lt_succ_of_le le) (Nat.le_trans le (Nat.le_of_lt before))
+      W.level t c = W'.level t c :=
+  Flow.levels_related_until Flow.keptByExchange_eq (A := fun t c => ¬ Spread L L' W obs source t c)
+    (fun t lt c _ => balanced t lt c) (fun t lt c _ => balanced' t lt c)
+    (fun _ _ _ outside spread => outside (.hold spread))
+    (fun c _ => start c)
+    (fun t before earlier c outside => by
       have each : ∀ h, h ∈ L.present t →
           L.take t h c = L'.take t h c ∧ L.give t h c = L'.give t h c := by
         intro h mem
@@ -131,19 +125,10 @@ theorem levels_alike_before {D : Nat}
           | isFalse a, isFalse b, isFalse a', isFalse b' =>
             ⟨(eq_zero_of_not_pos a).trans (eq_zero_of_not_pos a').symm,
              (eq_zero_of_not_pos b).trans (eq_zero_of_not_pos b').symm⟩
-      have taken : L.taken t c = L'.taken t c :=
-        (total_congr_on fun h mem => (each h mem).1).trans
-          (congrArg (fun fs => total fs fun h => L'.take t h c) (present t before))
-      have given : L.given t c = L'.given t c :=
+      exact ⟨(total_congr_on fun h mem => (each h mem).1).trans
+          (congrArg (fun fs => total fs fun h => L'.take t h c) (present t before)),
         (total_congr_on fun h mem => (each h mem).2).trans
-          (congrArg (fun fs => total fs fun h => L'.give t h c) (present t before))
-      have now := earlier t (Nat.le_refl t) c (fun spread => outside (.hold spread))
-      exact add_right_cancel (L.taken t c)
-        ((balanced t before c).trans
-          ((congrArg (· + L.given t c) now).trans
-            ((congrArg (W'.level t c + ·) given).trans
-              ((balanced' t before c).symm.trans
-                (congrArg (W'.level (t+1) c + ·) taken.symm)))))
+          (congrArg (fun fs => total fs fun h => L'.give t h c) (present t before))⟩)
 
 section Deadline
 variable {D : Nat}

@@ -55,7 +55,9 @@ DRAW_MIN = 10
 INTERPRETIVE_MIN = 3
 KINDS = ('formal-reuse', 'interpretive', 'application', 'related')
 W, H = 900, 900
-RING = 250            # the chapters' ring
+RING = 262            # the chapters' ring (250 until 30 November 2026: on train TR-30N's tree the count 20 of knowing to
+                      # significance had no place that reads as its own at 250; 262 is the least ring tried, from 250 up, where every
+                      # count has one in both languages; the picture is near what its layout holds)
 CX, CY = W / 2, 470   # its centre; svg() sets the height below the header
 GR = 58               # the grammar's circle
 KEEP = GR + 26        # the base distance of a pair's curves from the centre is at least KEEP + 24; a pair's lanes sit

@@ -1,0 +1,180 @@
+{
+  "schema_version": 2,
+  "id": "mutual-giving-after-a-breach",
+  "title": {
+    "en": "Mutual giving after a breach"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-29T16:46:38+00:00",
+  "statement": {
+    "en": "Two pardons and two clean deliveries restore mutual giving from every start. Under independent draws of positive total weight, their share is a floor at every positive time, exact in one round from mutual withholding and positive exactly when clean delivery and pardon both have positive weight."
+  },
+  "laws": [
+    {
+      "en": "With error and clean weights p,q and pardon and refusal weights g,h, one round weighs B = ((p+q)(g+h))². The whole of n rounds weighs Bⁿ.",
+      "declarations": [
+        "Becoming.PairForgiveness.whole"
+      ]
+    },
+    {
+      "en": "With H(true)=g+h and H(false)=g, the one-round weight reaching mutual giving from (a,b) is q²H(a)H(b). Two pardons and two clean deliveries restore mutual giving from any start and are the only route from mutual withholding, of weight U = (qg)².",
+      "declarations": [
+        "Becoming.PairForgiveness.one_round",
+        "Becoming.PairForgiveness.dd_return_iff",
+        "Becoming.PairForgiveness.clean_pardons_restore"
+      ]
+    },
+    {
+      "en": "From any start at least U·Bⁿ ends in mutual giving at round n+1, and at most (B−U)ⁿ misses it throughout rounds one to n. For B > 0 the endpoint share floor U/B is positive exactly when q > 0 and g > 0.",
+      "declarations": [
+        "Becoming.PairForgiveness.endpoint_floor",
+        "Becoming.PairForgiveness.miss_return"
+      ]
+    },
+    {
+      "en": "At g=0 every supported round agrees with strict answering on the last actions, so mutual giving requires previous mutual giving and two clean deliveries. Its n-round endpoint weight is (qh)^(2n) from mutual giving and zero from every other start.",
+      "declarations": [
+        "Becoming.PairForgiveness.zero_pardon_answering",
+        "Becoming.PairForgiveness.strict_step",
+        "Becoming.PairForgiveness.strict_joint"
+      ]
+    },
+    {
+      "en": "With all four weights one, from mutual withholding 25 of 256 courses end in mutual giving after two rounds and 219 miss it at both rounds.",
+      "declarations": [
+        "Becoming.PairForgiveness.frozen_counts"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Each player gives if the partner last gave or the player pardons, provided the player makes no error. The two last actions at the start are supplied."
+    },
+    {
+      "en": "Four Boolean draws per round carry natural weights multiplied across players, draw types and rounds. A share requires a positive total weight."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "At zero pardon weight, every supported round from mutual withholding preserves it.",
+      "kind": "non-implication",
+      "witness": "Becoming.PairForgiveness.zero_pardon_trap"
+    },
+    {
+      "en": "At zero clean-delivery weight, every supported round suppresses both gifts, even with pardons.",
+      "kind": "non-implication",
+      "witness": "Becoming.PairForgiveness.zero_clean"
+    },
+    {
+      "en": "With each pardon equal to its own error, both bits have positive marginals at unit weights and mutual withholding persists along every course.",
+      "kind": "non-implication",
+      "witness": "Becoming.PairForgiveness.coupled_trap"
+    },
+    {
+      "en": "An all-error course misses mutual giving for every finite horizon, even when both players always pardon on that course.",
+      "kind": "non-implication",
+      "witness": "Becoming.PairForgiveness.all_error_misses"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "discrete-steps",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The focused scratch build checked 21 theorems in 44 declarations with an empty axiom report. Direct enumeration checked four starts, weights from zero through two and horizons one and two. The unit-weight counts from mutual withholding agree with the Lean witness. The core receipt and proof bindings await landing."
+  },
+  "next_delta": {
+    "en": "Run the pardon rule through PairSelection.step, which retains the previous two actions, and compare it with the deterministic window over a common horizon."
+  },
+  "correspondence": {
+    "en": "Read as 宽恕 (forgiving a breach), the unconditional pardon allows giving to resume without requiring the other player to make amends. Matthew 18:21–22 commends repeated forgiveness, while the theorem counts when both give again. In Analects 15.24, 恕 (己所不欲，勿施于人) expresses reciprocity in what one would impose on others. The generous tit-for-tat comparison concerns the response rule under errors that can suppress a gift. Payoffs, strategic stability, two-way noise and exploitation are outside its scope. Applying the count to an actual pair requires evidence for the response rule and the independence of the draws."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean",
+  "aliases": [
+    "Becoming.PairForgiveness.endpoint_floor",
+    "Becoming.PairForgiveness.miss_return"
+  ],
+  "dependencies": [
+    {
+      "id": "conditioning-by-restriction",
+      "detail": {
+        "en": "Product mass and independent course mass give the endpoint and avoidance bounds."
+      },
+      "relation": "formal-reuse"
+    },
+    {
+      "id": "typicality-by-counting",
+      "detail": {
+        "en": "Each round uses the two-bit courses and their natural weights."
+      },
+      "relation": "formal-reuse"
+    },
+    {
+      "id": "offspring-read-from-giving-that-waits",
+      "detail": {
+        "en": "Unfolding the two step definitions identifies the no-pardon step with strict answering on the projected last actions."
+      },
+      "relation": "interpretive"
+    },
+    {
+      "id": "fulfillment-chance-floor",
+      "detail": {
+        "en": "Becoming.mass_mono bounds the weight of avoiding mutual giving by the weight of courses missing the restoring round at every step."
+      },
+      "relation": "formal-reuse"
+    }
+  ],
+  "related": [
+    {
+      "id": "errors-by-chance-in-a-pair-keeping-mutual-withholding",
+      "detail": {
+        "en": "PairChance.burst_absorbs and PairChance.absorbed_share describe trapping under laws that keep mutual withholding. The comparison with the zero-pardon trap is a reading across models."
+      }
+    },
+    {
+      "id": "a-pair-tolerates-only-within-a-window",
+      "detail": {
+        "en": "The deterministic window absorbs a single error from giving history. Pardons allow return even after both withhold."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean",
+      "role": "proof",
+      "sha256": "739c8acb4a57fab02098b3f3e45effc028f23088e63aa422521fcfe9ca034ee5",
+      "declarations": [
+        "Becoming.PairForgiveness.all_error_misses",
+        "Becoming.PairForgiveness.clean_pardons_restore",
+        "Becoming.PairForgiveness.coupled_marginals",
+        "Becoming.PairForgiveness.coupled_trap",
+        "Becoming.PairForgiveness.dd_return_iff",
+        "Becoming.PairForgiveness.endpoint_floor",
+        "Becoming.PairForgiveness.frozen_counts",
+        "Becoming.PairForgiveness.miss_return",
+        "Becoming.PairForgiveness.one_round",
+        "Becoming.PairForgiveness.strict_joint",
+        "Becoming.PairForgiveness.strict_step",
+        "Becoming.PairForgiveness.whole",
+        "Becoming.PairForgiveness.zero_clean",
+        "Becoming.PairForgiveness.zero_pardon_answering",
+        "Becoming.PairForgiveness.zero_pardon_trap"
+      ]
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "Draft for the chapter on collectives. Checked in the lane before integration into the core."
+    },
+    {
+      "en": "The WD5 fix proved which round restores giving from mutual withholding and that it works from every start. The avoidance proof now calls both lemmas. The revision states when the floor is positive and distinguishes the recognition with answering from the reading alongside PairChance."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    }
+  ]
+}

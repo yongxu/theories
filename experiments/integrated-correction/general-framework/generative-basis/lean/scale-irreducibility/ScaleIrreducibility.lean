@@ -7,7 +7,7 @@ import ScaleIrreducibility.LearnedInterface
 /-!
 # Scale Irreducibility and Constructive Recursive Hierarchy (`ScaleIrreducibility`)
 
-AI-written (27 November 2026). Root re-export module for the four-file `ScaleIrreducibility`
+27 November 2026. Root re-export module for the four-file `ScaleIrreducibility`
 package unifying `#1` (General Irreducibility & Exponential Interface Capacity) and `#2`
 (Constructive Resource-Accounted Recursive Scale-Lift Hierarchy) across:
 1. `ScaleIrreducibility.Core` (`L1`, `Init` + frozen `Becoming.*`, strictly `0` axioms)

@@ -1,0 +1,134 @@
+{
+  "schema_version": 2,
+  "id": "levels-kept-related-off-what-a-difference-reaches",
+  "title": {
+    "en": "Two courses kept related off what a difference reaches"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F04",
+  "reviewed_at_utc": "TO-BIND-AFTER-THE-RUN",
+  "statement": {
+    "en": "Two runs stay related up to a horizon where each pair of steps keeps the relation and the moves at each step are related wherever the runs have been related so far. Read on two balanced flows: their levels stay related on a set of conditions that may shrink with time, where the exchanges on that set agree wherever the levels have been related so far, for any relation that adding the same amounts to both levels keeps."
+  },
+  "laws": [
+    {
+      "en": "Two runs of two processes stay related at every step up to a horizon where they start related, each pair of steps keeps the relation (which may depend on the step), and the moves at each step before the horizon are related wherever the runs have been related at every step up to it.",
+      "declarations": [
+        "Becoming.related_until"
+      ]
+    },
+    {
+      "en": "Two flows, each balancing up to a horizon on a set of conditions that may shrink with the step, with levels starting related there and with the exchanges on the next step's set agreeing wherever the levels have been related so far, keep their levels related on the set up to the horizon, for any relation at each condition that adding the same amounts to both levels keeps; equality is one such relation.",
+      "declarations": [
+        "Becoming.Flow.levels_related_until",
+        "Becoming.Flow.KeptByExchange",
+        "Becoming.Flow.keptByExchange_eq",
+        "Becoming.Flow.onProcess"
+      ]
+    },
+    {
+      "en": "Four results are cases, each proof body now a call of the law on flows, each statement unchanged: alike through a region closed under coupling (the set is what couples into a member, the relation equality); alike before a deadline off what a source has spread to (the set shrinks as the source spreads); alike off what is downstream of one condition by the readings formed so far; and held at a fixed offset at one condition and alike off it (the relation is equality off the condition and the offset at it).",
+      "declarations": [
+        "Becoming.Flow.alike_within_closed",
+        "Becoming.TimedResponse.levels_alike_before",
+        "Becoming.apart_only_downstream",
+        "Becoming.held_while"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Steps are discrete. The relation between the two runs, and between their moves, is supplied; the laws hold for every such relation."
+    },
+    {
+      "en": "On flows, each flow balances on the set at every step before the horizon, and the relation at a condition is kept by adding the same amounts to both levels."
+    },
+    {
+      "en": "The premise on the moves is asked only where the runs have been related at every step so far; why the moves agree there is each case's own premise (a region closed under coupling, a source not yet arrived, readings not yet downstream, a law giving alike)."
+    },
+    {
+      "en": "The core declarations use no Lean axiom."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "scope",
+      "en": "Nothing is said beyond the set of conditions or past the horizon: two courses may differ there in any way the premises allow."
+    },
+    {
+      "kind": "non-implication",
+      "en": "That the exchanges agree is a premise, not a result. What makes them agree in a situation is each case's own law and has to be recognised there."
+    },
+    {
+      "kind": "scope",
+      "en": "Not shown: whether the process laws that ask for the same moves in both runs (`GoAlike.runs_agree`, `exchange_runs_agree`) are cases of the law on processes."
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "TO-BIND-AFTER-THE-RUN"
+  },
+  "next_delta": {
+    "en": "Test whether the process laws that ask for the same moves in both runs are cases, and whether other inductions of the kind, which carry a difference along couplings or keep a gap fixed, read this law."
+  },
+  "correspondence": {
+    "en": "A relational invariant of two runs with a history-dependent condition on their moves, of the kind used for noninterference and for relational program verification: what is outside the reach of a difference is the same in both."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LevelsRelated.lean",
+  "aliases": [
+    "Becoming.Flow.levels_related_until"
+  ],
+  "dependencies": [
+    {
+      "id": "testing-within-couplings",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Its law that nothing beyond a closed region couples in within it is now a case of this law; its statement is unchanged."
+      }
+    },
+    {
+      "id": "timely-response-necessity",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Its deadline-local blindness is now a case of this law, on a set that shrinks as the source spreads; its statement is unchanged."
+      }
+    },
+    {
+      "id": "observation-is-a-route",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Its law that two courses are apart only downstream is now a case of this law; its statement is unchanged."
+      }
+    },
+    {
+      "id": "loops-within-what-a-law-reads",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Its law that a gap is held while the rest gives alike is now a case of this law, at a relation that is equality off one condition and a fixed offset at it; its statement is unchanged."
+      }
+    }
+  ],
+  "related": [],
+  "references": [],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LevelsRelated.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.LevelsRelated",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "29 November 2026 (row AU): created with the module, at Ren's word \"Yes, build it then\". Written and built by the session that surveyed the theorem stock; the four cases keep their statements. Receipt hashes and the validation scope are bound after the core run."
+    }
+  ]
+}

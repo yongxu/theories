@@ -106,8 +106,9 @@ theorem claim_not_right_on_both (pred : List R → Option V) {s s' : S}
     ¬ (pred (Learning.prefixOf (course next reg s) t) = some (val (Law.orbit next s t)) ∧
       pred (Learning.prefixOf (course next reg s') t) = some (val (Law.orbit next s' t))) :=
   fun ⟨right, right'⟩ =>
-    differ (Option.some.inj
-      ((right.symm.trans (congrArg pred (prefixes_same same t))).trans right'))
+    differ (Kernel.Modal.merged_reads_alike (reads := fun o a => o = some a) (same := Eq)
+      (fun _ _ _ h h' => Option.some.inj (h.symm.trans h')) (judge := pred)
+      (prefixes_same same t) right right')
 
 /-- **With the features decided, a proposed value there misses on one, and the prefixes stay
 equal.** The prefix through the map is the same on both courses at every step, so it does not

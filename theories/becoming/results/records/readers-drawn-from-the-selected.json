@@ -293,12 +293,12 @@
         "Becoming.ClosedCapture.course_past",
         "Becoming.ClosedCapture.turn_agree"
       ],
-      "sha256": "ddd13d57c6b71d6442ada74bd941e854af3c007ec4c63147f80efd61ff4a9d68"
+      "sha256": "3321a3bd3d669920f6616d68bd71224148bd5db0f6f00b460255013bf487b3f4"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleCapture.lean",
       "role": "proof",
-      "sha256": "e7af5c5a0c04f87b966cfbfe109a040f36a947bdb8bc0fbfd97d4150e9c57c0c"
+      "sha256": "6c5983536c463df125221293bdf5282c7b4bbec02413e3c30a8d1c6739b6c75f"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
@@ -313,7 +313,7 @@
     {
       "path": "theories/becoming/chapters/02-MAP.md",
       "role": "statement",
-      "sha256": "d48b405c4bb23d697733c947b16ead068b927c85a63141fbbc231e18de717aea"
+      "sha256": "00cea4b5b9a18c98d6fe7ea2354bda01b3bbf708dee6416d54c155520d73a9e1"
     },
     {
       "path": "theories/becoming/THE-THEORY-OF-BECOMING.md",
@@ -351,7 +351,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
       "declarations": []
     }
   ],

@@ -8,7 +8,7 @@ import Becoming.Optimum
 /-!
 # Turning in time: a line that ends where the net ends, or while the net goes on
 
-AI-written, 12 November 2026.
+12 November 2026.
 
 ## What the root already has
 

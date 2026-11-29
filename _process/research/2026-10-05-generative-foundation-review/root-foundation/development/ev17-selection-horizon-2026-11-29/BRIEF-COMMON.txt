@@ -1,0 +1,52 @@
+# EV17: what every lane needs to know
+
+AI-written brief, 29 November 2026. Read this whole page, then your lane's page.
+
+## What we are doing
+
+This repository maps 道理 / wisdom formally: a small set of machine-checked laws about how open systems persist, go blind, lock, and compose across scales, proved in Lean 4 so that anyone can check them. `AGENTS.md` at the repository root says this in full; read its rules 1, 2 and 4.
+
+Row EV17 on `_process/BECOMING-WORKBOARD.md` (read it) is a first step toward a better theory of evolution than the standard one. Ren's point (`sources/15-codex-theory-conversations/2026-11-29-a-better-theory-of-evolution.md`): what selection favours depends on the horizon one counts over and the bigger system one is in; harmony and plurality are absent from the standard theory because it counts offspring over one generation at one level, a selection blind beyond what couples into it (`theories/becoming/chapters/04-LIFE.md` §5 and §7). EV17 proves two things:
+
+1. On counts: a rule read from the share **with** it locks to one kind; read **against** it, both kinds keep a share bounded away from zero exactly while the readings come at bounded gaps (the turning that comes too late loses the plurality it was keeping).
+2. On the World: the verdict of selection on one kind changes with the horizon and with whether its condition is its own or shared.
+
+The value is in joins: the existing laws (`RuleCapture`'s lock, `GroupEnding`'s ending, `SelectionLevels`' division) must do work in the new proofs. A new proof beside an old one is not a join. Each statement says exactly what is proved under exactly its premises; names say what the statement proves, not what we hope it means.
+
+## Where things are
+
+- Lean root: `/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean` (called `LEAN`). Core, zero axioms, no Mathlib: `LEAN/becoming/Becoming/*.lean`.
+- Lemma stock to reuse before writing your own: `Becoming/Prelude.lean`, `Becoming/CoreHelpers.lean`, `Becoming/Naturals*.lean` (search with `rg`).
+- Your lane folder: `/Users/ren/theories/tmp/ev17-1129/<lane>/` (git-ignored). Lanes `a` and `b` already hold `Becoming/SelectionHorizonDefs.lean`, the shared definitions, compiled clean. Import it; **do not edit it**. If a definition must change, say so in your report and put the changed copy in your own module under a new name.
+
+## Hard limits
+
+1. **Write only inside your lane folder.** No other file in the repository is created, edited or deleted. No git command that changes anything. Do not edit the workboard.
+2. **This Mac is shared and heavily loaded** (many sessions; load 15–20 is normal). Run Lean only through the queue script below. Run nothing else heavy: no `lake build`, no `check_becoming.py`, no gate, no test suite, no render.
+3. **No `sorry`, `axiom`, `native_decide`, `unsafe`, `opaque`, `implemented_by`.**
+4. **The core is axiom-free.** `propext`, `Classical.choice` and `Quot.sound` in your module's audit are a failure. `simp`, `omega`, `decide` on non-closed goals, `funext` and `by_cases` on a Prop often bring them in. The neighbouring modules use term proofs, `rw`, `exact`, `cases`, `induction`, `Nat.le_of_mul_le_mul_left`-style lemmas and the Prelude. `by decide` on a closed small Nat fact is fine (`RuleCapture` uses it). Activity and support on the World are Prop-valued and not decidable: do not case on them.
+5. **Do not weaken a target silently.** If a target is false or cannot be proved as posed, stop and report the counterexample or the exact missing premise. Any changed statement is called out with the reason. An honest obstruction is a good result: it is recorded as a wall on the row.
+6. **A cap is a stop.** Your lane page gives your cap of Lean runs. At the cap, report where it stands and the last error.
+7. Do not spawn other agents.
+
+## How to compile (the only check you run)
+
+Put your module at its package path in your lane folder (e.g. `a/Becoming/SelectionHorizonBand.lean` for `Becoming.SelectionHorizonBand`), then:
+
+```
+cd LEAN/becoming && BECOMING_JOBS=1 /Users/ren/theories/tmp/round-a-1129/leanq.sh python3 -B scratch_build.py /Users/ren/theories/tmp/ev17-1129/<lane> Becoming.<YourModule>
+```
+
+It compiles against the shared cache (seconds) and prints JSON. **Pass** = exit 0, `"unclean": []`, and `"with_axioms": {}` for your module. To see errors, the build output is printed when it fails.
+
+## Style
+
+Copy `RuleCapture.lean` and `GroupEnding.lean`: a docstring on every theorem whose first sentence, in bold, says what is proved in plain English; premises named as hypotheses with readable names (`gaps`, `some`, `strict`, `bounded`); no ethical words; no "law" in names. Keep proofs short by finding the right general lemma once and using it for every case.
+
+## What to return (plain text)
+
+1. The headline statements, verbatim as they compile, each with one sentence on what it says.
+2. The last compile JSON.
+3. Every existing theorem your proofs call that does real work (the joins).
+4. Anything you changed from the brief, and why; any premise you found necessary that the brief did not name.
+5. Lean runs used.

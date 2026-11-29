@@ -117,16 +117,16 @@ TAMPER_SCRIPT = PACKAGE_DIR / "test_concern_emergence_tampers.py"
 REPO_ROOT = LEAN_ROOT.parents[4]
 FOUNDATION_FREEZE_FILE = REPO_ROOT / "_process" / "FOUNDATION-FREEZE-v1.json"
 FROZEN_CORE_RECEIPT = BECOMING_DIR / "becoming-verification.json"
-EXPECTED_CORE_RECEIPT_UTC = "20261128T235219.484476Z"
-EXPECTED_CORE_RECEIPT_SHA256 = "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1"
+EXPECTED_CORE_RECEIPT_UTC = "20261129T191502.046872Z"
+EXPECTED_CORE_RECEIPT_SHA256 = "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94"
 EXPECTED_FROZEN_CORE_RECEIPT_UTC = EXPECTED_CORE_RECEIPT_UTC
 EXPECTED_FROZEN_CORE_RECEIPT_SHA256 = EXPECTED_CORE_RECEIPT_SHA256
 # Only explicitly registered legacy bridge files living under `becoming/Becoming/`
 # outside Tier A `becoming-verification.json`, each required to be present on disk
 # and verified live against its pinned passed receipt (UTC + SHA-256 + live source hash).
-EXPECTED_FALLIBLE_INQUIRY_RECEIPT_UTC = "20261129T000210.828501Z"
-EXPECTED_FALLIBLE_INQUIRY_RECEIPT_SHA256 = "40bff684ba9b434b96645ba03b907740a8ced1fb8f818466d1edad7f2c99ec01"
-EXPECTED_FROZEN_CORE_BECOMING_TREE_AUDITED = 472
+EXPECTED_FALLIBLE_INQUIRY_RECEIPT_UTC = "20261129T193104.698645Z"
+EXPECTED_FALLIBLE_INQUIRY_RECEIPT_SHA256 = "4dfe3518237e341afa3f00459b30c088a22825c865df5474e7d56699c56583f8"
+EXPECTED_FROZEN_CORE_BECOMING_TREE_AUDITED = 496
 FROZEN_CORE_LEGACY_BRIDGE_RECEIPTS: dict[str, tuple[str, Path]] = {
     "becoming/Becoming/FallibleInquiry.lean": (
         "Becoming.FallibleInquiry",
@@ -153,7 +153,7 @@ EXPECTED_PROBE_METADATA: dict[str, tuple[str, str]] = {
     "T6_drop_stabilization_in_harmBehavRefineEq": ("ConcernEmergence.ScaleConcern", "harmBehavRefineEq_stabilized_congruent_probe"),
     "T7_drop_harm_invariance_in_condensationConcernHandoff": ("ConcernEmergence.ScaleConcern", "condensationConcernHandoff_probe"),
     "T10_relax_w3_micro_exhaustion_careIface": ("ConcernEmergence.ScaleConcern", "w3MicroConeStage_exhausts_at_reserve_5_probe"),
-    "T12_weaken_supercritical_assort_strict_ineq": ("ConcernEmergence.ContinuousPhase", "supercritical_wide_concern_invades_probe"),
+    "T12_weaken_supercritical_assort_strict_ineq": ("ConcernEmergence.ContinuousPhase", "assortOrbit_kernel_to_one_of_lt_coupling_probe"),
     "T13_weaken_bistable_tipping_ineq_in_hysteresis": ("ConcernEmergence.ContinuousPhase", "bistable_hysteresis_irreversibility_probe"),
     "T20_coupled_core_rejects_zero_observable": ("ConcernEmergence.PeriodicTable", "coupled_core_nonzero_obs_probe"),
     "T21_coupled_core_rejects_constant_macro_step": ("ConcernEmergence.PeriodicTable", "coupled_core_nonconst_step_probe"),
@@ -177,7 +177,7 @@ EXPECTED_TAMPER_METADATA: dict[str, tuple[str, str, str]] = {
     "T9_relax_w3_partition_uniqueness_ceiling": ("ConcernEmergence.ScaleConcern", "concern_unique_viable_partition_of_dom4", "replace"),
     "T10_relax_w3_micro_exhaustion_careIface": ("ConcernEmergence.ScaleConcern", "w3MicroConeStage_exhausts_at_reserve_5_probe", "append_probe_replace"),
     "T11_flip_careField_vulnerable_flag_to_false": ("ConcernEmergence.ScaleConcern", "careField_concern_handoff_admits_vulnerable_and_rejects_predator", "replace"),
-    "T12_weaken_supercritical_assort_strict_ineq": ("ConcernEmergence.ContinuousPhase", "supercritical_wide_concern_invades_probe", "append_probe_replace"),
+    "T12_weaken_supercritical_assort_strict_ineq": ("ConcernEmergence.ContinuousPhase", "assortOrbit_kernel_to_one_of_lt_coupling_probe", "append_probe_replace"),
     "T13_weaken_bistable_tipping_ineq_in_hysteresis": ("ConcernEmergence.ContinuousPhase", "bistable_hysteresis_irreversibility_probe", "append_probe_replace"),
     "T14_weaken_discount_threshold_strict_ineq": ("ConcernEmergence.ContinuousPhase", "discount_myopia_phase_threshold_iff", "replace"),
     "T15_tighten_silent_breach_harm_threshold": ("ConcernEmergence.ContinuousPhase", "excess_harm_leakage_breaks_minority_protection_witness", "replace"),
@@ -205,10 +205,6 @@ EXPECTED_RULE9_OWNERS: dict[tuple[str, str], tuple[str, str]] = {
         ("ConcernEmergence.Core", "OpenOntology.Core"),
     ("ConcernEmergence.open_concern_universal_non_sealing", "OpenOntology.open_ontology_universal_non_sealing"):
         ("ConcernEmergence.Core", "OpenOntology.Core"),
-    ("ConcernEmergence.endogenous_concern_widening_phase_transition", "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h"):
-        ("ConcernEmergence.Core", "Becoming.DownstreamConcernAndMediatedReturn"),
-    ("ConcernEmergence.endogenous_concern_widening_phase_transition", "Becoming.EndogenousOrder.adaptive_order_converges_increasingInOwn"):
-        ("ConcernEmergence.Core", "Becoming.EndogenousOrder"),
     ("ConcernEmergence.greedy_multi_entity_concern_barrier", "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent"):
         ("ConcernEmergence.Core", "GenerativeViability.LoveField"),
     ("ConcernEmergence.scope_ladder_concern_escalation", "Becoming.EvaluativeIndependence.scope_ladder_strict_separations"):

@@ -8,7 +8,7 @@ import Becoming.OplaxHistory
 /-!
 # Finite-Mode Survival Distinguishability (`SurvivalDistinguishability`)
 
-AI-written (24 November 2026). Formalized with Lean 4.30.0-rc2 and Mathlib over `ℝ`,
+24 November 2026. Formalized with Lean 4.30.0-rc2 and Mathlib over `ℝ`,
 importing `Becoming.OplaxHistory`. Uses only standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`), with `0` `sorryAx`, `0` `private`/`lemma`/`class`/unnamed `instance`, `0` market words.
 -/

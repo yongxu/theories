@@ -153,15 +153,15 @@ from the bottom is right by step `n`**, and stays at or below every right predic
 least right prediction, reached within the chain's length. -/
 theorem bottom_rests (within : ∀ v, v ≤ n → r v ≤ n) (keeps : ∀ v w, v ≤ w → w ≤ n → r v ≤ r w) :
     Right r (Law.orbit r 0 n) ∧ ∀ f, f ≤ n → Right r f → Law.orbit r 0 n ≤ f :=
-  ⟨match again_or_risen within keeps (n + 1) with
-    | .inl ⟨j, before, again⟩ =>
-      match Nat.le.dest (Nat.le_of_lt_succ before) with
+  ⟨match Kernel.Enriched.BoundedRankChain.stabilizes
+      (⟨Law.orbit r 0, rises within keeps, on_chain within⟩ : Kernel.Enriched.BoundedRankChain n) with
+    | ⟨j, before, again⟩ =>
+      match Nat.le.dest before with
       | ⟨m, sum⟩ =>
-        have at_n : Law.orbit r 0 n = Law.orbit r 0 j := sum ▸ stays_from r again m
+        have at_n : Law.orbit r 0 n = Law.orbit r 0 j := sum ▸ stays_from r again.symm m
         have at_next : Law.orbit r 0 (n + 1) = Law.orbit r 0 j :=
-          (congrArg r at_n).trans again
-        at_next.trans at_n.symm
-    | .inr risen => absurd (Nat.le_trans risen (on_chain within (n + 1))) (Nat.not_succ_le_self n),
+          (congrArg r at_n).trans again.symm
+        at_next.trans at_n.symm,
    fun _ on right => below_right keeps on right n⟩
 
 end Chain

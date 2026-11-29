@@ -297,46 +297,29 @@ theorem apart_only_downstream (r : law.ReadsInto part reads)
     {c : C} (others : ∀ e, e ≠ c → W.level 0 e = W'.level 0 e) :
     ∀ t e, ¬ Upstream cs part (strengthsBefore t (readCouplings reads)) L.present c e →
       W.level t e = W'.level t e :=
-  have upto : ∀ t s, s ≤ t → ∀ e,
-      ¬ Upstream cs part (strengthsBefore s (readCouplings reads)) L.present c e →
-        W.level s e = W'.level s e := by
-    intro t
-    induction t with
-    | zero =>
-      intro s le e off
-      have zero : s = 0 := Nat.eq_zero_of_le_zero le
-      subst zero
-      exact others e fun same => off (by rw [same]; exact Upstream.refl c)
-    | succ t ih =>
-      intro s le e off
-      cases le_succ_cases le with
-      | inl earlier => exact ih s earlier e off
-      | inr now =>
-        subst now
-        have offBefore : ¬ Upstream cs part (strengthsBefore t (readCouplings reads)) L.present c e :=
-          fun up => off (Upstream.before_mono (Nat.le_succ t) up)
-        have each : ∀ h, h ∈ L.present t →
-            L.take t h e = L'.take t h e ∧ L.give t h e = L'.give t h e :=
-          fun h mem => match hp : part h with
-            | true => acts h hp t e
-            | false =>
-              have same := r h hp t e W.level W'.level fun s' d le' read =>
-                ih s' le' d fun up => off ((Upstream.before_mono (Nat.le_succ_of_le le') up).snoc
-                  (couples_before_of_couplesAt
-                    ⟨h, mem, hp, le', listed t h e s' d read, pos_cond read Nat.one_pos⟩))
-              ⟨(follows h hp t e).1.trans (same.1.trans (follows' h hp t e).1.symm),
-               (follows h hp t e).2.trans (same.2.trans (follows' h hp t e).2.symm)⟩
-        have taken : L.taken t e = L'.taken t e :=
-          (total_congr_on fun h mem => (each h mem).1).trans
-            (congrArg (fun as => total as fun h => L'.take t h e) (present t))
-        have given : L.given t e = L'.given t e :=
-          (total_congr_on fun h mem => (each h mem).2).trans
-            (congrArg (fun as => total as fun h => L'.give t h e) (present t))
-        have bal := balances t e
-        have bal' := balances' t e
-        rw [← taken, ← given, ← ih t (Nat.le_refl t) e offBefore] at bal'
-        exact same_step bal bal'
-  fun t => upto t t (Nat.le_refl t)
+  fun t => Flow.levels_related_until Flow.keptByExchange_eq
+    (A := fun s e => ¬ Upstream cs part (strengthsBefore s (readCouplings reads)) L.present c e)
+    (N := t)
+    (fun s _ e _ => balances s e) (fun s _ e _ => balances' s e)
+    (fun s _ _ off up => off (Upstream.before_mono (Nat.le_succ s) up))
+    (fun e off => others e fun same => off (by rw [same]; exact Upstream.refl c))
+    (fun s _ ih e off =>
+      have each : ∀ h, h ∈ L.present s →
+          L.take s h e = L'.take s h e ∧ L.give s h e = L'.give s h e :=
+        fun h mem => match hp : part h with
+          | true => acts h hp s e
+          | false =>
+            have same := r h hp s e W.level W'.level fun s' d le' read =>
+              ih s' le' d fun up => off ((Upstream.before_mono (Nat.le_succ_of_le le') up).snoc
+                (couples_before_of_couplesAt
+                  ⟨h, mem, hp, le', listed s h e s' d read, pos_cond read Nat.one_pos⟩))
+            ⟨(follows h hp s e).1.trans (same.1.trans (follows' h hp s e).1.symm),
+             (follows h hp s e).2.trans (same.2.trans (follows' h hp s e).2.symm)⟩
+      ⟨(total_congr_on fun h mem => (each h mem).1).trans
+          (congrArg (fun as => total as fun h => L'.take s h e) (present s)),
+       (total_congr_on fun h mem => (each h mem).2).trans
+          (congrArg (fun as => total as fun h => L'.give s h e) (present s))⟩)
+    t (Nat.le_refl t)
 
 /-- **A formation's exchange responds to the stock only through what lies downstream of it.** In
 the courses of `apart_only_downstream`, a formation outside the part every level of which it reads
