@@ -247,7 +247,7 @@
     "en": "Formalizes how bounded adaptive systems with open entity/state carriers carry a supplied concern circle, and supplied widenings of it, through anti-aliasing and conservative non-inflation ConcernPullback handoffs, preserve minority safety via harm-aware Moore scale condensation inside a unique viability cone, cross continuous assortment/synergy/discount phase thresholds with family-specific 1/8 leakage sharpness, and encounter non-commuting monitoring harm and entangled Bell irreducibility in L3 while honoring not_entails."
   },
   "validation_scope": {
-    "en": "The source-bound ConcernEmergence receipt 20261129T005550.390775Z covers 7 modules, 179 theorems and 390 declarations, including 72 L1 theorems with zero authored axioms. The optimized suite passed 6 module controls, 17 probe controls, 32 localized mutations and 36 proof-body joins. The separate held-out lab used 1,360 episodes on 240 tapes with 19 tests. The Rule 2 experiments cover their registered regimes."
+    "en": "The source-bound ConcernEmergence receipt 20261129T170717.036898Z covers 7 modules, 178 theorems and 389 declarations, including 71 L1 theorems with zero authored axioms. The optimized suite passed 6 module controls, 17 probe controls, 32 localized mutations and 34 proof-body joins. The separate lab used 1,360 episodes on 240 tapes with 19 tests; its freeze file landed in the same commit as its results, so the test ledger lists it under no prediction. The Rule 2 experiments cover their registered regimes."
   },
   "next_delta": {
     "en": "A human cold read can test whether the finite W3 bridge and its independent Bell and finite-plant witnesses are clear. The continuous neural representation experiment is deferred to Ren’s later run."
@@ -599,6 +599,9 @@
     },
     {
       "en": "29 November 2026. Declaration lists changed. ConcernEmergence.endogenous_concern_widening_phase_transition is removed from the Lean and from the second law and the Core.lean reference: its proof was a tuple of eight upstream theorem applications on separate specs, and no declaration called it; the second law no longer names cross-regime widening. Renamed to what the statements prove, with statements and proofs unchanged: genuineConcernEmergenceLaw_inhabited to concernKeptNonSealingEntitiesGrow_towerStep (with its predicate GenuineConcernEmergenceLaw to ConcernKeptNonSealingEntitiesGrow, and GenuineScaleConcernLaw to ScaleConcernKeptNonSealingEntitiesGrow), and in ContinuousPhase subcritical_wide_concern_vanishes to assortOrbit_to_zero_of_coupling_lt, supercritical_wide_concern_invades_and_persists to assortOrbit_kernel_to_one_of_lt_coupling, and bistable_critical_mass_phase_transition to synergyOrbit_two_basins_at_tippingPoint. The correspondence names three_class_mean_increment_identity_and_threshold and operational_widening_qubit_witness for the love-field joins."
+    },
+    {
+      "en": "30 November 2026. Validation scope brought to the receipt of the second round of row KJ (one theorem, a tuple of upstream results with no caller, was removed in the renames, so 178 theorems, 389 declarations, 71 L1 theorems and 34 proof-body joins), and the lab is no longer called held-out: its freeze file landed with its results."
     }
   ]
 }
