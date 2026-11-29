@@ -15,9 +15,9 @@
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-11-29",
-   "english": "2092e8ddd8c3517f33511e03e0948372e3235aaef0d3ec705f2af309f1ea1511",
-   "chinese": "81fac1578b41a0d3bda8702969ef9370a1edec9dd02d43009f12215b98f808bd",
-   "english_commit": "710f1b628"
+   "english": "bc1e5f9bf926e3068e3b0978e84262359d08d224c94bf6db5f9884361d003cd6",
+   "chinese": "4c6b62b02538b83df3131ba7d8247086823aa1d3de86471affd70cb93a8544ac",
+   "english_commit": "21a3efc07"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-11-29",
@@ -76,7 +76,7 @@
   "theories/becoming/review/README.zh.md": {
    "revised": "2026-11-29",
    "english": "7cb0e76512767b0975d1bfcd75274e8f023479b645e16846f1b9a80b980b4c79",
-   "chinese": "371800b5c4117c0a021f4d0db56401433b964e8e854ea049eba3f66af5498559",
+   "chinese": "375c515b44d30189d814389b313c4aa9bcc246c3e522536f52a7ede0ccefa4ba",
    "english_commit": "878098ea8"
   }
  }
