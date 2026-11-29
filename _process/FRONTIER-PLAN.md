@@ -42,6 +42,8 @@ $$
   J(\rho)=r\ \Rightarrow\ G_M(\rho,u).
 $$
 
+In the Lean statement below, take the state type $S$ to be the reachable prefixes $R_\pi$ and the observation type $O$ to be their image $J(R_\pi)$. The observation sends each prefix to its record together with the witness that the record was reached.
+
 The forward implication uses $\sigma(r)$ as its witness. The reverse implication uses `Viability.ChoiceOver` to choose one witness per record. A finite instance can instead construct its policy by enumerating all commands when the test for a command to work on a whole fiber is decidable. [Lean declaration and proof](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean)
 
 ```lean

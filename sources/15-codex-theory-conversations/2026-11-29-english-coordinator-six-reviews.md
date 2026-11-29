@@ -24,3 +24,7 @@ In the project chat about Fable 5.2 and Gemini 4 Neon, Ren asked for a message t
 > so for the coordinator - when 9/10 passes, it shall not just be astra - they shall review too. this is the message for you to deliver
 
 AI-written context. The coordinator received the handoff on 29 November and assigned the same committed candidate and review questions to fresh Astra, Claude Fable 5.2 and Gemini 4 Neon sessions. Their findings and session IDs belong with the [review decisions](../../_process/reviews/2026-11-29/COORDINATION.md).
+
+Ren also clarified how the two reviewers can check the work:
+
+> ohh, this is very important - we should allow claude and neon to be able to spawn subagents as well
