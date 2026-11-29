@@ -1088,6 +1088,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
   - [control-kernel-and-policy-certificate](../../records/control-kernel-and-policy-certificate.md), hypothesis 2: The side condition on acts is supplied. The laws hold for every side condition; which one fits a situation is not part of them.
   - [control-kernel-and-policy-certificate](../../records/control-kernel-and-policy-certificate.md), hypothesis 3: For the finite computation, the states meeting the guard are given as a list.
   - [control-kernel-and-policy-certificate](../../records/control-kernel-and-policy-certificate.md), hypothesis 4: The core declarations use no Lean axiom. The identification with the partial-observation winning region uses Lean's standard axioms through the library's fixed point on sets.
+- **Premises, by law.** None.
 - **Forbids.** Not stated.
 - **Exits.** None.
 - **Transitions.** None.
@@ -1121,6 +1122,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
   - [control-by-a-policy-that-reads-through-a-relation](../../records/control-by-a-policy-that-reads-through-a-relation.md), hypothesis 2: An observed certificate offers only allowed acts on its class. Without this clause a policy offering every act would qualify, and a two-state case shows the correspondence with a common response then fails.
   - [control-by-a-policy-that-reads-through-a-relation](../../records/control-by-a-policy-that-reads-through-a-relation.md), hypothesis 3: The policy is a relation and has no memory: what it offers depends on the present state through the reading only.
   - [control-by-a-policy-that-reads-through-a-relation](../../records/control-by-a-policy-that-reads-through-a-relation.md), hypothesis 4: No Lean axiom is used.
+- **Premises, by law.** None.
 - **Forbids.** Not stated.
 - **Exits.** None.
 - **Transitions.** None.

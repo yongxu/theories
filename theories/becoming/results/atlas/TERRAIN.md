@@ -1319,7 +1319,7 @@ flowchart LR
 
 ## H. Kept regions, renewal, generation
 
-69 dynamics (67 read for premises, 2 pending premise extraction), 143 exits.
+69 dynamics, 143 exits.
 
 ```mermaid
 flowchart LR
