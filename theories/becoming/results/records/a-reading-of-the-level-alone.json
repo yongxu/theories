@@ -257,7 +257,7 @@
         "Becoming.LevelAlone.silent_at_start_iff_recoverable_next_of_stays_below",
         "Becoming.LevelAlone.silent_at_start_none_iff_no_return_of_stays_below"
       ],
-      "sha256": "23acb62985cc6ffca325ecee7145d57dc590c516b05f3a6875bd4baec5c01176"
+      "sha256": "d0f0c0bc3f477ed9237588255b663f9ae8bd2d4857343d6dbdd4f5c585b03bcb"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/fm-level-alone-2026-11-23/NOTE.md",
@@ -267,7 +267,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
       "declarations": []
     }
   ],

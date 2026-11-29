@@ -1012,11 +1012,6 @@
       "category": "general-structure",
       "reason": "a law of every natural weighting of listed courses (conditioning by restriction, shares, a generative model's posterior, independence), an identity of counting with no world; the base supplies no reading of its vocabulary (Becoming.ConditionalWeights, UE2)"
     },
-    "Becoming.ConditionalWeights.restrict_le": {
-      "module": "Becoming.ConditionalWeights",
-      "category": "general-structure",
-      "reason": "a law of every natural weighting of listed courses (conditioning by restriction, shares, a generative model's posterior, independence), an identity of counting with no world; the base supplies no reading of its vocabulary (Becoming.ConditionalWeights, UE2)"
-    },
     "Becoming.ConditionalWeights.restrict_restrict": {
       "module": "Becoming.ConditionalWeights",
       "category": "general-structure",
@@ -2331,6 +2326,46 @@
       "module": "Becoming.FreeEnergyGuarantees",
       "category": "model-witness",
       "reason": "SharedModels.OneGoal.regulator_choice: a fact about one constructed model, the regulator's choices at four and at two (UE16)"
+    },
+    "Becoming.FreeMass.fair_unread_error": {
+      "module": "Becoming.FreeMass",
+      "category": "general-structure",
+      "reason": "Product-weight averaging over records, independent coins and fair label tables counts half the unread mass for arbitrary finite source weights."
+    },
+    "Becoming.FreeMass.free_iff_undetermined": {
+      "module": "Becoming.FreeMass",
+      "category": "general-structure",
+      "reason": "On any decidable lumping with two possible values, an unread lump is exactly where the full lump-respecting class leaves the value undetermined."
+    },
+    "Becoming.FreeMass.good_turing_closed": {
+      "module": "Becoming.FreeMass",
+      "category": "general-structure",
+      "reason": "An occupancy count over arbitrary naturally weighted lists identifies the singleton numerator with the closed unread-mass sum."
+    },
+    "Becoming.FreeMass.grouped_example": {
+      "module": "Becoming.FreeMass",
+      "category": "model-witness",
+      "reason": "The weighted three-input example computes the occupancy and singleton totals for independent and copied draws."
+    },
+    "Becoming.FreeMass.separate_twins": {
+      "module": "Becoming.FreeMass",
+      "category": "model-witness",
+      "reason": "The three-rule class 00, 10, 01 realizes either single flip but has no simultaneous all-ones twin."
+    },
+    "Becoming.FreeMass.shared_label_example": {
+      "module": "Becoming.FreeMass",
+      "category": "model-witness",
+      "reason": "Two constant worlds share a bit across two points. Copying the seen label makes no unread errors on this restricted table."
+    },
+    "Becoming.FreeMass.singleton_grouped": {
+      "module": "Becoming.FreeMass",
+      "category": "model-witness",
+      "reason": "The explicit record on inputs 0, 1 and 2 has one singleton lump when 0 and 1 are grouped."
+    },
+    "Becoming.FreeMass.worst_fit_expected": {
+      "module": "Becoming.FreeMass",
+      "category": "general-structure",
+      "reason": "For any fixed lumped Boolean world, separately choosing a fitting twin on each listed record attains the independent-draw occupancy bound."
     },
     "Becoming.Frequency.count_from": {
       "module": "Becoming.Frequency",
@@ -7007,6 +7042,41 @@
       "category": "model-witness",
       "reason": "a fact about the constructed formation model: widening the admitted scope to the barren magnitude retracts the certificate (PositiveGroundUncertainty, ported by F3J)"
     },
+    "Becoming.SeekingOffSupport.posterior_pos_iff_learn": {
+      "module": "Becoming.SeekingOffSupport",
+      "category": "general-structure",
+      "reason": "For a listed positive-prior candidate and a listed positive course, counting the posterior part reduces to membership in a list filtered by its noiseless answers."
+    },
+    "Becoming.SeekingOffSupport.prior_order_on_support": {
+      "module": "Becoming.SeekingOffSupport",
+      "category": "general-structure",
+      "reason": "For arbitrary supported likelihoods and adaptive choice weights, agreement on support preserves the prior ordering of a listed pair on a record of positive weight."
+    },
+    "Becoming.SeekingOffSupport.seek_on_support": {
+      "module": "Becoming.SeekingOffSupport",
+      "category": "general-structure",
+      "reason": "Equality of two rules on positive source weights gives equal noiseless course weights under every history-dependent choice of questions."
+    },
+    "Becoming.SeekingOffSupport.seek_passive": {
+      "module": "Becoming.SeekingOffSupport",
+      "category": "general-structure",
+      "reason": "On a record labelled by the target, unit query-choice weights specialize the seeking product to the ordinary draw product."
+    },
+    "Becoming.SeekingOffSupport.shift_share_le": {
+      "module": "Becoming.SeekingOffSupport",
+      "category": "general-structure",
+      "reason": "For two natural weightings of a list, cross multiplication bounds the new error share by the old share scaled on support and the new off-support term."
+    },
+    "Becoming.SeekingOffSupport.twin_attains_off_support": {
+      "module": "Becoming.SeekingOffSupport",
+      "category": "general-structure",
+      "reason": "For any Boolean rule and two weightings, a twin flips exactly outside the old support and attains the entire new off-support error mass."
+    },
+    "Becoming.SeekingOffSupport.wrong_prior_refuted": {
+      "module": "Becoming.SeekingOffSupport",
+      "category": "model-witness",
+      "reason": "With two Boolean candidates and priors one and two, a single separating answer gives the initially favored candidate zero posterior part."
+    },
     "Becoming.SelectionLevels.AmongWins.among_wins": {
       "module": "Becoming.SelectionLevels",
       "category": "model-witness",
@@ -7522,6 +7592,41 @@
       "category": "model-witness",
       "reason": "a fact about the two constructed pulse histories: they draw and contribute the same after the first step (RenewalRecovery, ported by F3R)"
     },
+    "Becoming.SurvivingDraws.copied_does_not_decay": {
+      "module": "Becoming.SurvivingDraws",
+      "category": "general-structure",
+      "reason": "Repeating a single draw on a distinct input list preserves its full-course event mass at every positive length."
+    },
+    "Becoming.SurvivingDraws.copied_keeps_law": {
+      "module": "Becoming.SurvivingDraws",
+      "category": "general-structure",
+      "reason": "At each position of a copied sample the projected mass of any event on the distinct source list equals its one-draw mass."
+    },
+    "Becoming.SurvivingDraws.output_can_abstain": {
+      "module": "Becoming.SurvivingDraws",
+      "category": "model-witness",
+      "reason": "The singleton always-true class has no survivor after observing the identity target at false."
+    },
+    "Becoming.SurvivingDraws.output_exists": {
+      "module": "Becoming.SurvivingDraws",
+      "category": "general-structure",
+      "reason": "For any list containing the target, the first-fitting selector returns some rule on each noiseless course."
+    },
+    "Becoming.SurvivingDraws.sample_certificate": {
+      "module": "Becoming.SurvivingDraws",
+      "category": "general-structure",
+      "reason": "Comparing a finite class count times an agreement power to a target fraction certifies a failure-share bound for the first consistent output."
+    },
+    "Becoming.SurvivingDraws.single_survives": {
+      "module": "Becoming.SurvivingDraws",
+      "category": "general-structure",
+      "reason": "The mass of records on which one rule fits is the mth power of its agreement mass, by the product weighting on finite draws."
+    },
+    "Becoming.SurvivingDraws.two_draw_comparison": {
+      "module": "Becoming.SurvivingDraws",
+      "category": "model-witness",
+      "reason": "The two-input, two-rule example computes different failure shares for independent and copied draws with the same marginals."
+    },
     "Becoming.Tasks.Conserved.holdsOne_eq_xor": {
       "module": "Becoming.Tasks",
       "category": "model-witness",
@@ -7877,6 +7982,36 @@
       "category": "general-structure",
       "reason": "type-polymorphic structural law stated over general parameter/interface types in Becoming.Significance"
     },
+    "Becoming.UnseenOnAverage.copied_below_floor": {
+      "module": "Becoming.UnseenOnAverage",
+      "category": "model-witness",
+      "reason": "A copied two-bit law has fair marginals but guessing the preceding bit incurs zero misses."
+    },
+    "Becoming.UnseenOnAverage.independent_coins": {
+      "module": "Becoming.UnseenOnAverage",
+      "category": "general-structure",
+      "reason": "In a product of contexts and coin weights, the miss total is the coin-weighted sum of deterministic-guess miss totals."
+    },
+    "Becoming.UnseenOnAverage.lighter_le": {
+      "module": "Becoming.UnseenOnAverage",
+      "category": "general-structure",
+      "reason": "For any context weights and two context-independent bit weights, a total guess misses at least the lighter weight per context."
+    },
+    "Becoming.UnseenOnAverage.majority_attains": {
+      "module": "Becoming.UnseenOnAverage",
+      "category": "general-structure",
+      "reason": "For any context weights, a constant guess of a heavier bit attains the lower bound on opposite completion weight."
+    },
+    "Becoming.UnseenOnAverage.silence_below_floor": {
+      "module": "Becoming.UnseenOnAverage",
+      "category": "model-witness",
+      "reason": "In the three-to-one bit example abstention incurs zero counted misses while the lower bound for total guesses is one."
+    },
+    "Becoming.UnseenOnAverage.three_to_one": {
+      "module": "Becoming.UnseenOnAverage",
+      "category": "model-witness",
+      "reason": "In a single weighted context with true and false weights three and one, always guessing true misses one of four units."
+    },
     "Becoming.Valuation.own_transmission": {
       "module": "Becoming.Standpoints",
       "category": "general-structure",
@@ -7911,6 +8046,41 @@
       "module": "Becoming.Viability",
       "category": "general-structure",
       "reason": "General structural or witness theorem in Becoming.Viability standing on abstract types/processes (Merge Train #4)."
+    },
+    "Becoming.VotedElimination.cube_shattering_wall": {
+      "module": "Becoming.VotedElimination",
+      "category": "model-witness",
+      "reason": "The explicit cube class on 2m coordinates supports a realizable vote-opposing course and the uniform batch lower-bound witness for each learner."
+    },
+    "Becoming.VotedElimination.halving_diagonal_wall": {
+      "module": "Becoming.VotedElimination",
+      "category": "model-witness",
+      "reason": "For the two-constant class on unit questions, opposing its own halving vote exhausts the list after two observations and the vote keeps missing."
+    },
+    "Becoming.VotedElimination.realizable_halving": {
+      "module": "Becoming.VotedElimination",
+      "category": "general-structure",
+      "reason": "On any finite voter list containing a rule fitting the whole course, the number of vote mistakes is bounded by repeated halving of the surviving count."
+    },
+    "Becoming.VotedElimination.reversed_multipliers": {
+      "module": "Becoming.VotedElimination",
+      "category": "model-witness",
+      "reason": "A single wrong constant with multipliers one and two reverses the proposed weighted majority inequality."
+    },
+    "Becoming.VotedElimination.survivor_votes": {
+      "module": "Becoming.VotedElimination",
+      "category": "general-structure",
+      "reason": "With reward multipliers one and zero the ballot weight for an answer counts exactly the list surviving that answer."
+    },
+    "Becoming.VotedElimination.survivors_first_moment": {
+      "module": "Becoming.VotedElimination",
+      "category": "general-structure",
+      "reason": "On independent finite draws the weighted sum of survivor counts is the sum of the agreement powers of the listed rules."
+    },
+    "Becoming.VotedElimination.weighted_expert_bound": {
+      "module": "Becoming.VotedElimination",
+      "category": "general-structure",
+      "reason": "For any listed rule, natural multipliers b ≤ a give the weighted-majority comparison by counting the factors contributed by hits and misses."
     },
     "Becoming.WLPO.of_lpo": {
       "module": "Becoming.Sensitivity",

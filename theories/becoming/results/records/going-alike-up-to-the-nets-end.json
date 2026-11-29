@@ -323,7 +323,7 @@
         "Becoming.«至终有常可续则有常»",
         "Becoming.«至终有常局定后则同行»"
       ],
-      "sha256": "7613a7420ff2139865d8b15952e25f3cdf093aea55497739cebc04c3bbe4caec"
+      "sha256": "d12b0f6a5c4b93af7d22423745cbd28afba5339c294c3b48cbc18468af1c4911"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardedStep.lean",
@@ -344,7 +344,7 @@
         "Becoming.Law.stepWhile_toEnd_iff",
         "Becoming.Law.stepWhile_unending_iff"
       ],
-      "sha256": "c2269dbd724f709b9ef35f59bac16bbe5597a1e4786531daa94e044a82b7a323"
+      "sha256": "4600fd6edc2791c9852ac320041fa2dd772e63a660dec285a9d34c9edb38404c"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/tt-turning-in-time/NOTE.md",
@@ -369,7 +369,7 @@
     {
       "path": "theories/becoming/chapters/02-MAP.md",
       "role": "statement",
-      "sha256": "00cea4b5b9a18c98d6fe7ea2354bda01b3bbf708dee6416d54c155520d73a9e1"
+      "sha256": "95c44bc81825029adc6ea7f7856e250ff31295870c06ec08a7442e39fa8f4d59"
     },
     {
       "path": "sources/15-codex-theory-conversations/2026-11-12-where-we-are-and-the-loop.md",
@@ -379,7 +379,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
       "declarations": []
     }
   ],

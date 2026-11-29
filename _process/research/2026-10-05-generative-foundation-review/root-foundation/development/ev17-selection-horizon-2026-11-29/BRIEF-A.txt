@@ -1,0 +1,29 @@
+# Lane a: a reading against the share keeps both kinds while its readings come at bounded gaps
+
+Cap: 20 Lean runs. Module: `Becoming.SelectionHorizonBand` at `a/Becoming/SelectionHorizonBand.lean`, importing `Becoming.SelectionHorizonDefs`.
+
+Read first: `LEAN/becoming/Becoming/PaceCore.lean` (`turn`, `paced`, `paced_succ`: at step `t` the population steps by the rule in force at `t`; where `reads t`, the rule in force at `t + 1` is the reading of the population and rule at `t`, else the rule is kept), and `LEAN/becoming/Becoming/RuleCapture.lean` whole (`ReadsShare`, `reverse`, `against_not_rising`, `CarrierCounts`, `order`, `favours`, `disfavours`, `select`, `threshold`, `always_step`, the `Alternating` witness).
+
+The reading against the share is `CarrierCounts.threshold down up`: at or above the half (`x.other ≤ x.carrier`) the rule read is `down`, below it `up`. The course is `paced CarrierCounts.select (CarrierCounts.threshold down up) reads (x₀, g₀)`.
+
+## Targets
+
+**A1. The reading is `RuleCapture`'s reading against the share.** Where `order.le down up`, `ReadsShare order (reverse order) (CarrierCounts.threshold down up)`. (Two shares on one side read alike; a share at or above the half is not below a share under it, by `order` and the half.) Then state what `RuleCapture.against_not_rising` gives on this course, if it gives anything a reader would want; skip if it adds nothing.
+
+**A2. The band.** With
+- `dis : disfavours down`, `fav : favours up` (weak, not strict),
+- `Bounded K down`, `Bounded K up`, `Bounded K g₀` (from the defs),
+- `some : 0 < x₀.carrier`,
+- `gaps : GapsAtMost r reads`,
+
+for every `t`, `WithinFactor ((x₀.carrier + x₀.other) * K ^ (r + 1)) (paced … t).1`.
+
+Why it should hold (check it, do not trust it): each step multiplies the carrier-to-other ratio by at most `K` and at least `1/K`. The rule read at a reading step `s` acts from `s + 1`; the selection at `s` itself still uses the old rule. Before the first reading step (which is below `r`), `g₀` acts for at most `r` steps. After a reading step whose share was below the half, `up` acts until and including the next reading step, at most `r` steps on, so the ratio, which was below one there, is at most `K ^ (r + 1)`; symmetrically below. While the rule acts toward the half it moves the ratio toward it (weakly), never past it except as just counted. So the ratio stays between `min(ρ₀, 1) / K^(r+1)` and `max(ρ₀, 1) · K^(r+1)`, `ρ₀ = c₀ / o₀`, and both are within the factor `(c₀ + o₀) · K^(r+1)`.
+
+If the exponent must be `r + 2` (or the factor otherwise different), prove the true one and say why. Find one invariant that carries the whole induction (for example: at every step, either the ratio is within the start's band, or it is within `K^(j+1)` of the half where `j` counts the steps since the last reading step, with the rule in force pointing back toward the half); prove the per-step bounds once.
+
+All statements on counts by cross-multiplication, in `Nat`, as `RuleCapture` does: no rationals.
+
+## Not yours
+
+The other half (no band where the gaps are not bounded) and the lock are lane b's. Do not prove them.

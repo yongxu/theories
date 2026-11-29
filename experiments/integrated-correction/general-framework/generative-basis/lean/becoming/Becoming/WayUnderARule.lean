@@ -6,7 +6,7 @@ import Becoming.RuleCapture
 /-!
 # A way of units under a rule set again, on a stock
 
-AI-written, 23 November 2026; Stage 2 join below `Becoming.LineOnAStock`, 24 November 2026. Unit,
+23 November 2026; Stage 2 join below `Becoming.LineOnAStock`, 24 November 2026. Unit,
 way, rule, share, level, need and test are working names.
 
 ## The model

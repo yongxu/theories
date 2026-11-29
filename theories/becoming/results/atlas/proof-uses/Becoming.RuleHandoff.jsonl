@@ -38,7 +38,7 @@
 {"name": "Becoming.RuleHandoff.majority_acceptance_survives_extension", "uses": ["Becoming.RuleHandoff.extend_case"]}
 {"name": "Becoming.RuleHandoff.majority_integration_extends", "uses": ["Becoming.RuleHandoff.integrate_enabled_iff", "Becoming.RuleHandoff.majority_acceptance_survives_extension"]}
 {"name": "Becoming.RuleHandoff.mem_of_contains", "uses": []}
-{"name": "Becoming.RuleHandoff.no_count_only_decision", "uses": []}
+{"name": "Becoming.RuleHandoff.no_count_only_decision", "uses": ["Becoming.Kernel.Modal.merged_reads_alike"]}
 {"name": "Becoming.RuleHandoff.no_participation_no_integration", "uses": ["Becoming.RuleHandoff.voters_absent"]}
 {"name": "Becoming.RuleHandoff.no_presence_no_integration", "uses": ["Becoming.RuleHandoff.integrate_enabled_iff", "Becoming.RuleHandoff.no_participation_no_integration"]}
 {"name": "Becoming.RuleHandoff.nonadopting_history_inherits", "uses": ["Becoming.ListTests.false_of_not", "Becoming.RuleHandoff.rule_inherited", "Becoming.RuleHandoff.trace_iff_run"]}

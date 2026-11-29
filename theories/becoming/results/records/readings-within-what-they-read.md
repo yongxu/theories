@@ -49,7 +49,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated core checker (check_becoming.py; Lean 4.29.1 in each receipt): the current bytes of Becoming.Diagonal are bound to receipt becoming-checks/20261019T231053.882924Z and those of Becoming.Frame and Becoming.Recurrence to 20261025T182341.971697Z, every cited declaration with an empty axiom report; the core compiles from Lean's prelude alone. The author's counterreview and the scope of the independent review are in the integration note.
+Machine-checked by the consolidated core checker (check_becoming.py): the current bytes of Becoming.Diagonal, Becoming.Frame, Becoming.Recurrence and Becoming.Prelude are bound to core receipt 20261129T114252.395821Z (Lean 4.30.0-rc2), every cited declaration with an empty axiom report; the core compiles from Lean's prelude alone. The integration note gives what was read by hand.
 
 Canonical source: [Diagonal.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Diagonal.lean)
 
@@ -111,6 +111,7 @@ Aliases: `Becoming.Diagonal.gap_unsaid`, `Becoming.Diagonal.fixed_of_complete`, 
 - 28 October 2026: migrated to schema 2 (DF3 batch B, study section 441): statement narrowed to what the Lean proves, the completeness clause to inhabited types with equality of values decided and the unfolding stated as incomplete at every step; the claim split into nine laws, each read against its declarations in Diagonal.lean, Frame.lean and Recurrence.lean (the gap, completeness and fixed values, claims, values by equality, unfolding, gaps and return, finite stocks, the Bool unfolding, and the rhythm); the limitations to three does-not-show items and the standard boundaries no-ethical-premise, no-evaluation and names-provisional; work-board, round and section markers cut from the correspondence and its readings labelled AI readings; Law.orbit and Law.Returns named in a law from Recurrence.lean's references; no premise, status or source hash changed. Every earlier sentence is mapped in [readings-within-what-they-read.md](../../../../_process/research/2026-10-05-repository-reconciliation/architecture/df/df3-mapping/readings-within-what-they-read.md); the exact earlier record is the first text_versions entry. The migration's skeptical review was taken in related entries, each read against the Lean it cites.
 - 6 November 2026, board item LM: declarations this record lists moved with the helpers stated once; its references follow them, and no law changed.
 - 7 November 2026, board item AA: the atlas's readers found a statement read as of any family and without the map moving every value; corrected against the Lean and the later records.
+- 29 November 2026: the definitions this record cites are now the kernel's own. Says, gap and Moves have the Kernel.Diagonal constants as bodies; Unfolds is an abbreviation of Kernel.Diagonal.Unfolds, so its own constructor and projections are gone and the kernel's fields keeps and chases are used; unfolding is Kernel.Diagonal.unfolding, and unfolding_fresh, unfolding_zero, flip_moves and unfolding_unfolds are calls of the kernel's theorems, their own proofs removed. Every cited statement is unchanged. Diagonal.lean and the receipt bound to core run 20261129T114252.395821Z; the validation scope names it.
 - 7 rebinding entries (2026-10-13 to 2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](readings-within-what-they-read.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -121,4 +122,4 @@ Aliases: `Becoming.Diagonal.gap_unsaid`, `Becoming.Diagonal.fixed_of_complete`, 
 
 </details>
 
-Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-29T11:59:44+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

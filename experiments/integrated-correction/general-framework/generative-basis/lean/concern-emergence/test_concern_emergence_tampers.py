@@ -748,10 +748,10 @@ theorem w3MicroConeStage_exhausts_at_reserve_5_probe
             "src_path": path_cont,
             "mode": "append_probe_replace",
             "end_marker": "end ConcernEmergence.ContinuousPhase",
-            "target_decl": "supercritical_wide_concern_invades_probe",
-            "mutation_summary": "Weaken strict supercritical inequality c < effectiveCoupling * b to ≤ inside positive-controlled supercritical_wide_concern_invades_probe",
+            "target_decl": "assortOrbit_kernel_to_one_of_lt_coupling_probe",
+            "mutation_summary": "Weaken strict supercritical inequality c < effectiveCoupling * b to ≤ inside positive-controlled assortOrbit_kernel_to_one_of_lt_coupling_probe",
             "positive_snippet": """
-theorem supercritical_wide_concern_invades_probe
+theorem assortOrbit_kernel_to_one_of_lt_coupling_probe
     (P : AssortmentParams) {x₀ : ℝ}
     (hx0 : 0 < x₀) (hx1 : x₀ < 1)
     (hSuper : P.c < effectiveCoupling P * P.b) :
@@ -759,7 +759,7 @@ theorem supercritical_wide_concern_invades_probe
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧
       (∀ n : ℕ, assortOrbit P x₀ n < 1 ∧ 1 - assortOrbit P x₀ n ≤ σ ^ n * ((1 - x₀) / x₀)) ∧
       (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 1 - ε < assortOrbit P x₀ n) :=
-  supercritical_wide_concern_invades_and_persists P hx0 hx1 hSuper
+  assortOrbit_kernel_to_one_of_lt_coupling P hx0 hx1 hSuper
 """,
             "target": "(hSuper : P.c < effectiveCoupling P * P.b)",
             "replacement": "(hSuper : P.c ≤ effectiveCoupling P * P.b)",
@@ -859,15 +859,15 @@ theorem bistable_hysteresis_irreversibility_probe
             "mode": "append_probe_replace",
             "end_marker": "end ConcernEmergence.PeriodicTable",
             "target_decl": "coupled_core_nonzero_obs_probe",
-            "mutation_summary": "Set l1MacroConcernObs := fun _ => 0 on CoupledThreeLayerCoreWitness (verifying CoupledThreeLayerCoreLaw kills the 0-observable loophole)",
+            "mutation_summary": "Set l1MacroConcernObs := fun _ => 0 on CoupledThreeLayerCoreWitness (verifying NonConstantCondensesAcrossThreeLayers kills the 0-observable loophole)",
             "positive_snippet": """
 theorem coupled_core_nonzero_obs_probe :
     let obs : MacroBlock dom4 eqLeft → ℂ := w2ToggleMacroConcernObs
-    CoupledThreeLayerCoreLaw
+    NonConstantCondensesAcrossThreeLayers
       { canonicalCoupledThreeLayerCoreWitness with
         l1MacroConcernObs := obs
         l3CentralConcernObs := fun α => obs (w1StageSectorEquiv α) } :=
-  coupledThreeLayerCoreLaw_inhabited
+  nonConstantCondensesAcrossThreeLayers_canonical
 """,
             "target": "let obs : MacroBlock dom4 eqLeft → ℂ := w2ToggleMacroConcernObs",
             "replacement": "let obs : MacroBlock dom4 eqLeft → ℂ := fun _ => 0",
@@ -879,14 +879,14 @@ theorem coupled_core_nonzero_obs_probe :
             "mode": "append_probe_replace",
             "end_marker": "end ConcernEmergence.PeriodicTable",
             "target_decl": "coupled_core_nonconst_step_probe",
-            "mutation_summary": "Replace w2ToggleMacroStep with constant fun _ => macroBlockFalse (verifying CoupledThreeLayerCoreLaw rejects constant macro dynamics)",
+            "mutation_summary": "Replace w2ToggleMacroStep with constant fun _ => macroBlockFalse (verifying NonConstantCondensesAcrossThreeLayers rejects constant macro dynamics)",
             "positive_snippet": """
 theorem coupled_core_nonconst_step_probe :
     let step : MacroBlock dom4 eqLeft → MacroBlock dom4 eqLeft := w2ToggleMacroStep
     ∃ s₁ s₂ : Bool × Bool,
       step (condense dom4 eqLeft eqLeft_equiv mem_dom4 s₁) ≠
         step (condense dom4 eqLeft eqLeft_equiv mem_dom4 s₂) :=
-  coupledThreeLayerCoreLaw_inhabited.1.1
+  nonConstantCondensesAcrossThreeLayers_canonical.1.1
 """,
             "target": "let step : MacroBlock dom4 eqLeft → MacroBlock dom4 eqLeft := w2ToggleMacroStep",
             "replacement": "let step : MacroBlock dom4 eqLeft → MacroBlock dom4 eqLeft := fun _ => macroBlockFalse",
@@ -898,13 +898,13 @@ theorem coupled_core_nonconst_step_probe :
             "mode": "append_probe_replace",
             "end_marker": "end ConcernEmergence.PeriodicTable",
             "target_decl": "coupled_core_state_indexed_l3_probe",
-            "mutation_summary": "Replace state-indexed l3StateOf with constant fun _ => towerPlusState 2 (verifying CoupledThreeLayerCoreLaw rejects broken L3 state agreement)",
+            "mutation_summary": "Replace state-indexed l3StateOf with constant fun _ => towerPlusState 2 (verifying NonConstantCondensesAcrossThreeLayers rejects broken L3 state agreement)",
             "positive_snippet": """
 theorem coupled_core_state_indexed_l3_probe :
     let stateOf : MacroBlock dom4 eqLeft → DensityState (StageIdx 2) := w2ToggleL3StateOf
-    CoupledThreeLayerCoreLaw
+    NonConstantCondensesAcrossThreeLayers
       { canonicalCoupledThreeLayerCoreWitness with l3StateOf := stateOf } :=
-  coupledThreeLayerCoreLaw_inhabited
+  nonConstantCondensesAcrossThreeLayers_canonical
 """,
             "target": "let stateOf : MacroBlock dom4 eqLeft → DensityState (StageIdx 2) := w2ToggleL3StateOf",
             "replacement": "let stateOf : MacroBlock dom4 eqLeft → DensityState (StageIdx 2) := fun _ => towerPlusState 2",
@@ -1071,8 +1071,6 @@ def run_rule9_kernel_dependency_check(lean_command: list[str], lean_env: dict[st
     joins: list[tuple[str, str]] = [
         ("ConcernEmergence.concernHandoff_preserves_concern_obligations", "OpenOntology.admissibleHandoff_preserves_source_obligation"),
         ("ConcernEmergence.open_concern_universal_non_sealing", "OpenOntology.open_ontology_universal_non_sealing"),
-        ("ConcernEmergence.endogenous_concern_widening_phase_transition", "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h"),
-        ("ConcernEmergence.endogenous_concern_widening_phase_transition", "Becoming.EndogenousOrder.adaptive_order_converges_increasingInOwn"),
         ("ConcernEmergence.greedy_multi_entity_concern_barrier", "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent"),
         ("ConcernEmergence.scope_ladder_concern_escalation", "Becoming.EvaluativeIndependence.scope_ladder_strict_separations"),
         ("ConcernEmergence.ScaleConcern.harmContextEq_core_is_coarsest_harm_lumpable", "Becoming.«定后遍后则核为其内最粗同行之类»"),

@@ -43,7 +43,7 @@
 {"name": "Becoming.RuleCapture.favouring_locks", "uses": ["Becoming.Pace.paced_succ", "Becoming.RuleCapture.favours_throughout"]}
 {"name": "Becoming.RuleCapture.favours_after_reading", "uses": ["Becoming.Pace.paced_succ", "Becoming.Pace.stays_turned", "Becoming.RuleCapture.turn_favours"]}
 {"name": "Becoming.RuleCapture.favours_throughout", "uses": ["Becoming.Pace.stays_turned", "Becoming.RuleCapture.turn_favours"]}
-{"name": "Becoming.RuleCapture.locked_not_below", "uses": ["Becoming.Ideals.Preorder.refl", "Becoming.Ideals.Preorder.trans", "Becoming.Pace.stays_turned", "Becoming.RuleCapture.turn_locked"]}
+{"name": "Becoming.RuleCapture.locked_not_below", "uses": ["Becoming.Ideals.Preorder.refl", "Becoming.Pace.stays_turned", "Becoming.RuleCapture.turn_locked_above"]}
 {"name": "Becoming.RuleCapture.locked_rises", "uses": ["Becoming.Pace.paced_succ", "Becoming.RuleCapture.locked_stays", "Becoming.RuleCapture.turn_locked"]}
 {"name": "Becoming.RuleCapture.locked_stays", "uses": ["Becoming.Pace.stays_turned", "Becoming.RuleCapture.turn_locked"]}
 {"name": "Becoming.RuleCapture.order_kept", "uses": ["Becoming.Pace.paced_succ"]}
@@ -54,4 +54,5 @@
 {"name": "Becoming.RuleCapture.share_kept_along", "uses": ["Becoming.Ideals.Preorder.refl", "Becoming.Ideals.Preorder.trans", "Becoming.Pace.paced_fast_succ"]}
 {"name": "Becoming.RuleCapture.turn_favours", "uses": []}
 {"name": "Becoming.RuleCapture.turn_locked", "uses": ["Becoming.Ideals.Preorder.refl", "Becoming.Ideals.Preorder.trans"]}
+{"name": "Becoming.RuleCapture.turn_locked_above", "uses": ["Becoming.Ideals.Preorder.trans", "Becoming.RuleCapture.turn_locked"]}
 {"name": "Becoming.RuleCapture.uniform_locks", "uses": ["Becoming.Pace.paced_succ", "Becoming.RuleCapture.favours_after_reading", "Becoming.le_dest"]}

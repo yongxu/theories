@@ -1,0 +1,270 @@
+{
+  "schema_version": 2,
+  "id": "best-skill-under-independent-copying",
+  "title": {
+    "en": "Best skill under independent copying"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-29T16:47:11+00:00",
+  "statement": {
+    "en": "After one handoff from the best teacher, the best of a nonempty cohort of independent copies gains a level unless all lose one. With positive gain weight, its expected score exceeds the teacher's level from a first cohort size at most one more than the loss weight."
+  },
+  "laws": [
+    {
+      "en": "For a nonempty cohort the maximum score is zero if all learners lose and two if any gains. At every size the weighted sum of the maximum scores, counting an empty course as zero, plus twice the all-loss weight equals twice the total weight.",
+      "declarations": [
+        "Becoming.PassingOn.best_cons",
+        "Becoming.PassingOn.best_balance"
+      ]
+    },
+    {
+      "en": "At every size the weighted best score compares with the teacher's weighted score as the total weight (a + b)^N compares with twice the all-loss weight 2 b^N, including equality.",
+      "declarations": [
+        "Becoming.PassingOn.best_direction"
+      ]
+    },
+    {
+      "en": "For positive gain weight a there is a first positive size k at most b + 1. At every size N the weighted best exceeds the teacher's weighted score exactly when k is at most N.",
+      "declarations": [
+        "Becoming.PassingOn.rises_by_bound",
+        "Becoming.PassingOn.first_rising_size"
+      ]
+    },
+    {
+      "en": "A single learner's weighted score falls below the teacher's when the loss weight exceeds the gain weight.",
+      "declarations": [
+        "Becoming.PassingOn.one_learner_falls"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "There are N learners. Each copies the same best teacher with score one, gaining one level with natural weight a or losing one with natural weight b. The weight of a cohort is the product of its learners' weights."
+    },
+    {
+      "en": "The best is taken among the learners after one handoff. At size zero there is no maximum and its contribution defaults to zero. An expected maximum requires a nonempty cohort and positive total weight."
+    },
+    {
+      "en": "The cutoff requires positive gain weight."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Below the cutoff the expected best can equal the teacher's level, as one learner with equal unit weights shows.",
+      "kind": "non-implication",
+      "witness": "Becoming.PassingOn.tie_wall"
+    },
+    {
+      "en": "At gain weight zero and loss weight one the weighted best is zero at every size.",
+      "kind": "non-implication",
+      "witness": "Becoming.PassingOn.no_gain_wall"
+    },
+    {
+      "en": "An empty cohort supplies no learner score.",
+      "kind": "scope",
+      "witness": "Becoming.PassingOn.empty_cohort"
+    },
+    {
+      "en": "At gain and loss weights one and two, the best of an independent pair gains on weight 5 of 9, and repeating one draw loses on weight 2 of 3.",
+      "kind": "non-implication",
+      "witness": "Becoming.PassingOn.shared_error_wall"
+    },
+    {
+      "en": "Retaining the teacher keeps the next best at least one even if every learner loses.",
+      "kind": "scope",
+      "witness": "Becoming.PassingOn.retaining_teacher"
+    },
+    {
+      "en": "The weaker-teacher example only compares a single gain to a supplied score of three (2 < 3).",
+      "kind": "non-implication",
+      "witness": "Becoming.PassingOn.weaker_teacher_wall"
+    },
+    {
+      "en": "The theorem compares the best after one handoff, leaving the cohort mean and skill loss over successive handoffs unaddressed.",
+      "kind": "scope"
+    }
+  ],
+  "standard_boundaries": [
+    "formal-not-empirical"
+  ],
+  "counterexamples": [],
+  "validation_scope": {
+    "en": "The queued scratch build in build.json checked 12 theorems and 3 definitions with an empty axiom report. PassingOnChecks.lean retains all 150 comparisons of the weighted score and total weight with direct enumeration for weights zero through four and sizes one through six, plus the empty-cohort check for arbitrary weights."
+  },
+  "next_delta": {
+    "en": "Measure how often learners in a common cohort improve together and how often every learner loses."
+  },
+  "correspondence": {
+    "en": "Read alongside Henrich (2004), cohort size affects the best of independent copies. Henrich's Gumbel gain grows with ln N. Here the gain is capped at one level and the observable is the expected maximum after one handoff. The Bhagavad Gītā 4.1–3 recounts teaching passed through named recipients and lost over generations, beyond the span of this comparison. Applying the theorem to a cohort requires evidence for the teacher choice, the two score changes and the product weights."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PassingOn.lean",
+  "aliases": [
+    "Becoming.PassingOn.best_balance",
+    "Becoming.PassingOn.best_direction",
+    "Becoming.PassingOn.first_rising_size"
+  ],
+  "dependencies": [
+    {
+      "id": "drift-offspring-sampled",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The all-loss term comes from the weight of courses with zero gains."
+      },
+      "interface": {
+        "output": {
+          "en": "Courses with no draw of the first kind weigh b^N."
+        },
+        "input": {
+          "en": "The term subtracted from twice the total in the best-score balance."
+        },
+        "conditions": {
+          "en": "A course has N draws with product weights a and b."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PassingOn.lean"
+      }
+    },
+    {
+      "id": "typicality-by-counting",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The total course weight supplies the teacher-score baseline."
+      },
+      "interface": {
+        "output": {
+          "en": "The courses of N binary draws weigh (a + b)^N."
+        },
+        "input": {
+          "en": "The denominator of the mean and the baseline in the sign comparison."
+        },
+        "conditions": {
+          "en": "The same weights apply at each draw."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PassingOn.lean"
+      }
+    },
+    {
+      "id": "free-energy-bound-in-counts",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The counting Bernoulli inequality supplies a finite search bound for the first rise."
+      },
+      "interface": {
+        "output": {
+          "en": "A lower bound on x^(b + 1) from the product (b + 1) x b^b."
+        },
+        "input": {
+          "en": "At size b + 1 the whole weight strictly exceeds twice the all-loss weight."
+        },
+        "conditions": {
+          "en": "Take x = a + b with positive a, so x is at least b + 1."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PassingOn.lean"
+      }
+    },
+    {
+      "id": "continued-change-needs-openness",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Its proof references list the three Clear lemmas from Change.lean used to select the first successful size."
+      },
+      "interface": {
+        "output": {
+          "en": "A Boolean test that succeeds has a first success, with every earlier test false."
+        },
+        "input": {
+          "en": "The strict weight inequality succeeds at b + 1, so its first success is at most b + 1."
+        },
+        "conditions": {
+          "en": "The test compares natural counts and a positive gain weight supplies a successful size."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PassingOn.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "mutation-and-the-balance-it-sets",
+      "detail": {
+        "en": "The observable there is the share of carriers after reproduction. Here it is the maximum level among the learners."
+      }
+    }
+  ],
+  "references": [
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PassingOn.lean",
+      "sha256": "e946f4afe716ae3f4cd0f72d8f3f307648e1e3a34fcc83dbadff225ae571d9a5",
+      "declarations": [
+        "Becoming.PassingOn.best?",
+        "Becoming.PassingOn.B",
+        "Becoming.PassingOn.T",
+        "Becoming.PassingOn.best_cons",
+        "Becoming.PassingOn.best_balance",
+        "Becoming.PassingOn.best_direction",
+        "Becoming.PassingOn.rises_by_bound",
+        "Becoming.PassingOn.first_rising_size",
+        "Becoming.PassingOn.one_learner_falls",
+        "Becoming.PassingOn.tie_wall",
+        "Becoming.PassingOn.no_gain_wall",
+        "Becoming.PassingOn.empty_cohort",
+        "Becoming.PassingOn.shared_error_wall",
+        "Becoming.PassingOn.retaining_teacher",
+        "Becoming.PassingOn.weaker_teacher_wall"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Drift.lean",
+      "sha256": "b7452415dcd35ae6690d2a8d3a8b01f169fcc3e171bbc960936c9fba143c1d57",
+      "declarations": [
+        "Becoming.Drift.lost_weight"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Typicality.lean",
+      "sha256": "42305f66dc2b31408accad4055bd0a764f9a221bc3b9574c505e9659c6df399f",
+      "declarations": [
+        "Becoming.Typicality.courses",
+        "Becoming.Typicality.weight",
+        "Becoming.Typicality.total_weight",
+        "Becoming.Typicality.total_add",
+        "Becoming.Typicality.total_mul",
+        "Becoming.Typicality.total_congr"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeEnergyCounting.lean",
+      "sha256": "0e73703e239e2bb2a11d256b13aefe9fc2c3eb06f3be7f3041fddc8aefcf2f77",
+      "declarations": [
+        "Becoming.FreeEnergyCounting.bernoulli",
+        "Becoming.FreeEnergyCounting.self_pow_pos"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Change.lean",
+      "sha256": "537e5f614427fbb047400d2dc901a1ead289724ad69d7fe1e803d5522e1248a9",
+      "declarations": [
+        "Becoming.Clear.first_of_true",
+        "Becoming.Clear.false_before",
+        "Becoming.Clear.not_both"
+      ]
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "Draft for chapter 04 under drift. The copying threshold concerns the best learner after one handoff, and the non-strict side of the cutoff includes ties."
+    },
+    {
+      "en": "Extended balance, direction and the cutoff comparison to size zero. The best after one handoff can tie below the cutoff. Added the first-true proof dependency and the cultural readings."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ import GenerativeViability.LoveFieldBridges
 /-!
 # Generative Viability (`GenerativeViability`)
 
-AI-written (Stage 2B + CF cognitive-flow extension, 27 November 2026).
+Stage 2B + CF cognitive-flow extension, 27 November 2026.
 Root re-export module for the three-layer `GenerativeViability` package:
 1. `GenerativeViability.Core` (`L1`, `Init` + frozen `Becoming.*`, `0` axioms)
 2. `GenerativeViability.CognitiveFlow` (`L1`, `Init` + frozen `Becoming.*` + `Core`, `0` axioms):

@@ -4,7 +4,7 @@ import Becoming.CoreHelpers
 /-!
 # Endogenous Touched-Site Partition, Derived Joint Capability, and Switchover Handoff (`Becoming.PulseSiteCapDiscovery`)
 
-AI-written (`L2` core module, promoted 27 November 2026), formalizing Astra Ultra's `P2`
+`L2` core module, promoted 27 November 2026, formalizing Astra Ultra's `P2`
 specification in Tier A (`0`-axiom `Init`-only, Lean `v4.30.0-rc2`):
 
 1. **Part 1 — Single-Pulse Touched-Site Discovery (`pulse_delta_eq_one_iff_route_eq`,

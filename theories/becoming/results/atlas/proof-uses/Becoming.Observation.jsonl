@@ -17,7 +17,7 @@
 {"name": "Becoming.Upstream.single", "uses": ["Becoming.Coupled.one"]}
 {"name": "Becoming.Upstream.snoc", "uses": ["Becoming.Upstream.single", "Becoming.Upstream.trans"]}
 {"name": "Becoming.Upstream.trans", "uses": ["Becoming.Closing.join_below", "Becoming.Closing.join_from", "Becoming.Coupled.append"]}
-{"name": "Becoming.apart_only_downstream", "uses": ["Becoming.Thresholds.pos_cond", "Becoming.Thresholds.same_step", "Becoming.Upstream.before_mono", "Becoming.Upstream.refl", "Becoming.Upstream.snoc", "Becoming.couples_before_of_couplesAt", "Becoming.le_succ_cases", "Becoming.total_congr_on"]}
+{"name": "Becoming.apart_only_downstream", "uses": ["Becoming.Flow.keptByExchange_eq", "Becoming.Flow.levels_related_until", "Becoming.Thresholds.pos_cond", "Becoming.Upstream.before_mono", "Becoming.Upstream.refl", "Becoming.Upstream.snoc", "Becoming.couples_before_of_couplesAt", "Becoming.total_congr_on"]}
 {"name": "Becoming.carried_zero_off_downstream", "uses": ["Becoming.carried_pos_iff", "Becoming.conveyed_upstream", "Becoming.eq_zero_of_not_pos"]}
 {"name": "Becoming.conveyed_upstream", "uses": ["Becoming.Upstream.before_mono", "Becoming.Upstream.refl", "Becoming.Upstream.snoc", "Becoming.couples_before_of_couplesAt"]}
 {"name": "Becoming.couplesAt_readCouplings", "uses": ["Becoming.Thresholds.cond_pos", "Becoming.Thresholds.pos_cond"]}

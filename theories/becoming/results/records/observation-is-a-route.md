@@ -82,7 +82,7 @@ P124 left open how a formation comes to observe a stock it depends on; Ren answe
 - related, not a proved adapter: [what-a-cut-loses](what-a-cut-loses.md). Reuses CouplesAt: couplings acting at a step.
 - related, not a proved adapter: [what-dependence-alone-carries-of-a-level](what-dependence-alone-carries-of-a-level.md). Settles the conjecture this record kept, at the step of the exchange.
 
-**Used by:** [two-act-worlds-carry-the-difference](two-act-worlds-carry-the-difference.md) · [where-a-level-couples](where-a-level-couples.md)
+**Used by:** [levels-kept-related-off-what-a-difference-reaches](levels-kept-related-off-what-a-difference-reaches.md) · [two-act-worlds-carry-the-difference](two-act-worlds-carry-the-difference.md) · [where-a-level-couples](where-a-level-couples.md)
 
 <a id="sources--来源"></a>
 ### Sources

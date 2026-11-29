@@ -538,22 +538,22 @@
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/aa-attractor-atlas/PLAN.md",
       "role": "integration",
-      "sha256": "7a4c61e6d440c2da5cf0df7fa84dc793241dd1fee25cffaab8024dbb0f8b2523"
+      "sha256": "5591d12086a209ee00ae59bd734a0ee1a3be6aeb9981c23ce4735aa8c0418837"
     },
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
       "role": "statement",
-      "sha256": "ee7b6c6c7d782bd27685b7ddfed8a9c2f26d5c9e1406e8e405bf2cd5ae4b31d1"
+      "sha256": "0b8dcc7ea41f496f05626e87d9978e622f06f26fdfab111c4227bf64e9f948dd"
     },
     {
       "path": "theories/becoming/chapters/08-METHOD.md",
       "role": "statement",
-      "sha256": "83483ce99a568f447d262e80c8c1cdaad1d0d347dad9703785614d255e522125"
+      "sha256": "c856918211ec720c65c8d08915cb21345a3fa8c6c9eaedfe4b8c196af777a837"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
       "declarations": []
     }
   ],

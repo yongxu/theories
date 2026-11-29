@@ -62,14 +62,14 @@ Canonical source: [WindowedWaiting.lean](../../../../experiments/integrated-corr
 <a id="next--下一步"></a>
 ## Next
 
-Forgiveness with a probability, so that generous tit-for-tat is represented; laws of giving with amounts; how a pairing and its waiting form.
+Compare the window with PairForgiveness on shared histories, extend giving to amounts, and study how pairs and waits form.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Evolutionary game theory of reciprocity, as readings (Interpretation, not formal names): answers is tit-for-tat, the window of two tit-for-two-tats (Axelrod and Hamilton 1981; Axelrod 1984), agreement win-stay lose-shift (Kraines and Kraines 1989, Pavlov; Nowak and Sigmund 1993), waitsAll grim trigger, giving whatever comes unconditional cooperation. The window is a relative of forgiveness for errors spaced within it; generous tit-for-tat (Molander 1985; Nowak and Sigmund 1992) forgives with a probability, which is not represented, and where errors come by chance and only withhold the window ends in total withholding while it does not (the chance record, by hand); errors as a supplied pattern stand where that literature has noise (Wu and Axelrod 1995). The split by keeping inclusion is near-definitional, the monotone Boolean functions of two inputs. That agreement is the one law, among those giving after mutual giving, restoring and answering corresponds to win-stay lose-shift being the only memory-one strategy of the prisoner's dilemma, stochastic ones included, that is mutually cooperative, corrects errors and retaliates (Hilbe, Martinez-Vaquero, Chatterjee and Nowak 2017, Fig. 1B); the Lean covers the eight deterministic laws only, and the definitions are not yet compared clause by clause.
+Evolutionary game theory of reciprocity, as readings (Interpretation, not formal names): answers is tit-for-tat, the window of two tit-for-two-tats (Axelrod and Hamilton 1981; Axelrod 1984), agreement win-stay lose-shift (Kraines and Kraines 1989, Pavlov; Nowak and Sigmund 1993), waitsAll grim trigger, giving whatever comes unconditional cooperation. The window tolerates spaced errors, while PairForgiveness represents probabilistic pardon in generous tit-for-tat (Molander 1985, Nowak and Sigmund 1992) under one-way noise. Where errors come by chance and only withhold, the window ends in total withholding while generous tit-for-tat does not (the chance record, by hand); errors as a supplied pattern stand where that literature has noise (Wu and Axelrod 1995). The split by keeping inclusion is near-definitional, the monotone Boolean functions of two inputs. That agreement is the one law, among those giving after mutual giving, restoring and answering corresponds to win-stay lose-shift being the only memory-one strategy of the prisoner's dilemma, stochastic ones included, that is mutually cooperative, corrects errors and retaliates (Hilbe, Martinez-Vaquero, Chatterjee and Nowak 2017, Fig. 1B); the Lean covers the eight deterministic laws only, and the definitions are not yet compared clause by clause.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -102,7 +102,8 @@ Aliases: `a pair tolerates only within a window`, `Becoming.WindowedWaiting.keep
 - 6 November 2026, board item LM: the helper lemmas this record lists are stated once now, in Prelude, Flow, Change or Laws, or are Lean's own and dropped from the lists; the names changed and no law did.
 - 9 November 2026, board item WB: the ethics' framing re-said on Ren's words of 8–9 November 2026 (sources/15-codex-theory-conversations/2026-11-08-within-becoming-no-should.md): the two premises named as the readings the ranking results use, a ranking held by whoever ranks, no warrant from outside sought; no change to the claim, its hypotheses or its Lean.
 - 9 November 2026, board item WB (the readers' fourth round): a ranking said to name its scope and order, the continuation condition and C being one pair of readings 07 examines, in place of 'ranked only under the two readings'; current Chinese fields brought to their English; no change to the claim, its hypotheses or its Lean.
+- 30 November 2026 (train TR-30N, row WD's install step 4): the line that probabilistic forgiveness is not represented replaced by row WD's sentences (lanes/WD5/RESULT.md), since Becoming.PairForgiveness represents probabilistic pardon under one-way errors; the window's laws unchanged. AI-written.
 
 </details>
 
-Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-29T19:18:22+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -7,8 +7,8 @@ import Becoming.Viability
 /-!
 # Option-Value Coarsening Loss, Complementary Newcomer Screening, & Constructive Handoff Bounds
 
-AI-written (Hard Unknowns Wave 2, 25 November 2026; promoted to core `Becoming` `L2` under Wave II
-Rule 9 deduplication below `Becoming.PremiseRecognition` and `Becoming.CoreHelpers`) following
+Hard Unknowns Wave 2, 25 November 2026; promoted to core `Becoming` `L2` under Wave II
+Rule 9 deduplication below `Becoming.PremiseRecognition` and `Becoming.CoreHelpers` following
 pre-Lean adversarial referee critiques (`CONE-HANDOFF-PAPER-ATTACK.md` / `CONE-HANDOFF-CRITIQUE-LOG.md`).
 Pure `Init` + Becoming core closure: zero axioms (0 `propext`, 0 `Classical.choice`, 0 `Quot.sound`,
 0 `funext`), zero `sorry`, zero `private`/`lemma`/`class`/unnamed `instance`, zero `MARKET_WORDS`.

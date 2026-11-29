@@ -7,7 +7,7 @@ import ObservationalFidelity
 /-!
 # Quantitative Transfer for Four Guarded-Runtime Failure Regimes (`QuantitativeTransfer`)
 
-AI-written (Frontier 3, 24 November 2026). Formalized with Lean 4.30.0-rc2 and Mathlib over `ℝ`,
+Frontier 3, 24 November 2026. Formalized with Lean 4.30.0-rc2 and Mathlib over `ℝ`,
 importing `ObservationalFidelity` (and through it `AlignmentReals`, `BecomingReals`,
 `Becoming.OplaxHistory`). Every declaration depends only on Lean's three standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`), with `0` `sorryAx`, `0` `private` declarations,

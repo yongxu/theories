@@ -1,5 +1,6 @@
 import Becoming.Flow
 import Becoming.Frame
+import Becoming.Kernel.DissipativeOpen
 
 /-!
 # Stock: what a course draws, what replenishes it, and how long it can go on
@@ -12,7 +13,10 @@ condition each law names.
 * **Balance at every step is balance along every course.** A stock observable `σ` is balanced
   across a step when what stands after it and what the step draws equal what stood before and
   what the step replenishes (`Balanced`). Every trace then balances its totals
-  (`trace_balance`), and conversely (`balanced_iff`).
+  (`trace_balance`), and conversely (`balanced_iff`). A balanced observable is a kernel
+  dissipative component over `Nat` with equality as its order (`Balanced.toKernel`), and
+  `trace_balance` is the kernel's trace law `Kernel.DissipativeOpen.DiscreteDissipative.trace_paired_le`
+  at that component.
 * **Drawing before replenishing.** Where a step draws only from what is held before it
   (`DrawsHeld`), the observable is exactly a map into the stock process (`process`,
   `process_map_iff`). A course of that process is executable exactly when each step's draw is
@@ -36,9 +40,18 @@ condition each law names.
   (`carried_iff`).
 * **A level drawn on and not replenished.** Where what stands after each step and what it draws
   are at most what stood before (`FallsBy`), everything drawn along a course and what stands at
-  its end are at most what stood at its start (`trace_falls`, `falls_iff`). Where moreover every
+  its end are at most what stood at its start (`trace_falls`, `falls_iff`); `trace_falls` is the
+  same kernel trace law at the component over `Nat` with `≤` (`FallsBy.toKernel`). Where moreover every
   step from a positive level draws something, every course as long as the level ends at nothing
   (`exhausted_within`), and from nothing a step draws nothing (`draws_nothing_from_empty`).
+* **Amounts as a kernel scale.** Every `Amounts` carrier is a kernel ordered scale with
+  interchange and right cancellation (`Amounts.toOrderedScale`,
+  `Amounts.toOrderedScale_interchange`, `Amounts.toOrderedScale_rightCancellative`). Over any
+  carrier, a kernel network whose every node draws at most what its image under a permutation
+  of the nodes supplies keeps each sublevel of its pooled storage closed under its allowed
+  steps (`Amounts.network_sublevel_closed`, by the kernel's `Network.neutral_of_links` and
+  `neutral_pair_invariant`). These are declared here, not in `Becoming.Amounts`, which does not
+  import the kernel.
 * **One model.** The stock along a run is a flow on one condition, balanced exactly where the
   process is balanced along the run (`Run.stockFlow_balances_iff`), so every law of balanced
   flows (renewal, dissipation, the kept history) applies to it.
@@ -52,6 +65,50 @@ namespace Becoming
 open Generative
 
 universe u
+
+/-! ## Amounts as a kernel ordered scale -/
+
+/-- Amounts as a kernel ordered scale: the same nothing, addition and order. -/
+def Amounts.toOrderedScale {A : Type} (M : Amounts A) : Kernel.DissipativeOpen.OrderedScale A where
+  zero := M.zero
+  add := M.add
+  le := M.le
+  le_refl := M.le_refl
+  le_trans := M.le_trans
+  zero_add := M.zero_add
+  add_zero := Amounts.add_zero (M := M)
+  add_le_add := fun {_ b c _} h₁ h₂ =>
+    M.le_trans (M.add_le_add_right c h₁) (Amounts.add_le_add_left (M := M) b h₂)
+
+/-- The addition of amounts, associative and commutative, has four-term interchange. -/
+theorem Amounts.toOrderedScale_interchange {A : Type} (M : Amounts A) :
+    Kernel.DissipativeOpen.Interchange M.toOrderedScale :=
+  fun a b c d =>
+    (M.add_assoc a b (M.add c d)).trans
+      ((congrArg (M.add a)
+          ((M.add_assoc b c d).symm.trans
+            ((congrArg (fun t => M.add t d) (M.add_comm b c)).trans (M.add_assoc c b d)))).trans
+        (M.add_assoc a c (M.add b d)).symm)
+
+/-- The order of amounts cancels on the right. -/
+theorem Amounts.toOrderedScale_rightCancellative {A : Type} (M : Amounts A) :
+    Kernel.DissipativeOpen.RightCancellative M.toOrderedScale :=
+  fun {_ _ c} h => M.le_of_add_le_add_right c h
+
+/-- Over any amounts carrier: if on every allowed joint step each node of a kernel network draws
+at most what the node `σ j` supplies, and `σ` permutes the node list, every sublevel of the pooled
+storage is closed under the pooled component's allowed steps. -/
+theorem Amounts.network_sublevel_closed {A : Type} (M : Amounts A) {ι : Type _} {X : Type _}
+    {U : Type _} (N : Kernel.DissipativeOpen.Network A M.toOrderedScale ι X U) (σ : ι → ι)
+    (hσ : (N.nodes.map σ).Perm N.nodes) {Allowed : X → U → Prop}
+    (hLink : ∀ x u, Allowed x u → ∀ j, j ∈ N.nodes → M.le (N.draw j x u) (N.supply (σ j) x u))
+    (R : A) :
+    Kernel.Modal.Closed
+      ((N.pooled M.toOrderedScale_interchange).allowedStepRel Allowed)
+      ((N.pooled M.toOrderedScale_interchange).sublevel R) :=
+  Kernel.DissipativeOpen.neutral_pair_invariant (N.pooled M.toOrderedScale_interchange) R
+    M.toOrderedScale_rightCancellative
+    (N.neutral_of_links M.toOrderedScale_interchange σ hσ hLink)
 
 namespace Stock
 
@@ -74,20 +131,35 @@ def Balanced (P : Process S A) (σ : S → Nat) (draw replenish : A → Nat) : P
 def DrawsHeld (P : Process S A) (σ : S → Nat) (draw : A → Nat) : Prop :=
   ∀ s a t, P.step s a t → draw a ≤ σ s
 
+/-- A balanced stock observable as a kernel dissipative component over `Nat` with equality as its
+order. The kernel's `supply` is what the step draws from the stock; its `draw` is what the step
+replenishes. -/
+def Balanced.toKernel {P : Process S A} {σ : S → Nat} {draw replenish : A → Nat}
+    (bal : Balanced P σ draw replenish) :
+    Kernel.DissipativeOpen.DiscreteDissipative Nat Kernel.DissipativeOpen.natEqScale S A Unit where
+  step := P.step
+  out := fun _ _ => ()
+  storage := σ
+  draw := fun a _ => replenish a
+  supply := fun a _ => draw a
+  dissipative := bal
+
+/-- Along every trace of a balanced process, what stands at its end with everything drawn equals
+what stood at its start with everything replenished: the kernel's trace law at
+`Balanced.toKernel`. -/
 theorem trace_balance {P : Process S A} {σ : S → Nat} {draw replenish : A → Nat}
     (bal : Balanced P σ draw replenish) {s t : S} {as : List A} (h : Trace P s as t) :
-    σ t + total as draw = σ s + total as replenish := by
-  induction h with
-  | nil s => rfl
-  | @cons s m t a as step _ ih =>
-    calc σ t + (draw a + total as draw)
-        = draw a + (σ t + total as draw) := Nat.add_left_comm _ _ _
-      _ = draw a + (σ m + total as replenish) := congrArg (draw a + ·) ih
-      _ = (σ m + draw a) + total as replenish :=
-          (Nat.add_left_comm _ _ _).trans (Nat.add_assoc _ _ _).symm
-      _ = (σ s + replenish a) + total as replenish :=
-          congrArg (· + total as replenish) (bal s a m step)
-      _ = σ s + (replenish a + total as replenish) := Nat.add_assoc _ _ _
+    σ t + total as draw = σ s + total as replenish :=
+  have k : σ t + Kernel.DissipativeOpen.natEqScale.sum as draw =
+      σ s + Kernel.DissipativeOpen.natEqScale.sum as replenish :=
+    bal.toKernel.trace_paired_le Kernel.DissipativeOpen.natEqScale_interchange (P := P)
+      draw replenish (fun _ _ _ st => st)
+      (fun _ _ _ _ => Kernel.DissipativeOpen.natEqScale.le_refl _)
+      (fun _ _ _ _ => Kernel.DissipativeOpen.natEqScale.le_refl _) h
+  (congrArg (σ t + ·)
+      (Kernel.DissipativeOpen.natEqScale.sum_eq_total rfl (fun _ _ => rfl) draw as)).symm.trans
+    (k.trans (congrArg (σ s + ·)
+      (Kernel.DissipativeOpen.natEqScale.sum_eq_total rfl (fun _ _ => rfl) replenish as)))
 
 /-- **Balance at every step is balance along every course.** -/
 theorem balanced_iff {P : Process S A} {σ : S → Nat} {draw replenish : A → Nat} :
@@ -521,19 +593,35 @@ nothing is replenished, and more than the draw may be lost. -/
 def FallsBy {S : Type u} {A : Type} (P : Process S A) (σ : S → Nat) (draw : A → Nat) : Prop :=
   ∀ s a t, P.step s a t → σ t + draw a ≤ σ s
 
+/-- A level that falls by at least each draw, as a kernel component over `Nat` with `≤`: the
+kernel's `supply` is the draw from the level and its `draw` is zero. -/
+def FallsBy.toKernel {S : Type u} {A : Type} {P : Process S A} {σ : S → Nat} {take : A → Nat}
+    (falls : FallsBy P σ take) :
+    Kernel.DissipativeOpen.DiscreteDissipative Nat Kernel.DissipativeOpen.natOrderedScale S A Unit where
+  step := P.step
+  out := fun _ _ => ()
+  storage := σ
+  draw := fun _ _ => 0
+  supply := fun a _ => take a
+  dissipative := fun s a t st => falls s a t st
+
 /-- **A level falling by at least each draw bounds every course's total draw.** Along every
-course, what stands at its end and everything drawn on it are at most what stood at its start. -/
+course, what stands at its end and everything drawn on it are at most what stood at its start:
+the kernel's trace law at `FallsBy.toKernel`. -/
 theorem trace_falls {S : Type u} {A : Type} {P : Process S A} {σ : S → Nat} {draw : A → Nat}
     (falls : FallsBy P σ draw) {s t : S} {as : List A} (h : Trace P s as t) :
-    σ t + total as draw ≤ σ s := by
-  induction h with
-  | nil s => exact Nat.le_refl _
-  | @cons s m t a as step _ ih =>
-    calc σ t + (draw a + total as draw)
-        = draw a + (σ t + total as draw) := Nat.add_left_comm _ _ _
-      _ ≤ draw a + σ m := Nat.add_le_add_left ih _
-      _ = σ m + draw a := Nat.add_comm _ _
-      _ ≤ σ s := falls s a m step
+    σ t + total as draw ≤ σ s :=
+  have k : σ t + Kernel.DissipativeOpen.natOrderedScale.sum as draw ≤
+      σ s + Kernel.DissipativeOpen.natOrderedScale.sum as (fun _ => 0) :=
+    falls.toKernel.trace_paired_le Kernel.DissipativeOpen.natOrderedScale_interchange (P := P)
+      draw (fun _ => 0) (fun _ _ _ st => st) (fun _ _ _ _ => Nat.le_refl _)
+      (fun _ _ _ _ => Nat.le_refl _) h
+  Nat.le_trans
+    (Nat.le_of_eq (congrArg (σ t + ·)
+      (Kernel.DissipativeOpen.natOrderedScale.sum_eq_total rfl (fun _ _ => rfl) draw as)).symm)
+    (Nat.le_trans k (Nat.le_of_eq (congrArg (σ s + ·)
+      ((Kernel.DissipativeOpen.natOrderedScale.sum_eq_total rfl (fun _ _ => rfl) (fun _ => 0) as).trans
+        (total_zero as)))))
 
 /-- **Falling at every step is falling along every course.** -/
 theorem falls_iff {S : Type u} {A : Type} {P : Process S A} {σ : S → Nat} {draw : A → Nat} :

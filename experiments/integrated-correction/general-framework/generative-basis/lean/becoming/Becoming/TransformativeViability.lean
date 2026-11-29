@@ -3,7 +3,7 @@ import Becoming.WideningOnTheMap
 /-!
 # Transformative Viability Order (`Becoming.TransformativeViability`)
 
-AI-written (Milestone 1C, 23 November 2026). Working names are used for the transformative
+Milestone 1C, 23 November 2026. Working names are used for the transformative
 extension (`MacroAdmits`, `MacroIncludes`, `MacroExceeds`, `ReserveSafe`, `ReserveGuarded`,
 `TransformativeViable`, `StrictTransformativeViable`, `TransformsViably`, `TransformsViablyAlong`).
 

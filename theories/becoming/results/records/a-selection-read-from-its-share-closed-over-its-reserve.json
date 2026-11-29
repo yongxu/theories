@@ -1,0 +1,614 @@
+{
+  "schema_version": 2,
+  "id": "a-selection-read-from-its-share-closed-over-its-reserve",
+  "title": {
+    "en": "A selection read from its share, closed over its reserve",
+    "zh": "读自份额、对其储备闭合的选择"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-29T12:00:44+00:00",
+  "statement": {
+    "en": "A locked selection whose rule is read from its share, its reserve inside it, keeps the reserve at or above a floor where on its course the reserve is low at one step and the late reading disfavours at the next; drained under favouring rules, it leaves where the late reading favours before that.",
+    "zh": "规则读自份额、所汲取的储备在其内部的已锁定选择，在其进程某步储备低、下一步迟读不偏向时，使储备不低于底线；在偏向规则下被耗竭时，若储备变低之前迟读即偏向，则离开底线。"
+  },
+  "claim": {
+    "en": "A selection steps its share by f and reads its rule from the share by hE until the loss is read and by hL after, the reading latched; the one reserve it draws on is hidden inside it by OpenComposition's hide. Under the lock's own premises (Raises, ReadsShare for hE and hL, favouring kept upward, a locked start) and the plant's margins: if, on the lock's own course, the reserve at step T is below the warning level and the late reading at the share and rule of step T + 1 disfavours (disfavouring lowering the share, kept downward and excluding favouring), then under any outer observations and alarms no course from the start takes the reserve below the floor, and wherever the loss is read the rule in force disfavours and draws at most dLo. If instead at some step m of that course the late reading favours while the reserve is at least the warning level, every favouring rule draws at least dHi and each such draw lowers the reserve by at least δ, then along every input sequence silent before m the reserve at step T is at most x₀ − T·δ, and the start is outside the kernel of any positive floor with x₀ < floor + T·δ. The first is a sufficient condition and the second an obstruction; between them nothing is stated.",
+    "zh": "一个选择以 f 步进份额，在损失被读之前以 hE、之后以 hL 从份额读出规则，读取锁存；它所汲取的唯一储备由 OpenComposition 的 hide 藏于其内。在锁自身的前提（Raises、hE 与 hL 的 ReadsShare、偏向向上保持、锁定的起点）与受控对象的裕度之下：若在锁自身的进程上，第 T 步储备低于警戒水平，且迟读在第 T + 1 步的份额与规则处不偏向（不偏向降低份额、向下保持且排除偏向），则在任何外部观测与警报下，从起点出发的进程都不使储备低于底线，凡损失已读之处生效规则不偏向且汲取至多 dLo。若在该进程某步 m 迟读偏向而储备不低于警戒水平，每条偏向规则汲取至少 dHi、每次这样的汲取使储备至少降 δ，则沿 m 之前静默的每一输入序列，第 T 步储备至多 x₀ − T·δ，起点在任一满足 x₀ < floor + T·δ 的正底线之核以外。前者是充分条件，后者是障碍；二者之间不作陈述。"
+  },
+  "laws": [
+    {
+      "en": "Along the lock's own course (the share, the rule read before the loss is read, and the reserve stepped by its plant), locked at the start, the share does not fall between any two steps, with no premise on the plant. Where every favouring rule draws at least dHi and every such draw lowers the reserve by at least δ, the course stays locked, the reserve at step n is at most x₀ − n·δ, and it does not rise between steps.",
+      "zh": "沿锁自身的进程（份额、损失被读之前读出的规则、由其受控对象步进的储备），起点锁定时，任两步之间份额不下降，不需关于受控对象的前提。凡偏向的规则汲取至少 dHi、而每次这样的汲取使储备至少降 δ 时，进程保持锁定，第 n 步的储备至多 x₀ − n·δ，且步与步之间不上升。",
+      "declarations": [
+        "Becoming.LockedReserve.lockCourse",
+        "Becoming.LockedReserve.course_share",
+        "Becoming.LockedReserve.drain_step",
+        "Becoming.LockedReserve.course_drains",
+        "Becoming.LockedReserve.course_from",
+        "Becoming.ClosedCapture.turn_beyond",
+        "Becoming.ClosedCapture.beyond_carried"
+      ]
+    },
+    {
+      "en": "Kept under two tests at one course: where at step T of the lock's own course the reserve is below the warning level and the late reading disfavours at step T + 1, the selection, its reserve hidden inside, carries a contract admitting every outer observation and alarm; no course from the start takes the reserve below the floor, and once the loss is read the rule in force disfavours and draws at most dLo.",
+      "zh": "在一条进程上的两项检验之下得以保持：锁自身进程的第 T 步储备低于警戒水平，且迟读在第 T + 1 步的份额与规则处不偏向时，内含其储备的选择带有一份容许一切外部观测与警报的接口契约；从起点出发的进程都不使储备低于底线，损失一经读出，生效的规则不偏向且汲取至多 dLo。",
+      "declarations": [
+        "Becoming.LockedReserve.component",
+        "Becoming.LockedReserve.wire",
+        "Becoming.LockedReserve.reserve",
+        "Becoming.LockedReserve.Before",
+        "Becoming.LockedReserve.Turned",
+        "Becoming.LockedReserve.window_back",
+        "Becoming.LockedReserve.reserveContract",
+        "Becoming.LockedReserve.reserveContract_tol",
+        "Becoming.LockedReserve.reserveContract_keeps",
+        "Becoming.LockedReserve.reserve_kernel"
+      ]
+    },
+    {
+      "en": "Leaves: where at some step m of the lock's own course the late reading favours and the reserve is at least the warning level, along every input sequence silent before m, whatever comes from m on, the reserve at step T is at most x₀ − T·δ; if that is below a positive floor, the start is outside the kernel of the floor. Unread (warning level 0, no input), the same holds with no crossing.",
+      "zh": "迟读仍偏向而储备尚未低时离开：锁自身进程的某步 m 处迟读偏向、储备不低于警戒水平时，沿 m 之前静默的每一输入序列，不论 m 起来什么，第 T 步储备至多 x₀ − T·δ；它低于正的底线时，起点在底线之核以外。不读损失时（警戒为 0、无输入），不需越过也同样成立。",
+      "declarations": [
+        "Becoming.LockedReserve.run",
+        "Becoming.LockedReserve.silent_course",
+        "Becoming.LockedReserve.Crossed",
+        "Becoming.LockedReserve.crossed_step",
+        "Becoming.LockedReserve.crossed_drains",
+        "Becoming.LockedReserve.crossed_leaves",
+        "Becoming.LockedReserve.unread_drains",
+        "Becoming.LockedReserve.unread_leaves"
+      ]
+    },
+    {
+      "en": "Without its reserve inside, where at some step of the share's own course the late reading favours, the bare selection has no interface contract whose tolerance admits every observation and alarm: silent steps keep its invariant along the locked course, and alarms, which the contract counts down, keep the configuration crossed until the count ends at a favouring rule.",
+      "zh": "不内含其储备时，份额自身进程的某步迟读偏向，则裸的选择没有容许一切观测与警报的接口契约：静默的步沿锁定进程保持其不变式，契约须倒数的警报使构形保持越过，直到倒数止于一条偏向的规则。",
+      "declarations": [
+        "Becoming.LockedReserve.no_contract_of_crossing"
+      ]
+    },
+    {
+      "en": "Composed beside any component with a contract on a shared substrate, the closed process keeps the substrate's guard and the hidden reserve at or above the floor, with a low substrate seen as the premise obs_detects. Beside the three-pillar spine on its substrate, the same holds with the spine's premises hBase and warnMonitor taken as they stand and this pillar's observation of the substrate false.",
+      "zh": "与共享基底上任一带契约的组件组合时，闭合过程保持基底的守卫，隐藏的储备不低于底线；低基底被谁看见是前提 obs_detects。与三柱脊柱在其基底上组合时同样成立，脊柱的前提 hBase 与 warnMonitor 照原样承接，本柱对基底的观测恒为假。",
+      "declarations": [
+        "Becoming.LockedReserve.compose_reserve_kernel",
+        "Becoming.SpineLockedReserve.spine_with_reserve_viable"
+      ]
+    },
+    {
+      "en": "In counts, with the rule the pool of readers drawn from the selected and the late reading the mirror of the carriers': the window test is that the others are at least as many as the carriers at the share of step T + 1, and leaving is that the carriers are the more at a step where the reserve is not yet low.",
+      "zh": "在计数上，规则为从所选者中抽出的读者之汇合，迟读为载者读法的镜像：窗口检验是第 T + 1 步份额处他者不少于载者，离开是在储备尚未低的某步载者较多。",
+      "declarations": [
+        "Becoming.LockedReserve.Pooled.Strict",
+        "Becoming.LockedReserve.Pooled.pooled_kernel",
+        "Becoming.LockedReserve.Pooled.pooled_leaves"
+      ]
+    },
+    {
+      "en": "With numbers: from one carrier to sixty-four others, reserve 19, warning level 14, floor 6, the reserve is 13 at step 3 and the others are the more at step 4, so the selection is kept, alone and beside a constant drawer; from one carrier to four, all else alike, the carriers are the more at step 2 while the reserve is 15, and it leaves the floor by step 7.",
+      "zh": "取数：从一个载者对六十四个他者起，储备 19、警戒 14、底线 6，第 3 步储备为 13，第 4 步他者较多，因而单独或与常量汲取者并置都得以保持；从一对四起，其余相同，第 2 步载者较多而储备为 15，至第 7 步离开底线。",
+      "declarations": [
+        "Becoming.LockedReserve.Pooled.locked64",
+        "Becoming.LockedReserve.Pooled.low64",
+        "Becoming.LockedReserve.Pooled.window64",
+        "Becoming.LockedReserve.Pooled.inTimeContract",
+        "Becoming.LockedReserve.Pooled.inTime_kernel",
+        "Becoming.LockedReserve.Pooled.composed_kernel",
+        "Becoming.LockedReserve.Pooled.locked4",
+        "Becoming.LockedReserve.Pooled.crossed4",
+        "Becoming.LockedReserve.Pooled.unwarned4",
+        "Becoming.LockedReserve.Pooled.contrast_leaves"
+      ]
+    },
+    {
+      "en": "With the readings of rule shaping by readers drawn from the selected, the window test is the critical-mass inequality at the share of step T + 1, what the readers read as coming back to the shapers not exceeding what shaping takes from them; it is met at step 4 from one carrier to sixty-four, and from one to four the late reading still favours at step 2 while the reserve is 15, which leaves.",
+      "zh": "取由所选者中抽出的读者塑造规则的读法，窗口检验即第 T + 1 步份额处的临界质量不等式：读者读作回到塑造者的不超过塑造从他们所取的；从一对六十四起在第 4 步满足；从一对四起第 2 步迟读仍偏向而储备为 15，因而离开。",
+      "declarations": [
+        "Becoming.LockedReserve.Shaped.shaped_disfavours",
+        "Becoming.LockedReserve.Shaped.shaped_strict",
+        "Becoming.LockedReserve.Shaped.shaped_kernel",
+        "Becoming.LockedReserve.Shaped.shaped_leaves",
+        "Becoming.LockedReserve.Shaped.inTime_kernel",
+        "Becoming.LockedReserve.Shaped.contrast_leaves"
+      ]
+    },
+    {
+      "en": "The lock's stay is what makes the loss grow: a locked loop outlives a loss that need grow only at steps whose rule favours; read late, where at the reading step the loss is past its bound and the rule and the late pool favour, a loss kept past its bound across each favouring step keeps the lock for good. Each has a witness where the earlier unconditional premise fails; the earlier theorems are calls of these.",
+      "zh": "锁的持续正是损失增长的缘由：已锁定的回路比只需在规则偏向之步增长的损失更持久；迟读时，在读取步损失已越界、生效规则与迟读汇合都偏向之处，在每个偏向之步保持越界的损失使锁永久保持。二者各有一个见证，其中先前的无条件前提不成立；先前的定理是它们的调用。",
+      "declarations": [
+        "Becoming.ClosedCapture.lock_outlives_loss_while",
+        "Becoming.ClosedCapture.lock_outlives_loss",
+        "Becoming.ClosedCapture.Beyond.favouredLoss",
+        "Becoming.ClosedCapture.Beyond.favouredLoss_grows",
+        "Becoming.ClosedCapture.Beyond.favouredLoss_not_accrues",
+        "Becoming.ClosedCapture.Beyond.closedFavoured",
+        "Becoming.ClosedCapture.Beyond.closedFavoured_locked",
+        "Becoming.ClosedCapture.Thinned.read_late_kept_while",
+        "Becoming.ClosedCapture.Thinned.read_late_kept",
+        "Becoming.ClosedCapture.Thinned.lateFavoured",
+        "Becoming.ClosedCapture.Thinned.favouredLoss_falls",
+        "Becoming.ClosedCapture.Thinned.lateFavoured_majority",
+        "Becoming.ClosedCapture.Thinned.lateFavoured_kept"
+      ]
+    },
+    {
+      "en": "One turn keeps the locked configurations at or above a given one. This is the region closure of locked_not_below moved into a lemma of its own and shared by four proofs (course_from, lock_outlives_loss_while, read_late_kept_while, locked_not_below), not a fold into a more general law; locked_not_below's statement is unchanged.",
+      "zh": "一次转动保持不低于给定构形的锁定构形。这是 locked_not_below 的区域闭合移入一条独立引理，为四个证明共用（course_from、lock_outlives_loss_while、read_late_kept_while、locked_not_below），并非并入更一般的律；locked_not_below 的陈述不变。",
+      "declarations": [
+        "Becoming.RuleCapture.turn_locked_above",
+        "Becoming.RuleCapture.locked_not_below"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "No axiom. The lock's premises as RuleCapture states them: the selection raises the share under a favouring rule (Raises), the early and late readings are monotone in the share (ReadsShare for hE and hL), favouring is kept upward, and the start is locked (Locked). For the kept half also: a disfavouring rule lowers the share, disfavouring is kept downward, and it excludes favouring.",
+      "zh": "不加公理。锁的前提如 RuleCapture 所述：偏向规则下选择提高份额（Raises），早读与迟读对份额单调（hE 与 hL 的 ReadsShare），偏向向上保持，起点锁定（Locked）。对保持的一半另需：不偏向的规则降低份额，不偏向向下保持，且排除偏向。"
+    },
+    {
+      "en": "The plant, for the kept half: every draw at most dCap, a disfavouring rule's draw at most dLo, the plant's giving monotone, the floor kept under the safe draw with dLo not above it, floor + 2·dCap ≤ warn and floor + dCap ≤ x₀. This half takes no premise on how much a favouring rule draws or on how the plant drains; those (dHi, δ) enter only the obstruction.",
+      "zh": "受控对象，对保持的一半：每次汲取至多 dCap，不偏向规则的汲取至多 dLo，受控对象的给出单调，安全汲取下底线保持且 dLo 不超过它，floor + 2·dCap ≤ warn，floor + dCap ≤ x₀。这一半不取关于偏向规则汲取多少、受控对象如何耗竭的前提；那些（dHi、δ）只进入障碍。"
+    },
+    {
+      "en": "The two tests, both read on the lock's own course: the reserve at step T below the warning level, and the late reading at the share and rule of step T + 1 disfavouring.",
+      "zh": "两项检验，都在锁自身的进程上读：第 T 步储备低于警戒水平；迟读在第 T + 1 步的份额与规则处不偏向。"
+    },
+    {
+      "en": "For leaving: every favouring rule draws at least dHi and every draw of at least dHi lowers the reserve by at least δ; at step m of the lock's own course the late reading favours and the reserve is at least the warning level; the inputs are silent before m; the floor is positive with x₀ < floor + T·δ.",
+      "zh": "对离开：每条偏向规则汲取至少 dHi，每次至少 dHi 的汲取使储备至少降 δ；锁自身进程的第 m 步迟读偏向且储备不低于警戒水平；m 之前输入静默；底线为正且 x₀ < floor + T·δ。"
+    },
+    {
+      "en": "The model: the loss once read stays read (the latch is a premise of the model, not derived); the alarm is the outer alarm or the reserve below the warning level; the contract admits every outer observation and alarm, with a lag of one step.",
+      "zh": "模型：损失一经读出便保持已读（锁存是模型的前提，并非推出）；警报为外部警报或储备低于警戒水平；契约容许一切外部观测与警报，滞后一步。"
+    },
+    {
+      "en": "Composed: a component with its contract on the shared substrate; a low substrate seen by its warning or by this selection's observation (obs_detects); the channel firing within the silence bound; the shared plant's margins written in the composed contract's fields. Beside the spine: the spine's hBase and warnMonitor, this pillar's observation of the substrate false.",
+      "zh": "组合：共享基底上带契约的组件；低基底由其警报或本选择的观测看见（obs_detects）；通道在静默界内触发；共享受控对象的裕度写在组合契约的字段中。与脊柱并置：脊柱的 hBase 与 warnMonitor，本柱对基底的观测恒为假。"
+    },
+    {
+      "en": "For the lock laws read conditionally: a loss growing by at least one at each step whose rule favours; read late, the others' late reading not above the carriers', and a loss once past its bound staying past it across each step whose rule favours.",
+      "zh": "对按条件读的锁之律：损失在规则偏向的每一步至少增一；迟读时，他者的迟读不高于载者的，且越界的损失在规则偏向的每一步保持越界。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "converse",
+      "en": "That the two tests are necessary: they are a sufficient condition and the crossing an obstruction; where the late reading turns within the steps around the first low reading, nothing is stated.",
+      "zh": "两项检验是必要的：检验是充分条件，越过是障碍；迟读在首次低读数前后几步之内转向之处，不作陈述。"
+    },
+    {
+      "kind": "scope",
+      "en": "Anything of the reserve at later steps from the low test: it is used at step T only, so that a step from the course at T raises the alarm and the loss is read by step T + 1.",
+      "zh": "低读数检验对此后各步储备的任何断言：它只在第 T 步使用，使从第 T 步起的一步发出警报，损失至迟在第 T + 1 步被读。"
+    },
+    {
+      "kind": "scope",
+      "en": "A drain beyond the selection's own reserve: the obstruction's drain is the hidden site's own stock under its own plant; a loss to others, or to a shared substrate, is not counted there.",
+      "zh": "选择自身储备以外的耗竭：障碍中的耗竭是隐藏位点在其自身受控对象下的存量；对他者或共享基底的损失不在此计。"
+    },
+    {
+      "kind": "scope",
+      "en": "A monitor of the shared substrate derived: beside the spine the substrate's warning is still the premise warnMonitor, and no premise of the three-pillar spine theorem is discharged.",
+      "zh": "推出共享基底的监视：与脊柱并置时，基底的警报仍是前提 warnMonitor，三柱脊柱定理的前提一个也未卸除。"
+    },
+    {
+      "kind": "scope",
+      "en": "An obstruction for every tolerance: with a tolerance admitting nothing a contract for the bare selection exists trivially; the statement is for tolerances admitting every input.",
+      "zh": "对一切容许的障碍：容许为空时，裸选择的契约平凡地存在；陈述针对容许一切输入的契约。"
+    },
+    {
+      "kind": "correspondence",
+      "en": "That an actual reward, judge, market or training run is a selection read from its own share, with a latched reading of its loss and these plant margins: that is a recognition, not proved.",
+      "zh": "实际的奖励、评判、市场或训练是读自自身份额的选择，带有对其损失的锁存读取与这些裕度：这是一项辨认，未经证明。"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LockedReserveCases.lean",
+      "detail": {
+        "en": "From one carrier to four others, all else as in the kept case, the reserve is also below the warning level at step 3, but the window test fails at step 4 (52224 carriers to 5280 others); the carriers are the more at step 2 while the reserve is 15, and the reserve leaves the floor 6 by step 7 (Pooled.contrast_tests, Pooled.contrast_leaves).",
+        "zh": "从一个载者对四个他者起，其余与保持的情形相同，第 3 步储备同样低于警戒水平，但第 4 步窗口检验不成立（载者 52224、他者 5280）；第 2 步载者较多而储备为 15，至第 7 步储备离开底线 6（Pooled.contrast_tests、Pooled.contrast_leaves）。"
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LockedReserveCases.lean",
+      "detail": {
+        "en": "The start kept in time leaves the floor by step 7 when the loss is never read (warning level 0, Pooled.unread64_leaves), and, without its reserve inside, has no contract admitting every input (Pooled.bare_no_contract).",
+        "zh": "按时得以保持的起点，在损失永不被读时（警戒水平 0，Pooled.unread64_leaves）至第 7 步离开底线；不内含其储备时，没有容许一切输入的契约（Pooled.bare_no_contract）。"
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Machine-checked by the consolidated Lean checker in one core run of 482 modules (receipt 20261129T114252.395821Z): Becoming.LockedReserve (36 declarations, 25 theorems), Becoming.LockedReserveCases (40, 32) and Becoming.SpineLockedReserve (1) have empty axiom reports, as do RuleCapture and ClosedCapture, whose added declarations are cited here. The numbers are checked by decide on the course terms. The calls named under dependencies are read from the proof-use print computed from that run.",
+    "zh": "由合并的 Lean 检查器在一次 482 个模块的核心运行中机器核验（回执 20261129T114252.395821Z）：Becoming.LockedReserve（36 项声明、25 项定理）、Becoming.LockedReserveCases（40、32）与 Becoming.SpineLockedReserve（1）公理报告为空，本记录所引其新增声明的 RuleCapture 与 ClosedCapture 亦然。数值由 decide 在进程项上核验。依赖中所列的调用读自由该次运行算出的证明使用表。"
+  },
+  "next_delta": {
+    "en": "A law for the steps between the two tests, where the late reading turns around the first low reading; and the shared substrate's warning read by this pillar's own reading of its reserve, so that the spine's monitor premise is met by the pillar rather than assumed.",
+    "zh": "两项检验之间各步之律，即迟读在首次低读数前后转向之处；以及由本柱对其储备的读取读出共享基底的警报，使脊柱的监视前提由本柱满足，而不是被假定。"
+  },
+  "correspondence": {
+    "en": "On the map this is where the meta-attractor's lock meets what it draws on: closed-capture's loop, which does not read its loss, is given the reserve it drains as its own hidden site, and the question of when turning arrives too late is answered, on this model, by a sufficient condition and an obstruction at stated steps. The contract is of OpenComposition's kind, so the selection composes with other components and with the spine as one more pillar.",
+    "zh": "在地图上，这是元吸引子之锁与其所汲取者相遇之处：closed-capture 中不读其损失的回路，被赋予它所耗竭的储备作为其自身的隐藏位点；转向何时来得太迟的问题，在此模型上以所述各步上的一个充分条件与一个障碍作答。契约属 OpenComposition 之类，因而该选择可与其他组件组合，并作为又一根支柱与脊柱组合。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LockedReserve.lean",
+  "aliases": [
+    "a selection read from its share closed over its reserve",
+    "读自份额、对其储备闭合的选择",
+    "the lock with its reserve inside",
+    "Becoming.LockedReserve.reserve_kernel",
+    "Becoming.LockedReserve.crossed_leaves",
+    "Becoming.LockedReserve.no_contract_of_crossing",
+    "Becoming.SpineLockedReserve.spine_with_reserve_viable"
+  ],
+  "dependencies": [
+    {
+      "id": "capture-through-the-rule",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Calls RuleCapture's lock laws in its proofs: course_share calls locked_stays and locked_not_below, course_drains and crossed_step call turn_locked, course_from calls turn_locked_above, no_contract_of_crossing calls locked_stays.",
+        "zh": "其证明调用 RuleCapture 的锁之律：course_share 调用 locked_stays 与 locked_not_below，course_drains 与 crossed_step 调用 turn_locked，course_from 调用 turn_locked_above，no_contract_of_crossing 调用 locked_stays。"
+      },
+      "interface": {
+        "output": {
+          "en": "The lock: locked, every turn keeps the lock, the share and rule never again below where they were.",
+          "zh": "锁：锁定后每次转动保持锁定，份额与规则不再低于原处。"
+        },
+        "input": {
+          "en": "The selection's share and the rule read from it before the loss is read.",
+          "zh": "选择的份额，以及损失被读之前从它读出的规则。"
+        },
+        "conditions": {
+          "en": "Raises, ReadsShare for hE, favouring kept upward, a locked start.",
+          "zh": "Raises、hE 的 ReadsShare、偏向向上保持、锁定的起点。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleCapture.lean"
+      }
+    },
+    {
+      "id": "closed-capture",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Calls ClosedCapture's joined course: course_share calls join_course (the share and rule on the joined course are the share's own), and course_drains and course_from call beyond_carried with the lock as the region and the reserve as the condition carried beyond the share.",
+        "zh": "调用 ClosedCapture 的合并进程：course_share 调用 join_course（合并进程上的份额与规则即份额自身的），course_drains 与 course_from 以锁为区域、以储备为份额之外所携条件调用 beyond_carried。"
+      },
+      "interface": {
+        "output": {
+          "en": "On the joined course, share and rule as on the share's own course, and a region the share's own turn keeps carrying a condition beyond the share.",
+          "zh": "合并进程上份额与规则同份额自身进程，份额自身转动所保持的区域携带份额之外的条件。"
+        },
+        "input": {
+          "en": "The reserve as what lies beyond the share, stepped by its plant under the rule in force.",
+          "zh": "储备作为份额之外者，在生效规则下由其受控对象步进。"
+        },
+        "conditions": {
+          "en": "The reading before the loss is read does not read the reserve; the carried condition holds under each favouring rule.",
+          "zh": "损失被读之前的读取不读储备；所携条件在每条偏向规则下成立。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean"
+      }
+    },
+    {
+      "id": "open-interface-composition-and-replacement",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The selection is an OpenComposition component with its reserve hidden by hide; compose_reserve_kernel calls close_contract_viable at the composed contract of a given contract and reserveContract.",
+        "zh": "该选择是一个 OpenComposition 组件，其储备由 hide 隐藏；compose_reserve_kernel 在给定契约与 reserveContract 的组合契约处调用 close_contract_viable。"
+      },
+      "interface": {
+        "output": {
+          "en": "A closed process of composed components with contracts keeps the closed guard.",
+          "zh": "带契约的组合组件的闭合过程保持闭合守卫。"
+        },
+        "input": {
+          "en": "reserveContract, a contract for the selection with its reserve inside, beside any other contract on the shared substrate.",
+          "zh": "reserveContract，即内含储备之选择的契约，与共享基底上任一其他契约并置。"
+        },
+        "conditions": {
+          "en": "obs_detects, channel_fires and the shared plant's margins in the composed contract's fields.",
+          "zh": "obs_detects、channel_fires 与写在组合契约字段中的共享受控对象裕度。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenComposition.lean"
+      }
+    },
+    {
+      "id": "readers-drawn-from-the-selected",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The pooled instances call ClosedCapture.Drawn's pool_reads, mirror_le and mirror_disfavours_iff, so the window test is the readers' count test.",
+        "zh": "汇合实例调用 ClosedCapture.Drawn 的 pool_reads、mirror_le 与 mirror_disfavours_iff，因而窗口检验即读者的计数检验。"
+      },
+      "interface": {
+        "output": {
+          "en": "The pooled reading is monotone in the share, and the mirrored reading disfavours exactly where the others are at least as many as the carriers.",
+          "zh": "汇合读法对份额单调，镜像读法恰在他者不少于载者时不偏向。"
+        },
+        "input": {
+          "en": "The early and late readings of the selection.",
+          "zh": "选择的早读与迟读。"
+        },
+        "conditions": {
+          "en": "The others' reading not above the carriers'; the late reading the mirror of the carriers'.",
+          "zh": "他者的读法不高于载者的；迟读为载者读法的镜像。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean"
+      }
+    },
+    {
+      "id": "shaping-read-by-readers-drawn-from-the-selected",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The shaped instances call DrawnShaping's drawn_reads_iff, upper_strictly and drawn_split, so the window test is its critical-mass inequality.",
+        "zh": "塑造实例调用 DrawnShaping 的 drawn_reads_iff、upper_strictly 与 drawn_split，因而窗口检验即其临界质量不等式。"
+      },
+      "interface": {
+        "output": {
+          "en": "The shaped reading is monotone in the share, and its split into what comes back and what shaping takes.",
+          "zh": "塑造读法对份额单调，及其分为回到者与塑造所取者的拆分。"
+        },
+        "input": {
+          "en": "The early and late readings of the selection.",
+          "zh": "选择的早读与迟读。"
+        },
+        "conditions": {
+          "en": "What the others read as coming back not above what the carriers read.",
+          "zh": "他者读作回到的不高于载者所读。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DrawnShaping.lean"
+      }
+    },
+    {
+      "id": "master-alignment-spine-and-sharpness",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "spine_with_reserve_viable takes the spine's component and contract and calls AlignmentSpine.ComposedSpine.spine_obs_detects with the spine's hBase and warnMonitor; it does not call master_alignment_spine_viable.",
+        "zh": "spine_with_reserve_viable 取脊柱的组件与契约，并以脊柱的 hBase 与 warnMonitor 调用 AlignmentSpine.ComposedSpine.spine_obs_detects；它不调用 master_alignment_spine_viable。"
+      },
+      "interface": {
+        "output": {
+          "en": "The three-pillar spine's contract, and a low shared substrate seen by one of its pillars.",
+          "zh": "三柱脊柱的契约，以及低共享基底被其某一柱看见。"
+        },
+        "input": {
+          "en": "The selection with its reserve inside as a fourth pillar on the spine's substrate.",
+          "zh": "内含储备的选择作为脊柱基底上的第四根支柱。"
+        },
+        "conditions": {
+          "en": "hBase and warnMonitor, as the spine theorem takes them.",
+          "zh": "hBase 与 warnMonitor，如脊柱定理所取。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AlignmentSpine.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "reserve-defers-ending",
+      "detail": {
+        "en": "A reserve defers the end; here a reserve drawn by a locked selection, kept above a floor only where the selection turns in time.",
+        "zh": "储备推迟终结；此处是被已锁定选择汲取的储备，只在选择及时转向之处保持在底线之上。"
+      }
+    },
+    {
+      "id": "endogenous-detection-before-capture-lock",
+      "detail": {
+        "en": "A learner hitting the turning window before the lock; here the window is a test on the lock's own course, with the reserve's floor as what is kept.",
+        "zh": "学习者在锁定之前命中转向窗口；此处窗口是锁自身进程上的检验，所保持的是储备的底线。"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LockedReserve.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.LockedReserve.lockCourse",
+        "Becoming.LockedReserve.course_share",
+        "Becoming.LockedReserve.drain_step",
+        "Becoming.LockedReserve.course_drains",
+        "Becoming.LockedReserve.course_from",
+        "Becoming.LockedReserve.component",
+        "Becoming.LockedReserve.wire",
+        "Becoming.LockedReserve.reserve",
+        "Becoming.LockedReserve.Before",
+        "Becoming.LockedReserve.Turned",
+        "Becoming.LockedReserve.window_back",
+        "Becoming.LockedReserve.reserveContract",
+        "Becoming.LockedReserve.reserveContract_tol",
+        "Becoming.LockedReserve.reserveContract_keeps",
+        "Becoming.LockedReserve.reserve_kernel",
+        "Becoming.LockedReserve.run",
+        "Becoming.LockedReserve.silent_course",
+        "Becoming.LockedReserve.Crossed",
+        "Becoming.LockedReserve.crossed_step",
+        "Becoming.LockedReserve.crossed_drains",
+        "Becoming.LockedReserve.crossed_leaves",
+        "Becoming.LockedReserve.unread_drains",
+        "Becoming.LockedReserve.unread_leaves",
+        "Becoming.LockedReserve.no_contract_of_crossing",
+        "Becoming.LockedReserve.compose_reserve_kernel"
+      ],
+      "sha256": "b3935a9501bf33442584008858d0611abcc3d3db051d301157f4c2ab4cc87361"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LockedReserveCases.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.LockedReserve.Pooled.Strict",
+        "Becoming.LockedReserve.Pooled.pooled_kernel",
+        "Becoming.LockedReserve.Pooled.pooled_leaves",
+        "Becoming.LockedReserve.Pooled.locked64",
+        "Becoming.LockedReserve.Pooled.low64",
+        "Becoming.LockedReserve.Pooled.window64",
+        "Becoming.LockedReserve.Pooled.inTimeContract",
+        "Becoming.LockedReserve.Pooled.inTime_kernel",
+        "Becoming.LockedReserve.Pooled.composed_kernel",
+        "Becoming.LockedReserve.Pooled.locked4",
+        "Becoming.LockedReserve.Pooled.crossed4",
+        "Becoming.LockedReserve.Pooled.unwarned4",
+        "Becoming.LockedReserve.Pooled.contrast_leaves",
+        "Becoming.LockedReserve.Shaped.shaped_disfavours",
+        "Becoming.LockedReserve.Shaped.shaped_strict",
+        "Becoming.LockedReserve.Shaped.shaped_kernel",
+        "Becoming.LockedReserve.Shaped.shaped_leaves",
+        "Becoming.LockedReserve.Shaped.inTime_kernel",
+        "Becoming.LockedReserve.Shaped.contrast_leaves",
+        "Becoming.LockedReserve.Pooled.contrast_tests",
+        "Becoming.LockedReserve.Pooled.unread64_leaves",
+        "Becoming.LockedReserve.Pooled.bare_no_contract"
+      ],
+      "sha256": "51042604689d7d666e6b516f61080bdb2f0c3fa29d81d9e6753562249d813094"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SpineLockedReserve.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.SpineLockedReserve.spine_with_reserve_viable"
+      ],
+      "sha256": "3a1c41c807d69add429e7d751ce1a6204aa4110ff025369f4994c9efcf874b22"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.ClosedCapture.turn_beyond",
+        "Becoming.ClosedCapture.beyond_carried",
+        "Becoming.ClosedCapture.lock_outlives_loss_while",
+        "Becoming.ClosedCapture.lock_outlives_loss",
+        "Becoming.ClosedCapture.Beyond.favouredLoss",
+        "Becoming.ClosedCapture.Beyond.favouredLoss_grows",
+        "Becoming.ClosedCapture.Beyond.favouredLoss_not_accrues",
+        "Becoming.ClosedCapture.Beyond.closedFavoured",
+        "Becoming.ClosedCapture.Beyond.closedFavoured_locked",
+        "Becoming.ClosedCapture.Thinned.read_late_kept_while",
+        "Becoming.ClosedCapture.Thinned.read_late_kept",
+        "Becoming.ClosedCapture.Thinned.lateFavoured",
+        "Becoming.ClosedCapture.Thinned.favouredLoss_falls",
+        "Becoming.ClosedCapture.Thinned.lateFavoured_majority",
+        "Becoming.ClosedCapture.Thinned.lateFavoured_kept",
+        "Becoming.ClosedCapture.join_course",
+        "Becoming.ClosedCapture.Drawn.mirror_disfavours_iff",
+        "Becoming.ClosedCapture.Drawn.mirror_le",
+        "Becoming.ClosedCapture.Drawn.pool_reads"
+      ],
+      "sha256": "3321a3bd3d669920f6616d68bd71224148bd5db0f6f00b460255013bf487b3f4"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleCapture.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.RuleCapture.turn_locked_above",
+        "Becoming.RuleCapture.locked_not_below",
+        "Becoming.RuleCapture.locked_stays",
+        "Becoming.RuleCapture.turn_locked"
+      ],
+      "sha256": "6c5983536c463df125221293bdf5282c7b4bbec02413e3c30a8d1c6739b6c75f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenComposition.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.OpenComposition.OpenComponent.hide",
+        "Becoming.OpenComposition.close_contract_viable",
+        "Becoming.OpenComposition.closed_margin_certificate"
+      ],
+      "sha256": "97c9a567b2db8092a13513cc42604a9755cfc4680e3fd16dba9036baa5399a71"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AlignmentSpine.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.AlignmentSpine.ComposedSpine.master_alignment_spine_viable",
+        "Becoming.AlignmentSpine.ComposedSpine.spine_obs_detects"
+      ],
+      "sha256": "ce9bf4fe024330ef506bd0d5966269540d437154206522dc57de0a1bb5200318"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DrawnShaping.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.DrawnShaping.drawn_reads_iff",
+        "Becoming.DrawnShaping.upper_strictly",
+        "Becoming.DrawnShaping.drawn_split"
+      ],
+      "sha256": "7ff4aed1c48ce486bd02fb994ad7ca73823cbf8faf6594153b4ae1093075e7b9"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LockedReserve.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.LockedReserve",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LockedReserveCases.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.LockedReserveCases",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SpineLockedReserve.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.SpineLockedReserve",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.ClosedCapture",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleCapture.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.RuleCapture",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenComposition.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.OpenComposition",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AlignmentSpine.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.AlignmentSpine",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DrawnShaping.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.DrawnShaping",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "29 November 2026: added (board row KJ), the join of the lock's premises with the reserve it draws on under an interface contract: Becoming.LockedReserve with its instances (LockedReserveCases) and its composition beside the three-pillar spine (SpineLockedReserve). With it, ClosedCapture gained turn_beyond and beyond_carried, and lock_outlives_loss_while and Thinned.read_late_kept_while, each with a witness where the earlier unconditional premise fails; lock_outlives_loss and Thinned.read_late_kept became calls of them, their statements unchanged. In RuleCapture the region closure of locked_not_below moved into turn_locked_above, shared by four proofs, its statement unchanged.",
+      "zh": "2026年11月29日：新增（看板行 KJ），锁的前提与其所汲取储备在接口契约下的连接：Becoming.LockedReserve 及其实例（LockedReserveCases）与在三柱脊柱旁的组合（SpineLockedReserve）。随之 ClosedCapture 增加 turn_beyond 与 beyond_carried，以及 lock_outlives_loss_while 与 Thinned.read_late_kept_while，各有一个先前无条件前提不成立的见证；lock_outlives_loss 与 Thinned.read_late_kept 成为它们的调用，陈述不变。RuleCapture 中 locked_not_below 的区域闭合移入 turn_locked_above，为四个证明共用，陈述不变。"
+    }
+  ]
+}

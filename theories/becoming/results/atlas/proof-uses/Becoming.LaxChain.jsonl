@@ -1,0 +1,11 @@
+{"name": "Becoming.LaxSim.ChainPack.ep_eq", "uses": []}
+{"name": "Becoming.LaxSim.ChainPack.lip", "uses": []}
+{"name": "Becoming.LaxSim.ChainPack.μ_mono", "uses": []}
+{"name": "Becoming.LaxSim.chainMod_id", "uses": []}
+{"name": "Becoming.LaxSim.chain_alpha", "uses": []}
+{"name": "Becoming.LaxSim.chain_beta", "uses": []}
+{"name": "Becoming.LaxSim.chain_eps", "uses": ["Becoming.LaxSim.chain_mod", "Becoming.total_steps_add"]}
+{"name": "Becoming.LaxSim.chain_eta", "uses": ["Becoming.LaxSim.chain_mod", "Becoming.total_steps_add"]}
+{"name": "Becoming.LaxSim.chain_mod", "uses": []}
+{"name": "Becoming.LaxSim.chain_proj", "uses": []}
+{"name": "Becoming.lax_kernel_of_chain_certificate", "uses": ["Becoming.LaxSim.ChainPack.ep_eq", "Becoming.LaxSim.chain_alpha", "Becoming.LaxSim.chain_beta", "Becoming.LaxSim.chain_eps", "Becoming.LaxSim.chain_eta", "Becoming.LaxSim.chain_proj", "Becoming.lax_kernel_of_certificate"]}

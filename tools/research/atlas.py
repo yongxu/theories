@@ -1700,7 +1700,7 @@ def page(atlas: dict) -> str:
     bound_n = sum(1 for binding in bindings if binding['bears_on'])
     behind = _behind_words(atlas)
     out = [GENERATED, '', '# The atlas of dynamics', '', _navigation(PAGE, atlas), '',
-           *([f'**How far it is read** ([AA\'s plan §13]({_href(PLAN_NEXT)})). Every dynamic is listed with the records and '
+           *([(f'**How far it is read** ([AA\'s plan §13]({_href(PLAN_NEXT)})). Every dynamic is listed with the records and '
               'declarations that state it. '
               + (f'Famil{"ies" if len(read) != 1 else "y"} {_and([f["id"] for f in read])} '
                  f'{"are" if len(read) != 1 else "is"} read for the premises their laws take, every hypothesis a law binds, and '
@@ -1718,7 +1718,7 @@ def page(atlas: dict) -> str:
                  f'words ([the situations]({_href(SITUATIONS_PAGE)})). ' if atlas.get('situations') else '')
               + (f'The other {len(unread)} famil{"ies are" if len(unread) != 1 else "y is"} not yet read for premises or exits.' if unread and (read or partial) else '')
               # where the print of uses between proofs does not bind the core receipt, the front page says so here
-              + ((' ' if unread and (read or partial) else '') + behind if behind else ''),
+              + ((' ' if unread and (read or partial) else '') + behind if behind else '')).rstrip(),
               '', f'![The terrain: the eight families and the recorded exits between them, drawn from the entries alone]({_href(TERRAIN_SVG)})', '']
              if atlas.get('premises') else [behind, ''] if behind else []),
            _atlas_lead(ATLAS, 'proof_uses' in atlas), '',

@@ -179,7 +179,9 @@ theorem reduced_law_exists_iff {S : Type u} {Q : Type v} {A : Type z}
     (back : ∀ q, p (sectionMap q) = q) :
     (∃ reduced : Q → A → Q, Commuting next reduced p) ↔ FibreConsistent next p :=
   ⟨fun ⟨reduced, commutes⟩ s t same a =>
-      (commutes s a).trans ((congrArg (fun q => reduced q a) same).trans (commutes t a).symm),
+      Kernel.Modal.merged_reads_alike (reads := fun w b => b = w)
+        (fun _ _ _ h h' => h.trans h'.symm) (judge := fun k => reduced k a) same
+        (commutes s a) (commutes t a),
    fun consistent => ⟨fun q a => p (next (sectionMap q) a), fun s a =>
       consistent s (sectionMap (p s)) (back (p s)).symm a⟩⟩
 

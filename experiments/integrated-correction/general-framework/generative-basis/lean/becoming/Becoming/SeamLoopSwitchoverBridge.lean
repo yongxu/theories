@@ -3,7 +3,7 @@ import Becoming.SeamLoop
 /-!
 # Costed Switchover SeamLoop Bridge (`Becoming.SeamLoopSwitchoverBridge`)
 
-AI-written (`0`-axiom `Init`-only prototype, 25 November 2026). Generalizes
+`0`-axiom `Init`-only prototype, 25 November 2026. Generalizes
 `Becoming.SeamLoop.detected_upgrade_preserves_epoch_kernel_on_run` from zero-draw
 `epochClosedProcess` onto `Becoming.OpenEndedComposition.switchoverClosedProcess`:
 1. Charges `switchDraw` on the actual executed `Run Ctrl` via `RelSpan.mapTrace`.

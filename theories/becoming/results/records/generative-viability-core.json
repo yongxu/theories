@@ -7,13 +7,13 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-29T19:17:16+00:00",
   "statement": {
     "en": "Tier B #21 (GenerativeViability, Lean v4.30.0-rc2) proves the constructive Open Viability-Refinement law J(O; b) := V_O(b) + ifaceDraw(O) from a zero-axiom Init+Becoming Core (L1) into Mathlib continuous slack/FEP bridges (L2) and non-commutative Type I dynamic subalgebra boundaries (L3)."
   },
   "laws": [
     {
-      "en": "L1 Zero-Axiom Constructive Core (GenerativeViability.Core): partition refinement weakly shrinks fiber headroom (fiberHeadroom_mono_of_refines), pure-noise splitting strictly raises total burden when headroom is finite (noise_split_weakly_worsens_and_strict_of_fin), sweet-spot boundary optimality holds (boundary_sweet_spot_sandwich), greedy 1-bit splitting stalls on XOR while 2-bit joint refinement escapes (xor_greedy_single_probe_stalls), one-step reserve residual triggers split proposals (empirical_residual_triggers_split_proposal, closedLoop_equal_probe_residual_triggers_split), inductive pre-step safety certifies infinite-horizon viability (inductiveRenewSafe_gives_certificate), fiber-consistent sections commute with action selection (fibreConsistent_commutes_and_headroom), complementary witnesses reduce joint fiber draw while redundant ones add overhead (prodOnt_jointFiberGain_nonneg, redundant_witness_worsens_burden, complementary_xor_strict_gain_witness), OpenComponents compose into shared-reserve gates (openComponents_compose_preserves_kernel, openComponents_sharedPool_gate_bridge, postProposalHeadroomGate_preserves_floor, strictNonDrainGate_rejects_net_drain), and metaethical firewall holds (genuineGenViabilityLaw_inhabited, generative_viability_not_entails).",
+      "en": "L1 Zero-Axiom Constructive Core (GenerativeViability.Core): partition refinement weakly shrinks fiber headroom (fiberHeadroom_mono_of_refines), pure-noise splitting strictly raises total burden when headroom is finite (noise_split_weakly_worsens_and_strict_of_fin), sweet-spot boundary optimality holds (boundary_sweet_spot_sandwich), greedy 1-bit splitting stalls on XOR while 2-bit joint refinement escapes (xor_greedy_single_probe_stalls), one-step reserve residual triggers split proposals (empirical_residual_triggers_split_proposal, closedLoop_equal_probe_residual_triggers_split), inductive pre-step safety certifies infinite-horizon viability (inductiveRenewSafe_gives_certificate), fiber-consistent sections commute with action selection (fibreConsistent_commutes_and_headroom), complementary witnesses reduce joint fiber draw while redundant ones add overhead (prodOnt_jointFiberGain_nonneg, redundant_witness_worsens_burden, complementary_xor_strict_gain_witness), OpenComponents compose into shared-reserve gates (openComponents_compose_preserves_kernel, openComponents_sharedPool_gate_bridge, postProposalHeadroomGate_preserves_floor, strictNonDrainGate_rejects_net_drain), and metaethical firewall holds (closedLoopKeepsFloorAndSplits_phaseSys, generative_viability_not_entails).",
       "declarations": [
         "GenerativeViability.fiberHeadroom_mono_of_refines",
         "GenerativeViability.noise_split_weakly_worsens_and_strict_of_fin",
@@ -30,7 +30,7 @@
         "GenerativeViability.openComponents_sharedPool_gate_bridge",
         "GenerativeViability.postProposalHeadroomGate_preserves_floor",
         "GenerativeViability.strictNonDrainGate_rejects_net_drain",
-        "GenerativeViability.genuineGenViabilityLaw_inhabited",
+        "GenerativeViability.closedLoopKeepsFloorAndSplits_phaseSys",
         "GenerativeViability.generative_viability_not_entails",
         "GenerativeViability.universal_tension_split_opens_correction",
         "GenerativeViability.universal_residual_synthesis_opens_correction"
@@ -180,7 +180,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "77712a307f3f5323c891d57a6fb33b16e6bd07a8bd93aa7f4841054fbc67c450"
+      "sha256": "b8a42ff4cff866ef061f6976717e3b7d16a49c8631813285fd0ccd46c6753783"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/Core.lean",
@@ -201,12 +201,12 @@
         "GenerativeViability.openComponents_sharedPool_gate_bridge",
         "GenerativeViability.postProposalHeadroomGate_preserves_floor",
         "GenerativeViability.strictNonDrainGate_rejects_net_drain",
-        "GenerativeViability.genuineGenViabilityLaw_inhabited",
+        "GenerativeViability.closedLoopKeepsFloorAndSplits_phaseSys",
         "GenerativeViability.generative_viability_not_entails",
         "GenerativeViability.universal_tension_split_opens_correction",
         "GenerativeViability.universal_residual_synthesis_opens_correction"
       ],
-      "sha256": "4f4278858da2ee59fb30b455831747521d2a454facd26c3f5418e7a3a3972ae9"
+      "sha256": "e113ed3701ac151db036fa5fb5dc7957777c6c88ed3d4e0506365e305a24a480"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean",
@@ -220,7 +220,7 @@
         "GenerativeViability.two_world_exteroceptive_wall",
         "GenerativeViability.phase_coupled_fixed_partition_wall"
       ],
-      "sha256": "29b7167bbd8185a138a3640905cd6e38c08e54f31bc3eabcbc37e3391179057b"
+      "sha256": "82a4cd9f3cf4781cd89933d1f2ebd012af450d1f613b8d5e5011c59871434573"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundary.lean",
@@ -233,32 +233,32 @@
         "GenerativeViability.luders_disturbance_enters_ifaceDraw",
         "GenerativeViability.incompatible_probe_raises_l3_burden"
       ],
-      "sha256": "ea6bac8e440f810d45c04975620d3a6ecfdd8e3888aab44bd2b4a4949e2c8aa2"
+      "sha256": "67b201b5cde2ad5909412b6e520e380d7d285ca4dd77fbba01d495ae4143affb"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/check_generative_viability.py",
       "role": "integration",
-      "sha256": "f74605cf6826767fafdb0085a5b13e89c7cfe69e0b4d40ed2a1298082b08c36f"
+      "sha256": "c1585d8caa90175ec83873c8fde743948f76aa036e25b2630f74e1136d3b13b0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py",
       "role": "provenance",
-      "sha256": "b852d3b99af924767677dc175e7aac5764aa41097bd0c2391448999b52710e1c"
+      "sha256": "6040425ffdb0151a8704c571df96fb261cf7a076ae2fd25df26968b1750e97fe"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/ONE-PAGE-GENERATIVE-CORE.md",
       "role": "review",
-      "sha256": "31ebb31b09240fdf04c199130e549f2e2a5e0d679f9cf8d6976dd4421b5f9044"
+      "sha256": "337054b9f56581020ad33b5ed4e742da8546d0c1f7c0ea3f906d132e52b6fd8a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/PAPER-ATTACK.md",
       "role": "review",
-      "sha256": "242f1eb3d18983123806af4ac06e9e54781fe995b4c22a026755389866ae7a79"
+      "sha256": "02119a040d88b3e0f7ab2a2bbc17b75b33d4dac0cb66688a23bf64bff75f67b0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "role": "receipt",
-      "sha256": "de08627eddc87f318a516d7455c9a87346c8ebff73cc8dcef3fe308cf246cca1",
+      "sha256": "64cf437c19e1411666029347243b070102563e9723b6db2db098dad5712ef466",
       "declarations": []
     }
   ],
@@ -277,6 +277,9 @@
     },
     {
       "en": "28 November 2026 (CF-10/10 Universal Split & Combined Receipt): added universal_tension_split_opens_correction and universal_residual_synthesis_opens_correction to Core (83 thms / 178 decls, 0 axioms) and updated combined package receipt to generative-viability-checks/20261127T195231.218529Z (292 thms / 567 decls, 44/44 tampers). AI-written."
+    },
+    {
+      "en": "30 November 2026 (train TR-30N, row NP): the declarations renamed by row NP at what they state, statements and proofs unchanged, are named here by their new names: `genuineGenViabilityLaw_inhabited` → `closedLoopKeepsFloorAndSplits_phaseSys`. AI-written."
     }
   ]
 }

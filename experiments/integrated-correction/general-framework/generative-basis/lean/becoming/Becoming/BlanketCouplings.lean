@@ -6,7 +6,7 @@ import Becoming.OpenComposition
 /-!
 # A formation's couplings as its blanket, and when a blanket constrains
 
-AI-written, 1 November 2026 (board item UE27), revised after an independent review of the Lean;
+1 November 2026 (board item UE27), revised after an independent review of the Lean;
 extended the same day by board item UE28 with a formation's level as the internal part.
 `Blanket` states the principle's Markov blanket as a coupling structure, a determined law on four
 parts, and joins it to the World at one witness (`ThresholdDrain.blanket_iff_through`). Its header

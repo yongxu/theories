@@ -7,7 +7,7 @@ import QuantumOperatorLayer
 /-!
 # Core Kernel II — Model B: Finite-Dimensional Quantum Operator Algebra (`OperationalSpace.Models.QuantumL3`)
 
-AI-written (Core Kernel II, 28 November 2026). Instantiates finite-dimensional complex quantum
+Core Kernel II, 28 November 2026. Instantiates finite-dimensional complex quantum
 operator algebra (`QuantumOperatorLayer`) directly as Model B of `OperationalSpace.Base` and
 `OperationalSpace.Classicality` (with zero upward imports into `UniversalKernel.*`):
 
@@ -799,7 +799,8 @@ theorem rieszHerm_involutionEffect_signedForm {n : Type*} [Fintype n] [Decidable
 /-- **Tier +1 Break 3 (`l3_chsh_separable_vs_entangled`):**
 On `quantumBipartiteComposite (Fin 2) (Fin 2)`, `CHSHBounded` holds across all separable states
 `QuantumSeparable`, yet fails globally (`¬ CHSHBounded ... (fun _ => True)`) because `bellPhiPlus`
-reaches Tsirelson's `2 * √2 > 2`. -/
+reaches the CHSH value `2 * √2 > 2` with the standard CHSH observables; every model is bounded by
+`4` (`OperationalSpace.chsh_le_four`); the quantum upper bound `2 * √2` is not proved. -/
 theorem l3_chsh_separable_vs_entangled :
     CHSHBounded (quantumBipartiteComposite (Fin 2) (Fin 2)) QuantumSeparable ∧
     ¬ CHSHBounded (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) := by

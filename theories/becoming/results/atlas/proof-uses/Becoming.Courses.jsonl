@@ -49,7 +49,7 @@
 {"name": "Becoming.Courses.loop_courses_double", "uses": ["Becoming.Courses.along_one", "Becoming.Courses.loop_trace", "Becoming.Situations.sum_one", "Becoming.Weighted.Loop.courses_double", "Becoming.Weights.sum_congr", "Becoming.Weights.sum_courses"]}
 {"name": "Becoming.Courses.loop_trace", "uses": []}
 {"name": "Becoming.Courses.mem_visited", "uses": ["Becoming.mem_cons_cases"]}
-{"name": "Becoming.Courses.no_run_judge_of_merged", "uses": ["Becoming.Courses.mem_visited", "Becoming.Readout.no_judge_of_merged"]}
+{"name": "Becoming.Courses.no_run_judge_of_merged", "uses": ["Becoming.Kernel.Modal.merged_refutes_judge"]}
 {"name": "Becoming.Courses.no_run_record_groups", "uses": ["Becoming.Courses.encode_course", "Becoming.Segmentation.no_record_groups"]}
 {"name": "Becoming.Courses.orbit_trace", "uses": ["Becoming.Law.orbit_shift"]}
 {"name": "Becoming.Courses.pending_before_course", "uses": ["Becoming.Assurance.trace_ofPartial_iff", "Becoming.Countdown.pending_before", "Becoming.Countdown.ticks_eq_runPartial"]}
@@ -64,7 +64,7 @@
 {"name": "Becoming.Courses.run_admissible", "uses": ["Becoming.Run.step"]}
 {"name": "Becoming.Courses.run_candidates_append", "uses": ["Becoming.Courses.window_append", "Becoming.CrossSituational.candidates_append"]}
 {"name": "Becoming.Courses.run_history", "uses": ["Becoming.Run.step"]}
-{"name": "Becoming.Courses.run_judges_iff", "uses": ["Becoming.Courses.mem_visited", "Becoming.Readout.judges_iff_lumpedOn"]}
+{"name": "Becoming.Courses.run_judges_iff", "uses": ["Becoming.Courses.mem_visited", "Becoming.Kernel.Modal.judge_alike_on", "Becoming.Readout.judges_iff_lumpedOn"]}
 {"name": "Becoming.Courses.run_narrows", "uses": ["Becoming.Courses.window_append", "Becoming.CrossSituational.narrows"]}
 {"name": "Becoming.Courses.run_reports_apart", "uses": ["Becoming.Readout.no_common_report_iff"]}
 {"name": "Becoming.Courses.run_resolves_explained_iff", "uses": ["Becoming.CrossSituational.resolves_explained_iff"]}

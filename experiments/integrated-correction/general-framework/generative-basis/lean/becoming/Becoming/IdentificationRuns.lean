@@ -2,6 +2,7 @@ import Becoming.LearningRuns
 import Becoming.Courses
 import Becoming.Gain
 import Becoming.LumpingCore
+import Becoming.Kernel.Modal
 
 /-!
 # Identification along runs: the states of a run and what a bounded prefix fixes
@@ -716,17 +717,15 @@ theorem selectsThrough_iff_prefix (values : W.ValuesThrough obs g value) {t : Na
     W.SelectsThrough obs g t select ↔
       ∃ choose : List O → Prop,
         ∀ l, select l ↔ choose (Learning.prefixOf (courseThrough value l) (t + 1)) :=
+  have fibers := Becoming.Kernel.Modal.exactSummary_iff_fibers (fun (_ : Unit) l => select l)
+    (fun l => Learning.prefixOf (courseThrough value l) (t + 1))
   ⟨fun through =>
-    ⟨fun p => ∃ l, Learning.prefixOf (courseThrough value l) (t + 1) = p ∧ select l,
-     fun l => ⟨fun chosen => ⟨l, rfl, chosen⟩,
-      fun ⟨l', same, chosen⟩ =>
-        (through l' l ((alikeThroughUpTo_iff_prefix values).mpr same)).mp chosen⟩⟩,
+    match fibers.mpr fun l l' same _ =>
+        through l l' ((alikeThroughUpTo_iff_prefix values).mpr same) with
+    | ⟨decode, exact⟩ => ⟨decode (), fun l => (exact () l).symm⟩,
    fun ⟨choose, by_prefix⟩ l l' alike =>
-    have same := (alikeThroughUpTo_iff_prefix values).mp alike
-    (by_prefix l).trans
-      ((Eq.subst (motive := fun p =>
-          choose (Learning.prefixOf (courseThrough value l) (t + 1)) ↔ choose p) same Iff.rfl).trans
-        (by_prefix l').symm)⟩
+    fibers.mp ⟨fun _ => choose, fun _ l => (by_prefix l).symm⟩ l l'
+      ((alikeThroughUpTo_iff_prefix values).mp alike) ()⟩
 
 /-- **Two histories are selected alike by every selection through a formation's couplings up to
 `t` exactly where its own courses under them share their prefix before `t + 1`.** -/

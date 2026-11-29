@@ -3,7 +3,7 @@ import Becoming.RegimeMargin
 /-!
 # WayStepCore: shared single-step, generation, and course primitives on ways and levels
 
-AI-written (Explanatory Compression Wave 4, 28 November 2026).
+Explanatory Compression Wave 4, 28 November 2026.
 
 Extracted below `Becoming.WayUnderARule`, `Becoming.LineOnAStock`, `Becoming.PacedStock`, and
 `Becoming.StockFlowCore` so that unit-way step mechanics, generations, courses, decidable

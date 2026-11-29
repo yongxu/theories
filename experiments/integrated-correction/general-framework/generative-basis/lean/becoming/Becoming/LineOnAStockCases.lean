@@ -4,7 +4,7 @@ import Becoming.LineageDrawdown
 /-!
 # A line on a stock: two built examples with its sizes and levels
 
-AI-written, 16 November 2026.
+16 November 2026.
 
 Two examples built in other modules have the sizes and levels of a course of `LineOnAStock`'s model,
 by equalities with their own definitions, step by step, and on each such course the premises of a law
