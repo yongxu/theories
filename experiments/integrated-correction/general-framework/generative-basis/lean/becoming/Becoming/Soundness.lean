@@ -3,6 +3,7 @@ import Becoming.BeyondCoupling
 import Becoming.ClosedCapture
 import Becoming.Frontier
 import Becoming.RuleHandoff
+import Becoming.DeadlineCore
 
 /-!
 # Soundness: a standard and what it is for
@@ -40,8 +41,15 @@ what it is for, through what it reads.
    stronger lock needs no `only`: after `RuleHandoff`'s handoff to no one present, where no event
    adds anyone back, no ballot passes governance and the rule is kept along every course, so from
    a recoverable such state whatever it fails no course repairs it
-   (`handoff_to_none_not_reRevisable`, at the revised rule `revised_handed_to_none`). Repairable at
-   every failure need not settle (`reRevisable_never_settles`).
+   (`handoff_to_none_not_reRevisable`, at the revised rule `revised_handed_to_none`); the protocol
+   meets `only` for adoptions a present roster member votes for (`rule_kept_unless_voted`), so the
+   handoff is the silenced obstruction's case too (`handoff_to_none_silenced`). All of these are
+   stated for `ReRevisableBy`, what is allowed as a relation on state and move, of which
+   re-revisable by those it acts on is the case. Repairable at every failure need not settle
+   (`reRevisable_never_settles`).
+4. **In time** (§3b): on the course process, revising the future and keeping the past, recoverable
+   is exactly `DeadlineCore.Recoverable` (`recoverableBy_courses_iff`), so re-revisability promises
+   repair exactly before the point of no return (`ReRevisableBy.repairs_in_time`).
 
 §4 reads J3's frontier through `Agree`. §5 composes: pooling and finer readings keep soundness, a
 reading joining what another kept apart loses what the other passed, and a delegated standard,
@@ -207,39 +215,55 @@ variable {S : Type u} {A : Type v} {R : Type w} {Ag : Type z}
 def RecoverableBy (P : Process S A) (keeps : S → Prop) (s : S) : Prop :=
   ∃ plan t, Trace P s plan t ∧ keeps t
 
-/-- `q s` is the standard at `s`; `actsOn r g` says the standard `r` acts on the agent `g`, and
-`mover a` is the agent making move `a`. Re-revisable: only the moves of those the current standard
-acts on change it, and from a recoverable state where the standard fails, some course repairs it
-and keeps what it is for. -/
-structure ReRevisable (P : Process S A) (mover : A → Ag) (actsOn : R → Ag → Prop) (q : S → R)
-    (Fails : R → Prop) (keeps : S → Prop) : Prop where
-  only : Gated.KeptByAt P (fun s a => actsOn (q s) (mover a)) q
+/-- `q s` is the standard at `s`; `allowed s a` says the move `a` at `s` is one of those that may
+change it. Re-revisable through `allowed`: only allowed moves change the standard, and from a
+recoverable state where it fails, some course repairs it and keeps what it is for. -/
+structure ReRevisableBy (P : Process S A) (allowed : S → A → Prop) (q : S → R) (Fails : R → Prop)
+    (keeps : S → Prop) : Prop where
+  only : Gated.KeptByAt P allowed q
   repairs : ∀ s, RecoverableBy P keeps s → Fails (q s) →
     ∃ plan t, Trace P s plan t ∧ ¬ Fails (q t) ∧ keeps t
+
+/-- `actsOn r g` says the standard `r` acts on the agent `g`, and `mover a` is the agent making
+move `a`. Re-revisable by those it acts on: the case of `ReRevisableBy` where a move is allowed
+exactly when the standard then in force acts on its mover. -/
+abbrev ReRevisable (P : Process S A) (mover : A → Ag) (actsOn : R → Ag → Prop) (q : S → R)
+    (Fails : R → Prop) (keeps : S → Prop) : Prop :=
+  ReRevisableBy P (fun s a => actsOn (q s) (mover a)) q Fails keeps
 
 /-- Every agent the failing standard acts on has a move there. -/
 def Voiced (P : Process S A) (mover : A → Ag) (actsOn : R → Ag → Prop) (q : S → R)
     (Fails : R → Prop) : Prop :=
   ∀ s g, Fails (q s) → actsOn (q s) g → ∃ a t, mover a = g ∧ P.step s a t
 
-/-- **Every change of a re-revisable standard is made, on the course, by one the standard then in
-force acts on** (`Gated.KeptByAt.change_passes`): the course splits at a configuration where the
-standard is still as it was, and a step from it by a move of an agent that standard acts on. -/
+/-- **Every change of a re-revisable standard is made, on the course, by an allowed move**
+(`Gated.KeptByAt.change_passes`): the course splits at a configuration where the standard is still
+as it was, and a step from it by a move allowed there. -/
+theorem ReRevisableBy.change_by_allowed {P : Process S A} {allowed : S → A → Prop}
+    (decides : ∀ s a, allowed s a ∨ ¬ allowed s a) {q : S → R} {Fails : R → Prop}
+    {keeps : S → Prop} (rr : ReRevisableBy P allowed q Fails keeps) {s t : S} {plan : List A}
+    (path : Trace P s plan t) (changed : q t ≠ q s) :
+    ∃ pre a post m m', plan = pre ++ a :: post ∧ Trace P s pre m ∧ q m = q s ∧ P.step m a m' ∧
+      allowed m a ∧ Trace P m' post t :=
+  rr.only.change_passes decides path changed
+
+/-- **Every change of a standard re-revisable by those it acts on is made, on the course, by one the
+standard then in force acts on**: the case of `ReRevisableBy.change_by_allowed`. -/
 theorem ReRevisable.change_by_actedOn {P : Process S A} {mover : A → Ag}
     {actsOn : R → Ag → Prop} (decides : ∀ r g, actsOn r g ∨ ¬ actsOn r g) {q : S → R}
     {Fails : R → Prop} {keeps : S → Prop} (rr : ReRevisable P mover actsOn q Fails keeps)
     {s t : S} {plan : List A} (path : Trace P s plan t) (changed : q t ≠ q s) :
     ∃ pre a post m m', plan = pre ++ a :: post ∧ Trace P s pre m ∧ q m = q s ∧ P.step m a m' ∧
       actsOn (q m) (mover a) ∧ Trace P m' post t :=
-  rr.only.change_passes (fun x a => decides (q x) (mover a)) path changed
+  ReRevisableBy.change_by_allowed (fun x a => decides (q x) (mover a)) rr path changed
 
 /-- **A state in the failure kernel refutes re-revisability**: where every course from a
 recoverable state keeps the standard failing (`gfp_step_viability`), nothing repairs it. -/
-theorem ReRevisable.not_of_failure_kernel {P : Process S A} {mover : A → Ag}
-    {actsOn : R → Ag → Prop} {q : S → R} {Fails : R → Prop} {keeps : S → Prop} {s : S}
+theorem ReRevisableBy.not_of_failure_kernel {P : Process S A} {allowed : S → A → Prop}
+    {q : S → R} {Fails : R → Prop} {keeps : S → Prop} {s : S}
     (kernel : Gfp (guardBoxOp (procStepRel P) (fun x => Fails (q x))) s)
     (rec : RecoverableBy P keeps s) :
-    ¬ ReRevisable P mover actsOn q Fails keeps :=
+    ¬ ReRevisableBy P allowed q Fails keeps :=
   fun rr =>
     have always := (gfp_step_viability P (fun x => Fails (q x)) s).mp kernel
     match rr.repairs s rec (always s ⟨[], .nil s⟩) with
@@ -247,32 +271,45 @@ theorem ReRevisable.not_of_failure_kernel {P : Process S A} {mover : A → Ag}
 
 /-- **A lock refutes re-revisability**: a set closed under every step, inside the failures and
 holding at a recoverable state (`gfp_greatest`). -/
-theorem ReRevisable.not_of_locked {P : Process S A} {mover : A → Ag} {actsOn : R → Ag → Prop}
+theorem ReRevisableBy.not_of_locked {P : Process S A} {allowed : S → A → Prop}
     {q : S → R} {Fails : R → Prop} {keeps : S → Prop} {L : S → Prop}
     (closed : Closed (procStepRel P) L) (inside : ∀ x, L x → Fails (q x)) {s : S} (at_s : L s)
     (rec : RecoverableBy P keeps s) :
-    ¬ ReRevisable P mover actsOn q Fails keeps :=
-  ReRevisable.not_of_failure_kernel
+    ¬ ReRevisableBy P allowed q Fails keeps :=
+  ReRevisableBy.not_of_failure_kernel
     (gfp_greatest ((postFixed_guardBoxOp_iff _ _ L).mpr ⟨inside, closed⟩) s at_s) rec
 
+/-- At `x`, no move is allowed. -/
+def SilentBy (P : Process S A) (allowed : S → A → Prop) (x : S) : Prop :=
+  ∀ a y, P.step x a y → ¬ allowed x a
+
 /-- At `x`, no move is by one the standard then in force acts on. -/
-def Silent (P : Process S A) (mover : A → Ag) (actsOn : R → Ag → Prop) (q : S → R) (x : S) :
+abbrev Silent (P : Process S A) (mover : A → Ag) (actsOn : R → Ag → Prop) (q : S → R) (x : S) :
     Prop :=
-  ∀ a y, P.step x a y → ¬ actsOn (q x) (mover a)
+  SilentBy P (fun s a => actsOn (q s) (mover a)) x
 
 /-- **Silenced, the standard cannot be restored.** Where a region holding at `s` is kept along every
-step and no move in it is by one the standard then in force acts on, a recoverable state of the
-region where the standard fails refutes re-revisability: in the region only moves that keep the
-standard are made (`ReRevisable.only`), so it fails along every course (`not_of_locked`). -/
+step and no move in it is allowed, a recoverable state of the region where the standard fails
+refutes re-revisability: in the region only moves that keep the standard are made
+(`ReRevisableBy.only`), so it fails along every course (`not_of_locked`). -/
+theorem ReRevisableBy.not_of_silenced {P : Process S A} {allowed : S → A → Prop}
+    {q : S → R} {Fails : R → Prop} {keeps : S → Prop} {L : S → Prop}
+    (stays : Closed (procStepRel P) L) (quiet : ∀ x, L x → SilentBy P allowed x) {s : S}
+    (at_s : L s) (fails : Fails (q s)) (rec : RecoverableBy P keeps s) :
+    ¬ ReRevisableBy P allowed q Fails keeps :=
+  fun rr => ReRevisableBy.not_of_locked (L := fun x => L x ∧ Fails (q x))
+    (fun x ⟨inL, failing⟩ y ⟨a, step⟩ =>
+      ⟨stays x inL y ⟨a, step⟩, (rr.only x a y step (quiet x inL a y step)) ▸ failing⟩)
+    (fun _ held => held.2) ⟨at_s, fails⟩ rec rr
+
+/-- **Silenced, a standard re-revisable by those it acts on cannot be restored**: the case of
+`ReRevisableBy.not_of_silenced` where no move in the region is by one the standard acts on. -/
 theorem ReRevisable.not_of_silenced {P : Process S A} {mover : A → Ag} {actsOn : R → Ag → Prop}
     {q : S → R} {Fails : R → Prop} {keeps : S → Prop} {L : S → Prop}
     (stays : Closed (procStepRel P) L) (quiet : ∀ x, L x → Silent P mover actsOn q x) {s : S}
     (at_s : L s) (fails : Fails (q s)) (rec : RecoverableBy P keeps s) :
     ¬ ReRevisable P mover actsOn q Fails keeps :=
-  fun rr => ReRevisable.not_of_locked (L := fun x => L x ∧ Fails (q x))
-    (fun x ⟨inL, failing⟩ y ⟨a, step⟩ =>
-      ⟨stays x inL y ⟨a, step⟩, (rr.only x a y step (quiet x inL a y step)) ▸ failing⟩)
-    (fun _ held => held.2) ⟨at_s, fails⟩ rec rr
+  ReRevisableBy.not_of_silenced stays quiet at_s fails rec
 
 /-- The witness process for `only`: one move, flipping a Boolean. -/
 def flip : Process Bool Unit := ⟨fun x _ y => y = !x⟩
@@ -325,6 +362,63 @@ theorem reRevisable_never_settles :
 
 end ReRevisable
 
+section InTime
+
+variable {C : Type}
+
+/-- **The course process**: revise the future, keep the past. A state is a course and the step up to
+which it is fixed; a step moves to a feasible course agreeing with it up to that step, one step
+further on. -/
+def courseProcess (feasible : (Nat → C → Nat) → Prop) : Process ((Nat → C → Nat) × Nat) Unit :=
+  ⟨fun p _ p' => p'.2 = p.2 + 1 ∧ feasible p'.1 ∧ AgreeUpTo p'.1 p.1 p.2⟩
+
+/-- Along the course process the past is kept: what is reached agrees with the start up to its
+step, and the step does not go back. -/
+theorem courseProcess_keeps_past {feasible : (Nat → C → Nat) → Prop} :
+    ∀ {p p' : (Nat → C → Nat) × Nat} {plan : List Unit}, Trace (courseProcess feasible) p plan p' →
+      AgreeUpTo p'.1 p.1 p.2 ∧ p.2 ≤ p'.2
+  | _, _, [], .nil _ => ⟨fun _ _ _ => rfl, Nat.le_refl _⟩
+  | p, _, _ :: _, .cons ⟨next, _, agree⟩ tail =>
+    match courseProcess_keeps_past tail with
+    | ⟨agree', later⟩ =>
+      ⟨fun t le c => (agree' t (next ▸ Nat.le_succ_of_le le) c).trans (agree t le c),
+       Nat.le_trans (next ▸ Nat.le_succ p.2) later⟩
+
+/-- **Recoverable on the course process is recoverable in `DeadlineCore`'s sense**: from the course
+`l` fixed up to `n`, a feasible course keeping what is asked is reachable exactly when some
+feasible course agreeing with `l` up to `n` keeps it (`Recoverable`). -/
+theorem recoverableBy_courses_iff {feasible keeps : (Nat → C → Nat) → Prop}
+    {l : Nat → C → Nat} {n : Nat} :
+    RecoverableBy (courseProcess feasible) (fun p => feasible p.1 ∧ keeps p.1) (l, n) ↔
+      Recoverable feasible keeps l n :=
+  ⟨fun ⟨_, p', path, fe, keep⟩ => ⟨p'.1, fe, (courseProcess_keeps_past path).1, keep⟩,
+   fun ⟨l', fe, agree, keep⟩ =>
+     ⟨[()], (l', n + 1), .cons ⟨rfl, fe, agree⟩ (.nil _), fe, keep⟩⟩
+
+/-- **Recoverable exactly before the point of no return** (`NoReturnAt.recoverable_iff`). -/
+theorem recoverableBy_courses_iff_before {feasible keeps : (Nat → C → Nat) → Prop}
+    {l : Nat → C → Nat} {N n : Nat} (point : NoReturnAt feasible keeps l N) :
+    RecoverableBy (courseProcess feasible) (fun p => feasible p.1 ∧ keeps p.1) (l, n) ↔ n < N :=
+  recoverableBy_courses_iff.trans point.recoverable_iff
+
+/-- **Re-revisable on courses promises repair exactly in time.** Before the course's point of no
+return, a failing standard is repaired along some course that keeps what it is for; from the point
+on, the course is not recoverable, so nothing is promised. "In time" here is `DeadlineCore`'s:
+before the first step at which no feasible course agreeing so far keeps what is asked. -/
+theorem ReRevisableBy.repairs_in_time {feasible keeps : (Nat → C → Nat) → Prop}
+    {allowed : (Nat → C → Nat) × Nat → Unit → Prop} {R : Type w}
+    {q : (Nat → C → Nat) × Nat → R} {Fails : R → Prop}
+    (rr : ReRevisableBy (courseProcess feasible) allowed q Fails (fun p => feasible p.1 ∧ keeps p.1))
+    {l : Nat → C → Nat} {N : Nat} (point : NoReturnAt feasible keeps l N) :
+    (∀ n, n < N → Fails (q (l, n)) →
+      ∃ plan t, Trace (courseProcess feasible) (l, n) plan t ∧ ¬ Fails (q t) ∧
+        feasible t.1 ∧ keeps t.1) ∧
+      ∀ n, N ≤ n → ¬ RecoverableBy (courseProcess feasible) (fun p => feasible p.1 ∧ keeps p.1) (l, n) :=
+  ⟨fun n lt fails => rr.repairs (l, n) ((recoverableBy_courses_iff_before point).mpr lt) fails,
+   fun _ ge rec => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le ((recoverableBy_courses_iff_before point).mp rec) ge)⟩
+
+end InTime
+
 section RuleCaptureLock
 
 open Pace RuleCapture
@@ -346,10 +440,10 @@ theorem ReRevisable.not_of_ruleCapture {P : Ideals.Preorder S} {M : Ideals.Preor
     {favours : R → Prop} {f : S → R → S} {h : S → R → R} (raises : Raises P favours f)
     (monotone : ReadsShare P M h) (upper : ∀ {g g'}, M.le g g' → favours g → favours g')
     {Fails : R → Prop} (failsOf : ∀ g, favours g → Fails g)
-    {mover : Bool → Ag} {actsOn : R → Ag → Prop} {keeps : S × R → Prop} {p : S × R}
+    {allowed : S × R → Bool → Prop} {keeps : S × R → Prop} {p : S × R}
     (lock : Locked M favours h p) (rec : RecoverableBy (turnProcess f h) keeps p) :
-    ¬ ReRevisable (turnProcess f h) mover actsOn Prod.snd Fails keeps :=
-  ReRevisable.not_of_locked (L := Locked M favours h)
+    ¬ ReRevisableBy (turnProcess f h) allowed Prod.snd Fails keeps :=
+  ReRevisableBy.not_of_locked (L := Locked M favours h)
     (fun x lx _ ⟨b, step⟩ => step ▸ (turn_locked raises monotone upper b x lx).1)
     (fun x lx => failsOf x.2 lx.1) lock rec
 
@@ -452,23 +546,78 @@ protocol adds anyone to `present`. So, from a recoverable such state, for any fa
 meets, whoever its moves are taken to be by and whomever the rule is taken to act on, no course
 repairs it. This is a lock that needs no `only` (`not_of_locked`), stronger than
 `not_of_silenced`. That an actual handoff is such a state is a reading where no one can come back. -/
-theorem handoff_to_none_not_reRevisable {Ag : Type} {mover : Event → Ag}
-    {actsOn : Rule → Ag → Prop} {Fails : Rule → Prop} {keeps : State → Prop} {s : State}
+theorem handoff_to_none_not_reRevisable {allowed : State → Event → Prop}
+    {Fails : Rule → Prop} {keeps : State → Prop} {s : State}
     (nobody : s.present = []) (fails : Fails s.rule) (rec : RecoverableBy process keeps s) :
-    ¬ ReRevisable process mover actsOn State.rule Fails keeps :=
-  ReRevisable.not_of_locked (L := fun x => x.present = [] ∧ x.rule = s.rule)
+    ¬ ReRevisableBy process allowed State.rule Fails keeps :=
+  ReRevisableBy.not_of_locked (L := fun x => x.present = [] ∧ x.rule = s.rule)
     (nobody_present_keeps_rule s.rule) (fun _ held => held.2 ▸ fails) ⟨nobody, rfl⟩ rec
 
 /-- **The revised rule, handed to no one, can no longer be restored**: one handoff from
 `RuleHandoff.revised` leaves nobody present with the rule `timedTwo`, so whatever `timedTwo`
 fails, no course from there repairs it. -/
-theorem revised_handed_to_none {Ag : Type} {mover : Event → Ag} {actsOn : Rule → Ag → Prop}
+theorem revised_handed_to_none {allowed : State → Event → Prop}
     {Fails : Rule → Prop} (fails : Fails .timedTwo) {t : State}
     (step : process.step revised (.handoff []) t) :
-    t.present = [] ∧ ¬ ReRevisable process mover actsOn State.rule Fails (fun _ => True) :=
+    t.present = [] ∧ ¬ ReRevisableBy process allowed State.rule Fails (fun _ => True) :=
   have nobody : t.present = [] := by rw [handoff_step_eq step]; rfl
   ⟨nobody, handoff_to_none_not_reRevisable nobody
     ((handoff_without_participation step).1 ▸ fails) ⟨[], t, .nil t, trivial⟩⟩
+
+/-- A move is voted for at `s` where it is an adoption some present roster member votes yes to. -/
+def votedFor (s : State) : Event → Prop
+  | .review _ _ => False
+  | .enroll _ _ => False
+  | .propose _ _ => False
+  | .adopt b => voters s b.yes ≠ []
+  | .integrate _ => False
+  | .handoff _ => False
+
+/-- **The protocol's `only`: the rule is changed only by an adoption some present roster member votes
+for.** Every other event keeps it (`rule_kept`), and an adoption with no yes-voter fails governance
+(`governance_of_no_yes_voters`). -/
+theorem rule_kept_unless_voted : Gated.KeptByAt process votedFor State.rule
+  | s, .review r c, t, step, _ => rule_kept s (.review r c) t step rfl
+  | s, .enroll c b, t, step, _ => rule_kept s (.enroll c b) t step rfl
+  | s, .propose c p, t, step, _ => rule_kept s (.propose c p) t step rfl
+  | s, .integrate b, t, step, _ => rule_kept s (.integrate b) t step rfl
+  | s, .handoff cs, t, step, _ => rule_kept s (.handoff cs) t step rfl
+  | s, .adopt b, t, step, notVoted => by
+    have none_yes : voters s b.yes = [] := by
+      cases hv : voters s b.yes with
+      | nil => rfl
+      | cons i rest => exact absurd (show voters s b.yes ≠ [] by rw [hv]; exact List.cons_ne_nil i rest) notVoted
+    have h : RuleHandoff.step s (.adopt b) = some t := step
+    unfold RuleHandoff.step at h
+    cases hp : s.proposal with
+    | none =>
+      rw [hp] at h
+      exact nomatch h
+    | some p =>
+      rw [hp] at h
+      dsimp only at h
+      have g := cond_of_ite h
+      rw [governance_of_no_yes_voters none_yes] at g
+      exact nomatch g
+
+/-- **A handoff to no one present silences the rule**: the silenced obstruction's case. With nobody
+present no adoption is voted for (`voters_absent`), and nobody present is kept along every step
+(`nobody_present_keeps_rule`); the rule is changed only by voted adoptions
+(`rule_kept_unless_voted`); so from a recoverable such state, a failing rule is not re-revisable
+through voted adoptions (`ReRevisableBy.not_of_silenced`). `handoff_to_none_not_reRevisable` is the
+stronger lock, for every `allowed`, that needs no `only`. -/
+theorem handoff_to_none_silenced {Fails : Rule → Prop} {keeps : State → Prop} {s : State}
+    (nobody : s.present = []) (fails : Fails s.rule) (rec : RecoverableBy process keeps s) :
+    Gated.KeptByAt process votedFor State.rule ∧
+      ¬ ReRevisableBy process votedFor State.rule Fails keeps :=
+  ⟨rule_kept_unless_voted,
+   ReRevisableBy.not_of_silenced (L := fun x => x.present = [])
+    (fun x empty y step => (nobody_present_keeps_rule x.rule x ⟨empty, rfl⟩ y step).1)
+    (fun _ empty e _ _ => match e with
+      | .adopt b => fun voted => voted (voters_absent empty b.yes)
+      | .review _ _ => id | .enroll _ _ => id | .propose _ _ => id
+      | .integrate _ => id | .handoff _ => id)
+    nobody fails rec⟩
 
 end HandoffToNone
 
