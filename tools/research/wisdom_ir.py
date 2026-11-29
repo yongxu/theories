@@ -305,27 +305,26 @@ def render_wisdom_kernel(data: dict[str, Any], resolved: dict[str, la.VerifiedAn
             "",
             "[首页](../../README.zh.md) · [English](WISDOM-KERNEL.md) · [纯数学核 `KERNEL`](KERNEL.zh.md) · [对照表 `DAOLI-ROSETTA`](DAOLI-ROSETTA.zh.md) · [破缺图谱 `BREAKAGE-ATLAS`](BREAKAGE-ATLAS.zh.md) · [道理读本](THE-MAP-OF-WISDOM.zh.md)",
             "",
-            "> 哪些变化能影响选择，何时还来得及转向？每一行都给出可核验的定理。Lean 声明列出确切前提，中英文陈述解释其含义，文言简铭帮助记忆。",
+            "> 哪些变化能影响选择，何时还来得及转向？每一行都给出可核验的定理。Lean 声明列出确切前提，中文陈述解释其含义；文言简铭见[对照表](DAOLI-ROSETTA.zh.md)。",
             "",
             "## 三阶两墙一平面",
             "",
             "- **一阶（形式数学核与建设性综合）** `L0-kernel` 的 16 个模块含 5 个关系律锚点文件，仅用 `Init` 即可核验，公理依赖为空。核内的 `OperationalSpace` 给出操作模型共用的定律，供 `UniversalKernel` 引用。七组构造见 `ConstructiveSynthesis`。",
             "- **防火墙 1（规则 2）：** 定理只对满足前提者成立；有限通过前缀永不证成现实系统永恒满足前提，全部败绩原样保留。",
             "- **二阶（经验检验与对齐工程）：** 统一运行时 `tools/daoli.py`（`83` 项 `-O` 单测）、压力测试失败墙与 `TESTS.zh.md` 经验检验。",
-            "- **防火墙 2（`not_entails`）：** 任何不读评价参数、在同动力学 `d` 可满足且容许反参数 `v₀` 的纯动力学定律，皆不蕴含全参数评价目标。",
+            "- **防火墙 2（`not_entails`）：** 不读评价参数的定律，若在 `d` 可满足且同一 `d` 有反参数 `v₀`，就不蕴含该评价目标。",
             "- **三阶（公开规范承诺 `生生`）：** 计单向损、护未来可续；经 Schema 锁死，严禁挂载 `lean_anchors`。",
             "- **正交平面（测绘道理 / Wisdom）：** 跨学科、跨传统与文言翻译层（下表 `K1–K10` 为翻译槽位，各自锚点公理标牌自动取自回执）。",
             "",
             "## 最小不变量总览",
             "",
-            "| 槽位 | 名称 | 核心命题（受控中文） | 首选 Lean 锚点（公理） | 文言简铭（非规范） |",
-            "|---|---|---|---|---|",
+            "| 槽位 | 名称 | 核心命题（受控中文） | 首选 Lean 锚点（公理） |",
+            "|---|---|---|---|",
         ]
         for a in data.get("atoms", []):
             anchor = (a.get("lean_anchors") or [""])[0]
             badge = resolved[anchor].axiom_badge() if anchor in resolved else ""
-            crest = (a.get("crest") or {}).get("text", "") if isinstance(a.get("crest"), dict) else str(a.get("crest") or "")
-            lines.append(f"| `{a['kernel_slot']}` | {_cell(a['zh_name'])} | {_cell(a.get('brief_zh') or a['plain_zh'])} | `{anchor}` ({badge}) | {_cell(crest)} |")
+            lines.append(f"| `{a['kernel_slot']}` | {_cell(a['zh_name'])} | {_cell(a.get('brief_zh') or a['plain_zh'])} | `{anchor}` ({badge}) |")
         lines += ["", "## 规范地平线（三阶 · 无 `lean_anchors`）", ""]
         for nc in data.get("normative_commitments", []):
             crest = (nc.get("crest") or {}).get("text", "") if isinstance(nc.get("crest"), dict) else str(nc.get("crest") or "")

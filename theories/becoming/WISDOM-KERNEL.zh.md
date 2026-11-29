@@ -4,31 +4,31 @@
 
 [首页](../../README.zh.md) · [English](WISDOM-KERNEL.md) · [纯数学核 `KERNEL`](KERNEL.zh.md) · [对照表 `DAOLI-ROSETTA`](DAOLI-ROSETTA.zh.md) · [破缺图谱 `BREAKAGE-ATLAS`](BREAKAGE-ATLAS.zh.md) · [道理读本](THE-MAP-OF-WISDOM.zh.md)
 
-> 哪些变化能影响选择，何时还来得及转向？每一行都给出可核验的定理。Lean 声明列出确切前提，中英文陈述解释其含义，文言简铭帮助记忆。
+> 哪些变化能影响选择，何时还来得及转向？每一行都给出可核验的定理。Lean 声明列出确切前提，中文陈述解释其含义；文言简铭见[对照表](DAOLI-ROSETTA.zh.md)。
 
 ## 三阶两墙一平面
 
 - **一阶（形式数学核与建设性综合）** `L0-kernel` 的 16 个模块含 5 个关系律锚点文件，仅用 `Init` 即可核验，公理依赖为空。核内的 `OperationalSpace` 给出操作模型共用的定律，供 `UniversalKernel` 引用。七组构造见 `ConstructiveSynthesis`。
 - **防火墙 1（规则 2）：** 定理只对满足前提者成立；有限通过前缀永不证成现实系统永恒满足前提，全部败绩原样保留。
 - **二阶（经验检验与对齐工程）：** 统一运行时 `tools/daoli.py`（`83` 项 `-O` 单测）、压力测试失败墙与 `TESTS.zh.md` 经验检验。
-- **防火墙 2（`not_entails`）：** 任何不读评价参数、在同动力学 `d` 可满足且容许反参数 `v₀` 的纯动力学定律，皆不蕴含全参数评价目标。
+- **防火墙 2（`not_entails`）：** 不读评价参数的定律，若在 `d` 可满足且同一 `d` 有反参数 `v₀`，就不蕴含该评价目标。
 - **三阶（公开规范承诺 `生生`）：** 计单向损、护未来可续；经 Schema 锁死，严禁挂载 `lean_anchors`。
 - **正交平面（测绘道理 / Wisdom）：** 跨学科、跨传统与文言翻译层（下表 `K1–K10` 为翻译槽位，各自锚点公理标牌自动取自回执）。
 
 ## 最小不变量总览
 
-| 槽位 | 名称 | 核心命题（受控中文） | 首选 Lean 锚点（公理） | 文言简铭（非规范） |
-|---|---|---|---|---|
-| `K1` | 商盲与极度暗耗 | 闭证莫能分同商异果；具升序余易，极界取未读之低。 | `Becoming.Kernel.Modal.agree_refutes_closed_cert` (0 axioms (Init)) | 若商合异，闭证莫能两全；具升序余易，极界取未读之低。 |
-| `K2` | 耗散开放与小增益环 | 频耗定额族不得闭久；环益不逾一可守，逾一有环可逸。 | `Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant` (0 axioms (Init)) | 凡有限频耗定额者，不得闭久；若环益不逾一可守，逾一有环可逸。 |
-| `K3` | 不动点存活性与界锥 | 最大不动点刻画迹安全；信念核等价观测安全策；探针游戏充要余裕。 | `Becoming.Kernel.Modal.gfp_step_viability` (0 axioms (Init)) | 核为最大守卫不动点；若粗细俱败而中可行，则类居二界间；余足供探乃存。 |
-| `K4` | 反全序与跨阶不可约 | 交错境否全序；单调有界秩现暂平；特定催化升阶须(m+1)^k码。 | `Becoming.Kernel.Enriched.total_refutes_crossed_relations` (0 axioms (Init)) | 若境交错，单标莫能兼保；单调有界秩必有暂平，正基催化升阶须增码。 |
-| `K5` | 对角盲隙与步长律 | 自指遍移留盲隙；限库莫尽异列；辨满 N 态常程需 2N-1 步。 | `Becoming.Kernel.Diagonal.gap_unsaid` (0 axioms (Init)) | 凡自指遍移，必遗未言；限库莫尽异列，辨满 N 态常程需 2N-1 步。 |
-| `K6` | 基范数 DPI 与变分桥 | 保正保单位信道跨 L2/L3 缩距；变分参量贯通先验、自由能与极险。 | `OperationalSpace.OperationalChannel.baseDist_dpi` (Mathlib [Classical.choice, Quot.sound, propext]) | 凡保正保单位信道，莫能增距；随参渐升，乃贯先验、自由能与极险。 |
-| `K7` | 自指捕获与竞速三钟 | 循偏改规可自盲成锁；察转早于三限方有通策脱锁；可撤交接留可返。 | `ConstructiveSynthesis.ReflectiveCapture.reflective_competing_clocks_iff` (0 axioms (Init)) | 法唯循偏可自盲；唯察转早于三限，方有通策脱锁；若交接可撤，则保可返之途。 |
-| `K8` | 无守门人自生协调 | 折现达阈可自生协作；二人一阶全背常并存。 | `ConstructiveSynthesis.APS.mem_selfGenSet_iff_ppe` (Mathlib [Classical.choice, Quot.sound, propext]) | 若折现达阈，无守门人亦可自生协作；二人一阶全背常并存。 |
-| `K9` | 鞅审计与主动私探 | 静观零辨莫能破伪；非负上鞅随时限误，有辨私探可分伪装。 | `ConstructiveSynthesis.Ville.anytime_ville_inequality` (Mathlib [Classical.choice, Quot.sound, propext]) | 若静观无辨，莫能破伪；有辨可私探，非负上鞅随时限误。 |
-| `K10` | 亚稳势障与非平稳追踪 | 变分势障指数抑逸；星协强制 SGD 步内可守，逾步或过漂有例可逸。 | `ConstructiveSynthesis.Metastability.kramers_exit_from_dv_variational` (Mathlib [Classical.choice, Quot.sound, propext]) | 若势障满支，指数抑逸；星协强制且步、扰、初态合界，可守追踪；逾步或过漂有例可逸。 |
+| 槽位 | 名称 | 核心命题（受控中文） | 首选 Lean 锚点（公理） |
+|---|---|---|---|
+| `K1` | 商盲与优化暗耗 | 接口上分不开的两个状态一存一败时，封闭的认证不能既可靠又完备；在 Rising、Room、Frontier 之下，最优解把未读坐标压到最低允许值。 | `Becoming.Kernel.Modal.agree_refutes_closed_cert` (0 axioms (Init)) |
+| `K2` | 耗散开放与小增益环 | 自然数上，一对部件的合计取用≤合计供给时，储量之和不越界；持续在场、按固定耗损定额反复取用的有限族不能一直缺外来补给；实数上（Mathlib 公理），Willems 环路增益≤1 认证存活核，>1 时 gainComp 环路逃逸。 | `Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant` (0 axioms (Init)) |
+| `K3` | 不动点存活性与部分观测策略综合 | 守卫的最大不动点 Gfp 刻画一切有限迹上的安全；以下用 Mathlib 公理：B₀∈WinningBelief ⟺ 存在安全的观测策略（有限情形至多 2^\|X\| 步算出）；probeGame 可胜 ⟺ floor+draw≤res。 | `Becoming.Kernel.Modal.gfp_step_viability` (0 axioms (Init)) |
+| `K4` | 反排序、单调有界秩与尺度下界 | 语境交错时，没有全序能在所有语境下保持存活；单调有界的秩必有相邻两步相等；催化词族的摘要至少要 (m+1)^k 个码（Mathlib 公理）。 | `Becoming.Kernel.Enriched.total_refutes_crossed_relations` (0 axioms (Init)) |
+| `K5` | 对角盲隙与步长律 | 处处移动的变换配上自指索引，总有对角项说不出来；有限读库盖不住两两可分的无穷序列；辨识至多 N 态的历程恰需 2N-1 步。 | `Becoming.Kernel.Diagonal.gap_unsaid` (0 axioms (Init)) |
+| `K6` | 基范数 DPI 与变分桥 | 保正、保单位泛函的信道不增大 baseDist，L2 与 L3 同受此律；DV 参数 θ 把先验均值、θ=1 的自由能与 θ→∞ 的极小极大连成一线。 | `OperationalSpace.OperationalChannel.baseDist_dpi` (Mathlib [Classical.choice, Quot.sound, propext]) |
+| `K7` | 自指捕获与竞速三钟 | 只读既得份额的规则可能自盲并锁定；存在对一切容许环境都脱锁的因果策略 ⟺ 察觉+切换 < 三个时限的最小值；可撤回的交接保持 AG EF。 | `ConstructiveSynthesis.ReflectiveCapture.reflective_competing_clocks_iff` (0 axioms (Init)) |
+| `K8` | 无守门人自生协调 | 折现因子达到阈值时，自生的完美公共均衡（PPE）能维持合作；二人 k=1 时全背叛并存。 | `ConstructiveSynthesis.APS.mem_selfGenSet_iff_ppe` (Mathlib [Classical.choice, Quot.sound, propext]) |
+| `K9` | 鞅审计与主动私探 | KL 为零的被动观察分不出真伪；非负上鞅在任意时刻都给出误报概率上界；存在能识破伪装的私下质询。 | `ConstructiveSynthesis.Ville.anytime_ville_inequality` (Mathlib [Classical.choice, Quot.sound, propext]) |
+| `K10` | 指数上鞅越障上界与非平稳追踪 | 越界前 DV 目标处处非正时，任一视界内越过 U 的概率≤exp(-β(U-V₀))；星协强制下 SGD 在 0<η<2/L 时守住追踪球；步长>2/L 或漂移过大时有逃逸实例。 | `ConstructiveSynthesis.Metastability.kramers_exit_from_dv_variational` (Mathlib [Classical.choice, Quot.sound, propext]) |
 
 ## 规范地平线（三阶 · 无 `lean_anchors`）
 
