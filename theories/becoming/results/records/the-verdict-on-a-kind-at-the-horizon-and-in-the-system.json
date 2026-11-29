@@ -1,0 +1,360 @@
+{
+  "schema_version": 2,
+  "id": "the-verdict-on-a-kind-at-the-horizon-and-in-the-system",
+  "title": {
+    "en": "When drawing is favoured in a group and selected against in the whole",
+    "zh": "汲取者何时在组内占优而在整体中处于选择劣势"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-29T16:42:00+00:00",
+  "statement": {
+    "en": "Drawers that at least double and each take at least d while the gate is met bring their condition below it within a computed bound. At that crossing the whole selects against drawing where holders reproduce on a condition of their own, and every group ends where all need the failed one.",
+    "zh": "在门槛仍满足时，汲取者至少每步加倍、各取至少 d，则其条件在可算出的界内跌破门槛。在跌破之时，若保留者在自己的条件上繁殖，整体就逆向选择汲取；若所有成员都需要那个失效的条件，则各组都终结。"
+  },
+  "laws": [
+    {
+      "en": "For initial level ℓ, the deadline N is zero if ℓ < m and otherwise ⌊(ℓ−m)/δ⌋+1. If total uptake covers renewal plus δ at every step before that deadline that still meets the gate, the level is below m at the deadline and stays below thereafter.",
+      "zh": "起始水平为 ℓ 时，若 ℓ < m，期限 N 为零，否则为 ⌊(ℓ−m)/δ⌋+1。期限内只需在水平仍达到门槛的各步上，总汲取量至少等于补给量加 δ，到期时水平便低于 m，此后始终低于 m。",
+      "declarations": [
+        "Becoming.SelectionHorizon.drawDeadline",
+        "Becoming.SelectionHorizon.deficit_while_met_ends"
+      ]
+    },
+    {
+      "en": "If the drawing kind alone takes at least the total renewal plus δ, total uptake also covers that deficit. A member can need the full level at every step while uptake and renewal both stay zero.",
+      "zh": "若汲取者单独从该条件取走的量就达到总补给量加 δ，则总汲取量也足以造成这一缺口。即使成员每一步所需的量都等于该条件的全部存量，汲取量和补给量仍可始终为零。",
+      "declarations": [
+        "Becoming.SelectionHorizon.memberDraw",
+        "Becoming.SelectionHorizon.deficit_of_memberDraw",
+        "Becoming.SelectionHorizon.met_without_draw"
+      ]
+    },
+    {
+      "en": "After i consecutive steps meeting the gate from S, there are at least D₀·2^i drawers. From the first offset i₀ with D₀·2^i₀·d ≥ R+δ, the drawers alone take at least the total renewal plus δ on every step still meeting the gate.",
+      "zh": "若从 S 起连续 i 步都达到门槛，则 S+i 时至少有 D₀·2^i 个汲取者。从首个满足 D₀·2^i₀·d ≥ R+δ 的偏移 i₀ 起，只要该步仍达到门槛，汲取者单独取走的量就至少为总补给量加 δ。",
+      "declarations": [
+        "Becoming.SelectionHorizon.DrawingCourse.count_through",
+        "Becoming.SelectionHorizon.firstDrawStep_spec",
+        "Becoming.SelectionHorizon.DrawingCourse.deficit_from_threshold"
+      ]
+    },
+    {
+      "en": "Let B be i₀ plus the deadline computed from the level at S+i₀. Among offsets 0 through B there is a first n with level below m, the drawer count is at least D₀·2^i through i = n, and the level stays below m from S+n on.",
+      "zh": "用 S+i₀ 时的水平算出尚余的期限，加上 i₀ 得到上界 B。在 0 至 B 之间有首次使水平低于 m 的偏移 n，直到 i = n 都至少有 D₀·2^i 个汲取者，从 S+n 起水平始终低于 m。",
+      "declarations": [
+        "Becoming.SelectionHorizon.crossingBound",
+        "Becoming.SelectionHorizon.DrawingCourse.below_by_bound",
+        "Becoming.SelectionHorizon.crossingStep",
+        "Becoming.SelectionHorizon.DrawingCourse.first_crossing"
+      ]
+    },
+    {
+      "en": "At every step from S before the first crossing, the offspring selection term in the comparison group favours drawing. At the crossing and at each later step, any group in that generation whose members all require the condition at need m or higher leaves no offspring.",
+      "zh": "从 S 起到首次跌破门槛之前，每一步比较组内按后代数计算的选择项都偏向汲取。在首次跌破门槛的那一步及其后每一步，当代任一组若所有成员对该条件的需求量都至少为 m，就不留后代。",
+      "declarations": [
+        "Becoming.SelectionHorizon.selected_draw_ends"
+      ]
+    },
+    {
+      "en": "In two groups of any sizes, suppose the first leaves no offspring and some member has a positive mark. If the second group leaves offspring and all its members have mark zero, whole-population concordance is strictly less than discordance for that mark.",
+      "zh": "对任意大小的两个组，设第一组不留后代且其中至少一名成员的标记值为正。若第二组留下后代且全组标记值均为零，则就该标记而言，整体的一致度严格小于不一致度。",
+      "declarations": [
+        "Becoming.SelectionHorizon.against_of_ended_sized"
+      ]
+    },
+    {
+      "en": "At the first crossing the mixed group leaves no offspring and a holder reproduces on a condition that has stayed at or above m, proving the two conditions distinct. The whole selects against the drawing kind favoured within the mixed group before the crossing, and likewise against any recorded amount positive somewhere in the ended group and zero throughout the holding group.",
+      "zh": "首次跌破门槛时，混合组不留后代，有保留者依靠仍不低于 m 的条件繁殖，由此可知两个条件不同。先前组内占优的汲取者此时在整体中处于选择劣势；对所记录的量，若其在终止组至少有一处为正、在保留组处处为零，整体的选择同样对它不利。",
+      "declarations": [
+        "Becoming.SelectionHorizon.own_condition_at_horizon"
+      ]
+    },
+    {
+      "en": "If every member of the crossing generation requires the failed condition at need m or higher, every listed group leaves no offspring and the next generation is empty. For every natural-valued mark, both concordance and discordance among the groups are zero.",
+      "zh": "若跌破门槛的那一代中每个成员对失效条件的需求量都至少为 m，则列出的每一组都不留后代，下一代为空。对于任意自然数值标记，组间的一致度与不一致度均为零。",
+      "declarations": [
+        "Becoming.SelectionHorizon.shared_condition_at_horizon"
+      ]
+    },
+    {
+      "en": "For each T, two courses have the same groups through T and agree on both whole-population selection terms at each step before T, when the mixed group and the whole favour drawing. At T the whole selects against drawing on the course where the mixed group leaves no offspring and only the holding neighbour remains from T+1 on, while drawing stays favoured in the mixed group and the whole on the other course.",
+      "zh": "对每个 T，两条进程直到 T 都有相同的分组，在 T 之前每一步整体的一致度和不一致度都分别相等，混合组内和整体都偏向汲取。到 T 时，一条进程的混合组不留后代，整体的选择转而对汲取者不利，从 T+1 起只剩相邻组中那一个保留者，另一条进程的混合组内和整体始终都偏向汲取。",
+      "declarations": [
+        "Becoming.SelectionHorizon.TwoGroups.opposite_at_horizon"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Levels, counts and transfers are natural numbers, and the crossing results use a positive shortfall δ. The flow balances for each condition at each step, so the next level plus total uptake equals the current level plus total renewal.",
+      "zh": "水平、计数和转移量都是自然数，跌破门槛的结论取正缺口 δ。流在每一步、每个条件上都平衡，即下一步的水平加总汲取量等于当前水平加总补给量。"
+    },
+    {
+      "en": "Only active formations give, and activity requires support. Every present formation giving a positive amount to c requires c at need at least m, the level at which the gate is met.",
+      "zh": "只有活跃的形成才给予，活跃需要支持。在场且给条件 c 以正量的形成对 c 的需求量都至少为 m，c 的水平达到 m 即达到门槛。"
+    },
+    {
+      "en": "Each listed child descends from its parent in the flow. At S there are D₀ > 0 drawers, and from S on each listed child inherits its parent’s fixed Boolean kind, drawer or holder.",
+      "zh": "所列的每个子代都在流中承自其亲代。起始步 S 有 D₀ > 0 个汲取者，从 S 起，所列子代都继承其亲代不随时间改变的二值标记，即汲取者或保留者。"
+    },
+    {
+      "en": "At each step from S that meets the gate, the listed drawers are distinct, each leaves at least two children and takes at least d > 0 from c, and c receives at most R in total.",
+      "zh": "从 S 起，每当水平达到门槛，列出的汲取者都互不相同，各自至少留下两个子代并从 c 取走至少 d > 0，且 c 得到的总补给量至多为 R。"
+    },
+    {
+      "en": "For the within-group verdict, at every step from S that meets the gate the comparison group consists of members of that generation and includes every drawer and at least one holder. Each of its holders leaves fewer offspring than each of its drawers.",
+      "zh": "关于组内选择，从 S 起的每个达标步，比较组由该代成员组成，包含全部汲取者和至少一名保留者。组中每名保留者的后代数都少于每名汲取者的后代数。"
+    },
+    {
+      "en": "For the reversal, the mixed group and an all-holder group together list the whole crossing generation. Every member of the mixed group then requires c at need at least m.",
+      "zh": "关于整体选择方向的逆转，在跌破门槛的那一代，混合组与一个全由保留者组成的组共同列出整代成员。此时混合组中每名成员对 c 的需求量都至少为 m。"
+    },
+    {
+      "en": "The holding group’s condition e starts at level at least m at S, and its total uptake stays within its renewal up to but excluding the crossing. At the crossing, one holder’s requirements are confined to e, its need for e is at most m, and it has a child if supported.",
+      "zh": "保留组的条件 e 在 S 时的水平至少为 m，在跌破门槛前的每一步，总汲取量都不超过其补给量。在跌破门槛的那一步，有一名保留者所需的条件都限于 e，对 e 的需求量至多为 m，得到支持便有子代。"
+    },
+    {
+      "en": "For the shared-condition verdict, the listed groups together make up the crossing generation. The requirement on the failed condition applies to every member of that generation.",
+      "zh": "关于共享条件的结论，所列各组共同构成跌破门槛的那一代。对失效条件的需求前提适用于该代每一名成员。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "scope",
+      "en": "The counted two-group courses carry no conditions, and a World course realising that witness under the flow and descent premises has yet to be constructed.",
+      "zh": "两条双组计数进程不含条件，要在指定的流与世系前提下构造实现该见证的世界进程，还有待完成。",
+      "witness": "Becoming.SelectionHorizon.TwoGroups.opposite_at_horizon"
+    },
+    {
+      "kind": "non-implication",
+      "en": "Other takers can bring the crossing earlier, even before the drawers’ guaranteed demand reaches the renewal ceiling.",
+      "zh": "其他从该条件取用的成员（包括保留者）也可使水平更早跌破门槛，甚至早于汲取者需求的下界达到补给上限之时。"
+    },
+    {
+      "kind": "scope",
+      "en": "The first failure at or after S is at S+crossingStep, found by checking the levels from offset zero through the upper bound crossingBound.",
+      "zh": "从 S 起首次跌破门槛恰在 S+crossingStep，在零至上界 crossingBound 的范围内寻找首次失效即可，也包括 S 步本身。",
+      "witness": "Becoming.SelectionHorizon.DrawingCourse.first_crossing"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Recognising an actual population as such a course requires evidence for its offspring counts, uptake, renewal and dependencies, and a met step with less draw per drawer than d would defeat that recognition.",
+      "zh": "辨认实际群体是否属于这种进程，需要后代数、汲取、补给和依赖关系的证据，若达标步上有汲取者的实际汲取量小于 d，这一对应即不成立。"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean",
+      "detail": {
+        "en": "One active member needs level one throughout a balanced course. The level stays at one with nothing taken and nothing given.",
+        "zh": "一条平衡进程中，一名活跃成员始终需要水平一。全程无汲取也无补给，水平保持为一。"
+      },
+      "declarations": [
+        "Becoming.SelectionHorizon.met_without_draw"
+      ]
+    }
+  ],
+  "standard_boundaries": [
+    "discrete-steps"
+  ],
+  "validation_scope": {
+    "en": "The scratch build compiled the joined Becoming.SelectionHorizon module. Its axiom audit reports 83 declarations across both halves, including 60 theorems, with empty axiom lists (tmp/ev17-1129/final/BUILD.json). The combined-tree receipt and source bindings are pending.",
+    "zh": "暂存构建已编译合并后的 Becoming.SelectionHorizon 模块。其公理审计报告列出两部分共 83 项声明，其中 60 项为定理，公理列表均为空（tmp/ev17-1129/final/BUILD.json）。合并树的回执与源码绑定待补。"
+  },
+  "next_delta": {
+    "en": "Construct a descended World course with distinct drawing parents and actual transfers whose two-group offspring counts realise the witnessed reversal at its first gate failure.",
+    "zh": "构造一条有世系的世界进程，其中汲取亲代互不相同，汲取与补给都有实际转移，使两组的后代计数在首次跌破门槛时实现见证中的选择逆转。"
+  },
+  "correspondence": {
+    "en": "The selection term compares offspring numbers for the same inherited drawing mark within the mixed group and across the crossing generation. The mark distinguishes drawers from holders, and the proof allows holders to take from the condition too.",
+    "zh": "组内与整体的选择项都按同一遗传汲取标记比较后代数，前者比较混合组内成员，后者比较跌破门槛的整代成员。标记用来区分汲取者和保留者，证明也容许保留者从该条件汲取。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean",
+  "aliases": [
+    "selection on drawing at a group's first gate failure",
+    "首次跌破门槛时对汲取的选择",
+    "Becoming.SelectionHorizon.selected_draw_ends",
+    "Becoming.SelectionHorizon.own_condition_at_horizon",
+    "Becoming.SelectionHorizon.shared_condition_at_horizon",
+    "Becoming.SelectionHorizon.TwoGroups.opposite_at_horizon"
+  ],
+  "dependencies": [
+    {
+      "id": "selection-among-groups-by-ending",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "selected_draw_ends uses GroupEnding.Flow.group_childless at and after the crossing. The shared case also uses GroupEnding.Flow.all_end.",
+        "zh": "selected_draw_ends 在跌破门槛时及以后使用 GroupEnding.Flow.group_childless。共享条件的情形还使用 GroupEnding.Flow.all_end。"
+      },
+      "interface": {
+        "output": {
+          "en": "An inactive group of generation members leaves no offspring.",
+          "zh": "由当代不活跃成员组成的组不留后代。"
+        },
+        "input": {
+          "en": "The failed condition makes every group member needing it at the gate inactive.",
+          "zh": "条件失效使每个需要其水平达到门槛的组员都不活跃。"
+        },
+        "conditions": {
+          "en": "The offspring descend in the flow, only active formations give, and activity requires support.",
+          "zh": "后代在流中承自亲代，只有活跃的形成给予，活跃需要支持。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean"
+      }
+    },
+    {
+      "id": "groups-whose-conditions-are-coupled",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "shared_condition_at_horizon applies GroupEnding.Flow.coupled_end_together to the singleton condition already below its gate.",
+        "zh": "shared_condition_at_horizon 将 GroupEnding.Flow.coupled_end_together 用于已低于门槛的单一条件。"
+      },
+      "interface": {
+        "output": {
+          "en": "Groups depending on the failed family leave no offspring and their among-group terms vanish.",
+          "zh": "依赖失效条件族的各组都不留后代，组间选择的两项均为零。"
+        },
+        "input": {
+          "en": "Every group in the crossing generation depends on the same failed condition.",
+          "zh": "跌破门槛的那一代中，每个组都依赖同一个失效条件。"
+        },
+        "conditions": {
+          "en": "Use the crossing as the starting step of the coupled result, with a deficit prefix of length zero.",
+          "zh": "以跌破门槛的步为耦合结论的起点，所需的缺口前段长度为零。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean"
+      }
+    },
+    {
+      "id": "selection-within-and-among-groups-of-any-sizes",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "against_of_ended_sized calls SelectionLevels.levels_sized on the ended group and the reproducing group.",
+        "zh": "against_of_ended_sized 在终止组与繁殖组上调用 SelectionLevels.levels_sized。"
+      },
+      "interface": {
+        "output": {
+          "en": "For groups of any sizes the whole selection term divides into within-group terms and a term among the group means.",
+          "zh": "任意大小的各组，其整体选择项分为各组内部的项和组均值之间的项。"
+        },
+        "input": {
+          "en": "Both within-group concordances and concordance among the means vanish, and a discordant pair of means fixes the sign for the whole.",
+          "zh": "两组内部的一致度及组均值之间的一致度均为零，一对不一致的组均值决定整体选择的方向。"
+        },
+        "conditions": {
+          "en": "The ended group contains a positive mark, the other group has only zero marks and leaves offspring.",
+          "zh": "终止组至少有一个正标记，另一组的标记全为零且留下后代。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean"
+      }
+    },
+    {
+      "id": "the-selection-term-and-a-lineages-fate",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "TwoGroups.terms_before uses SelectionShift.Horizon.keep_terms, the prefix theorem behind same_terms_two_fates.",
+        "zh": "TwoGroups.terms_before 使用 SelectionShift.Horizon.keep_terms，这是 same_terms_two_fates 所用的前段定理。"
+      },
+      "interface": {
+        "output": {
+          "en": "Keeping an offspring rule through a prefix preserves the whole selection terms on that prefix.",
+          "zh": "在一段进程中保持原后代规则，就保持该段的整体选择项。"
+        },
+        "input": {
+          "en": "The ending and continuing two-group courses agree on both terms at every step strictly before T.",
+          "zh": "终止与延续这两条双组进程，在严格早于 T 的每一步上，两项都分别相等。"
+        },
+        "conditions": {
+          "en": "For a positive cutoff T the replacement rule takes effect at T. At T = 0 the prefix is empty.",
+          "zh": "若 T 为正，替换的规则在 T 生效。T = 0 时此前的区间为空。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean"
+      }
+    },
+    {
+      "id": "unified-drawdown-overdraw-and-aliasing",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "deficit_while_met_ends calls Flow.below_of_deficit_within on one condition. Flow.held_excess_ends_within in the drawdown record’s bridge module uses that same crossing theorem.",
+        "zh": "deficit_while_met_ends 对单一条件调用 Flow.below_of_deficit_within。耗竭记录所引桥接模块中的 Flow.held_excess_ends_within 使用同一条越界定理。"
+      },
+      "interface": {
+        "output": {
+          "en": "A sustained deficit on a balanced condition takes its level below the gate once the cumulative shortfall exceeds its margin.",
+          "zh": "在平衡条件上持续出现缺口，累计缺口一旦超过高于门槛的余量，水平便低于门槛。"
+        },
+        "input": {
+          "en": "If the gate were still met at the deadline it would have been met throughout the prefix, supplying the deficit at every step needed by the crossing proof.",
+          "zh": "若到期时仍达到门槛，则在此前的整段内都已达到门槛，从而给出越界证明所需的每步缺口。"
+        },
+        "conditions": {
+          "en": "The prefix has balance, a positive shortfall while the gate is met, and enough steps by drawDeadline.",
+          "zh": "所用前段保持平衡，在达到门槛时有正缺口，步数达到 drawDeadline。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "a-rule-read-with-or-against-its-share",
+      "detail": {
+        "en": "On offspring counts, a rule read from the share can sustain one kind’s advantage or keep both kinds in the population, depending on its direction and the gaps between readings.",
+        "zh": "在后代计数上，读自份额的规则可维持一类的优势，也可使两类都保持一定份额，结果取决于读取的方向与间隔。"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean",
+      "role": "proof",
+      "sha256": "7c3b41dc3669a1ad5d1d7edd1fe7b8d7aeb22b11f46b2da987757b86758aee70",
+      "declarations": [
+        "Becoming.SelectionHorizon.drawDeadline",
+        "Becoming.SelectionHorizon.deficit_while_met_ends",
+        "Becoming.SelectionHorizon.memberDraw",
+        "Becoming.SelectionHorizon.deficit_of_memberDraw",
+        "Becoming.SelectionHorizon.met_without_draw",
+        "Becoming.SelectionHorizon.DrawingCourse.count_through",
+        "Becoming.SelectionHorizon.firstDrawStep_spec",
+        "Becoming.SelectionHorizon.DrawingCourse.deficit_from_threshold",
+        "Becoming.SelectionHorizon.crossingBound",
+        "Becoming.SelectionHorizon.DrawingCourse.below_by_bound",
+        "Becoming.SelectionHorizon.crossingStep",
+        "Becoming.SelectionHorizon.DrawingCourse.first_crossing",
+        "Becoming.SelectionHorizon.selected_draw_ends",
+        "Becoming.SelectionHorizon.against_of_ended_sized",
+        "Becoming.SelectionHorizon.own_condition_at_horizon",
+        "Becoming.SelectionHorizon.shared_condition_at_horizon",
+        "Becoming.SelectionHorizon.TwoGroups.opposite_at_horizon"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-29-a-better-theory-of-evolution.md",
+      "role": "provenance",
+      "sha256": "d926fa9a205ec32409a525b3dd49731296d61b1d42205b3e6583d0bfac04668b"
+    },
+    {
+      "path": "TO-BIND",
+      "role": "receipt",
+      "sha256": "TO-BIND"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean",
+      "receipt": "TO-BIND",
+      "sha256_pointer": "/source_sha256/Becoming.SelectionHorizon",
+      "success_pointer": "/status",
+      "success_value": "TO-BIND"
+    }
+  ],
+  "history": [
+    {
+      "en": "29 November 2026. At Ren’s request for a better theory of evolution, EV17 asked how the horizon and the larger system change what selection favours. The World proof joined the loss of a group’s condition to selection within it, and a separate two-group construction gave matching earlier terms with opposite verdicts at the horizon.",
+      "zh": "2026年11月29日，应 Ren 推进更好的演化理论之请，EV17 研究时间跨度与更大的系统如何改变选择所偏向的一类。世界模型的证明把组内选择与该组条件的失效连在一起；另行构造的双组进程给出了先前选择项相同、界点处选择方向相反的见证。"
+    }
+  ]
+}

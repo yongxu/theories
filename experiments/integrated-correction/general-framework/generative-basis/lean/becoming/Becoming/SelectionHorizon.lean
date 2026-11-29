@@ -12,10 +12,10 @@ import Becoming.OrderNormal
 Selection read on offspring over one generation, within one group, gives a verdict on a kind. This
 module states two ways that verdict is not the kind's alone. On counts, a rule read from the share it
 selects decides, by the direction of its reading and the timing of its readings, whether one kind
-takes all or both keep a share. On the World, a kind selected within its group can bring about, by
-its own draw, the end of the condition its group lives on: the verdict for it at every step before
-that horizon turns against it at the horizon where the condition was the group's own, and every
-group ends where the condition was shared. Ren, 29 November 2026, of the standard theory's reading
+outgrows the other by every factor or both keep a share. On the World, a kind selected within its group can bring about, by
+its own draw, the end of the condition its group lives on: the verdict for it within its group at
+every step before that horizon is followed by the whole's verdict against it at the horizon where
+the holders' condition is their own, and every group ends where the condition is shared. Ren, 29 November 2026, of the standard theory's reading
 of evolution: "it depends on the horizon, and bigger systems one is in."
 
 * **One law: a strict rule held moves the ratio geometrically.** Along `Pace.paced` on
@@ -23,27 +23,27 @@ of evolution: "it depends on the horizon, and bigger systems one is in."
   steps, the losing kind's offspring per parent at most `K`, multiplies the favoured-to-losing ratio
   by at least `((K + 1) / K) ^ G` (`carriers_gain`, `others_gain`; across a stretch without a reading,
   `carriers_gain_in_gap`, `others_gain_in_gap`, by `Pace.paced_stretch`). The bound on the losing
-  kind is needed: strict rules whose ratios tend to one give a convergent product.
-* **Read with the share, one kind takes all.** A strict advantage held from some step on, the losing
+  kind is used; without it the product of the ratios can converge (an example, not proved here).
+* **Read with the share, one kind outgrows the other by every factor.** A strict advantage held from some step on, the losing
   kind's offspring bounded, leaves the carrier count above every fixed multiple of the other from
   some step on (`persistent_advantage_exceeds`). On `RuleCapture`'s threshold reading from a locked
   start, the rule read at or above the half strictly favouring the carriers, carriers present and one
   reading step, this holds exactly when the rule read at the start favours strictly
   (`locked_threshold_exceeds_iff`), and on every schedule where the rule in force at the start
   favours strictly (`locked_strict_start_exceeds`); the lock keeps the share
-  (`RuleCapture.locked_not_below`, `RuleCapture.share_kept_along`). With a neutral lower rule a
-  locked start can stand still.
-* **Read against the share, both kinds keep a share while the readings come in time.** The threshold
+  (`RuleCapture.locked_not_below`, `RuleCapture.share_kept_along`). Otherwise the course does not
+  pass every factor (the converse in `locked_threshold_exceeds_iff`).
+* **Read against the share, both kinds keep a share when the readings come in time.** The threshold
   reading `threshold down up`, `down` favouring the others at or above the half and `up` the carriers
   below it, reads against the share in `RuleCapture`'s sense (`threshold_reads_against`,
-  `strict_threshold_reads_against`). With offspring numbers between one and `K` and a reading in every
-  stretch of `r` steps, each count stays within `(c₀ + o₀) · K ^ (r + 1)` times the other at every
-  step, the rules only weakly against the share (`bounded_gaps_band`); the `+ 1` is the selection at
+  `strict_threshold_reads_against`). With offspring numbers between one and `K`, a reading in every
+  stretch of `r` steps and carriers present at the start, each count stays within the starting
+  total times `K ^ (r + 1)` times the other at every step, the rules only weakly against the share (`bounded_gaps_band`); the `+ 1` is the selection at
   the reading step itself, still by the old rule. With the rules strict, a stretch without a reading,
   long enough for the factor, puts one of its ends outside the band (`long_gap_leaves_band`), so a
   band kept at every step forces bounded gaps (`band_forces_gaps`, `bounded_gaps_of_threshold_band`):
   both kinds keep a share bounded away from zero exactly when the gaps between readings are bounded
-  (`band_iff_bounded_gaps`). A turning that comes too late loses the plurality it was keeping.
+  (`band_iff_bounded_gaps`). A reading later than the factor allows lets the ratio leave that band.
 * **What locating the loss needs.** Where quiet stretches of every length are exhibited, some step
   leaves each band (`witnessed_threshold_gaps_leave_band`). Where every gap bound is only refuted, no
   band holds at every step (`refuted_gap_bounds_refute_band`), and locating a step outside it, for
@@ -59,8 +59,9 @@ of evolution: "it depends on the horizon, and bigger systems one is in."
   child inherits, each leave at least two offspring and take at least `d` while the gate is met, the
   condition given at most `R` a step (`DrawingCourse`), the drawers at least double each step, their
   draw covers the deficit from the first step at which `D₀ · 2 ^ i · d` reaches `R + loss`, and the
-  condition crosses its gate by `crossingBound`. At every step before the first crossing, selection
-  within the drawers' group goes for drawing; from the crossing on, every group depending on the
+  condition crosses its gate by `crossingBound`. Where at each step meeting the gate a group holds
+  every drawer and a holder, each holder leaving fewer offspring than each drawer, selection within
+  it goes for drawing at every step before the first crossing; from the crossing on, every group depending on the
   condition leaves no offspring (`selected_draw_ends`, `DrawingCourse.first_crossing`).
 * **The system one is in decides (World).** At that crossing, where a holding group lives on a
   condition of its own, drawn within its renewal, and a holder is born, the whole selects against
