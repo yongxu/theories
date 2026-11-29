@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T13:03:20+00:00",
+  "reviewed_at_utc": "2026-11-29T15:40:00+00:00",
   "statement": {
     "en": "Where a storage of at least zero, with what is supplied, is on average within what it was with what is drawn, and the draw is within the supply, the storage reaches a threshold with probability at most its starting value over the threshold."
   },
@@ -107,7 +107,7 @@
       "id": "a-network-of-dissipative-parts-is-one-part",
       "relation": "formal-reuse",
       "detail": {
-        "en": "The sure case builds its real-valued scale as that record's ordered scale, Becoming.Kernel.DissipativeOpen.OrderedScale, and closes sublevels with the kernel's neutral_pair_invariant from the same module."
+        "en": "The sure case closes sublevels with that record's neutral_pair_invariant (StochasticDissipativity.sure_sublevel_invariant calls Becoming.Kernel.DissipativeOpen.neutral_pair_invariant), over the real-valued scale that record names as one, OperationalSpace.realOrderedScale."
       }
     }
   ],
@@ -158,6 +158,9 @@
     },
     {
       "en": "29 November 2026: dependency added on a-network-of-dissipative-parts-is-one-part (the kernel's ordered scale the sure case is built on), read from the Lean source; neutral_pair_invariant is in that record's module but not among its declarations, and the Ville laws its proofs call are held by no record, so no edge names them."
+    },
+    {
+      "en": "29 November 2026. The edge to a-network-of-dissipative-parts-is-one-part was retyped: the sure case closes sublevels with that record's neutral_pair_invariant, now among its declarations, and the real scale is that record's one OperationalSpace.realOrderedScale."
     }
   ]
 }

@@ -38,9 +38,10 @@
       ]
     },
     {
-      "en": "Where on every allowed joint step each node draws at most what its image under a permutation of the nodes supplies, the pooled draw is at most the pooled supply. Over every amounts carrier, a kernel scale with interchange and right cancellation, every sublevel of such a network's pooled storage is then closed under its allowed steps.",
-      "zh": "若在每一容许的联合步中，每个节点所汲取的不超过其在节点置换下之像所供给的，则汇总之汲取不超过汇总之供给。在任一量之载体上（它是具四项互换与右消去的内核标度），这样的网的汇总储存的每个下水平集，在其容许之步下封闭。",
+      "en": "Where on every allowed joint step each node draws at most what its image under a permutation of the nodes supplies, the pooled draw is at most the pooled supply. Over every amounts carrier, a kernel scale with interchange and right cancellation, every sublevel of such a network's pooled storage is then closed under its allowed steps. The closure step is the kernel's neutral_pair_invariant: over a right-cancellative scale, where every allowed input draws at most its supply, every storage sublevel is closed under allowed steps.",
+      "zh": "若在每一容许的联合步中，每个节点所汲取的不超过其在节点置换下之像所供给的，则汇总之汲取不超过汇总之供给。在任一量之载体上（它是具四项互换与右消去的内核标度），这样的网的汇总储存的每个下水平集，在其容许之步下封闭。其闭合一步即核心的 neutral_pair_invariant：在可右消去的标度上，若每一许可输入的汲取不超过其供给，则每一储存下水平集在许可步下闭合。",
       "declarations": [
+        "Becoming.Kernel.DissipativeOpen.neutral_pair_invariant",
         "Becoming.Kernel.DissipativeOpen.OrderedScale.sum_map",
         "Becoming.Kernel.DissipativeOpen.OrderedScale.sum_perm",
         "Becoming.Kernel.DissipativeOpen.Network.neutral_of_links",
@@ -93,6 +94,25 @@
         "Becoming.Viability.ScaleTube",
         "Becoming.Viability.iterMap",
         "Becoming.Viability.ScaleTube.certifies_kernel"
+      ]
+    },
+    {
+      "en": "Willems' real-valued components and cyclic networks are cases of this network. Over the reals as a right-cancellative interchange scale (OperationalSpace.realOrderedScale, which Willems.realScale names), a component with storage, supply rate and step relation is a kernel component (RelDissipative.toKernel); its one-step, sublevel and trace bounds under nonpositive supply are calls of the kernel's storage_step_le, neutral_pair_invariant and storage_trace_le, and its sublevel certificate, kernel and run telescope follow from them; and a cyclic network with nonnegative weights is the kernel network of its rescaled nodes (CyclicNetwork.toKernel), whose weighted step inequality is a call of Network.pooled_le.",
+      "zh": "Willems 的实值部分与环形网是此网的情形。以实数为可右消去的互换标度（OperationalSpace.realOrderedScale，Willems.realScale 即其名），具储存、供给率与步关系的部分即核心部分（RelDissipative.toKernel）；其在非正供给下的一步、下水平集与轨迹界，是对核心 storage_step_le、neutral_pair_invariant 与 storage_trace_le 的调用，其下水平集证书、核与运行伸缩和由之而得；权重非负的环形网，即其各节点重标后的核心网（CyclicNetwork.toKernel），其加权一步不等式是对 Network.pooled_le 的调用。",
+      "declarations": [
+        "OperationalSpace.Willems.realScale",
+        "OperationalSpace.Willems.realScale_interchange",
+        "OperationalSpace.Willems.RelDissipative.toKernel",
+        "OperationalSpace.Willems.RelDissipative.storage_step_le_of_nonpos_supply",
+        "OperationalSpace.Willems.RelDissipative.storage_nonincreasing_of_nonpos_supply",
+        "OperationalSpace.Willems.RelDissipative.storage_trace_le_of_nonpos_supply",
+        "OperationalSpace.Willems.RelDissipative.run_dissipation_telescope",
+        "OperationalSpace.Willems.RelDissipative.sublevel_certifies_kernel",
+        "OperationalSpace.Willems.RelDissipative.sublevel_to_viability_certificate",
+        "OperationalSpace.Willems.CyclicNetwork.toKernel",
+        "OperationalSpace.Willems.CyclicNetwork.totalStorage_step_dissipative",
+        "OperationalSpace.realOrderedScale",
+        "OperationalSpace.realOrderedScale_rightCancellative"
       ]
     }
   ],
@@ -218,6 +238,7 @@
         "Becoming.Kernel.DissipativeOpen.cyclic_pair_nonvacuous_witness",
         "Becoming.Kernel.DissipativeOpen.natEqScale",
         "Becoming.Kernel.DissipativeOpen.natWeight",
+        "Becoming.Kernel.DissipativeOpen.neutral_pair_invariant",
         "Becoming.Kernel.DissipativeOpen.pairNetwork",
         "Becoming.Kernel.DissipativeOpen.ring_network_witness",
         "Becoming.Kernel.DissipativeOpen.weightedCoupledPair",
@@ -258,6 +279,31 @@
       "role": "receipt",
       "declarations": [],
       "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean",
+      "role": "proof",
+      "declarations": [
+        "OperationalSpace.Willems.CyclicNetwork.toKernel",
+        "OperationalSpace.Willems.CyclicNetwork.totalStorage_step_dissipative",
+        "OperationalSpace.Willems.RelDissipative.run_dissipation_telescope",
+        "OperationalSpace.Willems.RelDissipative.storage_nonincreasing_of_nonpos_supply",
+        "OperationalSpace.Willems.RelDissipative.storage_step_le_of_nonpos_supply",
+        "OperationalSpace.Willems.RelDissipative.storage_trace_le_of_nonpos_supply",
+        "OperationalSpace.Willems.RelDissipative.sublevel_certifies_kernel",
+        "OperationalSpace.Willems.RelDissipative.sublevel_to_viability_certificate",
+        "OperationalSpace.Willems.RelDissipative.toKernel",
+        "OperationalSpace.Willems.realScale",
+        "OperationalSpace.Willems.realScale_interchange"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/RealScale.lean",
+      "role": "proof",
+      "declarations": [
+        "OperationalSpace.realOrderedScale",
+        "OperationalSpace.realOrderedScale_rightCancellative"
+      ]
     }
   ],
   "proof_bindings": [
@@ -281,12 +327,30 @@
       "sha256_pointer": "/source_sha256/Becoming.Viability",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "sha256_pointer": "/source_sha256/OperationalSpace.WillemsDissipative",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/RealScale.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "sha256_pointer": "/source_sha256/OperationalSpace.RealScale",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
     {
       "en": "29 November 2026: added. The kernel's network law: Interchange, pools over a list and Network with pooled_le and pooled; coupledPair's dissipativity is now its two-node case (coupledPair_le) and weightedCoupledPair the coupled pair of rescaled components; Stock.trace_balance and trace_falls keep their statements and are cases of DiscreteDissipative.trace_paired_le through Balanced.toKernel and FallsBy.toKernel, their inductions removed. In the operational-space package five Willems laws (RelDissipative.storage_step_le_of_nonpos_supply, storage_nonincreasing_of_nonpos_supply, storage_trace_le_of_nonpos_supply, CyclicNetwork.totalStorage_step_dissipative, totalStorage_step_le) are now calls of the kernel's over realScale. The amounts view is declared in Stock.lean because Becoming.Amounts does not import the kernel; Amounts.network_sublevel_closed is the only caller of the three Amounts bridges and has no caller itself. With it the twin definitions were said once: Viability.OrderedScale, natOrderedScale, QuasiDist and ScaleTube are abbreviations of the kernel's and Viability.iterMap is the kernel's, as is Diagonal's unfolding block (record readings-within-what-they-read); five declarations were deleted (Viability.OrderedScale.toKernelScale, QuasiDist.toKernelQuasiDist, iterMap_eq_kernel_iterMap, ScaleTube.toKernelScaleTube, Viability.ScaleTube.tubeSet); seven second proofs are gone (three iterMap laws, four of the unfolding block), and dpi_scale_iter's two transports; no theorem became more general. ScaleTube.toViabilityInvariant, toViabilityCertificate and certifies_kernel keep their source text and now elaborate with Kernel.Enriched.ScaleTube.tubeSet. Twins left: the Frame predicates (AdmissibleMap with id and comp, ContextEq, ContextDominates, ExactSummary, ParamIndependent) and EvaluativeIndependence.Independent, already definitionally the kernel's; OperationalSpace.Willems.realScale against OperationalSpace.realOrderedScale, both kernel ordered scales on ℝ. Undecided.upto_length, earlier a twin, is now a call of Kernel.FiniteCounting.upto_length. Bound to core run 20261129T114252.395821Z.",
       "zh": "2026年11月29日：新增。内核的网之律：Interchange、列表上的汇总，以及 Network 及其 pooled_le 与 pooled；coupledPair 的耗散性现为其两节点之例（coupledPair_le），weightedCoupledPair 为改尺后诸部分的耦合对；Stock.trace_balance 与 trace_falls 陈述不变，经 Balanced.toKernel 与 FallsBy.toKernel 成为 DiscreteDissipative.trace_paired_le 之例，其归纳已删。运算空间包中五条 Willems 之律（RelDissipative.storage_step_le_of_nonpos_supply、storage_nonincreasing_of_nonpos_supply、storage_trace_le_of_nonpos_supply、CyclicNetwork.totalStorage_step_dissipative、totalStorage_step_le）现为内核之律在 realScale 上的调用。量之视角声明于 Stock.lean，因 Becoming.Amounts 不导入内核；Amounts.network_sublevel_closed 是三个量之桥的唯一调用者，其自身无调用者。同时孪生定义只说一次：Viability.OrderedScale、natOrderedScale、QuasiDist 与 ScaleTube 是内核结构的缩写，Viability.iterMap 即内核的，Diagonal 的展开一组亦然（记录 readings-within-what-they-read）；删去五个声明（Viability.OrderedScale.toKernelScale、QuasiDist.toKernelQuasiDist、iterMap_eq_kernel_iterMap、ScaleTube.toKernelScaleTube、Viability.ScaleTube.tubeSet）；七个第二证明已去（三条 iterMap 之律，展开一组中的四条），dpi_scale_iter 的两次转运亦去；无定理变得更一般。ScaleTube.toViabilityInvariant、toViabilityCertificate 与 certifies_kernel 源文不变，现以 Kernel.Enriched.ScaleTube.tubeSet 展开。尚留之孪生：Frame 诸谓词（AdmissibleMap 及其 id 与 comp、ContextEq、ContextDominates、ExactSummary、ParamIndependent）与 EvaluativeIndependence.Independent，在定义上已即内核的；OperationalSpace.Willems.realScale 与 OperationalSpace.realOrderedScale，二者皆为 ℝ 上的内核有序标度。Undecided.upto_length 先前是孪生，现为 Kernel.FiniteCounting.upto_length 的调用。绑定于核心运行 20261129T114252.395821Z。"
+    },
+    {
+      "en": "29 November 2026, second round of row KJ. Declarations added, no statement changed: the neutrality law now names the kernel's neutral_pair_invariant, and a new law states that Willems' real-valued components and cyclic networks are cases of this network, each of its bounds a call of a kernel law (WillemsDissipative.lean). The three real ordered scales (Willems.realScale, StochasticDissipativity.realOrderedScale and OperationalSpace.Base's literal) are now one, OperationalSpace.realOrderedScale in RealScale.lean, with one right-cancellation proof.",
+      "zh": "2026年11月29日，KJ 行第二轮。增列声明，陈述不变：中性律今列核心的 neutral_pair_invariant；新增一律，言 Willems 的实值部分与环形网是此网的情形，其每一界皆为对核心律的调用（WillemsDissipative.lean）。三个实数有序标度（Willems.realScale、StochasticDissipativity.realOrderedScale 与 OperationalSpace.Base 中的字面量）今为一个，即 RealScale.lean 中的 OperationalSpace.realOrderedScale，右消去只证一次。"
     }
   ]
 }

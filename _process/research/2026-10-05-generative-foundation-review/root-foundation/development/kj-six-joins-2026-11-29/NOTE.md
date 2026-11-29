@@ -228,12 +228,47 @@ Integration: none in this lane; the records' sentences on the lock are owed.
 
 **What the reader found.** Nothing is void, and the numbers match an independent simulation. The kept half carried the drain premises without using them; they were removed, which makes the sufficiency law strictly more general and leaves the drain where it does its work, in the obstruction. The `_while` generalizations had no instance where the direction premise matters; two were added in which `Accrues` fails. `crossed_leaves`'s docstring claimed more than the statement (its proof uses the all-silent history; the input-uniform claim is `crossed_drains` under silence before `m`), and the "strictly favours" of the module docstring belongs to the instances only.
 
+## Second round (Ren's word "fix the rest too", 29 November 2026)
+
+Same method as the first round: four Lean lanes went through design, two attacks, freeze, build, an independent read and fixes; the briefs are `BRIEF-r2-*.txt`, the data [r2-design-data.json.txt](r2-design-data.json.txt) and [r2-build-data.json.txt](r2-build-data.json.txt). One core run on the joint tree covers them all, with row RA's five folds: status `passed`, utc `20261129T151032.225585Z`, 483 closure modules, 462 core, every axiom report empty.
+
+- **(a) Composition in depth (join 5).** `Becoming.SealedLaxComposition` (57 declarations, 24 theorems):
+  - A cluster with its own hidden substrate, sealed by `OpenComponent.hide`, is one open lax component of an outer substrate (`OpenSubLaxSim.hide`).
+  - It is closed at depth 2 by `hide_closed_lax_kernel`, a call of `closed_lax_kernel_with`, which is the closing theorem with any floor predicate. `closed_lax_kernel` is now a call of it, and its statement is unchanged.
+  - The sealed contract `InterfaceContract.hide` carries only the inner invariant and caps. With a never-warning inner contract, `hideContract`'s own premises force every hidden cap to 0 (`hide_silent_warn_forces_zero`), so the hidden floor comes from the margin.
+  - Instance `SealedPairWitness`: the outer site stays at 189 or above and the hidden site at 174 or above, under every disturbance.
+  - Contrast: raising the hidden phase weight that the macro does not see, to 30, makes the accumulated condition fail at every radius up to 17. A reachable state then has the hidden site at 167 while the outer site is at 201.
+  - An enumeration outside Lean finds tighter floors (199 and 182), so the theorem applies here and is not needed.
+  - Limits: every level shares one sampling schedule, there are no environment draws on hidden sites, and there is no theorem over depth. The instance has stride 1.
+- **(b) Moduli other than the identity (join 4).**
+  - `WitnessChain.doubleTower` puts two doubling links below the tower, with moduli `d ↦ 2 d` on links 0 and 1. At pushes 4 and depth 4 the accumulated slack is 53 and 100, against 15 and 26 with identity moduli.
+  - `identity_not_modulus`: with the identity as modulus, a reachable state leaves the certified margin 56.
+  - The block of each doubling link is a call of the new lemma `WitnessTwoScale.damp_block`.
+  - The chain's certificate (206, `fours_kernel`) is above the 160 the tower's own kernel gives (`fours_direct`). No single declaration states that comparison.
+- **(c) The last twins (join 3), as hygiene, not a join.**
+  - `Frame.ContextEq`, `ContextDominates`, `ExactSummary` and `ParamIndependent`, and `EvaluativeIndependence.Independent`, are now the kernel's `Kernel.Modal` constants under their old names.
+  - The three real ordered scales are now one, `OperationalSpace.realOrderedScale` in the new `OperationalSpace/RealScale.lean`: `Willems.realScale` and `StochasticDissipativity.realOrderedScale` are abbreviations of it, and `Base`'s literal is gone. Its two right-cancellation proofs are one.
+  - No theorem became more general.
+- **(d) Names brought to their statements.**
+  - The barrier-crossing pillar is now the module `ExponentialBarrierCrossing` with the namespace `BarrierCrossing`, and its `kramers_*` theorems are `crossing_le_exp*`.
+  - `GenuineConcernEmergenceLaw` and `GenuineScaleConcernLaw` are now `ConcernKeptNonSealingEntitiesGrow` and `ScaleConcernKeptNonSealingEntitiesGrow`.
+  - `master_spine_multiscale_transfer` is now `prodProcess_kernel_reserveSafe_transformsViably_of_laxSim`.
+  - The continuous-phase theorems now say threshold, not phase transition. Two love-field bridge items that were tuples of upstream results left the declaration lists.
+  - The Tsirelson and convexity docstrings now say what is proved.
+  - The other `*Law` predicates went to row NP, with the overlap agreed between the two rows.
+- **(e) Authorship labels.** Removed from the comments of the 147 live Lean sources: the core, every periphery package and the shared encounter. The six checks and tests that required the label were changed to match. The spec packages keep their labels: their checker requires them, and they are not live sources.
+- **(f) The test ledger.**
+  - `LR-DISPATCH-1` moved from passed to no-prediction.
+  - 14 rows were added for the eight labs the ledger left out. They were drafted by one AI reader and then checked by two more against the lab folders.
+  - The runtime README no longer calls the adapter sealed and says what changed after the seal.
+  - The love-field and cognitive-flow pages and records now say they replay the Lean witnesses. The scale lab's record now carries its README's correction.
+
 ## What remains open
 
 - Instances that make the unexercised parts do work: a coupled instance with block stride at least 2, which needs a slower substrate and a new Lipschitz lemma family (join 5); an instance and a contrast of `Iteration.iter_iff_gfp` in the core (join 2, with row RA).
 - Depth in coupled composition beyond depth 2 (join 5): `Becoming.SealedLaxComposition` seals a cluster with its own hidden substrate as a component of an outer substrate and closes it at depth 2; one theorem over every depth, a sampling schedule per level and environment draws on hidden sites are not built.
 - An instance where no small interval box closes, so that the N-part law is needed (join 5).
-- The twins left (join 3) and the Frame tier.
+- The names deferred by the second round's (d), which belong to row NP or a later item: `open_careFieldGate_coalition_phase_transition`, `greedy_multi_entity_concern_barrier`, `hard_one_way_downstream_not_entails_wall`, `assortment_phase_flip_witness`, `bistable_hysteresis_irreversibility`, `CoupledThreeLayerCoreLaw`, `ConcernPhaseRegimeBundleLaw`, `GenuineLoveFieldLaw`, `constructive_synthesis_master_theorem`, `l3_introspection_disturbance_vs_commuting_widening`, `love_field_cross_layer_periodic_table`.
 - Outside the Lean: package receipts on the Mathlib side, the records and atlas entries of joins 1, 2, 3 and 6, the kernel page's sentences on what calls what, and the render.
 
 ## Lean and records

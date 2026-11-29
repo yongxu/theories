@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T13:03:20+00:00",
+  "reviewed_at_utc": "2026-11-29T15:40:00+00:00",
   "statement": {
     "en": "A map that keeps the distance between two states within what it was makes the pair a dissipative system, with the distance as storage and zero supply, so states within a bound stay within it. Under coarse-graining, relative entropy stays within its value before, by the variational law."
   },
@@ -114,6 +114,13 @@
       "detail": {
         "en": "The pairs within a bound are stated as a certificate and as lying in the invariance kernel of that record's law, Becoming.Viability.Certificate and Becoming.Viability.Kernel."
       }
+    },
+    {
+      "id": "a-network-of-dissipative-parts-is-one-part",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "A channel acting on a pair of states is that record's dissipative system with zero supply; the distance bound and the certificate are its sublevel laws (RelDissipative.storage_trace_le_of_nonpos_supply, sublevel_to_viability_certificate, sublevel_certifies_kernel and run_dissipation_telescope in WillemsDissipative.lean)."
+      }
     }
   ],
   "related": [],
@@ -175,6 +182,9 @@
     },
     {
       "en": "29 November 2026: dependencies added on free-energy-bounds-surprisal (the divergence its relative-entropy theorems are stated on) and market-protected-continuation (the invariance kernel and certificate its bounded pairs are stated in), read from the Lean sources; the base-norm, Willems and Donsker–Varadhan laws its proofs call are held by no record, so no edge names them."
+    },
+    {
+      "en": "29 November 2026. An edge to a-network-of-dissipative-parts-is-one-part was added: the proofs call that record's Willems sublevel laws, now among its declarations."
     }
   ]
 }
