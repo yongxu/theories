@@ -24,7 +24,7 @@
 
 **整体架构——三层两墙一正交面（将「道理」的四面（理 · 用 · 公 · 道）清晰安置于彼此不混淆的认识论层级）：**
 
-- **第 1 层 — 纯数学双核（`理` · `公` — [形式数学核](theories/becoming/KERNEL.zh.md)（约 35–45 分钟） · [规范地图](theories/becoming/CANONICAL-MAP.zh.md#quick-tour) · [一页](theories/becoming/ONE-PAGE.zh.md)（约 16–20 分钟））：** 跨尺度的适应系统组合理论，建基于最小双核（`Core Kernel I` 的五个锚点文件位于仅依赖 `Init` 的 `16` 模块零公理形式核中。Lean `v4.30.0-rc2` 的完整闭包共 `474` 个模块，其中 `453` 个为核心模块，全闭包共有 `22,829` 条定理声明、`0` 条非空 authored 核心公理；另配 `26` 个隔离外围模块——`24` Mathlib + `2` 非 Mathlib——承载无矩阵 `OperationalSpace` `Core Kernel II`、`UniversalKernel`、`GenerativeViability`、`ScaleIrreducibility`、`OpenOntology`、`ConcernEmergence`（开放本体内生关切涌现）与七支柱 `ConstructiveSynthesis` 建设性综合层），横跨确定性关系（`L1`）、经典概率（`L2`）与非对易算子代数（`L3`），覆盖[622 项已登记结果](RESULTS.md)中的 591 项及 `254` 种动态。单项定理重述既有规律（[已知结果](theories/becoming/chapters/08-METHOD.md#known-results)）；贡献在于将其合入一张无需守护者的可核验公共地图。
+- **第 1 层 — [形式数学核](theories/becoming/KERNEL.zh.md)（`理` · `公`）。** 把过程组合起来，哪些性质仍然成立？这条线索贯穿对不同尺度适应系统的研究。比如，每一步处理都不会让两个状态更容易区分，依次做有限步也不会让它们更容易区分。同一条定理证明，有限经典随机信道和由 Kraus 算子给出的有限维量子信道都满足这个前提。在经典模型中，可区分度用总变差距离衡量，在量子模型中则用迹距离。这些[已知结果](theories/becoming/chapters/08-METHOD.md#known-results)由此连成一张人人都能自行核验的公共地图。[规范地图](theories/becoming/CANONICAL-MAP.zh.md#quick-tour) · [一页](theories/becoming/ONE-PAGE.zh.md)（约 16–20 分钟）。
 - **防火墙 1 — 经验对应边界（[规则 2](AGENTS.md#what-to-work-on) · [`TESTS.zh.md`](TESTS.zh.md)）：** 有限通过日志只能证伪违约或保持未决，永不证成现实系统永恒满足模型前提。我们将反驳与失效边界与证明并陈：指明论题的 36 项冻结检验已跑 33 项（未过 4、混合 18、通过 4、其他 7；未跑 3，见 [`TESTS.zh.md`](TESTS.zh.md)），本地神经压力实验室（[`B1`–`B5`](experiments/neural-alignment-stress-lab/RESULTS.md)）亦在相关漂移、长滞后、高学习率与严重混叠下击穿守卫控制器。
 - **第 2 层 — 经验接触、AI 对齐工程与统一运行时（`用` — [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) · [`tools/daoli.py`](tools/daoli.py)）：** 我们的目标是让超常的*智能（intelligence）*拥有*智慧（wisdom）*的选择结构。我们研究[这样一种对齐：人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的](GOALS.md#generative-alignment)，给出建设性架构出口（开放接口、提交后实时重读、互补证人、未预告挑战、切换后余裕、可撤回交接）与可执行的 `8` 项诊断运行时（[守卫运行时](experiments/guarded-alignment-runtime/README.md)，`-O` 下 `83` 项测试，统一收口于 [`tools/daoli.py`](tools/daoli.py)）。
 - **防火墙 2 — 评价独立性（`ParamIndep` / `not_entails`）：** 纯动力学推不出价值：生灭变化之外没有应当，任何可满足的纯动力学律都不蕴涵无外关切（`not_entails`），使规范承诺与数学定理严格分离。
@@ -33,8 +33,8 @@
 
 | 分层与确立程度 | 范围 | 所在 |
 |---|---|---|
-| **第 1 层（`0` 公理核心）** | 完整闭包的 `474` 个模块共有 `22,829` 条定理声明，其中形式核占 `16` 个模块。反模型展示前提何时不可省略。 | [形式数学核](theories/becoming/KERNEL.zh.md) · [规范地图](theories/becoming/CANONICAL-MAP.zh.md) |
-| **第 1 层（Mathlib 双核与综合层）** | `26` 隔离模块（`24` Mathlib + `2` 非 Mathlib） | [形式数学核](theories/becoming/KERNEL.zh.md) · [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) |
+| **第 1 层（关系基础）** | 五个锚点文件位于仅用 Lean 自带的基础库 `Init` 即可核验的 16 个模块中。完整闭包有 474 个模块（含 453 个核心模块）。Lean `v4.30.0-rc2` 在其中核验了 22,829 条定理声明。受审计的源码声明中，有 0 条依赖公理。 | [形式数学核](theories/becoming/KERNEL.zh.md)（约 36–47 分钟） · [规范地图](theories/becoming/CANONICAL-MAP.zh.md) |
+| **第 1 层（操作模型与构造性结果）** | 26 个隔离包（24 个使用 Mathlib，2 个不使用），包括 `OperationalSpace` 和 `ConstructiveSynthesis`。全项目[登记的 622 项结果](RESULTS.md)中，591 项记为已核验。图集收录了 254 种动态。 | [形式数学核](theories/becoming/KERNEL.zh.md) · [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) |
 | **防火墙 1 与第 2 层（已检，保留失效）** | 指明论题 36 项冻结检验已跑 33 项（未过 4、混合 18、通过 4、其他 7；未跑 3）+ 神经压力实验室 + `83` 项测试运行时 | [检验](TESTS.zh.md) · [压力实验室](experiments/neural-alignment-stress-lab/RESULTS.md) · [`tools/daoli.py`](tools/daoli.py) |
 | **防火墙 2、第 3 层与正交平面** | 生生伦理（`not_entails`）、`1,183` 智慧对照、未决问题、尚待进行的独立人工审读 | [`THEWAY.md`](THEWAY.md) · [开篇](theories/becoming/OPENING.zh.md) · [未决问题](OPEN-QUESTIONS.md) |
 
@@ -44,7 +44,7 @@
 
 | 入口 | 是什么 | 读多久 |
 |---|---|---|
-| [形式数学核](theories/becoming/KERNEL.zh.md) | 纯粹的第 1 层数学技术规范（[英文版](theories/becoming/KERNEL.md)）：`Core Kernel I`、`Core Kernel II`（`OperationalSpace`）、七支柱 `ConstructiveSynthesis` 与两道形式防火墙 | 约 35–45 分钟 |
+| [形式数学核](theories/becoming/KERNEL.zh.md) | 关系怎样组合，经典与量子模型怎样共用同一条定理，以及怎样用这些规律构造策略、检验边界。[英文版](theories/becoming/KERNEL.md) | 约 36–47 分钟 |
 | [规范地图](theories/becoming/CANONICAL-MAP.zh.md) | 跨关系、概率与非对易算子代数三层语义的统一冷读综合（[英文版](theories/becoming/CANONICAL-MAP.md)）：核心问题、五桥见证、智慧与生生、经验边界及仓库总账 | 英文约 22–29 分钟 |
 | [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) | 固定价值对齐的组合式替代架构（[英文版](theories/becoming/ALIGNMENT-FOUNDATION.md)）：八个流水线诊断问题、建设性设计原则、`8` 项[守卫运行时](experiments/guarded-alignment-runtime/README.md)与压力极限 | 专题入口 |
 | [人工审计指南](theories/becoming/HUMAN-AUDIT-GUIDE.zh.md) | 给独立研究者的 1 小时可运行核验路径（[英文版](theories/becoming/HUMAN-AUDIT-GUIDE.md)）：回执审计、单主张追踪、运行时与 `B1`–`B5` 失效 | 约 1 小时审计 |

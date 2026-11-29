@@ -6,7 +6,7 @@
 
 > Start with a familiar expression and follow it to the corresponding theorem. The verified Lean declaration sets the premises, the controlled English and Chinese statements explain the theorem, and the Classical Chinese line is a mnemonic. Each entry also names an observation that would count against the proposed correspondence.
 
-## Dual-Core Minimal Invariants Overview
+## Invariants and firewalls of the formal mathematical kernel
 
 | Slot | Name | Non-Canonical Crest | Controlled Statement | Primary Lean Anchor | Empirical Failure-First Strip |
 |---|---|---|---|---|---|

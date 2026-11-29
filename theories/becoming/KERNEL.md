@@ -1,15 +1,19 @@
-# Formal Mathematical Kernel: Minimal Dual Core & Constructive Synthesis
+# The formal mathematical kernel
+
+<a id="formal-mathematical-kernel-minimal-dual-core--constructive-synthesis"></a>
 
 [Home](../../README.md) · [中文](KERNEL.zh.md) · **Formal Kernel** · [Canonical Map](CANONICAL-MAP.md) · [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [Human Audit Guide](HUMAN-AUDIT-GUIDE.md) · [Tests](../../TESTS.md)
 
-*AI-written specification, 29 November 2026. Allow 35–45 minutes. Toolchain: `leanprover/lean4:v4.30.0-rc2` (pinned Mathlib `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa` for Core Kernel II and the Mathlib pillars of `ConstructiveSynthesis`; pure `Init`-only `0`-axiom base for Core Kernel I and Pillar 3).*
+*AI-written specification, 29 November 2026. Allow 36–46 minutes.*
 
-The two cores connect five constructive packages in one checked row. A quotient that projects paths and lifts them from every representative preserves which macro targets stay reachable after every history (AG EF). In the four-state W3 model this gives a decoder within the reserve budget. The row also uses independent witnesses from a Bell pair and a two-channel reserve plant (ConePlant).
+What survives when we join processes or change scale? Suppose a signal passes through two stages. If neither stage increases the distance between two possible inputs, their composition also has that property. This structural law needs only the transitivity of the ordering used to compare distances. The operational part of the kernel proves when the premise holds. A positive linear channel that preserves normalization cannot increase the base distance between states. For finite probability distributions this gives contraction in total variation distance. For finite-dimensional quantum states passed through a channel given by a finite family of Kraus operators, it gives contraction in trace distance. [Composition proof](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean) · [Channel proof](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean)
 
-| Layer | Lean Package / Entry | Modules | Decls / Thms | Axiom Profile | Mathematical Role |
+The same question arises for reachability. A quotient that projects paths and lifts them from every representative preserves which macro targets stay reachable after every history (AG EF). In the four-state W3 model an observation within the reserve budget gives exact answers to these queries. Five constructive packages join in a single checked row that also uses independent witnesses from a Bell pair and a two-channel reserve plant (ConePlant). [The shared constructive row](#the-shared-constructive-row)
+
+| Part or construction | Lean Package / Entry | Modules | Decls / Thms | Axiom Profile | Mathematical Role |
 |---|---|---:|---:|---|---|
-| **Core Kernel I** | [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) | `5` anchor files (inside `16`-mod `L0-kernel`) | `165` / `116` | **`0` axioms** (`Init`-only) | 10-atom relational modal, dissipative, enriched, diagonal, and finite-counting nucleus (`L0`/`L1`) |
-| **Core Kernel II** | [`OperationalSpace`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `10` | `410` / `268` | Standard `3` (`Classical.choice`, `Quot.sound`, `propext`) | Matrix-free base-norm space, `θ ∈ (0, ∞]` Donsker–Varadhan, Willems cyclic networks, `L2`/`L3` sister models, 4-quadrant Periodic Table |
+| **Structural laws** (Core Kernel I) | [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) | `5` anchor files (inside `16`-mod `L0-kernel`) | `165` / `116` | **`0` axioms** (`Init`-only) | 10-atom relational modal, dissipative, enriched, diagonal, and finite-counting nucleus (`L0`/`L1`) |
+| **Operational mathematics** (Core Kernel II) | [`OperationalSpace`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `10` | `410` / `268` | Standard `3` (`Classical.choice`, `Quot.sound`, `propext`) | Matrix-free base-norm space, `θ ∈ (0, ∞]` Donsker–Varadhan, Willems cyclic networks, `L2`/`L3` sister models, 4-quadrant Periodic Table |
 | **Constructive #25** | [`ConstructiveSynthesis`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean) | `8` (`7` pillars + root) | `587` / `391` | Pillar 3: **`0` axioms** `[]`; others: Standard `3` | Partial-obs synthesis, APS repeated games, reflective clocks & `AG EF`, Ville, Kramers metastability, Wald–Chernoff, non-stationary SGD |
 | **Constructive #21** | [GenerativeViability](../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json) | `8` | `639` / `331` | L1 authored proofs `[]` | Fiberwise worst-case debit and interface upkeep |
 | **Constructive #22** | [ScaleIrreducibility](../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json) | `6` | `165` / `116` | L1 authored proofs `[]` | Exact summaries and finite-error decoders |
@@ -18,11 +22,15 @@ The two cores connect five constructive packages in one checked row. A quotient 
 
 ---
 
-## 1. Minimal Dual-Core Architecture
+<a id="1-minimal-dual-core-architecture"></a>
 
-### 1.1 Core Kernel I — 10-Atom `0`-Axiom Relational & Combinatorial Base (`Becoming.Kernel.*`)
+## 1. How the kernel fits together
 
-Core Kernel I factors ten discrete mathematical primitives across five `Init`-only anchor files (seated inside the `16`-module closed `L0-kernel` layer) with **`0` axioms** (zero `propext`, zero `Classical.choice`, zero `Quot.sound`, zero `sorry`, zero warnings); outside the five nucleus files themselves, they import only `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.GrammarLaws`, and `GenerativeCore`:
+<a id="11-core-kernel-i--10-atom-0-axiom-relational--combinatorial-base-becomingkernel"></a>
+
+### 1.1 Structural laws of relations and composition
+
+The five anchor files in `Becoming.Kernel.*` (Core Kernel I) develop the ten primitives below. Their closed 16-module layer uses Lean’s foundational library `Init` and local definitions. This dependency boundary lets a reader check the relational laws independently of Mathlib. A separate axiom check reports an empty dependency list for the proofs. The anchor files use one another and four local modules, `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.GrammarLaws`, and `GenerativeCore`.
 
 1. **Modal Box & Closure (`Modal.lean`):**
    $$\mathrm{Box}_R(P)(x) :\equiv \forall y,\; R(x, y) \to P(y), \qquad \mathrm{Closed}_R(P) :\equiv \forall x,\; P(x) \to \mathrm{Box}_R(P)(x).$$
@@ -40,9 +48,11 @@ Core Kernel I factors ten discrete mathematical primitives across five `Init`-on
 9. **Lawvere Cartesian Diagonalization & Open Unfolding (`Diagonal.lean`):** `Says`, `gap`, `Moves`, `gap_unsaid`, `fixed_of_complete`, `claims_incomplete`, `complete_iff_alike` (taking explicit inhabitants `a₀ : A`, `b₀ : B`, and `[DecidableEq B]`), and non-closing `Unfolds` (`Unfolds.gap_new`, `Unfolds.gaps_differ`, `Unfolds.never_returns`, constructive witness `unfolding_unfolds`).
 10. **Finite Pigeonhole & Modular Phase-Packing (`FiniteCounting.lean`):** Constructive zero-decidability stock exhaustion (`stock_unheld`, `indexed_stock_unheld`), `card_lower_bound_of_pairwise_sep`, `nat_pigeonhole_bounded`, pinwheel `(2, 3, M)` obstruction (`no_two_three_collision`), and windowed modular collision (`coprime_phase_hits_overlap_from`, `no_disjoint_periodic_two_three`).
 
-### 1.2 Core Kernel II — Operational Base-Norm Space & Unified Periodic Table (`OperationalSpace.*`)
+<a id="12-core-kernel-ii--operational-base-norm-space--unified-periodic-table-operationalspace"></a>
 
-Core Kernel II (`OperationalSpace`) builds an intrinsic, matrix-free operational state-effect geometry directly above `0`-axiom `Becoming.Frame` / `Becoming.Viability`, with **enforced import isolation**: `OperationalSpace.Base` and `OperationalSpace.Classicality` never import `QuantumOperatorLayer` or `UniversalKernel`.
+### 1.2 Operational mathematics of states, measurements, and channels
+
+`OperationalSpace` (Core Kernel II) gives states, measurements, and channels a common mathematical description. Its matrix-free state–effect geometry builds on `Becoming.Frame` and `Becoming.Viability`. The import checks keep `OperationalSpace.Base` and `OperationalSpace.Classicality` independent of `QuantumOperatorLayer` and `UniversalKernel`.
 
 - **Intrinsic Base-Norm & 5-Line Universal DPI (`Base.lean`):** A `BaseNormSpace V` pairs a convex generating cone `Pos` with a positive-nonnegative linear unit functional `unit : V →ₗ[ℝ] ℝ`, defining
   $$\|x\|_{\mathrm{base}} := \inf\{\,\mathrm{unit}(p) + \mathrm{unit}(q) \mid p, q \in \mathrm{Pos},\; x = p - q\,\}, \qquad d_{\mathrm{base}}(x, y) := \tfrac{1}{2}\|x - y\|_{\mathrm{base}},$$
@@ -68,7 +78,9 @@ Core Kernel II (`OperationalSpace`) builds an intrinsic, matrix-free operational
 
 ---
 
-## 2. Dual-Core Module Reference
+<a id="2-dual-core-module-reference"></a>
+
+## 2. Kernel module reference
 
 | Module | Decls / Thms | Axioms | Key Theorems & Exact Hypotheses | Sharp Walls / Scope Caveats |
 |---|---:|---:|---|---|
@@ -116,11 +128,11 @@ United in [`ConstructiveSynthesis.constructive_synthesis_master_theorem`](../../
 
 ### The shared constructive row
 
-Package #26’s `ConcernEmergence.PeriodicTable` module proves the row separately from its master theorem `concern_emergence_periodic_table`. `UniversalKernel.Base` imports `OperationalSpace.Base`. Core II’s Donsker–Varadhan module consumes `GenerativeViability.Core`, and #21’s continuous bridge consumes that Donsker–Varadhan module. Assembling the row above these modules preserves the import order.
+Package #26’s `ConcernEmergence.PeriodicTable` module proves the row separately from its master theorem `concern_emergence_periodic_table`. `UniversalKernel.Base` imports `OperationalSpace.Base`. The Donsker–Varadhan module in `OperationalSpace` consumes `GenerativeViability.Core`, and #21’s continuous bridge consumes that Donsker–Varadhan module. Assembling the row above these modules preserves the import order.
 
 `ConcernEmergence.PeriodicTable.openFuture_condensation_iff` lifts and projects paths for each action under `MicroConstant`. It transports Pillar 3's AG EF in both directions for families of macro targets pulled back along condensation. With floor 1 and reserve 5, the W3 joint debit and upkeep force every affordable observation to distinguish exactly the three harm blocks. The harm-aware partition attains the budget. The reserve test distinguishes FF from FT. By inspection of their closed two-state orbit, each reaches the same states, so their open-future queries agree. For example, the closed step preserves the first bit, so the target “first bit true” stays reachable precisely from states with that bit set. Modal fiber factorization and the zero-tolerance indicator theorem then give a real decoder for every such open-future query.
 
-`ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds` checks all five fields of Core II's `PeriodicDomainRow`. W3 supplies the open-future equivalence, its affordable decoder, and the diagonal identity equating trace distance of its projected transition rows with macro total variation. The evaluative firewall takes a W3 open future as its satisfied premise. A separate Bell pair agrees on the local and basis readouts yet rules out decoding the XX margin with error below 1. For each finite horizon, the reserve plant supplies two traces that agree through that horizon and differ on the eternal premise. [Lean proof](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/PeriodicTable.lean)
+`ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds` checks all five fields of `OperationalSpace.PeriodicTable.PeriodicDomainRow`. W3 supplies the open-future equivalence, its affordable decoder, and the diagonal identity equating trace distance of its projected transition rows with macro total variation. The evaluative firewall takes a W3 open future as its satisfied premise. A separate Bell pair agrees on the local and basis readouts yet rules out decoding the XX margin with error below 1. For each finite horizon, the reserve plant supplies two traces that agree through that horizon and differ on the eternal premise. [Lean proof](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/PeriodicTable.lean)
 
 ### Coordinated handoffs, measurement error and continuous flows
 
@@ -131,7 +143,7 @@ Package #26’s `ConcernEmergence.PeriodicTable` module proves the row separatel
 
 ## 4. Two Formal Firewalls
 
-Every theorem in Core Kernel I, Core Kernel II, and `ConstructiveSynthesis` holds strictly conditional on its stated formal premises and sits behind two machine-checked epistemic boundaries:
+The theorems of the formal kernel and its constructive packages hold under their stated premises. Two results delimit what follows from those proofs.
 
 1. **Firewall 1 — Empirical Correspondence (Rule 2: Finite Passing Traces Never Certify Eternal Premises):**
    - [`Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean): for every finite horizon `T`, `drainMax`, and upstream stream parameter, there exist two cone-plant trajectories `trGood` and `trBad` identical on `0..T` (so every sound monitor over upstream or port observations returns identical undecided `.u` verdicts through `T`) where `trGood` satisfies `conePlantPremise` eternally while `trBad` violates the premise after `T`; paired with spatial fiber splits invisible to all upstream monitors.
@@ -145,6 +157,8 @@ Every theorem in Core Kernel I, Core Kernel II, and `ConstructiveSynthesis` hold
 ---
 
 ## 5. Independent Verification & Separate Non-Mathematical Strata
+
+The checked toolchain is `leanprover/lean4:v4.30.0-rc2`. The operational package and the Mathlib pillars of `ConstructiveSynthesis` use Mathlib revision `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`. The structural layer and Pillar 3 use only `Init` and local modules, with empty axiom reports.
 
 The Core Kernel I checker (`becoming/check_becoming.py`) uses explicit guards that stay active under Python optimization (zero bare `assert` statements). Core Kernel II, ConstructiveSynthesis and their promoted tamper suites also run with `-O`. The checks below verify theorem signatures, axiom use, import boundaries and dependencies between proofs. Run them from the repository root.
 

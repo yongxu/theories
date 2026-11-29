@@ -6597,7 +6597,7 @@
       ]
     },
     "theories/becoming/KERNEL.md": {
-      "title": "Formal Mathematical Kernel: Minimal Dual Core & Constructive Synthesis",
+      "title": "The formal mathematical kernel",
       "local_links": [
         "README.md",
         "TESTS.md",
@@ -6645,7 +6645,7 @@
       ]
     },
     "theories/becoming/KERNEL.zh.md": {
-      "title": "形式数学最小核：最小双核与建设性综合层",
+      "title": "形式数学核",
       "local_links": [
         "README.zh.md",
         "TESTS.zh.md",

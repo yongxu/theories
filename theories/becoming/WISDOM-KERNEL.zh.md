@@ -8,7 +8,7 @@
 
 ## 三阶两墙一平面
 
-- **一阶（纯数学双核 + 形式综合层）：** `Core I`（`5` 锚定文件于 `16` 模块 0 公理 `Init` `L0-kernel`）+ `Core II`（`OperationalSpace`，由独立 `UniversalKernel` 向下引用）+ `ConstructiveSynthesis`（七大形式综合支柱）。
+- **一阶（形式数学核与建设性综合）** `L0-kernel` 的 16 个模块含 5 个关系律锚点文件，仅用 `Init` 即可核验，公理依赖为空。核内的 `OperationalSpace` 给出操作模型共用的定律，供 `UniversalKernel` 引用。七组构造见 `ConstructiveSynthesis`。
 - **防火墙 1（规则 2）：** 定理只对满足前提者成立；有限通过前缀永不证成现实系统永恒满足前提，全部败绩原样保留。
 - **二阶（经验检验与对齐工程）：** 统一运行时 `tools/daoli.py`（`83` 项 `-O` 单测）、压力测试失败墙与 `TESTS.zh.md` 经验检验。
 - **防火墙 2（`not_entails`）：** 任何不读评价参数、在同动力学 `d` 可满足且容许反参数 `v₀` 的纯动力学定律，皆不蕴含全参数评价目标。

@@ -130,7 +130,7 @@ A map that hides its own broken predictions is propaganda, not wisdom. Alongside
 
 | If you want to... | Start here |
 |---|---|
-| **Read the pure Stratum-1 mathematical specification (Dual Core + 7 Constructive Pillars + 2 Firewalls)** | [Formal Kernel](KERNEL.md) ([中文](KERNEL.zh.md)) |
+| **Explore how the formal kernel connects relational laws to operational models, then follow the seven constructive pillars and two firewalls** | [Formal Kernel](KERNEL.md) ([中文](KERNEL.zh.md)) |
 | **See all 12 core invariants mapped across traditions, science & AI** | [The 12-Invariant Rosetta Map](DAOLI-ROSETTA.md) ([中文](DAOLI-ROSETTA.zh.md)) |
 | **Check a real AI loop, institution, or classical reading against exact rational bounds** | [`tools/daoli.py`](../../tools/daoli.py) · [Guarded Alignment Runtime](../../experiments/guarded-alignment-runtime/README.md) (`python3 -B -O tools/daoli.py diagnose all --verify-lean`) |
 | **Inspect the 0-axiom closed-loop coordination proof & 1,960-episode benchmark** | [`experiments/shared-grammar-coordination/`](../../experiments/shared-grammar-coordination/README.md) |
