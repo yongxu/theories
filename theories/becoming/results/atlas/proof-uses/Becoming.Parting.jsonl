@@ -28,7 +28,7 @@
 {"name": "Becoming.Parting.live_succ_iff", "uses": ["Becoming.Parting.anyOf_of_mem", "Becoming.Parting.anyOf_true", "Becoming.bool_and_true", "Becoming.bool_of_and_true"]}
 {"name": "Becoming.Parting.mem_keepIf", "uses": ["Becoming.mem_cons_cases"]}
 {"name": "Becoming.Parting.not_parting_of_right", "uses": ["Becoming.Parting.not_right_on_both"]}
-{"name": "Becoming.Parting.not_right_on_both", "uses": ["Becoming.Learning.prefix_congr"]}
+{"name": "Becoming.Parting.not_right_on_both", "uses": ["Becoming.Kernel.Modal.merged_reads_alike", "Becoming.Learning.prefix_congr"]}
 {"name": "Becoming.Parting.path_of_continues", "uses": []}
 {"name": "Becoming.Parting.rest_earliest_runs", "uses": ["Becoming.Identification.rest_earliest", "Becoming.Law.realized_within", "Becoming.Learning.prefix_congr", "Becoming.Parting.unparted_of_determined"]}
 {"name": "Becoming.Parting.run_in_candidates", "uses": ["Becoming.Parting.anyOf_of_mem", "Becoming.Parting.mem_keepIf", "Becoming.Run.step", "Becoming.bool_and_true"]}

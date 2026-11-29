@@ -72,7 +72,7 @@ Identification (Rothenberg 1971, Econometrica 39) in its Bayesian form (Poirier 
 - **formal-reuse**: [conditioning-by-restriction](conditioning-by-restriction.md). posterior_le_iff, posterior_single, evidence, mass_single, mass_mono, mass_congr and whole_restrict: shares given a record in a generative model.
 - related, not a proved adapter: [expected-free-energy-and-its-terms](expected-free-energy-and-its-terms.md). Expected free energy and its terms: over the reals, read only through the lumping the likelihood makes; seeking by it with natural weights is among this law's policies (an instance), and where the agent's model is the core's, its posterior is the core's share given the course (givenCourse_eq_coursePosterior).
 
-**Used by:** [expected-free-energy-and-its-terms](expected-free-energy-and-its-terms.md)
+**Used by:** [expected-free-energy-and-its-terms](expected-free-energy-and-its-terms.md) · [support-and-posterior-concentration](support-and-posterior-concentration.md)
 
 <a id="sources--来源"></a>
 ### Sources

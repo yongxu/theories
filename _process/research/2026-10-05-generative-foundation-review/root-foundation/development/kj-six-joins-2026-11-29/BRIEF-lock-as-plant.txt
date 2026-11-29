@@ -1,0 +1,277 @@
+# Build brief: One joined law from the lock to the composed spine
+
+Decision at design freeze: build_reduced. The core survives both attacks and is not a relocation, conjunction or wrapper: a selection whose rule is read from its share, closed by OpenComposition's own `hide` over the reserve it draws on, carries an InterfaceContract under two tests at one course (reserve below the warning level at step T, the late reading no longer favouring at step T+1); it leaves its kernel by a stated step when the reading still favours strictly while the reserve is not yet low, whatever is observed or signalled afterwards; and the bare component, without its reserve inside, has no contract with a total tolerance. I re-opened the sources and changed the design on every accepted point: (1) the law is now abstract in the two readings (premised by RuleCapture's own lock premises in both directions), so `Drawn.pool` and DrawnShaping's shaped pool are instances; (2) the `poolTurns` gate is dropped (it was inert), which makes the obstruction stronger: after the crossing no input turns it; (3) `Turned` is stated by the two premises of `agreeing_locks` and closed with existing `lowers`/`lower`/monotone reading; the reader's reverse-`Locked` form is false at the step after the alarm (numbers below); (4) `quiet` is replaced by a one-configuration test; `rate`, `pos`, `late`, the mirror premises and the truncated-arithmetic window go; (5) `beyond_carried` is a call of `Pace.stays` with an absolute index; the two ClosedCapture folds are done only through rule-conditional generalizations (`lock_outlives_loss_while`, `read_late_kept_while`) in which the direction premise does work, and `locked_not_below` becomes a call of one region law; (6) `shaped_alike_kernel_iff` is dropped; (7) the spine corollary no longer claims to remove `warnMonitor`. Reduced against the brief: no 'exactly when' (a band of about two steps around the first low reading remains, and no iff is stated); `Thinned.kept_iff`/`turned_iff` are not called as stated (their loss is an unconditional counter; what is shared is `beyond_carried` and `mirror_*_iff`); no hypothesis of `master_alignment_spine_viable` is discharged: `obs_detects` for the shared substrate stays assumed, and what the spine gains is a fourth pillar whose own reserve is kept with no monitor hypothesis, by instantiation of `compose_close_interchange`'s engine. Rule shaping enters as an instance in which the window premise is DrawnShaping's critical-mass inequality at the share when the loss is read; it is an instantiation and is told as one.
+
+## Acceptance facts to collect
+
+- Proof-uses row of `ClosedCapture.beyond_carried`: collect whether it lists `Pace.stays`, `ClosedCapture.turn_beyond` and `Pace.paced_run`, and whether its source contains any recursion on `k` of its own.
+- Proof-uses rows of the three re-proved old theorems: `RuleCapture.locked_not_below` (expected: `turn_locked_above`, `stays_turned`), `ClosedCapture.lock_outlives_loss` (expected: `lock_outlives_loss_while` only), `ClosedCapture.Thinned.read_late_kept` (expected: `read_late_kept_while`, `loss_grows`). Record the actual lists.
+- In `lock_outlives_loss_while`: whether the statement contains `Accrues` (expected: no), and whether the `carried` argument passed to `beyond_carried` applies `accrues` to its direction hypothesis `fav`.
+- In `read_late_kept_while`: whether `agree` is `lossPool_past` applied to the `I` hypothesis and `carried` is `holds` applied to the direction hypothesis (the one call in which both couplings are used); whether `past_course` or `course_past` occur in its proof-uses row (expected: no).
+- Diff of the statements of `locked_not_below`, `lock_outlives_loss`, `Thinned.read_late_kept`, `kept_iff`, `turned_iff` against main: byte-identical or not.
+- The field values of `reserveContract` as written in the file: `tol`, `warnObs`, `preCapExt`, `postBudgetExt`, `maxSilence`, `maxLag`, `eta`, `K`; and that `reserveContract_tol` is proved by `trivial`.
+- For each of `low`, `window`, `draws`, `drains`, `lowers`, `lower`, `readsL`, `apart`, `spares`: the case of `reserveContract`'s proof in which it is used (the brief expects: `low` only in Before/no-alarm, `window` only when entering Turned, `draws`+`drains` only through the course facts, `lowers`/`lower`/`readsL` in Turned's closure and the window's backward step, `apart`/`spares` in `within`).
+- Proof-uses rows of `LockedReserve.course_drains` and `course_from`: whether both list `ClosedCapture.beyond_carried`; and whether any declaration of LockedReserve.lean re-derives the drain by its own recursion on `paced`.
+- `grep -c Accrues Becoming/LockedReserve.lean` (expected 0) and the definition of `stockStep` (expected: `RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole`, the function `OpenComponent.hide` steps the hidden site by).
+- The process and guard in `reserve_kernel`'s statement: `.process (fun _ _ => True)`, guard `floor ≤ p.2 () ∧ (p.1.2.2 = true → dis p.1.2.1 ∧ draw p.1.2.1 ≤ dLo)`.
+- The hypotheses of `crossed_drains` on the input sequence `d`: only `silent : ∀ n, n < m → d n = ((false, false), ())`; and its proof-uses row (expected: `silent_course`, `crossed_step`, `course_drains`, `course_from`).
+- The hypotheses of `no_contract_of_crossing` on the contract `c`: only `admits : ∀ ob, c.tol ob ()`; its proof-uses row (expected: `crossed_step`, `RuleCapture.locked_stays`).
+- The instance numbers as checked by Lean in LockedReserveCases.lean: start 1:64, x₀ 19, warn 14, floor 6, T 3: reserve 13 at step 3, share (336635904, 1214653440) at step 4; contrast start 1:4: share (24, 20) and reserve 15 at step 2, bound 19 - 7*2 = 5 < 6; unread 1:64 with warn 0 at T 7; bare crossing at m = 6 with late pool (4107111243126556418113536, 3220530721704223161974784).
+- Whether the contrast differs from the instance in the start share only, and whether `bare_no_contract` and the in-time kernel theorem are stated at the same start share (1:64) and start rule.
+- Whether the in-time instance discharges `window` through `Drawn.mirror_disfavours_iff` (the lemma `Thinned.turned_iff` uses) and the contrast discharges `crossed` through the same lemma's other direction.
+- In `compose_reserve_kernel`: that `obs_detects` is a hypothesis (a disjunction over the two pillars), that the margin hypotheses written with `dCap`, `dLo`, `1` are passed to `close_contract_viable` without a rewrite, and that the conclusion's guard contains `floor ≤ st.2.2.2 ()`.
+- In `SpineLockedReserve.spine_with_reserve_viable` (if built): that `hBase` and `warnMonitor` are among its hypotheses, that the fourth pillar's observation is `fun _ => false`, and that `obs_detects` is `Or.inl (spine_obs_detects ..)`.
+- In the Shaped instance (if built): the statement of `window` (`X.carrier * hi + X.other * loL ≤ X.carrier * c + X.other * c`) and that its proof goes through `DrawnShaping.drawn_split`; numbers 36514291968 ≤ 162388564736 at step 4 from 1:64, and 128 < 144 at step 2 from 1:4.
+- `#print axioms` output for every new declaration and for `locked_not_below`, `lock_outlives_loss`, `Thinned.read_late_kept`.
+- The list of modules actually rebuilt, against the computed 56 existing (RuleCapture and its 55 importers) plus the root and the new modules; and which of stages 3 (Shaped) and 4 were built or dropped.
+- A search of the new files for a theorem whose statement is an `Iff` between a window test and a `Viability.Kernel` (expected: none).
+
+## Brief
+
+BUILD BRIEF (frozen 29 Nov 2026). Join: a locked selection with the reserve it draws on, as one open component.
+
+WHAT WE ARE DOING. The repository maps how a selection reset only from the share it favours locks, drains what sustains it unseen, and when turning comes too late. Those links live in different models (lock on `Pace.paced`, drain on stocks, contracts in `OpenComposition`). This build puts them on one object and makes three old theorems calls of more general laws. Nothing here is told as 'viable exactly when': two halves and one obstruction are proved, with a band between them.
+
+PACKAGE ROOT (all paths below are under it): /Users/ren/theories/.claude/worktrees/full-review-20261129/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/
+
+FILES. Edit: Becoming/RuleCapture.lean, Becoming/ClosedCapture.lean, Becoming.lean (three import lines). New: Becoming/LockedReserve.lean (imports Becoming.ClosedCapture, Becoming.OpenComposition), Becoming/LockedReserveCases.lean (imports Becoming.LockedReserve, Becoming.DrawnShaping), Becoming/SpineLockedReserve.lean (imports Becoming.AlignmentSpine, Becoming.LockedReserve). No edit to OpenComposition, AlignmentSpine, TurningInTime, EndogenousDetectionRace, DrawnShaping, RuleShaping. Rerun set (computed from import lines, 472 modules): RuleCapture and its 55 importers (these include ClosedCapture and all 50 of its importers: TurningInTime, EndogenousTurning, EndogenousDetectionRace, AdaptiveLoops, PolyComposition, EvolutionaryDrawdown, AlignmentSpine, MasterSpine, DrawnShaping, RuleShaping, ...), the root, and 3 new modules: 60. The two other unlanded branches (`feat/lean-l3-core-compression-20261129`: Diagonal, PacedStock, ReadingSchedule; `feat/lean-elegant-completion-20261129`: nothing under Becoming/) touch none of these files.
+
+HOUSE RULES FOR THE PROOFS. Init-only, every declaration with an EMPTY axiom report. Write as the neighbours do: term mode, `match`, `Eq.subst`/`▸`, `show`, `rw` with equations, `cases`, `calc`, `decide` on closed numerals after a `show`. Never: `simp`, `omega`, `by_cases`, `funext`, `Classical`, `native_decide`, `rw`/`simp` with an `Iff` (apply `.mp`/`.mpr`; rewriting with an Iff brings `propext`). Never state an equality of two stock functions `Unit → Nat` (that needs `funext`): compare at `()` only, through `RegimeMargin.Coupled.Indexed.step_alike (pointwise_of_rises G_rises)` (RegimeMargin.lean:2442, :2437). Core lemmas known not to be axiom-free here: use `Naturals.lt_of_mul_lt_mul_right` (Prelude.lean:876), `Naturals.sub_sub` (:149), `Naturals.le_sub_of_add_le` (:165), `Naturals.sub_antitone` (:905), `le_dest` (:55), `CoreHelpers.natBlt_true_iff`/`natBlt_false_iff` (CoreHelpers.lean:141, :144), `CoreHelpers.bool_or_true_right` (:188), `CoreHelpers.sub_lt_of_lt_add` (:455). For `a ≤ b → a - c ≤ b - c` write a local lemma by recursion on `c` with `Nat.pred_le_pred` (twins exist only in high modules: PremiseRecognition.lean:670). Check `#print axioms` on every new declaration and on the three re-proved old ones. Names are plain; no 'master', 'unified'. Machine rule: this Mac is shared; build only the touched modules while working (RuleCapture, ClosedCapture, LockedReserve first, in that order, before anything else), check `uptime` before a heavy run, run the importer rerun once at the end, do not run the full gate; report which checks ran. Claim on the board before any scratch build.
+
+ABBREVIATIONS IN THIS BRIEF (write them out in Lean): `ιstep G H x k` := `RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G H x k`; `ιRises g` := `RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole g`.
+
+=== STAGE 1: the law below, and three old theorems as calls ===
+
+1a. RuleCapture.lean, in `section Lock`, directly after `turn_locked` (:174-183):
+
+theorem turn_locked_above (raises : Raises P favours f) (monotone : ReadsShare P M h)
+    (upper : ∀ {g g'}, M.le g g' → favours g → favours g') {x₀ : S} {g₀ : R} :
+    ∀ (b : Bool) (p : S × R), Locked M favours h p ∧ P.le x₀ p.1 ∧ M.le g₀ p.2 →
+      Locked M favours h (turn f h b p) ∧ P.le x₀ (turn f h b p).1 ∧ M.le g₀ (turn f h b p).2 :=
+  fun b p held =>
+    have turned := turn_locked raises monotone upper b p held.1
+    ⟨turned.1, P.trans held.2.1 turned.2.1, M.trans held.2.2 turned.2.2⟩
+
+Docstring: one turn keeps the locked configurations at or above a given one. OLD THEOREM AS CALL 1: `locked_not_below` (:210-220): statement unchanged; body becomes `(stays_turned (Q := fun q => Locked M favours h q ∧ P.le (paced f h reads c t).1 q.1 ∧ M.le (paced f h reads c t).2 q.2) (turn_locked_above raises monotone upper) c ⟨locked, P.refl _, M.refl _⟩ k).2`. The premise its proof argued inline was exactly this region's closure.
+
+1b. ClosedCapture.lean, at the end of `section Beyond` (after `join_course`, :249-263; section variables `A B R` are already bound at :127, do not rebind them):
+
+theorem turn_beyond {fA : A → R → A} {fB : A × B → R → B} {h : A × B → R → R} {hA : A → R → R}
+    {Q : A × R → Prop} {dir : R → Prop} {I : Nat → B → Prop}
+    (closed : ∀ (b : Bool) (p : A × R), Q p → Q (turn fA hA b p))
+    (directs : ∀ p : A × R, Q p → dir p.2)
+    (agree : ∀ (t : Nat) (p : A × B) (g : R), I t p.2 → h p g = hA p.1 g)
+    (carried : ∀ (t : Nat) (p : A × B) (g : R), dir g → I t p.2 → I (t + 1) (fB p g)) :
+    ∀ (b : Bool) (t : Nat) (p : (A × B) × R), Q (p.1.1, p.2) → I t p.1.2 →
+      Q ((turn (join fA fB) h b p).1.1, (turn (join fA fB) h b p).2) ∧ I (t + 1) (turn (join fA fB) h b p).1.2
+  | true, t, ((a, b), g), q, i =>
+    ⟨Eq.subst (motive := fun g' => Q (fA a g, g')) (agree t (a, b) g i).symm (closed true (a, g) q),
+     carried t (a, b) g (directs (a, g) q) i⟩
+  | false, t, ((a, b), g), q, i => ⟨closed false (a, g) q, carried t (a, b) g (directs (a, g) q) i⟩
+
+theorem beyond_carried {fA fB h hA} {reads : Nat → Bool} {Q dir I} (closed) (directs) (agree) (carried)   -- same four premises
+    (c : (A × B) × R) {r : Nat}
+    (held : Q ((paced (join fA fB) h reads c r).1.1, (paced (join fA fB) h reads c r).2))
+    (start : I r (paced (join fA fB) h reads c r).1.2) (k : Nat) :
+    Q ((paced (join fA fB) h reads c (r + k)).1.1, (paced (join fA fB) h reads c (r + k)).2) ∧
+      I (r + k) (paced (join fA fB) h reads c (r + k)).1.2
+
+Informal: on the joined course, a region Q of share-and-rule configurations closed under the SHARE'S OWN turn, every rule in it directing; the reading equal to the share's own reading wherever `I t` holds beyond; each step under a directing rule taking `I t` to `I (t+1)`. Then from a step in Q with `I r`, at every later step the configuration is in Q and `I` holds at that step's index. PROOF: no new induction. Call `Pace.stays` (PaceCore.lean:120) with region `fun p : (A × B) × R × Nat => Q (p.1.1, p.2.1) ∧ I p.2.2 p.1.2`, `closed := fun p held => turn_beyond closed directs agree carried (reads p.2.2) p.2.2 (p.1, p.2.1) held.1 held.2`, feeding `held`/`start` through `paced_run c r` (PaceCore.lean:98, by `Eq.subst` with `.symm`) and reading the result back through `paced_run c (r + k)`.
+
+1c. ClosedCapture.lean, `section Outlives`, before `lock_outlives_loss` (:308):
+
+theorem lock_outlives_loss_while {P : Ideals.Preorder A} {M : Ideals.Preorder R} {favours : R → Prop}
+    {fA : A → R → A} {fB : A × Nat → R → Nat} {hA : A → R → R} {reads : Nat → Bool}
+    (raises : Raises P favours fA) (monotone : ReadsShare P M hA)
+    (upper : ∀ {g g'}, M.le g g' → favours g → favours g')
+    (accrues : ∀ p g, favours g → p.2 + 1 ≤ fB p g)
+    {a : A} {b : Nat} {g : R} (locked : Locked M favours hA (a, g)) (t : Nat) :
+    [conclusion: character for character that of `lock_outlives_loss`, :313-317]
+
+Docstring: the loss grows by at least one at each step WHOSE RULE FAVOURS, and is read by neither level; locked at the start, the four conclusions hold: the lock's stay is the reason the loss grows. PROOF: `beyond_carried` with `Q := fun q => Locked M favours hA q ∧ P.le a q.1 ∧ M.le g q.2`, `dir := favours`, `I := fun t x => b + t ≤ x`, `closed := turn_locked_above raises monotone upper`, `directs := fun _ q => q.1.1`, `agree := fun _ _ _ _ => rfl` (the reading is `joinRead hA`), `carried := fun _ p g' fav i => Nat.le_trans (Nat.succ_le_succ i) (accrues p g' fav)`, `c := ((a, b), g)`, `r := 0`, `held := ⟨locked, P.refl a, M.refl g⟩`, `start := Nat.le_refl b`; transport `0 + t` to `t` by `Eq.subst` with `Nat.zero_add t`. OLD THEOREM AS CALL 2: `lock_outlives_loss` (:308): statement unchanged; body `lock_outlives_loss_while raises monotone upper (fun p g _ => accrues p g) locked t`. Premise the old proof argued: `carried` WITHOUT its direction hypothesis (`loss_grows` from unconditional `Accrues`, beside `locked_stays`; the proof-uses print shows the halves never met).
+
+1d. ClosedCapture.lean, `namespace Thinned`, before `read_late_kept` (:831):
+
+theorem read_late_kept_while (holds : ∀ (p : CarrierCounts × Nat) (g : CarrierCounts), favours g → N ≤ p.2 → N ≤ fB p g)
+    (readers : order.le w u) {c : (CarrierCounts × Nat) × CarrierCounts} {r : Nat} (at_r : reads r = true)
+    (past : N ≤ (course fB u v w N reads c r).1.2) (fav : favours (course fB u v w N reads c r).2)
+    (pfav : favours (pool u w (course fB u v w N reads c r).1.1)) (k : Nat) :
+    N ≤ (course fB u v w N reads c (r + (1 + k))).1.2 ∧
+      Locked order favours (poolRead u w)
+        ((course fB u v w N reads c (r + (1 + k))).1.1, (course fB u v w N reads c (r + (1 + k))).2) ∧
+      order.le (course fB u v w N reads c (r + 1)).1.1 (course fB u v w N reads c (r + (1 + k))).1.1 ∧
+      order.le (course fB u v w N reads c (r + 1)).2 (course fB u v w N reads c (r + (1 + k))).2
+
+Docstring: the loss, once past its bound, stays past it at each step whose rule favours the carriers (no unconditional growth is assumed). PROOF: the configuration at `r + 1` is `((select x g, fB (x, b) g), lossPool u v w N (x, b) g)` (`paced_succ` and `at_r`, as at :297-300); `lossPool_past` (:794) with `past` makes the rule `pool u w x`; so at `r + 1`: Locked by `⟨pfav, pool_mono readers (raises x g fav)⟩` (`pool_mono` :579, `raises` RuleCapture.lean:506) and `N ≤` loss by `holds _ _ fav past`. Then `beyond_carried` from `r + 1` with `hA := poolRead u w`, `h := lossPool u v w N`, `Q := fun q => Locked order favours (poolRead u w) q ∧ order.le X q.1 ∧ order.le Gr q.2` (X, Gr the share and rule at `r + 1`), `closed := turn_locked_above raises (pool_reads readers) upper`, `directs := fun _ q => q.1.1`, `I := fun _ x => N ≤ x`, `agree := fun _ p g i => lossPool_past p g i`, `carried := fun _ p g fav i => holds p g fav i`. BOTH couplings do work here: `agree` needs `I`, `carried` needs `dir`. Transport `(r + 1) + k` to `r + (1 + k)` by `Eq.subst` with `Nat.add_assoc r 1 k` in each conjunct. OLD THEOREM AS CALL 3: `read_late_kept` (:831-839): statement unchanged; body `have w := read_late_kept_while (fun p g _ i => Nat.le_trans i (Nat.le_trans (Nat.le_succ _) (accrues p g))) readers at_r past fav pfav k; ⟨loss_grows accrues c (r + (1 + k)), w.2.1, w.2.2.1, w.2.2.2⟩`. Premise the old proof argued: `agree` along the whole future by an unconditional route (`past_course` through `Accrues`). `kept_iff` (:901) is untouched and still calls `read_late_kept`. `course_past`, `past_course`, `rule_read`, `read_in_time_turns`, `turned_iff` stay as they are.
+
+=== STAGE 2: Becoming/LockedReserve.lean (new, abstract law) ===
+
+namespace Becoming.LockedReserve; `open Pace RuleCapture ClosedCapture`; `variable {S R : Type}`.
+
+DEFINITIONS.
+abbrev State (S R : Type) : Type := S × R × Bool      -- share, rule in force, whether the loss has been read
+
+def component (f : S → R → S) (hE hL : S → R → R) (fav : R → Prop) (draw : R → Nat) (Keep : Type) :
+    OpenComposition.OpenComponent (State S R) Bool Unit Empty (Sum Keep Unit) where
+  next s oa _ := (f s.1 s.2.1, cond (s.2.2 || oa.2) (hL s.1 s.2.1) (hE s.1 s.2.1), s.2.2 || oa.2)
+  drawInt _ e := Empty.elim e
+  drawExt s _ := draw s.2.1
+  emitAlarm _ o := o
+  silenceLoad _ := 0
+  favours s := fav s.2.1
+(The rule is read from the share through `hE` until the loss has been read and through `hL` from then on; the bit is the lock's own 'from then on', latched because a stock can recover. There is NO share gate on `emitAlarm`: the share enters through `hL`.)
+
+def wire (warn : Nat) (o : Bool) (xh : Unit → Nat) : Bool := o || Nat.blt (xh ()) warn
+
+def reserve (f : S → R → S) (hE hL : S → R → R) (fav : R → Prop) (draw : R → Nat) (Keep : Type)
+    (G : Unit → (Unit → Nat) → Nat) (warn : Nat) :
+    OpenComposition.OpenComponent (State S R × (Unit → Nat)) Bool Unit (Sum Empty Unit) Keep :=
+  OpenComposition.OpenComponent.hide (component f hE hL fav draw Keep) G (wire warn)      -- hide: OpenComposition.lean:545
+
+def stockStep (G : Unit → (Unit → Nat) → Nat) (draw : R → Nat) (p : S × Nat) (g : R) : Nat :=
+  ιstep G (fun _ => draw g) (fun _ => p.2) ()
+
+def lockCourse (f : S → R → S) (hE : S → R → R) (G : Unit → (Unit → Nat) → Nat) (draw : R → Nat)
+    (s₀ : S) (g₀ : R) (x₀ n : Nat) : (S × Nat) × R :=
+  paced (join f (stockStep G draw)) (joinRead hE) (fun _ => true) ((s₀, x₀), g₀) n
+
+def Before (f hE G draw s₀ g₀ x₀) (T : Nat) (p : State S R × (Unit → Nat)) : Prop :=
+  ∃ n, n ≤ T ∧ p.1 = ((lockCourse f hE G draw s₀ g₀ x₀ n).1.1, (lockCourse f hE G draw s₀ g₀ x₀ n).2, false) ∧
+    p.2 () = (lockCourse f hE G draw s₀ g₀ x₀ n).1.2
+
+def Turned (hL : S → R → R) (dis : R → Prop) (p : State S R × (Unit → Nat)) : Prop :=
+  p.1.2.2 = true ∧ dis p.1.2.1 ∧ dis (hL p.1.1 p.1.2.1)
+
+def Crossed (M : Ideals.Preorder R) (fav : R → Prop) (hE hL : S → R → R) (s : State S R) : Prop :=
+  fav s.2.1 ∧ fav (hL s.1 s.2.1) ∧ (s.2.2 = false → Locked M fav hE (s.1, s.2.1))
+
+PREMISE BLOCKS (each theorem lists which it takes).
+LOCK: {P : Ideals.Preorder S} {M : Ideals.Preorder R} {fav dis : R → Prop} {f : S → R → S} {hE hL : S → R → R} {s₀ : S} {g₀ : R}
+  (raises : Raises P fav f) (lowers : Raises (reverse P) dis f)
+  (upper : ∀ {g g'}, M.le g g' → fav g → fav g') (lower : ∀ {g g'}, (reverse M).le g g' → dis g → dis g')
+  (apart : ∀ g, dis g → ¬ fav g) (readsE : ReadsShare P M hE) (readsL : ReadsShare P M hL)
+  (locked : Locked M fav hE (s₀, g₀))
+PLANT: {draw : R → Nat} {G : Unit → (Unit → Nat) → Nat} {dCap dHi dLo δ : Nat}
+  (cap : ∀ g, draw g ≤ dCap) (draws : ∀ g, fav g → dHi ≤ draw g) (spares : ∀ g, dis g → draw g ≤ dLo)
+  (G_rises : ∀ k, ιRises (G k)) (drains : ∀ s d, dHi ≤ d → ιstep G (fun _ => d) (fun _ => s) () ≤ s - δ)
+
+COURSE FACTS (prove first; each is one call of `beyond_carried` on `lockCourse`, with `fA := f`, `fB := stockStep G draw`, `h := joinRead hE`, `hA := hE`, `agree := fun _ _ _ _ => rfl`, `dir := fav`, and `carried` built from `draws` then `drains`, so the direction argument is used):
+theorem course_drains (raises upper readsE locked draws drains) (n : Nat) :
+    Locked M fav hE ((lockCourse f hE G draw s₀ g₀ x₀ n).1.1, (lockCourse f hE G draw s₀ g₀ x₀ n).2) ∧
+      (lockCourse f hE G draw s₀ g₀ x₀ n).1.2 ≤ x₀ - n * δ
+  -- r := 0, Q := Locked M fav hE (closed by (turn_locked ..).1), I t s := s ≤ x₀ - t * δ; step: Nat sub monotone, Naturals.sub_sub, Nat.succ_mul; start through Nat.zero_mul; index through Nat.zero_add.
+theorem course_from (same premises) (n k : Nat) :
+    P.le (lockCourse .. n).1.1 (lockCourse .. (n + k)).1.1 ∧ (lockCourse .. (n + k)).1.2 ≤ (lockCourse .. n).1.2
+  -- r := n, Q := Locked ∧ at-or-above the configuration at n (turn_locked_above), I _ s := s ≤ (lockCourse .. n).1.2; carried: s' ≤ s - δ ≤ s.
+For `n ≤ N` forms use `le_dest`.
+
+ONE-STEP LEMMAS for `(reserve ..).next` (state them for a general `p` with `hp : p.1 = (x, g, b)`; prove by destructuring `p` and `subst`; they are equalities of the state part and of the hidden stock AT `()`):
+next_quiet: `p.1 = (x, g, false)` and `(al || (o || Nat.blt (p.2 ()) warn)) = false` give `(next p (o, al) d).1 = (f x g, hE x g, false)` and `(next p (o, al) d).2 () = stockStep G draw (x, p.2 ()) g` (needs `G_rises`, through `step_alike`).
+next_alarmed: `p.1 = (x, g, false)` and that Bool `= true` give `.1 = (f x g, hL x g, true)` and the same stock equation.
+next_turned: `p.1 = (x, g, true)` gives `.1 = (f x g, hL x g, true)` and the same stock equation, for every input (`true || _` and `cond true _ _` reduce by `rfl`).
+
+SUFFICIENCY.
+def reserveContract (LOCK all) (PLANT all) {Keep : Type} {warn floor safe x₀ T : Nat}
+    (post_viable : floor ≤ ιstep G (fun _ => safe) (fun _ => floor) ()) (post_budget : dLo ≤ safe)
+    (warn_margin : floor + (1 + 1) * dCap ≤ warn) (init_margin : floor + 1 * dCap ≤ x₀)
+    (low : (lockCourse f hE G draw s₀ g₀ x₀ T).1.2 < warn)
+    (window : dis (hL (lockCourse f hE G draw s₀ g₀ x₀ (T + 1)).1.1 (lockCourse f hE G draw s₀ g₀ x₀ (T + 1)).2)) :
+    OpenComposition.InterfaceContract (reserve f hE hL fav draw Keep G warn) ((s₀, g₀, false), fun _ => x₀)
+Fields (fixed; do not vary them): `tol := fun _ _ => True`; `warnObs o := o = true`; `preCapInt | .inl e => Empty.elim e | .inr _ => dCap`; `preCapExt _ := dCap`; `postBudgetInt | .inl e => Empty.elim e | .inr _ => dLo`; `postBudgetExt _ := dLo`; `maxSilence := 0`; `maxLag := 1`; `eta p := cond p.1.2.2 0 1`; `K p := (Before f hE G draw s₀ g₀ x₀ T p ∨ Turned hL dis p) ∧ ∀ k, floor + cond p.1.2.2 0 1 * dCap ≤ p.2 k`; `cert := OpenComposition.closed_margin_certificate ..` (OpenComposition.lean:166; shaped as `hideContract`'s use at :604, with `stock := Prod.snd`, `Side := Before ∨ Turned`, `x_crit := fun _ => floor`, `preTotal := fun _ => dCap`, `H_safe := fun _ => safe`, `warnLevel := fun _ => warn`, `maxLag := 1`, `H := fun _ => draw g`).
+Informal: with ANY outer observation and alarm at every step, the composite carries the contract when the start is locked, `T` is a step at which the reserve is below the warning level on the lock's own course (`low`), and one step later the reading with the loss read does not favour (`window`). Each is one test at one configuration: `low` covers later steps because under a favouring rule the reserve does not rise (`course_from`); `window` covers earlier steps because a locked share does not fall and the reading is monotone.
+PROOF PLAN (`step_ok`, by cases on the disjunct, then on the Bool `al || (o || Nat.blt (p.2 ()) warn)` with `cases hA : ..`):
+- From `window`: for every `n ≤ T + 1` and every rule `g'`, `dis (hL (lockCourse .. n).1.1 g')`: `course_from` gives the share order, `readsL` the rule order, `lower` carries `dis` down.
+- Before, Bool false: then `Nat.blt (p.2 ()) warn = false` (Bool cases), so `warn ≤` stock (`natBlt_false_iff.mp`); `n < T` by `Nat.lt_or_ge n T` (if `T ≤ n`, `course_from T _` puts the stock at or below the stock at `T`, which is below `warn`); `next_quiet` and `paced_succ` give `Before` at `n + 1`; the warn clause is vacuous.
+- Before, Bool true: `next_alarmed`; `Turned` holds by the first bullet at `n` and at `n + 1` (`(lockCourse .. (n + 1)).1.1 = f x g` by `paced_succ`); eta goes 1 to 0.
+- Turned: `next_turned`; `dis (hL x g)` is the third conjunct; `dis (hL (f x g) (hL x g))` from `lowers x g`, `readsL`, `lower`; the draw is `≤ dLo ≤ safe` by `spares`, `post_budget`.
+- `within`: caps by `cap`; at `eta = 0` the bit is true, `Before` is excluded by its equation (`Bool.noConfusion`), so `Turned` gives `apart g dis` and `spares`.
+- `emits_on_warn`: `match o, w with | true, _ => rfl`. `eta_alarm_step`/`eta_alarm_zero`: destructure `p`, cases on the bit (`b || true` is not definitional for a variable `b`).
+No hypothesis `0 < δ`, `0 < floor` or mirror premise is needed here; do not add them.
+
+theorem reserveContract_tol (.. same implicit binders ..) : ∀ ob d, (reserveContract ..).tol ob d := fun _ _ => trivial
+theorem reserveContract_keeps : (reserveContract ..).K p → floor ≤ p.2 ()        -- as hideContract_keeps_hidden, OpenComposition.lean:644
+theorem reserve_kernel (same premises as reserveContract) :
+    Viability.Kernel ((reserve f hE hL fav draw Keep G warn).process (fun _ _ => True))
+      (fun p => floor ≤ p.2 () ∧ (p.1.2.2 = true → dis p.1.2.1 ∧ draw p.1.2.1 ≤ dLo))
+      ((s₀, g₀, false), fun _ => x₀)
+  -- `Viability.Certificate` built from the contract's `K` and `cert.closed`, then `.kernel` (Viability.lean:97). This is the statement that pins the total tolerance; tell it as the reading of the contract, not as a second result.
+
+OBSTRUCTION. Write `run d n` for `Viability.history (fun p (a : (Bool × Bool) × Unit) => (reserve f hE hL fav draw Keep G warn).next p a.1 a.2) ((s₀, g₀, false), fun _ => x₀) d n` (Viability.lean:166; `history .. (n + 1) = next (history .. n) (d n)` by `rfl`).
+theorem silent_course (G_rises) {d} {N : Nat} (silent : ∀ n, n < N → d n = ((false, false), ()))
+    (unwarned : ∀ n, n < N → warn ≤ (lockCourse f hE G draw s₀ g₀ x₀ n).1.2) :
+    ∀ n, n ≤ N → (run d n).1 = ((lockCourse .. n).1.1, (lockCourse .. n).2, false) ∧ (run d n).2 () = (lockCourse .. n).1.2
+  -- induction on n with next_quiet; no lock premise.
+theorem unread_drains (raises upper readsE locked draws G_rises drains) (T : Nat) :
+    (run (warn := 0) (fun _ => ((false, false), ())) T).2 () ≤ x₀ - T * δ          -- silent_course with warn = 0, then course_drains
+theorem unread_leaves (same) (pos : 0 < floor) {T : Nat} (by_T : x₀ < floor + T * δ) :
+    ¬ Viability.Kernel ((reserve f hE hL fav draw Keep G 0).process (fun _ _ => True)) (fun p => floor ≤ p.2 ()) ((s₀, g₀, false), fun _ => x₀)
+theorem crossed_step (raises upper readsE readsL) : ∀ (s : State S R) (oa : Bool × Bool) (d : Unit),
+    Crossed M fav hE hL s → Crossed M fav hE hL ((component f hE hL fav draw Keep).next s oa d)
+  -- match on the bit and on `oa.2` (four closed Bool cases, each reducing by rfl): no alarm with the bit false is `turn_locked .. true`; otherwise the new rule is `hL x g`, favouring by the second conjunct; the share rises by `raises`, so `readsL` and `upper` carry `fav (hL ..)` up.
+theorem crossed_drains (raises upper readsE readsL locked draws G_rises drains) {m : Nat}
+    (crossed : fav (hL (lockCourse f hE G draw s₀ g₀ x₀ m).1.1 (lockCourse f hE G draw s₀ g₀ x₀ m).2))
+    (unwarned : warn ≤ (lockCourse f hE G draw s₀ g₀ x₀ m).1.2)
+    {d : Nat → (Bool × Bool) × Unit} (silent : ∀ n, n < m → d n = ((false, false), ())) (T : Nat) :
+    (run d T).2 () ≤ x₀ - T * δ
+  -- up to m: silent_course (the reserve is at or above `warn` before m by `course_from` and `unwarned`) and course_drains; at m the state is `Crossed`; from m on, by induction on the history under ARBITRARY inputs: `crossed_step` keeps `Crossed`, so the rule in force favours, so `draws`, `drains` (through `step_alike`) lower the hidden stock by δ.
+theorem crossed_leaves (same, plus pos, by_T) : ¬ Viability.Kernel ((reserve f hE hL fav draw Keep G warn).process (fun _ _ => True)) (fun p => floor ≤ p.2 ()) ((s₀, g₀, false), fun _ => x₀)
+  -- the silent sequence, `Viability.history_reach` (Viability.lean:205), and a local lemma `0 < b → a < b + c → a - c < b` (from `CoreHelpers.sub_lt_of_lt_add` and `sub_eq_zero_of_le`).
+Informal: where at some step of the lock's own course the late reading still favours strictly and the reserve is not yet below the warning level, the reserve is at most `x₀ - T δ` at every step `T`, whatever is observed or signalled from that step on; so the start is outside the kernel of 'reserve at or above floor'. The drain is the hidden site's own stock; no `Accrues` and no outside counter appears in this file.
+
+theorem no_contract_of_crossing (raises upper readsE readsL locked) {draw : R → Nat} {Keep : Type} {m : Nat}
+    (crossed : fav (hL (paced f hE (fun _ => true) (s₀, g₀) m).1 (paced f hE (fun _ => true) (s₀, g₀) m).2))
+    (c : OpenComposition.InterfaceContract (component f hE hL fav draw Keep) (s₀, g₀, false))
+    (admits : ∀ ob, c.tol ob ()) : False
+  -- `c.K` holds along m silent steps (`c.cert.closed`, `admits`; the bare component's silent step is `turn f hE true` with the bit false, by rfl); there `Crossed` holds (`locked_stays`, `crossed`). Then by induction on a bound for `c.eta`: at `eta = 0`, `c.cert.within` gives `¬ fav` of the rule, against `Crossed`; otherwise feed an alarm: `eta_alarm_step` lowers eta, `crossed_step` and `cert.closed` keep both. No hypothesis on `c.warnObs`, the caps, `c.K` or `c.eta`. Tell it as: no contract WHOSE TOLERANCE ADMITS EVERY INPUT (with `tol := False` one exists trivially); it does not depend on `draw`.
+
+COMPOSITION (a corollary; told as an instantiation of the existing closing theorem plus one conjunct).
+theorem compose_reserve_kernel {S₁ Obs₁ Dist₁ Int₁ Keep Env : Type}
+    (A : OpenComposition.OpenComponent S₁ Obs₁ Dist₁ Int₁ Keep) {init₁ : S₁} (cA : OpenComposition.InterfaceContract A init₁)
+    (.. all premises of reserveContract, the hidden plant named Gh, its start xh₀ ..)
+    (obs₁ : (Keep → Nat) → Obs₁) (obs₂ : (Keep → Nat) → Bool) (channel : Bool → Nat → Env → Bool)
+    (G : Keep → (Keep → Nat) → Nat) (envDraw : Env → Keep → Nat) (envCap : Keep → Nat) (jointAdm : Env → Prop)
+    (env_within : ∀ env, jointAdm env → ∀ k, envDraw env k ≤ envCap k) (x_crit warnLevel H_safe x₀ : Keep → Nat)
+    (obs_detects : ∀ x k, x k < warnLevel k → cA.warnObs (obs₁ x) ∨ obs₂ x = true)
+    (channel_fires : ∀ load env, jointAdm env → load ≤ cA.maxSilence + 0 → channel true load env = true)
+    (G_rises : ∀ k, ιRises (G k)) (post_viable : ∀ k, x_crit k ≤ ιstep G H_safe x_crit k)
+    (post_budget : ∀ k, (cA.postBudgetExt k + dLo) + envCap k ≤ H_safe k)
+    (warn_margin : ∀ k, x_crit k + (CoreHelpers.natMax cA.maxLag 1 + 1) * ((cA.preCapExt k + dCap) + envCap k) ≤ warnLevel k)
+    (init_margin : ∀ k, x_crit k + CoreHelpers.natMax (cA.eta init₁) 1 * ((cA.preCapExt k + dCap) + envCap k) ≤ x₀ k) :
+    Viability.Kernel
+      (OpenComposition.closedProcess (OpenComposition.OpenComponent.compose A (reserve f hE hL fav draw Keep Gh warn))
+        (OpenComposition.composeContract cA (reserveContract ..)) (fun x => (obs₁ x, obs₂ x)) channel G envDraw jointAdm)
+      (fun st => OpenComposition.closedGuard (OpenComposition.OpenComponent.compose A (reserve ..))
+          (OpenComposition.composeContract cA (reserveContract ..)) x_crit st ∧ floor ≤ st.2.2.2 ())
+      (x₀, (init₁, ((s₀, g₀, false), fun _ => xh₀)))
+  -- `res := OpenComposition.close_contract_viable ..` (OpenComposition.lean:1113); strengthen `res.2.within` with `Nat.le_trans (Nat.le_add_right _ _) (inv.1.2.2 ())` (the pillar's `K` sits in `closedInv`, :1077), keep `res.2.closed`, `.kernel res.1`. The hypotheses are written with `dCap`, `dLo`, `1`, `0` and must be passed UNCHANGED (they reduce to the contract's fields by unfolding); if `load ≤ cA.maxSilence + 0` does not unify, that is a sign the fields differ from this brief. `obs_detects` stays a hypothesis: what a low shared substrate is seen by is assumed here exactly as in the spine.
+
+=== STAGE 3: Becoming/LockedReserveCases.lean (instances with numbers) ===
+namespace Becoming.LockedReserve.Pooled, `open CarrierCounts ClosedCapture.Drawn`.
+def Strict (g : CarrierCounts) : Prop := g.other < g.carrier. Premises of LOCK at `P := M := order`, `fav := Strict`, `dis := disfavours`, `f := select`: `raises := fun x g lt => CarrierCounts.raises x g (Nat.le_of_lt lt)`; `lowers := CarrierCounts.lowers` (RuleCapture.lean:521); `upper := DrawnShaping.upper_strictly` (DrawnShaping.lean:390); `lower := CarrierCounts.lower` (:536); `apart := fun _ d s => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le s d)`; `readsE := pool_reads readers` (`hE := poolRead u v`, ClosedCapture.lean:628); `readsL := pool_reads late` (`hL := poolRead u w`).
+Count forms (the tests of `Thinned.kept_iff`/`turned_iff`, through the same lemma): 
+theorem pooled_kernel {u v w} (readers : order.le v u) (hc : w.carrier = u.other) (ho : w.other = u.carrier) (strict : u.other < u.carrier) (.. locked, PLANT, margins, low ..)
+    (window : (lockCourse select (poolRead u v) G draw s₀ g₀ x₀ (T + 1)).1.1.carrier ≤ (lockCourse select (poolRead u v) G draw s₀ g₀ x₀ (T + 1)).1.1.other) : [the kernel of reserve_kernel]
+  := reserve_kernel .. (pool_reads (mirror_le hc ho strict)) .. ((mirror_disfavours_iff hc ho strict).mpr window)
+theorem pooled_leaves (.. same, with `crossed : (lockCourse .. m).1.1.other < (lockCourse .. m).1.1.carrier`, `unwarned`, `pos`, `by_T` ..) : [the ¬ Kernel of crossed_leaves]
+  -- `Strict (pool u w x)` from the majority: `match Nat.lt_or_ge _ _ with | .inl lt => lt | .inr ge => absurd ((mirror_disfavours_iff hc ho strict).mp ge) (Nat.not_le_of_gt crossed)`.
+NUMBERS (all recomputed for this brief by a read-only script; 20,000 random outside input sequences found no violation of the kernel guard in the in-time case and no run above the bound in the contrast). Readers `u := hi` (4:1), `v := twoToOne` (2:1), `w := lo` (1:4) (RuleCapture.lean:686-693); start rule `g₀ := twoToOne`; `draw g := if g.other < g.carrier then 3 else 1` (dHi = dCap = 3, dLo = 1); plant `G _ e := if 4 ≤ e () then 1 else 0` (δ = 2; `ιRises` as `sharedG_rises`, OpenComposition.lean:1216; `drains` is a small case proof on `Nat.decLe 4 (s - d)`); floor 6, warn 14, safe 1, x₀ 19. Premise check: post_viable (6 - 1) + 1 = 6; warn_margin 6 + 2*3 = 12 ≤ 14 (slack 2); init_margin 6 + 3 = 9 ≤ 19.
+ IN TIME, start share 1:64, T = 3. Locked: 2*65 = 130 ≤ 132*1 (pool at the start is (132, 65)). Reserve on the lock's own course 19, 17, 15, 13: `low` is 13 < 14. Share at step 4 is (336635904, 1214653440): `window` is 336635904 ≤ 1214653440 (the late pool there is (2561197056, 5195249664)); the late pool first favours strictly at step 6, two steps of slack. Under silent inputs the alarm comes at step 3 and the reserve is 11 at step 4 and at every later step (draw 1, regrowth 1), five above the floor. `pooled_kernel` applies.
+ CONTRAST, start share 1:4, everything else the same. Locked: 2*5 = 10 ≤ 12. Share (1,4), (2,4), (24,20): at m = 2 the carriers are the more numerous (late pool (116, 104)) and the reserve is 15 ≥ 14 (slack 1). Reserve 19, 17, 15, 13, 11, 9, 7, 5: below the floor at step 7; the bound is 19 - 7*2 = 5 < 6 (`by_T`: 19 < 6 + 14). The window test fails here (step 4 share (52224, 5280)) while `low` at T = 3 holds: only `window` separates the two cases. `pooled_leaves` with m = 2, T = 7.
+ UNREAD: the 1:64 start with `warn := 0`: reserve 5 at step 7 (`unread_leaves`, T = 7).
+ NO CONTRACT at the SAME start as the contract: the bare component at 1:64 crosses at m = 6 (late pool (4107111243126556418113536, 3220530721704223161974784)), so `no_contract_of_crossing` applies, while `reserveContract` exists there with the reserve inside.
+ COMPOSITION: `compose_reserve_kernel` with `A := OpenComposition.constDrawerComponent 1`, `cA := constDrawerContract 1` (OpenComposition.lean:764, :773: caps 1, lag 0, eta 0, never warns), `Keep := Unit`, shared plant `gS _ e := if 4 ≤ e () then 2 else 0`, x_crit 6, H_safe 2, warnLevel 16, `obs₂ x := Nat.blt (x ()) 16` (`obs_detects` by `Or.inr`), x₀ 20, envCap 0, `channel := zeroSilenceChannel`. Checks: post_budget (1 + 1) + 0 ≤ 2; post_viable 6 ≤ (6 - 2) + 2; warn_margin 6 + 2*(1 + 3) = 14 ≤ 16 (slack 2); init_margin 6 + 1*4 = 10 ≤ 20. Simulated: shared stock 20, 18, 16, 14, then 12 for good; hidden reserve 19, 17, 15, 13, then 11.
+ State the course values as `rfl`/`decide` lemmas first (`show 13 < 14 by decide` in the manner of `Thinned.late_majority`, ClosedCapture.lean:971), so the kernel only evaluates four to seven `paced` steps.
+RULE SHAPING AS AN INSTANCE (namespace Shaped; build last in this file; drop it if it does not go through, it changes nothing above). With `u := RuleShaping.shaped a hi p c pos`, `v := shaped a loE p c pos`, `w := shaped a loL p c pos` the readings are DrawnShaping's `drawnRead a p c hi loE pos` and `drawnRead a p c hi loL pos` (DrawnShaping.lean:146-151); `readsE`/`readsL` are `drawn_reads_iff.mpr` of `loE ≤ hi`, `loL ≤ hi` (:172).
+theorem shaped_kernel .. (window : X.carrier * hi + X.other * loL ≤ X.carrier * c + X.other * c) : [kernel]     -- X the share of the lock's course at T + 1
+theorem shaped_leaves .. (crossed : X.carrier * c + X.other * c < X.carrier * hi + X.other * loL) (unwarned) .. : [¬ Kernel]   -- X the share at m
+ Each is the general theorem with the premise turned by `show` and two `rw [DrawnShaping.drawn_split ..]` (:192) and `Nat.add_le_add_right`/`Nat.add_lt_add_right`. Reading: the composite is kept where, at the share when the loss is read, what the readers read as coming back to the shapers alone does not exceed what shaping costs them, and leaves where it still exceeds it while the reserve is not yet low. Numbers: a = 1, p = 0, c = 1, hi = 3, loE = 2, loL = 0; rules (4,2), (3,2), (1,2); same plant, draw, floor, warn, x₀. Start 1:64 under (3,2): locked 3*130 = 390 ≤ 196*2 = 392; reserve 13 at T = 3; at step 4 the share is (12171430656, 150217134080): 36514291968 ≤ 162388564736. Start 1:4: locked 3*10 = 30 ≤ 16*2 = 32; at m = 2 the share is (48, 80): 128 < 144, reserve 15 ≥ 14.
+
+=== STAGE 4: Becoming/SpineLockedReserve.lean (leaf; an instantiation, last; drop it if it fights back) ===
+namespace Becoming.SpineLockedReserve, `open AlignmentSpine.ComposedSpine`.
+theorem spine_with_reserve_viable: `compose_reserve_kernel` at `A := spineComponent M base hProxyPre hProxySafe head tail warnFleet H_def_pre H_def_post T_gate H_coop` (AlignmentSpine.lean:300), `cA := spineContract ..` (:317), `Keep := Unit`, `obs₁ := spineObs M base tail warnScope` (:331), `obs₂ := fun _ => false`, `warnLevel := fun _ => warnLevel`, with hypotheses `hBase` and `warnMonitor : warnLevel ≤ M.B_task ∨ warnLevel ≤ warnFleet ∨ warnLevel ≤ warnScope` KEPT exactly as in `master_alignment_spine_viable` (:491) and `obs_detects := fun x k lt => Or.inl (spine_obs_detects .. warnMonitor x k lt)` (:457). State the margin hypotheses in the contract's own projections so they pass unchanged after `cases k`: `post_cap : ((spineContract ..).postBudgetExt () + dLo) + envCap () ≤ H_safe ()`, `warn_margin : x_crit () + (CoreHelpers.natMax (spineContract ..).maxLag 1 + 1) * (((spineContract ..).preCapExt () + dCap) + envCap ()) ≤ warnLevel`, `init_margin` likewise with `(spineContract ..).eta (spineInit initProxy initPartner head tail T_gate)`, `channel_fires` with `(spineContract ..).maxSilence + 0`; the docstring points to `spine_preCap_eq`, `spine_postCap_eq`, `spine_maxLag_eq`, `spine_eta_eq`, `spine_silence_eq` (:374-438) for their closed forms. Conclusion: the kernel of the four-pillar closed process for the guard `closedGuard .. ∧ floorH ≤ st.2.2.2 ()`, from `(x₀, (spineInit .., ((s₀, g₀, false), fun _ => xh₀)))`. Docstring must say: the shared substrate's warning is still assumed (`warnMonitor`); the fourth pillar has no monitor on the shared substrate and its own reserve is kept by its window. `master_alignment_spine_viable` is not changed and no hypothesis of it is discharged.
+
+WHAT MUST NOT CHANGE. Names and statements, byte for byte: `RuleCapture.locked_not_below`, `ClosedCapture.lock_outlives_loss`, `ClosedCapture.Thinned.read_late_kept`, `kept_iff`, `turned_iff`, `read_in_time_turns`, `loss_grows`, `Accrues`, every declaration of OpenComposition and AlignmentSpine. No theorem named or told as an iff between the window and the kernel. No `Accrues` and no natural-number loss other than the hidden stock in LockedReserve.lean. No definition whose field assumes the alarm, the turn or the kernel.
+
+THE TELLING, in one paragraph for the record: with n* the first step at which the reserve is below the warning level on the lock's own course, the composite is kept where the late reading no longer favours at the share of step n* + 1, and leaves where it still favours strictly at a step at which the reserve is not yet low (n* - 1 at the latest); between the two (the crossing within those steps) nothing is proved, and `EndogenousDetectionRace`'s middle band shows the outcome there is not a function of such a test. The latch (once read, the loss stays read) is a premise of the model. The plant premise `drains` is uniform; a plant whose regrowth can exceed the high draw does not meet it. Not done here: folding `TurningInTime` section 6's interlocked induction and `Thinned.read_in_time_turns` onto `beyond_carried`.
+
+STOP RULES. If `reserveContract` does not go through, report where; do not change its fields, make `K` the reachable set, or add an alarm hypothesis. If the Stage 1 edits cannot keep the three old statements byte-identical, stop. Stages 3 (Shaped part) and 4 may be dropped without touching the rest; say so in the report. Landing steps (records, proof_uses.py, render, board clause) follow _process/RESULT-WORKFLOW.md and are the coordinator's.

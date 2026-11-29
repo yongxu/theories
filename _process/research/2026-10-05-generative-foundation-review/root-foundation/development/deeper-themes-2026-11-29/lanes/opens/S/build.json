@@ -1,0 +1,63 @@
+{
+  "tree": "/Users/ren/theories/tmp/deeper-themes-2026-11-29/opens/S/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-f6682bab92e5f004",
+  "modules": 75,
+  "ran": [
+    "Becoming.RecordExtension",
+    "BecomingRecordExtensionAxiomAudit",
+    "Becoming.WideningRecord",
+    "BecomingWideningRecordAxiomAudit",
+    "Becoming.WideningComparisonRecord",
+    "BecomingWideningComparisonRecordAxiomAudit",
+    "Becoming.WideningOrder",
+    "BecomingWideningOrderAxiomAudit",
+    "Becoming.WideningOrderCases",
+    "BecomingWideningOrderCasesAxiomAudit"
+  ],
+  "reused": 71,
+  "unclean": [],
+  "audits": {
+    "Becoming.BoundedAdmissions": {
+      "theorems": 1,
+      "declarations": 2,
+      "with_axioms": {}
+    },
+    "Becoming.RecordExtension": {
+      "theorems": 2,
+      "declarations": 2,
+      "with_axioms": {}
+    },
+    "Becoming.WideningComparisonRecord": {
+      "theorems": 1,
+      "declarations": 2,
+      "with_axioms": {}
+    },
+    "Becoming.WideningOrder": {
+      "theorems": 5,
+      "declarations": 8,
+      "with_axioms": {}
+    },
+    "Becoming.WideningOrderCases": {
+      "theorems": 5,
+      "declarations": 7,
+      "with_axioms": {}
+    },
+    "Becoming.WideningRecord": {
+      "theorems": 4,
+      "declarations": 5,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.RecordExtension": 1.213,
+    "BecomingRecordExtensionAxiomAudit": 0.412,
+    "Becoming.WideningRecord": 0.471,
+    "BecomingWideningRecordAxiomAudit": 0.467,
+    "Becoming.WideningComparisonRecord": 0.474,
+    "BecomingWideningComparisonRecordAxiomAudit": 0.371,
+    "Becoming.WideningOrder": 0.523,
+    "BecomingWideningOrderAxiomAudit": 0.404,
+    "Becoming.WideningOrderCases": 0.503,
+    "BecomingWideningOrderCasesAxiomAudit": 0.401
+  }
+}

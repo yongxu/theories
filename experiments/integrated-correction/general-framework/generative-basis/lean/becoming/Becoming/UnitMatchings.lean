@@ -2,6 +2,7 @@ import Becoming.GrammarLaws
 import Becoming.Flow
 import Becoming.SelectionReach
 import Becoming.Undecided
+import Becoming.Kernel.FiniteCounting
 
 /-!
 # Unit matchings: the interface of amounts, the root's second sort
@@ -95,10 +96,10 @@ theorem FrameMatch.le {N M : Nat} (m : FrameMatch N M) : N ≤ M :=
   match Nat.lt_or_ge M N with
   | Or.inr ge => ge
   | Or.inl lt =>
-    match revisits_within (upto M) m.fwd (fun n le =>
-        mem_upto (m.fwd_lt n (Nat.lt_of_le_of_lt ((upto_length M) ▸ le) lt))) with
+    match Kernel.FiniteCounting.nat_pigeonhole_bounded M m.fwd
+        (fun n le => m.fwd_lt n (Nat.lt_of_le_of_lt le lt)) with
     | ⟨i, j, ij, jle, same⟩ => by
-      have jN : j < N := Nat.lt_of_le_of_lt ((upto_length M) ▸ jle) lt
+      have jN : j < N := Nat.lt_of_le_of_lt jle lt
       have iN : i < N := Nat.lt_trans ij jN
       have e : i = j := (m.bwd_fwd i iN).symm.trans ((congrArg m.bwd same).trans (m.bwd_fwd j jN))
       exact absurd (e ▸ ij) (Nat.lt_irrefl j)

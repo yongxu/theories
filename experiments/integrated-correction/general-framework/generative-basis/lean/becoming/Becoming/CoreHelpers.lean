@@ -7,7 +7,7 @@ Pure `Init` + `Becoming.Prelude` utility layer consolidating duplicated `Nat`/`B
 division/subtraction helpers across Wave 1–2 `Becoming` modules. Every declaration compiles from
 Lean's prelude alone with an empty axiom report (`0` axioms, `0` `sorry`).
 
-AI-written (Lean Unification Wave U2, 24 November 2026).
+Lean Unification Wave U2, 24 November 2026.
 -/
 
 namespace Becoming

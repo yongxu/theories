@@ -1,4 +1,5 @@
 import Becoming.Recurrence
+import Becoming.Kernel.Enriched
 
 /-!
 # Renewal recurs where activity without renewal descends
@@ -100,19 +101,20 @@ theorem renewal_arbitrarily_late_of_decidable {State : Type u} {unrenewed : Stat
 `bound + 1` steps. -/
 theorem renewal_within_rank_bound (rank : Nat → Nat) (renewal : Nat → Prop)
     (decision : ∀ n, Decidable (renewal n)) (decreases : ∀ n, ¬ renewal n → rank (n + 1) < rank n) :
-    ∀ bound start, rank start ≤ bound → ∃ n, start ≤ n ∧ n ≤ start + bound ∧ renewal n
-  | 0, start, rankBound => match decision start with
-    | .isTrue renewed => ⟨start, Nat.le_refl start, Nat.le_refl start, renewed⟩
-    | .isFalse absent =>
-      absurd (Nat.lt_of_lt_of_le (decreases start absent) rankBound) (Nat.not_lt_zero _)
-  | bound + 1, start, rankBound => match decision start with
-    | .isTrue renewed => ⟨start, Nat.le_refl start, Nat.le_add_right start (bound + 1), renewed⟩
-    | .isFalse absent =>
-      match renewal_within_rank_bound rank renewal decision decreases bound (start + 1)
-          (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le (decreases start absent) rankBound)) with
-      | ⟨n, afterNext, within, event⟩ =>
-        ⟨n, Nat.le_trans (Nat.le_succ start) afterNext, (Nat.add_right_comm start 1 bound) ▸ within,
-          event⟩
+    ∀ bound start, rank start ≤ bound → ∃ n, start ≤ n ∧ n ≤ start + bound ∧ renewal n :=
+  fun bound start rankBound =>
+    match Kernel.Enriched.witnessed_rank_stabilizes
+        (G := fun j m => rank (start + j) + m ≤ bound) (Steady := fun j => renewal (start + j))
+        (N := bound) (c := 0)
+        (fun _ m within => Nat.le_trans (Nat.le_add_left m _) within)
+        (fun j m within => match decision (start + j) with
+          | .isTrue renewed => .inl renewed
+          | .isFalse absent =>
+            .inr (Nat.le_trans (Nat.le_of_eq (Nat.succ_add (rank (start + j + 1)) m).symm)
+              (Nat.le_trans (Nat.add_le_add_right (decreases (start + j) absent) m) within)))
+        rankBound with
+    | ⟨k, withinBound, renewed⟩ =>
+      ⟨start + k, Nat.le_add_right start k, Nat.add_le_add_left withinBound start, renewed⟩
 
 theorem renewal_within_rank_plus_one_steps (rank : Nat → Nat) (renewal : Nat → Prop)
     (decision : ∀ n, Decidable (renewal n)) (decreases : ∀ n, ¬ renewal n → rank (n + 1) < rank n)

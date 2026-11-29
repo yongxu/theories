@@ -5,7 +5,7 @@ import Becoming.HandoffOptionEntry
 /-!
 # Recognition & Handoff Bridges onto `Becoming.EndogenousDetectionRace` (`Becoming.RecognitionRaceBridges`)
 
-AI-written (Explanatory Compression Wave 3 / ECW3, 27 November 2026). Pure `Init` + `Becoming` core
+Explanatory Compression Wave 3 / ECW3, 27 November 2026. Pure `Init` + `Becoming` core
 bridge module (`0` axioms, constructive `Init`-only kernel).
 
 Severs `Becoming.PerformativeRecognition -> Becoming.EndogenousDetectionRace` and

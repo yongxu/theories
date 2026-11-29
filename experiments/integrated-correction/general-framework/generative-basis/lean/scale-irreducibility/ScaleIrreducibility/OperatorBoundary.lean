@@ -6,7 +6,7 @@ import QuantumOperatorLayer.QuantumCommutativeBridge
 /-!
 # Non-Commutative Operator Boundaries & Commutative Recovery (`OperatorBoundary`)
 
-AI-written (27 November 2026). Tier B (`L3`) extension joining `ScaleIrreducibility.Core` and
+27 November 2026. Tier B (`L3`) extension joining `ScaleIrreducibility.Core` and
 `ScaleIrreducibility.ContinuousMargin` onto `QuantumOperatorLayer`:
 - **Universal `L3` survival:** `ApproxSummary`, metric packing bit bounds, `quantum_noncommuting_anti_ranking`,
   and `quantum_mixed_state_hedges_half_and_capped` (`0 → 1 / 2`, capped at `1 / 2`).

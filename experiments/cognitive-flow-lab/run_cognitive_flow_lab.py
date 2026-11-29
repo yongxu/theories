@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Deterministic falsifier & prospective SQLite/AST suite for Material-Cognitive Flow & Meta-Cognition (v5.0.0).
+"""Executable restatement and live SQLite/AST suite for Material-Cognitive Flow & Meta-Cognition (v5.0.0).
 
 AI-written (27–28 November 2026) on branch `feat/cognitive-flow-20261127`.
 Pure Python standard library (`-O`-safe: uses runtime `require(...)`, zero bare `assert`s,
-zero hardcoded user home paths). Tests eleven pre-registered regimes (`440` seeds) corresponding to
+zero hardcoded user home paths). Runs eleven regimes, landed with the proofs and with no freeze file (`440` seeds) corresponding to
 `GenerativeViability.CognitiveFlow` (`L1`) and `GenerativeViability.CognitiveBridges` (`L2`/`L3`),
 including real SQLite WAL + Python AST closed-loop controller episodes (`CF10`) and counterfactual
 imagination vs. hallucination & macro-option synthesis (`CF11`), while keeping adverse/refuted regimes

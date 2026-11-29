@@ -36,6 +36,12 @@ AI-written (Wave 1, Core Kernel II, 28 November 2026) under `-O`-safe `unittest`
    - `l3_kraus_traceDist_dpi_via_baseNorm` calls `OperationalSpace.OperationalChannel.baseDist_dpi`.
    - `l3_no_universal_broadcasting_via_operational_dpi` calls
      `OperationalSpace.no_broadcasting_of_dist_expansion`.
+   - The Willems laws call the kernel's dissipative laws (`Becoming.Kernel.DissipativeOpen`):
+     `RelDissipative.storage_step_le_of_nonpos_supply` calls `DiscreteDissipative.storage_step_le`,
+     `RelDissipative.storage_nonincreasing_of_nonpos_supply` calls `neutral_pair_invariant`,
+     `RelDissipative.storage_trace_le_of_nonpos_supply` calls `DiscreteDissipative.storage_trace_le`,
+     `CyclicNetwork.totalStorage_step_dissipative` calls `Network.pooled_le`, and
+     `CyclicNetwork.totalStorage_step_le` calls `RelDissipative.storage_step_le_of_nonpos_supply`.
 """
 from __future__ import annotations
 
@@ -640,6 +646,74 @@ class TestOperationalSpaceRule9Joins(unittest.TestCase):
                 ),
             ],
             label="QuantumL3 baseDist_dpi & no_broadcasting_of_dist_expansion",
+        )
+
+    def test_rule9_willems_uses_kernel_dissipative_laws(self) -> None:
+        kernel = "Becoming.Kernel.DissipativeOpen"
+        self._run_rule9_probe(
+            imports=["OperationalSpace.WillemsDissipative"],
+            checks=[
+                (
+                    "OperationalSpace.Willems.RelDissipative.storage_step_le_of_nonpos_supply",
+                    f"{kernel}.DiscreteDissipative.storage_step_le",
+                ),
+                (
+                    "OperationalSpace.Willems.RelDissipative.storage_nonincreasing_of_nonpos_supply",
+                    f"{kernel}.neutral_pair_invariant",
+                ),
+                (
+                    "OperationalSpace.Willems.RelDissipative.storage_trace_le_of_nonpos_supply",
+                    f"{kernel}.DiscreteDissipative.storage_trace_le",
+                ),
+                (
+                    "OperationalSpace.Willems.CyclicNetwork.totalStorage_step_dissipative",
+                    f"{kernel}.Network.pooled_le",
+                ),
+                (
+                    "OperationalSpace.Willems.CyclicNetwork.totalStorage_step_le",
+                    "OperationalSpace.Willems.RelDissipative.storage_step_le_of_nonpos_supply",
+                ),
+            ],
+            label="WillemsDissipative kernel dissipative laws",
+        )
+
+    def test_willems_real_scale_is_the_one_real_ordered_scale(self) -> None:
+        twin, canon = "OperationalSpace.Willems.realScale", "OperationalSpace.realOrderedScale"
+        probe_src = (
+            "import Lean\n"
+            "import OperationalSpace.WillemsDissipative\n\n"
+            "open Lean in\n"
+            "#eval show MetaM Unit from do\n"
+            "  let env ← getEnv\n"
+            f"  let twin : Name := `{twin}\n"
+            f"  let canon : Name := `{canon}\n"
+            "  let some (.defnInfo d) := env.find? twin\n"
+            "    | throwError s!\"Rule 9 twin is not a definition {twin}\"\n"
+            "  match ← getReducibilityStatus twin with\n"
+            "  | .reducible => pure ()\n"
+            "  | _ => throwError s!\"Rule 9 twin is not reducible {twin}\"\n"
+            "  let ok ← Meta.lambdaTelescope d.value fun xs body =>\n"
+            "    pure (body.getAppFn.isConstOf canon && body.getAppArgs == xs)\n"
+            "  unless ok do\n"
+            "    throwError s!\"Rule 9 twin body is not {canon} applied to its binders: {twin}\"\n"
+            "  IO.println s!\"RULE9_FOLDED {twin} -> {canon}\"\n"
+        )
+        with tempfile.TemporaryDirectory(prefix="opspace-rule9-fold-") as td:
+            fpath = Path(td) / "Rule9FoldProbe.lean"
+            fpath.write_text(probe_src, encoding="utf-8")
+            res = run_lean(self.command, self.mpaths, [str(fpath)], extra_lean_paths=[Path(td)])
+        combined = res.stdout + res.stderr
+        self.assertEqual(res.returncode, 0, f"Willems real scale fold probe failed:\n{combined}")
+        self.assertIn(f"RULE9_FOLDED {twin} -> {canon}", res.stdout, f"missing fold marker:\n{combined}")
+        self._run_rule9_probe(
+            imports=["OperationalSpace.WillemsDissipative"],
+            checks=[
+                (
+                    "OperationalSpace.Willems.realScale_rightCancellative",
+                    "OperationalSpace.realOrderedScale_rightCancellative",
+                ),
+            ],
+            label="Willems real scale right cancellation",
         )
 
 

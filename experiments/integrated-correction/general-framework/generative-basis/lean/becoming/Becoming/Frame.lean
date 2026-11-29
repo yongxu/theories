@@ -410,18 +410,18 @@ def AdmissibleMap.toKernelMap {S : Type u} {T : Type v}
     (f : AdmissibleMap S T) : _root_.Becoming.Kernel.Modal.AdmissibleMap S T :=
   ⟨f.apply⟩
 
-/-- Contextual indistinguishability across a family of predicates `live : C → S → Prop`. -/
-def ContextEq {C : Type u} {S : Type v} (live : C → S → Prop) (s t : S) : Prop :=
-  ∀ c, live c s ↔ live c t
+/-- Contextual indistinguishability across `live : C → S → Prop`: the kernel's `Kernel.Modal.ContextEq`. -/
+abbrev ContextEq {C : Type u} {S : Type v} (live : C → S → Prop) (s t : S) : Prop :=
+  _root_.Becoming.Kernel.Modal.ContextEq live s t
 
-/-- Contextual dominance: every context where `s` is live also keeps `t` live. -/
-def ContextDominates {C : Type u} {S : Type v} (live : C → S → Prop) (s t : S) : Prop :=
-  ∀ c, live c s → live c t
+/-- Contextual dominance: the kernel's `Kernel.Modal.ContextDominates`. -/
+abbrev ContextDominates {C : Type u} {S : Type v} (live : C → S → Prop) (s t : S) : Prop :=
+  _root_.Becoming.Kernel.Modal.ContextDominates live s t
 
-/-- Pointwise exact summary `q : S → Q` admitting a context-indexed decoder `decode : C → Q → Prop`. -/
-def ExactSummary {C : Type u} {S : Type v} {Q : Type w}
+/-- A pointwise exact summary `q : S → Q` of `live`: the kernel's `Kernel.Modal.ExactSummary`. -/
+abbrev ExactSummary {C : Type u} {S : Type v} {Q : Type w}
     (live : C → S → Prop) (q : S → Q) : Prop :=
-  ∃ decode : C → Q → Prop, ∀ c s, decode c (q s) ↔ live c s
+  _root_.Becoming.Kernel.Modal.ExactSummary live q
 
 /-- Contextual equivalence `ContextEq live` forms a grammar equivalence class (`«类»`). -/
 theorem contextEq_is_grammar_class {C : Type u} {S : Type v} (live : C → S → Prop) :
@@ -437,10 +437,9 @@ theorem exactSummary_iff_fibers {C : Type u} {S : Type v} {Q : Type w}
     ExactSummary live q ↔ ∀ s t, q s = q t → ContextEq live s t :=
   _root_.Becoming.Kernel.Modal.exactSummary_iff_fibers live q
 
-/-- Universal parameter independence (`L0` firewall primitive): a law `law : D → V → Prop` does not
-vary with the parameter `v : V`. -/
-def ParamIndependent {D : Type u} {V : Type v} (law : D → V → Prop) : Prop :=
-  ∀ d v v', law d v → law d v'
+/-- Parameter independence: `law d v` does not vary with `v`. This is the kernel's `Kernel.Modal.ParamIndep`. -/
+abbrev ParamIndependent {D : Type u} {V : Type v} (law : D → V → Prop) : Prop :=
+  _root_.Becoming.Kernel.Modal.ParamIndep law
 
 /-- Any predicate over `D` alone is independent of every parameter type `V`. -/
 theorem paramIndependent_of_dynamics {D : Type u} {V : Type v} (law : D → Prop) :

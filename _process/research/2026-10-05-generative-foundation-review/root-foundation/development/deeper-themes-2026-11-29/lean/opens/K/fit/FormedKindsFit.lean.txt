@@ -1,0 +1,21 @@
+import Becoming.FormedKinds
+
+namespace Becoming.Law.FormedKindsFit
+
+/-- Fit the stock statement of `now_identifiesAlike_iff_goAlike` to a change from
+the stationary law, keeping the reading. This is a proof-body comparison only. -/
+theorem now_identifiesAlike_iff_goAlike {S : Type u} {R : Type v} {next : S → S} {o : S → R} :
+    IdentifiesAlike (frameBy next o) o ↔ GoAlike (process next) o := by
+  have back (x y : S) (h : SameFuture next o x y) := (sameFuture_id_iff o x y).mpr (h 0)
+  have unchanged := sameKinds_iff_read_and_carry back
+  refine now_identifiesAlike_iff.trans (Iff.trans ?_ Learning.goAlike_iff_lumped.symm)
+  constructor
+  · intro fixes x y equal
+    have both := fun a b => Iff.intro (fun h : SameFuture id o a b => fixes a b (h 0)) (back a b)
+    exact ((unchanged.mp both).2 x y ((sameFuture_id_iff o x y).mpr equal)) 0
+  · intro step x y equal
+    have both := unchanged.mpr ⟨fun _ _ h => h 0,
+      fun a b h => (sameFuture_id_iff o _ _).mpr (step a b (h 0))⟩
+    exact (both x y).mp ((sameFuture_id_iff o x y).mpr equal)
+
+end Becoming.Law.FormedKindsFit

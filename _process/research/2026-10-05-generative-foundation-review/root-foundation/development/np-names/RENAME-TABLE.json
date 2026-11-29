@@ -1,0 +1,138 @@
+{
+ "about": "Row NP, stage A (29 November 2026, at Ren's word \"Yes, claim it\"): declarations renamed by what their statements state; statements and proofs unchanged; no aliases. Drafted on the joint KJ/RA tip 9d2c52daa. The predicates named *Law on 27-28 November fill the `law` slot of ParamIndep.not_entails; none is a law in method 08 §10's three senses. Docstrings that call these 'law', 'Genuine' or 'Non-hollow' are reworded with them. Not here: names the joint batch renames in 54f50c054, and the module and package names (stage B).",
+ "renamed": [
+  {
+   "old": "OpenOntology.GenuineOpenOntologyLaw",
+   "new": "OpenOntology.OpenKeptNonSealingObsGrow",
+   "kind": "decl",
+   "states": "the witness is viable on its current stage, keeps its origin anchor and floor, its next extension is not sealing, and its observation list grows"
+  },
+  {
+   "old": "OpenOntology.genuineOpenOntologyLaw_inhabited",
+   "new": "OpenOntology.openKeptNonSealingObsGrow_towerStep",
+   "kind": "decl",
+   "states": "the statement holds of canonicalOpenWitness, the tower step 1 to 2"
+  },
+  {
+   "old": "GenerativeViability.GenuineLoveFieldLaw",
+   "new": "GenerativeViability.CareKeepsFloorsOnlyEnablingSurvivesExit",
+   "kind": "decl",
+   "states": "duty-cycle care keeps both partners' floors; under the enabling coupling partner B stays at or above its floor after every exit from the scaffold steps on, and under the possessive coupling it does not; the care-field gate admits a vulnerable member's draw; the shared pool keeps both its start level and its floor"
+  },
+  {
+   "old": "GenerativeViability.genuineLoveFieldLaw_inhabited",
+   "new": "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness",
+   "kind": "decl",
+   "states": "the statement holds at witnessLoveFieldParams"
+  },
+  {
+   "old": "GenerativeViability.GenuineCognitiveFlowLaw",
+   "new": "GenerativeViability.HoldKeepsFloorSteerFalls",
+   "kind": "decl",
+   "states": "0 < floor, 2 <= lag, dHold < dFast and dSafe <= renewSafe (conjuncts, not premises), the inhibitory hold step keeps the floor from the initial state, and the gated steer step does not"
+  },
+  {
+   "old": "GenerativeViability.genuineCognitiveFlowLaw_inhabited",
+   "new": "GenerativeViability.holdKeepsFloorSteerFalls_witness",
+   "kind": "decl",
+   "states": "the statement holds at witnessFlowParams and reserve 7"
+  },
+  {
+   "old": "GenerativeViability.GenuineGenViabilityLaw",
+   "new": "GenerativeViability.ClosedLoopKeepsFloorAndSplits",
+   "kind": "decl",
+   "states": "nonempty closed lists, an inductive renew-safe invariant holding initially, the closed loop keeping the floor, and a split taken at some step"
+  },
+  {
+   "old": "GenerativeViability.genuineGenViabilityLaw_inhabited",
+   "new": "GenerativeViability.closedLoopKeepsFloorAndSplits_phaseSys",
+   "kind": "decl",
+   "states": "the statement holds of phaseSys, and the trace with no probes falls below the floor at step 3"
+  },
+  {
+   "old": "OpenOntology.PeriodicTable.ThreeLayerOpenOntologyLaw",
+   "new": "OpenOntology.PeriodicTable.OpenOntologyCondensesAcrossThreeLayers",
+   "kind": "decl",
+   "states": "at one witness: the L1 open-ontology statement with the W1 maps fixed, its micro-kernel lift and the uniqueness of the viable 2-class partition; exact L1-to-L2 condensation; the L2 fast-slow manifold with its kernel conjunct; the L3 trace matching the condensed expectation, centre and branching growth, and positive Lüders disturbance"
+  },
+  {
+   "old": "OpenOntology.PeriodicTable.threeLayerOpenOntologyLaw_inhabited",
+   "new": "OpenOntology.PeriodicTable.openOntologyCondensesAcrossThreeLayers_canonical",
+   "kind": "decl",
+   "states": "the statement holds of canonicalThreeLayerWitness"
+  },
+  {
+   "old": "ConcernEmergence.PeriodicTable.CoupledThreeLayerCoreLaw",
+   "new": "ConcernEmergence.PeriodicTable.NonConstantCondensesAcrossThreeLayers",
+   "kind": "decl",
+   "states": "at one witness: a non-constant macro step and macro observable; exact L1-to-L2 lumping of both the Dirac and the lazy kernels; the L3 edge distribution and trace locked to the condensed L1 ones, the trace non-constant across states; an injective tower embedding with centre growth. No concern predicate appears in it"
+  },
+  {
+   "old": "ConcernEmergence.PeriodicTable.coupledThreeLayerCoreLaw_inhabited",
+   "new": "ConcernEmergence.PeriodicTable.nonConstantCondensesAcrossThreeLayers_canonical",
+   "kind": "decl",
+   "states": "the statement holds of canonicalCoupledThreeLayerCoreWitness"
+  },
+  {
+   "old": "ConcernEmergence.PeriodicTable.ConcernPhaseRegimeBundleLaw",
+   "new": "ConcernEmergence.PeriodicTable.ConcernPhaseRegimeCells",
+   "kind": "decl",
+   "states": "the conjunction of the bundle's separately proved L1, L2 and L3 regime cells"
+  },
+  {
+   "old": "ConcernEmergence.PeriodicTable.concernPhaseRegimeBundleLaw_inhabited",
+   "new": "ConcernEmergence.PeriodicTable.concernPhaseRegimeCells_canonical",
+   "kind": "decl",
+   "states": "the statement holds of canonicalConcernPhaseRegimeBundle"
+  },
+  {
+   "old": "Becoming.ScaleIrreducibility.ScaleLiftHierarchyLaw",
+   "new": "Becoming.ScaleIrreducibility.AlikeWithinDepthSeparatedAtNext",
+   "kind": "decl",
+   "states": "the two systems at k are alike under every context of assembly length at most k with positive throughput, and the chain of length k+1 at rate 1 separates them"
+  },
+  {
+   "old": "Becoming.ScaleIrreducibility.scaleLiftHierarchyLaw_holds",
+   "new": "Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds",
+   "kind": "decl",
+   "states": "the statement holds at every k"
+  },
+  {
+   "old": "OpenOntology.OpenTowerLaw",
+   "new": "OpenOntology.OpenTowerKeptNoSummaryWithinB",
+   "kind": "decl",
+   "states": "tower stage B is viable and keeps the origin anchor, its own observation is an exact summary, and no reading into at most B codes is"
+  },
+  {
+   "old": "OpenOntology.openTowerLaw_holds",
+   "new": "OpenOntology.openTowerKeptNoSummaryWithinB_holds",
+   "kind": "decl",
+   "states": "the statement holds at every B"
+  },
+  {
+   "old": "ConcernEmergence.ConcernTowerLaw",
+   "new": "ConcernEmergence.ConcernTowerKeptNoSummaryWithinB",
+   "kind": "decl",
+   "states": "as the open tower's statement, with the concern step not sealing"
+  },
+  {
+   "old": "ConcernEmergence.concernTowerLaw_holds",
+   "new": "ConcernEmergence.concernTowerKeptNoSummaryWithinB_holds",
+   "kind": "decl",
+   "states": "the statement holds at every B"
+  },
+  {
+   "old": "Becoming.DownstreamConcernAndMediatedReturn.ChainAcquiredLaw",
+   "new": "Becoming.DownstreamConcernAndMediatedReturn.EvidenceAboveUpkeepGainAboveOutlay",
+   "kind": "decl",
+   "states": "the upkeep summed over indices 0..edges stays below the evidence, and the outlay is positive and below the gain. All three are fields of ChainAcquiredSystem, so it holds of every such system: the not_entails at its use is from a predicate true of every system of the type"
+  },
+  {
+   "old": "OperationalSpace.PeriodicTable.unified_periodic_table",
+   "new": "OperationalSpace.PeriodicTable.four_quadrants_hold",
+   "kind": "decl",
+   "states": "the conjunction of the four separately proved quadrant theorems"
+  }
+ ],
+ "read": "Second reader (Opus, read only, 29 Nov): 16 entries OK, six corrected (three names, readings of four statements); found ChainAcquiredLaw true of every ChainAcquiredSystem."
+}

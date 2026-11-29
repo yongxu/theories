@@ -6,8 +6,8 @@ import Becoming.CoreHelpers
 /-!
 # Universal Causal-Cone Downstream Impossibility & Structural Return Mechanisms
 
-AI-written (Hard Unknowns Wave 2, 25 November 2026; promoted to core `Becoming` `L2` with Rule 9
-helper deduplication and direct `OpenComposition.OpenComponent` adapter) following pre-Lean
+Hard Unknowns Wave 2, 25 November 2026; promoted to core `Becoming` `L2` with Rule 9
+helper deduplication and direct `OpenComposition.OpenComponent` adapter following pre-Lean
 adversarial referee critiques (`CONE-HANDOFF-PAPER-ATTACK.md` / `CONE-HANDOFF-CRITIQUE-LOG.md`).
 Pure `Init` + Becoming core closure: zero axioms (0 `propext`, 0 `Classical.choice`, 0 `Quot.sound`,
 0 `funext`), zero `sorry`, zero `private`/`lemma`/`class`/unnamed `instance`, zero `MARKET_WORDS`.

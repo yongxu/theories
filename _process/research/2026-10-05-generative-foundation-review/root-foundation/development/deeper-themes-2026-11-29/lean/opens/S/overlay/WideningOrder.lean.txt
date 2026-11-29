@@ -1,0 +1,95 @@
+import Becoming.WideningRecord
+import Becoming.EvaluativeIndependence
+import Becoming.GrammarLaws
+
+/-! # Comparing courses by how they keep widening
+
+For courses of known status this is the lexicographic order, first by whether
+each course keeps widening on a tail, then by eventual widening within a status.
+Its constructive definition uses the implication that if the upper course
+stops, the lower one stops. The strict join from `GrammarLaws` makes the order
+laws near-definitional and works even when the statuses are undecided.
+-/
+
+namespace Becoming.Web
+
+variable {F C A : Type} {W : Web F C} {R : Nat → F → F → Prop}
+variable {l m : Nat → C → Nat}
+
+/-- Failure to keep widening on the upper course entails failure on the lower. -/
+def StopsBelow (W : Web F C) (R : Nat → F → F → Prop) (l m : Nat → C → Nat) : Prop :=
+  ¬ W.KeepsWideningOnTail R l → ¬ W.KeepsWideningOnTail R m
+
+/-- Compare first by keeping widening and then, at equal status, by eventual
+widening. The two clauses retain an eventual widening along which stopping
+passes downward or give priority when this implication holds only one way. -/
+def WidensByKeeping (W : Web F C) (R : Nat → F → F → Prop) (l m : Nat → C → Nat) : Prop :=
+  (W.EventuallyWidens l m ∧ W.StopsBelow R l m) ∨
+  (W.StopsBelow R l m ∧ ¬ W.StopsBelow R m l)
+
+/-- On all level paths of any fixed web and continuation the comparison by
+keeping widening is a strict partial order. -/
+theorem widensByKeeping_order : EvaluativeIndependence.StrictOrder (W.WidensByKeeping R) :=
+  ⟨fun _ => strictJoin_irrefl (P := W.StopsBelow R)
+      (S := fun a b => W.EventuallyWidens a b ∧ W.StopsBelow R a b)
+      (fun h => EventuallyWidens.irrefl h.1),
+   fun _ _ _ => strictJoin_trans (P := W.StopsBelow R)
+      (S := fun a b => W.EventuallyWidens a b ∧ W.StopsBelow R a b)
+      (fun ab bc => ⟨ab.1.trans bc.1, fun stop => bc.2 (ab.2 stop)⟩)
+      (fun ab bc stop => bc (ab stop)) (fun h => h.2)⟩
+
+/-- If failure to keep widening on either course entails failure on the other, the order ranks
+them exactly when the first eventually widens the second. -/
+theorem widensByKeeping_iff_of_same (same : (¬ W.KeepsWideningOnTail R l) ↔ (¬ W.KeepsWideningOnTail R m)) :
+    W.WidensByKeeping R l m ↔ W.EventuallyWidens l m :=
+  ⟨fun | .inl h => h.1
+       | .inr h => (h.2 same.mpr).elim,
+   fun h => .inl ⟨h, same.mp⟩⟩
+
+/-- A course that keeps widening from some step ranks strictly above one
+that keeps widening from no step. -/
+theorem widensByKeeping_of_keeps (keep : W.KeepsWideningOnTail R l)
+    (stop : ¬ W.KeepsWideningOnTail R m) : W.WidensByKeeping R l m :=
+  .inr ⟨fun _ => stop, fun back => back stop keep⟩
+
+/-- On a specified family of courses the order is strict, contains every
+eventual widening and ranks every keeper above every nonkeeper. -/
+structure RanksWideningOnTail (W : Web F C) (R : Nat → F → F → Prop)
+    (course : A → Nat → C → Nat) (above : A → A → Prop) : Prop where
+  order : EvaluativeIndependence.StrictOrder above
+  widens : ∀ a b, W.EventuallyWidens (course a) (course b) → above a b
+  keeps : ∀ a b, W.KeepsWideningOnTail R (course a) →
+    ¬ W.KeepsWideningOnTail R (course b) → above a b
+
+/-- On any specified family, a strict order that contains every eventual
+widening and ranks each keeper above each nonkeeper exists exactly when no
+nonkeeper eventually widens a keeper. The reverse implication constructs the
+order without a decision procedure for keeping widening. -/
+theorem ranksWideningOnTail_iff (course : A → Nat → C → Nat) :
+    (∃ above, W.RanksWideningOnTail R course above) ↔
+      ∀ a b, W.EventuallyWidens (course a) (course b) →
+        ¬ W.KeepsWideningOnTail R (course a) → ¬ W.KeepsWideningOnTail R (course b) :=
+  ⟨fun ⟨_, ranks⟩ a b wide stop keep =>
+     ranks.order.1 a (ranks.order.2 a b a (ranks.widens a b wide) (ranks.keeps b a keep stop)),
+   fun compatible => ⟨fun a b => W.WidensByKeeping R (course a) (course b),
+     ⟨⟨fun a => widensByKeeping_order.1 (course a),
+       fun a b c => widensByKeeping_order.2 (course a) (course b) (course c)⟩,
+      fun a b wide => .inl ⟨wide, compatible a b wide⟩,
+      fun _ _ => widensByKeeping_of_keeps⟩⟩⟩
+
+/-- On any family, even a relation that merely avoids reversing eventual
+widening and puts every keeper above every nonkeeper suffices to construct
+a strict partial order containing every eventual widening with the same priority.
+Conversely, such a strict order itself meets the two weaker requirements. -/
+theorem ranksWideningOnTail_iff_no_reverse (course : A → Nat → C → Nat) :
+    (∃ above, W.RanksWideningOnTail R course above) ↔
+      ∃ above : A → A → Prop,
+        (∀ a b, W.EventuallyWidens (course a) (course b) → ¬ above b a) ∧
+        ∀ a b, W.KeepsWideningOnTail R (course a) →
+          ¬ W.KeepsWideningOnTail R (course b) → above a b :=
+  ⟨fun ⟨above, ranks⟩ => ⟨above, fun a b wide back =>
+      ranks.order.1 a (ranks.order.2 a b a (ranks.widens a b wide) back), ranks.keeps⟩,
+   fun ⟨_, forward, priority⟩ => (ranksWideningOnTail_iff course).mpr
+     (fun a b wide stop keep => forward a b wide (priority b a keep stop))⟩
+
+end Becoming.Web

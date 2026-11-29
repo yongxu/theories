@@ -3,7 +3,7 @@
 {"name": "Becoming.UnitMatchings.FrameMatch.eq", "uses": ["Becoming.UnitMatchings.FrameMatch.le"]}
 {"name": "Becoming.UnitMatchings.FrameMatch.fwd_bwd", "uses": []}
 {"name": "Becoming.UnitMatchings.FrameMatch.fwd_lt", "uses": []}
-{"name": "Becoming.UnitMatchings.FrameMatch.le", "uses": ["Becoming.Undecided.mem_upto", "Becoming.Undecided.upto_length", "Becoming.UnitMatchings.FrameMatch.bwd_fwd", "Becoming.UnitMatchings.FrameMatch.fwd_lt", "Becoming.revisits_within"]}
+{"name": "Becoming.UnitMatchings.FrameMatch.le", "uses": ["Becoming.Kernel.FiniteCounting.nat_pigeonhole_bounded", "Becoming.UnitMatchings.FrameMatch.bwd_fwd", "Becoming.UnitMatchings.FrameMatch.fwd_lt"]}
 {"name": "Becoming.UnitMatchings.FrameMatch.predecessor_unique", "uses": ["Becoming.UnitMatchings.FrameMatch.bwd_fwd"]}
 {"name": "Becoming.UnitMatchings.FrameMatchings.balances", "uses": ["Becoming.UnitMatchings.FrameMatch.eq"]}
 {"name": "Becoming.UnitMatchings.FrameMatchings.next", "uses": ["Becoming.UnitMatchings.FrameMatch.fwd_lt"]}

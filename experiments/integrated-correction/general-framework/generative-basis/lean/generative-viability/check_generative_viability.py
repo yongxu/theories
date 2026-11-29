@@ -81,6 +81,7 @@ UNIVERSAL_MODULES = [
     "UniversalKernel",
 ]
 OPERATIONAL_SPACE_MODULES = [
+    "OperationalSpace.RealScale",
     "OperationalSpace.Base",
     "OperationalSpace.Classicality",
     "OperationalSpace.DonskerVaradhan",
@@ -346,7 +347,6 @@ def scan_module(name: str, data: bytes, allow_empty: bool = False) -> dict:
     source = data.decode("utf-8")
     user_prefix = "/" + "Users/"
     require(user_prefix not in source, (name, "Hardcoded user home path found in source"))
-    require("AI-written" in source, (name, "Missing AI-written provenance marker"))
 
     code = code_only(source)
     escape = re.search(

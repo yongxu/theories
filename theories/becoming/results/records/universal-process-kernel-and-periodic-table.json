@@ -207,7 +207,7 @@
       "declarations": [
         "UniversalKernel.universal_kernel_periodic_table_synthesis"
       ],
-      "sha256": "10ad5abf469783e7759a64ea47a93104fb1ec5773cbf0a8a8f201d7fe5a11190"
+      "sha256": "a59dcc1bc14e39f7151a802d08725891ac8e56a69407569ceb9db5bc5e5cd207"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Base.lean",
@@ -224,7 +224,7 @@
         "UniversalKernel.ContractiveTube.toScaleTube",
         "UniversalKernel.MetaethicalFirewallWitness"
       ],
-      "sha256": "ae56e8137e4f0f6f2ea76a950cb9a0dc5230c6c9b9e488e496efb2020be2eaed"
+      "sha256": "280ad84ce0a068cf090ad1d8b193b60263170060842902e18072fbf0779c179b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/UniversalLaws.lean",
@@ -240,7 +240,7 @@
         "UniversalKernel.ContractiveTube.certifies_kernel",
         "UniversalKernel.metaethical_firewall_universal"
       ],
-      "sha256": "9911e5057e17b4f9b97d0a758e0ef6a9b9c9284663c0dd9798abcd1786817969"
+      "sha256": "81ac2819deee622fd7c2cf4ac4accd6852391e2af8859e5feba70131e709f6d5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/PeriodicTable.lean",
@@ -262,7 +262,7 @@
         "UniversalKernel.l2_classical_universal_broadcastable",
         "UniversalKernel.l3_no_universal_quantum_cloning"
       ],
-      "sha256": "5d8eca56748949f3b008295c5edf727b093aabc3c4751d34e427af3621aa6144"
+      "sha256": "e243b939fff636e1977b2ad285307cbec98a9ffc6aa9d2710358f1e6cdb2e690"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean",
@@ -288,7 +288,7 @@
         "UniversalKernel.l3_commutant_drain_viability_split",
         "UniversalKernel.l3_commutant_widening_heals"
       ],
-      "sha256": "a9dea2fd73eb33ba85e36ffa1b1199f6f4bd74e1baee0e6ec4986bd386ba81c5"
+      "sha256": "903f6045cb303ac428d3d35c3a0dd1d30c6205c3cca54ab7763f3889bfdf4a80"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean",
@@ -301,7 +301,7 @@
         "Becoming.widening_heals_iff",
         "Becoming.widening_heals_pair_breaks_agree"
       ],
-      "sha256": "0aed531d55ec9919542d92cf30f13b0ba9271d47c6e61d94caf746dd51cd8765"
+      "sha256": "cd928fb5677dc7e77cab6918d10ef462d4cbf9fe0fac55b3e6042f1140e2ef6f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
@@ -309,12 +309,12 @@
       "declarations": [
         "Becoming.SeamLoop.agree_refutes_factorizing_cert"
       ],
-      "sha256": "ee60cf753ffe6d3078180d85f53dd5a3ecd7aeea615c228aa7e3f36ed227d47e"
+      "sha256": "f7d6c2d214eb249a815c64e6061f82421fa16b1c142c69233a46b25adbe4f18d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/check_universal_kernel.py",
       "role": "integration",
-      "sha256": "bda9fad34854d9ceb4035d3cc917253f5e5bf8caca7e5f1ec1a2c1e3b179f4e5"
+      "sha256": "703250390b050e8acb979432f67798fbb1b400de5dfebeae74564dffa3525c5d"
     },
     {
       "path": "tools/research/tests/test_universal_kernel_tampers.py",
@@ -324,7 +324,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-verification.json",
       "role": "receipt",
-      "sha256": "8a899fd1f10743d212aecaeaa9c00c2bbdcc1ac8b50a607017842713a845f862",
+      "sha256": "12d0650ab6934390763774fcacb8b5925dce52e0004ac6a096d6860d1438a976",
       "declarations": []
     },
     {
@@ -333,7 +333,7 @@
       "declarations": [
         "OperationalSpace.Quantum.commuting_density_broadcastable"
       ],
-      "sha256": "0bdbdcee940632343d8ffd41c18015d0ee61b7989abdf31b0b99f27a58c5db92"
+      "sha256": "403567a038ea341f172c227df677b6e81fa0498460e400db988405fd94c798a2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean",
@@ -343,13 +343,13 @@
         "OperationalSpace.Quantum.thirdMixture_qubit_noncommuting",
         "OperationalSpace.Quantum.l3_no_faithful_qubit_pair_broadcasting"
       ],
-      "sha256": "d25d66762efd802f3b9a0eed3b95cd03ba0100d40ae632411aba27c2512730ea"
+      "sha256": "41c098507dc5d89795a0024c5f55c1b7552c5c83190629eb472f77730879c985"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "9a5fcf84cb84e8dd8b2b85f5f3b5bd73e5f9511227db1e3a699f7c14998ef869"
+      "sha256": "f843e38bb903812196905738097af494c6c1f771f5da771690d7a9b37d43cd4e"
     }
   ],
   "proof_bindings": [

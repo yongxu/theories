@@ -6,11 +6,12 @@ import Becoming.CoreHelpers
 /-!
 # Open composition: boundary ports, interface gluing, structural replacement, and compositional laxity
 
-This module (`AI-written` for Wave 2 Pillar `L0`) extends `Becoming.RegimeMargin`,
+This module (Wave 2 Pillar `L0`) extends `Becoming.RegimeMargin`,
 `Becoming.CoreHelpers`, and `Becoming.MultiScaleViability` with open-loop boundaries (`OpenLoop`,
 `LoopCertificate`), explicit internal vs. exposed boundary ports (`OpenComponent`,
 `InterfaceContract`), horizontal gluing (`compose`, `composeListComponent`, `familyComponent`) and
-boundary hiding (`hide`, `withHiddenSite`) with constructive associativity/commutativity
+boundary hiding (`hide`, `withHiddenSite`; contracts through `hideContract` and
+`InterfaceContract.hide`, sharing the cap lift `hide_caps_within`) with constructive associativity/commutativity
 (`ComponentEquiv`, `ContractEquiv`), composition-preserved closed substrate viability vs.
 hidden-coupling collapse, heterogeneous sub-component replacement (`ContractRefines`,
 `ReconfigProcess`, `widen_interface_heals_blindness`), and synchronous-product compositional lax
@@ -562,6 +563,133 @@ def OpenComponent.hide {S Obs ObsOuter Dist Int ExtKeep ExtHide : Type}
   silenceLoad p := C.silenceLoad p.1
   favours p := C.favours p.1
 
+/-- Pre-adaptation caps of `OpenComponent.hide C ..` on its private sites `Sum Int ExtHide`: the
+contract's private caps on `Int`, and its exposed caps on the hidden slice `Sum.inr`. -/
+def hidePreCapInt {S Obs Dist Int ExtKeep ExtHide : Type}
+    {C : OpenComponent S Obs Dist Int (Sum ExtKeep ExtHide)} {init : S}
+    (c : InterfaceContract C init) : Sum Int ExtHide → Nat
+  | .inl j => c.preCapInt j
+  | .inr k => c.preCapExt (Sum.inr k)
+
+/-- Post-adaptation budgets of `OpenComponent.hide C ..` on its private sites `Sum Int ExtHide`,
+read off the contract as `hidePreCapInt` reads the caps. -/
+def hidePostBudgetInt {S Obs Dist Int ExtKeep ExtHide : Type}
+    {C : OpenComponent S Obs Dist Int (Sum ExtKeep ExtHide)} {init : S}
+    (c : InterfaceContract C init) : Sum Int ExtHide → Nat
+  | .inl j => c.postBudgetInt j
+  | .inr k => c.postBudgetExt (Sum.inr k)
+
+/-- **The caps of a contract lift through `hide`** (`hide_caps_within`): where a component `C`
+over `Sum ExtKeep ExtHide` meets its contract's caps, silence bound and post-adaptation budgets
+at `p.1`, the sealed component `OpenComponent.hide C G_hide wireObs` meets, at `p`, the caps
+`hidePreCapInt c` on its private sites, `c.preCapExt (Sum.inl k)` on its kept sites, the same
+silence bound, and the budgets `hidePostBudgetInt c` and `c.postBudgetExt (Sum.inl k)` while
+`c.eta p.1 = 0`. Nothing is assumed of `G_hide`, `wireObs` or the hidden levels `p.2`. -/
+theorem hide_caps_within {S Obs ObsOuter Dist Int ExtKeep ExtHide : Type}
+    {C : OpenComponent S Obs Dist Int (Sum ExtKeep ExtHide)} {init : S}
+    (c : InterfaceContract C init)
+    (G_hide : ExtHide → (ExtHide → Nat) → Nat)
+    (wireObs : ObsOuter → (ExtHide → Nat) → Obs)
+    (p : S × (ExtHide → Nat))
+    (w : (∀ j, C.drawInt p.1 j ≤ c.preCapInt j) ∧
+      (∀ k, C.drawExt p.1 k ≤ c.preCapExt k) ∧
+      C.silenceLoad p.1 ≤ c.maxSilence ∧
+      (c.eta p.1 = 0 → ¬ C.favours p.1 ∧
+        (∀ j, C.drawInt p.1 j ≤ c.postBudgetInt j) ∧
+        (∀ k, C.drawExt p.1 k ≤ c.postBudgetExt k))) :
+    (∀ j, (OpenComponent.hide C G_hide wireObs).drawInt p j ≤ hidePreCapInt c j) ∧
+      (∀ k, (OpenComponent.hide C G_hide wireObs).drawExt p k ≤ c.preCapExt (Sum.inl k)) ∧
+      (OpenComponent.hide C G_hide wireObs).silenceLoad p ≤ c.maxSilence ∧
+      (c.eta p.1 = 0 → ¬ (OpenComponent.hide C G_hide wireObs).favours p ∧
+        (∀ j, (OpenComponent.hide C G_hide wireObs).drawInt p j ≤ hidePostBudgetInt c j) ∧
+        (∀ k, (OpenComponent.hide C G_hide wireObs).drawExt p k ≤ c.postBudgetExt (Sum.inl k))) :=
+  ⟨fun j => match j with | .inl j₁ => w.1 j₁ | .inr k => w.2.1 (Sum.inr k),
+   fun k => w.2.1 (Sum.inl k), w.2.2.1, fun h0 =>
+     let q := w.2.2.2 h0
+     ⟨q.1, fun j => match j with | .inl j₁ => q.2.1 j₁ | .inr k => q.2.2 (Sum.inr k),
+      fun k => q.2.2 (Sum.inl k)⟩⟩
+
+/-- **A never-warning contract leaves `hideContract` no hidden cap**
+(`hide_silent_warn_forces_zero`): if `c.warnObs` holds of no observation and `o : ObsOuter`, then
+`hideContract`'s premises `wire_hide_warn` and `hide_warn_margin` give, at every hidden site `k`,
+`warnHide k = 0`, `c.preCapExt (Sum.inr k) = 0` and `x_crit_hide k = 0`. -/
+theorem hide_silent_warn_forces_zero {S Obs ObsOuter Dist Int ExtKeep ExtHide : Type}
+    {C : OpenComponent S Obs Dist Int (Sum ExtKeep ExtHide)} {init : S}
+    (c : InterfaceContract C init)
+    (wireObs : ObsOuter → (ExtHide → Nat) → Obs)
+    (x_crit_hide warnHide : ExtHide → Nat)
+    (silent : ∀ ob, ¬ c.warnObs ob) (o : ObsOuter)
+    (wire_hide_warn : ∀ o xh, (∃ k, xh k < warnHide k) → c.warnObs (wireObs o xh))
+    (hide_warn_margin : ∀ k,
+      x_crit_hide k + (c.maxLag + 1) * c.preCapExt (Sum.inr k) ≤ warnHide k)
+    (k : ExtHide) :
+    warnHide k = 0 ∧ c.preCapExt (Sum.inr k) = 0 ∧ x_crit_hide k = 0 :=
+  have hw : warnHide k = 0 :=
+    match h : warnHide k with
+    | 0 => rfl
+    | n + 1 =>
+      absurd (wire_hide_warn o (fun _ => 0) ⟨k, Nat.lt_of_lt_of_eq (Nat.succ_pos n) h.symm⟩)
+        (silent _)
+  have hsum : x_crit_hide k + (c.maxLag + 1) * c.preCapExt (Sum.inr k) ≤ 0 :=
+    Nat.le_trans (hide_warn_margin k) (Nat.le_of_eq hw)
+  have hcap : c.preCapExt (Sum.inr k) ≤ (c.maxLag + 1) * c.preCapExt (Sum.inr k) :=
+    Nat.le_trans (Nat.le_add_left _ (c.maxLag * c.preCapExt (Sum.inr k)))
+      (Nat.le_of_eq (Nat.succ_mul c.maxLag (c.preCapExt (Sum.inr k))).symm)
+  ⟨hw, Nat.eq_zero_of_le_zero (Nat.le_trans (Nat.le_trans hcap (Nat.le_add_left _ _)) hsum),
+   Nat.eq_zero_of_le_zero (Nat.le_trans (Nat.le_add_right _ _) hsum)⟩
+
+/-- **A contract sealed by `hide`, with its invariant and caps only** (`InterfaceContract.hide`):
+an `InterfaceContract` of `OpenComponent.hide C G_hide wireObs` from `(init, x₀_hide)` with the
+outer tolerance `tolOuter`, the outer warning `warnOuter`, the invariant `c.K p.1`, the countdown
+`c.eta p.1`, and the caps of `hide_caps_within`. Its premises are that every outer tolerance
+lifts to `c.tol` through `wireObs` (`tol_lifts`) and that every outer warning is wired to an
+inner one (`wire_outer_warn`). It certifies no floor on the hidden levels and assumes nothing of
+`G_hide`: a hidden floor is supplied by the sealed simulation's margin
+(`PolyComposition.hide_closed_lax_kernel`). `hideContract` carries a hidden floor in its
+invariant; when `c.warnObs` holds of no observation and `ObsOuter` has an element, its premises
+`wire_hide_warn` and `hide_warn_margin` force `warnHide`, the hidden caps
+`c.preCapExt (Sum.inr k)` and `x_crit_hide` to `0` (`hide_silent_warn_forces_zero`). -/
+def InterfaceContract.hide {S Obs ObsOuter Dist Int ExtKeep ExtHide : Type}
+    {C : OpenComponent S Obs Dist Int (Sum ExtKeep ExtHide)}
+    {init : S}
+    (c : InterfaceContract C init)
+    (G_hide : ExtHide → (ExtHide → Nat) → Nat)
+    (wireObs : ObsOuter → (ExtHide → Nat) → Obs)
+    (tolOuter : ObsOuter × Bool → Dist → Prop)
+    (warnOuter : ObsOuter → Prop)
+    (tol_lifts : ∀ o xh al b d, tolOuter (o, al) d → c.tol (wireObs o xh, b) d)
+    (wire_outer_warn : ∀ o xh, warnOuter o → c.warnObs (wireObs o xh))
+    (x₀_hide : ExtHide → Nat) :
+    InterfaceContract (OpenComponent.hide C G_hide wireObs) (init, x₀_hide) where
+  tol := tolOuter
+  warnObs := warnOuter
+  preCapInt := hidePreCapInt c
+  preCapExt k := c.preCapExt (Sum.inl k)
+  postBudgetInt := hidePostBudgetInt c
+  postBudgetExt k := c.postBudgetExt (Sum.inl k)
+  maxSilence := c.maxSilence
+  maxLag := c.maxLag
+  K p := c.K p.1
+  eta p := c.eta p.1
+  init_in := c.init_in
+  cert := Viability.certificate_disturbed_iff.mpr
+    ⟨fun p hK => hide_caps_within c G_hide wireObs p (c.cert.within p.1 hK),
+     fun p ⟨⟨o, al⟩, d⟩ adm hK =>
+       c.cert.closed p.1 ((wireObs o p.2, al || C.emitAlarm p.1 (wireObs o p.2)), d) _
+         ⟨tol_lifts o p.2 al _ d adm, rfl⟩ hK⟩
+  eta_bound p hp := c.eta_bound p.1 hp
+  emits_on_warn p o hp w := c.emits_on_warn p.1 (wireObs o p.2) hp (wire_outer_warn o p.2 w)
+  eta_alarm_step p o d adm hp pos := by
+    have alTrue : (true || C.emitAlarm p.1 (wireObs o p.2)) = true := rfl
+    show c.eta (C.next p.1 (wireObs o p.2, true || C.emitAlarm p.1 (wireObs o p.2)) d) < c.eta p.1
+    rw [alTrue]
+    exact c.eta_alarm_step p.1 (wireObs o p.2) d (tol_lifts o p.2 true true d adm) hp pos
+  eta_alarm_zero p o d adm hp h0 := by
+    have alTrue : (true || C.emitAlarm p.1 (wireObs o p.2)) = true := rfl
+    show c.eta (C.next p.1 (wireObs o p.2, true || C.emitAlarm p.1 (wireObs o p.2)) d) = 0
+    rw [alTrue]
+    exact c.eta_alarm_zero p.1 (wireObs o p.2) d (tol_lifts o p.2 true true d adm) hp h0
+
 /-- Hiding a boundary slice `ExtHide` yields an outer `InterfaceContract` whose invariant
 guarantees permanent safety `x_crit_hide ≤ xHide` on every hidden site whenever internal monitoring
 wires warning thresholds through `wireObs` with sufficient lag buffer. -/
@@ -602,13 +730,7 @@ def hideContract {S Obs ObsOuter Dist Int ExtKeep ExtHide : Type}
   eta p := c.eta p.1
   init_in := ⟨c.init_in, hide_init_margin⟩
   cert := closed_margin_certificate G_hide_rises hide_post_viable hide_warn_margin
-    (fun p hK _ =>
-      let w := c.cert.within p.1 hK
-      ⟨fun j => match j with | .inl j₁ => w.1 j₁ | .inr k => w.2.1 (Sum.inr k),
-       fun k => w.2.1 (Sum.inl k), w.2.2.1, fun h0 =>
-         let q := w.2.2.2 h0
-         ⟨q.1, fun j => match j with | .inl j₁ => q.2.1 j₁ | .inr k => q.2.2 (Sum.inr k),
-          fun k => q.2.2 (Sum.inl k)⟩⟩)
+    (fun p hK _ => hide_caps_within c G_hide wireObs p (c.cert.within p.1 hK))
     (fun p ⟨⟨o, al⟩, d⟩ p' ⟨adm, heq⟩ hK _ => by
       subst heq
       let obsC := wireObs o p.2

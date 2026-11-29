@@ -4,7 +4,7 @@ import Becoming.Kernel.Modal
 /-!
 # Universal Evaluative Independence, Coupled Value Dynamics, and the Six-Rung Scope Preorder (`Becoming.EvaluativeIndependence`)
 
-AI-written (27 November 2026). Pure `Init` + `Becoming.Prelude` foundation (`L1`, `0` axioms,
+27 November 2026. Pure `Init` + `Becoming.Prelude` foundation (`L1`, `0` axioms,
 `0` `sorry`, clean non-financial naming per `08-METHOD.md`) unifying all free-parameter
 `not_entails` firewalls and extending the theory across three structured static families (graded
 window myopia, unified two-component pair orders under mixed-party Pareto & symmetric risk, and
@@ -12,11 +12,12 @@ Specker-triangle contexts), endogenous observation-factored coupled value dynami
 six-rung constructive scope hierarchy:
 
 1. **Universal Parameter Independence (`Independent`) & Five Named Necessity Countermodels:**
-   - `Independent law` (`∀ d v v', law d v → law d v'`): one polymorphic theorem family over
-     arbitrary dynamical type `D : Type u`, arbitrary evaluative parameter type `V : Type v`,
-     parameter-only targets (`Target : V → Prop`), and instance-dependent targets
-     (`Target : D → V → Prop`).
-   - Proves `Independent.admits_rival`, `Independent.not_entails`, `Independent.not_entails_dep`,
+   - `Independent law` (`∀ d v v', law d v → law d v'`) is the kernel's `Kernel.Modal.ParamIndep`,
+     over an arbitrary dynamical type `D : Type u` and evaluative parameter type `V : Type v`, with
+     parameter-only targets (`Target : V → Prop`) and instance-dependent targets
+     (`Target : D → V → Prop`). The kernel's `ParamIndep` laws stand here under the `Independent`
+     name, each a call of the same-named kernel theorem:
+     `Independent.admits_rival`, `Independent.not_entails`, `Independent.not_entails_dep`,
      `Independent.cannot_entail`, `Independent.cannot_entail_dep`, the global holding-witness
      biconditional `Independent.entails_iff_universal`, the fixed-instance biconditional
      `Independent.entails_iff_universal_at_dep`, and help-irrelevance / conservativity
@@ -92,10 +93,10 @@ universe u u' v w x
 
 section ParameterIndependence
 
-/-- A dynamical/structural law `law : D → V → Prop` is independent of an evaluative parameter
-    `v : V` when its truth at `d : D` does not vary with `v`. -/
-def Independent {D : Type u} {V : Type v} (law : D → V → Prop) : Prop :=
-  ∀ d v v', law d v → law d v'
+/-- A law `law : D → V → Prop` is independent of the evaluative parameter `v : V` when its truth at
+`d` does not vary with `v`: the kernel's `Kernel.Modal.ParamIndep` under this module's name. -/
+abbrev Independent {D : Type u} {V : Type v} (law : D → V → Prop) : Prop :=
+  _root_.Becoming.Kernel.Modal.ParamIndep law
 
 /-- Any predicate over `D` alone is trivially independent of any evaluative parameter `V`. -/
 theorem independent_of_dynamics {D : Type u} {V : Type v} (law : D → Prop) :

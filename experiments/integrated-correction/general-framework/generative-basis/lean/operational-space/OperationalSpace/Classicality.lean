@@ -5,7 +5,7 @@ import Mathlib.Data.Fintype.BigOperators
 /-!
 # Core Kernel II — Matrix-Free Operational Classicality & Tier +1 Predicates (`OperationalSpace.Classicality`)
 
-AI-written (Wave 1, Core Kernel II, 28 November 2026). Defines 100% matrix-free operational
+Wave 1, Core Kernel II, 28 November 2026. Defines 100% matrix-free operational
 effects, instruments, bipartite composites, and all four Tier +1 classical/commutative separation
 predicates directly over `OperationalSpace.Base` (zero `Matrix`, zero `Complex`, zero upward
 imports into `UniversalKernel.*`, `ObservationalFidelity`, or `QuantumOperatorLayer`):

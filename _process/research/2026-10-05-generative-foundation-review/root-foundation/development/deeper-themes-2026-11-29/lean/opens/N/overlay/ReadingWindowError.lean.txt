@@ -1,0 +1,130 @@
+import Becoming.ReadingLag
+import Becoming.ReadingNoiseCourse
+import Becoming.ReadingWindowOrder
+
+/-! # How many equally weighted readings to keep
+
+The signs have unit weight and branch independently at each date. The two
+sides of the squared gap encode signed noise without clipping. A window of
+width w has 2^w sign histories and its mean has denominator w. Consequently
+dividing the counted error by 2^w w² gives the actual mean squared error. -/
+
+namespace Becoming.ReadingWindow
+
+/-- The sum over sign histories of the squared numerator of the error at the
+right endpoint, using all n+1 readings from start S with equal weight. -/
+def error (q : Nat → Nat) (e S n : Nat) : Nat :=
+  total (Typicality.courses (n + 1))
+    (ReadingSpread.loss e (total (steps S (n + 1)) q) ((n + 1) * q (S + n)))
+
+/-- Dividing the counted squared numerators by this positive number gives mean
+squared error for n+1 readings, including the count of sign histories. -/
+def denominator (n : Nat) : Nat := 2 ^ (n + 1) * ((n + 1) * (n + 1))
+
+/-- Unit reading weights specialize the weighted error to a window of w
+independent signs, leaving w copies of the single-reading variance. -/
+private theorem window_moment (q : Nat → Nat) (e S n : Nat) :
+    let w := n+1
+    let bias := gap (total (steps S w) q) (w*q (S+n))
+    error q e S n = 2^w * (bias*bias + w*(e*e)) := by
+  unfold error
+  rw [ReadingNoiseWeight.loss_eq_countedError, ReadingNoiseWeight.weighted_error,
+    GrammarLaws.length_replicate, total_replicate]
+  dsimp only
+  rw [Nat.mul_one, Nat.mul_comm (e*e) (n+1)]
+
+/-- With only the present reading, mean squared error is e² on every course. -/
+theorem newest_error (q : Nat → Nat) (e S : Nat) : error q e S 0 = 2 * (e*e) := by
+  rw [window_moment]
+  change 2 * (gap (q S + 0) (1 * q S) * gap (q S + 0) (1 * q S) + 1 * (e*e)) = _
+  rw [Nat.add_zero, Nat.one_mul, gap_self, Nat.zero_mul, Nat.zero_add, Nat.one_mul]
+
+/-- If twice the first side plus k equals twice the second, twice their gap is k. -/
+private theorem doubled_gap {a b k : Nat} (eqn : 2*a + k = 2*b) : 2 * gap a b = k := by
+  have le : a ≤ b := Nat.le_of_mul_le_mul_left
+    (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_of_eq eqn)) (by decide : 0 < 2)
+  obtain ⟨g, rfl⟩ := le_dest le
+  rw [Nat.mul_add] at eqn
+  rw [gap_comm, gap_add_self]
+  exact (Naturals.add_left_cancel eqn).symm
+
+/-- On any stretch of n increments equal to d, the mean of its w=n+1 independent
+fair noisy readings has mean squared error (nd/2)² + e²/w. The natural equality
+clears the count of histories and both mean denominators. -/
+theorem ramp_error (q : Nat → Nat) (d e S n : Nat)
+    (rise : ∀ i, i < n → q (S + i + 1) = q (S + i) + d) :
+    4 * error q e S n =
+      2 ^ (n+1) * ((n+1) * ReadingWindowOrder.numerator d (e*e) n) := by
+  let w := n+1
+  let a := total (steps S w) q
+  let b := w * q (S+n)
+  have eqn := ReadingLag.window_mean_lag q d S n rise
+  rw [mul_turn (n+1) 2] at eqn
+  have lag : 2 * gap a b = w * (n*d) := doubled_gap eqn
+  rw [window_moment, mul_turn 4]
+  apply congrArg (2 ^ (n+1) * ·)
+  change 4 * (gap a b * gap a b + w * (e * e)) =
+    w * ((d*d) * (n*n) * w + 4 * (e*e))
+  have scaled : 4 * (gap a b * gap a b) = w * ((d*d)*(n*n)*w) := by
+    calc
+      _ = (2 * gap a b) * (2 * gap a b) :=
+        (Naturals.mul_mul_mul_comm 2 (gap a b) 2 (gap a b)).symm
+      _ = (w * (n*d)) * (w * (n*d)) := by rw [lag]
+      _ = w * ((d*d)*(n*n)*w) := by
+        rw [mul_assoc_nat, mul_turn (n*d) w, Nat.mul_comm w ((n*d)*(n*d)),
+          Nat.mul_comm n d, Naturals.mul_mul_mul_comm d n d n]
+  rw [Nat.mul_add, scaled, mul_turn 4 w, ← Nat.mul_add]
+
+/-- The ramp error bounds the same window on every natural course whose n
+increments inside it have size at most d. The rising ramp attains the bound. -/
+theorem sharp_window_bound (q : Nat → Nat) (d e S n : Nat)
+    (moves : ∀ t, S ≤ t → t < S+n → gap (q t) (q (t+1)) ≤ d) :
+    4 * error q e S n ≤
+      2 ^ (n+1) * ((n+1) * ReadingWindowOrder.numerator d (e*e) n) := by
+  rw [← ramp_error (fun t => d*t) d e S n (fun _ _ => rfl)]
+  exact Nat.mul_le_mul_left 4 (ReadingNoiseCourse.window_error_le_ramp q d e S n moves)
+
+/-- For adjacent dates on the ramp, the noiseless error numerator of weights
+[m,1] has magnitude d. Counting the independent signs agrees at any start level. -/
+private theorem adjacent_count (base d e n m : Nat) :
+    ReadingNoiseCourse.courseError [true, false] (ReadingWeight.adjacentDate n)
+      (fun fresh => if fresh then m else 1) e (fun t => base + d*t) =
+      ReadingNoiseWeight.countedError e [m, 1] d 0 := by
+  rw [ReadingNoiseCourse.weighted_ramp_error, ReadingNoiseWeight.weighted_error, gap_zero]
+  let ages := (n+1-(n+1))*m + ((n+1-n)*1 + 0)
+  change 4 * ((d*ages)*(d*ages) + (e*e)*(m*m+1)) =
+    4 * (d*d + (e*e)*(m*m+1))
+  have one : ages = 1 := by
+    dsimp only [ages]
+    rw [Nat.sub_self, Nat.zero_mul, succ_sub_self, Nat.zero_add]
+  rw [one, Nat.mul_one]
+
+/-- On a ramp, weighting the newest reading by m and its predecessor by one
+strictly improves on the counted newest reading exactly when d² < 2e²m.
+For positive e this is m > d²/(2e²), with previous share 1/(m+1). -/
+theorem previous_reading_helps_iff (base d e n m : Nat) :
+    let q := fun t => base + d*t
+    let pair := ReadingNoiseCourse.courseError [true, false] (ReadingWeight.adjacentDate n)
+      (fun fresh => if fresh then m else 1) e q
+    pair * denominator 0 < error q e (n+1) 0 * (4 * ((m+1)*(m+1))) ↔
+      d*d < 2*((e*e)*m) := by
+  dsimp only
+  rw [adjacent_count, newest_error, Nat.mul_comm _ (denominator 0)]
+  rw [mul_assoc_nat 2, mul_turn (e*e) 4]
+  have cancel (a b : Nat) : 2*a < 2*b ↔ a < b :=
+    ⟨Naturals.lt_of_mul_lt_mul_left, fun h => Nat.mul_lt_mul_of_pos_left h (by decide)⟩
+  exact (cancel _ _).trans (ReadingNoiseWeight.previous_reading_helps_iff e d m)
+
+/-- At consecutive dates on a natural ramp and positive noise amplitude, the
+weights d²+1 and one give a mean squared error strictly below e². -/
+theorem weighted_pair_beats_newest (base d e n : Nat) (noisy : 0 < e) :
+    let m := d*d + 1
+    let den := 4 * ((m+1) * (m+1))
+    let pair := ReadingNoiseCourse.courseError [true, false] (ReadingWeight.adjacentDate n)
+      (fun fresh => if fresh then m else 1) e (fun t => base + d*t)
+    pair < den * (e*e) := by
+  dsimp only
+  rw [adjacent_count, mul_assoc_nat 4, Nat.mul_comm _ (e*e)]
+  exact ReadingNoiseWeight.some_memory_helps e d noisy
+
+end Becoming.ReadingWindow

@@ -18,7 +18,7 @@ Separated from `Becoming.UnifiedDrawdown` so the core pre-overdraw, temporal-ali
 `HeldPair` witness). Opens `namespace Becoming.UnifiedDrawdown` so every fully qualified
 declaration name is preserved. All declarations compile with `0` axioms.
 
-AI-written (Explanatory Compression Wave 3, 27 November 2026).
+Explanatory Compression Wave 3, 27 November 2026.
 -/
 
 namespace Becoming

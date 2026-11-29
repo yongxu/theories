@@ -1,0 +1,111 @@
+import Becoming.BoundedAdmissions
+import Becoming.WideningOrder
+import Becoming.ComparingCourses
+
+namespace Becoming
+
+namespace Web
+
+/-- A family admits a strict order extending every eventual widening and putting every by-name
+keeper above every nonkeeper if each nonkeeper returns within an admission bound of its own. -/
+theorem ranksWideningOnTail_of_admission_bounds {F C A : Type} {W : Web F C}
+    {course : A → Nat → C → Nat}
+    (bounded : ∀ a, ¬ W.KeepsWideningOnTail itself (course a) →
+      W.ReturnsWithinAdmissionBound (course a)) :
+    ∃ above, W.RanksWideningOnTail itself course above := by
+  apply (ranksWideningOnTail_iff (W := W) (R := itself) (course := course)).mpr
+  intro a b widens stops keeps
+  obtain ⟨U, opens⟩ := keeps
+  obtain ⟨T, includes⟩ := (eventuallyWidens_iff.mp widens).1
+  exact not_includesFrom_of_admission_bound (bounded a stops) opens includes
+
+end Web
+
+namespace LagWitness
+
+open OwnCondition
+
+/-- The three level paths compared on the own-condition web. -/
+inductive CourseName where
+  | rising | lagging | travelling
+
+/-- The rising path admits the names through the current step, the lagging one those before
+it, and the travelling one only the current name. -/
+def byNameCourse : CourseName → Nat → Nat → Nat
+  | .rising => rising
+  | .lagging => lagging
+  | .travelling => travelling
+
+/-- On these three paths a strict order respecting every eventual widening places rising above
+lagging by eventual widening, then lagging above travelling by keeping widening by name.
+The status-first order and the stock tail order both rank lagging above travelling,
+and neither eventually widens the other. -/
+theorem rising_above_lagging_above_travelling :
+    (∃ above, web.RanksWideningOnTail Web.itself byNameCourse above ∧
+      above .rising .lagging ∧ above .lagging .travelling) ∧
+    web.KeepsWideningOnTail Web.itself rising ∧ web.KeepsWideningOnTail Web.itself lagging ∧
+    ¬ web.KeepsWideningOnTail Web.itself travelling ∧ web.EventuallyWidens rising lagging ∧
+    web.WidensByKeeping Web.itself lagging travelling ∧ web.TailOrder lagging travelling ∧
+    ¬ web.EventuallyWidens lagging travelling ∧ ¬ web.EventuallyWidens travelling lagging := by
+  have rise : web.KeepsWideningOnTail Web.itself rising := ⟨0, rising_keeps_widening⟩
+  have keeps : web.KeepsWideningOnTail Web.itself lagging :=
+    ⟨0, lagging_keeps_widening⟩
+  have widens : web.EventuallyWidens rising lagging :=
+    Web.WidensWithoutEnd.eventually ⟨Delayed.rising_widens.1, fun t =>
+      ⟨t, t, Nat.le_refl t, rising_iff.mpr (Nat.le_refl t),
+       fun admitted => Nat.lt_irrefl t (lagging_iff.mp admitted)⟩⟩
+  have bounded : web.ReturnsWithinAdmissionBound travelling := by
+    refine ⟨1, fun t => ⟨t, Nat.le_refl t, ?_⟩⟩
+    intro fs distinct all
+    apply length_le_of_sub (m := [t]) distinct
+    intro f mem
+    have same := travelling_iff.mp (all f mem)
+    cases same
+    exact List.Mem.head _
+  have stops : ¬ web.KeepsWideningOnTail Web.itself travelling :=
+    fun ⟨U, opens⟩ => Web.not_includesFrom_of_admission_bound (T := 0) bounded opens
+      (fun _ _ _ h => h)
+  have ⟨above, order⟩ := Web.ranksWideningOnTail_of_admission_bounds
+    (W := web) (course := byNameCourse) (fun
+      | .rising, no => (no rise).elim
+      | .lagging, no => (no keeps).elim
+      | .travelling, _ => bounded)
+  exact ⟨⟨above, order, order.widens .rising .lagging widens,
+      order.keeps .lagging .travelling keeps stops⟩,
+    rise, keeps, stops, widens, Web.widensByKeeping_of_keeps keeps stops, tailOrder_decides⟩
+
+end LagWitness
+
+namespace OwnCondition
+
+/-- On the own-condition web, keeping widening by name ranks rising above full. At every
+step full includes the whole rising range and also admits the next name, which rising lacks. -/
+theorem rising_above_full :
+    web.WidensByKeeping Web.itself rising full ∧ web.Includes full rising ∧
+      ∀ t, web.Admits (full t) t (t + 1) ∧ ¬ web.Admits (rising t) t (t + 1) :=
+  ⟨Web.widensByKeeping_of_keeps ⟨0, not_monotone.2.1⟩
+     (fun ⟨T, keeps⟩ => not_monotone.2.2 T keeps),
+   not_monotone.1.1, fun t => ⟨full_admits, fun h => Nat.not_succ_le_self t (rising_iff.mp h)⟩⟩
+
+/-- On all level sequences of the own-condition web, keeping widening by name on a tail is
+neither verifiable nor refutable by a finite stretch. Rising keeps widening and full stops. -/
+theorem keeping_widening_neither :
+    ¬ Verifiable (fun r : Run (Sequences.process (Nat → Nat)) =>
+      web.KeepsWideningOnTail Web.itself r.act) ∧
+    ¬ Refutable (fun r : Run (Sequences.process (Nat → Nat)) =>
+      web.KeepsWideningOnTail Web.itself r.act) :=
+  Web.widening_neither (l := rising) (m := full) ⟨0, not_monotone.2.1⟩
+    (fun ⟨T, keeps⟩ => not_monotone.2.2 T keeps)
+
+/-- On all courses of the own-condition web there is no strict order extending every
+eventual widening and placing every by-name keeper above every nonkeeper. This gives
+the saturation reading of `not_monotone` for eventual widening. -/
+theorem no_order_on_all_courses :
+    ¬ ∃ above, web.RanksWideningOnTail Web.itself (fun l : Nat → Nat → Nat => l) above :=
+  fun order => (Web.ranksWideningOnTail_iff (W := web) (R := Web.itself)
+    (course := fun l : Nat → Nat → Nat => l)).mp order full rising full_eventually_widens_rising
+      (fun ⟨T, keeps⟩ => not_monotone.2.2 T keeps) ⟨0, rising_keeps_widening⟩
+
+end OwnCondition
+
+end Becoming

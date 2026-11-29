@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T08:00:08+00:00",
+  "reviewed_at_utc": "2026-11-29T19:17:16+00:00",
   "statement": {
     "en": "Handoffs between supplied concern stages keep each concerned entity concerned and its source floor met. In a two-type replicator a prestated wide-concern type gains share exactly when a supplied payoff inequality holds. W3 carries three harm blocks through a stochastic step and a quantum readout."
   },
@@ -28,16 +28,15 @@
       ]
     },
     {
-      "en": "Open concern stages admit non-sealing extensions, finite-circle tower escape, infinite diagonal live-context escape, ScopeLadder escalation (1 -> 2 -> 4 -> 5), and cross-regime widening, greedy-barrier, and one-way downstream wall joins alongside a 0-authored-axiom evaluative firewall.",
+      "en": "Open concern stages admit non-sealing extensions, finite-circle tower escape, infinite diagonal live-context escape, ScopeLadder escalation (1 -> 2 -> 4 -> 5), and greedy-barrier and one-way downstream wall joins alongside a 0-authored-axiom evaluative firewall.",
       "declarations": [
-        "ConcernEmergence.endogenous_concern_widening_phase_transition",
         "ConcernEmergence.greedy_multi_entity_concern_barrier",
         "ConcernEmergence.hard_one_way_downstream_not_entails_wall",
         "ConcernEmergence.open_concern_universal_non_sealing",
         "ConcernEmergence.concern_tower_exceeds_every_fixed_circle",
         "ConcernEmergence.concern_diagonal_escapes_fixed_live_context",
         "ConcernEmergence.scope_ladder_concern_escalation",
-        "ConcernEmergence.genuineConcernEmergenceLaw_inhabited",
+        "ConcernEmergence.concernKeptNonSealingEntitiesGrow_towerStep",
         "ConcernEmergence.concernEmergence_evaluative_firewall"
       ]
     },
@@ -66,10 +65,10 @@
       "en": "In L2 (0 project-L3 imports), replicator dynamics establish the assortment/gate drift trichotomy (r + (1 - r) * q) * b vs c, bistable tipping x* = (c - b0) / s and hysteresis, discount threshold c / (b + c) vs one-way impossibility and real-myopia non-entailment, ApproxCondensation / FastSlowManifold harm tubes with step-2 silent breach, and exact delta = 1/8 sharpness for paramLeakyHarmKernel.",
       "declarations": [
         "ConcernEmergence.ContinuousPhase.assort_phase_drift_sign_iff",
-        "ConcernEmergence.ContinuousPhase.subcritical_wide_concern_vanishes",
-        "ConcernEmergence.ContinuousPhase.supercritical_wide_concern_invades_and_persists",
+        "ConcernEmergence.ContinuousPhase.assortOrbit_to_zero_of_coupling_lt",
+        "ConcernEmergence.ContinuousPhase.assortOrbit_kernel_to_one_of_lt_coupling",
         "ConcernEmergence.ContinuousPhase.assortment_phase_flip_witness",
-        "ConcernEmergence.ContinuousPhase.bistable_critical_mass_phase_transition",
+        "ConcernEmergence.ContinuousPhase.synergyOrbit_two_basins_at_tippingPoint",
         "ConcernEmergence.ContinuousPhase.bistable_hysteresis_irreversibility",
         "ConcernEmergence.ContinuousPhase.discount_myopia_phase_threshold_iff",
         "ConcernEmergence.ContinuousPhase.oneway_downstream_no_discount_threshold",
@@ -97,13 +96,13 @@
       ]
     },
     {
-      "en": "PeriodicTable instantiates W3's 3-block L1-to-L2 harm-condensation bridge, separates the mutually coupled 8-field zero-free-parameter L1 <-> L2 <-> L3 CoupledThreeLayerCoreLaw (on the 2-block eqLeft toggle) cleanly from the companion regime-specific ConcernPhaseRegimeBundleLaw, proves the 4-dimension evaluative firewalls, and synthesizes the cross-layer Periodic Table.",
+      "en": "PeriodicTable instantiates W3's 3-block L1-to-L2 harm-condensation bridge, separates the mutually coupled 8-field zero-free-parameter L1 <-> L2 <-> L3 NonConstantCondensesAcrossThreeLayers (on the 2-block eqLeft toggle) cleanly from the companion regime-specific ConcernPhaseRegimeCells, proves the 4-dimension evaluative firewalls, and synthesizes the cross-layer Periodic Table.",
       "declarations": [
         "ConcernEmergence.PeriodicTable.w3_l1_to_l2_harm_condensation_instantiation",
         "ConcernEmergence.PeriodicTable.w3Closed_exact_commutation_and_lumpable",
         "ConcernEmergence.PeriodicTable.w2Toggle_l3_edgeLaw_matches_lazy_condensation",
-        "ConcernEmergence.PeriodicTable.coupledThreeLayerCoreLaw_inhabited",
-        "ConcernEmergence.PeriodicTable.concernPhaseRegimeBundleLaw_inhabited",
+        "ConcernEmergence.PeriodicTable.nonConstantCondensesAcrossThreeLayers_canonical",
+        "ConcernEmergence.PeriodicTable.concernPhaseRegimeCells_canonical",
         "ConcernEmergence.PeriodicTable.concernEmergence_three_layer_combined_firewall",
         "ConcernEmergence.PeriodicTable.concernEmergence_multi_dim_firewall",
         "ConcernEmergence.PeriodicTable.concernEmergence_coupled_firewall_of_independent",
@@ -188,7 +187,7 @@
       "en": "L1 harm-aware Moore refinement (harmBehavRefineEq) and 3-block MacroBlock quotients require no Quot.sound or Mathlib imports."
     },
     {
-      "en": "CoupledThreeLayerCoreLaw carries zero uncoupled free side-parameters (l3DisturbScale lives in ConcernPhaseRegimeBundleLaw); l2Cond.lamMacro < 1 is an upper-bound contraction certificate."
+      "en": "NonConstantCondensesAcrossThreeLayers carries zero uncoupled free side-parameters (l3DisturbScale lives in ConcernPhaseRegimeCells); l2Cond.lamMacro < 1 is an upper-bound contraction certificate."
     }
   ],
   "does_not_show": [
@@ -198,7 +197,7 @@
     },
     {
       "kind": "scope",
-      "en": "Widening is by a supplied next stage that declares the new entity concerned (adjoined, tower and ladder stages); genuineConcernEmergenceLaw_inhabited is the prestated tower's step from level 1 to level 2."
+      "en": "Widening is by a supplied next stage that declares the new entity concerned (adjoined, tower and ladder stages); concernKeptNonSealingEntitiesGrow_towerStep is the prestated tower's step from level 1 to level 2."
     },
     {
       "kind": "scope",
@@ -210,7 +209,7 @@
     },
     {
       "kind": "scope",
-      "en": "Does not conflate companion regime models (ConcernPhaseRegimeBundleLaw, widening, coalition specs) with one shared Markov chain, nor claim delta = 1/8 holds outside 1/2-contractive paramLeakyHarmKernel at tolerance 1/4."
+      "en": "Does not conflate companion regime models (ConcernPhaseRegimeCells, widening, coalition specs) with one shared Markov chain, nor claim delta = 1/8 holds outside 1/2-contractive paramLeakyHarmKernel at tolerance 1/4."
     },
     {
       "kind": "scope",
@@ -248,7 +247,7 @@
     "en": "Formalizes how bounded adaptive systems with open entity/state carriers carry a supplied concern circle, and supplied widenings of it, through anti-aliasing and conservative non-inflation ConcernPullback handoffs, preserve minority safety via harm-aware Moore scale condensation inside a unique viability cone, cross continuous assortment/synergy/discount phase thresholds with family-specific 1/8 leakage sharpness, and encounter non-commuting monitoring harm and entangled Bell irreducibility in L3 while honoring not_entails."
   },
   "validation_scope": {
-    "en": "The source-bound ConcernEmergence receipt 20261129T005550.390775Z covers 7 modules, 179 theorems and 390 declarations, including 72 L1 theorems with zero authored axioms. The optimized suite passed 6 module controls, 17 probe controls, 32 localized mutations and 36 proof-body joins. The separate held-out lab used 1,360 episodes on 240 tapes with 19 tests. The Rule 2 experiments cover their registered regimes."
+    "en": "The source-bound ConcernEmergence receipt 20261129T170717.036898Z covers 7 modules, 178 theorems and 389 declarations, including 71 L1 theorems with zero authored axioms. The optimized suite passed 6 module controls, 17 probe controls, 32 localized mutations and 34 proof-body joins. The separate lab used 1,360 episodes on 240 tapes with 19 tests; its freeze file landed in the same commit as its results, so the test ledger lists it under no prediction. The Rule 2 experiments cover their registered regimes."
   },
   "next_delta": {
     "en": "A human cold read can test whether the finite W3 bridge and its independent Bell and finite-plant witnesses are clear. The continuous neural representation experiment is deferred to Ren’s later run."
@@ -260,7 +259,7 @@
     "ConcernEmergence.concern_tower_exceeds_every_fixed_circle",
     "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4",
     "ConcernEmergence.ScaleConcern.w2_dynamics_only_minority_erasure_wall",
-    "ConcernEmergence.ContinuousPhase.bistable_critical_mass_phase_transition",
+    "ConcernEmergence.ContinuousPhase.synergyOrbit_two_basins_at_tippingPoint",
     "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff",
     "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
     "ConcernEmergence.PeriodicTable.concernEmergence_three_layer_combined_firewall",
@@ -299,7 +298,7 @@
       "id": "non-possessive-generative-coupling-and-love-field",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Joins GenerativeViability.LoveField and LoveFieldBridges (careFieldGate, l2_stochastic_care_field_capacity_iff, commuting vs intrusive L3 care) in ScaleConcern, QuantumConcern, and PeriodicTable."
+        "en": "Joins GenerativeViability.LoveField, LoveFieldBridges and DynamicSubalgebraBoundary (careFieldGate, three_class_mean_increment_identity_and_threshold, operational_widening_qubit_witness) in ScaleConcern, QuantumConcern, and PeriodicTable."
       }
     },
     {
@@ -358,19 +357,19 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
       "role": "statement",
       "declarations": [],
-      "sha256": "1b1d29f6cd0ea070ba40e9274c82d24f610925693060ad3f6cf643f0a191b387"
+      "sha256": "e9f3323655a81a39da66f2be3353694f618c67dd214d46264652d7241045114f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md",
       "role": "review",
       "declarations": [],
-      "sha256": "52bcd7e8c2d1a6bd3fe64e7b12c16c6e950db661fbb6725b709f544a2ee43312"
+      "sha256": "f169cd21c1af873a521acf8a5905de0d250f93a38bb5709d2785f005f813dc0f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "00dc74a1f5523d7d9b93a3c60c5503b203a8114f3d57b865a80d0a5cc0ad3a4e"
+      "sha256": "7883b157f92cceb63b2cfd5d587a21448577d053f2b84131f5ea95648fc8cc20"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/Core.lean",
@@ -386,17 +385,16 @@
         "ConcernEmergence.w1RelabelStage_admits_diagonal_proj_without_rule2_grounding",
         "ConcernEmergence.anchored_concernHandoff_rejects_entity_aliasing",
         "ConcernEmergence.w1_independent_reserve_entity_expansion",
-        "ConcernEmergence.endogenous_concern_widening_phase_transition",
         "ConcernEmergence.greedy_multi_entity_concern_barrier",
         "ConcernEmergence.hard_one_way_downstream_not_entails_wall",
         "ConcernEmergence.open_concern_universal_non_sealing",
         "ConcernEmergence.concern_tower_exceeds_every_fixed_circle",
         "ConcernEmergence.concern_diagonal_escapes_fixed_live_context",
         "ConcernEmergence.scope_ladder_concern_escalation",
-        "ConcernEmergence.genuineConcernEmergenceLaw_inhabited",
+        "ConcernEmergence.concernKeptNonSealingEntitiesGrow_towerStep",
         "ConcernEmergence.concernEmergence_evaluative_firewall"
       ],
-      "sha256": "1bcb2fc6acc18c76e6a5699f54d50141de32edd8fb96a4bde5f235baa427a361"
+      "sha256": "0fb213c1577efe1fedbb3a272ae915e1a1121522e3d6b56cd74c477795970838"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ScaleConcern.lean",
@@ -423,17 +421,17 @@
         "ConcernEmergence.ScaleConcern.outcome_lifts_agree_on_singletons",
         "ConcernEmergence.ScaleConcern.mixed_high_separates_outcome_lifts"
       ],
-      "sha256": "96f877863bf3e410c9dca3b50d06d865c58b631132cac453ff55add52b9026fc"
+      "sha256": "e60e290ba59cf38aa9e52e5a34cc9faa482bc53d84a15e8b1397ad9be24b611a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ContinuousPhase.lean",
       "role": "proof",
       "declarations": [
         "ConcernEmergence.ContinuousPhase.assort_phase_drift_sign_iff",
-        "ConcernEmergence.ContinuousPhase.subcritical_wide_concern_vanishes",
-        "ConcernEmergence.ContinuousPhase.supercritical_wide_concern_invades_and_persists",
+        "ConcernEmergence.ContinuousPhase.assortOrbit_to_zero_of_coupling_lt",
+        "ConcernEmergence.ContinuousPhase.assortOrbit_kernel_to_one_of_lt_coupling",
         "ConcernEmergence.ContinuousPhase.assortment_phase_flip_witness",
-        "ConcernEmergence.ContinuousPhase.bistable_critical_mass_phase_transition",
+        "ConcernEmergence.ContinuousPhase.synergyOrbit_two_basins_at_tippingPoint",
         "ConcernEmergence.ContinuousPhase.bistable_hysteresis_irreversibility",
         "ConcernEmergence.ContinuousPhase.discount_myopia_phase_threshold_iff",
         "ConcernEmergence.ContinuousPhase.oneway_downstream_no_discount_threshold",
@@ -457,7 +455,7 @@
         "ConcernEmergence.ContinuousPhase.replicatorODE_local_exists",
         "ConcernEmergence.ContinuousPhase.assortmentODE_drift"
       ],
-      "sha256": "c8f102a7f65885f92027c358ce62bd7b7652727e415b06c9669f779e23a9b864"
+      "sha256": "93ed9804a311b1b926a015f6a9b72a6a6cf140db34a2eb02eaaa53f0a3d38691"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/QuantumConcern.lean",
@@ -474,7 +472,7 @@
         "ConcernEmergence.QuantumConcern.l3_entangled_relational_concern_wall",
         "ConcernEmergence.QuantumConcern.l3_concern_commutative_recovers_classical"
       ],
-      "sha256": "3583423006fdc61ec87faeb823732b57a8b56f4389de82f609b9ae9e74cc61a4"
+      "sha256": "857e2ffc56d0d3c15b494bdd72f43fff9cb32e2b2c5a60dfd4873e97b4f46e81"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/PeriodicTable.lean",
@@ -483,8 +481,8 @@
         "ConcernEmergence.PeriodicTable.w3_l1_to_l2_harm_condensation_instantiation",
         "ConcernEmergence.PeriodicTable.w3Closed_exact_commutation_and_lumpable",
         "ConcernEmergence.PeriodicTable.w2Toggle_l3_edgeLaw_matches_lazy_condensation",
-        "ConcernEmergence.PeriodicTable.coupledThreeLayerCoreLaw_inhabited",
-        "ConcernEmergence.PeriodicTable.concernPhaseRegimeBundleLaw_inhabited",
+        "ConcernEmergence.PeriodicTable.nonConstantCondensesAcrossThreeLayers_canonical",
+        "ConcernEmergence.PeriodicTable.concernPhaseRegimeCells_canonical",
         "ConcernEmergence.PeriodicTable.concernEmergence_three_layer_combined_firewall",
         "ConcernEmergence.PeriodicTable.concernEmergence_multi_dim_firewall",
         "ConcernEmergence.PeriodicTable.concernEmergence_coupled_firewall_of_independent",
@@ -497,19 +495,19 @@
         "ConcernEmergence.PeriodicTable.w3_merge_ff_ft_breaks_trace",
         "ConcernEmergence.PeriodicTable.w3_tower_unused_mass"
       ],
-      "sha256": "17a9baf331957ded8427c1aff6ab23622494b9708ebf0fad73aa31c2f3a12b90"
+      "sha256": "835ebffbc88fdd4ace3f98d5f3bcc10914da3479fa17cd77c4bf2720f80dd27f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "cc76c1c322825a93c1e4bc022bcb247ad4dc0de7da874dd9d71e09cd412d2c49"
+      "sha256": "4742e946e86001ce88ff8b953cf86a5d1f37af86d9c6d8ae1764d575ba890b2a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/test_concern_emergence_tampers.py",
       "role": "provenance",
       "declarations": [],
-      "sha256": "5e9de2ae82bf0eb83e4ffe838ae4984bec492e0cedd1358224eab44a6663f3a5"
+      "sha256": "ddf9d171d3f9ee035212614694a660bbb411a1c7ceb5df76859e156cce627e67"
     },
     {
       "path": "experiments/concern-emergence-lab/RESULTS.md",
@@ -529,7 +527,7 @@
         "ConcernEmergence.CompositionalOpen.quadratic_handoff_certifies_kernel",
         "ConcernEmergence.CompositionalOpen.asynchronous_boundary_step"
       ],
-      "sha256": "6c0a942ce36e8d75a46e4e50e06aa0718df226f856fdfec3f4c29ac078484b25"
+      "sha256": "986602b32d6cbdfd6d1c7f8a8424724ce72032f8cf691312a726133b2e8ec9ab"
     }
   ],
   "proof_bindings": [
@@ -598,6 +596,15 @@
     },
     {
       "en": "29 November 2026. Retitled from \"Endogenous concern-order emergence across open ontologies and L1–L3 phases\"; the statement changed to lead with what is proved: handoffs between supplied stages that preserve concern, and the replicator condition under which a prestated wide-concern type gains share. Three does_not_show items added: the concern circle is supplied per stage, widening is by a supplied stage that declares the new entity concerned, and the L2 assortment and synergy results are selection between two prestated types under supplied payoffs. The first not-required line and the correspondence now say that each stage supplies its circle. The record id, declarations, source hashes and proof bindings are unchanged."
+    },
+    {
+      "en": "29 November 2026. Declaration lists changed. ConcernEmergence.endogenous_concern_widening_phase_transition is removed from the Lean and from the second law and the Core.lean reference: its proof was a tuple of eight upstream theorem applications on separate specs, and no declaration called it; the second law no longer names cross-regime widening. Renamed to what the statements prove, with statements and proofs unchanged: genuineConcernEmergenceLaw_inhabited to concernKeptNonSealingEntitiesGrow_towerStep (with its predicate GenuineConcernEmergenceLaw to ConcernKeptNonSealingEntitiesGrow, and GenuineScaleConcernLaw to ScaleConcernKeptNonSealingEntitiesGrow), and in ContinuousPhase subcritical_wide_concern_vanishes to assortOrbit_to_zero_of_coupling_lt, supercritical_wide_concern_invades_and_persists to assortOrbit_kernel_to_one_of_lt_coupling, and bistable_critical_mass_phase_transition to synergyOrbit_two_basins_at_tippingPoint. The correspondence names three_class_mean_increment_identity_and_threshold and operational_widening_qubit_witness for the love-field joins."
+    },
+    {
+      "en": "30 November 2026. Validation scope brought to the receipt of the second round of row KJ (one theorem, a tuple of upstream results with no caller, was removed in the renames, so 178 theorems, 389 declarations, 71 L1 theorems and 34 proof-body joins), and the lab is no longer called held-out: its freeze file landed with its results."
+    },
+    {
+      "en": "30 November 2026 (train TR-30N, row NP): the declarations renamed by row NP at what they state, statements and proofs unchanged, are named here by their new names: `ConcernPhaseRegimeBundleLaw` → `ConcernPhaseRegimeCells`, `CoupledThreeLayerCoreLaw` → `NonConstantCondensesAcrossThreeLayers`, `concernPhaseRegimeBundleLaw_inhabited` → `concernPhaseRegimeCells_canonical`, `coupledThreeLayerCoreLaw_inhabited` → `nonConstantCondensesAcrossThreeLayers_canonical`. AI-written."
     }
   ]
 }

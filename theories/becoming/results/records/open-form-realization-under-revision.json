@@ -324,7 +324,7 @@
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/RISK-CONDITIONING-INTEGRATION.md",
       "role": "integration",
-      "sha256": "00dcf78a080f74a1c8513c038e8ba2e6a3e1a36e8b882f906e6232dc6ba79bb1",
+      "sha256": "a79a03b3cc3e643df872c77518b582ae7461b57e83f3c98373192674e1659175",
       "declarations": []
     },
     {
@@ -387,7 +387,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RenewalBound.lean",
       "role": "proof",
-      "sha256": "75e954312a9d8384f1d5179e9bd9a0ac191a20e46cf1a76eeb38d29346cd47e1",
+      "sha256": "cbcb003129ba504c3757dc1992734df03d55f7fd0a27b3d0aa8ea9a206fb5150",
       "declarations": [
         "Becoming.RenewalBound.renewal_within_rank_bound"
       ]
@@ -403,7 +403,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
       "declarations": []
     }
   ],
