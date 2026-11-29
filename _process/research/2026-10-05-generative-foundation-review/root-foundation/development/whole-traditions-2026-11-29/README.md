@@ -2,6 +2,8 @@
 
 *Row WT, 29 November 2026, late. Claude session (fork 3 of "Core domains and unexplored wisdoms"), at [Ren's word](../../../../../../sources/15-codex-theory-conversations/2026-11-29-whole-traditions-onto-the-map.md): "use astra ultra to spawn parallel agent teams to fully add them to our map"; to this session: "you are the fork that look into the whole traditions space". Eight readings by Codex astra at ultra effort; this page is the session's synthesis of them. AI-written.*
 
+*Where it landed: this folder, Ren's filed words, row WT's board line and the rendered indexes reached main inside commit b628aac78 (titled as row NS's claim), because they were staged in the shared index when that commit ran. Their content is row WT's final, as checked against the working tree after it landed.*
+
 **The question.** Several whole traditions stood on the map only as crosswalk proposals from recollection, with no stored text and no seat on the chapters:
 - medicine;
 - Indian thought;
