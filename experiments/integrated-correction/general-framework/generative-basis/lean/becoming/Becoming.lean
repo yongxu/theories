@@ -491,6 +491,7 @@ import Becoming.Reversal
 import Becoming.Measure
 import Becoming.PairForgiveness
 import Becoming.PassingOn
+import Becoming.Soundness
 
 /-!
 # The Theory of Becoming: the formal core

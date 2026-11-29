@@ -5788,6 +5788,11 @@
       "region": "life",
       "base": "general",
       "note": "the best of a cohort after one handoff; the first size that rises (row WD6, 04)"
+    },
+    "Becoming.Soundness": {
+      "region": "significance",
+      "base": "general",
+      "note": "LG: soundness, a standard and what it is for: through a reading and its greatest fixed point, self-endorsement through a view, re-revisable by those it acts on"
     }
   }
 }
