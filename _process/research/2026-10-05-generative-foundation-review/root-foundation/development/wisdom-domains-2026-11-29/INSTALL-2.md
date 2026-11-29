@@ -23,7 +23,7 @@
 - the ecology crosswalk entry on cultural evolution, which said "many handoffs are not stated".
 
 **Checked:**
-- per lane, one scratch build against main (`lanes/WD1b/scratch-build.json`, `lanes/WD6b/scratch-build.json`): `unclean` empty, axiom reports empty;
+- per lane, one scratch build against main (`lanes/WD1b/scratch-build.json`, `lanes/WD6b/scratch-build.json`), and one joint build of the two with `JudgingTogether` ([`joint-scratch-build-2.json`](joint-scratch-build-2.json)): `unclean` empty, every axiom report empty, 87 theorems;
 - the numeraire lane: one independent read, then telling fixes, comments only, with the code identical;
 - the generations lane: two independent reads, and a fix pass that proved the learner-level identity the first read found missing;
 - `research.py lint` on the two records: no findings. Its one error is a mirror file absent from this sparse worktree.
