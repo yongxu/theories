@@ -520,6 +520,21 @@ class PassTests(GateCase):
                          {'drafts': 'passed', 'tools': 'passed', 'pages': 'passed'})
         self.assertEqual((self.runs('drafts'), self.runs('tools'), self.runs('pages')), (3, 3, 3))
 
+    def test_a_full_only_check_runs_in_a_full_run_and_is_never_selected_by_a_path(self):
+        # The directory indexes' check (row NS): only the integrator's batch writes those pages, so a path-selected run
+        # never fails a feature branch on them, and the batch's full run always runs it.
+        late = gate.Check('late', self.counting('late'), ('**',), added=True, full_only=True)
+        checks = three(self.counting) + (late,)
+        self.repo.commit({'drafts/new.md': '# New\n'})
+        plan = gate.plan('main', checks=checks)
+        self.assertNotIn('late', plan['selected'])
+        self.assertIn('late', plan['skipped'])
+        self.assertEqual(plan['full_only'], ['late'])
+        self.assertNotIn('late', self.status(self.gate_run(checks=checks)[1]))
+        self.assertEqual(self.status(self.gate_run(checks=checks, full=True)[1])['late'], 'passed')
+        self.assertTrue(gate.BY_NAME['indexes'].full_only)
+        self.assertEqual(gate.BY_NAME['indexes'].command[-2:], ('check', '--indexes'))
+
     def test_only_limits_the_run_to_the_named_checks(self):
         self.repo.commit({'drafts/a.md': '# A, changed\n'})
         self.assertEqual(self.status(self.gate_run(only=['drafts'])[1]), {'drafts': 'passed'})
