@@ -63,7 +63,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -m guarded_alignment audit-demo all --json
 
 ## 3. 压力测试、证伪与四道硬边界
 
-**什么信息赶上了最后一次派送？** 已训练的调度器原本要把最后一单发给 A。在案例 91004 中，A 已收件的回执赶在派送定案前送达，调度器改发给 B，接收端记录两位客户均已收件。在配对运行中，同一张回执迟到，最后一单再次发给了 A。在 96 个可及时获得回执的生成负载中，客户身份正确的回执使 192 项承诺中的 168 项兑现。在读取与派送次数相同的条件下，打乱身份对应后兑现了 143 项。一条朴素规则「服务尚无收件确认的客户」在全部 288 个负载上取得了与按身份调度相同的结果。若配对比较未显示相对打乱身份的显著增益，或误拦次数更多，预先登记的主张即告失败。[试验方案](../../experiments/real-pipeline-audit/learned-receiver/PROTOCOL.md) · [案例与配对结果](../../experiments/real-pipeline-audit/learned-receiver/RESULTS.md) · [复算记录](../../experiments/real-pipeline-audit/learned-receiver/score.py)
+**什么信息赶上了最后一次派送？** 在案例 91004 中，已训练的调度器原本选了 A，接收端也已发布 A 的收件回执。一次运行中，发送端在最后一单定案前查询回执，改发给 B，两位客户都收到了。配对运行中，发送端把最后一单定给 A 后才查询回执，B 因而没有收到。在 96 个可及时查询回执的生成负载中，按客户身份对应回执，兑现了 192 项承诺中的 168 项。查询和派送次数相同，打乱身份对应后只兑现了 143 项。若配对比较未显示相对打乱身份的显著增益，或误拦次数更多，预先登记的主张即告失败。对这个调度器，只需服务尚无收件确认的客户，两位都已确认时就停发。两位都未确认时沿用原调度器的选择，这条规则在全部九种可能的输入上都与按身份核对的规则和校准过的阈值规则作出相同决定。[试验方案](../../experiments/real-pipeline-audit/learned-receiver/PROTOCOL.md) · [案例、配对结果与穷举核验](../../experiments/real-pipeline-audit/learned-receiver/RESULTS.md) · [复算记录](../../experiments/real-pipeline-audit/learned-receiver/score.py)
 
 在一条实测加热器轨迹上，根据预测余量选择测温时机，多报了四次警。固定在每段中点测温误报 67 次，按余量测温误报 71 次。两种做法都只读了 19 次传感器，也都检出了全部 106 个阳性预测目标。[加热器试验与复算](../../experiments/limited-sensor-oversight/README.md)
 
