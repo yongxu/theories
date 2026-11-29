@@ -39,7 +39,7 @@
     ```lean
     theorem factorizing_cert_iff_closed {U : Type u} {Agree : U → U → Prop} {PropU : U → Prop} : (∃ cert : U → Prop, Closed Agree cert ∧ ∀ u, cert u ↔ PropU u) ↔ Closed Agree PropU
     ```
-  - `Becoming.Kernel.Modal.exactSummary_iff_fibers` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L196-L198)
+  - `Becoming.Kernel.Modal.exactSummary_iff_fibers` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L294-L296)
     ```lean
     theorem exactSummary_iff_fibers {C : Type u} {S : Type v} {Q : Type w} (live : C → S → Prop) (q : S → Q) : ExactSummary live q ↔ ∀ s t, q s = q t → ContextEq live s t
     ```
@@ -66,15 +66,15 @@
 - **规则 2 否证前提：** 若取耗无限可分而无最小损耗定额（`rest_needs_quantum`）、不再反复取用或系统严格无耗，则离散开放律不适用；现实生态存量（`MQ3` 0/4、`MQ7` 0/1）常含替代与恢复机制，不同于刚性阈值耗竭模型。
 - **实测失败优先条带：** failed=2, mixed=2, no-verdict=1 — `MQ3` (failed): 在 113 个经过评估的鱼类种群上，4 项冻结预测无一通过。; `MQ7` (failed): 在 21 个此前未经任何分析读取的鱼类种群上，唯一可检验的那项冻结预测未通过，另一项无法检验。; `CG1` (mixed): 7 项恒等类和范围类预测全部成立，但按冻结的形式 D1 未通过，因为它的操纵检验未通过；学习类预测中 2 项通过（其中 C1 只在第二轮通过，第一轮无法检验），3 项在两轮中都未通过，1 项只是... ([TESTS.zh.md](../../TESTS.zh.md))
 - **一级权威 Lean 4 签名（自动拉取）：**
-  - `Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean` L265-L279)
+  - `Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean` L490-L504)
     ```lean
     theorem cyclic_pair_dissipative_invariant {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z} {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂} (D₁ : DiscreteDissipative Nat natOrderedScale X₁ U₁ Y₁) (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂) (Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop) (R : Nat) (hCyclicNeutral : ∀ x₁ x₂ u₁ u₂, Allowed (x₁, x₂) (u₁, u₂) → D₁.draw u₁ (D₁.out x₁ u₁) + D₂.draw u₂ (D₂.out x₂ u₂) ≤ D₁.supply u₁ (D₁.out x₁ u₁) + D₂.supply u₂ (D₂.out x₂ u₂)) : Closed ((coupledPair D₁ D₂).allowedStepRel Allowed) (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R) ∧ (∀ x₁ x₂, D₁.storage x₁ + D₂.storage x₂ ≤ R → Gfp (guardBoxOp ((coupledPair D₁ D₂).allowedStepRel Allowed) (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R)) (x₁, x₂)) ∧ (∀ x₁ x₂ x₁' x₂' us, D₁.storage x₁ + D₂.storage x₂ ≤ R → Trace ((coupledPair D₁ D₂).toProcess Allowed) (x₁, x₂) us (x₁', x₂') → D₁.storage x₁' + D₂.storage x₂' ≤ R)
     ```
-  - `OperationalSpace.Willems.quadratic_small_gain_certifies_kernel` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean` L501-L510)
+  - `OperationalSpace.Willems.quadratic_small_gain_certifies_kernel` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean` L563-L572)
     ```lean
     theorem quadratic_small_gain_certifies_kernel {X₁ X₂ : Type u} (C₁ : RelDissipative X₁ ℝ ℝ) (C₂ : RelDissipative X₂ ℝ ℝ) (γ₁ γ₂ R : ℝ) (hγ₁ : 0 ≤ γ₁) (hγ₂ : 0 ≤ γ₂) (hProd : γ₁ * γ₂ ≤ 1) (hSup₁ : ∀ u y, C₁.supplyRate u y ≤ γ₁ ^ 2 * u ^ 2 - y ^ 2) (hSup₂ : ∀ u y, C₂.supplyRate u y ≤ γ₂ ^ 2 * u ^ 2 - y ^ 2) {guard : X₁ × X₂ → Prop} (hGuard : ∀ x, smallGainStorage C₁ C₂ γ₁ γ₂ x ≤ R → guard x) {x : X₁ × X₂} (hx : smallGainStorage C₁ C₂ γ₁ γ₂ x ≤ R) : Becoming.Viability.Kernel (crossFeedbackProcess C₁ C₂) guard x
     ```
-  - `OperationalSpace.Willems.small_gain_gt_one_escapes_parametric` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean` L589-L599)
+  - `OperationalSpace.Willems.small_gain_gt_one_escapes_parametric` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean` L651-L661)
     ```lean
     theorem small_gain_gt_one_escapes_parametric {γ₁ γ₂ : ℝ} (hγ₁ : 0 < γ₁) (hγ₂ : 0 < γ₂) (hProd : 1 < γ₁ * γ₂) {x₀ : ℝ × ℝ} (hx₀ : x₀ ≠ (0, 0)) {w₁ w₂ : ℝ} (hw₁ : 0 < w₁) (hw₂ : 0 < w₂) (R : ℝ) : (∃ k : Nat, Becoming.Reach (crossFeedbackProcess (gainComp γ₁) (gainComp γ₂)) x₀ ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)) ∧ R < w₁ * (gainComp γ₁).storage ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)).1 + w₂ * (gainComp γ₂).storage ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)).2) ∧ ¬ Becoming.Viability.Kernel (crossFeedbackProcess (gainComp γ₁) (gainComp γ₂)) (fun x => w₁ * (gainComp γ₁).storage x.1 + w₂ * (gainComp γ₂).storage x.2 ≤ R) x₀
     ```
@@ -82,7 +82,7 @@
     ```lean
     theorem fed_from_beyond [DecidableEq C] (balances : L.Balances W) (dissipative : L.Dissipative) {ds : List C} (distinct : Distinct ds) {T₀ : Nat} (around : ∀ t, T₀ ≤ t → L.Around ds t) (recurs : ∀ N, ∃ t, N ≤ t ∧ 0 < L.takers ds t) (N : Nat) : ¬ ∀ t, N ≤ t → ¬ L.FedFromBeyond ds t
     ```
-  - `Becoming.PolyComposition.ConcurrentSerialWitness.concurrent_serial_dichotomy` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyComposition.lean` L2165-L2179)
+  - `Becoming.PolyComposition.ConcurrentSerialWitness.concurrent_serial_dichotomy` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyComposition.lean` L2168-L2182)
     ```lean
     theorem concurrent_serial_dichotomy : (csProc.step st₀ (.reconfigA reqA) stA ∧ Viability.Kernel csProc csGuard stA) ∧ (csProc.step st₀ (.reconfigB reqB) stB ∧ Viability.Kernel csProc csGuard stB) ∧ ((concurrentOrbit 0).1 () = 4 ∧ (concurrentOrbit 1).1 () = 3 ∧ (concurrentOrbit 2).1 () = 1 ∧ (concurrentOrbit 3).1 () = 0 ∧ ¬ Viability.Kernel concurrentUnguardedProcess (fun st => 3 ≤ st.1 ()) (concurrentOrbit 0)) ∧ (Transactions.fresh w₁.installation reqB.req = false ∧ Reconfiguration.reconfigure reqB'.opened reqB'.amount reqB'.depth reqB'.candidate w₁ = none ∧ (∀ st', ¬ csProc.step stA (.reconfigB reqB') st') ∧ Viability.Kernel csProc csGuard st₀)
     ```
@@ -97,7 +97,7 @@
 - **规则 2 否证前提：** 假设组合组件间一切共享资源皆已在接口显式声明且维护开销有界（隐蔽耦合会击穿组合性）；在 880 回合生成存活性基准中，保守滞后门控导致探索不足（`H3` 0.550 < 0.700 与 `H5` 27/40 如实保留为败绩），且实地交接检验（`CAH`、`CAHR`）暴露公开字段不全下的紧迫期限漏检。
 - **实测失败优先条带：** mixed=5 — `CAH` (mixed): 日志队列与 SQLite 混合队列的 32 组按实执行、回执齐全的条件中，模型对能否按时完成全部委托的判断都与穷举一致。在另设紧急期限的 SQLite 队列中，有 12 次正常执行取得了同样的保...; `CAHR` (mixed): 256 次本地 Redis 运行均符合逐项履约预测。只看派送是否完成给出了 16 次错误保证。派送记录相同时，一次能全员履约，另一次有一位未报告问题的客户逾期。; `CG3 (round 2)` (mixed): 第二轮的阈值未通过：6 个条件中有 2 个未通过，对比 Z1 也未通过；早起点对比 Z3 通过，它把学习者自身行动超出更新的位置定在进程的开头。 ([TESTS.zh.md](../../TESTS.zh.md))
 - **一级权威 Lean 4 签名（自动拉取）：**
-  - `Becoming.Kernel.Modal.gfp_step_viability` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L415-L418)
+  - `Becoming.Kernel.Modal.gfp_step_viability` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L511-L514)
     ```lean
     theorem gfp_step_viability {S : Type u} {A : Type v} (P : Process S A) (guard : S → Prop) (s : S) : Gfp (guardBoxOp (procStepRel P) guard) s ↔ ∀ t, (∃ as, Trace P s as t) → guard t
     ```
@@ -128,15 +128,15 @@
 - **规则 2 否证前提：** 标量坍缩仅在存活性确实跨语境交错时成立（`total_safe_iff_nested`；语境嵌套时全预序已足），而有界秩链暂平则另行要求秩链单调性（`BoundedRankChain`）。在 `VD1` 中，关于人机评判者对扩宽与混合对一致性的全部冻结规则皆未通过，而 `UE31b` 实证反驳了拟谷盗虫态上的三数宏观摘要。
 - **实测失败优先条带：** failed=2, mixed=1, passed=1 — `UE31b` (failed): T2 原先的措辞未通过：在下一次给予上，蛹与成虫这一变量更少的类做得更好。; `VD1` (failed): 6 个模型在 16 种立场下比较各方案，预期一致落在扩大比较上、分歧落在混合比较上，而每一条冻结规则都未通过。; `VD2` (mixed): 评价者先不看方案，说出每个形成的终结对自己是损失、无所谓还是收益，再对只多保留一个形成的扩大比较排序；冻结规则 3 条通过（X1s、X2、S1），3 条未通过（X1、X3、S2）。 ([TESTS.zh.md](../../TESTS.zh.md))
 - **一级权威 Lean 4 签名（自动拉取）：**
-  - `Becoming.Kernel.Enriched.total_refutes_crossed_relations` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L327-L332)
+  - `Becoming.Kernel.Enriched.total_refutes_crossed_relations` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L328-L333)
     ```lean
     theorem total_refutes_crossed_relations {C : Type u} {S : Type v} (live : C → S → Prop) (le : S → S → Prop) (hTotal : ∀ x y, le x y ∨ le y x) {c d : C} {a b : S} (hCA : live c a) (hCnB : ¬ live c b) (hDB : live d b) (hDnA : ¬ live d a) : ¬ (∀ x y, le x y → ∀ ctx, live ctx x → live ctx y)
     ```
-  - `Becoming.Kernel.Enriched.monotone_scalar_collapse` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L358-L362)
+  - `Becoming.Kernel.Enriched.monotone_scalar_collapse` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L359-L363)
     ```lean
     theorem monotone_scalar_collapse {α : Type u} {V : Type v} (P : TotalPreorder V) (Viab : α → α → Prop) {a b : α} (hComp : Viab a b) (hCloneA : ¬ Viab a a) (hCloneB : ¬ Viab b b) (J : α → V) (Cert : V → V → Prop) (hUp : UpwardClosed P Cert) : ¬ ((∀ x y, Viab x y → Cert (J x) (J y)) ∧ (∀ x y, Cert (J x) (J y) → Viab x y))
     ```
-  - `Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_within_slack` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L422-L423)
+  - `Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_within_slack` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L455-L456)
     ```lean
     theorem BoundedRankChain.stabilizes_within_slack {N : Nat} (C : BoundedRankChain N) : ∃ k, k ≤ N - C.rank 0 ∧ C.rank k = C.rank (k + 1)
     ```
@@ -225,7 +225,7 @@
     ```lean
     theorem active_self_blinding_rewrite_witness : let q₀ := fullObs let r₁ := activeSelfBlindingLoop.run (2, 5) q₀ 1 let r₂ := activeSelfBlindingLoop.run (2, 3) q₀ 1 (q₀ (2, 5) ≠ q₀ (2, 3)) ∧ (activeSelfBlindingLoop.obsReceiptAt (2, 5) q₀ 1 0 ≠ activeSelfBlindingLoop.obsReceiptAt (2, 3) q₀ 1 0) ∧ (∀ q g, FactorsThroughCurrent activeSelfBlindingLoop q g) ∧ ((r₁ 1).obs (2, 5) = (r₁ 1).obs (2, 3) ∧ RespectsObs activeSelfBlindingLoop (r₁ 1).obs) ∧ (∀ k, 0 < (r₁ (1 + k)).state.2) ∧ (∀ k, (r₂ (3 + k)).state.2 = 0) ∧ (∀ k, (r₁ (1 + k)).obs = (r₂ (1 + k)).obs ∧ (r₁ (1 + k)).obs (r₁ (1 + k)).state = (r₂ (1 + k)).obs (r₂ (1 + k)).state ∧ (r₁ (1 + k)).rule = (r₂ (1 + k)).rule ∧ activeSelfBlindingLoop.receiptAt (2, 5) q₀ 1 (1 + k) = activeSelfBlindingLoop.receiptAt (2, 3) q₀ 1 (1 + k) ∧ activeSelfBlindingLoop.obsReceiptAt (2, 5) q₀ 1 (1 + k) = activeSelfBlindingLoop.obsReceiptAt (2, 3) q₀ 1 (1 + k))
     ```
-  - `Becoming.ClosedCapture.lock_outlives_loss` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean` L308-L317)
+  - `Becoming.ClosedCapture.lock_outlives_loss` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean` L388-L397)
     ```lean
     theorem lock_outlives_loss {P : Ideals.Preorder A} {M : Ideals.Preorder R} {favours : R → Prop} {fA : A → R → A} {fB : A × Nat → R → Nat} {hA : A → R → R} {reads : Nat → Bool} (raises : Raises P favours fA) (monotone : ReadsShare P M hA) (upper : ∀ {g g'}, M.le g g' → favours g → favours g') (accrues : Accrues fB) {a : A} {b : Nat} {g : R} (locked : Locked M favours hA (a, g)) (t : Nat) : b + t ≤ (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.2 ∧ Locked M favours hA ((paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1, (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2) ∧ P.le a (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1 ∧ M.le g (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2
     ```

@@ -39,7 +39,7 @@
     ```lean
     theorem factorizing_cert_iff_closed {U : Type u} {Agree : U → U → Prop} {PropU : U → Prop} : (∃ cert : U → Prop, Closed Agree cert ∧ ∀ u, cert u ↔ PropU u) ↔ Closed Agree PropU
     ```
-  - `Becoming.Kernel.Modal.exactSummary_iff_fibers` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L196-L198)
+  - `Becoming.Kernel.Modal.exactSummary_iff_fibers` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L294-L296)
     ```lean
     theorem exactSummary_iff_fibers {C : Type u} {S : Type v} {Q : Type w} (live : C → S → Prop) (q : S → Q) : ExactSummary live q ↔ ∀ s t, q s = q t → ContextEq live s t
     ```
@@ -66,15 +66,15 @@
 - **Rule 2 Empirical Caveat / Falsifier:** Discrete openness breaks under infinitely divisible Archimedean draws without a minimum loss quantum (`rest_needs_quantum`), non-recurring taking, or strictly lossless cycles; real ecological stocks (`MQ3` 0/4, `MQ7` 0/1) often exhibit non-threshold substitution and recovery absent from rigid threshold drawdown models.
 - **Empirical Failure-First Strip:** failed=2, mixed=2, no-verdict=1 — `MQ3` (failed): On 113 assessed fish stocks, none of the four frozen predictions passed.; `MQ7` (failed): On 21 fish stocks not read before, the one testable frozen prediction failed; the other was not t...; `CG1` (mixed): All seven identity and scope predictions held, but D1 as frozen failed, its manipulation check fa... ([TESTS.md](../../TESTS.md))
 - **Tier 1 Verified Lean 4 Signatures (auto-pulled):**
-  - `Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean` L265-L279)
+  - `Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean` L490-L504)
     ```lean
     theorem cyclic_pair_dissipative_invariant {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z} {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂} (D₁ : DiscreteDissipative Nat natOrderedScale X₁ U₁ Y₁) (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂) (Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop) (R : Nat) (hCyclicNeutral : ∀ x₁ x₂ u₁ u₂, Allowed (x₁, x₂) (u₁, u₂) → D₁.draw u₁ (D₁.out x₁ u₁) + D₂.draw u₂ (D₂.out x₂ u₂) ≤ D₁.supply u₁ (D₁.out x₁ u₁) + D₂.supply u₂ (D₂.out x₂ u₂)) : Closed ((coupledPair D₁ D₂).allowedStepRel Allowed) (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R) ∧ (∀ x₁ x₂, D₁.storage x₁ + D₂.storage x₂ ≤ R → Gfp (guardBoxOp ((coupledPair D₁ D₂).allowedStepRel Allowed) (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R)) (x₁, x₂)) ∧ (∀ x₁ x₂ x₁' x₂' us, D₁.storage x₁ + D₂.storage x₂ ≤ R → Trace ((coupledPair D₁ D₂).toProcess Allowed) (x₁, x₂) us (x₁', x₂') → D₁.storage x₁' + D₂.storage x₂' ≤ R)
     ```
-  - `OperationalSpace.Willems.quadratic_small_gain_certifies_kernel` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean` L501-L510)
+  - `OperationalSpace.Willems.quadratic_small_gain_certifies_kernel` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean` L563-L572)
     ```lean
     theorem quadratic_small_gain_certifies_kernel {X₁ X₂ : Type u} (C₁ : RelDissipative X₁ ℝ ℝ) (C₂ : RelDissipative X₂ ℝ ℝ) (γ₁ γ₂ R : ℝ) (hγ₁ : 0 ≤ γ₁) (hγ₂ : 0 ≤ γ₂) (hProd : γ₁ * γ₂ ≤ 1) (hSup₁ : ∀ u y, C₁.supplyRate u y ≤ γ₁ ^ 2 * u ^ 2 - y ^ 2) (hSup₂ : ∀ u y, C₂.supplyRate u y ≤ γ₂ ^ 2 * u ^ 2 - y ^ 2) {guard : X₁ × X₂ → Prop} (hGuard : ∀ x, smallGainStorage C₁ C₂ γ₁ γ₂ x ≤ R → guard x) {x : X₁ × X₂} (hx : smallGainStorage C₁ C₂ γ₁ γ₂ x ≤ R) : Becoming.Viability.Kernel (crossFeedbackProcess C₁ C₂) guard x
     ```
-  - `OperationalSpace.Willems.small_gain_gt_one_escapes_parametric` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean` L589-L599)
+  - `OperationalSpace.Willems.small_gain_gt_one_escapes_parametric` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean` L651-L661)
     ```lean
     theorem small_gain_gt_one_escapes_parametric {γ₁ γ₂ : ℝ} (hγ₁ : 0 < γ₁) (hγ₂ : 0 < γ₂) (hProd : 1 < γ₁ * γ₂) {x₀ : ℝ × ℝ} (hx₀ : x₀ ≠ (0, 0)) {w₁ w₂ : ℝ} (hw₁ : 0 < w₁) (hw₂ : 0 < w₂) (R : ℝ) : (∃ k : Nat, Becoming.Reach (crossFeedbackProcess (gainComp γ₁) (gainComp γ₂)) x₀ ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)) ∧ R < w₁ * (gainComp γ₁).storage ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)).1 + w₂ * (gainComp γ₂).storage ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)).2) ∧ ¬ Becoming.Viability.Kernel (crossFeedbackProcess (gainComp γ₁) (gainComp γ₂)) (fun x => w₁ * (gainComp γ₁).storage x.1 + w₂ * (gainComp γ₂).storage x.2 ≤ R) x₀
     ```
@@ -82,7 +82,7 @@
     ```lean
     theorem fed_from_beyond [DecidableEq C] (balances : L.Balances W) (dissipative : L.Dissipative) {ds : List C} (distinct : Distinct ds) {T₀ : Nat} (around : ∀ t, T₀ ≤ t → L.Around ds t) (recurs : ∀ N, ∃ t, N ≤ t ∧ 0 < L.takers ds t) (N : Nat) : ¬ ∀ t, N ≤ t → ¬ L.FedFromBeyond ds t
     ```
-  - `Becoming.PolyComposition.ConcurrentSerialWitness.concurrent_serial_dichotomy` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyComposition.lean` L2165-L2179)
+  - `Becoming.PolyComposition.ConcurrentSerialWitness.concurrent_serial_dichotomy` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyComposition.lean` L2168-L2182)
     ```lean
     theorem concurrent_serial_dichotomy : (csProc.step st₀ (.reconfigA reqA) stA ∧ Viability.Kernel csProc csGuard stA) ∧ (csProc.step st₀ (.reconfigB reqB) stB ∧ Viability.Kernel csProc csGuard stB) ∧ ((concurrentOrbit 0).1 () = 4 ∧ (concurrentOrbit 1).1 () = 3 ∧ (concurrentOrbit 2).1 () = 1 ∧ (concurrentOrbit 3).1 () = 0 ∧ ¬ Viability.Kernel concurrentUnguardedProcess (fun st => 3 ≤ st.1 ()) (concurrentOrbit 0)) ∧ (Transactions.fresh w₁.installation reqB.req = false ∧ Reconfiguration.reconfigure reqB'.opened reqB'.amount reqB'.depth reqB'.candidate w₁ = none ∧ (∀ st', ¬ csProc.step stA (.reconfigB reqB') st') ∧ Viability.Kernel csProc csGuard st₀)
     ```
@@ -97,7 +97,7 @@
 - **Rule 2 Empirical Caveat / Falsifier:** Assumes every shared resource across composed components is declared on the interface (hidden coupling breaks composition) and upkeep is bounded; in our 880-episode generative-viability benchmark, conservative lag-floor gating under-explored (`H3` 0.550 < 0.700 and `H5` 27/40 remain recorded as defeated), and field handoff tests (`CAH`, `CAHR`) exposed urgent deadline misses under incomplete public fields.
 - **Empirical Failure-First Strip:** mixed=5 — `CAH` (mixed): On the journal and mixed SQLite queues, the model agreed with exhaustive client-level feasibility...; `CAHR` (mixed): The client-level forecast matched all 256 Redis runs. The dispatch-only forecast gave 16 false gu...; `CG3 (round 2)` (mixed): Round two's threshold failed: two of six conditions and contrast Z1 failed. Its early-start contr... ([TESTS.md](../../TESTS.md))
 - **Tier 1 Verified Lean 4 Signatures (auto-pulled):**
-  - `Becoming.Kernel.Modal.gfp_step_viability` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L415-L418)
+  - `Becoming.Kernel.Modal.gfp_step_viability` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean` L511-L514)
     ```lean
     theorem gfp_step_viability {S : Type u} {A : Type v} (P : Process S A) (guard : S → Prop) (s : S) : Gfp (guardBoxOp (procStepRel P) guard) s ↔ ∀ t, (∃ as, Trace P s as t) → guard t
     ```
@@ -128,15 +128,15 @@
 - **Rule 2 Empirical Caveat / Falsifier:** Scalar collapse holds only when viability genuinely crosses contexts (`total_safe_iff_nested`; nested contexts admit a total preorder), while adjacent-plateau rank stabilization separately requires rank-chain monotonicity (`BoundedRankChain`). In `VD1`, every frozen rule on human/LLM valuer agreement across widenings vs. mixed pairs failed, while `UE31b` empirically refuted a 3-number macro summary on flour-beetle life stages.
 - **Empirical Failure-First Strip:** failed=2, mixed=1, passed=1 — `UE31b` (failed): T2's former wording failed: the pupae and adults, a class of fewer variables, did better.; `VD1` (failed): Every frozen rule failed.; `VD2` (mixed): Three frozen rules passed and three failed. ([TESTS.md](../../TESTS.md))
 - **Tier 1 Verified Lean 4 Signatures (auto-pulled):**
-  - `Becoming.Kernel.Enriched.total_refutes_crossed_relations` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L327-L332)
+  - `Becoming.Kernel.Enriched.total_refutes_crossed_relations` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L328-L333)
     ```lean
     theorem total_refutes_crossed_relations {C : Type u} {S : Type v} (live : C → S → Prop) (le : S → S → Prop) (hTotal : ∀ x y, le x y ∨ le y x) {c d : C} {a b : S} (hCA : live c a) (hCnB : ¬ live c b) (hDB : live d b) (hDnA : ¬ live d a) : ¬ (∀ x y, le x y → ∀ ctx, live ctx x → live ctx y)
     ```
-  - `Becoming.Kernel.Enriched.monotone_scalar_collapse` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L358-L362)
+  - `Becoming.Kernel.Enriched.monotone_scalar_collapse` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L359-L363)
     ```lean
     theorem monotone_scalar_collapse {α : Type u} {V : Type v} (P : TotalPreorder V) (Viab : α → α → Prop) {a b : α} (hComp : Viab a b) (hCloneA : ¬ Viab a a) (hCloneB : ¬ Viab b b) (J : α → V) (Cert : V → V → Prop) (hUp : UpwardClosed P Cert) : ¬ ((∀ x y, Viab x y → Cert (J x) (J y)) ∧ (∀ x y, Cert (J x) (J y) → Viab x y))
     ```
-  - `Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_within_slack` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L422-L423)
+  - `Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_within_slack` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean` L455-L456)
     ```lean
     theorem BoundedRankChain.stabilizes_within_slack {N : Nat} (C : BoundedRankChain N) : ∃ k, k ≤ N - C.rank 0 ∧ C.rank k = C.rank (k + 1)
     ```
@@ -225,7 +225,7 @@
     ```lean
     theorem active_self_blinding_rewrite_witness : let q₀ := fullObs let r₁ := activeSelfBlindingLoop.run (2, 5) q₀ 1 let r₂ := activeSelfBlindingLoop.run (2, 3) q₀ 1 (q₀ (2, 5) ≠ q₀ (2, 3)) ∧ (activeSelfBlindingLoop.obsReceiptAt (2, 5) q₀ 1 0 ≠ activeSelfBlindingLoop.obsReceiptAt (2, 3) q₀ 1 0) ∧ (∀ q g, FactorsThroughCurrent activeSelfBlindingLoop q g) ∧ ((r₁ 1).obs (2, 5) = (r₁ 1).obs (2, 3) ∧ RespectsObs activeSelfBlindingLoop (r₁ 1).obs) ∧ (∀ k, 0 < (r₁ (1 + k)).state.2) ∧ (∀ k, (r₂ (3 + k)).state.2 = 0) ∧ (∀ k, (r₁ (1 + k)).obs = (r₂ (1 + k)).obs ∧ (r₁ (1 + k)).obs (r₁ (1 + k)).state = (r₂ (1 + k)).obs (r₂ (1 + k)).state ∧ (r₁ (1 + k)).rule = (r₂ (1 + k)).rule ∧ activeSelfBlindingLoop.receiptAt (2, 5) q₀ 1 (1 + k) = activeSelfBlindingLoop.receiptAt (2, 3) q₀ 1 (1 + k) ∧ activeSelfBlindingLoop.obsReceiptAt (2, 5) q₀ 1 (1 + k) = activeSelfBlindingLoop.obsReceiptAt (2, 3) q₀ 1 (1 + k))
     ```
-  - `Becoming.ClosedCapture.lock_outlives_loss` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean` L308-L317)
+  - `Becoming.ClosedCapture.lock_outlives_loss` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean` L388-L397)
     ```lean
     theorem lock_outlives_loss {P : Ideals.Preorder A} {M : Ideals.Preorder R} {favours : R → Prop} {fA : A → R → A} {fB : A × Nat → R → Nat} {hA : A → R → R} {reads : Nat → Bool} (raises : Raises P favours fA) (monotone : ReadsShare P M hA) (upper : ∀ {g g'}, M.le g g' → favours g → favours g') (accrues : Accrues fB) {a : A} {b : Nat} {g : R} (locked : Locked M favours hA (a, g)) (t : Nat) : b + t ≤ (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.2 ∧ Locked M favours hA ((paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1, (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2) ∧ P.le a (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1 ∧ M.le g (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2
     ```

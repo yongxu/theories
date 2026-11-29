@@ -1,7 +1,7 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261128T235219.484476Z",
- "core_sources_sha256": "d50c77834c1d8be807f4908d71ebb5c1a2840fa824c74554d39da0f169d7d250",
+ "core_receipt": "20261129T114252.395821Z",
+ "core_sources_sha256": "4606cf2a2acb78c23884ec913c81597cc8196bc7a906083e7d348dc4b22ba722",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
@@ -58,15 +58,15 @@
   ]
  },
  "counts": {
-  "laws": 4680,
+  "laws": 4705,
   "no_declarations": 9,
   "outside": 502,
-  "grammar": 1195,
+  "grammar": 1211,
   "balance, represented": 644,
   "anchor, not reached": 103,
-  "no shared law": 2227,
-  "vocabulary_only": 106,
-  "closure": 671,
+  "no shared law": 2236,
+  "vocabulary_only": 107,
+  "closure": 686,
   "balance": 939,
   "return": 263,
   "lumping": 103,
@@ -2837,6 +2837,103 @@
     "dependence": "balance, represented"
    }
   ],
+  "a-network-of-dissipative-parts-is-one-part": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.Kernel.DissipativeOpen.Interchange",
+     "Becoming.Kernel.DissipativeOpen.OrderedScale.sum",
+     "Becoming.Kernel.DissipativeOpen.OrderedScale.sum_add",
+     "Becoming.Kernel.DissipativeOpen.OrderedScale.sum_paired_le",
+     "Becoming.Kernel.DissipativeOpen.Network",
+     "Becoming.Kernel.DissipativeOpen.Network.pooled_le",
+     "Becoming.Kernel.DissipativeOpen.Network.pooled"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.Kernel.DissipativeOpen.Weight",
+     "Becoming.Kernel.DissipativeOpen.natWeight",
+     "Becoming.Kernel.DissipativeOpen.DiscreteDissipative.weighted",
+     "Becoming.Kernel.DissipativeOpen.Network.ofFamily"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.Kernel.DissipativeOpen.OrderedScale.sum_map",
+     "Becoming.Kernel.DissipativeOpen.OrderedScale.sum_perm",
+     "Becoming.Kernel.DissipativeOpen.Network.neutral_of_links",
+     "Becoming.Amounts.toOrderedScale",
+     "Becoming.Amounts.toOrderedScale_interchange",
+     "Becoming.Amounts.toOrderedScale_rightCancellative",
+     "Becoming.Amounts.network_sublevel_closed"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.Kernel.DissipativeOpen.DiscreteDissipative.trace_paired_le",
+     "Becoming.Kernel.DissipativeOpen.natEqScale",
+     "Becoming.Stock.Balanced.toKernel",
+     "Becoming.Stock.FallsBy.toKernel",
+     "Becoming.Stock.trace_balance",
+     "Becoming.Stock.trace_falls"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.Kernel.DissipativeOpen.pairNetwork",
+     "Becoming.Kernel.DissipativeOpen.coupledPair_le",
+     "Becoming.Kernel.DissipativeOpen.coupledPair",
+     "Becoming.Kernel.DissipativeOpen.weightedCoupledPair",
+     "Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant",
+     "Becoming.Kernel.DissipativeOpen.weighted_cyclic_pair_dissipative_invariant"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "Becoming.Kernel.DissipativeOpen.ring_network_witness",
+     "Becoming.Kernel.DissipativeOpen.cyclic_pair_nonvacuous_witness"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 7,
+    "declarations": [
+     "Becoming.Kernel.DissipativeOpen.OrderedScale",
+     "Becoming.Viability.OrderedScale",
+     "Becoming.Viability.natOrderedScale",
+     "Becoming.Viability.QuasiDist",
+     "Becoming.Viability.ScaleTube",
+     "Becoming.Viability.iterMap",
+     "Becoming.Viability.ScaleTube.certifies_kernel"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   }
+  ],
   "a-pair-tolerates-only-within-a-window": [
    {
     "law": 1,
@@ -4655,6 +4752,180 @@
      "ConsequenceTransmission.Native.actual_transfer_with_both_structures_present",
      "ConsequenceTransmission.Native.same_composition_opposite_access"
     ]
+   }
+  ],
+  "a-selection-read-from-its-share-closed-over-its-reserve": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.LockedReserve.lockCourse",
+     "Becoming.LockedReserve.course_share",
+     "Becoming.LockedReserve.drain_step",
+     "Becoming.LockedReserve.course_drains",
+     "Becoming.LockedReserve.course_from",
+     "Becoming.ClosedCapture.turn_beyond",
+     "Becoming.ClosedCapture.beyond_carried"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.LockedReserve.component",
+     "Becoming.LockedReserve.wire",
+     "Becoming.LockedReserve.reserve",
+     "Becoming.LockedReserve.Before",
+     "Becoming.LockedReserve.Turned",
+     "Becoming.LockedReserve.window_back",
+     "Becoming.LockedReserve.reserveContract",
+     "Becoming.LockedReserve.reserveContract_tol",
+     "Becoming.LockedReserve.reserveContract_keeps",
+     "Becoming.LockedReserve.reserve_kernel"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.LockedReserve.run",
+     "Becoming.LockedReserve.silent_course",
+     "Becoming.LockedReserve.Crossed",
+     "Becoming.LockedReserve.crossed_step",
+     "Becoming.LockedReserve.crossed_drains",
+     "Becoming.LockedReserve.crossed_leaves",
+     "Becoming.LockedReserve.unread_drains",
+     "Becoming.LockedReserve.unread_leaves"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.LockedReserve.no_contract_of_crossing"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.LockedReserve.compose_reserve_kernel",
+     "Becoming.SpineLockedReserve.spine_with_reserve_viable"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "Becoming.LockedReserve.Pooled.Strict",
+     "Becoming.LockedReserve.Pooled.pooled_kernel",
+     "Becoming.LockedReserve.Pooled.pooled_leaves"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 7,
+    "declarations": [
+     "Becoming.LockedReserve.Pooled.locked64",
+     "Becoming.LockedReserve.Pooled.low64",
+     "Becoming.LockedReserve.Pooled.window64",
+     "Becoming.LockedReserve.Pooled.inTimeContract",
+     "Becoming.LockedReserve.Pooled.inTime_kernel",
+     "Becoming.LockedReserve.Pooled.composed_kernel",
+     "Becoming.LockedReserve.Pooled.locked4",
+     "Becoming.LockedReserve.Pooled.crossed4",
+     "Becoming.LockedReserve.Pooled.unwarned4",
+     "Becoming.LockedReserve.Pooled.contrast_leaves"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 8,
+    "declarations": [
+     "Becoming.LockedReserve.Shaped.shaped_disfavours",
+     "Becoming.LockedReserve.Shaped.shaped_strict",
+     "Becoming.LockedReserve.Shaped.shaped_kernel",
+     "Becoming.LockedReserve.Shaped.shaped_leaves",
+     "Becoming.LockedReserve.Shaped.inTime_kernel",
+     "Becoming.LockedReserve.Shaped.contrast_leaves"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 9,
+    "declarations": [
+     "Becoming.ClosedCapture.lock_outlives_loss_while",
+     "Becoming.ClosedCapture.lock_outlives_loss",
+     "Becoming.ClosedCapture.Beyond.favouredLoss",
+     "Becoming.ClosedCapture.Beyond.favouredLoss_grows",
+     "Becoming.ClosedCapture.Beyond.favouredLoss_not_accrues",
+     "Becoming.ClosedCapture.Beyond.closedFavoured",
+     "Becoming.ClosedCapture.Beyond.closedFavoured_locked",
+     "Becoming.ClosedCapture.Thinned.read_late_kept_while",
+     "Becoming.ClosedCapture.Thinned.read_late_kept",
+     "Becoming.ClosedCapture.Thinned.lateFavoured",
+     "Becoming.ClosedCapture.Thinned.favouredLoss_falls",
+     "Becoming.ClosedCapture.Thinned.lateFavoured_majority",
+     "Becoming.ClosedCapture.Thinned.lateFavoured_kept"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar",
+    "central": [
+     {
+      "declaration": "Becoming.ClosedCapture.lock_outlives_loss",
+      "category": "shared law",
+      "dependence": "grammar",
+      "shared_laws": [
+       "closure"
+      ]
+     }
+    ]
+   },
+   {
+    "law": 10,
+    "declarations": [
+     "Becoming.RuleCapture.turn_locked_above",
+     "Becoming.RuleCapture.locked_not_below"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
    }
   ],
   "a-selection-removing-its-readers": [
@@ -30447,6 +30718,28 @@
    {
     "law": 2,
     "declarations": [
+     "Becoming.Iteration.iter_iff_gfp",
+     "Becoming.Kernel.Modal.Gfp"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.GuardHorizon.OneMoveKeeps.iterates_at_length",
+     "Becoming.GuardHorizon.Descent.in_iterate",
+     "Becoming.GuardHorizon.Descent.not_in_gfp"
+    ],
+    "shared_laws": [],
+    "grammar": true,
+    "grammar_vocabulary_only": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 4,
+    "declarations": [
      "Becoming.Iteration.iter_shift",
      "Becoming.Iteration.iter_persists_from_all"
     ],
@@ -30455,7 +30748,7 @@
     "dependence": "no shared law"
    },
    {
-    "law": 3,
+    "law": 5,
     "declarations": [
      "Becoming.regionStep",
      "Becoming.held_iff_iter",
@@ -30472,7 +30765,7 @@
     "dependence": "grammar"
    },
    {
-    "law": 4,
+    "law": 6,
     "declarations": [
      "Becoming.Parting.courseStep",
      "Becoming.Parting.iter_iff_continues",
@@ -30484,7 +30777,7 @@
     "dependence": "no shared law"
    },
    {
-    "law": 5,
+    "law": 7,
     "declarations": [
      "Becoming.GuardHorizon.choiceStep",
      "Becoming.GuardHorizon.iter_iff_viable",
@@ -30499,7 +30792,7 @@
     "dependence": "no shared law"
    },
    {
-    "law": 6,
+    "law": 8,
     "declarations": [
      "Becoming.Viability.InClosedFamily",
      "Becoming.Viability.readingStep",
@@ -30511,7 +30804,7 @@
     "dependence": "no shared law"
    },
    {
-    "law": 7,
+    "law": 9,
     "declarations": [
      "Becoming.Iteration.givesStep",
      "Becoming.Iteration.CommutesWithImplication",
@@ -30527,7 +30820,7 @@
     "dependence": "no shared law"
    },
    {
-    "law": 8,
+    "law": 10,
     "declarations": [
      "Becoming.reachStep",
      "Becoming.reach_commutes",
@@ -30544,7 +30837,7 @@
     "dependence": "grammar"
    },
    {
-    "law": 9,
+    "law": 11,
     "declarations": [
      "Becoming.Iteration.commutes_false",
      "Becoming.Iteration.rise_not_not",
@@ -30556,7 +30849,7 @@
     "dependence": "no shared law"
    },
    {
-    "law": 10,
+    "law": 12,
     "declarations": [
      "Becoming.GuardHorizon.loseStep",
      "Becoming.GuardHorizon.not_viable_of_loss",
@@ -30573,7 +30866,7 @@
     "dependence": "no shared law"
    },
    {
-    "law": 11,
+    "law": 13,
     "declarations": [
      "Becoming.GuardHorizon.lose_shortening_decides",
      "Becoming.GuardHorizon.lose_shortening_decides_negations",
@@ -30585,7 +30878,7 @@
     "dependence": "no shared law"
    },
    {
-    "law": 12,
+    "law": 14,
     "declarations": [
      "Becoming.inquiryStep",
      "Becoming.iter_iff_inquiry",
@@ -30597,7 +30890,7 @@
     "dependence": "grammar"
    },
    {
-    "law": 13,
+    "law": 15,
     "declarations": [
      "Becoming.Branching.predStep",
      "Becoming.Branching.iter_iff_reachable",
@@ -30615,7 +30908,7 @@
     "dependence": "grammar"
    },
    {
-    "law": 14,
+    "law": 16,
     "declarations": [
      "Becoming.Reaching.guarded_not_keepsWidening"
     ],
@@ -31412,6 +31705,8 @@
      "Becoming.towerProcess",
      "Becoming.towerLevelSim",
      "Becoming.towerFlowSimPack",
+     "Becoming.towerFlowSimPack_eps",
+     "Becoming.towerFlowSimPack_eta",
      "Becoming.towerDirectLaxSim",
      "Becoming.tower_kernel_transfer"
     ],
@@ -31456,6 +31751,82 @@
     ],
     "grammar": true,
     "dependence": "grammar"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.readsAlong",
+     "Becoming.LaxSim.ChainPack",
+     "Becoming.LaxSim.chain",
+     "Becoming.LaxSim.chainMod",
+     "Becoming.LaxSim.chainMod_id",
+     "Becoming.LaxSim.chainProj",
+     "Becoming.LaxSim.chain_proj",
+     "Becoming.LaxSim.chain_mod",
+     "Becoming.LaxSim.chain_alpha",
+     "Becoming.LaxSim.chain_beta",
+     "Becoming.LaxSim.chain_eps",
+     "Becoming.LaxSim.chain_eta",
+     "Becoming.lax_kernel_of_chain_certificate"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.WitnessChain.Kind",
+     "Becoming.WitnessChain.Kind.act",
+     "Becoming.WitnessChain.Kind.pre",
+     "Becoming.WitnessChain.Kind.after",
+     "Becoming.WitnessChain.Sched",
+     "Becoming.WitnessChain.Sched.refine",
+     "Becoming.WitnessChain.Sched.proc",
+     "Becoming.WitnessChain.Sched.link",
+     "Becoming.WitnessChain.sched",
+     "Becoming.WitnessChain.linkGain",
+     "Becoming.WitnessChain.linkSlack",
+     "Becoming.WitnessChain.sim",
+     "Becoming.WitnessChain.absorb_link",
+     "Becoming.WitnessChain.tower",
+     "Becoming.WitnessChain.Absorbs",
+     "Becoming.WitnessChain.margin",
+     "Becoming.WitnessChain.base_cert",
+     "Becoming.WitnessChain.kernel_of_absorbs",
+     "Becoming.WitnessChain.absorbs_sum",
+     "Becoming.WitnessChain.margin_sum",
+     "Becoming.WitnessChain.kernel_sum",
+     "Becoming.WitnessChain.ones",
+     "Becoming.WitnessChain.ones_eps",
+     "Becoming.WitnessChain.ones_eta",
+     "Becoming.WitnessChain.ones_absorbs",
+     "Becoming.WitnessChain.ones_least",
+     "Becoming.WitnessChain.ones_margin",
+     "Becoming.WitnessChain.ones_kernel",
+     "Becoming.WitnessChain.ones_reaches"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "Becoming.WitnessChain.raised",
+     "Becoming.WitnessChain.raised_least",
+     "Becoming.WitnessChain.raised_margin",
+     "Becoming.WitnessChain.raised_accepted_margin",
+     "Becoming.WitnessChain.raised_no_radius",
+     "Becoming.WitnessChain.raised_leaves"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
    }
   ],
   "learnable-through-a-map": [
@@ -35052,6 +35423,7 @@
     "declarations": [
      "Becoming.Viability.Kernel",
      "Becoming.Viability.Certificate",
+     "Becoming.Viability.kernel_iff_gfp",
      "Becoming.Viability.kernel_iff_certificate",
      "Becoming.Viability.kernel_largest",
      "Becoming.Viability.kernel_step_iff"
@@ -41062,10 +41434,14 @@
      "Becoming.PolyComposition.coupledMacroProcess",
      "Becoming.PolyComposition.SubstrateLaxSim",
      "Becoming.PolyComposition.OpenSubLaxSim",
+     "Becoming.PolyComposition.OpenSubLaxSim.compose",
+     "Becoming.PolyComposition.closedMacroProcess",
+     "Becoming.PolyComposition.closeOneStepGain",
+     "Becoming.PolyComposition.closeBlockGain",
+     "Becoming.PolyComposition.closed_excursion_bound",
+     "Becoming.PolyComposition.closed_laxSim",
+     "Becoming.PolyComposition.closed_lax_kernel",
      "Becoming.PolyComposition.jointOneStepGain",
-     "Becoming.PolyComposition.iterStepGain",
-     "Becoming.PolyComposition.closedTrace_proj",
-     "Becoming.PolyComposition.coupled_excursion_bound",
      "Becoming.PolyComposition.coupledBlockGain",
      "Becoming.PolyComposition.coupled_closed_laxSim",
      "Becoming.PolyComposition.coupled_closed_lax_kernel"
@@ -41083,6 +41459,70 @@
      "Becoming.PolyComposition.CoupledSmallGainWitness.nonzero_bidirectional_coupling",
      "Becoming.PolyComposition.CoupledSmallGainWitness.coupled_small_gain_viable",
      "Becoming.PolyComposition.CoupledSmallGainWitness.small_gain_violation_contrast"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 7,
+    "declarations": [
+     "Becoming.PolyComposition.iterMap_congr",
+     "Becoming.PolyComposition.listPortProcess",
+     "Becoming.PolyComposition.composeListProj",
+     "Becoming.PolyComposition.composeListDrawQ",
+     "Becoming.PolyComposition.composeListMetric",
+     "Becoming.PolyComposition.composeListSim",
+     "Becoming.PolyComposition.composeListSim_drawMod_eq_sum",
+     "Becoming.PolyComposition.composeListSim_gain_eq_max",
+     "Becoming.PolyComposition.composeListSim_ε_eq_max",
+     "Becoming.PolyComposition.composeListSim_excursion_eq_max",
+     "Becoming.PolyComposition.composeListSim_epoch_init",
+     "Becoming.PolyComposition.composeList_closed_absorb",
+     "Becoming.PolyComposition.composeList_closed_lax_kernel"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 8,
+    "declarations": [
+     "Becoming.PolyComposition.iterMap_le_iterMap",
+     "Becoming.PolyComposition.OpenSubLaxSim.SlackLe",
+     "Becoming.PolyComposition.OpenSubLaxSim.SlackLe.compose_left",
+     "Becoming.PolyComposition.closed_lax_kernel_of_slackLe"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 9,
+    "declarations": [
+     "Becoming.PolyComposition.ThreePartWitness.simX240",
+     "Becoming.PolyComposition.ThreePartWitness.partComp",
+     "Becoming.PolyComposition.ThreePartWitness.partSim",
+     "Becoming.PolyComposition.ThreePartWitness.partsSim",
+     "Becoming.PolyComposition.ThreePartWitness.tripleCert",
+     "Becoming.PolyComposition.ThreePartWitness.triple_absorb",
+     "Becoming.PolyComposition.ThreePartWitness.triple_margin",
+     "Becoming.PolyComposition.ThreePartWitness.three_part_lax_kernel",
+     "Becoming.PolyComposition.ThreePartWitness.floor_not_inductive_under_caps",
+     "Becoming.PolyComposition.ThreePartWitness.partComp_coupling",
+     "Becoming.PolyComposition.ThreePartWitness.head_slackLe",
+     "Becoming.PolyComposition.ThreePartWitness.replaced_head_lax_kernel",
+     "Becoming.PolyComposition.ThreePartWitness.pairCert",
+     "Becoming.PolyComposition.ThreePartWitness.pair_lax_kernel",
+     "Becoming.PolyComposition.ThreePartWitness.thirdPartOrbit",
+     "Becoming.PolyComposition.ThreePartWitness.third_part_contrast",
+     "Becoming.PolyComposition.ThreePartWitness.three_equal_parts_absorb_fails"
     ],
     "shared_laws": [
      "closure"
@@ -73144,7 +73584,7 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.30.0-rc2",
-   "modules_sha256": "db43ee5c6838dae6d13cac41ae93720ea1d2aec4c41042f39e179801fccee397",
+   "modules_sha256": "2a110b709339d4e55d6a3e88bcf292f7c8a1e2599f0bc6c60760e7427d19270e",
    "check_sha256": "2774f8e65f4bc3a34f6816fb469eff2975e1ef96f19edd6ad58717e7c4c9472f",
    "ran": true
   },
