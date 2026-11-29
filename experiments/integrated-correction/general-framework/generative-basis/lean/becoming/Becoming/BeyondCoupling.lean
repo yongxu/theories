@@ -205,6 +205,39 @@ theorem readOffCouplings_alike_iff {l l' : Nat → C → Nat} :
        (Nat.le_refl t),
    fun alike _ reads => reads l l' alike⟩
 
+/-- **Read off what couples in is exactly closure, in Kernel I's sense, under alike through every
+member's couplings.** -/
+theorem readOffCouplings_iff_closed :
+    W.ReadOffCouplings obs group select ↔
+      Kernel.Modal.Closed (fun l l' => ∀ g, group g → ∀ t, W.AlikeThrough obs g l l' t) select :=
+  ⟨fun reads l sel l' alike => (reads l l' alike).mp sel,
+   fun closed l l' alike =>
+     ⟨fun sel => closed l sel l' alike,
+      fun sel => closed l' sel l fun g member t => (alike g member t).symm⟩⟩
+
+/-- **What is alike through every member's couplings, no selection read off them tracks a
+property telling it apart**: `Kernel.Modal.agree_refutes_closed_cert` with the World's `Agree`,
+alike through the couplings. -/
+theorem not_tracks_of_alike_couplings {ι : Type} {level : ι → Nat → C → Nat}
+    (reads : W.ReadOffCouplings obs group select) {i j : ι}
+    (alike : ∀ g, group g → ∀ t, W.AlikeThrough obs g (level i) (level j) t)
+    {P : ι → Prop} (holds : P i) (fails : ¬ P j) : ¬ ∀ k, select (level k) ↔ P k :=
+  fun tracks =>
+    (Kernel.Modal.agree_refutes_closed_cert
+      (Agree := fun k k' => ∀ g, group g → ∀ t, W.AlikeThrough obs g (level k) (level k') t)
+      alike holds fails (fun k => select (level k))
+      (fun k sel k' al => (reads (level k) (level k') al).mp sel)).2.2
+      ⟨fun k p => (tracks k).mpr p, fun k sel => (tracks k).mp sel⟩
+
+/-- **A selection read off what couples in that passes only histories meeting `T` refuses every
+history alike through the couplings with one that fails `T`** (`Kernel.Modal.Closed.not_entails`):
+the cost of soundness. -/
+theorem sound_refuses_alike {T : (Nat → C → Nat) → Prop}
+    (reads : W.ReadOffCouplings obs group select) (sound : ∀ l, select l → T l)
+    {l l' : Nat → C → Nat} (alike : ∀ g, group g → ∀ t, W.AlikeThrough obs g l l' t)
+    (no : ¬ T l') : ¬ select l :=
+  Kernel.Modal.Closed.not_entails (readOffCouplings_iff_closed.mp reads) sound alike no
+
 /-- **A selection read off continuations is turned exactly by a change in some member's
 continuation.** Two histories are selected alike by every selection read off a group's
 continuations exactly when they admit every member alike at every step. -/
@@ -475,7 +508,7 @@ run, among them every selection read off the clearer's continuation, selects cou
 counting the dweller alike: `pool_closes_gap` read over the whole run (the rest following one
 law, the clearer's act differing only beyond its coupling closure). The dweller is ended where the
 clearer does not count it and kept where it does, so no such selection holds exactly where the
-dweller is counted. -/
+dweller is counted (`Web.not_tracks_of_alike_couplings`, Kernel I's law with the World's `Agree`). -/
 theorem counting_dweller_unselected :
     (∀ select, web.ReadOffCouplings thresholdOnly clearerSide select →
       (select (countingLevel true) ↔ select (countingLevel false))) ∧
@@ -490,7 +523,8 @@ theorem counting_dweller_unselected :
     | .habitat, _ => Nat.le_succ 1
     | .resource, no => (nomatch no)
     | .fuel _, no => (nomatch no),
-   fun select reads => not_tracks_of_alike (alike select reads) rfl Bool.noConfusion⟩
+   fun _ reads => Web.not_tracks_of_alike_couplings (level := countingLevel) reads
+     (Web.readOffCouplings_alike_iff.mp alike) rfl Bool.noConfusion⟩
 
 /-- The clearer and the dweller. -/
 def clearerOrDweller : Formation → Prop
