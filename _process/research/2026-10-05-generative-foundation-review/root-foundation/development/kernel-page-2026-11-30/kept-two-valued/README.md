@@ -27,3 +27,11 @@ That keeping "sits with" the non-expansion laws more than with the accounting la
 - Joins by proof the 29 November table did not have: the closures of `RuleCapture.locked_stays` (through `PaceCore.stays_turned`) and of `lax_kernel_of_certificate` both hold `Invariant.reach`. Row KP checked the first against the train's proof-use print and read `stays_turned`: the lock's holding along the run is *kept along reach*, and its own content is that every turn keeps the locked region (`turn_locked`).
 - Of the 78 pairs among thirteen laws (one first-named theorem each), 58 share no package constant; none is in more than six closures; the two in six are `«际»` and `«闭»`. Counting `closed_iff_grammar_closed`, "closed under a relation" is in eight of thirteen. `gap_unsaid`, `revisits_within` and `NoReturnAt.recoverable_iff` share nothing with any other.
 - `Amounts.rests` and `Amounts.losses_within` use no cancellation; `Flow.family_excess_ends` and `Flow.alike_within_closed` do. `BoundedRankChain.stabilizes_within_slack` reaches subtraction lemmas that `Amounts.rests` does not, which bears against reading the rank laws as corollaries of descent.
+
+## The laws and the kernel files placed against the root's edge (`edge-count/`)
+
+*Passed on by "Map structure and emergence patterns (fork)" at Ren's word "Yes, count them", by the rules of the 1 November record (`u4-one-root-to-its-edge/DESIGN-BOUNDARY.md` §2), on main `e4b8fa24aa`; an independent reader read the first draft; the rerun has had no second read. `EDGE-COUNT.md` is the page.*
+
+- Thirteen laws by first-named theorem: 1 a grammar law (`«闭之及»`); 4 connected (`Certificate.kernel`, `Amounts.rests`, `locked_stays`, `lax_kernel_of_certificate`); 2 balance in their statements (`Flow.family_excess_ends`, `Flow.alike_within_closed`); 6 without a standing by rule (`balance_over_stretch_on` and `revisits_within` read as counting; the judge, the firewall, the diagonal, the deadline cut). None derived.
+- Five kernel files, 139 theorems: only the bridges reach the grammar (`closed_closure`, `gfp_guardBoxOp_iff_within_closure`; `closed_iff_grammar_closed`, `box_iff_grammar_held`, `contextEq_is_grammar_class`). The dissipation, distance, diagonal and counting files have none.
+- Not to be compared with the record's "45 of 117": the measures are unlike.
