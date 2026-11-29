@@ -126,6 +126,8 @@ Computed from the same print after the read, with no second reader: of the 78 pa
 
 So after three tries in one night (one inequality; one cancelling value, in the fork; this sort), no law has been found that the others are cases of, and what is most widely shared by proof is a definition. Whether one thing connects the whole picture is open.
 
+Added after the fork's pointer to the home (the section below): this session had not read `chapters/08-METHOD.md` §7 and §9 or the head of `chapters/01-ROOT.md` before any of its tries, and the 58 of 78 is the seam those sections already name, between what the grammar carries and what rests on amounts. One count from the same print that the home does not have, with no second reader: of the thirteen laws by their first-named theorems, six reach a declaration of `Becoming.Grammar` (kept along reach, greatest kept region, descent, alike off the closure, the lock, coarse to fine) and seven reach none (balance, drawdown, the judge and the firewall through the kernel's own `Closed`, the diagonal, the pigeonhole, turning too late); only descent reaches continuation `«续»` itself, at the one class `«一»`, which is §9's own sentence found again on these laws.
+
 ## "let's go to the bottom, find the real reason"
 
 In the fork, after its report of the pointwise try, Ren wrote (after 04:41):
