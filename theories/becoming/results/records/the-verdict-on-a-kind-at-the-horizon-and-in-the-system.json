@@ -15,11 +15,12 @@
   },
   "laws": [
     {
-      "en": "For initial level ℓ, the deadline N is zero if ℓ < m and otherwise ⌊(ℓ−m)/δ⌋+1. If total uptake covers renewal plus δ at every step before that deadline that still meets the gate, the level is below m at the deadline and stays below thereafter.",
-      "zh": "起始水平为 ℓ 时，若 ℓ < m，期限 N 为零，否则为 ⌊(ℓ−m)/δ⌋+1。期限内只需在水平仍达到门槛的各步上，总汲取量至少等于补给量加 δ，到期时水平便低于 m，此后始终低于 m。",
+      "en": "For initial level ℓ, the deadline N is zero if ℓ < m and otherwise ⌊(ℓ−m)/δ⌋+1. If total uptake covers renewal plus δ at every step before that deadline that still meets the gate, the level is below m at the deadline and stays below thereafter. It is the one-condition case of Flow.family_deficit_while_met_below.",
+      "zh": "起始水平为 ℓ 时，若 ℓ < m，期限 N 为零，否则为 ⌊(ℓ−m)/δ⌋+1。期限内只需在水平仍达到门槛的各步上，总汲取量至少等于补给量加 δ，到期时水平便低于 m，此后始终低于 m。它是 Flow.family_deficit_while_met_below 在单个条件上的情形。",
       "declarations": [
         "Becoming.SelectionHorizon.drawDeadline",
-        "Becoming.SelectionHorizon.deficit_while_met_ends"
+        "Becoming.SelectionHorizon.deficit_while_met_ends",
+        "Becoming.Flow.family_deficit_while_met_below"
       ]
     },
     {
@@ -310,7 +311,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean",
       "role": "proof",
-      "sha256": "7c3b41dc3669a1ad5d1d7edd1fe7b8d7aeb22b11f46b2da987757b86758aee70",
+      "sha256": "e8e9e4bdf54c7910cd80a4c5edce1e0dbf7230179b601f57b685340f81aec6e5",
       "declarations": [
         "Becoming.SelectionHorizon.drawDeadline",
         "Becoming.SelectionHorizon.deficit_while_met_ends",
@@ -329,6 +330,14 @@
         "Becoming.SelectionHorizon.own_condition_at_horizon",
         "Becoming.SelectionHorizon.shared_condition_at_horizon",
         "Becoming.SelectionHorizon.TwoGroups.opposite_at_horizon"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Continuation.lean",
+      "role": "proof",
+      "sha256": "815bef323db501189fe925c8c81395e18edd6bacd4c232deff2f6e066045f30e",
+      "declarations": [
+        "Becoming.Flow.family_deficit_while_met_below"
       ]
     },
     {
@@ -355,6 +364,10 @@
     {
       "en": "29 November 2026. At Ren’s request for a better theory of evolution, EV17 asked how the horizon and the larger system change what selection favours. The World proof joined the loss of a group’s condition to selection within it, and a separate two-group construction gave matching earlier terms with opposite verdicts at the horizon.",
       "zh": "2026年11月29日，应 Ren 推进更好的演化理论之请，EV17 研究时间跨度与更大的系统如何改变选择所偏向的一类。世界模型的证明把组内选择与该组条件的失效连在一起；另行构造的双组进程给出了先前选择项相同、界点处选择方向相反的见证。"
+    },
+    {
+      "en": "30 November 2026. At Ren's word \"no toy work … finish elegantly\", the family drawdown became the case loss = 1 of one stronger law, Flow.family_deficit_while_met_ends, which needs its deficit only while the family's stock meets the gate; EV17's one-condition deficit law is its other case.",
+      "zh": "2026年11月30日，依 Ren“不做玩具式工作……优雅收尾”之言，族的耗竭成为一条更强定理 Flow.family_deficit_while_met_ends 在 loss = 1 时的情形；该定理只需在族存量仍达到门槛时有缺口。EV17 的单条件缺口定理是它的另一情形。"
     }
   ]
 }

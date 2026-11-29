@@ -15,6 +15,16 @@
   },
   "laws": [
     {
+      "en": "The drawdown needs its deficit only while the gate is met: where, at each of n steps at which the family's stock still meets the gate, replenishment plus loss is at most uptake, from a stock below n·loss + m, the stock is below m from T + n on and every formation depending on a member at need at least m is inactive from then on; the every-step excess form is its case at loss 1.",
+      "zh": "耗竭只需在门槛满足时有缺口：若在族存量仍达到门槛的 n 步中，每步补给加 loss 至多等于汲取，且起始存量低于 n·loss + m，则自 T + n 起存量低于 m，以至少 m 的需求依赖某成员的每个形成自此不活跃；每步都有超出的形式是其 loss 为 1 的情形。",
+      "declarations": [
+        "Becoming.Flow.family_deficit_while_met_below",
+        "Becoming.Flow.family_deficit_while_met_ends",
+        "Becoming.Flow.family_excess_ends_at",
+        "Becoming.Flow.family_excess_ends"
+      ]
+    },
+    {
       "en": "Read as one, a family of conditions balanced across a step at which its uptake exceeds its replenishment loses at least one from its stock; n such steps lower it by at least n.",
       "zh": "读作一体的条件族，在其取用超过补充且平衡的一步中，存量至少下降一；n 步这样的过度至少使其下降 n。",
       "declarations": [
@@ -321,9 +331,11 @@
         "Becoming.Pair.flow",
         "Becoming.Pair.no_web",
         "Becoming.Pair.own_not_joint",
-        "Becoming.Web.embodiedArising_fed_from_beyond"
+        "Becoming.Web.embodiedArising_fed_from_beyond",
+        "Becoming.Flow.family_deficit_while_met_below",
+        "Becoming.Flow.family_deficit_while_met_ends"
       ],
-      "sha256": "a3f5e409cbdf62ac7448a79dcdd95233191a8fd3a5f77e2eeb7e339e13f06f15"
+      "sha256": "815bef323db501189fe925c8c81395e18edd6bacd4c232deff2f6e066045f30e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GroupEnding.lean",
@@ -410,6 +422,10 @@
     {
       "en": "7 November 2026, CX: the correspondence corrected where a reader of the crosswalk found it wider than its source or its home (the crosswalk's live flags, checked at home); no law, premise or scope of this record changed.",
       "zh": "2026年11月7日，CX：交叉对照之读者发现对应说得比其来源或本处更宽，于本处查实后更正；本记录之律、前提与范围均未变。"
+    },
+    {
+      "en": "30 November 2026. At Ren's word \"no toy work … finish elegantly\", the family drawdown became the case loss = 1 of one stronger law, Flow.family_deficit_while_met_ends, which needs its deficit only while the family's stock meets the gate; EV17's one-condition deficit law is its other case.",
+      "zh": "2026年11月30日，依 Ren“不做玩具式工作……优雅收尾”之言，族的耗竭成为一条更强定理 Flow.family_deficit_while_met_ends 在 loss = 1 时的情形；该定理只需在族存量仍达到门槛时有缺口。EV17 的单条件缺口定理是它的另一情形。"
     }
   ]
 }

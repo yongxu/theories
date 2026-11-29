@@ -514,12 +514,66 @@ theorem ends_below (dependent : W.Dependent) {c : C} {m T : Nat}
     ∀ n g, W.requires (T + n) g c → m ≤ W.need (T + n) g c → ¬ W.active (T + n) g :=
   fun n g => ends_below_at (dependent (T + n) g) (below n)
 
-/-- Excess of a family ends renewal gated on the family, at the steps it uses: with balance on
-the family across the first `n + k` steps from `T`, whatever gives to a member there depending
-on some member at a need of at least `m` (the coupled gate) and supported, `n` steps of excess of
-the family's uptake over its replenishment from `T`, starting from a stock below `n + m`, leave a
-formation depending on any member at a need of at least `m` inactive at step `T + n + k`, where
-it is active only while supported. -/
+/-- **A family whose stock starts below `n * loss + m` stays below `m` from `T + n` on
+if uptake covers replenishment plus `loss` at each of the first `n` steps from `T` where
+stock meets `m`.** For each later offset `k`, the family balances over the first `n + k`
+steps, and each present giver to a member is supported and requires a member at a need of
+at least `m`. The unit-loss case gives `Flow.family_excess_ends_at` via the ending form.
+The singleton case at its computed deadline is `SelectionHorizon.deficit_while_met_ends`. -/
+theorem family_deficit_while_met_below {ds : List C} {m T n k loss : Nat}
+    (balances : ∀ j, j < n + k → L.BalancesOn W ds (T + j))
+    (gated : ∀ j f, j < n + k → f ∈ L.present (T + j) → ∀ d, d ∈ ds → 0 < L.give (T + j) f d →
+      ∃ e, e ∈ ds ∧ W.requires (T + j) f e ∧ m ≤ W.need (T + j) f e)
+    (givers : ∀ j, j < n + k → ∀ d, d ∈ ds → L.GiversSupported W (T + j) d)
+    (deficit : ∀ j, j < n → m ≤ W.stock ds (T + j) →
+      L.replenishment ds (T + j) + loss ≤ L.uptake ds (T + j))
+    (start : W.stock ds T < n * loss + m) : W.stock ds (T + n + k) < m := by
+  let lowAt := fun j => decide (W.stock ds (T + j) < m)
+  obtain ⟨i, byDeadline, low⟩ : ∃ i, i ≤ n ∧ W.stock ds (T + i) < m := by
+    cases found : (steps 0 n).find? lowAt with
+    | some i =>
+      have lt := steps_within (ListTests.mem_of_find_some found)
+      rw [Nat.zero_add] at lt
+      exact ⟨i, Nat.le_of_lt lt, of_decide_eq_true (ListTests.find_some (p := lowAt) found)⟩
+    | none =>
+      have met (j : Nat) (lt : j < n) : m ≤ W.stock ds (T + j) := by
+        have member : j ∈ steps 0 n := steps_of_within (Nat.zero_le j) (by rw [Nat.zero_add]; exact lt)
+        exact Nat.le_of_not_gt (of_decide_eq_false (ListTests.find_none_iff.mp found j member))
+      have spent := deficit_bounded_prefix n
+        (fun j lt => balances j (Nat.lt_of_lt_of_le lt (Nat.le_add_right n k)))
+        (fun j lt => deficit j lt (met j lt))
+      rw [Nat.add_comm (W.stock ds (T + n))] at spent
+      exact ⟨n, Nat.le_refl n, Nat.lt_of_add_lt_add_left (Nat.lt_of_le_of_lt spent start)⟩
+  obtain ⟨r, finish⟩ := le_dest (Nat.le_trans byDeadline (Nat.le_add_right n k))
+  have within {j : Nat} (lt : j < r) : i + j < n + k := finish ▸ Nat.add_lt_add_left lt i
+  rw [Nat.add_assoc T n k, finish, ← Nat.add_assoc]
+  apply family_stays_below_at low r
+  · intro j lt; rw [Nat.add_assoc]; exact balances (i + j) (within lt)
+  · intro j f lt; rw [Nat.add_assoc]; exact gated (i + j) f (within lt)
+  · intro j lt; rw [Nat.add_assoc]; exact givers (i + j) (within lt)
+
+/-- **From `T + n` on, a formation active only while supported is inactive wherever it
+requires a family member at a need of at least `m`.** The stock at `T` is below
+`n * loss + m`, and uptake covers replenishment plus `loss` whenever stock meets `m` in
+the first `n` steps. Up to each observation at `T + n + k`, the family balances and each
+present giver to a member is supported and requires a member at a need of at least `m`. -/
+theorem family_deficit_while_met_ends {ds : List C} {m T n k loss : Nat} {g : F} {e : C}
+    (balances : ∀ j, j < n + k → L.BalancesOn W ds (T + j))
+    (gated : ∀ j f, j < n + k → f ∈ L.present (T + j) → ∀ d, d ∈ ds → 0 < L.give (T + j) f d →
+      ∃ e, e ∈ ds ∧ W.requires (T + j) f e ∧ m ≤ W.need (T + j) f e)
+    (givers : ∀ j, j < n + k → ∀ d, d ∈ ds → L.GiversSupported W (T + j) d)
+    (deficit : ∀ j, j < n → m ≤ W.stock ds (T + j) →
+      L.replenishment ds (T + j) + loss ≤ L.uptake ds (T + j))
+    (start : W.stock ds T < n * loss + m)
+    (dependent : W.active (T + n + k) g → W.Supported (T + n + k) g) (inside : e ∈ ds) :
+    W.requires (T + n + k) g e → m ≤ W.need (T + n + k) g e → ¬ W.active (T + n + k) g :=
+  family_ends_below_at dependent (family_deficit_while_met_below balances gated givers deficit start) inside
+
+/-- **Excess uptake at every step gives the unit-loss case of family drawdown.** The stock
+starts below `n + m` at `T`, and uptake exceeds replenishment for `n` steps. Across the
+first `n + k` steps the family balances and each present giver to a member is supported
+and requires a member at a need of at least `m`. At `T + n + k` a formation that requires
+a member at such a need and is active only while supported is inactive. -/
 theorem family_excess_ends_at {ds : List C} {m T n k : Nat} {g : F} {e : C}
     (balances : ∀ j, j < n + k → L.BalancesOn W ds (T + j))
     (gated : ∀ j f, j < n + k → f ∈ L.present (T + j) → ∀ d, d ∈ ds → 0 < L.give (T + j) f d →
@@ -529,21 +583,8 @@ theorem family_excess_ends_at {ds : List C} {m T n k : Nat} {g : F} {e : C}
     (start : W.stock ds T < n + m)
     (dependent : W.active (T + n + k) g → W.Supported (T + n + k) g) (inside : e ∈ ds) :
     W.requires (T + n + k) g e → m ≤ W.need (T + n + k) g e → ¬ W.active (T + n + k) g :=
-  have early : ∀ j, j < n → j < n + k := fun _ below => Nat.lt_of_lt_of_le below (Nat.le_add_right n k)
-  have shift : ∀ j, j < k → n + j < n + k := fun _ below => Nat.add_lt_add_left below n
-  have low : W.stock ds (T + n) < m := Nat.lt_of_add_lt_add_left (n := n)
-    (Nat.lt_of_le_of_lt
-      (Nat.le_trans (Nat.le_of_eq (Nat.add_comm n _))
-        (family_excess_bounded_at n (fun j below => balances j (early j below)) excess))
-      start)
-  family_ends_below_at dependent (family_stays_below_at (T := T + n) low k
-    (fun j below => Eq.subst (motive := fun s => L.BalancesOn W ds s) (Nat.add_assoc T n j).symm
-      (balances (n + j) (shift j below)))
-    (fun j f below => Eq.subst (motive := fun s => f ∈ L.present s → ∀ d, d ∈ ds →
-        0 < L.give s f d → ∃ e, e ∈ ds ∧ W.requires s f e ∧ m ≤ W.need s f e)
-      (Nat.add_assoc T n j).symm (gated (n + j) f (shift j below)))
-    fun j below => Eq.subst (motive := fun s => ∀ d, d ∈ ds → L.GiversSupported W s d)
-      (Nat.add_assoc T n j).symm (givers (n + j) (shift j below))) inside
+  family_deficit_while_met_ends (loss := 1) balances gated givers (fun j lt _ => excess j lt)
+    (by rw [Nat.mul_one]; exact start) dependent inside
 
 /-- Joint excess ends gated renewal, at the steps it uses: with balance at the condition
 across the first `n + k` steps from `T`, whatever gives to it there depending on it at a need
