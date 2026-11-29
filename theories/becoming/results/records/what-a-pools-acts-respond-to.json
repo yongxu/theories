@@ -418,7 +418,7 @@
         "Becoming.TimedResponse.ReachedBy",
         "Becoming.TimedResponse.coupling_alike_before"
       ],
-      "sha256": "247d0910222d42c9d23862f7828f1b966613e47e1552e40d419dfc9329008a1f"
+      "sha256": "329c6a46ecffde86cb3d0c1a141f6507aaf3d9c42e81add1d242111190fc3d4f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Selection.lean",
@@ -445,7 +445,7 @@
         "Becoming.Flow.CoupledFromEither",
         "Becoming.thresholdOnly"
       ],
-      "sha256": "aba84f9ec26501aedb0c4f266c90619fcca2305f268e843a82d5603468d51b44"
+      "sha256": "21af2b09e19eda779767e6579f2beb0101736bc8ba98ce02ea5acb06982c8c2c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Feedback.lean",
@@ -528,7 +528,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
       "declarations": []
     }
   ],

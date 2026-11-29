@@ -214,7 +214,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Gated.lean",
       "role": "proof",
-      "sha256": "8abe067b1109a8f1d163addd0deb0a45ec275d36d91d78a6cb0facc4a7ca04d2",
+      "sha256": "705cb839a43e23af3d1001cc0c9bc384afbaacc41373d672d1c2cde9d26bd82d",
       "declarations": [
         "Becoming.Gated.KeptBy",
         "Becoming.Gated.kept_along",
@@ -318,7 +318,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
       "declarations": []
     },
     {
@@ -331,7 +331,7 @@
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Gated.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/history/preserved-evidence/becoming/becoming/20261016T121942.514802Z/verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.Gated",
       "success_pointer": "/status",
       "success_value": "passed"

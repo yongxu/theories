@@ -294,7 +294,7 @@
         "Becoming.not_tracks_of_alike",
         "Becoming.significance_courses_unselected"
       ],
-      "sha256": "77f8818a0a69e8755b5f05afec3988440a61fb566b8d4d4ce485f4b12a33857e"
+      "sha256": "45019e84daad2186563944536932d7b2603208b23edb2689dc6c843bdc333fe2"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/zb-beyond-coupling/NOTE.md",
@@ -319,7 +319,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
       "declarations": []
     }
   ],

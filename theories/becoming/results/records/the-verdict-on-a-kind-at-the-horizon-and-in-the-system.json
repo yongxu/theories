@@ -346,10 +346,10 @@
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean",
-      "receipt": "TO-BIND",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.SelectionHorizon",
       "success_pointer": "/status",
-      "success_value": "TO-BIND"
+      "success_value": "passed"
     }
   ],
   "history": [

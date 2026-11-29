@@ -147,7 +147,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairChance.lean",
       "role": "proof",
-      "sha256": "f8dfb731d41f823018b407294b8e436b52490bc9809d1f01c3194eaa53ed79a0",
+      "sha256": "0f691cee8c6366d1f65c77b93821bb77e8c35c3e6a8ff35bbd505fe1044cc9e9",
       "declarations": [
         "Becoming.PairChance.KeepsWithheld",
         "Becoming.PairChance.absorbed_share",
@@ -174,7 +174,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
       "declarations": []
     }
   ],

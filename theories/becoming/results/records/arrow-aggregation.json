@@ -160,7 +160,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean",
       "role": "proof",
-      "sha256": "a67e9dfd1eb7fbbf86b60a8478d0dff09d6b2a851a206500dc7a04c49946a222",
+      "sha256": "12f6d1dd0ee6025dafffdc1942d9526a4fbe5b9307f126ad53944ef210a977be",
       "declarations": [
         "Becoming.JudgingTogether.majority_cycle"
       ]
