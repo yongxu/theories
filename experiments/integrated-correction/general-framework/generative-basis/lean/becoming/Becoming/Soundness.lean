@@ -2,6 +2,7 @@ import Becoming.Gated
 import Becoming.BeyondCoupling
 import Becoming.ClosedCapture
 import Becoming.Frontier
+import Becoming.RuleHandoff
 
 /-!
 # Soundness: a standard and what it is for
@@ -32,8 +33,13 @@ what it is for, through what it reads.
    standard then in force acts on), and from a recoverable state where it fails what it is for,
    some course repairs it and keeps what it is for. A recoverable state in the failure kernel
    refutes it (`gfp_step_viability`); `RuleCapture`'s lock is a case, for any failure every
-   favouring rule meets (`ReRevisable.not_of_ruleCapture`). Repairable at every failure need not
-   settle (`reRevisable_never_settles`).
+   favouring rule meets (`ReRevisable.not_of_ruleCapture`). Silenced, it cannot be restored:
+   where no move is by one the standard acts on, and that stays so, only moves that keep it are
+   made, so a failure is never repaired (`ReRevisable.not_of_silenced`, the obstruction that uses
+   `only`). After `RuleHandoff`'s handoff to no one present, no ballot passes governance and the
+   rule is kept along every course, so whatever it fails it is not re-revisable
+   (`handoff_to_none_not_reRevisable`). Repairable at every failure need not settle
+   (`reRevisable_never_settles`).
 
 §4 reads J3's frontier through `Agree`. §5 composes: pooling and finer readings keep soundness, a
 reading joining what another kept apart loses what the other passed, and a delegated standard,
@@ -247,6 +253,25 @@ theorem ReRevisable.not_of_locked {P : Process S A} {mover : A → Ag} {actsOn :
   ReRevisable.not_of_failure_kernel
     (gfp_greatest ((postFixed_guardBoxOp_iff _ _ L).mpr ⟨inside, closed⟩) s at_s) rec
 
+/-- At `x`, no move is by one the standard then in force acts on. -/
+def Silent (P : Process S A) (mover : A → Ag) (actsOn : R → Ag → Prop) (q : S → R) (x : S) :
+    Prop :=
+  ∀ a y, P.step x a y → ¬ actsOn (q x) (mover a)
+
+/-- **Silenced, the standard cannot be restored.** Where being silent is kept along every step,
+a recoverable silent state where the standard fails refutes re-revisability: at silent states only
+moves of those it does not act on are made, and those keep it (`ReRevisable.only`), so it fails
+along every course (`not_of_locked`). -/
+theorem ReRevisable.not_of_silenced {P : Process S A} {mover : A → Ag} {actsOn : R → Ag → Prop}
+    {q : S → R} {Fails : R → Prop} {keeps : S → Prop}
+    (stays : Closed (procStepRel P) (Silent P mover actsOn q)) {s : S}
+    (silent : Silent P mover actsOn q s) (fails : Fails (q s)) (rec : RecoverableBy P keeps s) :
+    ¬ ReRevisable P mover actsOn q Fails keeps :=
+  fun rr => ReRevisable.not_of_locked (L := fun x => Silent P mover actsOn q x ∧ Fails (q x))
+    (fun x ⟨quiet, failing⟩ y ⟨a, step⟩ =>
+      ⟨stays x quiet y ⟨a, step⟩, (rr.only x a y step (quiet a y step)) ▸ failing⟩)
+    (fun _ held => held.2) ⟨silent, fails⟩ rec rr
+
 /-- Parity, by recursion: the standard of the witness below. -/
 def odd : Nat → Bool
   | 0 => false
@@ -307,6 +332,105 @@ theorem ReRevisable.not_of_ruleCapture {P : Ideals.Preorder S} {M : Ideals.Preor
     (fun x lx => failsOf x.2 lx.1) lock rec
 
 end RuleCaptureLock
+
+section HandoffToNone
+
+open RuleHandoff
+
+/-- Reversing onto an accumulator keeps at least both lengths. -/
+theorem reverseAux_length_ge {α : Type} :
+    ∀ (l acc : List α), l.length + acc.length ≤ (List.reverseAux l acc).length
+  | [], acc => (Nat.zero_add acc.length).symm ▸ Nat.le_refl _
+  | a :: l, acc => (Nat.succ_add l.length acc.length).symm ▸ reverseAux_length_ge l (a :: acc)
+
+/-- The loop of `eraseDupsBy` keeps at least what it has collected. -/
+theorem eraseDupsBy_loop_length {α : Type} (r : α → α → Bool) :
+    ∀ (as bs : List α), bs.length ≤ (List.eraseDupsBy.loop r as bs).length
+  | [], bs => by
+    show bs.length ≤ (List.reverseAux bs []).length
+    exact reverseAux_length_ge bs []
+  | a :: as, bs => by
+    show bs.length ≤ (match bs.any (r a) with
+      | true => List.eraseDupsBy.loop r as bs
+      | false => List.eraseDupsBy.loop r as (a :: bs)).length
+    cases bs.any (r a) with
+    | true => exact eraseDupsBy_loop_length r as bs
+    | false => exact Nat.le_trans (Nat.le_succ _) (eraseDupsBy_loop_length r as (a :: bs))
+
+/-- **With nobody present, no ballot passes governance**: either the roster is empty, or two
+thirds of it cannot be met by no voters. -/
+theorem governance_of_nobody_present {s : State} (nobody : s.present = []) (b : Ballot) :
+    governance s b = false := by
+  unfold governance
+  rw [voters_absent nobody b.yes]
+  cases hr : s.roster with
+  | nil => cases consistent s b <;> rfl
+  | cons i rest =>
+    have one : 1 ≤ (i :: rest).eraseDups.length :=
+      eraseDupsBy_loop_length (· == ·) rest [i]
+    have no : decide (2 * (i :: rest).eraseDups.length ≤ 3 * ([] : List Nat).length) = false :=
+      decide_eq_false fun le => Nat.not_succ_le_zero 1
+        (Nat.le_trans (Nat.mul_le_mul_left 2 one) le)
+    rw [no, Bool.and_false]
+
+/-- **Nobody present and the rule as it is are kept along every step of the protocol.** Review,
+entry and proposal need someone present; adoption needs governance; integration needs voters
+(`no_participation_no_integration`); a handoff only narrows who is present and keeps the rule. -/
+theorem nobody_present_keeps_rule (r : Rule) :
+    Closed (procStepRel process) (fun x => x.present = [] ∧ x.rule = r) :=
+  fun x ⟨nobody, same⟩ y ⟨e, step⟩ => by
+    cases e with
+    | review r _ =>
+      have c := cond_of_ite step
+      rw [nobody] at c
+      cases hr : x.roster.contains r <;> rw [hr] at c <;> exact nomatch c
+    | enroll _ _ =>
+      have c := cond_of_ite step
+      rw [nobody] at c
+      exact nomatch c
+    | propose _ _ =>
+      have c := cond_of_ite step
+      rw [nobody] at c
+      exact nomatch c
+    | adopt b =>
+      have h : RuleHandoff.step x (.adopt b) = some y := step
+      unfold RuleHandoff.step at h
+      cases hp : x.proposal with
+      | none =>
+        rw [hp] at h
+        exact nomatch h
+      | some p =>
+        rw [hp] at h
+        dsimp only at h
+        have g := cond_of_ite h
+        rw [governance_of_nobody_present nobody b] at g
+        exact nomatch g
+    | integrate b =>
+      have c := cond_of_ite step
+      rw [no_participation_no_integration x b nobody] at c
+      exact nomatch c
+    | handoff cs =>
+      have eq := handoff_step_eq step
+      have keep := handoff_step_keeps step
+      refine ⟨?_, keep.1.trans same⟩
+      rw [eq]
+      show x.present.filter cs.contains = []
+      rw [nobody]
+      rfl
+
+/-- **A handoff to no one present leaves a failing rule unrestorable.** From a state where nobody
+is present, the rule is kept along every course (`nobody_present_keeps_rule`), so for any failure
+it meets, whoever its moves are taken to be by and whomever the rule is taken to act on, it is not
+re-revisable (`not_of_locked`). `RuleHandoff.handoff_without_participation` reaches such a state
+from the revised rule by one handoff. -/
+theorem handoff_to_none_not_reRevisable {Ag : Type} {mover : Event → Ag}
+    {actsOn : Rule → Ag → Prop} {Fails : Rule → Prop} {keeps : State → Prop} {s : State}
+    (nobody : s.present = []) (fails : Fails s.rule) (rec : RecoverableBy process keeps s) :
+    ¬ ReRevisable process mover actsOn State.rule Fails keeps :=
+  ReRevisable.not_of_locked (L := fun x => x.present = [] ∧ x.rule = s.rule)
+    (nobody_present_keeps_rule s.rule) (fun _ held => held.2 ▸ fails) ⟨nobody, rfl⟩ rec
+
+end HandoffToNone
 
 /-! ## 4. J3's frontier read through `Agree` (J4 stays supplied) -/
 
