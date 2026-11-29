@@ -1,0 +1,227 @@
+{
+  "schema_version": 2,
+  "id": "when-clearing-receipts-raises-the-assessment",
+  "title": {
+    "en": "When clearing receipts raises the assessment"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F22",
+  "statement": {
+    "en": "A ledger that clears receipts between periods adds each liability’s rate to the retained assessment for every later period in which it recurs. For two distinct names of equal positive rate, the carried total and next name cannot always recover the retained assessment."
+  },
+  "laws": [
+    {
+      "en": "Over distinct requested liabilities, the final assessment with receipts cleared equals the assessment with receipts retained plus the sum of each rate times the number of later periods in which that liability is requested again.",
+      "declarations": [
+        "Becoming.NamesLostInATotal.cleared_eq_retained_add_repeats"
+      ]
+    },
+    {
+      "en": "The cleared assessment exceeds the retained assessment exactly when some positive-rate liability is requested in at least two periods.",
+      "declarations": [
+        "Becoming.NamesLostInATotal.strict_excess_iff_recurrence"
+      ]
+    },
+    {
+      "en": "Starting with empty receipts and clearing them between periods, each registry entry contributes its rate once per period containing that name.",
+      "declarations": [
+        "Becoming.NamesLostInATotal.cleared_charges"
+      ]
+    },
+    {
+      "en": "Starting with any list of receipts and retaining them, each registry entry contributes its rate once if requested anywhere in the stream and absent from the initial receipts, and zero otherwise.",
+      "declarations": [
+        "Becoming.NamesLostInATotal.retained_charges"
+      ]
+    },
+    {
+      "en": "A name has a positive period count exactly when it occurs in the full request stream.",
+      "declarations": [
+        "Becoming.NamesLostInATotal.periodCount_pos_iff"
+      ]
+    },
+    {
+      "en": "With receipts retained, processing every request in a single period gives the same final assessment as processing the given sequence of periods.",
+      "declarations": [
+        "Becoming.NamesLostInATotal.retaining_eq_single_period"
+      ]
+    },
+    {
+      "en": "A first request increases the retained assessment by its rate. A second singleton request across a period boundary adds its rate if the names differ and adds zero if they agree.",
+      "declarations": [
+        "Becoming.NamesLostInATotal.retained_single_request",
+        "Becoming.NamesLostInATotal.retained_two_requests"
+      ]
+    },
+    {
+      "en": "For two distinct names of equal rate, first requesting either one gives the same carried total. No predicate of that total answers correctly for both histories whether the first name was requested.",
+      "declarations": [
+        "Becoming.NamesLostInATotal.total_cannot_decide_receipt"
+      ]
+    },
+    {
+      "en": "Let a and b be distinct names of equal positive rate. On the next request for a, any update using just the carried total and the requested name disagrees with the retained assessment on at least one of the two streams. One starts with a, the other with b, and both have a period boundary before the next request.",
+      "declarations": [
+        "Becoming.NamesLostInATotal.total_update_cannot_match_both"
+      ]
+    },
+    {
+      "en": "In a unit-rate stream starting at zero, five distinct liabilities are requested and two are requested in a second period. With an empty final period, the cleared assessment is seven and the retained assessment is five.",
+      "declarations": [
+        "Becoming.NamesLostInATotal.two_renewals_add_two"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "There are finitely many periods, each a finite list of requests. Each liability has a stable name with decidable equality and a fixed whole-number rate, which may be zero."
+    },
+    {
+      "en": "The final assessments start from the same nonnegative whole-number base and empty receipts. Each carries its standing assessment forward. Both charge a name only if it is requested and its receipt is absent. One preserves all receipts across boundaries and the other clears them at every boundary."
+    },
+    {
+      "en": "The added-charge formulas sum over entries of any supplied finite registry, counting multiplicity. For the final assessments the registry lists every requested name exactly once."
+    },
+    {
+      "en": "The receipt test compares singleton histories for distinct names of equal rate at a common base. The test may be any predicate of the total. Its impossibility already holds at zero rate."
+    },
+    {
+      "en": "The update obstruction additionally requires a positive common rate. Both histories present the same next request across a period boundary. The same update function receives only the carried standing assessment and the requested name."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Consolidation alone does not raise the assessment: with receipts kept, any number of boundaries gives the one-period total.",
+      "kind": "non-implication",
+      "witness": "Becoming.NamesLostInATotal.retaining_eq_single_period"
+    },
+    {
+      "en": "Repetition within one period adds no excess: at base three, a unit-rate name repeated within one period, followed after an empty period by a fresh name at rate two, gives six under both rules.",
+      "kind": "non-implication",
+      "witness": "Becoming.NamesLostInATotal.within_period_repeat_adds_no_excess"
+    },
+    {
+      "en": "Recurrence of a zero-rate liability adds no excess: requesting it in two successive periods leaves the two assessments equal.",
+      "kind": "non-implication",
+      "witness": "Becoming.NamesLostInATotal.zero_rate_recurrence"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The focused Lean check of the ledger module covered 21 declarations, including 13 theorems, with an empty axiom report. The three finite examples were checked by decision."
+  },
+  "next_delta": {
+    "en": "Compare itemized assessments before and after consolidation to determine whether the later demand covered the same liability and whether the earlier amount remained in the base."
+  },
+  "correspondence": {
+    "en": "Reading. In Huang Zongxi’s 明夷待訪錄·田制三, the Song levies 丁身錢米 while 庸、調 remain in the base after Yang Yan’s 兩稅 reform. After the Ming 一條鞭法 folds 銀差 and 力差 into the assessment, service demands recur. Huang then describes Ni Yuanlu’s consolidation of three military levies and suggests that keeping their names might have changed it, which cannot be known. The unit-rate example represents the first two renewals and ends with an empty period after the military merger. Its seven and five are model assessments. A rebate of the earlier component or evidence of a new service would defeat the duplicate-charge reading. [田制三, V3Q02.txt, lines 114–116](https://zh.wikisource.org/w/index.php?title=明夷待訪錄&oldid=2583858#田制三)"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/NamesLostInATotal.lean",
+  "aliases": [
+    "Becoming.NamesLostInATotal.cleared_eq_retained_add_repeats",
+    "Becoming.NamesLostInATotal.strict_excess_iff_recurrence",
+    "Becoming.NamesLostInATotal.total_update_cannot_match_both"
+  ],
+  "dependencies": [
+    {
+      "id": "shared-laws-on-the-grammar",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Equality of the charge contributed by each name yields equality of the totals over the registry."
+      },
+      "interface": {
+        "output": {
+          "en": "Quantities agreeing at each name have equal totals on any finite list."
+        },
+        "input": {
+          "en": "Sum the per-name decomposition into the charge with receipts retained and the charge for later requesting periods."
+        },
+        "conditions": {
+          "en": "The same finite registry indexes both sides, and the contributions agree at each name."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/NamesLostInATotal.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "what-a-total-keeps",
+      "detail": {
+        "en": "In the two-coordinate transfer, an equal total hides loss of a coordinate. Here equal assessed rates hide which liability has a receipt, and requesting the same name again makes that difference affect the next assessment."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/NamesLostInATotal.lean",
+      "role": "proof",
+      "sha256": "cfdacbe7a52bd7db952d758c8da3abf33a114f2481fd9d43823875b25ddbeca3",
+      "declarations": [
+        "Becoming.NamesLostInATotal.cleared_charges",
+        "Becoming.NamesLostInATotal.cleared_eq_retained_add_repeats",
+        "Becoming.NamesLostInATotal.periodCount_pos_iff",
+        "Becoming.NamesLostInATotal.retained_charges",
+        "Becoming.NamesLostInATotal.retained_single_request",
+        "Becoming.NamesLostInATotal.retained_two_requests",
+        "Becoming.NamesLostInATotal.retaining_eq_single_period",
+        "Becoming.NamesLostInATotal.strict_excess_iff_recurrence",
+        "Becoming.NamesLostInATotal.total_cannot_decide_receipt",
+        "Becoming.NamesLostInATotal.total_update_cannot_match_both",
+        "Becoming.NamesLostInATotal.two_renewals_add_two",
+        "Becoming.NamesLostInATotal.within_period_repeat_adds_no_excess",
+        "Becoming.NamesLostInATotal.zero_rate_recurrence"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+      "role": "proof",
+      "sha256": "a46f5971bf110b36f3bfd0d47560071b0bca8ccd0dd1062066734efee773aaae",
+      "declarations": [
+        "Becoming.Kernel.Modal.exactSummary_iff_fibers"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "role": "proof",
+      "sha256": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
+      "declarations": [
+        "Becoming.total_congr",
+        "Becoming.total_pos"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
+      "role": "proof",
+      "sha256": "3e88ad9f714b60ef56bdec298d89aa8b843c4d225f07993ee39f022af3016e05",
+      "declarations": [
+        "Becoming.total_add",
+        "Becoming.total_pos_of_mem"
+      ]
+    },
+    {
+      "path": "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/V3Q02.txt",
+      "role": "provenance",
+      "sha256": "e20c9a16b628e901ec7a28814490fe249eb6a873d82ac337f9743a1a1e296834"
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/whole-traditions-2026-11-29/reads/chinese-beyond.md",
+      "role": "integration",
+      "sha256": "efb580757c8818ac49ca96a1531dbe5033e757270f2af20d96e7f0f8dc3d870d"
+    }
+  ],
+  "history": [
+    {
+      "en": "Row WT. Ren’s instructions are filed at sources/15-codex-theory-conversations/2026-11-29-whole-traditions-onto-the-map.md and sources/15-codex-theory-conversations/2026-11-30-long-horizon-elegant-outcome-finish.md. The historical identification follows the Chinese-beyond reading, section E, checked against 田制三, V3Q02.txt:114–116."
+    },
+    {
+      "en": "Becoming.NamesLostInATotal.total_cannot_decide_receipt calls Becoming.Kernel.Modal.exactSummary_iff_fibers on the two singleton histories at line 210. Becoming.NamesLostInATotal.total_update_cannot_match_both applies the receipt result at line 223. The record what-a-total-keeps supplies the family and chapter home. Its transfer theorem is an analogy."
+    },
+    {
+      "en": "Becoming.NamesLostInATotal.cleared_eq_retained_add_repeats uses Becoming.total_congr from shared-laws-on-the-grammar and Becoming.total_add. Becoming.NamesLostInATotal.strict_excess_iff_recurrence uses Becoming.total_pos and Becoming.total_pos_of_mem to pass between a positive excess and one positive repeated charge."
+    }
+  ]
+}
