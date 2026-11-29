@@ -25,3 +25,7 @@ Fifth message, in a fork of the session, after the second part's report:
 Sixth message, to the three theorems proposed in answer:
 
 > Yes, start them
+
+Seventh message, after the third part's report and its three open questions:
+
+> alright, aim for the end

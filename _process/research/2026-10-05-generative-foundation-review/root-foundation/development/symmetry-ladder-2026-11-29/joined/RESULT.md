@@ -106,3 +106,26 @@ then `axioms/KrausAxioms.lean` (lane F's `Axioms.lean`, copied) with plain `lean
 - Core (`core-build-2.log`): `unclean: []`, every module `with_axioms: {}`; `ConjugatePairing` 11 (16), `WeightedCourses` 44 (62), `SymmetryLadder` 43 (64), `CoarserSteps` 22 (26), `RecurrentCore` 22 (26). `ran: []`: all reused, each file identical to one built before. `build_dir` unchanged (`overlay-e47320308addb283`).
 - `KrausConserved`: exit 0, empty log, 22 theorems; `axioms/KrausAxioms.log`: `propext, Classical.choice, Quot.sound` for its eight main theorems. Olean at `oleanpath/KrausConserved.olean`.
 - `OpennessStorage`: exit 0, no warning, 23 theorems; its log prints `propext, Classical.choice, Quot.sound` for its eight main theorems and the three join theorems. Olean at `oleanpath/OpennessStorage.olean`.
+
+## Fourth part (lanes I, J, K)
+
+Joined, each file unchanged (byte-identical copies; no path needed adjusting): `lanes/K/overlay/Becoming/ReturnInReadings.lean` to `overlay/Becoming/`; `lanes/I/SchwarzGap.lean` and `lanes/J/LocksAndSpread.lean` to `symmetry-ladder/`. Lane K's other five overlay files were already identical to the joined ones. Lane folders untouched. The two Mathlib-side files import only Mathlib and the joined oleans `KrausConserved`, `OpennessStorage`, `MarkovConserved` (no unlanded core module), so `run-mathlib.sh` takes them as they are.
+
+Runs (3):
+
+```
+cd /Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming && /Users/ren/theories/tmp/round-a-1129/leanq.sh env BECOMING_JOBS=1 python3 -B scratch_build.py /Users/ren/theories/tmp/symmetry-ladder-2026-11-29/joined/overlay Becoming.ConjugatePairing Becoming.WeightedCourses Becoming.SymmetryLadder Becoming.CoarserSteps Becoming.RecurrentCore Becoming.ReturnInReadings
+/Users/ren/theories/tmp/symmetry-ladder-2026-11-29/joined/run-mathlib.sh SchwarzGap LocksAndSpread
+```
+
+- Core (`core-build-3.log`): exit 0, `unclean: []`, every module `with_axioms: {}`; `ConjugatePairing` 11 (16), `WeightedCourses` 44 (62), `SymmetryLadder` 43 (64), `CoarserSteps` 22 (26), `RecurrentCore` 22 (26), `ReturnInReadings` 40 (47). `ran: []`, `reused: 106`: every file is identical to one built before (`ReturnInReadings` in lane K's last build, `build-5.log`, which ran it with the same counts). `build_dir` unchanged (`overlay-e47320308addb283`). No `ReturnInReadings` olean was copied into `oleanpath/`, since no Mathlib-side file imports it.
+- `SchwarzGap`: exit 0, 18 s, no warning or error; 45 theorems. Its log prints `propext, Classical.choice, Quot.sound` for its 14 printed theorems (`intertwine_sum_sq`, `gap_eq_sum_sq`, `gap_psd`, `commutator_sum_sq_by_intertwine`, `gap_eq_zero_iff`, `adjoint_mul_of_gap_zero`, `zeroGap`, `classical_gap_of_conserved`, `conj_gap_zero`, `ampDamp_gap_zero_iff`, `ampDamp_two_sided_iff`, `zeroGap_iterates_stabilize`, `faithful_of_unital`, `shift_wall`). Olean at `oleanpath/SchwarzGap.olean`.
+- `LocksAndSpread`: exit 0, 13 s, no warning or error; 43 theorems. Its log prints `propext, Classical.choice, Quot.sound` for its 16 printed theorems (the lock law and its case, closed classes, `spread_unique` both forms, the limits (a), (b), (c) and `sum_conserved`, `conserved_eq_sum`). Olean at `oleanpath/LocksAndSpread.olean`.
+
+Theorem counts of the Mathlib-side files are by counting `theorem` declarations in the source. The fourth part has not been read by an independent reader.
+
+### Fourth part, after the reader (READ-4.md)
+
+`overlay/Becoming/ReturnInReadings.lean` now differs from lane K's copy. Added, no existing statement changed: `Tuple`, `allTuples`, `readAll` (definitions), `allTuples_all`, `readAll_same`, and `family_blind_on_open_course`: along a course none of whose iterates returns, any list `qs` of readings into a space a list holds has two different stages read alike by every reading of `qs`, by a call of `blind_on_open_course` at `readAll qs` into `Tuple Q qs.length`. `two_readings_blind` stays as is (two readings into two spaces). Doc comments: "a finite family is blind too" now says "a pair of readings" for `two_readings_blind` (reader's finding 12).
+
+Run (1), the same joint build command as above, log `core-build-4.log`: exit 0, `unclean: []`, every module `with_axioms: {}`, `ran: [Becoming.ReturnInReadings]`, the other five reused with the counts above; `ReturnInReadings` 43 theorems (53 declarations). Fourth part total: 4 Lean runs. The page's fourth part has been read by one reader (12 findings, all applied); the corrected form is unread.
