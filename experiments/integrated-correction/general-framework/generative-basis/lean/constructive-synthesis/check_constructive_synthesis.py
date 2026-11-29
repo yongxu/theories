@@ -80,6 +80,7 @@ SUBMODULES = [
     "ConstructiveSynthesis.NonStationarySGDTracking",
     "ConstructiveSynthesis.StochasticDissipativity",
     "ConstructiveSynthesis.ControlBridge",
+    "ConstructiveSynthesis.GfpBridge",
 ]
 CONSTRUCTIVE_MODULES = SUBMODULES + [TARGET]
 ZERO_AXIOM_MODULES = frozenset({
@@ -134,7 +135,7 @@ CTOR_DR_SUFFIXES = ("", ".elim", ".noConfusion")
 CTOR_AUX_SUFFIXES = ("", ".elim", ".noConfusion", "._flat_ctor", ".inj", ".injEq", ".sizeOf_spec")
 
 SCOPE = (
-    "ConstructiveSynthesis (7-module flagship constructive synthesis package, 2 kernel-join modules + root umbrella): "
+    "ConstructiveSynthesis (7-module flagship constructive synthesis package, 3 kernel-join modules + root umbrella): "
     "PartialObsSynthesis (Knaster-Tarski belief games, computable <= 2^|X| finite-state synthesis, "
     "sharp probe resolution-reserve threshold, safety-active coupled bus-sag separation), "
     "APSSelfGeneration (Abreu-Pearce-Stacchetti self-generation, PPE extraction, Guarded-Commons "
