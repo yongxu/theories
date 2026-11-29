@@ -151,3 +151,26 @@ The corrections are in each reading's section G.
   - `OrderNormal`'s normal form for arbitrary stretches under `OneEndWhateverOrder`;
   - Gale's network theorem, of which `DeliveryThroughBranches` and Hall are the tree and bipartite cases.
 - **The seats.** Each tradition's agreements need their home sections and a front, by the result workflow.
+
+## 7. Texts in copyright: skipped for now
+
+Ren, in the parent session at 01:08 WIB on 30 November: "alright just skip the copyrighted for now, and note it in repo, let's keep moving wisely". Earlier, at 01:04, he chose the long horizon: "Best choices for the whole wisdom to have is best representation, right? So, and we improve as we learn, and then we make less or not make the same mistakes."
+
+**The criterion.** A text is skipped for now when either holds:
+- it is still in copyright;
+- its licence is unclear, so the repository cannot carry it for the long run.
+
+Skipped is not dropped. Each skipped text is listed with its edition and locator, and revisited when an open edition or a clear licence is found.
+
+**Skipped, with a public-domain stand-in where one exists.** The stand-ins are being found and checked, and none is stored before Ren's word on the import list.
+
+| Skipped | Why | Stand-in |
+|---|---|---|
+| Ross's Aristotle: *Politics* (1957), *Rhetoric* (1959), *Physics* (1950/60), in Perseus | possibly in copyright | Bekker's Berlin edition, 1831 |
+| Thucydides, Jones's text as revised by Powell (1942), in Perseus | possibly in copyright | Jones, 1898–1902, or Hude, 1898 |
+| Mechon Mamre's Hebrew Bible | not openly licensed | Sefaria's Hebrew versions, with the licence each reports |
+| ctext.org pages | refuses scripted access; terms unclear | the same texts on Wikisource |
+| sunnah.com, ablibrary.net, islamhouse.com PDFs | licence unclear, or scripted access refused | an open edition still to be found |
+| Modern books, articles and speeches (Ramose, Tutu, Kimmerer, Whyte, Sukarno and others) | in copyright | none; their sayings stay `withheld: "copyright"` |
+
+**Sayings kept as withheld for copyright:** 104. Each keeps its edition and locator, so its place on the map is held. Further texts found to be in copyright, or of unclear licence, while the import list is made are added to this table, so the full list stands beside the manifest.
