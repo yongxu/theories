@@ -489,6 +489,14 @@ def check_links(rows, reg, said, recs, rep, elsewhere=None):
         for x in ([w] if isinstance(w, str) else (w or [])):
             if recs is not None and isinstance(x, str) and x not in recs:
                 rep.warn(where, 'wisdom is not a record id (a page or new node?)')
+        cases = d.get('cases')       # a link to a wisdom node may name the laws that are its cases (DESIGN.md, wisdoms)
+        if cases is not None:
+            if not isinstance(cases, list) or not all(isinstance(c, str) for c in cases):
+                rep.err(where, 'cases is a list of result-record ids')
+            elif recs is not None:
+                for c in cases:
+                    if c not in recs:
+                        rep.err(where, f'case {c!r} is not a live result record')
         if not d.get('read_by'):
             rep.warn(where, 'read_by owed')
         if not isinstance(d.get('checked'), bool):
@@ -637,11 +645,13 @@ CREATE TABLE wisdom_link (saying TEXT NOT NULL, wisdom TEXT, pass TEXT NOT NULL,
   relation TEXT NOT NULL CHECK (relation IN ({relations})), part TEXT, note TEXT, read_by TEXT, checked INTEGER,
   second TEXT, second_relation TEXT, second_reason TEXT, origin TEXT NOT NULL,
   CHECK (wisdom IS NOT NULL OR relation = 'no-counterpart'));
+CREATE TABLE wisdom_link_case (saying TEXT NOT NULL, wisdom TEXT NOT NULL, pass TEXT NOT NULL, record TEXT NOT NULL);
 CREATE TABLE wisdom_term (id TEXT PRIMARY KEY, pass TEXT, word TEXT NOT NULL, lang TEXT NOT NULL, script TEXT, system TEXT NOT NULL,
   sense_en TEXT, sense_zh TEXT, origin TEXT NOT NULL);
 CREATE TABLE wisdom_term_notion (term TEXT NOT NULL, notion TEXT NOT NULL, relation TEXT NOT NULL CHECK (relation IN ({nrel})));
 CREATE INDEX wisdom_saying_lang ON wisdom_saying(lang, system);
 CREATE INDEX wisdom_link_wisdom ON wisdom_link(wisdom, relation);
+CREATE INDEX wisdom_link_case_record ON wisdom_link_case(record);
 CREATE VIRTUAL TABLE wisdom_text USING fts5(id UNINDEXED, text, renderings, folded, tokenize='trigram');
 CREATE VIEW wisdom_matrix AS
   SELECT l.wisdom, s.lang, s.system, COUNT(DISTINCT s.id) AS sayings, COUNT(DISTINCT s.line_id) AS lines,
@@ -745,6 +755,10 @@ def index_tables(conn, rows_by, reg, recs, checks=None):
                              (d.get('saying'), x, pid, int(x in recs) if x else 0, d.get('relation'), d.get('part'), d.get('note'),
                               d.get('read_by'), int(bool(d.get('checked'))), v.get('verdict'), v.get('relation'), v.get('reason'),
                               os.path.relpath(where, ROOT)))
+            if isinstance(w, str) and isinstance(d.get('cases'), list):
+                for c in d['cases']:
+                    if isinstance(c, str):
+                        conn.execute('INSERT INTO wisdom_link_case VALUES (?,?,?,?)', (d.get('saying'), w, pid, c))
         for where, d in rows['terms']:
             if not isinstance(d, dict) or not isinstance(d.get('id'), str):
                 continue

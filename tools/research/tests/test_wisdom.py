@@ -99,6 +99,24 @@ class StoreCheck(unittest.TestCase):
             self.assertEqual(rep.errors, [])
             wisdom.tracked.cache_clear()
 
+    def test_a_case_naming_no_live_record_is_an_error_and_cases_are_indexed(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = Path(d, 'r-a')
+            jsonl(a / 'sayings.jsonl', [saying('s-chinese-w')])
+            link = {'saying': 's-chinese-w', 'wisdom': 'w-measure', 'cases': ['law-x', 'law-gone'], 'relation': 'scope',
+                    'part': 'p', 'note': 'n', 'read_by': 'r', 'checked': False}
+            jsonl(a / 'links.jsonl', [link])
+            rep = wisdom.Report()
+            rows_by = wisdom.gather(str(a), rep)
+            wisdom.check_links(rows_by['links'], REG, {'s-chinese-w': ''}, {'law-x'}, rep)
+            case_errors = [e for e in rep.errors if 'case ' in e]
+            self.assertEqual(len(case_errors), 1)
+            self.assertIn("case 'law-gone' is not a live result record", case_errors[0])
+            conn = sqlite3.connect(':memory:')
+            wisdom.index_tables(conn, {str(a): rows_by}, REG, {'law-x'}, checks={})
+            self.assertEqual(conn.execute('SELECT wisdom, record FROM wisdom_link_case ORDER BY record').fetchall(),
+                             [('w-measure', 'law-gone'), ('w-measure', 'law-x')])
+
 
 class IndexAndPages(unittest.TestCase):
     def build(self, d):
