@@ -374,7 +374,7 @@
       },
       "empirical_crack_maintenance_channel": {
         "label": "Bucket C — Empirical-Crack Maintenance Channel (Rule 9-Gated)",
-        "rule": "Post-freeze Lean edits are permitted ONLY as surgical, Board Rule 9-compliant patches triggered by a concrete empirical falsification or representation crack observed in real/closed-loop systems.",
+        "rule": "Bucket C covers targeted Lean repairs under Board Rule 9 when a real or closed-loop system falsifies a prediction or exposes a gap in the model's representation. L0 and L1 are also open to reviewed mathematical revisions, including Rule 9 compression that derives existing laws from a more general one.",
         "entries": [
           {
             "id": "C1_sqlite_wal_actuation_latency",

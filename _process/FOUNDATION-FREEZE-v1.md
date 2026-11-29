@@ -69,7 +69,7 @@ Genuine formal or organizational work explicitly postponed beyond Lean Foundatio
 
 #### Bucket C — `empirical_crack_maintenance_channel`
 
-Post-freeze Lean edits are permitted **only** as surgical, Board Rule 9-gated patches triggered by a concrete empirical falsification or representation crack:
+Bucket C covers targeted Lean repairs under Board Rule 9 when a real or closed-loop system falsifies a prediction or exposes a gap in the model's representation. The `L0` and `L1` layers are also open to reviewed mathematical revisions, including Rule 9 compression that derives existing laws from a more general one. [27 November governance reset](../sources/15-codex-theory-conversations/2026-11-27-governance-reset-and-universal-kernel-goals.md)
 
 - **C1. Closed-loop SQLite WAL actuation latency:** Defines the maintenance trigger for landed track `empirical-closed-loop-2026-11-25` (`main` Rounds 1–2 through `dbed85180`, [`CRACK-REPORT.md`](../experiments/empirical-closed-loop/CRACK-REPORT.md) and [`RESULTS.md`](../experiments/empirical-closed-loop/RESULTS.md)): permits a surgical patch only if actuation-delay or stale-snapshot serialization cracks falsify current cadence/serialization hypotheses.
 - **C2. AgentDojo `G2` fiber split:** Concrete tool-use / observation-fiber viability splits exposing unmodeled observational or anti-gaming cracks against `ObservationalFidelity` and `PerformativeRecognition`.
