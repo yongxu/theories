@@ -66,9 +66,30 @@ A reader that did not write the checks (Opus, read-only, no build) compared the 
 
 The first telling also left out premises: `DecidablePred P`, decidable `R`, `DecidableEq`.
 
+## "let's figure out"
+
+Quoting the session's last line back, Ren wrote:
+
+> Whether one thing connects the whole picture is still open
+> let's figure out
+
+What the session tried (AI-written; scratch, no board claim, nothing landed). One candidate, read by an independent reader (Opus, read-only) before it was told to him: that the kernel's dissipation inequality `DiscreteDissipative.dissipative` lies under both the keeping laws and the accounting laws, and that what separates them is when a loop is sound.
+
+**The candidate does not connect the whole picture.** The reader found that it connects a small part and regroups the rest, and that one witness was vacuous; the witness was replaced and the file's head rewritten to the reader's findings. What `OneInequality.lean` proves in its final bytes (11 theorems, no axioms; the replaced witness has had no second read):
+
+- An unfolding: over the two-valued scale the inequality reads as an assume–guarantee step (`dissipation_iff_assume_guarantee`).
+- An `OrderedScale` that is idempotent (`add a a = a`) and `RightCancellative` has every value both `≤ zero` and `≥ zero` (`idempotent_cancellative_trivial`). The two-valued scale is idempotent; `Nat` cancels.
+- Over truth values, `draw ≤ supply` at the same step does not keep the sublevel even with flows that are true at time 0 (`selfConfirm_neutral_not_invariant`, `same_step_loop_unsound`); over `Nat` the same premise keeps it, by cancellation (the kernel's `nat_neutral_pair_invariant`).
+- Over truth values the same wiring with one step of delay is sound along a run, given both invariants and both assumptions at time 0 (`delayed_loop_sound`, ordinary induction).
+- Beside it and not joined to it: the Löb lane's rule at a conjunction of two predicates (`circular_contracts_sound`), and its failure at one reflexive point.
+
+How far it reaches among the laws of the 29 November proposal, by the reader's count: by unfolding, the one-step form of kept along reach; by proof in the kernel, the `≤` relative of balance over a stretch and the pair composition. Not connected: the greatest kept region, the equality form of balance, descent, drawdown of a family, the judge through a summary, alike off the closure of a difference, the lock, the firewall beyond its being `Closed`, the diagonal, the pigeonhole, turning too late.
+
+So what this try shows separating keeping from accounting is cancellation, which the first check had found, now with a statement that no non-trivial scale is both kinds. Whether one thing connects the whole picture is still open, with one more candidate tried and found short.
+
 ## Where the checks are
 
-The three scratch files and one build log for their final bytes are in the git-ignored `tmp/fit-check-kept-two-valued-2026-11-30/` (`KeptTwoValued.lean`, 14 theorems; `KeptAnyProp.lean`, 1; `LobMeets.lean`, 5). Row KP carries the first two into its study folder on its payload branch. `LobMeets.lean` is row MP's to take or leave.
+The three scratch files and one build log for their final bytes are in the git-ignored `tmp/fit-check-kept-two-valued-2026-11-30/` (`KeptTwoValued.lean`, 14 theorems; `KeptAnyProp.lean`, 1; `LobMeets.lean`, 5), with `OneInequality.lean` (11) and its own build log beside them. Row KP carries the first two into its study folder on its payload branch. `LobMeets.lean` is row MP's to take or leave. `OneInequality.lean` has no owner; it imports row MP's `Becoming.LobFrame`.
 
 ## Reading (AI-written; this session's, not his sentences)
 
