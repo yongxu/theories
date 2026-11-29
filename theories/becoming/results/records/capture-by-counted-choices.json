@@ -385,7 +385,7 @@
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",
       "role": "statement",
-      "sha256": "794a09a293902e3a8cfc8b15f9606832ebc545acada1522465e0ff1ce4881b76"
+      "sha256": "28b0274b5bf24dafc4e1baddd20a0931cbe460464a004e0b657914ac0753b474"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

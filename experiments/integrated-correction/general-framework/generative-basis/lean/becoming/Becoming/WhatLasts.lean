@@ -2,6 +2,7 @@ import Becoming.Interdependence
 import Becoming.MutualDependence
 import Becoming.Decidedness
 import Becoming.Centers
+import Becoming.FiniteCycles
 import Becoming.SelectionHorizon
 import Becoming.ScopeDynamics
 import Becoming.EndogenousTurning
@@ -40,9 +41,8 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   or at some remove, from a loop of feeding within the list (`fed_from_internal_loop`), and two
   members on one loop lie in each other's feeding closures (`mutually_fed_on_loop`). The edges of a
   loop may be witnessed at different steps: a loop here is a cycle of the relation, not a cycle in
-  time. `exists_returnsAlong` restates `Flow.exists_reachReturns` (the same statement at
-  `L.Affects W`, by unfolding) and proves it a second way, through the cycle theorem; the original
-  proof is unchanged.
+  time. The finite cycle law lives in `Becoming.FiniteCycles`, where `Flow.exists_reachReturns` of
+  `Becoming.Centers` is now its case at the relation of affecting.
 * **What lasts holds a loop, and where none gives back what it takes, the loop is plural.** A list
   closed under feeding whose members each consume a required condition over a stretch longer than its
   starting level: every member is fed from a loop of feeding within it
@@ -91,6 +91,8 @@ as decided). No ethical predicate, ranking or axiom occurs.
 -/
 
 namespace Becoming.WhatLasts
+
+open FiniteCycles
 
 variable {F C : Type}
 
@@ -252,88 +254,6 @@ theorem pair_lasts_without_self_return :
 
 end Stocks
 
-/-! ## Internal paths and loops
-
-A feeding loop is a cycle of the relation with time collapsed. Different edges can have
-witnesses at different steps, in any temporal order. -/
-
-universe u
-variable {α : Type u} {xs : List α} {R : α → α → Prop}
-
-/-- An edge of the relation with both endpoints in the list. -/
-def StepIn (xs : List α) (R : α → α → Prop) (a b : α) : Prop :=
-  a ∈ xs ∧ b ∈ xs ∧ R a b
-
-/-- A positive-length path of listed edges. A path from a member to itself is a cycle. -/
-def PathIn (xs : List α) (R : α → α → Prop) : α → α → Prop :=
-  «及» (StepIn xs R)
-
-/-- Every member has a predecessor in the list. -/
-def HasPredecessors (xs : List α) (R : α → α → Prop) : Prop :=
-  ∀ x, x ∈ xs → ∃ y, y ∈ xs ∧ R y x
-
-/-- **Every listed member has a listed predecessor exactly when each lies a positive number
-of steps downstream of some listed cycle, with the whole path inside the list.**
-The forward implication is built from `«遍后则有线»` and `«线有限则入返»` using list membership
-witnesses. It needs no decision of equality. -/
-theorem hasPredecessors_iff_reached_from_cycle :
-    HasPredecessors xs R ↔ ∀ x, x ∈ xs → ∃ c, PathIn xs R c c ∧ PathIn xs R c x := by
-  constructor
-  · intro predecessors x member
-    let vertex := {a : α // a ∈ xs}
-    have next : ∀ a : vertex, ∃ b : vertex, R b.val a.val := fun a =>
-      match predecessors a.val a.property with
-      | ⟨b, listed, edge⟩ => ⟨⟨b, listed⟩, edge⟩
-    obtain ⟨g, start, steps⟩ := «遍后则有线» next xs.length ⟨x, member⟩
-    obtain ⟨i, _, toCycle, around⟩ := «线有限则入返» (R := «逆» (StepIn xs R))
-      (l := xs) (g := fun n => (g n).val)
-      (fun n lt => ⟨(g (n + 1)).property, (g n).property, steps n lt⟩)
-      (fun n _ => (g n).property)
-    obtain ⟨n, counted⟩ := «及即迭».mp around
-    have loop : PathIn xs R (g i).val (g i).val :=
-      «及即迭».mpr ⟨n, («迭之逆» (n + 1)).mp counted⟩
-    have onward : WithinClosure (StepIn xs R) (g i).val x :=
-      Eq.subst (motive := fun y => WithinClosure (StepIn xs R) (g i).val y)
-        (congrArg Subtype.val start) («所闭之逆».mp toCycle)
-    exact ⟨(g i).val, loop, onward (PathIn xs R (g i).val)
-      (fun _ _ path edge => «及之传递» path (.one edge)) loop⟩
-  · intro reached x member
-    obtain ⟨c, _, path⟩ := reached x member
-    match «及之末步» path with
-    | .inl edge => exact ⟨c, edge.1, edge.2.2⟩
-    | .inr ⟨y, _, edge⟩ => exact ⟨y, edge.1, edge.2.2⟩
-
-/-- **When every member has a listed predecessor, the list contains a cycle exactly when
-it is nonempty.** -/
-theorem exists_cycle_iff_nonempty (predecessors : HasPredecessors xs R) :
-    (∃ c, PathIn xs R c c) ↔ xs ≠ [] := by
-  constructor
-  · intro ⟨_, loop⟩ empty
-    obtain ⟨_, edge⟩ := «及之首步» loop
-    exact ListTests.not_mem_nil (empty ▸ edge.1)
-  · intro nonempty
-    cases xs with
-    | nil => exact absurd rfl nonempty
-    | cons head tail =>
-      obtain ⟨c, loop, _⟩ := hasPredecessors_iff_reached_from_cycle.mp predecessors head (.head _)
-      exact ⟨c, loop⟩
-
-/-- **A listed cycle through a vertex without a self-edge comes back through a different
-listed predecessor, reached from that vertex within the list.** -/
-theorem cycle_has_distinct_predecessor {x : α} (noSelf : ¬ R x x) (loop : PathIn xs R x x) :
-    ∃ y, y ∈ xs ∧ y ≠ x ∧ R y x ∧ PathIn xs R x y := by
-  match «及之末步» loop with
-  | .inl edge => exact absurd edge.2.2 noSelf
-  | .inr ⟨y, path, edge⟩ =>
-    exact ⟨y, edge.1, fun same => noSelf (same ▸ edge.2.2), edge.2.2, path⟩
-
-/-- **A singleton has a predecessor for its sole member exactly when that member has a
-self-edge.** -/
-theorem singleton_hasPredecessors_iff (x : α) : HasPredecessors [x] R ↔ R x x :=
-  ⟨fun predecessors => match predecessors x (.head _) with
-    | ⟨_, listed, edge⟩ => ListTests.mem_singleton_iff.mp listed ▸ edge,
-   fun self _ listed => ⟨x, .head _, (ListTests.mem_singleton_iff.mp listed).symm ▸ self⟩⟩
-
 section Feeding
 
 variable {L : Flow F C} {W : Web F C} {members : List F}
@@ -397,38 +317,6 @@ theorem distinct_feeding_loop_has_two_members {c : F}
   exact ⟨g, member, apart, edge.2, path⟩
 
 end Feeding
-
-/-! ## Returning reach as another case of the finite cycle theorem -/
-
-/-- **When a list holds every vertex and reach is decidable, every vertex reaches a
-vertex that everything it reaches reaches back.** At `L.Affects W`, this is the same
-statement as `Flow.exists_reachReturns` by unfolding, proved through the cycle theorem. -/
-theorem exists_returnsAlong {V : Type} {rel : V → V → Prop} (members : List V)
-    (listed : ∀ x, x ∈ members) (decided : ∀ a b, Decidable (WithinClosure rel a b))
-    (x : V) : ∃ c, WithinClosure rel x c ∧ ReturnsAlong rel c := by
-  let advance := fun a b => WithinClosure rel b a ∧ (WithinClosure rel a b → ReturnsAlong rel a)
-  have predecessors : HasPredecessors members advance := by
-    intro b member
-    match Flow.search (p := fun a => WithinClosure rel b a ∧ ¬ WithinClosure rel a b)
-        (fun a => @instDecidableAnd _ _ (decided b a) (@instDecidableNot _ (decided a b))) members with
-    | .inl ⟨a, inside, forward, noBack⟩ =>
-      exact ⟨a, inside, forward, fun back => absurd back noBack⟩
-    | .inr noAdvance =>
-      refine ⟨b, member, WithinClosure.refl b, fun _ a forward => ?_⟩
-      match decided a b with
-      | isTrue back => exact back
-      | isFalse noBack => exact absurd ⟨forward, noBack⟩ (noAdvance a (listed a))
-  obtain ⟨c, loop, path⟩ := hasPredecessors_iff_reached_from_cycle.mp predecessors x (listed x)
-  have keep (a : V) : ClosedUnder (StepIn members advance) (fun b => WithinClosure rel b a) :=
-    fun _ _ reached edge => edge.2.2.1.trans reached
-  obtain ⟨d, edge, rest⟩ := «及当且仅当一步而所闭».mp loop
-  exact ⟨c, «闭之及» (keep c) (WithinClosure.refl c) path,
-    edge.2.2.2 (rest _ (keep d) (WithinClosure.refl d))⟩
-
-example {F C : Type} {L : Flow F C} {W : Web F C} (members : List F)
-    (listed : ∀ g, g ∈ members) (decided : ∀ a b, Decidable (L.WithinReach W a b)) :
-    ∀ f, ∃ c, L.WithinReach W f c ∧ L.ReachReturns W c :=
-  exists_returnsAlong members listed decided
 
 /-! ## Lasting compositions -/
 

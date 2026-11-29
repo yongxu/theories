@@ -159,6 +159,7 @@ import Becoming.Runaway
 import Becoming.Response
 import Becoming.TimedResponse
 import Becoming.Latency
+import Becoming.FiniteCycles
 import Becoming.Centers
 import Becoming.Counterfactual
 import Becoming.Regrouping
@@ -2215,7 +2216,9 @@ tagged instance or application.
   closed under affecting, a property of the whole loop. Where its acts return, everything it acts
   on lies within what it can represent, exactly so with coupling by threshold only. Loops only
   merge as exchange grows, and in `Line` closing one link makes one returning loop; with finitely
-  many formations and reach decided, every formation's reach holds a formation whose acts return.
+  many formations and reach decided, every formation's reach holds a formation whose acts return,
+  a case of `Becoming.FiniteCycles`.
+* `Becoming.FiniteCycles` (L1): for any relation on a list, every member has a predecessor in the list exactly when every member is reached from a cycle within it (`hasPredecessors_iff_reached_from_cycle`), built from the grammar's «遍后则有线» and «线有限则入返» with no decidable equality; its cases are returning acts (`Flow.exists_reachReturns`, now its call) and feeding loops (`Becoming.WhatLasts`).
 * `Becoming.Counterfactual` (L1): the rest's exchange given by a law of what has stood, the
   counterfactual of an act is the course the law gives: fixed by the act, existing exactly where
   feasible. Where the law reads only what each formation registers, P65's response premise is a

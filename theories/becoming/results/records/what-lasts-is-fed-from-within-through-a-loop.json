@@ -38,10 +38,10 @@
       "en": "For any relation on a list, every member has a predecessor in the list exactly when every member is reached within the list from a cycle within it; where every member has a predecessor, a cycle exists exactly when the list is nonempty; a member without a self-step has a distinct predecessor on its cycle.",
       "zh": "对列表上任一关系，每个成员在列表内都有前驱，当且仅当每个成员都在列表内由列表内的某个环所达及；若每个成员都有前驱，则环存在当且仅当列表非空；无自环的成员在其环上有不同于自身的前驱。",
       "declarations": [
-        "Becoming.WhatLasts.hasPredecessors_iff_reached_from_cycle",
-        "Becoming.WhatLasts.exists_cycle_iff_nonempty",
-        "Becoming.WhatLasts.cycle_has_distinct_predecessor",
-        "Becoming.WhatLasts.singleton_hasPredecessors_iff"
+        "Becoming.FiniteCycles.hasPredecessors_iff_reached_from_cycle",
+        "Becoming.FiniteCycles.exists_cycle_iff_nonempty",
+        "Becoming.FiniteCycles.cycle_has_distinct_predecessor",
+        "Becoming.FiniteCycles.singleton_hasPredecessors_iff"
       ]
     },
     {
@@ -76,10 +76,11 @@
       ]
     },
     {
-      "en": "exists_returnsAlong restates Flow.exists_reachReturns (the same statement at L.Affects W, by unfolding) and proves it a second way, through the cycle theorem; the original proof is unchanged.",
-      "zh": "exists_returnsAlong 重述 Flow.exists_reachReturns（在 L.Affects W 上展开即同一陈述），并经有限环定理另行证明；原证明不变。",
+      "en": "exists_returnsAlong: with every vertex listed and reach decided, each vertex reaches one that everything it reaches reaches back; Flow.exists_reachReturns of Centers is its case at the relation of affecting, its proof now a call of it.",
+      "zh": "exists_returnsAlong：列出所有顶点且可及关系可判定时，每个顶点都可及某个顶点，凡它所及者皆可回及于它；Centers 的 Flow.exists_reachReturns 是它在“影响”关系上的情形，其证明现为对它的调用。",
       "declarations": [
-        "Becoming.WhatLasts.exists_returnsAlong"
+        "Becoming.FiniteCycles.exists_returnsAlong",
+        "Becoming.Flow.exists_reachReturns"
       ]
     },
     {
@@ -275,8 +276,8 @@
       "id": "covering-by-the-returning-formations",
       "relation": "formal-reuse",
       "detail": {
-        "en": "exists_returnsAlong restates Flow.exists_reachReturns by unfolding and proves it a second way, through the finite cycle theorem.",
-        "zh": "exists_returnsAlong 经展开重述 Flow.exists_reachReturns，并借有限环定理另行证明。"
+        "en": "Flow.exists_reachReturns is now proved as the case of FiniteCycles.exists_returnsAlong at the relation of affecting.",
+        "zh": "Flow.exists_reachReturns 现作为 FiniteCycles.exists_returnsAlong 在“影响”关系上的情形得证。"
       },
       "interface": {
         "output": {
@@ -291,7 +292,7 @@
           "en": "All formations listed and reach decided.",
           "zh": "列出所有形成，且可及关系可判定。"
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean"
       }
     }
   ],
@@ -315,13 +316,10 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "ada0668f0dcf65a0909f228e54b8f1b2e09665e790d59a0af4e466a23a33d68a",
+      "sha256": "7be1d3b3050cd164995052233f1579b9b6fd41d876c3a619b28244f80b3fc9da",
       "declarations": [
         "Becoming.WhatLasts.GivenFromWithin",
         "Becoming.WhatLasts.Feeds",
-        "Becoming.WhatLasts.StepIn",
-        "Becoming.WhatLasts.PathIn",
-        "Becoming.WhatLasts.HasPredecessors",
         "Becoming.WhatLasts.withinJoint_of_stock_lt",
         "Becoming.WhatLasts.givenFromWithin_of_stock_lt",
         "Becoming.WhatLasts.GivenFromWithin.fedFrom",
@@ -330,10 +328,6 @@
         "Becoming.WhatLasts.members_have_supported_givers",
         "Becoming.WhatLasts.members_fed_by_others",
         "Becoming.WhatLasts.GivenFromWithin.other_feeder",
-        "Becoming.WhatLasts.hasPredecessors_iff_reached_from_cycle",
-        "Becoming.WhatLasts.exists_cycle_iff_nonempty",
-        "Becoming.WhatLasts.cycle_has_distinct_predecessor",
-        "Becoming.WhatLasts.singleton_hasPredecessors_iff",
         "Becoming.WhatLasts.fed_iff_reached_from_feeding_loop",
         "Becoming.WhatLasts.exists_feeding_loop_iff_nonempty",
         "Becoming.WhatLasts.withinFeeding_of_path",
@@ -347,8 +341,31 @@
         "Becoming.WhatLasts.singleton_attains_bound",
         "Becoming.WhatLasts.pair_lasts_without_self_return",
         "Becoming.WhatLasts.steady_pair_two_member_loop",
-        "Becoming.WhatLasts.exists_returnsAlong",
         "Becoming.WhatLasts.members_supported_of_cover"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean",
+      "role": "proof",
+      "sha256": "b76c6c59c401a26b0d715ad15a55918a97ff7bdb9cbc3f103664832a6f0bcefd",
+      "declarations": [
+        "Becoming.FiniteCycles.StepIn",
+        "Becoming.FiniteCycles.PathIn",
+        "Becoming.FiniteCycles.HasPredecessors",
+        "Becoming.FiniteCycles.hasPredecessors_iff_reached_from_cycle",
+        "Becoming.FiniteCycles.exists_cycle_iff_nonempty",
+        "Becoming.FiniteCycles.cycle_has_distinct_predecessor",
+        "Becoming.FiniteCycles.singleton_hasPredecessors_iff",
+        "Becoming.FiniteCycles.exists_returnsAlong",
+        "Becoming.Flow.search"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Centers.lean",
+      "role": "proof",
+      "sha256": "5a445348ece72f8a1aa30fe1a87c466bb4c1af7658928e9ab28ff179b804eb40",
+      "declarations": [
+        "Becoming.Flow.exists_reachReturns"
       ]
     },
     {
@@ -375,6 +392,10 @@
     {
       "en": "30 November 2026. At Ren's word after he asked whether the work is yet a better theory of evolution, EV18 proved the positive half of his point beside EV17's negative half: what consumes beyond its stocks is fed from within, through a loop, plural where none gives back what it takes. Built in three parallel lanes and one integration, with three independent reads folded in.",
       "zh": "2026年11月30日，Ren 问这是否已是更好的演化理论，随后同意认领；EV18 在 EV17 的负面一半之旁证明了其论点的正面一半：消耗超过存量者由内供给，经由一个环，在无一回馈所取之处，此环为多元。三条并行线路与一次整合完成，三次独立审读均已采纳。"
+    },
+    {
+      "en": "30 November 2026. At Ren's word \"no toy work … finish elegantly\", the general finite cycle law moved from WhatLasts into Becoming.FiniteCycles below Centers, and Centers' returning reach became its case; declarations re-pointed.",
+      "zh": "2026年11月30日，依 Ren“不做玩具式工作……优雅收尾”之言，一般有限环定理由 WhatLasts 移入 Centers 之下的 Becoming.FiniteCycles，Centers 的回返可及成为其情形；声明随之改指。"
     }
   ]
 }

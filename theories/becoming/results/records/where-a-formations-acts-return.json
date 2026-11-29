@@ -59,9 +59,7 @@
       "zh": "诸形成有限可列且所及已定，则每一形成之所及中皆有其行动回返之形成。",
       "declarations": [
         "Becoming.Flow.exists_reachReturns",
-        "Becoming.Flow.holdsCount_pos",
-        "Becoming.Flow.holdsCount_lt",
-        "Becoming.Flow.search"
+        "Becoming.FiniteCycles.exists_returnsAlong"
       ]
     }
   ],
@@ -119,8 +117,6 @@
     "Becoming.Flow.ReachReturns.of_loop",
     "Becoming.Flow.ReachReturns.represented",
     "Becoming.Flow.exists_reachReturns",
-    "Becoming.Flow.holdsCount_lt",
-    "Becoming.Flow.holdsCount_pos",
     "Becoming.Flow.reachReturns_iff_closed",
     "Becoming.Flow.reachReturns_iff_loop",
     "Becoming.Flow.reachReturns_iff_represented",
@@ -171,19 +167,25 @@
         "Becoming.Flow.ReachReturns.of_loop",
         "Becoming.Flow.ReachReturns.represented",
         "Becoming.Flow.exists_reachReturns",
-        "Becoming.Flow.holdsCount_lt",
-        "Becoming.Flow.holdsCount_pos",
         "Becoming.Flow.reachReturns_iff_closed",
         "Becoming.Flow.reachReturns_iff_loop",
         "Becoming.Flow.reachReturns_iff_represented",
-        "Becoming.Flow.search",
         "Becoming.Flow.withinReach_iff_influence",
         "Becoming.Line.closed_one_loop",
         "Becoming.Line.closed_returns",
         "Becoming.Line.open_b_returns",
         "Becoming.Line.open_not_returns"
       ],
-      "sha256": "12c2557dec88dbb7465ad22e8094b6d0af0323a523961104b7c79cb8f0e595af"
+      "sha256": "5a445348ece72f8a1aa30fe1a87c466bb4c1af7658928e9ab28ff179b804eb40"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean",
+      "role": "proof",
+      "sha256": "b76c6c59c401a26b0d715ad15a55918a97ff7bdb9cbc3f103664832a6f0bcefd",
+      "declarations": [
+        "Becoming.FiniteCycles.exists_returnsAlong",
+        "Becoming.Flow.search"
+      ]
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
@@ -219,6 +221,10 @@
     {
       "en": "25 October 2026, board item DF (study section 418): title shortened to what the statement says, from \"How a center forms: where a formation's acts return\" (\"中心之形成：形成之行动回返之处\"): the laws speak of loops and returning acts, and the old title gave 'center' a second sense.",
       "zh": "2026年10月25日，工作板条目 DF（研究第 418 节）：标题缩为陈述所说者，原为“中心之形成：形成之行动回返之处”（\"How a center forms: where a formation's acts return\"）：诸律只说回路与回返之行动，旧标题给“中心”第二种意义。"
+    },
+    {
+      "en": "30 November 2026. Flow.exists_reachReturns is now proved as a case of the finite cycle law FiniteCycles.exists_returnsAlong; its own count descent and the two counting lemmas only it used (holdsCount_pos, holdsCount_lt) were retired, and the list search moved with the law. The statement is unchanged.",
+      "zh": "2026年11月30日，Flow.exists_reachReturns 现作为有限环定理 FiniteCycles.exists_returnsAlong 的情形得证；其原有的计数下降及仅它使用的两条计数引理（holdsCount_pos、holdsCount_lt）已撤去，列表搜索随该定理移出。陈述不变。"
     }
   ]
 }

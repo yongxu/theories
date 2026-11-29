@@ -1,5 +1,6 @@
 import Becoming.Response
 import Becoming.SelectionPool
+import Becoming.FiniteCycles
 
 /-!
 # Centers: where what a formation does comes back to it
@@ -30,8 +31,8 @@ exist wherever formations are finitely many.
   (`Line.open_not_returns`, `Line.open_b_returns`); when b comes to exchange with what a depends on, a
   and b are one loop and a's acts return (`Line.closed_one_loop`, `Line.closed_returns`).
 * **Returning loops exist.** With finitely many formations listed and reach decided, every
-  formation's reach holds a formation whose acts return (`Flow.exists_reachReturns`): following what
-  a formation acts on and does not hear back from, the reach shrinks strictly until it closes.
+  formation's reach holds a formation whose acts return (`Flow.exists_reachReturns`), a case of the
+  finite cycle law `FiniteCycles.exists_returnsAlong` at the relation of affecting.
 
 Premises: the reach and influence closures are read off one flow and one web, through dependence
 (`Web.DependsOn`, at some step) and exchange at some step, as in `Becoming.Feedback`; which loop a
@@ -109,79 +110,12 @@ theorem InOneLoop.mono (more : ∀ h c, L.Exchanges h c → L'.Exchanges h c)
 
 /-! ## Returning loops exist over finitely many formations -/
 
-/-- A test holding at a listed member is counted. -/
-theorem holdsCount_pos {p : F → Bool} :
-    ∀ {xs : List F} {x : F}, x ∈ xs → p x = true → 0 < Web.holdsCount p xs
-  | _ :: _, _, .head _, holds => by
-      show 0 < (p _).toNat + _
-      rw [holds]
-      exact Nat.lt_of_lt_of_le Nat.zero_lt_one (Nat.le_add_right 1 _)
-  | _ :: _, _, .tail _ mem, holds =>
-      Nat.lt_of_lt_of_le (holdsCount_pos mem holds) (Nat.le_add_left _ _)
-
-/-- A test implied by another and holding where the other fails counts strictly more. -/
-theorem holdsCount_lt {p q : F → Bool} :
-    ∀ {xs : List F}, (∀ x, x ∈ xs → p x = true → q x = true) →
-      (∃ y, y ∈ xs ∧ q y = true ∧ p y = false) → Web.holdsCount p xs < Web.holdsCount q xs
-  | [], _, ⟨_, mem, _⟩ => nomatch mem
-  | x :: xs, imp, ⟨_, .head _, qy, py⟩ => by
-      show (p x).toNat + Web.holdsCount p xs < (q x).toNat + Web.holdsCount q xs
-      rw [qy, py]
-      exact Nat.lt_of_le_of_lt (Nat.le_of_eq (Nat.zero_add _))
-        (Nat.lt_of_lt_of_le (Nat.lt_succ_of_le
-          (Web.holdsCount_le_of_imp fun z mem => imp z (.tail _ mem)))
-          (Nat.le_of_eq (Nat.add_comm _ 1)))
-  | x :: xs, imp, ⟨y, .tail _ mem, qy, py⟩ =>
-      Nat.lt_of_le_of_lt
-        (Nat.add_le_add_right (Web.toNat_le_of_imp (imp x (.head _))) _)
-        (Nat.add_lt_add_left (holdsCount_lt (fun z m => imp z (.tail _ m)) ⟨y, mem, qy, py⟩) _)
-
-/-- A search through a list for a member meeting a decided test. -/
-theorem search {p : F → Prop} (decided : ∀ x, Decidable (p x)) :
-    ∀ xs : List F, (∃ x, x ∈ xs ∧ p x) ∨ (∀ x, x ∈ xs → ¬ p x)
-  | [] => .inr fun _ mem => nomatch mem
-  | x :: xs => match decided x with
-    | isTrue holds => .inl ⟨x, .head _, holds⟩
-    | isFalse fails => match search decided xs with
-      | .inl ⟨y, mem, holds⟩ => .inl ⟨y, .tail _ mem, holds⟩
-      | .inr nothing => .inr fun y mem => match mem with
-        | .head _ => fails
-        | .tail _ mem' => nothing y mem'
-
 /-- **Returning loops exist.** With finitely many formations listed and reach decided, every
 formation's reach holds a formation whose acts return. -/
 theorem exists_reachReturns (members : List F) (listed : ∀ g, g ∈ members)
     (decided : ∀ a b, Decidable (L.WithinReach W a b)) :
-    ∀ f, ∃ c, L.WithinReach W f c ∧ L.ReachReturns W c := by
-  let count : F → Nat := fun a => Web.holdsCount (fun x => @decide _ (decided a x)) members
-  have main : ∀ n f, count f ≤ n → ∃ c, L.WithinReach W f c ∧ L.ReachReturns W c := by
-    intro n
-    induction n with
-    | zero =>
-        intro f bound
-        exact absurd (Nat.lt_of_lt_of_le
-          (holdsCount_pos (listed f) (@decide_eq_true _ (decided f f) (WithinClosure.refl f)))
-          bound) (Nat.lt_irrefl 0)
-    | succ n ih =>
-        intro f bound
-        match search (p := fun g => L.WithinReach W f g ∧ ¬ L.WithinReach W g f)
-            (fun g => @instDecidableAnd _ _ (decided f g) (@instDecidableNot _ (decided g f)))
-            members with
-        | .inr nothing =>
-            refine ⟨f, WithinClosure.refl f, fun g within => ?_⟩
-            match decided g f with
-            | isTrue back => exact back
-            | isFalse no => exact absurd ⟨within, no⟩ (nothing g (listed g))
-        | .inl ⟨g, _, reached, unreturned⟩ =>
-            have fewer : count g < count f :=
-              holdsCount_lt
-                (fun x _ hx => @decide_eq_true _ (decided f x)
-                  (reached.trans (@of_decide_eq_true _ (decided g x) hx)))
-                ⟨f, listed f, @decide_eq_true _ (decided f f) (WithinClosure.refl f),
-                  @decide_eq_false _ (decided g f) unreturned⟩
-            match ih g (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le fewer bound)) with
-            | ⟨c, within, returns⟩ => exact ⟨c, reached.trans within, returns⟩
-  exact fun f => main (count f) f (Nat.le_refl _)
+    ∀ f, ∃ c, L.WithinReach W f c ∧ L.ReachReturns W c := 
+  FiniteCycles.exists_returnsAlong members listed decided
 
 end Flow
 
