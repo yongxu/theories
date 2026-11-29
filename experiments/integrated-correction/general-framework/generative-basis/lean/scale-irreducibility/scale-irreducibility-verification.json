@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "utc": "20261129T003303.700269Z",
+  "utc": "20261129T121958.985352Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
-  "python_optimize": true,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/scale-irreducibility-checks/20261129T003303.700269Z",
+  "python_optimize": false,
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/scale-irreducibility-checks/20261129T121958.985352Z",
   "target_module": "ScaleIrreducibility",
   "bridge_module": "ScaleIrreducibility",
   "package_modules": [
@@ -244,6 +244,7 @@
     "Becoming.DynamicSiteCapDiscovery",
     "Becoming.IntegerOrder",
     "Becoming.Acceptance",
+    "Becoming.ControlKernel",
     "Becoming.GuardHorizon",
     "Becoming.Stock",
     "Becoming.Revision",
@@ -482,6 +483,7 @@
     "Becoming.DynamicSiteCapDiscovery": "becoming/Becoming/DynamicSiteCapDiscovery.lean",
     "Becoming.IntegerOrder": "becoming/Becoming/IntegerOrder.lean",
     "Becoming.Acceptance": "becoming/Becoming/Acceptance.lean",
+    "Becoming.ControlKernel": "becoming/Becoming/ControlKernel.lean",
     "Becoming.GuardHorizon": "becoming/Becoming/GuardHorizon.lean",
     "Becoming.Stock": "becoming/Becoming/Stock.lean",
     "Becoming.Revision": "becoming/Becoming/Revision.lean",
@@ -497,15 +499,15 @@
     "Becoming.GrammarMap": "4abe8d6ca583e438b5ccd7e851083981b9ea7fb067501c171a4b11c2ae73a485",
     "Becoming.GrammarLaws": "ad75f543221246585f178439d86fa8f0459bb5107edd4a3878a7179ff4cff0d4",
     "GenerativeCore": "e3daca1b729118fc309585a5d3ba1af60ac99cd80bab41e477aed204177069e8",
-    "Becoming.Kernel.Modal": "a46f5971bf110b36f3bfd0d47560071b0bca8ccd0dd1062066734efee773aaae",
+    "Becoming.Kernel.Modal": "91e1874b65c18cb94f23d349ff83d144e5bf8f7b167af17d9b809de4a0c7f4e7",
     "Becoming.CoreHelpers": "20436ac0214103b074a3dff5eca5cc467015bf4724fe7b5949f2be606131b448",
-    "Becoming.Kernel.DissipativeOpen": "43aba26994e1191f0f76e49929a9ab47530fb3417b8323b3fbddeaeaae2e5bda",
-    "Becoming.Kernel.Enriched": "0cb2faba2c81112033879ce6309d6ae172f080675389b5769314c16eecc4544b",
+    "Becoming.Kernel.DissipativeOpen": "2eebf1addb96cc522272fec53d475071a71576dc1dd5538c33edc7f534762494",
+    "Becoming.Kernel.Enriched": "5ca95f9d0f0e502db76b49508a6b50f6110edf44b092cac2933413c416aebdbf",
     "Becoming.Kernel.FiniteCounting": "c00684545b5f435540dcd19e74691e81706c3e5722e50e0a2ff5cb327f9a4d28",
     "Becoming.Frame": "0aed531d55ec9919542d92cf30f13b0ba9271d47c6e61d94caf746dd51cd8765",
     "Becoming.PredicateIteration": "113dc53073eafd4510ada5ea3d5bc9398bb8f71bb818b6eccc6ab90c815baaa6",
-    "Becoming.CommonResponse": "988b1918d0261e3cb589cb7ccd1fa5592e16a8d2b589313fbc97667c95e13f16",
-    "Becoming.Viability": "3d7669843733db6c8a1583bc57d39426a16c1e3ee67b6fcc67968f7d8da560a9",
+    "Becoming.CommonResponse": "5fc99e5f1c4a3135cc0d801079a39d2c256e406815ecdb9909d0b25cffd04ca5",
+    "Becoming.Viability": "f1cdc5aa558aeced700236d159cceb99a1298630f9228bdbc746e25848ea7fe3",
     "RelationalRenewal": "b97719c886e3dcd0f143a23db62fb7b8556dac35ec5c312fcdf7e14d47cee1d4",
     "Becoming.Amounts": "f2225b617dfdcc6d80989c5796bddd0e5146cfed125cee37cb5afcb5ff426597",
     "Becoming.Renewal": "8dcc06f6a8b394bbd5abbc72f7086e6a8616fb2f2ee6b40e34bf815b3d529e45",
@@ -558,7 +560,7 @@
     "Becoming.Lexical": "1c326a77df4cea25bf95130c834195d8d5faa9e809e2f340bf6ceae95634c6db",
     "Becoming.Frontier": "bf3ecf28d3d7dd5b196ff64a69e1a8cfc7fcd329c7c35732aa77f650c6648525",
     "Becoming.Optimum": "3a4917cc1dc7ac5b0a2787083f7dcd408fb48f722b97c19305ae70d45d0ece34",
-    "Becoming.Laws": "cdbdea3a11fdd12a7496e0017e179c04527ad7d4a5ff0f14c94a5f01f94fbc46",
+    "Becoming.Laws": "705b301c0e12a4b8393cbc46f08ddd19b8b6240d747cd9122b0b3651a2212380",
     "Becoming.RelSpan": "bd978abc56c2af1e1faaaf2d0e3bc9aafc4d69de6b33eff13827fcf8e1279e00",
     "Becoming.OplaxHistory": "106dca8d7d7110c1ed2041f17ebfc42f4d41e7ccc796af31b0b5f11c94652d41",
     "ScaleIrreducibility.Core": "5efaa5f4b10ee5c2417eb0b34171a73ba691fd88839c64523d600e04b6f24ae6",
@@ -570,11 +572,11 @@
     "Becoming.Attraction": "3a2c1c3a431e96b6da8f5ddea9dfcccb60d56d08816d16d6ae778916af29c4fd",
     "Becoming.Branching": "0f8ef260bc3919fb9468207af73f6128fa71dd88454848d4a8c22ec8059500e8",
     "Becoming.Kernel.Diagonal": "db3c60f5cfa14f662a2696544232a2bd29e53cd386d24819f56c0c05dd00fd21",
-    "Becoming.Diagonal": "c48d3d04e0a99df8d7f1a5755afe9ff9f556b38bf4dec9129cedd891f8c94efe",
+    "Becoming.Diagonal": "fa69845b19acb515713a85e09a258157c9f6ec7296a7e442b95ad7c5e297f221",
     "Becoming.Context": "5c9abd8e7826e62410c02e25f3c2f329415875898d183373e8328d172db28758",
-    "Becoming.Learning": "9a13040de7a80fe16f30c471a6e03fea5db9a60852b33eda881293f6e8d0029b",
+    "Becoming.Learning": "348e0f5d2fc7340c4958c6a5c5f747d71eb455a4fc0a2e0967d16eff38cb2a28",
     "Becoming.Description": "472344f4f85ab4f01e2f31fcb0384812f11df53059c2d83c81f5d4cde8c8a558",
-    "Becoming.Refinement": "5c31a7b3a1f4a68ff42e9274e498ed353154a07add12b8e70720b76b604389ce",
+    "Becoming.Refinement": "03a7efe1984755b25fd44efc94e3518f1c4655843737502e55f397f76f29f6e0",
     "Becoming.Identification": "5f8eaa5d7e6255243ab0a72df9a711c0a49da7e361b0b413c906adedc84d31ac",
     "Becoming.PaceCore": "4e466581f2485fb47b82a618598e64a5bc10483928f1d6d79de6e4b3745a9375",
     "Becoming.Pace": "18d623afd39805511a484bcec464ee88cea352d931135a82b390cc545d13bcc2",
@@ -583,7 +585,7 @@
     "Becoming.Likeness": "bcd46cbecbd4173232cba5ba15f11f9b22acebb44f65561e459955e5f7f5129f",
     "Becoming.Joining": "e438b5488dd814b4f9a9738b9992bb90a7a23c4896679097e6f249336bbef45c",
     "Becoming.Segmentation": "f9ef1414a7f9ac7221660308e4c2262e2a5ea105c60a4a648ba7214ac1b2df44",
-    "Becoming.Granularity": "33faad9670a4d6cdf38e640bae70b96a181a50da3b7aa968d07ff3302573ecc1",
+    "Becoming.Granularity": "6b1a35da214f8f3018251b22f8a2b23572a6eb23c76933ced867c7e47ddaf28d",
     "Becoming.Keeping": "746e129b6140ad62f94ed9bf5958f9e6c2e8a80c9489c6d5c65ea66ff6732dec",
     "Becoming.JointKeeping": "41006b293bf7d796f1b3c5bee3b1d9d82f3ff298049c18835b6b9c61dcff4e9c",
     "Becoming.Lasting": "4c9174a15c4b2d231adfaaca47a503c73b363a87711950c1ec5ee0db24ba9cb5",
@@ -605,9 +607,9 @@
     "Becoming.ShownOrder": "ca92c7871146fdde11aec4b001c2117a188a58f59eeeabab9f8b6b0764652b43",
     "Becoming.ReadingLoop": "b7df34884f4bb98d605586c47d9477736a2a0ef617145c3e038cd1fe050fbe3a",
     "Becoming.Ideals": "ec046bd626b5cf9424ca668bb7702e173ba92d0567cd6810b24fdbc537ee331e",
-    "Becoming.RuleCapture": "e7af5c5a0c04f87b966cfbfe109a040f36a947bdb8bc0fbfd97d4150e9c57c0c",
+    "Becoming.RuleCapture": "6c5983536c463df125221293bdf5282c7b4bbec02413e3c30a8d1c6739b6c75f",
     "Becoming.LumpingCore": "c8a10191f1725229685e77d58622fbd036429e1b50b7c4a84fdd0b1616d2dc86",
-    "Becoming.ClosedCapture": "ddd13d57c6b71d6442ada74bd941e854af3c007ec4c63147f80efd61ff4a9d68",
+    "Becoming.ClosedCapture": "3321a3bd3d669920f6616d68bd71224148bd5db0f6f00b460255013bf487b3f4",
     "Becoming.Integers": "82c9948198f3d18805df7a1a452d2dd567da2a81fc311341238b05e087eaa122",
     "Becoming.Reproduction": "0f8d91e7d9b6292e176e88806452cc4de86365047e9f8ca11d66556c3ece1d3c",
     "Becoming.SelectionLevels": "ea9d8944a79dbde1b94b75921b88716f0a39c5f181af873617a7d4b9e3a57fb8",
@@ -631,7 +633,7 @@
     "Becoming.EventualWidening": "2d045f686742f6e11b0e6bf37fbfa4fb652eb1f34ea71ebccb79734fbf25ebd8",
     "Becoming.ReachableRanges": "31b6bd683dcc9158c977a0cd7741c30f09e93691e50b60535be09d92958bac71",
     "Becoming.TimedResponse": "247d0910222d42c9d23862f7828f1b966613e47e1552e40d419dfc9329008a1f",
-    "Becoming.Undecided": "255f452b2b56ddf928c101696b0e9bd85ef28af0daffb1096f936ec4b5f1eede",
+    "Becoming.Undecided": "f58e99a8f2653c0c449aa220ac0132532a52b02d7931f24bc1aaff3a93c57fb6",
     "Becoming.Junctures": "9610626b21f2599f0cafcbf772806cd58c5dfe73e8c0ff09176485b7b39c1a37",
     "Becoming.Learnable": "03cfe74db1e99c8e05f6d29f7119c7025a0db8090ea0b5ac26ac28d53574a12b",
     "Becoming.HistoryLanguages": "3187b29c6d22fc9483fc3ae9fa6beaea3354f178ba07cb1f20dee36860323b53",
@@ -666,7 +668,7 @@
     "Representation": "a00b61d45ecc98de5cbc095ee1fb3eea4a0463c67178119560bafff6d396f42a",
     "SlowingDown": "f1305abe3b8cf360b2ca0f05fb022f29d925838c3e8f77004a5ff8d9bac0fa57",
     "BecomingReals": "82fa900a24584df46035f58d9d77589698efda357089f72e9b54c98c76fec795",
-    "Becoming.Readout": "cb940db4a5bafcd7bd17534b3033428db81034426055c2235c49cd5bb8574611",
+    "Becoming.Readout": "d8305c678093c8166ca20be48826b48f44336d57bb518598cbc632b5d5fc0482",
     "Becoming.ProjectedLaws": "79eeb21298b3da842ae5c36c532ee425c9f0699b19245d821b703fa3c08c52bb",
     "Becoming.CausalAbstraction": "af5c990faf576e4f423aa2ef1913be9dbfbdcf82f0505e1c854e5035228e97ad",
     "Becoming.PolyCompositionCore": "23eb743ce5375e7e4587024268201b6026bc09afdd486ed7ba0cea5baf4f83ca",
@@ -676,7 +678,7 @@
     "Becoming.FaultEnvelopes": "020c64bdc60178c891a4ffa168d275efb35c4cddd8356ae3b4ad1521e5c9ec88",
     "Becoming.Transactions": "3f80fde1b7da4ac0a5ce98e9208a88e5cf8ee130d78f90c798897bcbf78051f7",
     "Becoming.Reconfiguration": "9a68931724c282ee7ffdc1c0f9ccea4edc313f4ea6eea374d3737a481be84e23",
-    "Becoming.PolyComposition": "9f0e25536072a5e9ba033537f56b26e266ac6928c673dc7ba56cd5bbe7596116",
+    "Becoming.PolyComposition": "29188306c1adcebd3275a445d9c7a030f9833606bceccf95ec62529cc6d0f37e",
     "Becoming.OplaxHistoryBridges": "c94f5c768a54a0479f1f41a797142dd93ab75a8fc1edffb0807080dc8fa19424",
     "ObservationalFidelity": "ec4294052f4e8f259228ac5bc5d30513cfe3b4a3d70b6994b9d96a68e597ed52",
     "ScaleIrreducibility.ContinuousMargin": "7fe7ace564a9c32a55e430a575c57773f7046e2028403da017f437651c35024c",
@@ -720,18 +722,19 @@
     "Becoming.DynamicSiteCapDiscovery": "8d51cdb247bfbdd0f340cabca5190f0724ef8d84a0a7ddf3c73f708f8c71b74d",
     "Becoming.IntegerOrder": "5c5fff3ecc1ed76bc6a19bd95432eac70f3c579e98e7ddcef84eb41fabe2165c",
     "Becoming.Acceptance": "a8ff1a2cd56eedd784d76e833f853085f6070f9b26b9115b03df045e3783d093",
-    "Becoming.GuardHorizon": "f783af06a2c37b75b37ef635fc0f2efbf6468777c71767a3b96ec8a01b89d2b7",
-    "Becoming.Stock": "caba0fdee5b4b1aa26bf86901da6708affb2f41baba1dee5d29a461ce2f1b2d9",
+    "Becoming.ControlKernel": "6a6464bd62c254429df7c90d327c254d861a029be728b880e1b7679860be99ae",
+    "Becoming.GuardHorizon": "7788acb674068ace5eac5bc2d9e90b8c3a0d69ddfe1620ba1d40a66d35d7d461",
+    "Becoming.Stock": "37efefc4afdd4ea21c31e60422ea63a4e8d74ce58e28bba1743512f1842bfa2c",
     "Becoming.Revision": "364b4b03df4f7c539e5f56bb978962afab2d7797f481a057e136f4ca1e192caf",
     "Becoming.OpenedCorrection": "b1d5b92dd61af5a0d12d3af51902c3f1c9f0f192cac2df358d0de23c299d360d",
     "GenerativeViability.Core": "4f4278858da2ee59fb30b455831747521d2a454facd26c3f5418e7a3a3972ae9",
-    "Becoming.SharedEncounter": "2002518355bb1134c088fb1c847a7d294e19647810f19217ecea835fa53c82ed",
+    "Becoming.SharedEncounter": "cbd6e1d213b4e9ded1ae4bdccefb3f8e2c0df8a5645150634e5a263f5c590148",
     "ScaleIrreducibility.LearnedInterface": "1ccd75d890466926883faf8b13cf4b99fd49df55ed4f5a9f7e16ca9c687c5d11",
     "ScaleIrreducibility": "8b17353f8a4c1038c4cbb1de139ad5a84205249d0ca4703ca280d2cffa183e57"
   },
   "checker_sha256": "adba570fa0d8f1d3da32602bb2bc908d8b690c25c64ce8684da16a098a169235",
   "tamper_script_sha256": "1318a02243541ab10c10528653d2089e0e8abe394e47fda02f38abb5a2a59462",
-  "source_commit": "00b4eba4b1b64c55813bc7332953a531d1db5642",
+  "source_commit": "df313e81c1a7922a9a0639bb7693d2b95aebc5be",
   "scope": "L1-L3-constructive (Core strictly 0-axiom; L2/L3/PeriodicTable standard Mathlib axioms)",
   "lean_steps": [
     {
@@ -790,8 +793,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -810,8 +813,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -820,8 +823,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -840,8 +843,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -860,8 +863,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -870,8 +873,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -910,8 +913,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -920,8 +923,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -930,8 +933,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -940,8 +943,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -950,8 +953,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -960,8 +963,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -970,8 +973,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -980,8 +983,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -990,8 +993,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1000,8 +1003,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1010,8 +1013,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1020,8 +1023,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1030,8 +1033,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1040,8 +1043,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1050,8 +1053,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1060,8 +1063,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1070,8 +1073,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1080,8 +1083,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1090,8 +1093,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1100,8 +1103,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1110,8 +1113,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1120,8 +1123,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1130,8 +1133,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1140,8 +1143,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1150,8 +1153,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1170,8 +1173,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1180,8 +1183,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1190,8 +1193,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1200,8 +1203,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1210,8 +1213,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1220,8 +1223,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1230,8 +1233,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1240,8 +1243,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1250,8 +1253,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1260,8 +1263,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1270,8 +1273,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1280,8 +1283,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1290,8 +1293,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1300,8 +1303,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1310,8 +1313,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1320,8 +1323,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1330,8 +1333,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1340,8 +1343,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1350,8 +1353,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1360,8 +1363,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1370,8 +1373,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1380,8 +1383,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1390,8 +1393,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1400,8 +1403,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1420,13 +1423,13 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
       "module": "ScaleIrreducibility.Core",
-      "seconds": 1.119,
+      "seconds": 1.088,
       "exit": 0,
       "clean_output": true
     },
@@ -1446,8 +1449,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1456,8 +1459,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1466,8 +1469,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1476,8 +1479,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1486,8 +1489,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1496,8 +1499,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1512,9 +1515,13 @@
     },
     {
       "module": "Becoming.Diagonal",
-      "seconds": 0.557,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Context",
@@ -1532,15 +1539,19 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
       "module": "Becoming.Description",
-      "seconds": 0.686,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Refinement",
@@ -1548,15 +1559,19 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
       "module": "Becoming.Identification",
-      "seconds": 7.445,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.PaceCore",
@@ -1564,15 +1579,19 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
       "module": "Becoming.Pace",
-      "seconds": 0.783,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Sampling",
@@ -1580,8 +1599,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1590,8 +1609,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1600,8 +1619,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1610,8 +1629,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1630,8 +1649,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1640,8 +1659,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1650,8 +1669,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1660,8 +1679,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1670,8 +1689,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1680,8 +1699,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1690,8 +1709,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1700,8 +1719,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1710,8 +1729,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1720,8 +1739,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1730,8 +1749,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1740,8 +1759,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1750,15 +1769,19 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
       "module": "Becoming.PacedStock",
-      "seconds": 2.057,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Weighted",
@@ -1766,8 +1789,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1776,8 +1799,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1786,15 +1809,19 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
       "module": "Becoming.Blanket",
-      "seconds": 0.785,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Narrowing",
@@ -1802,8 +1829,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1818,9 +1845,13 @@
     },
     {
       "module": "Becoming.ReadingLoop",
-      "seconds": 0.924,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Ideals",
@@ -1838,21 +1869,29 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
       "module": "Becoming.LumpingCore",
-      "seconds": 0.629,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.ClosedCapture",
-      "seconds": 0.853,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Integers",
@@ -1870,8 +1909,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1880,8 +1919,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1890,15 +1929,19 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
       "module": "Becoming.PoolFromCourse",
-      "seconds": 0.996,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Response",
@@ -1906,8 +1949,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1916,8 +1959,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1926,8 +1969,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1936,8 +1979,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1946,8 +1989,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1956,8 +1999,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1966,27 +2009,39 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
       "module": "Becoming.Distinguishing",
-      "seconds": 0.729,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Parting",
-      "seconds": 0.933,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Onward",
-      "seconds": 0.9,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.LawAlongRun",
@@ -1994,8 +2049,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2004,8 +2059,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2014,8 +2069,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2024,8 +2079,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2034,8 +2089,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2044,15 +2099,19 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
       "module": "Becoming.ReachableRanges",
-      "seconds": 1.766,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.TimedResponse",
@@ -2060,27 +2119,39 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
       "module": "Becoming.Undecided",
-      "seconds": 0.801,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Junctures",
-      "seconds": 0.865,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Learnable",
-      "seconds": 0.693,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.HistoryLanguages",
@@ -2088,8 +2159,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2098,8 +2169,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2108,8 +2179,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2118,27 +2189,39 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
       "module": "Becoming.LearnableRuns",
-      "seconds": 0.841,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.LearningRuns",
-      "seconds": 0.76,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Commuting",
-      "seconds": 0.554,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.JointPlans",
@@ -2156,8 +2239,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2166,8 +2249,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2176,8 +2259,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2186,15 +2269,19 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
       "module": "Becoming.FreeEnergyGuarantees",
-      "seconds": 0.948,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Composition",
@@ -2202,8 +2289,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2212,21 +2299,29 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
       "module": "Becoming.AdaptiveLoops",
-      "seconds": 1.908,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "AlignmentReals",
-      "seconds": 9.037,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.FreeEnergyCounting",
@@ -2234,8 +2329,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2244,8 +2339,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2254,8 +2349,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2264,21 +2359,29 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
       "module": "CellsUnderNoise",
-      "seconds": 3.443,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "LinearBlankets",
-      "seconds": 23.391,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "EntropyProduction",
@@ -2286,8 +2389,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2296,8 +2399,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2306,8 +2409,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2316,8 +2419,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2326,8 +2429,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2336,8 +2439,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2346,8 +2449,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2356,15 +2459,19 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
       "module": "BecomingReals",
-      "seconds": 6.164,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120814.711263Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.Readout",
@@ -2372,8 +2479,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2382,8 +2489,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2392,8 +2499,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2402,8 +2509,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2412,8 +2519,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2422,8 +2529,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2432,8 +2539,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2452,8 +2559,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2462,31 +2569,43 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
       "module": "Becoming.PolyComposition",
-      "seconds": 3.858,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.OplaxHistoryBridges",
-      "seconds": 0.58,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "ObservationalFidelity",
-      "seconds": 5.323,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120814.711263Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "ScaleIrreducibility.ContinuousMargin",
-      "seconds": 7.223,
+      "seconds": 3.599,
       "exit": 0,
       "clean_output": true
     },
@@ -2496,8 +2615,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2506,8 +2625,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2516,7 +2635,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
+        "utc": "20261129T120814.711263Z",
         "checker": "open-ontology"
       }
     },
@@ -2532,45 +2651,73 @@
     },
     {
       "module": "QuantumOperatorLayer.IncompatibleObservables",
-      "seconds": 10.251,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120814.711263Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "QuantumOperatorLayer.SubalgebraBoundary",
-      "seconds": 17.554,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120814.711263Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "QuantumOperatorLayer.BellBlindness",
-      "seconds": 11.798,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120814.711263Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "QuantumOperatorLayer.PetzRecovery",
-      "seconds": 16.381,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120814.711263Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "QuantumOperatorLayer.QuantumCommutativeBridge",
-      "seconds": 9.825,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120814.711263Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "QuantumOperatorLayer.EvaluativeFirewallBridge",
-      "seconds": 6.389,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120814.711263Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "QuantumOperatorLayer",
-      "seconds": 44.265,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120814.711263Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "OperationalSpace.Classicality",
@@ -2578,15 +2725,19 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
       "module": "OperationalSpace.PureMarginalFactorization",
-      "seconds": 19.581,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120814.711263Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.RevisionRoutes",
@@ -2604,49 +2755,73 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
       "module": "Becoming.HeldForReading",
-      "seconds": 0.913,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.PremiseRecognition",
-      "seconds": 1.206,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.HandoffOptionEntry",
-      "seconds": 1.057,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "OperationalSpace.Models.ClassicalL2",
-      "seconds": 7.902,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120814.711263Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "OperationalSpace.Models.QuantumL3",
-      "seconds": 17.935,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120814.711263Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "UniversalKernel.PeriodicTable",
-      "seconds": 14.436,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120814.711263Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "ScaleIrreducibility.OperatorBoundary",
-      "seconds": 14.167,
+      "seconds": 4.116,
       "exit": 0,
       "clean_output": true
     },
@@ -2656,8 +2831,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2666,31 +2841,43 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
       "module": "Becoming.PerformativeRecognition",
-      "seconds": 0.76,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.SeamLoop",
-      "seconds": 1.731,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "UniversalKernel.Instances",
-      "seconds": 13.772,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120814.711263Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "ScaleIrreducibility.PeriodicTable",
-      "seconds": 4.295,
+      "seconds": 3.896,
       "exit": 0,
       "clean_output": true
     },
@@ -2700,8 +2887,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2710,8 +2897,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2720,8 +2907,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2730,8 +2917,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2740,8 +2927,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2750,21 +2937,29 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
+        "utc": "20261129T120814.711263Z",
         "checker": "open-ontology"
       }
     },
     {
       "module": "Becoming.EndogenousDetectionRace",
-      "seconds": 3.258,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120814.711263Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.EndogenousHeadroomDP",
-      "seconds": 0.777,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120814.711263Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "Becoming.PulseSiteCapDiscovery",
@@ -2772,7 +2967,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
+        "utc": "20261129T120814.711263Z",
         "checker": "open-ontology"
       }
     },
@@ -2782,7 +2977,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
+        "utc": "20261129T120814.711263Z",
         "checker": "open-ontology"
       }
     },
@@ -2807,13 +3002,23 @@
       }
     },
     {
+      "module": "Becoming.ControlKernel",
+      "seconds": 0.0,
+      "exit": 0,
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
+      }
+    },
+    {
       "module": "Becoming.GuardHorizon",
       "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2822,8 +3027,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2832,8 +3037,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261129T120655.176584Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2842,35 +3047,35 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
-      }
-    },
-    {
-      "module": "GenerativeViability.Core",
-      "seconds": 2.102,
-      "exit": 0,
-      "clean_output": true
-    },
-    {
-      "module": "Becoming.SharedEncounter",
-      "seconds": 0.0,
-      "exit": 0,
-      "clean_output": true,
-      "reused_from": {
-        "utc": "20261128T202821.774934Z",
+        "utc": "20261129T120655.176584Z",
         "checker": "scale-irreducibility"
       }
     },
     {
+      "module": "GenerativeViability.Core",
+      "seconds": 0.0,
+      "exit": 0,
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261129T120814.711263Z",
+        "checker": "open-ontology"
+      }
+    },
+    {
+      "module": "Becoming.SharedEncounter",
+      "seconds": 0.663,
+      "exit": 0,
+      "clean_output": true
+    },
+    {
       "module": "ScaleIrreducibility.LearnedInterface",
-      "seconds": 0.688,
+      "seconds": 0.516,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "ScaleIrreducibility",
-      "seconds": 3.661,
+      "seconds": 2.873,
       "exit": 0,
       "clean_output": true
     }
@@ -4093,8 +4298,8 @@
       "kernel_checked": true
     }
   ],
-  "tampers_checked": true,
-  "elapsed_seconds": 270.411,
+  "tampers_checked": false,
+  "elapsed_seconds": 30.246,
   "artifact_sha256": {
     "ScaleIrreducibility.ContinuousMargin.lean": "7fe7ace564a9c32a55e430a575c57773f7046e2028403da017f437651c35024c",
     "ScaleIrreducibility.ContinuousMargin.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",

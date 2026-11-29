@@ -438,7 +438,8 @@ theorem same_run_mutual_encounter_turns_and_saves
     have hCalEq : xorBool w.rA w.rB = w.m := hCal
     have hStep1 : closedEncounterOrbit p w true polA polB 1 =
         ⟨1, p.res0 - p.encDraw, some w.m, false⟩ := by
-      dsimp only [closedEncounterOrbit, Viability.iterMap, closedEncounterStep, initEncounterState]
+      dsimp only [closedEncounterOrbit, Viability.iterMap, Kernel.Enriched.iterMap, closedEncounterStep,
+        initEncounterState]
       rw [hCalEq]
       rfl
     have hA : runProbe mutualPolicy w.m w.a0 w.a1 = errA2 w.m w.a0 w.a1 :=
