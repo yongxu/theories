@@ -4,7 +4,7 @@
 
 [Home](../../README.md) · [中文](KERNEL.zh.md) · **Formal Kernel** · [Canonical Map](CANONICAL-MAP.md) · [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [Human Audit Guide](HUMAN-AUDIT-GUIDE.md) · [Tests](../../TESTS.md)
 
-*AI-written specification, 29 November 2026. Allow 35–45 minutes.*
+*AI-written specification, 29 November 2026. Allow 36–46 minutes.*
 
 What survives when we join processes or change scale? Suppose a signal passes through two stages. If neither stage increases the distance between two possible inputs, their composition also has that property. This structural law needs only the transitivity of the ordering used to compare distances. The operational part of the kernel proves when the premise holds. A positive linear channel that preserves normalization cannot increase the base distance between states. For finite probability distributions this gives contraction in total variation distance. For finite-dimensional quantum states passed through a channel given by a finite family of Kraus operators, it gives contraction in trace distance. [Composition proof](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean) · [Channel proof](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean)
 
