@@ -5,7 +5,7 @@
 
 [Home](README.md) · [中文](README.zh.md) · **Read** · [One page](theories/becoming/ONE-PAGE.md) · [The theory](theories/becoming/THE-THEORY-OF-BECOMING.md) · [Chapters](theories/becoming/chapters/README.md) · [Uses](theories/becoming/USES.md) · **Check** · [Tests](TESTS.md) · [Results](RESULTS.md) · [Proofs](MAP.md#check-the-proofs-yourself) · [Open questions](OPEN-QUESTIONS.md) · [Reviewers](theories/becoming/review/README.md) · **See** · [Atlas](theories/becoming/results/atlas/ATLAS.md) · [Graph](theories/becoming/results/THEORY-GRAPH.md) · [Connections](theories/becoming/results/atlas/CROSSWALK.md) · [How it grew](theories/LINEAGE.md) · [Glossary](GLOSSARY.md) · [Where everything is](MAP.md)
 
-624 registered results: 593 with a recorded Lean receipt (`recorded-checked`), 20 reviewed at their stated scope (`reviewed-scoped`), 3 open targets (`open`), 7 superseded (`superseded`) and 1 withdrawn (`withdrawn`). 1644 curated edges join 548 results to the results they draw on.
+630 registered results: 599 with a recorded Lean receipt (`recorded-checked`), 20 reviewed at their stated scope (`reviewed-scoped`), 3 open targets (`open`), 7 superseded (`superseded`) and 1 withdrawn (`withdrawn`). 1647 curated edges join 550 results to the results they draw on.
 
 Each line names a result and, after ←, the results it draws on. A plain edge means the result record reports that its proof uses the cited theorem (`formal-reuse`). The registry checks the interface fields and source citation. Checking reuse in the Lean proof is a separate step. Edges marked *interpretive* or *application* give the other kinds of connection. Each edge has a stable anchor `consumer--producer`. The edge's detail, the producer's output, the consumer's input, the retained conditions and the connection evidence are on the consumer's record page, whose "Used by" line lists the reverse edges. Curated edges retain their exact interpretation; file imports can be explored with `make research-find QUERY=GenerativeCore`, and an import is not itself a proof of scientific composition.
 
@@ -125,6 +125,8 @@ Each line names a result and, after ←, the results it draws on. A plain edge m
 - [continuous-stochastic-alignment-reals][] ← <a id="continuous-stochastic-alignment-reals--paced-stock-and-cadence-margin-sandwich"></a>[paced-stock-and-cadence-margin-sandwich][] · <a id="continuous-stochastic-alignment-reals--lax-multi-scale-viability"></a>[lax-multi-scale-viability][] · <a id="continuous-stochastic-alignment-reals--coupled-adaptive-loops-and-race"></a>[coupled-adaptive-loops-and-race][]
 - [continuous-time-as-tower][] ← <a id="continuous-time-as-tower--laws-at-coarser-steps"></a>[laws-at-coarser-steps][] · <a id="continuous-time-as-tower--laws-of-one-step"></a>[laws-of-one-step][]
 - [contraction-where-duplication-is-reachable][] ← <a id="contraction-where-duplication-is-reachable--type-formation-gives-no-dynamics"></a>[type-formation-gives-no-dynamics][]
+- [control-by-a-policy-that-reads-through-a-relation][] ← <a id="control-by-a-policy-that-reads-through-a-relation--control-kernel-and-policy-certificate"></a>[control-kernel-and-policy-certificate][] · <a id="control-by-a-policy-that-reads-through-a-relation--a-response-common-over-a-reading"></a>[a-response-common-over-a-reading][]
+- [control-kernel-and-policy-certificate][] ← <a id="control-kernel-and-policy-certificate--kept-at-the-length-of-a-list"></a>[kept-at-the-length-of-a-list][]
 - [conveyance-crosses-the-boundary][] ← <a id="conveyance-crosses-the-boundary--continuing-self-fed-from-beyond"></a>[continuing-self-fed-from-beyond][] · <a id="conveyance-crosses-the-boundary--life-as-condition-of-life"></a>[life-as-condition-of-life][] · <a id="conveyance-crosses-the-boundary--living-on-and-descent"></a>[living-on-and-descent][] · <a id="conveyance-crosses-the-boundary--condition-correspondence-discipline"></a>[condition-correspondence-discipline][] · <a id="conveyance-crosses-the-boundary--not-going-out-of-a-region"></a>[not-going-out-of-a-region][] · <a id="conveyance-crosses-the-boundary--shared-laws-on-the-grammar"></a>[shared-laws-on-the-grammar][]
 - [copied-witnesses-change-nothing][] ← <a id="copied-witnesses-change-nothing--fallible-witness-diagnosability"></a>[fallible-witness-diagnosability][]
 - [copying-b-fold][] ← <a id="copying-b-fold--recurrent-chain-assembly"></a>[recurrent-chain-assembly][]
@@ -680,7 +682,9 @@ Each line names a result and, after ←, the results it draws on. A plain edge m
 [continuous-stochastic-alignment-reals]: theories/becoming/results/records/continuous-stochastic-alignment-reals.md
 [continuous-time-as-tower]: theories/becoming/results/records/continuous-time-as-tower.md
 [contraction-where-duplication-is-reachable]: theories/becoming/results/records/contraction-where-duplication-is-reachable.md
+[control-by-a-policy-that-reads-through-a-relation]: theories/becoming/results/records/control-by-a-policy-that-reads-through-a-relation.md
 [control-coherence-loss]: theories/becoming/results/records/control-coherence-loss.md
+[control-kernel-and-policy-certificate]: theories/becoming/results/records/control-kernel-and-policy-certificate.md
 [conveyance-crosses-the-boundary]: theories/becoming/results/records/conveyance-crosses-the-boundary.md
 [copied-witnesses-change-nothing]: theories/becoming/results/records/copied-witnesses-change-nothing.md
 [copying-b-fold]: theories/becoming/results/records/copying-b-fold.md
@@ -810,6 +814,7 @@ Each line names a result and, after ←, the results it draws on. A plain edge m
 [joint-practice-forms-continuation]: theories/becoming/results/records/joint-practice-forms-continuation.md
 [keeping-forgoes-the-renewal-at-the-need]: theories/becoming/results/records/keeping-forgoes-the-renewal-at-the-need.md
 [keeping-widening-is-generation-losing-nothing]: theories/becoming/results/records/keeping-widening-is-generation-losing-nothing.md
+[kept-at-the-length-of-a-list]: theories/becoming/results/records/kept-at-the-length-of-a-list.md
 [laws-at-coarser-steps]: theories/becoming/results/records/laws-at-coarser-steps.md
 [laws-at-finer-units]: theories/becoming/results/records/laws-at-finer-units.md
 [laws-of-one-step]: theories/becoming/results/records/laws-of-one-step.md

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1932" width="900" height="1932" role="img" aria-labelledby="spine-title spine-desc" font-family="Helvetica, Arial, sans-serif">
 <title id="spine-title">The eight chapters and their recorded uses of one another</title>
-<desc id="spine-desc">Eight chapters on a ring around the grammar, sized by their results (The root 86, The map 131, Knowing and testing 134, Life and evolution 46, Collectives and selection 75, The classical texts 16, Significance and alignment 108, Method and the formal core 21); 661 formal-reuse uses between chapters, 19 pairs with at least 10 drawn, 281 of the uses running backward, an earlier chapter's results using a later one's, drawn darker where a pair has 10 or more (the chapters are numbered for reading, not as an order of proof); spokes to the grammar give each chapter's core modules that state their laws on it (The root 24 of 79, The map 28 of 120, Knowing and testing 17 of 104, Life and evolution 8 of 24, Collectives and selection 3 of 34, The classical texts 4 of 12, Significance and alignment 20 of 76, Method and the formal core 4 of 29); the places of the 117 central declarations against the edge of one root (11 derived, 1 under a stated hypothesis, 6 counting, 99 at a named distance); under the places, the five shared laws with the central rows on each and those reaching the grammar (Closure 42 rows, 42 reach; Balance 54 rows, 16 reach, represented, not derived; Finite runs 14 rows, 14 reach; Lumping 2 rows, 1 reach; Widening 8 rows, 1 reach); three boxes come into chapter 7, what ranking results take as hypotheses where their theorems take them: the continuation condition held de se (whose losses count, ranking nothing), self-concern (an order ranking above what it widens every widening that adds to one's own continuation, read as what lies within one's reach, which where the condition holds de se, read across all steps, ranks every widening above on a finite listing; that a life forms it is not shown) and C (Comparison, a requirement on an order: with every claim counted as living, that it rank each course above every course it widens); T1 to T8 at their homes, coloured by test outcome.</desc>
+<desc id="spine-desc">Eight chapters on a ring around the grammar, sized by their results (The root 86, The map 134, Knowing and testing 137, Life and evolution 46, Collectives and selection 75, The classical texts 16, Significance and alignment 108, Method and the formal core 21); 662 formal-reuse uses between chapters, 19 pairs with at least 10 drawn, 282 of the uses running backward, an earlier chapter's results using a later one's, drawn darker where a pair has 10 or more (the chapters are numbered for reading, not as an order of proof); spokes to the grammar give each chapter's core modules that state their laws on it (The root 24 of 79, The map 28 of 120, Knowing and testing 17 of 104, Life and evolution 8 of 24, Collectives and selection 3 of 34, The classical texts 4 of 12, Significance and alignment 20 of 76, Method and the formal core 4 of 29); the places of the 117 central declarations against the edge of one root (11 derived, 1 under a stated hypothesis, 6 counting, 99 at a named distance); under the places, the five shared laws with the central rows on each and those reaching the grammar (Closure 42 rows, 42 reach; Balance 54 rows, 16 reach, represented, not derived; Finite runs 14 rows, 14 reach; Lumping 2 rows, 1 reach; Widening 8 rows, 1 reach); three boxes come into chapter 7, what ranking results take as hypotheses where their theorems take them: the continuation condition held de se (whose losses count, ranking nothing), self-concern (an order ranking above what it widens every widening that adds to one's own continuation, read as what lies within one's reach, which where the condition holds de se, read across all steps, ranks every widening above on a finite listing; that a life forms it is not shown) and C (Comparison, a requirement on an order: with every claim counted as living, that it rank each course above every course it widens); T1 to T8 at their homes, coloured by test outcome.</desc>
 <defs>
 <marker id="fwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a817c"/></marker>
 <marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1c1917"/></marker>
@@ -13,7 +13,7 @@
 <text x="24" y="66" font-size="15" text-anchor="start" fill="#57534e">Drawn from the theory graph: each circle sized by its chapter’s results; each solid curve counting</text>
 <text x="24" y="85" font-size="15" text-anchor="start" fill="#57534e">one chapter’s uses of another’s results recorded as formal-reuse, dashed and dotted curves between</text>
 <text x="24" y="104" font-size="15" text-anchor="start" fill="#57534e">chapters other dependences.</text>
-<text x="24" y="123" font-size="15" text-anchor="start" fill="#57534e">The chapters are numbered for reading, not as an order of proof: 281 of the 661 uses between</text>
+<text x="24" y="123" font-size="15" text-anchor="start" fill="#57534e">The chapters are numbered for reading, not as an order of proof: 282 of the 662 uses between</text>
 <text x="24" y="142" font-size="15" text-anchor="start" fill="#57534e">chapters run backward, an earlier chapter’s results using a later one’s (the darker curves; only</text>
 <text x="24" y="161" font-size="15" text-anchor="start" fill="#57534e">formal-reuse curves of pairs with 10 or more are drawn).</text>
 <rect x="20" y="171" width="860" height="96" rx="6" fill="#f5f5f4" stroke="#e7e5e4"/>
@@ -59,8 +59,8 @@
 <text x="32" y="445" font-size="13" text-anchor="start" fill="#57534e">grammar theorems, and 1 as a root form at one step, under a stated hypothesis. A bar of few rows is widened to</text>
 <text x="32" y="461" font-size="13" text-anchor="start" fill="#57534e">be seen; the words give the counts.</text>
 <line x1="450" y1="657.3" x2="450" y2="789.6" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="2.8" stroke-linecap="round"/>
-<line x1="576.8" y1="722.8" x2="492.4" y2="807.2" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="2.4" stroke-linecap="round"/>
-<line x1="628.5" y1="849.6" x2="510" y2="849.6" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+<line x1="576.3" y1="723.4" x2="492.4" y2="807.2" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="627.8" y1="849.6" x2="510" y2="849.6" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
 <line x1="596.6" y1="996.2" x2="492.4" y2="892.1" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
 <line x1="450" y1="1045.7" x2="450" y2="909.6" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
 <line x1="291.6" y1="1008" x2="407.6" y2="892.1" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
@@ -69,31 +69,31 @@
 <circle cx="450" cy="849.6" r="58" fill="#f5f5f4" stroke="#1c1917" stroke-width="1.5"/>
 <text x="450" y="847.6" font-size="15" font-weight="bold" text-anchor="middle" fill="#1c1917">The grammar</text>
 <text x="450" y="865.6" font-size="13" text-anchor="middle" fill="#57534e">41 concepts</text>
-<path d="M498.9,630.2 Q532.3,651 556.9,656.7" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="7" marker-end="url(#back)"/>
-<path d="M556.3,678 Q520,680.6 488.4,644" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="7.1" marker-end="url(#fwd)"/>
-<path d="M561.5,700 Q501.7,724.9 472.3,653.9" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
-<path d="M478.7,649.7 Q541.1,758.6 637.1,813.6" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="4.9" marker-end="url(#back)"/>
-<path d="M633.1,824.4 Q518.4,781.2 470.7,654.5" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="6.2" marker-end="url(#fwd)"/>
-<path d="M630.3,834 Q495.8,803.8 462.8,656.9" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
+<path d="M498.9,630.2 Q532.3,651 556.2,656.6" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="7" marker-end="url(#back)"/>
+<path d="M555.5,678 Q520,680.6 488.4,644" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="7.1" marker-end="url(#fwd)"/>
+<path d="M560.8,700.3 Q501.7,724.9 472.3,653.9" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
+<path d="M478.7,649.7 Q541.1,758.6 636.5,813.2" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="4.9" marker-end="url(#back)"/>
+<path d="M632.4,824.2 Q518.4,781.2 470.7,654.5" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="6.2" marker-end="url(#fwd)"/>
+<path d="M629.5,833.8 Q495.8,803.8 462.8,656.9" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
 <path d="M481,648.3 Q576,797.5 617.3,983.8" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="3.3" marker-end="url(#back)"/>
 <path d="M410.3,641.5 Q279.7,779.1 273.9,999.4" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
 <path d="M282.3,1002 Q353.6,809.7 425.5,652.9" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="3.5" marker-end="url(#fwd)"/>
-<path d="M642.7,741.7 Q648.6,767.4 661.6,788.2" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="5.7" marker-end="url(#back)"/>
-<path d="M646,802.9 Q619,779.6 621.6,744.4" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="6" marker-end="url(#fwd)"/>
-<path d="M636.7,816.5 Q589.5,791.9 605.3,741.3" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
-<path d="M620.4,743.3 Q610.8,849.6 622.8,982.9" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="3.8" marker-end="url(#back)"/>
-<path d="M615.6,985.2 Q578.8,849.6 608,742" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="3.8" marker-end="url(#fwd)"/>
-<path d="M620.6,743.3 Q605.5,914.1 485.3,1057.5" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="4" marker-end="url(#back)"/>
-<path d="M479,1054.1 Q576,901.8 611.2,742.8" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="4.1" marker-end="url(#fwd)"/>
-<path d="M556.4,679.1 Q385.6,694.1 250.1,807.7" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="5.5" marker-end="url(#back)"/>
-<path d="M254.3,815.1 Q397.8,723.7 556.8,688.4" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="5.7" marker-end="url(#fwd)"/>
-<path d="M258.5,822.8 Q410.1,753.3 559.6,697.8" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
-<path d="M260.2,826.9 Q416.2,768 561.5,702.4" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
-<path d="M653.9,904.2 Q450,1145.6 242.2,899.6" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="4.4" marker-end="url(#back)"/>
-<path d="M656.7,906.5 Q450,1177.6 239.6,901.6" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
-<path d="M244.2,896.4 Q450,1113.6 650.2,902.3" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="5.2" marker-end="url(#fwd)"/>
+<path d="M642.9,742.5 Q648.6,767.4 661.2,787.5" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="5.7" marker-end="url(#back)"/>
+<path d="M645.4,802.4 Q619,779.6 621.5,745.1" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="6" marker-end="url(#fwd)"/>
+<path d="M636,816.2 Q589.5,791.9 605.1,742" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
+<path d="M620.3,744 Q610.8,849.6 622.8,982.9" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="3.8" marker-end="url(#back)"/>
+<path d="M615.6,985.2 Q578.8,849.6 607.8,742.8" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="3.8" marker-end="url(#fwd)"/>
+<path d="M620.5,744 Q605.5,914.1 485.3,1057.5" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="4" marker-end="url(#back)"/>
+<path d="M479,1054.1 Q576,901.8 611.1,743.6" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="4.1" marker-end="url(#fwd)"/>
+<path d="M555.6,679.1 Q385.6,694.1 250.1,807.7" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="5.5" marker-end="url(#back)"/>
+<path d="M254.3,815.1 Q397.8,723.7 556,688.6" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="5.7" marker-end="url(#fwd)"/>
+<path d="M258.5,822.8 Q410.1,753.3 558.8,698.1" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
+<path d="M260.2,826.9 Q416.2,768 560.8,702.7" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
+<path d="M653.4,904.8 Q450,1145.6 242.2,899.6" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="4.4" marker-end="url(#back)"/>
+<path d="M656.2,907.1 Q450,1177.6 239.6,901.6" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
+<path d="M244.2,896.4 Q450,1113.6 649.6,902.8" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="5.2" marker-end="url(#fwd)"/>
 <path d="M408.8,1064.8 Q154,849.6 405.2,637.5" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="3.5" marker-end="url(#fwd)"/>
-<path d="M469,1049.1 Q518.4,918.1 632.2,875.2" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="3.8" marker-end="url(#fwd)"/>
+<path d="M469,1049.1 Q518.4,918.1 631.5,875.5" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="3.8" marker-end="url(#fwd)"/>
 <path d="M260.2,826.9 Q381.6,781.2 429.3,654.5" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="5.7" marker-end="url(#fwd)"/>
 <path d="M263.5,859.8 Q415.5,884.1 441.3,1045.4" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
 <circle cx="450" cy="599.6" r="55.6" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
@@ -101,16 +101,16 @@
 <text x="450" y="497" font-size="16" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">Root</text>
 <text x="450" y="514" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">86 results · 137 within</text>
 <text x="450" y="531" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">24 of 79 modules on the grammar</text>
-<circle cx="626.8" cy="672.9" r="68.7" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
+<circle cx="626.8" cy="672.9" r="69.5" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="626.8" y="680.8" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">02</text>
-<text x="592.4" y="557.2" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">Map</text>
-<text x="592.4" y="574.2" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">131 results · 239 within</text>
-<text x="592.4" y="591.2" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">28 of 120 modules on the grammar</text>
-<circle cx="700" cy="849.6" r="69.5" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
+<text x="592" y="556.4" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">Map</text>
+<text x="592" y="573.4" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">134 results · 241 within</text>
+<text x="592" y="590.4" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">28 of 120 modules on the grammar</text>
+<circle cx="700" cy="849.6" r="70.2" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="700" y="857.6" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">03</text>
-<text x="665.3" y="941.1" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">Knowing</text>
-<text x="665.3" y="958.1" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">134 results · 156 within</text>
-<text x="665.3" y="975.1" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">17 of 104 modules on the grammar</text>
+<text x="664.9" y="941.9" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">Knowing</text>
+<text x="664.9" y="958.9" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">137 results · 156 within</text>
+<text x="664.9" y="975.9" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">17 of 104 modules on the grammar</text>
 <circle cx="626.8" cy="1026.4" r="40.7" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="626.8" y="1034.3" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">04</text>
 <text x="606.4" y="1089.1" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">Life</text>
@@ -136,12 +136,12 @@
 <text x="287" y="598.4" font-size="16" font-weight="bold" text-anchor="end" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">Method</text>
 <text x="287" y="615.4" font-size="13" text-anchor="end" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">21 results · 5 within</text>
 <text x="287" y="632.4" font-size="13" text-anchor="end" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">4 of 29 modules on the grammar</text>
-<circle cx="701.9" cy="640.8" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
-<text x="701.9" y="645.8" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T1</text>
-<circle cx="708.4" cy="672.9" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
-<text x="708.4" y="677.9" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T2</text>
-<circle cx="701.9" cy="705" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
-<text x="701.9" y="710" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T7</text>
+<circle cx="702.7" cy="640.7" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
+<text x="702.7" y="645.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T1</text>
+<circle cx="709.2" cy="672.9" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
+<text x="709.2" y="677.9" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T2</text>
+<circle cx="702.7" cy="705" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
+<text x="702.7" y="710" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T7</text>
 <circle cx="515" cy="1099.6" r="15" fill="#2a78d6" stroke="#1c1917" stroke-width="1.2"/>
 <text x="515" y="1104.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">T3</text>
 <circle cx="129.1" cy="824" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
@@ -150,21 +150,21 @@
 <text x="146.7" y="801.4" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T5</text>
 <circle cx="174.3" cy="778.8" r="15" fill="#ffffff" stroke="#1c1917" stroke-width="1.2"/>
 <text x="174.3" y="783.8" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T8</text>
-<circle cx="782.5" cy="849.6" r="15" fill="#d6d3d1" stroke="#1c1917" stroke-width="1.2"/>
-<text x="782.5" y="854.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T6</text>
-<text x="523.9" y="669.9" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">63</text>
-<text x="530.1" y="651.7" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">60</text>
-<text x="578" y="800.8" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">45</text>
-<text x="635" y="785" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">43</text>
-<text x="655.9" y="768.4" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">37</text>
-<text x="408.9" y="742.5" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">37</text>
+<circle cx="783.2" cy="849.6" r="15" fill="#d6d3d1" stroke="#1c1917" stroke-width="1.2"/>
+<text x="783.2" y="854.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T6</text>
+<text x="523.7" y="670" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">63</text>
+<text x="529.9" y="651.7" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">60</text>
+<text x="577.6" y="800.7" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">45</text>
+<text x="634.7" y="784.9" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">43</text>
+<text x="655.9" y="768.4" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">38</text>
+<text x="408.7" y="742.5" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">37</text>
 <text x="432.9" y="687" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">37</text>
-<text x="426.4" y="714.2" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">35</text>
-<text x="464.8" y="1010.5" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">30</text>
-<text x="549" y="731.5" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">26</text>
-<text x="416.1" y="1024.8" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">20</text>
-<text x="552.2" y="901.1" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">17</text>
-<text x="581.8" y="928" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">16</text>
+<text x="431.4" y="709.3" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">35</text>
+<text x="464.7" y="1010.7" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">30</text>
+<text x="548.9" y="731.5" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">26</text>
+<text x="416" y="1024.9" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">20</text>
+<text x="552.2" y="901.3" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">17</text>
+<text x="581.8" y="928.2" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">16</text>
 <text x="36" y="1251.6" font-size="15" font-weight="bold" text-anchor="start" fill="#57534e">What ranking results take as hypotheses</text>
 <rect x="36" y="1263.6032352000404" width="390" height="92" rx="6" fill="#ffffff" stroke="#1c1917" stroke-dasharray="5 3"/>
 <text x="46" y="1285.6" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">The continuation condition, held de se</text>
@@ -217,7 +217,7 @@
 <text x="506" y="1425.6" font-size="14" text-anchor="start" fill="#1c1917">assign this label. The registry checks that an</text>
 <text x="506" y="1443.6" font-size="14" text-anchor="start" fill="#1c1917">interface has its fields and cites a file among</text>
 <text x="506" y="1461.6" font-size="14" text-anchor="start" fill="#1c1917">the record’s hashed references (on 897 of all</text>
-<text x="506" y="1479.6" font-size="14" text-anchor="start" fill="#1c1917">1,533 such edges; each cites a Lean file); this</text>
+<text x="506" y="1479.6" font-size="14" text-anchor="start" fill="#1c1917">1,536 such edges; each cites a Lean file); this</text>
 <text x="506" y="1497.6" font-size="14" text-anchor="start" fill="#1c1917">check does not establish a Lean proof dependency.</text>
 <line x1="470" y1="1514.6" x2="496" y2="1514.6" stroke="#1c1917" stroke-width="3.2" marker-end="url(#back)"/>
 <text x="506" y="1519.6" font-size="14" text-anchor="start" fill="#1c1917">The same, darker where an earlier chapter’s</text>

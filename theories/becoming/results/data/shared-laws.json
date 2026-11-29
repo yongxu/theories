@@ -58,15 +58,15 @@
   ]
  },
  "counts": {
-  "laws": 4705,
+  "laws": 4731,
   "no_declarations": 9,
-  "outside": 502,
-  "grammar": 1211,
+  "outside": 511,
+  "grammar": 1215,
   "balance, represented": 644,
   "anchor, not reached": 103,
-  "no shared law": 2236,
-  "vocabulary_only": 107,
-  "closure": 686,
+  "no shared law": 2249,
+  "vocabulary_only": 108,
+  "closure": 688,
   "balance": 939,
   "return": 263,
   "lumping": 103,
@@ -14886,6 +14886,64 @@
     ]
    }
   ],
+  "control-by-a-policy-that-reads-through-a-relation": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.ObservedControl.obsKernel_sub_ctrlKernel",
+     "Becoming.ObservedControl.obsKernel_mono",
+     "Becoming.ObservedControl.obsKernel_static_iff",
+     "Becoming.ObservedControl.obsKernel_one_iff",
+     "Becoming.ObservedControl.Offer.not_enough"
+    ],
+    "shared_laws": [],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.ObservedControl.Fork.strict",
+     "Becoming.ObservedControl.Fork.start_ctrl",
+     "Becoming.ObservedControl.Fork.start_not_observed",
+     "Becoming.ObservedControl.Fork.left_observed",
+     "Becoming.ObservedControl.Fork.right_observed",
+     "Becoming.ObservedControl.Fork.twins_apart",
+     "Becoming.ObservedControl.Fork.gfp_not_postFixed"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.ObservedControl.obsCert_iff_boxPostFixed",
+     "Becoming.ObservedControl.obsKernel_iff_policy_boxKernel",
+     "Becoming.ObservedControl.obsKernel_iff_closedLoop"
+    ],
+    "shared_laws": [],
+    "grammar": true,
+    "grammar_vocabulary_only": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.ObservedControl.obsCert_whole_iff_common",
+     "Becoming.ObservedControl.obsCert_whole_exists_iff",
+     "Becoming.ObservedControl.obsCert_iff_common",
+     "Becoming.ObservedControl.obsCert_of_rule"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   }
+  ],
   "control-coherence-loss": [
    {
     "law": 1,
@@ -14952,6 +15010,107 @@
     ],
     "grammar": false,
     "dependence": "anchor, not reached"
+   }
+  ],
+  "control-kernel-and-policy-certificate": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.ControlKernel.ctrlOp_mono",
+     "Becoming.ControlKernel.ctrlKernel_unfold",
+     "Becoming.ControlKernel.ctrlKernel_coinduction",
+     "Becoming.ControlKernel.ctrlKernel_postFixed",
+     "Becoming.ControlKernel.ctrlKernel_guard",
+     "Becoming.ControlKernel.ctrlKernel_mono"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.ControlKernel.postFixed_iff_policyCert",
+     "Becoming.ControlKernel.ctrlKernel_iff_policy"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.ControlKernel.policyCert_iff_boxPostFixed",
+     "Becoming.ControlKernel.policyCert_closedLoop_kernel",
+     "Becoming.ControlKernel.policyCert_trace_guard",
+     "Becoming.ControlKernel.policyCert_trace_live",
+     "Becoming.ControlKernel.ctrlKernel_iff_policy_boxKernel",
+     "Becoming.ControlKernel.ctrlKernel_iff_closedLoop"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.ControlKernel.boxKernel_iff_ctrlKernel",
+     "Becoming.ControlKernel.boxKernel_sub_ctrlKernel",
+     "Becoming.ControlKernel.ctrlKernel_sub_boxKernel",
+     "Becoming.ControlKernel.ctrlKernel_iff_boxKernel_of_one_act",
+     "Becoming.ControlKernel.Witness.between",
+     "Becoming.ControlKernel.Witness.box_without_ctrl"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.ControlKernel.gfp_iff_iter",
+     "Becoming.ControlKernel.ctrlKernel_iff_iter"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "Becoming.GuardHorizon.viable_iff_closed",
+     "Becoming.GuardHorizon.choice_mono",
+     "ConstructiveSynthesis.ControlBridge.safetyOp_iff_ctrlOp",
+     "ConstructiveSynthesis.ControlBridge.winningBelief_eq_ctrlKernel",
+     "ConstructiveSynthesis.ControlBridge.winningBelief_iff_policy"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law",
+    "outside": [
+     "ConstructiveSynthesis.ControlBridge.safetyOp_iff_ctrlOp",
+     "ConstructiveSynthesis.ControlBridge.winningBelief_eq_ctrlKernel",
+     "ConstructiveSynthesis.ControlBridge.winningBelief_iff_policy"
+    ]
+   },
+   {
+    "law": 7,
+    "declarations": [
+     "ConstructiveSynthesis.GfpBridge.gfp_eq_modalGfp",
+     "ConstructiveSynthesis.GfpBridge.mem_gfp_iff_modalGfp",
+     "ConstructiveSynthesis.GfpBridge.gfp_unfold_via_modal",
+     "ConstructiveSynthesis.GfpBridge.le_gfp_via_modal",
+     "ConstructiveSynthesis.GfpBridge.selfGenSet_eq_modalGfp",
+     "ConstructiveSynthesis.GfpBridge.winningBelief_eq_modalGfp"
+    ],
+    "outside": [
+     "ConstructiveSynthesis.GfpBridge.gfp_eq_modalGfp",
+     "ConstructiveSynthesis.GfpBridge.mem_gfp_iff_modalGfp",
+     "ConstructiveSynthesis.GfpBridge.gfp_unfold_via_modal",
+     "ConstructiveSynthesis.GfpBridge.le_gfp_via_modal",
+     "ConstructiveSynthesis.GfpBridge.selfGenSet_eq_modalGfp",
+     "ConstructiveSynthesis.GfpBridge.winningBelief_eq_modalGfp"
+    ]
    }
   ],
   "conveyance-crosses-the-boundary": [
@@ -16801,6 +16960,64 @@
     ],
     "grammar": true,
     "dependence": "grammar"
+   }
+  ],
+  "data-processing-as-dissipation": [
+   {
+    "law": 1,
+    "declarations": [
+     "OperationalSpace.DPIAsDissipation.pairSystem_supply_nonpos",
+     "OperationalSpace.DPIAsDissipation.pair_dist_trace_le",
+     "OperationalSpace.DPIAsDissipation.within_certificate",
+     "OperationalSpace.DPIAsDissipation.within_stays_within",
+     "OperationalSpace.DPIAsDissipation.dpi_is_zero_supply_dissipativity",
+     "OperationalSpace.DPIAsDissipation.channel_dist_trace_le",
+     "OperationalSpace.DPIAsDissipation.indistinguishable_stays_indistinguishable",
+     "OperationalSpace.DPIAsDissipation.state_indistinguishable_stays_indistinguishable"
+    ],
+    "outside": [
+     "OperationalSpace.DPIAsDissipation.pairSystem_supply_nonpos",
+     "OperationalSpace.DPIAsDissipation.pair_dist_trace_le",
+     "OperationalSpace.DPIAsDissipation.within_certificate",
+     "OperationalSpace.DPIAsDissipation.within_stays_within",
+     "OperationalSpace.DPIAsDissipation.dpi_is_zero_supply_dissipativity",
+     "OperationalSpace.DPIAsDissipation.channel_dist_trace_le",
+     "OperationalSpace.DPIAsDissipation.indistinguishable_stays_indistinguishable",
+     "OperationalSpace.DPIAsDissipation.state_indistinguishable_stays_indistinguishable"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "OperationalSpace.DPIAsDissipation.pair_dissipative_iff_nonExpansive",
+     "OperationalSpace.DPIAsDissipation.contracting_summed_dist_le"
+    ],
+    "outside": [
+     "OperationalSpace.DPIAsDissipation.pair_dissipative_iff_nonExpansive",
+     "OperationalSpace.DPIAsDissipation.contracting_summed_dist_le"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "OperationalSpace.RelativeEntropyDPI.divergence_push_le_of_pos",
+     "OperationalSpace.RelativeEntropyDPI.divergence_push_le",
+     "OperationalSpace.RelativeEntropyDPI.divergence_push_push_le"
+    ],
+    "outside": [
+     "OperationalSpace.RelativeEntropyDPI.divergence_push_le_of_pos",
+     "OperationalSpace.RelativeEntropyDPI.divergence_push_le",
+     "OperationalSpace.RelativeEntropyDPI.divergence_push_push_le"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "OperationalSpace.RelativeEntropyDPI.divergence_kpush_le"
+    ],
+    "outside": [
+     "OperationalSpace.RelativeEntropyDPI.divergence_kpush_le"
+    ]
    }
   ],
   "degeneration-from-a-horizon": [
@@ -20682,6 +20899,68 @@
     "shared_laws": [],
     "grammar": false,
     "dependence": "no shared law"
+   }
+  ],
+  "expected-dissipation-and-the-sublevel-exit-bound": [
+   {
+    "law": 1,
+    "declarations": [
+     "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.isNonnegSupermartingale",
+     "ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound",
+     "ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound_live",
+     "ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound_alpha"
+    ],
+    "outside": [
+     "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.isNonnegSupermartingale",
+     "ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound",
+     "ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound_live",
+     "ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound_alpha"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "ConstructiveSynthesis.StochasticDissipativity.stochastic_stretch_balance",
+     "ConstructiveSynthesis.StochasticDissipativity.stochastic_horizon_markov"
+    ],
+    "outside": [
+     "ConstructiveSynthesis.StochasticDissipativity.stochastic_stretch_balance",
+     "ConstructiveSynthesis.StochasticDissipativity.stochastic_horizon_markov"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "ConstructiveSynthesis.StochasticDissipativity.SureDissipative.toExpected",
+     "ConstructiveSynthesis.StochasticDissipativity.sure_sublevel_invariant",
+     "ConstructiveSynthesis.StochasticDissipativity.sure_sublevel_step",
+     "ConstructiveSynthesis.StochasticDissipativity.sure_storage_le_initial",
+     "ConstructiveSynthesis.StochasticDissipativity.sure_crossing_prob_zero"
+    ],
+    "outside": [
+     "ConstructiveSynthesis.StochasticDissipativity.SureDissipative.toExpected",
+     "ConstructiveSynthesis.StochasticDissipativity.sure_sublevel_invariant",
+     "ConstructiveSynthesis.StochasticDissipativity.sure_sublevel_step",
+     "ConstructiveSynthesis.StochasticDissipativity.sure_storage_le_initial",
+     "ConstructiveSynthesis.StochasticDissipativity.sure_crossing_prob_zero"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.add",
+     "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.smul",
+     "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.weighted",
+     "ConstructiveSynthesis.StochasticDissipativity.coupled_stochastic_sublevel_exit_bound",
+     "ConstructiveSynthesis.StochasticDissipativity.weighted_stochastic_sublevel_exit_bound"
+    ],
+    "outside": [
+     "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.add",
+     "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.smul",
+     "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.weighted",
+     "ConstructiveSynthesis.StochasticDissipativity.coupled_stochastic_sublevel_exit_bound",
+     "ConstructiveSynthesis.StochasticDissipativity.weighted_stochastic_sublevel_exit_bound"
+    ]
    }
   ],
   "expected-free-energy-and-its-terms": [
@@ -44387,6 +44666,57 @@
     "dependence": "no shared law"
    }
   ],
+  "reading-an-answer-through-a-summary": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.Kernel.Modal.merged_reads_alike",
+     "Becoming.Kernel.Modal.judge_alike_on",
+     "Becoming.Kernel.Modal.merged_refutes_judge"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.Kernel.Modal.realized_judge_exact"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.Kernel.Modal.fiberDecode_exact_iff",
+     "Becoming.Kernel.Modal.reads_off_iff_fibers",
+     "Becoming.Kernel.Modal.exactSummary_iff_fibers"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.Readout.lumpedOn_of_judges",
+     "Becoming.Readout.lumped_of_decodes",
+     "Becoming.Readout.no_judge_of_merged",
+     "Becoming.Readout.decoder_pair_iff",
+     "Becoming.Courses.no_run_judge_of_merged",
+     "Becoming.Courses.run_judges_iff",
+     "Becoming.PartialReadout.ExactWithin.lumped",
+     "Becoming.PartialReadout.ExactWithin.ofSection",
+     "Becoming.Frame.respectsAt_iff",
+     "Becoming.ProjectedLaws.reduced_law_exists_iff"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   }
+  ],
   "reading-anothers-couplings-is-pooling": [
    {
     "law": 1,
@@ -54034,6 +54364,37 @@
     "declarations": [
      "Becoming.Web.inactive_below_at",
      "Becoming.Web.ceases_below_at"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   }
+  ],
+  "stabilization-from-witnessed-bounds": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.Kernel.Enriched.witnessed_rank_steady_or_grown",
+     "Becoming.Kernel.Enriched.witnessed_rank_stabilizes"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.Kernel.Enriched.monotone_chain_stabilizes_within"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.Refining.steady_or_grown",
+     "Becoming.Refining.steady_within"
     ],
     "shared_laws": [],
     "grammar": false,
