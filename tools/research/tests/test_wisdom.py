@@ -1,0 +1,143 @@
+"""Row WS's wisdom store (tools/research/wisdom.py): the text rule, the decoders, the store-wide check, search and pages."""
+import json
+import os
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tools.research import wisdom  # noqa: E402
+
+REG = wisdom.load_registry()
+
+
+def jsonl(path, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows), encoding='utf-8')
+
+
+def saying(sid, text='道可道', lang='lzh', system='chinese/daoist/laozi', **kw):
+    d = {'id': sid, 'text': text, 'lang': lang, 'script': 'Hant', 'system': system, 'work': 'w', 'locator': 'l',
+         'period': 'p', 'basis': 'cited', 'edition': 'e', 'renderings': [], 'derives_from': []}
+    d.update(kw)
+    return d
+
+
+class TextRule(unittest.TestCase):
+    def test_canonical_equivalents_alike_compatibility_ideographs_distinct(self):
+        self.assertEqual(wisdom.canon('ά'), wisdom.canon('ά'))      # Greek oxia and tonos
+        self.assertNotEqual(wisdom.canon('欄'), wisdom.canon('欄'))   # 欄 compatibility against unified
+        self.assertEqual(wisdom.canon('欄'), '欄')
+
+    def test_fold_drops_semitic_marks_keeps_latin_diacritics(self):
+        self.assertEqual(wisdom.fold('ٱلْمِيزَانَ'), wisdom.fold('الميزان'))
+        self.assertEqual(wisdom.fold('Dharma'), 'dharma')
+        self.assertNotEqual(wisdom.fold('ātman'), wisdom.fold('atman'))
+
+
+class Decoders(unittest.TestCase):
+    def test_bilara_segments_in_order(self):
+        raw = json.dumps({'sn1:1.1': 'Evaṁ me sutaṁ— ', 'sn1:1.2': 'ekaṁ samayaṁ'}).encode()
+        self.assertTrue(wisdom.match_in('sutaṁ— ekaṁ', raw, 'bilara', 'exact'))
+
+    def test_tei_drops_notes_and_readings_and_joins_unbroken_lines(self):
+        raw = ('<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader><title>x</title></teiHeader><text><body><p>'
+               'αὐτὸ τὸ ἴ<lb break="no"/>σον<note>a note</note>, <app><lem>καλόν</lem><rdg>κακόν</rdg></app></p></body></text></TEI>')
+        self.assertTrue(wisdom.match_in('αὐτὸ τὸ ἴσον, καλόν', raw.encode(), 'tei', 'exact'))
+        self.assertFalse(wisdom.match_in('κακόν', raw.encode(), 'tei', 'exact'))
+
+    def test_mediawiki_converter_marks_templates_and_indent(self):
+        raw = json.dumps({'query': {'pages': [{'revisions': [{'slots': {'main': {
+            'content': ':侯服-{于}-周，{{註|x}}天命靡常。\n[[文王|文王]]'}}}]}]}}, ensure_ascii=False).encode()
+        self.assertTrue(wisdom.match_in('侯服于周，天命靡常。', raw, 'mediawiki', 'exact'))
+
+    def test_html_whitespace_even(self):
+        raw = '<p>quis custodiet ipsos<br>\ncustodes?</p>'.encode()
+        self.assertTrue(wisdom.match_in('quis custodiet ipsos custodes?', raw, 'html', 'ws-even'))
+        self.assertEqual(wisdom.find_match('quis custodiet ipsos custodes?', raw), ('html', 'ws-even'))
+
+
+class StoreCheck(unittest.TestCase):
+    def test_one_id_in_two_passes_is_one_error_at_the_later_pass(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, b = Path(d, 'r-a'), Path(d, 'r-b')
+            jsonl(a / 'sayings.jsonl', [saying('s-chinese-x')])
+            jsonl(b / 'sayings.jsonl', [saying('s-chinese-x')])
+            rep = wisdom.Report()
+            wisdom.check_folders([str(a), str(b)], [], REG, d, rep)
+            dup = [e for e in rep.errors if 'also held' in e]
+            self.assertEqual(len(dup), 1)
+            self.assertIn('r-b', dup[0])
+
+    def test_unknown_language_and_script_are_errors_against_the_standards(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = Path(d, 'r-a')
+            jsonl(a / 'sayings.jsonl', [saying('s-chinese-y', lang='qqq', script='Xyzw')])
+            rep = wisdom.Report()
+            wisdom.check_folders([str(a)], [], REG, d, rep)
+            self.assertTrue(any('not in ISO 639-3' in e for e in rep.errors))
+            self.assertTrue(any('not in ISO 15924' in e for e in rep.errors))
+
+    def test_a_stored_source_must_be_tracked(self):
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run(['git', 'init', '-q', d], check=True)
+            Path(d, 'src.txt').write_text('道可道', encoding='utf-8')
+            sha = wisdom.sha256_of(os.path.join(d, 'src.txt'))
+            a = Path(d, 'r-a')
+            jsonl(a / 'sayings.jsonl', [saying('s-chinese-z', basis='stored', path='src.txt', sha256=sha)])
+            wisdom.tracked.cache_clear()
+            rep = wisdom.Report()
+            wisdom.check_sayings(wisdom.gather(str(a), rep)['sayings'], REG, d, rep)
+            self.assertTrue(any('not tracked in git' in e for e in rep.errors))
+            subprocess.run(['git', '-C', d, 'add', 'src.txt'], check=True)
+            wisdom.tracked.cache_clear()
+            rep = wisdom.Report()
+            wisdom.check_sayings(wisdom.gather(str(a), rep)['sayings'], REG, d, rep)
+            self.assertEqual(rep.errors, [])
+            wisdom.tracked.cache_clear()
+
+
+class IndexAndPages(unittest.TestCase):
+    def build(self, d):
+        rec = Path(d, 'theories', 'becoming', 'results', 'records')
+        rec.mkdir(parents=True)
+        (rec / 'law-x.json').write_text(json.dumps({'id': 'law-x', 'title': {'en': 'Law X', 'zh': '律 X'},
+                                                    'statement': {'en': 'X holds.'}, 'status': 'recorded-checked'}), encoding='utf-8')
+        a = Path(d, 'r-a')
+        jsonl(a / 'sayings.jsonl', [saying('s-chinese-a', '天命靡常'), saying('s-chinese-b', '同則不繼'),
+                                    saying('s-chinese-c', '天命靡常', derives_from=[{'saying': 's-chinese-a', 'kind': 'quotation'}])])
+        jsonl(a / 'links.jsonl', [
+            {'saying': 's-chinese-a', 'wisdom': 'law-x', 'relation': 'agreement', 'part': 'p', 'note': 'n', 'read_by': 'r', 'checked': False},
+            {'saying': 's-chinese-b', 'wisdom': 'law-x', 'relation': 'contrary-reading', 'part': 'q', 'note': 'm', 'read_by': 'r', 'checked': False},
+            {'saying': 's-chinese-c', 'wisdom': 'law-x', 'relation': 'scope', 'part': '', 'note': '', 'read_by': 'r', 'checked': False}])
+        rep = wisdom.Report()
+        rows_by = wisdom.check_folders([str(a)], [], REG, d, rep)
+        conn = sqlite3.connect(':memory:')
+        wisdom.index_tables(conn, rows_by, REG, {'law-x'}, checks={('s-chinese-a', 'law-x'): {'verdict': 'agree'}})
+        return conn
+
+    def test_lines_count_a_quotation_once_and_search_short_han(self):
+        with tempfile.TemporaryDirectory() as d:
+            conn = self.build(d)
+            lines, sayings = conn.execute("SELECT lines, sayings FROM wisdom_reach WHERE wisdom = 'law-x'").fetchone()
+            self.assertEqual((lines, sayings), (2, 3))
+            self.assertEqual(sorted(wisdom.search(conn, '天命')), ['s-chinese-a', 's-chinese-c'])
+
+    def test_page_puts_the_law_first_agreement_before_contrary_and_marks_second_reads(self):
+        with tempfile.TemporaryDirectory() as d:
+            conn = self.build(d)
+            out = Path(d, 'pages')
+            self.assertEqual(wisdom.write_pages(str(out), conn, d), 1)
+            text = (out / 'law-x.md').read_text(encoding='utf-8')
+            self.assertLess(text.index('**The law**'), text.index('## Where the sayings meet it'))
+            self.assertLess(text.index('## Where the sayings meet it'), text.index('## Where they diverge'))
+            self.assertIn('**checked** by a second reader', text)
+            self.assertIn('not read by a second reader', text)
+            self.assertIn('<span lang="lzh-Hant">天命靡常</span>', text)
+
+
+if __name__ == '__main__':
+    unittest.main()

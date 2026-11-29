@@ -46,6 +46,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from tools.research import paths  # noqa: E402
+from tools.research import stores  # noqa: E402  (the record stores and which of them strict skips)
 
 LEAN = 'experiments/integrated-correction/general-framework/generative-basis/lean'
 BECOMING = LEAN + '/becoming'
@@ -373,11 +374,17 @@ CHECKS: tuple[Check, ...] = (
     Check('secrets', (*PY, 'tools/research/research.py', 'secrets'), ('**',),
           note='every tracked file, for credential patterns'),
     Check('strict', (*PY, 'tools/research/research.py', 'check', '--strict-fresh'), ('**',), added=True, heavy=True,
-          env=(('rg', '--version'),), unread=('tools/research/tests/**', '.github/**'),
+          env=(('rg', '--version'),), unread=('tools/research/tests/**', '.github/**', *stores.strict_unread()),
           unread_when=((BOARD, 'same_headings'),),
-          note='records, their sources and receipts, every generated page, the directory indexes and the Lean catalogue'),
+          note='records, their sources and receipts, every generated page, the directory indexes and the Lean catalogue; '
+               'not the record stores it builds nothing from (tools/research/stores.py), whose own checks read them'),
     Check('links', (*PY, 'tools/research/research.py', 'links'), ('**/*.md', '**/.gitignore', '.gitattributes', *RESEARCH_TOOLS), added=True,
           note='relative links and anchors in Markdown: a target vanishes only by a deletion or a change to Markdown'),
+    Check('wisdom', (*PY, 'tools/research/wisdom.py', 'check', '--quiet'),
+          ('theories/becoming/results/wisdom/**', 'theories/becoming/results/records/*.json', 'sources/**',
+           'tools/research/wisdom.py', 'tools/research/stores.py'), added=True,
+          note="row WS's wisdom store: passes, ids unique across passes, links resolving, stored texts verbatim by their "
+               'named decoder, languages and scripts against the ISO tables; seconds'),
     Check('board', (*PY, 'tools/research/gate.py', 'board'), (BOARD,),
           note='the board parses, its Queue line loses nothing but the head clause, it does not shrink sharply'),
     Check('frozen', (*PY, 'tools/research/gate.py', 'frozen'), (), derived='frozen_paths',
