@@ -259,9 +259,17 @@ Same method as the first round: four Lean lanes went through design, two attacks
 - **(e) Authorship labels.** Removed from the comments of the 147 live Lean sources: the core, every periphery package and the shared encounter. The six checks and tests that required the label were changed to match. The spec packages keep their labels: their checker requires them, and they are not live sources.
 - **(f) The test ledger.**
   - `LR-DISPATCH-1` moved from passed to no-prediction.
-  - 14 rows were added for the eight labs the ledger left out. They were drafted by one AI reader and then checked by two more against the lab folders.
+  - 14 rows were added for the eight labs the ledger left out. One AI reader drafted them, and two more checked them against the lab folders. Those readers moved the scale lab to Failed and open-ontology and concern-emergence to No prediction, because their freeze files landed with their results, and corrected twelve glosses.
   - The runtime README no longer calls the adapter sealed and says what changed after the seal.
   - The love-field and cognitive-flow pages and records now say they replay the Lean witnesses. The scale lab's record now carries its README's correction.
+
+**Checked, second round.**
+- One core run passed on the joint tree.
+- All 26 package receipts and the shared-encounter receipt were refreshed. Four of them were rerun with their tamper suites, which round 1 had left out.
+- One re-point pass and a render left 630 records with no drift.
+- `check_foundation_freeze.py --strict-post-surgery` and 599 focused research tests pass.
+- After a Lake build in the worktree, these Lean suites run and pass: the rule-nine suite and the `OperationalSpace`, universal-kernel, constructive-synthesis and generative-viability tamper suites.
+- The full gate was not run; it is the coordinator's.
 
 ## What remains open
 
