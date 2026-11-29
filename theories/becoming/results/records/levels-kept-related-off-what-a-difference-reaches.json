@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-29T19:25:39+00:00",
+  "reviewed_at_utc": "2026-11-29T19:47:15+00:00",
   "statement": {
-    "en": "Two runs stay related up to a horizon where each pair of steps keeps the relation and the moves at each step are related wherever the runs have been related so far. Read on two balanced flows: their levels stay related on a set of conditions that may shrink with time, where the exchanges on that set agree wherever the levels have been related so far, for any relation that adding the same amounts to both levels keeps."
+    "en": "Two runs stay related up to a horizon where each step keeps the relation and the moves are related wherever the runs were related so far. On balanced flows, levels stay related on a possibly shrinking set of conditions whose exchanges agree so far, for any relation kept by adding equal amounts."
   },
   "laws": [
     {
@@ -65,6 +65,7 @@
       "en": "Not shown: whether the process laws that ask for the same moves in both runs (`GoAlike.runs_agree`, `exchange_runs_agree`) are cases of the law on processes."
     }
   ],
+  "counterexamples": [],
   "standard_boundaries": [
     "no-ethical-premise-core-axiom-free",
     "no-evaluation",
@@ -118,6 +119,50 @@
   "related": [],
   "references": [
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LevelsRelated.lean",
+      "role": "proof",
+      "sha256": "379d8f0e7f908ece2c4d6bd8a5289dbd73938cfb2bb480716ced50a7aea9bbba",
+      "declarations": [
+        "Becoming.related_until",
+        "Becoming.Flow.levels_related_until",
+        "Becoming.Flow.KeptByExchange",
+        "Becoming.Flow.keptByExchange_eq",
+        "Becoming.Flow.onProcess"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Testing.lean",
+      "role": "proof",
+      "sha256": "21af2b09e19eda779767e6579f2beb0101736bc8ba98ce02ea5acb06982c8c2c",
+      "declarations": [
+        "Becoming.Flow.alike_within_closed"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean",
+      "role": "proof",
+      "sha256": "329c6a46ecffde86cb3d0c1a141f6507aaf3d9c42e81add1d242111190fc3d4f",
+      "declarations": [
+        "Becoming.TimedResponse.levels_alike_before"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Observation.lean",
+      "role": "proof",
+      "sha256": "5ced3b944aabd5bb2237c2f0dad3391b88cb0a790c9fd1644417c72cfcb5e5fd",
+      "declarations": [
+        "Becoming.apart_only_downstream"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean",
+      "role": "proof",
+      "sha256": "dd28ec17345dff1552b36f7837f8d50afbe5f3b30ef67f9e3ff7bdca4de6836f",
+      "declarations": [
+        "Becoming.held_while"
+      ]
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
       "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
@@ -131,6 +176,34 @@
       "sha256_pointer": "/source_sha256/Becoming.LevelsRelated",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Testing.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Testing",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.TimedResponse",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Observation.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Observation",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Thresholds.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Thresholds",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
@@ -139,6 +212,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30N): installed from the row's draft; the validation scope and receipt bound to core receipt 20261129T191502.046872Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (train TR-30N): the draft's statement compressed to the schema's 300-character limit, nothing it states dropped (the draft read: \"Two runs stay related up to a horizon where each pair of steps keeps the relation and the moves at each step are related wherever the runs have been related so far. Read on two balanced flows: their levels stay related on a set of conditions that may shrink with time, where the exchanges on that set agree wherever the levels have been related so far, for any relation that adding the same amounts to both levels keeps.\"); the proof references of the new module and of the four modules whose laws are now its cases added with their declarations, and bound to core receipt 20261129T191502.046872Z. AI-written."
     }
   ]
 }
