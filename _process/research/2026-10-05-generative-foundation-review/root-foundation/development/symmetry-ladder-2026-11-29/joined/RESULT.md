@@ -83,3 +83,26 @@ Lean runs used: 9 (1 core, 7 Mathlib-side, 1 axiom report).
 - **Run times.** The Mathlib-side runs took 4–20 s, which is fast. Logs were empty and oleans were written, so they did compile.
 - **Scope of the axiom report.** It covers the new links and two core theorems, not every Mathlib-side theorem. The lane files' own reports stand in their lane logs.
 - **Course is not a separate inductive any more.** Making `Course` a definition is a choice. The alternative was to keep the Nat inductive and transfer it with `ofNatCourse`, as lane A did. I chose the definition so that only one inductive remains.
+
+## Third part (lanes F, G, H)
+
+Joined: `lanes/H/overlay/Becoming/RecurrentCore.lean` to `overlay/Becoming/`, unchanged; `lanes/F/KrausConserved.lean` to `symmetry-ladder/`, unchanged; `lanes/G/OpennessStorage.lean` to `symmetry-ladder/`, then edited. Lane folders untouched.
+
+`OpennessStorage` in the joined tree:
+
+- Imports `MarkovConserved` and uses its `avg`, `Stochastic`, `gambler`, `position` and `gambler_stochastic` (`open SymmetryLadderD (…)`); its own copies are gone. `position_conserved` is now `harmonic_not_constant_along_steps.1`. Every theorem statement of lane G is textually unchanged.
+- New: `gap_zero_by_markov` (G's gap is the sum of `SymmetryLadderD.spread_eq_zero`, by a call of it); `square_fixed_iff_gap_zero` (rows summing to one, `P f = f`: `P f² = f²` everywhere iff the gap is zero everywhere, from `avg_sq_of_conserved`); `gap_zero_iff_const_along` (nonnegative entries: gap zero everywhere iff `f j = f i` whenever `0 < P i j`); `conserved_and_square_iff_by_gap` (the statement of `SymmetryLadderD.conserved_and_square_iff` proved from the two).
+- What this achieves: one definition of the chain, the averaging and the sum of squares across the second part and lane G, and the second part's theorem as a call of G's identity. Not achieved: one lemma for the expansion. `MarkovConserved` was not edited, so `spread_eq_zero` keeps its inner expansion beside G's `gap_eq`, and `conserved_and_square_iff` keeps its direct proof. Not joined: F's `commutator_sum_sq` at the classical channel to G's gap.
+
+Runs (4):
+
+```
+cd /Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming && /Users/ren/theories/tmp/round-a-1129/leanq.sh env BECOMING_JOBS=1 python3 -B scratch_build.py /Users/ren/theories/tmp/symmetry-ladder-2026-11-29/joined/overlay Becoming.ConjugatePairing Becoming.WeightedCourses Becoming.SymmetryLadder Becoming.CoarserSteps Becoming.RecurrentCore
+/Users/ren/theories/tmp/symmetry-ladder-2026-11-29/joined/run-mathlib.sh KrausConserved OpennessStorage
+```
+
+then `axioms/KrausAxioms.lean` (lane F's `Axioms.lean`, copied) with plain `lean` and `joined/oleanpath` first in `LEAN_PATH`.
+
+- Core (`core-build-2.log`): `unclean: []`, every module `with_axioms: {}`; `ConjugatePairing` 11 (16), `WeightedCourses` 44 (62), `SymmetryLadder` 43 (64), `CoarserSteps` 22 (26), `RecurrentCore` 22 (26). `ran: []`: all reused, each file identical to one built before. `build_dir` unchanged (`overlay-e47320308addb283`).
+- `KrausConserved`: exit 0, empty log, 22 theorems; `axioms/KrausAxioms.log`: `propext, Classical.choice, Quot.sound` for its eight main theorems. Olean at `oleanpath/KrausConserved.olean`.
+- `OpennessStorage`: exit 0, no warning, 23 theorems; its log prints `propext, Classical.choice, Quot.sound` for its eight main theorems and the three join theorems. Olean at `oleanpath/OpennessStorage.olean`.

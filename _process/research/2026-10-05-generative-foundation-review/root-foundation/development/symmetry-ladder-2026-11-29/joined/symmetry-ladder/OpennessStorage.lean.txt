@@ -1,0 +1,379 @@
+import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Data.Fintype.Lattice
+import Mathlib.Tactic
+import MarkovConserved
+
+/-!
+# How much of the future each step settles (row SY, third part, lane G)
+
+A finite state type `ι`, a matrix `P : ι → ι → ℝ` whose rows sum to one (and, where stated,
+with nonnegative entries), and the averaging `(P f) i = ∑ j, P i j * f j`. A reading `f` is
+conserved on average where `P f = f`. Its square gap at `i` is
+`gap P f i = ∑ j, P i j * (f j - f i) ^ 2`, and for constants `m M` its spread still to come is
+`V i = (M - f i) * (f i - m)`.
+
+Proved, for every such `P`:
+
+* `avg_sq_of_conserved`: for `f` conserved on average, `P (f^2) = f^2 + gap` (rows summing to
+  one is the only premise);
+* `avg_spread`: for `f` conserved on average and any constants `m M`, `P V = V - gap` at every
+  state (rows summing to one is the only premise; no absorbing states, no two-valued outcome);
+* `telescope`: `∑ t < n, (Pᵗ gap) i = V i - (Pⁿ V) i`; and `telescope_le`: with nonnegative
+  entries and `m ≤ f ≤ M`, this sum is at most `V i`;
+* `eq_zero_of_absorbing`: where from every state some chain of positive-probability steps
+  reaches an absorbing state (`P a a = 1`), a reading conserved on average that vanishes at
+  every absorbing state vanishes everywhere; `eq_of_agree_absorbing`: two such readings that
+  agree at the absorbing states agree everywhere;
+* `gap_absorbing`, `spread_absorbing`: at an absorbing state the gap is zero, and `V` is zero
+  where `f` takes the value `m` or `M` there.
+
+Walls and witness: `swap_wall` (without the reachability premise the lock law fails: the
+two-state swap has no absorbing state and the constant reading `1` is conserved and nonzero);
+`gambler_witness` (the three-state chain with `f = (0, 1/2, 1)`: `V` and the gap at the middle
+are both `1/4`, and after one step `P V = 0` everywhere).
+
+Joined form: `avg`, `Stochastic`, `gambler`, `position` and `gambler_stochastic` are those of
+`MarkovConserved` (`SymmetryLadderD`), imported, not copied. The square gap `gap P f i` is by
+definition the sum of squares of `SymmetryLadderD.spread_eq_zero` (`gap_zero_by_markov`).
+
+The join with the second part, by proof term:
+
+* `square_fixed_iff_gap_zero`: for rows summing to one and `f` conserved on average,
+  `P (f^2) = f^2` at every state exactly where the gap is zero at every state (from
+  `avg_sq_of_conserved`);
+* `gap_zero_iff_const_along`: for nonnegative entries, the gap is zero at every state exactly
+  where `f j = f i` whenever `0 < P i j`;
+* `conserved_and_square_iff_by_gap`: the statement of `SymmetryLadderD.conserved_and_square_iff`
+  proved again from the two (the original keeps its own direct proof).
+
+The identity `P (f^2) = f^2 + gap` for a martingale is the one-step form of Doob's
+decomposition of `f^2` (cited from memory, not looked up).
+-/
+
+namespace SymmetryLadderG
+
+open Finset
+open SymmetryLadderD (avg Stochastic gambler position gambler_stochastic)
+
+variable {ι : Type*} [Fintype ι]
+
+/-- The square gap of `f` at `i`: the `P`-weighted squared change of `f` over one step. -/
+def gap (P : ι → ι → ℝ) (f : ι → ℝ) (i : ι) : ℝ := ∑ j, P i j * (f j - f i) ^ 2
+
+/-- The spread still to come between constants `m` and `M`: `(M - f i) * (f i - m)`. -/
+def spread (m M : ℝ) (f : ι → ℝ) (i : ι) : ℝ := (M - f i) * (f i - m)
+
+/-- The `n`-fold averaging `Pⁿ`. -/
+def avgPow (P : ι → ι → ℝ) (n : ℕ) : (ι → ℝ) → ι → ℝ := (avg P)^[n]
+
+/-- The averaging is additive under subtraction. -/
+theorem avg_sub (P : ι → ι → ℝ) (g h : ι → ℝ) (i : ι) :
+    avg P (fun j => g j - h j) i = avg P g i - avg P h i := by
+  simp only [avg, mul_sub, Finset.sum_sub_distrib]
+
+/-- The gap expanded, for rows summing to one: `gap = P (f^2) - 2 f P f + f^2`. -/
+theorem gap_eq {P : ι → ι → ℝ} (hrows : ∀ i, ∑ j, P i j = 1) (f : ι → ℝ) (i : ι) :
+    gap P f i = avg P (fun j => f j ^ 2) i - 2 * f i * avg P f i + f i ^ 2 := by
+  have e : gap P f i =
+      avg P (fun j => f j ^ 2) i - 2 * f i * avg P f i + f i ^ 2 * ∑ j, P i j := by
+    simp only [gap, avg, Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    ring
+  rw [e, hrows i, mul_one]
+
+/-- **The square of a conserved reading gains exactly its gap.** For rows summing to one and
+`P f = f`: `(P (f^2)) i = (f i)^2 + gap P f i` at every state. -/
+theorem avg_sq_of_conserved {P : ι → ι → ℝ} (hrows : ∀ i, ∑ j, P i j = 1) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) (i : ι) :
+    avg P (fun j => f j ^ 2) i = f i ^ 2 + gap P f i := by
+  rw [gap_eq hrows, hf i]
+  ring
+
+/-- **The spread still to come falls by exactly the gap.** For rows summing to one, `P f = f`,
+and any constants `m M`, with `V = (M - f) * (f - m)`: `(P V) i = V i - gap P f i` at every
+state. No nonnegativity, absorbing state or two-valued outcome is assumed. -/
+theorem avg_spread {P : ι → ι → ℝ} (hrows : ∀ i, ∑ j, P i j = 1) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) (m M : ℝ) (i : ι) :
+    avg P (spread m M f) i = spread m M f i - gap P f i := by
+  have e : avg P (spread m M f) i =
+      -avg P (fun j => f j ^ 2) i + (M + m) * avg P f i - M * m * ∑ j, P i j := by
+    simp only [spread, avg, Finset.mul_sum, ← Finset.sum_neg_distrib, ← Finset.sum_add_distrib,
+      ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    ring
+  rw [e, avg_sq_of_conserved hrows hf, hf i, hrows i]
+  simp only [spread]
+  ring
+
+/-- `Pⁿ` is additive under subtraction. -/
+theorem avgPow_sub (P : ι → ι → ℝ) (n : ℕ) (g h : ι → ℝ) :
+    avgPow P n (fun j => g j - h j) = fun i => avgPow P n g i - avgPow P n h i := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [avgPow, Function.iterate_succ_apply'] at ih ⊢
+    rw [ih]
+    funext i
+    exact avg_sub P _ _ i
+
+/-- With nonnegative entries, the averaging keeps a nonnegative reading nonnegative. -/
+theorem avg_nonneg {P : ι → ι → ℝ} (hP : Stochastic P) {g : ι → ℝ} (hg : ∀ j, 0 ≤ g j)
+    (i : ι) : 0 ≤ avg P g i :=
+  Finset.sum_nonneg fun j _ => mul_nonneg (hP.nonneg i j) (hg j)
+
+/-- With nonnegative entries, `Pⁿ` keeps a nonnegative reading nonnegative. -/
+theorem avgPow_nonneg {P : ι → ι → ℝ} (hP : Stochastic P) (n : ℕ) {g : ι → ℝ}
+    (hg : ∀ j, 0 ≤ g j) : ∀ i, 0 ≤ avgPow P n g i := by
+  induction n with
+  | zero => exact hg
+  | succ n ih =>
+    intro i
+    simp only [avgPow, Function.iterate_succ_apply']
+    exact avg_nonneg hP ih i
+
+/-- **Telescoped.** For rows summing to one, `P f = f` and any `m M`:
+`∑ t < n, (Pᵗ gap) i = V i - (Pⁿ V) i`. -/
+theorem telescope {P : ι → ι → ℝ} (hrows : ∀ i, ∑ j, P i j = 1) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) (m M : ℝ) (n : ℕ) (i : ι) :
+    ∑ t ∈ range n, avgPow P t (gap P f) i = spread m M f i - avgPow P n (spread m M f) i := by
+  induction n with
+  | zero => simp [avgPow]
+  | succ n ih =>
+    have hV : avg P (spread m M f) = fun j => spread m M f j - gap P f j :=
+      funext (avg_spread hrows hf m M)
+    have step : avgPow P (n + 1) (spread m M f) =
+        fun i => avgPow P n (spread m M f) i - avgPow P n (gap P f) i := by
+      show (avg P)^[n + 1] (spread m M f) = _
+      rw [Function.iterate_succ_apply, hV]
+      exact avgPow_sub P n _ _
+    rw [Finset.sum_range_succ, ih, step]
+    ring
+
+/-- **The future gaps are bounded by the spread.** For a transition matrix, `P f = f` and
+`m ≤ f ≤ M`: `∑ t < n, (Pᵗ gap) i ≤ V i` for every `n`. -/
+theorem telescope_le {P : ι → ι → ℝ} (hP : Stochastic P) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) {m M : ℝ} (hm : ∀ i, m ≤ f i) (hM : ∀ i, f i ≤ M)
+    (n : ℕ) (i : ι) :
+    ∑ t ∈ range n, avgPow P t (gap P f) i ≤ spread m M f i := by
+  rw [telescope hP.rows hf m M n i]
+  have := avgPow_nonneg hP n (g := spread m M f)
+    (fun j => mul_nonneg (sub_nonneg.mpr (hM j)) (sub_nonneg.mpr (hm j))) i
+  linarith
+
+/-! ## Which lock: the absorbing states decide a conserved reading -/
+
+/-- `Reach P i k`: some finite chain of positive-probability steps leads from `i` to `k`. -/
+inductive Reach (P : ι → ι → ℝ) : ι → ι → Prop where
+  | refl (i : ι) : Reach P i i
+  | step {i j k : ι} : 0 < P i j → Reach P j k → Reach P i k
+
+/-- `a` is absorbing where `P a a = 1`. -/
+def Absorbing (P : ι → ι → ℝ) (a : ι) : Prop := P a a = 1
+
+/-- At a maximum of a reading conserved on average, every positive-probability successor has
+the same value. -/
+theorem succ_eq_of_max {P : ι → ι → ℝ} (hP : Stochastic P) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) {i : ι} (hmax : ∀ k, f k ≤ f i) {j : ι} (hij : 0 < P i j) :
+    f j = f i := by
+  have hz : ∑ k, P i k * (f i - f k) = 0 := by
+    rw [show (∑ k, P i k * (f i - f k)) = (∑ k, P i k) * f i - avg P f i by
+      simp only [avg, mul_sub, Finset.sum_sub_distrib, Finset.sum_mul], hP.rows i, hf i]
+    ring
+  have hj := (Finset.sum_eq_zero_iff_of_nonneg
+    (fun k _ => mul_nonneg (hP.nonneg i k) (sub_nonneg.mpr (hmax k)))).mp hz j (mem_univ j)
+  rcases mul_eq_zero.mp hj with h | h
+  · exact absurd h (ne_of_gt hij)
+  · linarith
+
+/-- A maximum of a reading conserved on average passes along every chain of
+positive-probability steps. -/
+theorem reach_eq_of_max {P : ι → ι → ℝ} (hP : Stochastic P) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) {i k : ι} (h : Reach P i k) :
+    (∀ l, f l ≤ f i) → f k = f i := by
+  induction h with
+  | refl => intro _; rfl
+  | step hij _ ih =>
+    intro hmax
+    have e := succ_eq_of_max hP hf hmax hij
+    rw [ih (fun l => e ▸ hmax l), e]
+
+/-- One side of the lock: a reading conserved on average that is at most zero at every absorbing
+state is at most zero everywhere, where every state reaches an absorbing one. -/
+theorem le_zero_of_absorbing {P : ι → ι → ℝ} (hP : Stochastic P)
+    (hreach : ∀ i, ∃ a, Absorbing P a ∧ Reach P i a) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) (h0 : ∀ a, Absorbing P a → f a ≤ 0) (i : ι) : f i ≤ 0 := by
+  haveI : Nonempty ι := ⟨i⟩
+  obtain ⟨i0, hi0⟩ := Finite.exists_max f
+  obtain ⟨a, ha, hra⟩ := hreach i0
+  have e := reach_eq_of_max hP hf hra hi0
+  have := h0 a ha
+  linarith [hi0 i]
+
+/-- **Which lock.** For a transition matrix in which every state reaches an absorbing state by
+positive-probability steps: a reading conserved on average that vanishes at every absorbing
+state vanishes everywhere. -/
+theorem eq_zero_of_absorbing {P : ι → ι → ℝ} (hP : Stochastic P)
+    (hreach : ∀ i, ∃ a, Absorbing P a ∧ Reach P i a) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) (h0 : ∀ a, Absorbing P a → f a = 0) (i : ι) : f i = 0 := by
+  have hle := le_zero_of_absorbing hP hreach hf (fun a ha => (h0 a ha).le) i
+  have hneg : ∀ j, avg P (fun k => -f k) j = -f j := by
+    intro j
+    simp only [avg, mul_neg, Finset.sum_neg_distrib]
+    exact congrArg Neg.neg (hf j)
+  have hge := le_zero_of_absorbing hP hreach hneg (fun a ha => by simp [h0 a ha]) i
+  linarith
+
+/-- **Two conserved readings agreeing at the absorbing states agree everywhere**, under the same
+reachability premise. -/
+theorem eq_of_agree_absorbing {P : ι → ι → ℝ} (hP : Stochastic P)
+    (hreach : ∀ i, ∃ a, Absorbing P a ∧ Reach P i a) {f g : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) (hg : ∀ i, avg P g i = g i)
+    (hagree : ∀ a, Absorbing P a → f a = g a) (i : ι) : f i = g i := by
+  have hd : ∀ j, avg P (fun k => f k - g k) j = f j - g j := by
+    intro j
+    rw [avg_sub, hf j, hg j]
+  have := eq_zero_of_absorbing hP hreach hd (fun a ha => sub_eq_zero.mpr (hagree a ha)) i
+  exact sub_eq_zero.mp this
+
+/-- At an absorbing state of a transition matrix the gap is zero. -/
+theorem gap_absorbing {P : ι → ι → ℝ} (hP : Stochastic P) {a : ι} (ha : Absorbing P a)
+    (f : ι → ℝ) : gap P f a = 0 := by
+  classical
+  have hrest : ∑ j ∈ univ.erase a, P a j = 0 := by
+    have := Finset.add_sum_erase univ (P a) (mem_univ a)
+    rw [hP.rows a, show P a a = 1 from ha] at this
+    linarith
+  have hoff : ∀ j, j ≠ a → P a j = 0 := fun j hj =>
+    (Finset.sum_eq_zero_iff_of_nonneg (fun k _ => hP.nonneg a k)).mp hrest j
+      (Finset.mem_erase.mpr ⟨hj, mem_univ j⟩)
+  unfold gap
+  rw [Finset.sum_eq_single a (fun j _ hj => by rw [hoff j hj, zero_mul])
+    (fun h => absurd (mem_univ a) h)]
+  simp
+
+omit [Fintype ι] in
+/-- The spread is zero at a state where the reading takes the value `m` or `M`. -/
+theorem spread_absorbing {m M : ℝ} {f : ι → ℝ} {a : ι} (h : f a = m ∨ f a = M) :
+    spread m M f a = 0 := by
+  rcases h with h | h <;> simp [spread, h]
+
+/-! ## The join with the second part: one sum of squares -/
+
+/-- The square gap is the sum of squares of `MarkovConserved`: where `P f` and `P (f^2)` agree
+with `f` and `f^2` at `i`, the gap at `i` is zero, by `SymmetryLadderD.spread_eq_zero`. -/
+theorem gap_zero_by_markov {P : ι → ι → ℝ} (hP : Stochastic P) {f : ι → ℝ} {i : ι}
+    (h1 : avg P f i = f i) (h2 : avg P (fun j => f j ^ 2) i = f i ^ 2) : gap P f i = 0 :=
+  SymmetryLadderD.spread_eq_zero hP h1 h2
+
+/-- **(a) The square is conserved exactly where the gap vanishes.** For rows summing to one and
+`f` conserved on average: `P (f^2) = f^2` at every state exactly where `gap P f` is zero at every
+state. From `avg_sq_of_conserved`. -/
+theorem square_fixed_iff_gap_zero {P : ι → ι → ℝ} (hrows : ∀ i, ∑ j, P i j = 1) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) :
+    (∀ i, avg P (fun j => f j ^ 2) i = f i ^ 2) ↔ ∀ i, gap P f i = 0 := by
+  constructor
+  · intro h i
+    have e := avg_sq_of_conserved hrows hf i
+    rw [h i] at e
+    linarith
+  · intro h i
+    rw [avg_sq_of_conserved hrows hf i, h i, add_zero]
+
+/-- **(b) The gap vanishes exactly where the reading is constant along steps.** For a matrix with
+nonnegative entries: `gap P f` is zero at every state exactly where `f j = f i` whenever
+`0 < P i j`. -/
+theorem gap_zero_iff_const_along {P : ι → ι → ℝ} (hP : ∀ i j, 0 ≤ P i j) (f : ι → ℝ) :
+    (∀ i, gap P f i = 0) ↔ ∀ i j, 0 < P i j → f j = f i := by
+  constructor
+  · intro h i j hij
+    have hall := (Finset.sum_eq_zero_iff_of_nonneg
+      (fun k _ => mul_nonneg (hP i k) (sq_nonneg (f k - f i)))).mp (h i) j (mem_univ j)
+    have hsq : (f j - f i) ^ 2 = 0 := by
+      rcases mul_eq_zero.mp hall with h' | h'
+      · exact absurd h' (ne_of_gt hij)
+      · exact h'
+    exact sub_eq_zero.mp (pow_eq_zero_iff (n := 2) (by norm_num) |>.mp hsq)
+  · intro hc i
+    refine Finset.sum_eq_zero fun j _ => ?_
+    rcases (hP i j).lt_or_eq with h | h
+    · rw [hc i j h, sub_self]
+      ring
+    · rw [← h, zero_mul]
+
+/-- **(c) The second part's theorem, through the gap.** The statement of
+`SymmetryLadderD.conserved_and_square_iff`, for `MarkovConserved`'s own `avg` and `Stochastic`,
+proved again from `square_fixed_iff_gap_zero` and `gap_zero_iff_const_along`: a reading and its
+square are both conserved on average exactly where the reading is constant along every step. -/
+theorem conserved_and_square_iff_by_gap {P : ι → ι → ℝ} (hP : Stochastic P) (f : ι → ℝ) :
+    ((∀ i, avg P f i = f i) ∧ (∀ i, avg P (fun j => f j ^ 2) i = f i ^ 2)) ↔
+      ∀ i j, 0 < P i j → f j = f i := by
+  constructor
+  · rintro ⟨h1, h2⟩
+    exact (gap_zero_iff_const_along hP.nonneg f).mp ((square_fixed_iff_gap_zero hP.rows h1).mp h2)
+  · intro hc
+    have h1 : ∀ i, avg P f i = f i := by
+      intro i
+      calc avg P f i = ∑ j, P i j * f i := by
+            refine Finset.sum_congr rfl fun j _ => ?_
+            rcases (hP.nonneg i j).lt_or_eq with h | h
+            · rw [hc i j h]
+            · rw [← h, zero_mul, zero_mul]
+        _ = f i := by rw [← Finset.sum_mul, hP.rows i, one_mul]
+    exact ⟨h1, (square_fixed_iff_gap_zero hP.rows h1).mpr
+      ((gap_zero_iff_const_along hP.nonneg f).mpr hc)⟩
+
+/-! ## Walls and witness -/
+
+/-- The two-state swap. -/
+noncomputable def swap2 : Fin 2 → Fin 2 → ℝ := ![![0, 1], ![1, 0]]
+
+/-- **Wall for the reachability premise.** The two-state swap is a transition matrix with no
+absorbing state; the constant reading `1` is conserved on average, vanishes at every absorbing
+state (there is none), and is not zero. So the lock law fails without the premise that every
+state reaches an absorbing one. -/
+theorem swap_wall :
+    Stochastic swap2 ∧ (∀ a, ¬ Absorbing swap2 a) ∧
+    (∀ i, avg swap2 (fun _ => (1 : ℝ)) i = 1) ∧ (fun _ : Fin 2 => (1 : ℝ)) 0 ≠ 0 := by
+  refine ⟨⟨?_, ?_⟩, ?_, ?_, ?_⟩
+  · intro i j
+    fin_cases i <;> fin_cases j <;> norm_num [swap2]
+  · intro i
+    fin_cases i <;> norm_num [swap2, Fin.sum_univ_succ]
+  · intro a
+    fin_cases a <;> norm_num [Absorbing, swap2]
+  · intro i
+    fin_cases i <;> norm_num [avg, swap2, Fin.sum_univ_succ]
+  · norm_num
+
+/-- The three-state chain of `MarkovConserved` (`SymmetryLadderD.gambler`) conserves
+`(0, 1/2, 1)` on average: the first part of `harmonic_not_constant_along_steps`. -/
+theorem position_conserved : ∀ i, avg gambler position i = position i :=
+  SymmetryLadderD.harmonic_not_constant_along_steps.1
+
+/-- **Witness.** In the three-state chain with `f = (0, 1/2, 1)`, `m = 0`, `M = 1`: the spread
+at the middle is `1/4`, the gap there is `1/4`, and after one step `P V = 0` at every state;
+the last also as the case of `avg_spread`. -/
+theorem gambler_witness :
+    spread 0 1 position 1 = 1 / 4 ∧ gap gambler position 1 = 1 / 4 ∧
+    (∀ i, avg gambler (spread 0 1 position) i = 0) := by
+  refine ⟨?_, ?_, ?_⟩
+  · norm_num [spread, position]
+  · norm_num [gap, gambler, position, Fin.sum_univ_succ]
+  · intro i
+    rw [avg_spread gambler_stochastic.rows position_conserved 0 1 i]
+    fin_cases i <;> norm_num [spread, gap, gambler, position, Fin.sum_univ_succ]
+
+end SymmetryLadderG
+
+#print axioms SymmetryLadderG.avg_spread
+#print axioms SymmetryLadderG.telescope
+#print axioms SymmetryLadderG.telescope_le
+#print axioms SymmetryLadderG.eq_zero_of_absorbing
+#print axioms SymmetryLadderG.eq_of_agree_absorbing
+#print axioms SymmetryLadderG.gap_absorbing
+#print axioms SymmetryLadderG.swap_wall
+#print axioms SymmetryLadderG.gambler_witness
+#print axioms SymmetryLadderG.square_fixed_iff_gap_zero
+#print axioms SymmetryLadderG.gap_zero_iff_const_along
+#print axioms SymmetryLadderG.conserved_and_square_iff_by_gap

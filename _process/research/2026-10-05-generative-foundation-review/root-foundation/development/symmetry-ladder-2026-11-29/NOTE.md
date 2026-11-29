@@ -1,10 +1,10 @@
 # Symmetry, scale and storage beside the kernel
 
-*AI-written draft for Ren's read, 29 November 2026. Board row SY. Nothing here is landed. About 13 minutes of reading. One reader on another model read this page against the Lean and made 12 findings (2 wrong, the rest overstatements, unmarked readings and missing weaknesses), all applied; the reader has not read the corrected form.*
+*AI-written draft for Ren's read, 29 November 2026. Board row SY. Nothing here is landed. About 17 minutes of reading. One reader on another model read this page against the Lean and made 12 findings (2 wrong, the rest overstatements, unmarked readings and missing weaknesses), all applied; the reader has not read the corrected form. The section on the third part was added later; a second reader on another model read it against the Lean and made 12 findings (3 wrong, the rest overstatements, an unmarked reading and missing weaknesses), all applied; that reader has not read the corrected form either.*
 
 ## The short answer
 
-You asked whether the theory misses pieces from group theory, quantum physics and frontier physics, and whether they fit together. It did miss them. The round's Lean adds them beside the kernel without contradiction, and several are tied to it by proof term: the kernel's `Closed`, its dissipative component and the landed Donsker–Varadhan duality each meet the new laws in a theorem. That one pairing between what may move and what is read gives them all is a reading, not shown. The new laws shortened no existing proof in the one test run, so they belong beside the kernel, not inside it.
+You asked whether the theory misses pieces from group theory, quantum physics and frontier physics, and whether they fit together. It did miss them. The round's Lean adds them beside the kernel without contradiction, and several are tied to it by proof term: the kernel's `Closed`, its dissipative component and the landed Donsker–Varadhan duality each meet the new laws in a theorem. That one pairing between what may move and what is read gives them all is a reading, not shown. The new laws shortened no existing proof in the one test run, so they belong beside the kernel, not inside it. A third part asked what the square of a conserved reading tells, and its three proposed theorems held: for a trace-preserving Kraus channel, a reading is fixed with its square exactly where it commutes with every Kraus operator; for a chain, a reading conserved on average spends its spread by exactly its square gap; and at an idempotent scale (a `k` whose `k`-fold step, taken twice, lands where it lands once), what that step fixes is what returns. They are now in the joined tree.
 
 ## What was found
 
@@ -93,6 +93,29 @@ The storage laws hold over any `OrderedScale`, with associativity and commutativ
 
 **Stage 5. One pairing over the reals: passed in a narrower form than promised.** The test was that `dv_gap_eq_kl` follows from a general lemma about `Kept` and `Unseen`. It does not: the exact identity is where the premises come from. What holds is finding 6: under one definition of conjugate, `Kept`/`Unseen` and the Donsker–Varadhan pair are both conjugate pairs, and the general law doing work in both is uniqueness of the conjugate. So the general pairing earns a small module, `ConjugatePairing`, not a claim that the two cores share one root in any stronger sense.
 
+## The third part: what the square of a conserved reading tells
+
+You asked whether the understanding could be pushed further. Three theorems were proposed, each with a way to fail, and all three held. On the chain side one sum of squares now carries both the second part's theorem and lane G: the expected squared change of a reading over one step, which is what the square of a reading conserved on average gains. In the joined tree lane G uses `MarkovConserved`'s own `avg` and `Stochastic`, its square gap is by definition the sum in `MarkovConserved`'s `spread_eq_zero` (`gap_zero_by_markov`), and the second part's statement is proved again through it: for a reading conserved on average, its square is conserved exactly where the gap is zero at every state (`square_fixed_iff_gap_zero`, from `avg_sq_of_conserved`); with nonnegative entries the gap is zero exactly where the reading is constant along steps (`gap_zero_iff_const_along`); together they give `conserved_and_square_iff`'s statement (`conserved_and_square_iff_by_gap`). The original keeps its direct proof. *Reading.* The same sum seems to be behind F as well; no theorem yet shows that F's commutator sum at the classical channel is G's gap.
+
+**F. For a trace-preserving Kraus channel, commuting with every Kraus operator is what a reading fixed with its square means.** For a trace-preserving Kraus channel and every matrix `A`, with no invariant state assumed, the dual map fixes both `A` and `AᴴA` exactly where `A` commutes with every Kraus operator (`fixed_and_square_iff_commute`). Commuting, or commuting up to phases of modulus one, gives covariance (`covariant_of_commute`, `covariant_of_phase`). Walls: amplitude damping is covariant under `Z`, and `Z` does not commute with one of its Kraus operators (`ampDamp_covariant_not_commuting`); a three-state channel fixes `diag(0, 1/2, 1)` and not its square (`wall_fixed_not_square`). So commuting gives both covariance and conservation on average, neither of those gives commuting, and covariance does not give conservation (amplitude damping). Whether conservation on average gives covariance is not stated. The second part's finite-chain statement is proved again, as the commutative case, by a proof term that calls the quantum law (`conserved_and_square_iff_by_kraus`); the original keeps its direct proof. This is close to Choi's multiplicative domain (cited from memory, not looked up). Not proved: anything in continuous time. In [`KrausConserved.lean`](joined/symmetry-ladder/KrausConserved.lean.txt).
+
+**G. A reading conserved on average spends its spread by exactly its square gap.** For every matrix whose rows sum to one, every reading `f` conserved on average and any constants `m`, `M`, the spread `V = (M - f)(f - m)` falls in expectation over one step by exactly the square gap `∑ⱼ P i j (f j - f i)²` (`avg_spread`). The gaps over `n` steps add up to what the spread has fallen (`telescope`), and with nonnegative entries and `m ≤ f ≤ M` to at most `V` (`telescope_le`). For a finite transition matrix (nonnegative entries, rows summing to one) in which every state reaches an absorbing state by positive-probability steps, a reading conserved on average is fixed by its values at the absorbing states (`eq_zero_of_absorbing`, `eq_of_agree_absorbing`). Wall: the two-state swap has no absorbing state, so the constant `1` is conserved, vanishes at every absorbing state and is not zero (`swap_wall`). Not proved: that `V` equals the total of all future gaps, which needs a limit; closed classes of more than one state. In [`OpennessStorage.lean`](joined/symmetry-ladder/OpennessStorage.lean.txt).
+
+**H. At an idempotent scale, what that step fixes is what returns, and there the law can be undone.** At an idempotent scale `k` of a determined law `T` (a `k ≥ 1` whose `k`-fold step, taken twice, lands where it lands once), the core is what `k` steps fix. A configuration is in the core exactly where it returns in `Recurrence`'s own sense (`inCore_iff_returns`); so the core does not depend on which idempotent scale is chosen, which follows and is not stated as its own theorem. On the core nothing merges, by calls of `Recurrence`'s laws (`core_erased_eq`, which needs only `k ≥ 1` with the core read at `k`). The powers of `T` on the core are an invertible `MapFamily`, so reach among core configurations returns (`coreFamily_invertible`, `core_reach_returns`). Where a list holds every configuration, every configuration reaches a returning one (`reaches_returning_of_list`); a configuration none of whose iterates returns has an orbit no list holds (`orbit_unlisted_of_never_returns`). No choice or double negation is used. Wall: under the merge, `b` is outside the core and does not return (`merge3_b_not_returns`). Not proved: any group object; "a cyclic group" is a reading. In [`RecurrentCore.lean`](joined/overlay/Becoming/RecurrentCore.lean.txt).
+
+*Reading.* In a closed finite system, what the step at an idempotent scale keeps is what returns, and what returns is where the law erases nothing (no two returning configurations are erased together), and there the law is invertible: that is where symmetric laws of the kind physics states can hold. Persistence that never returns needs a space no list holds, and there the theory's own subject, becoming without return, begins. For a chain, the readings conserved on average are fixed at the absorbing states, so they say which lock a run ends in, and the square gap is the rate at which that openness is spent.
+
+**Still open.**
+
+- A quantum counterpart of the core: the part of a channel on which it acts invertibly.
+- The limit that would make the spread the total of future gaps.
+- Closed classes of more than one state.
+- A group object.
+- What replaces the returning core in an open system.
+- That F's commutator sum at the classical channel is G's gap.
+- Whether conservation on average gives covariance: no channel is given that fixes `A` and is not covariant under `X ↦ A X Aᴴ`, and no law that it is.
+- That a run is absorbed (with probability one) is not stated; the lock reading rests on it.
+
 ## Where the three subjects sit
 
 *All of this section is a reading.*
@@ -110,16 +133,21 @@ The storage laws hold over any `OrderedScale`, with associativity and commutativ
 - **The reflection pairing is commutation again.** `GeneratorPairing.noether` is still its own premise, and `commutingMaps` already had a proved exchange.
 - **The symmetry in `Cycle3` is the law itself**, which every law has. Amplitude damping is the only witness with a symmetry other than the dynamics.
 - **Witnesses are single.** Amplitude damping is checked at one damping value. The two-state flow is one chain.
-- **Scale is time only.** Coarser steps are `k` steps of one determined law read as one; coarse-graining the configurations is not covered, and an idempotent scale needs a finite list of configurations.
+- **Scale is time only.** Coarser steps are `k` steps of one determined law read as one; coarse-graining the configurations is not covered. A finite list of configurations supplies an idempotent scale (`idempotent_scale_of_list`); it is sufficient, not necessary, and no other source of one is given.
 - **The Ramp wall is thin.** The ramp has no closed course but the empty one, so "no cycle gains" holds trivially there; whether it gives a storage on a finite space is not stated.
 - **The Markov theorem is one-step and discrete.** It has no commutation form, so its tie to Baez and Fong is a reading.
 - **The existence of a storage is proved on the Mathlib side only.** Only the course bound and the cycle bound are linked to the core; nonnegativity stays a separate condition.
 - **The Mermin–Peres result is about one line.** `row_not_edges` says nothing about the whole square, and no theorem says which of the potential law and `Gluing`'s parity law contains the other.
 - **The mapping to physics is a reading.** No theorem says a physical system meets a rung's premise.
+- **The third part's corrected telling is unread.** One reader read it against the Lean before these corrections; none has read it since.
+- **The third part stops short in three places.** Lane F has no quantum counterpart of the core. Lane G stops before the limit and covers absorbing states only, not closed classes of more than one state. Lane H states `MapFamily` and `Invertible` only, so the group is a reading; it assumes an idempotent scale, which a finite list of configurations supplies (`idempotent_scale_of_list`); no other source of one is given.
+- **`avg_spread` is algebra.** It is the one-step identity `P f² = f² + gap` (`avg_sq_of_conserved`) with the constants `m`, `M` added; the constants do no work, and `V` is nonnegative only under `m ≤ f ≤ M`, which only `telescope_le` assumes.
+- **`coreFamily_invertible` is periodicity restated.** It is the core's `k`-periodicity written as a `MapFamily`, and `core_reach_returns` follows from the same period. The content of lane H is `inCore_iff_returns`, with the existence of an idempotent scale on listed spaces.
+- **The sum of squares is one definition, not yet one lemma.** Lane G first restated `MarkovConserved`'s `avg`, `Stochastic` and three-state chain; in the joined tree it imports them, and the second part's statement is proved again through G's gap. But `MarkovConserved` was not edited, so the expansion of the sum is still proved twice (inside `spread_eq_zero` and as G's `gap_eq`), and the F side is not joined to it.
 
 ## What waits
 
-Nothing is landed. The sources are to go to a payload branch, unregistered. Registration, the core run and the records wait until the kernel work of board rows RA and KJ is in, and are told to the coordinator first. By the stage 1 result, `fibreConsistent_of_symmetry` and `entails_iff_within_kernel` are to stay in a record or leaf module and not move into `Kernel/*`. `SymmetryLadder.Course` is now a definition equal to `WeightedCourses.Course` rather than its own inductive, by choice; nothing in the joined tree used the old constructors. The copied core oleans used for the Mathlib-side runs are tied to one build directory and must be refreshed if the core changes.
+Nothing is landed. The sources are to go to a payload branch, unregistered. Registration, the core run and the records wait until the kernel work of board rows RA and KJ is in, and are told to the coordinator first. By the stage 1 result, `fibreConsistent_of_symmetry` and `entails_iff_within_kernel` are to stay in a record or leaf module and not move into `Kernel/*`. `SymmetryLadder.Course` is now a definition equal to `WeightedCourses.Course` rather than its own inductive, by choice; nothing in the joined tree used the old constructors. The copied core oleans used for the Mathlib-side runs are tied to one build directory and must be refreshed if the core changes. The third part's three files are now in the `joined/` tree (the lane folders are untouched); its corrected telling waits for a reader before it goes to the payload branch. `KrausConserved` imports `GeneratorExchange` and `MarkovConserved`, `OpennessStorage` now imports `MarkovConserved`, and `RecurrentCore` sits beside the four core modules in `joined/overlay`.
 
 ## How it was checked
 
@@ -138,6 +166,22 @@ Mathlib side, seven files:
 ```
 
 Each exited 0 with an empty log: `ConjugateDV` 7 theorems, `GeneratorExchange` 14, `MarkovConserved` 4, `StorageExists` 12, `TwoStateFlow` 14, `ReflectionPairing` 1 and one definition, `RealStorage` 7. The axiom report (`joined/axioms/AxiomReport.log`) shows only `propext`, `Classical.choice` and `Quot.sound` for the linking theorems, and no axioms for `kept_unseen_kept` and `Conserving.same_net`. It covers the new links and those two, not every Mathlib-side theorem. Nine Lean runs in all. No core run, render or gate was run.
+
+Third part, in the joined tree. Core, five modules:
+
+```bash
+cd /Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming && /Users/ren/theories/tmp/round-a-1129/leanq.sh env BECOMING_JOBS=1 python3 -B scratch_build.py /Users/ren/theories/tmp/symmetry-ladder-2026-11-29/joined/overlay Becoming.ConjugatePairing Becoming.WeightedCourses Becoming.SymmetryLadder Becoming.CoarserSteps Becoming.RecurrentCore
+```
+
+It reports `unclean: []` and `with_axioms: {}` for all five, with the four counts above and `RecurrentCore` 22 theorems (26 declarations) (`joined/core-build-2.log`). The build reported every module reused (`ran: []`); each of the five files is identical to one built before, `RecurrentCore` in lane H's overlay.
+
+Mathlib side, two files, then the axioms of `KrausConserved`:
+
+```bash
+/Users/ren/theories/tmp/symmetry-ladder-2026-11-29/joined/run-mathlib.sh KrausConserved OpennessStorage
+```
+
+Both exited 0 with no warning or error. `KrausConserved` 22 theorems; `OpennessStorage` 23 theorems (lane G's 20, less its copy of `gambler_stochastic`, plus the four of the join). `OpennessStorage` prints only `propext`, `Classical.choice` and `Quot.sound` for its eight main theorems and the three join theorems; `joined/axioms/KrausAxioms.lean`, run the same way with `joined/oleanpath` first in `LEAN_PATH`, prints the same three for `KrausConserved`'s eight main theorems. Four Lean runs in all. One reader on another model read the third part against the Lean and made 12 findings (3 wrong, the rest overstatements, an unmarked reading and missing weaknesses), all applied; the reader has not read the corrected form.
 
 ## What the first reader corrected
 

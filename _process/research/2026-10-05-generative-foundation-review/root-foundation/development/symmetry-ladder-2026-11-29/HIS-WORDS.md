@@ -17,3 +17,11 @@ Third message, after reading the first draft:
 Fourth message, sent while the work was starting:
 
 > Fable token is actually quite low, so please spot teams of Opus agents to do all the work. You just make sure the direction is right.
+
+Fifth message, in a fork of the session, after the second part's report:
+
+> this is a fork session - let's dive into the outcomes - can we push understanding further along this frontier - or have we reached the end?
+
+Sixth message, to the three theorems proposed in answer:
+
+> Yes, start them
