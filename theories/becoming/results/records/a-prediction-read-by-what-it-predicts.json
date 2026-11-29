@@ -218,7 +218,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Diagonal.lean",
       "role": "integration",
-      "sha256": "1b44667ff247ad5d9cbbf784c65276e760247acadac0ba2936218322faf3125a"
+      "sha256": "c48d3d04e0a99df8d7f1a5755afe9ff9f556b38bf4dec9129cedd891f8c94efe"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Learning.lean",

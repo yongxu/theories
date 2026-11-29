@@ -308,7 +308,7 @@
     {
       "path": "experiments/hard-unknowns/test_evaluative_independence_tampers.py",
       "role": "provenance",
-      "sha256": "af51bfd56824613d2a3ba8c283704f89953de8f476db2aa9057e6b5568d8bc86"
+      "sha256": "2289e7963f36c63e702f76a7f30bede6606c2d1f81fed832baba4fb169621d4e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
@@ -319,7 +319,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
-      "sha256": "af9b3a79d3b3335f6bf706543d235dfef95c5647a1a862544b4ec6881376c45e",
+      "sha256": "a152b766f8035c4cce7050a1477561b6a0719e489a3b6fbdf22830b7508e9342",
       "declarations": []
     }
   ],

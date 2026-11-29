@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:49:14+00:00",
+  "reviewed_at_utc": "2026-11-29T01:14:52+00:00",
   "statement": {
     "en": "Coordinated handoffs preserve entity floors under compatible wiring and affordable actions. W3 carries three harm blocks through a stochastic step and a quantum readout. Its affordable summaries decode the open-future queries on the quotient."
   },
@@ -236,7 +236,7 @@
     "en": "Formalizes how bounded adaptive systems with open entity/state carriers widen concern via anti-aliasing and conservative non-inflation ConcernPullback handoffs, preserve minority safety via harm-aware Moore scale condensation inside a unique viability cone, cross continuous assortment/synergy/discount phase thresholds with family-specific 1/8 leakage sharpness, and encounter non-commuting monitoring harm and entangled Bell irreducibility in L3 while honoring not_entails."
   },
   "validation_scope": {
-    "en": "Record dated 28 Nov 2026. Dual-audited by Claude Opus & Codex Astra (01a22232-b602-7842-9eb5-12a5f2e2146f, 3 rounds, 0 P0, all P1s closed); Lean v4.30.0-rc2 check_concern_emergence.py --with-tampers passed (20261128T152717.524756Z: 139 thms / 323 decls / 1,431 env, 66 L1 0-authored-axiom thms, 5/5+14/14 controls, 24/24 localized tampers, 20/20 Rule 9, fail-closed core) & concern-emergence-lab v1.1.1 (9201..9240, 1,360 eps, 19/19 -O tests, CE1-CE3 SUPPORTED, CE4-CE6 DEFEATED_*_WALL)."
+    "en": "The source-bound ConcernEmergence receipt 20261129T005550.390775Z covers 7 modules, 179 theorems and 390 declarations, including 72 L1 theorems with zero authored axioms. The optimized suite passed 6 module controls, 17 probe controls, 32 localized mutations and 36 proof-body joins. The separate held-out lab used 1,360 episodes on 240 tapes with 19 tests. The Rule 2 experiments cover their registered regimes."
   },
   "next_delta": {
     "en": "A human cold read can test whether the finite W3 bridge and its independent Bell and finite-plant witnesses are clear. The continuous neural representation experiment is deferred to Ren’s later run."
@@ -331,7 +331,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/test_concern_emergence_tampers.py",
       "detail": {
-        "en": "24 ALL-diagnostic-localized negative semantic tamper witnesses (T1–T24, 0 foreign/unlocated errors per tamper run) paired with 5/5 module + 14/14 appended positive controls (incl. standalone independence countermodels CM1 for embed_inj and CM2 for entity_reserve_le) and 20/20 proof-body Rule 9 checks."
+        "en": "CM1 constructs an aliasing handoff when entity injectivity is removed. CM2 constructs a reserve relabeling once the projected reserve bound is dropped. The 32 mutations separately check the declarations and their consumers, including the W3 decoder projection."
       }
     },
     {
@@ -346,19 +346,19 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
       "role": "statement",
       "declarations": [],
-      "sha256": "18e233b3a49d2ee04b7f10cef82efec375f1b7f0c1fd9f1657380fd894ca684b"
+      "sha256": "1b1d29f6cd0ea070ba40e9274c82d24f610925693060ad3f6cf643f0a191b387"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md",
       "role": "review",
       "declarations": [],
-      "sha256": "eaa5b60c4aa26441c861faedccad5fe3c20eff3f1ca989e47f34461fd6469dcb"
+      "sha256": "02905ee5a6263eff10630b4231f87253028cb0350d6dba87021b90e1ce1704b6"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "dc037d593d3eb2a609ab6e5fae02e3bb19798e3f050385b4cebf2d36fbd9d8aa"
+      "sha256": "00dc74a1f5523d7d9b93a3c60c5503b203a8114f3d57b865a80d0a5cc0ad3a4e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/Core.lean",
@@ -411,7 +411,7 @@
         "ConcernEmergence.ScaleConcern.outcome_lifts_agree_on_singletons",
         "ConcernEmergence.ScaleConcern.mixed_high_separates_outcome_lifts"
       ],
-      "sha256": "e2051a78bad3365ebf492e188ae072b255134435b91b44ea5032c49f6bff6ddd"
+      "sha256": "96f877863bf3e410c9dca3b50d06d865c58b631132cac453ff55add52b9026fc"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ContinuousPhase.lean",
@@ -445,7 +445,7 @@
         "ConcernEmergence.ContinuousPhase.replicatorODE_local_exists",
         "ConcernEmergence.ContinuousPhase.assortmentODE_drift"
       ],
-      "sha256": "53f7d77bd463f97711f8bd57e514ea8ed63cb68c98298197e5f520df94c293b5"
+      "sha256": "c8f102a7f65885f92027c358ce62bd7b7652727e415b06c9669f779e23a9b864"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/QuantumConcern.lean",
@@ -485,19 +485,19 @@
         "ConcernEmergence.PeriodicTable.w3_merge_ff_ft_breaks_trace",
         "ConcernEmergence.PeriodicTable.w3_tower_unused_mass"
       ],
-      "sha256": "51dc2327b10bb4de0156eb1beef3a4aecd68d36986c307dbb742bb40f33f7b1e"
+      "sha256": "17a9baf331957ded8427c1aff6ab23622494b9708ebf0fad73aa31c2f3a12b90"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "14d6c7eae2d087051783fbf789d440ac42237e305f82639063440d2becdb0d7b"
+      "sha256": "cc76c1c322825a93c1e4bc022bcb247ad4dc0de7da874dd9d71e09cd412d2c49"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/test_concern_emergence_tampers.py",
       "role": "provenance",
       "declarations": [],
-      "sha256": "34cf9fb97b68b1ec49898a5e26fa02c9d9497d8f0e466c7c792bf7408758eb6f"
+      "sha256": "5e9de2ae82bf0eb83e4ffe838ae4984bec492e0cedd1358224eab44a6663f3a5"
     },
     {
       "path": "experiments/concern-emergence-lab/RESULTS.md",
@@ -517,7 +517,7 @@
         "ConcernEmergence.CompositionalOpen.quadratic_handoff_certifies_kernel",
         "ConcernEmergence.CompositionalOpen.asynchronous_boundary_step"
       ],
-      "sha256": "9b408122a89308f6da2ba386af79b0032b023af8695b71408ef6c61432e6d27c"
+      "sha256": "6c0a942ce36e8d75a46e4e50e06aa0718df226f856fdfec3f4c29ac078484b25"
     }
   ],
   "proof_bindings": [

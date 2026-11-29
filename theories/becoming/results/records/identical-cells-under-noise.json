@@ -399,7 +399,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/cells-under-noise-verification.json",
       "role": "receipt",
-      "sha256": "ee17fdf76a47270ce31ad0b39c477c9d83769052c45a316bbaa3eba30c080dbe",
+      "sha256": "2d753c175a4bae1cf14d91105891b7cab494d77e9bd034b6479b9cda58ef4931",
       "declarations": []
     }
   ],

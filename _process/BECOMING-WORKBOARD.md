@@ -35,12 +35,12 @@ Target as set from 11 to 20 October 2026 (what the work is now is said in [AGENT
 
 ## Open claims
 
-**Lean elegant completion L4** (Codex, AI-written, 29 November 2026). On `codex/lean-elegant-local-20261129`, join the L1 dual-core row, L2 handoffs, flows and quantum readouts, and L3 downward folds to the current library. Preserve the source branches and Wave 3 evidence contract. Refresh the source-bound receipts and bilingual reader map, with local landing after W3-MIG.
-
 The table holds open claims. Landed/closed October rows are in [the history file](history/workboard/BECOMING-WORKBOARD-2026-10-11_to_2026-10-17.md); full November 2026 cell logs (prior to Phase 0 compaction) and landed `L0`–`L4` rows stand verbatim in [the November 2026 archive](history/workboard/2026-11.md).
 
 | Item | Owner | State | Workspace | Needs → feeds |
 |---|---|---|---|---|
+| Lean dual-core completion L1–L4 | Codex, 29 Nov (AI-written) | Verified local source payload for the second coordinated train. | `codex/lean-elegant-local-20261129` | [Handoffs, measured flows, broadcasting and the W3 readout](LEAN-ELEGANT-L2-RESULT.md). |
+| Foundation charter clarification | Codex, 29 Nov (AI-written) | Included with the L4 receipts from `31b50d7a2`. | `codex/foundation-charter-scope-20261129` | [Empirical repairs and reviewed L0/L1 mathematical revisions](FOUNDATION-FREEZE-v1.md). |
 | Six-dimension review and integration | Codex coordinator, 29 Nov | The local mathematical, empirical and bilingual reader work landed. The milestone remains open after two independent model verdicts of REVISE. Independent human transfer has yet to be observed. | `codex/coordination-nine-20261129` | [Review decisions, model sessions and evidence](reviews/2026-11-29/COORDINATION.md). Coordinate the remaining Lean integration and evidence follow-up. |
 | **AJ: alignment of the joint selection** ([plan](research/2026-10-05-generative-foundation-review/root-foundation/development/aj-joint-selection/PLAN.md)). | Claude session (AJ, 24 Oct; inactive) | Landed MA2, MA3, AJ2, AJ4 dossier, LA1–LA3, MA4, MA4b; LA4 wait. Full log in [Nov archive](history/workboard/2026-11.md). | `_process/research/.../aj-joint-selection/` | → 07, T3, T7 |
 | **LA4: drain beyond reward under gradient training** ([design](../experiments/drain-beyond-the-reward/DESIGN.md)). | Claude session (LA4, 30 Oct; inactive) | Formal part + Stage A landed (`3dc87cf88`); Stage B held under Rule 7. Full log in [Nov archive](history/workboard/2026-11.md). | `experiments/drain-beyond-the-reward/` | → T3, 08 |

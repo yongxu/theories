@@ -194,7 +194,7 @@
     {
       "path": "experiments/hard-unknowns/test_seam_loop_tampers.py",
       "role": "integration",
-      "sha256": "856996bb5bda813a65396828378f7dd9d1a0f089b124f1f56e5e1029a06a5b74"
+      "sha256": "09c09da6b9422beebc20577b80b70846759c97ca2c65a68d96d249bf7664f15c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

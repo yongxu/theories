@@ -203,7 +203,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md",
       "role": "statement",
       "declarations": [],
-      "sha256": "2bae003d06dc3f4a5fa4d2e8298f37f98d18258495ca102856ca6527b1dc8e15"
+      "sha256": "be1c72fafecc359b9115dfe1909fdc291ea8f840e1eebf34f5836a5f7fefb294"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility.lean",
@@ -286,7 +286,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "6e6067fe707754252d9999831c699e49f71a661e5b83c7156e3955b8359c5263"
+      "sha256": "b0ccf219e813c560afcaf48b197ebda9b7e70f8f3b6302615ec68243987b6170"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",

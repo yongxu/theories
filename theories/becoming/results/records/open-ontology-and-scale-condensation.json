@@ -265,13 +265,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
       "role": "statement",
       "declarations": [],
-      "sha256": "0e9dc5bb56cbbd35e91f8ff5f61f7bf6839c6df33d083e2931eaaa63949b1025"
+      "sha256": "e0d89c4c915387fd0d0311bd52d0556c9cf866cd7ed675a7f8e30147eef74387"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/PAPER-ATTACK.md",
       "role": "review",
       "declarations": [],
-      "sha256": "a0e8d3767e736a12288a8944417ac2ebe5c8c03eea9a59cf6b72f2de41a7ded0"
+      "sha256": "f2b3dcbef4811b10b98ee432450c66a93ddc95c43fa334e151c9c8e81976d497"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology.lean",
@@ -387,7 +387,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "685a164c1f926429394f9496491bc52121e16467d8859406b73fa7b4b2923dee"
+      "sha256": "6efda8cf7f336a13473a4a551b406182cbf171e0dc613f4f061a51aab229b343"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/test_open_ontology_tampers.py",
