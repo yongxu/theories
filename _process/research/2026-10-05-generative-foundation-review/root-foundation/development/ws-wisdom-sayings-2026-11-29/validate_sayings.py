@@ -251,7 +251,7 @@ def record_ids(root):
     return {f[:-5] for f in os.listdir(d) if f.endswith('.json')}
 
 
-def check_links(rows, reg, said, recs, rep):
+def check_links(rows, reg, said, recs, rep, elsewhere=None):
     for where, d in rows:
         if not isinstance(d, dict):
             rep.err(where, 'a link is a JSON object')
@@ -260,7 +260,10 @@ def check_links(rows, reg, said, recs, rep):
         if not s:
             rep.err(where, 'missing saying')
         elif s not in said:
-            rep.err(where, f'saying {s} not found among this folder\'s sayings')
+            if elsewhere and s in elsewhere:
+                rep.warn(where, 'cites a saying held in another folder (resolved there)')
+            else:
+                rep.warn(where, 'saying not found in this folder or any other searched (owed, or a typo)')
         rel = d.get('relation')
         if rel not in reg['relations']:
             rep.err(where, f'relation {rel!r} not in {reg["relations"]}')
@@ -312,6 +315,8 @@ def main():
     ap.add_argument('--registry', default=os.path.join(HERE, 'registry.json'))
     ap.add_argument('--repo', default=None)
     ap.add_argument('--quiet', action='store_true')
+    ap.add_argument('--with', dest='others', action='append', default=None,
+                    help='other folders whose sayings links may cite (repeatable); default: the folder\'s sibling folders')
     a = ap.parse_args()
     reg = json.load(open(a.registry, encoding='utf-8'))
     root = a.repo or repo_root(a.folder)
@@ -319,7 +324,21 @@ def main():
     rows = {k: [r for f in files_of(a.folder, k) for r in read_jsonl(f, rep)] for k in ('sayings', 'links', 'terms')}
     said = check_sayings(rows['sayings'], reg, root, rep)
     recs = record_ids(root)
-    check_links(rows['links'], reg, said, recs, rep)
+    folder = os.path.abspath(a.folder)
+    others = a.others if a.others is not None else [os.path.join(os.path.dirname(folder), x) for x in sorted(os.listdir(os.path.dirname(folder)))
+                                                     if os.path.isdir(os.path.join(os.path.dirname(folder), x))]
+    elsewhere = {}
+    for o in others:
+        if os.path.abspath(o) == folder:
+            continue
+        for f in files_of(o, 'sayings'):
+            for w2, d2 in read_jsonl(f, Report()):
+                if isinstance(d2, dict) and isinstance(d2.get('id'), str):
+                    elsewhere.setdefault(d2['id'], w2)
+    for sid, w0 in said.items():
+        if sid in elsewhere:
+            rep.err(w0, f'saying {sid} is also held at {elsewhere[sid]}: cite it from one folder, do not copy it')
+    check_links(rows['links'], reg, said, recs, rep, elsewhere)
     check_terms(rows['terms'], reg, recs, rep)
     langs = collections.Counter(d.get('lang') for _, d in rows['sayings'] if isinstance(d, dict))
     systems = collections.Counter(str(d.get('system', '')).split('/')[0] for _, d in rows['sayings'] if isinstance(d, dict))

@@ -924,6 +924,14 @@
    "scripts": [
     "Latn"
    ]
+  },
+  "pka": {
+   "name": "Ardhamāgadhī Prākrit",
+   "scripts": [
+    "Deva",
+    "Latn",
+    "Brah"
+   ]
   }
  },
  "scripts": {
