@@ -1048,9 +1048,13 @@ alternatives the map `r` lumps together exactly where it is read off the map: th
 of some alternative the map gives that entry. -/
 theorem through_iff_reads {r : K → V} {p : K → Prop} :
     Training.Through (fun i i' => r i = r i') p ↔ ∃ q : V → Prop, ∀ i, p i ↔ q (r i) :=
-  ⟨fun through => ⟨fun v => ∃ j, r j = v ∧ p j, fun i =>
-      ⟨fun holds => ⟨i, rfl, holds⟩, fun ⟨j, tie, holds⟩ => (through j i tie).mp holds⟩⟩,
-   fun ⟨q, reads⟩ i i' tie => (reads i).trans ((iff_of_eq (congrArg q tie)).trans (reads i').symm)⟩
+  ⟨fun through =>
+     match (Becoming.Kernel.Modal.exactSummary_iff_fibers (fun (_ : Unit) => p) r).mpr
+         (fun i i' tie _ => through i i' tie) with
+     | ⟨decode, exact⟩ => ⟨decode (), fun i => (exact () i).symm⟩,
+   fun ⟨q, reads⟩ i i' tie =>
+     (Becoming.Kernel.Modal.exactSummary_iff_fibers (fun (_ : Unit) => p) r).mp
+       ⟨fun _ => q, fun _ j => (reads j).symm⟩ i i' tie ()⟩
 
 /-- **Some selection through a map selects what matters exactly where the map reads it.** A
 selection through `r` selecting exactly the alternatives satisfying `p` exists exactly where `p`

@@ -1,5 +1,6 @@
 import Becoming.Decidedness
 import Becoming.PredicateIteration
+import Becoming.Kernel.FiniteCounting
 
 /-!
 # Refinement: a chain of equivalences stops within its classes
@@ -49,29 +50,18 @@ theorem DistinctUnder.mono {R R' : X → X → Prop} (within : ∀ x y, R' x y �
 
 /-- Under a symmetric relation, two members of a list pairwise apart that it joins are one. -/
 theorem DistinctUnder.unique {R : X → X → Prop} (symm : ∀ {x y}, R x y → R y x) :
-    ∀ {s : List X} {x y : X}, DistinctUnder R s → x ∈ s → y ∈ s → R x y → x = y
-  | [], _, _, _, mem, _, _ => nomatch mem
-  | _ :: _, x, y, ⟨head, tail⟩, mem, mem', related =>
-    match mem_cons_cases mem, mem_cons_cases mem' with
-    | .inl here, .inl here' => here.trans here'.symm
-    | .inl here, .inr later' =>
-      absurd (Eq.subst (motive := fun w => R w y) here related) (head y later')
-    | .inr later, .inl here' =>
-      absurd (Eq.subst (motive := fun w => R w x) here' (symm related)) (head x later)
-    | .inr later, .inr later' => DistinctUnder.unique symm tail later later' related
+    ∀ {s : List X} {x y : X}, DistinctUnder R s → x ∈ s → y ∈ s → R x y → x = y :=
+  fun apart mx my related =>
+    Kernel.FiniteCounting.eq_of_rel_of_distinctUnder symm apart _ _ mx my related
 
 /-- **Members pairwise apart are no more than the list holding them**, wherever the relation
 joins each member to itself. -/
 theorem DistinctUnder.length_le {R : X → X → Prop} (refl : ∀ x, R x x) :
-    ∀ {s l : List X}, DistinctUnder R s → (∀ x, x ∈ s → x ∈ l) → s.length ≤ l.length
-  | [], _, _, _ => Nat.zero_le _
-  | x :: s, _, ⟨head, tail⟩, within => match remove_mem (within x (.head s)) with
-    | ⟨l', shorter, rest⟩ =>
-      have inner : ∀ y, y ∈ s → y ∈ l' := fun y mem => match rest y (within y (.tail x mem)) with
-        | .inl same => absurd (Eq.subst (motive := fun w => R x w) same.symm (refl x)) (head y mem)
-        | .inr kept => kept
-      Eq.subst (motive := fun n => s.length + 1 ≤ n) shorter
-        (Nat.succ_le_succ (DistinctUnder.length_le refl tail inner))
+    ∀ {s l : List X}, DistinctUnder R s → (∀ x, x ∈ s → x ∈ l) → s.length ≤ l.length :=
+  fun apart within => Nat.ge_of_not_lt fun short =>
+    Kernel.FiniteCounting.no_injective_into_shorter_list
+      (Kernel.FiniteCounting.distinct_of_distinctUnder refl apart) id within
+      (fun _ _ _ _ same => same) short
 
 /-- **The decisions of finitely many propositions are together refuted by nothing.** -/
 theorem not_not_within {P : X → Prop} (each : ∀ x, ¬ ¬ P x) :

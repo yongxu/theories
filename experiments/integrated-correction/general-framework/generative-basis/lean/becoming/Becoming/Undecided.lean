@@ -1,5 +1,6 @@
 import Becoming.Diagonal
 import Becoming.Labelled
+import Becoming.Kernel.Enriched
 
 /-!
 # The third value and revision
@@ -398,25 +399,12 @@ theorem settles_within (l : List X) (c : Nat → X → Bool) {Steady : Nat → P
     (next : ∀ k, Steady k → Steady (k + 1))
     (step : ∀ k, Steady k ∨ ∃ x, x ∈ l ∧ c k x = false ∧ c (k + 1) x = true) :
     Steady l.length :=
-  have climb : ∀ k, (∃ j, j ≤ k ∧ Steady j) ∨ k ≤ marked (c k) l := fun k => by
-    induction k with
-    | zero => exact .inr (Nat.zero_le _)
-    | succ k ih =>
-      cases ih with
-      | inl found =>
-        let ⟨j, le, steady⟩ := found
-        exact .inl ⟨j, Nat.le_succ_of_le le, steady⟩
-      | inr count =>
-        cases step k with
-        | inl steady => exact .inl ⟨k, Nat.le_succ k, steady⟩
-        | inr rises =>
-          exact .inr (Nat.le_trans (Nat.succ_le_succ count) (marked_rises (up k) rises))
-  match climb l.length with
-  | .inl ⟨_, le, steady⟩ => kept_from next steady le
-  | .inr count => match step l.length with
-    | .inl steady => steady
-    | .inr rises => absurd (Nat.le_trans (Nat.succ_le_succ count)
-        (Nat.le_trans (marked_rises (up _) rises) (marked_le _ l))) (Nat.not_succ_le_self _)
+  match Kernel.Enriched.BoundedRankChain.stabilizes
+      (⟨fun k => marked (c k) l, fun k => marked_mono (up k), fun k => marked_le (c k) l⟩ :
+        Kernel.Enriched.BoundedRankChain l.length) with
+  | ⟨k, le, same⟩ => match step k with
+    | .inl steady => kept_from next steady le
+    | .inr rises => absurd (Nat.le_trans (marked_rises (up k) rises) (Nat.le_of_eq same.symm)) (Nat.not_succ_le_self _)
 
 end Counting
 
