@@ -3110,6 +3110,16 @@
       "region": "knowing",
       "base": "periphery",
       "note": "ConcernEmergence (#26): 66 L1 0-authored-axiom thms for anti-aliasing/anti-relabel ConcernPullback, harm-aware Moore condensation & dom4 uniqueness, L2 replicator/bistable/discount phase transitions & 1/8 leakage sharpness, native L3 QuantumConcernStage, zero-free-parameter CoupledThreeLayerCoreLaw, and 4-dim firewall"
+    },
+    "a-selection-read-from-its-share-closed-over-its-reserve": {
+      "region": "map",
+      "base": "general",
+      "note": "LockedReserve: a selection whose rule is read from its own share, closed over the reserve it draws on; a floor kept under two tests at one course, and the kernel left by a stated step while the late reading favours"
+    },
+    "a-network-of-dissipative-parts-is-one-part": {
+      "region": "map",
+      "base": "general",
+      "note": "Kernel.DissipativeOpen: a network of dissipative nodes pooled into one dissipative component under Interchange, with the kernel pair, two Stock trace laws and the Willems real laws as calls"
     }
   },
   "modules": {

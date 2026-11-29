@@ -1,0 +1,234 @@
+# Six joins in the Lean (board row KJ, 29 November 2026)
+
+Six places where the map said a thing twice, or said a law without the law it rests on, were made into joins in the core package `Becoming`:
+
+1. **A cyclic network is one dissipative component.** Per-node paired inequalities sum to the same inequality for the pool, so a network is itself a `DiscreteDissipative` component and the kernel's single-component laws apply to it.
+2. **The viability kernel's one-step law is the kernel's greatest fixed point, and listed iteration computes it.** `Viability.kernel_step_iff` is now `Kernel.Modal.gfp_fixed`; `Iteration.iter_iff_gfp` identifies listed iteration of a monotone step with `Gfp`.
+3. **The twin definitions are the kernel's.** Four `Viability` structures and the `Diagonal` unfolding block are the kernel's own constants under their old names.
+4. **An N-level vertical law.** A chain of lax simulations of any depth has its accumulated boundary and excursion slack in closed form, in per-link data, and one kernel transfer through the chain.
+5. **Coupled lax composition is closed.** The product of two open lax simulations over one substrate is again one, so the binary small-gain theorem is one closing law applied once, and N parts over one substrate close under one summed condition.
+6. **The lock as a plant.** A selection whose rule is read from its share, closed over the reserve it draws on, carries a contract under two tests at one course, leaves its kernel by a stated step while the late reading favours and the reserve is not yet low, and has no contract without its reserve inside.
+
+Joins 1 to 3 were built in one lane (the kernel lane), 4 to 6 in one lane each (tower, coupled, lock). The material this note rests on sits beside it, copied byte for byte: the six frozen briefs (`BRIEF-*.txt`), the design data with its two attacks per item and the freeze decisions ([design-data.json.txt](design-data.json.txt)), the build reports, the readers' findings and the fixes ([build-data.json.txt](build-data.json.txt)), the registration report ([register-data.json.txt](register-data.json.txt)) and what is owed outside the Lean ([OWED-NON-LEAN-EDITS.txt](OWED-NON-LEAN-EDITS.txt)).
+
+## How the joins were made
+
+- **Designed.** Each item was designed against the sources: what it advances, its definitions and statements, which old theorems become calls, an instance, the modules it reruns, its axiom risks, and the tests by which it would gain nothing. Each design ended in a verdict (build now, or build reduced).
+- **Attacked twice.** Two attacks read each design against the definitions, one for what it gains, one for whether it is provable as worded. All twelve recommended building with changes. None was compiled.
+- **Frozen.** Each brief records the decision, the changes taken from the attacks, the acceptance facts and the attacks not accepted, with reasons. All six were frozen as reduced builds.
+- **Built and read.** Each lane built its brief in an overlay tree with the scratch builder (every axiom report empty). A second reader then read the built Lean against the brief and the definitions and recomputed the instances by hand and by read-only simulation. Each correction was then applied, or declined with a reason (`fix` in the build data). The six new modules were registered in the root module and the checker (`CORE` 459, closure 480).
+- **Checked.** One core run on the joint tree with row RA's parallel round: [`becoming-verification.json`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json), status `passed`, utc `20261129T114252.395821Z`, 482 modules, every declaration's axiom report empty. The print of the uses between proofs ([`proof-uses/`](../../../../../../theories/becoming/results/atlas/proof-uses/)) is regenerated from that run. The two edited periphery files (`WillemsDissipative`, `PartialObsSynthesis`) elaborate with the checker's Lean and Mathlib pin, with the standard three axioms; their package receipts are not part of the core run.
+
+**Withdrawn at design, and why.**
+
+- The rewiring of `Flow.BalancesOn.over` onto the network law (join 1): a relocation. The same recursion already stands in L1 (`total_add`, `total_le`); no L1 theorem would have used a step, a storage or neutrality. The count of theorems resting on it went with it.
+- `Network.sublevel_closed` and `Network.sublevel_viability` (join 1): one-line relabelings of `neutral_pair_invariant` and `neutral_pair_gfp_viability`.
+- The reroute of `Viability.kernel_iff_certificate` (join 2): it deleted nothing. `Certificate.kernel` and `kernel_certificate` stay on the grammar's largest-closed-region law.
+- `natGainTube` and its two theorems (join 3): at its radius the gain is `0` on the whole band and the step constant, and its contrast named no tube.
+- The `Frame` tier of the twins (join 3): held for a run that already reruns `Frame`.
+- `lax_kernel_of_chain_bounds` (join 4), and any claim that `tower_kernel_transfer` is a case of the chain law.
+- `OpenSubLaxSim.hide` (join 5): no non-void two-substrate instance was frozen, and the claim that it supplies `MasterSpine`'s `simA` was dropped.
+- A two-sided "kept exactly when" for the lock (join 6): a band around the majority crossing remains, where the outcome is not a function of the window test. The `poolTurns` gate was inert and went; `alike_kernel_iff` used disjoint premises in its two directions and went.
+
+## (1) A cyclic network is one dissipative component
+
+```text
+Result(s): no migrated record yet; canonical source Becoming/Kernel/DissipativeOpen.lean
+Delta: Network.pooled (by OrderedScale.sum_paired_le, over any ordered scale with Interchange)
+  makes a list of nodes, each with a paired inequality s' + supply <= s + draw, one
+  DiscreteDissipative component. coupledPair's dissipativity is its two-node case
+  (coupledPair_le); weightedCoupledPair is coupledPair at rescaled nodes; three hand-written
+  interchange proofs go. Stock.trace_balance and trace_falls are cases of
+  DiscreteDissipative.trace_paired_le (through Balanced.toKernel, FallsBy.toKernel). In the
+  periphery, OperationalSpace.Willems.realScale is a kernel OrderedScale and five of Willems'
+  real laws are kernel calls. Instance: ring_network_witness, a three-node ring with weights
+  1, 2, 4. Amounts.network_sublevel_closed applies Network.neutral_of_links and
+  neutral_pair_invariant at every Amounts carrier.
+Supplied premises: Interchange of the scale; the per-node paired inequality; Network.ofFamily
+  takes one universe for every node type.
+Evidence: core receipt 20261129T114252.395821Z (Kernel/DissipativeOpen, Stock), empty axiom
+  reports; WillemsDissipative elaborates with the checker's Lean and Mathlib pin, axioms the
+  standard three; its package receipt is outside the core run.
+Boundary: no statement shows a network of pooled networks (the docstring's "networks nest" was
+  withdrawn). Two kernel trace recursions coexist (storage_trace_le by cancellation,
+  trace_paired_le by interchange); neither is a case of the other. Amounts.network_sublevel_closed
+  has no caller and no instance at a concrete carrier, and the Amounts bridges' only caller is
+  that theorem. Willems.realScale against OperationalSpace.realOrderedScale is a twin left open.
+Integration: no record changed in this lane; the kernel page's sentences on what calls what
+  are owed.
+```
+
+**What the reader found.** The core joins are real (`kernel_step_iff`, `coupledPair`, the two `Stock` trace laws, `weighted_cyclic` calling the pair theorem); no hypothesis states its own conclusion. "Networks nest" said more than any statement, and the `Amounts` bridges had no caller; the first was withdrawn and the second given one theorem, which itself has no caller. The cyclic brief's frozen line on `toKernelScale` was superseded by join 3's deletion of it, by sequence rather than by violation.
+
+## (2) The viability kernel as a greatest fixed point
+
+```text
+Result(s): kept-at-the-length-of-a-list (held_iff_iter); market-protected-continuation names
+  kernel_step_iff; no record changed in this lane
+Delta: Viability.kernel_iff_gfp is new; Viability.kernel_step_iff is kernel_iff_gfp with
+  Kernel.Modal.gfp_fixed, its trace split deleted (it has ten periphery callers);
+  ScaleTube.certifies_kernel goes through kernel_iff_gfp. Iteration.iter_iff_gfp (CommonResponse):
+  listed iteration of a monotone step whose values lie in the start computes Kernel.Modal.Gfp of
+  that step; its reason is iter_largest, no Gfp theorem is used. held_iff_iter is
+  gfp_guardBoxOp_iff_within_closure composed with iter_iff_gfp. In the periphery,
+  PartialObs.winningBelief_iff_predicateIteration is a call of iter_iff_gfp through the new
+  mem_winningBelief_iff_gfp.
+Supplied premises: a monotone step; values within the listed start.
+Evidence: core receipt 20261129T114252.395821Z (Viability, CommonResponse), empty axiom reports;
+  PartialObsSynthesis elaborates with the checker's Lean and Mathlib pin (one proof line changed,
+  axioms the standard three); its package receipt is outside the core run.
+Boundary: iter_iff_gfp has no instance or contrast of its own in the core; its instances
+  (GuardHorizon G1 to G4) are row RA's. «所闭之承最大» (CommonResponse) has no proof-term caller
+  afterwards, and the certificate fact is still proved twice.
+Integration: none in this lane; the atlas "how" texts of held_iff_iter and kernel_iff_iter
+  (composition, not mutual containment) and a home for iter_iff_gfp are owed.
+```
+
+**What the reader found.** `held_iff_iter` is transitivity through `Gfp`, not a wrapper. The law lands with one in-core use and no instance; a counterexample on its start premise (`inside`) exists only in a throwaway driver, not as landed evidence.
+
+## (3) The twin definitions are the kernel's
+
+```text
+Result(s): none (hygiene, not a new claim)
+Delta: Viability.OrderedScale, natOrderedScale, QuasiDist and ScaleTube are abbrevs of the
+  kernel's structures; Viability.iterMap is Kernel.Enriched.iterMap; Diagonal.Unfolds, Moves,
+  gap and unfolding are the kernel's. Five declarations are deleted (toKernelScale,
+  toKernelQuasiDist, iterMap_eq_kernel_iterMap, toKernelScaleTube, Viability.ScaleTube.tubeSet).
+  Seven second proofs are gone (three iterMap laws, four of the unfolding block), and
+  dpi_scale_iter's two transports.
+Supplied premises: none new.
+Evidence: core receipt 20261129T114252.395821Z (Viability, Diagonal), empty axiom reports.
+Boundary: no theorem is more general and no downstream proof gains a kernel reason it lacked.
+  Twins left: Undecided.upto_length (row RA's file), the Frame tier and EvaluativeIndependence,
+  SlackDist against QuasiDist (their fields agree only by unfolding), and the two real scales of
+  OperationalSpace. ScaleTube.toViabilityInvariant, toViabilityCertificate and certifies_kernel
+  keep their source text but now elaborate with Kernel.Enriched.ScaleTube.tubeSet.
+Integration: none; the kernel page's sentences are owed.
+```
+
+**What the reader found.** "Eight second proofs" was wrong once `upto_length` was dropped: seven alias proofs went, and the transports separately. "Statement unchanged" holds for three theorems only by their source text, since they elaborate with a different constant.
+
+## (4) An N-level vertical law with stated accumulated slack
+
+```text
+Result(s): lax-multi-scale-viability (changed)
+Delta: LaxSim.chain composes links sim_step n from level n + 1 to level n along refinements
+  rho n, each finer link with an absorbing radius Delta_step n (Becoming/LaxChain.lean).
+  chain_eps: the composed boundary slack is the coarsest link's plus, for each finer link k + 1,
+  Delta_step k pushed through mu_0 o ... o mu_k; chain_eta: the composed excursion slack is the
+  coarsest link's plus, for each finer link k + 1, beta_{k+1}(Delta_step k) + eta_{k+1} pushed
+  through the same moduli; the gains are the coarsest link's. lax_kernel_of_chain_certificate:
+  a level-0 certificate and one radius D absorbing the accumulated boundary slack under the
+  coarsest gain give the kernel at level n + 1, hypotheses in per-link data only.
+  towerFlowSimPack_eps (= 0) and towerFlowSimPack_eta (the sum of the per-level uptake bounds)
+  read the closed forms off the stock tower. Instance (Becoming/LaxChainWitness.lean): a
+  push-and-damp tower with excursion slack a n at every link n and boundary slack a n at every
+  finer link n >= 1 (nonzero when the pushes are); the base link's boundary slack is 0, and its
+  push sits in its gain (r + a 0 + 1) / 2. Level n + 1 from the set point stays within the
+  certified margin for every radius meeting the absorption premise (kernel_of_absorbs), and
+  within (a 0 + 2E) + (a 0 + 2E) at every depth and push profile (kernel_sum); with every push 1 at set point 40, guard 10 is kept and guard 4
+  is not (ones_kernel, ones_reaches). Contrast, the third level's push raised to 4: every accepted
+  radius gives margin at least 22 (raised_accepted_margin); no radius meets the premise for
+  guard 10 (raised_no_radius); the fine process leaves guard 10 at step 31 (raised_leaves).
+Supplied premises: per-link lax simulations; adjacent epochs compatible; Lipschitz projections
+  with monotone moduli; an absorbing radius for each finer link; a level-0 certificate.
+Evidence: core receipt 20261129T114252.395821Z (Tower, MultiScaleTowerBridge, LaxChain,
+  LaxChainWitness), empty axiom reports.
+Boundary: sufficient, not necessary; not attained (certified 10 against 5 reached).
+  tower_kernel_transfer (depth-free margin) and WitnessTwoScale.viability_kernel (additive fine
+  link) are not cases. Contractive links only. Every instance built (towerFlowSimPack,
+  WitnessChain.tower) has identity moduli, so the composition of moduli is proved and not
+  exercised; the witness's refinements are the constant k -> 2k. No old
+  theorem became a call; the definitions towerSim, TowerSimPack and Tower.reads did.
+Integration: lax-multi-scale-viability gains the chain law, its instance and contrast, and
+  the two stock-tower read-offs; the chain's output (a LaxSim along readsAlong rho (n + 1))
+  meets lax_kernel_of_certificate's input.
+```
+
+**What the reader found.** The law is real: `chain_eps` and `chain_eta` are inductions over every depth, and the witness passes the law's own premise expressions unchanged, so its numbers are about the law. Corrections taken: the docstring's "nonzero slack at every link" said more than the definitions (the base link's boundary slack is `0`), and was reworded as above; "at least 22 for every accepted radius" followed from two theorems and is now one (`raised_accepted_margin`), with the failure of the law's own condition stated (`raised_no_radius`); an index slip in the module docstring was fixed; the identity moduli were stated as a limit instead of adding an instance with a non-identity modulus. With the third push at 2 or 3 the certified margins are 14 and 18 and the deviations reached 7 and 9, so guard 10 holds where the law cannot certify it (a simulation, not Lean). A single direct link would certify 6 against the chain's 10 (an argument, not built).
+
+## (5) Closure of coupled lax composition
+
+```text
+Result(s): polynomial-dynamic-interfaces-and-coupled-laxity (changed)
+Delta: closed_laxSim and closed_lax_kernel are one closing law for a single open component over
+  a substrate across strict strides (macro certificate, absorption alpha Delta + eps <= Delta,
+  margin at beta Delta + eta). OpenSubLaxSim.compose makes the product of two open lax
+  simulations over one substrate again one (draw moduli add; gains and eps take the max), with
+  no absorption, certificate or contract assumed. coupled_closed_laxSim and
+  coupled_closed_lax_kernel are the closing law applied to simA.compose simB; nine helpers
+  (iterStepGain and four lemmas, jointOneStepGain_mono, le_jointOneStepGain, closedTrace_proj,
+  coupled_excursion_bound) are retired. Becoming/OpenLaxComposition.lean: composeListSim (the fold
+  of compose), composeList_closed_absorb and composeList_closed_lax_kernel (N parts over one
+  substrate under one condition: max of the substrate gain at the summed draw moduli and the
+  part gains, plus the max slack, at most Delta); OpenSubLaxSim.SlackLe and
+  closed_lax_kernel_of_slackLe (a part replaced before the run by one with pointwise smaller
+  moduli keeps the kernel under the original certificate, radius and absorption);
+  ThreePartWitness.
+Supplied premises: SubstrateLaxSim and OpenSubLaxSim moduli; a macro certificate; parts indexed
+  by one type with common state types; for replacement, the same macro process, macro draw and
+  metric.
+Evidence: core receipt 20261129T114252.395821Z (PolyComposition, OpenLaxComposition), empty
+  axiom reports.
+Boundary: the three-part instance shows the N-part law applies, not that it is needed: a direct
+  interval box x in [194,198], u_i in [97,100] is inductive (exhaustive enumeration outside Lean)
+  and gives floor 194 against 188 from the law; floor_not_inductive_under_caps concerns only the
+  contracts' box u <= 121. pair_lax_kernel's absorption is tight (7 + 1 <= 8 at Delta = 8). Every
+  instance has block stride 1. Breadth over one substrate, not depth: no sealed cluster is a
+  component of an outer substrate. coupled_closed_laxSim keeps its declared type while its Epoch
+  fields are now nested and its beta is in iterMap form.
+Integration: polynomial-dynamic-interfaces-and-coupled-laxity's law on coupled closing is
+  rewritten and gains the N-part, replacement and witness laws; compose's output meets
+  closed_lax_kernel's input.
+```
+
+**What the reader found.** The core join is real: the binary theorem is compose-then-close, not a wrapper, and the closing law has three callers. Corrections taken: `third_part_contrast`'s third clause was called "the accumulated condition" though it fixes the slack at `1` and drops the part-gain term; it is now worded as the substrate-gain term with slack `1`, and `three_equal_parts_absorb_fails` states that the list law's two hypotheses cannot hold together for the built simulations (`partsSim 96`) of three parts of kind `(4, true)` at any radius `Δ ≤ 10` and any stride; the form for any simulations of those parts is not built. `coupledBlockGain` was named by the record and the docstring but used by no statement; an `rfl` example now checks it against `coupled_closed_laxSim`'s `α`, `ε` and `β`. The interval box was found by the reader and confirmed by enumeration; its Lean proof is not built. The design's simulation figure, that the triple's condition with the parts' own moduli holds at `Δ = 20` around `(176; 87)`, a floor of 156, is a simulation and not Lean.
+
+## (6) The lock as a plant
+
+```text
+Result(s): closed-capture and the records naming lock_outlives_loss (no record changed in this
+  lane); canonical sources Becoming/LockedReserve.lean, LockedReserveCases.lean,
+  SpineLockedReserve.lean
+Delta: a selection whose rule is read from its share, closed by OpenComposition's own hide over
+  the one reserve it draws on. The lock's own course drains the reserve (course_drains, through
+  ClosedCapture.beyond_carried); the share does not fall with no plant premise (course_share).
+  Kept: where the reserve is below the warning level at step T and the late reading disfavours
+  at step T + 1, the component carries an InterfaceContract admitting every outer observation
+  and alarm (reserveContract, reserve_kernel), with no premise on draws or drains. Leaves: where
+  the late reading still favours while the reserve is not yet low, the start is outside the
+  kernel (crossed_drains, crossed_leaves). The bare component without its reserve inside has no
+  contract admitting every input (no_contract_of_crossing). Composed beside any contract
+  (compose_reserve_kernel); the pooled and shaped readings with numbers (LockedReserveCases); the
+  three-pillar spine with this as a fourth pillar (spine_with_reserve_viable), warnMonitor still
+  assumed. lock_outlives_loss and Thinned.read_late_kept are now calls of rule-conditional
+  _while laws; locked_not_below calls turn_locked_above.
+Supplied premises: RuleCapture's lock premises in both directions; the two tests at one course;
+  the latch (once read, the loss stays read) is a premise of the model; obs_detects where
+  composed.
+Evidence: core receipt 20261129T114252.395821Z (RuleCapture, ClosedCapture, LockedReserve,
+  LockedReserveCases, SpineLockedReserve), empty axiom reports.
+Boundary: a sufficient condition and an obstruction, not an equivalence; between the two tests
+  nothing is stated. The drain is the component's own reserve. low is used at step T only.
+  turn_locked_above is an extraction of locked_not_below's closure reused by four proofs, not a
+  fold into a more general law. Each _while law has one instance where Accrues fails
+  (Beyond.closedFavoured_locked, Thinned.lateFavoured_kept). master_alignment_spine_viable is
+  unchanged and no hypothesis of it is discharged.
+Integration: none in this lane; the records' sentences on the lock are owed.
+```
+
+**What the reader found.** Nothing is void, and the numbers match an independent simulation. The kept half carried the drain premises without using them; they were removed, which makes the sufficiency law strictly more general and leaves the drain where it does its work, in the obstruction. The `_while` generalizations had no instance where the direction premise matters; two were added in which `Accrues` fails. `crossed_leaves`'s docstring claimed more than the statement (its proof uses the all-silent history; the input-uniform claim is `crossed_drains` under silence before `m`), and the "strictly favours" of the module docstring belongs to the instances only.
+
+## What remains open
+
+- Instances that make the unexercised parts do work: a chain with a non-identity modulus (join 4); a coupled instance with block stride at least 2, which needs a slower substrate and a new Lipschitz lemma family (join 5); an instance and a contrast of `Iteration.iter_iff_gfp` in the core (join 2, with row RA).
+- Depth in coupled composition: a cluster with its own hidden substrate as a component of an outer substrate (`OpenSubLaxSim.hide`, join 5).
+- An instance where no small interval box closes, so that the N-part law is needed (join 5).
+- The twins left (join 3) and the Frame tier.
+- Outside the Lean: package receipts on the Mathlib side, the records and atlas entries of joins 1, 2, 3 and 6, the kernel page's sentences on what calls what, and the render.
+
+## Lean and records
+
+- Lean: [`LaxChain.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxChain.lean), [`LaxChainWitness.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxChainWitness.lean), [`MultiScaleTowerBridge.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MultiScaleTowerBridge.lean), [`OpenLaxComposition.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenLaxComposition.lean), [`PolyComposition.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyComposition.lean), [`LockedReserve.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LockedReserve.lean), [`Kernel/DissipativeOpen.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean), [`Viability.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean), [`CommonResponse.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CommonResponse.lean).
+- Records changed: [lax-multi-scale-viability](../../../../../../theories/becoming/results/records/lax-multi-scale-viability.json), [polynomial-dynamic-interfaces-and-coupled-laxity](../../../../../../theories/becoming/results/records/polynomial-dynamic-interfaces-and-coupled-laxity.json).
+- Records named, not changed: [kept-at-the-length-of-a-list](../../../../../../theories/becoming/results/records/kept-at-the-length-of-a-list.json), [closed-capture](../../../../../../theories/becoming/results/records/closed-capture.json).

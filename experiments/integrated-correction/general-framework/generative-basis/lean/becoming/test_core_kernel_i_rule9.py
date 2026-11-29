@@ -46,7 +46,8 @@ AI-written (Wave 2 Stage 2B, 28 November 2026). Strictly `-O`-safe `unittest` su
      `Becoming.Viability.kernel_step_iff` -> `Becoming.Viability.kernel_iff_gfp` and
      `Becoming.Kernel.Modal.gfp_fixed`; `Becoming.Iteration.iter_iff_gfp` -> `Becoming.Iteration.iter_largest`;
      `Becoming.held_iff_iter` -> `Becoming.Iteration.iter_iff_gfp` and
-     `Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure`.
+     `Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure`;
+     `Becoming.GuardHorizon.OneMoveKeeps.iterates_at_length` -> `Becoming.Iteration.iter_iff_gfp`.
    - Networks: `Becoming.Kernel.DissipativeOpen.Network.pooled_le` -> `OrderedScale.sum_paired_le`;
      `coupledPair_le` -> `Network.pooled_le`; `weighted_cyclic_pair_dissipative_invariant` ->
      `cyclic_pair_dissipative_invariant`; `cyclic_pair_nonvacuous_witness` -> `Network.neutral_of_links`;
@@ -206,6 +207,7 @@ class TestCoreKernelIRule9(unittest.TestCase):
             "Becoming.PacedStock",
             "Becoming.ReadingSchedule",
             "Becoming.Stock",
+            "Becoming.GuardHorizon",
             "ScaleIrreducibility.Core",
         ]
         checks = [
@@ -293,6 +295,7 @@ class TestCoreKernelIRule9(unittest.TestCase):
             ("Becoming.Iteration.iter_iff_gfp", "Becoming.Iteration.iter_largest"),
             ("Becoming.held_iff_iter", "Becoming.Iteration.iter_iff_gfp"),
             ("Becoming.held_iff_iter", "Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure"),
+            ("Becoming.GuardHorizon.OneMoveKeeps.iterates_at_length", "Becoming.Iteration.iter_iff_gfp"),
         ])
         # Networks of dissipative components.
         checks.extend([
