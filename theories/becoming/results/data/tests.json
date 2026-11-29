@@ -986,6 +986,18 @@
       "quote": "The fitted prefix probe lost to always-fast compression in every held-out traversal.",
       "quote_path": "experiments/receipt-archive-deadline/README.md",
       "gloss": "One Mac traversed the same five held-out payloads five times. The compression-stage deadline was 3 ms plus 12 ms/MiB of input. Always-fast and the fitted probe both chose gzip level 1 on all 25 jobs. Always-fast saved 77,947,714 bytes on time with 4 misses. The fitted probe saved 36,979,131 with 17 misses. The simple paid probe also lost (54,321,666 bytes, 14 misses). Probe and decision costs and variation in execution time all enter the measured totals."
+    },
+    {
+      "id": "PL-P1",
+      "name": "Free mass on a real learner: do a tabular learner and a small MLP meet the premises of the free-mass theorems?",
+      "thesis": "",
+      "folder": "experiments/free-mass-recognition/README.md",
+      "frozen": "2026-11-29",
+      "run": "2026-11-29",
+      "outcome": "partly-passed",
+      "quote": "Run 1 is the pre-registered run. Its verdicts: predictions 1, 2, 3, 5 PASS; prediction 4 FAIL (at m = 8).",
+      "quote_path": "experiments/free-mass-recognition/RESULTS.md",
+      "gloss": "In the pre-registered run, sampled free mass matched its exact value, the Good–Turing identity held within noise, the tabular learner with independent coins erred on half the free mass, and the control was exact. Prediction 4 failed at m = 8: on seeds where the MLP interpolated and read through the lumping, it got unread lumps right more often than half the time. By the frozen reading this refutes the pre-registration's premise list (interpolates and factorises), not the theorem, which asks for a learner reading only the record with randomness independent of the labels. After the run, the MLP's initialisation was found to share one random stream with the labels; whether that caused the excursion is not established. A post-hoc run with the streams separated passed all five and is exploratory. In run 1 the MLP read through the lumping on 13.0–27.5% of seeds. Kept lesson: a pre-registration's premises are read off the Lean statement, not paraphrased."
     }
   ]
 }

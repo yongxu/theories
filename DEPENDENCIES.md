@@ -5,7 +5,7 @@
 
 [Home](README.md) · [中文](README.zh.md) · **Read** · [One page](theories/becoming/ONE-PAGE.md) · [The theory](theories/becoming/THE-THEORY-OF-BECOMING.md) · [Chapters](theories/becoming/chapters/README.md) · [Uses](theories/becoming/USES.md) · **Check** · [Tests](TESTS.md) · [Results](RESULTS.md) · [Proofs](MAP.md#check-the-proofs-yourself) · [Open questions](OPEN-QUESTIONS.md) · [Reviewers](theories/becoming/review/README.md) · **See** · [Atlas](theories/becoming/results/atlas/ATLAS.md) · [Graph](theories/becoming/results/THEORY-GRAPH.md) · [Connections](theories/becoming/results/atlas/CROSSWALK.md) · [How it grew](theories/LINEAGE.md) · [Glossary](GLOSSARY.md) · [Where everything is](MAP.md)
 
-622 registered results: 591 with a recorded Lean receipt (`recorded-checked`), 20 reviewed at their stated scope (`reviewed-scoped`), 3 open targets (`open`), 7 superseded (`superseded`) and 1 withdrawn (`withdrawn`). 1638 curated edges join 547 results to the results they draw on.
+628 registered results: 597 with a recorded Lean receipt (`recorded-checked`), 20 reviewed at their stated scope (`reviewed-scoped`), 3 open targets (`open`), 7 superseded (`superseded`) and 1 withdrawn (`withdrawn`). 1644 curated edges join 552 results to the results they draw on.
 
 Each line names a result and, after ←, the results it draws on. A plain edge means the result record reports that its proof uses the cited theorem (`formal-reuse`). The registry checks the interface fields and source citation. Checking reuse in the Lean proof is a separate step. Edges marked *interpretive* or *application* give the other kinds of connection. Each edge has a stable anchor `consumer--producer`. The edge's detail, the producer's output, the consumer's input, the retained conditions and the connection evidence are on the consumer's record page, whose "Used by" line lists the reverse edges. Curated edges retain their exact interpretation; file imports can be explored with `make research-find QUERY=GenerativeCore`, and an import is not itself a proof of scientific composition.
 
@@ -70,6 +70,7 @@ Each line names a result and, after ←, the results it draws on. A plain edge m
 - [bands-of-the-three-powers][] ← <a id="bands-of-the-three-powers--place-relations-in-context"></a>[place-relations-in-context][]
 - [basic-priority-step-by-step][] ← <a id="basic-priority-step-by-step--ranking-under-readings"></a>[ranking-under-readings][] · <a id="basic-priority-step-by-step--relation-level-law-of-easing"></a>[relation-level-law-of-easing][]
 - [basins-of-a-determined-law][] ← <a id="basins-of-a-determined-law--attraction-is-not-returning"></a>[attraction-is-not-returning][]
+- [batch-and-online-shattering][] ← <a id="batch-and-online-shattering--unread-mass-and-singletons"></a>[unread-mass-and-singletons][]
 - [becoming-context-coherence][] ← <a id="becoming-context-coherence--finite-trace-transport"></a>[finite-trace-transport][]
 - [becoming-dependence-dynamics][] ← <a id="becoming-dependence-dynamics--relational-renewal-classification"></a>[relational-renewal-classification][] · <a id="becoming-dependence-dynamics--becoming-renewal-reading"></a>[becoming-renewal-reading][]
 - [becoming-finite-horizon][] ← <a id="becoming-finite-horizon--becoming-renewal-reading"></a>[becoming-renewal-reading][] · <a id="becoming-finite-horizon--becoming-stepwise-reading"></a>[becoming-stepwise-reading][] · <a id="becoming-finite-horizon--relational-renewal-classification"></a>[relational-renewal-classification][]
@@ -327,6 +328,7 @@ Each line names a result and, after ←, the results it draws on. A plain edge m
 - [premises-read-off-the-exchange][] ← <a id="premises-read-off-the-exchange--imbalance-as-relatum"></a>[imbalance-as-relatum][] · <a id="premises-read-off-the-exchange--counterfactual-is-the-course"></a>[counterfactual-is-the-course][]
 - [premises-that-are-states-of-the-law][] ← <a id="premises-that-are-states-of-the-law--premises-read-off-the-exchange"></a>[premises-read-off-the-exchange][] · <a id="premises-that-are-states-of-the-law--counterfactual-is-the-course"></a>[counterfactual-is-the-course][] · <a id="premises-that-are-states-of-the-law--map-of-premises"></a>[map-of-premises][]
 - [presupposition-scopes][] ← <a id="presupposition-scopes--levels-of-closure"></a>[levels-of-closure][] · <a id="presupposition-scopes--feeding-closure"></a>[feeding-closure][] · <a id="presupposition-scopes--comparison-within-reach"></a>[comparison-within-reach][] · <a id="presupposition-scopes--continuation-condition-yields-living-significance"></a>[continuation-condition-yields-living-significance][] · <a id="presupposition-scopes--four-cases-of-a-part"></a>[four-cases-of-a-part][] · <a id="presupposition-scopes--significance-retained-within-margin"></a>[significance-retained-within-margin][] · <a id="presupposition-scopes--whole-and-regions-and-bounded-centers"></a>[whole-and-regions-and-bounded-centers][]
+- [private-draws-and-diagonal-regret][] ← <a id="private-draws-and-diagonal-regret--learning-by-refutation"></a>[learning-by-refutation][]
 - [process-and-frame-as-readings][] ← <a id="process-and-frame-as-readings--space-and-its-parts"></a>[space-and-its-parts][] · <a id="process-and-frame-as-readings--projection-carrying-a-law"></a>[projection-carrying-a-law][] · <a id="process-and-frame-as-readings--experiment-needs-return"></a>[experiment-needs-return][] · <a id="process-and-frame-as-readings--joint-difference-making"></a>[joint-difference-making][] · <a id="process-and-frame-as-readings--coming-and-ceasing-keep-pace"></a>[coming-and-ceasing-keep-pace][]
 - [processes-represented-both-ways][] ← <a id="processes-represented-both-ways--shared-laws-on-the-grammar"></a>[shared-laws-on-the-grammar][] · <a id="processes-represented-both-ways--the-world-represented-both-ways"></a>[the-world-represented-both-ways][] · <a id="processes-represented-both-ways--rules-that-change-themselves-in-the-grammar"></a>[rules-that-change-themselves-in-the-grammar][] · <a id="processes-represented-both-ways--process-and-frame-as-readings"></a>[process-and-frame-as-readings][] · <a id="processes-represented-both-ways--becoming-spine-instances"></a>[becoming-spine-instances][] · <a id="processes-represented-both-ways--candidate-theorems-of-the-corpus"></a>[candidate-theorems-of-the-corpus][] · <a id="processes-represented-both-ways--tests-fix-likeness-where-determined"></a>[tests-fix-likeness-where-determined][] · <a id="processes-represented-both-ways--experiment-needs-return"></a>[experiment-needs-return][] · <a id="processes-represented-both-ways--wen-in-the-grammar"></a>[wen-in-the-grammar][] · <a id="processes-represented-both-ways--recurrence-without-premise"></a>[recurrence-without-premise][] · <a id="processes-represented-both-ways--where-a-run-goes-on"></a>[where-a-run-goes-on][] · <a id="processes-represented-both-ways--levels-of-closure"></a>[levels-of-closure][] · <a id="processes-represented-both-ways--continuation-relative-to-a-class"></a>[continuation-relative-to-a-class][] · <a id="processes-represented-both-ways--generation-and-degeneration-at-two-grains"></a>[generation-and-degeneration-at-two-grains][] · <a id="processes-represented-both-ways--histories-fix-law-up-to-dead-ends"></a>[histories-fix-law-up-to-dead-ends][]
 - [projection-carrying-a-law][] ← <a id="projection-carrying-a-law--experiment-needs-return"></a>[experiment-needs-return][] · <a id="projection-carrying-a-law--joint-difference-making"></a>[joint-difference-making][] · <a id="projection-carrying-a-law--recurrence-without-premise"></a>[recurrence-without-premise][]
@@ -430,9 +432,11 @@ Each line names a result and, after ←, the results it draws on. A plain edge m
 - [succession-on-a-funded-carrier][] ← <a id="succession-on-a-funded-carrier--market-protected-continuation"></a>[market-protected-continuation][]
 - [sum-over-histories-exact][] ← <a id="sum-over-histories-exact--projection-carrying-a-law"></a>[projection-carrying-a-law][] *(interpretive)*
 - [sums-over-histories-by-support-horizon-and-order][] ← <a id="sums-over-histories-by-support-horizon-and-order--sum-over-histories-exact"></a>[sum-over-histories-exact][] · <a id="sums-over-histories-by-support-horizon-and-order--orders-as-a-sum-over-histories"></a>[orders-as-a-sum-over-histories][] · <a id="sums-over-histories-by-support-horizon-and-order--losses-of-the-sum-over-histories"></a>[losses-of-the-sum-over-histories][] *(interpretive)*
+- [support-and-posterior-concentration][] ← <a id="support-and-posterior-concentration--what-seeking-cannot-separate"></a>[what-seeking-cannot-separate][] · <a id="support-and-posterior-concentration--survival-under-independent-draws"></a>[survival-under-independent-draws][]
 - [support-from-the-supported][] ← <a id="support-from-the-supported--coming-and-ceasing-keep-pace"></a>[coming-and-ceasing-keep-pace][] · <a id="support-from-the-supported--more-needs-renewers"></a>[more-needs-renewers][] · <a id="support-from-the-supported--laws-of-one-step"></a>[laws-of-one-step][]
 - [support-passed-on][] ← <a id="support-passed-on--support-from-the-supported"></a>[support-from-the-supported][]
 - [supported-renewal-recovery][] ← <a id="supported-renewal-recovery--relational-renewal-classification"></a>[relational-renewal-classification][] *(application)*
+- [survival-under-independent-draws][] ← <a id="survival-under-independent-draws--learning-a-rule-by-narrowing"></a>[learning-a-rule-by-narrowing][]
 - [synonyms-and-coined-forms][] ← <a id="synonyms-and-coined-forms--a-code-formed-between-formations"></a>[a-code-formed-between-formations][]
 - [taking-what-most-hold][] ← <a id="taking-what-most-hold--a-code-formed-between-formations"></a>[a-code-formed-between-formations][]
 - [target-capture][] ← <a id="target-capture--evolution-on-descent"></a>[evolution-on-descent][] · <a id="target-capture--laws-of-one-step"></a>[laws-of-one-step][] · <a id="target-capture--recurrence-without-premise"></a>[recurrence-without-premise][]
@@ -486,6 +490,7 @@ Each line names a result and, after ←, the results it draws on. A plain edge m
 - [unified-drawdown-overdraw-and-aliasing][] ← <a id="unified-drawdown-overdraw-and-aliasing--open-interface-composition-and-replacement"></a>[open-interface-composition-and-replacement][] · <a id="unified-drawdown-overdraw-and-aliasing--paced-stock-and-cadence-margin-sandwich"></a>[paced-stock-and-cadence-margin-sandwich][] · <a id="unified-drawdown-overdraw-and-aliasing--unclamped-stock-flow-bridge"></a>[unclamped-stock-flow-bridge][] · <a id="unified-drawdown-overdraw-and-aliasing--free-energy-bound-in-counts"></a>[free-energy-bound-in-counts][]
 - [unity-of-readings][] ← <a id="unity-of-readings--claims-shown-in-context"></a>[claims-shown-in-context][] · <a id="unity-of-readings--process-and-frame-as-readings"></a>[process-and-frame-as-readings][] · <a id="unity-of-readings--premises-read-off-the-exchange"></a>[premises-read-off-the-exchange][] · <a id="unity-of-readings--continuation-condition-decomposition"></a>[continuation-condition-decomposition][]
 - [universal-process-kernel-and-periodic-table][] ← <a id="universal-process-kernel-and-periodic-table--six-seam-alignment-loop"></a>[six-seam-alignment-loop][] · <a id="universal-process-kernel-and-periodic-table--quantum-operator-layer-three-layer-architecture"></a>[quantum-operator-layer-three-layer-architecture][] · <a id="universal-process-kernel-and-periodic-table--observational-fidelity-and-multi-regime-error"></a>[observational-fidelity-and-multi-regime-error][]
+- [unread-mass-and-singletons][] ← <a id="unread-mass-and-singletons--generalization-through-lumping"></a>[generalization-through-lumping][]
 - [valuing-what-is-left-at-any-worth][] ← <a id="valuing-what-is-left-at-any-worth--valuing-what-is-left-at-the-horizon"></a>[valuing-what-is-left-at-the-horizon][] · <a id="valuing-what-is-left-at-any-worth--keeping-forgoes-the-renewal-at-the-need"></a>[keeping-forgoes-the-renewal-at-the-need][]
 - [valuing-what-is-left-at-the-horizon][] ← <a id="valuing-what-is-left-at-the-horizon--horizon-optima-hold-the-greatest-renewal"></a>[horizon-optima-hold-the-greatest-renewal][] · <a id="valuing-what-is-left-at-the-horizon--keeping-forgoes-the-renewal-at-the-need"></a>[keeping-forgoes-the-renewal-at-the-need][]
 - [webs-with-a-recent-giving][] ← <a id="webs-with-a-recent-giving--thresholds-beyond-a-band"></a>[thresholds-beyond-a-band][] · <a id="webs-with-a-recent-giving--rest-on-coupled-webs"></a>[rest-on-coupled-webs][]
@@ -619,6 +624,7 @@ Each line names a result and, after ←, the results it draws on. A plain edge m
 [bands-of-the-three-powers]: theories/becoming/results/records/bands-of-the-three-powers.md
 [basic-priority-step-by-step]: theories/becoming/results/records/basic-priority-step-by-step.md
 [basins-of-a-determined-law]: theories/becoming/results/records/basins-of-a-determined-law.md
+[batch-and-online-shattering]: theories/becoming/results/records/batch-and-online-shattering.md
 [becoming-context-coherence]: theories/becoming/results/records/becoming-context-coherence.md
 [becoming-dependence-dynamics]: theories/becoming/results/records/becoming-dependence-dynamics.md
 [becoming-finite-horizon]: theories/becoming/results/records/becoming-finite-horizon.md
@@ -903,6 +909,7 @@ Each line names a result and, after ←, the results it draws on. A plain edge m
 [premises-read-off-the-exchange]: theories/becoming/results/records/premises-read-off-the-exchange.md
 [premises-that-are-states-of-the-law]: theories/becoming/results/records/premises-that-are-states-of-the-law.md
 [presupposition-scopes]: theories/becoming/results/records/presupposition-scopes.md
+[private-draws-and-diagonal-regret]: theories/becoming/results/records/private-draws-and-diagonal-regret.md
 [process-and-frame-as-readings]: theories/becoming/results/records/process-and-frame-as-readings.md
 [processes-represented-both-ways]: theories/becoming/results/records/processes-represented-both-ways.md
 [projection-carrying-a-law]: theories/becoming/results/records/projection-carrying-a-law.md
@@ -1012,9 +1019,11 @@ Each line names a result and, after ←, the results it draws on. A plain edge m
 [succession-on-a-funded-carrier]: theories/becoming/results/records/succession-on-a-funded-carrier.md
 [sum-over-histories-exact]: theories/becoming/results/records/sum-over-histories-exact.md
 [sums-over-histories-by-support-horizon-and-order]: theories/becoming/results/records/sums-over-histories-by-support-horizon-and-order.md
+[support-and-posterior-concentration]: theories/becoming/results/records/support-and-posterior-concentration.md
 [support-from-the-supported]: theories/becoming/results/records/support-from-the-supported.md
 [support-passed-on]: theories/becoming/results/records/support-passed-on.md
 [supported-renewal-recovery]: theories/becoming/results/records/supported-renewal-recovery.md
+[survival-under-independent-draws]: theories/becoming/results/records/survival-under-independent-draws.md
 [synonyms-and-coined-forms]: theories/becoming/results/records/synonyms-and-coined-forms.md
 [taking-what-most-hold]: theories/becoming/results/records/taking-what-most-hold.md
 [target-capture]: theories/becoming/results/records/target-capture.md
@@ -1072,6 +1081,7 @@ Each line names a result and, after ←, the results it draws on. A plain edge m
 [unified-drawdown-overdraw-and-aliasing]: theories/becoming/results/records/unified-drawdown-overdraw-and-aliasing.md
 [unity-of-readings]: theories/becoming/results/records/unity-of-readings.md
 [universal-process-kernel-and-periodic-table]: theories/becoming/results/records/universal-process-kernel-and-periodic-table.md
+[unread-mass-and-singletons]: theories/becoming/results/records/unread-mass-and-singletons.md
 [valuing-what-is-left-at-any-worth]: theories/becoming/results/records/valuing-what-is-left-at-any-worth.md
 [valuing-what-is-left-at-the-horizon]: theories/becoming/results/records/valuing-what-is-left-at-the-horizon.md
 [versioned-request-completion]: theories/becoming/results/records/versioned-request-completion.md

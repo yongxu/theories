@@ -118,6 +118,7 @@ KERNEL = [
 # prelude alone. Compile order comes from the imports.
 CORE = ["Becoming.Grammar", "Becoming.GrammarReadings", "Becoming.GrammarMap", "Becoming.GrammarTesting", "Becoming.GrammarCandidates", "Becoming.MapInstances", "Becoming.MapRegions", "Becoming.Prelude", "Becoming.CoreHelpers", "Becoming.GrammarLaws", "Becoming.Kernel.Modal", "Becoming.Kernel.DissipativeOpen", "Becoming.Kernel.Enriched", "Becoming.Kernel.Diagonal", "Becoming.Kernel.FiniteCounting", "Becoming.GrammarConditionals", "Becoming.CommonResponse", "Becoming.GrammarTransport", "Becoming.ShownOrder", "Becoming.World", "Becoming.Witnesses", "Becoming.Frame", "Becoming.Laws", "Becoming.Labelled", "Becoming.Inquiry", "Becoming.Derivation", "Becoming.ClassifiedBeliefProcesses", "Becoming.MoveOutcomeProcesses", "Becoming.Recurrence", "Becoming.Diagonal", "Becoming.Context", "Becoming.ContextArrivalTraces", "Becoming.Quantum", "Becoming.Renewal", "Becoming.Dependence",
         "Becoming.Restoration", "Becoming.Horizon", "Becoming.Joint", "Becoming.Experiment", "Becoming.Mechanism", "Becoming.Unfolding", "Becoming.Irreversibility", "Becoming.LawAlongRun", "Becoming.Histories", "Becoming.Branching", "Becoming.Listing", "Becoming.Stuttering", "Becoming.Reordering", "Becoming.IdleRemoval", "Becoming.OrderNormal", "Becoming.OneStep", "Becoming.Weighted", "Becoming.Transmission", "Becoming.Succession", "Becoming.Attraction",
+        "Becoming.SurvivingDraws", "Becoming.UnseenOnAverage", "Becoming.FreeMass", "Becoming.SeekingOffSupport", "Becoming.VotedElimination",
         "Becoming.Substitution",
         "Becoming.Arising", "Becoming.Flow", "Becoming.Stock", "Becoming.Change", "Becoming.Population",
         "Becoming.Identity", "Becoming.Persistence", "Becoming.ContinuedClasses", "Becoming.WorldRepresentation", "Becoming.ProcessRepresentation", "Becoming.Wholes", "Becoming.Dissipation", "Becoming.Locality",
@@ -4214,6 +4215,13 @@ def module_index():
             path = root_path / fname
             name = ".".join(path.relative_to(HERE).with_suffix("").parts) if HERE in path.parents else path.stem
             index.setdefault(name, []).append(path)
+            if HERE not in path.parents:
+                for package in path.relative_to(LEAN_ROOT).parents:
+                    folder = LEAN_ROOT / package
+                    if package.name and folder.with_suffix(".lean").is_file():
+                        dotted = ".".join(path.relative_to(folder.parent).with_suffix("").parts)
+                        index.setdefault(dotted, []).append(path)
+                        break
     return index
 
 

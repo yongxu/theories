@@ -1,7 +1,7 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261128T235219.484476Z",
- "core_sources_sha256": "d50c77834c1d8be807f4908d71ebb5c1a2840fa824c74554d39da0f169d7d250",
+ "core_receipt": "20261129T174337.856905Z",
+ "core_sources_sha256": "6da1ad09e5db742421ae3c7b8285cdfea88b4c2afb2adadb8d9250d27c0fe60d",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
@@ -58,13 +58,13 @@
   ]
  },
  "counts": {
-  "laws": 4680,
+  "laws": 4695,
   "no_declarations": 9,
-  "outside": 502,
+  "outside": 508,
   "grammar": 1195,
   "balance, represented": 644,
   "anchor, not reached": 103,
-  "no shared law": 2227,
+  "no shared law": 2236,
   "vocabulary_only": 106,
   "closure": 671,
   "balance": 939,
@@ -6967,6 +6967,29 @@
     ],
     "grammar": true,
     "dependence": "grammar"
+   }
+  ],
+  "batch-and-online-shattering": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.FreeMass.shattering_wall"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.VotedElimination.cube_shatters",
+     "Becoming.VotedElimination.cube_tight",
+     "Becoming.VotedElimination.cube_shattering_wall",
+     "Becoming.VotedElimination.realizable_halving"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
    }
   ],
   "becoming-context-coherence": [
@@ -33208,6 +33231,36 @@
     "dependence": "no shared law"
    }
   ],
+  "linear-updates-preserve-orthogonal-scores": [
+   {
+    "law": 1,
+    "declarations": [
+     "ProbabilisticLearning.UpdatesKeepFree.trajectory_keeps_orthogonal",
+     "ProbabilisticLearning.UpdatesKeepFree.scalarSlope_keeps_orthogonal",
+     "ProbabilisticLearning.UpdatesKeepFree.heavyBall_keeps_orthogonal"
+    ],
+    "outside": [
+     "ProbabilisticLearning.UpdatesKeepFree.trajectory_keeps_orthogonal",
+     "ProbabilisticLearning.UpdatesKeepFree.scalarSlope_keeps_orthogonal",
+     "ProbabilisticLearning.UpdatesKeepFree.heavyBall_keeps_orthogonal"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "ProbabilisticLearning.UpdatesKeepFree.coupled_difference",
+     "ProbabilisticLearning.UpdatesKeepFree.coupled_query_gap",
+     "ProbabilisticLearning.UpdatesKeepFree.query_gap_upper",
+     "ProbabilisticLearning.UpdatesKeepFree.query_gap_attained"
+    ],
+    "outside": [
+     "ProbabilisticLearning.UpdatesKeepFree.coupled_difference",
+     "ProbabilisticLearning.UpdatesKeepFree.coupled_query_gap",
+     "ProbabilisticLearning.UpdatesKeepFree.query_gap_upper",
+     "ProbabilisticLearning.UpdatesKeepFree.query_gap_attained"
+    ]
+   }
+  ],
   "listing-once-is-decided-identity": [
    {
     "law": 1,
@@ -41976,6 +42029,34 @@
     ],
     "grammar": true,
     "dependence": "grammar"
+   }
+  ],
+  "private-draws-and-diagonal-regret": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.VotedElimination.two_constant_wall",
+     "ProbabilisticLearning.Hedge.diagonal_escape"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law",
+    "outside": [
+     "ProbabilisticLearning.Hedge.diagonal_escape"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "ProbabilisticLearning.Hedge.expected_regret_le",
+     "ProbabilisticLearning.Hedge.mixed_regret_le",
+     "ProbabilisticLearning.Hedge.mixed_regret_le_sqrt"
+    ],
+    "outside": [
+     "ProbabilisticLearning.Hedge.expected_regret_le",
+     "ProbabilisticLearning.Hedge.mixed_regret_le",
+     "ProbabilisticLearning.Hedge.mixed_regret_le_sqrt"
+    ]
    }
   ],
   "process-and-frame-as-readings": [
@@ -54333,6 +54414,43 @@
     "dependence": "no shared law"
    }
   ],
+  "support-and-posterior-concentration": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.SeekingOffSupport.seek_pos_iff_fits",
+     "Becoming.SeekingOffSupport.posterior_pos_iff_learn",
+     "Becoming.SeekingOffSupport.seek_on_support"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "ProbabilisticLearning.PosteriorConcentration.posterior_tail_le",
+     "ProbabilisticLearning.PosteriorConcentration.posterior_tail_tends_to_zero",
+     "ProbabilisticLearning.PosteriorConcentration.posterior_tied_odds"
+    ],
+    "outside": [
+     "ProbabilisticLearning.PosteriorConcentration.posterior_tail_le",
+     "ProbabilisticLearning.PosteriorConcentration.posterior_tail_tends_to_zero",
+     "ProbabilisticLearning.PosteriorConcentration.posterior_tied_odds"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "ProbabilisticLearning.PosteriorConcentration.labeledLaw_eq_iff",
+     "ProbabilisticLearning.PosteriorConcentration.posterior_bad_le"
+    ],
+    "outside": [
+     "ProbabilisticLearning.PosteriorConcentration.labeledLaw_eq_iff",
+     "ProbabilisticLearning.PosteriorConcentration.posterior_bad_le"
+    ]
+   }
+  ],
   "support-from-the-supported": [
    {
     "law": 1,
@@ -54605,6 +54723,40 @@
      "RenewalRecovery.unsupported_pulse_never_recovers",
      "RenewalRecovery.recovered_history_neither_global_class",
      "Becoming.SupportGated.pulse_restores"
+    ]
+   }
+  ],
+  "survival-under-independent-draws": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.SurvivingDraws.single_survives",
+     "Becoming.VotedElimination.survivors_first_moment"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.SurvivingDraws.output_bad_le",
+     "Becoming.SurvivingDraws.sample_certificate",
+     "Becoming.SurvivingDraws.output_exists"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "ProbabilisticLearning.Agnostic.uniform_error_le",
+     "ProbabilisticLearning.Agnostic.erm_excess_probability_le"
+    ],
+    "outside": [
+     "ProbabilisticLearning.Agnostic.uniform_error_le",
+     "ProbabilisticLearning.Agnostic.erm_excess_probability_le"
     ]
    }
   ],
@@ -62057,6 +62209,42 @@
      "OperationalSpace.Quantum.thirdMixture_qubit_noncommuting",
      "OperationalSpace.Quantum.l3_no_faithful_qubit_pair_broadcasting"
     ]
+   }
+  ],
+  "unread-mass-and-singletons": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.FreeMass.fit_error_le_free",
+     "Becoming.FreeMass.free_twin_error_eq",
+     "Becoming.FreeMass.worst_fit_expected",
+     "Becoming.FreeMass.expected_free_mass"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.FreeMass.good_turing"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.FreeMass.record_half",
+     "Becoming.FreeMass.fair_unread_error",
+     "Becoming.UnseenOnAverage.paired_misses",
+     "Becoming.UnseenOnAverage.fair_half",
+     "Becoming.UnseenOnAverage.independent_coins"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
    }
   ],
   "valuing-what-is-left-at-any-worth": [
@@ -73144,7 +73332,7 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.30.0-rc2",
-   "modules_sha256": "db43ee5c6838dae6d13cac41ae93720ea1d2aec4c41042f39e179801fccee397",
+   "modules_sha256": "869631ef31ac67b1cf3274f0d557b70726e4b50361b1388cd0000c270df98fe9",
    "check_sha256": "2774f8e65f4bc3a34f6816fb469eff2975e1ef96f19edd6ad58717e7c4c9472f",
    "ran": true
   },

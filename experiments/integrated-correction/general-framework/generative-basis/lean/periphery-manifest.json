@@ -368,6 +368,62 @@
       "receipt": "concern-emergence/concern-emergence-verification.json",
       "checker": "concern-emergence/check_concern_emergence.py",
       "record": "concern-emergence-and-open-ontology-phases"
+    },
+    {
+      "module": "ProbabilisticLearning.Agnostic",
+      "region": "knowing",
+      "layer": "L2-continuous",
+      "package": "BecomingMath",
+      "role": "core-math-extension",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "probabilistic-learning/ProbabilisticLearning/Agnostic.lean",
+      "receipt": "probabilistic-learning/agnostic-verification.json",
+      "checker": "probabilistic-learning/check_agnostic.py",
+      "record": "survival-under-independent-draws"
+    },
+    {
+      "module": "ProbabilisticLearning.UpdatesKeepFree",
+      "region": "significance",
+      "layer": "L2-continuous",
+      "package": "BecomingMath",
+      "role": "core-math-extension",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean",
+      "receipt": "probabilistic-learning/updates-keep-free-verification.json",
+      "checker": "probabilistic-learning/check_updates_keep_free.py",
+      "record": "linear-updates-preserve-orthogonal-scores"
+    },
+    {
+      "module": "ProbabilisticLearning.Hedge",
+      "region": "knowing",
+      "layer": "L2-continuous",
+      "package": "BecomingMath",
+      "role": "core-math-extension",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "probabilistic-learning/ProbabilisticLearning/Hedge.lean",
+      "receipt": "probabilistic-learning/hedge-verification.json",
+      "checker": "probabilistic-learning/check_hedge.py",
+      "record": "private-draws-and-diagonal-regret"
+    },
+    {
+      "module": "ProbabilisticLearning.PosteriorConcentration",
+      "region": "knowing",
+      "layer": "L2-continuous",
+      "package": "BecomingMath",
+      "role": "core-math-extension",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "probabilistic-learning/ProbabilisticLearning/PosteriorConcentration.lean",
+      "receipt": "probabilistic-learning/posterior-concentration-verification.json",
+      "checker": "probabilistic-learning/check_posterior_concentration.py",
+      "record": "support-and-posterior-concentration"
     }
   ]
 }

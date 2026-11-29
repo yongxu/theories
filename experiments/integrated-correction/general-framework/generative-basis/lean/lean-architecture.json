@@ -48,9 +48,9 @@
       "mathlib": false,
       "axiom_policy": "zero-axiom",
       "freeze_policy": "health-audited-refactorable",
-      "description": "Full 0-axiom Init-only discrete relational spine and instance/application ring (474 closure modules, 453 core).",
-      "closure_count": 474,
-      "core_count": 453
+      "description": "Full 0-axiom Init-only discrete relational spine and instance/application ring (479 closure modules, 458 core).",
+      "closure_count": 479,
+      "core_count": 458
     },
     "L0-universal": {
       "package": "BecomingUniversal",
@@ -78,12 +78,13 @@
         "SurvivalDistinguishability",
         "QuantitativeTransfer",
         "InterfaceBits",
-        "MovingFeatureCone"
+        "MovingFeatureCone",
+        "ProbabilisticLearning"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
       "freeze_policy": "additive-extension",
-      "description": "Core continuous, probabilistic, Krylov, transfer, and spectral extensions of the theory over Mathlib.",
+      "description": "Continuous, probabilistic, Krylov, transfer, spectral and learning extensions over Mathlib. ProbabilisticLearning has four submodules, each with a receipt, and an aggregate root.",
       "modules": [
         "AlignmentReals",
         "RegimeReals",
@@ -93,7 +94,11 @@
         "SurvivalDistinguishability",
         "QuantitativeTransfer",
         "InterfaceBits",
-        "MovingFeatureCone"
+        "MovingFeatureCone",
+        "ProbabilisticLearning.Agnostic",
+        "ProbabilisticLearning.UpdatesKeepFree",
+        "ProbabilisticLearning.Hedge",
+        "ProbabilisticLearning.PosteriorConcentration"
       ]
     },
     "L3-operator": {
