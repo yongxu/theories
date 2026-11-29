@@ -271,7 +271,7 @@ class OpeningTests(unittest.TestCase):
         root = views['README.md']
         self.assertTrue(root.startswith('# Wisdom\n'))
         self.assertLess(root.index('[Home]'), root.index('> Ongoing work.'))
-        screen, lead = 'A unified, machine-checked theory of how complex adaptive systems', "The map's laws are checked in Lean"
+        screen, lead = '**What this is.**', "The map's laws are checked in Lean"
         self.assertLess(root.index('> Ongoing work.'), root.index(screen))
         self.assertLess(root.index(screen), root.index('## Truth exists'))
         # the ways in stand between the screen and the rule above the opening
