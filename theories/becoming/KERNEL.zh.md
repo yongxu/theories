@@ -13,12 +13,12 @@
 | 部分或构造 | Lean 包／入口 | 模块数 | 声明 / 定理 | 公理配置 | 数学职能 |
 |---|---|---:|---:|---|---|
 | **结构规律**（Core Kernel I） | [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) | `5` 锚定文件（位于 `16` 模块 `L0-kernel` 层内） | `206` / `140` | **`0` 公理**（仅 `Init`） | 10 原子关系模态、耗散、富化度量、对角化与有限计数内核（`L0`/`L1`） |
-| **操作数学**（Core Kernel II） | [`OperationalSpace`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `12` | `449` / `293` | 标准 `3` 公理（`Classical.choice`、`Quot.sound`、`propext`） | 无矩阵基范空间、`θ ∈ (0, ∞]` Donsker–Varadhan、Willems 环路网络、`L2`/`L3` 姊妹模型与四象限周期表 |
+| **操作数学**（Core Kernel II） | [`OperationalSpace`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `13` | `450` / `294` | 标准 `3` 公理（`Classical.choice`、`Quot.sound`、`propext`） | 无矩阵基范空间、`θ ∈ (0, ∞]` Donsker–Varadhan、Willems 环路网络、`L2`/`L3` 姊妹模型与四象限周期表 |
 | **构造层 #25** | [`ConstructiveSynthesis`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean) | `11`（`7` 支柱、`3` 个连接模块、根模块） | `645` / `435` | 支柱 3：**`0` 公理** `[]`；其余：标准 `3` 公理 | 部分观测综合、APS 重复博弈、反思时钟与 `AG EF`、Ville、指数型越障概率上界、Wald–Chernoff 下界、非平稳 SGD |
-| **构造层 #21** | [GenerativeViability](../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json) | `8` | `639` / `331` | L1 手写证明 `[]` | 观测纤维内最坏支出与接口维持成本 |
+| **构造层 #21** | [GenerativeViability](../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json) | `8` | `637` / `329` | L1 手写证明 `[]` | 观测纤维内最坏支出与接口维持成本 |
 | **构造层 #22** | [ScaleIrreducibility](../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json) | `6` | `165` / `116` | L1 手写证明 `[]` | 精确摘要与有界误差解码 |
 | **构造层 #23** | [OpenOntology](../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json) | `6` | `339` / `176` | L1 手写证明 `[]` | 有类型的交接、凝聚与轨迹提升 |
-| **构造层 #26** | [ConcernEmergence](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json) | `7` | `390` / `179` | L1 手写证明 `[]` | 保留伤害差异的商与五个构造性包共用的周期表行 |
+| **构造层 #26** | [ConcernEmergence](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json) | `7` | `389` / `178` | L1 手写证明 `[]` | 保留伤害差异的商与五个构造性包共用的周期表行 |
 
 ---
 
@@ -89,9 +89,9 @@
 - **两个相互耦合的部分（`PolyComposition.coupled_closed_lax_kernel`）。** 给定基底以及两个取用它的组件各自的松弛模拟（采样步长有界）、耦合粗过程的证书、合成增益的小增益吸收条件 `α Δ + ε ≤ Δ`，以及底线余裕，即得耦合闭环系统的存续核。[记录（英文）](results/records/polynomial-dynamic-interfaces-and-coupled-laxity.md)
 - **升级（`epochChain_viability_kernel`）。** 只要第一个时期有证书和余裕，无论经过多少次由闸门把关的升级，系统都守住第一个时期的底线和当前时期的守卫。升级可以更换状态空间、接口、传感器和包络；每道闸门要求新时期有证书、底线不降，并在当前储备下留有余裕；基底规律保持不变。[记录（英文）](results/records/open-ended-epoch-handoff.md)
 
-另有两项定律推广了上述结果。沿一族细化、由任意多个收缩型松弛环节组成的链，其累积的边界余裕与偏移余裕可由各环节的数据写成闭式；只要有一个半径在最粗一层的增益下吸收这份累积余裕，并且守卫在累积偏移余裕之内仍然成立，第 0 层的证书就在任意深度给出存续核（`LaxSim.chain_eps`、`LaxSim.chain_eta`、`lax_kernel_of_chain_certificate`）。这一条件是充分而非必要的，所给余量也不声称可达。在一个有两个环节的模为 `d ↦ 2 d` 的加倍实例中，模的复合改变了累积余裕；若把每个复合模都当作恒等映射，所认证的余量会被一个可达状态越出，因此恒等映射在那里不是模（`WitnessChain.identity_not_modulus`）；该实例的证书给出 `206`，高于塔自身的存续核按同样读法给出的 `160`（`WitnessChain.fours_kernel`、`WitnessChain.fours_direct`）。[记录（英文）](results/records/lax-multi-scale-viability.md) 共用一个基底的两个开放松弛模拟，其乘积仍是开放松弛模拟（`OpenSubLaxSim.compose`）。因此，上面的两部分定律就是同一条开放组件封闭定律（`closed_lax_kernel`）作用于这个乘积；共用一个基底的 N 个部分，在由各部分模的和与最大值写成的同一个条件下封闭（`composeList_closed_lax_kernel`）。它的三部分实例只说明定律适用，并不说明定律必需；所有实例的块步长都是 1，因此偏移余裕的累积没有被检验。[记录（英文）](results/records/polynomial-dynamic-interfaces-and-coupled-laxity.md)
+另有两条定理推广了上述结果。沿一族细化、由任意多个收缩型松弛环节组成的链，其累积的边界余裕与偏移余裕可由各环节的数据写成闭式；只要有一个半径在最粗一层的增益下吸收这份累积余裕，并且守卫在累积偏移余裕之内仍然成立，第 0 层的证书就在任意深度给出存续核（`LaxSim.chain_eps`、`LaxSim.chain_eta`、`lax_kernel_of_chain_certificate`）。这一条件是充分而非必要的，所给余量也不声称可达。在一个有两个环节的模为 `d ↦ 2 d` 的加倍实例中，模的复合改变了累积余裕；若把每个复合模都当作恒等映射，所认证的余量会被一个可达状态越出，因此恒等映射在那里不是模（`WitnessChain.identity_not_modulus`）；该实例的证书给出 `206`，高于塔自身的存续核按同样读法给出的 `160`（`WitnessChain.fours_kernel`、`WitnessChain.fours_direct`）。[记录（英文）](results/records/lax-multi-scale-viability.md) 共用一个基底的两个开放松弛模拟，其乘积仍是开放松弛模拟（`OpenSubLaxSim.compose`）。因此，上面的两部分定理就是同一条开放组件封闭定理（`closed_lax_kernel`）作用于这个乘积；共用一个基底的 N 个部分，在由各部分模的和与最大值写成的同一个条件下封闭（`composeList_closed_lax_kernel`）。它的三部分实例只说明定理适用，并不说明定理必需；所有实例的块步长都是 1，因此偏移余裕的累积没有被检验。[记录（英文）](results/records/polynomial-dynamic-interfaces-and-coupled-laxity.md)
 
-尚未证明的有：把一个自带基底的封闭集群当作外层基底上的组件，以及上述任何条件的必要性。
+一个连同自身隐藏基底被封闭起来的集群，仍是外层基底上的一个开放组件；对由乘积与封闭组成的任意有限树，只要满足一个吸收条件、一个外层偏移界，并且每次封闭各有一个偏移界，一条定理就给出闭合（`SealTree.gain_le`、`sealTree_closed_lax_kernel`），深度 2 的闭合是它的特例（`hide_closed_lax_kernel`）；一个嵌套实例对每个 `n` 都让 `n + 1` 层单元的每一层保持在 `162` 及以上（`NestedCellsWitness.nest_lax_kernel`）。所有层共用一个采样时程。步长上界为 2 或更大时，按现有的偏移定义，每个闭合的余量里都含有一个被完全取用的基底步（`StridedLaxComposition`），那里也还没有构造任何耦合实例。在单位步长下，松弛定理所认证的集合本身就是一份细层证书（`unit_stride_certificate`），因此对单个实例而言，该定理给出的底线就是一个可由搜索直接找到的不变集的底线；对一族依参数变化的系统，它是否必需仍未解决。[记录（英文）](results/records/polynomial-dynamic-interfaces-and-coupled-laxity.md) · [记录（英文）](results/records/lax-multi-scale-viability.md) 尚未证明的有：上述任何条件的必要性。
 
 ---
 
