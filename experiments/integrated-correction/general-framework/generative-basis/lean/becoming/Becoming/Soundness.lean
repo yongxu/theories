@@ -48,8 +48,10 @@ what it is for, through what it reads.
    re-revisable among movers (`ReRevisableAmong`) allows a move when the standard acts on one of
    those making it; a single mover is a group of one (`reRevisable_iff_among`). In `RuleHandoff`,
    the rule with its roster, acting on the roster's members, changes only by a ballot some member
-   votes yes to (`ruleWithRoster_kept_unless_members_vote`), and a handoff to no one silences it
-   (`handoff_to_none_among`). Repairable at every failure need not settle
+   votes yes to (`ruleWithRoster_kept_unless_members_vote`; membership comes from how `voters` is
+   read), and from a state with nobody present only handoffs, made by those present, can be made,
+   so it is silenced and cannot be restored (`nobody_present_among`, at the revised rule
+   `revised_handed_to_none_among`). Repairable at every failure need not settle
    (`reRevisable_never_settles`).
 4. **In time** (§3b): on the course process, revising the future and keeping the past, recoverable
    is exactly `DeadlineCore.Recoverable` (`recoverableBy_courses_iff`), so from a failing step a
@@ -564,22 +566,6 @@ theorem nobody_present_silent :
 
 /-! ### The rule and its roster, acted on by their members -/
 
-/-- What a filter keeps was in the list. -/
-theorem mem_of_mem_filter {α : Type} {p : α → Bool} :
-    ∀ {l : List α} {x : α}, x ∈ l.filter p → x ∈ l
-  | [], _, h => nomatch h
-  | a :: l, x, h => by
-    unfold List.filter at h
-    cases hp : p a with
-    | true =>
-      rw [hp] at h
-      cases h with
-      | head => exact .head _
-      | tail _ h' => exact .tail _ (mem_of_mem_filter h')
-    | false =>
-      rw [hp] at h
-      exact .tail _ (mem_of_mem_filter h)
-
 /-- What reversing onto an accumulator gives was in the list or the accumulator. -/
 theorem mem_of_mem_reverseAux {α : Type} :
     ∀ {l acc : List α} {x : α}, x ∈ List.reverseAux l acc → x ∈ l ∨ x ∈ acc
@@ -616,7 +602,7 @@ theorem mem_of_mem_eraseDupsBy_loop {α : Type} (r : α → α → Bool) :
 theorem voter_on_roster {s : State} {ids : List Nat} {g : Nat} (h : g ∈ voters s ids) :
     g ∈ s.roster :=
   match mem_of_mem_eraseDupsBy_loop (· == ·) (as := s.roster) (bs := [])
-      (mem_of_mem_filter h) with
+      (ListTests.mem_filter_iff.mp h).1 with
   | .inl m => m
   | .inr m => nomatch m
 
@@ -628,14 +614,14 @@ theorem yesVoter_of_governance {s : State} {b : Ballot} (passes : governance s b
   | g :: _ => ⟨g, .head _⟩
 
 /-- Those making each move: a review by its reviewer, a proposal by its proposer, a ballot (entry,
-adoption, integration) by its present yes-voters; a handoff by no one in particular. -/
+adoption, integration) by its present yes-voters, a handoff by those present. -/
 def handoffMovers (s : State) : Event → Nat → Prop
   | .review r _ => fun g => g = r
   | .enroll _ b => fun g => g ∈ voters s b.yes
   | .propose c _ => fun g => g = c
   | .adopt b => fun g => g ∈ voters s b.yes
   | .integrate b => fun g => g ∈ voters s b.yes
-  | .handoff _ => fun _ => False
+  | .handoff _ => fun g => g ∈ s.present
 
 /-- The standard of the protocol: the rule in force with the roster it binds. -/
 def ruleWithRoster (s : State) : Rule × List Nat := (s.rule, s.roster)
@@ -646,7 +632,8 @@ def actsOnMembers (r : Rule × List Nat) (g : Nat) : Prop := g ∈ r.2
 /-- **The protocol's `only`, in the acts-on sense: the rule and its roster change only by a ballot
 some member they act on votes yes to.** Review, proposal, integration and handoff keep both; entry
 and adoption pass governance, which needs a yes-voter (`yesVoter_of_governance`), and every voter
-is a member (`voter_on_roster`). -/
+is a member by how `voters` is read (`voter_on_roster`). Members are read before the move, so one
+entering is not yet among them. -/
 theorem ruleWithRoster_kept_unless_members_vote :
     Gated.KeptByAt process (fun s e => ∃ g, handoffMovers s e g ∧ actsOnMembers (ruleWithRoster s) g)
       ruleWithRoster
@@ -671,17 +658,21 @@ theorem ruleWithRoster_kept_unless_members_vote :
     show (_, _) = (_, _)
     rw [keep.1, keep.2.1]
 
-/-- **A handoff to no one present silences the rule and its roster, acted on by their members.**
-With nobody present no move is made by a member (no review, proposal or entry can be made, and a
-ballot has no voter), nobody present is kept along every step, and the protocol meets `only` in
-the acts-on sense (`ruleWithRoster_kept_unless_members_vote`); so from a recoverable such state,
-whatever the rule with its roster fails, it is not re-revisable among its movers
-(`ReRevisableBy.not_of_silenced`). -/
-theorem handoff_to_none_among {Fails : Rule × List Nat → Prop} {keeps : State → Prop} {s : State}
+/-- **With nobody present, the rule and its roster are silenced among their movers, and cannot be
+restored.** From a state with nobody present only handoffs can be made, and a handoff is made by
+those present, who are none; nobody present is kept along every step. So the moves are silent in
+the acts-on sense, the protocol meets `only` in that sense
+(`ruleWithRoster_kept_unless_members_vote`), and what fails, from a recoverable such state where
+the rule with its roster fails, is repair (`ReRevisableBy.not_of_silenced`). The lock that needs
+no `only` gives the second part too, since nobody present keeps rule and roster. -/
+theorem nobody_present_among {Fails : Rule × List Nat → Prop} {keeps : State → Prop} {s : State}
     (nobody : s.present = []) (fails : Fails (ruleWithRoster s))
     (rec : RecoverableBy process keeps s) :
-    ¬ ReRevisableAmong process handoffMovers actsOnMembers ruleWithRoster Fails keeps :=
-  ReRevisableBy.not_of_silenced (L := fun x => x.present = []) nobody_present_silent.1
+    Gated.KeptByAt process (fun x e => ∃ g, handoffMovers x e g ∧ actsOnMembers (ruleWithRoster x) g)
+        ruleWithRoster ∧
+      ¬ ReRevisableAmong process handoffMovers actsOnMembers ruleWithRoster Fails keeps :=
+  ⟨ruleWithRoster_kept_unless_members_vote,
+   ReRevisableBy.not_of_silenced (L := fun x => x.present = []) nobody_present_silent.1
     (fun x empty e _ step ⟨g, moves, _⟩ => by
       cases e with
       | review r _ =>
@@ -704,8 +695,24 @@ theorem handoff_to_none_among {Fails : Rule × List Nat → Prop} {keeps : State
         have voted : g ∈ voters x b.yes := moves
         rw [voters_absent empty b.yes] at voted
         exact nomatch voted
-      | handoff _ => exact moves)
-    nobody fails rec
+      | handoff _ =>
+        have here : g ∈ x.present := moves
+        rw [empty] at here
+        exact nomatch here)
+    nobody fails rec⟩
+
+/-- **The revised rule with its roster, handed to no one, can no longer be restored among its
+movers.** -/
+theorem revised_handed_to_none_among {Fails : Rule × List Nat → Prop}
+    (fails : Fails (.timedTwo, revised.roster)) {t : State}
+    (step : process.step revised (.handoff []) t) :
+    t.present = [] ∧
+      ¬ ReRevisableAmong process handoffMovers actsOnMembers ruleWithRoster Fails (fun _ => True) :=
+  have nobody : t.present = [] := by rw [handoff_step_eq step]; rfl
+  have keep := handoff_step_keeps step
+  ⟨nobody, (nobody_present_among nobody
+    (show Fails (t.rule, t.roster) by rw [keep.1, keep.2.1]; exact fails)
+    ⟨[], t, .nil t, trivial⟩).2⟩
 
 end HandoffToNone
 
