@@ -13,7 +13,7 @@ AI-written (Wave 2 Stage 2B, 28 November 2026). Strictly `-O`-safe `unittest` su
    - All 5 `Becoming.Kernel.*` modules are registered in `check_becoming.CORE` (`453` modules),
      have `AI-written` header provenance, zero private declarations, zero unnamed instances, and
      zero forbidden `MARKET_WORDS`.
-   - AST check confirms zero bare `assert` statements in this test file.
+   - AST check covers both this suite and the receipt checker.
 
 2. **Live `0`-Axiom Audit on `Becoming.Kernel.*` (`TestCoreKernelIZeroAxioms`):**
    - Runs `lake env lean` (`#print axioms`) on every source declaration across all 5
@@ -123,11 +123,23 @@ class TestCoreKernelIClosureAndHygiene(unittest.TestCase):
             }
             self.assertEqual(bad_market, {}, f"{mod} contains disallowed market words: {bad_market}")
 
-    def test_no_bare_asserts_in_this_test_file(self) -> None:
-        self_path = Path(__file__).resolve()
-        tree = ast.parse(self_path.read_text(encoding="utf-8"), filename=str(self_path))
-        assert_lines = [node.lineno for node in ast.walk(tree) if isinstance(node, ast.Assert)]
-        self.assertEqual(assert_lines, [], f"Bare assert statement(s) at lines {assert_lines}")
+    def test_no_bare_asserts_in_checker_or_suite(self) -> None:
+        for path in (Path(core.__file__), Path(core.audit_support.__file__), Path(__file__)):
+            with self.subTest(path=path.name):
+                tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+                self.assertEqual([n.lineno for n in ast.walk(tree) if isinstance(n, ast.Assert)], [])
+
+    def test_receipt_scan_rejects_escapes_and_malformed_source(self) -> None:
+        for source in (b"theorem escape : True := by sorry", b"/- unterminated",
+                       b"namespace Open\ndef x := 1", b"def x := 1\ndef x := 2"):
+            with self.subTest(source=source), self.assertRaises(core.audit_support.VerificationError):
+                core.scanned(source)
+
+    def test_missing_local_import_cannot_use_an_external_cache_key(self) -> None:
+        with self.assertRaisesRegex(core.VerificationError, "resolve exactly once"):
+            core.closure({}, ["Becoming.Missing"])
+        with self.assertRaisesRegex(core.VerificationError, "import without a key"):
+            core.step_key([], "compile Probe", b"import Becoming.Missing", {})
 
 
 class TestCoreKernelIZeroAxioms(unittest.TestCase):
@@ -172,7 +184,8 @@ class TestCoreKernelIRule9(unittest.TestCase):
             "Becoming.Frame",
             "Becoming.Viability",
             "Becoming.EvaluativeIndependence",
-            "Becoming.Diagonal",
+            "Becoming.PacedStock",
+            "Becoming.ReadingSchedule",
             "ScaleIrreducibility.Core",
         ]
         checks = [
@@ -221,6 +234,16 @@ class TestCoreKernelIRule9(unittest.TestCase):
                 "Becoming.Kernel.Modal.exactSummary_iff_fibers",
             ),
         ]
+        checks.extend(
+            (f"Becoming.Diagonal.Unfolds.{name}", f"Becoming.Kernel.Diagonal.Unfolds.{name}")
+            for name in ("keeps_on", "gap_new", "gaps_differ", "never_returns")
+        )
+        checks.extend([
+            ("Becoming.ReadingSchedule.Within", "Becoming.Kernel.FiniteCounting.WithinWindow"),
+            ("Becoming.ReadingSchedule.no_two_three", "Becoming.Kernel.FiniteCounting.no_two_three_collision"),
+            ("Becoming.PacedStock.upto_length", "Becoming.Kernel.FiniteCounting.upto_length"),
+            ("Becoming.PacedStock.kernel_threePhaseOrbit", "Becoming.Viability.Kernel.run"),
+        ])
         import_block = "\n".join(f"import {m}" for m in imports)
         check_entries = ",\n    ".join(f"(`{caller}, `{callee})" for caller, callee in checks)
         probe_src = (

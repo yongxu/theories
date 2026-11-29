@@ -333,7 +333,7 @@
     {
       "path": "experiments/hard-unknowns/test_endogenous_discovery_tampers.py",
       "role": "integration",
-      "sha256": "2ac575e3256c3c331b8c9a99feb69a7708252bdf0b123a1268b9da96d300527c"
+      "sha256": "8c0468637505c57bbae075d70d24d1fd824c2756624d66d67e322a78562c7e4b"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/endogenous-discovery-2026-11-25/PAPER-ATTACK.md",
@@ -343,7 +343,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "d7cec5c6878694a61b973047175fb7eaad1f8327085aac3a6f4fdc9df27e5f24",
+      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
       "declarations": []
     }
   ],

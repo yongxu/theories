@@ -36,7 +36,7 @@
 {"name": "Becoming.ReadingSchedule.leaves_mem", "uses": []}
 {"name": "Becoming.ReadingSchedule.lg_spec", "uses": ["Becoming.Naturals.lt_two_pow", "Becoming.Naturals.two_pow_pos", "Becoming.ReadingSchedule.climb_spec"]}
 {"name": "Becoming.ReadingSchedule.mul_lt_mul_left'", "uses": []}
-{"name": "Becoming.ReadingSchedule.no_two_three", "uses": []}
+{"name": "Becoming.ReadingSchedule.no_two_three", "uses": ["Becoming.Kernel.FiniteCounting.no_two_three_collision"]}
 {"name": "Becoming.ReadingSchedule.odd_add", "uses": ["Becoming.ReadingSchedule.even_add"]}
 {"name": "Becoming.ReadingSchedule.odd_add_odd", "uses": ["Becoming.ReadingSchedule.odd_add"]}
 {"name": "Becoming.ReadingSchedule.one_le_times", "uses": ["Becoming.le_total_of_mem"]}

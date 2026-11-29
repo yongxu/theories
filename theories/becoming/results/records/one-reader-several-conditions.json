@@ -293,7 +293,7 @@
         "Becoming.ReadingSchedule.within_iff",
         "Becoming.ReadingSchedule.within_of_keeps"
       ],
-      "sha256": "587dc3b0d6ae26db30829e030320fdeb8749660b86b8fd2846fe35ad1b1155e9"
+      "sha256": "6e17f500af7d98540fd5a3afb6bd934cebb95e6441c58eab9350b5daf573ca3c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Retaining.lean",
@@ -333,7 +333,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "d7cec5c6878694a61b973047175fb7eaad1f8327085aac3a6f4fdc9df27e5f24",
+      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
       "declarations": []
     }
   ],

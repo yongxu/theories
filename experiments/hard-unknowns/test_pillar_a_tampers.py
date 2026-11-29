@@ -142,12 +142,13 @@ class TestPillarATampers(unittest.TestCase):
         self.assertNotEqual(rc_scan, 0, f"Pre-compile scanner failed to reject sorry:\n{out_scan}")
         self.assertIn("Proof escape in source", out_scan)
 
-        # Even if the scanner's assert is disabled via -O, Lean + axiom audit must flag both
-        # unclean compilation and sorryAx on concurrent_evolve_collapses.
-        rc_audit, out_audit, parsed = run_tampered_source(mutated, extra_python_flags=("-O",))
+        # Exercise the independent kernel check with the constant behind Lean's placeholder.
+        audit_fixture = replacement.replace("  sorry", "  exact sorryAx _ true")
+        audit_source = self.base_text.replace(target, audit_fixture, 1)
+        rc_audit, out_audit, parsed = run_tampered_source(audit_source, extra_python_flags=("-O",))
         if parsed is None:
             self.fail(f"Expected JSON report from scratch_build.py -O:\n{out_audit}")
-        self.assertEqual(rc_audit, 0, f"Expected audit JSON report on sorry under -O:\n{out_audit}")
+        self.assertEqual(rc_audit, 1, f"Expected failure on an unclean audited build:\n{out_audit}")
         unclean = parsed.get("unclean", [])
         with_axioms = (
             parsed.get("audits", {})

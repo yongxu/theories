@@ -12,7 +12,7 @@ AI-written (Wave 1, Core Kernel II, 28 November 2026) under `-O`-safe `unittest`
      `implemented_by`, `debug.skipKernelTC`, `private`, `lemma`, `class`, `opaque`, unnamed
      `instance`), and zero `MARKET_WORDS` in declaration names across all present
      `OperationalSpace` modules.
-2. **Five Semantic Negative Tampers (`TestOperationalSpaceNegativeTampers`):**
+2. **Semantic Negative Tampers (`TestOperationalSpaceNegativeTampers`):**
    Each check verifies a compiling positive baseline alongside Lean kernel rejection of the
    falsified statement / dropped hypothesis:
    - (1) Non-separated cone (`nonSeparatedCounterexample.IsSeparated` rejected; mutating
@@ -28,6 +28,9 @@ AI-written (Wave 1, Core Kernel II, 28 November 2026) under `-O`-safe `unittest`
    - (5) Off-Gibbs `q` strict Donsker–Varadhan gap (`q = π` on uniform `Bool` with indicator
      loss has strict gap `dvObjective < riskSensitiveValue`; claiming equality fails, and
      reversing `<` in `interpolation_strict_witness` in `DonskerVaradhan.lean` fails).
+   - (6–8) Self-commutation cannot supply cross-commutation. Repeating one faithful mixture
+     produces a broadcastable pair and defeats the two-mixture obstruction. Each faithful
+     mixture has rank two.
 3. **Board Rule 9 `getUsedConstantsAsSet` Verification (`TestOperationalSpaceRule9Joins`):**
    - `l2_kernel_tv_dpi_via_baseNorm` calls `OperationalSpace.OperationalChannel.baseDist_dpi`.
    - `l3_kraus_traceDist_dpi_via_baseNorm` calls `OperationalSpace.OperationalChannel.baseDist_dpi`.
@@ -145,7 +148,7 @@ class TestOperationalSpaceImportIsolationAndHygiene(unittest.TestCase):
 
 
 class TestOperationalSpaceNegativeTampers(unittest.TestCase):
-    """Positive controls + negative semantic tampers across Base, Willems, and Donsker–Varadhan."""
+    """Positive controls and semantic tampers across the four operational laws."""
 
     command: list[str]
     mpaths: list[Path]
@@ -180,6 +183,70 @@ class TestOperationalSpaceNegativeTampers(unittest.TestCase):
         combined = res.stdout + res.stderr
         self.assertNotEqual(res.returncode, 0, f"{label} negative tamper unexpectedly compiled")
         self.assertIn("error:", combined, f"{label} failed without Lean error:\n{combined}")
+
+    def _check_broadcast_tamper(self, source: str, premise: str, replacement: str) -> None:
+        """Require clean control and localize every negative diagnostic to the final application."""
+        self._assert_compiles_cleanly("Broadcast.lean", source, premise)
+        self.assertEqual(source.count(premise), 1)
+        changed = source.replace(premise, replacement)
+        application = len(changed.splitlines())
+        res = self._run_snippet("Broadcast.lean", changed)
+        log = res.stdout + res.stderr
+        self.assertNotEqual(res.returncode, 0, log)
+        diagnostics = re.findall(r"Broadcast\.lean:(\d+):\d+: (error|warning):", log)
+        self.assertTrue(diagnostics, log)
+        self.assertEqual(set(diagnostics), {(str(application), "error")}, log)
+
+    def test_commuting_pair_needs_cross_commutation(self) -> None:
+        source = """import OperationalSpace.CommutingBroadcast
+open OperationalSpace.Quantum QuantumOperatorLayer
+example {n : Type*} [Fintype n] [DecidableEq n] (ρ σ : DensityState n)
+    (h : Commute ρ.mat σ.mat) :
+    ∃ Φ : KrausChannel (Fin (Fintype.card n)) n (n × n),
+      (partialTraceRightDensity (Φ.applyDensity ρ) = ρ ∧
+       partialTraceLeftDensity (Φ.applyDensity ρ) = ρ) ∧
+      (partialTraceRightDensity (Φ.applyDensity σ) = σ ∧
+       partialTraceLeftDensity (Φ.applyDensity σ) = σ) :=
+  commuting_density_broadcastable ρ σ h
+"""
+        self._check_broadcast_tamper(source, "Commute ρ.mat σ.mat", "Commute ρ.mat ρ.mat")
+
+    def test_repeated_faithful_mixture_is_broadcastable(self) -> None:
+        source = """import OperationalSpace.CommutingBroadcast
+open OperationalSpace.Quantum QuantumOperatorLayer
+example {n : Type*} [Fintype n] [DecidableEq n] (ρ : DensityState n) :
+    ∃ Φ : KrausChannel (Fin (Fintype.card n)) n (n × n),
+      partialTraceRightDensity (Φ.applyDensity ρ) = ρ ∧
+      partialTraceLeftDensity (Φ.applyDensity ρ) = ρ := by
+  obtain ⟨Φ, h, _⟩ := commuting_density_broadcastable ρ ρ (Commute.refl _)
+  exact ⟨Φ, h⟩
+example {ι : Type*} [Fintype ι] (Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)) :
+    let ρ := thirdMixture zeroQubit plusState
+    let σ := thirdMixture plusState zeroQubit
+    ¬ (partialTraceRightDensity (Φ.applyDensity ρ) = ρ ∧
+       partialTraceLeftDensity (Φ.applyDensity ρ) = ρ ∧
+       partialTraceRightDensity (Φ.applyDensity σ) = σ ∧
+       partialTraceLeftDensity (Φ.applyDensity σ) = σ) :=
+  l3_no_faithful_qubit_pair_broadcasting Φ
+"""
+        self._check_broadcast_tamper(
+            source, "let σ := thirdMixture plusState zeroQubit",
+            "let σ := thirdMixture zeroQubit plusState",
+        )
+
+    def test_faithful_mixtures_have_full_qubit_rank(self) -> None:
+        source = """import OperationalSpace.PureMarginalFactorization
+open OperationalSpace.Quantum QuantumOperatorLayer
+example : ¬ Commute (thirdMixture zeroQubit plusState).mat
+    (thirdMixture plusState zeroQubit).mat := thirdMixture_qubit_noncommuting
+example : (thirdMixture zeroQubit plusState).mat.rank = 2 ∧
+    (thirdMixture plusState zeroQubit).mat.rank = 2 :=
+  thirdMixture_qubit_full_rank
+"""
+        self._check_broadcast_tamper(
+            source, "(thirdMixture plusState zeroQubit).mat.rank = 2",
+            "(thirdMixture plusState zeroQubit).mat.rank = 1",
+        )
 
     def test_tamper_1_non_separated_cone_fails(self) -> None:
         pos_src = (
@@ -514,26 +581,15 @@ class TestOperationalSpaceRule9Joins(unittest.TestCase):
         label: str,
     ) -> None:
         import_block = "\n".join(f"import {mod}" for mod in imports)
-        check_entries = ",\n    ".join(f'(\"{caller_suffix}\", `{callee})' for caller_suffix, callee in checks)
+        check_entries = ",\n    ".join(f"(`{caller}, `{callee})" for caller, callee in checks)
         probe_src = (
             "import Lean\n"
             f"{import_block}\n\n"
             "open Lean in\n"
             "#eval show MetaM Unit from do\n"
             "  let env ← getEnv\n"
-            "  let resolveUnique (suffix : String) : MetaM Name := do\n"
-            "    let mut found : List Name := []\n"
-            "    for (n, _) in env.constants.toList do\n"
-            "      let s := n.toString\n"
-            "      if s.startsWith \"OperationalSpace.\" && (s == suffix || s.endsWith (\".\" ++ suffix)) then\n"
-            "        found := n :: found\n"
-            "    match found with\n"
-            "    | [exactName] => pure exactName\n"
-            "    | [] => throwError s!\"Rule 9 missing declaration matching OperationalSpace.*.{suffix}\"\n"
-            "    | many => throwError s!\"Rule 9 ambiguous declaration matching {suffix}: {many}\"\n"
-            f"  let checks : List (String × Name) := [\n    {check_entries}\n  ]\n"
-            "  for (callerSuffix, callee) in checks do\n"
-            "    let caller ← resolveUnique callerSuffix\n"
+            f"  let checks : List (Name × Name) := [\n    {check_entries}\n  ]\n"
+            "  for (caller, callee) in checks do\n"
             "    let some info := env.find? caller\n"
             "      | throwError s!\"Rule 9 missing caller {caller}\"\n"
             "    let used := info.getUsedConstantsAsSet\n"
@@ -554,18 +610,32 @@ class TestOperationalSpaceRule9Joins(unittest.TestCase):
         self._run_rule9_probe(
             imports=["OperationalSpace.Models.ClassicalL2"],
             checks=[
-                ("l2_kernel_tv_dpi_via_baseNorm", "OperationalSpace.OperationalChannel.baseDist_dpi"),
+                ("OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm", "OperationalSpace.OperationalChannel.baseDist_dpi"),
             ],
             label="ClassicalL2 baseDist_dpi",
+        )
+
+    def test_mixed_broadcast_uses_joint_eigenspaces_and_pure_endpoints(self) -> None:
+        self._run_rule9_probe(
+            imports=["OperationalSpace.CommutingBroadcast"],
+            checks=[
+                ("OperationalSpace.Quantum.commuting_density_joint_basis",
+                 "LinearMap.IsSymmetric.directSum_isInternal_of_commute"),
+                ("OperationalSpace.Quantum.commuting_density_broadcastable", "OperationalSpace.Quantum.commuting_density_joint_basis"),
+                ("OperationalSpace.Quantum.commuting_density_broadcastable", "OperationalSpace.Quantum.basisBroadcast_marginals"),
+                ("OperationalSpace.Quantum.l3_no_faithful_qubit_pair_broadcasting", "OperationalSpace.Quantum.fixes_thirdMixtures_endpoints"),
+                ("OperationalSpace.Quantum.l3_no_faithful_qubit_pair_broadcasting", "OperationalSpace.Quantum.l3_no_universal_quantum_broadcasting"),
+            ],
+            label="Simultaneous spectral decomposition and affine fixed points",
         )
 
     def test_rule9_quantum_l3_dpi_and_no_broadcasting_use_universal_laws(self) -> None:
         self._run_rule9_probe(
             imports=["OperationalSpace.Models.QuantumL3"],
             checks=[
-                ("l3_kraus_traceDist_dpi_via_baseNorm", "OperationalSpace.OperationalChannel.baseDist_dpi"),
+                ("OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm", "OperationalSpace.OperationalChannel.baseDist_dpi"),
                 (
-                    "l3_no_universal_broadcasting_via_operational_dpi",
+                    "OperationalSpace.Models.QuantumL3.l3_no_universal_broadcasting_via_operational_dpi",
                     "OperationalSpace.no_broadcasting_of_dist_expansion",
                 ),
             ],

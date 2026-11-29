@@ -30,7 +30,7 @@ bad = [(m['module'], k, d) for m in v['modules'] for k, d in m['axiom_dependenci
 gen = v.get('generated_axiom_dependencies', {})
 gen_axioms = sorted({a for deps in gen.values() for a in deps})
 print('status=', v['status'], 'toolchain=', v['toolchain'],
-      'retained_run=', v['retained_run'], 'prelude_only=', v.get('core_compiles_from_prelude'))
+      'receipt_utc=', v['utc'], 'prelude_only=', v.get('core_compiles_from_prelude'))
 print('closure=', len(v['core_closure']), 'core=', len(v['core_modules']),
       'decls=', sum(len(m['declarations']) for m in v['modules']),
       'thms=', sum(m['theorems'] for m in v['modules']),
@@ -41,7 +41,7 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 ```
 
 **确认：**
-- `status= passed`、`toolchain= leanprover/lean4:v4.30.0-rc2`、`retained_run= becoming-checks/20261128T082552.154214Z`、`prelude_only= True`。
+- `status= passed`、`toolchain= leanprover/lean4:v4.30.0-rc2`、`receipt_utc= 20261128T235219.484476Z`、`prelude_only= True`。
 - `closure= 474`、`core= 453`、`decls= 32560`、`thms= 22829`，且 `authored_axioms= 0`。
 - `generated_axiom_entries= 426`（`['propext']`）：自动生成的 Lean `injEq`／结构辅助声明，与 authored 核心声明分开记录，且未被任何 authored 核心声明引用。
 - *（可选，位于 60 分钟窗口之外）*：若要在本地通过 `make lean-check` 或 `BECOMING_FRESH=1` 从头重编全部 `474` 个闭包模块（`453` 个核心），请参阅单一重编参考 [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself)。

@@ -2,15 +2,19 @@
 
 [English](KERNEL.md) · [首页](../../README.zh.md) · **形式最小核** · [规范地图](CANONICAL-MAP.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [检验](../../TESTS.zh.md)
 
-*形式规范，2026 年 11 月 28 日版，约需 30–39 分钟读完。工具链：`leanprover/lean4:v4.30.0-rc2`（Core Kernel II 与 `ConstructiveSynthesis` 的 Mathlib 支柱锁定 Mathlib `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`；Core Kernel I 与支柱 3 为纯 `Init` `0` 公理内核）。*
+*AI 撰写的形式规范，2026 年 11 月 29 日版，通读约需 35–45 分钟。工具链：`leanprover/lean4:v4.30.0-rc2`（Core Kernel II 与 `ConstructiveSynthesis` 的 Mathlib 支柱锁定 Mathlib `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`；Core Kernel I 与支柱 3 为纯 `Init` `0` 公理内核）。*
 
-**冷读摘要。** 本文档是本形式库纯粹数学化的第 1 层（Stratum 1）入口：一套面向开放动力系统、操作可分辨性、反馈稳定性、策略自生成、序贯检测与非平稳在线追踪的最小基底无关演算，覆盖离散关系（`L1`）、有限经典概率与实分析（`L2`）及有限维非交换算子代数（`L3`）。整体架构由**最小双核**（`Core Kernel I` + `Core Kernel II`）与**七支柱建设性及随机综合层**（`ConstructiveSynthesis`）构成，并受**两道机器核验的形式防火墙**严格界定，将形式定理与经验模型辨识及评价性／规范性选择彻底分离。
+双核以一个已验证的周期表行连接五个构造性包。若微观路径都能投影，且每条商空间路径都能从每个代表元提升，则每段历史之后哪些宏观目标仍然可达（AG EF），在两个尺度上完全一致。在四状态模型 W3 中，预算内的观测可精确解码这些查询。该行另用一对 Bell 态与双通道储备装置（ConePlant）作独立见证。
 
 | 层级 | Lean 包／入口 | 模块数 | 声明 / 定理 | 公理配置 | 数学职能 |
 |---|---|---:|---:|---|---|
 | **Core Kernel I** | [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) | `5` 锚定文件（位于 `16` 模块 `L0-kernel` 层内） | `165` / `116` | **`0` 公理**（仅 `Init`） | 10 原子关系模态、耗散、富化度量、对角化与有限计数内核（`L0`/`L1`） |
-| **Core Kernel II** | [`OperationalSpace`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `9` | `385` / `248` | 标准 `3` 公理（`Classical.choice`、`Quot.sound`、`propext`） | 无矩阵基范空间、`θ ∈ (0, ∞]` Donsker–Varadhan、Willems 环路网络、`L2`/`L3` 姊妹模型与四象限周期表 |
-| **综合层** | [`ConstructiveSynthesis`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean) | `8`（`7` 支柱 + 根模块） | `562` / `371` | 支柱 3：**`0` 公理** `[]`；其余：标准 `3` 公理 | 部分观测综合、APS 重复博弈、反思时钟与 `AG EF`、Ville、Kramers 亚稳态、Wald–Chernoff、非平稳 SGD |
+| **Core Kernel II** | [`OperationalSpace`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `10` | `410` / `268` | 标准 `3` 公理（`Classical.choice`、`Quot.sound`、`propext`） | 无矩阵基范空间、`θ ∈ (0, ∞]` Donsker–Varadhan、Willems 环路网络、`L2`/`L3` 姊妹模型与四象限周期表 |
+| **构造层 #25** | [`ConstructiveSynthesis`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean) | `8`（`7` 支柱 + 根模块） | `587` / `391` | 支柱 3：**`0` 公理** `[]`；其余：标准 `3` 公理 | 部分观测综合、APS 重复博弈、反思时钟与 `AG EF`、Ville、Kramers 亚稳态、Wald–Chernoff、非平稳 SGD |
+| **构造层 #21** | [GenerativeViability](../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json) | `8` | `639` / `331` | L1 手写证明 `[]` | 观测纤维内最坏支出与接口维持成本 |
+| **构造层 #22** | [ScaleIrreducibility](../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json) | `6` | `165` / `116` | L1 手写证明 `[]` | 精确摘要与有界误差解码 |
+| **构造层 #23** | [OpenOntology](../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json) | `6` | `339` / `176` | L1 手写证明 `[]` | 有类型的交接、凝聚与轨迹提升 |
+| **构造层 #26** | [ConcernEmergence](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json) | `7` | `390` / `179` | L1 手写证明 `[]` | 保留伤害差异的商与双核共用的周期表行 |
 
 ---
 
@@ -38,7 +42,7 @@ Core Kernel I 在五个纯 `Init` 锚定模块（位于 `16` 模块闭合 `L0-ke
 
 ### 1.2 Core Kernel II — 操作基范空间与统一周期表（`OperationalSpace.*`）
 
-Core Kernel II（`OperationalSpace`，`9` 模块，`385` 声明 / `248` 定理）在 `0` 公理 `Becoming.Frame`／`Becoming.Viability` 之上直接建立无矩阵的操作态—效应几何，并**强制导入隔离**：`OperationalSpace.Base` 与 `OperationalSpace.Classicality` 永不导入 `QuantumOperatorLayer` 或 `UniversalKernel`。
+Core Kernel II（`OperationalSpace`）在 `0` 公理 `Becoming.Frame`／`Becoming.Viability` 之上直接建立无矩阵的操作态—效应几何，并**强制导入隔离**：`OperationalSpace.Base` 与 `OperationalSpace.Classicality` 永不导入 `QuantumOperatorLayer` 或 `UniversalKernel`。
 
 - **内蕴基范数与五行通用 DPI（`Base.lean`）：** `BaseNormSpace V` 将凸生成正锥 `Pos` 与正锥非负线性单位泛函 `unit : V →ₗ[ℝ] ℝ` 配对，定义
   $$\|x\|_{\mathrm{base}} := \inf\{\,\mathrm{unit}(p) + \mathrm{unit}(q) \mid p, q \in \mathrm{Pos},\; x = p - q\,\}, \qquad d_{\mathrm{base}}(x, y) := \tfrac{1}{2}\|x - y\|_{\mathrm{base}},$$
@@ -49,7 +53,7 @@ Core Kernel II（`OperationalSpace`，`9` 模块，`385` 声明 / `248` 定理�
   - `θ → 0⁺`：先验期望 `∑ u ∈ S, π u * ℓ u`（`tendsto_riskSensitiveValue_zero_right`）；
   - `θ = 1`：在正似然与 `ℓ = log lik` 下，经 `-dvObjective` 精确还原贝叶斯变分自由能、经 `-riskSensitiveValue` 精确还原惊奇度（`dv_at_one_recovers_freeEnergy`）；
   - `θ → +∞`：精确收敛至最坏情形上确界 `S.sup' hNe ℓ`（`tendsto_riskSensitiveValue_atTop`），并在非空有限动作列表、非空纤维、有限自然数消耗与接口代价下精确还原 `L1` 极小极大负荷 `GenerativeViability.totalBurden`（`dv_atTop_min_act_recovers_totalBurden`）。
-- **Willems 耗散环路网络与紧小增益阈值（`WillemsDissipative.lean`）：** 关系耗散组件 `RelDissipative`（`storage x' - storage x ≤ supplyRate u (out x u)`）可经 `CyclicNetwork.toRelDissipative` 在有限反馈网络上组合。给各组件选定非负权重。若每一组接线允许的状态与输入都有加权供给总和 ≤ 0，则每个允许步都会保持加权储量的上界。若初态在这个子水平集内，且整个子水平集都落在守卫范围内，`sublevel_certifies_kernel` 即保证从该初态出发的每条轨线均守住边界。轨线存在性另需给出见证。对二组件二次交叉反馈（`0 ≤ γ₁, γ₂`，`supplyRate ≤ γᵢ² u² - y²`），严格正权重 $\lambda_2(\gamma_1, \gamma_2) := (1 + \gamma_1^2)/(1 + \gamma_2^2)$（其分母在 $\gamma_2 = 0$ 处仍严格为正）给出精确代数消去恒等式
+- **Willems 耗散环路网络与紧小增益阈值（`WillemsDissipative.lean`）：** 关系耗散组件 `RelDissipative`（`storage x' - storage x ≤ supplyRate u (out x u)`）可经 `CyclicNetwork.toRelDissipative` 在有限反馈网络上组合。取非负组件权重。若所有接线允许的状态与输入的加权总供给均 ≤ 0，每个允许步就保持加权储能上界。若初态属于某个子水平集，且该集包含于守卫范围，`sublevel_certifies_kernel` 保证所有有限步可达状态（含初态）满足守卫。给定始于该初态的无穷轨线，`run_stays_viable` 将此结论用于每一时刻。对二组件二次交叉反馈（`0 ≤ γ₁, γ₂`，`supplyRate ≤ γᵢ² u² - y²`），严格正权重 $\lambda_2(\gamma_1, \gamma_2) := (1 + \gamma_1^2)/(1 + \gamma_2^2)$（其分母在 $\gamma_2 = 0$ 处仍严格为正）给出精确代数消去恒等式
   $$(\gamma_1^2 y_2^2 - y_1^2) + \lambda_2(\gamma_1, \gamma_2)(\gamma_2^2 y_1^2 - y_2^2) = -\frac{1 - (\gamma_1\gamma_2)^2}{1 + \gamma_2^2}(y_1^2 + y_2^2),$$
   在 `γ₁ * γ₂ ≤ 1` 时认证永恒 `Viability.Kernel`（`quadratic_small_gain_certifies_kernel`）；并配对具体 `gainComp` 环路在**任意** `γ₁, γ₂ > 0, γ₁ * γ₂ > 1`、非零初态与正储能权重下的参数化逃逸证人（`small_gain_gt_one_escapes_parametric`，具体 `(2, 1)` 证人 `small_gain_gt_one_escapes`）与离散 `Nat` 储备桥（`reserve_headroom_is_willems`，在 `draw ≤ res + renewal` 下 `V(res) = -(res : ℝ)`）。
 - **统一四象限周期表（`PeriodicTable.lean`、`Classicality.lean`、`PureMarginalFactorization.lean`、`Models/{ClassicalL2,QuantumL3}.lean`）：** `unified_periodic_table` 与 `core_kernel_ii_master_synthesis` 汇合基底无关定律（**第 I 象限**：基范数 DPI、`ContractiveTube`、Willems 环路网络与小增益、通用 Helstrom 界 `abs_effect_diff_le_baseDist`、通用信息—扰动联系 `incompatible_implies_instrument_disturbs`、防火墙 2）、分离**第 II 象限**（`ClassicalL2`）与**第 III 象限**（`QuantumL3`）的四项无矩阵 **Tier +1** 经典性谓词，以及精确向下还原（**第 IV 象限**）：
@@ -59,7 +63,7 @@ Core Kernel II（`OperationalSpace`，`9` 模块，`385` 声明 / `248` 定理�
 | **1. 效应联合相容性**（`JointEffectCompatible`） | **普遍成立**（`l2_all_effects_joint_compatible`） | **在 Pauli `Z, X` 上破裂**（`l3_pauli_not_joint_effect_compatible`，归约至 `pauli_xz_no_joint_povm`） | `Effect B` 上的无矩阵四结果正边缘表 |
 | **2. 非扰动仪器**（`InstrumentNonDisturbing`） | **对经典投影读出成立**（`l2_projective_instrument_nondisturbing`，即 `classicalReadoutInstrument obs`） | **在 `pauliZLudersInstrument` 上破裂**（`l3_pauliZ_instrument_disturbs`；`plusState` 的 `X` 效应由 `1` 降至 `1/2`） | 仅针对*投影读出*仪器，**不涵盖**任意改写状态的经典仪器 |
 | **3. Bell–CHSH 局域性**（`CHSHBounded`，`\|CHSH\| ≤ 2`） | **对一切态成立**（`l2_bipartite_chsh_bounded`，Dirac 乘积态凸组合） | **在 `QuantumSeparable` 上成立；全局破裂**（`l3_chsh_separable_vs_entangled`） | `bellPhiPlus` 突破经典界 `2` 并达到 Tsirelson 界 **`2√2`**；通用代数上界为 `≤ 4`（`chsh_le_four`） |
-| **4. 态广播性**（`StateBroadcastable`） | **经对角复制普遍成立**（`l2_universal_broadcastable`） | **排除通用量子比特 Kraus 广播信道**（`l3_no_universal_broadcasting_via_operational_dpi`） | 由非正交纯态对 `\|0⟩, \|+⟩`、`pure_both_marginals_eq_prod`、`3/4 < 6/7` 与 `no_broadcasting_of_dist_expansion` 证得；Barnum 等人的一般混合态定理**在范围之外**；正交对 `\|0⟩, \|1⟩` 可广播（`zBasisBroadcast_broadcasts_orthogonal_pair`） |
+| **4. 态广播性**（`StateBroadcastable`） | 对角复制可广播任意经典态 | 对每一对对易密度矩阵，都可在其共同本征基中构造同时广播两者的 Kraus 信道 | 对调非正交纯态的两种混合权重（1/3 与 2/3）得到一对不可共同广播的忠实量子比特态。两者的行列式均为 1/9。对于任意混合态对，广播是否必然要求对易，仍待形式证明。 |
 | **向下还原与局域暗耗** | 精确 `ℓ¹` 范数与 `tvDist`（`classical_baseNorm_eq_l1`、`classical_baseDist_eq_tvDist`） | 换位子暗耗盲区与子代数拓宽修复（`commutant_drain_blind_to_local`、`widening_subalgebra_heals_blindness`） | 对角嵌入 `diagEmbedChannel` 等距还原 `L2`（`l3_commutative_recovers_l2`：`baseNorm` 与 `traceDist = tvDist`） |
 
 ---
@@ -77,8 +81,9 @@ Core Kernel II（`OperationalSpace`，`9` 模块，`385` 声明 / `248` 定理�
 | [`OperationalSpace/Classicality.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Classicality.lean) | `50` / `31` | 标准 `3` | `abs_effect_diff_le_baseDist`、`jointEffectCompatible_of_nonDisturbing_binary`、`incompatible_implies_instrument_disturbs`、`chsh_le_two_of_separable`、`no_broadcasting_of_dist_expansion` | 全无矩阵；通用界 `chsh_le_four`；`no_broadcasting_of_dist_expansion` 需 `UniqueProductMarginal` |
 | [`OperationalSpace/DonskerVaradhan.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DonskerVaradhan.lean) | `38` / `32` | 标准 `3` | `dv_gap_eq_kl`、`donsker_varadhan_sSup`、`riskSensitiveValue_mono_theta`、`tendsto_riskSensitiveValue_zero_right`、`dv_at_one_recovers_freeEnergy`、`tendsto_riskSensitiveValue_atTop`、`dv_atTop_min_act_recovers_totalBurden` | 有限支集 `Finset U` 与 `IsFullSupportPrior S π`；`θ ∈ (0, ∞]`；偏离 `tiltedLaw` 呈严格缺口（`interpolation_strict_witness`） |
 | [`OperationalSpace/WillemsDissipative.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean) | `61` / `36` | 标准 `3` | `CyclicNetwork.sublevel_certifies_kernel`、`CyclicNetwork.toRelDissipative`、`quadratic_small_gain_certifies_kernel`（`γ₁*γ₂ ≤ 1`）、`reserve_headroom_is_willems` | `small_gain_gt_one_escapes_parametric` 对一切 `γ₁, γ₂ > 0, γ₁*γ₂ > 1` 逃逸任意有限正权子水平集 |
-| [`OperationalSpace/PureMarginalFactorization.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean) | `61` / `46` | 标准 `3` | `IsPosSemidef.mulVec_eq_zero_of_quadForm_eq_zero`、`pure_marginals_force_product`、`pure_both_marginals_eq_prod`、`l3_no_universal_quantum_broadcasting` | 初等有限维线性代数（无谱定理）；Barnum 混合态情形在范围之外；正交证人 `zBasisBroadcast_broadcasts_orthogonal_pair` |
-| [`OperationalSpace/Models/ClassicalL2.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean) | `32` / `17` | 标准 `3` | `classical_baseNorm_eq_l1`、`classical_isSeparated`、`l2_kernel_tv_dpi_via_baseNorm` 及全部四项 `l2_*` Tier +1 定理 | `l2_projective_instrument_nondisturbing` 专指经典投影读出 `classicalReadoutInstrument obs` |
+| [`OperationalSpace/PureMarginalFactorization.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean) | `70` / `54` | 标准 `3` | `pure_both_marginals_eq_prod`, `l3_no_faithful_qubit_pair_broadcasting` | 交换权重所得的满秩态若经广播后保留两个边缘态，线性就迫使零态与加态也能同时广播。 |
+| [OperationalSpace/CommutingBroadcast.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/CommutingBroadcast.lean) | `8` / `6` | 标准 `3` | `commuting_density_joint_basis`, `commuting_density_broadcastable` | 对每个共同特征空间取正交基，测量后制备同一基矢的两个副本。 |
+| [`OperationalSpace/Models/ClassicalL2.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean) | `40` / `23` | 标准 `3` | `classical_baseNorm_eq_l1`、`classical_isSeparated`、`l2_kernel_tv_dpi_via_baseNorm` 及全部四项 `l2_*` Tier +1 定理 | `l2_projective_instrument_nondisturbing` 专指经典投影读出 `classicalReadoutInstrument obs` |
 | [`OperationalSpace/Models/QuantumL3.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean) | `62` / `41` | 标准 `3` | `quantum_baseNorm_eq_traceNormSplit`、`quantum_isSeparated`、`l3_kraus_traceDist_dpi_via_baseNorm`、全部四项 `l3_*` Tier +1 破裂、`l3_commutative_recovers_l2` | 初等厄米 Riesz 对偶 `rieszHerm`；`bellPhiPlus` 达到 `2√2`；`diagEmbedChannel` 等距 |
 | [`OperationalSpace/PeriodicTable.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PeriodicTable.lean) 与 [`OperationalSpace.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `14` / `7` | 标准 `3` | `PeriodicDomainRow`、`unified_periodic_table`、`coreKernelRow_holds`、`core_kernel_ii_master_synthesis` | 可扩展五字段领域行接口；对 `UniversalKernel` 零向上导入 |
 
@@ -86,17 +91,17 @@ Core Kernel II（`OperationalSpace`，`9` 模块，`385` 声明 / `248` 定理�
 
 ## 3. 七支柱建设性与随机综合层（`ConstructiveSynthesis`）
 
-由总定理 [`ConstructiveSynthesis.constructive_synthesis_master_theorem`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean)（`8` 模块，`562` 声明 / `371` 定理）汇合，七大支柱给出建设性策略综合、博弈均衡提取、反思时序阈值与定量随机保证，每一支柱均配对紧性证人或不可行壁：
+由总定理 [`ConstructiveSynthesis.constructive_synthesis_master_theorem`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean)汇合，七大支柱给出建设性策略综合、博弈均衡提取、反思时序阈值与定量随机保证，每一支柱均配对紧性证人或不可行壁：
 
 | # | 支柱模块 | 声明 / 定理 | 公理 | 核心建设性定理与精确前提 | 紧阈值／不可行壁与范围注记 |
 |---|---|---:|---:|---|---|
-| 1 | [`PartialObsSynthesis.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean) | `113` / `59` | 标准 `3` | `winningBelief_iff_exists_safe_obs_policy`（`B₀ ∈ WinningBelief G ↔ ∃ π : ObsPolicy Obs Act, SafeFrom G B₀ π`）、`≤ 2^\|X\|` 步可计算有限综合 `finite_exec_synthesis`、组合无阻塞 `coupled_partial_obs_nonblocking_viability` | 无死锁条件 `AdmissibleAct` 排除死锁（`deadlock_state_not_winning`）；探测余裕充要条件 `probe_resolution_reserve_iff`（`floor + probeDraw ≤ res`）；共享母线耦合壁 `coupledBus_ignoring_coupling_fails`（底线为 3，己方探测耗 2，另一方也耗 2，储备 5 足以单独探测，两方同时取用须有 7） |
+| 1 | [`PartialObsSynthesis.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean) | `116` / `62` | 标准 `3` | `winningBelief_iff_exists_safe_obs_policy`（`B₀ ∈ WinningBelief G ↔ ∃ π : ObsPolicy Obs Act, SafeFrom G B₀ π`）、`≤ 2^\|X\|` 步可计算有限综合 `finite_exec_synthesis`、组合无阻塞 `coupled_partial_obs_nonblocking_viability` | 无死锁条件 `AdmissibleAct` 排除死锁（`deadlock_state_not_winning`）；探测余裕充要条件 `probe_resolution_reserve_iff`（`floor + probeDraw ≤ res`）；共享母线耦合壁 `coupledBus_ignoring_coupling_fails`（底线为 3，己方探测耗 2，另一方也耗 2，储备 5 足以单独探测，两方同时取用须有 7） |
 | 2 | [`APSSelfGeneration.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean) | `85` / `51` | 标准 `3` | 单步偏离原理 `one_shot_deviation_principle`（对抗任意多期单边偏离）、`mem_selfGenSet_iff_ppe`（`SelfGenSet G 1 ↔` PPE）、`mem_selfGenSet_iff_coalition_ppe`、三人 `k=2` `GuardedCommons3Spec` | 紧二人 `(δ, γ)` 阈值 `coop_in_selfGenSet_iff`（`(1-δ)*g ≤ δ*(1-γ)` 即 `δ ≥ g/(g + 1 - γ)`，阈值下一切 PPE 均满足 `v₀+v₁ < 2`）；全背叛在任意容许 `δ` 下恒属二人 `k=1` 自生集（`always_defect_in_selfGenSet`），并在达阈及以上**与全面合作并存**（`coexistence_preserves_not_entails`）。仅限纯阶段策略、公开信号与单期联盟 IC |
-| 3 | [`ReflectiveCaptureAndOpenFuture.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean) | `132` / `79` | **`0`（`[]`）** | 规则有记忆单调锁定 `StatefulReadsShare`（`stateful_locked_stays`，修复 `ReadsShare` 的无记忆退化）、可撤回交接保持 `AG EF` 开放可达性 `openFuture_preserved_under_revocable_handoff` | 主动自致盲改写 `active_self_blinding_rewrite_witness`、Lawvere 反思盲点 `lawvere_reflective_blind_spot`、紧竞争时钟充要条件 `reflective_competing_clocks_iff`（`τ_detect + τ_switch < min τ_deplete (min τ_lockout τ_self_blind)`，等号平局壁 `reflective_clocks_boundary_sharpness`）、不可逆耦合破坏 `openFuture_lost_under_irreversible_coupling`；`OpenFuture` 严格强于允许死陷阱的静态安全（`openFuture_strictly_stronger_than_safety`），但不强于任意安全（`openFuture_not_stronger_than_arbitrary_safety`）；防火墙 2 `openFuture_firewall_concrete_witness` |
+| 3 | [`ReflectiveCaptureAndOpenFuture.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean) | `141` / `86` | **`0`（`[]`）** | 规则有记忆单调锁定 `StatefulReadsShare`（`stateful_locked_stays`，修复 `ReadsShare` 的无记忆退化）、可撤回交接保持 `AG EF` 开放可达性 `openFuture_preserved_under_revocable_handoff` | 主动自致盲改写 `active_self_blinding_rewrite_witness`、Lawvere 反思盲点 `lawvere_reflective_blind_spot`、紧竞争时钟充要条件 `reflective_competing_clocks_iff`（`τ_detect + τ_switch < min τ_deplete (min τ_lockout τ_self_blind)`，等号平局壁 `reflective_clocks_boundary_sharpness`）、不可逆耦合破坏 `openFuture_lost_under_irreversible_coupling`；`OpenFuture` 严格强于允许死陷阱的静态安全（`openFuture_strictly_stronger_than_safety`），但不强于任意安全（`openFuture_not_stronger_than_arbitrary_safety`）；防火墙 2 `openFuture_firewall_concrete_witness` |
 | 4 | [`VilleSupermartingale.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean) | `58` / `46` | 标准 `3` | `ville_inequality_live`（`treeProb K (crossed M thresh) [] T ≤ M [] / thresh`，即 `P(∃ t ≤ T, M_t ≥ thresh) ≤ E[M_0]/thresh`）、`anytime_ville_inequality`（`M [] ≤ 1` 时对任意 `T : ℕ` 在 `1/α` 处 `≤ α`）、`kt_jeffreys_eprocess_anytime_valid` | 精确紧性 `anytime_ville_inequality_sharp`（对一切 `α ∈ (0, 1)` 在 `T = 1` 取等）；复合原假设 KT/Jeffreys e-过程认证 `(K h).w true ≤ p₀` 下的**二元 `{false, true}` 观测分支** |
 | 5 | [`DiscreteMetastability.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/DiscreteMetastability.lean) | `31` / `26` | 标准 `3` | `kramers_exponential_barrier_exit`（`ExpSupermartingaleBarrier` 且 `β > 0` 下 `≤ exp(-β*(U - V []))`）、经 `DonskerVaradhan` 推导 `kramers_exit_from_dv_variational`、有限视界加性余裕界 `kramers_additive_slack_exit_bound`（`(1 + T*ε*exp(-β*V []))*exp(-β*(U - V []))`） | 偏置随机游走 Cramér 证人 `biasedWalk_kramers_exit_bound`（`0 < p < 1/2` 时 `≤ (p/(1-p))^k`）；逆向漂移（`p > 1/2`）或 `β ≤ 0` 失效 |
-| 6 | [`WaldChernoffDetection.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean) | `77` / `56` | 标准 `3` | `adaptive_kl_chain_rule`、`binary_kl_dpi`、`wald_chernoff_lower_bound`（在 `ActionAbsCont`、`αBar+βBar ≤ 1`、`0 < maxActionKL` 下 `binaryKL (1-βBar) αBar / maxActionKL P₁ P₀ ≤ expectedStop P₁ test [] T`） | 零最大 KL 致盲 `zero_maxActionKL_forces_blindness`（`α_T + β_T = 1`）；被动盲区对主动探测分离 `passive_blindness_vs_active_probe_separation`（在 `expectedStop = 1` 处精确取等）；随机竞争时钟壁 `stochastic_competing_clocks_impossibility`。仅限有限视界截断与期望停时界 |
-| 7 | [`NonStationarySGDTracking.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean) | `65` / `53` | 标准 `3` | 星形（单点）`μ`-`L` 共强制性 `IsMuLCocoercive`（严格弱于全局凸性）、全区间 `0 < η < 2/L` 紧压缩 `contractRate μ L η < 1`、永恒 `Viability.Kernel` `moving_target_asymptotic_radius_certifies_kernel`（`(η*b_noise + δ_drift)/(1-q) ≤ R`）、零均值 RMS 球不变性 `stochastic_rms_ball_invariant` | 紧 `η > 2/L` 几何发散壁 `sgd_overshoot_diverges_wall`（在 `quad1DGrad L wStar` 上对任意 `w₀ ≠ wStar` 发散）；漂移上限单步逃逸壁 `drift_exceeds_tracking_ball_wall`（只要 `R < q*R + η*b_noise + δ_drift`）。需星形共强制与有限支集噪声 |
+| 6 | [`WaldChernoffDetection.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/WaldChernoffDetection.lean) | `83` / `60` | 标准 `3` | `adaptive_kl_chain_rule`、`binary_kl_dpi`、`wald_chernoff_lower_bound`（在 `ActionAbsCont`、`αBar+βBar ≤ 1`、`0 < maxActionKL` 下 `binaryKL (1-βBar) αBar / maxActionKL P₁ P₀ ≤ expectedStop P₁ test [] T`） | 零最大 KL 致盲 `zero_maxActionKL_forces_blindness`（`α_T + β_T = 1`）；被动盲区对主动探测分离 `passive_blindness_vs_active_probe_separation`（在 `expectedStop = 1` 处精确取等）；随机竞争时钟壁 `stochastic_competing_clocks_impossibility`。仅限有限视界截断与期望停时界 |
+| 7 | [`NonStationarySGDTracking.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean) | `72` / `59` | 标准 `3` | 星形（单点）`μ`-`L` 共强制性 `IsMuLCocoercive`（严格弱于全局凸性）、全区间 `0 < η < 2/L` 紧压缩 `contractRate μ L η < 1`、永恒 `Viability.Kernel` `moving_target_asymptotic_radius_certifies_kernel`（`(η*b_noise + δ_drift)/(1-q) ≤ R`）、零均值 RMS 球不变性 `stochastic_rms_ball_invariant` | 紧 `η > 2/L` 几何发散壁 `sgd_overshoot_diverges_wall`（在 `quad1DGrad L wStar` 上对任意 `w₀ ≠ wStar` 发散）；漂移上限单步逃逸壁 `drift_exceeds_tracking_ball_wall`（只要 `R < q*R + η*b_noise + δ_drift`）。需星形共强制与有限支集噪声 |
 
 ### 定量阈值汇总
 
@@ -108,6 +113,21 @@ Core Kernel II（`OperationalSpace`，`9` 模块，`385` 声明 / `248` 定理�
 - **非平稳星形共强制追踪（`SGDTracking`）：** 在星形 $\mu$-$L$ 共强制条件（$0 < \mu \le L$，$\|g(w) - \frac{L+\mu}{2}(w - w^*)\|_2 \le \frac{L-\mu}{2}\|w - w^*\|_2$）下，压缩率 $q(\mu, L, \eta) := \max(|1 - \eta\mu|, |1 - \eta L|) < 1$ 对全部 $0 < \eta < 2/L$ 成立（一维二次函数 `quad1DGrad L wStar` 在 $\eta > 2/L$ 且 $w_0 \ne w^*$ 时几何发散），给出逐轨追踪球 $R \ge (\eta b_{\mathrm{noise}} + \delta_{\mathrm{drift}})/(1 - q)$ 及单步零均值 RMS 递推 $\sqrt{\mathbb{E}\|e_{t+1}\|_2^2} \le \sqrt{q^2 \|e_t\|_2^2 + \eta^2 \sigma^2} + \delta_{\mathrm{drift}}$。
 
 ---
+
+### 五个构造性包共用的周期表行
+
+#26 的 `ConcernEmergence.PeriodicTable` 模块为这一行单列了证明，与总定理 `concern_emergence_periodic_table` 并列。`UniversalKernel.Base` 导入 `OperationalSpace.Base`。核心 II 的 Donsker–Varadhan 模块使用 `GenerativeViability.Core`，而 #21 的连续桥接模块又使用该 Donsker–Varadhan 模块。在这些模块之上组装周期表行，便能保持导入顺序。
+
+`ConcernEmergence.PeriodicTable.openFuture_condensation_iff` 在 `MicroConstant` 条件下逐动作提升与投影路径。对沿凝聚映射拉回的宏观目标族，第三支柱的 AG EF 在两个方向上都成立。在 W3 中，底线为 1、储备为 5 时，联合支出与接口维持成本迫使每种可负担的观测恰好区分三个伤害块。保留伤害差异的分划达到此预算。储备约束迫使观测区分 FF 与 FT。直接查看这两态构成的闭轨道可见，两者的可达状态相同，故开放未来查询的答案相同。例如，闭环转移保持第一位不变，所以“第一位为真”这一目标恰好从第一位为真的状态始终可达。模态纤维分解与零容差指示函数定理，进而为每个这样的开放未来查询给出精确的实值解码器。
+
+`ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds` 验证了核心 II 的 `PeriodicDomainRow` 的五个字段。W3 给出开放未来等价性和预算内的解码器。其转移行经投影和对角嵌入后，迹距离等于宏观全变差距离。评价防火墙以 W3 中一个成立的开放未来为前提。另一对 Bell 态的局部与基底读数相同，仅凭这些读数解码 XX 裕量，误差无法低于 1。给定有限时域，储备装置的两条轨迹在时域内相同，对永恒前提的取值不同。[Lean 证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/PeriodicTable.lean)
+
+### 协同交接、测量误差与连续流
+
+- 分量交接将状态按坐标回投，并保留每个实体的分量标记。将各分量的拉回组合起来的一个充分条件是，每个局部伤害动作都能延伸为目标接线允许的联合端口取值。每项切换支出计一次。增益从 (1/2, 2) 同步换到 (2, 1/2) 时，两种模式各有自己的不变子水平集。若先改第一项，混合模式 (2, 2) 一步就能使原储能从 1 升至 16。 [CompositionalOpen.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/CompositionalOpen.lean)
+- 各实体的补给份额由外部给定且非负。仪表误差至多为 ε 时，支出 + 读数 ≤ 源储备 + 补给份额 + ε。误差为零，读数才保证等于实际储备。此时补给为零可还原精确拉回，若支出也为零，两种类型等价。每一步的误差只乘以后续各步的放大系数，所得乘积界可取等。读数高出底线至少一个误差界，即可认证真实底线。连续时间中，若各储能导数不超过其供给率，且非负权重下的总供给非正，则加权总储能在该区间不增。仿射比较优势的复制子方程有局部解。若群体比例始于 [0,1]，则在解存在的时间段内始终留在该区间，双稳态阈值两侧分别单调下降和上升。 [ContinuousPhase.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ContinuousPhase.lean)
+- 对 W3 的每个微观初态，以 3/4 概率按策略更新、以 1/4 概率停留。三个伤害块的分布等于 Kraus 演化后的测量分布，也等于二阶塔中三个中心投影的迹，第四扇区概率为零。FT 投影的迹给出抵达 FT 态的概率。在那里若选 A 会伤及少数方，实际策略选 C。从 FF 与 FT 出发，该概率分别为 3/4 与 1/4，合并两者便无法精确解码。 [PeriodicTable.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/PeriodicTable.lean)
+- 在方法篇 §12 的有限模型中，W3 的闭环路径可返回起点，两个动作的伤害读数唯一确定后继宏观块。全称比较与 Hoare 比较在单一结果上相同，在结果集合 {0,4} 与 {3} 上给出不同判断。 [ScaleConcern.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ScaleConcern.lean) · [L2 阶段定理索引](../../_process/LEAN-ELEGANT-L2-RESULT.md)
 
 ## 4. 两道形式防火墙
 
@@ -126,16 +146,16 @@ Core Kernel I、Core Kernel II 与 `ConstructiveSynthesis` 中的每一项定理
 
 ## 5. 独立核验、篡改测试与分离的非数学分层
 
-Core Kernel II 核验器（`check_operational_space.py`）、`ConstructiveSynthesis` 核验器（`check_constructive_synthesis.py`）与全部篡改套件均为 `-O` 安全（零裸 `assert`），直接核查 `#print axioms`、`#check @`、导入隔离、声明卫生与内核常量使用集合（`getUsedConstantsAsSet`）。既有核心核验器 `becoming/check_becoming.py` 含两处裸 `assert` 守卫（第 5073 与 5172 行），故须**不带 `-O`** 运行（`python3 -B`，如下方命令 #3）。在仓库根目录运行（重型 Lean 编译经由 `tools/research/gate.py hold --` 序列化）：
+Core Kernel I 核验器（`becoming/check_becoming.py`）采用显式检查，在 Python 优化模式下仍会执行（裸 `assert` 数为零）。Core Kernel II、ConstructiveSynthesis 及其篡改套件也在 `-O` 下运行。以下命令从仓库根目录核查定理签名、公理、导入边界与证明依赖。
 
 ```bash
-# 1. Core Kernel II（OperationalSpace：9 模块，385 声明 / 248 定理）+ 9 项篡改与规则 9 套件
+# 1. 核验 Core Kernel II 及其规则 9 和篡改测试
 python3 -B tools/research/gate.py hold -- \
   python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/check_operational_space.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest \
   experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/test_operational_space_tampers.py -v
 
-# 2. ConstructiveSynthesis（8 模块，562 声明 / 371 定理；支柱 3 严格 0 公理）+ 12 项篡改套件
+# 2. 核验 ConstructiveSynthesis 及其篡改测试
 python3 -B tools/research/gate.py hold -- \
   python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/check_constructive_synthesis.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest \
@@ -147,7 +167,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest \
     lake env lean becoming/Becoming/Kernel/$f.lean; \
   done)
 python3 -B tools/research/gate.py hold -- \
-  python3 -B experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py
+  env BECOMING_FRESH=1 python3 -B -O experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py
 ```
 
 机器可读核验回执：[`operational-space-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json) 与 [`constructive-synthesis-verification.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json)。

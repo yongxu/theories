@@ -565,31 +565,23 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
 
     def test_tamper_9_inject_sorry_caught_by_scanner_and_audit(self) -> None:
         """Injecting `sorry` into `Independent.cannot_entail` is caught by pre-compile scan and `-O` audit."""
-        target = (
-            "theorem Independent.cannot_entail {D : Type u} {V : Type v} {law : D → V → Prop}\n"
-            "    (ind : Independent law) {Target : V → Prop}\n"
-            "    {d : D} {v : V} (holds : law d v) {v₀ : V} (fails : ¬ Target v₀) :\n"
-            "    ¬ (∀ d' v', law d' v' → Target v') :=\n"
-            "  fun entails => ind.not_entails entails fails holds"
-        )
-        replacement = (
-            "theorem Independent.cannot_entail {D : Type u} {V : Type v} {law : D → V → Prop}\n"
-            "    (ind : Independent law) {Target : V → Prop}\n"
-            "    {d : D} {v : V} (holds : law d v) {v₀ : V} (fails : ¬ Target v₀) :\n"
-            "    ¬ (∀ d' v', law d' v' → Target v') :=\n"
-            "  sorry"
-        )
-        self.assertIn(target, self.base_text)
-        mutated = self.base_text.replace(target, replacement, 1)
+        start, end = _decl_line_span(self.base_text, "theorem Independent.cannot_entail ")
+        target = "\n".join(self.base_text.splitlines()[start - 1:end]).rstrip()
+        signature, delimiter, proof = target.partition(" :=")
+        self.assertTrue(delimiter and proof.strip(), "Expected a proof of Independent.cannot_entail")
+        mutated = self.base_text.replace(target, signature + " :=\n  sorry", 1)
 
         rc_scan, out_scan, _ = run_tampered_source(mutated, optimize=False)
         self.assertNotEqual(rc_scan, 0, f"Pre-compile scanner failed to reject sorry:\n{out_scan}")
         self.assertIn("Proof escape in source", out_scan)
 
-        rc_audit, out_audit, parsed = run_tampered_source(mutated, optimize=True)
+        # Exercise the independent kernel check with the constant behind Lean's placeholder.
+        audit_fixture = signature + " := sorryAx _ true"
+        audit_source = self.base_text.replace(target, audit_fixture, 1)
+        rc_audit, out_audit, parsed = run_tampered_source(audit_source, optimize=True)
         if parsed is None:
             self.fail(f"Expected JSON report from scratch_build.py -O:\n{out_audit}")
-        self.assertEqual(rc_audit, 0, f"Expected audit JSON report on sorry under -O:\n{out_audit}")
+        self.assertEqual(rc_audit, 1, f"Expected failure on an unclean audited build:\n{out_audit}")
         unclean = parsed.get("unclean")
         self.assertIsInstance(unclean, list, f"Expected list for unclean:\n{out_audit}")
         self.assertIn(MOD_IND, unclean, f"Injected sorry not flagged in unclean:\n{out_audit}")

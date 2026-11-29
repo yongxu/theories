@@ -4,10 +4,10 @@
  "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
  "toolchain": "leanprover/lean4:v4.30.0-rc2",
  "printed_from": {
-  "commit": "f21f9dcc0cd5823ad7aea5d899c5d493c3c45b97",
-  "core_run": "20261128T082552.154214Z"
+  "commit": "c8c63f5bc21368022e3341baacc2495d1bb00d83",
+  "core_run": "20261128T235219.484476Z"
  },
- "core_sources_sha256": "ab61b118b9cd33a46f516676781a4f7bb01fccbf8dbfffdd8131f4c0b61ef81c",
+ "core_sources_sha256": "d50c77834c1d8be807f4908d71ebb5c1a2840fa824c74554d39da0f169d7d250",
  "modules": {
   "Becoming": {
    "source_sha256": "9874f06711cfa6c2cf1277f29c261e70716535b9a09d941ade7d98f94917d4f8",
@@ -366,7 +366,7 @@
    "theorems": 37
   },
   "Becoming.Diagonal": {
-   "source_sha256": "1b44667ff247ad5d9cbbf784c65276e760247acadac0ba2936218322faf3125a",
+   "source_sha256": "c48d3d04e0a99df8d7f1a5755afe9ff9f556b38bf4dec9129cedd891f8c94efe",
    "theorems": 41
   },
   "Becoming.Direction": {
@@ -1138,7 +1138,7 @@
    "theorems": 26
   },
   "Becoming.PacedStock": {
-   "source_sha256": "e0ed9da2a4727b6fcf0b6f15e0133b1ba3f93fd9f3d3d0e0c99ad785ecfae351",
+   "source_sha256": "115337818d58086ee969584ad4acbd8258676d8447e6f66e873c72663f9b1d08",
    "theorems": 118
   },
   "Becoming.PairChance": {
@@ -1318,7 +1318,7 @@
    "theorems": 51
   },
   "Becoming.ReadingSchedule": {
-   "source_sha256": "587dc3b0d6ae26db30829e030320fdeb8749660b86b8fd2846fe35ad1b1155e9",
+   "source_sha256": "6e17f500af7d98540fd5a3afb6bd934cebb95e6441c58eab9350b5daf573ca3c",
    "theorems": 66
   },
   "Becoming.Readings": {

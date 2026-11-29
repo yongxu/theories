@@ -1,10 +1,10 @@
 {
- "commit": "f21f9dcc0cd5823ad7aea5d899c5d493c3c45b97",
+ "commit": "af3091bbcbed31225f36dc19e7b24b145a05921a",
  "sources_match_commit": true,
- "core_receipt_at_commit": "20261128T082552.154214Z",
+ "core_receipt_at_commit": "20261128T235219.484476Z",
  "lean": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
  "tracked_modules": 474,
- "constants": 75633,
+ "constants": 75618,
  "spine_theorems": 22755,
  "base": {
   "Process family": [
@@ -31,16 +31,16 @@
   "statement on World/Flow/Web": 5079,
   "statement on the base only through a law of its own module": 344,
   "proof through a base family": 348,
-  "used by a theorem on the base": 7209,
+  "used by a theorem on the base": 7212,
   "instance on the base recorded": 161,
-  "apart: own vocabulary": 3820,
+  "apart: own vocabulary": 3817,
   "apart: prelude-only statement": 245
  },
- "apart": 4065,
- "apart_general_structure_by_design": 1552,
+ "apart": 4062,
+ "apart_general_structure_by_design": 1549,
  "apart_otherwise": 2513,
  "pure_forwarders": {
-  "spine theorems that are pure forwarders": 286,
+  "spine theorems that are pure forwarders": 288,
   "of them on the base": 109,
   "their targets, by class": {
    "statement on World/Flow/Web": 20,
@@ -80,12 +80,12 @@
   "Becoming.WeightedCommuting": 1,
   "Becoming.AdaptiveLoops": 1
  },
- "apart_used_by_nothing": 2014,
- "apart_roots": 2014,
+ "apart_used_by_nothing": 2012,
+ "apart_roots": 2012,
  "apart_roots_by_category": {
   "model-witness": 931,
-  "general-structure": 825,
-  "support": 204,
+  "general-structure": 824,
+  "support": 203,
   "calibration": 28,
   "restates": 14,
   "logical-strength": 12
@@ -506,10 +506,6 @@
    15,
    126
   ],
-  "Becoming.Kernel.FiniteCounting": [
-   14,
-   17
-  ],
   "Becoming.FreeEnergyGuarantees": [
    14,
    67
@@ -525,6 +521,10 @@
   "Becoming.GrammarReadings": [
    13,
    13
+  ],
+  "Becoming.Kernel.FiniteCounting": [
+   13,
+   17
   ],
   "Becoming.Lexical": [
    13,
@@ -601,10 +601,6 @@
   "Becoming.Prelude": [
    9,
    176
-  ],
-  "Becoming.Kernel.Diagonal": [
-   9,
-   18
   ],
   "Becoming.Quantum": [
    9,
@@ -746,6 +742,10 @@
    6,
    6
   ],
+  "Becoming.Diagonal": [
+   6,
+   39
+  ],
   "Becoming.Weighted": [
    6,
    38
@@ -781,6 +781,10 @@
   "Becoming.RecognitionRaceBridges": [
    6,
    8
+  ],
+  "Becoming.Kernel.Diagonal": [
+   5,
+   18
   ],
   "Becoming.Population": [
    5,
@@ -829,10 +833,6 @@
   "Becoming.Coverage": [
    5,
    22
-  ],
-  "Becoming.Diagonal": [
-   4,
-   39
   ],
   "Becoming.RisingIteration": [
    4,
@@ -1215,16 +1215,16 @@
   "core": {
    "modules": 453,
    "theorems": 21683,
-   "apart": 3712,
+   "apart": 3709,
    "classes": {
     "statement on both families": 1220,
     "statement on Process/Frame/Run/Trace": 4058,
     "statement on World/Flow/Web": 5054,
     "statement on the base only through a law of its own module": 298,
     "proof through a base family": 337,
-    "used by a theorem on the base": 6843,
+    "used by a theorem on the base": 6846,
     "instance on the base recorded": 161,
-    "apart: own vocabulary": 3485,
+    "apart: own vocabulary": 3482,
     "apart: prelude-only statement": 227
    }
   },
@@ -1262,7 +1262,7 @@
   }
  },
  "components": {
-  "count": 144,
+  "count": 143,
   "theorems_outside_the_main_component": [
    "Becoming.CoreHelpers.bool_or_false_left",
    "Becoming.Dispatch.add_three_assoc",
@@ -1313,7 +1313,6 @@
    "Becoming.Kernel.Enriched.monotone_scalar_collapse",
    "Becoming.Kernel.Enriched.total_refutes_crossed_relations",
    "Becoming.Kernel.Enriched.total_safe_iff_nested",
-   "Becoming.Kernel.FiniteCounting.no_two_three_collision",
    "Becoming.Learning.coupling_apart_of_state_apart",
    "Becoming.Learning.state_apart_of_acts_apart",
    "Becoming.ListTests.filter_of_all",
@@ -3341,11 +3340,11 @@
   "Becoming.Kernel.Diagonal.alike_of_complete": "used by a theorem on the base",
   "Becoming.Kernel.Diagonal.complete_of_alike": "used by a theorem on the base",
   "Becoming.Kernel.Diagonal.complete_iff_alike": "used by a theorem on the base",
-  "Becoming.Kernel.Diagonal.Unfolds.keeps_on": "apart: own vocabulary",
+  "Becoming.Kernel.Diagonal.Unfolds.keeps_on": "used by a theorem on the base",
   "Becoming.Kernel.Diagonal.Unfolds.incomplete": "apart: own vocabulary",
-  "Becoming.Kernel.Diagonal.Unfolds.gap_new": "apart: own vocabulary",
-  "Becoming.Kernel.Diagonal.Unfolds.gaps_differ": "apart: own vocabulary",
-  "Becoming.Kernel.Diagonal.Unfolds.never_returns": "apart: own vocabulary",
+  "Becoming.Kernel.Diagonal.Unfolds.gap_new": "used by a theorem on the base",
+  "Becoming.Kernel.Diagonal.Unfolds.gaps_differ": "used by a theorem on the base",
+  "Becoming.Kernel.Diagonal.Unfolds.never_returns": "used by a theorem on the base",
   "Becoming.Kernel.Diagonal.unfolding_fresh": "apart: own vocabulary",
   "Becoming.Kernel.Diagonal.unfolding_zero": "apart: own vocabulary",
   "Becoming.Kernel.Diagonal.flip_moves": "apart: own vocabulary",
@@ -3359,7 +3358,7 @@
   "Becoming.Kernel.FiniteCounting.card_lower_bound_of_pairwise_sep": "apart: own vocabulary",
   "Becoming.Kernel.FiniteCounting.upto_length": "apart: own vocabulary",
   "Becoming.Kernel.FiniteCounting.nat_pigeonhole_bounded": "apart: prelude-only statement",
-  "Becoming.Kernel.FiniteCounting.no_two_three_collision": "apart: own vocabulary",
+  "Becoming.Kernel.FiniteCounting.no_two_three_collision": "used by a theorem on the base",
   "Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap": "apart: prelude-only statement",
   "Becoming.Kernel.FiniteCounting.add_six_mod_two": "apart: prelude-only statement",
   "Becoming.Kernel.FiniteCounting.add_six_mod_three": "apart: prelude-only statement",
@@ -3816,14 +3815,14 @@
   "Becoming.TurningInTime.asItWas_way": "used by a theorem on the base",
   "Becoming.Diagonal.gap_unsaid": "used by a theorem on the base",
   "Becoming.Diagonal.fixed_of_complete": "apart: own vocabulary",
-  "Becoming.Diagonal.Says.congr": "used by a theorem on the base",
+  "Becoming.Diagonal.Says.congr": "apart: own vocabulary",
   "Becoming.Diagonal.moves_not": "used by a theorem on the base",
   "Becoming.Diagonal.claims_incomplete": "used by a theorem on the base",
   "Becoming.Diagonal.claims_gap": "used by a theorem on the base",
   "Becoming.Diagonal.alike_of_complete": "apart: own vocabulary",
   "Becoming.Diagonal.complete_of_alike": "apart: own vocabulary",
   "Becoming.Diagonal.complete_iff_alike": "used by a theorem on the base",
-  "Becoming.Diagonal.Unfolds.keeps_on": "used by a theorem on the base",
+  "Becoming.Diagonal.Unfolds.keeps_on": "apart: own vocabulary",
   "Becoming.Diagonal.Unfolds.incomplete": "used by a theorem on the base",
   "Becoming.Diagonal.Unfolds.gap_new": "used by a theorem on the base",
   "Becoming.Diagonal.Unfolds.gaps_differ": "used by a theorem on the base",

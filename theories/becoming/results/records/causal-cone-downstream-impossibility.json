@@ -245,12 +245,12 @@
     {
       "path": "experiments/hard-unknowns/test_cone_handoff_tampers.py",
       "role": "integration",
-      "sha256": "9a338a436d9ab6637901d921ed433ce74c31c294e743c3869772d22b840c7f0e"
+      "sha256": "df6ba3c55c29bcd9226ff3ef1f09584c5bf2e9347ac4100d70efb51651b1940f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "d7cec5c6878694a61b973047175fb7eaad1f8327085aac3a6f4fdc9df27e5f24",
+      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
       "declarations": []
     }
   ],

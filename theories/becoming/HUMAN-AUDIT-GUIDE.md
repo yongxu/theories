@@ -29,7 +29,7 @@ bad = [(m['module'], k, d) for m in v['modules'] for k, d in m['axiom_dependenci
 gen = v.get('generated_axiom_dependencies', {})
 gen_axioms = sorted({a for deps in gen.values() for a in deps})
 print('status=', v['status'], 'toolchain=', v['toolchain'],
-      'retained_run=', v['retained_run'], 'prelude_only=', v.get('core_compiles_from_prelude'))
+      'receipt_utc=', v['utc'], 'prelude_only=', v.get('core_compiles_from_prelude'))
 print('closure=', len(v['core_closure']), 'core=', len(v['core_modules']),
       'decls=', sum(len(m['declarations']) for m in v['modules']),
       'thms=', sum(m['theorems'] for m in v['modules']),
@@ -40,7 +40,7 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 ```
 
 **Confirm:**
-- `status= passed`, `toolchain= leanprover/lean4:v4.30.0-rc2`, `retained_run= becoming-checks/20261128T082552.154214Z`, `prelude_only= True`.
+- `status= passed`, `toolchain= leanprover/lean4:v4.30.0-rc2`, `receipt_utc= 20261128T235219.484476Z`, `prelude_only= True`.
 - `closure= 474`, `core= 453`, `decls= 32560`, `thms= 22829`, and `authored_axioms= 0`.
 - `generated_axiom_entries= 426` (`['propext']`): auto-generated Lean `injEq`/structural helpers tracked separately from authored core declarations and unused by any authored core declaration.
 - *(Optional, outside the 60-minute window)*: to rebuild all `474` closure modules (`453` core) from scratch on your own machine via `make lean-check` or `BECOMING_FRESH=1`, follow the single rebuild reference in [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself).

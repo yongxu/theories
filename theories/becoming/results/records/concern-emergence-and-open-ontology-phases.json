@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-29T01:40:17+00:00",
   "statement": {
-    "en": "ConcernEmergence (Tier B #26, 6 files, 139 thms / 323 decls, 66 L1 0-authored-axiom thms) proves anti-aliasing/anti-relabel ConcernPullback handoffs, harm-aware condensation & dom4 uniqueness, L2 phase transitions (1/8 sharp), native L3 QuantumConcernStage, and 4-dim firewalls."
+    "en": "Coordinated handoffs preserve entity floors under compatible wiring and affordable actions. W3 carries three harm blocks through a stochastic step and a quantum readout. Its affordable summaries decode the open-future queries on the quotient."
   },
   "laws": [
     {
@@ -110,11 +110,71 @@
         "ConcernEmergence.PeriodicTable.concernEmergence_canonical_three_layer_firewall",
         "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table"
       ]
+    },
+    {
+      "en": "Per-action agreement on each fiber preserves and reflects open futures for pulled-back macro targets. At floor one and reserve five, the W3 observation decodes every such indicator exactly. The same row uses a Bell pair for XX separation and a separate finite plant for the recognition boundary.",
+      "declarations": [
+        "ConcernEmergence.PeriodicTable.openFuture_condensation_iff",
+        "ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds"
+      ]
+    },
+    {
+      "en": "Local handoffs compose when harm witnesses extend to wired ports, a jointly allowed action meets each reserve bound, and the new storage lies in a sublevel protecting the joint guard. An asynchronous switch between two unit-gain modes can escape every finite positive-weight quadratic sublevel.",
+      "declarations": [
+        "ConcernEmergence.CompositionalOpen.coordinatedNetworkHandoff",
+        "ConcernEmergence.CompositionalOpen.network_sublevel_and_components_certify",
+        "ConcernEmergence.CompositionalOpen.asynchronous_small_gain_escape",
+        "ConcernEmergence.CompositionalOpen.networkConcernPullback",
+        "ConcernEmergence.CompositionalOpen.synchronized_tower_handoff",
+        "ConcernEmergence.CompositionalOpen.quadratic_handoff_certifies_kernel",
+        "ConcernEmergence.CompositionalOpen.asynchronous_boundary_step"
+      ]
+    },
+    {
+      "en": "A reading that clears the floor by the meter’s error bound certifies the true reserve floor. The balance uses an independently supplied inflow allocation. With zero draw, error and inflow the slack pullback is equivalent to the exact one. Across handoffs the discrete error envelope is attainable, and a radius closed under the next step is invariant.",
+      "declarations": [
+        "ConcernEmergence.ContinuousPhase.measured_error_tube",
+        "ConcernEmergence.ContinuousPhase.measured_error_tube_attained",
+        "ConcernEmergence.ContinuousPhase.measured_handoff_invariant_radius",
+        "ConcernEmergence.ContinuousPhase.measured_handoff_product_floor",
+        "ConcernEmergence.ContinuousPhase.verified_inflow_allows_reserve_growth",
+        "ConcernEmergence.ContinuousPhase.reserve_inflation_rejected",
+        "ConcernEmergence.ContinuousPhase.slackConcernPullback_zero_equiv"
+      ]
+    },
+    {
+      "en": "For each W3 microstate, the stochastic row on three harm blocks agrees with its measured quantum output and its three occupied sector traces. Merging the first two blocks loses an exact minority-harm readout, whose probabilities differ by one half.",
+      "declarations": [
+        "ConcernEmergence.PeriodicTable.w3_three_block_bridge",
+        "ConcernEmergence.PeriodicTable.w3_minority_harm_trace",
+        "ConcernEmergence.PeriodicTable.w3_merge_ff_ft_breaks_trace",
+        "ConcernEmergence.PeriodicTable.w3_tower_unused_mass"
+      ]
+    },
+    {
+      "en": "Nonpositive weighted supply gives nonincreasing storage on a solution interval. Affine drift gives a Grönwall bound. The affine replicator admits local solutions and preserves the unit interval. For bistable payoffs the lower basin drifts down and the upper basin drifts up.",
+      "declarations": [
+        "ConcernEmergence.ContinuousPhase.weighted_storage_antitone",
+        "ConcernEmergence.ContinuousPhase.storage_le_gronwallBound",
+        "ConcernEmergence.ContinuousPhase.replicatorODE_local_exists",
+        "ConcernEmergence.ContinuousPhase.replicatorODE_unit_interval",
+        "ConcernEmergence.ContinuousPhase.assortmentODE_drift",
+        "ConcernEmergence.ContinuousPhase.synergyODE_basin_drift"
+      ]
+    },
+    {
+      "en": "Under W3’s selector, each reachable state can return. Two action-harm readings determine its successor block. Hoare and unanimous comparisons agree on singleton outcomes and can disagree when one choice has multiple outcomes.",
+      "declarations": [
+        "ConcernEmergence.ScaleConcern.w3_closed_paths_return",
+        "ConcernEmergence.ScaleConcern.w3_unique_successor_harm_profile",
+        "ConcernEmergence.ScaleConcern.outcome_lifts_agree_on_singletons",
+        "ConcernEmergence.ScaleConcern.mixed_high_separates_outcome_lifts"
+      ]
     }
   ],
   "hypotheses": [
     {
-      "en": "ConcernEmergence (Tier B #26, L1-L3-constructive) verifies under Lean v4.30.0-rc2 + Mathlib ea11ccc (20261128T152717.524756Z): L1 Core (32 thms) & ScaleConcern (34 thms) have 0 authored axioms in a Mathlib-isolated build; L2 has 0 project-L3 imports; fail-closed core check, 5/5+14/14 controls, 24/24 localized tampers, 20/20 Rule 9 joins pass."
+      "en": "The L1 core and scale laws use an isolated Init-only environment. The W3 budget takes the specified floor, reserve and observation upkeep. The continuous bounds assume the derivative inequalities on the stated interval. The quantum readout uses the Kraus realization of the specified three-block kernel."
     },
     {
       "en": "Held-out concern-emergence-lab (v1.1.1, SHA 1e75d0e18, fresh seeds 9201..9240, 1,360 episodes on 240 CRN tapes, 19/19 -O tests, 0 bypasses) supports CE1 (40/40), CE2 (40/40 gate-driven), and CE3 (36/40 vs 0/40) while confirming failure walls CE4-CE6 (40/40 defeat vs 40/40 single-param CFs and causal diagnostics)."
@@ -164,7 +224,7 @@
   ],
   "progress": [
     {
-      "en": "Verified ConcernEmergence (6 files, 139 thms / 323 decls / 1,431 env, 66 L1 0-authored-axiom thms, 0 project-L3 in L2, 5/5+14/14 controls incl. CM1/CM2, 24/24 localized tampers, 20/20 proof-body Rule 9 joins) across L1–L3.",
+      "en": "Joined entity-preserving handoffs to network storage, bounded error through switches and flows, and matched the W3 minority-harm readout across all three layers.",
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md#plain-language-overview"
     },
     {
@@ -176,10 +236,10 @@
     "en": "Formalizes how bounded adaptive systems with open entity/state carriers widen concern via anti-aliasing and conservative non-inflation ConcernPullback handoffs, preserve minority safety via harm-aware Moore scale condensation inside a unique viability cone, cross continuous assortment/synergy/discount phase thresholds with family-specific 1/8 leakage sharpness, and encounter non-commuting monitoring harm and entangled Bell irreducibility in L3 while honoring not_entails."
   },
   "validation_scope": {
-    "en": "Record dated 28 Nov 2026. Dual-audited by Claude Opus & Codex Astra (01a22232-b602-7842-9eb5-12a5f2e2146f, 3 rounds, 0 P0, all P1s closed); Lean v4.30.0-rc2 check_concern_emergence.py --with-tampers passed (20261128T152717.524756Z: 139 thms / 323 decls / 1,431 env, 66 L1 0-authored-axiom thms, 5/5+14/14 controls, 24/24 localized tampers, 20/20 Rule 9, fail-closed core) & concern-emergence-lab v1.1.1 (9201..9240, 1,360 eps, 19/19 -O tests, CE1-CE3 SUPPORTED, CE4-CE6 DEFEATED_*_WALL)."
+    "en": "The source-bound ConcernEmergence receipt 20261129T005550.390775Z covers 7 modules, 179 theorems and 390 declarations, including 72 L1 theorems with zero authored axioms. The optimized suite passed 6 module controls, 17 probe controls, 32 localized mutations and 36 proof-body joins. The separate held-out lab used 1,360 episodes on 240 tapes with 19 tests. The Rule 2 experiments cover their registered regimes."
   },
   "next_delta": {
-    "en": "Record Ren's cold read and independent human audit; advance Deep-Water Track C (continuous/neural open-representation emergence probe) while keeping Rule 2 empirical walls and Firewall 2 evaluative independence explicit."
+    "en": "A human cold read can test whether the finite W3 bridge and its independent Bell and finite-plant witnesses are clear. The continuous neural representation experiment is deferred to Ren’s later run."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence.lean",
   "aliases": [
@@ -271,7 +331,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/test_concern_emergence_tampers.py",
       "detail": {
-        "en": "24 ALL-diagnostic-localized negative semantic tamper witnesses (T1–T24, 0 foreign/unlocated errors per tamper run) paired with 5/5 module + 14/14 appended positive controls (incl. standalone independence countermodels CM1 for embed_inj and CM2 for entity_reserve_le) and 20/20 proof-body Rule 9 checks."
+        "en": "CM1 constructs an aliasing handoff when entity injectivity is removed. CM2 constructs a reserve relabeling once the projected reserve bound is dropped. The 32 mutations separately check the declarations and their consumers, including the W3 decoder projection."
       }
     },
     {
@@ -286,19 +346,19 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
       "role": "statement",
       "declarations": [],
-      "sha256": "18e233b3a49d2ee04b7f10cef82efec375f1b7f0c1fd9f1657380fd894ca684b"
+      "sha256": "1b1d29f6cd0ea070ba40e9274c82d24f610925693060ad3f6cf643f0a191b387"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md",
       "role": "review",
       "declarations": [],
-      "sha256": "eaa5b60c4aa26441c861faedccad5fe3c20eff3f1ca989e47f34461fd6469dcb"
+      "sha256": "52bcd7e8c2d1a6bd3fe64e7b12c16c6e950db661fbb6725b709f544a2ee43312"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "dc037d593d3eb2a609ab6e5fae02e3bb19798e3f050385b4cebf2d36fbd9d8aa"
+      "sha256": "00dc74a1f5523d7d9b93a3c60c5503b203a8114f3d57b865a80d0a5cc0ad3a4e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/Core.lean",
@@ -345,9 +405,13 @@
         "ConcernEmergence.ScaleConcern.w3_micro_to_nextScale_concern_chain",
         "ConcernEmergence.ScaleConcern.open_careFieldGate_coalition_phase_transition",
         "ConcernEmergence.ScaleConcern.careField_concern_handoff_admits_vulnerable_and_rejects_predator",
-        "ConcernEmergence.ScaleConcern.scaleConcern_evaluative_firewall"
+        "ConcernEmergence.ScaleConcern.scaleConcern_evaluative_firewall",
+        "ConcernEmergence.ScaleConcern.w3_closed_paths_return",
+        "ConcernEmergence.ScaleConcern.w3_unique_successor_harm_profile",
+        "ConcernEmergence.ScaleConcern.outcome_lifts_agree_on_singletons",
+        "ConcernEmergence.ScaleConcern.mixed_high_separates_outcome_lifts"
       ],
-      "sha256": "e2051a78bad3365ebf492e188ae072b255134435b91b44ea5032c49f6bff6ddd"
+      "sha256": "96f877863bf3e410c9dca3b50d06d865c58b631132cac453ff55add52b9026fc"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ContinuousPhase.lean",
@@ -366,9 +430,22 @@
         "ConcernEmergence.ContinuousPhase.fastSlow_concern_harm_tube",
         "ConcernEmergence.ContinuousPhase.excess_harm_leakage_breaks_minority_protection_witness",
         "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff",
-        "ConcernEmergence.ContinuousPhase.paramLeakyHarmKernel_viability_iff"
+        "ConcernEmergence.ContinuousPhase.paramLeakyHarmKernel_viability_iff",
+        "ConcernEmergence.ContinuousPhase.measured_error_tube",
+        "ConcernEmergence.ContinuousPhase.measured_error_tube_attained",
+        "ConcernEmergence.ContinuousPhase.measured_handoff_invariant_radius",
+        "ConcernEmergence.ContinuousPhase.storage_le_gronwallBound",
+        "ConcernEmergence.ContinuousPhase.replicatorODE_unit_interval",
+        "ConcernEmergence.ContinuousPhase.synergyODE_basin_drift",
+        "ConcernEmergence.ContinuousPhase.measured_handoff_product_floor",
+        "ConcernEmergence.ContinuousPhase.verified_inflow_allows_reserve_growth",
+        "ConcernEmergence.ContinuousPhase.reserve_inflation_rejected",
+        "ConcernEmergence.ContinuousPhase.slackConcernPullback_zero_equiv",
+        "ConcernEmergence.ContinuousPhase.weighted_storage_antitone",
+        "ConcernEmergence.ContinuousPhase.replicatorODE_local_exists",
+        "ConcernEmergence.ContinuousPhase.assortmentODE_drift"
       ],
-      "sha256": "53f7d77bd463f97711f8bd57e514ea8ed63cb68c98298197e5f520df94c293b5"
+      "sha256": "c8f102a7f65885f92027c358ce62bd7b7652727e415b06c9669f779e23a9b864"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/QuantumConcern.lean",
@@ -400,27 +477,47 @@
         "ConcernEmergence.PeriodicTable.concernEmergence_multi_dim_firewall",
         "ConcernEmergence.PeriodicTable.concernEmergence_coupled_firewall_of_independent",
         "ConcernEmergence.PeriodicTable.concernEmergence_canonical_three_layer_firewall",
-        "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table"
+        "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table",
+        "ConcernEmergence.PeriodicTable.openFuture_condensation_iff",
+        "ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds",
+        "ConcernEmergence.PeriodicTable.w3_three_block_bridge",
+        "ConcernEmergence.PeriodicTable.w3_minority_harm_trace",
+        "ConcernEmergence.PeriodicTable.w3_merge_ff_ft_breaks_trace",
+        "ConcernEmergence.PeriodicTable.w3_tower_unused_mass"
       ],
-      "sha256": "51dc2327b10bb4de0156eb1beef3a4aecd68d36986c307dbb742bb40f33f7b1e"
+      "sha256": "17a9baf331957ded8427c1aff6ab23622494b9708ebf0fad73aa31c2f3a12b90"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "14d6c7eae2d087051783fbf789d440ac42237e305f82639063440d2becdb0d7b"
+      "sha256": "cc76c1c322825a93c1e4bc022bcb247ad4dc0de7da874dd9d71e09cd412d2c49"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/test_concern_emergence_tampers.py",
       "role": "provenance",
       "declarations": [],
-      "sha256": "34cf9fb97b68b1ec49898a5e26fa02c9d9497d8f0e466c7c792bf7408758eb6f"
+      "sha256": "5e9de2ae82bf0eb83e4ffe838ae4984bec492e0cedd1358224eab44a6663f3a5"
     },
     {
       "path": "experiments/concern-emergence-lab/RESULTS.md",
       "role": "counterexample",
       "declarations": [],
       "sha256": "e96973aa4beb36988e1f65a6dff7e367016eaff684e45aaec6f0b9423835f370"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/CompositionalOpen.lean",
+      "role": "proof",
+      "declarations": [
+        "ConcernEmergence.CompositionalOpen.coordinatedNetworkHandoff",
+        "ConcernEmergence.CompositionalOpen.network_sublevel_and_components_certify",
+        "ConcernEmergence.CompositionalOpen.asynchronous_small_gain_escape",
+        "ConcernEmergence.CompositionalOpen.networkConcernPullback",
+        "ConcernEmergence.CompositionalOpen.synchronized_tower_handoff",
+        "ConcernEmergence.CompositionalOpen.quadratic_handoff_certifies_kernel",
+        "ConcernEmergence.CompositionalOpen.asynchronous_boundary_step"
+      ],
+      "sha256": "6c0a942ce36e8d75a46e4e50e06aa0718df226f856fdfec3f4c29ac078484b25"
     }
   ],
   "proof_bindings": [
@@ -465,11 +562,27 @@
       "sha256_pointer": "/source_sha256/ConcernEmergence.PeriodicTable",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/CompositionalOpen.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
+      "sha256_pointer": "/source_sha256/ConcernEmergence.CompositionalOpen",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
     {
       "en": "28 November 2026 (Deep-Water Track B): Added Tier B #26 ConcernEmergence (6 files, 139 theorems / 323 declarations / 1,431 env constants, 66 L1 0-authored-axiom theorems, 0 project-L3 imports in L2 ContinuousPhase, receipt 20261128T152717.524756Z, 5/5 module + 14/14 positive controls incl. CM1/CM2, 24/24 ALL-diagnostic-localized tampers, 20/20 proof-body Rule 9 joins, fail-closed frozen Tier A core; dual cross-model audited across 3 rounds by Claude Opus & Codex Astra session 01a22232-b602-7842-9eb5-12a5f2e2146f with 0 P0 and all P1s closed) paired with held-out concern-emergence-lab (v1.1.1, fresh seeds 9201..9240, 1,360 episodes across 240 CRN tapes, 19/19 -O tests, CE1–CE3 SUPPORTED, CE4–CE6 DEFEATED_*_WALL). AI-written."
+    },
+    {
+      "en": "29 November 2026 (AI-written). Added the dual-core constructive row on budgeted open-future summaries. Phase L1 package receipt 20261128T205853.385295Z."
+    },
+    {
+      "en": "29 November 2026 (AI-written). Joined coordinated network handoffs, measured reserve floors, discrete error accumulation, continuous population flows, the three-block trace bridge and scoped method corollaries. Phase L2 receipt 20261128T231613.645503Z."
+    },
+    {
+      "en": "29 November 2026 (AI-written). Bound the W3 open-future quotient, coordinated network handoffs, measured and continuous interval bounds, and the explicit three-block minority-harm readout to the integrated package receipt. Added the proof source for network composition. Clarified that the meter margin certifies the true floor and the balance takes the inflow allocation as an input."
     }
   ]
 }

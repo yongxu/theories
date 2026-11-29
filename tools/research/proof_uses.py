@@ -665,7 +665,7 @@ def plan(cb, receipt, stub):
     index[STUB] = [stub]
     try:
         order = cb.closure(index, [STUB])
-    except AssertionError as error:
+    except (AssertionError, cb.VerificationError) as error:
         raise Refused(f'the checker could not order the stub\'s imports: {error}')
     modules = receipt_modules(receipt)
     apart = sorted((set(order) - {STUB}) ^ set(modules))

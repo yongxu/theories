@@ -1,6 +1,7 @@
 import OperationalSpace.Base
 import OperationalSpace.Classicality
 import OperationalSpace.PureMarginalFactorization
+import OperationalSpace.CommutingBroadcast
 import OperationalSpace.DonskerVaradhan
 import OperationalSpace.WillemsDissipative
 import OperationalSpace.Models.ClassicalL2
@@ -10,7 +11,7 @@ import OperationalSpace.PeriodicTable
 /-!
 # Core Kernel II — Operational State-Effect Space, Sister Models & Unified Periodic Table (`OperationalSpace`)
 
-AI-written (Core Kernel II, 28 November 2026). Root umbrella module importing all eight modules of
+AI-written (Core Kernel II, 29 November 2026). Root umbrella module importing all nine modules of
 Core Kernel II (`OperationalSpace.*`) with zero upward imports into `UniversalKernel.*`:
 
 1. `OperationalSpace.Base` — Tier 0b real distinguishability, contractive tubes, Firewall 2,
@@ -19,7 +20,7 @@ Core Kernel II (`OperationalSpace.*`) with zero upward imports into `UniversalKe
    information-disturbance, bipartite composites, universal separable CHSH `≤ 2`, and universal
    DPI-driven no-broadcasting obstruction.
 3. `OperationalSpace.PureMarginalFactorization` — elementary finite-dimensional pure-marginal
-   factorization (monogamy of pure states) and true quantum no-broadcasting.
+   factorization and the obstruction to broadcasting two faithful qubit mixtures.
 4. `OperationalSpace.DonskerVaradhan` — single-parameter `θ ∈ (0, ∞]` risk-sensitive variational
    duality unifying `θ → 0⁺` expected loss, `θ = 1` Bayesian free energy, and `θ → +∞` `L1` `totalBurden`.
 5. `OperationalSpace.WillemsDissipative` — relational/deterministic Willems dissipativity,
@@ -32,6 +33,8 @@ Core Kernel II (`OperationalSpace.*`) with zero upward imports into `UniversalKe
    commutative isometric recovery.
 8. `OperationalSpace.PeriodicTable` — extensible `PeriodicDomainRow` schema and the single unified
    four-quadrant Periodic Table (`unified_periodic_table`).
+9. `OperationalSpace.CommutingBroadcast` — simultaneous spectral decomposition and a Kraus channel
+   reproducing both marginals of each commuting density matrix.
 
 Exposes the top-level master synthesis `OperationalSpace.core_kernel_ii_master_synthesis`.
 

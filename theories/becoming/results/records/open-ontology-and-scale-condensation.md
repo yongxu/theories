@@ -5,7 +5,7 @@
 
 `open-ontology-and-scale-condensation` · **recorded-checked** · theorem · F01 · [record](open-ontology-and-scale-condensation.json) · [register](../../../../RESULTS.md)
 
-> OpenOntology (Tier B #23, 6 files, 165 theorems / 328 declarations, 102 L1 0-authored-axiom theorems) proves open-stage contravariant handoffs, diagonal escape beyond every fixed carrier, endogenous scale condensation with all-partition uniqueness, and L1–L3 bridges plus Periodic Table.
+> Reserve-aware handoffs preserve source obligations as ontologies change. Finite refinement derives stable behavioral blocks, while fixed observational capacity misses a distinction on a sufficiently large reachable stage.
 
 <a id="laws--规律"></a>
 ## Laws
@@ -26,7 +26,7 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- OpenOntology (Tier B #23, L1-L3-constructive) verifies under Lean v4.30.0-rc2 + Mathlib ea11ccc (receipt 20261128T100100.884063Z): L1 Core (46 thms) and ScaleCondensation (56 thms) have 0 authored axioms in a Mathlib-isolated build; L2/L3 use standard Mathlib axioms; fail-closed Tier A UTC+SHA-256 check, kernel ctorInfo provenance, 5/5+4/4 controls, 20/20 tampers, and 18/18 Rule 9 joins pass.
+- The open-ontology core and scale-condensation laws use an isolated L1 environment. Continuous and operator instances take their respective metric contraction, disturbance and finite-dimensional operator hypotheses.
 - Held-out open-ontology-lab (v1.0.0, payload SHA dadc3d026, seeds 9001..9040, 1,080 episodes, 15/15 -O tests, 0 bypasses) supports OO1 novel-dimension escape (1.000 vs 0.000), OO2 condensation cone (0.925 vs 0.000), and OO3 AnchorPullback (1.000 vs 0.000 true) while confirming failure walls OO4-OO6 (1.000 collapse vs 0.900-1.000 clean CFs).
 
 **Not required by this target:**
@@ -51,20 +51,20 @@
 <a id="progress--已接通"></a>
 ## Progress
 
-1. Verified OpenOntology (6 files, 165 theorems / 328 declarations / 940 env constants, 102 L1 0-authored-axiom theorems, 5/5 module + 4/4 probe positive controls, 20/20 localized tampers, 18/18 proof-body Rule 9 joins) across L1–L3. [study](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md#plain-language-overview)
+1. Connected the finite behavioral refinement bound to the relational kernel, and made covered reserve at a switchover explicit. [study](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md#plain-language-overview)
 2. Ran held-out open-ontology-lab (v1.0.0, payload SHA dadc3d026, seeds 9001..9040, 1,080 episodes, 15/15 -O tests, 0 gate bypasses): OO1–OO3 SUPPORTED; OO4–OO6 DEFEATED_*_WALL confirmed against clean counterfactuals. [study](../../../../experiments/open-ontology-lab/RESULTS.md)
 
 <a id="evidence--证据"></a>
 ## Evidence
 
-Record dated 28 Nov 2026. Dual-audited by Claude Opus & Codex Astra (01a22113-7ce1-70f3-b8d3-e431c4f2d5fb, all P0/P1s closed); Lean v4.30.0-rc2 check_open_ontology.py --with-tampers passed (receipt 20261128T100100.884063Z: 165 thms / 328 decls / 940 env, 102 L1 0-authored-axiom thms, 5/5+4/4 controls, 20/20 tampers, 18/18 Rule 9, fail-closed frozen core) & open-ontology-lab v1.0.0 (1,080 episodes, 15/15 -O tests, OO1-OO3 SUPPORTED, OO4-OO6 DEFEATED_*_WALL).
+Receipt 20261129T003740.354727Z verifies 6 modules, 176 theorems and 339 declarations, including 113 L1 theorems with zero authored axioms. Optimized validation passed 5 module controls, 4 probe controls, 20 localized mutations and 18 proof-body joins against the current core. The held-out v1.0.0 lab covered 1,080 episodes with 15 tests, supporting OO1–OO3 and retaining the three OO4–OO6 defeat walls.
 
 Canonical source: [OpenOntology.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology.lean)
 
 <a id="next--下一步"></a>
 ## Next
 
-Complete independent cross-model read-only audit and Ren's cold read; proceed to Deep-Water Track B (open-ontology x endogenous concern-order phase transitions under not_entails) and Track C (continuous/neural open-representation emergence probe).
+Ren’s cold read can test the distinction between a theorem about open-stage handoffs and recognition of its premises in a particular system.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -110,7 +110,8 @@ Aliases: `OpenOntology.admissibleHandoff_preserves_source_obligation`, `OpenOnto
 
 - 28 November 2026 (Deep-Water Track A): Added Tier B #23 OpenOntology (6 files, 165 theorems / 328 declarations / 940 env constants, 102 L1 0-authored-axiom theorems, receipt 20261128T100100.884063Z, 5/5 module + 4/4 probe positive controls, 20/20 localized tampers, 18/18 proof-body Rule 9 joins; dual cross-model audited by Claude Opus & Codex Astra session 01a22113-7ce1-70f3-b8d3-e431c4f2d5fb with all P0/P1s closed) paired with held-out open-ontology-lab (v1.0.0, 1,080 episodes, 15/15 -O tests, OO1–OO3 SUPPORTED, OO4–OO6 DEFEATED_*_WALL). AI-written.
 - 29 November 2026 (Wave 2A/2B Lean Reconnections): Connected OpenOntology.ScaleCondensation constructively to Becoming.Refinement (discharging behavioral-refinement stabilization bound k + seeds.length <= dom.length with 0 authored axioms) and added switchover exact-source / uncovered phantom-inflation wall theorems to OpenOntology.Core (0 authored axioms); re-verified under check_open_ontology.py --with-tampers (176 theorems / 339 declarations, 113 L1 0-authored-axiom theorems, 20/20 tampers, 18/18 Rule 9 joins). AI-written.
+- 29 November 2026 (AI-written). Reconciled the finite refinement and exact-source switchover scope with the current package and source-bound receipt.
 
 </details>
 
-Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-29T00:44:18+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

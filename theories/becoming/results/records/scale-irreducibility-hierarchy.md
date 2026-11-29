@@ -5,7 +5,7 @@
 
 `scale-irreducibility-hierarchy` · **recorded-checked** · theorem · F01 · [record](scale-irreducibility-hierarchy.json) · [register](../../../../RESULTS.md)
 
-> ScaleIrreducibility (Tier B #22, 6 files, 110 theorems / 158 declarations) unifies scale irreducibility (k >= 2 anti-ranking, (m+1)^k interface bounds, withdrawal cascades), learned probe/encounter interfaces, and k -> k+1 causal lifts across L1-L3 with Periodic Table.
+> Exact interfaces distinguish every required drain profile. Above depth one, crossed contexts defeat a universal ranking. A reserve surplus and controlled loss under coarse observation can lift a viable interface to the next scale.
 
 <a id="laws--规律"></a>
 ## Laws
@@ -26,7 +26,7 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- ScaleIrreducibility (Tier B #22, L1-L3-constructive) verifies under Lean v4.30.0-rc2 + Mathlib ea11ccc via check_scale_irreducibility.py --with-tampers (receipt 20261127T171455.792574Z): Core has 0 authored axioms across 115 decls (8 compiler *.mk.injEq on propext); L2/L3 use standard axioms; 14/14 tampers pass.
+- Finite counting assumes capped profiles. The continuous lift takes its stated metric, error and reserve bounds. The core and learned-interface modules use the isolated L1 environment.
 - Pre-registered scale-irreducibility-lab (v1.0.0, freeze 87d9abebe, seeds 6001..6040) supports H3 pooling rescue (1.000 vs 0.000 withdrawal) while keeping DEFEATED walls where k*mu > S_ext (H1, H2: 0.000) and under std=0.95 noise + 1.15/tick stealth drain (H4: 0.000).
 
 **Not required by this target:**
@@ -50,13 +50,13 @@
 <a id="progress--已接通"></a>
 ## Progress
 
-1. Verified ScaleIrreducibility (102 theorems / 150 declarations, 0 authored Core axioms, 14/14 tampers) unifying #1 irreducibility and #2 scale-lift hierarchy across L1-L3. [study](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md#what-this-proves-together-uniting-1-and-2)
+1. Connected contextual anti-ranking and finite counting to their kernel forms, and bounded the error of continuous summaries by their Lipschitz extension condition. [study](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md#what-this-proves-together-uniting-1-and-2)
 2. Ran pre-registered scale-irreducibility-lab (v1.0.0, SHA 87d9abebe, seeds 6001..6040): H3 pooling SUPPORTED (1.000 vs 0.000); H1, H2, and H4 stress wall DEFEATED (0.000). [study](../../../../experiments/scale-irreducibility-lab/RESULTS.md#failures-and-stress-walls-first)
 
 <a id="evidence--证据"></a>
 ## Evidence
 
-Record dated 27 November 2026. Audited by Astra (gpt-6.2-astra/high, 01a21d93-d683-7d40-becf-adfe195a6756); verified under Lean v4.30.0-rc2 (20261127T171455.792574Z, 102 thms / 150 decls, 0 authored Core axioms, 14/14 -O tampers) and scale-irreducibility-lab (v1.0.0, H3 SUPPORTED, H1/H2/H4 DEFEATED).
+Receipt 20261129T003303.700269Z verifies 116 theorems and 165 declarations with 14 optimized semantic mutations. The L1 core and learned-interface module use zero authored axioms. The separate held-out scale lab supported pooling rescue and retained the H1, H2 and H4 defeat walls.
 
 Canonical source: [ScaleIrreducibility.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility.lean)
 
@@ -105,7 +105,8 @@ Aliases: `Becoming.ScaleIrreducibility.generated_context_hierarchy_strict`, `Bec
 
 - 27 November 2026: Landed Tier B #22 ScaleIrreducibility (5 files, 102 theorems / 150 declarations, 0 authored Core axioms, 14/14 negative tampers, Astra P0/P1/P2 audit resolved) unified with pre-registered scale-irreducibility-lab (v1.0.0, seeds 6001..6040, H3 SUPPORTED, H1/H2/H4 DEFEATED). AI-written.
 - 29 November 2026 (Wave 2A/2B Lean Reconnections): Rule-9 folded 6 ScaleIrreducibility.Core laws onto Core Kernel I (Becoming.Kernel.Enriched & FiniteCounting, 0 core axioms) and added Track C2 LipschitzApproxSummary McShane-Whitney characterization and representation-collapse obstruction walls to ScaleIrreducibility.ContinuousMargin; re-verified under check_scale_irreducibility.py --with-tampers (116 theorems / 165 declarations, 14/14 tampers). AI-written.
+- 29 November 2026 (AI-written). Reconciled the inherited kernel folds and continuous summary bounds with the current package and source-bound receipt.
 
 </details>
 
-Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-29T00:39:21+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
