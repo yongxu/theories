@@ -2,6 +2,7 @@ import Becoming.Acceptance
 import Becoming.Viability
 import Becoming.Keeping
 import Becoming.CommonResponse
+import Becoming.ControlKernel
 
 /-!
 # Guard horizon: keeping a guard by a choice of moves, over a horizon, from readings
@@ -122,8 +123,8 @@ theorem shielded_choice {n : Nat} {s : S} {q : A → Int} {lift : Int} (positive
 /-! ## Closed sets and the core's certificates -/
 
 /-- A set within the guard where some enabled move stays in the set. -/
-def Closed (K : S → Prop) : Prop :=
-  ∀ s, K s → guard s ∧ ∃ a, Enabled P s a ∧ ∀ t, P.step s a t → K t
+abbrev Closed (K : S → Prop) : Prop :=
+  Kernel.Modal.PostFixed (ControlKernel.ctrlOp P (Enabled P) guard) K
 
 section Choices
 
@@ -134,12 +135,12 @@ universe u v
 variable {S : Type u} {A : Type v} (P : Process S A) (guard : S → Prop)
 
 /-- The guard holds and some enabled move takes every outcome into the given class. -/
-def choiceStep (X : S → Prop) (s : S) : Prop :=
-  guard s ∧ ∃ a, Enabled P s a ∧ ∀ t, P.step s a t → X t
+abbrev choiceStep (X : S → Prop) (s : S) : Prop :=
+  ControlKernel.ctrlOp P (Enabled P) guard X s
 
 /-- The choice step is monotone in the predicate allowed for outcomes. -/
 theorem choice_mono : MonotoneStep (choiceStep P guard) :=
-  fun sub _ ⟨inside, a, live, later⟩ => ⟨inside, a, live, fun t st => sub t (later t st)⟩
+  fun sub => ControlKernel.ctrlOp_mono P (Enabled P) guard _ _ sub
 
 variable {S A : Type} {P : Process S A} {guard : S → Prop}
 
@@ -186,8 +187,7 @@ theorem viable_iff_every_horizon (within : ∀ x, guard x → x ∈ all) :
 closed set contains it. -/
 theorem viable_iff_closed (within : ∀ x, guard x → x ∈ all) :
     Viable P guard all.length s ↔ ∃ K, Closed P guard K ∧ K s :=
-  ⟨fun kept => ⟨_, viable_closed within, kept⟩,
-   fun ⟨_, closed, held⟩ => closed_viable P guard closed all.length s held⟩
+  (iter_iff_viable all.length s).symm.trans (ControlKernel.ctrlKernel_iff_iter within s).symm
 end ListedChoices
 
 /-- **A certificate of the core's viability law with an enabled move at each configuration is
