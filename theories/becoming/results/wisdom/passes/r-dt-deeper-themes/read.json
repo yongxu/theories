@@ -14,7 +14,12 @@
     "zh": "本行自有说法9条（存本文言8条：孟子4A17与7A26、中庸、老子四十八章及王弼注、系辞「生生之谓易」及朱熹注、庄子「方生方死」；引用梵文1条），链接49条连至本行诸题与记录，其中40条引用WT行的说法；按词头立目的术语7个（权、经、时中、执一、损、生生、方生）。两种相反读法按相反保留：数论之不作之见者，及以相续之灭为所求之善。"
   },
   "recheck": [
-    "the links' relations by a second reader before any page says they are checked",
-    "s-indian-jain-tattvartha-10-2-5 against row WT's sayings, if WT adds one for that passage"
+    {
+      "saying": "s-indian-jain-tattvartha-10-2-5",
+      "why": "verbatim text owed from the edition row WT read; replace by row WT's saying if WT adds one for that passage"
+    }
+  ],
+  "notes": [
+    "the links' relations want a second reader before any page says they are checked"
   ]
 }
