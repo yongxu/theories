@@ -1236,9 +1236,9 @@ class RepositoryConfigTests(unittest.TestCase):
         self.assertEqual(site.rewritten('MAP.md', where, rules), 'on its own:')
         zh = '（正文约十分钟）· [可搜索的读者网站](https://yongxu.github.io/theories/)。'
         self.assertEqual(site.rewritten('README.zh.md', zh, rules), '（正文约十分钟）。')
-        caption = '要浏览同一份数据，可在[读者网站](https://yongxu.github.io/theories/connections.html)上打开[连接图](map.html)，也可在本地克隆中打开；GitHub 只显示它的源码。'
+        caption = '可在[英文图](connections.svg)或[互动图](https://yongxu.github.io/theories/connections.html)中查看。'
         zh_page = site.rewritten('theories/becoming/results/atlas/CROSSWALK.zh.md', '# 对照表\n\n' + caption, rules)  # its other rule needs the title
-        self.assertTrue(zh_page.endswith('要浏览同一份数据，可打开[连接图](map.html)。'), zh_page)
+        self.assertTrue(zh_page.endswith('可在[英文图](connections.svg)或[互动图](map.html)中查看。'), zh_page)
 
     def test_no_page_of_the_site_says_the_site_is_yet_to_come(self):
         cfg = site.site_config()

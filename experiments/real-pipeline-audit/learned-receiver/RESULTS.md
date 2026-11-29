@@ -29,8 +29,8 @@ Run from this directory with a fresh output filename.
 ```sh
 python3 -B -O -m unittest -q test_study.py
 python3 -B -O score.py trials.jsonl.gz
-python3 -B -O run.py heldout /tmp/new-learned-receiver.jsonl.gz
-python3 -B -O score.py /tmp/new-learned-receiver.jsonl.gz
+python3 -B -O run.py heldout new-learned-receiver.jsonl.gz
+python3 -B -O score.py new-learned-receiver.jsonl.gz
 ```
 
 The archived first-run observation SHA-256 is `b0b26e86c129d735f15a087f5b9c32c0390ee2ed3237f7eb92ca01efe9430e36`. Rebuilding the optional historical snapshot uses NumPy. The reconstructed policy reproduced all seven archived metric panels exactly using NumPy 2.4.2 against the archive’s 2.5.3. The held-out run and its scorer need only Python’s standard library.

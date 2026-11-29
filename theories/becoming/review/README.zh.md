@@ -4,7 +4,7 @@
 
 从[自己熟悉的领域](#请审什么)选一条来看。定理用到的前提，正文有没有遗漏？回到古文的上下文，这样读还讲得通吗？两种解释都说得通时，怎样的观察能分出高下？每份材料都列出可供核对的原文、证明或观测。只答一条也欢迎。
 
-**试用一个新案例。** 读完[中文一页](../ONE-PAGE.zh.md)，选一个不熟悉的情境。写下你会怎样决定、依据什么信息、什么实际观察会让你改变决定。先保留第一次作答，再看评分说明。这里有两道英文练习：[两张裁切台](../../../experiments/wenli-reading-transfer/PUBLIC-MAP-TRANSFER.md)和[修车合作社](../../../experiments/wenli-reading-transfer/REPAIR-COOP-TRANSFER.md)。也欢迎用自己领域里的案例作答。
+**试用一个新案例。** 读完[中文一页](../ONE-PAGE.zh.md)，选一个不熟悉的情境。写下你会怎样决定、依据什么信息、什么实际观察会让你改变决定。这里有两道英文练习：[两张裁切台](../../../experiments/wenli-reading-transfer/PUBLIC-MAP-TRANSFER.md)和[修车合作社](../../../experiments/wenli-reading-transfer/REPAIR-COOP-TRANSFER.md)。也欢迎用自己领域里的案例作答。先保存第一次作答，再用[裁切台评分说明](../../../experiments/wenli-reading-transfer/PUBLIC-MAP-TRANSFER-KEY.md)或[修车合作社评分说明](../../../experiments/wenli-reading-transfer/REPAIR-COOP-TRANSFER-KEY.md)（均为英文）核对自己的推理。
 
 ## 这是什么理论
 
@@ -40,7 +40,7 @@
 
 每份材料末尾都有回复表。写下条目编号、判断（**可**、**可而须改**、**不可**或**无从判断**）和理由。指出原文行句、举一个反例，或写下你认为准确的说法，都能帮助别人核对。重新归类请用填好的表格作答。
 
-收到审查包的读者可以直接回信。自己找到这里的读者，也可以在仓库里修改相关页面，通过 pull request 提出订正。收入仓库的意见会公开，修订时 AI 工具也可能读到。是否署名、是否被引用，由你决定。
+收到审查包的读者可以直接回信。自己找到这里的读者，也可以在仓库里修改相关页面，通过 [pull request](https://github.com/yongxu/theories/compare) 提出订正。收入仓库的意见会公开，修订时 AI 工具也可能读到。是否署名、是否被引用，由你决定。
 
 ## 审查之后
 

@@ -4,7 +4,7 @@
 
 Choose one item in a [field you know](#what-is-asked). Does the theorem require a premise the chapter left out? Does a passage mean what the map takes it to mean? Would a different observation distinguish two explanations? Each dossier gives the passage, proof or observation behind its claims. A reply on a single item is welcome.
 
-**Try a new case.** Read the [one-page map](../ONE-PAGE.md), then pick an unfamiliar situation. Write the decision you would make, the information it depends on, and an observation that would make you change it. Keep your first answer before consulting the scoring notes. You can use either [the two cutting tables](../../../experiments/wenli-reading-transfer/PUBLIC-MAP-TRANSFER.md) or [the repair co-op](../../../experiments/wenli-reading-transfer/REPAIR-COOP-TRANSFER.md), or bring a case from your own field.
+**Try a new case.** Read the [one-page map](../ONE-PAGE.md), then pick an unfamiliar situation. Write the decision you would make, the information it depends on, and an observation that would make you change it. You can use either [the two cutting tables](../../../experiments/wenli-reading-transfer/PUBLIC-MAP-TRANSFER.md) or [the repair co-op](../../../experiments/wenli-reading-transfer/REPAIR-COOP-TRANSFER.md), or bring a case from your own field. After saving your first answer, compare your reasoning with the notes for [the cutting tables](../../../experiments/wenli-reading-transfer/PUBLIC-MAP-TRANSFER-KEY.md) or [the repair co-op](../../../experiments/wenli-reading-transfer/REPAIR-COOP-TRANSFER-KEY.md).
 
 ## What the theory is
 
@@ -40,7 +40,7 @@ Each dossier opens by naming the items to read **if you have one hour**: those o
 
 Each dossier ends with a response form. Give the item number, your verdict (**accept**, **accept with changes**, **reject** or **cannot judge**) and the reason. A line reference, a counterexample or a suggested wording helps others check your finding. For re-coding, use the completed sheet.
 
-If someone sent you the packet, you can reply directly. If you came to the repository on your own, you can propose a correction to the cited page in a pull request. Reviews kept in the repository are public and may be read by AI tools during revisions. You choose whether to be named or quoted.
+If someone sent you the packet, you can reply directly. If you came to the repository on your own, you can propose a correction to the cited page in a [pull request](https://github.com/yongxu/theories/compare). Reviews kept in the repository are public and may be read by AI tools during revisions. You choose whether to be named or quoted.
 
 ## What happens with a review
 

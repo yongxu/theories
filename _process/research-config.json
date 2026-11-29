@@ -259,7 +259,9 @@
       "theories/becoming/review/README.md",
       "theories/becoming/review/README.zh.md",
       "experiments/wenli-reading-transfer/PUBLIC-MAP-TRANSFER.md",
+      "experiments/wenli-reading-transfer/PUBLIC-MAP-TRANSFER-KEY.md",
       "experiments/wenli-reading-transfer/REPAIR-COOP-TRANSFER.md",
+      "experiments/wenli-reading-transfer/REPAIR-COOP-TRANSFER-KEY.md",
       "experiments/real-pipeline-audit/learned-receiver/PROTOCOL.md",
       "experiments/real-pipeline-audit/learned-receiver/RESULTS.md",
       "experiments/limited-sensor-oversight/README.md",
@@ -351,8 +353,8 @@
       },
       {
         "page": "theories/becoming/results/atlas/CROSSWALK.zh.md",
-        "pattern": "可在\\[读者网站\\]\\(https://yongxu\\.github\\.io/theories/connections\\.html\\)上打开\\[连接图\\]\\(map\\.html\\)，也可在本地克隆中打开；GitHub 只显示它的源码",
-        "to": "可打开[连接图](map.html)"
+        "pattern": "\\[互动图\\]\\(https://yongxu\\.github\\.io/theories/connections\\.html\\)",
+        "to": "[互动图](map.html)"
       },
       {
         "page": "theories/becoming/results/atlas/CROSSWALK.zh.md",
