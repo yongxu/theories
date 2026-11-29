@@ -1,0 +1,26 @@
+# EV17: draft the record and the chapter home text for the counts half
+
+AI-written brief, 29 November 2026. You draft text; you run no Lean and no heavy command (no render, no gate, no test suite: the Mac is shared and loaded). Write only inside `/Users/ren/theories/tmp/ev17-1129/records/`. No git command that changes anything.
+
+## What we are doing
+
+Read `/Users/ren/theories/AGENTS.md` (rules 1, 2, 4 and the anti-drift principle) and row EV17 on `/Users/ren/theories/_process/BECOMING-WORKBOARD.md`. Ren's point (`/Users/ren/theories/sources/15-codex-theory-conversations/2026-11-29-a-better-theory-of-evolution.md`): what selection favours depends on the horizon and the bigger system one is in; harmony and plurality are absent from the standard theory because it counts offspring over one generation at one level. EV17 is a first step toward a better theory of evolution. Lead with the discovery and the mechanism; premises stated exactly, once; no defensive caveats piled on.
+
+## The Lean (final for this half)
+
+`/Users/ren/theories/tmp/ev17-1129/join/Becoming/SelectionHorizon.lean`, module `Becoming.SelectionHorizon` (final path `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean`). Its counts half, on `RuleCapture.CarrierCounts`: a rule read from the share **with** it (the lock: `locked_threshold_exceeds_iff`, `locked_strict_start_exceeds`, `persistent_advantage_exceeds`) leaves the others' share below every bound from some step on; read **against** it (`band_iff_bounded_gaps`, `bounded_gaps_band`, `long_gap_leaves_band`, `witnessed_threshold_gaps_leave_band`, `strict_threshold_reads_against`), both kinds keep a share bounded away from zero exactly when the readings come at bounded gaps, with an explicit factor; where quiet stretches of every length are exhibited the band is lost at some step, and locating that step from merely refuted gap bounds is Markov's principle (`refuted_gap_bounds_refute_band`, `markov_of_locating_band_failure`). The one law under all of it: a strict rule held for `G` steps moves the ratio by `((K+1)/K)^G` (`carriers_gain`, `others_gain`). Read the statements and docstrings themselves; the module docstring is a placeholder. Read `RuleCapture.lean`'s module docstring for the lock it builds on.
+
+## Templates and rules
+
+- Schema 2 rules and caps: `/Users/ren/theories/_process/RESULT-WORKFLOW.md`, section "Writing a record (schema 2)" (caps are errors for `title`, `statement`, `validation_scope`, `next_delta`).
+- Template records: `git -C /Users/ren/theories show claude/joint-kj-ra-20261129:theories/becoming/results/records/a-selection-read-from-its-share-closed-over-its-reserve.json` (the newest record of a new module), and `theories/becoming/results/records/capture-through-the-rule.json` (the lock's own record), `selection-within-and-among-groups.json`.
+- Shared boundary keys: `theories/becoming/results/data/standard-boundaries.json`.
+- Home sections: chapter `theories/becoming/chapters/04-LIFE.md` (§5's table rows and §6), and `02-MAP.md` around `r-capture-through-the-rule`.
+
+## Produce
+
+1. `records/a-rule-read-with-or-against-its-share.json` (choose a better id if one says it more exactly; ids are lowercase-hyphenated): schema 2, bilingual (`en`/`zh`) in every public field, `status` as the template for a compiled, not independently reviewed result uses, `laws` one per law with its declarations (full names `Becoming.SelectionHorizon.…`), `hypotheses`, `does_not_show` typed (include: shares are counted by cross-multiplication, not rationals; a share below `1/N` in a finite population of `N` is a kind lost, which is a reading, not proved here; the threshold reads at the half only; that an actual population meets the premises is a recognition), `dependencies`/`related` (`capture-through-the-rule` and what else fits), `references` with the module path and its declarations. For `proof_bindings`, source hashes and receipts, put the template's shape with the value `"TO-BIND"`: the batch run binds them on the combined tree. `history`: one note (the claim, Ren's word, built in parallel lanes, two independent reads folded in).
+2. `records/HOME-counts.md`: the chapter 4 home text for this record, in the chapter's own style (an anchor `<a id="r-<id>"></a>`, a bold theorem lead, the statements with their declarations in backticks, one sentence placing it against `RuleCapture`'s lock and §6's fixation), plus exactly where it goes in `04-LIFE.md` (after which line or anchor), and a one-line pointer to add in `02-MAP.md` beside `r-capture-through-the-rule` if one belongs there.
+3. `records/NOTES.md`: any place where the Lean does not support a sentence you wanted, and any caps you had trouble with.
+
+Keep the English plain: one idea a sentence, the relation the theorem states written as that relation.

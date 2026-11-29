@@ -1,0 +1,22 @@
+# Lane b: a rule held strictly moves the ratio geometrically; the lock and the lost band are its cases
+
+Cap: 20 Lean runs. Module: `Becoming.SelectionHorizonGrowth` at `b/Becoming/SelectionHorizonGrowth.lean`, importing `Becoming.SelectionHorizonDefs`.
+
+Read first: `LEAN/becoming/Becoming/PaceCore.lean` (`turn`, `paced`, `paced_succ`: at step `t` the population steps by the rule in force at `t`; where `reads t`, the rule in force at `t + 1` is the reading of the population and rule at `t`, else the rule is kept) and `LEAN/becoming/Becoming/RuleCapture.lean` whole (`Locked`, `locked_stays`, `locked_rises`, `favouring_locks`, `CarrierCounts`, `order`, `favours`, `select`, `threshold`, `threshold_above`, `always_step`, `rises_strictly`, `margin_course`). Also look at `Becoming/Frequency.lean` (`runaway_of_roundTrip`, `carried_le_of_rare`) for exponential-versus-polynomial lemmas already proved, before writing your own.
+
+## Targets
+
+**B1. The one law: a rule held strictly moves the ratio by a factor `(K + 1) / K` a step.** Along `paced CarrierCounts.select hR reads c` (any reading `hR`), where no step in `[t, t + G)` is a reading step, the rule in force is the same at every step from `t` to `t + G`. Where that rule `g` has `StrictlyFavours g` and `Bounded K g`:
+`carrier t * other (t + G) * (K + 1) ^ G ≤ carrier (t + G) * other t * K ^ G` (counts of `.1` at those steps). The mirror for `StrictlyDisfavours g`. One lemma per direction, or one law with the direction as a parameter if that is shorter.
+
+**B2. Exponentials outgrow a factor.** For every `M` and `0 < K` there is `G` with `M * K ^ G < (K + 1) ^ G` (search the stock first; a Bernoulli bound by induction is enough).
+
+**B3. The lock: the others' share falls below every bound.** On `paced CarrierCounts.select (CarrierCounts.threshold hi lo) reads c`, where `StrictlyFavours hi`, `Bounded K hi`, the start is `RuleCapture.Locked order favours (threshold hi lo) c`, carriers are present, and some step is a reading step: for every `M` there is `t` with `M * other t < carrier t`. The lock must do the work: use `locked_stays` / `locked_rises` (or `favouring_locks`) to keep the share at or above the half, so the rule read is `hi` after the first reading step, then B1 and B2. State first a general form if it is cleaner: along any course whose rule in force from some step on is strict-favouring and bounded, the others' share falls below every bound; the lock is then a case. Name any further premise the lock needs (for instance on `lo`).
+
+**B4. A gap long enough breaks any band.** On the course read against the share, `paced CarrierCounts.select (CarrierCounts.threshold down up) reads (x₀, g₀)`, with `StrictlyDisfavours down`, `StrictlyFavours up`, `g₀` strict either way, all three `Bounded K`, and carriers present: for every `M` there is `G` such that wherever no step of `[t, t + G)` is a reading step, `¬ WithinFactor M` holds at `t` or at `t + G`. (The rule in force at every step is `g₀`, `down` or `up`, so it is strict and bounded.)
+
+**B5. A band forces bounded gaps.** From B4: where `∀ t, WithinFactor M (paced … t).1`, then `GapsAtMost G reads` for B4's `G`. This needs a bounded search over `[t, t + G)` for a reading step; `reads` is `Bool`-valued, so the search is decidable by recursion on `G` with no axiom. Also state the corollary: where `∀ r, ¬ GapsAtMost r reads`, for every `M` some step is not `WithinFactor M`.
+
+Lane a proves the converse of B5 (bounded gaps keep a band); the coordinator joins the two into one equivalence. Do not prove lane a's band.
+
+All statements on counts by cross-multiplication, in `Nat`, as `RuleCapture` does: no rationals.

@@ -326,6 +326,11 @@
       "base": "general",
       "note": "RuleCapture: loop locks share and rule"
     },
+    "a-rule-read-with-or-against-its-share": {
+      "region": "life",
+      "base": "general",
+      "note": "SelectionHorizon: read with the share a strict lock leaves the others below every bound; read against it both kinds keep a share exactly when the reading gaps are bounded"
+    },
     "causal-models-as-processes": {
       "region": "knowing",
       "base": "frame",
@@ -1890,6 +1895,11 @@
       "region": "life",
       "base": "old-base",
       "note": "GroupEnding"
+    },
+    "the-verdict-on-a-kind-at-the-horizon-and-in-the-system": {
+      "region": "life",
+      "base": "old-base",
+      "note": "SelectionHorizon: the drawers' selected rise ends their condition by a computed bound; the whole then selects against drawing where the holders' condition is their own, and every group ends where it is shared"
     },
     "selection-right-exactly-where-read": {
       "region": "knowing",
