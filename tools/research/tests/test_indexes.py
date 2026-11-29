@@ -1,6 +1,7 @@
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -266,14 +267,26 @@ class IndexTests(unittest.TestCase):
             (root / indexes.CANONICAL).write_text('| Kind | Chapter | Status |\n|---|---|---|\n| Method | [NONDUAL-METHOD](NONDUAL-METHOD.md) | Read first. |\n')
             self.assertEqual(indexes.chapter_table(root), {'NONDUAL-METHOD.md': ('Method', 'Read first.')})
 
-    def test_shared_source_numbers_get_letters(self):
+    def test_source_indexes_use_git_visible_groups_and_readmes(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            for d in ('15-a', '15-b', '16-c', 'named'):
-                (root / 'sources' / d).mkdir(parents=True)
-            with patch.object(indexes, 'files_under', return_value=[]):
-                groups = {g['dir']: g['alias'] for g in indexes.source_groups(root)}
-            self.assertEqual(groups, {'15-a': '15a', '15-b': '15b', '16-c': '16', 'named': ''})
+            subprocess.run(['git', 'init', '-q'], cwd=root, check=True)
+            for name in ('15-a/README.md', '15-b/ignored.md', '15-c/README.md', '15-c/record.md',
+                         '16-d/attachments/note.md', 'named/.gitkeep', '.hidden/note.md', '__pycache__/note.md'):
+                path = root / 'sources' / name
+                path.parent.mkdir(exist_ok=True, parents=True)
+                path.write_text('# ' + name + '\n')
+            subprocess.run(['git', 'add', 'sources/15-a/README.md', 'sources/named/.gitkeep'], cwd=root, check=True)
+            (root / '.gitignore').write_text('sources/15-b/\nsources/15-*/README.md\n')
+
+            groups = {g['dir']: g for g in indexes.source_groups(root)}
+            self.assertEqual({d: g['alias'] for d, g in groups.items()},
+                             {'15-a': '15a', '15-c': '15b', '16-d': '16', 'named': ''})
+            self.assertEqual(groups['15-a']['title'], '15-a/README.md')
+            self.assertEqual((groups['15-c']['files'], groups['15-c']['readme'], groups['15-c']['title']),
+                             (1, None, ''))
+            self.assertEqual({r['path'] for r in indexes.directive_records(root)},
+                             {'sources/15-a/README.md', 'sources/15-c/record.md', 'sources/16-d/attachments/note.md'})
 
     def test_every_index_page_is_marked_generated(self):
         pages = indexes.render()

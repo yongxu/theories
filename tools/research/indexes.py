@@ -385,25 +385,34 @@ def reviews_ledger(root: Path = ROOT) -> str:
 
 # ------------------------------------------------------------------ sources
 
+def source_group_files(root: Path) -> dict[str, list[str]]:
+    """Group Git-visible source files by top-level directory, excluding hidden and cache groups."""
+    groups = defaultdict(list)
+    for path in files_under(SOURCES, root):
+        parts = path.split('/', 2)
+        if len(parts) == 3 and not parts[1].startswith('.') and parts[1] != '__pycache__':
+            groups[parts[1]].append(path)
+    return groups
+
+
 def source_groups(root: Path = ROOT) -> list[dict]:
-    """Every directory directly under sources/, with a number alias: a number two groups share
+    """Every represented source group, with a number alias: a number two groups share
     gets a / b in name order (15a, 15b; 32a, 32b; 36a, 36b)."""
-    dirs = sorted(p.name for p in (root / SOURCES).iterdir() if p.is_dir() and not p.name.startswith('.') and p.name != '__pycache__')
-    numbers = Counter(re.match(r'(\d+)-', d).group(1) for d in dirs if re.match(r'\d+-', d))
+    groups = source_group_files(root)
+    numbers = Counter(re.match(r'(\d+)-', d).group(1) for d in groups if re.match(r'\d+-', d))
     seen = Counter()
-    files = files_under(SOURCES, root)
     out = []
-    for d in dirs:
+    for d, mine in sorted(groups.items()):
         m = re.match(r'(\d+)-', d)
         alias = ''
         if m:
             n = m.group(1)
             alias = n + ('abcdefgh'[seen[n]] if numbers[n] > 1 else '')
             seen[n] += 1
-        mine = [p for p in files if p.startswith(f'{SOURCES}/{d}/')]
         readme = f'{SOURCES}/{d}/README.md'
-        out.append({'dir': d, 'alias': alias, 'files': len(mine), 'readme': readme if (root / readme).exists() else None,
-                    'title': title(readme, root) if (root / readme).exists() else '',
+        has_readme = readme in mine
+        out.append({'dir': d, 'alias': alias, 'files': len(mine), 'readme': readme if has_readme else None,
+                    'title': title(readme, root) if has_readme else '',
                     'dates': sorted({date_of(Path(p).name) for p in mine if date_of(Path(p).name)})})
     return out
 
@@ -465,10 +474,11 @@ def register_labels(root: Path = ROOT) -> dict[str, str]:
 
 def directive_records(root: Path = ROOT) -> list[dict]:
     labels = register_labels(root)
-    groups = sorted(p.name for p in (root / SOURCES).iterdir() if p.is_dir() and any(('sources/' + p.name).startswith(g) for g in DIRECTIVE_GROUPS))
     out = []
-    for g in groups:
-        for p in files_under(f'{SOURCES}/{g}', root):
+    for g, files in source_group_files(root).items():
+        if not f'{SOURCES}/{g}'.startswith(DIRECTIVE_GROUPS):
+            continue
+        for p in files:
             name = Path(p).name
             if name.startswith('.'):
                 continue
