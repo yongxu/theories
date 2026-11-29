@@ -791,11 +791,11 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean`
 
-Imports: `ConstructiveSynthesis.PartialObsSynthesis`, `ConstructiveSynthesis.APSSelfGeneration`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`, `ConstructiveSynthesis.VilleSupermartingale`, `ConstructiveSynthesis.DiscreteMetastability`, `ConstructiveSynthesis.WaldChernoffDetection`, `ConstructiveSynthesis.NonStationarySGDTracking`
+Imports: `ConstructiveSynthesis.PartialObsSynthesis`, `ConstructiveSynthesis.APSSelfGeneration`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`, `ConstructiveSynthesis.VilleSupermartingale`, `ConstructiveSynthesis.DiscreteMetastability`, `ConstructiveSynthesis.WaldChernoffDetection`, `ConstructiveSynthesis.NonStationarySGDTracking`, `ConstructiveSynthesis.StochasticDissipativity`, `ConstructiveSynthesis.ControlBridge`, `ConstructiveSynthesis.GfpBridge`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [ConstructiveSynthesis.constructive_synthesis_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean#L59) | 59 |
+| [ConstructiveSynthesis.constructive_synthesis_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean#L71) | 71 |
 
 </details>
 
@@ -903,6 +903,31 @@ Definitions and types:
 
 </details>
 
+<a id="module-dc2e3381e567"></a>
+
+<details>
+<summary>ControlBridge.lean — 6 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ControlBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ControlBridge.lean`
+
+Imports: `ConstructiveSynthesis.PartialObsSynthesis`, `Becoming.ControlKernel`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ConstructiveSynthesis.ControlBridge.safetyOp_iff_ctrlOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ControlBridge.lean#L45) | 45 |
+| [ConstructiveSynthesis.ControlBridge.winningBelief_eq_ctrlKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ControlBridge.lean#L54) | 54 |
+| [ConstructiveSynthesis.ControlBridge.mem_winningBelief_iff_ctrlKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ControlBridge.lean#L73) | 73 |
+| [ConstructiveSynthesis.ControlBridge.winningBelief_iff_policy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ControlBridge.lean#L82) | 82 |
+
+Definitions and types:
+
+- `def` [ConstructiveSynthesis.ControlBridge.beliefProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ControlBridge.lean#L37) (L37)
+- `def` [ConstructiveSynthesis.ControlBridge.beliefGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ControlBridge.lean#L41) (L41)
+
+</details>
+
 <a id="module-0d003dedd517"></a>
 
 <details>
@@ -950,6 +975,35 @@ Definitions and types:
 - `def` [ConstructiveSynthesis.Metastability.unnormExp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/DiscreteMetastability.lean#L269) (L269)
 - `def` [ConstructiveSynthesis.Metastability.ExpAdditiveSlackBarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/DiscreteMetastability.lean#L289) (L289)
 - `def` [ConstructiveSynthesis.Metastability.biasedWalkStorage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/DiscreteMetastability.lean#L431) (L431)
+
+</details>
+
+<a id="module-e35412fb59b1"></a>
+
+<details>
+<summary>GfpBridge.lean — 10 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/GfpBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/GfpBridge.lean`
+
+Imports: `Becoming.Kernel.Modal`, `ConstructiveSynthesis.APSSelfGeneration`, `ConstructiveSynthesis.PartialObsSynthesis`, `Mathlib.Order.FixedPoints`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ConstructiveSynthesis.GfpBridge.predOp_monotoneOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/GfpBridge.lean#L43) | 43 |
+| [ConstructiveSynthesis.GfpBridge.gfp_eq_modalGfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/GfpBridge.lean#L47) | 47 |
+| [ConstructiveSynthesis.GfpBridge.mem_gfp_iff_modalGfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/GfpBridge.lean#L57) | 57 |
+| [ConstructiveSynthesis.GfpBridge.gfp_unfold_via_modal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/GfpBridge.lean#L63) | 63 |
+| [ConstructiveSynthesis.GfpBridge.le_gfp_via_modal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/GfpBridge.lean#L71) | 71 |
+| [ConstructiveSynthesis.GfpBridge.selfGenSet_eq_modalGfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/GfpBridge.lean#L86) | 86 |
+| [ConstructiveSynthesis.GfpBridge.selfGenSet_unfold_via_modal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/GfpBridge.lean#L91) | 91 |
+| [ConstructiveSynthesis.GfpBridge.aps_self_generation_via_modal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/GfpBridge.lean#L96) | 96 |
+| [ConstructiveSynthesis.GfpBridge.winningBelief_eq_modalGfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/GfpBridge.lean#L109) | 109 |
+
+Definitions and types:
+
+- `def` [ConstructiveSynthesis.GfpBridge.predOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/GfpBridge.lean#L39) (L39)
 
 </details>
 
@@ -1047,7 +1101,7 @@ Definitions and types:
 <a id="module-7bc95277032b"></a>
 
 <details>
-<summary>PartialObsSynthesis.lean — 116 explicit declarations</summary>
+<summary>PartialObsSynthesis.lean — 117 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean) · [Theory](../../KERNEL.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
@@ -1117,8 +1171,9 @@ Imports: `Becoming.Frame`, `Becoming.Viability`, `Becoming.PredicateIteration`, 
 | [ConstructiveSynthesis.PartialObs.coupledBus_ignoring_coupling_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean#L1777) | 1777 |
 | [ConstructiveSynthesis.PartialObs.coupledBusFeedback_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean#L1794) | 1794 |
 | [ConstructiveSynthesis.PartialObs.safetyOp_monotoneStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean#L1826) | 1826 |
-| [ConstructiveSynthesis.PartialObs.winningBelief_iff_predicateIteration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean#L1835) | 1835 |
-| [ConstructiveSynthesis.PartialObs.winningBelief_iff_predicateIteration_fintype](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean#L1866) | 1866 |
+| [ConstructiveSynthesis.PartialObs.mem_winningBelief_iff_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean#L1834) | 1834 |
+| [ConstructiveSynthesis.PartialObs.winningBelief_iff_predicateIteration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean#L1848) | 1848 |
+| [ConstructiveSynthesis.PartialObs.winningBelief_iff_predicateIteration_fintype](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean#L1861) | 1861 |
 
 Definitions and types:
 
@@ -1336,6 +1391,66 @@ Definitions and types:
 - `structure` [ConstructiveSynthesis.ReflectiveCapture.OpenFutureInstance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean#L1621) (L1621)
 - `def` [ConstructiveSynthesis.ReflectiveCapture.coarseContinuationProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean#L1704) (L1704)
 - `def` [ConstructiveSynthesis.ReflectiveCapture.renewalSource](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean#L1708) (L1708)
+
+</details>
+
+<a id="module-51c8761b6d75"></a>
+
+<details>
+<summary>StochasticDissipativity.lean — 41 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean`
+
+Imports: `ConstructiveSynthesis.VilleSupermartingale`, `Becoming.Kernel.DissipativeOpen`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ConstructiveSynthesis.StochasticDissipativity.stepExp_eq_treeExp_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L56) | 56 |
+| [ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.isNonnegSupermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L65) | 65 |
+| [ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L77) | 77 |
+| [ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound_live](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L88) | 88 |
+| [ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound_alpha](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L101) | 101 |
+| [ConstructiveSynthesis.StochasticDissipativity.stochastic_stretch_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L116) | 116 |
+| [ConstructiveSynthesis.StochasticDissipativity.stochastic_horizon_markov](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L126) | 126 |
+| [ConstructiveSynthesis.StochasticDissipativity.realOrderedScale_rightCancellative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L160) | 160 |
+| [ConstructiveSynthesis.StochasticDissipativity.SureDissipative.toExpected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L171) | 171 |
+| [ConstructiveSynthesis.StochasticDissipativity.sure_sublevel_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L198) | 198 |
+| [ConstructiveSynthesis.StochasticDissipativity.sure_sublevel_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L207) | 207 |
+| [ConstructiveSynthesis.StochasticDissipativity.sure_storage_le_initial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L214) | 214 |
+| [ConstructiveSynthesis.StochasticDissipativity.sure_crossing_prob_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L223) | 223 |
+| [ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L255) | 255 |
+| [ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L274) | 274 |
+| [ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.weighted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L289) | 289 |
+| [ConstructiveSynthesis.StochasticDissipativity.coupled_stochastic_sublevel_exit_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L302) | 302 |
+| [ConstructiveSynthesis.StochasticDissipativity.weighted_stochastic_sublevel_exit_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L315) | 315 |
+| [ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.finsetSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L330) | 330 |
+| [ConstructiveSynthesis.StochasticDissipativity.finset_stochastic_sublevel_exit_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L349) | 349 |
+| [ConstructiveSynthesis.StochasticDissipativity.parity_cons](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L382) | 382 |
+| [ConstructiveSynthesis.StochasticDissipativity.stepExp_const_of](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L387) | 387 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping₁_expectedDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L393) | 393 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping₂_expectedDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L404) | 404 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping_pooled_neutral](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L416) | 416 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping_parts_not_neutral](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L424) | 424 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping_parts_not_supermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L430) | 430 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping_pair_exit_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L445) | 445 |
+| [ConstructiveSynthesis.StochasticDissipativity.ping_part_exit_bound_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L454) | 454 |
+| [ConstructiveSynthesis.StochasticDissipativity.stochastic_pair_nonvacuous_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L467) | 467 |
+
+Definitions and types:
+
+- `structure` [ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L48) (L48)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.realOrderedScale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L150) (L150)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.SureDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L165) (L165)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.historyComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L187) (L187)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.fairCoin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L366) (L366)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.pingV₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L370) (L370)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.pingV₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L372) (L372)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.pingDraw₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L374) (L374)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.pingSupply₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L376) (L376)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.pingDraw₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L378) (L378)
+- `def` [ConstructiveSynthesis.StochasticDissipativity.pingSupply₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean#L380) (L380)
 
 </details>
 

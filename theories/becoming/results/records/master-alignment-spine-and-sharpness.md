@@ -69,7 +69,7 @@ Reading: unites L0-L3 into one checkable core spine showing when coupled adaptiv
 - related, not a proved adapter: [continuous-stochastic-alignment-reals](continuous-stochastic-alignment-reals.md). Mathlib ℝ periphery sibling proving continuous inertia, delay variance, metric contraction, and linear FA bounds excluded from L5's 0-axiom core (CE12/CE13).
 - related, not a proved adapter: [polynomial-dynamic-interfaces-and-coupled-laxity](polynomial-dynamic-interfaces-and-coupled-laxity.md). Holds the coupled case the decoupled transfer here leaves out: coupled_closed_lax_kernel composes lax simulations of two fixed OpenComponents over a shared substrate under small-gain headroom.
 
-**Used by:** [whole-becoming-master-spine](whole-becoming-master-spine.md)
+**Used by:** [a-selection-read-from-its-share-closed-over-its-reserve](a-selection-read-from-its-share-closed-over-its-reserve.md) · [whole-becoming-master-spine](whole-becoming-master-spine.md)
 
 <a id="sources--来源"></a>
 ### Sources
