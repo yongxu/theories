@@ -1,0 +1,20 @@
+{
+  "id": "r-dt-deeper-themes",
+  "reader": "Claude (Opus 5.5), for row DT; sayings chosen and placed by the row's session, links checked against the Lean by row DT's final readers (Opus)",
+  "date": "2026-11-30",
+  "scope": "Sayings beside row DT's laws of ending and letting go, flourishing beyond continuing, practical wisdom, and the three opens (memory against noise, the second order of widening, how new kinds form): the Chinese sayings the themes were read by, and row WT's hand-off passages for these themes.",
+  "method": "Stored Chinese sayings read verbatim from their files by substring and hashed (path, sha256, line), by tmp/deeper-themes-2026-11-29/emit_sayings.py, copied in the study folder's scripts/; row WT's passages cited by WT's own saying ids, not copied (33 writings, 40 WT sayings linked); one passage WT holds no saying for (Tattvārthasūtra 10.2–5) kept as a cited saying with its text owed; links state the relation to the law and its premises in a note; validated with row WS's validator v2, 0 errors.",
+  "absent": [
+    "a stored original of Zhuangzi 至乐 鼓盆而歌 (not in sources/; not used)",
+    "the verbatim text of Tattvārthasūtra 10.2–5 (cited through row WT's report, owed)",
+    "a second reader of the 49 links' relations (read by the row's session only)"
+  ],
+  "summary": {
+    "en": "9 sayings of this row (8 stored Classical Chinese texts: Mencius 4A17 and 7A26, the Zhongyong, Laozi 48 with Wang Bi's notes, the Xici's 生生之谓易 with Zhu Xi's note, Zhuangzi's 方生方死; 1 cited Sanskrit), 49 links to row DT's themes and records, 40 of them citing row WT's sayings, 7 terms keyed by headword (权, 经, 时中, 执一, 损, 生生, 方生). Two contraries kept as contraries: Sāṃkhya's witness that never acts, and the cessation of continuation as the good sought.",
+    "zh": "本行自有说法9条（存本文言8条：孟子4A17与7A26、中庸、老子四十八章及王弼注、系辞「生生之谓易」及朱熹注、庄子「方生方死」；引用梵文1条），链接49条连至本行诸题与记录，其中40条引用WT行的说法；按词头立目的术语7个（权、经、时中、执一、损、生生、方生）。两种相反读法按相反保留：数论之不作之见者，及以相续之灭为所求之善。"
+  },
+  "recheck": [
+    "the links' relations by a second reader before any page says they are checked",
+    "s-indian-jain-tattvartha-10-2-5 against row WT's sayings, if WT adds one for that passage"
+  ]
+}

@@ -24,6 +24,30 @@ Each stage says what it advances (AGENTS rule 6), what it builds, the tests said
 
   It gives 0 errors on all three rows, row WT's 43 stored texts passing under the stricter rule. On a deliberate copy it fails with the clash named.
 
+## Where the build stands (30 November 2026, branch `claude/ws-build-20261130`)
+
+Built at Ren's "long horizon, elegant outcome, please, finish", for the train after TR-30N. Focused tests only, no full gate.
+
+- **Stage 1, built:**
+  - `tools/research/stores.py`: the record-store convention, the owner check by the row a commit's subject names, and the one-command commit;
+  - `tools/research/wisdom.py`: the validator moved here, with a shim at its old path; it checks the whole store, takes languages and scripts from the ISO tables, and accepts a stored source only where git tracks it;
+  - the light `wisdom` gate check;
+  - strict skipping modifications to the wisdom store;
+  - row WT's eight passes moved into the store with their `read.json`.
+- **Stage 1, not yet:**
+  - **additions** to the store still reach strict until row NS's stage 3 changes its read set, so test 2 ("a light commit") holds for modifications only;
+  - the owner check's replay over 29 November's board sweeps needs row NS's board stores, so test 3 is shared acceptance still to run;
+  - **rows DT and WD's passes** wait for their owners' word.
+- **Stage 2, built:**
+  - the wisdom tables in `atlas_index.py`'s full index, with independent lines and the views (matrix, reach, gaps, word senses);
+  - search in every script, which folds Arabic and Hebrew marks and case and matches queries of one or two characters by substring.
+- **Stage 2, owed:**
+  - the headword match key's IAST, ISO 15919 and Devanagari join;
+  - Han variants by direct Unihan pairs;
+  - the probable-duplicates view;
+  - the JOINS page's wisdom counts.
+- **Stage 5, smallest form, built:** one page per wisdom with a law, written by `wisdom.py pages`, which the train runs.
+
 ## Stage 1: the store, `stores.py` and the shared gate rule
 
 - **Advances:** tonight's readings land in the repository without loss, any number of sessions can add to them at once, and the board design's stores have a home to declare into. One mechanism instead of two.
