@@ -27,6 +27,34 @@ A run is done by a session fresh to this night, after the tools are built, since
 
 What a run feeds, beyond its pages: the index lists teachings with no counterpart, and wisdoms that have sayings but no law. Those lists are the queue for new Lean. Each is claimed on its own (rules 1 and 2). Recognising a law in a passage is a reading; proving a new one is a different piece of work.
 
+## The standard: when a pass qualifies (合格)
+
+A pass qualifies as a textual mapping of 道理 when each of these holds. They follow the authority order of the orthogonal plane (AGENTS.md):
+- **Tier 1:** a law is a result record and its checked Lean declarations, never restated here;
+- **Tier 2:** a link, and a wisdom's name and statement, are controlled readings in English and Chinese, labelled as readings;
+- **Tier 3:** a crest is coined, and never a saying.
+
+The sayings themselves are the sources, quoted as written. Honesty is the floor and not the aim: a page leads with the law and the sayings, with the readings and their checks beside them.
+
+| # | The pass qualifies when | Checked by | Now |
+|---|---|---|---|
+| 1 | every saying's text is as its edition has it (canonical equivalents alike, compatibility ideographs kept), found in its stored file by a named decoder, or else cited with edition and locator, or withheld with the reason | `wisdom.py check` | enforced |
+| 2 | every language and script is a standard code (ISO 639-3, ISO 15924), and every saying names its system of thought apart from its language | `wisdom.py check` | enforced |
+| 3 | a saying held elsewhere is cited, not copied; a term is keyed by its headword, with surface forms kept | `wisdom.py check` | enforced |
+| 4 | a stored source is tracked in git, and nothing restricted by copyright or by its community is published | `wisdom.py check` | enforced |
+| 5 | every link is a reading: it names its reader, its relation from the closed list, the part of the saying and what in the law it meets; no placeholder stands as a relation | `wisdom.py check` for the fields; the second reader for the reading | relation enforced; reader, part and note **next round** (row DT's placeholders passed the check and were caught only by the second reader) |
+| 6 | "no counterpart" is said only after the stock was searched by meaning, and the `absent` list says what was searched | the second reader; `wisdom.py find` | reader-checked; `find` **next round** |
+| 7 | a link says how a saying bears on a law, and never that the law decides the saying's value claim, or the reverse (Firewall 2) | the second reader | reader-checked |
+| 8 | where one saying comes from another, `derives_from` says so, so that independent lines are counted honestly | `wisdom.py check` for the kinds; the second reader for what is missing | partly enforced |
+| 9 | a second reader who wrote none of the links samples the pass under a rule frozen before reading, blind to its relations, and the sample passes (agree or near at least 85% of judged, agree at least 60%, cannot judge at most 20%) | the frozen rule; `wisdom.py second-read` | procedure; command and landing gate **next round** |
+| 10 | Ren, or a reader he names, reads one wisdom's page from the pass and can see how the languages and systems map onto it | Ren | per run |
+
+Where the first passes stand:
+- **Row WT** qualifies on 1–4 and 9 (88.6%, an upper bound, since its relations were visible to the reader), and on 10 through the page Ren read.
+- **Row DT's pass as drawn** did not qualify on 9. Its corrected pass waits for a new sample.
+
+A page will show each pass's standing against this table, rather than one "checked" for all (**next round**).
+
 ## Who does what
 
 - **Ren:** picks the paradigms, approves each download batch, decides on copyright and community-restricted material, and reads one page per run.
