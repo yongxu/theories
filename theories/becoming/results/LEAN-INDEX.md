@@ -19,7 +19,7 @@ Valid inference, recognition, motivation, implementation and universal scope are
 <a id="覆盖范围--coverage"></a>
 ## Coverage
 
-The inventory contains **2,331 `.lean` paths and 1,944 distinct byte contents**, including 121 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
+The inventory contains **2,332 `.lean` paths and 1,945 distinct byte contents**, including 121 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
 
 | File role | Paths |
 |---|---:|
@@ -27,9 +27,9 @@ The inventory contains **2,331 `.lean` paths and 1,944 distinct byte contents**,
 | Development attempt | 1,138 |
 | Historical draft | 3 |
 | Imported archive | 23 |
-| Working source | 1,154 |
+| Working source | 1,155 |
 
-The working-source and audit entries contain **37,213 explicit theorem/lemma occurrences** and 55,921 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
+The working-source and audit entries contain **37,221 explicit theorem/lemma occurrences** and 55,938 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
 
 Hidden, ignored and untracked files are included; `.git`, `.lake`, `.build`, `node_modules`, `.venv`, `venv`, `__pycache__` and other sessions' worktrees (`.claude/worktrees`) are excluded, and directory symlinks are not followed. Archives and attempts remain in the JSON inventory without repeating them in the main table; saved copies in run, check, snapshot and history folders are neither read nor listed, each being bound by its own run's receipt, so a checker run leaves this catalogue unchanged. Working-source is a documentary role, not acceptance or verification status.
 
@@ -52,7 +52,7 @@ The scan lists explicit theorem, lemma, def, abbrev, structure, inductive, opaqu
 | [Concern and shared activity](#group-concern) | 15 |
 | [Organizational formation through revisable evaluation](#group-shared) | 66 |
 | [Generative core and relational structure](#group-core) | 149 |
-| [Other formal studies](#group-other) | 52 |
+| [Other formal studies](#group-other) | 53 |
 
 <a id="group-becoming-core"></a>
 
@@ -1364,6 +1364,7 @@ Conceptual entry: [GENERATIVE-GROUNDING](../history/GENERATIVE-GROUNDING.md) (ea
 | [SharedStockInstances](../../../experiments/market-generativity/meta-attractor/SharedStockInstances.lean) · [Names](lean-declarations/other.md#module-cb1d1649776a) | 4 | 1 | [Theory](../history/THE-THEORY-OF-BECOMING-2026-10-20.zh.md) · [Package notes](../../../experiments/market-generativity/meta-attractor/README.md) |
 | [TestingReorganization](../../../experiments/market-generativity/meta-attractor/TestingReorganization.lean) · [Names](lean-declarations/other.md#module-e1b765e5997b) | 43 | 40 | [Package notes](../../../experiments/market-generativity/meta-attractor/README.md) |
 | [VersionedTaskInstances](../../../experiments/market-generativity/meta-attractor/VersionedTaskInstances.lean) · [Names](lean-declarations/other.md#module-f82d00be1c12) | 22 | 8 | [Theory](../history/THE-THEORY-OF-BECOMING-2026-10-20.zh.md) · [Package notes](../../../experiments/market-generativity/meta-attractor/README.md) |
+| [MatchedHandoff](../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean) · [Names](lean-declarations/other.md#module-42828483000c) | 8 | 9 | [Package notes](../../../experiments/shared-encounter/README.md) |
 | [SharedEncounter](../../../experiments/shared-encounter/lean/Becoming/SharedEncounter.lean) · [Names](lean-declarations/other.md#module-6e7a4e817105) | 18 | 26 | [Package notes](../../../experiments/shared-encounter/README.md) |
 | [SharedGrammarCoordination](../../../experiments/shared-grammar-coordination/lean/Becoming/SharedGrammarCoordination.lean) · [Names](lean-declarations/other.md#module-767a13b4658f) | 28 | 18 | [Package notes](../../../experiments/shared-grammar-coordination/README.md) |
 | [OverlappingReadings](../../../experiments/wenli-reading-transfer/OverlappingReadings.lean) · [Names](lean-declarations/other.md#module-29dac842fe77) | 6 | 6 | [Package notes](../../../experiments/wenli-reading-transfer/README.md) |

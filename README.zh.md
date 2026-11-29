@@ -24,7 +24,7 @@
 
 **整体架构——三层两墙一正交面（将「道理」的四面（理 · 用 · 公 · 道）清晰安置于彼此不混淆的认识论层级）：**
 
-- **第 1 层 — 纯数学双核（`理` · `公` — [形式数学核](theories/becoming/KERNEL.zh.md)（约 30–39 分钟） · [规范地图](theories/becoming/CANONICAL-MAP.zh.md#quick-tour) · [一页](theories/becoming/ONE-PAGE.zh.md)（约 15–20 分钟））：** 跨尺度的适应系统组合理论，建基于最小双核（`474` 个 Lean `v4.30.0-rc2` 闭包模块中的 `16` 个纯 `Init` `0` 公理 `Core Kernel I` 核心模块，共 `453` 核心模块、`22,829` 条定理、`0` 条非空 authored 核心公理；另配 `26` 个隔离外围模块——`24` Mathlib + `2` 非 Mathlib——承载无矩阵 `OperationalSpace` `Core Kernel II`、`UniversalKernel`、`GenerativeViability`、`ScaleIrreducibility`、`OpenOntology`、`ConcernEmergence`（开放本体内生关切涌现）与七支柱 `ConstructiveSynthesis` 建设性综合层），横跨确定性关系（`L1`）、经典概率（`L2`）与非对易算子代数（`L3`），覆盖[622 项已登记结果](RESULTS.md)中的 591 项及 `254` 种动态。单项定理重述既有规律（[已知结果](theories/becoming/chapters/08-METHOD.md#known-results)）；贡献在于将其合入一张无需守护者的可核验公共地图。
+- **第 1 层 — 纯数学双核（`理` · `公` — [形式数学核](theories/becoming/KERNEL.zh.md)（约 30–40 分钟） · [规范地图](theories/becoming/CANONICAL-MAP.zh.md#quick-tour) · [一页](theories/becoming/ONE-PAGE.zh.md)（约 16–20 分钟））：** 跨尺度的适应系统组合理论，建基于最小双核（`474` 个 Lean `v4.30.0-rc2` 闭包模块中的 `16` 个纯 `Init` `0` 公理 `Core Kernel I` 核心模块，共 `453` 核心模块、`22,829` 条定理、`0` 条非空 authored 核心公理；另配 `26` 个隔离外围模块——`24` Mathlib + `2` 非 Mathlib——承载无矩阵 `OperationalSpace` `Core Kernel II`、`UniversalKernel`、`GenerativeViability`、`ScaleIrreducibility`、`OpenOntology`、`ConcernEmergence`（开放本体内生关切涌现）与七支柱 `ConstructiveSynthesis` 建设性综合层），横跨确定性关系（`L1`）、经典概率（`L2`）与非对易算子代数（`L3`），覆盖[622 项已登记结果](RESULTS.md)中的 591 项及 `254` 种动态。单项定理重述既有规律（[已知结果](theories/becoming/chapters/08-METHOD.md#known-results)）；贡献在于将其合入一张无需守护者的可核验公共地图。
 - **防火墙 1 — 经验对应边界（[规则 2](AGENTS.md#what-to-work-on) · [`TESTS.zh.md`](TESTS.zh.md)）：** 有限通过日志只能证伪违约或保持未决，永不证成现实系统永恒满足模型前提。我们将反驳与失效边界与证明并陈：指明论题的 36 项冻结检验已跑 33 项（未过 4、混合 18、通过 4、其他 7；未跑 3，见 [`TESTS.zh.md`](TESTS.zh.md)），本地神经压力实验室（[`B1`–`B5`](experiments/neural-alignment-stress-lab/RESULTS.md)）亦在相关漂移、长滞后、高学习率与严重混叠下击穿守卫控制器。
 - **第 2 层 — 经验接触、AI 对齐工程与统一运行时（`用` — [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) · [`tools/daoli.py`](tools/daoli.py)）：** 面向 AI 对齐与跳出元吸引子——给超常的*智能（intelligence）*配上*智慧（wisdom）*的选择结构，超越固定价值，转向[这样一种对齐：人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的](GOALS.md#generative-alignment)，给出建设性架构出口（开放接口、提交后实时重读、互补证人、未预告挑战、切换后余裕、可撤回交接）与可执行的 `8` 项诊断运行时（[守卫运行时](experiments/guarded-alignment-runtime/README.md)，`-O` 下 `83` 项测试，统一收口于 [`tools/daoli.py`](tools/daoli.py)）。
 - **防火墙 2 — 评价独立性（`ParamIndep` / `not_entails`）：** 纯动力学推不出价值：生灭变化之外没有应当，任何可满足的纯动力学律都不蕴涵无外关切（`not_entails`），使规范承诺与数学定理严格分离。
@@ -44,22 +44,22 @@
 
 | 入口 | 是什么 | 读多久 |
 |---|---|---|
-| [形式数学核](theories/becoming/KERNEL.zh.md) | 纯粹的第 1 层数学技术规范（[英文版](theories/becoming/KERNEL.md)）：`Core Kernel I`、`Core Kernel II`（`OperationalSpace`）、七支柱 `ConstructiveSynthesis` 与两道形式防火墙 | 约 30–39 分钟 |
+| [形式数学核](theories/becoming/KERNEL.zh.md) | 纯粹的第 1 层数学技术规范（[英文版](theories/becoming/KERNEL.md)）：`Core Kernel I`、`Core Kernel II`（`OperationalSpace`）、七支柱 `ConstructiveSynthesis` 与两道形式防火墙 | 约 30–40 分钟 |
 | [规范地图](theories/becoming/CANONICAL-MAP.zh.md) | 跨关系、概率与非对易算子代数三层语义的统一冷读综合（[英文版](theories/becoming/CANONICAL-MAP.md)）：核心问题、五桥见证、智慧与生生、经验边界及仓库总账 | 英文约 22–29 分钟 |
 | [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) | 固定价值对齐的组合式替代架构（[英文版](theories/becoming/ALIGNMENT-FOUNDATION.md)）：八个流水线诊断问题、建设性设计原则、`8` 项[守卫运行时](experiments/guarded-alignment-runtime/README.md)与压力极限 | 专题入口 |
 | [人工审计指南](theories/becoming/HUMAN-AUDIT-GUIDE.zh.md) | 给独立研究者的 1 小时可运行核验路径（[英文版](theories/becoming/HUMAN-AUDIT-GUIDE.md)）：回执审计、单主张追踪、运行时与 `B1`–`B5` 失效 | 约 1 小时审计 |
-| [一页](theories/becoming/ONE-PAGE.zh.md) | 全论最短一层：三问切入、三项具体展示、四种模式、确立程度与生生伦理 | 约 15–20 分钟 |
+| [一页](theories/becoming/ONE-PAGE.zh.md) | 全论最短一层：三问切入、三项具体展示、四种模式、确立程度与生生伦理 | 约 16–20 分钟 |
 | [用途](theories/becoming/USES.zh.md) | 5 分钟导读与逐个领域：今天能用它做什么，各部分看到了多远 | 约 20–26 分钟 |
 | [实例](theories/becoming/USES-EXAMPLES.zh.md) | 每个领域具体工作单与拟制案例，标明前提与失效边界 | 约 85–110 分钟 |
 | [总览](theories/becoming/THE-THEORY-OF-BECOMING.zh.md) | 全论的一小时层，按八章顺序展开 | 约 81–105 分钟 |
 | [开篇](theories/becoming/OPENING.zh.md) | 作者第一人称写下的信念与动机（[英文原文](theories/becoming/OPENING.md)） | 正文约 19–25 分钟，注释另计 |
 | [八章](theories/becoming/chapters/README.md) | 各章正文，诸结果的所属之处；除第六章外为英文 | 每章约 2–10 小时 |
 | [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) | 从古文读出文法，检验它，记下分歧；中文 | 约 134–174 分钟 |
-| [检验](TESTS.zh.md) | 冻结的检验，按论题计数并按结局排列，未通过者在前（[全表](TESTS.md)为英文） | 约 20–26 分钟 |
+| [检验](TESTS.zh.md) | 冻结的检验，按论题计数并按结局排列，未通过者在前（[全表](TESTS.md)为英文） | 约 21–28 分钟 |
 | [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) | 早先理论文件夹与各思想领域在本论中的对照，附图、计数与各组一览 | 约 7–9 分钟 |
 | [理论图](theories/becoming/results/THEORY-GRAPH.md) | 概念、结果、模块、文本与各章连接（英文；各章一览有[中文版](theories/becoming/results/THEORY-GRAPH.zh.md)，约 32–42 分钟） | 约 32–42 分钟 |
 | [怎样长成](theories/LINEAGE.zh.md) | 本论怎样从更早的文字与理论文件夹长成 | 全文约 133–173 分钟；十分钟的部分是“弧线简述”、“简述”中的六个阶段与图及其图例；加上标签与这些线索，约 37–49 分钟 |
 | [术语表](GLOSSARY.zh.md) | 每个词的一义与其所属之处 | 约 39–51 分钟 |
-| [审查包](theories/becoming/review/README.zh.md) | 给审读者的材料与问题；古文、佛学两份与重新归类的编码手册为中文 | 封面约 8–10 分钟 |
+| [审查包](theories/becoming/review/README.zh.md) | 给审读者的材料与问题；古文、佛学两份与重新归类的编码手册为中文 | 封面约 8–11 分钟 |
 
 **语言。** 除第六章、古文与佛学两份审查材料及重新归类的编码手册外，各章、记录、检验与理论图都是英文（理论图的各章一览有中文版）。各译本的文义以英文版为准。

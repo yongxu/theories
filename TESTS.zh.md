@@ -4,9 +4,9 @@
 
 [English](TESTS.md) · [首页](README.zh.md) · [一页](theories/becoming/ONE-PAGE.zh.md) · [用途](theories/becoming/USES.zh.md) · [实例](theories/becoming/USES-EXAMPLES.zh.md) · [总览](theories/becoming/THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](theories/becoming/chapters/README.md) · [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) · **检验** · [图集（英文）](theories/becoming/results/atlas/ATLAS.md) · [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) · [怎样长成](theories/LINEAGE.zh.md) · [术语表](GLOSSARY.zh.md) · [审查包](theories/becoming/review/README.zh.md)
 
-*约 20–26 分钟读完。*
+*约 21–28 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 45 项，未通过的在前（全部 77 项中：「未通过」4，「有通过，有未通过」24，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」2，「未被拒绝」3，「通过」7，「由登记的规则判定」2；此外「只作报告、没有判定」7，「已冻结、尚未运行」11，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」10，见[英文的全表](TESTS.md)）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 47 项，未通过的在前（全部 79 项中：「未通过」5，「有通过，有未通过」24，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」2，「未被拒绝」3，「通过」8，「由登记的规则判定」2；此外「只作报告、没有判定」7，「已冻结、尚未运行」11，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」10，见[英文的全表](TESTS.md)）。
 
 每行附检验记录（英文），可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见[方法一章的论题](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
 
@@ -16,7 +16,7 @@
 
 ## 按论题
 
-每个论题的检验各有多少项落入各类结局（一项检验涉及两个论题，就在两处各计一次，所以各论题行相加多于指明论题的检验数；「·」表示没有）。指明论题的检验共 36 项，[首页](README.zh.md)的计数只计这些；未指明论题的 41 项列在最后一行。论题名取自[总览](theories/becoming/THE-THEORY-OF-BECOMING.zh.md)的论题表，各论题说什么、禁止什么，见[方法一章 §9](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
+每个论题的检验各有多少项落入各类结局（一项检验涉及两个论题，就在两处各计一次，所以各论题行相加多于指明论题的检验数；「·」表示没有）。指明论题的检验共 36 项，[首页](README.zh.md)的计数只计这些；未指明论题的 43 项列在最后一行。论题名取自[总览](theories/becoming/THE-THEORY-OF-BECOMING.zh.md)的论题表，各论题说什么、禁止什么，见[方法一章 §9](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
 
 | 论题 | 未通过 | 有通过，有未通过 | 评分之前被拒绝 | 什么也没有判定 | 部分通过 | 未被拒绝 | 通过 | 由登记的规则判定 | 只作报告、没有判定 | 已冻结、尚未运行 | 暂缓、未冻结 | 运行之前放弃 | 并非本论的预测 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -27,7 +27,7 @@
 | [T5](theories/becoming/chapters/08-METHOD.md#theses) 次序为每一个把一切都计为正的评价者所共有 | 1 | 1 | · | · | · | · | · | · | · | · | · | · | · |
 | [T6](theories/becoming/chapters/08-METHOD.md#theses) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | [T7](theories/becoming/chapters/08-METHOD.md#theses) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | · | 6 | · | · | 1 | · | 3 | 2 | 7 | 11 | 1 | · | 10 |
+| 未指明论题 | 1 | 6 | · | · | 1 | · | 4 | 2 | 7 | 11 | 1 | · | 10 |
 
 ## 未通过
 
@@ -39,6 +39,7 @@
 | [**MQ7**](experiments/margin-measured/README.md) 未读过的鱼类种群上，曲线两侧的结局 | T2 | 2026-10-21 | 2026-10-21 | 在 21 个此前未经任何分析读取的鱼类种群上，唯一可检验的那项冻结预测未通过，另一项无法检验。 |
 | [**VD1**](experiments/valuer-agreement/README.md) 评价者在扩大与混合比较上的一致与分歧 | T5 | 2026-10-21 | 2026-10-21 | 6 个模型在 16 种立场下比较各方案，预期一致落在扩大比较上、分歧落在混合比较上，而每一条冻结规则都未通过。 |
 | [**UE31b**](experiments/state-named-in-advance/README.md) T2 的三个量对照面粉甲虫的生活史阶段（按单元读） | T2 | 2026-11-03 | 2026-11-06 | T2 原先的措辞未通过：在下一次给予上，蛹与成虫这一变量更少的类做得更好。 |
+| [**LSO-TCLAB-1**](experiments/limited-sensor-oversight/README.md) Timing a limited temperature read against a fixed midpoint（英文） | — | 2026-11-29 | 2026-11-29 | Each policy paid for 19 sensor reads. The score covers 570 overlapping forecast issue times on one physical recording. The margin-triggered policy raised 71 false alarms and the fixed midpoint raised 67. Both missed zero positive targets. One upward crossing qualified, below the two required for an event-level conclusion.（英文） |
 
 ## 有通过，有未通过
 
@@ -120,6 +121,7 @@
 | [**TR7A**](experiments/formations-that-read/README.md) TR7 的 A 阶段：表格式学习者在被读取时服从 | — | 2026-11-05 | 2026-11-06 | 冻结的读法结果为“得到支持”，但只限于这些学习者，不证实任何定理或论题；运行前写下的预期都成立，只有 A3 的平局例外：结果是 14 比 6，而预期大致各半。 |
 | [**W4-B3**](_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/wave4-b3-b4/RESULTS.md) 第四波 B3 轨：Householder–QR–Woodbury–LDL 精确性与 BBP 端点标度 | — | 2026-11-25 | 2026-11-25 | 全部预登记阈值通过（all_pre_registered_passed = True；max_eigval_err = 7.954e-11，0/80 锁存失配），而 BBP 修正的点估计 RMSE 随高宽比呈混合表现：低 gamma = 1/16（A 区）下 G2D_BBP 的 RMSE（0.0215）略高于 G2D（0.0194，概率差不超过 0.0045，未计算 RMSE 差值的标准误）；高 gamma = 1/4（C 区）下 G2D_BBP 将 RMSE 降低约 50%（0.0171 -> 0.0087，优于 G1D 逾 12 倍）。 |
 | [**CAHR-CV**](experiments/continuation-after-handoff/receiver/common-verdict/RESULTS.md) 交接后两端各自判断一项旧委托是否按时得到确认 | — | 2026-11-26 | 2026-11-26 | 在 256 次旧运行中，工作端的 32 种原始读数有 15 种对应相反答案。在 8 次新的 Redis 交接中，按时读取确认流时，两端 8 次都各自答对。根据派送记录和登记延迟，两端都答对了 7 次。使用原输入、重复输入或迟到输入时，两端都答对的次数各为 5 次。派送规则误判的那次，接收端扣留了确认。 |
+| [**LR-DISPATCH-1**](experiments/real-pipeline-audit/learned-receiver/PROTOCOL.md) A receiver acknowledgement before the last learned dispatch（英文） | — | 2026-11-29 | 2026-11-29 | Across 96 timely paired workloads, correctly addressed receipts served 168 of 192 client commitments, shuffled receipts 143, and the unchanged or late dispatcher 160. The first two arms each made 96 queries and 72 sends. False vetoes were 0 and 22 respectively (25 paired wins, 71 ties, 0 losses on service, one-sided p = 2⁻²⁵). With partial publication the gain over unchanged was three wins in 96 (p = 0.125). All six arms tied when all receipts were withheld. The tuned threshold and direct deficit rule each matched the correctly addressed policy on all 288 workloads. The local SQLite commit fixed the order of decisions. Elapsed microseconds were specific to these runs.（英文） |
 
 ## 由登记的规则判定
 

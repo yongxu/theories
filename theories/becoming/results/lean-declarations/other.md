@@ -2399,6 +2399,42 @@ Definitions and types:
 
 </details>
 
+<a id="module-42828483000c"></a>
+
+<details>
+<summary>MatchedHandoff.lean — 17 explicit declarations</summary>
+
+[Source](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean) · [Package notes](../../../../experiments/shared-encounter/README.md)
+
+`experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean`
+
+Imports: `Becoming.SharedEncounter`, `Becoming.GuardHorizon`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.MatchedHandoff.acquired](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L42) | 42 |
+| [Becoming.MatchedHandoff.first_task_matched](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L47) | 47 |
+| [Becoming.MatchedHandoff.same_command_opportunities](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L70) | 70 |
+| [Becoming.MatchedHandoff.good_iff_decoded](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L80) | 80 |
+| [Becoming.MatchedHandoff.retained_wins](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L87) | 87 |
+| [Becoming.MatchedHandoff.erased_cannot_win](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L99) | 99 |
+| [Becoming.MatchedHandoff.matched_handoff](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L111) | 111 |
+| [Becoming.MatchedHandoff.silent_decoder_flip_refutes](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L124) | 124 |
+
+Definitions and types:
+
+- `structure` [Becoming.MatchedHandoff.Start](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L15) (L15)
+- `def` [Becoming.MatchedHandoff.encounter](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L22) (L22)
+- `structure` [Becoming.MatchedHandoff.Handoff](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L34) (L34)
+- `def` [Becoming.MatchedHandoff.firstStep](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L38) (L38)
+- `def` [Becoming.MatchedHandoff.read](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L53) (L53)
+- `def` [Becoming.MatchedHandoff.eraseSample](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L56) (L56)
+- `structure` [Becoming.MatchedHandoff.Outcome](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L60) (L60)
+- `def` [Becoming.MatchedHandoff.finish](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L65) (L65)
+- `def` [Becoming.MatchedHandoff.Good](../../../../experiments/shared-encounter/lean/Becoming/MatchedHandoff.lean#L73) (L73)
+
+</details>
+
 <a id="module-6e7a4e817105"></a>
 
 <details>
