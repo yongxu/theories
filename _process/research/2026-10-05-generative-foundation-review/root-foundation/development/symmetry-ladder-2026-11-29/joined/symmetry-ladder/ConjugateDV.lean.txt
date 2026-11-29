@@ -1,0 +1,163 @@
+import OperationalSpace.DonskerVaradhan
+import Becoming.ConjugatePairing
+
+/-!
+# The Donsker–Varadhan pair as a conjugate pair over the reals (row SY, stage 5, test)
+
+AI-written draft, 29 November 2026. Not landed; nothing here is counted on any front.
+
+The scale is `ℝ` with its order and addition (`realScale`). On a finite support `S` with a
+full-support prior `π` and `θ > 0`: the moves are the simplex distributions on `S` (`Dist S`), the
+readings are losses `ℓ : U → ℝ`, and the pairing is the expectation `∑ u ∈ S, q u * ℓ u`. The two
+costs are `klCost q = (1/θ) · KL(q ‖ π)` and `logMoment ℓ = Λ_θ(ℓ) = (1/θ) log ∑ π e^{θ ℓ}`.
+
+* `logMoment_conj`: `Λ_θ` is a conjugate of `KL/θ` (`ConjugatePairing.ConjOf`), from
+  `dvObjective_le_riskSensitiveValue` and `dvObjective_tiltedLaw`.
+* `klCost_conj'`: `KL/θ` is a conjugate of `Λ_θ` on the other side (`ConjugatePairing.ConjOf'`),
+  at every simplex distribution, zeros included. Where `q` has zeros the bound is not attained by
+  one loss; it is approached by losses `probeLoss` that are `(1/θ) log (q/π)` on the support of `q`
+  and a constant `c` off it, with `Λ_θ` of the probe at most `e^{θ c}/θ`.
+* `conj_eq_logMoment`, `conj'_eq_klCost`: by `ConjugatePairing.conj_unique` and
+  `conj'_unique`, every conjugate of either cost is the other one, as a real-valued equation.
+
+What this does not give: the exact gap identity `dv_gap_eq_kl` is stronger than anything stated
+here and is not derived from the general laws; it is one of the premises' sources.
+-/
+
+namespace Becoming.ConjugateDV
+
+open Becoming.ConjugatePairing
+open OperationalSpace.DonskerVaradhan
+
+/-- The real line with its order and addition, as a scale. -/
+def realScale : Scale ℝ where
+  le := (· ≤ ·)
+  add := (· + ·)
+  le_refl := le_refl
+  le_trans := le_trans
+  add_le_add := add_le_add
+
+variable {U : Type*} (S : Finset U) (π : U → ℝ) (θ : ℝ)
+
+/-- The simplex distributions on `S`. -/
+abbrev Dist := {q : U → ℝ // IsSimplexDist S q}
+
+/-- The pairing: the expectation of a loss under a distribution. -/
+noncomputable def expect (q : Dist S) (ℓ : U → ℝ) : ℝ := ∑ u ∈ S, q.1 u * ℓ u
+
+/-- `KL(q ‖ π) / θ`. -/
+noncomputable def klCost (q : Dist S) : ℝ := (1 / θ) * Becoming.FreeEnergy.divergence S q.1 π
+
+/-- `Λ_θ(ℓ) = (1/θ) log ∑ π e^{θ ℓ}`, the repository's `riskSensitiveValue`. -/
+noncomputable def logMoment (ℓ : U → ℝ) : ℝ := riskSensitiveValue S π ℓ θ
+
+variable {S π θ}
+
+/-- **The two costs fit the expectation pairing**: `E_q ℓ ≤ KL(q ‖ π)/θ + Λ_θ(ℓ)` for every
+simplex distribution `q` and loss `ℓ`, from `dvObjective_le_riskSensitiveValue`. -/
+theorem fits_kl_logMoment (hπ : IsFullSupportPrior S π) (hθ : 0 < θ) :
+    Fits realScale (expect S) (klCost S π θ) (logMoment S π θ) := by
+  intro q ℓ
+  have h := dvObjective_le_riskSensitiveValue S π ℓ q.1 hπ q.2 hθ
+  unfold dvObjective at h
+  show expect S q ℓ ≤ klCost S π θ q + logMoment S π θ ℓ
+  unfold expect klCost logMoment
+  linarith
+
+/-- **`Λ_θ` is a conjugate of `KL/θ`** under the expectation pairing over the reals: it fits, and
+every cost on losses that fits `KL/θ` is at least `Λ_θ` (tested at the tilted law). -/
+theorem logMoment_conj (hπ : IsFullSupportPrior S π) (hθ : 0 < θ) :
+    ConjOf realScale (expect S) (klCost S π θ) (logMoment S π θ) := by
+  refine ⟨fits_kl_logMoment hπ hθ, fun g' hg' ℓ => ?_⟩
+  have h1 := hg' ⟨tiltedLaw S π ℓ θ, tiltedLaw_isSimplexDist S π ℓ θ hπ⟩ ℓ
+  have h2 := dvObjective_tiltedLaw S π ℓ hπ hθ
+  unfold dvObjective at h2
+  change expect S _ ℓ ≤ klCost S π θ _ + g' ℓ at h1
+  show logMoment S π θ ℓ ≤ g' ℓ
+  unfold expect klCost at h1
+  unfold logMoment
+  linarith
+
+/-- The probe loss for `q` at level `c`: `(1/θ)(log q − log π)` where `q` is not zero, and `c`
+where it is. -/
+noncomputable def probeLoss (π : U → ℝ) (θ : ℝ) (q : U → ℝ) (c : ℝ) (u : U) : ℝ :=
+  if q u = 0 then c else (1 / θ) * (Real.log (q u) - Real.log (π u))
+
+/-- The expectation of the probe under `q` is `KL(q ‖ π)/θ`, at every level `c`. -/
+theorem expect_probeLoss (q : Dist S) (c : ℝ) :
+    expect S q (probeLoss π θ q.1 c) = klCost S π θ q := by
+  unfold expect klCost Becoming.FreeEnergy.divergence probeLoss
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl (fun u _ => ?_)
+  by_cases h0 : q.1 u = 0
+  · rw [if_pos h0, h0]; ring
+  · rw [if_neg h0]; ring
+
+/-- `Λ_θ` of the probe at level `c` is at most `e^{θ c}/θ`. -/
+theorem logMoment_probeLoss_le (hπ : IsFullSupportPrior S π) (hθ : 0 < θ) (q : Dist S) (c : ℝ) :
+    logMoment S π θ (probeLoss π θ q.1 c) ≤ (1 / θ) * Real.exp (θ * c) := by
+  have hθ0 : θ ≠ 0 := hθ.ne'
+  have hTerm : ∀ u ∈ S, π u * Real.exp (θ * probeLoss π θ q.1 c u) ≤
+      q.1 u + π u * Real.exp (θ * c) := by
+    intro u hu
+    unfold probeLoss
+    by_cases h0 : q.1 u = 0
+    · rw [if_pos h0, h0, zero_add]
+    · rw [if_neg h0]
+      have hqpos : 0 < q.1 u := lt_of_le_of_ne (q.2.1 u hu) (Ne.symm h0)
+      have hπpos : 0 < π u := hπ.1 u hu
+      have hExp : Real.exp (θ * ((1 / θ) * (Real.log (q.1 u) - Real.log (π u)))) =
+          q.1 u / π u := by
+        rw [← mul_assoc, mul_one_div_cancel hθ0, one_mul, Real.exp_sub,
+          Real.exp_log hqpos, Real.exp_log hπpos]
+      have hq' : π u * (q.1 u / π u) = q.1 u := by field_simp [hπpos.ne']
+      rw [hExp, hq']
+      have : 0 ≤ π u * Real.exp (θ * c) := mul_nonneg hπpos.le (Real.exp_pos _).le
+      linarith
+  have hZle : partitionFn S π (probeLoss π θ q.1 c) θ ≤ 1 + Real.exp (θ * c) := by
+    unfold partitionFn
+    calc ∑ u ∈ S, π u * Real.exp (θ * probeLoss π θ q.1 c u)
+        ≤ ∑ u ∈ S, (q.1 u + π u * Real.exp (θ * c)) := Finset.sum_le_sum hTerm
+      _ = 1 + Real.exp (θ * c) := by
+          rw [Finset.sum_add_distrib, ← Finset.sum_mul, q.2.2, hπ.2, one_mul]
+  have hZpos := partitionFn_pos S π (probeLoss π θ q.1 c) θ hπ
+  have hLog : Real.log (partitionFn S π (probeLoss π θ q.1 c) θ) ≤ Real.exp (θ * c) := by
+    have := Real.log_le_sub_one_of_pos hZpos
+    linarith
+  unfold logMoment riskSensitiveValue
+  exact mul_le_mul_of_nonneg_left hLog (one_div_nonneg.mpr hθ.le)
+
+/-- **`KL/θ` is a conjugate of `Λ_θ` on the other side**: it fits, and every cost on simplex
+distributions that fits `Λ_θ` is at least `KL/θ`, at every distribution, zeros included. -/
+theorem klCost_conj' (hπ : IsFullSupportPrior S π) (hθ : 0 < θ) :
+    ConjOf' realScale (expect S) (klCost S π θ) (logMoment S π θ) := by
+  refine ⟨fits_kl_logMoment hπ hθ, fun f' hf' q => ?_⟩
+  show klCost S π θ q ≤ f' q
+  refine le_of_forall_pos_le_add (fun ε hε => ?_)
+  have hθε : 0 < θ * ε := mul_pos hθ hε
+  set c := Real.log (θ * ε) / θ with hc
+  have hθc : θ * c = Real.log (θ * ε) := by rw [hc]; field_simp [hθ.ne']
+  have h : expect S q (probeLoss π θ q.1 c) ≤ f' q + logMoment S π θ (probeLoss π θ q.1 c) :=
+    hf' q (probeLoss π θ q.1 c)
+  rw [expect_probeLoss] at h
+  have hΛ := logMoment_probeLoss_le hπ hθ q c
+  have hε' : (1 / θ) * (θ * ε) = ε := by field_simp [hθ.ne']
+  rw [hθc, Real.exp_log hθε, hε'] at hΛ
+  linarith
+
+/-- Every conjugate of `KL/θ` under the expectation pairing is `Λ_θ`, by
+`ConjugatePairing.conj_unique`. -/
+theorem conj_eq_logMoment (hπ : IsFullSupportPrior S π) (hθ : 0 < θ) {g : (U → ℝ) → ℝ}
+    (hg : ConjOf realScale (expect S) (klCost S π θ) g) (ℓ : U → ℝ) :
+    g ℓ = logMoment S π θ ℓ :=
+  match conj_unique hg (logMoment_conj hπ hθ) ℓ with
+  | ⟨h₁, h₂⟩ => le_antisymm h₁ h₂
+
+/-- Every conjugate of `Λ_θ` on the other side is `KL/θ`, by `ConjugatePairing.conj'_unique`. -/
+theorem conj'_eq_klCost (hπ : IsFullSupportPrior S π) (hθ : 0 < θ) {f : Dist S → ℝ}
+    (hf : ConjOf' realScale (expect S) f (logMoment S π θ)) (q : Dist S) :
+    f q = klCost S π θ q :=
+  match conj'_unique hf (klCost_conj' hπ hθ) q with
+  | ⟨h₁, h₂⟩ => le_antisymm h₁ h₂
+
+end Becoming.ConjugateDV

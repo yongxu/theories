@@ -1,0 +1,502 @@
+import Becoming.Kernel.DissipativeOpen
+import Becoming.Gluing
+
+/-!
+# Weighted courses: storage over any ordered scale, and potentials with weights in a group
+
+AI-written draft for row SY, stage 2, 29 November 2026. Not landed.
+
+* **1. Storage over an ordered scale.** Steps with weights in any
+  `Kernel.DissipativeOpen.OrderedScale`, with associativity and commutativity of `add`
+  (`AddLaws`), right cancellation (`RightCancellative`) and antisymmetry of `le`
+  (`Antisymmetric`) as explicit premises where a proof needs them: a storage bounds every course
+  (`Storage.course`); a course returning to its start gives at most what it takes
+  (`Storage.cycle`), so one gaining cycle refutes every storage (`no_storage_of_gaining_cycle`);
+  storage both ways is conserving (`conserving_of_two_way`), and a conserving storage fixes the
+  net of a course by its ends (`Conserving.course`, `Conserving.same_net`). With no law at all:
+  the kernel's dissipative component is a storage over its scale (`dissipative_is_storage`), and
+  a storage pulls back along a map that carries steps to steps (`Storage.pullback`). The natural
+  numbers meet every law used (`natAddLaws`, `natAntisymmetric`, and the kernel's
+  `natOrderedScale_rightCancellative`); `Becoming.SymmetryLadder` section 4 is this section at
+  `natOrderedScale`, each of its theorems a call of the one here.
+* **2. Weights in a group.** A minimal group (`WeightGroup`), a course with the product of its
+  weights (`WCourse`), and a potential (`Potential`: `φ y = φ x · w x a` across each step).
+  (a) A potential fixes the product of every course by its ends (`Potential.course`), so a
+  closed course has product `one` (`Potential.cycle`). (b) Products chosen along courses from a
+  base, where all courses from the base to a point have one product, are a potential
+  (`potential_of_chosen`). (c) Where every step has a reverse step with the inverse weight,
+  courses from a base agree exactly where every closed course at the base has product `one`
+  (`agree_iff_loops_trivial`), so chosen products are a potential exactly there
+  (`potential_iff_loops_trivial`).
+* **3. The test against `Becoming.Gluing`.** Over the two-element group (`parityGroup`):
+  Specker's three boxes are exactly the potentials of a three-step process
+  (`Specker3.potential_iff`), and `Specker.noGlobal` is proved again from (a)
+  (`Specker3.noGlobal`); the CHSH game is exactly the potentials of a four-claim process with
+  steps both ways (`CHSH4.potential_iff`), and its no-global statement follows from (a)
+  (`CHSH4.noGlobal`). The other direction holds for the labelled cycles of `Gluing.Cycle`: a
+  potential of the cycle's process meets every relation (`CycleEdges.meets_of_potential`), so
+  `Gluing.Cycle.met_iff_even` gives that an odd cycle has no potential
+  (`CycleEdges.even_of_potential`). The Mermin–Peres square is not a cycle of edges: the
+  potentials of any two-valued weighted process are closed under flipping every value
+  (`Potential.translate`), and the possibilities of one row are not
+  (`MerminPeres.row_not_edges`).
+-/
+
+namespace Becoming.WeightedCourses
+
+open Generative
+open Becoming.Kernel.DissipativeOpen
+
+universe u v w z r
+
+/-! ## 1. Storage over an ordered scale -/
+
+/-- Associativity and commutativity of an ordered scale's addition. -/
+structure AddLaws {V : Type w} (M : OrderedScale V) : Prop where
+  add_assoc : ∀ a b c, M.add (M.add a b) c = M.add a (M.add b c)
+  add_comm : ∀ a b, M.add a b = M.add b a
+
+/-- Antisymmetry of an ordered scale's order. -/
+def Antisymmetric {V : Type w} (M : OrderedScale V) : Prop :=
+  ∀ {a b : V}, M.le a b → M.le b a → a = b
+
+section Scale
+
+variable {V : Type w} {M : OrderedScale V}
+
+theorem AddLaws.right_comm (laws : AddLaws M) (a b c : V) :
+    M.add (M.add a b) c = M.add (M.add a c) b := by
+  rw [laws.add_assoc, laws.add_comm b c, ← laws.add_assoc]
+
+theorem AddLaws.add_add_add_comm (laws : AddLaws M) (a b c d : V) :
+    M.add (M.add a b) (M.add c d) = M.add (M.add a c) (M.add b d) := by
+  rw [laws.add_assoc, laws.add_assoc a c, ← laws.add_assoc b c d, laws.add_comm b c,
+    laws.add_assoc c b d]
+
+theorem AddLaws.front_to_back (laws : AddLaws M) (a b c : V) :
+    M.add a (M.add b c) = M.add (M.add a c) b := by
+  rw [laws.add_comm b c, laws.add_assoc]
+
+/-- Under right cancellation and antisymmetry, addition cancels on the right as an equation. -/
+theorem eq_of_add_right_eq (cancel : RightCancellative M) (anti : Antisymmetric M) {a b c : V}
+    (e : M.add a c = M.add b c) : a = b :=
+  have h₁ : M.le (M.add a c) (M.add b c) := by rw [e]; exact M.le_refl _
+  have h₂ : M.le (M.add b c) (M.add a c) := by rw [e]; exact M.le_refl _
+  anti (cancel h₁) (cancel h₂)
+
+end Scale
+
+section Weights
+
+variable {S : Type u} {A : Type v} {V : Type w} (M : OrderedScale V)
+
+/-- A storage over `M`: across each step, what stands after with what the step gives is within
+what stood before with what the step takes. -/
+def Storage (P : Process S A) (give take : S → A → V) (φ : S → V) : Prop :=
+  ∀ x a y, P.step x a y → M.le (M.add (φ y) (give x a)) (M.add (φ x) (take x a))
+
+/-- A course with what it gives and takes in all, added in `M`. -/
+inductive Course (P : Process S A) (give take : S → A → V) : S → S → V → V → Prop where
+  | nil (x : S) : Course P give take x x M.zero M.zero
+  | cons {x y z : S} {a : A} {g t : V} :
+      P.step x a y → Course P give take y z g t →
+      Course P give take x z (M.add (give x a) g) (M.add (take x a) t)
+
+/-- Conserving: the storage inequality as an equation. -/
+def Conserving (P : Process S A) (give take : S → A → V) (φ : S → V) : Prop :=
+  ∀ x a y, P.step x a y → M.add (φ y) (give x a) = M.add (φ x) (take x a)
+
+variable {M} {P : Process S A} {give take : S → A → V} {φ : S → V}
+
+/-- **A storage bounds every course**, where addition is associative and commutative: what stands
+at the end with what the course gives is within what stood at the start with what it takes. -/
+theorem Storage.course (laws : AddLaws M) (h : Storage M P give take φ) :
+    ∀ {x z : S} {g t : V}, Course M P give take x z g t →
+      M.le (M.add (φ z) g) (M.add (φ x) t) := by
+  intro x z g t c
+  induction c with
+  | nil x => exact M.le_refl _
+  | @cons x y z a g t st _ ih =>
+    have step₁ : M.le (M.add (M.add (φ z) g) (give x a)) (M.add (M.add (φ y) (give x a)) t) := by
+      rw [← laws.right_comm (φ y) t (give x a)]
+      exact M.add_le_add ih (M.le_refl _)
+    have step₂ : M.le (M.add (M.add (φ y) (give x a)) t) (M.add (M.add (φ x) (take x a)) t) :=
+      M.add_le_add (h x a y st) (M.le_refl _)
+    rw [laws.front_to_back (φ z) (give x a) g, ← laws.add_assoc (φ x) (take x a) t]
+    exact M.le_trans step₁ step₂
+
+/-- **A course returning to its start gives at most what it takes**, where addition is
+associative, commutative and cancels on the right. -/
+theorem Storage.cycle (laws : AddLaws M) (cancel : RightCancellative M)
+    (h : Storage M P give take φ) {x : S} {g t : V} (c : Course M P give take x x g t) :
+    M.le g t := by
+  have b := h.course laws c
+  rw [laws.add_comm (φ x) g, laws.add_comm (φ x) t] at b
+  exact cancel b
+
+/-- **One gaining cycle refutes every storage**: a course returning to its start that gives
+something not within what it takes, under the premises of `Storage.cycle`. -/
+theorem no_storage_of_gaining_cycle (laws : AddLaws M) (cancel : RightCancellative M)
+    {x : S} {g t : V} (c : Course M P give take x x g t) (gains : ¬ M.le g t) :
+    ¬ ∃ φ : S → V, Storage M P give take φ :=
+  fun ⟨_, h⟩ => gains (h.cycle laws cancel c)
+
+/-- **Storage both ways is conserving**, where the order is antisymmetric. -/
+theorem conserving_of_two_way (anti : Antisymmetric M) (h : Storage M P give take φ)
+    (back : ∀ x a y, P.step x a y → M.le (M.add (φ x) (take x a)) (M.add (φ y) (give x a))) :
+    Conserving M P give take φ :=
+  fun x a y st => anti (h x a y st) (back x a y st)
+
+/-- A conserving storage balances every course exactly, where addition is associative and
+commutative. -/
+theorem Conserving.course (laws : AddLaws M) (h : Conserving M P give take φ) :
+    ∀ {x z : S} {g t : V}, Course M P give take x z g t → M.add (φ z) g = M.add (φ x) t := by
+  intro x z g t c
+  induction c with
+  | nil x => rfl
+  | @cons x y z a g t st _ ih =>
+    rw [laws.front_to_back (φ z) (give x a) g, ih, laws.right_comm (φ y) t (give x a),
+      h x a y st, laws.add_assoc]
+
+/-- **Under a conserving storage the net of a course depends only on its ends**: two courses
+between the same ends give and take alike, crosswise, where addition is associative,
+commutative and cancels on the right and the order is antisymmetric. -/
+theorem Conserving.same_net (laws : AddLaws M) (cancel : RightCancellative M)
+    (anti : Antisymmetric M) (h : Conserving M P give take φ) {x z : S} {g₁ t₁ g₂ t₂ : V}
+    (c₁ : Course M P give take x z g₁ t₁) (c₂ : Course M P give take x z g₂ t₂) :
+    M.add g₁ t₂ = M.add g₂ t₁ :=
+  have e₁ : M.add (φ z) g₁ = M.add (φ x) t₁ := h.course laws c₁
+  have e₂ : M.add (φ z) g₂ = M.add (φ x) t₂ := h.course laws c₂
+  eq_of_add_right_eq cancel anti (c := M.add (φ z) (φ x)) <| by
+    rw [laws.add_comm (M.add g₁ t₂), laws.add_add_add_comm, e₁, ← e₂, laws.add_comm (M.add (φ x) t₁),
+      laws.add_comm (M.add g₂ t₁), laws.add_add_add_comm]
+
+end Weights
+
+/-- **A dissipative component is a storage**, over its own scale: the kernel's
+`DiscreteDissipative` with its supply as what a step gives and its draw as what it takes. -/
+theorem dissipative_is_storage {V : Type w} {M : OrderedScale V} {X : Type u} {U : Type v}
+    {Y : Type z} (D : DiscreteDissipative V M X U Y) :
+    Storage M ⟨D.step⟩ (fun x u => D.supply u (D.out x u)) (fun x u => D.draw u (D.out x u))
+      D.storage :=
+  fun x u x' hStep => D.dissipative x u x' hStep
+
+/-- **A storage pulls back along a map that carries steps to steps**, for the target's weights
+read through the map, over any scale. -/
+theorem Storage.pullback {S : Type u} {A : Type v} {S' : Type w} {A' : Type z} {V : Type r}
+    {M : OrderedScale V} {P : Process S A} {P' : Process S' A'} {give' take' : S' → A' → V}
+    {φ' : S' → V} (p : S → S') (α : S → A → A')
+    (carries : ∀ x a y, P.step x a y → P'.step (p x) (α x a) (p y))
+    (h : Storage M P' give' take' φ') :
+    Storage M P (fun x a => give' (p x) (α x a)) (fun x a => take' (p x) (α x a))
+      (fun x => φ' (p x)) :=
+  fun x a y st => h (p x) (α x a) (p y) (carries x a y st)
+
+/-! ### The natural numbers as a case -/
+
+/-- The natural numbers' addition is associative and commutative. -/
+theorem natAddLaws : AddLaws natOrderedScale :=
+  ⟨fun a b c => Nat.add_assoc a b c, fun a b => Nat.add_comm a b⟩
+
+/-- The natural numbers' order is antisymmetric. -/
+theorem natAntisymmetric : Antisymmetric natOrderedScale :=
+  fun h₁ h₂ => Nat.le_antisymm h₁ h₂
+
+/-! ## 2. Weights in a group -/
+
+/-- A group, given by its operations and laws. -/
+structure WeightGroup (G : Type z) where
+  mul : G → G → G
+  one : G
+  inv : G → G
+  mul_assoc : ∀ a b c, mul (mul a b) c = mul a (mul b c)
+  one_mul : ∀ a, mul one a = a
+  mul_one : ∀ a, mul a one = a
+  inv_mul : ∀ a, mul (inv a) a = one
+  mul_inv : ∀ a, mul a (inv a) = one
+
+namespace WeightGroup
+
+variable {G : Type z} (K : WeightGroup G)
+
+theorem cancel_left {a b c : G} (e : K.mul a b = K.mul a c) : b = c :=
+  calc b = K.mul K.one b := (K.one_mul b).symm
+    _ = K.mul (K.mul (K.inv a) a) b := by rw [K.inv_mul]
+    _ = K.mul (K.inv a) (K.mul a b) := K.mul_assoc _ _ _
+    _ = K.mul (K.inv a) (K.mul a c) := by rw [e]
+    _ = K.mul (K.mul (K.inv a) a) c := (K.mul_assoc _ _ _).symm
+    _ = K.mul K.one c := by rw [K.inv_mul]
+    _ = c := K.one_mul c
+
+theorem inv_one : K.inv K.one = K.one :=
+  (K.mul_one (K.inv K.one)).symm.trans (K.inv_mul K.one)
+
+theorem eq_inv_of_mul {a b : G} (e : K.mul a b = K.one) : b = K.inv a :=
+  K.cancel_left (e.trans (K.mul_inv a).symm)
+
+theorem inv_mul_rev (a b : G) : K.inv (K.mul a b) = K.mul (K.inv b) (K.inv a) :=
+  have e : K.mul (K.mul a b) (K.mul (K.inv b) (K.inv a)) = K.one :=
+    calc K.mul (K.mul a b) (K.mul (K.inv b) (K.inv a))
+        = K.mul a (K.mul b (K.mul (K.inv b) (K.inv a))) := K.mul_assoc _ _ _
+      _ = K.mul a (K.mul (K.mul b (K.inv b)) (K.inv a)) := by rw [K.mul_assoc b]
+      _ = K.mul a (K.inv a) := by rw [K.mul_inv, K.one_mul]
+      _ = K.one := K.mul_inv a
+  (K.eq_inv_of_mul e).symm
+
+theorem eq_of_mul_inv {a b : G} (e : K.mul a (K.inv b) = K.one) : a = b :=
+  calc a = K.mul a K.one := (K.mul_one a).symm
+    _ = K.mul a (K.mul (K.inv b) b) := by rw [K.inv_mul]
+    _ = K.mul (K.mul a (K.inv b)) b := (K.mul_assoc _ _ _).symm
+    _ = K.mul K.one b := by rw [e]
+    _ = b := K.one_mul b
+
+end WeightGroup
+
+section Group
+
+variable {S : Type u} {A : Type v} {G : Type z} (K : WeightGroup G)
+
+/-- A course with the product of its weights in `K`, first step leftmost. -/
+inductive WCourse (P : Process S A) (w : S → A → G) : S → S → G → Prop where
+  | nil (x : S) : WCourse P w x x K.one
+  | cons {x y z : S} {a : A} {g : G} :
+      P.step x a y → WCourse P w y z g → WCourse P w x z (K.mul (w x a) g)
+
+/-- A potential: across each step, the value after is the value before times the step's
+weight. -/
+def Potential (P : Process S A) (w : S → A → G) (φ : S → G) : Prop :=
+  ∀ x a y, P.step x a y → φ y = K.mul (φ x) (w x a)
+
+/-- Every step has a reverse step whose weight is the inverse. -/
+def Reversible (P : Process S A) (w : S → A → G) : Prop :=
+  ∀ x a y, P.step x a y → ∃ a', P.step y a' x ∧ w y a' = K.inv (w x a)
+
+variable {K} {P : Process S A} {w : S → A → G}
+
+theorem WCourse.transport {x z : S} {g g' : G} (c : WCourse K P w x z g) (e : g = g') :
+    WCourse K P w x z g' :=
+  e ▸ c
+
+/-- **(a) A potential fixes the product of every course by its ends.** -/
+theorem Potential.course {φ : S → G} (h : Potential K P w φ) :
+    ∀ {x z : S} {g : G}, WCourse K P w x z g → φ z = K.mul (φ x) g
+  | _, _, _, .nil x => (K.mul_one (φ x)).symm
+  | x, _, _, @WCourse.cons _ _ _ _ _ _ _ y _ a g st rest =>
+    (h.course rest).trans
+      ((congrArg (fun u => K.mul u g) (h x a y st)).trans (K.mul_assoc _ _ _))
+
+/-- **(a) So a course returning to its start has product `one`.** -/
+theorem Potential.cycle {φ : S → G} (h : Potential K P w φ) {x : S} {g : G}
+    (c : WCourse K P w x x g) : g = K.one :=
+  K.cancel_left ((h.course c).symm.trans (K.mul_one (φ x)).symm)
+
+/-- Under a potential, two courses between the same ends have one product. -/
+theorem Potential.same_product {φ : S → G} (h : Potential K P w φ) {x z : S} {g g' : G}
+    (c : WCourse K P w x z g) (c' : WCourse K P w x z g') : g = g' :=
+  K.cancel_left ((h.course c).symm.trans (h.course c'))
+
+/-- A closed course with a product other than `one` refutes every potential. -/
+theorem no_potential_of_cycle {x : S} {g : G} (c : WCourse K P w x x g) (ne : g ≠ K.one) :
+    ¬ ∃ φ : S → G, Potential K P w φ :=
+  fun ⟨_, h⟩ => ne (h.cycle c)
+
+/-- A potential multiplied on the left by any one element is a potential. -/
+theorem Potential.translate {φ : S → G} (h : Potential K P w φ) (c : G) :
+    Potential K P w (fun x => K.mul c (φ x)) :=
+  fun x a y st => (congrArg (K.mul c) (h x a y st)).trans (K.mul_assoc _ _ _).symm
+
+/-- A course extended by one step at its end. -/
+theorem WCourse.snoc {y z : S} {a : A} (st : P.step y a z) :
+    ∀ {x : S} {g : G}, WCourse K P w x y g → WCourse K P w x z (K.mul g (w y a))
+  | _, _, .nil _ => (WCourse.cons st (.nil z)).transport ((K.mul_one _).trans (K.one_mul _).symm)
+  | _, _, .cons st' rest => (WCourse.cons st' (snoc st rest)).transport (K.mul_assoc _ _ _).symm
+
+/-- Two courses joined end to start. -/
+theorem WCourse.append {y z : S} {h : G} (c₂ : WCourse K P w y z h) :
+    ∀ {x : S} {g : G}, WCourse K P w x y g → WCourse K P w x z (K.mul g h)
+  | _, _, .nil _ => c₂.transport (K.one_mul h).symm
+  | _, _, .cons st rest => (WCourse.cons st (append c₂ rest)).transport (K.mul_assoc _ _ _).symm
+
+/-- Where every step has a reverse step with the inverse weight, every course has a reverse
+course with the inverse product. -/
+theorem WCourse.reverse (rev : Reversible K P w) :
+    ∀ {x z : S} {g : G}, WCourse K P w x z g → WCourse K P w z x (K.inv g)
+  | _, _, _, .nil x => (WCourse.nil x).transport K.inv_one.symm
+  | _, _, _, @WCourse.cons _ _ _ _ _ _ x y _ a g st rest =>
+    match rev x a y st with
+    | ⟨_, st', e⟩ =>
+      (WCourse.snoc st' (reverse rev rest)).transport
+        ((congrArg (K.mul (K.inv g)) e).trans (K.inv_mul_rev (w x a) g).symm)
+
+/-- **(b) Chosen products are a potential.** Given a base `b`, a course from `b` to every point
+with product `ψ x`, and one product for all courses from `b` to any one point, `ψ` is a
+potential. -/
+theorem potential_of_chosen (b : S) (ψ : S → G) (chosen : ∀ x, WCourse K P w b x (ψ x))
+    (oneProduct : ∀ x g g', WCourse K P w b x g → WCourse K P w b x g' → g = g') :
+    Potential K P w ψ :=
+  fun x _ y st => oneProduct y _ _ (chosen y) (WCourse.snoc st (chosen x))
+
+/-- **(c) Agreement from a base is trivial loops at it.** Where every step has a reverse step
+with the inverse weight, all courses from `b` to any one point have one product exactly where
+every course from `b` back to `b` has product `one`. -/
+theorem agree_iff_loops_trivial (rev : Reversible K P w) (b : S) :
+    (∀ x g g', WCourse K P w b x g → WCourse K P w b x g' → g = g') ↔
+      ∀ g, WCourse K P w b b g → g = K.one :=
+  ⟨fun agree g c => agree b g K.one c (.nil b),
+   fun loops _ _ _ c c' => K.eq_of_mul_inv (loops _ (WCourse.append (WCourse.reverse rev c') c))⟩
+
+/-- **A potential exactly where loops are trivial.** Where every step has a reverse step with the
+inverse weight and `ψ x` is the product of a chosen course from `b` to each `x`, `ψ` is a
+potential exactly where every course from `b` back to `b` has product `one`. -/
+theorem potential_iff_loops_trivial (rev : Reversible K P w) (b : S) (ψ : S → G)
+    (chosen : ∀ x, WCourse K P w b x (ψ x)) :
+    Potential K P w ψ ↔ ∀ g, WCourse K P w b b g → g = K.one :=
+  ⟨fun h _ c => h.cycle c,
+   fun loops => potential_of_chosen b ψ chosen ((agree_iff_loops_trivial rev b).mpr loops)⟩
+
+end Group
+
+/-! ## 3. The test: the two-element group and `Becoming.Gluing` -/
+
+/-- The two-element group: parities added. -/
+def parityGroup : WeightGroup Bool where
+  mul := addParity
+  one := false
+  inv := fun b => b
+  mul_assoc := addParity_assoc
+  one_mul := fun _ => rfl
+  mul_one := addParity_false
+  inv_mul := addParity_self
+  mul_inv := addParity_self
+
+theorem flip_iff : ∀ x y : Bool, x ≠ y ↔ y = addParity x true := by decide
+theorem solve_right : ∀ a b c : Bool, addParity a b = c ↔ b = addParity a c := by decide
+theorem solve_left : ∀ a b c : Bool, addParity a b = c → a = addParity b c := by decide
+
+namespace Specker3
+
+open Specker
+
+/-- Each opening is a step from its first box to its second. -/
+def process : Process Box Opening := ⟨fun x k y => x = first k ∧ y = second k⟩
+
+/-- Every step differs. -/
+def weight : Box → Opening → Bool := fun _ _ => true
+
+/-- **Specker's three boxes are a cycle.** A placement is a potential of the three steps, each of
+weight `true`, exactly where it lies within every opening's possibilities. -/
+theorem potential_iff (v : Box → Bool) : Potential parityGroup process weight v ↔ ∀ k, support k v :=
+  ⟨fun pot k => (flip_iff _ _).mpr (pot (first k) k (second k) ⟨rfl, rfl⟩),
+   fun all _ k _ ⟨ex, ey⟩ => by subst ex; subst ey; exact (flip_iff _ _).mp (all k)⟩
+
+/-- Each opening is a step. -/
+theorem opens (k : Opening) : process.step (first k) k (second k) := ⟨rfl, rfl⟩
+
+/-- The closed course `a → b → c → a`, of product `true`. -/
+theorem around : WCourse parityGroup process weight Box.a Box.a true :=
+  .cons (opens .ab) (.cons (opens .bc) (.cons (opens .ca) (.nil _)))
+
+/-- **`Specker.noGlobal` from (a)**: a global placement would be a potential, and the closed
+course has product `true`. -/
+theorem noGlobal : NoGlobal support :=
+  fun ⟨v, all⟩ => Bool.noConfusion (((potential_iff v).mpr all).cycle around)
+
+end Specker3
+
+namespace CHSH4
+
+open CHSH
+
+/-- A pair of settings is a step from the first station's outcome to the second's, and back. -/
+inductive Step : Outcome → (Bool × Bool) × Bool → Outcome → Prop where
+  | fwd (x y : Bool) : Step (.left x) ((x, y), false) (.right y)
+  | bwd (x y : Bool) : Step (.right y) ((x, y), true) (.left x)
+
+def process : Process Outcome ((Bool × Bool) × Bool) := ⟨Step⟩
+
+/-- A step differs exactly where both settings are `true`. -/
+def weight : Outcome → (Bool × Bool) × Bool → Bool := fun _ k => k.1.1 && k.1.2
+
+/-- **The CHSH game is a cycle of edges both ways.** An assignment of outcomes is a potential
+exactly where it wins every pair of settings. -/
+theorem potential_iff (v : Outcome → Bool) :
+    Potential parityGroup process weight v ↔ ∀ k, paritySystem.support k v :=
+  ⟨fun pot k => match k with
+    | (x, y) => (support_iff x y v).mpr
+        ((solve_right _ _ _).mpr (pot (.left x) ((x, y), false) (.right y) (.fwd x y))),
+   fun all _ _ _ st => match st with
+    | .fwd x y => (solve_right _ _ _).mp ((support_iff x y v).mp (all (x, y)))
+    | .bwd x y => solve_left _ _ _ ((support_iff x y v).mp (all (x, y)))⟩
+
+/-- The closed course `left false → right false → left true → right true → left false`, of
+product `true`. -/
+theorem around : WCourse parityGroup process weight (.left false) (.left false) true :=
+  .cons (Step.fwd false false) (.cons (Step.bwd true false) (.cons (Step.fwd true true)
+    (.cons (Step.bwd false true) (.nil _))))
+
+/-- **The CHSH game's no-global statement from (a).** -/
+theorem noGlobal : NoGlobal paritySystem.support :=
+  fun ⟨v, all⟩ => Bool.noConfusion (((potential_iff v).mpr all).cycle around)
+
+end CHSH4
+
+namespace CycleEdges
+
+open Gluing.Cycle
+
+/-- The cycle `0 → 1 → … → n → 0` as steps: `some k` from `k` to `k + 1` for `k < n`, and `none`
+from `n` to `0`. -/
+inductive Step (n : Nat) : Nat → Option Nat → Nat → Prop where
+  | edge {k : Nat} : k < n → Step n k (some k) (k + 1)
+  | close : Step n n none 0
+
+def process (n : Nat) : Process Nat (Option Nat) := ⟨Step n⟩
+
+/-- The weight of a step: the relation's polarity. -/
+def weight (pol : Nat → Bool) (close : Bool) : Nat → Option Nat → Bool
+  | _, some k => pol k
+  | _, none => close
+
+/-- **A potential of the cycle's steps meets every relation of `Gluing.Cycle.system`.** -/
+theorem meets_of_potential {n : Nat} {pol : Nat → Bool} {close : Bool} {v : Nat → Bool}
+    (pot : Potential parityGroup (process n) (weight pol close) v) :
+    ∀ k, k ∈ edges n → (system n pol close).support k v
+  | none, _ => (value_pair n v (Nat.lt_succ_self n) (Nat.zero_lt_succ n)).trans
+      ((solve_right _ _ _).mpr (pot n none 0 .close))
+  | some _, .tail _ mem => match preimage_of_mem_map mem with
+    | ⟨k, below, same⟩ =>
+      Eq.subst (motive := fun j => (system n pol close).support j v) same
+        ((value_pair n v (Nat.lt_succ_of_lt (lt_of_mem_down below))
+          (Nat.succ_lt_succ (lt_of_mem_down below))).trans
+          ((solve_right _ _ _).mpr (pot k (some k) (k + 1) (.edge (lt_of_mem_down below)))))
+
+/-- **The other direction, for labelled cycles.** A cycle of equal and differ relations whose
+steps have a two-valued potential holds an even number of differ relations, by
+`Gluing.Cycle.met_iff_even` (whose proof calls `ParitySystem.unmet_of_contradicts`). -/
+theorem even_of_potential {n : Nat} {pol : Nat → Bool} {close : Bool} {v : Nat → Bool}
+    (pot : Potential parityGroup (process n) (weight pol close) v) :
+    polarity n pol close = false :=
+  (met_iff_even n pol close).mp ⟨v, meets_of_potential pot⟩
+
+end CycleEdges
+
+namespace MerminPeres
+
+open Square
+
+/-- **The Mermin–Peres square is not a cycle of edges.** No process on the cells with weights in
+the two-element group has as its potentials exactly the assignments within the first row's
+possibilities: potentials are closed under flipping every value (`Potential.translate`), and the
+row allows all `false` but not all `true`. -/
+theorem row_not_edges :
+    ¬ ∃ (A : Type) (P : Process Cell A) (w : Cell → A → Bool),
+      ∀ v, Potential parityGroup P w v ↔ support (.row i0) v :=
+  fun ⟨_, _, _, same⟩ =>
+    have pot : Potential parityGroup _ _ (fun _ => false) := (same _).mpr rfl
+    have flipped : support (.row i0) (fun _ => addParity true false) :=
+      (same _).mp (pot.translate true)
+    Bool.noConfusion (flipped : true = false)
+
+end MerminPeres
+
+end Becoming.WeightedCourses

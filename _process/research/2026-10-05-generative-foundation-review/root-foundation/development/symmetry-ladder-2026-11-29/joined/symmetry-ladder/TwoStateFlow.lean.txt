@@ -1,0 +1,132 @@
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Tactic
+
+/-!
+# The two-state flow under coarsening (row SY, lane E, stage 4)
+
+The symmetric two-state chain `P λ = !![(1+λ)/2, (1-λ)/2; (1-λ)/2, (1+λ)/2]`. This file proves:
+
+* `P λ * P μ = P (λ * μ)` (`P_mul`), so `P λ ^ n = P (λ ^ n)` (`P_pow`) and reading every second
+  step (`coarsen M := M * M`) acts on the parameter as `λ ↦ λ ^ 2` (`coarsen_P`); `n`
+  coarsenings give `P (λ ^ (2 ^ n))` (`coarsen_iter`);
+* the chains of this form fixed by coarsening are exactly `λ = 0` and `λ = 1`
+  (`coarsen_fixed_iff`);
+* for `|λ| < 1`, `λ ^ (2 ^ n) → 0` (`param_tendsto_zero`);
+* the two rows of `P λ` differ by `|λ|` in total variation (`tv_P`), so after `n` coarsenings
+  the two starting states differ by `|λ| ^ (2 ^ n)` (`tv_coarsen_iter`), and that difference
+  tends to `0` exactly where `|λ| < 1` (`tv_tendsto_zero_iff`).
+
+For `0 ≤ |λ| ≤ 1` the matrix is stochastic (`P_nonneg`, `P_row_sum`). This is the one example;
+no law over all chains is stated here.
+-/
+
+open Matrix Filter Topology
+
+namespace SymmetryLadderLaneE.TwoState
+
+/-- The symmetric two-state chain with parameter `l` (its second eigenvalue). -/
+noncomputable def P (l : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  !![(1 + l) / 2, (1 - l) / 2; (1 - l) / 2, (1 + l) / 2]
+
+/-- Each row of `P l` sums to one. -/
+theorem P_row_sum (l : ℝ) (i : Fin 2) : ∑ j, P l i j = 1 := by
+  fin_cases i <;> simp [P, Fin.sum_univ_two] <;> ring
+
+/-- For `|l| ≤ 1` every entry of `P l` is nonnegative. -/
+theorem P_nonneg {l : ℝ} (hl : |l| ≤ 1) (i j : Fin 2) : 0 ≤ P l i j := by
+  obtain ⟨h1, h2⟩ := abs_le.mp hl
+  fin_cases i <;> fin_cases j <;> simp [P] <;> linarith
+
+/-- **Composition multiplies the parameters:** `P l * P m = P (l * m)`. -/
+theorem P_mul (l m : ℝ) : P l * P m = P (l * m) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [P, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+
+/-- `P 1` is the identity. -/
+theorem P_one : P 1 = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [P]
+
+/-- `n` steps of `P l` are `P (l ^ n)`. -/
+theorem P_pow (l : ℝ) (n : ℕ) : P l ^ n = P (l ^ n) := by
+  induction n with
+  | zero => simp [P_one]
+  | succ n ih => rw [pow_succ, ih, P_mul, pow_succ]
+
+/-- `P` is injective in its parameter. -/
+theorem P_injective : Function.Injective P := by
+  intro l m h
+  have := congrFun (congrFun h 0) 0
+  simp [P] at this
+  exact this
+
+/-- Reading every second step. -/
+def coarsen (M : Matrix (Fin 2) (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ := M * M
+
+/-- **Coarsening squares the parameter.** -/
+theorem coarsen_P (l : ℝ) : coarsen (P l) = P (l ^ 2) := by
+  rw [coarsen, P_mul, sq]
+
+/-- `n` coarsenings give `P (l ^ (2 ^ n))`. -/
+theorem coarsen_iter (l : ℝ) (n : ℕ) : coarsen^[n] (P l) = P (l ^ (2 ^ n)) := by
+  induction n with
+  | zero => simp
+  | succ n ih => rw [Function.iterate_succ_apply', ih, coarsen_P, ← pow_mul, pow_succ]
+
+/-- The parameter map `l ↦ l ^ 2` has exactly the fixed points `0` and `1`. -/
+theorem sq_fixed_iff (l : ℝ) : l ^ 2 = l ↔ l = 0 ∨ l = 1 := by
+  constructor
+  · intro h
+    have : l * (l - 1) = 0 := by rw [mul_sub, ← sq, h]; ring
+    rcases mul_eq_zero.mp this with h0 | h1
+    · exact Or.inl h0
+    · exact Or.inr (by linarith)
+  · rintro (rfl | rfl) <;> norm_num
+
+/-- **The chains of this form fixed by coarsening are exactly `P 0` and `P 1`.** -/
+theorem coarsen_fixed_iff (l : ℝ) : coarsen (P l) = P l ↔ l = 0 ∨ l = 1 := by
+  rw [coarsen_P, P_injective.eq_iff]
+  exact sq_fixed_iff l
+
+/-- For `|l| < 1`, the parameter after `n` coarsenings tends to `0`. -/
+theorem param_tendsto_zero {l : ℝ} (hl : |l| < 1) :
+    Tendsto (fun n : ℕ => l ^ (2 ^ n)) atTop (𝓝 0) :=
+  (tendsto_pow_atTop_nhds_zero_of_abs_lt_one hl).comp
+    (tendsto_pow_atTop_atTop_of_one_lt one_lt_two)
+
+/-- Total variation distance between the two rows of a two-state matrix. -/
+noncomputable def tv (M : Matrix (Fin 2) (Fin 2) ℝ) : ℝ :=
+  (∑ j, |M 0 j - M 1 j|) / 2
+
+/-- **The two rows of `P l` differ by `|l|` in total variation.** -/
+theorem tv_P (l : ℝ) : tv (P l) = |l| := by
+  have h0 : (1 + l) / 2 - (1 - l) / 2 = l := by ring
+  have h1 : (1 - l) / 2 - (1 + l) / 2 = -l := by ring
+  have e : tv (P l) = (|(1 + l) / 2 - (1 - l) / 2| + |(1 - l) / 2 - (1 + l) / 2|) / 2 := by
+    simp [tv, P, Fin.sum_univ_two]
+  rw [e, h0, h1, abs_neg]
+  ring
+
+/-- **After `n` coarsenings the two starting states differ by `|l| ^ (2 ^ n)`.** -/
+theorem tv_coarsen_iter (l : ℝ) (n : ℕ) : tv (coarsen^[n] (P l)) = |l| ^ (2 ^ n) := by
+  rw [coarsen_iter, tv_P, abs_pow]
+
+/-- **The difference between the two starting states vanishes under repeated coarsening
+exactly where `|l| < 1`**; for `|l| ≥ 1` it stays at least `1`. -/
+theorem tv_tendsto_zero_iff (l : ℝ) :
+    Tendsto (fun n : ℕ => tv (coarsen^[n] (P l))) atTop (𝓝 0) ↔ |l| < 1 := by
+  simp_rw [tv_coarsen_iter]
+  constructor
+  · intro h
+    by_contra hl
+    replace hl := not_lt.mp hl
+    have hge : ∀ n : ℕ, 1 ≤ |l| ^ (2 ^ n) := fun n => one_le_pow₀ hl
+    have : (1 : ℝ) ≤ 0 := ge_of_tendsto h (Eventually.of_forall hge)
+    linarith
+  · intro hl
+    exact (tendsto_pow_atTop_nhds_zero_of_lt_one (abs_nonneg l) hl).comp
+      (tendsto_pow_atTop_atTop_of_one_lt one_lt_two)
+
+end SymmetryLadderLaneE.TwoState

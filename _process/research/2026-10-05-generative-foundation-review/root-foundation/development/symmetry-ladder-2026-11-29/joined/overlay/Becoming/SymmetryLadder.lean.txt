@@ -1,0 +1,585 @@
+import Becoming.Kernel.Modal
+import Becoming.Kernel.DissipativeOpen
+import Becoming.Laws
+import Becoming.Commuting
+import Becoming.ConjugatePairing
+import Becoming.WeightedCourses
+
+/-!
+# Symmetry as the reversible case of the kernel: a draft of the whole ladder (row SY)
+
+AI-written draft, 29 November 2026. Not landed; nothing here is counted on any front.
+
+One pairing runs through the kernel: on one side what may move (a relation, a map, a step with a
+weight), on the other what is read (a predicate, a reading, a storage). `Kernel.Modal.Closed R P`
+is that pairing at its plainest. Each section below adds one premise to it and states what the
+premise buys and where it stops.
+
+* **0. The pairing** (`Kept`, `Unseen`): what a family of moves keeps, and what a family of
+  readings cannot see; each is antitone and the two are adjoint (`unseen_iff_kept`). At the
+  scale of propositions of `Becoming.ConjugatePairing` they are conjugates, one on each side
+  (`kept_conj`, `unseen_conj`), and every conjugate there is one of them (`conj_iff_kept`,
+  `conj'_iff_unseen`); so closing three times is closing once (`kept_unseen_kept`) as a case of
+  the general `ConjugatePairing.triconj` with the conjugate's uniqueness.
+* **1. Any relation (the kernel as it is).** With `Closed` as the pairing, the moves unseen by
+  the invariants of `R` are the relations inside the grammar's closure of `R`
+  (`unseen_by_invariants_iff`), and an invariant law entails a target exactly where it lies in
+  the target's greatest closed region (`entails_iff_within_kernel`); the firewall
+  `Closed.not_entails` is the case of a point outside that region (`not_entails_of_kernel`).
+* **2. A relation whose closure runs both ways.** Its invariants are then closed under negation
+  (`closed_not_of_closure_symm`; `closed_not_of_symm` where the relation itself returns). The
+  other way is proved for the closure and up to a double negation: where the invariants are
+  closed under negation, that the closure returns is not refuted (`closure_symm_unrefuted`). In
+  one witness a step with no way back breaks it (`OneWay.breaks`). In a family of maps with
+  inverses reach returns (`reaches_symm`); in one family without, it does not
+  (`Merging.not_symm`); inverses are sufficient for that, and not shown necessary. A
+  determined law commuting with a family respects its reach (`reaches_step`). So where each
+  move's law commutes with the family and a reading is complete on its orbits, the fibres are
+  consistent (`fibreConsistent_of_symmetry`), and with a section supplied
+  `ProjectedLaws.reduced_law_exists_iff` gives a reduced law (`reduced_law_of_symmetry`).
+  Completeness already makes reach return (`symm_of_complete_reading`). A commuting family is
+  sufficient for consistent fibres, not necessary (`Merge3.lumped_without_symmetry`).
+* **3. Moves and readings of one kind.** `GeneratorPairing` names a premise: each reading
+  generates a move, and keeping is mutual. `GeneratorPairing.noether` only restates that premise
+  as an exchange; it has no content beyond it. Commuting maps meet the premise
+  (`commutingMaps`). Under any mutual keeping, what is unseen by what is unseen by what is unseen
+  by a family is what is unseen by it (`unseen_thrice`), with the commutant for a binary
+  operation and for maps as cases (`triple_commutant`, `commuting_maps_thrice`). For a determined
+  law and readings into another type, two witnesses: a conserved reading that is not constant
+  where the only injective commuting map is the identity (`Merge3.conserved_without_symmetry`),
+  and a law, commuting with itself as every law does and moving every configuration, whose
+  conserved readings are all constant (`Cycle3.symmetry_without_conserved`).
+* **4. Steps with weights (storage), on the natural numbers.** `Storage`, `Course` and
+  `Conserving` are those of `Becoming.WeightedCourses` at `natOrderedScale`, and each theorem
+  below that has a general form there is a call of it at the natural numbers. A decided region
+  is closed exactly where its two-level cost is a storage with nothing given or taken
+  (`closed_iff_storage_cost`). Along every course it is bounded by what is taken less what is
+  given (`Storage.course`); a course returning to its start gives at most what it takes
+  (`Storage.cycle`), so one gaining cycle refutes every storage (`no_storage_of_gaining_cycle`).
+  Where the inequality holds both ways it is an equality (`conserving_of_two_way`) and any two
+  courses between the same ends carry the same net (`Conserving.same_net`). The kernel's
+  dissipative component is a storage (`dissipative_is_storage`).
+* **5. Along a map that carries steps to steps.** A storage on the target process is a storage
+  on the source for the target's weights read through the map (`Storage.pullback`).
+
+Not here, and why: the equality `A'' = A` for operator algebras (Mathlib side,
+`typeI_double_commutant`); the existence of a storage from bounded extraction and real-valued
+duality (Donsker–Varadhan as a conjugate pair over the reals) are Mathlib-side files of row SY;
+coarser steps of a determined law are `Becoming.CoarserSteps`.
+-/
+
+namespace Becoming.SymmetryLadder
+
+open Becoming
+open Generative
+open Becoming.Kernel.Modal
+open Becoming.Kernel.DissipativeOpen
+open Becoming.ConjugatePairing
+
+universe u v w z
+
+/-! ## 0. The pairing of moves and readings -/
+
+section Pairing
+
+variable {T : Type u} {O : Type v} (keeps : T → O → Prop)
+
+/-- The readings every move of a family keeps. -/
+def Kept (G : T → Prop) (o : O) : Prop := ∀ t, G t → keeps t o
+
+/-- The moves that keep every reading of a family: what the family cannot see. -/
+def Unseen (F : O → Prop) (t : T) : Prop := ∀ o, F o → keeps t o
+
+/-- **The adjunction.** A family of moves lies within what a family of readings cannot see
+exactly where the readings lie within what the moves keep. -/
+theorem unseen_iff_kept (G : T → Prop) (F : O → Prop) :
+    (∀ t, G t → Unseen keeps F t) ↔ (∀ o, F o → Kept keeps G o) :=
+  ⟨fun h o ho t ht => h t ht o ho, fun h t ht o ho => h o ho t ht⟩
+
+/-- More readings, fewer unseen moves. -/
+theorem unseen_antitone {F F' : O → Prop} (sub : ∀ o, F o → F' o) {t : T}
+    (h : Unseen keeps F' t) : Unseen keeps F t :=
+  fun o ho => h o (sub o ho)
+
+/-- More moves, fewer kept readings. -/
+theorem kept_antitone {G G' : T → Prop} (sub : ∀ t, G t → G' t) {o : O}
+    (h : Kept keeps G' o) : Kept keeps G o :=
+  fun t ht => h t (sub t ht)
+
+/-- Every move of a family is unseen by what the family keeps. -/
+theorem unseen_kept_extensive {G : T → Prop} {t : T} (ht : G t) :
+    Unseen keeps (Kept keeps G) t :=
+  fun _ ho => ho t ht
+
+/-- Every reading of a family is kept by what the family cannot see. -/
+theorem kept_unseen_extensive {F : O → Prop} {o : O} (ho : F o) :
+    Kept keeps (Unseen keeps F) o :=
+  fun _ ht => ht o ho
+
+/-- **What a family of moves keeps is its conjugate** at the scale of propositions
+(`ConjugatePairing.propScale`): it fits the family, and every family of readings that fits it
+lies within it. -/
+theorem kept_conj (G : T → Prop) : ConjOf propScale keeps G (Kept keeps G) :=
+  ⟨fun t _ h => h.2 t h.1,
+   fun _ hg' o ho t ht => hg' t o ⟨ht, ho⟩⟩
+
+/-- **What a family of readings cannot see is its conjugate on the other side** at the scale of
+propositions. -/
+theorem unseen_conj (F : O → Prop) : ConjOf' propScale keeps (Unseen keeps F) F :=
+  ⟨fun _ o h => h.1 o h.2,
+   fun _ hf' t ht o ho => hf' t o ⟨ht, ho⟩⟩
+
+/-- Every conjugate of a family of moves at the scale of propositions holds exactly where `Kept`
+does. -/
+theorem conj_iff_kept {G : T → Prop} {g : O → Prop} (hg : ConjOf propScale keeps G g) (o : O) :
+    g o ↔ Kept keeps G o :=
+  match conj_unique hg (kept_conj keeps G) o with
+  | ⟨back, forth⟩ => ⟨forth, back⟩
+
+/-- Every conjugate of a family of readings on the other side holds exactly where `Unseen` does. -/
+theorem conj'_iff_unseen {F : O → Prop} {f : T → Prop} (hf : ConjOf' propScale keeps f F) (t : T) :
+    f t ↔ Unseen keeps F t :=
+  match conj'_unique hf (unseen_conj keeps F) t with
+  | ⟨back, forth⟩ => ⟨forth, back⟩
+
+/-- **Closing three times is closing once**, as a case of `ConjugatePairing.triconj` with the
+uniqueness of the conjugate (`triconj_le_both`), at the scale of propositions. -/
+theorem kept_unseen_kept {G : T → Prop} {o : O} :
+    Kept keeps (Unseen keeps (Kept keeps G)) o ↔ Kept keeps G o :=
+  match triconj_le_both (kept_conj keeps G) (unseen_conj keeps (Kept keeps G))
+      (kept_conj keeps (Unseen keeps (Kept keeps G))) o with
+  | ⟨back, forth⟩ => ⟨forth, back⟩
+
+end Pairing
+
+/-- **Under a mutual keeping, unseen three times is unseen once.** -/
+theorem unseen_thrice {M : Type u} {keeps : M → M → Prop} (symm : ∀ a b, keeps a b → keeps b a)
+    (F : M → Prop) (a : M) :
+    Unseen keeps (Unseen keeps (Unseen keeps F)) a ↔ Unseen keeps F a :=
+  ⟨fun h b hb => h b (fun c hc => symm c b (hc b hb)),
+   fun h b hb => symm b a (hb a h)⟩
+
+/-! ## 1. Any relation: the kernel as it is -/
+
+/-- **What the invariants of a relation cannot see is its closure.** A relation `R'` keeps every
+predicate `R` keeps exactly where each of its steps lies in the grammar's closure of `R`. -/
+theorem unseen_by_invariants_iff {S : Type u} {R R' : «际» S} :
+    (∀ P : S → Prop, Closed R P → Closed R' P) ↔ ∀ x y, R' x y → «所闭» R x y :=
+  ⟨fun h x y hxy =>
+     h («所闭» R x) (closed_iff_grammar_closed.mpr («所闭之闭» R x)) x («所闭之自反» R x) y hxy,
+   fun h _ hP x hx y hxy => closed_closure hP hx (h x y hxy)⟩
+
+/-- **An invariant law entails a target exactly where it lies in the target's greatest closed
+region.** The firewall and the viability kernel are one object: the largest `R`-closed predicate
+inside `Target`. -/
+theorem entails_iff_within_kernel {U : Type u} {R : U → U → Prop} {P Target : U → Prop}
+    (hClosed : Closed R P) :
+    (∀ u, P u → Target u) ↔ ∀ u, P u → Gfp (guardBoxOp R Target) u :=
+  ⟨fun hEnt => gfp_greatest ((postFixed_guardBoxOp_iff R Target P).mpr ⟨hEnt, hClosed⟩),
+   fun h u hu => (gfp_postfixed (guardBoxOp_mono R Target) u (h u hu)).1⟩
+
+/-- A point one step from a failure of `Target` is outside its greatest closed region. -/
+theorem outside_kernel_of_step {U : Type u} {R : U → U → Prop} {Target : U → Prop}
+    {u u₀ : U} (hRel : R u u₀) (hFails : ¬ Target u₀) :
+    ¬ Gfp (guardBoxOp R Target) u :=
+  fun hK =>
+    hFails (gfp_postfixed (guardBoxOp_mono R Target) u₀
+      ((gfp_postfixed (guardBoxOp_mono R Target) u hK).2 u₀ hRel)).1
+
+/-- `Closed.not_entails`, as a case: the law would put the point inside the region it is outside. -/
+theorem not_entails_of_kernel {U : Type u} {R : U → U → Prop} {P Target : U → Prop}
+    (hClosed : Closed R P) (hEnt : ∀ u, P u → Target u)
+    {u u₀ : U} (hRel : R u u₀) (hFails : ¬ Target u₀) : ¬ P u :=
+  fun hu => outside_kernel_of_step hRel hFails ((entails_iff_within_kernel hClosed).mp hEnt u hu)
+
+/-! ## 2. A relation that runs both ways -/
+
+/-- Under a symmetric relation the invariants are closed under negation. -/
+theorem closed_not_of_symm {S : Type u} {R : S → S → Prop} (symm : ∀ x y, R x y → R y x)
+    {P : S → Prop} (hP : Closed R P) : Closed R (fun x => ¬ P x) :=
+  fun x hnx y hxy hy => hnx (hP y hy x (symm x y hxy))
+
+/-- Where the closure of a relation returns, its invariants are closed under negation. -/
+theorem closed_not_of_closure_symm {S : Type u} {R : «际» S}
+    (symm : ∀ x y, «所闭» R x y → «所闭» R y x)
+    {P : S → Prop} (hP : Closed R P) : Closed R (fun x => ¬ P x) :=
+  fun x hnx y hxy hy => hnx (closed_closure hP hy (symm x y («缘在所闭» hxy)))
+
+/-- Under a symmetric relation an invariant reads related points alike. -/
+theorem closed_iff_of_symm {S : Type u} {R : S → S → Prop} (symm : ∀ x y, R x y → R y x)
+    {P : S → Prop} (hP : Closed R P) {x y : S} (hxy : R x y) : P x ↔ P y :=
+  ⟨fun hx => hP x hx y hxy, fun hy => hP y hy x (symm x y hxy)⟩
+
+/-- **The other way, for the closure and up to a double negation.** Where the invariants of `R`
+are closed under negation, that the closure of `R` returns is not refuted. -/
+theorem closure_symm_unrefuted {S : Type u} {R : «际» S}
+    (neg : ∀ P : S → Prop, Closed R P → Closed R (fun x => ¬ P x)) {x y : S}
+    (h : «所闭» R x y) : ¬ ¬ «所闭» R y x :=
+  fun hn =>
+    closed_closure (neg _ (closed_iff_grammar_closed.mpr («所闭之闭» R y))) hn h («所闭之自反» R y)
+
+namespace OneWay
+
+/-- One step that does not return. -/
+def step : Bool → Bool → Prop := fun x y => x = false ∧ y = true
+
+/-- Its invariant "at `true`" has a negation that is not invariant. -/
+theorem breaks :
+    Closed step (fun x => x = true) ∧ ¬ Closed step (fun x => ¬ x = true) :=
+  ⟨fun _ _ _ hxy => hxy.2,
+   fun h => h false Bool.noConfusion true ⟨rfl, rfl⟩ rfl⟩
+
+end OneWay
+
+/-- A family of maps holding the identity and closed under composition. -/
+structure MapFamily (S : Type u) where
+  mem : (S → S) → Prop
+  id_mem : mem (fun x => x)
+  comp_mem : ∀ {f g : S → S}, mem f → mem g → mem (fun x => g (f x))
+
+/-- One configuration reaches another by a map of the family. -/
+def MapFamily.Reaches {S : Type u} (G : MapFamily S) (x y : S) : Prop :=
+  ∃ g, G.mem g ∧ g x = y
+
+/-- Every map of the family is undone by one of the family. -/
+def MapFamily.Invertible {S : Type u} (G : MapFamily S) : Prop :=
+  ∀ g, G.mem g → ∃ h, G.mem h ∧ ∀ x, h (g x) = x
+
+theorem MapFamily.reaches_refl {S : Type u} (G : MapFamily S) (x : S) : G.Reaches x x :=
+  ⟨fun x => x, G.id_mem, rfl⟩
+
+theorem MapFamily.reaches_trans {S : Type u} (G : MapFamily S) {x y z : S} :
+    G.Reaches x y → G.Reaches y z → G.Reaches x z
+  | ⟨f, hf, e₁⟩, ⟨g, hg, e₂⟩ => ⟨fun x => g (f x), G.comp_mem hf hg, (congrArg g e₁).trans e₂⟩
+
+/-- **With inverses, reach returns.** -/
+theorem MapFamily.reaches_symm {S : Type u} (G : MapFamily S) (inv : G.Invertible) {x y : S} :
+    G.Reaches x y → G.Reaches y x
+  | ⟨g, hg, e⟩ =>
+    match inv g hg with
+    | ⟨h, hh, back⟩ => ⟨h, hh, (congrArg h e).symm.trans (back x)⟩
+
+namespace Merging
+
+/-- The identity or the map sending everything to `true`. -/
+def Mem (f : Bool → Bool) : Prop := f = (fun x => x) ∨ f = (fun _ => true)
+
+/-- The identity and the map sending everything to `true`. -/
+def family : MapFamily Bool where
+  mem := Mem
+  id_mem := Or.inl rfl
+  comp_mem := fun {f g} (hf : Mem f) (hg : Mem g) =>
+    show Mem (fun x => g (f x)) from
+    hf.elim
+      (fun ef => hg.elim
+        (fun eg => by subst ef; subst eg; exact Or.inl rfl)
+        (fun eg => by subst ef; subst eg; exact Or.inr rfl))
+      (fun ef => hg.elim
+        (fun eg => by subst ef; subst eg; exact Or.inr rfl)
+        (fun eg => by subst ef; subst eg; exact Or.inr rfl))
+
+/-- Without inverses reach need not return. -/
+theorem not_symm : family.Reaches false true ∧ ¬ family.Reaches true false :=
+  ⟨⟨fun _ => true, (Or.inr rfl : Mem (fun _ => true)), rfl⟩,
+   fun ⟨_, (hg : Mem _), e⟩ =>
+     hg.elim
+       (fun eg => Bool.noConfusion ((congrFun eg true).symm.trans e))
+       (fun eg => Bool.noConfusion ((congrFun eg true).symm.trans e))⟩
+
+end Merging
+
+/-- A law commutes with every map of a family. -/
+def CommutesWith {S : Type u} (T : S → S) (G : MapFamily S) : Prop :=
+  ∀ g, G.mem g → Law.Commutes T g
+
+/-- **A commuting law respects reach.** -/
+theorem reaches_step {S : Type u} {T : S → S} {G : MapFamily S} (c : CommutesWith T G)
+    {x y : S} : G.Reaches x y → G.Reaches (T x) (T y)
+  | ⟨g, hg, e⟩ => ⟨g, hg, (c g hg x).symm.trans (congrArg T e)⟩
+
+/-- A reading complete on the family's orbits exists only where reach runs both ways. -/
+theorem symm_of_complete_reading {S : Type u} {Q : Type v} {G : MapFamily S} {p : S → Q}
+    (complete : ∀ x y, p x = p y ↔ G.Reaches x y) {x y : S} (h : G.Reaches x y) :
+    G.Reaches y x :=
+  (complete y x).mp ((complete x y).mpr h).symm
+
+/-- **Symmetry gives consistent fibres.** Where each move's law commutes with the family, a
+reading complete on the orbits has consistent fibres. -/
+theorem fibreConsistent_of_symmetry {S : Type u} {Q : Type v} {A : Type z}
+    {next : S → A → S} {G : MapFamily S} {p : S → Q}
+    (c : ∀ a, CommutesWith (fun s => next s a) G)
+    (complete : ∀ x y, p x = p y ↔ G.Reaches x y) :
+    ProjectedLaws.FibreConsistent next p :=
+  fun s t same a => (complete _ _).mpr (reaches_step (c a) ((complete s t).mp same))
+
+/-- **Symmetry gives a reduced law**, by `ProjectedLaws.reduced_law_exists_iff`. -/
+theorem reduced_law_of_symmetry {S : Type u} {Q : Type v} {A : Type z}
+    {next : S → A → S} {G : MapFamily S} {p : S → Q}
+    (c : ∀ a, CommutesWith (fun s => next s a) G)
+    (complete : ∀ x y, p x = p y ↔ G.Reaches x y)
+    (sectionMap : Q → S) (back : ∀ q, p (sectionMap q) = q) :
+    ∃ reduced : Q → A → Q, ProjectedLaws.Commuting next reduced p :=
+  (ProjectedLaws.reduced_law_exists_iff next p sectionMap back).mpr
+    (fibreConsistent_of_symmetry c complete)
+
+/-! ## 3. Moves and readings of one kind -/
+
+/-- Each reading generates a move, and keeping is mutual. -/
+structure GeneratorPairing (O : Type u) (T : Type v) where
+  gen : O → T
+  keeps : T → O → Prop
+  exchange : ∀ a b, keeps (gen a) b → keeps (gen b) a
+
+/-- The premise restated as an exchange: a reading is kept by the motion `h` generates exactly
+where `h` is kept by the motion the reading generates. No content beyond the field `exchange`. -/
+theorem GeneratorPairing.noether {O : Type u} {T : Type v} (N : GeneratorPairing O T)
+    (h a : O) : N.keeps (N.gen h) a ↔ N.keeps (N.gen a) h :=
+  ⟨N.exchange h a, N.exchange a h⟩
+
+/-- Maps of one configuration space, each its own generator, kept where they commute. -/
+def commutingMaps (S : Type u) : GeneratorPairing (S → S) (S → S) where
+  gen := fun f => f
+  keeps := fun f g => Law.Commutes f g
+  exchange := fun _ _ h x => (h x).symm
+
+/-- What commutes with every member of a family, for any binary operation. -/
+def Commutant {M : Type u} (mul : M → M → M) (F : M → Prop) (a : M) : Prop :=
+  ∀ b, F b → mul a b = mul b a
+
+/-- **The commutant of the commutant of the commutant is the commutant**, for any binary
+operation, as a case of `unseen_thrice`. -/
+theorem triple_commutant {M : Type u} (mul : M → M → M) (F : M → Prop) (a : M) :
+    Commutant mul (Commutant mul (Commutant mul F)) a ↔ Commutant mul F a :=
+  unseen_thrice (keeps := fun a b => mul a b = mul b a) (fun _ _ h => h.symm) F a
+
+/-- The same for maps of one configuration space under `Law.Commutes`. -/
+theorem commuting_maps_thrice {S : Type u} (F : (S → S) → Prop) (f : S → S) :
+    Unseen Law.Commutes (Unseen Law.Commutes (Unseen Law.Commutes F)) f ↔
+      Unseen Law.Commutes F f :=
+  unseen_thrice (fun _ _ h x => (h x).symm) F f
+
+/-- A reading is conserved by a law. -/
+def Conserved {S : Type u} {Q : Type v} (T : S → S) (q : S → Q) : Prop :=
+  ∀ x, q (T x) = q x
+
+/-- Three configurations. -/
+inductive Three where
+  | a | b | c
+
+namespace Merge3
+
+open Three
+
+/-- `b` merges into `a`; `a` and `c` rest. -/
+def law : Three → Three
+  | a => a
+  | b => a
+  | c => c
+
+/-- The reading "is `c`". -/
+def atC : Three → Bool
+  | a => false
+  | b => false
+  | c => true
+
+/-- **A conserved reading with no symmetry.** The reading is conserved and not constant, and the
+only injective map commuting with the law is the identity. -/
+theorem conserved_without_symmetry :
+    Conserved law atC ∧ atC a ≠ atC c ∧
+    ∀ σ : Three → Three, Law.Commutes law σ → (∀ x y, σ x = σ y → x = y) → ∀ x, σ x = x := by
+  refine ⟨fun x => by cases x <;> rfl, Bool.noConfusion, ?_⟩
+  intro σ comm inj
+  have ha : law (σ a) = σ a := comm a
+  have hb : law (σ b) = σ a := comm b
+  have hc : law (σ c) = σ c := comm c
+  have fa : σ a = a := by
+    cases h : σ a with
+    | a => rfl
+    | b => rw [h] at ha; exact Three.noConfusion ha
+    | c =>
+      rw [h] at hb
+      cases h' : σ b with
+      | a => rw [h'] at hb; exact Three.noConfusion hb
+      | b => rw [h'] at hb; exact Three.noConfusion hb
+      | c => exact Three.noConfusion (inj a b (h.trans h'.symm))
+  have fb : σ b = b := by
+    rw [fa] at hb
+    cases h : σ b with
+    | a => exact Three.noConfusion (inj a b (fa.trans h.symm))
+    | b => rfl
+    | c => rw [h] at hb; exact Three.noConfusion hb
+  have fc : σ c = c := by
+    cases h : σ c with
+    | a => exact Three.noConfusion (inj a c (fa.trans h.symm))
+    | b => rw [h] at hc; exact Three.noConfusion hc
+    | c => rfl
+  intro x
+  cases x
+  · exact fa
+  · exact fb
+  · exact fc
+
+/-- **Consistent fibres with no symmetry behind them.** The reading has consistent fibres, and no
+map commuting with the law carries `a` to `b`, which the reading does not tell apart. -/
+theorem lumped_without_symmetry :
+    ProjectedLaws.FibreConsistent (fun s (_ : Unit) => law s) atC ∧ atC a = atC b ∧
+    ∀ σ : Three → Three, Law.Commutes law σ → σ a ≠ b := by
+  refine ⟨?_, rfl, ?_⟩
+  · intro s t same _
+    cases s <;> cases t <;> first | rfl | exact Bool.noConfusion same
+  · intro σ comm h
+    have ha : law (σ a) = σ a := comm a
+    rw [h] at ha
+    exact Three.noConfusion ha
+
+end Merge3
+
+namespace Cycle3
+
+open Three
+
+/-- `a` to `b` to `c` to `a`. -/
+def law : Three → Three
+  | a => b
+  | b => c
+  | c => a
+
+/-- **Only constant readings conserved.** The law commutes with itself, as every law does, and
+moves every configuration; every reading it conserves is constant. -/
+theorem symmetry_without_conserved :
+    Law.Commutes law law ∧ (∀ x, law x ≠ x) ∧
+    ∀ (Q : Type) (q : Three → Q), Conserved law q → ∀ x y, q x = q y := by
+  refine ⟨fun _ => rfl, fun x h => by cases x <;> exact Three.noConfusion h, ?_⟩
+  intro Q q cons
+  have ab : q b = q a := cons a
+  have bc : q c = q b := cons b
+  intro x y
+  cases x <;> cases y
+  · rfl
+  · exact ab.symm
+  · exact (bc.trans ab).symm
+  · exact ab
+  · rfl
+  · exact bc.symm
+  · exact bc.trans ab
+  · exact bc
+  · rfl
+
+end Cycle3
+
+/-! ## 4. Steps with weights, on the natural numbers -/
+
+section Weights
+
+variable {S : Type u} {A : Type v}
+
+/-- A storage on the natural numbers: across each step, what stands after with what the step
+gives is within what stood before with what the step takes. It is `WeightedCourses.Storage` at
+`natOrderedScale`. -/
+def Storage (P : Process S A) (give take : S → A → Nat) (φ : S → Nat) : Prop :=
+  WeightedCourses.Storage natOrderedScale P give take φ
+
+/-- A course with what it gives and takes in all, on the natural numbers:
+`WeightedCourses.Course` at `natOrderedScale`. -/
+def Course (P : Process S A) (give take : S → A → Nat) : S → S → Nat → Nat → Prop :=
+  WeightedCourses.Course natOrderedScale P give take
+
+variable {P : Process S A} {give take : S → A → Nat} {φ : S → Nat}
+
+/-- **A storage bounds every course**, by `WeightedCourses.Storage.course`. -/
+theorem Storage.course (h : Storage P give take φ) :
+    ∀ {x z : S} {g t : Nat}, Course P give take x z g t → φ z + g ≤ φ x + t :=
+  fun c => WeightedCourses.Storage.course WeightedCourses.natAddLaws h c
+
+/-- **A course returning to its start gives at most what it takes**, by
+`WeightedCourses.Storage.cycle`. -/
+theorem Storage.cycle (h : Storage P give take φ) {x : S} {g t : Nat}
+    (c : Course P give take x x g t) : g ≤ t :=
+  WeightedCourses.Storage.cycle WeightedCourses.natAddLaws natOrderedScale_rightCancellative h c
+
+/-- **One gaining cycle refutes every storage**, by `WeightedCourses.no_storage_of_gaining_cycle`. -/
+theorem no_storage_of_gaining_cycle {x : S} {g t : Nat}
+    (c : Course P give take x x g t) (gains : t < g) :
+    ¬ ∃ φ : S → Nat, Storage P give take φ :=
+  WeightedCourses.no_storage_of_gaining_cycle WeightedCourses.natAddLaws
+    natOrderedScale_rightCancellative c (Nat.not_le_of_gt gains)
+
+/-- Conserving: the storage inequality as an equality, `WeightedCourses.Conserving` at
+`natOrderedScale`. -/
+def Conserving (P : Process S A) (give take : S → A → Nat) (φ : S → Nat) : Prop :=
+  WeightedCourses.Conserving natOrderedScale P give take φ
+
+/-- **Dissipative both ways is conserving**, by `WeightedCourses.conserving_of_two_way`. -/
+theorem conserving_of_two_way (h : Storage P give take φ)
+    (back : ∀ x a y, P.step x a y → φ x + take x a ≤ φ y + give x a) :
+    Conserving P give take φ :=
+  WeightedCourses.conserving_of_two_way WeightedCourses.natAntisymmetric h back
+
+/-- A conserving storage balances every course exactly, by `WeightedCourses.Conserving.course`. -/
+theorem Conserving.course (h : Conserving P give take φ) :
+    ∀ {x z : S} {g t : Nat}, Course P give take x z g t → φ z + g = φ x + t :=
+  fun c => WeightedCourses.Conserving.course WeightedCourses.natAddLaws h c
+
+/-- **Under a conserving storage the net of a course depends only on its ends**, by
+`WeightedCourses.Conserving.same_net`. -/
+theorem Conserving.same_net (h : Conserving P give take φ) {x z : S} {g₁ t₁ g₂ t₂ : Nat}
+    (c₁ : Course P give take x z g₁ t₁) (c₂ : Course P give take x z g₂ t₂) :
+    g₁ + t₂ = g₂ + t₁ :=
+  WeightedCourses.Conserving.same_net WeightedCourses.natAddLaws
+    natOrderedScale_rightCancellative WeightedCourses.natAntisymmetric h c₁ c₂
+
+/-- The cost of standing outside a region read by `k`. -/
+def cost (k : S → Bool) (x : S) : Nat := cond (k x) 0 1
+
+/-- **An invariant is a storage with two levels.** A decided region is closed under the steps
+exactly where its cost is a storage with nothing given or taken. -/
+theorem closed_iff_storage_cost (P : Process S A) (k : S → Bool) :
+    Closed (procStepRel P) (fun x => k x = true) ↔
+      Storage P (fun _ _ => 0) (fun _ _ => 0) (cost k) := by
+  constructor
+  · intro hC x a y st
+    show cost k y + 0 ≤ cost k x + 0
+    cases hx : k x with
+    | true =>
+      have hy : k y = true := hC x hx y ⟨a, st⟩
+      unfold cost
+      rw [hx, hy]
+      exact Nat.le_refl _
+    | false =>
+      unfold cost
+      rw [hx]
+      cases k y
+      · exact Nat.le_refl _
+      · exact Nat.zero_le _
+  · intro hS x hx y ⟨a, st⟩
+    have h : cost k y + 0 ≤ cost k x + 0 := hS x a y st
+    unfold cost at h
+    rw [hx] at h
+    cases hy : k y with
+    | true => rfl
+    | false => rw [hy] at h; exact absurd h (Nat.not_succ_le_zero 0)
+
+end Weights
+
+/-- **The kernel's dissipative component is a storage**, on the natural numbers, by
+`WeightedCourses.dissipative_is_storage`. -/
+theorem dissipative_is_storage {X : Type u} {U : Type v} {Y : Type w}
+    (D : DiscreteDissipative Nat natOrderedScale X U Y) :
+    Storage ⟨D.step⟩ (fun x u => D.supply u (D.out x u)) (fun x u => D.draw u (D.out x u))
+      D.storage :=
+  WeightedCourses.dissipative_is_storage D
+
+/-! ## 5. Along a map that carries steps to steps -/
+
+/-- **A storage pulls back along a map that carries steps to steps**, for the target's weights
+read through the map, by `WeightedCourses.Storage.pullback`. -/
+theorem Storage.pullback {S : Type u} {A : Type v} {S' : Type w} {A' : Type z}
+    {P : Process S A} {P' : Process S' A'} {give' take' : S' → A' → Nat} {φ' : S' → Nat}
+    (p : S → S') (α : S → A → A')
+    (carries : ∀ x a y, P.step x a y → P'.step (p x) (α x a) (p y))
+    (h : Storage P' give' take' φ') :
+    Storage P (fun x a => give' (p x) (α x a)) (fun x a => take' (p x) (α x a))
+      (fun x => φ' (p x)) :=
+  WeightedCourses.Storage.pullback p α carries h
+
+end Becoming.SymmetryLadder

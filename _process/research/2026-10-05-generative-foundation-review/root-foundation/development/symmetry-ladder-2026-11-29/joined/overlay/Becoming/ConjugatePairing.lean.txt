@@ -1,0 +1,128 @@
+/-!
+# The conjugate pairing over a scale (row SY, stage 5)
+
+AI-written draft, 29 November 2026. Not landed; nothing here is counted on any front.
+
+A pairing `κ : T → O → V` takes values in a scale `V` that has an order and an addition and no
+equations. A cost `f` on `T` and a cost `g` on `O` *fit* where `κ t o` is within `f t + g o` at
+every `t` and `o`. A conjugate of `f` is a cost on `O` that fits `f` and is least among those that
+do (`ConjOf`); `ConjOf'` is the same on the other side.
+
+Proved, from the scale's reflexivity, transitivity and monotone addition alone:
+
+* `Fits` is monotone in each argument (`fits_mono_left`, `fits_mono_right`);
+* a conjugate is antitone in what it conjugates (`conj_antitone`, `conj'_antitone`);
+* two conjugates of one cost are each within the other (`conj_unique`, `conj'_unique`);
+* the conjugate of the conjugate is within the cost it started from (`biconj_le`, `biconj_le'`);
+* a conjugate of the conjugate of the conjugate is a conjugate (`triconj`, `triconj'`), so it is
+  within the first conjugate both ways (`triconj_le_both`).
+
+`propScale` is the scale of propositions with `le a b := b → a` and `add := And`; no equation of
+propositions is asserted, so it needs no `propext`. Nothing here says that a conjugate exists; the
+instances supply it. `Becoming.SymmetryLadder` section 0 reads its `Kept` and `Unseen` as the two
+conjugates at `propScale` and proves `kept_unseen_kept` by `triconj`.
+-/
+
+namespace Becoming.ConjugatePairing
+
+universe u v w
+
+/-- A scale: an order and an addition that respects it. No equations are asked. -/
+structure Scale (V : Type u) where
+  le : V → V → Prop
+  add : V → V → V
+  le_refl : ∀ a, le a a
+  le_trans : ∀ {a b c : V}, le a b → le b c → le a c
+  add_le_add : ∀ {a b c d : V}, le a b → le c d → le (add a c) (add b d)
+
+section Pairing
+
+variable {V : Type u} {T : Type v} {O : Type w} (M : Scale V) (κ : T → O → V)
+
+/-- `f` and `g` fit the pairing: `κ t o` is within `f t + g o` at every `t` and `o`. -/
+def Fits (f : T → V) (g : O → V) : Prop := ∀ t o, M.le (κ t o) (M.add (f t) (g o))
+
+/-- `g` is a conjugate of `f`: it fits `f` and is within every cost on `O` that fits `f`. -/
+def ConjOf (f : T → V) (g : O → V) : Prop :=
+  Fits M κ f g ∧ ∀ g' : O → V, Fits M κ f g' → ∀ o, M.le (g o) (g' o)
+
+/-- `f` is a conjugate of `g` on the other side: it fits `g` and is within every cost on `T` that
+fits `g`. -/
+def ConjOf' (f : T → V) (g : O → V) : Prop :=
+  Fits M κ f g ∧ ∀ f' : T → V, Fits M κ f' g → ∀ t, M.le (f t) (f' t)
+
+variable {M κ}
+
+/-- **Fitting is monotone on the left.** Raising `f` keeps a fit. -/
+theorem fits_mono_left {f f' : T → V} {g : O → V} (hf : ∀ t, M.le (f t) (f' t))
+    (h : Fits M κ f g) : Fits M κ f' g :=
+  fun t o => M.le_trans (h t o) (M.add_le_add (hf t) (M.le_refl (g o)))
+
+/-- **Fitting is monotone on the right.** Raising `g` keeps a fit. -/
+theorem fits_mono_right {f : T → V} {g g' : O → V} (hg : ∀ o, M.le (g o) (g' o))
+    (h : Fits M κ f g) : Fits M κ f g' :=
+  fun t o => M.le_trans (h t o) (M.add_le_add (M.le_refl (f t)) (hg o))
+
+/-- **The conjugate is antitone.** Where `f` is within `f'`, a conjugate of `f'` is within a
+conjugate of `f`. -/
+theorem conj_antitone {f f' : T → V} {g g' : O → V} (hf : ∀ t, M.le (f t) (f' t))
+    (hg : ConjOf M κ f g) (hg' : ConjOf M κ f' g') : ∀ o, M.le (g' o) (g o) :=
+  hg'.2 g (fits_mono_left hf hg.1)
+
+/-- **The conjugate on the other side is antitone.** -/
+theorem conj'_antitone {f f' : T → V} {g g' : O → V} (hg : ∀ o, M.le (g o) (g' o))
+    (hf : ConjOf' M κ f g) (hf' : ConjOf' M κ f' g') : ∀ t, M.le (f' t) (f t) :=
+  hf'.2 f (fits_mono_right hg hf.1)
+
+/-- **Unique up to the order both ways.** Two conjugates of one cost are each within the other. -/
+theorem conj_unique {f : T → V} {g g' : O → V} (hg : ConjOf M κ f g) (hg' : ConjOf M κ f g') :
+    ∀ o, M.le (g o) (g' o) ∧ M.le (g' o) (g o) :=
+  fun o => ⟨hg.2 g' hg'.1 o, hg'.2 g hg.1 o⟩
+
+/-- **Unique up to the order both ways**, on the other side. -/
+theorem conj'_unique {f f' : T → V} {g : O → V} (hf : ConjOf' M κ f g) (hf' : ConjOf' M κ f' g) :
+    ∀ t, M.le (f t) (f' t) ∧ M.le (f' t) (f t) :=
+  fun t => ⟨hf.2 f' hf'.1 t, hf'.2 f hf.1 t⟩
+
+/-- **The conjugate of the conjugate is below.** Where `g` is a conjugate of `f` and `h` a
+conjugate of `g` on the other side, `h` is within `f`. -/
+theorem biconj_le {f h : T → V} {g : O → V} (hg : ConjOf M κ f g) (hh : ConjOf' M κ h g) :
+    ∀ t, M.le (h t) (f t) :=
+  hh.2 f hg.1
+
+/-- **The conjugate of the conjugate is below**, starting on the other side. -/
+theorem biconj_le' {f : T → V} {g k : O → V} (hf : ConjOf' M κ f g) (hk : ConjOf M κ f k) :
+    ∀ o, M.le (k o) (g o) :=
+  hk.2 g hf.1
+
+/-- **The conjugate of the conjugate of the conjugate is a conjugate.** Where `g` is a conjugate
+of `f`, `h` a conjugate of `g` on the other side and `k` a conjugate of `h`, `k` is a conjugate of
+`f`. -/
+theorem triconj {f h : T → V} {g k : O → V} (hg : ConjOf M κ f g) (hh : ConjOf' M κ h g)
+    (hk : ConjOf M κ h k) : ConjOf M κ f k :=
+  ⟨fits_mono_left (biconj_le hg hh) hk.1,
+   fun g' hg' o => M.le_trans (hk.2 g hh.1 o) (hg.2 g' hg' o)⟩
+
+/-- **The same, starting on the other side.** -/
+theorem triconj' {f h : T → V} {g k : O → V} (hf : ConjOf' M κ f g) (hk : ConjOf M κ f k)
+    (hh : ConjOf' M κ h k) : ConjOf' M κ h g :=
+  ⟨fits_mono_right (biconj_le' hf hk) hh.1,
+   fun f' hf' t => M.le_trans (hh.2 f hk.1 t) (hf.2 f' hf' t)⟩
+
+/-- **Three conjugations are one, up to the order both ways**: `triconj` with `conj_unique`. -/
+theorem triconj_le_both {f h : T → V} {g k : O → V} (hg : ConjOf M κ f g)
+    (hh : ConjOf' M κ h g) (hk : ConjOf M κ h k) :
+    ∀ o, M.le (k o) (g o) ∧ M.le (g o) (k o) :=
+  conj_unique (triconj hg hh hk) hg
+
+end Pairing
+
+/-- **The scale of propositions.** `a` is within `b` where `b` implies `a`; addition is `And`. -/
+def propScale : Scale Prop where
+  le := fun a b => b → a
+  add := And
+  le_refl := fun _ h => h
+  le_trans := fun hab hbc hc => hab (hbc hc)
+  add_le_add := fun hab hcd hbd => ⟨hab hbd.1, hcd hbd.2⟩
+
+end Becoming.ConjugatePairing

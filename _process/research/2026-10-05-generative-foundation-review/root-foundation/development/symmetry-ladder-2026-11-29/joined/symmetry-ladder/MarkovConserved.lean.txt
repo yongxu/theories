@@ -1,0 +1,110 @@
+import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic
+
+/-!
+# Conserved readings of a finite Markov chain (row SY, stage 3)
+
+A finite state type `ι`, a transition matrix `P : ι → ι → ℝ` with nonnegative entries and rows
+summing to one, and the averaging `(P f) i = ∑ j, P i j * f j`.
+
+Proved: `f` and its square are both unchanged by the averaging exactly where `f` is constant along
+every step the chain can take (`P i j > 0`). This is known as a Noether theorem for Markov
+processes (Baez and Fong, 2013; cited from memory, not looked up).
+
+Wall: on three states, the chain resting at the two ends and leaving the middle for either end
+with probability one half has `f = (0, 1/2, 1)` with `P f = f`, and `f` is not constant along
+its steps; so `P f = f` alone does not give constancy along steps, and the square is needed.
+-/
+
+namespace SymmetryLadderD
+
+open Finset
+
+variable {ι : Type*} [Fintype ι]
+
+/-- The averaging of a reading by a transition matrix. -/
+def avg (P : ι → ι → ℝ) (f : ι → ℝ) (i : ι) : ℝ := ∑ j, P i j * f j
+
+/-- A transition matrix: nonnegative entries, rows summing to one. -/
+structure Stochastic (P : ι → ι → ℝ) : Prop where
+  nonneg : ∀ i j, 0 ≤ P i j
+  rows : ∀ i, ∑ j, P i j = 1
+
+/-- The spread identity: where `P f` and `P (f^2)` agree with `f` and `f^2` at `i`, the
+`P`-weighted squared deviation from `f i` is zero. -/
+theorem spread_eq_zero {P : ι → ι → ℝ} (hP : Stochastic P) {f : ι → ℝ} {i : ι}
+    (h1 : avg P f i = f i) (h2 : avg P (fun j => f j ^ 2) i = f i ^ 2) :
+    ∑ j, P i j * (f j - f i) ^ 2 = 0 := by
+  have expand : ∑ j, P i j * (f j - f i) ^ 2 =
+      avg P (fun j => f j ^ 2) i - 2 * f i * avg P f i + f i ^ 2 * ∑ j, P i j := by
+    simp only [avg, Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    ring
+  rw [expand, h1, h2, hP.rows i]
+  ring
+
+/-- **Conserved with its square exactly where constant along steps.** For a transition matrix
+`P` and a reading `f`: `P f = f` and `P (f^2) = f^2` exactly where `f j = f i` whenever
+`P i j > 0`. This is known as a Noether theorem for Markov processes (Baez and Fong, 2013; cited
+from memory, not looked up). -/
+theorem conserved_and_square_iff {P : ι → ι → ℝ} (hP : Stochastic P) (f : ι → ℝ) :
+    ((∀ i, avg P f i = f i) ∧ (∀ i, avg P (fun j => f j ^ 2) i = f i ^ 2)) ↔
+      ∀ i j, 0 < P i j → f j = f i := by
+  constructor
+  · rintro ⟨h1, h2⟩ i j hij
+    have hz := spread_eq_zero hP (h1 i) (h2 i)
+    have hall := (Finset.sum_eq_zero_iff_of_nonneg
+      (fun k _ => mul_nonneg (hP.nonneg i k) (sq_nonneg (f k - f i)))).mp hz j (mem_univ j)
+    have hsq : (f j - f i) ^ 2 = 0 := by
+      rcases mul_eq_zero.mp hall with h | h
+      · exact absurd h (ne_of_gt hij)
+      · exact h
+    exact sub_eq_zero.mp (pow_eq_zero_iff (n := 2) (by norm_num) |>.mp hsq)
+  · intro hc
+    have key : ∀ (g : ℝ → ℝ) i, avg P (fun j => g (f j)) i = g (f i) := by
+      intro g i
+      calc avg P (fun j => g (f j)) i = ∑ j, P i j * g (f i) := by
+            refine Finset.sum_congr rfl fun j _ => ?_
+            rcases (hP.nonneg i j).lt_or_eq with h | h
+            · show P i j * g (f j) = P i j * g (f i)
+              rw [hc i j h]
+            · rw [← h, zero_mul, zero_mul]
+        _ = g (f i) := by rw [← Finset.sum_mul, hP.rows i, one_mul]
+    exact ⟨fun i => key id i, fun i => key (fun x => x ^ 2) i⟩
+
+/-! ## The wall: a harmonic reading that is not constant along steps -/
+
+/-- Three states: the ends `0` and `2` rest; the middle `1` goes to either end with probability
+one half. -/
+noncomputable def gambler : Fin 3 → Fin 3 → ℝ :=
+  ![![1, 0, 0], ![1 / 2, 0, 1 / 2], ![0, 0, 1]]
+
+/-- The reading `(0, 1/2, 1)`. -/
+noncomputable def position : Fin 3 → ℝ := ![0, 1 / 2, 1]
+
+theorem gambler_stochastic : Stochastic gambler where
+  nonneg := by
+    intro i j
+    fin_cases i <;> fin_cases j <;> norm_num [gambler]
+  rows := by
+    intro i
+    fin_cases i <;> norm_num [gambler, Fin.sum_univ_succ]
+
+/-- **Wall.** In the three-state chain, `P f = f` for `f = (0, 1/2, 1)`; yet the step from the
+middle to `0` has positive probability and changes `f`; and accordingly `P (f^2) ≠ f^2` at the
+middle. -/
+theorem harmonic_not_constant_along_steps :
+    (∀ i, avg gambler position i = position i) ∧
+    ¬ (∀ i j, 0 < gambler i j → position j = position i) ∧
+    avg gambler (fun j => position j ^ 2) 1 ≠ position 1 ^ 2 := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro i
+    fin_cases i <;> norm_num [avg, gambler, position, Fin.sum_univ_succ]
+  · intro h
+    have := h 1 0 (by simp [gambler])
+    simp [position] at this
+  · simp [avg, gambler, position, Fin.sum_univ_three]
+    norm_num
+
+end SymmetryLadderD
