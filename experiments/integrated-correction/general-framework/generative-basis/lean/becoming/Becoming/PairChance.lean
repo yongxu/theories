@@ -33,8 +33,8 @@ courses under which the pair still gives.
 
 The bound counts only bursts aligned to blocks, so it is loose. The deterministic window gives
 through every error pattern spaced within it (`WindowedWaiting.gives_unless_errs`); under errors by
-chance such patterns are a share falling to nothing (by hand). Forgiveness with a probability, as in
-generous tit-for-tat, turns a withholding into giving, and is not represented.
+chance such patterns are a share falling to nothing (by hand). `PairForgiveness` counts returns under
+independent pardons and one-way errors.
 
 Modelling choices: discrete steps; errors one-way, turning an intended giving into withholding;
 errors read from a course of Booleans, each formation's errors at two steps per block of four; weights
