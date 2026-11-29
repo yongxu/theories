@@ -468,6 +468,12 @@ import Becoming.StockFlowCore
 import Becoming.SelectionPoolCore
 import Becoming.DeadlineCore
 import Becoming.ExtensionOverExchange
+import Becoming.DivisionAcrossConditions
+import Becoming.StandpointReports
+import Becoming.OneEndWhateverOrder
+import Becoming.NamesLostInATotal
+import Becoming.TwoCycles
+import Becoming.DeliveryThroughBranches
 
 /-!
 # The Theory of Becoming: the formal core
