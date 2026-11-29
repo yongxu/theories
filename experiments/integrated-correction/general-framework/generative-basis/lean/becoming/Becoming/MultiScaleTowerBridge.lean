@@ -1,5 +1,6 @@
 import Becoming.MultiScaleViability
 import Becoming.Tower
+import Becoming.LaxChain
 
 /-!
 # Multi-scale viability bridge to `Becoming.Tower` (`Becoming.MultiScaleTowerBridge`)
@@ -9,6 +10,12 @@ recursive tower composition (`LaxSim.TowerSimPack`, `LaxSim.towerSim`), flow/upt
 identities (`Tower.flow_once`, `Tower.uptake_sample`, `Tower.uptake_reads`), and scale-invariant
 downward viability kernel transfer (`towerProcess`, `towerLevelSim`, `towerFlowSimPack`,
 `towerDirectLaxSim`, `tower_kernel_transfer`).
+
+The tower composition is `Becoming.LaxChain`'s `LaxSim.chain` at the refinements `T.refine`
+(`LaxSim.TowerSimPack` is `LaxSim.ChainPack` there), so the composed stock-tower simulation's
+slack is read off `LaxSim.chain_eps` and `LaxSim.chain_eta`: no boundary slack, and excursion
+slack the sum of the per-level uptake bounds (`towerFlowSimPack_eps`, `towerFlowSimPack_eta`).
+(Paragraph AI-written, 29 November 2026.)
 
 Extracted in Wave 3 (`ECW3`) so `Becoming.MultiScaleViability` drops `import Becoming.Tower`
 while keeping every fully qualified `Becoming.*` declaration name and type signature identical.
@@ -22,19 +29,15 @@ open Generative
 
 namespace LaxSim
 
-/-- Bundled result of composing `n + 1` tower levels down to level `0`. -/
-structure TowerSimPack {F C : Type} [DecidableEq F] (T : Tower F C)
+/-- Bundled result of composing `n + 1` tower levels down to level `0`: the chain pack of
+`T.refine`. -/
+abbrev TowerSimPack {F C : Type} [DecidableEq F] (T : Tower F C)
     (S_at : Nat → Type) (A_at : Nat → Type)
     (P_at : ∀ n, Process (S_at n) (A_at n))
     (M_at : ∀ n, SlackDist (S_at n))
     (epoch_at : ∀ n, Nat → S_at (n + 1) → Prop)
-    (n : Nat) where
-  π : S_at (n + 1) → S_at 0
-  sim : LaxSim (P_at (n + 1)) (P_at 0) π (T.reads (n + 1)) (M_at 0)
-  ep_eq : sim.Epoch = epoch_at n
-  μ : Nat → Nat
-  μ_mono : ∀ {a b}, a ≤ b → μ a ≤ μ b
-  lip : ∀ x y, (M_at 0).d (π x) (π y) ≤ μ ((M_at (n + 1)).d x y)
+    (n : Nat) :=
+  ChainPack T.refine S_at A_at P_at M_at epoch_at n
 
 /-- Recursive composition of contractive simulations along a `Becoming.Tower`, producing a
     simulation from level `n + 1` to level `0` along `T.reads (n + 1)`. -/
@@ -50,28 +53,8 @@ def towerSim {F C : Type} [DecidableEq F] (T : Tower F C)
     (lip : ∀ n x y, (M_at n).d (π_step n x) (π_step n y) ≤ μ_step n ((M_at (n + 1)).d x y))
     (Δ_step : Nat → Nat)
     (absorb : ∀ n, (sim_step (n + 1)).α (Δ_step n) + (sim_step (n + 1)).ε ≤ Δ_step n) :
-    ∀ n, TowerSimPack T S_at A_at P_at M_at (fun k => (sim_step k).Epoch) n
-  | 0 =>
-    { π := π_step 0
-      sim := sim_step 0
-      ep_eq := rfl
-      μ := μ_step 0
-      μ_mono := fun le => μ_mono 0 le
-      lip := lip 0 }
-  | n + 1 =>
-    let pack := towerSim T S_at A_at P_at π_step M_at sim_step compat μ_step μ_mono lip Δ_step absorb n
-    let compat' : ∀ j q, (sim_step (n + 1)).EpochQ j q → pack.sim.Epoch j q :=
-      fun j q hq => Eq.mpr (congrFun (congrFun pack.ep_eq j) q) (compat n j q hq)
-    let sim' := comp (sim_step (n + 1)) pack.sim compat'
-      pack.μ (fun le => pack.μ_mono le) pack.lip (Δ_step n) (absorb n)
-    { π := fun s => pack.π (π_step (n + 1) s)
-      sim := sim'
-      ep_eq := rfl
-      μ := fun d => pack.μ (μ_step (n + 1) d)
-      μ_mono := fun le => pack.μ_mono (μ_mono (n + 1) le)
-      lip := fun x y =>
-        Nat.le_trans (pack.lip (π_step (n + 1) x) (π_step (n + 1) y))
-          (pack.μ_mono (lip (n + 1) x y)) }
+    ∀ n, TowerSimPack T S_at A_at P_at M_at (fun k => (sim_step k).Epoch) n :=
+  chain T.refine S_at A_at P_at π_step M_at sim_step compat μ_step μ_mono lip Δ_step absorb
 
 end LaxSim
 
@@ -258,6 +241,49 @@ def towerFlowSimPack {F C : Type} [DecidableEq F] (T : Tower F C) (cs : List C)
     (fun k => towerLevelSim T cs k (bal k) (η_at k) (uptakeBound k))
     (fun _ _ _ h => h) (fun _ => id) (fun _ _ _ le => le) (fun _ _ _ => Nat.le_refl _)
     (fun _ => 0) (fun _ => Nat.le_refl 0) n
+
+/-- The composed stock-tower simulation has no boundary slack, at every depth
+(`LaxSim.chain_eps` with zero absorbing radii and identity moduli). -/
+theorem towerFlowSimPack_eps {F C : Type} [DecidableEq F] (T : Tower F C) (cs : List C)
+    (bal : ∀ n, (T.flow (n + 1)).Balances (T.web (n + 1)))
+    (η_at : Nat → Nat) (uptakeBound : ∀ n k, (T.flow n).uptake cs k ≤ η_at n)
+    (n : Nat) :
+    (towerFlowSimPack T cs bal η_at uptakeBound n).sim.ε = 0 :=
+  calc (towerFlowSimPack T cs bal η_at uptakeBound n).sim.ε
+      = 0 + total (steps 0 n) (fun k => LaxSim.chainMod (fun _ => id) k 0) :=
+        LaxSim.chain_eps T.refine (fun _ => Nat × Nat) (fun _ => Unit)
+          (towerProcess T cs) (towerProj T) (fun _ => towerDropDist)
+          (fun k => towerLevelSim T cs k (bal k) (η_at k) (uptakeBound k))
+          (fun _ _ _ h => h) (fun _ => id) (fun _ _ _ le => le) (fun _ _ _ => Nat.le_refl _)
+          (fun _ => 0) (fun _ => Nat.le_refl 0) n
+    _ = total (steps 0 n) (fun k => LaxSim.chainMod (fun _ => id) k 0) := Nat.zero_add _
+    _ = total (steps 0 n) (fun _ => 0) :=
+        total_congr_on fun k _ => (LaxSim.chainMod_id k 0 : LaxSim.chainMod (fun _ => id) k 0 = 0)
+    _ = 0 := total_zero (steps 0 n)
+
+/-- Its excursion slack is the sum of the per-level uptake bounds of levels `0` to `n`
+(`LaxSim.chain_eta`). (`tower_kernel_transfer` goes through one direct simulation and needs
+only the level-`0` bound.) -/
+theorem towerFlowSimPack_eta {F C : Type} [DecidableEq F] (T : Tower F C) (cs : List C)
+    (bal : ∀ n, (T.flow (n + 1)).Balances (T.web (n + 1)))
+    (η_at : Nat → Nat) (uptakeBound : ∀ n k, (T.flow n).uptake cs k ≤ η_at n)
+    (n : Nat) :
+    (towerFlowSimPack T cs bal η_at uptakeBound n).sim.η = total (steps 0 (n + 1)) η_at :=
+  calc (towerFlowSimPack T cs bal η_at uptakeBound n).sim.η
+      = η_at 0 + total (steps 0 n)
+          (fun k => LaxSim.chainMod (fun _ => id) k (id 0 + η_at (k + 1))) :=
+        LaxSim.chain_eta T.refine (fun _ => Nat × Nat) (fun _ => Unit)
+          (towerProcess T cs) (towerProj T) (fun _ => towerDropDist)
+          (fun k => towerLevelSim T cs k (bal k) (η_at k) (uptakeBound k))
+          (fun _ _ _ h => h) (fun _ => id) (fun _ _ _ le => le) (fun _ _ _ => Nat.le_refl _)
+          (fun _ => 0) (fun _ => Nat.le_refl 0) n
+    _ = η_at 0 + total (steps 0 n) (fun k => η_at (k + 1)) :=
+        congrArg (η_at 0 + ·) (total_congr_on fun k _ =>
+          ((LaxSim.chainMod_id k (id 0 + η_at (k + 1))).trans (Nat.zero_add (η_at (k + 1))) :
+            LaxSim.chainMod (fun _ => id) k (id 0 + η_at (k + 1)) = η_at (k + 1)))
+    _ = η_at 0 + total (steps (0 + 1) n) η_at :=
+        congrArg (η_at 0 + ·) (total_steps_succ η_at 0 n).symm
+    _ = total (steps 0 (n + 1)) η_at := rfl
 
 /-- **Scale-invariant direct `LaxSim`** from level `n + 1` to level `0` along `T.reads (n + 1)`
     with level-independent excursion slack `η := U₀` (mirroring `Tower.changes_within`). -/

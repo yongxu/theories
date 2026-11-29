@@ -31,6 +31,12 @@ namespace Becoming
 
 variable {F C : Type} [DecidableEq F]
 
+/-- The index map of a chain of refinements `ρ 0, ρ 1, …`: step `s` of level `0` is step
+`readsAlong ρ n s` of level `n`. -/
+def readsAlong (ρ : Nat → Nat → Nat) : Nat → Nat → Nat
+  | 0 => fun s => s
+  | n + 1 => fun s => ρ n (readsAlong ρ n s)
+
 /-- A tower of readings: at each level a web and a flow, level `n` being level `n + 1` read at
 the strictly increasing times `refine n`. -/
 structure Tower (F C : Type) [DecidableEq F] where
@@ -46,9 +52,7 @@ namespace Tower
 variable (T : Tower F C)
 
 /-- The step of level `n` at which step `s` of level `0` is read. -/
-def reads : Nat → Nat → Nat
-  | 0 => fun s => s
-  | n + 1 => fun s => T.refine n (reads n s)
+def reads : Nat → Nat → Nat := readsAlong T.refine
 
 /-- The readings of level `0` are those of level `n` at the times `reads n`. -/
 theorem web_zero : ∀ n, T.web 0 = (T.web n).sample (T.reads n)
