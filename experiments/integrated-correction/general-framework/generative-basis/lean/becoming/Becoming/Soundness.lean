@@ -15,7 +15,7 @@ legitimate for `T` is with respect to something too, so nothing here defines leg
 (legitimate feasible choice) stays supplied. What is proved is soundness: a standard passing only
 what it is for, through what it reads.
 
-1. **Sound for what it is for, through what it reads** (`SoundFor`): a standard closed under
+1. **Sound for what it is for, through what it reads** (`SoundFor`, in Core Kernel I): a standard closed under
    `Agree` that passes only cases of `T` is exactly a post-fixed point of Kernel I's guarded box,
    so the most such a standard can pass is the greatest fixed point `BestSound`, the cases whose
    whole `Agree`-closure lies in `T` (`SoundFor.within_best`, `best_iff_closure`). What soundness
@@ -66,49 +66,9 @@ universe u v w z
 
 /-! ## 1. Sound for what it is for -/
 
-section Sound
-
-variable {U : Type u}
-
-/-- `S` is sound for `T` through `Agree`: it reads only what `Agree` keeps, and passes only cases
-of `T`. -/
-def SoundFor (Agree : U → U → Prop) (S T : U → Prop) : Prop :=
-  Closed Agree S ∧ ∀ u, S u → T u
-
-/-- **Sound through `Agree` is a post-fixed point of the guarded box** (`postFixed_guardBoxOp_iff`). -/
-theorem soundFor_iff_postFixed {Agree : U → U → Prop} {S T : U → Prop} :
-    SoundFor Agree S T ↔ PostFixed (guardBoxOp Agree T) S :=
-  ⟨fun ⟨closed, within⟩ => (postFixed_guardBoxOp_iff Agree T S).mpr ⟨within, closed⟩,
-   fun post => match (postFixed_guardBoxOp_iff Agree T S).mp post with
-     | ⟨within, closed⟩ => ⟨closed, within⟩⟩
-
-/-- The most a standard reading through `Agree` can soundly pass. -/
-def BestSound (Agree : U → U → Prop) (T : U → Prop) : U → Prop :=
-  Gfp (guardBoxOp Agree T)
-
-/-- **Every sound standard passes only what the best one passes** (`gfp_greatest`). -/
-theorem SoundFor.within_best {Agree : U → U → Prop} {S T : U → Prop} (sound : SoundFor Agree S T) :
-    ∀ u, S u → BestSound Agree T u :=
-  gfp_greatest (soundFor_iff_postFixed.mp sound)
-
-/-- **The best is itself sound** (`gfp_postfixed`). -/
-theorem best_soundFor (Agree : U → U → Prop) (T : U → Prop) :
-    SoundFor Agree (BestSound Agree T) T :=
-  soundFor_iff_postFixed.mpr (gfp_postfixed (guardBoxOp_mono Agree T))
-
-/-- **The best passes exactly the cases whose whole closure under the reading lies in `T`**
-(`gfp_guardBoxOp_iff_within_closure`). -/
-theorem best_iff_closure (Agree : «际» U) (T : U → Prop) (u : U) :
-    BestSound Agree T u ↔ ∀ y, «所闭» Agree u y → T y :=
-  gfp_guardBoxOp_iff_within_closure Agree T u
-
-/-- **What soundness asks: refusing every case the reading joins to a failure**, good cases
-included (`Closed.not_entails`). -/
-theorem SoundFor.refuses_blurred {Agree : U → U → Prop} {S T : U → Prop}
-    (sound : SoundFor Agree S T) {u₁ u₂ : U} (agree : Agree u₁ u₂) (no : ¬ T u₂) : ¬ S u₁ :=
-  sound.1.not_entails sound.2 agree no
-
-end Sound
+-- `SoundFor`, `soundFor_iff_postFixed`, `BestSound`, `SoundFor.within_best`, `best_soundFor`,
+-- `best_iff_closure` and `SoundFor.refuses_blurred` are Core Kernel I's (`Becoming.Kernel.Modal`,
+-- "Soundness through a reading"), its reading of the guarded box; this module builds on them.
 
 /-- **The best selection read off a group's couplings that is sound for `T` is itself read off
 them, and every sound selection read off them passes only what it passes**
@@ -396,27 +356,6 @@ section HandoffToNone
 
 open RuleHandoff
 
-/-- Reversing onto an accumulator adds the lengths (proved here without `propext`; its home is
-`Prelude` beside `length_append` when that module is next edited). -/
-theorem reverseAux_length {α : Type} :
-    ∀ (l acc : List α), (List.reverseAux l acc).length = l.length + acc.length
-  | [], acc => (Nat.zero_add acc.length).symm
-  | a :: l, acc => (reverseAux_length l (a :: acc)).trans (Nat.succ_add l.length acc.length).symm
-
-/-- The loop of `eraseDupsBy` keeps at least what it has collected. -/
-theorem eraseDupsBy_loop_length {α : Type} (r : α → α → Bool) :
-    ∀ (as bs : List α), bs.length ≤ (List.eraseDupsBy.loop r as bs).length
-  | [], bs => by
-    show bs.length ≤ (List.reverseAux bs []).length
-    exact (reverseAux_length bs []).symm ▸ Nat.le_refl _
-  | a :: as, bs => by
-    show bs.length ≤ (match bs.any (r a) with
-      | true => List.eraseDupsBy.loop r as bs
-      | false => List.eraseDupsBy.loop r as (a :: bs)).length
-    cases bs.any (r a) with
-    | true => exact eraseDupsBy_loop_length r as bs
-    | false => exact Nat.le_trans (Nat.le_succ _) (eraseDupsBy_loop_length r as (a :: bs))
-
 /-- **With no yes-voter, no ballot passes governance**: either the roster is empty, or two thirds
 of it cannot be met by no voters. -/
 theorem governance_of_no_yes_voters {s : State} {b : Ballot} (none_yes : voters s b.yes = []) :
@@ -427,7 +366,7 @@ theorem governance_of_no_yes_voters {s : State} {b : Ballot} (none_yes : voters 
   | nil => cases consistent s b <;> rfl
   | cons i rest =>
     have one : 1 ≤ (i :: rest).eraseDups.length :=
-      eraseDupsBy_loop_length (· == ·) rest [i]
+      ListTests.eraseDupsBy_loop_length (· == ·) rest [i]
     have no : decide (2 * (i :: rest).eraseDups.length ≤ 3 * ([] : List Nat).length) = false :=
       decide_eq_false fun le => Nat.not_succ_le_zero 1
         (Nat.le_trans (Nat.mul_le_mul_left 2 one) le)
