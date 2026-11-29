@@ -1,0 +1,26 @@
+{
+ "id": "r-wt-greek-roman",
+ "reader": "Codex astra (ultra effort), one reading team per tradition, for row WT; checked by the row's session and by row WS's validator",
+ "date": "2026-11-29",
+ "scope": "Greek and Roman thought: the Presocratics, Plato, Aristotle, the Stoics, Epicureans and Pyrrhonists, Thucydides and Polybius, Cicero, Roman law and Juvenal, Plotinus.",
+ "method": "Each teaching's passage read online in its original, with edition, locator and URL; recognized by meaning in the theorem stock before a law was called missing. Basis as it stands: stored where the text is verbatim in a hashed file in sources/ (path and sha256, with a named decoder where needed, including the tier A import of 30 November), cited with edition and URL otherwise, recalled where unchecked; modern copyrighted originals withheld with work, locator and URL.",
+ "absent": [
+  "a law on the map for: Heraclitus, Fragments (DK 22 B51 (the attunement of bow and lyr)",
+  "an open stored edition of Anonymous Commentary on Plato’s Theaetetus (licence not stated by www.journals.vu.lt; to be confirmed, or an open edition found)",
+  "an open stored edition of Aristotle, Politics (Perseus Politics edition to be confirmed as public domain; Bekker stand-in in the owed lis)",
+  "an open stored edition of Epicurus, Principal Doctrines (licence not stated by lexundria.com; to be confirmed, or an open edition found)",
+  "an open stored edition of Heraclitean river reports, in Diels, Fragments of Heraclitus (licence not stated by www.tha.de; to be confirmed, or an open edition found)",
+  "an open stored edition of Heraclitus, Fragments (licence not stated by www.tha.de; to be confirmed, or an open edition found)",
+  "an open stored edition of Hierocles, On appropriate acts (excerpt on kinship in Stobaeus) (licence not stated by www.sbl-site.org; to be confirmed, or an open edition found)",
+  "an open stored edition of Marcus Aurelius, Meditations (licence not stated by adfonteslibrary.org; to be confirmed, or an open edition found)",
+  "an open stored edition of Parmenides, On Nature (licence not stated by lexundria.com; to be confirmed, or an open edition found)",
+  "an open stored edition of Cicero, De re publica (licence not stated by mlat.uzh.ch; to be confirmed, or an open edition found)",
+  "an open stored edition of Seneca, De clementia (site refused or failed the scripted fetch (HTTP 404); PHI Latin is licensed; the same book)",
+  "an open stored edition of Aristotle, Metaphysics (edition possibly in copyright; public-domain stand-in listed)"
+ ],
+ "summary": {
+  "en": "162 sayings in 4 languages and 5 system roots (38 stored, 123 cited, 1 recalled; 1 withheld for copyright), 51 links (5 agreement, 30 scope, 3 divergence, 12 contrary, 1 with no counterpart), 23 terms.",
+  "zh": "希腊罗马：说法162条，4种语言、5个体系根（存档38、引据123、凭记忆1；因版权未录原文1）；链接51条（相合5、定域30、相分3、反读12、无对应1）；术语23条。"
+ },
+ "recheck": []
+}
