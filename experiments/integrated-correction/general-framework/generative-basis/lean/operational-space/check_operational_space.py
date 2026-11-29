@@ -62,6 +62,8 @@ OPERATIONAL_MODULES = [
     "OperationalSpace.Models.ClassicalL2",
     "OperationalSpace.Models.QuantumL3",
     "OperationalSpace.PeriodicTable",
+    "OperationalSpace.DPIAsDissipation",
+    "OperationalSpace.RelativeEntropyDPI",
     "OperationalSpace",
 ]
 ISOLATED_FOUNDATION_MODULES = (

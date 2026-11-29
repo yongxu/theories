@@ -189,11 +189,3 @@ theorem contracting_summed_dist_le {S : Type u} {U : Type v} (dS : Distinguishab
   linarith
 
 end OperationalSpace.DPIAsDissipation
-
-#print axioms OperationalSpace.DPIAsDissipation.dpi_is_zero_supply_dissipativity
-#print axioms OperationalSpace.DPIAsDissipation.indistinguishable_stays_indistinguishable
-#print axioms OperationalSpace.DPIAsDissipation.channel_dist_trace_le
-#print axioms OperationalSpace.DPIAsDissipation.state_indistinguishable_stays_indistinguishable
-#print axioms OperationalSpace.DPIAsDissipation.pair_dissipative_iff_nonExpansive
-#print axioms OperationalSpace.DPIAsDissipation.within_certificate
-#print axioms OperationalSpace.DPIAsDissipation.contracting_summed_dist_le

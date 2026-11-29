@@ -95,8 +95,3 @@ theorem winningBelief_iff_policy (G : POGame X Act Obs) (B : Set X) :
       fun B₁ a _ hK hπ ⟨o, hne, ht⟩ => ht ▸ hclosed B₁ a o hK hπ hne⟩
 
 end ConstructiveSynthesis.ControlBridge
-
-#print axioms ConstructiveSynthesis.ControlBridge.safetyOp_iff_ctrlOp
-#print axioms ConstructiveSynthesis.ControlBridge.winningBelief_eq_ctrlKernel
-#print axioms ConstructiveSynthesis.ControlBridge.mem_winningBelief_iff_ctrlKernel
-#print axioms ConstructiveSynthesis.ControlBridge.winningBelief_iff_policy

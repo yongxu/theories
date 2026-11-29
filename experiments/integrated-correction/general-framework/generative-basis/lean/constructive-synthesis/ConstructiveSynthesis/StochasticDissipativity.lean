@@ -238,13 +238,3 @@ theorem sure_crossing_prob_zero {Obs : Type*} [Fintype Obs]
     _ = 0 := treeExp_const K 0 [] T
 
 end ConstructiveSynthesis.StochasticDissipativity
-
-#print axioms ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound
-#print axioms ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound_live
-#print axioms ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound_alpha
-#print axioms ConstructiveSynthesis.StochasticDissipativity.stochastic_stretch_balance
-#print axioms ConstructiveSynthesis.StochasticDissipativity.stochastic_horizon_markov
-#print axioms ConstructiveSynthesis.StochasticDissipativity.SureDissipative.toExpected
-#print axioms ConstructiveSynthesis.StochasticDissipativity.sure_sublevel_invariant
-#print axioms ConstructiveSynthesis.StochasticDissipativity.sure_storage_le_initial
-#print axioms ConstructiveSynthesis.StochasticDissipativity.sure_crossing_prob_zero

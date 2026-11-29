@@ -325,8 +325,3 @@ theorem divergence_kpush_le {U W : Type*} [DecidableEq W] (S : Finset U) (T : Fi
   exact hDPI
 
 end OperationalSpace.RelativeEntropyDPI
-
-#print axioms OperationalSpace.RelativeEntropyDPI.divergence_push_le_of_pos
-#print axioms OperationalSpace.RelativeEntropyDPI.divergence_push_le
-#print axioms OperationalSpace.RelativeEntropyDPI.divergence_push_push_le
-#print axioms OperationalSpace.RelativeEntropyDPI.divergence_kpush_le

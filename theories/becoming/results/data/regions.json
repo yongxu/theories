@@ -3768,6 +3768,11 @@
       "base": "old-base",
       "note": "R47 widening along a reading; widening over grown world"
     },
+    "Becoming.ControlKernel": {
+      "region": "map",
+      "base": "frame",
+      "note": "control step at the kernel fixed point; policy certificate; closed loop as box kernel"
+    },
     "Becoming.GuardHorizon": {
       "region": "map",
       "base": "frame",
