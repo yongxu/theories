@@ -468,6 +468,13 @@ import Becoming.StockFlowCore
 import Becoming.SelectionPoolCore
 import Becoming.DeadlineCore
 import Becoming.ExtensionOverExchange
+import Becoming.RuinAndTime
+import Becoming.JudgingTogether
+import Becoming.ArrowAggregation
+import Becoming.Reversal
+import Becoming.Measure
+import Becoming.PairForgiveness
+import Becoming.PassingOn
 
 /-!
 # The Theory of Becoming: the formal core

@@ -1,0 +1,192 @@
+{
+  "schema_version": 2,
+  "id": "stopping-at-a-peak-of-intake",
+  "title": {
+    "en": "Stopping at a peak of intake"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F04",
+  "reviewed_at_utc": "2026-11-29T16:48:43+00:00",
+  "statement": {
+    "en": "Bounded benefit with diminishing increments against positive unit injury yields one interval of beneficial doses if the first dose helps. On a finite grid with a strict condition-grade peak, a proxy rising beyond it gains as grade falls, and look-ahead from zero stops exactly at a reachable peak."
+  },
+  "laws": [
+    {
+      "en": "For bounded benefit accruing from zero in nonincreasing increments, with the first exceeding positive per-unit injury c, benefit exceeds injury exactly at doses 1 through u for some positive u. Injury at u is below the benefit bound. The next dose can tie or do worse, and every later dose does strictly worse than untreated.",
+      "declarations": [
+        "Becoming.Measure.hormesis_interval"
+      ]
+    },
+    {
+      "en": "If the first benefit increment is at most the injury per unit, nonincreasing increments accumulating from zero keep total benefit at most total injury at every dose.",
+      "declarations": [
+        "Becoming.Measure.no_benefit_of_first_le"
+      ]
+    },
+    {
+      "en": "For any two feasible intakes at or above the strict peak, the higher intake has lower grade. A proxy strictly rising with intake there ranks the higher intake above the lower one.",
+      "declarations": [
+        "Becoming.Measure.Peak.falls_above",
+        "Becoming.Measure.postpeak"
+      ]
+    },
+    {
+      "en": "Among outcomes from the peak to the bound, any eligible outcome of lower grade than another supplies one with higher proxy. Hence every optimum of an order rising with the proxy has the least eligible grade on that flank.",
+      "declarations": [
+        "Becoming.Measure.flank_room",
+        "Becoming.Measure.flank_least"
+      ]
+    },
+    {
+      "en": "From zero, take one more unit exactly when feasible and its grade is higher. With a reachable strict peak, intake at each time is the smaller of the elapsed steps and the peak intake.",
+      "declarations": [
+        "Becoming.Measure.peak_stop"
+      ]
+    },
+    {
+      "en": "When two courses prescribe stops at intakes a < b and give equal readings at a, no Boolean decision on those readings stops exactly at the prescribed intake on both courses.",
+      "declarations": [
+        "Becoming.Measure.split_stop"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Doses, benefit, increments and injury are whole numbers. Benefit starts at zero and accrues by nonincreasing increments. For the finite beneficial interval, benefit is bounded, injury per unit is positive, and the first increment exceeds that injury."
+    },
+    {
+      "en": "Intake and grades are natural numbers. Moving strictly nearer the peak from either side increases grade for every feasible comparison on that side."
+    },
+    {
+      "en": "The trade-off and room use a strictly increasing proxy on the right flank. The optimum is eligible and unbeaten under an order ranking any strict proxy improvement higher."
+    },
+    {
+      "en": "The stopping rule starts at zero, compares the next feasible grade before commitment, and has a peak within the grid. The obstruction requires only equal readings at the earlier of two distinct prescribed stopping intakes."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "A first beneficial dose does not force a single interval when increments can increase again. With injury two, increments 3, 0, 4 and then zero give benefit at doses one and three and harm at two.",
+      "kind": "non-implication",
+      "witness": "Becoming.Measure.Witness.renewed_benefit"
+    },
+    {
+      "en": "A first increment only matching unit injury cannot produce any beneficial dose while increments are nonincreasing and accrue from zero.",
+      "kind": "non-implication",
+      "witness": "Becoming.Measure.no_benefit_of_first_le"
+    },
+    {
+      "en": "Weak increase toward the target does not guarantee arrival. With grades [0,1,1], two is not a strict peak and the rule stays at one.",
+      "kind": "non-implication",
+      "witness": "Becoming.Measure.Witness.plateau"
+    },
+    {
+      "en": "A strict grade peak alone does not force room or least grade at every proxy-rising optimum. With grades [2,1] and constant proxy, the grade-two outcome is unbeaten under strict proxy improvement.",
+      "kind": "non-implication",
+      "witness": "Becoming.Measure.Witness.flat_proxy"
+    },
+    {
+      "en": "Strict improvement toward an unreachable target does not guarantee arrival. On the grid from zero to one, the identity grade improves toward two and the rule stays at one.",
+      "kind": "non-implication",
+      "witness": "Becoming.Measure.Witness.beyond_bound"
+    },
+    {
+      "en": "Past proxy and grade readings need not determine an exact stop. With intake as proxy, grades [0,2,1] and [0,2,3] agree through intake one, where they require opposite decisions.",
+      "kind": "non-implication",
+      "witness": "Becoming.Measure.Witness.split_curves"
+    },
+    {
+      "en": "Knowing the proxy value at the peak need not determine when to stop. The proxy [1,1,2] rises from the peak at intake one but already has that value at zero.",
+      "kind": "non-implication",
+      "witness": "Becoming.Measure.Witness.repeated_proxy"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [],
+  "validation_scope": {
+    "en": "A focused scratch build checked all 26 declarations, including 15 theorems, with empty axiom reports. Finite enumeration checked 241 strict grade curves, 3,046 curve/proxy pairs and 280 dose/injury tables."
+  },
+  "next_delta": {
+    "en": "Test whether an available pre-decision comparison predicts the next condition grade in a proxy-optimization task."
+  },
+  "correspondence": {
+    "en": "Read the beneficial interval alongside the comparison of two pupils in the Analects, Xian Jin 11.15, where going too far is like falling short. The interval compares each dose to baseline and does not equate the losses at two doses. On Ancient Medicine §9 seeks a measure of nourishment in the patient’s own experience. Knowing when to stop (Laozi 44) can be read as checking the next grade before committing. The saying links knowing sufficiency and stopping to avoiding disgrace and danger. For reward overoptimization, the strict two-sided condition peak, including its falling flank, and the rising proxy are premises to test. The Greek–Roman crosswalk asks when excess ends a formation. That would need a further premise linking a graded loss to the formation’s end."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Measure.lean",
+  "aliases": [
+    "Becoming.Measure.postpeak",
+    "Becoming.Measure.peak_stop",
+    "Becoming.Measure.split_stop",
+    "Becoming.Measure.hormesis_interval"
+  ],
+  "dependencies": [
+    {
+      "id": "what-a-set-point-optimum-does-beyond",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The condition grade specializes the nearing order to one intake coordinate. Its rise below the set point proves advance."
+      }
+    },
+    {
+      "id": "what-an-optimum-does-beyond-what-couples-in",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The right flank supplies room for the theorem giving the least outside level at every rising optimum."
+      }
+    },
+    {
+      "id": "two-sided-regulation-and-late-reading",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The first-index theorem locates the earliest positive dose where total benefit is at most total injury. Diminishing increments then force strict harm after it."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "the-boundary-of-enough-under-undetermined-laws",
+      "detail": {
+        "en": "Possible and assured rest characterize runs. The grade comparison supplies an executable stopping decision on this grid."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Measure.lean",
+      "role": "proof",
+      "sha256": "443c56d00987aa6a9a650a5c817380e442f4e44e85608c3294e1abd8e6aa01ae",
+      "declarations": [
+        "Becoming.Measure.Peak.falls_above",
+        "Becoming.Measure.Witness.beyond_bound",
+        "Becoming.Measure.Witness.flat_proxy",
+        "Becoming.Measure.Witness.peak_of_table",
+        "Becoming.Measure.Witness.plateau",
+        "Becoming.Measure.Witness.renewed_benefit",
+        "Becoming.Measure.Witness.repeated_proxy",
+        "Becoming.Measure.Witness.split_curves",
+        "Becoming.Measure.flank_least",
+        "Becoming.Measure.flank_room",
+        "Becoming.Measure.hormesis_interval",
+        "Becoming.Measure.no_benefit_of_first_le",
+        "Becoming.Measure.peak_stop",
+        "Becoming.Measure.postpeak",
+        "Becoming.Measure.split_stop"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+      "role": "proof",
+      "sha256": "a46f5971bf110b36f3bfd0d47560071b0bca8ccd0dd1062066734efee773aaae",
+      "declarations": [
+        "Becoming.Kernel.Modal.agree_refutes_closed_cert"
+      ]
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "Added the bounded dose comparison and the stop on a prospective grade reading, with distinct walls for loss of diminishing increments, strict grade improvement, proxy rise and reachability. draft; status set to recorded-checked with the core receipt at landing"
+    }
+  ]
+}

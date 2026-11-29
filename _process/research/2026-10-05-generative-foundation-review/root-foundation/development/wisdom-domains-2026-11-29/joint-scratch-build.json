@@ -1,0 +1,46 @@
+{
+  "tree": "/Users/ren/theories/tmp/wisdom-domains-2026-11-29/joint/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-f8b8ca1334bb78b0",
+  "modules": 151,
+  "ran": [],
+  "reused": 158,
+  "unclean": [],
+  "audits": {
+    "Becoming.RuinAndTime": {
+      "theorems": 22,
+      "declarations": 24,
+      "with_axioms": {}
+    },
+    "Becoming.JudgingTogether": {
+      "theorems": 20,
+      "declarations": 30,
+      "with_axioms": {}
+    },
+    "Becoming.ArrowAggregation": {
+      "theorems": 30,
+      "declarations": 70,
+      "with_axioms": {}
+    },
+    "Becoming.Reversal": {
+      "theorems": 13,
+      "declarations": 28,
+      "with_axioms": {}
+    },
+    "Becoming.Measure": {
+      "theorems": 15,
+      "declarations": 26,
+      "with_axioms": {}
+    },
+    "Becoming.PairForgiveness": {
+      "theorems": 21,
+      "declarations": 44,
+      "with_axioms": {}
+    },
+    "Becoming.PassingOn": {
+      "theorems": 12,
+      "declarations": 15,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {}
+}
