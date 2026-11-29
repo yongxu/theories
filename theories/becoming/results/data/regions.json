@@ -3120,6 +3120,36 @@
       "region": "map",
       "base": "general",
       "note": "Kernel.DissipativeOpen: a network of dissipative nodes pooled into one dissipative component under Interchange, with the kernel pair, two Stock trace laws and the Willems real laws as calls"
+    },
+    "control-kernel-and-policy-certificate": {
+      "region": "map",
+      "base": "frame",
+      "note": "control step at the kernel fixed point; policy certificate; closed loop; GuardHorizon and Pillar 1 as cases"
+    },
+    "expected-dissipation-and-the-sublevel-exit-bound": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "dissipation in expectation; Ville exit bound; sure case by the kernel sublevel law"
+    },
+    "data-processing-as-dissipation": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "DPI as zero-supply dissipativity; relative-entropy DPI from Donsker-Varadhan"
+    },
+    "reading-an-answer-through-a-summary": {
+      "region": "knowing",
+      "base": "general",
+      "note": "judge through a summary; alike on merged states; chooser converse; cases in Readout, Courses, PartialReadout, Regrouping, Laws"
+    },
+    "stabilization-from-witnessed-bounds": {
+      "region": "map",
+      "base": "general",
+      "note": "witnessed-rank stabilization; bounded-rank chain and Refinement as cases"
+    },
+    "control-by-a-policy-that-reads-through-a-relation": {
+      "region": "map",
+      "base": "frame",
+      "note": "observed control: strict inside the control kernel; common response as the whole-carrier case"
     }
   },
   "modules": {

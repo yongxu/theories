@@ -1,0 +1,222 @@
+{
+  "schema_version": 2,
+  "id": "reading-an-answer-through-a-summary",
+  "title": {
+    "en": "Reading an answer through a summary: alike on merged states"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-29T12:33:42+00:00",
+  "statement": {
+    "en": "A judge that sees a state only through a summary gives the answer on a part of the carrier only where states with one summary have like answers. Where they do, any chooser answering with the answer of some state having that summary is exact."
+  },
+  "laws": [
+    {
+      "en": "Where one output of the judge reads at most one answer up to a relation, a judge right at two states with one summary makes their answers alike; so on a part of the carrier a judge of an answer makes it alike across merged states, and a merged pair with answers apart refutes every judge.",
+      "declarations": [
+        "Becoming.Kernel.Modal.merged_reads_alike",
+        "Becoming.Kernel.Modal.judge_alike_on",
+        "Becoming.Kernel.Modal.merged_refutes_judge"
+      ]
+    },
+    {
+      "en": "Where reading passes along the relation and a chooser reads, at the summary of each state of the part, the answer of some state of the part with that summary, the chooser reads the answer at every state of the part as soon as the answer is alike across merged states.",
+      "declarations": [
+        "Becoming.Kernel.Modal.realized_judge_exact"
+      ]
+    },
+    {
+      "en": "For answers that are propositions the chooser is the statement that some state with the summary has the property. It is exact exactly where the property passes along merged states; the law of exact summaries over contexts is this at each context.",
+      "declarations": [
+        "Becoming.Kernel.Modal.fiberDecode_exact_iff",
+        "Becoming.Kernel.Modal.reads_off_iff_fibers",
+        "Becoming.Kernel.Modal.exactSummary_iff_fibers"
+      ]
+    },
+    {
+      "en": "Earlier results are cases: a listed family judged through a map, a run judged at its dates, a partial readout with a partial section, a regrouped frame, and the forward half of the law that a reduced law exists.",
+      "declarations": [
+        "Becoming.Readout.lumpedOn_of_judges",
+        "Becoming.Readout.lumped_of_decodes",
+        "Becoming.Readout.no_judge_of_merged",
+        "Becoming.Readout.decoder_pair_iff",
+        "Becoming.Courses.no_run_judge_of_merged",
+        "Becoming.Courses.run_judges_iff",
+        "Becoming.PartialReadout.ExactWithin.lumped",
+        "Becoming.PartialReadout.ExactWithin.ofSection",
+        "Becoming.Frame.respectsAt_iff",
+        "Becoming.ProjectedLaws.reduced_law_exists_iff"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "The judge's outputs, the answers and the relation between answers are of any type; equality, equivalence of propositions and equality with a given optional value are the uses."
+    },
+    {
+      "en": "The part of the carrier is any predicate. The one-way law asks no section, no decision and no listing."
+    },
+    {
+      "en": "The converse asks a chooser that answers with a member of the fibre; a section, a partial section and the first listed member of a listed part are such choosers, and each is supplied by its caller."
+    },
+    {
+      "en": "No Lean axiom is used."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "scope",
+      "en": "No chooser is constructed for answers in a type; without a section, a listing or a decision, the converse holds only for propositions."
+    },
+    {
+      "kind": "non-implication",
+      "en": "That answers are alike on merged states says nothing about a second summary; exactness is of one summary at a time."
+    },
+    {
+      "kind": "correspondence",
+      "en": "That an actual observer sees a system only through a given summary is a recognition no theorem here gives."
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "Machine-checked Lean proofs. The core receipt lean/becoming/becoming-verification.json (run 20261129T114252.395821Z, status passed, Lean 4.30.0-rc2) binds each cited source by its sha256 within the core closure, and its axiom report is empty for every cited declaration."
+  },
+  "next_delta": {
+    "en": "State the law for a summary that is itself read through a second summary, so that exactness composes along a tower of readings, and bring the remaining listed-chooser result under the chooser law."
+  },
+  "correspondence": {
+    "en": "The one-way law is the factorization of a function through a quotient map read as a necessary condition; the chooser law is its converse given a section. In statistics the summary is a statistic and exactness is sufficiency for the answer."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+  "aliases": [
+    "Becoming.Kernel.Modal.judge_alike_on",
+    "Becoming.Kernel.Modal.merged_refutes_judge",
+    "Becoming.Kernel.Modal.realized_judge_exact",
+    "Becoming.Kernel.Modal.fiberDecode_exact_iff"
+  ],
+  "dependencies": [],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+      "role": "proof",
+      "sha256": "91e1874b65c18cb94f23d349ff83d144e5bf8f7b167af17d9b809de4a0c7f4e7",
+      "declarations": [
+        "Becoming.Kernel.Modal.merged_reads_alike",
+        "Becoming.Kernel.Modal.judge_alike_on",
+        "Becoming.Kernel.Modal.merged_refutes_judge",
+        "Becoming.Kernel.Modal.realized_judge_exact",
+        "Becoming.Kernel.Modal.fiberDecode_exact_iff",
+        "Becoming.Kernel.Modal.reads_off_iff_fibers",
+        "Becoming.Kernel.Modal.exactSummary_iff_fibers"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Readout.lean",
+      "role": "proof",
+      "sha256": "d8305c678093c8166ca20be48826b48f44336d57bb518598cbc632b5d5fc0482",
+      "declarations": [
+        "Becoming.Readout.lumpedOn_of_judges",
+        "Becoming.Readout.lumped_of_decodes",
+        "Becoming.Readout.no_judge_of_merged",
+        "Becoming.Readout.decoder_pair_iff"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Courses.lean",
+      "role": "proof",
+      "sha256": "f703122172c361683fc9d9afe87b4354f84aeac59546ffd44fbc66fe0a26d5ed",
+      "declarations": [
+        "Becoming.Courses.no_run_judge_of_merged",
+        "Becoming.Courses.run_judges_iff"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean",
+      "role": "proof",
+      "sha256": "bd28692b9373ec1456a72ad5814dd61c181ce849e60fd99d356428edd39dde4d",
+      "declarations": [
+        "Becoming.PartialReadout.ExactWithin.lumped",
+        "Becoming.PartialReadout.ExactWithin.ofSection"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Regrouping.lean",
+      "role": "proof",
+      "sha256": "65292a1ecb9bdeb1ff0cca77d7fda72fe2aee95e712278f757bbd01e29d88600",
+      "declarations": [
+        "Becoming.Frame.respectsAt_iff"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Laws.lean",
+      "role": "proof",
+      "sha256": "705b301c0e12a4b8393cbc46f08ddd19b8b6240d747cd9122b0b3651a2212380",
+      "declarations": [
+        "Becoming.ProjectedLaws.reduced_law_exists_iff"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Kernel.Modal",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Readout.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Readout",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Courses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Courses",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PartialReadout.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.PartialReadout",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Regrouping.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Regrouping",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Laws.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Laws",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "29 November 2026 (row RA, second part): created with the Lean. Built by an AI implementer from a brief, compiled alone and then with the round's other modules; the statements were read against the source by the session that wrote the brief. Receipt hashes and the validation scope are bound after the joined core run."
+    }
+  ]
+}
