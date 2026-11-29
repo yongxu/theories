@@ -374,7 +374,8 @@ class FirstScreenTests(unittest.TestCase):
         self.assertNotIn('{{', screen)
         self.assertNotIn('\n#', '\n' + screen)
         for required in (
-            'Lean 4 proofs as its core',
+            'Lean 4 kernel',
+            'specified relational models',
             '3 Strata + 2 Firewalls + 1 Orthogonal Plane',
             'Stratum 1',
             'Firewall 1',
@@ -385,7 +386,8 @@ class FirstScreenTests(unittest.TestCase):
             'KERNEL.md',
             'Four faces of Wisdom',
             'Compositional theory of adaptive systems across scales',
-            'AI alignment and escaping the meta-attractor',
+            'AI Alignment & Unified Runtime',
+            'self-reinforcing races (the meta-attractor)',
             'checkable public map with no guardian',
             'ethics of 生生',
             'not_entails',
