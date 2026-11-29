@@ -60,3 +60,17 @@ Two fresh AI readers each started at a language-specific homepage, chose a field
 | Engineering and empirical contact | **9/10 for the delivered local work** | A receiver’s observation changed an actual irreversible dispatch in two separate processes. The identity-shuffled and delayed baselines isolated when the read helped. Equally informed simple rules matched the result. In a separate replay on measured physical data, the prespecified method lost to the fixed schedule and its proposed advantage was withdrawn. Both checks have a runnable reproduction path. Generalization to deployments and closed-loop hardware remains open. |
 
 These are coordinator judgments about the current deliverable. The separately commissioned scientist, mathematician and alignment researcher each returned 9/10 for the scope stated in their own decision above. The landing checks bind the integrated repository to its tested revision.
+
+## Independent model reviews
+
+Astra, Claude Fable 5.2 and Gemini 4 Neon received the same candidate `7fd06c6f8`, questions and source paths in fresh sessions at medium effort. Each assessed the mathematical chain, reader route and engineering decision independently. Fable and Neon were explicitly invited to delegate additional read-only checks. Fable checked the two remaining lookups directly. Neon used a subagent and kept its own judgment.
+
+| Reviewer and session | Mathematics | Reader use | Engineering | Decision and finding |
+|---|---:|---:|---:|---|
+| Astra · `01a224bd-1b3d-73f3-8255-28947f36e0d1` | 9 | 8 | 9 | PASS for the local deliverable. Independently traced the handoff, ran the lake diagnostic and recounted dispatch outcomes. Requested a narrower description of mathematical correspondence and an unfamiliar human using the revised route. |
+| Claude Fable 5.2 · `94c3a7bf-74c9-45a4-bb71-bd7664a3b562` | 9 | 6 | 7 | REVISE. Confirmed the sharp handoff and cyclic-network premises. Flagged the human-review wording, ambiguity about reachable records, and the gap between authored dispatch workloads and measured physical outcomes. |
+| Gemini 4 Neon · `4cfb28a9-530f-4f72-a59a-7a3cd1cf1ea1` | 9 | 6 | 8 | REVISE. Ran the public diagnostic and audited the competing arms. Requested human transfer evidence and a separate real-run comparison or a narrower claim about receipt access. The delegated check found a cross-version float mismatch in the physical replay verifier. |
+
+**Milestone remains open.** The three specialist passes and the coordinator’s assessments stand as written, alongside two independent REVISE decisions. The first theatre trial scored 3/5 with the map and 2/5 without it. The repair-cooperative trial scored 5/5 in both arms. The map and control readers chose the same workable action in each case. Independent human transfer and a causal teaching effect have yet to be observed.
+
+The [frontier plan](../../FRONTIER-PLAN.md#proved-criterion-for-one-terminal-decision) now makes the reachable observation type explicit. The bilingual homepage source distinguishes the five mathematical anchors, 16 kernel modules and full closure, identifies independent human review as pending, and states the superhuman alignment aim as a research goal. The [physical replay verifier](../../../experiments/limited-sensor-oversight/verify.py) reproduced every decision, event time, control outcome and reported metric exactly under Python 3.11.2 and 3.14.3. Four unrounded calibration quantities differed by at most 2.36e-11 °C. Its decision checks reject changes to allocations or false alarms.
