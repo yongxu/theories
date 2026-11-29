@@ -106,8 +106,6 @@ import Becoming.Exclusion
 import Becoming.Exhaustion
 import Becoming.Regions
 import Becoming.EventualWidening
-import Becoming.EventualWideningInstances
-import Becoming.ComparingCourses
 import Becoming.ReachableRanges
 import Becoming.HeldPossible
 import Becoming.Tasks
@@ -158,6 +156,7 @@ import Becoming.Testing
 import Becoming.Runaway
 import Becoming.Response
 import Becoming.TimedResponse
+import Becoming.CensusFirewall
 import Becoming.Latency
 import Becoming.Centers
 import Becoming.Counterfactual
@@ -249,6 +248,10 @@ import Becoming.HistoryLanguages
 import Becoming.HistoryIdeals
 import Becoming.HistoryIdealsTraces
 import Becoming.Verification
+import Becoming.RecordExtension
+import Becoming.EventualWideningInstances
+import Becoming.ComparingCourses
+import Becoming.WideningOrder
 import Becoming.Coverage
 import Becoming.Presentations
 import Becoming.Carriers
@@ -261,6 +264,7 @@ import Becoming.JoiningContexts
 import Becoming.JoiningCodes
 import Becoming.JoiningRoles
 import Becoming.Postponement
+import Becoming.OpeningCarrier
 import Becoming.Novelty
 import Becoming.Reading
 import Becoming.PlaceTransitionNets
@@ -280,6 +284,10 @@ import Becoming.ConditionalWeights
 import Becoming.Situations
 import Becoming.Propagation
 import Becoming.Regulation
+import Becoming.ReadingAge
+import Becoming.FixedShareReading
+import Becoming.ReadingNoise
+import Becoming.ReadingWindow
 import Becoming.ReadingSchedule
 import Becoming.BandRest
 import Becoming.RegimeMargin
@@ -300,6 +308,7 @@ import Becoming.Frequency
 import Becoming.MutualDependence
 import Becoming.Gain
 import Becoming.KeepingWidening
+import Becoming.RenewalOpening
 import Becoming.SelectionShift
 import Becoming.LineageRegions
 import Becoming.LineageRegimes
@@ -384,6 +393,7 @@ import Becoming.NarrowingRuns
 import Becoming.ReadingLoop
 import Becoming.RevisionPlans
 import Becoming.HeldForReading
+import Becoming.RuleAndWeighing
 import Becoming.ListingValuation
 import Becoming.SecuredContent
 import Becoming.ProfileReach
@@ -467,6 +477,7 @@ import Becoming.WayStepCore
 import Becoming.StockFlowCore
 import Becoming.SelectionPoolCore
 import Becoming.DeadlineCore
+import Becoming.FormedKinds
 import Becoming.ExtensionOverExchange
 
 /-!

@@ -383,32 +383,37 @@ member arises, the arising decides nothing, since the arisen member can then nar
 (`ArisingDrawer.arises_narrows`) or widen it (`ArisingGiver.arises_widens`) under the same
 premises. -/
 
+/-- Withholding a part from the same start leaves a condition at the same level at the reading
+step if balance holds there across all earlier steps and, on each such step, every present
+member of the part takes exactly what it gives to that condition. -/
+theorem level_eq_of_even_members {l : Nat → C → Nat} (without : L.WithheldLevels part W l)
+    {t : Nat} {c : C} (balance : ∀ s, s < t → L.BalancesOn W [c] s)
+    (even : ∀ s, s < t → ∀ f, f ∈ L.present s → part f = true → L.take s f c = L.give s f c) :
+    W.level t c = l t c := by
+  apply add_right_cancel (total (steps 0 t) fun s => L.partTaken part s c)
+  apply (withheld_at without t balance).trans
+  apply congrArg (l t c + ·)
+  apply total_congr_on
+  intro s earlier
+  apply total_congr_on
+  intro f present
+  change (if part f then L.give s f c else 0) = (if part f then L.take s f c else 0)
+  cases member : part f with
+  | false => rfl
+  | true => exact (even s ((Nat.zero_add t) ▸ steps_within earlier) f present member).symm
+
 /-- **A part never active changes nothing that can form.** In a balanced flow where only active
 formations take and give, a part none of whose members is active at any step takes and gives
 nothing, so the levels with and without it admit alike. -/
 theorem Balances.keeps_of_inactive (balances : L.Balances W) (taking : L.Taking W)
     (acting : L.Acting W) {l : Nat → C → Nat} (without : L.WithheldLevels part W l)
     (inactive : ∀ t f, part f = true → ¬ W.active t f) : W.Keeps W.level l :=
-  have none : ∀ (q : Nat → F → C → Nat), (∀ t f c, f ∈ L.present t → 0 < q t f c → W.active t f) →
-      ∀ t c, total (L.present t) (fun f => if part f then q t f c else 0) = 0 :=
-    fun q only t c =>
-      let rec zero : ∀ fs : List F, (∀ f, f ∈ fs → f ∈ L.present t) →
-          total fs (fun f => if part f then q t f c else 0) = 0
-        | [], _ => rfl
-        | f :: fs, within =>
-          have head : (if part f then q t f c else 0) = 0 :=
-            match hp : part f with
-            | true => match Nat.eq_zero_or_pos (q t f c) with
-              | .inl zero => zero
-              | .inr positive => absurd (only t f c (within f (.head _)) positive) (inactive t f hp)
-            | false => rfl
-          (congrArg (· + _) head).trans ((Nat.zero_add _).trans
-            (zero fs fun g mem => within g (.tail f mem)))
-      zero (L.present t) fun _ mem => mem
-  have even : ∀ t c, L.partTaken part t c = L.partGiven part t c := fun t c =>
-    (none L.take (fun t f c present positive => (taking t f c present positive).1) t c).trans
-      (none L.give acting t c).symm
-  balances.changes_nothing without even
+  have same (t c) : W.level t c = l t c := level_eq_of_even_members without
+    (fun s _ => balances.on [c] s) fun s _ f present member =>
+      (eq_zero_of_not_pos fun pos => inactive s f member (taking s f c present pos).1).trans
+        (eq_zero_of_not_pos fun pos => inactive s f member (acting s f c present pos)).symm
+  ⟨fun t _ admits c req => (same t c).symm ▸ admits c req,
+   fun t _ admits c req => (same t c) ▸ admits c req⟩
 
 /-- **A part that never arises changes nothing that can form.** In a balanced flow where only
 active formations take and give, a part none of whose members is active at the start and none of
