@@ -1,0 +1,8 @@
+{
+  "archive_sha256": "4cb422489a5396e8e4d156fc7b00f89e4bd7cb9a83561aacbbeee046d6c182ed",
+  "members": {
+    "train": ["2_PID/0_initial_PID/data.txt", "192bc93456a4d71d43b7ab39de381213dfda94cadcbd169f5faacb3b1ba1330c"],
+    "validation_1": ["2_PID/2_optimize_PID/validation_test1/validate.txt", "ff526ed74785c70eeeba4ef455cb14c1ff8121cc6c1c48d946a576d9386d9a0a"],
+    "validation_2": ["2_PID/2_optimize_PID/validation_test2/validate.txt", "4c2c4925e427f21fe5ea01e555587bb6fdf4641050420c0f33095a562680ae80"]
+  }
+}
