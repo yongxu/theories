@@ -3638,6 +3638,11 @@
       "base": "frame",
       "note": "situations are courses of one process"
     },
+    "Becoming.FiniteCycles": {
+      "region": "root",
+      "base": "grammar",
+      "note": "row EV18: the finite cycle law on the grammar: every member of a list has a predecessor in it exactly when every member is reached from a cycle within it; Centers' returning reach and the feeding loops of a lasting composition are its cases"
+    },
     "Becoming.Flow": {
       "region": "map",
       "base": "old-base",
@@ -5012,6 +5017,11 @@
       "region": "significance",
       "base": "old-base",
       "note": "IV1/IV2 step of invariance; weightings rank widening"
+    },
+    "Becoming.WhatLasts": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV18: what consumes beyond its stocks is fed from within, through a loop, plural where none gives back what it takes; a certified drain lets no one's giving carry consumption past the stock (04 §1, §5)"
     },
     "Becoming.WholeAmounts": {
       "region": "method",
