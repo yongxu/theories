@@ -96,13 +96,12 @@ A region's results are the records whose home section is in its chapter, so the 
 | The root: relation, condition, class, continuation, core | 31 | 86 | 79 | 0 |
 | The map: generation, keeping, degeneration, orders, capture and the lock | 5 | 136 | 123 | 0 |
 | Knowing and testing | 0 | 144 | 111 | 0 |
-| Life and evolution | 0 | 49 | 25 | 0 |
+| Life and evolution | 0 | 49 | 26 | 0 |
 | Collectives and selection | 0 | 78 | 37 | 0 |
 | The classical texts | 5 | 16 | 12 | 1724 |
 | Significance and alignment | 0 | 109 | 77 | 0 |
 | Method and the formal core | 0 | 21 | 29 | 0 |
 | To retire | 0 | 7 | 0 | 0 |
-| Not yet assigned | 0 | 0 | 1 | 0 |
 
 <a id="the-spine-what-it-shows-and-does-not-show"></a>
 
@@ -739,7 +738,7 @@ Results (49):
 - [What bounds offspring numbers, and selection on offspring number itself](records/what-bounds-offspring-numbers.md) (recorded-checked) ◆
 - [When drawing is favoured in a group and selected against in the whole](records/the-verdict-on-a-kind-at-the-horizon-and-in-the-system.md) (recorded-checked)
 
-Modules (25, 8 stated on the grammar): `ContinuingRevision`, `ConveyanceBoundaries`, `CopyCourses`, `Copying`, `Descent`, `Drift`, `Evolution`, `Founding`, `GroupEnding`, `LineageDrawdown`, `LineageRegimes`, `LineageRegions`, `PassingOn`, `PatternPassing`, `Population`, `PositionTerms`, `ReaderRebuilding`, `Reproduction`, `SelectionLevels`, `SelectionPace`, `SelectionRuns`, `SelectionShift`, `SelectionTerm`, `Transmission`, `Units`
+Modules (26, 8 stated on the grammar): `ContinuingRevision`, `ConveyanceBoundaries`, `CopyCourses`, `Copying`, `Descent`, `Drift`, `Evolution`, `Founding`, `GroupEnding`, `LineageDrawdown`, `LineageRegimes`, `LineageRegions`, `PassingOn`, `PatternPassing`, `Population`, `PositionTerms`, `ReaderRebuilding`, `Reproduction`, `SelectionHorizon`, `SelectionLevels`, `SelectionPace`, `SelectionRuns`, `SelectionShift`, `SelectionTerm`, `Transmission`, `Units`
 
 
 ## Collectives and selection
@@ -1009,11 +1008,6 @@ Results (7):
 - [Drawers in turn within capacities](records/drawers-in-turn-within-capacities.md) (superseded) ·
 - [Five-condition acceptance of the conditional foundation](records/conditional-foundation-assessment.md) (superseded) ·
 - [Revision comes to drawing everything](records/revision-comes-to-drawing-everything.md) (superseded) ·
-
-
-## Not yet assigned
-
-Modules (1, 0 stated on the grammar): `SelectionHorizon`
 
 
 ## Not yet on the root

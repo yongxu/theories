@@ -12936,8 +12936,8 @@
    "name": "Becoming.SelectionHorizon",
    "level": "L2",
    "theorems": 60,
-   "region": "unassigned",
-   "base": "",
+   "region": "life",
+   "base": "general",
    "on_grammar": false,
    "reaches_grammar": true
   },
