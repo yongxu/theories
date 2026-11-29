@@ -28,6 +28,12 @@ compares under the continuation condition, stated where it needs nothing.
   forms). The levels with a part widen those without it exactly when the draw stays within the
   margin and the exchange brings one more formation within it
   (`Flow.widens_iff_within_margin_at`, `Flow.Balances.widens_iff_within_margin`).
+* **When withholding preserves a level.** Withhold a part from the same start. If balance holds
+  at a condition at every step before the reading, and each present member of the part takes as
+  much as it gives there at each such step, the two levels agree at the reading
+  (`Flow.level_eq_of_even_members`). Inactivity when only active formations take and give
+  (`Flow.Balances.keeps_of_inactive`) and absence of exchange with that condition
+  (`Flow.Balances.agrees_of_quiet` in `Becoming.Feedback`) give two cases.
 * **What has not yet formed counts.** In `Preemption` a drawer takes a condition's unit before
   any dependence on it forms: its event is within renewal and not undermining, yet the part does
   not keep what can form (`Preemption.within_renewal_yet_loses`).
@@ -44,9 +50,9 @@ compares under the continuation condition, stated where it needs nothing.
   can be consuming over the run, drawing on a condition it never takes from, and keep what can form
   the same (`Untaken.consuming_keeps`), so the consuming class alone does not narrow.
 
-Every declaration moved here unchanged, with its name, from `Becoming.Significance` in R31
-(20 October 2026); none takes the continuation condition, which `Becoming.Significance` states and
-under which retaining is inclusion. No condition, ranking or axiom occurs.
+The original declarations moved here from `Becoming.Significance` in R31 (20 October 2026)
+with their names. The continuation condition, under which retaining is inclusion, is stated in
+`Becoming.Significance`. No condition, ranking or axiom occurs.
 -/
 
 namespace Becoming

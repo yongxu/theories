@@ -55,6 +55,11 @@ values kept.
   joint plan that keeps a guard has its moves usable throughout
   (`Plan.compatible_of_zip_keeps`). Projection and joint usability are separate conditions:
   neither follows from the parts' plans.
+* **Choosing an act from a reading.** A rule good at every configuration supplies one act good
+  throughout each reading's fibre (`GuardHorizon.fiber_of_uniform`). Given choice from readings
+  into acts, this condition suffices for a rule (`GuardHorizon.uniform_policy_iff_fiber_feasible`).
+  If every reading is attained, such a rule exists exactly when a response common to configurations
+  with the same reading exists (`GuardHorizon.uniform_policy_iff_common`).
 
 Which guard marks what an activity needs, which moves are allowed and what a step keeps are
 supplied with each application. No premise is added; every declaration has an empty axiom

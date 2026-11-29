@@ -2539,7 +2539,7 @@
     "when-to-inquire-and-when-to-respond": {
       "region": "knowing",
       "base": "periphery",
-      "note": "InquiryChoice; core GuardHorizon choice from readings"
+      "note": "InquiryChoice, the choice criterion for readings in Becoming.Keeping, and its admissible-move case in GuardHorizon"
     },
     "where-a-formations-acts-return": {
       "region": "knowing",

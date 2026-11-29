@@ -4,16 +4,21 @@ import Becoming.HeldForReading
 /-!
 # Rule and weighing through a reading
 
-The law under 经 and 权 is `GuardHorizon.uniform_policy_iff_fiber_feasible`. Given
-choice from readings into acts, a rule good at every configuration exists exactly when
-each reading admits one act good throughout its fibre. Holding and inquiry give new cases.
+The law under 经 and 权 is `GuardHorizon.uniform_policy_iff_fiber_feasible` in
+`Becoming.Keeping`. Given choice from readings into acts, a rule good at every
+configuration exists exactly when each reading admits one act good throughout its fibre.
 
-A policy best at every listed candidate strictly beats every open rule on the reading cells
-when those cells cannot all match its value on their positive-weight candidates. Choice
-gives the converse through `HeldForReading.cell_policy_iff`. For a fixed inquiry, apply
-the fibre law to the enabled steps, pairing the initial reading with a new observation.
-A reply succeeds from every designated start exactly when the inquiry is enabled there
-and each pair admits an act good throughout its reachable successors, given choice on pairs.
+Holding gives a case by recognition. A policy best at every listed candidate strictly beats
+every open cell rule when the cells cannot all match its value on their positive-weight
+candidates. The converse in `HoldingReadingFit.held_reading_gains_iff` uses the separately
+proved `HeldForReading.cell_policy_iff`, with choice over the cells. Even an empty cell
+must receive an open act.
+
+Inquiry gives a case by proof term. `InquiryReadingFit.inquiry_reply_iff` applies the
+fibre law to steps from designated starts, pairing the initial reading with an observation
+of the step. Given choice from pairs into acts, a good reply rule exists exactly when the
+inquiry is enabled at every designated start and each pair admits one act good throughout
+its reachable successors.
 
 For fixed reading and act types, turning every common response on a surjective reading
 into a rule is itself equivalent to choice between those types.

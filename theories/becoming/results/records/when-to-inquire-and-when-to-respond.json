@@ -138,8 +138,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked: GuardHorizon and Keeping by the consolidated core checker (Lean 4.29.1, receipt 20261025T212948.819150Z), empty axiom reports; InquiryChoice by its package checker (Lean 4.30.0-rc2 with Mathlib), axioms as named; current bytes bound. Read against the Lean for this record; not independently reviewed.",
-    "zh": "Lean 实查：GuardHorizon 与 Keeping 经合并核心检查器（Lean 4.29.1，回执 20261025T212948.819150Z），公理报告皆空；InquiryChoice 经其包检查器（Lean 4.30.0-rc2 与 Mathlib），公理如所列；当前字节皆绑定。为本记录对照 Lean 审读；未经独立审查。"
+    "en": "Machine-checked: GuardHorizon and Keeping by the consolidated core checker (Lean 4.29.1, receipt 20261025T212948.819150Z), empty axiom reports; InquiryChoice by its package checker (Lean 4.30.0-rc2 with Mathlib), axioms as named. The reading-policy declarations now live in Keeping under their original names. Read against the Lean for this record; not independently reviewed.",
+    "zh": "Lean 实查：GuardHorizon 与 Keeping 经合并核心检查器（Lean 4.29.1，回执 20261025T212948.819150Z），公理报告皆空；InquiryChoice 经其包检查器（Lean 4.30.0-rc2 与 Mathlib），公理如所列。由读数决定策略的诸声明现位于 Keeping，声明名如旧。为本记录对照 Lean 审读；未经独立审查。"
   },
   "next_delta": {
     "en": "State the dosing case on the core: inquiry as a move of a process whose readings are formed by its own steps, so that when inquiry serves the response is read from the reachable readings rather than from named numbers.",
@@ -192,10 +192,6 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean",
       "role": "proof",
       "declarations": [
-        "Becoming.GuardHorizon.UniformPolicy",
-        "Becoming.GuardHorizon.FiberFeasible",
-        "Becoming.GuardHorizon.fiber_of_uniform",
-        "Becoming.GuardHorizon.uniform_policy_iff_fiber_feasible",
         "Becoming.GuardHorizon.statewise_not_uniform",
         "Becoming.GuardHorizon.discriminating_reading_uniform",
         "Becoming.GuardHorizon.uniform_finer",
@@ -203,16 +199,20 @@
         "Becoming.GuardHorizon.uniform_iff",
         "Becoming.GuardHorizon.uniform_viable"
       ],
-      "sha256": "f783af06a2c37b75b37ef635fc0f2efbf6468777c71767a3b96ec8a01b89d2b7"
+      "sha256": "62821a81833401180ce3f32f1f13b481b4c636066aa3fd119441214a6eee801a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean",
       "role": "proof",
       "declarations": [
+        "Becoming.GuardHorizon.UniformPolicy",
+        "Becoming.GuardHorizon.FiberFeasible",
+        "Becoming.GuardHorizon.fiber_of_uniform",
+        "Becoming.GuardHorizon.uniform_policy_iff_fiber_feasible",
         "Becoming.Viability.ChoiceOver",
         "Becoming.Viability.choiceOver_fin"
       ],
-      "sha256": "746e129b6140ad62f94ed9bf5958f9e6c2e8a80c9489c6d5c65ea66ff6732dec"
+      "sha256": "8bda4ab88478d109230c1cd525848d3f5821bf0d4c5bdf4a5462776833bd3e1d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/InquiryChoice.lean",
@@ -245,7 +245,7 @@
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",
       "role": "statement",
-      "sha256": "794a09a293902e3a8cfc8b15f9606832ebc545acada1522465e0ff1ce4881b76"
+      "sha256": "c145eb49d64fea5d3916f1e8092425d82d281479b617dbfdc9e2d08773cbbf9f"
     },
     {
       "path": "_process/research/2026-10-05-repository-reconciliation/architecture/DEFECTS-FOUND.md",

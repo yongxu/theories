@@ -170,7 +170,7 @@ SUPERSEDED = {
     "ContinuationConditions": ["Becoming.HistoryLanguages"],
     "ContinuationRenewal": ["Becoming.RenewalBound"],
     "CorePredication": ["Becoming.AssurancePlans"],
-    "CorrectionInfrastructure": ["Becoming.Acceptance", "Becoming.GuardHorizon"],
+    "CorrectionInfrastructure": ["Becoming.Acceptance", "Becoming.Keeping", "Becoming.GuardHorizon"],
     "CorrectionReconfiguration": ["Becoming.Reconfiguration"],
     "CutCoverageAudit": ["Becoming.SeedReach"],
     "DerivedHistoryLaw": ["Becoming.SummaryFutures"],

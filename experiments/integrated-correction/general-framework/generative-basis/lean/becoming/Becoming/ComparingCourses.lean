@@ -30,8 +30,11 @@ there.
     (`Sides.keeping_over_alike_cycles`); without the exchange, a strict partial order containing
     widening can rank it so (`Sides.exchange_needed`). The reverse ranking is consistent with every
     premise (`Sides.reverse_consistent`), by scale alone among others (`Sides.scale_counts`).
-  - The static course admits infinitely many formations, and the cycle needs that: where a static
-    course's admissions are held by a list, ranking keeping widening by name over admitting alike
+  - The static course admits infinitely many formations. If a course returns arbitrarily late
+    within one bound on the number of distinct formations it admits together, it cannot include
+    on any tail a course that keeps widening by name (`Web.not_includesFrom_of_admission_bound`).
+    For a static course whose admissions a list holds, its length gives the bound
+    (`Web.not_listed_includes_keeping`). Ranking keeping widening by name over such a static course
     is a strict partial order containing widening on every web (`Web.ListedOrder.irrefl`,
     `Web.ListedOrder.trans`, `Web.ListedOrder.ranks`); on the two-sided web it ranks the growing
     course above the first formations of both sides, where widening or eventual widening is silent

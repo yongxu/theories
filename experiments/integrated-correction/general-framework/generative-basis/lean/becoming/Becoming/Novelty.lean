@@ -22,8 +22,11 @@ each change.
   configurations are pairwise distinct, longer than the number of configurations of its members
   totalling at most `K`, holds a step with stock above `K` (`Web.exceeds_of_distinct_configs`). The
   steps need be neither consecutive nor in order, and the step is found by checking the stock at
-  each of them; nothing infinite is decided. A family with such lists of every length from every
-  step on exceeds every bound at arbitrarily late steps (`Web.unbounded_of_distinct_configs`).
+  each of them; nothing infinite is decided. If the family takes arbitrarily many distinct
+  configurations anywhere on the course, its stock exceeds every bound and rises arbitrarily late
+  (`Web.stock_unbounded_of_carrier_values`, `Web.stock_rises_of_carrier_values`). The version with
+  lists of every length from every step on uses only the lists supplied at step zero
+  (`Web.unbounded_of_distinct_configs`).
   Consecutive steps are a case: a family whose configurations at the steps `T, …, T + N` are all
   different, where `N` counts the configurations of its members totalling at most `K`, has stock
   above `K` at one of those steps (`Web.exceeds_of_new`), and a family new at every step exceeds
