@@ -100,7 +100,7 @@ The [formal kernel](KERNEL.md) gives the relational and operational theorems wit
 
 `unified_periodic_table` is a conjunction of four groups of proved cells.
 
-| Theorem Family | Tier | `L1` (Relational) | `L2` (Classical / Real) | `L3` (Quantum Operator) | Structural Reason |
+| Law Family | Tier | `L1` (Relational) | `L2` (Classical / Real) | `L3` (Quantum Operator) | Structural Reason |
 |---|---|---|---|---|---|
 | **1. Quotient Blindness & Exact-Certificate Iff** | **Tier 0a (`0`-axiom `Init`)** | **Holds** (`Frame`, `SeamLoop`) | **Holds** (`0`-TV split) | **Holds** (`commutant_drain` via `Frame`) | Merging a guard split defeats factorizing monitors. |
 | **2. Non-Expansive `DPI`** | **Tier 0b (Metric Universal)** | *Trivial `{0,1}` lift* | **Holds** (via `L3` `traceDist`) | **Holds** (`traceDist_data_processing`) | Markov / CPTP channels never create distinguishability. |
@@ -118,7 +118,7 @@ The [formal kernel](KERNEL.md) gives the relational and operational theorems wit
 
 ## 4. Wisdom, Ethics of 生生, and the `not_entails` Firewall
 
-A theorem reading only the dynamics says **what lasts, what locks, and what breaks**, never **whose continuation counts**:
+A statement reading only the dynamics says **what lasts, what locks, and what breaks**, never **whose continuation counts**:
 - **Formal firewall ([`evaluative-independence-universal`](results/records/evaluative-independence-universal.md)):** One theorem: a satisfiable statement that does not read the evaluative parameter entails a target iff the target holds for every parameter value (`EvaluativeIndependence.Independent.entails_iff_universal`). Given `p : Pos` and `f : F`, `Unrestricted` concern fails for some significance, so no such statement entails it (`ReadsOnlyDynamics.not_entails`). The per-module firewall theorems (`seamLoop_metaethical_firewall`, `generative_viability_not_entails`, and the others) apply it, each using only that its own statement holds somewhere. One-way influence need not protect dependents (`Downstream.one_way`, `EvaluativeBridge.bystander_unreached_from_clearer`).
 - **Ethics of 生生 (Beside Dynamics):** Counting one-way losses—asking *what a course draws on, opens and closes, and who bears it* ([T8](chapters/07-SIGNIFICANCE.md#t8))—is our open human–AI commitment ([the step of invariance](chapters/07-SIGNIFICANCE.md#step); the way in words: [`THEWAY.md`](../../THEWAY.md)), never a theorem.
 - **Wisdom Crosswalk (`1,183` Entries):** [`CROSSWALK.md`](results/atlas/CROSSWALK.md) ([中文](results/atlas/CROSSWALK.zh.md)) maps `1,183` readings across `28` traditions and sciences (`338` agreements, `371` scoped, `325` divergences, `25` contrary readings).

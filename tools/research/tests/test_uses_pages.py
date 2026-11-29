@@ -787,7 +787,7 @@ class MethodAndGlossariesAtTheirStrength(unittest.TestCase):
             self.assertIn(phrase, zh)
         # AG-F: MAP says the ethics in the fronts' one line, dynamics first, and the hinge once with its standing; the
         # chain's scope and its reading in time are left to 07 §4 and §4.11
-        self.assertIn('No law in it evaluates: there is no should beyond becoming and no good and evil set over it; right and '
+        self.assertIn('No theorem of the account evaluates: there is no should beyond becoming and no good and evil set over it; right and '
                       'wrong form within it, in people and AI, and its ethics emerges from continuation', where)
         self.assertIn('self-concern, an order ranking above what it widens every widening that adds to its own continuation, '
                       'read as what lies within its reach', where)
