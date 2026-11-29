@@ -1142,7 +1142,7 @@ class RepositoryConfigTests(unittest.TestCase):
                 else:
                     source = site.site_text(name, source, rules)
                 body = site.Page(name, source, links, {}).html
-                for target in ('COMMONS.html', '_process/RESULT-WORKFLOW.html',
+                for target in ('COMMONS.html', '_process/RESULT-WORKFLOW.html#bringing-a-first-contribution',
                                f'https://github.com/{cfg["repository"]}/fork',
                                f'https://github.com/{cfg["repository"]}/compare'):
                     self.assertIn(f'href="{target}"', body, target)
