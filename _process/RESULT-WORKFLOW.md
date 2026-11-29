@@ -3,6 +3,10 @@
 
 Use this workflow to register a finding, connect it to earlier work and land it on the shared branch. The [repository layout](REPOSITORY-LAYOUT.md) shows where each part goes. See the [original request](../sources/15-codex-theory-conversations/2026-10-08-result-centered-repository.md) and [earlier workflow](history/2026-10-17-instructions/RESULT-WORKFLOW.md) for its history.
 
+## Bringing a first contribution
+
+On your fork, add a small example to the closest study note, or propose a correction to the page where you found the claim. In the [pull request](https://github.com/yongxu/theories/compare), link that page, say which assumption your case tests, and give a calculation, observation or source another reader can check. If the search finds no match, name the question in your own words. The maintainer who accepts the change can help choose its home, register the result and take it through the shared queue.
+
 ## Where the current claim lives
 
 Each migrated claim has one editable JSON record in [results/records](../theories/becoming/results/records). The [register](../RESULTS.md) and the record pages are generated reading views. A record states the claim, assumptions, interpretation, evidence, status, dependencies, boundaries, aliases and next substantive delta. Proofs stay in their modules and arguments in their chapters and studies; records point to them rather than copying them. A record registers a scoped claim, not a whole session or a broad theme.
