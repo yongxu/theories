@@ -10,8 +10,8 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-30T03:00:00+00:00",
   "statement": {
-    "en": "In a finite list closed under feeding whose members each consume a required condition beyond its starting stock, every member is fed from a feeding loop within the list; where no member gives back to the condition it consumes, every member is reached from a loop of two or more distinct formations.",
-    "zh": "在供给下闭合的有限列表中，若每个成员消耗所需条件超过其起始存量，则每个成员都由列表内的供给环供给；若没有成员回馈其所消耗的条件，则每个成员都由至少两个不同形成组成的环所达及。"
+    "en": "In a finite list closed under feeding whose members each consume a required, balanced condition beyond its starting stock, each is fed from a loop within the list; where none gives back to its consumed condition during its stretch, each is reached from a loop of two or more distinct formations.",
+    "zh": "在供给下闭合的有限列表中，若每个成员消耗一项所需且收支平衡的条件、超过其起始存量，则每个成员都由列表内的供给环供给；若没有成员在其区间内回馈其所消耗的条件，则每个成员都由至少两个不同形成组成的环所达及。"
   },
   "laws": [
     {

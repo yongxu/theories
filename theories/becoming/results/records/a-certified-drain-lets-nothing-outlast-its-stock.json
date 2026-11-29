@@ -10,8 +10,8 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-30T03:00:00+00:00",
   "statement": {
-    "en": "Where a kind's draw alone exceeds all giving on a condition while it meets its gate, as selected drawers' draw comes to, consumption on it cannot outlast the stock whoever gives, and every group needing it at the gate ends by a computed horizon.",
-    "zh": "若在条件满足门槛期间，某类的汲取单独就超过全部给予（受选择的汲取者之汲取终将如此），则该条件上的消耗不论谁给予都不能越过存量，凡在门槛上需要它的组都在可算出的时界前终结。"
+    "en": "Where a kind's draw alone exceeds all giving on a condition while it meets its gate, the stock left after n steps of positive uptake plus n is at most the stock at their start, whoever gives; from the drain's deadline on, every formation needing the condition at its gate is inactive.",
+    "zh": "若在条件满足门槛期间，某类的汲取单独就超过给予该条件的全部，则连续 n 步汲取为正后，剩余存量加 n 至多等于这段开始时的存量，不论谁给予；自耗尽的期限起，凡在门槛上需要该条件的形成都不活跃。"
   },
   "laws": [
     {
