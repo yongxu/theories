@@ -1,6 +1,6 @@
 # Row WD, round 2: what the next train does with this payload
 
-*AI-written, 30 November 2026. Branch `claude/wisdom-domains-round2-20261130`, cut from train TR-30N's tip and rebased onto main once that train lands.*
+*AI-written, 30 November 2026. Branch `claude/wisdom-domains-round2-20261130`, cut from train TR-30N's tip and rebased onto main after that train landed (main `8f84869897`).*
 
 **On the branch:**
 - Two modules extended in place: `Becoming.RuinAndTime` and `Becoming.PassingOn`. `PassingOn` now imports `Becoming.JudgingTogether`, which comes before it in `CORE`.
@@ -23,7 +23,7 @@
 - the ecology crosswalk entry on cultural evolution, which said "many handoffs are not stated".
 
 **Checked:**
-- per lane, one scratch build against main (`lanes/WD1b/scratch-build.json`, `lanes/WD6b/scratch-build.json`), and one joint build of the two with `JudgingTogether` ([`joint-scratch-build-2.json`](joint-scratch-build-2.json)): `unclean` empty, every axiom report empty, 87 theorems;
+- per lane, one scratch build against main (`lanes/WD1b/scratch-build.json`, `lanes/WD6b/scratch-build.json`), and one joint build of the two with `JudgingTogether` ([`joint-scratch-build-2.json`](joint-scratch-build-2.json)): `unclean` empty, every axiom report empty, 87 theorems; and after the rebase, one build of the two against the landed main, where `JudgingTogether` and the other five now live ([`joint-scratch-build-3.json`](joint-scratch-build-3.json)), equally clean;
 - the numeraire lane: one independent read, then telling fixes, comments only, with the code identical;
 - the generations lane: two independent reads, and a fix pass that proved the learner-level identity the first read found missing;
 - `research.py lint` on the two records: no findings. Its one error is a mirror file absent from this sparse worktree.
