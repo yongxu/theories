@@ -16,3 +16,11 @@ AI-written context. The preceding report assessed mathematical structure and uni
 > tell all other sessions about this
 
 AI-written context. The coordinator delivered the direction to the five other recent project chats and to the implementation and review workers. The project workboard carries the instruction across sessions.
+
+## Ren’s follow-up on independent model reviews
+
+In the project chat about Fable 5.2 and Gemini 4 Neon, Ren asked for a message to the coordinator:
+
+> so for the coordinator - when 9/10 passes, it shall not just be astra - they shall review too. this is the message for you to deliver
+
+AI-written context. The coordinator received the handoff on 29 November and assigned the same committed candidate and review questions to fresh Astra, Claude Fable 5.2 and Gemini 4 Neon sessions. Their findings and session IDs belong with the [review decisions](../../_process/reviews/2026-11-29/COORDINATION.md).
