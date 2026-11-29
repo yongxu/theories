@@ -1,0 +1,301 @@
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Tactic
+
+/-!
+# The two-state flow under coarsening (row SY, lane E, stage 4)
+
+The symmetric two-state chain `P λ = !![(1+λ)/2, (1-λ)/2; (1-λ)/2, (1+λ)/2]`. This file proves:
+
+* `P λ * P μ = P (λ * μ)` (`P_mul`), so `P λ ^ n = P (λ ^ n)` (`P_pow`) and reading every second
+  step (`coarsen M := M * M`) acts on the parameter as `λ ↦ λ ^ 2` (`coarsen_P`); `n`
+  coarsenings give `P (λ ^ (2 ^ n))` (`coarsen_iter`);
+* the chains of this form fixed by coarsening are exactly `λ = 0` and `λ = 1`
+  (`coarsen_fixed_iff`);
+* for `|λ| < 1`, `λ ^ (2 ^ n) → 0` (`param_tendsto_zero`);
+* the two rows of `P λ` differ by `|λ|` in total variation (`tv_P`), so after `n` coarsenings
+  the two starting states differ by `|λ| ^ (2 ^ n)` (`tv_coarsen_iter`), and that difference
+  tends to `0` exactly where `|λ| < 1` (`tv_tendsto_zero_iff`).
+
+For `|λ| ≤ 1` the matrix is stochastic (`P_nonneg`, `P_row_sum`; the bound is needed:
+`P_two_not_nonneg`).
+
+**Every two-state chain.** Every two-state matrix whose rows sum to one is
+`gen a b = !![1 - a, a; b, 1 - b]` (`eq_gen_of_rows`), with second eigenvalue `1 - a - b`, which
+multiplies under composition (`gen_mul`, `gen_mul_eig`). For all real `a b` (no sign condition):
+
+* `tv_coarsen_iter_gen`: after `n` coarsenings the two rows differ by `|1 - a - b| ^ (2 ^ n)` in
+  total variation (`tv_coarsen_iter_rows`: `|M 0 0 - M 1 0| ^ (2 ^ n)` for any `M` with rows
+  summing to one);
+* `tv_tendsto_zero_iff_gen`: this tends to `0` exactly where `|1 - a - b| < 1`;
+* `coarsen_fixed_iff_gen`: `gen a b` is fixed by coarsening exactly where it is the identity or
+  its two rows are equal (`a + b = 1`).
+
+The symmetric family is the case `a = b = (1 - λ) / 2` (`P_eq_gen`): `coarsen_fixed_iff`,
+`tv_coarsen_iter` and `tv_tendsto_zero_iff` are now calls of the general forms. Finite chains of
+more than two states are not covered (the merging of all rows needs one aperiodic closed class
+and a contraction coefficient, which are not in this tree).
+-/
+
+open Matrix Filter Topology
+
+namespace SymmetryLadderLaneE.TwoState
+
+/-- The symmetric two-state chain with parameter `l` (its second eigenvalue). -/
+noncomputable def P (l : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  !![(1 + l) / 2, (1 - l) / 2; (1 - l) / 2, (1 + l) / 2]
+
+/-- Each row of `P l` sums to one. -/
+theorem P_row_sum (l : ℝ) (i : Fin 2) : ∑ j, P l i j = 1 := by
+  fin_cases i <;> simp [P, Fin.sum_univ_two] <;> ring
+
+/-- For `|l| ≤ 1` every entry of `P l` is nonnegative. -/
+theorem P_nonneg {l : ℝ} (hl : |l| ≤ 1) (i j : Fin 2) : 0 ≤ P l i j := by
+  obtain ⟨h1, h2⟩ := abs_le.mp hl
+  fin_cases i <;> fin_cases j <;> simp [P] <;> linarith
+
+/-- **Composition multiplies the parameters:** `P l * P m = P (l * m)`. -/
+theorem P_mul (l m : ℝ) : P l * P m = P (l * m) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [P, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+
+/-- `P 1` is the identity. -/
+theorem P_one : P 1 = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [P]
+
+/-- `n` steps of `P l` are `P (l ^ n)`. -/
+theorem P_pow (l : ℝ) (n : ℕ) : P l ^ n = P (l ^ n) := by
+  induction n with
+  | zero => simp [P_one]
+  | succ n ih => rw [pow_succ, ih, P_mul, pow_succ]
+
+/-- `P` is injective in its parameter. -/
+theorem P_injective : Function.Injective P := by
+  intro l m h
+  have := congrFun (congrFun h 0) 0
+  simp [P] at this
+  exact this
+
+/-- Reading every second step. -/
+def coarsen (M : Matrix (Fin 2) (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ := M * M
+
+/-- **Coarsening squares the parameter.** -/
+theorem coarsen_P (l : ℝ) : coarsen (P l) = P (l ^ 2) := by
+  rw [coarsen, P_mul, sq]
+
+/-- `n` coarsenings give `P (l ^ (2 ^ n))`. -/
+theorem coarsen_iter (l : ℝ) (n : ℕ) : coarsen^[n] (P l) = P (l ^ (2 ^ n)) := by
+  induction n with
+  | zero => simp
+  | succ n ih => rw [Function.iterate_succ_apply', ih, coarsen_P, ← pow_mul, pow_succ]
+
+/-- The parameter map `l ↦ l ^ 2` has exactly the fixed points `0` and `1`. -/
+theorem sq_fixed_iff (l : ℝ) : l ^ 2 = l ↔ l = 0 ∨ l = 1 := by
+  constructor
+  · intro h
+    have : l * (l - 1) = 0 := by rw [mul_sub, ← sq, h]; ring
+    rcases mul_eq_zero.mp this with h0 | h1
+    · exact Or.inl h0
+    · exact Or.inr (by linarith)
+  · rintro (rfl | rfl) <;> norm_num
+
+
+/-- For `|l| < 1`, the parameter after `n` coarsenings tends to `0`. -/
+theorem param_tendsto_zero {l : ℝ} (hl : |l| < 1) :
+    Tendsto (fun n : ℕ => l ^ (2 ^ n)) atTop (𝓝 0) :=
+  (tendsto_pow_atTop_nhds_zero_of_abs_lt_one hl).comp
+    (tendsto_pow_atTop_atTop_of_one_lt one_lt_two)
+
+/-- Total variation distance between the two rows of a two-state matrix. -/
+noncomputable def tv (M : Matrix (Fin 2) (Fin 2) ℝ) : ℝ :=
+  (∑ j, |M 0 j - M 1 j|) / 2
+
+/-- **The two rows of `P l` differ by `|l|` in total variation.** -/
+theorem tv_P (l : ℝ) : tv (P l) = |l| := by
+  have h0 : (1 + l) / 2 - (1 - l) / 2 = l := by ring
+  have h1 : (1 - l) / 2 - (1 + l) / 2 = -l := by ring
+  have e : tv (P l) = (|(1 + l) / 2 - (1 - l) / 2| + |(1 - l) / 2 - (1 + l) / 2|) / 2 := by
+    simp [tv, P, Fin.sum_univ_two]
+  rw [e, h0, h1, abs_neg]
+  ring
+
+/-- `|x| ^ (2 ^ n) → 0` exactly where `|x| < 1`; for `|x| ≥ 1` it stays at least `1`. -/
+theorem abs_pow_two_pow_tendsto_zero_iff (x : ℝ) :
+    Tendsto (fun n : ℕ => |x| ^ (2 ^ n)) atTop (𝓝 0) ↔ |x| < 1 := by
+  constructor
+  · intro h
+    by_contra hl
+    replace hl := not_lt.mp hl
+    have hge : ∀ n : ℕ, 1 ≤ |x| ^ (2 ^ n) := fun n => one_le_pow₀ hl
+    have : (1 : ℝ) ≤ 0 := ge_of_tendsto h (Eventually.of_forall hge)
+    linarith
+  · intro hl
+    exact (tendsto_pow_atTop_nhds_zero_of_lt_one (abs_nonneg x) hl).comp
+      (tendsto_pow_atTop_atTop_of_one_lt one_lt_two)
+
+/-! ## Every two-state chain -/
+
+/-- The two-state matrix with rows summing to one that leaves state `0` with weight `a` and
+state `1` with weight `b`. It is stochastic exactly where `0 ≤ a ≤ 1` and `0 ≤ b ≤ 1`; nothing
+below needs that. -/
+noncomputable def gen (a b : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![1 - a, a; b, 1 - b]
+
+/-- Every two-state matrix whose rows sum to one is `gen (M 0 1) (M 1 0)`. -/
+theorem eq_gen_of_rows {M : Matrix (Fin 2) (Fin 2) ℝ} (h0 : M 0 0 + M 0 1 = 1)
+    (h1 : M 1 0 + M 1 1 = 1) : M = gen (M 0 1) (M 1 0) := by
+  ext i j
+  fin_cases i <;> fin_cases j
+  · show M 0 0 = 1 - M 0 1
+    linarith
+  · rfl
+  · rfl
+  · show M 1 1 = 1 - M 1 0
+    linarith
+
+/-- Composition stays in the family. -/
+theorem gen_mul (a b c d : ℝ) :
+    gen a b * gen c d = gen ((1 - a) * c + a * (1 - d)) (b * (1 - c) + (1 - b) * d) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [gen, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+
+/-- The second eigenvalue `1 - a - b` multiplies under composition. -/
+theorem gen_mul_eig (a b c d : ℝ) :
+    1 - ((1 - a) * c + a * (1 - d)) - (b * (1 - c) + (1 - b) * d) =
+      (1 - a - b) * (1 - c - d) := by
+  ring
+
+theorem gen_inj {a b c d : ℝ} : gen a b = gen c d ↔ a = c ∧ b = d := by
+  constructor
+  · intro h
+    exact ⟨by simpa [gen] using congrFun (congrFun h 0) 1,
+      by simpa [gen] using congrFun (congrFun h 1) 0⟩
+  · rintro ⟨rfl, rfl⟩
+    rfl
+
+theorem gen_eq_one_iff (a b : ℝ) : gen a b = 1 ↔ a = 0 ∧ b = 0 := by
+  constructor
+  · intro h
+    have h01 : gen a b 0 1 = (1 : Matrix (Fin 2) (Fin 2) ℝ) 0 1 := by rw [h]
+    have h10 : gen a b 1 0 = (1 : Matrix (Fin 2) (Fin 2) ℝ) 1 0 := by rw [h]
+    rw [Matrix.one_apply_ne (show (0 : Fin 2) ≠ 1 by decide)] at h01
+    rw [Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide)] at h10
+    exact ⟨h01, h10⟩
+  · rintro ⟨rfl, rfl⟩
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [gen]
+
+/-- **Fixed by coarsening exactly where the identity or of rank one.** For all real `a b`:
+`coarsen (gen a b) = gen a b` exactly where `gen a b = 1` or `a + b = 1` (the two rows equal). -/
+theorem coarsen_fixed_iff_gen (a b : ℝ) :
+    coarsen (gen a b) = gen a b ↔ gen a b = 1 ∨ a + b = 1 := by
+  rw [gen_eq_one_iff, coarsen, gen_mul, gen_inj]
+  constructor
+  · rintro ⟨ha, hb⟩
+    by_cases h : a + b = 1
+    · exact Or.inr h
+    · left
+      have hl : 1 - a - b ≠ 0 := fun h' => h (by linarith)
+      have ha' : a * (1 - a - b) = 0 := by linear_combination ha
+      have hb' : b * (1 - a - b) = 0 := by linear_combination hb
+      exact ⟨(mul_eq_zero.mp ha').resolve_right hl, (mul_eq_zero.mp hb').resolve_right hl⟩
+  · rintro (⟨rfl, rfl⟩ | h)
+    · constructor <;> ring
+    · constructor
+      · linear_combination (-a) * h
+      · linear_combination (-b) * h
+
+/-- `n` coarsenings of `gen a b` are `gen a' b'` with second eigenvalue `(1 - a - b) ^ (2 ^ n)`. -/
+theorem coarsen_iter_gen (a b : ℝ) (n : ℕ) :
+    ∃ a' b', coarsen^[n] (gen a b) = gen a' b' ∧ 1 - a' - b' = (1 - a - b) ^ (2 ^ n) := by
+  induction n with
+  | zero => exact ⟨a, b, rfl, by simp⟩
+  | succ n ih =>
+    obtain ⟨a', b', h, hl⟩ := ih
+    refine ⟨(1 - a') * a' + a' * (1 - b'), b' * (1 - a') + (1 - b') * b', ?_, ?_⟩
+    · rw [Function.iterate_succ_apply', h, coarsen, gen_mul]
+    · rw [gen_mul_eig, hl, ← pow_two, ← pow_mul, pow_succ]
+
+theorem tv_gen (a b : ℝ) : tv (gen a b) = |1 - a - b| := by
+  have e : tv (gen a b) = (|(1 - a) - b| + |a - (1 - b)|) / 2 := by
+    unfold tv
+    rw [Fin.sum_univ_two]
+    rfl
+  have h1 : a - (1 - b) = -(1 - a - b) := by ring
+  rw [e, h1, abs_neg]
+  ring
+
+/-- **After `n` coarsenings the two starting states differ by `|1 - a - b| ^ (2 ^ n)`**, for every
+two-state matrix `gen a b` (all real `a b`). -/
+theorem tv_coarsen_iter_gen (a b : ℝ) (n : ℕ) :
+    tv (coarsen^[n] (gen a b)) = |1 - a - b| ^ (2 ^ n) := by
+  obtain ⟨a', b', h, hl⟩ := coarsen_iter_gen a b n
+  rw [h, tv_gen, hl, abs_pow]
+
+/-- The same for any two-state matrix whose rows sum to one: the difference after `n`
+coarsenings is `|M 0 0 - M 1 0| ^ (2 ^ n)`. -/
+theorem tv_coarsen_iter_rows {M : Matrix (Fin 2) (Fin 2) ℝ} (h0 : M 0 0 + M 0 1 = 1)
+    (h1 : M 1 0 + M 1 1 = 1) (n : ℕ) : tv (coarsen^[n] M) = |M 0 0 - M 1 0| ^ (2 ^ n) := by
+  have e : M 0 0 - M 1 0 = 1 - M 0 1 - M 1 0 := by linarith
+  rw [e, ← tv_coarsen_iter_gen, ← eq_gen_of_rows h0 h1]
+
+/-- **The two starting states merge under repeated coarsening exactly where
+`|1 - a - b| < 1`.** -/
+theorem tv_tendsto_zero_iff_gen (a b : ℝ) :
+    Tendsto (fun n : ℕ => tv (coarsen^[n] (gen a b))) atTop (𝓝 0) ↔ |1 - a - b| < 1 := by
+  simp_rw [tv_coarsen_iter_gen]
+  exact abs_pow_two_pow_tendsto_zero_iff _
+
+/-! ## The symmetric family as a case -/
+
+/-- The symmetric chain is the two-state chain with `a = b = (1 - l) / 2` (uniform stationary
+distribution, second eigenvalue `l`). -/
+theorem P_eq_gen (l : ℝ) : P l = gen ((1 - l) / 2) ((1 - l) / 2) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [P, gen] <;> ring
+
+/-- **The chains of this form fixed by coarsening are exactly `P 0` and `P 1`.** The case
+`a = b` of `coarsen_fixed_iff_gen`. -/
+theorem coarsen_fixed_iff (l : ℝ) : coarsen (P l) = P l ↔ l = 0 ∨ l = 1 := by
+  rw [P_eq_gen, coarsen_fixed_iff_gen, gen_eq_one_iff]
+  constructor
+  · rintro (⟨h, -⟩ | h)
+    · right
+      linarith
+    · left
+      linarith
+  · rintro (h | h)
+    · right
+      rw [h]
+      norm_num
+    · left
+      rw [h]
+      norm_num
+
+/-- **After `n` coarsenings the two starting states differ by `|l| ^ (2 ^ n)`.** The case
+`a = b = (1 - l) / 2` of `tv_coarsen_iter_gen`. -/
+theorem tv_coarsen_iter (l : ℝ) (n : ℕ) : tv (coarsen^[n] (P l)) = |l| ^ (2 ^ n) := by
+  rw [P_eq_gen, tv_coarsen_iter_gen, show 1 - (1 - l) / 2 - (1 - l) / 2 = l by ring]
+
+/-- **The difference between the two starting states vanishes under repeated coarsening
+exactly where `|l| < 1`**; for `|l| ≥ 1` it stays at least `1`. The case
+`a = b = (1 - l) / 2` of `tv_tendsto_zero_iff_gen`. -/
+theorem tv_tendsto_zero_iff (l : ℝ) :
+    Tendsto (fun n : ℕ => tv (coarsen^[n] (P l))) atTop (𝓝 0) ↔ |l| < 1 := by
+  rw [P_eq_gen, tv_tendsto_zero_iff_gen, show 1 - (1 - l) / 2 - (1 - l) / 2 = l by ring]
+
+/-- **Wall for `|l| ≤ 1` in `P_nonneg`.** At `l = 2` an entry of `P l` is `-1/2`. -/
+theorem P_two_not_nonneg : P 2 0 1 < 0 := by
+  norm_num [P]
+
+end SymmetryLadderLaneE.TwoState
+
+#print axioms SymmetryLadderLaneE.TwoState.coarsen_fixed_iff_gen
+#print axioms SymmetryLadderLaneE.TwoState.tv_coarsen_iter_gen
+#print axioms SymmetryLadderLaneE.TwoState.tv_coarsen_iter_rows
+#print axioms SymmetryLadderLaneE.TwoState.tv_tendsto_zero_iff_gen
+#print axioms SymmetryLadderLaneE.TwoState.coarsen_fixed_iff
+#print axioms SymmetryLadderLaneE.TwoState.tv_coarsen_iter
+#print axioms SymmetryLadderLaneE.TwoState.tv_tendsto_zero_iff
+#print axioms SymmetryLadderLaneE.TwoState.P_two_not_nonneg

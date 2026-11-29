@@ -1,0 +1,294 @@
+import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Tactic
+
+/-!
+# Conserved readings of a finite Markov chain (row SY, stage 3)
+
+A finite state type `ι`, a transition matrix `P : ι → ι → ℝ` with nonnegative entries and rows
+summing to one, and the averaging `(P f) i = ∑ j, P i j * f j`. The square gap of a reading `f`
+at `i` is `gap P f i = ∑ j, P i j * (f j - f i) ^ 2`, the `P`-weighted squared change of `f`
+over one step from `i`.
+
+Proved:
+
+* `gap_eq`, `avg_sq_eq_add_gap`: for rows summing to one, `gap = P (f^2) - 2 f P f + f^2`, so at a
+  state `i` with `(P f) i = f i`, `(P (f^2)) i = (f i)^2 + gap P f i`;
+* `gap_eq_zero_iff_at`: for nonnegative entries, the gap at `i` is zero exactly where `f j = f i`
+  for every `j` with `P i j > 0`;
+* `conserved_and_square_iff_at` (state by state) and `conserved_and_square_iff` (at every state):
+  `f` and its square are both unchanged by the averaging exactly where `f` is constant along
+  every step the chain can take (`P i j > 0`);
+* `square_le_iff_const_along_at`, `square_le_iff_const_along`: for `P f = f` the square clause can
+  be weakened to "the square does not grow", `P (f^2) ≤ f^2`;
+* `const_along_iff_commute`: `f` is constant along every step exactly where the diagonal matrix of
+  `f` commutes with `P`;
+* `baezFong_thm3`: the diagonal of `f` commutes with `P` exactly where, for every distribution
+  `μ`, one step `μ ↦ μ P` keeps the expected values of `f` and of `f^2`.
+
+`baezFong_thm3` is Baez and Fong's Theorem 3 (J. C. Baez, B. Fong, "A Noether theorem for Markov
+processes", J. Math. Phys. 54, 013301 (2013); `review/LITERATURE.md` S2) at a finite state space:
+there it is stated for a stochastic operator on a σ-finite measure space. Here `P` is
+row-stochastic and acts on distributions from the right; their `U` is its transpose, and the
+commutation condition is the same.
+
+Wall: on three states, the chain resting at the two ends and leaving the middle for either end
+with probability one half has `f = (0, 1/2, 1)` with `P f = f`, and `f` is not constant along
+its steps; so `P f = f` alone does not give constancy along steps, and the square is needed. The
+walls for the other premises (the conjunct `P f = f`, nonnegative entries) are in
+`LocksAndSpread`, section 7.
+-/
+
+namespace SymmetryLadderD
+
+open Finset
+
+variable {ι : Type*} [Fintype ι]
+
+/-- The averaging of a reading by a transition matrix. -/
+def avg (P : ι → ι → ℝ) (f : ι → ℝ) (i : ι) : ℝ := ∑ j, P i j * f j
+
+/-- A transition matrix: nonnegative entries, rows summing to one. -/
+structure Stochastic (P : ι → ι → ℝ) : Prop where
+  nonneg : ∀ i j, 0 ≤ P i j
+  rows : ∀ i, ∑ j, P i j = 1
+
+/-! ## The square gap -/
+
+/-- The square gap of `f` at `i`: the `P`-weighted squared change of `f` over one step. -/
+def gap (P : ι → ι → ℝ) (f : ι → ℝ) (i : ι) : ℝ := ∑ j, P i j * (f j - f i) ^ 2
+
+/-- The square gap is by definition the sum of squares. -/
+theorem gap_def (P : ι → ι → ℝ) (f : ι → ℝ) (i : ι) :
+    gap P f i = ∑ j, P i j * (f j - f i) ^ 2 := rfl
+
+/-- The gap expanded, for rows summing to one: `gap = P (f^2) - 2 f P f + f^2`. -/
+theorem gap_eq {P : ι → ι → ℝ} (hrows : ∀ i, ∑ j, P i j = 1) (f : ι → ℝ) (i : ι) :
+    gap P f i = avg P (fun j => f j ^ 2) i - 2 * f i * avg P f i + f i ^ 2 := by
+  have e : gap P f i =
+      avg P (fun j => f j ^ 2) i - 2 * f i * avg P f i + f i ^ 2 * ∑ j, P i j := by
+    simp only [gap, avg, Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    ring
+  rw [e, hrows i, mul_one]
+
+/-- **At a state where `f` is kept on average, its square gains exactly the gap.** For rows
+summing to one and `(P f) i = f i`: `(P (f^2)) i = (f i)^2 + gap P f i`. -/
+theorem avg_sq_eq_add_gap {P : ι → ι → ℝ} (hrows : ∀ i, ∑ j, P i j = 1) {f : ι → ℝ} {i : ι}
+    (h1 : avg P f i = f i) : avg P (fun j => f j ^ 2) i = f i ^ 2 + gap P f i := by
+  rw [gap_eq hrows, h1]
+  ring
+
+/-- With nonnegative entries the gap is nonnegative. -/
+theorem gap_nonneg {P : ι → ι → ℝ} (hnn : ∀ i j, 0 ≤ P i j) (f : ι → ℝ) (i : ι) :
+    0 ≤ gap P f i :=
+  Finset.sum_nonneg fun j _ => mul_nonneg (hnn i j) (sq_nonneg _)
+
+/-- **The gap at `i` vanishes exactly where `f` is constant along the steps from `i`.** For a
+matrix with nonnegative entries: `gap P f i = 0` exactly where `f j = f i` for every `j` with
+`0 < P i j`. -/
+theorem gap_eq_zero_iff_at {P : ι → ι → ℝ} (hnn : ∀ i j, 0 ≤ P i j) (f : ι → ℝ) (i : ι) :
+    gap P f i = 0 ↔ ∀ j, 0 < P i j → f j = f i := by
+  constructor
+  · intro h j hij
+    have hall := (Finset.sum_eq_zero_iff_of_nonneg
+      (fun k _ => mul_nonneg (hnn i k) (sq_nonneg (f k - f i)))).mp h j (mem_univ j)
+    have hsq : (f j - f i) ^ 2 = 0 := by
+      rcases mul_eq_zero.mp hall with h' | h'
+      · exact absurd h' (ne_of_gt hij)
+      · exact h'
+    exact sub_eq_zero.mp (pow_eq_zero_iff (n := 2) (by norm_num) |>.mp hsq)
+  · intro hc
+    refine Finset.sum_eq_zero fun j _ => ?_
+    rcases (hnn i j).lt_or_eq with h | h
+    · rw [hc j h, sub_self]
+      ring
+    · rw [← h, zero_mul]
+
+/-- **Where `f` and its square are kept on average at `i`, the gap at `i` is zero.** Only rows
+summing to one are assumed. -/
+theorem gap_eq_zero {P : ι → ι → ℝ} (hrows : ∀ i, ∑ j, P i j = 1) {f : ι → ℝ} {i : ι}
+    (h1 : avg P f i = f i) (h2 : avg P (fun j => f j ^ 2) i = f i ^ 2) : gap P f i = 0 := by
+  have e := avg_sq_eq_add_gap hrows h1
+  rw [h2] at e
+  linarith
+
+/-- The earlier name of `gap_eq_zero`, with its earlier statement (the sum written out and the
+premise a transition matrix); a call of `gap_eq_zero`. -/
+theorem spread_eq_zero {P : ι → ι → ℝ} (hP : Stochastic P) {f : ι → ℝ} {i : ι}
+    (h1 : avg P f i = f i) (h2 : avg P (fun j => f j ^ 2) i = f i ^ 2) :
+    ∑ j, P i j * (f j - f i) ^ 2 = 0 :=
+  gap_eq_zero hP.rows h1 h2
+
+/-! ## Conserved with its square exactly where constant along steps -/
+
+/-- **State by state.** For a transition matrix `P`, a reading `f` and a state `i`:
+`(P f) i = f i` and `(P (f^2)) i = (f i)^2` exactly where `f j = f i` for every `j` with
+`P i j > 0`. Through the gap: `gap_eq_zero` and `gap_eq_zero_iff_at`. -/
+theorem conserved_and_square_iff_at {P : ι → ι → ℝ} (hP : Stochastic P) (f : ι → ℝ) (i : ι) :
+    (avg P f i = f i ∧ avg P (fun j => f j ^ 2) i = f i ^ 2) ↔
+      ∀ j, 0 < P i j → f j = f i := by
+  constructor
+  · rintro ⟨h1, h2⟩
+    exact (gap_eq_zero_iff_at hP.nonneg f i).mp (gap_eq_zero hP.rows h1 h2)
+  · intro hc
+    have h1 : avg P f i = f i := by
+      calc avg P f i = ∑ j, P i j * f i := by
+            refine Finset.sum_congr rfl fun j _ => ?_
+            rcases (hP.nonneg i j).lt_or_eq with h | h
+            · rw [hc j h]
+            · rw [← h, zero_mul, zero_mul]
+        _ = f i := by rw [← Finset.sum_mul, hP.rows i, one_mul]
+    refine ⟨h1, ?_⟩
+    rw [avg_sq_eq_add_gap hP.rows h1, (gap_eq_zero_iff_at hP.nonneg f i).mpr hc, add_zero]
+
+/-- **Conserved with its square exactly where constant along steps.** For a transition matrix
+`P` and a reading `f`: `P f = f` and `P (f^2) = f^2` exactly where `f j = f i` whenever
+`P i j > 0`. The state-by-state form `conserved_and_square_iff_at` at every state. With
+`const_along_iff_commute` this is `baezFong_thm3`, Baez and Fong's Theorem 3 at a finite state
+space (`review/LITERATURE.md` S2). -/
+theorem conserved_and_square_iff {P : ι → ι → ℝ} (hP : Stochastic P) (f : ι → ℝ) :
+    ((∀ i, avg P f i = f i) ∧ (∀ i, avg P (fun j => f j ^ 2) i = f i ^ 2)) ↔
+      ∀ i j, 0 < P i j → f j = f i :=
+  ⟨fun h i => (conserved_and_square_iff_at hP f i).mp ⟨h.1 i, h.2 i⟩,
+    fun hc => ⟨fun i => ((conserved_and_square_iff_at hP f i).mpr (hc i)).1,
+      fun i => ((conserved_and_square_iff_at hP f i).mpr (hc i)).2⟩⟩
+
+/-- **The square need only not grow, state by state.** For a transition matrix and a state `i`
+with `(P f) i = f i`: `(P (f^2)) i ≤ (f i)^2` exactly where `f j = f i` for every `j` with
+`P i j > 0`. (The square can only gain: `P (f^2) = f^2 + gap` and `gap ≥ 0`.) -/
+theorem square_le_iff_const_along_at {P : ι → ι → ℝ} (hP : Stochastic P) {f : ι → ℝ} {i : ι}
+    (h1 : avg P f i = f i) :
+    avg P (fun j => f j ^ 2) i ≤ f i ^ 2 ↔ ∀ j, 0 < P i j → f j = f i := by
+  rw [avg_sq_eq_add_gap hP.rows h1]
+  have hg := gap_nonneg hP.nonneg f i
+  constructor
+  · intro h
+    exact (gap_eq_zero_iff_at hP.nonneg f i).mp (by linarith)
+  · intro hc
+    have := (gap_eq_zero_iff_at hP.nonneg f i).mpr hc
+    linarith
+
+/-- **The square need only not grow.** For a transition matrix and `P f = f`:
+`P (f^2) ≤ f^2` at every state exactly where `f` is constant along every step. -/
+theorem square_le_iff_const_along {P : ι → ι → ℝ} (hP : Stochastic P) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) :
+    (∀ i, avg P (fun j => f j ^ 2) i ≤ f i ^ 2) ↔ ∀ i j, 0 < P i j → f j = f i :=
+  ⟨fun h i => (square_le_iff_const_along_at hP (hf i)).mp (h i),
+    fun hc i => (square_le_iff_const_along_at hP (hf i)).mpr (hc i)⟩
+
+/-! ## The commutation form, and Baez and Fong's Theorem 3 -/
+
+/-- **Constant along every step exactly where the diagonal commutes.** For a matrix with
+nonnegative entries and a reading `f`: `f j = f i` whenever `P i j > 0` exactly where
+`diag f * P = P * diag f`. (Entrywise, `(diag f * P - P * diag f) i j = (f i - f j) * P i j`.) -/
+theorem const_along_iff_commute [DecidableEq ι] {P : ι → ι → ℝ} (hnn : ∀ i j, 0 ≤ P i j)
+    (f : ι → ℝ) :
+    (∀ i j, 0 < P i j → f j = f i) ↔
+      Matrix.diagonal f * Matrix.of P = Matrix.of P * Matrix.diagonal f := by
+  constructor
+  · intro hc
+    ext i j
+    rw [Matrix.diagonal_mul, Matrix.mul_diagonal, Matrix.of_apply]
+    rcases (hnn i j).lt_or_eq with h | h
+    · rw [hc i j h, mul_comm]
+    · rw [← h, mul_zero, zero_mul]
+  · intro hcomm i j hij
+    have e := congrFun (congrFun hcomm i) j
+    rw [Matrix.diagonal_mul, Matrix.mul_diagonal, Matrix.of_apply] at e
+    have h : P i j * (f j - f i) = 0 := by linear_combination -1 * e
+    rcases mul_eq_zero.mp h with h | h
+    · exact absurd h (ne_of_gt hij)
+    · linarith
+
+/-- The expected value of `g` after one step from the distribution `μ` is the expected value of
+`P g` under `μ`: `∑ j, (μ P) j * g j = ∑ i, μ i * (P g) i`. -/
+theorem expect_step (P : ι → ι → ℝ) (μ g : ι → ℝ) :
+    ∑ j, (∑ i, μ i * P i j) * g j = ∑ i, μ i * avg P g i := by
+  simp only [avg, Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  ring
+
+/-- **Kept for every distribution exactly where kept on average.** One step `μ ↦ μ P` keeps the
+expected value of `g` for every distribution `μ` (nonnegative, summing to one) exactly where
+`P g = g`. -/
+theorem kept_for_all_iff [DecidableEq ι] (P : ι → ι → ℝ) (g : ι → ℝ) :
+    (∀ μ : ι → ℝ, (∀ i, 0 ≤ μ i) → ∑ i, μ i = 1 →
+        ∑ j, (∑ i, μ i * P i j) * g j = ∑ i, μ i * g i) ↔
+      ∀ i, avg P g i = g i := by
+  constructor
+  · intro h i
+    have hi := h (fun k => if k = i then 1 else 0)
+      (fun k => by dsimp only; split_ifs <;> norm_num) (by simp)
+    rw [expect_step] at hi
+    simpa using hi
+  · intro hg μ _ _
+    rw [expect_step]
+    exact Finset.sum_congr rfl fun i _ => by rw [hg i]
+
+/-- **Baez and Fong's Theorem 3 at a finite state space.** For a transition matrix `P` and a
+reading `f`: the diagonal matrix of `f` commutes with `P` exactly where, for every distribution
+`μ`, one step `μ ↦ μ P` keeps the expected value of `f` and of `f^2`. Source: J. C. Baez,
+B. Fong, "A Noether theorem for Markov processes", J. Math. Phys. 54, 013301 (2013), Theorem 3,
+stated there for a stochastic operator on a σ-finite measure space (`review/LITERATURE.md` S2).
+Proved from `const_along_iff_commute`, `conserved_and_square_iff` and `kept_for_all_iff`. -/
+theorem baezFong_thm3 [DecidableEq ι] {P : ι → ι → ℝ} (hP : Stochastic P) (f : ι → ℝ) :
+    Matrix.diagonal f * Matrix.of P = Matrix.of P * Matrix.diagonal f ↔
+      ∀ μ : ι → ℝ, (∀ i, 0 ≤ μ i) → ∑ i, μ i = 1 →
+        (∑ j, (∑ i, μ i * P i j) * f j = ∑ i, μ i * f i) ∧
+        (∑ j, (∑ i, μ i * P i j) * f j ^ 2 = ∑ i, μ i * f i ^ 2) := by
+  refine (const_along_iff_commute hP.nonneg f).symm.trans
+    ((conserved_and_square_iff hP f).symm.trans ?_)
+  constructor
+  · rintro ⟨h1, h2⟩ μ h0 hs
+    exact ⟨(kept_for_all_iff P f).mpr h1 μ h0 hs,
+      (kept_for_all_iff P (fun j => f j ^ 2)).mpr h2 μ h0 hs⟩
+  · intro h
+    exact ⟨(kept_for_all_iff P f).mp fun μ h0 hs => (h μ h0 hs).1,
+      (kept_for_all_iff P (fun j => f j ^ 2)).mp fun μ h0 hs => (h μ h0 hs).2⟩
+
+/-! ## The wall: a harmonic reading that is not constant along steps -/
+
+/-- Three states: the ends `0` and `2` rest; the middle `1` goes to either end with probability
+one half. -/
+noncomputable def gambler : Fin 3 → Fin 3 → ℝ :=
+  ![![1, 0, 0], ![1 / 2, 0, 1 / 2], ![0, 0, 1]]
+
+/-- The reading `(0, 1/2, 1)`. -/
+noncomputable def position : Fin 3 → ℝ := ![0, 1 / 2, 1]
+
+theorem gambler_stochastic : Stochastic gambler where
+  nonneg := by
+    intro i j
+    fin_cases i <;> fin_cases j <;> norm_num [gambler]
+  rows := by
+    intro i
+    fin_cases i <;> norm_num [gambler, Fin.sum_univ_succ]
+
+/-- **Wall.** In the three-state chain, `P f = f` for `f = (0, 1/2, 1)`; yet the step from the
+middle to `0` has positive probability and changes `f`; and accordingly `P (f^2) ≠ f^2` at the
+middle. -/
+theorem harmonic_not_constant_along_steps :
+    (∀ i, avg gambler position i = position i) ∧
+    ¬ (∀ i j, 0 < gambler i j → position j = position i) ∧
+    avg gambler (fun j => position j ^ 2) 1 ≠ position 1 ^ 2 := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro i
+    fin_cases i <;> norm_num [avg, gambler, position, Fin.sum_univ_succ]
+  · intro h
+    have := h 1 0 (by simp [gambler])
+    simp [position] at this
+  · simp [avg, gambler, position, Fin.sum_univ_three]
+    norm_num
+
+end SymmetryLadderD
+
+#print axioms SymmetryLadderD.gap_eq_zero_iff_at
+#print axioms SymmetryLadderD.gap_eq_zero
+#print axioms SymmetryLadderD.conserved_and_square_iff_at
+#print axioms SymmetryLadderD.conserved_and_square_iff
+#print axioms SymmetryLadderD.square_le_iff_const_along
+#print axioms SymmetryLadderD.const_along_iff_commute
+#print axioms SymmetryLadderD.baezFong_thm3

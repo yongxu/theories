@@ -1,0 +1,1254 @@
+import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Data.Fintype.Lattice
+import Mathlib.Topology.Order.MonotoneConvergence
+import Mathlib.Topology.Algebra.Ring.Real
+import Mathlib.Tactic
+import MarkovConserved
+import OpennessStorage
+
+/-!
+# Which lock, closed classes, and the summed gaps (row SY, fourth part, lane J; pushed by lane M)
+
+A finite state type `ι`, a transition matrix `P` (nonnegative entries, rows summing to one:
+`SymmetryLadderD.Stochastic`), the averaging `avg P f i = ∑ j, P i j * f j`, and a reading `f`
+conserved on average (`avg P f = f`). `gap` is `MarkovConserved`'s; `Reach`, `Absorbing`,
+`spread` and `avgPow` are those of `OpennessStorage` (`SymmetryLadderG`), imported, not copied.
+
+Proved:
+
+* The lock law on a set (`eq_zero_of_reach_set`, `eq_of_agree_reach_set`, now proved in
+  `OpennessStorage`; the names `SymmetryLadderJ.*` are kept as aliases): a reading conserved on
+  average is fixed by its values on any set every state reaches.
+* `const_on_closed_class`: on a closed class (every positive-probability step from it stays in it,
+  and each of its states reaches every other) a reading conserved on average is constant.
+* `spread_unique`: where every state reaches a state of a set `B` at which `f` is `m` or `M`, any
+  `U` with `P U = U - gap f` everywhere and `U = 0` on `B` is the spread `V = (M - f)(f - m)`.
+* Limits where every state reaches an absorbing state: (a) `mass_off_tendsto_zero`; (b)
+  `gaps_sum_tendsto_spread`, for `f` taking only `m` and `M` at the absorbing states; (c) the
+  absorption chances `absorbLimit`, `sum_conserved`.
+* **The summed gaps converge for every finite chain** (`gaps_sum_tendsto`): with no premise
+  beyond a transition matrix and `P f = f`, `∑ t < n, Pᵗ (gap f) → sup_n Pⁿ (f²) - f²`.
+* **Every finite chain reaches a recurrent state** (`exists_recurrent`); the states a recurrent
+  `c` reaches form a closed class (`reach_closedClass`); its entrance chance `classLimit P c` is
+  conserved on average, `1` on the class and `0` on every other recurrent state.
+* **The readings conserved on average are the assignments of a value to each closed class**
+  (`conserved_eq_sum_classes`, `sum_conserved_classes`, for any set of representatives
+  `ClassReps`, which exists by `classReps_exists`); the entrance chances sum to one
+  (`sum_classLimit_eq_one`).
+* **The summed gaps are the variance of the entered class's value** (`gaps_sum_tendsto_classes`):
+  `∑ t < n, Pᵗ (gap f) i → ∑_c classLimit c i * (f c - f i)²`, with no premise on the chain.
+* The absorbing cases: where every state reaches an absorbing state, the recurrent states are the
+  absorbing ones and `classLimit = absorbLimit`, so `conserved_eq_sum` (the earlier statement) is
+  now a call of `conserved_eq_sum_classes`; `sum_absorbLimit_eq_one`; and
+  `gaps_sum_tendsto_absorbed`, the variance of the absorbed value, with no condition on the
+  values at the absorbing states.
+
+Walls (section 7), one for each premise that had none: the conjunct `P f = f` of
+`conserved_and_square_iff`; nonnegative entries in `conserved_and_square_iff`,
+`gap_zero_iff_const_along`, `gap_absorbing` and in the lock law (`eq_zero_of_absorbing`,
+`succ_eq_of_max`); the bounds in `telescope_le`; reachability of a nonempty set in
+`eq_zero_of_reach_set` and `spread_unique`; `closed` and `connected` in `const_on_closed_class`;
+the absorbing premise of `absorbedBy_mono` and `tendsto_absorbLimit`; and the two-valued premise
+of `gaps_sum_tendsto_spread` (three absorbing ends `0, 1/2, 1`: the summed gaps tend to `1/6`,
+not to `V = 1/4`).
+
+Method of the limits: a reading `g` with `P g ≤ g` (or `g ≤ P g`) has `Pⁿ g` monotone and bounded,
+so it converges (`tendsto_of_super`, `tendsto_of_sub`); its limit is conserved on average
+(`limit_conserved`). No contraction rate is proved, and no path measure is formalised.
+
+Literature (`review/LITERATURE.md`): that the harmonic functions of a finite chain are the
+assignments of a value to each closed class, with the entrance probabilities as basis, and that
+their dimension is the number of closed classes, is known (Kemeny and Snell, *Finite Markov
+Chains*, as stated in the secondary pages cited at S11 and S13; the book was not opened);
+uniqueness for the Dirichlet problem, as stated in the lecture notes cited at S12; that the summed
+gaps are the expected bracket of the martingale `f(Xₙ)`, so that their limit is the variance of
+the final value, is Doob's decomposition, as stated in the lecture notes cited at S10. Here all of
+these are stated without a path measure, as matrix powers.
+-/
+
+namespace SymmetryLadderJ
+
+open Finset Filter Topology
+open SymmetryLadderD (avg Stochastic gap)
+open SymmetryLadderG (spread avgPow Reach Absorbing avg_sub avgPow_sub avgPow_nonneg
+  avg_nonneg avg_spread telescope spread_eq_zero_of_end swap2)
+
+variable {ι : Type*} [Fintype ι]
+
+/-! ## 1. Which lock: reaching a set is enough
+
+The laws `succ_eq_of_local_max`, `le_zero_of_reach_set`, `eq_zero_of_reach_set`,
+`eq_of_agree_reach_set` and `absorbing_off` are proved in `OpennessStorage`; their full names
+`SymmetryLadderJ.*` are kept as aliases of `SymmetryLadderG.*`. -/
+export SymmetryLadderG (succ_eq_of_local_max le_zero_of_reach_set eq_zero_of_reach_set
+  eq_of_agree_reach_set absorbing_off)
+
+/-- **`OpennessStorage`'s lock law as a case.** The statement of
+`SymmetryLadderG.eq_zero_of_absorbing`, which is itself now the call of `eq_zero_of_reach_set` at
+the set of absorbing states; kept as a name, a call of it. -/
+theorem eq_zero_of_absorbing_as_case {P : ι → ι → ℝ} (hP : Stochastic P)
+    (hreach : ∀ i, ∃ a, Absorbing P a ∧ Reach P i a) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) (h0 : ∀ a, Absorbing P a → f a = 0) (i : ι) : f i = 0 :=
+  SymmetryLadderG.eq_zero_of_absorbing hP hreach hf h0 i
+
+/-- In the two-state swap every state reaches the state `0` (and neither is absorbing,
+`SymmetryLadderG.swap_wall`). -/
+theorem swap_reach : ∀ i : Fin 2, ∃ a, a = 0 ∧ Reach swap2 i a := by
+  intro i
+  refine ⟨0, rfl, ?_⟩
+  fin_cases i
+  · exact Reach.refl 0
+  · exact Reach.step (by norm_num [swap2]) (Reach.refl 0)
+
+/-- **Witness that the absorbing premise was not needed.** On the two-state swap, which has no
+absorbing state, a reading conserved on average that vanishes at `0` vanishes everywhere. -/
+theorem swap_reach_case {f : Fin 2 → ℝ} (hf : ∀ i, avg swap2 f i = f i)
+    (h0 : f 0 = 0) (i : Fin 2) : f i = 0 :=
+  eq_zero_of_reach_set SymmetryLadderG.swap_wall.1 (fun a => a = 0) swap_reach hf
+    (fun _ ha => ha ▸ h0) i
+
+/-! ## 2. Closed classes -/
+
+/-- `C` is a closed class of `P`: every positive-probability step from a state of `C` stays in
+`C`, and every state of `C` reaches every state of `C` by such steps. -/
+structure ClosedClass (P : ι → ι → ℝ) (C : ι → Prop) : Prop where
+  closed : ∀ i j, C i → 0 < P i j → C j
+  connected : ∀ i j, C i → C j → Reach P i j
+
+/-- A maximum over a set closed under positive-probability steps, of a reading conserved on
+average, passes along every chain of such steps from it. -/
+theorem reach_eq_of_class_max {P : ι → ι → ℝ} (hP : Stochastic P) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) {C : ι → Prop} (hC : ∀ i j, C i → 0 < P i j → C j)
+    {i k : ι} (h : Reach P i k) : C i → (∀ l, C l → f l ≤ f i) → f k = f i := by
+  induction h with
+  | refl => intro _ _; rfl
+  | @step i j k hij _ ih =>
+    intro hCi hmax
+    have e : f j = f i := succ_eq_of_local_max hP hf (fun l hl => hmax l (hC i l hCi hl)) hij
+    have hCj := hC i j hCi hij
+    rw [ih hCj (fun l hl => by rw [e]; exact hmax l hl), e]
+
+/-- **Constant on each closed class.** A reading conserved on average takes one value on each
+closed class. -/
+theorem const_on_closed_class {P : ι → ι → ℝ} (hP : Stochastic P) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) {C : ι → Prop} (hC : ClosedClass P C) {i j : ι} (hi : C i)
+    (hj : C j) : f i = f j := by
+  classical
+  obtain ⟨i0, hi0, hmax⟩ := Finset.exists_max_image (univ.filter C) f ⟨i, by simp [hi]⟩
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi0 hmax
+  rw [reach_eq_of_class_max hP hf hC.closed (hC.connected i0 i hi0 hi) hi0 hmax,
+    reach_eq_of_class_max hP hf hC.closed (hC.connected i0 j hi0 hj) hi0 hmax]
+
+/-- Witness: the two states of the swap form a closed class. -/
+theorem swap_closedClass : ClosedClass swap2 (fun _ => True) := by
+  refine ⟨fun _ _ _ _ => trivial, fun i j _ _ => ?_⟩
+  fin_cases i <;> fin_cases j
+  · exact Reach.refl 0
+  · exact Reach.step (by norm_num [swap2]) (Reach.refl 1)
+  · exact Reach.step (by norm_num [swap2]) (Reach.refl 0)
+  · exact Reach.refl 1
+
+/-! ## 3. The spread is fixed by the gaps, with no limit -/
+
+/-- **The spread is the only solution.** For a transition matrix, `f` conserved on average,
+constants `m M`, and a set `B` that every state reaches, with `f` equal to `m` or `M` on `B`: any
+`U` with `P U = U - gap f` at every state and `U = 0` on `B` is the spread `(M - f)(f - m)`. The
+states of `B` need not be absorbing. -/
+theorem spread_unique {P : ι → ι → ℝ} (hP : Stochastic P) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) (m M : ℝ) (B : ι → Prop) (hB : ∀ b, B b → f b = m ∨ f b = M)
+    (hreach : ∀ i, ∃ b, B b ∧ Reach P i b) {U : ι → ℝ}
+    (hU : ∀ i, avg P U i = U i - gap P f i) (hU0 : ∀ b, B b → U b = 0) (i : ι) :
+    U i = spread m M f i := by
+  have hd : ∀ j, avg P (fun k => U k - spread m M f k) j = U j - spread m M f j := by
+    intro j
+    rw [avg_sub, hU j, avg_spread hP.rows hf m M j]
+    ring
+  exact sub_eq_zero.mp (eq_zero_of_reach_set hP B hreach hd
+    (fun b hb => by rw [hU0 b hb, spread_eq_zero_of_end (hB b hb), sub_zero]) i)
+
+/-- The brief's form of `spread_unique`: the states of `B` are absorbing as well. (The absorbing
+half of `hB` is not used.) -/
+theorem spread_unique_absorbing {P : ι → ι → ℝ} (hP : Stochastic P) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) (m M : ℝ) (B : ι → Prop)
+    (hB : ∀ b, B b → Absorbing P b ∧ (f b = m ∨ f b = M))
+    (hreach : ∀ i, ∃ b, B b ∧ Reach P i b) {U : ι → ℝ}
+    (hU : ∀ i, avg P U i = U i - gap P f i) (hU0 : ∀ b, B b → U b = 0) (i : ι) :
+    U i = spread m M f i :=
+  spread_unique hP hf m M B (fun b hb => (hB b hb).2) hreach hU hU0 i
+
+/-! ## 4. Limits -/
+
+theorem avgPow_succ (P : ι → ι → ℝ) (n : ℕ) (g : ι → ℝ) :
+    avgPow P (n + 1) g = avg P (avgPow P n g) :=
+  Function.iterate_succ_apply' (avg P) n g
+
+theorem avgPow_succ' (P : ι → ι → ℝ) (n : ℕ) (g : ι → ℝ) :
+    avgPow P (n + 1) g = avgPow P n (avg P g) :=
+  Function.iterate_succ_apply (avg P) n g
+
+/-- The averaging leaves every reading unchanged at an absorbing state. -/
+theorem avg_absorbing {P : ι → ι → ℝ} (hP : Stochastic P) {a : ι} (ha : Absorbing P a)
+    (g : ι → ℝ) : avg P g a = g a := by
+  unfold avg
+  rw [Finset.sum_eq_single a (fun j _ hj => by rw [absorbing_off hP ha hj, zero_mul])
+    (fun h => absurd (mem_univ a) h), show P a a = 1 from ha, one_mul]
+
+theorem avgPow_absorbing {P : ι → ι → ℝ} (hP : Stochastic P) {a : ι} (ha : Absorbing P a)
+    (n : ℕ) (g : ι → ℝ) : avgPow P n g a = g a := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [avgPow_succ, avg_absorbing hP ha, ih]
+
+theorem avg_ge {P : ι → ι → ℝ} (hP : Stochastic P) {c : ℝ} {g : ι → ℝ} (hg : ∀ j, c ≤ g j)
+    (i : ι) : c ≤ avg P g i := by
+  have h := avg_nonneg hP (g := fun j => g j - c) (fun j => sub_nonneg.mpr (hg j)) i
+  have e : avg P (fun j => g j - c) i = avg P g i - c := by
+    simp only [avg, mul_sub]
+    rw [Finset.sum_sub_distrib, ← Finset.sum_mul, hP.rows i, one_mul]
+  linarith
+
+theorem avg_le {P : ι → ι → ℝ} (hP : Stochastic P) {c : ℝ} {g : ι → ℝ} (hg : ∀ j, g j ≤ c)
+    (i : ι) : avg P g i ≤ c := by
+  have h := avg_nonneg hP (g := fun j => c - g j) (fun j => sub_nonneg.mpr (hg j)) i
+  have e : avg P (fun j => c - g j) i = c - avg P g i := by
+    simp only [avg, mul_sub]
+    rw [Finset.sum_sub_distrib, ← Finset.sum_mul, hP.rows i, one_mul]
+  linarith
+
+theorem avgPow_ge {P : ι → ι → ℝ} (hP : Stochastic P) (n : ℕ) {c : ℝ} {g : ι → ℝ}
+    (hg : ∀ j, c ≤ g j) : ∀ i, c ≤ avgPow P n g i := by
+  induction n with
+  | zero => exact hg
+  | succ n ih => intro i; rw [avgPow_succ]; exact avg_ge hP ih i
+
+theorem avgPow_le {P : ι → ι → ℝ} (hP : Stochastic P) (n : ℕ) {c : ℝ} {g : ι → ℝ}
+    (hg : ∀ j, g j ≤ c) : ∀ i, avgPow P n g i ≤ c := by
+  induction n with
+  | zero => exact hg
+  | succ n ih => intro i; rw [avgPow_succ]; exact avg_le hP ih i
+
+/-- Where `P g ≤ g`, the sequence `Pⁿ g` is nonincreasing at every state. -/
+theorem avgPow_antitone {P : ι → ι → ℝ} (hP : Stochastic P) {g : ι → ℝ}
+    (hg : ∀ i, avg P g i ≤ g i) (i : ι) : Antitone (fun n => avgPow P n g i) := by
+  refine antitone_nat_of_succ_le fun n => ?_
+  show avgPow P (n + 1) g i ≤ avgPow P n g i
+  have hn := avgPow_nonneg hP n (g := fun j => g j - avg P g j) (fun j => sub_nonneg.mpr (hg j)) i
+  have e : avgPow P n (fun j => g j - avg P g j) i = avgPow P n g i - avgPow P n (avg P g) i :=
+    congrFun (avgPow_sub P n g (avg P g)) i
+  rw [avgPow_succ']
+  linarith
+
+/-- Where `g ≤ P g`, the sequence `Pⁿ g` is nondecreasing at every state. -/
+theorem avgPow_monotone {P : ι → ι → ℝ} (hP : Stochastic P) {g : ι → ℝ}
+    (hg : ∀ i, g i ≤ avg P g i) (i : ι) : Monotone (fun n => avgPow P n g i) := by
+  refine monotone_nat_of_le_succ fun n => ?_
+  show avgPow P n g i ≤ avgPow P (n + 1) g i
+  have hn := avgPow_nonneg hP n (g := fun j => avg P g j - g j) (fun j => sub_nonneg.mpr (hg j)) i
+  have e : avgPow P n (fun j => avg P g j - g j) i = avgPow P n (avg P g) i - avgPow P n g i :=
+    congrFun (avgPow_sub P n (avg P g) g) i
+  rw [avgPow_succ']
+  linarith
+
+/-- **A limit of `Pⁿ g` is conserved on average.** If `Pⁿ g` tends to `L` at every state, then
+`P L = L`. (Only the finite sum is used; no premise on `P`.) -/
+theorem limit_conserved {P : ι → ι → ℝ} {g L : ι → ℝ}
+    (hL : ∀ i, Tendsto (fun n => avgPow P n g i) atTop (𝓝 (L i))) (i : ι) :
+    avg P L i = L i := by
+  have h1 : Tendsto (fun n => avgPow P (n + 1) g i) atTop (𝓝 (L i)) :=
+    (hL i).comp (tendsto_add_atTop_nat 1)
+  have h2 : Tendsto (fun n => avgPow P (n + 1) g i) atTop (𝓝 (avg P L i)) := by
+    simp only [avgPow_succ, avg]
+    exact tendsto_finsetSum _ fun j _ => (hL j).const_mul (P i j)
+  exact tendsto_nhds_unique h2 h1
+
+/-- Where `P g ≤ g`, `Pⁿ g` converges at every state (to its infimum over `n`). -/
+theorem tendsto_of_super {P : ι → ι → ℝ} (hP : Stochastic P) {g : ι → ℝ}
+    (hg : ∀ i, avg P g i ≤ g i) (i : ι) :
+    Tendsto (fun n => avgPow P n g i) atTop (𝓝 (⨅ n, avgPow P n g i)) := by
+  apply tendsto_atTop_ciInf (avgPow_antitone hP hg i)
+  haveI : Nonempty ι := ⟨i⟩
+  obtain ⟨j0, hj0⟩ := Finite.exists_min g
+  exact ⟨g j0, by rintro _ ⟨n, rfl⟩; exact avgPow_ge hP n hj0 i⟩
+
+/-- Where `g ≤ P g`, `Pⁿ g` converges at every state (to its supremum over `n`). -/
+theorem tendsto_of_sub {P : ι → ι → ℝ} (hP : Stochastic P) {g : ι → ℝ}
+    (hg : ∀ i, g i ≤ avg P g i) (i : ι) :
+    Tendsto (fun n => avgPow P n g i) atTop (𝓝 (⨆ n, avgPow P n g i)) := by
+  apply tendsto_atTop_ciSup (avgPow_monotone hP hg i)
+  haveI : Nonempty ι := ⟨i⟩
+  obtain ⟨j0, hj0⟩ := Finite.exists_max g
+  exact ⟨g j0, by rintro _ ⟨n, rfl⟩; exact avgPow_le hP n hj0 i⟩
+
+/-- **A reading with `P g ≤ g` that is zero at the absorbing states spends itself.** Where every
+state reaches an absorbing state, `Pⁿ g → 0` at every state. The limit is conserved on average
+and zero at the absorbing states, so it is zero by the lock law. -/
+theorem tendsto_zero_of_super {P : ι → ι → ℝ} (hP : Stochastic P)
+    (hreach : ∀ i, ∃ a, Absorbing P a ∧ Reach P i a) {g : ι → ℝ}
+    (hg : ∀ i, avg P g i ≤ g i) (h0 : ∀ a, Absorbing P a → g a = 0) (i : ι) :
+    Tendsto (fun n => avgPow P n g i) atTop (𝓝 0) := by
+  have hL : ∀ j, Tendsto (fun n => avgPow P n g j) atTop (𝓝 (⨅ n, avgPow P n g j)) :=
+    tendsto_of_super hP hg
+  have hc := limit_conserved (L := fun j => ⨅ n, avgPow P n g j) hL
+  have hLa : ∀ a, Absorbing P a → (⨅ n, avgPow P n g a) = 0 := by
+    intro a ha
+    have : Tendsto (fun n => avgPow P n g a) atTop (𝓝 0) := by
+      simp only [avgPow_absorbing hP ha, h0 a ha]
+      exact tendsto_const_nhds
+    exact tendsto_nhds_unique (hL a) this
+  have h : (⨅ n, avgPow P n g i) = 0 :=
+    eq_zero_of_absorbing_as_case (f := fun j => ⨅ n, avgPow P n g j) hP hreach hc hLa i
+  rw [← h]
+  exact hL i
+
+/-! ### (a) The mass off the absorbing states tends to zero -/
+
+open Classical in
+/-- The reading that is `0` at the absorbing states and `1` elsewhere. `Pⁿ` of it at `i` is the
+chance of being off the absorbing states after `n` steps from `i`. -/
+noncomputable def offAbsorbing (P : ι → ι → ℝ) (j : ι) : ℝ := if Absorbing P j then 0 else 1
+
+/-- **(a)** Where every state reaches an absorbing state, the chance of being off the absorbing
+states after `n` steps tends to zero, from every state. -/
+theorem mass_off_tendsto_zero {P : ι → ι → ℝ} (hP : Stochastic P)
+    (hreach : ∀ i, ∃ a, Absorbing P a ∧ Reach P i a) (i : ι) :
+    Tendsto (fun n => avgPow P n (offAbsorbing P) i) atTop (𝓝 0) := by
+  refine tendsto_zero_of_super hP hreach (fun j => ?_) (fun a ha => by simp [offAbsorbing, ha]) i
+  by_cases ha : Absorbing P j
+  · exact (avg_absorbing hP ha _).le
+  · rw [show offAbsorbing P j = 1 by simp [offAbsorbing, ha]]
+    exact avg_le hP (fun k => by unfold offAbsorbing; split_ifs <;> norm_num) j
+
+/-! ### (b) The spread is the total of the future gaps, for two-valued ends -/
+
+/-- With nonnegative entries the gap is nonnegative: a call of `SymmetryLadderD.gap_nonneg`. -/
+theorem gap_nonneg {P : ι → ι → ℝ} (hP : Stochastic P) (f : ι → ℝ) (i : ι) : 0 ≤ gap P f i :=
+  SymmetryLadderD.gap_nonneg hP.nonneg f i
+
+/-- **(b), first half.** Where every state reaches an absorbing state, for `f` conserved on
+average and taking only the values `m`, `M` at the absorbing states: `Pⁿ V → 0` at every state,
+`V = (M - f)(f - m)`. -/
+theorem avgPow_spread_tendsto_zero {P : ι → ι → ℝ} (hP : Stochastic P)
+    (hreach : ∀ i, ∃ a, Absorbing P a ∧ Reach P i a) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) {m M : ℝ} (htwo : ∀ a, Absorbing P a → f a = m ∨ f a = M)
+    (i : ι) : Tendsto (fun n => avgPow P n (spread m M f) i) atTop (𝓝 0) :=
+  tendsto_zero_of_super hP hreach
+    (fun j => by rw [avg_spread hP.rows hf m M j]; linarith [gap_nonneg hP f j])
+    (fun a ha => spread_eq_zero_of_end (htwo a ha)) i
+
+/-- **(b) The spread is the total of all future gaps.** Under the premises of
+`avgPow_spread_tendsto_zero`: `∑ t < n, (Pᵗ gap f) i → V i` at every state. The premise `htwo`
+is needed: `three_ends_wall`. Without it, and without `hreach`, see `gaps_sum_tendsto` and
+`gaps_sum_tendsto_classes`. -/
+theorem gaps_sum_tendsto_spread {P : ι → ι → ℝ} (hP : Stochastic P)
+    (hreach : ∀ i, ∃ a, Absorbing P a ∧ Reach P i a) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) {m M : ℝ} (htwo : ∀ a, Absorbing P a → f a = m ∨ f a = M)
+    (i : ι) :
+    Tendsto (fun n => ∑ t ∈ range n, avgPow P t (gap P f) i) atTop (𝓝 (spread m M f i)) := by
+  have h := (avgPow_spread_tendsto_zero hP hreach hf htwo i).const_sub (spread m M f i)
+  rw [sub_zero] at h
+  exact Tendsto.congr (fun n => (telescope hP.rows hf m M n i).symm) h
+
+/-! ### (c) Absorption chances -/
+
+open Classical in
+/-- The reading that is `1` at `a` and `0` elsewhere. -/
+noncomputable def indic (a : ι) (j : ι) : ℝ := if j = a then 1 else 0
+
+/-- For an absorbing `a`, the limit of the chance `(Pⁿ 1_{a}) i` of being at `a` after `n` steps
+(`tendsto_absorbLimit`). It is defined as the supremum over `n`; for a non-absorbing `a` the
+sequence need not converge (`swap_alternation_wall`). -/
+noncomputable def absorbLimit (P : ι → ι → ℝ) (a : ι) (i : ι) : ℝ :=
+  ⨆ n, avgPow P n (indic a) i
+
+omit [Fintype ι] in
+theorem indic_nonneg (a j : ι) : 0 ≤ (indic a j : ℝ) := by
+  unfold indic; split_ifs <;> norm_num
+
+omit [Fintype ι] in
+theorem indic_le_one (a j : ι) : (indic a j : ℝ) ≤ 1 := by
+  unfold indic; split_ifs <;> norm_num
+
+theorem indic_sub {P : ι → ι → ℝ} (hP : Stochastic P) {a : ι} (ha : Absorbing P a) (i : ι) :
+    indic a i ≤ avg P (indic a) i := by
+  by_cases h : i = a
+  · subst h
+    exact (avg_absorbing hP ha _).ge
+  · rw [show indic a i = 0 by simp [indic, h]]
+    exact avg_nonneg hP (indic_nonneg a) i
+
+/-- **(c)** For an absorbing `a`, the chance `(Pⁿ 1_{a}) i` of being at `a` after `n` steps (for
+absorbing `a`: of having been absorbed at `a` by step `n`) is nondecreasing in `n`. The absorbing
+premise is needed: `swap_alternation_wall`. -/
+theorem absorbedBy_mono {P : ι → ι → ℝ} (hP : Stochastic P) {a : ι} (ha : Absorbing P a)
+    (i : ι) : Monotone (fun n => avgPow P n (indic a) i) :=
+  avgPow_monotone hP (indic_sub hP ha) i
+
+theorem absorbedBy_nonneg {P : ι → ι → ℝ} (hP : Stochastic P) (a : ι) (n : ℕ) (i : ι) :
+    0 ≤ avgPow P n (indic a) i :=
+  avgPow_ge hP n (indic_nonneg a) i
+
+theorem absorbedBy_le_one {P : ι → ι → ℝ} (hP : Stochastic P) (a : ι) (n : ℕ) (i : ι) :
+    avgPow P n (indic a) i ≤ 1 :=
+  avgPow_le hP n (indic_le_one a) i
+
+theorem tendsto_absorbLimit {P : ι → ι → ℝ} (hP : Stochastic P) {a : ι} (ha : Absorbing P a)
+    (i : ι) : Tendsto (fun n => avgPow P n (indic a) i) atTop (𝓝 (absorbLimit P a i)) :=
+  tendsto_of_sub hP (indic_sub hP ha) i
+
+/-- **(c)** The limiting absorption chance at an absorbing `a` is conserved on average. -/
+theorem absorbLimit_conserved {P : ι → ι → ℝ} (hP : Stochastic P) {a : ι}
+    (ha : Absorbing P a) (i : ι) : avg P (absorbLimit P a) i = absorbLimit P a i :=
+  limit_conserved (tendsto_absorbLimit hP ha) i
+
+/-- **(c)** It is one at `a`. -/
+theorem absorbLimit_self {P : ι → ι → ℝ} (hP : Stochastic P) {a : ι} (ha : Absorbing P a) :
+    absorbLimit P a a = 1 := by
+  simp only [absorbLimit, avgPow_absorbing hP ha]
+  simp [indic]
+
+/-- **(c)** It is zero at every absorbing state other than `a`. -/
+theorem absorbLimit_other {P : ι → ι → ℝ} (hP : Stochastic P) (a : ι) {b : ι}
+    (hb : Absorbing P b) (hba : b ≠ a) : absorbLimit P a b = 0 := by
+  simp only [absorbLimit, avgPow_absorbing hP hb]
+  simp [indic, hba]
+
+open Classical in
+/-- **Every assignment to the absorbing states gives a reading conserved on average.** For any
+`v`, the sum `w = ∑ₐ v a * absorbLimit a` over the absorbing states `a` is conserved on average
+and equals `v b` at every absorbing state `b`. -/
+theorem sum_conserved {P : ι → ι → ℝ} (hP : Stochastic P) (v : ι → ℝ) :
+    (∀ i, avg P (fun j => ∑ a ∈ univ.filter (Absorbing P), v a * absorbLimit P a j) i =
+        ∑ a ∈ univ.filter (Absorbing P), v a * absorbLimit P a i) ∧
+    (∀ b, Absorbing P b → ∑ a ∈ univ.filter (Absorbing P), v a * absorbLimit P a b = v b) := by
+  constructor
+  · intro i
+    simp only [avg, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun a ha => ?_
+    have ha' : Absorbing P a := (Finset.mem_filter.mp ha).2
+    have hc := absorbLimit_conserved hP ha' i
+    unfold avg at hc
+    rw [← hc, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j _ => by ring
+  · intro b hb
+    rw [Finset.sum_eq_single_of_mem b (by simp [hb])
+      (fun a _ hab => by rw [absorbLimit_other hP a hb (Ne.symm hab), mul_zero]),
+      absorbLimit_self hP hb, mul_one]
+
+/-! ## 5. The summed gaps converge for every finite chain -/
+
+theorem avg_add (P : ι → ι → ℝ) (g h : ι → ℝ) (i : ι) :
+    avg P (fun j => g j + h j) i = avg P g i + avg P h i := by
+  simp only [avg, mul_add, Finset.sum_add_distrib]
+
+/-- `Pⁿ` is additive. -/
+theorem avgPow_add (P : ι → ι → ℝ) (n : ℕ) (g h : ι → ℝ) :
+    avgPow P n (fun j => g j + h j) = fun i => avgPow P n g i + avgPow P n h i := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [avgPow, Function.iterate_succ_apply'] at ih ⊢
+    rw [ih]
+    funext i
+    exact avg_add P _ _ i
+
+/-- For rows summing to one, the averaging keeps a constant. -/
+theorem avg_const {P : ι → ι → ℝ} (hrows : ∀ i, ∑ j, P i j = 1) (c : ℝ) (i : ι) :
+    avg P (fun _ => c) i = c := by
+  simp only [avg]
+  rw [← Finset.sum_mul, hrows i, one_mul]
+
+/-- For rows summing to one, `Pⁿ` keeps a constant. -/
+theorem avgPow_const {P : ι → ι → ℝ} (hrows : ∀ i, ∑ j, P i j = 1) (c : ℝ) (n : ℕ) :
+    avgPow P n (fun _ => c) = fun _ => c := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [avgPow_succ, ih]
+    funext i
+    exact avg_const hrows c i
+
+/-- **Telescoped for the square.** For rows summing to one and `P f = f`:
+`∑ t < n, (Pᵗ gap) i = (Pⁿ (f²)) i - (f i)²` (the case `m = M = 0` of `telescope`, proved
+directly). -/
+theorem telescope_sq {P : ι → ι → ℝ} (hrows : ∀ i, ∑ j, P i j = 1) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) (n : ℕ) (i : ι) :
+    ∑ t ∈ range n, avgPow P t (gap P f) i = avgPow P n (fun j => f j ^ 2) i - f i ^ 2 := by
+  induction n with
+  | zero => simp [avgPow]
+  | succ n ih =>
+    have hV : avg P (fun j => f j ^ 2) = fun j => f j ^ 2 + gap P f j :=
+      funext (SymmetryLadderG.avg_sq_of_conserved hrows hf)
+    have step : avgPow P (n + 1) (fun j => f j ^ 2) =
+        fun i => avgPow P n (fun j => f j ^ 2) i + avgPow P n (gap P f) i := by
+      rw [avgPow_succ', hV]
+      exact avgPow_add P n _ _
+    rw [Finset.sum_range_succ, ih, step]
+    ring
+
+/-- **The summed gaps converge, for every finite chain.** For a transition matrix and `f`
+conserved on average, with no other premise (no absorbing state, no condition on values;
+periodic chains included): `∑ t < n, (Pᵗ gap f) i → (sup_n (Pⁿ f²) i) - (f i)²` at every state.
+In the language of Doob's decomposition (as stated in the lecture notes cited at
+`review/LITERATURE.md` S10) the summed gaps are the expected bracket of the martingale `f(Xₙ)`;
+here no path measure is used. -/
+theorem gaps_sum_tendsto {P : ι → ι → ℝ} (hP : Stochastic P) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) (i : ι) :
+    Tendsto (fun n => ∑ t ∈ range n, avgPow P t (gap P f) i) atTop
+      (𝓝 ((⨆ n, avgPow P n (fun j => f j ^ 2) i) - f i ^ 2)) := by
+  have hsub : ∀ j, f j ^ 2 ≤ avg P (fun k => f k ^ 2) j := fun j => by
+    rw [SymmetryLadderG.avg_sq_of_conserved hP.rows hf j]
+    linarith [gap_nonneg hP f j]
+  exact Tendsto.congr (fun n => (telescope_sq hP.rows hf n i).symm)
+    ((tendsto_of_sub hP hsub i).sub_const (f i ^ 2))
+
+/-! ## 6. Closed classes of several states -/
+
+omit [Fintype ι] in
+theorem reach_trans {P : ι → ι → ℝ} {i j k : ι} (h1 : Reach P i j) :
+    Reach P j k → Reach P i k := by
+  induction h1 with
+  | refl => exact id
+  | step hij _ ih => exact fun h2 => Reach.step hij (ih h2)
+
+omit [Fintype ι] in
+theorem reach_tail {P : ι → ι → ℝ} {i j k : ι} (h : Reach P i j) (hjk : 0 < P j k) :
+    Reach P i k :=
+  reach_trans h (Reach.step hjk (Reach.refl k))
+
+/-- `j` is recurrent where every state it reaches reaches it back. -/
+def Recurrent (P : ι → ι → ℝ) (j : ι) : Prop := ∀ k, Reach P j k → Reach P k j
+
+omit [Fintype ι] in
+/-- Every state a recurrent state reaches is recurrent. -/
+theorem recurrent_of_reach {P : ι → ι → ℝ} {j k : ι} (hj : Recurrent P j) (hjk : Reach P j k) :
+    Recurrent P k :=
+  fun l hkl => reach_trans (hj l (reach_trans hjk hkl)) hjk
+
+open Classical in
+/-- **(a) Every state reaches a recurrent state.** For any matrix on a finite state space: from
+every state `i` some state `j` is reached that every state it reaches reaches back. (A state
+reached from `i` whose reach set is smallest.) -/
+theorem exists_recurrent (P : ι → ι → ℝ) (i : ι) : ∃ j, Recurrent P j ∧ Reach P i j := by
+  obtain ⟨j, hj, hmin⟩ := Finset.exists_min_image (univ.filter (fun k => Reach P i k))
+    (fun k => (univ.filter (fun l => Reach P k l)).card) ⟨i, by simp [Reach.refl]⟩
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj hmin
+  refine ⟨j, fun k hjk => ?_, hj⟩
+  have hsub : univ.filter (fun l => Reach P k l) ⊆ univ.filter (fun l => Reach P j l) := by
+    intro l hl
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hl ⊢
+    exact reach_trans hjk hl
+  have heq := Finset.eq_of_subset_of_card_le hsub (hmin k (reach_trans hj hjk))
+  have hjj : j ∈ univ.filter (fun l => Reach P j l) := by simp [Reach.refl]
+  rw [← heq] at hjj
+  simpa using hjj
+
+omit [Fintype ι] in
+/-- The states a recurrent state reaches form a closed class. -/
+theorem reach_closedClass {P : ι → ι → ℝ} {c : ι} (hc : Recurrent P c) :
+    ClosedClass P (fun k => Reach P c k) :=
+  ⟨fun _ _ hi hij => reach_tail hi hij, fun i _ hi hj => reach_trans (hc i hi) hj⟩
+
+/-- `Pⁿ g` at `r` reads `g` only where `r` reaches: if `g` takes the value `g r` at every state
+`r` reaches, then `(Pⁿ g) r = g r` for every `n`. -/
+theorem avgPow_eq_of_const_on_reach {P : ι → ι → ℝ} (hP : Stochastic P) {g : ι → ℝ} (n : ℕ) :
+    ∀ r, (∀ s, Reach P r s → g s = g r) → avgPow P n g r = g r := by
+  induction n with
+  | zero => intro r _; rfl
+  | succ n ih =>
+    intro r hr
+    rw [avgPow_succ]
+    calc avg P (avgPow P n g) r = ∑ j, P r j * g r := by
+          refine Finset.sum_congr rfl fun j _ => ?_
+          rcases (hP.nonneg r j).lt_or_eq with h | h
+          · have hrj : Reach P r j := Reach.step h (Reach.refl j)
+            have hj : g j = g r := hr j hrj
+            rw [ih j (fun s hs => (hr s (reach_trans hrj hs)).trans hj.symm), hj]
+          · rw [← h, zero_mul, zero_mul]
+      _ = g r := by rw [← Finset.sum_mul, hP.rows r, one_mul]
+
+open Classical in
+/-- The reading that is `1` on the states `c` reaches and `0` elsewhere. -/
+noncomputable def classInd (P : ι → ι → ℝ) (c : ι) (j : ι) : ℝ := if Reach P c j then 1 else 0
+
+/-- The entrance chance of the states `c` reaches: the supremum over `n` of
+`(Pⁿ 1_{reach c}) i`, which is a limit (`tendsto_classLimit`). For a recurrent `c` these states
+are its closed class. -/
+noncomputable def classLimit (P : ι → ι → ℝ) (c : ι) (i : ι) : ℝ :=
+  ⨆ n, avgPow P n (classInd P c) i
+
+omit [Fintype ι] in
+theorem classInd_nonneg (P : ι → ι → ℝ) (c j : ι) : 0 ≤ classInd P c j := by
+  unfold classInd; split_ifs <;> norm_num
+
+omit [Fintype ι] in
+theorem classInd_le_one (P : ι → ι → ℝ) (c j : ι) : classInd P c j ≤ 1 := by
+  unfold classInd; split_ifs <;> norm_num
+
+/-- The states `c` reaches are closed under steps, so their indicator can only grow under the
+averaging. -/
+theorem classInd_sub {P : ι → ι → ℝ} (hP : Stochastic P) (c i : ι) :
+    classInd P c i ≤ avg P (classInd P c) i := by
+  by_cases h : Reach P c i
+  · have e : avg P (classInd P c) i = 1 := by
+      calc avg P (classInd P c) i = ∑ j, P i j * 1 := by
+            refine Finset.sum_congr rfl fun j _ => ?_
+            rcases (hP.nonneg i j).lt_or_eq with hij | hij
+            · rw [show classInd P c j = 1 by simp [classInd, reach_tail h hij]]
+            · rw [← hij, zero_mul, zero_mul]
+        _ = 1 := by rw [← Finset.sum_mul, hP.rows i, one_mul]
+    rw [e]
+    exact classInd_le_one P c i
+  · rw [show classInd P c i = 0 by simp [classInd, h]]
+    exact avg_nonneg hP (classInd_nonneg P c) i
+
+theorem tendsto_classLimit {P : ι → ι → ℝ} (hP : Stochastic P) (c i : ι) :
+    Tendsto (fun n => avgPow P n (classInd P c) i) atTop (𝓝 (classLimit P c i)) :=
+  tendsto_of_sub hP (classInd_sub hP c) i
+
+/-- **(b)** The entrance chance is conserved on average. -/
+theorem classLimit_conserved {P : ι → ι → ℝ} (hP : Stochastic P) (c i : ι) :
+    avg P (classLimit P c) i = classLimit P c i :=
+  limit_conserved (tendsto_classLimit hP c) i
+
+/-- **(b)** It is one at every state `c` reaches. -/
+theorem classLimit_eq_one {P : ι → ι → ℝ} (hP : Stochastic P) {c r : ι} (hr : Reach P c r) :
+    classLimit P c r = 1 := by
+  have h : ∀ n, avgPow P n (classInd P c) r = 1 := fun n => by
+    rw [avgPow_eq_of_const_on_reach hP (g := classInd P c) n r (fun s hs => by
+      simp [classInd, reach_trans hr hs, hr])]
+    simp [classInd, hr]
+  simp only [classLimit, h, ciSup_const]
+
+/-- **(b)** It is zero at every recurrent state that `c` does not reach. -/
+theorem classLimit_eq_zero {P : ι → ι → ℝ} (hP : Stochastic P) {c r : ι} (hr : Recurrent P r)
+    (hcr : ¬ Reach P c r) : classLimit P c r = 0 := by
+  have hz : ∀ s, Reach P r s → classInd P c s = 0 := fun s hs => by
+    have : ¬ Reach P c s := fun hcs => hcr (reach_trans hcs (hr s hs))
+    simp [classInd, this]
+  have h : ∀ n, avgPow P n (classInd P c) r = 0 := fun n => by
+    rw [avgPow_eq_of_const_on_reach hP (g := classInd P c) n r
+      (fun s hs => by rw [hz s hs, hz r (Reach.refl r)])]
+    exact hz r (Reach.refl r)
+  simp only [classLimit, h, ciSup_const]
+
+/-- A set of representatives of the closed classes: recurrent states, one reached from every
+recurrent state, and no two reaching each other. -/
+structure ClassReps (P : ι → ι → ℝ) (R : Finset ι) : Prop where
+  recurrent : ∀ c ∈ R, Recurrent P c
+  cover : ∀ j, Recurrent P j → ∃ c ∈ R, Reach P j c
+  separate : ∀ c ∈ R, ∀ c' ∈ R, Reach P c c' → c = c'
+
+open Classical in
+/-- Every finite chain has a set of representatives of its closed classes. -/
+theorem classReps_exists (P : ι → ι → ℝ) : ∃ R : Finset ι, ClassReps P R := by
+  let rep : ι → ι := fun j => @Classical.epsilon ι ⟨j⟩ (fun c => Reach P j c ∧ Reach P c j)
+  have hrep : ∀ j, Reach P j (rep j) ∧ Reach P (rep j) j := fun j =>
+    @Classical.epsilon_spec ι (fun c => Reach P j c ∧ Reach P c j)
+      ⟨j, Reach.refl j, Reach.refl j⟩
+  have hsame : ∀ j k, Recurrent P j → Reach P j k → rep j = rep k := by
+    intro j k hj hjk
+    have hkj : Reach P k j := hj k hjk
+    have e : (fun c => Reach P j c ∧ Reach P c j) = (fun c => Reach P k c ∧ Reach P c k) := by
+      funext c
+      apply propext
+      exact ⟨fun h => ⟨reach_trans hkj h.1, reach_trans h.2 hjk⟩,
+        fun h => ⟨reach_trans hjk h.1, reach_trans h.2 hkj⟩⟩
+    exact congrArg (@Classical.epsilon ι ⟨j⟩) e
+  refine ⟨(univ.filter (Recurrent P)).image rep, ⟨?_, ?_, ?_⟩⟩
+  · intro c hc
+    obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hc
+    exact recurrent_of_reach (Finset.mem_filter.mp hj).2 (hrep j).1
+  · intro j hj
+    exact ⟨rep j, Finset.mem_image.mpr ⟨j, Finset.mem_filter.mpr ⟨mem_univ j, hj⟩, rfl⟩,
+      (hrep j).1⟩
+  · intro c hc c' hc' hcc'
+    obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hc
+    obtain ⟨k, _, rfl⟩ := Finset.mem_image.mp hc'
+    exact hsame j k (Finset.mem_filter.mp hj).2
+      (reach_trans (hrep j).1 (reach_trans hcc' (hrep k).2))
+
+/-- At a recurrent state `r` in the class of the representative `c₀`, a sum over the
+representatives weighted by their entrance chances reads the value at `c₀`. -/
+theorem sum_classLimit_at {P : ι → ι → ℝ} (hP : Stochastic P) {R : Finset ι}
+    (hR : ClassReps P R) (v : ι → ℝ) {r c₀ : ι} (hr : Recurrent P r) (hc₀ : c₀ ∈ R)
+    (hrc : Reach P c₀ r) : ∑ c ∈ R, v c * classLimit P c r = v c₀ := by
+  have h0 : ∀ c ∈ R, c ≠ c₀ → v c * classLimit P c r = 0 := fun c hc hne => by
+    rw [classLimit_eq_zero hP hr
+      (fun hcr => hne (hR.separate c hc c₀ hc₀
+        (reach_trans hcr ((hR.recurrent c₀ hc₀) r hrc)))), mul_zero]
+  rw [Finset.sum_eq_single_of_mem c₀ hc₀ h0, classLimit_eq_one hP hrc, mul_one]
+
+/-- **(c) Every assignment to the closed classes gives a reading conserved on average.** For a set
+of representatives `R` and any `v`, the sum `w = ∑_{c ∈ R} v c * classLimit c` is conserved on
+average and equals `v c` on the whole closed class of each `c ∈ R`. -/
+theorem sum_conserved_classes {P : ι → ι → ℝ} (hP : Stochastic P) {R : Finset ι}
+    (hR : ClassReps P R) (v : ι → ℝ) :
+    (∀ i, avg P (fun j => ∑ c ∈ R, v c * classLimit P c j) i =
+        ∑ c ∈ R, v c * classLimit P c i) ∧
+    (∀ c ∈ R, ∀ r, Reach P c r → ∑ c' ∈ R, v c' * classLimit P c' r = v c) := by
+  constructor
+  · intro i
+    simp only [avg, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun c _ => ?_
+    have hc := classLimit_conserved hP c i
+    unfold avg at hc
+    rw [← hc, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j _ => by ring
+  · intro c hc r hcr
+    exact sum_classLimit_at hP hR v (recurrent_of_reach (hR.recurrent c hc) hcr) hc hcr
+
+/-- **(c) The readings conserved on average are the assignments to the closed classes.** For any
+transition matrix on a finite state space and any set of representatives `R` of its closed
+classes: every reading conserved on average is `∑_{c ∈ R} f c * classLimit c`. With
+`sum_conserved_classes`, `f ↦ (f c)_{c ∈ R}` and `v ↦ ∑_{c ∈ R} v c * classLimit c` are inverse
+to each other between the readings conserved on average and the assignments of a value to each
+closed class. Known: Kemeny and Snell, *Finite Markov Chains*, as stated in the secondary pages
+cited at `review/LITERATURE.md` S11 and S13.
+Proof: by `exists_recurrent` every state reaches a recurrent state, and the two readings agree
+on the recurrent states by `const_on_closed_class`; then `eq_of_agree_reach_set`. -/
+theorem conserved_eq_sum_classes {P : ι → ι → ℝ} (hP : Stochastic P) {R : Finset ι}
+    (hR : ClassReps P R) {f : ι → ℝ} (hf : ∀ i, avg P f i = f i) (i : ι) :
+    f i = ∑ c ∈ R, f c * classLimit P c i := by
+  refine eq_of_agree_reach_set hP (Recurrent P) (exists_recurrent P) hf
+    (sum_conserved_classes hP hR f).1 (fun r hr => ?_) i
+  obtain ⟨c₀, hc₀, hrc₀⟩ := hR.cover r hr
+  have hc₀r : Reach P c₀ r := hr c₀ hrc₀
+  show f r = ∑ c ∈ R, f c * classLimit P c r
+  rw [sum_classLimit_at hP hR f hr hc₀ hc₀r]
+  exact const_on_closed_class hP hf (reach_closedClass (hR.recurrent c₀ hc₀)) hc₀r
+    (Reach.refl c₀)
+
+/-- **Some closed class is entered with certainty.** The entrance chances of the closed classes
+sum to one at every state: `conserved_eq_sum_classes` at the constant `1`. -/
+theorem sum_classLimit_eq_one {P : ι → ι → ℝ} (hP : Stochastic P) {R : Finset ι}
+    (hR : ClassReps P R) (i : ι) : ∑ c ∈ R, classLimit P c i = 1 := by
+  have h := conserved_eq_sum_classes hP hR (f := fun _ => (1 : ℝ))
+    (fun j => avg_const hP.rows 1 j) i
+  simpa using h.symm
+
+/-- The limit of `(Pⁿ f²) i` (its supremum over `n`). -/
+noncomputable def sqLimit (P : ι → ι → ℝ) (f : ι → ℝ) (i : ι) : ℝ :=
+  ⨆ n, avgPow P n (fun k => f k ^ 2) i
+
+/-- **The summed gaps are the variance of the value of the class entered.** For a transition
+matrix on a finite state space, `f` conserved on average, and any set of representatives `R` of
+the closed classes, with no other premise:
+`∑ t < n, (Pᵗ gap f) i → ∑_{c ∈ R} classLimit c i * (f c - f i)²`. -/
+theorem gaps_sum_tendsto_classes {P : ι → ι → ℝ} (hP : Stochastic P) {R : Finset ι}
+    (hR : ClassReps P R) {f : ι → ℝ} (hf : ∀ i, avg P f i = f i) (i : ι) :
+    Tendsto (fun n => ∑ t ∈ range n, avgPow P t (gap P f) i) atTop
+      (𝓝 (∑ c ∈ R, classLimit P c i * (f c - f i) ^ 2)) := by
+  have hsub : ∀ j, f j ^ 2 ≤ avg P (fun k => f k ^ 2) j := fun j => by
+    rw [SymmetryLadderG.avg_sq_of_conserved hP.rows hf j]
+    linarith [gap_nonneg hP f j]
+  have hL : ∀ j, Tendsto (fun n => avgPow P n (fun k => f k ^ 2) j) atTop (𝓝 (sqLimit P f j)) :=
+    tendsto_of_sub hP hsub
+  have hLc : ∀ j, avg P (sqLimit P f) j = sqLimit P f j := limit_conserved hL
+  have hLrec : ∀ r, Recurrent P r → sqLimit P f r = f r ^ 2 := by
+    intro r hr
+    have h : ∀ n, avgPow P n (fun k => f k ^ 2) r = f r ^ 2 := fun n =>
+      avgPow_eq_of_const_on_reach hP (g := fun k => f k ^ 2) n r (fun s hs => by
+        show f s ^ 2 = f r ^ 2
+        rw [const_on_closed_class hP hf (reach_closedClass hr) hs (Reach.refl r)])
+    simp only [sqLimit, h, ciSup_const]
+  have hLsum : sqLimit P f i = ∑ c ∈ R, f c ^ 2 * classLimit P c i := by
+    rw [conserved_eq_sum_classes hP hR hLc i]
+    exact Finset.sum_congr rfl fun c hc => by rw [hLrec c (hR.recurrent c hc)]
+  have hfsum := conserved_eq_sum_classes hP hR hf i
+  have h1sum := sum_classLimit_eq_one hP hR i
+  have key : ∑ c ∈ R, classLimit P c i * (f c - f i) ^ 2 = sqLimit P f i - f i ^ 2 := by
+    have e : ∑ c ∈ R, classLimit P c i * (f c - f i) ^ 2 =
+        ∑ c ∈ R, f c ^ 2 * classLimit P c i - 2 * f i * ∑ c ∈ R, f c * classLimit P c i +
+          f i ^ 2 * ∑ c ∈ R, classLimit P c i := by
+      rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun c _ => by ring
+    rw [e, ← hLsum, ← hfsum, h1sum]
+    ring
+  rw [key]
+  exact gaps_sum_tendsto hP hf i
+
+/-! ### The absorbing case -/
+
+/-- From an absorbing state only the state itself is reached. -/
+theorem reach_absorbing_eq {P : ι → ι → ℝ} (hP : Stochastic P) {a k : ι} (ha : Absorbing P a)
+    (h : Reach P a k) : k = a := by
+  have key : ∀ i k', Reach P i k' → i = a → k' = a := by
+    intro i k' hik
+    induction hik with
+    | refl => exact id
+    | step hij _ ih =>
+      intro hia
+      rw [hia] at hij
+      exact ih (by
+        by_contra hne
+        exact (ne_of_gt hij) (absorbing_off hP ha hne))
+  exact key a k h rfl
+
+theorem absorbing_recurrent {P : ι → ι → ℝ} (hP : Stochastic P) {a : ι} (ha : Absorbing P a) :
+    Recurrent P a := fun k hk => by
+  rw [reach_absorbing_eq hP ha hk]
+  exact Reach.refl a
+
+/-- Where every state reaches an absorbing state, the recurrent states are the absorbing ones. -/
+theorem absorbing_of_recurrent {P : ι → ι → ℝ} (hP : Stochastic P)
+    (hreach : ∀ i, ∃ a, Absorbing P a ∧ Reach P i a) {j : ι} (hj : Recurrent P j) :
+    Absorbing P j := by
+  obtain ⟨a, ha, hja⟩ := hreach j
+  rw [reach_absorbing_eq hP ha (hj a hja)]
+  exact ha
+
+open Classical in
+/-- Where every state reaches an absorbing state, the absorbing states are a set of
+representatives of the closed classes. -/
+theorem classReps_absorbing {P : ι → ι → ℝ} (hP : Stochastic P)
+    (hreach : ∀ i, ∃ a, Absorbing P a ∧ Reach P i a) :
+    ClassReps P (univ.filter (Absorbing P)) :=
+  ⟨fun _ hc => absorbing_recurrent hP (Finset.mem_filter.mp hc).2,
+    fun j hj => ⟨j, Finset.mem_filter.mpr ⟨mem_univ j, absorbing_of_recurrent hP hreach hj⟩,
+      Reach.refl j⟩,
+    fun _ hc _ _ h => (reach_absorbing_eq hP (Finset.mem_filter.mp hc).2 h).symm⟩
+
+theorem classInd_absorbing {P : ι → ι → ℝ} (hP : Stochastic P) {a : ι} (ha : Absorbing P a) :
+    classInd P a = indic a := by
+  funext j
+  by_cases h : j = a
+  · rw [h]
+    simp [classInd, indic, Reach.refl]
+  · have : ¬ Reach P a j := fun hr => h (reach_absorbing_eq hP ha hr)
+    simp [classInd, indic, h, this]
+
+/-- At an absorbing state the entrance chance of its class is its absorption chance. -/
+theorem classLimit_absorbing {P : ι → ι → ℝ} (hP : Stochastic P) {a : ι}
+    (ha : Absorbing P a) : classLimit P a = absorbLimit P a := by
+  funext i
+  simp only [classLimit, absorbLimit, classInd_absorbing hP ha]
+
+open Classical in
+/-- **The readings conserved on average are the assignments to the absorbing states.** Where
+every state reaches an absorbing state, every reading conserved on average is
+`∑ₐ f a * absorbLimit a` over the absorbing states. With `sum_conserved`, `f ↦ (f a)ₐ` and
+`v ↦ ∑ₐ v a * absorbLimit a` are inverse to each other between the readings conserved on average
+and the assignments of a value to each absorbing state. Now the case of
+`conserved_eq_sum_classes` where every closed class is one absorbing state. -/
+theorem conserved_eq_sum {P : ι → ι → ℝ} (hP : Stochastic P)
+    (hreach : ∀ i, ∃ a, Absorbing P a ∧ Reach P i a) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) (i : ι) :
+    f i = ∑ a ∈ univ.filter (Absorbing P), f a * absorbLimit P a i := by
+  rw [conserved_eq_sum_classes hP (classReps_absorbing hP hreach) hf i]
+  exact Finset.sum_congr rfl fun a ha => by
+    rw [classLimit_absorbing hP (Finset.mem_filter.mp ha).2]
+
+open Classical in
+/-- **Absorption is certain.** Where every state reaches an absorbing state, the absorption
+chances sum to one: `conserved_eq_sum` at the constant `1`. -/
+theorem sum_absorbLimit_eq_one {P : ι → ι → ℝ} (hP : Stochastic P)
+    (hreach : ∀ i, ∃ a, Absorbing P a ∧ Reach P i a) (i : ι) :
+    ∑ a ∈ univ.filter (Absorbing P), absorbLimit P a i = 1 := by
+  have h := conserved_eq_sum hP hreach (f := fun _ => (1 : ℝ)) (fun j => avg_const hP.rows 1 j) i
+  simpa using h.symm
+
+open Classical in
+/-- **The summed gaps are the variance of the absorbed value.** Where every state reaches an
+absorbing state, for any `f` conserved on average, with no condition on its values at the
+absorbing states: `∑ t < n, (Pᵗ gap f) i → ∑ₐ absorbLimit a i * (f a - f i)²`. The case of
+`gaps_sum_tendsto_classes` at the absorbing states. -/
+theorem gaps_sum_tendsto_absorbed {P : ι → ι → ℝ} (hP : Stochastic P)
+    (hreach : ∀ i, ∃ a, Absorbing P a ∧ Reach P i a) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) (i : ι) :
+    Tendsto (fun n => ∑ t ∈ range n, avgPow P t (gap P f) i) atTop
+      (𝓝 (∑ a ∈ univ.filter (Absorbing P), absorbLimit P a i * (f a - f i) ^ 2)) := by
+  have e : ∑ a ∈ univ.filter (Absorbing P), classLimit P a i * (f a - f i) ^ 2 =
+      ∑ a ∈ univ.filter (Absorbing P), absorbLimit P a i * (f a - f i) ^ 2 :=
+    Finset.sum_congr rfl fun a ha => by rw [classLimit_absorbing hP (Finset.mem_filter.mp ha).2]
+  rw [← e]
+  exact gaps_sum_tendsto_classes hP (classReps_absorbing hP hreach) hf i
+
+/-! ## 7. Walls for the premises -/
+
+/-- The reading `(1, -1)` on two states. -/
+noncomputable def alt : Fin 2 → ℝ := ![1, -1]
+
+/-- **Wall for the conjunct `P f = f`** in `SymmetryLadderD.conserved_and_square_iff` and for the
+premise `P f = f` of `SymmetryLadderD.square_le_iff_const_along`. On the two-state swap, the
+square of `(1, -1)` is kept on average (so it does not grow either), yet `P f ≠ f` and the
+reading changes along every step. -/
+theorem swap_square_wall :
+    (∀ i, avg swap2 (fun j => alt j ^ 2) i = alt i ^ 2) ∧
+    (∀ i, avg swap2 (fun j => alt j ^ 2) i ≤ alt i ^ 2) ∧
+    ¬ (∀ i, avg swap2 alt i = alt i) ∧
+    ¬ (∀ i j, 0 < swap2 i j → alt j = alt i) := by
+  have hsq : ∀ i, avg swap2 (fun j => alt j ^ 2) i = alt i ^ 2 := by
+    intro i
+    fin_cases i <;> norm_num [avg, swap2, alt, Fin.sum_univ_succ]
+  refine ⟨hsq, fun i => (hsq i).le, ?_, ?_⟩
+  · intro h
+    have := h 0
+    norm_num [avg, swap2, alt, Fin.sum_univ_succ] at this
+  · intro h
+    have := h 0 1 (by norm_num [swap2])
+    norm_num [alt] at this
+
+/-- Three states: the first row `(1, 1, -1)` sums to one and has a negative entry; the other two
+states rest. -/
+noncomputable def signedW : Fin 3 → Fin 3 → ℝ := ![![1, 1, -1], ![0, 1, 0], ![0, 0, 1]]
+
+/-- The reading `(0, 1, 1)`. -/
+noncomputable def stepRead : Fin 3 → ℝ := ![0, 1, 1]
+
+/-- The reading `(0, 1, 2)`. -/
+noncomputable def ramp3 : Fin 3 → ℝ := ![0, 1, 2]
+
+/-- **Wall for nonnegative entries** in `SymmetryLadderD.conserved_and_square_iff` and
+`SymmetryLadderG.gap_zero_iff_const_along`. The rows of `signedW` sum to one but one entry is
+negative; `f = (0, 1, 1)` and its square are kept on average and the gap of `f` is zero at every
+state; yet `P 0 1 = 1 > 0` and `f 1 ≠ f 0`. -/
+theorem signed_square_wall :
+    (∀ i, ∑ j, signedW i j = 1) ∧ ¬ (∀ i j, 0 ≤ signedW i j) ∧
+    (∀ i, avg signedW stepRead i = stepRead i) ∧
+    (∀ i, avg signedW (fun j => stepRead j ^ 2) i = stepRead i ^ 2) ∧
+    (∀ i, gap signedW stepRead i = 0) ∧
+    ¬ (∀ i j, 0 < signedW i j → stepRead j = stepRead i) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro i
+    fin_cases i <;> norm_num [signedW, Fin.sum_univ_succ]
+  · intro h
+    have := h 0 2
+    rw [show signedW 0 2 = -1 from rfl] at this
+    norm_num at this
+  · intro i
+    fin_cases i <;> norm_num [avg, signedW, stepRead, Fin.sum_univ_succ]
+  · intro i
+    fin_cases i <;> norm_num [avg, signedW, stepRead, Fin.sum_univ_succ]
+  · intro i
+    fin_cases i <;> norm_num [gap, signedW, stepRead, Fin.sum_univ_succ]
+  · intro h
+    have := h 0 1 (by norm_num [signedW])
+    norm_num [stepRead] at this
+
+/-- **Wall for nonnegative entries in `SymmetryLadderG.gap_absorbing`.** In `signedW` the state
+`0` has `P 0 0 = 1` (absorbing in the sense of `Absorbing`) and its row sums to one, yet the gap
+of `(0, 1, 2)` there is `-3`. -/
+theorem signed_absorbing_wall :
+    Absorbing signedW 0 ∧ (∑ j, signedW 0 j = 1) ∧ gap signedW ramp3 0 = -3 := by
+  refine ⟨?_, ?_, ?_⟩ <;> norm_num [Absorbing, signedW, ramp3, gap, Fin.sum_univ_succ]
+
+/-- Three states with rows summing to one and two negative entries; the state `2` rests, and
+`0` and `1` each step to `2` with probability one half. -/
+noncomputable def signedL : Fin 3 → Fin 3 → ℝ :=
+  ![![3 / 4, -1 / 4, 1 / 2], ![-1 / 4, 3 / 4, 1 / 2], ![0, 0, 1]]
+
+/-- The reading `(1, -1, 0)`. -/
+noncomputable def splitRead : Fin 3 → ℝ := ![1, -1, 0]
+
+/-- **Wall for nonnegative entries in the lock law** (`SymmetryLadderG.eq_zero_of_reach_set`,
+`eq_zero_of_absorbing`, `succ_eq_of_max`). The rows of `signedL` sum to one, the state `2` is the
+only absorbing state, and every state reaches it by one positive step; `f = (1, -1, 0)` is kept
+on average and vanishes at the absorbing state, yet `f 0 = 1`; and `0` is a maximum of `f` with
+a positive step to `2`, where `f` is `0`. -/
+theorem signed_lock_wall :
+    (∀ i, ∑ j, signedL i j = 1) ∧
+    (∀ i, ∃ a, Absorbing signedL a ∧ Reach signedL i a) ∧
+    (∀ i, avg signedL splitRead i = splitRead i) ∧
+    (∀ a, Absorbing signedL a → splitRead a = 0) ∧ splitRead 0 ≠ 0 ∧
+    (∀ k, splitRead k ≤ splitRead 0) ∧ 0 < signedL 0 2 ∧ splitRead 2 ≠ splitRead 0 := by
+  have h2 : Absorbing signedL 2 := rfl
+  have h02 : (0 : ℝ) < signedL 0 2 := by
+    rw [show signedL 0 2 = 1 / 2 from rfl]
+    norm_num
+  have h12 : (0 : ℝ) < signedL 1 2 := by
+    rw [show signedL 1 2 = 1 / 2 from rfl]
+    norm_num
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, h02, ?_⟩
+  · intro i
+    fin_cases i <;> norm_num [signedL, Fin.sum_univ_succ]
+  · intro i
+    refine ⟨2, h2, ?_⟩
+    fin_cases i
+    · exact Reach.step h02 (Reach.refl 2)
+    · exact Reach.step h12 (Reach.refl 2)
+    · exact Reach.refl 2
+  · intro i
+    fin_cases i <;> norm_num [avg, signedL, splitRead, Fin.sum_univ_succ]
+  · intro a ha
+    fin_cases a <;> norm_num [Absorbing, signedL] at ha
+    norm_num [splitRead]
+  · norm_num [splitRead]
+  · intro k
+    fin_cases k <;> norm_num [splitRead]
+  · rw [show splitRead 2 = 0 from rfl, show splitRead 0 = 1 from rfl]
+    norm_num
+
+/-- The identity chain on two states: both states are absorbing. -/
+noncomputable def idChain : Fin 2 → Fin 2 → ℝ := ![![1, 0], ![0, 1]]
+
+theorem idChain_stochastic : Stochastic idChain :=
+  ⟨by intro i j; fin_cases i <;> fin_cases j <;> norm_num [idChain],
+    by intro i; fin_cases i <;> norm_num [idChain, Fin.sum_univ_succ]⟩
+
+/-- In the identity chain the state `1` does not reach `0`. -/
+theorem idChain_not_reach : ¬ Reach idChain 1 0 := fun h => by
+  have := reach_absorbing_eq idChain_stochastic (by norm_num [Absorbing, idChain]) h
+  exact absurd this (by decide)
+
+/-- **Wall for the bounds `m ≤ f ≤ M` in `SymmetryLadderG.telescope_le`.** On the identity chain
+the reading `0` is kept on average. With `m = M = 1` it lies below `M` but not above `m`, and the
+empty sum of gaps `0` is above `V = (1 - 0)(0 - 1) = -1`. With `m = M = -1` it lies above `m` but
+not below `M`, and `0` is above `V = (-1 - 0)(0 + 1) = -1`. -/
+theorem telescope_le_wall :
+    (∀ i, avg idChain (fun _ => (0 : ℝ)) i = 0) ∧
+    ¬ (∀ i : Fin 2, (1 : ℝ) ≤ (fun _ : Fin 2 => (0 : ℝ)) i) ∧
+    ¬ (∑ t ∈ range 0, avgPow idChain t (gap idChain (fun _ => (0 : ℝ))) 0 ≤
+        spread 1 1 (fun _ => (0 : ℝ)) 0) ∧
+    ¬ (∀ i : Fin 2, (fun _ : Fin 2 => (0 : ℝ)) i ≤ -1) ∧
+    ¬ (∑ t ∈ range 0, avgPow idChain t (gap idChain (fun _ => (0 : ℝ))) 0 ≤
+        spread (-1) (-1) (fun _ => (0 : ℝ)) 0) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro i
+    fin_cases i <;> norm_num [avg, idChain, Fin.sum_univ_succ]
+  · intro h
+    linarith [h 0]
+  · norm_num [spread]
+  · intro h
+    linarith [h 0]
+  · norm_num [spread]
+
+/-- The reading `(0, 1)`. -/
+noncomputable def e1 : Fin 2 → ℝ := ![0, 1]
+
+/-- **Wall for reaching a nonempty set**, in `SymmetryLadderG.eq_zero_of_reach_set` (so also
+`eq_of_agree_reach_set`) and in `spread_unique`. On the identity chain the state `1` does not
+reach `A = B = {0}`. The reading `(0, 1)` is kept on average and vanishes on `A`, yet is not zero
+at `1`. With `f = U = (0, 1)`, `m = 0`, `M = 1`: `f` is `m` on `B`, `P U = U - gap f` (every gap
+is zero) and `U` vanishes on `B`, yet `U 1 = 1` while `V 1 = 0`. -/
+theorem reach_set_wall :
+    ¬ Reach idChain 1 0 ∧ (∀ i, avg idChain e1 i = e1 i) ∧ e1 0 = 0 ∧ e1 1 ≠ 0 ∧
+    (∀ i, avg idChain e1 i = e1 i - gap idChain e1 i) ∧ e1 1 ≠ spread 0 1 e1 1 := by
+  refine ⟨idChain_not_reach, ?_, ?_, ?_, ?_, ?_⟩
+  · intro i
+    fin_cases i <;> norm_num [avg, idChain, e1, Fin.sum_univ_succ]
+  · norm_num [e1]
+  · norm_num [e1]
+  · intro i
+    fin_cases i <;> norm_num [avg, gap, idChain, e1, Fin.sum_univ_succ]
+  · norm_num [spread, e1]
+
+/-- **Wall for `connected` in `const_on_closed_class`.** In the identity chain the set of all
+states is closed under steps but not connected, and the reading `(0, 1)` is kept on average and
+is not constant on it. -/
+theorem closed_not_connected_wall :
+    (∀ i j, 0 < idChain i j → True) ∧ ¬ (∀ i j : Fin 2, Reach idChain i j) ∧
+    (∀ i, avg idChain e1 i = e1 i) ∧ e1 0 ≠ e1 1 :=
+  ⟨fun _ _ _ => trivial, fun h => idChain_not_reach (h 1 0), reach_set_wall.2.1,
+    by norm_num [e1]⟩
+
+/-- Four states: `0` and `1` step to each other with probability one half, `0` leaks to the
+resting state `2` and `1` to the resting state `3`, each with probability one half. -/
+noncomputable def leak4 : Fin 4 → Fin 4 → ℝ :=
+  ![![0, 1 / 2, 1 / 2, 0], ![1 / 2, 0, 0, 1 / 2], ![0, 0, 1, 0], ![0, 0, 0, 1]]
+
+/-- The chance of ending at `3`: `(1/3, 2/3, 0, 1)`. -/
+noncomputable def endAt3 : Fin 4 → ℝ := ![1 / 3, 2 / 3, 0, 1]
+
+/-- **Wall for `closed` in `const_on_closed_class`.** In `leak4` the states `0` and `1` reach each
+other, but the set `{0, 1}` is not closed (`0` steps to `2`); the chance of ending at `3` is kept
+on average and takes the values `1/3` and `2/3` there. -/
+theorem leak_wall :
+    Stochastic leak4 ∧ (∀ i, avg leak4 endAt3 i = endAt3 i) ∧
+    (∀ i j : Fin 4, (i = 0 ∨ i = 1) → (j = 0 ∨ j = 1) → Reach leak4 i j) ∧
+    ¬ (∀ i j : Fin 4, (i = 0 ∨ i = 1) → 0 < leak4 i j → (j = 0 ∨ j = 1)) ∧
+    endAt3 0 ≠ endAt3 1 := by
+  have h01 : Reach leak4 0 1 := Reach.step (by norm_num [leak4]) (Reach.refl 1)
+  have h10 : Reach leak4 1 0 := Reach.step (by norm_num [leak4]) (Reach.refl 0)
+  refine ⟨⟨?_, ?_⟩, ?_, ?_, ?_, ?_⟩
+  · intro i j
+    fin_cases i <;> fin_cases j <;> norm_num [leak4]
+  · intro i
+    fin_cases i <;> norm_num [leak4, Fin.sum_univ_succ]
+  · intro i
+    fin_cases i <;> norm_num [avg, leak4, endAt3, Fin.sum_univ_succ]
+  · rintro i j (rfl | rfl) (rfl | rfl)
+    · exact Reach.refl 0
+    · exact h01
+    · exact h10
+    · exact Reach.refl 1
+  · intro h
+    have := h 0 2 (Or.inl rfl) (by rw [show leak4 0 2 = 1 / 2 from rfl]; norm_num)
+    revert this
+    decide
+  · norm_num [endAt3]
+
+theorem swap_avg0 (g : Fin 2 → ℝ) : avg swap2 g 0 = g 1 := by
+  norm_num [avg, swap2, Fin.sum_univ_succ]
+
+theorem swap_avg1 (g : Fin 2 → ℝ) : avg swap2 g 1 = g 0 := by
+  norm_num [avg, swap2, Fin.sum_univ_succ]
+
+theorem swap_avg_avg (g : Fin 2 → ℝ) : avg swap2 (avg swap2 g) = g := by
+  funext i
+  fin_cases i
+  · show avg swap2 (avg swap2 g) 0 = g 0
+    rw [swap_avg0, swap_avg1]
+  · show avg swap2 (avg swap2 g) 1 = g 1
+    rw [swap_avg1, swap_avg0]
+
+theorem swap_avgPow_even (g : Fin 2 → ℝ) (n : ℕ) : avgPow swap2 (2 * n) g = g := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [show 2 * (n + 1) = 2 * n + 1 + 1 by ring, avgPow_succ, avgPow_succ, ih, swap_avg_avg]
+
+/-- **Wall for the absorbing premise in `absorbedBy_mono` and `tendsto_absorbLimit`.** On the
+two-state swap the state `0` is not absorbing, and the chance `(Pⁿ 1_{0}) 0` of being at `0` after
+`n` steps alternates `1, 0, 1, 0, …`: it is not nondecreasing and has no limit. -/
+theorem swap_alternation_wall :
+    ¬ Absorbing swap2 0 ∧
+    ¬ Monotone (fun n => avgPow swap2 n (indic 0) 0) ∧
+    ¬ ∃ L, Tendsto (fun n => avgPow swap2 n (indic 0) 0) atTop (𝓝 L) := by
+  have heven : ∀ n, avgPow swap2 (2 * n) (indic (0 : Fin 2)) 0 = 1 := fun n => by
+    rw [swap_avgPow_even]
+    simp [indic]
+  have hodd : ∀ n, avgPow swap2 (2 * n + 1) (indic (0 : Fin 2)) 0 = 0 := fun n => by
+    rw [avgPow_succ, swap_avgPow_even, swap_avg0]
+    simp [indic]
+  refine ⟨SymmetryLadderG.swap_wall.2.1 0, fun hmono => ?_, ?_⟩
+  · have h := hmono (Nat.zero_le 1)
+    have h0 := heven 0
+    have h1 := hodd 0
+    simp only [mul_zero, zero_add] at h0 h1
+    dsimp only at h
+    rw [h0, h1] at h
+    norm_num at h
+  · rintro ⟨L, hL⟩
+    have t2 : Tendsto (fun n : ℕ => 2 * n) atTop atTop :=
+      tendsto_atTop_atTop.mpr fun b => ⟨b, fun a ha => by omega⟩
+    have t3 : Tendsto (fun n : ℕ => 2 * n + 1) atTop atTop :=
+      tendsto_atTop_atTop.mpr fun b => ⟨b, fun a ha => by omega⟩
+    have e2 : ((fun n => avgPow swap2 n (indic (0 : Fin 2)) 0) ∘ fun n : ℕ => 2 * n) =
+        fun _ => 1 := funext fun n => heven n
+    have e3 : ((fun n => avgPow swap2 n (indic (0 : Fin 2)) 0) ∘ fun n : ℕ => 2 * n + 1) =
+        fun _ => 0 := funext fun n => hodd n
+    have l2 := hL.comp t2
+    have l3 := hL.comp t3
+    rw [e2] at l2
+    rw [e3] at l3
+    have a1 : L = 1 := tendsto_nhds_unique l2 tendsto_const_nhds
+    have a0 : L = 0 := tendsto_nhds_unique l3 tendsto_const_nhds
+    rw [a1] at a0
+    norm_num at a0
+
+/-- Four states: `0`, `1`, `2` rest; `3` steps to each of them with probability one third. -/
+noncomputable def ends4 : Fin 4 → Fin 4 → ℝ :=
+  ![![1, 0, 0, 0], ![0, 1, 0, 0], ![0, 0, 1, 0], ![1 / 3, 1 / 3, 1 / 3, 0]]
+
+/-- The reading `(0, 1/2, 1, 1/2)`: three ends with three values, and the middle at their mean. -/
+noncomputable def endRead : Fin 4 → ℝ := ![0, 1 / 2, 1, 1 / 2]
+
+theorem ends4_stochastic : Stochastic ends4 :=
+  ⟨by intro i j; fin_cases i <;> fin_cases j <;> norm_num [ends4],
+    by intro i; fin_cases i <;> norm_num [ends4, Fin.sum_univ_succ]⟩
+
+theorem ends4_absorbing (a : Fin 4) (ha : a ≠ 3) : Absorbing ends4 a := by
+  fin_cases a
+  · rfl
+  · rfl
+  · rfl
+  · exact (ha rfl).elim
+
+theorem avg_ends4_three (h : Fin 4 → ℝ) : avg ends4 h 3 = (h 0 + h 1 + h 2) / 3 := by
+  simp only [avg, Fin.sum_univ_four]
+  rw [show ends4 3 0 = 1 / 3 from rfl, show ends4 3 1 = 1 / 3 from rfl,
+    show ends4 3 2 = 1 / 3 from rfl, show ends4 3 3 = 0 from rfl]
+  ring
+
+theorem ends4_pow_succ (g : Fin 4 → ℝ) (n : ℕ) :
+    avgPow ends4 (n + 1) g 3 = (g 0 + g 1 + g 2) / 3 := by
+  rw [avgPow_succ, avg_ends4_three,
+    avgPow_absorbing ends4_stochastic (ends4_absorbing 0 (by decide)) n g,
+    avgPow_absorbing ends4_stochastic (ends4_absorbing 1 (by decide)) n g,
+    avgPow_absorbing ends4_stochastic (ends4_absorbing 2 (by decide)) n g]
+
+/-- **Wall for the two-valued premise `htwo` in `gaps_sum_tendsto_spread`.** In `ends4` every state
+reaches an absorbing state and `f = (0, 1/2, 1, 1/2)` is kept on average, but at the absorbing
+state `1` it takes the value `1/2`, neither `m = 0` nor `M = 1`. The spread at the middle is
+`V = 1/4`, yet the summed gaps from the middle tend to `1/6` (the variance of the absorbed value,
+as `gaps_sum_tendsto_absorbed` says), so they do not tend to `V`. -/
+theorem three_ends_wall :
+    Stochastic ends4 ∧ (∀ i, ∃ a, Absorbing ends4 a ∧ Reach ends4 i a) ∧
+    (∀ i, avg ends4 endRead i = endRead i) ∧
+    ¬ (∀ a, Absorbing ends4 a → endRead a = 0 ∨ endRead a = 1) ∧
+    spread 0 1 endRead 3 = 1 / 4 ∧
+    Tendsto (fun n => ∑ t ∈ range n, avgPow ends4 t (gap ends4 endRead) 3) atTop (𝓝 (1 / 6)) ∧
+    ¬ Tendsto (fun n => ∑ t ∈ range n, avgPow ends4 t (gap ends4 endRead) 3) atTop
+      (𝓝 (spread 0 1 endRead 3)) := by
+  have hf : ∀ i, avg ends4 endRead i = endRead i := by
+    intro i
+    fin_cases i <;> norm_num [avg, ends4, endRead, Fin.sum_univ_succ]
+  have hsum : ∀ n, ∑ t ∈ range (n + 1), avgPow ends4 t (gap ends4 endRead) 3 = 1 / 6 := by
+    intro n
+    rw [telescope_sq ends4_stochastic.rows hf (n + 1) 3, ends4_pow_succ]
+    simp only [show endRead 0 = 0 from rfl, show endRead 1 = 1 / 2 from rfl,
+      show endRead 2 = 1 from rfl, show endRead 3 = 1 / 2 from rfl]
+    norm_num
+  have hT : Tendsto (fun n => ∑ t ∈ range n, avgPow ends4 t (gap ends4 endRead) 3) atTop
+      (𝓝 (1 / 6)) :=
+    tendsto_const_nhds.congr' (eventually_atTop.mpr ⟨1, fun n hn => by
+      cases n with
+      | zero => exact absurd hn (by norm_num)
+      | succ k => exact (hsum k).symm⟩)
+  have r3 : Reach ends4 3 0 :=
+    Reach.step (by rw [show ends4 3 0 = 1 / 3 from rfl]; norm_num) (Reach.refl 0)
+  have hV : spread 0 1 endRead 3 = 1 / 4 := by
+    simp only [spread, show endRead 3 = 1 / 2 from rfl]
+    norm_num
+  refine ⟨ends4_stochastic, ?_, hf, ?_, hV, hT, ?_⟩
+  · intro i
+    fin_cases i
+    · exact ⟨0, ends4_absorbing 0 (by decide), Reach.refl 0⟩
+    · exact ⟨1, ends4_absorbing 1 (by decide), Reach.refl 1⟩
+    · exact ⟨2, ends4_absorbing 2 (by decide), Reach.refl 2⟩
+    · exact ⟨0, ends4_absorbing 0 (by decide), r3⟩
+  · intro h
+    rcases h 1 (ends4_absorbing 1 (by decide)) with h | h <;> norm_num [endRead] at h
+  · intro h
+    have := tendsto_nhds_unique h hT
+    rw [hV] at this
+    norm_num at this
+
+end SymmetryLadderJ
+
+#check @SymmetryLadderJ.eq_zero_of_reach_set
+#check @SymmetryLadderJ.succ_eq_of_local_max
+#print axioms SymmetryLadderJ.eq_zero_of_absorbing_as_case
+#print axioms SymmetryLadderJ.swap_reach_case
+#print axioms SymmetryLadderJ.const_on_closed_class
+#print axioms SymmetryLadderJ.spread_unique
+#print axioms SymmetryLadderJ.mass_off_tendsto_zero
+#print axioms SymmetryLadderJ.gaps_sum_tendsto_spread
+#print axioms SymmetryLadderJ.absorbLimit_conserved
+#print axioms SymmetryLadderJ.sum_conserved
+#print axioms SymmetryLadderJ.gaps_sum_tendsto
+#print axioms SymmetryLadderJ.exists_recurrent
+#print axioms SymmetryLadderJ.classLimit_conserved
+#print axioms SymmetryLadderJ.classLimit_eq_one
+#print axioms SymmetryLadderJ.classLimit_eq_zero
+#print axioms SymmetryLadderJ.classReps_exists
+#print axioms SymmetryLadderJ.sum_conserved_classes
+#print axioms SymmetryLadderJ.conserved_eq_sum_classes
+#print axioms SymmetryLadderJ.sum_classLimit_eq_one
+#print axioms SymmetryLadderJ.gaps_sum_tendsto_classes
+#print axioms SymmetryLadderJ.conserved_eq_sum
+#print axioms SymmetryLadderJ.sum_absorbLimit_eq_one
+#print axioms SymmetryLadderJ.gaps_sum_tendsto_absorbed
+#print axioms SymmetryLadderJ.swap_square_wall
+#print axioms SymmetryLadderJ.signed_square_wall
+#print axioms SymmetryLadderJ.signed_absorbing_wall
+#print axioms SymmetryLadderJ.signed_lock_wall
+#print axioms SymmetryLadderJ.telescope_le_wall
+#print axioms SymmetryLadderJ.reach_set_wall
+#print axioms SymmetryLadderJ.closed_not_connected_wall
+#print axioms SymmetryLadderJ.leak_wall
+#print axioms SymmetryLadderJ.swap_alternation_wall
+#print axioms SymmetryLadderJ.three_ends_wall

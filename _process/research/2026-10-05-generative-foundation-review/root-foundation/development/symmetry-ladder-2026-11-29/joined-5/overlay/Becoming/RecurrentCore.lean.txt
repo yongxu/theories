@@ -1,0 +1,511 @@
+import Becoming.CoarserSteps
+
+/-!
+# The recurrent core of a determined law, and the group it carries (row SY, third part, lane H)
+
+AI-written draft, 29 November 2026. Not landed; nothing here is counted on any front.
+
+At an idempotent scale `k` of a determined law `T` (`CoarserSteps.IdempotentScale`), a
+configuration is in the core (`InCore T k x`) where the `k`-fold step fixes it.
+
+* **The core.** The `k`-fold step of any configuration is in the core (`coarser_inCore`, the
+  field of `IdempotentScale` unfolded); `T` carries the core into itself (`inCore_step`); on the
+  core `k` steps of `T` are the identity (the definition), and so is every multiple of `k`
+  (`core_period`, `Law.orbit_mul` with `InCore` unfolded).
+* **The core is what returns.** `x` is in the core exactly where `x` returns under `T` in the
+  sense of `Becoming.Recurrence` (`Law.Returns`, read on the orbit by `Law.returns_iff`):
+  `inCore_iff_returns`. No premise beyond the idempotent scale. So the core does not depend on
+  which idempotent scale is chosen (`inCore_scale_irrel`), and it is the eventual image: `x` is in
+  the core exactly where it can be had at every step (`inCore_iff_reachable`), with no list. So at
+  an idempotent scale the law keeps every possibility exactly where every configuration is in the
+  core (`keeps_iff_all_core`), the join with `Recurrence`'s `KeepsPossibilities`. The scale is
+  needed: at `k = 1` the three-cycle has an empty core, while every configuration returns
+  (`cycle3_scale_wall`).
+* **On the core nothing is lost, and the law is undone.** The law restricted to the core
+  (`coreLaw`, on the subtype `Core`) returns everywhere, so it merges nothing by
+  `Law.lossless_of_returns` (`coreLaw_lossless`); two core configurations that `T` erases are equal
+  by `Law.Lossless.cancel` (`core_erased_eq`), and `T` is injective on the core by
+  `Law.lossless_iff` (`core_step_injective`). More: for `k ≥ 1` the core law is a bijection of the
+  core, with two-sided inverse `k - 1` of its steps (`coreLaw_inverse`). The premises are needed:
+  at `k = 0` every configuration is core and the merge breaks each of these laws
+  (`core_zero_scale_wall`); at `k = 1` the merge sends the core configuration `a` and the
+  configuration `b` outside the core to one configuration (`core_off_core_wall`).
+* **The group found.** The powers of the core law (`CoarserSteps.powers`) form a
+  `SymmetryLadder.MapFamily` that is `Invertible` (`coreFamily_invertible`); each member has a
+  two-sided inverse in the family (`coreFamily_two_sided`): the inverse of `n` steps is `j * n`
+  steps where `k = 1 + j`. Each member is, at every configuration, one of the first `k` powers,
+  `n % k` steps for `n` steps (`coreFamily_residue`, through `CoreHelpers.div_mod_decomp`, which
+  brings no axiom). On residues the group is built: the residues modulo `m + 1` under addition
+  of remainders are a `WeightedCourses.WeightGroup` (`residueGroup`), and they act on the core at
+  scale `m + 1` (`resAct`): the residue `0` acts as the identity (`resAct_one`), a sum as the
+  composite (`resAct_mul`), an inverse undoes (`resAct_inv`), and the members of the family are
+  exactly the actions of residues (`coreFamily_eq_resAct`, `resAct_mem`). Built with no choice and
+  no decidability. By `MapFamily.reaches_symm` reach among core configurations returns
+  (`core_reach_returns`); the way back is `j * n` steps for `n` steps, and the end of the reach
+  need not be assumed in the core (`core_reach_back`). Not built: a group whose elements are the
+  maps themselves, since its laws are equations of functions and need function extensionality.
+* **The other half.** Where a list holds every configuration, every iterate from the list's
+  length on returns (`returns_from_list_length`, by `Law.returns_of_reachable`), so `k = l.length + 1`
+  serves in `reaches_returning_of_list`. A configuration none of whose iterates returns has an
+  orbit that never revisits (`new_of_never_returns`), so no list holds its orbit
+  (`orbit_unlisted_of_never_returns`, by `unlisted_of_new`), and none holds every configuration
+  (`unlisted_of_never_returns`, a call of the former). No double negation is needed.
+* **Witnesses.** The three-cycle has the whole space as core at `k = 3` (`cycle3_core`); the
+  merge has core `{a, c}` at `k = 1` (`merge3_core`), and `b` does not return (`merge3_b_not_returns`).
+
+Known mathematics (review/LITERATURE.md S14: ProofWiki, "Element has Idempotent Power in Finite
+Semigroup"; Encyclopedia of Mathematics, "Cyclic semi-group"): every element of a finite
+semigroup has an idempotent power, and the kernel of a finite monogenic semigroup is a cyclic
+group of order its period whose identity is that idempotent. Here the semigroup is the iterates
+of `T`, the idempotent is the `k`-fold step, and the kernel acts on the core. The core described
+by returning and by the eventual image at an idempotent scale, with no list, is this module's own
+form.
+-/
+
+namespace Becoming.RecurrentCore
+
+open Becoming
+open Becoming.SymmetryLadder
+open Becoming.CoarserSteps
+
+universe u
+
+variable {S : Type u}
+
+/-! ## The core at a scale -/
+
+/-- `x` is in the core of `T` at scale `k`: the `k`-fold step fixes it. -/
+def InCore (T : S → S) (k : Nat) (x : S) : Prop := coarser T k x = x
+
+/-- One step of the law commutes with its `k`-fold step. -/
+theorem coarser_step (T : S → S) (k : Nat) (x : S) : coarser T k (T x) = T (coarser T k x) :=
+  (Law.orbit_shift T x k).symm
+
+/-- At an idempotent scale, the `k`-fold step of any configuration is in the core. -/
+theorem coarser_inCore {T : S → S} {k : Nat} (scale : IdempotentScale T k) (x : S) :
+    InCore T k (coarser T k x) :=
+  scale.2 x
+
+/-- `T` carries the core into itself. -/
+theorem inCore_step {T : S → S} {k : Nat} {x : S} (core : InCore T k x) : InCore T k (T x) :=
+  (coarser_step T k x).trans (congrArg T core)
+
+/-- Every iterate of a core configuration is in the core. -/
+theorem inCore_orbit {T : S → S} {k : Nat} {x : S} (core : InCore T k x) :
+    ∀ n, InCore T k (Law.orbit T x n)
+  | 0 => core
+  | n + 1 => inCore_step (inCore_orbit core n)
+
+/-- On the core, every multiple of `k` steps of `T` is the identity (`Law.orbit_mul`). -/
+theorem core_period {T : S → S} {k : Nat} {x : S} (core : InCore T k x) :
+    ∀ c, Law.orbit T x (k * c) = x :=
+  Law.orbit_mul core
+
+/-! ## The core is exactly what returns -/
+
+/-- At an idempotent scale, every positive multiple of `k` steps lands where `k` steps land. -/
+theorem orbit_mul_scale {T : S → S} {k : Nat} (scale : IdempotentScale T k) (x : S) :
+    ∀ c, Law.orbit T x (k * (c + 1)) = coarser T k x
+  | 0 => congrArg (Law.orbit T x) (Nat.mul_one k)
+  | c + 1 => (Law.orbit_add T x (k * (c + 1)) k).trans
+      ((congrArg (fun z => Law.orbit T z k) (orbit_mul_scale scale x c)).trans (scale.2 x))
+
+/-- **The core is what returns.** At an idempotent scale `k` of `T`, `x` is in the core exactly
+where `x` returns under `T` (`Law.Returns`: some positive number of steps brings it back). -/
+theorem inCore_iff_returns {T : S → S} {k : Nat} (scale : IdempotentScale T k) {x : S} :
+    InCore T k x ↔ Law.Returns T x :=
+  ⟨fun core => Law.returns_iff.mpr ⟨k, scale.1, core⟩,
+   fun returns => match Law.returns_iff.mp returns with
+    | ⟨p, pos, back⟩ => match p, pos, back with
+      | q + 1, _, back =>
+        (orbit_mul_scale scale x q).symm.trans
+          ((congrArg (Law.orbit T x) (Nat.mul_comm k (q + 1))).trans (Law.orbit_mul back k))⟩
+
+/-- **The core does not depend on the scale.** At two idempotent scales `k` and `k'` of `T`, the
+cores are the same: two calls of `inCore_iff_returns`. -/
+theorem inCore_scale_irrel {T : S → S} {k k' : Nat} (scale : IdempotentScale T k)
+    (scale' : IdempotentScale T k') {x : S} : InCore T k x ↔ InCore T k' x :=
+  (inCore_iff_returns scale).trans (inCore_iff_returns scale').symm
+
+/-- **At an idempotent scale the core is the eventual image.** Where `k` is an idempotent scale
+of `T`, `x` is in the core exactly where `x` can be had at every step (`Law.Reachable`): a
+returning configuration can be had at every step (`Branching.Returns.reachable`), and one had at
+`k` steps is the `k`-fold step of some configuration, which is in the core. No list holding the
+configurations is needed. -/
+theorem inCore_iff_reachable {T : S → S} {k : Nat} (scale : IdempotentScale T k) {x : S} :
+    InCore T k x ↔ ∀ n, Law.Reachable T n x :=
+  ⟨fun core n => Branching.Returns.reachable ((inCore_iff_returns scale).mp core) n,
+   fun reach => match Law.reachable_iff.mp (reach k) with
+    | ⟨y, e⟩ => Eq.subst (motive := InCore T k) e (coarser_inCore scale y)⟩
+
+/-- **At an idempotent scale, keeping every possibility is all core.** Where `k` is an idempotent
+scale of `T`, `T` keeps every possibility (`Law.KeepsPossibilities`) exactly where every
+configuration is in the core, and so, by `inCore_iff_returns`, exactly where every configuration
+returns. No list holding the configurations is needed (compare `Law.returns_iff_keeps`, which
+asks for one). -/
+theorem keeps_iff_all_core {T : S → S} {k : Nat} (scale : IdempotentScale T k) :
+    Law.KeepsPossibilities T ↔ ∀ x, InCore T k x :=
+  ⟨fun keeps x => (inCore_iff_reachable scale).mpr (fun n => keeps n x),
+   fun core n x => (inCore_iff_reachable scale).mp (core x) n⟩
+
+/-! ## The law on the core loses nothing -/
+
+/-- The core configurations of `T` at scale `k`. -/
+abbrev Core (T : S → S) (k : Nat) : Type u := {x : S // InCore T k x}
+
+/-- `T` restricted to its core. -/
+def coreLaw (T : S → S) (k : Nat) : Core T k → Core T k :=
+  fun z => ⟨T z.val, inCore_step z.property⟩
+
+/-- The core law's orbit is `T`'s orbit. -/
+theorem coreLaw_orbit (T : S → S) (k : Nat) (z : Core T k) :
+    ∀ n, (Law.orbit (coreLaw T k) z n).val = Law.orbit T z.val n
+  | 0 => rfl
+  | n + 1 => congrArg T (coreLaw_orbit T k z n)
+
+/-- `k` steps of the core law are the identity. -/
+theorem coreLaw_period (T : S → S) (k : Nat) (z : Core T k) : Law.orbit (coreLaw T k) z k = z :=
+  Subtype.ext ((coreLaw_orbit T k z k).trans z.property)
+
+/-- For `k ≥ 1`, every core configuration returns under the core law. -/
+theorem coreLaw_returns {T : S → S} {k : Nat} (pos : 1 ≤ k) (z : Core T k) :
+    Law.Returns (coreLaw T k) z :=
+  Law.returns_iff.mpr ⟨k, pos, coreLaw_period T k z⟩
+
+/-- For `k ≥ 1`, the core law merges nothing: `Law.lossless_of_returns`. -/
+theorem coreLaw_lossless {T : S → S} {k : Nat} (pos : 1 ≤ k) : Law.Lossless (coreLaw T k) :=
+  Law.lossless_of_returns (coreLaw_returns pos)
+
+/-- **On the core nothing is erased.** For `k ≥ 1`, two configurations in the core of `T` at `k`
+that `T` erases are equal: `Law.Lossless.cancel` at the core law. -/
+theorem core_erased_eq {T : S → S} {k : Nat} (pos : 1 ≤ k) {x y : S} (hx : InCore T k x)
+    (hy : InCore T k y) (erased : Erased T x y) : x = y :=
+  match erased with
+  | ⟨n, same⟩ => congrArg Subtype.val
+      (Law.Lossless.cancel (coreLaw_lossless pos) (x := ⟨x, hx⟩) (y := ⟨y, hy⟩) n
+        (Subtype.ext ((coreLaw_orbit T k ⟨x, hx⟩ n).trans
+          (same.trans (coreLaw_orbit T k ⟨y, hy⟩ n).symm))))
+
+/-- For `k ≥ 1`, `T` is injective on its core at `k`: `Law.lossless_iff` at the core law. -/
+theorem core_step_injective {T : S → S} {k : Nat} (pos : 1 ≤ k) {x y : S} (hx : InCore T k x)
+    (hy : InCore T k y) (same : T x = T y) : x = y :=
+  congrArg Subtype.val (Law.lossless_iff.mp (coreLaw_lossless pos) ⟨x, hx⟩ ⟨y, hy⟩ (Subtype.ext same))
+
+/-- **On the core the law is undone.** For `k ≥ 1`, the law on the core at scale `k` is a
+bijection of the core, with two-sided inverse `k - 1` of its own steps: after one step, `k - 1`
+more come back, and `k - 1` steps followed by one are `k` steps, the identity on the core. -/
+theorem coreLaw_inverse {T : S → S} {k : Nat} (pos : 1 ≤ k) (z : Core T k) :
+    Law.orbit (coreLaw T k) (coreLaw T k z) (k - 1) = z ∧
+      coreLaw T k (Law.orbit (coreLaw T k) z (k - 1)) = z :=
+  match k, pos, z with
+  | 0, le, _ => absurd le (Nat.not_succ_le_zero 0)
+  | j + 1, _, z =>
+    Eq.subst (motive := fun i => Law.orbit (coreLaw T (j + 1)) (coreLaw T (j + 1) z) i = z ∧
+        coreLaw T (j + 1) (Law.orbit (coreLaw T (j + 1)) z i) = z)
+      (Naturals.add_sub_cancel j 1).symm
+      ⟨(Law.orbit_shift (coreLaw T (j + 1)) z j).symm.trans (coreLaw_period T (j + 1) z),
+       coreLaw_period T (j + 1) z⟩
+
+/-! ## The group found -/
+
+/-- The powers of the core law, as a family of maps on the core. -/
+def coreFamily (T : S → S) (k : Nat) : MapFamily (Core T k) := powers (coreLaw T k)
+
+/-- **Each power of the law on its core has a two-sided inverse among the powers.** For `k ≥ 1`,
+write `k = 1 + j`; `j * n` steps of the core law undo `n` steps, before and after. No choice or
+decidability is used. -/
+theorem coreFamily_two_sided {T : S → S} {k : Nat} (pos : 1 ≤ k) {g : Core T k → Core T k}
+    (mem : (coreFamily T k).mem g) :
+    ∃ h, (coreFamily T k).mem h ∧ ∀ z, h (g z) = z ∧ g (h z) = z :=
+  match mem, le_dest pos with
+  | ⟨n, eg⟩, ⟨j, hk⟩ =>
+    have total : n + j * n = k * n :=
+      (congrArg (· + j * n) (Nat.one_mul n)).symm.trans
+        ((add_mul_split 1 j n).symm.trans (congrArg (· * n) hk.symm))
+    have back : ∀ z, Law.orbit (coreLaw T k) z (n + j * n) = z := fun z =>
+      (congrArg (Law.orbit (coreLaw T k) z) total).trans (Law.orbit_mul (coreLaw_period T k z) n)
+    ⟨fun z => Law.orbit (coreLaw T k) z (j * n), ⟨j * n, fun _ => rfl⟩, fun z =>
+      ⟨(congrArg (fun w => Law.orbit (coreLaw T k) w (j * n)) (eg z)).trans
+          ((Law.orbit_add (coreLaw T k) z n (j * n)).symm.trans (back z)),
+       (eg _).trans ((Law.orbit_add (coreLaw T k) z (j * n) n).symm.trans
+          ((congrArg (Law.orbit (coreLaw T k) z) (Nat.add_comm (j * n) n)).trans (back z)))⟩⟩
+
+/-- **The powers of the law on its core are invertible**, as a `MapFamily`: the left half of
+`coreFamily_two_sided`. -/
+theorem coreFamily_invertible {T : S → S} {k : Nat} (pos : 1 ≤ k) :
+    (coreFamily T k).Invertible :=
+  fun _ mem => match coreFamily_two_sided pos mem with
+  | ⟨h, hh, both⟩ => ⟨h, hh, fun z => (both z).1⟩
+
+/-- On the core, `n` steps of the core law are `n % k` steps, for `k ≥ 1`: `n` is whole periods
+and its remainder (`CoreHelpers.div_mod_decomp`), and whole periods are the identity there. -/
+theorem coreLaw_orbit_mod {T : S → S} {k : Nat} (pos : 1 ≤ k) (z : Core T k) (n : Nat) :
+    Law.orbit (coreLaw T k) z n = Law.orbit (coreLaw T k) z (n % k) :=
+  (congrArg (Law.orbit (coreLaw T k) z) (CoreHelpers.div_mod_decomp (y := k) pos n).1).trans
+    ((Law.orbit_add (coreLaw T k) z ((n / k) * k) (n % k)).trans
+      (congrArg (fun w => Law.orbit (coreLaw T k) w (n % k))
+        ((congrArg (Law.orbit (coreLaw T k) z) (Nat.mul_comm (n / k) k)).trans
+          (Law.orbit_mul (coreLaw_period T k z) (n / k)))))
+
+/-- **Each power of the law on its core is one of the first `k`.** For `k ≥ 1`, every member of
+the family of the core law's powers is, at every core configuration, `r` steps of the core law
+for one `r < k`: `n` steps are `n % k` steps. -/
+theorem coreFamily_residue {T : S → S} {k : Nat} (pos : 1 ≤ k) {g : Core T k → Core T k}
+    (mem : (coreFamily T k).mem g) : ∃ r, r < k ∧ ∀ z, g z = Law.orbit (coreLaw T k) z r :=
+  match mem with
+  | ⟨n, eg⟩ => ⟨n % k, (CoreHelpers.div_mod_decomp (y := k) pos n).2,
+      fun z => (eg z).trans (coreLaw_orbit_mod pos z n)⟩
+
+/-! ## The residues modulo `m + 1`, a group acting on the core -/
+
+/-- Whole periods drop out of a remainder. -/
+theorem add_mul_mod_succ (m r : Nat) : ∀ d, (r + (m + 1) * d) % (m + 1) = r % (m + 1)
+  | 0 => rfl
+  | d + 1 =>
+    (congrArg (fun z => (r + z) % (m + 1)) (Nat.mul_succ (m + 1) d)).trans
+      ((congrArg (· % (m + 1)) (Nat.add_assoc r ((m + 1) * d) (m + 1)).symm).trans
+        ((CoreHelpers.mod_add_self (m + 1) (Nat.succ_pos m) (r + (m + 1) * d)).trans
+          (add_mul_mod_succ m r d)))
+
+/-- A remainder added to: the remainder of the sum. -/
+theorem mod_add_mod_succ (m x c : Nat) : (x % (m + 1) + c) % (m + 1) = (x + c) % (m + 1) :=
+  have split : x + c = x % (m + 1) + c + (m + 1) * (x / (m + 1)) :=
+    (congrArg (· + c) (CoreHelpers.div_mod_decomp (y := m + 1) (Nat.succ_pos m) x).1).trans
+      ((Nat.add_assoc _ _ c).trans ((Nat.add_comm _ _).trans
+        (congrArg (x % (m + 1) + c + ·) (Nat.mul_comm (x / (m + 1)) (m + 1)))))
+  (add_mul_mod_succ m (x % (m + 1) + c) (x / (m + 1))).symm.trans
+    (congrArg (· % (m + 1)) split.symm)
+
+/-- The same on the other side. -/
+theorem add_mod_mod_succ (m x c : Nat) : (c + x % (m + 1)) % (m + 1) = (c + x) % (m + 1) :=
+  (congrArg (· % (m + 1)) (Nat.add_comm c (x % (m + 1)))).trans
+    ((mod_add_mod_succ m x c).trans (congrArg (· % (m + 1)) (Nat.add_comm x c)))
+
+/-- A whole period leaves no remainder. -/
+theorem mod_self_succ (m : Nat) : (m + 1) % (m + 1) = 0 :=
+  (congrArg (· % (m + 1)) (Nat.zero_add (m + 1)).symm).trans
+    ((CoreHelpers.mod_add_self (m + 1) (Nat.succ_pos m) 0).trans
+      (CoreHelpers.mod_eq_self_of_lt (r := 0) (y := m + 1) (Nat.succ_pos m) (Nat.succ_pos m)))
+
+/-- Addition of residues modulo `m + 1`: the remainder of the sum. -/
+def resAdd (m : Nat) (a b : Fin (m + 1)) : Fin (m + 1) :=
+  ⟨(a.val + b.val) % (m + 1),
+   (CoreHelpers.div_mod_decomp (y := m + 1) (Nat.succ_pos m) (a.val + b.val)).2⟩
+
+/-- The residue that undoes `a` modulo `m + 1`. -/
+def resNeg (m : Nat) (a : Fin (m + 1)) : Fin (m + 1) :=
+  ⟨(m + 1 - a.val) % (m + 1),
+   (CoreHelpers.div_mod_decomp (y := m + 1) (Nat.succ_pos m) (m + 1 - a.val)).2⟩
+
+/-- **The residues modulo `m + 1` are a group** under addition of remainders, with `0` as unit
+and `(m + 1 - a) % (m + 1)` as the inverse of `a`: a `WeightedCourses.WeightGroup`, its laws
+proved through `CoreHelpers`' remainder lemmas, which bring no axiom. -/
+def residueGroup (m : Nat) : WeightedCourses.WeightGroup (Fin (m + 1)) where
+  mul := resAdd m
+  one := ⟨0, Nat.succ_pos m⟩
+  inv := resNeg m
+  mul_assoc a b c := Fin.eq_of_val_eq
+    ((mod_add_mod_succ m (a.val + b.val) c.val).trans
+      ((congrArg (· % (m + 1)) (Nat.add_assoc a.val b.val c.val)).trans
+        (add_mod_mod_succ m (b.val + c.val) a.val).symm))
+  one_mul a := Fin.eq_of_val_eq
+    ((congrArg (· % (m + 1)) (Nat.zero_add a.val)).trans
+      (CoreHelpers.mod_eq_self_of_lt (y := m + 1) (Nat.succ_pos m) a.isLt))
+  mul_one a := Fin.eq_of_val_eq
+    (CoreHelpers.mod_eq_self_of_lt (y := m + 1) (Nat.succ_pos m) a.isLt)
+  inv_mul a := Fin.eq_of_val_eq
+    ((mod_add_mod_succ m (m + 1 - a.val) a.val).trans
+      ((congrArg (· % (m + 1)) (Naturals.sub_add_cancel (Nat.le_of_lt a.isLt))).trans
+        (mod_self_succ m)))
+  mul_inv a := Fin.eq_of_val_eq
+    ((add_mod_mod_succ m (m + 1 - a.val) a.val).trans
+      ((congrArg (· % (m + 1)) (Naturals.add_sub_of_le (Nat.le_of_lt a.isLt))).trans
+        (mod_self_succ m)))
+
+/-- The residue `r` acting on the core at scale `m + 1`: `r` steps of the core law. -/
+def resAct (T : S → S) (m : Nat) (r : Fin (m + 1)) (z : Core T (m + 1)) : Core T (m + 1) :=
+  Law.orbit (coreLaw T (m + 1)) z r.val
+
+/-- The residue `0` acts as the identity. -/
+theorem resAct_one (T : S → S) (m : Nat) (z : Core T (m + 1)) :
+    resAct T m (residueGroup m).one z = z :=
+  rfl
+
+/-- **A sum of residues acts as the composite**: `(a + b) % (m + 1)` steps on the core are `b`
+steps and then `a` steps (`coreLaw_orbit_mod`). -/
+theorem resAct_mul (T : S → S) (m : Nat) (a b : Fin (m + 1)) (z : Core T (m + 1)) :
+    resAct T m ((residueGroup m).mul a b) z = resAct T m a (resAct T m b z) :=
+  (coreLaw_orbit_mod (k := m + 1) (Nat.le_add_left 1 m) z (a.val + b.val)).symm.trans
+    ((congrArg (Law.orbit (coreLaw T (m + 1)) z) (Nat.add_comm a.val b.val)).trans
+      (Law.orbit_add (coreLaw T (m + 1)) z b.val a.val))
+
+/-- The inverse residue undoes the action. -/
+theorem resAct_inv (T : S → S) (m : Nat) (a : Fin (m + 1)) (z : Core T (m + 1)) :
+    resAct T m ((residueGroup m).inv a) (resAct T m a z) = z :=
+  (resAct_mul T m ((residueGroup m).inv a) a z).symm.trans
+    (congrArg (fun r => resAct T m r z) ((residueGroup m).inv_mul a))
+
+/-- The action of a residue is a member of the family of the core law's powers. -/
+theorem resAct_mem (T : S → S) (m : Nat) (r : Fin (m + 1)) :
+    (coreFamily T (m + 1)).mem (resAct T m r) :=
+  ⟨r.val, fun _ => rfl⟩
+
+/-- **The family of the core law's powers is the residues acting.** At scale `m + 1`, every
+member of the family is, at every core configuration, the action of one residue. -/
+theorem coreFamily_eq_resAct {T : S → S} {m : Nat} {g : Core T (m + 1) → Core T (m + 1)}
+    (mem : (coreFamily T (m + 1)).mem g) : ∃ r : Fin (m + 1), ∀ z, g z = resAct T m r z :=
+  match coreFamily_residue (Nat.le_add_left 1 m) mem with
+  | ⟨r, lt, eg⟩ => ⟨⟨r, lt⟩, eg⟩
+
+/-- **Reach among core configurations returns.** For `k ≥ 1`, where some number of steps of `T`
+brings a core configuration `x` to a core configuration `y`, some number brings `y` back to `x`:
+`MapFamily.reaches_symm` at the invertible family of the core law's powers. -/
+theorem core_reach_returns {T : S → S} {k : Nat} (pos : 1 ≤ k) {x y : S} (hx : InCore T k x)
+    (hy : InCore T k y) (reach : ∃ n, Law.orbit T x n = y) : ∃ m, Law.orbit T y m = x :=
+  match reach with
+  | ⟨n, e⟩ =>
+    match (coreFamily T k).reaches_symm (coreFamily_invertible pos) (x := ⟨x, hx⟩) (y := ⟨y, hy⟩)
+      ⟨fun z => Law.orbit (coreLaw T k) z n, ⟨n, fun _ => rfl⟩,
+        Subtype.ext ((coreLaw_orbit T k ⟨x, hx⟩ n).trans e)⟩ with
+    | ⟨_, ⟨m, eg⟩, back⟩ =>
+      ⟨m, (coreLaw_orbit T k ⟨y, hy⟩ m).symm.trans
+        (congrArg Subtype.val ((eg ⟨y, hy⟩).symm.trans back))⟩
+
+/-- **Reach from a core configuration returns, with the way back given.** For `k ≥ 1`, where
+`n` steps of `T` bring a configuration `x` in the core at `k` to `y`, then `(k - 1) * n` steps
+bring `y` back to `x`. That `y` is in the core is not assumed: it follows (`inCore_orbit`). -/
+theorem core_reach_back {T : S → S} {k : Nat} (pos : 1 ≤ k) {x y : S} {n : Nat}
+    (hx : InCore T k x) (e : Law.orbit T x n = y) : Law.orbit T y ((k - 1) * n) = x :=
+  match k, pos, hx with
+  | 0, le, _ => absurd le (Nat.not_succ_le_zero 0)
+  | j + 1, _, hx =>
+    Eq.subst (motive := fun i => Law.orbit T y (i * n) = x) (Naturals.add_sub_cancel j 1).symm
+      (Eq.subst (motive := fun w => Law.orbit T w (j * n) = x) e
+        ((Law.orbit_add T x n (j * n)).symm.trans
+          ((congrArg (Law.orbit T x) ((Nat.add_comm n (j * n)).trans (Nat.succ_mul j n).symm)).trans
+            (core_period hx n))))
+
+/-! ## The other half: where a list holds every configuration -/
+
+/-- **Every iterate from the list's length on returns.** Where a list holds every configuration,
+`l.length + n` steps of `T` from any configuration reach a returning one:
+`Law.returns_of_reachable`, since that configuration can be had `l.length` steps on. -/
+theorem returns_from_list_length (T : S → S) (l : List S) (all : ∀ x, x ∈ l) (x : S) (n : Nat) :
+    Law.Returns T (Law.orbit T x (l.length + n)) :=
+  Law.returns_of_reachable all (Law.reachable_iff.mpr ⟨Law.orbit T x n,
+    (Law.orbit_add T x n l.length).symm.trans (congrArg (Law.orbit T x) (Nat.add_comm n l.length))⟩)
+
+/-- **Every configuration reaches a returning one.** Where a list holds every configuration,
+there is `k ≥ 1` such that the `k`-th iterate of every configuration returns under `T`: `k` can
+be `l.length + 1` (`returns_from_list_length`). -/
+theorem reaches_returning_of_list (T : S → S) (l : List S) (all : ∀ x, x ∈ l) :
+    ∃ k, 1 ≤ k ∧ ∀ x, Law.Returns T (Law.orbit T x k) :=
+  ⟨l.length + 1, Nat.le_add_left 1 l.length, fun x => returns_from_list_length T l all x 1⟩
+
+/-- Where no iterate of `x` returns, the orbit of `x` never revisits a configuration. -/
+theorem new_of_never_returns {T : S → S} {x : S}
+    (never : ∀ n, ¬ Law.Returns T (Law.orbit T x n)) :
+    ∀ i j, i < j → Law.orbit T x i ≠ Law.orbit T x j :=
+  fun i j lt same => match le_dest (lt : i + 1 ≤ j) with
+  | ⟨m, hj⟩ => never i (Law.returns_iff.mpr
+      ⟨1 + m, Nat.lt_of_lt_of_le Nat.zero_lt_one (Nat.le_add_right 1 m),
+       (Law.orbit_add T x i (1 + m)).symm.trans
+         ((congrArg (Law.orbit T x) ((Nat.add_assoc i 1 m).symm.trans hj.symm)).trans same.symm)⟩)
+
+/-- **Sharper: no list holds even the orbit.** Where no iterate of `x` returns, no list holds
+every configuration of the orbit of `x`: `unlisted_of_new` of `Becoming.Recurrence`. -/
+theorem orbit_unlisted_of_never_returns {T : S → S} {x : S}
+    (never : ∀ n, ¬ Law.Returns T (Law.orbit T x n)) :
+    ¬ ∃ l : List S, ∀ n, Law.orbit T x n ∈ l :=
+  unlisted_of_new (new_of_never_returns never)
+
+/-- **A law with a configuration none of whose iterates returns has no list holding every
+configuration**: a list of every configuration holds the orbit (`orbit_unlisted_of_never_returns`). -/
+theorem unlisted_of_never_returns {T : S → S} {x : S}
+    (never : ∀ n, ¬ Law.Returns T (Law.orbit T x n)) : ¬ ∃ l : List S, ∀ y, y ∈ l :=
+  fun ⟨l, all⟩ => orbit_unlisted_of_never_returns never ⟨l, fun _ => all _⟩
+
+/-! ## Witnesses -/
+
+/-- The three-cycle: `3` is an idempotent scale and every configuration is in the core. -/
+theorem cycle3_core : IdempotentScale Cycle3.law 3 ∧ ∀ x, InCore Cycle3.law 3 x :=
+  ⟨⟨Nat.le_add_left 1 2, fun x => by cases x <;> rfl⟩, cycle3_strict.1⟩
+
+/-- The merge: `1` is an idempotent scale and the core is exactly `{a, c}`. -/
+theorem merge3_core :
+    IdempotentScale Merge3.law 1 ∧ ∀ x, InCore Merge3.law 1 x ↔ (x = Three.a ∨ x = Three.c) := by
+  refine ⟨⟨Nat.le_refl 1, fun x => by cases x <;> rfl⟩, fun x => ?_⟩
+  cases x
+  · exact ⟨fun _ => Or.inl rfl, fun _ => rfl⟩
+  · exact ⟨fun h => Three.noConfusion (h : Three.a = Three.b),
+      fun h => h.elim (fun e => Three.noConfusion e) (fun e => Three.noConfusion e)⟩
+  · exact ⟨fun _ => Or.inr rfl, fun _ => rfl⟩
+
+/-- Under the merge, `b` does not return: `inCore_iff_returns` at the scale `1`. -/
+theorem merge3_b_not_returns : ¬ Law.Returns Merge3.law Three.b :=
+  fun ret => Three.noConfusion
+    ((inCore_iff_returns merge3_core.1).mpr ret : Three.a = Three.b)
+
+/-! ## Walls: the premises are needed -/
+
+/-- **The idempotent scale is needed in `inCore_iff_returns`.** At `k = 1` the three-cycle is
+no idempotent scale, no configuration is in its core, and every configuration returns. -/
+theorem cycle3_scale_wall :
+    ¬ IdempotentScale Cycle3.law 1 ∧ (∀ x, ¬ InCore Cycle3.law 1 x) ∧
+      ∀ x, Law.Returns Cycle3.law x :=
+  ⟨fun scale => Cycle3.symmetry_without_conserved.2.1 (Cycle3.law Three.a) (scale.2 Three.a),
+   fun x core => Cycle3.symmetry_without_conserved.2.1 x core,
+   fun x => (inCore_iff_returns cycle3_core.1).mp (cycle3_core.2 x)⟩
+
+/-- Under the merge, `a` stays at `a`. -/
+theorem merge3_orbit_a : ∀ n, Law.orbit Merge3.law Three.a n = Three.a
+  | 0 => rfl
+  | n + 1 => congrArg Merge3.law (merge3_orbit_a n)
+
+/-- Under the merge, `b` is at `a` after one step and every later one. -/
+theorem merge3_orbit_b : ∀ n, Law.orbit Merge3.law Three.b (n + 1) = Three.a
+  | 0 => rfl
+  | n + 1 => congrArg Merge3.law (merge3_orbit_b n)
+
+/-- **The premise `1 ≤ k` is needed** in `coreLaw_returns`, `coreLaw_lossless`, `core_erased_eq`,
+`core_step_injective`, `coreFamily_invertible` and `core_reach_returns`. At `k = 0` every
+configuration is in the core; under the merge, `a` and `b` are erased and sent to one
+configuration though different; `b` does not return under the law on the core; that law merges;
+its powers are not invertible; and `b` reaches `a` while `a` never reaches `b`. -/
+theorem core_zero_scale_wall :
+    (∀ x, InCore Merge3.law 0 x) ∧ Erased Merge3.law Three.a Three.b ∧
+      Merge3.law Three.a = Merge3.law Three.b ∧ Three.a ≠ Three.b ∧
+      ¬ Law.Returns (coreLaw Merge3.law 0) ⟨Three.b, rfl⟩ ∧
+      ¬ Law.Lossless (coreLaw Merge3.law 0) ∧ ¬ (coreFamily Merge3.law 0).Invertible ∧
+      Law.orbit Merge3.law Three.b 1 = Three.a ∧ ¬ ∃ m, Law.orbit Merge3.law Three.a m = Three.b :=
+  ⟨fun _ => rfl, ⟨1, rfl⟩, rfl, fun h => Three.noConfusion h,
+   fun ret => match Law.returns_iff.mp ret with
+    | ⟨p, pos, back⟩ => match p, pos, back with
+      | 0, lt, _ => absurd lt (Nat.lt_irrefl 0)
+      | q + 1, _, back => Three.noConfusion
+          ((merge3_orbit_b q).symm.trans
+            ((coreLaw_orbit Merge3.law 0 ⟨Three.b, rfl⟩ (q + 1)).symm.trans
+              (congrArg Subtype.val back)) : Three.a = Three.b),
+   fun lossless => Three.noConfusion
+     (congrArg Subtype.val (Law.lossless_iff.mp lossless ⟨Three.a, rfl⟩ ⟨Three.b, rfl⟩
+       (Subtype.ext rfl)) : Three.a = Three.b),
+   fun inv => match inv (coreLaw Merge3.law 0) ⟨1, fun _ => rfl⟩ with
+    | ⟨h, _, back⟩ => Three.noConfusion
+        (congrArg Subtype.val ((back ⟨Three.a, rfl⟩).symm.trans
+          ((congrArg h (Subtype.ext rfl :
+              coreLaw Merge3.law 0 ⟨Three.a, rfl⟩ = coreLaw Merge3.law 0 ⟨Three.b, rfl⟩)).trans
+            (back ⟨Three.b, rfl⟩))) : Three.a = Three.b),
+   rfl,
+   fun ⟨m, e⟩ => Three.noConfusion ((merge3_orbit_a m).symm.trans e : Three.a = Three.b)⟩
+
+/-- **The core premises `hx` and `hy` are needed** in `core_erased_eq` and
+`core_step_injective`. At the idempotent scale `1` of the merge, `a` is in the core, `b` is not,
+and the merge erases them and sends them to one configuration though they differ. -/
+theorem core_off_core_wall :
+    IdempotentScale Merge3.law 1 ∧ InCore Merge3.law 1 Three.a ∧ ¬ InCore Merge3.law 1 Three.b ∧
+      Merge3.law Three.a = Merge3.law Three.b ∧ Erased Merge3.law Three.a Three.b ∧
+      Three.a ≠ Three.b :=
+  ⟨merge3_core.1, rfl, fun h => Three.noConfusion (h : Three.a = Three.b), rfl, ⟨1, rfl⟩,
+   fun h => Three.noConfusion h⟩
+
+end Becoming.RecurrentCore

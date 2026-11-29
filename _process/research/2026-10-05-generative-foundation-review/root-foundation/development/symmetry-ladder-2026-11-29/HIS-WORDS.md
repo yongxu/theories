@@ -29,3 +29,7 @@ Sixth message, to the three theorems proposed in answer:
 Seventh message, after the third part's report and its three open questions:
 
 > alright, aim for the end
+
+Eighth message, approving the first two phases of the plan for getting this right:
+
+> alright, we can start both, but let me be clear about one thing: a wrong statement can be two things, it can also mean that the prove is not at the end - so if you see this situations, instead of just "correct the name", push to the end, or at least, record them for later improvements
