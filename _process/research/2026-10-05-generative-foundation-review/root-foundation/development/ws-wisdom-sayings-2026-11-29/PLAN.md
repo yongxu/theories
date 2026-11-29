@@ -33,11 +33,11 @@ Built at Ren's "long horizon, elegant outcome, please, finish", for the train af
   - `tools/research/wisdom.py`: the validator moved here, with a shim at its old path; it checks the whole store, takes languages and scripts from the ISO tables, and accepts a stored source only where git tracks it;
   - the light `wisdom` gate check;
   - strict skipping modifications to the wisdom store;
-  - row WT's eight passes moved into the store with their `read.json`.
+  - row WT's eight passes moved into the store with their `read.json`, then row DT's pass (`fe63c73be`) and, after TR-30N landed, row WD's (`2496f9f8f`), each at its owner's word;
+  - a link's `cases` checked against live records and kept in the index (`f7ce109db`).
 - **Stage 1, not yet:**
   - **additions** to the store still reach strict until row NS's stage 3 changes its read set, so test 2 ("a light commit") holds for modifications only;
-  - the owner check's replay over 29 November's board sweeps needs row NS's board stores, so test 3 is shared acceptance still to run;
-  - **rows DT and WD's passes** wait for their owners' word.
+  - the owner check's replay over 29 November's board sweeps needs row NS's board stores, so test 3 is shared acceptance still to run.
 - **Stage 2, built:**
   - the wisdom tables in `atlas_index.py`'s full index, with independent lines and the views (matrix, reach, gaps, word senses);
   - search in every script, which folds Arabic and Hebrew marks and case and matches queries of one or two characters by substring.

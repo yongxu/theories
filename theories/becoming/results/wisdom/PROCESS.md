@@ -52,6 +52,9 @@ The sayings themselves are the sources, quoted as written. Honesty is the floor 
 Where the first passes stand:
 - **Row WT** qualifies on 1–4 and 9 (88.6%, an upper bound, since its relations were visible to the reader), and on 10 through the page Ren read.
 - **Row DT's pass as drawn** did not qualify on 9. Its corrected pass waits for a new sample.
+- **Row WD's pass** qualifies on 1–4, and not on 9: agree or near 42.3% of judged, agree 30.8%, cannot judge 3.7% (27 links, read blind). Its owner decides what to change.
+
+The two blind reads failed on one line. Of the links their writers marked `scope`, the second reader read 10 of row DT's 19 and 13 of row WD's 19 as `divergence`: a saying that meets part of the law and asks for more (a duty, a practice, a ground) than the law carries. The registry names the relations and defines none of them, so each reader drew that line for itself. So before the next pass is read, the registry defines each relation, with the line between `scope` and `divergence` stated and a worked case of each (**next round**, under condition 5). This changes no verdict already given, since the frozen rule stays as it was.
 
 A page will show each pass's standing against this table, rather than one "checked" for all (**next round**).
 
