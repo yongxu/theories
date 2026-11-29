@@ -170,7 +170,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalConeDownstream.lean",
       "role": "proof",
-      "sha256": "797043bd79b14eea65c3d27360cd552c97c95b02a8e99f7cd0e0dc768c38d238",
+      "sha256": "e458981348c1e0e8f90786ed5d02efe8b65dd56a5ea41814ea91ba56617fead8",
       "declarations": [
         "Becoming.CausalConeDownstream.AdaptiveMech",
         "Becoming.CausalConeDownstream.ConeExtension",
@@ -211,7 +211,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DownstreamFirewall.lean",
       "role": "proof",
-      "sha256": "8540deaa73e523fd522a438f39b3e8078116e2aaa3257a6eda2e09eff7fa3ea1",
+      "sha256": "98513dbd987337df3d9fb0971b8c075d10296bf8acd1ae870a86cf7198631fa8",
       "declarations": [
         "Becoming.CausalConeDownstream.causal_cone_metaethical_firewall"
       ]
@@ -219,7 +219,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalConeScopeBridge.lean",
       "role": "proof",
-      "sha256": "1325aee164f42de45d551eea4129f16e633816cf65d4a73557bcf8e2c08a9419",
+      "sha256": "b0827a8452cf921f7c93a17a89fc8be9d3d8309c3d93cf5461acd838b480c06c",
       "declarations": [
         "Becoming.CausalConeDownstream.commons_downstream_coupling",
         "Becoming.CausalConeDownstream.mediated_gate_joins_reciprocal_stability",
@@ -229,7 +229,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StrainWorldConeBridge.lean",
       "role": "proof",
-      "sha256": "d9be5b91385de50ef3cd6a334b7bde2bd969b197676b4be759f83549cb1814eb",
+      "sha256": "51041ee32518a2651d202c52602e918fc81c3bcce56972d8a75252034ea8a20b",
       "declarations": [
         "Becoming.CausalConeDownstream.embedUnguided_roundTrip",
         "Becoming.CausalConeDownstream.extractUnguided_roundTrip",
@@ -250,7 +250,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

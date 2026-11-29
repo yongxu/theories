@@ -621,7 +621,7 @@
       "declarations": [
         "Becoming.Learning.Lumped"
       ],
-      "sha256": "348e0f5d2fc7340c4958c6a5c5f747d71eb455a4fc0a2e0967d16eff38cb2a28"
+      "sha256": "efe400d362ee5755059a7bbe529ad68252f1ecd3cce07e3f463e7be0a6000b3f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LearningRuns.lean",
@@ -667,7 +667,7 @@
         "Becoming.Frame",
         "Becoming.Run"
       ],
-      "sha256": "0aed531d55ec9919542d92cf30f13b0ba9271d47c6e61d94caf746dd51cd8765"
+      "sha256": "cd928fb5677dc7e77cab6918d10ef462d4cbf9fe0fac55b3e6042f1140e2ef6f"
     },
     {
       "path": "theories/becoming/history/YI-ZHUAN-AND-BECOMING.md",
@@ -729,12 +729,12 @@
       "declarations": [
         "Becoming.Learning.goAlike_iff_lumped"
       ],
-      "sha256": "c8a10191f1725229685e77d58622fbd036429e1b50b7c4a84fdd0b1616d2dc86"
+      "sha256": "044356a40daac76c5c6be3b02a9abaa55848b082c3a8f1e0a04e47b3f64ebb32"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

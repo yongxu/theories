@@ -205,7 +205,7 @@
         "GenerativeViability.genuineLoveFieldLaw_inhabited",
         "GenerativeViability.loveField_evaluative_firewall"
       ],
-      "sha256": "ed379a4e5c191b4237460528e697a6dc729e9fed4effc2784b405a3b1adae76a"
+      "sha256": "6e16da2a5e729fb83c5fb8eb5224a5096929b83dd4da132a54bc686ac6e16465"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveFieldBridges.lean",
@@ -214,22 +214,22 @@
         "GenerativeViability.three_class_mean_increment_identity_and_threshold",
         "GenerativeViability.love_field_cross_layer_periodic_table"
       ],
-      "sha256": "4c63172ca8d55c10dbea4db93db7adbb5285a6c4659d431f6280b5f66f1ab34a"
+      "sha256": "39440f388676d0c692d4ea88c6757c97dc9012dc5823269477de8bc782a251f2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/check_generative_viability.py",
       "role": "integration",
-      "sha256": "f74605cf6826767fafdb0085a5b13e89c7cfe69e0b4d40ed2a1298082b08c36f"
+      "sha256": "c1585d8caa90175ec83873c8fde743948f76aa036e25b2630f74e1136d3b13b0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py",
       "role": "provenance",
-      "sha256": "b852d3b99af924767677dc175e7aac5764aa41097bd0c2391448999b52710e1c"
+      "sha256": "12b3364e63f89973d48200e4abc2ccc389ea470fb40d3d3b57797e245ea84aba"
     },
     {
       "path": "experiments/love-field-lab/run_love_field_lab.py",
       "role": "integration",
-      "sha256": "50918929a7466cf0a62b5e874d517531a04c012f7ef448db80542eef8253331d"
+      "sha256": "cb11c7509ced641349d053390fd0352586985087c710afa065af5f16bfa4f32b"
     },
     {
       "path": "experiments/love-field-lab/test_love_field_lab.py",
@@ -239,7 +239,7 @@
     {
       "path": "experiments/love-field-lab/RESULTS.md",
       "role": "review",
-      "sha256": "0a8a953b3d4180040d42d3e47e72930d452aee0bb74af489235ab357bfa95692"
+      "sha256": "df08edf27df87de9afa99d72c42a25a13da24813b2f9088bbb99898c8ef55272"
     },
     {
       "path": "sources/15-codex-theory-conversations/2026-11-28-love-frontier-and-non-possessive-coupling.md",
@@ -249,7 +249,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "role": "receipt",
-      "sha256": "f464632eea108812b03cf4eb546db3d86904a68a2b0874c5c38c6b5628d8c9f0",
+      "sha256": "283c3a8ce41acbfe4aa526536c8718a1f983a62b45107907c5c5dc8da60bd290",
       "declarations": []
     }
   ],

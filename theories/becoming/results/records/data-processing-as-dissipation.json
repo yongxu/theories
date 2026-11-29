@@ -128,7 +128,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean",
       "role": "proof",
-      "sha256": "dbfa7abd2b060cd4725443c50f79119213ebd4fc15f50d2f7b9ef29b0311c435",
+      "sha256": "67ce46e33b14e3380662d950603637fa555af7c09dd8d89db595986c3992eda2",
       "declarations": [
         "OperationalSpace.DPIAsDissipation.pairSystem_supply_nonpos",
         "OperationalSpace.DPIAsDissipation.pair_dist_trace_le",
@@ -145,7 +145,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/RelativeEntropyDPI.lean",
       "role": "proof",
-      "sha256": "4c1050e7e69e57caa080958ee8aead822e9af3b1517a832f7e9febe0804fea4b",
+      "sha256": "bcf82e5aa665b10f8f0b59854591f71d02f116193959f5f6eb430e521fad918d",
       "declarations": [
         "OperationalSpace.RelativeEntropyDPI.divergence_push_le_of_pos",
         "OperationalSpace.RelativeEntropyDPI.divergence_push_le",
@@ -156,7 +156,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "role": "receipt",
-      "sha256": "30951611c266b80133352932216216a2f8b6e1f71d9e40778f83f20b70d26aa3",
+      "sha256": "aff7c1f85bf5045f88ac75a2b5ed78138e49d1bfb997ab41dee39a3d4cb64479",
       "declarations": []
     }
   ],

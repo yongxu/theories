@@ -116,7 +116,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean",
       "role": "proof",
-      "sha256": "7bc2f4a6b65f0a38740202617f49ea4a124bd00e2f461f6856b346e1db12e2e1",
+      "sha256": "82ece054cd182997ca3aa745154a2c1e4463375859ef5ed1c1d00bfac74dd758",
       "declarations": [
         "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.add",
         "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.isNonnegSupermartingale",
@@ -139,7 +139,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "role": "receipt",
-      "sha256": "ff44926ddeda919d0db13b9c5e7b52eac68e912ecf0c1e4543adddf2bc462550",
+      "sha256": "74cfec3397b870aa5a363691769d91fa966bcf26598587ef1d478bbc699aeba0",
       "declarations": []
     }
   ],

@@ -9,7 +9,7 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-29T12:08:33+00:00",
   "statement": {
-    "en": "Mode-indexed polynomial components extend open composition across unbounded reconfiguration and keep viability kernels; anchored gates defeat self-blinding, epoch-reserve serialization defeats concurrent conflicts, and open lax simulations over one substrate compose and close by one law, and a cluster sealed with its own hidden substrate is again an open component of an outer substrate."
+    "en": "Mode-indexed polynomial components extend open composition across unbounded reconfiguration and keep viability kernels; anchored gates defeat self-blinding, serialization defeats concurrent conflicts, open lax simulations over one substrate close by one law, and a sealed cluster is again one part."
   },
   "laws": [
     {
@@ -446,7 +446,7 @@
         "Becoming.PolyComposition.CoupledSmallGainWitness.coupled_small_gain_viable",
         "Becoming.PolyComposition.CoupledSmallGainWitness.small_gain_violation_contrast"
       ],
-      "sha256": "29188306c1adcebd3275a445d9c7a030f9833606bceccf95ec62529cc6d0f37e"
+      "sha256": "65270bd814c8ee440c23d97c20312807c965e1db7d57234a3c6fa6ec71e8dcfb"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyCompositionCore.lean",
@@ -481,7 +481,7 @@
         "Becoming.PolyComposition.anchored_selfMod_viable",
         "Becoming.PolyComposition.monotone_selfWidening_viable"
       ],
-      "sha256": "23eb743ce5375e7e4587024268201b6026bc09afdd486ed7ba0cea5baf4f83ca"
+      "sha256": "ccb9b7aab7b14fa40c96a80f45df4b9ae98d16cca8f3db1b2a346584be671029"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u3-2026-11-24/NOTE.md",
@@ -544,7 +544,7 @@
         "Becoming.PolyComposition.ThreePartWitness.third_part_contrast",
         "Becoming.PolyComposition.ThreePartWitness.three_equal_parts_absorb_fails"
       ],
-      "sha256": "f0aa61f437a9bd2cce025499cb856a5807c1481cd9af35aa451bc464ba9d96e6"
+      "sha256": "f3d553081ed44615562d2e0e7fe20bbe6dc1741f79d3161ce87b22c34bb9145e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SealedLaxComposition.lean",
@@ -620,7 +620,7 @@
         "Becoming.OpenComposition.hide_silent_warn_forces_zero",
         "Becoming.OpenComposition.InterfaceContract.hide"
       ],
-      "sha256": "6587d1c42521ba463864a54f8a7c39b3b96962027f80836d8c793af0962a98d0"
+      "sha256": "97c9a567b2db8092a13513cc42604a9755cfc4680e3fd16dba9036baa5399a71"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/kj-six-joins-2026-11-29/NOTE.md",
@@ -630,7 +630,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

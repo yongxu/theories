@@ -145,7 +145,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerformativeRecognition.lean",
       "role": "proof",
-      "sha256": "c6720a8e60a249fcf69809d46772a30e193a395177365cbaa5c4d0a3b28e5ac4",
+      "sha256": "b5252c79b4a9bf95f7d2c73e6c47a35245d8ddb5260ef3805238a34a9dece687",
       "declarations": [
         "Becoming.PerformativeRecognition.PlantState",
         "Becoming.PerformativeRecognition.anti_gaming_port_threshold_iff",
@@ -168,7 +168,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RecognitionRaceBridges.lean",
       "role": "proof",
-      "sha256": "921909ad338f1b4f220a80fb9f55af224e18f3222e897dc509d72bf337947402",
+      "sha256": "e4394257a56d33e3d20581bb08be10a603b2d6c98d14d625d0b1084631843e79",
       "declarations": [
         "Becoming.PerformativeRecognition.split_facade_beats_single_and_redundant_auditors",
         "Becoming.PerformativeRecognition.split_facade_endogenous_detection_join"
@@ -187,7 +187,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

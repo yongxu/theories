@@ -140,7 +140,7 @@
         "Becoming.MovingFeatureCone.feature_delay_linear_fa_collapse",
         "Becoming.MovingFeatureCone.two_stage_rotation_relapse"
       ],
-      "sha256": "ef012f1989aea780ab5a1cc9a29dd641ec8f2519ac7692158774925b07025ae5"
+      "sha256": "69eda0b12c57767b6195573d778e7ceb4c29b8813c7861b9d7632d87182fc3da"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/check_moving_feature_cone.py",
@@ -190,7 +190,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/moving-feature-cone-verification.json",
       "role": "receipt",
-      "sha256": "22f093886c42d470bfdc6d13e873c2112fb930db793130f08d18b7de83b1bab7",
+      "sha256": "4131fee50757dcdad47ffa5b6d847fba29629dd5ddd7fb7dd560be039fc91a65",
       "declarations": []
     }
   ],

@@ -357,7 +357,7 @@
         "Becoming.WitnessTwoScale.kernel_cert",
         "Becoming.WitnessTwoScale.viability_kernel"
       ],
-      "sha256": "2a5db3dde8acf3cb202d1e3661aff5eaf0e90e941307d20737c5825e036031ea"
+      "sha256": "b4c74b299ec27d8e9bd0a9d7a3122f0412f853d649b336b2f687cc480e288e44"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MultiScaleTowerBridge.lean",
@@ -376,7 +376,7 @@
         "Becoming.towerDirectLaxSim",
         "Becoming.tower_kernel_transfer"
       ],
-      "sha256": "15f0e2bf9d08b2e7521d2179278e085fa2badd87625c8a1813939cf69034e15e"
+      "sha256": "b2bd0b42f80f2af51bd4b1eacd909071f3d19d96b501c841fb341b6c063d23bd"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/p1c-multiscale-transformative-2026-11-23/NOTE.md",
@@ -409,7 +409,7 @@
         "Becoming.LaxSim.chain_eta",
         "Becoming.lax_kernel_of_chain_certificate"
       ],
-      "sha256": "4bc9c29c1783a545094f313651c33fe6e1c443498d2e21281bb514ef4531dc98"
+      "sha256": "f09c3f7242871c24a397559677018b9f3d43c9e367defe4245edfdb2b61eaa3f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxChainWitness.lean",
@@ -490,7 +490,7 @@
         "Becoming.WitnessChain.identity_not_modulus",
         "Becoming.WitnessChain.fours_direct"
       ],
-      "sha256": "46ee68dd0166902a0ac36915f934a91bd6f1b9dbffe4bde786cb44c38c06c3d4"
+      "sha256": "7e64486f22585d7e8031d3a3e1d6015f26ffbad9296085eb49dd97cb7dbdce83"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/kj-six-joins-2026-11-29/NOTE.md",
@@ -500,7 +500,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

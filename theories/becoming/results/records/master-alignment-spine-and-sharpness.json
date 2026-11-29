@@ -264,7 +264,7 @@
         "Becoming.AlignmentSpine.SharpnessSuite.master_sharpness_suite_complete",
         "Becoming.AlignmentSpine.alignment_spine_end_to_end"
       ],
-      "sha256": "934bb44b4a6a5203a7659ba186d6f8b63e5002d6465afd113ad9031f3d536f9c"
+      "sha256": "ce9bf4fe024330ef506bd0d5966269540d437154206522dc57de0a1bb5200318"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-wave2-l5-alignment-spine-2026-11-24/NOTE.md",
@@ -274,7 +274,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

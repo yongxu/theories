@@ -209,7 +209,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "8b17353f8a4c1038c4cbb1de139ad5a84205249d0ca4703ca280d2cffa183e57"
+      "sha256": "ef03ae375913cbf9b5169f748642727e6a4b64fc8ced10336704350bda0c0562"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean",
@@ -232,7 +232,7 @@
         "Becoming.ScaleIrreducibility.additive_drain_breaches_pos",
         "Becoming.ScaleIrreducibility.additive_drain_breaches_pos_witness"
       ],
-      "sha256": "5efaa5f4b10ee5c2417eb0b34171a73ba691fd88839c64523d600e04b6f24ae6"
+      "sha256": "bf5b331979c56410a3e7ca39bce5fd7b881a73c6de7f8b8f85b413a32cdf1492"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
@@ -247,7 +247,7 @@
         "Becoming.ScaleIrreducibility.ContinuousMargin.scale_k_zero_tv_hides_scale_k1_split",
         "Becoming.ScaleIrreducibility.ContinuousMargin.scale_lift_dobrushin_viability_transfer"
       ],
-      "sha256": "7fe7ace564a9c32a55e430a575c57773f7046e2028403da017f437651c35024c"
+      "sha256": "92fdcf43009268e1976394f1822b1a671b634f384340e84f929c09dec7ec085f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/OperatorBoundary.lean",
@@ -260,7 +260,7 @@
         "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
         "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2"
       ],
-      "sha256": "e50ab814b766845ed22009861918100457655554197e5b811cdd3581f22c2968"
+      "sha256": "de63195581ee53182f97a2a60335a1037a6294e1ce5bd988ea54db156b552197"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/PeriodicTable.lean",
@@ -268,7 +268,7 @@
       "declarations": [
         "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"
       ],
-      "sha256": "a26f8910ecc6fe731fa9c5be0bdcaf6ac0ca1d9b826fc74ecce11f79ef52a48d"
+      "sha256": "2e022621110c0b5f7389cebc18292df91e6ffe71066623a13354a0e704578878"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/LearnedInterface.lean",
@@ -280,13 +280,13 @@
         "Becoming.ScaleIrreducibility.LearnedInterface.mutual_encounter_zero_xorDebit_creates_both_capacities",
         "Becoming.ScaleIrreducibility.LearnedInterface.xor_probe_refinement_exact_interface"
       ],
-      "sha256": "1ccd75d890466926883faf8b13cf4b99fd49df55ed4f5a9f7e16ca9c687c5d11"
+      "sha256": "aef4adbffd2782cdb3c3fe78d6153012fb181822345d77829cb8dd8c4aff9d2c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "6ff115be1aeab63768c8b896e61fca1cba61f6fbb8bd654b7facada07b2a5abc"
+      "sha256": "a5a6dc9c8230e81f40048200b903929eff067fc8bf9e5406ed664bf3b0e25190"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",

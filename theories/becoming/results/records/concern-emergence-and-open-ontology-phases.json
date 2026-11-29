@@ -357,19 +357,19 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
       "role": "statement",
       "declarations": [],
-      "sha256": "1b1d29f6cd0ea070ba40e9274c82d24f610925693060ad3f6cf643f0a191b387"
+      "sha256": "c9072321fe4cca7c43776e5379edaced2d931c6e132fc85107b900e6ce8b9d29"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md",
       "role": "review",
       "declarations": [],
-      "sha256": "52bcd7e8c2d1a6bd3fe64e7b12c16c6e950db661fbb6725b709f544a2ee43312"
+      "sha256": "4ebd71f596a93d5b3bb9c0ba6a9d51f4c46fbaee314a3342b57f5731dfb2e8e2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "00dc74a1f5523d7d9b93a3c60c5503b203a8114f3d57b865a80d0a5cc0ad3a4e"
+      "sha256": "2bede88a8e5dd8c0da3f70fef81c69ec8c70697a5338086628f61daab0d778dc"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/Core.lean",
@@ -394,7 +394,7 @@
         "ConcernEmergence.concernKeptNonSealingEntitiesGrow_towerStep",
         "ConcernEmergence.concernEmergence_evaluative_firewall"
       ],
-      "sha256": "1bcb2fc6acc18c76e6a5699f54d50141de32edd8fb96a4bde5f235baa427a361"
+      "sha256": "edd0d2f9489923bcc659aed2534f37ffe0356e1a6766ab4f2010800bd75b83e9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ScaleConcern.lean",
@@ -421,7 +421,7 @@
         "ConcernEmergence.ScaleConcern.outcome_lifts_agree_on_singletons",
         "ConcernEmergence.ScaleConcern.mixed_high_separates_outcome_lifts"
       ],
-      "sha256": "96f877863bf3e410c9dca3b50d06d865c58b631132cac453ff55add52b9026fc"
+      "sha256": "be6b1ee641e06d2698fac42769efc8a5a03d0e6b0e20b462cf24104376c68e11"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ContinuousPhase.lean",
@@ -455,7 +455,7 @@
         "ConcernEmergence.ContinuousPhase.replicatorODE_local_exists",
         "ConcernEmergence.ContinuousPhase.assortmentODE_drift"
       ],
-      "sha256": "c8f102a7f65885f92027c358ce62bd7b7652727e415b06c9669f779e23a9b864"
+      "sha256": "93ed9804a311b1b926a015f6a9b72a6a6cf140db34a2eb02eaaa53f0a3d38691"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/QuantumConcern.lean",
@@ -472,7 +472,7 @@
         "ConcernEmergence.QuantumConcern.l3_entangled_relational_concern_wall",
         "ConcernEmergence.QuantumConcern.l3_concern_commutative_recovers_classical"
       ],
-      "sha256": "3583423006fdc61ec87faeb823732b57a8b56f4389de82f609b9ae9e74cc61a4"
+      "sha256": "857e2ffc56d0d3c15b494bdd72f43fff9cb32e2b2c5a60dfd4873e97b4f46e81"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/PeriodicTable.lean",
@@ -495,19 +495,19 @@
         "ConcernEmergence.PeriodicTable.w3_merge_ff_ft_breaks_trace",
         "ConcernEmergence.PeriodicTable.w3_tower_unused_mass"
       ],
-      "sha256": "17a9baf331957ded8427c1aff6ab23622494b9708ebf0fad73aa31c2f3a12b90"
+      "sha256": "b17ce13d1ca2b683434dff1fca6a9673a12b289989c8282793df23c69489f2a0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "2d1b5cefbd13e9a564f5ac0a2313ca56afbbccfcd5dd5860308c8c132686f828"
+      "sha256": "48a54ec2a13146e3c24112b880e817b79c546c5fbb607da4a493785ac9f96134"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/test_concern_emergence_tampers.py",
       "role": "provenance",
       "declarations": [],
-      "sha256": "5e9de2ae82bf0eb83e4ffe838ae4984bec492e0cedd1358224eab44a6663f3a5"
+      "sha256": "90b77eeec708ba60e45a365bd62749c8779ae828373a13aece630889ea2deca7"
     },
     {
       "path": "experiments/concern-emergence-lab/RESULTS.md",
@@ -527,7 +527,7 @@
         "ConcernEmergence.CompositionalOpen.quadratic_handoff_certifies_kernel",
         "ConcernEmergence.CompositionalOpen.asynchronous_boundary_step"
       ],
-      "sha256": "6c0a942ce36e8d75a46e4e50e06aa0718df226f856fdfec3f4c29ac078484b25"
+      "sha256": "986602b32d6cbdfd6d1c7f8a8424724ce72032f8cf691312a726133b2e8ec9ab"
     }
   ],
   "proof_bindings": [

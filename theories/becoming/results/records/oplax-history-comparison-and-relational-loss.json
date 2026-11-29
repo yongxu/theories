@@ -209,7 +209,7 @@
         "Becoming.OplaxHistory.C2RelativeLossWitness.c2_n_step_collapse",
         "Becoming.RelSpan.mapTrace"
       ],
-      "sha256": "bd978abc56c2af1e1faaaf2d0e3bc9aafc4d69de6b33eff13827fcf8e1279e00"
+      "sha256": "5fc36cf1ad5e44259f19936abff2294baeff28263c74401a6e02ae2217a0be43"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean",
@@ -236,7 +236,7 @@
         "Becoming.OplaxHistory.inhabitedOptionFunctor",
         "Becoming.OplaxHistory.inhabitedOptionFunctor_chi_not_surjective"
       ],
-      "sha256": "106dca8d7d7110c1ed2041f17ebfc42f4d41e7ccc796af31b0b5f11c94652d41"
+      "sha256": "6a55079416ecbeb4c8c860d09f533725590d204598bf98d23e285dd602e3fa60"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistoryBridges.lean",
@@ -247,7 +247,7 @@
         "Becoming.OplaxHistory.causalGoodhart_chi_non_surjective",
         "Becoming.OplaxHistory.reserve_disjoint_vs_serial_reconfig"
       ],
-      "sha256": "c94f5c768a54a0479f1f41a797142dd93ab75a8fc1edffb0807080dc8fa19424"
+      "sha256": "a59e4b7c81f8c8a58f8630c8f7f3d3681ea372a164d37166286c235d58da0c72"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u6-2026-11-24/NOTE.md",
@@ -269,7 +269,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],
