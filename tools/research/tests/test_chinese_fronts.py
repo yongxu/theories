@@ -268,7 +268,8 @@ class LandingPageTests(unittest.TestCase):
         text = re.sub(r'<!--.*?-->', '', (ROOT / zh_fronts.TEMPLATE).read_text(encoding='utf-8'), flags=re.S)
         self.assertIn('人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的', text)
         for required in (
-            'Lean 4 形式化证明为核心',
+            'Lean 4 形式核',
+            '给定关系模型',
             '三层两墙一正交面',
             '第 1 层',
             '防火墙 1',
@@ -279,7 +280,8 @@ class LandingPageTests(unittest.TestCase):
             'KERNEL.zh.md',
             '「道理」的四面（理 · 用 · 公 · 道）',
             '跨尺度的适应系统组合理论',
-            '面向 AI 对齐与跳出元吸引子',
+            '跳出元吸引子',
+            '人机对齐',
             '无需守护者的可核验公共地图',
             '生生伦理',
             'not_entails',
