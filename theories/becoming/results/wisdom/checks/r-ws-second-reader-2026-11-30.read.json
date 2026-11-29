@@ -7,7 +7,8 @@
  "method": [
   "Row WT: the reader's first listing of the packet showed each link's relation before it read the sayings (it disclosed this); it read the links' notes only after judging.",
   "Row DT: a blind packet, without the link's relation, part or note; the reader gave its own relation and the verdict was computed afterwards by the rule's definitions (agree: the same; near: agreement against scope or divergence against contrary-reading; disagree: any other).",
-  "Row DT's links name its own pattern pages (dt-*), not result records, for 24 of the 25, so the packet carried no law for them; the reader read row DT's page THE-DEEPER-THREE.md for the laws, and that page states row DT's own reading of three of the passages."
+  "Row DT's links name its own pattern pages (dt-*), not result records, for 24 of the 25, so the packet carried no law for them; the reader read row DT's page THE-DEEPER-THREE.md for the laws, and that page states row DT's own reading of three of the passages.",
+  "The page Ren reads (evaluative-independence-universal): its 42 links outside the random sample were read too, blind, under a second rule frozen before reading (PLAN.md, sha256 edb2f15a); their verdicts carry \"targeted\": true and do not enter any row's pass or fail."
  ],
  "absent": [],
  "results": {
@@ -35,8 +36,17 @@
   }
  },
  "summary": {
-  "en": "Row WT passes (agree or near 88.6% of judged, agree 68.6%, cannot judge 14.6% of the sample). Row DT does not (47.4%, 10.5%, 24%): of the 19 links row DT marks scope, the reader reads 10 as divergence. Nothing is deleted or rewritten; each row's owner decides what to change, and the pages show both readings.",
-  "zh": "按冻结规则抽样：WT 通过（已判断者中同意或相近 88.6%，同意 68.6%，无法判断占样本 14.6%）；DT 未通过（47.4%、10.5%、24%）——DT 标为“范围”的 19 条中，第二读者判 10 条为“分歧”。链接不删不改，由各行自行决定；页面并列两种读法。"
+  "en": "Row WT passes (agree or near 88.6% of judged, agree 68.6%, cannot judge 14.6% of the sample). Row DT does not (47.4%, 10.5%, 24%): of the 19 links row DT marks scope, the reader reads 10 as divergence. Nothing is deleted or rewritten; each row's owner decides what to change, and the pages show both readings. On the page Ren reads, all 48 links now have a second reading: the 42 outside the sample were read blind as a targeted read (11 agree, 22 near, 4 disagree, 5 cannot judge).",
+  "zh": "按冻结规则抽样：WT 通过（已判断者中同意或相近 88.6%，同意 68.6%，无法判断占样本 14.6%）；DT 未通过（47.4%、10.5%、24%）——DT 标为“范围”的 19 条中，第二读者判 10 条为“分歧”。链接不删不改，由各行自行决定；页面并列两种读法。Ren 所读页面的 48 条链接现已全部有第二读法：样本之外的 42 条为定向盲读（同意 11、相近 22、不同 4、无法判断 5）。"
  },
- "recheck": []
+ "recheck": [],
+ "targeted": {
+  "wisdom": "evaluative-independence-universal",
+  "links": 42,
+  "agree": 11,
+  "near": 22,
+  "disagree": 4,
+  "cannot_judge": 5,
+  "note": "22 of the near verdicts are row WT contrary-reading against the reader divergence: the reader counts a norm read off nature or cosmic cycles as contrary, and one grounded in God, a vow or the self as divergence."
+ }
 }

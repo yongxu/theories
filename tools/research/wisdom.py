@@ -805,9 +805,11 @@ def _span(text, lang, script):
     return f'<span lang="{_html.escape(tag)}"{d}>{_html.escape(text)}</span>'
 
 
-def _second(v):
+def _second(v, relation=None):
     if not v or not v.get('second'):
         return 'not read by a second reader'
+    if v['second'] != 'agree' and v.get('second_relation') and v['second_relation'] == relation:
+        return f"relation adopted from the second reader by the link's owner ({v.get('second_reason') or 'reason in the pass'})"
     if v['second'] == 'agree':
         return '**checked** by a second reader'
     if v['second'] == 'cannot-judge':
@@ -874,7 +876,7 @@ def page(conn, wisdom, record):
                             out.append(f'  - rendering ({rl}{", " + tr if tr else ""}): {_span(rt, rl or "und", None)}')
                     said_of = ' — '.join(x.strip().rstrip('.') + '.' for x in (part, note) if x and x.strip())
                     out.append(f"  - **{relation}**" + (f': {said_of}' if said_of else '') + (f' (read by {read_by})' if read_by else ''))
-                    out.append(f"  - {_second({'second': sec, 'second_relation': sec_rel, 'second_reason': sec_reason})}")
+                    out.append(f"  - {_second({'second': sec, 'second_relation': sec_rel, 'second_reason': sec_reason}, relation)}")
                 out.append('')
     return '\n'.join(out).rstrip() + '\n'
 
