@@ -5,9 +5,13 @@ Use this workflow to register a finding, connect it to earlier work and land it 
 
 ## Bringing a first contribution
 
-On your fork, add a small example to the closest study note, or propose a correction to the page where you found the claim. In the [pull request](https://github.com/yongxu/theories/compare), link that page, say which assumption your case tests, and give a calculation, observation or source another reader can check. If the search finds no match, name the question in your own words. The maintainer who accepts the change can help choose its home, register the result and take it through the shared queue.
+Add a small example to the closest study note, or propose a correction to the source of the claim. If the page you found is generated or you find no matching study, write a short Markdown note in the [review directory](../theories/becoming/review/README.md), for example `theories/becoming/review/loan-window-scheduling.md`. Link the claim and say which assumption your case tests, or state your new question in your own words. Give a calculation, observation or source another reader can check.
 
-初次贡献可以从一个例子或一处订正开始。在自己的分支上，把例子加入最接近的研究笔记，或修改原文。在 [pull request](https://github.com/yongxu/theories/compare) 中附上相关页面，说明你检验的是哪条前提，并给出别人能复核的计算、观察或出处。找不到相近成果时，用自己的话写出问题即可。维护者可以协助选定位置、登记和合并。
+You can prepare the Markdown file on your computer without a GitHub account. If you choose to share it with the project, include it in a [pull request](https://github.com/yongxu/theories/compare) from your fork. The maintainer can help find a permanent home, register the result and take it through the shared queue.
+
+初次贡献可以从一个例子或一处订正开始。把例子加入最接近的研究笔记，或订正主张的原文。如果找到的是生成页面，或者没有找到相近的研究，可以在[审查资料目录](../theories/becoming/review/README.zh.md)里另写一份简短的 Markdown 笔记，例如 `theories/becoming/review/loan-window-scheduling.md`。附上相关主张的链接并说明你检验的是哪条前提，或用自己的话写下新问题。给出别人能复核的计算、观察或出处。
+
+可以先在自己的电脑上写好 Markdown 文件，无需 GitHub 账号。若愿意把它分享给项目，可以从自己的 fork 发起 [pull request](https://github.com/yongxu/theories/compare)。维护者可以协助确定它放在哪里，以及如何登记和合并。
 
 ## Where the current claim lives
 

@@ -16,7 +16,7 @@
 
 **一起探索、使用和贡献。** [道理属于所有人。](../../COMMONS.md)任何人都可以从这张地图学习，用它理解自己的问题，也可以 [fork 仓库](https://github.com/yongxu/theories/fork)，继续画下去。起点可以是数学、科学、思想传统或日常经验中的一个疑问。先读[《道理：一页》](../../theories/becoming/ONE-PAGE.zh.md)，再到[成果目录](../../RESULTS.md)或[开放问题](../../OPEN-QUESTIONS.md)找线索。找到相近的主张，就沿链接读它的证明、数据或原文。它依赖的哪些条件在你这里成立？换掉一个条件，结论会怎样？
 
-可以先在仓库根目录运行 `python3 -B tools/daoli.py diagnose ecological_fishery_mussel_bed`。在这个湖泊模型里，蚌床消失后，渔民仍能继续捕鱼。如果你观察到蚌床的消失很快影响了鱼群补充，进而影响渔船，这个模型在当地的用法就得改。在自己的 fork 上，你可以写下这样的实例，证明一个更强的结果，给出反例，或接入另一门学问的读法。写清别人如何核验你的发现。有相近的成果就链接过去。遇到新地方，就写下带你走到这里的问题。愿意贡献回主线时，就向 `main` [提交 pull request](https://github.com/yongxu/theories/compare)。[如何登记或修订一项成果](../../_process/RESULT-WORKFLOW.md)
+可以先在仓库根目录运行 `python3 -B tools/daoli.py diagnose ecological_fishery_mussel_bed`。在这个湖泊模型里，蚌床消失后，渔民仍能继续捕鱼。如果你观察到蚌床的消失很快影响了鱼群补充，进而影响渔船，这个模型在当地的用法就得改。你可以写下这样的实例，证明一个更强的结果，给出反例，或接入另一门学问的读法。写清别人如何核验你的发现。有相近的成果就附上链接，否则就写下带你走到这里的问题。[第一次贡献](../../_process/RESULT-WORKFLOW.md#bringing-a-first-contribution)可以从一个 Markdown 文件开始。愿意分享时，就向 `main` [提交 pull request](https://github.com/yongxu/theories/compare)。
 
 ![隐蔽崩塌四种模式：纤维分裂、节律余裕赛跑、异或互补证人，及有限日志不证成永恒前提](../../theories/becoming/results/four-intuitions.zh.svg)
 
