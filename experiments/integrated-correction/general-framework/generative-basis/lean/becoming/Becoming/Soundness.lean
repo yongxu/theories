@@ -505,42 +505,10 @@ theorem nobody_present_silent :
 
 /-! ### The rule and its roster, acted on by their members -/
 
-/-- What reversing onto an accumulator gives was in the list or the accumulator. -/
-theorem mem_of_mem_reverseAux {α : Type} :
-    ∀ {l acc : List α} {x : α}, x ∈ List.reverseAux l acc → x ∈ l ∨ x ∈ acc
-  | [], _, _, h => .inr h
-  | a :: l, acc, _, h => match mem_of_mem_reverseAux (l := l) (acc := a :: acc) h with
-    | .inl inl => .inl (.tail _ inl)
-    | .inr (.head _) => .inl (.head _)
-    | .inr (.tail _ inacc) => .inr inacc
-
-/-- What the loop of `eraseDupsBy` collects was in the list or already collected. -/
-theorem mem_of_mem_eraseDupsBy_loop {α : Type} (r : α → α → Bool) :
-    ∀ {as bs : List α} {x : α}, x ∈ List.eraseDupsBy.loop r as bs → x ∈ as ∨ x ∈ bs
-  | [], bs, _, h => .inr (match mem_of_mem_reverseAux (l := bs) (acc := []) h with
-    | .inl m => m
-    | .inr m => nomatch m)
-  | a :: as, bs, x, h => by
-    have h' : x ∈ (match bs.any (r a) with
-      | true => List.eraseDupsBy.loop r as bs
-      | false => List.eraseDupsBy.loop r as (a :: bs)) := h
-    cases hb : bs.any (r a) with
-    | true =>
-      rw [hb] at h'
-      exact match mem_of_mem_eraseDupsBy_loop r h' with
-        | .inl m => .inl (.tail _ m)
-        | .inr m => .inr m
-    | false =>
-      rw [hb] at h'
-      exact match mem_of_mem_eraseDupsBy_loop r h' with
-        | .inl m => .inl (.tail _ m)
-        | .inr (.head _) => .inl (.head _)
-        | .inr (.tail _ m) => .inr m
-
 /-- **Every voter is on the roster.** -/
 theorem voter_on_roster {s : State} {ids : List Nat} {g : Nat} (h : g ∈ voters s ids) :
     g ∈ s.roster :=
-  match mem_of_mem_eraseDupsBy_loop (· == ·) (as := s.roster) (bs := [])
+  match ListTests.mem_of_mem_eraseDupsBy_loop (· == ·) (as := s.roster) (bs := [])
       (ListTests.mem_filter_iff.mp h).1 with
   | .inl m => m
   | .inr m => nomatch m

@@ -387,6 +387,40 @@ theorem eraseDupsBy_loop_length (r : α → α → Bool) :
     | true => exact eraseDupsBy_loop_length r as bs
     | false => exact Nat.le_trans (Nat.le_succ _) (eraseDupsBy_loop_length r as (a :: bs))
 
+/-- What reversing onto an accumulator gives was in the list or the accumulator (row LG, 30 November
+2026). -/
+theorem mem_of_mem_reverseAux  :
+    ∀ {l acc : List α} {x : α}, x ∈ List.reverseAux l acc → x ∈ l ∨ x ∈ acc
+  | [], _, _, h => .inr h
+  | a :: l, acc, _, h => match mem_of_mem_reverseAux (l := l) (acc := a :: acc) h with
+    | .inl inl => .inl (.tail _ inl)
+    | .inr (.head _) => .inl (.head _)
+    | .inr (.tail _ inacc) => .inr inacc
+
+/-- What the loop of `eraseDupsBy` collects was in the list or already collected (row LG, 30 November
+2026). -/
+theorem mem_of_mem_eraseDupsBy_loop (r : α → α → Bool) :
+    ∀ {as bs : List α} {x : α}, x ∈ List.eraseDupsBy.loop r as bs → x ∈ as ∨ x ∈ bs
+  | [], bs, _, h => .inr (match mem_of_mem_reverseAux (l := bs) (acc := []) h with
+    | .inl m => m
+    | .inr m => nomatch m)
+  | a :: as, bs, x, h => by
+    have h' : x ∈ (match bs.any (r a) with
+      | true => List.eraseDupsBy.loop r as bs
+      | false => List.eraseDupsBy.loop r as (a :: bs)) := h
+    cases hb : bs.any (r a) with
+    | true =>
+      rw [hb] at h'
+      exact match mem_of_mem_eraseDupsBy_loop r h' with
+        | .inl m => .inl (.tail _ m)
+        | .inr m => .inr m
+    | false =>
+      rw [hb] at h'
+      exact match mem_of_mem_eraseDupsBy_loop r h' with
+        | .inl m => .inl (.tail _ m)
+        | .inr (.head _) => .inl (.head _)
+        | .inr (.tail _ m) => .inr m
+
 /-! ## `find?` -/
 
 theorem find_some {p : α → Bool} : ∀ {l : List α} {a : α}, l.find? p = some a → p a = true
