@@ -184,6 +184,16 @@ Ren's word for row WS's finish, as filed in `c0a8e77f4`: a second reader samples
 
 The finish line is test 7: Ren reads one wisdom, with its sayings across languages, on its generated page. The wisdom is the result record with the most independent lines among all its links, any relation. On the three passes at 30 November, 02:19 WIB (clock) that is `evaluative-independence-universal`: 34 independent lines, 12 languages, 48 links, most of them divergences and contrary readings. That makes it the hardest test of the page's design, since disagreement must be as legible as agreement. Counted by agreement and scope alone, the first is `self-concern-through-dependence` (9 lines, 3 languages); it is the second page, if Ren wants one.
 
+## The page Ren reads, read whole (frozen 30 November 2026, before any of its unsampled links is read)
+
+The random sample above reached 6 of the 48 links on the page Ren reads (`evaluative-independence-universal`), so most of that page would say "not read by a second reader". So every one of its links not already in the sample is read too:
+
+- **Who and how:** the same second reader, blind. The packet carries the saying and the law, without the link's relation, part or note. The reader gives its own relation, or says why it cannot judge.
+- **Verdicts:** computed afterwards by the rule's definitions (`agree`, `near`, `disagree`, `cannot-judge`), written to the same verdict file with `"targeted": true`.
+- **What it does not change:** each row's pass or fail stays computed on the random sample alone, because a targeted read is not a sample. The page shows each targeted verdict as it shows a sampled one.
+
+*The rule above, from its heading to here, has sha256 `edb2f15a71661ecafe3dbe4efad04dfed10c9e6a4bfbac9af281836f46c65f9f`.*
+
 ## The night's lessons, kept as checks
 
 Ren, 30 November, 01:04 WIB: "Oh, let's just pick the long horizon. Best choices for the whole wisdom to have is best representation, right? So, and we improve as we learn, and then we make less or not make the same mistakes." A lesson kept only in prose is met by the next session too late. So each lesson of 29–30 November has a check or a tool that enforces it:
