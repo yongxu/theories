@@ -1,5 +1,6 @@
 import Becoming.Kernel.Modal
 import Becoming.PredicateIteration
+import Becoming.CommonResponse
 import GenerativeCore
 
 /-!
@@ -59,7 +60,7 @@ kernel is non-empty.
 * **Finite computation.** If a list holds every state of the guard, the kernel is the step
   applied to the guard as many times as the list is long (`ctrlKernel_iff_iter`). This is a case
   of a law of `Gfp` for every monotone operator whose values lie inside a listed start
-  (`gfp_iff_iter`), which is `Iteration.iter_largest` read at `Gfp`.
+  (`gfp_iff_iter`), which is `Iteration.iter_iff_gfp` of `Becoming.CommonResponse` turned round.
 * **A witness.** Four states, two acts (`Witness`): `rest` stays under both acts; `home` stays
   under one act and goes to `doomed` under the other; `doomed` is in the guard and every act
   takes it to `bad`, outside the guard. The box kernel is `{rest}`, the control kernel is
@@ -93,12 +94,7 @@ the operator applied to `V₀` as many times as the list is long. -/
 theorem gfp_iff_iter {F : (S → Prop) → (S → Prop)} (mono : Modal.MonotoneOp F) {V₀ : S → Prop}
     (bound : ∀ K x, F K x → V₀ x) {all : List S} (within : ∀ x, V₀ x → x ∈ all) (x : S) :
     Modal.Gfp F x ↔ Iteration.iter F V₀ all.length x :=
-  match Iteration.iter_largest (Φ := F) (V₀ := V₀) (fun sub => mono _ _ sub) (bound V₀)
-      within with
-  | ⟨_, post, largest⟩ =>
-    ⟨largest (Modal.Gfp F) (fun y kept => bound _ y (Modal.gfp_postfixed mono y kept))
-        (Modal.gfp_postfixed mono) x,
-     Modal.gfp_greatest (F := F) post x⟩
+  (Iteration.iter_iff_gfp (fun sub => mono _ _ sub) bound within x).symm
 
 /-! ## The operator and its kernel -/
 
