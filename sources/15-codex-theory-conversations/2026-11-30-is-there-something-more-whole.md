@@ -87,9 +87,30 @@ How far it reaches among the laws of the 29 November proposal, by the reader's c
 
 So what this try shows separating keeping from accounting is cancellation, which the first check had found, now with a statement that no non-trivial scale is both kinds. Whether one thing connects the whole picture is still open, with one more candidate tried and found short.
 
+## "lets explore"
+
+In a fork of the session, quoting its earlier status note back, Ren wrote (after 04:27, before 04:36):
+
+> lets explore:
+> What I have not shown. No single statement has both sides as cases. The diagonal, the pigeonhole and the drawdown law are not on this line.
+
+What the fork tried (AI-written; scratch, no board claim, nothing landed; read by an independent reader, Opus, read-only, before it was told to him, and the file's head rewritten to that read). The notion was pointwise: a value `c` cancels when `a + c ≤ b + c` gives `a ≤ b`. `Counted.lean` in its final bytes has 16 theorems and no axioms.
+
+**Outcome: one modest join by proof, two instances, and the rest beside.** None of the eleven laws of the 29 November proposal becomes a case of "the value cancels" by proof.
+
+- One statement with two invariance laws as cases, by proof term: over any `OrderedScale`, if on allowed steps `draw ≤ supply` and the supplied value cancels, every storage sublevel is closed (`neutral_invariant_of_cancels`). The kernel's `neutral_pair_invariant` (statement unchanged) and the zero-flow law are each a call of it. Its proof is the kernel's own with the cancellation premise moved to the one value it is used on. Neither law is in the proposal's table.
+- On a scale with `add a a = a`, a value that cancels is both `≤ zero` and `≥ zero` (`idempotent_cancels_null`).
+- The diagonal: one instance of the kernel's `gap_unsaid` whose mover is built from cancellation (`add_moves_of_cancellative`: on a `RightCancellative` scale, if `c` is not `≤ zero`, no `b` has `c + b ≤ b`). The diagonal law is not derived from cancellation.
+- The drawdown: the shape of its step re-proved (`falls_over`), with the stock's `Amounts.falls_by_stretch` restated word for word as a call of it. The stock's drawdown law `Flow.family_excess_ends` is not re-derived; by the reader's reading its own proof reaches the same cancellation lemma, `le_of_add_le_add_right`.
+- The pigeonhole: not joined. Its proofs call no addition-cancellation lemma; their helpers cancel `+ 1` (`Nat.succ.inj`), by the reader's reading.
+
+The reader's corrections to the first telling, all taken: "any non-null value" was wrong (the premise is "not `≤ zero`"); a theorem offered as "the refuting half of the judge law" was a one-line closure fact and was removed; "what connects these is one property of a value" claimed joins where things sit side by side.
+
+In the session Ren's other thread continued, a sort of the proposal's laws by what their proofs ask of the values was drafted at his word "Yes, sort them" (`law-sort/` in the same tmp folder; that session's, not read here beyond its summary, and marked there as not yet told).
+
 ## Where the checks are
 
-The three scratch files and one build log for their final bytes are in the git-ignored `tmp/fit-check-kept-two-valued-2026-11-30/` (`KeptTwoValued.lean`, 14 theorems; `KeptAnyProp.lean`, 1; `LobMeets.lean`, 5), with `OneInequality.lean` (11) and its own build log beside them. Row KP carries the first two into its study folder on its payload branch. `LobMeets.lean` is row MP's to take or leave. `OneInequality.lean` has no owner; it imports row MP's `Becoming.LobFrame`.
+The three scratch files and one build log for their final bytes are in the git-ignored `tmp/fit-check-kept-two-valued-2026-11-30/` (`KeptTwoValued.lean`, 14 theorems; `KeptAnyProp.lean`, 1; `LobMeets.lean`, 5), with `OneInequality.lean` (11) and `Counted.lean` (16), each with its own build log, beside them. Row KP carries the first two into its study folder on its payload branch. `LobMeets.lean` is row MP's to take or leave. `OneInequality.lean` and `Counted.lean` have no owner; the first imports row MP's `Becoming.LobFrame`.
 
 ## Reading (AI-written; this session's, not his sentences)
 
