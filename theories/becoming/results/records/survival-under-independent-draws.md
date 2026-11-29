@@ -21,7 +21,7 @@
 ## Conditions
 
 - For survival, a finite list of Boolean rules and natural input weights with positive total W, independent draws and noiseless target labels. A numerical failure-share certificate uses a positive comparison denominator.
-- For noisy comparison, a fixed finite class H, measurable losses in [0,1], one probability law, its product sample, positive sample size and u ≥ 0.
+- For noisy comparison, a fixed finite class H, measurable losses in [0,1], one probability law, its product sample and u ≥ 0.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -78,7 +78,8 @@ Aliases: `Becoming.SurvivingDraws.single_survives`
 ### History
 
 - 29 November 2026. Row PL registered the reviewed proofs and their home in chapter 3.
+- 29 November 2026 (UTC). The bounded-loss result permits a product sample of length zero.
 
 </details>
 
-Documentary review UTC: `2026-11-29T17:02:18+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-29T17:46:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

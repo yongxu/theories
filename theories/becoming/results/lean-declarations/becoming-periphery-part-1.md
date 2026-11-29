@@ -2637,5 +2637,110 @@ Definitions and types:
 
 </details>
 
+<a id="module-2843847526c0"></a>
+
+<details>
+<summary>LoveField.lean — 66 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean`
+
+Imports: `Becoming.SharedCodes`, `Becoming.FrontierWorlds`, `Becoming.RevisionRoutes`, `Becoming.EvaluativeIndependence`, `GenerativeViability.Core`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [GenerativeViability.lf_add_sub_cancel_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L85) | 85 |
+| [GenerativeViability.lf_add_sub_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L89) | 89 |
+| [GenerativeViability.lf_sub_add_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L93) | 93 |
+| [GenerativeViability.lf_sub_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L97) | 97 |
+| [GenerativeViability.lf_add_sub_assoc_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L101) | 101 |
+| [GenerativeViability.lf_add_sub_add_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L107) | 107 |
+| [GenerativeViability.lf_add_sub_of_le_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L113) | 113 |
+| [GenerativeViability.lf_pred_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L123) | 123 |
+| [GenerativeViability.lf_pred_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L127) | 127 |
+| [GenerativeViability.lf_add_le_cancel_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L131) | 131 |
+| [GenerativeViability.lf_add_right_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L135) | 135 |
+| [GenerativeViability.lf_sub_pos_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L140) | 140 |
+| [GenerativeViability.lf_mul_lt_mul_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L143) | 143 |
+| [GenerativeViability.lf_sub_succ_add_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L150) | 150 |
+| [GenerativeViability.martyrdomOrbit_exhausted_persists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L190) | 190 |
+| [GenerativeViability.martyrdomOrbit_not_exhausted_tracks_A](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L210) | 210 |
+| [GenerativeViability.martyrdomOrbit_exhausted_implies_rA_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L226) | 226 |
+| [GenerativeViability.martyrdomOrbit_exists_exhausted_upTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L242) | 242 |
+| [GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L266) | 266 |
+| [GenerativeViability.dutyCycleInv_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L358) | 358 |
+| [GenerativeViability.dutyCycleInv_floors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L464) | 464 |
+| [GenerativeViability.duty_cycle_care_cone_viable_and_rescues](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L482) | 482 |
+| [GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L531) | 531 |
+| [GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L610) | 610 |
+| [GenerativeViability.openInterface_preserves_internal_autonomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L701) | 701 |
+| [GenerativeViability.assimilation_collapses_while_plurality_survives](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L760) | 760 |
+| [GenerativeViability.plural_mixed_preferences_coexist_viably](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L821) | 821 |
+| [GenerativeViability.indispensability_trap_vs_self_effacing_handoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L857) | 857 |
+| [GenerativeViability.strictNonDrainGate_excludes_vulnerable_member](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L899) | 899 |
+| [GenerativeViability.unguarded_field_predator_drain_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L914) | 914 |
+| [GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L955) | 955 |
+| [GenerativeViability.genuineLoveFieldLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L1103) | 1103 |
+| [GenerativeViability.loveField_evaluative_firewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L1129) | 1129 |
+
+Definitions and types:
+
+- `structure` [GenerativeViability.CarePairParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L159) (L159)
+- `structure` [GenerativeViability.MartyrdomState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L170) (L170)
+- `def` [GenerativeViability.martyrdomStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L175) (L175)
+- `def` [GenerativeViability.martyrdomOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L183) (L183)
+- `def` [GenerativeViability.contCareOrbitA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L187) (L187)
+- `structure` [GenerativeViability.DutyCycleState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L331) (L331)
+- `def` [GenerativeViability.dutyCycleStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L336) (L336)
+- `def` [GenerativeViability.dutyCycleProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L343) (L343)
+- `def` [GenerativeViability.dutyCycleOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L346) (L346)
+- `def` [GenerativeViability.dutyCycleInv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L350) (L350)
+- `abbrev` [GenerativeViability.CouplingMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L571) (L571)
+- `def` [GenerativeViability.couplingPossessive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L573) (L573)
+- `def` [GenerativeViability.couplingEnabling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L574) (L574)
+- `structure` [GenerativeViability.DyadicCouplingParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L576) (L576)
+- `def` [GenerativeViability.coupledReserveOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L585) (L585)
+- `def` [GenerativeViability.soloRenewAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L588) (L588)
+- `def` [GenerativeViability.postExitSoloOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L594) (L594)
+- `def` [GenerativeViability.CoupledReserveAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L597) (L597)
+- `def` [GenerativeViability.PostExitAutonomous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L600) (L600)
+- `def` [GenerativeViability.xorPartnerA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L742) (L742)
+- `def` [GenerativeViability.xorPartnerB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L743) (L743)
+- `def` [GenerativeViability.assimCodeInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L745) (L745)
+- `def` [GenerativeViability.pluralWeightA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L808) (L808)
+- `def` [GenerativeViability.pluralWeightB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L809) (L809)
+- `def` [GenerativeViability.courseLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L810) (L810)
+- `def` [GenerativeViability.courseRight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L811) (L811)
+- `def` [GenerativeViability.weighCourse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L813) (L813)
+- `def` [GenerativeViability.careFieldGate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L929) (L929)
+- `def` [GenerativeViability.careFieldStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L933) (L933)
+- `def` [GenerativeViability.careFieldOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L939) (L939)
+- `structure` [GenerativeViability.LoveFieldWitnessParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L1067) (L1067)
+- `def` [GenerativeViability.witnessLoveFieldParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L1079) (L1079)
+- `def` [GenerativeViability.GenuineLoveFieldLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean#L1091) (L1091)
+
+</details>
+
+<a id="module-c57b8c1269db"></a>
+
+<details>
+<summary>LoveFieldBridges.lean — 4 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveFieldBridges.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveFieldBridges.lean`
+
+Imports: `GenerativeViability.Core`, `GenerativeViability.LoveField`, `GenerativeViability.ContinuousFEPBridge`, `GenerativeViability.DynamicSubalgebraBoundary`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [GenerativeViability.l2_stochastic_care_field_capacity_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveFieldBridges.lean#L54) | 54 |
+| [GenerativeViability.l2_assimilation_coarse_defect_vs_plural_refinement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveFieldBridges.lean#L81) | 81 |
+| [GenerativeViability.l3_intrusive_definition_disturbs_other_vs_commuting_care](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveFieldBridges.lean#L110) | 110 |
+| [GenerativeViability.love_field_cross_layer_periodic_table](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveFieldBridges.lean#L145) | 145 |
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 2](../lean-declarations/becoming-periphery-part-2.md)
 

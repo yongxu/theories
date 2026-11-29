@@ -4,18 +4,18 @@
  "honesty_metadata": {
   "atlas_nodes": 0,
   "total_nodes": 3440,
-  "formal_reuse_edges": 1533,
-  "total_edges": 7911,
+  "formal_reuse_edges": 1534,
+  "total_edges": 7912,
   "formal_reuse_proof_use_counts": {
-   "confirmed_direct": 1104,
+   "confirmed_direct": 1107,
    "confirmed_reverse_only": 57,
-   "unconfirmed_direct": 277,
-   "no_theorem_data": 95
+   "unconfirmed_direct": 280,
+   "no_theorem_data": 90
   },
-  "formal_reuse_lean_verified_count": 1104,
+  "formal_reuse_lean_verified_count": 1107,
   "formal_reuse_lean_verified": false,
   "formal_reuse_proof_use_note": "Each [a, b] pair in an edge's proof_use_matches means that the Lean proof of declaration a uses declaration b (a direct constant reference in the proof-uses print). For confirmed_direct, a is the source (from) record's and b the target (to) record's, the direction the prose link states; for confirmed_reverse_only, a is the target record's and b the source record's, opposite to the prose link.",
-  "warning": "Record graph: 0 of 3440 nodes are atlas entities (dynamics, exits, transitions, tests, premises, correspondences live in atlas.json and meet this graph through records and chapter-section anchors), and all 1533 formal-reuse edges originate in record metadata. Only confirmed_direct has a proof-use witness in the stated direction. Witness pairs list the using declaration first, then the used one (formal_reuse_proof_use_note). See THEOREM-CONNECTIVITY.json and theories/becoming/results/atlas/proof-uses/."
+  "warning": "Record graph: 0 of 3440 nodes are atlas entities (dynamics, exits, transitions, tests, premises, correspondences live in atlas.json and meet this graph through records and chapter-section anchors), and all 1534 formal-reuse edges originate in record metadata. Only confirmed_direct has a proof-use witness in the stated direction. Witness pairs list the using declaration first, then the used one (formal_reuse_proof_use_note). See THEOREM-CONNECTIVITY.json and theories/becoming/results/atlas/proof-uses/."
  },
  "classified_total": 4116,
  "regions": {
@@ -1132,7 +1132,7 @@
    "id": "record:batch-and-online-shattering",
    "type": "result",
    "record": "batch-and-online-shattering",
-   "title": "One shattered class gives batch and online lower bounds",
+   "title": "A shattered set bounds batch risk below; the cube makes halving tight",
    "title_zh": "",
    "status": "recorded-checked",
    "kind": "theorem",
@@ -43770,7 +43770,7 @@
    "from": "record:batch-and-online-shattering",
    "to": "record:unread-mass-and-singletons",
    "type": "formal-reuse",
-   "proof_use_status": "no_theorem_data"
+   "proof_use_status": "unconfirmed_direct"
   },
   {
    "from": "record:becoming-context-coherence",
@@ -66456,7 +66456,13 @@
    "from": "record:private-draws-and-diagonal-regret",
    "to": "record:learning-by-refutation",
    "type": "formal-reuse",
-   "proof_use_status": "no_theorem_data"
+   "proof_use_matches": [
+    [
+     "Becoming.VotedElimination.two_constant_wall",
+     "Becoming.Learning.diagonal_misses"
+    ]
+   ],
+   "proof_use_status": "confirmed_direct"
   },
   {
    "from": "record:process-and-frame-as-readings",
@@ -75353,6 +75359,12 @@
   },
   {
    "from": "record:support-and-posterior-concentration",
+   "to": "record:expected-free-energy-and-its-terms",
+   "type": "formal-reuse",
+   "proof_use_status": "no_theorem_data"
+  },
+  {
+   "from": "record:support-and-posterior-concentration",
    "to": "record:learning-a-rule-by-narrowing",
    "type": "related"
   },
@@ -75360,13 +75372,19 @@
    "from": "record:support-and-posterior-concentration",
    "to": "record:survival-under-independent-draws",
    "type": "formal-reuse",
-   "proof_use_status": "no_theorem_data"
+   "proof_use_status": "unconfirmed_direct"
   },
   {
    "from": "record:support-and-posterior-concentration",
    "to": "record:what-seeking-cannot-separate",
    "type": "formal-reuse",
-   "proof_use_status": "no_theorem_data"
+   "proof_use_matches": [
+    [
+     "Becoming.SeekingOffSupport.seek_on_support",
+     "Becoming.LumpedSeeking.seek_tied"
+    ]
+   ],
+   "proof_use_status": "confirmed_direct"
   },
   {
    "from": "record:support-from-the-supported",
@@ -75565,7 +75583,13 @@
    "from": "record:survival-under-independent-draws",
    "to": "record:learning-a-rule-by-narrowing",
    "type": "formal-reuse",
-   "proof_use_status": "no_theorem_data"
+   "proof_use_matches": [
+    [
+     "Becoming.SurvivingDraws.output_exists",
+     "Becoming.Narrowing.actual_retained"
+    ]
+   ],
+   "proof_use_status": "confirmed_direct"
   },
   {
    "from": "record:survival-under-independent-draws",
@@ -80216,7 +80240,7 @@
    "from": "record:unread-mass-and-singletons",
    "to": "record:generalization-through-lumping",
    "type": "formal-reuse",
-   "proof_use_status": "no_theorem_data"
+   "proof_use_status": "unconfirmed_direct"
   },
   {
    "from": "record:valuing-what-is-left-at-any-worth",

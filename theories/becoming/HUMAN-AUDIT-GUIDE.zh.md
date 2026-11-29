@@ -2,8 +2,6 @@
 
 [English](HUMAN-AUDIT-GUIDE.md) · [首页](../../README.zh.md) · **人工审计指南** · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [规范地图](CANONICAL-MAP.zh.md) · [一页](ONE-PAGE.zh.md) · [成果登记（英文）](../../RESULTS.md) · [检验](../../TESTS.zh.md) · [审查包](review/README.zh.md)
 
-*本版落后于英文版：它依 2026 年 11 月 29 日的[英文版](HUMAN-AUDIT-GUIDE.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
-
 *在新检出的仓库中，约用 **60 分钟**即可复核[对齐基础](ALIGNMENT-FOUNDATION.zh.md)所据的证明、运行时检查和失败案例。*
 
 **前提条件：** Python 3.11+（仅需标准库；建议配合 `-B` / `PYTHONDONTWRITEBYTECODE=1` 保持工作树无字节码缓存），以及若在第二步实时运行篡改套件则需 Lean `v4.30.0-rc2`。完整核心／外围 Lean 重编（`make lean-check`、`make lean-check-periphery`）与完整多种子神经网络重跑均位于此 60 分钟路径**之外**；全量重编的单一参考见 [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself)。

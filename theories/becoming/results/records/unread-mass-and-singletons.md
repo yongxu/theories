@@ -14,14 +14,14 @@
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 2. The expected number of lumps occurring exactly once in m+1 draws is (m+1) times the expected unread mass after m draws. (`Becoming.FreeMass.good_turing`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
-3. For a fixed draw record each unread fair label contributes half its mass in misses over the label tables. Averaging over draws and independent coins keeps this identity. (`Becoming.FreeMass.record_half`, `Becoming.FreeMass.fair_unread_error`)
+3. Under product weights a total bit guess misses the opposite completion’s weight at each context, hence exactly half the total for a fair bit. Independent coins average these misses. On labelled lump records, misses on unread lumps average half the unread mass. (`Becoming.FreeMass.record_half`, `Becoming.FreeMass.fair_unread_error`, `Becoming.UnseenOnAverage.paired_misses`, `Becoming.UnseenOnAverage.fair_half`, `Becoming.UnseenOnAverage.independent_coins`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 
 <a id="conditions--条件"></a>
 ## Conditions
 
 - The finite input list has natural weights and a decidable lump map. To read the counts as probabilities, the source and coin weights have positive totals. The draws use the product of the same source weights.
-- For the half-error identity, a list covers the sampled lumps, labels are independent fair bits per lump, and the learner sees only its coin, labelled record and query. For attainment a different fitting Boolean rule may be chosen for each record of the fixed lumped world.
+- For the half-error identity, a key list covers the lump of every source input, labels are independent fair bits per lump, and the learner sees only its coin, labelled record and query. For attainment a different fitting Boolean rule may be chosen for each record of the fixed lumped world.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -66,7 +66,7 @@ Good (1953) credited Turing for the singleton estimator. The fair-label argument
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [FreeMass.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeMass.lean) | `Becoming.FreeMass.fit_error_le_free`, `Becoming.FreeMass.free_twin_error_eq`, `Becoming.FreeMass.worst_fit_expected`, `Becoming.FreeMass.expected_free_mass`, `Becoming.FreeMass.good_turing`, `Becoming.FreeMass.record_half`, `Becoming.FreeMass.fair_unread_error`, `Becoming.FreeMass.grouped_example`, `Becoming.FreeMass.shared_label_example` |
-| proof | [UnseenOnAverage.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnseenOnAverage.lean) | `Becoming.UnseenOnAverage.copied_below_floor` |
+| proof | [UnseenOnAverage.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnseenOnAverage.lean) | `Becoming.UnseenOnAverage.copied_below_floor`, `Becoming.UnseenOnAverage.paired_misses`, `Becoming.UnseenOnAverage.fair_half`, `Becoming.UnseenOnAverage.independent_coins` |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 | integration | [README.md](../../../../experiments/free-mass-recognition/README.md) | — |
 | counterexample | [RESULTS.md](../../../../experiments/free-mass-recognition/RESULTS.md) | — |
@@ -79,7 +79,8 @@ Aliases: `Becoming.FreeMass.fit_error_le_free`
 ### History
 
 - 29 November 2026. Row PL registered the reviewed proofs and their home in chapter 3.
+- 29 November 2026 (UTC). Named the paired-completion and private-coin results and the covering premise for source inputs.
 
 </details>
 
-Documentary review UTC: `2026-11-29T17:02:18+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-29T17:46:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

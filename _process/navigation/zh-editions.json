@@ -14,11 +14,10 @@
    "english_commit": "0be3d5ab7"
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
-   "revised": "2026-11-29",
-   "english": "40a42868fe00e00ab58c0a1bdac8969fbe7b765a7af93ac8848291be9610d760",
-   "chinese": "f5c9587c8f6e506766433d3f2dc77bf0199f01e80a9a5864ca17e08d2ba88c52",
-   "english_commit": "1865c048e",
-   "unchanged": "The English changed only 'law' to 'theorem' or 'statement' for the account's own proved statements (method section 10, at Ren's word of 29 November); section 10 already reads the Chinese editions' 律 of something proved as a theorem, so the Chinese needs no change for this."
+   "revised": "2026-11-30",
+   "english": "93ee2a4df295bf20be522f211647ce53b5a1bbfa8caf1a459e0e1946d012623f",
+   "chinese": "eba0791649325274583d73273019e53fdd80e63bb2d05de7f626787028993b5d",
+   "english_commit": "9f43f57c7"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-11-29",
@@ -27,10 +26,10 @@
    "english_commit": "9cb6085d5"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
-   "revised": "2026-11-29",
-   "english": "b64fffa7a748e72ddb0152179f53f9424ccce0d25a79cb88ce6fc10006c8adca",
-   "chinese": "627edc21fcf39a402314b72675e3e8d418f1536564fb717dec20a81e6df448dc",
-   "english_commit": "1035b5e1f"
+   "revised": "2026-11-30",
+   "english": "a42348dbc40a8d2a85b194acabe859b93b8efcbda3e0934e3cbeadf92e0266af",
+   "chinese": "7adbdbc1f4f5aaca483bbafa18d84bb5d29c540dd52c83a80253c73d0c66075c",
+   "english_commit": "9f43f57c7"
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-11-29",

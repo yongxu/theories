@@ -19,7 +19,7 @@
 ## Conditions
 
 - Finite-dimensional real linear heads and fixed features. Every increment lies in their span. For heavy-ball momentum, the initial velocity also lies in that span.
-- The two-run result uses shared batches, shared prediction-based coefficients and orthogonal initial difference. For the sharp gap the query splits into a span component and an orthogonal residual, with radius B ≥ 0.
+- The two-run result uses momentum-free updates, shared batches, shared prediction-based coefficients and orthogonal initial difference. For the sharp gap the query splits into a span component and an orthogonal residual, with radius B ≥ 0.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -30,7 +30,7 @@
 - **Counterexample:** Different batches can break agreement on the training predictions. (ProbabilisticLearning.UpdatesKeepFree.different_batches_separate_predictions) [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean)
 - **Counterexample:** An off-span initial velocity can change an orthogonal score. (ProbabilisticLearning.UpdatesKeepFree.initial_velocity_moves_orthogonal) [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean)
 
-**Standard boundaries:** A law of the formal model; its correspondence to actual systems is a separate obligation.
+**Standard boundaries:** The cited periphery declarations use only Lean’s standard axioms (propext, Quot.sound, Classical.choice), as recorded in their receipts. · A law of the formal model; its correspondence to actual systems is a separate obligation.
 
 <a id="evidence--证据"></a>
 ## Evidence
@@ -49,7 +49,7 @@ Characterize the implicit bias of training with changing features.
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-The upper bound and attaining construction apply the linear-head freedom theorems in ConstructiveSynthesis.NonStationarySGDTracking. The relation to freedom beyond the training record is a reading of the orthogonal residual.
+The relation to freedom beyond the training record is a reading of the orthogonal residual.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -73,7 +73,8 @@ Aliases: `ProbabilisticLearning.UpdatesKeepFree.trajectory_keeps_orthogonal`
 ### History
 
 - 29 November 2026. Row PL registered the reviewed proofs and their extended-ledger home in chapter 7.
+- 29 November 2026 (UTC). Specified momentum-free coupling and the standard axioms reported for this periphery proof. The module documents its two imported linear-head lemmas.
 
 </details>
 
-Documentary review UTC: `2026-11-29T17:02:18+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-29T17:46:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -10,7 +10,7 @@
 <text x="24" y="36" font-size="20.5" font-weight="bold" text-anchor="start" fill="#1c1917">Theory of Becoming — Verification Stack (Tiers A–D) &amp; Epistemic Boundaries</text>
 <text x="24" y="58" font-size="12" text-anchor="start" fill="#57534e">Four tiers supporting 3 Strata + 2 Firewalls + 1 Orthogonal Plane (Core I 16-mod 0-ax + Core II OperationalSpace + ConstructiveSynthesis · v4.30.0-rc2)</text>
 <rect x="24" y="72" width="1152" height="48" rx="6" fill="#f5f3ef" stroke="#d6d3d1" stroke-width="1"/>
-<text x="600" y="92" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1c1917">479 closure (458 core, 16 L0 kernel) · 32,715 decls · 22,948 thms · 0 axioms (v4.30.0-rc2, run 20261129T165410.419187Z) · 628 results (597 checked)</text>
+<text x="600" y="92" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1c1917">479 closure (458 core, 16 L0 kernel) · 32,715 decls · 22,948 thms · 0 axioms (v4.30.0-rc2, run 20261129T174337.856905Z) · 628 results (597 checked)</text>
 <text x="600" y="111" font-size="11.2" text-anchor="middle" fill="#57534e">30 extensions (2 L0-univ + 5 L1-L3 + 13 L2 + 1 L3 + 7 domain + 2 legacy, 0 stale) · 254 dynamics (8 families) · 77 bound tests · 4 situations · 1,183 crosswalk</text>
 <rect x="24" y="134" width="1152" height="414" rx="8" fill="#f5f3ef" stroke="#d6d3d1" stroke-width="1.2"/>
 <text x="38" y="155" font-size="12.2" font-weight="bold" text-anchor="start" fill="#1c1917">TIER A  ·  CORE KERNEL I: 0-AXIOM RELATIONAL CORE (16-mod Becoming.Kernel.* · Init-only, 0 sorry, no Mathlib)</text>
@@ -146,5 +146,5 @@
 <text x="978.7" y="1166" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1c1917">Independent Review Materials</text>
 <text x="978.7" y="1189" font-size="10.5" text-anchor="middle" fill="#57534e">Trace a claim to its evidence</text>
 <text x="978.7" y="1210" font-size="10.5" text-anchor="middle" fill="#57534e">1-hour audit guide · 6 dossiers</text>
-<text x="24" y="1262" font-size="10.5" text-anchor="start" fill="#57534e">Generated deterministically by tools/research/architecture_map.py (stdlib only, zero scripts, zero external URLs). Live receipt 20261129T165410.419187Z.</text>
+<text x="24" y="1262" font-size="10.5" text-anchor="start" fill="#57534e">Generated deterministically by tools/research/architecture_map.py (stdlib only, zero scripts, zero external URLs). Live receipt 20261129T174337.856905Z.</text>
 </svg>

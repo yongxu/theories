@@ -2,8 +2,6 @@
 
 [English](ALIGNMENT-FOUNDATION.md) · [首页](../../README.zh.md) · **对齐基础** · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [规范地图](CANONICAL-MAP.zh.md) · [一页](ONE-PAGE.zh.md) · [成果登记（英文）](../../RESULTS.md) · [检验](../../TESTS.zh.md) · [审查包](review/README.zh.md)
 
-*本版落后于英文版：它依 2026 年 11 月 29 日的[英文版](ALIGNMENT-FOUNDATION.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
-
 *诊断表约需十分钟读完。可按[一小时审计指南](HUMAN-AUDIT-GUIDE.zh.md)运行各项核验，也可在[核验总账](CANONICAL-MAP.zh.md)查阅已有结果。*
 
 **核心对齐论题。** 这条技术脊柱是更广阔的**「测绘道理／wisdom」**公共地图面向 AI 对齐的一面——把如同素数一样本来就在那里的延续、盲区、暗耗、锁死与组合不变量形式化出来，让人、各学科与 AI 拥有共同可核验的地面（[AGENTS.md](../../AGENTS.md)）。在明示的模型上，所引定理给出固定价值、单一奖励代理或被动评测可能失效的五种情形：两条进程若只在某个选择的耦合闭包之外有所不同，这个选择对二者选得一样（`Selection.unselected_beyond_coupling`）；读自所偏向份额的已锁定回路，在一项未被读取的损失增长时一直锁定下去（`ClosedCapture.lock_outlives_loss`）；储备低于所述预算时，没有哪一种读取节律既能辨认出所处情形，又来得及转向（`PacedStock.unrecoverable_cadence_impossibility`）；两次各自可行的发布，不经序列化就提交，可以把共用的储备耗尽（`PolyComposition`，一个见证）；已知的探测时间表，或分裂证据的任何单一通道，伪装都可以通过（`PerformativeRecognition`）。我们不追逐单一静态效用函数，所求的是**一种开放、节律可行、互惠门控的架构**：人与 AI 赖以延续的，始终及时地对他们怎样一同选择造成差别；塑造他们怎样选择，也不成为他们为之而选的。
