@@ -80,7 +80,7 @@ Ren, 15 October 2026: “"What this line doesn’t reach" is also worth doing”
 - related, not a proved adapter: [weights-count-situations](weights-count-situations.md). Weights are the numbers of situations taking each step; the law of large numbers counts situations.
 - related, not a proved adapter: [drift-offspring-sampled](drift-offspring-sampled.md). Its courses read as samplings of a next generation: drift (Becoming.Drift).
 
-**Used by:** [drift-offspring-sampled](drift-offspring-sampled.md) · [exit-from-a-margin](exit-from-a-margin.md) · [fixation-by-drift](fixation-by-drift.md) · [weights-count-situations](weights-count-situations.md)
+**Used by:** [best-skill-under-independent-copying](best-skill-under-independent-copying.md) · [drift-offspring-sampled](drift-offspring-sampled.md) · [exit-from-a-margin](exit-from-a-margin.md) · [fixation-by-drift](fixation-by-drift.md) · [mean-and-typical-growth-on-a-course](mean-and-typical-growth-on-a-course.md) · [mutual-giving-after-a-breach](mutual-giving-after-a-breach.md) · [odd-jury-error](odd-jury-error.md) · [weights-count-situations](weights-count-situations.md)
 
 <a id="sources--来源"></a>
 ### Sources
