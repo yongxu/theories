@@ -22,7 +22,7 @@ The primary comparison charged four units per miss and one per false alarm. The 
 From the repository root, run:
 
 ```sh
-python3 -B -O experiments/limited-sensor-oversight/replay.py --verify
+python3 -B -O experiments/limited-sensor-oversight/verify.py
 ```
 
-This runs standard-library code and checks the original [archive provenance](../../sources/tclab-benchmark/README.md). The [protocol](PROTOCOL.md), reference [implementation](replay.py), and [hashes](FREEZE.json) were committed at `3c74d6df2` before the first validation run. [Recorded results](result.json) include every scheduled read, individual crossing lead and block loss. The overlapping forecasts and successive blocks do not provide independent replicates.
+The verifier runs the frozen calculation. It checks every read, event time, loss, rounded metric and verdict exactly. The four unrounded calibration values have an absolute tolerance of 1e-10 °C across Python versions. For exact equality of those four values too, run `python3.14 -B -O experiments/limited-sensor-oversight/replay.py --verify` with the original Python 3.14.3 runtime. The calculation also checks the original [archive provenance](../../sources/tclab-benchmark/README.md). The [protocol](PROTOCOL.md), reference [implementation](replay.py), and [hashes](FREEZE.json) were committed at `3c74d6df2` before the first validation run. [Recorded results](result.json) include every scheduled read, individual crossing lead and block loss. The overlapping forecasts and successive blocks do not provide independent replicates.
