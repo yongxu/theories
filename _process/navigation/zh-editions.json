@@ -21,9 +21,10 @@
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-11-30",
-   "english": "6c6d4354267e889a782071b83e42b3b76db18f4315d2f6444f4e836fe1b990a3",
+   "english": "70bab49c7a93c309f67d25c1e70097bce85a68228c19f81bb2f2aeffd57de4a3",
    "chinese": "0285e7426b5c6a4a0564d41595d1cfdda82769d8787a6fdc09b5e8d3e6a8da0f",
-   "english_commit": "7a171fddf"
+   "english_commit": "a8af0ca623",
+   "unchanged": "the English's Tier B parenthesis was shortened to the same content; the Chinese already says it (four modules of the ProbabilisticLearning library, one checker entry each)"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-11-30",
