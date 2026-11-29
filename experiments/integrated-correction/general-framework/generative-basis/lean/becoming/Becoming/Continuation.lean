@@ -58,7 +58,12 @@ center, whose continuation counts, is not settled here: `Becoming.Standpoints` s
   level of the member it depends on, which is at most the stock (`family_stays_below_at`);
   so `n` steps of excess of the family's uptake over its replenishment from a stock below
   `n + m` leave every formation depending on any member at a need of at least `m` inactive
-  from then on (`family_excess_ends`). The laws of one condition (`stays_below_at`,
+  from then on (`family_excess_ends`). The deficit need hold only while the gate is met: with any
+  shortfall `loss`, at each of the first `n` steps from `T` at which the stock still meets `m`,
+  replenishment plus `loss` at most uptake, from a stock below `n * loss + m`, the stock is below `m`
+  at `T + n` and after, wherever the premises hold through the step read
+  (`family_deficit_while_met_below`, `family_deficit_while_met_ends`); `family_excess_ends_at` is
+  its case at `loss = 1`. The laws of one condition (`stays_below_at`,
   `ends_below_at`, `joint_excess_ends_at`) are this law for the family of that condition
   alone. In `Coupled` a taker on a patch is renewed by a formation drawing on a neighbour:
   read alone, the patch shows no joint excess while it is renewed and its renewal is not
@@ -570,7 +575,7 @@ theorem family_deficit_while_met_ends {ds : List C} {m T n k loss : Nat} {g : F}
   family_ends_below_at dependent (family_deficit_while_met_below balances gated givers deficit start) inside
 
 /-- **Excess uptake at every step gives the unit-loss case of family drawdown.** The stock
-starts below `n + m` at `T`, and uptake exceeds replenishment for `n` steps. Across the
+starts below `n + m` at `T`, and uptake exceeds replenishment at each of the first `n` steps. Across the
 first `n + k` steps the family balances and each present giver to a member is supported
 and requires a member at a need of at least `m`. At `T + n + k` a formation that requires
 a member at such a need and is active only while supported is inactive. -/

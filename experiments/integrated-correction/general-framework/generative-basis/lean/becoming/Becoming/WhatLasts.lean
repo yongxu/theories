@@ -30,19 +30,13 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   itself (`members_given_from_within`, `members_have_supported_givers`), and one other than itself
   where no member gives to the condition it consumes (`members_fed_by_others`, through
   `GivenFromWithin.other_feeder`).
-* **What is fed from within holds a loop.** For any relation on a list, every member has a
-  predecessor in the list exactly when every member is reached, along one or more steps within the
-  list, from a cycle within it (`hasPredecessors_iff_reached_from_cycle`); where every member has a
-  predecessor, a cycle exists exactly when the list is nonempty (`exists_cycle_iff_nonempty`); a
-  member without a self-step has, on its cycle, a distinct predecessor
-  (`cycle_has_distinct_predecessor`). The proof is built from the grammar's «遍后则有线» and
-  «线有限则入返», with no decidable equality. Read on feeding (`Feeds L W g f`: `g` gives, at some
+* **What is fed from within holds a loop.** The finite cycle law is `Becoming.FiniteCycles`'s
+  (`FiniteCycles.hasPredecessors_iff_reached_from_cycle`). Read on feeding (`Feeds L W g f`: `g` gives, at some
   step, to a condition `f` requires there): every member of a list fed from within is fed, directly
   or at some remove, from a loop of feeding within the list (`fed_from_internal_loop`), and two
   members on one loop lie in each other's feeding closures (`mutually_fed_on_loop`). The edges of a
   loop may be witnessed at different steps: a loop here is a cycle of the relation, not a cycle in
-  time. The finite cycle law lives in `Becoming.FiniteCycles`, where `Flow.exists_reachReturns` of
-  `Becoming.Centers` is now its case at the relation of affecting.
+  time.
 * **What lasts holds a loop, and where none gives back what it takes, the loop is plural.** A list
   closed under feeding whose members each consume a required condition over a stretch longer than its
   starting level: every member is fed from a loop of feeding within it
@@ -86,8 +80,7 @@ within, through a loop; a composition on a drained condition has not lasted beyo
 theorems, not a proved dichotomy of draining or renewing. Reading the plural loop as 和实生物，同则不继
 is a reading on the map, not a theorem. Modelling choices: natural-number amounts, discrete steps,
 finite lists of formations, balance only on the stretches stated; the giver is found by a search over
-natural numbers, with no activity, support or equality decided (only `exists_returnsAlong` takes reach
-as decided). No ethical predicate, ranking or axiom occurs.
+natural numbers, with no activity, support or equality decided. No ethical predicate, ranking or axiom occurs.
 -/
 
 namespace Becoming.WhatLasts

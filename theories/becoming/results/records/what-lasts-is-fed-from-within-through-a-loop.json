@@ -316,7 +316,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "7be1d3b3050cd164995052233f1579b9b6fd41d876c3a619b28244f80b3fc9da",
+      "sha256": "c699ad618461a319a1247815b0db2bf29e42422baca0d86608cc90548b4b5362",
       "declarations": [
         "Becoming.WhatLasts.GivenFromWithin",
         "Becoming.WhatLasts.Feeds",
@@ -347,7 +347,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean",
       "role": "proof",
-      "sha256": "b76c6c59c401a26b0d715ad15a55918a97ff7bdb9cbc3f103664832a6f0bcefd",
+      "sha256": "70cb7ae0c3b6eafab8f043dbb9339667c018e656cbb3eec0d85d62ad15c4ffbb",
       "declarations": [
         "Becoming.FiniteCycles.StepIn",
         "Becoming.FiniteCycles.PathIn",
@@ -363,7 +363,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Centers.lean",
       "role": "proof",
-      "sha256": "5a445348ece72f8a1aa30fe1a87c466bb4c1af7658928e9ab28ff179b804eb40",
+      "sha256": "0fd60ced0019a45fe0e77ed7e01f5c3f8d92e86c9ffe2670abc3a96594350fc2",
       "declarations": [
         "Becoming.Flow.exists_reachReturns"
       ]
@@ -377,6 +377,11 @@
       "path": "TO-BIND",
       "role": "receipt",
       "sha256": "TO-BIND"
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-no-toy-work-the-link-to-complete.md",
+      "role": "provenance",
+      "sha256": "55e5ff63909956b77e4bb6a873537f3adf808ccc9434ca963da11b6e78a3462f"
     }
   ],
   "proof_bindings": [

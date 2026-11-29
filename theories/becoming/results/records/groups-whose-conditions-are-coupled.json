@@ -15,8 +15,8 @@
   },
   "laws": [
     {
-      "en": "The drawdown needs its deficit only while the gate is met: where, at each of n steps at which the family's stock still meets the gate, replenishment plus loss is at most uptake, from a stock below n·loss + m, the stock is below m from T + n on and every formation depending on a member at need at least m is inactive from then on; the every-step excess form is its case at loss 1.",
-      "zh": "耗竭只需在门槛满足时有缺口：若在族存量仍达到门槛的 n 步中，每步补给加 loss 至多等于汲取，且起始存量低于 n·loss + m，则自 T + n 起存量低于 m，以至少 m 的需求依赖某成员的每个形成自此不活跃；每步都有超出的形式是其 loss 为 1 的情形。",
+      "en": "Under balance on the family, the coupled gate, givers supported and activity only while supported: where, at each of the first n steps from T at which the family's stock still meets m, replenishment plus loss is at most uptake, from a stock below n·loss + m, the stock is below m at T + n and after, and a formation depending on a member at need at least m is inactive there, for each step the premises reach.",
+      "zh": "在族上平衡、耦合门槛、给予者受支持且仅受支持时活跃的前提下：若自 T 起族存量仍达到 m 的前 n 步中，每步补给加 loss 至多等于汲取，且起始存量低于 n·loss + m，则在 T + n 及之后、前提所及的每一步，存量低于 m，以至少 m 的需求依赖某成员的形成在该步不活跃。",
       "declarations": [
         "Becoming.Flow.family_deficit_while_met_below",
         "Becoming.Flow.family_deficit_while_met_ends",
@@ -97,6 +97,10 @@
     {
       "en": "No axiom. Balance on the family across the steps used; the coupled gate (whatever gives to a member depends on some member at a need of at least m), givers supported, or globally only active formations giving and activity needing support; n steps of family excess from a stock below n + m; members depending on some condition of the family at such a need; over generations, descent and the generation's members in the groups listed.",
       "zh": "不加公理。所用各步上族的平衡；耦合门控（给予某成员的都以至少 m 的需要依存于某个成员）、给予者得到支持，或全局地只有活跃的形成给予且活动需要支持；自低于 n + m 的存量起 n 步族过度；成员以这样的需要依存于族的某个条件；世代：世系，且该代成员在所列的组中。"
+    },
+    {
+      "en": "For the deficit law: replenishment plus loss at most uptake at each of the first n steps at which the stock meets m, from below n·loss + m.",
+      "zh": "就缺口定理而言：在存量达到 m 的前 n 步中，每步补给加 loss 至多等于汲取，起始存量低于 n·loss + m。"
     }
   ],
   "does_not_show": [
@@ -335,7 +339,7 @@
         "Becoming.Flow.family_deficit_while_met_below",
         "Becoming.Flow.family_deficit_while_met_ends"
       ],
-      "sha256": "815bef323db501189fe925c8c81395e18edd6bacd4c232deff2f6e066045f30e"
+      "sha256": "7444e455e897c6dd735693ef3ce1d3b32c407de793d1765e84cb226b57b6fa2a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GroupEnding.lean",
@@ -392,6 +396,11 @@
       "role": "receipt",
       "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
       "declarations": []
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-no-toy-work-the-link-to-complete.md",
+      "role": "provenance",
+      "sha256": "55e5ff63909956b77e4bb6a873537f3adf808ccc9434ca963da11b6e78a3462f"
     }
   ],
   "proof_bindings": [
@@ -424,8 +433,8 @@
       "zh": "2026年11月7日，CX：交叉对照之读者发现对应说得比其来源或本处更宽，于本处查实后更正；本记录之律、前提与范围均未变。"
     },
     {
-      "en": "30 November 2026. At Ren's word \"no toy work … finish elegantly\", the family drawdown became the case loss = 1 of one stronger law, Flow.family_deficit_while_met_ends, which needs its deficit only while the family's stock meets the gate; EV17's one-condition deficit law is its other case.",
-      "zh": "2026年11月30日，依 Ren“不做玩具式工作……优雅收尾”之言，族的耗竭成为一条更强定理 Flow.family_deficit_while_met_ends 在 loss = 1 时的情形；该定理只需在族存量仍达到门槛时有缺口。EV17 的单条件缺口定理是它的另一情形。"
+      "en": "30 November 2026. At Ren's word \"no toy work … finish elegantly\", the family drawdown became the case loss = 1 of one law that needs its deficit only at the steps at which the family's stock still meets the gate: Flow.family_deficit_while_met_below, with its ending form Flow.family_deficit_while_met_ends. family_excess_ends_at is _ends at loss 1; EV17's one-condition deficit law is _below on one condition.",
+      "zh": "2026年11月30日，依 Ren“不做玩具式工作……优雅收尾”之言，族的耗竭成为一条定理在 loss = 1 时的情形；该定理只需在族存量仍达到门槛的各步有缺口：Flow.family_deficit_while_met_below，及其终结形式 Flow.family_deficit_while_met_ends。family_excess_ends_at 是 _ends 在 loss 为 1 时的情形；EV17 的单条件缺口定理是 _below 在单个条件上的情形。"
     }
   ]
 }

@@ -23,3 +23,14 @@ Scratch build of the final module: 40 theorems, 50 declarations, empty axiom rep
 ## Left
 
 For the integrator's train on the combined tree: core run, receipts, `proof_uses.py`, bindings, render, counted figures, gate. For later steps (04's Open): how parts first come to live as one; a dichotomy of draining or renewing, if one holds; loops in time rather than with time collapsed.
+
+## The folds under the kernel's laws (30 November, after Ren's "no toy work … finish elegantly")
+
+Ren asked whether this was becoming toy work; the answer was partly yes (EV19, a lab system against its own published model, was held), and the link to complete was to put EV17's and EV18's results below the kernel's laws, where a case belongs, rather than beside them. Two folds were built, each compiled before it was called one:
+
+- **Fold A, finite recurrence.** The general finite cycle law moved from `WhatLasts` into `Becoming.FiniteCycles` (imports only `GrammarLaws` and `Frame`). `Centers.Flow.exists_reachReturns`, statement unchanged, is now the case of `FiniteCycles.exists_returnsAlong` at affecting: its 33-line count descent and the two lemmas only it used (`holdsCount_pos`, `holdsCount_lt`) retired; the list search moved with the law. Checked with Centers' 27 dependents (110 modules), empty axiom report.
+- **Fold B, drawdown of a family.** `Flow.family_deficit_while_met_below` and `_ends` (`Continuation`): with any shortfall `loss`, the deficit needed only at the steps at which the family's stock still meets the gate. `Flow.family_excess_ends_at` is `_ends` at `loss = 1` (proof 15 lines to 2); EV17's `deficit_while_met_ends` is `_below` on one condition (10 to 4). Built on astra; checked with the nine modules calling the family drawdown.
+
+A fifth independent read of the two folds' telling found eight problems (the wrong half named as EV17's source; the new law's record sentence dropping premises; the law missing from `Continuation`'s own docstring and registration; "the finite cycle law" said of the one theorem `exists_returnsAlong`); all fixed.
+
+**Left, named rather than hidden.** (1) The new law's branch in which every step meets the gate restates about ten lines of `Flow.below_of_deficit_within`, which sits above `Continuation` in `UnifiedDrawdown`; `UnifiedDrawdown` is touched by six branches, the train among them, so moving it down waits until those land. (2) `UnifiedDrawdown.family_deficit_ends_within` (a family deficit law needing the deficit at every step) is a third case of the new law; the same wait. (3) EV17's gate crossing is, by gated renewal, a step past which no course keeps the gate: half of `DeadlineCore.NoReturnAt`; the other half (a feasible alternative before it) needs a model of the alternatives EV17 does not have, so it is argued and not built.

@@ -278,8 +278,8 @@
       "id": "unified-drawdown-overdraw-and-aliasing",
       "relation": "formal-reuse",
       "detail": {
-        "en": "deficit_while_met_ends calls Flow.below_of_deficit_within on one condition. Flow.held_excess_ends_within in the drawdown record’s bridge module uses that same crossing theorem.",
-        "zh": "deficit_while_met_ends 对单一条件调用 Flow.below_of_deficit_within。耗竭记录所引桥接模块中的 Flow.held_excess_ends_within 使用同一条越界定理。"
+        "en": "deficit_while_met_ends calls Flow.family_deficit_while_met_below on one condition; that law's branch in which every step meets the gate restates the arithmetic of Flow.below_of_deficit_within, which sits above Continuation in UnifiedDrawdown, the theorem Flow.held_excess_ends_within also uses.",
+        "zh": "deficit_while_met_ends 在单个条件上调用 Flow.family_deficit_while_met_below；该定理中各步都达到门槛的分支，重述了 Flow.below_of_deficit_within 的算术；后者位于 UnifiedDrawdown，在 Continuation 之上，Flow.held_excess_ends_within 也使用它。"
       },
       "interface": {
         "output": {
@@ -287,8 +287,8 @@
           "zh": "在平衡条件上持续出现缺口，累计缺口一旦超过高于门槛的余量，水平便低于门槛。"
         },
         "input": {
-          "en": "If the gate were still met at the deadline it would have been met throughout the prefix, supplying the deficit at every step needed by the crossing proof.",
-          "zh": "若到期时仍达到门槛，则在此前的整段内都已达到门槛，从而给出越界证明所需的每步缺口。"
+          "en": "The first step below the gate is found by a search; if none comes before the deadline, the deficit held at every step.",
+          "zh": "用搜索找出第一个低于门槛的步；若期限前没有，则每一步都有缺口。"
         },
         "conditions": {
           "en": "The prefix has balance, a positive shortfall while the gate is met, and enough steps by drawDeadline.",
@@ -335,7 +335,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Continuation.lean",
       "role": "proof",
-      "sha256": "815bef323db501189fe925c8c81395e18edd6bacd4c232deff2f6e066045f30e",
+      "sha256": "7444e455e897c6dd735693ef3ce1d3b32c407de793d1765e84cb226b57b6fa2a",
       "declarations": [
         "Becoming.Flow.family_deficit_while_met_below"
       ]
@@ -349,6 +349,11 @@
       "path": "TO-BIND",
       "role": "receipt",
       "sha256": "TO-BIND"
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-no-toy-work-the-link-to-complete.md",
+      "role": "provenance",
+      "sha256": "55e5ff63909956b77e4bb6a873537f3adf808ccc9434ca963da11b6e78a3462f"
     }
   ],
   "proof_bindings": [
@@ -366,8 +371,8 @@
       "zh": "2026年11月29日，应 Ren 推进更好的演化理论之请，EV17 研究时间跨度与更大的系统如何改变选择所偏向的一类。世界模型的证明把组内选择与该组条件的失效连在一起；另行构造的双组进程给出了先前选择项相同、界点处选择方向相反的见证。"
     },
     {
-      "en": "30 November 2026. At Ren's word \"no toy work … finish elegantly\", the family drawdown became the case loss = 1 of one stronger law, Flow.family_deficit_while_met_ends, which needs its deficit only while the family's stock meets the gate; EV17's one-condition deficit law is its other case.",
-      "zh": "2026年11月30日，依 Ren“不做玩具式工作……优雅收尾”之言，族的耗竭成为一条更强定理 Flow.family_deficit_while_met_ends 在 loss = 1 时的情形；该定理只需在族存量仍达到门槛时有缺口。EV17 的单条件缺口定理是它的另一情形。"
+      "en": "30 November 2026. At Ren's word \"no toy work … finish elegantly\", the family drawdown became the case loss = 1 of one law that needs its deficit only at the steps at which the family's stock still meets the gate: Flow.family_deficit_while_met_below, with its ending form Flow.family_deficit_while_met_ends. family_excess_ends_at is _ends at loss 1; EV17's one-condition deficit law is _below on one condition.",
+      "zh": "2026年11月30日，依 Ren“不做玩具式工作……优雅收尾”之言，族的耗竭成为一条定理在 loss = 1 时的情形；该定理只需在族存量仍达到门槛的各步有缺口：Flow.family_deficit_while_met_below，及其终结形式 Flow.family_deficit_while_met_ends。family_excess_ends_at 是 _ends 在 loss 为 1 时的情形；EV17 的单条件缺口定理是 _below 在单个条件上的情形。"
     }
   ]
 }

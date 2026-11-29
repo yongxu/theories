@@ -10,7 +10,7 @@ influence closure (what can affect it), and `Becoming.MutualDependence` reads a 
 the whole. `Becoming.Latency` showed that the region a formation can represent from what it reads is
 drawn along coupling. This module states, for any flow, where the region a formation acts on and the
 region it can represent meet, when they coincide, and that formations whose acts come back to them
-exist wherever formations are finitely many.
+exist wherever formations are finitely many and reach is decided.
 
 * **One loop.** Two formations lie in one loop where each can affect the other's continuation at some
   remove (`Flow.InOneLoop`): an equivalence (`InOneLoop.refl`, `InOneLoop.symm`, `InOneLoop.trans`),
@@ -31,8 +31,9 @@ exist wherever formations are finitely many.
   (`Line.open_not_returns`, `Line.open_b_returns`); when b comes to exchange with what a depends on, a
   and b are one loop and a's acts return (`Line.closed_one_loop`, `Line.closed_returns`).
 * **Returning loops exist.** With finitely many formations listed and reach decided, every
-  formation's reach holds a formation whose acts return (`Flow.exists_reachReturns`), a case of the
-  finite cycle law `FiniteCycles.exists_returnsAlong` at the relation of affecting.
+  formation's reach holds a formation whose acts return (`Flow.exists_reachReturns`), the case of
+  `FiniteCycles.exists_returnsAlong` at the relation of affecting, proved through the finite cycle
+  law `FiniteCycles.hasPredecessors_iff_reached_from_cycle`.
 
 Premises: the reach and influence closures are read off one flow and one web, through dependence
 (`Web.DependsOn`, at some step) and exchange at some step, as in `Becoming.Feedback`; which loop a
@@ -114,7 +115,7 @@ theorem InOneLoop.mono (more : ∀ h c, L.Exchanges h c → L'.Exchanges h c)
 formation's reach holds a formation whose acts return. -/
 theorem exists_reachReturns (members : List F) (listed : ∀ g, g ∈ members)
     (decided : ∀ a b, Decidable (L.WithinReach W a b)) :
-    ∀ f, ∃ c, L.WithinReach W f c ∧ L.ReachReturns W c := 
+    ∀ f, ∃ c, L.WithinReach W f c ∧ L.ReachReturns W c :=
   FiniteCycles.exists_returnsAlong members listed decided
 
 end Flow

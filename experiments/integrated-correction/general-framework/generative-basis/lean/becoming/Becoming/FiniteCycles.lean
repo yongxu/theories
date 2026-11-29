@@ -13,11 +13,13 @@ every member has a predecessor, a cycle exists exactly when the list is nonempty
 member steps to itself (`singleton_hasPredecessors_iff`). The proof is built from the grammar's
 «遍后则有线» (a line of any length from local successors) and «线有限则入返» (a finite line enters a
 return), with no decidable equality. With every vertex listed and reach decided, each vertex reaches
-one that everything it reaches reaches back (`exists_returnsAlong`).
+some `c` such that everything `c` reaches reaches `c` (`exists_returnsAlong`).
 
-Its cases: on feeding, a composition fed from within holds a loop of feeding, plural where none feeds
-itself (`Becoming.WhatLasts`); on affecting, every formation's reach holds a formation whose acts return
-(`Flow.exists_reachReturns` in `Becoming.Centers`, now proved by this law). A cycle here is a cycle of
+Its cases: on feeding, a composition fed from within holds a loop of feeding, and where no member
+gives to the condition it consumes, one of two or more distinct formations
+(`WhatLasts.lasting_composition_plural_loop`); on affecting, with the formations listed and reach
+decided, every formation's reach holds a formation whose acts return (`Flow.exists_reachReturns` in
+`Becoming.Centers`, the case of `exists_returnsAlong` at affecting). A cycle here is a cycle of
 the relation; where the relation is read off steps in time, its edges may be witnessed at different
 steps. No Lean axiom is used.
 -/
@@ -129,7 +131,7 @@ theorem singleton_hasPredecessors_iff (x : α) : HasPredecessors [x] R ↔ R x x
 /-! ## Returning reach as another case of the finite cycle theorem -/
 
 /-- **When a list holds every vertex and reach is decidable, every vertex reaches a
-vertex that everything it reaches reaches back.** At `L.Affects W`, this is the same
+vertex `c` such that everything `c` reaches reaches `c`.** At `L.Affects W`, this is the same
 statement as `Flow.exists_reachReturns` by unfolding, proved through the cycle theorem. -/
 theorem exists_returnsAlong {V : Type} {rel : V → V → Prop} (members : List V)
     (listed : ∀ x, x ∈ members) (decided : ∀ a b, Decidable (WithinClosure rel a b))

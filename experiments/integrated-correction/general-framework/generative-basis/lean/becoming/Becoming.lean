@@ -1452,7 +1452,7 @@ tagged instance or application.
   requirement derived here can still end a life it does not need. Ren's proposal of 10
   October 2026 (an AI reading).
   Conveying runs a family down by a step for each stage; regulation from one side holds a level from
-  that side only, gated renewal its case.
+  that side only, gated renewal its case. A family's deficit need hold only while its stock meets the gate, with any shortfall (`family_deficit_while_met_below`, `family_deficit_while_met_ends`); `family_excess_ends_at` is the case at shortfall one.
 * `Becoming.RenewalFlow` (L1): every law of the support-gated renewal family is a balanced flow
   on its static web, so restoration, loss for good, and joint drawing beyond renewal instantiate
   balanced-flow laws (with no premise: with both
@@ -2218,7 +2218,7 @@ tagged instance or application.
   merge as exchange grows, and in `Line` closing one link makes one returning loop; with finitely
   many formations and reach decided, every formation's reach holds a formation whose acts return,
   a case of `Becoming.FiniteCycles`.
-* `Becoming.FiniteCycles` (L1): for any relation on a list, every member has a predecessor in the list exactly when every member is reached from a cycle within it (`hasPredecessors_iff_reached_from_cycle`), built from the grammar's «遍后则有线» and «线有限则入返» with no decidable equality; its cases are returning acts (`Flow.exists_reachReturns`, now its call) and feeding loops (`Becoming.WhatLasts`).
+* `Becoming.FiniteCycles` (L1): for any relation on a list, every member has a predecessor in the list exactly when every member is reached from a cycle within it (`hasPredecessors_iff_reached_from_cycle`), built from the grammar's «遍后则有线» and «线有限则入返» with no decidable equality; its cases are returning acts (`Flow.exists_reachReturns`, the case of `exists_returnsAlong` at affecting) and feeding loops (`Becoming.WhatLasts`).
 * `Becoming.Counterfactual` (L1): the rest's exchange given by a law of what has stood, the
   counterfactual of an act is the course the law gives: fixed by the act, existing exactly where
   feasible. Where the law reads only what each formation registers, P65's response premise is a
