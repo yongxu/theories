@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "utc": "20261129T200657.809851Z",
+  "utc": "20261129T204543.186207Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
-  "python_optimize": false,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/open-ontology-checks/20261129T200657.809851Z",
+  "python_optimize": true,
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/open-ontology-checks/20261129T204543.186207Z",
   "target_module": "OpenOntology",
   "bridge_module": "OpenOntology",
   "package_modules": [
@@ -766,7 +766,7 @@
   "frozen_core_receipt_expected_sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
   "frozen_core_receipt_verified": true,
   "frozen_core_receipt_sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
-  "source_commit": "71f55c412010bb9b641c172f60982b98401f27c9",
+  "source_commit": "76ba47ed9e684d0cd6483bce7a4306ff44a590ef",
   "scope": "L1-L3-constructive (Core & ScaleCondensation strictly 0 authored axioms, Mathlib-isolated compile & kernel import audit; ContinuousCondensation/OperatorTower/PeriodicTable standard Mathlib axioms)",
   "lean_steps": [
     {
@@ -2432,21 +2432,25 @@
     },
     {
       "module": "ScaleIrreducibility.Core",
-      "seconds": 1.371,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261129T200657.809851Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "OpenOntology.Core",
-      "seconds": 1.848,
+      "seconds": 3.945,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": true
     },
     {
       "module": "OpenOntology.ScaleCondensation",
-      "seconds": 1.371,
+      "seconds": 1.266,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": true
@@ -3168,28 +3172,40 @@
     },
     {
       "module": "ScaleIrreducibility.ContinuousMargin",
-      "seconds": 16.576,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261129T200657.809851Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "OperationalSpace.DonskerVaradhan",
-      "seconds": 18.946,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261129T200657.809851Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "GenerativeViability.ContinuousFEPBridge",
-      "seconds": 16.767,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261129T200657.809851Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "OpenOntology.ContinuousCondensation",
-      "seconds": 12.167,
+      "seconds": 36.686,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
@@ -3372,49 +3388,65 @@
     },
     {
       "module": "UniversalKernel",
-      "seconds": 17.883,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261129T200657.809851Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "GenerativeViability.DynamicSubalgebraBoundary",
-      "seconds": 22.698,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261129T200657.809851Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "ScaleIrreducibility.OperatorBoundary",
-      "seconds": 16.392,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261129T200657.809851Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "OpenOntology.OperatorTower",
-      "seconds": 27.644,
+      "seconds": 26.275,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "ScaleIrreducibility.PeriodicTable",
-      "seconds": 12.335,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261129T200657.809851Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "OpenOntology.PeriodicTable",
-      "seconds": 21.729,
+      "seconds": 27.18,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "OpenOntology",
-      "seconds": 10.524,
+      "seconds": 24.254,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
@@ -5989,9 +6021,572 @@
       "kernel_checked": true
     }
   ],
-  "tampers_checked": false,
-  "tamper_report": null,
-  "elapsed_seconds": 143.227,
+  "tampers_checked": true,
+  "tamper_report": {
+    "status": "passed",
+    "positive_controls_passed": 5,
+    "positive_controls_total": 5,
+    "positive_controls": [
+      {
+        "module": "OpenOntology.Core",
+        "source": "Core.lean",
+        "exit": 0,
+        "clean_output": true,
+        "passed": true
+      },
+      {
+        "module": "OpenOntology.ScaleCondensation",
+        "source": "ScaleCondensation.lean",
+        "exit": 0,
+        "clean_output": true,
+        "passed": true
+      },
+      {
+        "module": "OpenOntology.ContinuousCondensation",
+        "source": "ContinuousCondensation.lean",
+        "exit": 0,
+        "clean_output": true,
+        "passed": true
+      },
+      {
+        "module": "OpenOntology.OperatorTower",
+        "source": "OperatorTower.lean",
+        "exit": 0,
+        "clean_output": true,
+        "passed": true
+      },
+      {
+        "module": "OpenOntology.PeriodicTable",
+        "source": "PeriodicTable.lean",
+        "exit": 0,
+        "clean_output": true,
+        "passed": true
+      }
+    ],
+    "probe_positive_controls_passed": 4,
+    "probe_positive_controls_total": 4,
+    "probe_positive_controls": [
+      {
+        "name": "T1_drop_proj_source_in_source_obligation",
+        "module": "OpenOntology.Core",
+        "target_decl": "admissibleHandoff_preserves_source_obligation_probe",
+        "target_line_span": [
+          1737,
+          1759
+        ],
+        "exit": 0,
+        "clean_output": true,
+        "passed": true
+      },
+      {
+        "name": "T11_weaken_fast_contraction_in_decay",
+        "module": "OpenOntology.ContinuousCondensation",
+        "target_decl": "fastSlow_exact_decay_to_manifold_probe",
+        "target_line_span": [
+          1065,
+          1126
+        ],
+        "exit": 0,
+        "clean_output": true,
+        "passed": true
+      },
+      {
+        "name": "T19_drop_reserve_after_switch_in_overdraft",
+        "module": "OpenOntology.Core",
+        "target_decl": "switchover_overdraft_rejected_probe",
+        "target_line_span": [
+          1737,
+          1743
+        ],
+        "exit": 0,
+        "clean_output": true,
+        "passed": true
+      },
+      {
+        "name": "T20_relax_micro_exhaustion_iface_draw",
+        "module": "OpenOntology.ScaleCondensation",
+        "target_decl": "microConeStage_exhausts_at_reserve_3_probe",
+        "target_line_span": [
+          1961,
+          1968
+        ],
+        "exit": 0,
+        "clean_output": true,
+        "passed": true
+      }
+    ],
+    "tampers_passed": 20,
+    "tampers_total": 20,
+    "tampers": [
+      {
+        "name": "T1_drop_proj_source_in_source_obligation",
+        "module": "OpenOntology.Core",
+        "target_decl": "admissibleHandoff_preserves_source_obligation_probe",
+        "mode": "append_probe_replace",
+        "mutation_summary": "Drop proj_source (pullback.projState s₂ = s₁) inside positive-controlled admissibleHandoff_preserves_source_obligation_probe",
+        "target_line_span": [
+          1737,
+          1759
+        ],
+        "first_error_line": 1754,
+        "first_diagnostic": "Core.lean:1754:21: error: Type mismatch",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T2_drop_headroom_cone_in_handoff_derivation",
+        "module": "OpenOntology.Core",
+        "target_decl": "headroom_handoff_derives_kernel",
+        "mode": "replace",
+        "mutation_summary": "Drop hCone premise in headroom_handoff_derives_kernel",
+        "target_line_span": [
+          279,
+          313
+        ],
+        "first_error_line": 307,
+        "first_diagnostic": "Core.lean:307:23: error: Type mismatch",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T3_flip_non_sealing_to_sealing",
+        "module": "OpenOntology.Core",
+        "target_decl": "open_ontology_universal_non_sealing",
+        "mode": "replace",
+        "mutation_summary": "Flip ¬ SealingConstraint ext to SealingConstraint ext in open_ontology_universal_non_sealing",
+        "target_line_span": [
+          441,
+          502
+        ],
+        "first_error_line": 500,
+        "first_diagnostic": "Core.lean:500:17: error: Application type mismatch: The argument",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T4_drop_diagonal_negation_in_guard_split",
+        "module": "OpenOntology.Core",
+        "target_decl": "diagonal_guard_relevant_extension",
+        "mode": "replace",
+        "mutation_summary": "Drop ¬ vocab s₁ s₁ antidiagonal premise in diagonal_guard_relevant_extension",
+        "target_line_span": [
+          1083,
+          1108
+        ],
+        "first_error_line": 1097,
+        "first_diagnostic": "Core.lean:1097:55: error: Type mismatch",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T5_inflate_sharp_carrier_count",
+        "module": "OpenOntology.Core",
+        "target_decl": "open_ontology_tower_exceeds_every_fixed_carrier",
+        "mode": "replace",
+        "mutation_summary": "Inflate sharp towerLiveStates length from B + 1 to B + 2 in open_ontology_tower_exceeds_every_fixed_carrier",
+        "target_line_span": [
+          967,
+          1029
+        ],
+        "first_error_line": 999,
+        "first_diagnostic": "Core.lean:999:38: error: Application type mismatch: The argument",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T6_drop_anchor_flag_in_epoch_adapter",
+        "module": "OpenOntology.Core",
+        "target_decl": "epochHandoff_to_admissibleHandoff",
+        "mode": "replace",
+        "mutation_summary": "Weaken anchored := true to false in epochHandoff_to_admissibleHandoff",
+        "target_line_span": [
+          1281,
+          1325
+        ],
+        "first_error_line": 1302,
+        "first_diagnostic": "Core.lean:1302:53: error: Application type mismatch: The argument",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T7_drop_micro_congruence",
+        "module": "OpenOntology.ScaleCondensation",
+        "target_decl": "condense_commutes_macroNext",
+        "mode": "replace",
+        "mutation_summary": "Drop MicroCongruent next eqB premise in condense_commutes_macroNext",
+        "target_line_span": [
+          458,
+          473
+        ],
+        "first_error_line": 467,
+        "first_diagnostic": "ScaleCondensation.lean:467:7: error: Function expected at",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T8_drop_guard_invariance_in_kernel_iff",
+        "module": "OpenOntology.ScaleCondensation",
+        "target_decl": "condensedProcess_kernel_iff",
+        "mode": "replace",
+        "mutation_summary": "Drop eqB-guard invariance hGuardResp in condensedProcess_kernel_iff",
+        "target_line_span": [
+          558,
+          573
+        ],
+        "first_error_line": 568,
+        "first_diagnostic": "ScaleCondensation.lean:568:10: error: Function expected at",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T9_drop_bool_equiv_in_canonRep",
+        "module": "OpenOntology.ScaleCondensation",
+        "target_decl": "canonRep_eq_iff",
+        "mode": "replace",
+        "mutation_summary": "Drop BoolEquiv eqB premise in canonRep_eq_iff",
+        "target_line_span": [
+          102,
+          121
+        ],
+        "first_error_line": 106,
+        "first_diagnostic": "ScaleCondensation.lean:106:30: error: Application type mismatch: The argument",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T10_tighten_w1_sharp_cone_ceiling",
+        "module": "OpenOntology.ScaleCondensation",
+        "target_decl": "condensation_two_wall_necessity_cone",
+        "mode": "replace",
+        "mutation_summary": "Tighten sharp W1 worstTotalBurden ceiling from .fin 3 to .fin 2 in condensation_two_wall_necessity_cone",
+        "target_line_span": [
+          1841,
+          1876
+        ],
+        "first_error_line": 1874,
+        "first_diagnostic": "ScaleCondensation.lean:1874:62: error: Application type mismatch: The argument",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T11_weaken_fast_contraction_in_decay",
+        "module": "OpenOntology.ContinuousCondensation",
+        "target_decl": "fastSlow_exact_decay_to_manifold_probe",
+        "mode": "append_probe_replace",
+        "mutation_summary": "Weaken lamFast < 1 to lamFast ≤ 1 inside positive-controlled fastSlow_exact_decay_to_manifold_probe",
+        "target_line_span": [
+          1065,
+          1126
+        ],
+        "first_error_line": 1101,
+        "first_diagnostic": "ContinuousCondensation.lean:1101:23: error: Type mismatch",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T12_relax_leakage_slack_bound",
+        "module": "OpenOntology.ContinuousCondensation",
+        "target_decl": "approxCondensation_transfers_viability_kernel",
+        "mode": "replace",
+        "mutation_summary": "Relax leakage slack C.δ ≤ (1 - C.lamMacro) * Δ by + 1 in approxCondensation_transfers_viability_kernel",
+        "target_line_span": [
+          271,
+          291
+        ],
+        "first_error_line": 287,
+        "first_diagnostic": "ContinuousCondensation.lean:287:24: error: Application type mismatch: The argument",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T13_weaken_tower_native_disturbance_scale",
+        "module": "OpenOntology.OperatorTower",
+        "target_decl": "tower_stage_noncommuting_disturbance_wall",
+        "mode": "replace",
+        "mutation_summary": "Weaken 1 ≤ scale to 0 ≤ scale in tower-native tower_stage_noncommuting_disturbance_wall",
+        "target_line_span": [
+          808,
+          950
+        ],
+        "first_error_line": 946,
+        "first_diagnostic": "OperatorTower.lean:946:59: error: Application type mismatch: The argument",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T14_weaken_l3_center_growth_branching",
+        "module": "OpenOntology.OperatorTower",
+        "target_decl": "l3_inductive_typeI_center_growth",
+        "mode": "replace",
+        "mutation_summary": "Weaken 1 ≤ m to 0 ≤ m in l3_inductive_typeI_center_growth",
+        "target_line_span": [
+          447,
+          463
+        ],
+        "first_error_line": 458,
+        "first_diagnostic": "OperatorTower.lean:458:98: error: Application type mismatch: The argument",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T15_drop_inhabited_witness_on_multi_dim_firewall",
+        "module": "OpenOntology.PeriodicTable",
+        "target_decl": "openOntology_multi_dim_firewall",
+        "mode": "replace",
+        "mutation_summary": "Drop (hInhab : ∃ w, law w) in openOntology_multi_dim_firewall",
+        "target_line_span": [
+          668,
+          786
+        ],
+        "first_error_line": 755,
+        "first_diagnostic": "PeriodicTable.lean:755:56: error(lean.unknownIdentifier): Unknown identifier `hw₀`",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T16_drop_independent_on_coupled_firewall",
+        "module": "OpenOntology.PeriodicTable",
+        "target_decl": "openOntology_coupled_firewall_of_independent",
+        "mode": "replace",
+        "mutation_summary": "Drop (hInd : EvaluativeIndependence.Independent law) in openOntology_coupled_firewall_of_independent",
+        "target_line_span": [
+          787,
+          812
+        ],
+        "first_error_line": 800,
+        "first_diagnostic": "PeriodicTable.lean:800:29: error(lean.invalidField): Invalid field `entails_iff_universal`: The environment does not contain `True.entails_iff_universal`, so it is not possible to project the field `entails_iff_universal` from an expression",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T17_relax_w1_partition_uniqueness_ceiling",
+        "module": "OpenOntology.ScaleCondensation",
+        "target_decl": "condensation_unique_viable_partition_of_dom4",
+        "mode": "replace",
+        "mutation_summary": "Relax sharp ceiling .fin 3 to .fin 6 in condensation_unique_viable_partition_of_dom4 (where 4-class micro partition also fits)",
+        "target_line_span": [
+          1620,
+          1840
+        ],
+        "first_error_line": 1672,
+        "first_diagnostic": "ScaleCondensation.lean:1672:10: error: Application type mismatch: The argument",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T18_drop_stabilization_in_behavRefineEq",
+        "module": "OpenOntology.ScaleCondensation",
+        "target_decl": "behavRefineEq_stabilized_congruent",
+        "mode": "replace",
+        "mutation_summary": "Drop stabilization premise hStab in behavRefineEq_stabilized_congruent",
+        "target_line_span": [
+          427,
+          448
+        ],
+        "first_error_line": 441,
+        "first_diagnostic": "ScaleCondensation.lean:441:39: error: Function expected at",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T19_drop_reserve_after_switch_in_overdraft",
+        "module": "OpenOntology.Core",
+        "target_decl": "switchover_overdraft_rejected_probe",
+        "mode": "append_probe_replace",
+        "mutation_summary": "Replace additive reserve_after_switch (4 + O₂.reserve s₂ ≤ 3) with saturating subtraction (O₂.reserve s₂ ≤ 3 - 4) inside positive-controlled probe",
+        "target_line_span": [
+          1737,
+          1743
+        ],
+        "first_error_line": 1740,
+        "first_diagnostic": "Core.lean:1740:72: error: Application type mismatch: The argument",
+        "exit": 1,
+        "passed": true
+      },
+      {
+        "name": "T20_relax_micro_exhaustion_iface_draw",
+        "module": "OpenOntology.ScaleCondensation",
+        "target_decl": "microConeStage_exhausts_at_reserve_3_probe",
+        "mode": "append_probe_replace",
+        "mutation_summary": "Relax micro interface draw from iDraw = 4 to condensed iDraw = 1 inside positive-controlled microConeStage_exhausts_at_reserve_3_probe",
+        "target_line_span": [
+          1961,
+          1968
+        ],
+        "first_error_line": 1967,
+        "first_diagnostic": "ScaleCondensation.lean:1967:2: error: Type mismatch",
+        "exit": 1,
+        "passed": true
+      }
+    ],
+    "rule9_joins_passed": 18,
+    "rule9_joins_total": 18,
+    "rule9_joins": [
+      {
+        "target": "OpenOntology.diagonal_context_extension_escapes_any_fixed_vocabulary",
+        "target_module": "OpenOntology.Core",
+        "dependency": "Becoming.Diagonal.claims_gap",
+        "dependency_module": "Becoming.Diagonal",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.diagonal_obs_extension_escapes_any_internal_probe",
+        "target_module": "OpenOntology.Core",
+        "dependency": "Becoming.Diagonal.gap_unsaid",
+        "dependency_module": "Becoming.Diagonal",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.diagonal_guard_relevant_extension",
+        "target_module": "OpenOntology.Core",
+        "dependency": "Becoming.agree_refutes_factorizing_cert",
+        "dependency_module": "Becoming.Frame",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.stageOfEpoch_kernel_of_cert",
+        "target_module": "OpenOntology.Core",
+        "dependency": "Becoming.OpenEndedComposition.switchoverChain_viability_kernel_on_K",
+        "dependency_module": "Becoming.OpenEndedComposition",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.unitEpoch_recovers_openChain",
+        "target_module": "OpenOntology.Core",
+        "dependency": "Becoming.OpenEndedComposition.unitEpochFamily",
+        "dependency_module": "Becoming.OpenEndedComposition",
+        "in_proof_body": true,
+        "in_type": true,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.openOntology_evaluative_firewall",
+        "target_module": "OpenOntology.Core",
+        "dependency": "Becoming.EvaluativeIndependence.independent_of_dynamics",
+        "dependency_module": "Becoming.EvaluativeIndependence",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.PeriodicTable.openOntology_multi_dim_firewall",
+        "target_module": "OpenOntology.PeriodicTable",
+        "dependency": "Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails",
+        "dependency_module": "Becoming.EvaluativeIndependence",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.ScaleCondensation.contextEq_core_is_coarsest_lumpable_class",
+        "target_module": "OpenOntology.ScaleCondensation",
+        "dependency": "Becoming.«定后遍后则核为其内最粗同行之类»",
+        "dependency_module": "Becoming.GrammarLaws",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.ScaleCondensation.condense_commutes_macroNext",
+        "target_module": "OpenOntology.ScaleCondensation",
+        "dependency": "Becoming.ProjectedLaws.reduced_law_exists_iff",
+        "dependency_module": "Becoming.Laws",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.ScaleCondensation.condensation_two_wall_necessity_cone",
+        "target_module": "OpenOntology.ScaleCondensation",
+        "dependency": "GenerativeViability.boundary_sweet_spot_sandwich",
+        "dependency_module": "GenerativeViability.Core",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.open_ontology_tower_exceeds_every_fixed_carrier",
+        "target_module": "OpenOntology.Core",
+        "dependency": "Becoming.ScaleIrreducibility.exactSummary_card_lower_bound",
+        "dependency_module": "ScaleIrreducibility.Core",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.PeriodicTable.openOntology_l2_metricLaxSim_tube",
+        "target_module": "OpenOntology.PeriodicTable",
+        "dependency": "ObservationalFidelity.kernel_contraction_tube_via_metricLaxSim",
+        "dependency_module": "ObservationalFidelity",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel",
+        "target_module": "OpenOntology.ContinuousCondensation",
+        "dependency": "GenerativeViability.viable_kernel_via_slack_refinement",
+        "dependency_module": "GenerativeViability.ContinuousFEPBridge",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.ContinuousCondensation.fastSlow_induces_macro_contractive_tube",
+        "target_module": "OpenOntology.ContinuousCondensation",
+        "dependency": "UniversalKernel.ContractiveTube.certifies_kernel",
+        "dependency_module": "UniversalKernel.UniversalLaws",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening",
+        "target_module": "OpenOntology.OperatorTower",
+        "dependency": "QuantumOperatorLayer.widening_subalgebra_heals_blindness",
+        "dependency_module": "QuantumOperatorLayer.SubalgebraBoundary",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.PeriodicTable.open_ontology_periodic_table",
+        "target_module": "OpenOntology.PeriodicTable",
+        "dependency": "QuantumOperatorLayer.luders_nondisturb_iff_commute",
+        "dependency_module": "QuantumOperatorLayer.IncompatibleObservables",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.PeriodicTable.open_ontology_periodic_table",
+        "target_module": "OpenOntology.PeriodicTable",
+        "dependency": "UniversalKernel.universal_kernel_periodic_table_synthesis",
+        "dependency_module": "UniversalKernel",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      },
+      {
+        "target": "OpenOntology.PeriodicTable.open_ontology_periodic_table",
+        "target_module": "OpenOntology.PeriodicTable",
+        "dependency": "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table",
+        "dependency_module": "ScaleIrreducibility.PeriodicTable",
+        "in_proof_body": true,
+        "in_type": false,
+        "passed": true
+      }
+    ]
+  },
+  "elapsed_seconds": 253.515,
   "artifact_sha256": {
     "OpenOntology.ContinuousCondensation.lean": "5befb33e4f261631b66144b8318b84a8ff77b267d4bcf2df85da0655152688e9",
     "OpenOntology.ContinuousCondensation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -6018,6 +6613,7 @@
     "OpenOntologyScaleCondensationAudit.lean": "3b7765cfefff446f4d3d29e3ea198e96affee940af6e2233863e5873c1f643c2",
     "OpenOntologyScaleCondensationAudit.log": "67fb5c41c26f5a7b8612c78b5749fc56c0e3bd5dda5f292ca4ad9bc3b8de580e",
     "check_open_ontology.py": "545445238f9084862f4f5a2ee7a370e1d9fa3352432c78d310bf108f5eeb1bfc",
+    "tamper-report.json": "ae667c07084e2a74b95206f634c457819433e2b039eebb0180e37c08dff08ae6",
     "test_open_ontology_tampers.py": "c15d91af09d6e89a0d2d2591c05ab5b27b4528df3e478b84c247f4f5aec531bc",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
