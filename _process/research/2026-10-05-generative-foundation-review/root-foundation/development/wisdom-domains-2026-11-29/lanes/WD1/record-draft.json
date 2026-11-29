@@ -1,0 +1,178 @@
+{
+  "schema_version": 2,
+  "id": "mean-and-typical-growth-on-a-course",
+  "title": {
+    "en": "Mean wealth and growth on a shared course"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-29T16:47:51+00:00",
+  "statement": {
+    "en": "On shared independent draws the larger geometric block wins on a share tending to one. At even money with weights p>q>0, all-in uniquely maximizes mean wealth at every positive horizon, and the Kelly fraction (p−q)/(p+q) wins this comparison against each other stake on the p+q grid."
+  },
+  "laws": [
+    {
+      "en": "For up and down factors u,d with draw weights p,q, the weighted endpoint sum over n steps equals (pu+qd)ⁿ. Only all-win courses keep the even-money all-in stake alive, of weight pⁿ out of Sⁿ, where S=p+q.",
+      "declarations": [
+        "Becoming.RuinAndTime.mean",
+        "Becoming.RuinAndTime.allIn"
+      ]
+    },
+    {
+      "en": "At even money, a is the amount staked out of c. For a≤c and q<p the one-step mean numerator is at most 2pc and the n-step weighted endpoint sum is at most (2pc)ⁿ for n>0, each with equality exactly at a=c. With a<c wealth stays positive on every finite course.",
+      "declarations": [
+        "Becoming.RuinAndTime.mean_max",
+        "Becoming.RuinAndTime.mean_max_n",
+        "Becoming.RuinAndTime.survives"
+      ]
+    },
+    {
+      "en": "Write S=p+q and G(u,d)=uᵖdᑫ. If G(u,d)<G(v,z), some C bounds n times the weight where type B with factors v,z finishes behind or tied by C·Sⁿ for every n.",
+      "declarations": [
+        "Becoming.RuinAndTime.typical_order"
+      ]
+    },
+    {
+      "en": "Under the strict block gap, for every natural r, r times the weight of B’s ties and losses eventually stays below Sⁿ. If A has the higher one-step mean, its weighted endpoint sum is greater at every positive horizon. At p=2,q=1, factors (9,1) and (5,5) have mean numerators 19 and 15 and blocks 81 and 125.",
+      "declarations": [
+        "Becoming.RuinAndTime.bet_hedging",
+        "Becoming.RuinAndTime.bet_hedging_witness"
+      ]
+    },
+    {
+      "en": "For an even-money stake a out of c with q≤p and a≤c, S^S G(c+a,c−a) ≤ c^S G(2p,2q), with equality exactly when Sa=c(p−q). On the grid c=S, the stake p−q has factor numerators 2p and 2q and beats each other fixed stake on a share tending to one.",
+      "declarations": [
+        "Becoming.RuinAndTime.kelly",
+        "Becoming.RuinAndTime.kelly_ahead"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Two environments are drawn with fixed natural weights p and q. A course weighs the product of its step weights. Both types start equally, face the same course and multiply by fixed natural factors. Shares use p+q>0, which follows from a strict block gap."
+    },
+    {
+      "en": "An even-money stake a out of c multiplies wealth by (c+a)/c on a win and (c−a)/c on a loss. These fractions use c>0. The counting identities use natural factor numerators and allow c=0."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "A rise from 8/27 at three steps to 48/81 at four refutes monotone decay of the strict above-start share for stake 4/5 at weights 2 and 1, while the course-order bound also counts ties.",
+      "kind": "non-implication",
+      "witness": "Becoming.RuinAndTime.above_start_rises"
+    },
+    {
+      "en": "A positive reserve can leave wealth below any prescribed positive floor after enough losses.",
+      "kind": "non-implication",
+      "witness": "Becoming.RuinAndTime.no_uniform_floor"
+    },
+    {
+      "en": "Copying one 2-to-1 draw gives all-in survival share 2/3 over two steps, while fresh draws give 4/9.",
+      "kind": "scope",
+      "witness": "Becoming.RuinAndTime.boundaries"
+    },
+    {
+      "en": "Identical factors tie on every course, so equality of geometric blocks permits a winning share of zero.",
+      "kind": "scope",
+      "witness": "Becoming.RuinAndTime.boundaries"
+    },
+    {
+      "en": "Equal win and loss weights let holding everything back tie the all-in mean at every horizon.",
+      "kind": "scope",
+      "witness": "Becoming.RuinAndTime.mean_max_tie"
+    },
+    {
+      "en": "At p=1,q=2,c=3, staking zero satisfies Sa=c(p−q) in natural numbers while its scaled geometric block falls strictly below the bound.",
+      "kind": "scope",
+      "witness": "Becoming.RuinAndTime.kelly_equality_fails_below_even"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [],
+  "validation_scope": {
+    "en": "The focused scratch build checked 24 declarations, including 22 named theorems, with an empty axiom report. The frozen endpoint enumeration passed 95,732 configurations and a further 4,572 supported configurations with zero parameters."
+  },
+  "next_delta": {
+    "en": "Compare environmental sequences whose successive draws depend on one another."
+  },
+  "correspondence": {
+    "en": "Read as offspring counts on shared environments, the two endpoint products give a bet-hedging comparison. Ergodicity economics reads the difference between growth over time and the ensemble mean here in the weighted shares at finite horizons. At even money with 0<q<p, all-in survives only the all-win courses, of weight pⁿ out of Sⁿ. Any a<c survives every finite course, though repeated losses at stake 1/3 take wealth below any positive floor. Kelly reserves 2q/S. Read beside 留有余地 (“leave room”) and the Athenian envoys’ warning to Melos (Thucydides, History of the Peloponnesian War V.103), finite survival gives a consequence of holding back. The saying and the warning go further in advising what one ought to risk."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuinAndTime.lean",
+  "aliases": [
+    "Kelly fraction for even-money stakes",
+    "Bet-hedging on shared environments"
+  ],
+  "dependencies": [
+    {
+      "id": "typicality-by-counting",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Course weights multiply and sum exactly. Frequency concentration bounds the weight of reversed endpoints."
+      }
+    },
+    {
+      "id": "free-energy-bound-in-counts",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The two-part product bound and its proportional equality condition give the even-money growth optimum."
+      }
+    },
+    {
+      "id": "exit-from-a-margin",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The two-sided deviation bound transfers the endpoint implication to a weighted share."
+      }
+    },
+    {
+      "id": "rest-at-every-resolution",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Outgrowth of successive natural powers supplies a finite block length and the repeated-loss witness."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "reserve-defers-ending",
+      "detail": {
+        "en": "A reserve keeps multiplicative wealth positive on every finite course. Under an unsupported additive burden a finite reserve is eventually consumed."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuinAndTime.lean",
+      "role": "proof",
+      "sha256": "1da0d25e7bdd232937327d3d03ffee578355cc32ec12a02b5d8d11d7e9689d66",
+      "declarations": [
+        "Becoming.RuinAndTime.above_start_rises",
+        "Becoming.RuinAndTime.allIn",
+        "Becoming.RuinAndTime.bet_hedging",
+        "Becoming.RuinAndTime.bet_hedging_witness",
+        "Becoming.RuinAndTime.boundaries",
+        "Becoming.RuinAndTime.kelly",
+        "Becoming.RuinAndTime.kelly_ahead",
+        "Becoming.RuinAndTime.kelly_equality_fails_below_even",
+        "Becoming.RuinAndTime.mean",
+        "Becoming.RuinAndTime.mean_max",
+        "Becoming.RuinAndTime.mean_max_n",
+        "Becoming.RuinAndTime.mean_max_tie",
+        "Becoming.RuinAndTime.no_uniform_floor",
+        "Becoming.RuinAndTime.survives",
+        "Becoming.RuinAndTime.typical_order"
+      ]
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "Drafted in the ruin-and-time lane for the shared build. The canonical source names the intended core path. Its hash refers to the lane overlay."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    }
+  ]
+}

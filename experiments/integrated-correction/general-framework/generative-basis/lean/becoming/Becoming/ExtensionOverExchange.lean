@@ -6,7 +6,7 @@ import Becoming.EvolutionaryDrawdown
 /-!
 # Extension laws over every relation of exchange
 
-AI-written (Explanatory Compression Wave 4, 28 November 2026).
+Explanatory Compression Wave 4, 28 November 2026.
 
 `Becoming.OverExchange` discharges the four premises that tie readings of one exchange together —
 balance (`Flow.Balances` / `Flow.BalancesOn`), only active relata giving (`Flow.Acting`), only

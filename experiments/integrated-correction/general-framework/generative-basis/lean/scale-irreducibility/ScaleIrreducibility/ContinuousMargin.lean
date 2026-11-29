@@ -6,7 +6,7 @@ import Mathlib.Tactic
 /-!
 # Continuous Margins, Bit Capacity, Probabilistic Hedging & Dobrushin Transfer (`ContinuousMargin`)
 
-AI-written (27 November 2026). Tier B (`L2`) Mathlib extension joining `ScaleIrreducibility.Core`
+27 November 2026. Tier B (`L2`) Mathlib extension joining `ScaleIrreducibility.Core`
 (`0`-axiom `L1`) with `ObservationalFidelity`:
 - **Logarithmic bit helper (`bits`):** `bits_nonneg`, `bits_mono`, `bits_pow`, `bits_pos_of_one_lt`.
 - **Approximate continuous summaries & `L2 → L1` recovery:** `ApproxSummary`,

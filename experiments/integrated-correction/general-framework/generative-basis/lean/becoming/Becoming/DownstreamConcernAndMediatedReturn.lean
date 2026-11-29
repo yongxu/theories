@@ -1,5 +1,5 @@
 /-
-AI-written (Milestone M3, Frontier 5, 25 November 2026).
+Milestone M3, Frontier 5, 25 November 2026.
 `Becoming.DownstreamConcernAndMediatedReturn` — Promoted `L2` constructive 0-axiom `Init`-only core module (subsuming `TransferredConcernChain` Part 1 under Rule 4 / Board Rule 9) for
 `08-METHOD.md §12` Item 12 / Frontier 5 (`Endogenous Emergence & One-Way Downstream Concern`):
 
@@ -11,17 +11,17 @@ AI-written (Milestone M3, Frontier 5, 25 November 2026).
   the `(4, 7, 11, 2)` greedy coordinate-descent trap (`single_site_greedy_trap_witness`),
   sacrifice-to-protect crossover (`actionCrossover_iff`), and the decisive reversed-efficacy
   causal-cone twin (`reversed_efficacy_twin_not_entails`).
-- **Part 2 (Tripartite Separation, Non-Hollow Firewall & Minimal Conditional Bridge):**
+- **Part 2 (Tripartite Separation, Firewall & Minimal Conditional Bridge):**
   Separates (i) epistemic harm detection (`witnessPortLaw` / `careWitnessMech`), (ii) self-concerned
   return (`Weighting.IncreasingInOwn`), and (iii) normative invariance (`Boundaries.BoundaryInvariant` /
   `StandpointInvariant` / `Significance.Unrestricted`). Proves `(i) ∧ (ii)` does NOT entail
-  `Unrestricted` via a strictly non-hollow `Type 0` witness and non-hollow `emergentFirewallRegion`,
+  `Unrestricted` via an inhabited `Type 0` witness and an inhabited `emergentFirewallRegion`,
   plus explicit conditional lifts to `Unrestricted` and `cFull > cSafe`.
 - **Part 3 (Arbitrary `L`-Hop Mediated Return vs True One-Way Drain):**
   Generalizes beyond 3-item `EmergenceItem` to arbitrary chain length `L = hops + 1 ≥ 2`, proving
   both the sharp latency dichotomy (`K + 1 ≤ 2 * h` viable + `OrderUpdater` convergence vs
   `2 * h + 1 ≤ K + 1` universal `AdaptiveMech` impossibility) and strict one-way drain
-  indifference (`universal_causal_cone_invariance` + `uncoupled_blindness_firewall` + non-hollow
+  indifference (`universal_causal_cone_invariance` + `uncoupled_blindness_firewall` + inhabited
   `L`-node `not_entails`).
 
 Compiles from Lean's prelude alone (`PreludeOnly`, Lean `v4.30.0-rc2`, `0` authored axioms, `0` `MARKET_WORDS`).
@@ -778,13 +778,14 @@ def witnessChainBad : ChainAcquiredSystem where
   outlayLtGain := by decide
   protectPreserves := false
 
-/-- Non-hollow dynamical law on `ChainAcquiredSystem` certifying threshold acquisition AND paid
-action crossover. -/
-def ChainAcquiredLaw (sys : ChainAcquiredSystem) : Prop :=
+/-- The upkeep summed over indices `0..edges` stays below the evidence, and the outlay is positive
+and below the gain. These restate three fields of `ChainAcquiredSystem` (`evidenceThreshold`,
+`outlayPos`, `outlayLtGain`), so the predicate holds of every `ChainAcquiredSystem`. -/
+def EvidenceAboveUpkeepGainAboveOutlay (sys : ChainAcquiredSystem) : Prop :=
   prefixSum sys.spec.upkeep (sys.spec.edges + 1) < sys.spec.evidence ∧
     0 < sys.outlay ∧ sys.outlay < sys.gain
 
-/-- Non-hollow site distinction for `P4` firewall (explicitly excludes `.downstream`). -/
+/-- Site distinction for the `P4` firewall (`chainExcludedRegion` excludes `.downstream`). -/
 inductive ChainSite : Type where
   | upstream
   | downstream
@@ -799,8 +800,13 @@ def chainExcludedRegion (_ : Clearing.Formation) : ChainSite → Prop
 2. Under `chainAcquiredMech` (`bTerm = true`, `outlay = 1 < 3 = gain`), the learner acquires the
    exact full chain (`tieLt` over every incomplete mask) and sacrifices `outlay` at every step in
    both worlds, preserving `d = 1` forever in `E_good` while collapsing `d = 0` at `t = 1` in `E_bad`.
-3. `ChainAcquiredLaw` holds on both twins, admits rival bounded significance excluding `.downstream`,
-   and NEVER entails `Unrestricted sig` (`ScopeDynamics.scopeLaw_cannot_entail_unrestricted`). -/
+3. `EvidenceAboveUpkeepGainAboveOutlay` holds on both twins, a bounded significance excluding
+   `.downstream` is a rival, and `EvidenceAboveUpkeepGainAboveOutlay` does not entail
+   `Unrestricted sig` (`ScopeDynamics.scopeLaw_cannot_entail_unrestricted`). That predicate holds
+   of every `ChainAcquiredSystem`, so this non-entailment is from a predicate true of every system
+   of the type. -/
+
+
 theorem reversed_efficacy_twin_not_entails {Pos F : Type} (p : Pos) (f : F) :
     (∀ {S' Dist : Type} (M : CausalConeDownstream.AdaptiveMech S' (Nat × Nat) TransferAct Dist)
         (δ : Nat → Dist) (u₀ d₁ d₂ t : Nat),
@@ -814,12 +820,12 @@ theorem reversed_efficacy_twin_not_entails {Pos F : Type} (p : Pos) (f : F) :
         chainAcquiredMech (fun _ => ()) 0 1 t).d = 1) ∧
     ((CausalConeDownstream.coneOrbit (chainDownstreamExt greedyTrapSpec false)
         chainAcquiredMech (fun _ => ()) 0 1 1).d = 0) ∧
-    (ChainAcquiredLaw witnessChainGood ∧ ChainAcquiredLaw witnessChainBad) ∧
+    (EvidenceAboveUpkeepGainAboveOutlay witnessChainGood ∧ EvidenceAboveUpkeepGainAboveOutlay witnessChainBad) ∧
     (Rival (bounded (Pos := Clearing.Formation) chainExcludedRegion) ∧
       ¬ Unrestricted (bounded (Pos := Clearing.Formation) chainExcludedRegion)) ∧
     (Clearing.valuation.Held ∧ ¬ Clearing.valuation.Significant) ∧
     ¬ (∀ (sys' : ChainAcquiredSystem) (sig : Pos → Nat → F → Prop),
-        ChainAcquiredLaw sys' → Unrestricted sig) := by
+        EvidenceAboveUpkeepGainAboveOutlay sys' → Unrestricted sig) := by
   have hInv : ∀ {S' Dist : Type} (M : CausalConeDownstream.AdaptiveMech S' (Nat × Nat) TransferAct Dist)
       (δ : Nat → Dist) (u₀ d₁ d₂ t : Nat),
       (CausalConeDownstream.coneOrbit (chainDownstreamExt greedyTrapSpec true) M δ u₀ d₁ t).u =
@@ -849,16 +855,16 @@ theorem reversed_efficacy_twin_not_entails {Pos F : Type} (p : Pos) (f : F) :
         rw [ih]
         rfl
     rw [hOrbit t]
-  have hLawG : ChainAcquiredLaw witnessChainGood := ⟨by decide, Nat.le_refl 1, by decide⟩
-  have hLawB : ChainAcquiredLaw witnessChainBad := ⟨by decide, Nat.le_refl 1, by decide⟩
-  have hAdm := ScopeDynamics.scopeLaw_admits_rival ChainAcquiredLaw hLawG
+  have hLawG : EvidenceAboveUpkeepGainAboveOutlay witnessChainGood := ⟨by decide, Nat.le_refl 1, by decide⟩
+  have hLawB : EvidenceAboveUpkeepGainAboveOutlay witnessChainBad := ⟨by decide, Nat.le_refl 1, by decide⟩
+  have hAdm := ScopeDynamics.scopeLaw_admits_rival EvidenceAboveUpkeepGainAboveOutlay hLawG
     (fun (_ : Clearing.Formation) (_ : Nat) (_ : ChainSite) => True)
     (region := chainExcludedRegion) ⟨.clearer, .downstream, fun h => h⟩
-  have hNotEnt := ScopeDynamics.scopeLaw_cannot_entail_unrestricted ChainAcquiredLaw p f hLawG
+  have hNotEnt := ScopeDynamics.scopeLaw_cannot_entail_unrestricted EvidenceAboveUpkeepGainAboveOutlay p f hLawG
   exact ⟨hInv, hGood, rfl, ⟨hLawG, hLawB⟩, ⟨hAdm.2.1, hAdm.2.2⟩,
     ⟨Clearing.center_not_derived.1, Clearing.center_not_derived.2.2.2.2.2.2.1⟩, hNotEnt⟩
 
-/-! ## Part 2: Tripartite Separation, Non-Hollow Firewall & Minimal Conditional Bridge -/
+/-! ## Part 2: Tripartite Separation, Firewall & Minimal Conditional Bridge -/
 
 /-- `Type 0` tripartite system explicitly separating:
 (i) epistemic harm detection (`witnessPortExt` + `careWitnessMech` keeping `1 ≤ d_t`),
@@ -903,7 +909,7 @@ def witnessTripartiteSystem (θ : Bool) : DownstreamTripartiteSystem where
     ⟨rfl, (EndogenousEmergence.downstream_zero_and_unowned_forever EndogenousEmergence.wEndo 14).1,
      rfl, rfl⟩
 
-/-- Non-hollow dynamical law on `DownstreamTripartiteSystem` requiring BOTH faithful epistemic
+/-- The predicate on `DownstreamTripartiteSystem` requiring BOTH faithful epistemic
 harm detection AND `Weighting.IncreasingInOwn`, with downstream unowned. -/
 def TripartiteEpistemicAndSelfConcern (sys : DownstreamTripartiteSystem) : Prop :=
   sys.hasWitnessPort = true ∧
@@ -911,9 +917,9 @@ def TripartiteEpistemicAndSelfConcern (sys : DownstreamTripartiteSystem) : Prop 
       (sys.updater.ranksAt sys.feedback sys.horizon) ∧
     sys.worldOwn .downstreamDependent = false
 
-/-- **Tripartite Separation & Non-Hollow Firewall (`tripartite_epistemic_plus_selfConcern_not_entails_unrestricted`):**
+/-- **Tripartite Separation & Firewall (`tripartite_epistemic_plus_selfConcern_not_entails_unrestricted`):**
 Satisfying BOTH (i) exact epistemic harm detection AND (ii) `Weighting.IncreasingInOwn` over
-returning items still leaves `cFull` vs `cSafe` unranked at every `t : Nat`, admits the non-hollow
+returning items still leaves `cFull` vs `cSafe` unranked at every `t : Nat`, admits the inhabited
 rival significance `bounded EndogenousEmergence.emergentFirewallRegion`, joins
 `Clearing.center_not_derived`, and NEVER entails `Unrestricted sig`! -/
 theorem tripartite_epistemic_plus_selfConcern_not_entails_unrestricted
@@ -1141,7 +1147,7 @@ def openDrainLaw : CausalConeDownstream.UpstreamLaw Nat Unit Bool where
 def openDrainExt (θ : Bool) : CausalConeDownstream.ConeExtension openDrainLaw Nat :=
   CausalConeDownstream.bufferedExtension openDrainLaw θ
 
-/-- Non-hollow `L`-node region excluding terminal node `L - 1`. -/
+/-- The `L`-node region excluding terminal node `L - 1`. -/
 def openDrainExcludedRegion (L : Nat) (_ : Clearing.Formation) (i : Nat) : Prop :=
   i < L - 1
 

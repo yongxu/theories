@@ -9,7 +9,7 @@ import Becoming.OplaxHistoryBridges
 /-!
 # Observational Fidelity, Multi-Query Separation, & Three-Regime Error Contrast (`ObservationalFidelity`)
 
-AI-written (`Wave U6`, 24 November 2026). Formalized with Lean 4.30.0-rc2 and Mathlib over `ℝ`,
+`Wave U6`, 24 November 2026. Formalized with Lean 4.30.0-rc2 and Mathlib over `ℝ`,
 importing `AlignmentReals`, `BecomingReals`, and core module `Becoming.OplaxHistory`. Every
 declaration depends only on Lean's three standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`), with `0` `sorryAx`, `0` `private` declarations, `0` `lemma`/`class`/unnamed

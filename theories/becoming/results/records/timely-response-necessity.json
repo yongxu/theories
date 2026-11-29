@@ -247,7 +247,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TimedResponse.lean",
       "role": "proof",
-      "sha256": "247d0910222d42c9d23862f7828f1b966613e47e1552e40d419dfc9329008a1f",
+      "sha256": "329c6a46ecffde86cb3d0c1a141f6507aaf3d9c42e81add1d242111190fc3d4f",
       "declarations": [
         "Becoming.TimedResponse.coupledIntoAt_coupledInto",
         "Becoming.TimedResponse.not_spread_zero",
@@ -314,13 +314,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/fallible-inquiry-verification.json",
       "role": "receipt",
-      "sha256": "40bff684ba9b434b96645ba03b907740a8ced1fb8f818466d1edad7f2c99ec01",
+      "sha256": "4dfe3518237e341afa3f00459b30c088a22825c865df5474e7d56699c56583f8",
       "declarations": []
     }
   ],

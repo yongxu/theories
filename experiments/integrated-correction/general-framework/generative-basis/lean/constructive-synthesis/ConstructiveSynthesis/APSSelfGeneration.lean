@@ -7,7 +7,7 @@ import Mathlib.Tactic
 /-!
 # Guardian-Free Strategic Self-Generation: APS Operator, PPE Extraction, & Anti-Collusion Phase Transition (`ConstructiveSynthesis.APSSelfGeneration`)
 
-AI-written (Wave 3A Crown 2, 28 November 2026). Formalized in Lean 4.30.0-rc2 over `ℝ` using ONLY
+Wave 3A Crown 2, 28 November 2026. Formalized in Lean 4.30.0-rc2 over `ℝ` using ONLY
 Knaster–Tarski fixed points (`Mathlib.Order.FixedPoints`, zero Kakutani/Brouwer fixed-point
 machinery), elementary geometric tail convergence (`Mathlib.Analysis.SpecificLimits.Basic`),
 finite signal distributions (`ObservationalFidelity.FinDist`), and the universal parameter

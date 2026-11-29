@@ -17,7 +17,7 @@ import Mathlib.Tactic
 /-!
 # Finite-Dimensional Complex Operator Algebra Foundations (`QuantumOperatorBase`)
 
-AI-written (`Worker M2a`, 26 November 2026). Shared foundation for `QuantumOperatorLayer`
+`Worker M2a`, 26 November 2026. Shared foundation for `QuantumOperatorLayer`
 (`IncompatibleObservables`, `SubalgebraBoundary`, `BellBlindness`, `PetzRecovery`, and
 `QuantumCommutativeBridge`), compiled with Lean `v4.30.0-rc2` strictly against the verified
 prebuilt Mathlib `.olean` whitelist (without `Matrix.PosDef`, `Matrix.Spectrum`, or `CFC`).

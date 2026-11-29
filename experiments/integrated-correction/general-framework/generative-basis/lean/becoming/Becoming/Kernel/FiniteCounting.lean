@@ -4,7 +4,7 @@ import Becoming.CoreHelpers
 /-!
 # Core Kernel I — Finite Counting, Pigeonhole, and Phase-Packing (`Becoming.Kernel.FiniteCounting`)
 
-AI-written (Core Kernel I, 28 November 2026). Pure `0`-axiom, `Init`-only finite combinatorial
+Core Kernel I, 28 November 2026. Pure `0`-axiom, `Init`-only finite combinatorial
 nucleus depending solely on `Becoming.Prelude` and `Becoming.CoreHelpers` (`0` axioms, `0` `propext`,
 `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorry`, `0` warnings).
 

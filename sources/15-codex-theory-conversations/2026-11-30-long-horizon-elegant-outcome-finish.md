@@ -37,4 +37,22 @@ Each owner decides how; where a row's own record disagrees with a line here, the
 | Findings with no owner | From the full review: `daoli check` exits 0 on OBSTRUCTED; the cadence check prints "all verified"; the rate-matched uniform-audit control. Not checked by this session. | Claimed after the train lands, the cheapest test that could fail first. |
 | Priority 3 | The Codex coordinator's goal is blocked on an unfamiliar person's first attempt and on an operating case that beats an equally informed simple rule. | The first needs Ren or a reader he picks. The second is open to a session once the train has landed. |
 
+## "lets push to the end, where we finish elegantly"
+
+At about 03:19 WIB, after the session had woken the Codex coordinator at his word ([filed here](2026-11-30-wake-codex-for-the-six-reviews.md)), Ren wrote:
+
+> check if the train landed and codex kept going, lets push to the end, where we finish elegantly
+
+Six minutes earlier he had written to the evolution session, of the same night's work ([filed here](2026-11-30-no-toy-work-the-link-to-complete.md)): "Yes, let's go all the way to the end, map the whole thing out, no toy work, focusing on what's important, and finish elegantly."
+
+What the session found (AI-written). At 03:24 WIB the train was in its full build and not yet on main. The coordinator's turn had ended: mathematical unity, scientist and mathematician at 9; independent use, engineering and the alignment researcher at 8, the first for want of an unfamiliar person's attempt, the other two because an equally informed direct rule chose as the map-guided one did on every reachable input. Its packet waits for the next train at `3cdb426d7`.
+
+Reading of "the end" (AI-written; this session's, not his sentence). The end is one map a person can read: the kernel told as its language and its laws, each law with its cases across regions (the test he accepted on 29 November), and every row of these two days seated as a case of one of those laws, as a law of its own with cases, or as a telling kept in its study. In order:
+
+1. Train TR-30N on main.
+2. The next train with what waits: LG's later stages, DT, WT, KJ's third round, EV18 with its folds, the six-review packet, MI; then MP, SY, WS and WD's extensions as each is folded.
+3. The kernel table recounted on that main, and each row's input to it gathered (rows EV17 and EV18 have given theirs).
+4. The kernel page drafted from that table as a payload for him to read. Two decisions of the 29 November proposal are still his (which laws the page names where they sit; how the three statements without a case are told). The draft takes the long-horizon option for both and marks them, and the page does not land on main before he has read it: rule 3, since `AGENTS.md` names that page.
+5. The six reviews end at what was observed: three pass and three are open by name. No new test is opened to raise a score; that would be the toy work his word of 03:10 WIB stopped.
+
 The direction page is unchanged.

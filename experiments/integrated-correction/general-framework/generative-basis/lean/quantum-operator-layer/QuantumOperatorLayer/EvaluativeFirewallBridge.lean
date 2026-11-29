@@ -6,7 +6,7 @@ import ObservationalFidelity
 /-!
 # Cross-Layer Evaluative Independence Bridge (`EvaluativeFirewallBridge`)
 
-AI-written (27 November 2026). Joins Layer 1 (`Becoming.EvaluativeIndependence`),
+27 November 2026. Joins Layer 1 (`Becoming.EvaluativeIndependence`),
 Layer 2 (`ObservationalFidelity` and `ℝ`-valued discounting/risk rules), and Layer 3
 (`QuantumOperatorLayer.BellBlindness` and `QuantumOperatorLayer.IncompatibleObservables`):
 

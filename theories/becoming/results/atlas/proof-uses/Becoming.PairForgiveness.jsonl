@@ -1,0 +1,21 @@
+{"name": "Becoming.PairForgiveness.all_error_misses", "uses": []}
+{"name": "Becoming.PairForgiveness.answering_step", "uses": []}
+{"name": "Becoming.PairForgiveness.clean_pardons_restore", "uses": []}
+{"name": "Becoming.PairForgiveness.clean_strict", "uses": []}
+{"name": "Becoming.PairForgiveness.coupled_marginals", "uses": []}
+{"name": "Becoming.PairForgiveness.coupled_trap", "uses": []}
+{"name": "Becoming.PairForgiveness.dd_return_iff", "uses": []}
+{"name": "Becoming.PairForgiveness.endpoint_floor", "uses": ["Becoming.ConditionalWeights.mass_le_of_entries", "Becoming.ConditionalWeights.mass_mul_right", "Becoming.Naturals.mul_pow_eq", "Becoming.PairForgiveness.U.eq_1", "Becoming.PairForgiveness.endpoint_succ", "Becoming.PairForgiveness.one_round", "Becoming.PairForgiveness.round_whole", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.PairForgiveness.endpoint_succ", "uses": ["Becoming.ConditionalWeights.mass_congr", "Becoming.ConditionalWeights.mass_joinMap", "Becoming.ConditionalWeights.mass_map", "Becoming.ConditionalWeights.mass_mul_left"]}
+{"name": "Becoming.PairForgiveness.frozen_counts", "uses": []}
+{"name": "Becoming.PairForgiveness.miss_return", "uses": ["Becoming.ConditionalWeights.mass_meetsEach", "Becoming.ConditionalWeights.mass_split", "Becoming.GrammarLaws.length_replicate", "Becoming.ListTests.and_true_iff", "Becoming.Naturals.add_sub_cancel_left", "Becoming.Naturals.mul_pow_eq", "Becoming.PairForgiveness.clean_pardons_restore", "Becoming.PairForgiveness.dd_return_iff", "Becoming.PairForgiveness.round_joint", "Becoming.PairForgiveness.round_whole", "Becoming.mass_mono", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.PairForgiveness.one_round", "uses": ["Becoming.ConditionalWeights.mass_congr", "Becoming.PairForgiveness.endpoint_succ", "Becoming.PairForgiveness.round_joint"]}
+{"name": "Becoming.PairForgiveness.round_joint", "uses": ["Becoming.ConditionalWeights.mass_congr", "Becoming.ConditionalWeights.mass_product", "Becoming.ConditionalWeights.whole_typical", "Becoming.add_mul_split", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.PairForgiveness.round_whole", "uses": ["Becoming.ConditionalWeights.mass_product", "Becoming.ConditionalWeights.whole_typical", "Becoming.Naturals.mul_pow_eq"]}
+{"name": "Becoming.PairForgiveness.strict_joint", "uses": ["Becoming.ConditionalWeights.mass_congr", "Becoming.ConditionalWeights.mass_mul_right", "Becoming.Naturals.mul_pow_eq", "Becoming.Naturals.pow_add", "Becoming.PairForgiveness.endpoint_succ", "Becoming.PairForgiveness.round_joint", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.PairForgiveness.strict_step", "uses": []}
+{"name": "Becoming.PairForgiveness.whole", "uses": ["Becoming.ConditionalWeights.whole_courses", "Becoming.PairForgiveness.round_whole"]}
+{"name": "Becoming.PairForgiveness.zero_clean", "uses": []}
+{"name": "Becoming.PairForgiveness.zero_pardon", "uses": []}
+{"name": "Becoming.PairForgiveness.zero_pardon_answering", "uses": ["Becoming.PairForgiveness.answering_step", "Becoming.PairForgiveness.zero_pardon"]}
+{"name": "Becoming.PairForgiveness.zero_pardon_trap", "uses": ["Becoming.PairForgiveness.zero_pardon"]}

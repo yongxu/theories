@@ -71,7 +71,7 @@ Where lo < c < hi the model is the stag hunt in which the second strategy's payo
 - related, not a proved adapter: [loss-read-in-time-by-the-others](loss-read-in-time-by-the-others.md). MA4b: the others among the readers read a loss once it reaches a bound; their reading leaves this module's lock only before their late reading would favour the shapers, for good while it still favours them a step on, with a lag of one step, at most one step between, and a deadline.
 - related, not a proved adapter: [drawn-shaping-drawn-one-at-a-time](drawn-shaping-drawn-one-at-a-time.md). This model drawn one member at a time: both locks left by drift, bounded across the distance from the critical mass.
 
-**Used by:** [drawn-shaping-drawn-one-at-a-time](drawn-shaping-drawn-one-at-a-time.md) · [loss-read-in-time-by-the-others](loss-read-in-time-by-the-others.md)
+**Used by:** [a-selection-read-from-its-share-closed-over-its-reserve](a-selection-read-from-its-share-closed-over-its-reserve.md) · [drawn-shaping-drawn-one-at-a-time](drawn-shaping-drawn-one-at-a-time.md) · [loss-read-in-time-by-the-others](loss-read-in-time-by-the-others.md)
 
 <a id="sources--来源"></a>
 ### Sources

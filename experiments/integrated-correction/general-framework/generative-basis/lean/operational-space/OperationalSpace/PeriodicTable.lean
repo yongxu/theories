@@ -8,7 +8,7 @@ import OperationalSpace.Models.QuantumL3
 /-!
 # Core Kernel II — Single Unified Periodic Table (`OperationalSpace.PeriodicTable`)
 
-AI-written (Core Kernel II, 28 November 2026). The single unified Periodic Table of Core Kernel II
+Core Kernel II, 28 November 2026. The single unified Periodic Table of Core Kernel II
 uniting substrate-universal laws (`L0`–`L3`), Model A (Classical `L2` & continuous Donsker–Varadhan),
 Model B (Quantum `L3` non-commutative operator breaks), exact downward recovery, boundary
 counterexamples, and an extensible `PeriodicDomainRow` schema for downstream domain packages
@@ -42,8 +42,9 @@ zero upward imports into `UniversalKernel.*`:
    CHSH recovery, `θ → +∞` Donsker–Varadhan recovery of `L1` `GenerativeViability.totalBurden`,
    discrete `Nat` reserve-headroom Willems bridge (`reserve_headroom_is_willems`), and the
    non-separated cone boundary counterexample (`strict_pos_not_implies_separated`).
-6. **Master Theorem (`unified_periodic_table`, `coreKernelRow`, `coreKernelRow_holds`):**
-   Unites all four quadrants and instantiates the canonical `PeriodicDomainRow` for Core Kernel II.
+6. **The four quadrants together (`four_quadrants_hold`, `coreKernelRow`, `coreKernelRow_holds`):**
+   the conjunction of the four separately proved quadrant theorems, and the canonical
+   `PeriodicDomainRow` for Core Kernel II.
 
 All declarations are named and non-private, use no `lemma`, `class`, `opaque`, `sorry`, `admit`,
 `axiom`, `unsafe`, `native_decide`, or unnamed `instance`, contain zero disallowed market words,
@@ -166,7 +167,8 @@ abbrev QuadrantIIClassical : Prop :=
 
 /-- **Quadrant III (Model B — Quantum `L3` Non-Commutative Breaks):**
 Direct `L3` CPTP trace-distance DPI from `baseDist_dpi`, all four matrix-free Tier +1 breaks
-(incompatibility, disturbance, Bell/CHSH Tsirelson violation, Barnum pure-state no-broadcasting),
+(incompatibility, disturbance, a CHSH value `2 * √2 > 2` at one Bell state, Barnum pure-state
+no-broadcasting),
 plus Type I commutant-drain blindness & subalgebra-widening healing. -/
 abbrev QuadrantIIIQuantum : Prop :=
   -- (III.1) Direct L3 CPTP traceDist-DPI via baseDist_dpi
@@ -349,18 +351,19 @@ theorem quadrantIV_recovery : QuadrantIVRecovery :=
      Willems.reserve_headroom_is_willems res res' draw renewal floor hLe hStep,
    strict_pos_not_implies_separated⟩
 
-/-- **Single Unified Periodic Table of Core Kernel II (`unified_periodic_table`):**
-Unites all four core quadrants in one verified theorem:
-- **Quadrant I:** Universal laws across `L0`–`L3` (5-line base-norm DPI, contractive tubes,
+/-- **The four quadrants of Core Kernel II hold (`four_quadrants_hold`):**
+the conjunction of the four separately proved quadrant theorems:
+- **Quadrant I:** Theorems across `L0`–`L3` (5-line base-norm DPI, contractive tubes,
   Willems cyclic networks & division-free small-gain, Helstrom & information-disturbance, Firewall 2).
-- **Quadrant II:** Model A — Classical `L2` direct TV-DPI, all four Tier +1 classicality laws,
+- **Quadrant II:** Model A — Classical `L2` direct TV-DPI, all four Tier +1 classicality predicates,
+
   and single-parameter `θ ∈ (0, ∞]` Donsker–Varadhan unification.
 - **Quadrant III:** Model B — Quantum `L3` direct trace-distance DPI, all four Tier +1 breaks,
   and Type I commutant-drain blindness & widening healing.
 - **Quadrant IV:** Exact downward recovery (`L3 → L2` isometry, separable/diagonal CHSH recovery,
   `θ → +∞` Donsker–Varadhan `→ L1 totalBurden`, `Nat` reserve-headroom `→` Willems) and
   cone-separation boundary counterexample. -/
-theorem unified_periodic_table :
+theorem four_quadrants_hold :
     QuadrantIUniversal ∧ QuadrantIIClassical ∧ QuadrantIIIQuantum ∧ QuadrantIVRecovery :=
   ⟨quadrantI_universal, quadrantII_classical, quadrantIII_quantum, quadrantIV_recovery⟩
 

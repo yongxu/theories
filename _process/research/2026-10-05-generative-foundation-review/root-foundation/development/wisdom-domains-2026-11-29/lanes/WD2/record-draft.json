@@ -1,0 +1,249 @@
+{
+  "schema_version": 2,
+  "id": "odd-jury-error",
+  "title": {
+    "en": "When an odd jury improves on one judge"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-29T16:56:45+00:00",
+  "statement": {
+    "en": "With independent votes of equal competence on a binary question, an odd majority’s error share tends to zero when each judge is more often right than wrong. If every later vote copies the first, any nonempty majority has the first judge’s error share."
+  },
+  "laws": [
+    {
+      "en": "For 2k+1 votes with correct weight p and error weight q, the majority-error share has numerator E(k), the total weight of courses with at least k+1 errors, and denominator (p+q)^(2k+1).",
+      "declarations": [
+        "Becoming.JudgingTogether.jury_share"
+      ]
+    },
+    {
+      "en": "With G = C(2k+1,k)·(pq)^(k+1), E(k+1) + Gp = (p+q)²·E(k) + Gq for every p and q. With positive unequal weights, adding two votes increases the share of the side already ahead.",
+      "declarations": [
+        "Becoming.JudgingTogether.jury_balance"
+      ]
+    },
+    {
+      "en": "If q ≤ p, the reduction on the enlarged course space is exact. E(k+1) + C(2k+1,k)·(pq)^(k+1)·(p−q) = (p+q)²·E(k).",
+      "declarations": [
+        "Becoming.JudgingTogether.jury_step"
+      ]
+    },
+    {
+      "en": "For 0 < q < p, E(k+1) < (p+q)²·E(k), so each added pair strictly lowers the majority’s error share.",
+      "declarations": [
+        "Becoming.JudgingTogether.jury_improves"
+      ]
+    },
+    {
+      "en": "At p = q the error mass equals p·(2p)^(2k), giving error share 1/2 for every odd size when p is positive.",
+      "declarations": [
+        "Becoming.JudgingTogether.fair_stays_half"
+      ]
+    },
+    {
+      "en": "For q ≤ p, E(k) ≤ q·(p+q)^(2k), giving at most one judge’s error share whenever p+q is positive.",
+      "declarations": [
+        "Becoming.JudgingTogether.jury_vs_one"
+      ]
+    },
+    {
+      "en": "For q ≤ p, E(k) ≤ 2q·(4pq)^k.",
+      "declarations": [
+        "Becoming.JudgingTogether.jury_tail"
+      ]
+    },
+    {
+      "en": "For q < p and every natural M there is a K such that M·E(k) < (p+q)^(2k+1) for every k ≥ K.",
+      "declarations": [
+        "Becoming.JudgingTogether.jury_vanishes"
+      ]
+    },
+    {
+      "en": "On every weighted list of worlds, the majority of any positive number of reports copying the first has the same error mass and total mass as the first.",
+      "declarations": [
+        "Becoming.JudgingTogether.copy_share"
+      ]
+    },
+    {
+      "en": "The strict rankings A>B>C, B>C>A and C>A>B give strict pairwise majorities for A over B, B over C and C over A, violating transitivity.",
+      "declarations": [
+        "Becoming.JudgingTogether.majority_cycle"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "All binary courses are present. Votes use common natural weights p for correct and q for wrong, and a course weighs the product of its votes’ weights. A ratio requires p+q > 0."
+    },
+    {
+      "en": "The one-judge and exponential bounds use odd jury size and q ≤ p. Strict improvement requires 0 < q < p, and convergence to zero requires q < p. The copying result uses at least one report on any finite list of naturally weighted worlds."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Equal individual error does not determine majority error under dependence. Three copies err with share 1/3, independent votes with 7/27 and their equal mixture with 8/27, while each judge in the mixture errs on 18 of 54.",
+      "kind": "non-implication",
+      "witness": "Becoming.JudgingTogether.mixture_wall"
+    },
+    {
+      "en": "Without q < p, adding judges need not lower the error share. At equal positive weights it stays at 1/2 for every odd size.",
+      "kind": "non-implication",
+      "witness": "Becoming.JudgingTogether.fair_stays_half"
+    },
+    {
+      "en": "Judges worse than chance can amplify error. At weights (1,2), the error share rises from 2/3 for one judge to 20/27 for three.",
+      "kind": "non-implication",
+      "witness": "Becoming.JudgingTogether.competence_and_tie_walls"
+    },
+    {
+      "en": "The exponential bound can fail when q > p. At (p,q,k) = (0,1,1), the error mass is 1 and the proposed upper bound is 0.",
+      "kind": "non-implication",
+      "witness": "Becoming.JudgingTogether.tail_bound_fails"
+    },
+    {
+      "en": "An even jury can lose the one-judge guarantee when ties count as errors. Two judges each wrong with share 1/3 then err with share 5/9.",
+      "kind": "non-implication",
+      "witness": "Becoming.JudgingTogether.competence_and_tie_walls"
+    },
+    {
+      "en": "Pairwise majority may cycle even when each voter strictly ranks all three alternatives.",
+      "kind": "non-implication",
+      "witness": "Becoming.JudgingTogether.majority_cycle"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "Focused Lean scratch build and declaration axiom audit, with independent enumeration of 105 parameter triples and the concrete walls. The consolidated receipt belongs to the landing run."
+  },
+  "next_delta": {
+    "en": "Test whether a proposed panel’s joint errors support the product weights that justify the gain."
+  },
+  "correspondence": {
+    "en": "Condorcet’s jury theorem in counting weights, alongside the three-voter preference cycle. Read as 兼听则明，偏信则暗, independent judges of equal competence on one binary question err less with each added pair when 0 < q < p, while copies preserve one source’s error. The saying asks how a ruler weighs many advisers and warns of harm in trusting one side. The count establishes only the absence of a gain from copies. In 吳子·圖國 (BI1-S-WZ.txt:11), the ruler’s question is who can challenge his judgment. By recognition, at three judges the normalized error is the periphery’s 3x²−2x³ at x = q/(p+q)."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean",
+  "aliases": [
+    "Becoming.JudgingTogether.jury_balance",
+    "Becoming.JudgingTogether.jury_step",
+    "Becoming.JudgingTogether.jury_improves",
+    "Becoming.JudgingTogether.jury_vs_one",
+    "Becoming.JudgingTogether.jury_tail",
+    "Becoming.JudgingTogether.jury_vanishes",
+    "Becoming.JudgingTogether.copy_share",
+    "Becoming.JudgingTogether.majority_cycle"
+  ],
+  "dependencies": [
+    {
+      "id": "typicality-by-counting",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Boolean course extension and exponential tilting give the independent counts and tail."
+      }
+    },
+    {
+      "id": "conditioning-by-restriction",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Whole-course mass, its sum representation and mass congruence bind the two models to the same definition of share."
+      }
+    },
+    {
+      "id": "readers-reading-readers",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The copying turns supply the actual reports whose majority is measured."
+      }
+    },
+    {
+      "id": "rest-at-every-resolution",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The outgrowth of successive power bases gives a finite threshold for each error tolerance."
+      }
+    },
+    {
+      "id": "how-a-carried-difference-grows",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Pascal counts index the two pivotal layers of the odd jury."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "a-pool-read-by-its-majority",
+      "detail": {
+        "en": "A majority factors through its members’ readings. Error weights quantify its accuracy on a binary question."
+      }
+    },
+    {
+      "id": "copied-witnesses-change-nothing",
+      "detail": {
+        "en": "The deterministic witness result also requires the same support and fault memberships."
+      }
+    },
+    {
+      "id": "reviewers-count-by-independent-causes",
+      "detail": {
+        "en": "A common cause can defeat a ready roster. The copy and mixture witnesses distinguish two forms of dependence."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean",
+      "role": "proof",
+      "sha256": "12f6d1dd0ee6025dafffdc1942d9526a4fbe5b9307f126ad53944ef210a977be",
+      "declarations": [
+        "Becoming.JudgingTogether.tailMass",
+        "Becoming.JudgingTogether.errorMass",
+        "Becoming.JudgingTogether.indicator",
+        "Becoming.JudgingTogether.tally",
+        "Becoming.JudgingTogether.tally_step",
+        "Becoming.JudgingTogether.tally_indicator",
+        "Becoming.JudgingTogether.tail_step",
+        "Becoming.JudgingTogether.tail_cut",
+        "Becoming.JudgingTogether.jury_balance",
+        "Becoming.JudgingTogether.jury_step",
+        "Becoming.JudgingTogether.binom_pos",
+        "Becoming.JudgingTogether.jury_improves",
+        "Becoming.JudgingTogether.fair_stays_half",
+        "Becoming.JudgingTogether.jury_vs_one",
+        "Becoming.JudgingTogether.jury_tail",
+        "Becoming.JudgingTogether.jury_vanishes",
+        "Becoming.JudgingTogether.maj",
+        "Becoming.JudgingTogether.jury_share",
+        "Becoming.JudgingTogether.copied_acts",
+        "Becoming.JudgingTogether.maj_copies",
+        "Becoming.JudgingTogether.copy_share",
+        "Becoming.JudgingTogether.copiedReports",
+        "Becoming.JudgingTogether.copiedError",
+        "Becoming.JudgingTogether.mixture_wall",
+        "Becoming.JudgingTogether.tail_bound_fails",
+        "Becoming.JudgingTogether.competence_and_tie_walls",
+        "Becoming.JudgingTogether.Option3",
+        "Becoming.JudgingTogether.cycleProfile",
+        "Becoming.JudgingTogether.beats",
+        "Becoming.JudgingTogether.majority_cycle"
+      ]
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "29 November 2026. Drafted for the collective judgment chapter beside the result on a pool read by its majority."
+    },
+    {
+      "en": "The balance now covers either ordering of the weights. Added strict improvement, the all-size fair case, individual mixture shares, the failed tail bound, the three cycle edges and the reading of consultation."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    }
+  ],
+  "text_versions": []
+}

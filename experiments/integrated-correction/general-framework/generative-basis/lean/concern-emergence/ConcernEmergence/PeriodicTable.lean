@@ -15,7 +15,7 @@ import GenerativeViability.LoveFieldBridges
 /-!
 # Unified `L0–L3` Concern-Emergence Periodic Table & Multi-Dimensional Firewall (`ConcernEmergence.PeriodicTable`)
 
-AI-written (Deep-Water Track B `#26 ConcernEmergence`, 28 November 2026). Master cross-layer
+Deep-Water Track B `#26 ConcernEmergence`, 28 November 2026. Master cross-layer
 synthesis uniting:
 - `ConcernEmergence.Core` (`L1`, `0` authored axioms, `0` Mathlib / `0` project-`L3` imports),
 - `ConcernEmergence.ScaleConcern` (`L1`, `0` authored axioms, `0` Mathlib / `0` project-`L3` imports),
@@ -31,8 +31,8 @@ synthesis uniting:
    `OpenOntology.PeriodicTable.openOntology_l1_to_l2_condensation_bridge`
    (`w3_l1_to_l2_harm_condensation_instantiation`), and closed-loop exact commutation / zero
    `rowDefect` / `FiniteKrylov.FiberLumpable` (`w3Closed_exact_commutation_and_lumpable`).
-2. **Genuinely Mutually Coupled `L1 ↔ L2 ↔ L3` Core (`CoupledThreeLayerCoreWitness` &
-   `CoupledThreeLayerCoreLaw`, `Section 2A`):**
+2. **Mutually Coupled `L1 ↔ L2 ↔ L3` Core (`CoupledThreeLayerCoreWitness` &
+   `NonConstantCondensesAcrossThreeLayers`, `Section 2A`):**
    Contains ONLY mutually coupled L1–L2–L3 fields (`l1MicroStep`, `l1MacroStep`, `l1MacroConcernObs`,
    `l2Cond`, `l3Stage`, `l3ToW1Equiv`, `l3StateOf`, `l3CentralConcernObs` — strictly **zero uncoupled
    free parameters**: no `l3DisturbScale`, no `l3Branching`, no unrelated continuous ODE parameters,
@@ -49,7 +49,7 @@ synthesis uniting:
      (StageIdx (l3Stage + 1))` with strictly non-constant quantum trace (`3/4 ≠ 1/4`), while the
      underlying deterministic Dirac kernels simultaneously obey `rowDefect = 0`, exact commutation,
      and `FiniteKrylov.FiberLumpable`.
-   - *Explicit scope boundary:* `CoupledThreeLayerCoreLaw` locks exact non-constant `L1 ↔ L2 ↔ L3`
+   - *Explicit scope boundary:* `NonConstantCondensesAcrossThreeLayers` locks exact non-constant `L1 ↔ L2 ↔ L3`
      condensation & quantum-trace equivalence on the 2-block `eqLeft` quotient with a non-constant
      observable (`0 ≠ 1`), while minority-harm protection (3-block `w3HarmEq`), continuous phase
      transitions, and non-commuting Pauli disturbance (`l3DisturbScale` / `towerPlusState`) live in
@@ -57,8 +57,8 @@ synthesis uniting:
      Kraus output on the three W3 labels to prepare a stage-two central state. Its FT projector
      gives the probability of landing where action A would harm the minority.
 3. **Companion Regime-Specific Phase Bundle (`ConcernPhaseRegimeBundle` &
-   `ConcernPhaseRegimeBundleLaw`, `Section 2B`):**
-   Explicitly separated from `CoupledThreeLayerCoreLaw` as a bundle of **companion regime-specific
+   `ConcernPhaseRegimeCells`, `Section 2B`):**
+   Explicitly separated from `NonConstantCondensesAcrossThreeLayers` as a bundle of **companion regime-specific
    phase models** across `L1`, `L2`, and `L3` (NOT claimed to share one single Markov chain):
    `L1` `ConcernEmergenceWitness` / `ScaleConcernWitness` + W2 Probe D & multi-step Moore
    refinement + W1 independent-reserve 3rd entity expansion (`OpenLoopHarmableEntity`) + W3
@@ -71,10 +71,10 @@ synthesis uniting:
    `concernEmergence_three_layer_combined_firewall`, `concernEmergence_multi_dim_firewall`,
    `concernEmergence_coupled_firewall_of_independent`, `concernEmergence_canonical_three_layer_firewall`,
    and `concern_emergence_periodic_table`. All firewall theorems explicitly instantiate the house
-   generic `ParamIndep` / `not_entails` schema on inhabited witness laws; in Dimension 3
+   generic `ParamIndep` / `not_entails` schema on inhabited witness predicates; in Dimension 3
    (`l2_real_myopia_not_entails`), the quantified `γ ∈ [0, 1)` is an external evaluator's discount
    factor (distinct from fixing a supercritical parameter `l2Gamma > discountCrit` inside
-   `ConcernPhaseRegimeBundleLaw`).
+   `ConcernPhaseRegimeCells`).
 
 Every declaration depends only on Lean's three standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`), with zero `sorry`, zero `private`, zero `lemma`/`class`/unnamed `instance`,
@@ -203,7 +203,7 @@ theorem w3Closed_exact_commutation_and_lumpable :
       ⟨fun _ => diracKernel w3ClosedMacroStep, fun _ => hRow⟩
   exact ⟨hComm, hRow, hPush, hLump⟩
 
-/-! ## Section 2A: Genuinely Mutually Coupled `L1 ↔ L2 ↔ L3` Core (`CoupledThreeLayerCoreWitness`) -/
+/-! ## Section 2A: Mutually Coupled `L1 ↔ L2 ↔ L3` Core (`CoupledThreeLayerCoreWitness`) -/
 
 /-- Strictly non-constant `eqLeft`-congruent micro dynamics flipping the relevant coordinate `x.1`
 while preserving the nuisance bit `x.2` (named `w2Toggle...` to avoid any ambiguity with `Core.lean`'s W1). -/
@@ -451,7 +451,7 @@ theorem w2Toggle_l3_edgeLaw_matches_lazy_condensation (s : Bool × Bool) :
     simp only [hEq1, hEq2]
   exact ⟨hMacro.trans (lazyStepKernel_pushforward _ _ _ w2Toggle_commutes s).symm, hMacro⟩
 
-/-- **Genuinely Mutually Coupled `L1 ↔ L2 ↔ L3` Core Witness (`CoupledThreeLayerCoreWitness`):**
+/-- **Mutually Coupled `L1 ↔ L2 ↔ L3` Core Witness (`CoupledThreeLayerCoreWitness`):**
 Contains ONLY the 8 strictly mutually coupled L1–L2–L3 fields (zero uncoupled free parameters —
 no `l3DisturbScale`, no `l3Branching`, no unrelated continuous ODE parameters, no uncoupled
 `l1Witness`):
@@ -475,9 +475,12 @@ structure CoupledThreeLayerCoreWitness : Type where
   l3StateOf : MacroBlock dom4 eqLeft → DensityState (StageIdx (l3Stage + 1))
   l3CentralConcernObs : StageSector l3Stage → ℂ
 
-/-- **Genuinely Mutually Coupled `L1 ↔ L2 ↔ L3` Core Law (`CoupledThreeLayerCoreLaw`):**
-Enforces tight mutual coupling with **zero uncoupled free parameters** and kills every trivialization
-loophole (constant macro step, constant/zero observable, or constant single `L3` state) on the
+/-- **Non-constant `L1 ↔ L2 ↔ L3` condensation (`NonConstantCondensesAcrossThreeLayers`):**
+At one witness: a non-constant macro step and macro observable, exact `L1`-to-`L2` lumping of both
+the Dirac and the lazy kernels, the `L3` edge distribution and trace locked to the condensed `L1`
+ones with the trace non-constant across states, and an injective tower embedding with centre
+growth. No concern predicate appears in it. It rules out a constant macro step, a constant or
+zero observable, and a constant single `L3` state on the
 2-block `eqLeft` quotient with a non-constant observable (`0 ≠ 1`), while minority-harm protection
 (3-block `w3HarmEq`), continuous phase transitions, and non-commuting Pauli disturbance
 (`towerPlusState` / `l3DisturbScale`) live in the companion `ConcernPhaseRegimeBundle`:
@@ -503,7 +506,7 @@ loophole (constant macro step, constant/zero observable, or constant single `L3`
 4. **Stage-coupled `L3` operator tower embedding & center growth at `w.l3Stage`:**
    `Function.Injective (towerEmbedStep w.l3Stage)` and strict `StageCenter` dimension growth
    `Module.finrank ℂ (StageCenter w.l3Stage) < Module.finrank ℂ (StageCenter (w.l3Stage + 1))`. -/
-def CoupledThreeLayerCoreLaw (w : CoupledThreeLayerCoreWitness) : Prop :=
+def NonConstantCondensesAcrossThreeLayers (w : CoupledThreeLayerCoreWitness) : Prop :=
   -- 1. Anti-triviality: strictly non-constant macro step and concern observable
   ((∃ s₁ s₂ : Bool × Bool,
       w.l1MacroStep (condense dom4 eqLeft eqLeft_equiv mem_dom4 s₁) ≠
@@ -572,10 +575,9 @@ noncomputable def canonicalCoupledThreeLayerCoreWitness : CoupledThreeLayerCoreW
   l3StateOf := w2ToggleL3StateOf
   l3CentralConcernObs := fun α => w2ToggleMacroConcernObs (w1StageSectorEquiv α)
 
-/-- Non-vacuity proof that `CoupledThreeLayerCoreLaw` is inhabited by
-`canonicalCoupledThreeLayerCoreWitness`. -/
-theorem coupledThreeLayerCoreLaw_inhabited :
-    CoupledThreeLayerCoreLaw canonicalCoupledThreeLayerCoreWitness := by
+/-- `NonConstantCondensesAcrossThreeLayers` holds of `canonicalCoupledThreeLayerCoreWitness`. -/
+theorem nonConstantCondensesAcrossThreeLayers_canonical :
+    NonConstantCondensesAcrossThreeLayers canonicalCoupledThreeLayerCoreWitness := by
   have hL1L2Lazy := approxCondensation_zero_recovers_exact w2ToggleLazyApproxCondensation rfl
   have hDiracRow : ∀ s : Bool × Bool,
       rowDefect (condense dom4 eqLeft eqLeft_equiv mem_dom4)
@@ -714,11 +716,11 @@ structure ConcernPhaseRegimeBundle : Type 2 where
   l3Branching : ℕ
   l3DisturbScale : ℕ
 
-/-- Companion regime-specific periodic-table bundle law over `ConcernPhaseRegimeBundle`
-(honestly documented as a multi-regime companion landscape beside the tightly coupled
-`CoupledThreeLayerCoreLaw`):
-1. **`L1`:** `GenuineConcernEmergenceLaw`, `GenuineScaleConcernLaw`, W2 endogenous `2 < 3 < 4`
-   + Probe D (`w2_jointDebit_behavRefine_matches_harmAware`) + genuine multi-step Moore refinement
+/-- The conjunction of the separately proved `L1`, `L2` and `L3` regime cells over a
+`ConcernPhaseRegimeBundle`, beside `NonConstantCondensesAcrossThreeLayers` (the cells do not
+share one Markov chain):
+1. **`L1`:** `ConcernKeptNonSealingEntitiesGrow`, `ScaleConcernKeptNonSealingEntitiesGrow`, W2 endogenous `2 < 3 < 4`
+   + Probe D (`w2_jointDebit_behavRefine_matches_harmAware`) + multi-step Moore refinement
    (`w2_multistep_moore_refinement_strict`), W1 independent-reserve 3rd entity expansion
    (`w1_independent_reserve_entity_expansion`, dynamical `OpenLoopHarmableEntity`), W3
    all-15-partition uniqueness + micro kernel lift, and W3 `Fintype.card = 3` `L1 ↔ L2` harm-aware
@@ -731,10 +733,10 @@ structure ConcernPhaseRegimeBundle : Type 2 where
    native `QuantumConcernStage` theorems (`quantumConcernStage_commutant_blind_then_healed`,
    `quantumConcernStage_noncommuting_monitoring_harms_other` with non-zero `Z`-projector,
    `quantumConcernStage_bell_entangled_entity_irreducible`). -/
-def ConcernPhaseRegimeBundleLaw (b : ConcernPhaseRegimeBundle) : Prop :=
+def ConcernPhaseRegimeCells (b : ConcernPhaseRegimeBundle) : Prop :=
   -- 1. L1 companion regimes + W3 L1 <-> L2 3-block bridge
-  (GenuineConcernEmergenceLaw b.l1Witness ∧
-   GenuineScaleConcernLaw b.l1ScaleWitness ∧
+  (ConcernKeptNonSealingEntitiesGrow b.l1Witness ∧
+   ScaleConcernKeptNonSealingEntitiesGrow b.l1ScaleWitness ∧
    (macroBlockCount dom4 eqLeft = 2 ∧
     macroBlockCount dom4 w3HarmEq = 3 ∧
     dom4.length = 4 ∧
@@ -831,7 +833,7 @@ def ConcernPhaseRegimeBundleLaw (b : ConcernPhaseRegimeBundle) : Prop :=
     ¬ bellEntangledConcernStage.safeState bellPhiMinus ∧
     (2 : ℝ) < (bellPhiPlus.mat * bellChshOp).trace.re))
 
-/-- Canonical companion regime-specific phase bundle inhabiting `ConcernPhaseRegimeBundleLaw`. -/
+/-- Canonical companion regime-specific phase bundle inhabiting `ConcernPhaseRegimeCells`. -/
 noncomputable def canonicalConcernPhaseRegimeBundle : ConcernPhaseRegimeBundle where
   l1Witness := canonicalConcernWitness
   l1ScaleWitness := canonicalScaleConcernWitness
@@ -846,10 +848,9 @@ noncomputable def canonicalConcernPhaseRegimeBundle : ConcernPhaseRegimeBundle w
   l3Branching := 1
   l3DisturbScale := 1
 
-/-- Non-vacuity proof that `ConcernPhaseRegimeBundleLaw` is inhabited by
-`canonicalConcernPhaseRegimeBundle`. -/
-theorem concernPhaseRegimeBundleLaw_inhabited :
-    ConcernPhaseRegimeBundleLaw canonicalConcernPhaseRegimeBundle := by
+/-- `ConcernPhaseRegimeCells` holds of `canonicalConcernPhaseRegimeBundle`. -/
+theorem concernPhaseRegimeCells_canonical :
+    ConcernPhaseRegimeCells canonicalConcernPhaseRegimeBundle := by
   have hW2 := w2_endogenous_dynOnly_vs_harmAware
   have hProbeD := w2_jointDebit_behavRefine_matches_harmAware
   have hMs := w2_multistep_moore_refinement_strict
@@ -857,7 +858,7 @@ theorem concernPhaseRegimeBundleLaw_inhabited :
   have hW3Inst := w3_l1_to_l2_harm_condensation_instantiation
   have hW3Cl := w3Closed_exact_commutation_and_lumpable
   have hAssortFlip := assortment_phase_flip_witness
-  have hBist := bistable_critical_mass_phase_transition bistableWitness
+  have hBist := synergyOrbit_two_basins_at_tippingPoint bistableWitness
   have hDiscCritLt : discountCrit canonicalDiscountParams.b canonicalDiscountParams.c < (1 / 2 : ℝ) := by
     norm_num [discountCrit, canonicalDiscountParams]
   have hDiscStream : canonicalDiscountParams.c < geometricStreamValue (1 / 2 : ℝ) canonicalDiscountParams.b :=
@@ -882,8 +883,8 @@ theorem concernPhaseRegimeBundleLaw_inhabited :
   have hL3Jump := l3_inductive_typeI_center_growth 1 1 (le_refl 1)
   have hL3Dist := tower_stage_noncommuting_disturbance_wall 1 1 (le_refl 1)
   have hBell := quantumConcernStage_bell_entangled_entity_irreducible
-  exact ⟨⟨genuineConcernEmergenceLaw_inhabited,
-      genuineScaleConcernLaw_inhabited,
+  exact ⟨⟨concernKeptNonSealingEntitiesGrow_towerStep,
+      scaleConcernKeptNonSealingEntitiesGrow_canonical,
       ⟨hW2.2.2.2.2.2.2.1, hW2.2.2.2.2.2.2.2.1, hW2.2.2.2.2.2.2.2.2.1,
        hProbeD.2,
        ⟨hMs.2.2.2.2.2.2.1, hMs.2.2.2.2.2.2.2.1,
@@ -914,42 +915,42 @@ theorem concernPhaseRegimeBundleLaw_inhabited :
 /-! ## Section 3: Single-Witness 4-Dimension Evaluative Firewalls -/
 
 /-- **Combined Single-Witness 3-Layer Evaluative Firewall (`concernEmergence_three_layer_combined_firewall`):**
-Instantiates the house generic `ParamIndep` / `not_entails` schema directly over the genuinely
-mutually coupled `CoupledThreeLayerCoreLaw` (while also certifying non-vacuity of the companion
-`ConcernPhaseRegimeBundleLaw`), proving:
-1. Non-vacuity of BOTH `CoupledThreeLayerCoreLaw` and `ConcernPhaseRegimeBundleLaw`,
+Instantiates the house generic `ParamIndep` / `not_entails` schema directly over
+`NonConstantCondensesAcrossThreeLayers` (and also shows the companion `ConcernPhaseRegimeCells`
+holds at its canonical bundle), proving:
+1. Both `NonConstantCondensesAcrossThreeLayers` and `ConcernPhaseRegimeCells` hold at their canonical witnesses,
 2. Exact `Independent.entails_iff_universal`,
 3. `¬ Unrestricted`,
 4. `¬ NonWindowMyopic` in `Nat` AND in `ℝ` (via `real_geometric_positive_yet_arbitrarily_myopic`),
    AND `¬ (discountCrit P.b P.c < γ)` for an **external evaluator's** discount factor `γ ∈ [0, 1)`
    (explicitly distinct from fixing a supercritical parameter `l2Gamma > discountCrit` inside the
-   companion `ConcernPhaseRegimeBundleLaw`),
+   companion `ConcernPhaseRegimeCells`),
 5. `¬ BothSupported` / mixed-course Pareto preference,
 6. Symmetric stochastic risk attitude non-entailment in BOTH directions. -/
 theorem concernEmergence_three_layer_combined_firewall
     {Pos F : Type} (p : Pos) (f : F)
     (T N K : Nat) (Kr : ℝ) (hKr : 0 < Kr) (P : DiscountParams) :
-    (CoupledThreeLayerCoreLaw canonicalCoupledThreeLayerCoreWitness ∧
-     ConcernPhaseRegimeBundleLaw canonicalConcernPhaseRegimeBundle) ∧
+    (NonConstantCondensesAcrossThreeLayers canonicalCoupledThreeLayerCoreWitness ∧
+     ConcernPhaseRegimeCells canonicalConcernPhaseRegimeBundle) ∧
     (∀ Target : (Pos → Nat → F → Prop) → Prop,
       (∀ (w : CoupledThreeLayerCoreWitness) (sig : Pos → Nat → F → Prop),
-        CoupledThreeLayerCoreLaw w → Target sig) ↔ ∀ sig, Target sig) ∧
+        NonConstantCondensesAcrossThreeLayers w → Target sig) ↔ ∀ sig, Target sig) ∧
     ¬ (∀ (w : CoupledThreeLayerCoreWitness) (sig : Pos → Nat → F → Prop),
-        CoupledThreeLayerCoreLaw w → Unrestricted sig) ∧
+        NonConstantCondensesAcrossThreeLayers w → Unrestricted sig) ∧
     ¬ (∀ (w : CoupledThreeLayerCoreWitness) (wt : Pos → Nat → F → Nat),
-        CoupledThreeLayerCoreLaw w →
+        NonConstantCondensesAcrossThreeLayers w →
         EvaluativeIndependence.PositiveWeight wt →
         EvaluativeIndependence.NonWindowMyopic wt T N K) ∧
     ¬ (∀ (w : CoupledThreeLayerCoreWitness) (wt : Nat → ℝ),
-        CoupledThreeLayerCoreLaw w →
+        NonConstantCondensesAcrossThreeLayers w →
         QuantumOperatorLayer.RealPositiveWeight wt →
         ∃ N' : Nat, 1 ≤ N' ∧ QuantumOperatorLayer.RealNonWindowMyopic wt T N' Kr) ∧
     ¬ (∀ (w : CoupledThreeLayerCoreWitness) (γ : ℝ),
-        CoupledThreeLayerCoreLaw w → 0 ≤ γ → γ < 1 → discountCrit P.b P.c < γ) ∧
+        NonConstantCondensesAcrossThreeLayers w → 0 ≤ γ → γ < 1 → discountCrit P.b P.c < γ) ∧
     ¬ (∀ (w : CoupledThreeLayerCoreWitness)
           (ord : EvaluativeIndependence.TwoPartyProfile →
             EvaluativeIndependence.TwoPartyProfile → Prop),
-        CoupledThreeLayerCoreLaw w →
+        NonConstantCondensesAcrossThreeLayers w →
         EvaluativeIndependence.StrictOrder ord →
         EvaluativeIndependence.StrictParetoMonotone ord →
         ∀ a b, EvaluativeIndependence.BothSupported b →
@@ -957,7 +958,7 @@ theorem concernEmergence_three_layer_combined_firewall
     ¬ (∀ (w : CoupledThreeLayerCoreWitness)
           (pref : EvaluativeIndependence.TwoOutcomeLottery →
             EvaluativeIndependence.TwoOutcomeLottery → Prop),
-        CoupledThreeLayerCoreLaw w →
+        NonConstantCondensesAcrossThreeLayers w →
         EvaluativeIndependence.StrictOrder pref →
         EvaluativeIndependence.SwapInvariant pref →
         EvaluativeIndependence.StochasticDominanceMonotone pref →
@@ -965,18 +966,18 @@ theorem concernEmergence_three_layer_combined_firewall
     ¬ (∀ (w : CoupledThreeLayerCoreWitness)
           (pref : EvaluativeIndependence.TwoOutcomeLottery →
             EvaluativeIndependence.TwoOutcomeLottery → Prop),
-        CoupledThreeLayerCoreLaw w →
+        NonConstantCondensesAcrossThreeLayers w →
         EvaluativeIndependence.StrictOrder pref →
         EvaluativeIndependence.SwapInvariant pref →
         EvaluativeIndependence.StochasticDominanceMonotone pref →
         pref EvaluativeIndependence.safeLottery EvaluativeIndependence.riskyLottery) := by
-  have hInh := coupledThreeLayerCoreLaw_inhabited
-  have hBundle := concernPhaseRegimeBundleLaw_inhabited
+  have hInh := nonConstantCondensesAcrossThreeLayers_canonical
+  have hBundle := concernPhaseRegimeCells_canonical
   have hInd := EvaluativeIndependence.independent_of_dynamics
-    (D := CoupledThreeLayerCoreWitness) (V := Pos → Nat → F → Prop) CoupledThreeLayerCoreLaw
+    (D := CoupledThreeLayerCoreWitness) (V := Pos → Nat → F → Prop) NonConstantCondensesAcrossThreeLayers
   have hGeo := QuantumOperatorLayer.real_geometric_positive_yet_arbitrarily_myopic T Kr hKr
   have hNotReal : ¬ (∀ (w : CoupledThreeLayerCoreWitness) (wt : Nat → ℝ),
-      CoupledThreeLayerCoreLaw w → QuantumOperatorLayer.RealPositiveWeight wt →
+      NonConstantCondensesAcrossThreeLayers w → QuantumOperatorLayer.RealPositiveWeight wt →
       ∃ N' : Nat, 1 ≤ N' ∧ QuantumOperatorLayer.RealNonWindowMyopic wt T N' Kr) := by
     intro hEnt
     rcases hEnt canonicalCoupledThreeLayerCoreWitness (fun t => (1 / (Kr + 2)) ^ t) hInh hGeo.1 with ⟨N', _, hNM⟩
@@ -995,13 +996,13 @@ theorem concernEmergence_three_layer_combined_firewall
 
 /-- **Parametric 4-Dimension Evaluative Firewall Across `L1`–`L3` (`concernEmergence_multi_dim_firewall`):**
 Explicitly instantiates the house generic `ParamIndep` / `not_entails` schema on four concrete
-evaluative targets for ANY inhabited concern-emergence law (`hInhab : ∃ w, law w`) and inhabited
-tower law (`hTowerInhab : ∃ B, towerLaw B`):
+evaluative targets for any inhabited predicate `law` on concern-emergence witnesses
+(`hInhab : ∃ w, law w`) and inhabited tower predicate `towerLaw` (`hTowerInhab : ∃ B, towerLaw B`):
 1. `Unrestricted` significance;
 2. `NonWindowMyopic` in `Nat`, in `ℝ`, and external-evaluator discount threshold
    `¬ (discountCrit P.b P.c < γ)` via `l2_real_myopia_not_entails` (note: `γ ∈ [0, 1)` is an
    external evaluator's discount parameter, distinct from fixing a supercritical `l2Gamma` inside
-   `ConcernPhaseRegimeBundleLaw`);
+   `ConcernPhaseRegimeCells`);
 3. `BothSupported` and mixed-course Pareto aggregation;
 4. Symmetric stochastic risk attitude in both directions. -/
 theorem concernEmergence_multi_dim_firewall
@@ -1121,8 +1122,10 @@ theorem concernEmergence_multi_dim_firewall
 
 /-- **Coupled Evaluative Firewall Under `EvaluativeIndependence.Independent`
 (`concernEmergence_coupled_firewall_of_independent`):**
-Any inhabited coupled concern-emergence law satisfying `EvaluativeIndependence.Independent law`
-entails `Target` iff `Target` holds universally, cannot entail `Unrestricted`, and remains
+Any inhabited predicate `law` on concern-emergence witnesses and significances satisfying
+`EvaluativeIndependence.Independent law` entails `Target` iff `Target` holds universally, cannot
+entail `Unrestricted`, and remains
+
 compatible with every bounded rival significance. -/
 theorem concernEmergence_coupled_firewall_of_independent
     {Pos F : Type} (p : Pos) (f : F)
@@ -1147,42 +1150,42 @@ theorem concernEmergence_coupled_firewall_of_independent
 
 /-- **Canonical 3-Layer Concern-Emergence Evaluative Firewall (`concernEmergence_canonical_three_layer_firewall`):**
 Instantiates all firewalls on the canonical inhabited witnesses (`canonicalConcernWitness`,
-`canonicalScaleConcernWitness`, `ConcernTowerLaw 1`, `canonicalCoupledThreeLayerCoreWitness`,
+`canonicalScaleConcernWitness`, `ConcernTowerKeptNoSummaryWithinB 1`, `canonicalCoupledThreeLayerCoreWitness`,
 `canonicalConcernPhaseRegimeBundle`) and joins `QuantumOperatorLayer.three_layer_evaluative_independence_synthesis`. -/
 theorem concernEmergence_canonical_three_layer_firewall
     {Pos F : Type} (p : Pos) (f : F)
     (region : Pos → F → Prop) (outside : ∃ p' f', ¬ region p' f')
     (T N K : Nat) (Kr : ℝ) (hKr : 0 < Kr) (P : DiscountParams) :
-    (GenuineConcernEmergenceLaw canonicalConcernWitness ∧
-      GenuineScaleConcernLaw canonicalScaleConcernWitness ∧
-      ConcernTowerLaw 1 ∧
-      CoupledThreeLayerCoreLaw canonicalCoupledThreeLayerCoreWitness ∧
-      ConcernPhaseRegimeBundleLaw canonicalConcernPhaseRegimeBundle) ∧
-    (ConcernTowerLaw 1 ∧
+    (ConcernKeptNonSealingEntitiesGrow canonicalConcernWitness ∧
+      ScaleConcernKeptNonSealingEntitiesGrow canonicalScaleConcernWitness ∧
+      ConcernTowerKeptNoSummaryWithinB 1 ∧
+      NonConstantCondensesAcrossThreeLayers canonicalCoupledThreeLayerCoreWitness ∧
+      ConcernPhaseRegimeCells canonicalConcernPhaseRegimeBundle) ∧
+    (ConcernTowerKeptNoSummaryWithinB 1 ∧
       Rival (Pos := Pos) (F := F) (bounded region) ∧
       ¬ Unrestricted (Pos := Pos) (F := F) (bounded region)) ∧
     (¬ (∀ (w : ConcernEmergenceWitness) (sig : Pos → Nat → F → Prop),
-          GenuineConcernEmergenceLaw w → Unrestricted sig) ∧
+          ConcernKeptNonSealingEntitiesGrow w → Unrestricted sig) ∧
      ¬ (∀ (w : ScaleConcernWitness) (sig : Pos → Nat → F → Prop),
-          GenuineScaleConcernLaw w → Unrestricted sig) ∧
+          ScaleConcernKeptNonSealingEntitiesGrow w → Unrestricted sig) ∧
      ¬ (∀ (B : Nat) (sig : Pos → Nat → F → Prop),
-          ConcernTowerLaw B → Unrestricted sig) ∧
+          ConcernTowerKeptNoSummaryWithinB B → Unrestricted sig) ∧
      ¬ (∀ (w : CoupledThreeLayerCoreWitness) (sig : Pos → Nat → F → Prop),
-          CoupledThreeLayerCoreLaw w → Unrestricted sig)) ∧
+          NonConstantCondensesAcrossThreeLayers w → Unrestricted sig)) ∧
     (¬ (∀ (w : CoupledThreeLayerCoreWitness) (wt : Pos → Nat → F → Nat),
-          CoupledThreeLayerCoreLaw w →
+          NonConstantCondensesAcrossThreeLayers w →
           EvaluativeIndependence.PositiveWeight wt →
           EvaluativeIndependence.NonWindowMyopic wt T N K) ∧
      ¬ (∀ (w : CoupledThreeLayerCoreWitness) (wt : Nat → ℝ),
-          CoupledThreeLayerCoreLaw w →
+          NonConstantCondensesAcrossThreeLayers w →
           QuantumOperatorLayer.RealPositiveWeight wt →
           ∃ N' : Nat, 1 ≤ N' ∧ QuantumOperatorLayer.RealNonWindowMyopic wt T N' Kr) ∧
      ¬ (∀ (w : CoupledThreeLayerCoreWitness) (γ : ℝ),
-          CoupledThreeLayerCoreLaw w → 0 ≤ γ → γ < 1 → discountCrit P.b P.c < γ)) ∧
+          NonConstantCondensesAcrossThreeLayers w → 0 ≤ γ → γ < 1 → discountCrit P.b P.c < γ)) ∧
     (¬ (∀ (w : CoupledThreeLayerCoreWitness)
           (ord : EvaluativeIndependence.TwoPartyProfile →
             EvaluativeIndependence.TwoPartyProfile → Prop),
-          CoupledThreeLayerCoreLaw w →
+          NonConstantCondensesAcrossThreeLayers w →
           EvaluativeIndependence.StrictOrder ord →
           EvaluativeIndependence.StrictParetoMonotone ord →
           ∀ a b, EvaluativeIndependence.BothSupported b →
@@ -1190,7 +1193,7 @@ theorem concernEmergence_canonical_three_layer_firewall
      ¬ (∀ (w : CoupledThreeLayerCoreWitness)
           (pref : EvaluativeIndependence.TwoOutcomeLottery →
             EvaluativeIndependence.TwoOutcomeLottery → Prop),
-          CoupledThreeLayerCoreLaw w →
+          NonConstantCondensesAcrossThreeLayers w →
           EvaluativeIndependence.StrictOrder pref →
           EvaluativeIndependence.SwapInvariant pref →
           EvaluativeIndependence.StochasticDominanceMonotone pref →
@@ -1198,7 +1201,7 @@ theorem concernEmergence_canonical_three_layer_firewall
      ¬ (∀ (w : CoupledThreeLayerCoreWitness)
           (pref : EvaluativeIndependence.TwoOutcomeLottery →
             EvaluativeIndependence.TwoOutcomeLottery → Prop),
-          CoupledThreeLayerCoreLaw w →
+          NonConstantCondensesAcrossThreeLayers w →
           EvaluativeIndependence.StrictOrder pref →
           EvaluativeIndependence.SwapInvariant pref →
           EvaluativeIndependence.StochasticDominanceMonotone pref →
@@ -1208,7 +1211,7 @@ theorem concernEmergence_canonical_three_layer_firewall
      QuantumOperatorLayer.fairLotteryFloor EvaluativeIndependence.riskyLottery <
        QuantumOperatorLayer.fairLotteryFloor EvaluativeIndependence.safeLottery) ∧
     (∀ Target : (Pos → Nat → F → Prop) → Prop,
-      (∀ w sig, GenuineConcernEmergenceLaw w → Target sig) ↔ ∀ sig, Target sig) ∧
+      (∀ w sig, ConcernKeptNonSealingEntitiesGrow w → Target sig) ↔ ∀ sig, Target sig) ∧
     (∀ m : EvaluativeIndependence.ScopeContinuationModel,
       (m.wideContinuation < m.narrowContinuation ↔ m.feedbackSupport < m.downstreamSupport) ∧
       (m.wideContinuation = m.narrowContinuation ↔ m.feedbackSupport = m.downstreamSupport) ∧
@@ -1219,14 +1222,14 @@ theorem concernEmergence_canonical_three_layer_firewall
   have hCore := concernEmergence_evaluative_firewall p f region outside T N K
   have hScale := scaleConcern_evaluative_firewall p f region outside T N K
   have hMulti := concernEmergence_multi_dim_firewall p f
-    GenuineConcernEmergenceLaw ConcernTowerLaw
-    ⟨canonicalConcernWitness, genuineConcernEmergenceLaw_inhabited⟩
-    ⟨1, concernTowerLaw_holds 1⟩ T N K Kr hKr P
+    ConcernKeptNonSealingEntitiesGrow ConcernTowerKeptNoSummaryWithinB
+    ⟨canonicalConcernWitness, concernKeptNonSealingEntitiesGrow_towerStep⟩
+    ⟨1, concernTowerKeptNoSummaryWithinB_holds 1⟩ T N K Kr hKr P
   have hComb := concernEmergence_three_layer_combined_firewall p f T N K Kr hKr P
   have hCoup := concernEmergence_coupled_firewall_of_independent p f
-    (fun w _ => GenuineConcernEmergenceLaw w)
-    (EvaluativeIndependence.independent_of_dynamics GenuineConcernEmergenceLaw)
-    ⟨canonicalConcernWitness, fun _ _ _ => True, genuineConcernEmergenceLaw_inhabited⟩
+    (fun w _ => ConcernKeptNonSealingEntitiesGrow w)
+    (EvaluativeIndependence.independent_of_dynamics ConcernKeptNonSealingEntitiesGrow)
+    ⟨canonicalConcernWitness, fun _ _ _ => True, concernKeptNonSealingEntitiesGrow_towerStep⟩
   have hSynth := QuantumOperatorLayer.three_layer_evaluative_independence_synthesis
   exact ⟨⟨hCore.1.1, hScale.1.1, hCore.1.2, hComb.1.1, hComb.1.2⟩, hCore.2.1,
     ⟨hMulti.1.1, hScale.2.1.1, hMulti.1.2, hComb.2.2.1⟩,
@@ -1251,14 +1254,14 @@ proof-body joins onto `OpenOntology.PeriodicTable.open_ontology_periodic_table`,
    anti-aliasing + independent-reserve 3rd entity expansion (`OpenLoopHarmableEntity`), universal
    non-sealing (`NonConstantHarmPredicate`), finite-circle tower escape, infinite diagonal
    `live`-context escape (`concern_diagonal_escapes_fixed_live_context`), `ScopeLadder` escalation
-   with open-loop drain contrast, W2 `2 < 3 < 4` + Probe D + genuine multi-step Moore refinement
+   with open-loop drain contrast, W2 `2 < 3 < 4` + Probe D + multi-step Moore refinement
    (`k = 0 ≠ k = 1`), and W3 all-15-partition uniqueness + cone necessity + micro kernel lift +
    `4 → 3 → 4` chain (`OpenLoopHarmableEntity`);
 2. **Tier 2 (`L2` `ContinuousPhase`, `L1 ↔ L2` W3 bridge, `UniversalKernel`, & `LoveFieldBridges`):**
    W3 `Fintype.card = 3` condensation instantiation & closed-loop `FiberLumpable`, assortment
    phase-flip witness, bistable hysteresis, geometric discount threshold + one-way zero-return
    impossibility, silent step-2 breach + family-specific exact `1/8` sharpness
-   (`paramLeakyHarmKernel_viability_iff`), stochastic care-field surplus ceiling, and
+   (`paramLeakyHarmKernel_viability_iff`), the three-class mean-increment threshold, and
    `UniversalKernel.universal_kernel_periodic_table_synthesis`;
 3. **Tier 3 (`L3` `QuantumConcern`):**
    native `QuantumConcernStage` theorems (commutant-blind healing under `0 < d`, non-commuting
@@ -1267,8 +1270,9 @@ proof-body joins onto `OpenOntology.PeriodicTable.open_ontology_periodic_table`,
    widening vs tower-native Pauli care disturbance wall, Bell entangled wall, and `I = J = Unit`
    commutative classical recovery;
 4. **Tier 4 (Normative Boundary & Cross-Package Periodic Table Joins):**
-   single-witness 4-dimension `CoupledThreeLayerCoreLaw` firewall (+ `ConcernPhaseRegimeBundleLaw`
-   non-vacuity) joined directly with `OpenOntology.PeriodicTable.open_ontology_periodic_table`,
+   single-witness 4-dimension `NonConstantCondensesAcrossThreeLayers` firewall (+ `ConcernPhaseRegimeCells`
+   at its canonical bundle) joined directly with `OpenOntology.PeriodicTable.open_ontology_periodic_table`,
+
    `Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table`, and
    `QuantumOperatorLayer.three_layer_evaluative_independence_synthesis`. -/
 theorem concern_emergence_periodic_table :
@@ -1460,24 +1464,24 @@ theorem concern_emergence_periodic_table :
         UniversalBellLocality IsSeparable)) ∧
     -- Tier 4: Normative Boundary + Cross-Package Periodic Table Joins
     ((∀ {Pos F : Type}, Pos → F → ∀ (T N K : Nat) (Kr : ℝ), 0 < Kr → ∀ (P : DiscountParams),
-        (CoupledThreeLayerCoreLaw canonicalCoupledThreeLayerCoreWitness ∧
-         ConcernPhaseRegimeBundleLaw canonicalConcernPhaseRegimeBundle) ∧
+        (NonConstantCondensesAcrossThreeLayers canonicalCoupledThreeLayerCoreWitness ∧
+         ConcernPhaseRegimeCells canonicalConcernPhaseRegimeBundle) ∧
         ¬ (∀ (w : CoupledThreeLayerCoreWitness) (sig : Pos → Nat → F → Prop),
-            CoupledThreeLayerCoreLaw w → Unrestricted sig) ∧
+            NonConstantCondensesAcrossThreeLayers w → Unrestricted sig) ∧
         ¬ (∀ (w : CoupledThreeLayerCoreWitness) (wt : Pos → Nat → F → Nat),
-            CoupledThreeLayerCoreLaw w →
+            NonConstantCondensesAcrossThreeLayers w →
             EvaluativeIndependence.PositiveWeight wt →
             EvaluativeIndependence.NonWindowMyopic wt T N K) ∧
         ¬ (∀ (w : CoupledThreeLayerCoreWitness) (wt : Nat → ℝ),
-            CoupledThreeLayerCoreLaw w →
+            NonConstantCondensesAcrossThreeLayers w →
             QuantumOperatorLayer.RealPositiveWeight wt →
             ∃ N' : Nat, 1 ≤ N' ∧ QuantumOperatorLayer.RealNonWindowMyopic wt T N' Kr) ∧
         ¬ (∀ (w : CoupledThreeLayerCoreWitness) (γ : ℝ),
-            CoupledThreeLayerCoreLaw w → 0 ≤ γ → γ < 1 → discountCrit P.b P.c < γ) ∧
+            NonConstantCondensesAcrossThreeLayers w → 0 ≤ γ → γ < 1 → discountCrit P.b P.c < γ) ∧
         ¬ (∀ (w : CoupledThreeLayerCoreWitness)
               (ord : EvaluativeIndependence.TwoPartyProfile →
                 EvaluativeIndependence.TwoPartyProfile → Prop),
-            CoupledThreeLayerCoreLaw w →
+            NonConstantCondensesAcrossThreeLayers w →
             EvaluativeIndependence.StrictOrder ord →
             EvaluativeIndependence.StrictParetoMonotone ord →
             ∀ a b, EvaluativeIndependence.BothSupported b →
@@ -1485,7 +1489,7 @@ theorem concern_emergence_periodic_table :
         ¬ (∀ (w : CoupledThreeLayerCoreWitness)
               (pref : EvaluativeIndependence.TwoOutcomeLottery →
                 EvaluativeIndependence.TwoOutcomeLottery → Prop),
-            CoupledThreeLayerCoreLaw w →
+            NonConstantCondensesAcrossThreeLayers w →
             EvaluativeIndependence.StrictOrder pref →
             EvaluativeIndependence.SwapInvariant pref →
             EvaluativeIndependence.StochasticDominanceMonotone pref →
@@ -1493,16 +1497,16 @@ theorem concern_emergence_periodic_table :
         ¬ (∀ (w : CoupledThreeLayerCoreWitness)
               (pref : EvaluativeIndependence.TwoOutcomeLottery →
                 EvaluativeIndependence.TwoOutcomeLottery → Prop),
-            CoupledThreeLayerCoreLaw w →
+            NonConstantCondensesAcrossThreeLayers w →
             EvaluativeIndependence.StrictOrder pref →
             EvaluativeIndependence.SwapInvariant pref →
             EvaluativeIndependence.StochasticDominanceMonotone pref →
             pref EvaluativeIndependence.safeLottery EvaluativeIndependence.riskyLottery)) ∧
       (Fintype.card (MacroBlock dom4 eqLeft) = 2 ∧
        (∀ k : ℕ, Function.Injective (towerEmbedStep k))) ∧
-      ((∀ k : Nat, Becoming.ScaleIrreducibility.ScaleLiftHierarchyLaw k) ∧
+      ((∀ k : Nat, Becoming.ScaleIrreducibility.AlikeWithinDepthSeparatedAtNext k) ∧
        (¬ (∀ k : Nat, ∀ sig : Bool → Nat → Bool → Prop,
-            Becoming.ScaleIrreducibility.ScaleLiftHierarchyLaw k → Unrestricted sig))) ∧
+            Becoming.ScaleIrreducibility.AlikeWithinDepthSeparatedAtNext k → Unrestricted sig))) ∧
       (traceDist bellPhiPlus bellPhiMinus = 1 ∧
        (bellPhiPlus.mat * bellPhiMinus.mat).trace = 0 ∧
        ¬ IsSeparable bellPhiPlus)) := by
@@ -1564,7 +1568,7 @@ theorem concern_emergence_periodic_table :
       ⟨hHarm.2.2.2.1, hHarm.2.2.2.2.2.2.2.2.2.1, hHarm.2.2.2.2.2.2.2.2.2.2.2,
        fun δ hδ0 hδHalf => paramLeakyHarmKernel_viability_iff δ hδ0 hδHalf⟩,
       fun sAct pVuln dVuln pPred dPred =>
-        (GenerativeViability.l2_stochastic_care_field_capacity_iff sAct pVuln dVuln pPred dPred).2.1,
+        (GenerativeViability.three_class_mean_increment_identity_and_threshold sAct pVuln dVuln pPred dPred).2.1,
       ⟨hUK.2.1, hUK.2.2.2.2.2.2.2.1⟩⟩,
     ⟨fun k scale d hScale hd =>
         let hQ := quantumConcernStage_commutant_blind_then_healed k scale d hScale hd
@@ -1596,7 +1600,7 @@ theorem concern_emergence_periodic_table :
       ⟨hSI.1.2.2.2.2.1, hSI.1.2.2.2.2.2.2.2.2⟩,
       ⟨hEval.2.2.2.2.1, hEval.2.2.2.2.2.1, hEval.2.2.2.2.2.2.2⟩⟩⟩
 
-/-! ## W3 minority harm in the stage-two center (AI-written, 29 November 2026) -/
+/-! ## W3 minority harm in the stage-two center (29 November 2026) -/
 
 /-- Three labels for the endogenous W3 blocks FF, FT, and T. -/
 def w3Label (s : Bool × Bool) : Fin 3 :=
@@ -1718,7 +1722,7 @@ theorem w3_merge_ff_ft_breaks_trace {O : Type*} (obs : Fin 3 → O) (merge : obs
   norm_num [lazyStepKernel, show w3LabelStep 0 = 1 from rfl,
     show w3LabelStep 1 = 0 from rfl] at ff
 
-/-! ## Open futures at an affordable resolution (AI-written, 29 November 2026) -/
+/-! ## Open futures at an affordable resolution (29 November 2026) -/
 
 open ConstructiveSynthesis.ReflectiveCapture
 open Generative

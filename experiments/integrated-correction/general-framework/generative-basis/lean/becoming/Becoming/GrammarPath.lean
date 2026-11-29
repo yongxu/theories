@@ -52,7 +52,7 @@ states them for every carrier, relation and class.
   the identity (`«静»`), the class is constant (`«静有常»`), so constant up to the net's end, but does not go alike,
   which would make `1` and `2` one (`«后不定则至终有常可不同行»`; the relation is that of
   `«后不定则核可不同行»` in `Becoming.GrammarLaws`). (The seven laws named from "With the successor fixed
-  where the class leads" to here, and those sentences, are AI-written, 12 November 2026.) In a finite descent with two families the class of one family is narrower
+  where the class leads" to here, and those sentences, are 12 November 2026.) In a finite descent with two families the class of one family is narrower
   than the one, constant up to the net's end, and takes in everything downstream of its first birth
   and nothing of the other family, while the organism's class is not constant up to the net's end,
   its line ending at old age while that stage still conditions something (`FiniteFamilies`). In a finite net with two families

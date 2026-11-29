@@ -1,0 +1,229 @@
+WHAT WE ARE DOING (read first). The project maps 道理 / wisdom as machine-checked Lean. A review on 29 November found the Lean often said one thing twice. This second round of board row KJ, at Ren's word "fix the rest too", folds the remaining twin definitions so each is said once (AGENTS.md rule 4).
+
+This item is hygiene, not a join:
+- No theorem becomes more general.
+- Every public name, and the meaning of every statement, is kept.
+- The telling must say "definitions said once; one duplicated proof becomes a call", never "a join".
+
+Worktree: /Users/ren/theories/.claude/worktrees/full-review-20261129, branch claude/joint-kj-ra-20261129. Do not switch branches and do not commit.
+
+LEAN = /Users/ren/theories/.claude/worktrees/full-review-20261129/experiments/integrated-correction/general-framework/generative-basis/lean
+
+RULES
+- **Core is `Init`-only.** The core (LEAN/becoming) must keep an EMPTY axiom report for every declaration: no Classical, propext, Quot.sound, native_decide or sorry. Write terms like the neighbouring proofs.
+- **Periphery axioms.** At most the standard three; no sorry or native_decide; no `private` declarations; no unnamed instances.
+- **Docstrings.** Say exactly what is proved, under which hypotheses. No mention of authorship, reviews, sessions or models. Never write the text "AI-written".
+- **Do not run** `lake`, check_becoming.py, check_periphery.py, any package checker, proof_uses.py, `research.py render`, `gate.py run`, `make` or any test suite.
+- **Compiling.** Only by an overlay scratch build: LEAN/becoming/scratch_build.py for core files, or one `lean` run per periphery file with the checkers' Lean and Mathlib pin and LEAN_PATH, as round 1 did. Check `uptime` first, never run two at once, and log to /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/lean-joins/round2/logs/.
+- **Hands off.** Do not hand-edit generated pages: README*, RESULTS.md, TESTS.md, record .md pages, lean-index.json, lean-declarations/*, proof-uses/*, WISDOM-KERNEL, DAOLI-ROSETTA, BREAKAGE-ATLAS. Do not edit _process/history, _process/reviews or sources/. Do not touch row RA's laws, except StochasticDissipativity's scale below, by agreement.
+
+PRECONDITION. Item (e) of this round removes the authorship-label requirement. Build part B only once (e) has removed `require("AI-written" in source, …)` at LEAN/operational-space/check_operational_space.py:207. The tamper suite calls this same function (test_operational_space_tampers.py:147-153 → `cos.scan_operational_module`), so the one removal covers both. Land part A's Frame edits in the same core run as (e)'s edit to Kernel/Modal.lean:8, which reruns Frame's importers anyway. If (e) is held, hold part B and Frame with it; A2 can go alone.
+
+========== PART A — parameter independence and the Frame Prop twins (core) ==========
+
+**A1. LEAN/becoming/Becoming/Frame.lean** (universes `u v w` at :53; already imports Becoming.Kernel.Modal). Change each `def` to an `abbrev` of the kernel's constant, keeping name, binders and universes:
+
+```lean
+/-- Contextual indistinguishability across `live : C → S → Prop`: the kernel's `Kernel.Modal.ContextEq`. -/
+abbrev ContextEq {C : Type u} {S : Type v} (live : C → S → Prop) (s t : S) : Prop :=
+  _root_.Becoming.Kernel.Modal.ContextEq live s t
+
+/-- Contextual dominance: the kernel's `Kernel.Modal.ContextDominates`. -/
+abbrev ContextDominates {C : Type u} {S : Type v} (live : C → S → Prop) (s t : S) : Prop :=
+  _root_.Becoming.Kernel.Modal.ContextDominates live s t
+
+/-- A pointwise exact summary `q : S → Q` of `live`: the kernel's `Kernel.Modal.ExactSummary`. -/
+abbrev ExactSummary {C : Type u} {S : Type v} {Q : Type w}
+    (live : C → S → Prop) (q : S → Q) : Prop :=
+  _root_.Becoming.Kernel.Modal.ExactSummary live q
+
+/-- Parameter independence: `law d v` does not vary with `v`. This is the kernel's `Kernel.Modal.ParamIndep`. -/
+abbrev ParamIndependent {D : Type u} {V : Type v} (law : D → V → Prop) : Prop :=
+  _root_.Becoming.Kernel.Modal.ParamIndep law
+```
+
+These replace Frame.lean:413-425 and :440-443. The old ParamIndependent docstring reads "Universal parameter independence (`L0` firewall primitive)"; drop "primitive".
+
+Keep unchanged, in name, statement and body:
+- `contextEq_is_grammar_class` and `exactSummary_iff_fibers` (:426-438). They are already kernel calls.
+- The 7 ParamIndependent theorems: `paramIndependent_of_dynamics` and `ParamIndependent.{admits_rival, not_entails, not_entails_dep, cannot_entail, cannot_entail_dep, entails_iff_universal}` (:446-490). They are already one-line kernel calls.
+
+Do not touch `AdmissibleMap` (:395-411). It is a nominal structure with `id`/`comp` that `Viability.IsScaleDPI` depends on, and it stays the one stated remaining Frame twin.
+
+Uses:
+- `ParamIndependent` and `paramIndependent_of_dynamics`: 0 uses outside Frame.lean (rg finds 15 tokens, all in Frame.lean).
+- `Becoming.ContextEq`: resolved through `open Becoming` in LEAN/open-ontology/OpenOntology/ScaleCondensation.lean (:327-860) and LEAN/concern-emergence/ConcernEmergence/ScaleConcern.lean (:193-729).
+- `Becoming.ExactSummary`: ConcernEmergence/Core.lean :1507, 1515, 1998, 2003; ConcernEmergence/PeriodicTable.lean :1331; ScaleIrreducibility/PeriodicTable.lean :145.
+
+No downstream proof unfolds, simps, deltas or `change`s any of the five predicates (rg over LEAN). The downstream proofs use them only by application (`hC .actA`), by lambda (`fun hEq a => …`) and by `change` to the pointwise body. All of these elaborate through `whnf` at default transparency, which passes abbrev → kernel def → body. Fallback: if any downstream file fails on ContextEq, ContextDominates or ExactSummary, revert those three only and record them as twins left. ParamIndependent stays folded.
+
+**A2. LEAN/becoming/Becoming/EvaluativeIndependence.lean** (universes at :89; already imports Becoming.Kernel.Modal). Replace :95-98 with:
+
+```lean
+/-- A law `law : D → V → Prop` is independent of the evaluative parameter `v : V` when its truth at
+`d` does not vary with `v`: the kernel's `Kernel.Modal.ParamIndep` under this module's name. -/
+abbrev Independent {D : Type u} {V : Type v} (law : D → V → Prop) : Prop :=
+  _root_.Becoming.Kernel.Modal.ParamIndep law
+```
+
+Keep the 11 theorems unchanged: `independent_of_dynamics` (:101) and `Independent.{admits_rival, not_entails, not_entails_dep, cannot_entail, cannot_entail_dep, entails_iff_universal, entails_iff_universal_at_dep, implies_target, not_strictly_weaker, iff_of_weaker}` (:106-188). Each is already a one-line call of the same-named `Kernel.Modal.ParamIndep.*` / `paramIndep_of_dynamics` (Kernel/Modal.lean:330-421). No second proof remains.
+
+Module docstring :14-23 says "Proves `Independent.admits_rival`, …". Reword it to say these are the kernel's `ParamIndep` laws under the `Independent` name. Keep the countermodels at :194-214 as written.
+
+Uses outside the module (rg, code lines):
+- (a) The predicate named in binders or terms, 13 lines: Significance :284; EvaluativeBridge :586; PremiseWitnesses :160; APSSelfGeneration :1290, :1300; ReflectiveCaptureAndOpenFuture :1631, :1647; ConstructiveSynthesis.lean :116; OpenOntology/PeriodicTable :787; ConcernEmergence/PeriodicTable :1130; QuantumOperatorLayer/EvaluativeFirewallBridge :147, :502, :544.
+- (b) Qualified calls of `Independent.*`, 6 lines: Significance :298, :306; PremiseWitnesses :171; RoutesToC :170, :180, :191.
+- (c) `independent_of_dynamics`: 25 occurrences in 11 files. These are EFB 2, ScaleConcern 1, OO PeriodicTable 3, CE PeriodicTable 3, OO Core 1, CE Core 1, ContinuousPhase 4, APS 1, Reflective 4, EvaluativeBridge 1 and Significance 4.
+- (d) Dot calls on hypotheses (`ind.cannot_entail`, `hInd.entails_iff_universal`, `hInd.cannot_entail_dep`, `hInd.entails_iff_universal_at_dep`): EvaluativeIndependence :397, 416, 644, 654, 982, 988, 1002; EvaluativeBridge :593; ContinuousPhase :1162, 1168; CE Core :2057; CE PeriodicTable :987, 988, 1095, 1140, 1141; ScaleConcern :2402; APS :1315, 1327; Reflective :1652; OO Core :1646; OO PeriodicTable :652, 653, 753, 797, 798; QOL :158, 509, 510, 752.
+
+Why the dot calls keep resolving:
+- Each hypothesis's type has head `Independent`, written or inferred from `independent_of_dynamics`. Dot notation looks up that head (whnfCore, no delta) before unfolding, so `EvaluativeIndependence.Independent.*` is found as before.
+- `Footprinted.Independent` (Reordering, OrderNormal, ReorderingGrowth) is a different declaration. Do not touch it.
+
+**A3. Pins in LEAN/becoming/test_core_kernel_i_rule9.py** (edit only; do not run).
+
+- Add a `folds` list beside `absent` (:330). The probe imports already include Becoming.Frame and Becoming.EvaluativeIndependence. The pairs are:
+  - ("Becoming.ParamIndependent", "Becoming.Kernel.Modal.ParamIndep")
+  - ("Becoming.EvaluativeIndependence.Independent", "Becoming.Kernel.Modal.ParamIndep")
+  - ("Becoming.ContextEq", "Becoming.Kernel.Modal.ContextEq")
+  - ("Becoming.ContextDominates", "Becoming.Kernel.Modal.ContextDominates")
+  - ("Becoming.ExactSummary", "Becoming.Kernel.Modal.ExactSummary")
+- In `probe_src`, after the absent loop, add a shape check (not a membership check):
+
+```
+  let folds : List (Name × Name) := [ … ]
+  for (twin, canon) in folds do
+    let some (.defnInfo d) := env.find? twin
+      | throwError s!"Rule 9 twin is not a definition {twin}"
+    match ← getReducibilityStatus twin with
+    | .reducible => pure ()
+    | _ => throwError s!"Rule 9 twin is not reducible {twin}"
+    let ok ← Meta.lambdaTelescope d.value fun xs body =>
+      pure (body.getAppFn.isConstOf canon && body.getAppArgs == xs)
+    unless ok do
+      throwError s!"Rule 9 twin body is not {canon} applied to its binders: {twin}"
+    IO.println s!"RULE9_FOLDED {twin} -> {canon}"
+```
+
+- Add the Python assertion `self.assertIn(f"RULE9_FOLDED {twin} -> {canon}", res.stdout)` for each pair.
+- Add the five pairs to the docstring's "Twin definitions said once" list (:36-41).
+- If the fallback in A1 reverts ContextEq, ContextDominates and ExactSummary, drop their three pairs.
+
+This shape check fails on today's tree and rejects bodies such as `ParamIndep law ∧ True`. Do NOT add `rfl` equalities as evidence: they pass before the fold.
+
+========== PART B — one real ordered scale for the periphery ==========
+
+**B1. NEW LEAN/operational-space/OperationalSpace/RealScale.lean.** Do not `open Becoming` in it, so that the root (Mathlib) `le_of_add_le_add_right` is the lemma resolved.
+
+```lean
+import Mathlib.Data.Real.Basic
+import Becoming.Kernel.DissipativeOpen
+
+/-!
+# The reals as a kernel ordered scale (`OperationalSpace.RealScale`)
+
+`realOrderedScale` is `ℝ` with `0`, `+` and `≤` as a `Becoming.Kernel.DissipativeOpen.OrderedScale`,
+and `realOrderedScale_rightCancellative` proves it right-cancellative (`a + c ≤ b + c` gives `a ≤ b`).
+-/
+
+namespace OperationalSpace
+
+/-- The reals as a kernel ordered scale: `0`, `+` and `≤`. -/
+def realOrderedScale : Becoming.Kernel.DissipativeOpen.OrderedScale ℝ where
+  zero := 0
+  add := (· + ·)
+  le := (· ≤ ·)
+  le_refl := fun _ => le_rfl
+  le_trans := fun h₁ h₂ => le_trans h₁ h₂
+  zero_add := zero_add
+  add_zero := add_zero
+  add_le_add := fun h₁ h₂ => add_le_add h₁ h₂
+
+/-- `realOrderedScale` is right-cancellative: `a + c ≤ b + c` gives `a ≤ b`. -/
+theorem realOrderedScale_rightCancellative :
+    Becoming.Kernel.DissipativeOpen.RightCancellative realOrderedScale :=
+  fun {a b c} (h : a + c ≤ b + c) => (le_of_add_le_add_right h : a ≤ b)
+
+end OperationalSpace
+```
+
+Notes on B1:
+- **Computable `def`, not `noncomputable`.** StochasticDissipativity's computable `historyComponent` passes the scale to `DiscreteDissipative.ofDet`. A computable real scale with these fields compiled before: constructive-synthesis receipt 20261129T122248.854517Z, whose source sha256 equals the current file.
+- **Import fallback.** If instance resolution fails under Mathlib.Data.Real.Basic alone (`AddRightReflectLE ℝ` for `le_of_add_le_add_right`), add one narrow order import, such as Mathlib.Algebra.Order.Monoid.Defs or Mathlib.Algebra.Order.Group.Defs. Never add Mathlib.Tactic.
+- **Statement type.** The stated type changes in text only, from `Becoming.Viability.OrderedScale ℝ` to `Becoming.Kernel.DissipativeOpen.OrderedScale ℝ`. Viability.lean:362 makes the first a reducible abbrev of the second. No `Viability.OrderedScale.*` dot lemma is called on any real scale.
+
+**B2. LEAN/operational-space/OperationalSpace/Base.lean.**
+- Add `import OperationalSpace.RealScale`.
+- Delete :80-90 (the docstring and `noncomputable def realOrderedScale`).
+- Users keep their text: :93 `Distinguishability.toQuasiDist`, :176 `ContractiveTube.toScaleTube`, :448 `BaseNormSpace.baseDist_toQuasiDist`.
+- Edit the module docstring at :21: drop `realOrderedScale` from Base's own list and add that Base uses `OperationalSpace.realOrderedScale` from `OperationalSpace.RealScale`.
+- The header line at :14 carries an authorship label, which is item (e)'s, not this item's.
+
+**B3. LEAN/operational-space/OperationalSpace/WillemsDissipative.lean.** Add `import OperationalSpace.RealScale`, then replace :71-84 with:
+
+```lean
+/-- The reals as a kernel ordered scale: `OperationalSpace.realOrderedScale` under its Willems name. -/
+abbrev realScale : Becoming.Kernel.DissipativeOpen.OrderedScale ℝ :=
+  _root_.OperationalSpace.realOrderedScale
+
+/-- `realScale` is right-cancellative. -/
+theorem realScale_rightCancellative :
+    Becoming.Kernel.DissipativeOpen.RightCancellative realScale :=
+  _root_.OperationalSpace.realOrderedScale_rightCancellative
+```
+
+Keep `realScale_interchange` (:86-87) and its proof here unchanged. It was never duplicated, and its only user is :246. Keep `realWeight`, `realScale_sum_list` and `realScale_sum_univ` (:90-105) and every user (:141, 146-149, 159, 168, 176, 231, 233, 246, 250) unchanged. Their `rfl`, `congrArg`, `show`, `linarith`, `exact` and `realScale.sum` steps reduce at default transparency through abbrev → def → literal.
+
+**B4. LEAN/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean** (row RA's file, folded by agreement, names kept). Add `import OperationalSpace.RealScale`, then replace :149-162 with:
+
+```lean
+/-- The kernel's additive order nucleus on `ℝ`: `OperationalSpace.realOrderedScale` under this module's name. -/
+abbrev realOrderedScale : Becoming.Kernel.DissipativeOpen.OrderedScale ℝ :=
+  _root_.OperationalSpace.realOrderedScale
+
+theorem realOrderedScale_rightCancellative :
+    Becoming.Kernel.DissipativeOpen.RightCancellative realOrderedScale :=
+  _root_.OperationalSpace.realOrderedScale_rightCancellative
+```
+
+- Keep the abbrev computable.
+- `historyComponent` (:186-195) and `sure_sublevel_invariant` (:204) keep their text.
+- Change nothing else in the file.
+- New fact: StochasticDissipativity's closure had no OperationalSpace module. It now depends on OperationalSpace.RealScale and its receipt. It is not in ZERO_AXIOM_MODULES (check_constructive_synthesis.py:86-88), so the isolation rule is not touched.
+
+**B5. UniversalKernel: NOT folded.** Leave LEAN/universal-kernel/UniversalKernel/Base.lean:59-76 exactly as is.
+- Its literal restates only the three data fields. Its Prop fields already reuse `OperationalSpace.realOrderedScale.*`, and `realOrderedScale_eq_operational` joins the two by rfl.
+- These still elaborate after B1: the type unifies through the reducible Viability abbrev, and the projections apply to the moved constant.
+- GenerativeViability/CognitiveBridges' 13 dsimp/simp/unfold lines and the GV tamper probes (test_generative_viability_tampers.py:1046-1049, :1097, :1113) are untouched.
+- Its docstring (:15-17, :59-61) stays true.
+
+**B6. Registrations.**
+- LEAN/operational-space/check_operational_space.py: add "OperationalSpace.RealScale" to OPERATIONAL_MODULES (:55), before "OperationalSpace.Base".
+- LEAN/universal-kernel/check_universal_kernel.py: add it to OPERATIONAL_SPACE_MODULES (:61). The index at :170-173 is explicit, and UK Base's closure reaches RealScale through OperationalSpace.Base.
+- LEAN/generative-viability/check_generative_viability.py: add it to OPERATIONAL_SPACE_MODULES (:83). The index at :443 is explicit.
+- LEAN/operational-space/OperationalSpace.lean: add `import OperationalSpace.RealScale` and one docstring line for it. Correct the count "all nine modules": the root imports 11 today, and 12 after this edit.
+
+Nothing else needs a registration:
+- periphery-manifest.json lists only package roots.
+- lakefile.toml builds the root's closure.
+- The constructive-synthesis (PACKAGE_ROOTS :94-101), concern-emergence, open-ontology and scale-irreducibility checkers walk the operational-space folder.
+- GV's and CS's scans for the authorship label and the Mathlib whitelist cover only their own package modules (GV :626, :518; CS :586).
+
+**B7. Pins (edit only; do not run).**
+- In LEAN/operational-space/test_operational_space_tampers.py, class TestOperationalSpaceRule9Joins (:573), add one method with two checks:
+  - A probe importing OperationalSpace.WillemsDissipative. It runs the A3 shape check on the pair ("OperationalSpace.Willems.realScale", "OperationalSpace.realOrderedScale"): defnInfo, reducible, body `isConstOf` with no arguments.
+  - `_run_rule9_probe(["OperationalSpace.WillemsDissipative"], [("OperationalSpace.Willems.realScale_rightCancellative", "OperationalSpace.realOrderedScale_rightCancellative")], …)`.
+- In LEAN/constructive-synthesis/test_constructive_synthesis_tampers.py, class TestConstructiveSynthesisRule9Joins, add the same two checks for "ConstructiveSynthesis.StochasticDissipativity.realOrderedScale" and "ConstructiveSynthesis.StochasticDissipativity.realOrderedScale_rightCancellative", importing ConstructiveSynthesis.StochasticDissipativity.
+- The OS tamper suite compiles copies of Base.lean and WillemsDissipative.lean against LEAN/.lake/build (:88-108, :165-170). Those copies now import RealScale, so its olean must be built before the suite runs. No tamper pattern sits in the moved text.
+
+========== OWED AT REGISTRATION (not this implementer's Lean) ==========
+
+- **Record history.** In /Users/ren/theories/.claude/worktrees/full-review-20261129/theories/becoming/results/records/a-network-of-dissipative-parts-is-one-part.json, do NOT rewrite history[0] (:288-289, bound to core run 20261129T114252.395821Z). Append a new dated history entry (en and zh), bound to this round's core run, saying:
+  - ParamIndependent, EvaluativeIndependence.Independent, ContextEq, ContextDominates and ExactSummary are now the kernel's constants under their names.
+  - Willems.realScale and StochasticDissipativity.realOrderedScale are OperationalSpace.realOrderedScale, and their right-cancellation proofs are one call.
+  - Left: AdmissibleMap with id and comp, and UniversalKernel.realOrderedScale, a literal joined by rfl.
+- **Re-point pass.** Run one pass of record sha256 pins: 45 records pin Frame.lean, 1 each EvaluativeIndependence and StochasticDissipativity.
+- **Receipt order.** Run the core receipt first. Then operational-space, before UK, GV, constructive-synthesis, concern-emergence, open-ontology and scale-irreducibility, because each requires a passed receipt for every inherited module's current bytes.
+- **Count text.** LEAN/lean-architecture.json:64 says "9 submodules, 2 joins". It is read by check_foundation_freeze.py, so correct it only with that check's pins.
+- **Direction page.** AGENTS.md says OperationalSpace has 9 modules. It changes only on Ren's read.
+- **The study note.** It records round 2 in a new section; round 1's "twin left open" sentence stays as written.

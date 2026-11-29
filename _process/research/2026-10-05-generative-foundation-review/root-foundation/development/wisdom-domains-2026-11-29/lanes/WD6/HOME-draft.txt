@@ -1,0 +1,10 @@
+<!-- 04-LIFE.md#passing-and-transmission -->
+See [the best learner](#r-best-skill-under-independent-copying).
+
+<!-- 04-LIFE.md#drift -->
+| <a id="r-best-skill-under-independent-copying"></a>**Best skill under independent copying** ([record](../results/records/best-skill-under-independent-copying.md)) | In one handoff, *N* learners independently copy the best teacher, gaining or losing one level with natural weights *a*, *b*. For nonempty cohorts with positive total weight *T*=(*a*+*b*)ᴺ, the expected best compares with the teacher as *T* compares with 2*b*ᴺ (`Becoming.PassingOn.best_direction`). For positive *a* it exceeds the teacher from a first size ≤ *b*+1 (`PassingOn.first_rising_size`). | Smaller cohorts can tie. At (1,2) a pair’s best gains on weight 5 of 9. A shared draw loses on weight 2 of 3. |
+
+**Reading.** Henrich’s Gumbel gain (2004) grows with ln *N*, beyond the one-level gain here. [Bhagavad Gītā 4.1–3](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/ext/bhagvg_u.htm) recounts loss across generations of teachers.
+
+<!-- 04-LIFE.md#r-fixation-by-drift -->
+**Reading.** Self-refitting matches `Drift.sampled_succ` by `rfl` when each round fully replaces a two-kind pool of size *N* with *N* independent uniform draws with replacement. From 0<*h*<*N* copies, loss weighs (*N*−*h*)ᴺ of *N*ᴺ (`Drift.lost_weight`) and absence persists (`Drift.sampled_none`). `Drift.varied_vanishes` and `Drift.fixation` bound mixed and fixed histories. Recovery by mutation is unmodeled.

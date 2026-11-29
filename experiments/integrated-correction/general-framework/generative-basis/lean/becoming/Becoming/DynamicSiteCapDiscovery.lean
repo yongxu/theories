@@ -25,7 +25,7 @@ Promoted `L2` `0`-axiom Tier A core module advancing Frontier 2 (`R2`) strictly 
 Compiles from Lean's prelude alone (`PreludeOnly`, Lean `v4.30.0-rc2`, `0` authored axioms,
 `0` unproved placeholders, `0` `MARKET_WORDS` in declaration names).
 
-AI-written (Frontier 2 M4 prototype, 25–26 November 2026).
+Frontier 2 M4 prototype, 25–26 November 2026.
 -/
 
 namespace Becoming

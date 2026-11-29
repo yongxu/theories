@@ -1,0 +1,40 @@
+{"name": "Becoming.ObservedControl.Fork.aim_cert", "uses": ["Becoming.ObservedControl.Fork.arrive"]}
+{"name": "Becoming.ObservedControl.Fork.arrive", "uses": []}
+{"name": "Becoming.ObservedControl.Fork.gfp_not_postFixed", "uses": ["Becoming.ObservedControl.Fork.left_observed", "Becoming.ObservedControl.Fork.right_observed", "Becoming.ObservedControl.Fork.twins_apart", "Becoming.ObservedControl.obsCert_iff_postFixed", "Becoming.ObservedControl.obsKernel_iff_gfp"]}
+{"name": "Becoming.ObservedControl.Fork.left_observed", "uses": ["Becoming.ObservedControl.obsKernel_of_rest"]}
+{"name": "Becoming.ObservedControl.Fork.obsOp_not_monotone", "uses": ["Becoming.Kernel.Modal.gfp_postfixed", "Becoming.ObservedControl.Fork.gfp_not_postFixed"]}
+{"name": "Becoming.ObservedControl.Fork.right_observed", "uses": ["Becoming.ObservedControl.obsKernel_of_rest"]}
+{"name": "Becoming.ObservedControl.Fork.start_ctrl", "uses": ["Becoming.ControlKernel.ctrlKernel_coinduction", "Becoming.ControlKernel.postFixed_of_policyCert", "Becoming.ObservedControl.Fork.aim_cert"]}
+{"name": "Becoming.ObservedControl.Fork.start_not_observed", "uses": ["Becoming.ObservedControl.Fork.twins_apart"]}
+{"name": "Becoming.ObservedControl.Fork.strict", "uses": ["Becoming.ObservedControl.Fork.start_ctrl", "Becoming.ObservedControl.Fork.start_not_observed"]}
+{"name": "Becoming.ObservedControl.Fork.twins_apart", "uses": ["Becoming.ObservedControl.Fork.twins_split"]}
+{"name": "Becoming.ObservedControl.Fork.twins_split", "uses": []}
+{"name": "Becoming.ObservedControl.Offer.not_enough", "uses": ["Becoming.ObservedControl.obsCert_whole_one_iff"]}
+{"name": "Becoming.ObservedControl.common_on_class_iff", "uses": ["Becoming.«所闭之传递»", "Becoming.«所闭之自反»", "Becoming.«自反传递则共应当且仅当承遍»"]}
+{"name": "Becoming.ObservedControl.obsCert_common", "uses": ["Becoming.ObservedControl.reads_closure"]}
+{"name": "Becoming.ObservedControl.obsCert_finer", "uses": ["Becoming.ObservedControl.reads_finer"]}
+{"name": "Becoming.ObservedControl.obsCert_iff_boxPostFixed", "uses": ["Becoming.ControlKernel.policyCert_iff_boxPostFixed"]}
+{"name": "Becoming.ObservedControl.obsCert_iff_common", "uses": ["Becoming.ObservedControl.obsCert_common", "Becoming.ObservedControl.obsCert_of_common"]}
+{"name": "Becoming.ObservedControl.obsCert_iff_postFixed", "uses": ["Becoming.ObservedControl.common_on_class_iff", "Becoming.ObservedControl.obsCert_iff_common"]}
+{"name": "Becoming.ObservedControl.obsCert_of_common", "uses": ["Becoming.ObservedControl.spread_reads", "Becoming.«所闭之自反»"]}
+{"name": "Becoming.ObservedControl.obsCert_of_rule", "uses": ["Becoming.ObservedControl.reads_of_rule"]}
+{"name": "Becoming.ObservedControl.obsCert_whole_exists_iff", "uses": ["Becoming.ObservedControl.obsCert_whole_iff_common"]}
+{"name": "Becoming.ObservedControl.obsCert_whole_iff_common", "uses": []}
+{"name": "Becoming.ObservedControl.obsCert_whole_iff_kernels", "uses": ["Becoming.ObservedControl.obsCert_whole_of_law", "Becoming.«共应当且仅当所闭之承遍»"]}
+{"name": "Becoming.ObservedControl.obsCert_whole_lumped_iff", "uses": ["Becoming.ObservedControl.obsCert_whole_of_law", "Becoming.«遍定应共应当且仅当同读同应»"]}
+{"name": "Becoming.ObservedControl.obsCert_whole_of_law", "uses": ["Becoming.ObservedControl.obsCert_whole_exists_iff"]}
+{"name": "Becoming.ObservedControl.obsCert_whole_one_iff", "uses": ["Becoming.ObservedControl.obsCert_whole_of_law", "Becoming.«一之共应当且仅当一应遍»"]}
+{"name": "Becoming.ObservedControl.obsCert_whole_static_iff", "uses": ["Becoming.ObservedControl.obsCert_whole_of_law", "Becoming.«静之共应当且仅当遍»"]}
+{"name": "Becoming.ObservedControl.obsKernel_iff_closedLoop", "uses": ["Becoming.Kernel.Modal.gfp_step_viability", "Becoming.ObservedControl.obsKernel_iff_policy_boxKernel"]}
+{"name": "Becoming.ObservedControl.obsKernel_iff_gfp", "uses": ["Becoming.ObservedControl.obsCert_iff_postFixed"]}
+{"name": "Becoming.ObservedControl.obsKernel_iff_policy_boxKernel", "uses": ["Becoming.Kernel.Modal.gfp_greatest", "Becoming.Kernel.Modal.gfp_postfixed", "Becoming.Kernel.Modal.guardBoxOp_mono", "Becoming.ObservedControl.obsCert_iff_boxPostFixed"]}
+{"name": "Becoming.ObservedControl.obsKernel_mono", "uses": ["Becoming.ObservedControl.obsCert_finer"]}
+{"name": "Becoming.ObservedControl.obsKernel_of_rest", "uses": []}
+{"name": "Becoming.ObservedControl.obsKernel_one_iff", "uses": ["Becoming.ControlKernel.policyCert_iff_boxPostFixed", "Becoming.Kernel.Modal.gfp_greatest", "Becoming.Kernel.Modal.gfp_postfixed", "Becoming.Kernel.Modal.guardBoxOp_mono"]}
+{"name": "Becoming.ObservedControl.obsKernel_static_iff", "uses": ["Becoming.ControlKernel.ctrlKernel_postFixed", "Becoming.ControlKernel.policyCert_of_postFixed", "Becoming.ControlKernel.policyOf_ok", "Becoming.ObservedControl.obsKernel_sub_ctrlKernel", "Becoming.ObservedControl.reads_static"]}
+{"name": "Becoming.ObservedControl.obsKernel_sub_ctrlKernel", "uses": ["Becoming.ControlKernel.ctrlKernel_coinduction", "Becoming.ControlKernel.postFixed_of_policyCert"]}
+{"name": "Becoming.ObservedControl.reads_closure", "uses": ["Becoming.«闭含所闭»"]}
+{"name": "Becoming.ObservedControl.reads_finer", "uses": []}
+{"name": "Becoming.ObservedControl.reads_of_rule", "uses": ["Becoming.«依读而应则共应»"]}
+{"name": "Becoming.ObservedControl.reads_static", "uses": []}
+{"name": "Becoming.ObservedControl.spread_reads", "uses": ["Becoming.«所闭之传递»", "Becoming.«缘在所闭»"]}

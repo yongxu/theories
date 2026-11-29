@@ -1,6 +1,7 @@
 import Becoming.Decidedness
 import Becoming.Sampling
 import Becoming.Resolution
+import Becoming.Kernel.FiniteCounting
 
 /-!
 # Listing: what listing each relatum once commits to
@@ -638,21 +639,12 @@ theorem DistinctUnder.decided (like : Equivalence R) : ∀ {s : List α}, Distin
 
 /-- Two alike members of a list no two of whose members are alike stand at one place. -/
 theorem DistinctUnder.eq_of (like : Equivalence R) : ∀ {s : List α}, DistinctUnder R s →
-    ∀ a b, a ∈ s → b ∈ s → R a b → a = b
-  | [], _, _, _, mem, _, _ => nomatch mem
-  | _ :: _, ⟨fresh, distinct⟩, a, b, ma, mb, related =>
-    match mem_cons_cases ma, mem_cons_cases mb with
-    | .inl ha, .inl hb => ha.trans hb.symm
-    | .inl ha, .inr mb' => absurd (Eq.subst (motive := fun y => R y b) ha related) (fresh b mb')
-    | .inr ma', .inl hb =>
-      absurd (like.symm (Eq.subst (motive := fun y => R a y) hb related)) (fresh a ma')
-    | .inr ma', .inr mb' => DistinctUnder.eq_of like distinct a b ma' mb' related
+    ∀ a b, a ∈ s → b ∈ s → R a b → a = b :=
+  fun d => Kernel.FiniteCounting.eq_of_rel_of_distinctUnder like.symm d
 
 /-- A list no two of whose members are alike is without repetition. -/
-theorem DistinctUnder.distinct (like : Equivalence R) : ∀ {s : List α}, DistinctUnder R s → Distinct s
-  | [], _ => trivial
-  | a :: _, ⟨fresh, distinct⟩ =>
-    ⟨fun mem => fresh a mem (like.refl a), DistinctUnder.distinct like distinct⟩
+theorem DistinctUnder.distinct (like : Equivalence R) : ∀ {s : List α}, DistinctUnder R s → Distinct s :=
+  fun d => Kernel.FiniteCounting.distinct_of_distinctUnder like.refl d
 
 /-- A list listing another once up to likeness decides likeness among the other's members. -/
 theorem ListsOnceBy.decided (like : Equivalence R) {s l : List α} (lists : ListsOnceBy R s l) :

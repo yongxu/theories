@@ -1,0 +1,83 @@
+{
+  "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+  "note": "Applied by the batch after the seven records are installed; each old string must match exactly.",
+  "edits": [
+    {
+      "group": "cxg-greek-roman",
+      "path": [
+        "coverage",
+        "absent",
+        6,
+        "en"
+      ],
+      "old": "A need with an upper bound: too much of a thing as what ends a formation. A need here is met from below. Thin neighbours only: overcompensating giving can cycle for ever (02) and end levels above a top (review/SCIENCES.md), and the optimum laws of 05 name it as not shown",
+      "new": "A need with an upper bound, read as too much of a thing ending a formation. A band exact on both sides stands where its cap is given (a-need-with-a-cap), and on an intake grid a bounded benefit with diminishing increments against a linear injury helps on exactly one initial interval of doses (stopping-at-a-peak-of-intake). That excess ends the formation needs a further premise and is not shown"
+    },
+    {
+      "group": "cxg-dynamics-physics-complexity",
+      "path": [
+        "coverage",
+        "absent",
+        3,
+        "en"
+      ],
+      "old": "Hysteresis in the live chapters (0 hits); 2 records use the word in correspondence fields. A band in a parameter is only proposed, in cx-dpc-hysteresis, and no law runs a path through one",
+      "new": "A path through a hysteresis band in the live chapters. Two-way switching after a temporary parameter change is proved on the periphery (ConcernEmergence's bistable laws), and on a monotone law with two rests the least pushes down and up are exact (when-success-spends-its-reserve); no chapter law runs a parameter loop"
+    },
+    {
+      "group": "cxg-ecology-evolution",
+      "path": [
+        "coverage",
+        "absent",
+        0,
+        "en"
+      ],
+      "old": "Alternative stable states as a named concept, with a parameter loop. The forms stand: 'basins' in two records, two rests in the adjusted laws, MutualInhibition. 'Bistable' occurs only in S-16's credit to Dekker and in a market record; 'hysteresis' only in two correspondence fields",
+      "new": "Alternative stable states with a parameter loop. The forms stand: 'basins' in two records, two rests in the adjusted laws, MutualInhibition, the bistable laws of ConcernEmergence on the periphery, and the exact pushes between two rests (when-success-spends-its-reserve); no ecological parameter loop is run"
+    },
+    {
+      "group": "cxg-ecology-evolution",
+      "path": [
+        "coverage",
+        "absent",
+        9,
+        "en"
+      ],
+      "old": "Life-history and genome-decay classics: senescence, Gompertz, Muller's ratchet, mutational meltdown, Dollo's law, the Baldwin effect, bet-hedging",
+      "new": "Life-history and genome-decay classics: senescence, Gompertz, Muller's ratchet, mutational meltdown, Dollo's law, the Baldwin effect. Bet-hedging's core is now proved in counts: a type with the smaller geometric step falls behind on a share of courses tending to one, whatever the means (mean-and-typical-growth-on-a-course)"
+    },
+    {
+      "group": "cxg-ecology-evolution",
+      "path": [
+        "coverage",
+        "absent",
+        13,
+        "en"
+      ],
+      "old": "Cultural evolution as a field: Boyd and Richerson. 04 has 'cultural transmission' once, in a list of alternatives",
+      "new": "Cultural evolution as a field: Boyd and Richerson. One step of it stands: after one handoff the best of a cohort copying one teacher exceeds the teacher on average exactly from a first cohort size (best-skill-under-independent-copying); many handoffs are not stated"
+    },
+    {
+      "group": "cxg-economics-politics-sociology",
+      "path": [
+        "coverage",
+        "absent",
+        6,
+        "en"
+      ],
+      "old": "Arrow's impossibility and the Paretian liberal. 'Arrow' in the live text is Arrow and Fisher 1974.",
+      "new": "The Paretian liberal (Sen). Arrow's impossibility is proved for decidable weak orders, a finite electorate and three alternatives (arrow-aggregation)."
+    },
+    {
+      "group": "cxg-economics-politics-sociology",
+      "path": [
+        "coverage",
+        "present",
+        5,
+        "extent"
+      ],
+      "old": "Bikhchandani on 2 live lines and in 2 records; Condorcet in 2 records, on no live line; TR3 frozen on the cascade's premise, not run",
+      "new": "Bikhchandani on 2 live lines and in 2 records; Condorcet's jury theorem proved for every odd size in counts, with copies keeping one report's share (odd-jury-error); TR3 frozen on the cascade's premise, not run"
+    }
+  ]
+}

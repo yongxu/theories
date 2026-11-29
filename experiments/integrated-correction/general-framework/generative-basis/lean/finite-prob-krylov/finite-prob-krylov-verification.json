@@ -1,11 +1,11 @@
 {
   "status": "passed",
-  "utc": "20261126T170253.763604Z",
+  "utc": "20261129T152305.947626Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "L2-continuous",
   "package": "BecomingMath",
-  "retained_run": "finite-prob-krylov-checks/20261126T170253.763604Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/finite-prob-krylov-checks/20261129T152305.947626Z",
   "bridge_module": "FiniteProbKrylov",
   "compile_order": [
     "FiniteProbKrylov"
@@ -14,21 +14,20 @@
     "FiniteProbKrylov": "finite-prob-krylov/FiniteProbKrylov.lean"
   },
   "source_sha256": {
-    "FiniteProbKrylov": "b0052f7194c1a2699ca69189eb171bd80855e558ce6ab581fc4f8f1fd427a64f"
+    "FiniteProbKrylov": "b186b2c44be91e202630fa9f86c0a5610ee1b9eca95aad7f9000d755f615e99e"
   },
   "checker_sha256": {
     "check_finite_prob_krylov.py": "ce481bd4836719fb7d931d9f3ba834838c0a057a6b07b47cc36c48e594595874",
-    "module_checker.py": "0b32c74fe0611a6714d4219d5139094dd89edd05dd758243cb022b473b5635e9",
-    "check_becoming.py": "fdaea69b203bc596428c85870ed2e1b5d1dd92ee9c0f8cbf25ab1b33481d2a25",
-    "check.py": "4f9cb94de69bd0e7da6bc7ab1ae1cfd26e2d5848dabda5cbb88aebc36ac52da3"
+    "module_checker.py": "85f995cd09e86d40f1c53f81d57b16a996c51bc772e92076bae5f771ae03a9d6",
+    "check_becoming.py": "fd29d973d56ae378e4356eecb702a580a313574824c823d70b452d754ab8b906",
+    "check.py": "bdff7c92075d1b9598e0801763547bd2a4128c826ede89f8a9653a1c51c782cb"
   },
-  "runner_sha256": "448cd3b776a8c5334ceefc8aa69377f7260eab95ed0527eb09569201580fb2a7",
+  "runner_sha256": "10f55691a123f94ffc27dc776b4674b96b04bf9b58ae68378d514fb2d3dba801",
   "source_commit": {
-    "main": "56088dcc0b5aa72938e4d74d1c2e1929b90244fd",
+    "main": "1307c12b311e6c17385d6bed265688912d2ee042",
     "copied": [
-      "check_becoming.py",
-      "check_finite_prob_krylov.py",
-      "module_checker.py"
+      "FiniteProbKrylov.lean",
+      "check_becoming.py"
     ]
   },
   "scope": "On FiniteProbKrylov over Mathlib ℝ: (1) shared finite probability carrier FinDist, diracDist, pushforward, total-variation metric tvDist (with tvDist_eq_zero_iff, triangle, and data-processing tvDist_pushforward_le), query-image massOutside, optimal_query_tv_floor, and empty_source_infeasible; (2) shared arbitrary-seed Krylov stabilization stepOp, stepLinearMap, wordVec, survVec, krylovSub_stabilizes_before_rank for arbitrary K-invariant finite-dimensional subspaces W, and Fintype.card S - 1 specialization; and (3) exact FiberLumpable observable-horizon compression survival_indistinguishable_iff_le_obs_pred plus lumpable_obs_horizon_one_witness (non-trivial for substochastic weights; normalized rows always satisfy survVec = 1).",
@@ -43,17 +42,17 @@
     ],
     "reused": {},
     "keys": {
-      "FiniteProbKrylov.log": "5349965344e496980c013b20f408fe063319ee9926a89e2fefd9c94ea5e638c2",
-      "FiniteProbKrylovAxiomAudit.log": "7088d1984d6cfc86d19bcecba60341a85a9c19012050d66bebbef8a89bbde7ec",
-      "FiniteProbKrylovSignatures.log": "ed7c48f04b17714fecee439051a001a9f685c00f89dfdcd03f427aaa067fbf2f"
+      "FiniteProbKrylov.log": "b4fc6fd0254eb28454e7b0e0dd7ddc7fb197ce511b3134c47c8eee50c6196ad6",
+      "FiniteProbKrylovAxiomAudit.log": "8d367016c76edd6ed58edd2a942d601df919e78e419911c90dffb6e9d80a99e6",
+      "FiniteProbKrylovSignatures.log": "dbccb832af8c0f918f0ae6cc1f28477860dac62b475005ac7a1ed3cacef40b00"
     },
     "seconds": {
-      "version.log": 1.454,
-      "FiniteProbKrylov.log": 97.069,
-      "FiniteProbKrylovAxiomAudit.log": 44.322,
-      "FiniteProbKrylovSignatures.log": 44.356
+      "version.log": 0.05,
+      "FiniteProbKrylov.log": 20.73,
+      "FiniteProbKrylovAxiomAudit.log": 16.853,
+      "FiniteProbKrylovSignatures.log": 16.881
     },
-    "wall_seconds": 142.972
+    "wall_seconds": 37.691
   },
   "inherited_receipts": {},
   "not_audited_by_name": {
@@ -374,14 +373,13 @@
     }
   ],
   "artifact_sha256": {
+    "FiniteProbKrylov.lean": "b186b2c44be91e202630fa9f86c0a5610ee1b9eca95aad7f9000d755f615e99e",
     "FiniteProbKrylov.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "FiniteProbKrylovAxiomAudit.lean": "17547d0b04eda696530461690e5f5293b05521437deda1cf1e9357a76e8b932e",
     "FiniteProbKrylovAxiomAudit.log": "53415dffb8286e70859a59a290f3cd0ce8bbb36deb5e92c8217fcc77856b0323",
     "FiniteProbKrylovSignatures.lean": "3a6112039229ee32c0f45ad99ddacee8a3997e22d2e0498c126093b0a39a8948",
     "FiniteProbKrylovSignatures.log": "603e3fc3b5127f94fbf5c9e97c8359dbd90edbf7a6308c0e9a30e0e1f316a2db",
-    "check_becoming.py": "fdaea69b203bc596428c85870ed2e1b5d1dd92ee9c0f8cbf25ab1b33481d2a25",
-    "check_finite_prob_krylov.py": "ce481bd4836719fb7d931d9f3ba834838c0a057a6b07b47cc36c48e594595874",
-    "module_checker.py": "0b32c74fe0611a6714d4219d5139094dd89edd05dd758243cb022b473b5635e9",
+    "check_becoming.py": "fd29d973d56ae378e4356eecb702a580a313574824c823d70b452d754ab8b906",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

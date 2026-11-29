@@ -1,0 +1,18 @@
+{"name": "Becoming.Reversal.TwoRests.high", "uses": []}
+{"name": "Becoming.Reversal.TwoRests.low", "uses": []}
+{"name": "Becoming.Reversal.TwoRests.mono", "uses": []}
+{"name": "Becoming.Reversal.TwoRests.onlyEnds", "uses": []}
+{"name": "Becoming.Reversal.TwoRests.positive", "uses": []}
+{"name": "Becoming.Reversal.course_balances", "uses": ["Becoming.Naturals.sub_add_cancel", "Becoming.RegimeMargin.Peaked.min_le_right'"]}
+{"name": "Becoming.Reversal.cycle", "uses": ["Becoming.Flow.restores", "Becoming.Law.orbit_mul", "Becoming.Naturals.add_sub_cancel", "Becoming.Naturals.succ_ne_zero", "Becoming.Reversal.course_balances", "Becoming.Reversal.drawing_accounts", "Becoming.Reversal.funded_turn", "Becoming.Reversal.paidTake.eq_1", "Becoming.excess_le_of_le_add", "Becoming.exists_add_of_le"]}
+{"name": "Becoming.Reversal.drawing_accounts", "uses": ["Becoming.Naturals.sub_add_cancel", "Becoming.RegimeMargin.Peaked.min_le_right'"]}
+{"name": "Becoming.Reversal.empty_absorbs", "uses": ["Becoming.LastChange.still_of_fixed_at", "Becoming.LastChange.still_stays"]}
+{"name": "Becoming.Reversal.frozen_run", "uses": ["Becoming.Reversal.paid_fall_iff"]}
+{"name": "Becoming.Reversal.funded_turn", "uses": ["Becoming.Flow.Balances.rise_lowers_beyond_inflow", "Becoming.Law.succ_orbit", "Becoming.Naturals.le_of_add_le_add_left", "Becoming.RunTurns.turns_where_order_breaks", "Becoming.first_of_decided", "Becoming.le_of_add_le_add_right", "Becoming.more_accumulates"]}
+{"name": "Becoming.Reversal.matching_inflow", "uses": ["Becoming.Naturals.add_sub_cancel"]}
+{"name": "Becoming.Reversal.paid_fall_iff", "uses": ["Becoming.Naturals.add_lt_add_left_iff", "Becoming.Naturals.two_mul", "Becoming.RegimeMargin.Peaked.min_le_left'", "Becoming.Reversal.drawing_accounts", "Becoming.add_right_cancel"]}
+{"name": "Becoming.Reversal.refilled_absorbs", "uses": ["Becoming.LastChange.still_of_fixed_at", "Becoming.LastChange.still_stays"]}
+{"name": "Becoming.Reversal.rises_until_empty", "uses": []}
+{"name": "Becoming.Reversal.three_orders", "uses": []}
+{"name": "Becoming.Reversal.two_rest_cost", "uses": ["Becoming.BandRest.rests_on_band", "Becoming.CoreHelpers.sub_lt_sub_of_lt", "Becoming.Lasting.orbit_mono", "Becoming.Law.orbit_mul", "Becoming.Naturals.add_lt_add_left_iff", "Becoming.Naturals.add_sub_cancel_left", "Becoming.Naturals.add_sub_of_le", "Becoming.Naturals.sub_add_cancel", "Becoming.Naturals.sub_antitone", "Becoming.Naturals.two_mul", "Becoming.RegimeMargin.leading_exact", "Becoming.le_dest", "Becoming.le_of_add_le_add_right"]}
+{"name": "Becoming.Reversal.uncleared_restart", "uses": []}

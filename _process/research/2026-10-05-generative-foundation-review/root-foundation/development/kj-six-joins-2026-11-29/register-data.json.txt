@@ -1,0 +1,184 @@
+{
+ "register": {
+  "done": [
+   {
+    "file": "/Users/ren/theories/.claude/worktrees/full-review-20261129/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming.lean",
+    "change": "Imports added: LockedReserve, LockedReserveCases, SpineLockedReserve after `import Becoming.AlignmentSpine`; LaxChain, LaxChainWitness after `import Becoming.MultiScaleTowerBridge`; OpenLaxComposition after `import Becoming.PolyCompositionCore`. Module-list bullets added: LaxChain and LaxChainWitness after the MultiScaleViability bullet; OpenLaxComposition after the PolyComposition bullet; LockedReserve and LockedReserveCases after the DrawnShaping bullet; SpineLockedReserve (L2, through Becoming.AlignmentSpine) after the AlignmentSpine bullet. In the PolyComposition bullet, the coupled-substrate clause now reads 'one closing law for an open component (`closed_laxSim`, `closed_lax_kernel`) applied to the product `OpenSubLaxSim.compose` (...)'. Wording follows the notes, with these limits kept: 'sufficient, not attained; contractive links only'; identity moduli and `k ↦ 2 k` in every instance; 'shows the N-part law applies, not that it is needed'; block stride 1; `warnMonitor` still assumed. New bullets do not say 'AI-written'. I split the lock lane's one suggested bullet into three bullets and added two limits taken from the module's own header: the drains premise on `course_drains`, and that nothing is stated between the two tests and the latch is a premise."
+   },
+   {
+    "file": "/Users/ren/theories/.claude/worktrees/full-review-20261129/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py",
+    "change": "CORE: LaxChain and LaxChainWitness inserted after MultiScaleTowerBridge, OpenLaxComposition after PolyCompositionCore, and the three LockedReserve modules after AlignmentSpine. len(CORE) is now 459 with no duplicates; closure() gives 480 modules; ring_direction passes. SCOPE prose: a LockedReserve / LockedReserveCases / SpineLockedReserve passage added after the ClosedCapture passage. The checker has no per-module count text and no Stock theorem list, so nothing else in it changed."
+   },
+   {
+    "file": "/Users/ren/theories/.claude/worktrees/full-review-20261129/experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json",
+    "change": "L1-discrete: closure_count 474 -> 480, core_count 453 -> 459, and the description '(480 closure modules, 459 core)'. I checked first that core_count = len(CORE) including the root, and closure = CORE + 3 foundation + 18 ring."
+   },
+   {
+    "file": "/Users/ren/theories/.claude/worktrees/full-review-20261129/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md",
+    "change": "Rows added: LaxChain and LaxChainWitness after the MultiScaleTowerBridge row; OpenLaxComposition after the PolyCompositionCore row; LockedReserve and LockedReserveCases after the DrawnShaping row; SpineLockedReserve (L2) after the AlignmentSpine row. New rows do not say 'AI-written' and carry the same limits as the bullets. In the PolyComposition row, the coupled clause is replaced by closed_laxSim / closed_lax_kernel applied to OpenSubLaxSim.compose."
+   },
+   {
+    "file": "/Users/ren/theories/becoming/results/data/regions.json (worktree copy: /Users/ren/theories/.claude/worktrees/full-review-20261129/theories/becoming/results/data/regions.json)",
+    "change": "Six MODULE entries appended at the end of `modules`, the way the last modules were added, all with region map and base general: LaxChain, LaxChainWitness, OpenLaxComposition, LockedReserve, LockedReserveCases, SpineLockedReserve. These match the regions of MultiScaleViability/MultiScaleTowerBridge, PolyComposition, ClosedCapture and AlignmentSpine. The file round-trips byte-exactly through json.dumps(indent=2, ensure_ascii=False). There are now 500 module entries."
+   },
+   {
+    "file": "/Users/ren/theories/.claude/worktrees/full-review-20261129/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/test_core_kernel_i_rule9.py",
+    "change": "Pin certifies_kernel -> gfp_step_viability changed to certifies_kernel -> Becoming.Viability.kernel_iff_gfp, in the code and on docstring line 30. The CORE count pin is 453 -> 459, in the docstring and in the assertEqual; the notes did not list this, but the suite would fail without it. Becoming.Stock added to imports. Pairs added: (1) ten twin-definition pairs for Viability; (2) nine for Diagonal: Says, gap, Moves, Unfolds, unfolding, unfolding_fresh, unfolding_zero, flip_moves, unfolding_unfolds; (3) six GFP pairs: kernel_iff_gfp -> gfp_step_viability, kernel_step_iff -> kernel_iff_gfp and -> gfp_fixed, Iteration.iter_iff_gfp -> iter_largest, held_iff_iter -> iter_iff_gfp and -> gfp_guardBoxOp_iff_within_closure; (4) eight cyclic pairs: Network.pooled_le -> OrderedScale.sum_paired_le, coupledPair_le -> Network.pooled_le, weighted_cyclic_pair_dissipative_invariant -> cyclic_pair_dissipative_invariant, cyclic_pair_nonvacuous_witness -> Network.neutral_of_links, Stock.trace_balance and Stock.trace_falls -> DiscreteDissipative.trace_paired_le, Amounts.network_sublevel_closed -> Network.neutral_of_links and -> neutral_pair_invariant. An absence loop (env.contains -> throwError, printing RULE9_ABSENT) covers the five deleted declarations plus Viability.{OrderedScale,QuasiDist,ScaleTube}.mk and Diagonal.Unfolds.mk, with matching assertions. Undecided.upto_length, the GuardHorizon pairs and the GuardHorizon import are not added. The docstring list is extended to match. I checked every caller and callee name against the current Lean source and namespaces, and each caller's proof text names its callee directly; I did not run the probe."
+   },
+   {
+    "file": "/Users/ren/theories/.claude/worktrees/full-review-20261129/experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/test_constructive_synthesis_tampers.py",
+    "change": "Pin winningBelief_iff_predicateIteration -> Becoming.Iteration.iter_largest changed to -> Becoming.Iteration.iter_iff_gfp. Added the pair winningBelief_iff_predicateIteration -> ConstructiveSynthesis.PartialObs.mem_winningBelief_iff_gfp."
+   },
+   {
+    "file": "/Users/ren/theories/.claude/worktrees/full-review-20261129/experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/test_operational_space_tampers.py",
+    "change": "New method TestOperationalSpaceRule9Joins.test_rule9_willems_uses_kernel_dissipative_laws, which imports OperationalSpace.WillemsDissipative and checks five pairs: (1) RelDissipative.storage_step_le_of_nonpos_supply -> DiscreteDissipative.storage_step_le; (2) storage_nonincreasing_of_nonpos_supply -> neutral_pair_invariant; (3) storage_trace_le_of_nonpos_supply -> DiscreteDissipative.storage_trace_le; (4) CyclicNetwork.totalStorage_step_dissipative -> Network.pooled_le; (5) CyclicNetwork.totalStorage_step_le -> RelDissipative.storage_step_le_of_nonpos_supply. The class docstring lists them."
+   }
+  ],
+  "not_done": [
+   {
+    "item": "README.zh.md rows for the six new modules and the PolyComposition clause",
+    "why": "README.zh.md does not keep the same table: it has no rows for PolyComposition, PolyCompositionCore, MultiScaleViability, MultiScaleTowerBridge or AlignmentSpine. The step said to edit it only if it had the same hand-kept table, and the coupled note leaves this to the coordinator."
+   },
+   {
+    "item": "Records: lax-multi-scale-viability.json and polynomial-dynamic-interfaces-and-coupled-laxity.json (declarations, laws, does_not_show text, sha256, proof_bindings), plus the lock and kernel record clauses",
+    "why": "The step says to leave theories/becoming/results/records/*.json alone."
+   },
+   {
+    "item": "Workboard row KJ clauses for each lane: slack wording, the 22 contrast, coupled Epoch nesting, the lock's three points of telling, and the twin telling",
+    "why": "The step says not to touch the workboard."
+   },
+   {
+    "item": "atlas entries/dynamics.json rewording of held_iff_iter / kernel_iff_iter 'how' text, and a home for Iteration.iter_iff_gfp in record kept-at-the-length-of-a-list",
+    "why": "Atlas entries and records are excluded from this step."
+   },
+   {
+    "item": "Core run (check_becoming.py), proof_uses.py, the regeneration of becoming-verification.json, the render, and the proof-uses row comparisons listed in the tower, coupled and lock notes",
+    "why": "Excluded: one core run will cover this branch and row RA's together."
+   },
+   {
+    "item": "Building CorrectionInquiry.lean with the Mathlib periphery checker; compiling WillemsDissipative and PartialObsSynthesis and their periphery importers",
+    "why": "Mathlib periphery builds and suites are outside this step. The two tamper-suite edits are valid only once those files compile."
+   },
+   {
+    "item": "Running test_core_kernel_i_rule9.py (the notes ask for its two changed methods afterwards) and the two tamper suites",
+    "why": "The step says not to run the suites, which need Lean and the core receipt. Only py_compile was run."
+   },
+   {
+    "item": "Lean compile of the root Becoming.lean with its new imports",
+    "why": "Naming the root would be the core run. Only a Python check ran: each new import resolves exactly once in module_index and the closure is 480. Lean has not compiled the root file with these lines."
+   },
+   {
+    "item": "Optional alias Viability.ScaleTube.tubeSet (kernel lane differs_from_brief)",
+    "why": "That would be a Lean edit and a coordinator decision. The absence loop now pins that this name is absent, so adding the alias later would also need that list entry removed."
+   }
+  ],
+  "runs": [
+   {
+    "command": "python3 -B -c 'import check_becoming as c; len(c.CORE); c.closure(c.module_index()); c.ring_direction(...)' (in the becoming package folder)",
+    "result": "CORE 459 unique; each of the six new modules resolves to one path; closure 480; ring_direction passes",
+    "log": "inline output only"
+   },
+   {
+    "command": "python3 -B -m py_compile on check_becoming.py, test_core_kernel_i_rule9.py, test_constructive_synthesis_tampers.py, test_operational_space_tampers.py",
+    "result": "all four compile; the __pycache__ directories py_compile created were removed",
+    "log": "inline output only"
+   },
+   {
+    "command": "cd .../lean/becoming && BECOMING_JOBS=3 LEAN_TIMEOUT=3000 python3 -B scratch_build.py /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/lean-joins/empty-tree Becoming.LaxChain Becoming.LaxChainWitness Becoming.OpenLaxComposition Becoming.LockedReserve Becoming.LockedReserveCases Becoming.SpineLockedReserve",
+    "result": "exit 0, unclean []. Ran 13 steps: six signature steps and seven PreludeOnly steps (LaxChainWitness, OpenLaxComposition, LockedReserve, LockedReserveCases, SpineLockedReserve, plus ChoiceCountCapture and DrawnShaping); LaxChain's PreludeOnly is not among the ran steps (469 steps were reused from the cache). Every axiom report is empty: with_axioms {} for all six modules (LaxChain 12 declarations / 8 theorems, LaxChainWitness 52/31, OpenLaxComposition 51/27, LockedReserve 36/25, LockedReserveCases 40/32, SpineLockedReserve 1/1). uptime before the run showed load 10.55; one other lean process was running (ConcernEmergence/CompositionalOpen, not this run).",
+    "log": "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/lean-joins/log-register-1.txt"
+   }
+  ],
+  "lean_changes": [
+   "None. No .lean file was edited in this step; Becoming.lean's import block and module-list docstring are the only .lean lines touched: lines 435-437 (three LockedReserve imports), 458-459 (LaxChain imports), 462 (OpenLaxComposition import), the two lock bullets after the DrawnShaping bullet (~2830-2843), the LaxChain/LaxChainWitness bullets after MultiScaleViability (~5481-5482), the PolyComposition clause and OpenLaxComposition bullet (~5484-5485), and the SpineLockedReserve bullet after AlignmentSpine (~5496) — registration of the six new modules and the coupled lane's reworded clause."
+  ],
+  "notes": "Registration and the owed non-Lean edits are in place for the six core modules, and the one scratch build exited 0 with every axiom report empty. Nothing is committed. The core run, proof_uses.py, the render, the gate and every suite were not run, as instructed.\n\nFacts for the coordinator:\n(1) test_core_kernel_i_rule9.py also pinned `len(core.CORE) == 453`, which none of the notes listed. I changed it to 459, or that suite would fail once the modules are in CORE.\n(2) The note 'coupledPair -> coupledPair_le/Network.pooled_le' is ambiguous. I added `coupledPair_le -> Network.pooled_le`, following the cyclic brief, which says not to pin an edge whose caller is the definition `coupledPair`.\n(3) I added the brief's cyclic pairs `Network.pooled_le -> OrderedScale.sum_paired_le`, `weighted_cyclic_pair_dissipative_invariant -> cyclic_pair_dissipative_invariant` and `cyclic_pair_nonvacuous_witness -> Network.neutral_of_links`. Part D is present in Kernel/DissipativeOpen.lean:569.\n(4) The absence list has nine names: the five deleted declarations plus the four `.mk` constructors that the twin brief's loop also named.\n(5) The Lean headers of Becoming/LaxChain.lean and Becoming/LaxChainWitness.lean end with 'AI-written, 29 November 2026.'. OpenLaxComposition and the three LockedReserve files do not. I left the Lean files unedited.\n(6) The README rows and root bullets the notes supplied for the coupled and tower lanes began with 'AI-written;'. I dropped that from the new rows and bullets, per the step. The existing PolyComposition row and bullet keep their 'AI-written;'.\n(7) The scratch build did not compile the root Becoming.lean. The new import lines are checked only by module_index/closure in Python."
+ },
+ "periphery": {
+  "done": [
+   {
+    "file": "/Users/ren/theories/.claude/worktrees/full-review-20261129/experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean",
+    "change": "Compiles, with no errors or warnings, after a one-line fix in the proof body of the new lemma mem_winningBelief_iff_gfp (:1840). I used fallback 7 of BRIEF-gfp-certificate.md section 5. The rewired winningBelief_iff_predicateIteration elaborates as written, as a call of Becoming.Iteration.iter_iff_gfp, without the explicit (Φ := …) (V₀ := …) of fallback 8. Axiom report: mem_winningBelief_iff_gfp, winningBelief_iff_predicateIteration and winningBelief_iff_predicateIteration_fintype each depend on [propext, Classical.choice, Quot.sound]. The last two are the same as in HEAD's receipt. All 117 declarations of the module are inside the standard three. The #check signatures of both theorems are as stated in the source."
+   },
+   {
+    "file": "/Users/ren/theories/.claude/worktrees/full-review-20261129/experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean",
+    "change": "Compiles as installed, with no errors or warnings and no edits. Part B is in place: realScale, realScale_rightCancellative, realScale_interchange, realWeight, realScale_sum_list, realScale_sum_univ (via Finset.sum_map_toList), RelDissipative.toKernel and CyclicNetwork.toKernel. Five laws are rewired as kernel calls: storage_step_le_of_nonpos_supply, storage_nonincreasing_of_nonpos_supply, storage_trace_le_of_nonpos_supply, totalStorage_step_dissipative (Network.pooled_le under realScale_interchange, then rw [← realScale_sum_univ] ×4 and linarith) and totalStorage_step_le (through toRelDissipative). The simp line at :623 names Becoming.Kernel.Enriched.iterMap. Axioms: every new and rewired declaration, and gainLoopState_two_mul, depends on [propext, Classical.choice, Quot.sound]. Across all 69 declarations the reports are 66 with the standard three, 1 with [propext, Quot.sound] (CyclicNetwork) and 2 with none (pairToBool, pairToBoolFun). No sorry, native_decide or axiom was added."
+   }
+  ],
+  "not_done": [
+   {
+    "item": "Package checkers check_operational_space.py and check_constructive_synthesis.py",
+    "why": "Not run. module_checker.run_module_check requires a passed receipt for every inherited module's current bytes, and the changed core modules have none until the joint core run. A lighter route gave a real elaboration with the same Lean binary and Mathlib revision (described in notes), so no receipts or retained runs were written."
+   },
+   {
+    "item": "Root umbrella modules ConstructiveSynthesis and OperationalSpace (root files)",
+    "why": "Not built. They were not among the named targets. OperationalSpace.PeriodicTable, which imports all of OperationalSpace's submodules, was built."
+   },
+   {
+    "item": "test_operational_space_tampers.py / test_constructive_synthesis_tampers.py edits and runs",
+    "why": "Outside this step. git status shows both files modified in the worktree. I did not edit them."
+   }
+  ],
+  "runs": [
+   {
+    "command": "periph_build.py pb ConstructiveSynthesis.PartialObsSynthesis",
+    "result": "rc=1: PartialObsSynthesis.lean:1840:50 error: Tactic `rewrite` failed: Did not find an occurrence of the pattern safetyOp ?G (WinningBelief ?G) in the target expression (fun W U => U ∈ safetyOp G W) (WinningBelief G) U. This was the only error.",
+    "log": "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/lean-joins/log-periphery-1.txt"
+   },
+   {
+    "command": "periph_build.py pb ConstructiveSynthesis.PartialObsSynthesis (after fix) + axiom driver",
+    "result": "rc=0, no output from the module. The driver used wrong namespace names and failed. Rerun as log 3.",
+    "log": "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/lean-joins/log-periphery-2.txt"
+   },
+   {
+    "command": "periph_build.py + #print axioms of all 117 PartialObsSynthesis declarations (from module_checker.strict_scan) + #check of the two theorems",
+    "result": "rc=0, no errors or warnings. Reports: 40 with [propext, Classical.choice, Quot.sound], 10 with [propext], 6 with [propext, Quot.sound], 1 with [Classical.choice], the rest with none. The new and rewired declarations have the standard three.",
+    "log": "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/lean-joins/log-periphery-3.txt"
+   },
+   {
+    "command": "periph_build.py pb OperationalSpace.WillemsDissipative",
+    "result": "rc=0, no errors or warnings, 5.8 s",
+    "log": "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/lean-joins/log-periphery-4.txt"
+   },
+   {
+    "command": "periph_build.py + #print axioms of all 69 WillemsDissipative declarations",
+    "result": "rc=0. 66 with the standard three, 1 with [propext, Quot.sound], 2 with none.",
+    "log": "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/lean-joins/log-periphery-5.txt"
+   },
+   {
+    "command": "periph_build.py pb OperationalSpace.Base",
+    "result": "rc=0, no errors or warnings",
+    "log": "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/lean-joins/log-periphery-6.txt"
+   },
+   {
+    "command": "periph_build.py pb GenerativeViability.CognitiveFlow",
+    "result": "rc=0, 0 warnings or errors. This needed 16 unchanged core modules outside the 264-module scratch build, among them GuardHorizon, OpenedCorrection and OpenEndedComposition, compiled from this worktree's sources into a scratchpad overlay. All had rc=0.",
+    "log": "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/lean-joins/log-periphery-7.txt"
+   },
+   {
+    "command": "periph_build.py pb OpenOntology.Core",
+    "result": "rc=0, 0 warnings or errors (ScaleIrreducibility.Core, then OpenOntology.Core)",
+    "log": "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/lean-joins/log-periphery-8.txt"
+   },
+   {
+    "command": "periph_build.py pb ConcernEmergence.CompositionalOpen",
+    "result": "rc=0, 0 warnings or errors (13.5 s). Three more core modules were compiled for its closure, all rc=0.",
+    "log": "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/lean-joins/log-periphery-9.txt"
+   },
+   {
+    "command": "periph_build.py pb GenerativeViability.CognitiveBridges ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture UniversalKernel.UniversalLaws UniversalKernel.Base OperationalSpace.PeriodicTable",
+    "result": "rc=1, a host-environment failure. CognitiveBridges, ReflectiveCaptureAndOpenFuture, UniversalKernel.Base, UniversalKernel.UniversalLaws, Classicality, ClassicalL2 and their whole closures all had rc=0. The build stopped at OperationalSpace.PureMarginalFactorization (a file this step does not change): object file '/Users/ren/repos/生生不息/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Rank.olean' of module Mathlib.LinearAlgebra.Matrix.Rank does not exist. The worktree has no lean/.lake, so mathlib_path falls back to ~/repos/生生不息, whose Mathlib build lacks that olean. PetzRecovery printed two existing 'Try this:' info lines.",
+    "log": "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/lean-joins/log-periphery-10.txt"
+   },
+   {
+    "command": "SYSTEMS_MATHLIB_PROJECT=<main checkout lean dir> periph_build.py pb OperationalSpace.PeriodicTable",
+    "result": "rc=0, 0 warnings or errors (PureMarginalFactorization, QuantumL3, PeriodicTable). It used the main checkout's Mathlib at the same pinned revision ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa.",
+    "log": "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/lean-joins/log-periphery-11.txt"
+   }
+  ],
+  "lean_changes": [
+   "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean:1840, proof body of the new lemma mem_winningBelief_iff_gfp. `fun U (hU : U ∈ WinningBelief G) => by rwa [← winningBelief_unfold]` became `fun U (hU : U ∈ WinningBelief G) => (winningBelief_unfold G).subset hU`. The rewrite could not find safetyOp ?G (WinningBelief ?G) in the beta-unreduced goal `(fun W U => U ∈ safetyOp G W) (WinningBelief G) U`. This is fallback 7 of BRIEF-gfp-certificate.md section 5. No statement, other declaration or other file was changed."
+  ],
+  "notes": "Both files elaborate. One line changed (PartialObsSynthesis.lean:1840). No theorem fell back to its original proof. WillemsDissipative compiled as installed, with no edits.\n\nRoute: a scratchpad driver, /private/tmp/claude-501/-Users-ren--claude-spares-spare-oZAkYO/9324d2c0-b693-49df-b4a8-c918189bacc1/scratchpad/periph_build.py. It runs one Lean process at a time with the checker's own binary (/Users/ren/.elan/toolchains/leanprover--lean4---v4.30.0-rc2/bin/lean) and module_checker.mathlib_path() (pinned revision ea11ccc0…). It uses the same module index and closure as the package checkers, with their PACKAGE_ROOTS registered the same way, and the checker's `lean -o <Mod>.olean <Mod>.lean` command from a work directory. Core oleans come from the combined scratch build /Users/ren/.cache/becoming-lean/scratch/empty-tree-fb52a8516c3a1759. I checked that its Frame, Viability, Significance, PredicateIteration, CommonResponse, Kernel/{Enriched,DissipativeOpen,Modal}, Stock and Diagonal sources are byte-identical to the worktree's. That build was symlinked into a scratchpad overlay (scratchpad/core) and not modified. 19 unchanged core modules outside that build's closure were compiled from this worktree's sources into the overlay; all had rc=0, and GuardHorizon was read only. Periphery oleans went to scratchpad/pb. The driver ran neither the strict_scan or market-word gates nor a receipt write: no receipt, retained run or file outside the two .lean files and tmp/lean-joins/log-periphery-*.txt was written. Load averages were 10–14 during the runs. The full suites, package checkers and core run were deliberately not run.\n\nDownstream status, all built against the changed core and the two changed files:\n- OperationalSpace.Base: passes (realOrderedScale at the abbrev Viability.OrderedScale).\n- OpenOntology.Core: passes (kernel_step_iff callers).\n- GenerativeViability.CognitiveFlow: passes (kernel_step_iff callers).\n- ConcernEmergence.CompositionalOpen: passes, including near :227 (it imports the new WillemsDissipative).\n- Also passing, from the kernel lane's downstream list: GenerativeViability.CognitiveBridges, ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture, UniversalKernel.Base, UniversalKernel.UniversalLaws and OperationalSpace.PeriodicTable.\n\nOne host-environment fact: this worktree has no lean/.lake, so mathlib_path() falls back to ~/repos/生生不息. That Mathlib build lacks Mathlib/LinearAlgebra/Matrix/Rank.olean, which OperationalSpace.PureMarginalFactorization imports. The PeriodicTable chain passed only with SYSTEMS_MATHLIB_PROJECT set to the main checkout's lean directory (same revision). A package checker run from this worktree without that variable would likely fail at PureMarginalFactorization for the same reason.\n\ngit status also shows test_operational_space_tampers.py and test_constructive_synthesis_tampers.py modified in the worktree; I did not touch them."
+ }
+}

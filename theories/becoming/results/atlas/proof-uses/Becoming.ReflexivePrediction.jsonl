@@ -8,7 +8,7 @@
 {"name": "Becoming.ReflexivePrediction.ThresholdResponse.within", "uses": []}
 {"name": "Becoming.ReflexivePrediction.again_or_risen", "uses": ["Becoming.ReflexivePrediction.rises"]}
 {"name": "Becoming.ReflexivePrediction.below_right", "uses": []}
-{"name": "Becoming.ReflexivePrediction.bottom_rests", "uses": ["Becoming.ReflexivePrediction.again_or_risen", "Becoming.ReflexivePrediction.below_right", "Becoming.ReflexivePrediction.on_chain", "Becoming.ReflexivePrediction.stays_from"]}
+{"name": "Becoming.ReflexivePrediction.bottom_rests", "uses": ["Becoming.Kernel.Enriched.BoundedRankChain.stabilizes", "Becoming.ReflexivePrediction.below_right", "Becoming.ReflexivePrediction.on_chain", "Becoming.ReflexivePrediction.rises", "Becoming.ReflexivePrediction.stays_from"]}
 {"name": "Becoming.ReflexivePrediction.no_predictor_right", "uses": []}
 {"name": "Becoming.ReflexivePrediction.none_right_of_moves", "uses": []}
 {"name": "Becoming.ReflexivePrediction.on_chain", "uses": []}

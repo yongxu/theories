@@ -437,9 +437,14 @@ theorem index_unbounded (late : ∀ T, ∃ t, T ≤ t ∧ MissesAt (byEliminatio
 of `o`, the extrapolation by elimination does not miss at arbitrarily late steps. -/
 theorem misses_not_recurring {j : Nat} (holds : Accords (H j) o) :
     ¬ ∀ T, ∃ t, T ≤ t ∧ MissesAt (byElimination H) o t :=
-  fun late =>
-    let ⟨T, reached⟩ := index_unbounded late (j + 1)
-    Nat.not_succ_le_self j (Nat.le_trans reached (index_le_of_accords holds T))
+  Amounts.rests (M := Amounts.whole) (s := fun t => j - index H o t) (ε := 1)
+    (P := MissesAt (byElimination H) o) (T := 0) (m := (j - index H o 0) + 1)
+    (fun t _ => Naturals.sub_antitone j (index_le_succ t))
+    (fun t _ refuted => Naturals.le_sub_of_add_le (Nat.le_of_eq
+      ((Nat.add_left_comm (index H o t) (j - index H o (t + 1)) 1).trans
+        ((congrArg (fun n => (j - index H o (t + 1)) + n) (index_missed refuted).symm).trans
+          (Naturals.sub_add_cancel (index_le_of_accords holds (t + 1)))))))
+    (Amounts.whole_within (j - index H o 0))
 
 /-- **The extrapolation is through the prefix.** On two courses with the same prefix before
 `t`, the current candidate and the proposed value at `t` are the same. -/
@@ -1048,9 +1053,7 @@ alternatives the map `r` lumps together exactly where it is read off the map: th
 of some alternative the map gives that entry. -/
 theorem through_iff_reads {r : K → V} {p : K → Prop} :
     Training.Through (fun i i' => r i = r i') p ↔ ∃ q : V → Prop, ∀ i, p i ↔ q (r i) :=
-  ⟨fun through => ⟨fun v => ∃ j, r j = v ∧ p j, fun i =>
-      ⟨fun holds => ⟨i, rfl, holds⟩, fun ⟨j, tie, holds⟩ => (through j i tie).mp holds⟩⟩,
-   fun ⟨q, reads⟩ i i' tie => (reads i).trans ((iff_of_eq (congrArg q tie)).trans (reads i').symm)⟩
+  (Becoming.Kernel.Modal.reads_off_iff_fibers r p).symm
 
 /-- **Some selection through a map selects what matters exactly where the map reads it.** A
 selection through `r` selecting exactly the alternatives satisfying `p` exists exactly where `p`

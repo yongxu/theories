@@ -8,18 +8,19 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F06",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-29T11:59:44+00:00",
   "statement": {
     "en": "For a law driven by admissible disturbances, given one, no history from a start leaves the guard exactly when some set containing the start lies within the guard and is closed under every admissible disturbance; in the market the safe rectangle is such a set under a valid protection certificate.",
     "zh": "对由可容许扰动驱动的律（给定一个可容许扰动），从某起点出发的历史都不离开守卫，恰当有包含该起点、在守卫之内、对每个可容许扰动封闭的集合；在市场模型中，有效保护证书之下的安全矩形就是这样的集合。"
   },
   "laws": [
     {
-      "en": "For every process and guard, the invariance kernel holds the configurations from which no course leaves the guard, and a certificate is a set within the guard that every step keeps. A configuration is in the kernel exactly when some certificate contains it; the kernel is itself a certificate and contains every other; and a configuration is in it exactly when it is within the guard and every successor is in it.",
-      "zh": "对每个过程与守卫：不变核含没有进程从其离开守卫的构型；证书是守卫之内、每一步都保持的集合。构型在核中，恰当某个证书含有它；核本身是证书，且包含其他每个证书；构型在核中，恰当它在守卫之内且每个后继都在核中。",
+      "en": "For every process and guard, the invariance kernel holds the configurations from which no course leaves the guard; a certificate is a set within the guard that every step keeps. The kernel is a certificate containing every other, so a configuration is in it exactly when some certificate contains it; it is the greatest fixed point of the guarded step: in it exactly when within the guard with every successor in it.",
+      "zh": "对每个过程与守卫：不变核含没有进程从其离开守卫的构型；证书是守卫之内、每一步都保持的集合。核本身是证书且包含其他每个证书，故构型在核中，恰当某个证书含有它；核又是受守卫之步的最大不动点，其方程为：构型在核中，恰当它在守卫之内且每个后继都在核中。",
       "declarations": [
         "Becoming.Viability.Kernel",
         "Becoming.Viability.Certificate",
+        "Becoming.Viability.kernel_iff_gfp",
         "Becoming.Viability.kernel_iff_certificate",
         "Becoming.Viability.kernel_largest",
         "Becoming.Viability.kernel_step_iff"
@@ -135,8 +136,8 @@
     "decidability"
   ],
   "validation_scope": {
-    "en": "Machine-checked with Lean 4.29.1. The core module Becoming.Viability by the consolidated checker (receipts under becoming-checks/), every declaration with an empty axiom report; the periphery MarketInstances by its instance checker (market-instances-checks/) and MarketGenerativity by the finite-transition check (transition-verification.json), reporting only propext, Quot.sound and Classical.choice. The claim comes from the original 39 results; the transition check rebuilt and audited its source without counting it as new.",
-    "zh": "Lean 4.29.1 实查。核心模块 Becoming.Viability 由合并检查器检查（becoming-checks/），公理报告皆空；外围 MarketInstances 由实例检查器（market-instances-checks/）、MarketGenerativity 由有限转变检查（transition-verification.json）检查，只报告 propext、Quot.sound 与 Classical.choice。主张来自原 39 项结果；转变检查重编并审计源码，不计为新结果。"
+    "en": "Machine-checked with Lean. The core module Becoming.Viability by the consolidated checker (core receipt 20261129T114252.395821Z, Lean 4.30.0-rc2), every declaration with an empty axiom report; the periphery MarketInstances by its instance checker (market-instances-checks/) and MarketGenerativity by the finite-transition check (transition-verification.json), reporting only propext, Quot.sound and Classical.choice. The claim comes from the original 39 results; the transition check rebuilt and audited its source without counting it as new.",
+    "zh": "Lean 实查。核心模块 Becoming.Viability 由合并检查器检查（回执 20261129T114252.395821Z），公理报告皆空；外围 MarketInstances 由实例检查器（market-instances-checks/）、MarketGenerativity 由有限转变检查（transition-verification.json）检查，只报告 propext、Quot.sound 与 Classical.choice。主张来自原 39 项结果；转变检查重编审计源码，不计新结果。"
   },
   "next_delta": {
     "en": "Identify actual market parameters and bounds that satisfy the protection certificate, with an actual state in the safe rectangle, or establish the law at another scope, such as entry from unsafe states or the market's whole kernel.",
@@ -197,10 +198,11 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean",
       "role": "proof",
-      "sha256": "3d7669843733db6c8a1583bc57d39426a16c1e3ee67b6fcc67968f7d8da560a9",
+      "sha256": "f1cdc5aa558aeced700236d159cceb99a1298630f9228bdbc746e25848ea7fe3",
       "declarations": [
         "Becoming.Viability.Kernel",
         "Becoming.Viability.Certificate",
+        "Becoming.Viability.kernel_iff_gfp",
         "Becoming.Viability.kernel_iff_certificate",
         "Becoming.Viability.kernel_largest",
         "Becoming.Viability.kernel_step_iff",
@@ -234,7 +236,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
       "declarations": []
     },
     {
@@ -313,6 +315,10 @@
     },
     {
       "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
+    },
+    {
+      "en": "29 November 2026: law 1 adds that the invariance kernel is the kernel's greatest fixed point of the guarded step (Viability.kernel_iff_gfp, Kernel.Modal.gfp_step_viability with its sides exchanged); kernel_step_iff keeps its statement and is now Kernel.Modal.gfp_fixed at the guarded step read through kernel_iff_gfp, its own trace recursion removed. kernel_iff_certificate is still proved through the grammar's closure lemmas, beside kernel_iff_gfp, so the certificate fact is proved twice. Viability.lean and the core receipt bound to core run 20261129T114252.395821Z; the validation scope names that run.",
+      "zh": "2026年11月29日：第一条律增述：不变核即内核中受守卫之步的最大不动点（Viability.kernel_iff_gfp，即 Kernel.Modal.gfp_step_viability 两边对调）；kernel_step_iff 陈述不变，现为受守卫之步上的 Kernel.Modal.gfp_fixed 经 kernel_iff_gfp 读出，其自有的轨迹递归已删。kernel_iff_certificate 仍经语法的闭包引理证出，与 kernel_iff_gfp 并存，故证书之事实证了两次。Viability.lean 与核心回执绑定于核心运行 20261129T114252.395821Z；检验范围写明此运行。"
     }
   ],
   "text_versions": [

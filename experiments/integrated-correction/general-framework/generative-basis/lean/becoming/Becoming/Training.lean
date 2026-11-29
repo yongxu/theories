@@ -1,5 +1,6 @@
 import Becoming.SelectionGap
 import Becoming.Exclusion
+import Becoming.Kernel.Enriched
 
 /-!
 # Training: what a selection over act laws installs
@@ -705,9 +706,29 @@ orbit stands then. -/
 theorem comes_to_rest {reward : Θ → Nat} {next : Θ → Θ} (improving : Improving reward next)
     {B : Nat} (bounded : ∀ θ, reward θ ≤ B) (θ : Θ) :
     next (Law.orbit next θ (B + 1)) = Law.orbit next θ (B + 1) :=
-  match rested_or_risen improving θ (B + 1) with
-  | .inl rests => rests
-  | .inr risen => absurd (Nat.le_trans risen (bounded _)) (Nat.not_succ_le_self B)
+  let chain : Kernel.Enriched.BoundedRankChain B :=
+    { rank := fun k => reward (Law.orbit next θ k)
+      mono := fun k => match improving (Law.orbit next θ k) with
+        | .inl same => Nat.le_of_eq (congrArg reward same.symm)
+        | .inr up => Nat.le_of_lt up
+      bound := fun k => bounded _ }
+  match chain.stabilizes with
+  | ⟨k, hkLe, hkEq⟩ =>
+    have restsAt : next (Law.orbit next θ k) = Law.orbit next θ k :=
+      match improving (Law.orbit next θ k) with
+      | .inl same => same
+      | .inr up => absurd hkEq (Nat.ne_of_lt up)
+    have stays : ∀ m, k ≤ m → Law.orbit next θ m = Law.orbit next θ k := by
+      intro m
+      induction m with
+      | zero => intro h; rw [Nat.eq_zero_of_le_zero h]
+      | succ m ih =>
+        intro h
+        cases Nat.eq_or_lt_of_le h with
+        | inl e => rw [e]
+        | inr lt => exact (congrArg next (ih (Nat.le_of_lt_succ lt))).trans restsAt
+    (congrArg next (stays (B + 1) (Nat.le_succ_of_le hkLe))).trans
+      (restsAt.trans (stays (B + 1) (Nat.le_succ_of_le hkLe)).symm)
 
 /-- **A difference in what the learner's act does is installed only where it reaches what couples
 into the reward's closure.** Let the rest's law read what has stood and through coupling, and,
