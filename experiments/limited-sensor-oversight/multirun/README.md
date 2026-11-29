@@ -1,6 +1,6 @@
 # One thermal inspection per block
 
-AI-written, 29 November 2026.
+29 November 2026. [Project credit](../../../README.md)
 
 A monitor on the TCLab apparatus got one inspection per 30-cycle block. We asked whether the current heater command helped it dispatch when the active heater's temperature would change by at least 2 °C over the next 15 logged cycles. **The prespecified improvement was defeated on both held-out recordings.** The fresh-command monitor and a ten-cycle temperature trend each used 7 of 18 dispatches on qualifying changes in the first run and 6 of 18 in the second. Those were all the blocks that offered a qualifying dispatch under the sampling schedule.
 

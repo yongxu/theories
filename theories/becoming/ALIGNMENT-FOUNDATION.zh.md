@@ -67,6 +67,8 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -m guarded_alignment audit-demo all --json
 
 在一条实测加热器轨迹上，根据预测余量选择测温时机，多报了四次警。固定在每段中点测温误报 67 次，按余量测温误报 71 次。两种做法都只读了 19 次传感器，也都检出了全部 106 个阳性预测目标。[加热器试验与复算](../../experiments/limited-sensor-oversight/README.md)
 
+在另两次实测运行中，每次都限查 18 次。只看最近十个周期的温度趋势，就能在第一次找出全部七个符合条件的时段，在第二次找出全部六个。加入当前加热指令取得了相同结果；在这两条记录上，仅看温度趋势已经足够。[两次实测比较](../../experiments/limited-sensor-oversight/multirun/README.md)
+
 ### A. 合成神经对齐压力实验室（B1–B5，20 种子，纯标准库 CPU）
 
 完整表格与命令见 [`experiments/neural-alignment-stress-lab/RESULTS.md`](../../experiments/neural-alignment-stress-lab/RESULTS.md)（`B1–B4` 用时 `24.729s`，`B5` 约 `36s`）。

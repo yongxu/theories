@@ -68,6 +68,8 @@ Empirical tests and local stress suites test where real learners and data break 
 
 On a physical heater trace, choosing when to measure from a forecast margin produced four extra false alarms. A fixed midpoint reading gave 67 false alarms against 71 with the margin rule. Both rules caught all 106 positive forecasts with the same 19 sensor reads. The replay covered one recorded trajectory. [Heater study and reproduction](../../experiments/limited-sensor-oversight/README.md)
 
+Across two further physical runs, a ten-cycle temperature trend found all seven qualifying inspection blocks in one run and all six in the other, with 18 inspections per run. Adding the current heater command tied the trend. Keeping the trend alone was sufficient on these recordings. [Two-run comparison](../../experiments/limited-sensor-oversight/multirun/README.md)
+
 ### A. Synthetic Neural Alignment Stress Lab (`B1–B5`, 20 seeds, pure-stdlib CPU)
 
 Full tables and commands: [`experiments/neural-alignment-stress-lab/RESULTS.md`](../../experiments/neural-alignment-stress-lab/RESULTS.md) (`24.729s` for `B1–B4`, `~36s` for `B5`).

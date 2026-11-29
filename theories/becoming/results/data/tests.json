@@ -962,6 +962,18 @@
       "quote": "The preregistered timely comparison passed.",
       "quote_path": "experiments/real-pipeline-audit/learned-receiver/RESULTS.md",
       "gloss": "Across 96 timely paired workloads, correctly addressed receipts served 168 of 192 client commitments, shuffled receipts 143, and the unchanged or late dispatcher 160. The first two arms each made 96 queries and 72 sends. False vetoes were 0 and 22 respectively (25 paired wins, 71 ties, 0 losses on service, one-sided p = 2⁻²⁵). With partial publication the gain over unchanged was three wins in 96 (p = 0.125). All six arms tied when all receipts were withheld. The tuned threshold and direct deficit rule each matched the correctly addressed policy on all 288 workloads. The local SQLite commit fixed the order of decisions. Elapsed microseconds were specific to these runs."
+    },
+    {
+      "id": "LSO-TCLAB-2",
+      "name": "One thermal inspection per block across two physical control runs",
+      "thesis": "",
+      "folder": "experiments/limited-sensor-oversight/multirun/PROTOCOL.md",
+      "frozen": "2026-11-29",
+      "run": "2026-11-29",
+      "outcome": "failed",
+      "quote": "The prespecified improvement was defeated on both held-out recordings.",
+      "quote_path": "experiments/limited-sensor-oversight/multirun/README.md",
+      "gloss": "Each rule spent 18 inspections per run. Current-command and ten-cycle temperature-trend rules both caught all seven qualifying blocks in one recording and all six in the other. Delaying the command by ten cycles caught six and five. The study retained the defeat against the strongest simple rule. The two recorded executions shared a setpoint schedule and one active heater."
     }
   ]
 }

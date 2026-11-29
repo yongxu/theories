@@ -4,7 +4,7 @@
 
 从[自己熟悉的领域](#请审什么)选一条来看。定理用到的前提，正文有没有遗漏？回到古文的上下文，这样读还讲得通吗？两种解释都说得通时，怎样的观察能分出高下？每份材料都列出可供核对的原文、证明或观测。只答一条也欢迎。
 
-**试用一个新案例。** 读完[中文一页](../ONE-PAGE.zh.md)，选一个不熟悉的情境。写下你会怎样决定、依据什么信息、什么实际观察会让你改变决定。这里有两道英文练习：[两张裁切台](../../../experiments/wenli-reading-transfer/PUBLIC-MAP-TRANSFER.md)和[修车合作社](../../../experiments/wenli-reading-transfer/REPAIR-COOP-TRANSFER.md)。也欢迎用自己领域里的案例作答。先保存第一次作答，再用[裁切台评分说明](../../../experiments/wenli-reading-transfer/PUBLIC-MAP-TRANSFER-KEY.md)或[修车合作社评分说明](../../../experiments/wenli-reading-transfer/REPAIR-COOP-TRANSFER-KEY.md)（均为英文）核对自己的推理。
+**试用一个新案例。** 读完[中文一页](../ONE-PAGE.zh.md)，选一个不熟悉的情境。写下你会怎样决定、依据什么信息、什么实际观察会让你改变决定。可以试试[修车合作社（中文）](../../../experiments/wenli-reading-transfer/REPAIR-COOP-TRANSFER.zh.md)，或[两张裁切台（英文）](../../../experiments/wenli-reading-transfer/PUBLIC-MAP-TRANSFER.md)。也欢迎用自己领域里的案例作答。先保存第一次作答，再用[修车合作社评分说明（中文）](../../../experiments/wenli-reading-transfer/REPAIR-COOP-TRANSFER-KEY.zh.md)或[裁切台评分说明（英文）](../../../experiments/wenli-reading-transfer/PUBLIC-MAP-TRANSFER-KEY.md)核对自己的推理。
 
 ## 这是什么理论
 
