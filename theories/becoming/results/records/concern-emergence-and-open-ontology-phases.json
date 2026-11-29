@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T14:01:00+00:00",
+  "reviewed_at_utc": "2026-11-29T19:17:16+00:00",
   "statement": {
     "en": "Handoffs between supplied concern stages keep each concerned entity concerned and its source floor met. In a two-type replicator a prestated wide-concern type gains share exactly when a supplied payoff inequality holds. W3 carries three harm blocks through a stochastic step and a quantum readout."
   },
@@ -96,13 +96,13 @@
       ]
     },
     {
-      "en": "PeriodicTable instantiates W3's 3-block L1-to-L2 harm-condensation bridge, separates the mutually coupled 8-field zero-free-parameter L1 <-> L2 <-> L3 CoupledThreeLayerCoreLaw (on the 2-block eqLeft toggle) cleanly from the companion regime-specific ConcernPhaseRegimeBundleLaw, proves the 4-dimension evaluative firewalls, and synthesizes the cross-layer Periodic Table.",
+      "en": "PeriodicTable instantiates W3's 3-block L1-to-L2 harm-condensation bridge, separates the mutually coupled 8-field zero-free-parameter L1 <-> L2 <-> L3 NonConstantCondensesAcrossThreeLayers (on the 2-block eqLeft toggle) cleanly from the companion regime-specific ConcernPhaseRegimeCells, proves the 4-dimension evaluative firewalls, and synthesizes the cross-layer Periodic Table.",
       "declarations": [
         "ConcernEmergence.PeriodicTable.w3_l1_to_l2_harm_condensation_instantiation",
         "ConcernEmergence.PeriodicTable.w3Closed_exact_commutation_and_lumpable",
         "ConcernEmergence.PeriodicTable.w2Toggle_l3_edgeLaw_matches_lazy_condensation",
-        "ConcernEmergence.PeriodicTable.coupledThreeLayerCoreLaw_inhabited",
-        "ConcernEmergence.PeriodicTable.concernPhaseRegimeBundleLaw_inhabited",
+        "ConcernEmergence.PeriodicTable.nonConstantCondensesAcrossThreeLayers_canonical",
+        "ConcernEmergence.PeriodicTable.concernPhaseRegimeCells_canonical",
         "ConcernEmergence.PeriodicTable.concernEmergence_three_layer_combined_firewall",
         "ConcernEmergence.PeriodicTable.concernEmergence_multi_dim_firewall",
         "ConcernEmergence.PeriodicTable.concernEmergence_coupled_firewall_of_independent",
@@ -187,7 +187,7 @@
       "en": "L1 harm-aware Moore refinement (harmBehavRefineEq) and 3-block MacroBlock quotients require no Quot.sound or Mathlib imports."
     },
     {
-      "en": "CoupledThreeLayerCoreLaw carries zero uncoupled free side-parameters (l3DisturbScale lives in ConcernPhaseRegimeBundleLaw); l2Cond.lamMacro < 1 is an upper-bound contraction certificate."
+      "en": "NonConstantCondensesAcrossThreeLayers carries zero uncoupled free side-parameters (l3DisturbScale lives in ConcernPhaseRegimeCells); l2Cond.lamMacro < 1 is an upper-bound contraction certificate."
     }
   ],
   "does_not_show": [
@@ -209,7 +209,7 @@
     },
     {
       "kind": "scope",
-      "en": "Does not conflate companion regime models (ConcernPhaseRegimeBundleLaw, widening, coalition specs) with one shared Markov chain, nor claim delta = 1/8 holds outside 1/2-contractive paramLeakyHarmKernel at tolerance 1/4."
+      "en": "Does not conflate companion regime models (ConcernPhaseRegimeCells, widening, coalition specs) with one shared Markov chain, nor claim delta = 1/8 holds outside 1/2-contractive paramLeakyHarmKernel at tolerance 1/4."
     },
     {
       "kind": "scope",
@@ -481,8 +481,8 @@
         "ConcernEmergence.PeriodicTable.w3_l1_to_l2_harm_condensation_instantiation",
         "ConcernEmergence.PeriodicTable.w3Closed_exact_commutation_and_lumpable",
         "ConcernEmergence.PeriodicTable.w2Toggle_l3_edgeLaw_matches_lazy_condensation",
-        "ConcernEmergence.PeriodicTable.coupledThreeLayerCoreLaw_inhabited",
-        "ConcernEmergence.PeriodicTable.concernPhaseRegimeBundleLaw_inhabited",
+        "ConcernEmergence.PeriodicTable.nonConstantCondensesAcrossThreeLayers_canonical",
+        "ConcernEmergence.PeriodicTable.concernPhaseRegimeCells_canonical",
         "ConcernEmergence.PeriodicTable.concernEmergence_three_layer_combined_firewall",
         "ConcernEmergence.PeriodicTable.concernEmergence_multi_dim_firewall",
         "ConcernEmergence.PeriodicTable.concernEmergence_coupled_firewall_of_independent",
@@ -602,6 +602,9 @@
     },
     {
       "en": "30 November 2026. Validation scope brought to the receipt of the second round of row KJ (one theorem, a tuple of upstream results with no caller, was removed in the renames, so 178 theorems, 389 declarations, 71 L1 theorems and 34 proof-body joins), and the lab is no longer called held-out: its freeze file landed with its results."
+    },
+    {
+      "en": "30 November 2026 (train TR-30N, row NP): the declarations renamed by row NP at what they state, statements and proofs unchanged, are named here by their new names: `ConcernPhaseRegimeBundleLaw` → `ConcernPhaseRegimeCells`, `CoupledThreeLayerCoreLaw` → `NonConstantCondensesAcrossThreeLayers`, `concernPhaseRegimeBundleLaw_inhabited` → `concernPhaseRegimeCells_canonical`, `coupledThreeLayerCoreLaw_inhabited` → `nonConstantCondensesAcrossThreeLayers_canonical`. AI-written."
     }
   ]
 }

@@ -36659,7 +36659,7 @@
       "GenerativeViability.cf2_precision_agility_tradeoff_l2"
     ],
     "holds_in": [
-      "GenerativeViability.genuineCognitiveFlowLaw_inhabited"
+      "GenerativeViability.holdKeepsFloorSteerFalls_witness"
     ],
     "fails_in": [
       "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
@@ -36688,7 +36688,7 @@
       "GenerativeViability.love_field_cross_layer_periodic_table"
     ],
     "holds_in": [
-      "GenerativeViability.genuineLoveFieldLaw_inhabited"
+      "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
     ],
     "fails_in": [
       "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
@@ -36723,8 +36723,8 @@
       "OpenOntology.PeriodicTable.open_ontology_periodic_table"
     ],
     "holds_in": [
-      "OpenOntology.genuineOpenOntologyLaw_inhabited",
-      "OpenOntology.PeriodicTable.threeLayerOpenOntologyLaw_inhabited"
+      "OpenOntology.openKeptNonSealingObsGrow_towerStep",
+      "OpenOntology.PeriodicTable.openOntologyCondensesAcrossThreeLayers_canonical"
     ],
     "fails_in": [
       "OpenOntology.unanchored_extension_wireheads_floor",
@@ -36761,8 +36761,8 @@
     ],
     "holds_in": [
       "ConcernEmergence.concernKeptNonSealingEntitiesGrow_towerStep",
-      "ConcernEmergence.PeriodicTable.coupledThreeLayerCoreLaw_inhabited",
-      "ConcernEmergence.PeriodicTable.concernPhaseRegimeBundleLaw_inhabited"
+      "ConcernEmergence.PeriodicTable.nonConstantCondensesAcrossThreeLayers_canonical",
+      "ConcernEmergence.PeriodicTable.concernPhaseRegimeCells_canonical"
     ],
     "fails_in": [
       "ConcernEmergence.unanchored_amnesia_abandons_dependent",

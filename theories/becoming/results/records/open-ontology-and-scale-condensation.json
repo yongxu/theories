@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T00:44:18+00:00",
+  "reviewed_at_utc": "2026-11-29T19:17:16+00:00",
   "statement": {
     "en": "Reserve-aware handoffs preserve source obligations as ontologies change. Finite refinement derives stable behavioral blocks, while fixed observational capacity misses a distinction on a sufficiently large reachable stage."
   },
@@ -36,8 +36,8 @@
         "OpenOntology.diagonal_guard_relevant_extension",
         "OpenOntology.diagonal_obs_extension_escapes_any_internal_probe",
         "OpenOntology.unitEpoch_recovers_openChain",
-        "OpenOntology.genuineOpenOntologyLaw_inhabited",
-        "OpenOntology.openTowerLaw_holds",
+        "OpenOntology.openKeptNonSealingObsGrow_towerStep",
+        "OpenOntology.openTowerKeptNoSummaryWithinB_holds",
         "OpenOntology.openOntology_evaluative_firewall"
       ]
     },
@@ -104,7 +104,7 @@
         "OpenOntology.PeriodicTable.w1_l1_to_l2_condensation_instantiation",
         "OpenOntology.PeriodicTable.w1_l3_edgeLaw_matches_w1_condensation",
         "OpenOntology.PeriodicTable.openOntology_l2_metricLaxSim_tube",
-        "OpenOntology.PeriodicTable.threeLayerOpenOntologyLaw_inhabited",
+        "OpenOntology.PeriodicTable.openOntologyCondensesAcrossThreeLayers_canonical",
         "OpenOntology.PeriodicTable.openOntology_three_layer_combined_firewall",
         "OpenOntology.PeriodicTable.openOntology_multi_dim_firewall",
         "OpenOntology.PeriodicTable.openOntology_coupled_firewall_of_independent",
@@ -299,8 +299,8 @@
         "OpenOntology.diagonal_guard_relevant_extension",
         "OpenOntology.diagonal_obs_extension_escapes_any_internal_probe",
         "OpenOntology.unitEpoch_recovers_openChain",
-        "OpenOntology.genuineOpenOntologyLaw_inhabited",
-        "OpenOntology.openTowerLaw_holds",
+        "OpenOntology.openKeptNonSealingObsGrow_towerStep",
+        "OpenOntology.openTowerKeptNoSummaryWithinB_holds",
         "OpenOntology.openOntology_evaluative_firewall"
       ],
       "sha256": "927c5bfc600ad1bfe85dfbac891e48de85446ffb53f32a495e481c8757f10cc4"
@@ -375,7 +375,7 @@
         "OpenOntology.PeriodicTable.w1_l1_to_l2_condensation_instantiation",
         "OpenOntology.PeriodicTable.w1_l3_edgeLaw_matches_w1_condensation",
         "OpenOntology.PeriodicTable.openOntology_l2_metricLaxSim_tube",
-        "OpenOntology.PeriodicTable.threeLayerOpenOntologyLaw_inhabited",
+        "OpenOntology.PeriodicTable.openOntologyCondensesAcrossThreeLayers_canonical",
         "OpenOntology.PeriodicTable.openOntology_three_layer_combined_firewall",
         "OpenOntology.PeriodicTable.openOntology_multi_dim_firewall",
         "OpenOntology.PeriodicTable.openOntology_coupled_firewall_of_independent",
@@ -455,6 +455,9 @@
     },
     {
       "en": "29 November 2026 (AI-written). Reconciled the finite refinement and exact-source switchover scope with the current package and source-bound receipt."
+    },
+    {
+      "en": "30 November 2026 (train TR-30N, row NP): the declarations renamed by row NP at what they state, statements and proofs unchanged, are named here by their new names: `genuineOpenOntologyLaw_inhabited` → `openKeptNonSealingObsGrow_towerStep`, `openTowerLaw_holds` → `openTowerKeptNoSummaryWithinB_holds`, `threeLayerOpenOntologyLaw_inhabited` → `openOntologyCondensesAcrossThreeLayers_canonical`. AI-written."
     }
   ]
 }

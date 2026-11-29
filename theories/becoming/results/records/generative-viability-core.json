@@ -7,13 +7,13 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-29T19:17:16+00:00",
   "statement": {
     "en": "Tier B #21 (GenerativeViability, Lean v4.30.0-rc2) proves the constructive Open Viability-Refinement law J(O; b) := V_O(b) + ifaceDraw(O) from a zero-axiom Init+Becoming Core (L1) into Mathlib continuous slack/FEP bridges (L2) and non-commutative Type I dynamic subalgebra boundaries (L3)."
   },
   "laws": [
     {
-      "en": "L1 Zero-Axiom Constructive Core (GenerativeViability.Core): partition refinement weakly shrinks fiber headroom (fiberHeadroom_mono_of_refines), pure-noise splitting strictly raises total burden when headroom is finite (noise_split_weakly_worsens_and_strict_of_fin), sweet-spot boundary optimality holds (boundary_sweet_spot_sandwich), greedy 1-bit splitting stalls on XOR while 2-bit joint refinement escapes (xor_greedy_single_probe_stalls), one-step reserve residual triggers split proposals (empirical_residual_triggers_split_proposal, closedLoop_equal_probe_residual_triggers_split), inductive pre-step safety certifies infinite-horizon viability (inductiveRenewSafe_gives_certificate), fiber-consistent sections commute with action selection (fibreConsistent_commutes_and_headroom), complementary witnesses reduce joint fiber draw while redundant ones add overhead (prodOnt_jointFiberGain_nonneg, redundant_witness_worsens_burden, complementary_xor_strict_gain_witness), OpenComponents compose into shared-reserve gates (openComponents_compose_preserves_kernel, openComponents_sharedPool_gate_bridge, postProposalHeadroomGate_preserves_floor, strictNonDrainGate_rejects_net_drain), and metaethical firewall holds (genuineGenViabilityLaw_inhabited, generative_viability_not_entails).",
+      "en": "L1 Zero-Axiom Constructive Core (GenerativeViability.Core): partition refinement weakly shrinks fiber headroom (fiberHeadroom_mono_of_refines), pure-noise splitting strictly raises total burden when headroom is finite (noise_split_weakly_worsens_and_strict_of_fin), sweet-spot boundary optimality holds (boundary_sweet_spot_sandwich), greedy 1-bit splitting stalls on XOR while 2-bit joint refinement escapes (xor_greedy_single_probe_stalls), one-step reserve residual triggers split proposals (empirical_residual_triggers_split_proposal, closedLoop_equal_probe_residual_triggers_split), inductive pre-step safety certifies infinite-horizon viability (inductiveRenewSafe_gives_certificate), fiber-consistent sections commute with action selection (fibreConsistent_commutes_and_headroom), complementary witnesses reduce joint fiber draw while redundant ones add overhead (prodOnt_jointFiberGain_nonneg, redundant_witness_worsens_burden, complementary_xor_strict_gain_witness), OpenComponents compose into shared-reserve gates (openComponents_compose_preserves_kernel, openComponents_sharedPool_gate_bridge, postProposalHeadroomGate_preserves_floor, strictNonDrainGate_rejects_net_drain), and metaethical firewall holds (closedLoopKeepsFloorAndSplits_phaseSys, generative_viability_not_entails).",
       "declarations": [
         "GenerativeViability.fiberHeadroom_mono_of_refines",
         "GenerativeViability.noise_split_weakly_worsens_and_strict_of_fin",
@@ -30,7 +30,7 @@
         "GenerativeViability.openComponents_sharedPool_gate_bridge",
         "GenerativeViability.postProposalHeadroomGate_preserves_floor",
         "GenerativeViability.strictNonDrainGate_rejects_net_drain",
-        "GenerativeViability.genuineGenViabilityLaw_inhabited",
+        "GenerativeViability.closedLoopKeepsFloorAndSplits_phaseSys",
         "GenerativeViability.generative_viability_not_entails",
         "GenerativeViability.universal_tension_split_opens_correction",
         "GenerativeViability.universal_residual_synthesis_opens_correction"
@@ -201,7 +201,7 @@
         "GenerativeViability.openComponents_sharedPool_gate_bridge",
         "GenerativeViability.postProposalHeadroomGate_preserves_floor",
         "GenerativeViability.strictNonDrainGate_rejects_net_drain",
-        "GenerativeViability.genuineGenViabilityLaw_inhabited",
+        "GenerativeViability.closedLoopKeepsFloorAndSplits_phaseSys",
         "GenerativeViability.generative_viability_not_entails",
         "GenerativeViability.universal_tension_split_opens_correction",
         "GenerativeViability.universal_residual_synthesis_opens_correction"
@@ -277,6 +277,9 @@
     },
     {
       "en": "28 November 2026 (CF-10/10 Universal Split & Combined Receipt): added universal_tension_split_opens_correction and universal_residual_synthesis_opens_correction to Core (83 thms / 178 decls, 0 axioms) and updated combined package receipt to generative-viability-checks/20261127T195231.218529Z (292 thms / 567 decls, 44/44 tampers). AI-written."
+    },
+    {
+      "en": "30 November 2026 (train TR-30N, row NP): the declarations renamed by row NP at what they state, statements and proofs unchanged, are named here by their new names: `genuineGenViabilityLaw_inhabited` → `closedLoopKeepsFloorAndSplits_phaseSys`. AI-written."
     }
   ]
 }
