@@ -127,8 +127,8 @@ What this saves:
 
 `GATE_SLOTS` slots (two by default) are lock files under the common git directory, shared by this repository's worktrees; other repositories' runs take none, so the machine's load is still looked at before a heavy run. The kernel frees a slot's lock when its holder ends, so a dead process never blocks one. These take a slot:
 
-- **the gate's heavy checks**, the strict check and the tests;
-- **any heavy command run through `gate.py hold -- …`**, the core run and the render included.
+- **any heavy command run through `gate.py hold -- …`**, the core run and the render included;
+- **the gate's heavy checks**, the strict check and the tests, which since 30 November 2026 take slots of a second kind (§3.8).
 
 Checking for a twin and taking a slot are one step, under a short lock. A run identical to one already held, the same command on the same tree, is refused rather than started twice. `gate.py status` shows who holds what. The core checker uses half the cores by default, so two slots keep the machine at most full from this repository.
 
@@ -188,7 +188,35 @@ python3 -B tools/research/gate.py hold -- make research-render
 python3 -B tools/research/gate.py status
 ```
 
-Run it in the background with a log. A red under load is rerun alone (`--only NAME`) before it is called a failure, as the machine-wide practice asks. A report says which checks ran, which were reused and from which tree, and that the full set waits for the phase's end.
+Run it in the background with a log. A red under load is rerun alone before it is called a failure, as the machine-wide practice asks: a run of several checks at once does this itself (§3.8), and `--only NAME` does it by hand. A report says which checks ran, which were reused and from which tree, and that the full set waits for the phase's end.
+
+### 3.8 Checks at the same time (QL, 30 November 2026)
+
+**What was measured.** Train TR-30N carried eight payloads and took about 130 minutes from its claim to its gate, at loads of 9 to 60 (the times are those of its step logs, kept under `tmp/train-logs/` in the train's worktree while it stands, and of the commits on `claude/train-20261130-736719`).
+
+| Part of the train | Minutes | How it ran |
+|---|---|---|
+| Eight merges, with their joins | about 15 | by hand |
+| Core run on the combined tree | 5 | 916 Lean steps run, 1,076 reused |
+| Proof-use print, connectivity, shared laws, one receipt | about 10 | one after another; 5 of them waiting for a slot |
+| Records installed and re-pointed, counted figures, Chinese editions | about 20 | by hand, beside the next row |
+| 21 package receipts | about 43 | one package after another; about 30 of it repairing a shared Mathlib build that a `lake` run on the wrong toolchain had deleted |
+| Four tamper suites | 28 | one after another (565 s, 254 s and 246 s for three of them) |
+| Render | 3 | |
+| Full gate | about 17 of work | 55 checks, one at a time |
+
+The gate already ran only what a change reaches and kept its passes (§3.1, §3.2). It ran them one at a time, and its heavy checks, each a single process, shared two slots with the Lean runs, which use half the cores each.
+
+**What changed.** No check, and nothing a check verifies.
+
+- **A run does several checks at once**: `GATE_JOBS`, four by default (`make gate JOBS=N`). `GATE_JOBS=1` is the old run, one check after another in order.
+- **Slots of two kinds.** `gate.py hold` keeps the two run slots (`GATE_SLOTS`). The gate's heavy checks take check slots (`GATE_CHECK_SLOTS`, four by default, shared by this repository's worktrees), so a gate does not wait behind a core run for a core it would not use. Checks run at low priority, as before.
+- **A red beside others is run again alone before it counts.** Load, or a file another check writes and removes, can redden a check that passes alone. The result keeps the first run under `beside_others`, with a log of its own, and the run's summary lists every check that passed only alone (`passed_alone_after_a_red_beside_others`). A check that fails alone has failed.
+- **A pass is kept as before**: for the tree and commit the check began on, with the worktree clean, now looked at once the checks that ran together have ended.
+
+**What is not yet measured.** The whole gate on the real tree at four jobs: about 17 minutes of single-process work whose longest check takes under three, so about five minutes where the cores are free. Its first real run is this change's own landing, since a change to a research tool reaches every check.
+
+**What this leaves.** The package receipts and tamper suites are the largest part of a Lean train and still run one after another. Their order is a chain (a receipt refreshed after the receipts it reads), so running them side by side needs that chain written down first; and a tamper suite could wait for the phase's end only if no page then states a tamper count for a receipt that has not rerun it. Neither is changed here.
 
 ## 4. Part 3: trains
 
