@@ -7,6 +7,8 @@ Use this workflow to register a finding, connect it to earlier work and land it 
 
 On your fork, add a small example to the closest study note, or propose a correction to the page where you found the claim. In the [pull request](https://github.com/yongxu/theories/compare), link that page, say which assumption your case tests, and give a calculation, observation or source another reader can check. If the search finds no match, name the question in your own words. The maintainer who accepts the change can help choose its home, register the result and take it through the shared queue.
 
+初次贡献可以从一个例子或一处订正开始。在自己的分支上，把例子加入最接近的研究笔记，或修改原文。在 [pull request](https://github.com/yongxu/theories/compare) 中附上相关页面，说明你检验的是哪条前提，并给出别人能复核的计算、观察或出处。找不到相近成果时，用自己的话写出问题即可。维护者可以协助选定位置、登记和合并。
+
 ## Where the current claim lives
 
 Each migrated claim has one editable JSON record in [results/records](../theories/becoming/results/records). The [register](../RESULTS.md) and the record pages are generated reading views. A record states the claim, assumptions, interpretation, evidence, status, dependencies, boundaries, aliases and next substantive delta. Proofs stay in their modules and arguments in their chapters and studies; records point to them rather than copying them. A record registers a scoped claim, not a whole session or a broad theme.

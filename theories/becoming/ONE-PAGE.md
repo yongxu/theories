@@ -19,7 +19,7 @@ These are Lean-checked theorems on stated models; whether actual rewards, market
 ![Four patterns behind hidden collapse](results/four-intuitions.svg)
 
 1. **Coupling and fiber split.** Try the same 50-ton quota in two imagined lakes. The boats log identical catches and 60 tons of fish in both. One bed survives at 60. The other needs 70 and dies. The logs cannot tell the crews whether the quota will preserve their bed. A survey of the local threshold before the vote makes that judgment possible while they can still choose 30 tons.
-2. **Pace–margin clocks.** Coarse review cadences and delayed alarms race a draining reserve; if unavoidable net draw before the response exceeds the reserve above the floor, that response arrives too late.
+2. **Pace–margin clocks.** Coarse review cadences and delayed alarms race a draining reserve; if unavoidable net draw before the response exceeds the reserve above the floor, that response arrives too late. [Check the cadence and reserve assumptions](results/records/paced-stock-and-cadence-margin-sandwich.md)
 3. **Complementary witnesses (XOR).** Hidden drift can look normal on every single channel alone and appear only when two channels are read together; greedy single-metric screening misses it.
 4. **Anti-green-light finite monitor.** Passing finite checks rules out observed violations, never future or unread ones; a sound monitor refutes or stays undecided, and never certifies an eternal premise from finite logs.
 
