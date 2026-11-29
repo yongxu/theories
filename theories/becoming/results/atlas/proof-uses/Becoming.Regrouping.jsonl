@@ -3,7 +3,7 @@
 {"name": "Becoming.Frame.regroup_gain_reflects", "uses": []}
 {"name": "Becoming.Frame.regroup_retains", "uses": []}
 {"name": "Becoming.Frame.regroup_retains_iff", "uses": ["Becoming.Frame.regroup_retains", "Becoming.Frame.respectsAt_iff"]}
-{"name": "Becoming.Frame.respectsAt_iff", "uses": []}
+{"name": "Becoming.Frame.respectsAt_iff", "uses": ["Becoming.Kernel.Modal.fiberDecode_exact_iff"]}
 {"name": "Becoming.Transfer.courseLaw_nonanticipating", "uses": []}
 {"name": "Becoming.Transfer.courses_balanced", "uses": ["Becoming.ExchangeLaw.course_balances_iff", "Becoming.Transfer.courseLaw_nonanticipating", "Becoming.Transfer.courses_feasible"]}
 {"name": "Becoming.Transfer.courses_feasible", "uses": ["Becoming.Transfer.move_levels"]}

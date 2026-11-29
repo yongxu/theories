@@ -46,7 +46,7 @@
 {"name": "Becoming.Web.bounded_exact", "uses": ["Becoming.Identification.bounded_agree_exact", "Becoming.Identification.prefix_eq_iff", "Becoming.Web.alikeThrough_iff", "Becoming.Web.oneCondition_values"]}
 {"name": "Becoming.Web.listed_values", "uses": ["Becoming.bool_eq_of_iff", "Becoming.map_eq_at", "Becoming.map_eq_on"]}
 {"name": "Becoming.Web.oneCondition_values", "uses": []}
-{"name": "Becoming.Web.selectsThrough_iff_prefix", "uses": ["Becoming.Web.alikeThroughUpTo_iff_prefix"]}
+{"name": "Becoming.Web.selectsThrough_iff_prefix", "uses": ["Becoming.Kernel.Modal.exactSummary_iff_fibers", "Becoming.Web.alikeThroughUpTo_iff_prefix"]}
 {"name": "Becoming.Web.selects_alike_iff_prefix", "uses": ["Becoming.Web.alikeThroughUpTo_iff_prefix", "Becoming.Web.selects_alike_iff"]}
 {"name": "Becoming.Web.selects_alike_of_bounded", "uses": ["Becoming.Web.alike_of_bounded"]}
 {"name": "Becoming.Web.states_by_reading", "uses": []}
