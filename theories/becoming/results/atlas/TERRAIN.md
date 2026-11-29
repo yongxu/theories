@@ -1319,7 +1319,7 @@ flowchart LR
 
 ## H. Kept regions, renewal, generation
 
-67 dynamics, 143 exits.
+69 dynamics (67 read for premises, 2 pending premise extraction), 143 exits.
 
 ```mermaid
 flowchart LR
@@ -1353,62 +1353,64 @@ flowchart LR
   n27["A regularity kept and left along its own line"]
   n28["Never leaving a guard, conditions kept together, and lasting"]
   n29["Not going out of a region"]:::other
-  n30["The largest class a step preserves, reached at a list's…"]
-  n31["Succession on a carrier provided for migration"]
-  n32["Joint practice forms further participation and continuation"]
-  n33["Copying from a stock: recurrent formation and inherited…"]
-  n34["The regime in any amounts, and its runs over the reals"]
-  n35["Recovery after interrupted change"]
-  n36["Every optimum rebuilds a depleted base"]
-  n37["Weighting later draws less"]:::other
-  n38["A goal along a lineage, need drift along a lineage, and…"]
-  n39["The selection term and a lineage's fate"]
-  n40["Persisting is a filter on what was chosen: keeping above…"]
-  n41["Groups with less leave nothing' groups on one family end…"]:::other
-  n42["What training installs"]:::other
-  n43["The lock draws its readers out"]:::other
-  n44["Readings carried along a line, told apart by its standing…"]
-  n45["Selection blind beyond the coupling closure"]:::other
-  n46["A selection read off the pool its own course gives…"]:::other
-  n47["Readings revised at descent: a share moving by selection…"]
-  n48["A reading kept by its update, and the reading its own…"]:::other
-  n49["A formed goal revised, and the operations it goes on through"]
-  n50["What a line must hold, and what a regularity takes in"]
-  n51["Growth by attachment, and what a cut returns"]
-  n52["Fine-step stock under coarse rule cadences and the…"]
-  n53["Lax multi-scale viability simulation and vertical tower…"]
-  n54["Viability-preserving transformative continuation order…"]
-  n55["Open-interface composition, boundary hiding, structural…"]
-  n56["Endogenous turning, pooled clearing margins, and the…"]
-  n57["Unified drawdown, parametric open fleet restraint, overdraw…"]
-  n58["Dynamical scope selection, myopic invasion collapse, and…"]
-  n59["Continuous and stochastic alignment realizations over…"]
-  n60["Composed zero-axiom master alignment spine and sharpness…"]
-  n61["Polynomial dynamic interfaces, serialized reconfiguration…"]
-  n62["Endogenous order formation, scope co-evolution, course Nash…"]
-  n63["Unified zero-axiom Becoming master spine, grammar lifts…"]
-  n64["Unified real-valued periphery joining all nine Mathlib…"]
-  n65["October renewal histories coincide by field renaming with…"]
-  n66["Strict double-category certificate kernel, conservative 3D…"]
-  n67["Oplax Span(F) history comparison, Beck-Chevalley…"]:::other
-  n68["Epoch handoff: what may change across epochs, what must not"]
-  n69["Limits and remedies for four guarded-runtime failure…"]
-  n70["Moving-feature cone characterization, Schur perturbation…"]
-  n71["Six-seam alignment loop uniting indistinguishability…"]
-  n72["Causal-cone downstream impossibility, latency dichotomy…"]:::other
-  n73["Premise-recognition envelopes, graded-slack handoffs, and…"]:::other
-  n74["Option-value coarsening loss, complementary entry…"]:::other
-  n75["Joint continuation of finite-horizon local plans and…"]
-  n76["Developmental bond association sharing a founder"]
-  n77["Stronger arrangement formed by reconfiguration and bounded…"]
-  n78["Non-commutative operator-algebra blindness, subalgebra edge…"]
-  n79["Query-image TV blindness floor, multi-query separation, and…"]:::other
-  n80["Costed switchover SeamLoop bridge on executed controller…"]
-  n81["Single-pulse touched-site partition discovery and derived…"]
-  n82["Dynamic site/cap discovery across lease windows, joint…"]
-  n83["Two-tier universal process kernel, 4-tier periodic table…"]
-  n84["Universal evaluative independence, coupled value dynamics…"]
-  n85["Non-possessive generative coupling and the Love Field…"]
+  n30["Kept by choosing acts: the control kernel, certified by a…"]
+  n31["Kept by a policy that reads only through a relation"]
+  n32["The largest class a step preserves, reached at a list's…"]
+  n33["Succession on a carrier provided for migration"]
+  n34["Joint practice forms further participation and continuation"]
+  n35["Copying from a stock: recurrent formation and inherited…"]
+  n36["The regime in any amounts, and its runs over the reals"]
+  n37["Recovery after interrupted change"]
+  n38["Every optimum rebuilds a depleted base"]
+  n39["Weighting later draws less"]:::other
+  n40["A goal along a lineage, need drift along a lineage, and…"]
+  n41["The selection term and a lineage's fate"]
+  n42["Persisting is a filter on what was chosen: keeping above…"]
+  n43["Groups with less leave nothing' groups on one family end…"]:::other
+  n44["What training installs"]:::other
+  n45["The lock draws its readers out"]:::other
+  n46["Readings carried along a line, told apart by its standing…"]
+  n47["Selection blind beyond the coupling closure"]:::other
+  n48["A selection read off the pool its own course gives…"]:::other
+  n49["Readings revised at descent: a share moving by selection…"]
+  n50["A reading kept by its update, and the reading its own…"]:::other
+  n51["A formed goal revised, and the operations it goes on through"]
+  n52["What a line must hold, and what a regularity takes in"]
+  n53["Growth by attachment, and what a cut returns"]
+  n54["Fine-step stock under coarse rule cadences and the…"]
+  n55["Lax multi-scale viability simulation and vertical tower…"]
+  n56["Viability-preserving transformative continuation order…"]
+  n57["Open-interface composition, boundary hiding, structural…"]
+  n58["Endogenous turning, pooled clearing margins, and the…"]
+  n59["Unified drawdown, parametric open fleet restraint, overdraw…"]
+  n60["Dynamical scope selection, myopic invasion collapse, and…"]
+  n61["Continuous and stochastic alignment realizations over…"]
+  n62["Composed zero-axiom master alignment spine and sharpness…"]
+  n63["Polynomial dynamic interfaces, serialized reconfiguration…"]
+  n64["Endogenous order formation, scope co-evolution, course Nash…"]
+  n65["Unified zero-axiom Becoming master spine, grammar lifts…"]
+  n66["Unified real-valued periphery joining all nine Mathlib…"]
+  n67["October renewal histories coincide by field renaming with…"]
+  n68["Strict double-category certificate kernel, conservative 3D…"]
+  n69["Oplax Span(F) history comparison, Beck-Chevalley…"]:::other
+  n70["Epoch handoff: what may change across epochs, what must not"]
+  n71["Limits and remedies for four guarded-runtime failure…"]
+  n72["Moving-feature cone characterization, Schur perturbation…"]
+  n73["Six-seam alignment loop uniting indistinguishability…"]
+  n74["Causal-cone downstream impossibility, latency dichotomy…"]:::other
+  n75["Premise-recognition envelopes, graded-slack handoffs, and…"]:::other
+  n76["Option-value coarsening loss, complementary entry…"]:::other
+  n77["Joint continuation of finite-horizon local plans and…"]
+  n78["Developmental bond association sharing a founder"]
+  n79["Stronger arrangement formed by reconfiguration and bounded…"]
+  n80["Non-commutative operator-algebra blindness, subalgebra edge…"]
+  n81["Query-image TV blindness floor, multi-query separation, and…"]:::other
+  n82["Costed switchover SeamLoop bridge on executed controller…"]
+  n83["Single-pulse touched-site partition discovery and derived…"]
+  n84["Dynamic site/cap discovery across lease windows, joint…"]
+  n85["Two-tier universal process kernel, 4-tier periodic table…"]
+  n86["Universal evaluative independence, coupled value dynamics…"]
+  n87["Non-possessive generative coupling and the Love Field…"]
   e1(["restoration of the sustaining activity after a deficit-length window…"])
   n1 -->|sufficient| e1
   e2(["flat absorbed level immune to later nominal inputs once both…"])
@@ -1470,76 +1472,76 @@ flowchart LR
   e24(["witness: at β = 5/12, for every ε ' 0 a constant adverse quality…"])
   n28 -.->|witness| e24
   e25(["the carrier's step is blocked: step returns none, so no successor…"])
-  n31 -->|sufficient| e25
+  n33 -->|sufficient| e25
   e26(["the carrier's step is blocked: step returns none, so no successor…"])
-  n31 -->|sufficient| e26
+  n33 -->|sufficient| e26
   e27(["witness (financed): the aggregate market state is safe under the…"])
-  n31 -.->|witness| e27
+  n33 -.->|witness| e27
   e28(["witness: in the declared machine, a handoff to those present '1, 2…"])
-  n32 -.->|witness| e28
+  n34 -.->|witness| e28
   e29(["witness: in the declared machine, enrolling worker 1 after attempt…"])
-  n32 -.->|witness| e29
+  n34 -.->|witness| e29
   e30(["witness: two rounds from one mature chain with the blocks for three…"])
-  n33 -.->|witness| e30
+  n35 -.->|witness| e30
   e31(["witness: from a pool of eight tokens of one kind and eight units of…"])
-  n33 -.->|witness| e31
+  n35 -.->|witness| e31
   e32(["witness: with nine units and no reserved stop, after the first actual…"])
-  n35 -.->|witness| e32
+  n37 -.->|witness| e32
   e33(["witness: a fault deleting the pending marker of a partly changed…"])
-  n35 -.->|witness| e33
+  n37 -.->|witness| e33
   e34(["the supervisor stops: every admissible schedule from an armed device…"])
-  n35 -->|sufficient| e34
+  n37 -->|sufficient| e34
   e35(["every admitted course longer than the margin from a valid…"])
-  n35 -->|sufficient| e35
+  n37 -->|sufficient| e35
   e36(["witness: with interruption bound one and deadline fifteen, an…"])
-  n35 -.->|witness| e36
-  n36 -.->|witness| n37
+  n37 -.->|witness| e36
+  n38 -.->|witness| n39
   e37(["witness: a course read by offspring number, exact at step 0 and not…"])
-  n39 -.->|witness| e37
+  n41 -.->|witness| e37
   e38(["witness: concordance with the mark positive at every step before N…"])
-  n39 -.->|witness| e38
+  n41 -.->|witness| e38
   e39(["witness: reproduction simply stopped, the mark a label rather than a…"])
-  n39 -.->|witness| e39
-  n39 -->|sufficient| n40
-  n40 -->|sufficient| n41
+  n41 -.->|witness| e39
+  n41 -->|sufficient| n42
+  n42 -->|sufficient| n43
   e40(["the self-preservation half of instrumental convergence, where a…"])
-  n40 -.->|reading| e40
-  n40 -.->|reading| n42
-  n40 -.->|reading| n43
-  n44 -->|sufficient| n40
-  n44 -->|sufficient| n45
+  n42 -.->|reading| e40
+  n42 -.->|reading| n44
+  n42 -.->|reading| n45
+  n46 -->|sufficient| n42
+  n46 -->|sufficient| n47
   e41(["witness: where the dweller's line renews the source, the line reading…"])
-  n44 -.->|witness| e41
-  n44 -.->|witness| n46
-  n44 -.->|reading| n47
-  n47 -.->|reading| n48
+  n46 -.->|witness| e41
+  n46 -.->|witness| n48
+  n46 -.->|reading| n49
+  n49 -.->|reading| n50
   e42(["the region's carriers at T + n + 1 are exactly the revisions into it…"])
-  n47 -->|sufficient| e42
-  n47 -->|sufficient| n45
-  n47 -.->|witness| n46
+  n49 -->|sufficient| e42
+  n49 -->|sufficient| n47
+  n49 -.->|witness| n48
   e43(["witness: where the dweller's line renewed the source, the narrow…"])
-  n47 -.->|witness| e43
-  n47 -.->|argued| n43
+  n49 -.->|witness| e43
+  n49 -.->|argued| n45
   e44(["witness: under a real access loss, an acquired attendance goal…"])
-  n49 -.->|witness| e44
+  n51 -.->|witness| e44
   e45(["witness: under a real access loss, revision without response leaves…"])
-  n49 -.->|witness| e45
+  n51 -.->|witness| e45
   e46(["witness: with access loss and transition loss together…"])
-  n49 -.->|witness| e46
+  n51 -.->|witness| e46
   e47(["witness: reform from a revised state whose work is one unit fails…"])
-  n49 -.->|witness| e47
+  n51 -.->|witness| e47
   e48(["for a class E, everything downstream of m lies on its line under E…"])
-  n50 ==>|exact| e48
+  n52 ==>|exact| e48
   e49(["not everything downstream of m lies on its line under E: the line…"])
-  n50 -->|sufficient| e49
+  n52 -->|sufficient| e49
   e50(["witness (Unclosed): under a constant class holding the member with a…"])
-  n50 -.->|witness| e50
+  n52 -.->|witness| e50
   e51(["witness (Inconstant): a class holding the member's effects that is…"])
-  n50 -.->|witness| e51
+  n52 -.->|witness| e51
   e52(["with the grown link (p, n) cut, its ends lie apart: p and n are not…"])
-  n51 -->|sufficient| e52
+  n53 -->|sufficient| e52
   e53(["witness: with the retaining edge (0, 7) aggregated onto the chain…"])
-  n51 -.->|witness| e53
+  n53 -.->|witness| e53
   e54(["it is not the case that the formation f is active at arbitrarily late…"])
   n21 -->|sufficient| e54
   e55(["the process has no run: where every admissible step lowers a…"])
@@ -1547,98 +1549,98 @@ flowchart LR
   e56(["witness (Renewable): from one configuration, with the focal formation…"])
   n21 -.->|witness| e56
   e57(["permanent fine-step viability within 'H₂ + y₂, hi' once span stride L…"])
-  n52 -->|sufficient| e57
+  n54 -->|sufficient| e57
   e58(["unrecoverable coupled failure: either observations conflate under L '…"])
-  n52 -->|sufficient| e58
+  n54 -->|sufficient| e58
   e59(["micro Viability.Kernel certified from macro Certificate despite…"])
-  n53 -->|sufficient| e59
+  n55 -->|sufficient| e59
   e60(["perpetual TransformsViably evolution with genuine micro-turnover on…"])
-  n54 -.->|witness| e60
+  n56 -.->|witness| e60
   e61(["closed Viability.Kernel and synchronous-product LaxSim stability…"])
-  n55 -->|sufficient| e61
-  n55 -->|sufficient| n45
-  n55 -->|sufficient| n53
-  n56 -->|sufficient| n55
+  n57 -->|sufficient| e61
+  n57 -->|sufficient| n47
   n57 -->|sufficient| n55
-  n57 -->|sufficient| n52
-  n58 -->|sufficient| n55
-  n59 -->|sufficient| n53
-  n60 -->|sufficient| n55
+  n58 -->|sufficient| n57
+  n59 -->|sufficient| n57
+  n59 -->|sufficient| n54
+  n60 -->|sufficient| n57
+  n61 -->|sufficient| n55
+  n62 -->|sufficient| n57
   e62(["a witness: the constructed MasterSpineWitness system stays in its…"])
-  n60 -.->|witness| e62
+  n62 -.->|witness| e62
   e63(["a witness: one constructed spine that stays viable, beside…"])
-  n60 -.->|witness| e63
-  n61 ==>|exact| n55
+  n62 -.->|witness| e63
+  n63 ==>|exact| n57
   e64(["Viability.Kernel of closedProcess (A ⊕ B) under composeContract and…"])
-  n61 -->|sufficient| e64
+  n63 -->|sufficient| e64
   e65(["Viability.Kernel preserved across serialized epoch-reserve…"])
-  n61 -->|sufficient| e65
+  n63 -->|sufficient| e65
   e66(["finite-step depletion inside blind mode when dynamic mode switching…"])
-  n61 -.->|witness| e66
+  n63 -.->|witness| e66
   e67(["restored unique restrained pure Nash equilibrium (r0, r0) on the…"])
-  n62 -->|sufficient| e67
-  n62 -->|sufficient| n61
+  n64 -->|sufficient| e67
+  n64 -->|sufficient| n63
   e68(["collapse of restrained symmetric pure Nash and non-entailment of…"])
-  n62 -->|sufficient| e68
-  n63 -->|sufficient| n60
+  n64 -->|sufficient| e68
+  n65 -->|sufficient| n62
   e69(["full five-grammar unification, U1-U4 sharpness panorama, K6…"])
-  n63 -->|sufficient| e69
+  n65 -->|sufficient| e69
   e70(["constructive arithmetic instantiation of every MasterSpine claim on…"])
-  n63 -.->|witness| e70
-  n64 -->|sufficient| n59
+  n65 -.->|witness| e70
+  n66 -->|sufficient| n61
   e71(["operator-norm stability (rate ' 1) paired with linear-FA leakage…"])
-  n64 -->|sufficient| e71
+  n66 -->|sufficient| e71
   e72(["explicit cross-module real-valued parameter tuple witnessing all nine…"])
-  n64 -.->|witness| e72
+  n66 -.->|witness| e72
   e73(["Keepable (channelProcess law) Live c across all conditional renewal…"])
-  n65 ==>|exact| e73
+  n67 ==>|exact| e73
   e74(["no keepable generation of dead configurations…"])
-  n65 -->|sufficient| e74
+  n67 -->|sufficient| e74
   e75(["soundness of EqCert rewrites across every StrictDoubleCat semantics…"])
-  n66 -->|sufficient| e75
-  n66 -->|sufficient| n67
+  n68 -->|sufficient| e75
+  n68 -->|sufficient| n69
   e76(["non-invertible oplax chiStep rejected by strict equality certificates…"])
-  n66 -.->|witness| e76
-  n68 ==>|exact| n54
+  n68 -.->|witness| e76
+  n70 ==>|exact| n56
   e77(["preserved Viability.Kernel, non-weakening AnchorStep, and…"])
-  n68 -->|sufficient| e77
+  n70 -->|sufficient| e77
   e78(["silent substrate drain to zero inside a self-modifying kernel once…"])
-  n68 -.->|witness| e78
-  n68 -->|sufficient| n61
+  n70 -.->|witness| e78
+  n70 -->|sufficient| n63
   e79(["one feasible serial schedule for outstanding claims in all reachable…"])
-  n68 -->|sufficient| e79
+  n70 -->|sufficient| e79
   e80(["exact separation of two same-fiber states under alpha-aliased…"])
-  n69 ==>|exact| e80
-  n69 -->|sufficient| n59
+  n71 ==>|exact| e80
+  n71 -->|sufficient| n61
   e81(["guaranteed safety threshold crossing x_crit whenever continuous…"])
-  n69 -->|sufficient| e81
+  n71 -->|sufficient| e81
   e82(["single unprojected gradient/policy step overshooting the contraction…"])
-  n69 -.->|witness| e82
-  n70 -->|sufficient| n59
+  n71 -.->|witness| e82
+  n72 -->|sufficient| n61
   e83(["exact 2x2 top-eigenvector cone equivalence wv^2 '= tau * wu^2 iff 0…"])
-  n70 ==>|exact| e83
+  n72 ==>|exact| e83
   e84(["two-sided Schur-complement perturbation margin 2*eta_d +…"])
-  n70 -->|sufficient| e84
-  n71 -->|sufficient| n68
-  n71 -->|sufficient| n72
-  n71 -->|sufficient| n73
-  n71 -->|sufficient| n74
-  n71 -->|sufficient| n63
+  n72 -->|sufficient| e84
+  n73 -->|sufficient| n70
+  n73 -->|sufficient| n74
+  n73 -->|sufficient| n75
+  n73 -->|sufficient| n76
+  n73 -->|sufficient| n65
   e85(["serialized continuation fails at the second step when stock is…"])
-  n75 -.->|witness| e85
+  n77 -.->|witness| e85
   e86(["aggregation joins positions from distinct founders and breaks clonal…"])
-  n76 -.->|witness| e86
+  n78 -.->|witness| e86
   e87(["run terminates within starting support bound when precursor and…"])
-  n77 -->|sufficient| e87
-  n78 ==>|exact| n79
-  n78 -->|sufficient| n55
-  n80 -->|sufficient| n68
-  n80 ==>|exact| n71
-  n81 -->|sufficient| n68
-  n82 -->|sufficient| n68
-  n83 ==>|exact| n78
-  n83 ==>|exact| n79
-  n83 ==>|exact| n71
+  n79 -->|sufficient| e87
+  n80 ==>|exact| n81
+  n80 -->|sufficient| n57
+  n82 -->|sufficient| n70
+  n82 ==>|exact| n73
+  n83 -->|sufficient| n70
+  n84 -->|sufficient| n70
+  n85 ==>|exact| n80
+  n85 ==>|exact| n81
+  n85 ==>|exact| n73
   classDef other stroke-dasharray: 3 3
 ```
 
@@ -1666,6 +1668,8 @@ flowchart LR
 | [Renewing and consuming formation](families/h.md#renewing-consuming-formation) | 1. the renewal rate below its initial value at every step from the first on: ∀ k, (path law c0 demand (1 + k)).renew < c0.renew (sufficient; dropping [pressure within renewal](premises/h.md#renewingformation-withinrenewal))<br>2. nothing forms at any step from the budget on: ∀ n, budget c0 ≤ n → formed law c0 demand n = 0, with budget c0 = stock + tri renew (sufficient; dropping [pressure within renewal](premises/h.md#renewingformation-withinrenewal))<br>3. each part alone within renewal forms at every step, and the formation sharing the conditions, under any allocation within what forms jointly, is nothing at every step from the budget on (sufficient; dropping [pressure within renewal](premises/h.md#renewingformation-withinrenewal)) | — |
 | [A regularity kept and left along its own line](families/h.md#a-regularity-kept-and-changed) | 1. a step that continues under E and leaves E's core: y continues x under E and the core of E does not make x and y alike («异» R E («核» R E) x y) (necessary; dropping [a step kept under the core](premises/h.md#grammarregularity-kept-step), [a line kept under the core](premises/h.md#grammarregularity-kept-line)) | — |
 | [Never leaving a guard, conditions kept together, and lasting](families/h.md#never-leaving-a-guard) | 1. witness (ChoicePoint): from the configuration split each of two guards is keepable, kept along some run, while no run keeps the two together (witness)<br>2. [Not going out of a region](families/a.md#not-going-out-of-a-region) (exact)<br>3. for β above 5/12 (with 0 ≤ β ≤ 3/4), not every physical state with positive share lands: some never reaches the protection region, exactly as the margin at quality 3/8 under the worst influence is negative (exact; dropping [a correction strength at most 5/12](premises/h.md#partialregimetransition-beta-le-five-twelfths))<br>4. witness: at β = 5/12, for every ε > 0 a constant adverse quality error e with 0 < e < ε and a physical state with positive share whose history under that noisy law never lands (witness; dropping [the regime step with no extra quality error](premises/h.md#regimeboundary-step-error-free)) | [Not going out of a region](families/a.md#not-going-out-of-a-region) (exact) |
+| [Kept by choosing acts: the control kernel, certified by a policy](families/h.md#kept-by-choosing-acts) | **none: no exit is stated** | — |
+| [Kept by a policy that reads only through a relation](families/h.md#kept-by-a-policy-that-reads-through-a-relation) | **none: no exit is stated** | — |
 | [The largest class a step preserves, reached at a list's length (步所保之最大类，至列表之长而得)](families/h.md#kept-at-the-length-of-a-list) | **none: no exit is stated** | — |
 | [Succession on a carrier provided for migration](families/h.md#succession-on-a-funded-carrier) | 1. the carrier's step is blocked: step returns none, so no successor generation is realized at that step (sufficient; dropping [a safe start](premises/h.md#marketgenerativity-safe))<br>2. the carrier's step is blocked: step returns none, so no successor generation is realized at that step (sufficient; dropping [a replacement part present](premises/h.md#alignmentsuccession-parts-pos))<br>3. witness (financed): the aggregate market state is safe under the certificate at the raised fee while the carrier with no part cannot take its step (witness; dropping [a replacement part present](premises/h.md#alignmentsuccession-parts-pos)) | — |
 | [Joint practice forms further participation and continuation](families/h.md#joint-practice-forms-continuation) | 1. witness: in the declared machine, a handoff to those present [1, 2, 3, 4, 5], which leaves out the first reviewer 0, before the round of reviewer 0 and worker 1 makes the run fail (run … = none): the practice round does not complete (witness; dropping [a practice round that ran](premises/h.md#machineinstances-round-ran))<br>2. witness: in the declared machine, enrolling worker 1 after attempt, response and revision but before a tested retry makes the run fail (run … = none): no admission without a tested review (witness) | — |
@@ -1905,9 +1909,9 @@ flowchart LR
 
 *Computed at each render from what Lean printed of the theorems each proof uses (the print; what it was made from is under the next paragraph) and from which theorems the entries list; typed by no one, and no result. The lines are last in each dynamic's section on its family's page, for every family, read for its premises or not.*
 
-A line of this kind says that the proof of one theorem, as written, uses another theorem, and that the entries list the two under different dynamics. It says no more. 2,960 of the 23,981 theorems in the print are listed under a dynamic, so these lines are of those; where a chain is shown it runs through the rest. A use is not a case: the using theorem need not be the used one with its roles fixed. It is not a joining and not an exit: it says nothing of a course passing from one dynamic to the other, and its direction is the order of proof, the used theorem declared before its user, which is no direction of change. It cannot see a passage: where going from one dynamic to another is itself what a theorem states, the proof of it need use nothing listed under either, and of the 117 pairs of dynamics with an exit from one to the other, 59 have no line of this kind. Passages proved in Lean that no exit names are not on this page under any kind; that none is shown is not that none is proved. A line is of two theorems, and a dynamic lists many: that one of them is used is not a use of what the dynamic's name says. Which dynamic a theorem is under is kept by hand, so every line rests on the listing as well as on Lean; 110 theorems of the print are listed under more than one dynamic, and where the using theorem is also listed under the used one's dynamic, or the used one under the using one's, the use is shown as a shared listing and not as a use between those two. Only theorems declared in the modules of the core receipt are printed, and definitions are not followed: 43 dynamics list no theorem the print has a row for and can have no line (9 of them list no declaration), and a theorem stated with another dynamic's notion and using none of its theorems has none. The printer follows one call, and every declaration under a theorem's own name (Lean's auxiliary ones, and any theorem a person declared under that name), counting what they use as the theorem's own; a field of a structure that is a proposition has a row, so a proof that takes it from the structure it is given shows as a use, though what it uses is an assumption and not a proved theorem; a use it does not follow is not shown, so where no line is, none was found; 88 names the printed proofs use have no row in the print, and nothing is followed past such a name. A chain through theorems no dynamic lists says where the proofs as written lead, and not that the first needs the last: a theorem between may prove several things of which the next takes one. Such a chain also rests on what is not listed: were a theorem between entered under a dynamic, the chain would stop there. How often a dynamic's theorems are used says they were proved earlier and are called often; it says nothing of that dynamic's place among the others. The figures in this paragraph are counts of what is listed and printed, told so that a reader knows how much the lines cover. They change when a theorem is listed or a proof rewritten, and a change in them is not the map nearer or further.
+A line of this kind says that the proof of one theorem, as written, uses another theorem, and that the entries list the two under different dynamics. It says no more. 3,003 of the 24,038 theorems in the print are listed under a dynamic, so these lines are of those; where a chain is shown it runs through the rest. A use is not a case: the using theorem need not be the used one with its roles fixed. It is not a joining and not an exit: it says nothing of a course passing from one dynamic to the other, and its direction is the order of proof, the used theorem declared before its user, which is no direction of change. It cannot see a passage: where going from one dynamic to another is itself what a theorem states, the proof of it need use nothing listed under either, and of the 117 pairs of dynamics with an exit from one to the other, 59 have no line of this kind. Passages proved in Lean that no exit names are not on this page under any kind; that none is shown is not that none is proved. A line is of two theorems, and a dynamic lists many: that one of them is used is not a use of what the dynamic's name says. Which dynamic a theorem is under is kept by hand, so every line rests on the listing as well as on Lean; 110 theorems of the print are listed under more than one dynamic, and where the using theorem is also listed under the used one's dynamic, or the used one under the using one's, the use is shown as a shared listing and not as a use between those two. Only theorems declared in the modules of the core receipt are printed, and definitions are not followed: 43 dynamics list no theorem the print has a row for and can have no line (9 of them list no declaration), and a theorem stated with another dynamic's notion and using none of its theorems has none. The printer follows one call, and every declaration under a theorem's own name (Lean's auxiliary ones, and any theorem a person declared under that name), counting what they use as the theorem's own; a field of a structure that is a proposition has a row, so a proof that takes it from the structure it is given shows as a use, though what it uses is an assumption and not a proved theorem; a use it does not follow is not shown, so where no line is, none was found; 90 names the printed proofs use have no row in the print, and nothing is followed past such a name. A chain through theorems no dynamic lists says where the proofs as written lead, and not that the first needs the last: a theorem between may prove several things of which the next takes one. Such a chain also rests on what is not listed: were a theorem between entered under a dynamic, the chain would stop there. How often a dynamic's theorems are used says they were proved earlier and are called often; it says nothing of that dynamic's place among the others. The figures in this paragraph are counts of what is listed and printed, told so that a reader knows how much the lines cover. They change when a theorem is listed or a proof rewritten, and a change in them is not the map nearer or further.
 
-**What the print was made from.** Commit `beea795bb6fc`, the core run of `20261129T114252.395821Z`, leanprover/lean4:v4.30.0-rc2: 23,981 theorems in 482 modules. It binds the sources the core receipt names.
+**What the print was made from.** Commit `54f50c0549d7`, the core run of `20261129T151032.225585Z`, leanprover/lean4:v4.30.0-rc2: 24,038 theorems in 483 modules. It binds the sources the core receipt names.
 
 [Home](../../../../README.md) · [中文](../../../../README.zh.md) · **Read** · [One page](../../ONE-PAGE.md) · [The theory](../../THE-THEORY-OF-BECOMING.md) · [Chapters](../../chapters/README.md) · [Uses](../../USES.md) · **Check** · [Tests](../../../../TESTS.md) · [Results](../../../../RESULTS.md) · [Proofs](../../../../MAP.md#check-the-proofs-yourself) · [Open questions](../../../../OPEN-QUESTIONS.md) · [Reviewers](../../review/README.md) · **See** · [Atlas](ATLAS.md) · [Graph](../THEORY-GRAPH.md) · [Connections](CROSSWALK.md) · [How it grew](../../../LINEAGE.md) · [Glossary](../../../../GLOSSARY.md) · [Where everything is](../../../../MAP.md)
 

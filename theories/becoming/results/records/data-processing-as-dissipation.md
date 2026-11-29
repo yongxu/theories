@@ -59,7 +59,9 @@ The first law reads the data-processing inequality as Willems dissipativity with
 <a id="dependencies--依赖"></a>
 ### Dependencies
 
-- none
+- **formal-reuse**: [free-energy-bounds-surprisal](free-energy-bounds-surprisal.md). The relative-entropy data-processing theorems are stated on that record's finite divergence, Becoming.FreeEnergy.divergence, and their proofs unfold it.
+- **formal-reuse**: [market-protected-continuation](market-protected-continuation.md). The pairs within a bound are stated as a certificate and as lying in the invariance kernel of that record's law, Becoming.Viability.Certificate and Becoming.Viability.Kernel.
+- **formal-reuse**: [a-network-of-dissipative-parts-is-one-part](a-network-of-dissipative-parts-is-one-part.md). A channel acting on a pair of states is that record's dissipative system with zero supply; the distance bound and the certificate are its sublevel laws (RelDissipative.storage_trace_le_of_nonpos_supply, sublevel_to_viability_certificate, sublevel_certifies_kernel and run_dissipation_telescope in WillemsDissipative.lean).
 
 <a id="sources--来源"></a>
 ### Sources
@@ -76,7 +78,9 @@ Aliases: `OperationalSpace.DPIAsDissipation.dpi_is_zero_supply_dissipativity`, `
 ### History
 
 - 29 November 2026 (row RA): created with the module. Built by an AI implementer from a brief, compiled alone, then with the round's other modules; the statements were read against the source by the session that wrote the brief. Receipt hashes and the validation scope are bound after the joined core run and the package checks.
+- 29 November 2026: dependencies added on free-energy-bounds-surprisal (the divergence its relative-entropy theorems are stated on) and market-protected-continuation (the invariance kernel and certificate its bounded pairs are stated in), read from the Lean sources; the base-norm, Willems and Donsker–Varadhan laws its proofs call are held by no record, so no edge names them.
+- 29 November 2026. An edge to a-network-of-dissipative-parts-is-one-part was added: the proofs call that record's Willems sublevel laws, now among its declarations.
 
 </details>
 
-Documentary review UTC: `2026-11-29T12:33:42+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-29T15:40:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

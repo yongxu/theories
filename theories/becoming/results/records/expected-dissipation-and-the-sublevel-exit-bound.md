@@ -59,7 +59,7 @@ The neutral case is Ville's inequality for the storage read as a supermartingale
 <a id="dependencies--依赖"></a>
 ### Dependencies
 
-- none
+- **formal-reuse**: [a-network-of-dissipative-parts-is-one-part](a-network-of-dissipative-parts-is-one-part.md). The sure case closes sublevels with that record's neutral_pair_invariant (StochasticDissipativity.sure_sublevel_invariant calls Becoming.Kernel.DissipativeOpen.neutral_pair_invariant), over the real-valued scale that record names as one, OperationalSpace.realOrderedScale.
 
 <a id="sources--来源"></a>
 ### Sources
@@ -75,7 +75,9 @@ Aliases: `ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit
 ### History
 
 - 29 November 2026 (row RA): created with the module. Built by an AI implementer from a brief, compiled alone, then with the round's other modules; the statements were read against the source by the session that wrote the brief. Receipt hashes and the validation scope are bound after the joined core run and the package checks.
+- 29 November 2026: dependency added on a-network-of-dissipative-parts-is-one-part (the kernel's ordered scale the sure case is built on), read from the Lean source; neutral_pair_invariant is in that record's module but not among its declarations, and the Ville laws its proofs call are held by no record, so no edge names them.
+- 29 November 2026. The edge to a-network-of-dissipative-parts-is-one-part was retyped: the sure case closes sublevels with that record's neutral_pair_invariant, now among its declarations, and the real scale is that record's one OperationalSpace.realOrderedScale.
 
 </details>
 
-Documentary review UTC: `2026-11-29T12:33:42+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-29T15:40:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

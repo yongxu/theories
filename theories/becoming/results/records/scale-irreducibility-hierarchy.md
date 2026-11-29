@@ -27,7 +27,7 @@
 ## Conditions
 
 - Finite counting assumes capped profiles. The continuous lift takes its stated metric, error and reserve bounds. The core and learned-interface modules use the isolated L1 environment.
-- Pre-registered scale-irreducibility-lab (v1.0.0, freeze 87d9abebe, seeds 6001..6040) supports H3 pooling rescue (1.000 vs 0.000 withdrawal) while keeping DEFEATED walls where k*mu > S_ext (H1, H2: 0.000) and under std=0.95 noise + 1.15/tick stealth drain (H4: 0.000).
+- Pre-registered scale-irreducibility-lab (v1.0.0, freeze 87d9abebe, seeds 6001..6040): every arm survived 0/40 in H1, H2 and H4, so those frozen predictions failed; H1 and H2 were infeasible for every arm by construction (lift caps bind before the horizon). H3's 1.000 vs 0.000 follows from arm constants that differ in more than pooling, an arithmetic illustration of symmetric_harvest_pooling_rescues.
 
 **Not required by this target:**
 
@@ -43,7 +43,7 @@
 - OperatorBoundary proves Type I sector-count jump Fin ((m+1)^k) -> Fin ((m+1)^(k+1)) and local widening alarm contrast in the first algebra, not an explicit cross-depth lifting functor.
 - ScaleIrreducibility never derives Unrestricted concern or normativity from dynamics (scaleIrreducibility_not_entails); actual-world matching stays fallible under Rule 2.
 - **Counterexample:** 14 negative semantic tamper witnesses (T1-T14) across L1 Core, L2 ContinuousMargin, L3 OperatorBoundary, and PeriodicTable verifying every strict inequality, nonempty routing condition, hierarchy depth index, and CHSH > 2 threshold rejects when weakened. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py)
-- **Counterexample:** Pre-registered held-out empirical stress lab (v1.0.0, seeds 6001..6040) keeping three defeated walls unmodified: H1/H2 (0.000 survival where multi-depth step draw exceeds external inflow S_ext, matching dissipation_depth_ceiling) and H4 (0.000 survival under std=0.95 observation aliasing + 1.15/tick stealth drain). [source](../../../../experiments/scale-irreducibility-lab/RESULTS.md)
+- **Counterexample:** Pre-registered held-out empirical stress lab (v1.0.0, seeds 6001..6040) keeping three defeated frozen predictions unmodified: H1/H2 (0.000 survival for every arm, infeasible by construction because each arm passes at most 0.92 of its lift allocation into depth 1 against a draw of 2.46 per step at depths 1 to 3; a frozen survival >= 0.85 prediction that failed, testing no lift or interface mechanism, not an outcome matching dissipation_depth_ceiling) and H4 (0.000 survival under std=0.95 observation aliasing + 1.15/tick stealth drain). [source](../../../../experiments/scale-irreducibility-lab/RESULTS.md)
 
 **Standard boundaries:** No ethical premise is used. The core declarations use no Lean axiom; the periphery declarations cited use only Lean's standard axioms (propext, Quot.sound, Classical.choice), as their receipts report. · Contains no ethical predicate and evaluates neither arising nor ceasing. · Stated for discrete steps. · A law of the formal model; its correspondence to actual systems is a separate obligation. · Names follow the structural naming criteria and are adopted only where the statement has their exact meaning; readings are interpretations, open to revision. · The model omits relations; what it omits it neither shows nor rules out.
 
@@ -51,12 +51,12 @@
 ## Progress
 
 1. Connected contextual anti-ranking and finite counting to their kernel forms, and bounded the error of continuous summaries by their Lipschitz extension condition. [study](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md#what-this-proves-together-uniting-1-and-2)
-2. Ran pre-registered scale-irreducibility-lab (v1.0.0, SHA 87d9abebe, seeds 6001..6040): H3 pooling SUPPORTED (1.000 vs 0.000); H1, H2, and H4 stress wall DEFEATED (0.000). [study](../../../../experiments/scale-irreducibility-lab/RESULTS.md#failures-and-stress-walls-first)
+2. Ran scale-irreducibility-lab (v1.0.0, SHA 87d9abebe, seeds 6001..6040): it prints H3 SUPPORTED and H1, H2, H4 DEFEATED; its README's correction of 29 November 2026 finds H1, H2 infeasible by construction and H3 fixed by arm constants. [study](../../../../experiments/scale-irreducibility-lab/README.md#correction-29-november-2026)
 
 <a id="evidence--证据"></a>
 ## Evidence
 
-Receipt 20261129T003303.700269Z verifies 116 theorems and 165 declarations with 14 optimized semantic mutations. The L1 core and learned-interface module use zero authored axioms. The separate held-out scale lab supported pooling rescue and retained the H1, H2 and H4 defeat walls.
+Receipt 20261129T003303.700269Z verifies 116 theorems and 165 declarations with 14 optimized semantic mutations. The L1 core and learned-interface module use zero authored axioms. In the separate scale lab every arm failed H1, H2 and H4; H1 and H2 were infeasible for every arm by construction, and H3's pooled result is fixed by arm constants that differ in more than pooling (lab README, correction of 29 November 2026).
 
 Canonical source: [ScaleIrreducibility.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility.lean)
 
@@ -97,6 +97,7 @@ Unites impossibility of flat scalar reductions (#1) with a constructive causal r
 | receipt | [scale-irreducibility-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json) | — |
 | provenance | [test_scale_irreducibility_tampers.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py) | — |
 | counterexample | [RESULTS.md](../../../../experiments/scale-irreducibility-lab/RESULTS.md) | — |
+| review | [README.md](../../../../experiments/scale-irreducibility-lab/README.md) | — |
 
 Aliases: `Becoming.ScaleIrreducibility.generated_context_hierarchy_strict`, `Becoming.ScaleIrreducibility.catalyticRate_anti_ranking`, `Becoming.ScaleIrreducibility.crossSupply_exact_summary_sharp_bound`, `Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift`, `Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound`, `Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump`, `Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table`
 
@@ -106,7 +107,8 @@ Aliases: `Becoming.ScaleIrreducibility.generated_context_hierarchy_strict`, `Bec
 - 27 November 2026: Landed Tier B #22 ScaleIrreducibility (5 files, 102 theorems / 150 declarations, 0 authored Core axioms, 14/14 negative tampers, Astra P0/P1/P2 audit resolved) unified with pre-registered scale-irreducibility-lab (v1.0.0, seeds 6001..6040, H3 SUPPORTED, H1/H2/H4 DEFEATED). AI-written.
 - 29 November 2026 (Wave 2A/2B Lean Reconnections): Rule-9 folded 6 ScaleIrreducibility.Core laws onto Core Kernel I (Becoming.Kernel.Enriched & FiniteCounting, 0 core axioms) and added Track C2 LipschitzApproxSummary McShane-Whitney characterization and representation-collapse obstruction walls to ScaleIrreducibility.ContinuousMargin; re-verified under check_scale_irreducibility.py --with-tampers (116 theorems / 165 declarations, 14/14 tampers). AI-written.
 - 29 November 2026 (AI-written). Reconciled the inherited kernel folds and continuous summary bounds with the current package and source-bound receipt.
+- 29 November 2026. The lab's retelling was corrected to its README's correction of that day: H1 and H2 were infeasible for every arm by construction, so their failure tests no lift or interface mechanism and no longer reads as matching dissipation_depth_ceiling, and H3's 1.000 against 0.000 follows from arm constants that differ in more than the pooling rule, so it no longer reads as a supported pooling rescue. The lab README is added as a hashed reference. Declarations, source hashes and proof bindings are unchanged.
 
 </details>
 
-Documentary review UTC: `2026-11-29T00:39:21+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-29T15:02:32+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
