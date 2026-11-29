@@ -2336,12 +2336,12 @@ structure ScaleConcernWitness : Type 2 where
   loveParams : GenerativeViability.LoveFieldWitnessParams
 
 /-- Two conjuncts on the witness, `ConcernKeptNonSealingEntitiesGrow w.coreWitness` and
-`GenerativeViability.GenuineLoveFieldLaw w.loveParams`, plus two closed facts at the fixed W3
+`GenerativeViability.CareKeepsFloorsOnlyEnablingSurvivesExit w.loveParams`, plus two closed facts at the fixed W3
 stages that do not depend on `w`: the `w3HarmMacroStage` viability kernel holds at
 `(w3BlockT, (5, 3))`, and `w3MacroToNextHandoff.pullback` is not `ConcernSealing`. -/
 def ScaleConcernKeptNonSealingEntitiesGrow (w : ScaleConcernWitness) : Prop :=
   ConcernKeptNonSealingEntitiesGrow w.coreWitness ∧
-  GenerativeViability.GenuineLoveFieldLaw w.loveParams ∧
+  GenerativeViability.CareKeepsFloorsOnlyEnablingSurvivesExit w.loveParams ∧
   Viability.Kernel w3HarmMacroStage.base.proc w3HarmMacroStage.base.fullGuard (w3BlockT, (5, 3)) ∧
   ¬ ConcernSealing w3MacroToNextHandoff.pullback
 
@@ -2355,7 +2355,7 @@ witness is `canonicalConcernWitness` and whose love-field parameters are
 theorem scaleConcernKeptNonSealingEntitiesGrow_canonical :
     ScaleConcernKeptNonSealingEntitiesGrow canonicalScaleConcernWitness :=
   ⟨concernKeptNonSealingEntitiesGrow_towerStep,
-   GenerativeViability.genuineLoveFieldLaw_inhabited,
+   GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness,
    w3_micro_to_nextScale_concern_chain.2.1,
    w3_micro_to_nextScale_concern_chain.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
@@ -2367,13 +2367,13 @@ theorem scaleConcern_evaluative_firewall {Pos F : Type} (p : Pos) (f : F)
     (region : Pos → F → Prop) (outside : ∃ p' f', ¬ region p' f') (T N K : Nat) :
     (ScaleConcernKeptNonSealingEntitiesGrow canonicalScaleConcernWitness ∧
       ConcernKeptNonSealingEntitiesGrow canonicalConcernWitness ∧
-      GenerativeViability.GenuineLoveFieldLaw GenerativeViability.witnessLoveFieldParams) ∧
+      GenerativeViability.CareKeepsFloorsOnlyEnablingSurvivesExit GenerativeViability.witnessLoveFieldParams) ∧
     (¬ (∀ (w : ScaleConcernWitness) (sig : Pos → Nat → F → Prop),
         ScaleConcernKeptNonSealingEntitiesGrow w → Unrestricted sig) ∧
      ¬ (∀ (w : ConcernEmergenceWitness) (sig : Pos → Nat → F → Prop),
         ConcernKeptNonSealingEntitiesGrow w → Unrestricted sig) ∧
      ¬ (∀ (lp : GenerativeViability.LoveFieldWitnessParams) (sig : Pos → Nat → F → Prop),
-        GenerativeViability.GenuineLoveFieldLaw lp → Unrestricted sig)) ∧
+        GenerativeViability.CareKeepsFloorsOnlyEnablingSurvivesExit lp → Unrestricted sig)) ∧
     (¬ (∀ (w : ScaleConcernWitness) (wt : Pos → Nat → F → Nat),
         ScaleConcernKeptNonSealingEntitiesGrow w →
         EvaluativeIndependence.PositiveWeight wt →

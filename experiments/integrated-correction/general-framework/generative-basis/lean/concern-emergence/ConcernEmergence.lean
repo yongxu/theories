@@ -15,6 +15,6 @@ barrel (`0` declarations, `0` commands) re-exporting the six submodules:
 - `ConcernEmergence.ContinuousPhase` (`L2`, Mathlib, `0` project-`L3` direct/transitive imports),
 - `ConcernEmergence.CompositionalOpen` (`L2`, port-compatible coupled handoffs and small gain),
 - `ConcernEmergence.QuantumConcern` (`L3`, native `QuantumConcernStage` + operator-tower bridges),
-- `ConcernEmergence.PeriodicTable` (`L1–L3` master synthesis, `CoupledThreeLayerCoreLaw`,
-  `ConcernPhaseRegimeBundleLaw`, and multi-dimensional evaluative firewalls).
+- `ConcernEmergence.PeriodicTable` (`L1–L3` master synthesis, `NonConstantCondensesAcrossThreeLayers`,
+  `ConcernPhaseRegimeCells`, and multi-dimensional evaluative firewalls).
 -/

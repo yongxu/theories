@@ -57,7 +57,7 @@ and cognition about cognition (meta-cognition):
    - `flow_tension_metacog_births_concept_and_opens_correction`: dynamical post-step reserve
      divergence inside one coarse concept triggers `splitBy`, witnesses `OpenedCorrection.OpensAlong`
      directly on `closedLoopProcess`, and certifies `Viability.Kernel`.
-   - `cognitiveFlow_evaluative_firewall`: inhabited `GenuineCognitiveFlowLaw` (`witnessFlowParams`)
+   - `cognitiveFlow_evaluative_firewall`: inhabited `HoldKeepsFloorSteerFalls` (`witnessFlowParams`)
      admits bounded rivals and never entails `Unrestricted`, `NonWindowMyopic`, `BothSupported`
      preference, or risk attitude (`Becoming.EvaluativeIndependence`).
 
@@ -2101,7 +2101,7 @@ theorem flow_tension_metacog_births_concept_and_opens_correction :
 
 def witnessFlowParams : FlowParams := ⟨1, 3, 3, 1, 1, 1, 1⟩
 
-def GenuineCognitiveFlowLaw (fp : FlowParams) (res₀ : Nat) : Prop :=
+def HoldKeepsFloorSteerFalls (fp : FlowParams) (res₀ : Nat) : Prop :=
   0 < fp.floor ∧
   2 ≤ fp.lag ∧
   fp.dHold < fp.dFast ∧
@@ -2111,8 +2111,8 @@ def GenuineCognitiveFlowLaw (fp : FlowParams) (res₀ : Nat) : Prop :=
   ¬ Viability.Kernel (flowProcess (gatedSteerStep fp))
       (fun st => fp.floor ≤ st.res) (initFlowState fp res₀)
 
-theorem genuineCognitiveFlowLaw_inhabited :
-    GenuineCognitiveFlowLaw witnessFlowParams 7 := by
+theorem holdKeepsFloorSteerFalls_witness :
+    HoldKeepsFloorSteerFalls witnessFlowParams 7 := by
   have hMain := inhibitory_hold_strictly_widens_steerable_headroom
     witnessFlowParams 7 (by decide) (by decide) (by decide) (by decide)
   exact ⟨by decide, by decide, by decide, by decide, hMain.2.2.1, hMain.2.2.2.2.2⟩
@@ -2120,42 +2120,42 @@ theorem genuineCognitiveFlowLaw_inhabited :
 theorem cognitiveFlow_evaluative_firewall {F Pos : Type}
     (p : Pos) (f : F) (region : Pos → F → Prop) (outside : ∃ p' f', ¬ region p' f')
     (T N K : Nat) :
-    (GenuineCognitiveFlowLaw witnessFlowParams 7 ∧
+    (HoldKeepsFloorSteerFalls witnessFlowParams 7 ∧
       Rival (Pos := Pos) (F := F) (bounded region) ∧
       ¬ Unrestricted (Pos := Pos) (F := F) (bounded region)) ∧
     ¬ (∀ (pr : FlowParams × Nat),
-        GenuineCognitiveFlowLaw pr.1 pr.2 → ∀ sig : Pos → Nat → F → Prop, Unrestricted sig) ∧
+        HoldKeepsFloorSteerFalls pr.1 pr.2 → ∀ sig : Pos → Nat → F → Prop, Unrestricted sig) ∧
     ¬ (∀ (pr : FlowParams × Nat) (w : Pos → Nat → F → Nat),
-        GenuineCognitiveFlowLaw pr.1 pr.2 →
+        HoldKeepsFloorSteerFalls pr.1 pr.2 →
         EvaluativeIndependence.PositiveWeight w →
         EvaluativeIndependence.NonWindowMyopic w T N K) ∧
     ¬ (∀ (pr : FlowParams × Nat)
          (ord : EvaluativeIndependence.TwoPartyProfile → EvaluativeIndependence.TwoPartyProfile → Prop),
-        GenuineCognitiveFlowLaw pr.1 pr.2 →
+        HoldKeepsFloorSteerFalls pr.1 pr.2 →
         EvaluativeIndependence.StrictOrder ord →
         EvaluativeIndependence.StrictParetoMonotone ord →
         ∀ a b, EvaluativeIndependence.BothSupported b → ¬ EvaluativeIndependence.BothSupported a → ord b a) ∧
     (¬ (∀ (pr : FlowParams × Nat)
           (pref : EvaluativeIndependence.TwoOutcomeLottery → EvaluativeIndependence.TwoOutcomeLottery → Prop),
-        GenuineCognitiveFlowLaw pr.1 pr.2 →
+        HoldKeepsFloorSteerFalls pr.1 pr.2 →
         EvaluativeIndependence.StrictOrder pref →
         EvaluativeIndependence.SwapInvariant pref →
         EvaluativeIndependence.StochasticDominanceMonotone pref →
         pref EvaluativeIndependence.riskyLottery EvaluativeIndependence.safeLottery) ∧
      ¬ (∀ (pr : FlowParams × Nat)
           (pref : EvaluativeIndependence.TwoOutcomeLottery → EvaluativeIndependence.TwoOutcomeLottery → Prop),
-        GenuineCognitiveFlowLaw pr.1 pr.2 →
+        HoldKeepsFloorSteerFalls pr.1 pr.2 →
         EvaluativeIndependence.StrictOrder pref →
         EvaluativeIndependence.SwapInvariant pref →
         EvaluativeIndependence.StochasticDominanceMonotone pref →
         pref EvaluativeIndependence.safeLottery EvaluativeIndependence.riskyLottery)) := by
-  have hInh : GenuineCognitiveFlowLaw (witnessFlowParams, 7).1 (witnessFlowParams, 7).2 :=
-    genuineCognitiveFlowLaw_inhabited
-  exact ⟨Becoming.dynamicsLaw_admits_rival (law := fun pr : FlowParams × Nat => GenuineCognitiveFlowLaw pr.1 pr.2) hInh outside,
-    Becoming.dynamicsLaw_cannot_entail_unrestricted (law := fun pr : FlowParams × Nat => GenuineCognitiveFlowLaw pr.1 pr.2) hInh p f,
-    EvaluativeIndependence.nonWindowMyopic_not_entails (law := fun pr : FlowParams × Nat => GenuineCognitiveFlowLaw pr.1 pr.2) hInh T N K,
-    (EvaluativeIndependence.bothSupported_preference_not_entails (law := fun pr : FlowParams × Nat => GenuineCognitiveFlowLaw pr.1 pr.2) hInh).2,
-    EvaluativeIndependence.risk_attitude_not_entails_both (law := fun pr : FlowParams × Nat => GenuineCognitiveFlowLaw pr.1 pr.2) hInh⟩
+  have hInh : HoldKeepsFloorSteerFalls (witnessFlowParams, 7).1 (witnessFlowParams, 7).2 :=
+    holdKeepsFloorSteerFalls_witness
+  exact ⟨Becoming.dynamicsLaw_admits_rival (law := fun pr : FlowParams × Nat => HoldKeepsFloorSteerFalls pr.1 pr.2) hInh outside,
+    Becoming.dynamicsLaw_cannot_entail_unrestricted (law := fun pr : FlowParams × Nat => HoldKeepsFloorSteerFalls pr.1 pr.2) hInh p f,
+    EvaluativeIndependence.nonWindowMyopic_not_entails (law := fun pr : FlowParams × Nat => HoldKeepsFloorSteerFalls pr.1 pr.2) hInh T N K,
+    (EvaluativeIndependence.bothSupported_preference_not_entails (law := fun pr : FlowParams × Nat => HoldKeepsFloorSteerFalls pr.1 pr.2) hInh).2,
+    EvaluativeIndependence.risk_attitude_not_entails_both (law := fun pr : FlowParams × Nat => HoldKeepsFloorSteerFalls pr.1 pr.2) hInh⟩
 
 /-! ## 4. Frontier 1 — Precision-Calibrated Inhibitory Hold (`止`) Under Pre-Hazard False Alarms -/
 

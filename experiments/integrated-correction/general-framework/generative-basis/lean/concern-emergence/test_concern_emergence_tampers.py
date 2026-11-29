@@ -859,15 +859,15 @@ theorem bistable_hysteresis_irreversibility_probe
             "mode": "append_probe_replace",
             "end_marker": "end ConcernEmergence.PeriodicTable",
             "target_decl": "coupled_core_nonzero_obs_probe",
-            "mutation_summary": "Set l1MacroConcernObs := fun _ => 0 on CoupledThreeLayerCoreWitness (verifying CoupledThreeLayerCoreLaw kills the 0-observable loophole)",
+            "mutation_summary": "Set l1MacroConcernObs := fun _ => 0 on CoupledThreeLayerCoreWitness (verifying NonConstantCondensesAcrossThreeLayers kills the 0-observable loophole)",
             "positive_snippet": """
 theorem coupled_core_nonzero_obs_probe :
     let obs : MacroBlock dom4 eqLeft → ℂ := w2ToggleMacroConcernObs
-    CoupledThreeLayerCoreLaw
+    NonConstantCondensesAcrossThreeLayers
       { canonicalCoupledThreeLayerCoreWitness with
         l1MacroConcernObs := obs
         l3CentralConcernObs := fun α => obs (w1StageSectorEquiv α) } :=
-  coupledThreeLayerCoreLaw_inhabited
+  nonConstantCondensesAcrossThreeLayers_canonical
 """,
             "target": "let obs : MacroBlock dom4 eqLeft → ℂ := w2ToggleMacroConcernObs",
             "replacement": "let obs : MacroBlock dom4 eqLeft → ℂ := fun _ => 0",
@@ -879,14 +879,14 @@ theorem coupled_core_nonzero_obs_probe :
             "mode": "append_probe_replace",
             "end_marker": "end ConcernEmergence.PeriodicTable",
             "target_decl": "coupled_core_nonconst_step_probe",
-            "mutation_summary": "Replace w2ToggleMacroStep with constant fun _ => macroBlockFalse (verifying CoupledThreeLayerCoreLaw rejects constant macro dynamics)",
+            "mutation_summary": "Replace w2ToggleMacroStep with constant fun _ => macroBlockFalse (verifying NonConstantCondensesAcrossThreeLayers rejects constant macro dynamics)",
             "positive_snippet": """
 theorem coupled_core_nonconst_step_probe :
     let step : MacroBlock dom4 eqLeft → MacroBlock dom4 eqLeft := w2ToggleMacroStep
     ∃ s₁ s₂ : Bool × Bool,
       step (condense dom4 eqLeft eqLeft_equiv mem_dom4 s₁) ≠
         step (condense dom4 eqLeft eqLeft_equiv mem_dom4 s₂) :=
-  coupledThreeLayerCoreLaw_inhabited.1.1
+  nonConstantCondensesAcrossThreeLayers_canonical.1.1
 """,
             "target": "let step : MacroBlock dom4 eqLeft → MacroBlock dom4 eqLeft := w2ToggleMacroStep",
             "replacement": "let step : MacroBlock dom4 eqLeft → MacroBlock dom4 eqLeft := fun _ => macroBlockFalse",
@@ -898,13 +898,13 @@ theorem coupled_core_nonconst_step_probe :
             "mode": "append_probe_replace",
             "end_marker": "end ConcernEmergence.PeriodicTable",
             "target_decl": "coupled_core_state_indexed_l3_probe",
-            "mutation_summary": "Replace state-indexed l3StateOf with constant fun _ => towerPlusState 2 (verifying CoupledThreeLayerCoreLaw rejects broken L3 state agreement)",
+            "mutation_summary": "Replace state-indexed l3StateOf with constant fun _ => towerPlusState 2 (verifying NonConstantCondensesAcrossThreeLayers rejects broken L3 state agreement)",
             "positive_snippet": """
 theorem coupled_core_state_indexed_l3_probe :
     let stateOf : MacroBlock dom4 eqLeft → DensityState (StageIdx 2) := w2ToggleL3StateOf
-    CoupledThreeLayerCoreLaw
+    NonConstantCondensesAcrossThreeLayers
       { canonicalCoupledThreeLayerCoreWitness with l3StateOf := stateOf } :=
-  coupledThreeLayerCoreLaw_inhabited
+  nonConstantCondensesAcrossThreeLayers_canonical
 """,
             "target": "let stateOf : MacroBlock dom4 eqLeft → DensityState (StageIdx 2) := w2ToggleL3StateOf",
             "replacement": "let stateOf : MacroBlock dom4 eqLeft → DensityState (StageIdx 2) := fun _ => towerPlusState 2",
