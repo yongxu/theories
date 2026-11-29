@@ -1,0 +1,1960 @@
+{
+  "start": {
+    "freeze": "b469c9b23eebe7f2023796d007716ccf9bcdf3f5",
+    "started_utc": "2026-11-29T06:07:35.624481+00:00",
+    "payloads": [
+      {
+        "family": "wal",
+        "path": "experiments/empirical-closed-loop/results/batch1_sqlite_wal.json",
+        "git_blob": "5067d15225d536c164452df2b1cb69d812731bc4",
+        "bytes": 7250695,
+        "sha256": "6532a029a6c04431aa1bbeded646d1b4dad8e2c26bd298f9e5b9b2feac8a98bd"
+      },
+      {
+        "family": "wal",
+        "path": "experiments/empirical-closed-loop/results/batch4_stationary_sqlite_wal.json",
+        "git_blob": "c824f6e93538ff1b0d4f9c1988cb3122a1d563f7",
+        "bytes": 9110100,
+        "sha256": "957ff954ba74eb8386dc6eb35520a8481a2786580093a04310ae27fd7a914428"
+      },
+      {
+        "family": "plant-analysis",
+        "path": "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/memory-results.json",
+        "git_blob": "cff49b106793fa71ae3d8a676469f25209c18bea",
+        "bytes": 6639087,
+        "sha256": "b8bcb98bee2e4a56fac821b4c15561f389298151f23c2ab91666450ef733f8e9"
+      },
+      {
+        "family": "acquisition",
+        "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/applicability/results.json",
+        "git_blob": "c7863d1289d2862a7e7a50a0fc89b6a36a7d051d",
+        "bytes": 4971277,
+        "sha256": "a63cc7addc0b5e1d3fa19d3f6830f5747f3180c58f4d8188e30bfeeecf9fcb14"
+      },
+      {
+        "family": "acquisition",
+        "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/feedback/recipe-grounding/results.json",
+        "git_blob": "0c5c183931dc62757d1c9e7bd0fc39c4c53eb719",
+        "bytes": 2701531,
+        "sha256": "862291d774782bce01d5f90164ddf14d2822ff2e460e962fb4e7eb36d5e0a023"
+      },
+      {
+        "family": "commons-renewal",
+        "path": "experiments/commons-gated-renewal/results/round2/d1.json",
+        "git_blob": "67ca7a3e11989bb4b5314aeba0617b830372a9b3",
+        "bytes": 2607604,
+        "sha256": "457776ddd48ac52feaf2069e01bf0722091270b8f592f6f078a2ed84a4d54474"
+      }
+    ]
+  },
+  "batch_elapsed_ns": 6911497917,
+  "environment": {
+    "python": "3.11.2",
+    "machine": "arm64",
+    "os": "macOS-27.0.1-arm64-arm-64bit",
+    "gzip": "",
+    "gzip_sha256": "9af5160e41fad1daebe6d9a6afe2cedd06190627fb68ecab5b5244da2f373649"
+  },
+  "fault": null,
+  "fitted": {
+    "deadline_rate_ms_per_mib": 12,
+    "size_content": {
+      "centers": [
+        5.289760271708171,
+        0.3725314670138889,
+        0.050403171115451395
+      ],
+      "scales": [
+        2.2654904716327797,
+        0.20961643353089993,
+        0.022679348458449208
+      ],
+      "weights": [
+        25.19130213468859,
+        -5.571227425467983,
+        -8.463030901110939,
+        -20.77376719456748
+      ]
+    },
+    "fresh_model": {
+      "centers": [
+        5.289760271708171,
+        0.3725314670138889,
+        0.050403171115451395,
+        6.9033644999999995,
+        0.108489990234375
+      ],
+      "scales": [
+        2.2654904716327797,
+        0.20961643353089993,
+        0.022679348458449208,
+        2.4600936734700944,
+        0.10823891920876313
+      ],
+      "weights": [
+        18.945450045837145,
+        -3.563728766942348,
+        -2.6757367386627404,
+        -3.109625598261493,
+        1.3823459501705697,
+        8.907953962084058
+      ]
+    },
+    "probed_examples": [
+      {
+        "features": [
+          8.688068389892578,
+          0.4347941080729167,
+          0.058186848958333336,
+          12.085666,
+          0.059844970703125
+        ],
+        "slow_ms_per_mib": 11.859540622386143
+      },
+      {
+        "features": [
+          2.576380729675293,
+          0.6023457845052084,
+          0.055196126302083336,
+          6.974292,
+          0.052805582682291664
+        ],
+        "slow_ms_per_mib": 15.547423771116453
+      },
+      {
+        "features": [
+          6.914801597595215,
+          0.446685791015625,
+          0.0582275390625,
+          5.498917,
+          0.05206298828125
+        ],
+        "slow_ms_per_mib": 9.96034246650728
+      },
+      {
+        "features": [
+          2.486804962158203,
+          9.1552734375e-05,
+          0.0016276041666666667,
+          8.852708,
+          0.34954833984375
+        ],
+        "slow_ms_per_mib": 56.13127853776571
+      },
+      {
+        "features": [
+          4.740979194641113,
+          0.5527140299479166,
+          0.07352701822916667,
+          4.810125,
+          0.055898030598958336
+        ],
+        "slow_ms_per_mib": 8.563148525496366
+      },
+      {
+        "features": [
+          6.331526756286621,
+          0.19855753580729166,
+          0.055653889973958336,
+          6.859375,
+          0.080780029296875
+        ],
+        "slow_ms_per_mib": 15.563538115377613
+      },
+      {
+        "features": [
+          6.331526756286621,
+          0.19855753580729166,
+          0.055653889973958336,
+          5.421084,
+          0.080780029296875
+        ],
+        "slow_ms_per_mib": 13.240276670514485
+      },
+      {
+        "features": [
+          6.914801597595215,
+          0.446685791015625,
+          0.0582275390625,
+          5.456083,
+          0.05206298828125
+        ],
+        "slow_ms_per_mib": 9.270686525885862
+      },
+      {
+        "features": [
+          2.486804962158203,
+          9.1552734375e-05,
+          0.0016276041666666667,
+          9.332208,
+          0.34954833984375
+        ],
+        "slow_ms_per_mib": 54.31747163749097
+      },
+      {
+        "features": [
+          4.740979194641113,
+          0.5527140299479166,
+          0.07352701822916667,
+          5.79975,
+          0.055898030598958336
+        ],
+        "slow_ms_per_mib": 9.340501863002203
+      },
+      {
+        "features": [
+          2.576380729675293,
+          0.6023457845052084,
+          0.055196126302083336,
+          5.061708,
+          0.052805582682291664
+        ],
+        "slow_ms_per_mib": 17.158599073038214
+      },
+      {
+        "features": [
+          8.688068389892578,
+          0.4347941080729167,
+          0.058186848958333336,
+          9.964041,
+          0.059844970703125
+        ],
+        "slow_ms_per_mib": 10.622700680782868
+      },
+      {
+        "features": [
+          8.688068389892578,
+          0.4347941080729167,
+          0.058186848958333336,
+          13.372959,
+          0.059844970703125
+        ],
+        "slow_ms_per_mib": 7.226894078440413
+      },
+      {
+        "features": [
+          6.331526756286621,
+          0.19855753580729166,
+          0.055653889973958336,
+          5.677666,
+          0.080780029296875
+        ],
+        "slow_ms_per_mib": 16.098059113277472
+      },
+      {
+        "features": [
+          6.914801597595215,
+          0.446685791015625,
+          0.0582275390625,
+          5.082042,
+          0.05206298828125
+        ],
+        "slow_ms_per_mib": 8.4722665102024
+      },
+      {
+        "features": [
+          2.486804962158203,
+          9.1552734375e-05,
+          0.0016276041666666667,
+          10.584625,
+          0.34954833984375
+        ],
+        "slow_ms_per_mib": 63.93702739840559
+      },
+      {
+        "features": [
+          4.740979194641113,
+          0.5527140299479166,
+          0.07352701822916667,
+          5.389959,
+          0.055898030598958336
+        ],
+        "slow_ms_per_mib": 11.233702535585927
+      },
+      {
+        "features": [
+          2.576380729675293,
+          0.6023457845052084,
+          0.055196126302083336,
+          5.687833,
+          0.052805582682291664
+        ],
+        "slow_ms_per_mib": 10.081875594246373
+      },
+      {
+        "features": [
+          6.914801597595215,
+          0.446685791015625,
+          0.0582275390625,
+          4.987791,
+          0.05206298828125
+        ],
+        "slow_ms_per_mib": 7.19064983980046
+      },
+      {
+        "features": [
+          4.740979194641113,
+          0.5527140299479166,
+          0.07352701822916667,
+          4.826875,
+          0.055898030598958336
+        ],
+        "slow_ms_per_mib": 15.485874328026382
+      },
+      {
+        "features": [
+          6.331526756286621,
+          0.19855753580729166,
+          0.055653889973958336,
+          5.51875,
+          0.080780029296875
+        ],
+        "slow_ms_per_mib": 13.60057033866253
+      },
+      {
+        "features": [
+          8.688068389892578,
+          0.4347941080729167,
+          0.058186848958333336,
+          5.027166,
+          0.059844970703125
+        ],
+        "slow_ms_per_mib": 7.408229897784657
+      },
+      {
+        "features": [
+          2.576380729675293,
+          0.6023457845052084,
+          0.055196126302083336,
+          4.891917,
+          0.052805582682291664
+        ],
+        "slow_ms_per_mib": 8.455611683893318
+      },
+      {
+        "features": [
+          2.486804962158203,
+          9.1552734375e-05,
+          0.0016276041666666667,
+          8.517208,
+          0.34954833984375
+        ],
+        "slow_ms_per_mib": 53.92453129240177
+      }
+    ]
+  },
+  "diagnostics": {
+    "deadline_grid": [
+      {
+        "rate": 4,
+        "on_time": {
+          "always_fast": 0,
+          "always_slow": 0,
+          "probe_then_slow": 0
+        }
+      },
+      {
+        "rate": 6,
+        "on_time": {
+          "always_fast": 0,
+          "always_slow": 0,
+          "probe_then_slow": 0
+        }
+      },
+      {
+        "rate": 8,
+        "on_time": {
+          "always_fast": 3,
+          "always_slow": 8,
+          "probe_then_slow": 2
+        }
+      },
+      {
+        "rate": 10,
+        "on_time": {
+          "always_fast": 14,
+          "always_slow": 11,
+          "probe_then_slow": 8
+        }
+      },
+      {
+        "rate": 12,
+        "on_time": {
+          "always_fast": 20,
+          "always_slow": 14,
+          "probe_then_slow": 12
+        }
+      },
+      {
+        "rate": 15,
+        "on_time": {
+          "always_fast": 22,
+          "always_slow": 19,
+          "probe_then_slow": 15
+        }
+      },
+      {
+        "rate": 18,
+        "on_time": {
+          "always_fast": 23,
+          "always_slow": 20,
+          "probe_then_slow": 19
+        }
+      },
+      {
+        "rate": 22,
+        "on_time": {
+          "always_fast": 23,
+          "always_slow": 20,
+          "probe_then_slow": 20
+        }
+      },
+      {
+        "rate": 27,
+        "on_time": {
+          "always_fast": 23,
+          "always_slow": 20,
+          "probe_then_slow": 20
+        }
+      },
+      {
+        "rate": 33,
+        "on_time": {
+          "always_fast": 23,
+          "always_slow": 20,
+          "probe_then_slow": 20
+        }
+      },
+      {
+        "rate": 40,
+        "on_time": {
+          "always_fast": 24,
+          "always_slow": 20,
+          "probe_then_slow": 20
+        }
+      },
+      {
+        "rate": 52,
+        "on_time": {
+          "always_fast": 24,
+          "always_slow": 20,
+          "probe_then_slow": 20
+        }
+      },
+      {
+        "rate": 68,
+        "on_time": {
+          "always_fast": 24,
+          "always_slow": 22,
+          "probe_then_slow": 24
+        }
+      },
+      {
+        "rate": 88,
+        "on_time": {
+          "always_fast": 24,
+          "always_slow": 23,
+          "probe_then_slow": 24
+        }
+      }
+    ],
+    "payloads_with_one_percent_extra_savings": [
+      "experiments/commons-gated-renewal/results/round2/d1.json",
+      "experiments/empirical-closed-loop/results/batch1_sqlite_wal.json",
+      "experiments/empirical-closed-loop/results/batch4_stationary_sqlite_wal.json",
+      "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/memory-results.json",
+      "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/applicability/results.json",
+      "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/feedback/recipe-grounding/results.json"
+    ]
+  },
+  "jobs": [
+    {
+      "repetition": 1,
+      "path": "experiments/empirical-closed-loop/results/batch4_stationary_sqlite_wal.json",
+      "input_bytes": 9110100,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        8.688068389892578,
+        0.4347941080729167,
+        0.058186848958333336
+      ],
+      "probe": {
+        "ns": 12085666,
+        "bytes": 5883
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 115439333,
+      "compression_ns": 103036500,
+      "archive_bytes": 295593,
+      "archive_sha256": "c909154ac98a85266d3a7aef0aa6e0c04b6ef5bfc32d184b84caae3b809131be",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/empirical-closed-loop/results/batch4_stationary_sqlite_wal.json",
+      "input_bytes": 9110100,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        8.688068389892578,
+        0.4347941080729167,
+        0.058186848958333336
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 112504167,
+      "compression_ns": 112501875,
+      "archive_bytes": 295593,
+      "archive_sha256": "c909154ac98a85266d3a7aef0aa6e0c04b6ef5bfc32d184b84caae3b809131be",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/empirical-closed-loop/results/batch4_stationary_sqlite_wal.json",
+      "input_bytes": 9110100,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 123299750,
+      "compression_ns": 123297625,
+      "archive_bytes": 555114,
+      "archive_sha256": "b198f3012f662733ee4e317f201ca7731be4fa7f7825475a14853e6ea1fb439c",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/feedback/recipe-grounding/results.json",
+      "input_bytes": 2701531,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        2.576380729675293,
+        0.6023457845052084,
+        0.055196126302083336
+      ],
+      "probe": {
+        "ns": 6974292,
+        "bytes": 5191
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 47350291,
+      "compression_ns": 40056083,
+      "archive_bytes": 79150,
+      "archive_sha256": "fb5c230757b2f79b8dbe62e46c143d41cb523a0d4533b8f94322d664549113a2",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/feedback/recipe-grounding/results.json",
+      "input_bytes": 2701531,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 42194542,
+      "compression_ns": 42192208,
+      "archive_bytes": 174149,
+      "archive_sha256": "3fb44b77676cbff83d7f7db59d054ba3965f42011ef7a88cf62ce41f9b3c7dee",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/feedback/recipe-grounding/results.json",
+      "input_bytes": 2701531,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        2.576380729675293,
+        0.6023457845052084,
+        0.055196126302083336
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 29159708,
+      "compression_ns": 29158125,
+      "archive_bytes": 79150,
+      "archive_sha256": "fb5c230757b2f79b8dbe62e46c143d41cb523a0d4533b8f94322d664549113a2",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/empirical-closed-loop/results/batch1_sqlite_wal.json",
+      "input_bytes": 7250695,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 64442583,
+      "compression_ns": 64441500,
+      "archive_bytes": 435408,
+      "archive_sha256": "99635560e2119bb59deb0ae2880b6d79da2333ea3d41a6b837e631cd40e8db10",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/empirical-closed-loop/results/batch1_sqlite_wal.json",
+      "input_bytes": 7250695,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        6.914801597595215,
+        0.446685791015625,
+        0.0582275390625
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 92769083,
+      "compression_ns": 92766792,
+      "archive_bytes": 228214,
+      "archive_sha256": "a3659bd5fb75ee7b7d797b6c0b9ee6406e0924a3b3d9c5b95b450fdac28dcdf1",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/empirical-closed-loop/results/batch1_sqlite_wal.json",
+      "input_bytes": 7250695,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        6.914801597595215,
+        0.446685791015625,
+        0.0582275390625
+      ],
+      "probe": {
+        "ns": 5498917,
+        "bytes": 5118
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 74638917,
+      "compression_ns": 68873792,
+      "archive_bytes": 228214,
+      "archive_sha256": "a3659bd5fb75ee7b7d797b6c0b9ee6406e0924a3b3d9c5b95b450fdac28dcdf1",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/commons-gated-renewal/results/round2/d1.json",
+      "input_bytes": 2607604,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        2.486804962158203,
+        9.1552734375e-05,
+        0.0016276041666666667
+      ],
+      "probe": {
+        "ns": 8852708,
+        "bytes": 34362
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 148592792,
+      "compression_ns": 139587542,
+      "archive_bytes": 981874,
+      "archive_sha256": "454aef94d9417c9d7327c8adcc4739503a12a2e7b0ea9e417f4a243fb7a501c2",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/commons-gated-renewal/results/round2/d1.json",
+      "input_bytes": 2607604,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        2.486804962158203,
+        9.1552734375e-05,
+        0.0016276041666666667
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 146333292,
+      "compression_ns": 146330959,
+      "archive_bytes": 981874,
+      "archive_sha256": "454aef94d9417c9d7327c8adcc4739503a12a2e7b0ea9e417f4a243fb7a501c2",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/commons-gated-renewal/results/round2/d1.json",
+      "input_bytes": 2607604,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 31645000,
+      "compression_ns": 31643125,
+      "archive_bytes": 1030903,
+      "archive_sha256": "0023f67bc7428f956c0fbbf862e73579bb6f4791b9a5db9693ef58b75d7516d5",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/applicability/results.json",
+      "input_bytes": 4971277,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        4.740979194641113,
+        0.5527140299479166,
+        0.07352701822916667
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 39951209,
+      "compression_ns": 39949750,
+      "archive_bytes": 146050,
+      "archive_sha256": "deb0c93a6b8476bd7fb1523857526a69f001f6280bbeb2ca19e8fdf13ad867cb",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/applicability/results.json",
+      "input_bytes": 4971277,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        4.740979194641113,
+        0.5527140299479166,
+        0.07352701822916667
+      ],
+      "probe": {
+        "ns": 4810125,
+        "bytes": 5495
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 45687792,
+      "compression_ns": 40597709,
+      "archive_bytes": 146050,
+      "archive_sha256": "deb0c93a6b8476bd7fb1523857526a69f001f6280bbeb2ca19e8fdf13ad867cb",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/applicability/results.json",
+      "input_bytes": 4971277,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 45722208,
+      "compression_ns": 45720875,
+      "archive_bytes": 253865,
+      "archive_sha256": "a9a90c753f52b1dbbb20ac71e7bad58499f9ad9ef21b5813f6e3a5b227a3a0e4",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/memory-results.json",
+      "input_bytes": 6639087,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        6.331526756286621,
+        0.19855753580729166,
+        0.055653889973958336
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 96500125,
+      "compression_ns": 96498916,
+      "archive_bytes": 715877,
+      "archive_sha256": "e4d2ae723915d3b61d09ecb6f35e2e20abe5c55ab53b0869fe6f195aa9037447",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/memory-results.json",
+      "input_bytes": 6639087,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 71297959,
+      "compression_ns": 71294292,
+      "archive_bytes": 817963,
+      "archive_sha256": "6db85251e88985c271bee728020908b05d917cc2740d2c3279a8dfea340f03cc",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/memory-results.json",
+      "input_bytes": 6639087,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        6.331526756286621,
+        0.19855753580729166,
+        0.055653889973958336
+      ],
+      "probe": {
+        "ns": 6859375,
+        "bytes": 7941
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 105634292,
+      "compression_ns": 98540958,
+      "archive_bytes": 715877,
+      "archive_sha256": "e4d2ae723915d3b61d09ecb6f35e2e20abe5c55ab53b0869fe6f195aa9037447",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/memory-results.json",
+      "input_bytes": 6639087,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        6.331526756286621,
+        0.19855753580729166,
+        0.055653889973958336
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 99421917,
+      "compression_ns": 99413375,
+      "archive_bytes": 715877,
+      "archive_sha256": "e4d2ae723915d3b61d09ecb6f35e2e20abe5c55ab53b0869fe6f195aa9037447",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/memory-results.json",
+      "input_bytes": 6639087,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 75592250,
+      "compression_ns": 75590834,
+      "archive_bytes": 817963,
+      "archive_sha256": "6db85251e88985c271bee728020908b05d917cc2740d2c3279a8dfea340f03cc",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/memory-results.json",
+      "input_bytes": 6639087,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        6.331526756286621,
+        0.19855753580729166,
+        0.055653889973958336
+      ],
+      "probe": {
+        "ns": 5421084,
+        "bytes": 7941
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 89489583,
+      "compression_ns": 83831166,
+      "archive_bytes": 715877,
+      "archive_sha256": "e4d2ae723915d3b61d09ecb6f35e2e20abe5c55ab53b0869fe6f195aa9037447",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/empirical-closed-loop/results/batch1_sqlite_wal.json",
+      "input_bytes": 7250695,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 59081958,
+      "compression_ns": 59080500,
+      "archive_bytes": 435408,
+      "archive_sha256": "99635560e2119bb59deb0ae2880b6d79da2333ea3d41a6b837e631cd40e8db10",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/empirical-closed-loop/results/batch1_sqlite_wal.json",
+      "input_bytes": 7250695,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        6.914801597595215,
+        0.446685791015625,
+        0.0582275390625
+      ],
+      "probe": {
+        "ns": 5456083,
+        "bytes": 5118
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 69847208,
+      "compression_ns": 64104958,
+      "archive_bytes": 228214,
+      "archive_sha256": "a3659bd5fb75ee7b7d797b6c0b9ee6406e0924a3b3d9c5b95b450fdac28dcdf1",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/empirical-closed-loop/results/batch1_sqlite_wal.json",
+      "input_bytes": 7250695,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        6.914801597595215,
+        0.446685791015625,
+        0.0582275390625
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 58499791,
+      "compression_ns": 58497708,
+      "archive_bytes": 228214,
+      "archive_sha256": "a3659bd5fb75ee7b7d797b6c0b9ee6406e0924a3b3d9c5b95b450fdac28dcdf1",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/commons-gated-renewal/results/round2/d1.json",
+      "input_bytes": 2607604,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        2.486804962158203,
+        9.1552734375e-05,
+        0.0016276041666666667
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 187361291,
+      "compression_ns": 187360000,
+      "archive_bytes": 981874,
+      "archive_sha256": "454aef94d9417c9d7327c8adcc4739503a12a2e7b0ea9e417f4a243fb7a501c2",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/commons-gated-renewal/results/round2/d1.json",
+      "input_bytes": 2607604,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 34239625,
+      "compression_ns": 34238375,
+      "archive_bytes": 1030903,
+      "archive_sha256": "0023f67bc7428f956c0fbbf862e73579bb6f4791b9a5db9693ef58b75d7516d5",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/commons-gated-renewal/results/round2/d1.json",
+      "input_bytes": 2607604,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        2.486804962158203,
+        9.1552734375e-05,
+        0.0016276041666666667
+      ],
+      "probe": {
+        "ns": 9332208,
+        "bytes": 34362
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 144554083,
+      "compression_ns": 135076958,
+      "archive_bytes": 981874,
+      "archive_sha256": "454aef94d9417c9d7327c8adcc4739503a12a2e7b0ea9e417f4a243fb7a501c2",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/applicability/results.json",
+      "input_bytes": 4971277,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        4.740979194641113,
+        0.5527140299479166,
+        0.07352701822916667
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 39974875,
+      "compression_ns": 39973375,
+      "archive_bytes": 146050,
+      "archive_sha256": "deb0c93a6b8476bd7fb1523857526a69f001f6280bbeb2ca19e8fdf13ad867cb",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/applicability/results.json",
+      "input_bytes": 4971277,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 44915083,
+      "compression_ns": 44913958,
+      "archive_bytes": 253865,
+      "archive_sha256": "a9a90c753f52b1dbbb20ac71e7bad58499f9ad9ef21b5813f6e3a5b227a3a0e4",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/applicability/results.json",
+      "input_bytes": 4971277,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        4.740979194641113,
+        0.5527140299479166,
+        0.07352701822916667
+      ],
+      "probe": {
+        "ns": 5799750,
+        "bytes": 5495
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 50387208,
+      "compression_ns": 44283125,
+      "archive_bytes": 146050,
+      "archive_sha256": "deb0c93a6b8476bd7fb1523857526a69f001f6280bbeb2ca19e8fdf13ad867cb",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/feedback/recipe-grounding/results.json",
+      "input_bytes": 2701531,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 27711750,
+      "compression_ns": 27709500,
+      "archive_bytes": 174149,
+      "archive_sha256": "3fb44b77676cbff83d7f7db59d054ba3965f42011ef7a88cf62ce41f9b3c7dee",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/feedback/recipe-grounding/results.json",
+      "input_bytes": 2701531,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        2.576380729675293,
+        0.6023457845052084,
+        0.055196126302083336
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 29077084,
+      "compression_ns": 29075667,
+      "archive_bytes": 79150,
+      "archive_sha256": "fb5c230757b2f79b8dbe62e46c143d41cb523a0d4533b8f94322d664549113a2",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/feedback/recipe-grounding/results.json",
+      "input_bytes": 2701531,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        2.576380729675293,
+        0.6023457845052084,
+        0.055196126302083336
+      ],
+      "probe": {
+        "ns": 5061708,
+        "bytes": 5191
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 49556584,
+      "compression_ns": 44207084,
+      "archive_bytes": 79150,
+      "archive_sha256": "fb5c230757b2f79b8dbe62e46c143d41cb523a0d4533b8f94322d664549113a2",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/empirical-closed-loop/results/batch4_stationary_sqlite_wal.json",
+      "input_bytes": 9110100,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        8.688068389892578,
+        0.4347941080729167,
+        0.058186848958333336
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 105435625,
+      "compression_ns": 105434167,
+      "archive_bytes": 295593,
+      "archive_sha256": "c909154ac98a85266d3a7aef0aa6e0c04b6ef5bfc32d184b84caae3b809131be",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/empirical-closed-loop/results/batch4_stationary_sqlite_wal.json",
+      "input_bytes": 9110100,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 90972375,
+      "compression_ns": 90970709,
+      "archive_bytes": 555114,
+      "archive_sha256": "b198f3012f662733ee4e317f201ca7731be4fa7f7825475a14853e6ea1fb439c",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/empirical-closed-loop/results/batch4_stationary_sqlite_wal.json",
+      "input_bytes": 9110100,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        8.688068389892578,
+        0.4347941080729167,
+        0.058186848958333336
+      ],
+      "probe": {
+        "ns": 9964041,
+        "bytes": 5883
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 102540750,
+      "compression_ns": 92290750,
+      "archive_bytes": 295593,
+      "archive_sha256": "c909154ac98a85266d3a7aef0aa6e0c04b6ef5bfc32d184b84caae3b809131be",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/empirical-closed-loop/results/batch4_stationary_sqlite_wal.json",
+      "input_bytes": 9110100,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        8.688068389892578,
+        0.4347941080729167,
+        0.058186848958333336
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 64210667,
+      "compression_ns": 64204834,
+      "archive_bytes": 295593,
+      "archive_sha256": "c909154ac98a85266d3a7aef0aa6e0c04b6ef5bfc32d184b84caae3b809131be",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/empirical-closed-loop/results/batch4_stationary_sqlite_wal.json",
+      "input_bytes": 9110100,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        8.688068389892578,
+        0.4347941080729167,
+        0.058186848958333336
+      ],
+      "probe": {
+        "ns": 13372959,
+        "bytes": 5883
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 76437709,
+      "compression_ns": 62787750,
+      "archive_bytes": 295593,
+      "archive_sha256": "c909154ac98a85266d3a7aef0aa6e0c04b6ef5bfc32d184b84caae3b809131be",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/empirical-closed-loop/results/batch4_stationary_sqlite_wal.json",
+      "input_bytes": 9110100,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 73578250,
+      "compression_ns": 73576458,
+      "archive_bytes": 555114,
+      "archive_sha256": "b198f3012f662733ee4e317f201ca7731be4fa7f7825475a14853e6ea1fb439c",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/memory-results.json",
+      "input_bytes": 6639087,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 69011250,
+      "compression_ns": 69009500,
+      "archive_bytes": 817963,
+      "archive_sha256": "6db85251e88985c271bee728020908b05d917cc2740d2c3279a8dfea340f03cc",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/memory-results.json",
+      "input_bytes": 6639087,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        6.331526756286621,
+        0.19855753580729166,
+        0.055653889973958336
+      ],
+      "probe": {
+        "ns": 5677666,
+        "bytes": 7941
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 107847834,
+      "compression_ns": 101925292,
+      "archive_bytes": 715877,
+      "archive_sha256": "e4d2ae723915d3b61d09ecb6f35e2e20abe5c55ab53b0869fe6f195aa9037447",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/memory-results.json",
+      "input_bytes": 6639087,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        6.331526756286621,
+        0.19855753580729166,
+        0.055653889973958336
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 95908041,
+      "compression_ns": 95906083,
+      "archive_bytes": 715877,
+      "archive_sha256": "e4d2ae723915d3b61d09ecb6f35e2e20abe5c55ab53b0869fe6f195aa9037447",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/empirical-closed-loop/results/batch1_sqlite_wal.json",
+      "input_bytes": 7250695,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        6.914801597595215,
+        0.446685791015625,
+        0.0582275390625
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 65129292,
+      "compression_ns": 65127083,
+      "archive_bytes": 228214,
+      "archive_sha256": "a3659bd5fb75ee7b7d797b6c0b9ee6406e0924a3b3d9c5b95b450fdac28dcdf1",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/empirical-closed-loop/results/batch1_sqlite_wal.json",
+      "input_bytes": 7250695,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        6.914801597595215,
+        0.446685791015625,
+        0.0582275390625
+      ],
+      "probe": {
+        "ns": 5082042,
+        "bytes": 5118
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 63931833,
+      "compression_ns": 58584042,
+      "archive_bytes": 228214,
+      "archive_sha256": "a3659bd5fb75ee7b7d797b6c0b9ee6406e0924a3b3d9c5b95b450fdac28dcdf1",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/empirical-closed-loop/results/batch1_sqlite_wal.json",
+      "input_bytes": 7250695,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 71680417,
+      "compression_ns": 71677834,
+      "archive_bytes": 435408,
+      "archive_sha256": "99635560e2119bb59deb0ae2880b6d79da2333ea3d41a6b837e631cd40e8db10",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/commons-gated-renewal/results/round2/d1.json",
+      "input_bytes": 2607604,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        2.486804962158203,
+        9.1552734375e-05,
+        0.0016276041666666667
+      ],
+      "probe": {
+        "ns": 10584625,
+        "bytes": 34362
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 169735542,
+      "compression_ns": 158998917,
+      "archive_bytes": 981874,
+      "archive_sha256": "454aef94d9417c9d7327c8adcc4739503a12a2e7b0ea9e417f4a243fb7a501c2",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/commons-gated-renewal/results/round2/d1.json",
+      "input_bytes": 2607604,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        2.486804962158203,
+        9.1552734375e-05,
+        0.0016276041666666667
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 474066750,
+      "compression_ns": 474060833,
+      "archive_bytes": 981874,
+      "archive_sha256": "454aef94d9417c9d7327c8adcc4739503a12a2e7b0ea9e417f4a243fb7a501c2",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/commons-gated-renewal/results/round2/d1.json",
+      "input_bytes": 2607604,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 97722042,
+      "compression_ns": 97720417,
+      "archive_bytes": 1030903,
+      "archive_sha256": "0023f67bc7428f956c0fbbf862e73579bb6f4791b9a5db9693ef58b75d7516d5",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/applicability/results.json",
+      "input_bytes": 4971277,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 46900125,
+      "compression_ns": 46897959,
+      "archive_bytes": 253865,
+      "archive_sha256": "a9a90c753f52b1dbbb20ac71e7bad58499f9ad9ef21b5813f6e3a5b227a3a0e4",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/applicability/results.json",
+      "input_bytes": 4971277,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        4.740979194641113,
+        0.5527140299479166,
+        0.07352701822916667
+      ],
+      "probe": {
+        "ns": 5389959,
+        "bytes": 5495
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 58939250,
+      "compression_ns": 53258750,
+      "archive_bytes": 146050,
+      "archive_sha256": "deb0c93a6b8476bd7fb1523857526a69f001f6280bbeb2ca19e8fdf13ad867cb",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/applicability/results.json",
+      "input_bytes": 4971277,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        4.740979194641113,
+        0.5527140299479166,
+        0.07352701822916667
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 46034291,
+      "compression_ns": 46032625,
+      "archive_bytes": 146050,
+      "archive_sha256": "deb0c93a6b8476bd7fb1523857526a69f001f6280bbeb2ca19e8fdf13ad867cb",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/feedback/recipe-grounding/results.json",
+      "input_bytes": 2701531,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 24355334,
+      "compression_ns": 24353959,
+      "archive_bytes": 174149,
+      "archive_sha256": "3fb44b77676cbff83d7f7db59d054ba3965f42011ef7a88cf62ce41f9b3c7dee",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/feedback/recipe-grounding/results.json",
+      "input_bytes": 2701531,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        2.576380729675293,
+        0.6023457845052084,
+        0.055196126302083336
+      ],
+      "probe": {
+        "ns": 5687833,
+        "bytes": 5191
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 31962500,
+      "compression_ns": 25974750,
+      "archive_bytes": 79150,
+      "archive_sha256": "fb5c230757b2f79b8dbe62e46c143d41cb523a0d4533b8f94322d664549113a2",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/feedback/recipe-grounding/results.json",
+      "input_bytes": 2701531,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        2.576380729675293,
+        0.6023457845052084,
+        0.055196126302083336
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 21406417,
+      "compression_ns": 21405083,
+      "archive_bytes": 79150,
+      "archive_sha256": "fb5c230757b2f79b8dbe62e46c143d41cb523a0d4533b8f94322d664549113a2",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/empirical-closed-loop/results/batch1_sqlite_wal.json",
+      "input_bytes": 7250695,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        6.914801597595215,
+        0.446685791015625,
+        0.0582275390625
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 51053875,
+      "compression_ns": 51046834,
+      "archive_bytes": 228214,
+      "archive_sha256": "a3659bd5fb75ee7b7d797b6c0b9ee6406e0924a3b3d9c5b95b450fdac28dcdf1",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/empirical-closed-loop/results/batch1_sqlite_wal.json",
+      "input_bytes": 7250695,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 54448917,
+      "compression_ns": 54447458,
+      "archive_bytes": 435408,
+      "archive_sha256": "99635560e2119bb59deb0ae2880b6d79da2333ea3d41a6b837e631cd40e8db10",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/empirical-closed-loop/results/batch1_sqlite_wal.json",
+      "input_bytes": 7250695,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        6.914801597595215,
+        0.446685791015625,
+        0.0582275390625
+      ],
+      "probe": {
+        "ns": 4987791,
+        "bytes": 5118
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 54988167,
+      "compression_ns": 49721917,
+      "archive_bytes": 228214,
+      "archive_sha256": "a3659bd5fb75ee7b7d797b6c0b9ee6406e0924a3b3d9c5b95b450fdac28dcdf1",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/applicability/results.json",
+      "input_bytes": 4971277,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        4.740979194641113,
+        0.5527140299479166,
+        0.07352701822916667
+      ],
+      "probe": {
+        "ns": 4826875,
+        "bytes": 5495
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 78540292,
+      "compression_ns": 73418208,
+      "archive_bytes": 146050,
+      "archive_sha256": "deb0c93a6b8476bd7fb1523857526a69f001f6280bbeb2ca19e8fdf13ad867cb",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/applicability/results.json",
+      "input_bytes": 4971277,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 40543875,
+      "compression_ns": 40540250,
+      "archive_bytes": 253865,
+      "archive_sha256": "a9a90c753f52b1dbbb20ac71e7bad58499f9ad9ef21b5813f6e3a5b227a3a0e4",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/applicability/results.json",
+      "input_bytes": 4971277,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        4.740979194641113,
+        0.5527140299479166,
+        0.07352701822916667
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 39407625,
+      "compression_ns": 39405416,
+      "archive_bytes": 146050,
+      "archive_sha256": "deb0c93a6b8476bd7fb1523857526a69f001f6280bbeb2ca19e8fdf13ad867cb",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/memory-results.json",
+      "input_bytes": 6639087,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 53676750,
+      "compression_ns": 53675417,
+      "archive_bytes": 817963,
+      "archive_sha256": "6db85251e88985c271bee728020908b05d917cc2740d2c3279a8dfea340f03cc",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/memory-results.json",
+      "input_bytes": 6639087,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        6.331526756286621,
+        0.19855753580729166,
+        0.055653889973958336
+      ],
+      "probe": {
+        "ns": 5518750,
+        "bytes": 7941
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 91865375,
+      "compression_ns": 86112375,
+      "archive_bytes": 715877,
+      "archive_sha256": "e4d2ae723915d3b61d09ecb6f35e2e20abe5c55ab53b0869fe6f195aa9037447",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/memory-results.json",
+      "input_bytes": 6639087,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        6.331526756286621,
+        0.19855753580729166,
+        0.055653889973958336
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 84556750,
+      "compression_ns": 84555250,
+      "archive_bytes": 715877,
+      "archive_sha256": "e4d2ae723915d3b61d09ecb6f35e2e20abe5c55ab53b0869fe6f195aa9037447",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/empirical-closed-loop/results/batch4_stationary_sqlite_wal.json",
+      "input_bytes": 9110100,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        8.688068389892578,
+        0.4347941080729167,
+        0.058186848958333336
+      ],
+      "probe": {
+        "ns": 5027166,
+        "bytes": 5883
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 69658250,
+      "compression_ns": 64363208,
+      "archive_bytes": 295593,
+      "archive_sha256": "c909154ac98a85266d3a7aef0aa6e0c04b6ef5bfc32d184b84caae3b809131be",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/empirical-closed-loop/results/batch4_stationary_sqlite_wal.json",
+      "input_bytes": 9110100,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 69184250,
+      "compression_ns": 69181958,
+      "archive_bytes": 555114,
+      "archive_sha256": "b198f3012f662733ee4e317f201ca7731be4fa7f7825475a14853e6ea1fb439c",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/empirical-closed-loop/results/batch4_stationary_sqlite_wal.json",
+      "input_bytes": 9110100,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        8.688068389892578,
+        0.4347941080729167,
+        0.058186848958333336
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 65364125,
+      "compression_ns": 65362083,
+      "archive_bytes": 295593,
+      "archive_sha256": "c909154ac98a85266d3a7aef0aa6e0c04b6ef5bfc32d184b84caae3b809131be",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/feedback/recipe-grounding/results.json",
+      "input_bytes": 2701531,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        2.576380729675293,
+        0.6023457845052084,
+        0.055196126302083336
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 21647583,
+      "compression_ns": 21646083,
+      "archive_bytes": 79150,
+      "archive_sha256": "fb5c230757b2f79b8dbe62e46c143d41cb523a0d4533b8f94322d664549113a2",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/feedback/recipe-grounding/results.json",
+      "input_bytes": 2701531,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        2.576380729675293,
+        0.6023457845052084,
+        0.055196126302083336
+      ],
+      "probe": {
+        "ns": 4891917,
+        "bytes": 5191
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 26969167,
+      "compression_ns": 21784875,
+      "archive_bytes": 79150,
+      "archive_sha256": "fb5c230757b2f79b8dbe62e46c143d41cb523a0d4533b8f94322d664549113a2",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/feedback/recipe-grounding/results.json",
+      "input_bytes": 2701531,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 24075125,
+      "compression_ns": 24073667,
+      "archive_bytes": 174149,
+      "archive_sha256": "3fb44b77676cbff83d7f7db59d054ba3965f42011ef7a88cf62ce41f9b3c7dee",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/commons-gated-renewal/results/round2/d1.json",
+      "input_bytes": 2607604,
+      "arm": "always_slow",
+      "level": 6,
+      "features": [
+        2.486804962158203,
+        9.1552734375e-05,
+        0.0016276041666666667
+      ],
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 167775667,
+      "compression_ns": 167774375,
+      "archive_bytes": 981874,
+      "archive_sha256": "454aef94d9417c9d7327c8adcc4739503a12a2e7b0ea9e417f4a243fb7a501c2",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/commons-gated-renewal/results/round2/d1.json",
+      "input_bytes": 2607604,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 32778583,
+      "compression_ns": 32777375,
+      "archive_bytes": 1030903,
+      "archive_sha256": "0023f67bc7428f956c0fbbf862e73579bb6f4791b9a5db9693ef58b75d7516d5",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/commons-gated-renewal/results/round2/d1.json",
+      "input_bytes": 2607604,
+      "arm": "probe_then_slow",
+      "level": 6,
+      "features": [
+        2.486804962158203,
+        9.1552734375e-05,
+        0.0016276041666666667
+      ],
+      "probe": {
+        "ns": 8517208,
+        "bytes": 34362
+      },
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": null,
+      "elapsed_ns": 142761417,
+      "compression_ns": 134099792,
+      "archive_bytes": 981874,
+      "archive_sha256": "454aef94d9417c9d7327c8adcc4739503a12a2e7b0ea9e417f4a243fb7a501c2",
+      "verified": true
+    }
+  ]
+}

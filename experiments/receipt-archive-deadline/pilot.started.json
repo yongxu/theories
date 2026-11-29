@@ -1,0 +1,48 @@
+{
+  "freeze": "b469c9b23eebe7f2023796d007716ccf9bcdf3f5",
+  "started_utc": "2026-11-29T06:07:35.624481+00:00",
+  "payloads": [
+    {
+      "family": "wal",
+      "path": "experiments/empirical-closed-loop/results/batch1_sqlite_wal.json",
+      "git_blob": "5067d15225d536c164452df2b1cb69d812731bc4",
+      "bytes": 7250695,
+      "sha256": "6532a029a6c04431aa1bbeded646d1b4dad8e2c26bd298f9e5b9b2feac8a98bd"
+    },
+    {
+      "family": "wal",
+      "path": "experiments/empirical-closed-loop/results/batch4_stationary_sqlite_wal.json",
+      "git_blob": "c824f6e93538ff1b0d4f9c1988cb3122a1d563f7",
+      "bytes": 9110100,
+      "sha256": "957ff954ba74eb8386dc6eb35520a8481a2786580093a04310ae27fd7a914428"
+    },
+    {
+      "family": "plant-analysis",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/memory-results.json",
+      "git_blob": "cff49b106793fa71ae3d8a676469f25209c18bea",
+      "bytes": 6639087,
+      "sha256": "b8bcb98bee2e4a56fac821b4c15561f389298151f23c2ab91666450ef733f8e9"
+    },
+    {
+      "family": "acquisition",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/applicability/results.json",
+      "git_blob": "c7863d1289d2862a7e7a50a0fc89b6a36a7d051d",
+      "bytes": 4971277,
+      "sha256": "a63cc7addc0b5e1d3fa19d3f6830f5747f3180c58f4d8188e30bfeeecf9fcb14"
+    },
+    {
+      "family": "acquisition",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/acquisition/feedback/recipe-grounding/results.json",
+      "git_blob": "0c5c183931dc62757d1c9e7bd0fc39c4c53eb719",
+      "bytes": 2701531,
+      "sha256": "862291d774782bce01d5f90164ddf14d2822ff2e460e962fb4e7eb36d5e0a023"
+    },
+    {
+      "family": "commons-renewal",
+      "path": "experiments/commons-gated-renewal/results/round2/d1.json",
+      "git_blob": "67ca7a3e11989bb4b5314aeba0617b830372a9b3",
+      "bytes": 2607604,
+      "sha256": "457776ddd48ac52feaf2069e01bf0722091270b8f592f6f078a2ed84a4d54474"
+    }
+  ]
+}
