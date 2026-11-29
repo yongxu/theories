@@ -5579,10 +5579,10 @@
       "base": "general",
       "note": "ECW4 minimal way-under-a-rule step core separated from Spine"
     },
-    "Becoming.Legitimacy": {
+    "Becoming.Soundness": {
       "region": "significance",
       "base": "general",
-      "note": "LG: a standard and what it is for: soundness through a reading and its greatest fixed point, self-endorsement through a view, re-revisable by those it acts on"
+      "note": "LG: soundness, a standard and what it is for: through a reading and its greatest fixed point, self-endorsement through a view, re-revisable by those it acts on"
     }
   }
 }

@@ -4,12 +4,14 @@ import Becoming.ClosedCapture
 import Becoming.Frontier
 
 /-!
-# Three relations between a standard and what it is for
+# Soundness: a standard and what it is for
 
-Row LG (29 November 2026, AI-written; stage 2 read by two readers, stage 3 joined to the package).
-Every evaluation is with respect to something that formed. A standard `S` (a reward, a judge, a
-code) is for something, `T`. Legitimacy is with respect to something too, so nothing here defines
-it, and J4 (legitimate feasible choice) stays supplied. What is proved:
+Row LG (29 November 2026, AI-written; stage 2 read by two readers, stage 3 joined to the package,
+named at Ren's word "soundness is much better"). Every evaluation is with respect to something
+that formed. A standard `S` (a reward, a judge, a code) is for something, `T`. Whether it is
+legitimate for `T` is with respect to something too, so nothing here defines legitimacy, and J4
+(legitimate feasible choice) stays supplied. What is proved is soundness: a standard passing only
+what it is for, through what it reads.
 
 1. **Sound for what it is for, through what it reads** (`SoundFor`): a standard closed under
    `Agree` that passes only cases of `T` is exactly a post-fixed point of Kernel I's guarded box,
@@ -19,29 +21,29 @@ it, and J4 (legitimate feasible choice) stays supplied. What is proved:
    World, a selection read off a group's couplings is such a standard
    (`Web.readOffCouplings_iff_closed`, in `BeyondCoupling`), and the best one is read off them too
    (`Web.best_readOffCouplings`).
-2. **A standard's verdict on the formation that produced it** (§2): where the standard formed and
-   its verdict read only a view of the formation, self-endorsement cannot authorize a target that
+2. **Sound on the formation that produced it** (§2): where the standard formed and its verdict
+   read only a view of the formation, self-endorsement cannot soundly authorize a target that
    fails at a formation with the same view (`selfEndorsement_cannot_authorize_of_reads`).
    `ClosedCapture`'s loop is a case. Closed self-endorsement authorizes a target exactly when it
    passes only what `BestSound` passes; a witness shows self-endorsement exact for a target that
    reads the standard itself.
-3. **Re-revisable by those it acts on** (`ReRevisable`): only the moves of those the current
-   standard acts on change it (`Gated.KeptByAt`, so every change splits at a move of one the standard then in force acts
-   on), and from a recoverable failing state some course
-   repairs it and keeps what it is for. A recoverable state in the failure kernel refutes it
-   (`gfp_step_viability`); `RuleCapture`'s lock is a case, for any failure every favouring rule
-   meets (`ReRevisable.not_of_ruleCapture`).
-   Repairable at every failure need not settle (`reRevisable_never_settles`).
+3. **Soundness restored by those it acts on** (`ReRevisable`): only the moves of those the current
+   standard acts on change it (`Gated.KeptByAt`, so every change splits at a move of one the
+   standard then in force acts on), and from a recoverable state where it fails what it is for,
+   some course repairs it and keeps what it is for. A recoverable state in the failure kernel
+   refutes it (`gfp_step_viability`); `RuleCapture`'s lock is a case, for any failure every
+   favouring rule meets (`ReRevisable.not_of_ruleCapture`). Repairable at every failure need not
+   settle (`reRevisable_never_settles`).
 
 §4 reads J3's frontier through `Agree`. §5 composes: pooling and finer readings keep soundness, a
-coarser reading loses what the finer passed, and a delegated standard, whose purpose is itself a
-standard, passes at most the nested best (`SoundFor.chain`).
+reading joining what another kept apart loses what the other passed, and a delegated standard,
+whose purpose is itself a standard, passes at most the nested best (`SoundFor.chain`).
 
 That these relations are needed by a standard legitimate for `T` is argued, not proved. Every
 declaration has an empty axiom report.
 -/
 
-namespace Becoming.Legitimacy
+namespace Becoming.Soundness
 
 open Generative Becoming.Kernel.Modal
 
@@ -387,4 +389,4 @@ theorem exact_chain_closed {A₁ A₂ : U → U → Prop} {S₁ S₂ T : U → P
 
 end Composition
 
-end Becoming.Legitimacy
+end Becoming.Soundness

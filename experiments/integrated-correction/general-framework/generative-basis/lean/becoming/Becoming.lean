@@ -468,7 +468,7 @@ import Becoming.StockFlowCore
 import Becoming.SelectionPoolCore
 import Becoming.DeadlineCore
 import Becoming.ExtensionOverExchange
-import Becoming.Legitimacy
+import Becoming.Soundness
 
 /-!
 # The Theory of Becoming: the formal core
