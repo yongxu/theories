@@ -130,7 +130,7 @@ $$\text{生存底线} + \text{最坏动作消耗} + \text{监控维护开销} \l
 
 | 如果你想…… | 直接从这里进 |
 |---|---|
-| **直接阅读纯粹的第 1 层形式数学规范（最小双核 + 七大建设性支柱 + 两道防火墙）** | [形式数学核](KERNEL.zh.md)（[English](KERNEL.md)） |
+| **看形式数学核怎样把关系定律与操作模型连起来，再读七项建设性综合与两道防火墙** | [形式数学核](KERNEL.zh.md)（[English](KERNEL.md)） |
 | **一眼看清十二条根本道理横跨传统、科学与 AI 的总对照** | [十二条道理罗塞塔图谱](DAOLI-ROSETTA.zh.md)（[English](DAOLI-ROSETTA.md)） |
 | **把真实 AI 管线、公司制度或古文读法放进精确有理数检验器核对** | [`tools/daoli.py`](../../tools/daoli.py) · [守卫对齐运行时](../../experiments/guarded-alignment-runtime/README.md)（`python3 -B -O tools/daoli.py diagnose all --verify-lean`） |
 | **查看零公理闭环协调证明与 1,960 回合本地压测账簿** | [`experiments/shared-grammar-coordination/`](../../experiments/shared-grammar-coordination/README.md) |

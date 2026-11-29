@@ -219,8 +219,8 @@
     "repository": "yongxu/theories",
     "title": "Wisdom",
     "title_zh": "道理",
-    "description": "Mapping 道理 / wisdom into a checkable common ground: a Lean-first machine-checked compositional theory of how complex adaptive systems form, persist, evolve, and coordinate across scales—structured as 3 Strata + 2 Firewalls + 1 Orthogonal Plane, uniting a 0-axiom 16-module Core Kernel I (Becoming.Kernel.*) with an isolated 26-module applied periphery (Core Kernel II OperationalSpace, UniversalKernel, GenerativeViability, ScaleIrreducibility, OpenOntology, ConstructiveSynthesis, ConcernEmergence, classical probability, and QuantumOperatorLayer), unified tools/daoli.py runtime, and wisdom and the ethics of 生生 held beside dynamics via not_entails.",
-    "description_zh": "把本来就在那里的道理测绘成跨语言、跨学科、人机可共同核验的公共地图：以三阶、两道硬防火墙与正交的生生伦理组织 Lean 4 耦合适应系统组合理论，联通十六模块零公理关系核心、二十六模块连续与算子外围双核及开放本体、构造性综合与关切涌现、统一校验运行时，并经不可蕴涵防火墙让智慧与生生伦理同动力学清晰并立。",
+    "description": "A public map of 道理 / wisdom across languages and disciplines. Its formal mathematical kernel studies what persists when adaptive systems compose across scales. Lean proofs show which laws classical and quantum models share. Experiments test how the assumptions hold in practice, and the ethics of 生生 asks which futures our choices keep open.",
+    "description_zh": "这张道理地图让不同语言、不同学科的读者都能核验同一套证明。形式数学核研究适应系统跨尺度组合时哪些性质得以保持，并用 Lean 证明经典模型与量子模型共有哪些规律。实验检验现实中的系统是否满足这些前提，生生伦理则追问我们的选择为生命留下哪些可能。",
     "pages": [
       "README.zh.md",
       "COMMONS.md",
@@ -507,7 +507,7 @@
         "path": "theories/becoming/KERNEL.md",
         "zh": "theories/becoming/KERNEL.zh.md",
         "label": "Formal kernel",
-        "text": "Stratum-1 pure-mathematics front door: 16-module 0-axiom Core Kernel I, Core Kernel II (OperationalSpace, Donsker-Varadhan, Willems, 5-in-1 Periodic Table), and 7-pillar ConstructiveSynthesis.",
+        "text": "Which properties survive composition? Follow the proofs from relations between states to the limits on distinguishability in classical and quantum channels, then explore the constructive results.",
         "group": "Read"
       },
       {
@@ -592,14 +592,14 @@
         "zh": "theories/becoming/WISDOM-KERNEL.zh.md",
         "label": "Wisdom kernel",
         "group": "See",
-        "text": "Auto-compiled <=1,200-token executive kernel card from schema-v3 wisdom-ir.json: 10 orthogonal Dual-Core invariants, two hard firewalls, and Stratum-3 normative horizon."
+        "text": "Ten entries pair the shared mathematical laws with their Lean proofs and Chinese readings. The brief also explains how empirical tests bear on the premises and where the ethics of 生生 enters."
       },
       {
         "path": "theories/becoming/CANONICAL-MAP.md",
         "zh": "theories/becoming/CANONICAL-MAP.zh.md",
         "label": "The canonical map",
         "group": "See",
-        "text": "Unified cold-read synthesis across relations, classical probability, and non-commutative operator algebras (24+2 periphery): Dual Core, flagship SeamLoop, OpenOntology, ConstructiveSynthesis & ConcernEmergence mechanisms, wisdom and 生生, 77 tests (68 bound), and live repository ledger."
+        "text": "Two worked examples introduce the map. Trace what carries across relations, classical probability and quantum operators, then follow the links to empirical tests and the ethics of 生生."
       },
       {
         "path": "theories/becoming/results/atlas/PREMISE-FAMILIES.md",

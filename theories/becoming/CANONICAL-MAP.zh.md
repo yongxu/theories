@@ -2,14 +2,14 @@
 
 [首页](../../README.zh.md) · [English](CANONICAL-MAP.md) · [形式数学核](KERNEL.zh.md) · [道理简核](WISDOM-KERNEL.zh.md) · [一页](ONE-PAGE.zh.md) · [道理地图](THE-MAP-OF-WISDOM.zh.md) · [道理罗塞塔](DAOLI-ROSETTA.zh.md) · [破缺图谱](BREAKAGE-ATLAS.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [动态图集（英文）](results/atlas/ATLAS.md) · [结果总表](../../RESULTS.md)
 
-*核验总账（2026 年 11 月 28 日双核、三阶两墙与深水区路线 A–B 统一版，依 [AGENTS.md](../../AGENTS.md) 与 [_process/DIRECTION.md](../../_process/DIRECTION.md) 同步至核心回执 `20261128T235219.484476Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准；直跳 [§1 三分钟导览](#quick-tour)）。英文版约 22–29 分钟读完。*
-
-> **11 月 28 日双核、三阶两墙与路线 A–B 说明：** 本版收束全部层级：`0` 公理 **Core Kernel I**（`474` 闭包 / `453` 核心 / `16` 模块闭合 `L0-kernel`，锚定 `Becoming.Kernel.*`）、`26/26` 个 `v4.30.0-rc2` 外围模块（`24` Mathlib + `2` 遗留，含 **Core Kernel II** `#24` [`OperationalSpace`](KERNEL.zh.md)、`#20` [`UniversalKernel`](results/records/universal-process-kernel-and-periodic-table.md)、`#19` [`QuantumOperatorLayer`](results/records/quantum-operator-layer-three-layer-architecture.md)、`#21` [`GenerativeViability`](results/records/generative-viability-core.md)（[认知流](results/records/material-cognitive-flow-and-metacognition.md)、[爱场](results/records/non-possessive-generative-coupling-and-love-field.md)）、`#22` [`ScaleIrreducibility`](results/records/scale-irreducibility-hierarchy.md)、`#23` [`OpenOntology`](results/records/open-ontology-and-scale-condensation.md)、`#25` [`ConstructiveSynthesis`](KERNEL.zh.md) 与 `#26` [`ConcernEmergence`](results/records/concern-emergence-and-open-ontology-phases.md)）、统一 CLI [`tools/daoli.py`](../../tools/daoli.py)（`83` 项 `-O` 测试）、[`generative-viability-lab`](../../experiments/generative-viability-lab/RESULTS.md)（`v2.3.0`）、[`cognitive-flow-lab`](../../experiments/cognitive-flow-lab/RESULTS.md)（`v5.0.0`）、[`love-field-lab`](../../experiments/love-field-lab/RESULTS.md)、[`scale-irreducibility-lab`](../../experiments/scale-irreducibility-lab/RESULTS.md)、[`open-ontology-lab`](../../experiments/open-ontology-lab/RESULTS.md)（`v1.0.0`）、[`concern-emergence-lab`](../../experiments/concern-emergence-lab/RESULTS.md)（`v1.1.1`，`1,360` 回合）与 [`real-pipeline-audit`](../../experiments/real-pipeline-audit/RESULTS.md)。
+*核验总账（2026 年 11 月 28 日三阶两墙与路线 A–B 版，依 [AGENTS.md](../../AGENTS.md) 与 [_process/DIRECTION.md](../../_process/DIRECTION.md) 同步至核心回执 `20261128T235219.484476Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准；直跳 [§1 三分钟导览](#quick-tour)）。英文版约 22–29 分钟读完。*
 
 ---
 
 <a id="quick-tour"></a>
 ## 1. 三分钟导览：测绘「道理 / Wisdom」——事物为何延续、崩塌或协同
+
+系统每走一步，哪些性质能够保持？形式数学核从这个问题出发。给定允许的状态转移，就能研究哪些性质在每一步都保持。当状态可以混合、测量时，还能量出差别的大小。把两个状态送入同一信道，输出的可区分程度不会超过输入。有限经典概率分布与有限维量子态都遵循这条规律。
 
 > **世界坐标（2026 年 11 月 28 日）：** *我们正在测绘本来就在那里的**「道理」（wisdom）**——如同素数一样并非发明、而是一直嵌在事物肌理里的延续、盲区、暗耗、锁死与跨尺度组合不变量。用 Lean 将其最小核心形式化，是为了让不同语言、学科、传统、人类与 AI 拥有一块无需守护者、可共同核验的公共地面，同时保持地图本身开放可改（`道可道，非常道`，规则二）。*
 >
@@ -57,7 +57,7 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 
 ## 2. 居于拓展账簿之上的旗舰脊柱
 
-全库 `0` 公理部分包含 `474` 个闭包模块（`453` 核心，含 `16` 模块闭合 `L0-kernel` `Becoming.Kernel.*`；拓展 `K3` `0` 发现 `59/59`）。若希望剥离文化阐释、直入双核纯数学，请从 [`KERNEL.zh.md`](KERNEL.zh.md) 进入；若需 `≤ 1,200` tokens 精要卡片与唯一跨基底周期表，见 [`WISDOM-KERNEL.zh.md`](WISDOM-KERNEL.zh.md) 与 [`BREAKAGE-ATLAS.zh.md`](BREAKAGE-ATLAS.zh.md)。冷读者**不必**通读全部文件；依 [`FLAGSHIP-SPINE-SPEC.json`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/flagship-spine-compression-2026-11-27/FLAGSHIP-SPINE-SPEC.json)，旗舰脊柱（由 `#22 ScaleIrreducibility`、`#23 OpenOntology`、`#24 OperationalSpace`、`#25 ConstructiveSynthesis` 与 `#26 ConcernEmergence` 协同推进）清晰立于拓展账簿之上：
+形式核的关系定理、操作定理及其前提见[形式数学核](KERNEL.zh.md)。若需 `≤ 1,200` tokens 精要卡片与唯一跨基底周期表，见 [`WISDOM-KERNEL.zh.md`](WISDOM-KERNEL.zh.md) 与 [`BREAKAGE-ATLAS.zh.md`](BREAKAGE-ATLAS.zh.md)。冷读者**不必**通读全部文件；依 [`FLAGSHIP-SPINE-SPEC.json`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/flagship-spine-compression-2026-11-27/FLAGSHIP-SPINE-SPEC.json)，旗舰脊柱（由 `#22 ScaleIrreducibility`、`#23 OpenOntology`、`#24 OperationalSpace`、`#25 ConstructiveSynthesis` 与 `#26 ConcernEmergence` 协同推进）清晰立于拓展账簿之上：
 
 ![生灭变化之论核验层级与认知边界图](results/architecture.zh.svg)
 
@@ -137,6 +137,8 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 
 <a id="live-repository-ledger"></a>
 ## 6. 权威核验总账快照与开放前沿
+
+> **11 月 28 日核验范围。** 形式核的关系部分以 `Becoming.Kernel.*` 为锚，位于 `16` 模块的零公理 `L0-kernel` 中。本版另涵盖 `26/26` 个 `v4.30.0-rc2` 外围模块（`24` Mathlib + `2` 遗留，含形式核的操作部分 `#24` [`OperationalSpace`](KERNEL.zh.md)、`#20` [`UniversalKernel`](results/records/universal-process-kernel-and-periodic-table.md)、`#19` [`QuantumOperatorLayer`](results/records/quantum-operator-layer-three-layer-architecture.md)、`#21` [`GenerativeViability`](results/records/generative-viability-core.md)（[认知流](results/records/material-cognitive-flow-and-metacognition.md)、[爱场](results/records/non-possessive-generative-coupling-and-love-field.md)）、`#22` [`ScaleIrreducibility`](results/records/scale-irreducibility-hierarchy.md)、`#23` [`OpenOntology`](results/records/open-ontology-and-scale-condensation.md)、`#25` [`ConstructiveSynthesis`](KERNEL.zh.md) 与 `#26` [`ConcernEmergence`](results/records/concern-emergence-and-open-ontology-phases.md)）、统一 CLI [`tools/daoli.py`](../../tools/daoli.py)（`83` 项 `-O` 测试）、[`generative-viability-lab`](../../experiments/generative-viability-lab/RESULTS.md)（`v2.3.0`）、[`cognitive-flow-lab`](../../experiments/cognitive-flow-lab/RESULTS.md)（`v5.0.0`）、[`love-field-lab`](../../experiments/love-field-lab/RESULTS.md)、[`scale-irreducibility-lab`](../../experiments/scale-irreducibility-lab/RESULTS.md)、[`open-ontology-lab`](../../experiments/open-ontology-lab/RESULTS.md)（`v1.0.0`）、[`concern-emergence-lab`](../../experiments/concern-emergence-lab/RESULTS.md)（`v1.1.1`，`1,360` 回合）与 [`real-pipeline-audit`](../../experiments/real-pipeline-audit/RESULTS.md)。
 
 | 组件 | 已核验状态 | 权威来源与入口 |
 |---|---|---|

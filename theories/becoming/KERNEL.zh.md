@@ -1,28 +1,36 @@
-# 形式数学最小核：最小双核与建设性综合层
+# 形式数学核
 
-[English](KERNEL.md) · [首页](../../README.zh.md) · **形式最小核** · [规范地图](CANONICAL-MAP.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [检验](../../TESTS.zh.md)
+<a id="形式数学最小核最小双核与建设性综合层"></a>
 
-*AI 撰写的形式规范，2026 年 11 月 29 日版，通读约需 35–45 分钟。工具链：`leanprover/lean4:v4.30.0-rc2`（Core Kernel II 与 `ConstructiveSynthesis` 的 Mathlib 支柱锁定 Mathlib `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`；Core Kernel I 与支柱 3 为纯 `Init` `0` 公理内核）。*
+[English](KERNEL.md) · [首页](../../README.zh.md) · **形式数学核** · [规范地图](CANONICAL-MAP.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [检验](../../TESTS.zh.md)
 
-双核以一个已验证的周期表行连接五个构造性包。若微观路径都能投影，且每条商空间路径都能从每个代表元提升，则每段历史之后哪些宏观目标仍然可达（AG EF），在两个尺度上完全一致。在四状态模型 W3 中，预算内的观测可精确解码这些查询。该行另用一对 Bell 态与双通道储备装置（ConePlant）作独立见证。
+*AI 撰写的形式规范，2026 年 11 月 29 日版，通读约需 35–45 分钟。*
 
-| 层级 | Lean 包／入口 | 模块数 | 声明 / 定理 | 公理配置 | 数学职能 |
+把几个过程接起来，或换一个尺度看，哪些性质还能保留？假设一个信号经过两步处理。如果每一步都不会拉大两个可能输入之间的距离，那么把两步接起来，也不会拉大这个距离。这条结构规律只用到了大小关系的传递性。数学核的操作部分进一步证明哪些信道满足这个前提。保正且保持归一化的线性信道不会增大两个态之间的基距离。在有限概率分布上，得到的是总变差距离不增。在有限维量子态上，得到的是经过 Kraus 信道后迹距离不增。[组合律证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean) · [信道定理证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean)
+
+换尺度时也可以问，哪些目标仍然可达？若微观路径都能投影，且每条商空间路径都能从每个代表元提升，则每段历史之后哪些宏观目标仍然可达（AG EF），在两个尺度上完全一致。在四状态模型 W3 中，预算内的观测可精确回答这些查询。五个构造性包在同一条经过核验的周期表行中汇合，另用一对 Bell 态与双通道储备装置（ConePlant）作独立见证。[五个构造性包共用的周期表行](#五个构造性包共用的周期表行)
+
+| 部分或构造 | Lean 包／入口 | 模块数 | 声明 / 定理 | 公理配置 | 数学职能 |
 |---|---|---:|---:|---|---|
-| **Core Kernel I** | [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) | `5` 锚定文件（位于 `16` 模块 `L0-kernel` 层内） | `165` / `116` | **`0` 公理**（仅 `Init`） | 10 原子关系模态、耗散、富化度量、对角化与有限计数内核（`L0`/`L1`） |
-| **Core Kernel II** | [`OperationalSpace`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `10` | `410` / `268` | 标准 `3` 公理（`Classical.choice`、`Quot.sound`、`propext`） | 无矩阵基范空间、`θ ∈ (0, ∞]` Donsker–Varadhan、Willems 环路网络、`L2`/`L3` 姊妹模型与四象限周期表 |
+| **结构规律**（Core Kernel I） | [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) | `5` 锚定文件（位于 `16` 模块 `L0-kernel` 层内） | `165` / `116` | **`0` 公理**（仅 `Init`） | 10 原子关系模态、耗散、富化度量、对角化与有限计数内核（`L0`/`L1`） |
+| **操作数学**（Core Kernel II） | [`OperationalSpace`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `10` | `410` / `268` | 标准 `3` 公理（`Classical.choice`、`Quot.sound`、`propext`） | 无矩阵基范空间、`θ ∈ (0, ∞]` Donsker–Varadhan、Willems 环路网络、`L2`/`L3` 姊妹模型与四象限周期表 |
 | **构造层 #25** | [`ConstructiveSynthesis`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean) | `8`（`7` 支柱 + 根模块） | `587` / `391` | 支柱 3：**`0` 公理** `[]`；其余：标准 `3` 公理 | 部分观测综合、APS 重复博弈、反思时钟与 `AG EF`、Ville、Kramers 亚稳态、Wald–Chernoff、非平稳 SGD |
 | **构造层 #21** | [GenerativeViability](../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json) | `8` | `639` / `331` | L1 手写证明 `[]` | 观测纤维内最坏支出与接口维持成本 |
 | **构造层 #22** | [ScaleIrreducibility](../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json) | `6` | `165` / `116` | L1 手写证明 `[]` | 精确摘要与有界误差解码 |
 | **构造层 #23** | [OpenOntology](../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json) | `6` | `339` / `176` | L1 手写证明 `[]` | 有类型的交接、凝聚与轨迹提升 |
-| **构造层 #26** | [ConcernEmergence](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json) | `7` | `390` / `179` | L1 手写证明 `[]` | 保留伤害差异的商与双核共用的周期表行 |
+| **构造层 #26** | [ConcernEmergence](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json) | `7` | `390` / `179` | L1 手写证明 `[]` | 保留伤害差异的商与五个构造性包共用的周期表行 |
 
 ---
 
-## 1. 最小双核架构
+<a id="1-最小双核架构"></a>
 
-### 1.1 Core Kernel I — 十原子 `0` 公理关系与组合基底（`Becoming.Kernel.*`）
+## 1. 数学核的构成
 
-Core Kernel I 在五个纯 `Init` 锚定模块（位于 `16` 模块闭合 `L0-kernel` 层内）中抽离十项离散基础原子，依赖 **`0` 条公理**（零 `propext`、零 `Classical.choice`、零 `Quot.sound`、零 `sorry`、零警告）；在五份核心文件自身之外，仅导入 `Becoming.Prelude`、`Becoming.CoreHelpers`、`Becoming.GrammarLaws` 与 `GenerativeCore`：
+<a id="11-core-kernel-i--十原子-0-公理关系与组合基底becomingkernel"></a>
+
+### 1.1 关系与组合的结构规律
+
+以下十项基本构造分布在 `Becoming.Kernel.*`（Core Kernel I）的五个锚点文件中。它们所在的闭合层共 16 个模块，只用 Lean 自带的基础库 `Init` 和仓库内的定义。读者因此可以独立于 Mathlib 检查这些关系规律。公理依赖另行核验，各项证明的公理清单均为空。五个文件除相互引用外，还用到 `Becoming.Prelude`、`Becoming.CoreHelpers`、`Becoming.GrammarLaws` 和 `GenerativeCore`。
 
 1. **关系模态方框与闭包（`Modal.lean`）：**
    $$\mathrm{Box}_R(P)(x) :\equiv \forall y,\; R(x, y) \to P(y), \qquad \mathrm{Closed}_R(P) :\equiv \forall x,\; P(x) \to \mathrm{Box}_R(P)(x).$$
@@ -40,9 +48,11 @@ Core Kernel I 在五个纯 `Init` 锚定模块（位于 `16` 模块闭合 `L0-ke
 9. **Lawvere 笛卡尔对角化与开放展开（`Diagonal.lean`）：** `Says`、`gap`、`Moves`、`gap_unsaid`、`fixed_of_complete`、`claims_incomplete`、`complete_iff_alike`（需显式见证 `a₀ : A`、`b₀ : B` 与 `[DecidableEq B]`）以及永不闭合的展开序列 `Unfolds`（`Unfolds.gap_new`、`Unfolds.gaps_differ`、`Unfolds.never_returns` 及构造性证人 `unfolding_unfolds`）。
 10. **有限鸽笼与模相位排布算术（`FiniteCounting.lean`）：** 无可判定性假设的奇偶折半存量耗竭（`stock_unheld`、`indexed_stock_unheld`）、`card_lower_bound_of_pairwise_sep`、`nat_pigeonhole_bounded`、风车 `(2, 3, M)` 冲突障碍（`no_two_three_collision`）及任意窗内模碰撞（`coprime_phase_hits_overlap_from`、`no_disjoint_periodic_two_three`）。
 
-### 1.2 Core Kernel II — 操作基范空间与统一周期表（`OperationalSpace.*`）
+<a id="12-core-kernel-ii--操作基范空间与统一周期表operationalspace"></a>
 
-Core Kernel II（`OperationalSpace`）在 `0` 公理 `Becoming.Frame`／`Becoming.Viability` 之上直接建立无矩阵的操作态—效应几何，并**强制导入隔离**：`OperationalSpace.Base` 与 `OperationalSpace.Classicality` 永不导入 `QuantumOperatorLayer` 或 `UniversalKernel`。
+### 1.2 态、测量与信道的操作数学
+
+`OperationalSpace`（Core Kernel II）为态、测量与信道提供共同的数学描述。它在 `Becoming.Frame` 与 `Becoming.Viability` 之上建立无矩阵的态与效应几何。导入检查保证 `OperationalSpace.Base` 和 `OperationalSpace.Classicality` 独立于 `QuantumOperatorLayer` 与 `UniversalKernel`。
 
 - **内蕴基范数与五行通用 DPI（`Base.lean`）：** `BaseNormSpace V` 将凸生成正锥 `Pos` 与正锥非负线性单位泛函 `unit : V →ₗ[ℝ] ℝ` 配对，定义
   $$\|x\|_{\mathrm{base}} := \inf\{\,\mathrm{unit}(p) + \mathrm{unit}(q) \mid p, q \in \mathrm{Pos},\; x = p - q\,\}, \qquad d_{\mathrm{base}}(x, y) := \tfrac{1}{2}\|x - y\|_{\mathrm{base}},$$
@@ -68,7 +78,9 @@ Core Kernel II（`OperationalSpace`）在 `0` 公理 `Becoming.Frame`／`Becomin
 
 ---
 
-## 2. 最小双核模块速查表
+<a id="2-最小双核模块速查表"></a>
+
+## 2. 数学核模块速查表
 
 | 模块 | 声明 / 定理 | 公理 | 核心定理与精确前提 | 紧边界壁／范围注记 |
 |---|---:|---:|---|---|
@@ -116,11 +128,11 @@ Core Kernel II（`OperationalSpace`）在 `0` 公理 `Becoming.Frame`／`Becomin
 
 ### 五个构造性包共用的周期表行
 
-#26 的 `ConcernEmergence.PeriodicTable` 模块为这一行单列了证明，与总定理 `concern_emergence_periodic_table` 并列。`UniversalKernel.Base` 导入 `OperationalSpace.Base`。核心 II 的 Donsker–Varadhan 模块使用 `GenerativeViability.Core`，而 #21 的连续桥接模块又使用该 Donsker–Varadhan 模块。在这些模块之上组装周期表行，便能保持导入顺序。
+#26 的 `ConcernEmergence.PeriodicTable` 模块为这一行单列了证明，与总定理 `concern_emergence_periodic_table` 并列。`UniversalKernel.Base` 导入 `OperationalSpace.Base`。`OperationalSpace` 的 Donsker–Varadhan 模块使用 `GenerativeViability.Core`，而 #21 的连续桥接模块又使用该 Donsker–Varadhan 模块。在这些模块之上组装周期表行，便能保持导入顺序。
 
 `ConcernEmergence.PeriodicTable.openFuture_condensation_iff` 在 `MicroConstant` 条件下逐动作提升与投影路径。对沿凝聚映射拉回的宏观目标族，第三支柱的 AG EF 在两个方向上都成立。在 W3 中，底线为 1、储备为 5 时，联合支出与接口维持成本迫使每种可负担的观测恰好区分三个伤害块。保留伤害差异的分划达到此预算。储备约束迫使观测区分 FF 与 FT。直接查看这两态构成的闭轨道可见，两者的可达状态相同，故开放未来查询的答案相同。例如，闭环转移保持第一位不变，所以“第一位为真”这一目标恰好从第一位为真的状态始终可达。模态纤维分解与零容差指示函数定理，进而为每个这样的开放未来查询给出精确的实值解码器。
 
-`ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds` 验证了核心 II 的 `PeriodicDomainRow` 的五个字段。W3 给出开放未来等价性和预算内的解码器。其转移行经投影和对角嵌入后，迹距离等于宏观全变差距离。评价防火墙以 W3 中一个成立的开放未来为前提。另一对 Bell 态的局部与基底读数相同，仅凭这些读数解码 XX 裕量，误差无法低于 1。给定有限时域，储备装置的两条轨迹在时域内相同，对永恒前提的取值不同。[Lean 证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/PeriodicTable.lean)
+`ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds` 验证了`OperationalSpace.PeriodicTable.PeriodicDomainRow` 的五个字段。W3 给出开放未来等价性和预算内的解码器。其转移行经投影和对角嵌入后，迹距离等于宏观全变差距离。评价防火墙以 W3 中一个成立的开放未来为前提。另一对 Bell 态的局部与基底读数相同，仅凭这些读数解码 XX 裕量，误差无法低于 1。给定有限时域，储备装置的两条轨迹在时域内相同，对永恒前提的取值不同。[Lean 证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/PeriodicTable.lean)
 
 ### 协同交接、测量误差与连续流
 
@@ -131,7 +143,7 @@ Core Kernel II（`OperationalSpace`）在 `0` 公理 `Becoming.Frame`／`Becomin
 
 ## 4. 两道形式防火墙
 
-Core Kernel I、Core Kernel II 与 `ConstructiveSynthesis` 中的每一项定理均严格以其明示前提为条件，并受两道机器核验的认识论边界约束：
+形式数学核及其构造性包中的定理，在各自列明的前提下成立。下面两项结果界定了这些证明可以推出什么。
 
 1. **防火墙 1 — 经验对应边界（规则 2：有限通过迹永不证成永恒前提）：**
    - [`Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean)：对任意有限视界 `T`、`drainMax` 与上游流参数，存在两条在 `0..T` 上完全重合的受控对象轨迹 `trGood` 与 `trBad`（因而一切可靠的上游或端口监视器在 `0..T` 上均返回相同的未决裁断 `.u`），其中 `trGood` 永恒满足 `conePlantPremise`，而 `trBad` 在 `T` 之后违反该前提；并伴随对全部上游监视器不可见的空间纤维分裂。
@@ -145,6 +157,8 @@ Core Kernel I、Core Kernel II 与 `ConstructiveSynthesis` 中的每一项定理
 ---
 
 ## 5. 独立核验、篡改测试与分离的非数学分层
+
+核验使用 `leanprover/lean4:v4.30.0-rc2`。操作数学包与 `ConstructiveSynthesis` 中用到 Mathlib 的各支柱固定使用修订版 `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`。结构部分与第三支柱只用 `Init` 和仓库内的模块，公理依赖清单为空。
 
 Core Kernel I 核验器（`becoming/check_becoming.py`）采用显式检查，在 Python 优化模式下仍会执行（裸 `assert` 数为零）。Core Kernel II、ConstructiveSynthesis 及其篡改套件也在 `-O` 下运行。以下命令从仓库根目录核查定理签名、公理、导入边界与证明依赖。
 
