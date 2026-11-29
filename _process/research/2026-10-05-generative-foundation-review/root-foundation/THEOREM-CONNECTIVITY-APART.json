@@ -1282,6 +1282,16 @@
       "category": "model-witness",
       "reason": "a fact about the control basis `rows` on Bool, an inference control, not two worlds"
     },
+    "Becoming.Diagonal.Says.congr": {
+      "module": "Becoming.Diagonal",
+      "category": "general-structure",
+      "reason": "For any transitive relation on readings, a family member representing one reading also represents every pointwise related reading."
+    },
+    "Becoming.Diagonal.Unfolds.keeps_on": {
+      "module": "Becoming.Diagonal",
+      "category": "general-structure",
+      "reason": "An unfolding on arbitrary types preserves each represented reading through any finite number of further steps."
+    },
     "Becoming.Diagonal.alike_of_complete": {
       "module": "Becoming.Diagonal",
       "category": "general-structure",
@@ -3267,25 +3277,10 @@
       "category": "general-structure",
       "reason": "a law of every joining (a ternary relation) on any type of fragments: under associativity any two assignments of units agree (ExplanatoryLocalUnits, ported by F3E)"
     },
-    "Becoming.Kernel.Diagonal.Unfolds.gap_new": {
-      "module": "Becoming.Kernel.Diagonal",
-      "category": "general-structure",
-      "reason": "Core Kernel I (0-axiom) universal diagonalization law over arbitrary types and enumerations."
-    },
-    "Becoming.Kernel.Diagonal.Unfolds.gaps_differ": {
-      "module": "Becoming.Kernel.Diagonal",
-      "category": "general-structure",
-      "reason": "Core Kernel I (0-axiom) universal diagonal separation law over arbitrary enumerations."
-    },
     "Becoming.Kernel.Diagonal.Unfolds.incomplete": {
       "module": "Becoming.Kernel.Diagonal",
       "category": "general-structure",
       "reason": "Core Kernel I (0-axiom) universal Cantor/Lawvere incompleteness law over arbitrary enumerations."
-    },
-    "Becoming.Kernel.Diagonal.Unfolds.never_returns": {
-      "module": "Becoming.Kernel.Diagonal",
-      "category": "general-structure",
-      "reason": "Core Kernel I (0-axiom) universal diagonal non-return law over arbitrary enumerations."
     },
     "Becoming.Kernel.Diagonal.flip_moves": {
       "module": "Becoming.Kernel.Diagonal",
@@ -3371,11 +3366,6 @@
       "module": "Becoming.Kernel.FiniteCounting",
       "category": "general-structure",
       "reason": "Core Kernel I (0-axiom) universal finite-list pigeonhole law."
-    },
-    "Becoming.Kernel.FiniteCounting.no_two_three_collision": {
-      "module": "Becoming.Kernel.FiniteCounting",
-      "category": "support",
-      "reason": "Core Kernel I (0-axiom) modular arithmetic support lemma for periods 2 and 3."
     },
     "Becoming.Kernel.Modal.Closed.cannot_entail": {
       "module": "Becoming.Kernel.Modal",

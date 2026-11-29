@@ -1,7 +1,7 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261128T082552.154214Z",
- "core_sources_sha256": "ab61b118b9cd33a46f516676781a4f7bb01fccbf8dbfffdd8131f4c0b61ef81c",
+ "core_receipt": "20261128T235219.484476Z",
+ "core_sources_sha256": "d50c77834c1d8be807f4908d71ebb5c1a2840fa824c74554d39da0f169d7d250",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
@@ -58,9 +58,9 @@
   ]
  },
  "counts": {
-  "laws": 4673,
+  "laws": 4680,
   "no_declarations": 9,
-  "outside": 495,
+  "outside": 502,
   "grammar": 1195,
   "balance, represented": 644,
   "anchor, not reached": 103,
@@ -11922,6 +11922,108 @@
      "ConcernEmergence.PeriodicTable.concernEmergence_coupled_firewall_of_independent",
      "ConcernEmergence.PeriodicTable.concernEmergence_canonical_three_layer_firewall",
      "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table"
+    ]
+   },
+   {
+    "law": 7,
+    "declarations": [
+     "ConcernEmergence.PeriodicTable.openFuture_condensation_iff",
+     "ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds"
+    ],
+    "outside": [
+     "ConcernEmergence.PeriodicTable.openFuture_condensation_iff",
+     "ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds"
+    ]
+   },
+   {
+    "law": 8,
+    "declarations": [
+     "ConcernEmergence.CompositionalOpen.coordinatedNetworkHandoff",
+     "ConcernEmergence.CompositionalOpen.network_sublevel_and_components_certify",
+     "ConcernEmergence.CompositionalOpen.asynchronous_small_gain_escape",
+     "ConcernEmergence.CompositionalOpen.networkConcernPullback",
+     "ConcernEmergence.CompositionalOpen.synchronized_tower_handoff",
+     "ConcernEmergence.CompositionalOpen.quadratic_handoff_certifies_kernel",
+     "ConcernEmergence.CompositionalOpen.asynchronous_boundary_step"
+    ],
+    "outside": [
+     "ConcernEmergence.CompositionalOpen.coordinatedNetworkHandoff",
+     "ConcernEmergence.CompositionalOpen.network_sublevel_and_components_certify",
+     "ConcernEmergence.CompositionalOpen.asynchronous_small_gain_escape",
+     "ConcernEmergence.CompositionalOpen.networkConcernPullback",
+     "ConcernEmergence.CompositionalOpen.synchronized_tower_handoff",
+     "ConcernEmergence.CompositionalOpen.quadratic_handoff_certifies_kernel",
+     "ConcernEmergence.CompositionalOpen.asynchronous_boundary_step"
+    ]
+   },
+   {
+    "law": 9,
+    "declarations": [
+     "ConcernEmergence.ContinuousPhase.measured_error_tube",
+     "ConcernEmergence.ContinuousPhase.measured_error_tube_attained",
+     "ConcernEmergence.ContinuousPhase.measured_handoff_invariant_radius",
+     "ConcernEmergence.ContinuousPhase.measured_handoff_product_floor",
+     "ConcernEmergence.ContinuousPhase.verified_inflow_allows_reserve_growth",
+     "ConcernEmergence.ContinuousPhase.reserve_inflation_rejected",
+     "ConcernEmergence.ContinuousPhase.slackConcernPullback_zero_equiv"
+    ],
+    "outside": [
+     "ConcernEmergence.ContinuousPhase.measured_error_tube",
+     "ConcernEmergence.ContinuousPhase.measured_error_tube_attained",
+     "ConcernEmergence.ContinuousPhase.measured_handoff_invariant_radius",
+     "ConcernEmergence.ContinuousPhase.measured_handoff_product_floor",
+     "ConcernEmergence.ContinuousPhase.verified_inflow_allows_reserve_growth",
+     "ConcernEmergence.ContinuousPhase.reserve_inflation_rejected",
+     "ConcernEmergence.ContinuousPhase.slackConcernPullback_zero_equiv"
+    ]
+   },
+   {
+    "law": 10,
+    "declarations": [
+     "ConcernEmergence.PeriodicTable.w3_three_block_bridge",
+     "ConcernEmergence.PeriodicTable.w3_minority_harm_trace",
+     "ConcernEmergence.PeriodicTable.w3_merge_ff_ft_breaks_trace",
+     "ConcernEmergence.PeriodicTable.w3_tower_unused_mass"
+    ],
+    "outside": [
+     "ConcernEmergence.PeriodicTable.w3_three_block_bridge",
+     "ConcernEmergence.PeriodicTable.w3_minority_harm_trace",
+     "ConcernEmergence.PeriodicTable.w3_merge_ff_ft_breaks_trace",
+     "ConcernEmergence.PeriodicTable.w3_tower_unused_mass"
+    ]
+   },
+   {
+    "law": 11,
+    "declarations": [
+     "ConcernEmergence.ContinuousPhase.weighted_storage_antitone",
+     "ConcernEmergence.ContinuousPhase.storage_le_gronwallBound",
+     "ConcernEmergence.ContinuousPhase.replicatorODE_local_exists",
+     "ConcernEmergence.ContinuousPhase.replicatorODE_unit_interval",
+     "ConcernEmergence.ContinuousPhase.assortmentODE_drift",
+     "ConcernEmergence.ContinuousPhase.synergyODE_basin_drift"
+    ],
+    "outside": [
+     "ConcernEmergence.ContinuousPhase.weighted_storage_antitone",
+     "ConcernEmergence.ContinuousPhase.storage_le_gronwallBound",
+     "ConcernEmergence.ContinuousPhase.replicatorODE_local_exists",
+     "ConcernEmergence.ContinuousPhase.replicatorODE_unit_interval",
+     "ConcernEmergence.ContinuousPhase.assortmentODE_drift",
+     "ConcernEmergence.ContinuousPhase.synergyODE_basin_drift"
+    ]
+   },
+   {
+    "law": 12,
+    "declarations": [
+     "ConcernEmergence.ScaleConcern.w3_closed_paths_return",
+     "ConcernEmergence.ScaleConcern.w3_unique_successor_harm_profile",
+     "ConcernEmergence.ScaleConcern.outcome_lifts_agree_on_singletons",
+     "ConcernEmergence.ScaleConcern.mixed_high_separates_outcome_lifts"
+    ],
+    "outside": [
+     "ConcernEmergence.ScaleConcern.w3_closed_paths_return",
+     "ConcernEmergence.ScaleConcern.w3_unique_successor_harm_profile",
+     "ConcernEmergence.ScaleConcern.outcome_lifts_agree_on_singletons",
+     "ConcernEmergence.ScaleConcern.mixed_high_separates_outcome_lifts"
     ]
    }
   ],
@@ -61940,6 +62042,21 @@
      "UniversalKernel.l3_commutant_widening_heals",
      "UniversalKernel.universal_kernel_periodic_table_synthesis"
     ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "OperationalSpace.Quantum.commuting_density_broadcastable",
+     "OperationalSpace.Quantum.thirdMixture_qubit_faithful",
+     "OperationalSpace.Quantum.thirdMixture_qubit_noncommuting",
+     "OperationalSpace.Quantum.l3_no_faithful_qubit_pair_broadcasting"
+    ],
+    "outside": [
+     "OperationalSpace.Quantum.commuting_density_broadcastable",
+     "OperationalSpace.Quantum.thirdMixture_qubit_faithful",
+     "OperationalSpace.Quantum.thirdMixture_qubit_noncommuting",
+     "OperationalSpace.Quantum.l3_no_faithful_qubit_pair_broadcasting"
+    ]
    }
   ],
   "valuing-what-is-left-at-any-worth": [
@@ -73027,7 +73144,7 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.30.0-rc2",
-   "modules_sha256": "9b7a1aa7327229dbeda5c5aa25fe0aaab2679add4d90dbc1af83d5e668228875",
+   "modules_sha256": "db43ee5c6838dae6d13cac41ae93720ea1d2aec4c41042f39e179801fccee397",
    "check_sha256": "2774f8e65f4bc3a34f6816fb469eff2975e1ef96f19edd6ad58717e7c4c9472f",
    "ran": true
   },

@@ -37,7 +37,7 @@
 {"name": "Becoming.PacedStock.diagonal_growing_stock_breaches_ceiling", "uses": ["Becoming.PacedStock.diagonal_covering_stock_le"]}
 {"name": "Becoming.PacedStock.fineStep_orbit_fst", "uses": []}
 {"name": "Becoming.PacedStock.fineStep_orbit_snd", "uses": []}
-{"name": "Becoming.PacedStock.kernel_threePhaseOrbit", "uses": ["Becoming.PacedStock.threePhaseOrbit_shift", "Becoming.Viability.kernel_step_iff"]}
+{"name": "Becoming.PacedStock.kernel_threePhaseOrbit", "uses": ["Becoming.Viability.Kernel.run"]}
 {"name": "Becoming.PacedStock.line_envelope", "uses": ["Becoming.PacedStock.line_envelope_lower", "Becoming.PacedStock.line_envelope_upper", "Becoming.RegimeMargin.not_before"]}
 {"name": "Becoming.PacedStock.line_envelope_lower", "uses": ["Becoming.Naturals.sub_antitone"]}
 {"name": "Becoming.PacedStock.line_envelope_upper", "uses": ["Becoming.Naturals.sub_antitone"]}
@@ -71,7 +71,7 @@
 {"name": "Becoming.PacedStock.unfolding_growing_stock_breaches_ceiling", "uses": ["Becoming.Diagonal.flip_moves", "Becoming.Diagonal.unfolding_unfolds", "Becoming.PacedStock.diagonal_growing_stock_breaches_ceiling"]}
 {"name": "Becoming.PacedStock.unrecoverable_cadence_impossibility", "uses": ["Becoming.Naturals.add_sub_cancel", "Becoming.Naturals.sub_add_cancel", "Becoming.Naturals.two_mul", "Becoming.Pace.dissolving", "Becoming.Pace.pace_law", "Becoming.PacedStock.fineStep_orbit_snd", "Becoming.PacedStock.line_envelope_upper", "Becoming.PacedStock.paced_block_transition", "Becoming.PacedStock.paced_held_on_span", "Becoming.RegimeMargin.falls_within", "Becoming.span_mem", "_private.Becoming.PacedStock.0.Becoming.PacedStock.course_bad_stays_below_while_goes", "_private.Becoming.PacedStock.0.Becoming.PacedStock.dec_all_met_or_first_unmet", "_private.Becoming.PacedStock.0.Becoming.PacedStock.pacedCourse_ends_below_point"]}
 {"name": "Becoming.PacedStock.upto_distinct", "uses": ["Becoming.PacedStock.upto_lt"]}
-{"name": "Becoming.PacedStock.upto_length", "uses": []}
+{"name": "Becoming.PacedStock.upto_length", "uses": ["Becoming.Kernel.FiniteCounting.upto_length"]}
 {"name": "Becoming.PacedStock.upto_lt", "uses": ["Becoming.mem_cons_cases"]}
 {"name": "_private.Becoming.PacedStock.0.Becoming.PacedStock.PathStates.brecOn", "uses": []}
 {"name": "_private.Becoming.PacedStock.0.Becoming.PacedStock.SandwichWitness.after_len_le_one", "uses": ["Becoming.ListTests.append_nil", "_private.Becoming.PacedStock.0.Becoming.PacedStock.SandwichWitness.kids_len_one"]}
@@ -86,9 +86,9 @@
 {"name": "_private.Becoming.PacedStock.0.Becoming.PacedStock.SandwichWitness.kids_len_one", "uses": []}
 {"name": "_private.Becoming.PacedStock.0.Becoming.PacedStock.SandwichWitness.len_le_one_taken_le_10", "uses": []}
 {"name": "_private.Becoming.PacedStock.0.Becoming.PacedStock.SandwichWitness.upper_draw_10", "uses": ["_private.Becoming.PacedStock.0.Becoming.PacedStock.SandwichWitness.course_len_le_one", "_private.Becoming.PacedStock.0.Becoming.PacedStock.SandwichWitness.len_le_one_taken_le_10"]}
-{"name": "_private.Becoming.PacedStock.0.Becoming.PacedStock.SlackShortWitness.atFive_block_trace", "uses": ["_private.Becoming.PacedStock.0.Becoming.PacedStock.SlackShortWitness.blocks_step_iff"]}
-{"name": "_private.Becoming.PacedStock.0.Becoming.PacedStock.SlackShortWitness.atSix_block_trace", "uses": ["_private.Becoming.PacedStock.0.Becoming.PacedStock.SlackShortWitness.blocks_step_iff"]}
-{"name": "_private.Becoming.PacedStock.0.Becoming.PacedStock.SlackShortWitness.atSix_fine_reach_cases", "uses": ["Becoming.PacedStock.SlackShortWitness.step_five_false", "Becoming.PacedStock.SlackShortWitness.step_six_true"]}
+{"name": "_private.Becoming.PacedStock.0.Becoming.PacedStock.SlackShortWitness.atFive_block_trace", "uses": ["Becoming.Invariant.trace", "_private.Becoming.PacedStock.0.Becoming.PacedStock.SlackShortWitness.blocks_step_iff"]}
+{"name": "_private.Becoming.PacedStock.0.Becoming.PacedStock.SlackShortWitness.atSix_block_trace", "uses": ["Becoming.Invariant.trace", "_private.Becoming.PacedStock.0.Becoming.PacedStock.SlackShortWitness.blocks_step_iff"]}
+{"name": "_private.Becoming.PacedStock.0.Becoming.PacedStock.SlackShortWitness.atSix_fine_reach_cases", "uses": ["Becoming.Invariant.trace", "Becoming.PacedStock.SlackShortWitness.step_five_false", "Becoming.PacedStock.SlackShortWitness.step_six_true"]}
 {"name": "_private.Becoming.PacedStock.0.Becoming.PacedStock.SlackShortWitness.blocks_step_iff", "uses": ["Generative.trace_cons_iff", "Generative.trace_singleton_iff"]}
 {"name": "_private.Becoming.PacedStock.0.Becoming.PacedStock.SlackShortWitness.covered_pair_blocks", "uses": ["Becoming.Reach.of_step", "Becoming.Reach.refl", "Becoming.Reach.trans", "Generative.trace_cons_iff"]}
 {"name": "_private.Becoming.PacedStock.0.Becoming.PacedStock.blockStockProcess_trace_end", "uses": ["Generative.Trace.brecOn"]}

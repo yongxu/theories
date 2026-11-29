@@ -1,11 +1,11 @@
 {"name": "Becoming.Diagonal.Says.congr", "uses": ["Becoming.Kernel.Diagonal.Says.congr"]}
 {"name": "Becoming.Diagonal.Unfolds.chases", "uses": []}
-{"name": "Becoming.Diagonal.Unfolds.gap_new", "uses": ["Becoming.Diagonal.Unfolds.keeps_on", "Becoming.Diagonal.gap_unsaid"]}
-{"name": "Becoming.Diagonal.Unfolds.gaps_differ", "uses": ["Becoming.Diagonal.Says.congr", "Becoming.Diagonal.Unfolds.chases", "Becoming.Diagonal.Unfolds.keeps_on", "Becoming.Diagonal.gap_unsaid"]}
+{"name": "Becoming.Diagonal.Unfolds.gap_new", "uses": ["Becoming.Diagonal.Unfolds.chases", "Becoming.Diagonal.Unfolds.keeps", "Becoming.Kernel.Diagonal.Unfolds.gap_new"]}
+{"name": "Becoming.Diagonal.Unfolds.gaps_differ", "uses": ["Becoming.Diagonal.Unfolds.chases", "Becoming.Diagonal.Unfolds.keeps", "Becoming.Kernel.Diagonal.Unfolds.gaps_differ"]}
 {"name": "Becoming.Diagonal.Unfolds.incomplete", "uses": ["Becoming.Diagonal.gap_unsaid"]}
 {"name": "Becoming.Diagonal.Unfolds.keeps", "uses": []}
-{"name": "Becoming.Diagonal.Unfolds.keeps_on", "uses": ["Becoming.Diagonal.Unfolds.keeps"]}
-{"name": "Becoming.Diagonal.Unfolds.never_returns", "uses": ["Becoming.Diagonal.Unfolds.chases", "Becoming.Diagonal.Unfolds.keeps_on", "Becoming.Diagonal.gap_unsaid"]}
+{"name": "Becoming.Diagonal.Unfolds.keeps_on", "uses": ["Becoming.Diagonal.Unfolds.chases", "Becoming.Diagonal.Unfolds.keeps", "Becoming.Kernel.Diagonal.Unfolds.keeps_on"]}
+{"name": "Becoming.Diagonal.Unfolds.never_returns", "uses": ["Becoming.Diagonal.Unfolds.chases", "Becoming.Diagonal.Unfolds.keeps", "Becoming.Kernel.Diagonal.Unfolds.never_returns"]}
 {"name": "Becoming.Diagonal.Unfolds.unheld", "uses": ["Becoming.Diagonal.Unfolds.gaps_differ", "Becoming.Diagonal.stock_unheld", "Becoming.gap_of_lt"]}
 {"name": "Becoming.Diagonal.alike_of_complete", "uses": ["Becoming.Kernel.Diagonal.alike_of_complete"]}
 {"name": "Becoming.Diagonal.claims_gap", "uses": ["Becoming.Kernel.Diagonal.claims_gap"]}
