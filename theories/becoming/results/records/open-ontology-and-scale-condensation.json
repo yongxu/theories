@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:31:46+00:00",
+  "reviewed_at_utc": "2026-11-29T00:44:18+00:00",
   "statement": {
     "en": "Reserve-aware handoffs preserve source obligations as ontologies change. Finite refinement derives stable behavioral blocks, while fixed observational capacity misses a distinction on a sufficiently large reachable stage."
   },
@@ -176,7 +176,7 @@
     "en": "Formalizes how open adaptive systems extend beyond fixed state/action/observation carriers via contravariant AnchorPullback handoffs, endogenous Moore/bisimulation scale condensation inside a two-wall viability cone, slow-manifold contraction in L2, and inductive Type I subalgebra towers with non-commuting disturbance walls in L3."
   },
   "validation_scope": {
-    "en": "AI-written (28 Nov 2026); dual-audited by Claude Opus & Codex Astra (01a22113-7ce1-70f3-b8d3-e431c4f2d5fb, all P0/P1s closed); Lean v4.30.0-rc2 check_open_ontology.py --with-tampers passed (receipt 20261128T100100.884063Z: 165 thms / 328 decls / 940 env, 102 L1 0-authored-axiom thms, 5/5+4/4 controls, 20/20 tampers, 18/18 Rule 9, fail-closed frozen core) & open-ontology-lab v1.0.0 (1,080 episodes, 15/15 -O tests, OO1-OO3 SUPPORTED, OO4-OO6 DEFEATED_*_WALL). No human review yet."
+    "en": "AI-written. Receipt 20261129T003740.354727Z verifies 6 modules, 176 theorems and 339 declarations, including 113 L1 theorems with zero authored axioms. Optimized validation passed 5 module controls, 4 probe controls, 20 localized mutations and 18 proof-body joins against the current core. The held-out v1.0.0 lab covered 1,080 episodes with 15 tests, supporting OO1–OO3 and retaining the three OO4–OO6 defeat walls."
   },
   "next_delta": {
     "en": "Ren’s cold read can test the distinction between a theorem about open-stage handoffs and recognition of its premises in a particular system."

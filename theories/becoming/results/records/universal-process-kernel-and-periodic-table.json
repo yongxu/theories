@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:33:28+00:00",
+  "reviewed_at_utc": "2026-11-29T00:26:28+00:00",
   "statement": {
     "en": "Nonexpansive maps preserve distinguishability bounds and contractive tubes certify viability. Four classical predicates separate finite probabilistic and quantum models. Commuting density pairs admit one broadcaster, while two explicit faithful qubit states resist every candidate channel."
   },
@@ -158,7 +158,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "AI-written (27 November 2026); Phase B cross-model critiques resolved + Phase C1 L0 cleanup (13 -> 11 modules) + Phase C2 UniversalKernel verified under Lean 4.30.0-rc2 (34 theorems, 69 declarations, 0 sorry/admit, standard axioms [Classical.choice, Quot.sound, propext], receipt universal-kernel-checks/20261127T125257.793170Z) + test_universal_kernel_tampers.py (5/5 -O) + test_foundation_freeze.py (75/75 -O). No independent human review recorded yet."
+    "en": "AI-written. UniversalKernel receipt 20261129T002435.800952Z verifies 37 theorems and 75 declarations. OperationalSpace receipt 20261129T001934.291906Z binds the commuting-pair construction and the full-rank qubit obstruction in their respective source modules. Both use Lean 4.30.0-rc2 and pinned Mathlib."
   },
   "next_delta": {
     "en": "Independent cold read by Ren across CANONICAL-MAP.md, Periodic Table, and 5-domain Rule-2 map; extend Tier +2/+3 contractive/cadence lifts if new empirical cracks in empirical-closed-loop or neural-alignment-stress-lab require them."
@@ -350,12 +350,6 @@
       "role": "receipt",
       "declarations": [],
       "sha256": "37401e4b4870ca36273a008cc0fea7b411514e35a32dfcd17fa35dbe734da4d2"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-verification.json",
-      "role": "receipt",
-      "declarations": [],
-      "sha256": "de04fd07c9e937b3fe04fd0ba170a3e78756439cd7acccf26644b0223df2ed15"
     }
   ],
   "proof_bindings": [

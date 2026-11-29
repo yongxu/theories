@@ -32,7 +32,9 @@ class FrontConsistencyTest(unittest.TestCase):
         core_names = set(receipt['core_modules'])
         core_theorems = sum(module['theorems'] for module in modules if module['module'] in core_names)
         run = receipt['retained_run']
-        self.assertEqual(lean['receipt'], run.rsplit('/', 1)[-1])
+        utc = receipt['utc']
+        self.assertEqual(lean['receipt'], utc)
+        self.assertEqual(utc, run.rsplit('/', 1)[-1])
         self.assertEqual(lean['closure_modules'], str(len(receipt['core_closure'])))
         self.assertEqual(lean['core_modules'], str(len(core_names)))
         self.assertEqual(lean['theorems'], f"{sum(module['theorems'] for module in modules):,}")
@@ -40,17 +42,17 @@ class FrontConsistencyTest(unittest.TestCase):
         closure, core = lean['closure_modules'], lean['core_modules']
         thms, decls = lean['theorems'], lean['declarations']
         canonical = self.pages['CANONICAL-MAP.md']
-        self.check_line(canonical, '*AI-written synthesis', f'core receipt `{run}`')
+        self.check_line(canonical, '*AI-written synthesis', f'core receipt `{utc}`')
         self.check_line(canonical, '*Generated deterministically', f"receipt `{lean['receipt']}`")
         for name, prefix, qualifier in [('CANONICAL-MAP.md', '| **Core Lean Spine', 'core closure'),
                                         ('ALIGNMENT-FOUNDATION.md', '- **`0`-Axiom Core Spine', 'closure')]:
             with self.subTest(page=name):
-                self.check_line(self.pages[name], prefix, f'`{run}`', f'`{closure}` {qualifier} modules',
+                self.check_line(self.pages[name], prefix, f'`{utc}`', f'`{closure}` {qualifier} modules',
                                 f'`{core}` core', f'`{thms}` theorems', f'`{decls}` authored declarations')
         guide = self.pages['HUMAN-AUDIT-GUIDE.md']
         self.check_line(guide, '| [Step 1]', f'`{closure}` closure', f'`{core}` core',
                         f'`{decls}` decls', f'`{thms}` thms')
-        self.check_line(guide, '- `status=', f'`retained_run= {run}`')
+        self.check_line(guide, '- `status=', f'`receipt_utc= {utc}`')
         self.check_line(guide, '- `closure=', f'`closure= {closure}`', f'`core= {core}`',
                         f"`decls= {lean['declarations_raw']}`", f"`thms= {lean['theorems_raw']}`")
         method = self.pages['chapters/08-METHOD.md'].partition('\n## 3. ')[2].partition('\n## ')[0]

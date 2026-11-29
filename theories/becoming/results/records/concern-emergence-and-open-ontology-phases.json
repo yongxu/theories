@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:31:46+00:00",
+  "reviewed_at_utc": "2026-11-28T23:49:14+00:00",
   "statement": {
     "en": "Coordinated handoffs preserve entity floors under compatible wiring and affordable actions. W3 carries three harm blocks through a stochastic step and a quantum readout. Its affordable summaries decode the open-future queries on the quotient."
   },
@@ -123,18 +123,23 @@
       "declarations": [
         "ConcernEmergence.CompositionalOpen.coordinatedNetworkHandoff",
         "ConcernEmergence.CompositionalOpen.network_sublevel_and_components_certify",
-        "ConcernEmergence.CompositionalOpen.asynchronous_small_gain_escape"
+        "ConcernEmergence.CompositionalOpen.asynchronous_small_gain_escape",
+        "ConcernEmergence.CompositionalOpen.networkConcernPullback",
+        "ConcernEmergence.CompositionalOpen.synchronized_tower_handoff",
+        "ConcernEmergence.CompositionalOpen.quadratic_handoff_certifies_kernel",
+        "ConcernEmergence.CompositionalOpen.asynchronous_boundary_step"
       ]
     },
     {
-      "en": "Nonnegative multipliers give an attainable discrete error envelope. In continuous time, affine drift yields a Grönwall bound on the solution interval. Bistable replicator solutions starting in the unit interval stay there, with the direction of motion determined by their starting side of the threshold.",
+      "en": "Verified inflow and a bounded meter error give a true reserve floor when the reading clears the floor by its error allowance. With zero draw, error and inflow the slack pullback is equivalent to the exact one. Across handoffs the discrete error envelope is attainable, and a radius closed under the next step is invariant.",
       "declarations": [
         "ConcernEmergence.ContinuousPhase.measured_error_tube",
         "ConcernEmergence.ContinuousPhase.measured_error_tube_attained",
         "ConcernEmergence.ContinuousPhase.measured_handoff_invariant_radius",
-        "ConcernEmergence.ContinuousPhase.storage_le_gronwallBound",
-        "ConcernEmergence.ContinuousPhase.replicatorODE_unit_interval",
-        "ConcernEmergence.ContinuousPhase.synergyODE_basin_drift"
+        "ConcernEmergence.ContinuousPhase.measured_handoff_product_floor",
+        "ConcernEmergence.ContinuousPhase.verified_inflow_allows_reserve_growth",
+        "ConcernEmergence.ContinuousPhase.reserve_inflation_rejected",
+        "ConcernEmergence.ContinuousPhase.slackConcernPullback_zero_equiv"
       ]
     },
     {
@@ -142,7 +147,28 @@
       "declarations": [
         "ConcernEmergence.PeriodicTable.w3_three_block_bridge",
         "ConcernEmergence.PeriodicTable.w3_minority_harm_trace",
-        "ConcernEmergence.PeriodicTable.w3_merge_ff_ft_breaks_trace"
+        "ConcernEmergence.PeriodicTable.w3_merge_ff_ft_breaks_trace",
+        "ConcernEmergence.PeriodicTable.w3_tower_unused_mass"
+      ]
+    },
+    {
+      "en": "Nonpositive weighted supply gives nonincreasing storage on a solution interval. Affine drift gives a Grönwall bound. The affine replicator admits local solutions and preserves the unit interval. For bistable payoffs the lower basin drifts down and the upper basin drifts up.",
+      "declarations": [
+        "ConcernEmergence.ContinuousPhase.weighted_storage_antitone",
+        "ConcernEmergence.ContinuousPhase.storage_le_gronwallBound",
+        "ConcernEmergence.ContinuousPhase.replicatorODE_local_exists",
+        "ConcernEmergence.ContinuousPhase.replicatorODE_unit_interval",
+        "ConcernEmergence.ContinuousPhase.assortmentODE_drift",
+        "ConcernEmergence.ContinuousPhase.synergyODE_basin_drift"
+      ]
+    },
+    {
+      "en": "Under W3’s selector, each reachable state can return. Two action-harm readings determine its successor block. Hoare and unanimous comparisons agree on singleton outcomes and can disagree when one choice has multiple outcomes.",
+      "declarations": [
+        "ConcernEmergence.ScaleConcern.w3_closed_paths_return",
+        "ConcernEmergence.ScaleConcern.w3_unique_successor_harm_profile",
+        "ConcernEmergence.ScaleConcern.outcome_lifts_agree_on_singletons",
+        "ConcernEmergence.ScaleConcern.mixed_high_separates_outcome_lifts"
       ]
     }
   ],
@@ -379,7 +405,11 @@
         "ConcernEmergence.ScaleConcern.w3_micro_to_nextScale_concern_chain",
         "ConcernEmergence.ScaleConcern.open_careFieldGate_coalition_phase_transition",
         "ConcernEmergence.ScaleConcern.careField_concern_handoff_admits_vulnerable_and_rejects_predator",
-        "ConcernEmergence.ScaleConcern.scaleConcern_evaluative_firewall"
+        "ConcernEmergence.ScaleConcern.scaleConcern_evaluative_firewall",
+        "ConcernEmergence.ScaleConcern.w3_closed_paths_return",
+        "ConcernEmergence.ScaleConcern.w3_unique_successor_harm_profile",
+        "ConcernEmergence.ScaleConcern.outcome_lifts_agree_on_singletons",
+        "ConcernEmergence.ScaleConcern.mixed_high_separates_outcome_lifts"
       ],
       "sha256": "e2051a78bad3365ebf492e188ae072b255134435b91b44ea5032c49f6bff6ddd"
     },
@@ -406,7 +436,14 @@
         "ConcernEmergence.ContinuousPhase.measured_handoff_invariant_radius",
         "ConcernEmergence.ContinuousPhase.storage_le_gronwallBound",
         "ConcernEmergence.ContinuousPhase.replicatorODE_unit_interval",
-        "ConcernEmergence.ContinuousPhase.synergyODE_basin_drift"
+        "ConcernEmergence.ContinuousPhase.synergyODE_basin_drift",
+        "ConcernEmergence.ContinuousPhase.measured_handoff_product_floor",
+        "ConcernEmergence.ContinuousPhase.verified_inflow_allows_reserve_growth",
+        "ConcernEmergence.ContinuousPhase.reserve_inflation_rejected",
+        "ConcernEmergence.ContinuousPhase.slackConcernPullback_zero_equiv",
+        "ConcernEmergence.ContinuousPhase.weighted_storage_antitone",
+        "ConcernEmergence.ContinuousPhase.replicatorODE_local_exists",
+        "ConcernEmergence.ContinuousPhase.assortmentODE_drift"
       ],
       "sha256": "53f7d77bd463f97711f8bd57e514ea8ed63cb68c98298197e5f520df94c293b5"
     },
@@ -445,7 +482,8 @@
         "ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds",
         "ConcernEmergence.PeriodicTable.w3_three_block_bridge",
         "ConcernEmergence.PeriodicTable.w3_minority_harm_trace",
-        "ConcernEmergence.PeriodicTable.w3_merge_ff_ft_breaks_trace"
+        "ConcernEmergence.PeriodicTable.w3_merge_ff_ft_breaks_trace",
+        "ConcernEmergence.PeriodicTable.w3_tower_unused_mass"
       ],
       "sha256": "51dc2327b10bb4de0156eb1beef3a4aecd68d36986c307dbb742bb40f33f7b1e"
     },
@@ -473,7 +511,11 @@
       "declarations": [
         "ConcernEmergence.CompositionalOpen.coordinatedNetworkHandoff",
         "ConcernEmergence.CompositionalOpen.network_sublevel_and_components_certify",
-        "ConcernEmergence.CompositionalOpen.asynchronous_small_gain_escape"
+        "ConcernEmergence.CompositionalOpen.asynchronous_small_gain_escape",
+        "ConcernEmergence.CompositionalOpen.networkConcernPullback",
+        "ConcernEmergence.CompositionalOpen.synchronized_tower_handoff",
+        "ConcernEmergence.CompositionalOpen.quadratic_handoff_certifies_kernel",
+        "ConcernEmergence.CompositionalOpen.asynchronous_boundary_step"
       ],
       "sha256": "9b408122a89308f6da2ba386af79b0032b023af8695b71408ef6c61432e6d27c"
     }
@@ -535,6 +577,9 @@
     },
     {
       "en": "29 November 2026 (AI-written). Added the dual-core constructive row on budgeted open-future summaries. Phase L1 package receipt 20261128T205853.385295Z."
+    },
+    {
+      "en": "29 November 2026 (AI-written). Joined coordinated network handoffs, measured reserve floors, discrete error accumulation, continuous population flows, the three-block trace bridge and scoped method corollaries. Phase L2 receipt 20261128T231613.645503Z."
     },
     {
       "en": "29 November 2026 (AI-written). Bound the W3 open-future quotient, coordinated network handoffs, measured and continuous interval bounds, and the explicit three-block minority-harm readout to the integrated package receipt. Added the proof source for network composition."

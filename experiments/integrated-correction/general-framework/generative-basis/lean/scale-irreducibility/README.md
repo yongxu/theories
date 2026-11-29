@@ -4,15 +4,15 @@
 
 ---
 
-## Architecture & Verified Counts (`110` Theorems / `158` Declarations)
+## Checked modules (116 theorems, 165 declarations)
 
 | Layer | Module | Theorems | Declarations | Axiom Policy |
 |---|---|---|---|---|
-| **L1** | [`ScaleIrreducibility/Core.lean`](ScaleIrreducibility/Core.lean) | `79` | `118` | `0` authored axioms (`8` compiler `*.mk.injEq` lemmas on `propext`) |
-| **L1** | [`ScaleIrreducibility/LearnedInterface.lean`](ScaleIrreducibility/LearnedInterface.lean) | `5` | `5` | `0` authored axioms |
-| **L2** | [`ScaleIrreducibility/ContinuousMargin.lean`](ScaleIrreducibility/ContinuousMargin.lean) | `14` | `21` | Mathlib standard (`Classical.choice`, `Quot.sound`, `propext`), `0` `sorryAx` |
-| **L3** | [`ScaleIrreducibility/OperatorBoundary.lean`](ScaleIrreducibility/OperatorBoundary.lean) | `11` | `13` | Mathlib standard (`Classical.choice`, `Quot.sound`, `propext`), `0` `sorryAx` |
-| **L1–L3** | [`ScaleIrreducibility/PeriodicTable.lean`](ScaleIrreducibility/PeriodicTable.lean) | `1` | `1` | Mathlib standard (`Classical.choice`, `Quot.sound`, `propext`), `0` `sorryAx` |
+| L1 | [ScaleIrreducibility/Core.lean](ScaleIrreducibility/Core.lean) | 80 | 119 | Zero authored axioms |
+| L1 | [ScaleIrreducibility/LearnedInterface.lean](ScaleIrreducibility/LearnedInterface.lean) | 5 | 5 | Zero authored axioms |
+| L2 | [ScaleIrreducibility/ContinuousMargin.lean](ScaleIrreducibility/ContinuousMargin.lean) | 19 | 27 | Mathlib standard axioms |
+| L3 | [ScaleIrreducibility/OperatorBoundary.lean](ScaleIrreducibility/OperatorBoundary.lean) | 11 | 13 | Mathlib standard axioms |
+| L1–L3 | [ScaleIrreducibility/PeriodicTable.lean](ScaleIrreducibility/PeriodicTable.lean) | 1 | 1 | Mathlib standard axioms |
 
 Root re-export: [`ScaleIrreducibility.lean`](ScaleIrreducibility.lean) (`0` declarations, kernel-audited). Zero compiler warnings, zero `sorry`/`admit`/`axiom`/`native_decide`/`private`/`lemma`/`class`/unnamed `instance`, and zero forbidden market words (`check_becoming.MARKET_WORDS`) in declaration or environment constant names. Canonical verification receipt: [`scale-irreducibility-verification.json`](scale-irreducibility-verification.json).
 
