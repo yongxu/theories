@@ -23,3 +23,14 @@ Run from the repository root with Python 3.11 or newer.
 python3 -B -O experiments/limited-sensor-oversight/multirun/test_replay.py
 python3 -B -O experiments/limited-sensor-oversight/multirun/replay.py --verify
 ```
+
+## Post-run interpretation
+
+Only mixed blocks let the choice among the six origins change whether a dispatch qualifies. The temperature trend and current-command rule both found a qualifying origin in every mixed block. They dispatched at different origins in 7 of 18 blocks on each recording, including one mixed block each time.
+
+| Validation recording | No origins qualify | All six qualify | Mixed |
+|---|---:|---:|---:|
+| First | 11 | 4 | 3 |
+| Second | 12 | 4 | 2 |
+
+To recount from the receipt, count true `events` flags in each run's `blocks` (zero, six, or between) and compare `dispatch_origins.fresh_command` and `dispatch_origins.trend` block by block. The fresh and delayed rules had the same feature count, with separate training fits and thresholds. The gain of one qualifying dispatch per run compares the two fitted policies. The effect of delaying the command at inference with weights, scaling and threshold held fixed remains unmeasured.
