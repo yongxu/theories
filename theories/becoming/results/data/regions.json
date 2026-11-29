@@ -5271,7 +5271,7 @@
     "Becoming.MultiScaleViability": {
       "region": "map",
       "base": "general",
-      "note": "P1C lax (π, σ) viability simulation, kernel transfer, vertical tower composition, and non-lumping 2-scale witness"
+      "note": "P1C lax (π, σ) viability simulation, kernel transfer, vertical tower composition, and non-lumping 2-scale witness; at unit stride the certified set is a fine certificate"
     },
     "Becoming.OpenComposition": {
       "region": "map",
@@ -5642,12 +5642,17 @@
     "Becoming.OpenLaxComposition": {
       "region": "map",
       "base": "general",
-      "note": "N open components over one substrate as a fold of OpenSubLaxSim.compose closed by one law, part replacement by smaller moduli, and ThreePartWitness; block stride 1 in every instance"
+      "note": "N open components over one substrate as a fold of OpenSubLaxSim.compose closed by one law, part replacement by smaller moduli, and ThreePartWitness with its certified set as a fine certificate; block stride 1 in every instance"
     },
     "Becoming.SealedLaxComposition": {
       "region": "map",
       "base": "general",
-      "note": "a cluster with its own hidden substrate, sealed by hide, as one open component of an outer substrate with slack explicit in the inner moduli; per-level bound and depth-2 closing; SealedPairWitness; block stride 1 in every instance, one sampling schedule, no theorem over depth"
+      "note": "a cluster with its own hidden substrate, sealed by hide, as one open component of an outer substrate with slack explicit in the inner moduli; per-level bound; one closing over every finite tree of products and sealings, with depth 2 as its case; SealedPairWitness; NestedCellsWitness over every depth; block stride 1 in every instance, one sampling schedule"
+    },
+    "Becoming.StridedLaxComposition": {
+      "region": "map",
+      "base": "general",
+      "note": "obstruction at stride bound 2 or more: every closing's margin contains one drawn substrate step under any draw, so the three-part composite certifies no floor above 120; no coupled instance at stride 2 or more"
     },
     "Becoming.LockedReserve": {
       "region": "map",

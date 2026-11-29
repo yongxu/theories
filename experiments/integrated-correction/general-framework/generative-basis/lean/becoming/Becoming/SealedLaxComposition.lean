@@ -25,13 +25,19 @@ explicit function of the inner data.
   hidden substrate. One sampling schedule `σ` serves every level; the kept half of the inner
   epoch is existential in time; the hidden sites receive no environment draw (`hide` gives them
   none); the hidden substrate is charged `simC.drawMod`.
-* **The per-level bound and depth 2:** `hide_gain_le` bounds the sealed simulation's gain in the
-  inner moduli; `hide_closed_absorb` and `hide_closed_lax_kernel` compose the sealed cluster with
-  any open lax simulation `simD` over the outer substrate (`OpenSubLaxSim.compose`) and close it
-  (`closed_lax_kernel_with`) under one absorption condition and two excursion bounds, giving a
-  floor kernel on the outer and the hidden levels together. The kernel is stated at depth 2;
-  deeper levels re-apply `OpenSubLaxSim.hide` and `hide_gain_le`, and no theorem quantifies over
-  depth.
+* **The per-level bound:** `hide_gain_le` bounds the sealed simulation's gain in the inner moduli.
+* **Every depth:** `SealTree` records an open lax simulation built from leaves by
+  `OpenSubLaxSim.compose` (`pair`) and `OpenSubLaxSim.hide` (`seal`) together with the gain bound
+  and the inner excursion conditions it computes; `SealTree.gain_le` (by induction over the tree,
+  its sealing step `hide_gain_le`), `sealTree_closed_absorb` and `sealTree_closed_lax_kernel`
+  (closing through `closed_lax_kernel_with`) cover every finite tree of products and sealings. The
+  kept draw modulus of each sealing is an input of the tree; gains and `ε` combine by max; draw
+  moduli add only within one level.
+* **Depth 2:** `hide_closed_absorb` and `hide_closed_lax_kernel` compose the sealed cluster with
+  any open lax simulation `simD` over the outer substrate and close it under one absorption
+  condition and two excursion bounds, giving a floor kernel on the outer and the hidden levels
+  together. They are the case of `sealTree_closed_absorb` and `sealTree_closed_lax_kernel` at the
+  tree `pair (seal (leaf simC)) (leaf simD)`, by their proof terms.
 * **Witness `SealedPairWitness`:** two cells sealed with a hidden substrate of range 240, beside
   one part of `ThreePartWitness` over an outer substrate of range 240: the depth-2 kernel keeps the
   outer level at or above 189 and the hidden level at or above 174 under every disturbance
@@ -39,10 +45,20 @@ explicit function of the inner data.
   phase weight raised from 2 to 30 the absorption fails at every radius `Δ ≤ 17`
   (`heavy_phase_absorb_fails`) while the hidden level falls to 167 with the outer level at 201
   (`heavy_phase_leaves`).
+* **Witness `NestedCellsWitness`:** `n + 1` cells in a chain, each reading its parent's level and
+  drawing on its parent's site and its own, each own site sealed one level up with a hidden
+  substrate of range 240, the top cell's parent the outer site, beside one part of
+  `ThreePartWitness` over an outer substrate of range 240. For every depth `n`, one application of
+  `sealTree_closed_lax_kernel` at `Δ = ρ = 39`, with the tree `nestTopTree` and one certificate
+  `nestCert n`, keeps the outer level and every sealed level at or above 162 under every
+  disturbance (`nest_lax_kernel`). With every cell drawing a constant 10 on every kept site, which
+  the macro omits, the absorption condition fails at 5 cells for every `Δ ≤ 51`
+  (`leak_absorb_fails`) and the outer level falls to 160 (`leak_leaves`).
 
 Every instance has block stride `1`, so the excursion iterates are proved and not exercised by an
-instance: at stride `1` both excursion bounds reduce to `Δ ≤ ρ`. The sealing is a theorem beside
-the closing theorems: no earlier sealing result becomes a case of it.
+instance: at stride `1` both excursion bounds reduce to `Δ ≤ ρ`. One sampling schedule `σ` serves
+every level, and the hidden sites receive no environment draw. The depth-2 theorems are the case
+of the theorems over trees at `pair (seal (leaf simC)) (leaf simD)`, by their proof terms.
 
 All declarations have empty axiom reports.
 -/
@@ -471,8 +487,8 @@ def OpenSubLaxSim.hide
 excursion `Mstride - 1` iterates of `hideOneStepGain simH simC ρ` from `r` at most `ρ`, the sealed
 simulation's gain at `(r, rY)` is at most `max (simC.gain r ρ) (simH.gain r (simC.drawMod ρ))`;
 its `β`, `η`, `ε` and `drawMod` are its definitions. This bounds the closing condition at one level
-in the moduli of the level inside it; applied once per level it gives the condition at any depth.
-No theorem quantifies over depth. -/
+in the moduli of the level inside it; it is the sealing step of `SealTree.gain_le`, which applies
+it at every level of a tree. -/
 theorem hide_gain_le
     {S Obs ObsOuter Dist Int ExtKeep ExtHide QC BC QY QH BH : Type}
     {C : OpenComposition.OpenComponent S Obs Dist Int (Sum ExtKeep ExtHide)}
@@ -509,6 +525,188 @@ theorem hide_gain_le
     (simC.gain_mono (Nat.le_refl r) (CoreHelpers.natMax_le hY h2))
     (simH.gain_mono (Nat.le_refl r) (simC.drawMod_mono h2))
 
+/-! ## Every depth: trees of products and sealings -/
+
+/-- **Finite trees of products and sealings** (`SealTree`): `SealTree Mstride stride_le sim g inner`
+says that the open lax simulation `sim` is built from open lax simulations at the leaves by
+`OpenSubLaxSim.compose` (`pair`) and `OpenSubLaxSim.hide` (`seal`), and computes alongside a gain
+bound `g` and an inner excursion condition `inner`, both functions of a radius `Δ` and an outer
+radius `ρ`:
+* `leaf sim`: `g := sim.gain`, `inner := True`;
+* `pair`: `g` is the max of the two parts' bounds, `inner` the conjunction of theirs;
+* `seal`: `g` is the max of the sealed part's bound and the hidden substrate's gain at the sealed
+  part's draw modulus `simC.drawMod ρ`; `inner` adds that `Mstride - 1` iterates of
+  `hideOneStepGain simH simC ρ` from `Δ` stay within `ρ`.
+
+One sampling schedule `σ` and one stride bound `Mstride` serve every level, and hidden sites
+receive no environment draw (`OpenSubLaxSim.hide`). Gains and `ε` combine by max. Draw moduli add
+only within one level (`compose`) and pass a level only through the kept modulus `drawModKeep`
+supplied to each `seal`, which is an input of the tree. `OpenSubLaxSim.drawMod` is one modulus for
+every site, so the tree does not follow which inner draws reach which outer sites; a kept modulus
+that stays small at every depth is a separate argument about an instance. With
+`drawModKeep := simC.drawMod` at every seal, the moduli add level by level. -/
+inductive SealTree {σ : Nat → Nat} (Mstride : Nat) (stride_le : ∀ k, σ (k + 1) - σ k ≤ Mstride) :
+    {S Obs Dist Int Ext QX QA BA : Type} →
+    {C : OpenComposition.OpenComponent S Obs Dist Int Ext} →
+    {tol : Obs × Bool → Dist → Prop} → {obs : (Ext → Nat) → Obs} → {RA : Process QA (QX × BA)} →
+    {πA : S → QA} → {drawQA : QA → Ext → Nat} → {MA : SlackDist QA} → {MX : SlackDist QX} →
+    {πX : (Ext → Nat) → QX} → {EpochX : Nat → (Ext → Nat) → Prop} →
+    {EpochQX : Nat → QX → Prop} →
+    OpenSubLaxSim C tol obs RA πA drawQA σ MA MX πX EpochX EpochQX →
+    (Nat → Nat → Nat) → (Nat → Nat → Prop) → Prop
+  | leaf {S Obs Dist Int Ext QX QA BA : Type}
+      {C : OpenComposition.OpenComponent S Obs Dist Int Ext}
+      {tol : Obs × Bool → Dist → Prop} {obs : (Ext → Nat) → Obs} {RA : Process QA (QX × BA)}
+      {πA : S → QA} {drawQA : QA → Ext → Nat} {MA : SlackDist QA} {MX : SlackDist QX}
+      {πX : (Ext → Nat) → QX} {EpochX : Nat → (Ext → Nat) → Prop} {EpochQX : Nat → QX → Prop}
+      (sim : OpenSubLaxSim C tol obs RA πA drawQA σ MA MX πX EpochX EpochQX) :
+      SealTree Mstride stride_le sim sim.gain (fun _ _ => True)
+  | pair {SA ObsA DistA IntA SB ObsB DistB IntB Ext QX QA BA QB BB : Type}
+      {A : OpenComposition.OpenComponent SA ObsA DistA IntA Ext}
+      {B : OpenComposition.OpenComponent SB ObsB DistB IntB Ext}
+      {tolA : ObsA × Bool → DistA → Prop} {tolB : ObsB × Bool → DistB → Prop}
+      {obsA : (Ext → Nat) → ObsA} {obsB : (Ext → Nat) → ObsB}
+      {RA : Process QA (QX × BA)} {RB : Process QB (QX × BB)}
+      {πA : SA → QA} {πB : SB → QB} {drawQA : QA → Ext → Nat} {drawQB : QB → Ext → Nat}
+      {MA : SlackDist QA} {MB : SlackDist QB} {MX : SlackDist QX}
+      {πX : (Ext → Nat) → QX} {EpochX : Nat → (Ext → Nat) → Prop} {EpochQX : Nat → QX → Prop}
+      {simA : OpenSubLaxSim A tolA obsA RA πA drawQA σ MA MX πX EpochX EpochQX}
+      {simB : OpenSubLaxSim B tolB obsB RB πB drawQB σ MB MX πX EpochX EpochQX}
+      {gA gB : Nat → Nat → Nat} {iA iB : Nat → Nat → Prop} :
+      SealTree Mstride stride_le simA gA iA → SealTree Mstride stride_le simB gB iB →
+      SealTree Mstride stride_le (simA.compose simB)
+        (fun Δ ρ => CoreHelpers.natMax (gA Δ ρ) (gB Δ ρ)) (fun Δ ρ => iA Δ ρ ∧ iB Δ ρ)
+  | seal {S Obs ObsOuter Dist Int ExtKeep ExtHide QC BC QY QH BH : Type}
+      {C : OpenComposition.OpenComponent S Obs Dist Int (Sum ExtKeep ExtHide)}
+      {tolC : Obs × Bool → Dist → Prop} {obsC : (Sum ExtKeep ExtHide → Nat) → Obs}
+      {obsOuter : (ExtKeep → Nat) → ObsOuter} {tolOuter : ObsOuter × Bool → Dist → Prop}
+      {G_hide : ExtHide → (ExtHide → Nat) → Nat} {wireObs : ObsOuter → (ExtHide → Nat) → Obs}
+      {RC : Process QC ((QY × QH) × BC)} {πC : S → QC}
+      {drawQC : QC → Sum ExtKeep ExtHide → Nat} {MC : SlackDist QC} {MY : SlackDist QY}
+      {MH : SlackDist QH} {πY : (ExtKeep → Nat) → QY} {πH : (ExtHide → Nat) → QH}
+      {EpochY : Nat → (ExtKeep → Nat) → Prop} {EpochQY : Nat → QY → Prop}
+      {RH : Process QH ((ExtHide → Nat) × BH)}
+      (obs_split : ∀ y xh, obsC (Sum.elim y xh) = wireObs (obsOuter y) xh)
+      (tol_lifts : ∀ o xh al b d, tolOuter (o, al) d → tolC (wireObs o xh, b) d)
+      (simH : SubstrateLaxSim G_hide (fun (_ : Unit) (_ : ExtHide) => 0) (fun (_ : Unit) => True)
+        RH πH σ MH)
+      {simC : OpenSubLaxSim C tolC obsC RC πC drawQC σ MC (OpenComposition.SlackDist.max MY MH)
+        (splitProj πY πH) (splitEpoch EpochY simH.EpochX) (splitEpochQ EpochQY simH.EpochQX)}
+      {g : Nat → Nat → Nat} {i : Nat → Nat → Prop}
+      (sub : SealTree Mstride stride_le simC g i)
+      (drawModKeep : Nat → Nat)
+      (drawModKeep_mono : ∀ {r₁ r₂ : Nat}, r₁ ≤ r₂ → drawModKeep r₁ ≤ drawModKeep r₂)
+      (draw_lip_keep : ∀ t s q r k, simC.Epoch t s → MC.d (πC s) q ≤ r →
+        distNat (C.drawExt s (Sum.inl k)) (drawQC q (Sum.inl k)) ≤ drawModKeep r) :
+      SealTree Mstride stride_le
+        (OpenSubLaxSim.hide obs_split tol_lifts Mstride stride_le simH simC drawModKeep
+          drawModKeep_mono draw_lip_keep)
+        (fun Δ ρ => CoreHelpers.natMax (g Δ ρ) (simH.gain Δ (simC.drawMod ρ)))
+        (fun Δ ρ => i Δ ρ ∧ Viability.iterMap (hideOneStepGain simH simC ρ) (Mstride - 1) Δ ≤ ρ)
+
+/-- **The gain bound of a tree** (`SealTree.gain_le`): for a tree `SealTree Mstride stride_le sim g
+inner`, an outer radius `rY ≤ ρ` and the inner excursion condition `inner Δ ρ`, the gain of `sim`
+at `(Δ, rY)` is at most `g Δ ρ`. Proved by induction over the tree: a leaf is `gain_mono`, a
+product is `natMax_le_natMax`, and a sealing is `hide_gain_le` followed by the bound of the sealed
+part at `ρ`. -/
+theorem SealTree.gain_le {σ : Nat → Nat} {Mstride : Nat}
+    {stride_le : ∀ k, σ (k + 1) - σ k ≤ Mstride} {S Obs Dist Int Ext QX QA BA : Type}
+    {C : OpenComposition.OpenComponent S Obs Dist Int Ext}
+    {tol : Obs × Bool → Dist → Prop} {obs : (Ext → Nat) → Obs} {RA : Process QA (QX × BA)}
+    {πA : S → QA} {drawQA : QA → Ext → Nat} {MA : SlackDist QA} {MX : SlackDist QX}
+    {πX : (Ext → Nat) → QX} {EpochX : Nat → (Ext → Nat) → Prop} {EpochQX : Nat → QX → Prop}
+    {sim : OpenSubLaxSim C tol obs RA πA drawQA σ MA MX πX EpochX EpochQX}
+    {g : Nat → Nat → Nat} {inner : Nat → Nat → Prop} (h : SealTree Mstride stride_le sim g inner) :
+    ∀ {Δ ρ rY : Nat}, rY ≤ ρ → inner Δ ρ → sim.gain Δ rY ≤ g Δ ρ := by
+  induction h with
+  | leaf sim =>
+    intro Δ ρ rY hY _
+    exact sim.gain_mono (Nat.le_refl Δ) hY
+  | pair _ _ ihA ihB =>
+    intro Δ ρ rY hY hi
+    exact natMax_le_natMax (ihA hY hi.1) (ihB hY hi.2)
+  | «seal» obs_split tol_lifts simH _ drawModKeep drawModKeep_mono draw_lip_keep ih =>
+    intro Δ ρ rY hY hi
+    exact Nat.le_trans
+      (hide_gain_le obs_split tol_lifts Mstride stride_le simH _ drawModKeep drawModKeep_mono
+        draw_lip_keep hY hi.2)
+      (natMax_le_natMax (ih (Nat.le_refl ρ) hi.1) (Nat.le_refl _))
+
+/-- **The closing condition at every depth** (`sealTree_closed_absorb`): for an open lax simulation
+`simC` over the substrate simulation `simX` that is a tree of products and sealings
+(`SealTree Mstride stride_le simC g inner`), the outer excursion bound (`excursion`: `Mstride - 1`
+iterates of `closeOneStepGain simX simC` from `Δ` stay within `ρ`), the inner excursion conditions
+of the tree (`hInner`) and one absorption condition in the tree's gain bound `g` (`absorb`) give
+`α Δ + ε ≤ Δ` and `β Δ + η ≤ ρ` for the closed simulation `closed_laxSim`. Proved by
+`SealTree.gain_le` for the component's gain and `gain_mono`, `drawMod_mono` for the substrate's. -/
+theorem sealTree_closed_absorb {Ext Env QX BX S Obs Dist Int QC BC : Type}
+    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
+    {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat}
+    (strict_σ : Strict σ) (Mstride : Nat) (stride_le : ∀ k, σ (k + 1) - σ k ≤ Mstride)
+    {MX : SlackDist QX}
+    {C : OpenComposition.OpenComponent S Obs Dist Int Ext} {init : S}
+    (c : OpenComposition.InterfaceContract C init) (obs : (Ext → Nat) → Obs)
+    {RC : Process QC (QX × BC)} {πC : S → QC} {drawQ : QC → Ext → Nat} {MC : SlackDist QC}
+    (channel : Bool → Nat → Env → Bool)
+    (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX)
+    (simC : OpenSubLaxSim C c.tol obs RC πC drawQ σ MC MX πX simX.EpochX simX.EpochQX)
+    {g : Nat → Nat → Nat} {inner : Nat → Nat → Prop} (hT : SealTree Mstride stride_le simC g inner)
+    (Δ ρ : Nat)
+    (excursion : Viability.iterMap (closeOneStepGain simX simC) (Mstride - 1) Δ ≤ ρ)
+    (hInner : inner Δ ρ)
+    (absorb : CoreHelpers.natMax (simX.gain Δ (simC.drawMod ρ)) (g Δ ρ) +
+      CoreHelpers.natMax simX.ε simC.ε ≤ Δ) :
+    let sim := closed_laxSim strict_σ Mstride stride_le c obs channel simX simC
+    sim.α Δ + sim.ε ≤ Δ ∧ sim.β Δ + sim.η ≤ ρ := by
+  intro sim
+  have hBlock : closeBlockGain simX simC Mstride Δ ≤
+      CoreHelpers.natMax (simX.gain Δ (simC.drawMod ρ)) (g Δ ρ) :=
+    natMax_le_natMax (simX.gain_mono (Nat.le_refl Δ) (simC.drawMod_mono excursion))
+      (hT.gain_le excursion hInner)
+  exact ⟨Nat.le_trans (Nat.add_le_add_right hBlock _) absorb, Nat.add_le_add_right excursion 0⟩
+
+/-- **A floor kernel at every depth** (`sealTree_closed_lax_kernel`): a component `C` with contract
+`c` whose open lax simulation `simC` over the substrate simulation `simX` is a finite tree of
+products and sealings (`hT`), closed over the substrate, has `Viability.Kernel` of
+`P u ∧ c.K u.2` from `(x₀, init)`, given a macro certificate `certQ` of
+`closedMacroProcess RX RC drawQ`, the outer excursion bound, the tree's inner excursion
+conditions, one absorption condition in the gain bound `g` the tree computes, a margin giving
+`P u` at every fine state whose macro value is within `ρ` of a guarded macro state, initial epochs
+and `initQ`. `P` may read the state of every level, the hidden levels included, so one kernel
+gives floors on all levels at once. Proved by `sealTree_closed_absorb`, which uses
+`SealTree.gain_le` (proved by induction over the tree, with seal step `hide_gain_le`), followed by
+`closed_lax_kernel_with`. At stride `1` both excursion conditions
+reduce to `Δ ≤ ρ`. -/
+theorem sealTree_closed_lax_kernel {Ext Env QX BX S Obs Dist Int QC BC : Type}
+    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
+    {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat}
+    (strict_σ : Strict σ) (Mstride : Nat) (stride_le : ∀ k, σ (k + 1) - σ k ≤ Mstride)
+    {MX : SlackDist QX}
+    {C : OpenComposition.OpenComponent S Obs Dist Int Ext} {init : S}
+    (c : OpenComposition.InterfaceContract C init) (obs : (Ext → Nat) → Obs)
+    {RC : Process QC (QX × BC)} {πC : S → QC} {drawQ : QC → Ext → Nat} {MC : SlackDist QC}
+    (channel : Bool → Nat → Env → Bool)
+    (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX)
+    (simC : OpenSubLaxSim C c.tol obs RC πC drawQ σ MC MX πX simX.EpochX simX.EpochQX)
+    {g : Nat → Nat → Nat} {inner : Nat → Nat → Prop} (hT : SealTree Mstride stride_le simC g inner)
+    {guardQ KQ : QX × QC → Prop}
+    (certQ : Viability.Certificate (closedMacroProcess RX RC drawQ) guardQ KQ)
+    (P : (Ext → Nat) × S → Prop) (Δ ρ : Nat)
+    (excursion : Viability.iterMap (closeOneStepGain simX simC) (Mstride - 1) Δ ≤ ρ)
+    (hInner : inner Δ ρ)
+    (absorb : CoreHelpers.natMax (simX.gain Δ (simC.drawMod ρ)) (g Δ ρ) +
+      CoreHelpers.natMax simX.ε simC.ε ≤ Δ)
+    (margin : ∀ (q : QX × QC) (u : (Ext → Nat) × S), guardQ q →
+      (OpenComposition.SlackDist.max MX MC).d (πX u.1, πC u.2) q ≤ ρ → P u)
+    {x₀ : Ext → Nat} (epX₀ : simX.EpochX (σ 0) x₀) (epC₀ : simC.Epoch (σ 0) init)
+    (initQ : KQ (πX x₀, πC init)) :
+    Viability.Kernel (OpenComposition.closedProcess C c obs channel G envDraw jointAdm)
+      (fun u => P u ∧ c.K u.2) (x₀, init) := by
+  have hab := sealTree_closed_absorb strict_σ Mstride stride_le c obs channel simX simC hT Δ ρ
+    excursion hInner absorb
+  exact closed_lax_kernel_with strict_σ Mstride stride_le c obs channel simX simC certQ P Δ hab.1
+    (fun q u hq hd => margin q u hq (Nat.le_trans hd hab.2)) epX₀ epC₀ initQ
+
 /-! ## Depth 2: the sealed cluster beside an outer part, closed over the outer substrate -/
 
 /-- **The closing condition at depth 2, in the inner moduli** (`hide_closed_absorb`): for the
@@ -517,7 +715,8 @@ over the outer substrate `simX` and closed by `closed_laxSim`, an outer excursio
 (`excursionOuter`), an inner excursion bound (`excursionInner`; at stride `1` both reduce to
 `Δ ≤ ρ`, since the `0`-th iterate is the identity) and one absorption condition in the moduli of
 `simX`, `simC`, `simH` and `simD` (`absorb`) give `α Δ + ε ≤ Δ` and `β Δ + η ≤ ρ` for the closed
-simulation `closed_laxSim`. Proved through `hide_gain_le`. -/
+simulation `closed_laxSim`. Proved as `sealTree_closed_absorb` at the tree
+`pair (seal (leaf simC)) (leaf simD)`. -/
 theorem hide_closed_absorb
     {S Obs ObsOuter Dist Int ExtKeep ExtHide QC BC QY QH BH Env BX SD ObsD DistD IntD QD BD : Type}
     {G : ExtKeep → (ExtKeep → Nat) → Nat} {envDraw : Env → ExtKeep → Nat}
@@ -579,18 +778,12 @@ theorem hide_closed_absorb
     fun _ => rfl
   have hO : Viability.iterMap (closeOneStepGain simX (simO.compose simD)) (Mstride - 1) Δ ≤ ρ :=
     Nat.le_trans (Nat.le_of_eq (iterMap_congr hOne (Mstride - 1) Δ)) excursionOuter
-  have hBlock : closeBlockGain simX (simO.compose simD) Mstride Δ ≤
-      CoreHelpers.natMax (simX.gain Δ (drawModKeep ρ + simD.drawMod ρ))
-        (CoreHelpers.natMax
-          (CoreHelpers.natMax (simC.gain Δ ρ) (simH.gain Δ (simC.drawMod ρ)))
-          (simD.gain Δ ρ)) :=
-    natMax_le_natMax
-      (simX.gain_mono (Nat.le_refl Δ) (Nat.add_le_add (drawModKeep_mono hO) (simD.drawMod_mono hO)))
-      (natMax_le_natMax
-        (hide_gain_le obs_split tol_lifts Mstride stride_le simH simC drawModKeep
-          drawModKeep_mono draw_lip_keep hO excursionInner)
-        (simD.gain_mono (Nat.le_refl Δ) hO))
-  exact ⟨Nat.le_trans (Nat.add_le_add_right hBlock _) absorb, Nat.add_le_add_right hO 0⟩
+  have hT : SealTree Mstride stride_le (simO.compose simD) _ _ :=
+    .pair (.seal obs_split tol_lifts simH (.leaf simC) drawModKeep drawModKeep_mono draw_lip_keep)
+      (.leaf simD)
+  exact sealTree_closed_absorb strict_σ Mstride stride_le (OpenComposition.composeContract cH cD)
+    (fun y => (obsOuter y, obsD y)) channel simX (simO.compose simD) hT Δ ρ hO
+    ⟨⟨trivial, excursionInner⟩, trivial⟩ absorb
 
 /-- **A floor kernel at depth 2** (`hide_closed_lax_kernel`): a cluster `C` with its own hidden
 substrate `G_hide`, sealed by `OpenComponent.hide` and carrying a contract `cH`, composed with any
@@ -602,10 +795,9 @@ that lift, a macro certificate `certQ` of the depth-2 macro process, the two exc
 the absorption of `hide_closed_absorb`, a margin giving `P u` at every fine state whose macro value
 is within `ρ` of a guarded macro state, initial epochs and `initQ`. `P` may read the hidden levels
 `u.2.1.2`: the hidden floor comes from the margin, not from `cH`. `simD` may be a fold
-`composeListSim`, so N outer parts are covered. The kernel is stated at depth 2; deeper levels
-re-apply `OpenSubLaxSim.hide` and `hide_gain_le`. One `σ` serves every level. Proved by
-`closed_lax_kernel_with` with `hide_closed_absorb`. At stride `1` the two excursion bounds reduce
-to `Δ ≤ ρ`. -/
+`composeListSim`, so N outer parts are covered. One `σ` serves every level. Proved as
+`sealTree_closed_lax_kernel` at `pair (seal (leaf simC)) (leaf simD)`; deeper trees are
+`sealTree_closed_lax_kernel` itself. At stride `1` the two excursion bounds reduce to `Δ ≤ ρ`. -/
 theorem hide_closed_lax_kernel
     {S Obs ObsOuter Dist Int ExtKeep ExtHide QC BC QY QH BH Env BX SD ObsD DistD IntD QD BD : Type}
     {G : ExtKeep → (ExtKeep → Nat) → Nat} {envDraw : Env → ExtKeep → Nat}
@@ -674,15 +866,21 @@ theorem hide_closed_lax_kernel
         channel G envDraw jointAdm)
       (fun u => P u ∧ (OpenComposition.composeContract cH cD).K u.2)
       (y₀, ((initC, xh₀), initD)) := by
-  have hab := hide_closed_absorb strict_σ Mstride stride_le simX simH simC cH obs_split tol_lifts
-    cD obsD simD channel drawModKeep drawModKeep_mono draw_lip_keep Δ ρ excursionOuter
-    excursionInner absorb
-  exact closed_lax_kernel_with strict_σ Mstride stride_le (OpenComposition.composeContract cH cD)
-    (fun y => (obsOuter y, obsD y)) channel simX
-    ((OpenSubLaxSim.hide obs_split tol_lifts Mstride stride_le simH simC drawModKeep
-      drawModKeep_mono draw_lip_keep).compose simD)
-    certQ P Δ hab.1 (fun q u hq hd => margin q u hq (Nat.le_trans hd hab.2))
-    epY₀ ⟨⟨epC₀, epH₀⟩, epD₀⟩ initQ
+  let simO := OpenSubLaxSim.hide obs_split tol_lifts Mstride stride_le simH simC drawModKeep
+    drawModKeep_mono draw_lip_keep
+  have hOne : ∀ r, closeOneStepGain simX (simO.compose simD) r =
+      CoreHelpers.natMax (simX.β r (drawModKeep r + simD.drawMod r) + simX.η)
+        (CoreHelpers.natMax (hideOneStepGain simH simC r r) (simD.β r r + simD.η)) :=
+    fun _ => rfl
+  have hO : Viability.iterMap (closeOneStepGain simX (simO.compose simD)) (Mstride - 1) Δ ≤ ρ :=
+    Nat.le_trans (Nat.le_of_eq (iterMap_congr hOne (Mstride - 1) Δ)) excursionOuter
+  have hT : SealTree Mstride stride_le (simO.compose simD) _ _ :=
+    .pair (.seal obs_split tol_lifts simH (.leaf simC) drawModKeep drawModKeep_mono draw_lip_keep)
+      (.leaf simD)
+  exact sealTree_closed_lax_kernel strict_σ Mstride stride_le
+    (OpenComposition.composeContract cH cD) (fun y => (obsOuter y, obsD y)) channel simX
+    (simO.compose simD) hT certQ P Δ ρ hO ⟨⟨trivial, excursionInner⟩, trivial⟩ absorb margin epY₀
+    ⟨⟨epC₀, epH₀⟩, epD₀⟩ initQ
 
 /-! ## Witness `SealedPairWitness` -/
 
@@ -1193,5 +1391,908 @@ theorem heavy_phase_leaves :
   exact ⟨heavyCourse₄, ⟨_, .cons e₁ (.cons e₂ (.cons e₃ (.cons e₄ (.nil _))))⟩, rfl, rfl⟩
 
 end SealedPairWitness
+
+/-! ## Witness `NestedCellsWitness` -/
+
+namespace NestedCellsWitness
+
+open CoupledSmallGainWitness ThreePartWitness
+
+/-! ### One cell over its parent site and its own site -/
+
+/-- The parent marker one level in: no site of the outer type `F` is the parent; the new site
+`Sum.inr ()` is. -/
+def nestInnerPar {F : Type} : Sum F Unit → Bool := Sum.elim (fun _ => false) (fun _ => true)
+
+/-- A cell with state `u` over the sites `Sum F Unit` (the kept sites `F`, among them its parent
+site, and its own site `Sum.inr ()`): it moves to `(u + min 240 read) / 3`, plus `1` under the
+disturbance `true`, where `read` is its observation; on a kept site `e` it draws `u / 20` when `e`
+is its parent (`isPar e`) and a constant `10` when `a` is set or `e` is its parent; on its own site
+it draws `u / 3`, plus `u / 20` when `leaf`. -/
+def nestCell (a leaf : Bool) {F : Type} (isPar : F → Bool) :
+    OpenComposition.OpenComponent Nat Nat Bool Empty (Sum F Unit) where
+  next u oa d := (u + CoreHelpers.natMin 240 oa.1) / 3 + (if d then 1 else 0)
+  drawInt _ e := Empty.elim e
+  drawExt u
+    | .inl e => cond (isPar e) (u / 20) 0 + cond (a || isPar e) 10 0
+    | .inr _ => u / 3 + cond leaf (u / 20) 0
+  emitAlarm _ _ := false
+  silenceLoad _ := 0
+  favours _ := False
+
+/-- A cell reads its parent site. -/
+def nestCellObs {F : Type} (parF : F) (x : Sum F Unit → Nat) : Nat := x (Sum.inl parF)
+
+theorem cond_le_cond (b : Bool) {x y : Nat} (h : x ≤ y) : cond b x 0 ≤ cond b y 0 := by
+  cases b with
+  | false => exact Nat.le_refl 0
+  | true => exact h
+
+theorem cond_le_self (b : Bool) (x : Nat) : cond b x 0 ≤ x := by
+  cases b with
+  | false => exact Nat.zero_le x
+  | true => exact Nat.le_refl x
+
+theorem cond_div_lip (b : Bool) (u q r k : Nat) (hd : distNat u q ≤ r) :
+    distNat (cond b (u / k) 0) (cond b (q / k) 0) ≤ cond b ((r + (k - 1)) / k) 0 := by
+  cases b with
+  | false => exact Nat.le_of_eq (distNat_self 0)
+  | true =>
+    exact Nat.le_trans (distNat_div_le u q k) (div_mono_nat (Nat.add_le_add_right hd (k - 1)) k)
+
+theorem nestCellNext_le (a leaf : Bool) {F : Type} (isPar : F → Bool) (u : Nat)
+    (oa : Nat × Bool) (d : Bool) (hK : u ≤ 121) : (nestCell a leaf isPar).next u oa d ≤ 121 := by
+  show (u + CoreHelpers.natMin 240 oa.1) / 3 + (if d then 1 else 0) ≤ 121
+  have hsum : u + CoreHelpers.natMin 240 oa.1 ≤ 361 :=
+    Nat.add_le_add hK (CoreHelpers.natMin_le_left 240 oa.1)
+  have hq : (u + CoreHelpers.natMin 240 oa.1) / 3 ≤ 120 := div_mono_nat hsum 3
+  have hd : (if d then 1 else 0) ≤ 1 := by cases d <;> decide
+  exact Nat.le_trans (Nat.add_le_add hq hd) (by decide)
+
+/-- Draw caps of a cell inside `u ≤ 121`. -/
+def nestCellCap (a leaf : Bool) {F : Type} (isPar : F → Bool) : Sum F Unit → Nat
+  | .inl e => cond (isPar e) (121 / 20) 0 + cond (a || isPar e) 10 0
+  | .inr _ => 121 / 3 + cond leaf (121 / 20) 0
+
+theorem nestCellDraw_le_cap (a leaf : Bool) {F : Type} (isPar : F → Bool) (u : Nat)
+    (hK : u ≤ 121) : ∀ s, (nestCell a leaf isPar).drawExt u s ≤ nestCellCap a leaf isPar s
+  | .inl e => by
+    show cond (isPar e) (u / 20) 0 + cond (a || isPar e) 10 0 ≤
+      cond (isPar e) (121 / 20) 0 + cond (a || isPar e) 10 0
+    exact Nat.add_le_add_right (cond_le_cond (isPar e) (div_mono_nat hK 20)) _
+  | .inr _ => by
+    show u / 3 + cond leaf (u / 20) 0 ≤ 121 / 3 + cond leaf (121 / 20) 0
+    exact Nat.add_le_add (div_mono_nat hK 3) (cond_le_cond leaf (div_mono_nat hK 20))
+
+/-- Contract of a cell: every disturbance admitted, invariant `u ≤ 121`, caps `nestCellCap`. -/
+def nestCellContract (a leaf : Bool) {F : Type} (isPar : F → Bool) (init : Nat)
+    (hInit : init ≤ 121) : OpenComposition.InterfaceContract (nestCell a leaf isPar) init where
+  tol _ _ := True
+  warnObs _ := False
+  preCapInt e := Empty.elim e
+  preCapExt := nestCellCap a leaf isPar
+  postBudgetInt e := Empty.elim e
+  postBudgetExt := nestCellCap a leaf isPar
+  maxSilence := 0
+  maxLag := 0
+  K u := u ≤ 121
+  eta _ := 0
+  init_in := hInit
+  cert := Viability.certificate_disturbed_iff.mpr
+    ⟨fun u hK =>
+      ⟨fun e => Empty.elim e,
+       nestCellDraw_le_cap a leaf isPar u hK,
+       Nat.le_refl 0,
+       fun _ => ⟨False.elim, fun e => Empty.elim e, nestCellDraw_le_cap a leaf isPar u hK⟩⟩,
+     fun u m _ hK => nestCellNext_le a leaf isPar u m.1 m.2 hK⟩
+  eta_bound _ _ := Nat.le_refl 0
+  emits_on_warn _ _ _ hw := False.elim hw
+  eta_alarm_step _ _ _ _ _ pos := absurd pos (Nat.lt_irrefl 0)
+  eta_alarm_zero _ _ _ _ _ _ := rfl
+
+/-- Macro process of a cell over an outer macro state `QYF × Nat` (the outer levels and its own
+site): it reads its parent's macro value `parQ`; the disturbance and the constant draws are not
+modelled. -/
+def nestCellMacro (QYF : Type) (parQ : QYF → Nat) : Process Nat ((QYF × Nat) × Unit) where
+  step q a q' := q' = (q + CoreHelpers.natMin 240 (parQ a.1.1)) / 3
+
+/-- Macro draw of a cell: `q / 20` on its parent, `q / 3` (plus `q / 20` when `leaf`) on its own
+site; the constant `10` is not in it. -/
+def nestCellDrawQ (leaf : Bool) {F : Type} (isPar : F → Bool) : Nat → Sum F Unit → Nat
+  | q, .inl e => cond (isPar e) (q / 20) 0
+  | q, .inr _ => q / 3 + cond leaf (q / 20) 0
+
+/-- Draw modulus of a cell. -/
+def nestCellMod (r : Nat) : Nat := (r + 2) / 3 + (r + 19) / 20 + 10
+
+theorem nestCellMod_mono {r₁ r₂ : Nat} (h : r₁ ≤ r₂) : nestCellMod r₁ ≤ nestCellMod r₂ :=
+  Nat.add_le_add_right
+    (Nat.add_le_add (div_mono_nat (Nat.add_le_add_right h 2) 3)
+      (div_mono_nat (Nat.add_le_add_right h 19) 20)) 10
+
+/-- The kept-site draw of a cell against its macro draw: `(r + 19) / 20` on its parent, plus the
+constant `10` the macro omits. -/
+theorem nestCellKeep_lip (a leaf : Bool) {F : Type} (isPar : F → Bool) (u q r : Nat) (e : F)
+    (hd : distNat u q ≤ r) :
+    distNat ((nestCell a leaf isPar).drawExt u (Sum.inl e)) (nestCellDrawQ leaf isPar q (Sum.inl e)) ≤
+      cond (isPar e) ((r + 19) / 20) 0 + cond (a || isPar e) 10 0 :=
+  Nat.le_trans
+    (distNat_add_le (cond (isPar e) (u / 20) 0) (cond (isPar e) (q / 20) 0)
+      (cond (a || isPar e) 10 0) 0)
+    (Nat.add_le_add (cond_div_lip (isPar e) u q r 20 hd)
+      (SealedPairWitness.distNat_zero_right_le _))
+
+/-! ### The outer levels a cell reads -/
+
+/-- The outer levels of a cell whose parent is the site `parF : F`: a macro state `QYF` with its
+metric, projection and epochs, and the parent's macro value `parQ`, `1`-Lipschitz and read off
+the projection. -/
+structure NestOuter (F : Type) (parF : F) : Type 1 where
+  QYF : Type
+  MYF : SlackDist QYF
+  πYF : (F → Nat) → QYF
+  EpochYF : Nat → (F → Nat) → Prop
+  EpochQYF : Nat → QYF → Prop
+  parQ : QYF → Nat
+  parQ_lip : ∀ x y, distNat (parQ x) (parQ y) ≤ MYF.d x y
+  parQ_proj : ∀ y : F → Nat, parQ (πYF y) = y parF
+
+/-- One level in: the outer levels together with the new site `Sum.inr ()`, which is the parent. -/
+def NestOuter.inner {F : Type} {parF : F} (O : NestOuter F parF) :
+    NestOuter (Sum F Unit) (Sum.inr ()) where
+  QYF := O.QYF × Nat
+  MYF := OpenComposition.SlackDist.max O.MYF SlackDist.nat
+  πYF := splitProj O.πYF (fun z => z ())
+  EpochYF := splitEpoch O.EpochYF epochX240
+  EpochQYF := splitEpochQ O.EpochQYF epochQX240
+  parQ := Prod.snd
+  parQ_lip _ _ := CoreHelpers.le_natMax_right _ _
+  parQ_proj _ := rfl
+
+/-- The outermost level: the outer substrate of range 240 over `Unit`. -/
+def nestTopOuter : NestOuter Unit () where
+  QYF := Nat
+  MYF := SlackDist.nat
+  πYF := fun x => x ()
+  EpochYF := epochX240
+  EpochQYF := epochQX240
+  parQ := id
+  parQ_lip x y := Nat.le_refl (distNat x y)
+  parQ_proj _ := rfl
+
+/-- The parent's level is within the split metric's radius. -/
+theorem NestOuter.read_le {F : Type} {parF : F} (O : NestOuter F parF) (x : Sum F Unit → Nat)
+    (qX : O.QYF × Nat) (rX : Nat)
+    (h : (OpenComposition.SlackDist.max O.MYF SlackDist.nat).d (splitProj O.πYF (fun z => z ()) x)
+      qX ≤ rX) :
+    distNat (x (Sum.inl parF)) (O.parQ qX.1) ≤ rX := by
+  have h1 : distNat (O.parQ (O.πYF (fun k => x (Sum.inl k)))) (O.parQ qX.1) ≤ rX :=
+    Nat.le_trans (O.parQ_lip _ _) (Nat.le_trans (CoreHelpers.le_natMax_left _ _) h)
+  rw [O.parQ_proj] at h1
+  exact h1
+
+/-- Open lax simulation of a cell onto `nestCellMacro` relative to its outer levels: gain
+`(r + rX + 2) / 3`, slack `ε := 1` from the disturbance, draw modulus `nestCellMod`; every block
+has length `1`. -/
+def nestCellSim (a leaf : Bool) {F : Type} (parF : F) (isPar : F → Bool) (O : NestOuter F parF) :
+    OpenSubLaxSim (nestCell a leaf isPar) (nestCellContract a leaf isPar 100 (by decide)).tol
+      (nestCellObs parF) (nestCellMacro O.QYF O.parQ) id (nestCellDrawQ leaf isPar) id SlackDist.nat
+      (OpenComposition.SlackDist.max O.MYF SlackDist.nat) (splitProj O.πYF (fun z => z ()))
+      (splitEpoch O.EpochYF epochX240) (splitEpochQ O.EpochQYF epochQX240) where
+  Epoch _ u := u ≤ 121
+  EpochQ _ q := q ≤ 121
+  epoch_step _ u x u' ep _ hstep := by
+    obtain ⟨_, rfl⟩ := hstep
+    exact nestCellNext_le a leaf isPar u (nestCellObs parF x.1, x.2.1) x.2.2 ep
+  epoch_proj _ _ ep := ep
+  gain r rX := (r + rX + 2) / 3
+  gain_mono hr hrX := div_mono_nat (Nat.add_le_add_right (Nat.add_le_add hr hrX) 2) 3
+  ε := 1
+  β r rX := r + rX + 121
+  β_mono hr hrX := Nat.add_le_add_right (Nat.add_le_add hr hrX) 121
+  β_ge_left r rX := Nat.le_trans (Nat.le_add_right r rX) (Nat.le_add_right _ 121)
+  η := 0
+  drawMod := nestCellMod
+  drawMod_mono h := nestCellMod_mono h
+  draw_lip _ u q r k _ hd := by
+    cases k with
+    | inl e =>
+      exact Nat.le_trans (nestCellKeep_lip a leaf isPar u q r e hd)
+        (Nat.add_le_add
+          (Nat.le_trans (cond_le_self (isPar e) _) (Nat.le_add_left _ _))
+          (cond_le_self _ 10))
+    | inr _ =>
+      show distNat (u / 3 + cond leaf (u / 20) 0) (q / 3 + cond leaf (q / 20) 0) ≤ nestCellMod r
+      exact Nat.le_trans (distNat_add_le _ _ _ _)
+        (Nat.le_trans (Nat.add_le_add (cond_div_lip true u q r 3 hd) (cond_div_lip leaf u q r 20 hd))
+          (Nat.le_trans (Nat.add_le_add_left (cond_le_self leaf _) _) (Nat.le_add_right _ 10)))
+  sim_block k' u q qX r rX w u' _ epQ _ d_le hw hlen tr := by
+    have hw1 : w.length = 1 := hlen.trans (succ_sub_self k')
+    cases w with
+    | nil => exact absurd hw1.symm (Naturals.succ_ne_zero 0)
+    | cons x rest =>
+      cases rest with
+      | cons _ _ => exact absurd (Nat.succ.inj hw1) (Naturals.succ_ne_zero _)
+      | nil =>
+        cases tr with
+        | cons hstep htr =>
+          cases htr with
+          | nil =>
+            obtain ⟨_, rfl⟩ := hstep
+            have haX := (hw x (ListTests.mem_cons_iff.mpr (Or.inl rfl))).2
+            have hread : distNat (nestCellObs parF x.1) (O.parQ qX.1) ≤ rX :=
+              O.read_le x.1 qX rX haX
+            have hmin : distNat (CoreHelpers.natMin 240 (nestCellObs parF x.1))
+                (CoreHelpers.natMin 240 (O.parQ qX.1)) ≤ rX :=
+              Nat.le_trans (distNat_natMin_const_le 240 _ _) hread
+            have hsum : distNat (u + CoreHelpers.natMin 240 (nestCellObs parF x.1))
+                (q + CoreHelpers.natMin 240 (O.parQ qX.1)) ≤ r + rX :=
+              Nat.le_trans (distNat_add_le _ _ _ _) (Nat.add_le_add d_le hmin)
+            have hdiv : distNat ((u + CoreHelpers.natMin 240 (nestCellObs parF x.1)) / 3)
+                ((q + CoreHelpers.natMin 240 (O.parQ qX.1)) / 3) ≤ (r + rX + 2) / 3 :=
+              Nat.le_trans (distNat_div_le _ _ 3) (div_mono_nat (Nat.add_le_add_right hsum 2) 3)
+            have hQ' : (q + CoreHelpers.natMin 240 (O.parQ qX.1)) / 3 ≤ 121 :=
+              Nat.le_trans
+                (div_mono_nat (Nat.add_le_add epQ (CoreHelpers.natMin_le_left 240 _)) 3)
+                (by decide)
+            refine ⟨(), (q + CoreHelpers.natMin 240 (O.parQ qX.1)) / 3, rfl, hQ', ?_⟩
+            show distNat ((u + CoreHelpers.natMin 240 (nestCellObs parF x.1)) / 3 +
+                (if x.2.2 then 1 else 0))
+              ((q + CoreHelpers.natMin 240 (O.parQ qX.1)) / 3) ≤ (r + rX + 2) / 3 + 1
+            cases x.2.2 with
+            | false => exact Nat.le_trans hdiv (Nat.le_add_right _ 1)
+            | true => exact Nat.le_trans (distNat_add_one _ _) (Nat.add_le_add_right hdiv 1)
+  step_excursion _ u q _ r rX _ xSub al d u' ep _ epQ _ _ _ hstep := by
+    obtain ⟨_, rfl⟩ := hstep
+    exact Nat.le_trans
+      (distNat_le_of_le (nestCellNext_le a leaf isPar u (nestCellObs parF xSub, al) d ep) epQ)
+      (Nat.le_trans (Nat.le_add_left 121 (r + rX)) (Nat.le_add_right _ 0))
+
+/-! ### The nest: `m + 1` cells, each sealed with its own site one level up -/
+
+/-- State of a nest of depth `m`: one cell at depth `0`; at depth `m + 1`, the nest of depth `m`
+with its own site sealed beside one more cell. -/
+def NestS : Nat → Type
+  | 0 => Nat
+  | m + 1 => (NestS m × (Unit → Nat)) × Nat
+
+def NestObs : Nat → Type
+  | 0 => Nat
+  | _ + 1 => Nat × Nat
+
+def NestDist : Nat → Type
+  | 0 => Bool
+  | m + 1 => NestDist m × Bool
+
+def NestInt : Nat → Type
+  | 0 => Empty
+  | m + 1 => Sum (Sum (NestInt m) Unit) Empty
+
+def NestQ : Nat → Type
+  | 0 => Nat
+  | m + 1 => (NestQ m × Nat) × Nat
+
+def NestB : Nat → Type
+  | 0 => Unit
+  | m + 1 => (NestB m × Unit) × Unit
+
+/-- What the nest of depth `m` reads, given its parent's level `o` and its own sealed level `xh`. -/
+def nestWire (m : Nat) (o : Nat) (xh : Unit → Nat) : NestObs m :=
+  match m with
+  | 0 => o
+  | _ + 1 => ((xh (), o) : Nat × Nat)
+
+/-- What the nest of depth `m` reads of its boundary `Sum F Unit`. -/
+def nestObs (m : Nat) {F : Type} (parF : F) (x : Sum F Unit → Nat) : NestObs m :=
+  match m with
+  | 0 => x (Sum.inl parF)
+  | _ + 1 => ((x (Sum.inr ()), x (Sum.inl parF)) : Nat × Nat)
+
+/-- The nest of depth `m` over the kept sites `F` and its own site: at depth `m + 1`, the nest of
+depth `m` over `Sum F Unit` (its parent the new site `Sum.inr ()`) with its own site sealed by
+`OpenComponent.hide` under `G240`, beside the cell whose own site is that new site. -/
+def nestComp (a : Bool) (m : Nat) {F : Type} (isPar : F → Bool) :
+    OpenComposition.OpenComponent (NestS m) (NestObs m) (NestDist m) (NestInt m) (Sum F Unit) :=
+  match m with
+  | 0 => nestCell a true isPar
+  | m + 1 =>
+    OpenComposition.OpenComponent.compose
+      (OpenComposition.OpenComponent.hide (nestComp a m (F := Sum F Unit) nestInnerPar) G240
+        (nestWire m))
+      (nestCell a false isPar)
+
+/-- The start: every cell at `100`, every sealed level at `201`. -/
+def nestStart (m : Nat) : NestS m :=
+  match m with
+  | 0 => (100 : Nat)
+  | m + 1 => (((nestStart m, fun _ => 201), (100 : Nat)) : (NestS m × (Unit → Nat)) × Nat)
+
+/-- Contract of the nest: each sealing is `InterfaceContract.hide` with the tolerance that lifts
+for every hidden level; every disturbance is admitted (`nestContract_tol`). -/
+def nestContract (a : Bool) (m : Nat) {F : Type} (isPar : F → Bool) :
+    OpenComposition.InterfaceContract (nestComp a m isPar) (nestStart m) :=
+  match m with
+  | 0 => nestCellContract a true isPar 100 (by decide)
+  | m + 1 =>
+    OpenComposition.composeContract
+      (OpenComposition.InterfaceContract.hide (nestContract a m (F := Sum F Unit) nestInnerPar) G240
+        (nestWire m)
+        (fun oa d => ∀ xh b,
+          (nestContract a m (F := Sum F Unit) nestInnerPar).tol (nestWire m oa.1 xh, b) d)
+        (fun _ => False) (fun _ _ _ _ _ h => h _ _) (fun _ _ h => h.elim) (fun _ => 201))
+      (nestCellContract a false isPar 100 (by decide))
+
+theorem nestContract_tol (a : Bool) (m : Nat) :
+    ∀ {F : Type} (isPar : F → Bool) (o : NestObs m × Bool) (d : NestDist m),
+      (nestContract a m isPar).tol o d := by
+  induction m with
+  | zero => intro _ _ _ _; exact trivial
+  | succ m ih => intro _ _ _ _; exact ⟨fun _ _ => ih nestInnerPar _ _, trivial⟩
+
+/-- Macro draw of the nest. -/
+def nestDrawQ (m : Nat) {F : Type} (isPar : F → Bool) : NestQ m → Sum F Unit → Nat :=
+  match m with
+  | 0 => nestCellDrawQ true isPar
+  | m + 1 => fun (q : (NestQ m × Nat) × Nat) k =>
+    nestDrawQ m (F := Sum F Unit) nestInnerPar q.1.1 (Sum.inl k) + nestCellDrawQ false isPar q.2 k
+
+/-- Macro process of the nest over outer macro states `QYF × Nat`. -/
+def nestMacro (m : Nat) {F : Type} (QYF : Type) (parQ : QYF → Nat) :
+    Process (NestQ m) ((QYF × Nat) × NestB m) :=
+  match m with
+  | 0 => nestCellMacro QYF parQ
+  | m + 1 =>
+    pairPortProcess
+      (sealedMacroProcess (nestMacro m (F := Sum F Unit) (QYF × Nat) Prod.snd) RX240
+        (nestDrawQ m (F := Sum F Unit) nestInnerPar))
+      (nestCellMacro QYF parQ)
+
+def nestProj (m : Nat) : NestS m → NestQ m :=
+  match m with
+  | 0 => fun (u : Nat) => u
+  | m + 1 => fun (s : (NestS m × (Unit → Nat)) × Nat) =>
+    (((nestProj m s.1.1, s.1.2 ()), s.2) : (NestQ m × Nat) × Nat)
+
+def nestMetric (m : Nat) : SlackDist (NestQ m) :=
+  match m with
+  | 0 => SlackDist.nat
+  | m + 1 =>
+    OpenComposition.SlackDist.max (OpenComposition.SlackDist.max (nestMetric m) SlackDist.nat)
+      SlackDist.nat
+
+/-- The macro fixed point: every cell at `100`, every sealed level at `201`. -/
+def nestFix (m : Nat) : NestQ m :=
+  match m with
+  | 0 => (100 : Nat)
+  | m + 1 => (((nestFix m, 201), 100) : (NestQ m × Nat) × Nat)
+
+/-- Bound on the constant draws the nest of depth `m` leaves on a kept site, which its macro draw
+omits: with `a` set each of its `m + 1` cells draws `10` on every kept site, `(m + 1) * 10`; without
+it only its top cell draws `10`, on its parent (`b`). -/
+def leakAt : Bool → Nat → Bool → Nat
+  | true, m, _ => (m + 1) * 10
+  | false, _, true => 10
+  | false, _, false => 0
+
+/-- The kept modulus supplied to each sealing. -/
+def nestKeepMod (a : Bool) (m r : Nat) : Nat := (r + 19) / 20 + leakAt a m true
+
+theorem nestKeepMod_mono (a : Bool) (m : Nat) {r₁ r₂ : Nat} (h : r₁ ≤ r₂) :
+    nestKeepMod a m r₁ ≤ nestKeepMod a m r₂ :=
+  Nat.add_le_add_right (div_mono_nat (Nat.add_le_add_right h 19) 20) _
+
+theorem leakAt_zero_ge (a b : Bool) : cond (a || b) 10 0 ≤ leakAt a 0 b := by
+  cases a <;> cases b <;> decide
+
+theorem leakAt_step (a : Bool) (m : Nat) (b : Bool) (R : Nat) :
+    (cond false R 0 + leakAt a m false) + (cond b R 0 + cond (a || b) 10 0) ≤
+      cond b R 0 + leakAt a (m + 1) b := by
+  cases a with
+  | true =>
+    have e1 : (m + 1 + 1) * 10 = (m + 1) * 10 + 10 := Nat.succ_mul (m + 1) 10
+    show (0 + (m + 1) * 10) + (cond b R 0 + 10) ≤ cond b R 0 + (m + 1 + 1) * 10
+    exact Nat.le_of_eq
+      (((congrArg (· + (cond b R 0 + 10)) (Nat.zero_add ((m + 1) * 10))).trans
+        (Nat.add_left_comm ((m + 1) * 10) (cond b R 0) 10)).trans
+        (congrArg (cond b R 0 + ·) e1.symm))
+  | false =>
+    cases b with
+    | true => exact Nat.le_of_eq (Nat.zero_add (R + 10))
+    | false => exact Nat.le_refl 0
+
+theorem leakAt_false_le_true (a : Bool) (m : Nat) : leakAt a m false ≤ leakAt a m true := by
+  cases a with
+  | true => exact Nat.le_refl _
+  | false => exact Nat.zero_le 10
+
+theorem keep_bound (a : Bool) (m : Nat) (b : Bool) (R : Nat) :
+    cond b R 0 + leakAt a m b ≤ R + leakAt a m true := by
+  cases b with
+  | true => exact Nat.le_refl _
+  | false => exact Nat.add_le_add (Nat.zero_le R) (leakAt_false_le_true a m)
+
+/-- **The kept draw of the nest** (`nestKeep_lip`): on a kept site `e`, the nest of depth `m`
+draws within `(r + 19) / 20` (when `e` is its parent) plus `leakAt a m (isPar e)` of its macro
+draw, with its macro state within `r`. Proved by induction on the depth: the sealing passes kept
+draws outward unchanged, the inner nest sees `e` as a kept site that is not its parent, and the
+draws add (`distNat_add_le`). -/
+theorem nestKeep_lip (a : Bool) (m : Nat) :
+    ∀ {F : Type} (isPar : F → Bool) (s : NestS m) (q : NestQ m) (r : Nat) (e : F),
+      (nestMetric m).d (nestProj m s) q ≤ r →
+      distNat ((nestComp a m isPar).drawExt s (Sum.inl e)) (nestDrawQ m isPar q (Sum.inl e)) ≤
+        cond (isPar e) ((r + 19) / 20) 0 + leakAt a m (isPar e) := by
+  induction m with
+  | zero =>
+    intro _ isPar s q r e hd
+    exact Nat.le_trans (nestCellKeep_lip a true isPar s q r e hd)
+      (Nat.add_le_add_left (leakAt_zero_ge a (isPar e)) _)
+  | succ m ih =>
+    intro _ isPar s q r e hd
+    have hIn := ih nestInnerPar s.1.1 q.1.1 r (Sum.inl e)
+      (Nat.le_trans (CoreHelpers.le_natMax_left _ _)
+        (Nat.le_trans (CoreHelpers.le_natMax_left _ _) hd))
+    have hCell := nestCellKeep_lip a false isPar s.2 q.2 r e
+      (Nat.le_trans (CoreHelpers.le_natMax_right _ _) hd)
+    exact Nat.le_trans (distNat_add_le _ _ _ _)
+      (Nat.le_trans (Nat.add_le_add hIn hCell) (leakAt_step a m (isPar e) ((r + 19) / 20)))
+
+theorem nestKeep_lip_mod (a : Bool) (m : Nat) {F : Type} (isPar : F → Bool) (s : NestS m)
+    (q : NestQ m) (r : Nat) (e : F) (hd : (nestMetric m).d (nestProj m s) q ≤ r) :
+    distNat ((nestComp a m isPar).drawExt s (Sum.inl e)) (nestDrawQ m isPar q (Sum.inl e)) ≤
+      nestKeepMod a m r :=
+  Nat.le_trans (nestKeep_lip a m isPar s q r e hd) (keep_bound a m (isPar e) _)
+
+theorem nestObs_split (m : Nat) {F : Type} (parF : F) (y : F → Nat) (xh : Unit → Nat) :
+    nestObs m parF (Sum.elim y xh) = nestWire m (y parF) xh := by
+  cases m <;> rfl
+
+/-- **The nest's open lax simulation** (`nestSim`): at depth `0` the cell's, at depth `m + 1` the
+sealing `OpenSubLaxSim.hide` of the inner nest's simulation, with the hidden substrate `simX240`,
+stride `1` and kept modulus `nestKeepMod a m`, composed with the top cell's. -/
+def nestSim (a : Bool) (m : Nat) {F : Type} (parF : F) (isPar : F → Bool) (O : NestOuter F parF) :
+    OpenSubLaxSim (nestComp a m isPar) (nestContract a m isPar).tol (nestObs m parF)
+      (nestMacro m (F := F) O.QYF O.parQ) (nestProj m) (nestDrawQ m isPar) id (nestMetric m)
+      (OpenComposition.SlackDist.max O.MYF SlackDist.nat) (splitProj O.πYF (fun z => z ()))
+      (splitEpoch O.EpochYF epochX240) (splitEpochQ O.EpochQYF epochQX240) :=
+  match m with
+  | 0 => nestCellSim a true parF isPar O
+  | m + 1 =>
+    (OpenSubLaxSim.hide
+      (tolOuter := fun oa d => ∀ xh b,
+        (nestContract a m (F := Sum F Unit) nestInnerPar).tol (nestWire m oa.1 xh, b) d)
+      (nestObs_split m (Sum.inr ())) (fun _ _ _ _ _ h => h _ _) 1 stride_id_le_one simX240
+      (nestSim a m (Sum.inr ()) nestInnerPar O.inner) (nestKeepMod a m) (nestKeepMod_mono a m)
+      (fun _ s q r k _ hd => nestKeep_lip_mod a m nestInnerPar s q r k hd)).compose
+      (nestCellSim a false parF isPar O)
+
+/-- The gain bound of the nest's tree: the recursion of `SealTree` at `pair (seal ..) (leaf ..)`. -/
+def nestG (a : Bool) (m : Nat) {F : Type} (parF : F) (isPar : F → Bool) (O : NestOuter F parF) :
+    Nat → Nat → Nat :=
+  match m with
+  | 0 => (nestCellSim a true parF isPar O).gain
+  | m + 1 => fun Δ ρ =>
+    CoreHelpers.natMax
+      (CoreHelpers.natMax (nestG a m (Sum.inr ()) nestInnerPar O.inner Δ ρ)
+        (simX240.gain Δ ((nestSim a m (Sum.inr ()) nestInnerPar O.inner).drawMod ρ)))
+      ((nestCellSim a false parF isPar O).gain Δ ρ)
+
+/-- The inner excursion conditions of the nest's tree. -/
+def nestInner (a : Bool) (m : Nat) {F : Type} (parF : F) (O : NestOuter F parF) :
+    Nat → Nat → Prop :=
+  match m with
+  | 0 => fun _ _ => True
+  | m + 1 => fun Δ ρ =>
+    (nestInner a m (Sum.inr ()) O.inner Δ ρ ∧
+      Viability.iterMap (hideOneStepGain simX240 (nestSim a m (Sum.inr ()) nestInnerPar O.inner) ρ)
+        (1 - 1) Δ ≤ ρ) ∧ True
+
+/-- **The nest is a tree of products and sealings** (`nest_tree`): `SealTree` of `nestSim a m`
+with gain bound `nestG a m` and inner conditions `nestInner a m`, by recursion on the depth,
+`pair (seal .. (nest_tree a m ..) ..) (leaf _)`. -/
+theorem nest_tree (a : Bool) (m : Nat) :
+    ∀ {F : Type} (parF : F) (isPar : F → Bool) (O : NestOuter F parF),
+      SealTree 1 stride_id_le_one (nestSim a m parF isPar O) (nestG a m parF isPar O)
+        (nestInner a m parF O) := by
+  induction m with
+  | zero => intro _ _ _ _; exact .leaf _
+  | succ m ih =>
+    intro _ _ _ O
+    exact .pair
+      (.seal (nestObs_split m (Sum.inr ())) (fun _ _ _ _ _ h => h _ _) simX240
+        (ih (Sum.inr ()) nestInnerPar O.inner) (nestKeepMod a m) (nestKeepMod_mono a m)
+        (fun _ s q r k _ hd => nestKeep_lip_mod a m nestInnerPar s q r k hd))
+      (.leaf _)
+
+theorem nestSim_drawMod_le (m : Nat) :
+    ∀ {F : Type} (parF : F) (isPar : F → Bool) (O : NestOuter F parF) (ρ : Nat),
+      (nestSim false m parF isPar O).drawMod ρ ≤ nestKeepMod false 0 ρ + nestCellMod ρ := by
+  cases m with
+  | zero => intro _ _ _ _ ρ; exact Nat.le_add_left (nestCellMod ρ) _
+  | succ m => intro _ _ _ _ _; exact Nat.le_refl _
+
+theorem nestG_le (m : Nat) :
+    ∀ {F : Type} (parF : F) (isPar : F → Bool) (O : NestOuter F parF) (Δ ρ : Nat),
+      nestG false m parF isPar O Δ ρ ≤
+        CoreHelpers.natMax ((Δ + ρ + 2) / 3)
+          ((Δ + (nestKeepMod false 0 ρ + nestCellMod ρ) + 1) / 2) := by
+  induction m with
+  | zero => intro _ _ _ _ _ _; exact CoreHelpers.le_natMax_left _ _
+  | succ m ih =>
+    intro _ _ _ O Δ ρ
+    exact CoreHelpers.natMax_le
+      (CoreHelpers.natMax_le (ih (Sum.inr ()) nestInnerPar O.inner Δ ρ)
+        (Nat.le_trans
+          (div_mono_nat (Nat.add_le_add_right (Nat.add_le_add_left
+            (nestSim_drawMod_le m (Sum.inr ()) nestInnerPar O.inner ρ) Δ) 1) 2)
+          (CoreHelpers.le_natMax_right _ _)))
+      (CoreHelpers.le_natMax_left _ _)
+
+theorem nestInner_of_le (a : Bool) (m : Nat) :
+    ∀ {F : Type} (parF : F) (O : NestOuter F parF) {Δ ρ : Nat},
+      Δ ≤ ρ → nestInner a m parF O Δ ρ := by
+  induction m with
+  | zero => intro _ _ _ _ _ _; exact trivial
+  | succ m ih =>
+    intro _ _ O _ _ h
+    exact ⟨⟨ih (Sum.inr ()) O.inner h, h⟩, trivial⟩
+
+theorem nestSim_ε_le (a : Bool) (m : Nat) :
+    ∀ {F : Type} (parF : F) (isPar : F → Bool) (O : NestOuter F parF),
+      (nestSim a m parF isPar O).ε ≤ 1 := by
+  induction m with
+  | zero => intro _ _ _ _; exact Nat.le_refl 1
+  | succ m ih =>
+    intro _ _ _ O
+    exact CoreHelpers.natMax_le
+      (CoreHelpers.natMax_le (ih (Sum.inr ()) nestInnerPar O.inner) (Nat.zero_le 1))
+      (Nat.le_refl 1)
+
+theorem nestStart_epoch (a : Bool) (m : Nat) :
+    ∀ {F : Type} (parF : F) (isPar : F → Bool) (O : NestOuter F parF) (t : Nat),
+      (nestSim a m parF isPar O).Epoch t (nestStart m) := by
+  induction m with
+  | zero => intro _ _ _ _ _; exact (by decide : (100 : Nat) ≤ 121)
+  | succ m ih =>
+    intro _ _ _ O t
+    exact ⟨⟨ih (Sum.inr ()) nestInnerPar O.inner t, (by decide : (201 : Nat) ≤ 240)⟩,
+      (by decide : (100 : Nat) ≤ 121)⟩
+
+theorem nestProj_start (m : Nat) : nestProj m (nestStart m) = nestFix m := by
+  induction m with
+  | zero => rfl
+  | succ m ih =>
+    exact congrArg (fun z => (((z, (201 : Nat)), (100 : Nat)) : (NestQ m × Nat) × Nat)) ih
+
+theorem nestDrawQ_kept (m : Nat) :
+    ∀ {F : Type} (isPar : F → Bool) (e : F),
+      nestDrawQ m isPar (nestFix m) (Sum.inl e) = cond (isPar e) 5 0 := by
+  induction m with
+  | zero => intro _ _ _; rfl
+  | succ m ih =>
+    intro _ isPar e
+    exact (congrArg (· + cond (isPar e) ((100 : Nat) / 20) 0) (ih nestInnerPar (Sum.inl e))).trans
+      (Nat.zero_add _)
+
+theorem nestDrawQ_own (m : Nat) :
+    ∀ {F : Type} (isPar : F → Bool), nestDrawQ m isPar (nestFix m) (Sum.inr ()) = 38 := by
+  cases m with
+  | zero => intro _ _; rfl
+  | succ m =>
+    intro _ isPar
+    exact (congrArg (· + nestCellDrawQ false isPar (100 : Nat) (Sum.inr ()))
+      (nestDrawQ_kept m nestInnerPar (Sum.inr ()))).trans rfl
+
+/-- One step of the substrate of range 240 at the one site reads the level and the draw there. -/
+theorem subStep240_congr {x x' h h' : Unit → Nat} (hx : x () = x' ()) (hh : h () = h' ()) :
+    subStep240 x h () = subStep240 x' h' () := by
+  show x () - h () + (240 - (x () - h ())) / 2 = x' () - h' () + (240 - (x' () - h' ())) / 2
+  rw [hx, hh]
+
+theorem triple_eq {A : Type} {a : A} {b c : Nat} :
+    ∀ (p : (A × Nat) × Nat), p.1.1 = a → p.1.2 = b → p.2 = c → p = ((a, b), c)
+  | ((_, _), _), h1, h2, h3 => by subst h1 h2 h3; rfl
+
+theorem top_eq {A : Type} {x : Nat} {a : A} {b c : Nat} :
+    ∀ (p : Nat × ((A × Nat) × Nat)), p.1 = x → p.2.1.1 = a → p.2.1.2 = b → p.2.2 = c →
+      p = (x, ((a, b), c))
+  | (_, ((_, _), _)), h1, h2, h3, h4 => by subst h1 h2 h3 h4; rfl
+
+/-- The nest's macro process keeps its fixed point while its parent's macro value is `201`: each
+cell `(100 + 201) / 3 = 100`, each sealed level `201` under the draw `38`. -/
+theorem nestMacro_fix (m : Nat) :
+    ∀ {F : Type} (QYF : Type) (parQ : QYF → Nat) (qY : QYF) (b : NestB m) (q' : NestQ m),
+      parQ qY = 201 → (nestMacro m (F := F) QYF parQ).step (nestFix m) ((qY, 201), b) q' →
+        q' = nestFix m := by
+  have h100 : (100 + CoreHelpers.natMin 240 201) / 3 = (100 : Nat) := by decide
+  induction m with
+  | zero =>
+    intro _ _ parQ qY _ q' hp hstep
+    change q' = (100 + CoreHelpers.natMin 240 (parQ qY)) / 3 at hstep
+    rw [hp] at hstep
+    exact hstep.trans h100
+  | succ m ih =>
+    intro F QYF parQ qY b q' hp hstep
+    obtain ⟨⟨hN, hH⟩, hC⟩ := hstep
+    have e1 : q'.1.1 = nestFix m :=
+      ih (F := Sum F Unit) (QYF × Nat) Prod.snd (qY, 201) b.1.1 q'.1.1 rfl hN
+    change q'.1.2 = subStep240 (fun _ => 201)
+      (fun k => nestDrawQ m (F := Sum F Unit) nestInnerPar (nestFix m) (Sum.inr k)) () at hH
+    have e2 : q'.1.2 = 201 :=
+      hH.trans ((subStep240_congr (x := fun _ => 201) (x' := fun _ => 201)
+        (h := fun k => nestDrawQ m (F := Sum F Unit) nestInnerPar (nestFix m) (Sum.inr k))
+        (h' := fun _ => 38) rfl (nestDrawQ_own m nestInnerPar)).trans (by decide))
+    change q'.2 = (100 + CoreHelpers.natMin 240 (parQ qY)) / 3 at hC
+    rw [hp] at hC
+    exact triple_eq q' e1 e2 (hC.trans h100)
+
+/-! ### The top: the sealed nest beside a part, closed over the outer substrate -/
+
+def nestTopComp (a : Bool) (n : Nat) :=
+  OpenComposition.OpenComponent.compose
+    (OpenComposition.OpenComponent.hide (nestComp a n (F := Unit) (fun _ => true)) G240
+      (nestWire n))
+    (partComp 3 false)
+
+def nestTopContract (a : Bool) (n : Nat) :
+    OpenComposition.InterfaceContract (nestTopComp a n)
+      ((nestStart n, fun _ => 201), (100, false)) :=
+  OpenComposition.composeContract
+    (OpenComposition.InterfaceContract.hide (nestContract a n (F := Unit) (fun _ => true)) G240
+      (nestWire n)
+      (fun oa d => ∀ xh b,
+        (nestContract a n (F := Unit) (fun _ => true)).tol (nestWire n oa.1 xh, b) d)
+      (fun _ => False) (fun _ _ _ _ _ h => h _ _) (fun _ _ h => h.elim) (fun _ => 201))
+    (partContract 3 false (100, false) (by decide))
+
+/-- The closed system: `n + 1` cells, each with its own site sealed one level up, the top cell's
+parent the outer site, beside `partComp 3 false`, over the outer substrate of range 240. -/
+def nestProcess (a : Bool) (n : Nat) :=
+  OpenComposition.closedProcess (nestTopComp a n) (nestTopContract a n)
+    (fun y => (sgObs y, sgObs y)) sgChannel G240 sgEnvDraw sgJointAdm
+
+def nestTopStart (n : Nat) : (Unit → Nat) × ((NestS n × (Unit → Nat)) × (Nat × Bool)) :=
+  (fun _ => 201, ((nestStart n, fun _ => 201), (100, false)))
+
+def nestTopSim (a : Bool) (n : Nat) :=
+  (OpenSubLaxSim.hide
+    (tolOuter := fun oa d => ∀ xh b,
+      (nestContract a n (F := Unit) (fun _ => true)).tol (nestWire n oa.1 xh, b) d)
+    (nestObs_split n ()) (fun _ _ _ _ _ h => h _ _) 1 stride_id_le_one simX240
+    (nestSim a n () (fun _ => true) nestTopOuter) (nestKeepMod a n) (nestKeepMod_mono a n)
+    (fun _ s q r k _ hd => nestKeep_lip_mod a n (fun _ => true) s q r k hd)).compose
+    (partSim 3 false (100, false) (by decide))
+
+/-- The gain bound of the top tree. -/
+def nestTopG (a : Bool) (n : Nat) : Nat → Nat → Nat := fun Δ ρ =>
+  CoreHelpers.natMax
+    (CoreHelpers.natMax (nestG a n () (fun _ => true) nestTopOuter Δ ρ)
+      (simX240.gain Δ ((nestSim a n () (fun _ => true) nestTopOuter).drawMod ρ)))
+    ((partSim 3 false (100, false) (by decide)).gain Δ ρ)
+
+/-- The inner excursion conditions of the top tree. -/
+def nestTopInner (a : Bool) (n : Nat) : Nat → Nat → Prop := fun Δ ρ =>
+  (nestInner a n () nestTopOuter Δ ρ ∧
+    Viability.iterMap (hideOneStepGain simX240 (nestSim a n () (fun _ => true) nestTopOuter) ρ)
+      (1 - 1) Δ ≤ ρ) ∧ True
+
+/-- The top is a tree of products and sealings of depth `n + 1`. -/
+theorem nestTopTree (a : Bool) (n : Nat) :
+    SealTree 1 stride_id_le_one (nestTopSim a n) (nestTopG a n) (nestTopInner a n) :=
+  .pair
+    (.seal (nestObs_split n ()) (fun _ _ _ _ _ h => h _ _) simX240
+      (nest_tree a n () (fun _ => true) nestTopOuter) (nestKeepMod a n) (nestKeepMod_mono a n)
+      (fun _ s q r k _ hd => nestKeep_lip_mod a n (fun _ => true) s q r k hd))
+    (.leaf _)
+
+/-- Every sealed level of the nest at or above `162`. -/
+def nestHiddenGe (m : Nat) (s : NestS m) : Prop :=
+  match m with
+  | 0 => True
+  | m + 1 => nestHiddenGe m (s : (NestS m × (Unit → Nat)) × Nat).1.1 ∧
+      162 ≤ (s : (NestS m × (Unit → Nat)) × Nat).1.2 ()
+
+theorem nestHiddenGe_of_dist (m : Nat) :
+    ∀ (s : NestS m), (nestMetric m).d (nestProj m s) (nestFix m) ≤ 39 → nestHiddenGe m s := by
+  induction m with
+  | zero => intro _ _; exact trivial
+  | succ m ih =>
+    intro s h
+    have hL := Nat.le_trans (CoreHelpers.le_natMax_left _ _) h
+    exact ⟨ih s.1.1 (Nat.le_trans (CoreHelpers.le_natMax_left _ _) hL),
+      le_sub_of_distNat_le (by decide : 39 ≤ 201) (Nat.le_trans (CoreHelpers.le_natMax_right _ _) hL)⟩
+
+/-- The macro fixed point of the top: outer level `201`, the nest at `nestFix n`, its own sealed
+level `201`, the part `100`. -/
+def nestTopFix (n : Nat) : Nat × ((NestQ n × Nat) × Nat) := (201, ((nestFix n, 201), 100))
+
+/-- **One certificate for every depth** (`nestCert`): the one-point certificate of the top macro
+process at `nestTopFix n`. Every site's macro draw is `38` (`5 + 33` on the outer site, `33 + 5` on
+each sealed level) and `(201 - 38) + (240 - 163) / 2 = 201`; every cell `(100 + 201) / 3 = 100`.
+The macro process does not take the flag `a`. -/
+def nestCert (n : Nat) : Viability.Certificate
+    (closedMacroProcess RX240
+      (pairPortProcess
+        (sealedMacroProcess (nestMacro n (F := Unit) Nat id) RX240
+          (nestDrawQ n (F := Unit) (fun _ => true)))
+        partMacro)
+      (fun q k => nestDrawQ n (F := Unit) (fun _ => true) q.1.1 (Sum.inl k) + partDrawQ 3 q.2 k))
+    (fun q => q = nestTopFix n) (fun q => q = nestTopFix n) where
+  within _ hK := hK
+  closed q act q' step hK := by
+    subst hK
+    obtain ⟨hqX, ⟨hqN, hqH⟩, hqP⟩ := step
+    have hd : nestDrawQ n (fun _ => true) (nestFix n) (Sum.inl ()) + partDrawQ 3 100 () = 38 :=
+      (congrArg (· + partDrawQ 3 100 ()) (nestDrawQ_kept n (fun _ => true) ())).trans rfl
+    change q'.1 = subStep240 (fun _ => 201)
+      (fun k => nestDrawQ n (fun _ => true) (nestFix n) (Sum.inl k) + partDrawQ 3 100 k) () at hqX
+    have eX : q'.1 = 201 :=
+      hqX.trans ((subStep240_congr (x := fun _ => 201) (x' := fun _ => 201)
+        (h := fun k => nestDrawQ n (fun _ => true) (nestFix n) (Sum.inl k) + partDrawQ 3 100 k)
+        (h' := fun _ => 38) rfl hd).trans (by decide))
+    have eN : q'.2.1.1 = nestFix n :=
+      nestMacro_fix n (F := Unit) Nat id 201 act.2.1.1 q'.2.1.1 rfl hqN
+    change q'.2.1.2 = subStep240 (fun _ => 201)
+      (fun k => nestDrawQ n (fun _ => true) (nestFix n) (Sum.inr k)) () at hqH
+    have eH : q'.2.1.2 = 201 :=
+      hqH.trans ((subStep240_congr (x := fun _ => 201) (x' := fun _ => 201)
+        (h := fun k => nestDrawQ n (fun _ => true) (nestFix n) (Sum.inr k))
+        (h' := fun _ => 38) rfl (nestDrawQ_own n (fun _ => true))).trans (by decide))
+    change q'.2.2 = (100 + CoreHelpers.natMin 240 201) / 3 at hqP
+    exact top_eq q' eX eN eH (hqP.trans (by decide))
+
+/-- The closing condition at `Δ = ρ = 39` for every depth `n`: outer substrate
+`(39 + (12 + 13) + 1) / 2 = 32` (`nestKeepMod false n 39 = 12` for every `n`), the nest's gain bound
+at most `38` (`nestG_le`), the top sealed level at most `(39 + (12 + 25) + 1) / 2 = 38`
+(`nestSim_drawMod_le`), the part `(39 + 39 + 2) / 3 = 26`, slack at most `1`: `38 + 1 ≤ 39`. -/
+theorem nest_absorb (n : Nat) :
+    CoreHelpers.natMax (simX240.gain 39 ((nestTopSim false n).drawMod 39)) (nestTopG false n 39 39) +
+      CoreHelpers.natMax simX240.ε (nestTopSim false n).ε ≤ 39 := by
+  have hX : simX240.gain 39 ((nestTopSim false n).drawMod 39) ≤ 32 :=
+    (by decide : (39 + ((39 + 19) / 20 + 10 + ((39 + 2) / 3 + 0)) + 1) / 2 ≤ 32)
+  have hG : nestG false n () (fun _ => true) nestTopOuter 39 39 ≤ 38 :=
+    Nat.le_trans (nestG_le n () (fun _ => true) nestTopOuter 39 39) (by decide)
+  have hH : simX240.gain 39 ((nestSim false n () (fun _ => true) nestTopOuter).drawMod 39) ≤ 38 :=
+    Nat.le_trans
+      (div_mono_nat (Nat.add_le_add_right (Nat.add_le_add_left
+        (nestSim_drawMod_le n () (fun _ => true) nestTopOuter 39) 39) 1) 2)
+      (by decide)
+  have hP : (partSim 3 false (100, false) (by decide)).gain 39 39 ≤ 26 := by decide
+  have hε : (nestTopSim false n).ε ≤ 1 :=
+    CoreHelpers.natMax_le
+      (CoreHelpers.natMax_le (nestSim_ε_le false n () (fun _ => true) nestTopOuter) (Nat.zero_le 1))
+      (Nat.le_refl 1)
+  exact Nat.le_trans
+    (Nat.add_le_add (natMax_le_natMax hX (natMax_le_natMax (natMax_le_natMax hG hH) hP))
+      (natMax_le_natMax (Nat.le_refl 0) hε))
+    (by decide)
+
+/-- **`n + 1` nested cells keep every level at or above `162` forever, for every depth `n`**
+(`nest_lax_kernel`): on every state reachable in `nestProcess false n` from `nestTopStart n`,
+under every disturbance of the cells and the part, the outer level, the top sealed level and every
+sealed level of the nest (`nestHiddenGe n`) are at or above `162`. It is one application of
+`sealTree_closed_lax_kernel` at `Δ = ρ = 39`, stride `1`, `σ = id`, with one certificate
+`nestCert n`; the gain bound is computed by `SealTree.gain_le` over the tree `nestTopTree` of depth
+`n + 1`. The kept modulus `nestKeepMod false` of each sealing is the instance's own bound
+(`nestKeep_lip`), not computed by the tree; with the whole draw modulus `simC.drawMod` as kept
+modulus at every sealing there is no absorbing radius `Δ < 400` with `ρ ≥ Δ` for `n = 1` to `9`
+(from computation outside Lean). The theorem applies and is not needed: from computation outside
+Lean, 1 to 5 cells reach 62, 264, 1206, 5672 and 27118 states (45, 183, 817, 3791 and 17969 up to
+the part's phase bit), and the least level over all sites is 193 against the certified 162. Also from computation outside Lean: at `ρ = Δ` the least radius
+that closes is `20` at `n = 0` and `39` for `n = 1` to `12`, where `Δ = 38` does not close. -/
+theorem nest_lax_kernel (n : Nat) :
+    Viability.Kernel (nestProcess false n)
+      (fun u => (162 ≤ u.1 () ∧ 162 ≤ u.2.1.2 () ∧ nestHiddenGe n u.2.1.1) ∧
+        (nestTopContract false n).K u.2) (nestTopStart n) :=
+  sealTree_closed_lax_kernel strict_id 1 stride_id_le_one (nestTopContract false n)
+    (fun y => (sgObs y, sgObs y)) sgChannel simX240 (nestTopSim false n) (nestTopTree false n)
+    (nestCert n) (fun u => 162 ≤ u.1 () ∧ 162 ≤ u.2.1.2 () ∧ nestHiddenGe n u.2.1.1) 39 39
+    (Nat.le_refl 39)
+    ⟨⟨nestInner_of_le false n () nestTopOuter (Nat.le_refl 39), Nat.le_refl 39⟩,
+      trivial⟩
+    (nest_absorb n)
+    (fun q u hq hd => by
+      subst hq
+      have hX : distNat (u.1 ()) 201 ≤ 39 := Nat.le_trans (CoreHelpers.le_natMax_left _ _) hd
+      have hR := Nat.le_trans (CoreHelpers.le_natMax_right _ _) hd
+      have hL := Nat.le_trans (CoreHelpers.le_natMax_left _ _) hR
+      have hH : distNat (u.2.1.2 ()) 201 ≤ 39 := Nat.le_trans (CoreHelpers.le_natMax_right _ _) hL
+      have hN : (nestMetric n).d (nestProj n u.2.1.1) (nestFix n) ≤ 39 :=
+        Nat.le_trans (CoreHelpers.le_natMax_left _ _) hL
+      exact ⟨le_sub_of_distNat_le (by decide : 39 ≤ 201) hX,
+        le_sub_of_distNat_le (by decide : 39 ≤ 201) hH, nestHiddenGe_of_dist n u.2.1.1 hN⟩)
+    (x₀ := fun _ => 201) (by decide : (201 : Nat) ≤ 240)
+    ⟨⟨nestStart_epoch false n () (fun _ => true) nestTopOuter (id 0),
+      (by decide : (201 : Nat) ≤ 240)⟩, (by decide : (100 : Nat) ≤ 121)⟩
+    (congrArg (fun z => ((201 : Nat), ((z, (201 : Nat)), (100 : Nat)))) (nestProj_start n))
+
+/-! ### Contrast: every cell leaks onto every kept site -/
+
+/-- **With every cell leaking `10` onto every kept site, the closing condition fails at 5 cells for
+every radius `Δ ≤ 51`** (`leak_absorb_fails`): for `nestTopSim true 4`, every `ρ` and every gain
+bound `g`, the absorption premise of `sealTree_closed_absorb` fails at every `Δ ≤ 51`. The failing
+term is the outer substrate's: the top's draw modulus is at least `50`, so its gain
+`(Δ + drawMod ρ + 1) / 2` plus the part's slack `1` exceeds `Δ`. The theorem is about this
+simulation and its kept modulus `nestKeepMod true 4`; that a kept modulus must be at least `50`
+here is an argument outside Lean (at the macro fixed point the unmodelled outer draw is
+`5 * 10`). Also argued, not proved: with the one-point guard at `201` of `nestCert`, certifying
+`162` needs `ρ ≤ 39`, and at stride `1` the excursion condition is `Δ ≤ ρ`, so `Δ ≤ 51` covers
+every radius at which that certificate could give `162`. From computation outside Lean: at `ρ = Δ` the least radius that closes is
+`20, 39, 57, 75, 93, 111, 129` for `n = 0` to `6`; at `n = 4` it is `93`, where the theorem
+certifies `108`, and that floor holds (least outer level 158 over 6329 reachable states, 4017 up
+to the part's phase bit); the
+condition at `39` fails from 3 cells, while `162` is first left at 5 cells. -/
+theorem leak_absorb_fails :
+    ∀ Δ ρ g : Nat, Δ ≤ 51 →
+      ¬ (CoreHelpers.natMax (simX240.gain Δ ((nestTopSim true 4).drawMod ρ)) g +
+        CoreHelpers.natMax simX240.ε (nestTopSim true 4).ε ≤ Δ) := by
+  intro Δ ρ g hΔ hle
+  have h1 : 1 ≤ (nestTopSim true 4).ε := by
+    show 1 ≤ CoreHelpers.natMax
+      (CoreHelpers.natMax (nestSim true 4 () (fun _ => true) nestTopOuter).ε simX240.ε) 1
+    exact CoreHelpers.le_natMax_right _ 1
+  have hε : 1 ≤ CoreHelpers.natMax simX240.ε (nestTopSim true 4).ε :=
+    Nat.le_trans h1 (CoreHelpers.le_natMax_right _ _)
+  have hH : simX240.gain Δ ((nestTopSim true 4).drawMod ρ) + 1 ≤ Δ :=
+    Nat.le_trans (Nat.add_le_add (CoreHelpers.le_natMax_left _ _) hε) hle
+  change (Δ + (nestTopSim true 4).drawMod ρ + 1) / 2 + 1 ≤ Δ at hH
+  have h50 : 50 ≤ (nestTopSim true 4).drawMod ρ := by
+    show 50 ≤ ((ρ + 19) / 20 + (4 + 1) * 10) + ((ρ + (3 - 1)) / 3 + (if false then 1 else 0))
+    exact Nat.le_trans (Nat.le_add_left 50 ((ρ + 19) / 20)) (Nat.le_add_right _ _)
+  have hD : Δ ≤ (nestTopSim true 4).drawMod ρ + 1 :=
+    Nat.le_trans hΔ (Nat.le_trans (by decide : 51 ≤ 50 + 1) (Nat.add_le_add_right h50 1))
+  have hlow : Δ * 2 ≤ Δ + (nestTopSim true 4).drawMod ρ + 1 := by
+    calc Δ * 2 = 2 * Δ := (two_mul_eq_mul_two Δ).symm
+      _ = Δ + Δ := Naturals.two_mul Δ
+      _ ≤ Δ + ((nestTopSim true 4).drawMod ρ + 1) := Nat.add_le_add_left hD Δ
+      _ = Δ + (nestTopSim true 4).drawMod ρ + 1 := (Nat.add_assoc _ _ 1).symm
+  have hdiv : Δ ≤ (Δ + (nestTopSim true 4).drawMod ρ + 1) / 2 :=
+    Nat.le_trans
+      (Nat.le_of_eq (CoreHelpers.div_mul_add_rem (by decide : 0 < 2) (by decide : 0 < 2) Δ).symm)
+      (div_mono_nat hlow 2)
+  exact Nat.lt_irrefl Δ (Nat.le_trans (Nat.add_le_add_right hdiv 1) hH)
+
+/-- No cell disturbed. -/
+def nestFalse (m : Nat) : NestDist m :=
+  match m with
+  | 0 => false
+  | m + 1 => ((nestFalse m, false) : NestDist m × Bool)
+
+/-- The states after one to three undisturbed steps of `nestProcess true 4` from `nestTopStart 4`
+(from computation outside Lean): the outer level, then cell `0` (innermost) and its own sealed
+level, up to cell `4` and its own sealed level, then the part. -/
+def leakCourse₁ : (Unit → Nat) × ((NestS 4 × (Unit → Nat)) × (Nat × Bool)) :=
+  (fun _ => 176, (((((((((((100 : Nat), fun _ => 201), 100), fun _ => 196), 100), fun _ => 191),
+    100), fun _ => 186), 100), fun _ => 181), (100, true)))
+
+def leakCourse₂ : (Unit → Nat) × ((NestS 4 × (Unit → Nat)) × (Nat × Bool)) :=
+  (fun _ => 164, (((((((((((98 : Nat), fun _ => 201), 97), fun _ => 194), 95), fun _ => 186),
+    93), fun _ => 179), 92), fun _ => 171), (92, false)))
+
+def leakCourse₃ : (Unit → Nat) × ((NestS 4 × (Unit → Nat)) × (Nat × Bool)) :=
+  (fun _ => 160, (((((((((((97 : Nat), fun _ => 202), 94), fun _ => 194), 91), fun _ => 185),
+    88), fun _ => 177), 85), fun _ => 168), (85, true)))
+
+/-- **The per-cell leak, passed through the sealings, leaves the certified floor**
+(`leak_leaves`): from `nestTopStart 4` with every disturbance off, `nestProcess true 4` reaches in
+three steps a state whose outer level is `160 < 162`. Each of the 5 cells draws `10` on every kept
+site, which the macro omits, and `OpenComponent.hide` passes kept draws outward unchanged, so `50`
+reaches the outer site; the outer level falls `201, 176, 164, 160`, while the certificate
+`nestCert 4` is the same as for `a = false`. From computation outside Lean: on the undisturbed
+course over 40 steps the outer level is the same as when the cells do not leak and one cell leaks
+`50` onto the outer site only, and so are the outer levels reachable under disturbance; depth
+enters as the number of leaking cells whose draws are passed through the sealings. -/
+theorem leak_leaves : ∃ u, Reach (nestProcess true 4) (nestTopStart 4) u ∧ u.1 () = 160 := by
+  have adm : OpenComposition.closedAdm (nestTopContract true 4) sgJointAdm
+      ((), (nestFalse 4, false)) :=
+    ⟨trivial, fun _ => ⟨fun _ _ => nestContract_tol true 4 (fun _ => true) _ _, trivial⟩⟩
+  have e₁ : (nestProcess true 4).step (nestTopStart 4) ((), (nestFalse 4, false)) leakCourse₁ :=
+    ⟨adm, rfl⟩
+  have e₂ : (nestProcess true 4).step leakCourse₁ ((), (nestFalse 4, false)) leakCourse₂ :=
+    ⟨adm, rfl⟩
+  have e₃ : (nestProcess true 4).step leakCourse₂ ((), (nestFalse 4, false)) leakCourse₃ :=
+    ⟨adm, rfl⟩
+  exact ⟨leakCourse₃, ⟨_, .cons e₁ (.cons e₂ (.cons e₃ (.nil _)))⟩, rfl⟩
+
+end NestedCellsWitness
 
 end Becoming.PolyComposition
