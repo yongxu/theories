@@ -42836,38 +42836,7 @@
       "theories/becoming/results/records/master-alignment-spine-and-sharpness.md#laws--规律"
     ],
     "standing_without_record": null,
-    "premises": [
-      {
-        "law": "Becoming.AlignmentSpine.ComposedSpine.master_alignment_spine_viable",
-        "takes": [
-          "card-discrete-steps",
-          "opencomp-interface-contract-and-refinement"
-        ],
-        "case_of": [
-          {
-            "law": "Becoming.OpenComposition.close_contract_kernel",
-            "how": {
-              "en": "close_contract_kernel with the component fixed to the three-pillar composition of the turning, fleet and scope components and the contract to their composed contract; its detection hypothesis is discharged from the warning thresholds, and its channel, post-draw, warning-margin and initial-margin hypotheses from the theorem's own."
-            }
-          }
-        ]
-      },
-      {
-        "law": "Becoming.AlignmentSpine.ComposedSpine.master_spine_multiscale_transfer",
-        "takes": [
-          "card-discrete-steps",
-          "multiscale-laxsim-absorption"
-        ],
-        "case_of": [
-          {
-            "law": "Becoming.lax_kernel_of_certificate",
-            "how": {
-              "en": "lax_kernel_of_certificate at the max-composed simulation of two synchronous LaxSims over a decoupled prodProcess product; the TransformsViably conjunct adds the supplied macro_persist and micro_turnover hypotheses to the reserve safety this gives."
-            }
-          }
-        ]
-      }
-    ]
+    "premises": []
   },
   {
     "id": "polynomial-dynamic-interfaces-and-coupled-laxity",

@@ -37,7 +37,7 @@ A plant has hidden states $X = \{0, 1, 2\}$, actions $\{a, b\}$ with draws `(1, 
 | **Sweet spot** `{0, 1} \| {2}` | `2` | `1` ($a$ on `{0,1}`, $b$ on `{2}`) | `1` | `1 + 1 + 1 = 3` | **Fits** (`3 ≤ 4`) |
 | **Over-refined** `{0} \| {1} \| {2}` | `3` | `1` | `4` | `1 + 1 + 4 = 6` | **Over budget** (`6 > 4`) |
 
-Only the middle partition fits. Staying above the floor at every step is proved under an inductive renew-safe invariant from the start (`headroom_gated_refinement_bound_and_kernel`, worked on another plant, `phasePlant`).
+Only the middle partition fits. Staying above the floor at every step is proved under an inductive renew-safe invariant (`headroom_gated_refinement_bound_and_kernel`, worked on another plant, `phasePlant`).
 
 <a id="connected-result"></a>
 #### Example B — Same Display, Opposite Fate (`sharedFacadePlant`)
@@ -88,7 +88,7 @@ The [formal kernel](KERNEL.md) gives the relational and operational theorems wit
 | Axis | The Obstruction (Why Systems Break) | The Constructive Counterpart (How Open Systems Hold & Evolve) |
 |---|---|---|
 | **Q1. Blindness & Drain** | Selectors factor through couplings (`Flow.unselected_beyond_coupling`). With room, optima drain uncoupled reserves (`Optimum.Room`); self-referential refits lock while unread loss grows (`ClosedCapture`); safe takers exhaust shared stock (`UnifiedDrawdown`); `TV = 0` hides fatal splits (`ObservationalFidelity`); pools hit `1 - γ` (`QuantitativeTransfer`); incompatible observables block joint tables (`pauli_xz_no_joint_povm`). | **Widen interfaces & pool witnesses:** `OpenComposition.widen_interface_heals_blindness`; a finer agreement relation with an exact certificate separates each split pair the coarser one merged (`Kernel.Modal.widening_refines_separates`); XOR pooling `prodOnt O₁ O₂` (`coordDraw < jointFiberGain` in `GenerativeViability`), and mediated return within `K + 1 ≤ 2h` (`DownstreamConcernAndMediatedReturn`). |
-| **Q2. Turning & Recognition** | If unavoidable draw over `2N - 1` exceeds headroom above floor, collapse precedes detection (`PacedStock`, `5` vs `6` witnesses). Finite-mode shifts need `\|S\| - 1` Krylov steps (`SurvivalDistinguishability`). Sound finite logs **never** certify eternal safety (`PremiseRecognition`). | **Receipt-gated refinement & pre-capture headroom:** Keep post-switch headroom above switchover cost (`SeamLoop`, `EndogenousHeadroomDP`), run affected-party & dynamic `Site`/`cap` checks (`AffectedPartyVerification`, `DynamicSiteCapDiscovery`), and gate probes `R` via `floor + p.probeDraw + V_{O'} + ifaceDraw(O') ≤ resLB`; under an inductive renew-safe invariant from the start, the loop stays in the viability kernel (`headroom_gated_refinement_bound_and_kernel`). |
+| **Q2. Turning & Recognition** | If unavoidable draw over `2N - 1` exceeds headroom above floor, collapse precedes detection (`PacedStock`, `5` vs `6` witnesses). Finite-mode shifts need `\|S\| - 1` Krylov steps (`SurvivalDistinguishability`). Sound finite logs **never** certify eternal safety (`PremiseRecognition`). | **Receipt-gated refinement & pre-capture headroom:** Keep post-switch headroom above switchover cost (`SeamLoop`, `EndogenousHeadroomDP`), run affected-party & dynamic `Site`/`cap` checks (`AffectedPartyVerification`, `DynamicSiteCapDiscovery`), and gate probes `R` via `floor + p.probeDraw + V_{O'} + ifaceDraw(O') ≤ resLB`; under an inductive renew-safe invariant, the loop stays in the viability kernel (`headroom_gated_refinement_bound_and_kernel`). |
 | **Q3. Composition & Scale** | Coarsening loses relational information (`chi` non-surjective) when Beck–Chevalley fails (`OplaxHistory`), and stale snapshots race shared stock (`concurrent_serial_dichotomy`). | **Open contracts, contraction tubes & sweet-spot cones:** `OpenComponent` hide/compose + `AnchorStep` inside `EpochHandoffGate` (`OpenEndedComposition`); `ContractiveTube → Viability.Certificate` (`UniversalKernel`); `boundary_sweet_spot_sandwich` (given upkeep monotone in classes, a coarse partition failing on headroom, a fine one failing on upkeep, and a viable `O*` refining the coarse one: `classCount O_coarse < classCount O* < classCount O_fine`) and revocable post-proposal reserve gates (`GenerativeViability`). |
 
 ### 3.2 Bridging to Free Energy (`L2`) and Subalgebra Boundaries (`L3`)
@@ -98,7 +98,7 @@ The [formal kernel](KERNEL.md) gives the relational and operational theorems wit
 
 ### 3.3 The `4`-Tier Periodic Table of Substrate Universality
 
-In Lean, `unified_periodic_table` is a conjunction of four groups of separately proved cells.
+`unified_periodic_table` is a conjunction of four groups of proved cells.
 
 | Law Family | Tier | `L1` (Relational) | `L2` (Classical / Real) | `L3` (Quantum Operator) | Structural Reason |
 |---|---|---|---|---|---|
