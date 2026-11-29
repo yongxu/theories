@@ -2,7 +2,7 @@
 
 30 November 2026, Claude chat in the theories project: a session Ren asked about the shape of the map. Ren's messages are quoted verbatim. The session's replies are summarized and labelled AI-written. He asked; he did not state. Nothing on the direction page, the board or any row is changed by these words.
 
-Times are WIB. The first message came after 03:37 (main was at `9a5f01d10c`) and before 03:57; the last at about 04:06.
+Times are WIB. The first message came after 03:37 (main was at `9a5f01d10c`) and before 03:57; the last at about 04:10.
 
 ## The shape of the map
 
@@ -45,7 +45,7 @@ Ren then wrote:
 
 > read the Löb lane and tell MP if they meet
 
-What the session found (AI-written; wording as corrected after the independent read below). Row MP's `LobFrame` meets the kernel's storage structure in one place, which the lane does not state. The lane's ranked frame is the step relation of a `DiscreteDissipative` system over `Nat` with storage the rank, draw zero and supply one (`rankedSystem`). Any system over `Nat` with `draw + 1 ≤ supply` at every input and output ends on every branch of its steps (`paying_storage_ends`; its last line cancels), so it obeys Löb's axiom wherever its steps are transitive from the point (`paying_storage_lob`). Beside it, a rank into the two-valued scale that strictly falls allows no two steps in a row (`two_valued_rank_depth_one`). Five theorems, compiled against the lane's file with no axioms. That a reflexive relation fails Löb's axiom at every point is the lane's own `lobAt_irrefl`, and kept as non-expansion for "same or related" holds on every transitive frame, so neither is a meeting. The message to row MP was queued behind its running turn.
+What the session found (AI-written; wording as corrected after the independent read below). Row MP's `LobFrame` meets the kernel's storage structure in one place, which the lane does not state. The lane's ranked frame is the step relation of a `DiscreteDissipative` system over `Nat` with storage the rank, draw zero and supply one (`rankedSystem`). Any system over `Nat` with `draw + 1 ≤ supply` at every input and output ends on every branch of its steps (`paying_storage_ends`; its last line cancels), so it obeys Löb's axiom wherever its steps are transitive from the point (`paying_storage_lob`). Beside it, a rank into the two-valued scale that strictly falls allows no two steps in a row (`two_valued_rank_depth_one`). Five theorems, compiled against the lane's file with no axioms. That a reflexive relation fails Löb's axiom at every point is the lane's own `lobAt_irrefl`, and kept as non-expansion for "same or related" holds on every transitive frame, so neither is a meeting. The message to row MP was queued behind its running turn; the corrected message was delivered at about 04:20.
 
 Ren then wrote:
 
