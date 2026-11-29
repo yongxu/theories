@@ -17,7 +17,7 @@ Consolidates four cross-layer structures into one minimal `0`-axiom layer:
 1. **`OrderedScale`-Enriched Quasi-Metrics, DPI, `BoundaryCone`, & `ScaleTube`:**
    `QuasiDist`, `IsScaleDPI`, `iterMap`, `dpi_scale_id`, `dpi_scale_comp`, `dpi_scale_iter`,
    relational `BoundaryCone` (certified via `Modal.Closed` and `Modal.Gfp`), and deterministic
-   `ScaleTube` (matching `Becoming.Viability.ScaleTube` field-for-field).
+   `ScaleTube` (`Becoming.Viability.ScaleTube` abbreviates it).
 2. **`VSimulation` (Relational Lax Simulation & Absorbing Radius Transfer):**
    `VSimulation` (`near : S → Q → V → Prop`, monotone `gain : V → V`, step simulation), multi-step
    `trace_sim`, closed-set lifting `absorbing_closed`, and `absorbing_radius_transfer` (lifting
@@ -147,7 +147,8 @@ theorem BoundaryCone.certifies_gfp {V : Type u} {M : OrderedScale V} {S : Type v
     Gfp (guardBoxOp (procStepRel B.proc) B.viable) s :=
   gfp_greatest B.postFixed s hs
 
-/-- Deterministic contractive tube around `ref : S → S` (matching `Becoming.Viability.ScaleTube`). -/
+/-- Deterministic contractive tube around `ref : S → S` (`Becoming.Viability.ScaleTube`
+abbreviates this structure). -/
 structure ScaleTube {V : Type u} (M : OrderedScale V) (S : Type v) where
   metric : QuasiDist M S
   step : S → S
