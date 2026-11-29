@@ -1,0 +1,22 @@
+{
+  "tree": "/Users/ren/theories/tmp/wisdom-domains-2026-11-29/WD2b-arrow/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-eb8ba91ba0e96de7",
+  "modules": 1,
+  "ran": [
+    "Becoming.ArrowAggregation",
+    "BecomingArrowAggregationAxiomAudit"
+  ],
+  "reused": 0,
+  "unclean": [],
+  "audits": {
+    "Becoming.ArrowAggregation": {
+      "theorems": 30,
+      "declarations": 70,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.ArrowAggregation": 3.243,
+    "BecomingArrowAggregationAxiomAudit": 0.262
+  }
+}

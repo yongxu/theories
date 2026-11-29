@@ -1,0 +1,22 @@
+{
+  "tree": "/Users/ren/theories/tmp/wisdom-domains-2026-11-29/WD5-repair/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-8f390a593b4d1bc8",
+  "modules": 65,
+  "ran": [
+    "Becoming.PairForgiveness",
+    "BecomingPairForgivenessAxiomAudit"
+  ],
+  "reused": 64,
+  "unclean": [],
+  "audits": {
+    "Becoming.PairForgiveness": {
+      "theorems": 21,
+      "declarations": 44,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.PairForgiveness": 1.786,
+    "BecomingPairForgivenessAxiomAudit": 0.754
+  }
+}

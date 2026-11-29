@@ -5753,6 +5753,41 @@
       "region": "knowing",
       "base": "periphery",
       "note": "Positive-prior rivals with separating observation laws lose posterior weight in probability at an affinity-power rate under independent draws."
+    },
+    "Becoming.RuinAndTime": {
+      "region": "knowing",
+      "base": "general",
+      "note": "multiplied stakes: the mean against the typical course; Kelly and bet-hedging (row WD1, 03)"
+    },
+    "Becoming.JudgingTogether": {
+      "region": "collective",
+      "base": "general",
+      "note": "an odd jury of independent judges; copies keep one report's share (row WD2, 05)"
+    },
+    "Becoming.ArrowAggregation": {
+      "region": "collective",
+      "base": "general",
+      "note": "Arrow's theorem on decidable weak orders, with its walls (row WD2b, 05)"
+    },
+    "Becoming.Reversal": {
+      "region": "map",
+      "base": "general",
+      "note": "a funded rise turns and empties what it does not read; release and return; falling against rising (row WD3, 02)"
+    },
+    "Becoming.Measure": {
+      "region": "map",
+      "base": "general",
+      "note": "past a peak a rising proxy lowers the condition; the prospective stop; one interval of beneficial doses (row WD4, 02)"
+    },
+    "Becoming.PairForgiveness": {
+      "region": "collective",
+      "base": "general",
+      "note": "forgiveness with a weight: mutual giving returns with a floor share from every start (row WD5, 05)"
+    },
+    "Becoming.PassingOn": {
+      "region": "life",
+      "base": "general",
+      "note": "the best of a cohort after one handoff; the first size that rises (row WD6, 04)"
     }
   }
 }
