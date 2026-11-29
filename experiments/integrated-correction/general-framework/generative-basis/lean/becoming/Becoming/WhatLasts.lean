@@ -7,7 +7,7 @@ import Becoming.ScopeDynamics
 import Becoming.EndogenousTurning
 
 /-!
-# What lasts: renewed from within, through a loop, plural where none returns what it takes
+# What lasts: fed from within, through a loop, plural where none gives back what it takes
 
 `Becoming.SelectionHorizon` proved the negative half of a reading of evolution: what drains the
 condition it depends on ends with it. This module proves the positive half. A composition that
@@ -19,28 +19,30 @@ stock. Ren, 29 November 2026: "harmony isn't in the western theory is a problem 
 and of evolution, that it "is also about harmony and plurality and their coexistence".
 
 * **What consumes beyond its stock is given to from within.** Over `n` balanced steps on a condition
-  `c` with positive uptake at each, a level that ends above its start less `n` means some step's
-  giving covers its uptake (`withinJoint_of_stock_lt`, through `Flow.excess_bounded_at`); where a
-  member of a list closed under feeding (`Flow.FedClosed`) requires `c` throughout, a present member
-  gave to `c` within the stretch (`givenFromWithin_of_stock_lt`), at a step it is supported where only
-  active formations give (`GivenFromWithin.supported_giver`). The witness is found by a search over
-  natural numbers; no activity, support or equality is decided. On a list whose members each consume
-  one required condition over a stretch longer than its starting level, every member has a feeder in
-  the list, possibly itself (`members_given_from_within`, `members_have_supported_givers`), and one
-  other than itself where no member gives to the condition it consumes (`members_fed_by_others`,
-  through `GivenFromWithin.other_feeder`).
+  `c`, a level whose end plus `n` exceeds its start means some step's giving covers its uptake
+  (`withinJoint_of_stock_lt`, through `Flow.excess_bounded_at`). Where uptake is positive at each
+  step and a member of a list closed under feeding (`Flow.FedClosed`) requires `c` throughout, a
+  present member gave to `c` within the stretch (`givenFromWithin_of_stock_lt`); where only active
+  formations give and activity needs support, that giver was supported at the step it gave
+  (`GivenFromWithin.supported_giver`). On a list whose members each consume one required condition
+  over a stretch longer than its starting level, every member has a feeder in the list, possibly
+  itself (`members_given_from_within`, `members_have_supported_givers`), and one other than itself
+  where no member gives to the condition it consumes (`members_fed_by_others`, through
+  `GivenFromWithin.other_feeder`).
 * **What is fed from within holds a loop.** For any relation on a list, every member has a
   predecessor in the list exactly when every member is reached, along one or more steps within the
-  list, from a cycle within it (`hasPredecessors_iff_reached_from_cycle`); a cycle exists exactly when
-  the list is nonempty (`exists_cycle_iff_nonempty`); a member without a self-step has, on its cycle,
-  a distinct predecessor (`cycle_has_distinct_predecessor`). The proof is built from the grammar's
-  «遍后则有线» and «线有限则入返», with no decidable equality. Read on feeding (`Feeds L W g f`: `g`
-  gives, at some step, to a condition `f` requires there): every member of a list fed from within is
-  fed, at some remove, from a loop of feeding within the list (`fed_from_internal_loop`), and two
+  list, from a cycle within it (`hasPredecessors_iff_reached_from_cycle`); where every member has a
+  predecessor, a cycle exists exactly when the list is nonempty (`exists_cycle_iff_nonempty`); a
+  member without a self-step has, on its cycle, a distinct predecessor
+  (`cycle_has_distinct_predecessor`). The proof is built from the grammar's «遍后则有线» and
+  «线有限则入返», with no decidable equality. Read on feeding (`Feeds L W g f`: `g` gives, at some
+  step, to a condition `f` requires there): every member of a list fed from within is fed, directly
+  or at some remove, from a loop of feeding within the list (`fed_from_internal_loop`), and two
   members on one loop lie in each other's feeding closures (`mutually_fed_on_loop`). The edges of a
   loop may be witnessed at different steps: a loop here is a cycle of the relation, not a cycle in
-  time. `Flow.exists_reachReturns` is the same finite argument on reach, now proved through the cycle
-  theorem (`exists_returnsAlong`, the same statement by unfolding).
+  time. `exists_returnsAlong` restates `Flow.exists_reachReturns` (the same statement at
+  `L.Affects W`, by unfolding) and proves it a second way, through the cycle theorem; the original
+  proof is unchanged.
 * **What lasts holds a loop, and where none gives back what it takes, the loop is plural.** A list
   closed under feeding whose members each consume a required condition over a stretch longer than its
   starting level: every member is fed from a loop of feeding within it
@@ -49,18 +51,21 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   (`lasting_composition_plural_loop`), and every such loop has two or more members
   (`distinct_feeding_loop_has_two_members`). A list of one closed under feeding that gives nothing back
   loses at least one unit of stock for each step it consumes (`singleton_stock_bound`, attained by
-  `singleton_attains_bound`); two formations each giving to the other's condition last at every step
-  (`pair_lasts_without_self_return`) and form the two-member loop (`steady_pair_two_member_loop`).
-  A formation admitted at the start stays supported at a horizon where taking on every condition it
-  then requires stayed within what was given (`members_supported_of_cover`, the finite-prefix form of
-  `Flow.supported_of_within` and `Flow.level_kept`).
+  `singleton_attains_bound`); in one steady example two formations, each giving to the other's
+  condition and neither to its own, stay active at every step (`pair_lasts_without_self_return`) and
+  form a two-member loop (`steady_pair_two_member_loop`). A formation whose needs at a horizon the
+  starting levels already meet is supported at that horizon, where on every earlier step each
+  condition it then requires balances and its giving covers its uptake (`members_supported_of_cover`,
+  a finite-stretch generalization of `Flow.supported_of_within` and `Flow.level_kept`).
 * **Where a drain is certified, nothing outlasts the stock.** A drain on a condition (`DrawGate`,
-  `DrawGate.DrainedBy`): while the condition meets its gate, the draw of a kind's members alone
-  exceeds all giving, the consumers' own included, by at least `loss`. EV17's drawers, selected
-  within their group, give such a certificate (`drainedBy_of_drawingCourse`). From its start, any `n`
-  steps of positive uptake on the condition leave its level at most its start less `n`, whoever else
-  gives (`DrawGate.DrainedBy.stock_bound`): the renewal of `withinJoint_of_stock_lt` and the drain
-  contradict at one step. Past the latest deadline of the listed drains
+  `DrawGate.DrainedBy`): on the steps from its start to its deadline at which the condition meets its
+  gate, the draw of a kind's members alone exceeds all giving, the consumers' own included, by at
+  least `loss`, every positive giver requiring the condition at the gate. EV17's drawers, selected
+  within their group, give such a certificate (`drainedBy_of_drawingCourse`). On a balanced flow where
+  only active formations give and activity needs support, from the drain's start any `n` steps of
+  positive uptake on the condition leave its level at most its start less `n`, whoever else gives
+  (`DrawGate.DrainedBy.stock_bound`): the covered step `withinJoint_of_stock_lt` would find and the
+  drain's shortfall contradict at one step. Past the latest deadline of the listed drains
   (`compositionHorizon`), a formation still active refutes every listed drain on a condition it needs
   at the gate (`active_excludes_listed_drain`), and every formation needing a drained condition at the
   gate is inactive (`inactive_of_listed_drain`, `draining_composition_childless`). Where groups share
@@ -68,20 +73,21 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   cover the generation every later one is empty (`shared_low_ends_generations`,
   `shared_drain_ends_groups`, `shared_crossing_ends_generations`, by `GroupEnding.Flow.group_childless`
   and `GroupEnding.Flow.all_end`).
-* **The mutual-fate system, read through these laws.** The two substrate halves of
+* **The mutual-fate system, read through these theorems.** The two substrate halves of
   `ScopeDynamics.mutual_fate_selects_wide_scope` are cases of `deficit_while_met_ends` (the narrow
   pool, exhausted from its `x₀` on) and of `Flow.joint_keeps_at` (the wide pool's floor), each on a
   one-member flow re-reading the pool's recursion (`mutual_fate_substrate_fit`); its lineage and
   transformation halves lie outside the fit. Its witness webs are not `Dependent`: a formation active
-  at step zero requires more than the stock (`witness_pool_webs_fail_dependence`), so laws of activity
-  apply to its pools, not to those webs.
+  at step zero requires more than the stock (`witness_pool_webs_fail_dependence`), so theorems about
+  activity apply to its pools, not to those webs.
 
 Read together, at one horizon: a composition that has consumed beyond its stocks has been fed from
 within, through a loop; a composition on a drained condition has not lasted beyond its stock. Two
-laws, not a proved dichotomy of draining or renewing. Reading the plural loop as 和实生物，同则不继
+theorems, not a proved dichotomy of draining or renewing. Reading the plural loop as 和实生物，同则不继
 is a reading on the map, not a theorem. Modelling choices: natural-number amounts, discrete steps,
-finite lists of formations, balance only on the stretches stated. No ethical predicate, ranking or
-axiom occurs.
+finite lists of formations, balance only on the stretches stated; the giver is found by a search over
+natural numbers, with no activity, support or equality decided (only `exists_returnsAlong` takes reach
+as decided). No ethical predicate, ranking or axiom occurs.
 -/
 
 namespace Becoming.WhatLasts

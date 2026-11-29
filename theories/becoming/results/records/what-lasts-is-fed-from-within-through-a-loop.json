@@ -1,0 +1,380 @@
+{
+  "schema_version": 2,
+  "id": "what-lasts-is-fed-from-within-through-a-loop",
+  "title": {
+    "en": "What lasts is fed from within, through a loop",
+    "zh": "持续者由内供给，经由一个环"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T03:00:00+00:00",
+  "statement": {
+    "en": "In a finite list closed under feeding whose members each consume a required condition beyond its starting stock, every member is fed from a feeding loop within the list; where no member gives back to the condition it consumes, every member is reached from a loop of two or more distinct formations.",
+    "zh": "在供给下闭合的有限列表中，若每个成员消耗所需条件超过其起始存量，则每个成员都由列表内的供给环供给；若没有成员回馈其所消耗的条件，则每个成员都由至少两个不同形成组成的环所达及。"
+  },
+  "laws": [
+    {
+      "en": "Over n balanced steps on a condition, a level whose end plus n exceeds its start means some step's giving covers its uptake; where uptake is positive at each step and a member of a list closed under feeding requires the condition throughout, a present member gave to it within the stretch, supported at that step where only active formations give and activity needs support.",
+      "zh": "在某条件上 n 个平衡步，若终了水平加 n 超过起始水平，则必有一步的给予覆盖其汲取；若每步汲取为正，且供给下闭合之列表中某成员全程需要该条件，则必有在场成员于此区间内给予它；在只有活跃者给予且活跃需要支持时，它在那一步受支持。",
+      "declarations": [
+        "Becoming.WhatLasts.withinJoint_of_stock_lt",
+        "Becoming.WhatLasts.givenFromWithin_of_stock_lt",
+        "Becoming.WhatLasts.GivenFromWithin.fedFrom",
+        "Becoming.WhatLasts.GivenFromWithin.supported_giver"
+      ]
+    },
+    {
+      "en": "Where each member consumes one required condition over a stretch longer than its starting level, every member has a feeder in the list, possibly itself; where no member gives to the condition it consumes, a feeder other than itself.",
+      "zh": "若每个成员在长于其起始水平的区间内消耗一个所需条件，则每个成员在列表内都有供给者，可能是自身；若没有成员给予其所消耗的条件，则有一个不同于自身的供给者。",
+      "declarations": [
+        "Becoming.WhatLasts.members_given_from_within",
+        "Becoming.WhatLasts.members_have_supported_givers",
+        "Becoming.WhatLasts.members_fed_by_others",
+        "Becoming.WhatLasts.GivenFromWithin.other_feeder"
+      ]
+    },
+    {
+      "en": "For any relation on a list, every member has a predecessor in the list exactly when every member is reached within the list from a cycle within it; where every member has a predecessor, a cycle exists exactly when the list is nonempty; a member without a self-step has a distinct predecessor on its cycle.",
+      "zh": "对列表上任一关系，每个成员在列表内都有前驱，当且仅当每个成员都在列表内由列表内的某个环所达及；若每个成员都有前驱，则环存在当且仅当列表非空；无自环的成员在其环上有不同于自身的前驱。",
+      "declarations": [
+        "Becoming.WhatLasts.hasPredecessors_iff_reached_from_cycle",
+        "Becoming.WhatLasts.exists_cycle_iff_nonempty",
+        "Becoming.WhatLasts.cycle_has_distinct_predecessor",
+        "Becoming.WhatLasts.singleton_hasPredecessors_iff"
+      ]
+    },
+    {
+      "en": "Read on feeding, every member of a list fed from within is fed, directly or at some remove, from a feeding loop within the list, and two members on one loop lie in each other's feeding closures; the edges of a loop may be witnessed at different steps.",
+      "zh": "就供给而读：由内供给的列表中，每个成员都或直接或间接地由列表内的供给环所供给；同一环上的两个成员互在对方的供给闭包之内；环上各边可在不同的步上得到见证。",
+      "declarations": [
+        "Becoming.WhatLasts.fed_iff_reached_from_feeding_loop",
+        "Becoming.WhatLasts.exists_feeding_loop_iff_nonempty",
+        "Becoming.WhatLasts.withinFeeding_of_path",
+        "Becoming.WhatLasts.fed_from_internal_loop",
+        "Becoming.WhatLasts.mutually_fed_on_loop",
+        "Becoming.WhatLasts.feeding_loop_plural"
+      ]
+    },
+    {
+      "en": "A list closed under feeding whose members each consume a required condition beyond its starting level has every member fed from a loop within it; where no member gives to the condition it consumes, every member is reached from a loop of distinct consecutive members, and every such loop has two or more.",
+      "zh": "供给下闭合的列表，若各成员消耗所需条件超过其起始水平，则每个成员都由列表内的环供给；若没有成员给予其所消耗的条件，则每个成员都由相邻成员各不相同的环所达及，且每个这样的环至少有两个成员。",
+      "declarations": [
+        "Becoming.WhatLasts.lasting_composition_fed_from_a_loop",
+        "Becoming.WhatLasts.lasting_composition_plural_loop",
+        "Becoming.WhatLasts.distinct_feeding_loop_has_two_members"
+      ]
+    },
+    {
+      "en": "A list of one closed under feeding that gives nothing back loses at least one unit of stock for each step it consumes, attained at one unit; in one steady example two formations, each giving to the other's condition and neither to its own, stay active at every step and form a two-member loop.",
+      "zh": "供给下闭合、毫无回馈的单成员列表，每消耗一步至少失去一单位存量，一单位时取等；在一个稳态例子中，两个形成各给予对方的条件而不给予自身的条件，每一步都保持活跃，并构成两成员的环。",
+      "declarations": [
+        "Becoming.WhatLasts.singleton_stock_bound",
+        "Becoming.WhatLasts.singleton_attains_bound",
+        "Becoming.WhatLasts.pair_lasts_without_self_return",
+        "Becoming.WhatLasts.steady_pair_two_member_loop"
+      ]
+    },
+    {
+      "en": "exists_returnsAlong restates Flow.exists_reachReturns (the same statement at L.Affects W, by unfolding) and proves it a second way, through the cycle theorem; the original proof is unchanged.",
+      "zh": "exists_returnsAlong 重述 Flow.exists_reachReturns（在 L.Affects W 上展开即同一陈述），并经有限环定理另行证明；原证明不变。",
+      "declarations": [
+        "Becoming.WhatLasts.exists_returnsAlong"
+      ]
+    },
+    {
+      "en": "A formation whose needs at a horizon the starting levels already meet is supported at that horizon, where on every earlier step each condition it then requires balances and its giving covers its uptake: a finite-stretch generalization of Flow.supported_of_within and Flow.level_kept.",
+      "zh": "若起始水平已满足某形成在某时界的需要，且此前每一步上它届时所需的每个条件都平衡、给予覆盖汲取，则它在该时界受支持：这是 Flow.supported_of_within 与 Flow.level_kept 的有限区间推广。",
+      "declarations": [
+        "Becoming.WhatLasts.members_supported_of_cover"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Levels and transfers are natural numbers; the flow balances on each consumed condition over the stretch stated.",
+      "zh": "水平与转移量为自然数；流在所述区间内于每个被消耗的条件上平衡。"
+    },
+    {
+      "en": "The list is closed under feeding: whatever gives, at some step, to a condition a member then requires is a member.",
+      "zh": "列表在供给下闭合：凡在某一步给予某成员当时所需条件者，皆为成员。"
+    },
+    {
+      "en": "From a common start, each member requires its consumed condition, is present and takes a positive amount at every step of its stretch, which is longer than the condition's starting level.",
+      "zh": "自共同起点起，每个成员在其区间的每一步都需要其所消耗的条件、在场并汲取正量；该区间长于此条件的起始水平。"
+    },
+    {
+      "en": "For the plural form, no member gives to the condition it consumes during its stretch.",
+      "zh": "就多元形式而言，没有成员在其区间内给予其所消耗的条件。"
+    },
+    {
+      "en": "For a supported giver, only active formations give and activity needs support.",
+      "zh": "就受支持的给予者而言，只有活跃的形成给予，活跃需要支持。"
+    },
+    {
+      "en": "Nothing is decided about activity, support, membership or equality of formations: the giver is found by comparing natural numbers (exists_returnsAlong alone takes reach as decided).",
+      "zh": "关于活跃、支持、成员资格或形成之相等，一概不作判定：给予者仅靠比较自然数求得（唯 exists_returnsAlong 假定可及关系可判定）。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "A loop is a cycle of the feeding relation with time collapsed: its edges may be witnessed at different steps; it is not shown to be a cycle in time.",
+      "zh": "此处的环是时间折叠后的供给关系之环：各边可在不同步上见证；未证明它是时间中的循环。",
+      "kind": "scope"
+    },
+    {
+      "en": "Fed from within means one positive give within the stretch, not a level restored or a giving that recurs.",
+      "zh": "“由内供给”指区间内一次正的给予，并非水平得到恢复，亦非给予反复发生。",
+      "kind": "scope"
+    },
+    {
+      "en": "The empty list meets the per-member form vacuously; a loop exists exactly when the list is nonempty.",
+      "zh": "空列表空泛地满足逐成员的形式；环存在当且仅当列表非空。",
+      "kind": "scope"
+    },
+    {
+      "en": "The plural form's premise concerns the condition a member consumes; a formation may still feed itself through another condition it requires.",
+      "zh": "多元形式的前提只涉及成员所消耗的条件；一个形成仍可经由它所需的另一条件供给自身。",
+      "kind": "non-implication"
+    },
+    {
+      "en": "Reading the plural loop as 和实生物，同则不继 is a reading on the map, not a theorem.",
+      "zh": "把多元之环读作“和实生物，同则不继”，是地图上的一种读法，不是定理。",
+      "kind": "correspondence"
+    },
+    {
+      "en": "That an organism, an ecosystem or a training run meets the premises is a recognition, with what would count against it stated beforehand.",
+      "zh": "实际的生物、生态系统或训练是否满足这些前提，是一种认定，须事先写明何者算作反证。",
+      "kind": "correspondence"
+    },
+    {
+      "en": "How parts first come to live as one composition is not shown.",
+      "zh": "部分如何最初结合而共同生存为一个组合，此处未予说明。",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+      "detail": {
+        "en": "One formation on one condition of stock one, closed under feeding and giving nothing back, is active for one step and never again: the singleton's stock bound is attained.",
+        "zh": "一个形成在存量为一的一个条件上，供给下闭合且毫无回馈，只活跃一步，此后再不活跃：单成员的存量界被取到。"
+      },
+      "declarations": [
+        "Becoming.WhatLasts.singleton_attains_bound"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+      "detail": {
+        "en": "In one steady example, two formations each giving to the other's condition and neither to its own stay active at every step and form a two-member loop.",
+        "zh": "在一个稳态例子中，两个形成各给予对方的条件而不给予自身的条件，每一步都保持活跃，并构成两成员的环。"
+      },
+      "declarations": [
+        "Becoming.WhatLasts.pair_lasts_without_self_return",
+        "Becoming.WhatLasts.steady_pair_two_member_loop"
+      ]
+    }
+  ],
+  "standard_boundaries": [
+    "discrete-steps",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The scratch build compiled Becoming.WhatLasts: 40 theorems and 50 declarations, all with empty axiom lists (tmp/ev18-1130/join/BUILD.json). The combined-tree receipt and source bindings are pending.",
+    "zh": "暂存构建已编译 Becoming.WhatLasts：40 项定理、50 项声明，公理列表均为空（tmp/ev18-1130/join/BUILD.json）。合并树的回执与源码绑定待补。"
+  },
+  "next_delta": {
+    "en": "Loops in time rather than with time collapsed; how parts first come to live as one composition; whether draining and renewing exhaust the courses at a horizon.",
+    "zh": "时间中的环，而非时间折叠后的环；部分如何最初结合为一个组合；在某时界，耗尽与更新是否穷尽所有进程。"
+  },
+  "correspondence": {
+    "en": "A composition is any finite list of formations on one flow: the members of a metabolic network, the species of an ecosystem, the parts of a training. To read the theorem on one, a reader must recognise that nothing outside the list gives to the conditions its members require, and that each member consumes its condition over a stretch longer than the condition's stock. The loop of feeding then corresponds to the closure studied as autocatalytic sets (Kauffman) and reflexively autocatalytic, food-generated sets (Hordijk and Steel), here without a catalysis relation and with time collapsed.",
+    "zh": "组合是同一流上任意有限个形成的列表：代谢网络的成员、生态系统的物种、一次训练的各部分。要在某一系统上读出此定理，须认定列表之外无物给予其成员所需的条件，且每个成员在长于该条件存量的区间内消耗它。此时的供给之环，对应于自催化集（Kauffman）与自反自催化、食物生成集（Hordijk 与 Steel）所研究的闭合；此处不含催化关系，且时间折叠。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+  "aliases": [
+    "what lasts is fed from within",
+    "持续者由内供给",
+    "autocatalytic closure of a lasting composition",
+    "Becoming.WhatLasts.lasting_composition_fed_from_a_loop",
+    "Becoming.WhatLasts.lasting_composition_plural_loop",
+    "Becoming.WhatLasts.hasPredecessors_iff_reached_from_cycle"
+  ],
+  "dependencies": [
+    {
+      "id": "consumption-ends-with-feeders",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "givenFromWithin_of_stock_lt reaches its witness through Flow.excess_bounded_at, the stock theorem Flow.unfed_consumption_ends_at itself calls.",
+        "zh": "givenFromWithin_of_stock_lt 经由 Flow.excess_bounded_at 求得见证；Flow.unfed_consumption_ends_at 本身亦调用这条存量定理。"
+      },
+      "interface": {
+        "output": {
+          "en": "Over n balanced steps each with uptake above giving, the level falls by at least n.",
+          "zh": "在 n 个平衡步上，若每步汲取都超过给予，则水平至少下降 n。"
+        },
+        "input": {
+          "en": "A stretch longer than the starting stock forces a step at which giving covers uptake.",
+          "zh": "长于起始存量的区间迫使某一步的给予覆盖汲取。"
+        },
+        "conditions": {
+          "en": "Balance on the consumed condition over the stretch, and positive uptake at each step.",
+          "zh": "在区间内被消耗的条件上平衡，且每步汲取为正。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean"
+      }
+    },
+    {
+      "id": "feeding-closure",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Closure under feeding (Flow.FedClosed) puts the giver found by the search in the list.",
+        "zh": "供给下的闭合（Flow.FedClosed）把搜索所得的给予者放入列表。"
+      },
+      "interface": {
+        "output": {
+          "en": "Whatever feeds a member is a member.",
+          "zh": "凡供给成员者皆为成员。"
+        },
+        "input": {
+          "en": "The giver gave to a condition the member requires, so it fed the member.",
+          "zh": "给予者给予了成员所需的条件，因此供给了该成员。"
+        },
+        "conditions": {
+          "en": "The member requires the condition at the step of the give.",
+          "zh": "成员在给予那一步需要该条件。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean"
+      }
+    },
+    {
+      "id": "mutual-dependence-and-its-pace",
+      "relation": "interpretive",
+      "detail": {
+        "en": "mutually_fed_on_loop gives a loop-local form of Flow.MutuallyFed: two members on one loop lie in each other's feeding closures.",
+        "zh": "mutually_fed_on_loop 给出 Flow.MutuallyFed 的环内形式：同一环上的两个成员互在对方的供给闭包之内。"
+      },
+      "interface": {
+        "output": {
+          "en": "Members on one loop feed each other at some remove.",
+          "zh": "同一环上的成员间接地相互供给。"
+        },
+        "input": {
+          "en": "A loop within the list and paths along it.",
+          "zh": "列表内的环及沿环的路径。"
+        },
+        "conditions": {
+          "en": "The loop lies within the list.",
+          "zh": "该环在列表之内。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean"
+      }
+    },
+    {
+      "id": "covering-by-the-returning-formations",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "exists_returnsAlong restates Flow.exists_reachReturns by unfolding and proves it a second way, through the finite cycle theorem.",
+        "zh": "exists_returnsAlong 经展开重述 Flow.exists_reachReturns，并借有限环定理另行证明。"
+      },
+      "interface": {
+        "output": {
+          "en": "Every vertex reaches one that everything it reaches reaches back.",
+          "zh": "每个顶点都可及某个顶点，凡它所及者皆可回及于它。"
+        },
+        "input": {
+          "en": "The finite cycle theorem on reach.",
+          "zh": "可及关系上的有限环定理。"
+        },
+        "conditions": {
+          "en": "All formations listed and reach decided.",
+          "zh": "列出所有形成，且可及关系可判定。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "a-certified-drain-lets-nothing-outlast-its-stock",
+      "detail": {
+        "en": "The negative counterpart: on a condition a drain is certified on, no one's giving carries consumption beyond the stock.",
+        "zh": "反面对应：在已证实耗尽的条件上，任何人的给予都不能使消耗超过存量。"
+      }
+    },
+    {
+      "id": "the-verdict-on-a-kind-at-the-horizon-and-in-the-system",
+      "detail": {
+        "en": "What drains its condition ends with it, and the verdict on a kind changes with the horizon and the system.",
+        "zh": "耗尽其条件者随之终结；对一类的选择判定随时界与系统而变。"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+      "role": "proof",
+      "sha256": "ada0668f0dcf65a0909f228e54b8f1b2e09665e790d59a0af4e466a23a33d68a",
+      "declarations": [
+        "Becoming.WhatLasts.GivenFromWithin",
+        "Becoming.WhatLasts.Feeds",
+        "Becoming.WhatLasts.StepIn",
+        "Becoming.WhatLasts.PathIn",
+        "Becoming.WhatLasts.HasPredecessors",
+        "Becoming.WhatLasts.withinJoint_of_stock_lt",
+        "Becoming.WhatLasts.givenFromWithin_of_stock_lt",
+        "Becoming.WhatLasts.GivenFromWithin.fedFrom",
+        "Becoming.WhatLasts.GivenFromWithin.supported_giver",
+        "Becoming.WhatLasts.members_given_from_within",
+        "Becoming.WhatLasts.members_have_supported_givers",
+        "Becoming.WhatLasts.members_fed_by_others",
+        "Becoming.WhatLasts.GivenFromWithin.other_feeder",
+        "Becoming.WhatLasts.hasPredecessors_iff_reached_from_cycle",
+        "Becoming.WhatLasts.exists_cycle_iff_nonempty",
+        "Becoming.WhatLasts.cycle_has_distinct_predecessor",
+        "Becoming.WhatLasts.singleton_hasPredecessors_iff",
+        "Becoming.WhatLasts.fed_iff_reached_from_feeding_loop",
+        "Becoming.WhatLasts.exists_feeding_loop_iff_nonempty",
+        "Becoming.WhatLasts.withinFeeding_of_path",
+        "Becoming.WhatLasts.fed_from_internal_loop",
+        "Becoming.WhatLasts.mutually_fed_on_loop",
+        "Becoming.WhatLasts.feeding_loop_plural",
+        "Becoming.WhatLasts.lasting_composition_fed_from_a_loop",
+        "Becoming.WhatLasts.lasting_composition_plural_loop",
+        "Becoming.WhatLasts.distinct_feeding_loop_has_two_members",
+        "Becoming.WhatLasts.singleton_stock_bound",
+        "Becoming.WhatLasts.singleton_attains_bound",
+        "Becoming.WhatLasts.pair_lasts_without_self_return",
+        "Becoming.WhatLasts.steady_pair_two_member_loop",
+        "Becoming.WhatLasts.exists_returnsAlong",
+        "Becoming.WhatLasts.members_supported_of_cover"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-is-it-a-better-theory-of-evolution.md",
+      "role": "provenance",
+      "sha256": "c23b58cc91311f8bfb7d9f59a4243e1d1da563f315bdbe22b99870702e1ed28d"
+    },
+    {
+      "path": "TO-BIND",
+      "role": "receipt",
+      "sha256": "TO-BIND"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+      "receipt": "TO-BIND",
+      "sha256_pointer": "/source_sha256/Becoming.WhatLasts",
+      "success_pointer": "/status",
+      "success_value": "TO-BIND"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. At Ren's word after he asked whether the work is yet a better theory of evolution, EV18 proved the positive half of his point beside EV17's negative half: what consumes beyond its stocks is fed from within, through a loop, plural where none gives back what it takes. Built in three parallel lanes and one integration, with three independent reads folded in.",
+      "zh": "2026年11月30日，Ren 问这是否已是更好的演化理论，随后同意认领；EV18 在 EV17 的负面一半之旁证明了其论点的正面一半：消耗超过存量者由内供给，经由一个环，在无一回馈所取之处，此环为多元。三条并行线路与一次整合完成，三次独立审读均已采纳。"
+    }
+  ]
+}

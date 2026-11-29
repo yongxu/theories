@@ -429,6 +429,7 @@ import Becoming.StockFlowBridge
 import Becoming.EndogenousTurning
 import Becoming.UnifiedDrawdown
 import Becoming.SelectionHorizon
+import Becoming.WhatLasts
 import Becoming.EvolutionaryDrawdown
 import Becoming.ScopeDynamics
 import Becoming.EndogenousOrder
@@ -1085,6 +1086,7 @@ tagged instance or application.
   selection within the keeping group outweighed, and outweighing; mixed groups regrouped by
   descent falling back, and lineages keeping what ending selected.
 * `Becoming.SelectionHorizon` (L2, through `Becoming.SelectionShift` and `Becoming.UnifiedDrawdown`): what a selection favours depends on the horizon and the system one is in: read with the share a strict lock leaves the others below every bound, read against it both kinds keep a share exactly when the reading gaps are bounded (`band_iff_bounded_gaps`); on the World the drawers' selected rise ends their condition by a computed bound, the whole then selecting against drawing where the holders' condition is their own and ending every group where it is shared (`selected_draw_ends`, `own_condition_at_horizon`, `shared_condition_at_horizon`).
+* `Becoming.WhatLasts` (L2, through `Becoming.SelectionHorizon`): in a finite list closed under feeding whose members each take from a required, balanced condition for more steps than its starting stock, every member is fed from an internal loop (`lasting_composition_fed_from_a_loop`); where no member gives back to its consumed condition during its stretch, each is reached from a loop of at least two distinct members (`lasting_composition_plural_loop`, `distinct_feeding_loop_has_two_members`); on a balanced flow where only active formations give and activity needs support, from the start of a certified drain the ending stock plus the number of consecutive steps of positive uptake is at most the stock at the start of that stretch (`DrawGate.DrainedBy.stock_bound`).
 * `Becoming.RootForms` (L1): rows stated on the grammar under named hypotheses. A root form's
   statement names only grammar terms and its own hypotheses, each a definition naming no model and
   no amount, and each shown needed by a countermodel over one point with its fit; a recovery at the
