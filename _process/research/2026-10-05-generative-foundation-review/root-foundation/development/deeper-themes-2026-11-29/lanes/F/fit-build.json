@@ -1,0 +1,65 @@
+{
+  "tree": "/Users/ren/theories/tmp/deeper-themes-2026-11-29/F/fit",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/fit-a094d1502a770994",
+  "modules": 55,
+  "ran": [
+    "BecomingFixedShareReadingAxiomAudit"
+  ],
+  "reused": 64,
+  "unclean": [],
+  "audits": {
+    "Becoming.CensusFirewall": {
+      "theorems": 4,
+      "declarations": 4,
+      "with_axioms": {}
+    },
+    "Becoming.CensusReadingFit": {
+      "theorems": 3,
+      "declarations": 4,
+      "with_axioms": {}
+    },
+    "Becoming.EarlierReadingFit": {
+      "theorems": 1,
+      "declarations": 3,
+      "with_axioms": {}
+    },
+    "Becoming.FadingReading": {
+      "theorems": 1,
+      "declarations": 1,
+      "with_axioms": {}
+    },
+    "Becoming.FixedShareReading": {
+      "theorems": 5,
+      "declarations": 6,
+      "with_axioms": {}
+    },
+    "Becoming.ReadingLag": {
+      "theorems": 2,
+      "declarations": 2,
+      "with_axioms": {}
+    },
+    "Becoming.TrackingCertificateFit": {
+      "theorems": 1,
+      "declarations": 1,
+      "with_axioms": {}
+    },
+    "Becoming.TriangleFit": {
+      "theorems": 1,
+      "declarations": 1,
+      "with_axioms": {}
+    },
+    "Becoming.WholeMeanFit": {
+      "theorems": 1,
+      "declarations": 1,
+      "with_axioms": {}
+    },
+    "Becoming.WithheldReading": {
+      "theorems": 1,
+      "declarations": 1,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "BecomingFixedShareReadingAxiomAudit": 0.733
+  }
+}

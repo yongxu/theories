@@ -1,0 +1,78 @@
+import Becoming.GuardHorizon
+import Becoming.Situations
+import Becoming.SelectionGap
+import Becoming.AssurancePlans
+
+/-! Scratch substitutions into the forward, choice-free half of the reading criterion.
+Each example keeps the stock statement, including its universe parameters. -/
+
+namespace Becoming.ReadingFit
+
+universe u v w
+
+/- Recognition of `Situations.move_underdetermines` (1 → 9 proof lines). At two distinct
+positive-weight targets, a proposed prediction cannot equal both. The constant reading
+encodes the equality contradiction that the stock proof obtains by transitivity. -/
+example {S : Type u} {A : Type v} (weight : S → A → S → Nat)
+    {s m m' : S} {a : A} (ne : m ≠ m') (pos : 0 < weight s a m) (pos' : 0 < weight s a m') :
+    (Situations.finerLaw weight).step s (a, m, 0) m ∧
+      (Situations.finerLaw weight).step s (a, m', 0) m' ∧
+      ∀ next : S → A → S, ¬ (next s a = m ∧ next s a = m') := by
+  refine ⟨⟨rfl, pos⟩, ⟨rfl, pos'⟩, ?_⟩
+  intro next ⟨first, second⟩
+  let target : Bool → S := fun | false => m | true => m'
+  let good (b : Bool) (p : Prop) := p ↔ target b = m
+  have predicts : ∀ b, next s a = target b := fun | false => first | true => second
+  obtain ⟨_, fits⟩ := GuardHorizon.fiber_of_uniform (fun _ : Bool => ()) good
+    ⟨fun _ => next s a = m, fun b =>
+      ⟨fun e => (predicts b).symm.trans e, fun e => (predicts b).trans e⟩⟩ ()
+  exact ne (((fits true rfl).mp ((fits false rfl).mpr rfl)).symm)
+
+section Gap
+
+variable {F C : Type} {law : ExchangeLaw F C} {L L' : Flow F C} {W W' : Web F C}
+  {obs : F → C → Prop} {part : F → Bool} {f : F} {select : (Nat → C → Nat) → Prop}
+
+/- Recognition of `Flow.act_unselected` (8 → 15 proof lines). The dynamic coupling proof
+puts both histories in one fibre. Applying the supplied selector to this agreement already
+gives the conclusion. The constant reading below encodes that final implication. -/
+example (through : law.Through W obs part)
+    (follows : L.Follows law part W.level) (follows' : L'.Follows law part W'.level)
+    (balances : L.Balances W) (balances' : L'.Balances W')
+    (present : ∀ t, L.present t = L'.present t) (start : ∀ c, W.level 0 c = W'.level 0 c)
+    (acts : L.ActsAlikeWithin L' W W' obs part f)
+    {g : F} (within : WithinClosure (L.CoupledFromEither W L' obs) f g) {t : Nat}
+    (selects : W.SelectsThrough obs g t select) : select W.level ↔ select W'.level := by
+  have same : W.AlikeThroughUpTo obs g W.level W'.level t := fun k _ =>
+    Flow.alike_within_coupling
+      (fun n _ c _ _ => balances.on [c] n) (fun n _ c _ _ => balances'.on [c] n) present
+      (fun _ _ c _ => start c)
+      (fun h member n alike j c inside couples =>
+        match eq : part h with
+        | false => (through.responds follows follows') h eq n alike c
+        | true => acts h eq member n alike j c inside couples)
+      k g within
+  let Fibre := {l : Nat → C → Nat // W.AlikeThroughUpTo obs g W.level l t}
+  let good (l : Fibre) (p : Prop) := p ↔ select l.val
+  obtain ⟨_, fits⟩ := GuardHorizon.fiber_of_uniform (fun _ : Fibre => ()) good
+    ⟨fun _ => select W.level, fun l => selects _ _ l.property⟩ ()
+  exact (fits ⟨W.level, fun k _ => Web.AlikeThrough.refl k⟩ rfl).symm.trans
+    (fits ⟨W'.level, same⟩ rfl)
+
+end Gap
+
+open Generative.InquirySufficiency Assurance
+open AssurancePlans.Routes
+
+/- Proof fit for `AssurancePlans.Routes.common_coarsening_inadequate` (5 → 4 proof lines).
+A reading that factors through both binary readings has one fibre containing every mode.
+The fibre criterion supplies a common act, which `no_common` excludes. -/
+example {O : Type w} (q : Mode → O) (fromLeft fromRight : Bool → O)
+    (left : ∀ m, q m = fromLeft (leftReading m)) (right : ∀ m, q m = fromRight (rightReading m))
+    (respond : O → Fin 3) : ¬ Adequate q respond := by
+  intro adequate
+  obtain ⟨a, fits⟩ := GuardHorizon.fiber_of_uniform (fun m => respond (q m))
+    (fun m a => Completes process free Reached (m, false) [a]) ⟨id, adequate⟩ (respond (q zero))
+  exact no_common ⟨a, fun m => fits m (congrArg respond (common_coarsening_constant q _ _ left right m))⟩
+
+end Becoming.ReadingFit
