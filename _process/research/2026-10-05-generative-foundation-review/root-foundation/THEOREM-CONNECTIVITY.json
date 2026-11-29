@@ -243,10 +243,6 @@
    97,
    97
   ],
-  "Becoming.ConditionalWeights": [
-   93,
-   93
-  ],
   "Becoming.RoomNet": [
    88,
    94
@@ -254,6 +250,10 @@
   "Becoming.Weightings": [
    87,
    387
+  ],
+  "Becoming.ConditionalWeights": [
+   79,
+   93
   ],
   "Becoming.GrammarCandidates": [
    73,
@@ -387,6 +387,14 @@
    32,
    32
   ],
+  "Becoming.SurvivingDraws": [
+   29,
+   31
+  ],
+  "Becoming.VotedElimination": [
+   29,
+   29
+  ],
   "Becoming.Training": [
    27,
    59
@@ -430,6 +438,10 @@
   "Becoming.EndogenousHeadroomDP": [
    24,
    24
+  ],
+  "Becoming.FreeMass": [
+   23,
+   23
   ],
   "Becoming.RootForms": [
    23,
@@ -610,6 +622,10 @@
   "Becoming.GuardHorizon": [
    11,
    62
+  ],
+  "Becoming.UnseenOnAverage": [
+   10,
+   16
   ],
   "Becoming.SelectionTerm": [
    10,
@@ -1446,7 +1462,7 @@
   "proof through a base family": 9,
   "used by a theorem on the base": 30,
   "instance on the base recorded": 1,
-  "apart: own vocabulary": 45
+  "apart: own vocabulary": 48
  },
  "records_resting_only_on_apart_theorems": [
   {
@@ -1486,6 +1502,13 @@
    ]
   },
   {
+   "id": "batch-and-online-shattering",
+   "modules": [
+    "Becoming.FreeMass",
+    "Becoming.VotedElimination"
+   ]
+  },
+  {
    "id": "candidate-theorems-of-the-corpus",
    "modules": [
     "Becoming.GrammarCandidates"
@@ -1507,12 +1530,6 @@
    "id": "conditional-laws-of-the-corpus",
    "modules": [
     "Becoming.GrammarConditionals"
-   ]
-  },
-  {
-   "id": "conditioning-by-restriction",
-   "modules": [
-    "Becoming.ConditionalWeights"
    ]
   },
   {
@@ -1576,6 +1593,12 @@
    ]
   },
   {
+   "id": "private-draws-and-diagonal-regret",
+   "modules": [
+    "Becoming.VotedElimination"
+   ]
+  },
+  {
    "id": "proposition-identity",
    "modules": [
     "Becoming.PropositionIdentity"
@@ -1603,6 +1626,19 @@
    "id": "shaping-selected-among-groups",
    "modules": [
     "Becoming.RuleShaping"
+   ]
+  },
+  {
+   "id": "support-and-posterior-concentration",
+   "modules": [
+    "Becoming.SeekingOffSupport"
+   ]
+  },
+  {
+   "id": "survival-under-independent-draws",
+   "modules": [
+    "Becoming.SurvivingDraws",
+    "Becoming.VotedElimination"
    ]
   },
   {
@@ -5374,6 +5410,125 @@
   "Becoming.Exit.not_invariant": "statement on Process/Frame/Run/Trace",
   "Becoming.Exit.locked_in": "statement on Process/Frame/Run/Trace",
   "Becoming.Exit.leaving_takes": "statement on Process/Frame/Run/Trace",
+  "Becoming.SurvivingDraws.draw_unit": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.unit_steps": "used by a theorem on the base",
+  "Becoming.SurvivingDraws.whole_draws": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.drawWeight_restrict": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.mass_all": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.sum_congr": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.sum_add": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.sum_scale": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.sum_swap": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.sum_indicator": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.draw_sum_succ": "used by a theorem on the base",
+  "Becoming.SurvivingDraws.draw_support": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.mass_any_le": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.eighth_tail": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.some_entry_ge": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.bad_survives_le": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.single_survives": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.record_agrees": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.output_exists": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.output_can_abstain": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.bad_fit_survives": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.output_bad_survives": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.output_bad_le": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.sample_certificate": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.draws_map": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.draw_mass_succ": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.mass_dirac_at": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.copied_event": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.copied_does_not_decay": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.copied_keeps_law": "apart: own vocabulary",
+  "Becoming.SurvivingDraws.two_draw_comparison": "apart: own vocabulary",
+  "Becoming.UnseenOnAverage.paired_misses": "used by a theorem on the base",
+  "Becoming.UnseenOnAverage.draws_bool_eq_courses": "statement on Process/Frame/Run/Trace",
+  "Becoming.UnseenOnAverage.next_value": "statement on Process/Frame/Run/Trace",
+  "Becoming.UnseenOnAverage.whole_completions": "used by a theorem on the base",
+  "Becoming.UnseenOnAverage.fair_half": "used by a theorem on the base",
+  "Becoming.UnseenOnAverage.fair_course": "statement on Process/Frame/Run/Trace",
+  "Becoming.UnseenOnAverage.lighter_le_opposite": "apart: own vocabulary",
+  "Becoming.UnseenOnAverage.opposite_eq_min_iff": "apart: own vocabulary",
+  "Becoming.UnseenOnAverage.lighter_le": "apart: own vocabulary",
+  "Becoming.UnseenOnAverage.lighter_eq_iff_majority": "apart: own vocabulary",
+  "Becoming.UnseenOnAverage.majority_attains": "apart: own vocabulary",
+  "Becoming.UnseenOnAverage.independent_coins": "apart: own vocabulary",
+  "Becoming.UnseenOnAverage.silence": "apart: own vocabulary",
+  "Becoming.UnseenOnAverage.three_to_one": "apart: own vocabulary",
+  "Becoming.UnseenOnAverage.silence_below_floor": "apart: own vocabulary",
+  "Becoming.UnseenOnAverage.copied_below_floor": "apart: own vocabulary",
+  "Becoming.FreeMass.free_iff_undetermined": "apart: own vocabulary",
+  "Becoming.FreeMass.errs_only_where_free": "apart: own vocabulary",
+  "Becoming.FreeMass.free_all_wrong": "apart: own vocabulary",
+  "Becoming.FreeMass.separate_twins": "apart: own vocabulary",
+  "Becoming.FreeMass.fit_error_le_free": "apart: own vocabulary",
+  "Becoming.FreeMass.free_twin_error_eq": "apart: own vocabulary",
+  "Becoming.FreeMass.expected_free_mass": "apart: own vocabulary",
+  "Becoming.FreeMass.worst_fit_expected": "apart: own vocabulary",
+  "Becoming.FreeMass.marked_draws": "apart: own vocabulary",
+  "Becoming.FreeMass.good_turing": "apart: own vocabulary",
+  "Becoming.FreeMass.good_turing_closed": "apart: own vocabulary",
+  "Becoming.FreeMass.singleton_grouped": "apart: own vocabulary",
+  "Becoming.FreeMass.grouped_example": "apart: own vocabulary",
+  "Becoming.FreeMass.tables_cons": "apart: own vocabulary",
+  "Becoming.FreeMass.tables_length": "apart: own vocabulary",
+  "Becoming.FreeMass.unread_bit": "apart: own vocabulary",
+  "Becoming.FreeMass.record_half": "apart: own vocabulary",
+  "Becoming.FreeMass.fair_unread_error": "apart: own vocabulary",
+  "Becoming.FreeMass.shared_label_example": "apart: own vocabulary",
+  "Becoming.FreeMass.free_plus_length": "apart: own vocabulary",
+  "Becoming.FreeMass.trials_weight": "apart: own vocabulary",
+  "Becoming.FreeMass.hard_table": "apart: own vocabulary",
+  "Becoming.FreeMass.shattering_wall": "apart: own vocabulary",
+  "Becoming.SeekingOffSupport.seek_passive": "apart: own vocabulary",
+  "Becoming.SeekingOffSupport.record_mass_pos": "apart: own vocabulary",
+  "Becoming.SeekingOffSupport.posterior_part_pos": "apart: own vocabulary",
+  "Becoming.SeekingOffSupport.posterior_refutes": "apart: own vocabulary",
+  "Becoming.SeekingOffSupport.tied_on_support": "apart: own vocabulary",
+  "Becoming.SeekingOffSupport.seek_on_support": "apart: own vocabulary",
+  "Becoming.SeekingOffSupport.prior_order_on_support": "apart: own vocabulary",
+  "Becoming.SeekingOffSupport.seek_weight_factor": "apart: own vocabulary",
+  "Becoming.SeekingOffSupport.seek_pos_iff_fits": "apart: own vocabulary",
+  "Becoming.SeekingOffSupport.posterior_pos_iff_learn": "apart: own vocabulary",
+  "Becoming.SeekingOffSupport.seek_refutes": "apart: own vocabulary",
+  "Becoming.SeekingOffSupport.one_step_separates": "apart: own vocabulary",
+  "Becoming.SeekingOffSupport.posterior_of_separating_step": "apart: own vocabulary",
+  "Becoming.SeekingOffSupport.wrong_prior_refuted": "apart: own vocabulary",
+  "Becoming.SeekingOffSupport.off_support_twin": "apart: prelude-only statement",
+  "Becoming.SeekingOffSupport.shift_terms": "apart: own vocabulary",
+  "Becoming.SeekingOffSupport.shift_mass_le": "apart: own vocabulary",
+  "Becoming.SeekingOffSupport.shift_mass_eq": "apart: own vocabulary",
+  "Becoming.SeekingOffSupport.shift_share_le": "apart: own vocabulary",
+  "Becoming.SeekingOffSupport.twin_attains_off_support": "apart: own vocabulary",
+  "Becoming.VotedElimination.weight_cons": "apart: own vocabulary",
+  "Becoming.VotedElimination.ruleWeight_snoc": "apart: own vocabulary",
+  "Becoming.VotedElimination.split_weight": "apart: own vocabulary",
+  "Becoming.VotedElimination.ballots_sum": "apart: own vocabulary",
+  "Becoming.VotedElimination.minority_of_miss": "apart: own vocabulary",
+  "Becoming.VotedElimination.twice_updated_le": "apart: prelude-only statement",
+  "Becoming.VotedElimination.round_bound": "apart: own vocabulary",
+  "Becoming.VotedElimination.weighted_total_bound": "apart: own vocabulary",
+  "Becoming.VotedElimination.weighted_expert_bound": "apart: own vocabulary",
+  "Becoming.VotedElimination.reversed_multipliers": "apart: own vocabulary",
+  "Becoming.VotedElimination.survivor_total": "apart: own vocabulary",
+  "Becoming.VotedElimination.survivor_count": "apart: own vocabulary",
+  "Becoming.VotedElimination.survivors_first_moment": "apart: own vocabulary",
+  "Becoming.VotedElimination.survivor_votes": "apart: own vocabulary",
+  "Becoming.VotedElimination.halving": "apart: own vocabulary",
+  "Becoming.VotedElimination.realizable_halving": "apart: own vocabulary",
+  "Becoming.VotedElimination.fits_coordinates": "apart: own vocabulary",
+  "Becoming.VotedElimination.opposed_coordinates": "apart: own vocabulary",
+  "Becoming.VotedElimination.cube_tight": "apart: own vocabulary",
+  "Becoming.VotedElimination.range_eq_steps": "apart: own vocabulary",
+  "Becoming.VotedElimination.cube_shatters": "apart: own vocabulary",
+  "Becoming.VotedElimination.cube_shattering_wall": "apart: own vocabulary",
+  "Becoming.VotedElimination.exhausted_after_two": "apart: own vocabulary",
+  "Becoming.VotedElimination.constants_partition": "apart: own vocabulary",
+  "Becoming.VotedElimination.two_constant_wall": "apart: own vocabulary",
+  "Becoming.VotedElimination.voteMarks_snoc": "apart: own vocabulary",
+  "Becoming.VotedElimination.prefix_voteMisses": "apart: own vocabulary",
+  "Becoming.VotedElimination.learn_snoc": "apart: own vocabulary",
+  "Becoming.VotedElimination.halving_diagonal_wall": "apart: own vocabulary",
   "Becoming.ceasing_step": "used by a theorem on the base",
   "Becoming.Web.consumingIn_kept_iff": "statement on World/Flow/Web",
   "Becoming.Web.consuming_survives_iff": "statement on World/Flow/Web",
@@ -17665,22 +17820,22 @@
   "Becoming.ConditionalWeights.entry_swap": "apart: prelude-only statement",
   "Becoming.ConditionalWeights.entry_split": "apart: prelude-only statement",
   "Becoming.ConditionalWeights.entry_test_le": "apart: prelude-only statement",
-  "Becoming.ConditionalWeights.entry_mul_left": "apart: prelude-only statement",
+  "Becoming.ConditionalWeights.entry_mul_left": "used by a theorem on the base",
   "Becoming.ConditionalWeights.entry_and_true": "apart: prelude-only statement",
   "Becoming.ConditionalWeights.entry_and_comm": "apart: prelude-only statement",
   "Becoming.ConditionalWeights.entry_restrict_le": "apart: prelude-only statement",
-  "Becoming.ConditionalWeights.mass_eq_sum": "apart: own vocabulary",
-  "Becoming.ConditionalWeights.mass_congr_mem": "apart: own vocabulary",
-  "Becoming.ConditionalWeights.mass_congr": "apart: own vocabulary",
+  "Becoming.ConditionalWeights.mass_eq_sum": "used by a theorem on the base",
+  "Becoming.ConditionalWeights.mass_congr_mem": "used by a theorem on the base",
+  "Becoming.ConditionalWeights.mass_congr": "used by a theorem on the base",
   "Becoming.ConditionalWeights.mass_le_of_entries": "apart: own vocabulary",
-  "Becoming.ConditionalWeights.mass_none": "apart: own vocabulary",
-  "Becoming.ConditionalWeights.mass_append": "apart: own vocabulary",
-  "Becoming.ConditionalWeights.mass_map": "apart: own vocabulary",
-  "Becoming.ConditionalWeights.mass_joinMap": "apart: own vocabulary",
-  "Becoming.ConditionalWeights.mass_mul_left": "apart: own vocabulary",
+  "Becoming.ConditionalWeights.mass_none": "used by a theorem on the base",
+  "Becoming.ConditionalWeights.mass_append": "used by a theorem on the base",
+  "Becoming.ConditionalWeights.mass_map": "used by a theorem on the base",
+  "Becoming.ConditionalWeights.mass_joinMap": "used by a theorem on the base",
+  "Becoming.ConditionalWeights.mass_mul_left": "used by a theorem on the base",
   "Becoming.ConditionalWeights.mass_mul_right": "apart: own vocabulary",
   "Becoming.ConditionalWeights.whole_of_entries": "apart: own vocabulary",
-  "Becoming.ConditionalWeights.mass_eq_total": "apart: own vocabulary",
+  "Becoming.ConditionalWeights.mass_eq_total": "used by a theorem on the base",
   "Becoming.ConditionalWeights.mass_and_comm": "apart: own vocabulary",
   "Becoming.ConditionalWeights.mass_and_true": "apart: own vocabulary",
   "Becoming.ConditionalWeights.mass_restrict": "apart: own vocabulary",
@@ -17700,16 +17855,16 @@
   "Becoming.ConditionalWeights.share_within": "apart: own vocabulary",
   "Becoming.ConditionalWeights.share_zero_whole": "apart: own vocabulary",
   "Becoming.ConditionalWeights.restrict_two_ways": "apart: own vocabulary",
-  "Becoming.ConditionalWeights.mass_scaled_event": "apart: own vocabulary",
-  "Becoming.ConditionalWeights.mass_pairs": "apart: own vocabulary",
+  "Becoming.ConditionalWeights.mass_scaled_event": "used by a theorem on the base",
+  "Becoming.ConditionalWeights.mass_pairs": "used by a theorem on the base",
   "Becoming.ConditionalWeights.mass_product": "apart: own vocabulary",
   "Becoming.ConditionalWeights.share_product": "apart: own vocabulary",
   "Becoming.ConditionalWeights.share_product_le": "apart: own vocabulary",
   "Becoming.ConditionalWeights.share_product_le_right": "apart: own vocabulary",
   "Becoming.ConditionalWeights.mass_first": "apart: own vocabulary",
   "Becoming.ConditionalWeights.restrict_independent": "apart: own vocabulary",
-  "Becoming.ConditionalWeights.mass_pairWeight": "apart: own vocabulary",
-  "Becoming.ConditionalWeights.evidence": "apart: own vocabulary",
+  "Becoming.ConditionalWeights.mass_pairWeight": "used by a theorem on the base",
+  "Becoming.ConditionalWeights.evidence": "used by a theorem on the base",
   "Becoming.ConditionalWeights.posterior_le_iff": "apart: own vocabulary",
   "Becoming.ConditionalWeights.mass_absent": "apart: own vocabulary",
   "Becoming.ConditionalWeights.mass_single": "apart: own vocabulary",

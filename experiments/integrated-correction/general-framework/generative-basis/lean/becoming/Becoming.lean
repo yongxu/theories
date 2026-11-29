@@ -384,6 +384,11 @@ import Becoming.Bundles
 import Becoming.ActivationCapacity
 import Becoming.Narrowing
 import Becoming.NarrowingRuns
+import Becoming.SurvivingDraws
+import Becoming.UnseenOnAverage
+import Becoming.FreeMass
+import Becoming.SeekingOffSupport
+import Becoming.VotedElimination
 import Becoming.ReadingLoop
 import Becoming.RevisionPlans
 import Becoming.HeldForReading
@@ -3362,6 +3367,11 @@ tagged instance or application.
   and, where it holds a rule, its greatest safe answer, the only one; along every run observing
   a candidate rule the answer from the record is the greatest safe answer and asserts the
   observed rule's values; re-encoding transports what the belief settles.
+* `Becoming.SurvivingDraws` (L1): One fitting rule survives independent draws with its agreement share raised to the sample size. Copying one draw preserves each marginal and removes the decay.
+* `Becoming.UnseenOnAverage` (L1): Product weights on a context and an unread fair bit give every total guess half the mass in misses, including guesses with independent private coins.
+* `Becoming.FreeMass` (L1): On each record the full Boolean lumped class attains the unread mass as fitting error. Its mean after m draws equals the expected singleton count in m+1 draws divided by m+1.
+* `Becoming.SeekingOffSupport` (L1): For adaptive questions answered only on the source support, positive likelihood on a possible record is equivalent to fitting every label.
+* `Becoming.VotedElimination` (L1): A realizable majority vote leaves at most half the surviving class at each mistake. The Boolean cube attains the bound and gives a batch lower bound on the same class.
 * `Becoming.ReadingLoop` (L1): the reading loop, sensing, predicting, choosing, acting and revising as
   one blanketed law. A region kept along every reach is closed (`ReadingLoop.kept_iff_closed`); with a
   reading its update keeps, a policy keeps a task and goes on exactly where each state's act is good and

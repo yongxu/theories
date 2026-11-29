@@ -78,12 +78,13 @@
         "SurvivalDistinguishability",
         "QuantitativeTransfer",
         "InterfaceBits",
-        "MovingFeatureCone"
+        "MovingFeatureCone",
+        "ProbabilisticLearning"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
       "freeze_policy": "additive-extension",
-      "description": "Core continuous, probabilistic, Krylov, transfer, and spectral extensions of the theory over Mathlib.",
+      "description": "Continuous, probabilistic, Krylov, transfer, spectral and learning extensions over Mathlib. ProbabilisticLearning has four submodules, each with a receipt, and an aggregate root.",
       "modules": [
         "AlignmentReals",
         "RegimeReals",
@@ -93,7 +94,11 @@
         "SurvivalDistinguishability",
         "QuantitativeTransfer",
         "InterfaceBits",
-        "MovingFeatureCone"
+        "MovingFeatureCone",
+        "ProbabilisticLearning.Agnostic",
+        "ProbabilisticLearning.UpdatesKeepFree",
+        "ProbabilisticLearning.Hedge",
+        "ProbabilisticLearning.PosteriorConcentration"
       ]
     },
     "L3-operator": {

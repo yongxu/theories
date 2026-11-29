@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "id": "batch-and-online-shattering",
+  "title": {
+    "en": "A shattered set bounds batch risk below; the cube makes halving tight"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F11",
+  "reviewed_at_utc": "2026-11-29T17:46:00+00:00",
+  "statement": {
+    "en": "For m > 0, shattering 2m distinct points gives every learner a target of mean risk at least ¼ under m independent uniform draws and uniform risk on those points. On the Boolean cube a realizable sequence forces the halving vote to make 2m mistakes, attaining its log₂|H| bound."
+  },
+  "laws": [
+    {
+      "en": "For each learner there exists a realizable target with mean risk at least ¼ and risk at least ⅛ on at least 1/7 of the trial weight.",
+      "declarations": [
+        "Becoming.FreeMass.shattering_wall"
+      ]
+    },
+    {
+      "en": "The k-dimensional Boolean cube realizes every labelling of its k coordinates. An explicit realizable record forces k majority-vote mistakes. Taking k = 2m gives both bounds on one class.",
+      "declarations": [
+        "Becoming.VotedElimination.cube_shatters",
+        "Becoming.VotedElimination.cube_tight",
+        "Becoming.VotedElimination.cube_shattering_wall",
+        "Becoming.VotedElimination.realizable_halving"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "For normalized batch risk, m > 0, 2m distinct shattered points, m independent uniform draws and private coins of positive total weight independent of the target and sample. The learner returns a total Boolean prediction."
+    },
+    {
+      "en": "The online witness concerns the majority vote with one initial vote per cube rule, eliminating rules on a miss and breaking ties toward true."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "The online sequence targets the specified majority vote, and the batch target may depend on the learner.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/VotedElimination.lean",
+      "detail": {
+        "en": "Opposing the vote on each fresh coordinate produces k mistakes while a cube rule fits the entire sequence. (Becoming.VotedElimination.cube_tight)"
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/VotedElimination.lean",
+      "detail": {
+        "en": "With only the two constants, the vote’s first two diagonal labels eliminate both rules. The realizable bound then fails. (Becoming.VotedElimination.exhausted_after_two)"
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The bound verification receipts record the compiled signatures, source hashes and axiom dependencies for the cited modules."
+  },
+  "next_delta": {
+    "en": "Connect the lower bound to an upper bound in terms of VC dimension."
+  },
+  "correspondence": {
+    "en": "The batch constants follow Shalev-Shwartz and Ben-David (2014, Theorem 5.1), in the lineage of Ehrenfeucht, Haussler, Kearns and Valiant (1989). Littlestone (1988) gives the online halving argument."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeMass.lean",
+  "aliases": [
+    "Becoming.FreeMass.shattering_wall"
+  ],
+  "dependencies": [
+    {
+      "id": "unread-mass-and-singletons",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The shattering proof averages the fixed-record fair-label miss identity over uniform draws on the shattered points."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "private-draws-and-diagonal-regret",
+      "detail": {
+        "en": "The diagonal regret bound concerns hard predictions without realizability."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeMass.lean",
+      "role": "proof",
+      "sha256": "c3cd9a8fa4c8c353d9d5f695157ef236999cd888546e2ec132bcf7441fcafbe9",
+      "declarations": [
+        "Becoming.FreeMass.shattering_wall"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/VotedElimination.lean",
+      "role": "proof",
+      "sha256": "dc22ad43775d379dba91131af3073a2230973099dc7d31b4af8ef838269ab981",
+      "declarations": [
+        "Becoming.VotedElimination.cube_shatters",
+        "Becoming.VotedElimination.cube_tight",
+        "Becoming.VotedElimination.cube_shattering_wall",
+        "Becoming.VotedElimination.realizable_halving",
+        "Becoming.VotedElimination.exhausted_after_two"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "09297f7db5088e0ff5d9c46fd691393e7f269d1d3a3bb2232957c3a15090a8a5"
+    },
+    {
+      "path": "theories/becoming/chapters/03-KNOWING.md",
+      "role": "statement",
+      "sha256": "af5f926e325a79e47f1a47b6b37358feba4cae67e2a3e88149355416410923dc"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeMass.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.FreeMass",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/VotedElimination.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.VotedElimination",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "29 November 2026. Row PL registered the reviewed proofs and their home in chapter 3."
+    },
+    {
+      "en": "29 November 2026 (UTC). Restricted the online tightness statement to the halving vote on the cube and specified the uniform batch risk."
+    }
+  ]
+}

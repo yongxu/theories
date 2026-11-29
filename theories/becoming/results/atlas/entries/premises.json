@@ -36775,5 +36775,81 @@
     "seeded_from": [
       "Lean"
     ]
+  },
+  {
+    "id": "seeking-positive-course",
+    "name": {
+      "en": "Positive question weight along the course"
+    },
+    "statement": {
+      "en": "Each recorded question has positive source weight and positive policy weight given the preceding questions and answers."
+    },
+    "kind": "hypothesis of a law",
+    "lean": [
+      "Becoming.SeekingOffSupport.questionWeight"
+    ],
+    "holds_in": [],
+    "fails_in": [],
+    "home": "theories/becoming/chapters/03-KNOWING.md#r-support-and-posterior-concentration",
+    "seeded_from": [
+      "Lean"
+    ]
+  },
+  {
+    "id": "seeking-support-agreement",
+    "name": {
+      "en": "Agreement on supported questions"
+    },
+    "statement": {
+      "en": "The two rules agree at every question with positive source weight."
+    },
+    "kind": "hypothesis of a law",
+    "lean": [
+      "Becoming.SeekingOffSupport.tied_on_support"
+    ],
+    "holds_in": [],
+    "fails_in": [],
+    "home": "theories/becoming/chapters/03-KNOWING.md#r-support-and-posterior-concentration",
+    "seeded_from": [
+      "Lean"
+    ]
+  },
+  {
+    "id": "seeking-listed-prior-course",
+    "name": {
+      "en": "Listed course and positive-prior candidate"
+    },
+    "statement": {
+      "en": "The course belongs to the course list, and the candidate belongs to the candidate list with strictly positive prior weight."
+    },
+    "kind": "hypothesis of a law",
+    "lean": [
+      "Becoming.SeekingOffSupport.posterior_pos_iff_learn"
+    ],
+    "holds_in": [],
+    "fails_in": [],
+    "home": "theories/becoming/chapters/03-KNOWING.md#r-support-and-posterior-concentration",
+    "seeded_from": [
+      "Lean"
+    ]
+  },
+  {
+    "id": "voting-listed-fit",
+    "name": {
+      "en": "A listed rule fits the course"
+    },
+    "statement": {
+      "en": "One rule in the voters’ initial list agrees with every recorded answer."
+    },
+    "kind": "hypothesis of a law",
+    "lean": [
+      "Becoming.Narrowing.Fits"
+    ],
+    "holds_in": [],
+    "fails_in": [],
+    "home": "theories/becoming/chapters/03-KNOWING.md#r-batch-and-online-shattering",
+    "seeded_from": [
+      "Lean"
+    ]
   }
 ]

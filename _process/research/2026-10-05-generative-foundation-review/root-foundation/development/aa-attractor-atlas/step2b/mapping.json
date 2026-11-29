@@ -10973,5 +10973,123 @@
       }
     ],
     "takes_unbound": {}
+  },
+  "Becoming.SeekingOffSupport.seek_pos_iff_fits": {
+    "family": "D",
+    "source": "lister",
+    "binders": [
+      {
+        "position": 10,
+        "name": "available",
+        "type": "0 < Becoming.SeekingOffSupport.questionWeight choose w c",
+        "premises": [
+          "seeking-positive-course"
+        ]
+      }
+    ],
+    "takes_unbound": {
+      "k3-decided": "data"
+    }
+  },
+  "Becoming.SeekingOffSupport.seek_on_support": {
+    "family": "D",
+    "source": "lister",
+    "binders": [
+      {
+        "position": 10,
+        "name": "agree",
+        "type": "∀ (x : X), 0 < w x → rule i x = rule j x",
+        "premises": [
+          "seeking-support-agreement"
+        ]
+      }
+    ],
+    "takes_unbound": {
+      "k3-decided": "data"
+    }
+  },
+  "Becoming.SeekingOffSupport.posterior_pos_iff_learn": {
+    "family": "D",
+    "source": "lister",
+    "binders": [
+      {
+        "position": 10,
+        "name": "distinct",
+        "type": "Becoming.Distinct hs",
+        "premises": [
+          "card-listed"
+        ]
+      },
+      {
+        "position": 12,
+        "name": "mem",
+        "type": "h ∈ hs",
+        "premises": [
+          "seeking-listed-prior-course"
+        ]
+      },
+      {
+        "position": 13,
+        "name": "priorPos",
+        "type": "0 < prior h",
+        "premises": [
+          "seeking-listed-prior-course"
+        ]
+      },
+      {
+        "position": 16,
+        "name": "listed",
+        "type": "c ∈ courses",
+        "premises": [
+          "seeking-listed-prior-course"
+        ]
+      },
+      {
+        "position": 17,
+        "name": "available",
+        "type": "0 < Becoming.SeekingOffSupport.questionWeight choose w c",
+        "premises": [
+          "seeking-positive-course"
+        ]
+      }
+    ],
+    "takes_unbound": {
+      "k3-decided": "data"
+    }
+  },
+  "Becoming.VotedElimination.realizable_halving": {
+    "family": "D",
+    "source": "lister",
+    "binders": [
+      {
+        "position": 5,
+        "name": "listed",
+        "type": "h ∈ H",
+        "premises": [
+          "voting-listed-fit"
+        ]
+      },
+      {
+        "position": 6,
+        "name": "fits",
+        "type": "Becoming.Narrowing.Fits h e",
+        "premises": [
+          "voting-listed-fit"
+        ]
+      }
+    ],
+    "takes_unbound": {}
+  },
+  "Becoming.VotedElimination.cube_tight": {
+    "family": "D",
+    "source": "lister",
+    "binders": [],
+    "takes_unbound": {}
+  },
+  "Becoming.VotedElimination.two_constant_wall": {
+    "family": "D",
+    "source": "lister",
+    "binders": [],
+    "takes_unbound": {}
   }
 }

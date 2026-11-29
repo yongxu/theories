@@ -6,6 +6,7 @@ Where the map is coupled to something actual. Of the 42 active tracked folders h
 
 | Experiment | What it is |
 |---|---|
+| [free-mass-recognition](free-mass-recognition/README.md) | PL-P1 tested the premises of the unread-mass theorems on a tabular learner and a small MLP. Frozen and run 29 November 2026; partly passed. |
 | [integrated-correction](integrated-correction/README.md) | Parent of the Lean spine and its periphery; the selective-handoff pilot |
 | [guarded-alignment-runtime](guarded-alignment-runtime/README.md) | Pure Python 3 stdlib `8`-test exact-rational structural diagnostic grammar + anytime-valid Ville `trajectory_audit.py` + retrospective `audit-llm` (`74` `-O` unit tests, `16` built-in examples including `9` stylised `alignment_proposal` specs) mirroring `DoubleKernel`, `OplaxHistory`, `ObservationalFidelity`, Krylov `SurvivalDistinguishability`, `HandoffOptionEntry`, and `PerformativeRecognition` (24–26 Nov 2026) |
 | [neural-alignment-stress-lab](neural-alignment-stress-lab/README.md) | Local CPU failure-first neural stress lab (`B1`–`B5` + post-hoc `b5_controls.py`, `19` unit tests; [RESULTS.md](neural-alignment-stress-lab/RESULTS.md)) stress-testing guarded alignment protocols against nonlinear MLP/REINFORCE learners and self-rewarding judge pools, preserving `B4` `25–50%` collapses and `B5` `4/11` failed predictions `P8`–`P11` (24–25 Nov 2026) |

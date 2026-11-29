@@ -553,6 +553,10 @@
    "source_sha256": "6a4890e5c985b4e2f20738d82dd829ab643f4c8a14a604ed2133463b0ba3eff5",
    "theorems": 67
   },
+  "Becoming.FreeMass": {
+   "source_sha256": "c3cd9a8fa4c8c353d9d5f695157ef236999cd888546e2ec132bcf7441fcafbe9",
+   "theorems": 23
+  },
   "Becoming.Frequency": {
    "source_sha256": "c35012ea7493797b8054eb7f4fffeca3d3284d64fcd99e11fd46b72f09879816",
    "theorems": 108
@@ -1605,6 +1609,10 @@
    "source_sha256": "6fc877da028ea3d2433a13cd866eaa0a37d13e46eea8c2d35c8f2d428e223eb3",
    "theorems": 13
   },
+  "Becoming.SeekingOffSupport": {
+   "source_sha256": "04ee3c1a90f36ad3d1060864039ba59c0cfb69db6d052b339e762093e7e07ed9",
+   "theorems": 20
+  },
   "Becoming.SeekingRuns": {
    "source_sha256": "44dc108aed56d340c7483502426037c00eb018d7257da02204231b7655badeea",
    "theorems": 6
@@ -1753,6 +1761,10 @@
    "source_sha256": "edb4e30a64dca65321e0d2d88a661d97545cc363428e9a05b730fea7367b6905",
    "theorems": 3
   },
+  "Becoming.SurvivingDraws": {
+   "source_sha256": "54c93d90f6a1df1d05fa352175c99872ec82a56368538e284999571b26315e62",
+   "theorems": 31
+  },
   "Becoming.Tail": {
    "source_sha256": "c3299be85cf01866d2080ce1dfb20511ebefbcd2203c3156d5b40fe31b0403ea",
    "theorems": 49
@@ -1849,6 +1861,10 @@
    "source_sha256": "8c1f7dcfcb9d02442f1d96c81cdc9ac0ecc3c08b5650caadc994f914c3ea5405",
    "theorems": 15
   },
+  "Becoming.UnseenOnAverage": {
+   "source_sha256": "64ef7adba4646c680536f264fb5e65088eeb3fdfd4db1bb246bbf291008aa4e6",
+   "theorems": 16
+  },
   "Becoming.ValuationFrames": {
    "source_sha256": "507baa7d4577e2f44feaac451c7876e5ab8389add58540e4c5e47ea0988331b9",
    "theorems": 26
@@ -1860,6 +1876,10 @@
   "Becoming.Viability": {
    "source_sha256": "f1cdc5aa558aeced700236d159cceb99a1298630f9228bdbc746e25848ea7fe3",
    "theorems": 49
+  },
+  "Becoming.VotedElimination": {
+   "source_sha256": "dc22ad43775d379dba91131af3073a2230973099dc7d31b4af8ef838269ab981",
+   "theorems": 29
   },
   "Becoming.WayOfUnits": {
    "source_sha256": "bbd638c1804155b1352d0d065f602868a0d07c16d119af5abde07d409700470d",

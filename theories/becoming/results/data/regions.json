@@ -3160,6 +3160,36 @@
       "region": "map",
       "base": "frame",
       "note": "observed control: strict inside the control kernel; common response as the whole-carrier case"
+    },
+    "unread-mass-and-singletons": {
+      "region": "knowing",
+      "base": "general",
+      "note": "The mean weight of unread lumps equals the worst fitting error in the full Boolean lumped class and the expected singleton count on one more draw divided by its length."
+    },
+    "survival-under-independent-draws": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "One fitting rule survives independent draws with its agreement share raised to the sample size. Copying one draw preserves each marginal and removes the decay."
+    },
+    "batch-and-online-shattering": {
+      "region": "knowing",
+      "base": "general",
+      "note": "A realizable majority vote halves the surviving class at each mistake. The Boolean cube attains the bound and gives a batch lower bound on the same class."
+    },
+    "private-draws-and-diagonal-regret": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Full-information exponential weights bound mixed and expected private-draw regret against each expert, including on a deterministic predictor’s diagonal."
+    },
+    "support-and-posterior-concentration": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Positive-prior rivals with separating observation laws lose posterior weight in probability at an affinity-power rate under independent draws."
+    },
+    "linear-updates-preserve-orthogonal-scores": {
+      "region": "significance",
+      "base": "periphery",
+      "note": "Feature-span updates preserve orthogonal scores. Shared prediction-based updates retain the initial query gap, with a sharp residual-norm bound."
     }
   },
   "modules": {
@@ -5678,6 +5708,51 @@
       "region": "map",
       "base": "general",
       "note": "the three-pillar alignment spine with LockedReserve as a fourth pillar on the same shared substrate; the shared warning still assumed"
+    },
+    "Becoming.SurvivingDraws": {
+      "region": "knowing",
+      "base": "general",
+      "note": "One fitting rule survives independent draws with its agreement share raised to the sample size. Copying one draw preserves each marginal and removes the decay."
+    },
+    "Becoming.UnseenOnAverage": {
+      "region": "knowing",
+      "base": "general",
+      "note": "Product weights on a context and an unread fair bit give every total guess half the mass in misses, including guesses with independent private coins."
+    },
+    "Becoming.FreeMass": {
+      "region": "knowing",
+      "base": "general",
+      "note": "The mean weight of unread lumps equals the worst fitting error in the full Boolean lumped class and the expected singleton count on one more draw divided by its length."
+    },
+    "Becoming.SeekingOffSupport": {
+      "region": "knowing",
+      "base": "general",
+      "note": "For adaptive questions answered only on the source support, positive likelihood on a possible record is equivalent to fitting every label."
+    },
+    "Becoming.VotedElimination": {
+      "region": "knowing",
+      "base": "general",
+      "note": "A realizable majority vote halves the surviving class at each mistake. The Boolean cube attains the bound and gives a batch lower bound on the same class."
+    },
+    "ProbabilisticLearning.Agnostic": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Finite-class uniform deviation and excess risk of empirical minimizers for independent bounded losses, with a copied-draw counterexample."
+    },
+    "ProbabilisticLearning.UpdatesKeepFree": {
+      "region": "significance",
+      "base": "periphery",
+      "note": "Feature-span updates preserve orthogonal scores. Shared prediction-based updates retain the initial query gap, with a sharp residual-norm bound."
+    },
+    "ProbabilisticLearning.Hedge": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Full-information exponential weights bound mixed and expected private-draw regret against each expert, including on a deterministic predictor’s diagonal."
+    },
+    "ProbabilisticLearning.PosteriorConcentration": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Positive-prior rivals with separating observation laws lose posterior weight in probability at an affinity-power rate under independent draws."
     }
   }
 }

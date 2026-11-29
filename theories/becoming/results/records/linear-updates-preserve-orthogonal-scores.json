@@ -1,0 +1,152 @@
+{
+  "schema_version": 2,
+  "id": "linear-updates-preserve-orthogonal-scores",
+  "title": {
+    "en": "What feature-span updates preserve"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F04",
+  "reviewed_at_utc": "2026-11-29T17:46:00+00:00",
+  "statement": {
+    "en": "Linear-head updates in the training-feature span preserve every orthogonal score. For two heads with shared prediction-based updates and orthogonal initial difference of norm at most B, the largest persistent query gap is B times the norm of its orthogonal residual."
+  },
+  "laws": [
+    {
+      "en": "A trajectory whose increments are feature combinations preserves all orthogonal scores. Scalar-slope updates have this property, as does heavy-ball momentum with initial velocity in the span.",
+      "declarations": [
+        "ProbabilisticLearning.UpdatesKeepFree.trajectory_keeps_orthogonal",
+        "ProbabilisticLearning.UpdatesKeepFree.scalarSlope_keeps_orthogonal",
+        "ProbabilisticLearning.UpdatesKeepFree.heavyBall_keeps_orthogonal"
+      ]
+    },
+    {
+      "en": "Shared prediction-based updates propagate agreement on the training features and the initial query gap. For a span-plus-orthogonal decomposition, one initial difference attains the residual-norm bound at every step.",
+      "declarations": [
+        "ProbabilisticLearning.UpdatesKeepFree.coupled_difference",
+        "ProbabilisticLearning.UpdatesKeepFree.coupled_query_gap",
+        "ProbabilisticLearning.UpdatesKeepFree.query_gap_upper",
+        "ProbabilisticLearning.UpdatesKeepFree.query_gap_attained"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Finite-dimensional real linear heads and fixed features. Every increment lies in their span. For heavy-ball momentum, the initial velocity also lies in that span."
+    },
+    {
+      "en": "The two-run result uses momentum-free updates, shared batches, shared prediction-based coefficients and orthogonal initial difference. For the sharp gap the query splits into a span component and an orthogonal residual, with radius B ≥ 0."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "These preservation results leave convergence to a minimum-norm interpolant and the implicit bias of nonlinear models open.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean",
+      "detail": {
+        "en": "Coordinatewise rescaling can take an increment out of the feature span. (ProbabilisticLearning.UpdatesKeepFree.diagonal_preconditioner_moves_orthogonal)"
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean",
+      "detail": {
+        "en": "Coefficients reading an orthogonal coordinate can separate the two runs’ training predictions. (ProbabilisticLearning.UpdatesKeepFree.state_coefficient_separates_predictions)"
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean",
+      "detail": {
+        "en": "Different batches can break agreement on the training predictions. (ProbabilisticLearning.UpdatesKeepFree.different_batches_separate_predictions)"
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean",
+      "detail": {
+        "en": "An off-span initial velocity can change an orthogonal score. (ProbabilisticLearning.UpdatesKeepFree.initial_velocity_moves_orthogonal)"
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "standard-periphery-axioms",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The bound verification receipts record the compiled signatures, source hashes and axiom dependencies for the cited modules."
+  },
+  "next_delta": {
+    "en": "Characterize the implicit bias of training with changing features."
+  },
+  "correspondence": {
+    "en": "The relation to freedom beyond the training record is a reading of the orthogonal residual."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean",
+  "aliases": [
+    "ProbabilisticLearning.UpdatesKeepFree.trajectory_keeps_orthogonal"
+  ],
+  "dependencies": [],
+  "related": [
+    {
+      "id": "what-training-installs",
+      "detail": {
+        "en": "The training record constrains the scores read by its features."
+      }
+    },
+    {
+      "id": "unread-mass-and-singletons",
+      "detail": {
+        "en": "A nonzero residual is the linear analogue of an unread lump."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean",
+      "role": "proof",
+      "sha256": "b851ffad8035f422a87f55658ba54fe665b1aeb896b9f0d49dfb5cba946ff1b2",
+      "declarations": [
+        "ProbabilisticLearning.UpdatesKeepFree.trajectory_keeps_orthogonal",
+        "ProbabilisticLearning.UpdatesKeepFree.scalarSlope_keeps_orthogonal",
+        "ProbabilisticLearning.UpdatesKeepFree.heavyBall_keeps_orthogonal",
+        "ProbabilisticLearning.UpdatesKeepFree.coupled_difference",
+        "ProbabilisticLearning.UpdatesKeepFree.coupled_query_gap",
+        "ProbabilisticLearning.UpdatesKeepFree.query_gap_upper",
+        "ProbabilisticLearning.UpdatesKeepFree.query_gap_attained",
+        "ProbabilisticLearning.UpdatesKeepFree.diagonal_preconditioner_moves_orthogonal",
+        "ProbabilisticLearning.UpdatesKeepFree.state_coefficient_separates_predictions",
+        "ProbabilisticLearning.UpdatesKeepFree.different_batches_separate_predictions",
+        "ProbabilisticLearning.UpdatesKeepFree.initial_velocity_moves_orthogonal"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/updates-keep-free-verification.json",
+      "role": "receipt",
+      "sha256": "788d9b2e575448edf96ee17cf3ad2a5df4632a6819ec8da46ceff655eed3542e"
+    },
+    {
+      "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
+      "role": "statement",
+      "sha256": "0b8dcc7ea41f496f05626e87d9978e622f06f26fdfab111c4227bf64e9f948dd"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/updates-keep-free-verification.json",
+      "sha256_pointer": "/source_sha256/ProbabilisticLearning.UpdatesKeepFree",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "29 November 2026. Row PL registered the reviewed proofs and their extended-ledger home in chapter 7."
+    },
+    {
+      "en": "29 November 2026 (UTC). Specified momentum-free coupling and the standard axioms reported for this periphery proof. The module documents its two imported linear-head lemmas."
+    }
+  ]
+}

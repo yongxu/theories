@@ -1,0 +1,187 @@
+{
+  "schema_version": 2,
+  "id": "unread-mass-and-singletons",
+  "title": {
+    "en": "What an independent sample leaves unread"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F11",
+  "reviewed_at_utc": "2026-11-29T17:46:00+00:00",
+  "statement": {
+    "en": "After m independent draws, the mean unread mass is the sum of p(1−p)ᵐ over lumps of mass p. A worst fit attains it. With independent fair lump labels and private coins, every total learner misses half that mass on average."
+  },
+  "laws": [
+    {
+      "en": "On the full Boolean lumped class the largest fitting error equals the mass of the unread lumps, attained separately for each record of the fixed world. Summing over independent draws gives its mean.",
+      "declarations": [
+        "Becoming.FreeMass.fit_error_le_free",
+        "Becoming.FreeMass.free_twin_error_eq",
+        "Becoming.FreeMass.worst_fit_expected",
+        "Becoming.FreeMass.expected_free_mass"
+      ]
+    },
+    {
+      "en": "The expected number of lumps occurring exactly once in m+1 draws is (m+1) times the expected unread mass after m draws.",
+      "declarations": [
+        "Becoming.FreeMass.good_turing"
+      ]
+    },
+    {
+      "en": "Under product weights a total bit guess misses the opposite completion’s weight at each context, hence exactly half the total for a fair bit. Independent coins average these misses. On labelled lump records, misses on unread lumps average half the unread mass.",
+      "declarations": [
+        "Becoming.FreeMass.record_half",
+        "Becoming.FreeMass.fair_unread_error",
+        "Becoming.UnseenOnAverage.paired_misses",
+        "Becoming.UnseenOnAverage.fair_half",
+        "Becoming.UnseenOnAverage.independent_coins"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "The finite input list has natural weights and a decidable lump map. To read the counts as probabilities, the source and coin weights have positive totals. The draws use the product of the same source weights."
+    },
+    {
+      "en": "For the half-error identity, a key list covers the lump of every source input, labels are independent fair bits per lump, and the learner sees only its coin, labelled record and query. For attainment a different fitting Boolean rule may be chosen for each record of the fixed lumped world."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "The singleton identity compares means at successive sample sizes. It gives no error interval for the unread mass on one record.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeMass.lean",
+      "detail": {
+        "en": "Lumps of weights three and one give unread and singleton numerators 12 and 36 on independent draws. With later draws copied these become 6 and 0. (Becoming.FreeMass.grouped_example)"
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeMass.lean",
+      "detail": {
+        "en": "Sharing one fair label between two lumps lets a learner copy the observed label with zero unread error. (Becoming.FreeMass.shared_label_example)"
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnseenOnAverage.lean",
+      "detail": {
+        "en": "Two equal-weight copied bits have fair marginals. The first bit predicts the second perfectly. (Becoming.UnseenOnAverage.copied_below_floor)"
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The bound verification receipts record the compiled signatures, source hashes and axiom dependencies for the cited modules."
+  },
+  "next_delta": {
+    "en": "Bound the spread of the singleton estimate on an individual sample."
+  },
+  "correspondence": {
+    "en": "Good (1953) credited Turing for the singleton estimator. The fair-label argument follows the no-free-lunch lineage of Schaffer (1994) and Wolpert (1996). In PL-P1 the preregistered tabular case passed. The MLP prediction failed at m = 8. Labels and initialization shared randomness, and its role in that excursion remains unresolved."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeMass.lean",
+  "aliases": [
+    "Becoming.FreeMass.fit_error_le_free"
+  ],
+  "dependencies": [
+    {
+      "id": "generalization-through-lumping",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The unread-lump characterization applies the criterion for a lumped class to determine a value and the agreement of lumped fits on seen lumps."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "batch-and-online-shattering",
+      "detail": {
+        "en": "The batch lower bound averages misses on unread points of a shattered set."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeMass.lean",
+      "role": "proof",
+      "sha256": "c3cd9a8fa4c8c353d9d5f695157ef236999cd888546e2ec132bcf7441fcafbe9",
+      "declarations": [
+        "Becoming.FreeMass.fit_error_le_free",
+        "Becoming.FreeMass.free_twin_error_eq",
+        "Becoming.FreeMass.worst_fit_expected",
+        "Becoming.FreeMass.expected_free_mass",
+        "Becoming.FreeMass.good_turing",
+        "Becoming.FreeMass.record_half",
+        "Becoming.FreeMass.fair_unread_error",
+        "Becoming.FreeMass.grouped_example",
+        "Becoming.FreeMass.shared_label_example"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnseenOnAverage.lean",
+      "role": "proof",
+      "sha256": "64ef7adba4646c680536f264fb5e65088eeb3fdfd4db1bb246bbf291008aa4e6",
+      "declarations": [
+        "Becoming.UnseenOnAverage.copied_below_floor",
+        "Becoming.UnseenOnAverage.paired_misses",
+        "Becoming.UnseenOnAverage.fair_half",
+        "Becoming.UnseenOnAverage.independent_coins"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "09297f7db5088e0ff5d9c46fd691393e7f269d1d3a3bb2232957c3a15090a8a5"
+    },
+    {
+      "path": "experiments/free-mass-recognition/README.md",
+      "role": "integration",
+      "sha256": "3724c30288220c85d59281cee32fd03a2b455da379b6f646880a2516c7276f4a"
+    },
+    {
+      "path": "experiments/free-mass-recognition/RESULTS.md",
+      "role": "counterexample",
+      "sha256": "d30a5d9208765171f40b808b459d3516dc804e259d155064a403916c5a9e883a"
+    },
+    {
+      "path": "experiments/free-mass-recognition/PREREG.md",
+      "role": "provenance",
+      "sha256": "0b8d78752190ef7e95c9228cc505d88c9791cbaf01a0dcea058b11ab6df91253"
+    },
+    {
+      "path": "theories/becoming/chapters/03-KNOWING.md",
+      "role": "statement",
+      "sha256": "af5f926e325a79e47f1a47b6b37358feba4cae67e2a3e88149355416410923dc"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeMass.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.FreeMass",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnseenOnAverage.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.UnseenOnAverage",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "29 November 2026. Row PL registered the reviewed proofs and their home in chapter 3."
+    },
+    {
+      "en": "29 November 2026 (UTC). Named the paired-completion and private-coin results and the covering premise for source inputs."
+    }
+  ]
+}
