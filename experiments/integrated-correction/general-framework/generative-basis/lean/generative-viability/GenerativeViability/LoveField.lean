@@ -12,7 +12,7 @@ Zero Mathlib imports (`Init` + frozen `Becoming.*` + `GenerativeViability.Core` 
 strictly zero axioms (`#print axioms` empty on every declaration), zero `sorry`/`admit`,
 and zero `MARKET_WORDS` in declaration names.
 
-Formalizes six L1 structural laws of non-possessive generative coupling (the Love Field, 爱场),
+Proves six groups of L1 theorems on non-possessive generative coupling (the love-field module, 爱场),
 bridging `Becoming.Frame`, `Becoming.Viability`, `Becoming.OpenComposition`,
 `Becoming.HandoffOptionEntry`, `Becoming.SharedCodes`, `Becoming.FrontierWorlds`,
 `Becoming.RevisionRoutes`, `Becoming.EvaluativeIndependence`, and `GenerativeViability.Core`:
@@ -68,10 +68,11 @@ bridging `Becoming.Frame`, `Becoming.Viability`, `Becoming.OpenComposition`,
      complementarity return (`EvaluativeIndependence.feedback_support_exceeds_narrow`).
 
 6. **Universal Metaethical Firewall (`loveField_evaluative_firewall`):**
-   - `genuineLoveFieldLaw_inhabited` & `loveField_evaluative_firewall`: none of these structural
-     love-field laws entail `Unrestricted` concern, `NonWindowMyopic` weights, `BothSupported`
-     preference, or stochastic risk attitude—preserving `not_entails` so love remains an open
-     offering rather than a dynamical theorem.
+   - `careKeepsFloorsOnlyEnablingSurvivesExit_witness` & `loveField_evaluative_firewall`: the
+     conjunction `CareKeepsFloorsOnlyEnablingSurvivesExit` holds at `witnessLoveFieldParams` and
+     entails neither `Unrestricted` concern, `NonWindowMyopic` weights, `BothSupported`
+     preference, nor stochastic risk attitude (`not_entails`); the ethics stays an open offer,
+     not a theorem.
 -/
 
 namespace GenerativeViability
@@ -1088,7 +1089,7 @@ def witnessLoveFieldParams : LoveFieldWitnessParams where
   vulnDraw := 2
   vulnContrib := 0
 
-def GenuineLoveFieldLaw (p : LoveFieldWitnessParams) : Prop :=
+def CareKeepsFloorsOnlyEnablingSurvivesExit (p : LoveFieldWitnessParams) : Prop :=
   Viability.Kernel (dutyCycleProcess p.care p.period)
     (fun st => p.care.floorA ≤ st.rA ∧ p.care.floorB ≤ st.rB) ⟨p.care.resA0, p.care.resB0, 0⟩ ∧
   PostExitAutonomous p.coupling couplingEnabling ∧
@@ -1100,7 +1101,7 @@ def GenuineLoveFieldLaw (p : LoveFieldWitnessParams) : Prop :=
       p.vulnDraw p.vulnContrib true))
     (fun R => p.fieldR0 ≤ R ∧ p.fieldFloor ≤ R) p.fieldR0
 
-theorem genuineLoveFieldLaw_inhabited : GenuineLoveFieldLaw witnessLoveFieldParams := by
+theorem careKeepsFloorsOnlyEnablingSurvivesExit_witness : CareKeepsFloorsOnlyEnablingSurvivesExit witnessLoveFieldParams := by
   have hDuty := duty_cycle_care_cone_viable_and_rescues witnessLoveFieldParams.care 2
     (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
   have hCoup := possessive_vs_enabling_coupled_reserve_fiber_split witnessLoveFieldParams.coupling
@@ -1121,48 +1122,50 @@ theorem genuineLoveFieldLaw_inhabited : GenuineLoveFieldLaw witnessLoveFieldPara
     hField.2.1 rfl (by decide) witnessLoveFieldParams.fieldR0 (Nat.le_refl _),
     hField.2.2.2.2.1⟩
 
-/-- **Universal Evaluative Firewall for the Love Field (`0` axioms):**
-Even a complete, inhabited structural love field (viable duty-cycle care, non-possessive enabling
-autonomy, and symmetric vulnerability-tolerant field gating) entails neither `Unrestricted` concern,
-nor `NonWindowMyopic` weights, nor `BothSupported` preference, nor either stochastic risk attitude—love
-stays an open offering across `not_entails`. -/
+/-- **Evaluative firewall for `CareKeepsFloorsOnlyEnablingSurvivesExit` (`0` axioms):**
+the statement holds at `witnessLoveFieldParams` (duty-cycle care keeps both floors; only the
+enabling coupling keeps partner B at its floor after exit; the care-field gate admits a
+vulnerable member's draw; the shared pool keeps its start level and floor), and it entails
+neither `Unrestricted` concern, nor `NonWindowMyopic` weights, nor `BothSupported` preference,
+nor either stochastic risk attitude (`not_entails`). -/
+
 theorem loveField_evaluative_firewall {F Pos : Type}
     (p : Pos) (f : F) (region : Pos → F → Prop) (outside : ∃ p' f', ¬ region p' f')
     (T N K : Nat) :
-    (GenuineLoveFieldLaw witnessLoveFieldParams ∧
+    (CareKeepsFloorsOnlyEnablingSurvivesExit witnessLoveFieldParams ∧
       Rival (Pos := Pos) (F := F) (bounded region) ∧
       ¬ Unrestricted (Pos := Pos) (F := F) (bounded region)) ∧
     ¬ (∀ lp : LoveFieldWitnessParams,
-        GenuineLoveFieldLaw lp → ∀ sig : Pos → Nat → F → Prop, Unrestricted sig) ∧
+        CareKeepsFloorsOnlyEnablingSurvivesExit lp → ∀ sig : Pos → Nat → F → Prop, Unrestricted sig) ∧
     ¬ (∀ (lp : LoveFieldWitnessParams) (w : Pos → Nat → F → Nat),
-        GenuineLoveFieldLaw lp →
+        CareKeepsFloorsOnlyEnablingSurvivesExit lp →
         EvaluativeIndependence.PositiveWeight w →
         EvaluativeIndependence.NonWindowMyopic w T N K) ∧
     ¬ (∀ (lp : LoveFieldWitnessParams)
          (ord : EvaluativeIndependence.TwoPartyProfile → EvaluativeIndependence.TwoPartyProfile → Prop),
-        GenuineLoveFieldLaw lp →
+        CareKeepsFloorsOnlyEnablingSurvivesExit lp →
         EvaluativeIndependence.StrictOrder ord →
         EvaluativeIndependence.StrictParetoMonotone ord →
         ∀ a b, EvaluativeIndependence.BothSupported b → ¬ EvaluativeIndependence.BothSupported a → ord b a) ∧
     (¬ (∀ (lp : LoveFieldWitnessParams)
           (pref : EvaluativeIndependence.TwoOutcomeLottery → EvaluativeIndependence.TwoOutcomeLottery → Prop),
-        GenuineLoveFieldLaw lp →
+        CareKeepsFloorsOnlyEnablingSurvivesExit lp →
         EvaluativeIndependence.StrictOrder pref →
         EvaluativeIndependence.SwapInvariant pref →
         EvaluativeIndependence.StochasticDominanceMonotone pref →
         pref EvaluativeIndependence.riskyLottery EvaluativeIndependence.safeLottery) ∧
      ¬ (∀ (lp : LoveFieldWitnessParams)
           (pref : EvaluativeIndependence.TwoOutcomeLottery → EvaluativeIndependence.TwoOutcomeLottery → Prop),
-        GenuineLoveFieldLaw lp →
+        CareKeepsFloorsOnlyEnablingSurvivesExit lp →
         EvaluativeIndependence.StrictOrder pref →
         EvaluativeIndependence.SwapInvariant pref →
         EvaluativeIndependence.StochasticDominanceMonotone pref →
         pref EvaluativeIndependence.safeLottery EvaluativeIndependence.riskyLottery)) := by
-  have hInh := genuineLoveFieldLaw_inhabited
-  exact ⟨Becoming.dynamicsLaw_admits_rival (law := GenuineLoveFieldLaw) hInh outside,
-    Becoming.dynamicsLaw_cannot_entail_unrestricted (law := GenuineLoveFieldLaw) hInh p f,
-    EvaluativeIndependence.nonWindowMyopic_not_entails (law := GenuineLoveFieldLaw) hInh T N K,
-    (EvaluativeIndependence.bothSupported_preference_not_entails (law := GenuineLoveFieldLaw) hInh).2,
-    EvaluativeIndependence.risk_attitude_not_entails_both (law := GenuineLoveFieldLaw) hInh⟩
+  have hInh := careKeepsFloorsOnlyEnablingSurvivesExit_witness
+  exact ⟨Becoming.dynamicsLaw_admits_rival (law := CareKeepsFloorsOnlyEnablingSurvivesExit) hInh outside,
+    Becoming.dynamicsLaw_cannot_entail_unrestricted (law := CareKeepsFloorsOnlyEnablingSurvivesExit) hInh p f,
+    EvaluativeIndependence.nonWindowMyopic_not_entails (law := CareKeepsFloorsOnlyEnablingSurvivesExit) hInh T N K,
+    (EvaluativeIndependence.bothSupported_preference_not_entails (law := CareKeepsFloorsOnlyEnablingSurvivesExit) hInh).2,
+    EvaluativeIndependence.risk_attitude_not_entails_both (law := CareKeepsFloorsOnlyEnablingSurvivesExit) hInh⟩
 
 end GenerativeViability

@@ -22,7 +22,7 @@ Formalizes the L1 constructive variational cone:
 across receipt-driven online refinement (`R`), endogenous boundary interior & optimality,
 compositional witness pooling & shared-reserve gates (`⊗`), Board Rule 9 bridges
 (`OpenComposition`, `HandoffOptionEntry`, `PulseSiteCapDiscovery`, `DynamicSiteCapDiscovery`,
-`ProjectedLaws`, `HeldForReading`), the non-hollow `not_entails` firewall (`Significance`),
+`ProjectedLaws`, `HeldForReading`), the `not_entails` firewall from an inhabited statement (`Significance`),
 and concrete `C1–C3` falsifier witnesses.
 -/
 
@@ -1923,7 +1923,8 @@ theorem strictNonDrainGate_rejects_net_drain (sp : SharedPoolParams)
       exact ⟨hNext, Nat.le_trans hInit hNext⟩
   exact ⟨hIff, hRej, hCert.kernel ⟨Nat.le_refl _, hInit⟩, hOrb⟩
 
-/-! ## 6. Non-Hollow `not_entails` Firewall -/
+/-! ## 6. `not_entails` Firewall from an Inhabited Statement -/
+
 
 structure GenViabilitySystem (X Act : Type) where
   P : Plant X Act
@@ -1936,7 +1937,7 @@ structure GenViabilitySystem (X Act : Type) where
   x₀ : X
   res₀ : Nat
 
-def GenuineGenViabilityLaw {X Act : Type} (sys : GenViabilitySystem X Act) : Prop :=
+def ClosedLoopKeepsFloorAndSplits {X Act : Type} (sys : GenViabilitySystem X Act) : Prop :=
   sys.xs ≠ [] ∧
   sys.acts ≠ [] ∧
   sys.fallback ∈ sys.acts ∧
@@ -2125,8 +2126,8 @@ theorem phaseInv_inductive :
         change 6 ≤ (st.res - (0 + 4)) + 4
         exact Nat.add_le_add_right (Naturals.le_sub_of_add_le hRes) 4
 
-theorem genuineGenViabilityLaw_inhabited :
-    GenuineGenViabilityLaw phaseSys ∧
+theorem closedLoopKeepsFloorAndSplits_phaseSys :
+    ClosedLoopKeepsFloorAndSplits phaseSys ∧
     (closedLoopTrace phasePlant xs3 acts2 phaseIface [] false phaseO₀ f3_0 4 3).res < phasePlant.floor := by
   have hInit : phaseInv (initClosedState phaseO₀ f3_0 4) := .inl ⟨rfl, rfl, Nat.le_refl 4, rfl⟩
   have hClosed : ∀ x, x ∈ xs3 → ∀ a, a ∈ acts2 → phasePlant.next x a ∈ xs3 := by
@@ -2140,20 +2141,20 @@ theorem genuineGenViabilityLaw_inhabited :
   have hRes := headroom_gated_refinement_bound_and_kernel phasePlant xs3
     acts2 phaseIface [phaseProbe] phaseO₀ f3_0 4 false
     phaseInv phaseInv_inductive hInit
-  have hLaw : GenuineGenViabilityLaw phaseSys :=
+  have hLaw : ClosedLoopKeepsFloorAndSplits phaseSys :=
     ⟨by decide, by decide, .head _, .head _, hClosed, ⟨phaseInv, phaseInv_inductive, hInit⟩,
      hRes.2.2, ⟨2, by decide⟩⟩
   exact ⟨hLaw, by decide⟩
 
 theorem generative_viability_not_entails {F Pos : Type}
     (p : Pos) (f : F) (region : Pos → F → Prop) (outside : ∃ p' f', ¬ region p' f') :
-    (GenuineGenViabilityLaw phaseSys ∧
+    (ClosedLoopKeepsFloorAndSplits phaseSys ∧
       Rival (Pos := Pos) (F := F) (bounded region) ∧
       ¬ Unrestricted (Pos := Pos) (F := F) (bounded region)) ∧
     ¬ (∀ sys' : GenViabilitySystem (Fin 3) Bool,
-        GenuineGenViabilityLaw sys' → ∀ sig : Pos → Nat → F → Prop, Unrestricted sig) :=
-  ⟨Becoming.dynamicsLaw_admits_rival genuineGenViabilityLaw_inhabited.1 outside,
-   Becoming.dynamicsLaw_cannot_entail_unrestricted genuineGenViabilityLaw_inhabited.1 p f⟩
+        ClosedLoopKeepsFloorAndSplits sys' → ∀ sig : Pos → Nat → F → Prop, Unrestricted sig) :=
+  ⟨Becoming.dynamicsLaw_admits_rival closedLoopKeepsFloorAndSplits_phaseSys.1 outside,
+   Becoming.dynamicsLaw_cannot_entail_unrestricted closedLoopKeepsFloorAndSplits_phaseSys.1 p f⟩
 
 end FirewallWitness
 

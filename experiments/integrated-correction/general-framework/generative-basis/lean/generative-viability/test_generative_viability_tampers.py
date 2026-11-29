@@ -410,12 +410,12 @@ class TestGenerativeViabilityCore(unittest.TestCase):
         bogus = (
             "\ntheorem bogus_entails :\n"
             "    ∀ sys : GenerativeViability.GenViabilitySystem (Fin 3) Bool,\n"
-            "      GenerativeViability.GenuineGenViabilityLaw sys →\n"
+            "      GenerativeViability.ClosedLoopKeepsFloorAndSplits sys →\n"
             "      ∀ sig : Unit → Nat → Unit → Prop, Becoming.Unrestricted sig :=\n"
             "  fun _ _ _ _ => trivial\n"
         )
         res = self._compile_mutated(self.source + bogus)
-        self.assertNotEqual(res.returncode, 0, "Claiming GenuineGenViabilityLaw entails Unrestricted must fail")
+        self.assertNotEqual(res.returncode, 0, "Claiming ClosedLoopKeepsFloorAndSplits entails Unrestricted must fail")
 
     def test_tamper_drop_preSafe_from_inductive_renew_safe_fails(self) -> None:
         old = "P.floor + P.stepDraw st.x a + ifaceDraw O' + probeDebitOf pOpt ≤ st.res"
@@ -840,12 +840,12 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
         bogus = (
             "\ntheorem bogus_cog_entails :\n"
             "    ∀ pr : GenerativeViability.FlowParams × Nat,\n"
-            "      GenerativeViability.GenuineCognitiveFlowLaw pr.1 pr.2 →\n"
+            "      GenerativeViability.HoldKeepsFloorSteerFalls pr.1 pr.2 →\n"
             "      ∀ sig : Unit → Nat → Unit → Prop, Becoming.Unrestricted sig :=\n"
             "  fun _ _ _ _ => trivial\n"
         )
         res = self._compile_mutated_cog(self.cog_source + bogus)
-        self.assertNotEqual(res.returncode, 0, "Claiming GenuineCognitiveFlowLaw entails Unrestricted must fail")
+        self.assertNotEqual(res.returncode, 0, "Claiming HoldKeepsFloorSteerFalls entails Unrestricted must fail")
 
     def test_tamper_drop_cap_headroom_from_calibrated_hold_fails(self) -> None:
         old = "(hCapHead : fp.floor + (cap * fp.dHold + (fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate))) ≤ res₀)"
@@ -1360,12 +1360,12 @@ class TestLoveFieldAndBridges(unittest.TestCase):
         bogus = (
             "\ntheorem bogus_love_entails :\n"
             "    ∀ lp : GenerativeViability.LoveFieldWitnessParams,\n"
-            "      GenerativeViability.GenuineLoveFieldLaw lp →\n"
+            "      GenerativeViability.CareKeepsFloorsOnlyEnablingSurvivesExit lp →\n"
             "      ∀ sig : Unit → Nat → Unit → Prop, Becoming.Unrestricted sig :=\n"
             "  fun _ _ _ _ => trivial\n"
         )
         res = self._compile_mutated_lf(self.lf_source + bogus)
-        self.assertNotEqual(res.returncode, 0, "Claiming GenuineLoveFieldLaw entails Unrestricted must fail")
+        self.assertNotEqual(res.returncode, 0, "Claiming CareKeepsFloorsOnlyEnablingSurvivesExit entails Unrestricted must fail")
 
 
 if __name__ == "__main__":

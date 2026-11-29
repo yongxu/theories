@@ -21,7 +21,7 @@ zero axioms), with two theorems:
    - at three numerals (`sAct = 1, dVuln = 2, dPred = 3`) is positive at `pVuln = 1/4, pPred = 0`,
      negative at `pVuln = 1/4, pPred = 1/10`, and negative at `pVuln = 2/5, pPred = 0`.
 
-2. **`love_field_cross_layer_periodic_table`:** one statement gathering `GenuineLoveFieldLaw` at
+2. **`love_field_cross_layer_periodic_table`:** one statement gathering `CareKeepsFloorsOnlyEnablingSurvivesExit` at
    `witnessLoveFieldParams`, the solo-carer wall, the gate values at fixed numerals, the
    assimilation fibre headrooms with `HandoffOptionEntry.safeTriplesCube 30 = 5456`, the three
    numerals above, the `1/8` coarse Markov defect wall
@@ -74,7 +74,7 @@ theorem three_class_mean_increment_identity_and_threshold
 
 theorem love_field_cross_layer_periodic_table
     (A_probe : StarSubalgebra ℂ (Matrix (Fin 2) (Fin 2) ℂ)) :
-    (GenuineLoveFieldLaw witnessLoveFieldParams ∧
+    (CareKeepsFloorsOnlyEnablingSurvivesExit witnessLoveFieldParams ∧
       (∀ period give : Nat, 0 < period → ¬ (period * 2 ≤ give ∧ give ≤ period * 1)) ∧
       (strictNonDrainGate 4 2 5 2 2 0 = false ∧
        careFieldGate 4 2 5 2 2 2 0 true = true ∧
@@ -95,8 +95,8 @@ theorem love_field_cross_layer_periodic_table
        (projMeasTotalBurden A_probe pauliZProj pauliZProj_isOrthoProjFamily (fun b => b)
          [plusState] (fun _ _ => 0) pauliX [plusState] 1)) ∧
     ¬ (∀ lp : LoveFieldWitnessParams,
-        GenuineLoveFieldLaw lp → ∀ sig : Unit → Nat → Unit → Prop, Unrestricted sig) := by
-  have hInh := genuineLoveFieldLaw_inhabited
+        CareKeepsFloorsOnlyEnablingSurvivesExit lp → ∀ sig : Unit → Nat → Unit → Prop, Unrestricted sig) := by
+  have hInh := careKeepsFloorsOnlyEnablingSurvivesExit_witness
   have hSoloWall := (solo_carer_deficit_impossibility_and_coalition_rescue
     1 3 2 1 1 3 1 3 2 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)).1
   have hStrictExcl := (strictNonDrainGate_excludes_vulnerable_member 4 2 5 2 2 0 (by decide) (by decide)).2
