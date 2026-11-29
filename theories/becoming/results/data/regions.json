@@ -4143,6 +4143,11 @@
       "base": "old-base",
       "note": "where level couples into formation (OB1)"
     },
+    "Becoming.LevelsRelated": {
+      "region": "knowing",
+      "base": "general",
+      "note": "related_until on processes; Flow.levels_related_until on flows; the four alike-off-reach laws as cases"
+    },
     "Becoming.Lexical": {
       "region": "significance",
       "base": "frame",

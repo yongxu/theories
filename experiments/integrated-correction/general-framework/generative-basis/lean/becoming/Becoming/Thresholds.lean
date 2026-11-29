@@ -286,41 +286,27 @@ theorem held_while (balances : L.Balances W) (balances' : L'.Balances W')
       (∀ s, s ≤ t → (∀ e, e ≠ c → W.level s e = W'.level s e) ∧ W'.level s c = W.level s c + d) →
       ∀ h, part h = false → law.GivesAlike t h W.level W'.level) :
     ∀ t, t ≤ T → (∀ e, e ≠ c → W.level t e = W'.level t e) ∧ W'.level t c = W.level t c + d :=
-  have upto : ∀ t, t ≤ T → ∀ s, s ≤ t →
-      (∀ e, e ≠ c → W.level s e = W'.level s e) ∧ W'.level s c = W.level s c + d := by
-    intro t
-    induction t with
-    | zero =>
-      intro _ s le
-      have zero : s = 0 := Nat.eq_zero_of_le_zero le
-      subst zero
-      exact ⟨others, stock⟩
-    | succ t ih =>
-      intro le s les
-      have before := ih (Nat.le_of_succ_le le)
-      cases le_succ_cases les with
-      | inl earlier => exact before s earlier
-      | inr now =>
-        subst now
-        have each : ∀ h e, L.take t h e = L'.take t h e ∧ L.give t h e = L'.give t h e :=
-          fun h e => match hp : part h with
-            | true => acts h hp t e
-            | false =>
-              have same := alike t le before h hp e
-              ⟨(follows h hp t e).1.trans (same.1.trans (follows' h hp t e).1.symm),
-               (follows h hp t e).2.trans (same.2.trans (follows' h hp t e).2.symm)⟩
-        have totals := fun e => Flow.totals_alike_of_each (present t) each e
-        have now := before t (Nat.le_refl t)
-        refine ⟨fun e other => ?_, ?_⟩
-        · have bal := balances t e
-          have bal' := balances' t e
-          rw [← (totals e).1, ← (totals e).2, ← now.1 e other] at bal'
-          exact same_step bal bal'
-        · have bal := balances t c
-          have bal' := balances' t c
-          rw [← (totals c).1, ← (totals c).2, now.2] at bal'
-          exact raise_step bal bal'
-  fun t le => upto t le t (Nat.le_refl t)
+  have shift : Flow.KeptByExchange fun e x x' => (e ≠ c → x = x') ∧ (e = c → x' = x + d) :=
+    fun _ _ _ _ _ _ _ ⟨off, raised⟩ up up' =>
+      ⟨fun other => same_step up (up'.trans (congrArg (· + _) (off other).symm)),
+       fun here => raise_step up (up'.trans (congrArg (· + _) (raised here)))⟩
+  have rel := Flow.levels_related_until shift (A := fun _ _ => True) (N := T)
+    (fun t _ e _ => balances t e) (fun t _ e _ => balances' t e)
+    (fun _ _ _ _ => trivial)
+    (fun e _ => ⟨others e, fun here => by subst here; exact stock⟩)
+    (fun t le hist e _ =>
+      have before : ∀ s, s ≤ t →
+          (∀ e, e ≠ c → W.level s e = W'.level s e) ∧ W'.level s c = W.level s c + d :=
+        fun s les => ⟨fun e other => (hist s les e trivial).1 other, (hist s les c trivial).2 rfl⟩
+      have each : ∀ h e, L.take t h e = L'.take t h e ∧ L.give t h e = L'.give t h e :=
+        fun h e => match hp : part h with
+          | true => acts h hp t e
+          | false =>
+            have same := alike t le before h hp e
+            ⟨(follows h hp t e).1.trans (same.1.trans (follows' h hp t e).1.symm),
+             (follows h hp t e).2.trans (same.2.trans (follows' h hp t e).2.symm)⟩
+      Flow.totals_alike_of_each (present t) each e)
+  fun t le => ⟨fun e other => (rel t le e trivial).1 other, (rel t le c trivial).2 rfl⟩
 
 /-- **What nothing reads is carried nowhere.** For every law reading a schedule: two balanced
 courses with the same formations present, the part acting alike and the rest following the law,

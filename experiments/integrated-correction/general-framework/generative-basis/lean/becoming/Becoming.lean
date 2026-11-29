@@ -54,6 +54,7 @@ import Becoming.Attraction
 import Becoming.Substitution
 import Becoming.Arising
 import Becoming.Flow
+import Becoming.LevelsRelated
 import Becoming.Stock
 import Becoming.Change
 import Becoming.Population
