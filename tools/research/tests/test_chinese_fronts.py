@@ -279,7 +279,7 @@ class LandingPageTests(unittest.TestCase):
             '正交平面',
             'KERNEL.zh.md',
             '「道理」的四面（理 · 用 · 公 · 道）',
-            '[形式数学核](theories/becoming/KERNEL.zh.md)',
+            '第 1 层 — [形式数学核](../../theories/becoming/KERNEL.zh.md)',
             '不同尺度适应系统',
             '跳出元吸引子',
             '人机对齐',
