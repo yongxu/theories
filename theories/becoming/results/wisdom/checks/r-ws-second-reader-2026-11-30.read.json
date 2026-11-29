@@ -1,0 +1,42 @@
+{
+ "id": "r-ws-second-reader-2026-11-30",
+ "owner": "WS",
+ "reader": "an Opus agent session started by row WS's design fork, given only the frozen rule and the packets; it wrote none of the links",
+ "date": "2026-11-30",
+ "scope": "the sample of the rule frozen in row WS's PLAN.md (sha256 15d95ba5e6bb4f0a47dce6f0ab3b5cda0661d6649308ce1fb3b7e51a1f4ff941): row WT 41 of its 399 links, row DT 25 of its 49; row WD's draw waits until its pass is in the store, and the fixed order WT, DT, WD keeps these two samples unchanged",
+ "method": [
+  "Row WT: the reader's first listing of the packet showed each link's relation before it read the sayings (it disclosed this); it read the links' notes only after judging.",
+  "Row DT: a blind packet, without the link's relation, part or note; the reader gave its own relation and the verdict was computed afterwards by the rule's definitions (agree: the same; near: agreement against scope or divergence against contrary-reading; disagree: any other).",
+  "Row DT's links name its own pattern pages (dt-*), not result records, for 24 of the 25, so the packet carried no law for them; the reader read row DT's page THE-DEEPER-THREE.md for the laws, and that page states row DT's own reading of three of the passages."
+ ],
+ "absent": [],
+ "results": {
+  "WT": {
+   "sample": 41,
+   "agree": 24,
+   "near": 7,
+   "disagree": 4,
+   "cannot_judge": 6,
+   "agree_or_near_of_judged": 0.886,
+   "agree_of_judged": 0.686,
+   "cannot_judge_of_sample": 0.146,
+   "pass": true
+  },
+  "DT": {
+   "sample": 25,
+   "agree": 2,
+   "near": 7,
+   "disagree": 10,
+   "cannot_judge": 6,
+   "agree_or_near_of_judged": 0.474,
+   "agree_of_judged": 0.105,
+   "cannot_judge_of_sample": 0.24,
+   "pass": false
+  }
+ },
+ "summary": {
+  "en": "Row WT passes (agree or near 88.6% of judged, agree 68.6%, cannot judge 14.6% of the sample). Row DT does not (47.4%, 10.5%, 24%): of the 19 links row DT marks scope, the reader reads 10 as divergence. Nothing is deleted or rewritten; each row's owner decides what to change, and the pages show both readings.",
+  "zh": "按冻结规则抽样：WT 通过（已判断者中同意或相近 88.6%，同意 68.6%，无法判断占样本 14.6%）；DT 未通过（47.4%、10.5%、24%）——DT 标为“范围”的 19 条中，第二读者判 10 条为“分歧”。链接不删不改，由各行自行决定；页面并列两种读法。"
+ },
+ "recheck": []
+}
