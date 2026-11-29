@@ -25,6 +25,7 @@ usage (from a clean worktree of the merged commit, never the shared checkout):
 from __future__ import annotations
 
 import argparse
+import ast
 from contextlib import contextmanager
 from functools import lru_cache
 from dataclasses import dataclass
@@ -156,6 +157,8 @@ def review_reads() -> tuple:
 
 
 TOOLS = ('tools/research/*.py', '_process/research-config.json')
+TEST_DIR = 'tools/research/tests'
+TEST_PACKAGE = 'tools.research.tests'
 DATA = 'theories/becoming/results/data/'
 RECORDS = 'theories/becoming/results/records/*.json'
 ROOTF = '_process/research/2026-10-05-generative-foundation-review/root-foundation'
@@ -181,10 +184,9 @@ def proof_uses_sources() -> tuple:
                          if isinstance(rel, str) and rel != PACKAGE_LEAN[0] and not rel.startswith(PACKAGE_LEAN[1])}))
 
 
-# Each test file's inputs, from the test-suite map (GATE.md §3.1): its code (every research tool, since research.py
-# imports them all), the live files it asserts on, and derived inputs. A live assertion that the strict check also
-# makes is left to the strict check, which every content change reaches. A test file with no entry here reads every
-# path until it gets one.
+# The test-suite map (GATE.md §3.1) lists live files and explicit file reads. Python fixtures come from the
+# imports below, and TOOLS covers the research tools. Live assertions already made by strict stay there.
+# A test file with no entry here reads every path until it gets one.
 TESTS = {
     'test_atlas': (),
     'test_lean_catalogue_links': (),
@@ -198,11 +200,11 @@ TESTS = {
     # lineage.json's evidence is checked by every render; the test reads fixtures and the live data's shape
     'test_lineage': (),
     'test_architecture': ('tools/research/boundary_check.lean', RECORDS, DATA + 'law-families.json', DATA + 'shared-laws.json'),
-    'test_boundary': ('tools/research/boundary_check.lean', 'tools/research/tests/test_schema2.py', RECORDS, DATA + 'law-families.json',
+    'test_boundary': ('tools/research/boundary_check.lean', RECORDS, DATA + 'law-families.json',
                       DATA + 'shared-laws.json', DATA + 'standard-boundaries.json', ROOTF + '/THEOREM-CONNECTIVITY-DUMP.lean',
                       ROOTF + '/THEOREM-CONNECTIVITY.py', ROOTF + '/development/ou3b-master-laws-on-the-grammar/measure_grammar.py',
                       BECOMING + '/lean-toolchain'),
-    'test_checker_steps': ('tools/research/tests/test_style.py', BECOMING + '/check_becoming.py', LEAN + '/universal-ethics/generative-capacity/check.py'),
+    'test_checker_steps': (BECOMING + '/check_becoming.py', LEAN + '/universal-ethics/generative-capacity/check.py'),
     # The three classical-text verifiers it runs, what each reads (their maps, the preserved texts, the records, 06,
     # the frozen 易传 chapter, the newest core receipt and the receipts beside it, the modules they name), and
     # beyond the tree only RO's atlas archives, read where present and bound by their SHA-256.
@@ -220,7 +222,8 @@ TESTS = {
     'test_gate': (),
     'test_featured_results': (RECORDS, DATA + 'law-families.json', DATA + 'shared-laws.json', DATA + 'standard-boundaries.json',
                               '_process/navigation/REPOSITORY.md', '_process/navigation/README-FIRST-SCREEN.md', '_process/navigation/README-LEAD.md',
-                              'theories/becoming/OPENING.md', 'README.md', '?MAP.md', '?' + ROOTF + '/FOUNDATION-COMPOSITION.md', '_process/architecture/moves/*.json'),
+                              'theories/becoming/OPENING.md', 'README.md', '?MAP.md', '?' + ROOTF + '/FOUNDATION-COMPOSITION.md',
+                              '_process/architecture/moves/*.json', 'tools/publishing/build_site.py'),
     'test_history_notes': (),
     'test_indexes': (RECORDS, DATA + 'session-results.json', DATA + 'lean-index.json', DATA + 'source-index.json',
                      '_process/research/2026-10-05-generative-foundation-review/history/root-foundation/SESSION-OUTCOME-SNAPSHOT.json',
@@ -283,6 +286,7 @@ TESTS = {
     'test_systemic_root_causes': (BECOMING + '/check_becoming.py', BECOMING + '/scratch_build.py',
                                   LEAN + '/module_checker.py', LEAN + '/check_periphery.py',
                                   LEAN + '/periphery-manifest.json',
+                                  f'{TEST_DIR}/test_map_sheet.py', f'{TEST_DIR}/test_the_map.py',
                                   LEAN + '/universal-ethics/generative-capacity/check.py',
                                   'experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/situated-recovery/fetch_sources.py'),
 }
@@ -291,13 +295,82 @@ TEST_DERIVED = {'test_featured_results': 'timed_paths', 'test_registry': 'regist
 TEST_ENV = {'test_boundary': (('lean', '--version'),), 'test_moves': (('rg', '--version'),)}
 
 
+def test_imports(node: ast.AST) -> tuple:
+    """Names in an import, including siblings reached through a package's `from` form."""
+    if isinstance(node, ast.Import):
+        return tuple(alias.name for alias in node.names)
+    if isinstance(node, ast.ImportFrom):
+        if node.level > 1:
+            return ('',)  # conservatively handle an unresolved relative import
+        module = node.module or ''
+        if node.level:
+            module = '.'.join(filter(None, (TEST_PACKAGE, module)))
+        if module in ('tools.research', 'tools.publishing', TEST_PACKAGE):
+            return tuple(f'{module}.{alias.name}' for alias in node.names)
+        return (module,)
+    return ()
+
+
+def test_sources(file: Path, has_packages: bool) -> tuple:
+    """Read static sibling imports transitively. Dynamic or unresolved imports watch the entire test tree."""
+    fallback = (f'{TEST_DIR}/**',)
+    # Discovery can run a package's load_tests hook even if only one module matches -p.
+    if has_packages:
+        return fallback
+    reads = {f'?{TEST_DIR}/**/__init__.py'}
+    pending, seen = {file}, set()
+    loaders = {'__import__', 'eval', 'exec', 'import_module', 'spec_from_file_location', 'find_spec',
+               'SourceFileLoader', 'SourcelessFileLoader', 'load_module', 'exec_module',
+               'runpy', 'run_module', 'run_path', 'discover'}
+    while pending:
+        source = pending.pop()
+        seen.add(source)
+        try:
+            tree = ast.parse(source.read_bytes(), filename=str(source))
+        except (OSError, SyntaxError, ValueError):
+            return fallback
+        for node in ast.walk(tree):
+            if (isinstance(node, ast.Name) and node.id in loaders
+                    or isinstance(node, ast.Attribute) and node.attr in loaders
+                    or isinstance(node, ast.alias) and node.name in loaders):
+                return fallback
+            for name in test_imports(node):
+                if name.startswith(TEST_PACKAGE + '.'):
+                    sibling = name.removeprefix(TEST_PACKAGE + '.')
+                    if not sibling.isidentifier() or not (source.parent / f'{sibling}.py').is_file():
+                        return fallback
+                    reads.add(f'?{TEST_DIR}/tools.py')
+                elif name == 'tools.publishing' or name.startswith(('tools.research.', 'tools.publishing.')):
+                    module = ROOT.joinpath(*name.split('.'))
+                    if name == TEST_PACKAGE or not (module.with_suffix('.py').is_file() or module.is_dir()):
+                        return fallback
+                    reads.add(f'?{TEST_DIR}/tools.py')  # a fixture can shadow the production package
+                    continue  # production inputs are covered by TOOLS and the live-input map
+                else:
+                    sibling = name.split('.')[0]
+                    if not sibling.isidentifier():
+                        return fallback
+                candidate = source.parent / f'{sibling}.py'
+                if candidate.is_file():
+                    pending.update({candidate} - seen)
+                elif (sibling in getattr(sys, 'stdlib_module_names', ())
+                      or (ROOT / 'tools/research' / candidate.name).is_file()):
+                    # A same-named test fixture can shadow this import. Watch its deletion too.
+                    reads.add(f'?{TEST_DIR}/{candidate.name}')
+                else:
+                    return fallback
+    return tuple(sorted(reads | {f'{TEST_DIR}/{source.name}' for source in seen}))
+
+
 def test_checks() -> tuple:
     out = []
-    for f in sorted((ROOT / 'tools/research/tests').glob('test_*.py')):
-        own = (f'tools/research/tests/{f.name}', 'tools/research/tests/*.py')
+    folder = ROOT / TEST_DIR
+    has_packages = any(folder.rglob('__init__.py'))
+    for f in sorted(folder.glob('test_*.py')):
         extra = TESTS.get(f.stem)
-        out.append(Check(f'test:{f.stem}', (*PY, '-m', 'unittest', 'discover', '-s', 'tools/research/tests', '-p', f.name),
-                         (*TOOLS, *own, *extra) if extra is not None else ('**',), heavy=True, derived=TEST_DERIVED.get(f.stem, ''),
+        out.append(Check(f'test:{f.stem}', (*PY, '-m', 'unittest', 'discover', '-s', TEST_DIR, '-p', f.name),
+                         (*TOOLS, *test_sources(f, has_packages), *extra) if extra is not None else ('**',), heavy=True,
+                         derived=TEST_DERIVED.get(f.stem, ''),
                          env=TEST_ENV.get(f.stem, ()), note='a research test' if extra is not None else 'a test with no entry: every path'))
     return tuple(out)
 
@@ -481,7 +554,7 @@ def script_of(check: Check) -> str | None:
     args = list(check.command[len(PY):])
     if '-p' in args and args.index('-p') + 1 < len(args):
         name = args[args.index('-p') + 1]
-        return None if GLOB.search(name) else f'tools/research/tests/{name}'
+        return None if GLOB.search(name) else f'{TEST_DIR}/{name}'
     return next((a for a in args if a.endswith('.py') and not GLOB.search(a)), None)
 
 

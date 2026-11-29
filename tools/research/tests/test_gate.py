@@ -1310,6 +1310,58 @@ class RuleTests(unittest.TestCase):
         self.assertEqual(subprocess.run([sys.executable, '-B', '-c', probe], cwd=REPOSITORY).returncode, 0)
 
 
+class ResearchTestDependencyTests(unittest.TestCase):
+    """AI-written regression tests for selecting research suites by their own Python inputs."""
+
+    def checks(self, **files):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            directory = root / gate.TEST_DIR
+            directory.mkdir(parents=True)
+            for name, body in files.items():
+                (directory / f'{name}.py').write_text(body, encoding='utf-8')
+            mapped = {name: () for name in files if name.startswith('test_')}
+            with mock.patch.object(gate, 'ROOT', root), mock.patch.object(gate, 'TESTS', mapped):
+                return gate.test_checks()
+
+    def affected(self, checks, path, status='M'):
+        return {check.name for check in checks if gate.reached(check, [(status, path)])}
+
+    def test_isolated_test_body_edit_selects_only_its_suite(self):
+        checks = self.checks(test_a='import unittest\n', test_b='import json\n')
+        self.assertEqual(self.affected(checks, f'{gate.TEST_DIR}/test_a.py'), {'test:test_a'})
+        self.assertEqual(self.affected(checks, '_process/research-config.json'), {'test:test_a', 'test:test_b'})
+
+    def test_bare_and_qualified_fixture_imports_are_transitive(self):
+        checks = self.checks(test_a='from tools.research.tests import fixture as local\n',
+                             test_b='import fixture\n', test_c='import json\n',
+                             fixture='from tools.research.tests.shared import value\n', shared='value = 1\n')
+        for name in ('fixture', 'shared'):
+            with self.subTest(name=name):
+                self.assertEqual(self.affected(checks, f'{gate.TEST_DIR}/{name}.py'), {'test:test_a', 'test:test_b'})
+
+    def test_unknown_syntax_or_dynamic_import_watches_the_test_tree(self):
+        for body in ('from tools.research.tests import missing\n', 'import unknown_helper\n',
+                     'from tools.research import unknown_helper\n', 'from importlib import import_module as load\n',
+                     'from importlib.util import spec_from_file_location as load\n', 'def :\n'):
+            with self.subTest(body=body):
+                checks = self.checks(test_a='import fixture\n', test_b='import unittest\n', fixture=body)
+                self.assertEqual(self.affected(checks, f'{gate.TEST_DIR}/test_b.py'), {'test:test_a', 'test:test_b'})
+
+    def test_deleted_stdlib_shadow_and_added_discovery_package_are_inputs(self):
+        checks = self.checks(test_a='import json\n', test_b='import unittest\n')
+        self.assertEqual(self.affected(checks, f'{gate.TEST_DIR}/json.py', 'D'), {'test:test_a'})
+        self.assertEqual(self.affected(checks, f'{gate.TEST_DIR}/suite/__init__.py', 'A'), {'test:test_a', 'test:test_b'})
+
+    def test_reader_assertions_keep_their_suites_without_reaching_unrelated_lean_runs(self):
+        checks = gate.CHECKS
+        edits = [('M', f'{gate.TEST_DIR}/{name}.py') for name in ('test_chinese_fronts', 'test_featured_results')]
+        affected = {check.name for check in checks if gate.reached(check, edits)}
+        self.assertTrue({'test:test_chinese_fronts', 'test:test_featured_results', 'secrets', 'links'} <= affected)
+        self.assertFalse({'strict', 'test:test_boundary', 'test:test_strict_fresh',
+                          'test:test_universal_kernel_tampers'} & affected)
+
+
 class ProofUsesTests(GateCase):
     """The proof-uses check, with the status function of tools/research/proof_uses.py stubbed (the check imports it
     only when it runs): no print yet and none added passes; an index that does not bind the receipt fails and names
