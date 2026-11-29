@@ -1,6 +1,6 @@
 # The Map of Wisdom (Mapping 道理)
 
-[Home](../../README.md) · [中文](THE-MAP-OF-WISDOM.zh.md) · [Formal Kernel](KERNEL.md) · [12-Invariant Rosetta Map](DAOLI-ROSETTA.md) · [One page](ONE-PAGE.md) · [Canonical map](CANONICAL-MAP.md) · [Alignment foundation](ALIGNMENT-FOUNDATION.md) · [Tests](../../TESTS.md)
+[Home](../../README.md) · [中文](THE-MAP-OF-WISDOM.zh.md) · [Formal Kernel](KERNEL.md) · [Daoli Rosetta](DAOLI-ROSETTA.md) · [One page](ONE-PAGE.md) · [Canonical map](CANONICAL-MAP.md) · [Alignment foundation](ALIGNMENT-FOUNDATION.md) · [Tests](../../TESTS.md)
 
 *28 November 2026. Allow 17–22 minutes.*
 
@@ -107,7 +107,7 @@ Three AI fishers share one lake. Catching 50 tons a month holds fish biomass ste
 
 At 50 tons, every dynamical condition for the fishers' own survival is satisfied. No hidden crash is coming back to punish them.
 
-Here our Lean core records a plain, strict logical boundary across deterministic, probabilistic, and quantum models:
+Here our Lean core records a plain, strict logical boundary, whatever the model:
 
 > **A law that talks only about dynamics never mentions whose losses count—so no satisfiable dynamics-only law can ever logically force a mind to count a one-way dependent whose harm never returns.**
 
@@ -131,7 +131,7 @@ A map that hides its own broken predictions is propaganda, not wisdom. Alongside
 | If you want to... | Start here |
 |---|---|
 | **Explore how the formal kernel connects relational laws to operational models, then follow the seven constructive pillars and two firewalls** | [Formal Kernel](KERNEL.md) ([中文](KERNEL.zh.md)) |
-| **See all 12 core invariants mapped across traditions, science & AI** | [The 12-Invariant Rosetta Map](DAOLI-ROSETTA.md) ([中文](DAOLI-ROSETTA.zh.md)) |
+| **See the kernel's invariants and firewalls mapped across traditions, science & AI** | [The Daoli Rosetta](DAOLI-ROSETTA.md) ([中文](DAOLI-ROSETTA.zh.md)) |
 | **Check a real AI loop, institution, or classical reading against exact rational bounds** | [`tools/daoli.py`](../../tools/daoli.py) · [Guarded Alignment Runtime](../../experiments/guarded-alignment-runtime/README.md) (`python3 -B -O tools/daoli.py diagnose all --verify-lean`) |
 | **Inspect the 0-axiom closed-loop coordination proof & 1,960-episode benchmark** | [`experiments/shared-grammar-coordination/`](../../experiments/shared-grammar-coordination/README.md) |
 | **Dive into the full technical spine, Periodic Table & verification ledger** | [Canonical Map](CANONICAL-MAP.md) · [Alignment Foundation](ALIGNMENT-FOUNDATION.md) |

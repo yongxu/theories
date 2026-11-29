@@ -1,6 +1,6 @@
 # 道理地图（The Map of Wisdom）
 
-[English](THE-MAP-OF-WISDOM.md) · [首页](../../README.zh.md) · [形式数学核](KERNEL.zh.md) · [十二条道理罗塞塔图谱](DAOLI-ROSETTA.zh.md) · [一页](ONE-PAGE.zh.md) · [规范地图](CANONICAL-MAP.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [检验](../../TESTS.zh.md)
+[English](THE-MAP-OF-WISDOM.md) · [首页](../../README.zh.md) · [形式数学核](KERNEL.zh.md) · [道理罗塞塔](DAOLI-ROSETTA.zh.md) · [一页](ONE-PAGE.zh.md) · [规范地图](CANONICAL-MAP.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [检验](../../TESTS.zh.md)
 
 *2026 年 11 月 28 日版，约需 17–22 分钟读完。*
 
@@ -21,7 +21,7 @@
 
 我们以前试过用不同的切片命名这项工作：*生灭变化之论（Theory of Becoming）* 说的是底层的关系展开，*元吸引子（meta-attractor）* 说的是自我强化的捕获陷阱，*对齐理论（alignment theory）* 说的是这个时代最紧迫的人机考题，*元伦理（meta-ethics）* 说的是动力学在哪里停下、价值从哪里开始。把它们合在一起，指向的是同一个世界坐标：
 
-**我们不是在发明一种新主义，而是在把本来就在那里的「道理 / wisdom」测绘成一张公共地图——用零公理 Lean 4 形式化证明把最底层的骨架立出来，让不同语言、不同学科、人类与 AI 拥有一块无需守门人、可以共同核验与对话的地面。**
+**我们不是在发明一种新主义，而是在把本来就在那里的「道理 / wisdom」测绘成一张公共地图——用机器可检验的 Lean 4 形式化证明把最底层的骨架立出来，让不同语言、不同学科、人类与 AI 拥有一块无需守门人、可以共同核验与对话的地面。**
 
 在 AI 时代，分清 **Intelligence（智能／优化力）** 与 **Wisdom（智慧／明理）** 至关重要：
 - **Intelligence** 是在既定指标、边界和游戏规则里把赢面拉到极致的能力；
@@ -107,7 +107,7 @@ $$\text{生存底线} + \text{最坏动作消耗} + \text{监控维护开销} \l
 
 在每月 50 吨的方案里，所有关于渔民自身存续的动力学条件**全都满足**，没有任何惩罚会反噬回渔民头上。
 
-恰恰就在这里，我们的 Lean 核心跨确定性、概率与量子模型立下一道朴素而严格的逻辑边界：
+恰恰就在这里，我们的 Lean 核心立下一道朴素而严格的逻辑边界，不论模型是哪一种：
 
 > **一条只谈动力学的定律从不提及「谁的损失算数」——因此没有任何可满足的纯动力学律，能在逻辑上迫使一个主体去在乎那些「伤害了也永不反噬回来」的单向依存者。**
 
@@ -131,7 +131,7 @@ $$\text{生存底线} + \text{最坏动作消耗} + \text{监控维护开销} \l
 | 如果你想…… | 直接从这里进 |
 |---|---|
 | **看形式数学核怎样把关系定律与操作模型连起来，再读七项建设性综合与两道防火墙** | [形式数学核](KERNEL.zh.md)（[English](KERNEL.md)） |
-| **一眼看清十二条根本道理横跨传统、科学与 AI 的总对照** | [十二条道理罗塞塔图谱](DAOLI-ROSETTA.zh.md)（[English](DAOLI-ROSETTA.md)） |
+| **一眼看清形式数学核的不变量与防火墙横跨传统、科学与 AI 的总对照** | [道理罗塞塔](DAOLI-ROSETTA.zh.md)（[English](DAOLI-ROSETTA.md)） |
 | **把真实 AI 管线、公司制度或古文读法放进精确有理数检验器核对** | [`tools/daoli.py`](../../tools/daoli.py) · [守卫对齐运行时](../../experiments/guarded-alignment-runtime/README.md)（`python3 -B -O tools/daoli.py diagnose all --verify-lean`） |
 | **查看零公理闭环协调证明与 1,960 回合本地压测账簿** | [`experiments/shared-grammar-coordination/`](../../experiments/shared-grammar-coordination/README.md) |
 | **深潜完整技术脊柱、跨基底元素周期表与核验总账** | [规范地图](CANONICAL-MAP.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) |
