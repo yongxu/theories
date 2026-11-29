@@ -4,7 +4,7 @@ import Becoming.Counterfactual
 /-!
 # DeadlineCore: earliest separation, recoverability, point of no return, and reading in time
 
-AI-written (Explanatory Compression Wave 4, 28 November 2026).
+Explanatory Compression Wave 4, 28 November 2026.
 
 Extracted below `Becoming.ReadOffInTime` and `Becoming.UnifiedDrawdown` so that the core
 deadline vocabulary (`Web.FirstApart`, `Web.TellsApartAt`, `first_of_decided`, `Recoverable`,

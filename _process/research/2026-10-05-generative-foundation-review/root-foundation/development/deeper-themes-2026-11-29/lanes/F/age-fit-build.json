@@ -1,0 +1,21 @@
+{
+  "tree": "/Users/ren/theories/tmp/deeper-themes-2026-11-29/F/age-fit",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/age-fit-1454f33668832dcd",
+  "modules": 53,
+  "ran": [],
+  "reused": 55,
+  "unclean": [],
+  "audits": {
+    "Becoming.ReadingAge": {
+      "theorems": 3,
+      "declarations": 3,
+      "with_axioms": {}
+    },
+    "Becoming.TimedReadingFit": {
+      "theorems": 4,
+      "declarations": 5,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {}
+}

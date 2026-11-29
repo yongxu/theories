@@ -4,7 +4,7 @@ import RenewalConfigurations
 /-!
 # RenewalBridge: October's renewability is keepability of being live
 
-AI-written (Wave U5-C, 24 November 2026), landed from board row DJ / FM's `ScratchRenewalBridge`
+Wave U5-C, 24 November 2026, landed from board row DJ / FM's `ScratchRenewalBridge`
 (Claude, 21 November 2026, batch 23). It imports both sides: the package's `Keepable`
 (`Becoming.JointKeeping`) with its one-step characterization (`Becoming.KeepableStep`), and
 October's renewal module `RenewalConfigurations` (`conditional/renewal/`).

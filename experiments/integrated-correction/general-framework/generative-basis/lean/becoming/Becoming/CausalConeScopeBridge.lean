@@ -4,7 +4,7 @@ import Becoming.ScopeDynamics
 /-!
 # Causal-Cone to ScopeDynamics Bridges (`Becoming.CausalConeScopeBridge`)
 
-AI-written (Explanatory Compression Wave 3 / ECW3, 28 November 2026). Pure `Init` + `Becoming`
+Explanatory Compression Wave 3 / ECW3, 28 November 2026. Pure `Init` + `Becoming`
 core bridge module (`0` axioms, `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `funext`).
 
 Severs `Becoming.CausalConeDownstream -> Becoming.ScopeDynamics` by hosting the three explicit

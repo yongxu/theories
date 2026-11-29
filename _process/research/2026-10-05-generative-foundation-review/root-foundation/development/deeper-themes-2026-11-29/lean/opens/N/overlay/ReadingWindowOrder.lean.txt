@@ -1,0 +1,151 @@
+import Becoming.Prelude
+
+/-! # Choosing the width of an equally weighted reading window
+
+The index n counts the older readings held alongside the newest. Thus every
+permitted width is positive. The squared error on the ramp, in units of
+1/(4(n+1)), is its numerator below. -/
+
+namespace Becoming.ReadingWindowOrder
+
+/-- Four times the width times the mean squared error, with slope d and variance v. -/
+def numerator (d v n : Nat) : Nat := (d * d) * (n * n) * (n + 1) + 4 * v
+
+/-- The window of n+1 readings has at most the squared error of m+1 readings. -/
+def NoWorse (d v n m : Nat) : Prop :=
+  numerator d v n * (m + 1) ≤ numerator d v m * (n + 1)
+
+/-- The amount compared with four times the variance when one more reading is retained. -/
+def threshold (d n : Nat) : Nat := (d * d) * (n + n + 1) * ((n + 1) * (n + 2))
+
+/-- At the newest reading alone the lower threshold is zero. -/
+def lower (d : Nat) : Nat → Nat
+  | 0 => 0
+  | n + 1 => threshold d n
+
+/-- For two distinct ordered widths, their difference of cross products has the
+width difference as a positive common factor. The remaining comparison is exact
+in both directions, including equality. -/
+private theorem pair_order (d v : Nat) {i j : Nat} (later : i < j) :
+    let bound := d*d*(i+j)*((i+1)*(j+1))
+    (NoWorse d v i j ↔ 4*v ≤ bound) ∧ (NoWorse d v j i ↔ bound ≤ 4*v) := by
+  obtain ⟨k, step⟩ := gap_of_lt later
+  let h := k + 1
+  have width : j + 1 = (i + 1) + h := by
+    rw [step, Nat.add_right_comm]
+  have square : j * j = i * i + (i + j) * h := by
+    rw [step]
+    change (i + h) * (i + h) = i * i + (i + (i + h)) * h
+    rw [add_mul_split i h (i + h), Nat.mul_add i i h,
+      Nat.mul_comm h (i + h), add_mul_split i (i + h) h, Nat.add_assoc]
+  let common := (d * d * (i * i)) * ((i + 1) * (j + 1)) + 4 * v * (i + 1)
+  have shorter : numerator d v i * (j + 1) = common + 4 * v * h := by
+    unfold numerator common
+    rw [add_mul_split, mul_assoc_nat (d * d * (i * i)), Nat.add_assoc]
+    exact congrArg (fun t => d * d * (i * i) * ((i + 1) * (j + 1)) + t)
+      ((congrArg (4 * v * ·) width).trans (Nat.mul_add _ _ _))
+  have longer : numerator d v j * (i + 1) =
+      common + (d * d * (i + j) * ((i + 1) * (j + 1))) * h := by
+    unfold numerator common
+    rw [add_mul_split, mul_assoc_nat (d * d * (j * j)), Nat.mul_comm (j+1) (i+1),
+      square, Nat.mul_add, add_mul_split, ← mul_assoc_nat (d*d) (i+j) h,
+      Naturals.mul_right_comm (d*d*(i+j)) h, Nat.add_right_comm]
+  have cancel (a b : Nat) : common + a*h ≤ common + b*h ↔ a ≤ b :=
+    ⟨fun le => Nat.le_of_mul_le_mul_right (Naturals.le_of_add_le_add_left le) (Nat.succ_pos k),
+      fun le => Nat.add_le_add_left (Nat.mul_le_mul_right h le) common⟩
+  unfold NoWorse
+  rw [shorter, longer]
+  exact ⟨cancel _ _, cancel _ _⟩
+
+/-- For any two positive window widths i+1 < j+1, the shorter has strictly
+smaller ramp error exactly when d²(i+j)(i+1)(j+1) exceeds four variances. -/
+theorem shorter_window_better_iff (d v : Nat) {i j : Nat} (later : i < j) :
+    (numerator d v i * (j + 1) < numerator d v j * (i + 1)) ↔
+      4 * v < d * d * (i + j) * ((i + 1) * (j + 1)) := by
+  have reverse := (pair_order d v later).2
+  exact ⟨fun low => Nat.lt_of_not_ge fun ge => Nat.not_le_of_gt low (reverse.mpr ge),
+    fun high => Nat.lt_of_not_ge fun le => Nat.not_le_of_gt high (reverse.mp le)⟩
+
+/-- The pairwise comparison threshold increases in both window indices. -/
+private theorem increasing (d : Nat) {i j k l : Nat} (ik : i ≤ k) (jl : j ≤ l) :
+    d*d*(i+j)*((i+1)*(j+1)) ≤ d*d*(k+l)*((k+1)*(l+1)) :=
+  Nat.mul_le_mul (Nat.mul_le_mul_left _ (Nat.add_le_add ik jl))
+    (Nat.mul_le_mul (Nat.succ_le_succ ik) (Nat.succ_le_succ jl))
+
+/-- A width n+1 minimizes squared error among all positive widths exactly when four
+times the variance lies between its two adjacent cubic thresholds, endpoints included. -/
+theorem best_window_iff (d v n : Nat) :
+    (∀ m, NoWorse d v n m) ↔ lower d n ≤ 4 * v ∧ 4 * v ≤ threshold d n := by
+  constructor
+  · intro best
+    refine ⟨?_, (pair_order d v (Nat.lt_succ_self n)).1.mp (best (n+1))⟩
+    cases n with
+    | zero => exact Nat.zero_le _
+    | succ k => exact (pair_order d v (Nat.lt_succ_self k)).2.mp (best k)
+  · intro bounds m
+    cases Nat.lt_or_ge n m with
+    | inl later =>
+      exact (pair_order d v later).1.mpr (Nat.le_trans bounds.2 (increasing d (Nat.le_refl n) later))
+    | inr le =>
+      cases Nat.eq_or_lt_of_le le with
+      | inl same => cases same; exact Nat.le_refl _
+      | inr earlier =>
+        apply (pair_order d v earlier).2.mpr
+        cases n with
+        | zero => exact absurd earlier (Nat.not_lt_zero _)
+        | succ k =>
+          exact Nat.le_trans (increasing d (Nat.le_of_lt_succ earlier) (Nat.le_refl (k+1))) bounds.1
+
+/-- An upper threshold that reaches the noise level has a bracket at or before it. -/
+private theorem bracket_before (d v : Nat) : ∀ B, 4*v ≤ threshold d B →
+    ∃ n, n ≤ B ∧ lower d n ≤ 4*v ∧ 4*v ≤ threshold d n
+  | 0, high => ⟨0, Nat.le_refl _, Nat.zero_le _, high⟩
+  | B + 1, high => match Nat.le_total (4*v) (threshold d B) with
+    | .inl met => match bracket_before d v B met with
+      | ⟨n, le, bounds⟩ => ⟨n, Nat.le_succ_of_le le, bounds⟩
+    | .inr low => ⟨B+1, Nat.le_refl _, low, high⟩
+
+/-- With positive slope a best width exists; one needs at most 4v older readings. -/
+theorem exists_best_window {d : Nat} (positive : 0 < d) (v : Nat) :
+    ∃ n, n ≤ 4*v ∧ ∀ m, NoWorse d v n m := by
+  let B := 4*v
+  have pos : 0 < d*d*(B+B+1) := Nat.mul_pos (Nat.mul_pos positive positive) (Nat.succ_pos _)
+  have enough : B ≤ threshold d B := Nat.le_trans (Nat.le_succ B)
+    (Nat.le_trans (Nat.le_mul_of_pos_right (B+1) (Nat.succ_pos (B+1)))
+      (Nat.le_mul_of_pos_left _ pos))
+  obtain ⟨n, le, bounds⟩ := bracket_before d v B enough
+  exact ⟨n, le, (best_window_iff d v n).mpr bounds⟩
+
+/-- Some finite width has strictly smaller squared error than the newest reading
+alone exactly when d² < 2v. In that case width two already improves. -/
+theorem improves_newest_iff (d v : Nat) :
+    ((∃ n, numerator d v n * 1 < numerator d v 0 * (n+1)) ↔ d*d < 2*v) ∧
+    (d*d < 2*v → numerator d v 1 * 1 < numerator d v 0 * 2) := by
+  have twice : 2 * (2 * v) = 4 * v := (mul_assoc_nat 2 2 v).symm
+  have first : threshold d 0 = 2 * (d * d) := by
+    unfold threshold
+    rw [Nat.mul_one, Nat.one_mul, Nat.mul_comm]
+  have improves : d*d < 2*v → numerator d v 1 * 1 < numerator d v 0 * 2 := by
+    intro small
+    have low : threshold d 0 < 4*v := by
+      rw [first, ← twice]
+      exact Nat.mul_lt_mul_of_pos_left small (by decide)
+    exact Nat.lt_of_not_ge fun ge => Nat.not_le_of_gt low
+      ((pair_order d v (Nat.lt_succ_self 0)).1.mp ge)
+  refine ⟨⟨?_, fun small => ⟨1, improves small⟩⟩, improves⟩
+  intro ⟨n, better⟩
+  cases Nat.lt_or_ge (d*d) (2*v) with
+  | inl small => exact small
+  | inr large =>
+    have high : 4*v ≤ threshold d 0 := by
+      rw [first, ← twice]
+      exact Nat.mul_le_mul_left _ large
+    exact absurd better (Nat.not_lt_of_le ((best_window_iff d v 0).mpr ⟨Nat.zero_le _, high⟩ n))
+
+/-- Slope two and unit noise amplitude are both positive; the newest has minimum
+squared error over every window. -/
+theorem newest_best_with_positive_noise :
+    0 < (2 : Nat) ∧ 0 < (1 : Nat) ∧ ∀ m, NoWorse 2 (1*1) 0 m :=
+  ⟨by decide, by decide, (best_window_iff 2 1 0).mpr (by decide)⟩
+
+end Becoming.ReadingWindowOrder

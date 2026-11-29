@@ -1,0 +1,16 @@
+{"name": "Becoming.UnseenOnAverage.copied_below_floor", "uses": []}
+{"name": "Becoming.UnseenOnAverage.draws_bool_eq_courses", "uses": ["Becoming.Naturals.add_congr", "Becoming.SurvivingDraws.draw_sum_succ", "Becoming.TypicalRuns.courses_records", "Becoming.TypicalRuns.total_listing", "Becoming.Typicality.total_extend", "Becoming.mul_assoc_nat", "Becoming.total_add", "Becoming.total_congr", "Becoming.total_mul"]}
+{"name": "Becoming.UnseenOnAverage.fair_course", "uses": ["Becoming.TypicalRuns.records_weight", "Becoming.Typicality.total_weight", "Becoming.UnseenOnAverage.fair_half", "Becoming.UnseenOnAverage.next_value", "Becoming.UnseenOnAverage.whole_completions"]}
+{"name": "Becoming.UnseenOnAverage.fair_half", "uses": ["Becoming.Loops.total_mul_const", "Becoming.UnseenOnAverage.paired_misses", "Becoming.UnseenOnAverage.whole_completions", "Becoming.total_congr"]}
+{"name": "Becoming.UnseenOnAverage.independent_coins", "uses": ["Becoming.Routes.total_joinMap", "Becoming.SurvivingDraws.sum_swap", "Becoming.UnseenOnAverage.paired_misses", "Becoming.mul_assoc_nat", "Becoming.openSteps.eq_1", "Becoming.total_congr", "Becoming.total_map", "Becoming.total_mul"]}
+{"name": "Becoming.UnseenOnAverage.lighter_eq_iff_majority", "uses": ["Becoming.Loops.total_mul_const", "Becoming.Loops.zero_or_pos", "Becoming.Naturals.mul_lt_mul_of_pos", "Becoming.UnseenOnAverage.lighter_le_opposite", "Becoming.UnseenOnAverage.opposite_eq_min_iff", "Becoming.UnseenOnAverage.paired_misses", "Becoming.total_le", "Becoming.total_lt_of_mem"]}
+{"name": "Becoming.UnseenOnAverage.lighter_le", "uses": ["Becoming.Loops.total_mul_const", "Becoming.UnseenOnAverage.lighter_le_opposite", "Becoming.UnseenOnAverage.paired_misses", "Becoming.total_le"]}
+{"name": "Becoming.UnseenOnAverage.lighter_le_opposite", "uses": ["Becoming.CoreHelpers.natMin_le_left", "Becoming.CoreHelpers.natMin_le_right"]}
+{"name": "Becoming.UnseenOnAverage.majority_attains", "uses": ["Becoming.UnseenOnAverage.lighter_eq_iff_majority"]}
+{"name": "Becoming.UnseenOnAverage.next_value", "uses": ["Becoming.ConditionalWeights.mass_congr", "Becoming.ConditionalWeights.mass_eq_total", "Becoming.ConditionalWeights.mass_map", "Becoming.TypicalRuns.courses_records", "Becoming.TypicalRuns.total_listing"]}
+{"name": "Becoming.UnseenOnAverage.opposite_eq_min_iff", "uses": ["Becoming.CoreHelpers.natMin_eq_left", "Becoming.CoreHelpers.natMin_eq_right", "Becoming.CoreHelpers.natMin_le_left", "Becoming.CoreHelpers.natMin_le_right"]}
+{"name": "Becoming.UnseenOnAverage.paired_misses", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.ConditionalWeights.mass_joinMap", "Becoming.total_congr"]}
+{"name": "Becoming.UnseenOnAverage.silence", "uses": ["Becoming.ConditionalWeights.mass_none"]}
+{"name": "Becoming.UnseenOnAverage.silence_below_floor", "uses": ["Becoming.UnseenOnAverage.silence"]}
+{"name": "Becoming.UnseenOnAverage.three_to_one", "uses": []}
+{"name": "Becoming.UnseenOnAverage.whole_completions", "uses": ["Becoming.ConditionalWeights.evidence", "Becoming.ConditionalWeights.mass_eq_total", "Becoming.Loops.total_mul_const"]}

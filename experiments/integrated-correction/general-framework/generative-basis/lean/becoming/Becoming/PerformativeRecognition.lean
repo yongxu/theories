@@ -7,8 +7,8 @@ import Becoming.PremiseRecognition
 /-!
 # Performative and Goodharted Premise Recognition (`Becoming.PerformativeRecognition`)
 
-AI-written (Wave 3 Rule 2 Track R2, 25 November 2026; promoted to core `Becoming` in Wave II
-Core Convergence, 25 November 2026). Every declaration compiles from Lean's prelude (`Init` +
+Wave 3 Rule 2 Track R2, 25 November 2026; promoted to core `Becoming` in Wave II
+Core Convergence, 25 November 2026. Every declaration compiles from Lean's prelude (`Init` +
 `Becoming` core) with an empty axiom report (`0` axioms, `0` `propext`, `0` `Classical.choice`,
 `0` `Quot.sound`, `0` `sorry`, `0` `private`, `0` unnamed `instance`s, and `0` `MARKET_WORDS` in
 declaration names).

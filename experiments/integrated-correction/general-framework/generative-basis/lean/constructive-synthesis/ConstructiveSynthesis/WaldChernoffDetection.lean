@@ -7,7 +7,7 @@ import Mathlib.Tactic
 /-!
 # Active Sequential Detection, Adaptive KL Chain Rule, & Wald–Chernoff Lower Bound (`ConstructiveSynthesis.WaldChernoff`)
 
-AI-written (Wave 3B Pillar 4, 28 November 2026). Formalized in Lean 4.30.0-rc2 over `ℝ` using
+Wave 3B Pillar 4, 28 November 2026. Formalized in Lean 4.30.0-rc2 over `ℝ` using
 `FreeEnergyReals` (`Becoming.FreeEnergy.divergence`, `surprisal_le_freeEnergy`), finite observation
 distributions (`ObservationalFidelity.FinDist`), and `Mathlib.Analysis.SpecialFunctions.Log.Basic`.
 Every declaration depends only on Lean's three standard axioms (`propext`, `Classical.choice`,

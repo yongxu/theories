@@ -416,13 +416,9 @@ theorem settles_within {f : Nat → Nat} (mono : ∀ x y, x ≤ y → f x ≤ f 
     (down : f d ≤ d) :
     ∃ k, k ≤ d ∧ f ((Law.run f d).state k) = (Law.run f d).state k ∧
       ∀ n, k ≤ n → (Law.run f d).state n = (Law.run f d).state k :=
-  match settled_or_fallen mono down d with
-  | Or.inl ⟨k, le, fixed⟩ => ⟨k, le, fixed, fun _ later => stays_from_fixed fixed later⟩
-  | Or.inr fallen =>
-    have closed : (Law.run f d).state d = 0 := eq_zero_of_add_le fallen
-    have fixed : f ((Law.run f d).state d) = (Law.run f d).state d :=
-      (Nat.eq_zero_of_le_zero (closed ▸ never_rises mono down d)).trans closed.symm
-    ⟨d, Nat.le_refl d, fixed, fun _ later => stays_from_fixed fixed later⟩
+  match Becoming.Kernel.Enriched.antitone_chain_stabilizes (fun n => (Law.run f d).state n)
+      (never_rises mono down) with
+  | ⟨k, le, fixed⟩ => ⟨k, le, fixed, fun _ later => stays_from_fixed fixed later⟩
 
 /-- **The bound `d` of settling is exact.** `Nat.pred` keeps order and does not raise any start,
 and under it the course meets no value it keeps before turn `d`. -/

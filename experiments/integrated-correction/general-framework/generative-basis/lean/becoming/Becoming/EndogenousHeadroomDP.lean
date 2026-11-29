@@ -4,7 +4,7 @@ import Becoming.EndogenousDetectionRace
 /-!
 # Exact Minimum Headroom DP (`Becoming.EndogenousHeadroomDP`)
 
-AI-written (`0`-axiom `Init`-only prototype, 26 November 2026), implementing Astra Ultra's `P1`
+`0`-axiom `Init`-only prototype, 26 November 2026, implementing Astra Ultra's `P1`
 minimax headroom dynamic program extending `Becoming.EndogenousDetectionRace` Part C:
 
 1. **Part 1 — Minimax Headroom DP & Constructive Synthesis (`minHeadroom_le_iff_exists_strategy`):**

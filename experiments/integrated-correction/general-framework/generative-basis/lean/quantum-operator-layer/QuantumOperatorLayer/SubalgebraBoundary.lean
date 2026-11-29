@@ -7,7 +7,7 @@ import Mathlib.Algebra.Order.Floor.Ring
 /-!
 # Endogenous Subalgebra Boundaries (`SubalgebraBoundary` — Capability 2)
 
-AI-written (`Worker M2c`, 26 November 2026). Formalizes finite-dimensional Type I von Neumann
+`Worker M2c`, 26 November 2026. Formalizes finite-dimensional Type I von Neumann
 subalgebras `A ≅ ⊕_α (M_{I_α}(ℂ) ⊗ I_{J_α})` on `SectorIdx I J := (α : Λ) × (I α × J α)` and their
 endogenously induced commutant `A'`, center / edge-mode algebra `Z(A) = A ⊓ A'`, trace-preserving
 conditional expectations `E_A`, `E_{A'}`, classical edge-mode law `edgeLaw : FinDist Λ`, and

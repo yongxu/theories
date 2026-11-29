@@ -17,7 +17,7 @@ import Becoming.CoreHelpers
 /-!
 # Alignment Spine (`L5`): Composed `L0–L3` Persistence, Failure Dichotomy, and Sharpness Suite
 
-This module (`AI-written` for Wave 2 Pillar `L5`) completes the Lean sufficiency wave in the
+This module (Wave 2 Pillar `L5`) completes the Lean sufficiency wave in the
 pure `Init`-only Core (`0` axioms, `0` `sorry`, zero Mathlib imports, strict `L2` layering):
 
 * **Part 1 — Composed 3-Pillar Open Alignment Architecture (`ComposedSpine`)**:
@@ -29,7 +29,9 @@ pure `Init`-only Core (`0` axioms, `0` `sorry`, zero Mathlib imports, strict `L2
   `master_spine_upgrade_turning_viable`, `master_spine_live_reconfig_viable`,
   `master_spine_upgrade_fleet_viable`, `master_spine_upgrade_scope_viable`), internalized
   hidden-port closure via `OpenComponent.hide` (`withHiddenSite`, `master_spine_hide_viable`),
-  synchronous multi-scale transfer (`master_spine_multiscale_transfer`), and the concrete
+  the decoupled synchronous product of two lax simulations
+  (`prodProcess_kernel_reserveSafe_transformsViably_of_laxSim`, with `TransformsViably` from the
+  supplied persistence and turnover hypotheses), and the concrete
   non-vacuous inhabited-`Int` witness `MasterSpineWitness.witness_viable`.
 
 * **Part 2 — Structural Failure Dichotomy & Metaethical Boundary (`AlignmentDichotomy`)**:
@@ -1210,11 +1212,13 @@ theorem master_spine_hide_viable {P Env : Type}
   have hInv := res.2.closed.reach hReach res.1
   exact OpenComposition.hideContract_keeps_hidden hInv.1 ()
 
-/-- **Theorem 1.8 (`master_spine_multiscale_transfer`)**: Synchronous `prodProcess` compositional
-lax simulation (`OpenComposition.compose_laxSim_max`) transfers a macro `Viability.Certificate` via
-`lax_kernel_of_certificate` into `Viability.Kernel`, `ReserveSafe` via `Viability.Kernel.run`, and
-macro-capability `TransformsViably` (explicitly scoped strictly to decoupled `prodProcess`). -/
-theorem master_spine_multiscale_transfer
+/-- **`prodProcess_kernel_reserveSafe_transformsViably_of_laxSim`**: for the decoupled
+synchronous product `OpenComposition.prodProcess P₁ P₂` of two lax simulations only. The
+`Viability.Kernel` conjunct is `lax_kernel_of_certificate` applied to
+`OpenComposition.compose_laxSim_max` and the macro certificate `certQ`; `ReserveSafe` along the
+given run `r` comes from `Viability.Kernel.run`; `TransformsViably` is assembled from that
+`ReserveSafe` and the SUPPLIED hypotheses `macro_persist` and `micro_turnover`. -/
+theorem prodProcess_kernel_reserveSafe_transformsViably_of_laxSim
     {S₁ A₁ Q₁ B₁ S₂ A₂ Q₂ B₂ F C K_cap : Type}
     {P₁ : Process S₁ A₁} {R₁ : Process Q₁ B₁} {π₁ : S₁ → Q₁} {M₁ : SlackDist Q₁}
     {P₂ : Process S₂ A₂} {R₂ : Process Q₂ B₂} {π₂ : S₂ → Q₂} {M₂ : SlackDist Q₂}

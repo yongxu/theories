@@ -5,7 +5,7 @@ import GenerativeCore
 /-!
 # Core Kernel I — Modal Box, Indistinguishability Bus, Parameter Firewall, and `Gfp` (`Becoming.Kernel.Modal`)
 
-AI-written (Core Kernel I, 28 November 2026). Pure `0`-axiom, `Init`-only relational modal nucleus
+Core Kernel I, 28 November 2026. Pure `0`-axiom, `Init`-only relational modal nucleus
 depending only on `Becoming.Prelude`, `Becoming.GrammarLaws`, and `GenerativeCore` (`0` axioms,
 `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorry`, `0` warnings).
 
@@ -169,6 +169,104 @@ theorem widening_refines_separates {U : Type u} {AgreeCoarse AgreeWide : U → U
    hSep,
    ⟨u₁, u₂, hCoarse, hSep⟩⟩
 
+/-! ### Exact reading through a summary: typed answers, on a part of the carrier
+
+29 November 2026. The general form of the contextual-summary law
+`exactSummary_iff_fibers` below, which is its case at Prop-valued answers on the whole carrier.
+A judge `judge : Q → W` sees a state only through its summary `q : S → Q`. Its output `w` reads
+an answer `a : V` where `reads w a`; `same` compares answers. The uses are `reads := Eq` or its
+mirror `fun w a => a = w` (a decoder into a type), `reads := Iff` (a Prop-valued decoder) and
+`reads := fun o a => o = some a` (a partial decoder).
+
+* **One way, no section.** One output reads at most one answer up to `same` (`hOne`). So a judge
+  right at two states with one summary forces their answers alike (`merged_reads_alike`); on a
+  part `D` of the carrier this is `judge_alike_on`, and a merged pair of `D` with answers apart
+  refutes every judge (`merged_refutes_judge`).
+* **The converse needs a decoder; two constructions give one.** A chooser that answers, at each
+  summary met on `D`, with the answer of some state of `D` having that summary is exact wherever
+  the answers are alike on merged states (`realized_judge_exact`): a section of the summary, a
+  partial section, and the first listed member of a listed part are such choosers. For
+  Prop-valued answers no chooser is needed: the decoder "some state with this summary has the
+  property" (`fiberDecode`) is exact exactly where the property passes along merged states
+  (`fiberDecode_exact_iff`); at one context this is `reads_off_iff_fibers`. -/
+
+universe x
+
+/-- **A judge right at two merged states forces their answers alike (`merged_reads_alike`).**
+Premise `hOne`: one output reads at most one answer up to `same`. Where the judge's output at
+summary `k` reads `a`, its output at `k'` reads `b`, and `k = k'`, the answers `a` and `b` are
+the same. No section, decision or domain is used. -/
+theorem merged_reads_alike {Q : Type u} {W : Type v} {V : Type w}
+    {reads : W → V → Prop} {same : V → V → Prop}
+    (hOne : ∀ w a b, reads w a → reads w b → same a b)
+    {judge : Q → W} {k k' : Q} (hk : k = k') {a b : V}
+    (ha : reads (judge k) a) (hb : reads (judge k') b) : same a b :=
+  hOne (judge k') a b (Eq.subst (motive := fun z => reads (judge z) a) hk ha) hb
+
+/-- **On a part `D` of the carrier, a judge of `f` through `q` forces `f` alike across the states
+of `D` that `q` merges (`judge_alike_on`).** -/
+theorem judge_alike_on {S : Type u} {Q : Type v} {W : Type w} {V : Type x}
+    {reads : W → V → Prop} {same : V → V → Prop}
+    (hOne : ∀ w a b, reads w a → reads w b → same a b)
+    {D : S → Prop} {q : S → Q} {f : S → V} {judge : Q → W}
+    (hJudge : ∀ s, D s → reads (judge (q s)) (f s)) :
+    ∀ s t, D s → D t → q s = q t → same (f s) (f t) :=
+  fun s t hs ht hq => merged_reads_alike hOne hq (hJudge s hs) (hJudge t ht)
+
+/-- **A merged pair with answers apart refutes every judge (`merged_refutes_judge`).** Two states
+of `D` with one summary whose answers are not the same: no judge reading only the summary gives
+`f` at every state of `D`. -/
+theorem merged_refutes_judge {S : Type u} {Q : Type v} {W : Type w} {V : Type x}
+    {reads : W → V → Prop} {same : V → V → Prop}
+    (hOne : ∀ w a b, reads w a → reads w b → same a b)
+    {D : S → Prop} {q : S → Q} {f : S → V} {s t : S}
+    (hs : D s) (ht : D t) (hq : q s = q t) (hApart : ¬ same (f s) (f t)) :
+    ¬ ∃ judge : Q → W, ∀ u, D u → reads (judge (q u)) (f u) :=
+  fun ⟨_, hJudge⟩ => hApart (judge_alike_on hOne hJudge s t hs ht hq)
+
+/-- **A chooser that answers with a member of the fibre is exact where the answers are alike on
+merged states (`realized_judge_exact`).** Premise `hResp`: reading passes along `same`. Premise
+`hPick`: at the summary of each state of `D`, `pick` reads the answer of some state of `D` with
+that summary. Then, where `f` is alike across the states of `D` that `q` merges, `pick` reads `f`
+at every state of `D`. (An exact judge meets `hPick` at the state itself, so `hPick` is the whole
+of what the converse of `judge_alike_on` needs beyond its conclusion.) -/
+theorem realized_judge_exact {S : Type u} {Q : Type v} {W : Type w} {V : Type x}
+    {reads : W → V → Prop} {same : V → V → Prop}
+    (hResp : ∀ w a b, reads w a → same a b → reads w b)
+    {D : S → Prop} {q : S → Q} {f : S → V} {pick : Q → W}
+    (hPick : ∀ s, D s → ∃ t, D t ∧ q t = q s ∧ reads (pick (q s)) (f t))
+    (hAlike : ∀ s t, D s → D t → q s = q t → same (f s) (f t)) :
+    ∀ s, D s → reads (pick (q s)) (f s) :=
+  fun s hs =>
+    match hPick s hs with
+    | ⟨t, ht, hq, hRead⟩ => hResp (pick (q s)) (f t) (f s) hRead (hAlike t s ht hs hq)
+
+/-- The canonical Prop-valued decoder of `P` through `q`: some state with summary `z` has `P`. -/
+def fiberDecode {S : Type u} {Q : Type v} (q : S → Q) (P : S → Prop) (z : Q) : Prop :=
+  ∃ s, q s = z ∧ P s
+
+/-- **The canonical decoder is exact exactly where the property passes along merged states
+(`fiberDecode_exact_iff`).** No section is used; the right side is `Closed (fun s t => q s = q t) P`
+in the form of `closed_iff_respects`. -/
+theorem fiberDecode_exact_iff {S : Type u} {Q : Type v} (q : S → Q) (P : S → Prop) :
+    (∀ s, fiberDecode q P (q s) ↔ P s) ↔ ∀ s t, q s = q t → P s → P t :=
+  ⟨fun hExact s t hq =>
+     merged_reads_alike (reads := Iff) (same := fun a b => a → b)
+       (fun _ _ _ h h' ha => h'.mp (h.mpr ha)) (judge := fiberDecode q P) hq (hExact s) (hExact t),
+   fun hFib s => ⟨fun ⟨s', hq, hs'⟩ => hFib s' s hq hs', fun hs => ⟨s, rfl, hs⟩⟩⟩
+
+/-- **A property is read off a summary exactly where it is alike on merged states
+(`reads_off_iff_fibers`).** The one-context form of `exactSummary_iff_fibers`, with the decoder on
+the right of the `↔` as its callers write it. -/
+theorem reads_off_iff_fibers {S : Type u} {Q : Type v} (q : S → Q) (P : S → Prop) :
+    (∃ d : Q → Prop, ∀ s, P s ↔ d (q s)) ↔ ∀ s t, q s = q t → (P s ↔ P t) :=
+  ⟨fun ⟨d, hd⟩ s t hq =>
+     merged_reads_alike (reads := fun w a => a ↔ w) (same := Iff)
+       (fun _ _ _ h h' => h.trans h'.symm) (judge := d) hq (hd s) (hd t),
+   fun hFib =>
+     ⟨fiberDecode q P,
+      fun s => ((fiberDecode_exact_iff q P).mpr (fun s t hq => (hFib s t hq).mp) s).symm⟩⟩
+
 /-- Contextual indistinguishability across a family of predicates `live : C → S → Prop`. -/
 def ContextEq {C : Type u} {S : Type v} (live : C → S → Prop) (s t : S) : Prop :=
   ∀ c, live c s ↔ live c t
@@ -196,14 +294,12 @@ theorem contextEq_is_grammar_class {C : Type u} {S : Type v} (live : C → S →
 theorem exactSummary_iff_fibers {C : Type u} {S : Type v} {Q : Type w}
     (live : C → S → Prop) (q : S → Q) :
     ExactSummary live q ↔ ∀ s t, q s = q t → ContextEq live s t :=
-  ⟨fun ⟨_, hDec⟩ s t hEq c =>
-     ⟨fun hs => (hDec c t).mp (hEq ▸ (hDec c s).mpr hs),
-      fun ht => (hDec c s).mp (hEq.symm ▸ (hDec c t).mpr ht)⟩,
+  ⟨fun ⟨decode, hDec⟩ s t hEq c =>
+     merged_reads_alike (reads := Iff) (same := Iff) (fun _ _ _ h h' => h.symm.trans h')
+       (judge := decode c) hEq (hDec c s) (hDec c t),
    fun hFib =>
-     ⟨fun c z => ∃ s, q s = z ∧ live c s,
-      fun c s =>
-        ⟨fun ⟨s', hEq, hLive⟩ => (hFib s' s hEq c).mp hLive,
-         fun hs => ⟨s, rfl, hs⟩⟩⟩⟩
+     ⟨fun c => fiberDecode q (live c),
+      fun c => (fiberDecode_exact_iff q (live c)).mpr fun s t hEq => (hFib s t hEq c).mp⟩⟩
 
 /-- Contextual exactness is equivalent to modal closure of every context slice `live c` under `q`-fibers. -/
 theorem exactSummary_iff_closed_fibers {C : Type u} {S : Type v} {Q : Type w}

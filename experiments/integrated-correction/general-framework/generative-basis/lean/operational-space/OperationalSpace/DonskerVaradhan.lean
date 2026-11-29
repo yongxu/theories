@@ -13,7 +13,7 @@ import GenerativeViability.Core
 /-!
 # Donsker–Varadhan Risk-Sensitive Variational Duality (`OperationalSpace.DonskerVaradhan`)
 
-AI-written (Core Kernel II, 28 November 2026) on branch `level1-kernel-20261128`.
+Core Kernel II, 28 November 2026 on branch `level1-kernel-20261128`.
 Single-parameter risk-sensitivity unification (`θ ∈ (0, ∞]`) replacing the two-branch `τ ∈ {0, 1}`
 switch in `GenerativeViability.ContinuousFEPBridge`:
 

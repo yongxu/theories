@@ -1,0 +1,2222 @@
+{
+ "counts": {
+  "marks": 18,
+  "owed": 208,
+  "nfc": 48,
+  "letters": 3,
+  "not-found": 7,
+  "exact": 119
+ },
+ "results": [
+  {
+   "saying": "s-abrahamic-lev-jubilee",
+   "result": "marks",
+   "file": "sefaria.org/Leviticus.25.hebrew.json",
+   "sha256": "e746f23763aa45943e662867083b951682f4867b77057446b82f97d3124a0121"
+  },
+  {
+   "saying": "s-abrahamic-lev-ownership",
+   "result": "marks",
+   "file": "sefaria.org/Leviticus.25.hebrew.json",
+   "sha256": "e746f23763aa45943e662867083b951682f4867b77057446b82f97d3124a0121"
+  },
+  {
+   "saying": "s-abrahamic-lev-servants",
+   "result": "owed",
+   "file": "sefaria.org/Leviticus.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-lev-gleaning",
+   "result": "marks",
+   "file": "sefaria.org/Leviticus.19.hebrew.json",
+   "sha256": "075cb05967b1eafbe73b57ce899481b2a02b240b23fee71373d1d82ceeba54b5"
+  },
+  {
+   "saying": "s-abrahamic-lev-fallow",
+   "result": "marks",
+   "file": "sefaria.org/Leviticus.25.hebrew.json",
+   "sha256": "e746f23763aa45943e662867083b951682f4867b77057446b82f97d3124a0121"
+  },
+  {
+   "saying": "s-abrahamic-lev-exile-rest",
+   "result": "owed",
+   "file": "sefaria.org/Leviticus.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-lev-neighbour",
+   "result": "marks",
+   "file": "sefaria.org/Leviticus.19.hebrew.json",
+   "sha256": "075cb05967b1eafbe73b57ce899481b2a02b240b23fee71373d1d82ceeba54b5"
+  },
+  {
+   "saying": "s-abrahamic-lev-stranger",
+   "result": "marks",
+   "file": "sefaria.org/Leviticus.19.hebrew.json",
+   "sha256": "075cb05967b1eafbe73b57ce899481b2a02b240b23fee71373d1d82ceeba54b5"
+  },
+  {
+   "saying": "s-abrahamic-deut-remission",
+   "result": "nfc",
+   "file": "sefaria.org/Deuteronomy.15.hebrew.json",
+   "sha256": "a0e80418efabe43fe4b0f01a35b6349302ae31625fa5e42a9057be9043c1e204"
+  },
+  {
+   "saying": "s-abrahamic-ex-fallow",
+   "result": "owed",
+   "file": "sefaria.org/Exodus.24.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-ex-sabbath",
+   "result": "owed",
+   "file": "sefaria.org/Exodus.24.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-deut-sabbath",
+   "result": "nfc",
+   "file": "sefaria.org/Deuteronomy.5.hebrew.json",
+   "sha256": "a34dee17e08e1ad5ab4c5d143c144905cd171e736efc4f4b033cb29541cf651a"
+  },
+  {
+   "saying": "s-abrahamic-deut-prophecy",
+   "result": "owed",
+   "file": "sefaria.org/Deuteronomy.15.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-gen-dominion",
+   "result": "marks",
+   "file": "sefaria.org/Genesis.1.hebrew.json",
+   "sha256": "ba001c981fdd7c93c3e71f73742a2ce4f131924ec8f3dc99a87d81acdae42cba"
+  },
+  {
+   "saying": "s-abrahamic-gen-garden",
+   "result": "letters",
+   "file": "sefaria.org/Genesis.2.hebrew.json",
+   "sha256": "0a6f35f52c8c0f6cc9103d331d7d73db8e9a0016e823e1829b4809f4f3fcb24d"
+  },
+  {
+   "saying": "s-abrahamic-gen-good",
+   "result": "owed",
+   "file": "sefaria.org/Genesis.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-deut-interest",
+   "result": "owed",
+   "file": "sefaria.org/Deuteronomy.15.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-gen-lamech",
+   "result": "marks",
+   "file": "sefaria.org/Genesis.4.hebrew.json",
+   "sha256": "3c69deb005506b0bfad4c0987a6466c9f4cc28f34c65351827bcac5b0d72d4d9"
+  },
+  {
+   "saying": "s-abrahamic-ex-talion",
+   "result": "marks",
+   "file": "sefaria.org/Exodus.21.hebrew.json",
+   "sha256": "d08b7c4daedd4e14f55fc8095ea5d0ddbcd7660b56cba64b20234c6b62481ddc"
+  },
+  {
+   "saying": "s-abrahamic-ex-deliverance",
+   "result": "owed",
+   "file": "sefaria.org/Exodus.24.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-ex-freedom",
+   "result": "owed",
+   "file": "sefaria.org/Exodus.24.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-ex-covenant-blood",
+   "result": "nfc",
+   "file": "sefaria.org/Exodus.24.hebrew.json",
+   "sha256": "706f4075947d9a21480a14317a6758aad484fcc36f6fe3351d52e856b11f4a44"
+  },
+  {
+   "saying": "s-abrahamic-deut-sanctions",
+   "result": "owed",
+   "file": "sefaria.org/Deuteronomy.15.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-gen-babel",
+   "result": "marks",
+   "file": "sefaria.org/Genesis.11.hebrew.json",
+   "sha256": "60c12004d948354d3b803eb3cd54dad3d65c907a734247e2115b4bbf25049fb3"
+  },
+  {
+   "saying": "s-abrahamic-amos-justice",
+   "result": "nfc",
+   "file": "sefaria.org/Amos.5.hebrew.json",
+   "sha256": "2e2b2adb6a271683e1e9335644a8916a562e7d44b6d83e18cc127f5b5e14bae4"
+  },
+  {
+   "saying": "s-abrahamic-isa-orphan-widow",
+   "result": "nfc",
+   "file": "sefaria.org/Isaiah.1.hebrew.json",
+   "sha256": "38113ad9c16de91c21f37d804101fc22e35cd8316d11df35e0857021a55097cb"
+  },
+  {
+   "saying": "s-abrahamic-job-destruction",
+   "result": "marks",
+   "file": "sefaria.org/Job.9.hebrew.json",
+   "sha256": "7baa883d233c90a8b6617a33c7f1166b08220fc4a68e88edfb5a437d7576c2d0"
+  },
+  {
+   "saying": "s-abrahamic-job-without-cause",
+   "result": "nfc",
+   "file": "sefaria.org/Job.2.hebrew.json",
+   "sha256": "c04c309ba88f092a690d17bc16a1aab3955e64d6492b478341c0e2356f583ba1"
+  },
+  {
+   "saying": "s-abrahamic-job-friends",
+   "result": "owed",
+   "file": "sefaria.org/Job.2.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-chron-land-rest",
+   "result": "owed",
+   "file": "sefaria.org/II_Chronicles.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-nathan-david",
+   "result": "owed",
+   "file": "sefaria.org/II_Samuel.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-elijah-ahab",
+   "result": "owed",
+   "file": "sefaria.org/I_Kings.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-amos-bethel",
+   "result": "owed",
+   "file": "sefaria.org/Amos.5.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-jer-hearing",
+   "result": "owed",
+   "file": "sefaria.org/Jeremiah.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-jer-prison",
+   "result": "owed",
+   "file": "sefaria.org/Jeremiah.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-jer-cistern",
+   "result": "owed",
+   "file": "sefaria.org/Jeremiah.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-micaiah",
+   "result": "owed",
+   "file": "sefaria.org/I_Kings.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-jer-peace",
+   "result": "owed",
+   "file": "sefaria.org/Jeremiah.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-hosea-mercy",
+   "result": "owed",
+   "file": "sefaria.org/Hosea.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-micah-requires",
+   "result": "owed",
+   "file": "sefaria.org/Micah.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-ps-earth",
+   "result": "owed",
+   "file": "sefaria.org/Psalms.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-isa-longevity",
+   "result": "owed",
+   "file": "sefaria.org/Isaiah.1.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-dan-awakening",
+   "result": "owed",
+   "file": "sefaria.org/Daniel.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-eccl-retribution",
+   "result": "owed",
+   "file": "sefaria.org/Ecclesiastes.3.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-eccl-reversal-of-deserts",
+   "result": "owed",
+   "file": "sefaria.org/Ecclesiastes.3.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-jonah-cattle",
+   "result": "marks",
+   "file": "sefaria.org/Jonah.4.hebrew.json",
+   "sha256": "35b05ec806d05826adfdc8b3d4653036b29f02da9e23c00968d2e1cc07a6f6de"
+  },
+  {
+   "saying": "s-abrahamic-josiah-scroll",
+   "result": "owed",
+   "file": "sefaria.org/II_Kings.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-josiah-pledge",
+   "result": "owed",
+   "file": "sefaria.org/II_Kings.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-chron-josiah",
+   "result": "owed",
+   "file": "sefaria.org/II_Chronicles.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-neh-reading",
+   "result": "owed",
+   "file": "sefaria.org/Nehemiah.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-jer-covenant",
+   "result": "owed",
+   "file": "sefaria.org/Jeremiah.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-eccl-recurring",
+   "result": "owed",
+   "file": "sefaria.org/Ecclesiastes.3.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-isa-new",
+   "result": "owed",
+   "file": "sefaria.org/Isaiah.1.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-prov-hearing",
+   "result": "nfc",
+   "file": "sefaria.org/Proverbs.18.hebrew.json",
+   "sha256": "571d6b7b1075fc3d65d57a3a04f4055e918638a54b5027812432987a62dcb00a"
+  },
+  {
+   "saying": "s-abrahamic-eccl-seasons",
+   "result": "owed",
+   "file": "sefaria.org/Ecclesiastes.3.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-eccl-mortality",
+   "result": "owed",
+   "file": "sefaria.org/Ecclesiastes.3.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-eccl-enjoyment",
+   "result": "nfc",
+   "file": "sefaria.org/Ecclesiastes.3.hebrew.json",
+   "sha256": "de1f6207296264cbc316b24a3603184f74f21d58d998cdbc2bbff459f3e9ef0b"
+  },
+  {
+   "saying": "s-abrahamic-prov-reverence",
+   "result": "nfc",
+   "file": "sefaria.org/Proverbs.1.hebrew.json",
+   "sha256": "ba301350dcaa6076b5dde9a5bd124d6ce268a4813b253bf293f1552f72d003c4"
+  },
+  {
+   "saying": "s-abrahamic-lev-strengthen",
+   "result": "marks",
+   "file": "sefaria.org/Leviticus.25.hebrew.json",
+   "sha256": "e746f23763aa45943e662867083b951682f4867b77057446b82f97d3124a0121"
+  },
+  {
+   "saying": "s-abrahamic-peah-size",
+   "result": "nfc",
+   "file": "sefaria.org/Mishnah_Peah.1.hebrew.json",
+   "sha256": "8a8ac8915940b5b15a5d4db9ca67e5d188d53a311f1b3994bd0d73abc70dbddb"
+  },
+  {
+   "saying": "s-abrahamic-peah-admission",
+   "result": "owed",
+   "file": "sefaria.org/Mishnah_Peah.1.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-sheviit-prozbul",
+   "result": "nfc",
+   "file": "sefaria.org/Mishnah_Sheviit.10.hebrew.json",
+   "sha256": "721bb348466186585226625b7a8994af0a1cca67fffb08382a006e9bc42ee4c2"
+  },
+  {
+   "saying": "s-abrahamic-gittin-prozbul",
+   "result": "owed",
+   "file": "sefaria.org/Mishnah_Gittin.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-avot-three",
+   "result": "nfc",
+   "file": "sefaria.org/Pirkei_Avot.1.hebrew.json",
+   "sha256": "fd61fe6440056602b62211d2daf6e315c5dd29e5f3433539ba0128bb3359cf57"
+  },
+  {
+   "saying": "s-abrahamic-damages",
+   "result": "nfc",
+   "file": "sefaria.org/Mishnah_Bava_Kamma.8.hebrew.json",
+   "sha256": "01ff15e361e98db273bc8c36f4202f5b119baa3c3d12abd88d9513d285f5c9f1"
+  },
+  {
+   "saying": "s-abrahamic-eduyot-reliance",
+   "result": "nfc",
+   "file": "sefaria.org/Mishnah_Eduyot.1.hebrew.json",
+   "sha256": "a1c0bf5fdb7e28e34f55044d6eba700637064bd395388b64a74da2aeb00f0c2c"
+  },
+  {
+   "saying": "s-abrahamic-eduyot-attribution",
+   "result": "nfc",
+   "file": "sefaria.org/Mishnah_Eduyot.1.hebrew.json",
+   "sha256": "a1c0bf5fdb7e28e34f55044d6eba700637064bd395388b64a74da2aeb00f0c2c"
+  },
+  {
+   "saying": "s-abrahamic-unanimous-court",
+   "result": "owed",
+   "file": "sefaria.org/Sanhedrin.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-eruvin-hillel",
+   "result": "owed",
+   "file": "sefaria.org/Eruvin.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-gifts-independence",
+   "result": "nfc",
+   "file": "sefaria.org/Mishneh_Torah__Gifts_to_the_Poor.10.hebrew.json",
+   "sha256": "a7f19320259661c794c30a99a505c8c775cf8b9997cf5cf30b615f8fd8fb3ac1"
+  },
+  {
+   "saying": "s-abrahamic-repentance",
+   "result": "owed",
+   "file": "sefaria.org/Mishneh_Torah__Repentance.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-q112",
+   "result": "nfc",
+   "file": "tanzil.net/quran-uthmani.xml",
+   "sha256": "8c5aeae20363a98f6963720d29fce040ca8b56a8e75f8b564c257fce7f6d0417"
+  },
+  {
+   "saying": "s-abrahamic-q-incomparable",
+   "result": "not-found",
+   "file": "tanzil.net/quran-uthmani.xml",
+   "sha256": "8c5aeae20363a98f6963720d29fce040ca8b56a8e75f8b564c257fce7f6d0417"
+  },
+  {
+   "saying": "s-abrahamic-q-righteousness",
+   "result": "nfc",
+   "file": "tanzil.net/quran-uthmani.xml",
+   "sha256": "8c5aeae20363a98f6963720d29fce040ca8b56a8e75f8b564c257fce7f6d0417"
+  },
+  {
+   "saying": "s-abrahamic-q-community-duty",
+   "result": "letters",
+   "file": "tanzil.net/quran-uthmani.xml",
+   "sha256": "8c5aeae20363a98f6963720d29fce040ca8b56a8e75f8b564c257fce7f6d0417"
+  },
+  {
+   "saying": "s-abrahamic-q-mutual-duty",
+   "result": "owed",
+   "file": "tanzil.net/quran-uthmani.xml"
+  },
+  {
+   "saying": "s-abrahamic-q-khalifa",
+   "result": "owed",
+   "file": "tanzil.net/quran-uthmani.xml"
+  },
+  {
+   "saying": "s-abrahamic-q-trust",
+   "result": "owed",
+   "file": "tanzil.net/quran-uthmani.xml"
+  },
+  {
+   "saying": "s-abrahamic-q-workmanship",
+   "result": "nfc",
+   "file": "tanzil.net/quran-uthmani.xml",
+   "sha256": "8c5aeae20363a98f6963720d29fce040ca8b56a8e75f8b564c257fce7f6d0417"
+  },
+  {
+   "saying": "s-abrahamic-q-deeds",
+   "result": "owed",
+   "file": "tanzil.net/quran-uthmani.xml"
+  },
+  {
+   "saying": "s-abrahamic-q-animals",
+   "result": "nfc",
+   "file": "tanzil.net/quran-uthmani.xml",
+   "sha256": "8c5aeae20363a98f6963720d29fce040ca8b56a8e75f8b564c257fce7f6d0417"
+  },
+  {
+   "saying": "s-abrahamic-q-riba",
+   "result": "owed",
+   "file": "tanzil.net/quran-uthmani.xml"
+  },
+  {
+   "saying": "s-abrahamic-q-debtor",
+   "result": "letters",
+   "file": "tanzil.net/quran-uthmani.xml",
+   "sha256": "8c5aeae20363a98f6963720d29fce040ca8b56a8e75f8b564c257fce7f6d0417"
+  },
+  {
+   "saying": "s-abrahamic-q-multiplied",
+   "result": "owed",
+   "file": "tanzil.net/quran-uthmani.xml"
+  },
+  {
+   "saying": "s-abrahamic-q-recipients",
+   "result": "not-found",
+   "file": "tanzil.net/quran-uthmani.xml",
+   "sha256": "8c5aeae20363a98f6963720d29fce040ca8b56a8e75f8b564c257fce7f6d0417"
+  },
+  {
+   "saying": "s-abrahamic-q-harvest",
+   "result": "owed",
+   "file": "tanzil.net/quran-uthmani.xml"
+  },
+  {
+   "saying": "s-abrahamic-q-talion",
+   "result": "exact",
+   "file": "tanzil.net/quran-uthmani.xml",
+   "sha256": "8c5aeae20363a98f6963720d29fce040ca8b56a8e75f8b564c257fce7f6d0417"
+  },
+  {
+   "saying": "s-abrahamic-q-repel",
+   "result": "nfc",
+   "file": "tanzil.net/quran-uthmani.xml",
+   "sha256": "8c5aeae20363a98f6963720d29fce040ca8b56a8e75f8b564c257fce7f6d0417"
+  },
+  {
+   "saying": "s-abrahamic-q-pardon",
+   "result": "nfc",
+   "file": "tanzil.net/quran-uthmani.xml",
+   "sha256": "8c5aeae20363a98f6963720d29fce040ca8b56a8e75f8b564c257fce7f6d0417"
+  },
+  {
+   "saying": "s-abrahamic-q-joseph",
+   "result": "nfc",
+   "file": "tanzil.net/quran-uthmani.xml",
+   "sha256": "8c5aeae20363a98f6963720d29fce040ca8b56a8e75f8b564c257fce7f6d0417"
+  },
+  {
+   "saying": "s-abrahamic-q-consultation",
+   "result": "exact",
+   "file": "tanzil.net/quran-uthmani.xml",
+   "sha256": "8c5aeae20363a98f6963720d29fce040ca8b56a8e75f8b564c257fce7f6d0417"
+  },
+  {
+   "saying": "s-abrahamic-q-balance",
+   "result": "exact",
+   "file": "tanzil.net/quran-uthmani.xml",
+   "sha256": "8c5aeae20363a98f6963720d29fce040ca8b56a8e75f8b564c257fce7f6d0417"
+  },
+  {
+   "saying": "s-abrahamic-small-herders",
+   "result": "owed",
+   "file": "ar.wikisource.org/صحيح_البخاري__كتاب_الجهاد_والسير.json"
+  },
+  {
+   "saying": "s-abrahamic-shafii-report",
+   "result": "exact",
+   "file": "ar.wikisource.org/كتاب_الرسالة__باب_الإجماع.json",
+   "sha256": "b99498b424ccd3afeef153196187925a3e26e39449171a945c2e6005438a38bf"
+  },
+  {
+   "saying": "s-abrahamic-shafii-consensus",
+   "result": "exact",
+   "file": "ar.wikisource.org/كتاب_الرسالة__باب_الإجماع.json",
+   "sha256": "b99498b424ccd3afeef153196187925a3e26e39449171a945c2e6005438a38bf"
+  },
+  {
+   "saying": "s-abrahamic-taymiyya-weights",
+   "result": "owed",
+   "file": "ar.wikisource.org/مجموع_الفتاوى__المجلد_الثامن_والعشرون.json"
+  },
+  {
+   "saying": "s-abrahamic-taymiyya-frauds",
+   "result": "owed",
+   "file": "ar.wikisource.org/مجموع_الفتاوى__المجلد_الثامن_والعشرون.json"
+  },
+  {
+   "saying": "s-abrahamic-taymiyya-hoards",
+   "result": "owed",
+   "file": "ar.wikisource.org/مجموع_الفتاوى__المجلد_الثامن_والعشرون.json"
+  },
+  {
+   "saying": "s-abrahamic-kathir-successors",
+   "result": "owed",
+   "file": "ar.wikisource.org/تفسير_ابن_كثير__سورة_البقرة.json"
+  },
+  {
+   "saying": "s-abrahamic-ghazali-causation",
+   "result": "owed",
+   "file": "ar.wikisource.org/تهافت_الفلاسفة_(الغزالي).json"
+  },
+  {
+   "saying": "s-abrahamic-ghazali-lawgiver",
+   "result": "owed",
+   "file": "ar.wikisource.org/المستصفى__الجزء_الأول.json"
+  },
+  {
+   "saying": "s-abrahamic-ghazali-renunciation",
+   "result": "owed",
+   "file": "ar.wikisource.org/المنقذ_من_الضلال.json"
+  },
+  {
+   "saying": "s-abrahamic-khaldun-rule",
+   "result": "owed",
+   "file": "ar.wikisource.org/مقدمة_ابن_خلدون__الفصل_السابع_عشر_في_أن_الغاية_التي_تجري_إليها_العصبية_هي_الملك.json"
+  },
+  {
+   "saying": "s-abrahamic-khaldun-obedience",
+   "result": "owed",
+   "file": "ar.wikisource.org/مقدمة_ابن_خلدون_-_الجزء_الثالث.json"
+  },
+  {
+   "saying": "s-abrahamic-khaldun-dynasty",
+   "result": "owed",
+   "file": "ar.wikisource.org/مقدمة_ابن_خلدون_-_الجزء_الثالث.json"
+  },
+  {
+   "saying": "s-abrahamic-khaldun-prestige",
+   "result": "owed",
+   "file": "ar.wikisource.org/مقدمة_ابن_خلدون__الفصل_الخامس_عشر_في_أن_نهاية_الحسب_في_العقب_الواحد_أربعة_آباء.json"
+  },
+  {
+   "saying": "s-abrahamic-khaldun-clients",
+   "result": "owed",
+   "file": "ar.wikisource.org/مقدمة_ابن_خلدون_-_الجزء_الثالث.json"
+  },
+  {
+   "saying": "s-abrahamic-khaldun-religious-call",
+   "result": "owed",
+   "file": "ar.wikisource.org/مقدمة_ابن_خلدون_-_الجزء_الثالث.json"
+  },
+  {
+   "saying": "s-abrahamic-khaldun-tax",
+   "result": "owed",
+   "file": "ar.wikisource.org/مقدمة_ابن_خلدون_-_الجزء_الثالث.json"
+  },
+  {
+   "saying": "s-abrahamic-khaldun-commerce",
+   "result": "owed",
+   "file": "ar.wikisource.org/مقدمة_ابن_خلدون_-_الجزء_الثالث.json"
+  },
+  {
+   "saying": "s-abrahamic-khaldun-takings",
+   "result": "owed",
+   "file": "ar.wikisource.org/مقدمة_ابن_خلدون_-_الجزء_الثالث.json"
+  },
+  {
+   "saying": "s-abrahamic-mark-commandments",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/Faithlife__SBLGNT/Mark.xml"
+  },
+  {
+   "saying": "s-abrahamic-luke-neighbour",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/Faithlife__SBLGNT/Luke.xml"
+  },
+  {
+   "saying": "s-abrahamic-luke-tower",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/Faithlife__SBLGNT/Luke.xml"
+  },
+  {
+   "saying": "s-abrahamic-paul-senses",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/Faithlife__SBLGNT/1Cor.xml"
+  },
+  {
+   "saying": "s-abrahamic-paul-weak",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/Faithlife__SBLGNT/1Cor.xml"
+  },
+  {
+   "saying": "s-abrahamic-paul-suffering",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/Faithlife__SBLGNT/1Cor.xml"
+  },
+  {
+   "saying": "s-abrahamic-grace",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/Faithlife__SBLGNT/Eph.xml"
+  },
+  {
+   "saying": "s-abrahamic-matt-talion",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/Faithlife__SBLGNT/Matt.xml"
+  },
+  {
+   "saying": "s-abrahamic-matt-forgiveness",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/Faithlife__SBLGNT/Matt.xml"
+  },
+  {
+   "saying": "s-abrahamic-rev-death",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/Faithlife__SBLGNT/Rev.xml"
+  },
+  {
+   "saying": "s-abrahamic-rev-second-death",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/Faithlife__SBLGNT/Rev.xml"
+  },
+  {
+   "saying": "s-abrahamic-augustine-relative",
+   "result": "owed",
+   "file": "la.wikisource.org/De_Trinitate_(ed._Migne).json"
+  },
+  {
+   "saying": "s-abrahamic-augustine-privation",
+   "result": "owed",
+   "file": "la.wikisource.org/Enchiridion_de_Fide,_Spe_et_Charitate.json"
+  },
+  {
+   "saying": "s-abrahamic-augustine-loves",
+   "result": "owed",
+   "file": "la.wikisource.org/De_civitate_Dei_(ed._Migne)__14.json"
+  },
+  {
+   "saying": "s-abrahamic-aquinas-mixed",
+   "result": "nfc",
+   "file": "thelatinlibrary.com/aquinas__q1.13.shtml",
+   "sha256": "e5dfb1e6820d05d7ff5966ff38976677435faf4b92f7a3d87a80da8903d00331"
+  },
+  {
+   "saying": "s-abrahamic-aquinas-creation-order",
+   "result": "owed",
+   "file": "thelatinlibrary.com/aquinas__q1.13.shtml"
+  },
+  {
+   "saying": "s-abrahamic-aquinas-subsistence",
+   "result": "owed",
+   "file": "thelatinlibrary.com/aquinas__q1.13.shtml"
+  },
+  {
+   "saying": "s-abrahamic-aquinas-being-good",
+   "result": "owed",
+   "file": "thelatinlibrary.com/aquinas__q1.13.shtml"
+  },
+  {
+   "saying": "s-abrahamic-aquinas-good-as-being",
+   "result": "owed",
+   "file": "thelatinlibrary.com/aquinas__q1.13.shtml"
+  },
+  {
+   "saying": "s-abrahamic-aquinas-kinds",
+   "result": "owed",
+   "file": "thelatinlibrary.com/aquinas__q1.13.shtml"
+  },
+  {
+   "saying": "s-abrahamic-aquinas-inequality",
+   "result": "owed",
+   "file": "thelatinlibrary.com/aquinas__q1.13.shtml"
+  },
+  {
+   "saying": "s-abrahamic-aquinas-perish",
+   "result": "owed",
+   "file": "thelatinlibrary.com/aquinas__q1.13.shtml"
+  },
+  {
+   "saying": "s-abrahamic-aquinas-other-universe",
+   "result": "owed",
+   "file": "thelatinlibrary.com/aquinas__q1.13.shtml"
+  },
+  {
+   "saying": "s-abrahamic-scotus-law",
+   "result": "owed",
+   "file": "archive.org/operaomni15duns_djvu.txt"
+  },
+  {
+   "saying": "s-abrahamic-anselm-opposition",
+   "result": "owed",
+   "file": "archive.org/patrologiaecursu0158mign_f7g5_djvu.txt"
+  },
+  {
+   "saying": "s-abrahamic-khomiakov-unity",
+   "result": "exact",
+   "file": "ru.wikisource.org/Церковь_одна_(Хомяков).json",
+   "sha256": "e6fa9f83946e4efeac755c0581cad7a76a518ab9ac1b5414424690942b999c61"
+  },
+  {
+   "saying": "s-abrahamic-khomiakov-whole",
+   "result": "exact",
+   "file": "ru.wikisource.org/Церковь_одна_(Хомяков).json",
+   "sha256": "e6fa9f83946e4efeac755c0581cad7a76a518ab9ac1b5414424690942b999c61"
+  },
+  {
+   "saying": "s-buddhist-twelve-links-arising",
+   "result": "nfc",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn12.1_root-pli-ms.json",
+   "sha256": "a02ec93b89300078c7aae9ba0d944bd25d1b71ff6bb48f8573b39c3966cc2528"
+  },
+  {
+   "saying": "s-buddhist-twelve-links-cessation",
+   "result": "nfc",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn12.1_root-pli-ms.json",
+   "sha256": "a02ec93b89300078c7aae9ba0d944bd25d1b71ff6bb48f8573b39c3966cc2528"
+  },
+  {
+   "saying": "s-buddhist-ignorance-four-truths",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn12.2_root-pli-ms.json",
+   "sha256": "b10cae42953f843f6f431ac84847161e1ce3ccfe57f34df09cae5648d9b5ee0e"
+  },
+  {
+   "saying": "s-buddhist-two-bundles-of-reeds",
+   "result": "nfc",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn12.67_root-pli-ms.json",
+   "sha256": "028bdba671fd9bcdac6efeadf22ade00515bcfb010545c9d5fd3063ef2e8feda"
+  },
+  {
+   "saying": "s-buddhist-remove-either-bundle",
+   "result": "nfc",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn12.67_root-pli-ms.json",
+   "sha256": "028bdba671fd9bcdac6efeadf22ade00515bcfb010545c9d5fd3063ef2e8feda"
+  },
+  {
+   "saying": "s-buddhist-eightfold-middle-path",
+   "result": "marks",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn56.11_root-pli-ms.json",
+   "sha256": "c733b9ad6007f88b95bedd8904599f76d9b7fa999be2d56b9cd87c5acb4550d7"
+  },
+  {
+   "saying": "s-buddhist-three-cravings",
+   "result": "marks",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn56.11_root-pli-ms.json",
+   "sha256": "c733b9ad6007f88b95bedd8904599f76d9b7fa999be2d56b9cd87c5acb4550d7"
+  },
+  {
+   "saying": "s-buddhist-relinquishing-craving",
+   "result": "marks",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn56.11_root-pli-ms.json",
+   "sha256": "c733b9ad6007f88b95bedd8904599f76d9b7fa999be2d56b9cd87c5acb4550d7"
+  },
+  {
+   "saying": "s-buddhist-understanding-suffering",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn56.11_root-pli-ms.json",
+   "sha256": "c733b9ad6007f88b95bedd8904599f76d9b7fa999be2d56b9cd87c5acb4550d7"
+  },
+  {
+   "saying": "s-buddhist-abandoning-the-origin",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn56.11_root-pli-ms.json",
+   "sha256": "c733b9ad6007f88b95bedd8904599f76d9b7fa999be2d56b9cd87c5acb4550d7"
+  },
+  {
+   "saying": "s-buddhist-realizing-cessation",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn56.11_root-pli-ms.json",
+   "sha256": "c733b9ad6007f88b95bedd8904599f76d9b7fa999be2d56b9cd87c5acb4550d7"
+  },
+  {
+   "saying": "s-buddhist-developing-the-path",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn56.11_root-pli-ms.json",
+   "sha256": "c733b9ad6007f88b95bedd8904599f76d9b7fa999be2d56b9cd87c5acb4550d7"
+  },
+  {
+   "saying": "s-buddhist-dwelling-on-gratification",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn12.52_root-pli-ms.json",
+   "sha256": "ac6ab00d3171a754303a3ba7554b786b5c41ecd562d1fb6506bfea43bd835658"
+  },
+  {
+   "saying": "s-buddhist-unfed-fire",
+   "result": "nfc",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn12.52_root-pli-ms.json",
+   "sha256": "ac6ab00d3171a754303a3ba7554b786b5c41ecd562d1fb6506bfea43bd835658"
+  },
+  {
+   "saying": "s-buddhist-form-resists-command",
+   "result": "nfc",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn22.59_root-pli-ms.json",
+   "sha256": "bee5f0d60667161a14d78e4710b96710fca3bfc44025f4bffb0b0f61789ffbae"
+  },
+  {
+   "saying": "s-buddhist-appropriating-the-aggregates",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn22.59_root-pli-ms.json",
+   "sha256": "bee5f0d60667161a14d78e4710b96710fca3bfc44025f4bffb0b0f61789ffbae"
+  },
+  {
+   "saying": "s-buddhist-disenchantment-and-release",
+   "result": "nfc",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn22.59_root-pli-ms.json",
+   "sha256": "bee5f0d60667161a14d78e4710b96710fca3bfc44025f4bffb0b0f61789ffbae"
+  },
+  {
+   "saying": "s-buddhist-two-extremes-of-existence",
+   "result": "nfc",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn12.15_root-pli-ms.json",
+   "sha256": "d4a413af2f647706d83cd0a0840ba7643f5971893c752b78d7ba5858ca4cae4d"
+  },
+  {
+   "saying": "s-buddhist-no-discernible-first-point",
+   "result": "nfc",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn15.1_root-pli-ms.json",
+   "sha256": "157a0ebcde42ccfa9cc46fcadfa171e3e5e824d8b436f2cf2c393e4a5fe6f210"
+  },
+  {
+   "saying": "s-buddhist-specific-conditionality-stands",
+   "result": "nfc",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn12.20_root-pli-ms.json",
+   "sha256": "2addcbe74e0120785c6c00d1747d8ca4d001b98300a46773a071a87b0a8a42dd"
+  },
+  {
+   "saying": "s-buddhist-gladness-to-concentration",
+   "result": "nfc",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn12.23_root-pli-ms.json",
+   "sha256": "71d49725eb60a17fa4320c78e7e451d738dfb3bccb21dff7389a44166bcb84a6"
+  },
+  {
+   "saying": "s-buddhist-lute-and-effort",
+   "result": "nfc",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/an6.55_root-pli-ms.json",
+   "sha256": "e78e5c54667c064b4f5089d9daa2c3370729d7f06ab2162fa2c7436f1c8b63b2"
+  },
+  {
+   "saying": "s-buddhist-examining-action",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/mn61_root-pli-ms.json",
+   "sha256": "36e006d9be69c0646ad6dc98deb1677dbd91dae933eb7aa34a787a6fe2cfbf78"
+  },
+  {
+   "saying": "s-buddhist-acknowledging-a-wrong",
+   "result": "nfc",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/dn2_root-pli-ms.json",
+   "sha256": "618bd8b69cda5bc6f316ded24faed55753a59142d60a3452414633f19c72477e"
+  },
+  {
+   "saying": "s-buddhist-cost-of-the-killing",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/dn2_root-pli-ms.json",
+   "sha256": "618bd8b69cda5bc6f316ded24faed55753a59142d60a3452414633f19c72477e"
+  },
+  {
+   "saying": "s-buddhist-teaching-after-death",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/dn16_root-pli-ms.json",
+   "sha256": "b876c751764f72fecd74c6dd3af7adc243d4f7a695c6002583100d80ec83e159"
+  },
+  {
+   "saying": "s-chinese-guanzi-qingzhong-no-fixed-calculation",
+   "result": "exact",
+   "file": "zh.wikisource.org/管子__第80篇輕重甲.json",
+   "sha256": "c73f080a0892c03dd1525b5255aa3163fcd780f9ada987429a7c1df5a5946ae9"
+  },
+  {
+   "saying": "s-chinese-guanzi-people-and-stores",
+   "result": "exact",
+   "file": "zh.wikisource.org/管子__第80篇輕重甲.json",
+   "sha256": "c73f080a0892c03dd1525b5255aa3163fcd780f9ada987429a7c1df5a5946ae9"
+  },
+  {
+   "saying": "s-chinese-shiji-pingzhun",
+   "result": "exact",
+   "file": "zh.wikisource.org/史記__卷030.json",
+   "sha256": "e83a85eab969e0ab6a9b6458d281a3376e5a3a313adc05196fd638d0a196660c"
+  },
+  {
+   "saying": "s-chinese-yantielun-competing-with-people",
+   "result": "exact",
+   "file": "zh.wikisource.org/鹽鐵論__卷一.json",
+   "sha256": "7c9eb64d0d1d37feb3401e83d5b86f873c169c92f8162b13a47c0734f18310b1"
+  },
+  {
+   "saying": "s-chinese-yantielun-frontier-expenses",
+   "result": "exact",
+   "file": "zh.wikisource.org/鹽鐵論__卷一.json",
+   "sha256": "7c9eb64d0d1d37feb3401e83d5b86f873c169c92f8162b13a47c0734f18310b1"
+  },
+  {
+   "saying": "s-chinese-yantielun-official-price-rule",
+   "result": "exact",
+   "file": "zh.wikisource.org/鹽鐵論__卷一.json",
+   "sha256": "7c9eb64d0d1d37feb3401e83d5b86f873c169c92f8162b13a47c0734f18310b1"
+  },
+  {
+   "saying": "s-chinese-yantielun-bulk-purchases",
+   "result": "exact",
+   "file": "zh.wikisource.org/鹽鐵論__卷一.json",
+   "sha256": "7c9eb64d0d1d37feb3401e83d5b86f873c169c92f8162b13a47c0734f18310b1"
+  },
+  {
+   "saying": "s-chinese-shiji-unbidden-supply",
+   "result": "exact",
+   "file": "zh.wikisource.org/史記__卷129.json",
+   "sha256": "ecfbca47112df78f111a7156739273660fb1522573ea902f1fb9aa48378e5a84"
+  },
+  {
+   "saying": "s-chinese-shiji-jiran-harvests",
+   "result": "exact",
+   "file": "zh.wikisource.org/史記__卷129.json",
+   "sha256": "ecfbca47112df78f111a7156739273660fb1522573ea902f1fb9aa48378e5a84"
+  },
+  {
+   "saying": "s-chinese-lushi-laws-and-time",
+   "result": "exact",
+   "file": "zh.wikisource.org/呂氏春秋__卷十五.json",
+   "sha256": "42461e0b61d6f2810ca999c1f8471ed107e3a3c2f052989e43bdd09ffcd04bc1"
+  },
+  {
+   "saying": "s-chinese-lushi-changed-ford",
+   "result": "exact",
+   "file": "zh.wikisource.org/呂氏春秋__卷十五.json",
+   "sha256": "42461e0b61d6f2810ca999c1f8471ed107e3a3c2f052989e43bdd09ffcd04bc1"
+  },
+  {
+   "saying": "s-chinese-huainanzi-palace",
+   "result": "exact",
+   "file": "zh.wikisource.org/淮南子__主術訓.json",
+   "sha256": "7c8b5d0f57b745eee500f35cbcd39ddb71db601d87384f8a7d3e32505461d34e"
+  },
+  {
+   "saying": "s-chinese-huainanzi-yaolue-zhushu",
+   "result": "exact",
+   "file": "zh.wikisource.org/淮南子__要略.json",
+   "sha256": "59cb4fc7fff9210ff787ac1d0a696e04832a8c7afd699686a8cd964f2a84a829"
+  },
+  {
+   "saying": "s-chinese-lushi-omens",
+   "result": "exact",
+   "file": "zh.wikisource.org/呂氏春秋__卷十三.json",
+   "sha256": "48a685fdfa834decc1cfffea19eb1c97650aaa53146ca527b8d7e4b4ba37637e"
+  },
+  {
+   "saying": "s-chinese-lushi-water-after-fire",
+   "result": "exact",
+   "file": "zh.wikisource.org/呂氏春秋__卷十三.json",
+   "sha256": "48a685fdfa834decc1cfffea19eb1c97650aaa53146ca527b8d7e4b4ba37637e"
+  },
+  {
+   "saying": "s-chinese-shiji-zouyan-five-powers",
+   "result": "exact",
+   "file": "zh.wikisource.org/史記__卷074.json",
+   "sha256": "215f9c6789c2455a12ed82e21af968a1f568f91c587d281838ca2408dfc551fd"
+  },
+  {
+   "saying": "s-chinese-shiji-qin-water-rule",
+   "result": "exact",
+   "file": "zh.wikisource.org/史記__卷006.json",
+   "sha256": "82b25539b9950f90f3c5952be5723b826bedbb50a4533d43d5601c011c4c1153"
+  },
+  {
+   "saying": "s-chinese-shijing-wenwang-command",
+   "result": "exact",
+   "file": "zh.wikisource.org/詩經__文王.json",
+   "sha256": "9318ce48bb3c580de36fa3ea9b438644e6dbb893e9763bf70510c6bebd410898"
+  },
+  {
+   "saying": "s-chinese-shijing-wenwang-changing-mandate",
+   "result": "exact",
+   "file": "zh.wikisource.org/詩經__文王.json",
+   "sha256": "9318ce48bb3c580de36fa3ea9b438644e6dbb893e9763bf70510c6bebd410898"
+  },
+  {
+   "saying": "s-chinese-shijing-wenwang-ancestor",
+   "result": "exact",
+   "file": "zh.wikisource.org/詩經__文王.json",
+   "sha256": "9318ce48bb3c580de36fa3ea9b438644e6dbb893e9763bf70510c6bebd410898"
+  },
+  {
+   "saying": "s-chinese-shijing-dang-mirror",
+   "result": "exact",
+   "file": "zh.wikisource.org/詩經__蕩.json",
+   "sha256": "0c9e82b9fa740e47f638cf266180f921b31d204d23c0b7736d41167e6ba79693"
+  },
+  {
+   "saying": "s-chinese-liu-zongyuan-enfeoffment",
+   "result": "exact",
+   "file": "zh.wikisource.org/封建論_(柳宗元).json",
+   "sha256": "3892569cf1be2946374c16eb01159ceebc9e021dc02e763d34b3d7e6932c5722"
+  },
+  {
+   "saying": "s-chinese-gu-yanwu-two-endings",
+   "result": "exact",
+   "file": "zh.wikisource.org/日知錄集釋__13.json",
+   "sha256": "ba9e2c7a4a0caf025609673b9b32b28eadf3b2bcbc2a59ab2541eacf5830b6fb"
+  },
+  {
+   "saying": "s-chinese-gu-yanwu-commoner",
+   "result": "exact",
+   "file": "zh.wikisource.org/日知錄集釋__13.json",
+   "sha256": "ba9e2c7a4a0caf025609673b9b32b28eadf3b2bcbc2a59ab2541eacf5830b6fb"
+  },
+  {
+   "saying": "s-chinese-gu-yanwu-local-power",
+   "result": "not-found",
+   "file": "zh.wikisource.org/郡縣論.json",
+   "sha256": "51ec8fb9152af1281169eb9f113ff46f9795fadbb529cf2b6be6d4cece2ef055"
+  },
+  {
+   "saying": "s-chinese-li-zhi-child-heart",
+   "result": "exact",
+   "file": "zh.wikisource.org/焚書__卷3.json",
+   "sha256": "fc6bf7752f978c3eec941ca0beb84e8326542e814f35a817916644afaee44f6f"
+  },
+  {
+   "saying": "s-chinese-li-zhi-borrowed-judgment",
+   "result": "exact",
+   "file": "zh.wikisource.org/焚書__卷3.json",
+   "sha256": "fc6bf7752f978c3eec941ca0beb84e8326542e814f35a817916644afaee44f6f"
+  },
+  {
+   "saying": "s-chinese-gong-plums-premium",
+   "result": "exact",
+   "file": "zh.wikisource.org/病梅館記.json",
+   "sha256": "91fdbb257bb4ca9e92ba7f5f5d2ac10fd15856b079f035036b221b4b585cb1e5"
+  },
+  {
+   "saying": "s-chinese-gong-plums-observation",
+   "result": "exact",
+   "file": "zh.wikisource.org/病梅館記.json",
+   "sha256": "91fdbb257bb4ca9e92ba7f5f5d2ac10fd15856b079f035036b221b4b585cb1e5"
+  },
+  {
+   "saying": "s-chinese-gong-plums-pledge",
+   "result": "exact",
+   "file": "zh.wikisource.org/病梅館記.json",
+   "sha256": "91fdbb257bb4ca9e92ba7f5f5d2ac10fd15856b079f035036b221b4b585cb1e5"
+  },
+  {
+   "saying": "s-chinese-hanshu-succession-mother-child",
+   "result": "exact",
+   "file": "zh.wikisource.org/漢書__卷025下.json",
+   "sha256": "026578637df7fc5ccc52e9f718ad39c21509780d342e3024c057d08a2a6990b7"
+  },
+  {
+   "saying": "s-chinese-hanshu-han-fire",
+   "result": "exact",
+   "file": "zh.wikisource.org/漢書__卷021.json",
+   "sha256": "d90cf123e21c5a8707703f7ec3bb74f4e94f81a94a353c601d64941ed132996e"
+  },
+  {
+   "saying": "s-chinese-lushi-zihuazi-ranks",
+   "result": "exact",
+   "file": "zh.wikisource.org/呂氏春秋__卷二.json",
+   "sha256": "187b3f2db35c1ba3f2e5aeb66fb3325a20038ddbdb2c2e269c7d4a8f5ed846d1"
+  },
+  {
+   "saying": "s-chinese-lushi-forced-life",
+   "result": "exact",
+   "file": "zh.wikisource.org/呂氏春秋__卷二.json",
+   "sha256": "187b3f2db35c1ba3f2e5aeb66fb3325a20038ddbdb2c2e269c7d4a8f5ed846d1"
+  },
+  {
+   "saying": "s-chinese-sima-guang-acquired-habits",
+   "result": "exact",
+   "file": "zh.wikisource.org/訓儉示康.json",
+   "sha256": "8ed45930cdbe0148c211eb68ca145f9d2640cb3eb13ad85360aa89f24d360c97"
+  },
+  {
+   "saying": "s-chinese-shijing-mugua-lasting-affection",
+   "result": "exact",
+   "file": "zh.wikisource.org/詩經__木瓜.json",
+   "sha256": "bd770de00ddd091e9ecd0d8215b0004b4587e9cbe880d7044e5f692b262f2deb"
+  },
+  {
+   "saying": "s-chinese-mao-mugua-preface",
+   "result": "exact",
+   "file": "zh.wikisource.org/詩經__木瓜.json",
+   "sha256": "bd770de00ddd091e9ecd0d8215b0004b4587e9cbe880d7044e5f692b262f2deb"
+  },
+  {
+   "saying": "s-chinese-fan-zhen-form-function",
+   "result": "exact",
+   "file": "zh.wikisource.org/神滅論.json",
+   "sha256": "0a2f78e0addcb318347d88ed642d8e5cfabbd6cd3232e8ab3b277ff12eab8d80"
+  },
+  {
+   "saying": "s-chinese-taiping-inherited-burden",
+   "result": "exact",
+   "file": "zh.wikisource.org/太平經__02.json",
+   "sha256": "4c6a9dbf2be545199e11f6ced6873d38a96808148723c995c6f8fdb62bcdd841"
+  },
+  {
+   "saying": "s-chinese-hanshu-likui-grain",
+   "result": "exact",
+   "file": "zh.wikisource.org/漢書__卷024上.json",
+   "sha256": "f6e3f3649611dcb9233b39c545942ff1b84b8f07bd241f8beeb985691343b97b"
+  },
+  {
+   "saying": "s-chinese-liji-spring-nests",
+   "result": "exact",
+   "file": "zh.wikisource.org/禮記__月令.json",
+   "sha256": "d9f2caf43c020e344074bdfbe3232d9bda0602e3ea7d339878911a87b7f47d4b"
+  },
+  {
+   "saying": "s-chinese-lushi-spring-nests",
+   "result": "exact",
+   "file": "zh.wikisource.org/呂氏春秋__卷一.json",
+   "sha256": "c783ac7bc15ac43f886a75f983701e31a10b135a43ce572f8f0d679c8f17e0af"
+  },
+  {
+   "saying": "s-chinese-wang-fuzhi-tendency-and-principle",
+   "result": "exact",
+   "file": "zh.wikisource.org/讀通鑒論__卷01.json",
+   "sha256": "ac4647a6e243aa4146d560b6e7d9e58120147e04794e544e6b6e4aa22d7110fd"
+  },
+  {
+   "saying": "s-chinese-shijing-wenwang-example",
+   "result": "exact",
+   "file": "zh.wikisource.org/詩經__文王.json",
+   "sha256": "9318ce48bb3c580de36fa3ea9b438644e6dbb893e9763bf70510c6bebd410898"
+  },
+  {
+   "saying": "s-greek-empedocles-love-and-strife",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg4013.tlg004.1st1K-grc1.xml"
+  },
+  {
+   "saying": "s-greek-anaximander-recompense",
+   "result": "exact",
+   "file": "en.wikisource.org/Page__Early_Greek_philosophy_by_John_Burnet,_3rd_edition,_1920.djvu__66.json",
+   "sha256": "24a6ccf69ef1bef2266e5dbc2b7efae18ee63ca6e5973f6fa452a38dadd541d7"
+  },
+  {
+   "saying": "s-greek-melissus-no-origin",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg4013.tlg004.1st1K-grc1.xml"
+  },
+  {
+   "saying": "s-greek-plato-cave-honours",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg030.perseus-grc2.xml",
+   "sha256": "bc433e38c3d3432d882b40af3ca6930d4110a89d291943ebac8d001a6e774ba7"
+  },
+  {
+   "saying": "s-greek-plato-good",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg030.perseus-grc2.xml",
+   "sha256": "bc433e38c3d3432d882b40af3ca6930d4110a89d291943ebac8d001a6e774ba7"
+  },
+  {
+   "saying": "s-greek-plato-stronger",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg030.perseus-grc2.xml",
+   "sha256": "bc433e38c3d3432d882b40af3ca6930d4110a89d291943ebac8d001a6e774ba7"
+  },
+  {
+   "saying": "s-greek-plato-compact",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg030.perseus-grc2.xml",
+   "sha256": "bc433e38c3d3432d882b40af3ca6930d4110a89d291943ebac8d001a6e774ba7"
+  },
+  {
+   "saying": "s-greek-plato-metals",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg030.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-plato-guardians",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg030.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-plato-regime-births",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg030.perseus-grc2.xml",
+   "sha256": "bc433e38c3d3432d882b40af3ca6930d4110a89d291943ebac8d001a6e774ba7"
+  },
+  {
+   "saying": "s-greek-plato-oligarchy-wealth",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg030.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-plato-democracy-liberty",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg030.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-plato-river",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg005.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-plato-being-and-becoming",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg031.perseus-grc2.xml",
+   "sha256": "8f58216a930089214b5adfef8b3a0121402b1e3122d76f8fc74bb8b9f6fb0d9d"
+  },
+  {
+   "saying": "s-greek-plato-stable-forms",
+   "result": "nfc",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg004.perseus-grc2.xml",
+   "sha256": "f7e26d7d4126e46f6546600ae9ad445836814fad8c3551e1a5b0f454f3e9e1a6"
+  },
+  {
+   "saying": "s-greek-plato-participation",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg009.perseus-grc2.xml",
+   "sha256": "e0c75d9e5856bbb92ba51b205c078b7692127492b331d89c73e857fb7babe00e"
+  },
+  {
+   "saying": "s-greek-plato-power",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg007.perseus-grc2.xml",
+   "sha256": "83a44ba4eb09f458d4189f016233ead0863f321246a6f1bef92fc8d461c76b2b"
+  },
+  {
+   "saying": "s-greek-plato-measure",
+   "result": "nfc",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg006.perseus-grc2.xml",
+   "sha256": "b1457d6fe4b3eed6110f6dda1e878705fa717a6438298adfbf3ca3319a8163fe"
+  },
+  {
+   "saying": "s-greek-plato-dissenter",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg006.perseus-grc2.xml",
+   "sha256": "b1457d6fe4b3eed6110f6dda1e878705fa717a6438298adfbf3ca3319a8163fe"
+  },
+  {
+   "saying": "s-greek-plato-flux",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg006.perseus-grc2.xml",
+   "sha256": "b1457d6fe4b3eed6110f6dda1e878705fa717a6438298adfbf3ca3319a8163fe"
+  },
+  {
+   "saying": "s-greek-plato-artisans",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg002.perseus-grc2.xml",
+   "sha256": "ca0a81e96e866bdb32fecbf0f94033d986c4fb45febbab22cab8e0e393273653"
+  },
+  {
+   "saying": "s-greek-plato-unwilling-error",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg022.perseus-grc2.xml",
+   "sha256": "1ff1780c6c39fb7affa4ab7956b9f22e7c372486fc7711243a189b51101d09a5"
+  },
+  {
+   "saying": "s-greek-plato-virtue-inquiry",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg022.perseus-grc2.xml",
+   "sha256": "1ff1780c6c39fb7affa4ab7956b9f22e7c372486fc7711243a189b51101d09a5"
+  },
+  {
+   "saying": "s-greek-plato-wishing-harm",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg024.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-plato-examiners",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg034.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-plato-examiners-challenged",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg034.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-heraclitus-punctuation",
+   "result": "owed",
+   "file": "archive.org/aristotelisarsrh00aris_0_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-soul",
+   "result": "nfc",
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0086.tlg002.1st1K-grc2.xml",
+   "sha256": "ed8e8daed9f9d5139952052574cd8de06631ffeb648253b080ee5e08c595d8fa"
+  },
+  {
+   "saying": "s-greek-aristotle-political-animal",
+   "result": "owed",
+   "file": "archive.org/Aristotelis Politica - ed Immisch 1909_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-slavery",
+   "result": "owed",
+   "file": "archive.org/Aristotelis Politica - ed Immisch 1909_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-deliberation-rank",
+   "result": "owed",
+   "file": "archive.org/Aristotelis Politica - ed Immisch 1909_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-acquisition",
+   "result": "owed",
+   "file": "archive.org/Aristotelis Politica - ed Immisch 1909_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-common-property",
+   "result": "owed",
+   "file": "archive.org/Aristotelis Politica - ed Immisch 1909_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-regime-benefit",
+   "result": "owed",
+   "file": "archive.org/Aristotelis Politica - ed Immisch 1909_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-many-judge",
+   "result": "owed",
+   "file": "archive.org/Aristotelis Politica - ed Immisch 1909_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-city-size",
+   "result": "owed",
+   "file": "archive.org/Aristotelis Politica - ed Immisch 1909_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-territory",
+   "result": "owed",
+   "file": "archive.org/Aristotelis Politica - ed Immisch 1909_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-self-sufficient-life",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml",
+   "sha256": "4c86c8f734876d2a19b0b58fa2aea08f002ce145c7c547d428b7662098a7bba8"
+  },
+  {
+   "saying": "s-greek-aristotle-function",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-habituation",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-practical-outline",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-mean",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-ignorance",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-voluntary-choice",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-responsible-ignorance",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-equity",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-practical-wisdom",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-particulars",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-deliberating",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-cleverness",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-akrasia",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-friends-good",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-slave-as-friend",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-another-self",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-friend-existing",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-few-friends",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-contemplation",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-primary-substance",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0086.tlg006.1st1K-grc1.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-alteration",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0086.tlg013.1st1K-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-growing-flesh",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0086.tlg013.1st1K-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-change-subject",
+   "result": "owed",
+   "file": "archive.org/aristotelisphysi00aris_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-empedocles-oxen",
+   "result": "owed",
+   "file": "archive.org/aristotelisphysi00aris_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-coincidence-objection",
+   "result": "owed",
+   "file": "archive.org/aristotelisphysi00aris_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-natural-ends",
+   "result": "owed",
+   "file": "archive.org/aristotelisphysi00aris_djvu.txt"
+  },
+  {
+   "saying": "s-greek-epicurus-no-compact",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-epicurus-justice-use",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-epicurus-death",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-epicurus-honour",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-epicurus-wealth",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-epicurus-desires",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-epicurus-desire-opinion",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-scholion-crowns",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-epicurus-death-sensation",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-epicurus-natural-desires",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-epicurus-sufficient-little",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-roman-lucretius-seeds",
+   "result": "exact",
+   "file": "thelatinlibrary.com/lucretius__lucretius1.shtml",
+   "sha256": "3b586e2e0f6b00fe310905fa235068491e462ef2afb3fdcae5e6c37362b87941"
+  },
+  {
+   "saying": "s-roman-lucretius-reproductive-support",
+   "result": "exact",
+   "file": "thelatinlibrary.com/lucretius__lucretius5.shtml",
+   "sha256": "3c0cf841301bc2e6586af50643fac7526d0a8a7a7bcd1ddd3e6a892f7abc0c74"
+  },
+  {
+   "saying": "s-roman-lucretius-death",
+   "result": "owed",
+   "file": "thelatinlibrary.com/lucretius__lucretius1.shtml"
+  },
+  {
+   "saying": "s-roman-lucretius-prenatal-mirror",
+   "result": "owed",
+   "file": "thelatinlibrary.com/lucretius__lucretius1.shtml"
+  },
+  {
+   "saying": "s-greek-epictetus-control",
+   "result": "marks",
+   "file": "beta.perseus.tufts.edu/urn_cts_greekLit_tlg0557.tlg002.perseus-grc2_1",
+   "sha256": "aef33658f29d89c3154d2555adc02282f6f2acba2a255aac5ebe4197814a79f5"
+  },
+  {
+   "saying": "s-greek-epictetus-death-judgment",
+   "result": "owed",
+   "file": "beta.perseus.tufts.edu/urn_cts_greekLit_tlg0557.tlg002.perseus-grc2_1"
+  },
+  {
+   "saying": "s-greek-commentator-shipwreck",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/papyri__idp.data/62580.xml"
+  },
+  {
+   "saying": "s-greek-commentator-likeness-to-god",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/papyri__idp.data/62580.xml"
+  },
+  {
+   "saying": "s-greek-diogenes-first-attachment",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-diogenes-preferred-indifferents",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-diogenes-virtue-dissent",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-diogenes-animal-justice",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-diogenes-living-cosmos",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-diogenes-boethus",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-diogenes-agrippa",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-sextus-sceptical-practice",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0544.tlg001.1st1K-grc1.xml",
+   "sha256": "6aa8ff81867ed4fa78b8681ff38cb3305a47a76cd1f61209da9f66ddb88a9ddc"
+  },
+  {
+   "saying": "s-greek-sextus-calm",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0544.tlg001.1st1K-grc1.xml",
+   "sha256": "6aa8ff81867ed4fa78b8681ff38cb3305a47a76cd1f61209da9f66ddb88a9ddc"
+  },
+  {
+   "saying": "s-greek-sextus-five-modes",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0544.tlg001.1st1K-grc1.xml",
+   "sha256": "6aa8ff81867ed4fa78b8681ff38cb3305a47a76cd1f61209da9f66ddb88a9ddc"
+  },
+  {
+   "saying": "s-greek-sextus-reciprocity",
+   "result": "nfc",
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0544.tlg001.1st1K-grc1.xml",
+   "sha256": "6aa8ff81867ed4fa78b8681ff38cb3305a47a76cd1f61209da9f66ddb88a9ddc"
+  },
+  {
+   "saying": "s-greek-sextus-criterion",
+   "result": "nfc",
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0544.tlg001.1st1K-grc1.xml",
+   "sha256": "6aa8ff81867ed4fa78b8681ff38cb3305a47a76cd1f61209da9f66ddb88a9ddc"
+  },
+  {
+   "saying": "s-greek-sextus-induction",
+   "result": "nfc",
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0544.tlg001.1st1K-grc1.xml",
+   "sha256": "6aa8ff81867ed4fa78b8681ff38cb3305a47a76cd1f61209da9f66ddb88a9ddc"
+  },
+  {
+   "saying": "s-greek-porphyry-animal-kinship",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg2034.tlg003.1st1K-grc1.xml"
+  },
+  {
+   "saying": "s-greek-plotinus-one",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg2000.tlg001.1st1K-grc1.xml"
+  },
+  {
+   "saying": "s-greek-polybius-program",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0543.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-polybius-cycle",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0543.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-polybius-mixed-predecessors",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0543.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-polybius-consular-check",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0543.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-polybius-tribunician-check",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0543.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-polybius-people-and-contracts",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0543.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-polybius-anticipated-check",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0543.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-polybius-internal-decay",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0543.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-thucydides-spartan-alarm",
+   "result": "owed",
+   "file": "archive.org/thucydidishistor01thuc_djvu.txt"
+  },
+  {
+   "saying": "s-greek-thucydides-common-neglect",
+   "result": "owed",
+   "file": "archive.org/thucydidishistor01thuc_djvu.txt"
+  },
+  {
+   "saying": "s-greek-thucydides-faction",
+   "result": "owed",
+   "file": "archive.org/thucydidishistor01thuc_djvu.txt"
+  },
+  {
+   "saying": "s-greek-thucydides-melos-envoys",
+   "result": "owed",
+   "file": "archive.org/thucydidishistor02thuc_djvu.txt"
+  },
+  {
+   "saying": "s-greek-thucydides-melos-protection",
+   "result": "owed",
+   "file": "archive.org/thucydidishistor02thuc_djvu.txt"
+  },
+  {
+   "saying": "s-greek-thucydides-melos-rejoinder",
+   "result": "owed",
+   "file": "archive.org/thucydidishistor02thuc_djvu.txt"
+  },
+  {
+   "saying": "s-greek-thucydides-melos-hope",
+   "result": "owed",
+   "file": "archive.org/thucydidishistor02thuc_djvu.txt"
+  },
+  {
+   "saying": "s-greek-thucydides-melos-power",
+   "result": "owed",
+   "file": "archive.org/thucydidishistor02thuc_djvu.txt"
+  },
+  {
+   "saying": "s-greek-thucydides-melos-fall",
+   "result": "owed",
+   "file": "archive.org/thucydidishistor02thuc_djvu.txt"
+  },
+  {
+   "saying": "s-abrahamic-lactantius-cites-cicero",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__csel-dev/stoa0171.stoa009.opp-lat1.xml"
+  },
+  {
+   "saying": "s-roman-cicero-reason-in-nature",
+   "result": "exact",
+   "file": "thelatinlibrary.com/cicero__leg1.shtml",
+   "sha256": "015bb426de88092364f848ce72f064dba24a54eedd6fdcd9ee7ce71c2318de8c"
+  },
+  {
+   "saying": "s-roman-cicero-divine-law",
+   "result": "exact",
+   "file": "thelatinlibrary.com/cicero__leg2.shtml",
+   "sha256": "99e965f265a2fb27ba5a589b3f1024902a68a51a9f5a3317bb28a7a1220691b5"
+  },
+  {
+   "saying": "s-roman-cicero-first-attachment",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-latinLit/phi0474.phi048.perseus-lat2.xml"
+  },
+  {
+   "saying": "s-roman-cicero-parental-attachment",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-latinLit/phi0474.phi048.perseus-lat2.xml"
+  },
+  {
+   "saying": "s-roman-cicero-world-reason",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-latinLit/phi0474.phi050.perseus-lat2.xml"
+  },
+  {
+   "saying": "s-roman-juvenal-guards-question",
+   "result": "nfc",
+   "file": "thelatinlibrary.com/juvenal__6.shtml",
+   "sha256": "6509dc0986fe5dc97d8059548b93e88dc0c25edced9bbaac5724079f9565dcd3"
+  },
+  {
+   "saying": "s-roman-juvenal-watchers",
+   "result": "exact",
+   "file": "thelatinlibrary.com/juvenal__6.shtml",
+   "sha256": "6509dc0986fe5dc97d8059548b93e88dc0c25edced9bbaac5724079f9565dcd3"
+  },
+  {
+   "saying": "s-roman-paul-usufruct",
+   "result": "exact",
+   "file": "thelatinlibrary.com/justinian__digest7.shtml",
+   "sha256": "12794031acb9509e2a420e0df8d04a4aaad4d02592cc9bcbb4df0a01f1adc577"
+  },
+  {
+   "saying": "s-roman-justinian-common-things",
+   "result": "exact",
+   "file": "thelatinlibrary.com/justinian__institutes2.shtml",
+   "sha256": "f7bb57cefd5f25538c6ed26dc25a19e09db1e562c73dc038437f4cbf87d04b15"
+  },
+  {
+   "saying": "s-roman-justinian-replace-flock",
+   "result": "exact",
+   "file": "thelatinlibrary.com/justinian__institutes2.shtml",
+   "sha256": "f7bb57cefd5f25538c6ed26dc25a19e09db1e562c73dc038437f4cbf87d04b15"
+  },
+  {
+   "saying": "s-roman-justinian-usufruct",
+   "result": "exact",
+   "file": "thelatinlibrary.com/justinian__institutes2.shtml",
+   "sha256": "f7bb57cefd5f25538c6ed26dc25a19e09db1e562c73dc038437f4cbf87d04b15"
+  },
+  {
+   "saying": "s-roman-justinian-consumables",
+   "result": "exact",
+   "file": "thelatinlibrary.com/justinian__institutes2.shtml",
+   "sha256": "f7bb57cefd5f25538c6ed26dc25a19e09db1e562c73dc038437f4cbf87d04b15"
+  },
+  {
+   "saying": "s-roman-alfenus-identity",
+   "result": "exact",
+   "file": "thelatinlibrary.com/justinian__digest5.shtml",
+   "sha256": "0a078bdaedfef25f4bd100e035cd834c477b5e13bdebe18d0eace5144a3a5665"
+  },
+  {
+   "saying": "s-greek-plutarch-ship",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0007.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-indian-shankara-superimposition",
+   "result": "owed",
+   "file": "archive.org/2015.479388.The-Brahmasutra_djvu.txt"
+  },
+  {
+   "saying": "s-indian-shankara-frustration",
+   "result": "owed",
+   "file": "sa.wikisource.org/भगवद्गीताभाष्यम्_-श्रीशङ्करकृतम्.json"
+  },
+  {
+   "saying": "s-indian-ramanuja-knower",
+   "result": "owed",
+   "file": "sa.wikisource.org/श्रीभाष्यम्__प्रथमः_भागः.json"
+  },
+  {
+   "saying": "s-indian-ramanuja-body",
+   "result": "owed",
+   "file": "sa.wikisource.org/श्रीभाष्यम्__प्रथमः_भागः.json"
+  },
+  {
+   "saying": "s-indian-sriharsa-difference",
+   "result": "owed",
+   "file": "archive.org/496131-Khandanakhandakhadya. Vol.i_djvu.txt"
+  },
+  {
+   "saying": "s-indian-madhava-unseen",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/sarit__SARIT-corpus/sarvadarsanasangraha.xml"
+  },
+  {
+   "saying": "s-indian-madhava-body",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/sarit__SARIT-corpus/sarvadarsanasangraha.xml"
+  },
+  {
+   "saying": "s-indian-madhava-enjoyment",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/sarit__SARIT-corpus/sarvadarsanasangraha.xml"
+  },
+  {
+   "saying": "s-indian-kural-plough",
+   "result": "exact",
+   "file": "projectmadurai.org/pmuni0017.html",
+   "sha256": "fa43c3415d833987d17a3dca6226214ab1bac3cd5fb3c8df8d44d7feb0c56c9a"
+  },
+  {
+   "saying": "s-indian-kural-giving",
+   "result": "exact",
+   "file": "projectmadurai.org/pmuni0017.html",
+   "sha256": "fa43c3415d833987d17a3dca6226214ab1bac3cd5fb3c8df8d44d7feb0c56c9a"
+  },
+  {
+   "saying": "s-indian-kural-farmers",
+   "result": "exact",
+   "file": "projectmadurai.org/pmuni0017.html",
+   "sha256": "fa43c3415d833987d17a3dca6226214ab1bac3cd5fb3c8df8d44d7feb0c56c9a"
+  },
+  {
+   "saying": "s-indian-kural-share",
+   "result": "exact",
+   "file": "projectmadurai.org/pmuni0017.html",
+   "sha256": "fa43c3415d833987d17a3dca6226214ab1bac3cd5fb3c8df8d44d7feb0c56c9a"
+  },
+  {
+   "saying": "s-indian-kural-counsel",
+   "result": "exact",
+   "file": "projectmadurai.org/pmuni0017.html",
+   "sha256": "fa43c3415d833987d17a3dca6226214ab1bac3cd5fb3c8df8d44d7feb0c56c9a"
+  },
+  {
+   "saying": "s-indian-kural-axle",
+   "result": "exact",
+   "file": "projectmadurai.org/pmuni0017.html",
+   "sha256": "fa43c3415d833987d17a3dca6226214ab1bac3cd5fb3c8df8d44d7feb0c56c9a"
+  },
+  {
+   "saying": "s-indian-kural-repair",
+   "result": "exact",
+   "file": "projectmadurai.org/pmuni0017.html",
+   "sha256": "fa43c3415d833987d17a3dca6226214ab1bac3cd5fb3c8df8d44d7feb0c56c9a"
+  },
+  {
+   "saying": "s-indian-kural-feeder-gifts",
+   "result": "exact",
+   "file": "projectmadurai.org/pmuni0017.html",
+   "sha256": "fa43c3415d833987d17a3dca6226214ab1bac3cd5fb3c8df8d44d7feb0c56c9a"
+  },
+  {
+   "saying": "s-indian-kural-plough-eat",
+   "result": "exact",
+   "file": "projectmadurai.org/pmuni0017.html",
+   "sha256": "fa43c3415d833987d17a3dca6226214ab1bac3cd5fb3c8df8d44d7feb0c56c9a"
+  },
+  {
+   "saying": "s-indian-kural-shade",
+   "result": "exact",
+   "file": "projectmadurai.org/pmuni0017.html",
+   "sha256": "fa43c3415d833987d17a3dca6226214ab1bac3cd5fb3c8df8d44d7feb0c56c9a"
+  },
+  {
+   "saying": "s-african-ani-thoth",
+   "result": "owed",
+   "file": "archive.org/Papyrus of Ani Transliteration E.A. Wallis Budge_djvu.txt"
+  },
+  {
+   "saying": "s-african-ani-divine-assembly",
+   "result": "owed",
+   "file": "archive.org/Papyrus of Ani Transliteration E.A. Wallis Budge_djvu.txt"
+  },
+  {
+   "saying": "s-african-ani-horus",
+   "result": "owed",
+   "file": "archive.org/Papyrus of Ani Transliteration E.A. Wallis Budge_djvu.txt"
+  },
+  {
+   "saying": "s-indigenous-parker-clan-removal",
+   "result": "nfc",
+   "file": "archive.org/constitutionoffi00parkuoft_djvu.txt",
+   "sha256": "79016fde449390a3840250eb1ef3b0afda77dd60d6d1dd39cd0e2577cc87de7c"
+  },
+  {
+   "saying": "s-indigenous-garcilaso-neighbours-work",
+   "result": "owed",
+   "file": "archive.org/loscomentariosre02vega_djvu.txt"
+  },
+  {
+   "saying": "s-indigenous-parker-unborn",
+   "result": "nfc",
+   "file": "archive.org/constitutionoffi00parkuoft_djvu.txt",
+   "sha256": "79016fde449390a3840250eb1ef3b0afda77dd60d6d1dd39cd0e2577cc87de7c"
+  },
+  {
+   "saying": "s-indigenous-ranapiri-hau",
+   "result": "owed",
+   "file": "archive.org/transactionsproc42newz_djvu.txt"
+  },
+  {
+   "saying": "s-science-mauss-gift-obligations",
+   "result": "not-found",
+   "file": "fr.wikisource.org/Essai_sur_le_don.json",
+   "sha256": "2e1b757b5710121ab3ce96e844a66867be4ec6daf0029cd129f2233bc1ff668d"
+  },
+  {
+   "saying": "s-science-mauss-hau",
+   "result": "not-found",
+   "file": "fr.wikisource.org/Essai_sur_le_don.json",
+   "sha256": "2e1b757b5710121ab3ce96e844a66867be4ec6daf0029cd129f2233bc1ff668d"
+  },
+  {
+   "saying": "s-science-mauss-give-receive",
+   "result": "not-found",
+   "file": "fr.wikisource.org/Essai_sur_le_don.json",
+   "sha256": "2e1b757b5710121ab3ce96e844a66867be4ec6daf0029cd129f2233bc1ff668d"
+  },
+  {
+   "saying": "s-science-mauss-northwest-potlatch",
+   "result": "not-found",
+   "file": "fr.wikisource.org/Essai_sur_le_don.json",
+   "sha256": "2e1b757b5710121ab3ce96e844a66867be4ec6daf0029cd129f2233bc1ff668d"
+  },
+  {
+   "saying": "s-chinese-suwen-nourish-yang-and-yin",
+   "result": "exact",
+   "file": "zh.wikisource.org/黃帝內經__素問第一卷.json",
+   "sha256": "8291b6ea79df16e4fabf6701442c126935e97f0caa5fef655384c07a3707bb1b"
+  },
+  {
+   "saying": "s-chinese-suwen-treat-before-illness",
+   "result": "exact",
+   "file": "zh.wikisource.org/黃帝內經__素問第一卷.json",
+   "sha256": "8291b6ea79df16e4fabf6701442c126935e97f0caa5fef655384c07a3707bb1b"
+  },
+  {
+   "saying": "s-chinese-suwen-digging-a-well-when-thirsty",
+   "result": "exact",
+   "file": "zh.wikisource.org/黃帝內經__素問第一卷.json",
+   "sha256": "8291b6ea79df16e4fabf6701442c126935e97f0caa5fef655384c07a3707bb1b"
+  },
+  {
+   "saying": "s-chinese-nanjing-protect-the-next-organ",
+   "result": "exact",
+   "file": "zh.wikisource.org/難經本義__卷下.json",
+   "sha256": "2851b6c2c8d74e7f25f795b3a3458c32f6a43a9bc8d859ddf492e83582e08d52"
+  },
+  {
+   "saying": "s-chinese-sima-tan-order-of-four-seasons",
+   "result": "exact",
+   "file": "zh.wikisource.org/史記__卷130.json",
+   "sha256": "39c7d511ebe901095aabb490870b819d597a8189cf6322731120fce6d4a1b7fa"
+  },
+  {
+   "saying": "s-chinese-suwen-excess-and-restraint",
+   "result": "exact",
+   "file": "zh.wikisource.org/黃帝內經__素問第十九卷.json",
+   "sha256": "a8d45a4c04de25c3ba0bca5703339a68ac30b2cc783b63992fe357a866c3d287"
+  },
+  {
+   "saying": "s-chinese-chunqiu-fanlu-five-generations",
+   "result": "exact",
+   "file": "zh.wikisource.org/春秋繁露__卷11.json",
+   "sha256": "2934352cca6de51c9441538fa0e4a0feba7e70b490db161d159b04c9ce3e672f"
+  },
+  {
+   "saying": "s-chinese-chunqiu-fanlu-filial-conduct",
+   "result": "exact",
+   "file": "zh.wikisource.org/春秋繁露__卷11.json",
+   "sha256": "2934352cca6de51c9441538fa0e4a0feba7e70b490db161d159b04c9ce3e672f"
+  },
+  {
+   "saying": "s-chinese-nanjing-five-checks-on-excess",
+   "result": "exact",
+   "file": "zh.wikisource.org/難經本義__卷下.json",
+   "sha256": "2851b6c2c8d74e7f25f795b3a3458c32f6a43a9bc8d859ddf492e83582e08d52"
+  },
+  {
+   "saying": "s-chinese-lingshu-two-vulnerabilities",
+   "result": "exact",
+   "file": "zh.wikisource.org/黃帝內經__靈樞第十卷.json",
+   "sha256": "e111efd41cfaad2a6caea9b4e2285a23e24ca269688d343ec0529fd7d613f867"
+  },
+  {
+   "saying": "s-chinese-shanghan-sign-after-purging",
+   "result": "exact",
+   "file": "zh.wikisource.org/傷寒論.json",
+   "sha256": "dee64aae0589c44779b9a20fa6b4654d6e2bce251f1d7ee1b46782be00572773"
+  },
+  {
+   "saying": "s-chinese-shanghan-reread-after-treatment",
+   "result": "exact",
+   "file": "zh.wikisource.org/傷寒論.json",
+   "sha256": "dee64aae0589c44779b9a20fa6b4654d6e2bce251f1d7ee1b46782be00572773"
+  },
+  {
+   "saying": "s-greek-ancient-medicine-meal-histories",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0627.tlg001.perseus-grc2.xml",
+   "sha256": "c9f5b45061a48e642e92a8f2d179e7c68e1cd777e6cdc72f294360257da24d14"
+  },
+  {
+   "saying": "s-greek-airs-waters-places-arriving-physician",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0627.tlg002.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-tibetan-four-tantras-three-diagnostic-methods",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/OpenPecha-Data__I400AD280/I3CN1705.txt"
+  },
+  {
+   "saying": "s-greek-aphorisms-fourteen-day-crisis",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0627.tlg012.perseus-grc2.xml",
+   "sha256": "1c43e55f333667ecd9befa4b08cbc01cca6493cf9636627c8a87b9eec90b9b3c"
+  },
+  {
+   "saying": "s-greek-aphorisms-fourth-and-seventh-days",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0627.tlg012.perseus-grc2.xml",
+   "sha256": "1c43e55f333667ecd9befa4b08cbc01cca6493cf9636627c8a87b9eec90b9b3c"
+  },
+  {
+   "saying": "s-greek-epidemics-antiphon-crisis",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0627.tlg006.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-epidemics-help-or-avoid-harm",
+   "result": "exact",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0627.tlg006.perseus-grc2.xml",
+   "sha256": "31b2d75fad73df607489c7e57eea141a3550477d050fdbd5839fe87099a29bdf"
+  },
+  {
+   "saying": "s-greek-galen-anatomy-as-hymn",
+   "result": "nfc",
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0057.tlg017.1st1K-grc1.xml",
+   "sha256": "c88d5b0a58305fc8454e93b2a4448f683d121fb44305b8858e1e68e6556b19c9"
+  },
+  {
+   "saying": "s-greek-galen-breadth-of-health",
+   "result": "nfc",
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0057.tlg009.1st1K-grc2.xml",
+   "sha256": "4fc302a44beb51a73d50965a410aa1698c24608fac25e1ccba2670574dc5732f"
+  },
+  {
+   "saying": "s-tibetan-four-tantras-remote-cause-of-illness",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/OpenPecha-Data__I400AD280/I3CN1705.txt"
+  },
+  {
+   "saying": "s-science-bernard-internal-environment",
+   "result": "owed",
+   "file": "fr.wikisource.org/Introduction_à_l’étude_de_la_médecine_expérimentale__Deuxième_partie__Chapitre_I.json"
+  },
+  {
+   "saying": "s-chinese-lingshu-harm-from-needling",
+   "result": "exact",
+   "file": "zh.wikisource.org/黃帝內經__靈樞第十卷.json",
+   "sha256": "e111efd41cfaad2a6caea9b4e2285a23e24ca269688d343ec0529fd7d613f867"
+  },
+  {
+   "saying": "s-science-hunt-hormetic-lifespan-response",
+   "result": "exact",
+   "file": "journals.plos.org/article__id_10.1371_journal.pone.0021922",
+   "sha256": "a2a16ffb2fa681ea275ba16a9bff9dcffe444ab22bec31e4ed265871340284fb"
+  },
+  {
+   "saying": "s-science-hunt-induced-stress-response",
+   "result": "marks",
+   "file": "journals.plos.org/article__id_10.1371_journal.pone.0021922",
+   "sha256": "a2a16ffb2fa681ea275ba16a9bff9dcffe444ab22bec31e4ed265871340284fb"
+  },
+  {
+   "saying": "s-greek-ancient-medicine-bodily-measure",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0627.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-ancient-medicine-pilot-in-a-storm",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0627.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-tibetan-four-tantras-flowers-and-fruits",
+   "result": "owed",
+   "file": "raw.githubusercontent.com/OpenPecha-Data__I400AD280/I3CN1705.txt"
+  },
+  {
+   "saying": "s-korean-toegye-principle-and-feelings",
+   "result": "exact",
+   "file": "zh.wikisource.org/退溪先生文集__卷之七.json",
+   "sha256": "e725dc990d7217bc334c865de6154faadb96dde664b956ceb30f5b1c32e4d43c"
+  },
+  {
+   "saying": "s-korean-yulgok-what-issues",
+   "result": "exact",
+   "file": "zh.wikisource.org/栗谷先生全書__卷九.json",
+   "sha256": "87c8f92b774dd9b2747c140ecbbc6436f94a55b15effb4b4aae81967883c90c4"
+  },
+  {
+   "saying": "s-persian-gulistan-exiles-and-treasury",
+   "result": "owed",
+   "file": "fa.wikisource.org/کلیات_سعدی__گلستان__باب_اول.json"
+  },
+  {
+   "saying": "s-near-eastern-hammurabi-neglected-dyke",
+   "result": "owed",
+   "file": "cdli.earth/atf"
+  },
+  {
+   "saying": "s-near-eastern-hammurabi-insolvent-dyke-holder",
+   "result": "owed",
+   "file": "cdli.earth/atf"
+  },
+  {
+   "saying": "s-near-eastern-hammurabi-adjacent-fields",
+   "result": "owed",
+   "file": "cdli.earth/atf"
+  },
+  {
+   "saying": "s-near-eastern-hammurabi-irrigation-damage-rate",
+   "result": "owed",
+   "file": "cdli.earth/atf"
+  }
+ ]
+}

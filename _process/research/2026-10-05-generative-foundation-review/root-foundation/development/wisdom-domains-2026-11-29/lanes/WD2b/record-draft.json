@@ -1,0 +1,179 @@
+{
+  "schema_version": 2,
+  "id": "arrow-aggregation",
+  "title": {
+    "en": "Arrow’s theorem for weak orders"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-29T16:22:44+00:00",
+  "statement": {
+    "en": "One fixed voter prevails on every pair they rank strictly if a finite nonempty electorate has at least three alternatives with decidable equality and a rule on all decidable weak-order profiles returns a decidable weak order, respects unanimous strict rankings and satisfies pairwise independence."
+  },
+  "laws": [
+    {
+      "en": "One voter prevails on every pair that voter ranks strictly, at every profile.",
+      "declarations": [
+        "Becoming.ArrowAggregation.arrow"
+      ]
+    },
+    {
+      "en": "A coalition that prevails on a polarized pair prevails on every strict pair its members support, including when outsiders tie the pair.",
+      "declarations": [
+        "Becoming.ArrowAggregation.decisive_of_polar",
+        "Becoming.ArrowAggregation.extend_pair"
+      ]
+    },
+    {
+      "en": "If two disjoint blocs together can force one named alternative above another and a third distinct alternative is available, one bloc can force every pair its members strictly support.",
+      "declarations": [
+        "Becoming.ArrowAggregation.split_blocs"
+      ]
+    },
+    {
+      "en": "Three-person majority satisfies unanimity and pairwise independence, and every voter can lose, on two alternatives or on the three-alternative ballots ABC and BAC.",
+      "declarations": [
+        "Becoming.ArrowAggregation.two_alternatives_majority",
+        "Becoming.ArrowAggregation.restricted_majority"
+      ]
+    },
+    {
+      "en": "Constant indifference satisfies pairwise independence and ties even a pair every voter ranks strictly.",
+      "declarations": [
+        "Becoming.ArrowAggregation.indifference_wall"
+      ]
+    },
+    {
+      "en": "Projection onto a voter and the two-voter lexicographic rule both preserve unanimity and pairwise independence while following a fixed voter on strict pairs.",
+      "declarations": [
+        "Becoming.ArrowAggregation.projection_laws",
+        "Becoming.ArrowAggregation.lex_laws"
+      ]
+    },
+    {
+      "en": "Two-voter Borda with averaged scores at ties preserves unanimous strict comparisons. Two profiles with identical individual comparisons of A and B reverse their social order, and each voter loses on one profile.",
+      "declarations": [
+        "Becoming.ArrowAggregation.borda_reversal",
+        "Becoming.ArrowAggregation.borda_wall"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "The voters form a nonempty finite electorate. Equality of alternatives is decidable, and three pairwise distinct alternatives are given."
+    },
+    {
+      "en": "Every profile of decidable complete transitive weak orders is admitted. The social rule returns a decidable complete transitive weak order at every profile."
+    },
+    {
+      "en": "Pareto preserves unanimous strict preferences. Independence preserves the full social comparison, including indifference, between any profiles where every voter’s comparison of that pair agrees."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "On two alternatives, three voters can use majority while retaining Pareto and pairwise independence, with each voter sometimes outvoted.",
+      "kind": "non-implication",
+      "witness": "Becoming.ArrowAggregation.two_alternatives_majority"
+    },
+    {
+      "en": "If only the strict rankings ABC and BAC are admitted, their majority satisfies both conditions and every voter can lose.",
+      "kind": "non-implication",
+      "witness": "Becoming.ArrowAggregation.restricted_majority"
+    },
+    {
+      "en": "Pairwise independence alone allows constant indifference even at a unanimously strict profile.",
+      "kind": "non-implication",
+      "witness": "Becoming.ArrowAggregation.indifference_wall"
+    },
+    {
+      "en": "Pareto alone allows Borda to reverse the social comparison when only the placement of a third alternative changes.",
+      "kind": "non-implication",
+      "witness": "Becoming.ArrowAggregation.borda_wall"
+    },
+    {
+      "en": "On three strict ballots, pairwise majority can yield a cycle, violating the transitivity required of a social weak order.",
+      "kind": "non-implication",
+      "witness": "Becoming.JudgingTogether.majority_cycle"
+    },
+    {
+      "en": "The classical counterexample with infinitely many voters uses a free ultrafilter on the electorate, whose existence requires an assumption beyond the zero-axiom core.",
+      "kind": "scope"
+    },
+    {
+      "en": "With the first ballot fixed at complete indifference, the lexicographic rule realizes either strict comparison or a tie on the same pair as the second ballot varies.",
+      "kind": "non-implication",
+      "witness": "Becoming.ArrowAggregation.lex_tie"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [],
+  "validation_scope": {
+    "en": "The focused scratch build audits the Arrow module. Enumeration checks the two majority domains, insertion on all thirteen weak ballots, and Borda Pareto and lexicographic comparison on all 169 two-voter profiles of three alternatives."
+  },
+  "next_delta": {
+    "en": "Bind the integrated core receipt to the checked source."
+  },
+  "correspondence": {
+    "en": "Arrow’s social welfare theorem for a finite nonempty electorate and unrestricted decidable weak orders. Read beside the Wuzi (Tu Guo, BI1-S-WZ.txt, line 11), Arrow identifies whose strict rankings prevail under unanimity and pairwise independence on this domain, while the king of Chu asks who can challenge his judgment."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ArrowAggregation.lean",
+  "aliases": [],
+  "dependencies": [
+    {
+      "id": "a-pool-read-by-its-majority",
+      "relation": "interpretive",
+      "detail": {
+        "en": "The pool record studies a majority of binary readings. The Arrow module defines its own majority rules on two alternatives and on the restricted three-alternative ballots."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "protection-priority-excludes-uniform-aggregation",
+      "detail": {
+        "en": "The score representation result concerns comparisons of alternatives under a priority principle. Arrow concerns a rule assigning a social order to each voter profile."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ArrowAggregation.lean",
+      "role": "proof",
+      "sha256": "c923f9aad0a38d5c233bcc3fa54d41f583bb1fe6c7cb3be38a3467650247571c",
+      "declarations": [
+        "Becoming.ArrowAggregation.arrow",
+        "Becoming.ArrowAggregation.decisive_of_polar",
+        "Becoming.ArrowAggregation.extend_pair",
+        "Becoming.ArrowAggregation.split_blocs",
+        "Becoming.ArrowAggregation.two_alternatives_majority",
+        "Becoming.ArrowAggregation.restricted_majority",
+        "Becoming.ArrowAggregation.indifference_wall",
+        "Becoming.ArrowAggregation.projection_laws",
+        "Becoming.ArrowAggregation.borda_reversal",
+        "Becoming.ArrowAggregation.borda_wall",
+        "Becoming.ArrowAggregation.lex_view",
+        "Becoming.ArrowAggregation.lex_laws",
+        "Becoming.ArrowAggregation.lex_tie"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean",
+      "role": "proof",
+      "sha256": "a67e9dfd1eb7fbbf86b60a8478d0dff09d6b2a851a206500dc7a04c49946a222",
+      "declarations": [
+        "Becoming.JudgingTogether.majority_cycle"
+      ]
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "29 November 2026. The judging-together scout proposed the statement and witnesses. The WD2b lane built the decisive-coalition proof at the coordinator’s request."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    }
+  ],
+  "text_versions": []
+}

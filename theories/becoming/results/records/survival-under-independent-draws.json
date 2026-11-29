@@ -1,0 +1,185 @@
+{
+  "schema_version": 2,
+  "id": "survival-under-independent-draws",
+  "title": {
+    "en": "How often a fitting rule survives"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F11",
+  "reviewed_at_utc": "2026-11-29T17:46:00+00:00",
+  "statement": {
+    "en": "A rule with agreement share a survives m independent noiseless draws with probability aᵐ. With noise, bounded measurable losses on a finite class give an exponential bound on the chance that any empirical minimizer has large excess risk."
+  },
+  "laws": [
+    {
+      "en": "Summing the number of survivors over product-weighted records gives the sum of individual agreement masses raised to m. The single-rule case gives the exact survival share.",
+      "declarations": [
+        "Becoming.SurvivingDraws.single_survives",
+        "Becoming.VotedElimination.survivors_first_moment"
+      ]
+    },
+    {
+      "en": "If b candidates have agreement mass at most A in total weight W, the chance that the first fitting candidate returned belongs to this sublist is at most b(A/W)ᵐ. Including the true candidate ensures that some rule is returned.",
+      "declarations": [
+        "Becoming.SurvivingDraws.output_bad_le",
+        "Becoming.SurvivingDraws.sample_certificate",
+        "Becoming.SurvivingDraws.output_exists"
+      ]
+    },
+    {
+      "en": "For m independent examples, the probability that any empirical minimizer exceeds any competitor’s risk by at least 2u is at most 2|H| exp(−2mu²). The same bound controls any absolute empirical-risk deviation of at least u.",
+      "declarations": [
+        "ProbabilisticLearning.Agnostic.uniform_error_le",
+        "ProbabilisticLearning.Agnostic.erm_excess_probability_le"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "For survival, a finite list of Boolean rules and natural input weights with positive total W, independent draws and noiseless target labels. A numerical failure-share certificate uses a positive comparison denominator."
+    },
+    {
+      "en": "For noisy comparison, a fixed finite class H, measurable losses in [0,1], one probability law, its product sample and u ≥ 0."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "The finite union bound supplies no uniform convergence rate for an unrestricted infinite class.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SurvivingDraws.lean",
+      "detail": {
+        "en": "On a distinct source list, copying one draw preserves each coordinate law. (Becoming.SurvivingDraws.copied_keeps_law)"
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SurvivingDraws.lean",
+      "detail": {
+        "en": "Copying one draw into every position keeps the one-draw survival share at every positive length. (Becoming.SurvivingDraws.copied_does_not_decay)"
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean",
+      "detail": {
+        "en": "With a copied fair bit and two draws, deviation by one half has probability one, exceeding 2 exp(−1). (ProbabilisticLearning.Agnostic.copied_uniform_bound_fails)"
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The bound verification receipts record the compiled signatures, source hashes and axiom dependencies for the cited modules."
+  },
+  "next_delta": {
+    "en": "Extend uniform convergence beyond finite classes using a growth function."
+  },
+  "correspondence": {
+    "en": "The consistent-learner bound follows Valiant (1984) and Blumer, Ehrenfeucht, Haussler and Warmuth (1987). Hoeffding (1963) gives the bounded-loss concentration inequality. The natural-weight and measure forms are proved in their respective models."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SurvivingDraws.lean",
+  "aliases": [
+    "Becoming.SurvivingDraws.single_survives"
+  ],
+  "dependencies": [
+    {
+      "id": "learning-a-rule-by-narrowing",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Candidate membership after narrowing supplies the fitting condition used to bound the first returned rule."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "support-and-posterior-concentration",
+      "detail": {
+        "en": "Positive posterior weight on a bad noiseless rule implies survival of a bad candidate."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SurvivingDraws.lean",
+      "role": "proof",
+      "sha256": "54c93d90f6a1df1d05fa352175c99872ec82a56368538e284999571b26315e62",
+      "declarations": [
+        "Becoming.SurvivingDraws.single_survives",
+        "Becoming.SurvivingDraws.output_bad_le",
+        "Becoming.SurvivingDraws.sample_certificate",
+        "Becoming.SurvivingDraws.output_exists",
+        "Becoming.SurvivingDraws.copied_keeps_law",
+        "Becoming.SurvivingDraws.copied_does_not_decay"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/VotedElimination.lean",
+      "role": "proof",
+      "sha256": "dc22ad43775d379dba91131af3073a2230973099dc7d31b4af8ef838269ab981",
+      "declarations": [
+        "Becoming.VotedElimination.survivors_first_moment"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean",
+      "role": "proof",
+      "sha256": "29a37becc2e14866333fb5f5759dab5a1637aba9a81981304bf10f0d21e174a8",
+      "declarations": [
+        "ProbabilisticLearning.Agnostic.uniform_error_le",
+        "ProbabilisticLearning.Agnostic.erm_excess_probability_le",
+        "ProbabilisticLearning.Agnostic.copied_uniform_bound_fails"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/agnostic-verification.json",
+      "role": "receipt",
+      "sha256": "0e9ef8ce28b747b98ebcf302e5daf5fe8e64b8443958d64af6f7daed6a6bf32e"
+    },
+    {
+      "path": "theories/becoming/chapters/03-KNOWING.md",
+      "role": "statement",
+      "sha256": "af5f926e325a79e47f1a47b6b37358feba4cae67e2a3e88149355416410923dc"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SurvivingDraws.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.SurvivingDraws",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/VotedElimination.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.VotedElimination",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/agnostic-verification.json",
+      "sha256_pointer": "/source_sha256/ProbabilisticLearning.Agnostic",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "29 November 2026. Row PL registered the reviewed proofs and their home in chapter 3."
+    },
+    {
+      "en": "29 November 2026 (UTC). The bounded-loss result permits a product sample of length zero."
+    }
+  ]
+}

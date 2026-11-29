@@ -7,7 +7,7 @@ import Becoming.Stock
 /-!
 # Unclamped Stock–Flow Bridge (`Becoming.StockFlowBridge`)
 
-AI-written (Milestone 1C, 23 November 2026). Does NOT modify `LineOnAStock.lean` or
+Milestone 1C, 23 November 2026. Does NOT modify `LineOnAStock.lean` or
 `WayUnderARule.lean`, and NEVER clamps overdraws with `min taken x`.
 
 ## What this module establishes

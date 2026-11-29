@@ -1,0 +1,78 @@
+import Becoming.Prelude
+
+namespace Becoming.FadingReading
+
+/-- Excess above the elapsed-time lag in the witness below. It grows by two
+until it reaches the time, when the next reading removes the excess. -/
+private def excess : Nat → Nat
+  | 0 => 0
+  | n + 1 =>
+    let a := excess n
+    if n ≤ a then 0 else a + 2
+
+/-- On a course rising by four at each step there is an exactly initialized recursive
+mean with positive old and new weights whose lag is at least the elapsed time, even
+though the new reading receives at least half the weight at arbitrarily late steps.
+The witness gives its estimate and verifies the mixing equation at every step. -/
+theorem escaping_with_recurring_half_share :
+    ∃ x e kept fresh : Nat → Nat, x 0 = e 0 ∧
+      (∀ n, x (n + 1) = x n + 4 ∧ 0 < kept n ∧ 0 < fresh n ∧
+        (kept n + fresh n) * e (n + 1) = kept n * e n + fresh n * x (n + 1)) ∧
+      (∀ n, e n + n ≤ x n) ∧ (∀ T, ∃ n, T ≤ n ∧ kept n ≤ fresh n) := by
+  let lag (n : Nat) := n + excess n
+  let kept (n : Nat) := lag (n + 1)
+  let fresh (n : Nat) : Nat := if n ≤ excess n then excess n + 3 else 1
+  let e : Nat → Nat := Nat.rec (motive := fun _ => Nat) 0 fun n a => a + fresh n
+  let x (n : Nat) := e n + lag n
+  have half (n : Nat) (cut : n ≤ excess n) : kept n ≤ fresh n := by
+    change (n + 1) + (if n ≤ excess n then 0 else excess n + 2) ≤ _
+    rw [if_pos cut]
+    change n + 1 ≤ (if n ≤ excess n then excess n + 3 else 1)
+    rw [if_pos cut]
+    exact Nat.le_trans (Nat.succ_le_succ cut) (Nat.le_add_right (excess n + 1) 2)
+  refine ⟨x, e, kept, fresh, rfl, ?_, ?_, ?_⟩
+  · intro n
+    have room : fresh n + kept n = lag n + 4 := by
+      change (if n ≤ excess n then excess n + 3 else 1) +
+        ((n + 1) + (if n ≤ excess n then 0 else excess n + 2)) = (n + excess n) + 4
+      cases Nat.decLe n (excess n) with
+      | isTrue cut =>
+        rw [if_pos cut, if_pos cut, Nat.add_zero, Nat.add_comm (excess n + 3),
+          Nat.add_right_comm n 1]
+        exact congrArg (· + 1) (Nat.add_assoc n (excess n) 3).symm
+      | isFalse below =>
+        rw [if_neg below, if_neg below, Nat.add_comm 1, Nat.add_right_comm n 1]
+        exact congrArg (· + 2) (Nat.add_assoc n (excess n) 2).symm
+    have freshPos : 0 < fresh n := by
+      unfold fresh
+      cases Nat.decLe n (excess n) with
+      | isTrue cut => rw [if_pos cut]; exact Nat.succ_pos _
+      | isFalse below => rw [if_neg below]; exact Nat.zero_lt_one
+    refine ⟨?_, Nat.lt_of_lt_of_le (Nat.succ_pos n) (Nat.le_add_right _ _), freshPos, ?_⟩
+    · change (e n + fresh n) + kept n = (e n + lag n) + 4
+      exact (Nat.add_assoc _ _ _).trans ((congrArg (e n + ·) room).trans
+        (Nat.add_assoc _ _ _).symm)
+    · change (kept n + fresh n) * (e n + fresh n) =
+        kept n * e n + fresh n * ((e n + fresh n) + kept n)
+      rw [add_mul_split, Nat.mul_add (kept n), Nat.mul_add (fresh n) (e n + fresh n),
+        Nat.mul_comm (kept n) (fresh n), Nat.add_assoc, Nat.add_comm (fresh n * kept n)]
+  · intro n
+    exact Nat.add_le_add_left (Nat.le_add_right n (excess n)) (e n)
+  · intro T
+    have scan (j : Nat) : (∃ n, T ≤ n ∧ kept n ≤ fresh n) ∨ j + j ≤ excess (T + j) := by
+      induction j with
+      | zero => exact .inr (Nat.zero_le _)
+      | succ j ih =>
+        cases ih with
+        | inl found => exact .inl found
+        | inr carried =>
+          cases Nat.decLe (T + j) (excess (T + j)) with
+          | isTrue cut => exact .inl ⟨T+j, Nat.le_add_right _ _, half _ cut⟩
+          | isFalse below =>
+            apply Or.inr
+            change (j + 1) + (j + 1) ≤ (if T+j ≤ excess (T+j) then 0 else excess (T+j) + 2)
+            rw [if_neg below, Nat.succ_add]
+            exact Nat.succ_le_succ (Nat.succ_le_succ carried)
+    exact (scan T).elim id fun cut => ⟨T+T, Nat.le_add_right _ _, half _ cut⟩
+
+end Becoming.FadingReading

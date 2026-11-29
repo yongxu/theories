@@ -6,7 +6,7 @@ import Becoming.CoreHelpers
 /-!
 # Strain-World & Unguided-Loop Core (`Becoming.StrainWorldCore`)
 
-AI-written (Explanatory Compression Wave 3 / ECW3, 28 November 2026). Pure `Init` + `Becoming`
+Explanatory Compression Wave 3 / ECW3, 28 November 2026. Pure `Init` + `Becoming`
 core module (`0` axioms, `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `funext`).
 
 Factors the `OrderUpdater`-free, `OplaxHistory`-free, `DoubleKernel`-free core of

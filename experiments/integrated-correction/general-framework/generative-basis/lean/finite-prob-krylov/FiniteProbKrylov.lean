@@ -6,7 +6,7 @@ import Mathlib.Tactic
 /-!
 # Shared Finite Probability Laws & Krylov Rank Stabilization (`FiniteProbKrylov`)
 
-AI-written (Wave 1, 24 November 2026). Self-contained Mathlib v4.30.0-rc2 periphery foundation
+Wave 1, 24 November 2026. Self-contained Mathlib v4.30.0-rc2 periphery foundation
 for `ObservationalFidelity`, `SurvivalDistinguishability`, `ConsequenceDuality`, and
 `DualityBridges`. Uses only Lean's three standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`), with `0` `sorryAx`, `0` `private`/`lemma`/`class`/unnamed `instance`, and `0`

@@ -10,7 +10,7 @@ import QuantumOperatorLayer.EvaluativeFirewallBridge
 /-!
 # Unified `L0–L3` Periodic Table & Multi-Dimensional Firewall (`OpenOntology.PeriodicTable`)
 
-AI-written (Track A `#23 OpenOntology`, 28 November 2026). Master cross-layer synthesis joining
+Track A `#23 OpenOntology`, 28 November 2026. Master cross-layer synthesis joining
 `OpenOntology.Core` (`L1`, `0` authored axioms), `OpenOntology.ScaleCondensation` (`L1`, `0`
 authored axioms), `OpenOntology.ContinuousCondensation` (`L2`, Mathlib),
 `OpenOntology.OperatorTower` (`L3`, Mathlib), `UniversalKernel`, `ScaleIrreducibility.PeriodicTable`,
@@ -57,8 +57,8 @@ authored axioms), `OpenOntology.ContinuousCondensation` (`L2`, Mathlib),
   `luders_nondisturb_iff_commute`), qubit/Bell non-commutative walls (`Fin 2` / `Fin 2 × Fin 2`),
   and commutative classical recovery (`I = J = Unit`).
 - **Normative boundary (`L0–L3`):**
-  genuinely cross-layer-coupled 3-layer witness (`ThreeLayerOpenOntologyWitness` /
-  `ThreeLayerOpenOntologyLaw`, `threeLayerOpenOntologyLaw_inhabited`,
+  cross-layer-coupled 3-layer witness (`ThreeLayerOpenOntologyWitness` /
+  `OpenOntologyCondensesAcrossThreeLayers`, `openOntologyCondensesAcrossThreeLayers_canonical`,
   `openOntology_three_layer_combined_firewall`), parametric 4-dimension firewall
   (`openOntology_multi_dim_firewall`), coupled `Independent` firewall
   (`openOntology_coupled_firewall_of_independent`), canonical 3-layer firewall, and
@@ -244,7 +244,7 @@ theorem openOntology_l2_metricLaxSim_tube
     f K L C.hLamNonneg C.hLamLtOne C.hDeltaNonneg C.hMacroContract C.hRowDefect
     cert d₀ hd0 hguard lam₀ dist0 init
 
-/-! ## Section 2: Genuinely Cross-Layer-Coupled 3-Layer Witness & Multi-Dimensional Firewalls -/
+/-! ## Section 2: Cross-Layer-Coupled 3-Layer Witness & Multi-Dimensional Firewalls -/
 
 /-- **Exact `L3 → L2 → L1` Distribution Compatibility on W1 (`w1_l3_edgeLaw_matches_w1_condensation`):**
 Transporting the stage-`2 → 1` classical edge-law pushforward of `towerPlusState 2` along
@@ -354,7 +354,7 @@ theorem w1_l3_edgeLaw_matches_w1_condensation (s : Bool × Bool) :
 - **`L3 ↔ L2 ↔ L1` operator-to-W1-condensation coupling:** `l3Stage : ℕ`, explicit sector bijection
   `l3ToW1Equiv : StageSector l3Stage ≃ MacroBlock dom4 eqLeft`, stage-`(l3Stage + 1)` quantum state
   `l3State : DensityState (StageIdx (l3Stage + 1))`, and central observable
-  `l3CentralObs : StageSector l3Stage → ℂ` (coupled in `ThreeLayerOpenOntologyLaw` by exact
+  `l3CentralObs : StageSector l3Stage → ℂ` (coupled in `OpenOntologyCondensesAcrossThreeLayers` by exact
   pushed-forward distribution equality and quantum-trace = W1-condensed-expectation equality), plus
   positive scale parameters `(l3Branching, l3DisturbScale)` (`≥ 1`). -/
 structure ThreeLayerOpenOntologyWitness : Type 2 where
@@ -374,9 +374,9 @@ structure ThreeLayerOpenOntologyWitness : Type 2 where
   l3Branching : ℕ
   l3DisturbScale : ℕ
 
-/-- Combined, cross-layer-coupled 3-layer dynamical open-ontology law over a single
-`ThreeLayerOpenOntologyWitness`:
-1. **`L1`:** `GenuineOpenOntologyLaw w.l1Witness`, `w.l1MicroStep = w1ClosedMicroStep`,
+/-- At one `ThreeLayerOpenOntologyWitness`, the open-ontology statement at `L1` with the W1 maps
+fixed, its exact condensation to `L2`, and the `L3` trace matching the condensed expectation:
+1. **`L1`:** `OpenKeptNonSealingObsGrow w.l1Witness`, `w.l1MicroStep = w1ClosedMicroStep`,
    `w.l1MacroStep = w1ClosedMacroStep`, endogenous W1 `behavRefineEq` condensation, W1 concrete
    reserve-coupled micro-to-macro kernel lift (`w1_macro_kernel_lifts_to_micro_closedLoop`), and
    W1 all-15-partition uniqueness (`condensation_unique_viable_partition_of_dom4`);
@@ -398,9 +398,9 @@ structure ThreeLayerOpenOntologyWitness : Type 2 where
    `towerEmbedStep w.l3Stage`, strict Type I center growth (`2 ^ k < 2 ^ (k + 1)` and
    `(m + 1) ^ k < (m + 1) ^ (k + 1)` for `1 ≤ w.l3Branching`), and strictly positive tower-native
    `StageAlg w.l3Stage` Pauli Lüders disturbance (`0 < maxDisturbDraw` for `1 ≤ w.l3DisturbScale`). -/
-def ThreeLayerOpenOntologyLaw (w : ThreeLayerOpenOntologyWitness) : Prop :=
+def OpenOntologyCondensesAcrossThreeLayers (w : ThreeLayerOpenOntologyWitness) : Prop :=
   -- L1 open-ontology & W1 endogenous reserve-coupled condensation
-  (GenuineOpenOntologyLaw w.l1Witness ∧
+  (OpenKeptNonSealingObsGrow w.l1Witness ∧
    w.l1MicroStep = w1ClosedMicroStep ∧
    w.l1MacroStep = w1ClosedMacroStep ∧
    (∀ x y : Bool × Bool, behavRefineEq coneActs coneGuardB coneDebitNat coneNext 1 x y = eqLeft x y) ∧
@@ -509,10 +509,9 @@ noncomputable def canonicalThreeLayerWitness : ThreeLayerOpenOntologyWitness whe
   l3Branching := 1
   l3DisturbScale := 1
 
-/-- Non-vacuity proof that the cross-layer-coupled `ThreeLayerOpenOntologyLaw` is inhabited by
-`canonicalThreeLayerWitness`. -/
-theorem threeLayerOpenOntologyLaw_inhabited :
-    ThreeLayerOpenOntologyLaw canonicalThreeLayerWitness := by
+/-- `OpenOntologyCondensesAcrossThreeLayers` holds of `canonicalThreeLayerWitness`. -/
+theorem openOntologyCondensesAcrossThreeLayers_canonical :
+    OpenOntologyCondensesAcrossThreeLayers canonicalThreeLayerWitness := by
   have hL1L2 := approxCondensation_zero_recovers_exact w1ClosedApproxCondensation rfl
   have hCommL1L2 : ∀ s : Bool × Bool,
       condense dom4 eqLeft eqLeft_equiv mem_dom4 (w1ClosedMicroStep s) =
@@ -571,7 +570,7 @@ theorem threeLayerOpenOntologyLaw_inhabited :
       · intro h; exact absurd (Finset.mem_univ α) h
     rw [hPushEq]
     rfl
-  exact ⟨⟨genuineOpenOntologyLaw_inhabited,
+  exact ⟨⟨openKeptNonSealingObsGrow_towerStep,
       rfl, rfl,
       w1_endogenous_derives_eqLeft.2.1,
       w1_macro_kernel_lifts_to_micro_closedLoop.2.2,
@@ -595,28 +594,29 @@ theorem threeLayerOpenOntologyLaw_inhabited :
 Proves all four evaluative dimensions (`Unrestricted`, `NonWindowMyopic` in `Nat` and `ℝ`,
 `BothSupported` / mixed-course Pareto aggregation, and symmetric stochastic risk attitude in both
 directions) plus coupled `EvaluativeIndependence.Independent` universal entailment directly over
-the single inhabited, mutually coupled 3-layer law `ThreeLayerOpenOntologyLaw`. -/
+the inhabited 3-layer statement `OpenOntologyCondensesAcrossThreeLayers`. -/
+
 theorem openOntology_three_layer_combined_firewall
     {Pos F : Type} (p : Pos) (f : F)
     (T N K : Nat) (Kr : ℝ) (hKr : 0 < Kr) :
-    ThreeLayerOpenOntologyLaw canonicalThreeLayerWitness ∧
+    OpenOntologyCondensesAcrossThreeLayers canonicalThreeLayerWitness ∧
     (∀ Target : (Pos → Nat → F → Prop) → Prop,
       (∀ (w : ThreeLayerOpenOntologyWitness) (sig : Pos → Nat → F → Prop),
-        ThreeLayerOpenOntologyLaw w → Target sig) ↔ ∀ sig, Target sig) ∧
+        OpenOntologyCondensesAcrossThreeLayers w → Target sig) ↔ ∀ sig, Target sig) ∧
     ¬ (∀ (w : ThreeLayerOpenOntologyWitness) (sig : Pos → Nat → F → Prop),
-        ThreeLayerOpenOntologyLaw w → Unrestricted sig) ∧
+        OpenOntologyCondensesAcrossThreeLayers w → Unrestricted sig) ∧
     ¬ (∀ (w : ThreeLayerOpenOntologyWitness) (wt : Pos → Nat → F → Nat),
-        ThreeLayerOpenOntologyLaw w →
+        OpenOntologyCondensesAcrossThreeLayers w →
         EvaluativeIndependence.PositiveWeight wt →
         EvaluativeIndependence.NonWindowMyopic wt T N K) ∧
     ¬ (∀ (w : ThreeLayerOpenOntologyWitness) (wt : Nat → ℝ),
-        ThreeLayerOpenOntologyLaw w →
+        OpenOntologyCondensesAcrossThreeLayers w →
         RealPositiveWeight wt →
         ∃ N' : Nat, 1 ≤ N' ∧ RealNonWindowMyopic wt T N' Kr) ∧
     ¬ (∀ (w : ThreeLayerOpenOntologyWitness)
           (ord : EvaluativeIndependence.TwoPartyProfile →
             EvaluativeIndependence.TwoPartyProfile → Prop),
-        ThreeLayerOpenOntologyLaw w →
+        OpenOntologyCondensesAcrossThreeLayers w →
         EvaluativeIndependence.StrictOrder ord →
         EvaluativeIndependence.StrictParetoMonotone ord →
         ∀ a b, EvaluativeIndependence.BothSupported b →
@@ -624,7 +624,7 @@ theorem openOntology_three_layer_combined_firewall
     ¬ (∀ (w : ThreeLayerOpenOntologyWitness)
           (pref : EvaluativeIndependence.TwoOutcomeLottery →
             EvaluativeIndependence.TwoOutcomeLottery → Prop),
-        ThreeLayerOpenOntologyLaw w →
+        OpenOntologyCondensesAcrossThreeLayers w →
         EvaluativeIndependence.StrictOrder pref →
         EvaluativeIndependence.SwapInvariant pref →
         EvaluativeIndependence.StochasticDominanceMonotone pref →
@@ -632,17 +632,17 @@ theorem openOntology_three_layer_combined_firewall
     ¬ (∀ (w : ThreeLayerOpenOntologyWitness)
           (pref : EvaluativeIndependence.TwoOutcomeLottery →
             EvaluativeIndependence.TwoOutcomeLottery → Prop),
-        ThreeLayerOpenOntologyLaw w →
+        OpenOntologyCondensesAcrossThreeLayers w →
         EvaluativeIndependence.StrictOrder pref →
         EvaluativeIndependence.SwapInvariant pref →
         EvaluativeIndependence.StochasticDominanceMonotone pref →
         pref EvaluativeIndependence.safeLottery EvaluativeIndependence.riskyLottery) := by
-  have hInh := threeLayerOpenOntologyLaw_inhabited
+  have hInh := openOntologyCondensesAcrossThreeLayers_canonical
   have hInd := EvaluativeIndependence.independent_of_dynamics
-    (D := ThreeLayerOpenOntologyWitness) (V := Pos → Nat → F → Prop) ThreeLayerOpenOntologyLaw
+    (D := ThreeLayerOpenOntologyWitness) (V := Pos → Nat → F → Prop) OpenOntologyCondensesAcrossThreeLayers
   have hGeo := real_geometric_positive_yet_arbitrarily_myopic T Kr hKr
   have hNotReal : ¬ (∀ (w : ThreeLayerOpenOntologyWitness) (wt : Nat → ℝ),
-      ThreeLayerOpenOntologyLaw w → RealPositiveWeight wt →
+      OpenOntologyCondensesAcrossThreeLayers w → RealPositiveWeight wt →
       ∃ N' : Nat, 1 ≤ N' ∧ RealNonWindowMyopic wt T N' Kr) := by
     intro hEnt
     rcases hEnt canonicalThreeLayerWitness (fun t => (1 / (Kr + 2)) ^ t) hInh hGeo.1 with ⟨N', _, hNM⟩
@@ -658,8 +658,9 @@ theorem openOntology_three_layer_combined_firewall
     hRisk.1, hRisk.2⟩
 
 /-- **Inhabited 4-Dimension Evaluative Firewall Across `L1`–`L3` (`openOntology_multi_dim_firewall`):**
-For ANY inhabited open-ontology law (`hInhab : ∃ w, law w`) and inhabited tower law
-(`hTowerInhab : ∃ B, towerLaw B`), establishes non-entailment across all four evaluative dimensions:
+For any inhabited predicate `law` on open-ontology witnesses (`hInhab : ∃ w, law w`) and inhabited
+tower predicate `towerLaw` (`hTowerInhab : ∃ B, towerLaw B`), establishes non-entailment across all
+four evaluative dimensions:
 1. `Unrestricted` concern,
 2. `NonWindowMyopic` time valuation (both `L1` `Nat` and `L2`/`L3` `ℝ` via `real_myopia_not_entails`),
 3. `BothSupported` / mixed-course Pareto aggregation, and
@@ -778,8 +779,10 @@ theorem openOntology_multi_dim_firewall
 
 /-- **Coupled Evaluative Firewall Under `EvaluativeIndependence.Independent`
 (`openOntology_coupled_firewall_of_independent`):**
-Any inhabited coupled open-ontology law satisfying `EvaluativeIndependence.Independent law`
-entails `Target` iff `Target` holds universally, cannot entail `Unrestricted`, and remains
+Any inhabited predicate `law` on open-ontology witnesses and significances satisfying
+`EvaluativeIndependence.Independent law` entails `Target` iff `Target` holds universally, cannot
+entail `Unrestricted`, and remains
+
 compatible with every bounded rival significance. -/
 theorem openOntology_coupled_firewall_of_independent
     {Pos F : Type} (p : Pos) (f : F)
@@ -811,34 +814,34 @@ theorem openOntology_canonical_three_layer_firewall
     {Pos F : Type} (p : Pos) (f : F)
     (region : Pos → F → Prop) (outside : ∃ p' f', ¬ region p' f')
     (T N K : Nat) (Kr : ℝ) (hKr : 0 < Kr) :
-    (GenuineOpenOntologyLaw canonicalOpenWitness ∧
-      OpenTowerLaw 1 ∧
-      ThreeLayerOpenOntologyLaw canonicalThreeLayerWitness) ∧
-    (OpenTowerLaw 1 ∧
+    (OpenKeptNonSealingObsGrow canonicalOpenWitness ∧
+      OpenTowerKeptNoSummaryWithinB 1 ∧
+      OpenOntologyCondensesAcrossThreeLayers canonicalThreeLayerWitness) ∧
+    (OpenTowerKeptNoSummaryWithinB 1 ∧
       Rival (Pos := Pos) (F := F) (bounded region) ∧
       ¬ Unrestricted (Pos := Pos) (F := F) (bounded region)) ∧
     (¬ (∀ (w : OpenOntologyWitness) (sig : Pos → Nat → F → Prop),
-          GenuineOpenOntologyLaw w → Unrestricted sig) ∧
+          OpenKeptNonSealingObsGrow w → Unrestricted sig) ∧
      ¬ (∀ (B : Nat) (sig : Pos → Nat → F → Prop),
-          OpenTowerLaw B → Unrestricted sig) ∧
+          OpenTowerKeptNoSummaryWithinB B → Unrestricted sig) ∧
      ¬ (∀ (w : ThreeLayerOpenOntologyWitness) (sig : Pos → Nat → F → Prop),
-          ThreeLayerOpenOntologyLaw w → Unrestricted sig)) ∧
+          OpenOntologyCondensesAcrossThreeLayers w → Unrestricted sig)) ∧
     (¬ (∀ (w : OpenOntologyWitness) (wt : Pos → Nat → F → Nat),
-          GenuineOpenOntologyLaw w →
+          OpenKeptNonSealingObsGrow w →
           EvaluativeIndependence.PositiveWeight wt →
           EvaluativeIndependence.NonWindowMyopic wt T N K) ∧
      ¬ (∀ (B : Nat) (wt : Nat → ℝ),
-          OpenTowerLaw B →
+          OpenTowerKeptNoSummaryWithinB B →
           RealPositiveWeight wt →
           ∃ N' : Nat, 1 ≤ N' ∧ RealNonWindowMyopic wt T N' Kr) ∧
      ¬ (∀ (w : ThreeLayerOpenOntologyWitness) (wt : Nat → ℝ),
-          ThreeLayerOpenOntologyLaw w →
+          OpenOntologyCondensesAcrossThreeLayers w →
           RealPositiveWeight wt →
           ∃ N' : Nat, 1 ≤ N' ∧ RealNonWindowMyopic wt T N' Kr)) ∧
     (¬ (∀ (w : OpenOntologyWitness)
           (ord : EvaluativeIndependence.TwoPartyProfile →
             EvaluativeIndependence.TwoPartyProfile → Prop),
-          GenuineOpenOntologyLaw w →
+          OpenKeptNonSealingObsGrow w →
           EvaluativeIndependence.StrictOrder ord →
           EvaluativeIndependence.StrictParetoMonotone ord →
           ∀ a b, EvaluativeIndependence.BothSupported b →
@@ -846,7 +849,7 @@ theorem openOntology_canonical_three_layer_firewall
      ¬ (∀ (w : OpenOntologyWitness)
           (pref : EvaluativeIndependence.TwoOutcomeLottery →
             EvaluativeIndependence.TwoOutcomeLottery → Prop),
-          GenuineOpenOntologyLaw w →
+          OpenKeptNonSealingObsGrow w →
           EvaluativeIndependence.StrictOrder pref →
           EvaluativeIndependence.SwapInvariant pref →
           EvaluativeIndependence.StochasticDominanceMonotone pref →
@@ -854,7 +857,7 @@ theorem openOntology_canonical_three_layer_firewall
      ¬ (∀ (w : OpenOntologyWitness)
           (pref : EvaluativeIndependence.TwoOutcomeLottery →
             EvaluativeIndependence.TwoOutcomeLottery → Prop),
-          GenuineOpenOntologyLaw w →
+          OpenKeptNonSealingObsGrow w →
           EvaluativeIndependence.StrictOrder pref →
           EvaluativeIndependence.SwapInvariant pref →
           EvaluativeIndependence.StochasticDominanceMonotone pref →
@@ -864,7 +867,7 @@ theorem openOntology_canonical_three_layer_firewall
      fairLotteryFloor EvaluativeIndependence.riskyLottery <
        fairLotteryFloor EvaluativeIndependence.safeLottery) ∧
     (∀ Target : (Pos → Nat → F → Prop) → Prop,
-      (∀ w sig, GenuineOpenOntologyLaw w → Target sig) ↔ ∀ sig, Target sig) ∧
+      (∀ w sig, OpenKeptNonSealingObsGrow w → Target sig) ↔ ∀ sig, Target sig) ∧
     (∀ m : EvaluativeIndependence.ScopeContinuationModel,
       (m.wideContinuation < m.narrowContinuation ↔ m.feedbackSupport < m.downstreamSupport) ∧
       (m.wideContinuation = m.narrowContinuation ↔ m.feedbackSupport = m.downstreamSupport) ∧
@@ -874,14 +877,14 @@ theorem openOntology_canonical_three_layer_firewall
       ¬ IsSeparable bellPhiPlus) := by
   have hCore := openOntology_evaluative_firewall p f region outside T N K
   have hMulti := openOntology_multi_dim_firewall p f
-    GenuineOpenOntologyLaw OpenTowerLaw
-    ⟨canonicalOpenWitness, genuineOpenOntologyLaw_inhabited⟩
-    ⟨1, openTowerLaw_holds 1⟩ T N K Kr hKr
+    OpenKeptNonSealingObsGrow OpenTowerKeptNoSummaryWithinB
+    ⟨canonicalOpenWitness, openKeptNonSealingObsGrow_towerStep⟩
+    ⟨1, openTowerKeptNoSummaryWithinB_holds 1⟩ T N K Kr hKr
   have hComb := openOntology_three_layer_combined_firewall p f T N K Kr hKr
   have hCoup := openOntology_coupled_firewall_of_independent p f
-    (fun w _ => GenuineOpenOntologyLaw w)
-    (EvaluativeIndependence.independent_of_dynamics GenuineOpenOntologyLaw)
-    ⟨canonicalOpenWitness, fun _ _ _ => True, genuineOpenOntologyLaw_inhabited⟩
+    (fun w _ => OpenKeptNonSealingObsGrow w)
+    (EvaluativeIndependence.independent_of_dynamics OpenKeptNonSealingObsGrow)
+    ⟨canonicalOpenWitness, fun _ _ _ => True, openKeptNonSealingObsGrow_towerStep⟩
   have hSynth := three_layer_evaluative_independence_synthesis
   exact ⟨⟨hCore.1.1, hCore.1.2, hComb.1⟩, hCore.2.1,
     ⟨hMulti.1.1, hMulti.1.2, hComb.2.2.1⟩,
@@ -922,7 +925,7 @@ Unites all four tiers in one kernel-checked theorem with explicit per-layer attr
    no-cloning wall, bipartite Bell (`Fin 2 × Fin 2`) entangled cross-stage obstruction, and
    commutative classical recovery (`I = J = Unit`).
 4. **Normative Boundary (`L0–L3`) + `ScaleIrreducibility.PeriodicTable` Join:**
-   mutually coupled 3-layer witness firewall (`ThreeLayerOpenOntologyLaw`) + canonical multi-dim
+   mutually coupled 3-layer witness firewall (`OpenOntologyCondensesAcrossThreeLayers`) + canonical multi-dim
    firewall joined with `Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table`. -/
 theorem open_ontology_periodic_table :
     -- Tier 1: L1 Core & Scale Condensation (0 authored axioms)
@@ -1228,23 +1231,23 @@ theorem open_ontology_periodic_table :
     -- Tier 4: Normative Boundary (Combined 3-Layer Firewall + ScaleIrreducibility.PeriodicTable Join)
     ((∀ {Pos F : Type}, Pos → F → ∀ (region : Pos → F → Prop),
         (∃ p' f', ¬ region p' f') → ∀ (T N K : Nat) (Kr : ℝ), 0 < Kr →
-        (GenuineOpenOntologyLaw canonicalOpenWitness ∧
-          OpenTowerLaw 1 ∧
-          ThreeLayerOpenOntologyLaw canonicalThreeLayerWitness) ∧
+        (OpenKeptNonSealingObsGrow canonicalOpenWitness ∧
+          OpenTowerKeptNoSummaryWithinB 1 ∧
+          OpenOntologyCondensesAcrossThreeLayers canonicalThreeLayerWitness) ∧
         ¬ (∀ (w : ThreeLayerOpenOntologyWitness) (sig : Pos → Nat → F → Prop),
-            ThreeLayerOpenOntologyLaw w → Unrestricted sig) ∧
+            OpenOntologyCondensesAcrossThreeLayers w → Unrestricted sig) ∧
         ¬ (∀ (w : ThreeLayerOpenOntologyWitness) (wt : Pos → Nat → F → Nat),
-            ThreeLayerOpenOntologyLaw w →
+            OpenOntologyCondensesAcrossThreeLayers w →
             EvaluativeIndependence.PositiveWeight wt →
             EvaluativeIndependence.NonWindowMyopic wt T N K) ∧
         ¬ (∀ (w : ThreeLayerOpenOntologyWitness) (wt : Nat → ℝ),
-            ThreeLayerOpenOntologyLaw w →
+            OpenOntologyCondensesAcrossThreeLayers w →
             RealPositiveWeight wt →
             ∃ N' : Nat, 1 ≤ N' ∧ RealNonWindowMyopic wt T N' Kr) ∧
         ¬ (∀ (w : OpenOntologyWitness)
               (ord : EvaluativeIndependence.TwoPartyProfile →
                 EvaluativeIndependence.TwoPartyProfile → Prop),
-            GenuineOpenOntologyLaw w →
+            OpenKeptNonSealingObsGrow w →
             EvaluativeIndependence.StrictOrder ord →
             EvaluativeIndependence.StrictParetoMonotone ord →
             ∀ a b, EvaluativeIndependence.BothSupported b →
@@ -1252,7 +1255,7 @@ theorem open_ontology_periodic_table :
         ¬ (∀ (w : OpenOntologyWitness)
               (pref : EvaluativeIndependence.TwoOutcomeLottery →
                 EvaluativeIndependence.TwoOutcomeLottery → Prop),
-            GenuineOpenOntologyLaw w →
+            OpenKeptNonSealingObsGrow w →
             EvaluativeIndependence.StrictOrder pref →
             EvaluativeIndependence.SwapInvariant pref →
             EvaluativeIndependence.StochasticDominanceMonotone pref →
@@ -1260,14 +1263,14 @@ theorem open_ontology_periodic_table :
         ¬ (∀ (w : OpenOntologyWitness)
               (pref : EvaluativeIndependence.TwoOutcomeLottery →
                 EvaluativeIndependence.TwoOutcomeLottery → Prop),
-            GenuineOpenOntologyLaw w →
+            OpenKeptNonSealingObsGrow w →
             EvaluativeIndependence.StrictOrder pref →
             EvaluativeIndependence.SwapInvariant pref →
             EvaluativeIndependence.StochasticDominanceMonotone pref →
             pref EvaluativeIndependence.safeLottery EvaluativeIndependence.riskyLottery)) ∧
-      ((∀ k : Nat, Becoming.ScaleIrreducibility.ScaleLiftHierarchyLaw k) ∧
+      ((∀ k : Nat, Becoming.ScaleIrreducibility.AlikeWithinDepthSeparatedAtNext k) ∧
        (¬ (∀ k : Nat, ∀ sig : Bool → Nat → Bool → Prop,
-            Becoming.ScaleIrreducibility.ScaleLiftHierarchyLaw k → Unrestricted sig)) ∧
+            Becoming.ScaleIrreducibility.AlikeWithinDepthSeparatedAtNext k → Unrestricted sig)) ∧
        (∀ {C S Q : Type} (live : C → S → Prop) (q : S → Q),
           Becoming.ScaleIrreducibility.ContinuousMargin.ApproxSummary
             (Becoming.ScaleIrreducibility.ContinuousMargin.indMargin live) q 0 ↔

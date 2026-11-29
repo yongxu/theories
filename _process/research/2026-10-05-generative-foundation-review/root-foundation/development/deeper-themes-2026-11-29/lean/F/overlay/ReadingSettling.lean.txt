@@ -1,0 +1,118 @@
+import Becoming.FixedShareReading
+import Becoming.Resolution
+
+namespace Becoming.FixedShareReading
+
+/-- Mix one new reading with p shares of the previous estimate. Suppose the initial
+error is at most p·d + C and the course moves by at most d across the n steps
+from S. The excess over p·d is bounded by C·(p/(p+1))^n. For a one-unit
+allowance one can test C·p^n ≤ (p+1)^n directly, or use the sufficient
+waiting time n > 0 and p·C ≤ p+n. All comparisons use scaled naturals. -/
+theorem fixed_share_settles (x : Nat → Nat) (p d C S n a s : Nat)
+    (start : gap a (s * x S) ≤ (p * d + C) * s)
+    (moves : ∀ j, j < n → gap (x (S + j)) (x (S + j + 1)) ≤ d) :
+    let e := after x (fun _ => p) (fun _ => 1) S (a, s) n
+    e.2 = powers (p + 1) n * s ∧
+      gap e.1 (e.2 * x (S + n)) ≤ (p * d) * e.2 + powers p n * (C * s) ∧
+      (powers p n * C ≤ powers (p + 1) n ∨ (0 < n ∧ p * C ≤ p + n) →
+        gap e.1 (e.2 * x (S + n)) ≤ (p * d + 1) * e.2) := by
+  let e := after x (fun _ => p) (fun _ => 1) S (a, s)
+  let error (j : Nat) := gap (e j).1 ((e j).2 * x (S + j))
+  have den (j : Nat) : (e j).2 = powers (p + 1) j * s := by
+    induction j with
+    | zero => exact (Nat.one_mul s).symm
+    | succ j ih =>
+      change (p + 1) * (e j).2 = ((p + 1) * powers (p + 1) j) * s
+      rw [ih, mul_assoc_nat]
+  have bound (j : Nat) (within : j ≤ n) :
+      error j ≤ p * d * (e j).2 + powers p j * (C * s) := by
+    induction j with
+    | zero =>
+      change gap a (s * x S) ≤ p * d * s + 1 * (C * s)
+      rw [Nat.one_mul, ← add_mul_split]
+      exact start
+    | succ j ih =>
+      let size := (e j).2
+      have step : error (j + 1) ≤ p * (error j + size * d) :=
+        Nat.le_trans (mixed_gap_le p 1 (e j).1 size (x (S + j)) (x (S + j + 1)))
+          (Nat.mul_le_mul_left p (Nat.add_le_add_left (Nat.mul_le_mul_left size (moves j within)) _))
+      have steady : p * (p * d * size + size * d) = (p * d) * ((p + 1) * size) := calc
+        _ = p * ((p + 1) * (d * size)) := by
+          rw [Nat.succ_mul, mul_assoc_nat p d size, Nat.mul_comm size d]
+        _ = _ := by rw [mul_turn (p + 1) d size, mul_assoc_nat p d]
+      calc
+        _ ≤ p * (error j + size * d) := step
+        _ ≤ p * ((p * d * size + powers p j * (C * s)) + size * d) :=
+          Nat.mul_le_mul_left p (Nat.add_le_add_right (ih (Nat.le_of_succ_le within)) _)
+        _ = (p * d) * ((p + 1) * size) + (p * powers p j) * (C * s) := by
+          rw [Nat.add_right_comm (p * d * size), Nat.mul_add, steady,
+            mul_assoc_nat p (powers p j)]
+        _ = _ := rfl
+  refine ⟨den n, bound n (Nat.le_refl n), ?_⟩
+  have powerTest (positive : 0 < n) (late : p * C ≤ p + n) :
+      powers p n * C ≤ powers (p + 1) n := by
+    cases p with
+    | zero =>
+      cases n with
+      | zero => exact absurd positive (Nat.lt_irrefl 0)
+      | succ j =>
+        change (0 * powers 0 j) * C ≤ _
+        rw [Nat.zero_mul, Nat.zero_mul]
+        exact Nat.zero_le _
+    | succ b =>
+      apply Nat.le_of_mul_le_mul_left (c := b + 1) _ (Nat.succ_pos b)
+      calc
+        _ = ((b + 1) * C) * powers (b + 1) n := by
+          rw [Nat.mul_comm (powers (b + 1) n) C, mul_assoc_nat]
+        _ ≤ ((b + 1) + n) * powers (b + 1) n := Nat.mul_le_mul_right _ late
+        _ ≤ _ := bernoulli_powers (b + 1) n
+  intro test
+  have small := test.elim id fun h => powerTest h.1 h.2
+  have remainder : powers p n * (C * s) ≤ (e n).2 := by
+    rw [← mul_assoc_nat, den]
+    exact Nat.mul_le_mul_right s small
+  exact Nat.le_trans (bound n (Nat.le_refl n))
+    (Nat.le_trans (Nat.add_le_add_left remainder _) (Nat.le_of_eq (Nat.succ_mul _ _).symm))
+
+/-- Starting at estimate zero on the ramp from `p*d+C` with slope `d` attains
+the geometric settling bound at every step. The error is within `p*d+1`
+exactly when `p^n*C ≤ (p+1)^n`. -/
+theorem fixed_share_ramp_attains (p d C n : Nat) :
+    let x := fun j => p*d + (C + d*j)
+    let e := after x (fun _ => p) (fun _ => 1) 0 (0, 1) n
+    let error := gap e.1 (e.2 * x n)
+    error = p*d*e.2 + powers p n*C ∧
+      (error ≤ (p*d + 1)*e.2 ↔ powers p n*C ≤ powers (p+1) n) := by
+  let y := fun j => C + d*j
+  let x := fun j => p*d + y j
+  let e := after x (fun _ => p) (fun _ => 1) 0 (0, 1)
+  have advance (j : Nat) : y (j+1) = y j + d := (Nat.add_assoc C (d*j) d).symm
+  have den : (e n).2 = powers (p+1) n := by
+    apply Eq.trans (fixed_share_settles x p d C 0 n 0 1 ?_ ?_).1 (Nat.mul_one _)
+    · rw [Nat.one_mul, Nat.mul_one, gap_comm, gap_zero]
+      exact Nat.le_refl _
+    · intro j _
+      have rise : x (j+1) = x j + d :=
+        (congrArg (p*d + ·) (advance j)).trans (Nat.add_assoc _ _ _).symm
+      rw [Nat.zero_add, rise, gap_comm, gap_add_self]
+      exact Nat.le_refl _
+  have step (j : Nat) : p*y j + x (j+1) = (p+1)*y (j+1) := by
+    change p*y j + (p*d + y (j+1)) = _
+    rw [← Nat.add_assoc, ← Nat.mul_add, ← advance, Nat.succ_mul]
+  have balance (j : Nat) : (e j).1 + powers p j*C = (e j).2*y j := by
+    induction j with
+    | zero => exact (Nat.zero_add _).trans ((Nat.one_mul _).trans (Nat.one_mul _).symm)
+    | succ j ih =>
+      let s := (e j).2
+      change (p*(e j).1 + 1*(s*x (0+j+1))) + (p*powers p j)*C = ((p+1)*s)*y (j+1)
+      rw [Nat.zero_add, Nat.one_mul, Nat.add_right_comm, mul_assoc_nat p,
+        ← Nat.mul_add, ih, mul_turn p s, ← Nat.mul_add, step, mul_turn s, ← mul_assoc_nat]
+  have target : (e n).2*x n = (e n).1 + (p*d*(e n).2 + powers p n*C) := by
+    change (e n).2*(p*d + y n) = _
+    rw [Nat.mul_add, ← balance n, Nat.mul_comm (e n).2 (p*d), Nat.add_left_comm]
+  change gap (e n).1 ((e n).2*x n) = _ ∧ (gap (e n).1 ((e n).2*x n) ≤ _ ↔ _)
+  rw [← den]
+  rw [target, gap_comm, gap_add_self, Nat.succ_mul]
+  exact ⟨rfl, Naturals.le_of_add_le_add_left, fun h => Nat.add_le_add_left h _⟩
+
+end Becoming.FixedShareReading

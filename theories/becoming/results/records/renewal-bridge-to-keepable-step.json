@@ -88,7 +88,7 @@
         "Becoming.Viability.RenewalBridge.renewable_iff_step_same",
         "Becoming.Viability.RenewalBridge.renewability_not_generated_same"
       ],
-      "sha256": "9ce13a8456d982686f76dfc5c6dd1701ebbed3b370402420f25c2216494d37b9"
+      "sha256": "289da3ac2f624348d694fb559132f8c9a524c0a217c69331605cb6968406a66e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/check_renewal_bridge.py",
@@ -103,7 +103,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/renewal-bridge-verification.json",
       "role": "receipt",
-      "sha256": "fcbe27febd10ae6b752e4ba499c1d893874d6e076f61ea021de2b382308651a8",
+      "sha256": "97305e78065ad3d6b4be29d633a3172be8b06ee2b1fbd4e149f5f2c5d0583f37",
       "declarations": []
     }
   ],

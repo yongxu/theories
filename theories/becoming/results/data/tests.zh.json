@@ -276,6 +276,12 @@
       "en": "One Mac traversed the same five held-out payloads five times. The compression-stage deadline was 3 ms plus 12 ms/MiB of input. Always-fast and the fitted probe both chose gzip level 1 on all 25 jobs. Always-fast saved 77,947,714 bytes on time with 4 misses. The fitted probe saved 36,979,131 with 17 misses. The simple paid probe also lost (54,321,666 bytes, 14 misses). Probe and decision costs and variation in execution time all enter the measured totals.",
       "name": "有时限的归档是否值得先做压缩探测",
       "gloss": "同一台 Mac 对五份留出输入各做了五轮压缩。压缩阶段的时限是 3 毫秒加上每 MiB 输入 12 毫秒。在各自的 25 项任务中，固定快速策略和先探测再用拟合模型选择的策略都选了 gzip 1 级。前者按时节省 77,947,714 字节，逾期 4 次。后者按时节省 36,979,131 字节，逾期 17 次。简单探测策略也落后，按时节省 54,321,666 字节，逾期 14 次。测得的用时包含探测和决策的开销，也受同机运行时间波动的影响。"
+    },
+    "PL-P1": {
+      "en_name": "Free mass on a real learner: do a tabular learner and a small MLP meet the premises of the free-mass theorems?",
+      "en": "In the pre-registered run, sampled free mass matched its exact value, the Good–Turing identity held within noise, the tabular learner with independent coins erred on half the free mass, and the control was exact. Prediction 4 failed at m = 8: on seeds where the MLP interpolated and read through the lumping, it got unread lumps right more often than half the time. By the frozen reading this refutes the pre-registration's premise list (interpolates and factorises), not the theorem, which asks for a learner reading only the record with randomness independent of the labels. After the run, the MLP's initialisation was found to share one random stream with the labels; whether that caused the excursion is not established. A post-hoc run with the streams separated passed all five and is exploratory. In run 1 the MLP read through the lumping on 13.0–27.5% of seeds. Kept lesson: a pre-registration's premises are read off the Lean statement, not paraphrased.",
+      "name": "实际学习器上的未读质量：表格学习器与小型 MLP 是否满足定理的前提？",
+      "gloss": "预注册的第一轮中，抽样所得的未读质量与理论期望相符，Good–Turing 恒等式的偏差在抽样噪声范围内，使用独立随机数的表格学习器在未读部分平均错一半，对照组结果精确吻合。第 4 项预测在 m = 8 时失败：在既插值又按分组给出相同预测的种子上，MLP 对未读组的正确率超过一半。这推翻了预注册所列前提足以推出预测的判断。定理另要求学习器只读观测记录，且其随机性与标签独立。事后发现初始化与标签共用随机数流，尚不能确定这是否造成偏差。分开随机数流的探索性复跑通过全部五项预测。第一轮中，按分组给出相同预测的种子占 13.0–27.5%。预注册须从 Lean 陈述逐项读取前提。"
     }
   }
 }
