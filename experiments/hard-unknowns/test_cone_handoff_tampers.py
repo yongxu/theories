@@ -173,22 +173,21 @@ class ConeHandoffTamperAndOracleTests(unittest.TestCase):
         )
 
     def test_tamper_3_cone_inject_sorry_caught_by_audit(self) -> None:
-        """Injecting `sorry` into CausalConeDownstream must be rejected at scan time and flag sorryAx under -O."""
+        """The source scanner and Lean axiom audit independently detect placeholder proofs under -O."""
 
-        def tamper(src: str) -> str:
+        def replace_proof(src: str, tactic: str) -> str:
             start_marker = "theorem delayed_latency_viable_of_le_two_h (h K : Nat) (hLat : K + 1 ≤ 2 * h) :"
             end_marker = "/-- **Exact Sharp Threshold Equivalence"
             i0 = src.index(start_marker)
             i1 = src.index(end_marker, i0)
             sig_end = src.index(":= by", i0, i1) + len(":= by")
-            return src[:sig_end] + "\n  sorry\n\n" + src[i1:]
+            return src[:sig_end] + f"\n  {tactic}\n\n" + src[i1:]
 
-        # Default scratch_build.py rejects `sorry` at pre-compile scan time (even if parent sets PYTHONOPTIMIZE).
         proc_scan, _ = run_tampered_source(
             "Becoming.CausalConeDownstream",
             "Becoming/CausalConeDownstream.lean",
-            tamper,
-            optimize=False,
+            lambda src: replace_proof(src, "sorry"),
+            optimize=True,
         )
         self.assertNotEqual(
             proc_scan.returncode,
@@ -197,11 +196,11 @@ class ConeHandoffTamperAndOracleTests(unittest.TestCase):
         )
         self.assertIn("Proof escape in source", proc_scan.stdout + "\n" + proc_scan.stderr)
 
-        # Under -O (scanner assert bypassed), Lean + axiom audit must report unclean + sorryAx.
+        # Exercise the independent kernel check with the constant behind Lean's placeholder.
         proc_audit, data = run_tampered_source(
             "Becoming.CausalConeDownstream",
             "Becoming/CausalConeDownstream.lean",
-            tamper,
+            lambda src: replace_proof(src, "exact sorryAx _ true"),
             optimize=True,
         )
         if data is None:
@@ -211,8 +210,8 @@ class ConeHandoffTamperAndOracleTests(unittest.TestCase):
             )
         self.assertEqual(
             proc_audit.returncode,
-            0,
-            f"Expected JSON audit report on sorry under -O; rc={proc_audit.returncode}, data={data}",
+            1,
+            f"Expected failure on an unclean audited build, got {proc_audit.returncode}: {data}",
         )
         unclean = data.get("unclean")
         self.assertIsInstance(unclean, list, f"Expected list for unclean: {data}")

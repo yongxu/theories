@@ -187,7 +187,7 @@
     {
       "path": "experiments/hard-unknowns/test_cone_handoff_tampers.py",
       "role": "integration",
-      "sha256": "9a338a436d9ab6637901d921ed433ce74c31c294e743c3869772d22b840c7f0e"
+      "sha256": "df6ba3c55c29bcd9226ff3ef1f09584c5bf2e9347ac4100d70efb51651b1940f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
