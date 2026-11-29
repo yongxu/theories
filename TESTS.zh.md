@@ -4,9 +4,9 @@
 
 [English](TESTS.md) · [首页](README.zh.md) · [一页](theories/becoming/ONE-PAGE.zh.md) · [用途](theories/becoming/USES.zh.md) · [实例](theories/becoming/USES-EXAMPLES.zh.md) · [总览](theories/becoming/THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](theories/becoming/chapters/README.md) · [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) · **检验** · [图集（英文）](theories/becoming/results/atlas/ATLAS.md) · [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) · [怎样长成](theories/LINEAGE.zh.md) · [术语表](GLOSSARY.zh.md) · [审查包](theories/becoming/review/README.zh.md)
 
-*约 21–28 分钟读完。*
+*约 22–29 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 47 项，未通过的在前（全部 79 项中：「未通过」5，「有通过，有未通过」24，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」2，「未被拒绝」3，「通过」8，「由登记的规则判定」2；此外「只作报告、没有判定」7，「已冻结、尚未运行」11，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」10，见[英文的全表](TESTS.md)）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 48 项，未通过的在前（全部 80 项中：「未通过」6，「有通过，有未通过」24，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」2，「未被拒绝」3，「通过」8，「由登记的规则判定」2；此外「只作报告、没有判定」7，「已冻结、尚未运行」11，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」10，见[英文的全表](TESTS.md)）。
 
 每行附检验记录（英文），可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见[方法一章的论题](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
 
@@ -16,7 +16,7 @@
 
 ## 按论题
 
-每个论题的检验各有多少项落入各类结局（一项检验涉及两个论题，就在两处各计一次，所以各论题行相加多于指明论题的检验数；「·」表示没有）。指明论题的检验共 36 项，[首页](README.zh.md)的计数只计这些；未指明论题的 43 项列在最后一行。论题名取自[总览](theories/becoming/THE-THEORY-OF-BECOMING.zh.md)的论题表，各论题说什么、禁止什么，见[方法一章 §9](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
+每个论题的检验各有多少项落入各类结局（一项检验涉及两个论题，就在两处各计一次，所以各论题行相加多于指明论题的检验数；「·」表示没有）。指明论题的检验共 36 项，[首页](README.zh.md)的计数只计这些；未指明论题的 44 项列在最后一行。论题名取自[总览](theories/becoming/THE-THEORY-OF-BECOMING.zh.md)的论题表，各论题说什么、禁止什么，见[方法一章 §9](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
 
 | 论题 | 未通过 | 有通过，有未通过 | 评分之前被拒绝 | 什么也没有判定 | 部分通过 | 未被拒绝 | 通过 | 由登记的规则判定 | 只作报告、没有判定 | 已冻结、尚未运行 | 暂缓、未冻结 | 运行之前放弃 | 并非本论的预测 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -27,7 +27,7 @@
 | [T5](theories/becoming/chapters/08-METHOD.md#theses) 次序为每一个把一切都计为正的评价者所共有 | 1 | 1 | · | · | · | · | · | · | · | · | · | · | · |
 | [T6](theories/becoming/chapters/08-METHOD.md#theses) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | [T7](theories/becoming/chapters/08-METHOD.md#theses) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 1 | 6 | · | · | 1 | · | 4 | 2 | 7 | 11 | 1 | · | 10 |
+| 未指明论题 | 2 | 6 | · | · | 1 | · | 4 | 2 | 7 | 11 | 1 | · | 10 |
 
 ## 未通过
 
@@ -40,6 +40,7 @@
 | [**VD1**](experiments/valuer-agreement/README.md) 评价者在扩大与混合比较上的一致与分歧 | T5 | 2026-10-21 | 2026-10-21 | 6 个模型在 16 种立场下比较各方案，预期一致落在扩大比较上、分歧落在混合比较上，而每一条冻结规则都未通过。 |
 | [**UE31b**](experiments/state-named-in-advance/README.md) T2 的三个量对照面粉甲虫的生活史阶段（按单元读） | T2 | 2026-11-03 | 2026-11-06 | T2 原先的措辞未通过：在下一次给予上，蛹与成虫这一变量更少的类做得更好。 |
 | [**LSO-TCLAB-1**](experiments/limited-sensor-oversight/README.md) Timing a limited temperature read against a fixed midpoint（英文） | — | 2026-11-29 | 2026-11-29 | Each policy paid for 19 sensor reads. The score covers 570 overlapping forecast issue times on one physical recording. The margin-triggered policy raised 71 false alarms and the fixed midpoint raised 67. Both missed zero positive targets. One upward crossing qualified, below the two required for an event-level conclusion.（英文） |
+| [**LSO-TCLAB-2**](experiments/limited-sensor-oversight/multirun/PROTOCOL.md) One thermal inspection per block across two physical control runs（英文） | — | 2026-11-29 | 2026-11-29 | Each rule spent 18 inspections per run. Current-command and ten-cycle temperature-trend rules both caught all seven qualifying blocks in one recording and all six in the other. Delaying the command by ten cycles caught six and five. The study retained the defeat against the strongest simple rule. The two recorded executions shared a setpoint schedule and one active heater.（英文） |
 
 ## 有通过，有未通过
 
