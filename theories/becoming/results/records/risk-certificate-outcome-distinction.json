@@ -189,7 +189,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Readout.lean",
       "role": "proof",
-      "sha256": "cb940db4a5bafcd7bd17534b3033428db81034426055c2235c49cd5bb8574611",
+      "sha256": "d8305c678093c8166ca20be48826b48f44336d57bb518598cbc632b5d5fc0482",
       "declarations": [
         "Becoming.Readout.LumpedOn",
         "Becoming.Readout.Judges",
@@ -223,7 +223,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Courses.lean",
       "role": "proof",
-      "sha256": "095a431203ce96992a9e532a117adfea686abc3e203d90eef87afa4262f405d5",
+      "sha256": "f703122172c361683fc9d9afe87b4354f84aeac59546ffd44fbc66fe0a26d5ed",
       "declarations": [
         "Becoming.Courses.run_judges_iff",
         "Becoming.Courses.no_run_judge_of_merged",
@@ -235,7 +235,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db",
       "declarations": []
     },
     {

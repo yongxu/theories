@@ -326,7 +326,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/physics/entropy-production-verification.json",
       "role": "receipt",
-      "sha256": "cd66656d3de82dc45b49687253f1f980d68dc791d4915e9e2471fa6c2ecdd3b1",
+      "sha256": "78edb9e0138117a85e3607ad8fd52eefb838033f7823184b4544258e5bdadf0b",
       "declarations": []
     }
   ],

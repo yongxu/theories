@@ -247,13 +247,13 @@
     {
       "path": "theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md",
       "role": "statement",
-      "sha256": "51defc725df0815360072a98b4094a9d6f50f38b17d4369a50c5ce9e4d96a6d7",
+      "sha256": "1b06e1ea52e194f5eb8c8110c848759ec1c46d0a4a821b3b82a4f0be792a3d2f",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Stock.lean",
       "role": "proof",
-      "sha256": "caba0fdee5b4b1aa26bf86901da6708affb2f41baba1dee5d29a461ce2f1b2d9",
+      "sha256": "37efefc4afdd4ea21c31e60422ea63a4e8d74ce58e28bba1743512f1842bfa2c",
       "declarations": [
         "Becoming.Stock.Covered",
         "Becoming.Stock.feasible_iff_covered",
@@ -288,7 +288,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db",
       "declarations": []
     },
     {

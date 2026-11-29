@@ -324,7 +324,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-verification.json",
       "role": "receipt",
-      "sha256": "8a899fd1f10743d212aecaeaa9c00c2bbdcc1ac8b50a607017842713a845f862",
+      "sha256": "08fb5f663a407d2e9fcd7915fab2dac954366758a9bec2dae78fb6aab95e1b24",
       "declarations": []
     },
     {
@@ -349,7 +349,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "9a5fcf84cb84e8dd8b2b85f5f3b5bd73e5f9511227db1e3a699f7c14998ef869"
+      "sha256": "30951611c266b80133352932216216a2f8b6e1f71d9e40778f83f20b70d26aa3"
     }
   ],
   "proof_bindings": [

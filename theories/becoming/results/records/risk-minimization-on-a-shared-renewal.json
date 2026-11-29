@@ -383,7 +383,7 @@
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue1-fep-bridge/THIRD-PART-SEARCH.md",
       "role": "integration",
-      "sha256": "e459bac59373f9b756f8730447b330dab1bceb790f1b7b55d70f95877a16e5e8"
+      "sha256": "82d51a3db813232aae61608ede888c1f7c0161e7c85e86de6bcc13ec94653aa7"
     },
     {
       "path": "theories/becoming/chapters/05-COLLECTIVES.md",
@@ -393,7 +393,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db",
       "declarations": []
     }
   ],

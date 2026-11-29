@@ -15,10 +15,9 @@
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-11-29",
-   "english": "40a42868fe00e00ab58c0a1bdac8969fbe7b765a7af93ac8848291be9610d760",
-   "chinese": "f5c9587c8f6e506766433d3f2dc77bf0199f01e80a9a5864ca17e08d2ba88c52",
-   "english_commit": "1865c048e",
-   "unchanged": "The English changed only 'law' to 'theorem' or 'statement' for the account's own proved statements (method section 10, at Ren's word of 29 November); section 10 already reads the Chinese editions' 律 of something proved as a theorem, so the Chinese needs no change for this."
+   "english": "b51f492e638d3ff027d81f1a4007e1c99516b424381285bdcfce722a10a4053a",
+   "chinese": "f739a167b4a09e7c0595004be01d3b53db6c1163b0a167b174226a8d9e8270a5",
+   "english_commit": "bca4b03e5"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-11-29",
@@ -34,10 +33,9 @@
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-11-29",
-   "english": "dfc24c8d64536145cdcb3da866e4ceac4e8f6f146b750a1b865dc392c947bcd9",
-   "chinese": "a94f271bd5bdf6f84aebc8ac494bb3e4328f3c765ec354e14ae9d320f21a9cad",
-   "english_commit": "1865c048e",
-   "unchanged": "The English changed only 'law' to 'theorem' or 'statement' for the account's own proved statements (method section 10, at Ren's word of 29 November); section 10 already reads the Chinese editions' 律 of something proved as a theorem, so the Chinese needs no change for this."
+   "english": "ce4f5346921dcf2751b1eaebd2400e7c04f7b6cd323f5b360bf1a1309b030d5c",
+   "chinese": "2bd759baa596de891b23b8f1ce80b66cd7fa45a9a70112f8af2e42efde51162e",
+   "english_commit": "bca4b03e5"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
    "revised": "2026-11-29",
