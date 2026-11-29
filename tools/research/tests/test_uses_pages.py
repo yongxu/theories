@@ -758,9 +758,12 @@ class MethodAndGlossariesAtTheirStrength(unittest.TestCase):
                        # AG-F (10 November 2026, round 6's two high findings): the ethics as a term, dynamics first, said
                        # in the one line the fronts share; widening a relation between two courses; each row that restated
                        # the chain says its result in one clause and links 07 §4
-                       '| ethics (伦理) | no theorem of the account evaluates: there is no should beyond becoming and no good and '
-                       'evil set over it; right and wrong form within it, in people and AI, and the ethics emerges from '
-                       'continuation, from a life going on through what sustains it',
+                       '| ethics (伦理) | every evaluation is with respect to something that formed: there is no should beyond '
+                       'becoming and no good and evil set over it; right and wrong form within it, in people and AI; how what '
+                       'an evaluation answers to is built and what relations it opens and closes belong to the map, when it is '
+                       'legitimate for what it is for belongs there too and is open, and the represented dynamics alone fix no '
+                       'significance',
+                       '#with-respect-to)); and the ethics emerges from continuation, from a life going on through what sustains it',
                        'counting the losses that never come back to whoever causes them',
                        'It says how two courses differ (one widens the other, they keep the same, or they are mixed), with no '
                        'premise; which of two courses ranks above is the order a result takes',
@@ -781,14 +784,17 @@ class MethodAndGlossariesAtTheirStrength(unittest.TestCase):
                        '`Flow.unrestrictedEventually_iff_mutuallyDependentInTime`', '`«续无外当且仅当后与独»`', '`TwoSources.apart`',
                        '要让选择因它们的损失而改变，就得看见它们，但看见还不够',
                        # AG-F: the ethics row and widening as a relation, as the English
-                       '| 伦理（ethics） | 本论没有一条定理作评价：生灭变化之外没有应当，也没有凌驾其上的善与恶',
+                       '| 伦理（ethics） | 每一个评价都相对于某个已形成之物：生灭变化之外没有应当，也没有凌驾其上的善与恶',
+                       '评价所相对之物怎样构成、开启和关闭哪些关系，都在图上；就其所服务的目的而言何时正当，也在图上，尚未解决',
                        '它说的是两条进程如何不同（一条扩大另一条，二者保持相同，或者混合），这不需前提',
                        '且能判定容纳与否之处，自我关切在所容纳者已列入一个有限列表的两条水平路径之间，做到 C 在那里所要求的'):
             self.assertIn(phrase, zh)
         # AG-F: MAP says the ethics in the fronts' one line, dynamics first, and the hinge once with its standing; the
         # chain's scope and its reading in time are left to 07 §4 and §4.11
-        self.assertIn('No law in it evaluates: there is no should beyond becoming and no good and evil set over it; right and '
-                      'wrong form within it, in people and AI, and its ethics emerges from continuation', where)
+        self.assertIn('Every evaluation is with respect to something that formed: there is no should beyond becoming and '
+                      'no good and evil set over it; right and wrong form within it, in people and AI; how what an evaluation '
+                      'answers to is built', where)
+        self.assertIn('#with-respect-to)); and its ethics emerges from continuation', where)
         self.assertIn('self-concern, an order ranking above what it widens every widening that adds to its own continuation, '
                       'read as what lies within its reach', where)
         # AG-F's fix round: near-definitional, as 07 §4 says (Fable, M1)
