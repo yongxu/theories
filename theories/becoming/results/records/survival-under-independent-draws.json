@@ -143,7 +143,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/agnostic-verification.json",
       "role": "receipt",
-      "sha256": "e74b9a2f5d0e355bb0941fa17efbdb0c4c786f7f3bbc13a22f6152e62bd0ec8d"
+      "sha256": "0e9ef8ce28b747b98ebcf302e5daf5fe8e64b8443958d64af6f7daed6a6bf32e"
     },
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",

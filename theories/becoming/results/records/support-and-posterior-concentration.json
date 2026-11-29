@@ -152,7 +152,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/posterior-concentration-verification.json",
       "role": "receipt",
-      "sha256": "cc17c710ed928843cd69cd32041038468c823299607752033607f0b029cf507f"
+      "sha256": "921e2f75ecc3081f75f9c025ba4eeff24db4dc74b4df5eee279db18180bc97c8"
     },
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",

@@ -139,7 +139,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "role": "receipt",
-      "sha256": "74cfec3397b870aa5a363691769d91fa966bcf26598587ef1d478bbc699aeba0",
+      "sha256": "019865e8aa683cc123ab5a0880dfceb6b241e6654ae37f36cc5d1acd60c1b816",
       "declarations": []
     }
   ],
