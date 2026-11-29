@@ -5,6 +5,8 @@ import ConstructiveSynthesis.VilleSupermartingale
 import ConstructiveSynthesis.DiscreteMetastability
 import ConstructiveSynthesis.WaldChernoffDetection
 import ConstructiveSynthesis.NonStationarySGDTracking
+import ConstructiveSynthesis.StochasticDissipativity
+import ConstructiveSynthesis.ControlBridge
 
 /-!
 # Constructive Synthesis Flagship Package (`ConstructiveSynthesis`)
@@ -49,6 +51,13 @@ metastability, active sequential detection, and non-stationary online tracking m
    (`stochastic_rms_ball_invariant`), sharp overshoot instability wall `η > 2 / L`
    (`sgd_overshoot_diverges_wall`), and drift-ceiling escape wall
    (`drift_exceeds_tracking_ball_wall`).
+
+Two joins to the kernel are imported beside the seven and are not flagship modules:
+`ConstructiveSynthesis.StochasticDissipativity` (a storage that does not rise in expectation leaves
+a sublevel with probability at most its start over the threshold, by `ville_inequality_live`; the
+sure case is the kernel's `neutral_pair_invariant`) and `ConstructiveSynthesis.ControlBridge` (the
+winning region of module 1 is the core control kernel `Becoming.ControlKernel.CtrlKernel` of the
+belief process).
 -/
 
 namespace ConstructiveSynthesis
