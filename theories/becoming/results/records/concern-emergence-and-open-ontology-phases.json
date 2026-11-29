@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T01:14:52+00:00",
+  "reviewed_at_utc": "2026-11-29T01:40:17+00:00",
   "statement": {
     "en": "Coordinated handoffs preserve entity floors under compatible wiring and affordable actions. W3 carries three harm blocks through a stochastic step and a quantum readout. Its affordable summaries decode the open-future queries on the quotient."
   },
@@ -131,7 +131,7 @@
       ]
     },
     {
-      "en": "Verified inflow and a bounded meter error give a true reserve floor when the reading clears the floor by its error allowance. With zero draw, error and inflow the slack pullback is equivalent to the exact one. Across handoffs the discrete error envelope is attainable, and a radius closed under the next step is invariant.",
+      "en": "A reading that clears the floor by the meter’s error bound certifies the true reserve floor. The balance uses an independently supplied inflow allocation. With zero draw, error and inflow the slack pullback is equivalent to the exact one. Across handoffs the discrete error envelope is attainable, and a radius closed under the next step is invariant.",
       "declarations": [
         "ConcernEmergence.ContinuousPhase.measured_error_tube",
         "ConcernEmergence.ContinuousPhase.measured_error_tube_attained",
@@ -352,7 +352,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md",
       "role": "review",
       "declarations": [],
-      "sha256": "02905ee5a6263eff10630b4231f87253028cb0350d6dba87021b90e1ce1704b6"
+      "sha256": "52bcd7e8c2d1a6bd3fe64e7b12c16c6e950db661fbb6725b709f544a2ee43312"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence.lean",
@@ -582,7 +582,7 @@
       "en": "29 November 2026 (AI-written). Joined coordinated network handoffs, measured reserve floors, discrete error accumulation, continuous population flows, the three-block trace bridge and scoped method corollaries. Phase L2 receipt 20261128T231613.645503Z."
     },
     {
-      "en": "29 November 2026 (AI-written). Bound the W3 open-future quotient, coordinated network handoffs, measured and continuous interval bounds, and the explicit three-block minority-harm readout to the integrated package receipt. Added the proof source for network composition."
+      "en": "29 November 2026 (AI-written). Bound the W3 open-future quotient, coordinated network handoffs, measured and continuous interval bounds, and the explicit three-block minority-harm readout to the integrated package receipt. Added the proof source for network composition. Clarified that the meter margin certifies the true floor and the balance takes the inflow allocation as an input."
     }
   ]
 }
