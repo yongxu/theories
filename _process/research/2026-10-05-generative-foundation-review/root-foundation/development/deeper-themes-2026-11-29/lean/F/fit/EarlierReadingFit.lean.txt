@@ -1,0 +1,50 @@
+import Becoming.TimedResponse
+
+namespace Becoming.EarlierReadingFit
+
+/-- The giver occupies the only place at step one; the reader occupies it at all other steps. -/
+def resident : Nat → Bool
+  | 0 => false
+  | 1 => true
+  | _ + 2 => false
+
+/-- The levels, needs and draws of the stock one-unit gift with this singleton census. -/
+def web : Web Bool Unit := { ArisingGiver.web with active := fun t f => f = resident t }
+
+/-- A single lasting reader fills the census from step two. The giver acted only at step
+one, when active. Its earlier gift reaches that reader and changes the step-three readout
+even though balance, Taking, Acting and common-start withholding all hold. -/
+theorem earlier_gift_remains :
+    web.Census (fun t => [resident t]) ∧
+    (∀ t, 2 ≤ t → t < 3 → [resident t].length ≤ 1) ∧
+    Distinct [false] ∧ [false].length = 1 ∧
+    (∀ t, 2 ≤ t → t < 3 → ∀ f, f ∈ [false] → web.active t f) ∧
+    (∀ f, ArisingGiver.part f = true → f ∉ [false]) ∧
+    ArisingGiver.flow.Balances web ∧ ArisingGiver.flow.Taking web ∧ ArisingGiver.flow.Acting web ∧
+    ArisingGiver.flow.WithheldLevels ArisingGiver.part web (fun _ _ => 0) ∧
+    (∀ a b, web.AlikeThroughUpTo (fun _ _ => True) false a b 3 → a 3 () = b 3 ()) ∧
+    TimedResponse.ReachedBy ArisingGiver.flow (ArisingGiver.flow.withhold ArisingGiver.part) web
+      (fun _ _ => True) (fun s f => s < 2 ∧ ArisingGiver.part f = true ∧ web.active s f) false 3 ∧
+    web.level 3 () ≠ 0 := by
+  have stock := ArisingGiver.arises_widens ArisingGiver.withheld
+  have acts : ArisingGiver.flow.Acting web := by
+    intro t f c present pos
+    have atOne := stock.2.2.1 t f c present pos
+    cases f with
+    | false => exact False.elim atOne
+    | true => change t = 1 at atOne; cases atOne; rfl
+  refine ⟨fun t => ⟨⟨List.not_mem_nil, trivial⟩, fun _ => ListTests.mem_singleton_iff.symm⟩,
+    fun _ _ _ => Nat.le_refl 1, ⟨List.not_mem_nil, trivial⟩, rfl, ?_,
+    fun _ member listed => Bool.noConfusion ((ListTests.mem_singleton_iff.mp listed).symm.trans member),
+    stock.1, (fun _ _ _ _ pos => absurd pos (Nat.lt_irrefl 0)), acts, ArisingGiver.withheld,
+    fun _ _ alike => (alike 3 (Nat.le_refl 3)).2 () trivial, ?_, Nat.noConfusion⟩
+  · intro t later beforeD f listed
+    have atTwo := Nat.le_antisymm (Nat.le_of_lt_succ beforeD) later
+    cases atTwo
+    cases ListTests.mem_singleton_iff.mp listed
+    rfl
+  · exact ⟨2, (), Nat.le_succ 2, .inr trivial,
+      .input (t := 1) (h := true) ⟨Nat.lt_succ_self 1, rfl, rfl⟩
+        ⟨.head [], .inr (.inl Nat.zero_lt_one)⟩⟩
+
+end Becoming.EarlierReadingFit

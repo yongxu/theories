@@ -318,7 +318,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Learnable.lean",
       "role": "proof",
-      "sha256": "03cfe74db1e99c8e05f6d29f7119c7025a0db8090ea0b5ac26ac28d53574a12b",
+      "sha256": "c84bc7f764ed3be27cd64140685fafa1939cef4e5e0376a747ac7b10696434a2",
       "declarations": [
         "Becoming.Learnable.course",
         "Becoming.Learnable.PredictsFrom",
@@ -348,7 +348,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Learning.lean",
       "role": "proof",
-      "sha256": "348e0f5d2fc7340c4958c6a5c5f747d71eb455a4fc0a2e0967d16eff38cb2a28",
+      "sha256": "efe400d362ee5755059a7bbe529ad68252f1ecd3cce07e3f463e7be0a6000b3f",
       "declarations": [
         "Becoming.Learning.prefixOf",
         "Becoming.Learning.prefix_congr",
@@ -429,7 +429,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1932" width="900" height="1932" role="img" aria-labelledby="spine-title spine-desc" font-family="Helvetica, Arial, sans-serif">
 <title id="spine-title">The eight chapters and their recorded uses of one another</title>
-<desc id="spine-desc">Eight chapters on a ring around the grammar, sized by their results (The root 86, The map 134, Knowing and testing 137, Life and evolution 46, Collectives and selection 75, The classical texts 16, Significance and alignment 108, Method and the formal core 21); 662 formal-reuse uses between chapters, 19 pairs with at least 10 drawn, 282 of the uses running backward, an earlier chapter's results using a later one's, drawn darker where a pair has 10 or more (the chapters are numbered for reading, not as an order of proof); spokes to the grammar give each chapter's core modules that state their laws on it (The root 24 of 79, The map 28 of 120, Knowing and testing 17 of 104, Life and evolution 8 of 24, Collectives and selection 3 of 34, The classical texts 4 of 12, Significance and alignment 20 of 76, Method and the formal core 4 of 29); the places of the 117 central declarations against the edge of one root (11 derived, 1 under a stated hypothesis, 6 counting, 99 at a named distance); under the places, the five shared laws with the central rows on each and those reaching the grammar (Closure 42 rows, 42 reach; Balance 54 rows, 16 reach, represented, not derived; Finite runs 14 rows, 14 reach; Lumping 2 rows, 1 reach; Widening 8 rows, 1 reach); three boxes come into chapter 7, what ranking results take as hypotheses where their theorems take them: the continuation condition held de se (whose losses count, ranking nothing), self-concern (an order ranking above what it widens every widening that adds to one's own continuation, read as what lies within one's reach, which where the condition holds de se, read across all steps, ranks every widening above on a finite listing; that a life forms it is not shown) and C (Comparison, a requirement on an order: with every claim counted as living, that it rank each course above every course it widens); T1 to T8 at their homes, coloured by test outcome.</desc>
+<desc id="spine-desc">Eight chapters on a ring around the grammar, sized by their results (The root 86, The map 134, Knowing and testing 137, Life and evolution 46, Collectives and selection 75, The classical texts 16, Significance and alignment 108, Method and the formal core 21); 665 formal-reuse uses between chapters, 19 pairs with at least 10 drawn, 283 of the uses running backward, an earlier chapter's results using a later one's, drawn darker where a pair has 10 or more (the chapters are numbered for reading, not as an order of proof); spokes to the grammar give each chapter's core modules that state their laws on it (The root 24 of 79, The map 28 of 121, Knowing and testing 17 of 104, Life and evolution 8 of 24, Collectives and selection 3 of 34, The classical texts 4 of 12, Significance and alignment 20 of 76, Method and the formal core 4 of 29); the places of the 117 central declarations against the edge of one root (11 derived, 1 under a stated hypothesis, 6 counting, 99 at a named distance); under the places, the five shared laws with the central rows on each and those reaching the grammar (Closure 42 rows, 42 reach; Balance 54 rows, 16 reach, represented, not derived; Finite runs 14 rows, 14 reach; Lumping 2 rows, 1 reach; Widening 8 rows, 1 reach); three boxes come into chapter 7, what ranking results take as hypotheses where their theorems take them: the continuation condition held de se (whose losses count, ranking nothing), self-concern (an order ranking above what it widens every widening that adds to one's own continuation, read as what lies within one's reach, which where the condition holds de se, read across all steps, ranks every widening above on a finite listing; that a life forms it is not shown) and C (Comparison, a requirement on an order: with every claim counted as living, that it rank each course above every course it widens); T1 to T8 at their homes, coloured by test outcome.</desc>
 <defs>
 <marker id="fwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a817c"/></marker>
 <marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1c1917"/></marker>
@@ -13,7 +13,7 @@
 <text x="24" y="66" font-size="15" text-anchor="start" fill="#57534e">Drawn from the theory graph: each circle sized by its chapter’s results; each solid curve counting</text>
 <text x="24" y="85" font-size="15" text-anchor="start" fill="#57534e">one chapter’s uses of another’s results recorded as formal-reuse, dashed and dotted curves between</text>
 <text x="24" y="104" font-size="15" text-anchor="start" fill="#57534e">chapters other dependences.</text>
-<text x="24" y="123" font-size="15" text-anchor="start" fill="#57534e">The chapters are numbered for reading, not as an order of proof: 282 of the 662 uses between</text>
+<text x="24" y="123" font-size="15" text-anchor="start" fill="#57534e">The chapters are numbered for reading, not as an order of proof: 283 of the 665 uses between</text>
 <text x="24" y="142" font-size="15" text-anchor="start" fill="#57534e">chapters run backward, an earlier chapter’s results using a later one’s (the darker curves; only</text>
 <text x="24" y="161" font-size="15" text-anchor="start" fill="#57534e">formal-reuse curves of pairs with 10 or more are drawn).</text>
 <rect x="20" y="171" width="860" height="96" rx="6" fill="#f5f5f4" stroke="#e7e5e4"/>
@@ -79,7 +79,7 @@
 <path d="M410.3,641.5 Q279.7,779.1 273.9,999.4" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
 <path d="M282.3,1002 Q353.6,809.7 425.5,652.9" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="3.5" marker-end="url(#fwd)"/>
 <path d="M642.9,742.5 Q648.6,767.4 661.2,787.5" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="5.7" marker-end="url(#back)"/>
-<path d="M645.4,802.4 Q619,779.6 621.5,745.1" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="6" marker-end="url(#fwd)"/>
+<path d="M645.4,802.4 Q619,779.6 621.5,745.1" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="6.2" marker-end="url(#fwd)"/>
 <path d="M636,816.2 Q589.5,791.9 605.1,742" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
 <path d="M620.3,744 Q610.8,849.6 622.8,982.9" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="3.8" marker-end="url(#back)"/>
 <path d="M615.6,985.2 Q578.8,849.6 607.8,742.8" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="3.8" marker-end="url(#fwd)"/>
@@ -105,11 +105,11 @@
 <text x="626.8" y="680.8" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">02</text>
 <text x="592" y="556.4" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">Map</text>
 <text x="592" y="573.4" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">134 results · 241 within</text>
-<text x="592" y="590.4" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">28 of 120 modules on the grammar</text>
+<text x="592" y="590.4" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">28 of 121 modules on the grammar</text>
 <circle cx="700" cy="849.6" r="70.2" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="700" y="857.6" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">03</text>
 <text x="664.9" y="941.9" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">Knowing</text>
-<text x="664.9" y="958.9" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">137 results · 156 within</text>
+<text x="664.9" y="958.9" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">137 results · 157 within</text>
 <text x="664.9" y="975.9" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">17 of 104 modules on the grammar</text>
 <circle cx="626.8" cy="1026.4" r="40.7" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="626.8" y="1034.3" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">04</text>
@@ -155,7 +155,7 @@
 <text x="523.7" y="670" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">63</text>
 <text x="529.9" y="651.7" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">60</text>
 <text x="577.6" y="800.7" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">45</text>
-<text x="634.7" y="784.9" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">43</text>
+<text x="634.7" y="784.9" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">45</text>
 <text x="655.9" y="768.4" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">38</text>
 <text x="408.7" y="742.5" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">37</text>
 <text x="432.9" y="687" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">37</text>
@@ -217,7 +217,7 @@
 <text x="506" y="1425.6" font-size="14" text-anchor="start" fill="#1c1917">assign this label. The registry checks that an</text>
 <text x="506" y="1443.6" font-size="14" text-anchor="start" fill="#1c1917">interface has its fields and cites a file among</text>
 <text x="506" y="1461.6" font-size="14" text-anchor="start" fill="#1c1917">the record’s hashed references (on 897 of all</text>
-<text x="506" y="1479.6" font-size="14" text-anchor="start" fill="#1c1917">1,536 such edges; each cites a Lean file); this</text>
+<text x="506" y="1479.6" font-size="14" text-anchor="start" fill="#1c1917">1,540 such edges; each cites a Lean file); this</text>
 <text x="506" y="1497.6" font-size="14" text-anchor="start" fill="#1c1917">check does not establish a Lean proof dependency.</text>
 <line x1="470" y1="1514.6" x2="496" y2="1514.6" stroke="#1c1917" stroke-width="3.2" marker-end="url(#back)"/>
 <text x="506" y="1519.6" font-size="14" text-anchor="start" fill="#1c1917">The same, darker where an earlier chapter’s</text>

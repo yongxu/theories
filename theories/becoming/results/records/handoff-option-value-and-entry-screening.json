@@ -143,7 +143,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean",
       "role": "proof",
-      "sha256": "05a17d848d337a94edb4524d3053e6cf4b40ae6e259318a4520693e95070866f",
+      "sha256": "935a9d00eed277f7c1e6ab9034a74e9f62fe6d714665dbdc86ea25298f622cfd",
       "declarations": [
         "Becoming.HandoffOptionEntry.GreedyMarginalAccepts",
         "Becoming.HandoffOptionEntry.SafeHandoff",
@@ -172,7 +172,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RecognitionRaceBridges.lean",
       "role": "proof",
-      "sha256": "921909ad338f1b4f220a80fb9f55af224e18f3222e897dc509d72bf337947402",
+      "sha256": "e4394257a56d33e3d20581bb08be10a603b2d6c98d14d625d0b1084631843e79",
       "declarations": [
         "Becoming.HandoffOptionEntry.xor_complementary_pair_and_redundant_control",
         "Becoming.HandoffOptionEntry.xor_operational_deadline_separation",
@@ -192,7 +192,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

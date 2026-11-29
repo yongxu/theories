@@ -255,7 +255,7 @@
         "GenerativeViability.nat_ecology_via_ordered_spec",
         "GenerativeViability.nat_flow_via_ordered_spec"
       ],
-      "sha256": "8faecd99bb56907605ab86898531a077882619e09a3f8c8c86695f5ac3972933"
+      "sha256": "cdfa3bc1935645206630aac15ce9ac0e710d709e0cdbac1accc7dab4ebdb0de2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CognitiveBridges.lean",
@@ -274,22 +274,22 @@
         "GenerativeViability.cf2_precision_agility_tradeoff_l2",
         "GenerativeViability.cf2_calibration_iff_alignment"
       ],
-      "sha256": "1366c302b3316d96cf56358ecb68ee76b73609ba6e027bd93fbff06b225c45aa"
+      "sha256": "3f70461bca640d7066f318f2728fa97b6ecdfffe5cdc0fa73100cd2fc5c3a8ba"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/check_generative_viability.py",
       "role": "integration",
-      "sha256": "f74605cf6826767fafdb0085a5b13e89c7cfe69e0b4d40ed2a1298082b08c36f"
+      "sha256": "c1585d8caa90175ec83873c8fde743948f76aa036e25b2630f74e1136d3b13b0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py",
       "role": "provenance",
-      "sha256": "b852d3b99af924767677dc175e7aac5764aa41097bd0c2391448999b52710e1c"
+      "sha256": "12b3364e63f89973d48200e4abc2ccc389ea470fb40d3d3b57797e245ea84aba"
     },
     {
       "path": "experiments/cognitive-flow-lab/run_cognitive_flow_lab.py",
       "role": "integration",
-      "sha256": "0b3a1ca3c9607ed509a1ed6d46c3a14a5b72b7fdc1d06617138fc1383b106e62"
+      "sha256": "78d080d100bfb6a7e40efb0c26e6304041b91da0bba18766da826910fd0be800"
     },
     {
       "path": "experiments/cognitive-flow-lab/test_cognitive_flow_lab.py",
@@ -304,12 +304,12 @@
     {
       "path": "experiments/cognitive-flow-lab/RESULTS.md",
       "role": "review",
-      "sha256": "b340f6500d61b320887c5ecb8f39fab256029b90903b5d9dbb007a87ee3cda07"
+      "sha256": "bc339da70753c5d2045ffdc0f17ae2e165d75c94dd135b7320102bb8b2bfef9a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "role": "receipt",
-      "sha256": "f464632eea108812b03cf4eb546db3d86904a68a2b0874c5c38c6b5628d8c9f0",
+      "sha256": "283c3a8ce41acbfe4aa526536c8718a1f983a62b45107907c5c5dc8da60bd290",
       "declarations": []
     }
   ],

@@ -2208,6 +2208,8 @@
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/kj-six-joins-2026-11-29/OWED-NON-LEAN-EDITS.txt",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/kj-six-joins-2026-11-29/build-data.json.txt",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/kj-six-joins-2026-11-29/design-data.json.txt",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/kj-six-joins-2026-11-29/r2-build-data.json.txt",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/kj-six-joins-2026-11-29/r2-design-data.json.txt",
         "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/kj-six-joins-2026-11-29/register-data.json.txt",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CommonResponse.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean",
@@ -2215,8 +2217,10 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxChainWitness.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LockedReserve.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MultiScaleTowerBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenComposition.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenLaxComposition.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyComposition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SealedLaxComposition.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json"
       ]
@@ -2664,6 +2668,87 @@
       "title": "round5-astra.md",
       "local_links": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Admission.lean"
+      ]
+    },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/whole-traditions-2026-11-29/lean/L4/NOTE.md": {
+      "title": "L4 · Names lost in a total",
+      "local_links": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/whole-traditions-2026-11-29/README.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/whole-traditions-2026-11-29/lean/L4/NamesLostInATotal.lean.txt",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+        "sources/chinese-classical-texts/atlas-v9.1/evidence/texts/V3Q02.txt"
+      ]
+    },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/whole-traditions-2026-11-29/reads/chinese-beyond.md": {
+      "title": "chinese-beyond.md",
+      "local_links": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ro-relational-sources/passages.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BalanceRegions.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Cascade.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CommonResponse.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Exclusion.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frontier.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Grammar.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MutualDependence.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Regulation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionPool.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weightings.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/EncounterChoice.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/RelationsAcrossScales.lean",
+        "sources/chinese-classical-texts/atlas-v9.1/evidence/texts",
+        "sources/civilization-thought-v1.0/evidence/additions/bing",
+        "sources/zhou-texts/guoyu-03-zhouyu-xia.json",
+        "theories/becoming/chapters/06-CLASSICAL-TEXTS.md",
+        "theories/becoming/chapters/07-SIGNIFICANCE.md"
+      ]
+    },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/whole-traditions-2026-11-29/reads/medicine.md": {
+      "title": "medicine.md",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Admission.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CausalAbstraction.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Continuation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeadlineCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Experiment.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Gated.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Gluing.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Grammar.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldForReading.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Regulation.lean"
+      ]
+    },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wisdom-domains-2026-11-29/scouts/WD2.md": {
+      "title": "WD2.md",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/CorrectionPopulation.lean"
+      ]
+    },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wisdom-domains-2026-11-29/scouts/WD4.md": {
+      "title": "WD4.md",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Admission.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Enough.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Exclusion.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OwnWidening.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Regulation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SetPointOptimum.lean"
+      ]
+    },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wisdom-domains-2026-11-29/scouts/WD5.md": {
+      "title": "WD5.md",
+      "local_links": [
+        "_process/BECOMING-WORKBOARD.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+        "theories/becoming/chapters/05-COLLECTIVES.md"
       ]
     },
     "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wu-a-way-of-units/A-WAY-OF-UNITS.md": {
@@ -3859,6 +3944,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopedReach.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScoreRepresentation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SealedLaxComposition.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SecuredContent.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeedReach.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Seeking.lean",
@@ -6752,7 +6838,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/DiscreteMetastability.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
@@ -6800,7 +6886,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/DiscreteMetastability.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/NonStationarySGDTracking.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",

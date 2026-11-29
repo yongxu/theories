@@ -91,7 +91,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AffectedPartyVerification.lean",
       "role": "proof",
-      "sha256": "32d93f78584f13184dba02fe86f6990faf85d50f1cd80904db6929b08dd41c10",
+      "sha256": "bba31e4970eb94db66a8bf50f7f23a8fde416e1a6b7105503f5403168bb62fe1",
       "declarations": [
         "Becoming.AffectedPartyVerification.periodicAuditAt_false_before_lock",
         "Becoming.AffectedPartyVerification.affected_party_wins_pre_capture_race",
@@ -115,7 +115,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

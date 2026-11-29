@@ -1,0 +1,59 @@
+import Becoming.OpeningCarrier
+
+namespace Becoming
+
+/-- Suppose admissions persist on the tail from T, every snapshot is later exceeded, and
+equal cumulative records carry later admissions back. Count that record as the new level
+of `W.withRecord L ρ`. The record exceeds every bound and rises at arbitrarily late steps.
+For any gainless flow on these levels and any duplicate-free finite family containing the
+record, a net gift from the rest or failure of boundary closure occurs arbitrarily late.
+The family can contain any other conditions, whose levels may fall as well as rise. -/
+theorem Flow.counted_record_of_opening {F C X : Type} (W : Web F C) (L : Flow F C)
+    (ρ : Nat → F → Nat) {T : Nat} {Q : Nat → X → Prop}
+    (retain : ∀ s t, T ≤ s → s ≤ t → ∀ x, Q s x → Q t x)
+    (opens : ∀ s, T ≤ s → ∃ t, s ≤ t ∧ ∃ x, Q t x ∧ ¬ Q s x)
+    (reads : ∀ s t, T ≤ s → s ≤ t → L.recorded ρ s = L.recorded ρ t →
+      ∀ x, Q t x → Q s x) :
+    (∀ K M, ∃ t, M ≤ t ∧ K < L.recorded ρ t) ∧
+    (∀ M, ∃ t, M ≤ t ∧ L.recorded ρ t < L.recorded ρ (t + 1)) ∧
+    ∀ (G : Flow F (Option C)) (cs : List (Option C)), none ∈ cs → Distinct cs →
+      G.Gainless → ∀ M, ∃ t, M ≤ t ∧
+        ((G.withImbalance (W.withRecord L ρ)).NetGiver cs t none ∨ ¬ G.ClosedAt cs t) := by
+  let counted := W.withRecord L ρ
+  have values (cs : List (Option C)) (member : none ∈ cs) :
+      UnboundedCarrierValues (counted.config cs) :=
+    .of_distinct_steps (distinct_carrier_values_of_opening retain opens
+      (fun s t tail later same => reads s t tail later (counted.level_of_config same member)))
+  have singleton := values [none] (.head [])
+  exact ⟨Web.stock_unbounded_of_carrier_values singleton, Web.stock_rises_of_carrier_values singleton,
+    fun _ cs member distinct gainless =>
+      Flow.from_rest_or_open_of_carrier_values (values cs member) gainless distinct⟩
+
+/-- Suppose admissions persist and keep opening on a tail, and equal cumulative records
+carry later admissions back. If a duplicate-free finite family containing the record
+balances and stays closed from some time on, arbitrarily late a participating formation
+gives it more than it takes. These steps witness failure of the first law. -/
+theorem Flow.closed_counted_record_breaks_first_law {F C X : Type} (W : Web F C) (L : Flow F C)
+    (ρ : Nat → F → Nat) {T : Nat} {Q : Nat → X → Prop}
+    (retain : ∀ s t, T ≤ s → s ≤ t → ∀ x, Q s x → Q t x)
+    (opens : ∀ s, T ≤ s → ∃ t, s ≤ t ∧ ∃ x, Q t x ∧ ¬ Q s x)
+    (reads : ∀ s t, T ≤ s → s ≤ t → L.recorded ρ s = L.recorded ρ t →
+      ∀ x, Q t x → Q s x)
+    (G : Flow F (Option C)) {cs : List (Option C)} (member : none ∈ cs) (distinct : Distinct cs)
+    {S : Nat} (balances : ∀ t, S ≤ t → G.BalancesOn (W.withRecord L ρ) cs t)
+    (closed : ∀ t, S ≤ t → G.ClosedAt cs t) :
+    (∀ M, ∃ t, M ≤ t ∧ G.ClosedAt cs t ∧ ∃ f, G.NetGiver cs t f) ∧ ¬ G.Gainless := by
+  let counted := W.withRecord L ρ
+  have unbounded := (counted_record_of_opening W L ρ retain opens reads).1
+  have gives (M : Nat) : ∃ t, M ≤ t ∧ G.ClosedAt cs t ∧ ∃ f, G.NetGiver cs t f := by
+    obtain ⟨u, later, above⟩ := unbounded (counted.stock cs (M + S)) (M + S)
+    have higher : counted.stock cs (M + S) < counted.stock cs u :=
+      Nat.lt_of_lt_of_le above (le_total_of_mem (q := counted.level u) member)
+    obtain ⟨t, from_, _, rise⟩ := rises_between (q := counted.stock cs) later higher
+    have past := Nat.le_trans (Nat.le_add_left S M) from_
+    exact ⟨t, Nat.le_trans (Nat.le_add_right M S) from_, closed t past,
+      (rise_given (L := G) rise).resolve_left (balances t past).rest_not_netGiver⟩
+  exact ⟨gives, fun law => match gives 0 with
+    | ⟨t, _, inside, f, present, over⟩ => Nat.not_le_of_gt over (law cs t distinct inside f present)⟩
+
+end Becoming

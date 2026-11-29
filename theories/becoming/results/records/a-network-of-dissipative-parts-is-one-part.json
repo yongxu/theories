@@ -244,7 +244,7 @@
         "Becoming.Kernel.DissipativeOpen.weightedCoupledPair",
         "Becoming.Kernel.DissipativeOpen.weighted_cyclic_pair_dissipative_invariant"
       ],
-      "sha256": "2eebf1addb96cc522272fec53d475071a71576dc1dd5538c33edc7f534762494"
+      "sha256": "c7172beb5950b3f8fe05df7537f3c8e7a8f6ddf38f66c2e897d48237e37df25e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Stock.lean",
@@ -278,7 +278,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db"
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean",
@@ -295,7 +295,8 @@
         "OperationalSpace.Willems.RelDissipative.toKernel",
         "OperationalSpace.Willems.realScale",
         "OperationalSpace.Willems.realScale_interchange"
-      ]
+      ],
+      "sha256": "f86d07c21541fc33bd8a40e6fa7648c5beb2495d9a98c477a6ba06e561955c01"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/RealScale.lean",
@@ -303,7 +304,14 @@
       "declarations": [
         "OperationalSpace.realOrderedScale",
         "OperationalSpace.realOrderedScale_rightCancellative"
-      ]
+      ],
+      "sha256": "7375bc68272b5547295e8016fde49ba3f12e2519b799143a710912cd470370b0"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "aff7c1f85bf5045f88ac75a2b5ed78138e49d1bfb997ab41dee39a3d4cb64479"
     }
   ],
   "proof_bindings": [

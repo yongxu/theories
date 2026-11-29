@@ -31,14 +31,14 @@ The checker builds the relational L1 modules in a Mathlib-isolated environment. 
 
 | Layer | Module | Theorems | Declarations | Axiom and import checks |
 |---|---|---:|---:|---|
-| L1 | [Core](ConcernEmergence/Core.lean) | 32 | 85 | Mathlib-isolated, empty authored axiom set |
+| L1 | [Core](ConcernEmergence/Core.lean) | 31 | 84 | Mathlib-isolated, empty authored axiom set |
 | L1 | [ScaleConcern](ConcernEmergence/ScaleConcern.lean) | 40 | 106 | Mathlib-isolated, empty authored axiom set |
 | L2 | [ContinuousPhase](ConcernEmergence/ContinuousPhase.lean) | 59 | 101 | Pinned Mathlib, excludes direct and transitive project L3 imports |
 | L2 | [CompositionalOpen](ConcernEmergence/CompositionalOpen.lean) | 6 | 16 | Same import boundary as ContinuousPhase |
 | L3 | [QuantumConcern](ConcernEmergence/QuantumConcern.lean) | 15 | 28 | Pinned Mathlib, standard three-axiom ceiling |
 | L1–L3 | [PeriodicTable](ConcernEmergence/PeriodicTable.lean) | 27 | 54 | Pinned Mathlib, standard three-axiom ceiling |
 | Root | [ConcernEmergence](ConcernEmergence.lean) | 0 | 0 | Import-only module |
-| **Total** | **7 modules** | **179** | **390** | 72 L1 theorems with empty authored axiom sets |
+| **Total** | **7 modules** | **178** | **389** | 71 L1 theorems with empty authored axiom sets |
 
 The checker pins Lean `v4.30.0-rc2` and Mathlib `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`. The tamper suite compiles its positive controls, then requires every reported error in a mutated run to resolve to the intended file and probe span. The same suite inspects the constants used by the elaborated proofs. [Checker](check_concern_emergence.py) · [Tamper suite](test_concern_emergence_tampers.py) · [Adversarial audit](PAPER-ATTACK.md)
 

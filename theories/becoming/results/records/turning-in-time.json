@@ -983,7 +983,7 @@
         "Becoming.TurningInTime.noReturnAt_iff_first_below_of_stays_below",
         "Becoming.TurningInTime.noReturnAt_of_below_of_stays_below"
       ],
-      "sha256": "31d0b55be8712028d62d600041d33f661516dbf28a24b4ab753bc4aa2ffbc20d"
+      "sha256": "e960d45a820a199d5a17e0c9f3b5368bbbbaa42cc90f4edd0b697a290e761785"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/tt-turning-in-time/NOTE.md",
@@ -1042,7 +1042,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

@@ -10,7 +10,7 @@ The atlas's views: [the atlas](../ATLAS.md) · [the premise ledger](../PREMISES.
 
 The account's dynamics (attractors, locks, drains, absorptions, cycles, closures and kept regions), each with the records and declarations that state it. The atlas is a curated layer beside the records ([vocabulary](../vocabulary.json), [entries](../entries)); it creates no result and strengthens no proof. It adds nothing to how far anything has been seen: an entry shows each of its records' status and kind as the record says, never merged into one scale, and an entry with no record says whether it is argued, conjectured, a reading or open, and cites where. Hypotheses are quoted from the records by their place in the record's list, counted from 1. The atlas maps dynamics: how what one opens or closes ranks is [chapter 7's question](../../../chapters/07-SIGNIFICANCE.md), where widening and narrowing are more and less future, not good and evil, so no entry marks a dynamic good or bad, and what one does to what lies beyond its couplings is under *Beyond its couplings*. The lines on uses between proofs, last in an entry's section, are no part of the curated layer: they are computed at each render from what Lean printed of its proof terms and from the declarations the entries list, and typed by no one; they too create no result.
 
-44 of the atlas's 254 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
+44 of the atlas's 256 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
 
 | Dynamic | Records | Base | How far seen | Exits | Open |
 |---|---|---|---|---:|---:|
@@ -688,7 +688,8 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [03-KNOWING.md#r-learning-by-refutation](../../../chapters/03-KNOWING.md#r-learning-by-refutation), [03-KNOWING.md#refutation](../../../chapters/03-KNOWING.md#refutation)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
-  - *Used directly by proofs here.* None found. A use Lean's printer did not follow would not show here.
+  - *Used directly by proofs here.*
+    - `Becoming.Amounts.rests`, in `Becoming.Learning.misses_not_recurring`, listed under [The least loss as a premise of rest](g.md#least-loss-rest).
   - *Reached through theorems no dynamic lists.* Each step is one proof using the next. The chain is of the proofs as written: the first theorem need not need the last.
     - `Becoming.Learning.diagonal_open` → `Becoming.unlisted_of_new` → `Becoming.unheld_of_new`, listed under [Recurrence under every law of change](f.md#recurrence-without-premise).
   - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here.

@@ -1,0 +1,46 @@
+import Becoming.CensusFirewall
+import Becoming.WithheldReading
+
+namespace Becoming
+namespace CensusReadingFit
+
+variable {F C : Type} {L : Flow F C} {W : Web F C} {part : F → Bool} {l : Nat → C → Nat}
+
+/-- Fit for the exact statement of Flow.Balances.keeps_of_inactive in Retaining. -/
+theorem keeps_fit (balances : L.Balances W) (taking : L.Taking W) (acting : L.Acting W)
+    (without : L.WithheldLevels part W l)
+    (inactive : ∀ t f, part f = true → ¬ W.active t f) : W.Keeps W.level l :=
+  have same (t c) : W.level t c = l t c := Flow.level_eq_of_even_members without
+    (fun s _ => balances.on [c] s) fun s _ f present member =>
+      (eq_zero_of_not_pos fun pos => inactive s f member (taking s f c present pos).1).trans
+        (eq_zero_of_not_pos fun pos => inactive s f member (acting s f c present pos)).symm
+  ⟨fun t _ admits c req => (same t c).symm ▸ admits c req,
+   fun t _ admits c req => (same t c) ▸ admits c req⟩
+
+/-- Fit for the exact statement of Flow.Balances.agrees_of_quiet in Feedback. -/
+theorem quiet_fit (balances : L.Balances W) (without : L.WithheldLevels part W l) {c : C}
+    (quiet : ∀ h, part h = true → ¬ L.Exchanges h c) (t : Nat) : W.level t c = l t c :=
+  Flow.level_eq_of_even_members without (fun s _ => balances.on [c] s) fun s _ f present member =>
+    (eq_zero_of_not_pos fun pos => quiet f member ⟨s, present, .inl pos⟩).trans
+      (eq_zero_of_not_pos fun pos => quiet f member ⟨s, present, .inr pos⟩).symm
+
+/-- The stock giver's exchanges and levels, with the giver always inactive and its distinct reader always active. -/
+def inactiveWeb : Web Bool Unit := { ArisingGiver.web with active := fun _ f => f = false }
+
+/-- With only the giving-while-active premise removed, withholding the never-active giver
+changes the level read at step two. Balance, Taking, common start and withholding still hold. -/
+theorem inactive_giver : ArisingGiver.flow.Balances inactiveWeb ∧ ArisingGiver.flow.Taking inactiveWeb ∧
+    ArisingGiver.flow.WithheldLevels ArisingGiver.part inactiveWeb (fun _ _ => 0) ∧
+    (∀ t f, ArisingGiver.part f = true → ¬ inactiveWeb.active t f) ∧
+    (∀ t, inactiveWeb.active t false) ∧
+    (∀ a b, inactiveWeb.AlikeThroughUpTo (fun _ _ => True) false a b 2 → a 2 () = b 2 ()) ∧
+    ¬ ArisingGiver.flow.Acting inactiveWeb ∧ inactiveWeb.level 2 () ≠ 0 :=
+  ⟨(ArisingGiver.arises_widens ArisingGiver.withheld).1,
+   fun _ _ _ _ take => absurd take (Nat.lt_irrefl 0), ArisingGiver.withheld,
+   fun _ _ member active => Bool.noConfusion (member.symm.trans active), fun _ => rfl,
+   fun _ _ alike => (alike 2 (Nat.le_refl 2)).2 () trivial,
+   fun acts => Bool.noConfusion (acts 1 true () (.head []) Nat.zero_lt_one),
+   Nat.noConfusion⟩
+
+end CensusReadingFit
+end Becoming

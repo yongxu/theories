@@ -1,11 +1,11 @@
 {
- "commit": "029eedff875bb22e5da1a96a6594e8b31b37b6c4",
+ "commit": "4ff3069c6c3398a2def1207321ce65e65b0cb7a7",
  "sources_match_commit": true,
- "core_receipt_at_commit": "20261129T114252.395821Z",
+ "core_receipt_at_commit": "20261129T151032.225585Z",
  "lean": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
- "tracked_modules": 482,
- "constants": 76308,
- "spine_theorems": 23015,
+ "tracked_modules": 483,
+ "constants": 76466,
+ "spine_theorems": 23071,
  "base": {
   "Process family": [
    "Generative.Process",
@@ -27,18 +27,18 @@
  },
  "classes": {
   "statement on both families": 1236,
-  "statement on Process/Frame/Run/Trace": 4477,
+  "statement on Process/Frame/Run/Trace": 4512,
   "statement on World/Flow/Web": 5079,
   "statement on the base only through a law of its own module": 344,
-  "proof through a base family": 349,
-  "used by a theorem on the base": 7327,
+  "proof through a base family": 350,
+  "used by a theorem on the base": 7350,
   "instance on the base recorded": 162,
-  "apart: own vocabulary": 3798,
+  "apart: own vocabulary": 3795,
   "apart: prelude-only statement": 243
  },
- "apart": 4041,
+ "apart": 4038,
  "apart_general_structure_by_design": 1521,
- "apart_otherwise": 2520,
+ "apart_otherwise": 2517,
  "pure_forwarders": {
   "spine theorems that are pure forwarders": 304,
   "of them on the base": 111,
@@ -80,8 +80,8 @@
   "Becoming.WeightedCommuting": 1,
   "Becoming.AdaptiveLoops": 1
  },
- "apart_used_by_nothing": 2012,
- "apart_roots": 2012,
+ "apart_used_by_nothing": 2013,
+ "apart_roots": 2013,
  "apart_roots_by_category": {
   "model-witness": 931,
   "general-structure": 813,
@@ -95,6 +95,7 @@
   "Becoming.ClosedCapture.Thinned.favouredLoss_falls",
   "Becoming.Diagonal.unfolding_fresh",
   "Becoming.Diagonal.unfolding_zero",
+  "Becoming.Learning.index_unbounded",
   "Becoming.LockedReserve.next_alarmed",
   "Becoming.LockedReserve.next_turned",
   "Becoming.LoopReturn.eq_zero_of_add_le",
@@ -322,13 +323,13 @@
    44,
    57
   ],
-  "Becoming.PremiseRecognition": [
-   44,
-   75
-  ],
   "Becoming.RuleShaping": [
    41,
    61
+  ],
+  "Becoming.PremiseRecognition": [
+   40,
+   75
   ],
   "Becoming.AffectedPartyVerification": [
    40,
@@ -730,6 +731,10 @@
    7,
    61
   ],
+  "Becoming.Learning": [
+   7,
+   80
+  ],
   "Becoming.ChoiceCountCapture": [
    7,
    34
@@ -760,7 +765,7 @@
   ],
   "Becoming.MultiScaleViability": [
    7,
-   38
+   41
   ],
   "Becoming.UnifiedDrawdown": [
    7,
@@ -781,10 +786,6 @@
   "Becoming.Identity": [
    6,
    161
-  ],
-  "Becoming.Learning": [
-   6,
-   80
   ],
   "Becoming.PooledEnvelopes": [
    6,
@@ -904,7 +905,7 @@
   ],
   "Becoming.PolyComposition": [
    4,
-   70
+   71
   ],
   "Becoming.CausalAbstraction": [
    4,
@@ -1224,7 +1225,7 @@
   ],
   "Becoming.OpenComposition": [
    1,
-   45
+   47
   ],
   "Becoming.StockFlowBridge": [
    1,
@@ -1261,18 +1262,18 @@
  },
  "rings": {
   "core": {
-   "modules": 461,
-   "theorems": 21933,
-   "apart": 3688,
+   "modules": 462,
+   "theorems": 21989,
+   "apart": 3685,
    "classes": {
     "statement on both families": 1222,
-    "statement on Process/Frame/Run/Trace": 4211,
+    "statement on Process/Frame/Run/Trace": 4246,
     "statement on World/Flow/Web": 5054,
     "statement on the base only through a law of its own module": 298,
-    "proof through a base family": 338,
-    "used by a theorem on the base": 6960,
+    "proof through a base family": 339,
+    "used by a theorem on the base": 6983,
     "instance on the base recorded": 162,
-    "apart: own vocabulary": 3463,
+    "apart: own vocabulary": 3460,
     "apart: prelude-only statement": 225
    }
   },
@@ -1310,7 +1311,7 @@
   }
  },
  "components": {
-  "count": 145,
+  "count": 144,
   "theorems_outside_the_main_component": [
    "Becoming.CoreHelpers.bool_or_false_left",
    "Becoming.Dispatch.add_three_assoc",
@@ -1439,11 +1440,11 @@
  },
  "records_by_best_alias_class": {
   "statement on both families": 105,
-  "statement on Process/Frame/Run/Trace": 199,
+  "statement on Process/Frame/Run/Trace": 202,
   "statement on World/Flow/Web": 164,
   "statement on the base only through a law of its own module": 6,
   "proof through a base family": 9,
-  "used by a theorem on the base": 29,
+  "used by a theorem on the base": 30,
   "instance on the base recorded": 1,
   "apart: own vocabulary": 45
  },
@@ -12550,7 +12551,7 @@
   "Becoming.Learning.index_mono_le": "used by a theorem on the base",
   "Becoming.Learning.index_le_of_accords": "used by a theorem on the base",
   "Becoming.Learning.missed_before": "instance on the base recorded",
-  "Becoming.Learning.index_unbounded": "used by a theorem on the base",
+  "Becoming.Learning.index_unbounded": "apart: own vocabulary",
   "Becoming.Learning.misses_not_recurring": "used by a theorem on the base",
   "Becoming.Learning.byElimination_through_prefix": "used by a theorem on the base",
   "Becoming.Learning.stable_unrefuted": "used by a theorem on the base",
@@ -22547,6 +22548,9 @@
   "Becoming.coarsenIndex_sample": "used by a theorem on the base",
   "Becoming.WitnessTwoScale.distNat_div2": "used by a theorem on the base",
   "Becoming.WitnessTwoScale.damp_lip": "used by a theorem on the base",
+  "Becoming.WitnessTwoScale.double_half_close": "used by a theorem on the base",
+  "Becoming.WitnessTwoScale.damp_double_close": "used by a theorem on the base",
+  "Becoming.WitnessTwoScale.damp_block": "used by a theorem on the base",
   "Becoming.WitnessTwoScale.back₁": "used by a theorem on the base",
   "Becoming.WitnessTwoScale.back₂": "apart: own vocabulary",
   "Becoming.WitnessTwoScale.back₁₂": "apart: own vocabulary",
@@ -22568,6 +22572,8 @@
   "Becoming.OpenComposition.scoped_substrate_margin_step": "used by a theorem on the base",
   "Becoming.OpenComposition.substrate_margin_step": "used by a theorem on the base",
   "Becoming.OpenComposition.closed_margin_certificate": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenComposition.hide_caps_within": "statement on Process/Frame/Run/Trace",
+  "Becoming.OpenComposition.hide_silent_warn_forces_zero": "statement on Process/Frame/Run/Trace",
   "Becoming.OpenComposition.hideContract_keeps_hidden": "statement on Process/Frame/Run/Trace",
   "Becoming.OpenComposition.sumDraws_le": "used by a theorem on the base",
   "Becoming.OpenComposition.port_close_contract_with_viable": "statement on Process/Frame/Run/Trace",
@@ -22656,6 +22662,7 @@
   "Becoming.PolyComposition.openPort_compose_trace": "statement on Process/Frame/Run/Trace",
   "Becoming.PolyComposition.closed_excursion_bound": "statement on Process/Frame/Run/Trace",
   "Becoming.PolyComposition.laxSim_trace_epoch": "statement on Process/Frame/Run/Trace",
+  "Becoming.PolyComposition.closed_lax_kernel_with": "statement on Process/Frame/Run/Trace",
   "Becoming.PolyComposition.closed_lax_kernel": "statement on Process/Frame/Run/Trace",
   "Becoming.PolyComposition.coupled_closed_lax_kernel": "statement on Process/Frame/Run/Trace",
   "Becoming.PolyComposition.CoupledSmallGainWitness.clamp16_24_bounds": "used by a theorem on the base",
@@ -23273,7 +23280,7 @@
   "Becoming.AlignmentSpine.ComposedSpine.master_spine_upgrade_scope_viable": "statement on Process/Frame/Run/Trace",
   "Becoming.AlignmentSpine.ComposedSpine.spineContract_tol_lifts": "statement on Process/Frame/Run/Trace",
   "Becoming.AlignmentSpine.ComposedSpine.master_spine_hide_viable": "statement on Process/Frame/Run/Trace",
-  "Becoming.AlignmentSpine.ComposedSpine.master_spine_multiscale_transfer": "statement on both families",
+  "Becoming.AlignmentSpine.ComposedSpine.prodProcess_kernel_reserveSafe_transformsViably_of_laxSim": "statement on both families",
   "Becoming.AlignmentSpine.ComposedSpine.MasterSpineWitness.spineTaskModel_B_task": "apart: own vocabulary",
   "Becoming.AlignmentSpine.ComposedSpine.MasterSpineWitness.gExt_rises": "used by a theorem on the base",
   "Becoming.AlignmentSpine.ComposedSpine.MasterSpineWitness.gHide_rises": "used by a theorem on the base",
@@ -23784,12 +23791,12 @@
   "Becoming.OpenEndedComposition.EndogenousSiteDiscoveryWitness.endogenous_site_discovery_protects_both": "statement on Process/Frame/Run/Trace",
   "Becoming.OpenEndedComposition.EndogenousSiteDiscoveryWitness.obsSilent_agree_le_6": "statement on Process/Frame/Run/Trace",
   "Becoming.OpenEndedComposition.EndogenousSiteDiscoveryWitness.silent_unmodelled_site_impossibility": "statement on Process/Frame/Run/Trace",
-  "Becoming.PremiseRecognition.le_add_distNat_left": "apart: own vocabulary",
-  "Becoming.PremiseRecognition.le_add_distNat_right": "apart: own vocabulary",
-  "Becoming.PremiseRecognition.distNat_le_iff": "apart: own vocabulary",
+  "Becoming.PremiseRecognition.le_add_distNat_left": "used by a theorem on the base",
+  "Becoming.PremiseRecognition.le_add_distNat_right": "used by a theorem on the base",
+  "Becoming.PremiseRecognition.distNat_le_iff": "used by a theorem on the base",
   "Becoming.PremiseRecognition.distNat_add_le_of_le": "apart: own vocabulary",
   "Becoming.PremiseRecognition.distNat_sub_le_of_le": "apart: own vocabulary",
-  "Becoming.PremiseRecognition.distNat_mul_left_le": "apart: own vocabulary",
+  "Becoming.PremiseRecognition.distNat_mul_left_le": "used by a theorem on the base",
   "Becoming.PremiseRecognition.distNat_total_le": "apart: own vocabulary",
   "Becoming.PremiseRecognition.distNat_total_le_total_distNat": "apart: own vocabulary",
   "Becoming.PremiseRecognition.cellOpt_misspec_lipschitz": "apart: own vocabulary",
@@ -24230,6 +24237,32 @@
   "Becoming.WitnessChain.raised_accepted_margin": "statement on Process/Frame/Run/Trace",
   "Becoming.WitnessChain.raised_no_radius": "statement on Process/Frame/Run/Trace",
   "Becoming.WitnessChain.raised_leaves": "statement on Process/Frame/Run/Trace",
+  "Becoming.WitnessChain.unit_len1": "used by a theorem on the base",
+  "Becoming.WitnessChain.unit_lt1": "used by a theorem on the base",
+  "Becoming.WitnessChain.doubleRefine_zero": "used by a theorem on the base",
+  "Becoming.WitnessChain.doubleRefine_reads_zero": "used by a theorem on the base",
+  "Becoming.WitnessChain.doubleCompat": "statement on Process/Frame/Run/Trace",
+  "Becoming.WitnessChain.doubleMod_mono": "used by a theorem on the base",
+  "Becoming.WitnessChain.doubleMod_lip": "used by a theorem on the base",
+  "Becoming.WitnessChain.doubleAbsorb": "statement on Process/Frame/Run/Trace",
+  "Becoming.WitnessChain.doubleProj_fst": "used by a theorem on the base",
+  "Becoming.WitnessChain.double_epoch_start": "statement on Process/Frame/Run/Trace",
+  "Becoming.WitnessChain.double_kernel_of_absorbs": "statement on Process/Frame/Run/Trace",
+  "Becoming.WitnessChain.fours_eps": "statement on Process/Frame/Run/Trace",
+  "Becoming.WitnessChain.fours_eta": "statement on Process/Frame/Run/Trace",
+  "Becoming.WitnessChain.fours_eps_id": "statement on Process/Frame/Run/Trace",
+  "Becoming.WitnessChain.fours_eta_id": "statement on Process/Frame/Run/Trace",
+  "Becoming.WitnessChain.fours_absorbs": "statement on Process/Frame/Run/Trace",
+  "Becoming.WitnessChain.fours_least": "statement on Process/Frame/Run/Trace",
+  "Becoming.WitnessChain.fours_margin": "statement on Process/Frame/Run/Trace",
+  "Becoming.WitnessChain.fours_kernel": "statement on Process/Frame/Run/Trace",
+  "Becoming.WitnessChain.fours_absorbs_id": "statement on Process/Frame/Run/Trace",
+  "Becoming.WitnessChain.fours_not_absorbs_30": "statement on Process/Frame/Run/Trace",
+  "Becoming.WitnessChain.fours_least_id": "statement on Process/Frame/Run/Trace",
+  "Becoming.WitnessChain.fours_margin_id": "statement on Process/Frame/Run/Trace",
+  "Becoming.WitnessChain.fours_leaves_id": "statement on Process/Frame/Run/Trace",
+  "Becoming.WitnessChain.identity_not_modulus": "proof through a base family",
+  "Becoming.WitnessChain.fours_direct": "statement on Process/Frame/Run/Trace",
   "Becoming.OplaxHistory.exactAbsChainMap_endpoints": "statement on Process/Frame/Run/Trace",
   "Becoming.OplaxHistory.exactCausal_lifts_implies_chain_lift": "statement on Process/Frame/Run/Trace",
   "Becoming.OplaxHistory.exactCausal_lifts_implies_chi_surjective": "statement on Process/Frame/Run/Trace",
@@ -24272,6 +24305,30 @@
   "Becoming.PolyComposition.ThreePartWitness.pair_lax_kernel": "statement on Process/Frame/Run/Trace",
   "Becoming.PolyComposition.ThreePartWitness.third_part_contrast": "statement on Process/Frame/Run/Trace",
   "Becoming.PolyComposition.ThreePartWitness.three_equal_parts_absorb_fails": "statement on Process/Frame/Run/Trace",
+  "Becoming.PolyComposition.natMax_le_natMax": "used by a theorem on the base",
+  "Becoming.PolyComposition.hideOneStepGain_mono": "statement on Process/Frame/Run/Trace",
+  "Becoming.PolyComposition.le_hideOneStepGain": "statement on Process/Frame/Run/Trace",
+  "Becoming.PolyComposition.hide_port_step_split": "statement on Process/Frame/Run/Trace",
+  "Becoming.PolyComposition.hide_excursion_bound": "statement on Process/Frame/Run/Trace",
+  "Becoming.PolyComposition.hide_gain_le": "statement on Process/Frame/Run/Trace",
+  "Becoming.PolyComposition.hide_closed_absorb": "statement on Process/Frame/Run/Trace",
+  "Becoming.PolyComposition.hide_closed_lax_kernel": "statement on Process/Frame/Run/Trace",
+  "Becoming.PolyComposition.SealedPairWitness.cellNext_le": "used by a theorem on the base",
+  "Becoming.PolyComposition.SealedPairWitness.cellDraw_le_cap": "used by a theorem on the base",
+  "Becoming.PolyComposition.SealedPairWitness.distNat_zero_right_le": "used by a theorem on the base",
+  "Becoming.PolyComposition.SealedPairWitness.cellRead_le": "used by a theorem on the base",
+  "Becoming.PolyComposition.SealedPairWitness.cellKeepMod_mono": "used by a theorem on the base",
+  "Becoming.PolyComposition.SealedPairWitness.cellKeep_lip": "used by a theorem on the base",
+  "Becoming.PolyComposition.SealedPairWitness.clusterKeepMod_mono": "used by a theorem on the base",
+  "Becoming.PolyComposition.SealedPairWitness.clusterKeep_lip": "statement on Process/Frame/Run/Trace",
+  "Becoming.PolyComposition.SealedPairWitness.cluster_obs_split": "used by a theorem on the base",
+  "Becoming.PolyComposition.SealedPairWitness.quint_eq": "used by a theorem on the base",
+  "Becoming.PolyComposition.SealedPairWitness.sealed_pair_absorb": "statement on Process/Frame/Run/Trace",
+  "Becoming.PolyComposition.SealedPairWitness.sealed_pair_absorb_fails_at_ten": "statement on Process/Frame/Run/Trace",
+  "Becoming.PolyComposition.SealedPairWitness.sealed_pair_lax_kernel": "statement on Process/Frame/Run/Trace",
+  "Becoming.PolyComposition.SealedPairWitness.hidden_site_moves": "statement on Process/Frame/Run/Trace",
+  "Becoming.PolyComposition.SealedPairWitness.heavy_phase_absorb_fails": "statement on Process/Frame/Run/Trace",
+  "Becoming.PolyComposition.SealedPairWitness.heavy_phase_leaves": "statement on Process/Frame/Run/Trace",
   "Becoming.OpenEndedComposition.altBool_succ_of_false": "used by a theorem on the base",
   "Becoming.OpenEndedComposition.altBool_succ_of_true": "used by a theorem on the base",
   "Becoming.OpenEndedComposition.constantEpoch_iff_transformsViably": "statement on World/Flow/Web",

@@ -35,8 +35,8 @@
 
 | 分层与确立程度 | 范围 | 所在 |
 |---|---|---|
-| **第 1 层（关系基础）** | 两步处理若都不拉大两个输入之间的距离，接起来也不会拉大（[证明](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean) · [自行核验](MAP.md#check-the-proofs-yourself)）。这条律出自五个锚点文件之一，这些文件位于仅用 Lean 自带的基础库 `Init` 即可核验的 16 个模块中。完整闭包有 482 个模块（含 461 个核心模块）。Lean `v4.30.0-rc2` 在其中核验了 23,089 条定理声明。受审计的源码声明中，有 0 条依赖公理。 | [形式数学核](theories/becoming/KERNEL.zh.md)（约 44–57 分钟） · [规范地图](theories/becoming/CANONICAL-MAP.zh.md) |
-| **第 1 层（操作模型与构造性结果）** | 保正且保持归一化的线性信道不会增大两个态之间的基距离（[证明](experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean)）；上文的总变差距离不增与迹距离不增，分别是它的经典情形与量子情形。它出自 26 个隔离包之一（24 个使用 Mathlib，2 个不使用），其中包括 `OperationalSpace` 和 `ConstructiveSynthesis`。全项目[登记的 630 项结果](RESULTS.md)中，599 项记为已核验。图集收录了 254 种动态。 | [形式数学核](theories/becoming/KERNEL.zh.md) · [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) |
+| **第 1 层（关系基础）** | 两步处理若都不拉大两个输入之间的距离，接起来也不会拉大（[证明](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean) · [自行核验](MAP.md#check-the-proofs-yourself)）。这条律出自五个锚点文件之一，这些文件位于仅用 Lean 自带的基础库 `Init` 即可核验的 16 个模块中。完整闭包有 483 个模块（含 462 个核心模块）。Lean `v4.30.0-rc2` 在其中核验了 23,145 条定理声明。受审计的源码声明中，有 0 条依赖公理。 | [形式数学核](theories/becoming/KERNEL.zh.md)（约 44–57 分钟） · [规范地图](theories/becoming/CANONICAL-MAP.zh.md) |
+| **第 1 层（操作模型与构造性结果）** | 保正且保持归一化的线性信道不会增大两个态之间的基距离（[证明](experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean)）；上文的总变差距离不增与迹距离不增，分别是它的经典情形与量子情形。它出自 26 个隔离包之一（24 个使用 Mathlib，2 个不使用），其中包括 `OperationalSpace` 和 `ConstructiveSynthesis`。全项目[登记的 630 项结果](RESULTS.md)中，599 项记为已核验。图集收录了 256 种动态。 | [形式数学核](theories/becoming/KERNEL.zh.md) · [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) |
 | **防火墙 1 与第 2 层（已检，保留失效）** | 指明论题 36 项冻结检验已跑 33 项（未过 4、混合 18、通过 4、其他 7；未跑 3）+ 神经压力实验室 + `83` 项测试运行时 | [检验](TESTS.zh.md) · [压力实验室](experiments/neural-alignment-stress-lab/RESULTS.md) · [`tools/daoli.py`](tools/daoli.py) |
 | **防火墙 2、第 3 层与正交平面** | `not_entails` 防火墙、置于动力学之旁的生生伦理、`1,183` 智慧对照、未决问题、尚待进行的独立人工审读 | [`THEWAY.md`](THEWAY.md) · [开篇](theories/becoming/OPENING.zh.md) · [未决问题](OPEN-QUESTIONS.md) |
 
@@ -57,7 +57,7 @@
 | [开篇](theories/becoming/OPENING.zh.md) | 作者第一人称写下的信念与动机（[英文原文](theories/becoming/OPENING.md)） | 正文约 19–25 分钟，注释另计 |
 | [八章](theories/becoming/chapters/README.md) | 各章正文，诸结果的所属之处；除第六章外为英文 | 每章约 2–10 小时 |
 | [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) | 从古文读出文法，检验它，记下分歧；中文 | 约 134–174 分钟 |
-| [检验](TESTS.zh.md) | 冻结的检验，按论题计数并按结局排列，未通过者在前（[全表](TESTS.md)为英文） | 约 23–30 分钟 |
+| [检验](TESTS.zh.md) | 冻结的检验，按论题计数并按结局排列，未通过者在前（[全表](TESTS.md)为英文） | 约 32–42 分钟 |
 | [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) | 早先理论文件夹与各思想领域在本论中的对照，附图、计数与各组一览 | 约 7–9 分钟 |
 | [理论图](theories/becoming/results/THEORY-GRAPH.md) | 概念、结果、模块、文本与各章连接（英文；各章一览有[中文版](theories/becoming/results/THEORY-GRAPH.zh.md)，约 32–42 分钟） | 约 32–42 分钟 |
 | [怎样长成](theories/LINEAGE.zh.md) | 本论怎样从更早的文字与理论文件夹长成 | 全文约 133–173 分钟；十分钟的部分是“弧线简述”、“简述”中的六个阶段与图及其图例；加上标签与这些线索，约 37–49 分钟 |

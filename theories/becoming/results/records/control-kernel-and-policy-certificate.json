@@ -150,7 +150,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ControlKernel.lean",
       "role": "proof",
-      "sha256": "6a6464bd62c254429df7c90d327c254d861a029be728b880e1b7679860be99ae",
+      "sha256": "7de1e2c081057d5bad7eed59217a844e16b4316c050a9b563cee7f4f6564c160",
       "declarations": [
         "Becoming.ControlKernel.ctrlOp_mono",
         "Becoming.ControlKernel.ctrlKernel_unfold",
@@ -188,7 +188,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ControlBridge.lean",
       "role": "proof",
-      "sha256": "cce1b277156f213d2e071224f21e474d01a5e320b3df045afeac33b1f43c8a6d",
+      "sha256": "6bc485c187ccf4cab0d34a504ee174f15187a62a2da6c5deb1427a94652b1012",
       "declarations": [
         "ConstructiveSynthesis.ControlBridge.safetyOp_iff_ctrlOp",
         "ConstructiveSynthesis.ControlBridge.winningBelief_eq_ctrlKernel",
@@ -198,7 +198,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/GfpBridge.lean",
       "role": "proof",
-      "sha256": "ce990f3b0a30d8977764f629f705ef351e2f095fa0d8ca1807e55a33475b4c8d",
+      "sha256": "ebafd81c1af218bbc98a78c47b1d49dc249e76102df30a030d8e26498b348436",
       "declarations": [
         "ConstructiveSynthesis.GfpBridge.gfp_eq_modalGfp",
         "ConstructiveSynthesis.GfpBridge.mem_gfp_iff_modalGfp",
@@ -211,13 +211,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "role": "receipt",
-      "sha256": "ff44926ddeda919d0db13b9c5e7b52eac68e912ecf0c1e4543adddf2bc462550",
+      "sha256": "74cfec3397b870aa5a363691769d91fa966bcf26598587ef1d478bbc699aeba0",
       "declarations": []
     }
   ],

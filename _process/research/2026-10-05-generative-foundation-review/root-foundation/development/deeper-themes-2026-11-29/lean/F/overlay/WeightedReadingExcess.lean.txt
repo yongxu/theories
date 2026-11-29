@@ -1,0 +1,54 @@
+import Becoming.ReadingWeight
+
+/-! # The extra error of keeping older readings
+
+The present is `latest + age`. With positive total weight the identities below
+give mean errors after division by that weight. The sums themselves allow zero
+weights, repeated dates, and an empty list. -/
+
+namespace Becoming.ReadingWeight
+
+/-- If every sampled date is at most `latest`, its age at `latest + age`
+is its age at `latest` plus `age`. The identity persists under any natural weights. -/
+theorem weighted_age_split {α : Type} (samples : List α) (date weight : α → Nat)
+    (latest age : Nat) (past : ∀ i, i ∈ samples → date i ≤ latest) :
+    total samples (fun i => (latest + age - date i) * weight i) =
+      age * total samples weight + total samples (fun i => (latest - date i) * weight i) := by
+  have split {s t : Nat} (h : s ≤ t) : t + age - s = age + (t - s) := by
+    obtain ⟨k, rfl⟩ := le_dest h
+    rw [Nat.add_assoc, Naturals.add_sub_cancel_left, Naturals.add_sub_cancel_left, Nat.add_comm k]
+  calc
+    _ = total samples (fun i => age * weight i + (latest - date i) * weight i) :=
+      total_congr_on fun i mem =>
+        (congrArg (· * weight i) (split (past i mem))).trans (add_mul_split _ _ _)
+    _ = _ := (total_add _ _ samples).trans (congrArg (· + _) (total_mul age weight samples))
+
+/-- Suppose all sampled dates are at most `latest` and the present is
+`latest + age`. Over courses moving by at most `d` at every step,
+the weighted sum tracks within `d * age` units per unit weight plus a total
+allowance `extra` exactly when `extra` covers `d` times the weighted ages at
+`latest`. A reading at `latest` has zero extra age. -/
+theorem tracks_with_excess_iff {α : Type} (samples : List α) (latest age : Nat)
+    (date : α → Fin (latest + age + 1)) (weight : α → Nat) (d extra : Nat)
+    (past : ∀ i, i ∈ samples → (date i).val ≤ latest) :
+    (∀ x : {x : Nat → Nat // ∀ t, gap (x t) (x (t + 1)) ≤ d},
+      gap (total samples (fun i => x.val (date i).val * weight i))
+        (x.val (latest + age) * total samples weight) ≤ d * age * total samples weight + extra) ↔
+      d * total samples (fun i => (latest - (date i).val) * weight i) ≤ extra := by
+  have split : d * total samples (fun i => (latest + age - (date i).val) * weight i) =
+      d * age * total samples weight + d * total samples (fun i => (latest - (date i).val) * weight i) := by
+    rw [weighted_age_split samples (fun i => (date i).val) weight latest age past,
+      Nat.mul_add, mul_assoc_nat d age]
+  constructor
+  · intro holds
+    have sharp := holds ⟨fun t => d * t, fun t =>
+      Nat.le_of_eq ((gap_comm _ _).trans (gap_add_self (d * t) d))⟩
+    have bound := Nat.le_trans (Nat.le_of_eq (ramp_gap_eq_weighted_age samples date weight d).symm) sharp
+    rw [split] at bound
+    exact Naturals.le_of_add_le_add_left bound
+  · intro enough x
+    apply (tracks_all_courses_iff samples date weight d _).mpr _ x.val (fun t _ => x.property t)
+    rw [split]
+    exact Nat.add_le_add_left enough _
+
+end Becoming.ReadingWeight

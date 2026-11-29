@@ -1,0 +1,60 @@
+{
+ "about": "Row WT: sayings whose exact text is to be re-checked against the edition when the texts-owed stage fetches it (row WS, parent session, 30 Nov 2026). AI-written.",
+ "recheck_exact_text": [
+  {
+   "saying": "s-buddhist-shinran-vow-verse",
+   "url": "https://www.j-soken.net/commentary/chu/0012/",
+   "why": "NFC-normalized on 29 Nov; the edition could not be fetched to check for CJK compatibility ideographs"
+  },
+  {
+   "saying": "s-buddhist-shinran-gift-of-entrusting",
+   "url": "https://www.j-soken.net/commentary/chu/0012/",
+   "why": "NFC-normalized on 29 Nov; the edition could not be fetched to check for CJK compatibility ideographs"
+  },
+  {
+   "saying": "s-chinese-suwen-six-positions-restraint",
+   "url": "https://ctext.org/text.pl?if=gb&node=82670&remap=gb&show=parallel",
+   "why": "NFC-normalized on 29 Nov; the edition could not be fetched to check for CJK compatibility ideographs"
+  },
+  {
+   "saying": "s-chinese-suwen-four-seasons-anticipation",
+   "url": "https://ctext.org/wiki.pl?chapter=316631&if=gb",
+   "why": "NFC-normalized on 29 Nov; the edition could not be fetched to check for CJK compatibility ideographs"
+  },
+  {
+   "saying": "s-chinese-hong-mouths-and-fields",
+   "url": "https://ctext.org/wiki.pl?chapter=982440&if=en",
+   "why": "NFC-normalized on 29 Nov; the edition could not be fetched to check for CJK compatibility ideographs"
+  },
+  {
+   "saying": "s-chinese-suwen-yipian-preserved-qi",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/NLC892-411999005947-8454_%E9%81%93%E8%97%8F_%E7%AC%AC2855%E5%86%8A.pdf",
+   "why": "NFC-normalized on 29 Nov; the edition could not be fetched to check for CJK compatibility ideographs"
+  },
+  {
+   "saying": "s-japanese-hotoku-land-and-labor",
+   "url": "https://www.nishogakusha-kanbun.net/srf/2018/pdf/kangakukindai.pdf#page=28",
+   "why": "NFC-normalized on 29 Nov; the edition could not be fetched to check for CJK compatibility ideographs"
+  },
+  {
+   "saying": "s-japanese-hotoku-last-years-work",
+   "url": "https://www.nishogakusha-kanbun.net/srf/2018/pdf/kangakukindai.pdf#page=28",
+   "why": "NFC-normalized on 29 Nov; the edition could not be fetched to check for CJK compatibility ideographs"
+  },
+  {
+   "saying": "s-japanese-hotoku-next-years-provisions",
+   "url": "https://www.nishogakusha-kanbun.net/srf/2018/pdf/kangakukindai.pdf#page=28",
+   "why": "NFC-normalized on 29 Nov; the edition could not be fetched to check for CJK compatibility ideographs"
+  },
+  {
+   "saying": "s-japanese-baigan-better-cloth",
+   "url": "https://ir.kagoshima-u.ac.jp/record/12704/files/6_Yoshida.pdf#page=8",
+   "why": "NFC-normalized on 29 Nov; the edition could not be fetched to check for CJK compatibility ideographs"
+  },
+  {
+   "saying": "s-japanese-baigan-merchant-and-stipend",
+   "url": "https://ir.kagoshima-u.ac.jp/record/12704/files/6_Yoshida.pdf#page=8",
+   "why": "NFC-normalized on 29 Nov; the edition could not be fetched to check for CJK compatibility ideographs"
+  }
+ ]
+}

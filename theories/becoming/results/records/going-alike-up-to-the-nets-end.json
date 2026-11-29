@@ -323,7 +323,7 @@
         "Becoming.«至终有常可续则有常»",
         "Becoming.«至终有常局定后则同行»"
       ],
-      "sha256": "7613a7420ff2139865d8b15952e25f3cdf093aea55497739cebc04c3bbe4caec"
+      "sha256": "d12b0f6a5c4b93af7d22423745cbd28afba5339c294c3b48cbc18468af1c4911"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardedStep.lean",
@@ -344,7 +344,7 @@
         "Becoming.Law.stepWhile_toEnd_iff",
         "Becoming.Law.stepWhile_unending_iff"
       ],
-      "sha256": "c2269dbd724f709b9ef35f59bac16bbe5597a1e4786531daa94e044a82b7a323"
+      "sha256": "4600fd6edc2791c9852ac320041fa2dd772e63a660dec285a9d34c9edb38404c"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/tt-turning-in-time/NOTE.md",
@@ -379,7 +379,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

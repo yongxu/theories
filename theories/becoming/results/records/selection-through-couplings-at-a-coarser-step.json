@@ -172,7 +172,7 @@
         "Becoming.Missed.coarse_reads",
         "Becoming.Missed.coarse_differs"
       ],
-      "sha256": "50aaf833114b3d24a08eca5a57df481e2d5debe3fe8e301ac547c4f8eba22c32"
+      "sha256": "34afdf3160ff4978c1d8c8f88207d548f2b35956d9be70a15867373cca719205"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/gr-sampled-selection-2026-11-23/NOTE.md",
@@ -182,7 +182,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

@@ -14,28 +14,28 @@
    "english_commit": "0be3d5ab7"
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
-   "revised": "2026-11-29",
-   "english": "e73daf253f706129090ad9dfbd79069b9ab0d640a273728264ee03f1cbe10adb",
-   "chinese": "a469f99cae7ac32db3e274b731010bcc1c88456283f7946004f8a8c0363e8228",
-   "english_commit": "c6f962bfa"
+   "revised": "2026-11-30",
+   "english": "e2a978ff32bd592b761ef8ea0b354f9c32c464211684c98a109a7c305099fb57",
+   "chinese": "4f538c843bbe24fa18ad9e526eb175ec706ea0427a6cc6e1708d711fd93d2d03",
+   "english_commit": "c0593cb1f"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
-   "revised": "2026-11-29",
-   "english": "88d9e40eb449effc13bc034c91db920db84d9343d71bc4f0d0feb1c6cf87b2aa",
-   "chinese": "7f41d34ab039415f7880e6dab02cded341c992bca9bf82fbc48ab7d8564768b7",
-   "english_commit": "c6f962bfa"
+   "revised": "2026-11-30",
+   "english": "6879c94f91a1227a1b38e939919a2d6069d6dc4c24121a55a5519bee73d2fec4",
+   "chinese": "785fe0cfcc3a7775fa7b495e9e4062343764a9af068d986db3c4dbd1a9252d15",
+   "english_commit": "c0593cb1f"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
-   "revised": "2026-11-29",
-   "english": "a7770876ba61b0c9d4578649c725d4d40607aaf4c5601959216102c04e594106",
-   "chinese": "ea17645b19085bcba1bae586438d67a5dfce620b097498964ae11e82f7463795",
-   "english_commit": "c6f962bfa"
+   "revised": "2026-11-30",
+   "english": "d28ff8df7dee6e77655f183d178b62e5fdaa5f72746963b76af5c713832d7077",
+   "chinese": "5272a87a17dac84ab683f21223b13e537154099bc559e88a67edc023dad80041",
+   "english_commit": "c0593cb1f"
   },
   "theories/becoming/KERNEL.zh.md": {
-   "revised": "2026-11-29",
-   "english": "3daae408afc1ba7eb5b434b2e0a73da0420dcd0e879bb817dd4639a3526690a1",
-   "chinese": "f358202b9745abc8d394d7dbc0c89adab881799a8bec3e2bdf930fb35199c574",
-   "english_commit": "c6f962bfa"
+   "revised": "2026-11-30",
+   "english": "0191e9718c5ab61e7f5e920c95dae00ad0f2972e6e3bfff46fe4f30b50301a59",
+   "chinese": "029f8e3dfbe530bec82716f020976e79ee941699f406ae0ac3511649483f1e48",
+   "english_commit": "c0593cb1f"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
    "revised": "2026-11-29",

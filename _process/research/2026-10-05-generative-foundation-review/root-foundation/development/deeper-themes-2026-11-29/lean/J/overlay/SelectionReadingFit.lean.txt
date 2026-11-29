@@ -1,0 +1,60 @@
+import Becoming.GuardHorizon
+import Becoming.Kernel.Modal
+import Becoming.Learning
+import Becoming.OwnActReadingFit
+
+/-! This scratch target also compiles the anonymous move, flow and route fits. -/
+
+namespace Becoming.SelectionReadingFit
+
+open Kernel.Modal
+
+universe u v
+
+-- Learning.through_iff_reads is the kernel's contextual decoder with one context.
+example {K : Type u} {V : Type v} {r : K → V} {p : K → Prop} :
+    Learning.Training.Through (fun i j => r i = r j) p ↔ ∃ q : V → Prop, ∀ i, p i ↔ q (r i) :=
+  let factor := exactSummary_iff_fibers (fun _ : Unit => p) r
+  ⟨fun same => match factor.mpr (fun i j tie _ => same i j tie) with
+     | ⟨q, reads⟩ => ⟨q (), fun i => (reads () i).symm⟩,
+   fun ⟨q, reads⟩ i j tie => factor.mp ⟨fun _ => q, fun _ k => (reads k).symm⟩ i j tie ()⟩
+
+-- Learning.selects_right_iff uses predicate decoding to construct the selector.
+example {K : Type u} {V : Type v} [DecidableEq K] {r : K → V} {p : K → Prop} :
+    (∃ select : (K → V) → K → Prop, Relabel.Equivariant select ∧ ∀ i, select r i ↔ p i) ↔
+      ∃ q : V → Prop, ∀ i, p i ↔ q (r i) :=
+  ⟨fun ⟨_, equivariant, right⟩ => Learning.through_iff_reads.mp (Learning.selects_right_through equivariant right),
+   fun ⟨q, reads⟩ => ⟨_, Learning.selects_right_of_reads q reads⟩⟩
+
+-- For small types the candidate's conclusion is literally the decoding statement
+-- when an act is a proposition and being good means pointwise logical equivalence.
+example {K V : Type} (r : K → V) (p : K → Prop) :
+    GuardHorizon.UniformPolicy r (fun i q => p i ↔ q) ↔ ∃ q : V → Prop, ∀ i, p i ↔ q (r i) :=
+  Iff.rfl
+
+-- Recognition only. Testing the two tied alternatives with fiber_of_uniform
+-- recovers the agreement that the stock proof obtains by congruence.
+example {K : Type u} {V : Type v} {r : K → V} {p : K → Prop} :
+    Learning.Training.Through (fun i j => r i = r j) p ↔ ∃ q : V → Prop, ∀ i, p i ↔ q (r i) :=
+  ⟨Learning.through_iff_reads.mp, fun ⟨q, reads⟩ i j tie =>
+    let point : Bool → K := fun | false => i | true => j
+    let read (b : Bool) := q (r (point b))
+    let good (b : Bool) (a : Prop) := p (point b) ↔ a
+    let ⟨_, fits⟩ := GuardHorizon.fiber_of_uniform read good ⟨id, fun b => reads (point b)⟩ (q (r j))
+    (fits false (congrArg q tie)).trans (fits true rfl).symm⟩
+
+/-- At one reading of two Boolean states, the act `false` works in both and the act
+`true` works only in the true state. In the one-state, one-act witness the sole act
+always fails, so a constantly false decoder gives its goodness exactly. -/
+theorem common_act_and_exact_summary_independent :
+    (GuardHorizon.UniformPolicy (fun _ : Bool => ()) (fun s a : Bool => a = false ∨ s = true) ∧
+      ¬ ExactSummary (fun a s : Bool => a = false ∨ s = true) (fun _ => ())) ∧
+    (ExactSummary (fun _ _ : Unit => False) (fun _ => ()) ∧
+      ¬ GuardHorizon.UniformPolicy (fun _ : Unit => ()) (fun _ _ : Unit => False)) :=
+  ⟨⟨⟨fun _ => false, fun _ => .inl rfl⟩, fun hExact =>
+       match ((exactSummary_iff_fibers _ _).mp hExact true false rfl true).mp (.inr rfl) with
+       | .inl bad => Bool.noConfusion bad
+       | .inr bad => Bool.noConfusion bad⟩,
+   ⟨⟨fun _ _ => False, fun _ _ => Iff.rfl⟩, fun ⟨_, good⟩ => good ()⟩⟩
+
+end Becoming.SelectionReadingFit

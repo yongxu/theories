@@ -1,0 +1,53 @@
+import Becoming.ReadingAge
+import Becoming.WeightedReadingExcess
+
+/-! # Acting on noiseless readings of different ages -/
+
+namespace Becoming.ReadingAge
+
+/-- The newest listed reading is at `t`, all others are at or before `t`, and
+the act is judged at `t + age`. For every rational-valued function of those
+readings some course of step at most `d` gives absolute error at least
+`d * age`. Returning the newest reading attains this uniform margin.
+For natural weights the least extra error numerator is `d` times the sum of
+the weighted ages at `t`. Divide by positive total weight to get the excess
+in level units. The scaled statement also covers zero total weight. -/
+theorem newest_and_weighted_margins {α : Type} (t age d extra : Nat)
+    (newest : α) (others : List α) (date : α → Fin (t + 1))
+    (atNewest : (date newest).val = t) (weight : α → Nat) :
+    let samples := newest :: others
+    let read := fun x : Nat → Nat => samples.map fun i => x (date i).val
+    let Course := {x : Nat → Nat // ∀ k, gap (x k) (x (k + 1)) ≤ d}
+    (∀ rule : List Nat → Nat × {q : Nat // 0 < q}, ∃ x : Course,
+      let out := rule (read x.val)
+      out.2.val * (d * age) ≤ gap out.1 (out.2.val * x.val (t + age))) ∧
+    (∀ x : Course, gap ((read x.val).headD 0) (x.val (t + age)) ≤ d * age) ∧
+    ((∀ x : Course, gap (total samples (fun i => x.val (date i).val * weight i))
+        (x.val (t + age) * total samples weight) ≤ d * age * total samples weight + extra) ↔
+      d * total samples (fun i => (t - (date i).val) * weight i) ≤ extra) := by
+  dsimp only
+  let samples := newest :: others
+  let read := fun x : Nat → Nat => samples.map fun i => x (date i).val
+  have sameRead (x y : Nat → Nat) (agree : ∀ k, k ≤ t → x k = y k) : read x = read y :=
+    map_eq_of (fun i => agree _ (Nat.le_of_lt_succ (date i).isLt)) samples
+  refine ⟨?_, ?_, ?_⟩
+  · intro rule
+    let flat := fun _ : Nat => d * age
+    let denom := fun readings => (rule readings).2.val
+    obtain ⟨x, moves, plateau, far⟩ := some_course_error_ge_on_constant_history t age d
+      (denom (read flat)) (fun y => (rule (read y)).1)
+      (fun x y agree => congrArg (fun readings => (rule readings).1) (sameRead x y agree))
+    refine ⟨⟨x, moves⟩, ?_⟩
+    change denom (read x) * (d * age) ≤ gap (rule (read x)).1 (denom (read x) * x (t + age))
+    rw [congrArg denom (sameRead x flat plateau)]
+    exact far
+  · intro x
+    change gap (x.val (date newest).val) (x.val (t + age)) ≤ d * age
+    rw [atNewest]
+    exact newest_error_le x.val t age d (fun i _ => x.property (t + i))
+  · let stamp (i : α) : Fin (t + age + 1) :=
+      ⟨(date i).val, Nat.lt_of_lt_of_le (date i).isLt (Nat.succ_le_succ (Nat.le_add_right t age))⟩
+    exact ReadingWeight.tracks_with_excess_iff samples t age stamp weight d extra
+      (fun i _ => Nat.le_of_lt_succ (date i).isLt)
+
+end Becoming.ReadingAge

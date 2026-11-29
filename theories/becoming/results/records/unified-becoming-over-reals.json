@@ -173,7 +173,7 @@
         "Becoming.Reals.linear_blanket_vs_fa_leakage_and_damped_runaway",
         "Becoming.Reals.becoming_reals_cross_module_witness"
       ],
-      "sha256": "82fa900a24584df46035f58d9d77589698efda357089f72e9b54c98c76fec795"
+      "sha256": "16115589ef864c5b2659a5c746028baae41a3641876a40696a8ec83d67628288"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/check_becoming_reals.py",
@@ -188,7 +188,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/becoming-reals-verification.json",
       "role": "receipt",
-      "sha256": "9278563085987da4ca1ab071d399e3346b7035ca3b15be0f977af3313dd46a82",
+      "sha256": "a015a615cc5ee6b70c41ad77520a0c802a586d5900079f1a77dd2867ac0dfc27",
       "declarations": []
     }
   ],

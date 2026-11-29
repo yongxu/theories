@@ -275,7 +275,7 @@
         "Becoming.EvaluativeIndependence.scope_ladder_strict_separations",
         "Becoming.EvaluativeIndependence.affected_strictly_weaker_yet_counts_every_dependent"
       ],
-      "sha256": "3feda085483c99af446db9376b175c523d02bdc53c544c002ffecb007d5549e0"
+      "sha256": "ab6acc0fc4e129f5bbfa9586a449848d9033940c165061e82c1b6c182337d6e7"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeBridge.lean",
@@ -286,7 +286,7 @@
         "Becoming.EvaluativeBridge.clearing_scope_ladder_witness",
         "Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis"
       ],
-      "sha256": "2515abca390d3f2e63c1dacdd70485f19ba61c04b3637c7cbfbed0ebc3fa8bdd"
+      "sha256": "43cfb1f3b7cc1121d7ab1a2e11639046c469d72e664477b0df5761a3d9b2abd7"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean",
@@ -303,7 +303,7 @@
         "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall",
         "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
       ],
-      "sha256": "8a859e7e7a318e007139f415f9f6160b93938397ecf2cfc9e79592a2557576d1"
+      "sha256": "7616a118accb5428df7859d9bd6ebdedaece41c8233f1772722b9a08fd8c4af6"
     },
     {
       "path": "experiments/hard-unknowns/test_evaluative_independence_tampers.py",
@@ -313,13 +313,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "652eb151119991faccd036be2cc39b7df1e8185e8beb256a3905b89d870e60db",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
-      "sha256": "8f6cb64c998987236a13cef799eac1db6a5c36374c57dba119c891de927fcd41",
+      "sha256": "fe3aee5fced71f5055447a15d6c5434cb73f598389bbced3fff79e7312453320",
       "declarations": []
     }
   ],

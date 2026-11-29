@@ -1,0 +1,26 @@
+{
+  "tree": "/Users/ren/theories/tmp/deeper-themes-2026-11-29/R/fit",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/fit-edd98a3384747567",
+  "modules": 91,
+  "ran": [],
+  "reused": 187,
+  "unclean": [],
+  "audits": {
+    "Becoming.Novelty": {
+      "theorems": 23,
+      "declarations": 25,
+      "with_axioms": {}
+    },
+    "Becoming.OpeningCarrier": {
+      "theorems": 4,
+      "declarations": 4,
+      "with_axioms": {}
+    },
+    "Becoming.KeepingWidening": {
+      "theorems": 250,
+      "declarations": 308,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {}
+}
