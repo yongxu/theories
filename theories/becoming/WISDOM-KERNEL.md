@@ -8,7 +8,7 @@
 
 ## 3 Strata + 2 Firewalls + 1 Orthogonal Plane
 
-- **Stratum 1 (Dual Core + Formal Synthesis):** `Core I` (5 anchor files in 16-mod 0-ax `Init` `L0-kernel`) + `Core II` (`OperationalSpace`, imported by separate `UniversalKernel`) + 7-pillar `ConstructiveSynthesis`.
+- **Stratum 1 (formal mathematical kernel and constructive synthesis).** Five files anchor the relational laws in the 16-module, axiom-free `Init` base (`L0-kernel`). Within the same kernel, `OperationalSpace` supplies laws for operational models and is imported by `UniversalKernel`. `ConstructiveSynthesis` has seven pillars.
 - **Firewall 1 (Rule 2):** Theorems hold only of systems meeting premises; finite passing prefixes never certify eternal satisfaction (`TESTS.md`).
 - **Stratum 2 (Empirical & Alignment Engineering):** Unified `tools/daoli.py` runtime (`83` `-O` tests), neural stress walls, and frozen empirical tests.
 - **Firewall 2 (`not_entails`):** Any parameter-independent law satisfiable at `d` with a same-`d` counter-parameter `v₀` never entails the evaluative target.
