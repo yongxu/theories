@@ -180,7 +180,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "77712a307f3f5323c891d57a6fb33b16e6bd07a8bd93aa7f4841054fbc67c450"
+      "sha256": "b8a42ff4cff866ef061f6976717e3b7d16a49c8631813285fd0ccd46c6753783"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/Core.lean",
@@ -206,7 +206,7 @@
         "GenerativeViability.universal_tension_split_opens_correction",
         "GenerativeViability.universal_residual_synthesis_opens_correction"
       ],
-      "sha256": "4f4278858da2ee59fb30b455831747521d2a454facd26c3f5418e7a3a3972ae9"
+      "sha256": "fa53706762531039a1a615d66b7124b37655063e32686028b9ce24e15a97a065"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ContinuousFEPBridge.lean",
@@ -220,7 +220,7 @@
         "GenerativeViability.two_world_exteroceptive_wall",
         "GenerativeViability.phase_coupled_fixed_partition_wall"
       ],
-      "sha256": "29b7167bbd8185a138a3640905cd6e38c08e54f31bc3eabcbc37e3391179057b"
+      "sha256": "8de2422e333a0ebe00ca86d96176057d79559985df9417076649a159fb335d19"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/DynamicSubalgebraBoundary.lean",
@@ -233,22 +233,22 @@
         "GenerativeViability.luders_disturbance_enters_ifaceDraw",
         "GenerativeViability.incompatible_probe_raises_l3_burden"
       ],
-      "sha256": "ea6bac8e440f810d45c04975620d3a6ecfdd8e3888aab44bd2b4a4949e2c8aa2"
+      "sha256": "67b201b5cde2ad5909412b6e520e380d7d285ca4dd77fbba01d495ae4143affb"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/check_generative_viability.py",
       "role": "integration",
-      "sha256": "f74605cf6826767fafdb0085a5b13e89c7cfe69e0b4d40ed2a1298082b08c36f"
+      "sha256": "c1585d8caa90175ec83873c8fde743948f76aa036e25b2630f74e1136d3b13b0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py",
       "role": "provenance",
-      "sha256": "b852d3b99af924767677dc175e7aac5764aa41097bd0c2391448999b52710e1c"
+      "sha256": "12b3364e63f89973d48200e4abc2ccc389ea470fb40d3d3b57797e245ea84aba"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/ONE-PAGE-GENERATIVE-CORE.md",
       "role": "review",
-      "sha256": "31ebb31b09240fdf04c199130e549f2e2a5e0d679f9cf8d6976dd4421b5f9044"
+      "sha256": "86f1375e4b5ba0b328a5652b03e6c6bbbf6a769641cb24a9a98da8f1cd9c93c0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/PAPER-ATTACK.md",
@@ -258,7 +258,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "role": "receipt",
-      "sha256": "de08627eddc87f318a516d7455c9a87346c8ebff73cc8dcef3fe308cf246cca1",
+      "sha256": "283c3a8ce41acbfe4aa526536c8718a1f983a62b45107907c5c5dc8da60bd290",
       "declarations": []
     }
   ],

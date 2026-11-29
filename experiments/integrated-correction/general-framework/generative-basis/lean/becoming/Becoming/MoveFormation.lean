@@ -1,6 +1,7 @@
 import Becoming.Counterfactual
 import Becoming.Readout
 import Becoming.Mechanism
+import Becoming.Kernel.Modal
 
 /-!
 # Coupling: where a move is formed
@@ -551,23 +552,28 @@ def policyUpto [DecidableEq K] (g : Nat → K) (m : Nat → A) (d : A) : Nat →
   | 0 => fun _ => d
   | N + 1 => fun k => if k = g N then m N else policyUpto g m d N k
 
+/-- The policy read off the first `N` steps answers, at a configuration taken before `N`, with a
+move taken there. -/
+theorem policyUpto_taken [DecidableEq K] {g : Nat → K} {m : Nat → A} (d : A) :
+    ∀ N n, n < N → ∃ j, j < N ∧ g j = g n ∧ policyUpto g m d N (g n) = m j
+  | 0, _, lt => absurd lt (Nat.not_lt_zero _)
+  | N + 1, n, lt =>
+    if same : g n = g N then ⟨N, Nat.lt_succ_self N, same.symm, if_pos same⟩
+    else
+      match Nat.lt_or_ge n N with
+      | .inl before =>
+        match policyUpto_taken d N n before with
+        | ⟨j, j_lt, at_j, answers⟩ =>
+          ⟨j, Nat.lt_succ_of_lt j_lt, at_j, (if_neg same).trans answers⟩
+      | .inr after =>
+        absurd (congrArg g (Nat.le_antisymm (Nat.le_of_lt_succ lt) after)) same
+
 theorem policyUpto_agrees [DecidableEq K] {g : Nat → K} {m : Nat → A} (d : A) :
     ∀ N, (∀ i j, i < N → j < N → g i = g j → m i = m j) →
-      ∀ n, n < N → m n = policyUpto g m d N (g n)
-  | 0, _, _, lt => absurd lt (Nat.not_lt_zero _)
-  | N + 1, consistent, n, lt =>
-    match Nat.lt_or_ge n N with
-    | .inl before =>
-      if same : g n = g N then
-        (consistent n N lt (Nat.lt_succ_self N) same).trans (if_pos same).symm
-      else
-        (policyUpto_agrees d N
-            (fun i j i_lt j_lt => consistent i j (Nat.lt_succ_of_lt i_lt) (Nat.lt_succ_of_lt j_lt))
-            n before).trans (if_neg same).symm
-    | .inr after =>
-      have last : n = N := Nat.le_antisymm (Nat.le_of_lt_succ lt) after
-      Eq.subst (motive := fun k => m k = policyUpto g m d (N + 1) (g k)) last.symm
-        (if_pos rfl).symm
+      ∀ n, n < N → m n = policyUpto g m d N (g n) :=
+  fun N consistent n lt =>
+    (Kernel.Modal.realized_judge_exact (reads := Eq) (same := Eq) (D := fun n => n < N)
+      (fun _ _ _ h e => h.trans e) (policyUpto_taken d N) consistent n lt).symm
 
 /-- **On a finite stretch, the moves read as formed through the configurations exactly where they
 never differ at one configuration.** With equality of configurations decided, the first `N` moves
@@ -578,8 +584,9 @@ theorem lumped_upto_iff [DecidableEq K] {g : Nat → K} {m : Nat → A} (N : Nat
       ∃ policy : K → A, ∀ n, n < N → m n = policy (g n) :=
   ⟨fun consistent => ⟨policyUpto g m (m 0) N, fun n lt =>
       policyUpto_agrees (m 0) N consistent n lt⟩,
-   fun ⟨_, formed⟩ i j i_lt j_lt same =>
-    (formed i i_lt).trans ((congrArg _ same).trans (formed j j_lt).symm)⟩
+   fun ⟨_, formed⟩ =>
+    Kernel.Modal.judge_alike_on (reads := fun w a => a = w) (same := Eq) (D := fun n => n < N)
+      (fun _ _ _ h h' => h.trans h'.symm) formed⟩
 
 /-- On a finite stretch, a decided property holds throughout or fails somewhere: the strict
 form of `upto_or_fails` (`Becoming.Novelty`), stated here so that this module does not import
@@ -599,22 +606,6 @@ theorem throughout_or_fails (p : Nat → Prop) [∀ n, Decidable (p n)] :
             Eq.subst (motive := p) (Nat.le_antisymm (Nat.le_of_lt_succ lt) after).symm last
       else .inr ⟨N, Nat.lt_succ_self N, last⟩
 
-/-- The policy read off the first `N` steps answers, at a configuration taken before `N`, with a
-move taken there. -/
-theorem policyUpto_taken [DecidableEq K] {g : Nat → K} {m : Nat → A} (d : A) :
-    ∀ N n, n < N → ∃ j, j < N ∧ g j = g n ∧ policyUpto g m d N (g n) = m j
-  | 0, _, lt => absurd lt (Nat.not_lt_zero _)
-  | N + 1, n, lt =>
-    if same : g n = g N then ⟨N, Nat.lt_succ_self N, same.symm, if_pos same⟩
-    else
-      match Nat.lt_or_ge n N with
-      | .inl before =>
-        match policyUpto_taken d N n before with
-        | ⟨j, j_lt, at_j, answers⟩ =>
-          ⟨j, Nat.lt_succ_of_lt j_lt, at_j, (if_neg same).trans answers⟩
-      | .inr after =>
-        absurd (congrArg g (Nat.le_antisymm (Nat.le_of_lt_succ lt) after)) same
-
 /-- **The record excludes a reading exactly where a configuration recurs with the move varied.**
 With equality of configurations and of moves decided, no policy of the configurations gives the
 first `N` moves of a course exactly where, before `N`, some configuration recurs with the move
@@ -629,8 +620,9 @@ theorem no_policy_upto_iff [DecidableEq K] [DecidableEq A] {g : Nat → K} {m : 
       match policyUpto_taken (m 0) N n lt with
       | ⟨j, j_lt, at_j, answers⟩ =>
         ⟨n, j, lt, j_lt, at_j.symm, fun same => differs (same.trans answers.symm)⟩,
-   fun ⟨i, j, i_lt, j_lt, same, varied⟩ ⟨policy, formed⟩ =>
-    varied ((formed i i_lt).trans ((congrArg policy same).trans (formed j j_lt).symm))⟩
+   fun ⟨_, _, i_lt, j_lt, same, varied⟩ =>
+    Kernel.Modal.merged_refutes_judge (reads := fun w a => a = w) (same := Eq)
+      (D := fun n => n < N) (fun _ _ _ h h' => h.trans h'.symm) i_lt j_lt same varied⟩
 
 end RecordUpto
 

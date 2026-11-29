@@ -228,7 +228,7 @@
         "Becoming.MasterSpine.WholeBecomingWitness.wWideKids_below",
         "Becoming.MasterSpine.WholeBecomingWitness.wWideKids_at_run"
       ],
-      "sha256": "11888570e2bb9e3da8855eb8813e94bc5758e8fe3ff416fbd887a16745fb52ee"
+      "sha256": "1b192468c87d2f466ea70b460e3c9df6fef0208b2cc7cd1f1034ce3381447725"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u5-2026-11-24/NOTE.md",
@@ -243,7 +243,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

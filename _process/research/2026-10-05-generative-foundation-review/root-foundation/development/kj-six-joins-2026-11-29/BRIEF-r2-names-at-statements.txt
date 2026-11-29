@@ -1,0 +1,254 @@
+ROW KJ round 2, item "Names that say more than their statements". Worktree /Users/ren/theories/.claude/worktrees/full-review-20261129, branch claude/joint-kj-ra-20261129. Do not switch branch, do not commit.
+
+PKG = experiments/integrated-correction/general-framework/generative-basis/lean.
+
+WHAT WE ARE DOING: mapping 道理/wisdom with Lean. The Lean must say what we mean, and a name must not claim more than its statement proves.
+
+RULES:
+- Edit only. Do not run lake, any checker, proof_uses.py, research.py render, gate.py, make, or tests. Those runs are a later step.
+- The core (PKG/becoming) stays Init-only with an empty axiom report.
+- Periphery: no `private`, no unnamed instances, no sorry or native_decide.
+- Every renamed declaration keeps its binders, statement and proof body. Only the name, the docstring, and the call sites change.
+- Docstrings say what is proved and under which hypotheses. They mention no authors, reviews, sessions or models.
+- EXCEPTION: leave every existing 'AI-written' header line exactly as it is. These lines are pinned by:
+  - check_constructive_synthesis.py:269 (every ConstructiveSynthesis module source),
+  - check_generative_viability.py:349,
+  - test_generative_viability_tampers.py:326, :647, :685.
+  Item (e) owns them.
+- Do NOT edit generated pages: README.md and README.zh.md at the repository root, RESULTS.md, TESTS.md, records/*.md, WISDOM-KERNEL*, DAOLI-ROSETTA*, BREAKAGE-ATLAS*, lean-index.json, source-index.json, LEAN-*.md, lean-declarations/, *-verification.json, shared-laws.json, data/atlas.json, atlas/families, atlas/premises/*.md, proof-uses/, THEOREM-CONNECTIVITY.json, theory-graph.json.
+- Do NOT edit _process/history, _process/reviews or sources/.
+- Leave untracked tmp/ build trees alone.
+
+FIND EVERY REFERENCE BEFORE AND AFTER: `git grep -n -E '<old names joined by |>'`, then drop the excluded paths above. After editing, the same grep must show only excluded paths, and the history notes that must never be edited (for example master-alignment-spine-and-sharpness.json:295 and non-possessive-generative-coupling-and-love-field.json:278).
+
+== A. Barrier-crossing pillar (PKG/constructive-synthesis) ==
+
+A1. File and module:
+- `git mv ConstructiveSynthesis/DiscreteMetastability.lean ConstructiveSynthesis/ExponentialBarrierCrossing.lean`. The module becomes ConstructiveSynthesis.ExponentialBarrierCrossing.
+- `namespace ConstructiveSynthesis.Metastability` becomes `ConstructiveSynthesis.BarrierCrossing`, at file lines :49 and :509.
+
+A2. Declarations:
+| Old | New |
+|---|---|
+| kramers_exponential_barrier_exit | crossing_le_exp |
+| kramers_barrier_strict_lt_one | exp_bound_lt_one |
+| kramers_exit_from_donsker_varadhan | crossing_le_exp_of_riskSensitiveValue |
+| kramers_exit_from_dv_variational | crossing_le_exp_of_dvObjective |
+| kramers_additive_slack_exit_bound | crossing_le_of_additive_slack |
+| biasedWalk_kramers_exit_bound | biasedWalk_crossing_le_ratio_pow |
+
+Internal calls to move: :238, :257, :487.
+
+A3. Docstrings. In the module (old file lines :9, :15, :17, :25, :31, :32, :38-40, :54, :132, :162-163, :229, :241-245, :266, :371, :427, :442, :473), remove 'Kramers', 'Freidlin–Wentzell', 'metastable' and 'restoring drift'.
+- What is proved: under ExpSupermartingaleBarrier K V U β with 0 < β, the probability of reaching U within ANY horizon T is at most exp(-β(U - V [])). This is an exponential-supermartingale (Cramér–Lundberg-type) bound on crossing.
+- No exit-time asymptotics are proved.
+- The additive-slack variant adds the factor (1 + Tε exp(-βV [])).
+- The instance is a ±1 walk with 0 < p < 1/2, which drifts away from the barrier, with the Cramér tilt β = log((1-p)/p). Use this at :442 instead of 'restoring drift'.
+- Keep the 'AI-written' line (:11).
+
+A4. Root PKG/constructive-synthesis/ConstructiveSynthesis.lean:
+- :5 import.
+- :17, :40-43, :175 docstring.
+- :188, :195 terms: Metastability.ExpAdditiveSlackBarrier and Metastability.biasedWalkStorage become BarrierCrossing.*.
+- :294, :296, :297 proof terms.
+
+A5. check_constructive_synthesis.py:
+- :78 SUBMODULES entry.
+- :8 and :20-21 docstring.
+- :147-149 scope string.
+
+A6. test_constructive_synthesis_tampers.py:
+- :38 becomes 'drift-away regime (p = 1/4 < 1/2) ...'.
+- :39, :40, :48, :50 docstring.
+- :489, :502, :515 import lines in tamper sources.
+- :490, :503, :516 `open` lines.
+- :497, :510, :523 names in tamper sources.
+- :499, :512, :527, :529 labels and temporary file names.
+- :678 comment.
+- :680, :684, :746 rule-9 pin strings, with the new full names. The pin to OperationalSpace.DonskerVaradhan.dvObjective_tiltedLaw stays, under crossing_le_exp_of_dvObjective.
+
+A7. Hand pages: theories/becoming/KERNEL.md:131 and :141, and KERNEL.zh.md:131 and :141 (link path and text, '`BarrierCrossing`'). No record binds KERNEL.md.
+
+A8. theories/becoming/results/data/wisdom-ir.json:
+- :335 id 'K10-metastability-and-tracking' becomes 'K10-barrier-crossing-and-tracking'. Only the generated DAOLI-ROSETTA uses it as an anchor, and no tracked link breaks.
+- :341 and :342 plain text names.
+- :347 lean_anchors[0] becomes 'ConstructiveSynthesis.BarrierCrossing.crossing_le_exp_of_dvObjective'.
+- KEEP the :366-367 crosswalk text that says Kramers and Freidlin–Wentzell are relatives this bound does not give.
+
+A9. NonStationarySGDTracking.lean, docstrings only:
+- At :303, replace '(implied by global μ-strong convexity + L-smoothness, and strictly weaker than global convexity)' with '(implied by global μ-strong convexity with L-smoothness when wStar is the minimizer, grad wStar = 0; global convexity is not required)'.
+- At :292-294 and :29-32, add the same 'when wStar is the minimizer (grad wStar = 0)'. The definition forces grad wStar = 0 at w = wStar.
+- Mark the g(x) = x(2 + sin x) example as 'an example, not proved here'.
+
+== B. ConcernEmergence (PKG/concern-emergence) ==
+
+B1. Renames:
+| Old | New |
+|---|---|
+| ConcernEmergence.GenuineConcernEmergenceLaw (Core.lean:1949) | ConcernKeptNonSealingEntitiesGrow |
+| genuineConcernEmergenceLaw_inhabited (:1978) | concernKeptNonSealingEntitiesGrow_towerStep |
+| ConcernEmergence.ScaleConcern.GenuineScaleConcernLaw (ScaleConcern.lean:2340) | ScaleConcernKeptNonSealingEntitiesGrow |
+| genuineScaleConcernLaw_inhabited (:2350) | scaleConcernKeptNonSealingEntitiesGrow_canonical |
+
+Docstring of the core predicate: seven conjuncts.
+1. w.cur is in stageCur's kernel.
+2. The origin anchor holds at the projected state.
+3. The origin floor is at most the current reserve.
+4. Every origin-concerned entity is concerned at stageCur, with its floor.
+5. The next refinement is not SealingConstraint.
+6. The next concern handoff is not ConcernSealing.
+7. The next stage's Entity listing is strictly longer than the current stage's.
+It does NOT say that any new entity is concerned. The next stage, handoff and refinement are supplied by the witness.
+
+The towerStep theorem holds at canonicalConcernWitness, the prestated tower's step from level 1 to level 2.
+
+Docstring of ScaleConcern: two conjuncts on the witness (the core predicate on w.coreWitness, and GenuineLoveFieldLaw w.loveParams) plus two closed facts at the fixed W3 stages (the w3HarmMacroStage kernel at (w3BlockT, (5, 3)), and ¬ConcernSealing w3MacroToNextHandoff.pullback).
+
+References to move:
+- Core.lean :61, :62, :1918 header, :1945-1948, :1979, :2010, :2012, :2019, :2025, :2027, :2032, :2038, :2045, :2050, :2055, :2057.
+- PeriodicTable.lean :720, :736, :737, :885, :886, :1156, :1157, :1165, :1167, :1211, :1222, :1223, :1227, :1228, :1229.
+- ScaleConcern.lean :2337-2402.
+- record concern-emergence-and-open-ontology-phases.json :40, :201 (text), :396.
+- atlas/entries/premises.json:36764.
+- Leave the KJ claim text on the board.
+
+B2. L2 renames in ContinuousPhase.lean (replicator selection between two prestated types under a supplied payoff inequality):
+| Old | New |
+|---|---|
+| subcritical_wide_concern_vanishes (:345; hypothesis effectiveCoupling P * P.b < P.c) | assortOrbit_to_zero_of_coupling_lt |
+| supercritical_wide_concern_invades_and_persists (:423; hypothesis P.c < effectiveCoupling P * P.b) | assortOrbit_kernel_to_one_of_lt_coupling |
+| bistable_critical_mass_phase_transition (:646) | synergyOrbit_two_basins_at_tippingPoint |
+
+- Docstrings :35, :36, :43, :341, :419, :571, :575, :640, :857, :858, :945. They say: a two-type replicator step with prestated returns, geometric decay to 0 or convergence to 1 of the share, and two basins split at the fixed point tippingPoint S.
+- Module title (:17) becomes 'Replicator selection between two prestated types, discounting and minority-harm tubes (ConcernEmergence.ContinuousPhase)'. Keep the AI-written line.
+- PeriodicTable.lean:860.
+- test_concern_emergence_tampers.py:762 (tamper source call).
+- record concern-emergence-and-open-ontology-phases.json :69, :70, :72, :263, :433, :434, :436.
+- atlas/entries/dynamics.json:49006 and premises.json:36758.
+- concern-emergence/README.md :15, :61, :62.
+
+B3. DELETE ConcernEmergence.endogenous_concern_widening_phase_transition (Core.lean:951-1053, with its docstring). Its proof is a tuple of eight upstream theorem applications on separate specs, and no Lean declaration calls it.
+- Remove the Core.lean:44-47 module-list item and the :949 Part 3 header line, if the Part keeps no other content. The greedy and downstream theorems after :1053 stay, so check before you remove it.
+- KEEP the imports Core.lean:3-4. EndogenousOrder is used at Core.lean:1068 and DownstreamConcernAndMediatedReturn at Core.lean:1088-1095.
+- check_concern_emergence.py:207-210: delete the two EXPECTED_RULE9_OWNERS entries. The count is derived from the dictionary.
+- test_concern_emergence_tampers.py:1074-1075: delete the two join entries.
+- record :33 laws[1].declarations[0] and :389 references[3].declarations[10]: drop them. Reword laws[1].en to drop 'cross-regime widening'.
+- README.md: drop the name at :13, :53, :86 and :111. In the :86 row, keep the module list.
+- PAPER-ATTACK.md:187: add a dated line '29 November 2026: removed; a conjunction of upstream theorems', and do not rewrite the old text.
+
+== C. LoveFieldBridges (PKG/generative-viability/GenerativeViability/LoveFieldBridges.lean) ==
+
+C1. Rename l2_stochastic_care_field_capacity_iff (:54) to three_class_mean_increment_identity_and_threshold.
+- Optionally rename the let binder netSurplus to meanIncrement. This is alpha-equivalent; if you do it, change only that.
+- New docstring: real-number identity and threshold for (1 - pVuln - pPred) * sAct - (pVuln * dVuln + pPred * dPred). The five conjuncts are: the identity; nonneg iff; at pPred = 0 the threshold pVuln ≤ sAct/(sAct + dVuln); strict decrease when 0 < pPred; three numerals. It has no hypothesis and no formal link to careFieldGate.
+- Calls to move: :179, and concern-emergence PeriodicTable.lean:1567.
+- record non-possessive-generative-coupling-and-love-field.json :59 (text), :61, :137 (aliases[9]), :216.
+- record concern-emergence-and-open-ontology-phases.json:302 (text).
+- atlas dynamics.json:48781. DELETE the 'law ... takes lf-two-sided-care-cone-and-symmetric-field-gate' object for it at dynamics.json:48853-48857, and remove it from premises.json:36688. It takes no premise.
+- Hand pages: chapters/07-SIGNIFICANCE.md:1047, generative-viability/ONE-PAGE-GENERATIVE-CORE.md:69, concern-emergence/README.md:87.
+
+C2. DELETE l2_assimilation_coarse_defect_vs_plural_refinement (:81-108). It is a conjunction of ContinuousFEPBridge theorems and genuineLoveFieldLaw_inhabited. Its third conjunct compares refinedMicroKernel with itself. It has no Lean caller.
+- Record :59 text: cite refined_macro_kernel_certifies_viability, variational_burden_freeEnergy_and_cone_iff and two_world_exteroceptive_wall, recorded in generative-viability-core. Drop :62 and :217.
+- Drop it from atlas dynamics.json:48782.
+- chapters/07-SIGNIFICANCE.md:1047.
+
+C3. DELETE l3_intrusive_definition_disturbs_other_vs_commuting_care (:110-143). Its statement is binder for binder conjuncts 1-2 of CognitiveBridges.l3_introspection_disturbance_vs_commuting_widening.
+- Rewrite the caller at :185 as:
+  `have hL3 := (incompatible_probe_raises_l3_burden A_probe (fun b => b) [plusState] (fun _ _ => 0) [plusState] (.head _) 1).2.2.2.2.2 (by decide)`
+  The sixth conjunct is the same ExtLt that `.1.2.2` selected.
+- Rewrite the caller at concern-emergence/ConcernEmergence/QuantumConcern.lean:946-948 like this:
+  - Replace `have hLove := ...` with `have hWid := GenerativeViability.operational_widening_qubit_witness`.
+  - In the refine at :955, replace `hLove` with `⟨hWid.1, hWid.2.1, hWid.2.2.1⟩`, placed in that slot.
+  - Update the docstrings :65, :866 and :919 to name operational_widening_qubit_witness.
+  - The import :10 stays, because LoveFieldBridges is still used elsewhere in that file. If grep shows it is not, leave it anyway.
+- Module title :7 drops 'Non-Commutative Intrusive Definition'. Fix the docstrings :15, :27-43 to match what remains. Keep line :9 (AI-written).
+- Record :59 text names incompatible_probe_raises_l3_burden and operational_widening_qubit_witness (generative-viability-core). Drop :63 and :218.
+- atlas dynamics.json:48783: drop it.
+- chapters/07-SIGNIFICANCE.md:1047.
+- Afterwards, the love-field record laws[6].declarations and references[1].declarations are [three_class_mean_increment_identity_and_threshold, love_field_cross_layer_periodic_table], and atlas dynamics.json:48781-48784 lists the same two.
+
+== D. Core spine (PKG/becoming/Becoming/AlignmentSpine.lean) ==
+
+Rename Becoming.AlignmentSpine.ComposedSpine.master_spine_multiscale_transfer (:1217) to prodProcess_kernel_reserveSafe_transformsViably_of_laxSim. The binders and body are unchanged (Init-only, empty axioms).
+
+Docstring at :1213-1216 drops 'Theorem 1.8' and says:
+- for the decoupled synchronous product of two lax simulations only;
+- the Kernel conjunct is lax_kernel_of_certificate applied to compose_laxSim_max;
+- ReserveSafe comes from Viability.Kernel.run along the given run;
+- TransformsViably is assembled from that ReserveSafe and the SUPPLIED macro_persist and micro_turnover.
+
+Also update the module docstring :32.
+
+Record master-alignment-spine-and-sharpness.json :16 (laws[0].en, which must keep saying TransformsViably comes from the supplied hypotheses), :35, :95 (text), :139 (aliases[2]), :239. Do NOT edit :295.
+
+atlas dynamics.json:42928.
+
+== E. Tsirelson wording, docstrings and hand texts ==
+
+What is proved: bell_chsh_eq_two_sqrt_two (CHSH value 2√2 > 2 at bellPhiPlus with the standard CHSH observables), lhv_chsh_le_two, separable_chsh_le_two, and in OperationalSpace only OperationalSpace.chsh_le_four (Classicality.lean:557, |CHSH| ≤ 4 for every BipartiteComposite). No quantum upper bound 2√2 is proved anywhere.
+
+- operational-space/OperationalSpace/Models/QuantumL3.lean:799-802: 'bellPhiPlus reaches the CHSH value 2√2 > 2 with the standard CHSH observables; every model is bounded by 4 (OperationalSpace.chsh_le_four); the quantum upper bound 2√2 is not proved'.
+- operational-space/OperationalSpace/PeriodicTable.lean:168-170: 'a CHSH value 2√2 > 2 at one Bell state'.
+- quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean:
+  - :25 becomes 'CHSH value (Tr(bellPhiPlus.mat * bellChshOp)).re = 2√2 > 2 at one Bell state with the standard CHSH observables'.
+  - :660, :663, :666, :670 become 'Standard CHSH observable ...'.
+  - :674 becomes 'CHSH operator of the standard observables'.
+  - :756 header becomes 'CHSH value 2√2 at one Bell state'.
+  - Cite only this package's theorems; do NOT cite chsh_le_four here, because this package does not import it. Say the 2√2 upper bound is not proved.
+- wisdom-ir.json:510 l3_en: 'breaks on the two-qubit entangled state bellPhiPlus, which reaches the CHSH value 2*sqrt(2) with the standard observables (universal algebraic ceiling <= 4; the quantum upper bound is not proved)'. :511 l3_zh in the same sense, without 'Tsirelson 界'.
+- quantum-operator-layer/PAPER-ATTACK.md:213: name the existing theorems `lhv_chsh_le_two`, `separable_chsh_le_two` and `bell_chsh_eq_two_sqrt_two`. The current names do not exist.
+- Leave check_quantum_operator_layer.py:97 and tamper id T19 unchanged, and report them as left.
+
+== F. Records and owed runs ==
+
+F1. Records whose declaration lists change get a history entry dated 29 November 2026 and a refreshed reviewed_at_utc. Follow _process/RESULT-WORKFLOW.md 'Update and verify', and do not edit earlier notes. The three records are:
+- concern-emergence-and-open-ontology-phases,
+- non-possessive-generative-coupling-and-love-field,
+- master-alignment-spine-and-sharpness.
+
+F2. Hand-written count texts go stale. The run step fills them from the refreshed receipts; do not type predicted figures as facts. The locations are:
+- concern-emergence/README.md:34 and :41;
+- concern-emergence/PAPER-ATTACK.md:4-5, :40, :99, :119;
+- concern-emergence record :251 validation_scope;
+- PKG/lean-architecture.json:163, for ConcernEmergence and GenerativeViability;
+- love-field record :70 and :118 ('4 theorems in LoveFieldBridges' becomes 2).
+Expected figures:
+- Core 31/84; ConcernEmergence total 178/389, 71 L1, 34 joins;
+- LoveFieldBridges 2 theorems;
+- GenerativeViability 329/637.
+Leave history notes unchanged.
+
+F3. Owed runs (later step, not the implementer):
+- one core run (AlignmentSpine);
+- proof_uses.py;
+- receipts for ConstructiveSynthesis, ConcernEmergence, GenerativeViability, OperationalSpace and QuantumOperatorLayer;
+- research.py check --changed-since HEAD, then the render.
+wisdom-ir.json lands together with the constructive-synthesis receipt and the render.
+
+F4. Re-points that follow (repoint.py, no history note):
+- constructive-synthesis receipt: control-kernel-and-policy-certificate, expected-dissipation-and-the-sublevel-exit-bound;
+- operational-space receipt: data-processing-as-dissipation, universal-process-kernel-and-periodic-table;
+- quantum-operator-layer receipt and BellBlindness/PAPER-ATTACK hashes: evaluative-independence-universal, quantum-operator-layer-three-layer-architecture;
+- generative-viability receipt: generative-viability-core (also its ONE-PAGE-GENERATIVE-CORE.md hash), material-cognitive-flow-and-metacognition;
+- AlignmentSpine.lean hash: a-selection-read-from-its-share-closed-over-its-reserve;
+- the 42 records that bind chapters/07-SIGNIFICANCE.md by sha256;
+- the 561 records bound to becoming-verification.json, after the core run.
+
+DEFERRED, NOT DONE (name in the report): these are conjunctions or phase words of the same kind and form a separate item.
+- open_careFieldGate_coalition_phase_transition (a tuple over four specs; rule-9 pin check_concern_emergence.py:226);
+- greedy_multi_entity_concern_barrier;
+- hard_one_way_downstream_not_entails_wall;
+- assortment_phase_flip_witness;
+- bistable_hysteresis_irreversibility;
+- CoupledThreeLayerCoreLaw;
+- ConcernPhaseRegimeBundleLaw;
+- GenuineLoveFieldLaw;
+- constructive_synthesis_master_theorem;
+- l3_introspection_disturbance_vs_commuting_widening.
+
+MUST NOT CHANGE:
+- any statement or body of a renamed declaration;
+- row RA's laws;
+- the 'AI-written' lines;
+- history notes;
+- generated pages.

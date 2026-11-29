@@ -211,17 +211,17 @@
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/DELEGATED-CHOICES.md",
       "role": "integration",
-      "sha256": "aef030e5dfe445fb1333e2fc1cd733bb336daf51a604b085bde3fcd5eb8c8bcd"
+      "sha256": "f88d3a33d8f62ec91eb668c0e3c02993abb6b592fe9afe1dffa0db0380c8ec47"
     },
     {
       "path": "theories/becoming/history/THE-STEP-OF-INVARIANCE.md",
       "role": "statement",
-      "sha256": "827d0c993ccd463fd612efb6d7677387bcb55dd90453eaeba30d08b26e8d01ee"
+      "sha256": "8fafc90c90b97d7bc6d50f0c4ef0f6a3c1ce405217b92fef64ddf1207e55662e"
     },
     {
       "path": "theories/becoming/history/THE-THEORY-OF-BECOMING.md",
       "role": "statement",
-      "sha256": "5e29ac4cf22beff519730f1a112425dd45dd231eb65308f5c103e1f13af7773e"
+      "sha256": "0f0af9391df4c30ece1f642d21665f06f7128b83663fa60632e58477e6d20878"
     },
     {
       "path": "sources/15-codex-theory-conversations/2026-10-23-one-system.md",
@@ -231,7 +231,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

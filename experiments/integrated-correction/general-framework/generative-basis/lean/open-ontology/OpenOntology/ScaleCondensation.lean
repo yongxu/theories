@@ -6,7 +6,7 @@ import Becoming.Refinement
 /-!
 # Endogenous Scale Condensation & Downward Emergence (`OpenOntology.ScaleCondensation`)
 
-AI-written (Deep-Water Track A `#23 OpenOntology`, 28 November 2026). Pure `0`-authored-axiom `L1`
+Deep-Water Track A `#23 OpenOntology`, 28 November 2026. Pure `0`-authored-axiom `L1`
 module compiled without Mathlib (`0` authored axioms across every authored declaration —
 compiler-generated `*.injEq` helpers on `propext` are audited separately and unused by authored
 declarations — `0` `Classical.choice`, `0` `Quot.sound`, `0` `funext`, `0` `sorry`, `0` `admit`,

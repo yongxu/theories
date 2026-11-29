@@ -1,6 +1,7 @@
+{"name": "Becoming.Iteration.iter_iff_gfp", "uses": ["Becoming.Iteration.iter_largest"]}
 {"name": "Becoming.closure_iff_reach_within", "uses": ["Becoming.closure_of_reach", "Becoming.reach_within_pred_length"]}
 {"name": "Becoming.closure_of_reach", "uses": ["Becoming.«所闭之传递»", "Becoming.«所闭之自反»", "Becoming.«缘在所闭»"]}
-{"name": "Becoming.held_iff_iter", "uses": ["Becoming.Iteration.iter_largest", "Becoming.region_mono", "Becoming.«所闭之承最大»"]}
+{"name": "Becoming.held_iff_iter", "uses": ["Becoming.Iteration.iter_iff_gfp", "Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure", "Becoming.region_mono"]}
 {"name": "Becoming.held_iff_iter_pred_length", "uses": ["Becoming.Iteration.iter_persists_from_all", "Becoming.Iteration.iter_pred", "Becoming.held_iff_iter", "Becoming.region_first", "Becoming.region_mono"]}
 {"name": "Becoming.reach_commutes", "uses": []}
 {"name": "Becoming.reach_mono", "uses": []}

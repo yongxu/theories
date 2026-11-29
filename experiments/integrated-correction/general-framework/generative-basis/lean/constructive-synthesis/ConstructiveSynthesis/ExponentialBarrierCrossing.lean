@@ -6,56 +6,59 @@ import OperationalSpace.DonskerVaradhan
 import ConstructiveSynthesis.VilleSupermartingale
 
 /-!
-# Discrete-Time Exponential Barrier Exit & Metastability (`ConstructiveSynthesis.Metastability`)
+# Exponential Bound on Barrier Crossing (`ConstructiveSynthesis.BarrierCrossing`)
 
-AI-written (Wave 3B Pillar 5c, 28 November 2026).
+Wave 3B Pillar 5c, 28 November 2026.
 
-Unifies `ConstructiveSynthesis.Ville` (anytime-valid finite-tree Ville maximal inequalities)
+Combines `ConstructiveSynthesis.Ville` (anytime-valid finite-tree Ville maximal inequalities)
 and `OperationalSpace.DonskerVaradhan` (risk-sensitive certainty equivalent and variational
-KL duality) into discrete-time Kramers / Freidlin–Wentzell exponential barrier exit bounds:
+KL duality) into an exponential-supermartingale (Cramér–Lundberg-type) bound on the
+probability that a storage process crosses a barrier. No exit-time asymptotics are proved.
 
-1. **Exponential Barrier Exit Bound (`kramers_exponential_barrier_exit`):**
+1. **Exponential bound on crossing (`crossing_le_exp`):**
    Given a finite observation tree `K`, real-valued storage process `V : List Obs → ℝ`,
-   inverse temperature `β > 0`, and barrier `U : ℝ`, if at every live history `h`
+   `β > 0`, and barrier `U : ℝ`, if at every live history `h`
    (`¬ Ville.crossed V U h`) the one-step exponential moment satisfies
-   `∑ o : Obs, (K h).w o * Real.exp (β * (V (o :: h) - V h)) ≤ 1`, then for EVERY horizon
-   `T : ℕ`,
+   `∑ o : Obs, (K h).w o * Real.exp (β * (V (o :: h) - V h)) ≤ 1`
+   (`ExpSupermartingaleBarrier K V U β`), then for EVERY horizon `T : ℕ`,
    `Ville.treeProb K (Ville.crossed V U) [] T ≤ Real.exp (-β * (U - V []))`.
-2. **Donsker–Varadhan Premise Verification (`exp_barrier_from_donsker_varadhan`,
-   `kramers_exit_from_donsker_varadhan`, `kramers_exit_from_dv_variational`):**
-   Proves that nonpositive risk-sensitive increment value
+2. **Donsker–Varadhan form of the premise (`exp_barrier_from_donsker_varadhan`,
+   `crossing_le_exp_of_riskSensitiveValue`, `crossing_le_exp_of_dvObjective`):**
+   Nonpositive risk-sensitive increment value
    `OperationalSpace.DonskerVaradhan.riskSensitiveValue Finset.univ (K h).w (fun o => V (o :: h) - V h) β ≤ 0`
-   (equivalently, under full-support kernels, the variational bound
-   `E_q[V(o :: h) - V(h)] ≤ (1 / β) * D_KL(q ‖ K h)` across the simplex) directly implies
-   `ExpSupermartingaleBarrier` and hence the exponential barrier exit bound.
-3. **Additive-Slack Finite-Horizon Kramers Bound (`treeExp_stopped_unnormExp_le`,
-   `kramers_additive_slack_exit_bound`):**
+   at every live history (or, under full-support kernels, the variational bound
+   `E_q[V(o :: h) - V(h)] ≤ (1 / β) * D_KL(q ‖ K h)` for every simplex law `q`) implies
+   `ExpSupermartingaleBarrier` and hence the exponential bound on crossing.
+3. **Additive-slack finite-horizon bound (`treeExp_stopped_unnormExp_le`,
+   `crossing_le_of_additive_slack`):**
    When unnormalized exponential storage satisfies bounded one-step leakage
    `∑ o, (K h).w o * Real.exp (β * V (o :: h)) ≤ Real.exp (β * V h) + ε` (`0 ≤ ε`) at every
    live history `h`, proves
    `Ville.treeExp K (Ville.stoppedWealth (unnormExp V β) (Real.exp (β * U))) [] T ≤ Real.exp (β * V []) + (T : ℝ) * ε`
-   and derives the exact finite-horizon metastable exit bound
+   and derives the finite-horizon crossing bound with the added factor
+   `(1 + T * ε * exp (-β * V []))`:
    `Ville.treeProb K (Ville.crossed V U) [] T ≤ (1 + (T : ℝ) * ε * Real.exp (-β * V [])) * Real.exp (-β * (U - V []))`.
-4. **Concrete Biased-Walk Kramers / Cramér Witness (`biasedWalk_kramers_exit_bound`):**
-   Constructs a biased random walk against drift (`0 < p < 1 / 2`) with Cramér tilt
-   `β = Real.log ((1 - p) / p) > 0`, verifying exact zero risk-sensitive value and yielding
-   the explicit exponential exit bound `(p / (1 - p)) ^ k` across all horizons `T : ℕ`.
+4. **A ±1 walk instance (`biasedWalk_crossing_le_ratio_pow`):**
+   A ±1 walk with up-probability `0 < p < 1 / 2`, which drifts away from the barrier, with
+   the Cramér tilt `β = Real.log ((1 - p) / p) > 0`; its risk-sensitive increment value is
+   exactly zero, giving the bound `(p / (1 - p)) ^ k` on reaching level `k` within every
+   horizon `T : ℕ`.
 
 All declarations are named and non-private, use no `lemma`, `class`, `opaque`, `sorry`,
 `admit`, `axiom`, `unsafe`, or `native_decide`, contain zero forbidden market words, and
 depend only on Lean's standard axioms via Mathlib.
 -/
 
-namespace ConstructiveSynthesis.Metastability
+namespace ConstructiveSynthesis.BarrierCrossing
 
 open scoped BigOperators
 open Classical
 
-/-! ## 1. Exponential Barrier Premise & Kramers Exit Bound -/
+/-! ## 1. Exponential Barrier Premise & Bound on Crossing -/
 
 /-- Live-history exponential supermartingale barrier condition: at every live (un-crossed)
 prefix `h` (including transitions that jump over barrier `U`), the one-step conditional
-exponential moment of the storage increment `V (o :: h) - V h` at inverse temperature `β`
+exponential moment of the storage increment `V (o :: h) - V h` at exponential rate `β`
 is at most `1`. -/
 def ExpSupermartingaleBarrier {Obs : Type*} [Fintype Obs]
     (K : List Obs → ObservationalFidelity.FinDist Obs)
@@ -129,11 +132,11 @@ theorem stopped_expWealth_supermartingale_step {Obs : Type*} [Fintype Obs]
       expWealth_live_step_le K V hbar (mt (crossed_expWealth_iff V hβ h').mpr hnc))
     h
 
-/-- **Flagship Exponential Barrier Exit Bound (`kramers_exponential_barrier_exit`):**
-Under `ExpSupermartingaleBarrier K V U β` with inverse temperature `β > 0`, the probability
-that storage `V` ever reaches or exceeds barrier `U` within any horizon `T : ℕ` is bounded
-above by `Real.exp (-β * (U - V []))`. -/
-theorem kramers_exponential_barrier_exit {Obs : Type*} [Fintype Obs]
+/-- **Exponential bound on crossing (`crossing_le_exp`):**
+Under `ExpSupermartingaleBarrier K V U β` with `0 < β`, the probability that storage `V`
+reaches or exceeds barrier `U` within any horizon `T : ℕ` is at most
+`Real.exp (-β * (U - V []))`. -/
+theorem crossing_le_exp {Obs : Type*} [Fintype Obs]
     (K : List Obs → ObservationalFidelity.FinDist Obs)
     (V : List Obs → ℝ) {U β : ℝ} (hβ : 0 < β)
     (hbar : ExpSupermartingaleBarrier K V U β) (T : ℕ) :
@@ -160,8 +163,8 @@ theorem kramers_exponential_barrier_exit {Obs : Type*} [Fintype Obs]
     T
 
 /-- Whenever the barrier lies strictly above initial storage (`V [] < U`) and `0 < β`,
-the Kramers exponential exit bound is strictly less than `1`. -/
-theorem kramers_barrier_strict_lt_one {Obs : Type*}
+the exponential bound `Real.exp (-β * (U - V []))` is strictly less than `1`. -/
+theorem exp_bound_lt_one {Obs : Type*}
     (V : List Obs → ℝ) {U β : ℝ} (hβ : 0 < β) (hU : V [] < U) :
     Real.exp (-β * (U - V [])) < 1 := by
   have hneg : -β * (U - V []) < 0 := by
@@ -226,8 +229,10 @@ theorem exp_barrier_from_donsker_varadhan {Obs : Type*} [Fintype Obs]
     (riskSensitiveValue_nonpos_iff_exp_moment_le_one (K h)
       (fun o => V (o :: h) - V h) hβ).mp (hdv h hlive)
 
-/-- Combined Donsker–Varadhan + Ville exponential barrier exit theorem. -/
-theorem kramers_exit_from_donsker_varadhan {Obs : Type*} [Fintype Obs]
+/-- Nonpositive risk-sensitive increment value at every live history (with `0 < β`) gives the
+exponential bound on crossing `Real.exp (-β * (U - V []))` within every horizon `T`, by
+`exp_barrier_from_donsker_varadhan` and `crossing_le_exp`. -/
+theorem crossing_le_exp_of_riskSensitiveValue {Obs : Type*} [Fintype Obs]
     (K : List Obs → ObservationalFidelity.FinDist Obs)
     (V : List Obs → ℝ) {U β : ℝ} (hβ : 0 < β)
     (hdv : ∀ h, ¬ Ville.crossed V U h →
@@ -235,15 +240,15 @@ theorem kramers_exit_from_donsker_varadhan {Obs : Type*} [Fintype Obs]
         Finset.univ (fun o => (K h).w o) (fun o => V (o :: h) - V h) β ≤ 0)
     (T : ℕ) :
     Ville.treeProb K (Ville.crossed V U) [] T ≤ Real.exp (-β * (U - V [])) :=
-  kramers_exponential_barrier_exit K V hβ
+  crossing_le_exp K V hβ
     (exp_barrier_from_donsker_varadhan K V hβ hdv) T
 
-/-- **Variational Donsker–Varadhan Kramers Exit Law:**
+/-- **Variational Donsker–Varadhan form of the premise:**
 If at every live full-support history `h`, every alternative simplex law `q` satisfies
 `E_q[V(o :: h) - V(h)] ≤ (1 / β) * D_KL(q ‖ K h)` (equivalently `dvObjective ≤ 0`), then
 `OperationalSpace.DonskerVaradhan.dvObjective_tiltedLaw` certifies `riskSensitiveValue ≤ 0`,
-yielding the anytime exponential exit bound `≤ Real.exp (-β * (U - V []))`. -/
-theorem kramers_exit_from_dv_variational {Obs : Type*} [Fintype Obs]
+giving the bound `Real.exp (-β * (U - V []))` on crossing within every horizon `T`. -/
+theorem crossing_le_exp_of_dvObjective {Obs : Type*} [Fintype Obs]
     (K : List Obs → ObservationalFidelity.FinDist Obs)
     (V : List Obs → ℝ) {U β : ℝ} (hβ : 0 < β)
     (hfull : ∀ h, ¬ Ville.crossed V U h →
@@ -254,7 +259,7 @@ theorem kramers_exit_from_dv_variational {Obs : Type*} [Fintype Obs]
           Finset.univ (fun o => (K h).w o) (fun o => V (o :: h) - V h) β q ≤ 0)
     (T : ℕ) :
     Ville.treeProb K (Ville.crossed V U) [] T ≤ Real.exp (-β * (U - V [])) := by
-  refine kramers_exit_from_donsker_varadhan K V hβ (fun h hlive => ?_) T
+  refine crossing_le_exp_of_riskSensitiveValue K V hβ (fun h hlive => ?_) T
   have hπ := hfull h hlive
   have hEq := OperationalSpace.DonskerVaradhan.dvObjective_tiltedLaw
     Finset.univ (fun o => (K h).w o) (fun o => V (o :: h) - V h) hπ hβ
@@ -263,7 +268,7 @@ theorem kramers_exit_from_dv_variational {Obs : Type*} [Fintype Obs]
   rw [← hEq]
   exact hvar h hlive _ hTilt
 
-/-! ## 3. Additive-Slack Finite-Horizon Kramers Bound -/
+/-! ## 3. Additive-Slack Finite-Horizon Bound on Crossing -/
 
 /-- Unnormalized exponential storage `exp (β * V h)`. -/
 noncomputable def unnormExp {Obs : Type*} (V : List Obs → ℝ) (β : ℝ) (h : List Obs) : ℝ :=
@@ -368,11 +373,11 @@ theorem treeExp_stopped_unnormExp_le {Obs : Type*} [Fintype Obs]
     (Ville.stoppedWealth (unnormExp V β) (Real.exp (β * U))) ε
     (stopped_unnormExp_additive_slack_step K V hβ hε hslack) [] T
 
-/-- **Additive-Slack Finite-Horizon Kramers Exit Bound (`kramers_additive_slack_exit_bound`):**
+/-- **Additive-slack finite-horizon bound on crossing (`crossing_le_of_additive_slack`):**
 Under live-history additive leakage `ExpAdditiveSlackBarrier K V U β ε` (`0 < β`, `0 ≤ ε`),
-the exit probability within horizon `T : ℕ` satisfies
+the probability of crossing within horizon `T : ℕ` satisfies
 `treeProb K (crossed V U) [] T ≤ (1 + T * ε * exp (-β * V [])) * exp (-β * (U - V []))`. -/
-theorem kramers_additive_slack_exit_bound {Obs : Type*} [Fintype Obs]
+theorem crossing_le_of_additive_slack {Obs : Type*} [Fintype Obs]
     (K : List Obs → ObservationalFidelity.FinDist Obs)
     (V : List Obs → ℝ) {U β ε : ℝ} (hβ : 0 < β) (hε : 0 ≤ ε)
     (hslack : ExpAdditiveSlackBarrier K V U β ε) (T : ℕ) :
@@ -424,7 +429,7 @@ theorem kramers_additive_slack_exit_bound {Obs : Type*} [Fintype Obs]
   rw [← halg]
   exact hdiv
 
-/-! ## 4. Concrete Biased Random-Walk Kramers / Cramér Witness -/
+/-! ## 4. A ±1 Walk Instance with the Cramér Tilt -/
 
 /-- One-dimensional discrete storage process stepping `+1` on `true` and `-1` on `false`,
 starting at `0`. -/
@@ -439,7 +444,8 @@ theorem biasedWalkStorage_true (h : List Bool) :
 theorem biasedWalkStorage_false (h : List Bool) :
     biasedWalkStorage (false :: h) = biasedWalkStorage h - 1 := rfl
 
-/-- Under restoring drift `0 < p < 1 / 2`, the Cramér tilt `β = log ((1 - p) / p) > 0`
+/-- For the ±1 walk with up-probability `0 < p < 1 / 2`, which drifts away from the barrier,
+the Cramér tilt `β = log ((1 - p) / p) > 0`
 gives exact zero Donsker–Varadhan risk-sensitive value at every history. -/
 theorem biasedWalk_riskSensitiveValue_eq_zero {p : ℝ} (hp0 : 0 < p) (hpHalf : p < 1 / 2)
     (h : List Bool) :
@@ -470,11 +476,12 @@ theorem biasedWalk_riskSensitiveValue_eq_zero {p : ℝ} (hp0 : 0 < p) (hpHalf : 
   unfold OperationalSpace.DonskerVaradhan.riskSensitiveValue
   rw [hpart, Real.log_one, mul_zero]
 
-/-- **Concrete Kramers / Cramér Barrier Exit Witness:**
-For a biased discrete random walk with uphill probability `0 < p < 1 / 2` and any integer
-barrier `k : ℕ`, the probability of ever reaching level `k` within ANY horizon `T : ℕ` is
-bounded above by `(p / (1 - p)) ^ k`. -/
-theorem biasedWalk_kramers_exit_bound {p : ℝ} (hp0 : 0 < p) (hpHalf : p < 1 / 2)
+/-- **A ±1 walk instance:**
+For the ±1 walk with up-probability `0 < p < 1 / 2` (drifting away from the barrier) and any
+level `k : ℕ`, the probability of reaching level `k` within ANY horizon `T : ℕ` is at most
+`(p / (1 - p)) ^ k`, by `crossing_le_exp_of_riskSensitiveValue` at the Cramér tilt
+`β = Real.log ((1 - p) / p)`. -/
+theorem biasedWalk_crossing_le_ratio_pow {p : ℝ} (hp0 : 0 < p) (hpHalf : p < 1 / 2)
     (k T : ℕ) :
     let K : List Bool → ObservationalFidelity.FinDist Bool :=
       fun _ => Ville.bernoulliDist p hp0.le (by linarith)
@@ -484,7 +491,7 @@ theorem biasedWalk_kramers_exit_bound {p : ℝ} (hp0 : 0 < p) (hpHalf : p < 1 / 
   have h1mp : 0 < 1 - p := by linarith
   have hratio_gt_one : 1 < (1 - p) / p := (one_lt_div hp0).mpr (by linarith)
   have hβ : 0 < Real.log ((1 - p) / p) := Real.log_pos hratio_gt_one
-  have hexit := kramers_exit_from_donsker_varadhan
+  have hexit := crossing_le_exp_of_riskSensitiveValue
     (fun _ => Ville.bernoulliDist p hp0.le (by linarith))
     biasedWalkStorage (U := (k : ℝ)) hβ
     (fun h _ => le_of_eq (biasedWalk_riskSensitiveValue_eq_zero hp0 hpHalf h))
@@ -506,4 +513,4 @@ theorem biasedWalk_kramers_exit_bound {p : ℝ} (hp0 : 0 < p) (hpHalf : p < 1 / 
   rw [← hrhs]
   exact hexit
 
-end ConstructiveSynthesis.Metastability
+end ConstructiveSynthesis.BarrierCrossing

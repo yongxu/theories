@@ -1,5 +1,6 @@
 import Becoming.Readout
 import Becoming.LearnableRuns
+import Becoming.Kernel.Modal
 
 /-!
 # Partial readout: reading a feature through a map on a domain, or staying silent
@@ -82,8 +83,8 @@ theorem ExactWithin.sound {D : S → Prop} {π : S → K} {f : S → V} {answer 
 /-- **An exact reading needs the feature lumped by the map.** -/
 theorem ExactWithin.lumped {D : S → Prop} {π : S → K} {f : S → V} {answer : K → Option V}
     (exact : ExactWithin D π f answer) : LumpedWithin D π f :=
-  fun s s' inD inD' same =>
-    Option.some.inj ((exact s inD).symm.trans ((congrArg answer same).trans (exact s' inD')))
+  Kernel.Modal.judge_alike_on (reads := fun o a => o = some a) (same := Eq)
+    (fun _ _ _ h h' => Option.some.inj (h.symm.trans h')) exact
 
 /-- On the whole domain, a reading that never stays silent is exact exactly where it decodes. -/
 theorem exactWithin_univ_iff {π : S → K} {f : S → V} {g : K → V} :
@@ -112,14 +113,17 @@ def throughSection (pick : K → Option S) (f : S → V) (k : K) : Option V :=
 theorem ExactWithin.ofSection {D : S → Prop} {π : S → K} {f : S → V} {pick : K → Option S}
     (sec : SectionWithin D π pick) (lumped : LumpedWithin D π f) :
     ExactWithin D π f (throughSection pick f) :=
-  fun s inD =>
-    match sec.2 s inD with
-    | ⟨s', picked⟩ =>
-      have back := sec.1 (π s) s' picked
-      have value : throughSection pick f (π s) = some (f s') := by
-        unfold throughSection
-        rw [picked]
-      value.trans (congrArg some (lumped s' s back.1 inD back.2))
+  Kernel.Modal.realized_judge_exact (reads := fun o a => o = some a) (same := Eq)
+    (fun _ _ _ h e => h.trans (congrArg some e))
+    (fun s inD =>
+      match sec.2 s inD with
+      | ⟨s', picked⟩ =>
+        have back := sec.1 (π s) s' picked
+        have value : throughSection pick f (π s) = some (f s') := by
+          unfold throughSection
+          rw [picked]
+        ⟨s', back.1, back.2, value⟩)
+    lumped
 
 /-- **With a section of the map over the domain, some exact reading exists exactly where the
 feature is lumped within it.** -/

@@ -7,7 +7,7 @@ import GenerativeViability.Core
 /-!
 # Non-Possessive Generative Coupling & The Love Field (`GenerativeViability.LoveField`)
 
-AI-written (28 November 2026) on branch `feat/love-field-frontier-20261128`.
+28 November 2026 on branch `feat/love-field-frontier-20261128`.
 Zero Mathlib imports (`Init` + frozen `Becoming.*` + `GenerativeViability.Core` only),
 strictly zero axioms (`#print axioms` empty on every declaration), zero `sorry`/`admit`,
 and zero `MARKET_WORDS` in declaration names.

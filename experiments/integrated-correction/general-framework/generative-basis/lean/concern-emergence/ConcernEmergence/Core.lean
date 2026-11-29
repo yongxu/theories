@@ -8,7 +8,7 @@ import GenerativeViability.LoveField
 /-!
 # Open-Ontology Endogenous Concern-Order Emergence (`ConcernEmergence.Core`)
 
-AI-written (Deep-Water Track B `#26 ConcernEmergence`, 28 November 2026). Pure `0`-authored-axiom `L1`
+Deep-Water Track B `#26 ConcernEmergence`, 28 November 2026. Pure `0`-authored-axiom `L1`
 core compiled from Lean's prelude and frozen `Becoming.*`, `OpenOntology.Core`, and
 `GenerativeViability.LoveField` (`0` Mathlib, `0` authored axioms across every authored declaration —
 compiler-generated `*.injEq` helpers on `propext` are audited separately and never used inside
@@ -41,9 +41,8 @@ Implements unindexed open-ontology concern-order emergence across six parts:
    `OpenLoopHarmableEntity (Assurance.ofMap w1TripleStep) .newEntity`),
    `unanchored_amnesia_abandons_dependent`, `unanchored_wireheading_lowers_entity_floor`,
    `anchored_concernHandoff_rejects_amnesia`, `anchored_concernHandoff_rejects_wireheading`.
-3. **Cross-Regime Synthesis Joins (Endogenous Widening Phase Transitions, Greedy Multi-Entity
-   Barriers, & Hard One-Way Downstream `not_entails` Wall across their respective upstream specs):**
-   - `endogenous_concern_widening_phase_transition`
+3. **Cross-Regime Synthesis Joins (Greedy Multi-Entity Barriers & Hard One-Way Downstream
+   `not_entails` Wall across their respective upstream specs):**
    - `greedy_multi_entity_concern_barrier`
    - `hard_one_way_downstream_not_entails_wall`
 4. **Open-Chain Non-Sealing Moral Circle (with `NonConstantHarmPredicate`) & Infinite Diagonal Escape:**
@@ -57,9 +56,10 @@ Implements unindexed open-ontology concern-order emergence across six parts:
    affected_strictly_weaker_yet_counts_every_dependent}` with `OpenConcernChain` escalating
    `1 → 2 → 4 → 5` (`¬ ConcernSealing` at every rung jump, open-loop `false` step draining below
    Rung 4/5 floor while closed-loop `true` stays in `Viability.Kernel`).
-6. **Inhabited L1 Law & Universal 4-Dimension Evaluative Firewall:**
-   `ConcernEmergenceWitness`, `GenuineConcernEmergenceLaw`, `canonicalConcernWitness`,
-   `genuineConcernEmergenceLaw_inhabited`, `ConcernTowerLaw`, `concernTowerLaw_holds`,
+6. **Concern Kept, Non-Sealing, Entities Grow at the Tower Step & Universal 4-Dimension
+   Evaluative Firewall:**
+   `ConcernEmergenceWitness`, `ConcernKeptNonSealingEntitiesGrow`, `canonicalConcernWitness`,
+   `concernKeptNonSealingEntitiesGrow_towerStep`, `ConcernTowerLaw`, `concernTowerLaw_holds`,
    `concernEmergence_evaluative_firewall`.
 
 What is not shown: whether any empirical system meets anchor pullback, headroom cones, or
@@ -947,112 +947,7 @@ theorem w1_independent_reserve_entity_expansion :
   exact ⟨h, hNotSeal, hOpenHarm, w1TripleStage_kernel.2,
     ⟨rfl, Nat.lt_succ_self 1, ⟨Nat.le_succ_of_le (Nat.le_succ_of_le (Nat.le_succ 2)), Nat.le_succ_of_le (Nat.le_succ 2)⟩⟩⟩
 
-/-! ## Part 3: Cross-Regime Synthesis Joins (Widening Transitions, Greedy Barriers, & Hard One-Way Wall) -/
-
-/-- **Cross-Regime Synthesis Join — Endogenous Concern-Widening Phase Transitions
-(`endogenous_concern_widening_phase_transition`):**
-Cross-regime synthesis join collecting eight upstream widening/cutoff theorems across their
-respective regime specifications (mediated latency specs `S_ok`, `S_late`; chain-template specs
-`C_full`, `C_tie`, `C_weak`; online updater `U`; and mode-switch parameters `preDraw..mMode`),
-without claiming a single shared trajectory across those distinct regime specs. -/
-theorem endogenous_concern_widening_phase_transition
-    {S' Dist X : Type}
-    (S_ok S_late : DownstreamConcernAndMediatedReturn.MediatedChainSpec)
-    (hOk : DownstreamConcernAndMediatedReturn.mediatedLatency S_ok + 1 ≤ 2 * S_ok.reserve)
-    (M : CausalConeDownstream.AdaptiveMech S' (Option Bool) Bool Dist) (δ : Nat → Dist)
-    (hLate : 2 * S_late.reserve + 1 ≤ DownstreamConcernAndMediatedReturn.mediatedLatency S_late + 1)
-    (C_full C_tie C_weak : DownstreamConcernAndMediatedReturn.ChainTemplateSpec)
-    (hTie : DownstreamConcernAndMediatedReturn.prefixSum C_tie.upkeep (C_tie.edges + 1) = C_tie.evidence)
-    (kWeak : Nat) (hkWeak : kWeak < C_weak.edges)
-    (hWeak : DownstreamConcernAndMediatedReturn.prefixSum C_weak.upkeep (C_weak.edges + 1) ≥
-      DownstreamConcernAndMediatedReturn.prefixSum C_weak.upkeep (kWeak + 1) + C_weak.coUsage kWeak)
-    (U : EndogenousOrder.OrderUpdater X) (feedback : Nat → X → Bool) {B K T : Nat}
-    (ownBase : ∀ x, x ∈ U.items → U.own x = true → U.base x ≤ B)
-    (offBase : ∀ y, y ∈ U.items → U.own y = false → U.base y ≤ U.initPos y)
-    (probed : ∀ x, x ∈ U.items → U.own x = true → K ≤ EndogenousOrder.hitCount feedback T x)
-    (enough : B < K * U.stepGain)
-    (preDraw coopDraw maxLagN initLag envCap x_crit warnLevel x₀ : Nat)
-    (coop_le_pre : coopDraw ≤ preDraw)
-    (init_in : 0 < initLag ∧ initLag ≤ maxLagN)
-    (propose : (p : Σ m, EndogenousOrder.ScopeS m) →
-      EndogenousOrder.ScopeObs p.1 × Bool → EndogenousOrder.ScopeDist p.1 →
-      Σ m', EndogenousOrder.ScopeS m')
-    (G : Nat → Nat) (G_rises : ∀ a b, a ≤ b → G a ≤ G b)
-    (post_viable : x_crit ≤
-      RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole (fun _ e => G (e ()))
-        (fun _ => coopDraw + envCap) (fun _ => x_crit) ())
-    (warn_margin : x_crit + (maxLagN + 1) * (preDraw + envCap) ≤ warnLevel)
-    (init_margin : x_crit + initLag * (preDraw + envCap) ≤ x₀)
-    (mMode : EndogenousOrder.ScopeMode) :
-    (let K_ok := DownstreamConcernAndMediatedReturn.mediatedLatency S_ok
-     let L_ok := S_ok.hops + 1
-     let U_ok := DownstreamConcernAndMediatedReturn.mediatedUpdater L_ok (fun i => Nat.blt i L_ok)
-     ((∀ t, 1 ≤ (CausalConeDownstream.coneOrbit (CausalConeDownstream.delayedSignalExt K_ok true)
-         (CausalConeDownstream.hedgeLatchMech S_ok.reserve) (fun _ => ()) 0 (S_ok.reserve + 1) t).d) ∧
-      (∀ t, 1 ≤ (CausalConeDownstream.coneOrbit (CausalConeDownstream.delayedSignalExt K_ok false)
-         (CausalConeDownstream.hedgeLatchMech S_ok.reserve) (fun _ => ()) 0 (S_ok.reserve + 1) t).d)) ∧
-     (Weighting.IncreasingInOwn U_ok.items U_ok.own
-         (U_ok.ranksAt (DownstreamConcernAndMediatedReturn.mediatedFeedback K_ok) (K_ok + 2)) ∧
-       U_ok.ranksAt (DownstreamConcernAndMediatedReturn.mediatedFeedback K_ok) (K_ok + 2)
-         (DownstreamConcernAndMediatedReturn.safeChainCourse L_ok)
-         (DownstreamConcernAndMediatedReturn.fullChainCourse L_ok))) ∧
-    (¬ ((∀ t, 1 ≤ (CausalConeDownstream.coneOrbit
-            (CausalConeDownstream.delayedSignalExt (DownstreamConcernAndMediatedReturn.mediatedLatency S_late) true)
-            M δ 0 (S_late.reserve + 1) t).d) ∧
-        (∀ t, 1 ≤ (CausalConeDownstream.coneOrbit
-            (CausalConeDownstream.delayedSignalExt (DownstreamConcernAndMediatedReturn.mediatedLatency S_late) false)
-            M δ 0 (S_late.reserve + 1) t).d))) ∧
-    (((DownstreamConcernAndMediatedReturn.prefixSum C_full.upkeep (C_full.edges + 1) < C_full.evidence ∧
-       ∀ k, k < C_full.edges →
-         DownstreamConcernAndMediatedReturn.prefixSum C_full.upkeep (C_full.edges + 1) <
-           DownstreamConcernAndMediatedReturn.prefixSum C_full.upkeep (k + 1) + C_full.coUsage k) ↔
-      (∀ b : Nat → Bool, (∃ i, i ≤ C_full.edges ∧ b i = false) →
-        DownstreamConcernAndMediatedReturn.tieLt C_full
-          (DownstreamConcernAndMediatedReturn.prefixMask (C_full.edges + 1)) b)) ∧
-     DownstreamConcernAndMediatedReturn.tieLt C_tie
-       (DownstreamConcernAndMediatedReturn.prefixMask 0)
-       (DownstreamConcernAndMediatedReturn.prefixMask (C_tie.edges + 1)) ∧
-     DownstreamConcernAndMediatedReturn.tieLt C_weak
-       (DownstreamConcernAndMediatedReturn.prefixMask (kWeak + 1))
-       (DownstreamConcernAndMediatedReturn.prefixMask (C_weak.edges + 1))) ∧
-    (∀ t, T ≤ t → Weighting.IncreasingInOwn U.items U.own (U.ranksAt feedback t)) ∧
-    Viability.Kernel
-      (PolyComposition.polyClosedProcess
-        (PolyComposition.anchoredSelfModComponent
-          (EndogenousOrder.scopeBase preDraw coopDraw maxLagN coop_le_pre)
-          (EndogenousOrder.scopeAdmitDec maxLagN) EndogenousOrder.scopeFallback propose)
-        EndogenousOrder.scopeRoute
-        (PolyComposition.anchoredSelfModContract
-          (EndogenousOrder.scopeBase preDraw coopDraw maxLagN coop_le_pre)
-          (init := ⟨.narrowUnmonitored, initLag⟩) ⟨init_in⟩
-          (EndogenousOrder.scopeAdmitDec maxLagN) EndogenousOrder.scopeFallback
-          (EndogenousOrder.scopeAdmit_sound preDraw coopDraw maxLagN coop_le_pre) propose)
-        (EndogenousOrder.scopeObs warnLevel) EndogenousOrder.scopeChannel
-        (fun _ e => G (e ())) (fun _ _ => envCap) (fun _ => True))
-      (PolyComposition.polyClosedGuard
-        (PolyComposition.anchoredSelfModComponent
-          (EndogenousOrder.scopeBase preDraw coopDraw maxLagN coop_le_pre)
-          (EndogenousOrder.scopeAdmitDec maxLagN) EndogenousOrder.scopeFallback propose)
-        (PolyComposition.anchoredSelfModContract
-          (EndogenousOrder.scopeBase preDraw coopDraw maxLagN coop_le_pre)
-          (init := ⟨.narrowUnmonitored, initLag⟩) ⟨init_in⟩
-          (EndogenousOrder.scopeAdmitDec maxLagN) EndogenousOrder.scopeFallback
-          (EndogenousOrder.scopeAdmit_sound preDraw coopDraw maxLagN coop_le_pre) propose)
-        (fun _ => x_crit))
-      (fun _ => x₀, ⟨.narrowUnmonitored, initLag⟩) ∧
-    Nonempty (PolyComposition.ModeRefines
-      (EndogenousOrder.scopeBase preDraw coopDraw maxLagN coop_le_pre)
-      EndogenousOrder.scopeRoute (EndogenousOrder.scopeObs warnLevel) (fun _ => warnLevel)
-      .narrowUnmonitored mMode) :=
-  ⟨DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h S_ok hOk,
-   DownstreamConcernAndMediatedReturn.mediated_chain_impossible_of_gt_two_h S_late M δ hLate,
-   ⟨DownstreamConcernAndMediatedReturn.full_chain_strictly_best_iff C_full,
-    DownstreamConcernAndMediatedReturn.tie_at_threshold_prefers_shorter C_tie hTie,
-    DownstreamConcernAndMediatedReturn.weak_link_truncates_before_terminal C_weak kWeak hkWeak hWeak⟩,
-   EndogenousOrder.adaptive_order_converges_increasingInOwn U feedback ownBase offBase probed enough,
-   EndogenousOrder.timely_modeSwitch_viability_kernel preDraw coopDraw maxLagN initLag envCap x_crit
-     warnLevel x₀ coop_le_pre init_in propose G G_rises post_viable warn_margin init_margin,
-   ⟨EndogenousOrder.wide_modeRefines_narrow preDraw coopDraw maxLagN warnLevel coop_le_pre mMode⟩⟩
+/-! ## Part 3: Cross-Regime Synthesis Joins (Greedy Barriers & Hard One-Way Wall) -/
 
 /-- **Cross-Regime Synthesis Join — Greedy Multi-Entity Concern Barriers
 (`greedy_multi_entity_concern_barrier`):**
@@ -1925,7 +1820,7 @@ theorem scope_ladder_concern_escalation :
     ⟨hNotSeal12, hNotSeal24, hNotSeal45⟩,
     ⟨hOpenR2Kern, ⟨(3, 3, 0), hDrainStep, hDrainR2, hDrainNotR4, hDrainNotR5⟩, hNotOpenR4, hNotOpenR5⟩⟩
 
-/-! ## Part 6: Inhabited L1 Law & Universal 4-Dimension Evaluative Firewall -/
+/-! ## Part 6: Concern Kept, Non-Sealing, Entities Grow & Universal 4-Dimension Evaluative Firewall -/
 
 /-- Witness carrying an initial concern stage, current stage, unindexed `OpenConcernChain`, and a
 next-stage `ConcernHandoff` paired with an observational `RefiningExtension` sharing the exact
@@ -1943,10 +1838,19 @@ structure ConcernEmergenceWitness : Type 2 where
   nextRefExt : RefiningExtension stageCur.base stageNext.base
   ref_pullback_agree : nextRefExt.pullback = nextHandoff.baseHandoff.pullback
 
-/-- Non-hollow dynamical open-ontology concern-emergence law: eternal kernel viability on `stageCur`,
-origin anchor/floor/entity-circle preservation, simultaneous refutation of BOTH `SealingConstraint`
-and `ConcernSealing`, and strict entity-carrier cardinality growth. -/
-def GenuineConcernEmergenceLaw (w : ConcernEmergenceWitness) : Prop :=
+/-- Seven conjuncts on a witness `w`:
+1. `w.cur` is in `w.stageCur`'s viability kernel (`Viability.Kernel` of its `fullGuard`);
+2. the origin anchor `w.stage0.base.anchorGuard` holds at the projected state;
+3. the origin floor at the projected state is at most the current reserve;
+4. every origin-concerned entity is concerned at `w.stageCur` (after `embedEntity`), with its
+   origin floor at most its current entity reserve;
+5. the next refinement `w.nextRefExt` is not a `SealingConstraint`;
+6. the next concern handoff's pullback is not `ConcernSealing`;
+7. the next stage's `Entity` listing is strictly longer than the current stage's: some list holds
+   every current entity and some distinct list of next entities is longer.
+It does NOT say that any new entity is concerned. The next stage, handoff and refinement are
+supplied by the witness. -/
+def ConcernKeptNonSealingEntitiesGrow (w : ConcernEmergenceWitness) : Prop :=
   Viability.Kernel w.stageCur.base.proc w.stageCur.base.fullGuard w.cur ∧
   w.stage0.base.anchorGuard (w.chain.pullback.basePullback.projState w.cur) ∧
   w.stage0.base.floor (w.chain.pullback.basePullback.projState w.cur) ≤ w.stageCur.base.reserve w.cur ∧
@@ -1975,8 +1879,10 @@ def canonicalConcernWitness : ConcernEmergenceWitness where
   nextRefExt := OpenOntology.towerStepRefining 1
   ref_pullback_agree := rfl
 
-theorem genuineConcernEmergenceLaw_inhabited :
-    GenuineConcernEmergenceLaw canonicalConcernWitness := by
+/-- `ConcernKeptNonSealingEntitiesGrow` holds at `canonicalConcernWitness`, the prestated
+tower's step from level `1` to level `2`. -/
+theorem concernKeptNonSealingEntitiesGrow_towerStep :
+    ConcernKeptNonSealingEntitiesGrow canonicalConcernWitness := by
   have hPres := openConcernChain_preserves_concern_and_kernel (concernTowerChain 1)
   have hAt := hPres.2 (OpenOntology.topLiveState 1) (Reach.refl _ _)
   have hNotSealObs := (OpenOntology.towerStep_splits_legacy_fiber 1).2.2.2.1
@@ -2007,54 +1913,54 @@ theorem concernTowerLaw_holds (B : Nat) : ConcernTowerLaw B :=
   ⟨h.1.1, h.1.2.1, h.1.2.2.1, h.1.2.2.2.2.2.2, h.2.1⟩
 
 /-- **Universal `0`-Authored-Axiom 4-Dimension Evaluative Firewall (`concernEmergence_evaluative_firewall`):**
-Even an inhabited open-ontology concern-emergence law (`GenuineConcernEmergenceLaw` & `ConcernTowerLaw`)
+Even the predicates `ConcernKeptNonSealingEntitiesGrow` (held at `canonicalConcernWitness`) and `ConcernTowerLaw`
 admits every bounded rival significance and entails NONE of:
-1. `Unrestricted` significance (on both `ConcernTowerLaw` and `GenuineConcernEmergenceLaw`);
+1. `Unrestricted` significance (on both `ConcernTowerLaw` and `ConcernKeptNonSealingEntitiesGrow`);
 2. `NonWindowMyopic` positive weights for any `(T, N, K)`;
 3. `BothSupported` preference under `StrictOrder` + `StrictParetoMonotone`;
 4. Either direction of symmetric stochastic risk attitude under `StrictOrder` + `SwapInvariant` +
    `StochasticDominanceMonotone`. -/
 theorem concernEmergence_evaluative_firewall {Pos F : Type} (p : Pos) (f : F)
     (region : Pos → F → Prop) (outside : ∃ p' f', ¬ region p' f') (T N K : Nat) :
-    (GenuineConcernEmergenceLaw canonicalConcernWitness ∧ ConcernTowerLaw 1) ∧
+    (ConcernKeptNonSealingEntitiesGrow canonicalConcernWitness ∧ ConcernTowerLaw 1) ∧
     (ConcernTowerLaw 1 ∧
       Rival (Pos := Pos) (F := F) (bounded region) ∧
       ¬ Unrestricted (Pos := Pos) (F := F) (bounded region)) ∧
     (¬ (∀ B : Nat, ConcernTowerLaw B → ∀ sig : Pos → Nat → F → Prop, Unrestricted sig) ∧
      ¬ (∀ (w : ConcernEmergenceWitness) (sig : Pos → Nat → F → Prop),
-        GenuineConcernEmergenceLaw w → Unrestricted sig)) ∧
+        ConcernKeptNonSealingEntitiesGrow w → Unrestricted sig)) ∧
     (¬ (∀ (w : ConcernEmergenceWitness) (wt : Pos → Nat → F → Nat),
-        GenuineConcernEmergenceLaw w →
+        ConcernKeptNonSealingEntitiesGrow w →
         EvaluativeIndependence.PositiveWeight wt →
         EvaluativeIndependence.NonWindowMyopic wt T N K)) ∧
     (¬ (∀ (w : ConcernEmergenceWitness)
           (ord : EvaluativeIndependence.TwoPartyProfile → EvaluativeIndependence.TwoPartyProfile → Prop),
-        GenuineConcernEmergenceLaw w →
+        ConcernKeptNonSealingEntitiesGrow w →
         EvaluativeIndependence.StrictOrder ord →
         EvaluativeIndependence.StrictParetoMonotone ord →
         ∀ a b, EvaluativeIndependence.BothSupported b → ¬ EvaluativeIndependence.BothSupported a → ord b a) ∧
      ¬ (∀ (w : ConcernEmergenceWitness)
           (pref : EvaluativeIndependence.TwoOutcomeLottery → EvaluativeIndependence.TwoOutcomeLottery → Prop),
-        GenuineConcernEmergenceLaw w →
+        ConcernKeptNonSealingEntitiesGrow w →
         EvaluativeIndependence.StrictOrder pref →
         EvaluativeIndependence.SwapInvariant pref →
         EvaluativeIndependence.StochasticDominanceMonotone pref →
         pref EvaluativeIndependence.riskyLottery EvaluativeIndependence.safeLottery) ∧
      ¬ (∀ (w : ConcernEmergenceWitness)
           (pref : EvaluativeIndependence.TwoOutcomeLottery → EvaluativeIndependence.TwoOutcomeLottery → Prop),
-        GenuineConcernEmergenceLaw w →
+        ConcernKeptNonSealingEntitiesGrow w →
         EvaluativeIndependence.StrictOrder pref →
         EvaluativeIndependence.SwapInvariant pref →
         EvaluativeIndependence.StochasticDominanceMonotone pref →
         pref EvaluativeIndependence.safeLottery EvaluativeIndependence.riskyLottery)) := by
-  have hInh := genuineConcernEmergenceLaw_inhabited
+  have hInh := concernKeptNonSealingEntitiesGrow_towerStep
   have hTow := concernTowerLaw_holds 1
   have hRival := Becoming.dynamicsLaw_admits_rival hTow outside
   have hNotUnrTow := Becoming.dynamicsLaw_cannot_entail_unrestricted hTow p f
   have hNotUnrWit : ¬ (∀ (w : ConcernEmergenceWitness) (sig : Pos → Nat → F → Prop),
-      GenuineConcernEmergenceLaw w → Unrestricted sig) :=
+      ConcernKeptNonSealingEntitiesGrow w → Unrestricted sig) :=
     (EvaluativeIndependence.independent_of_dynamics
-      (D := ConcernEmergenceWitness) (V := Pos → Nat → F → Prop) GenuineConcernEmergenceLaw).cannot_entail
+      (D := ConcernEmergenceWitness) (V := Pos → Nat → F → Prop) ConcernKeptNonSealingEntitiesGrow).cannot_entail
       (Target := Unrestricted) (v := fun _ _ _ => True) hInh
       (v₀ := fun _ _ _ => False) (fun u => u (p, 0, f))
   have hNotMyop := EvaluativeIndependence.nonWindowMyopic_not_entails

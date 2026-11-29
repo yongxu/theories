@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-29T12:08:33+00:00",
   "statement": {
-    "en": "Mode-indexed PolyComponents generalize OpenComposition across unbounded reconfiguration and preserved Viability kernels; anchored gates defeat self-blinding, epoch-reserve serialization defeats concurrent conflicts, and local bounds compose LaxSim on coupled substrates."
+    "en": "Mode-indexed polynomial components extend open composition across unbounded reconfiguration and keep viability kernels; anchored gates defeat self-blinding, serialization defeats concurrent conflicts, open lax simulations over one substrate close by one law, and a sealed cluster is again one part."
   },
   "laws": [
     {
@@ -86,7 +86,7 @@
       ]
     },
     {
-      "en": "OpenSubLaxSim and SubstrateLaxSim compose directly over coupled closedProcess (OpenComponent.compose A B, two fixed OpenComponents, separate from the dynamic-mode PolyComponents) across strict strides via coupled_excursion_bound, coupled_closed_laxSim, and coupled_closed_lax_kernel under small-gain headroom at Δ.",
+      "en": "One closing law for an open component over a substrate across strict strides (closed_laxSim, closed_lax_kernel_with: macro certificate, absorption α Δ + ε ≤ Δ, margin at β Δ + η giving any floor predicate P, kernel of P ∧ c.K); closed_lax_kernel is its call at the substrate floor with the contract caps read off c.K. The product OpenSubLaxSim.compose of two open lax simulations over one substrate is again one, and coupled_closed_laxSim and coupled_closed_lax_kernel are the closing law at simA.compose simB, with absorption coupledBlockGain Δ + max ε ≤ Δ.",
       "declarations": [
         "Becoming.PolyComposition.distNat_add_le",
         "Becoming.PolyComposition.distNat_sub_le",
@@ -98,10 +98,15 @@
         "Becoming.PolyComposition.coupledMacroProcess",
         "Becoming.PolyComposition.SubstrateLaxSim",
         "Becoming.PolyComposition.OpenSubLaxSim",
+        "Becoming.PolyComposition.OpenSubLaxSim.compose",
+        "Becoming.PolyComposition.closedMacroProcess",
+        "Becoming.PolyComposition.closeOneStepGain",
+        "Becoming.PolyComposition.closeBlockGain",
+        "Becoming.PolyComposition.closed_excursion_bound",
+        "Becoming.PolyComposition.closed_laxSim",
+        "Becoming.PolyComposition.closed_lax_kernel_with",
+        "Becoming.PolyComposition.closed_lax_kernel",
         "Becoming.PolyComposition.jointOneStepGain",
-        "Becoming.PolyComposition.iterStepGain",
-        "Becoming.PolyComposition.closedTrace_proj",
-        "Becoming.PolyComposition.coupled_excursion_bound",
         "Becoming.PolyComposition.coupledBlockGain",
         "Becoming.PolyComposition.coupled_closed_laxSim",
         "Becoming.PolyComposition.coupled_closed_lax_kernel"
@@ -115,6 +120,97 @@
         "Becoming.PolyComposition.CoupledSmallGainWitness.coupled_small_gain_viable",
         "Becoming.PolyComposition.CoupledSmallGainWitness.small_gain_violation_contrast"
       ]
+    },
+    {
+      "en": "N open components over one substrate (composeListSim, the right fold of OpenSubLaxSim.compose) close under one condition in the parts' own moduli: the max of the substrate gain at the summed draw moduli and the part gains, plus the max of the slacks, at most Δ, with excursion radius ρ (composeList_closed_absorb, composeList_closed_lax_kernel).",
+      "declarations": [
+        "Becoming.PolyComposition.iterMap_congr",
+        "Becoming.PolyComposition.listPortProcess",
+        "Becoming.PolyComposition.composeListProj",
+        "Becoming.PolyComposition.composeListDrawQ",
+        "Becoming.PolyComposition.composeListMetric",
+        "Becoming.PolyComposition.composeListSim",
+        "Becoming.PolyComposition.composeListSim_drawMod_eq_sum",
+        "Becoming.PolyComposition.composeListSim_gain_eq_max",
+        "Becoming.PolyComposition.composeListSim_ε_eq_max",
+        "Becoming.PolyComposition.composeListSim_excursion_eq_max",
+        "Becoming.PolyComposition.composeListSim_epoch_init",
+        "Becoming.PolyComposition.composeList_closed_absorb",
+        "Becoming.PolyComposition.composeList_closed_lax_kernel"
+      ]
+    },
+    {
+      "en": "A part replaced before the run by one with pointwise smaller moduli onto the same macro process, macro draw and metric keeps the kernel under the original certificate, radius and absorption, with the margin stated on macro values, a stronger premise than closed_lax_kernel's (OpenSubLaxSim.SlackLe, SlackLe.compose_left, closed_lax_kernel_of_slackLe); of the original only its simulation's moduli enter.",
+      "declarations": [
+        "Becoming.PolyComposition.iterMap_le_iterMap",
+        "Becoming.PolyComposition.OpenSubLaxSim.SlackLe",
+        "Becoming.PolyComposition.OpenSubLaxSim.SlackLe.compose_left",
+        "Becoming.PolyComposition.closed_lax_kernel_of_slackLe"
+      ]
+    },
+    {
+      "en": "ThreePartWitness: three parts, one of kind (4, true) and two of kind (10, false), with a disturbance on each, keep a substrate of range 240 at or above 188 (three_part_lax_kernel), also with the head replaced by (4, false) (replaced_head_lax_kernel); two parts of kind (4, true) keep 184 by the binary theorem (pair_lax_kernel), three reach 180 in one step (third_part_contrast), and for their built simulations (partsSim 96) the list law's two hypotheses cannot hold together at any Δ ≤ 10 and any block stride (three_equal_parts_absorb_fails); for other simulations of those parts this is not proved.",
+      "declarations": [
+        "Becoming.PolyComposition.ThreePartWitness.simX240",
+        "Becoming.PolyComposition.ThreePartWitness.partComp",
+        "Becoming.PolyComposition.ThreePartWitness.partSim",
+        "Becoming.PolyComposition.ThreePartWitness.partsSim",
+        "Becoming.PolyComposition.ThreePartWitness.tripleCert",
+        "Becoming.PolyComposition.ThreePartWitness.triple_absorb",
+        "Becoming.PolyComposition.ThreePartWitness.triple_margin",
+        "Becoming.PolyComposition.ThreePartWitness.three_part_lax_kernel",
+        "Becoming.PolyComposition.ThreePartWitness.floor_not_inductive_under_caps",
+        "Becoming.PolyComposition.ThreePartWitness.partComp_coupling",
+        "Becoming.PolyComposition.ThreePartWitness.head_slackLe",
+        "Becoming.PolyComposition.ThreePartWitness.replaced_head_lax_kernel",
+        "Becoming.PolyComposition.ThreePartWitness.pairCert",
+        "Becoming.PolyComposition.ThreePartWitness.pair_lax_kernel",
+        "Becoming.PolyComposition.ThreePartWitness.thirdPartOrbit",
+        "Becoming.PolyComposition.ThreePartWitness.third_part_contrast",
+        "Becoming.PolyComposition.ThreePartWitness.three_equal_parts_absorb_fails"
+      ]
+    },
+    {
+      "en": "A cluster with its own hidden substrate, sealed by OpenComponent.hide, is one open component of an outer substrate: from an open lax simulation of the cluster with its boundary read in halves (splitProj, splitEpoch, splitEpochQ) and a lax simulation of the hidden substrate, OpenSubLaxSim.hide gives an open lax simulation of the sealed component onto sealedMacroProcess, with one-step excursion hideOneStepGain, block gain the max of the cluster gain at outer radius max rY rExc and the hidden-substrate gain at the cluster draw modulus, ε the max of theirs, and the kept-site draw modulus as its draw modulus (hide_excursion_bound). hide_gain_le bounds the closing condition at one level in the moduli of the level inside it, and hide_closed_absorb and hide_closed_lax_kernel close the sealed cluster beside any open part over the outer substrate at depth 2 under one absorption condition and two excursion bounds, through closed_lax_kernel_with; the hidden floor comes from the margin. InterfaceContract.hide gives the sealed component a contract with the inner invariant and the caps of hide_caps_within (hidePreCapInt, hidePostBudgetInt), the same cap lift hideContract now calls. The sealing is new beside the closing: no earlier sealing result is a case of it.",
+      "declarations": [
+        "Becoming.PolyComposition.splitProj",
+        "Becoming.PolyComposition.splitEpoch",
+        "Becoming.PolyComposition.splitEpochQ",
+        "Becoming.PolyComposition.sealedMacroProcess",
+        "Becoming.PolyComposition.hideOneStepGain",
+        "Becoming.PolyComposition.hideOneStepGain_mono",
+        "Becoming.PolyComposition.le_hideOneStepGain",
+        "Becoming.PolyComposition.hide_port_step_split",
+        "Becoming.PolyComposition.hide_excursion_bound",
+        "Becoming.PolyComposition.OpenSubLaxSim.hide",
+        "Becoming.PolyComposition.hide_gain_le",
+        "Becoming.PolyComposition.hide_closed_absorb",
+        "Becoming.PolyComposition.hide_closed_lax_kernel",
+        "Becoming.OpenComposition.hidePreCapInt",
+        "Becoming.OpenComposition.hidePostBudgetInt",
+        "Becoming.OpenComposition.hide_caps_within",
+        "Becoming.OpenComposition.hide_silent_warn_forces_zero",
+        "Becoming.OpenComposition.InterfaceContract.hide"
+      ]
+    },
+    {
+      "en": "SealedPairWitness: two cells sealed with a hidden substrate of range 240, beside one part of ThreePartWitness over an outer substrate of range 240, keep the outer level at or above 189 and the hidden level at or above 174 under every disturbance (sealed_pair_lax_kernel at Δ = ρ = 11, stride 1; the condition holds with slack 1 by decide, its terms 9, 10, 8 and 8 computed from the definitions, and is tight: the same condition at 10 fails, sealed_pair_absorb_fails_at_ten); the hidden level moves (hidden_site_moves: 184 after two undisturbed steps); with the hidden phase weight raised from 2 to 30 and the macro unchanged, the depth-2 condition fails at every Δ ≤ 17 and every ρ (heavy_phase_absorb_fails), and the hidden level falls to 167 in four undisturbed steps while the outer level rises to 201 (heavy_phase_leaves).",
+      "declarations": [
+        "Becoming.PolyComposition.SealedPairWitness.cellComp",
+        "Becoming.PolyComposition.SealedPairWitness.cellContract",
+        "Becoming.PolyComposition.SealedPairWitness.cellSim",
+        "Becoming.PolyComposition.SealedPairWitness.clusterSim",
+        "Becoming.PolyComposition.SealedPairWitness.hiddenContract",
+        "Becoming.PolyComposition.SealedPairWitness.sealedPairComp",
+        "Becoming.PolyComposition.SealedPairWitness.sealedPairContract",
+        "Becoming.PolyComposition.SealedPairWitness.sealedPairCert",
+        "Becoming.PolyComposition.SealedPairWitness.sealed_pair_absorb",
+        "Becoming.PolyComposition.SealedPairWitness.sealed_pair_absorb_fails_at_ten",
+        "Becoming.PolyComposition.SealedPairWitness.sealed_pair_lax_kernel",
+        "Becoming.PolyComposition.SealedPairWitness.hidden_site_moves",
+        "Becoming.PolyComposition.SealedPairWitness.heavy_phase_absorb_fails",
+        "Becoming.PolyComposition.SealedPairWitness.heavy_phase_leaves"
+      ]
     }
   ],
   "hypotheses": [
@@ -122,7 +218,7 @@
       "en": "No axiom (Init-only L1 core). Dynamic mode viability requires ModeGuard step preservation and c.K-guarded warning detection; anchored self-modification requires immutable AnchoredBase, AnchoredInit, and sound AnchoredModeAdmit/fallback gates."
     },
     {
-      "en": "Serialized reconfiguration requires Transactions.fresh gating, reserve headroom ≥ slack, mode lag/silence/warning bounds, and non-expansive stepBoth transitions; coupled LaxSim requires SubstrateLaxSim/OpenSubLaxSim moduli with coupledBlockGain Δ + ε ≤ Δ."
+      "en": "Serialized reconfiguration requires Transactions.fresh gating, reserve headroom ≥ slack, mode lag/silence/warning bounds, and non-expansive stepBoth transitions; the closing law requires SubstrateLaxSim/OpenSubLaxSim moduli with α Δ + ε ≤ Δ of closed_laxSim (for two parts coupledBlockGain Δ + max ε ≤ Δ); N parts are indexed by one type with common state types; the sealed closing requires observations that split through wireObs (obs_split), outer tolerances that lift (tol_lifts), a kept-site draw modulus, one sampling schedule for every level, and no environment draw on the hidden sites."
     }
   ],
   "does_not_show": [
@@ -137,6 +233,38 @@
     {
       "en": "Real-valued / probabilistic Markov contraction tubes (see AlignmentReals) or value/ethical entailment beyond dynamic viability.",
       "kind": "scope"
+    },
+    {
+      "en": "The instance shows the N-part law applies, not that it is needed: the box x ∈ [194,198], u_i ∈ [97,100] is inductive (exhaustive enumeration, not Lean), floor 194 against 188; floor_not_inductive_under_caps is about the caps' box u ≤ 121.",
+      "kind": "non-implication",
+      "witness": "Becoming.PolyComposition.ThreePartWitness.three_part_lax_kernel"
+    },
+    {
+      "en": "pair_lax_kernel has no headroom: its absorption is tight, 7 + 1 ≤ 8 at Δ = 8.",
+      "kind": "scope",
+      "witness": "Becoming.PolyComposition.ThreePartWitness.pair_lax_kernel"
+    },
+    {
+      "en": "Every instance has block stride 1, so the excursion accumulation (β, η, the iterate) is proved and not exercised.",
+      "kind": "scope"
+    },
+    {
+      "en": "Depth is stated at 2 only: deeper levels re-apply OpenSubLaxSim.hide and hide_gain_le, and no theorem quantifies over depth. One sampling schedule σ serves every level, the kept half of the inner epoch is existential in time, and the hidden sites receive no environment draw.",
+      "kind": "scope"
+    },
+    {
+      "en": "The sealed instance shows the depth-2 theorem applies, not that it is needed: enumeration outside Lean finds 257 reachable states with least outer level 199 and least hidden level 182, against the theorem's 189 and 174.",
+      "kind": "non-implication",
+      "witness": "Becoming.PolyComposition.SealedPairWitness.sealed_pair_lax_kernel"
+    },
+    {
+      "en": "InterfaceContract.hide certifies the inner invariant and caps only, no hidden floor. hideContract carries a hidden floor in its invariant, but when the inner contract warns on no observation and the outer observation type has an element, its premises force warnHide, the hidden caps and x_crit_hide to 0 (hide_silent_warn_forces_zero); with nonzero hidden caps and a never-warning inner contract the hidden floor comes from the sealed simulation's margin.",
+      "kind": "scope",
+      "witness": "Becoming.OpenComposition.hide_silent_warn_forces_zero"
+    },
+    {
+      "en": "coupled_closed_laxSim keeps its declared type but not its field values: Epoch is now nested, EpochX ∧ (A ∧ B) ∧ (KA ∧ KB), EpochQ is X ∧ (A ∧ B), and β is in iterMap form, so a flat Epoch tuple no longer builds.",
+      "kind": "non-implication"
     }
   ],
   "counterexamples": [
@@ -163,6 +291,18 @@
       "detail": {
         "en": "CoupledSmallGainWitness.small_gain_violation_contrast: raising drawExt to u/2 + 1 keeps solo A_bad viable at 18 ≥ 16 forever, while coupled A_bad ⊕ B_bad crashes to x₂ = 14 < 16 at step 2."
       }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenLaxComposition.lean",
+      "detail": {
+        "en": "ThreePartWitness.third_part_contrast: two parts of kind (4, true) keep the substrate at or above 184 (pair_lax_kernel), while three of them from (192; 96, 96, 96) reach 180 in one step, so from that state the closed three-part process has no kernel of 184 ≤ x; no other floor is denied."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SealedLaxComposition.lean",
+      "detail": {
+        "en": "SealedPairWitness.heavy_phase_leaves: with the hidden phase weight 30 the hidden level falls from 185 to 167 in four undisturbed steps while the outer level rises from 200 to 201, so the failure is not visible from the outer floor; heavy_phase_absorb_fails: the depth-2 condition fails at every Δ ≤ 17."
+      }
     }
   ],
   "standard_boundaries": [
@@ -174,10 +314,10 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by Lean 4.29.1 checker (receipt 20261124T014702.078186Z): all 247 declarations (88 theorems) in Becoming.PolyComposition compile from prelude with core_axioms: [], classified L1 by layers.py, and audited in Wave U3 (059b1928: PASS)."
+    "en": "Core run receipt 20261129T151032.225585Z (becoming-verification.json, status passed, 483 modules) binds OpenComposition (120 declarations, 47 theorems), PolyCompositionCore (30, 10), PolyComposition (214, 71), OpenLaxComposition (51, 27) and SealedLaxComposition (57, 24) by source hash, every declaration with an empty axiom report. The interval box beside the three-part instance and the box beside the sealed pair are checked by exhaustive enumeration outside Lean."
   },
   "next_delta": {
-    "en": "Integrate dynamic PolyComponent re-registration and coupled small-gain envelopes into Wave U4/U5 EndogenousOrder and whole-Becoming MasterSpine."
+    "en": "Depth beyond 2 as one theorem over depth, a sampling schedule per level, environment draws on hidden sites, and coupled instances with block stride at least 2 or where no small interval box closes, so that the N-part law or the depth-2 theorem is needed; then dynamic re-registration and coupled envelopes in the whole spine."
   },
   "correspondence": {
     "en": "Reading: extends AlignmentSpine sharpness barriers CE05b (concurrent reconfiguration conflict), CE08b (coupled lax non-decoupling), and CE09 (self-modifying validator capture) with constructive L1 duals over mode-indexed polynomial interfaces."
@@ -196,7 +336,13 @@
     "Becoming.PolyComposition.serialReconfig_viable",
     "Becoming.PolyComposition.serialReconfig_kernel",
     "Becoming.PolyComposition.coupled_closed_laxSim",
-    "Becoming.PolyComposition.coupled_closed_lax_kernel"
+    "Becoming.PolyComposition.coupled_closed_lax_kernel",
+    "Becoming.PolyComposition.closed_lax_kernel",
+    "Becoming.PolyComposition.OpenSubLaxSim.compose",
+    "Becoming.PolyComposition.composeList_closed_lax_kernel",
+    "Becoming.PolyComposition.closed_lax_kernel_of_slackLe",
+    "Becoming.PolyComposition.OpenSubLaxSim.hide",
+    "Becoming.PolyComposition.hide_closed_lax_kernel"
   ],
   "dependencies": [
     {
@@ -231,7 +377,7 @@
       "id": "lax-multi-scale-viability",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Constructs LaxSim directly on coupled closedProcess via coupled_closed_laxSim and transfers Viability.Kernel via lax_kernel_of_certificate."
+        "en": "Builds a LaxSim of the closed process of one open component over a substrate (closed_laxSim) and transfers Viability.Kernel through lax_kernel_of_certificate inside closed_lax_kernel."
       }
     },
     {
@@ -283,10 +429,15 @@
         "Becoming.PolyComposition.coupledMacroProcess",
         "Becoming.PolyComposition.SubstrateLaxSim",
         "Becoming.PolyComposition.OpenSubLaxSim",
+        "Becoming.PolyComposition.OpenSubLaxSim.compose",
+        "Becoming.PolyComposition.closedMacroProcess",
+        "Becoming.PolyComposition.closeOneStepGain",
+        "Becoming.PolyComposition.closeBlockGain",
+        "Becoming.PolyComposition.closed_excursion_bound",
+        "Becoming.PolyComposition.closed_laxSim",
+        "Becoming.PolyComposition.closed_lax_kernel_with",
+        "Becoming.PolyComposition.closed_lax_kernel",
         "Becoming.PolyComposition.jointOneStepGain",
-        "Becoming.PolyComposition.iterStepGain",
-        "Becoming.PolyComposition.closedTrace_proj",
-        "Becoming.PolyComposition.coupled_excursion_bound",
         "Becoming.PolyComposition.coupledBlockGain",
         "Becoming.PolyComposition.coupled_closed_laxSim",
         "Becoming.PolyComposition.coupled_closed_lax_kernel",
@@ -295,7 +446,7 @@
         "Becoming.PolyComposition.CoupledSmallGainWitness.coupled_small_gain_viable",
         "Becoming.PolyComposition.CoupledSmallGainWitness.small_gain_violation_contrast"
       ],
-      "sha256": "9f0e25536072a5e9ba033537f56b26e266ac6928c673dc7ba56cd5bbe7596116"
+      "sha256": "65270bd814c8ee440c23d97c20312807c965e1db7d57234a3c6fa6ec71e8dcfb"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyCompositionCore.lean",
@@ -330,7 +481,7 @@
         "Becoming.PolyComposition.anchored_selfMod_viable",
         "Becoming.PolyComposition.monotone_selfWidening_viable"
       ],
-      "sha256": "23eb743ce5375e7e4587024268201b6026bc09afdd486ed7ba0cea5baf4f83ca"
+      "sha256": "ccb9b7aab7b14fa40c96a80f45df4b9ae98d16cca8f3db1b2a346584be671029"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u3-2026-11-24/NOTE.md",
@@ -338,9 +489,148 @@
       "sha256": "9d03c1ed1ad4c41f7ffea4486964d583b2628fd06a8c0ab31bf8107b6d1bc6bb"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenLaxComposition.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.PolyComposition.iterMap_congr",
+        "Becoming.PolyComposition.iterMap_le_iterMap",
+        "Becoming.PolyComposition.OpenSubLaxSim.SlackLe",
+        "Becoming.PolyComposition.OpenSubLaxSim.SlackLe.compose_left",
+        "Becoming.PolyComposition.closed_lax_kernel_of_slackLe",
+        "Becoming.PolyComposition.listPortProcess",
+        "Becoming.PolyComposition.composeListProj",
+        "Becoming.PolyComposition.composeListDrawQ",
+        "Becoming.PolyComposition.composeListMetric",
+        "Becoming.PolyComposition.composeListSim",
+        "Becoming.PolyComposition.composeListSim_drawMod_eq_sum",
+        "Becoming.PolyComposition.composeListSim_gain_eq_max",
+        "Becoming.PolyComposition.composeListSim_ε_eq_max",
+        "Becoming.PolyComposition.composeListSim_excursion_eq_max",
+        "Becoming.PolyComposition.composeListSim_epoch_init",
+        "Becoming.PolyComposition.composeList_closed_absorb",
+        "Becoming.PolyComposition.composeList_closed_lax_kernel",
+        "Becoming.PolyComposition.ThreePartWitness.G240",
+        "Becoming.PolyComposition.ThreePartWitness.subStep240",
+        "Becoming.PolyComposition.ThreePartWitness.RX240",
+        "Becoming.PolyComposition.ThreePartWitness.epochX240",
+        "Becoming.PolyComposition.ThreePartWitness.epochQX240",
+        "Becoming.PolyComposition.ThreePartWitness.simX240",
+        "Becoming.PolyComposition.ThreePartWitness.partComp",
+        "Becoming.PolyComposition.ThreePartWitness.phase_draw_le",
+        "Becoming.PolyComposition.ThreePartWitness.partDraw_le_cap",
+        "Becoming.PolyComposition.ThreePartWitness.partNext_le",
+        "Becoming.PolyComposition.ThreePartWitness.partContract",
+        "Becoming.PolyComposition.ThreePartWitness.partMacro",
+        "Becoming.PolyComposition.ThreePartWitness.partDrawQ",
+        "Becoming.PolyComposition.ThreePartWitness.partSim",
+        "Becoming.PolyComposition.ThreePartWitness.partsComp",
+        "Becoming.PolyComposition.ThreePartWitness.partsContract",
+        "Becoming.PolyComposition.ThreePartWitness.partsSim",
+        "Becoming.PolyComposition.ThreePartWitness.strict_id",
+        "Becoming.PolyComposition.ThreePartWitness.stride_id_le_one",
+        "Becoming.PolyComposition.ThreePartWitness.quad_eq",
+        "Becoming.PolyComposition.ThreePartWitness.tripleFix",
+        "Becoming.PolyComposition.ThreePartWitness.tripleCert",
+        "Becoming.PolyComposition.ThreePartWitness.triple_absorb",
+        "Becoming.PolyComposition.ThreePartWitness.triple_margin",
+        "Becoming.PolyComposition.ThreePartWitness.three_part_lax_kernel",
+        "Becoming.PolyComposition.ThreePartWitness.floor_not_inductive_under_caps",
+        "Becoming.PolyComposition.ThreePartWitness.partComp_coupling",
+        "Becoming.PolyComposition.ThreePartWitness.head_slackLe",
+        "Becoming.PolyComposition.ThreePartWitness.replaced_head_lax_kernel",
+        "Becoming.PolyComposition.ThreePartWitness.pairCert",
+        "Becoming.PolyComposition.ThreePartWitness.pair_lax_kernel",
+        "Becoming.PolyComposition.ThreePartWitness.thirdPartOrbit",
+        "Becoming.PolyComposition.ThreePartWitness.third_part_contrast",
+        "Becoming.PolyComposition.ThreePartWitness.three_equal_parts_absorb_fails"
+      ],
+      "sha256": "f3d553081ed44615562d2e0e7fe20bbe6dc1741f79d3161ce87b22c34bb9145e"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SealedLaxComposition.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.PolyComposition.splitProj",
+        "Becoming.PolyComposition.splitEpoch",
+        "Becoming.PolyComposition.splitEpochQ",
+        "Becoming.PolyComposition.sealedMacroProcess",
+        "Becoming.PolyComposition.natMax_le_natMax",
+        "Becoming.PolyComposition.hideOneStepGain",
+        "Becoming.PolyComposition.hideOneStepGain_mono",
+        "Becoming.PolyComposition.le_hideOneStepGain",
+        "Becoming.PolyComposition.hide_port_step_split",
+        "Becoming.PolyComposition.hide_excursion_bound",
+        "Becoming.PolyComposition.OpenSubLaxSim.hide",
+        "Becoming.PolyComposition.hide_gain_le",
+        "Becoming.PolyComposition.hide_closed_absorb",
+        "Becoming.PolyComposition.hide_closed_lax_kernel",
+        "Becoming.PolyComposition.SealedPairWitness.cellComp",
+        "Becoming.PolyComposition.SealedPairWitness.cellNext_le",
+        "Becoming.PolyComposition.SealedPairWitness.cellCap",
+        "Becoming.PolyComposition.SealedPairWitness.cellDraw_le_cap",
+        "Becoming.PolyComposition.SealedPairWitness.cellContract",
+        "Becoming.PolyComposition.SealedPairWitness.cellObs",
+        "Becoming.PolyComposition.SealedPairWitness.cellMacro",
+        "Becoming.PolyComposition.SealedPairWitness.cellDrawQ",
+        "Becoming.PolyComposition.SealedPairWitness.distNat_zero_right_le",
+        "Becoming.PolyComposition.SealedPairWitness.cellRead_le",
+        "Becoming.PolyComposition.SealedPairWitness.cellSim",
+        "Becoming.PolyComposition.SealedPairWitness.cellKeepMod",
+        "Becoming.PolyComposition.SealedPairWitness.cellKeepMod_mono",
+        "Becoming.PolyComposition.SealedPairWitness.cellKeep_lip",
+        "Becoming.PolyComposition.SealedPairWitness.clusterComp",
+        "Becoming.PolyComposition.SealedPairWitness.clusterContract",
+        "Becoming.PolyComposition.SealedPairWitness.clusterSim",
+        "Becoming.PolyComposition.SealedPairWitness.clusterDrawQ",
+        "Becoming.PolyComposition.SealedPairWitness.clusterKeepMod",
+        "Becoming.PolyComposition.SealedPairWitness.clusterKeepMod_mono",
+        "Becoming.PolyComposition.SealedPairWitness.clusterKeep_lip",
+        "Becoming.PolyComposition.SealedPairWitness.cellPairWire",
+        "Becoming.PolyComposition.SealedPairWitness.cluster_obs_split",
+        "Becoming.PolyComposition.SealedPairWitness.hiddenContract",
+        "Becoming.PolyComposition.SealedPairWitness.sealedPairComp",
+        "Becoming.PolyComposition.SealedPairWitness.sealedPairContract",
+        "Becoming.PolyComposition.SealedPairWitness.sealedPairProcess",
+        "Becoming.PolyComposition.SealedPairWitness.sealedStart",
+        "Becoming.PolyComposition.SealedPairWitness.sealedFix",
+        "Becoming.PolyComposition.SealedPairWitness.quint_eq",
+        "Becoming.PolyComposition.SealedPairWitness.sealedPairCert",
+        "Becoming.PolyComposition.SealedPairWitness.sealed_pair_absorb",
+        "Becoming.PolyComposition.SealedPairWitness.sealed_pair_absorb_fails_at_ten",
+        "Becoming.PolyComposition.SealedPairWitness.sealed_pair_lax_kernel",
+        "Becoming.PolyComposition.SealedPairWitness.sealedCourse₁",
+        "Becoming.PolyComposition.SealedPairWitness.sealedCourse₂",
+        "Becoming.PolyComposition.SealedPairWitness.hidden_site_moves",
+        "Becoming.PolyComposition.SealedPairWitness.heavy_phase_absorb_fails",
+        "Becoming.PolyComposition.SealedPairWitness.heavyCourse₁",
+        "Becoming.PolyComposition.SealedPairWitness.heavyCourse₂",
+        "Becoming.PolyComposition.SealedPairWitness.heavyCourse₃",
+        "Becoming.PolyComposition.SealedPairWitness.heavyCourse₄",
+        "Becoming.PolyComposition.SealedPairWitness.heavy_phase_leaves"
+      ],
+      "sha256": "007a9571b0eede2cf2b8812dbf9ce92129c9c50a654e9837e605581da5eae599"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenComposition.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.OpenComposition.hidePreCapInt",
+        "Becoming.OpenComposition.hidePostBudgetInt",
+        "Becoming.OpenComposition.hide_caps_within",
+        "Becoming.OpenComposition.hide_silent_warn_forces_zero",
+        "Becoming.OpenComposition.InterfaceContract.hide"
+      ],
+      "sha256": "97c9a567b2db8092a13513cc42604a9755cfc4680e3fd16dba9036baa5399a71"
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/kj-six-joins-2026-11-29/NOTE.md",
+      "role": "review",
+      "sha256": "7b62ec8240179549f318c65c325ea0f078e5b3952caf54542c23e61ddd9574c9"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],
@@ -358,11 +648,38 @@
       "sha256_pointer": "/source_sha256/Becoming.PolyCompositionCore",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenLaxComposition.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.OpenLaxComposition",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SealedLaxComposition.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.SealedLaxComposition",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenComposition.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.OpenComposition",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
     {
       "en": "24 November 2026 (Wave U3): added Becoming.PolyComposition (L1, 0 axioms) for mode-dependent polynomial interfaces, PoolFromCourse-linked anchored self-modification, epoch-/reserve-serialized concurrent reconfiguration, and coupled-substrate LaxSim small-gain composition. AI-written."
+    },
+    {
+      "en": "29 November 2026: the coupled closing is now one closing law for an open component (closed_laxSim, closed_lax_kernel) applied to the product OpenSubLaxSim.compose; iterStepGain, closedTrace_proj and coupled_excursion_bound leave the declaration lists and the compose, closing and one-step and block gain declarations enter. Added Becoming.OpenLaxComposition with three laws (N parts over one substrate, replacement by smaller moduli, ThreePartWitness), its limits in does_not_show, a counterexample, and the N-part premise in the hypotheses. Statement reworded without Lean names; validation scope, next step, references and proof bindings set to the core receipt 20261129T114252.395821Z."
+    },
+    {
+      "en": "29 November 2026 (second round): the closing theorem takes any floor predicate (closed_lax_kernel_with), and closed_lax_kernel is its call. Added Becoming.SealedLaxComposition with two laws (a cluster sealed with its own hidden substrate as one open component of an outer substrate, closed at depth 2; SealedPairWitness), its limits in does_not_show (depth 2 only, one σ, no environment on hidden sites; the instance shows the theorem applies, not that it is needed; hideContract with a never-warning inner contract has zero hidden caps, hide_silent_warn_forces_zero), a counterexample, and the sealed premises in the hypotheses; the breadth-only boundary is replaced. OpenComposition.lean enters the references for the shared cap lift and InterfaceContract.hide. Validation scope, the receipt counts and the source hashes of PolyComposition, OpenLaxComposition and the review note wait for the round's core run."
     }
   ]
 }

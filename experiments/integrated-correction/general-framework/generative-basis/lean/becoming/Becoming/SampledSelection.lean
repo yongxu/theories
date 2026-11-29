@@ -4,7 +4,7 @@ import Becoming.Selection
 /-!
 # Sampled selection: a selection through couplings, read at a coarser step
 
-AI-written, 23 November 2026 (board row GR).
+23 November 2026 (board row GR).
 
 `Becoming.Sampling` reads a web and a flow at strictly increasing times and asks of the laws of one
 step what holds across a coarse step where it holds across the fine steps inside it, what does not

@@ -8,7 +8,7 @@ import OperationalSpace.Models.QuantumL3
 /-!
 # Core Kernel II — Single Unified Periodic Table (`OperationalSpace.PeriodicTable`)
 
-AI-written (Core Kernel II, 28 November 2026). The single unified Periodic Table of Core Kernel II
+Core Kernel II, 28 November 2026. The single unified Periodic Table of Core Kernel II
 uniting substrate-universal laws (`L0`–`L3`), Model A (Classical `L2` & continuous Donsker–Varadhan),
 Model B (Quantum `L3` non-commutative operator breaks), exact downward recovery, boundary
 counterexamples, and an extensible `PeriodicDomainRow` schema for downstream domain packages
@@ -166,7 +166,8 @@ abbrev QuadrantIIClassical : Prop :=
 
 /-- **Quadrant III (Model B — Quantum `L3` Non-Commutative Breaks):**
 Direct `L3` CPTP trace-distance DPI from `baseDist_dpi`, all four matrix-free Tier +1 breaks
-(incompatibility, disturbance, Bell/CHSH Tsirelson violation, Barnum pure-state no-broadcasting),
+(incompatibility, disturbance, a CHSH value `2 * √2 > 2` at one Bell state, Barnum pure-state
+no-broadcasting),
 plus Type I commutant-drain blindness & subalgebra-widening healing. -/
 abbrev QuadrantIIIQuantum : Prop :=
   -- (III.1) Direct L3 CPTP traceDist-DPI via baseDist_dpi

@@ -10,7 +10,7 @@ import QuantumOperatorLayer.EvaluativeFirewallBridge
 /-!
 # Unified `L0–L3` Periodic Table & Multi-Dimensional Firewall (`OpenOntology.PeriodicTable`)
 
-AI-written (Track A `#23 OpenOntology`, 28 November 2026). Master cross-layer synthesis joining
+Track A `#23 OpenOntology`, 28 November 2026. Master cross-layer synthesis joining
 `OpenOntology.Core` (`L1`, `0` authored axioms), `OpenOntology.ScaleCondensation` (`L1`, `0`
 authored axioms), `OpenOntology.ContinuousCondensation` (`L2`, Mathlib),
 `OpenOntology.OperatorTower` (`L3`, Mathlib), `UniversalKernel`, `ScaleIrreducibility.PeriodicTable`,

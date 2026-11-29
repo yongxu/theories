@@ -275,7 +275,7 @@
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rr-revision-routes/NOTE.md",
       "role": "integration",
-      "sha256": "b35ad5f80d63e1ced810723445dbbed9f5ac8740906d7b655605b18f1df58824"
+      "sha256": "33d89f9b4c2d01662d42c3242eedfbf693f4809c151987153c923069e560a706"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rr-revision-routes/REVIEW.md",
@@ -290,7 +290,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

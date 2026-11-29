@@ -4,7 +4,7 @@ import OpenOntology.ScaleCondensation
 /-!
 # Harm-Aware Scale Condensation, Minority Erasure, & Coalition Phase Transitions (`ConcernEmergence.ScaleConcern`)
 
-AI-written (Deep-Water Track B `#26 ConcernEmergence`, 28 November 2026). Pure `0`-authored-axiom `L1`
+Deep-Water Track B `#26 ConcernEmergence`, 28 November 2026. Pure `0`-authored-axiom `L1`
 module compiled without Mathlib (`0` Mathlib imports, `0` authored axioms across every authored
 declaration — compiler-generated `*.injEq` helpers on `propext` are audited separately and never
 used inside authored proofs — `0` `Classical.choice`, `0` `Quot.sound`, `0` `funext`, `0` `sorry`,
@@ -2335,10 +2335,12 @@ structure ScaleConcernWitness : Type 2 where
   coreWitness : ConcernEmergenceWitness
   loveParams : GenerativeViability.LoveFieldWitnessParams
 
-/-- Non-hollow L1 multi-scale concern law combining open-ontology concern emergence, W3 harm-aware
-3-block condensation kernel, non-sealing multi-scale expansion, and `GenuineLoveFieldLaw`. -/
-def GenuineScaleConcernLaw (w : ScaleConcernWitness) : Prop :=
-  GenuineConcernEmergenceLaw w.coreWitness ∧
+/-- Two conjuncts on the witness, `ConcernKeptNonSealingEntitiesGrow w.coreWitness` and
+`GenerativeViability.GenuineLoveFieldLaw w.loveParams`, plus two closed facts at the fixed W3
+stages that do not depend on `w`: the `w3HarmMacroStage` viability kernel holds at
+`(w3BlockT, (5, 3))`, and `w3MacroToNextHandoff.pullback` is not `ConcernSealing`. -/
+def ScaleConcernKeptNonSealingEntitiesGrow (w : ScaleConcernWitness) : Prop :=
+  ConcernKeptNonSealingEntitiesGrow w.coreWitness ∧
   GenerativeViability.GenuineLoveFieldLaw w.loveParams ∧
   Viability.Kernel w3HarmMacroStage.base.proc w3HarmMacroStage.base.fullGuard (w3BlockT, (5, 3)) ∧
   ¬ ConcernSealing w3MacroToNextHandoff.pullback
@@ -2347,59 +2349,62 @@ def canonicalScaleConcernWitness : ScaleConcernWitness where
   coreWitness := canonicalConcernWitness
   loveParams := GenerativeViability.witnessLoveFieldParams
 
-theorem genuineScaleConcernLaw_inhabited :
-    GenuineScaleConcernLaw canonicalScaleConcernWitness :=
-  ⟨genuineConcernEmergenceLaw_inhabited,
+/-- `ScaleConcernKeptNonSealingEntitiesGrow` holds at `canonicalScaleConcernWitness`, whose core
+witness is `canonicalConcernWitness` and whose love-field parameters are
+`GenerativeViability.witnessLoveFieldParams`. -/
+theorem scaleConcernKeptNonSealingEntitiesGrow_canonical :
+    ScaleConcernKeptNonSealingEntitiesGrow canonicalScaleConcernWitness :=
+  ⟨concernKeptNonSealingEntitiesGrow_towerStep,
    GenerativeViability.genuineLoveFieldLaw_inhabited,
    w3_micro_to_nextScale_concern_chain.2.1,
    w3_micro_to_nextScale_concern_chain.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /-- **Multi-Scale Concern Evaluative Firewall (`scaleConcern_evaluative_firewall`):**
 Directly joins `concernEmergence_evaluative_firewall` AND `GenerativeViability.loveField_evaluative_firewall`,
-plus proves `GenuineScaleConcernLaw` entails NONE of `Unrestricted`, `NonWindowMyopic`,
+plus proves `ScaleConcernKeptNonSealingEntitiesGrow` entails NONE of `Unrestricted`, `NonWindowMyopic`,
 `BothSupported` preference, or either direction of symmetric stochastic risk attitude. -/
 theorem scaleConcern_evaluative_firewall {Pos F : Type} (p : Pos) (f : F)
     (region : Pos → F → Prop) (outside : ∃ p' f', ¬ region p' f') (T N K : Nat) :
-    (GenuineScaleConcernLaw canonicalScaleConcernWitness ∧
-      GenuineConcernEmergenceLaw canonicalConcernWitness ∧
+    (ScaleConcernKeptNonSealingEntitiesGrow canonicalScaleConcernWitness ∧
+      ConcernKeptNonSealingEntitiesGrow canonicalConcernWitness ∧
       GenerativeViability.GenuineLoveFieldLaw GenerativeViability.witnessLoveFieldParams) ∧
     (¬ (∀ (w : ScaleConcernWitness) (sig : Pos → Nat → F → Prop),
-        GenuineScaleConcernLaw w → Unrestricted sig) ∧
+        ScaleConcernKeptNonSealingEntitiesGrow w → Unrestricted sig) ∧
      ¬ (∀ (w : ConcernEmergenceWitness) (sig : Pos → Nat → F → Prop),
-        GenuineConcernEmergenceLaw w → Unrestricted sig) ∧
+        ConcernKeptNonSealingEntitiesGrow w → Unrestricted sig) ∧
      ¬ (∀ (lp : GenerativeViability.LoveFieldWitnessParams) (sig : Pos → Nat → F → Prop),
         GenerativeViability.GenuineLoveFieldLaw lp → Unrestricted sig)) ∧
     (¬ (∀ (w : ScaleConcernWitness) (wt : Pos → Nat → F → Nat),
-        GenuineScaleConcernLaw w →
+        ScaleConcernKeptNonSealingEntitiesGrow w →
         EvaluativeIndependence.PositiveWeight wt →
         EvaluativeIndependence.NonWindowMyopic wt T N K)) ∧
     (¬ (∀ (w : ScaleConcernWitness)
           (ord : EvaluativeIndependence.TwoPartyProfile → EvaluativeIndependence.TwoPartyProfile → Prop),
-        GenuineScaleConcernLaw w →
+        ScaleConcernKeptNonSealingEntitiesGrow w →
         EvaluativeIndependence.StrictOrder ord →
         EvaluativeIndependence.StrictParetoMonotone ord →
         ∀ a b, EvaluativeIndependence.BothSupported b → ¬ EvaluativeIndependence.BothSupported a → ord b a) ∧
      ¬ (∀ (w : ScaleConcernWitness)
           (pref : EvaluativeIndependence.TwoOutcomeLottery → EvaluativeIndependence.TwoOutcomeLottery → Prop),
-        GenuineScaleConcernLaw w →
+        ScaleConcernKeptNonSealingEntitiesGrow w →
         EvaluativeIndependence.StrictOrder pref →
         EvaluativeIndependence.SwapInvariant pref →
         EvaluativeIndependence.StochasticDominanceMonotone pref →
         pref EvaluativeIndependence.riskyLottery EvaluativeIndependence.safeLottery) ∧
      ¬ (∀ (w : ScaleConcernWitness)
           (pref : EvaluativeIndependence.TwoOutcomeLottery → EvaluativeIndependence.TwoOutcomeLottery → Prop),
-        GenuineScaleConcernLaw w →
+        ScaleConcernKeptNonSealingEntitiesGrow w →
         EvaluativeIndependence.StrictOrder pref →
         EvaluativeIndependence.SwapInvariant pref →
         EvaluativeIndependence.StochasticDominanceMonotone pref →
         pref EvaluativeIndependence.safeLottery EvaluativeIndependence.riskyLottery)) := by
   have hCoreFw := concernEmergence_evaluative_firewall p f region outside T N K
   have hLoveFw := GenerativeViability.loveField_evaluative_firewall p f region outside T N K
-  have hInh := genuineScaleConcernLaw_inhabited
+  have hInh := scaleConcernKeptNonSealingEntitiesGrow_canonical
   have hNotUnrScale : ¬ (∀ (w : ScaleConcernWitness) (sig : Pos → Nat → F → Prop),
-      GenuineScaleConcernLaw w → Unrestricted sig) :=
+      ScaleConcernKeptNonSealingEntitiesGrow w → Unrestricted sig) :=
     (EvaluativeIndependence.independent_of_dynamics
-      (D := ScaleConcernWitness) (V := Pos → Nat → F → Prop) GenuineScaleConcernLaw).cannot_entail
+      (D := ScaleConcernWitness) (V := Pos → Nat → F → Prop) ScaleConcernKeptNonSealingEntitiesGrow).cannot_entail
       (Target := Unrestricted) (v := fun _ _ _ => True) hInh
       (v₀ := fun _ _ _ => False) (fun u => u (p, 0, f))
   have hNotMyop := EvaluativeIndependence.nonWindowMyopic_not_entails
@@ -2411,7 +2416,7 @@ theorem scaleConcern_evaluative_firewall {Pos F : Type} (p : Pos) (f : F)
     hNotMyop,
     ⟨hNotBoth, hNotRisk.1, hNotRisk.2⟩⟩
 
-/-! ## W3 return paths and successor observations (AI-written, Phase L2) -/
+/-! ## W3 return paths and successor observations (Phase L2) -/
 
 /-- Under W3's harm-aware selector a second update reverses the first. Hence every finite
 closed-loop path has a return path, including paths on which FF and FT exchange places. -/
@@ -2446,7 +2451,7 @@ theorem w3_unique_successor_harm_profile (s : Bool × Bool) (a : W3Act) :
   exact (condense_rep _ _ w3HarmEq_equiv mem_dom4 d).symm.trans
     ((condense_eq_iff _ _ w3HarmEq_equiv mem_dom4 _ _).mpr ((identifies _ _).mp hd))
 
-/-! ## Comparing responses with several outcomes (AI-written, Phase L2) -/
+/-! ## Comparing responses with several outcomes (Phase L2) -/
 
 /-- Hoare lifting of an outcome comparison. Each outcome of b is exceeded by some outcome of a. -/
 def HoareBetter {S A C : Type} (F : Frame S A C) (better : S → S → Prop) (s : S) (a b : A) :

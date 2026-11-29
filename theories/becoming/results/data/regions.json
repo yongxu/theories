@@ -3110,6 +3110,46 @@
       "region": "knowing",
       "base": "periphery",
       "note": "ConcernEmergence (#26): 66 L1 0-authored-axiom thms for anti-aliasing/anti-relabel ConcernPullback, harm-aware Moore condensation & dom4 uniqueness, L2 replicator/bistable/discount phase transitions & 1/8 leakage sharpness, native L3 QuantumConcernStage, zero-free-parameter CoupledThreeLayerCoreLaw, and 4-dim firewall"
+    },
+    "a-selection-read-from-its-share-closed-over-its-reserve": {
+      "region": "map",
+      "base": "general",
+      "note": "LockedReserve: a selection whose rule is read from its own share, closed over the reserve it draws on; a floor kept under two tests at one course, and the kernel left by a stated step while the late reading favours"
+    },
+    "a-network-of-dissipative-parts-is-one-part": {
+      "region": "map",
+      "base": "general",
+      "note": "Kernel.DissipativeOpen: a network of dissipative nodes pooled into one dissipative component under Interchange, with the kernel pair, two Stock trace laws and the Willems real laws as calls"
+    },
+    "control-kernel-and-policy-certificate": {
+      "region": "map",
+      "base": "frame",
+      "note": "control step at the kernel fixed point; policy certificate; closed loop; GuardHorizon and Pillar 1 as cases"
+    },
+    "expected-dissipation-and-the-sublevel-exit-bound": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "dissipation in expectation; Ville exit bound; sure case by the kernel sublevel law"
+    },
+    "data-processing-as-dissipation": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "DPI as zero-supply dissipativity; relative-entropy DPI from Donsker-Varadhan"
+    },
+    "reading-an-answer-through-a-summary": {
+      "region": "knowing",
+      "base": "general",
+      "note": "judge through a summary; alike on merged states; chooser converse; cases in Readout, Courses, PartialReadout, Regrouping, Laws"
+    },
+    "stabilization-from-witnessed-bounds": {
+      "region": "map",
+      "base": "general",
+      "note": "witnessed-rank stabilization; bounded-rank chain and Refinement as cases"
+    },
+    "control-by-a-policy-that-reads-through-a-relation": {
+      "region": "map",
+      "base": "frame",
+      "note": "observed control: strict inside the control kernel; common response as the whole-carrier case"
     }
   },
   "modules": {
@@ -3767,6 +3807,16 @@
       "region": "significance",
       "base": "old-base",
       "note": "R47 widening along a reading; widening over grown world"
+    },
+    "Becoming.ControlKernel": {
+      "region": "map",
+      "base": "frame",
+      "note": "control step at the kernel fixed point; policy certificate; closed loop as box kernel"
+    },
+    "Becoming.ObservedControl": {
+      "region": "map",
+      "base": "frame",
+      "note": "control by a policy reading through a relation; strict inside the control kernel; common response as the whole-carrier case"
     },
     "Becoming.GuardHorizon": {
       "region": "map",
@@ -5578,6 +5628,41 @@
       "region": "map",
       "base": "general",
       "note": "ECW4 minimal way-under-a-rule step core separated from Spine"
+    },
+    "Becoming.LaxChain": {
+      "region": "map",
+      "base": "general",
+      "note": "N-level chain of lax simulations along a refinement family: accumulated slack in per-link data for every depth and kernel transfer through the chain; sufficient, not attained; contractive links only"
+    },
+    "Becoming.LaxChainWitness": {
+      "region": "map",
+      "base": "general",
+      "note": "push-and-damp tower of any depth with slack at every link and its kernel; four-level instance and a contrast with guard 10 left; a doubling chain with moduli 2d, where the identity is refuted as modulus"
+    },
+    "Becoming.OpenLaxComposition": {
+      "region": "map",
+      "base": "general",
+      "note": "N open components over one substrate as a fold of OpenSubLaxSim.compose closed by one law, part replacement by smaller moduli, and ThreePartWitness; block stride 1 in every instance"
+    },
+    "Becoming.SealedLaxComposition": {
+      "region": "map",
+      "base": "general",
+      "note": "a cluster with its own hidden substrate, sealed by hide, as one open component of an outer substrate with slack explicit in the inner moduli; per-level bound and depth-2 closing; SealedPairWitness; block stride 1 in every instance, one sampling schedule, no theorem over depth"
+    },
+    "Becoming.LockedReserve": {
+      "region": "map",
+      "base": "general",
+      "note": "a selection whose rule is read from its share, closed by hide over the reserve it draws on: drained along the lock's own course, kept where the late reading turns at the step after the reserve is low, left where it still favours before"
+    },
+    "Becoming.LockedReserveCases": {
+      "region": "map",
+      "base": "general",
+      "note": "LockedReserve on counts: pooled readings of readers drawn from the selected and DrawnShaping's shaped readings, with numbers"
+    },
+    "Becoming.SpineLockedReserve": {
+      "region": "map",
+      "base": "general",
+      "note": "the three-pillar alignment spine with LockedReserve as a fourth pillar on the same shared substrate; the shared warning still assumed"
     }
   }
 }

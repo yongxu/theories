@@ -748,10 +748,10 @@ theorem w3MicroConeStage_exhausts_at_reserve_5_probe
             "src_path": path_cont,
             "mode": "append_probe_replace",
             "end_marker": "end ConcernEmergence.ContinuousPhase",
-            "target_decl": "supercritical_wide_concern_invades_probe",
-            "mutation_summary": "Weaken strict supercritical inequality c < effectiveCoupling * b to ≤ inside positive-controlled supercritical_wide_concern_invades_probe",
+            "target_decl": "assortOrbit_kernel_to_one_of_lt_coupling_probe",
+            "mutation_summary": "Weaken strict supercritical inequality c < effectiveCoupling * b to ≤ inside positive-controlled assortOrbit_kernel_to_one_of_lt_coupling_probe",
             "positive_snippet": """
-theorem supercritical_wide_concern_invades_probe
+theorem assortOrbit_kernel_to_one_of_lt_coupling_probe
     (P : AssortmentParams) {x₀ : ℝ}
     (hx0 : 0 < x₀) (hx1 : x₀ < 1)
     (hSuper : P.c < effectiveCoupling P * P.b) :
@@ -759,7 +759,7 @@ theorem supercritical_wide_concern_invades_probe
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧
       (∀ n : ℕ, assortOrbit P x₀ n < 1 ∧ 1 - assortOrbit P x₀ n ≤ σ ^ n * ((1 - x₀) / x₀)) ∧
       (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 1 - ε < assortOrbit P x₀ n) :=
-  supercritical_wide_concern_invades_and_persists P hx0 hx1 hSuper
+  assortOrbit_kernel_to_one_of_lt_coupling P hx0 hx1 hSuper
 """,
             "target": "(hSuper : P.c < effectiveCoupling P * P.b)",
             "replacement": "(hSuper : P.c ≤ effectiveCoupling P * P.b)",
@@ -1071,8 +1071,6 @@ def run_rule9_kernel_dependency_check(lean_command: list[str], lean_env: dict[st
     joins: list[tuple[str, str]] = [
         ("ConcernEmergence.concernHandoff_preserves_concern_obligations", "OpenOntology.admissibleHandoff_preserves_source_obligation"),
         ("ConcernEmergence.open_concern_universal_non_sealing", "OpenOntology.open_ontology_universal_non_sealing"),
-        ("ConcernEmergence.endogenous_concern_widening_phase_transition", "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h"),
-        ("ConcernEmergence.endogenous_concern_widening_phase_transition", "Becoming.EndogenousOrder.adaptive_order_converges_increasingInOwn"),
         ("ConcernEmergence.greedy_multi_entity_concern_barrier", "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent"),
         ("ConcernEmergence.scope_ladder_concern_escalation", "Becoming.EvaluativeIndependence.scope_ladder_strict_separations"),
         ("ConcernEmergence.ScaleConcern.harmContextEq_core_is_coarsest_harm_lumpable", "Becoming.«定后遍后则核为其内最粗同行之类»"),

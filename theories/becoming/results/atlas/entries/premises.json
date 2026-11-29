@@ -36676,7 +36676,7 @@
       "en": "positive viability floors, duty-cycle care cone (P * dB <= give <= P * sA), enabling autonomy (drawB <= soloRenewEnab), and collective surplus covering verified vulnerability (dBase + vulnCap <= Y)"
     },
     "statement": {
-      "en": "duty_cycle_care_cone_viable_and_rescues assumes 0 < period, drawA <= renewA, renewB <= drawB, initial headroom, and P * (drawB - renewB) <= give <= P * (renewA - drawA); possessive_vs_enabling_coupled_reserve_fiber_split assumes soloRenewPoss < drawB <= soloRenewEnab; symmetric_careFieldGate_admits_vulnerability_and_blocks_predation assumes floor <= R0, dBase + vulnCap <= Y, and downstreamSupport < feedbackSupport; l2_stochastic_care_field_capacity_iff assumes real-valued rates sAct, pVuln, dVuln, pPred, dPred."
+      "en": "duty_cycle_care_cone_viable_and_rescues assumes 0 < period, drawA <= renewA, renewB <= drawB, initial headroom, and P * (drawB - renewB) <= give <= P * (renewA - drawA); possessive_vs_enabling_coupled_reserve_fiber_split assumes soloRenewPoss < drawB <= soloRenewEnab; symmetric_careFieldGate_admits_vulnerability_and_blocks_predation assumes floor <= R0, dBase + vulnCap <= Y, and downstreamSupport < feedbackSupport."
     },
     "kind": "hypothesis of a law",
     "lean": [
@@ -36685,7 +36685,6 @@
       "GenerativeViability.assimilation_collapses_while_plurality_survives",
       "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
       "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
-      "GenerativeViability.l2_stochastic_care_field_capacity_iff",
       "GenerativeViability.love_field_cross_layer_periodic_table"
     ],
     "holds_in": [
@@ -36755,13 +36754,13 @@
       "ConcernEmergence.ScaleConcern.harmBehavRefineEq_stabilized_congruent",
       "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4",
       "ConcernEmergence.ScaleConcern.w3_macro_kernel_lifts_to_micro_closedLoop",
-      "ConcernEmergence.ContinuousPhase.bistable_critical_mass_phase_transition",
+      "ConcernEmergence.ContinuousPhase.synergyOrbit_two_basins_at_tippingPoint",
       "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff",
       "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
       "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table"
     ],
     "holds_in": [
-      "ConcernEmergence.genuineConcernEmergenceLaw_inhabited",
+      "ConcernEmergence.concernKeptNonSealingEntitiesGrow_towerStep",
       "ConcernEmergence.PeriodicTable.coupledThreeLayerCoreLaw_inhabited",
       "ConcernEmergence.PeriodicTable.concernPhaseRegimeBundleLaw_inhabited"
     ],

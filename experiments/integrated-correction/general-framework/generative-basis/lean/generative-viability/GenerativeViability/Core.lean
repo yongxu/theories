@@ -13,7 +13,7 @@ import Becoming.OpenedCorrection
 /-!
 # Generative Viability Core (`GenerativeViability.Core`)
 
-AI-written (Stage 2A formalization, 27 November 2026) on branch `feat/generative-viability-core-20261127`.
+Stage 2A formalization, 27 November 2026 on branch `feat/generative-viability-core-20261127`.
 Zero Mathlib imports (`Init` + frozen `Becoming.*` only), zero authored axioms, zero `sorry`/`admit`,
 zero `MARKET_WORDS` in declaration names.
 

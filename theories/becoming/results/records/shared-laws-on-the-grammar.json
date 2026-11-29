@@ -1035,7 +1035,7 @@
         "Becoming.not_within_of_closed",
         "Becoming.withinClosure_iff_within"
       ],
-      "sha256": "0aed531d55ec9919542d92cf30f13b0ba9271d47c6e61d94caf746dd51cd8765"
+      "sha256": "cd928fb5677dc7e77cab6918d10ef462d4cbf9fe0fac55b3e6042f1140e2ef6f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
@@ -1082,7 +1082,7 @@
         "Becoming.determined_iff_fixed",
         "Becoming.goAlikeUnder_iff_alike"
       ],
-      "sha256": "cdbdea3a11fdd12a7496e0017e179c04527ad7d4a5ff0f14c94a5f01f94fbc46"
+      "sha256": "705b301c0e12a4b8393cbc46f08ddd19b8b6240d747cd9122b0b3651a2212380"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Mechanism.lean",
@@ -1099,7 +1099,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/IdentificationRuns.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "e91d695ef6ab3808e392940206f3aa212ab26ac0578f07e1015fa49b784ef1a9"
+      "sha256": "e18cc3cf73fb2e1489958d9dcc9fff0408603c512697dc441fc26002d23eb627"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarRegularity.lean",
@@ -1206,7 +1206,7 @@
       "declarations": [
         "Becoming.Learning.lasso_of_held"
       ],
-      "sha256": "9a13040de7a80fe16f30c471a6e03fea5db9a60852b33eda881293f6e8d0029b"
+      "sha256": "efe400d362ee5755059a7bbe529ad68252f1ecd3cce07e3f463e7be0a6000b3f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Junctures.lean",
@@ -1345,7 +1345,7 @@
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
       "role": "integration",
-      "sha256": "be57708ea1ea57368bf7d55cdcf74ba53c2c37e340ec2caecf5185007072962f"
+      "sha256": "e79c8a6f7d26927eaf300c3ce7a673f6ade9ed6b099298791ce1166c67426c77"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/OU3b2-NOTES.md",
@@ -1375,7 +1375,7 @@
     {
       "path": "theories/becoming/chapters/01-ROOT.md",
       "role": "statement",
-      "sha256": "af20ced94762031eb172acb229ff61a081435ca736bce924b66e793d521a404d"
+      "sha256": "c25153c568b2ec997746ad86ed17deddf302371bb915677460043deb4188b90b"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3c-anchors-on-the-grammar/AUDIT.md",
@@ -1523,12 +1523,12 @@
         "Becoming.Learning.goAlike_iff_lumped",
         "Becoming.Learning.lumped_iff_fixed_image"
       ],
-      "sha256": "c8a10191f1725229685e77d58622fbd036429e1b50b7c4a84fdd0b1616d2dc86"
+      "sha256": "044356a40daac76c5c6be3b02a9abaa55848b082c3a8f1e0a04e47b3f64ebb32"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

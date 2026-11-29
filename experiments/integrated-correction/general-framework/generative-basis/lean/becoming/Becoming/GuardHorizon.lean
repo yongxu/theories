@@ -2,6 +2,7 @@ import Becoming.Acceptance
 import Becoming.Viability
 import Becoming.Keeping
 import Becoming.CommonResponse
+import Becoming.ControlKernel
 
 /-!
 # Guard horizon: keeping a guard by a choice of moves, over a horizon, from readings
@@ -25,7 +26,13 @@ the kernel asks that no course leave the guard.
   for n steps (`iter_iff_viable`). If a list covers the guard, the states viable for its length
   form a closed set (`viable_closed`). Viability at that length is equivalent to viability at
   every horizon and to membership in some closed set (`viable_iff_every_horizon`,
-  `viable_iff_closed`).
+  `viable_iff_closed`). `viable_iff_closed` is the core's `Iteration.iter_iff_gfp` at the choice
+  step, through `ControlKernel.ctrlKernel_iff_iter`. On four kinds of state, one move keeps the
+  guard from state 1 while another leaves it: at the list's length the choice step's iterate holds
+  state 1 and the iterate over all moves does not (`OneMoveKeeps.iterates_at_length`,
+  `OneMoveKeeps.one_viable_not_kernel`). Without a list of the guard, state `k + 1` is in iterate
+  `k` of a descending process for every `k` while no state is in the greatest fixed point
+  (`Descent.in_iterate`, `Descent.not_in_gfp`).
 * **Loss.** From guard failure, n applications of `loseStep` or `lostStep` exclude viability at
   n (`not_viable_of_loss`, `lost_not_viable`). The steps agree if enabling is decided at each
   state and move (`lost_iff_lose`). If all states and moves are listed, loss by `lostStep` one step
@@ -122,8 +129,8 @@ theorem shielded_choice {n : Nat} {s : S} {q : A → Int} {lift : Int} (positive
 /-! ## Closed sets and the core's certificates -/
 
 /-- A set within the guard where some enabled move stays in the set. -/
-def Closed (K : S → Prop) : Prop :=
-  ∀ s, K s → guard s ∧ ∃ a, Enabled P s a ∧ ∀ t, P.step s a t → K t
+abbrev Closed (K : S → Prop) : Prop :=
+  Kernel.Modal.PostFixed (ControlKernel.ctrlOp P (Enabled P) guard) K
 
 section Choices
 
@@ -134,12 +141,12 @@ universe u v
 variable {S : Type u} {A : Type v} (P : Process S A) (guard : S → Prop)
 
 /-- The guard holds and some enabled move takes every outcome into the given class. -/
-def choiceStep (X : S → Prop) (s : S) : Prop :=
-  guard s ∧ ∃ a, Enabled P s a ∧ ∀ t, P.step s a t → X t
+abbrev choiceStep (X : S → Prop) (s : S) : Prop :=
+  ControlKernel.ctrlOp P (Enabled P) guard X s
 
 /-- The choice step is monotone in the predicate allowed for outcomes. -/
 theorem choice_mono : MonotoneStep (choiceStep P guard) :=
-  fun sub _ ⟨inside, a, live, later⟩ => ⟨inside, a, live, fun t st => sub t (later t st)⟩
+  fun sub => ControlKernel.ctrlOp_mono P (Enabled P) guard _ _ sub
 
 variable {S A : Type} {P : Process S A} {guard : S → Prop}
 
@@ -186,8 +193,7 @@ theorem viable_iff_every_horizon (within : ∀ x, guard x → x ∈ all) :
 closed set contains it. -/
 theorem viable_iff_closed (within : ∀ x, guard x → x ∈ all) :
     Viable P guard all.length s ↔ ∃ K, Closed P guard K ∧ K s :=
-  ⟨fun kept => ⟨_, viable_closed within, kept⟩,
-   fun ⟨_, closed, held⟩ => closed_viable P guard closed all.length s held⟩
+  (iter_iff_viable all.length s).symm.trans (ControlKernel.ctrlKernel_iff_iter within s).symm
 end ListedChoices
 
 /-- **A certificate of the core's viability law with an enabled move at each configuration is
@@ -212,6 +218,119 @@ theorem kernel_viable {s : S} (kept : Viability.Kernel P guard s)
       match live t reach with
       | ⟨a, enabled⟩ => ⟨a, enabled, fun _ st => reach.trans (Reach.of_step st)⟩⟩)
     n s (Reach.refl P s)
+
+/-! ## One move keeps the guard while another leaves it -/
+
+namespace OneMoveKeeps
+
+/-- State 0 stays at 0. From state 1 the move `true` leads to 0 and the move `false` to 2. State 2
+leads to 3, and every state from 3 on stays where it is. Every move is enabled at every state. -/
+def plant : Process Nat Bool :=
+  ⟨fun s a t => match s with
+    | 0 => t = 0
+    | 1 => t = cond a 0 2
+    | 2 => t = 3
+    | n + 3 => t = n + 3⟩
+
+/-- The states below 3. -/
+def safe (s : Nat) : Prop := s < 3
+
+/-- The list `[0, 1, 2]` holds every state below 3. -/
+theorem listed : ∀ x, safe x → x ∈ [0, 1, 2]
+  | 0, _ => .head _
+  | 1, _ => .tail _ (.head _)
+  | 2, _ => .tail _ (.tail _ (.head _))
+  | _ + 3, h => absurd
+      (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ h)))
+      (Nat.not_lt_zero _)
+
+/-- The class of states 0 and 1 is preserved by the choice step, by the move `true` at both, so
+state 1 is in `Kernel.Modal.Gfp` of the choice step. -/
+theorem one_in_choice_gfp : Kernel.Modal.Gfp (choiceStep plant safe) 1 :=
+  ⟨fun s => s = 0 ∨ s = 1,
+   fun s h => match s, h with
+     | _, .inl rfl => ⟨Nat.zero_lt_succ 2, true, ⟨0, rfl⟩, fun _ step => .inl step⟩
+     | _, .inr rfl =>
+       ⟨Nat.succ_lt_succ (Nat.zero_lt_succ 1), true, ⟨0, rfl⟩, fun _ step => .inl step⟩,
+   .inr rfl⟩
+
+/-- The class of state 0 alone is preserved by the guarded step over all moves. -/
+theorem zero_in_box_gfp : Kernel.Modal.Gfp (Kernel.Modal.guardBoxOp (Steps plant) safe) 0 :=
+  ⟨fun s => s = 0,
+   fun s h => match s, h with
+     | _, rfl => ⟨Nat.zero_lt_succ 2, fun _ ⟨_, step⟩ => step⟩,
+   rfl⟩
+
+/-- No class preserved by the guarded step over all moves holds state 1: from 1 the move `false`
+leads to 2, from 2 every move leads to 3, and 3 is not below 3. -/
+theorem one_not_in_box_gfp :
+    ¬ Kernel.Modal.Gfp (Kernel.Modal.guardBoxOp (Steps plant) safe) 1 :=
+  fun ⟨_, post, h⟩ =>
+    Nat.lt_irrefl 3 (post 3 ((post 2 ((post 1 h).2 2 ⟨false, rfl⟩)).2 3 ⟨true, rfl⟩)).1
+
+/-- At the length of the list `[0, 1, 2]`: state 1 is in the iterate of the choice step and not in
+the iterate of the guarded step over all moves, and state 0 is in the latter. Each part is
+`Iteration.iter_iff_gfp` applied to a preserved class or to the absence of one; no iterate is
+computed. -/
+theorem iterates_at_length :
+    Iteration.iter (choiceStep plant safe) safe [0, 1, 2].length 1 ∧
+      ¬ Iteration.iter (regionStep (Steps plant) safe) safe [0, 1, 2].length 1 ∧
+      Iteration.iter (regionStep (Steps plant) safe) safe [0, 1, 2].length 0 :=
+  ⟨(Iteration.iter_iff_gfp (choice_mono plant safe) (fun _ _ h => h.1) listed 1).mpr
+      one_in_choice_gfp,
+   fun h => one_not_in_box_gfp
+     ((Iteration.iter_iff_gfp (region_mono (Steps plant) safe) (fun _ _ h => h.1) listed 1).mp h),
+   (Iteration.iter_iff_gfp (region_mono (Steps plant) safe) (fun _ _ h => h.1) listed 0).mpr
+      zero_in_box_gfp⟩
+
+/-- Under the guarded step over all moves, state 1 is in the first iterate and not in the second:
+two applications are needed, against the list's length of three. -/
+theorem box_depth :
+    Iteration.iter (regionStep (Steps plant) safe) safe 1 1 ∧
+      ¬ Iteration.iter (regionStep (Steps plant) safe) safe 2 1 :=
+  ⟨⟨Nat.succ_lt_succ (Nat.zero_lt_succ 1), fun _ ⟨a, step⟩ =>
+      match a, step with
+      | true, h => Eq.subst (motive := safe) (Eq.symm h) (Nat.zero_lt_succ 2)
+      | false, h => Eq.subst (motive := safe) (Eq.symm h) (Nat.lt_succ_self 2)⟩,
+   fun h => Nat.lt_irrefl 3 ((h.2 2 ⟨false, rfl⟩).2 3 ⟨true, rfl⟩)⟩
+
+/-- State 1 keeps the guard for three steps by a choice of moves, while some course from it leaves
+the guard. -/
+theorem one_viable_not_kernel :
+    Viable plant safe [0, 1, 2].length 1 ∧ ¬ Viability.Kernel plant safe 1 :=
+  ⟨(viable_iff_closed listed).mpr one_in_choice_gfp,
+   fun kept => one_not_in_box_gfp (Viability.kernel_iff_gfp.mp kept)⟩
+
+end OneMoveKeeps
+
+/-! ## Without a list of the guard, no depth suffices -/
+
+namespace Descent
+
+/-- Each state steps to the one below it; state 0 has no step. -/
+def plant : Process Nat Unit := ⟨fun s _ t => s = t + 1⟩
+
+/-- With the guard "not 0", state `k + 1` is in iterate `k` of the guarded step, for every `k`. -/
+theorem in_iterate : ∀ k : Nat,
+    Iteration.iter (regionStep (Steps plant) (fun s => s ≠ 0)) (fun s => s ≠ 0) k (k + 1)
+  | 0 => Naturals.succ_ne_zero 0
+  | k + 1 => ⟨Naturals.succ_ne_zero (k + 1), fun _ ⟨_, step⟩ => Nat.succ.inj step ▸ in_iterate k⟩
+
+/-- A class preserved by the guarded step holds 0 if it holds any state. -/
+theorem reaches_zero {K : Nat → Prop}
+    (post : Kernel.Modal.PostFixed
+      (Kernel.Modal.guardBoxOp (Steps plant) (fun s => s ≠ 0)) K) :
+    ∀ n, K n → K 0
+  | 0, h => h
+  | n + 1, h => reaches_zero post n ((post (n + 1) h).2 n ⟨(), rfl⟩)
+
+/-- No state is in `Kernel.Modal.Gfp` of the guarded step: with the list premise of
+`Iteration.iter_iff_gfp` dropped, its conclusion fails at every depth `k`, at state `k + 1`. -/
+theorem not_in_gfp (n : Nat) :
+    ¬ Kernel.Modal.Gfp (Kernel.Modal.guardBoxOp (Steps plant) (fun s => s ≠ 0)) n :=
+  fun ⟨_, post, h⟩ => (post 0 (reaches_zero post n h)).1 rfl
+
+end Descent
 
 /-! ## Loss over a horizon -/
 

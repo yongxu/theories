@@ -94,7 +94,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoopSwitchoverBridge.lean",
       "role": "proof",
-      "sha256": "3bd4c42726cd3adb8ae99a9eb4838f8791c7337b0ef67eca54a4fdc8d36e0616",
+      "sha256": "397eb8223865d7f667c05900b019b62e810700dcc32eec53d307dc4124aa04e5",
       "declarations": [
         "Becoming.SeamLoopSwitchoverBridge.switchoverStep_upgrade_inv",
         "Becoming.SeamLoopSwitchoverBridge.trace_zeroSwitchDraw_iff_epoch",
@@ -114,7 +114,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

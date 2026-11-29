@@ -245,7 +245,7 @@
         "Becoming.EndogenousOrder.EndogenousFirewallWitness.system",
         "Becoming.EndogenousOrder.EndogenousFirewallWitness.firewall_holds"
       ],
-      "sha256": "7e50074a1f9c77cf5e233adb8c7e1ea48f01bed2aa9e6db58223387f0c280d2b"
+      "sha256": "694c7d36797593ac0242f442001a07f2479921f177b181627a4ae2ca8fc07614"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u4-2026-11-24/NOTE.md",
@@ -255,7 +255,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

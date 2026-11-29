@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-29T15:02:32+00:00",
   "statement": {
     "en": "Across L1 (zero axioms), L2 (FEP/CF2/plasticity/horizon), and L3 (Type I subalgebras), inhibitory hold buys probe steps to avoid mismatch debit, reserve and attentional schedule couple bidirectionally, and parametric OrderedScale laws span L1-L3."
   },
@@ -109,7 +109,7 @@
     },
     {
       "kind": "correspondence",
-      "en": "Deterministic falsifier and live SQLite 3.54.0 WAL + Python AST controller suite v5.0.0 (experiments/cognitive-flow-lab/RESULTS.md, 440 seeds across CF1-CF11) supports calibrated hold rescue (1.000 / 0.725), graded interoceptive triage (1.000), tripwire-guarded skill compilation (1.000), 2-step trajectory and gated 2-layer tanh MLP XOR synthesis (1.000, LR sandwich 0.075 -> 0.975 -> 0.175), guardian-free and live SQLite/AST 2-hop complementary co-regulation (1.000, 0 corrupt commits, 12.0 fast hits), and bounded-error offline imagination plus macro-option synthesis (1.000), while keeping seven explicit failure walls visible: uncalibrated false-alarm holding (0.150), lag = 2 burst (0.000), oversized compile outlay (0.000), high-LR neural thrashing (0.125), 5-hop relay diameter lag (0.000), H = 6 hallucination horizon (0.000), and depleted-valley option deadlock (0.000)."
+      "en": "An executable restatement of the Lean witnesses with live SQLite 3.54.0 WAL + Python AST controller runs, v5.0.0 (experiments/cognitive-flow-lab/RESULTS.md, 440 seeds across CF1-CF11; landed with the proofs, no freeze file, and require() checks that stop the run unless each outcome meets its expected value or bound, so not a pre-registered or held-out test), reproduces calibrated hold rescue (1.000 / 0.725), graded interoceptive triage (1.000), tripwire-guarded skill compilation (1.000), 2-step trajectory and gated 2-layer tanh MLP XOR synthesis (1.000, LR sandwich 0.075 -> 0.975 -> 0.175), guardian-free and live SQLite/AST 2-hop complementary co-regulation (1.000, 0 corrupt commits, 12.0 fast hits), and bounded-error offline imagination plus macro-option synthesis (1.000), while keeping seven explicit failure walls visible: uncalibrated false-alarm holding (0.150), lag = 2 burst (0.000), oversized compile outlay (0.000), high-LR neural thrashing (0.125), 5-hop relay diameter lag (0.000), H = 6 hallucination horizon (0.000), and depleted-valley option deadlock (0.000)."
     }
   ],
   "counterexamples": [
@@ -255,7 +255,7 @@
         "GenerativeViability.nat_ecology_via_ordered_spec",
         "GenerativeViability.nat_flow_via_ordered_spec"
       ],
-      "sha256": "8faecd99bb56907605ab86898531a077882619e09a3f8c8c86695f5ac3972933"
+      "sha256": "cdfa3bc1935645206630aac15ce9ac0e710d709e0cdbac1accc7dab4ebdb0de2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/CognitiveBridges.lean",
@@ -274,22 +274,22 @@
         "GenerativeViability.cf2_precision_agility_tradeoff_l2",
         "GenerativeViability.cf2_calibration_iff_alignment"
       ],
-      "sha256": "1366c302b3316d96cf56358ecb68ee76b73609ba6e027bd93fbff06b225c45aa"
+      "sha256": "3f70461bca640d7066f318f2728fa97b6ecdfffe5cdc0fa73100cd2fc5c3a8ba"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/check_generative_viability.py",
       "role": "integration",
-      "sha256": "f74605cf6826767fafdb0085a5b13e89c7cfe69e0b4d40ed2a1298082b08c36f"
+      "sha256": "c1585d8caa90175ec83873c8fde743948f76aa036e25b2630f74e1136d3b13b0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py",
       "role": "provenance",
-      "sha256": "b852d3b99af924767677dc175e7aac5764aa41097bd0c2391448999b52710e1c"
+      "sha256": "12b3364e63f89973d48200e4abc2ccc389ea470fb40d3d3b57797e245ea84aba"
     },
     {
       "path": "experiments/cognitive-flow-lab/run_cognitive_flow_lab.py",
       "role": "integration",
-      "sha256": "0b3a1ca3c9607ed509a1ed6d46c3a14a5b72b7fdc1d06617138fc1383b106e62"
+      "sha256": "78d080d100bfb6a7e40efb0c26e6304041b91da0bba18766da826910fd0be800"
     },
     {
       "path": "experiments/cognitive-flow-lab/test_cognitive_flow_lab.py",
@@ -304,12 +304,12 @@
     {
       "path": "experiments/cognitive-flow-lab/RESULTS.md",
       "role": "review",
-      "sha256": "abb5fd87a9d1cab6aa1ce8ea3a277127f6c18ffea99ed52b983f09087edc0264"
+      "sha256": "bc339da70753c5d2045ffdc0f17ae2e165d75c94dd135b7320102bb8b2bfef9a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "role": "receipt",
-      "sha256": "de08627eddc87f318a516d7455c9a87346c8ebff73cc8dcef3fe308cf246cca1",
+      "sha256": "283c3a8ce41acbfe4aa526536c8718a1f983a62b45107907c5c5dc8da60bd290",
       "declarations": []
     }
   ],
@@ -341,6 +341,9 @@
     },
     {
       "en": "28 November 2026 (Waves 4-5 + CF-10/10 Coupled Upgrade): reconciled Waves 4-5 with coupled inhibitory hold x HeldForReading + V_O, bidirectional reserve-schedule coupling, ThreePhasePlant/Diagonal downward generalizations, parametric OrderedScale L1->L2->L3 laws, and Fin T_pre -> Bool Bernoulli CF2 tradeoff (125 thms / 261 decls in CognitiveFlow with 0 axioms, 31 thms / 45 decls in CognitiveBridges, 44/44 tampers, receipt generative-viability-checks/20261127T195231.218529Z). AI-written."
+    },
+    {
+      "en": "29 November 2026. The cognitive-flow-lab is now described as an executable restatement of the Lean witnesses, landed with the proofs, with no freeze file and with require() checks that stop the run unless each outcome meets its expected value or bound, so not a pre-registered or held-out test; the does_not_show item and the lab page's first lines were corrected. Declarations, Lean source hashes and proof bindings are unchanged."
     }
   ]
 }

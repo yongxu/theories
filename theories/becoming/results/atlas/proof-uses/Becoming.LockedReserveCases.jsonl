@@ -1,0 +1,32 @@
+{"name": "Becoming.LockedReserve.Pooled.bare_no_contract", "uses": ["Becoming.ClosedCapture.Drawn.pool_reads", "Becoming.DrawnShaping.upper_strictly", "Becoming.LockedReserve.Pooled.early_readers", "Becoming.LockedReserve.Pooled.locked64", "Becoming.LockedReserve.Pooled.strict_raises", "Becoming.LockedReserve.no_contract_of_crossing", "Becoming.RuleCapture.CarrierCounts.lo_le_hi"]}
+{"name": "Becoming.LockedReserve.Pooled.composed_kernel", "uses": ["Becoming.ClosedCapture.Drawn.mirror_disfavours_iff", "Becoming.ClosedCapture.Drawn.pool_reads", "Becoming.CoreHelpers.natBlt_true_iff", "Becoming.DrawnShaping.upper_strictly", "Becoming.LockedReserve.Pooled.draw_cap", "Becoming.LockedReserve.Pooled.draw_spares", "Becoming.LockedReserve.Pooled.early_readers", "Becoming.LockedReserve.Pooled.locked64", "Becoming.LockedReserve.Pooled.low64", "Becoming.LockedReserve.Pooled.plant_post", "Becoming.LockedReserve.Pooled.plant_rises", "Becoming.LockedReserve.Pooled.sharedPlant_rises", "Becoming.LockedReserve.Pooled.strict_apart", "Becoming.LockedReserve.Pooled.strict_raises", "Becoming.LockedReserve.Pooled.window64", "Becoming.LockedReserve.compose_reserve_kernel", "Becoming.RuleCapture.CarrierCounts.lo_le_hi", "Becoming.RuleCapture.CarrierCounts.lower", "Becoming.RuleCapture.CarrierCounts.lowers"]}
+{"name": "Becoming.LockedReserve.Pooled.contrast_leaves", "uses": ["Becoming.LockedReserve.Pooled.crossed4", "Becoming.LockedReserve.Pooled.draw_draws", "Becoming.LockedReserve.Pooled.early_readers", "Becoming.LockedReserve.Pooled.locked4", "Becoming.LockedReserve.Pooled.plant_drains", "Becoming.LockedReserve.Pooled.pooled_leaves", "Becoming.LockedReserve.Pooled.unwarned4"]}
+{"name": "Becoming.LockedReserve.Pooled.contrast_tests", "uses": []}
+{"name": "Becoming.LockedReserve.Pooled.crossed4", "uses": []}
+{"name": "Becoming.LockedReserve.Pooled.draw_cap", "uses": []}
+{"name": "Becoming.LockedReserve.Pooled.draw_draws", "uses": []}
+{"name": "Becoming.LockedReserve.Pooled.draw_spares", "uses": []}
+{"name": "Becoming.LockedReserve.Pooled.early_readers", "uses": []}
+{"name": "Becoming.LockedReserve.Pooled.inTime_kernel", "uses": ["Becoming.LockedReserve.Pooled.draw_cap", "Becoming.LockedReserve.Pooled.draw_spares", "Becoming.LockedReserve.Pooled.early_readers", "Becoming.LockedReserve.Pooled.locked64", "Becoming.LockedReserve.Pooled.low64", "Becoming.LockedReserve.Pooled.plant_post", "Becoming.LockedReserve.Pooled.plant_rises", "Becoming.LockedReserve.Pooled.pooled_kernel", "Becoming.LockedReserve.Pooled.window64"]}
+{"name": "Becoming.LockedReserve.Pooled.locked4", "uses": []}
+{"name": "Becoming.LockedReserve.Pooled.locked64", "uses": []}
+{"name": "Becoming.LockedReserve.Pooled.low64", "uses": []}
+{"name": "Becoming.LockedReserve.Pooled.plant_drains", "uses": ["Becoming.LockedReserve.sub_le_sub_of_le", "Becoming.Naturals.sub_antitone", "Becoming.add_sub_of_le", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.LockedReserve.Pooled.plant_post", "uses": []}
+{"name": "Becoming.LockedReserve.Pooled.plant_rises", "uses": []}
+{"name": "Becoming.LockedReserve.Pooled.pooled_kernel", "uses": ["Becoming.ClosedCapture.Drawn.mirror_disfavours_iff", "Becoming.ClosedCapture.Drawn.mirror_le", "Becoming.ClosedCapture.Drawn.pool_reads", "Becoming.DrawnShaping.upper_strictly", "Becoming.LockedReserve.Pooled.strict_apart", "Becoming.LockedReserve.Pooled.strict_raises", "Becoming.LockedReserve.reserve_kernel", "Becoming.RuleCapture.CarrierCounts.lower", "Becoming.RuleCapture.CarrierCounts.lowers"]}
+{"name": "Becoming.LockedReserve.Pooled.pooled_leaves", "uses": ["Becoming.ClosedCapture.Drawn.mirror_disfavours_iff", "Becoming.ClosedCapture.Drawn.mirror_le", "Becoming.ClosedCapture.Drawn.pool_reads", "Becoming.DrawnShaping.upper_strictly", "Becoming.LockedReserve.Pooled.strict_raises", "Becoming.LockedReserve.crossed_leaves"]}
+{"name": "Becoming.LockedReserve.Pooled.sharedPlant_rises", "uses": []}
+{"name": "Becoming.LockedReserve.Pooled.strict_apart", "uses": []}
+{"name": "Becoming.LockedReserve.Pooled.strict_raises", "uses": ["Becoming.RuleCapture.CarrierCounts.raises"]}
+{"name": "Becoming.LockedReserve.Pooled.unread64_leaves", "uses": ["Becoming.ClosedCapture.Drawn.pool_reads", "Becoming.DrawnShaping.upper_strictly", "Becoming.LockedReserve.Pooled.draw_draws", "Becoming.LockedReserve.Pooled.early_readers", "Becoming.LockedReserve.Pooled.locked64", "Becoming.LockedReserve.Pooled.plant_drains", "Becoming.LockedReserve.Pooled.strict_raises", "Becoming.LockedReserve.unread_leaves"]}
+{"name": "Becoming.LockedReserve.Pooled.unwarned4", "uses": []}
+{"name": "Becoming.LockedReserve.Pooled.window64", "uses": []}
+{"name": "Becoming.LockedReserve.Shaped.contrast_leaves", "uses": ["Becoming.LockedReserve.Pooled.draw_draws", "Becoming.LockedReserve.Pooled.plant_drains", "Becoming.LockedReserve.Shaped.lockedS4", "Becoming.LockedReserve.Shaped.shaped_leaves"]}
+{"name": "Becoming.LockedReserve.Shaped.inTime_kernel", "uses": ["Becoming.LockedReserve.Pooled.draw_cap", "Becoming.LockedReserve.Pooled.draw_spares", "Becoming.LockedReserve.Pooled.plant_post", "Becoming.LockedReserve.Pooled.plant_rises", "Becoming.LockedReserve.Shaped.lockedS64", "Becoming.LockedReserve.Shaped.shaped_kernel"]}
+{"name": "Becoming.LockedReserve.Shaped.lockedS4", "uses": []}
+{"name": "Becoming.LockedReserve.Shaped.lockedS64", "uses": []}
+{"name": "Becoming.LockedReserve.Shaped.shaped_disfavours", "uses": ["Becoming.DrawnShaping.drawn_split"]}
+{"name": "Becoming.LockedReserve.Shaped.shaped_kernel", "uses": ["Becoming.DrawnShaping.drawn_reads_iff", "Becoming.DrawnShaping.upper_strictly", "Becoming.LockedReserve.Pooled.strict_apart", "Becoming.LockedReserve.Pooled.strict_raises", "Becoming.LockedReserve.Shaped.shaped_disfavours", "Becoming.LockedReserve.reserve_kernel", "Becoming.RuleCapture.CarrierCounts.lower", "Becoming.RuleCapture.CarrierCounts.lowers"]}
+{"name": "Becoming.LockedReserve.Shaped.shaped_leaves", "uses": ["Becoming.DrawnShaping.drawn_reads_iff", "Becoming.DrawnShaping.upper_strictly", "Becoming.LockedReserve.Pooled.strict_raises", "Becoming.LockedReserve.Shaped.shaped_strict", "Becoming.LockedReserve.crossed_leaves"]}
+{"name": "Becoming.LockedReserve.Shaped.shaped_strict", "uses": ["Becoming.DrawnShaping.drawn_split"]}

@@ -4,7 +4,7 @@ import GenerativeCore
 /-!
 # Relational Spans, Oplax History Comparisons, Beck–Chevalley Criteria, and Generic Trace Transport (`Becoming.RelSpan` / `Becoming.OplaxHistory` Parts 0–2)
 
-AI-written (`Wave U6`, 24 November 2026; factored into `Becoming.RelSpan` in `Wave 3` Track A3, 25 November 2026). Every declaration compiles from Lean's prelude alone with an empty axiom report (`0` axioms, `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorry`, `0` `private` declarations, `0` unnamed `instance`s, and `0` economic metaphors).
+`Wave U6`, 24 November 2026; factored into `Becoming.RelSpan` in `Wave 3` Track A3, 25 November 2026. Every declaration compiles from Lean's prelude alone with an empty axiom report (`0` axioms, `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorry`, `0` `private` declarations, `0` unnamed `instance`s, and `0` economic metaphors).
 
 This module houses the lower-level `Span(F)` comparison, all-`n` bracketing coherence, macro refinement functoriality, same-square Beck–Chevalley equivalence (`chi_bijective_iff_bc_all`), emergent and `C₂`-orbit relational obstructions (`EmergentCrossSeamWitness`, `C2RelativeLossWitness`) under `Becoming.OplaxHistory.*` for full API compatibility, together with `Becoming.RelSpan.mapTrace` for generic action-relabeled forward `Trace` transport.
 

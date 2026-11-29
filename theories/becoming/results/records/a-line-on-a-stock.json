@@ -949,7 +949,7 @@
         "Becoming.LineOnAStock.ways_alike",
         "Becoming.LineOnAStock.within_along"
       ],
-      "sha256": "746ba695d8973ee588c2cb838a3e58807765d9e023ccc44fd53cab64349c1d51"
+      "sha256": "380b5a00beb3471f7bb6bbf4e9dd036a2346309c78627ee0d4efe68dbbd4c3c2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LineOnAStockCases.lean",
@@ -971,7 +971,7 @@
         "Becoming.LineOnAStock.MultiplyingTakersCase.late",
         "Becoming.LineOnAStock.MultiplyingTakersCase.multiplying_takers"
       ],
-      "sha256": "d1e4a27b93fe0783bd55e097d866e9786be26a7c01ae6e162190088feaa549db"
+      "sha256": "10c8c9372dd04e063f52812f89a2982c76132abc1d2b34e9d464c4fea4a3f88e"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dj-a-line-on-a-stock/NOTE.md",
@@ -1069,12 +1069,12 @@
         "Becoming.LineOnAStock.taken_below",
         "Becoming.LineOnAStock.way_while_met"
       ],
-      "sha256": "f6808fb0115f96e9c87ee8d2d47040cf411f2c6db1687a9b6a972207d227b195"
+      "sha256": "418c8f9a8584e6cd996f0342a35529898268a3bc1137132d4ac2fee934f817ed"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

@@ -1,0 +1,259 @@
+{
+  "schema_version": 2,
+  "id": "control-kernel-and-policy-certificate",
+  "title": {
+    "en": "The control kernel: the largest region kept by a choice of acts"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-29T12:33:42+00:00",
+  "statement": {
+    "en": "Where a step is a choice of an allowed act followed by any of its successors, the states from which a guard can be kept at every later step are the greatest fixed point of that step. A state is among them exactly when some region and some policy certify it."
+  },
+  "laws": [
+    {
+      "en": "The control step is monotone, and its kernel is its greatest fixed point: the kernel unfolds into one step of itself, holds every region that the step takes into itself, lies inside the guard, and grows with the allowed acts and with the guard.",
+      "declarations": [
+        "Becoming.ControlKernel.ctrlOp_mono",
+        "Becoming.ControlKernel.ctrlKernel_unfold",
+        "Becoming.ControlKernel.ctrlKernel_coinduction",
+        "Becoming.ControlKernel.ctrlKernel_postFixed",
+        "Becoming.ControlKernel.ctrlKernel_guard",
+        "Becoming.ControlKernel.ctrlKernel_mono"
+      ]
+    },
+    {
+      "en": "A certificate is a policy. A region is taken into itself by the control step exactly when some relation from states to acts offers an allowed act at each of its states and keeps every successor of an offered act inside it. No act is chosen: the policy is a relation.",
+      "declarations": [
+        "Becoming.ControlKernel.postFixed_iff_policyCert",
+        "Becoming.ControlKernel.ctrlKernel_iff_policy"
+      ]
+    },
+    {
+      "en": "Once a policy is fixed, the controlled kernel is an uncontrolled one. A state is in the control kernel exactly when, for some policy, every state reached along the process restricted to that policy meets the guard and is offered an allowed act.",
+      "declarations": [
+        "Becoming.ControlKernel.policyCert_iff_boxPostFixed",
+        "Becoming.ControlKernel.policyCert_closedLoop_kernel",
+        "Becoming.ControlKernel.policyCert_trace_guard",
+        "Becoming.ControlKernel.policyCert_trace_live",
+        "Becoming.ControlKernel.ctrlKernel_iff_policy_boxKernel",
+        "Becoming.ControlKernel.ctrlKernel_iff_closedLoop"
+      ]
+    },
+    {
+      "en": "With one act the control kernel and the uncontrolled kernel coincide. With an inhabited set of acts all allowed, the uncontrolled kernel lies inside the control kernel, and a four-state case separates them: a state kept by choosing one act and lost by the other.",
+      "declarations": [
+        "Becoming.ControlKernel.boxKernel_iff_ctrlKernel",
+        "Becoming.ControlKernel.boxKernel_sub_ctrlKernel",
+        "Becoming.ControlKernel.ctrlKernel_sub_boxKernel",
+        "Becoming.ControlKernel.ctrlKernel_iff_boxKernel_of_one_act",
+        "Becoming.ControlKernel.Witness.between",
+        "Becoming.ControlKernel.Witness.box_without_ctrl"
+      ]
+    },
+    {
+      "en": "Where the states meeting the guard are listed, the kernel is reached by iterating the step from the guard as many times as the list is long. The same holds of the greatest fixed point of any monotone step bounded by a listed start.",
+      "declarations": [
+        "Becoming.ControlKernel.gfp_iff_iter",
+        "Becoming.ControlKernel.ctrlKernel_iff_iter"
+      ]
+    },
+    {
+      "en": "Two earlier results are cases. Keeping a guard by a choice of moves over a horizon is this step at the side condition that the act has a successor. The winning region of the partial-observation game is the control kernel of the belief process.",
+      "declarations": [
+        "Becoming.GuardHorizon.viable_iff_closed",
+        "Becoming.GuardHorizon.choice_mono",
+        "ConstructiveSynthesis.ControlBridge.safetyOp_iff_ctrlOp",
+        "ConstructiveSynthesis.ControlBridge.winningBelief_eq_ctrlKernel",
+        "ConstructiveSynthesis.ControlBridge.winningBelief_iff_policy"
+      ]
+    },
+    {
+      "en": "For every monotone map on sets, the library's greatest fixed point is the kernel's greatest fixed point of the same map read on predicates, and the library's unfolding and coinduction follow from the kernel's. The greatest self-generating set of a game with public signals and the winning beliefs of the partial-observation game are its cases.",
+      "declarations": [
+        "ConstructiveSynthesis.GfpBridge.gfp_eq_modalGfp",
+        "ConstructiveSynthesis.GfpBridge.mem_gfp_iff_modalGfp",
+        "ConstructiveSynthesis.GfpBridge.gfp_unfold_via_modal",
+        "ConstructiveSynthesis.GfpBridge.le_gfp_via_modal",
+        "ConstructiveSynthesis.GfpBridge.selfGenSet_eq_modalGfp",
+        "ConstructiveSynthesis.GfpBridge.winningBelief_eq_modalGfp"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Steps are discrete and labelled by acts; a step may have several successors, and all of them count."
+    },
+    {
+      "en": "The side condition on acts is supplied. The laws hold for every side condition; which one fits a situation is not part of them."
+    },
+    {
+      "en": "For the finite computation, the states meeting the guard are given as a list."
+    },
+    {
+      "en": "The core declarations use no Lean axiom. The identification with the partial-observation winning region uses Lean's standard axioms through the library's fixed point on sets."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "scope",
+      "en": "A policy here is a relation. A rule that names one act at each state needs a choice among the offered acts, which is not made."
+    },
+    {
+      "kind": "non-implication",
+      "en": "No endless course is constructed. What is shown is that every finite course of the closed loop meets the guard and can be continued by an allowed act."
+    },
+    {
+      "kind": "scope",
+      "en": "Where the states meeting the guard cannot be listed, the iteration law says nothing; the fixed-point laws still hold."
+    },
+    {
+      "kind": "correspondence",
+      "en": "That an actual controller's acts, their side condition and their successors are those of the process is a recognition no theorem here gives."
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "Machine-checked Lean proofs on Lean 4.30.0-rc2. The core receipt lean/becoming/becoming-verification.json (run 20261129T114252.395821Z, passed) binds ControlKernel and GuardHorizon, with an empty axiom report for every cited core declaration. The ConstructiveSynthesis receipt (run 20261129T122248.854517Z, passed, pinned Mathlib) binds ControlBridge and GfpBridge: safetyOp_iff_ctrlOp reports no axiom, and the other cited bridge declarations report propext, Quot.sound and Classical.choice."
+  },
+  "next_delta": {
+    "en": "State the closed-loop law for a policy that reads only an observation of the state, so that a response common over a reading and the belief construction become two readings of one statement."
+  },
+  "correspondence": {
+    "en": "The control step is the controllable-predecessor operator of safety games and of viability theory with choice; its greatest fixed point is the winning region of a safety game, and a positional strategy is a policy that names one act."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ControlKernel.lean",
+  "aliases": [
+    "Becoming.ControlKernel.ctrlKernel_iff_policy",
+    "Becoming.ControlKernel.ctrlKernel_iff_closedLoop",
+    "Becoming.ControlKernel.ctrlKernel_iff_iter"
+  ],
+  "dependencies": [
+    {
+      "id": "kept-at-the-length-of-a-list",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The listed-horizon law of the guard-horizon module is now derived from the finite-computation law here; its statement is unchanged."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ControlKernel.lean",
+      "role": "proof",
+      "sha256": "7de1e2c081057d5bad7eed59217a844e16b4316c050a9b563cee7f4f6564c160",
+      "declarations": [
+        "Becoming.ControlKernel.ctrlOp_mono",
+        "Becoming.ControlKernel.ctrlKernel_unfold",
+        "Becoming.ControlKernel.ctrlKernel_coinduction",
+        "Becoming.ControlKernel.ctrlKernel_postFixed",
+        "Becoming.ControlKernel.ctrlKernel_guard",
+        "Becoming.ControlKernel.ctrlKernel_mono",
+        "Becoming.ControlKernel.postFixed_iff_policyCert",
+        "Becoming.ControlKernel.ctrlKernel_iff_policy",
+        "Becoming.ControlKernel.policyCert_iff_boxPostFixed",
+        "Becoming.ControlKernel.policyCert_closedLoop_kernel",
+        "Becoming.ControlKernel.policyCert_trace_guard",
+        "Becoming.ControlKernel.policyCert_trace_live",
+        "Becoming.ControlKernel.ctrlKernel_iff_policy_boxKernel",
+        "Becoming.ControlKernel.ctrlKernel_iff_closedLoop",
+        "Becoming.ControlKernel.boxKernel_iff_ctrlKernel",
+        "Becoming.ControlKernel.boxKernel_sub_ctrlKernel",
+        "Becoming.ControlKernel.ctrlKernel_sub_boxKernel",
+        "Becoming.ControlKernel.ctrlKernel_iff_boxKernel_of_one_act",
+        "Becoming.ControlKernel.Witness.between",
+        "Becoming.ControlKernel.Witness.box_without_ctrl",
+        "Becoming.ControlKernel.gfp_iff_iter",
+        "Becoming.ControlKernel.ctrlKernel_iff_iter"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean",
+      "role": "proof",
+      "sha256": "7788acb674068ace5eac5bc2d9e90b8c3a0d69ddfe1620ba1d40a66d35d7d461",
+      "declarations": [
+        "Becoming.GuardHorizon.viable_iff_closed",
+        "Becoming.GuardHorizon.choice_mono"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ControlBridge.lean",
+      "role": "proof",
+      "sha256": "6bc485c187ccf4cab0d34a504ee174f15187a62a2da6c5deb1427a94652b1012",
+      "declarations": [
+        "ConstructiveSynthesis.ControlBridge.safetyOp_iff_ctrlOp",
+        "ConstructiveSynthesis.ControlBridge.winningBelief_eq_ctrlKernel",
+        "ConstructiveSynthesis.ControlBridge.winningBelief_iff_policy"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/GfpBridge.lean",
+      "role": "proof",
+      "sha256": "ebafd81c1af218bbc98a78c47b1d49dc249e76102df30a030d8e26498b348436",
+      "declarations": [
+        "ConstructiveSynthesis.GfpBridge.gfp_eq_modalGfp",
+        "ConstructiveSynthesis.GfpBridge.mem_gfp_iff_modalGfp",
+        "ConstructiveSynthesis.GfpBridge.gfp_unfold_via_modal",
+        "ConstructiveSynthesis.GfpBridge.le_gfp_via_modal",
+        "ConstructiveSynthesis.GfpBridge.selfGenSet_eq_modalGfp",
+        "ConstructiveSynthesis.GfpBridge.winningBelief_eq_modalGfp"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
+      "role": "receipt",
+      "sha256": "74cfec3397b870aa5a363691769d91fa966bcf26598587ef1d478bbc699aeba0",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ControlKernel.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.ControlKernel",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.GuardHorizon",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ControlBridge.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
+      "sha256_pointer": "/source_sha256/ConstructiveSynthesis.ControlBridge",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/GfpBridge.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
+      "sha256_pointer": "/source_sha256/ConstructiveSynthesis.GfpBridge",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "29 November 2026 (row RA): created with the module. Built by an AI implementer from a brief, compiled alone, then with the round's other modules; the statements were read against the source by the session that wrote the brief. Receipt hashes and the validation scope were bound after the joined core run and the package checks; at binding, the law that the library's greatest fixed point on sets is the kernel's was added with its source, checked by the ConstructiveSynthesis receipt."
+    }
+  ]
+}

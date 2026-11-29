@@ -219,7 +219,7 @@
         "Becoming.StockFlowBridge.way_draws_iff_replenishes",
         "Becoming.StockFlowBridge.stockRun_never_returns_below_within"
       ],
-      "sha256": "ee905d2931e6e63fc75e0a324a027ad2e6b79270795f5991ff3ea2d1341eada4"
+      "sha256": "d78723c2ffec33647dfb88ab8bfb2bbf746c46f98c68bdbf5d837be026ddb524"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/p1c-multiscale-transformative-2026-11-23/NOTE.md",
@@ -252,12 +252,12 @@
         "Becoming.StockFlowBridge.list_clampedStep_imbalance_eq_sum_overdraw",
         "Becoming.StockFlowBridge.list_clampedStep_exact_balance_iff_all_covered"
       ],
-      "sha256": "84f20266c91e8f23b4b072b6f3cb9a474d9baec5ea8c1e974083051782b2b663"
+      "sha256": "6388fd9a3ba58aedb78de84ef8c44af227e5033b4524db1085772aae1bfd22b0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

@@ -37,8 +37,7 @@ def RespectsAt (F : Frame S A C) (q : C → D) (s : S) : Prop :=
 
 theorem respectsAt_iff {F : Frame S A C} {q : C → D} {s : S} :
     F.RespectsAt q s ↔ ∀ c, (F.regroup q).realized s (q c) ↔ F.realized s c :=
-  ⟨fun h c => ⟨fun ⟨e, eq, yes⟩ => h e c eq yes, fun yes => ⟨c, rfl, yes⟩⟩,
-   fun h c e eq yes => (h e).mp ⟨c, eq, yes⟩⟩
+  (Kernel.Modal.fiberDecode_exact_iff q (F.realized s)).symm
 
 /-- Inclusion always passes to groups. -/
 theorem regroup_retains {F : Frame S A C} {q : C → D} {s t : S}

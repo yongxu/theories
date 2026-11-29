@@ -161,7 +161,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Presentations.lean",
       "role": "proof",
-      "sha256": "f7832511f43e9e6d4344f3580c6ce17aa4b308228cbc2d5be050cfb1a1535a0a",
+      "sha256": "960edc7ce1b06f59aff8e9235a8af2208dd0ca62abf77f9e5b3f0661cc32ebb1",
       "declarations": [
         "Becoming.Presentations.reduced_exact_kernel",
         "Becoming.Presentations.Exact",
@@ -197,7 +197,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

@@ -10,7 +10,7 @@ import Becoming.CoreHelpers
 /-!
 # Endogenous turning and the epistemic silence boundary (`Becoming.EndogenousTurning`)
 
-AI-written (Lean Sufficiency Wave, Pillar L1, 23 November 2026). All declarations compile from
+Lean Sufficiency Wave, Pillar L1, 23 November 2026. All declarations compile from
 Lean's prelude (`Init` alone) with zero `sorry`, zero axioms (empty axiom reports), zero `private`
 declarations, zero `lemma`s, and zero unnamed instances.
 

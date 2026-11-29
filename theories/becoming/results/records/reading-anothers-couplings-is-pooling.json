@@ -300,12 +300,12 @@
       "declarations": [
         "Becoming.Web.member_separates_all"
       ],
-      "sha256": "a1115537807f35eb93fed6ebd3276698b28a1230987fc1fe16481aeae47872a2"
+      "sha256": "960dd3ee99f81c427ec5bea9225ecfe1e0849e7afc141e8582a451bea90352c5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

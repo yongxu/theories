@@ -115,7 +115,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DownstreamConcernAndMediatedReturn.lean",
       "role": "proof",
-      "sha256": "a811a29605e5a5541bb76e23b95220c0f739b476b5ed8d193d91516485a8931f",
+      "sha256": "bf7cedff9f52174247487dfeb65c960a8dd21ad0c4aac4f94aeb642e40530640",
       "declarations": [
         "Becoming.DownstreamConcernAndMediatedReturn.leadPrefix_dominates_mask",
         "Becoming.DownstreamConcernAndMediatedReturn.full_chain_strictly_best_iff",
@@ -142,7 +142,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],

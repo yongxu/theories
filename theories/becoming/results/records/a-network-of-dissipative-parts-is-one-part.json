@@ -1,0 +1,364 @@
+{
+  "schema_version": 2,
+  "id": "a-network-of-dissipative-parts-is-one-part",
+  "title": {
+    "en": "A network of dissipative parts is one part",
+    "zh": "耗散之部分成网，即为一部分"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-29T11:59:44+00:00",
+  "statement": {
+    "en": "Over a scale whose addition has four-term interchange, parts that each keep their own storage inequality across a joint step pool into one dissipative part, so every law of one part holds of the network; stock balance and stock fall along a course are cases of its trace law.",
+    "zh": "在加法具四项互换的标度上，各自在联合一步中保持其储存不等式的诸部分，汇成一个耗散部分，故单一部分的每条律皆对此网成立；沿进程的存量平衡与存量下降，是其沿进程之律的例。"
+  },
+  "laws": [
+    {
+      "en": "Over a preordered additive scale whose addition has four-term interchange, if every node of a list meets a + b ≤ c + d, so do the pools over the list, with no cancellation. So a network whose every listed node keeps its own paired inequality (storage after plus supply at most storage before plus draw) across each joint step is one dissipative component, with pooled storage, draw and supply.",
+      "zh": "在加法具四项互换的预序加性标度上：若列表的每个节点满足 a + b ≤ c + d，则列表上的汇总亦然，无需消去。故若网中每个所列节点在每一联合步中保持其自身的成对不等式（步后储存加供给不超过步前储存加汲取），此网即一个耗散部分，其储存、汲取与供给为汇总。",
+      "declarations": [
+        "Becoming.Kernel.DissipativeOpen.Interchange",
+        "Becoming.Kernel.DissipativeOpen.OrderedScale.sum",
+        "Becoming.Kernel.DissipativeOpen.OrderedScale.sum_add",
+        "Becoming.Kernel.DissipativeOpen.OrderedScale.sum_paired_le",
+        "Becoming.Kernel.DissipativeOpen.Network",
+        "Becoming.Kernel.DissipativeOpen.Network.pooled_le",
+        "Becoming.Kernel.DissipativeOpen.Network.pooled"
+      ]
+    },
+    {
+      "en": "A weight, a monotone additive self-map of the scale, rescales a component to a component; a family of components stepping together, each rescaled by its own weight, is a network.",
+      "zh": "权，即标度上单调且保加法的自映射，把一个部分改尺为一个部分；一族部分一同迈步、各以其权改尺，即成一网。",
+      "declarations": [
+        "Becoming.Kernel.DissipativeOpen.Weight",
+        "Becoming.Kernel.DissipativeOpen.natWeight",
+        "Becoming.Kernel.DissipativeOpen.DiscreteDissipative.weighted",
+        "Becoming.Kernel.DissipativeOpen.Network.ofFamily"
+      ]
+    },
+    {
+      "en": "Where on every allowed joint step each node draws at most what its image under a permutation of the nodes supplies, the pooled draw is at most the pooled supply. Over every amounts carrier, a kernel scale with interchange and right cancellation, every sublevel of such a network's pooled storage is then closed under its allowed steps. The closure step is the kernel's neutral_pair_invariant: over a right-cancellative scale, where every allowed input draws at most its supply, every storage sublevel is closed under allowed steps.",
+      "zh": "若在每一容许的联合步中，每个节点所汲取的不超过其在节点置换下之像所供给的，则汇总之汲取不超过汇总之供给。在任一量之载体上（它是具四项互换与右消去的内核标度），这样的网的汇总储存的每个下水平集，在其容许之步下封闭。其闭合一步即核心的 neutral_pair_invariant：在可右消去的标度上，若每一许可输入的汲取不超过其供给，则每一储存下水平集在许可步下闭合。",
+      "declarations": [
+        "Becoming.Kernel.DissipativeOpen.neutral_pair_invariant",
+        "Becoming.Kernel.DissipativeOpen.OrderedScale.sum_map",
+        "Becoming.Kernel.DissipativeOpen.OrderedScale.sum_perm",
+        "Becoming.Kernel.DissipativeOpen.Network.neutral_of_links",
+        "Becoming.Amounts.toOrderedScale",
+        "Becoming.Amounts.toOrderedScale_interchange",
+        "Becoming.Amounts.toOrderedScale_rightCancellative",
+        "Becoming.Amounts.network_sublevel_closed"
+      ]
+    },
+    {
+      "en": "Over an interchange scale, along any course of a component's steps on which each step supplies at least s and draws at most d, the storage at the end with the pooled s is at most the storage at the start with the pooled d, with no cancellation. A stock balanced at every step is a component over the naturals ordered by equality, a falling level one ordered by ≤, and their laws along every course are its cases.",
+      "zh": "在具互换的标度上：沿一部分之步所成的任一进程，若每步供给至少 s、汲取至多 d，则终点储存加汇总之 s 不超过起点储存加汇总之 d，无需消去。每步皆平衡的存量是以相等为序的自然数上的部分，下降之水位是以 ≤ 为序者，二者沿每条进程之律皆为其例。",
+      "declarations": [
+        "Becoming.Kernel.DissipativeOpen.DiscreteDissipative.trace_paired_le",
+        "Becoming.Kernel.DissipativeOpen.natEqScale",
+        "Becoming.Stock.Balanced.toKernel",
+        "Becoming.Stock.FallsBy.toKernel",
+        "Becoming.Stock.trace_balance",
+        "Becoming.Stock.trace_falls"
+      ]
+    },
+    {
+      "en": "Two natural-valued components form the two-node network: the coupled pair's paired inequality is that pooling, the weighted pair is the coupled pair of the rescaled components, and where the pooled draw is at most the pooled supply on allowed pairs, the summed sublevel is closed, holds each of its states in the greatest fixed point and is kept along every course.",
+      "zh": "两个自然数值的部分构成两节点之网：耦合对的成对不等式即此汇总，加权对即改尺后诸部分的耦合对；在容许之对上汇总之汲取不超过汇总之供给时，和的下水平集封闭，其每个状态皆在最大不动点中，且沿每条进程保持。",
+      "declarations": [
+        "Becoming.Kernel.DissipativeOpen.pairNetwork",
+        "Becoming.Kernel.DissipativeOpen.coupledPair_le",
+        "Becoming.Kernel.DissipativeOpen.coupledPair",
+        "Becoming.Kernel.DissipativeOpen.weightedCoupledPair",
+        "Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant",
+        "Becoming.Kernel.DissipativeOpen.weighted_cyclic_pair_dissipative_invariant"
+      ]
+    },
+    {
+      "en": "In a three-node ring of unit buffers with weights 1, 2 and 4, an allowed joint step has a node drawing 4 and supplying 0, the weighted pool goes from 4 to 4 or to 3, the unweighted sublevel at 1 is not closed, and every state with weighted pool at most R is in the greatest fixed point of the per-node guard. In a symmetric pair one part's storage rises at an allowed step while the pair is exactly neutral.",
+      "zh": "在权为 1、2、4 的三节点单位缓冲之环中：某容许的联合步有一节点汲取 4 而供给 0；加权汇总自 4 到 4 或到 3；不加权的水平 1 下水平集不封闭；加权汇总至多 R 的每个状态，皆在逐节点守卫的最大不动点中。在对称之对中，某容许之步使一部分的储存上升，而此对恰为中性。",
+      "declarations": [
+        "Becoming.Kernel.DissipativeOpen.ring_network_witness",
+        "Becoming.Kernel.DissipativeOpen.cyclic_pair_nonvacuous_witness"
+      ]
+    },
+    {
+      "en": "The scale on which viability measures distances and tubes is this one: viability's ordered scale, its natural scale, its quasi-distance, its contractive tube and its iteration of a self-map are the kernel's own, and the tube's certificate of the invariance kernel goes through the kernel's greatest fixed point.",
+      "zh": "存续用以度量距离与管的标度即此标度：存续的有序标度、其自然数标度、其拟距离、其收缩之管与其自映射之迭代，皆即内核自身之物；管对不变核的证书经由内核的最大不动点。",
+      "declarations": [
+        "Becoming.Kernel.DissipativeOpen.OrderedScale",
+        "Becoming.Viability.OrderedScale",
+        "Becoming.Viability.natOrderedScale",
+        "Becoming.Viability.QuasiDist",
+        "Becoming.Viability.ScaleTube",
+        "Becoming.Viability.iterMap",
+        "Becoming.Viability.ScaleTube.certifies_kernel"
+      ]
+    },
+    {
+      "en": "Willems' real-valued components and cyclic networks are cases of this network. Over the reals as a right-cancellative interchange scale (OperationalSpace.realOrderedScale, which Willems.realScale names), a component with storage, supply rate and step relation is a kernel component (RelDissipative.toKernel); its one-step, sublevel and trace bounds under nonpositive supply are calls of the kernel's storage_step_le, neutral_pair_invariant and storage_trace_le, and its sublevel certificate, kernel and run telescope follow from them; and a cyclic network with nonnegative weights is the kernel network of its rescaled nodes (CyclicNetwork.toKernel), whose weighted step inequality is a call of Network.pooled_le.",
+      "zh": "Willems 的实值部分与环形网是此网的情形。以实数为可右消去的互换标度（OperationalSpace.realOrderedScale，Willems.realScale 即其名），具储存、供给率与步关系的部分即核心部分（RelDissipative.toKernel）；其在非正供给下的一步、下水平集与轨迹界，是对核心 storage_step_le、neutral_pair_invariant 与 storage_trace_le 的调用，其下水平集证书、核与运行伸缩和由之而得；权重非负的环形网，即其各节点重标后的核心网（CyclicNetwork.toKernel），其加权一步不等式是对 Network.pooled_le 的调用。",
+      "declarations": [
+        "OperationalSpace.Willems.realScale",
+        "OperationalSpace.Willems.realScale_interchange",
+        "OperationalSpace.Willems.RelDissipative.toKernel",
+        "OperationalSpace.Willems.RelDissipative.storage_step_le_of_nonpos_supply",
+        "OperationalSpace.Willems.RelDissipative.storage_nonincreasing_of_nonpos_supply",
+        "OperationalSpace.Willems.RelDissipative.storage_trace_le_of_nonpos_supply",
+        "OperationalSpace.Willems.RelDissipative.run_dissipation_telescope",
+        "OperationalSpace.Willems.RelDissipative.sublevel_certifies_kernel",
+        "OperationalSpace.Willems.RelDissipative.sublevel_to_viability_certificate",
+        "OperationalSpace.Willems.CyclicNetwork.toKernel",
+        "OperationalSpace.Willems.CyclicNetwork.totalStorage_step_dissipative",
+        "OperationalSpace.realOrderedScale",
+        "OperationalSpace.realOrderedScale_rightCancellative"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "No axiom. A preordered additive scale with a unit and monotone addition; four-term interchange where pools are formed; right cancellation where a sublevel is closed; the nodes on a finite list; discrete joint steps.",
+      "zh": "不加公理。有单位且加法单调的预序加性标度；形成汇总处需四项互换；下水平集封闭处需右消去；节点在一有限列表上；离散的联合步。"
+    },
+    {
+      "en": "That an actual system is such a network, and what its storage, draw and supply are, is supplied with each application.",
+      "zh": "实际系统是这样的网，及其储存、汲取与供给为何，随每个应用给定。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "That networks nest with their laws: a pooled network is a component, but no statement composes a network of pooled networks, and a family's node types share one universe.",
+      "zh": "网连同其律可嵌套：汇总之网是一个部分，但无陈述把汇总之网再组成网，且一族的节点类型同在一个宇宙。",
+      "kind": "scope",
+      "witness": "Becoming.Kernel.DissipativeOpen.Network.ofFamily"
+    },
+    {
+      "en": "That a pooled neutral network has neutral nodes: in the ring one node draws more than it supplies, and the unweighted sublevel is not closed while the weighted pool keeps its bound.",
+      "zh": "汇总为中性的网，其节点亦中性：环中一节点汲取多于供给，不加权的下水平集不封闭，而加权汇总守其界。",
+      "kind": "non-implication",
+      "witness": "Becoming.Kernel.DissipativeOpen.ring_network_witness"
+    },
+    {
+      "en": "That interchange or cancellation can be dropped: pooling uses interchange and a closed sublevel uses right cancellation; the trace law by cancellation and the one by interchange are not cases of each other.",
+      "zh": "四项互换或消去可省：汇总用互换，下水平集封闭用右消去；凭消去的沿进程之律与凭互换者，互不为例。",
+      "kind": "scope"
+    },
+    {
+      "en": "A named amounts carrier at which the network law is applied: the law over every carrier has no instance and no caller.",
+      "zh": "在某具名的量之载体上应用此网之律：对一切载体成立之律尚无实例，亦无调用。",
+      "kind": "correspondence",
+      "witness": "Becoming.Amounts.network_sublevel_closed"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation",
+    "conditional-not-universal"
+  ],
+  "validation_scope": {
+    "en": "Machine-checked by the consolidated Lean checker (core receipt 20261129T114252.395821Z, Lean 4.30.0-rc2): every declaration cited, in Becoming.Kernel.DissipativeOpen, Becoming.Stock and Becoming.Viability, has an empty axiom report, and the core compiles from Lean's prelude alone. The Willems calls are checked in the operational-space package and are not bound to this receipt.",
+    "zh": "由统一的 Lean 检查器机器检验（核心回执 20261129T114252.395821Z，Lean 4.30.0-rc2）：所引每个声明（在 Becoming.Kernel.DissipativeOpen、Becoming.Stock 与 Becoming.Viability 中）公理报告皆空，核心只用 Lean 前导可编译。Willems 诸调用在运算空间包中检验，不绑定于此回执。"
+  },
+  "next_delta": {
+    "en": "A network of pooled networks stated as one component with its parts' laws; the amounts network law at a named carrier; the operational-space package's base real scale stated as Willems' scale.",
+    "zh": "把汇总之网所成之网陈述为一个部分，连同其诸部分之律；在具名的量之载体上的网之律；把运算空间包的基础实数标度陈述为 Willems 的标度。"
+  },
+  "correspondence": {
+    "en": "The paired inequality is Willems' dissipation inequality (1972) written with addition only, storage after plus supply at most storage before plus draw; pooling over an interconnection is the usual sum-of-storages argument for networks of dissipative systems. In the operational-space package, five of Willems' real-valued component and network laws are calls of these laws over the reals as a kernel scale.",
+    "zh": "成对不等式即 Willems 的耗散不等式（1972），只用加法写出：步后储存加供给不超过步前储存加汲取；在互联上汇总，即耗散系统之网常用的“储存相加”论证。在运算空间包中，Willems 的五条实数值部分之律与网之律，是这些律在以实数为内核标度时的调用。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean",
+  "aliases": [
+    "a network of dissipative parts",
+    "耗散部分之网",
+    "Becoming.Kernel.DissipativeOpen.Network.pooled",
+    "Becoming.Kernel.DissipativeOpen.Network.pooled_le",
+    "Becoming.Kernel.DissipativeOpen.DiscreteDissipative.trace_paired_le"
+  ],
+  "dependencies": [],
+  "related": [
+    {
+      "id": "renewing-consuming-formation",
+      "detail": {
+        "en": "Its stock law along a course (Stock.trace_falls) is a case of the trace law here, at the naturals ordered by ≤.",
+        "zh": "其沿进程的存量之律（Stock.trace_falls）是此处沿进程之律在以 ≤ 为序的自然数上之例。"
+      }
+    },
+    {
+      "id": "consequence-revised-reference-plan",
+      "detail": {
+        "en": "Its balance along every trace (Stock.trace_balance) is a case of the trace law here, at the naturals ordered by equality.",
+        "zh": "其沿每条轨迹的平衡（Stock.trace_balance）是此处沿进程之律在以相等为序的自然数上之例。"
+      }
+    },
+    {
+      "id": "market-protected-continuation",
+      "detail": {
+        "en": "The invariance kernel as the greatest fixed point of the guarded step, which the pair's and the ring's certificates enter.",
+        "zh": "不变核即受守卫之步的最大不动点；耦合对与环的证书由此进入。"
+      }
+    },
+    {
+      "id": "amounts-by-unit-matchings",
+      "detail": {
+        "en": "Every amounts carrier is a kernel scale with interchange and right cancellation, over which the network law holds.",
+        "zh": "每个量之载体都是具互换与右消去的内核标度，网之律在其上成立。"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Kernel.DissipativeOpen.DiscreteDissipative.trace_paired_le",
+        "Becoming.Kernel.DissipativeOpen.DiscreteDissipative.weighted",
+        "Becoming.Kernel.DissipativeOpen.Interchange",
+        "Becoming.Kernel.DissipativeOpen.Network",
+        "Becoming.Kernel.DissipativeOpen.Network.neutral_of_links",
+        "Becoming.Kernel.DissipativeOpen.Network.ofFamily",
+        "Becoming.Kernel.DissipativeOpen.Network.pooled",
+        "Becoming.Kernel.DissipativeOpen.Network.pooled_le",
+        "Becoming.Kernel.DissipativeOpen.OrderedScale",
+        "Becoming.Kernel.DissipativeOpen.OrderedScale.sum",
+        "Becoming.Kernel.DissipativeOpen.OrderedScale.sum_add",
+        "Becoming.Kernel.DissipativeOpen.OrderedScale.sum_map",
+        "Becoming.Kernel.DissipativeOpen.OrderedScale.sum_paired_le",
+        "Becoming.Kernel.DissipativeOpen.OrderedScale.sum_perm",
+        "Becoming.Kernel.DissipativeOpen.Weight",
+        "Becoming.Kernel.DissipativeOpen.coupledPair",
+        "Becoming.Kernel.DissipativeOpen.coupledPair_le",
+        "Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant",
+        "Becoming.Kernel.DissipativeOpen.cyclic_pair_nonvacuous_witness",
+        "Becoming.Kernel.DissipativeOpen.natEqScale",
+        "Becoming.Kernel.DissipativeOpen.natWeight",
+        "Becoming.Kernel.DissipativeOpen.neutral_pair_invariant",
+        "Becoming.Kernel.DissipativeOpen.pairNetwork",
+        "Becoming.Kernel.DissipativeOpen.ring_network_witness",
+        "Becoming.Kernel.DissipativeOpen.weightedCoupledPair",
+        "Becoming.Kernel.DissipativeOpen.weighted_cyclic_pair_dissipative_invariant"
+      ],
+      "sha256": "c7172beb5950b3f8fe05df7537f3c8e7a8f6ddf38f66c2e897d48237e37df25e"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Stock.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Amounts.network_sublevel_closed",
+        "Becoming.Amounts.toOrderedScale",
+        "Becoming.Amounts.toOrderedScale_interchange",
+        "Becoming.Amounts.toOrderedScale_rightCancellative",
+        "Becoming.Stock.Balanced.toKernel",
+        "Becoming.Stock.FallsBy.toKernel",
+        "Becoming.Stock.trace_balance",
+        "Becoming.Stock.trace_falls"
+      ],
+      "sha256": "37efefc4afdd4ea21c31e60422ea63a4e8d74ce58e28bba1743512f1842bfa2c"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Viability.OrderedScale",
+        "Becoming.Viability.QuasiDist",
+        "Becoming.Viability.ScaleTube",
+        "Becoming.Viability.ScaleTube.certifies_kernel",
+        "Becoming.Viability.iterMap",
+        "Becoming.Viability.natOrderedScale"
+      ],
+      "sha256": "f1cdc5aa558aeced700236d159cceb99a1298630f9228bdbc746e25848ea7fe3"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean",
+      "role": "proof",
+      "declarations": [
+        "OperationalSpace.Willems.CyclicNetwork.toKernel",
+        "OperationalSpace.Willems.CyclicNetwork.totalStorage_step_dissipative",
+        "OperationalSpace.Willems.RelDissipative.run_dissipation_telescope",
+        "OperationalSpace.Willems.RelDissipative.storage_nonincreasing_of_nonpos_supply",
+        "OperationalSpace.Willems.RelDissipative.storage_step_le_of_nonpos_supply",
+        "OperationalSpace.Willems.RelDissipative.storage_trace_le_of_nonpos_supply",
+        "OperationalSpace.Willems.RelDissipative.sublevel_certifies_kernel",
+        "OperationalSpace.Willems.RelDissipative.sublevel_to_viability_certificate",
+        "OperationalSpace.Willems.RelDissipative.toKernel",
+        "OperationalSpace.Willems.realScale",
+        "OperationalSpace.Willems.realScale_interchange"
+      ],
+      "sha256": "f86d07c21541fc33bd8a40e6fa7648c5beb2495d9a98c477a6ba06e561955c01"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/RealScale.lean",
+      "role": "proof",
+      "declarations": [
+        "OperationalSpace.realOrderedScale",
+        "OperationalSpace.realOrderedScale_rightCancellative"
+      ],
+      "sha256": "7375bc68272b5547295e8016fde49ba3f12e2519b799143a710912cd470370b0"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "aff7c1f85bf5045f88ac75a2b5ed78138e49d1bfb997ab41dee39a3d4cb64479"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Kernel.DissipativeOpen",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Stock.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Stock",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Viability",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "sha256_pointer": "/source_sha256/OperationalSpace.WillemsDissipative",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/RealScale.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "sha256_pointer": "/source_sha256/OperationalSpace.RealScale",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "29 November 2026: added. The kernel's network law: Interchange, pools over a list and Network with pooled_le and pooled; coupledPair's dissipativity is now its two-node case (coupledPair_le) and weightedCoupledPair the coupled pair of rescaled components; Stock.trace_balance and trace_falls keep their statements and are cases of DiscreteDissipative.trace_paired_le through Balanced.toKernel and FallsBy.toKernel, their inductions removed. In the operational-space package five Willems laws (RelDissipative.storage_step_le_of_nonpos_supply, storage_nonincreasing_of_nonpos_supply, storage_trace_le_of_nonpos_supply, CyclicNetwork.totalStorage_step_dissipative, totalStorage_step_le) are now calls of the kernel's over realScale. The amounts view is declared in Stock.lean because Becoming.Amounts does not import the kernel; Amounts.network_sublevel_closed is the only caller of the three Amounts bridges and has no caller itself. With it the twin definitions were said once: Viability.OrderedScale, natOrderedScale, QuasiDist and ScaleTube are abbreviations of the kernel's and Viability.iterMap is the kernel's, as is Diagonal's unfolding block (record readings-within-what-they-read); five declarations were deleted (Viability.OrderedScale.toKernelScale, QuasiDist.toKernelQuasiDist, iterMap_eq_kernel_iterMap, ScaleTube.toKernelScaleTube, Viability.ScaleTube.tubeSet); seven second proofs are gone (three iterMap laws, four of the unfolding block), and dpi_scale_iter's two transports; no theorem became more general. ScaleTube.toViabilityInvariant, toViabilityCertificate and certifies_kernel keep their source text and now elaborate with Kernel.Enriched.ScaleTube.tubeSet. Twins left: the Frame predicates (AdmissibleMap with id and comp, ContextEq, ContextDominates, ExactSummary, ParamIndependent) and EvaluativeIndependence.Independent, already definitionally the kernel's; OperationalSpace.Willems.realScale against OperationalSpace.realOrderedScale, both kernel ordered scales on ℝ. Undecided.upto_length, earlier a twin, is now a call of Kernel.FiniteCounting.upto_length. Bound to core run 20261129T114252.395821Z.",
+      "zh": "2026年11月29日：新增。内核的网之律：Interchange、列表上的汇总，以及 Network 及其 pooled_le 与 pooled；coupledPair 的耗散性现为其两节点之例（coupledPair_le），weightedCoupledPair 为改尺后诸部分的耦合对；Stock.trace_balance 与 trace_falls 陈述不变，经 Balanced.toKernel 与 FallsBy.toKernel 成为 DiscreteDissipative.trace_paired_le 之例，其归纳已删。运算空间包中五条 Willems 之律（RelDissipative.storage_step_le_of_nonpos_supply、storage_nonincreasing_of_nonpos_supply、storage_trace_le_of_nonpos_supply、CyclicNetwork.totalStorage_step_dissipative、totalStorage_step_le）现为内核之律在 realScale 上的调用。量之视角声明于 Stock.lean，因 Becoming.Amounts 不导入内核；Amounts.network_sublevel_closed 是三个量之桥的唯一调用者，其自身无调用者。同时孪生定义只说一次：Viability.OrderedScale、natOrderedScale、QuasiDist 与 ScaleTube 是内核结构的缩写，Viability.iterMap 即内核的，Diagonal 的展开一组亦然（记录 readings-within-what-they-read）；删去五个声明（Viability.OrderedScale.toKernelScale、QuasiDist.toKernelQuasiDist、iterMap_eq_kernel_iterMap、ScaleTube.toKernelScaleTube、Viability.ScaleTube.tubeSet）；七个第二证明已去（三条 iterMap 之律，展开一组中的四条），dpi_scale_iter 的两次转运亦去；无定理变得更一般。ScaleTube.toViabilityInvariant、toViabilityCertificate 与 certifies_kernel 源文不变，现以 Kernel.Enriched.ScaleTube.tubeSet 展开。尚留之孪生：Frame 诸谓词（AdmissibleMap 及其 id 与 comp、ContextEq、ContextDominates、ExactSummary、ParamIndependent）与 EvaluativeIndependence.Independent，在定义上已即内核的；OperationalSpace.Willems.realScale 与 OperationalSpace.realOrderedScale，二者皆为 ℝ 上的内核有序标度。Undecided.upto_length 先前是孪生，现为 Kernel.FiniteCounting.upto_length 的调用。绑定于核心运行 20261129T114252.395821Z。"
+    },
+    {
+      "en": "29 November 2026, second round of row KJ. Declarations added, no statement changed: the neutrality law now names the kernel's neutral_pair_invariant, and a new law states that Willems' real-valued components and cyclic networks are cases of this network, each of its bounds a call of a kernel law (WillemsDissipative.lean). The three real ordered scales (Willems.realScale, StochasticDissipativity.realOrderedScale and OperationalSpace.Base's literal) are now one, OperationalSpace.realOrderedScale in RealScale.lean, with one right-cancellation proof.",
+      "zh": "2026年11月29日，KJ 行第二轮。增列声明，陈述不变：中性律今列核心的 neutral_pair_invariant；新增一律，言 Willems 的实值部分与环形网是此网的情形，其每一界皆为对核心律的调用（WillemsDissipative.lean）。三个实数有序标度（Willems.realScale、StochasticDissipativity.realOrderedScale 与 OperationalSpace.Base 中的字面量）今为一个，即 RealScale.lean 中的 OperationalSpace.realOrderedScale，右消去只证一次。"
+    }
+  ]
+}

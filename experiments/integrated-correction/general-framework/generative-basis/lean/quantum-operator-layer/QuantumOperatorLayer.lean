@@ -9,7 +9,7 @@ import QuantumOperatorLayer.EvaluativeFirewallBridge
 /-!
 # Theory of Becoming — Layer 3: Finite-Dimensional Non-Commutative Operator Algebra & Quantum Channels (`QuantumOperatorLayer`)
 
-AI-written (`Worker M4`, 26 November 2026; updated 27 November 2026). Root re-export module importing all seven Layer 3 submodules:
+`Worker M4`, 26 November 2026; updated 27 November 2026. Root re-export module importing all seven Layer 3 submodules:
 1. `QuantumOperatorLayer.QuantumOperatorBase`
 2. `QuantumOperatorLayer.IncompatibleObservables`
 3. `QuantumOperatorLayer.SubalgebraBoundary`

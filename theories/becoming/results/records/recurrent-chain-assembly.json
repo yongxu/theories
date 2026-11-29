@@ -280,7 +280,7 @@
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/GROWN-FRAGMENTATION-INTEGRATION.md",
       "role": "integration",
-      "sha256": "0c2a66dfa4deb7aecd05cfe1f0acc711cdc9d6c6b90784ca54aea02f88b2a06f",
+      "sha256": "5925b00793b30937b6cd7fea3083cf7c710d980aa199890572eb2fe6fc7d3522",
       "declarations": []
     },
     {
@@ -292,7 +292,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     },
     {

@@ -12,7 +12,7 @@ import Mathlib.Tactic
 /-!
 # Continuous & Variational FEP Bridge (`GenerativeViability.ContinuousFEPBridge`)
 
-AI-written (Stage 2B, 27 November 2026) on branch `feat/generative-viability-core-20261127`.
+Stage 2B, 27 November 2026 on branch `feat/generative-viability-core-20261127`.
 Layer 2 (`L2`) bridge leaf connecting `GenerativeViability.Core` (`L1`) to
 `ObservationalFidelity`, `Becoming.FreeEnergy`, and `Becoming.ExpectedFreeEnergy`:
 

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-29T11:59:44+00:00",
   "statement": {
     "en": "Over inhabited types with values' equality decided, some family of readings indexed by what it reads is complete exactly where nothing differs; where a map moves every value, completing it is an unfolding incomplete at every step, not returning, held by no finite stock; the liar has no still value.",
     "zh": "在类型非空、值的相等可判定时，某个以所读者为索引的读法族恰在没有差别处完备；映射移动每个值时，补全它是每一步都不完备、从不返回、不被有限储存持有的展开；说谎者没有静值。"
@@ -148,8 +148,8 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the consolidated core checker (check_becoming.py; Lean 4.29.1 in each receipt): the current bytes of Becoming.Diagonal are bound to receipt becoming-checks/20261019T231053.882924Z and those of Becoming.Frame and Becoming.Recurrence to 20261025T182341.971697Z, every cited declaration with an empty axiom report; the core compiles from Lean's prelude alone. The author's counterreview and the scope of the independent review are in the integration note.",
-    "zh": "合并核心检查器实查（check_becoming.py；各回执记 Lean 4.29.1）：Becoming.Diagonal 当前字节绑定 becoming-checks/20261019T231053.882924Z，Becoming.Frame 与 Becoming.Recurrence 绑定 20261025T182341.971697Z，所引声明公理报告皆空；核心只用 Lean 前导可编译。作者反审与独立审查的范围见整合文档。"
+    "en": "Machine-checked by the consolidated core checker (check_becoming.py): the current bytes of Becoming.Diagonal, Becoming.Frame, Becoming.Recurrence and Becoming.Prelude are bound to core receipt 20261129T114252.395821Z (Lean 4.30.0-rc2), every cited declaration with an empty axiom report; the core compiles from Lean's prelude alone. The integration note gives what was read by hand.",
+    "zh": "合并核心检查器实查（check_becoming.py）：Becoming.Diagonal、Becoming.Frame、Becoming.Recurrence 与 Becoming.Prelude 当前字节绑定核心回执 20261129T114252.395821Z（Lean 4.30.0-rc2），所引声明公理报告皆空；核心只用 Lean 前导可编译。人工核读的范围见整合文档。"
   },
   "next_delta": {
     "en": "Prove the instance theorems connecting these laws to the periphery's RootCoverageBoundary and to Learning's diagonal, where no extrapolation rests on every course.",
@@ -231,7 +231,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Diagonal.lean",
       "role": "proof",
-      "sha256": "c48d3d04e0a99df8d7f1a5755afe9ff9f556b38bf4dec9129cedd891f8c94efe",
+      "sha256": "fa69845b19acb515713a85e09a258157c9f6ec7296a7e442b95ad7c5e297f221",
       "declarations": [
         "Becoming.Diagonal.Says",
         "Becoming.Diagonal.gap",
@@ -269,7 +269,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean",
       "role": "proof",
-      "sha256": "0aed531d55ec9919542d92cf30f13b0ba9271d47c6e61d94caf746dd51cd8765",
+      "sha256": "cd928fb5677dc7e77cab6918d10ef462d4cbf9fe0fac55b3e6042f1140e2ef6f",
       "declarations": [
         "Becoming.Frame"
       ]
@@ -318,7 +318,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "de2a859a1d6be4342339b9f1f13d51785ef96543acc4fa43473fd724b9d04fb4",
       "declarations": []
     }
   ],
@@ -429,6 +429,10 @@
     {
       "en": "7 November 2026, board item AA: the atlas's readers found a statement read as of any family and without the map moving every value; corrected against the Lean and the later records.",
       "zh": "2026年11月7日，工作板条目 AA：图谱读者发现一个陈述被读作关于任一族且不需映射移动每个值；已对照 Lean 与后来的记录改正。"
+    },
+    {
+      "en": "29 November 2026: the definitions this record cites are now the kernel's own. Says, gap and Moves have the Kernel.Diagonal constants as bodies; Unfolds is an abbreviation of Kernel.Diagonal.Unfolds, so its own constructor and projections are gone and the kernel's fields keeps and chases are used; unfolding is Kernel.Diagonal.unfolding, and unfolding_fresh, unfolding_zero, flip_moves and unfolding_unfolds are calls of the kernel's theorems, their own proofs removed. Every cited statement is unchanged. Diagonal.lean and the receipt bound to core run 20261129T114252.395821Z; the validation scope names it.",
+      "zh": "2026年11月29日：此记录所引的定义现即内核自身的定义。Says、gap 与 Moves 以 Kernel.Diagonal 的常量为体；Unfolds 是 Kernel.Diagonal.Unfolds 的缩写，故其自有的构造子与投影已去，改用内核的字段 keeps 与 chases；unfolding 即 Kernel.Diagonal.unfolding，unfolding_fresh、unfolding_zero、flip_moves 与 unfolding_unfolds 是内核定理的调用，其自有证明已删。所引陈述皆不变。Diagonal.lean 与回执绑定于核心运行 20261129T114252.395821Z；检验范围写明此运行。"
     }
   ],
   "text_versions": [

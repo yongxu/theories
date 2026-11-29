@@ -8,11 +8,12 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Becoming.Frame
 import Becoming.Viability
+import OperationalSpace.RealScale
 
 /-!
 # Willems Dissipative Open-Systems Engine (`OperationalSpace.Willems`)
 
-AI-written (Core Kernel II, 28 November 2026). Formalizes discrete-time relational and
+Core Kernel II, 28 November 2026. Formalizes discrete-time relational and
 deterministic Willems dissipativity, arbitrary finite cyclic feedback network interconnections,
 the 2-component quadratic small-gain theorem with sharp instability counterexample, and a direct
 bridge from discrete `Nat` reserve-headroom dynamics, joining onto `0`-axiom `Becoming.Frame` and
@@ -25,6 +26,10 @@ bridge from discrete `Nat` reserve-headroom dynamics, joining onto `0`-axiom `Be
   `storage x' - storage x ≤ supplyRate u (out x u)`. Whenever every allowed step has non-positive
   supply rate, every sublevel `{x | storage x ≤ R}` is a `Becoming.Invariant`, constructively forms
   a `Becoming.Viability.Certificate`, and certifies eternal `Becoming.Viability.Kernel`.
+  A component is a kernel component over the reals (`realScale`, `RelDissipative.toKernel`, with
+  the supply rate as the kernel's draw and zero as its supply), and the single-step, sublevel and
+  trace laws are the kernel's `DiscreteDissipative.storage_step_le`, `neutral_pair_invariant` and
+  `DiscreteDissipative.storage_trace_le` at it.
 * **Arbitrary Finite Cyclic Network Interconnection (`CyclicNetwork`):**
   A finite family of dissipative components coupled by an arbitrary cyclic wiring predicate
   `Allowed : (∀ i, X i) → (∀ i, U i) → Prop` with non-negative weights `weight i ≥ 0` whose
@@ -33,7 +38,10 @@ bridge from discrete `Nat` reserve-headroom dynamics, joining onto `0`-axiom `Be
   (`totalStorage_trace_le`), and runs (`run_stays_viable`), yields a `Becoming.Viability.Certificate`
   and eternal `Becoming.Viability.Kernel` (`sublevel_certifies_kernel`), and closes compositionally
   as a `RelDissipative` component (`toRelDissipative`) preserving `N.Allowed` in its step relation.
-  Well-posedness / trajectory existence is kept cleanly separate from invariance (explicit
+  The network is a kernel network (`CyclicNetwork.toKernel`, nodes rescaled by `realWeight`); its
+  weighted step inequality is `Network.pooled_le` with a translation of list sums to `Finset`
+  sums (`realScale_sum_univ`), and the step law is the single-component law at
+  `toRelDissipative`. Well-posedness / trajectory existence is kept cleanly separate from invariance (explicit
   `Becoming.Run` in `run_stays_viable`).
 * **2-Component Quadratic Small-Gain & Parametric Sharp Threshold (`smallGainWeight₂`,
   `quadratic_small_gain_certifies_kernel`, `small_gain_gt_one_escapes_parametric`,
@@ -58,6 +66,38 @@ standard axioms via Mathlib.
 namespace OperationalSpace.Willems
 
 universe q u v w
+
+/-! ## 0. The reals as a kernel scale -/
+
+/-- The reals as a kernel ordered scale: `OperationalSpace.realOrderedScale` under its Willems name. -/
+abbrev realScale : Becoming.Kernel.DissipativeOpen.OrderedScale ℝ :=
+  _root_.OperationalSpace.realOrderedScale
+
+/-- `realScale` is right-cancellative. -/
+theorem realScale_rightCancellative :
+    Becoming.Kernel.DissipativeOpen.RightCancellative realScale :=
+  _root_.OperationalSpace.realOrderedScale_rightCancellative
+
+theorem realScale_interchange : Becoming.Kernel.DissipativeOpen.Interchange realScale :=
+  fun a b c d => add_add_add_comm a b c d
+
+/-- Multiplication by a non-negative real as a kernel weight. -/
+noncomputable def realWeight (w : ℝ) (hw : 0 ≤ w) :
+    Becoming.Kernel.DissipativeOpen.Weight realScale where
+  map := fun a => w * a
+  mono := fun h => mul_le_mul_of_nonneg_left h hw
+  map_add := fun a b => mul_add w a b
+
+/-- The kernel pool over a list is the list sum of the mapped list. -/
+theorem realScale_sum_list {ι : Type q} (f : ι → ℝ) :
+    ∀ l : List ι, realScale.sum l f = (l.map f).sum
+  | [] => rfl
+  | j :: l => congrArg (f j + ·) (realScale_sum_list f l)
+
+/-- The kernel pool over an enumeration of a finite type is the `Finset` sum. -/
+theorem realScale_sum_univ {ι : Type q} [Fintype ι] (f : ι → ℝ) :
+    realScale.sum Finset.univ.toList f = ∑ i : ι, f i :=
+  (realScale_sum_list f _).trans (Finset.sum_map_toList Finset.univ f)
 
 /-! ## 1. Discrete-Time Relational & Deterministic Willems Dissipative Components -/
 
@@ -89,34 +129,46 @@ def RelDissipative.toProcess {X : Type u} {U : Type v} {Y : Type w}
     (C : RelDissipative X U Y) (Allowed : X → U → Prop) : Generative.Process X U :=
   ⟨fun x u x' => Allowed x u ∧ C.step x u x'⟩
 
-/-- Single-step storage monotonicity whenever allowed inputs have non-positive supply rate. -/
+/-- A Willems component as a kernel component: the signed supply rate is the kernel's `draw`, and
+the kernel's `supply` is zero. Kernel neutrality `draw ≤ supply` is then `supplyRate ≤ 0`. -/
+noncomputable def RelDissipative.toKernel {X : Type u} {U : Type v} {Y : Type w}
+    (C : RelDissipative X U Y) :
+    Becoming.Kernel.DissipativeOpen.DiscreteDissipative ℝ realScale X U Y where
+  step := C.step
+  out := C.out
+  storage := C.storage
+  draw := C.supplyRate
+  supply := fun _ _ => 0
+  dissipative := fun x u x' h => by
+    have hd := C.dissipative x u x' h
+    show C.storage x' + 0 ≤ C.storage x + C.supplyRate u (C.out x u)
+    linarith
+
+/-- Single-step storage monotonicity whenever allowed inputs have non-positive supply rate: the
+kernel's `DiscreteDissipative.storage_step_le` at `C.toKernel`. -/
 theorem RelDissipative.storage_step_le_of_nonpos_supply {X : Type u} {U : Type v} {Y : Type w}
     (C : RelDissipative X U Y) {Allowed : X → U → Prop}
     (hSupply : ∀ x u, Allowed x u → C.supplyRate u (C.out x u) ≤ 0)
     {x x' : X} {u : U} (hstep : (C.toProcess Allowed).step x u x') :
-    C.storage x' ≤ C.storage x := by
-  have hd := C.dissipative x u x' hstep.2
-  have hs := hSupply x u hstep.1
-  linarith
+    C.storage x' ≤ C.storage x :=
+  C.toKernel.storage_step_le (Allowed := Allowed) realScale_rightCancellative hSupply hstep
 
 /-- Every sublevel `{x | C.storage x ≤ R}` is a `Becoming.Invariant` under non-positive supply. -/
 theorem RelDissipative.storage_nonincreasing_of_nonpos_supply {X : Type u} {U : Type v} {Y : Type w}
     (C : RelDissipative X U Y) {Allowed : X → U → Prop} (R : ℝ)
     (hSupply : ∀ x u, Allowed x u → C.supplyRate u (C.out x u) ≤ 0) :
     Becoming.Invariant (C.toProcess Allowed) (fun x => C.storage x ≤ R) :=
-  fun _ _ _ hstep hx =>
-    le_trans (C.storage_step_le_of_nonpos_supply hSupply hstep) hx
+  fun s a t hstep hs =>
+    Becoming.Kernel.DissipativeOpen.neutral_pair_invariant C.toKernel (Allowed := Allowed) R
+      realScale_rightCancellative hSupply s hs t ⟨a, hstep⟩
 
 /-- Multi-step storage monotonicity along any finite `Generative.Trace` under non-positive supply. -/
 theorem RelDissipative.storage_trace_le_of_nonpos_supply {X : Type u} {U : Type v} {Y : Type w}
     (C : RelDissipative X U Y) {Allowed : X → U → Prop}
     (hSupply : ∀ x u, Allowed x u → C.supplyRate u (C.out x u) ≤ 0) :
     ∀ {x x' : X} {us : List U},
-      Generative.Trace (C.toProcess Allowed) x us x' → C.storage x' ≤ C.storage x
-  | _, _, [], .nil _ => le_rfl
-  | _, _, _ :: _, .cons hstep rest =>
-    le_trans (C.storage_trace_le_of_nonpos_supply hSupply rest)
-      (C.storage_step_le_of_nonpos_supply hSupply hstep)
+      Generative.Trace (C.toProcess Allowed) x us x' → C.storage x' ≤ C.storage x :=
+  fun h => C.toKernel.storage_trace_le (Allowed := Allowed) realScale_rightCancellative hSupply h
 
 /-- A storage sublevel contained in `guard` yields a `Becoming.Viability.Certificate`. -/
 theorem RelDissipative.sublevel_to_viability_certificate {X : Type u} {U : Type v} {Y : Type w}
@@ -169,6 +221,12 @@ noncomputable def CyclicNetwork.totalStorage {ι : Type q} [Fintype ι]
     (N : CyclicNetwork ι) (x : ∀ i, N.X i) : ℝ :=
   ∑ i : ι, N.weight i * (N.comp i).storage (x i)
 
+/-- A Willems network as a kernel network over an enumeration of the index type. -/
+noncomputable def CyclicNetwork.toKernel {ι : Type q} [Fintype ι] (N : CyclicNetwork ι) :
+    Becoming.Kernel.DissipativeOpen.Network ℝ realScale ι (∀ i, N.X i) (∀ i, N.U i) :=
+  Becoming.Kernel.DissipativeOpen.Network.ofFamily Finset.univ.toList
+    (fun i => (N.comp i).toKernel) (fun i => realWeight (N.weight i) (N.weight_nonneg i))
+
 /-- Coupled transition process of a `CyclicNetwork` (arbitrary cyclic feedback wiring). -/
 def CyclicNetwork.networkProcess {ι : Type q} [Fintype ι]
     (N : CyclicNetwork ι) : Generative.Process (∀ i, N.X i) (∀ i, N.U i) :=
@@ -180,15 +238,15 @@ theorem CyclicNetwork.totalStorage_step_dissipative {ι : Type q} [Fintype ι]
     (hComp : ∀ i, (N.comp i).step (x i) (u i) (x' i)) :
     N.totalStorage x' - N.totalStorage x ≤
       ∑ i : ι, N.weight i * (N.comp i).supplyRate (u i) ((N.comp i).out (x i) (u i)) := by
+  have h := N.toKernel.pooled_le realScale_interchange (x := x) (x' := x') (u := u) hComp
+  have h' : (∑ i : ι, N.weight i * (N.comp i).storage (x' i)) + (∑ i : ι, N.weight i * (0 : ℝ)) ≤
+      (∑ i : ι, N.weight i * (N.comp i).storage (x i)) +
+        ∑ i : ι, N.weight i * (N.comp i).supplyRate (u i) ((N.comp i).out (x i) (u i)) := by
+    rw [← realScale_sum_univ, ← realScale_sum_univ, ← realScale_sum_univ, ← realScale_sum_univ]
+    exact h
+  have hz : (∑ i : ι, N.weight i * (0 : ℝ)) = 0 := by simp
   unfold CyclicNetwork.totalStorage
-  rw [← Finset.sum_sub_distrib]
-  refine Finset.sum_le_sum fun i _ => ?_
-  have hd := (N.comp i).dissipative (x i) (u i) (x' i) (hComp i)
-  have hw := N.weight_nonneg i
-  calc N.weight i * (N.comp i).storage (x' i) - N.weight i * (N.comp i).storage (x i)
-      = N.weight i * ((N.comp i).storage (x' i) - (N.comp i).storage (x i)) := by ring
-    _ ≤ N.weight i * (N.comp i).supplyRate (u i) ((N.comp i).out (x i) (u i)) :=
-      mul_le_mul_of_nonneg_left hd hw
+  linarith
 
 /-- Compositional closure: a `CyclicNetwork` is itself a `RelDissipative` open system whose step
 relation preserves `N.Allowed` (`N.Allowed x u ∧ ∀ i, (N.comp i).step (x i) (u i) (x' i)`), with
@@ -215,10 +273,9 @@ theorem CyclicNetwork.toRelDissipative_step_allowed {ι : Type q} [Fintype ι]
 theorem CyclicNetwork.totalStorage_step_le {ι : Type q} [Fintype ι]
     (N : CyclicNetwork ι) {x x' : ∀ i, N.X i} {u : ∀ i, N.U i}
     (hstep : N.networkProcess.step x u x') :
-    N.totalStorage x' ≤ N.totalStorage x := by
-  have hd := N.totalStorage_step_dissipative hstep.2
-  have hn := N.neutral_supply x u hstep.1
-  linarith
+    N.totalStorage x' ≤ N.totalStorage x :=
+  N.toRelDissipative.storage_step_le_of_nonpos_supply (Allowed := N.Allowed) N.neutral_supply
+    ⟨hstep.1, hstep⟩
 
 /-- Every `totalStorage` sublevel is a `Becoming.Invariant` of `N.networkProcess`. -/
 theorem CyclicNetwork.sublevel_invariant {ι : Type q} [Fintype ι]
@@ -558,7 +615,7 @@ noncomputable def gainLoopRun (γ₁ γ₂ : ℝ) (x₀ : ℝ × ℝ) :
 /-- Exact even-step closed form: every 2 steps, `(x₁, x₂)` scales by `γ₁ * γ₂`. -/
 theorem gainLoopState_two_mul (γ₁ γ₂ : ℝ) (x₀ : ℝ × ℝ) :
     ∀ k : Nat, gainLoopState γ₁ γ₂ x₀ (2 * k) = ((γ₁ * γ₂) ^ k * x₀.1, (γ₁ * γ₂) ^ k * x₀.2)
-  | 0 => by simp [gainLoopState, Becoming.Viability.iterMap]
+  | 0 => by simp [gainLoopState, Becoming.Viability.iterMap, Becoming.Kernel.Enriched.iterMap]
   | k + 1 => by
     have hidx : 2 * (k + 1) = (2 * k + 1) + 1 := by omega
     rw [hidx, gainLoopState, Becoming.Viability.iterMap_succ_apply,

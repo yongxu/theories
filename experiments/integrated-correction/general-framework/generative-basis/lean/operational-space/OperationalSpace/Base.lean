@@ -7,19 +7,21 @@ import Mathlib.Tactic
 import Becoming.Frame
 import Becoming.Viability
 import Becoming.Significance
+import OperationalSpace.RealScale
 
 /-!
 # Core Kernel II — Operational State-Effect Space & Base-Norm Foundations (`OperationalSpace.Base`)
 
-AI-written (Wave 1, Core Kernel II, 28 November 2026). Defines the substrate-universal
+Wave 1, Core Kernel II, 28 November 2026. Defines the substrate-universal
 operational base-norm geometry sitting directly above `0`-axiom `L0` (`Becoming.Frame`,
 `Becoming.Viability`) and `Becoming.Significance` (with zero upward imports into
 `UniversalKernel.*`, `ObservationalFidelity`, or `QuantumOperatorLayer`), unifying classical
 probability (`L2`) and finite-dimensional quantum operator algebra (`L3`) as sister models:
 
 1. **Tier 0b Real Process, Distinguishability, Contractive Tubes & Firewall:**
-   `detProcess`, `AdmissibleMap`, `Distinguishability`, `realOrderedScale`,
-   `Distinguishability.toQuasiDist`, `IsNonExpansiveDPI`, `IsContractiveMap`, `dpi_id`,
+   `detProcess`, `AdmissibleMap`, `Distinguishability`,
+   `Distinguishability.toQuasiDist` (over `OperationalSpace.realOrderedScale` from
+   `OperationalSpace.RealScale`), `IsNonExpansiveDPI`, `IsContractiveMap`, `dpi_id`,
    `dpi_comp`, `dpi_iter`, `contractive_iter`, `ContractiveTube` (with `toScaleTube`,
    `toViabilityInvariant`, `toViabilityCertificate`, `certifies_kernel`), and
    `MetaethicalFirewallWitness` / `metaethical_firewall_universal`.
@@ -77,17 +79,6 @@ structure Distinguishability (S : Type u) where
   dist_self : ∀ x, dist x x = 0
   dist_symm : ∀ x y, dist x y = dist y x
   dist_triangle : ∀ x y z, dist x z ≤ dist x y + dist y z
-
-/-- Canonical `OrderedScale ℝ` embedding real-valued metrics into `0`-axiom `L0` (`Becoming.Viability`). -/
-noncomputable def realOrderedScale : Becoming.Viability.OrderedScale ℝ where
-  zero := 0
-  add := (· + ·)
-  le := (· ≤ ·)
-  le_refl := fun _ => le_rfl
-  le_trans := fun h1 h2 => le_trans h1 h2
-  zero_add := zero_add
-  add_zero := add_zero
-  add_le_add := fun h1 h2 => add_le_add h1 h2
 
 /-- Every real `Distinguishability` pseudometric embeds as an `L0` `QuasiDist` over `realOrderedScale`. -/
 noncomputable def Distinguishability.toQuasiDist {S : Type u} (dS : Distinguishability S) :

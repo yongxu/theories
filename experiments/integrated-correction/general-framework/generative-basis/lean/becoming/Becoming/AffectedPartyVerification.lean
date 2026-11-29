@@ -4,7 +4,7 @@ import Becoming.StrainWorldConeBridge
 /-!
 # Affected-Party Pre-Capture Verification and Truth-Port Soundness Boundary
 
-AI-written (`M5`, 25 November 2026; promoted to `L2` core 27 November 2026), additive `PreludeOnly` extension
+`M5`, 25 November 2026; promoted to `L2` core 27 November 2026, additive `PreludeOnly` extension
 above `Becoming.EndogenousDetectionRace` Part C (disjoint from `EndogenousHeadroomDP`).
 
 * **Part 1 — Affected-Party Pre-Capture Verification Race:** Formalizes `AuditTiming`,

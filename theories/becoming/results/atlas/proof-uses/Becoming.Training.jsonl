@@ -35,7 +35,7 @@
 {"name": "Becoming.Training.TrainsThrough.reads", "uses": ["Becoming.Training.alike_of_agree"]}
 {"name": "Becoming.Training.agree_symm", "uses": []}
 {"name": "Becoming.Training.alike_of_agree", "uses": []}
-{"name": "Becoming.Training.comes_to_rest", "uses": ["Becoming.Training.rested_or_risen"]}
+{"name": "Becoming.Training.comes_to_rest", "uses": ["Becoming.Kernel.Enriched.BoundedRankChain.stabilizes"]}
 {"name": "Becoming.Training.explore_nonanticipating", "uses": []}
 {"name": "Becoming.Training.explored_same_courses", "uses": ["Becoming.Training.explore_nonanticipating", "Becoming.Training.same_courses_of_along"]}
 {"name": "Becoming.Training.free_where_unlumped", "uses": ["Becoming.Training.setOn_lumped", "Becoming.Training.setOn_take_at"]}

@@ -213,7 +213,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "20718b592c743c64d0d701900602f2cbf110e5485a91aac2e8fa015f90b739e8"
+      "sha256": "9456a672e7d59f7c83a3cc094d05df7cb5c2cf8355be4f90518f59d5b2b3d2f0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean",
@@ -231,7 +231,7 @@
         "QuantumOperatorLayer.traceNormSplit",
         "QuantumOperatorLayer.traceDist"
       ],
-      "sha256": "7bc7383f7e744dc158aeea343433a35b11fe049b3412ef58108fe6ff48468746"
+      "sha256": "af90efe3c7b7baf0c7ca23abd90d2e2f381e8314351d4e9d8afa617f0e1e0b36"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean",
@@ -250,7 +250,7 @@
         "QuantumOperatorLayer.commuting_observables_joint_dist",
         "QuantumOperatorLayer.classical_vs_quantum_incompatibility_contrast"
       ],
-      "sha256": "64a32b86903d53c7e0cdffc1548829b6867e8b99fede7dbb7b59f24b0b21f8b3"
+      "sha256": "e39bed577d5d4c7b68ea946aa670cdb6782369c24aace0d118000286f0f55282"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SubalgebraBoundary.lean",
@@ -272,7 +272,7 @@
         "QuantumOperatorLayer.commutant_drain_blind_to_local",
         "QuantumOperatorLayer.widening_subalgebra_heals_blindness"
       ],
-      "sha256": "082ee51e6a78610bd1f487728cd375e3f280c3c51f3a66a0471069b2517340f6"
+      "sha256": "540787972462b244afadae068fe1c26ef56cfeb8295a268211d049c9cc2cdfb1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean",
@@ -289,7 +289,7 @@
         "QuantumOperatorLayer.bellPhiMinus_not_separable",
         "QuantumOperatorLayer.three_layer_blindness_separation"
       ],
-      "sha256": "b8f2a6cf12a56963f8ed2bfe303f35ee1e1708ba70735fe495a8fd7b6e35902c"
+      "sha256": "cf567366ecec6a843755ee14f3aacc104f71afd8af3e5d815f0d2d260baca1c0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean",
@@ -313,7 +313,7 @@
         "QuantumOperatorLayer.kl_loss_margin_transfer",
         "QuantumOperatorLayer.oplax_paced_petz_summary"
       ],
-      "sha256": "ff715c095eaa0365cb5d45c758a8846a18a67cad3aa955e4c5a97e6fba308179"
+      "sha256": "68fda497da697475aa37deebad9f68521b59c3f7f2be4418466430ca0efc3cf3"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean",
@@ -330,7 +330,7 @@
         "QuantumOperatorLayer.commutative_subalgebra_induced_openComponent",
         "QuantumOperatorLayer.three_layer_operator_synthesis"
       ],
-      "sha256": "6e1e6822399e3cf447c3a34dc2173f63a0e9505372995b57800fea7696eb883a"
+      "sha256": "ef14a8417dbb8e1d0ddcf131a80beeb30fea0ed1c39c9c394b4a2d8202d877ce"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
@@ -350,12 +350,12 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/PAPER-ATTACK.md",
       "role": "review",
-      "sha256": "58e089fcc0809767133616d04f7a87360c328d3ad76006e3318327290adf9c73"
+      "sha256": "726b75ca171183b68aa5d785717d9691053f871d878cd518766a993efac44259"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
-      "sha256": "a152b766f8035c4cce7050a1477561b6a0719e489a3b6fbdf22830b7508e9342",
+      "sha256": "fe3aee5fced71f5055447a15d6c5434cb73f598389bbced3fff79e7312453320",
       "declarations": []
     }
   ],

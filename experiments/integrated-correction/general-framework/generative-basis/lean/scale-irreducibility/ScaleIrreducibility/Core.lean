@@ -11,7 +11,7 @@ import Becoming.OplaxHistory
 /-!
 # Scale Irreducibility and Constructive Recursive Hierarchy (`ScaleIrreducibility.Core`)
 
-AI-written (27 November 2026). Pure `0`-axiom `L1` core compiled from Lean's prelude + frozen
+27 November 2026. Pure `0`-axiom `L1` core compiled from Lean's prelude + frozen
 `Becoming.*` modules (`0` axioms, `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`,
 `0` `funext`, `0` `sorry`, `0` `private`, `0` `lemma`, `0` market-word declaration names).
 

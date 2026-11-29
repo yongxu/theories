@@ -159,7 +159,7 @@
         "SurvivalDistinguishability.c2Op",
         "SurvivalDistinguishability.c2_coupled_survival_separation"
       ],
-      "sha256": "64e4d9757051c817012cac345e0541ae3e76e228527b22fb7de036326dff2929"
+      "sha256": "ea263af93cc9af0a60b30e957ed94169ec6c3515e614676af0c53a7010676635"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/check_survival_distinguishability.py",
@@ -184,7 +184,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/survival-distinguishability-verification.json",
       "role": "receipt",
-      "sha256": "2c5abc1f335ba7db01b483b3078374298fcc399b076df24ee051344134dce4ca",
+      "sha256": "cb1ad325d182879e8b52d0c9a9b9201922bcd34c0d27fc1dcd352ff806b9911b",
       "declarations": []
     }
   ],

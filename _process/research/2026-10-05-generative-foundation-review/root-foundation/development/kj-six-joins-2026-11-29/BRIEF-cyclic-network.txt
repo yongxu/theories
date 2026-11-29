@@ -1,0 +1,574 @@
+# Build brief: One cyclic-network dissipativity law in the kernel, with its two downstream cases
+
+Decision at design freeze: build_reduced. Both readers were right on the two points that mattered. I reopened the sources and changed the design. Nothing was compiled or run; every agreement below is by reading.
+
+What I dropped:
+- **The Flow rewiring (old part c).** `Flow.BalancesOn.over` through `nat_total_balance` was a relocation. The same recursion already stands in L1 as `total_add` and `total_le` (Flow.lean:132-149). No L1 theorem would have used a step, a storage or neutrality, and it cost 262 extra modules of rerun. The claim about 522 theorems goes with it.
+- **`Network.sublevel_closed` and `Network.sublevel_viability`.** They were one-line relabelings of `neutral_pair_invariant` and `neutral_pair_gfp_viability` (DissipativeOpen.lean:151, :175) at a pooled component. `cyclic_pair_dissipative_invariant` already calls those single-component theorems at `coupledPair` (:284-290), so its proof stays as it is.
+
+What is built, each an old proof becoming a call:
+- **(a) The pair.** A network of nodes is one dissipative component (`Network.pooled`, by `sum_paired_le` over any scale with interchange). `coupledPair`'s dissipativity is its `[false, true]` case, and `weightedCoupledPair` is `coupledPair` at rescaled nodes. Three hand-written interchange arguments go.
+- **(b) Willems.** `OrderedScale` is enough for the reals, with `draw := supplyRate`, `supply := 0`. Three single-component laws become term calls of the kernel's. The n-node step law becomes "the network is a component, then the single-component law", a term call with no rewriting. The n-node pooled inequality becomes a call of `Network.pooled_le` plus a Finset-to-list sum translation, which is longer than the proof it replaces.
+- **(c) Stock, redone.** One kernel trace law (`DiscreteDissipative.trace_paired_le`) has `Stock.trace_balance` as its case on the equality scale and `Stock.trace_falls` as its case on the `≤` scale. Here the L1 structure really is a dissipative component, with a step and a storage. The reach is small and I say so: by the proof-uses print, 8 theorems in 3 modules rest on `trace_balance` and 1 on `trace_falls`.
+- **A law where the wiring does work.** `Network.neutral_of_links`: each node draws at most what its predecessor under a permutation of the nodes supplies, so the pool is neutral. Both witnesses get their neutrality from it. It is built last and can be left out without touching any statement.
+
+Rerun is 219 modules, down from 470. Neither unlanded branch touches the three Lean files.
+
+## Acceptance facts to collect
+
+- Axiom report of every new or rewired declaration in Kernel/DissipativeOpen.lean and Stock.lean (collect the `#print axioms` line for each: Interchange, natOrderedScale_interchange, OrderedScale.le_of_eq, add_assoc_of_interchange, add_left_comm_of_interchange, natEqScale, natEqScale_interchange, OrderedScale.sum, sum_le, sum_add, sum_paired_le, sum_eq_total, sum_map, sum_perm, Weight, DiscreteDissipative.weighted, natWeight, Network, Network.pooled_le, Network.pooled, Network.ofFamily, Network.neutral_of_links, DiscreteDissipative.trace_paired_le, pairNetwork, coupledPair_le, coupledPair, weightedCoupledPair, weighted_cyclic_pair_dissipative_invariant, cyclic_pair_nonvacuous_witness, RingNode.pick, RingNode.pred, ringWeight, ringNetwork, ringAllowed, ring_network_witness, Stock.Balanced.toKernel, Stock.FallsBy.toKernel, Stock.trace_balance, Stock.trace_falls).
+- The generated constants on `propext` in the kernel receipt after the build: which names they are (today 10; `Weight.mk.injEq` and `Network.mk.injEq` are the two expected additions).
+- Direct used constants (`getUsedConstantsAsSet`) of `Network.pooled_le`: does the set contain `OrderedScale.sum_paired_le`; and of `OrderedScale.sum_paired_le`: does it contain `sum_add` and `sum_le`.
+- Direct used constants of `coupledPair_le`: does the set contain `Network.pooled_le` and `pairNetwork`. Which auxiliary (`coupledPair._proof_N`) carries `coupledPair_le`.
+- Direct used constants of `weightedCoupledPair`: `coupledPair`, `DiscreteDissipative.weighted`, `natWeight`. Whether `weighted_cyclic_pair_dissipative_invariant` uses `cyclic_pair_dissipative_invariant` or was left on `nat_neutral_pair_invariant`.
+- Whether the proof text of `cyclic_pair_dissipative_invariant` is byte-identical to today's (it should not have been touched).
+- Direct used constants of `Stock.trace_balance` and `Stock.trace_falls`: `DiscreteDissipative.trace_paired_le`, the two `toKernel` definitions, `natEqScale` or `natOrderedScale`. Whether either proof still contains `induction` or `calc`.
+- Which hypotheses of `DiscreteDissipative.trace_paired_le` occur in its proof term: `D.dissipative`, `hI` (through `add_left_comm_of_interchange` and `add_assoc_of_interchange`), `hStep`, `hs`, `hd`.
+- Direct used constants of the three rewired Willems single-component theorems: `storage_step_le_of_nonpos_supply` → `DiscreteDissipative.storage_step_le`; `storage_nonincreasing_of_nonpos_supply` → `neutral_pair_invariant`; `storage_trace_le_of_nonpos_supply` → `DiscreteDissipative.storage_trace_le`. Whether each closed by term application or needed a tactic.
+- Direct used constants of `CyclicNetwork.totalStorage_step_dissipative` (`Network.pooled_le`, `CyclicNetwork.toKernel`, `realScale_sum_univ`) and of `CyclicNetwork.totalStorage_step_le` (`RelDissipative.storage_step_le_of_nonpos_supply`, `CyclicNetwork.toRelDissipative`).
+- Text counts after the build: occurrences of `Nat.add_add_add_comm` in Kernel/DissipativeOpen.lean (4 today); of `Finset.sum_le_sum` in WillemsDissipative.lean (1 today); of `mul_le_mul_of_nonneg_left` in WillemsDissipative.lean and where.
+- If Part D was built: direct used constants of `Network.neutral_of_links` (`sum_le`, `sum_map`, `sum_perm`), of `cyclic_pair_nonvacuous_witness` and of `ring_network_witness` (`Network.neutral_of_links`, `neutral_pair_gfp_viability`, `Network.pooled`). If Part D was left out: say so and which declaration's axiom report caused it.
+- The ring witness's numbers as proved: weights 1, 2, 4; start (0,0,1); step A to (4,0,0) with weighted pool 4 and 4; step B to (3,0,0) with pool 3; node a at step A supplies 0 and draws 4; the unweighted sublevel `≤ 1` not closed; the guard of the Gfp clause as stated (three per-node bounds).
+- Signature diff, before and after, of: coupledPair, weightedCoupledPair, cyclic_pair_dissipative_invariant, weighted_cyclic_pair_dissipative_invariant, cyclic_pair_nonvacuous_witness, the five rewired Willems theorems, Stock.trace_balance, Stock.trace_falls; and the five data fields of `coupledPair`.
+- From the regenerated proof-uses print: the theorems outside `Becoming.Kernel.*` whose proof term uses a `Becoming.Kernel.DissipativeOpen` theorem, by name and module (today none; by the present print 8 theorems in 3 modules rest on `Stock.trace_balance` and 1 on `Stock.trace_falls`). The print does not cover OperationalSpace; the Willems edges come from the suite probe.
+- The list of modules that were rebuilt, against the estimate of 219 (kernel file, its 207 importers, Stock.lean and its 11 other importers), and which focused checks ran. The full gate is deferred.
+- Whether `realScale`, `realWeight`, `RelDissipative.toKernel` kept the `noncomputable` keyword, and whether any existing definition body in WillemsDissipative.lean changed (none should; ConcernEmergence/CompositionalOpen.lean:227 unfolds them).
+
+## Brief
+
+BUILD BRIEF: one pooling law and one trace law under the kernel pair, Willems' networks and the L1 stock balance
+
+Worktree: /Users/ren/theories/.claude/worktrees/full-review-20261129
+Lean root (LR): experiments/integrated-correction/general-framework/generative-basis/lean
+
+What we are doing. The 29 November review found that the kernel's dissipativity atom (`Becoming.Kernel.DissipativeOpen`) is the reason for nothing outside its own file, while OperationalSpace's Willems networks and the L1 stock laws each argue the same thing alone. This build puts two general laws in the kernel file and makes old proofs calls of them. It is a join below (board Rule 9): old public names and statements stay, their direct proofs go.
+
+Before any build: claim the row on the board (rule 6). Run only focused checks (the machine is shared): the three modules and their importers as the landing needs, the two Rule 9 probe classes, and the kernel 0-axiom audit. The full gate is deferred to the phase end.
+
+Files (all existing, no new file):
+- K = LR/becoming/Becoming/Kernel/DissipativeOpen.lean (350 lines; 207 importing modules)
+- S = LR/becoming/Becoming/Stock.lean (53 importing modules, 11 of them not already importers of K)
+- W = LR/operational-space/OperationalSpace/WillemsDissipative.lean (5 importing modules, all importers of K)
+- LR/becoming/test_core_kernel_i_rule9.py and LR/operational-space/test_operational_space_tampers.py (suites, not Lean modules)
+Rerun set: 219 modules (K, its 207 importers, S, and S's 11 other importers).
+
+==== RULES FOR THE PROOFS ====
+- K and S are `Init`-only and every declaration must report no axioms. No `simp`, `omega`, `decide`, `native_decide`, `funext`, `propext`, `Classical`, `Quot.sound`. K today uses none of `simp`/`omega`/`decide`; its only tactic block is `subst; exact` at K:102-104. Write term mode: `congrArg`, `Eq.trans`, `Eq.subst` with an explicit motive, `M.le_trans`, pattern matching. `by cases b` on `Bool` or `induction` on `List.Perm` is acceptable if a `match` will not elaborate.
+- Never prove two functions equal. Joint states are functions, but every proof below applies them at a node.
+- `Weight` and `Network` are new structures, so Lean generates `Weight.mk.injEq` and `Network.mk.injEq` on `propext`. check_becoming.py:5225-5235 accepts exactly these; the receipt's count of such constants goes 10 to 12. Do not derive `DecidableEq` or anything else on `RingNode`.
+- W is a Mathlib file (three standard axioms); `linarith`, `rw`, `simp` are fine there.
+- Names are plain. No private declarations, no unnamed instances, no `lemma`.
+
+==== PART A. K: pooling over a list of nodes ====
+
+A0. K:41 becomes `universe u v w z v₂ w₂ z₂ q`.
+
+A1. After `natOrderedScale_rightCancellative` (K:73):
+
+```lean
+/-- Four-term interchange of the scale's `add`. With the two unit laws it gives associativity and
+commutativity. A property, not a field: `OrderedScale` and its twin in `Becoming.Viability` keep
+their fields. -/
+def Interchange {V : Type u} (M : OrderedScale V) : Prop :=
+  ∀ a b c d : V, M.add (M.add a b) (M.add c d) = M.add (M.add a c) (M.add b d)
+
+theorem natOrderedScale_interchange : Interchange natOrderedScale := Nat.add_add_add_comm
+
+theorem OrderedScale.le_of_eq {V : Type u} (M : OrderedScale V) {a b : V} (h : a = b) : M.le a b :=
+  Eq.subst (motive := fun x => M.le a x) h (M.le_refl a)
+
+theorem OrderedScale.add_assoc_of_interchange {V : Type u} (M : OrderedScale V)
+    (hI : Interchange M) (a b c : V) : M.add (M.add a b) c = M.add a (M.add b c) :=
+  (congrArg (M.add (M.add a b)) (M.zero_add c).symm).trans
+    ((hI a b M.zero c).trans (congrArg (fun t => M.add t (M.add b c)) (M.add_zero a)))
+
+theorem OrderedScale.add_left_comm_of_interchange {V : Type u} (M : OrderedScale V)
+    (hI : Interchange M) (a b c : V) : M.add a (M.add b c) = M.add b (M.add a c) :=
+  (congrArg (fun t => M.add t (M.add b c)) (M.zero_add a).symm).trans
+    ((hI M.zero a b c).trans (congrArg (fun t => M.add t (M.add a c)) (M.zero_add b)))
+
+/-- `Nat` with equality as its order: an exact balance is the paired inequality over this scale. -/
+def natEqScale : OrderedScale Nat where
+  zero := 0
+  add := Nat.add
+  le := Eq
+  le_refl := fun _ => rfl
+  le_trans := fun h₁ h₂ => h₁.trans h₂
+  zero_add := Nat.zero_add
+  add_zero := Nat.add_zero
+  add_le_add := fun h₁ h₂ => Naturals.add_congr h₁ h₂
+
+theorem natEqScale_interchange : Interchange natEqScale := natOrderedScale_interchange
+```
+(`Naturals.add_congr` is Prelude.lean:206, already used at K:344. `natEqScale_interchange` must be defined from `natOrderedScale_interchange`, so `Nat.add_add_add_comm` is written once in K.)
+
+A2. New section "Pools over a list of nodes":
+
+```lean
+/-- The pool of `f` over a list of nodes, by the scale's `zero` and `add`. -/
+def OrderedScale.sum {V : Type u} (M : OrderedScale V) {ι : Type q} : List ι → (ι → V) → V
+  | [], _ => M.zero
+  | j :: l, f => M.add (f j) (OrderedScale.sum M l f)
+
+theorem OrderedScale.sum_le {V : Type u} (M : OrderedScale V) {ι : Type q} (a b : ι → V) :
+    ∀ l : List ι, (∀ j, j ∈ l → M.le (a j) (b j)) → M.le (M.sum l a) (M.sum l b)
+  | [], _ => M.le_refl M.zero
+  | j :: l, h => M.add_le_add (h j (.head l)) (M.sum_le a b l fun k mem => h k (.tail j mem))
+
+theorem OrderedScale.sum_add {V : Type u} (M : OrderedScale V) (hI : Interchange M) {ι : Type q}
+    (a b : ι → V) :
+    ∀ l : List ι, M.sum l (fun j => M.add (a j) (b j)) = M.add (M.sum l a) (M.sum l b)
+  | [] => (M.zero_add M.zero).symm
+  | j :: l => (congrArg (M.add (M.add (a j) (b j))) (M.sum_add hI a b l)).trans
+      (hI (a j) (b j) (M.sum l a) (M.sum l b))
+
+/-- If every node of a list satisfies `a j + b j ≤ c j + d j`, so do the pools. Uses interchange;
+no cancellation, any list. -/
+theorem OrderedScale.sum_paired_le {V : Type u} (M : OrderedScale V) (hI : Interchange M)
+    {ι : Type q} (a b c d : ι → V) (l : List ι)
+    (h : ∀ j, j ∈ l → M.le (M.add (a j) (b j)) (M.add (c j) (d j))) :
+    M.le (M.add (M.sum l a) (M.sum l b)) (M.add (M.sum l c) (M.sum l d)) :=
+  M.le_trans (M.le_of_eq (M.sum_add hI a b l).symm)
+    (M.le_trans (M.sum_le (fun j => M.add (a j) (b j)) (fun j => M.add (c j) (d j)) l h)
+      (M.le_of_eq (M.sum_add hI c d l)))
+
+/-- On `Nat` the scale's pool is the Prelude's `total` (Prelude.lean:760). -/
+theorem OrderedScale.sum_eq_total (M : OrderedScale Nat) (hz : M.zero = 0)
+    (ha : ∀ a b : Nat, M.add a b = a + b) {α : Type} (q : α → Nat) :
+    ∀ l : List α, M.sum l q = total l q
+  | [] => hz
+  | j :: l => (ha (q j) (M.sum l q)).trans (congrArg (q j + ·) (M.sum_eq_total hz ha q l))
+```
+(`.head`/`.tail` membership proofs as at Flow.lean:466-468. Recursive calls through dot notation as at K:145.)
+
+A3. Weights, before section 2's theorems that need them (after `DiscreteDissipative`, K:87):
+
+```lean
+/-- A weight on a scale: a monotone additive self-map. No multiplication on `V` is assumed. -/
+structure Weight {V : Type u} (M : OrderedScale V) where
+  map : V → V
+  mono : ∀ {a b : V}, M.le a b → M.le (map a) (map b)
+  map_add : ∀ a b : V, map (M.add a b) = M.add (map a) (map b)
+
+/-- A component with storage, draw and supply rescaled by a weight is again dissipative. -/
+def DiscreteDissipative.weighted {V : Type u} {M : OrderedScale V}
+    {X : Type v} {U : Type w} {Y : Type z}
+    (D : DiscreteDissipative V M X U Y) (φ : Weight M) : DiscreteDissipative V M X U Y where
+  step := D.step
+  out := D.out
+  storage := fun x => φ.map (D.storage x)
+  draw := fun u y => φ.map (D.draw u y)
+  supply := fun u y => φ.map (D.supply u y)
+  dissipative := fun x u x' h =>
+    M.le_trans (M.le_of_eq (φ.map_add _ _).symm)
+      (M.le_trans (φ.mono (D.dissipative x u x' h)) (M.le_of_eq (φ.map_add _ _)))
+
+def natWeight (w : Nat) : Weight natOrderedScale where
+  map := fun a => w * a
+  mono := fun h => Nat.mul_le_mul_left w h
+  map_add := fun a b => CoreHelpers.mul_add_nat w a b
+```
+(`Nat.mul_le_mul_left` and `CoreHelpers.mul_add_nat` (CoreHelpers.lean:465) are what K:245-252 uses today.)
+
+A4. New section "Networks" (after section 2):
+
+```lean
+/-- A joint step relation in which each listed node keeps its own paired inequality, read off the
+joint state. Node state types are not indexed by `ι`. -/
+structure Network (V : Type u) (M : OrderedScale V) (ι : Type q) (X : Type v) (U : Type w) where
+  nodes : List ι
+  step : X → U → X → Prop
+  storage : ι → X → V
+  draw : ι → X → U → V
+  supply : ι → X → U → V
+  dissipative : ∀ j, j ∈ nodes → ∀ x u x', step x u x' →
+    M.le (M.add (storage j x') (supply j x u)) (M.add (storage j x) (draw j x u))
+
+/-- The nodes' paired inequalities pool: over an interchange scale, the pooled storage after a joint
+step with the pooled supply is at most the pooled storage before with the pooled draw. -/
+theorem Network.pooled_le {V : Type u} {M : OrderedScale V} {ι : Type q} {X : Type v} {U : Type w}
+    (N : Network V M ι X U) (hI : Interchange M) {x x' : X} {u : U} (h : N.step x u x') :
+    M.le (M.add (M.sum N.nodes (fun j => N.storage j x')) (M.sum N.nodes (fun j => N.supply j x u)))
+      (M.add (M.sum N.nodes (fun j => N.storage j x)) (M.sum N.nodes (fun j => N.draw j x u))) :=
+  M.sum_paired_le hI (fun j => N.storage j x') (fun j => N.supply j x u)
+    (fun j => N.storage j x) (fun j => N.draw j x u) N.nodes
+    (fun j mem => N.dissipative j mem x u x' h)
+
+/-- A network is one dissipative component with pooled storage, draw and supply. Every theorem of
+section 2 applies to it, and networks nest. -/
+def Network.pooled {V : Type u} {M : OrderedScale V} {ι : Type q} {X : Type v} {U : Type w}
+    (N : Network V M ι X U) (hI : Interchange M) : DiscreteDissipative V M X U X where
+  step := N.step
+  out := fun x _ => x
+  storage := fun x => M.sum N.nodes (fun j => N.storage j x)
+  draw := fun u x => M.sum N.nodes (fun j => N.draw j x u)
+  supply := fun u x => M.sum N.nodes (fun j => N.supply j x u)
+  dissipative := fun _ _ _ h => N.pooled_le hI h
+
+/-- The network of a family of components, each rescaled by its weight; all nodes step together. -/
+def Network.ofFamily {V : Type u} {M : OrderedScale V} {ι : Type q}
+    {X : ι → Type v} {U : ι → Type w} {Y : ι → Type z}
+    (nodes : List ι) (comp : ∀ j, DiscreteDissipative V M (X j) (U j) (Y j)) (weight : ι → Weight M) :
+    Network V M ι (∀ j, X j) (∀ j, U j) where
+  nodes := nodes
+  step := fun x u x' => ∀ j, (comp j).step (x j) (u j) (x' j)
+  storage := fun j x => (weight j).map ((comp j).storage (x j))
+  draw := fun j x u => (weight j).map ((comp j).draw (u j) ((comp j).out (x j) (u j)))
+  supply := fun j x u => (weight j).map ((comp j).supply (u j) ((comp j).out (x j) (u j)))
+  dissipative := fun j _ x u x' h =>
+    ((comp j).weighted (weight j)).dissipative (x j) (u j) (x' j) (h j)
+```
+There is NO `Network.sublevel_closed` or `Network.sublevel_viability`. Sublevel closure and the Gfp consequence of a network are `neutral_pair_invariant (N.pooled hI) …` and `neutral_pair_gfp_viability (N.pooled hI) …` (K:151, :175), unchanged.
+
+A5. The pair, at the head of the two-component section (K:208):
+
+```lean
+/-- Two components as a network on `Bool`, over any scale. -/
+def pairNetwork {V : Type u} {M : OrderedScale V}
+    {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z} {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂}
+    (D₁ : DiscreteDissipative V M X₁ U₁ Y₁) (D₂ : DiscreteDissipative V M X₂ U₂ Y₂) :
+    Network V M Bool (X₁ × X₂) (U₁ × U₂) where
+  nodes := [false, true]
+  step := fun p u p' => D₁.step p.1 u.1 p'.1 ∧ D₂.step p.2 u.2 p'.2
+  storage := fun b p => match b with
+    | false => D₁.storage p.1 | true => D₂.storage p.2
+  draw := fun b p u => match b with
+    | false => D₁.draw u.1 (D₁.out p.1 u.1) | true => D₂.draw u.2 (D₂.out p.2 u.2)
+  supply := fun b p u => match b with
+    | false => D₁.supply u.1 (D₁.out p.1 u.1) | true => D₂.supply u.2 (D₂.out p.2 u.2)
+  dissipative := fun b _ p u p' h => match b with
+    | false => D₁.dissipative p.1 u.1 p'.1 h.1
+    | true => D₂.dissipative p.2 u.2 p'.2 h.2
+
+/-- The two-node case of `Network.pooled_le` on `Nat`. -/
+theorem coupledPair_le {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z}
+    {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂}
+    (D₁ : DiscreteDissipative Nat natOrderedScale X₁ U₁ Y₁)
+    (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂)
+    {p p' : X₁ × X₂} {u : U₁ × U₂} (h : D₁.step p.1 u.1 p'.1 ∧ D₂.step p.2 u.2 p'.2) :
+    D₁.storage p'.1 + D₂.storage p'.2 +
+        (D₁.supply u.1 (D₁.out p.1 u.1) + D₂.supply u.2 (D₂.out p.2 u.2)) ≤
+      D₁.storage p.1 + D₂.storage p.2 +
+        (D₁.draw u.1 (D₁.out p.1 u.1) + D₂.draw u.2 (D₂.out p.2 u.2)) :=
+  (pairNetwork D₁ D₂).pooled_le natOrderedScale_interchange h
+```
+Why it type-checks: `natOrderedScale.sum [false, true] f` reduces to `Nat.add (f false) (Nat.add (f true) 0)`, and `Nat.add n 0` reduces to `n`; the `match` on a constructor reduces. If the elaborator stalls, put a `show` with the pooled form in front; do not add a rewriting lemma.
+
+A6. Old declarations that become calls in K (public names, signatures and data fields unchanged):
+- `coupledPair` (K:212-230): keep `step`, `out`, `storage`, `draw`, `supply` exactly; replace the proof field by
+  `dissipative p u p' hStep := coupledPair_le D₁ D₂ hStep`.
+  The old proof argued the two-node pooled inequality with `Nat.add_add_add_comm` twice.
+- `weightedCoupledPair` (K:233-258): same signature; body becomes
+  `coupledPair (D₁.weighted (natWeight w₁)) (D₂.weighted (natWeight w₂))`.
+  Its projections stay definitionally `w₁ * D₁.storage p.1 + w₂ * D₂.storage p.2` and so on. No file outside K names either definition. The old proof argued that a weight is monotone and additive, then pooling again.
+- `weighted_cyclic_pair_dissipative_invariant` (K:293-305): proof becomes
+  `(cyclic_pair_dissipative_invariant (D₁.weighted (natWeight w₁)) (D₂.weighted (natWeight w₂)) Allowed R hCyclicNeutral).1`.
+  If that does not elaborate, its present proof still type-checks against the new `weightedCoupledPair`; leave it and report which.
+- `cyclic_pair_dissipative_invariant` (K:265-290): DO NOT TOUCH. It already calls the single-component theorems at `coupledPair`.
+
+==== PART B. W: Willems' laws as calls ====
+W reaches `Becoming.Kernel.DissipativeOpen` through `import Becoming.Viability`. Write kernel names fully qualified, or `open Becoming.Kernel.DissipativeOpen in` per declaration. No public statement and no existing definition body in W changes (ConcernEmergence/CompositionalOpen.lean:227 unfolds several of them; OperationalSpace/PeriodicTable.lean:99, :307 use the statements).
+
+B1. New section before W:62:
+
+```lean
+/-- The reals as a kernel ordered scale. -/
+noncomputable def realScale : Becoming.Kernel.DissipativeOpen.OrderedScale ℝ where
+  zero := 0
+  add := (· + ·)
+  le := (· ≤ ·)
+  le_refl := fun _ => le_rfl
+  le_trans := fun h₁ h₂ => le_trans h₁ h₂
+  zero_add := zero_add
+  add_zero := add_zero
+  add_le_add := fun h₁ h₂ => add_le_add h₁ h₂
+
+theorem realScale_rightCancellative :
+    Becoming.Kernel.DissipativeOpen.RightCancellative realScale :=
+  fun h => le_of_add_le_add_right h
+
+theorem realScale_interchange : Becoming.Kernel.DissipativeOpen.Interchange realScale :=
+  fun a b c d => add_add_add_comm a b c d
+
+/-- Multiplication by a non-negative real as a kernel weight. -/
+noncomputable def realWeight (w : ℝ) (hw : 0 ≤ w) :
+    Becoming.Kernel.DissipativeOpen.Weight realScale where
+  map := fun a => w * a
+  mono := fun h => mul_le_mul_of_nonneg_left h hw
+  map_add := fun a b => mul_add w a b
+
+theorem realScale_sum_list {ι : Type q} (f : ι → ℝ) :
+    ∀ l : List ι, realScale.sum l f = (l.map f).sum
+  | [] => rfl
+  | j :: l => congrArg (f j + ·) (realScale_sum_list f l)
+
+theorem realScale_sum_univ {ι : Type q} [Fintype ι] (f : ι → ℝ) :
+    realScale.sum Finset.univ.toList f = ∑ i : ι, f i :=
+  (realScale_sum_list f _).trans (Finset.sum_map_toList Finset.univ f)
+```
+The pinned lemma is `Finset.sum_map_toList` (`to_additive` of `prod_map_toList`, Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean:389-391). `Finset.sum_toList` (:394) is a different statement; do not use it. `List.sum_cons` is `rfl` in core. Mark the definitions `noncomputable` as OperationalSpace/Base.lean:82 does for the same body; drop the keyword only if Lean reports it unnecessary.
+
+B2. After `RelDissipative.toProcess` (W:90):
+
+```lean
+/-- A Willems component as a kernel component: the signed supply rate is the kernel's `draw`, and
+the kernel's `supply` is zero. Kernel neutrality `draw ≤ supply` is then `supplyRate ≤ 0`. -/
+noncomputable def RelDissipative.toKernel {X : Type u} {U : Type v} {Y : Type w}
+    (C : RelDissipative X U Y) :
+    Becoming.Kernel.DissipativeOpen.DiscreteDissipative ℝ realScale X U Y where
+  step := C.step
+  out := C.out
+  storage := C.storage
+  draw := C.supplyRate
+  supply := fun _ _ => 0
+  dissipative := fun x u x' h => by
+    have hd := C.dissipative x u x' h
+    show C.storage x' + 0 ≤ C.storage x + C.supplyRate u (C.out x u)
+    linarith
+```
+`RelDissipative` stays a structure (its `supplyRate` field is used by `ofDet`, `gainComp`, `reserveComponent`, `smallGainNetwork` and the two consumers above).
+
+B3. Single-component laws that become calls. Each must close by term application with no rewriting; if `simp` or `linarith` is needed, `toKernel` was written wrongly.
+- `RelDissipative.storage_step_le_of_nonpos_supply` (W:93-100):
+  `C.toKernel.storage_step_le realScale_rightCancellative hSupply hstep`
+  (old proof: right cancellation by `linarith`; the kernel premise is `RightCancellative`, K:125).
+- `RelDissipative.storage_nonincreasing_of_nonpos_supply` (W:103-108):
+  `fun s a t hstep hs => Becoming.Kernel.DissipativeOpen.neutral_pair_invariant C.toKernel R realScale_rightCancellative hSupply s hs t ⟨a, hstep⟩`
+  (`Becoming.Invariant` is Frame.lean:266; `Closed` is Kernel/Modal.lean:47).
+- `RelDissipative.storage_trace_le_of_nonpos_supply` (W:111-119):
+  `fun h => C.toKernel.storage_trace_le realScale_rightCancellative hSupply h`
+  (old proof: its own induction on `Trace`; the kernel's is K:136).
+- `RelDissipative.sublevel_to_viability_certificate`, `sublevel_certifies_kernel` (W:122-136): unchanged. They already call the laws above and `Viability.Certificate.kernel`.
+
+B4. After `CyclicNetwork.totalStorage` (W:170):
+
+```lean
+/-- A Willems network as a kernel network over an enumeration of the index type. -/
+noncomputable def CyclicNetwork.toKernel {ι : Type q} [Fintype ι] (N : CyclicNetwork ι) :
+    Becoming.Kernel.DissipativeOpen.Network ℝ realScale ι (∀ i, N.X i) (∀ i, N.U i) :=
+  Becoming.Kernel.DissipativeOpen.Network.ofFamily Finset.univ.toList
+    (fun i => (N.comp i).toKernel) (fun i => realWeight (N.weight i) (N.weight_nonneg i))
+```
+
+B5. n-node laws that become calls.
+- `CyclicNetwork.totalStorage_step_dissipative` (W:178-192). New proof, a call plus a sum translation (it is longer than the old one; that is accepted):
+```lean
+  := by
+  have h := N.toKernel.pooled_le realScale_interchange (x := x) (x' := x') (u := u) hComp
+  have h' : (∑ i : ι, N.weight i * (N.comp i).storage (x' i)) + (∑ i : ι, N.weight i * (0 : ℝ)) ≤
+      (∑ i : ι, N.weight i * (N.comp i).storage (x i)) +
+        ∑ i : ι, N.weight i * (N.comp i).supplyRate (u i) ((N.comp i).out (x i) (u i)) := by
+    rw [← realScale_sum_univ, ← realScale_sum_univ, ← realScale_sum_univ, ← realScale_sum_univ]
+    exact h
+  have hz : (∑ i : ι, N.weight i * (0 : ℝ)) = 0 := by simp
+  unfold CyclicNetwork.totalStorage
+  linarith
+```
+  The tactic steps may be varied; what must hold is that the proof uses `Network.pooled_le` and no longer uses `Finset.sum_le_sum` or `mul_le_mul_of_nonneg_left` (the latter now lives only in `realWeight`).
+- `CyclicNetwork.totalStorage_step_le` (W:215-221). New proof, a term call with no rewriting ("the network is a component, then the single-component law"):
+  `N.toRelDissipative.storage_step_le_of_nonpos_supply (Allowed := N.Allowed) N.neutral_supply ⟨hstep.1, hstep⟩`
+- Unchanged: `toRelDissipative` (W:197), `sublevel_invariant`, both certificate theorems, `totalStorage_trace_le`, `run_dissipation_telescope` (both), `run_totalStorage_le`, `run_stays_viable`, all of sections 3 and 4.
+
+==== PART C. K and S: one trace law, two stock laws as its cases ====
+
+C1. In K, after `storage_trace_le` (K:146):
+
+```lean
+/-- Along any trace whose steps are steps of `D`, with `s u` at most the supply and the draw at
+most `d u` at each step: the storage at the end with the pooled `s` is at most the storage at the
+start with the pooled `d`. Uses interchange; no cancellation. -/
+theorem DiscreteDissipative.trace_paired_le {V : Type u} {M : OrderedScale V}
+    {X : Type v} {U : Type w} {Y : Type z}
+    (D : DiscreteDissipative V M X U Y) (hI : Interchange M) {P : Process X U} (s d : U → V)
+    (hStep : ∀ x u x', P.step x u x' → D.step x u x')
+    (hs : ∀ x u x', P.step x u x' → M.le (s u) (D.supply u (D.out x u)))
+    (hd : ∀ x u x', P.step x u x' → M.le (D.draw u (D.out x u)) (d u)) :
+    ∀ {x x' : X} {us : List U}, Trace P x us x' →
+      M.le (M.add (D.storage x') (M.sum us s)) (M.add (D.storage x) (M.sum us d))
+```
+Proof plan (pattern match as K:143-146). Nil: `M.le_refl _`. Cons, with step `st : P.step x u m` and `rest`:
+- `e1 : M.le (M.add (D.storage m) (s u)) (M.add (D.storage x) (d u)) := M.le_trans (M.add_le_add (M.le_refl _) (hs x u m st)) (M.le_trans (D.dissipative x u m (hStep x u m st)) (M.add_le_add (M.le_refl _) (hd x u m st)))`
+- `ih := D.trace_paired_le hI s d hStep hs hd rest`
+- chain by `M.le_trans`, five links:
+  1. `M.le_of_eq (M.add_left_comm_of_interchange hI (D.storage x') (s u) (M.sum us s))`
+  2. `M.add_le_add (M.le_refl (s u)) ih`
+  3. `M.le_of_eq ((M.add_left_comm_of_interchange hI (s u) (D.storage m) (M.sum us d)).trans (M.add_assoc_of_interchange hI (D.storage m) (s u) (M.sum us d)).symm)`
+  4. `M.add_le_add e1 (M.le_refl (M.sum us d))`
+  5. `M.le_of_eq (M.add_assoc_of_interchange hI (D.storage x) (d u) (M.sum us d))`
+
+C2. In S: add `import Becoming.Kernel.DissipativeOpen` (no cycle: K's closure is Prelude, CoreHelpers, Grammar, GrammarLaws, GrammarMap, Kernel.Modal, GenerativeCore). Before `trace_balance` (S:77):
+
+```lean
+/-- A balanced stock observable as a kernel dissipative component over the equality scale. The
+kernel's `supply` is what the step draws from the stock; its `draw` is what the step replenishes. -/
+def Balanced.toKernel {P : Process S A} {σ : S → Nat} {draw replenish : A → Nat}
+    (bal : Balanced P σ draw replenish) :
+    Becoming.Kernel.DissipativeOpen.DiscreteDissipative Nat
+      Becoming.Kernel.DissipativeOpen.natEqScale S A Unit where
+  step := P.step
+  out := fun _ _ => ()
+  storage := σ
+  draw := fun a _ => replenish a
+  supply := fun a _ => draw a
+  dissipative := bal
+```
+`Stock.trace_balance` (S:77-90, statement unchanged) becomes:
+```lean
+  :=
+  have k : σ t + Becoming.Kernel.DissipativeOpen.natEqScale.sum as draw =
+      σ s + Becoming.Kernel.DissipativeOpen.natEqScale.sum as replenish :=
+    bal.toKernel.trace_paired_le Becoming.Kernel.DissipativeOpen.natEqScale_interchange
+      draw replenish (fun _ _ _ st => st)
+      (fun _ _ _ _ => Becoming.Kernel.DissipativeOpen.natEqScale.le_refl _)
+      (fun _ _ _ _ => Becoming.Kernel.DissipativeOpen.natEqScale.le_refl _) h
+  (congrArg (σ t + ·) (Becoming.Kernel.DissipativeOpen.natEqScale.sum_eq_total rfl (fun _ _ => rfl) draw as)).symm.trans
+    (k.trans (congrArg (σ s + ·)
+      (Becoming.Kernel.DissipativeOpen.natEqScale.sum_eq_total rfl (fun _ _ => rfl) replenish as)))
+```
+Before `trace_falls` (S:526), in that namespace segment:
+```lean
+/-- A level that falls by at least each draw, as a kernel component over `Nat` with `≤`: the
+kernel's `supply` is the draw from the level and its `draw` is zero. -/
+def FallsBy.toKernel {S : Type u} {A : Type} {P : Process S A} {σ : S → Nat} {take : A → Nat}
+    (falls : FallsBy P σ take) :
+    Becoming.Kernel.DissipativeOpen.DiscreteDissipative Nat
+      Becoming.Kernel.DissipativeOpen.natOrderedScale S A Unit where
+  step := P.step
+  out := fun _ _ => ()
+  storage := σ
+  draw := fun _ _ => 0
+  supply := fun a _ => take a
+  dissipative := fun s a t st => falls s a t st
+```
+`Stock.trace_falls` (S:526-536, statement unchanged) becomes: take
+`k : σ t + natOrderedScale.sum as draw ≤ σ s + natOrderedScale.sum as (fun _ => 0)` from `falls.toKernel.trace_paired_le natOrderedScale_interchange draw (fun _ => 0) (fun _ _ _ st => st) (fun _ _ _ _ => Nat.le_refl _) (fun _ _ _ _ => Nat.le_refl _) h`, then
+`Nat.le_trans (Nat.le_of_eq (congrArg (σ t + ·) (natOrderedScale.sum_eq_total rfl (fun _ _ => rfl) draw as)).symm) (Nat.le_trans k (Nat.le_of_eq (congrArg (σ s + ·) ((natOrderedScale.sum_eq_total rfl (fun _ _ => rfl) (fun _ => 0) as).trans (total_zero as)))))`
+(`total_zero` is Flow.lean:151; `σ s + 0` reduces to `σ s`. If `Nat.add (σ s) 0` does not reduce in `FallsBy.toKernel.dissipative`, compose with `Nat.le_of_eq (Nat.add_zero _).symm`.)
+The two old proofs each argued the telescoping by `induction` with a `calc` over `Nat.add_left_comm`/`Nat.add_assoc`; both inductions go. `balanced_iff`, `falls_iff` and every other theorem of S stay as they are. Update S's module docstring with one sentence naming the kernel law.
+
+==== PART D. K: the link law and the witnesses (build last) ====
+If any declaration of Part D does not report an empty axiom set, leave out D1 and D2, prove the two neutrality facts by hand as noted in D3/D4, and report it. No statement outside Part D depends on it.
+
+D1. In the pools section:
+```lean
+theorem OrderedScale.sum_map {V : Type u} (M : OrderedScale V) {ι : Type q} (σ : ι → ι) (f : ι → V) :
+    ∀ l : List ι, M.sum (l.map σ) f = M.sum l (fun j => f (σ j))
+  | [] => rfl
+  | j :: l => congrArg (M.add (f (σ j))) (M.sum_map σ f l)
+
+theorem OrderedScale.sum_perm {V : Type u} (M : OrderedScale V) (hI : Interchange M) {ι : Type q}
+    (f : ι → V) : ∀ {l₁ l₂ : List ι}, l₁.Perm l₂ → M.sum l₁ f = M.sum l₂ f
+  | _, _, .nil => rfl
+  | _, _, .cons x h => congrArg (M.add (f x)) (M.sum_perm hI f h)
+  | _, _, .swap x y l => M.add_left_comm_of_interchange hI (f y) (f x) (M.sum l f)
+  | _, _, .trans h₁ h₂ => (M.sum_perm hI f h₁).trans (M.sum_perm hI f h₂)
+```
+(`List.Perm` is core, Init/Data/List/Basic.lean:1842, constructors `nil`, `cons x`, `swap x y l : Perm (y :: x :: l) (x :: y :: l)`, `trans`. Use only the constructors and recursion; core's lemmas about `Perm` may carry `propext`.)
+
+D2. In the networks section:
+```lean
+/-- If on every allowed joint step each node draws at most what the node `σ j` supplies, and `σ`
+permutes the node list, the pooled draw is at most the pooled supply. -/
+theorem Network.neutral_of_links {V : Type u} {M : OrderedScale V} {ι : Type q} {X : Type v} {U : Type w}
+    (N : Network V M ι X U) (hI : Interchange M) (σ : ι → ι) (hσ : (N.nodes.map σ).Perm N.nodes)
+    {Allowed : X → U → Prop}
+    (hLink : ∀ x u, Allowed x u → ∀ j, j ∈ N.nodes → M.le (N.draw j x u) (N.supply (σ j) x u)) :
+    ∀ x u, Allowed x u →
+      M.le (M.sum N.nodes (fun j => N.draw j x u)) (M.sum N.nodes (fun j => N.supply j x u)) :=
+  fun x u hA =>
+    M.le_trans
+      (M.sum_le (fun j => N.draw j x u) (fun j => N.supply (σ j) x u) N.nodes (hLink x u hA))
+      (M.le_of_eq ((M.sum_map σ (fun j => N.supply j x u) N.nodes).symm.trans
+        (M.sum_perm hI (fun j => N.supply j x u) hσ)))
+```
+
+D3. `cyclic_pair_nonvacuous_witness` (K:329-348): statement unchanged. Its inner `hNeutral` (K:338-344, today `Naturals.add_congr` then `Nat.add_comm`) becomes
+`fun x₁ x₂ u₁ u₂ hA => (pairNetwork natBufferComponent natBufferComponent).neutral_of_links natOrderedScale_interchange not (.swap false true []) (Allowed := symmetricTransferAllowed) (fun _ _ h j _ => match j with | false => Nat.le_of_eq h.1 | true => Nat.le_of_eq h.2.symm) (x₁, x₂) (u₁, u₂) hA`.
+(Fallback: leave the present two lines.)
+
+D4. New three-node witness, beside the pair witness:
+```lean
+inductive RingNode | a | b | c
+
+def RingNode.pick {α : Type} (x y z : α) : RingNode → α
+  | .a => x | .b => y | .c => z
+
+def RingNode.pred : RingNode → RingNode
+  | .a => .c | .b => .a | .c => .b
+
+def ringWeight : RingNode → Nat
+  | .a => 1 | .b => 2 | .c => 4
+
+def ringNetwork : Network Nat natOrderedScale RingNode (RingNode → Nat) (RingNode → Nat × Nat) :=
+  Network.ofFamily [.a, .b, .c] (fun _ => natBufferComponent) (fun j => natWeight (ringWeight j))
+
+/-- Each link delivers at most the value sent, in units 1, 2, 4: a to b, b to c, c to a. -/
+def ringAllowed (_ : RingNode → Nat) (u : RingNode → Nat × Nat) : Prop :=
+  2 * (u .b).1 ≤ 1 * (u .a).2 ∧ 4 * (u .c).1 ≤ 2 * (u .b).2 ∧ 1 * (u .a).1 ≤ 4 * (u .c).2
+
+theorem ring_network_witness :
+    let D := ringNetwork.pooled natOrderedScale_interchange
+    let P := D.toProcess ringAllowed
+    let wsum : (RingNode → Nat) → Nat := fun y => 1 * y .a + (2 * y .b + 4 * y .c)
+    let s₀ : RingNode → Nat := RingNode.pick 0 0 1
+    let uA : RingNode → Nat × Nat := RingNode.pick (4, 0) (0, 0) (0, 1)
+    let uB : RingNode → Nat × Nat := RingNode.pick (3, 0) (0, 0) (0, 1)
+    P.step s₀ uA (RingNode.pick 4 0 0) ∧
+    P.step s₀ uB (RingNode.pick 3 0 0) ∧
+    natBufferComponent.supply (uA .a) (s₀ .a) < natBufferComponent.draw (uA .a) (s₀ .a) ∧
+    (wsum s₀ = 4 ∧ wsum (RingNode.pick 4 0 0) = 4 ∧ wsum (RingNode.pick 3 0 0) = 3) ∧
+    ¬ Closed (D.allowedStepRel ringAllowed) (fun y => y .a + y .b + y .c ≤ 1) ∧
+    (∀ R x, wsum x ≤ R →
+      Gfp (guardBoxOp (D.allowedStepRel ringAllowed)
+        (fun y => 1 * y .a ≤ R ∧ 2 * y .b ≤ R ∧ 4 * y .c ≤ R)) x)
+```
+Proof plan.
+- Steps: `⟨⟨Nat.le_refl _, Nat.le_refl _, h⟩, fun j => match j with | .a => rfl | .b => rfl | .c => rfl⟩` with `h := Nat.le_refl _` for step A (`1*4 ≤ 4*1`) and `Nat.le_succ 3` for step B (`1*3 ≤ 4*1`). Precedent: K:346.
+- Clause 3: `Nat.succ_pos 3` (`0 < 4`). Clause 4: `⟨rfl, rfl, rfl⟩`.
+- Clause 5: `fun hC => Nat.not_succ_le_zero 2 (Nat.le_of_succ_le_succ (hC _ (Nat.le_refl 1) _ ⟨_, stepA⟩))` (from `0+0+1 ≤ 1` the step gives `4+0+0 ≤ 1`).
+- Clause 6: `(neutral_pair_gfp_viability D R natOrderedScale_rightCancellative hNeu hSound hx).1`, with
+  `hNeu := ringNetwork.neutral_of_links natOrderedScale_interchange RingNode.pred (.trans (.swap .a .c [.b]) (.cons .a (.swap .b .c []))) (Allowed := ringAllowed) (fun _ _ hA j _ => match j with | .a => hA.2.2 | .b => hA.1 | .c => hA.2.1)`,
+  and `hSound` from `Nat.le_add_right`/`Nat.le_add_left` and `Nat.le_trans` (each weighted node stock is at most the weighted pool). Do not use `Nat.one_mul`; the guard is stated with `1 * y .a`.
+  (Fallback for `hNeu` without D1/D2: `Nat.add_le_add h3 (Nat.add_le_add h1 h2)` then reorder the right side with `Nat.add_left_comm` and `Nat.add_comm`.)
+- The pooled storage over `[.a, .b, .c]` is `1 * y .a + (2 * y .b + (4 * y .c + 0))`, definitionally `wsum y`. If the elaborator stalls on the `+ 0`, write `wsum` with it.
+
+==== INSTANCES AND CONTRASTS, WITH NUMBERS ====
+- Ring, weights 1, 2, 4, start (0,0,1), weighted pool 4. Step A: c gives 1, a receives 4, reaching (4,0,0); pool stays 4 (slack 0); node a alone draws 4 and supplies 0. Step B: c gives 1, a receives 3, reaching (3,0,0); pool falls 4 to 3 (slack 1). Contrast in the same theorem: the unweighted sublevel `≤ 1` holds at (0,0,1) and fails at (4,0,0), so the weights and the pooled premise both do work. The Gfp clause's guard is per node (`1·a ≤ R`, `2·b ≤ R`, `4·c ≤ R`), not the sublevel itself.
+- Pair: the existing symmetric-transfer witness, exact neutrality, now with its neutrality from the link law at the swap on `Bool`.
+- Reals: existing `quadratic_small_gain_nonvacuous_witness` (γ₁ = 1/2, γ₂ = 1) and its contrast `small_gain_gt_one_escapes` (γ₁ = 2, γ₂ = 1) now run through the kernel's `storage_step_le`. Not edited.
+- Trace law: its instances are the two Stock theorems. Told contrast: a step from level 5 to level 2 that draws 2 satisfies `FallsBy` (2 + 2 ≤ 5) and not `Balanced` with replenishment 0 (2 + 2 ≠ 5), so the equality case and the `≤` case differ only in the scale's order.
+
+==== MUST NOT CHANGE ====
+- Fields of `OrderedScale` and `DiscreteDissipative`; `Becoming.Viability.OrderedScale` and `toKernelScale` (Viability.lean:352-380).
+- Names and statements of: `coupledPair`, `weightedCoupledPair`, `cyclic_pair_dissipative_invariant`, `weighted_cyclic_pair_dissipative_invariant`, `cyclic_pair_nonvacuous_witness`, `nat_neutral_pair_invariant`, `nat_stretch_balance`, every W theorem, `Stock.trace_balance`, `Stock.trace_falls`, `balanced_iff`, `falls_iff`. DAOLI-ROSETTA, wisdom-ir.json and KERNEL.md bind to the kernel pair names.
+- Flow.lean, Resolution.lean, Units.lean, Prelude.lean: not edited.
+
+==== SUITES ====
+- test_core_kernel_i_rule9.py, `TestCoreKernelIRule9`: add `Becoming.Stock` to `imports` and the pairs
+  `Becoming.Kernel.DissipativeOpen.Network.pooled_le → …OrderedScale.sum_paired_le`,
+  `…coupledPair_le → …Network.pooled_le`,
+  `…weighted_cyclic_pair_dissipative_invariant → …cyclic_pair_dissipative_invariant`,
+  `Becoming.Stock.trace_balance → …DiscreteDissipative.trace_paired_le`,
+  `Becoming.Stock.trace_falls → …DiscreteDissipative.trace_paired_le`,
+  and, if Part D is built, `…cyclic_pair_nonvacuous_witness → …Network.neutral_of_links`.
+  Do not add an edge whose caller is the definition `coupledPair` or `Network.pooled`: a definition's proof field is abstracted to `_proof_N` and is not a direct used constant.
+- test_operational_space_tampers.py, `TestOperationalSpaceRule9Joins`: add
+  `OperationalSpace.Willems.RelDissipative.storage_step_le_of_nonpos_supply → Becoming.Kernel.DissipativeOpen.DiscreteDissipative.storage_step_le`,
+  `…RelDissipative.storage_nonincreasing_of_nonpos_supply → …neutral_pair_invariant`,
+  `…RelDissipative.storage_trace_le_of_nonpos_supply → …DiscreteDissipative.storage_trace_le`,
+  `…CyclicNetwork.totalStorage_step_dissipative → …Network.pooled_le`,
+  `…CyclicNetwork.totalStorage_step_le → OperationalSpace.Willems.RelDissipative.storage_step_le_of_nonpos_supply`.
+  The module `OperationalSpace.WillemsDissipative` must be in that class's import list.
+
+==== AFTER THE BUILD (generated, never hand-edited) ====
+Update the module docstrings of K, S and W. Regenerate: becoming-verification.json and operational-space-verification.json, proof-uses (tools/research/proof_uses.py after the core run, before the render), the places listing, KERNEL.md's counts (165 declarations / 116 theorems, generated `injEq` constants 10 to 12), and closure figures that include S (it gains `Kernel.DissipativeOpen` and `CoreHelpers`).
+
+==== SAID PLAINLY, FOR THE TELLING ====
+- The n-node law is `Network.pooled` (a network is one dissipative component). Its sublevel and Gfp consequences are the existing single-component theorems applied to it; there is no separate n-node sublevel theorem.
+- The pair theorem's own proof did not change. What became the n = 2 case is `coupledPair`'s dissipativity.
+- Willems' n-node pooled inequality is a call plus a notational translation between a Finset sum and a list sum, not a definitional agreement.
+- The L1 reach is `Stock.trace_balance` and `Stock.trace_falls` only. The family balances `Flow.BalancesOn.over` / `Balances.over` are NOT rewired, and the list-sum recursion still stands in L1 as `total_add`, `total_le` (Flow.lean:132-149), `Resolution.BalancesAt.over` (Resolution.lean:161) and `Units.BalancesAtOn.over` (Units.lean:79), beside the kernel's `sum_add` and `sum_le` over a general scale.
+- `nat_stretch_balance` keeps no caller. `RelDissipative.run_dissipation_telescope`, `CyclicNetwork.totalStorage_trace_le` and `run_totalStorage_le` keep their own inductions.
+- `reserve_headroom_is_willems` is still an unfolding of `reserveComponent`. `reserve_headroom_certifies_kernel` now reaches the kernel's `neutral_pair_invariant` through `RelDissipative.storage_nonincreasing_of_nonpos_supply`, with no edit.
+- `OperationalSpace.Willems.realScale` is a second real scale beside `OperationalSpace.realOrderedScale` (Base.lean:82, on the Viability twin). W cannot import Base (Base pulls in `Becoming.Significance`). Whoever folds the Viability twin should make them one constant.
+- Sequence this after or before, not in parallel with, any other edit of K or Viability.lean in the same wave; it adds declarations and changes four proofs in K but no existing field or statement.

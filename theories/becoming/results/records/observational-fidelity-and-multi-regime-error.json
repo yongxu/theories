@@ -236,7 +236,7 @@
         "ObservationalFidelity.signed_cancellation_beats_occupation_witness",
         "ObservationalFidelity.cemetery_direction_tube_attained"
       ],
-      "sha256": "ec4294052f4e8f259228ac5bc5d30513cfe3b4a3d70b6994b9d96a68e597ed52"
+      "sha256": "794ccbb9f96c4bf11878ec8d9a8943d0433dde9da1c3c071d55d3b3534e79cef"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/check_observational_fidelity.py",
@@ -256,7 +256,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-verification.json",
       "role": "receipt",
-      "sha256": "aa7100819cacf94da8ba481bc6dd65d154a7258ee36405262611b6bea5feb5a4",
+      "sha256": "502dd4634aeebd50d9c582ff66cb2b5196bbcc5d4b3352dae2e18e7112e49c7f",
       "declarations": []
     }
   ],

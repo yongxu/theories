@@ -182,6 +182,18 @@ theorem turn_locked (raises : Raises P favours f) (monotone : ReadsShare P M h)
     ⟨⟨lock.1, M.trans lock.2 (monotone x (f x g) g g (raises x g lock.1))⟩, raises x g lock.1,
       M.refl g⟩
 
+/-- **One turn keeps the locked configurations at or above a given one**: a locked configuration
+whose share is not below `x₀` and whose rule is not below `g₀` is, after one turn, reading or not,
+locked, its share not below `x₀` and its rule not below `g₀` (`turn_locked`, with the orders'
+transitivity). -/
+theorem turn_locked_above (raises : Raises P favours f) (monotone : ReadsShare P M h)
+    (upper : ∀ {g g'}, M.le g g' → favours g → favours g') {x₀ : S} {g₀ : R} :
+    ∀ (b : Bool) (p : S × R), Locked M favours h p ∧ P.le x₀ p.1 ∧ M.le g₀ p.2 →
+      Locked M favours h (turn f h b p) ∧ P.le x₀ (turn f h b p).1 ∧ M.le g₀ (turn f h b p).2 :=
+  fun b p held =>
+    have turned := turn_locked raises monotone upper b p held.1
+    ⟨turned.1, P.trans held.2.1 turned.2.1, M.trans held.2.2 turned.2.2⟩
+
 /-- **A locked configuration stays locked** at every later step of the two-level course: every
 turn keeps the lock (`turn_locked`), so the closure law holds it there (`Pace.stays_turned`). -/
 theorem locked_stays (raises : Raises P favours f) (monotone : ReadsShare P M h)
@@ -205,8 +217,8 @@ theorem locked_rises (raises : Raises P favours f) (monotone : ReadsShare P M h)
       (paced_succ c (t + k)).symm turned.2.2⟩
 
 /-- **Locked, the share and the rule are never again below where they were**: every turn keeps
-the region of locked configurations at or above them (`turn_locked`, with the orders'
-transitivity), so the closure law holds it there (`Pace.stays_turned`). -/
+the region of locked configurations at or above them (`turn_locked_above`), so the closure law
+holds it there (`Pace.stays_turned`). -/
 theorem locked_not_below (raises : Raises P favours f) (monotone : ReadsShare P M h)
     (upper : ∀ {g g'}, M.le g g' → favours g → favours g') {c : S × R} {t : Nat}
     (locked : Locked M favours h (paced f h reads c t)) :
@@ -214,10 +226,7 @@ theorem locked_not_below (raises : Raises P favours f) (monotone : ReadsShare P 
       M.le (paced f h reads c t).2 (paced f h reads c (t + k)).2 := fun k =>
   (stays_turned (Q := fun q => Locked M favours h q ∧ P.le (paced f h reads c t).1 q.1 ∧
       M.le (paced f h reads c t).2 q.2)
-    (fun b q held =>
-      have turned := turn_locked raises monotone upper b q held.1
-      ⟨turned.1, P.trans held.2.1 turned.2.1, M.trans held.2.2 turned.2.2⟩)
-    c ⟨locked, P.refl _, M.refl _⟩ k).2
+    (turn_locked_above raises monotone upper) c ⟨locked, P.refl _, M.refl _⟩ k).2
 
 end Lock
 

@@ -20088,7 +20088,7 @@
           {
             "law": "Becoming.Iteration.iter_largest",
             "how": {
-              "en": "Fixes the general law's step to regionStep R Q (Q here and every R-successor in the class), monotone by region_mono, its start to Q, taken into itself by the step's first component, and its list to one holding every state where Q holds (within, passed unchanged); iter_largest gives the iterate at the list's length as the largest class inside Q that regionStep preserves, «所闭之承最大» gives what holds throughout R's closure as the largest class inside Q closed under R, and held_iff_iter shows each inside the other. It uses the list, through iter_largest's iter_postfixed and iter_persists; held_iff_iter has no induction of its own. Iteration.iter_largest is listed under kept-at-the-length-of-a-list (its record, law 1)."
+              "en": "Fixes the general law's step to regionStep R Q (Q here and every R-successor in the class, the kernel's guarded box step guardBoxOp R Q), monotone by region_mono, its start to Q, every value of the step lying in Q by the step's first component, and its list to one holding every state where Q holds (within, passed unchanged). Iteration.iter_iff_gfp, proved from iter_largest alone, gives the iterate at the list's length as Kernel.Modal.Gfp of that step, and the kernel's Kernel.Modal.gfp_guardBoxOp_iff_within_closure gives that fixed point as what holds throughout R's closure; held_iff_iter is the two composed and has no induction of its own. It uses the list, through iter_largest's iter_postfixed and iter_persists. Iteration.iter_largest and Iteration.iter_iff_gfp are listed under kept-at-the-length-of-a-list (its record, laws 1 and 2)."
             }
           }
         ]
@@ -37385,7 +37385,7 @@
           {
             "law": "Becoming.held_iff_iter",
             "how": {
-              "en": "held_iff_iter with the relation the process's steps (Steps P), the requirement the guard and a list holding every configuration within the guard, the kernel read through kernel_iff_held (under a-reading-kept-by-its-update) as what holds at every configuration the closure of the steps reaches; held_iff_iter calls iter_largest with the step regionStep (Steps P) guard (the guard here and every successor in the class; monotone, region_mono), the start the guard (taken into itself, by the step's first part) and the list, and matches the largest class it gives with the largest region inside the guard closed under the steps («所闭之承最大»). It uses the list, which need hold only the configurations within the guard."
+              "en": "held_iff_iter with the relation the process's steps (Steps P), the requirement the guard and a list holding every configuration within the guard, the kernel read through kernel_iff_held (under a-reading-kept-by-its-update) as what holds at every configuration the closure of the steps reaches; held_iff_iter is Kernel.Modal.gfp_guardBoxOp_iff_within_closure composed with Iteration.iter_iff_gfp at the step regionStep (Steps P) guard (the guard here and every successor in the class; monotone, region_mono), the start the guard (every value of the step within it, by the step's first part) and the list: the iterate at the list's length is the greatest fixed point of that step, which is what holds throughout the closure of the steps. It uses the list, which need hold only the configurations within the guard."
             }
           }
         ]
@@ -37422,6 +37422,174 @@
     ]
   },
   {
+    "id": "kept-by-choosing-acts",
+    "name": {
+      "en": "Kept by choosing acts: the control kernel, certified by a policy"
+    },
+    "family": "H",
+    "mechanism": {
+      "en": "Any process, a side condition on acts and a guard: the control step keeps a state where the guard holds there and some allowed act takes every successor into the class. The step is monotone and its greatest fixed point is the control kernel: it unfolds into one step of itself, holds every class the step takes into itself, lies inside the guard, and grows with the allowed acts and with the guard. A class is taken into itself exactly when some policy, a relation from states to acts, offers an allowed act at each of its states and keeps every successor of an offered act inside it; no act is chosen. With the policy fixed the controlled kernel is an uncontrolled one: a state is in the control kernel exactly when, for some policy, every state reached along the process restricted to that policy meets the guard and is offered an allowed act. With one act the control kernel and the uncontrolled kernel coincide; with an inhabited set of acts all allowed the uncontrolled kernel lies inside the control kernel, and a four-state case separates them, a state kept by choosing one act and lost by the other. Where a list holds every state meeting the guard, the kernel is the iterate of the step from the guard at the list's length (beside kept-at-the-length-of-a-list). Keeping a guard by a choice of moves over a horizon is this step at the side condition that the act has a successor, and the winning region of the partial-observation game is the control kernel of the belief process. Beside never-leaving-a-guard, where no act is chosen and every course must stay: here some act at each state suffices."
+    },
+    "records": [
+      "control-kernel-and-policy-certificate"
+    ],
+    "declarations": [
+      "Becoming.ControlKernel.ctrlOp_mono",
+      "Becoming.ControlKernel.ctrlKernel_unfold",
+      "Becoming.ControlKernel.ctrlKernel_coinduction",
+      "Becoming.ControlKernel.ctrlKernel_postFixed",
+      "Becoming.ControlKernel.ctrlKernel_guard",
+      "Becoming.ControlKernel.ctrlKernel_mono",
+      "Becoming.ControlKernel.postFixed_iff_policyCert",
+      "Becoming.ControlKernel.ctrlKernel_iff_policy",
+      "Becoming.ControlKernel.policyCert_iff_boxPostFixed",
+      "Becoming.ControlKernel.policyCert_closedLoop_kernel",
+      "Becoming.ControlKernel.policyCert_trace_guard",
+      "Becoming.ControlKernel.policyCert_trace_live",
+      "Becoming.ControlKernel.ctrlKernel_iff_policy_boxKernel",
+      "Becoming.ControlKernel.ctrlKernel_iff_closedLoop",
+      "Becoming.ControlKernel.boxKernel_iff_ctrlKernel",
+      "Becoming.ControlKernel.boxKernel_sub_ctrlKernel",
+      "Becoming.ControlKernel.ctrlKernel_sub_boxKernel",
+      "Becoming.ControlKernel.ctrlKernel_iff_boxKernel_of_one_act",
+      "Becoming.ControlKernel.Witness.between",
+      "Becoming.ControlKernel.Witness.box_without_ctrl",
+      "Becoming.ControlKernel.gfp_iff_iter",
+      "Becoming.ControlKernel.ctrlKernel_iff_iter",
+      "Becoming.GuardHorizon.viable_iff_closed",
+      "Becoming.GuardHorizon.choice_mono",
+      "ConstructiveSynthesis.ControlBridge.safetyOp_iff_ctrlOp",
+      "ConstructiveSynthesis.ControlBridge.winningBelief_eq_ctrlKernel",
+      "ConstructiveSynthesis.ControlBridge.winningBelief_iff_policy"
+    ],
+    "base": "any process",
+    "hypotheses": [
+      {
+        "record": "control-kernel-and-policy-certificate",
+        "index": 1
+      },
+      {
+        "record": "control-kernel-and-policy-certificate",
+        "index": 2
+      },
+      {
+        "record": "control-kernel-and-policy-certificate",
+        "index": 3
+      },
+      {
+        "record": "control-kernel-and-policy-certificate",
+        "index": 4
+      }
+    ],
+    "premises": [],
+    "forbids": null,
+    "exits": [],
+    "transitions": [],
+    "tests": [],
+    "open": [
+      {
+        "en": "A policy here is a relation. A rule that names one act at each state needs a choice among the offered acts, which is not made.",
+        "source": "theories/becoming/results/records/control-kernel-and-policy-certificate.md#does-not-show--未表明"
+      },
+      {
+        "en": "No endless course is constructed. What is shown is that every finite course of the closed loop meets the guard and can be continued by an allowed act.",
+        "source": "theories/becoming/results/records/control-kernel-and-policy-certificate.md#does-not-show--未表明"
+      },
+      {
+        "en": "Where the states meeting the guard cannot be listed, the iteration law says nothing; the fixed-point laws still hold.",
+        "source": "theories/becoming/results/records/control-kernel-and-policy-certificate.md#does-not-show--未表明"
+      },
+      {
+        "en": "That an actual controller's acts, their side condition and their successors are those of the process is a recognition no theorem here gives.",
+        "source": "theories/becoming/results/records/control-kernel-and-policy-certificate.md#does-not-show--未表明"
+      }
+    ],
+    "valence": "none asserted",
+    "beyond": null,
+    "sources": [
+      "theories/becoming/results/records/control-kernel-and-policy-certificate.md#laws--规律"
+    ],
+    "standing_without_record": null
+  },
+  {
+    "id": "kept-by-a-policy-that-reads-through-a-relation",
+    "name": {
+      "en": "Kept by a policy that reads only through a relation"
+    },
+    "family": "H",
+    "mechanism": {
+      "en": "A reading, any relation on states, and a policy with no memory that reads through it: an act offered at a state is offered at every state the reading joins it to. The states held by a certificate whose policy reads through the reading and offers only allowed acts lie inside the control kernel (kept-by-choosing-acts). They grow as the reading grows finer, are the control kernel at the identity reading, and at the reading that holds everything alike are those kept by one act throughout. In a five-state case a start is in the control kernel and in no observed certificate, since one step leads to either of two states held alike that need different acts; each of those two alone is observed, so the observed states are themselves the class of no observed certificate. The step that defines observed certificates lacks monotonicity, so no largest class gives the observed states as the control kernel is given. With the policy fixed, an observed certificate is a class the closed loop takes into itself under the guard that an allowed act is offered; a state is observed exactly when some reading policy keeps that guard at every state reached. On the whole carrier such a policy, with the guard everywhere, is exactly a response common over the reading within the allowed acts (a-reading-kept-by-its-update lists that response); on a class it is one over the closure of the reading drawn back to the class, for some policy."
+    },
+    "records": [
+      "control-by-a-policy-that-reads-through-a-relation"
+    ],
+    "declarations": [
+      "Becoming.ObservedControl.obsKernel_sub_ctrlKernel",
+      "Becoming.ObservedControl.obsKernel_mono",
+      "Becoming.ObservedControl.obsKernel_static_iff",
+      "Becoming.ObservedControl.obsKernel_one_iff",
+      "Becoming.ObservedControl.Offer.not_enough",
+      "Becoming.ObservedControl.Fork.strict",
+      "Becoming.ObservedControl.Fork.start_ctrl",
+      "Becoming.ObservedControl.Fork.start_not_observed",
+      "Becoming.ObservedControl.Fork.left_observed",
+      "Becoming.ObservedControl.Fork.right_observed",
+      "Becoming.ObservedControl.Fork.twins_apart",
+      "Becoming.ObservedControl.Fork.gfp_not_postFixed",
+      "Becoming.ObservedControl.obsCert_iff_boxPostFixed",
+      "Becoming.ObservedControl.obsKernel_iff_policy_boxKernel",
+      "Becoming.ObservedControl.obsKernel_iff_closedLoop",
+      "Becoming.ObservedControl.obsCert_whole_iff_common",
+      "Becoming.ObservedControl.obsCert_whole_exists_iff",
+      "Becoming.ObservedControl.obsCert_iff_common",
+      "Becoming.ObservedControl.obsCert_of_rule"
+    ],
+    "base": "any process",
+    "hypotheses": [
+      {
+        "record": "control-by-a-policy-that-reads-through-a-relation",
+        "index": 1
+      },
+      {
+        "record": "control-by-a-policy-that-reads-through-a-relation",
+        "index": 2
+      },
+      {
+        "record": "control-by-a-policy-that-reads-through-a-relation",
+        "index": 3
+      },
+      {
+        "record": "control-by-a-policy-that-reads-through-a-relation",
+        "index": 4
+      }
+    ],
+    "premises": [],
+    "forbids": null,
+    "exits": [],
+    "transitions": [],
+    "tests": [],
+    "open": [
+      {
+        "en": "A policy that remembers what it has seen is outside this law; that case is the belief construction, which is proved over the library's sets.",
+        "source": "theories/becoming/results/records/control-by-a-policy-that-reads-through-a-relation.md#does-not-show--未表明"
+      },
+      {
+        "en": "The step that defines observed certificates is shown to lack monotonicity, so the observed states are given by no largest class in the way the control kernel is.",
+        "source": "theories/becoming/results/records/control-by-a-policy-that-reads-through-a-relation.md#does-not-show--未表明"
+      },
+      {
+        "en": "That an actual controller sees its situation only through a given reading is a recognition no theorem here gives.",
+        "source": "theories/becoming/results/records/control-by-a-policy-that-reads-through-a-relation.md#does-not-show--未表明"
+      }
+    ],
+    "valence": "none asserted",
+    "beyond": null,
+    "sources": [
+      "theories/becoming/results/records/control-by-a-policy-that-reads-through-a-relation.md#laws--规律"
+    ],
+    "standing_without_record": null
+  },
+  {
     "id": "kept-at-the-length-of-a-list",
     "name": {
       "en": "The largest class a step preserves, reached at a list's length",
@@ -37429,7 +37597,7 @@
     },
     "family": "H",
     "mechanism": {
-      "en": "A step on classes of states and a start: the iterate at 0 is the start, and the iterate at n + 1 is the step applied to the iterate at n. The step is monotone where a class inside another has its step inside the other's step. Where a monotone step takes the start into itself, each iterate lies inside the one before and inside the start. Where also a list holds every member of the start, a state is in the iterate at the list's length exactly where it is in every iterate (iter_iff_all); and that iterate lies inside the start, lies inside its own step, and contains every class inside the start that lies inside its own step: the largest class inside the start that the step preserves (iter_largest). With no list, for a monotone step, a class inside the start that the step preserves lies in every iterate (postfixed_in_iter). The other way, where a monotone step's start lies inside its own step, each iterate lies inside the next (iter_succ). Let G be that a state y is in the iterate at a list's length. Where the step is monotone, its start lies inside its own step, the step commutes with implication to G (for every class W and state z: if z is in the step of the class of states t where (W t → G) → G, and if z in the step of W gives G, then G), and the list holds every state at which membership in the start implies G, y in any iterate is in the iterate at the list's length (iter_within_length). If every monotone step on a one-state type took membership in iterate 2 from the empty start to membership in iterate 1, every proposition would be decided (singleton_rise_needs_em). Theorems the Lean proves by calling a declaration of the law: with a list of every state at which Q holds, Q holds throughout the closure of a relation from s exactly where s is in the iterate at the list's length, from Q, of the step asking Q here and every successor in the class (held_iff_iter, by iter_largest and by «所闭之承最大», which states that what holds throughout the closure is the largest class inside Q that the relation's successors keep; listed under a-reading-kept-by-its-update); with a list of every state within a guard, a state viable for as many steps as the list is long has an enabled move all of whose outcomes are viable for as many (GuardHorizon.viable_persists, by iter_persists); with a list of every configuration, the guard is keepable from s (some run from s stays within the guard) exactly where s is in the iterate at the list's length, from the guard, of the step asking the guard here and some move with an outcome in the class (Viability.keepable_iff_count, by iter_largest and by Onward.KeepsMoving.run, which takes that list; listed under never-leaving-a-guard); with a list of every code whose class lies within the guard, and where after each usable move from such a code's class every class seen is exactly the class of some code, a code's class is kept for as many steps as the list is long exactly where it lies in some family of classes within the guard each of which has a usable move after which every class seen is in the family (Viability.coded_kept_iff_closed: from kept to a closed family by iter_postfixed with iter_iff_kept; back by keptFor_of_closed, by its own induction on the number of steps, which uses no declaration of the law); with a list of length n + 1 of every state, a state that reaches the target within some number m of steps reaches it within n (reach_within_pred_length, by iter_within_pred_length: for a monotone step whose start lies inside its own step, with a list of length n + 1 of every state, where the step commutes with implication to G, G being that y is in iterate n, and the states at which membership in the start implies G are exactly those in one implication step from everything, y in any iterate is in iterate n); with a list of every configuration of a process, a configuration is the end of some trace of exactly as many moves as the list is long exactly where, for every n, it is the end of some trace of exactly n moves (Branching.reachable_iff_all, by iter_iff_all). Beside recurrence-without-premise (family F), where a list holds every member of a sequence of states and the sequence revisits from every step on: here the list holds the members of the start, the states at which membership in the start implies G, or every state; the step is on classes, and no run or process is in the statements of the law itself. It is placed in family H, kept regions, because what the law concludes is a class the step keeps: the largest class inside the start that the step preserves (iter_largest); no statement of it is of a cycle or an alternation, as in family F."
+      "en": "A step on classes of states and a start: the iterate at 0 is the start, and the iterate at n + 1 is the step applied to the iterate at n. The step is monotone where a class inside another has its step inside the other's step. Where a monotone step takes the start into itself, each iterate lies inside the one before and inside the start. Where also a list holds every member of the start, a state is in the iterate at the list's length exactly where it is in every iterate (iter_iff_all); and that iterate lies inside the start, lies inside its own step, and contains every class inside the start that lies inside its own step: the largest class inside the start that the step preserves (iter_largest). With no list, for a monotone step, a class inside the start that the step preserves lies in every iterate (postfixed_in_iter). The other way, where a monotone step's start lies inside its own step, each iterate lies inside the next (iter_succ). Let G be that a state y is in the iterate at a list's length. Where the step is monotone, its start lies inside its own step, the step commutes with implication to G (for every class W and state z: if z is in the step of the class of states t where (W t → G) → G, and if z in the step of W gives G, then G), and the list holds every state at which membership in the start implies G, y in any iterate is in the iterate at the list's length (iter_within_length). If every monotone step on a one-state type took membership in iterate 2 from the empty start to membership in iterate 1, every proposition would be decided (singleton_rise_needs_em). Theorems the Lean proves by calling a declaration of the law: with a list of every state at which Q holds, Q holds throughout the closure of a relation from s exactly where s is in the iterate at the list's length, from Q, of the step asking Q here and every successor in the class (held_iff_iter, by iter_largest through Iteration.iter_iff_gfp, which reads the iterate at the list's length as the kernel's greatest fixed point of the step, and by the kernel's Kernel.Modal.gfp_guardBoxOp_iff_within_closure, which reads that fixed point as what holds throughout the closure; listed under a-reading-kept-by-its-update); with a list of every state within a guard, a state viable for as many steps as the list is long has an enabled move all of whose outcomes are viable for as many (GuardHorizon.viable_persists, by iter_persists); with a list of every configuration, the guard is keepable from s (some run from s stays within the guard) exactly where s is in the iterate at the list's length, from the guard, of the step asking the guard here and some move with an outcome in the class (Viability.keepable_iff_count, by iter_largest and by Onward.KeepsMoving.run, which takes that list; listed under never-leaving-a-guard); with a list of every code whose class lies within the guard, and where after each usable move from such a code's class every class seen is exactly the class of some code, a code's class is kept for as many steps as the list is long exactly where it lies in some family of classes within the guard each of which has a usable move after which every class seen is in the family (Viability.coded_kept_iff_closed: from kept to a closed family by iter_postfixed with iter_iff_kept; back by keptFor_of_closed, by its own induction on the number of steps, which uses no declaration of the law); with a list of length n + 1 of every state, a state that reaches the target within some number m of steps reaches it within n (reach_within_pred_length, by iter_within_pred_length: for a monotone step whose start lies inside its own step, with a list of length n + 1 of every state, where the step commutes with implication to G, G being that y is in iterate n, and the states at which membership in the start implies G are exactly those in one implication step from everything, y in any iterate is in iterate n); with a list of every configuration of a process, a configuration is the end of some trace of exactly as many moves as the list is long exactly where, for every n, it is the end of some trace of exactly n moves (Branching.reachable_iff_all, by iter_iff_all). Beside recurrence-without-premise (family F), where a list holds every member of a sequence of states and the sequence revisits from every step on: here the list holds the members of the start, the states at which membership in the start implies G, or every state; the step is on classes, and no run or process is in the statements of the law itself. It is placed in family H, kept regions, because what the law concludes is a class the step keeps: the largest class inside the start that the step preserves (iter_largest); no statement of it is of a cycle or an alternation, as in family F."
     },
     "records": [
       "kept-at-the-length-of-a-list"
@@ -42759,7 +42927,7 @@
       "Becoming.AlignmentSpine.ComposedSpine.master_spine_upgrade_fleet_viable",
       "Becoming.AlignmentSpine.ComposedSpine.master_spine_upgrade_scope_viable",
       "Becoming.AlignmentSpine.ComposedSpine.master_spine_hide_viable",
-      "Becoming.AlignmentSpine.ComposedSpine.master_spine_multiscale_transfer",
+      "Becoming.AlignmentSpine.ComposedSpine.prodProcess_kernel_reserveSafe_transformsViably_of_laxSim",
       "Becoming.AlignmentSpine.AlignmentDichotomy.alignmentSpine_cannot_entail_unrestricted",
       "Becoming.AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy",
       "Becoming.AlignmentSpine.SharpnessSuite.master_sharpness_suite_complete",
@@ -42915,9 +43083,12 @@
       "Becoming.PolyComposition.SubstrateLaxSim",
       "Becoming.PolyComposition.OpenSubLaxSim",
       "Becoming.PolyComposition.jointOneStepGain",
-      "Becoming.PolyComposition.iterStepGain",
-      "Becoming.PolyComposition.closedTrace_proj",
-      "Becoming.PolyComposition.coupled_excursion_bound",
+      "Becoming.PolyComposition.OpenSubLaxSim.compose",
+      "Becoming.PolyComposition.closeOneStepGain",
+      "Becoming.PolyComposition.closeBlockGain",
+      "Becoming.PolyComposition.closed_excursion_bound",
+      "Becoming.PolyComposition.closed_laxSim",
+      "Becoming.PolyComposition.closed_lax_kernel",
       "Becoming.PolyComposition.coupledBlockGain",
       "Becoming.PolyComposition.coupled_closed_laxSim",
       "Becoming.PolyComposition.coupled_closed_lax_kernel",
@@ -48609,9 +48780,7 @@
       "GenerativeViability.unguarded_field_predator_drain_wall",
       "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
       "GenerativeViability.loveField_evaluative_firewall",
-      "GenerativeViability.l2_stochastic_care_field_capacity_iff",
-      "GenerativeViability.l2_assimilation_coarse_defect_vs_plural_refinement",
-      "GenerativeViability.l3_intrusive_definition_disturbs_other_vs_commuting_care",
+      "GenerativeViability.three_class_mean_increment_identity_and_threshold",
       "GenerativeViability.love_field_cross_layer_periodic_table"
     ],
     "base": "any type",
@@ -48678,12 +48847,6 @@
         "law": "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
         "takes": [
           "card-discrete-steps",
-          "lf-two-sided-care-cone-and-symmetric-field-gate"
-        ]
-      },
-      {
-        "law": "GenerativeViability.l2_stochastic_care_field_capacity_iff",
-        "takes": [
           "lf-two-sided-care-cone-and-symmetric-field-gate"
         ]
       },
@@ -48834,7 +48997,7 @@
       "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4",
       "ConcernEmergence.ScaleConcern.w3_macro_kernel_lifts_to_micro_closedLoop",
       "ConcernEmergence.ContinuousPhase.assort_phase_drift_sign_iff",
-      "ConcernEmergence.ContinuousPhase.bistable_critical_mass_phase_transition",
+      "ConcernEmergence.ContinuousPhase.synergyOrbit_two_basins_at_tippingPoint",
       "ConcernEmergence.ContinuousPhase.discount_myopia_phase_threshold_iff",
       "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff",
       "ConcernEmergence.QuantumConcern.quantumConcernStage_commutant_blind_then_healed",

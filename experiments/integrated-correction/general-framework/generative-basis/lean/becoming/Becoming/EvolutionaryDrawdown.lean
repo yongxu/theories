@@ -10,7 +10,7 @@ import Becoming.CoreHelpers
 /-!
 # Evolutionary Drawdown: Derived Selection-to-Collapse, Multi-Site Exchange Bridges, and Compositional Transitions
 
-AI-written (Wave U4-C Lean Builder, 24 November 2026), Pillar L2 of the Lean sufficiency map
+Wave U4-C Lean Builder, 24 November 2026, Pillar L2 of the Lean sufficiency map
 (`Becoming.EvolutionaryDrawdown`). Pure Lean `4.29.1` (`Init` only: zero axioms, zero `sorry`,
 zero private declarations, zero unnamed instances).
 
