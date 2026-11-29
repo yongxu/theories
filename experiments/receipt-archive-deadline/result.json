@@ -1,0 +1,3372 @@
+{
+  "start": {
+    "freeze": "4ae0de4b0e938e24c9574ab333fd3e3b05f0e5b2",
+    "started_utc": "2026-11-29T06:08:07.658691+00:00",
+    "payloads": [
+      {
+        "family": "atlas",
+        "path": "theories/becoming/results/data/atlas.json",
+        "git_blob": "c43410c7c3964be4ab7d1031b840dbf7348dcd1b",
+        "bytes": 9119649,
+        "sha256": "67c504c90b0c219a7282b31debe8904fa68667a50d7128ca2a6d8a973f649322"
+      },
+      {
+        "family": "concern-emergence",
+        "path": "experiments/concern-emergence-lab/results.json",
+        "git_blob": "c1277c9be1d9ce6aa723a7ec274c83db0e7a950f",
+        "bytes": 2655596,
+        "sha256": "967b6cbf02ff425d198c18f6bb26f4f5c82cc616a959f1ade34442f8ea8452e3"
+      },
+      {
+        "family": "mechanical-verification",
+        "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+        "git_blob": "e6702428944e74b5b3b1319350c7c066cff8bb3d",
+        "bytes": 6441379,
+        "sha256": "23852f265edc2dd3acf29d56b534c5f026f217fc0bb2dfe3a16e53b979b63cb6"
+      },
+      {
+        "family": "recipient-correction",
+        "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+        "git_blob": "719dd33ecbaa310bc0e5031fe9657688f1ba525b",
+        "bytes": 3977705,
+        "sha256": "7cb33d6f1b79f36c56814e3eb033d631c86022b5ed35a93195379417c97f57f5"
+      },
+      {
+        "family": "margin-measured",
+        "path": "experiments/margin-measured/results/b.json",
+        "git_blob": "04497cd79e256024b0dae0a85c882b6abb4fe807",
+        "bytes": 1076692,
+        "sha256": "a2aec8db5d84254d46e809e9510b73fcf1c36308a3e5f8e58357f29108c5cd75"
+      }
+    ]
+  },
+  "batch_elapsed_ns": 12006716042,
+  "environment": {
+    "python": "3.11.2",
+    "machine": "arm64",
+    "os": "macOS-27.0.1-arm64-arm-64bit",
+    "gzip": "",
+    "gzip_sha256": "9af5160e41fad1daebe6d9a6afe2cedd06190627fb68ecab5b5244da2f373649"
+  },
+  "fault": null,
+  "summary": {
+    "verdict": "defeated",
+    "pooled": {
+      "always_fast": {
+        "net_saved_bytes": 77947714,
+        "misses": 4
+      },
+      "always_slow": {
+        "net_saved_bytes": 26443776,
+        "misses": 14
+      },
+      "size_content": {
+        "net_saved_bytes": 46081262,
+        "misses": 10
+      },
+      "recent_duration": {
+        "net_saved_bytes": 77947714,
+        "misses": 4
+      },
+      "fresh_simple": {
+        "net_saved_bytes": 54321666,
+        "misses": 14
+      },
+      "fresh_model": {
+        "net_saved_bytes": 36979131,
+        "misses": 17
+      }
+    },
+    "repetitions": {
+      "1": {
+        "always_fast": {
+          "net_saved_bytes": 15057721,
+          "misses": 1
+        },
+        "always_slow": {
+          "net_saved_bytes": 3582072,
+          "misses": 3
+        },
+        "size_content": {
+          "net_saved_bytes": 12569719,
+          "misses": 2
+        },
+        "recent_duration": {
+          "net_saved_bytes": 15057721,
+          "misses": 1
+        },
+        "fresh_simple": {
+          "net_saved_bytes": 11552517,
+          "misses": 3
+        },
+        "fresh_model": {
+          "net_saved_bytes": 0,
+          "misses": 5
+        }
+      },
+      "2": {
+        "always_fast": {
+          "net_saved_bytes": 11783224,
+          "misses": 1
+        },
+        "always_slow": {
+          "net_saved_bytes": 6077954,
+          "misses": 3
+        },
+        "size_content": {
+          "net_saved_bytes": 6980608,
+          "misses": 2
+        },
+        "recent_duration": {
+          "net_saved_bytes": 11783224,
+          "misses": 1
+        },
+        "fresh_simple": {
+          "net_saved_bytes": 3475404,
+          "misses": 4
+        },
+        "fresh_model": {
+          "net_saved_bytes": 0,
+          "misses": 5
+        }
+      },
+      "3": {
+        "always_fast": {
+          "net_saved_bytes": 15057721,
+          "misses": 1
+        },
+        "always_slow": {
+          "net_saved_bytes": 2536302,
+          "misses": 4
+        },
+        "size_content": {
+          "net_saved_bytes": 1017202,
+          "misses": 4
+        },
+        "recent_duration": {
+          "net_saved_bytes": 15057721,
+          "misses": 1
+        },
+        "fresh_simple": {
+          "net_saved_bytes": 15027921,
+          "misses": 2
+        },
+        "fresh_model": {
+          "net_saved_bytes": 9237903,
+          "misses": 3
+        }
+      },
+      "4": {
+        "always_fast": {
+          "net_saved_bytes": 18533125,
+          "misses": 0
+        },
+        "always_slow": {
+          "net_saved_bytes": 7123724,
+          "misses": 2
+        },
+        "size_content": {
+          "net_saved_bytes": 11783224,
+          "misses": 1
+        },
+        "recent_duration": {
+          "net_saved_bytes": 18533125,
+          "misses": 0
+        },
+        "fresh_simple": {
+          "net_saved_bytes": 15027921,
+          "misses": 2
+        },
+        "fresh_model": {
+          "net_saved_bytes": 17515923,
+          "misses": 1
+        }
+      },
+      "5": {
+        "always_fast": {
+          "net_saved_bytes": 17515923,
+          "misses": 1
+        },
+        "always_slow": {
+          "net_saved_bytes": 7123724,
+          "misses": 2
+        },
+        "size_content": {
+          "net_saved_bytes": 13730509,
+          "misses": 1
+        },
+        "recent_duration": {
+          "net_saved_bytes": 17515923,
+          "misses": 1
+        },
+        "fresh_simple": {
+          "net_saved_bytes": 9237903,
+          "misses": 3
+        },
+        "fresh_model": {
+          "net_saved_bytes": 10225305,
+          "misses": 3
+        }
+      }
+    },
+    "fresh_model_differences": {
+      "always_fast": {
+        "net_saved_bytes": -40968583,
+        "misses": 13,
+        "repetition_saved_bytes": [
+          -15057721,
+          -11783224,
+          -5819818,
+          -1017202,
+          -7290618
+        ]
+      },
+      "always_slow": {
+        "net_saved_bytes": 10535355,
+        "misses": 3,
+        "repetition_saved_bytes": [
+          -3582072,
+          -6077954,
+          6701601,
+          10392199,
+          3101581
+        ]
+      },
+      "size_content": {
+        "net_saved_bytes": -9102131,
+        "misses": 7,
+        "repetition_saved_bytes": [
+          -12569719,
+          -6980608,
+          8220701,
+          5732699,
+          -3505204
+        ]
+      },
+      "recent_duration": {
+        "net_saved_bytes": -40968583,
+        "misses": 13,
+        "repetition_saved_bytes": [
+          -15057721,
+          -11783224,
+          -5819818,
+          -1017202,
+          -7290618
+        ]
+      },
+      "fresh_simple": {
+        "net_saved_bytes": -17342535,
+        "misses": 3,
+        "repetition_saved_bytes": [
+          -11552517,
+          -3475404,
+          -5790018,
+          2488002,
+          987402
+        ]
+      }
+    }
+  },
+  "jobs": [
+    {
+      "repetition": 1,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        6.142977714538574,
+        0.0,
+        0.053080240885416664
+      ],
+      "probe": null,
+      "expected_slow_ns": 219190687,
+      "choice_ns": 231833,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 75654916,
+      "compression_ns": 75422666,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        6.142977714538574,
+        0.0,
+        0.053080240885416664
+      ],
+      "probe": {
+        "ns": 7813000,
+        "bytes": 26758
+      },
+      "expected_slow_ns": 95606468,
+      "choice_ns": 8099333,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 75865041,
+      "compression_ns": 67765208,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 168134250,
+      "compression_ns": 168129875,
+      "archive_bytes": 1392052,
+      "archive_sha256": "6596844a5c7ddea238814c66ee440905dc8ad8579845a373ee684f949e799555",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        6.142977714538574,
+        0.0,
+        0.053080240885416664
+      ],
+      "probe": {
+        "ns": 8029084,
+        "bytes": 26758
+      },
+      "expected_slow_ns": 221743054,
+      "choice_ns": 8235583,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 80152208,
+      "compression_ns": 71916041,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 60847500,
+      "compression_ns": 60840958,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        6.142977714538574,
+        0.0,
+        0.053080240885416664
+      ],
+      "probe": null,
+      "expected_slow_ns": 219190687,
+      "choice_ns": 199584,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 66321417,
+      "compression_ns": 66121125,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        3.7934350967407227,
+        0.14892578125,
+        0.035695393880208336
+      ],
+      "probe": {
+        "ns": 13251000,
+        "bytes": 11615
+      },
+      "expected_slow_ns": 115822260,
+      "choice_ns": 13714667,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 78637625,
+      "compression_ns": 64922583,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        3.7934350967407227,
+        0.14892578125,
+        0.035695393880208336
+      ],
+      "probe": null,
+      "expected_slow_ns": 194871954,
+      "choice_ns": 239167,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 49404667,
+      "compression_ns": 49165250,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        3.7934350967407227,
+        0.14892578125,
+        0.035695393880208336
+      ],
+      "probe": null,
+      "expected_slow_ns": 194871954,
+      "choice_ns": 245208,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 55530375,
+      "compression_ns": 55284959,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        3.7934350967407227,
+        0.14892578125,
+        0.035695393880208336
+      ],
+      "probe": {
+        "ns": 12371959,
+        "bytes": 11615
+      },
+      "expected_slow_ns": 44988398,
+      "choice_ns": 12884000,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 72220042,
+      "compression_ns": 59335042,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 67784833,
+      "compression_ns": 67779500,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 74163042,
+      "compression_ns": 74143292,
+      "archive_bytes": 436053,
+      "archive_sha256": "775dcda5d810c22200598e8c246f8ed9909740faff3dcf03a40a13a07f9f9337",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        8.697175025939941,
+        0.23541259765625,
+        0.048543294270833336
+      ],
+      "probe": null,
+      "expected_slow_ns": 209180238,
+      "choice_ns": 353250,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 98561500,
+      "compression_ns": 98207583,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 96767708,
+      "compression_ns": 96763083,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 254631625,
+      "compression_ns": 254626250,
+      "archive_bytes": 1872814,
+      "archive_sha256": "6eba422edcee5fbe8e0571801a868d537de16f29105eea86d47e7860a7b9a44b",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        8.697175025939941,
+        0.23541259765625,
+        0.048543294270833336
+      ],
+      "probe": null,
+      "expected_slow_ns": 209180238,
+      "choice_ns": 330083,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 98890292,
+      "compression_ns": 98559959,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        8.697175025939941,
+        0.23541259765625,
+        0.048543294270833336
+      ],
+      "probe": {
+        "ns": 8743666,
+        "bytes": 21679
+      },
+      "expected_slow_ns": 118286541,
+      "choice_ns": 9196084,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 103272459,
+      "compression_ns": 94063542,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        8.697175025939941,
+        0.23541259765625,
+        0.048543294270833336
+      ],
+      "probe": {
+        "ns": 7625583,
+        "bytes": 21679
+      },
+      "expected_slow_ns": 219319773,
+      "choice_ns": 7979792,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 176539875,
+      "compression_ns": 168559791,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        2.532573699951172,
+        0.3027445475260417,
+        0.047149658203125
+      ],
+      "probe": null,
+      "expected_slow_ns": 95653808,
+      "choice_ns": 609000,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 58154208,
+      "compression_ns": 57544250,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        2.532573699951172,
+        0.3027445475260417,
+        0.047149658203125
+      ],
+      "probe": {
+        "ns": 7954167,
+        "bytes": 4720
+      },
+      "expected_slow_ns": 39374997,
+      "choice_ns": 8512042,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 39785875,
+      "compression_ns": 31273583,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        2.532573699951172,
+        0.3027445475260417,
+        0.047149658203125
+      ],
+      "probe": {
+        "ns": 11810959,
+        "bytes": 4720
+      },
+      "expected_slow_ns": 56729886,
+      "choice_ns": 12139416,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 46148375,
+      "compression_ns": 34008667,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        2.532573699951172,
+        0.3027445475260417,
+        0.047149658203125
+      ],
+      "probe": null,
+      "expected_slow_ns": 95653808,
+      "choice_ns": 302458,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 25434125,
+      "compression_ns": 25131417,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 27975542,
+      "compression_ns": 27970833,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 26688417,
+      "compression_ns": 26683750,
+      "archive_bytes": 119294,
+      "archive_sha256": "6f441bea0a6ad52c4c0f8250d77c08044aa877c5cae05ae4c5d0a9448d0e6574",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        1.0268135070800781,
+        0.7578633626302084,
+        0.007954915364583334
+      ],
+      "probe": {
+        "ns": 5623125,
+        "bytes": 2720
+      },
+      "expected_slow_ns": 10352206,
+      "choice_ns": 5962500,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 18358292,
+      "compression_ns": 12395417,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 14507375,
+      "compression_ns": 14502959,
+      "archive_bytes": 30922,
+      "archive_sha256": "8da4679ca3c9be26aaa79c0c7bb5b4364a5c17472c96bd03a9065b093f83fc0e",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        1.0268135070800781,
+        0.7578633626302084,
+        0.007954915364583334
+      ],
+      "probe": null,
+      "expected_slow_ns": 60580872,
+      "choice_ns": 246166,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 12503791,
+      "compression_ns": 12257375,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        1.0268135070800781,
+        0.7578633626302084,
+        0.007954915364583334
+      ],
+      "probe": {
+        "ns": 8811542,
+        "bytes": 2720
+      },
+      "expected_slow_ns": 21535868,
+      "choice_ns": 9120417,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 26722792,
+      "compression_ns": 17602083,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 11997916,
+      "compression_ns": 11994291,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 1,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        1.0268135070800781,
+        0.7578633626302084,
+        0.007954915364583334
+      ],
+      "probe": null,
+      "expected_slow_ns": 60580872,
+      "choice_ns": 237208,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 14883625,
+      "compression_ns": 14646125,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 172541958,
+      "compression_ns": 172525666,
+      "archive_bytes": 1392052,
+      "archive_sha256": "6596844a5c7ddea238814c66ee440905dc8ad8579845a373ee684f949e799555",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        6.142977714538574,
+        0.0,
+        0.053080240885416664
+      ],
+      "probe": null,
+      "expected_slow_ns": 219190687,
+      "choice_ns": 195875,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 94296500,
+      "compression_ns": 94100416,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 62684500,
+      "compression_ns": 62679542,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        6.142977714538574,
+        0.0,
+        0.053080240885416664
+      ],
+      "probe": null,
+      "expected_slow_ns": 219190687,
+      "choice_ns": 357875,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 60586750,
+      "compression_ns": 60228416,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        6.142977714538574,
+        0.0,
+        0.053080240885416664
+      ],
+      "probe": {
+        "ns": 11779083,
+        "bytes": 26758
+      },
+      "expected_slow_ns": 333671018,
+      "choice_ns": 12045417,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 116349250,
+      "compression_ns": 104303458,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        6.142977714538574,
+        0.0,
+        0.053080240885416664
+      ],
+      "probe": {
+        "ns": 9915333,
+        "bytes": 26758
+      },
+      "expected_slow_ns": 228253984,
+      "choice_ns": 10299250,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 78395875,
+      "compression_ns": 68096334,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        1.0268135070800781,
+        0.7578633626302084,
+        0.007954915364583334
+      ],
+      "probe": {
+        "ns": 5498292,
+        "bytes": 2720
+      },
+      "expected_slow_ns": 19624207,
+      "choice_ns": 5745625,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 19788584,
+      "compression_ns": 14042709,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        1.0268135070800781,
+        0.7578633626302084,
+        0.007954915364583334
+      ],
+      "probe": null,
+      "expected_slow_ns": 60580872,
+      "choice_ns": 236166,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 13106083,
+      "compression_ns": 12869667,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 14436875,
+      "compression_ns": 14433500,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        1.0268135070800781,
+        0.7578633626302084,
+        0.007954915364583334
+      ],
+      "probe": null,
+      "expected_slow_ns": 60580872,
+      "choice_ns": 240334,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 14857959,
+      "compression_ns": 14617375,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 26526875,
+      "compression_ns": 26522542,
+      "archive_bytes": 30922,
+      "archive_sha256": "8da4679ca3c9be26aaa79c0c7bb5b4364a5c17472c96bd03a9065b093f83fc0e",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        1.0268135070800781,
+        0.7578633626302084,
+        0.007954915364583334
+      ],
+      "probe": {
+        "ns": 7536500,
+        "bytes": 2720
+      },
+      "expected_slow_ns": 10352206,
+      "choice_ns": 8029250,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 43118291,
+      "compression_ns": 35088500,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        3.7934350967407227,
+        0.14892578125,
+        0.035695393880208336
+      ],
+      "probe": null,
+      "expected_slow_ns": 194871954,
+      "choice_ns": 234209,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 34155917,
+      "compression_ns": 33921417,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        3.7934350967407227,
+        0.14892578125,
+        0.035695393880208336
+      ],
+      "probe": null,
+      "expected_slow_ns": 194871954,
+      "choice_ns": 224125,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 37153416,
+      "compression_ns": 36929000,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 39185792,
+      "compression_ns": 39181625,
+      "archive_bytes": 436053,
+      "archive_sha256": "775dcda5d810c22200598e8c246f8ed9909740faff3dcf03a40a13a07f9f9337",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 36942333,
+      "compression_ns": 36937500,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        3.7934350967407227,
+        0.14892578125,
+        0.035695393880208336
+      ],
+      "probe": {
+        "ns": 5593209,
+        "bytes": 11615
+      },
+      "expected_slow_ns": 51592881,
+      "choice_ns": 6028750,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 44349291,
+      "compression_ns": 38320208,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        3.7934350967407227,
+        0.14892578125,
+        0.035695393880208336
+      ],
+      "probe": {
+        "ns": 5739542,
+        "bytes": 11615
+      },
+      "expected_slow_ns": 99811129,
+      "choice_ns": 5994291,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 50971416,
+      "compression_ns": 44976791,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        2.532573699951172,
+        0.3027445475260417,
+        0.047149658203125
+      ],
+      "probe": null,
+      "expected_slow_ns": 95653808,
+      "choice_ns": 304334,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 31173959,
+      "compression_ns": 30869417,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        2.532573699951172,
+        0.3027445475260417,
+        0.047149658203125
+      ],
+      "probe": null,
+      "expected_slow_ns": 95653808,
+      "choice_ns": 299750,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 33271250,
+      "compression_ns": 32971250,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 29830875,
+      "compression_ns": 29826042,
+      "archive_bytes": 119294,
+      "archive_sha256": "6f441bea0a6ad52c4c0f8250d77c08044aa877c5cae05ae4c5d0a9448d0e6574",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 31134375,
+      "compression_ns": 31128750,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        2.532573699951172,
+        0.3027445475260417,
+        0.047149658203125
+      ],
+      "probe": {
+        "ns": 7158625,
+        "bytes": 4720
+      },
+      "expected_slow_ns": 50109275,
+      "choice_ns": 7475167,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 43139834,
+      "compression_ns": 35664000,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        2.532573699951172,
+        0.3027445475260417,
+        0.047149658203125
+      ],
+      "probe": {
+        "ns": 7401250,
+        "bytes": 4720
+      },
+      "expected_slow_ns": 39374997,
+      "choice_ns": 7870459,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 50253875,
+      "compression_ns": 42383000,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        8.697175025939941,
+        0.23541259765625,
+        0.048543294270833336
+      ],
+      "probe": null,
+      "expected_slow_ns": 209180238,
+      "choice_ns": 333000,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 142049042,
+      "compression_ns": 141715833,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 138369333,
+      "compression_ns": 138358708,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        8.697175025939941,
+        0.23541259765625,
+        0.048543294270833336
+      ],
+      "probe": {
+        "ns": 10599708,
+        "bytes": 21679
+      },
+      "expected_slow_ns": 233854354,
+      "choice_ns": 11084042,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 117723209,
+      "compression_ns": 106638667,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 275298208,
+      "compression_ns": 275291750,
+      "archive_bytes": 1872814,
+      "archive_sha256": "6eba422edcee5fbe8e0571801a868d537de16f29105eea86d47e7860a7b9a44b",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        8.697175025939941,
+        0.23541259765625,
+        0.048543294270833336
+      ],
+      "probe": null,
+      "expected_slow_ns": 209180238,
+      "choice_ns": 370333,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 123334875,
+      "compression_ns": 122963917,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 2,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        8.697175025939941,
+        0.23541259765625,
+        0.048543294270833336
+      ],
+      "probe": {
+        "ns": 11146542,
+        "bytes": 21679
+      },
+      "expected_slow_ns": 103144501,
+      "choice_ns": 11732041,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 113908333,
+      "compression_ns": 102175833,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        3.7934350967407227,
+        0.14892578125,
+        0.035695393880208336
+      ],
+      "probe": {
+        "ns": 5908667,
+        "bytes": 11615
+      },
+      "expected_slow_ns": 51592881,
+      "choice_ns": 6224834,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 41903875,
+      "compression_ns": 35678708,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        3.7934350967407227,
+        0.14892578125,
+        0.035695393880208336
+      ],
+      "probe": {
+        "ns": 7109125,
+        "bytes": 11615
+      },
+      "expected_slow_ns": 102730479,
+      "choice_ns": 7365375,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 59920083,
+      "compression_ns": 52554166,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        3.7934350967407227,
+        0.14892578125,
+        0.035695393880208336
+      ],
+      "probe": null,
+      "expected_slow_ns": 194871954,
+      "choice_ns": 243792,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 59582292,
+      "compression_ns": 59338167,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 57098583,
+      "compression_ns": 57093167,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        3.7934350967407227,
+        0.14892578125,
+        0.035695393880208336
+      ],
+      "probe": null,
+      "expected_slow_ns": 194871954,
+      "choice_ns": 401459,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 58592042,
+      "compression_ns": 58189542,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 52746667,
+      "compression_ns": 52742083,
+      "archive_bytes": 436053,
+      "archive_sha256": "775dcda5d810c22200598e8c246f8ed9909740faff3dcf03a40a13a07f9f9337",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        1.0268135070800781,
+        0.7578633626302084,
+        0.007954915364583334
+      ],
+      "probe": {
+        "ns": 6255000,
+        "bytes": 2720
+      },
+      "expected_slow_ns": 20060809,
+      "choice_ns": 6530708,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 20924750,
+      "compression_ns": 14393625,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        1.0268135070800781,
+        0.7578633626302084,
+        0.007954915364583334
+      ],
+      "probe": null,
+      "expected_slow_ns": 60580872,
+      "choice_ns": 270292,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 14671459,
+      "compression_ns": 14400834,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        1.0268135070800781,
+        0.7578633626302084,
+        0.007954915364583334
+      ],
+      "probe": null,
+      "expected_slow_ns": 60580872,
+      "choice_ns": 237042,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 13172917,
+      "compression_ns": 12935542,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 14011209,
+      "compression_ns": 14007375,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 18945334,
+      "compression_ns": 18940792,
+      "archive_bytes": 30922,
+      "archive_sha256": "8da4679ca3c9be26aaa79c0c7bb5b4364a5c17472c96bd03a9065b093f83fc0e",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        1.0268135070800781,
+        0.7578633626302084,
+        0.007954915364583334
+      ],
+      "probe": {
+        "ns": 10291459,
+        "bytes": 2720
+      },
+      "expected_slow_ns": 10352206,
+      "choice_ns": 10608625,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 31005000,
+      "compression_ns": 20396041,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        8.697175025939941,
+        0.23541259765625,
+        0.048543294270833336
+      ],
+      "probe": null,
+      "expected_slow_ns": 209180238,
+      "choice_ns": 424167,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 111448084,
+      "compression_ns": 111023292,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 101638042,
+      "compression_ns": 101633083,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        8.697175025939941,
+        0.23541259765625,
+        0.048543294270833336
+      ],
+      "probe": {
+        "ns": 8660666,
+        "bytes": 21679
+      },
+      "expected_slow_ns": 224378235,
+      "choice_ns": 9055625,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 98184542,
+      "compression_ns": 89128334,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 255873792,
+      "compression_ns": 255868167,
+      "archive_bytes": 1872814,
+      "archive_sha256": "6eba422edcee5fbe8e0571801a868d537de16f29105eea86d47e7860a7b9a44b",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        8.697175025939941,
+        0.23541259765625,
+        0.048543294270833336
+      ],
+      "probe": {
+        "ns": 7406416,
+        "bytes": 21679
+      },
+      "expected_slow_ns": 118286541,
+      "choice_ns": 7817084,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 98479667,
+      "compression_ns": 90662208,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        8.697175025939941,
+        0.23541259765625,
+        0.048543294270833336
+      ],
+      "probe": null,
+      "expected_slow_ns": 209180238,
+      "choice_ns": 339125,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 89862166,
+      "compression_ns": 89522750,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 28763709,
+      "compression_ns": 28759584,
+      "archive_bytes": 119294,
+      "archive_sha256": "6f441bea0a6ad52c4c0f8250d77c08044aa877c5cae05ae4c5d0a9448d0e6574",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        2.532573699951172,
+        0.3027445475260417,
+        0.047149658203125
+      ],
+      "probe": {
+        "ns": 6517041,
+        "bytes": 4720
+      },
+      "expected_slow_ns": 39374997,
+      "choice_ns": 6871833,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 35929083,
+      "compression_ns": 29056958,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        2.532573699951172,
+        0.3027445475260417,
+        0.047149658203125
+      ],
+      "probe": null,
+      "expected_slow_ns": 95653808,
+      "choice_ns": 306000,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 35121584,
+      "compression_ns": 34815292,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 27803708,
+      "compression_ns": 27799583,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        2.532573699951172,
+        0.3027445475260417,
+        0.047149658203125
+      ],
+      "probe": null,
+      "expected_slow_ns": 95653808,
+      "choice_ns": 346416,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 29029250,
+      "compression_ns": 28682167,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        2.532573699951172,
+        0.3027445475260417,
+        0.047149658203125
+      ],
+      "probe": {
+        "ns": 5832334,
+        "bytes": 4720
+      },
+      "expected_slow_ns": 48221866,
+      "choice_ns": 6144958,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 31821833,
+      "compression_ns": 25676583,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        6.142977714538574,
+        0.0,
+        0.053080240885416664
+      ],
+      "probe": null,
+      "expected_slow_ns": 219190687,
+      "choice_ns": 230125,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 64808208,
+      "compression_ns": 64577750,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 69426083,
+      "compression_ns": 69421250,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        6.142977714538574,
+        0.0,
+        0.053080240885416664
+      ],
+      "probe": null,
+      "expected_slow_ns": 219190687,
+      "choice_ns": 196291,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 77935833,
+      "compression_ns": 77739167,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        6.142977714538574,
+        0.0,
+        0.053080240885416664
+      ],
+      "probe": {
+        "ns": 8465417,
+        "bytes": 26758
+      },
+      "expected_slow_ns": 223249183,
+      "choice_ns": 8688334,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 107417459,
+      "compression_ns": 98728834,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 164248541,
+      "compression_ns": 164243833,
+      "archive_bytes": 1392052,
+      "archive_sha256": "6596844a5c7ddea238814c66ee440905dc8ad8579845a373ee684f949e799555",
+      "verified": true
+    },
+    {
+      "repetition": 3,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        6.142977714538574,
+        0.0,
+        0.053080240885416664
+      ],
+      "probe": {
+        "ns": 7323750,
+        "bytes": 26758
+      },
+      "expected_slow_ns": 95606468,
+      "choice_ns": 7601625,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 74195792,
+      "compression_ns": 66593875,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        6.142977714538574,
+        0.0,
+        0.053080240885416664
+      ],
+      "probe": {
+        "ns": 7569667,
+        "bytes": 26758
+      },
+      "expected_slow_ns": 95606468,
+      "choice_ns": 7859125,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 62830500,
+      "compression_ns": 54971042,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 55804791,
+      "compression_ns": 55799750,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        6.142977714538574,
+        0.0,
+        0.053080240885416664
+      ],
+      "probe": null,
+      "expected_slow_ns": 219190687,
+      "choice_ns": 195000,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 55020250,
+      "compression_ns": 54825000,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 160017041,
+      "compression_ns": 160011000,
+      "archive_bytes": 1392052,
+      "archive_sha256": "6596844a5c7ddea238814c66ee440905dc8ad8579845a373ee684f949e799555",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        6.142977714538574,
+        0.0,
+        0.053080240885416664
+      ],
+      "probe": {
+        "ns": 7157500,
+        "bytes": 26758
+      },
+      "expected_slow_ns": 218734531,
+      "choice_ns": 7363792,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 62502750,
+      "compression_ns": 55138708,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        6.142977714538574,
+        0.0,
+        0.053080240885416664
+      ],
+      "probe": null,
+      "expected_slow_ns": 219190687,
+      "choice_ns": 205334,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 56088375,
+      "compression_ns": 55882750,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        1.0268135070800781,
+        0.7578633626302084,
+        0.007954915364583334
+      ],
+      "probe": {
+        "ns": 6400458,
+        "bytes": 2720
+      },
+      "expected_slow_ns": 10352206,
+      "choice_ns": 6724500,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 19036958,
+      "compression_ns": 12312167,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        1.0268135070800781,
+        0.7578633626302084,
+        0.007954915364583334
+      ],
+      "probe": null,
+      "expected_slow_ns": 60580872,
+      "choice_ns": 246041,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 13857833,
+      "compression_ns": 13611542,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 13114375,
+      "compression_ns": 13110500,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 12221875,
+      "compression_ns": 12218416,
+      "archive_bytes": 30922,
+      "archive_sha256": "8da4679ca3c9be26aaa79c0c7bb5b4364a5c17472c96bd03a9065b093f83fc0e",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        1.0268135070800781,
+        0.7578633626302084,
+        0.007954915364583334
+      ],
+      "probe": null,
+      "expected_slow_ns": 60580872,
+      "choice_ns": 243917,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 13443875,
+      "compression_ns": 13199708,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        1.0268135070800781,
+        0.7578633626302084,
+        0.007954915364583334
+      ],
+      "probe": {
+        "ns": 5098250,
+        "bytes": 2720
+      },
+      "expected_slow_ns": 19393393,
+      "choice_ns": 5356750,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 17868750,
+      "compression_ns": 12511750,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 38797167,
+      "compression_ns": 38771917,
+      "archive_bytes": 436053,
+      "archive_sha256": "775dcda5d810c22200598e8c246f8ed9909740faff3dcf03a40a13a07f9f9337",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        3.7934350967407227,
+        0.14892578125,
+        0.035695393880208336
+      ],
+      "probe": {
+        "ns": 5261708,
+        "bytes": 11615
+      },
+      "expected_slow_ns": 98792597,
+      "choice_ns": 5498667,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 40446708,
+      "compression_ns": 34947750,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        3.7934350967407227,
+        0.14892578125,
+        0.035695393880208336
+      ],
+      "probe": {
+        "ns": 5185500,
+        "bytes": 11615
+      },
+      "expected_slow_ns": 51592881,
+      "choice_ns": 5486167,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 38849917,
+      "compression_ns": 33363375,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        3.7934350967407227,
+        0.14892578125,
+        0.035695393880208336
+      ],
+      "probe": null,
+      "expected_slow_ns": 194871954,
+      "choice_ns": 239584,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 35677250,
+      "compression_ns": 35437333,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        3.7934350967407227,
+        0.14892578125,
+        0.035695393880208336
+      ],
+      "probe": null,
+      "expected_slow_ns": 194871954,
+      "choice_ns": 232917,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 36488625,
+      "compression_ns": 36255416,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 34314625,
+      "compression_ns": 34310084,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 101087334,
+      "compression_ns": 101082084,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 241266250,
+      "compression_ns": 241262125,
+      "archive_bytes": 1872814,
+      "archive_sha256": "6eba422edcee5fbe8e0571801a868d537de16f29105eea86d47e7860a7b9a44b",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        8.697175025939941,
+        0.23541259765625,
+        0.048543294270833336
+      ],
+      "probe": {
+        "ns": 7809708,
+        "bytes": 21679
+      },
+      "expected_slow_ns": 220219594,
+      "choice_ns": 8145250,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 95904125,
+      "compression_ns": 87758584,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        8.697175025939941,
+        0.23541259765625,
+        0.048543294270833336
+      ],
+      "probe": null,
+      "expected_slow_ns": 209180238,
+      "choice_ns": 406000,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 107444000,
+      "compression_ns": 107037166,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        8.697175025939941,
+        0.23541259765625,
+        0.048543294270833336
+      ],
+      "probe": {
+        "ns": 8451625,
+        "bytes": 21679
+      },
+      "expected_slow_ns": 118286541,
+      "choice_ns": 8858333,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 98853833,
+      "compression_ns": 89995167,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        8.697175025939941,
+        0.23541259765625,
+        0.048543294270833336
+      ],
+      "probe": null,
+      "expected_slow_ns": 209180238,
+      "choice_ns": 339125,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 94142916,
+      "compression_ns": 93803375,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 29399583,
+      "compression_ns": 29394458,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        2.532573699951172,
+        0.3027445475260417,
+        0.047149658203125
+      ],
+      "probe": {
+        "ns": 5068209,
+        "bytes": 4720
+      },
+      "expected_slow_ns": 47134460,
+      "choice_ns": 5370333,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 30039250,
+      "compression_ns": 24668583,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        2.532573699951172,
+        0.3027445475260417,
+        0.047149658203125
+      ],
+      "probe": null,
+      "expected_slow_ns": 95653808,
+      "choice_ns": 294292,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 25324250,
+      "compression_ns": 25029708,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        2.532573699951172,
+        0.3027445475260417,
+        0.047149658203125
+      ],
+      "probe": null,
+      "expected_slow_ns": 95653808,
+      "choice_ns": 296417,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 26399667,
+      "compression_ns": 26103000,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 29155125,
+      "compression_ns": 29150125,
+      "archive_bytes": 119294,
+      "archive_sha256": "6f441bea0a6ad52c4c0f8250d77c08044aa877c5cae05ae4c5d0a9448d0e6574",
+      "verified": true
+    },
+    {
+      "repetition": 4,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        2.532573699951172,
+        0.3027445475260417,
+        0.047149658203125
+      ],
+      "probe": {
+        "ns": 7032292,
+        "bytes": 4720
+      },
+      "expected_slow_ns": 39374997,
+      "choice_ns": 7460958,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 36508083,
+      "compression_ns": 29046750,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 25829209,
+      "compression_ns": 25815042,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        2.532573699951172,
+        0.3027445475260417,
+        0.047149658203125
+      ],
+      "probe": {
+        "ns": 5177417,
+        "bytes": 4720
+      },
+      "expected_slow_ns": 33531976,
+      "choice_ns": 5533167,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 30192458,
+      "compression_ns": 24658958,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        2.532573699951172,
+        0.3027445475260417,
+        0.047149658203125
+      ],
+      "probe": {
+        "ns": 8686875,
+        "bytes": 4720
+      },
+      "expected_slow_ns": 52284086,
+      "choice_ns": 9003458,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 36805958,
+      "compression_ns": 27802250,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        2.532573699951172,
+        0.3027445475260417,
+        0.047149658203125
+      ],
+      "probe": null,
+      "expected_slow_ns": 95653808,
+      "choice_ns": 305541,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 29632750,
+      "compression_ns": 29326917,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 26506666,
+      "compression_ns": 26502083,
+      "archive_bytes": 119294,
+      "archive_sha256": "6f441bea0a6ad52c4c0f8250d77c08044aa877c5cae05ae4c5d0a9448d0e6574",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/concern-emergence-lab/results.json",
+      "input_bytes": 2655596,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        2.532573699951172,
+        0.3027445475260417,
+        0.047149658203125
+      ],
+      "probe": null,
+      "expected_slow_ns": 95653808,
+      "choice_ns": 288583,
+      "deadline_ns": 33390884,
+      "elapsed_ns": 29395250,
+      "compression_ns": 29106417,
+      "archive_bytes": 167594,
+      "archive_sha256": "0073007b1f73b99e698d1ee0e13cf9e8c9942a9a99ecdaf8f799c841ade7f48a",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        1.0268135070800781,
+        0.7578633626302084,
+        0.007954915364583334
+      ],
+      "probe": null,
+      "expected_slow_ns": 60580872,
+      "choice_ns": 242458,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 15328041,
+      "compression_ns": 15085291,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "fresh_simple",
+      "level": 6,
+      "features": [
+        1.0268135070800781,
+        0.7578633626302084,
+        0.007954915364583334
+      ],
+      "probe": {
+        "ns": 4424666,
+        "bytes": 2720
+      },
+      "expected_slow_ns": 10352206,
+      "choice_ns": 4741875,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 19589958,
+      "compression_ns": 14847750,
+      "archive_bytes": 30922,
+      "archive_sha256": "8da4679ca3c9be26aaa79c0c7bb5b4364a5c17472c96bd03a9065b093f83fc0e",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        1.0268135070800781,
+        0.7578633626302084,
+        0.007954915364583334
+      ],
+      "probe": null,
+      "expected_slow_ns": 60580872,
+      "choice_ns": 249792,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 14197542,
+      "compression_ns": 13947500,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 16384250,
+      "compression_ns": 16380083,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        1.0268135070800781,
+        0.7578633626302084,
+        0.007954915364583334
+      ],
+      "probe": {
+        "ns": 4941667,
+        "bytes": 2720
+      },
+      "expected_slow_ns": 19303049,
+      "choice_ns": 5200583,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 18979750,
+      "compression_ns": 13778875,
+      "archive_bytes": 59490,
+      "archive_sha256": "54efcb8c97c4ec8ebd4c3347b5d3887f0ecd105fc9a9c5549a506dd392f83ad5",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/margin-measured/results/b.json",
+      "input_bytes": 1076692,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 15321762,
+      "elapsed_ns": 13614666,
+      "compression_ns": 13610833,
+      "archive_bytes": 30922,
+      "archive_sha256": "8da4679ca3c9be26aaa79c0c7bb5b4364a5c17472c96bd03a9065b093f83fc0e",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        8.697175025939941,
+        0.23541259765625,
+        0.048543294270833336
+      ],
+      "probe": {
+        "ns": 6213833,
+        "bytes": 21679
+      },
+      "expected_slow_ns": 212420535,
+      "choice_ns": 6543417,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 91616333,
+      "compression_ns": 85072625,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 84716083,
+      "compression_ns": 84710958,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        8.697175025939941,
+        0.23541259765625,
+        0.048543294270833336
+      ],
+      "probe": {
+        "ns": 7406292,
+        "bytes": 21679
+      },
+      "expected_slow_ns": 118286541,
+      "choice_ns": 7793125,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 92183250,
+      "compression_ns": 84389708,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 297120958,
+      "compression_ns": 297116833,
+      "archive_bytes": 1872814,
+      "archive_sha256": "6eba422edcee5fbe8e0571801a868d537de16f29105eea86d47e7860a7b9a44b",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        8.697175025939941,
+        0.23541259765625,
+        0.048543294270833336
+      ],
+      "probe": null,
+      "expected_slow_ns": 209180238,
+      "choice_ns": 561917,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 92204792,
+      "compression_ns": 91642334,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "theories/becoming/results/data/atlas.json",
+      "input_bytes": 9119649,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        8.697175025939941,
+        0.23541259765625,
+        0.048543294270833336
+      ],
+      "probe": null,
+      "expected_slow_ns": 209180238,
+      "choice_ns": 338375,
+      "deadline_ns": 107366100,
+      "elapsed_ns": 95159209,
+      "compression_ns": 94820542,
+      "archive_bytes": 2369748,
+      "archive_sha256": "d6899af8c18a1c741d67780944413e1cc12dedf55a26d17c86cc8856c6a8d6a1",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        3.7934350967407227,
+        0.14892578125,
+        0.035695393880208336
+      ],
+      "probe": null,
+      "expected_slow_ns": 194871954,
+      "choice_ns": 232000,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 38522917,
+      "compression_ns": 38290667,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 39917417,
+      "compression_ns": 39913250,
+      "archive_bytes": 436053,
+      "archive_sha256": "775dcda5d810c22200598e8c246f8ed9909740faff3dcf03a40a13a07f9f9337",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        3.7934350967407227,
+        0.14892578125,
+        0.035695393880208336
+      ],
+      "probe": {
+        "ns": 5578042,
+        "bytes": 11615
+      },
+      "expected_slow_ns": 99466882,
+      "choice_ns": 5813750,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 40305500,
+      "compression_ns": 34491458,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        3.7934350967407227,
+        0.14892578125,
+        0.035695393880208336
+      ],
+      "probe": {
+        "ns": 5902875,
+        "bytes": 11615
+      },
+      "expected_slow_ns": 51592881,
+      "choice_ns": 6209708,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 49147500,
+      "compression_ns": 42937458,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 46443208,
+      "compression_ns": 46438167,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "input_bytes": 3977705,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        3.7934350967407227,
+        0.14892578125,
+        0.035695393880208336
+      ],
+      "probe": null,
+      "expected_slow_ns": 194871954,
+      "choice_ns": 237083,
+      "deadline_ns": 48521221,
+      "elapsed_ns": 38883500,
+      "compression_ns": 38646083,
+      "archive_bytes": 502301,
+      "archive_sha256": "d60ef8f2b324a920f3312643cf527716f4e26ccddc83fd850b94a13772440edf",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "always_fast",
+      "level": 1,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 63108042,
+      "compression_ns": 63103917,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "always_slow",
+      "level": 6,
+      "features": null,
+      "probe": null,
+      "expected_slow_ns": null,
+      "choice_ns": null,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 161379500,
+      "compression_ns": 161374958,
+      "archive_bytes": 1392052,
+      "archive_sha256": "6596844a5c7ddea238814c66ee440905dc8ad8579845a373ee684f949e799555",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "recent_duration",
+      "level": 1,
+      "features": [
+        6.142977714538574,
+        0.0,
+        0.053080240885416664
+      ],
+      "probe": null,
+      "expected_slow_ns": 219190687,
+      "choice_ns": 224209,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 70036584,
+      "compression_ns": 69811917,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "fresh_simple",
+      "level": 1,
+      "features": [
+        6.142977714538574,
+        0.0,
+        0.053080240885416664
+      ],
+      "probe": {
+        "ns": 8254042,
+        "bytes": 26758
+      },
+      "expected_slow_ns": 95606468,
+      "choice_ns": 8522541,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 79453541,
+      "compression_ns": 70930666,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "size_content",
+      "level": 1,
+      "features": [
+        6.142977714538574,
+        0.0,
+        0.053080240885416664
+      ],
+      "probe": null,
+      "expected_slow_ns": 219190687,
+      "choice_ns": 218500,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 107746000,
+      "compression_ns": 107527125,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    },
+    {
+      "repetition": 5,
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "input_bytes": 6441379,
+      "arm": "fresh_model",
+      "level": 1,
+      "features": [
+        6.142977714538574,
+        0.0,
+        0.053080240885416664
+      ],
+      "probe": {
+        "ns": 11536208,
+        "bytes": 26758
+      },
+      "expected_slow_ns": 233848900,
+      "choice_ns": 11802000,
+      "deadline_ns": 76715732,
+      "elapsed_ns": 121900958,
+      "compression_ns": 110097833,
+      "archive_bytes": 1638763,
+      "archive_sha256": "93859ad77e1c41046bbb01020f9a05cadf50076681264c1dc4e1bbbd3479da30",
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "freeze": "4ae0de4b0e938e24c9574ab333fd3e3b05f0e5b2",
+  "started_utc": "2026-11-29T06:08:07.658691+00:00",
+  "payloads": [
+    {
+      "family": "atlas",
+      "path": "theories/becoming/results/data/atlas.json",
+      "git_blob": "c43410c7c3964be4ab7d1031b840dbf7348dcd1b",
+      "bytes": 9119649,
+      "sha256": "67c504c90b0c219a7282b31debe8904fa68667a50d7128ca2a6d8a973f649322"
+    },
+    {
+      "family": "concern-emergence",
+      "path": "experiments/concern-emergence-lab/results.json",
+      "git_blob": "c1277c9be1d9ce6aa723a7ec274c83db0e7a950f",
+      "bytes": 2655596,
+      "sha256": "967b6cbf02ff425d198c18f6bb26f4f5c82cc616a959f1ade34442f8ea8452e3"
+    },
+    {
+      "family": "mechanical-verification",
+      "path": "experiments/circular-construction/demo/production/physics/integrated-fastener/mounted-nominal-fine-trace.json",
+      "git_blob": "e6702428944e74b5b3b1319350c7c066cff8bb3d",
+      "bytes": 6441379,
+      "sha256": "23852f265edc2dd3acf29d56b534c5f026f217fc0bb2dfe3a16e53b979b63cb6"
+    },
+    {
+      "family": "recipient-correction",
+      "path": "experiments/agentdojo-evidence-boundary/correction-action/continuation/preservation.json",
+      "git_blob": "719dd33ecbaa310bc0e5031fe9657688f1ba525b",
+      "bytes": 3977705,
+      "sha256": "7cb33d6f1b79f36c56814e3eb033d631c86022b5ed35a93195379417c97f57f5"
+    },
+    {
+      "family": "margin-measured",
+      "path": "experiments/margin-measured/results/b.json",
+      "git_blob": "04497cd79e256024b0dae0a85c882b6abb4fe807",
+      "bytes": 1076692,
+      "sha256": "a2aec8db5d84254d46e809e9510b73fcf1c36308a3e5f8e58357f29108c5cd75"
+    }
+  ]
+}
