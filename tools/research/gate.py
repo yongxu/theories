@@ -317,7 +317,6 @@ def test_sources(file: Path, has_packages: bool) -> tuple:
     # Discovery can run a package's load_tests hook even if only one module matches -p.
     if has_packages:
         return fallback
-    reads = {f'?{TEST_DIR}/**/__init__.py'}
     pending, seen = {file}, set()
     loaders = {'__import__', 'eval', 'exec', 'import_module', 'spec_from_file_location', 'find_spec',
                'SourceFileLoader', 'SourcelessFileLoader', 'load_module', 'exec_module',
@@ -339,12 +338,10 @@ def test_sources(file: Path, has_packages: bool) -> tuple:
                     sibling = name.removeprefix(TEST_PACKAGE + '.')
                     if not sibling.isidentifier() or not (source.parent / f'{sibling}.py').is_file():
                         return fallback
-                    reads.add(f'?{TEST_DIR}/tools.py')
                 elif name == 'tools.publishing' or name.startswith(('tools.research.', 'tools.publishing.')):
                     module = ROOT.joinpath(*name.split('.'))
                     if name == TEST_PACKAGE or not (module.with_suffix('.py').is_file() or module.is_dir()):
                         return fallback
-                    reads.add(f'?{TEST_DIR}/tools.py')  # a fixture can shadow the production package
                     continue  # production inputs are covered by TOOLS and the live-input map
                 else:
                     sibling = name.split('.')[0]
@@ -353,13 +350,10 @@ def test_sources(file: Path, has_packages: bool) -> tuple:
                 candidate = source.parent / f'{sibling}.py'
                 if candidate.is_file():
                     pending.update({candidate} - seen)
-                elif (sibling in getattr(sys, 'stdlib_module_names', ())
-                      or (ROOT / 'tools/research' / candidate.name).is_file()):
-                    # A same-named test fixture can shadow this import. Watch its deletion too.
-                    reads.add(f'?{TEST_DIR}/{candidate.name}')
-                else:
+                elif (sibling not in getattr(sys, 'stdlib_module_names', ())
+                      and not (ROOT / 'tools/research' / candidate.name).is_file()):
                     return fallback
-    return tuple(sorted(reads | {f'{TEST_DIR}/{source.name}' for source in seen}))
+    return tuple(sorted(f'{TEST_DIR}/{source.name}' for source in seen))
 
 
 def test_checks() -> tuple:
@@ -540,11 +534,19 @@ def unread(check: Check, status: str, path: str, before) -> bool:
     return bool(before) and any(path == q and globals()[f](before, path) for q, f in check.unread_when)
 
 
+def shared_test_fixture(path: str) -> bool:
+    """A Python file under the discovery root without its own separate suite check."""
+    return matches(path, (f'{TEST_DIR}/**/*.py',)) and not matches(path, (f'{TEST_DIR}/test_*.py',))
+
+
 def reached(check: Check, changed: list[tuple[str, str]], patterns=None, before=None) -> list[str]:
     """The changed paths that reach `check`; a path no area places reaches every check. `before` is the commit the
     changes are from, which a conditional unread rule needs; without it the rule does not apply."""
     patterns = reads(check) if patterns is None else patterns
-    return [p for s, p in changed if (matches(p, patterns) and not unread(check, s, p, before))
+    research_suite = check.name.startswith('test:')
+    # Discovery adds the tests directory to sys.path. A fixture there can shadow imports within production code.
+    return [p for s, p in changed if ((matches(p, patterns) or research_suite and shared_test_fixture(p))
+                                     and not unread(check, s, p, before))
             or (check.added and s in ('A', 'D')) or not placed(p)]
 
 

@@ -393,6 +393,24 @@ class PassTests(GateCase):
         self.assertEqual(self.status(out), {'drafts': 'passed', 'pages': 'passed'})
         self.assertEqual((self.runs('drafts'), self.runs('pages')), (2, 2))
 
+    def test_shared_python_fixture_edits_invalidate_research_passes(self):
+        check = gate.Check('test:test_x', self.counting('research'), (TEST_FILE,))
+        env = gate.environment(check)
+        sibling = f'{gate.TEST_DIR}/test_unrelated.py'
+        helper = f'{gate.TEST_DIR}/json.py'
+        moved = f'{gate.TEST_DIR}/json_fixture.py'
+        self.repo.commit({sibling: 'value = 1\n'})
+        gate.keep(check, env, 0, (self.repo.tree(), self.repo.head()))
+        self.repo.commit({sibling: 'value = 2\n'})
+        self.assertIsNotNone(gate.reusable(check, env))
+
+        for edit in ({helper: 'value = 1\n'}, {helper: 'value = 2\n'},
+                     {helper: None, moved: 'value = 2\n'}, {moved: None, sibling: 'value = 3\n'}):
+            with self.subTest(edit=edit):
+                self.repo.commit(edit)
+                self.assertIsNone(gate.reusable(check, env, limit=1))
+                gate.keep(check, env, 0, (self.repo.tree(), self.repo.head()))
+
     def test_an_added_or_deleted_path_reaches_an_added_check_across_an_ancestor(self):
         self.repo.commit({'drafts/a.md': '# A, changed\n'})
         self.gate_run()
@@ -1335,10 +1353,9 @@ class ResearchTestDependencyTests(unittest.TestCase):
     def test_bare_and_qualified_fixture_imports_are_transitive(self):
         checks = self.checks(test_a='from tools.research.tests import fixture as local\n',
                              test_b='import fixture\n', test_c='import json\n',
-                             fixture='from tools.research.tests.shared import value\n', shared='value = 1\n')
-        for name in ('fixture', 'shared'):
-            with self.subTest(name=name):
-                self.assertEqual(self.affected(checks, f'{gate.TEST_DIR}/{name}.py'), {'test:test_a', 'test:test_b'})
+                             fixture='from tools.research.tests.test_shared import value\n', test_shared='value = 1\n')
+        self.assertEqual(self.affected(checks, f'{gate.TEST_DIR}/test_shared.py'),
+                         {'test:test_a', 'test:test_b', 'test:test_shared'})
 
     def test_unknown_syntax_or_dynamic_import_watches_the_test_tree(self):
         for body in ('from tools.research.tests import missing\n', 'import unknown_helper\n',
@@ -1348,10 +1365,14 @@ class ResearchTestDependencyTests(unittest.TestCase):
                 checks = self.checks(test_a='import fixture\n', test_b='import unittest\n', fixture=body)
                 self.assertEqual(self.affected(checks, f'{gate.TEST_DIR}/test_b.py'), {'test:test_a', 'test:test_b'})
 
-    def test_deleted_stdlib_shadow_and_added_discovery_package_are_inputs(self):
-        checks = self.checks(test_a='import json\n', test_b='import unittest\n')
-        self.assertEqual(self.affected(checks, f'{gate.TEST_DIR}/json.py', 'D'), {'test:test_a'})
-        self.assertEqual(self.affected(checks, f'{gate.TEST_DIR}/suite/__init__.py', 'A'), {'test:test_a', 'test:test_b'})
+    def test_all_suites_watch_shared_python_fixtures_including_stdlib_shadows(self):
+        checks = tuple(check for check in gate.CHECKS if check.name.startswith('test:'))
+        self.assertIn('test:test_lean_catalogue_links', {check.name for check in checks})
+        for name in ('json.py', 'suite/__init__.py', 'suite/test_nested.py'):
+            for status in ('A', 'M', 'D'):
+                with self.subTest(name=name, status=status):
+                    self.assertEqual(self.affected(checks, f'{gate.TEST_DIR}/{name}', status),
+                                     {check.name for check in checks})
 
     def test_reader_assertions_keep_their_suites_without_reaching_unrelated_lean_runs(self):
         checks = gate.CHECKS
