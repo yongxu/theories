@@ -29,7 +29,9 @@ module states both on `Pace.paced`, with no premise beyond the hypotheses each s
   (`Accrues`), from a locked configuration the loss at step `t` is at least `t` above where it
   started, so it passes every bound, while the course stays locked and neither the share nor the
   rule is ever below where it started (`lock_outlives_loss`). A measure the loss refutes is kept,
-  because nothing in the loop reads the refutation.
+  because nothing in the loop reads the refutation. The same holds where the loss grows only at
+  steps whose rule favours (`lock_outlives_loss_while`, through `beyond_carried`), as for a loss
+  back to zero under any other rule (`Beyond.closedFavoured_locked`).
 * **A reading that reads the loss leaves.** Where the rule read favours at no configuration whose
   loss is at least `N`, and the loss accrues, at the step after every reading step at which the loss
   has passed `N` the rule in force does not favour, so the course is not locked there, whatever the
@@ -87,7 +89,9 @@ module states both on `Pace.paced`, with no premise beyond the hypotheses each s
   one and `lo` once they read the loss; read from the start, the others still the more numerous,
   the course is locked the other way from step 2 and the carriers' share falls from step 2 to step
   3 (`Thinned.inTime_turned`); the same readers reading the same loss from step 3, the carriers by
-  then the more numerous, the course is locked for good from step 4 (`Thinned.late_kept`).
+  then the more numerous, the course is locked for good from step 4 (`Thinned.late_kept`). Where
+  the loss stays past its bound only under a favouring rule (`Thinned.read_late_kept_while`), the
+  same holds for a loss back to zero under any other rule (`Thinned.lateFavoured_kept`).
 
 A reader formed within the run is a reading of the run: nothing here supposes that what reads
 stands outside what it reads, and what the loop can tell apart is settled by the one law of
@@ -262,6 +266,51 @@ theorem join_course (fA : A → R → A) (fB : A × B → R → B) (hA : A → R
               q.2) (paced_succ (c.1.1, c.2) t).symm
         (turn_join fA fB hA (reads t) _ _ now.1 now.2))
 
+/-- **One joined turn keeps a region of the share's loop and carries a condition beyond it.** Where
+a region `Q` of shares and rules is kept by the share's own turn (`closed`), every rule in it
+satisfies `dir` (`directs`), the joined reading agrees with the share's own reading wherever `I t`
+holds of what lies beyond (`agree`), and each step under a rule satisfying `dir` takes `I t` to
+`I (t + 1)` (`carried`): one joined turn from a configuration whose share and rule are in `Q` and
+with `I t` beyond the share gives one whose share and rule are in `Q`, with `I (t + 1)` beyond. -/
+theorem turn_beyond {fA : A → R → A} {fB : A × B → R → B} {h : A × B → R → R} {hA : A → R → R}
+    {Q : A × R → Prop} {dir : R → Prop} {I : Nat → B → Prop}
+    (closed : ∀ (b : Bool) (p : A × R), Q p → Q (turn fA hA b p))
+    (directs : ∀ p : A × R, Q p → dir p.2)
+    (agree : ∀ (t : Nat) (p : A × B) (g : R), I t p.2 → h p g = hA p.1 g)
+    (carried : ∀ (t : Nat) (p : A × B) (g : R), dir g → I t p.2 → I (t + 1) (fB p g)) :
+    ∀ (b : Bool) (t : Nat) (p : (A × B) × R), Q (p.1.1, p.2) → I t p.1.2 →
+      Q ((turn (join fA fB) h b p).1.1, (turn (join fA fB) h b p).2) ∧
+        I (t + 1) (turn (join fA fB) h b p).1.2
+  | true, t, ((a, b), g), q, i =>
+    ⟨Eq.subst (motive := fun g' => Q (fA a g, g')) (agree t (a, b) g i).symm (closed true (a, g) q),
+     carried t (a, b) g (directs (a, g) q) i⟩
+  | false, t, ((a, b), g), q, i => ⟨closed false (a, g) q, carried t (a, b) g (directs (a, g) q) i⟩
+
+/-- **On the joined course, a region the share's own turn keeps holds from where it holds on, and
+carries a condition beyond the share.** Under the four premises of `turn_beyond`: from a step `r`
+at which the share and the rule are in `Q` and `I r` holds of what lies beyond, at every later step
+`r + k` the share and the rule are in `Q` and `I (r + k)` holds of what lies beyond. The closure
+law of the two-level step (`Pace.stays`), with the step count as the index of `I`. -/
+theorem beyond_carried {fA : A → R → A} {fB : A × B → R → B} {h : A × B → R → R} {hA : A → R → R}
+    {reads : Nat → Bool} {Q : A × R → Prop} {dir : R → Prop} {I : Nat → B → Prop}
+    (closed : ∀ (b : Bool) (p : A × R), Q p → Q (turn fA hA b p))
+    (directs : ∀ p : A × R, Q p → dir p.2)
+    (agree : ∀ (t : Nat) (p : A × B) (g : R), I t p.2 → h p g = hA p.1 g)
+    (carried : ∀ (t : Nat) (p : A × B) (g : R), dir g → I t p.2 → I (t + 1) (fB p g))
+    (c : (A × B) × R) {r : Nat}
+    (held : Q ((paced (join fA fB) h reads c r).1.1, (paced (join fA fB) h reads c r).2))
+    (start : I r (paced (join fA fB) h reads c r).1.2) (k : Nat) :
+    Q ((paced (join fA fB) h reads c (r + k)).1.1, (paced (join fA fB) h reads c (r + k)).2) ∧
+      I (r + k) (paced (join fA fB) h reads c (r + k)).1.2 :=
+  Eq.subst (motive := fun p : (A × B) × R × Nat => Q (p.1.1, p.2.1) ∧ I p.2.2 p.1.2)
+    (paced_run c (r + k))
+    (Pace.stays (f := join fA fB) (h := h) (reads := reads)
+      (I := fun p : (A × B) × R × Nat => Q (p.1.1, p.2.1) ∧ I p.2.2 p.1.2)
+      (fun p now => turn_beyond closed directs agree carried (reads p.2.2) p.2.2 (p.1, p.2.1) now.1 now.2)
+      c (t := r)
+      (Eq.subst (motive := fun p : (A × B) × R × Nat => Q (p.1.1, p.2.1) ∧ I p.2.2 p.1.2)
+        (paced_run c r).symm ⟨held, start⟩) k)
+
 end Beyond
 
 /-! ## A locked loop outlives its loss -/
@@ -301,6 +350,37 @@ theorem turned_by_loss {fA : A → R → A} {fB : A × Nat → R → Nat} {h : A
   Eq.subst (motive := fun p : (A × Nat) × R => ¬ favours p.2) at_next.symm
     (turns _ _ (Nat.le_trans past (loss_grows accrues ((a, b), g) r)))
 
+/-- **A locked loop outlives a loss that grows under every favouring rule.** The share's law locked
+at the start, what lies beyond growing by at least one at each step whose rule favours
+(`accrues`) and read by neither the selection nor the reading: at every step the loss is at least
+`t` above where it started, the course is locked, and neither the share nor the rule is below where
+it started. The lock's stay is what makes the loss grow: the region of locked configurations at or
+above the start is kept by the share's own turn (`turn_locked_above`), its rules favour, and under
+a favouring rule the loss grows (`beyond_carried`). -/
+theorem lock_outlives_loss_while {P : Ideals.Preorder A} {M : Ideals.Preorder R} {favours : R → Prop}
+    {fA : A → R → A} {fB : A × Nat → R → Nat} {hA : A → R → R} {reads : Nat → Bool}
+    (raises : Raises P favours fA) (monotone : ReadsShare P M hA)
+    (upper : ∀ {g g'}, M.le g g' → favours g → favours g')
+    (accrues : ∀ p g, favours g → p.2 + 1 ≤ fB p g)
+    {a : A} {b : Nat} {g : R} (locked : Locked M favours hA (a, g)) (t : Nat) :
+    b + t ≤ (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.2 ∧
+      Locked M favours hA ((paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1,
+        (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2) ∧
+      P.le a (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1 ∧
+      M.le g (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2 :=
+  have carried := beyond_carried (fA := fA) (fB := fB) (h := joinRead hA) (hA := hA) (reads := reads)
+    (Q := fun q => Locked M favours hA q ∧ P.le a q.1 ∧ M.le g q.2) (dir := favours)
+    (I := fun n x => b + n ≤ x) (turn_locked_above raises monotone upper) (fun _ q => q.1.1)
+    (fun _ _ _ _ => rfl) (fun _ p g' fav i => Nat.le_trans (Nat.succ_le_succ i) (accrues p g' fav))
+    ((a, b), g) (r := 0) ⟨locked, P.refl a, M.refl g⟩ (Nat.le_refl b) t
+  have now := Eq.subst (motive := fun n =>
+      (Locked M favours hA ((paced (join fA fB) (joinRead hA) reads ((a, b), g) n).1.1,
+          (paced (join fA fB) (joinRead hA) reads ((a, b), g) n).2) ∧
+        P.le a (paced (join fA fB) (joinRead hA) reads ((a, b), g) n).1.1 ∧
+        M.le g (paced (join fA fB) (joinRead hA) reads ((a, b), g) n).2) ∧
+      b + n ≤ (paced (join fA fB) (joinRead hA) reads ((a, b), g) n).1.2) (Nat.zero_add t) carried
+  ⟨now.2, now.1.1, now.1.2.1, now.1.2.2⟩
+
 /-- **A locked loop outlives its loss.** The share's law locked at the start, what lies beyond
 growing by at least one a step and read by neither the selection nor the reading: at every step the
 loss is at least `t` above where it started, the course is locked, and neither the share nor the
@@ -315,20 +395,7 @@ theorem lock_outlives_loss {P : Ideals.Preorder A} {M : Ideals.Preorder R} {favo
         (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2) ∧
       P.le a (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1 ∧
       M.le g (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2 :=
-  have joined := join_course fA fB hA reads ((a, b), g) t
-  have pair : ((paced (join fA fB) (joinRead hA) reads ((a, b), g) t).1.1,
-      (paced (join fA fB) (joinRead hA) reads ((a, b), g) t).2) = paced fA hA reads (a, g) t :=
-    congr (congrArg Prod.mk joined.1) joined.2
-  have stays : Locked M favours hA (paced fA hA reads (a, g) t) :=
-    Eq.subst (motive := fun n => Locked M favours hA (paced fA hA reads (a, g) n)) (Nat.zero_add t)
-      (locked_stays (reads := reads) (c := (a, g)) (t := 0) raises monotone upper locked t)
-  have below := locked_not_below (reads := reads) (c := (a, g)) (t := 0) raises monotone upper locked t
-  have below' : P.le a (paced fA hA reads (a, g) t).1 ∧ M.le g (paced fA hA reads (a, g) t).2 :=
-    Eq.subst (motive := fun n => P.le a (paced fA hA reads (a, g) n).1 ∧
-      M.le g (paced fA hA reads (a, g) n).2) (Nat.zero_add t) below
-  ⟨loss_grows accrues ((a, b), g) t, pair.symm ▸ stays,
-    Eq.subst (motive := fun x : A => P.le a x) joined.1.symm below'.1,
-    Eq.subst (motive := fun x : R => M.le g x) joined.2.symm below'.2⟩
+  lock_outlives_loss_while raises monotone upper (fun p g _ => accrues p g) locked t
 
 end Outlives
 
@@ -392,6 +459,38 @@ loss zero and the other one, the rules read at the first step differ. -/
 theorem open_reads : ¬ Unread (join select lossStep) lossRead :=
   reads_beyond_of_apart (reads := fun _ => true) (c := ((twoToOne, 0), hi)) (c' := ((twoToOne, 1), hi))
     rfl rfl (t := 1) (fun same => hi_not_le_lo (Eq.subst (motive := fun g => order.le hi g) same.2 (order.refl hi)))
+
+/-! ### Witness: a loss that grows only under a favouring rule -/
+
+/-- **A loss that grows only under a favouring rule**: one more under a rule that favours the
+carriers, back to zero under any other. -/
+def favouredLoss (p : CarrierCounts × Nat) (g : CarrierCounts) : Nat :=
+  if g.other ≤ g.carrier then p.2 + 1 else 0
+
+theorem favouredLoss_grows : ∀ (p : CarrierCounts × Nat) (g : CarrierCounts), favours g →
+    p.2 + 1 ≤ favouredLoss p g :=
+  fun _ g fav => Nat.le_of_eq (if_pos (show g.other ≤ g.carrier from fav)).symm
+
+/-- The loss does not grow at every step: under `lo` it is back to zero. -/
+theorem favouredLoss_not_accrues : ¬ Accrues favouredLoss :=
+  fun accrues => absurd (accrues (twoToOne, 0) lo) (by decide)
+
+/-- The course read from the share alone, the loss growing only under a favouring rule. -/
+def closedFavoured (t : Nat) : (CarrierCounts × Nat) × CarrierCounts :=
+  paced (join select favouredLoss) (joinRead closedRead) (fun _ => true) ((twoToOne, 0), hi) t
+
+/-- **Read from the share alone, a loss that grows only under a favouring rule grows at every
+step**: the loss does not grow at every step whatever the rule (`favouredLoss_not_accrues`), so
+`lock_outlives_loss` does not apply; `lock_outlives_loss_while` does, and the lock's stay is what
+makes the loss grow. -/
+theorem closedFavoured_locked (t : Nat) :
+    t ≤ (closedFavoured t).1.2 ∧ Locked order favours closedRead ((closedFavoured t).1.1, (closedFavoured t).2) ∧
+      order.le twoToOne (closedFavoured t).1.1 :=
+  have outlives := lock_outlives_loss_while (fB := favouredLoss) (reads := fun _ => true) (b := 0) raises
+    (fun _ _ _ _ _ => order.refl hi) upper favouredLoss_grows
+    (show Locked order favours closedRead (twoToOne, hi) from ⟨show 1 ≤ 4 by decide, order.refl hi⟩) t
+  ⟨Eq.subst (motive := fun n => n ≤ (closedFavoured t).1.2) (Nat.zero_add t) outlives.1, outlives.2.1,
+    outlives.2.2.1⟩
 
 end Beyond
 
@@ -823,6 +922,51 @@ theorem past_course (accrues : Accrues fB) {c : (CarrierCounts × Nat) × Carrie
   congr (congrArg Prod.mk ((congrArg (fun q => q.1.1) whole).trans joined.1))
     ((congrArg (fun q => q.2) whole).trans joined.2)
 
+/-- **Read late, the loss stays past its bound and the lock stays in place, where the loss is kept
+past its bound under every favouring rule.** At a reading step `r` at which the loss has reached its
+bound, the others' late reading not above the carriers' (`readers`), the rule in force and the late
+pool at the share there both favouring the carriers, and the loss, once at least `N`, staying at
+least `N` across each step whose rule favours the carriers (`holds`; no growth at other steps is
+assumed): at every step from `r + 1` the loss is at least `N`, the course is locked under the late
+pool, and neither its share nor its rule is ever below where they were at `r + 1`. Past the bound
+the reading is the late pool read from the share alone (`lossPool_past`), and under a favouring
+rule the loss stays past it: the two couplings of `beyond_carried`. -/
+theorem read_late_kept_while (holds : ∀ (p : CarrierCounts × Nat) (g : CarrierCounts), favours g → N ≤ p.2 → N ≤ fB p g)
+    (readers : order.le w u) {c : (CarrierCounts × Nat) × CarrierCounts} {r : Nat} (at_r : reads r = true)
+    (past : N ≤ (course fB u v w N reads c r).1.2) (fav : favours (course fB u v w N reads c r).2)
+    (pfav : favours (pool u w (course fB u v w N reads c r).1.1)) (k : Nat) :
+    N ≤ (course fB u v w N reads c (r + (1 + k))).1.2 ∧
+      Locked order favours (poolRead u w)
+        ((course fB u v w N reads c (r + (1 + k))).1.1, (course fB u v w N reads c (r + (1 + k))).2) ∧
+      order.le (course fB u v w N reads c (r + 1)).1.1 (course fB u v w N reads c (r + (1 + k))).1.1 ∧
+      order.le (course fB u v w N reads c (r + 1)).2 (course fB u v w N reads c (r + (1 + k))).2 :=
+  have first : N ≤ (course fB u v w N reads c (r + 1)).1.2 ∧
+      Locked order favours (poolRead u w)
+        ((course fB u v w N reads c (r + 1)).1.1, (course fB u v w N reads c (r + 1)).2) :=
+    Eq.subst (motive := fun q : (CarrierCounts × Nat) × CarrierCounts =>
+        N ≤ q.1.2 ∧ Locked order favours (poolRead u w) (q.1.1, q.2))
+      ((paced_succ c r).trans (congrArg (fun b => turn (join select fB) (lossPool u v w N) b
+        (course fB u v w N reads c r)) at_r)).symm
+      ⟨holds (course fB u v w N reads c r).1 (course fB u v w N reads c r).2 fav past,
+       Eq.subst (motive := fun G => Locked order favours (poolRead u w)
+           (select (course fB u v w N reads c r).1.1 (course fB u v w N reads c r).2, G))
+         (lossPool_past (course fB u v w N reads c r).1 (course fB u v w N reads c r).2 past).symm
+         ⟨pfav, pool_mono readers (raises _ _ fav)⟩⟩
+  have carried := beyond_carried (fA := select) (fB := fB) (h := lossPool u v w N) (hA := poolRead u w)
+    (reads := reads)
+    (Q := fun q => Locked order favours (poolRead u w) q ∧
+      order.le (course fB u v w N reads c (r + 1)).1.1 q.1 ∧ order.le (course fB u v w N reads c (r + 1)).2 q.2)
+    (dir := favours) (I := fun _ x => N ≤ x)
+    (turn_locked_above raises (pool_reads readers) upper) (fun _ q => q.1.1)
+    (fun _ p g i => lossPool_past p g i) (fun _ p g f i => holds p g f i)
+    c (r := r + 1) ⟨first.2, order.refl _, order.refl _⟩ first.1 k
+  have now := Eq.subst (motive := fun n =>
+      (Locked order favours (poolRead u w) ((course fB u v w N reads c n).1.1, (course fB u v w N reads c n).2) ∧
+        order.le (course fB u v w N reads c (r + 1)).1.1 (course fB u v w N reads c n).1.1 ∧
+        order.le (course fB u v w N reads c (r + 1)).2 (course fB u v w N reads c n).2) ∧
+      N ≤ (course fB u v w N reads c n).1.2) (Nat.add_assoc r 1 k) carried
+  ⟨now.2, now.1.1, now.1.2.1, now.1.2.2⟩
+
 /-- **Read late, the loss leaves the lock in place for good.** At a reading step `r` at which the loss
 has reached its bound, the others' late reading not above the carriers' (`readers`), the rule in
 force and the late pool at the share there both favouring the carriers: the course is locked under
@@ -837,20 +981,9 @@ theorem read_late_kept (accrues : Accrues fB) (readers : order.le w u)
         ((course fB u v w N reads c (r + (1 + k))).1.1, (course fB u v w N reads c (r + (1 + k))).2) ∧
       order.le (course fB u v w N reads c (r + 1)).1.1 (course fB u v w N reads c (r + (1 + k))).1.1 ∧
       order.le (course fB u v w N reads c (r + 1)).2 (course fB u v w N reads c (r + (1 + k))).2 :=
-  have here := past_course (u := u) (v := v) (w := w) (reads := reads) accrues past
-  have z := here 0
-  have kept := agreeing_stays (c := ((course fB u v w N reads c r).1.1, (course fB u v w N reads c r).2))
-    (reads := fun j => reads (r + j)) raises (pool_reads readers) upper (r := 0) at_r
-    (Eq.subst (motive := fun q : CarrierCounts × CarrierCounts => favours q.2) z fav)
-    (Eq.subst (motive := fun q : CarrierCounts × CarrierCounts => favours (pool u w q.1)) z pfav) k
-  have hk := here (1 + k)
-  have h1 := here 1
-  ⟨loss_grows accrues c (r + (1 + k)),
-    Eq.subst (motive := Locked order favours (poolRead u w)) hk.symm kept.1,
-    Eq.subst (motive := fun a => order.le a _) (congrArg Prod.fst h1).symm
-      (Eq.subst (motive := fun b => order.le _ b) (congrArg Prod.fst hk).symm kept.2.1),
-    Eq.subst (motive := fun a => order.le a _) (congrArg Prod.snd h1).symm
-      (Eq.subst (motive := fun b => order.le _ b) (congrArg Prod.snd hk).symm kept.2.2)⟩
+  have kept := read_late_kept_while (fun p g _ i => Nat.le_trans i (Nat.le_trans (Nat.le_succ _) (accrues p g)))
+    readers at_r past fav pfav k
+  ⟨loss_grows accrues c (r + (1 + k)), kept.2.1, kept.2.2.1, kept.2.2.2⟩
 
 /-- **Read in time, the loss turns the course for good.** At a reading step `r` at which the loss has
 reached its bound, the others' late reading not above the carriers' (`readers`), the rule in force
@@ -988,6 +1121,40 @@ zero and the other three, the rules read at step 1 differ. -/
 theorem late_reads_loss : ¬ Unread (join select Beyond.lossStep) (lossPool hi Second.oneToOne lo 3) :=
   reads_beyond_of_apart (reads := fun _ => true) (c := ((fewCarriers, 0), hi)) (c' := ((fewCarriers, 3), hi))
     rfl rfl (t := 1) (fun same => absurd (congrArg CarrierCounts.other same.2) (by decide))
+
+/-- The same readers reading, once it has reached three, a loss that grows only under a favouring
+rule and is back to zero under any other (`Beyond.favouredLoss`). -/
+def lateFavoured (t : Nat) : (CarrierCounts × Nat) × CarrierCounts :=
+  course Beyond.favouredLoss hi Second.oneToOne lo 3 (fun _ => true) ((fewCarriers, 0), hi) t
+
+/-- Under `lo` a loss of three is back to zero: past its bound, the loss stays past it only under a
+favouring rule. -/
+theorem favouredLoss_falls : ¬ ∀ (p : CarrierCounts × Nat) (g : CarrierCounts), 3 ≤ p.2 →
+    3 ≤ Beyond.favouredLoss p g :=
+  fun stays => absurd (stays (fewCarriers, 3) lo (Nat.le_refl 3)) (by decide)
+
+/-- At step 3 the loss is three, and the rule in force, `(264, 120)`, and the late pool there,
+`(5472, 4608)`, favour the carriers: the rules at steps 0 to 2 favour them, so the loss grew at
+each step, as in `late`. -/
+theorem lateFavoured_majority :
+    3 ≤ (lateFavoured 3).1.2 ∧ favours (lateFavoured 3).2 ∧ favours (pool hi lo (lateFavoured 3).1.1) :=
+  ⟨show 3 ≤ 3 by decide, show 120 ≤ 264 by decide, show 4608 ≤ 5472 by decide⟩
+
+/-- **Read late, a loss kept past its bound only under a favouring rule leaves the lock in place for
+good**: at every step from step 4 the loss is at least three, the course is locked under the late
+pool, and neither the carriers' share nor the rule is ever below where they were at step 4. The
+loss does not grow at every step (`Beyond.favouredLoss_not_accrues`) and past its bound does not
+stay past it under every rule (`favouredLoss_falls`), so `read_late_kept` does not apply;
+`read_late_kept_while` does, its direction premise used at every step. -/
+theorem lateFavoured_kept (k : Nat) :
+    3 ≤ (lateFavoured (3 + (1 + k))).1.2 ∧
+      Locked order favours (poolRead hi lo) ((lateFavoured (3 + (1 + k))).1.1, (lateFavoured (3 + (1 + k))).2) ∧
+      order.le (lateFavoured 4).1.1 (lateFavoured (3 + (1 + k))).1.1 ∧
+      order.le (lateFavoured 4).2 (lateFavoured (3 + (1 + k))).2 :=
+  read_late_kept_while (fB := Beyond.favouredLoss) (u := hi) (v := Second.oneToOne) (w := lo)
+    (N := 3) (reads := fun _ => true) (c := ((fewCarriers, 0), hi)) (r := 3)
+    (fun p g fav i => Nat.le_trans i (Nat.le_trans (Nat.le_succ _) (Beyond.favouredLoss_grows p g fav)))
+    lo_le_hi rfl lateFavoured_majority.1 lateFavoured_majority.2.1 lateFavoured_majority.2.2 k
 
 end Thinned
 
