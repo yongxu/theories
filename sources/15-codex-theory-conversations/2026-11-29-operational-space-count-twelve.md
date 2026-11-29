@@ -32,6 +32,18 @@ During the review, about a second Claude session then starting Lean work from th
 
 > Yes, update to 12
 
+17:28. Asked whether to start a second part of the row (two widened kernel laws, control under observation, and composed expected dissipation):
+
+> Yes, start it
+
+18:24. Asked whether to start a design lane for fixed points below the grammar and a bridge on the Mathlib side:
+
+> Start both now
+
+18:49. On which model does the implementation:
+
+> Fable token is low. You should spawn Opus for actual implementation, and you just make sure direction is right.
+
 ## What this authorizes, as this session reads it
 
 One number in the `Core Kernel II` line of `AGENTS.md`, changed to 12 when the branch `claude/round-a-joins-20261129` lands, with a dated sentence in that page's footer. The direction, the aim and the rules are unchanged. The two files are joins between parts of Core Kernel II and are named so in the package's root file; they are not new parts.
@@ -40,4 +52,4 @@ One number in the `Core Kernel II` line of `AGENTS.md`, changed to 12 when the b
 
 Nothing here says the round's results are accepted, that the branch is ready, or that the fronts' other counted figures may be changed without the coordinator. The word "auto" in the second message is as transcribed; this session took it to mean the other session.
 
-The other session's filing of the same day is `2026-11-29-names-at-what-is-proved.md`, on its own branch until that branch lands; it is named here without a link for that reason.
+The other session's filing of the same day is [`2026-11-29-names-at-what-is-proved.md`](2026-11-29-names-at-what-is-proved.md).
