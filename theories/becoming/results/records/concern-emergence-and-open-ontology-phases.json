@@ -357,13 +357,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
       "role": "statement",
       "declarations": [],
-      "sha256": "c9072321fe4cca7c43776e5379edaced2d931c6e132fc85107b900e6ce8b9d29"
+      "sha256": "e9f3323655a81a39da66f2be3353694f618c67dd214d46264652d7241045114f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md",
       "role": "review",
       "declarations": [],
-      "sha256": "4ebd71f596a93d5b3bb9c0ba6a9d51f4c46fbaee314a3342b57f5731dfb2e8e2"
+      "sha256": "f169cd21c1af873a521acf8a5905de0d250f93a38bb5709d2785f005f813dc0f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence.lean",

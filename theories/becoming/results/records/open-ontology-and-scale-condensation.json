@@ -271,7 +271,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/PAPER-ATTACK.md",
       "role": "review",
       "declarations": [],
-      "sha256": "f2b3dcbef4811b10b98ee432450c66a93ddc95c43fa334e151c9c8e81976d497"
+      "sha256": "09865f40768b69e98d48457073c9b8c8231bf406a68d7c8a8e46599d3adb96ee"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology.lean",

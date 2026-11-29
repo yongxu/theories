@@ -248,12 +248,12 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/ONE-PAGE-GENERATIVE-CORE.md",
       "role": "review",
-      "sha256": "86f1375e4b5ba0b328a5652b03e6c6bbbf6a769641cb24a9a98da8f1cd9c93c0"
+      "sha256": "337054b9f56581020ad33b5ed4e742da8546d0c1f7c0ea3f906d132e52b6fd8a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/PAPER-ATTACK.md",
       "role": "review",
-      "sha256": "242f1eb3d18983123806af4ac06e9e54781fe995b4c22a026755389866ae7a79"
+      "sha256": "02119a040d88b3e0f7ab2a2bbc17b75b33d4dac0cb66688a23bf64bff75f67b0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
