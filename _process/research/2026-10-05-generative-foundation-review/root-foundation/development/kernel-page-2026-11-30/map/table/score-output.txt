@@ -1,0 +1,76 @@
+reader1: 778 of 778 cards placed; unreadable lines 0 []
+reader2: 778 of 778 cards placed; unreadable lines 0 []
+
+== per reader, weighted by core member laws (and by kinds) ==
+reader1: core laws 4183; in a named row 1993 = 47.6% (kinds 49.9%); of those in a putting-together column 1003 = 50.3% (kinds 50.8%); in run 36.3%; row other 43.7%; nolaw 8.7%
+reader2: core laws 4183; in a named row 2364 = 56.5% (kinds 57.7%); of those in a putting-together column 1278 = 54.1% (kinds 53.9%); in run 34.1%; row other 36.9%; nolaw 6.6%
+
+== agreement over 778 kinds == same row 75.3%; same column 78.5% (counting a named second column: 81.1%); same cell 61.1%
+chance-corrected agreement (kappa): rows 0.70, columns 0.72
+
+== both readers == core laws 4183; same named row 1625 = 38.8%; of those, same putting-together column 658 = 40.5%; both in some putting-together column 723 = 44.5%
+
+== cells where both agree (core laws) ==
+row           one    run  clock  parts  scale   open   rule   total
+reach           4     37      .      .      .      .      .      41
+kept            5     48      4      9      7      .     20      93
+balance        37     55      6     15      9     30      .     152
+descent         .     73      .      .     21     49      5     148
+drawdown        8    116      .     32      .      .      .     156
+judge          33     34     10      5    168      3      8     261
+alike           .      5      5    156      .      .      9     175
+lock            .      .      .      .      .      .     47      47
+firewall       17      .      .      .      .      .      .      17
+diagonal       19      .      .      .      .      .      .      19
+count          66    122      .      .      .      4      .     192
+late            .     18      7      1      .      .     28      54
+other         450    328     43    219     41      .     15    1096
+nolaw         185     18      .      2      1      .      2     208
+total         824    854     75    439    247     86    134
+
+== row totals per reader (core laws) ==
+reach         125    166
+kept          115    137
+balance       222    265
+descent       189    209
+drawdown      256    251
+judge         381    600
+alike         271    298
+lock           55     72
+firewall       20     19
+diagonal       19     19
+count         243    232
+late           97     96
+other        1827   1544
+nolaw         363    275
+== column totals per reader (core laws) ==
+one          1132   1169
+run          1354   1207
+clock         133    183
+parts         808    804
+scale         319    417
+open          187    139
+rule          250    264
+
+== most frequent row confusions (reader1 -> reader2, kinds) ==
+[(('other', 'judge'), 37), (('other', 'reach'), 17), (('nolaw', 'other'), 12), (('other', 'alike'), 9), (('reach', 'other'), 9), (('judge', 'other'), 8), (('other', 'balance'), 6), (('nolaw', 'judge'), 5), (('other', 'nolaw'), 5), (('drawdown', 'other'), 4), (('other', 'drawdown'), 4), (('count', 'other'), 4), (('count', 'judge'), 3), (('descent', 'drawdown'), 3)]
+== most frequent column confusions ==
+[(('run', 'one'), 29), (('one', 'scale'), 21), (('one', 'parts'), 13), (('rule', 'run'), 10), (('run', 'parts'), 8), (('parts', 'one'), 8), (('parts', 'run'), 8), (('run', 'rule'), 7), (('parts', 'open'), 7), (('scale', 'one'), 6)]
+
+== verdicts where both agree on the cell, named rows (core laws) ==
+reach      {'base': 6, 'holds': 30, 'iff': 12, 'needs': 2}
+kept       {'base': 7, 'holds': 56, 'iff': 45}
+balance    {'holds': 140, 'iff': 37, 'needs': 3}
+descent    {'holds': 123, 'iff': 5, 'needs': 35, 'fails': 3}
+drawdown   {'holds': 111, 'iff': 37, 'needs': 47, 'fails': 10}
+judge      {'holds': 34, 'iff': 180, 'needs': 18, 'fails': 86}
+alike      {'holds': 144, 'iff': 30, 'needs': 41, 'fails': 4}
+lock       {'holds': 27, 'iff': 12, 'needs': 8}
+firewall   {'base': 14, 'holds': 3}
+diagonal   {'base': 9, 'holds': 10}
+count      {'holds': 86, 'iff': 82, 'needs': 36}
+late       {'holds': 14, 'iff': 61, 'needs': 17}
+
+== other laws named (kinds, core laws) per reader, top 20 ==
+reader1 [('comparison of courses (retaining, widening)', 27, 189), ('bisimulation and coarsest quotient', 12, 85), ('constructive principle calibration', 12, 83), ('quantitative gap propagation bound', 9, 56), ('continuation condition characterization', 9, 56), ('causal growth stems and precedence', 9, 54), ('value of holding for a reading', 5, 49), ('horizon optima of draw', 4, 49), ('symmetry preserved along runs and scores', 5, 45), ('grounding of living significance', 6, 42), ('topology of finite-stretch verification', 5, 40), ('optima of rising orders draw beyond', 5, 40), ('premises invariant under re-timing', 6, 38), ('reordering by commuting exchanges (traces)', 5, 36), ('multilevel selection decomposition', 5, 35), ('bisimulation equals same tests', 4, 34), ('logical relations among world premises', 4, 30), ('contextual gluing obstruction', 4, 29), ('invariance under re-identification', 5, 29), ('identification in the limit bound', 3, 28)]
+reader2 [('ordering of outcomes', 33, 212), ('continuation condition and significance', 14, 102), ('optimal drawing keeps or breaks need', 10, 79), ('constructive strength (omniscience principles)', 11, 72), ('laws of the relational grammar', 10, 65), ('value of holding for a reading', 7, 65), ('causal order and presence', 10, 61), ('reordering of independent exchanges', 9, 51), ('symmetry equivariance of a law', 5, 45), ('relations among world premises', 6, 38), ('selection decomposition (price)', 7, 37), ('multilevel selection split', 5, 35), ('location of optima', 4, 34), ('reciprocity among givers', 4, 28), ('covering preorder of move outcomes', 4, 27), ('independence of fault witnesses', 3, 26), ('task composition (constructor theory)', 2, 26), ('return of a difference around loops', 4, 26), ('learning by elimination (mistake bound)', 2, 26), ('completeness of one-step laws', 3, 25)]
