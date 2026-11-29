@@ -241,6 +241,8 @@ TESTS = {
                        LEAN + '/**/*.lean', 'tools/publishing/build_site.py'),
     'test_moves': (),
     'test_navigation_pages': (RECORDS, DATA + 'law-families.json', DATA + 'shared-laws.json'),
+    # the periphery driver on a made-up manifest in a temporary folder; it runs no Lean and reads no live receipt
+    'test_periphery_driver': (LEAN + '/check_periphery.py',),
     # the tool's pure parts on made-up receipts and rows in temporary folders; it reads no live file
     'test_proof_uses': (),
     'test_registry': (RECORDS,),
@@ -405,6 +407,13 @@ CHECKS: tuple[Check, ...] = (
            '_process/research/2026-10-05-generative-foundation-review/root-foundation/development/one-unfolding-root/review-scripts/**',
            PACKET + '/check_dossiers.py'), derived='quoted_paths',
           note="quotations, Lean names and Lean blocks in the review packet's dossiers"),
+    # A refresh of a package receipt without its tamper suite rewrites `tampers_checked` to false, and records state
+    # tamper counts for those receipts. The check reads the manifest, the checkers (one that takes --with-tampers
+    # offers a suite) and their receipts; it runs no checker and no Lean.
+    Check('tampers', (*PY, LEAN + '/check_periphery.py', '--check-tampers'),
+          (LEAN + '/check_periphery.py', LEAN + '/periphery-manifest.json', LEAN + '/**/check_*.py', LEAN + '/**/*verification.json'),
+          note='every package checker that offers a tamper suite has a receipt saying the suite ran, so a refresh '
+               'that dropped the suite does not land unseen'),
 )
 CHECKS = CHECKS[:3] + test_checks() + CHECKS[3:]
 BY_NAME = {c.name: c for c in CHECKS}

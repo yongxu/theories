@@ -216,7 +216,23 @@ The gate already ran only what a change reaches and kept its passes (§3.1, §3.
 
 **What is not yet measured.** The whole gate on the real tree at four jobs: about 17 minutes of single-process work whose longest check takes under three, so about five minutes where the cores are free. Its first real run is this change's own landing, since a change to a research tool reaches every check.
 
-**What this leaves.** The package receipts and tamper suites are the largest part of a Lean train and still run one after another. Their order is a chain (a receipt refreshed after the receipts it reads), so running them side by side needs that chain written down first; and a tamper suite could wait for the phase's end only if no page then states a tamper count for a receipt that has not rerun it. Neither is changed here.
+### 3.9 Package receipts side by side, and tamper suites kept (QL, 30 November 2026)
+
+The package receipts and the four tamper suites were the largest part of TR-30N (§3.8): `check_periphery.py` ran one checker after another, without `--with-tampers`, so the four receipts that carried tamper evidence lost it and were run a second time by hand, one after another.
+
+**What the checkers already allow.** Every checker compiles through the core checker's step cache, which writes each step under a lock of its own and replaces files whole, and every Lean process takes one of the machine's Lean slots (`BECOMING_LEAN_SLOTS`), whichever checker starts it. A checker asks, for each module it inherits, for a passed receipt that binds the module's current bytes; any receipt that does so counts.
+
+**What changed, in `check_periphery.py`.**
+
+- **Checkers run side by side**: `--jobs`, three by default (`PERIPHERY_JOBS`); `--jobs 1` is the old run.
+- **A checker waits only for what it needs.** It waits for another selected checker where its last receipt reads a file of that package whose bytes have changed, since only that checker's new receipt may bind them. After a change to the core alone no checker waits. Where the ones left all wait for each other, the first in the manifest's order goes.
+- **A checker that fails is run once more after the others have ended.** OperationalSpace and GenerativeViability import each other's modules, so when both change the first to run fails for want of the other's receipt; this was a rerun by hand. The output keeps the first failure (`first_failures`, `failed_first_then_passed`). A single selected checker is not rerun.
+- **A tamper suite runs where the receipt being replaced says it ran** (`--tampers keep`, the default), in the same pass. `--tampers all` runs every suite a checker offers. `--tampers none` runs none and lists what it dropped; without it, a refresh that leaves `tampers_checked` false where it was true fails.
+- **`--check-tampers`** reads the receipts and fails where a checker offers a suite and its receipt does not say it ran. The gate runs it as the check `tampers`, reached by a change to a package receipt, a checker, the manifest or the driver.
+
+**Why the suites are not left for the phase's end.** Fifteen records name a tamper suite, most with its count (44/44, 24/24, 20/20, 14/14 and others), beside the receipt they are bound to. A receipt refreshed without its suite says `tampers_checked: false`, and a record re-pointed to it would then state a count the receipt does not carry. Leaving the suites for the phase's end needs the receipt to name the run its count comes from and the records to say so; that is a change to four checkers and to those records, not made here. Run side by side, the four suites take about as long as the longest of them, which was 1,112 s for ConcernEmergence at its last full run, against 28 minutes one after another on TR-30N plus the first pass without them.
+
+**What is checked.** The driver on a made-up manifest (`test_periphery_driver.py`, 14 tests: the order, a circle, the second pass, the three tamper settings, the audit), and three real checkers side by side on cached steps (FiniteProbKrylov, InterfaceBits, SurvivalDistinguishability: all passed, their receipts not kept). **Not run:** a real refresh after a Lean change, and the four tamper suites side by side; the times above are from receipts and logs, and the saving is an estimate until a train measures it.
 
 ## 4. Part 3: trains
 
