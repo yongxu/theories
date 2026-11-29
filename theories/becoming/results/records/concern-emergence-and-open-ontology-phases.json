@@ -2,14 +2,14 @@
   "schema_version": 2,
   "id": "concern-emergence-and-open-ontology-phases",
   "title": {
-    "en": "Endogenous concern-order emergence across open ontologies and L1–L3 phases"
+    "en": "Concern-preserving handoffs and persistence of a prestated wide-concern type (L1–L3)"
   },
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T01:40:17+00:00",
+  "reviewed_at_utc": "2026-11-29T08:00:08+00:00",
   "statement": {
-    "en": "Coordinated handoffs preserve entity floors under compatible wiring and affordable actions. W3 carries three harm blocks through a stochastic step and a quantum readout. Its affordable summaries decode the open-future queries on the quotient."
+    "en": "Handoffs between supplied concern stages keep each concerned entity concerned and its source floor met. In a two-type replicator a prestated wide-concern type gains share exactly when a supplied payoff inequality holds. W3 carries three harm blocks through a stochastic step and a quantum readout."
   },
   "laws": [
     {
@@ -182,7 +182,7 @@
   ],
   "not_required": [
     {
-      "en": "No single global entity set, pre-stated carrier universe, or fixed concern circle is fixed in advance across ConcernStage handoffs or OpenConcernChain composition."
+      "en": "No single global entity set or carrier universe is fixed in advance across ConcernStage handoffs or OpenConcernChain composition; each stage supplies its own entity carrier and concern circle."
     },
     {
       "en": "L1 harm-aware Moore refinement (harmBehavRefineEq) and 3-block MacroBlock quotients require no Quot.sound or Mathlib imports."
@@ -192,6 +192,18 @@
     }
   ],
   "does_not_show": [
+    {
+      "kind": "scope",
+      "en": "Does not derive membership in the concern circle from the dynamics: each ConcernStage supplies its circle as a field, and a handoff carries it forward through the pullback's concern_monotone field."
+    },
+    {
+      "kind": "scope",
+      "en": "Widening is by a supplied next stage that declares the new entity concerned (adjoined, tower and ladder stages); genuineConcernEmergenceLaw_inhabited is the prestated tower's step from level 1 to level 2."
+    },
+    {
+      "kind": "scope",
+      "en": "The L2 assortment and synergy results are replicator selection between two prestated types under supplied payoffs ((r + (1 - r) * q) * b versus c; the tipping point (c - b0) / s); they give no account of how a wide-concern type arises."
+    },
     {
       "kind": "scope",
       "en": "Does not certify physical sensor grounding: w1RelabelStage_admits_diagonal_proj_without_rule2_grounding shows an ungrounded diagonal sensor satisfies abstract ConcernHandoff; real matching stays fallible under Rule 2."
@@ -233,7 +245,7 @@
     }
   ],
   "correspondence": {
-    "en": "Formalizes how bounded adaptive systems with open entity/state carriers widen concern via anti-aliasing and conservative non-inflation ConcernPullback handoffs, preserve minority safety via harm-aware Moore scale condensation inside a unique viability cone, cross continuous assortment/synergy/discount phase thresholds with family-specific 1/8 leakage sharpness, and encounter non-commuting monitoring harm and entangled Bell irreducibility in L3 while honoring not_entails."
+    "en": "Formalizes how bounded adaptive systems with open entity/state carriers carry a supplied concern circle, and supplied widenings of it, through anti-aliasing and conservative non-inflation ConcernPullback handoffs, preserve minority safety via harm-aware Moore scale condensation inside a unique viability cone, cross continuous assortment/synergy/discount phase thresholds with family-specific 1/8 leakage sharpness, and encounter non-commuting monitoring harm and entangled Bell irreducibility in L3 while honoring not_entails."
   },
   "validation_scope": {
     "en": "The source-bound ConcernEmergence receipt 20261129T005550.390775Z covers 7 modules, 179 theorems and 390 declarations, including 72 L1 theorems with zero authored axioms. The optimized suite passed 6 module controls, 17 probe controls, 32 localized mutations and 36 proof-body joins. The separate held-out lab used 1,360 episodes on 240 tapes with 19 tests. The Rule 2 experiments cover their registered regimes."
@@ -583,6 +595,9 @@
     },
     {
       "en": "29 November 2026 (AI-written). Bound the W3 open-future quotient, coordinated network handoffs, measured and continuous interval bounds, and the explicit three-block minority-harm readout to the integrated package receipt. Added the proof source for network composition. Clarified that the meter margin certifies the true floor and the balance takes the inflow allocation as an input."
+    },
+    {
+      "en": "29 November 2026. Retitled from \"Endogenous concern-order emergence across open ontologies and L1–L3 phases\"; the statement changed to lead with what is proved: handoffs between supplied stages that preserve concern, and the replicator condition under which a prestated wide-concern type gains share. Three does_not_show items added: the concern circle is supplied per stage, widening is by a supplied stage that declares the new entity concerned, and the L2 assortment and synergy results are selection between two prestated types under supplied payoffs. The first not-required line and the correspondence now say that each stage supplies its circle. The record id, declarations, source hashes and proof bindings are unchanged."
     }
   ]
 }

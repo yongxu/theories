@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F07",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-29T07:46:49+00:00",
   "statement": {
-    "en": "Across L1 (zero axioms), L2 (stochastic capacity and FEP), and L3 (Type I subalgebras), duty-cycle care cones avoid burnout, enabling care splits from possessive capture on exit, plurality beats assimilation, and a symmetric gate absorbs bounded vulnerability."
+    "en": "In L1 (zero axioms), duty-cycle care cones avoid burnout, enabling care splits from possessive capture on exit, plurality beats assimilation, and a symmetric gate absorbs bounded vulnerability. An arithmetic capacity threshold and reused free-energy (L2) and Pauli (L3) facts stand beside them."
   },
   "laws": [
     {
@@ -56,7 +56,7 @@
       ]
     },
     {
-      "en": "L2/L3 bridges (Mathlib): expected-surplus viability holds iff pVuln <= sAct / (sAct + dVuln) without predation (l2_stochastic_care_field_capacity_iff); coarse assimilation hits the 1/8 defect wall (l2_assimilation_coarse_defect_vs_plural_refinement); non-commuting L3 probing disturbs coherent states vs. commuting care (l3_intrusive_definition_disturbs_other_vs_commuting_care, love_field_cross_layer_periodic_table).",
+      "en": "L2/L3 facts beside the L1 laws: real arithmetic, net expected surplus >= 0 iff pVuln <= sAct / (sAct + dVuln) at pPred = 0 (l2_stochastic_care_field_capacity_iff); reused ContinuousFEPBridge 1/8 coarse-defect wall (l2_assimilation_coarse_defect_vs_plural_refinement); reused Pauli probe disturbance vs commuting widening (l3_intrusive_definition_disturbs_other_vs_commuting_care, love_field_cross_layer_periodic_table).",
       "declarations": [
         "GenerativeViability.l2_stochastic_care_field_capacity_iff",
         "GenerativeViability.l2_assimilation_coarse_defect_vs_plural_refinement",
@@ -82,6 +82,10 @@
       "kind": "non-implication",
       "en": "Inhabiting every structural love-field law never entails Unrestricted concern, non-myopic weights, veto-free preference, or any risk attitude.",
       "witness": "GenerativeViability.loveField_evaluative_firewall"
+    },
+    {
+      "kind": "scope",
+      "en": "Does not lift an L1 love-field law to L2 or L3: the L2 capacity threshold is real arithmetic with no formal link to careFieldGate, and the free-energy and Pauli statements are existing facts restated under love-field names."
     },
     {
       "kind": "correspondence",
@@ -117,7 +121,7 @@
     "en": "Human read by Ren; pair careFieldGate with reserve-residual cadence verification to close the stealth vulnerability-spoofing wall, and test adaptive reserve buffering across correlated crisis shocks."
   },
   "correspondence": {
-    "en": "Formalizes the structural grammar of non-possessive love (Ren's Love Field source and Laozi 51: generating without possessing, acting without presiding, nurturing without dominating) across coupled adaptive viability, quotient fiber indistinguishability, open-interface boundary hiding, shared-code plurality, revocable self-effacing succession, symmetric vulnerability-absorbing collective gates, continuous capacity phase boundaries, and non-commutative quantum measurement disturbance while keeping love openly across not_entails."
+    "en": "Formalizes the structural grammar of non-possessive love (Ren's Love Field source and Laozi 51: generating without possessing, acting without presiding, nurturing without dominating) across coupled adaptive viability, quotient fiber indistinguishability, open-interface boundary hiding, shared-code plurality, revocable self-effacing succession, and symmetric vulnerability-absorbing collective gates at L1, read beside a continuous capacity threshold and non-commutative quantum measurement disturbance, while keeping love openly across not_entails."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveField.lean",
   "aliases": [
@@ -272,6 +276,9 @@
   "history": [
     {
       "en": "28 November 2026 (Love Field Frontier): added L1 zero-axiom GenerativeViability.LoveField (33 theorems / 66 declarations) and L2/L3 GenerativeViability.LoveFieldBridges (4 theorems) with 30/30 semantic tamper and hygiene tests (receipt generative-viability-checks/20261127T223853.126661Z) plus failure-first empirical lab experiments/love-field-lab/ (240 seeds 8001..8240, 8/8 -O tests). AI-written."
+    },
+    {
+      "en": "29 November 2026. The statement changed to carry the headline at L1, where the love-field laws are proved. The L2/L3 item is restated as facts placed beside the L1 laws: a real-number threshold with no formal link to careFieldGate, and reused ContinuousFEPBridge and DynamicSubalgebraBoundary facts. One does_not_show item added: no L1 love-field law is lifted to L2 or L3. The correspondence reads the L2/L3 facts beside the L1 grammar. Declarations, source hashes and proof bindings are unchanged."
     }
   ]
 }
