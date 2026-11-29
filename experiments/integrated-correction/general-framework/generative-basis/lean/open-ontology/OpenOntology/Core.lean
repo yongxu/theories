@@ -15,7 +15,7 @@ import ScaleIrreducibility.Core
 /-!
 # Open-Ontology Viability Core (`OpenOntology.Core`)
 
-AI-written (Deep-Water Track A `#23 OpenOntology`, 28 November 2026). Pure `0`-authored-axiom `L1`
+Deep-Water Track A `#23 OpenOntology`, 28 November 2026. Pure `0`-authored-axiom `L1`
 core compiled from Lean's prelude and frozen `Becoming.*`, `GenerativeViability.Core`, and
 `ScaleIrreducibility.Core` modules (`0` Mathlib, `0` authored axioms across every authored
 declaration — compiler-generated `*.injEq` helpers on `propext` are audited separately and unused

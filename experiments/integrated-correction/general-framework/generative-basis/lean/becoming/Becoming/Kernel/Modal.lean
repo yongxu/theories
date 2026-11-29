@@ -5,7 +5,7 @@ import GenerativeCore
 /-!
 # Core Kernel I — Modal Box, Indistinguishability Bus, Parameter Firewall, and `Gfp` (`Becoming.Kernel.Modal`)
 
-AI-written (Core Kernel I, 28 November 2026). Pure `0`-axiom, `Init`-only relational modal nucleus
+Core Kernel I, 28 November 2026. Pure `0`-axiom, `Init`-only relational modal nucleus
 depending only on `Becoming.Prelude`, `Becoming.GrammarLaws`, and `GenerativeCore` (`0` axioms,
 `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorry`, `0` warnings).
 
@@ -171,7 +171,7 @@ theorem widening_refines_separates {U : Type u} {AgreeCoarse AgreeWide : U → U
 
 /-! ### Exact reading through a summary: typed answers, on a part of the carrier
 
-AI-written (29 November 2026). The general form of the contextual-summary law
+29 November 2026. The general form of the contextual-summary law
 `exactSummary_iff_fibers` below, which is its case at Prop-valued answers on the whole carrier.
 A judge `judge : Q → W` sees a state only through its summary `q : S → Q`. Its output `w` reads
 an answer `a : V` where `reads w a`; `same` compares answers. The uses are `reads := Eq` or its

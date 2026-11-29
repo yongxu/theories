@@ -6,7 +6,7 @@ import Mathlib.Order.FixedPoints
 /-!
 # Mathlib's greatest fixed point is the kernel's (`ConstructiveSynthesis.GfpBridge`)
 
-AI-written (Round A, lane c2-gfp-bridge, 29 November 2026).
+Round A, lane c2-gfp-bridge, 29 November 2026.
 
 The kernel defines an axiom-free greatest fixed point of a predicate transformer,
 `Becoming.Kernel.Modal.Gfp F x := ∃ K, PostFixed F K ∧ K x`. The synthesis pillars use Mathlib's

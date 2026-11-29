@@ -1,5 +1,5 @@
 /-
-AI-written (Milestone M3, Frontier 5, 25 November 2026).
+Milestone M3, Frontier 5, 25 November 2026.
 `Becoming.DownstreamConcernAndMediatedReturn` — Promoted `L2` constructive 0-axiom `Init`-only core module (subsuming `TransferredConcernChain` Part 1 under Rule 4 / Board Rule 9) for
 `08-METHOD.md §12` Item 12 / Frontier 5 (`Endogenous Emergence & One-Way Downstream Concern`):
 

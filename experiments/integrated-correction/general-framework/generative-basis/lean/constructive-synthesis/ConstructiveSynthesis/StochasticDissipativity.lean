@@ -1,11 +1,12 @@
 import ConstructiveSynthesis.VilleSupermartingale
 import Becoming.Kernel.DissipativeOpen
+import OperationalSpace.RealScale
 
 /-!
 # Stochastic Dissipativity: Ville's Bound as Stochastic Sublevel Invariance
 (`ConstructiveSynthesis.StochasticDissipativity`)
 
-AI-written (Round A, lane A3, 29 November 2026).
+Round A, lane A3, 29 November 2026.
 
 The kernel's dissipativity law (`Becoming.Kernel.DissipativeOpen`) reads, in paired-additive form,
 `storage x' + supply ≤ storage x + draw`; under neutrality `draw ≤ supply` every storage sublevel
@@ -146,20 +147,13 @@ theorem stochastic_horizon_markov {Obs : Type*} [Fintype Obs]
 
 /-! ## 4. Sure case: the kernel's own sublevel closure -/
 
-/-- The kernel's additive order nucleus on `ℝ`. -/
-def realOrderedScale : Becoming.Kernel.DissipativeOpen.OrderedScale ℝ where
-  zero := 0
-  add := fun a b => a + b
-  le := fun a b => a ≤ b
-  le_refl := fun a => le_refl a
-  le_trans := fun h₁ h₂ => le_trans h₁ h₂
-  zero_add := fun a => zero_add a
-  add_zero := fun a => add_zero a
-  add_le_add := fun h₁ h₂ => add_le_add h₁ h₂
+/-- The kernel's additive order nucleus on `ℝ`: `OperationalSpace.realOrderedScale` under this module's name. -/
+abbrev realOrderedScale : Becoming.Kernel.DissipativeOpen.OrderedScale ℝ :=
+  _root_.OperationalSpace.realOrderedScale
 
 theorem realOrderedScale_rightCancellative :
     Becoming.Kernel.DissipativeOpen.RightCancellative realOrderedScale :=
-  fun h => le_of_add_le_add_right h
+  _root_.OperationalSpace.realOrderedScale_rightCancellative
 
 /-- **Sure paired dissipativity:** the paired inequality holds for every next observation. -/
 def SureDissipative {Obs : Type*} (V draw supply : List Obs → ℝ) : Prop :=
@@ -239,7 +233,7 @@ theorem sure_crossing_prob_zero {Obs : Type*} [Fintype Obs]
 
 /-! ## 5. Composition: two components dissipative in expectation, coupled
 
-AI-written (Round A, lane B4, 29 November 2026).
+Round A, lane B4, 29 November 2026.
 
 The stochastic form of the kernel's `coupledPair` / `cyclic_pair_dissipative_invariant`. Two
 storages on the *same* history tree (one shared kernel `K`) that are each expected-dissipative

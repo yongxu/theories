@@ -8,7 +8,7 @@ import Mathlib.Tactic
 /-!
 # Compositional Partial-Observation Policy Synthesis (`ConstructiveSynthesis.PartialObs`)
 
-AI-written (Wave 3A Crown 1, 28 November 2026).
+Wave 3A Crown 1, 28 November 2026.
 
 Eliminates state-oracle / next-state-oracle policy synthesis by formalizing exact
 observation-history-only policy synthesis via greatest fixed points on belief states

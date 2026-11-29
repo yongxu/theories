@@ -4,7 +4,7 @@ import OperationalSpace.WillemsDissipative
 /-!
 # Coordinated open handoffs on dissipative networks
 
-AI-written, 29 November 2026. Each network port tuple witnesses a single coupled move.
+29 November 2026. Each network port tuple witnesses a single coupled move.
 Entities keep their component tags, and each local switch draw occurs once in the total.
 The two-gain example distinguishes switching both components together from updating one first.
 -/

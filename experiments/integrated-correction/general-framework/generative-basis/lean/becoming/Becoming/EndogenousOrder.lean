@@ -7,7 +7,7 @@ import Becoming.Standpoints
 /-!
 # Endogenous Order Formation, Scope Co-Evolution, Course Nash Obstruction, and Firewall
 
-AI-written (Lean Unification Wave U4-B, 24 November 2026). Every declaration is pure Lean prelude
+Lean Unification Wave U4-B, 24 November 2026. Every declaration is pure Lean prelude
 (`Init`-only) with an empty axiom report (`0` axioms) and zero `sorry`. No ethical predicate is
 derived from dynamics: the ethics of 生生 is offered beside the dynamics, never forced from it.
 

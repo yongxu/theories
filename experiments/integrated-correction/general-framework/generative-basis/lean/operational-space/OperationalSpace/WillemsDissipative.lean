@@ -8,11 +8,12 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Becoming.Frame
 import Becoming.Viability
+import OperationalSpace.RealScale
 
 /-!
 # Willems Dissipative Open-Systems Engine (`OperationalSpace.Willems`)
 
-AI-written (Core Kernel II, 28 November 2026). Formalizes discrete-time relational and
+Core Kernel II, 28 November 2026. Formalizes discrete-time relational and
 deterministic Willems dissipativity, arbitrary finite cyclic feedback network interconnections,
 the 2-component quadratic small-gain theorem with sharp instability counterexample, and a direct
 bridge from discrete `Nat` reserve-headroom dynamics, joining onto `0`-axiom `Becoming.Frame` and
@@ -68,20 +69,14 @@ universe q u v w
 
 /-! ## 0. The reals as a kernel scale -/
 
-/-- The reals as a kernel ordered scale. -/
-noncomputable def realScale : Becoming.Kernel.DissipativeOpen.OrderedScale ℝ where
-  zero := 0
-  add := (· + ·)
-  le := (· ≤ ·)
-  le_refl := fun _ => le_rfl
-  le_trans := fun h₁ h₂ => le_trans h₁ h₂
-  zero_add := zero_add
-  add_zero := add_zero
-  add_le_add := fun h₁ h₂ => add_le_add h₁ h₂
+/-- The reals as a kernel ordered scale: `OperationalSpace.realOrderedScale` under its Willems name. -/
+abbrev realScale : Becoming.Kernel.DissipativeOpen.OrderedScale ℝ :=
+  _root_.OperationalSpace.realOrderedScale
 
+/-- `realScale` is right-cancellative. -/
 theorem realScale_rightCancellative :
     Becoming.Kernel.DissipativeOpen.RightCancellative realScale :=
-  fun {a b c} (h : a + c ≤ b + c) => (le_of_add_le_add_right h : a ≤ b)
+  _root_.OperationalSpace.realOrderedScale_rightCancellative
 
 theorem realScale_interchange : Becoming.Kernel.DissipativeOpen.Interchange realScale :=
   fun a b c d => add_add_add_comm a b c d

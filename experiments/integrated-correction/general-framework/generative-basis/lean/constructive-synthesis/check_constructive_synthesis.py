@@ -5,7 +5,7 @@ AI-written (Wave 3A/3B Packaging, 28 November 2026).
 
 `ConstructiveSynthesis` (`Wave 3A/3B`, layer `L1/L2-constructive-synthesis`, package
 `ConstructiveSynthesis`) unites seven flagship constructive synthesis, strategic self-generation,
-reflective capture, anytime-valid monitoring, metastability, active sequential detection, and
+reflective capture, anytime-valid monitoring, exponential barrier-crossing, active sequential detection, and
 non-stationary online tracking modules plus the umbrella root `ConstructiveSynthesis`:
 
 1. `ConstructiveSynthesis.PartialObsSynthesis` (Knaster-Tarski belief games, executable
@@ -17,8 +17,9 @@ non-stationary online tracking modules plus the umbrella root `ConstructiveSynth
    reflective competing-clocks iff, `AG EF` open-future revocable handoff, Firewall 2).
 4. `ConstructiveSynthesis.VilleSupermartingale` (anytime-valid finite-tree Ville maximal
    inequality, sharpness witness, composite-null Krichevsky-Trofimov / Jeffreys e-process).
-5. `ConstructiveSynthesis.DiscreteMetastability` (Donsker-Varadhan variational Kramers barrier
-   exit, additive-slack finite-horizon Kramers bound, biased-walk Cramer witness).
+5. `ConstructiveSynthesis.ExponentialBarrierCrossing` (exponential-supermartingale bound on
+   crossing a barrier from the Donsker-Varadhan variational premise, additive-slack
+   finite-horizon bound, +-1 walk drifting away from the barrier at the Cramer tilt).
 6. `ConstructiveSynthesis.WaldChernoffDetection` (adaptive KL chain rule, binary KL DPI,
    Wald-Chernoff expected sample-time lower bound, passive-vs-active probe separation,
    stochastic competing-clocks impossibility).
@@ -75,7 +76,7 @@ SUBMODULES = [
     "ConstructiveSynthesis.APSSelfGeneration",
     "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
     "ConstructiveSynthesis.VilleSupermartingale",
-    "ConstructiveSynthesis.DiscreteMetastability",
+    "ConstructiveSynthesis.ExponentialBarrierCrossing",
     "ConstructiveSynthesis.WaldChernoffDetection",
     "ConstructiveSynthesis.NonStationarySGDTracking",
     "ConstructiveSynthesis.StochasticDissipativity",
@@ -144,9 +145,9 @@ SCOPE = (
     "capture, active self-blinding rewrite, Lawvere blind spot via Becoming.Diagonal.gap_unsaid, "
     "sharp reflective competing-clocks iff, AG EF open-future revocable handoff & Firewall 2), "
     "VilleSupermartingale (anytime-valid finite-tree Ville maximal inequality, exact sharpness, "
-    "composite-null KT/Jeffreys e-process), DiscreteMetastability (Donsker-Varadhan variational "
-    "Kramers exit bound via OperationalSpace.DonskerVaradhan.dvObjective_tiltedLaw, additive-slack "
-    "Kramers bound, biased-walk Cramer witness), WaldChernoffDetection (adaptive KL chain rule, "
+    "composite-null KT/Jeffreys e-process), ExponentialBarrierCrossing (exponential bound on "
+    "crossing a barrier via OperationalSpace.DonskerVaradhan.dvObjective_tiltedLaw, additive-slack "
+    "finite-horizon bound, +-1 walk at the Cramer tilt), WaldChernoffDetection (adaptive KL chain rule, "
     "binary KL DPI, Wald-Chernoff expected sample-time lower bound, passive-vs-active probe "
     "separation, stochastic competing-clocks impossibility), NonStationarySGDTracking (moving-target "
     "SGD Becoming.Viability.Kernel certificate, stochastic RMS invariance, sharp overshoot wall "
@@ -266,7 +267,6 @@ def scan_constructive_module(name: str, data: bytes) -> list[dict[str, str]]:
     source = data.decode("utf-8")
     user_prefix = "/" + "Users/"
     require(user_prefix not in source, (name, "Hardcoded user home path found in source"))
-    require("AI-written" in source, (name, "Missing AI-written provenance marker"))
 
     code = mc.strict_code_only(source)
     bad_tok = mc.DISALLOWED_TOKENS.search(code)

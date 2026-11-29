@@ -42925,7 +42925,7 @@
       "Becoming.AlignmentSpine.ComposedSpine.master_spine_upgrade_fleet_viable",
       "Becoming.AlignmentSpine.ComposedSpine.master_spine_upgrade_scope_viable",
       "Becoming.AlignmentSpine.ComposedSpine.master_spine_hide_viable",
-      "Becoming.AlignmentSpine.ComposedSpine.master_spine_multiscale_transfer",
+      "Becoming.AlignmentSpine.ComposedSpine.prodProcess_kernel_reserveSafe_transformsViably_of_laxSim",
       "Becoming.AlignmentSpine.AlignmentDichotomy.alignmentSpine_cannot_entail_unrestricted",
       "Becoming.AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy",
       "Becoming.AlignmentSpine.SharpnessSuite.master_sharpness_suite_complete",
@@ -48778,9 +48778,7 @@
       "GenerativeViability.unguarded_field_predator_drain_wall",
       "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
       "GenerativeViability.loveField_evaluative_firewall",
-      "GenerativeViability.l2_stochastic_care_field_capacity_iff",
-      "GenerativeViability.l2_assimilation_coarse_defect_vs_plural_refinement",
-      "GenerativeViability.l3_intrusive_definition_disturbs_other_vs_commuting_care",
+      "GenerativeViability.three_class_mean_increment_identity_and_threshold",
       "GenerativeViability.love_field_cross_layer_periodic_table"
     ],
     "base": "any type",
@@ -48847,12 +48845,6 @@
         "law": "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
         "takes": [
           "card-discrete-steps",
-          "lf-two-sided-care-cone-and-symmetric-field-gate"
-        ]
-      },
-      {
-        "law": "GenerativeViability.l2_stochastic_care_field_capacity_iff",
-        "takes": [
           "lf-two-sided-care-cone-and-symmetric-field-gate"
         ]
       },
@@ -49003,7 +48995,7 @@
       "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4",
       "ConcernEmergence.ScaleConcern.w3_macro_kernel_lifts_to_micro_closedLoop",
       "ConcernEmergence.ContinuousPhase.assort_phase_drift_sign_iff",
-      "ConcernEmergence.ContinuousPhase.bistable_critical_mass_phase_transition",
+      "ConcernEmergence.ContinuousPhase.synergyOrbit_two_basins_at_tippingPoint",
       "ConcernEmergence.ContinuousPhase.discount_myopia_phase_threshold_iff",
       "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff",
       "ConcernEmergence.QuantumConcern.quantumConcernStage_commutant_blind_then_healed",

@@ -7,8 +7,8 @@ import Becoming.Standpoints
 /-!
 # Premise Recognition Envelope, Graded-Slack Safe Handoff, and Three-Class Refutability
 
-AI-written (`r1-misspec-taxonomy`, Wave 3, 25 November 2026; promoted to core `Becoming` in Wave II
-Core Convergence, 25 November 2026). Pure `Init` + `Becoming` core module (`0` axioms, `0` `propext`,
+`r1-misspec-taxonomy`, Wave 3, 25 November 2026; promoted to core `Becoming` in Wave II
+Core Convergence, 25 November 2026. Pure `Init` + `Becoming` core module (`0` axioms, `0` `propext`,
 `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorry`, `0` `private`, `0` unnamed `instance`s,
 `0` market declarations).
 

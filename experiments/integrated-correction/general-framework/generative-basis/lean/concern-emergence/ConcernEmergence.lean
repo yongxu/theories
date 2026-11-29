@@ -8,7 +8,7 @@ import ConcernEmergence.PeriodicTable
 /-!
 # Tier B `#26 ConcernEmergence` — Root Re-Export Barrel
 
-AI-written (Deep-Water Track B `#26 ConcernEmergence`, 28 November 2026). Pure import-only root
+Deep-Water Track B `#26 ConcernEmergence`, 28 November 2026. Pure import-only root
 barrel (`0` declarations, `0` commands) re-exporting the six submodules:
 - `ConcernEmergence.Core` (`L1`, `0` authored axioms, `0` Mathlib / `0` project-`L3` imports),
 - `ConcernEmergence.ScaleConcern` (`L1`, `0` authored axioms, `0` Mathlib / `0` project-`L3` imports),

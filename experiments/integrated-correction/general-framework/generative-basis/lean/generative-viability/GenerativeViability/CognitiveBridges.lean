@@ -7,7 +7,7 @@ import UniversalKernel.Base
 /-!
 # Continuous FEP, Non-Commutative Introspection & Cross-Layer Periodic Table (`GenerativeViability.CognitiveBridges`)
 
-AI-written (27 November 2026) on branch `feat/cognitive-flow-10-10-20261127`.
+27 November 2026 on branch `feat/cognitive-flow-10-10-20261127`.
 Layer 2 (`L2`) and Layer 3 (`L3`) bridge leaf connecting `GenerativeViability.CognitiveFlow` (`L1`),
 `UniversalKernel.Base` (`realOrderedScale`), `GenerativeViability.ContinuousFEPBridge` (`L2`), and
 `GenerativeViability.DynamicSubalgebraBoundary` (`L3`):

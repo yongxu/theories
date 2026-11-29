@@ -4,7 +4,7 @@ import Becoming.CommonResponse
 /-!
 # Control from what a reading shows (`Becoming.ObservedControl`)
 
-AI-written (Round A, second part, 29 November 2026). Core module: no Mathlib, every declaration
+Round A, second part, 29 November 2026. Core module: no Mathlib, every declaration
 has an empty axiom report.
 
 `Becoming.ControlKernel` certifies a class of states by a policy that may offer different acts at

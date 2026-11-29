@@ -153,7 +153,7 @@ EXPECTED_PROBE_METADATA: dict[str, tuple[str, str]] = {
     "T6_drop_stabilization_in_harmBehavRefineEq": ("ConcernEmergence.ScaleConcern", "harmBehavRefineEq_stabilized_congruent_probe"),
     "T7_drop_harm_invariance_in_condensationConcernHandoff": ("ConcernEmergence.ScaleConcern", "condensationConcernHandoff_probe"),
     "T10_relax_w3_micro_exhaustion_careIface": ("ConcernEmergence.ScaleConcern", "w3MicroConeStage_exhausts_at_reserve_5_probe"),
-    "T12_weaken_supercritical_assort_strict_ineq": ("ConcernEmergence.ContinuousPhase", "supercritical_wide_concern_invades_probe"),
+    "T12_weaken_supercritical_assort_strict_ineq": ("ConcernEmergence.ContinuousPhase", "assortOrbit_kernel_to_one_of_lt_coupling_probe"),
     "T13_weaken_bistable_tipping_ineq_in_hysteresis": ("ConcernEmergence.ContinuousPhase", "bistable_hysteresis_irreversibility_probe"),
     "T20_coupled_core_rejects_zero_observable": ("ConcernEmergence.PeriodicTable", "coupled_core_nonzero_obs_probe"),
     "T21_coupled_core_rejects_constant_macro_step": ("ConcernEmergence.PeriodicTable", "coupled_core_nonconst_step_probe"),
@@ -177,7 +177,7 @@ EXPECTED_TAMPER_METADATA: dict[str, tuple[str, str, str]] = {
     "T9_relax_w3_partition_uniqueness_ceiling": ("ConcernEmergence.ScaleConcern", "concern_unique_viable_partition_of_dom4", "replace"),
     "T10_relax_w3_micro_exhaustion_careIface": ("ConcernEmergence.ScaleConcern", "w3MicroConeStage_exhausts_at_reserve_5_probe", "append_probe_replace"),
     "T11_flip_careField_vulnerable_flag_to_false": ("ConcernEmergence.ScaleConcern", "careField_concern_handoff_admits_vulnerable_and_rejects_predator", "replace"),
-    "T12_weaken_supercritical_assort_strict_ineq": ("ConcernEmergence.ContinuousPhase", "supercritical_wide_concern_invades_probe", "append_probe_replace"),
+    "T12_weaken_supercritical_assort_strict_ineq": ("ConcernEmergence.ContinuousPhase", "assortOrbit_kernel_to_one_of_lt_coupling_probe", "append_probe_replace"),
     "T13_weaken_bistable_tipping_ineq_in_hysteresis": ("ConcernEmergence.ContinuousPhase", "bistable_hysteresis_irreversibility_probe", "append_probe_replace"),
     "T14_weaken_discount_threshold_strict_ineq": ("ConcernEmergence.ContinuousPhase", "discount_myopia_phase_threshold_iff", "replace"),
     "T15_tighten_silent_breach_harm_threshold": ("ConcernEmergence.ContinuousPhase", "excess_harm_leakage_breaks_minority_protection_witness", "replace"),
@@ -205,10 +205,6 @@ EXPECTED_RULE9_OWNERS: dict[tuple[str, str], tuple[str, str]] = {
         ("ConcernEmergence.Core", "OpenOntology.Core"),
     ("ConcernEmergence.open_concern_universal_non_sealing", "OpenOntology.open_ontology_universal_non_sealing"):
         ("ConcernEmergence.Core", "OpenOntology.Core"),
-    ("ConcernEmergence.endogenous_concern_widening_phase_transition", "Becoming.DownstreamConcernAndMediatedReturn.mediated_chain_viable_of_le_two_h"):
-        ("ConcernEmergence.Core", "Becoming.DownstreamConcernAndMediatedReturn"),
-    ("ConcernEmergence.endogenous_concern_widening_phase_transition", "Becoming.EndogenousOrder.adaptive_order_converges_increasingInOwn"):
-        ("ConcernEmergence.Core", "Becoming.EndogenousOrder"),
     ("ConcernEmergence.greedy_multi_entity_concern_barrier", "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent"):
         ("ConcernEmergence.Core", "GenerativeViability.LoveField"),
     ("ConcernEmergence.scope_ladder_concern_escalation", "Becoming.EvaluativeIndependence.scope_ladder_strict_separations"):

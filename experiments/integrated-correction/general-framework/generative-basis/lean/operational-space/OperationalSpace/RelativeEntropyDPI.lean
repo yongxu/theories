@@ -3,7 +3,7 @@ import OperationalSpace.DonskerVaradhan
 /-!
 # Relative entropy cannot increase under coarse-graining (`OperationalSpace.RelativeEntropyDPI`)
 
-AI-written (Round A, lane A4b, 29 November 2026). A join inside Core Kernel II: the finite
+Round A, lane A4b, 29 November 2026. A join inside Core Kernel II: the finite
 Donsker–Varadhan bound `OperationalSpace.DonskerVaradhan.dvObjective_le_riskSensitiveValue`
 yields the data-processing inequality for relative entropy
 (`Becoming.FreeEnergy.divergence`) along any map `f : U → W` of finite supports.

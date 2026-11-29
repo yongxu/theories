@@ -1,4 +1,5 @@
 import Becoming.LaxChain
+import Becoming.PremiseRecognition
 
 /-!
 # A push-and-damp tower with slack at every link (`Becoming.LaxChainWitness`)
@@ -6,8 +7,10 @@ import Becoming.LaxChain
 An instance of `lax_kernel_of_chain_certificate` at every depth, with excursion slack `a n` at
 every link `n` and boundary slack `a n` at every finer link `n ≥ 1` (nonzero when the pushes are);
 the base link's boundary slack is `0`, and its push sits in its gain `(r + a 0 + 1) / 2`.
-Every instance here has the refinements `k ↦ 2 k` and identity moduli, so the moduli
-composition in `LaxSim.chain_eps` and `LaxSim.chain_eta` is proved but not exercised here.
+The tower has the refinements `k ↦ 2 k` and identity moduli. The doubling chain
+(`WitnessChain.doubleTower`) has moduli `d ↦ 2 d` on links `0` and `1` and the identity above,
+strides `1, 1, 2, 2, 2`, so the moduli composition in `LaxSim.chain_eps` and `LaxSim.chain_eta`
+changes the accumulated slack there.
 
 * **Scheduled processes.** A value in `Nat` moves by a schedule of steps, each a push by some
   amount or a damp toward the set point `c` (`WitnessChain.Kind`, `WitnessChain.Sched`). Refining
@@ -33,11 +36,24 @@ composition in `LaxSim.chain_eps` and `LaxSim.chain_eta` is proved but not exerc
   `10`; and the same guard `10` from the same start is left (`WitnessChain.raised_least`,
   `WitnessChain.raised_margin`, `WitnessChain.raised_accepted_margin`,
   `WitnessChain.raised_no_radius`, `WitnessChain.raised_leaves`).
+* **Doubled readings: moduli other than the identity.** Two links that read a one-phase damping
+  process doubled (`WitnessChain.doubleLink`, from `WitnessTwoScale.damp_block` and
+  `WitnessTwoScale.damp_double_close`) are put below the tower, so the reading of level `n + 2`
+  at level `0` is its value times `4`. At pushes `4`, set point `20` and depth `4` the composed
+  boundary slack is `53` and the excursion slack `100`, every absorbing radius is at least `106`,
+  and the doubled-twice reading of level `3` started at `20` stays within `206` of `80`
+  (`WitnessChain.fours_eps`, `WitnessChain.fours_eta`, `WitnessChain.fours_least`,
+  `WitnessChain.fours_kernel`). With every composed modulus taken as the identity the same sums
+  are `15` and `26`, the radius `30` is accepted and the margin is `56`, which a reachable state
+  at step `15` leaves (`WitnessChain.fours_leaves_id`); so the identity is not a modulus of the
+  chain's projections (`WitnessChain.identity_not_modulus`). The tower's own kernel read the
+  same way gives `160` (`WitnessChain.fours_direct`), below the chain's `206`; no single
+  declaration states that comparison.
 
 Not proved: that the margin is attained (the instance's certified bound is `10`, the deviation
 shown reached is `5`); that the absorption premise is necessary.
 
-AI-written, 29 November 2026. Every declaration compiles with an empty axiom report.
+29 November 2026. Every declaration compiles with an empty axiom report.
 -/
 
 namespace Becoming
@@ -473,6 +489,310 @@ theorem raised_leaves : ¬ Viability.Kernel ((sched raised 3).proc 40)
       rfl
     absurd (Nat.le_trans (Nat.le_of_eq (congrArg (distNat · 40) endv).symm) reach)
       (by decide : ¬ distNat 51 40 ≤ 10)
+
+/-! ## Doubled readings: moduli other than the identity -/
+
+theorem unit_len1 (w : List Unit) (hw : w.length = 1) : w = [()] := by
+  cases w with
+  | nil => exact absurd hw (Nat.ne_of_lt (Nat.succ_pos 0))
+  | cons a w1 => cases w1 with
+    | nil => cases a; rfl
+    | cons _ _ => exact absurd hw (Nat.ne_of_gt (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le _))))
+
+theorem unit_lt1 (w : List Unit) (hw : w.length < 1) : w = [] := by
+  cases w with
+  | nil => rfl
+  | cons _ _ => exact absurd hw (Nat.not_lt_of_ge (Nat.succ_le_succ (Nat.zero_le _)))
+
+/-- The doubled reading of a one-phase state. -/
+def doubleRead (s : Nat × Unit) : Nat × Unit := (2 * s.1, s.2)
+
+/-- Damping toward `m` at every step, read doubled, is lax-simulated by damping toward `2 m`, one
+step per step: gain `r ↦ (r + 1) / 2`, boundary slack `1`, excursion gain the identity, excursion
+slack `0`. -/
+def doubleLink (a : Nat → Nat) (m : Nat) :
+    LaxSim ((sched a 0).proc m) ((sched a 0).proc (2 * m)) doubleRead (fun k => k)
+      (SlackDist.pullback Prod.fst SlackDist.nat) where
+  strict k := Nat.lt_succ_self k
+  Epoch _ _ := True
+  EpochQ _ _ := True
+  epoch_step _ _ _ _ _ _ := trivial
+  epoch_proj _ _ _ := trivial
+  α r := (r + 1) / 2
+  β := id
+  α_mono le := CoreHelpers.div_mono_nat (Nat.add_le_add_right le 1) 2
+  β_mono le := le
+  β_ge_id _ := Nat.le_refl _
+  ε := 1
+  η := 0
+  sim_block k s q r w s' _ _ d_le w_len tr := by
+    have w1 : w.length = 1 := w_len.trans (Naturals.add_sub_cancel_left k 1)
+    have hw : w = [()] := unit_len1 w w1
+    subst hw
+    have hs' : s' = (sched a 0).move m s () := ((Viability.trace_disturbed_iff.mp tr).2).symm
+    subst hs'
+    obtain ⟨x, φ⟩ := s
+    obtain ⟨y, ψ⟩ := q
+    exact ⟨(), (sched a 0).move (2 * m) (y, ψ) (), ⟨trivial, rfl⟩, trivial,
+      WitnessTwoScale.damp_block (fun z => 2 * z) m (2 * m) (WitnessTwoScale.damp_double_close m)
+        x y r d_le⟩
+  excursion k s q r w₁ u _ _ d_le w₁_lt tr := by
+    have w0 : w₁.length < 1 :=
+      Nat.lt_of_lt_of_le w₁_lt (Nat.le_of_eq (Naturals.add_sub_cancel_left k 1))
+    have hw : w₁ = [] := unit_lt1 w₁ w0
+    subst hw
+    have hu : u = s := ((Viability.trace_disturbed_iff.mp tr).2).symm
+    subst hu
+    exact d_le
+
+/-- Phases: one-phase levels `0` and `1`, the tower's phases above. -/
+def doubleΦ : Nat → Type
+  | 0 => Unit
+  | 1 => Unit
+  | n + 2 => Φ n
+
+/-- Level `0` damps toward `2 (2 c)`, level `1` toward `2 c`, level `n + 2` is the tower's level
+`n` with set point `c`. -/
+def doubleP (a : Nat → Nat) (c : Nat) : ∀ n, Process (Nat × doubleΦ n) Unit
+  | 0 => (sched a 0).proc (2 * (2 * c))
+  | 1 => (sched a 0).proc (2 * c)
+  | n + 2 => (sched a n).proc c
+
+/-- The projections: the doubled reading on links `0` and `1`, the tower's projections above. -/
+def doubleDown : ∀ n, Nat × doubleΦ (n + 1) → Nat × doubleΦ n
+  | 0 => doubleRead
+  | 1 => doubleRead
+  | n + 2 => down n
+
+/-- One step per step on the two doubling links, two fine steps per coarse step above them. -/
+def doubleRefine : Nat → Nat → Nat
+  | 0, k => k
+  | 1, k => k
+  | _ + 2, k => 2 * k
+
+theorem doubleRefine_zero : ∀ n, doubleRefine n 0 = 0
+  | 0 => rfl
+  | 1 => rfl
+  | _ + 2 => rfl
+
+theorem doubleRefine_reads_zero : ∀ m, readsAlong doubleRefine m 0 = 0
+  | 0 => rfl
+  | m + 1 => (congrArg (doubleRefine m) (doubleRefine_reads_zero m)).trans (doubleRefine_zero m)
+
+/-- The links of the doubling chain: two doubling links toward `2 (2 c)` and `2 c`, then the
+tower's links with set point `c`. -/
+def doubleSim (a : Nat → Nat) (c : Nat) : ∀ n,
+    LaxSim (doubleP a c (n + 1)) (doubleP a c n) (doubleDown n) (doubleRefine n)
+      (SlackDist.pullback Prod.fst SlackDist.nat)
+  | 0 => doubleLink a (2 * c)
+  | 1 => doubleLink a c
+  | n + 2 => sim c a n
+
+theorem doubleCompat (a : Nat → Nat) (c : Nat) :
+    ∀ n j q, (doubleSim a c (n + 1)).EpochQ j q → (doubleSim a c n).Epoch j q
+  | 0, _, _, _ => trivial
+  | 1, _, _, _ => trivial
+  | _ + 2, _, _, e => e
+
+/-- Moduli: doubling on links `0` and `1`, the identity above. -/
+def doubleMod : Nat → Nat → Nat
+  | 0, d => 2 * d
+  | 1, d => 2 * d
+  | _ + 2, d => d
+
+theorem doubleMod_mono (n : Nat) {r₁ r₂ : Nat} (le : r₁ ≤ r₂) :
+    doubleMod n r₁ ≤ doubleMod n r₂ :=
+  match n with
+  | 0 => Nat.mul_le_mul_left 2 le
+  | 1 => Nat.mul_le_mul_left 2 le
+  | _ + 2 => le
+
+/-- The projections of the doubling chain are Lipschitz with moduli `doubleMod`. -/
+theorem doubleMod_lip : ∀ n x y,
+    (SlackDist.pullback Prod.fst SlackDist.nat).d (doubleDown n x) (doubleDown n y) ≤
+      doubleMod n ((SlackDist.pullback Prod.fst SlackDist.nat).d x y)
+  | 0, x, y => PremiseRecognition.distNat_mul_left_le 2 (Nat.le_refl (distNat x.1 y.1))
+  | 1, x, y => PremiseRecognition.distNat_mul_left_le 2 (Nat.le_refl (distNat x.1 y.1))
+  | _ + 2, _, _ => Nat.le_refl _
+
+/-- Absorbing radius of link `k + 1`: `2` for the second doubling link, then the tower's pushes. -/
+def doubleRadius (a : Nat → Nat) : Nat → Nat
+  | 0 => 2
+  | k + 1 => a k
+
+/-- Each finer link of the doubling chain absorbs at its radius. -/
+theorem doubleAbsorb (a : Nat → Nat) (c : Nat) : ∀ n,
+    (doubleSim a c (n + 1)).α (doubleRadius a n) + (doubleSim a c (n + 1)).ε ≤ doubleRadius a n
+  | 0 => show (2 + 1) / 2 + 1 ≤ 2 from Nat.le_of_ble_eq_true rfl
+  | 1 => Nat.le_of_eq (half_double (a 0))
+  | n + 2 => absorb_link c a n
+
+/-- The doubling chain composed with moduli `doubleMod`. -/
+def doubleTower (a : Nat → Nat) (c : Nat) :=
+  LaxSim.chain doubleRefine (fun n => Nat × doubleΦ n) (fun _ => Unit) (doubleP a c) doubleDown
+    (fun _ => SlackDist.pullback Prod.fst SlackDist.nat) (doubleSim a c) (doubleCompat a c)
+    doubleMod doubleMod_mono doubleMod_lip (doubleRadius a) (doubleAbsorb a c)
+
+/-- The absorption premise of `lax_kernel_of_chain_certificate` at the doubling chain, for
+moduli `μ`. -/
+def DoubleAbsorbs (a : Nat → Nat) (c : Nat) (μ : Nat → Nat → Nat) (n D : Nat) : Prop :=
+  (doubleSim a c 0).α D + ((doubleSim a c 0).ε +
+    total (steps 0 n) (fun k => LaxSim.chainMod μ k (doubleRadius a k))) ≤ D
+
+/-- The margin `lax_kernel_of_chain_certificate` certifies at the doubling chain for radius `D`
+and moduli `μ`. -/
+def doubleMargin (a : Nat → Nat) (c : Nat) (μ : Nat → Nat → Nat) (n D : Nat) : Nat :=
+  (doubleSim a c 0).β D + ((doubleSim a c 0).η + total (steps 0 n)
+    (fun k => LaxSim.chainMod μ k
+      ((doubleSim a c (k + 1)).β (doubleRadius a k) + (doubleSim a c (k + 1)).η)))
+
+theorem doubleProj_fst : ∀ n (u : Nat × doubleΦ (n + 2)),
+    (LaxSim.chainProj (S_at := fun n => Nat × doubleΦ n) doubleDown (n + 1) u).1 = 2 * (2 * u.1)
+  | 0, _ => rfl
+  | n + 1, u => doubleProj_fst n (down n u)
+
+theorem double_epoch_start (a : Nat → Nat) (c : Nat) : ∀ n,
+    (doubleSim a c (n + 1)).Epoch (readsAlong doubleRefine (n + 2) 0) (c, (sched a n).start)
+  | 0 => trivial
+  | m + 1 => (congrArg (sched a (m + 1)).phase (doubleRefine_reads_zero (m + 3))).symm
+
+/-- For every push profile `a`, set point `c`, depth `n + 1` (chain level `n + 2`, the tower's
+level `n`), family of monotone moduli `μ` (`μ_mono`) for which the projections are Lipschitz
+(`lip`), and radius `D` meeting the absorption premise at depth `n + 1`: the tower's level `n`
+with set point `c`, started at `c`, keeps its doubled-twice reading within the certified margin
+of `2 (2 c)`. Sufficient; attainment is not claimed. -/
+theorem double_kernel_of_absorbs (a : Nat → Nat) (c : Nat) (μ : Nat → Nat → Nat)
+    (μ_mono : ∀ n {r₁ r₂ : Nat}, r₁ ≤ r₂ → μ n r₁ ≤ μ n r₂)
+    (lip : ∀ n x y, (SlackDist.pullback Prod.fst SlackDist.nat).d (doubleDown n x) (doubleDown n y) ≤
+      μ n ((SlackDist.pullback Prod.fst SlackDist.nat).d x y))
+    (n D : Nat) (h : DoubleAbsorbs a c μ (n + 1) D) :
+    Viability.Kernel ((sched a n).proc c)
+      (fun u => distNat (2 * (2 * u.1)) (2 * (2 * c)) ≤ doubleMargin a c μ (n + 1) D)
+      (c, (sched a n).start) :=
+  lax_kernel_of_chain_certificate doubleRefine (fun n => Nat × doubleΦ n) (fun _ => Unit)
+    (doubleP a c) doubleDown (fun _ => SlackDist.pullback Prod.fst SlackDist.nat) (doubleSim a c)
+    (doubleCompat a c) μ μ_mono lip (doubleRadius a) (doubleAbsorb a c) (n + 1)
+    (guardS := fun u => distNat (2 * (2 * u.1)) (2 * (2 * c)) ≤ doubleMargin a c μ (n + 1) D)
+    (s₀ := (c, (sched a n).start))
+    (base_cert (2 * (2 * c)) a) D h
+    (fun _ u gq hd => Nat.le_trans (Nat.le_of_eq
+      ((congrArg (distNat · (2 * (2 * c))) (doubleProj_fst n u).symm).trans
+        (congrArg (distNat (LaxSim.chainProj (S_at := fun n => Nat × doubleΦ n) doubleDown
+          (n + 1) u).1) gq.symm))) hd)
+    (double_epoch_start a c n)
+    (doubleProj_fst n (c, (sched a n).start))
+
+/-! ### Pushes `4`, set point `20`, depth `4` -/
+
+/-- Every push `4`. -/
+def fours : Nat → Nat := fun _ => 4
+
+/-- Boundary slack `1 + 2·2 + 4·4 + 4·4 + 4·4 = 53`, read through `LaxSim.chain_eps`. -/
+theorem fours_eps : (doubleTower fours 20 4).sim.ε = 53 :=
+  (LaxSim.chain_eps doubleRefine (fun n => Nat × doubleΦ n) (fun _ => Unit) (doubleP fours 20)
+    doubleDown (fun _ => SlackDist.pullback Prod.fst SlackDist.nat) (doubleSim fours 20)
+    (doubleCompat fours 20) doubleMod doubleMod_mono doubleMod_lip (doubleRadius fours)
+    (doubleAbsorb fours 20) 4).trans rfl
+
+/-- Excursion slack `2·2 + 4·8 + 4·8 + 4·8 = 100`, read through `LaxSim.chain_eta`. -/
+theorem fours_eta : (doubleTower fours 20 4).sim.η = 100 :=
+  (LaxSim.chain_eta doubleRefine (fun n => Nat × doubleΦ n) (fun _ => Unit) (doubleP fours 20)
+    doubleDown (fun _ => SlackDist.pullback Prod.fst SlackDist.nat) (doubleSim fours 20)
+    (doubleCompat fours 20) doubleMod doubleMod_mono doubleMod_lip (doubleRadius fours)
+    (doubleAbsorb fours 20) 4).trans rfl
+
+/-- With every composed modulus taken as the identity the boundary sum is `15`. -/
+theorem fours_eps_id : (doubleSim fours 20 0).ε +
+    total (steps 0 4) (fun k => LaxSim.chainMod (fun _ d => d) k (doubleRadius fours k)) = 15 :=
+  rfl
+
+/-- With every composed modulus taken as the identity the excursion sum is `26`. -/
+theorem fours_eta_id : (doubleSim fours 20 0).η +
+    total (steps 0 4) (fun k => LaxSim.chainMod (fun _ d => d) k
+      ((doubleSim fours 20 (k + 1)).β (doubleRadius fours k) + (doubleSim fours 20 (k + 1)).η)) =
+    26 :=
+  rfl
+
+theorem fours_absorbs : DoubleAbsorbs fours 20 doubleMod 4 106 := Nat.le_of_ble_eq_true rfl
+
+/-- Every radius meeting the absorption premise with the doubling moduli is at least `106`. -/
+theorem fours_least : ∀ D, DoubleAbsorbs fours 20 doubleMod 4 D → 106 ≤ D := fun D h =>
+  have e : (doubleSim fours 20 0).α D + ((doubleSim fours 20 0).ε +
+      total (steps 0 4) (fun k => LaxSim.chainMod doubleMod k (doubleRadius fours k))) =
+      (D + 1) / 2 + 53 :=
+    rfl
+  match Nat.lt_or_ge D 106 with
+  | .inr ge => ge
+  | .inl lt =>
+    have chk : (downFrom 105).all (fun D => Nat.blt D ((D + 1) / 2 + 53)) = true := rfl
+    absurd (Nat.le_trans (Nat.le_of_eq e.symm) h) (Nat.not_le_of_gt (CoreHelpers.natBlt_true_iff.mp
+      (ListTests.all_mem chk (mem_downFrom (Nat.le_of_lt_succ lt)))))
+
+/-- The certified margin with the doubling moduli at radius `D` is `D + 100`. -/
+theorem fours_margin : ∀ D, doubleMargin fours 20 doubleMod 4 D = D + 100 := fun _ => rfl
+
+/-- The doubled-twice reading of level `3`, started at `20`, stays within `206` of `80`. -/
+theorem fours_kernel : Viability.Kernel ((sched fours 3).proc 20)
+    (fun u => distNat (2 * (2 * u.1)) 80 ≤ 206) (20, (sched fours 3).start) :=
+  Viability.Kernel.mono (fun _ hu => Nat.le_trans hu (Nat.le_of_eq (fours_margin 106)))
+    (double_kernel_of_absorbs fours 20 doubleMod doubleMod_mono doubleMod_lip 3 106 fours_absorbs)
+
+/-- With identity moduli the absorption premise holds at radius `30`. -/
+theorem fours_absorbs_id : DoubleAbsorbs fours 20 (fun _ d => d) 4 30 := Nat.le_of_ble_eq_true rfl
+
+/-- The doubling moduli reject the radius `30`. -/
+theorem fours_not_absorbs_30 : ¬ DoubleAbsorbs fours 20 doubleMod 4 30 :=
+  fun h => absurd (fours_least 30 h) (by decide)
+
+/-- Every radius meeting the absorption premise with identity moduli is at least `30`. -/
+theorem fours_least_id : ∀ D, DoubleAbsorbs fours 20 (fun _ d => d) 4 D → 30 ≤ D := fun D h =>
+  have e : (doubleSim fours 20 0).α D + ((doubleSim fours 20 0).ε +
+      total (steps 0 4) (fun k => LaxSim.chainMod (fun _ d => d) k (doubleRadius fours k))) =
+      (D + 1) / 2 + 15 :=
+    rfl
+  match Nat.lt_or_ge D 30 with
+  | .inr ge => ge
+  | .inl lt =>
+    have chk : (downFrom 29).all (fun D => Nat.blt D ((D + 1) / 2 + 15)) = true := rfl
+    absurd (Nat.le_trans (Nat.le_of_eq e.symm) h) (Nat.not_le_of_gt (CoreHelpers.natBlt_true_iff.mp
+      (ListTests.all_mem chk (mem_downFrom (Nat.le_of_lt_succ lt)))))
+
+/-- The margin with identity moduli at radius `D` is `D + 26`. -/
+theorem fours_margin_id : ∀ D, doubleMargin fours 20 (fun _ d => d) 4 D = D + 26 := fun _ => rfl
+
+/-- The doubled-twice reading of level `3`, started at `20`, leaves `56` of `80`: after `15`
+steps the value is `38`, and `distNat 152 80 = 72`. -/
+theorem fours_leaves_id : ¬ Viability.Kernel ((sched fours 3).proc 20)
+    (fun u => distNat (2 * (2 * u.1)) 80 ≤ 56) (20, (sched fours 3).start) :=
+  fun k =>
+    have reach :=
+      k ((List.replicate 15 ()).foldl ((sched fours 3).move 20) (20, (sched fours 3).start))
+        ⟨List.replicate 15 (), Viability.trace_disturbed_iff.mpr ⟨fun _ _ => trivial, rfl⟩⟩
+    have endv :
+        ((List.replicate 15 ()).foldl ((sched fours 3).move 20) (20, (sched fours 3).start)).1 = 38 :=
+      rfl
+    absurd (Nat.le_trans (Nat.le_of_eq (congrArg (fun v => distNat (2 * (2 * v)) 80) endv).symm)
+        reach)
+      (by decide : ¬ distNat (2 * (2 * 38)) 80 ≤ 56)
+
+/-- The identity is not a modulus of the doubling chain's projections: with it, the transfer and
+the absorption at radius `30` would give the margin `56`, which a reachable state leaves. -/
+theorem identity_not_modulus : ¬ ∀ n x y,
+    (SlackDist.pullback Prod.fst SlackDist.nat).d (doubleDown n x) (doubleDown n y) ≤
+      (SlackDist.pullback Prod.fst SlackDist.nat).d x y :=
+  fun lip => fours_leaves_id (Viability.Kernel.mono
+    (fun _ hu => Nat.le_trans hu (Nat.le_of_eq (fours_margin_id 30)))
+    (double_kernel_of_absorbs fours 20 (fun _ d => d) (fun _ _ _ e => e) lip 3 30 fours_absorbs_id))
+
+/-- The tower's own kernel (`kernel_of_absorbs` at radius `20`, margin `40`), read through the
+same doubling twice, keeps the reading of level `3` within `160` of `80`, a bound below the
+`206` of `fours_kernel`. -/
+theorem fours_direct : Viability.Kernel ((sched fours 3).proc 20)
+    (fun u => distNat (2 * (2 * u.1)) 80 ≤ 160) (20, (sched fours 3).start) :=
+  Viability.Kernel.mono
+    (fun _ hu => PremiseRecognition.distNat_mul_left_le 2 (PremiseRecognition.distNat_mul_left_le 2
+      (Nat.le_trans hu (Nat.le_of_eq (show margin 20 fours 2 20 = 40 from rfl)))))
+    (kernel_of_absorbs 20 fours 2 20 (Nat.le_of_ble_eq_true rfl))
 
 end WitnessChain
 

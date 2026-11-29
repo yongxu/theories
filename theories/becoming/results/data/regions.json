@@ -5637,12 +5637,17 @@
     "Becoming.LaxChainWitness": {
       "region": "map",
       "base": "general",
-      "note": "push-and-damp tower of any depth with slack at every link and its kernel; four-level instance and a contrast with guard 10 left; identity moduli in every instance"
+      "note": "push-and-damp tower of any depth with slack at every link and its kernel; four-level instance and a contrast with guard 10 left; a doubling chain with moduli 2d, where the identity is refuted as modulus"
     },
     "Becoming.OpenLaxComposition": {
       "region": "map",
       "base": "general",
       "note": "N open components over one substrate as a fold of OpenSubLaxSim.compose closed by one law, part replacement by smaller moduli, and ThreePartWitness; block stride 1 in every instance"
+    },
+    "Becoming.SealedLaxComposition": {
+      "region": "map",
+      "base": "general",
+      "note": "a cluster with its own hidden substrate, sealed by hide, as one open component of an outer substrate with slack explicit in the inner moduli; per-level bound and depth-2 closing; SealedPairWitness; block stride 1 in every instance, one sampling schedule, no theorem over depth"
     },
     "Becoming.LockedReserve": {
       "region": "map",

@@ -5,7 +5,7 @@ import Becoming.CoreHelpers
 /-!
 # Shared Encounter: Mutual Capacity Creation, Closed-Loop Same-Run Turning, Failure Boundaries, and `not_entails`
 
-AI-written (27 November 2026, upgraded in ECW1/ECW3). Pure `0`-axiom Lean 4 model compiled against
+27 November 2026, upgraded in ECW1/ECW3. Pure `0`-axiom Lean 4 model compiled against
 `Becoming.Frame`, `Becoming.Viability`, `Becoming.Significance`, and `Becoming.CoreHelpers`
 (`0` axioms, `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `funext`, `0` `sorry`,
 `0` `private`, `0` `lemma`).

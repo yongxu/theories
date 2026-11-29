@@ -7,7 +7,7 @@ import Becoming.Kernel.DissipativeOpen
 /-!
 # Core Kernel I — `V`-Enriched Metrics, Lax Simulations, Anti-Ranking, and Bounded-Rank Stabilization (`Becoming.Kernel.Enriched`)
 
-AI-written (Core Kernel I, 28 November 2026). Pure `0`-axiom, `Init`-only enriched dynamics,
+Core Kernel I, 28 November 2026. Pure `0`-axiom, `Init`-only enriched dynamics,
 anti-ranking, and discrete stabilization nucleus depending only on `Becoming.Prelude`,
 `Becoming.CoreHelpers`, `GenerativeCore`, `Becoming.Kernel.Modal`, and
 `Becoming.Kernel.DissipativeOpen` (`0` axioms, `0` `propext`, `0` `Classical.choice`,

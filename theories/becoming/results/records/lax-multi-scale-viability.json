@@ -56,12 +56,15 @@
       ]
     },
     {
-      "en": "Concrete 2-scale non-lumping witness: WitnessTwoScale refutes ProjectedLaws.reduced_law_exists_iff constructively at both π₁, π₂, and π₂ ∘ π₁ via explicit sectionMaps, composes sim₁ (α₁ = id, ε₁ = 1, η₁ = 1) and sim₂ (α₂ r = (r + 1)/2, ε₂ = 1, η₂ = 0) via LaxSim.compAdditive to ε₁₂ = 3, η₁₂ = 2, and certifies Viability.Kernel P (fun u => 22 ≤ u.1) (40, 0) via lax_kernel_of_certificate with Δ = 6.",
+      "en": "Concrete 2-scale non-lumping witness: WitnessTwoScale refutes ProjectedLaws.reduced_law_exists_iff constructively at both π₁, π₂, and π₂ ∘ π₁ via explicit sectionMaps, composes sim₁ (α₁ = id, ε₁ = 1, η₁ = 1) and sim₂ (α₂ r = (r + 1)/2, ε₂ = 1, η₂ = 0) via LaxSim.compAdditive to ε₁₂ = 3, η₁₂ = 2, and certifies Viability.Kernel P (fun u => 22 ≤ u.1) (40, 0) via lax_kernel_of_certificate with Δ = 6. sim₂'s boundary block is one call of damp_block: a reading π with distNat (π (damp m x)) (damp m' (π x)) ≤ 1 for every x gives distNat (π (damp m x)) (damp m' y) ≤ (r + 1) / 2 + 1 whenever distNat (π x) y ≤ r.",
       "declarations": [
         "Becoming.WitnessTwoScale.damp",
         "Becoming.WitnessTwoScale.damp40",
         "Becoming.WitnessTwoScale.damp20",
         "Becoming.WitnessTwoScale.damp_lip",
+        "Becoming.WitnessTwoScale.double_half_close",
+        "Becoming.WitnessTwoScale.damp_double_close",
+        "Becoming.WitnessTwoScale.damp_block",
         "Becoming.WitnessTwoScale.next",
         "Becoming.WitnessTwoScale.P",
         "Becoming.WitnessTwoScale.guardS",
@@ -147,6 +150,50 @@
         "Becoming.WitnessChain.raised_no_radius",
         "Becoming.WitnessChain.raised_leaves"
       ]
+    },
+    {
+      "en": "Moduli other than the identity: two links that read a one-phase damping process doubled (doubleLink, gain (r + 1) / 2, boundary slack 1, excursion slack 0, its block one call of damp_block with damp_double_close) are put below the tower, so doubleTower has moduli d ↦ 2d on links 0 and 1 and the identity above. For every push profile, set point, depth n + 1 and family of monotone moduli for which the projections are Lipschitz, a radius meeting the absorption premise keeps the doubled-twice reading of the tower's level n within the certified margin (double_kernel_of_absorbs, one call of lax_kernel_of_chain_certificate). At pushes 4, set point 20 and depth 4 the composed slack is 53 and 100 (fours_eps, fours_eta), every absorbing radius is at least 106 and the margin is 206 (fours_least, fours_kernel); with every composed modulus taken as the identity the sums are 15 and 26 and the radius 30 is accepted with margin 56, which a reachable state leaves (fours_leaves_id), so the identity is not a modulus of the chain's projections (identity_not_modulus).",
+      "declarations": [
+        "Becoming.WitnessChain.unit_len1",
+        "Becoming.WitnessChain.unit_lt1",
+        "Becoming.WitnessChain.doubleRead",
+        "Becoming.WitnessChain.doubleLink",
+        "Becoming.WitnessChain.doubleΦ",
+        "Becoming.WitnessChain.doubleP",
+        "Becoming.WitnessChain.doubleDown",
+        "Becoming.WitnessChain.doubleRefine",
+        "Becoming.WitnessChain.doubleRefine_zero",
+        "Becoming.WitnessChain.doubleRefine_reads_zero",
+        "Becoming.WitnessChain.doubleSim",
+        "Becoming.WitnessChain.doubleCompat",
+        "Becoming.WitnessChain.doubleMod",
+        "Becoming.WitnessChain.doubleMod_mono",
+        "Becoming.WitnessChain.doubleMod_lip",
+        "Becoming.WitnessChain.doubleRadius",
+        "Becoming.WitnessChain.doubleAbsorb",
+        "Becoming.WitnessChain.doubleTower",
+        "Becoming.WitnessChain.DoubleAbsorbs",
+        "Becoming.WitnessChain.doubleMargin",
+        "Becoming.WitnessChain.doubleProj_fst",
+        "Becoming.WitnessChain.double_epoch_start",
+        "Becoming.WitnessChain.double_kernel_of_absorbs",
+        "Becoming.WitnessChain.fours",
+        "Becoming.WitnessChain.fours_eps",
+        "Becoming.WitnessChain.fours_eta",
+        "Becoming.WitnessChain.fours_eps_id",
+        "Becoming.WitnessChain.fours_eta_id",
+        "Becoming.WitnessChain.fours_absorbs",
+        "Becoming.WitnessChain.fours_least",
+        "Becoming.WitnessChain.fours_margin",
+        "Becoming.WitnessChain.fours_kernel",
+        "Becoming.WitnessChain.fours_absorbs_id",
+        "Becoming.WitnessChain.fours_not_absorbs_30",
+        "Becoming.WitnessChain.fours_least_id",
+        "Becoming.WitnessChain.fours_margin_id",
+        "Becoming.WitnessChain.fours_leaves_id",
+        "Becoming.WitnessChain.identity_not_modulus",
+        "Becoming.WitnessChain.fours_direct"
+      ]
     }
   ],
   "hypotheses": [
@@ -180,7 +227,7 @@
       "kind": "scope"
     },
     {
-      "en": "Every instance built (towerFlowSimPack, WitnessChain.tower) has identity moduli, so the composition of moduli in chain_eps and chain_eta is proved and not exercised; the witness's refinements are the constant k ↦ 2k.",
+      "en": "towerFlowSimPack and WitnessChain.tower have identity moduli. WitnessChain.doubleTower has moduli d ↦ 2d on two links and the identity above: at pushes 4 and depth 4 its accumulated slack is 53 and 100 against 15 and 26 with every composed modulus taken as the identity, and with the identity the certified margin (56) is left by a reachable state, so the identity is not a modulus there (identity_not_modulus). Its certificate, 206 (fours_kernel), is above the bound 160 that the tower's own kernel gives read through the same doubling (fours_direct); no single declaration states that comparison.",
       "kind": "scope"
     },
     {
@@ -201,7 +248,7 @@
     "en": "Core run receipt 20261129T114252.395821Z (becoming-verification.json, status passed, 482 modules) binds the five cited Lean sources by hash: MultiScaleViability (79 declarations, 38 theorems), MultiScaleTowerBridge (20, 11), Tower (9, 6), LaxChain (12, 8) and LaxChainWitness (52, 31), every declaration with an empty axiom report."
   },
   "next_delta": {
-    "en": "An instance with a non-identity modulus, so that the composition of moduli in the chain law does work; then real or stochastic contraction bounds for the macro guarantees in a Mathlib periphery module."
+    "en": "Real or stochastic contraction bounds for the macro guarantees in a Mathlib periphery module."
   },
   "correspondence": {
     "en": "Reading: coarse oversight need not satisfy exact state lumping so long as block boundaries track a contractive macro model within slack Δ and inter-sample excursion stays inside the margin β Δ + η."
@@ -285,6 +332,9 @@
         "Becoming.WitnessTwoScale.damp40",
         "Becoming.WitnessTwoScale.damp20",
         "Becoming.WitnessTwoScale.damp_lip",
+        "Becoming.WitnessTwoScale.double_half_close",
+        "Becoming.WitnessTwoScale.damp_double_close",
+        "Becoming.WitnessTwoScale.damp_block",
         "Becoming.WitnessTwoScale.next",
         "Becoming.WitnessTwoScale.P",
         "Becoming.WitnessTwoScale.guardS",
@@ -399,7 +449,46 @@
         "Becoming.WitnessChain.raised_margin",
         "Becoming.WitnessChain.raised_accepted_margin",
         "Becoming.WitnessChain.raised_no_radius",
-        "Becoming.WitnessChain.raised_leaves"
+        "Becoming.WitnessChain.raised_leaves",
+        "Becoming.WitnessChain.unit_len1",
+        "Becoming.WitnessChain.unit_lt1",
+        "Becoming.WitnessChain.doubleRead",
+        "Becoming.WitnessChain.doubleLink",
+        "Becoming.WitnessChain.doubleΦ",
+        "Becoming.WitnessChain.doubleP",
+        "Becoming.WitnessChain.doubleDown",
+        "Becoming.WitnessChain.doubleRefine",
+        "Becoming.WitnessChain.doubleRefine_zero",
+        "Becoming.WitnessChain.doubleRefine_reads_zero",
+        "Becoming.WitnessChain.doubleSim",
+        "Becoming.WitnessChain.doubleCompat",
+        "Becoming.WitnessChain.doubleMod",
+        "Becoming.WitnessChain.doubleMod_mono",
+        "Becoming.WitnessChain.doubleMod_lip",
+        "Becoming.WitnessChain.doubleRadius",
+        "Becoming.WitnessChain.doubleAbsorb",
+        "Becoming.WitnessChain.doubleTower",
+        "Becoming.WitnessChain.DoubleAbsorbs",
+        "Becoming.WitnessChain.doubleMargin",
+        "Becoming.WitnessChain.doubleProj_fst",
+        "Becoming.WitnessChain.double_epoch_start",
+        "Becoming.WitnessChain.double_kernel_of_absorbs",
+        "Becoming.WitnessChain.fours",
+        "Becoming.WitnessChain.fours_eps",
+        "Becoming.WitnessChain.fours_eta",
+        "Becoming.WitnessChain.fours_eps_id",
+        "Becoming.WitnessChain.fours_eta_id",
+        "Becoming.WitnessChain.fours_absorbs",
+        "Becoming.WitnessChain.fours_least",
+        "Becoming.WitnessChain.fours_margin",
+        "Becoming.WitnessChain.fours_kernel",
+        "Becoming.WitnessChain.fours_absorbs_id",
+        "Becoming.WitnessChain.fours_not_absorbs_30",
+        "Becoming.WitnessChain.fours_least_id",
+        "Becoming.WitnessChain.fours_margin_id",
+        "Becoming.WitnessChain.fours_leaves_id",
+        "Becoming.WitnessChain.identity_not_modulus",
+        "Becoming.WitnessChain.fours_direct"
       ],
       "sha256": "46ee68dd0166902a0ac36915f934a91bd6f1b9dbffe4bde786cb44c38c06c3d4"
     },
@@ -464,6 +553,9 @@
     },
     {
       "en": "29 November 2026: added the N-level chain law (Becoming.LaxChain: LaxSim.chain, chain_eps, chain_eta, lax_kernel_of_chain_certificate) and its push-and-damp instance and contrast (Becoming.LaxChainWitness) as three laws, with their limits in does_not_show and a hypothesis for the chain. The tower law now says towerSim is LaxSim.chain at T.refine, TowerSimPack is ChainPack there and Tower.reads is readsAlong T.refine, and lists towerFlowSimPack_eps and towerFlowSimPack_eta; no earlier theorem became a call. Title and statement now include chains of any depth, with the absorbing radius and guard margin they need, and carry no Lean names; validation scope, next step, references and proof bindings are set to the core receipt 20261129T114252.395821Z."
+    },
+    {
+      "en": "29 November 2026 (second round): WitnessTwoScale gains double_half_close, damp_double_close and damp_block, and sim₂'s boundary block is now one call of damp_block. Becoming.LaxChainWitness imports Becoming.PremiseRecognition and gains the doubling chain (unit_len1, unit_lt1, doubleRead, doubleLink, which calls damp_block with damp_double_close; doubleΦ, doubleP, doubleDown, doubleRefine, doubleRefine_zero, doubleRefine_reads_zero, doubleSim, doubleCompat, doubleMod, doubleMod_mono, doubleMod_lip, doubleRadius, doubleAbsorb, doubleTower, DoubleAbsorbs, doubleMargin, doubleProj_fst, double_epoch_start; double_kernel_of_absorbs, one call of lax_kernel_of_chain_certificate) and its instance at pushes 4 (fours, fours_eps, fours_eta, fours_eps_id, fours_eta_id, fours_absorbs, fours_least, fours_margin, fours_kernel, fours_absorbs_id, fours_not_absorbs_30, fours_least_id, fours_margin_id, fours_leaves_id, identity_not_modulus, fours_direct), as a seventh law, in which the moduli d ↦ 2d change the accumulated slack and the identity is refuted as a modulus. The scope limit on identity moduli and the next step on a non-identity modulus are replaced. Validation scope and reference hashes are refreshed from the next core receipt."
     }
   ]
 }

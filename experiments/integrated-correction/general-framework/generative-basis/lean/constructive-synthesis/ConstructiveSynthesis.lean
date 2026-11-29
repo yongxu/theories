@@ -2,7 +2,7 @@ import ConstructiveSynthesis.PartialObsSynthesis
 import ConstructiveSynthesis.APSSelfGeneration
 import ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture
 import ConstructiveSynthesis.VilleSupermartingale
-import ConstructiveSynthesis.DiscreteMetastability
+import ConstructiveSynthesis.ExponentialBarrierCrossing
 import ConstructiveSynthesis.WaldChernoffDetection
 import ConstructiveSynthesis.NonStationarySGDTracking
 import ConstructiveSynthesis.StochasticDissipativity
@@ -12,9 +12,9 @@ import ConstructiveSynthesis.GfpBridge
 /-!
 # Constructive Synthesis Flagship Package (`ConstructiveSynthesis`)
 
-AI-written (Wave 3A/3B Packaging, 28 November 2026). Umbrella module uniting the seven flagship
+Wave 3A/3B Packaging, 28 November 2026. Umbrella module uniting the seven flagship
 constructive synthesis, strategic self-generation, reflective capture, anytime-valid monitoring,
-metastability, active sequential detection, and non-stationary online tracking modules:
+exponential barrier-crossing bound, active sequential detection, and non-stationary online tracking modules:
 
 1. `ConstructiveSynthesis.PartialObsSynthesis` (`ConstructiveSynthesis.PartialObs`):
    Knaster–Tarski belief-game synthesis (`winningBelief_iff_exists_safe_obs_policy`), computable
@@ -37,10 +37,11 @@ metastability, active sequential detection, and non-stationary online tracking m
    Anytime-valid finite-tree Ville maximal inequality (`anytime_ville_inequality`), exact
    sharpness witness (`anytime_ville_inequality_sharp`), and composite-null Krichevsky–Trofimov /
    Jeffreys e-process certification (`kt_jeffreys_eprocess_anytime_valid`).
-5. `ConstructiveSynthesis.DiscreteMetastability` (`ConstructiveSynthesis.Metastability`):
-   Variational Donsker–Varadhan Kramers barrier exit bound (`kramers_exit_from_dv_variational`),
-   additive-slack finite-horizon Kramers exit bound (`kramers_additive_slack_exit_bound`), and
-   concrete biased-walk Cramér witness (`biasedWalk_kramers_exit_bound`).
+5. `ConstructiveSynthesis.ExponentialBarrierCrossing` (`ConstructiveSynthesis.BarrierCrossing`):
+   exponential-supermartingale bound on crossing a barrier within every horizon from the
+   variational Donsker–Varadhan premise (`crossing_le_exp_of_dvObjective`), the additive-slack
+   finite-horizon bound (`crossing_le_of_additive_slack`), and a ±1 walk drifting away from the
+   barrier at the Cramér tilt (`biasedWalk_crossing_le_ratio_pow`); no exit-time asymptotics.
 6. `ConstructiveSynthesis.WaldChernoffDetection` (`ConstructiveSynthesis.WaldChernoff`):
    Adaptive KL chain rule & Wald–Chernoff expected sample-time lower bound
    (`wald_chernoff_lower_bound`), passive blindness vs. active probe sharp separation
@@ -172,7 +173,7 @@ theorem constructive_synthesis_master_theorem :
             (Ville.crossed (Ville.bernoulliEProcess p₀
               (Ville.ktForecast p₀ (1 / 2) 1 (max p₀ (1 - (1 : ℝ) / 10 ^ 9)))) (1 / α))
             [] T ≤ α)) ∧
-    -- 5. DiscreteMetastability: variational DV Kramers, additive-slack Kramers & biased-walk witness
+    -- 5. ExponentialBarrierCrossing: variational DV premise, additive slack & ±1 walk instance
     ((∀ (Obs : Type) [Fintype Obs] (K : List Obs → ObservationalFidelity.FinDist Obs)
         (V : List Obs → ℝ) (U β : ℝ),
         0 < β →
@@ -185,14 +186,14 @@ theorem constructive_synthesis_master_theorem :
         ∀ T : ℕ, Ville.treeProb K (Ville.crossed V U) [] T ≤ Real.exp (-β * (U - V []))) ∧
       (∀ (Obs : Type) [Fintype Obs] (K : List Obs → ObservationalFidelity.FinDist Obs)
         (V : List Obs → ℝ) (U β ε : ℝ),
-        0 < β → 0 ≤ ε → Metastability.ExpAdditiveSlackBarrier K V U β ε →
+        0 < β → 0 ≤ ε → BarrierCrossing.ExpAdditiveSlackBarrier K V U β ε →
         ∀ T : ℕ,
           Ville.treeProb K (Ville.crossed V U) [] T ≤
             (1 + (T : ℝ) * ε * Real.exp (-β * V [])) * Real.exp (-β * (U - V []))) ∧
       (∀ (p : ℝ) (hp0 : 0 < p) (hpHalf : p < 1 / 2) (k T : ℕ),
         let K : List Bool → ObservationalFidelity.FinDist Bool :=
           fun _ => Ville.bernoulliDist p hp0.le (by linarith)
-        Ville.treeProb K (Ville.crossed Metastability.biasedWalkStorage (k : ℝ)) [] T ≤
+        Ville.treeProb K (Ville.crossed BarrierCrossing.biasedWalkStorage (k : ℝ)) [] T ≤
           (p / (1 - p)) ^ k)) ∧
     -- 6. WaldChernoffDetection: Wald-Chernoff lower bound, active-probe separation & clocks wall
     ((∀ (Act Obs : Type) [Fintype Act] [Nonempty Act] [Fintype Obs]
@@ -291,10 +292,10 @@ theorem constructive_synthesis_master_theorem :
     fun _ hα0 hα1 => Ville.anytime_ville_inequality_sharp hα0 hα1,
     fun K _ _ hα hp₀0 hp₀1 hnull T => Ville.kt_jeffreys_eprocess_anytime_valid K hα hp₀0 hp₀1 hnull T⟩,
    ⟨fun _ _ K V _ _ hβ hfull hvar T =>
-      Metastability.kramers_exit_from_dv_variational K V hβ hfull hvar T,
+      BarrierCrossing.crossing_le_exp_of_dvObjective K V hβ hfull hvar T,
     fun _ _ K V _ _ _ hβ hε hslack T =>
-      Metastability.kramers_additive_slack_exit_bound K V hβ hε hslack T,
-    fun _ hp0 hpHalf k T => Metastability.biasedWalk_kramers_exit_bound hp0 hpHalf k T⟩,
+      BarrierCrossing.crossing_le_of_additive_slack K V hβ hε hslack T,
+    fun _ hp0 hpHalf k T => BarrierCrossing.biasedWalk_crossing_le_ratio_pow hp0 hpHalf k T⟩,
    ⟨fun _ _ _ _ _ P₁ P₀ hAC test T _ _ hα hβ hsum hKLpos =>
       WaldChernoff.wald_chernoff_lower_bound P₁ P₀ hAC test T hα hβ hsum hKLpos,
     WaldChernoff.passive_blindness_vs_active_probe_separation,

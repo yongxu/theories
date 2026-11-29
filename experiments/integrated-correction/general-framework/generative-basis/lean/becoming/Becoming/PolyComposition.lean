@@ -6,7 +6,7 @@ import Becoming.RelSpan
 /-!
 # Polynomial composition: mode-dependent ports, anchored self-modification, serialized reconfiguration, and coupled-substrate small gain
 
-This module (`AI-written` for Wave U3, `L1`, `0`-axiom `Init`-only core) extends
+This module (Wave U3, `L1`, `0`-axiom `Init`-only core) extends
 `Becoming.OpenComposition`, `Becoming.Reconfiguration`, and `Becoming.PoolFromCourse` with:
 
 * **Part 0:** Shared zero-axiom helpers for port-list draw summation (`sumPortDraws`,
@@ -32,12 +32,12 @@ This module (`AI-written` for Wave U3, `L1`, `0`-axiom `Init`-only core) extends
   `OpenSubLaxSim`), the product of two open lax simulations over one substrate
   (`composeTol`, `pairPortProcess`, `openPort_compose_trace`, `OpenSubLaxSim.compose`), the
   one-component closing law (`closedMacroProcess`, `closeOneStepGain`, `closeBlockGain`,
-  `closed_excursion_bound`, `closed_laxSim`, `closed_lax_kernel`), the binary small-gain theorem
+  `closed_excursion_bound`, `closed_laxSim`, `closed_lax_kernel_with`, `closed_lax_kernel`), the binary small-gain theorem
   as its application to `OpenSubLaxSim.compose` (`jointOneStepGain`, `coupledBlockGain`,
   `coupled_closed_laxSim`, `coupled_closed_lax_kernel`), and `CoupledSmallGainWitness`.
 
 All declarations compile from Lean's prelude alone with empty axiom reports (`0` axioms, complete proofs).
--- AI-written, 24 November 2026
+-- 24 November 2026
 -/
 
 namespace Becoming.PolyComposition
@@ -2810,10 +2810,52 @@ theorem laxSim_trace_epoch {S A Q B : Type}
       sim.Epoch t s → Trace P s w u → sim.Epoch (t + w.length) u :=
   sim.epoch_trace
 
+/-- **Closing one open component, with any floor predicate** (`closed_lax_kernel_with`):
+from a macro certificate `certQ` of `closedMacroProcess RX RC drawQ`, absorption `α Δ + ε ≤ Δ`
+of `closed_laxSim`, a margin `margin` giving `P u` at every fine state `u` whose macro value is
+within `β Δ + η` of a guarded macro state, initial epochs and `initQ`, the closed system
+`closedProcess C c ..` started at `(x₀, init)` has `Viability.Kernel` of `P u ∧ c.K u.2`. `P` may
+read the component's state as well as the substrate. -/
+theorem closed_lax_kernel_with
+    {Ext Env QX BX S Obs Dist Int QC BC : Type}
+    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
+    {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat}
+    (strict_σ : Strict σ) (Mstride : Nat) (stride_le : ∀ k, σ (k + 1) - σ k ≤ Mstride)
+    {MX : SlackDist QX}
+    {C : OpenComposition.OpenComponent S Obs Dist Int Ext} {init : S}
+    (c : OpenComposition.InterfaceContract C init) (obs : (Ext → Nat) → Obs)
+    {RC : Process QC (QX × BC)} {πC : S → QC} {drawQ : QC → Ext → Nat} {MC : SlackDist QC}
+    (channel : Bool → Nat → Env → Bool)
+    (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX)
+    (simC : OpenSubLaxSim C c.tol obs RC πC drawQ σ MC MX πX simX.EpochX simX.EpochQX)
+    {guardQ KQ : QX × QC → Prop}
+    (certQ : Viability.Certificate (closedMacroProcess RX RC drawQ) guardQ KQ)
+    (P : (Ext → Nat) × S → Prop) (Δ : Nat)
+    (absorb :
+      (closed_laxSim strict_σ Mstride stride_le c obs channel simX simC).α Δ +
+      (closed_laxSim strict_σ Mstride stride_le c obs channel simX simC).ε ≤ Δ)
+    (margin : ∀ (q : QX × QC) (u : (Ext → Nat) × S), guardQ q →
+      (OpenComposition.SlackDist.max MX MC).d (πX u.1, πC u.2) q ≤
+        (closed_laxSim strict_σ Mstride stride_le c obs channel simX simC).β Δ +
+        (closed_laxSim strict_σ Mstride stride_le c obs channel simX simC).η →
+      P u)
+    {x₀ : Ext → Nat} (epX₀ : simX.EpochX (σ 0) x₀) (epC₀ : simC.Epoch (σ 0) init)
+    (initQ : KQ (πX x₀, πC init)) :
+    Viability.Kernel (OpenComposition.closedProcess C c obs channel G envDraw jointAdm)
+      (fun u => P u ∧ c.K u.2) (x₀, init) := by
+  let sim := closed_laxSim strict_σ Mstride stride_le c obs channel simX simC
+  have hP : Viability.Kernel (OpenComposition.closedProcess C c obs channel G envDraw jointAdm)
+      P (x₀, init) :=
+    lax_kernel_of_certificate sim certQ Δ absorb margin ⟨epX₀, epC₀, c.init_in⟩ initQ
+  intro u ⟨w, tr⟩
+  exact ⟨hP u ⟨w, tr⟩, (laxSim_trace_epoch sim ⟨epX₀, epC₀, c.init_in⟩ tr).2.2⟩
+
 /-- **Closing law for one open component** (`closed_lax_kernel`): from a macro certificate
 `certQ` of `closedMacroProcess RX RC drawQ`, absorption `α Δ + ε ≤ Δ` of `closed_laxSim`, a
 substrate margin `margin` at radius `β Δ + η`, initial epochs and `initQ`, the closed system
-`closedProcess C c ..` started at `(x₀, init)` has `Viability.Kernel` of `closedGuard C c x_crit`. -/
+`closedProcess C c ..` started at `(x₀, init)` has `Viability.Kernel` of `closedGuard C c x_crit`.
+Proved as `closed_lax_kernel_with` at the substrate floor, with the contract's caps read off
+`c.K` by `c.cert.within`. -/
 theorem closed_lax_kernel
     {Ext Env QX BX S Obs Dist Int QC BC : Type}
     {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
@@ -2840,16 +2882,11 @@ theorem closed_lax_kernel
     {x₀ : Ext → Nat} (epX₀ : simX.EpochX (σ 0) x₀) (epC₀ : simC.Epoch (σ 0) init)
     (initQ : KQ (πX x₀, πC init)) :
     Viability.Kernel (OpenComposition.closedProcess C c obs channel G envDraw jointAdm)
-      (OpenComposition.closedGuard C c x_crit) (x₀, init) := by
-  let sim := closed_laxSim strict_σ Mstride stride_le c obs channel simX simC
-  have hSub :
-      Viability.Kernel (OpenComposition.closedProcess C c obs channel G envDraw jointAdm)
-        (fun u => ∀ k, x_crit k ≤ u.1 k) (x₀, init) :=
-    lax_kernel_of_certificate sim certQ Δ absorb margin ⟨epX₀, epC₀, c.init_in⟩ initQ
-  intro u ⟨w, tr⟩
-  have hXCrit : ∀ k, x_crit k ≤ u.1 k := hSub u ⟨w, tr⟩
-  have epU := laxSim_trace_epoch sim ⟨epX₀, epC₀, c.init_in⟩ tr
-  exact ⟨hXCrit, c.cert.within u.2 epU.2.2⟩
+      (OpenComposition.closedGuard C c x_crit) (x₀, init) :=
+  fun u hu =>
+    let h := closed_lax_kernel_with strict_σ Mstride stride_le c obs channel simX simC certQ
+      (fun u => ∀ k, x_crit k ≤ u.1 k) Δ absorb margin epX₀ epC₀ initQ u hu
+    ⟨h.1, c.cert.within u.2 h.2⟩
 
 /-- Single micro-step excursion amplification across substrate and both components: the
 one-component amplification `closeOneStepGain` of `simA.compose simB`. -/

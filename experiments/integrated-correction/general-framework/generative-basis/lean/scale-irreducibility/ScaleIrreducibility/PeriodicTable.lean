@@ -7,7 +7,7 @@ import UniversalKernel.Instances
 /-!
 # Unified `L0–L3` Periodic Table of Scale Irreducibility & Constructive Hierarchy (`PeriodicTable`)
 
-AI-written (27 November 2026; unified across `#22 ScaleIrreducibility` and `#20 UniversalKernel`).
+27 November 2026; unified across `#22 ScaleIrreducibility` and `#20 UniversalKernel`.
 Single canonical Periodic Table uniting `L0`/`L1` (`Becoming.Viability`, `ScaleIrreducibility.Core`,
 `0` axioms), `L2` (`ScaleIrreducibility.ContinuousMargin`), and `L3`
 (`UniversalKernel.PeriodicTable` + `ScaleIrreducibility.OperatorBoundary`) across four quadrants:

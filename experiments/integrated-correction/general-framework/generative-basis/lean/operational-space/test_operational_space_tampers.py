@@ -677,6 +677,45 @@ class TestOperationalSpaceRule9Joins(unittest.TestCase):
             label="WillemsDissipative kernel dissipative laws",
         )
 
+    def test_willems_real_scale_is_the_one_real_ordered_scale(self) -> None:
+        twin, canon = "OperationalSpace.Willems.realScale", "OperationalSpace.realOrderedScale"
+        probe_src = (
+            "import Lean\n"
+            "import OperationalSpace.WillemsDissipative\n\n"
+            "open Lean in\n"
+            "#eval show MetaM Unit from do\n"
+            "  let env ← getEnv\n"
+            f"  let twin : Name := `{twin}\n"
+            f"  let canon : Name := `{canon}\n"
+            "  let some (.defnInfo d) := env.find? twin\n"
+            "    | throwError s!\"Rule 9 twin is not a definition {twin}\"\n"
+            "  match ← getReducibilityStatus twin with\n"
+            "  | .reducible => pure ()\n"
+            "  | _ => throwError s!\"Rule 9 twin is not reducible {twin}\"\n"
+            "  let ok ← Meta.lambdaTelescope d.value fun xs body =>\n"
+            "    pure (body.getAppFn.isConstOf canon && body.getAppArgs == xs)\n"
+            "  unless ok do\n"
+            "    throwError s!\"Rule 9 twin body is not {canon} applied to its binders: {twin}\"\n"
+            "  IO.println s!\"RULE9_FOLDED {twin} -> {canon}\"\n"
+        )
+        with tempfile.TemporaryDirectory(prefix="opspace-rule9-fold-") as td:
+            fpath = Path(td) / "Rule9FoldProbe.lean"
+            fpath.write_text(probe_src, encoding="utf-8")
+            res = run_lean(self.command, self.mpaths, [str(fpath)], extra_lean_paths=[Path(td)])
+        combined = res.stdout + res.stderr
+        self.assertEqual(res.returncode, 0, f"Willems real scale fold probe failed:\n{combined}")
+        self.assertIn(f"RULE9_FOLDED {twin} -> {canon}", res.stdout, f"missing fold marker:\n{combined}")
+        self._run_rule9_probe(
+            imports=["OperationalSpace.WillemsDissipative"],
+            checks=[
+                (
+                    "OperationalSpace.Willems.realScale_rightCancellative",
+                    "OperationalSpace.realOrderedScale_rightCancellative",
+                ),
+            ],
+            label="Willems real scale right cancellation",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -136,16 +136,17 @@ Evidence: core receipt 20261129T114252.395821Z (Tower, MultiScaleTowerBridge, La
   LaxChainWitness), empty axiom reports.
 Boundary: sufficient, not necessary; not attained (certified 10 against 5 reached).
   tower_kernel_transfer (depth-free margin) and WitnessTwoScale.viability_kernel (additive fine
-  link) are not cases. Contractive links only. Every instance built (towerFlowSimPack,
-  WitnessChain.tower) has identity moduli, so the composition of moduli is proved and not
-  exercised; the witness's refinements are the constant k -> 2k. No old
-  theorem became a call; the definitions towerSim, TowerSimPack and Tower.reads did.
+  link) are not cases. Contractive links only. towerFlowSimPack and WitnessChain.tower have
+  identity moduli; the second round's doubling chain (below) has moduli d -> 2d on two links.
+  No old theorem became a call; the definitions towerSim, TowerSimPack and Tower.reads did.
 Integration: lax-multi-scale-viability gains the chain law, its instance and contrast, and
   the two stock-tower read-offs; the chain's output (a LaxSim along readsAlong rho (n + 1))
   meets lax_kernel_of_certificate's input.
 ```
 
 **What the reader found.** The law is real: `chain_eps` and `chain_eta` are inductions over every depth, and the witness passes the law's own premise expressions unchanged, so its numbers are about the law. Corrections taken: the docstring's "nonzero slack at every link" said more than the definitions (the base link's boundary slack is `0`), and was reworded as above; "at least 22 for every accepted radius" followed from two theorems and is now one (`raised_accepted_margin`), with the failure of the law's own condition stated (`raised_no_radius`); an index slip in the module docstring was fixed; the identity moduli were stated as a limit instead of adding an instance with a non-identity modulus. With the third push at 2 or 3 the certified margins are 14 and 18 and the deviations reached 7 and 9, so guard 10 holds where the law cannot certify it (a simulation, not Lean). A single direct link would certify 6 against the chain's 10 (an argument, not built).
+
+**Second round: moduli other than the identity.** Two links that read a one-phase damping process doubled (`WitnessChain.doubleLink`: gain `(r + 1) / 2`, boundary slack `1`, excursion slack `0`, one step per step) are put below the tower, so the chain `WitnessChain.doubleTower` has moduli `d ↦ 2 d` on links 0 and 1, the identity above, and strides 1, 1, 2, 2, 2. The block of each doubling link is one call of a new lemma `WitnessTwoScale.damp_block` (a reading that commutes with one damp step up to 1 gives a block within `(r + 1) / 2 + 1`) with `WitnessTwoScale.damp_double_close` (`distNat (2 * damp m x) (damp (2 m) (2 x)) ≤ 1` for every `m` and `x`); the boundary block of the old `WitnessTwoScale.sim₂` is now the same call with the halving reading, so `damp_block` sits below both. `double_kernel_of_absorbs` is one call of `lax_kernel_of_chain_certificate` for every push profile, set point, depth and family of monotone moduli for which the projections are Lipschitz. At pushes 4, set point 20 and depth 4: the composed boundary slack is 53 and the excursion slack 100, read through `chain_eps` and `chain_eta` (`fours_eps`, `fours_eta`); every absorbing radius is at least 106 (`fours_least`); the doubled-twice reading of level 3 started at 20 stays within 206 of 80 (`fours_kernel`). With every composed modulus taken as the identity the same sums are 15 and 26 (`fours_eps_id`, `fours_eta_id`), the radius 30 is accepted (`fours_absorbs_id`, `fours_least_id`) and rejected by the doubling moduli (`fours_not_absorbs_30`), and the margin would be 56; after 15 steps the value is 38 and the reading `152` is 72 from 80 (`fours_leaves_id`). So the law with the identity as modulus and that radius would certify a guard a reachable state leaves, and the identity is not a modulus of the chain's projections (`identity_not_modulus`). The tower's own kernel read through the same doubling gives 160 (`fours_direct`), below the chain's certificate 206; that comparison is of two theorems, and no single declaration states it. Evidence: one scratch build of `MultiScaleViability`, `LaxChain` and `LaxChainWitness`, empty axiom reports; the core run is the round's.
 
 ## (5) Closure of coupled lax composition
 
@@ -174,9 +175,17 @@ Boundary: the three-part instance shows the N-part law applies, not that it is n
   interval box x in [194,198], u_i in [97,100] is inductive (exhaustive enumeration outside Lean)
   and gives floor 194 against 188 from the law; floor_not_inductive_under_caps concerns only the
   contracts' box u <= 121. pair_lax_kernel's absorption is tight (7 + 1 <= 8 at Delta = 8). Every
-  instance has block stride 1. Breadth over one substrate, not depth: no sealed cluster is a
-  component of an outer substrate. coupled_closed_laxSim keeps its declared type while its Epoch
-  fields are now nested and its beta is in iterMap form.
+  instance has block stride 1. Depth is built in the second round (Becoming/
+  SealedLaxComposition.lean): a cluster with its own hidden substrate, sealed by hide, is an
+  open component of an outer substrate (OpenSubLaxSim.hide), closed at depth 2
+  (hide_closed_lax_kernel, through closed_lax_kernel_with); one sampling schedule for every
+  level, no environment draw on hidden sites, no theorem over depth, stride 1 in its instance,
+  where the theorem applies and is not needed (floors 199 and 182 by enumeration outside Lean,
+  against 189 and 174). The sealed contract InterfaceContract.hide carries the inner invariant
+  and caps only; with a never-warning inner contract hideContract's premises force zero hidden
+  caps (hide_silent_warn_forces_zero), so the hidden floor comes from the margin.
+  coupled_closed_laxSim keeps its declared type while its Epoch fields are now nested and its
+  beta is in iterMap form.
 Integration: polynomial-dynamic-interfaces-and-coupled-laxity's law on coupled closing is
   rewritten and gains the N-part, replacement and witness laws; compose's output meets
   closed_lax_kernel's input.
@@ -221,14 +230,14 @@ Integration: none in this lane; the records' sentences on the lock are owed.
 
 ## What remains open
 
-- Instances that make the unexercised parts do work: a chain with a non-identity modulus (join 4); a coupled instance with block stride at least 2, which needs a slower substrate and a new Lipschitz lemma family (join 5); an instance and a contrast of `Iteration.iter_iff_gfp` in the core (join 2, with row RA).
-- Depth in coupled composition: a cluster with its own hidden substrate as a component of an outer substrate (`OpenSubLaxSim.hide`, join 5).
+- Instances that make the unexercised parts do work: a coupled instance with block stride at least 2, which needs a slower substrate and a new Lipschitz lemma family (join 5); an instance and a contrast of `Iteration.iter_iff_gfp` in the core (join 2, with row RA).
+- Depth in coupled composition beyond depth 2 (join 5): `Becoming.SealedLaxComposition` seals a cluster with its own hidden substrate as a component of an outer substrate and closes it at depth 2; one theorem over every depth, a sampling schedule per level and environment draws on hidden sites are not built.
 - An instance where no small interval box closes, so that the N-part law is needed (join 5).
 - The twins left (join 3) and the Frame tier.
 - Outside the Lean: package receipts on the Mathlib side, the records and atlas entries of joins 1, 2, 3 and 6, the kernel page's sentences on what calls what, and the render.
 
 ## Lean and records
 
-- Lean: [`LaxChain.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxChain.lean), [`LaxChainWitness.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxChainWitness.lean), [`MultiScaleTowerBridge.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MultiScaleTowerBridge.lean), [`OpenLaxComposition.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenLaxComposition.lean), [`PolyComposition.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyComposition.lean), [`LockedReserve.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LockedReserve.lean), [`Kernel/DissipativeOpen.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean), [`Viability.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean), [`CommonResponse.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CommonResponse.lean).
+- Lean: [`LaxChain.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxChain.lean), [`LaxChainWitness.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxChainWitness.lean), [`MultiScaleTowerBridge.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MultiScaleTowerBridge.lean), [`OpenLaxComposition.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenLaxComposition.lean), [`SealedLaxComposition.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SealedLaxComposition.lean), [`OpenComposition.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenComposition.lean), [`PolyComposition.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyComposition.lean), [`LockedReserve.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LockedReserve.lean), [`Kernel/DissipativeOpen.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean), [`Viability.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean), [`CommonResponse.lean`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CommonResponse.lean).
 - Records changed: [lax-multi-scale-viability](../../../../../../theories/becoming/results/records/lax-multi-scale-viability.json), [polynomial-dynamic-interfaces-and-coupled-laxity](../../../../../../theories/becoming/results/records/polynomial-dynamic-interfaces-and-coupled-laxity.json).
 - Records named, not changed: [kept-at-the-length-of-a-list](../../../../../../theories/becoming/results/records/kept-at-the-length-of-a-list.json), [closed-capture](../../../../../../theories/becoming/results/records/closed-capture.json).

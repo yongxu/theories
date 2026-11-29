@@ -4,7 +4,7 @@ import OperationalSpace.WillemsDissipative
 /-!
 # A data-processing inequality is a dissipation inequality (`OperationalSpace.DPIAsDissipation`)
 
-AI-written (Round A, lane A4a, 29 November 2026). Joins two parts of Core Kernel II that did not
+Round A, lane A4a, 29 November 2026. Joins two parts of Core Kernel II that did not
 import one another: the base-norm data-processing inequality of `OperationalSpace.Base` and
 Willems' sublevel invariance of `OperationalSpace.WillemsDissipative`.
 

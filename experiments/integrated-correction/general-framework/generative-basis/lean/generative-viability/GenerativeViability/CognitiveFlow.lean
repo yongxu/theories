@@ -10,7 +10,7 @@ import GenerativeViability.Core
 /-!
 # Material–Cognitive Flow, Inhibitory Steering & Meta-Cognition (`GenerativeViability.CognitiveFlow`)
 
-AI-written (27 November 2026) on branch `feat/cognitive-flow-20261127`.
+27 November 2026 on branch `feat/cognitive-flow-20261127`.
 Zero Mathlib imports (`Init` + frozen `Becoming.*` + `GenerativeViability.Core` only),
 strictly zero axioms (`#print axioms` empty on every declaration), zero `sorry`/`admit`,
 and zero `MARKET_WORDS` in declaration names.

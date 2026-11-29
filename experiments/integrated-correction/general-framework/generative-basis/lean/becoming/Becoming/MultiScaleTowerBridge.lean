@@ -15,12 +15,12 @@ The tower composition is `Becoming.LaxChain`'s `LaxSim.chain` at the refinements
 (`LaxSim.TowerSimPack` is `LaxSim.ChainPack` there), so the composed stock-tower simulation's
 slack is read off `LaxSim.chain_eps` and `LaxSim.chain_eta`: no boundary slack, and excursion
 slack the sum of the per-level uptake bounds (`towerFlowSimPack_eps`, `towerFlowSimPack_eta`).
-(Paragraph AI-written, 29 November 2026.)
+(Paragraph 29 November 2026.)
 
 Extracted in Wave 3 (`ECW3`) so `Becoming.MultiScaleViability` drops `import Becoming.Tower`
 while keeping every fully qualified `Becoming.*` declaration name and type signature identical.
 
-AI-written, 27 November 2026. Every declaration compiles with an empty axiom report (`0` axioms).
+27 November 2026. Every declaration compiles with an empty axiom report (`0` axioms).
 -/
 
 namespace Becoming

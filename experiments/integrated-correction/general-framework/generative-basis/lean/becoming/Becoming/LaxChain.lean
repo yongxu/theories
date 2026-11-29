@@ -24,11 +24,12 @@ family of refinements `ρ 0, ρ 1, …` and states what the composition accumula
 Limits. The condition is sufficient, not necessary, and the margin is not claimed attained:
 `LaxSim.comp` charges each finer link its absorbing radius once in the boundary slack and again
 in the excursion slack. Only contractive links are composed (each finer link needs an absorbing
-radius); additive links (`α = id`, as in `LaxSim.compAdditive`) are not covered. The instances
-built (`towerFlowSimPack`, `WitnessChain.tower`) have identity moduli, so the moduli composition
-is proved here but not exercised by an instance.
+radius); additive links (`α = id`, as in `LaxSim.compAdditive`) are not covered.
+`towerFlowSimPack` and `WitnessChain.tower` have identity moduli; `WitnessChain.doubleTower` has
+moduli `d ↦ 2 d` on two links, where the identity is refuted as a modulus
+(`WitnessChain.identity_not_modulus`).
 
-AI-written, 29 November 2026. Every declaration compiles with an empty axiom report.
+29 November 2026. Every declaration compiles with an empty axiom report.
 -/
 
 namespace Becoming

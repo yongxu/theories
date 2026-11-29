@@ -35,9 +35,9 @@ AI-written (Wave 3A/3B Packaging, 28 November 2026) under `-O`-safe `unittest` (
    - (4) `VilleSupermartingale`: exact Ville sharpness at `α = 1/4` (claiming tighter bound `≤ 1/5`
      rejected) and composite-null violation (`w true = 3/4 > p₀ = 1/4` rejected by
      `kt_bernoulli_eprocess_anytime_valid`).
-   - (5) `DiscreteMetastability`: Kramers restoring-drift regime (`p = 1/4 < 1/2` succeeds vs.
-     uphill drift `p = 3/4` rejected by `biasedWalk_kramers_exit_bound`, and non-positive inverse
-     temperature `β = 0` rejected by `kramers_exponential_barrier_exit`).
+   - (5) `ExponentialBarrierCrossing`: drift-away regime (`p = 1/4 < 1/2` succeeds vs.
+     drift toward the barrier `p = 3/4` rejected by `biasedWalk_crossing_le_ratio_pow`, and
+     non-positive `β = 0` rejected by `crossing_le_exp`).
    - (6) `WaldChernoffDetection`: active probe (`maxActionKL = (1/2) * log 3 > 0`) achieves
      `α₁ + β₁ = 1/2 < 1` vs. passive blindness (`maxActionKL = 0` rejected by
      `wald_chernoff_lower_bound`, and claiming `α_T + β_T < 1` under passive channels rejected).
@@ -45,9 +45,9 @@ AI-written (Wave 3A/3B Packaging, 28 November 2026) under `-O`-safe `unittest` (
      certifies `Becoming.Viability.Kernel` vs. overshoot step size `η = 3/2 > 2/L` rejected and
      sub-asymptotic tracking radius `R = 1/2 < 1` rejected (escaping in 1 step).
 3. **Board Rule 9 `getUsedConstantsAsSet` Verification (`TestConstructiveSynthesisRule9Joins`):**
-   - `DiscreteMetastability.kramers_exit_from_dv_variational` calls
+   - `ExponentialBarrierCrossing.crossing_le_exp_of_dvObjective` calls
      `OperationalSpace.DonskerVaradhan.dvObjective_tiltedLaw`.
-   - `DiscreteMetastability.kramers_exponential_barrier_exit` calls
+   - `ExponentialBarrierCrossing.crossing_le_exp` calls
      `ConstructiveSynthesis.Ville.anytime_ville_inequality_live`.
    - `APSSelfGeneration.coexistence_preserves_not_entails` calls
      `Becoming.EvaluativeIndependence.Independent.cannot_entail_dep` and
@@ -484,49 +484,49 @@ class TestConstructiveSynthesisNegativeTampers(unittest.TestCase):
             "KT e-process certification under violated composite null (3/4 > 1/4)",
         )
 
-    def test_tamper_5_metastability_drift_and_temperature_walls(self) -> None:
+    def test_tamper_5_barrier_crossing_drift_and_temperature_walls(self) -> None:
         pos_src = (
-            "import ConstructiveSynthesis.DiscreteMetastability\n"
-            "open ConstructiveSynthesis.Metastability\n"
-            "theorem pos_metastability :\n"
+            "import ConstructiveSynthesis.ExponentialBarrierCrossing\n"
+            "open ConstructiveSynthesis.BarrierCrossing\n"
+            "theorem pos_barrier_crossing :\n"
             "    let K : List Bool → ObservationalFidelity.FinDist Bool :=\n"
             "      fun _ => ConstructiveSynthesis.Ville.bernoulliDist (1 / 4) (by norm_num) (by norm_num)\n"
             "    ConstructiveSynthesis.Ville.treeProb K\n"
             "      (ConstructiveSynthesis.Ville.crossed biasedWalkStorage (3 : ℝ)) [] 10 ≤\n"
             "      ((1 / 4 : ℝ) / (1 - 1 / 4)) ^ 3 :=\n"
-            "  biasedWalk_kramers_exit_bound (p := 1 / 4) (by norm_num) (by norm_num) 3 10\n"
+            "  biasedWalk_crossing_le_ratio_pow (p := 1 / 4) (by norm_num) (by norm_num) 3 10\n"
         )
-        self._assert_compiles_cleanly("PosMetastability.lean", pos_src, "Biased-walk Kramers bound p = 1/4")
+        self._assert_compiles_cleanly("PosBarrierCrossing.lean", pos_src, "Biased-walk crossing bound p = 1/4")
 
         neg_uphill = (
-            "import ConstructiveSynthesis.DiscreteMetastability\n"
-            "open ConstructiveSynthesis.Metastability\n"
-            "theorem neg_metastability_uphill :\n"
+            "import ConstructiveSynthesis.ExponentialBarrierCrossing\n"
+            "open ConstructiveSynthesis.BarrierCrossing\n"
+            "theorem neg_barrier_crossing_uphill :\n"
             "    let K : List Bool → ObservationalFidelity.FinDist Bool :=\n"
             "      fun _ => ConstructiveSynthesis.Ville.bernoulliDist (3 / 4) (by norm_num) (by norm_num)\n"
             "    ConstructiveSynthesis.Ville.treeProb K\n"
             "      (ConstructiveSynthesis.Ville.crossed biasedWalkStorage (3 : ℝ)) [] 10 ≤\n"
             "      ((3 / 4 : ℝ) / (1 - 3 / 4)) ^ 3 :=\n"
-            "  biasedWalk_kramers_exit_bound (p := 3 / 4) (by norm_num) (by norm_num) 3 10\n"
+            "  biasedWalk_crossing_le_ratio_pow (p := 3 / 4) (by norm_num) (by norm_num) 3 10\n"
         )
-        self._assert_rejected("NegMetastabilityUphill.lean", neg_uphill, "Kramers bound with uphill p = 3/4 ≥ 1/2")
+        self._assert_rejected("NegBarrierCrossingUphill.lean", neg_uphill, "Crossing bound with p = 3/4 ≥ 1/2")
 
         neg_zero_beta = (
-            "import ConstructiveSynthesis.DiscreteMetastability\n"
-            "open ConstructiveSynthesis.Metastability\n"
-            "theorem neg_metastability_zero_beta :\n"
+            "import ConstructiveSynthesis.ExponentialBarrierCrossing\n"
+            "open ConstructiveSynthesis.BarrierCrossing\n"
+            "theorem neg_barrier_crossing_zero_beta :\n"
             "    let K : List Bool → ObservationalFidelity.FinDist Bool :=\n"
             "      fun _ => ConstructiveSynthesis.Ville.bernoulliDist (1 / 4) (by norm_num) (by norm_num)\n"
             "    ConstructiveSynthesis.Ville.treeProb K\n"
             "      (ConstructiveSynthesis.Ville.crossed biasedWalkStorage (3 : ℝ)) [] 5 ≤\n"
             "      Real.exp (-(0 : ℝ) * ((3 : ℝ) - biasedWalkStorage [])) :=\n"
-            "  kramers_exponential_barrier_exit K biasedWalkStorage (U := 3) (β := 0) (by norm_num)\n"
+            "  crossing_le_exp K biasedWalkStorage (U := 3) (β := 0) (by norm_num)\n"
             "    (fun h _ => by simp [(K h).sum_eq_one]) 5\n"
         )
         self._assert_rejected(
-            "NegMetastabilityZeroBeta.lean",
+            "NegBarrierCrossingZeroBeta.lean",
             neg_zero_beta,
-            "kramers_exponential_barrier_exit with β = 0 (violates 0 < β)",
+            "crossing_le_exp with β = 0 (violates 0 < β)",
         )
 
     def test_tamper_6_wald_chernoff_passive_blindness_wall(self) -> None:
@@ -675,13 +675,13 @@ class TestConstructiveSynthesisRule9Joins(unittest.TestCase):
         self._run_rule9_probe(
             imports=["ConstructiveSynthesis"],
             checks=[
-                # OperationalSpace.DonskerVaradhan + Ville -> DiscreteMetastability
+                # OperationalSpace.DonskerVaradhan + Ville -> ExponentialBarrierCrossing
                 (
-                    "ConstructiveSynthesis.Metastability.kramers_exit_from_dv_variational",
+                    "ConstructiveSynthesis.BarrierCrossing.crossing_le_exp_of_dvObjective",
                     "OperationalSpace.DonskerVaradhan.dvObjective_tiltedLaw",
                 ),
                 (
-                    "ConstructiveSynthesis.Metastability.kramers_exponential_barrier_exit",
+                    "ConstructiveSynthesis.BarrierCrossing.crossing_le_exp",
                     "ConstructiveSynthesis.Ville.anytime_ville_inequality_live",
                 ),
                 # Becoming.EvaluativeIndependence -> APSSelfGeneration
@@ -743,7 +743,7 @@ class TestConstructiveSynthesisRule9Joins(unittest.TestCase):
                 ),
                 (
                     "ConstructiveSynthesis.constructive_synthesis_master_theorem",
-                    "ConstructiveSynthesis.Metastability.kramers_exit_from_dv_variational",
+                    "ConstructiveSynthesis.BarrierCrossing.crossing_le_exp_of_dvObjective",
                 ),
                 (
                     "ConstructiveSynthesis.constructive_synthesis_master_theorem",
@@ -784,6 +784,46 @@ class TestConstructiveSynthesisRule9Joins(unittest.TestCase):
                 ),
             ],
             label="ConstructiveSynthesis cross-layer & master Rule 9 joins",
+        )
+
+    def test_stochastic_real_scale_is_the_one_real_ordered_scale(self) -> None:
+        twin = "ConstructiveSynthesis.StochasticDissipativity.realOrderedScale"
+        canon = "OperationalSpace.realOrderedScale"
+        probe_src = (
+            "import Lean\n"
+            "import ConstructiveSynthesis.StochasticDissipativity\n\n"
+            "open Lean in\n"
+            "#eval show MetaM Unit from do\n"
+            "  let env ← getEnv\n"
+            f"  let twin : Name := `{twin}\n"
+            f"  let canon : Name := `{canon}\n"
+            "  let some (.defnInfo d) := env.find? twin\n"
+            "    | throwError s!\"Rule 9 twin is not a definition {twin}\"\n"
+            "  match ← getReducibilityStatus twin with\n"
+            "  | .reducible => pure ()\n"
+            "  | _ => throwError s!\"Rule 9 twin is not reducible {twin}\"\n"
+            "  let ok ← Meta.lambdaTelescope d.value fun xs body =>\n"
+            "    pure (body.getAppFn.isConstOf canon && body.getAppArgs == xs)\n"
+            "  unless ok do\n"
+            "    throwError s!\"Rule 9 twin body is not {canon} applied to its binders: {twin}\"\n"
+            "  IO.println s!\"RULE9_FOLDED {twin} -> {canon}\"\n"
+        )
+        with tempfile.TemporaryDirectory(prefix="cs-rule9-fold-") as td:
+            fpath = Path(td) / "Rule9FoldProbe.lean"
+            fpath.write_text(probe_src, encoding="utf-8")
+            res = run_lean(self.command, self.mpaths, [str(fpath)], extra_lean_paths=[Path(td)])
+        combined = res.stdout + res.stderr
+        self.assertEqual(res.returncode, 0, f"StochasticDissipativity real scale fold probe failed:\n{combined}")
+        self.assertIn(f"RULE9_FOLDED {twin} -> {canon}", res.stdout, f"missing fold marker:\n{combined}")
+        self._run_rule9_probe(
+            imports=["ConstructiveSynthesis.StochasticDissipativity"],
+            checks=[
+                (
+                    "ConstructiveSynthesis.StochasticDissipativity.realOrderedScale_rightCancellative",
+                    "OperationalSpace.realOrderedScale_rightCancellative",
+                ),
+            ],
+            label="StochasticDissipativity real scale right cancellation",
         )
 
 

@@ -4,7 +4,7 @@ import Becoming.ControlKernel
 /-!
 # Pillar 1's winning region as a case of the control kernel (`ConstructiveSynthesis.ControlBridge`)
 
-AI-written (Round A, lane A1b, 29 November 2026).
+Round A, lane A1b, 29 November 2026.
 
 The knowledge-game safety operator `safetyOp G` of a partial-observation game is the control
 step `Becoming.ControlKernel.ctrlOp` of one process: the belief process `beliefProc G`, whose

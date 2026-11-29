@@ -25,9 +25,10 @@ open lax simulation:
   (`third_part_contrast`), and the list law's hypotheses failing for those three parts at every
   radius `Δ ≤ 10` (`three_equal_parts_absorb_fails`).
 
-This is breadth over one substrate and one sampling schedule: no sealed cluster with its own
-hidden substrate is used as a component of an outer substrate. Every instance here has block
-stride `1`, so the excursion accumulation (`β`, `η`, the iterate) is not exercised by them.
+This is breadth over one substrate and one sampling schedule. A sealed cluster with its own
+hidden substrate used as a component of an outer substrate (depth) is in
+`Becoming.SealedLaxComposition`. Every instance here has block stride `1`, so the excursion
+accumulation (`β`, `η`, the iterate) is not exercised by them.
 
 All declarations have empty axiom reports.
 -/

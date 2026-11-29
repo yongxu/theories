@@ -6,7 +6,7 @@ import GenerativeCore
 /-!
 # The control kernel: choose an act, then every successor (`Becoming.ControlKernel`)
 
-AI-written (Round A, 29 November 2026). Core module: no Mathlib, every declaration has an empty
+Round A, 29 November 2026. Core module: no Mathlib, every declaration has an empty
 axiom report.
 
 The kernel's greatest fixed point `Modal.Gfp` has so far been used at one operator,

@@ -11,7 +11,7 @@ import Becoming.Junctures
 /-!
 # Reflective Capture, Competing Clocks, and `AG EF` Open-Future Preservation (`ConstructiveSynthesis.ReflectiveCapture`)
 
-AI-written (Wave 3A Crown 3, 28 November 2026). Pure `Init` + `Becoming.*` module (`0` axioms:
+Wave 3A Crown 3, 28 November 2026. Pure `Init` + `Becoming.*` module (`0` axioms:
 no Mathlib, no `propext`, no `Classical.choice`, no `Quot.sound`, no `funext`, clean non-financial
 naming per `08-METHOD.md`).
 

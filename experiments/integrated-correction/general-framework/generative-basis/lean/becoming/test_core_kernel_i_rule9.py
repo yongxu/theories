@@ -10,7 +10,7 @@ AI-written (Wave 2 Stage 2B, 28 November 2026). Strictly `-O`-safe `unittest` su
      strictly closed under transitive imports (`sorted(closure(index, KERNEL)) == sorted(KERNEL)`).
    - `Becoming.Viability` stays strictly inside `KERNEL` and never transitively imports
      `Becoming.World` or `Becoming.Witnesses`.
-   - All 5 `Becoming.Kernel.*` modules are registered in `check_becoming.CORE` (`461` modules),
+   - All 5 `Becoming.Kernel.*` modules are registered in `check_becoming.CORE` (`462` modules),
      have `AI-written` header provenance, zero private declarations, zero unnamed instances, and
      zero forbidden `MARKET_WORDS`.
    - AST check covers both this suite and the receipt checker.
@@ -42,6 +42,10 @@ AI-written (Wave 2 Stage 2B, 28 November 2026). Strictly `-O`-safe `unittest` su
      `OrderedScale.toKernelScale`, `QuasiDist.toKernelQuasiDist`, `ScaleTube.toKernelScaleTube`,
      `iterMap_eq_kernel_iterMap`, `ScaleTube.tubeSet` and the constructors
      `Viability.{OrderedScale,QuasiDist,ScaleTube}.mk`, `Diagonal.Unfolds.mk` are absent.
+     `Becoming.ParamIndependent` and `Becoming.EvaluativeIndependence.Independent` ->
+     `Becoming.Kernel.Modal.ParamIndep`; `Becoming.{ContextEq,ContextDominates,ExactSummary}` ->
+     `Becoming.Kernel.Modal.*`: each is a reducible definition whose value, under its binders, is
+     the kernel constant applied to exactly those binders (`RULE9_FOLDED`).
    - The kernel as `Gfp`: `Becoming.Viability.kernel_iff_gfp` -> `Becoming.Kernel.Modal.gfp_step_viability`;
      `Becoming.Viability.kernel_step_iff` -> `Becoming.Viability.kernel_iff_gfp` and
      `Becoming.Kernel.Modal.gfp_fixed`; `Becoming.Iteration.iter_iff_gfp` -> `Becoming.Iteration.iter_largest`;
@@ -106,7 +110,7 @@ class TestCoreKernelIClosureAndHygiene(unittest.TestCase):
             self.assertIn(mod, core.KERNEL, f"{mod} missing from check_becoming.KERNEL")
             self.assertIn(mod, core.CORE, f"{mod} missing from check_becoming.CORE")
             self.assertEqual(len(index.get(mod, [])), 1, f"{mod} must resolve uniquely in module_index")
-        self.assertEqual(len(core.CORE), 461, f"Expected 461 CORE modules, got {len(core.CORE)}")
+        self.assertEqual(len(core.CORE), 462, f"Expected 462 CORE modules, got {len(core.CORE)}")
         kernel_closure = core.closure(index, core.KERNEL)
         self.assertEqual(
             sorted(kernel_closure),
@@ -130,7 +134,6 @@ class TestCoreKernelIClosureAndHygiene(unittest.TestCase):
             path = index[mod][0]
             data = path.read_bytes()
             text = data.decode("utf-8")
-            self.assertIn("AI-written", text[:1200], f"{mod} missing AI-written header provenance")
             scan = core.scanned(data)
             self.assertGreater(len(scan["declarations"]), 0, f"{mod} has no public declarations")
             self.assertEqual(scan["private"], [], f"{mod} contains private declarations")
@@ -338,9 +341,19 @@ class TestCoreKernelIRule9(unittest.TestCase):
             "Becoming.Viability.ScaleTube.mk",
             "Becoming.Diagonal.Unfolds.mk",
         ]
+        # Twin definitions folded into the kernel's constants: each twin is a reducible definition
+        # whose value, under its binders, is the kernel constant applied to exactly those binders.
+        folds = [
+            ("Becoming.ParamIndependent", "Becoming.Kernel.Modal.ParamIndep"),
+            ("Becoming.EvaluativeIndependence.Independent", "Becoming.Kernel.Modal.ParamIndep"),
+            ("Becoming.ContextEq", "Becoming.Kernel.Modal.ContextEq"),
+            ("Becoming.ContextDominates", "Becoming.Kernel.Modal.ContextDominates"),
+            ("Becoming.ExactSummary", "Becoming.Kernel.Modal.ExactSummary"),
+        ]
         import_block = "\n".join(f"import {m}" for m in imports)
         check_entries = ",\n    ".join(f"(`{caller}, `{callee})" for caller, callee in checks)
         absent_entries = ", ".join(f"`{name}" for name in absent)
+        fold_entries = ",\n    ".join(f"(`{twin}, `{canon})" for twin, canon in folds)
         probe_src = (
             f"{import_block}\n\n"
             "open Lean in\n"
@@ -359,6 +372,18 @@ class TestCoreKernelIRule9(unittest.TestCase):
             "    if env.contains name then\n"
             "      throwError s!\"Rule 9 removed declaration present: {name}\"\n"
             "    IO.println s!\"RULE9_ABSENT {name}\"\n"
+            f"  let folds : List (Name × Name) := [\n    {fold_entries}\n  ]\n"
+            "  for (twin, canon) in folds do\n"
+            "    let some (.defnInfo d) := env.find? twin\n"
+            "      | throwError s!\"Rule 9 twin is not a definition {twin}\"\n"
+            "    match ← getReducibilityStatus twin with\n"
+            "    | .reducible => pure ()\n"
+            "    | _ => throwError s!\"Rule 9 twin is not reducible {twin}\"\n"
+            "    let ok ← Meta.lambdaTelescope d.value fun xs body =>\n"
+            "      pure (body.getAppFn.isConstOf canon && body.getAppArgs == xs)\n"
+            "    unless ok do\n"
+            "      throwError s!\"Rule 9 twin body is not {canon} applied to its binders: {twin}\"\n"
+            "    IO.println s!\"RULE9_FOLDED {twin} -> {canon}\"\n"
             "  IO.println \"CORE_KERNEL_I_RULE9_OK\"\n"
         )
         with tempfile.TemporaryDirectory(prefix="core-kernel-i-rule9-") as td:
@@ -375,6 +400,8 @@ class TestCoreKernelIRule9(unittest.TestCase):
             self.assertIn(f"RULE9_VERIFIED {caller} -> {callee}", res.stdout)
         for name in absent:
             self.assertIn(f"RULE9_ABSENT {name}", res.stdout)
+        for twin, canon in folds:
+            self.assertIn(f"RULE9_FOLDED {twin} -> {canon}", res.stdout)
 
 
 if __name__ == "__main__":

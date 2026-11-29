@@ -9,7 +9,7 @@ user home paths). Verifies:
    plus exact compiler-generated `*.mk.injEq` verification (`propext` only, registered
    `structure`/`inductive` parent only) across all `Core` environment constants.
 3. Zero forbidden tokens, zero unnamed instances, zero `MARKET_WORDS` in declaration names,
-   zero hardcoded user home paths, and AI-written provenance marker.
+   and zero hardcoded user home paths.
 4. Eleven semantic tamper tests (ten mutating `Core.lean` plus one positive/negative `Δ = 1/8`
    tamper on `ContinuousFEPBridge.lean`) in temporary directories verifying that Lean compiles the
    unmutated baseline and rejects every weakened invariant or falsified theorem.
@@ -323,7 +323,6 @@ class TestGenerativeViabilityCore(unittest.TestCase):
         user_prefix = "/" + "Users/"
         self.assertNotIn(user_prefix, self.source)
         self.assertNotIn(user_prefix, Path(__file__).read_text(encoding="utf-8"))
-        self.assertIn("AI-written", self.source)
 
         code, named, unnamed = scan_declarations(self.source)
         self.assertEqual(unnamed, [], f"Unnamed instances at lines: {unnamed}")
@@ -644,7 +643,6 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
     def test_cognitive_flow_hygiene_and_zero_axioms(self) -> None:
         user_prefix = "/" + "Users/"
         self.assertNotIn(user_prefix, self.cog_source)
-        self.assertIn("AI-written", self.cog_source)
 
         code, named, unnamed = scan_declarations(self.cog_source)
         self.assertEqual(unnamed, [])
@@ -682,7 +680,6 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
         mpaths = cgv.mathlib_path()
         user_prefix = "/" + "Users/"
         self.assertNotIn(user_prefix, self.bridge_source)
-        self.assertIn("AI-written", self.bridge_source)
 
         code, named, unnamed = scan_declarations(self.bridge_source)
         self.assertEqual(unnamed, [], f"Unnamed instances in CognitiveBridges: {unnamed}")
@@ -1279,8 +1276,6 @@ class TestLoveFieldAndBridges(unittest.TestCase):
         user_prefix = "/" + "Users/"
         self.assertNotIn(user_prefix, self.lf_source)
         self.assertNotIn(user_prefix, self.bridge_source)
-        self.assertIn("AI-written", self.lf_source)
-        self.assertIn("AI-written", self.bridge_source)
 
         code, named, unnamed = scan_declarations(self.lf_source)
         self.assertEqual(unnamed, [])

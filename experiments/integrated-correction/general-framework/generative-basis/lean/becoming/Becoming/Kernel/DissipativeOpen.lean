@@ -6,7 +6,7 @@ import Becoming.Kernel.Modal
 /-!
 # Core Kernel I — `0`-Axiom Discrete Ordered-Monoid Dissipative Open Systems (`Becoming.Kernel.DissipativeOpen`)
 
-AI-written (Core Kernel I, 28 November 2026). Pure `0`-axiom, `Init`-only discrete dissipative
+Core Kernel I, 28 November 2026. Pure `0`-axiom, `Init`-only discrete dissipative
 open-systems engine depending only on `Becoming.Prelude`, `Becoming.CoreHelpers`, `GenerativeCore`,
 and `Becoming.Kernel.Modal` (`0` axioms, `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`,
 `0` `sorry`, `0` warnings).
