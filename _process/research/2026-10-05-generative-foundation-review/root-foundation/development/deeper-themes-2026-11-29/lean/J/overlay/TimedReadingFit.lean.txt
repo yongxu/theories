@@ -1,0 +1,112 @@
+import Becoming.GuardHorizon
+import Becoming.Regulation
+
+namespace Becoming.TimedReadingFit
+
+/-- A course changing by at most `d` each step. -/
+abbrev Course (d : Nat) := {x : Nat → Nat // ∀ t, gap (x t) (x (t + 1)) ≤ d}
+
+/-- From a level read at time `t`, one rule can predict the level at `t + lag`
+within `margin` at every time on every course of step at most `d` exactly when
+`d * lag ≤ margin`. Returning the reading attains this least uniform bound. -/
+theorem late_reading_margin_iff (lag d margin : Nat) :
+    GuardHorizon.UniformPolicy (fun c : Course d × Nat => c.1.val c.2)
+      (fun c act => gap act (c.1.val (c.2 + lag)) ≤ margin) ↔ d * lag ≤ margin := by
+  constructor
+  · intro policy
+    let span := d * lag
+    let up : Course d := ⟨fun t => span + d * t, fun t => by
+      change gap (span + d * t) (span + d * (t + 1)) ≤ d
+      rw [Nat.mul_succ, ← Nat.add_assoc]
+      exact Nat.le_of_eq ((gap_comm _ _).trans (gap_add_self _ _))⟩
+    let down : Course d := ⟨fun t => span - d * t, fun t => by
+      change gap (span - d * t) (span - d * (t + 1)) ≤ d
+      rw [Nat.mul_succ, ← Naturals.sub_sub]
+      exact gap_le_of (Regulation.le_sub_add _ _)
+        (Nat.le_trans (Naturals.sub_antitone _ (Nat.zero_le d)) (Nat.le_add_right _ _))⟩
+    obtain ⟨a, common⟩ := GuardHorizon.fiber_of_uniform _ _ policy span
+    have hi : span + d * (0 + lag) ≤ a + margin := (gap_le_iff.mp (common (up, 0) rfl)).2
+    have lo : a ≤ (span - d * (0 + lag)) + margin := (gap_le_iff.mp (common (down, 0) rfl)).1
+    rw [Nat.zero_add] at hi lo
+    rw [show span - d * lag = 0 from Nat.sub_self span, Nat.zero_add] at lo
+    have twice : 2 * span ≤ 2 * margin := by
+      rw [Nat.two_mul, Nat.two_mul]
+      exact Nat.le_trans hi (Nat.add_le_add_right lo margin)
+    exact Nat.le_of_mul_le_mul_left twice (by decide)
+  · intro enough
+    refine ⟨id, fun c => Nat.le_trans ?_ enough⟩
+    obtain ⟨x, t⟩ := c
+    change gap (x.val t) (x.val (t + lag)) ≤ d * lag
+    clear enough
+    induction lag with
+    | zero => exact Nat.le_of_eq (gap_self _)
+    | succ k ih =>
+      rw [Nat.mul_succ]
+      exact Nat.le_trans (gap_triangle _ (x.val (t + k)) _)
+        (Nat.add_le_add ih (x.property (t + k)))
+
+/-- An act chosen once from the initial level stays within the given margin
+for all times on all courses with step at most `d` exactly when `d = 0`. -/
+theorem initial_reading_margin_iff (d margin : Nat) :
+    (∃ f : Nat → Nat, ∀ x : Course d, ∀ t, gap (f (x.val 0)) (x.val t) ≤ margin) ↔
+      d = 0 := by
+  constructor
+  · intro ⟨f, keeps⟩
+    cases d with
+    | zero => rfl
+    | succ k =>
+      have bound := (late_reading_margin_iff (margin + 1) (k + 1) margin).mp
+        ⟨f, fun c => by
+          let suffix : Course (k + 1) :=
+            ⟨fun s => c.1.val (c.2 + s), fun s => c.1.property (c.2 + s)⟩
+          exact keeps suffix (margin + 1)⟩
+      rw [Nat.succ_mul] at bound
+      exact False.elim (Nat.not_succ_le_self margin (Nat.le_trans (Nat.le_add_left _ _) bound))
+  · rintro rfl
+    refine ⟨id, fun x t => ?_⟩
+    have same : x.val 0 = x.val t := by
+      induction t with
+      | zero => rfl
+      | succ k ih => exact ih.trans (gap_eq_zero_iff.mp (Nat.eq_zero_of_le_zero (x.property k)))
+    exact Nat.le_trans (Nat.le_of_eq (gap_eq_zero_iff.mpr same)) (Nat.zero_le margin)
+
+/-- With positive step budget, every literal constant fails to keep any proposed
+margin over all courses and all times. -/
+example {d : Nat} (positive : 0 < d) (a margin : Nat) :
+    ¬ ∀ x : Course d, ∀ t, gap a (x.val t) ≤ margin :=
+  fun keeps => Nat.ne_of_gt positive ((initial_reading_margin_iff d margin).mp ⟨fun _ => a, keeps⟩)
+
+/-- With any positive step budget, one course starting at zero eventually stays
+outside every fixed act's proposed margin. The course is the same for all acts. -/
+example {d : Nat} (positive : 0 < d) :
+    ∃ x : Course d, x.val 0 = 0 ∧
+      ∀ a margin : Nat, ∃ T, ∀ t, T ≤ t → margin < gap a (x.val t) := by
+  let ramp : Course d := ⟨id, fun t =>
+    Nat.le_trans (Nat.le_of_eq ((gap_comm _ _).trans (gap_add_self t 1))) positive⟩
+  refine ⟨ramp, rfl, fun a margin => ⟨a + margin + 1, fun t later => ?_⟩⟩
+  exact Nat.lt_of_not_le fun within =>
+    Nat.not_succ_le_self (a + margin) (Nat.le_trans later (gap_le_iff.mp within).2)
+
+/-- A fixed act has some finite error bound along a natural-valued course
+exactly when the course has an upper bound. -/
+theorem fixed_margin_iff_bounded (x : Nat → Nat) (a : Nat) :
+    (∃ b, ∀ t, gap a (x t) ≤ b) ↔ ∃ b, ∀ t, x t ≤ b := by
+  constructor
+  · intro ⟨b, bound⟩
+    exact ⟨a + b, fun t => (gap_le_iff.mp (bound t)).2⟩
+  · intro ⟨b, bound⟩
+    refine ⟨a + b, fun t => gap_le_of ?_ ?_⟩
+    · exact Nat.le_trans (Nat.le_add_right a b) (Nat.le_add_left _ _)
+    · exact Nat.le_trans (Nat.le_trans (bound t) (Nat.le_add_left b a)) (Nat.le_add_left _ _)
+
+/-- The stock alternating course moves two units at every step and remains
+exactly one unit from the fixed act one, with no premises. -/
+theorem changing_with_fixed_margin (t : Nat) :
+    let x := fun k => Regulation.Overshooting.web.level k ()
+    gap (x t) (x (t + 1)) = 2 ∧ gap 1 (x t) = 1 := by
+  let amount := Regulation.Overshooting.amount
+  let high := Regulation.Overshooting.high
+  change gap (amount (high t)) (amount (!high t)) = 2 ∧ gap 1 (amount (high t)) = 1
+  cases high t <;> decide
+
+end Becoming.TimedReadingFit

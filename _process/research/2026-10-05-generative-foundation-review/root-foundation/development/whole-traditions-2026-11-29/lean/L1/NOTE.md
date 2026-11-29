@@ -1,0 +1,21 @@
+# WT L1 · Division across conditions
+
+`division_iff_reachable_provision` answers the finite division question in the Chinese sources history, §8. Assume distinct finite lists, decidable identifiers and eligibility, and whole-number needs and provisions. A formation can pay its scalar need from any permitted combination of conditions. The web records a separate requirement as `W.need t f c`. A division exists exactly when each formation group’s total need fits the combined provision it reaches. Expanding quantities into numbered slots gives the unit Hall criterion, called at line 696. The weighted test is decidable, and `divisionOfReachableProvision` computes the picks. [Weighted criterion](DivisionAcrossConditions.lean.txt)
+
+## Unit matching and the flow join
+
+- `assignment_iff_hall` gives the one-unit criterion on distinct needs and units, and `assignmentOfHall` computes the matching. With all pairs eligible, `hall_all_iff_headcount` says the need count must be at most the supply count. `indexed_assignment_iff_hall` equates an injective eligible index map with the sublist inequalities on positions. Repeated occurrences count separately. On distinct lists with decidable equality, `assignment_iff_indexed_assignment` and `hall_iff_indexed_hall` transport both statements between labels and positions.
+- `exclusive_plan_of_assignment` realizes one draw per distinct need and proves its pick eligible. `mem_drawsAt` identifies a condition’s footprint exactly with the division’s picks there and recovers their eligible sources.
+- `withinJoint_of_division` builds a realized plan per listed condition and calls `Becoming.Flow.withinJoint_of_plan` at line 808. With distinct formations, assigned counts agreeing with flow takes, and provision covering capacity, joint take fits. When the roster is the participant list, `taken_eq_drawsAt_of_formation_takes` derives these counts from the individual takes. [Plan call](DivisionAcrossConditions.lean.txt)
+- `total_formationDraw` counts every assigned unit once across distinct conditions. Under the same flow correspondence, `withinJoint_and_zero_of_formation_takes` proves exact payment for every formation, zero on forbidden pairs, and the joint bound at every listed condition.
+- `reachable_provision_of_flow_takes` proves necessity directly from a flow. If the distinct participants receive at least their needs across the listed conditions, forbidden draws there are zero, and joint takes fit, then every group reaches sufficient provision. `feasible_flow_iff_reachable_provision` proves the converse by computing an exact allocation supported on permitted listed conditions. It fixes all participants and gifts and all takes at other steps. [Flow iff](DivisionAcrossConditions.lean.txt)
+
+## Cases, reader fixes and fold
+
+At one condition, `withinJoint_of_headcount` needs only the two count bounds and the correspondence between take and roster length. In the 國蓄 model, two bags meet headcount, both households can reach only one, and release permits an assignment. `withinJoint_without_assignment` realizes the two-bag plan for any flow taking two against provision of at least two. In the weighted variant both headcount and total provision pass while a household needing two can reach only one measure. Opening the second store yields a computed split of one measure from each.
+
+In the Huatta scheduling model every field reaches a day and all days are reached, but two fields require Tuesday. Opening Monday to the second field permits a schedule. Repeating a need can break necessity. Repeating a unit can break sufficiency.
+
+Both reads and the header clarification are incorporated. The stock plan theorem starts at `Exclusion.lean:315`. The forward join uses it. No Rule 9 replacement is owed. L1 supplies an allocation model for the stock flow interface. The proposed path fold (`BalanceRegions.lean:581`) also requires equality of counts on transitive closures. The frame-matching criterion (`UnitMatchings.lean:156`) represents balance by bijections with inverses. Those conclusions remain with their stock proofs.
+
+An earlier index lookup used propositional extensionality. An explicit index bound removed that dependency. The final queued scratch build reused 32 imports and audited 45 declarations, including 23 public theorems. It reported `unclean = []` and `with_axioms = {}`.
