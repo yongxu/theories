@@ -768,7 +768,11 @@ class TestConstructiveSynthesisRule9Joins(unittest.TestCase):
                 ),
                 (
                     "ConstructiveSynthesis.PartialObs.winningBelief_iff_predicateIteration",
-                    "Becoming.Iteration.iter_largest",
+                    "Becoming.Iteration.iter_iff_gfp",
+                ),
+                (
+                    "ConstructiveSynthesis.PartialObs.winningBelief_iff_predicateIteration",
+                    "ConstructiveSynthesis.PartialObs.mem_winningBelief_iff_gfp",
                 ),
                 (
                     "ConstructiveSynthesis.WaldChernoff.calibrated_private_probe_wald_ville_bridge",

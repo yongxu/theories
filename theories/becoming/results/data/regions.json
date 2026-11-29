@@ -5578,6 +5578,36 @@
       "region": "map",
       "base": "general",
       "note": "ECW4 minimal way-under-a-rule step core separated from Spine"
+    },
+    "Becoming.LaxChain": {
+      "region": "map",
+      "base": "general",
+      "note": "N-level chain of lax simulations along a refinement family: accumulated slack in per-link data for every depth and kernel transfer through the chain; sufficient, not attained; contractive links only"
+    },
+    "Becoming.LaxChainWitness": {
+      "region": "map",
+      "base": "general",
+      "note": "push-and-damp tower of any depth with slack at every link and its kernel; four-level instance and a contrast with guard 10 left; identity moduli in every instance"
+    },
+    "Becoming.OpenLaxComposition": {
+      "region": "map",
+      "base": "general",
+      "note": "N open components over one substrate as a fold of OpenSubLaxSim.compose closed by one law, part replacement by smaller moduli, and ThreePartWitness; block stride 1 in every instance"
+    },
+    "Becoming.LockedReserve": {
+      "region": "map",
+      "base": "general",
+      "note": "a selection whose rule is read from its share, closed by hide over the reserve it draws on: drained along the lock's own course, kept where the late reading turns at the step after the reserve is low, left where it still favours before"
+    },
+    "Becoming.LockedReserveCases": {
+      "region": "map",
+      "base": "general",
+      "note": "LockedReserve on counts: pooled readings of readers drawn from the selected and DrawnShaping's shaped readings, with numbers"
+    },
+    "Becoming.SpineLockedReserve": {
+      "region": "map",
+      "base": "general",
+      "note": "the three-pillar alignment spine with LockedReserve as a fourth pillar on the same shared substrate; the shared warning still assumed"
     }
   }
 }
