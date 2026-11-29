@@ -126,6 +126,21 @@ Computed from the same print after the read, with no second reader: of the 78 pa
 
 So after three tries in one night (one inequality; one cancelling value, in the fork; this sort), no law has been found that the others are cases of, and what is most widely shared by proof is a definition. Whether one thing connects the whole picture is open.
 
+## "let's go to the bottom, find the real reason"
+
+In the fork, after its report of the pointwise try, Ren wrote (after 04:41):
+
+> Well, keep following the question, and let's go to the bottom, find the real reason, and see if we're missing something here, or if there's some understanding or unknowns.
+
+What the fork found (AI-written; a reading of pages and Lean statements already on main, nothing built). **The question had been answered in the account's own chapters about a month earlier, and none of the night's tries, in either thread, had read them first.** The tries were put to the law list of the 29 November kernel proposal. The home says:
+
+- [Chapter 01](../../theories/becoming/chapters/01-ROOT.md) is "The root: continuation relative to a class": one relation, read as condition, and one class, read as sameness. Its root theorem (`«根»`) is that the core of a class, the greatest symmetric relation inside it that the relation keeps constant (`«有常»`, `E˘;R ⊆ R;E˘`), always exists. "Every later chapter reads its subject as continuation relative to some class." Neither `«根»` nor `«有常»` is on the 29 November list.
+- [Chapter 08 §7](../../theories/becoming/chapters/08-METHOD.md#r-one-root-to-its-edge) counts how far that root reaches (its record dates from 1 November): of 117 central declarations 45 reach the grammar and 11 are derived as cases of its theorems; 30 rest on balance, "which the grammar represents both ways and cannot state without amounts"; the rest stand at named distances.
+- Why it stops there is also stated. Amounts are "the root's second sort: balance represented by selected unit matchings, not derived" (01, through the pigeonhole `revisits_within`), and no reading of a world's selected relations gives the count (`World.standing_not_read`, `standing_not_read_up_to_unit`; statements opened). Significance is kept free by the firewall.
+- [Chapter 08 §9](../../theories/becoming/chapters/08-METHOD.md#what-would-defeat-the-reading) gives its standing as an explanation: against a rival that keeps every theorem under its known name, "on a first count … there is a tie"; what the reading adds so far is "one vocabulary, one set of questions".
+
+The fork's reading (its own): the night's results are the same seam seen from the amounts' side (keeping against cancelling; 58 of 78 pairs of laws sharing nothing by proof), and add nothing at the root. What stays unknown, in the home's words or the fork's: whether amounts can be derived from relations (conceded open in 08 §9); what would break the tie with the rival; where the November kernel files and the 29 November laws stand against the root's edge, which nobody has counted; and, unchecked, whether the kernel's `VSimulation`, which has no instance, has `«有常»` as its two-valued case.
+
 ## Where the checks are
 
 The three scratch files and one build log for their final bytes are in the git-ignored `tmp/fit-check-kept-two-valued-2026-11-30/` (`KeptTwoValued.lean`, 14 theorems; `KeptAnyProp.lean`, 1; `LobMeets.lean`, 5), with `OneInequality.lean` (11) and `Counted.lean` (16), each with its own build log, beside them. Row KP carries the first two into its study folder on its payload branch. `LobMeets.lean` is row MP's to take or leave. `OneInequality.lean` and `Counted.lean` have no owner; the first imports row MP's `Becoming.LobFrame`. The sort is in `law-sort/` there (`LAW-SORT.md`, the lister, its print, and the script and output for what the laws share).
