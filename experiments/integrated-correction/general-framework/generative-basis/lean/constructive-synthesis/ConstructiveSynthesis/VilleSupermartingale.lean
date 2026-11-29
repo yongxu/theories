@@ -5,7 +5,7 @@ import ObservationalFidelity
 /-!
 # Finite-Tree Anytime-Valid Ville Supermartingale Inequality (`ConstructiveSynthesis.Ville`)
 
-AI-written (Wave 3B Pillar 5a, 28 November 2026).
+Wave 3B Pillar 5a, 28 November 2026.
 
 Formalizes finite-horizon probability trees, exact first-crossing stopping, anytime-valid
 Ville maximal inequalities for nonnegative supermartingales, exact sharpness attainment,

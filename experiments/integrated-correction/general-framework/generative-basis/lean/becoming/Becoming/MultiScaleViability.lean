@@ -24,7 +24,7 @@ This module supplies:
   `Q₂ = Nat`) proving non-exact-lumping at both projections via `ProjectedLaws.reduced_law_exists_iff`,
   constructing `sim₁` and `sim₂`, composing them, and certifying `Viability.Kernel`.
 
-AI-written, 23 November 2026. Every declaration has an empty axiom report.
+23 November 2026. Every declaration has an empty axiom report.
 -/
 
 namespace Becoming
@@ -922,6 +922,76 @@ theorem damp_lip (mid a b : Nat) : distNat (damp mid a) (damp mid b) ≤ (distNa
     have h_eq : distNat a b = a - b := by unfold distNat; rw [sub_eq_zero_of_le ge, Nat.add_zero]
     h_eq ▸ (distNat_symm (damp mid a) (damp mid b)).symm ▸ damp_lip_ordered mid ge
 
+private theorem two_mul_sub {c m : Nat} (le : c ≤ m) : 2 * (m - c) = 2 * m - 2 * c :=
+  have h : 2 * (m - c) + 2 * c = 2 * m :=
+    (Nat.left_distrib 2 (m - c) c).symm.trans (congrArg (2 * ·) (Naturals.sub_add_cancel le))
+  (Naturals.add_sub_cancel (2 * (m - c)) (2 * c)).symm.trans (congrArg (· - 2 * c) h)
+
+/-- Twice the half of `d` is within `1` of `d`, for every `d`. -/
+theorem double_half_close (d : Nat) : distNat (2 * (d / 2)) d ≤ 1 :=
+  match CoreHelpers.div_mod_decomp (by decide : 0 < 2) d with
+  | ⟨eq, lt⟩ =>
+    have h0 : distNat (2 * (d / 2)) (d / 2 * 2) = 0 :=
+      (congrArg (distNat (2 * (d / 2))) (Nat.mul_comm (d / 2) 2)).trans (distNat_self _)
+    have he : distNat 0 (d % 2) = d % 2 :=
+      (congrArg (· + d % 2) (sub_eq_zero_of_le (Nat.zero_le (d % 2))) :
+        distNat 0 (d % 2) = 0 + d % 2).trans (Nat.zero_add (d % 2))
+    Nat.le_trans (Nat.le_of_eq (congrArg (distNat (2 * (d / 2))) eq))
+      (Nat.le_trans (distNat_add_le (2 * (d / 2)) (d / 2 * 2) 0 (d % 2))
+        (Nat.le_trans
+          (Nat.le_of_eq ((congr (congrArg (· + ·) h0) he).trans (Nat.zero_add (d % 2))))
+          (Nat.le_of_lt_succ lt)))
+
+/-- One damp step toward `m`, doubled, differs from one damp step toward `2 m` of the doubled
+value by at most `1`, for every `m` and `x`. -/
+theorem damp_double_close (m x : Nat) : distNat (2 * damp m x) (damp (2 * m) (2 * x)) ≤ 1 := by
+  have hd : ∀ d : Nat, 2 * d / 2 = d := fun d => by
+    rw [Nat.mul_comm 2 d]
+    exact CoreHelpers.div_mul_add_rem (by decide : 0 < 2) (by decide : 0 < 2) d
+  match Nat.le_total m x with
+  | .inl ge =>
+    obtain ⟨d, rfl⟩ := le_dest ge
+    have hl : 2 * damp m (m + d) = 2 * m + 2 * (d / 2) := by
+      rw [damp_ge_of_ge m (Nat.le_add_right m d), Naturals.add_sub_cancel_left m d,
+        Nat.left_distrib]
+    have hr : damp (2 * m) (2 * (m + d)) = 2 * m + d := by
+      rw [Nat.left_distrib, damp_ge_of_ge (2 * m) (Nat.le_add_right (2 * m) (2 * d)),
+        Naturals.add_sub_cancel_left (2 * m) (2 * d), hd d]
+    rw [hl, hr]
+    exact Nat.le_trans (distNat_add_le (2 * m) (2 * m) (2 * (d / 2)) d)
+      (Nat.le_trans
+        (Nat.le_of_eq ((congrArg (· + distNat (2 * (d / 2)) d) (distNat_self (2 * m))).trans
+          (Nat.zero_add _)))
+        (double_half_close d))
+  | .inr le =>
+    obtain ⟨d, rfl⟩ := le_dest le
+    have hl : 2 * damp (x + d) x = 2 * (x + d) - 2 * (d / 2) := by
+      rw [damp_le_of_le (x + d) (Nat.le_add_right x d), Naturals.add_sub_cancel_left x d]
+      exact two_mul_sub (Nat.le_trans (div2_le_self d) (Nat.le_add_left d x))
+    have hsub : 2 * (x + d) - 2 * x = 2 * d := by
+      rw [Nat.left_distrib]
+      exact Naturals.add_sub_cancel_left (2 * x) (2 * d)
+    have hr : damp (2 * (x + d)) (2 * x) = 2 * (x + d) - d := by
+      rw [damp_le_of_le (2 * (x + d)) (Nat.mul_le_mul_left 2 (Nat.le_add_right x d)), hsub, hd d]
+    rw [hl, hr]
+    exact Nat.le_trans (distNat_sub_le (2 * (x + d)) (2 * (x + d)) (2 * (d / 2)) d)
+      (Nat.le_trans
+        (Nat.le_of_eq ((congrArg (· + distNat (2 * (d / 2)) d) (distNat_self (2 * (x + d)))).trans
+          (Nat.zero_add _)))
+        (double_half_close d))
+
+/-- If a reading `π` commutes with one damp step up to `1` (damp toward `m` on the fine side,
+toward `m'` on the coarse side), then one damp step from fine `x` and coarse `y` with
+`distNat (π x) y ≤ r` ends within `(r + 1) / 2 + 1`. -/
+theorem damp_block (π : Nat → Nat) (m m' : Nat)
+    (close : ∀ x, distNat (π (damp m x)) (damp m' (π x)) ≤ 1) (x y r : Nat)
+    (h : distNat (π x) y ≤ r) : distNat (π (damp m x)) (damp m' y) ≤ (r + 1) / 2 + 1 :=
+  Nat.le_trans (distNat_tri (π (damp m x)) (damp m' (π x)) (damp m' y))
+    (Nat.le_trans
+      (Nat.add_le_add (close x)
+        (Nat.le_trans (damp_lip m' (π x) y) (div2_mono (Nat.add_le_add_right h 1))))
+      (Nat.le_of_eq (Nat.add_comm 1 ((r + 1) / 2))))
+
 private theorem damp40_half_dist : ∀ q : Nat, distNat (damp40 q / 2) (damp20 (q / 2)) ≤ 1 := by
   intro q
   match Nat.lt_or_ge q 40 with
@@ -1214,12 +1284,7 @@ def sim₂ : LaxSim R₁ R₂ π₂ σ₂ M₂ where
     have hsteps : next₁ (next₁ (q, false) ()) () = (damp40 q, false) := rfl
     rw [hsteps]
     refine ⟨(), damp20 c, ⟨trivial, rfl⟩, trivial, ?_⟩
-    have htri := distNat_tri (damp40 q / 2) (damp20 (q / 2)) (damp20 c)
-    have hhalf := damp40_half_dist q
-    have hlip : distNat (damp20 (q / 2)) (damp20 c) ≤ (r + 1) / 2 :=
-      Nat.le_trans (damp_lip 20 (q / 2) c) (div2_mono (Nat.add_le_add_right d_le 1))
-    exact Nat.le_trans htri (Nat.le_trans (Nat.add_le_add hhalf hlip)
-      (Nat.le_of_eq (Nat.add_comm 1 ((r + 1) / 2))))
+    exact damp_block (fun z => z / 2) 40 20 damp40_half_dist q c r d_le
   excursion k q₁ c r w₁ u epS _ d_le w₁_lt tr := by
     have w_lt2 : w₁.length < 2 := by
       have h2 : σ₂ (k + 1) - σ₂ k = 2 := by

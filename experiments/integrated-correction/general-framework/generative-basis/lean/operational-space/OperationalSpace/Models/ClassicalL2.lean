@@ -6,7 +6,7 @@ import Becoming.HandoffOptionEntry
 /-!
 # Core Kernel II — Model A: Classical Finite Probability (`OperationalSpace.Models.ClassicalL2`)
 
-AI-written (Core Kernel II, 28 November 2026). Instantiates finite classical probability
+Core Kernel II, 28 November 2026. Instantiates finite classical probability
 (`ObservationalFidelity.FinDist`, `ObservationalFidelity.FinKernel`) directly as Model A
 of `OperationalSpace.Base` and `OperationalSpace.Classicality` (with zero upward imports
 into `UniversalKernel.*` and zero quantum/Cholesky detours):

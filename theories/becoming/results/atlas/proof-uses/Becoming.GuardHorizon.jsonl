@@ -1,10 +1,20 @@
+{"name": "Becoming.GuardHorizon.Descent.in_iterate", "uses": ["Becoming.Naturals.succ_ne_zero"]}
+{"name": "Becoming.GuardHorizon.Descent.not_in_gfp", "uses": ["Becoming.GuardHorizon.Descent.reaches_zero"]}
+{"name": "Becoming.GuardHorizon.Descent.reaches_zero", "uses": []}
 {"name": "Becoming.GuardHorizon.Kept.brecOn", "uses": []}
 {"name": "Becoming.GuardHorizon.Kept.start", "uses": []}
 {"name": "Becoming.GuardHorizon.Kept.trace", "uses": ["Becoming.GuardHorizon.Kept.brecOn"]}
+{"name": "Becoming.GuardHorizon.OneMoveKeeps.box_depth", "uses": []}
+{"name": "Becoming.GuardHorizon.OneMoveKeeps.iterates_at_length", "uses": ["Becoming.GuardHorizon.OneMoveKeeps.listed", "Becoming.GuardHorizon.OneMoveKeeps.one_in_choice_gfp", "Becoming.GuardHorizon.OneMoveKeeps.one_not_in_box_gfp", "Becoming.GuardHorizon.OneMoveKeeps.zero_in_box_gfp", "Becoming.GuardHorizon.choice_mono", "Becoming.Iteration.iter_iff_gfp", "Becoming.region_mono"]}
+{"name": "Becoming.GuardHorizon.OneMoveKeeps.listed", "uses": []}
+{"name": "Becoming.GuardHorizon.OneMoveKeeps.one_in_choice_gfp", "uses": []}
+{"name": "Becoming.GuardHorizon.OneMoveKeeps.one_not_in_box_gfp", "uses": []}
+{"name": "Becoming.GuardHorizon.OneMoveKeeps.one_viable_not_kernel", "uses": ["Becoming.GuardHorizon.OneMoveKeeps.listed", "Becoming.GuardHorizon.OneMoveKeeps.one_in_choice_gfp", "Becoming.GuardHorizon.OneMoveKeeps.one_not_in_box_gfp", "Becoming.GuardHorizon.viable_iff_closed", "Becoming.Viability.kernel_iff_gfp"]}
+{"name": "Becoming.GuardHorizon.OneMoveKeeps.zero_in_box_gfp", "uses": []}
 {"name": "Becoming.GuardHorizon.bellman_bounds_safe", "uses": ["Becoming.GuardHorizon.pathSafe_dViable", "Becoming.IntegerOrder.add_le_add_left", "Becoming.IntegerOrder.le_refl", "Becoming.IntegerOrder.le_trans"]}
 {"name": "Becoming.GuardHorizon.certificate_closed", "uses": ["Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within"]}
 {"name": "Becoming.GuardHorizon.certificate_viable", "uses": ["Becoming.GuardHorizon.certificate_closed", "Becoming.GuardHorizon.closed_viable"]}
-{"name": "Becoming.GuardHorizon.choice_mono", "uses": []}
+{"name": "Becoming.GuardHorizon.choice_mono", "uses": ["Becoming.ControlKernel.ctrlOp_mono"]}
 {"name": "Becoming.GuardHorizon.closed_viable", "uses": ["Becoming.GuardHorizon.choice_mono", "Becoming.GuardHorizon.iter_iff_viable", "Becoming.Iteration.postfixed_in_iter"]}
 {"name": "Becoming.GuardHorizon.coverage_transports", "uses": []}
 {"name": "Becoming.GuardHorizon.dViable_iff", "uses": []}
@@ -47,7 +57,7 @@
 {"name": "Becoming.GuardHorizon.uniform_viable", "uses": []}
 {"name": "Becoming.GuardHorizon.viable_closed", "uses": ["Becoming.GuardHorizon.viable_guard", "Becoming.GuardHorizon.viable_persists"]}
 {"name": "Becoming.GuardHorizon.viable_guard", "uses": []}
-{"name": "Becoming.GuardHorizon.viable_iff_closed", "uses": ["Becoming.GuardHorizon.closed_viable", "Becoming.GuardHorizon.viable_closed"]}
+{"name": "Becoming.GuardHorizon.viable_iff_closed", "uses": ["Becoming.ControlKernel.ctrlKernel_iff_iter", "Becoming.GuardHorizon.iter_iff_viable"]}
 {"name": "Becoming.GuardHorizon.viable_iff_every_horizon", "uses": ["Becoming.GuardHorizon.closed_viable", "Becoming.GuardHorizon.viable_closed"]}
 {"name": "Becoming.GuardHorizon.viable_persists", "uses": ["Becoming.GuardHorizon.choice_mono", "Becoming.GuardHorizon.iter_iff_viable", "Becoming.Iteration.iter_persists"]}
 {"name": "Becoming.GuardHorizon.viable_succ_iff", "uses": []}

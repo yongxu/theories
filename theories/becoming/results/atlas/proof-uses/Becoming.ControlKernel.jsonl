@@ -1,0 +1,44 @@
+{"name": "Becoming.ControlKernel.Witness.bad_lost", "uses": ["Becoming.ControlKernel.ctrlKernel_guard"]}
+{"name": "Becoming.ControlKernel.Witness.between", "uses": ["Becoming.ControlKernel.Witness.doomed_lost", "Becoming.ControlKernel.Witness.home_kept", "Becoming.ControlKernel.Witness.home_not_boxed", "Becoming.ControlKernel.Witness.rest_boxed"]}
+{"name": "Becoming.ControlKernel.Witness.box_without_ctrl", "uses": ["Becoming.ControlKernel.ctrlKernel_postFixed", "Becoming.Kernel.Modal.gfp_greatest"]}
+{"name": "Becoming.ControlKernel.Witness.doomed_lost", "uses": ["Becoming.ControlKernel.Witness.bad_lost", "Becoming.ControlKernel.ctrlKernel_postFixed"]}
+{"name": "Becoming.ControlKernel.Witness.enabled", "uses": []}
+{"name": "Becoming.ControlKernel.Witness.home_kept", "uses": ["Becoming.ControlKernel.Witness.stay_cert", "Becoming.ControlKernel.ctrlKernel_coinduction", "Becoming.ControlKernel.postFixed_of_policyCert"]}
+{"name": "Becoming.ControlKernel.Witness.home_not_boxed", "uses": ["Becoming.Kernel.Modal.gfp_step_viability"]}
+{"name": "Becoming.ControlKernel.Witness.kernel_at_four", "uses": ["Becoming.ControlKernel.Witness.listed", "Becoming.ControlKernel.ctrlKernel_iff_iter"]}
+{"name": "Becoming.ControlKernel.Witness.listed", "uses": []}
+{"name": "Becoming.ControlKernel.Witness.rest_boxed", "uses": ["Becoming.ControlKernel.Witness.to_next", "Becoming.Kernel.Modal.gfp_greatest"]}
+{"name": "Becoming.ControlKernel.Witness.rest_kept", "uses": ["Becoming.ControlKernel.Witness.stay_cert", "Becoming.ControlKernel.ctrlKernel_coinduction", "Becoming.ControlKernel.postFixed_of_policyCert"]}
+{"name": "Becoming.ControlKernel.Witness.safe_guard", "uses": []}
+{"name": "Becoming.ControlKernel.Witness.safe_stays", "uses": []}
+{"name": "Becoming.ControlKernel.Witness.stay_cert", "uses": ["Becoming.ControlKernel.Witness.enabled", "Becoming.ControlKernel.Witness.safe_guard", "Becoming.ControlKernel.Witness.safe_stays", "Becoming.ControlKernel.Witness.to_next"]}
+{"name": "Becoming.ControlKernel.Witness.stay_keeps", "uses": ["Becoming.ControlKernel.Witness.stay_cert", "Becoming.ControlKernel.policyCert_trace_guard"]}
+{"name": "Becoming.ControlKernel.Witness.to_next", "uses": []}
+{"name": "Becoming.ControlKernel.boxKernel_iff_ctrlKernel", "uses": ["Becoming.ControlKernel.gfp_congr", "Becoming.ControlKernel.guardBoxOp_iff_ctrlOp"]}
+{"name": "Becoming.ControlKernel.boxKernel_sub_ctrlKernel", "uses": ["Becoming.ControlKernel.ctrlKernel_coinduction", "Becoming.Kernel.Modal.gfp_postfixed", "Becoming.Kernel.Modal.guardBoxOp_mono"]}
+{"name": "Becoming.ControlKernel.boxKernel_sub_ctrlKernel_true", "uses": ["Becoming.ControlKernel.boxKernel_sub_ctrlKernel"]}
+{"name": "Becoming.ControlKernel.ctrlKernel_coinduction", "uses": ["Becoming.Kernel.Modal.gfp_greatest"]}
+{"name": "Becoming.ControlKernel.ctrlKernel_guard", "uses": ["Becoming.ControlKernel.ctrlKernel_postFixed"]}
+{"name": "Becoming.ControlKernel.ctrlKernel_iff_boxKernel_of_one_act", "uses": ["Becoming.ControlKernel.boxKernel_sub_ctrlKernel_true", "Becoming.ControlKernel.ctrlKernel_sub_boxKernel"]}
+{"name": "Becoming.ControlKernel.ctrlKernel_iff_closedLoop", "uses": ["Becoming.ControlKernel.ctrlKernel_iff_policy_boxKernel", "Becoming.Kernel.Modal.gfp_step_viability"]}
+{"name": "Becoming.ControlKernel.ctrlKernel_iff_iter", "uses": ["Becoming.ControlKernel.ctrlOp_mono", "Becoming.ControlKernel.gfp_iff_iter"]}
+{"name": "Becoming.ControlKernel.ctrlKernel_iff_policy", "uses": ["Becoming.ControlKernel.ctrlKernel_coinduction", "Becoming.ControlKernel.ctrlKernel_postFixed", "Becoming.ControlKernel.policyCert_of_postFixed", "Becoming.ControlKernel.postFixed_of_policyCert"]}
+{"name": "Becoming.ControlKernel.ctrlKernel_iff_policy_boxKernel", "uses": ["Becoming.ControlKernel.ctrlKernel_coinduction", "Becoming.ControlKernel.ctrlKernel_postFixed", "Becoming.ControlKernel.policyCert_iff_boxPostFixed", "Becoming.ControlKernel.policyCert_of_postFixed", "Becoming.ControlKernel.postFixed_of_policyCert", "Becoming.Kernel.Modal.gfp_greatest", "Becoming.Kernel.Modal.gfp_postfixed", "Becoming.Kernel.Modal.guardBoxOp_mono"]}
+{"name": "Becoming.ControlKernel.ctrlKernel_mono", "uses": ["Becoming.Kernel.Modal.gfp_mono"]}
+{"name": "Becoming.ControlKernel.ctrlKernel_postFixed", "uses": ["Becoming.ControlKernel.ctrlOp_mono", "Becoming.Kernel.Modal.gfp_postfixed"]}
+{"name": "Becoming.ControlKernel.ctrlKernel_sub_boxKernel", "uses": ["Becoming.ControlKernel.ctrlKernel_postFixed", "Becoming.Kernel.Modal.gfp_greatest"]}
+{"name": "Becoming.ControlKernel.ctrlKernel_unfold", "uses": ["Becoming.ControlKernel.ctrlOp_mono", "Becoming.Kernel.Modal.gfp_fixed"]}
+{"name": "Becoming.ControlKernel.ctrlOp_mono", "uses": []}
+{"name": "Becoming.ControlKernel.gfp_congr", "uses": ["Becoming.Kernel.Modal.gfp_mono"]}
+{"name": "Becoming.ControlKernel.gfp_iff_iter", "uses": ["Becoming.Iteration.iter_iff_gfp"]}
+{"name": "Becoming.ControlKernel.guardBoxOp_iff_ctrlOp", "uses": []}
+{"name": "Becoming.ControlKernel.policyCert_closedLoop_kernel", "uses": ["Becoming.ControlKernel.policyCert_iff_boxPostFixed", "Becoming.Kernel.Modal.gfp_greatest", "Becoming.Kernel.Modal.gfp_mono"]}
+{"name": "Becoming.ControlKernel.policyCert_iff_boxPostFixed", "uses": ["Becoming.Kernel.Modal.closed_iff_process_invariant", "Becoming.Kernel.Modal.postFixed_guardBoxOp_iff"]}
+{"name": "Becoming.ControlKernel.policyCert_le_policyOf", "uses": []}
+{"name": "Becoming.ControlKernel.policyCert_of_postFixed", "uses": []}
+{"name": "Becoming.ControlKernel.policyCert_trace_guard", "uses": ["Becoming.ControlKernel.policyCert_closedLoop_kernel", "Becoming.Kernel.Modal.gfp_step_viability"]}
+{"name": "Becoming.ControlKernel.policyCert_trace_kept", "uses": ["Becoming.ControlKernel.policyCert_iff_boxPostFixed", "Becoming.Kernel.Modal.postFixed_trace_preserved"]}
+{"name": "Becoming.ControlKernel.policyCert_trace_live", "uses": ["Becoming.ControlKernel.policyCert_trace_kept"]}
+{"name": "Becoming.ControlKernel.policyOf_ok", "uses": []}
+{"name": "Becoming.ControlKernel.postFixed_iff_policyCert", "uses": ["Becoming.ControlKernel.policyCert_of_postFixed", "Becoming.ControlKernel.postFixed_of_policyCert"]}
+{"name": "Becoming.ControlKernel.postFixed_of_policyCert", "uses": []}

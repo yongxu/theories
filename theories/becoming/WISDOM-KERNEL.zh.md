@@ -28,7 +28,7 @@
 | `K7` | 自指捕获与竞速三钟 | 只读既得份额的规则可能自盲并锁定；存在对一切容许环境都脱锁的因果策略 ⟺ 察觉+切换 < 三个时限的最小值；可撤回的交接保持 AG EF。 | `ConstructiveSynthesis.ReflectiveCapture.reflective_competing_clocks_iff` (0 axioms (Init)) |
 | `K8` | 无守门人自生协调 | 折现因子达到阈值时，自生的完美公共均衡（PPE）能维持合作；二人 k=1 时全背叛并存。 | `ConstructiveSynthesis.APS.mem_selfGenSet_iff_ppe` (Mathlib [Classical.choice, Quot.sound, propext]) |
 | `K9` | 鞅审计与主动私探 | KL 为零的被动观察分不出真伪；非负上鞅在任意时刻都给出误报概率上界；存在能识破伪装的私下质询。 | `ConstructiveSynthesis.Ville.anytime_ville_inequality` (Mathlib [Classical.choice, Quot.sound, propext]) |
-| `K10` | 指数上鞅越障上界与非平稳追踪 | 越界前 DV 目标处处非正时，任一视界内越过 U 的概率≤exp(-β(U-V₀))；星协强制下 SGD 在 0<η<2/L 时守住追踪球；步长>2/L 或漂移过大时有逃逸实例。 | `ConstructiveSynthesis.Metastability.kramers_exit_from_dv_variational` (Mathlib [Classical.choice, Quot.sound, propext]) |
+| `K10` | 指数上鞅越障上界与非平稳追踪 | 越界前 DV 目标处处非正时，任一视界内越过 U 的概率≤exp(-β(U-V₀))；星协强制下 SGD 在 0<η<2/L 时守住追踪球；步长>2/L 或漂移过大时有逃逸实例。 | `ConstructiveSynthesis.BarrierCrossing.crossing_le_exp_of_dvObjective` (Mathlib [Classical.choice, Quot.sound, propext]) |
 
 ## 规范地平线（三阶 · 无 `lean_anchors`）
 

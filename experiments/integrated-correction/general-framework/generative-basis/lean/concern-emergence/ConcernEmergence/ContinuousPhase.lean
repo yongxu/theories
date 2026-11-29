@@ -14,36 +14,39 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic
 
 /-!
-# Continuous & Stochastic Phase Transitions for Concern Emergence (`ConcernEmergence.ContinuousPhase`)
+# Replicator selection between two prestated types, discounting and minority-harm tubes (`ConcernEmergence.ContinuousPhase`)
 
-AI-written (Deep-Water Track B `#26 ConcernEmergence`, 28 November 2026). Strictly `L2` Mathlib
+Deep-Water Track B `#26 ConcernEmergence`, 28 November 2026. Strictly `L2` Mathlib
 layer with zero project-`L3` imports (zero direct or transitive imports of `QuantumOperatorLayer`,
 `OpenOntology.OperatorTower`, `ScaleIrreducibility.OperatorBoundary`,
 `GenerativeViability.DynamicSubalgebraBoundary`, `UniversalKernel.Instances`,
 `UniversalKernel.PeriodicTable`, or `ConcernEmergence.QuantumConcern`; note that Mathlib's general
 `Analysis` import closure transitively includes `Mathlib.Analysis.CStarAlgebra.Basic`), formalizing
-continuous dynamical phase transitions, bistable hysteresis, horizon discounting, and
+two-type replicator selection with prestated returns, bistable hysteresis, horizon discounting, and
 approximate-condensation minority-harm tubes:
 
-1. **Replicator Helpers & Assortment and Reciprocal-Gate Phase Transition (`(r + (1 - r) * q) * b` vs `c`):**
+1. **Replicator Helpers & Assortment and Reciprocal-Gate Threshold (`(r + (1 - r) * q) * b` vs `c`):**
    - `geom_pow_eventually_lt`, `replicatorStep` with interior invariance (`replicatorStep_mem_Ioo`),
      `one_sub_replicatorStep`, `replicatorStep_sub_self`, `replicatorStep_odds`,
      `replicatorStep_invOdds`, `replicatorStep_zero`, `replicatorStep_one`.
    - `AssortmentParams`, `effectiveCoupling P := P.r + (1 - P.r) * P.q`, `wideReturn`,
      `narrowReturn`, `assortAdvantage`, `wideReturn_sub_narrowReturn`, `assortStep`, `assortOrbit`.
    - `assort_phase_drift_sign_iff`: exact `< / = / >` trichotomy around `effectiveCoupling P * P.b` vs `P.c`.
-   - `subcritical_wide_concern_vanishes`: geometric bound `ρ ^ n * (x₀ / (1 - x₀))` and decay to `0`.
-   - `supercritical_wide_concern_invades_and_persists`: eternal `Becoming.Viability.Kernel` on
-     `[x₀, 1)` plus geometric convergence `1 - x_n ≤ σ ^ n * ((1 - x₀) / x₀)` to `1`.
+   - `assortOrbit_to_zero_of_coupling_lt`: for the two-type replicator step with prestated returns,
+     under `effectiveCoupling P * P.b < P.c` the share obeys the geometric bound
+     `ρ ^ n * (x₀ / (1 - x₀))` and decays to `0`.
+   - `assortOrbit_kernel_to_one_of_lt_coupling`: under `P.c < effectiveCoupling P * P.b`, the
+     share stays in `Becoming.Viability.Kernel` on `[x₀, 1)` and converges geometrically to `1`
+     (`1 - x_n ≤ σ ^ n * ((1 - x₀) / x₀)`).
    - Concrete rational phase-flip witnesses `subcriticalAssortWitness` (`3/5 < 1`) and
      `supercriticalAssortWitness` (`6/5 > 1`), joined in `assortment_phase_flip_witness`.
 2. **Bistable Synergy / Critical-Mass Tipping Point & Irreversible Hysteresis:**
    - `BistableSynergyParams`, `tippingPoint S := (S.c - S.b₀) / S.s`, `synergyWideReturn`,
      `synergyNarrowReturn`, `synergyStep`, `synergyOrbit`.
-   - `bistable_critical_mass_phase_transition`: `tippingPoint S ∈ (0, 1)` is a fixed point dividing
-     the narrow-lock basin `(0, x*)` (trapped in `Viability.Kernel` and decaying geometrically to `0`)
-     from the wide-concern basin `(x*, 1)` (eternally in `Viability.Kernel` and converging
-     geometrically to `1`).
+   - `synergyOrbit_two_basins_at_tippingPoint`: for the two-type replicator step with prestated
+     returns, `tippingPoint S ∈ (0, 1)` is a fixed point splitting two basins: from `(0, x*)` the
+     share stays in `Viability.Kernel` on `(0, x₀]` and decays geometrically to `0`; from `(x*, 1)`
+     it stays in `Viability.Kernel` on `[x₀, 1)` and converges geometrically to `1`.
    - `bistable_hysteresis_irreversibility`: temporary outlay shock pushes an initially persistent
      population below `x*_low` so restoring `S_low` still collapses to `0`; conversely, temporary
      seeding/subsidy pushes an initially collapsing population above `x*_high` so restoring `S_high`
@@ -221,7 +224,7 @@ theorem replicatorStep_one {wW wN : ℝ} (hwW : wW ≠ 0) :
   unfold replicatorStep
   simp [hwW]
 
-/-! ## Section 1: Assortment- & Reciprocal-Gate Replicator Phase Transition -/
+/-! ## Section 1: Assortment- & Reciprocal-Gate Replicator Threshold -/
 
 /-- Parameters of a two-type population with baseline return `w₀`, cooperative return `b ≥ 0`,
 protective outlay `c ≥ 0` (`c < w₀`), structural assortment `r ∈ [0, 1]`, and reciprocal-gate
@@ -338,11 +341,12 @@ theorem assort_phase_drift_sign_iff (P : AssortmentParams) {x : ℝ} (hx0 : 0 < 
   · rw [← sub_pos, hDiff, lt_div_iff₀ hDen, zero_mul]
     constructor <;> intro h <;> nlinarith
 
-/-- **Subcritical Collapse of Wide Concern (`subcritical_wide_concern_vanishes`):**
-Whenever `effectiveCoupling P * P.b < P.c`, wide-concern share from any `x₀ ∈ (0, 1)` obeys a
-uniform geometric bound `ρ ^ n * (x₀ / (1 - x₀))` with `ρ ∈ (0, 1)` and vanishes below every
+/-- **Share decays to `0` below the coupling threshold (`assortOrbit_to_zero_of_coupling_lt`):**
+For the two-type replicator step `assortStep P` with prestated returns, whenever
+`effectiveCoupling P * P.b < P.c`, the share `assortOrbit P x₀ n` from any `x₀ ∈ (0, 1)` obeys a
+uniform geometric bound `ρ ^ n * (x₀ / (1 - x₀))` with `ρ ∈ (0, 1)` and falls below every
 `ε > 0`. -/
-theorem subcritical_wide_concern_vanishes (P : AssortmentParams) {x₀ : ℝ}
+theorem assortOrbit_to_zero_of_coupling_lt (P : AssortmentParams) {x₀ : ℝ}
     (hx0 : 0 < x₀) (hx1 : x₀ < 1) (hSub : effectiveCoupling P * P.b < P.c) :
     ∃ ρ : ℝ, 0 < ρ ∧ ρ < 1 ∧
       (∀ n : ℕ, 0 < assortOrbit P x₀ n ∧ assortOrbit P x₀ n ≤ ρ ^ n * (x₀ / (1 - x₀))) ∧
@@ -415,12 +419,12 @@ theorem subcritical_wide_concern_vanishes (P : AssortmentParams) {x₀ : ℝ}
   obtain ⟨N, hN⟩ := geom_pow_eventually_lt hρPos.le hρLtOne hC ε hε
   exact ⟨N, fun n hn => lt_of_le_of_lt (hBound n).2 (hN n hn)⟩
 
-/-- **Supercritical Invasion & Eternal Viability of Wide Concern
-(`supercritical_wide_concern_invades_and_persists`):**
-Whenever `P.c < effectiveCoupling P * P.b`, wide concern starting from ANY `x₀ ∈ (0, 1)` stays
-eternally inside `Becoming.Viability.Kernel (detProcess (assortStep P)) (fun x => x₀ ≤ x ∧ x < 1) x₀`
+/-- **Share converges to `1` above the coupling threshold
+(`assortOrbit_kernel_to_one_of_lt_coupling`):**
+For the two-type replicator step `assortStep P` with prestated returns, whenever
+`P.c < effectiveCoupling P * P.b`, the share starting from ANY `x₀ ∈ (0, 1)` stays inside `Becoming.Viability.Kernel (detProcess (assortStep P)) (fun x => x₀ ≤ x ∧ x < 1) x₀`
 and converges geometrically to `1` (`1 - x_n ≤ σ ^ n * ((1 - x₀) / x₀)`). -/
-theorem supercritical_wide_concern_invades_and_persists (P : AssortmentParams) {x₀ : ℝ}
+theorem assortOrbit_kernel_to_one_of_lt_coupling (P : AssortmentParams) {x₀ : ℝ}
     (hx0 : 0 < x₀) (hx1 : x₀ < 1) (hSuper : P.c < effectiveCoupling P * P.b) :
     Becoming.Viability.Kernel (detProcess (assortStep P)) (fun x => x₀ ≤ x ∧ x < 1) x₀ ∧
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧
@@ -568,11 +572,11 @@ theorem assortment_phase_flip_witness :
     rw [hSupVal]; norm_num [supercriticalAssortWitness]
   refine ⟨hSubVal, hSubLt, hSupVal, hSupGt, ?_, ?_⟩
   · intro x₀ hx0 hx1
-    obtain ⟨_, _, _, _, hVan⟩ := subcritical_wide_concern_vanishes subcriticalAssortWitness hx0 hx1 hSubLt
+    obtain ⟨_, _, _, _, hVan⟩ := assortOrbit_to_zero_of_coupling_lt subcriticalAssortWitness hx0 hx1 hSubLt
     exact hVan
   · intro x₀ hx0 hx1
     obtain ⟨hK, _, _, _, _, hConv⟩ :=
-      supercritical_wide_concern_invades_and_persists supercriticalAssortWitness hx0 hx1 hSupGt
+      assortOrbit_kernel_to_one_of_lt_coupling supercriticalAssortWitness hx0 hx1 hSupGt
     exact ⟨hK, hConv⟩
 
 /-! ## Section 2: Bistable Synergy / Critical-Mass Tipping Point & Irreversible Hysteresis -/
@@ -637,13 +641,14 @@ theorem synergyOrbit_mem_Ioo (S : BistableSynergyParams) {x₀ : ℝ} (hx0 : 0 <
     obtain ⟨h0, h1⟩ := synergyOrbit_mem_Ioo S hx0 hx1 n
     exact replicatorStep_mem_Ioo (synergyWideReturn_pos S h0.le) S.hw₀ h0 h1
 
-/-- **Bistable Critical-Mass Phase Transition (`bistable_critical_mass_phase_transition`):**
+/-- **Two basins split at the tipping point (`synergyOrbit_two_basins_at_tippingPoint`):**
+For the two-type replicator step `synergyStep S` with prestated returns:
 1. `tippingPoint S ∈ (0, 1)` is an exact fixed point of `synergyStep S`.
-2. *(Narrow-lock basin `0 < x₀ < x*`):* trapped eternally in `Viability.Kernel` on `(0, x₀]` and
-   decays geometrically to `0`.
-3. *(Wide-concern basin `x* < x₀ < 1`):* trapped eternally in `Viability.Kernel` on `[x₀, 1)` and
-   converges geometrically to `1`. -/
-theorem bistable_critical_mass_phase_transition (S : BistableSynergyParams) :
+2. *(Basin `0 < x₀ < x*`):* the share stays in `Viability.Kernel` on `(0, x₀]` and decays
+   geometrically to `0`.
+3. *(Basin `x* < x₀ < 1`):* the share stays in `Viability.Kernel` on `[x₀, 1)` and converges
+   geometrically to `1`. -/
+theorem synergyOrbit_two_basins_at_tippingPoint (S : BistableSynergyParams) :
     (0 < tippingPoint S ∧ tippingPoint S < 1) ∧
     synergyStep S (tippingPoint S) = tippingPoint S ∧
     (∀ x₀ : ℝ, 0 < x₀ → x₀ < tippingPoint S →
@@ -854,8 +859,8 @@ theorem bistable_hysteresis_irreversibility (S_low S_high : BistableSynergyParam
       Becoming.Viability.Kernel (detProcess (synergyStep S_high))
         (fun x => x_mid ≤ x ∧ x < 1) x_mid ∧
       ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 1 - ε < synergyOrbit S_high x_mid n) := by
-  have hLowTrans := bistable_critical_mass_phase_transition S_low
-  have hHighTrans := bistable_critical_mass_phase_transition S_high
+  have hLowTrans := synergyOrbit_two_basins_at_tippingPoint S_low
+  have hHighTrans := synergyOrbit_two_basins_at_tippingPoint S_high
   have hInitPos : 0 < x_init := lt_trans hLowTrans.1.1 hLow
   have hInitLt1 : x_init < 1 := lt_trans hHigh hHighTrans.1.2
   refine ⟨?_, ?_⟩
@@ -942,7 +947,7 @@ theorem bistable_rational_witness :
     norm_num [tippingPoint, hysteresisLowWitness]
   have hTipH : tippingPoint hysteresisHighWitness = 2 / 3 := by
     norm_num [tippingPoint, hysteresisHighWitness]
-  have hBTrans := bistable_critical_mass_phase_transition bistableWitness
+  have hBTrans := synergyOrbit_two_basins_at_tippingPoint bistableWitness
   obtain ⟨_, _, _, _, _, hBVan⟩ := hBTrans.2.2.1 (1 / 4) (by norm_num) (by rw [hTipB]; norm_num)
   obtain ⟨hBK, _, _, _, _, hBConv⟩ := hBTrans.2.2.2 (1 / 2) (by rw [hTipB]; norm_num) (by norm_num)
   obtain ⟨⟨T_shock, hS0, hSLt, _, hSVan⟩, ⟨T_seed, hEGt, hELt1, _, hEConv⟩⟩ :=
@@ -1583,7 +1588,7 @@ theorem paramLeakyHarmKernel_viability_iff (δ : ℝ) (hδ0 : 0 ≤ δ) (hδHalf
     exact hCert.kernel ⟨0, rfl⟩
 
 
-/-! ## Measured reserve handoffs (AI-written, 29 November 2026)
+/-! ## Measured reserve handoffs (29 November 2026)
 
 Inflow and switch draw are physical amounts allocated to one entity. The meter has a separate
 error bound. All floor conclusions concern the true reserve. -/
@@ -1782,7 +1787,7 @@ open Set
 
 /-! ### Storage and population flows on a continuous time interval
 
-AI-written, 29 November 2026. The time interval in each drift law is an interval of
+29 November 2026. The time interval in each drift law is an interval of
 existence of the solution. The equilibrium barriers also apply to solutions starting
 exactly on a boundary. -/
 

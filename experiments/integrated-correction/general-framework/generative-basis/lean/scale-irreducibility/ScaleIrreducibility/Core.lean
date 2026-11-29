@@ -11,7 +11,7 @@ import Becoming.OplaxHistory
 /-!
 # Scale Irreducibility and Constructive Recursive Hierarchy (`ScaleIrreducibility.Core`)
 
-AI-written (27 November 2026). Pure `0`-axiom `L1` core compiled from Lean's prelude + frozen
+27 November 2026. Pure `0`-axiom `L1` core compiled from Lean's prelude + frozen
 `Becoming.*` modules (`0` axioms, `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`,
 `0` `funext`, `0` `sorry`, `0` `private`, `0` `lemma`, `0` market-word declaration names).
 
@@ -1486,30 +1486,34 @@ theorem greedy_scale_k_drain_blocks_lift (k : Nat)
 
 /-! ## Part 6: Metaethical Firewall (`not_entails`) -/
 
-def ScaleLiftHierarchyLaw (k : Nat) : Prop :=
+def AlikeWithinDepthSeparatedAtNext (k : Nat) : Prop :=
   ContextEqWithin (RateContextWithin k) CatalyticRateLive (leftSystem k) (rightSystem k) ∧
   RateContextWithin (k + 1) ((separator k, k + 1), 1) ∧
   CatalyticRateLive ((separator k, k + 1), 1) (leftSystem k) ∧
   ¬ CatalyticRateLive ((separator k, k + 1), 1) (rightSystem k)
 
-theorem scaleLiftHierarchyLaw_holds (k : Nat) : ScaleLiftHierarchyLaw k :=
+theorem alikeWithinDepthSeparatedAtNext_holds (k : Nat) : AlikeWithinDepthSeparatedAtNext k :=
   generated_context_hierarchy_strict k
 
-/-- Even an unbounded constructive resource-accounted Scale-Lift Hierarchy NEVER entails
-`Unrestricted` significance across arbitrary assignments (`not_entails`). -/
+/-- `AlikeWithinDepthSeparatedAtNext k` (the two systems at `k` alike under every context of
+assembly length at most `k` with positive throughput, separated by the chain of length `k + 1` at
+rate `1`) does not entail `Unrestricted` significance (`not_entails`); bounded rivals and the
+statement at `k = 0` are given beside it. -/
+
+
 theorem scaleIrreducibility_not_entails :
     ¬ (∀ k : Nat, ∀ sig : Bool → Nat → Bool → Prop,
-        ScaleLiftHierarchyLaw k → Unrestricted sig) ∧
+        AlikeWithinDepthSeparatedAtNext k → Unrestricted sig) ∧
     (Rival (bounded (Pos := Clearing.Formation) CausalConeDownstream.downstreamExcludedRegion) ∧
       ¬ Unrestricted (bounded (Pos := Clearing.Formation) CausalConeDownstream.downstreamExcludedRegion)) ∧
-    (ScaleLiftHierarchyLaw 0 ∧
+    (AlikeWithinDepthSeparatedAtNext 0 ∧
       Rival (bounded (fun (pos _ : Bool) => pos = true)) ∧
       ¬ Unrestricted (bounded (fun (pos _ : Bool) => pos = true))) :=
   let hFire := CausalConeDownstream.causal_cone_metaethical_firewall
-    (Pos := Bool) (F := Bool) false false ScaleLiftHierarchyLaw (scaleLiftHierarchyLaw_holds 0)
+    (Pos := Bool) (F := Bool) false false AlikeWithinDepthSeparatedAtNext (alikeWithinDepthSeparatedAtNext_holds 0)
   ⟨hFire.2.2,
    hFire.1,
-   dynamicsLaw_admits_rival (scaleLiftHierarchyLaw_holds 0) ⟨false, false, fun h => Bool.noConfusion h⟩⟩
+   dynamicsLaw_admits_rival (alikeWithinDepthSeparatedAtNext_holds 0) ⟨false, false, fun h => Bool.noConfusion h⟩⟩
 
 end ScaleIrreducibility
 

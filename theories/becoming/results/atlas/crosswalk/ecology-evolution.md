@@ -33,7 +33,7 @@ The account holds population genetics and harvested renewal as laws in counts, b
 
 **Absent:**
 
-- Alternative stable states as a named concept, with a parameter loop. The forms stand: 'basins' in two records, two rests in the adjusted laws, MutualInhibition. 'Bistable' occurs only in S-16's credit to Dekker and in a market record; 'hysteresis' only in two correspondence fields
+- Alternative stable states with a parameter loop. The forms stand: 'basins' in two records, two rests in the adjusted laws, MutualInhibition, the bistable laws of ConcernEmergence on the periphery, and the exact pushes between two rests (when-success-spends-its-reserve); no ecological parameter loop is run
 - Extinction debt and relaxation time, by name and as a measured lag
 - Evolutionary and ecological traps and biological mismatch by name; the form of a preference held against its score stands in capture-by-counted-choices
 - Red Queen, coevolution and arms races by name; a loop's bound and an escalation reading stand, no reciprocal selection
@@ -42,11 +42,11 @@ The account holds population genetics and harvested renewal as laws in counts, b
 - Holling's resilience and panarchy; 'resilience' occurs once, in an unrelated use. The systems domain's row holds it
 - Gaia and Daisyworld. Adaptationism, evolvability and fitness landscapes by name only: 04 section 8 holds the adaptationist caution by mechanism, and 04's Open holds a candidate on the evolution of the conditions of evolution, not a theorem
 - Community ecology beyond the cascade witness: coexistence theory, resource-ratio theory, predator-prey dynamics, neutral community theory, keystone species. Lotka appears only as demography at 08
-- Life-history and genome-decay classics: senescence, Gompertz, Muller's ratchet, mutational meltdown, Dollo's law, the Baldwin effect, bet-hedging
+- Life-history and genome-decay classics: senescence, Gompertz, Muller's ratchet, mutational meltdown, Dollo's law, the Baldwin effect. Bet-hedging's core is now proved in counts: a type with the smaller geometric step falls behind on a share of courses tending to one, whatever the means (mean-and-typical-growth-on-a-course)
 - Macroevolution: speciation, phylogeny, mass extinctions, punctuated change. No hit in the live account
 - Island biogeography and species-area relations. No hit
 - Evolutionarily stable strategies by name; the replicator dynamic appears only as a credit in correspondence fields and dossier lines
-- Cultural evolution as a field: Boyd and Richerson. 04 has 'cultural transmission' once, in a list of alternatives
+- Cultural evolution as a field: Boyd and Richerson. One step of it stands: after one handoff the best of a cohort copying one teacher exceeds the teacher on average exactly from a first cohort size (best-skill-under-independent-copying); many handoffs are not stated
 - Density-dependence classics by name: Ricker and Nicholson have no hit, Beverton and Holt one credit
 
 ## Its entries

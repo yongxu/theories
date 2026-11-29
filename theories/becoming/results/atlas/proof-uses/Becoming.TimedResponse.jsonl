@@ -15,7 +15,7 @@
 {"name": "Becoming.TimedResponse.coupling_of_levels", "uses": []}
 {"name": "Becoming.TimedResponse.different_answers_not_unreached", "uses": ["Becoming.TimedResponse.answer_alike_before"]}
 {"name": "Becoming.TimedResponse.different_answers_require_reached", "uses": ["Becoming.TimedResponse.different_answers_not_unreached"]}
-{"name": "Becoming.TimedResponse.levels_alike_before", "uses": ["Becoming.TimedResponse.coupling_of_levels", "Becoming.add_right_cancel", "Becoming.eq_zero_of_not_pos", "Becoming.total_congr_on"]}
+{"name": "Becoming.TimedResponse.levels_alike_before", "uses": ["Becoming.Flow.keptByExchange_eq", "Becoming.Flow.levels_related_until", "Becoming.TimedResponse.coupling_of_levels", "Becoming.eq_zero_of_not_pos", "Becoming.total_congr_on"]}
 {"name": "Becoming.TimedResponse.not_reached_before_source", "uses": ["Becoming.TimedResponse.Spread.has_earlier_source"]}
 {"name": "Becoming.TimedResponse.not_spread_zero", "uses": []}
 {"name": "Becoming.TimedResponse.reachedBy_mono", "uses": []}

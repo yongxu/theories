@@ -13,7 +13,7 @@ import Becoming.Significance
 /-!
 # Unified Drawdown: Local Accounts, Pre-Overdraw Bridges, and Temporal Aliasing
 
-AI-written (23 November 2026), Pillar L2 of the Lean sufficiency map (`Becoming.UnifiedDrawdown`).
+23 November 2026, Pillar L2 of the Lean sufficiency map (`Becoming.UnifiedDrawdown`).
 Pure Lean `4.29.1` (`Init` only: zero `Std`, zero `Mathlib`, zero axioms, zero `sorry`).
 
 ## Architecture

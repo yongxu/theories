@@ -607,7 +607,7 @@
         "Becoming.BlanketCouplings.closedComponent_lumped_blindness",
         "Becoming.BlanketCouplings.hiddenCoupling_blanket_vs_widened"
       ],
-      "sha256": "09ca7cff2d6d38a69e48077b9478b7377e753ccac58d9ec15bcd13782d06de20"
+      "sha256": "4e68578cf22b521c3117c2027ed48918ec9c5ee4fe95fe633f07aa700d0ede74"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
@@ -675,7 +675,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
       "declarations": []
     }
   ],

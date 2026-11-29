@@ -1,0 +1,206 @@
+WHAT WE ARE DOING
+The repository maps 道理 / wisdom as minimal invariants proved in Lean 4. One of them is `lax_kernel_of_chain_certificate` (Becoming/LaxChain.lean). A chain of N contractive lax links has a closed-form accumulated slack, `LaxSim.chain_eps` / `LaxSim.chain_eta`, in which each finer link's slack is pushed through the composed modulus `LaxSim.chainMod μ k = μ_0 ∘ … ∘ μ_k`. One radius absorbing that slack carries a level-0 certificate to a kernel at every depth.
+
+Every instance so far has identity moduli: `WitnessChain.tower` (LaxChainWitness.lean:285) and `towerFlowSimPack` in MultiScaleTowerBridge. So the composition of moduli is proved but not exercised. This item builds one instance where the moduli are 2·d. It shows two things: `chainMod` changes the accumulated slack, and ignoring it is unsound there, because the law with identity moduli plus a reachable trace refutes the identity as a modulus. It also factors one block lemma below an existing proof.
+
+Board row KJ, second round ("fix the rest too"). Board rule 9: generalize below, not beside. Board rule 8: plain structural names.
+
+RULES (all earlier failures came from these)
+- Core package experiments/integrated-correction/general-framework/generative-basis/lean/becoming/ is `Init`-only. Every declaration must have an EMPTY axiom report: no `simp`, `omega`, `Classical`, `propext`, `funext`, `Quot.sound`, `native_decide` or `sorry`.
+  - Use `rw`, term proofs, `Nat.le_of_ble_eq_true rfl`, `(downFrom k).all … = rfl` with `ListTests.all_mem`/`mem_downFrom`, `CoreHelpers.natBlt_true_iff`, `CoreHelpers.ite_pos'`/`ite_neg'`, and `by decide` only on closed Nat propositions, exactly as the neighbouring proofs do.
+- Do not run `lake`, `check_becoming.py`, `check_periphery.py`, any package checker, `proof_uses.py`, `research.py render`, `gate.py run`, `make` or any test suite. One core run is done by the round's coordinator. The machine is shared and loaded. Do not commit and do not switch branches (worktree /Users/ren/theories/.claude/worktrees/full-review-20261129, branch claude/joint-kj-ra-20261129).
+- Do not change the statement or public name of any existing declaration. Do not touch row RA's laws (ControlKernel, ObservedControl, StochasticDissipativity, DPIAsDissipation, RelativeEntropyDPI, GfpBridge, ControlBridge, GuardHorizon, the witnessed-rank and judge laws in Kernel/Modal and Kernel/Enriched).
+- Docstrings say exactly what is proved and under which hypotheses. They never mention authors, reviews, sessions or models. Do not add authorship lines; the existing "AI-written" header lines are handled by another item.
+- Use binder names `{r₁ r₂}` (not `{a b}`) for monotonicity binders in new signatures, because `a : Nat → Nat` is the push profile.
+
+FILE 1: Becoming/MultiScaleViability.lean, namespace `WitnessTwoScale`. Insert after `damp_lip` (line 916) and before `damp40_half_dist` (line 925).
+
+(1) `private theorem two_mul_sub {c m : Nat} (le : c ≤ m) : 2 * (m - c) = 2 * m - 2 * c`
+- Proof as in HandoffOptionEntry.mul_sub_right_nat (HandoffOptionEntry.lean:106-113), which cannot be imported here because HandoffOptionEntry → PremiseRecognition → MultiScaleViability.
+- Steps: h : 2 * (m - c) + 2 * c = 2 * m, from `(Nat.left_distrib 2 (m - c) c).symm.trans (congrArg (2 * ·) (Naturals.sub_add_cancel le))`. Then `(Naturals.add_sub_cancel (2 * (m - c)) (2 * c)).symm.trans (congrArg (· - 2 * c) h)`.
+
+(2) `theorem double_half_close (d : Nat) : distNat (2 * (d / 2)) d ≤ 1`
+- `CoreHelpers.div_mod_decomp (by decide : 0 < 2) d` (CoreHelpers.lean:343) gives d = d / 2 * 2 + d % 2 and d % 2 < 2.
+- Rewrite only the second `d`, for example with `calc`, or by stating the goal as `distNat (2 * q + 0) (q * 2 + e)` after `generalize`. Then use `distNat_add_le (2*q) (q*2) 0 e` (MultiScaleViability.lean:53).
+- distNat (2*q) (q*2) = 0 by `Nat.mul_comm` and `distNat_self`.
+- distNat 0 e = e via `sub_eq_zero_of_le (Nat.zero_le e)` (pattern of `dist_push`, LaxChainWitness.lean:124-127), and e ≤ 1 from `Nat.le_of_lt_succ`.
+
+(3) `/-- One damp step toward m, doubled, differs from one damp step toward 2 m of the doubled value by at most 1, for every m and x. -/`
+`theorem damp_double_close (m x : Nat) : distNat (2 * damp m x) (damp (2 * m) (2 * x)) ≤ 1`
+- Split on `Nat.le_total m x`.
+- **Case m ≤ x:**
+  - `obtain ⟨d, rfl⟩ := le_dest ge`.
+  - `damp_ge_of_ge m (Nat.le_add_right m d)` (private, line 854) and `Naturals.add_sub_cancel_left m d` give damp m (m+d) = m + d/2, so 2·it = 2*m + 2*(d/2) by `Nat.left_distrib`.
+  - 2*(m+d) = 2*m + 2*d by `Nat.left_distrib`. Then `damp_ge_of_ge (2*m) (Nat.le_add_right _ _)` and `Naturals.add_sub_cancel_left` give 2*m + (2*d)/2, and (2*d)/2 = d by `Nat.mul_comm 2 d` with `CoreHelpers.div_mul_add_rem (by decide : 0 < 2) (by decide : 0 < 2) d` (CoreHelpers.lean:301; d*2+0 is d*2 by defeq).
+  - Finish with `distNat_add_le (2*m) (2*m) (2*(d/2)) d`, `distNat_self`, `Nat.zero_add` and `double_half_close d`.
+- **Case x ≤ m:**
+  - `obtain ⟨d, rfl⟩ := le_dest le` (m = x + d).
+  - `damp_le_of_le` (private, line 844) and `Naturals.add_sub_cancel_left x d` give damp (x+d) x = (x+d) - d/2. Then 2·it = 2*(x+d) - 2*(d/2) by `two_mul_sub` with d/2 ≤ x+d (`Nat.le_trans (div2_le_self d) (Nat.le_add_left d x)`; `div2_le_self` is private, line 786).
+  - Right side: 2*x ≤ 2*(x+d) via `Nat.mul_le_mul_left 2 (Nat.le_add_right x d)`. `damp_le_of_le` gives 2*(x+d) - (2*(x+d) - 2*x)/2. Then 2*(x+d) - 2*x = 2*d by `Nat.left_distrib` and `Naturals.add_sub_cancel_left`, and (2*d)/2 = d as above.
+  - Finish with `distNat_sub_le (2*(x+d)) (2*(x+d)) (2*(d/2)) d` (line 58), `distNat_self`, `Nat.zero_add` and `double_half_close d`.
+
+(4) `/-- If a reading π commutes with one damp step up to 1 (damp toward m on the fine side, toward m' on the coarse side), then one damp step from fine x and coarse y with distNat (π x) y ≤ r ends within (r + 1) / 2 + 1. -/`
+`theorem damp_block (π : Nat → Nat) (m m' : Nat) (close : ∀ x, distNat (π (damp m x)) (damp m' (π x)) ≤ 1) (x y r : Nat) (h : distNat (π x) y ≤ r) : distNat (π (damp m x)) (damp m' y) ≤ (r + 1) / 2 + 1`
+- Proof: `Nat.le_trans (distNat_tri (π (damp m x)) (damp m' (π x)) (damp m' y)) (Nat.le_trans (Nat.add_le_add (close x) (Nat.le_trans (damp_lip m' (π x) y) (div2_mono (Nat.add_le_add_right h 1)))) (Nat.le_of_eq (Nat.add_comm 1 ((r + 1) / 2))))`.
+
+(5) **Old proof becomes a call.** In `sim₂.sim_block` (lines 1215-1222), replace the final `htri`/`hhalf`/`hlip`/`exact` block with `exact damp_block (fun z => z / 2) 40 20 damp40_half_dist q c r d_le`. This is defeq: `damp40`/`damp20` unfold to `damp 40`/`damp 20`, and d_le : distNat (q / 2) c ≤ r up to the definitions of M₂ and π₂. If `exact` fails on unification, add `show`.
+- `sim₂`'s data fields (α, β, ε, η) are unchanged, so `sim₁₂_params` (rfl) stays.
+- Do not change `damp40_half_dist`, `distNat_div2` or any other statement.
+
+FILE 2: Becoming/LaxChainWitness.lean (leaf module, imported only by the root Becoming.lean:461).
+- Add `import Becoming.PremiseRecognition` to reuse `Becoming.PremiseRecognition.distNat_mul_left_le (c) (h : distNat a b ≤ d) : distNat (c*a) (c*b) ≤ c*d` (PremiseRecognition.lean:82).
+- FALLBACK, only if the landing's core run or region graph refuses that import edge: drop the import and use the inline term `Nat.le_trans (Nat.le_of_eq (congr (congrArg distNat (Nat.two_mul a)) (Nat.two_mul b))) (Nat.le_trans (distNat_add_le a b a b) (Nat.le_of_eq (Nat.two_mul _).symm))`. Do not add a named twin.
+- Add a new section `/-! ## Doubled readings: moduli other than the identity -/` before `end WitnessChain` (line 477). Declarations in order, all in namespace `WitnessChain`:
+
+```
+theorem unit_len1 (w : List Unit) (hw : w.length = 1) : w = [()]      -- cases as unit_len2 (line 100)
+theorem unit_lt1 (w : List Unit) (hw : w.length < 1) : w = []          -- cons case: absurd hw (Nat.not_lt_of_ge (Nat.succ_le_succ (Nat.zero_le _)))
+
+/-- The doubled reading of a one-phase state. -/
+def doubleRead (s : Nat × Unit) : Nat × Unit := (2 * s.1, s.2)
+
+/-- Damping toward `m` at every step, read doubled, is lax-simulated by damping toward `2 m`, one step per step: gain `r ↦ (r + 1) / 2`, boundary slack `1`, excursion gain the identity, excursion slack `0`. -/
+def doubleLink (a : Nat → Nat) (m : Nat) :
+    LaxSim ((sched a 0).proc m) ((sched a 0).proc (2 * m)) doubleRead (fun k => k)
+      (SlackDist.pullback Prod.fst SlackDist.nat) where
+  strict k := Nat.lt_succ_self k
+  Epoch _ _ := True
+  EpochQ _ _ := True
+  epoch_step _ _ _ _ _ _ := trivial
+  epoch_proj _ _ _ := trivial
+  α r := (r + 1) / 2
+  β := id
+  α_mono le := CoreHelpers.div_mono_nat (Nat.add_le_add_right le 1) 2
+  β_mono le := le
+  β_ge_id _ := Nat.le_refl _
+  ε := 1
+  η := 0
+  sim_block k s q r w s' _ _ d_le w_len tr := …
+  excursion k s q r w₁ u _ _ d_le w₁_lt tr := …
+```
+
+- **sim_block:**
+  - w.length = 1 from `w_len.trans (Naturals.add_sub_cancel_left k 1)`, then `unit_len1` and `subst`.
+  - s' = (sched a 0).move m s () from `((Viability.trace_disturbed_iff.mp tr).2).symm`, then `subst`.
+  - `obtain ⟨x, ⟨⟩⟩ := s; obtain ⟨y, ⟨⟩⟩ := q`.
+  - Return `⟨(), (sched a 0).move (2 * m) (y, ()) (), ⟨trivial, rfl⟩, trivial, WitnessTwoScale.damp_block (fun z => 2 * z) m (2 * m) (WitnessTwoScale.damp_double_close m) x y r d_le⟩` (compare Sched.link, lines 193-207).
+- **excursion:**
+  - w₁.length < 1 via `Nat.lt_of_lt_of_le w₁_lt (Nat.le_of_eq (Naturals.add_sub_cancel_left k 1))`, then `unit_lt1` and `subst`.
+  - u = s from trace_disturbed_iff, then `subst`.
+  - `exact d_le` (β r + η = r + 0 is r by defeq).
+
+```
+/-- Phases: one-phase levels 0 and 1, the tower's phases above. -/
+def doubleΦ : Nat → Type | 0 => Unit | 1 => Unit | n + 2 => Φ n
+/-- Level 0 damps toward 2 (2 c), level 1 toward 2 c, level n + 2 is the tower's level n with set point c. -/
+def doubleP (a : Nat → Nat) (c : Nat) : ∀ n, Process (Nat × doubleΦ n) Unit
+  | 0 => (sched a 0).proc (2 * (2 * c)) | 1 => (sched a 0).proc (2 * c) | n + 2 => (sched a n).proc c
+def doubleDown : ∀ n, Nat × doubleΦ (n + 1) → Nat × doubleΦ n | 0 => doubleRead | 1 => doubleRead | n + 2 => down n
+/-- One step per step on the two doubling links, two fine steps per coarse step above them. -/
+def doubleRefine : Nat → Nat → Nat | 0, k => k | 1, k => k | _ + 2, k => 2 * k
+theorem doubleRefine_zero : ∀ n, doubleRefine n 0 = 0 | 0 => rfl | 1 => rfl | _ + 2 => rfl
+theorem doubleRefine_reads_zero : ∀ m, readsAlong doubleRefine m 0 = 0
+  | 0 => rfl | m + 1 => (congrArg (doubleRefine m) (doubleRefine_reads_zero m)).trans (doubleRefine_zero m)
+def doubleSim (a : Nat → Nat) (c : Nat) : ∀ n, LaxSim (doubleP a c (n + 1)) (doubleP a c n) (doubleDown n) (doubleRefine n) (SlackDist.pullback Prod.fst SlackDist.nat)
+  | 0 => doubleLink a (2 * c) | 1 => doubleLink a c | n + 2 => sim c a n
+theorem doubleCompat (a : Nat → Nat) (c : Nat) : ∀ n j q, (doubleSim a c (n + 1)).EpochQ j q → (doubleSim a c n).Epoch j q
+  | 0, _, _, _ => trivial | 1, _, _, _ => trivial | _ + 2, _, _, e => e
+/-- Moduli: doubling on links 0 and 1, the identity above. -/
+def doubleMod : Nat → Nat → Nat | 0, d => 2 * d | 1, d => 2 * d | _ + 2, d => d
+theorem doubleMod_mono : ∀ n {r₁ r₂ : Nat}, r₁ ≤ r₂ → doubleMod n r₁ ≤ doubleMod n r₂   -- 0,1: Nat.mul_le_mul_left 2 le; n+2: le
+theorem doubleMod_lip : ∀ n x y, (SlackDist.pullback Prod.fst SlackDist.nat).d (doubleDown n x) (doubleDown n y) ≤ doubleMod n ((SlackDist.pullback Prod.fst SlackDist.nat).d x y)
+  -- 0,1: PremiseRecognition.distNat_mul_left_le 2 (Nat.le_refl (distNat x.1 y.1)); n+2: Nat.le_refl _
+/-- Absorbing radius of link k + 1: 2 for the second doubling link, then the tower's pushes. -/
+def doubleRadius (a : Nat → Nat) : Nat → Nat | 0 => 2 | k + 1 => a k
+theorem doubleAbsorb (a : Nat → Nat) (c : Nat) : ∀ n, (doubleSim a c (n + 1)).α (doubleRadius a n) + (doubleSim a c (n + 1)).ε ≤ doubleRadius a n
+  | 0 => Nat.le_of_ble_eq_true rfl                 -- (2+1)/2 + 1 = 2
+  | 1 => Nat.le_of_eq (half_double (a 0))           -- sim c a 0: (a0 + a0 + 1)/2 + 0
+  | n + 2 => absorb_link c a n
+/-- The doubling chain composed with moduli doubleMod. -/
+def doubleTower (a : Nat → Nat) (c : Nat) :=
+  LaxSim.chain doubleRefine (fun n => Nat × doubleΦ n) (fun _ => Unit) (doubleP a c) doubleDown
+    (fun _ => SlackDist.pullback Prod.fst SlackDist.nat) (doubleSim a c) (doubleCompat a c)
+    doubleMod doubleMod_mono doubleMod_lip (doubleRadius a) (doubleAbsorb a c)
+/-- The absorption premise of lax_kernel_of_chain_certificate at the doubling chain, for moduli μ. -/
+def DoubleAbsorbs (a : Nat → Nat) (c : Nat) (μ : Nat → Nat → Nat) (n D : Nat) : Prop :=
+  (doubleSim a c 0).α D + ((doubleSim a c 0).ε + total (steps 0 n) (fun k => LaxSim.chainMod μ k (doubleRadius a k))) ≤ D
+/-- The margin lax_kernel_of_chain_certificate certifies at the doubling chain for radius D and moduli μ. -/
+def doubleMargin (a : Nat → Nat) (c : Nat) (μ : Nat → Nat → Nat) (n D : Nat) : Nat :=
+  (doubleSim a c 0).β D + ((doubleSim a c 0).η + total (steps 0 n) (fun k => LaxSim.chainMod μ k ((doubleSim a c (k + 1)).β (doubleRadius a k) + (doubleSim a c (k + 1)).η)))
+theorem doubleProj_fst : ∀ n (u : Nat × doubleΦ (n + 2)), (LaxSim.chainProj (S_at := fun n => Nat × doubleΦ n) doubleDown (n + 1) u).1 = 2 * (2 * u.1)
+  | 0, _ => rfl | n + 1, u => doubleProj_fst n (down n u)
+theorem double_epoch_start (a : Nat → Nat) (c : Nat) : ∀ n, (doubleSim a c (n + 1)).Epoch (readsAlong doubleRefine (n + 2) 0) (c, (sched a n).start)
+  | 0 => trivial | m + 1 => (congrArg (sched a (m + 1)).phase (doubleRefine_reads_zero (m + 3))).symm
+/-- For every push profile a, set point c, depth n + 2, family of moduli μ for which the projections are Lipschitz, and radius D meeting the absorption premise: the tower's level n with set point c, started at c, keeps its doubled-twice reading within the certified margin of 2 (2 c). Sufficient, not attained. -/
+theorem double_kernel_of_absorbs (a : Nat → Nat) (c : Nat) (μ : Nat → Nat → Nat)
+    (μ_mono : ∀ n {r₁ r₂ : Nat}, r₁ ≤ r₂ → μ n r₁ ≤ μ n r₂)
+    (lip : ∀ n x y, (SlackDist.pullback Prod.fst SlackDist.nat).d (doubleDown n x) (doubleDown n y) ≤ μ n ((SlackDist.pullback Prod.fst SlackDist.nat).d x y))
+    (n D : Nat) (h : DoubleAbsorbs a c μ (n + 1) D) :
+    Viability.Kernel ((sched a n).proc c) (fun u => distNat (2 * (2 * u.1)) (2 * (2 * c)) ≤ doubleMargin a c μ (n + 1) D) (c, (sched a n).start)
+```
+- **Proof of `double_kernel_of_absorbs`:** a single call of `lax_kernel_of_chain_certificate doubleRefine (fun n => Nat × doubleΦ n) (fun _ => Unit) (doubleP a c) doubleDown (fun _ => SlackDist.pullback Prod.fst SlackDist.nat) (doubleSim a c) (doubleCompat a c) μ μ_mono lip (doubleRadius a) (doubleAbsorb a c) (n + 1)`, with:
+  - `(guardS := …)`, `(s₀ := (c, (sched a n).start))`, `(base_cert (2 * (2 * c)) a)`, `D`, `h`;
+  - the margin argument as in `kernel_of_absorbs` (lines 334-337), with `doubleProj_fst n u` in place of `chainProj_down_fst` and `gq`;
+  - `(double_epoch_start a c n)`;
+  - `(doubleProj_fst n (c, (sched a n).start))`.
+
+The instance at pushes 4, set point 20 and depth 4 (five links, fine level `sched fours 3`):
+```
+def fours : Nat → Nat := fun _ => 4
+/-- Boundary slack 1 + 2·2 + 4·4 + 4·4 + 4·4 = 53, read through chain_eps. -/
+theorem fours_eps : (doubleTower fours 20 4).sim.ε = 53 := (LaxSim.chain_eps doubleRefine (fun n => Nat × doubleΦ n) (fun _ => Unit) (doubleP fours 20) doubleDown (fun _ => SlackDist.pullback Prod.fst SlackDist.nat) (doubleSim fours 20) (doubleCompat fours 20) doubleMod doubleMod_mono doubleMod_lip (doubleRadius fours) (doubleAbsorb fours 20) 4).trans rfl
+/-- Excursion slack 2·2 + 4·8 + 4·8 + 4·8 = 100, read through chain_eta. -/
+theorem fours_eta : (doubleTower fours 20 4).sim.η = 100 := (LaxSim.chain_eta … same arguments … 4).trans rfl
+/-- With every composed modulus taken as the identity the same sums are 15 and 26. -/
+theorem fours_eps_id : (doubleSim fours 20 0).ε + total (steps 0 4) (fun k => LaxSim.chainMod (fun _ d => d) k (doubleRadius fours k)) = 15 := rfl
+theorem fours_eta_id : (doubleSim fours 20 0).η + total (steps 0 4) (fun k => LaxSim.chainMod (fun _ d => d) k ((doubleSim fours 20 (k + 1)).β (doubleRadius fours k) + (doubleSim fours 20 (k + 1)).η)) = 26 := rfl
+theorem fours_absorbs : DoubleAbsorbs fours 20 doubleMod 4 106 := Nat.le_of_ble_eq_true rfl
+theorem fours_least : ∀ D, DoubleAbsorbs fours 20 doubleMod 4 D → 106 ≤ D
+theorem fours_margin : ∀ D, doubleMargin fours 20 doubleMod 4 D = D + 100 := fun _ => rfl
+/-- The doubled-twice reading of level 3, started at 20, stays within 206 of 80. -/
+theorem fours_kernel : Viability.Kernel ((sched fours 3).proc 20) (fun u => distNat (2 * (2 * u.1)) 80 ≤ 206) (20, (sched fours 3).start) :=
+  Viability.Kernel.mono (fun _ hu => Nat.le_trans hu (Nat.le_of_eq (fours_margin 106))) (double_kernel_of_absorbs fours 20 doubleMod doubleMod_mono doubleMod_lip 3 106 fours_absorbs)
+/-- With identity moduli the absorption premise holds at radius 30, where the doubling moduli reject it. -/
+theorem fours_absorbs_id : DoubleAbsorbs fours 20 (fun _ d => d) 4 30 := Nat.le_of_ble_eq_true rfl
+theorem fours_not_absorbs_30 : ¬ DoubleAbsorbs fours 20 doubleMod 4 30 := fun h => absurd (fours_least 30 h) (by decide)
+theorem fours_least_id : ∀ D, DoubleAbsorbs fours 20 (fun _ d => d) 4 D → 30 ≤ D
+theorem fours_margin_id : ∀ D, doubleMargin fours 20 (fun _ d => d) 4 D = D + 26 := fun _ => rfl
+/-- The doubled-twice reading leaves 56: after 15 steps the value is 38, and distNat 152 80 = 72. -/
+theorem fours_leaves_id : ¬ Viability.Kernel ((sched fours 3).proc 20) (fun u => distNat (2 * (2 * u.1)) 80 ≤ 56) (20, (sched fours 3).start)
+/-- The identity is not a modulus of the doubling chain's projections: with it, the law and the absorption at radius 30 would give margin 56, which a reachable state leaves. -/
+theorem identity_not_modulus : ¬ ∀ n x y, (SlackDist.pullback Prod.fst SlackDist.nat).d (doubleDown n x) (doubleDown n y) ≤ (SlackDist.pullback Prod.fst SlackDist.nat).d x y :=
+  fun lip => fours_leaves_id (Viability.Kernel.mono (fun _ hu => Nat.le_trans hu (Nat.le_of_eq (fours_margin_id 30))) (double_kernel_of_absorbs fours 20 (fun _ d => d) (fun _ _ _ e => e) lip 3 30 fours_absorbs_id))
+/-- The tower's own kernel (kernel_of_absorbs at radius 20, margin 40), read through the same doubling twice, keeps the reading within 160 of 80; the chain's certificate, 206, is not tighter. -/
+theorem fours_direct : Viability.Kernel ((sched fours 3).proc 20) (fun u => distNat (2 * (2 * u.1)) 80 ≤ 160) (20, (sched fours 3).start) :=
+  Viability.Kernel.mono (fun _ hu => PremiseRecognition.distNat_mul_left_le 2 (PremiseRecognition.distNat_mul_left_le 2 hu)) (kernel_of_absorbs 20 fours 2 20 (Nat.le_of_ble_eq_true rfl))
+```
+- **`fours_least` / `fours_least_id`:** first `have e : ∀ D, ((doubleSim fours 20 0).α D + (… sum …)) = (D + 1) / 2 + 53 := fun _ => rfl` (resp. `+ 15`). Then use the `ones_least` pattern (lines 398-406) on the simplified expression, with `(downFrom 105).all (fun D => Nat.blt D ((D + 1) / 2 + 53)) = true := rfl` (resp. `downFrom 29` and `+ 15`). This avoids running rfl through the chain sum 106 times.
+- **`fours_leaves_id`:** the `ones_reaches` pattern (lines 417-426), with `List.replicate 15 ()`, foldl end value `38` by rfl, and `(by decide : ¬ distNat (2 * (2 * 38)) 80 ≤ 56)`.
+- **`fours_direct`:**
+  - `margin 20 fours 2 20` reduces to 40 by defeq; if it does not, add `Nat.le_trans hu (Nat.le_of_eq (margin_sum 20 fours 2 20))` with `rfl`.
+  - 2*(2*40) = 160 and 2*(2*20) = 80 are Nat-literal defeq. If elaboration balks, state the guards with `2 * (2 * 20)` and `2 * (2 * 40)`, or insert `show`.
+- **`identity_not_modulus`:** `(fun _ d => d) n (M.d x y)` beta-reduces to `M.d x y`, so `lip` has the required type.
+
+Header docstring of LaxChainWitness.lean:
+- Replace lines 9-10 with a sentence naming the doubling chain, `WitnessChain.doubleTower`: moduli d ↦ 2d on links 0 and 1, the identity above, strides 1, 1, 2, 2, 2.
+- Add a bullet: at pushes 4 and depth 4, slack 53 / 100, least radius 106, margin 206 (`fours_eps`, `fours_eta`, `fours_least`, `fours_kernel`). With every composed modulus taken as the identity: 15 / 26, radius 30 accepted, margin 56, which a reachable state at step 15 leaves (`fours_leaves_id`). So the identity is not a modulus (`identity_not_modulus`). The tower's own kernel read the same way gives 160 (`fours_direct`).
+- Lines 37-38 "Not proved" keep: the margin is not attained, and absorption is not necessary.
+
+FILE 3: Becoming/LaxChain.lean, docstring lines 27-29 only. Replace "The instances built (`towerFlowSimPack`, `WitnessChain.tower`) have identity moduli, so the moduli composition is proved here but not exercised by an instance." with: `towerFlowSimPack` and `WitnessChain.tower` have identity moduli; `WitnessChain.doubleTower` has moduli d ↦ 2 d on two links, where the identity is refuted as a modulus (`WitnessChain.identity_not_modulus`). No Lean statement in LaxChain changes.
+
+HAND-WRITTEN PAGES OWED (never the generated ones: README.md, README.zh.md, RESULTS.md, TESTS.md, record .md, WISDOM-KERNEL, DAOLI-ROSETTA, BREAKAGE-ATLAS, LEAN-DECLARATIONS/INDEX, THEORY-GRAPH; nothing under _process/history, _process/reviews, sources/):
+- experiments/…/lean/becoming/Becoming.lean:5486: drop "Every instance has identity moduli … not exercised by an instance"; name the doubling chain and `identity_not_modulus`.
+- experiments/…/lean/becoming/README.md:455: end of row "every instance has identity moduli" → the doubling chain.
+- theories/becoming/results/data/regions.json:5640, note for Becoming.LaxChainWitness: "identity moduli in every instance" → "a doubling chain with moduli 2d, where the identity is refuted as modulus".
+- theories/becoming/KERNEL.md:92 ("every instance built has identity moduli, so the composition of moduli is proved but not exercised") and :94 ("no chain instance yet has moduli other than the identity"); KERNEL.zh.md:92 and :94, the same claims in Chinese.
+- theories/becoming/results/records/lax-multi-scale-viability.json:
+  - :183, boundary: the doubling instance exercises the composition, and its certificate is not tighter than the direct tower's (206 against 160).
+  - :204, next_delta: drop the non-identity item.
+  - a history clause listing the new declarations and `sim₂`'s call of `damp_block`;
+  - :201, validation_scope counts: refreshed from the new core receipt at landing, never typed by hand.
+- _process/research/2026-10-05-generative-foundation-review/root-foundation/development/kj-six-joins-2026-11-29/NOTE.md section 4, and _process/BECOMING-WORKBOARD.md row KJ item (b).
+- These stay true and are not touched: LaxChainWitness.lean:283 (`tower` docstring) and MultiScaleTowerBridge.lean:246.
+
+BLAST RADIUS: MultiScaleViability is imported by 7 core modules (CausalAbstraction, LaxChain, PacedStock, MultiScaleTowerBridge, PremiseRecognition, AlignmentSpine, OpenComposition), by the root and by the periphery package alignment-reals. All rebuild in the one core run. No public statement changes.
+
+NOT BUILT (withdrawn from the earlier design): halfLink, the halving lemmas `distNat_half` / `damp_half_close` / `div2_two_mul_add`, outerMod, and any claim of a "varying refinement family".

@@ -6,7 +6,7 @@ import AlignmentReals
 /-!
 # Moving-Feature Cone Bounds, Schur–Woodbury Reduction & Delay Headroom (`MovingFeatureCone`)
 
-AI-written (Wave 4 Track B3 + Wave II narrow harvest, 25 November 2026). Mathlib v4.30.0-rc2
+Wave 4 Track B3 + Wave II narrow harvest, 25 November 2026. Mathlib v4.30.0-rc2
 periphery module importing `AlignmentReals`. Depends only on `[propext, Classical.choice,
 Quot.sound]`, zero `sorryAx`, zero `private`/`lemma`/`class`/unnamed `instance`, zero
 `native_decide`, and zero market words in declaration names.

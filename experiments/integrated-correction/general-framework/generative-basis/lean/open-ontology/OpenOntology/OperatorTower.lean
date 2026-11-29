@@ -15,7 +15,7 @@ import Mathlib.Tactic
 /-!
 # Inductive Type I Subalgebra Towers, Commutant Escapes, & Non-Commutative Extension Walls (`OpenOntology.OperatorTower`)
 
-AI-written (Track A `#23 OpenOntology`, 28 November 2026). Layer 3 (`L3`) Mathlib extension
+Track A `#23 OpenOntology`, 28 November 2026. Layer 3 (`L3`) Mathlib extension
 formalizing open ontology growth over non-commutative finite-dimensional operator algebras:
 
 1. **Inductive Type I Subalgebra Tower (`A₀ ↪ A₁ ↪ A₂ ↪ ...`) & Endogenous Edge-Mode Condensation:**

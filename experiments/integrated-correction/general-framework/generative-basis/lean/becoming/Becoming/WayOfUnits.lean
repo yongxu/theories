@@ -4,7 +4,7 @@ import Becoming.LineOnAStock
 /-!
 # A way of units: a turn with no mark given
 
-AI-written, 13 November 2026.
+13 November 2026.
 
 ## What the package already has
 
@@ -92,7 +92,7 @@ and level are this model's labels, not terms of the root.
   (`GivenFromNothing.more_use_fails`). So neither comparison holds without nothing given from
   nothing. A line that comes to a configuration its step leaves as it is, some unit going on there and
   at every step before, never ends (`unending_of_fixed`).
-* **What rests on `LineOnAStock`, and what does not** (AI-written, 16 November 2026). With each
+* **What rests on `LineOnAStock`, and what does not** (16 November 2026). With each
   unit leaving itself where its need is met (`kids u = [u]`), `LineOnAStock`'s way after a step, what a
   way takes, step, course and net are this module's (`after_unit`, `taken_unit`, `step_unit`,
   `course_unit`, `net_unit`; the two nets never end from the same configurations, `unending_unit`), as

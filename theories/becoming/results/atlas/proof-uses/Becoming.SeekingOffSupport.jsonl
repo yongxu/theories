@@ -1,0 +1,20 @@
+{"name": "Becoming.SeekingOffSupport.off_support_twin", "uses": []}
+{"name": "Becoming.SeekingOffSupport.one_step_separates", "uses": ["Becoming.SeekingOffSupport.seek_refutes"]}
+{"name": "Becoming.SeekingOffSupport.posterior_of_separating_step", "uses": ["Becoming.SeekingOffSupport.one_step_separates", "Becoming.SeekingOffSupport.posterior_refutes"]}
+{"name": "Becoming.SeekingOffSupport.posterior_part_pos", "uses": ["Becoming.ConditionalWeights.posterior_single", "Becoming.Propagation.pos_of_mul_pos", "Becoming.SeekingOffSupport.record_mass_pos"]}
+{"name": "Becoming.SeekingOffSupport.posterior_pos_iff_learn", "uses": ["Becoming.ListTests.mem_map_of", "Becoming.Narrowing.mem_learn", "Becoming.SeekingOffSupport.posterior_part_pos", "Becoming.SeekingOffSupport.seek_pos_iff_fits"]}
+{"name": "Becoming.SeekingOffSupport.posterior_refutes", "uses": ["Becoming.SeekingOffSupport.posterior_part_pos", "Becoming.SeekingOffSupport.record_mass_pos"]}
+{"name": "Becoming.SeekingOffSupport.prior_order_on_support", "uses": ["Becoming.LumpedSeeking.seeking_keeps_order", "Becoming.SeekingOffSupport.tied_on_support"]}
+{"name": "Becoming.SeekingOffSupport.record_mass_pos", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.total_pos", "Becoming.total_pos_of_mem"]}
+{"name": "Becoming.SeekingOffSupport.seek_on_support", "uses": ["Becoming.LumpedSeeking.seek_tied", "Becoming.SeekingOffSupport.tied_on_support"]}
+{"name": "Becoming.SeekingOffSupport.seek_passive", "uses": []}
+{"name": "Becoming.SeekingOffSupport.seek_pos_iff_fits", "uses": ["Becoming.ListTests.all_complete", "Becoming.ListTests.all_sound", "Becoming.SeekingOffSupport.seek_weight_factor"]}
+{"name": "Becoming.SeekingOffSupport.seek_refutes", "uses": ["Becoming.ConditionalWeights.restrict_le", "Becoming.SeekingOffSupport.seek_pos_iff_fits", "Becoming.SeekingOffSupport.seek_weight_factor"]}
+{"name": "Becoming.SeekingOffSupport.seek_weight_factor", "uses": []}
+{"name": "Becoming.SeekingOffSupport.shift_mass_eq", "uses": ["Becoming.ConditionalWeights.mass_congr_mem", "Becoming.SeekingOffSupport.shift_terms"]}
+{"name": "Becoming.SeekingOffSupport.shift_mass_le", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.SeekingOffSupport.shift_terms", "Becoming.total_le"]}
+{"name": "Becoming.SeekingOffSupport.shift_share_le", "uses": ["Becoming.ConditionalWeights.mass_mul_left", "Becoming.SeekingOffSupport.shift_mass_le"]}
+{"name": "Becoming.SeekingOffSupport.shift_terms", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.ConditionalWeights.mass_mul_left", "Becoming.total_add", "Becoming.total_congr"]}
+{"name": "Becoming.SeekingOffSupport.tied_on_support", "uses": []}
+{"name": "Becoming.SeekingOffSupport.twin_attains_off_support", "uses": ["Becoming.ConditionalWeights.mass_congr", "Becoming.ConditionalWeights.mass_none", "Becoming.SeekingOffSupport.off_support_twin", "Becoming.SeekingOffSupport.shift_mass_eq"]}
+{"name": "Becoming.SeekingOffSupport.wrong_prior_refuted", "uses": ["Becoming.SeekingOffSupport.posterior_of_separating_step"]}

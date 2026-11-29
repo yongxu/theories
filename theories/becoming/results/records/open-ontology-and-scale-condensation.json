@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T00:44:18+00:00",
+  "reviewed_at_utc": "2026-11-29T19:17:16+00:00",
   "statement": {
     "en": "Reserve-aware handoffs preserve source obligations as ontologies change. Finite refinement derives stable behavioral blocks, while fixed observational capacity misses a distinction on a sufficiently large reachable stage."
   },
@@ -36,8 +36,8 @@
         "OpenOntology.diagonal_guard_relevant_extension",
         "OpenOntology.diagonal_obs_extension_escapes_any_internal_probe",
         "OpenOntology.unitEpoch_recovers_openChain",
-        "OpenOntology.genuineOpenOntologyLaw_inhabited",
-        "OpenOntology.openTowerLaw_holds",
+        "OpenOntology.openKeptNonSealingObsGrow_towerStep",
+        "OpenOntology.openTowerKeptNoSummaryWithinB_holds",
         "OpenOntology.openOntology_evaluative_firewall"
       ]
     },
@@ -104,7 +104,7 @@
         "OpenOntology.PeriodicTable.w1_l1_to_l2_condensation_instantiation",
         "OpenOntology.PeriodicTable.w1_l3_edgeLaw_matches_w1_condensation",
         "OpenOntology.PeriodicTable.openOntology_l2_metricLaxSim_tube",
-        "OpenOntology.PeriodicTable.threeLayerOpenOntologyLaw_inhabited",
+        "OpenOntology.PeriodicTable.openOntologyCondensesAcrossThreeLayers_canonical",
         "OpenOntology.PeriodicTable.openOntology_three_layer_combined_firewall",
         "OpenOntology.PeriodicTable.openOntology_multi_dim_firewall",
         "OpenOntology.PeriodicTable.openOntology_coupled_firewall_of_independent",
@@ -271,13 +271,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/PAPER-ATTACK.md",
       "role": "review",
       "declarations": [],
-      "sha256": "f2b3dcbef4811b10b98ee432450c66a93ddc95c43fa334e151c9c8e81976d497"
+      "sha256": "09865f40768b69e98d48457073c9b8c8231bf406a68d7c8a8e46599d3adb96ee"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "ee446685cabcecce094d77d263b00ba58c7f735c4c57f44a78aed62ed3fad385"
+      "sha256": "fc58c067c7d963d7a9380f2b5c9ad4d006eb918d2f64746f21221626f1278d73"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean",
@@ -299,11 +299,11 @@
         "OpenOntology.diagonal_guard_relevant_extension",
         "OpenOntology.diagonal_obs_extension_escapes_any_internal_probe",
         "OpenOntology.unitEpoch_recovers_openChain",
-        "OpenOntology.genuineOpenOntologyLaw_inhabited",
-        "OpenOntology.openTowerLaw_holds",
+        "OpenOntology.openKeptNonSealingObsGrow_towerStep",
+        "OpenOntology.openTowerKeptNoSummaryWithinB_holds",
         "OpenOntology.openOntology_evaluative_firewall"
       ],
-      "sha256": "6ac62a0128cc5fe28031e69e5a752e674a21894e8883e0b79933e5c44caf5592"
+      "sha256": "ab2d4aaf2c3772fd684b486f015998455c9e452f7bb7802c57b76b3173da0a6b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean",
@@ -328,7 +328,7 @@
         "OpenOntology.ScaleCondensation.condensation_unique_viable_partition_of_dom4",
         "OpenOntology.ScaleCondensation.condensation_two_wall_necessity_cone"
       ],
-      "sha256": "3af931d067705d9663d08dd579bb8f38eecadad5d5d744d9c9658c8d3248533e"
+      "sha256": "757800d8b0f140f5916e4ac7cc9f530576f562c29212da9efb2ccc42722ba8de"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ContinuousCondensation.lean",
@@ -347,7 +347,7 @@
         "OpenOntology.ContinuousCondensation.fixed_dim_linear_projection_blindness_wall",
         "OpenOntology.ContinuousCondensation.fixed_dim_stochastic_blindness_and_mode_escape"
       ],
-      "sha256": "1d333600fd63675c69f8b23b55b96b185e9d709cdbf23138f75868bef209083e"
+      "sha256": "5befb33e4f261631b66144b8318b84a8ff77b267d4bcf2df85da0655152688e9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean",
@@ -365,7 +365,7 @@
         "OpenOntology.OperatorTower.l3_entangled_cross_stage_obstruction",
         "OpenOntology.OperatorTower.tower_commutative_recovers_classical"
       ],
-      "sha256": "e9e36a7b9aae6303709371a3d7f8f75f4272df2ff194ea68b1a0fcef60f1abab"
+      "sha256": "7939db16a49780857dd1d349904249a48c6c19129f45fe4a7c6bb483a4e44110"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean",
@@ -375,19 +375,19 @@
         "OpenOntology.PeriodicTable.w1_l1_to_l2_condensation_instantiation",
         "OpenOntology.PeriodicTable.w1_l3_edgeLaw_matches_w1_condensation",
         "OpenOntology.PeriodicTable.openOntology_l2_metricLaxSim_tube",
-        "OpenOntology.PeriodicTable.threeLayerOpenOntologyLaw_inhabited",
+        "OpenOntology.PeriodicTable.openOntologyCondensesAcrossThreeLayers_canonical",
         "OpenOntology.PeriodicTable.openOntology_three_layer_combined_firewall",
         "OpenOntology.PeriodicTable.openOntology_multi_dim_firewall",
         "OpenOntology.PeriodicTable.openOntology_coupled_firewall_of_independent",
         "OpenOntology.PeriodicTable.open_ontology_periodic_table"
       ],
-      "sha256": "8247f08d9d24f3386cc3cc0c3433ed4188d108604c84c7d8e1ace68f5fd8adb1"
+      "sha256": "f91599ea8c3ac06fb0027ce4d95aa46a76459e9e8409a7b9299b9d80506f6d3b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "6efda8cf7f336a13473a4a551b406182cbf171e0dc613f4f061a51aab229b343"
+      "sha256": "f28f2a31c7d04d6e91c3d68c800950f9092b92dcb258feeec03ffcf47466c1d2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/test_open_ontology_tampers.py",
@@ -455,6 +455,9 @@
     },
     {
       "en": "29 November 2026 (AI-written). Reconciled the finite refinement and exact-source switchover scope with the current package and source-bound receipt."
+    },
+    {
+      "en": "30 November 2026 (train TR-30N, row NP): the declarations renamed by row NP at what they state, statements and proofs unchanged, are named here by their new names: `genuineOpenOntologyLaw_inhabited` → `openKeptNonSealingObsGrow_towerStep`, `openTowerLaw_holds` → `openTowerKeptNoSummaryWithinB_holds`, `threeLayerOpenOntologyLaw_inhabited` → `openOntologyCondensesAcrossThreeLayers_canonical`. AI-written."
     }
   ]
 }

@@ -29,7 +29,7 @@
 ## Does not show
 
 - That any law of giving is better: a result that ranks courses states the scope and order its theorem takes.
-- Forgiveness with a probability, as in generous tit-for-tat, or errors turning a withholding into giving: neither is represented.
+- PairForgiveness adds probabilistic pardon, with errors in both models limited to suppressing intended gifts.
 - How long total withholding takes, or how much a law gives before it: the bound counts only bursts aligned to blocks, so it is loose.
 - A limit: that the share falls to nothing is by hand, a ratio of the weights.
 - That errors in any actual pair are one-way, or independent of the pair's history.
@@ -46,7 +46,7 @@ Canonical source: [PairChance.lean](../../../../experiments/integrated-correctio
 <a id="next--下一步"></a>
 ## Next
 
-Forgiveness with a probability on the pair's run, so that generous tit-for-tat is represented and its difference from the window stated as a law.
+Run PairForgiveness through PairSelection.step to compare pardon with the two-step window.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -77,7 +77,8 @@ Aliases: `errors by chance in a pair keeping mutual withholding`, `Becoming.Pair
 - 6 November 2026, board item EL7: added from EL7's investigation of chance and stability (el7/a), its scratch Lean moved to the core; 05 §5's reading of the window as a deterministic relative of forgiveness corrected with it.
 - 9 November 2026, board item WB: the ethics' framing re-said on Ren's words of 8–9 November 2026 (sources/15-codex-theory-conversations/2026-11-08-within-becoming-no-should.md): the two premises named as the readings the ranking results use, a ranking held by whoever ranks, no warrant from outside sought; no change to the claim, its hypotheses or its Lean.
 - 9 November 2026, board item WB (the readers' fourth round): a ranking said to name its scope and order, the continuation condition and C being one pair of readings 07 examines, in place of 'ranked only under the two readings'; current Chinese fields brought to their English; no change to the claim, its hypotheses or its Lean.
+- 30 November 2026 (train TR-30N, row WD's install step 4): the line that probabilistic forgiveness is not represented replaced by row WD's sentences (lanes/WD5/RESULT.md), since Becoming.PairForgiveness represents probabilistic pardon under one-way errors; the window's laws unchanged. AI-written.
 
 </details>
 
-Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-29T19:18:22+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

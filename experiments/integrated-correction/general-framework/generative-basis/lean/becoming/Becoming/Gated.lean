@@ -18,6 +18,12 @@ states, for every process, what that local condition gives along courses.
   Keeping `q` is preserving, and equally reflecting, every value of it (`keptBy_iff_preserved`,
   `keptBy_iff_reflected`). Where the ungated moves preserve `p`, a course that leaves `p` contains
   a gated move (`leaving_passes_gate`), so `change_passes_gate` is its case `p := (q · = q s)`.
+* **What is allowed may depend on the configuration.** Where the moves not allowed where they are
+  made preserve `p`, and what is allowed is decided, a course leaving `p` splits at a step, from a
+  configuration of the course where `p` still holds, by a move allowed there
+  (`leaving_passes_allowed`). The gate is its case (`PreservedBy.allowed`), so
+  `leaving_passes_gate` and `change_passes_gate` are proved as its cases, and so is its case for
+  a kept quantity (`KeptByAt.change_passes`).
 * **Every origin passes the gate.** Where the ungated moves reflect `p`, a course ending where
   `p` holds started where it held, or splits at a gated step after which `p` holds (`origin`). No
   decision of `p` is used: the gate is already decided. With the gate given as a proposition
@@ -25,7 +31,8 @@ states, for every process, what that local condition gives along courses.
   every process it is exactly double-negation elimination (`origin_of_propositions_iff`).
 
 The gate does not say that a gated move changes anything; it locates where change can enter.
-No premise is added; every declaration has an empty axiom report.
+No premise is added beyond what each law names (where what is allowed depends on the configuration,
+that it is decided); every declaration has an empty axiom report.
 -/
 
 namespace Becoming.Gated
@@ -58,20 +65,6 @@ theorem kept_along_iff {P : Process S A} {gate : A → Bool} {q : S → R} :
       match mem with
       | .head _ => ungated,
    fun kept _ _ _ path ungated => kept_along kept path ungated⟩
-
-/-- **Every change passes the gate**: where the ungated moves keep `q`, a course that changes it
-contains a gated move. -/
-theorem change_passes_gate {P : Process S A} {gate : A → Bool} {q : S → R}
-    (kept : KeptBy P gate q) :
-    ∀ {s t : S} {plan : List A}, Trace P s plan t → q t ≠ q s → ∃ a, a ∈ plan ∧ gate a = true
-  | _, _, [], .nil _, changed => absurd rfl changed
-  | _, _, a :: _, .cons step tail, changed =>
-    match gated : gate a with
-    | true => ⟨a, .head _, gated⟩
-    | false =>
-      match change_passes_gate kept tail fun same =>
-          changed (same.trans (kept _ _ _ step gated)) with
-      | ⟨b, mem, gatedB⟩ => ⟨b, .tail a mem, gatedB⟩
 
 /-- **The change is located at a gated step.** With equality of values decided, a course that
 changes `q` splits into a prefix keeping it, a gated step changing it, and the rest. -/
@@ -144,18 +137,84 @@ theorem reflected_along {P : Process S A} {gate : A → Bool} {p : S → Prop}
     reflected _ _ _ step (ungated a (.head _))
       (reflected_along reflected tail (fun b mem => ungated b (.tail a mem)) holds)
 
-/-- **Leaving passes the gate**: where the ungated moves preserve `p`, a course from where `p`
-holds to where it fails contains a gated move. -/
-theorem leaving_passes_gate {P : Process S A} {gate : A → Bool} {p : S → Prop}
-    (preserved : PreservedBy P gate p) :
-    ∀ {s t : S} {plan : List A}, Trace P s plan t → p s → ¬ p t → ∃ a, a ∈ plan ∧ gate a = true
+/-- Every step by a move not allowed where it is made preserves `p`. What is allowed may depend on
+the configuration: `PreservedBy` is the case where it is the gate alone (`PreservedBy.allowed`). -/
+def PreservedByAt (P : Process S A) (allowed : S → A → Prop) (p : S → Prop) : Prop :=
+  ∀ s a t, P.step s a t → ¬ allowed s a → p s → p t
+
+/-- Every step by a move not allowed where it is made keeps `q`. -/
+def KeptByAt (P : Process S A) (allowed : S → A → Prop) (q : S → R) : Prop :=
+  ∀ s a t, P.step s a t → ¬ allowed s a → q t = q s
+
+/-- The gate is the case of what is allowed that does not depend on the configuration. -/
+theorem PreservedBy.allowed {P : Process S A} {gate : A → Bool} {p : S → Prop}
+    (preserved : PreservedBy P gate p) : PreservedByAt P (fun _ a => gate a = true) p :=
+  fun s a t step notAllowed => match gated : gate a with
+    | true => absurd gated notAllowed
+    | false => preserved s a t step gated
+
+/-- Keeping a quantity preserves its value at any configuration. -/
+theorem KeptByAt.preserved {P : Process S A} {allowed : S → A → Prop} {q : S → R}
+    (kept : KeptByAt P allowed q) (c : R) : PreservedByAt P allowed (fun s => q s = c) :=
+  fun s a t step notAllowed holds => (kept s a t step notAllowed).trans holds
+
+/-- A move in a list split around it is in the list. -/
+theorem mem_of_split {a : A} : ∀ {plan pre post : List A}, plan = pre ++ a :: post → a ∈ plan
+  | _, [], _, rfl => .head _
+  | _, b :: pre, _, rfl => .tail b (mem_of_split (pre := pre) rfl)
+
+/-- **Leaving passes an allowed move, at a configuration of the course**: where the moves not
+allowed where they are made preserve `p`, and what is allowed is decided, a course from where `p`
+holds to where it fails splits into a prefix to a configuration where `p` still holds, a step from
+it by a move allowed there, and the rest. -/
+theorem leaving_passes_allowed {P : Process S A} {allowed : S → A → Prop}
+    (decides : ∀ s a, allowed s a ∨ ¬ allowed s a) {p : S → Prop}
+    (preserved : PreservedByAt P allowed p) :
+    ∀ {s t : S} {plan : List A}, Trace P s plan t → p s → ¬ p t →
+      ∃ pre a post m m', plan = pre ++ a :: post ∧ Trace P s pre m ∧ p m ∧ P.step m a m' ∧
+        allowed m a ∧ Trace P m' post t
   | _, _, [], .nil _, holds, fails => absurd holds fails
-  | _, _, a :: _, .cons step tail, holds, fails =>
-    match gated : gate a with
-    | true => ⟨a, .head _, gated⟩
-    | false =>
-      match leaving_passes_gate preserved tail (preserved _ _ _ step gated holds) fails with
-      | ⟨b, mem, gatedB⟩ => ⟨b, .tail a mem, gatedB⟩
+  | s, _, a :: post, .cons (m := m) step tail, holds, fails =>
+    match decides s a with
+    | .inl allow => ⟨[], a, post, s, m, rfl, .nil s, holds, step, allow, tail⟩
+    | .inr notAllowed =>
+      match leaving_passes_allowed decides preserved tail (preserved s a m step notAllowed holds)
+          fails with
+      | ⟨pre, b, post', m₁, m₁', split, before, holdsAt, stepAt, allowAt, rest⟩ =>
+        ⟨a :: pre, b, post', m₁, m₁', split ▸ rfl, .cons step before, holdsAt, stepAt, allowAt,
+          rest⟩
+
+/-- The gate is decided. -/
+theorem gate_decides (gate : A → Bool) : ∀ (_ : S) a, gate a = true ∨ ¬ gate a = true :=
+  fun _ a => match gate a with
+    | true => .inl rfl
+    | false => .inr Bool.noConfusion
+
+/-- **Leaving passes the gate**: where the ungated moves preserve `p`, a course from where `p`
+holds to where it fails contains a gated move. The case of `leaving_passes_allowed` where what is
+allowed is the gate. -/
+theorem leaving_passes_gate {P : Process S A} {gate : A → Bool} {p : S → Prop}
+    (preserved : PreservedBy P gate p) {s t : S} {plan : List A} (path : Trace P s plan t)
+    (holds : p s) (fails : ¬ p t) : ∃ a, a ∈ plan ∧ gate a = true :=
+  match leaving_passes_allowed (gate_decides gate) preserved.allowed path holds fails with
+  | ⟨_, a, _, _, _, split, _, _, _, gated, _⟩ => ⟨a, mem_of_split split, gated⟩
+
+/-- **Every change passes the gate**: where the ungated moves keep `q`, a course that changes it
+contains a gated move. The case `p := (q · = q s)` of `leaving_passes_gate`. -/
+theorem change_passes_gate {P : Process S A} {gate : A → Bool} {q : S → R}
+    (kept : KeptBy P gate q) {s t : S} {plan : List A} (path : Trace P s plan t)
+    (changed : q t ≠ q s) : ∃ a, a ∈ plan ∧ gate a = true :=
+  leaving_passes_gate (keptBy_iff_preserved.mp kept (q s)) path rfl changed
+
+/-- **Every change passes a move allowed at a configuration of the course where the quantity is
+still as it was**: where the moves not allowed keep `q`, a course that changes it splits at such a
+step. The case `p := (q · = q s)` of `leaving_passes_allowed`. -/
+theorem KeptByAt.change_passes {P : Process S A} {allowed : S → A → Prop}
+    (decides : ∀ s a, allowed s a ∨ ¬ allowed s a) {q : S → R} (kept : KeptByAt P allowed q)
+    {s t : S} {plan : List A} (path : Trace P s plan t) (changed : q t ≠ q s) :
+    ∃ pre a post m m', plan = pre ++ a :: post ∧ Trace P s pre m ∧ q m = q s ∧ P.step m a m' ∧
+      allowed m a ∧ Trace P m' post t :=
+  leaving_passes_allowed decides (kept.preserved (q s)) path rfl changed
 
 /-- **Every origin passes the gate**: where the ungated moves reflect `p`, a course ending where
 `p` holds started where it held, or splits into a prefix, a gated step after which `p` holds, and

@@ -21,7 +21,7 @@
 5. With two different values x and y and equality of values decided, the map sending x to y and every other value to x moves every value. (`Becoming.Learning.swapTo`, `Becoming.Learning.swapTo_moves`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 6. With equality of values decided, extrapolation by elimination over candidates H takes them in order, moving to the next exactly where the current one misses, and proposes the current one's value. Where candidate j accords with a course, the current candidate never passes j, so it misses at most j times, and it is not the case that it misses at arbitrarily late steps. (`Becoming.Learning.indexOn`, `Becoming.Learning.byElimination`, `Becoming.Learning.index`, `Becoming.Learning.index_le_of_accords`, `Becoming.Learning.misses_not_recurring`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* closure and finite runs; its declarations reach the grammar.
 7. With equality of values decided, under elimination over any candidates on any course, every candidate passed before step t missed, while current, at some earlier step; two courses with the same prefix before t give the same current candidate and the same proposed value at t. (`Becoming.Learning.missed_before`, `Becoming.Learning.byElimination_through_prefix`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 8. Under a determined law whose orbit is held by a list l, the orbit read through any map repeats from some step i with some period q + 1, i + q + 1 at most the length of l; every course repeating from i with period q + 1 is the course, read through it, of the law on positions 0 to i + q stepping each to the next and the last to i, held by the list of its positions. (`Becoming.Learning.lasso_of_held`, `Becoming.Learning.lassoNext`, `Becoming.Learning.lasso_realized`)
@@ -29,9 +29,9 @@
 9. The lasso candidate (i, q) proposes, from step i + q + 1 on, the value q + 1 steps back, and is silent before; it accords with every course repeating from i with period q + 1. In the diagonal order of pairs, (i, q) stands at place tri (i + q) + q, tri being the triangular numbers. (`Becoming.Learning.lasso`, `Becoming.Learning.lasso_accords`, `Becoming.Learning.pairAt`, `Becoming.Learning.tri`, `Becoming.Learning.pairAt_place`, `Becoming.Learning.lassos`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 10. With equality of values decided, on a course repeating from i with period q + 1, elimination over the lasso candidates in diagonal order, given neither i nor q, misses at most tri (i + q) + q times, proposes at every step from i + q + 1 on, and it is not the case that it misses at arbitrarily late steps; that from some step on it proposes and is right is not refuted. (`Becoming.Learning.lasso_byElimination_bounded`, `Becoming.Learning.rest_unrefuted`)
-    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+    - *Shared laws, by Lean dependency:* closure and finite runs; its declarations reach the grammar.
 11. With equality of values decided, where elimination over the lasso candidates proposes the coming value at every step from some step on, the course repeats from some step with some period; for any map moving each value, its own diagonal course repeats from no step with any period. (`Becoming.Learning.lasso_of_rest`, `Becoming.Learning.diagonal_not_lasso`)
-    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+    - *Shared laws, by Lean dependency:* closure and finite runs; its declarations reach the grammar.
 12. With equality of values decided, under a determined law whose orbit is held by a list l, read through any map: elimination over the lasso candidates misses fewer than tri (length of l) times, proposes at every step from the length of l on, and it is not the case that it misses at arbitrarily late steps; that it comes to rest is not refuted. (`Becoming.Learning.held_byElimination_bounded`, `Becoming.Learning.held_rest_unrefuted`)
     - *Shared laws, by Lean dependency:* closure and finite runs; its declarations reach the grammar.
 13. A sequence of natural numbers that never falls and stays within a bound K is not refuted to be constant from some step on. (`Becoming.Learning.stable_unrefuted`)
@@ -39,7 +39,7 @@
 14. With equality of values decided, for classes of candidates G c merged along the pairs into one enumeration: where candidate j of class c accords with a course, elimination over the merged enumeration never passes place tri (c + j) + j; for any map moving each value, on its own diagonal course there is no step from which on it proposes the coming value at every step. (`Becoming.Learning.merged`, `Becoming.Learning.merged_bound`, `Becoming.Learning.merged_unrested`)
     - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 15. On the alternating course false, true, false, …, which repeats from step 0 with period 2, elimination over the lasso candidates has missed twice by step 3 and from step 3 on proposes the coming value at every step. (`Becoming.Learning.Alternate.course`, `Becoming.Learning.Alternate.repeats`, `Becoming.Learning.Alternate.index_three`, `Becoming.Learning.Alternate.rests`)
-    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+    - *Shared laws, by Lean dependency:* closure and finite runs; its declarations reach the grammar.
 
 <a id="conditions--条件"></a>
 ## Conditions
@@ -97,7 +97,7 @@ On 12 October 2026 Ren asked how completely the meta level, artificial neural ne
 - related, not a proved adapter: [scientific-inquiry-foundation](scientific-inquiry-foundation.md). The laws of induction are part of the necessary relations of scientific inquiry; this record does not prove the whole core indispensable to science.
 - related, not a proved adapter: [learnable-through-a-map](learnable-through-a-map.md). Where the map does not tell configurations apart: some extrapolation rests at every configuration exactly where configurations with the same future through the map have features agreeing from some step on; the extrapolation still tells the values through the map apart.
 
-**Used by:** [identification-where-bounded](identification-where-bounded.md) · [identification-where-runs-part](identification-where-runs-part.md) · [learnable-through-a-map](learnable-through-a-map.md) · [scientific-inquiry-foundation](scientific-inquiry-foundation.md) (interpretive) · [where-a-move-is-formed](where-a-move-is-formed.md) · [wisdom-root-without-axiom](wisdom-root-without-axiom.md) (interpretive)
+**Used by:** [identification-where-bounded](identification-where-bounded.md) · [identification-where-runs-part](identification-where-runs-part.md) · [learnable-through-a-map](learnable-through-a-map.md) · [private-draws-and-diagonal-regret](private-draws-and-diagonal-regret.md) · [scientific-inquiry-foundation](scientific-inquiry-foundation.md) (interpretive) · [where-a-move-is-formed](where-a-move-is-formed.md) · [wisdom-root-without-axiom](wisdom-root-without-axiom.md) (interpretive)
 
 <a id="sources--来源"></a>
 ### Sources

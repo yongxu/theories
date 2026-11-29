@@ -11,7 +11,7 @@ import Becoming.Diagonal
 /-!
 # PacedStock: fine-step stock/unit dynamics under coarse rule cadences
 
-AI-written (Milestone 1A), 23 November 2026.
+Milestone 1A, 23 November 2026.
 
 This module joins fine-step unit/stock dynamics (`Becoming.LineOnAStock`, `Becoming.RegimeMargin`)
 with coarse rule-update cadences (`Becoming.Pace`, `Becoming.Sampling`) and intra-span block
@@ -2360,7 +2360,7 @@ theorem feas_witness :
 
 end SandwichWitness
 
-/-! ## Three-Phase Plant (`groove -> hold -> safe`, AI-written, 27 November 2026) -/
+/-! ## Three-Phase Plant (`groove -> hold -> safe`, 27 November 2026) -/
 
 section ThreePhasePlant
 
@@ -2887,7 +2887,7 @@ theorem threePhase_hold_widens_viability (p : ThreePhaseParams) (res₀ : Nat)
 
 end ThreePhasePlant
 
-/-! ## Derived `Diagonal` Reserve Growth (AI-written, 27 November 2026) -/
+/-! ## Derived `Diagonal` Reserve Growth (27 November 2026) -/
 
 section DiagonalReserveGrowth
 

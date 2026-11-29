@@ -1,0 +1,15 @@
+{"name": "Becoming.Measure.Peak.falls_above", "uses": ["Becoming.Naturals.add_sub_of_le", "Becoming.Naturals.lt_of_add_lt_add_left", "Becoming.Regulation.gap_of_le"]}
+{"name": "Becoming.Measure.Witness.beyond_bound", "uses": ["Becoming.Measure.Witness.peak_of_table"]}
+{"name": "Becoming.Measure.Witness.flat_proxy", "uses": ["Becoming.ListTests.mem_singleton_iff", "Becoming.Measure.Witness.peak_of_table"]}
+{"name": "Becoming.Measure.Witness.peak_of_table", "uses": []}
+{"name": "Becoming.Measure.Witness.plateau", "uses": ["Becoming.Measure.peak_stop"]}
+{"name": "Becoming.Measure.Witness.renewed_benefit", "uses": []}
+{"name": "Becoming.Measure.Witness.repeated_proxy", "uses": ["Becoming.Measure.Witness.split_curves"]}
+{"name": "Becoming.Measure.Witness.split_curves", "uses": ["Becoming.Measure.Witness.peak_of_table", "Becoming.Measure.split_stop"]}
+{"name": "Becoming.Measure.flank_least", "uses": ["Becoming.Measure.flank_room", "Becoming.Optimum.least_of_room"]}
+{"name": "Becoming.Measure.flank_room", "uses": ["Becoming.ListTests.mem_singleton_iff", "Becoming.Measure.Peak.falls_above", "Becoming.Measure.postpeak"]}
+{"name": "Becoming.Measure.hormesis_interval", "uses": ["Becoming.Regulation.first_index"]}
+{"name": "Becoming.Measure.no_benefit_of_first_le", "uses": []}
+{"name": "Becoming.Measure.peak_stop", "uses": ["Becoming.Measure.Peak.falls_above", "Becoming.Measure.step.eq_1", "Becoming.Optimum.Nearing.rises_below"]}
+{"name": "Becoming.Measure.postpeak", "uses": ["Becoming.Measure.Peak.falls_above"]}
+{"name": "Becoming.Measure.split_stop", "uses": ["Becoming.Kernel.Modal.agree_refutes_closed_cert"]}

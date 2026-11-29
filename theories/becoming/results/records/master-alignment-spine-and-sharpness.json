@@ -7,13 +7,13 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T08:00:08+00:00",
+  "reviewed_at_utc": "2026-11-29T14:01:00+00:00",
   "statement": {
     "en": "Horizontal OpenComposition of EndogenousTurning, UnifiedDrawdown, and ScopeDynamics preserves exposed and hidden viability and modular replacement; lax transfer covers decoupled products only. Beside them: ReadsOnlyDynamics non-entailment, eleven CE01-CE10, CE14 sharpness witnesses and WaterTank."
   },
   "laws": [
     {
-      "en": "Open spine, hiding and upgrades: master_alignment_spine_viable, master_spine_assoc_equiv, modular upgrade/reconfig theorems, master_spine_hide_viable, and MasterSpineWitness.witness_viable over Ext := Unit plus hidden Int. For decoupled synchronous products only, master_spine_multiscale_transfer gives lax kernel transfer; its TransformsViably conjunct is assembled from the supplied macro_persist and micro_turnover.",
+      "en": "Open spine, hiding and upgrades: master_alignment_spine_viable, master_spine_assoc_equiv, modular upgrade/reconfig theorems, master_spine_hide_viable, and MasterSpineWitness.witness_viable over Ext := Unit plus hidden Int. For decoupled synchronous products only, prodProcess_kernel_reserveSafe_transformsViably_of_laxSim gives lax kernel transfer; its TransformsViably conjunct is assembled from the supplied macro_persist and micro_turnover.",
       "declarations": [
         "Becoming.AlignmentSpine.ComposedSpine.composeCommEquiv",
         "Becoming.AlignmentSpine.ComposedSpine.ContractEquiv",
@@ -32,7 +32,7 @@
         "Becoming.AlignmentSpine.ComposedSpine.master_spine_upgrade_scope_viable",
         "Becoming.AlignmentSpine.ComposedSpine.withHiddenSite",
         "Becoming.AlignmentSpine.ComposedSpine.master_spine_hide_viable",
-        "Becoming.AlignmentSpine.ComposedSpine.master_spine_multiscale_transfer",
+        "Becoming.AlignmentSpine.ComposedSpine.prodProcess_kernel_reserveSafe_transformsViably_of_laxSim",
         "Becoming.AlignmentSpine.ComposedSpine.MasterSpineWitness.witness_viable"
       ]
     },
@@ -92,7 +92,7 @@
       "kind": "scope"
     },
     {
-      "en": "Lax kernel transfer for coupled components: master_spine_multiscale_transfer covers decoupled prodProcess products, and CoupledLaxNonDecouplingWitness shows two parts, each safe alone, breaching a shared substrate under their summed draw.",
+      "en": "Lax kernel transfer for coupled components: prodProcess_kernel_reserveSafe_transformsViably_of_laxSim covers decoupled prodProcess products, and CoupledLaxNonDecouplingWitness shows two parts, each safe alone, breaching a shared substrate under their summed draw.",
       "kind": "scope",
       "witness": "Becoming.AlignmentSpine.SharpnessSuite.CoupledLaxNonDecouplingWitness.witness"
     },
@@ -136,7 +136,7 @@
   "aliases": [
     "Becoming.AlignmentSpine.ComposedSpine.master_alignment_spine_viable",
     "Becoming.AlignmentSpine.ComposedSpine.master_spine_hide_viable",
-    "Becoming.AlignmentSpine.ComposedSpine.master_spine_multiscale_transfer",
+    "Becoming.AlignmentSpine.ComposedSpine.prodProcess_kernel_reserveSafe_transformsViably_of_laxSim",
     "Becoming.AlignmentSpine.AlignmentDichotomy.alignmentSpine_cannot_entail_unrestricted",
     "Becoming.AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy",
     "Becoming.AlignmentSpine.SharpnessSuite.master_sharpness_suite_complete",
@@ -236,7 +236,7 @@
         "Becoming.AlignmentSpine.ComposedSpine.master_spine_upgrade_scope_viable",
         "Becoming.AlignmentSpine.ComposedSpine.withHiddenSite",
         "Becoming.AlignmentSpine.ComposedSpine.master_spine_hide_viable",
-        "Becoming.AlignmentSpine.ComposedSpine.master_spine_multiscale_transfer",
+        "Becoming.AlignmentSpine.ComposedSpine.prodProcess_kernel_reserveSafe_transformsViably_of_laxSim",
         "Becoming.AlignmentSpine.ComposedSpine.MasterSpineWitness.witness_viable",
         "Becoming.AlignmentSpine.AlignmentDichotomy.alignmentSpine_readsOnlyDynamics",
         "Becoming.AlignmentSpine.AlignmentDichotomy.alignmentSpine_admits_rival",
@@ -264,7 +264,7 @@
         "Becoming.AlignmentSpine.SharpnessSuite.master_sharpness_suite_complete",
         "Becoming.AlignmentSpine.alignment_spine_end_to_end"
       ],
-      "sha256": "934bb44b4a6a5203a7659ba186d6f8b63e5002d6465afd113ad9031f3d536f9c"
+      "sha256": "ce9bf4fe024330ef506bd0d5966269540d437154206522dc57de0a1bb5200318"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-wave2-l5-alignment-spine-2026-11-24/NOTE.md",
@@ -274,7 +274,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
       "declarations": []
     }
   ],
@@ -293,6 +293,9 @@
     },
     {
       "en": "29 November 2026. The statement changed: lax transfer is told for decoupled synchronous products only, where it was told of the composed spine. The first law and the hypothesis now say that master_spine_multiscale_transfer is a statement about decoupled prodProcess products whose TransformsViably conjunct is assembled from the supplied macro_persist and micro_turnover. Two does_not_show items added: lax transfer for coupled components, with CoupledLaxNonDecouplingWitness as witness, and capture of the monitoring rule. The lax and TransformsViably dependency details are corrected to the same scope, and the coupled-laxity record is linked as related. Declarations, source hashes and proof bindings are unchanged."
+    },
+    {
+      "en": "29 November 2026. Declaration lists changed by a rename, with statement and proof unchanged: Becoming.AlignmentSpine.ComposedSpine.master_spine_multiscale_transfer is now prodProcess_kernel_reserveSafe_transformsViably_of_laxSim, a name that says it concerns the decoupled synchronous product of two lax simulations and gives Kernel, ReserveSafe and TransformsViably, the last assembled from the supplied macro_persist and micro_turnover."
     }
   ]
 }

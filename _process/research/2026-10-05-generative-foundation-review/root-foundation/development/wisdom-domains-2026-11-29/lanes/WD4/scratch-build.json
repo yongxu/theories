@@ -1,0 +1,22 @@
+{
+  "tree": "/Users/ren/theories/tmp/wisdom-domains-2026-11-29/WD4-measure/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-bc5b2bb28fbd0a06",
+  "modules": 54,
+  "ran": [
+    "Becoming.Measure",
+    "BecomingMeasureAxiomAudit"
+  ],
+  "reused": 53,
+  "unclean": [],
+  "audits": {
+    "Becoming.Measure": {
+      "theorems": 15,
+      "declarations": 26,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.Measure": 0.937,
+    "BecomingMeasureAxiomAudit": 0.425
+  }
+}

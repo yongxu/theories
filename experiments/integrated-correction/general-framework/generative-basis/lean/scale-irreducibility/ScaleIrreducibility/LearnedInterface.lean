@@ -5,7 +5,7 @@ import Becoming.SharedEncounter
 /-!
 # Learned Interfaces, Exact Probe Refinement, and Mutual Encounter (`ScaleIrreducibility.LearnedInterface`)
 
-AI-written (Wave 3 Explanatory & Generative Compression / ECW3, 27 November 2026).
+Wave 3 Explanatory & Generative Compression / ECW3, 27 November 2026.
 Pure `0`-axiom `L1` constructive frontier join uniting `ScaleIrreducibility.Core`,
 `GenerativeViability.Core`, and `Becoming.SharedEncounter` (`0` axioms, `0` `propext`,
 `0` `Classical.choice`, `0` `Quot.sound`, `0` `funext`, `0` `sorry`, `0` `private`,

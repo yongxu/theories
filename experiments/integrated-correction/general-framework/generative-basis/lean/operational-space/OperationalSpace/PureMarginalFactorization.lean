@@ -5,7 +5,7 @@ import Mathlib.LinearAlgebra.Matrix.Rank
 /-!
 # Pure-Marginal Factorization & Pure-State Quantum No-Broadcasting (`OperationalSpace.PureMarginalFactorization`)
 
-AI-written (28 November 2026). Closes the pure-state cloning-vs-broadcasting gap for Layer 3
+28 November 2026. Closes the pure-state cloning-vs-broadcasting gap for Layer 3
 (`QuantumOperatorLayer`) using completely elementary finite-dimensional linear algebra (zero
 spectral theorem or `Matrix.PosDef` imports):
 
@@ -799,7 +799,7 @@ theorem zBasisBroadcast_broadcasts_orthogonal_pair :
   · rw [h1, partialTraceRightDensity_prod]
   · rw [h1, partialTraceLeftDensity_prod]
 
-/-! ## Faithful qubit mixtures (AI-written, 29 November 2026) -/
+/-! ## Faithful qubit mixtures (29 November 2026) -/
 
 /-- A binary ensemble with weights one third and two thirds. -/
 noncomputable def thirdMixture {n : Type*} [Fintype n] [DecidableEq n]

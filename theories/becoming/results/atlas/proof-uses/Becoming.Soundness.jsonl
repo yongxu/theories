@@ -1,0 +1,26 @@
+{"name": "Becoming.Soundness.ReRevisable.change_by_actedOn", "uses": ["Becoming.Gated.KeptByAt.change_passes", "Becoming.Soundness.ReRevisable.only"]}
+{"name": "Becoming.Soundness.ReRevisable.not_of_failure_kernel", "uses": ["Becoming.Kernel.Modal.gfp_step_viability", "Becoming.Soundness.ReRevisable.repairs"]}
+{"name": "Becoming.Soundness.ReRevisable.not_of_locked", "uses": ["Becoming.Kernel.Modal.gfp_greatest", "Becoming.Kernel.Modal.postFixed_guardBoxOp_iff", "Becoming.Soundness.ReRevisable.not_of_failure_kernel"]}
+{"name": "Becoming.Soundness.ReRevisable.not_of_ruleCapture", "uses": ["Becoming.RuleCapture.turn_locked", "Becoming.Soundness.ReRevisable.not_of_locked"]}
+{"name": "Becoming.Soundness.ReRevisable.only", "uses": []}
+{"name": "Becoming.Soundness.ReRevisable.repairs", "uses": []}
+{"name": "Becoming.Soundness.SoundFor.chain", "uses": ["Becoming.Soundness.SoundFor.within_best"]}
+{"name": "Becoming.Soundness.SoundFor.lost_coarser", "uses": ["Becoming.Soundness.SoundFor.refuses_blurred"]}
+{"name": "Becoming.Soundness.SoundFor.pool", "uses": []}
+{"name": "Becoming.Soundness.SoundFor.refine", "uses": ["Becoming.Kernel.Modal.closed_antitone_rel"]}
+{"name": "Becoming.Soundness.SoundFor.refuses_blurred", "uses": ["Becoming.Kernel.Modal.Closed.not_entails"]}
+{"name": "Becoming.Soundness.SoundFor.within_best", "uses": ["Becoming.Kernel.Modal.gfp_greatest", "Becoming.Soundness.soundFor_iff_postFixed"]}
+{"name": "Becoming.Soundness.best_iff_closure", "uses": ["Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure"]}
+{"name": "Becoming.Soundness.best_soundFor", "uses": ["Becoming.Kernel.Modal.gfp_postfixed", "Becoming.Kernel.Modal.guardBoxOp_mono", "Becoming.Soundness.soundFor_iff_postFixed"]}
+{"name": "Becoming.Soundness.capture_selfEndorsement_cannot_authorize", "uses": ["Becoming.ClosedCapture.unread_course", "Becoming.Soundness.selfEndorsement_cannot_authorize_of_reads"]}
+{"name": "Becoming.Soundness.exact_chain_closed", "uses": []}
+{"name": "Becoming.Soundness.frontier_cannot_entail", "uses": ["Becoming.Kernel.Modal.Closed.cannot_entail", "Becoming.Soundness.frontier_closed"]}
+{"name": "Becoming.Soundness.frontier_closed", "uses": []}
+{"name": "Becoming.Soundness.reRevisable_never_settles", "uses": []}
+{"name": "Becoming.Soundness.required_reaches", "uses": ["Becoming.Soundness.frontier_closed"]}
+{"name": "Becoming.Soundness.selfEndorsement_authorizes_iff", "uses": ["Becoming.Soundness.SoundFor.within_best", "Becoming.Soundness.best_soundFor"]}
+{"name": "Becoming.Soundness.selfEndorsement_cannot_authorize_of_reads", "uses": ["Becoming.Soundness.SoundFor.refuses_blurred"]}
+{"name": "Becoming.Soundness.selfEndorsement_sound_witness", "uses": []}
+{"name": "Becoming.Soundness.selfEndorsement_trivial", "uses": ["Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep"]}
+{"name": "Becoming.Soundness.soundFor_iff_postFixed", "uses": ["Becoming.Kernel.Modal.postFixed_guardBoxOp_iff"]}
+{"name": "Becoming.Web.best_readOffCouplings", "uses": ["Becoming.Soundness.SoundFor.within_best", "Becoming.Soundness.best_soundFor", "Becoming.Web.readOffCouplings_iff_closed"]}

@@ -1,0 +1,31 @@
+{
+  "tree": "/Users/ren/theories/tmp/wisdom-domains-2026-11-29/WD6-passing-on/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-632e653375897bdb",
+  "modules": 39,
+  "ran": [
+    "Becoming.PassingOn",
+    "BecomingPassingOnAxiomAudit",
+    "PassingOnChecks",
+    "PassingOnChecksAxiomAudit"
+  ],
+  "reused": 37,
+  "unclean": [],
+  "audits": {
+    "Becoming.PassingOn": {
+      "theorems": 12,
+      "declarations": 15,
+      "with_axioms": {}
+    },
+    "PassingOnChecks": {
+      "theorems": 1,
+      "declarations": 1,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.PassingOn": 1.129,
+    "BecomingPassingOnAxiomAudit": 1.025,
+    "PassingOnChecks": 2.735,
+    "PassingOnChecksAxiomAudit": 0.683
+  }
+}

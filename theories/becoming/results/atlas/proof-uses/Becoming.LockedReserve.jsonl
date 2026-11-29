@@ -1,0 +1,25 @@
+{"name": "Becoming.LockedReserve.compose_reserve_kernel", "uses": ["Becoming.OpenComposition.close_contract_viable", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.kernel", "Becoming.Viability.Certificate.within"]}
+{"name": "Becoming.LockedReserve.course_drains", "uses": ["Becoming.ClosedCapture.beyond_carried", "Becoming.LockedReserve.drain_step", "Becoming.RuleCapture.turn_locked"]}
+{"name": "Becoming.LockedReserve.course_from", "uses": ["Becoming.ClosedCapture.beyond_carried", "Becoming.Ideals.Preorder.refl", "Becoming.LockedReserve.course_drains", "Becoming.Naturals.sub_antitone", "Becoming.RuleCapture.turn_locked_above"]}
+{"name": "Becoming.LockedReserve.course_share", "uses": ["Becoming.ClosedCapture.join_course", "Becoming.RuleCapture.locked_not_below", "Becoming.RuleCapture.locked_stays"]}
+{"name": "Becoming.LockedReserve.crossed_drains", "uses": ["Becoming.LockedReserve.course_drains", "Becoming.LockedReserve.course_from", "Becoming.LockedReserve.crossed_step", "Becoming.LockedReserve.drain_step", "Becoming.LockedReserve.silent_course", "Becoming.le_dest"]}
+{"name": "Becoming.LockedReserve.crossed_leaves", "uses": ["Becoming.LockedReserve.crossed_drains", "Becoming.LockedReserve.sub_lt_of_pos_of_lt_add", "Becoming.Viability.history_reach"]}
+{"name": "Becoming.LockedReserve.crossed_step", "uses": ["Becoming.RuleCapture.turn_locked"]}
+{"name": "Becoming.LockedReserve.drain_step", "uses": ["Becoming.LockedReserve.sub_le_sub_of_le", "Becoming.Naturals.sub_sub"]}
+{"name": "Becoming.LockedReserve.last_false", "uses": []}
+{"name": "Becoming.LockedReserve.lockCourse_succ", "uses": ["Becoming.Pace.paced_succ"]}
+{"name": "Becoming.LockedReserve.next_alarmed", "uses": []}
+{"name": "Becoming.LockedReserve.next_eq", "uses": []}
+{"name": "Becoming.LockedReserve.next_quiet", "uses": []}
+{"name": "Becoming.LockedReserve.next_turned", "uses": []}
+{"name": "Becoming.LockedReserve.no_contract_of_crossing", "uses": ["Becoming.LockedReserve.crossed_step", "Becoming.OpenComposition.InterfaceContract.cert", "Becoming.OpenComposition.InterfaceContract.eta_alarm_step", "Becoming.OpenComposition.InterfaceContract.init_in", "Becoming.Pace.paced_succ", "Becoming.RuleCapture.locked_stays", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within"]}
+{"name": "Becoming.LockedReserve.one_ne_zero", "uses": []}
+{"name": "Becoming.LockedReserve.reserveContract_keeps", "uses": []}
+{"name": "Becoming.LockedReserve.reserveContract_tol", "uses": []}
+{"name": "Becoming.LockedReserve.reserve_kernel", "uses": ["Becoming.OpenComposition.InterfaceContract.cert", "Becoming.OpenComposition.InterfaceContract.init_in", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.kernel"]}
+{"name": "Becoming.LockedReserve.silent_course", "uses": ["Becoming.CoreHelpers.natBlt_false_iff", "Becoming.LockedReserve.lockCourse_succ", "Becoming.LockedReserve.next_quiet"]}
+{"name": "Becoming.LockedReserve.sub_le_sub_of_le", "uses": []}
+{"name": "Becoming.LockedReserve.sub_lt_of_pos_of_lt_add", "uses": ["Becoming.CoreHelpers.sub_lt_of_lt_add", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.LockedReserve.unread_drains", "uses": ["Becoming.LockedReserve.course_drains", "Becoming.LockedReserve.silent_course"]}
+{"name": "Becoming.LockedReserve.unread_leaves", "uses": ["Becoming.LockedReserve.sub_lt_of_pos_of_lt_add", "Becoming.LockedReserve.unread_drains", "Becoming.Viability.history_reach"]}
+{"name": "Becoming.LockedReserve.window_back", "uses": ["Becoming.LockedReserve.course_share", "Becoming.le_dest"]}

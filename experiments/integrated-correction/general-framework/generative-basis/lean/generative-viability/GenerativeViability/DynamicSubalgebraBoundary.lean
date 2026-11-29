@@ -10,7 +10,7 @@ import Mathlib.Algebra.Order.Floor.Ring
 /-!
 # Dynamic Subalgebra Boundary & Disturbance (`GenerativeViability.DynamicSubalgebraBoundary`)
 
-AI-written (Stage 2B, 27 November 2026) on branch `feat/generative-viability-core-20261127`.
+Stage 2B, 27 November 2026 on branch `feat/generative-viability-core-20261127`.
 Layer 3 (`L3`) bridge leaf connecting `GenerativeViability.Core` (`L1`) to
 `QuantumOperatorLayer` (`QuantumOperatorBase`, `IncompatibleObservables`, `SubalgebraBoundary`):
 

@@ -1,0 +1,29 @@
+{"name": "Becoming.VotedElimination.ballots_sum", "uses": ["Becoming.VotedElimination.split_weight", "Becoming.total_congr"]}
+{"name": "Becoming.VotedElimination.constants_partition", "uses": []}
+{"name": "Becoming.VotedElimination.cube_shattering_wall", "uses": ["Becoming.FreeMass.shattering_wall", "Becoming.VotedElimination.cube_shatters", "Becoming.VotedElimination.cube_tight", "Becoming.VotedElimination.range_eq_steps", "Becoming.steps_distinct", "Becoming.steps_length"]}
+{"name": "Becoming.VotedElimination.cube_shatters", "uses": ["Becoming.ListTests.mem_map_of", "Becoming.Typicality.mem_courses_iff", "Becoming.VotedElimination.range_eq_steps", "Becoming.length_map", "Becoming.steps_length", "Becoming.steps_within"]}
+{"name": "Becoming.VotedElimination.cube_tight", "uses": ["Becoming.ListTests.mem_map_of", "Becoming.Typicality.courses_length", "Becoming.Typicality.mem_courses_iff", "Becoming.VotedElimination.fits_coordinates", "Becoming.VotedElimination.opposed_coordinates", "Becoming.length_map"]}
+{"name": "Becoming.VotedElimination.exhausted_after_two", "uses": []}
+{"name": "Becoming.VotedElimination.fits_coordinates", "uses": []}
+{"name": "Becoming.VotedElimination.halving", "uses": ["Becoming.Typicality.weight_pow", "Becoming.VotedElimination.survivor_count", "Becoming.VotedElimination.weighted_total_bound", "Becoming.total_ones"]}
+{"name": "Becoming.VotedElimination.halving_diagonal_wall", "uses": ["Becoming.VotedElimination.exhausted_after_two", "Becoming.VotedElimination.learn_snoc", "Becoming.VotedElimination.prefix_voteMisses", "Becoming.VotedElimination.two_constant_wall"]}
+{"name": "Becoming.VotedElimination.learn_snoc", "uses": []}
+{"name": "Becoming.VotedElimination.minority_of_miss", "uses": ["Becoming.CoreHelpers.natBle_false_iff", "Becoming.CoreHelpers.natBle_true_iff"]}
+{"name": "Becoming.VotedElimination.opposed_coordinates", "uses": []}
+{"name": "Becoming.VotedElimination.prefix_voteMisses", "uses": ["Becoming.ConditionalWeights.zeros_append", "Becoming.VotedElimination.voteMarks_snoc"]}
+{"name": "Becoming.VotedElimination.range_eq_steps", "uses": []}
+{"name": "Becoming.VotedElimination.realizable_halving", "uses": ["Becoming.Narrowing.actual_retained", "Becoming.VotedElimination.halving", "Becoming.length_pos_of_mem"]}
+{"name": "Becoming.VotedElimination.reversed_multipliers", "uses": []}
+{"name": "Becoming.VotedElimination.round_bound", "uses": ["Becoming.VotedElimination.ballots_sum", "Becoming.VotedElimination.minority_of_miss", "Becoming.VotedElimination.ruleWeight_snoc", "Becoming.VotedElimination.split_weight", "Becoming.VotedElimination.twice_updated_le", "Becoming.total_congr"]}
+{"name": "Becoming.VotedElimination.ruleWeight_snoc", "uses": ["Becoming.VotedElimination.weight_cons", "Becoming.mul_turn"]}
+{"name": "Becoming.VotedElimination.split_weight", "uses": ["Becoming.total_add", "Becoming.total_congr", "Becoming.total_mul"]}
+{"name": "Becoming.VotedElimination.survivor_count", "uses": ["Becoming.VotedElimination.survivor_total", "Becoming.total_congr", "Becoming.total_ones"]}
+{"name": "Becoming.VotedElimination.survivor_total", "uses": ["Becoming.Narrowing.filter_cons_false", "Becoming.Narrowing.filter_cons_true", "Becoming.Naturals.add_congr", "Becoming.total_congr"]}
+{"name": "Becoming.VotedElimination.survivor_votes", "uses": ["Becoming.VotedElimination.survivor_total", "Becoming.total_congr", "Becoming.total_ones"]}
+{"name": "Becoming.VotedElimination.survivors_first_moment", "uses": ["Becoming.SurvivingDraws.mass_all", "Becoming.SurvivingDraws.sum_indicator", "Becoming.VotedElimination.survivor_count", "Becoming.total_congr", "Becoming.total_mul", "Becoming.total_swap"]}
+{"name": "Becoming.VotedElimination.twice_updated_le", "uses": ["Becoming.FreeEnergyCounting.rearrange", "Becoming.Naturals.two_mul", "Becoming.add_mul_split"]}
+{"name": "Becoming.VotedElimination.two_constant_wall", "uses": ["Becoming.Learning.diagonal_misses", "Becoming.ListTests.beq_false_iff", "Becoming.Naturals.add_sub_cancel_left", "Becoming.Naturals.two_mul", "Becoming.VotedElimination.constants_partition"]}
+{"name": "Becoming.VotedElimination.voteMarks_snoc", "uses": ["Becoming.ListTests.append_assoc", "Becoming.ListTests.append_nil"]}
+{"name": "Becoming.VotedElimination.weight_cons", "uses": []}
+{"name": "Becoming.VotedElimination.weighted_expert_bound", "uses": ["Becoming.Typicality.weight_pow", "Becoming.VotedElimination.weighted_total_bound", "Becoming.le_total_of_mem", "Becoming.total_ones"]}
+{"name": "Becoming.VotedElimination.weighted_total_bound", "uses": ["Becoming.ListTests.append_assoc", "Becoming.ListTests.append_nil", "Becoming.VotedElimination.round_bound", "Becoming.VotedElimination.weight_cons", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}

@@ -7,7 +7,7 @@ import Becoming.Kernel.DissipativeOpen
 /-!
 # Core Kernel I — `V`-Enriched Metrics, Lax Simulations, Anti-Ranking, and Bounded-Rank Stabilization (`Becoming.Kernel.Enriched`)
 
-AI-written (Core Kernel I, 28 November 2026). Pure `0`-axiom, `Init`-only enriched dynamics,
+Core Kernel I, 28 November 2026. Pure `0`-axiom, `Init`-only enriched dynamics,
 anti-ranking, and discrete stabilization nucleus depending only on `Becoming.Prelude`,
 `Becoming.CoreHelpers`, `GenerativeCore`, `Becoming.Kernel.Modal`, and
 `Becoming.Kernel.DissipativeOpen` (`0` axioms, `0` `propext`, `0` `Classical.choice`,
@@ -17,7 +17,7 @@ Consolidates four cross-layer structures into one minimal `0`-axiom layer:
 1. **`OrderedScale`-Enriched Quasi-Metrics, DPI, `BoundaryCone`, & `ScaleTube`:**
    `QuasiDist`, `IsScaleDPI`, `iterMap`, `dpi_scale_id`, `dpi_scale_comp`, `dpi_scale_iter`,
    relational `BoundaryCone` (certified via `Modal.Closed` and `Modal.Gfp`), and deterministic
-   `ScaleTube` (matching `Becoming.Viability.ScaleTube` field-for-field).
+   `ScaleTube` (`Becoming.Viability.ScaleTube` abbreviates it).
 2. **`VSimulation` (Relational Lax Simulation & Absorbing Radius Transfer):**
    `VSimulation` (`near : S → Q → V → Prop`, monotone `gain : V → V`, step simulation), multi-step
    `trace_sim`, closed-set lifting `absorbing_closed`, and `absorbing_radius_transfer` (lifting
@@ -147,7 +147,8 @@ theorem BoundaryCone.certifies_gfp {V : Type u} {M : OrderedScale V} {S : Type v
     Gfp (guardBoxOp (procStepRel B.proc) B.viable) s :=
   gfp_greatest B.postFixed s hs
 
-/-- Deterministic contractive tube around `ref : S → S` (matching `Becoming.Viability.ScaleTube`). -/
+/-- Deterministic contractive tube around `ref : S → S` (`Becoming.Viability.ScaleTube`
+abbreviates this structure). -/
 structure ScaleTube {V : Type u} (M : OrderedScale V) (S : Type v) where
   metric : QuasiDist M S
   step : S → S
@@ -393,30 +394,62 @@ structure BoundedRankChain (N : Nat) where
   mono : ∀ k, rank k ≤ rank (k + 1)
   bound : ∀ k, rank k ≤ N
 
+/-! ### Witnessed lower bounds: stabilization without a rank function -/
+
+/-- **Steady or grown, with witnessed lower bounds (`witnessed_rank_steady_or_grown`, `0` axioms):**
+`G j m` reads "at step `j` a lower bound `m` is witnessed"; no rank is computed and `Steady` is
+any proposition of a step. If every witnessed bound is at most `N` (`hBound`), each witnessed
+step is steady or witnesses one more at the next (`hStep`), and `c` is witnessed at step `0`,
+then at every step `j` either some step `k` with `k + c ≤ N` was steady, or `c + j` is witnessed
+at step `j`. -/
+theorem witnessed_rank_steady_or_grown {G : Nat → Nat → Prop} {Steady : Nat → Prop} {N : Nat}
+    (hBound : ∀ j m, G j m → m ≤ N)
+    (hStep : ∀ j m, G j m → Steady j ∨ G (j + 1) (m + 1))
+    {c : Nat} (hStart : G 0 c) :
+    ∀ j : Nat, (∃ k, k + c ≤ N ∧ Steady k) ∨ G j (c + j)
+  | 0 => .inr hStart
+  | j + 1 =>
+    match witnessed_rank_steady_or_grown hBound hStep hStart j with
+    | .inl hFound => .inl hFound
+    | .inr hG =>
+      match hStep j (c + j) hG with
+      | .inl hSteady =>
+        .inl ⟨j, Nat.le_trans (Nat.le_of_eq (Nat.add_comm j c)) (hBound j (c + j) hG), hSteady⟩
+      | .inr hNext => .inr hNext
+
+/-- **Witnessed-Rank Stabilization (`witnessed_rank_stabilizes`, `0` axioms):**
+Under the premises of `witnessed_rank_steady_or_grown`, some step `k` with `k + c ≤ N` is steady.
+`monotone_chain_stabilizes_within` below is the case `G i m := m ≤ f (j + i)`,
+`Steady i := f (j + i) = f (j + i + 1)`, `c := f j`. -/
+theorem witnessed_rank_stabilizes {G : Nat → Nat → Prop} {Steady : Nat → Prop} {N : Nat}
+    (hBound : ∀ j m, G j m → m ≤ N)
+    (hStep : ∀ j m, G j m → Steady j ∨ G (j + 1) (m + 1))
+    {c : Nat} (hStart : G 0 c) :
+    ∃ k, k + c ≤ N ∧ Steady k :=
+  match witnessed_rank_steady_or_grown hBound hStep hStart (N + 1) with
+  | .inl hFound => hFound
+  | .inr hG =>
+    absurd (Nat.le_trans (Nat.le_add_left (N + 1) c) (hBound (N + 1) (c + (N + 1)) hG))
+      (Nat.not_succ_le_self N)
+
 /-- **Slack-Induction Stabilization Lemma (`monotone_chain_stabilizes_within`, `0` axioms):**
 Starting at index `j` with remaining headroom `N - f j ≤ s`, any monotone `N`-bounded chain
 `f : Nat → Nat` stabilizes (`f k = f (k + 1)`) at some `k ≤ j + s`. -/
 theorem monotone_chain_stabilizes_within (f : Nat → Nat) (N : Nat)
     (hMono : ∀ k, f k ≤ f (k + 1)) (hBound : ∀ k, f k ≤ N) :
-    ∀ (s j : Nat), N - f j ≤ s → ∃ k, k ≤ j + s ∧ f k = f (k + 1)
-  | 0, j, hs =>
-    have hEqN : f j = N :=
-      Nat.le_antisymm (hBound j) (le_of_sub_eq_zero (Nat.eq_zero_of_le_zero hs))
-    have hEqNext : f (j + 1) = N :=
-      Nat.le_antisymm (hBound (j + 1)) (hEqN ▸ hMono j)
-    ⟨j, Nat.le_refl j, hEqN.trans hEqNext.symm⟩
-  | s + 1, j, hs =>
-    match Nat.eq_or_lt_of_le (hMono j) with
-    | .inl hEq => ⟨j, Nat.le_add_right j (s + 1), hEq⟩
-    | .inr hLt =>
-      have hSubLt : N - f (j + 1) < N - f j :=
-        CoreHelpers.sub_lt_sub_of_lt hLt (hBound (j + 1))
-      have hSubLe : N - f (j + 1) ≤ s := Nat.le_of_lt_succ (Nat.lt_of_lt_of_le hSubLt hs)
-      match monotone_chain_stabilizes_within f N hMono hBound s (j + 1) hSubLe with
-      | ⟨k, hkLe, hkEq⟩ =>
-        have hShift : j + 1 + s = j + (s + 1) :=
-          (Nat.add_assoc j 1 s).trans (congrArg (j + ·) (Nat.add_comm 1 s))
-        ⟨k, hShift ▸ hkLe, hkEq⟩
+    ∀ (s j : Nat), N - f j ≤ s → ∃ k, k ≤ j + s ∧ f k = f (k + 1) :=
+  fun _ j hs =>
+    match witnessed_rank_stabilizes (G := fun i m => m ≤ f (j + i))
+        (Steady := fun i => f (j + i) = f (j + i + 1)) (N := N)
+        (fun i _ hLe => Nat.le_trans hLe (hBound (j + i)))
+        (fun i _ hLe => match Nat.eq_or_lt_of_le (hMono (j + i)) with
+          | .inl hEq => .inl hEq
+          | .inr hLt => .inr (Nat.lt_of_le_of_lt hLe hLt))
+        (Nat.le_refl (f j)) with
+    | ⟨d, hdLe, hdEq⟩ =>
+      have hSlack : d ≤ N - f j :=
+        Naturals.le_sub_of_add_le (Nat.le_trans (Nat.le_of_eq (Nat.add_comm (f j) d)) hdLe)
+      ⟨j + d, Nat.add_le_add_left (Nat.le_trans hSlack hs) j, hdEq⟩
 
 /-- Sharp headroom-indexed stabilization: `∃ k ≤ N - C.rank 0, C.rank k = C.rank (k + 1)`. -/
 theorem BoundedRankChain.stabilizes_within_slack {N : Nat} (C : BoundedRankChain N) :
