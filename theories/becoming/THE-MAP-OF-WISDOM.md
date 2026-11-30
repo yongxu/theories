@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [中文](THE-MAP-OF-WISDOM.zh.md) · [Formal Kernel](KERNEL.md) · [Daoli Rosetta](DAOLI-ROSETTA.md) · [One page](ONE-PAGE.md) · [Canonical map](CANONICAL-MAP.md) · [Alignment foundation](ALIGNMENT-FOUNDATION.md) · [Tests](../../TESTS.md)
 
-*28 November 2026. Allow 17–22 minutes.*
+*28 November 2026. Allow 18–24 minutes.*
 
 > **Three questions before any math:**
 > **What keeps this going? Which changes can reach the decision? When can they still change what happens?**
@@ -51,7 +51,7 @@ Seeing a problem takes time. Switching course takes time and draws down reserve.
 
 ---
 
-## 3. The Viability Cone: How Open Systems Endure (*和实生物，同则不继*)
+## 3. The Viability Cone: How Open Systems Endure
 
 If the map stopped at failure modes, it would only catalog despair. The deeper question is **constructive**: *how do living, learning systems actually survive and evolve across scales?*
 
@@ -64,7 +64,7 @@ Viability exists only inside the **viability cone** between both walls:
 
 $$\text{survival floor} + \text{worst-case action draw} + \text{monitoring upkeep} \le \text{current reserve}$$
 
-Ancient Chinese statecraft captured a close structural insight in eight characters ([THEWAY.md](../../THEWAY.md)): **和实生物，同则不继**—*harmony among genuine differences brings life into being; piling sameness onto sameness stalls continuation.*
+[THEWAY.md](../../THEWAY.md) takes up an old line of Chinese statecraft, **和实生物，同则不继** (史伯, in the *Guoyu*: harmony among what differs brings things into being; sameness does not continue). The cone does not prove it. The cone is one observer's trade between reading too coarsely and reading too finely, though its record does hold one theorem near the line's second half: a second witness that tells apart nothing the first does leaves the headroom as it was, and where coordinating costs anything and the headroom is finite it raises the burden ([the cone's record](results/records/generative-viability-core.md)). Other theorems on the map stand near the line, each under its own premises: [what a group of readers can tell apart](results/records/what-pooled-coupling-reaches.md), [copies that add nothing](results/records/copied-witnesses-change-nothing.md), [joint drawing past what is given](results/records/own-count-misses-joint-excess.md), [what lasts being fed across kinds](results/records/what-lasts-is-fed-from-within-through-a-loop.md). No theorem here says what harmony is, or that it brings new things into being; the sentence-by-sentence reading of THEWAY.md against the theorems is [in the wisdom store](results/wisdom/passes/r-way-theway/read.json).
 
 Inside this cone, our formal models support six constructive design principles for AI alignment, organizations, and shared life:
 

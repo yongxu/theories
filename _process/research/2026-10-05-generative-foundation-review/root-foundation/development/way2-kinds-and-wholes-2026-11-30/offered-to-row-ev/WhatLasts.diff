@@ -1,0 +1,327 @@
+--- experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean	2026-11-30 14:27:46
++++ tmp/way-kinds-2026-11-30/Becoming/WhatLasts.lean	2026-11-30 15:42:57
+@@ -29,7 +29,12 @@
+   over a stretch longer than its starting level, every member has a feeder in the list, possibly
+   itself (`members_given_from_within`, `members_have_supported_givers`), and one other than itself
+   where no member gives to the condition it consumes (`members_fed_by_others`, through
+-  `GivenFromWithin.other_feeder`).
++  `GivenFromWithin.other_feeder`). Each is a direct call, each formation its own kind, of a law
++  for any map of formations into kinds: where no member of a member's kind gives to the condition
++  that member consumes on its stretch, its feeder is of another kind
++  (`members_fed_by_other_kinds`, `GivenFromWithin.other_kind_feeder`). This is a reading of
++  `members_given_from_within`: the giver that law finds gives a positive amount, so it lies outside
++  any kind barred from giving; the plurality is in the premise.
+ * **What is fed from within holds a loop.** The finite cycle law is `Becoming.FiniteCycles`'s
+   (`FiniteCycles.hasPredecessors_iff_reached_from_cycle`). Read on feeding (`Feeds L W g f`: `g` gives, at some
+   step, to a condition `f` requires there): every member of a list fed from within is fed, directly
+@@ -43,11 +48,24 @@
+   (`lasting_composition_fed_from_a_loop`); where no member gives to the condition it consumes, every
+   member is reached from a loop whose consecutive members are distinct
+   (`lasting_composition_plural_loop`), and every such loop has two or more members
+-  (`distinct_feeding_loop_has_two_members`). A list of one closed under feeding that gives nothing back
+-  loses at least one unit of stock for each step it consumes (`singleton_stock_bound`, attained by
+-  `singleton_attains_bound`); in one steady example two formations, each giving to the other's
+-  condition and neither to its own, stay active at every step (`pair_lasts_without_self_return`) and
+-  form a two-member loop (`steady_pair_two_member_loop`). A formation whose needs at a horizon the
++  (`distinct_feeding_loop_has_two_members`). The kind form: where no member of a kind gives to the
++  condition a member of that kind consumes on its stretch, every member is reached from a loop
++  whose consecutive members are of different kinds (`lasting_composition_kinds_loop`), and every
++  such loop has members of two kinds, one of another kind than the member it starts from
++  (`kinds_feeding_loop_has_two_kinds`). `distinct_feeding_loop_has_two_members` is a direct call of
++  the latter, each formation its own kind; `lasting_composition_plural_loop` reaches the kind law
++  through `members_fed_by_others`. With the kind the consumed condition, a nonempty such list
++  consumes two different conditions (`lasting_composition_two_needs`). A list closed under feeding
++  that gives nothing to a condition one member requires, where that condition balances, loses at
++  least one unit of it for each step of positive uptake (`list_stock_bound`); for a list of one
++  that gives nothing back on the steps it consumes (`singleton_stock_bound`, attained by
++  `singleton_attains_bound`). In one steady example two formations, each giving to the other's
++  condition and neither to its own, stay active at every step (`pair_lasts_without_self_return`)
++  and form a two-member loop (`steady_pair_two_member_loop`). In a three-member example two
++  formations consume one condition and a third another, each is fed across kinds, and the two of
++  one kind are distinct members (`Trio.fed_across_kinds`): the kind law at a kind coarser than the
++  formation. A "kind" here is a map of formations, read in the two-condition law as the condition
++  a member consumes, nothing more. A formation whose needs at a horizon the
+   starting levels already meet is supported at that horizon, where on every earlier step each
+   condition it then requires balances and its giving covers its uptake (`members_supported_of_cover`,
+   a finite-stretch generalization of `Flow.supported_of_within` and `Flow.level_kept`).
+@@ -138,17 +156,32 @@
+   | ⟨k, below, g, member, present, gives⟩ =>
+     ⟨g, member, T + k, rfl, c, requires k below, present, gives⟩
+ 
++/-- **If a formation requires a condition throughout the stretch and no member of its kind
++gives to that condition there, a witnessed internal giver to it feeds the formation and is of
++another kind.** A kind is any map of formations; the premise names only the members whose kind
++is the formation's own. -/
++theorem GivenFromWithin.other_kind_feeder {K : Type} (kind : F → K) {f : F}
++    (given : GivenFromWithin L members c T n)
++    (requires : ∀ k, k < n → W.requires (T + k) f c)
++    (noReturn : ∀ g ∈ members, kind g = kind f → ∀ k, k < n → L.give (T + k) g c = 0) :
++    ∃ g, g ∈ members ∧ kind g ≠ kind f ∧ Feeds L W g f :=
++  match given with
++  | ⟨k, below, g, member, present, gives⟩ =>
++    ⟨g, member, fun same => Nat.not_lt_zero _ (Nat.lt_of_lt_of_le gives
++        (Nat.le_of_eq (noReturn g member same k below))),
++      T + k, rfl, c, requires k below, present, gives⟩
++
+ /-- **If a formation requires a condition and gives nothing to it throughout the stretch,
+-a witnessed internal giver to that condition feeds the formation and is distinct from it.** -/
++a witnessed internal giver to that condition feeds the formation and is distinct from it.**
++Each formation its own kind in `GivenFromWithin.other_kind_feeder`. -/
+ theorem GivenFromWithin.other_feeder {f : F} (given : GivenFromWithin L members c T n)
+     (requires : ∀ k, k < n → W.requires (T + k) f c)
+     (noReturn : ∀ k, k < n → L.give (T + k) f c = 0) :
+-    ∃ g, g ∈ members ∧ g ≠ f ∧ Feeds L W g f := by
+-  obtain ⟨k, below, g, member, present, gives⟩ := given
+-  refine ⟨g, member, ?_, T + k, rfl, c, requires k below, present, gives⟩
+-  intro same
+-  subst g
+-  exact Nat.not_lt_zero _ (Nat.lt_of_lt_of_le gives (Nat.le_of_eq (noReturn k below)))
++    ∃ g, g ∈ members ∧ g ≠ f ∧ Feeds L W g f :=
++  given.other_kind_feeder id requires fun g _ same k below => by
++    have same' : g = f := same
++    subst same'
++    exact noReturn k below
+ 
+ /-- **When the givers on the stretch are supported, an internal giver is supported at the
+ very step it gives.** -/
+@@ -178,25 +211,39 @@
+       obtain ⟨balance, cover⟩ := covers c requires j below
+       exact Nat.le_trans (earlier (Nat.le_of_succ_le below)) (Flow.joint_keeps_at balance cover)
+   exact Nat.le_trans (met c requires) (held n (Nat.le_refl n))
++
++/-- **A closed list that gives nothing to a condition one member requires throughout a
++balanced stretch of positive uptake loses at least one unit of it for each step.** The ending
++level plus the stretch length is at most the starting level. Otherwise
++`givenFromWithin_of_stock_lt` finds a member giving to the condition within the stretch. -/
++theorem list_stock_bound (closed : L.FedClosed W (fun f => f ∈ members))
++    (member : g ∈ members) (balances : ∀ k, k < n → L.BalancesOn W [c] (T + k))
++    (requires : ∀ k, k < n → W.requires (T + k) g c)
++    (uptake : ∀ k, k < n → 0 < L.taken (T + k) c)
++    (noGiving : ∀ f ∈ members, ∀ k, k < n → L.give (T + k) f c = 0) :
++    W.level (T + n) c + n ≤ W.level T c :=
++  Nat.le_of_not_lt fun beyond =>
++    match givenFromWithin_of_stock_lt closed member balances requires uptake beyond with
++    | ⟨k, below, f, listed, _, gives⟩ =>
++      Nat.not_lt_zero _ (Nat.lt_of_lt_of_le gives (Nat.le_of_eq (noGiving f listed k below)))
+ 
+ /-- **A closed singleton's ending stock plus its consuming steps is at most its starting
+ stock when it gives nothing back on those steps.** The condition balances, and on every step
+-of the stretch the singleton requires it, is present and takes from it. -/
++of the stretch the singleton requires it, is present and takes from it. The list of one in
++`list_stock_bound`. -/
+ theorem singleton_stock_bound (closed : L.FedClosed W (fun f => f ∈ [g]))
+     (balances : ∀ k, k < n → L.BalancesOn W [c] (T + k))
+     (consumes : ∀ k, k < n → W.requires (T + k) g c ∧
+       g ∈ L.present (T + k) ∧ 0 < L.take (T + k) g c)
+     (noReturn : ∀ k, k < n → 0 < L.take (T + k) g c → L.give (T + k) g c = 0) :
+-    W.level (T + n) c + n ≤ W.level T c := by
+-  apply Nat.le_of_not_lt
+-  intro beyond
+-  have required := fun k below => (consumes k below).1
+-  have renewed := givenFromWithin_of_stock_lt closed (.head []) balances required
++    W.level (T + n) c + n ≤ W.level T c :=
++  list_stock_bound closed (.head []) balances (fun k below => (consumes k below).1)
+     (fun k below => total_pos_of_mem (q := fun h => L.take (T + k) h c)
+-      (consumes k below).2.1 (consumes k below).2.2) beyond
+-  obtain ⟨_, member, apart, _⟩ := renewed.other_feeder required
+-    (fun k below => noReturn k below (consumes k below).2.2)
+-  exact apart (ListTests.mem_singleton_iff.mp member)
++      (consumes k below).2.1 (consumes k below).2.2)
++    (fun f listed k below => by
++      have same : f = g := ListTests.mem_singleton_iff.mp listed
++      subst same
++      exact noReturn k below (consumes k below).2.2)
+ 
+ /-- **One formation can consume the one starting unit in one active step and give nothing
+ back.** Its singleton is closed, the flow balances, only active formations give, activity needs
+@@ -299,15 +346,25 @@
+     ∃ g, g ∈ members ∧ g ≠ f ∧ Feeds L W g f ∧ PathIn members (Feeds L W) f g :=
+   cycle_has_distinct_predecessor (R := Feeds L W) noSelf loop
+ 
++/-- **Every loop of feeding edges between formations of different kinds has members of two
++kinds, one of another kind than the member it starts from.** The last edge feeds `c` directly from `g`, of another
++kind, and the rest of the loop feeds `g` from `c`. A kind is any map of formations. -/
++theorem kinds_feeding_loop_has_two_kinds {K : Type} {kind : F → K} {c : F}
++    (loop : PathIn members (fun g f => kind g ≠ kind f ∧ Feeds L W g f) c c) :
++    ∃ g, g ∈ members ∧ kind g ≠ kind c ∧ Feeds L W g c ∧
++      PathIn members (fun g f => kind g ≠ kind f ∧ Feeds L W g f) c g := by
++  obtain ⟨g, member, _, edge, path⟩ :=
++    cycle_has_distinct_predecessor (fun self => self.1 rfl) loop
++  exact ⟨g, member, edge.1, edge.2, path⟩
++
+ /-- **Every loop of feeding edges between distinct formations has at least two members.**
+-The last edge feeds `c` directly from `g`, and the rest of the loop feeds `g` from `c`. -/
++The last edge feeds `c` directly from `g`, and the rest of the loop feeds `g` from `c`.
++Each formation its own kind in `kinds_feeding_loop_has_two_kinds`. -/
+ theorem distinct_feeding_loop_has_two_members {c : F}
+     (loop : PathIn members (fun g f => g ≠ f ∧ Feeds L W g f) c c) :
+     ∃ g, g ∈ members ∧ g ≠ c ∧ Feeds L W g c ∧
+-      PathIn members (fun g f => g ≠ f ∧ Feeds L W g f) c g := by
+-  obtain ⟨g, member, apart, edge, path⟩ :=
+-    cycle_has_distinct_predecessor (fun self => self.1 rfl) loop
+-  exact ⟨g, member, apart, edge.2, path⟩
++      PathIn members (fun g f => g ≠ f ∧ Feeds L W g f) c g :=
++  kinds_feeding_loop_has_two_kinds (kind := id) loop
+ 
+ end Feeding
+ 
+@@ -351,15 +408,33 @@
+   fun f member =>
+     have given := (members_given_from_within need length closed balances consumes beyond f member).1
+     given.supported_giver (fun k _ => acting.giversSupported dependent (T + k) (need f))
++
++/-- **Each member consuming beyond its starting stock is fed by a member of another kind if no
++member of its kind gives to its consumed condition on its stretch.** A kind is any map of
++formations; with the kind the consumed condition (`need`), the premise says that no member gives
++to the condition it consumes on the stretch of a member consuming the same one. Only the consumed
++conditions are tested. This is a reading of `members_given_from_within`: the giver that law finds
++gives a positive amount, so it lies outside any kind barred from giving; the plurality is in the
++premise. -/
++theorem members_fed_by_other_kinds {K : Type} (kind : F → K)
++    (noReturn : ∀ f ∈ members, ∀ g ∈ members, kind g = kind f →
++      ∀ k, k < length f → L.give (T + k) g (need f) = 0) :
++    ∀ f ∈ members, ∃ g, g ∈ members ∧ kind g ≠ kind f ∧ Feeds L W g f :=
++  fun f member =>
++    have given := (members_given_from_within need length closed balances consumes beyond f member).1
++    given.other_kind_feeder kind (fun k below => (consumes f member k below).1) (noReturn f member)
+ 
+ /-- **Each member consuming beyond its starting stock is fed by a different member if it
+-gives nothing to its consumed condition on the stretch.** Only that condition is tested. -/
++gives nothing to its consumed condition on the stretch.** Only that condition is tested.
++Each formation its own kind in `members_fed_by_other_kinds`. -/
+ theorem members_fed_by_others
+     (noReturn : ∀ f ∈ members, ∀ k, k < length f → L.give (T + k) f (need f) = 0) :
+     ∀ f ∈ members, ∃ g, g ∈ members ∧ g ≠ f ∧ Feeds L W g f :=
+-  fun f member =>
+-    have given := (members_given_from_within need length closed balances consumes beyond f member).1
+-    given.other_feeder (fun k below => (consumes f member k below).1) (noReturn f member)
++  members_fed_by_other_kinds need length closed balances consumes beyond id
++    fun f member g _ same k below => by
++      have same' : g = f := same
++      subst same'
++      exact noReturn g member k below
+ 
+ /-- **In a feeding-closed list whose members consume required, balanced conditions beyond
+ their starting stocks, every member is fed at some remove from a loop inside the list.** -/
+@@ -368,6 +443,19 @@
+   fed_from_internal_loop fun f member =>
+     (members_given_from_within need length closed balances consumes beyond f member).2
+ 
++/-- **If no member of a kind gives to the condition a member of that kind consumes, on that
++member's stretch, every member is reached from an internal feeding loop along edges between
++formations of different kinds.** Every such loop has members of two kinds, one of another kind
++than the member it starts from, by `kinds_feeding_loop_has_two_kinds`. A member may still give to another condition
++it requires. -/
++theorem lasting_composition_kinds_loop {K : Type} (kind : F → K)
++    (noReturn : ∀ f ∈ members, ∀ g ∈ members, kind g = kind f →
++      ∀ k, k < length f → L.give (T + k) g (need f) = 0) :
++    let edge := fun g f => kind g ≠ kind f ∧ Feeds L W g f
++    ∀ f ∈ members, ∃ c, PathIn members edge c c ∧ PathIn members edge c f :=
++  hasPredecessors_iff_reached_from_cycle.mp
++    (members_fed_by_other_kinds need length closed balances consumes beyond kind noReturn)
++
+ /-- **If each such member gives nothing back to its consumed condition, every member is
+ reached from an internal feeding loop along edges between distinct formations.** Every
+ such loop has at least two members by `distinct_feeding_loop_has_two_members`. A member
+@@ -379,6 +467,23 @@
+   hasPredecessors_iff_reached_from_cycle.mp
+     (members_fed_by_others need length closed balances consumes beyond noReturn)
+ 
++/-- **Two consumed conditions.** If no member gives to the condition it consumes on the stretch
++of a member consuming the same one, a nonempty list has two members consuming different
++conditions: `members_fed_by_other_kinds` with the kind the consumed condition. -/
++theorem lasting_composition_two_needs
++    (noReturn : ∀ f ∈ members, ∀ g ∈ members, need g = need f →
++      ∀ k, k < length f → L.give (T + k) g (need f) = 0)
++    (nonempty : members ≠ []) :
++    ∃ f g, f ∈ members ∧ g ∈ members ∧ need g ≠ need f :=
++  have some : ∃ f, f ∈ members := match members, nonempty with
++    | [], absent => absurd rfl absent
++    | f :: _, _ => ⟨f, .head _⟩
++  match some with
++  | ⟨f, member⟩ =>
++    match members_fed_by_other_kinds need length closed balances consumes beyond need noReturn
++        f member with
++    | ⟨g, listed, apart, _⟩ => ⟨f, g, member, listed, apart⟩
++
+ end Lasting
+ 
+ open Overshoot (steadyFlow steadyWeb)
+@@ -406,6 +511,77 @@
+     | exact ⟨⟨cm, am, out⟩, ⟨bm, cm, back⟩⟩
+     | exact ⟨⟨bm, cm, back⟩, ⟨cm, am, out⟩⟩
+ 
++namespace Trio
++
++/-- Three formations: `a` and `b` consume one condition, `c` another. -/
++inductive Member where
++  | a
++  | b
++  | c
++
++/-- The three, listed. -/
++def members : List Member := [.a, .b, .c]
++
++/-- The condition each consumes: `true` for `a` and `b`, `false` for `c`. -/
++def need : Member → Bool
++  | .a => true
++  | .b => true
++  | .c => false
++
++/-- Each takes one unit of the condition it consumes at every step; `c` gives two to `a`'s and
++`b`'s condition, `a` gives one to `c`'s. No formation gives to a condition its own kind consumes. -/
++def flow : Flow Member Bool where
++  present _ := members
++  take _ f d := match f, d with
++    | .a, true => 1
++    | .a, false => 0
++    | .b, true => 1
++    | .b, false => 0
++    | .c, true => 0
++    | .c, false => 1
++  give _ f d := match f, d with
++    | .a, true => 0
++    | .a, false => 1
++    | .b, true => 0
++    | .b, false => 0
++    | .c, true => 2
++    | .c, false => 0
++
++/-- Both conditions stand at one; each formation is active throughout and requires, at need one,
++the condition it consumes. -/
++def web : Web Member Bool where
++  level _ _ := 1
++  active _ _ := True
++  requires _ f d := d = need f
++  need _ _ _ := 1
++  draws _ f d := d = need f
++
++/-- **Fed across kinds, at a kind coarser than the formation.** The flow balances, only active
++formations give, and activity needs support. `a` and `b` are distinct members of one kind, each
++consuming its condition for two steps from stock one, and every member is fed by a member of
++another kind: `members_fed_by_other_kinds` with the kind the consumed condition. -/
++theorem fed_across_kinds :
++    flow.Balances web ∧ flow.Acting web ∧ web.Dependent ∧
++      need .a = need .b ∧ Member.a ≠ Member.b ∧
++      ∀ f ∈ members, ∃ g, g ∈ members ∧ need g ≠ need f ∧ Feeds flow web g f := by
++  have member : ∀ f : Member, f ∈ members
++    | .a => .head _
++    | .b => .tail _ (.head _)
++    | .c => .tail _ (.tail _ (.head _))
++  have balances : flow.Balances web := fun _ d => match d with
++    | true => rfl
++    | false => rfl
++  refine ⟨balances, fun _ _ _ _ _ => trivial, fun _ _ _ _ _ => Nat.le_refl 1, rfl,
++    fun same => Member.noConfusion same, ?_⟩
++  exact members_fed_by_other_kinds (T := 0) need (fun _ => 2) (fun _ f _ _ => member f)
++    (fun f _ k _ => balances.on [need f] (0 + k))
++    (fun f _ _ _ => ⟨rfl, member f, by cases f <;> exact Nat.zero_lt_one⟩)
++    (fun _ _ => Nat.lt_succ_self 1) need
++    (fun f _ g _ same _ _ => by
++      cases f <;> cases g <;> first | rfl | exact Bool.noConfusion same)
++
++end Trio
++
+ /-! ## Draining kinds and shared conditions -/
+ 
+ open SelectionTerm SelectionLevels SelectionHorizon

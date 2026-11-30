@@ -1,7 +1,7 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261130T122854.873128Z",
- "core_sources_sha256": "10e17a9364d27420714612273118c6b67cf9d51c7dc6a2b0ce42e6c0cb6dde99",
+ "core_receipt": "20261130T132923.632938Z",
+ "core_sources_sha256": "84b30b40d74c44fef92b16c340d01b6690d1a880dacbc65a4a6a022ee66781e2",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
@@ -58,16 +58,16 @@
   ]
  },
  "counts": {
-  "laws": 5285,
+  "laws": 5290,
   "no_declarations": 9,
   "outside": 569,
-  "grammar": 1337,
+  "grammar": 1338,
   "balance, represented": 669,
   "anchor, not reached": 113,
-  "no shared law": 2588,
-  "vocabulary_only": 129,
-  "closure": 769,
-  "balance": 991,
+  "no shared law": 2592,
+  "vocabulary_only": 130,
+  "closure": 771,
+  "balance": 992,
   "return": 320,
   "lumping": 103,
   "order": 125
@@ -6716,6 +6716,45 @@
      "Becoming.Rafters.decided",
      "Becoming.Rafters.grade_two",
      "Becoming.Rafters.taken"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 7,
+    "declarations": [
+     "Becoming.Web.AllWhole.active_of_more_parts"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 8,
+    "declarations": [
+     "Becoming.Web.counts_le_of_sublist",
+     "Becoming.Web.AtLeastWhole.active_of_sublist"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 9,
+    "declarations": [
+     "Becoming.Web.counts_add_not",
+     "Becoming.Web.AtLeastWhole.active_iff_inactive"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 10,
+    "declarations": [
+     "Becoming.Rafters.tolerance",
+     "Becoming.Rafters.more_parts"
     ],
     "shared_laws": [],
     "grammar": false,
@@ -37245,7 +37284,9 @@
      "Becoming.LobFrame.modalized_fixed_exists",
      "Becoming.LobFrame.modalized_fixed_iff_approx"
     ],
-    "shared_laws": [],
+    "shared_laws": [
+     "closure"
+    ],
     "grammar": true,
     "dependence": "grammar"
    },
@@ -37261,7 +37302,9 @@
      "Becoming.ModalAgents.prudentBot_pair_cooperates",
      "Becoming.ModalAgents.prudentBot_fairBot_cooperate"
     ],
-    "shared_laws": [],
+    "shared_laws": [
+     "closure"
+    ],
     "grammar": true,
     "dependence": "grammar"
    },
@@ -59824,9 +59867,32 @@
      "Becoming.World.oneTwo",
      "Becoming.World.oneTwo_not_scaled",
      "Becoming.World.ratio_apart",
-     "Becoming.World.standing_not_read_up_to_unit"
+     "Becoming.World.standing_not_read_up_to_unit",
+     "Becoming.World.not_read_up_to_unit_of_pair"
     ],
     "shared_laws": [],
+    "grammar": true,
+    "grammar_vocabulary_only": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.World.UnderExchange.linear_premised",
+     "Becoming.World.UnderExchange.squared_premised",
+     "Becoming.World.UnderExchange.linear_takes",
+     "Becoming.World.UnderExchange.squared_takes",
+     "Becoming.World.UnderExchange.linear_equal_takes",
+     "Becoming.World.UnderExchange.squared_unequal_takes",
+     "Becoming.World.UnderExchange.squared_agree",
+     "Becoming.World.UnderExchange.not_scaled",
+     "Becoming.World.UnderExchange.standing_not_read_up_to_unit_under_exchange",
+     "Becoming.World.UnderExchange.not_read_on_premised_worlds",
+     "Becoming.World.UnderExchange.not_read_on_premised_worlds_with_taking"
+    ],
+    "shared_laws": [
+     "balance"
+    ],
     "grammar": true,
     "grammar_vocabulary_only": true,
     "dependence": "grammar"
@@ -81625,7 +81691,7 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.30.0-rc2",
-   "modules_sha256": "b03fd6e316794e8c3bb6e7c6aab9f0ce08b2c0898d4acad537796ad87679aa01",
+   "modules_sha256": "2343dd96a6dfe6c350283ca744c1f1468b9024e364a62127d8718ac2b802aa02",
    "check_sha256": "2774f8e65f4bc3a34f6816fb469eff2975e1ef96f19edd6ad58717e7c4c9472f",
    "ran": true
   },

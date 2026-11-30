@@ -2,10 +2,10 @@
 {"name": "Becoming.LobFrame.chain_ends_a", "uses": ["Becoming.LobFrame.chain_ends_b"]}
 {"name": "Becoming.LobFrame.chain_ends_b", "uses": ["Becoming.LobFrame.chain_ends_c"]}
 {"name": "Becoming.LobFrame.chain_ends_c", "uses": []}
-{"name": "Becoming.LobFrame.ends_below", "uses": []}
+{"name": "Becoming.LobFrame.ends_below", "uses": ["Becoming.LobFrame.ends_ranked"]}
 {"name": "Becoming.LobFrame.ends_box_fixed", "uses": []}
 {"name": "Becoming.LobFrame.ends_no_line", "uses": ["Becoming.yan_of_line", "Becoming.«延尽不并»"]}
-{"name": "Becoming.LobFrame.ends_ranked", "uses": ["Becoming.LobFrame.ends_below", "Becoming.«尽之拉回»"]}
+{"name": "Becoming.LobFrame.ends_ranked", "uses": ["Becoming.Amounts.falls_end", "Becoming.Amounts.whole_within", "Becoming.«尽之拉回»"]}
 {"name": "Becoming.LobFrame.ends_reach_iff", "uses": ["Becoming.LobFrame.ends_reach_of_ends", "Becoming.«尽之拉回»"]}
 {"name": "Becoming.LobFrame.ends_reach_of_ends", "uses": []}
 {"name": "Becoming.LobFrame.fan_ends_a", "uses": ["Becoming.LobFrame.fan_ends_b", "Becoming.LobFrame.fan_ends_c", "Becoming.LobFrame.fan_ends_d"]}
