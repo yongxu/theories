@@ -1,0 +1,165 @@
+{
+  "schema_version": 2,
+  "id": "a-finite-record-fixes-the-readings-of-a-held-regulator-with-listed-parts",
+  "title": {
+    "en": "A finite record fixes the readings of a held regulator with listed parts"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-01T00:00:00+00:00",
+  "statement": {
+    "en": "On two courses that each hold a sensed value from step one, finite lists covering the internal and active parts on their respective return windows bound the entire frozen orbits. If the pair lists have lengths p and q, agreement of the chosen part readings at steps 1 through p + q − 1 gives agreement at every step from one."
+  },
+  "laws": [
+    {
+      "en": "For two autonomous maps with specified starts, suppose lists of lengths m and n contain every iterate of the respective orbits. Choose a reading on each state type with values in a common type. Agreement of those readings at every index t with t + 1 < m + n gives agreement at every index. List entries may repeat.",
+      "declarations": [
+        "Becoming.ListedReadings.agree_of_listed"
+      ]
+    },
+    {
+      "en": "Suppose a blanketed course holds its sensory part at o from step one. Let L be the product of the lengths of its internal and active lists. If the respective lists contain those parts at each course step 1 + k for 0 ≤ k ≤ L, every iterate of the map frozen at o, starting from the internal and active pair at step one, belongs to the list of pairs.",
+      "declarations": [
+        "Becoming.ListedReadings.frozen_orbit_listed"
+      ]
+    },
+    {
+      "en": "Take two blanketed courses, each holding its own sensory value at every step from one. For each course, its internal and active lists cover the corresponding parts from step one through one plus the product of their lengths, inclusive. Call those products p and q. For any two readings of the respective internal and active pairs into the same type, agreement at course steps 1 through p + q − 1 gives agreement at every step from one.",
+      "declarations": [
+        "Becoming.ListedReadings.held_readings_agree"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "The general comparison uses one fixed step map and start per orbit. Orbit membership in each supplied list holds at every index."
+    },
+    {
+      "en": "For the regulator comparison, holding is assumed on each entire course after its start. Only component membership and agreement of the chosen readings are tested on finite windows. The two courses may have different laws, state types and held values."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Robustness across a family of entries or under perturbations of either law remains open here.",
+      "kind": "scope"
+    },
+    {
+      "en": "The comparison covers autonomous part dynamics along the held courses. Dynamics driven by changing inputs lie outside it.",
+      "kind": "scope"
+    },
+    {
+      "en": "The lists are supplied. Finding their sizes or establishing holding from a finite record is outside the result.",
+      "kind": "scope"
+    },
+    {
+      "en": "Identification supplies the prefix bound and its sharpness for bounded reading histories with two distinct output values available. The products of particular component-list lengths are sufficient bounds and may include repetitions or unreachable pairs.",
+      "kind": "scope"
+    },
+    {
+      "en": "Equality concerns the chosen part readings. Equality of hidden states or external courses and reconstruction of a transition law require further premises.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-evaluation",
+    "names-provisional",
+    "no-ethical-premise"
+  ],
+  "validation_scope": "TO-BE-SET by the coordinator",
+  "next_delta": {
+    "en": "Which families of entries admit common lists and preserve holding across the family?"
+  },
+  "correspondence": {
+    "en": "The question about systems without linearity has an autonomous case here. From step one, a fixed sensed value lets the regulator step its own parts. A finite list for each part then gives a bound to which finite-history identification applies."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ListedReadings.lean",
+  "aliases": [],
+  "dependencies": [
+    {
+      "id": "identification-where-bounded",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "agree_of_listed applies Identification.bounded_agree after Learning.lasso_of_held and Identification.statesBelow_iff_lasso give the two bounds."
+      },
+      "interface": {
+        "output": {
+          "en": "Two histories bounded by N and N′ agree everywhere if they agree before N + N′ − 1."
+        },
+        "input": {
+          "en": "The two histories are readings of the listed orbits."
+        },
+        "conditions": {
+          "en": "Each orbit stays in its list and the readings agree on the stated prefix."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ListedReadings.lean"
+      }
+    },
+    {
+      "id": "requisite-variety-and-the-held-regulator",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The regulator hypotheses use RequisiteVariety.HeldAt. The pair list uses pairsOf, mem_pairsOf and length_pairsOf from Likeness, also used by RequisiteVariety."
+      },
+      "interface": {
+        "output": {
+          "en": "HeldAt fixes the sensory value at every step after the start."
+        },
+        "input": {
+          "en": "Each course supplies its own held value and lists for the internal and active parts."
+        },
+        "conditions": {
+          "en": "Holding is required for the specified entries."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ListedReadings.lean"
+      }
+    },
+    {
+      "id": "a-held-regulator-runs-by-itself-and-the-world-is-read-off-it",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "frozen_orbit_listed uses listed_orbit_returns, orbit_below and held_runs_frozen. The two-course comparison uses held_runs_frozen on both sides."
+      },
+      "interface": {
+        "output": {
+          "en": "The parts follow the frozen map from step one. A return in the listed window puts every iterate equal to one before the return."
+        },
+        "input": {
+          "en": "The representative in the window supplies membership in the pair list for each frozen iterate."
+        },
+        "conditions": {
+          "en": "Each course holds its sensory value from step one and its lists cover its own window including the endpoint."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ListedReadings.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "a-formations-own-course",
+      "detail": {
+        "en": "Applies bounded identification to histories read through a formation’s couplings. The present application reads the internal and active parts of held regulators."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ListedReadings.lean",
+      "role": "proof",
+      "sha256": "TO-BE-SET",
+      "declarations": [
+        "Becoming.ListedReadings.agree_of_listed",
+        "Becoming.ListedReadings.frozen_orbit_listed",
+        "Becoming.ListedReadings.held_readings_agree"
+      ]
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "1 December 2026. Row MP12, at Ren's word (\"Yes, next row\", after \"How about the situations that's not linear?\"): a GPT Astra implementer wrote the module against targets frozen on Opus; the coordinator found its main bound and walls already in the core and trimmed it to the joins; a separate GPT Astra session that wrote none of it read the statements and drafted this record. AI-written."
+    }
+  ],
+  "text_versions": []
+}
