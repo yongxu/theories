@@ -4,7 +4,7 @@
 
 ## The question
 
-[Chapter 08 §7](../../../theories/becoming/chapters/08-METHOD.md#r-one-root-to-its-edge) places 117 central declarations against the root (continuation relative to a class), in a record of 1 November. The five kernel files (`Becoming.Kernel.*`) and the thirteen laws of the 29 November kernel proposal (`tmp/theorem-stock-survey-2026-11-29/KERNEL-AS-FOUND.md`) came later and had not been placed. This count applies that record's rules to them.
+[Chapter 08 §7](../../../../../../../../theories/becoming/chapters/08-METHOD.md#r-one-root-to-its-edge) places 117 central declarations against the root (continuation relative to a class), in a record of 1 November. The five kernel files (`Becoming.Kernel.*`) and the thirteen laws of the 29 November kernel proposal (`tmp/theorem-stock-survey-2026-11-29/KERNEL-AS-FOUND.md`) came later and had not been placed. This count applies that record's rules to them.
 
 ## Method
 
