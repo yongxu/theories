@@ -6018,6 +6018,21 @@
       "base": "periphery",
       "note": "For a base-norm space with a finitely generated positive cone and a strict unit, all pairs of effects have joint tables exactly where it is carried onto a finite classical model."
     },
+    "LayerJoins.DualClosed": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Dual-closed cones and bounded states, stated with functionals; in finite dimension an atom among the positive functionals exists and every functional attains its maximum on the states."
+    },
+    "LayerJoins.ClosedCones": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "For a finite-dimensional base-norm space with a dual-closed cone and bounded states, all pairs of effects have joint tables exactly where it is carried onto a finite classical model."
+    },
+    "LayerJoins.DiscCone": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "The cone over a disc: dual-closed, bounded states, not finitely generated, with an explicit pair of effects that has no joint table."
+    },
     "GenerativeViability": {
       "region": "knowing",
       "base": "periphery",
