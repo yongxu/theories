@@ -25,11 +25,11 @@
 7. With no decision, strictly improving the old basic claims with the fresh contents retained is above under every classification; a fresh enrichment with the old contents kept is above under every classification with the criterion's decisions; and along a generative extension on a frame, being above under every classification is exactly keeping the fresh contents. (`Becoming.Lexical.classified_of_basic`, `Becoming.Lexical.classified_of_fresh`, `Becoming.Lexical.Frame.classified_of_extension`, `Becoming.Lexical.Frame.classified_extension_iff`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 8. On a nonempty listed menu, with the comparisons weakly decided, formation decided and the criterion's decisions, where every eligible alternative lacking a formation is bettered, with the fresh contents as gains, by one retaining its fresh contents, the formation is required of the frontier under every classification. (`Becoming.Requirement.Frontier`, `Becoming.Requirement.Required`, `Becoming.Requirement.required_under_every_classification`)
-   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+   - *Shared laws, by Lean dependency:* finite runs; its declarations reach the grammar's vocabulary only.
 9. Under one event law, retaining a coupling realizes strictly more fresh joint possibilities than releasing it, and, with no other basic or gain content, retaining is above releasing under every classification of the fresh bundles, where it is decided whether the classification makes a fresh bundle basic. (`Becoming.Regimes.freshJoint`, `Becoming.Regimes.joint_enrichment_strict`, `Becoming.Regimes.joint_enrichment_classified`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 10. In the three-route witness, absence and two routes each opening one fresh content: under every classification decided content by content a formed route is required; making the left content basic puts left above right and making the right one basic puts right above left; and no route is on the frontier under every classification. (`Becoming.Requirement.Routes.Route`, `Becoming.Requirement.Routes.fresh`, `Becoming.Requirement.Routes.formed`, `Becoming.Requirement.Routes.required`, `Becoming.Requirement.Routes.opposite_routes`, `Becoming.Requirement.Routes.none_robust`)
-    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+    - *Shared laws, by Lean dependency:* finite runs; its declarations reach the grammar's vocabulary only.
 11. In a reorganization that loses an old occasion and opens a new content, the new content classified as a gain leaves the two alternatives incomparable, and classified basic puts the reorganization above. (`Becoming.Lexical.Reorganizing.classification_matters`)
     - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 
@@ -89,7 +89,7 @@ Old/new tracks recognition of contents in one unfolding; basic/secondary tracks 
   - Preserved conditions: Positive joint-capacity correspondence, equal old basic profiles and no represented old gains; the event law does not prove real cost coverage. [ClassificationRobustJudgment.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/ClassificationRobustJudgment.lean)
 - related, not a proved adapter: [positive-ground-open-futures](positive-ground-open-futures.md). Credits its completed positive-ground result; this stronger comparison criterion is not a new gate for that result or all action.
 
-**Used by:** [continuation-condition-yields-living-significance](continuation-condition-yields-living-significance.md)
+**Used by:** [continuation-condition-yields-living-significance](continuation-condition-yields-living-significance.md) · [meaningful-statements-by-scale-type](meaningful-statements-by-scale-type.md)
 
 <a id="sources--来源"></a>
 ### Sources

@@ -1,0 +1,39 @@
+# Row MP lanes: one line each, frozen on top of SCOUT.json + CRITIC.json (30 November 2026)
+
+- **lob**: build. Modules: `Becoming.LobFrame` (as amended, its transitivity half through `Becoming.«诸承闭当且仅当传递»` and a `lob_excludes_reflexive` through `«诸承在内当且仅当自反»`, both in `CommonResponse.lean`), `Becoming.LobDerivability`, `Becoming.ModalAgents`. Lead with `lobAt_iff` / `lob_iff_frame`.
+- **social-choice**: build. `Becoming.StrategyProof` stacked on row WD's `ArrowAggregation.lean` at `521e0815b` (sha256 `c923f9aad0a38d5c233bcc3fa54d41f583bb1fe6c7cb3be38a3467650247571c`), with GS derived from `arrow` and its walls. `Becoming.RightsAndUnanimity` (Sen), plus the acyclic-menu choice law the critic names if it makes `exists_undominated`'s case its own. Cut what the critic cut.
+- **measurement**: build, reshaped as the critic says. Lead with the comparability rungs: `leximin_or_leximax` and the unit-comparability rung that forces the sum. Then the scale ladder vocabulary at its minimum, the finite ordinal representation and the finite-difference wall. Modules `Becoming.ScaleTypes` and `Becoming.LevelComparability`.
+- **simpson**: build `Becoming.PooledShares` and `Becoming.PooledSelection` as amended. Cite row EV17's `SelectionHorizon` (branch `claude/ev17-selection-horizon-20261129` at `b5eb20825`) by name; do not stack on it.
+- **variety**: build `Becoming.RequisiteVariety` as amended. Ashby's count goes through `Kernel.FiniteCounting.no_injective_into_shorter_list` and `length_pairsOf`; the never-revisiting law goes through `stock_unheld` where the critic says so.
+- **bifurcation**: build `Becoming.Hysteresis` (core) as amended, with the critic's added `rise_needs_draw_below` / `fall_needs_draw_at_least`, and `FoldBifurcation` (Mathlib side, importing the landed `SlowingDown`). Cite WD's `Reversal.two_rest_cost`.
+- **percolation**: build `Becoming.Correlation` (Harris through `FreeEnergyCounting.rearrange`, with `rising_share_mono`) and `Becoming.WebEnsembles`. Make it an ensemble of webs (via `Lasting.below_orbit`), not of starts. Cite WD's `jury_tail` and `Typicality.concentrated`.
+- **open-games**: build `Becoming.OpenGames` (P1 to P3 and P5 as amended; P4 goes into a docstring as the kernel bus's case) and `Becoming.PerfectInTurn` (P6). Cite `ConstructiveSynthesis.APSSelfGeneration`. Matching pennies: state the parallel-composite fact in this lane; lane equilibria states its potential-game face. A joiner reconciles them afterwards.
+- **robustness**: build the narrowed leaf `Becoming.RobustReading` (about 120 lines), as the critic says.
+- **teleosemantics**: telling-only. No Lean; the critic's telling seats go on the page.
+- **equilibria**: build `Becoming.Equilibria` as the critic amends it.
+  - Each law calls the stock forms the critic names: `LastChange.still_within` and `still_of_fixed_at` for finite improvement; `Marks` and `not_marks` (Recurrence) for the no-potential face of matching pennies; `Requirement.frontier_exists` for existence on listed profiles; `Hexagram.rises_between` instead of a new `door`.
+  - Keep the Restraint, StagHunt, MatchingPennies and HawkDove witnesses, `symmetric_two_act_equilibrium` and the LPO calibration.
+  - Do NOT build a 4-cycle or exact-potential criterion: lane chichilnisky states the grid circulation lemma, and the joiner instantiates it for potential games. `MatrixGameSaddle` is cut (Mathlib's oleans are absent).
+- **perron**: build as amended.
+  - Core: `Becoming.ShareMixing`, with `pool_gap` through `Drawn.rearrange_eq`, the exact `pool_spread` identity, `course_gap` (renamed), the uniform-forgetting iff, `bracketed`, mutation as `Law.orbit (Drawn.pool …)` so that `Reproduction.Mutation` becomes its case, and the golden calibration. The re-packings are cut.
+  - Mathlib side: `PerronCertificate`, with `rate_between`, `rate_eq_of_eigen`, `rate_lt_one_iff_profile` and the strict storage characterization through `Representation.rate` and `RelDissipative`; then `exists_pos_eigen_of_pos`, `pos_eigen_unique` and `IsPrimitive.exists_pos_eigen` if they fit the cap. P4 is cut.
+- **kolmogorov**: build the thin `Becoming.ShortDescriptions`, joined to `Identity.forced_iff_more`, `forces_iff_noSplit`, `paired_covers`, `paired_noSplit` and `length_le_of_matched`.
+  - Add the LLPO calibration (`fuelledWitness_iff_llpo`), `gap_needs_bits` through `PacedStock.diagonal_covering_stock_le`, and `far_ahead_codable` through `Typicality.few_far_ahead`.
+  - Berry and Chaitin are cut: their premise is the whole content.
+- **sheaf**: build `Becoming.LinearGluing`: constraints of any arity over a commutative monoid or group, with the stock's `Weights.sum`, `Weights.Hom` and `Amounts.totalOf` laws, not new sums.
+  - Also: the Klein character witness, the FourCycle separable-witness wall, and `DiscreteField.global_or_contradicts`, with Gluing's Z₂ law derived as its case in the new module (Gluing itself is not edited; rewiring it below is owed and noted).
+  - Mathlib side: `CharacterGluing.noGlobal_iff_character_witness`.
+  - The `WeightedCourses` bridge goes to SY as a note, not built.
+- **chichilnisky**: build `Becoming.CircleAggregation` as amended.
+  - State the grid circulation (discrete Stokes) lemma once over edge labels, so that potential games can be its case later.
+  - The Mathlib `CircleChoice` is cut this round.
+- **conley**: build only the `ConleySplit` item of the handover critic, in its amended form (`returnRank`, `returning_split`, `level_where_returns`, `succ_no_split` through `Renewal.falls_not_recurring`, `split_needs_wem`), and the relational better target if in reach: V x = the number of listed reachable states, strictly lower exactly on steps that cannot be undone, with the deterministic split as its case. Its SCOUT.json and CRITIC.json are the handover lane's; ignore the other items in them. Row SY was told; no row holds Conley.
+- **handover**: no build. The Kelly items go to WD, the search NFL to PL, and the note on `eventually_returning` to SY.
+- **nofreesearch** (added at row PL's word, 30 Nov): build the leaf `Becoming.NoFreeSearch`, importing `Becoming.FreeMass`, stacked on row PL's tip `20b15e84d` (`claude/probabilistic-learning-20261129`).
+  - Copy byte for byte with `git -C /Users/ren/theories show 20b15e84d:<path>` the three modules main lacks: `Becoming/FreeMass.lean` (sha256 `c3cd9a8f…fbe9`), `Becoming/UnseenOnAverage.lean` and `Becoming/SurvivingDraws.lean`. Edit none of them.
+  - Build only the `NoFreeSearch` item of the handover critic, amended. `half_given_blind` is stated over FreeMass's own `labelTables` and `setLabel` (FreeMass.lean:268, :272), with "does not read k" as `∀ h b, E (setLabel h k b) = E h`.
+  - Prove `FreeMass.unread_bit`'s statement (FreeMass.lean:289) from `half_given_blind` as a named corollary in the leaf, so the case relation is a proof term. FreeMass is not edited; folding its own proof is a follow-up after both land.
+  - `values_uniform` (induction calling `half_given_blind`), `same_performance`, `revisit_wall` and `dependence_wall`.
+  - The docstring states the narrowings: Boolean values, fair independent labels, deterministic non-revisiting policies, stochastic policies as mixtures (call `UnseenOnAverage.independent_coins` if it fits, else say so beside it).
+  - Credit Wolpert–Macready 1997 Theorem 1, beside `FreeMass.record_half` / `fair_unread_error` (Wolpert 1996).
+  - Ignore the other items in SCOUT.json and CRITIC.json.

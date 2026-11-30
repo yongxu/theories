@@ -1,0 +1,10 @@
+{"name": "Becoming.RobustReading.adheres_not_coded_robust", "uses": ["Becoming.RobustReading.robustExact_coded_iff", "Becoming.Sequences.agree_iff", "Becoming.Sequences.splice_after"]}
+{"name": "Becoming.RobustReading.coded_not_verifiable", "uses": ["Becoming.RobustReading.robustExact_coded_iff", "Becoming.Sequences.never_not_verifiable"]}
+{"name": "Becoming.RobustReading.complete_grants_iff", "uses": []}
+{"name": "Becoming.RobustReading.each_model_exact_pool_erases", "uses": ["Becoming.RobustReading.robustExact_iff_cross_fibers", "Becoming.RobustReading.two_sided_erases"]}
+{"name": "Becoming.RobustReading.refutable_coded_iff_markov", "uses": ["Becoming.Ideals.RefutableBy.congr", "Becoming.RobustReading.robustExact_coded_iff", "Becoming.Sequences.refutable_passes_iff_markov", "Becoming.refutable_iff_refutableBy"]}
+{"name": "Becoming.RobustReading.robustExact_coded_iff", "uses": ["Becoming.RobustReading.robustExact_iff_cross_fibers"]}
+{"name": "Becoming.RobustReading.robustExact_iff_cross_fibers", "uses": ["Becoming.Kernel.Modal.exactSummary_iff_fibers"]}
+{"name": "Becoming.RobustReading.sound_iff_below_fiberBox", "uses": []}
+{"name": "Becoming.RobustReading.sound_withholds_iff", "uses": ["Becoming.RobustReading.sound_iff_below_fiberBox"]}
+{"name": "Becoming.RobustReading.two_sided_erases", "uses": ["Becoming.Kernel.Modal.agree_refutes_closed_cert"]}

@@ -1,0 +1,246 @@
+{
+  "tree": "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/empty-overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/empty-overlay-4086fc9d6e2dd7d4",
+  "modules": 280,
+  "ran": [
+    "Becoming.RobustReading",
+    "BecomingRobustReadingAxiomAudit",
+    "BecomingRobustReadingSignatures",
+    "Becoming.RobustReading.PreludeOnly"
+  ],
+  "reused": 646,
+  "unclean": [],
+  "audits": {
+    "Becoming.BalanceRegions": {
+      "theorems": 41,
+      "declarations": 45,
+      "with_axioms": {}
+    },
+    "Becoming.CircleAggregation": {
+      "theorems": 109,
+      "declarations": 146,
+      "with_axioms": {}
+    },
+    "Becoming.ConditionalWeights": {
+      "theorems": 94,
+      "declarations": 111,
+      "with_axioms": {}
+    },
+    "Becoming.ConleySplit": {
+      "theorems": 71,
+      "declarations": 95,
+      "with_axioms": {}
+    },
+    "Becoming.Correlation": {
+      "theorems": 44,
+      "declarations": 53,
+      "with_axioms": {}
+    },
+    "Becoming.Decidedness": {
+      "theorems": 82,
+      "declarations": 90,
+      "with_axioms": {}
+    },
+    "Becoming.Equilibria": {
+      "theorems": 103,
+      "declarations": 143,
+      "with_axioms": {}
+    },
+    "Becoming.FieldElimination": {
+      "theorems": 15,
+      "declarations": 28,
+      "with_axioms": {}
+    },
+    "Becoming.FreeMass": {
+      "theorems": 26,
+      "declarations": 35,
+      "with_axioms": {}
+    },
+    "Becoming.Gluing": {
+      "theorems": 84,
+      "declarations": 121,
+      "with_axioms": {}
+    },
+    "Becoming.GrammarMap": {
+      "theorems": 51,
+      "declarations": 73,
+      "with_axioms": {}
+    },
+    "Becoming.Horizon": {
+      "theorems": 33,
+      "declarations": 48,
+      "with_axioms": {}
+    },
+    "Becoming.Hysteresis": {
+      "theorems": 69,
+      "declarations": 88,
+      "with_axioms": {}
+    },
+    "Becoming.LevelComparability": {
+      "theorems": 95,
+      "declarations": 132,
+      "with_axioms": {}
+    },
+    "Becoming.LinearGluing": {
+      "theorems": 29,
+      "declarations": 45,
+      "with_axioms": {}
+    },
+    "Becoming.LinearGluingCases": {
+      "theorems": 45,
+      "declarations": 88,
+      "with_axioms": {}
+    },
+    "Becoming.LobDerivability": {
+      "theorems": 12,
+      "declarations": 16,
+      "with_axioms": {}
+    },
+    "Becoming.LobFrame": {
+      "theorems": 35,
+      "declarations": 44,
+      "with_axioms": {}
+    },
+    "Becoming.ModalAgents": {
+      "theorems": 12,
+      "declarations": 16,
+      "with_axioms": {}
+    },
+    "Becoming.NoFreeSearch": {
+      "theorems": 39,
+      "declarations": 54,
+      "with_axioms": {}
+    },
+    "Becoming.Onward": {
+      "theorems": 29,
+      "declarations": 41,
+      "with_axioms": {}
+    },
+    "Becoming.OpenComposition": {
+      "theorems": 47,
+      "declarations": 120,
+      "with_axioms": {}
+    },
+    "Becoming.OpenGames": {
+      "theorems": 27,
+      "declarations": 64,
+      "with_axioms": {}
+    },
+    "Becoming.OpenGamesOneShot": {
+      "theorems": 7,
+      "declarations": 7,
+      "with_axioms": {}
+    },
+    "Becoming.Optimum": {
+      "theorems": 509,
+      "declarations": 640,
+      "with_axioms": {}
+    },
+    "Becoming.PerfectInTurn": {
+      "theorems": 28,
+      "declarations": 29,
+      "with_axioms": {}
+    },
+    "Becoming.PooledSelection": {
+      "theorems": 22,
+      "declarations": 29,
+      "with_axioms": {}
+    },
+    "Becoming.PooledShares": {
+      "theorems": 50,
+      "declarations": 60,
+      "with_axioms": {}
+    },
+    "Becoming.ProcessRepresentation": {
+      "theorems": 52,
+      "declarations": 70,
+      "with_axioms": {}
+    },
+    "Becoming.ReadingLoop": {
+      "theorems": 51,
+      "declarations": 84,
+      "with_axioms": {}
+    },
+    "Becoming.RegimeMargin": {
+      "theorems": 250,
+      "declarations": 340,
+      "with_axioms": {}
+    },
+    "Becoming.RequisiteVariety": {
+      "theorems": 37,
+      "declarations": 48,
+      "with_axioms": {}
+    },
+    "Becoming.RightsAndUnanimity": {
+      "theorems": 29,
+      "declarations": 35,
+      "with_axioms": {}
+    },
+    "Becoming.RobustReading": {
+      "theorems": 10,
+      "declarations": 14,
+      "with_axioms": {}
+    },
+    "Becoming.ScaleTypes": {
+      "theorems": 63,
+      "declarations": 89,
+      "with_axioms": {}
+    },
+    "Becoming.SelectionLevels": {
+      "theorems": 96,
+      "declarations": 130,
+      "with_axioms": {}
+    },
+    "Becoming.ShareMixing": {
+      "theorems": 94,
+      "declarations": 99,
+      "with_axioms": {}
+    },
+    "Becoming.ShortDescriptions": {
+      "theorems": 64,
+      "declarations": 78,
+      "with_axioms": {}
+    },
+    "Becoming.StrategyProof": {
+      "theorems": 85,
+      "declarations": 136,
+      "with_axioms": {}
+    },
+    "Becoming.Training": {
+      "theorems": 60,
+      "declarations": 89,
+      "with_axioms": {}
+    },
+    "Becoming.Unilateral": {
+      "theorems": 1,
+      "declarations": 5,
+      "with_axioms": {}
+    },
+    "Becoming.Verification": {
+      "theorems": 87,
+      "declarations": 105,
+      "with_axioms": {}
+    },
+    "Becoming.Viability": {
+      "theorems": 49,
+      "declarations": 64,
+      "with_axioms": {}
+    },
+    "Becoming.WebEnsembles": {
+      "theorems": 42,
+      "declarations": 52,
+      "with_axioms": {}
+    },
+    "Becoming.WorldRepresentation": {
+      "theorems": 34,
+      "declarations": 48,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.RobustReading": 1.272,
+    "BecomingRobustReadingAxiomAudit": 1.217,
+    "BecomingRobustReadingSignatures": 1.006,
+    "Becoming.RobustReading.PreludeOnly": 0.509
+  }
+}

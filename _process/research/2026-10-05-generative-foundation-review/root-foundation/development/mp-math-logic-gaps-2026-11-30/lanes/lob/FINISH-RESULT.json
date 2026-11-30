@@ -1,0 +1,71 @@
+{
+ "lane": "lob",
+ "handled": [
+  {
+   "finding": "LobFrame module docstring: three items listed under 'Joined to the grammar by proof term' that make no stock call (lob_excludes_reflexive, yan_of_line, lob_rule_iff)",
+   "action": "fixed",
+   "note": "Moved to a new 'Helpers and recognitions (no stock law called)' list. lob_excludes_reflexive now says it calls only lobAt_irrefl and that the global T-form is told, not written. The theorem docstrings of yan_of_line and lob_excludes_reflexive match."
+  },
+  {
+   "finding": "LobFrame: «尽» called 'constructively stronger than no infinite chain'",
+   "action": "fixed",
+   "note": "Reworded: «尽» at x implies no infinite chain from x (ends_no_line); the converse depends on branching, decidability and bar induction or the fan theorem, and is not stated (LOGIC.md L-09, Q23)."
+  },
+  {
+   "finding": "Ranked section: fixed point 'computed by finite iteration' and 'exactly one fixed point'",
+   "action": "fixed",
+   "note": "Module docstring, section header, modalized_fixed_exists and modalized_fixed_iff_approx now say 'given by the finite iterate' and 'unique up to pointwise ↔'. They add that approx is a Prop-valued unfolding with no decision procedure stated. The ModalAgents bullet is aligned to match."
+  },
+  {
+   "finding": "LobDerivability: successor-trust reading of trust_iff_proved told as a consequence",
+   "action": "fixed",
+   "note": "Marked as a reading. Its premises are named: box' meets all six conditions relative to one's own Prov (nec and four included), and P has a Löb sentence relative to box'. That a given successor meets them is a recognition."
+  },
+  {
+   "finding": "frame_derivability_iff docstring: 'the other five hold on every frame' is not stated",
+   "action": "fixed",
+   "note": "Reworded in the theorem and module docstrings: the backward proof uses transitivity only for four. The module docstring also says the five premise-free fields are not stated as their own theorem."
+  },
+  {
+   "finding": "yan_of_line: the converse calibration is not told",
+   "action": "fixed",
+   "note": "One docstring sentence, in both the module and theorem docstrings. At L := «一» the converse is exactly dependent choice (yan_line_iff_dependentChoice), and it holds with nothing chosen on finitely many points (yan_line_of_list). No new Lean."
+  },
+  {
+   "finding": "Frozen test (6) / FREEZE rule 1: the named call «诸承在内当且仅当自反» was dropped; test (9) is met only in stronger forms",
+   "action": "registered",
+   "note": "Recorded in REGISTER.md as a decided deviation. The T-join is told, not proved; the lob_iff_frame call is a seating; the real 4-join is frame_derivability_iff. If the integrator wants the named call, the global form lob_and_inside_empty is offered. It is checked in rewire/Becoming/LobRewireCheck.lean (exit 0, with_axioms {}) and is a seating. Test (9): the iffs' .mp are the frozen forms, and lob_needs_four has the extra ¬four conjunct."
+  },
+  {
+   "finding": "ModalAgents title and pairStep docstring say 'one level down'",
+   "action": "fixed",
+   "note": "The title now says 'under one box'; the pairStep docstring says 'at every smaller depth'."
+  },
+  {
+   "finding": "lister/BelowCheck-out.txt is empty, with no exit status",
+   "action": "fixed",
+   "note": "Replaced by below_fixed_iff_approx and below_fixed_exists in the built receipt module rewire/Becoming/LobRewireCheck.lean: scratch build exit 0, unclean [], with_axioms {}. Not written in LobFrame, where it would be an instance with no content."
+  },
+  {
+   "finding": "F8 carry-over: rewiring of run_yan through yan_of_line is owed outside the lane",
+   "action": "registered",
+   "note": "The exact edit is in REGISTER.md. Move yan_of_line into GrammarMap after «延尽不并». Make run_yan's body yan_of_line r.state rfl fun n => ⟨⟨r.act n, r.step n⟩, trivial⟩; the term is checked as run_yan_by_line. Owner: the integrator. The L-09 'Known weaknesses' bullet and the crosswalk entry cx-pal-lob-theorem (source entries/correspondences.json) are registered too, with exact edits."
+  }
+ ],
+ "build": "Core, Becoming.LobFrame (36 theorems), Becoming.LobDerivability (12) and Becoming.ModalAgents (12): unclean [] and with_axioms {} for all three (build-r3.json), 60 theorems in all. This round changed docstrings only: with comments stripped, the code is unchanged from round 2. The lister was rerun on the final bytes (exit 0, output identical). Receipt module rewire/Becoming/LobRewireCheck.lean, not for landing: 4 theorems, exit 0, with_axioms {}. Mathlib side: none in this lane. Lean runs: 5 this round (one failed on a missing open Generative, then fixed), 16 in the lane. No core run, gate or full suite was run; they are deferred.",
+ "register": "# Lane lob (row MP, 30 November 2026): register\n\n## What the lane proves\n\nFor the kernel box `Box R P x` (every `R`-successor of `x` satisfies `P`), Löb's axiom holds at `x` for every predicate exactly where `R` is transitive on the triangles from `x` and `x` ends on every branch (`«尽»`), with no classical principle (`lobAt_iff`; global form `lob_iff_frame`). Finite frames show that each clause does work and that Löb at a point is not inherited by its successors. Read through the grammar, Löb's axiom for the box over a pattern's lines is ending on every branch, and for the box over renewing-into it is ceasing (`«息»`); what ends has no infinite line of continuations, and what ceases has no infinite line of renewals. These are the two one-step corollaries that LOGIC.md L-09 lists as unstated. A modalized self-reading has at most one fixed-point value at `x` exactly where `x` ends on every branch; on any frame ranked into `Nat` it has exactly one fixed point up to pointwise `↔`, the finite iterate. Given six derivability conditions and a supplied Löb sentence, a proof of `□P → P` gives a proof of `P` (`lob_of_fixed`). Witnesses show that necessitation and four are each needed. Curry's paradox is the identity-box case, and the kernel box meets the conditions exactly on transitive frames. On the frame of finite depths, two FairBots, PrudentBot with itself, and PrudentBot with FairBot each have mutual cooperation as their only solution, and PrudentBot defects against CooperateBot from depth 2.\n\n## Modules and count\n\nThe lane has three core leaf modules in `overlay/Becoming/`. All are `Init`-only. They hold 60 theorems:\n\n| Module | Theorems | sha256 |\n|---|---|---|\n| `Becoming.LobFrame` | 36 | `34cb8a4c…711b` |\n| `Becoming.LobDerivability` | 12 | `4c49e154…a037` |\n| `Becoming.ModalAgents` | 12 | `809f284a…6518` |\n\nChecks run:\n- `build-r3.json`: `unclean: []`, `with_axioms: {}` for all three.\n- This round changed docstrings only. With comments stripped, the code is the same as in round 2. The lister was rerun on the final bytes: exit 0, output identical (`lister/lister-out-r3.txt`).\n- `rewire/Becoming/LobRewireCheck.lean` is a receipt module, not for landing: 4 theorems, exit 0, `with_axioms: {}`. It replaces the old `lister/BelowCheck` receipt, which was empty and had no exit status.\n\nThere were 5 Lean runs this round (one failed on a missing `open Generative` in the receipt module) and 16 in the lane. No core run, gate or full suite was run; they are deferred.\n\n## Owed (outside this lane)\n\n1. **Rewire `run_yan` through `yan_of_line`.** Owner: the integrator, at landing (stock modules).\n   - (a) Move `yan_of_line` unchanged from `LobFrame` into `Becoming/GrammarMap.lean`, right after `«延尽不并»` (namespace `Becoming`). Delete it from `LobFrame`. `ends_no_line` and `xi_no_line` then resolve to `Becoming.yan_of_line`; update the docstrings' and lister's name.\n   - (b) In `Becoming/ProcessRepresentation.lean` (`run_yan`, line 513), replace the body with `yan_of_line r.state rfl fun n => ⟨⟨r.act n, r.step n⟩, trivial⟩`. This exact term is checked: `run_yan_by_line` in the receipt module.\n2. **LOGIC.md L-09, the first \"Known weaknesses\" bullet.** Owner: the integrator or the dossier's owner. Replace \"Neither one-step corollary is stated in Lean (…); the converses depend on the hypotheses of Q23.\" with \"Both one-step corollaries are stated: `Becoming.LobFrame.ends_no_line` (from «延尽不并») and `Becoming.LobFrame.xi_no_line` (from «生生不息» and «生生即延»); the converses depend on the hypotheses of Q23 and are not stated.\"\n3. **Crosswalk `cx-pal-lob-theorem`.** Owner: the integrator. Edit the source, `theories/becoming/results/atlas/entries/correspondences.json`, then re-render with `tools/research/atlas.py`; never hand-edit the generated `.md`.\n   - Its Reading says \"'Löb' is not in the account\". Replace that with pointers to `LobDerivability.lob_of_fixed`, `trust_iff_proved` and `curry_of_lob`, `LobFrame.lobAt_iff`, and `ModalAgents`.\n   - The result record and the chapter home for this lane are owed at landing too.\n\n## Registered deviations (decided, not owed)\n\n- **Test (6) / FREEZE rule 1.** `lob_excludes_reflexive` does not call `«诸承在内当且仅当自反»`: the pointwise form needs only `lobAt_irrefl`.\n  - So the T-correspondence join is told, not proved.\n  - `lob_iff_frame`'s call of `«诸承闭当且仅当传递»` is a seating.\n  - The proof-term join to the 4-correspondence is `frame_derivability_iff`, which the tests did not name.\n  - If the named call is wanted anyway, append `lob_and_inside_empty` from the receipt module to `LobFrame` after `lob_excludes_reflexive`. It is checked, but it is a seating.\n- **Test (9)** is met only in stronger forms:\n  - `prudentBot_pair_cooperates` and `prudentBot_fairBot_cooperate` are iffs; the frozen forms are their `.mp`.\n  - `lob_needs_four` adds the conjunct ¬four.\n- **Tests (3) and (11)** are met by construction.\n- **`Below` at `rank := id`** is checked in the receipt module (`below_fixed_iff_approx`, `below_fixed_exists`). It is not written in `LobFrame`, where it would be an instance with no content.\n\n## Left open (no owner yet)\n\n- The converse of `ends_no_line`, from no infinite chain to `«尽»` (L-09, Q23).\n- A decision procedure for the finite-frame agents' values (they are proved by hand).\n- The PrudentBot values as instances of `modalized_fixed_iff_approx`.\n- The syntactic de Jongh–Sambin theorem in GL.\n- The arithmetic reading (Segerberg and Solovay completeness), which is cited only.\n- Curry stays a recognition: `deeper/ReflectiveIdentity.lean` imports only `Std`, so `curry_fixed_point` cannot call `curry_of_lob`.\n",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/overlay/Becoming/LobFrame.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/overlay/Becoming/LobDerivability.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/overlay/Becoming/ModalAgents.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/REGISTER.md",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/build-r3.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/rewire/Becoming/LobRewireCheck.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/rewire/Becoming/LobFrame.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/rewire/build.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/rewire/exit.txt",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/lister/lister-out-r3.txt",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/lister/lister-r3-exit.txt",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/prev-round2/"
+ ]
+}

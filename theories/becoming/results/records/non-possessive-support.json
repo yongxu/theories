@@ -1,0 +1,295 @@
+{
+  "schema_version": 2,
+  "id": "non-possessive-support",
+  "title": {
+    "en": "Non-possessive support (L1-L3)"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F07",
+  "reviewed_at_utc": "2026-11-29T19:17:16+00:00",
+  "statement": {
+    "en": "In L1 (zero axioms), duty-cycle care cones avoid burnout, enabling care splits from possessive capture on exit, plurality beats assimilation, and a symmetric gate absorbs bounded vulnerability. An arithmetic capacity threshold and reused free-energy (L2) and Pauli (L3) facts stand beside them."
+  },
+  "laws": [
+    {
+      "en": "Two-sided care cone (L1): over-giving past surplus burns out giver and dependent (martyrdom_overgiving_crashes_giver_and_dependent); rest-interleaved duty cycles sustain both when P * dB <= give <= P * sA (duty_cycle_care_cone_viable_and_rescues), while solo shortfall sA < dB requires an m-carer coalition (solo_carer_deficit_impossibility_and_coalition_rescue).",
+      "declarations": [
+        "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
+        "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
+        "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue"
+      ]
+    },
+    {
+      "en": "Possessive capture vs. enabling autonomy (L1): dependence and K-step enabling share, by construction, one coupled reserve orbit yet split on unilateral exit, so the first is Possessive (kept while coupled, below its floor after some exit), the second NonPossessive, and no certificate that respects coupled-reserve agreement is sound and complete for Possessive (possessive_vs_enabling_coupled_reserve_fiber_split); boundary hiding protects hidden interiors inside Viability.Kernel (openInterface_preserves_internal_autonomy).",
+      "declarations": [
+        "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
+        "GenerativeViability.openInterface_preserves_internal_autonomy"
+      ]
+    },
+    {
+      "en": "Non-definition and plural coexistence (L1): imposing a coarser code erases merged distinctions and assimilating partitions raises burden without fiber gain, whereas complementary ontologies drop headroom to zero and floor-only gating keeps all 5456 safe triples (assimilation_collapses_while_plurality_survives); agents with opposite mixed orders still coexist viably (plural_mixed_preferences_coexist_viably).",
+      "declarations": [
+        "GenerativeViability.assimilation_collapses_while_plurality_survives",
+        "GenerativeViability.plural_mixed_preferences_coexist_viably"
+      ]
+    },
+    {
+      "en": "Non-indispensability and self-effacing handoff (L1): losing a sole indispensable carer crashes the dependent and positive own-control value makes retention outrank revision, whereas succession keeps viability forever and zero control attachment leaves stepping back undefeated (indispensability_trap_vs_self_effacing_handoff).",
+      "declarations": [
+        "GenerativeViability.indispensability_trap_vs_self_effacing_handoff"
+      ]
+    },
+    {
+      "en": "Symmetric vulnerability gate (L1): strictNonDrainGate rejects temporary vulnerability (strictNonDrainGate_excludes_vulnerable_member) and unguarded predation drains the pool (unguarded_field_predator_drain_wall), whereas careFieldGate admits bounded vulnerability while blocking healthy extraction from any rank (symmetric_careFieldGate_admits_vulnerability_and_blocks_predation).",
+      "declarations": [
+        "GenerativeViability.strictNonDrainGate_excludes_vulnerable_member",
+        "GenerativeViability.unguarded_field_predator_drain_wall",
+        "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation"
+      ]
+    },
+    {
+      "en": "Universal metaethical firewall (L1): inhabiting all structural statements of non-possessive support admits bounded rivals and entails neither Unrestricted concern, nor NonWindowMyopic weights, nor BothSupported preference, nor either stochastic risk attitude (careKeepsFloorsOnlyEnablingSurvivesExit_witness, nonPossessiveSupport_evaluative_firewall).",
+      "declarations": [
+        "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness",
+        "GenerativeViability.nonPossessiveSupport_evaluative_firewall"
+      ]
+    },
+    {
+      "en": "L2/L3 facts beside the L1 laws: a real-number identity and threshold with no hypothesis and no formal link to careFieldGate, the three-class mean increment >= 0 iff pVuln <= sAct / (sAct + dVuln) at pPred = 0 (three_class_mean_increment_identity_and_threshold); the ContinuousFEPBridge 1/8 coarse-defect wall, free-energy cone and two-world wall (refined_macro_kernel_certifies_viability, variational_burden_freeEnergy_and_cone_iff, two_world_exteroceptive_wall, recorded in generative-viability-core); the Pauli probe burden increase and commuting widening (incompatible_probe_raises_l3_burden, operational_widening_qubit_witness, recorded in generative-viability-core), gathered in nonPossessiveSupport_cross_layer_witnesses.",
+      "declarations": [
+        "GenerativeViability.three_class_mean_increment_identity_and_threshold",
+        "GenerativeViability.nonPossessiveSupport_cross_layer_witnesses"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "GenerativeViability.NonPossessiveSupport imports Init, Becoming, and GenerativeViability.Core only, with strictly zero axioms across all 33 theorems and 66 declarations; GenerativeViability.NonPossessiveSupportWitnesses imports Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa under Lean v4.30.0-rc2 with standard axioms [Classical.choice, Quot.sound, propext]."
+    },
+    {
+      "en": "Discrete steps, natural-number reserves, draws, and periods in L1, real-valued population shares and finite-support distributions in L2, and finite-dimensional Type I matrix subalgebras in L3."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "scope",
+      "en": "Does not model affective phenomenology, emotional attachment, moral motivation, or biological kinship, and does not claim structural non-possessive coupling exhausts lived human love."
+    },
+    {
+      "kind": "non-implication",
+      "en": "Inhabiting every structural non-possessive-support statement never entails Unrestricted concern, non-myopic weights, veto-free preference, or any risk attitude.",
+      "witness": "GenerativeViability.nonPossessiveSupport_evaluative_firewall"
+    },
+    {
+      "kind": "scope",
+      "en": "Does not lift an L1 non-possessive-support statement to L2 or L3: the L2 capacity threshold is real arithmetic with no formal link to careFieldGate, and the free-energy and Pauli statements are existing facts restated beside the L1 results (their former names said \"love field\")."
+    },
+    {
+      "kind": "correspondence",
+      "en": "non-possessive-support-lab is a seeded, reproducible simulation of the NonPossessiveSupport cases, landed with the proofs, with no freeze file, a fixed verdict column and thresholds that landed with the results; it is not a falsifier or held-out test, its rates are sampled frequencies the Lean files do not state, and its walls are regimes built for boundaries of the Lean cases."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "detail": {
+        "en": "martyrdom_overgiving_crashes_giver_and_dependent, possessive_vs_enabling_coupled_reserve_fiber_split, strictNonDrainGate_excludes_vulnerable_member, and unguarded_field_predator_drain_wall witness burnout collapse, hidden captive dependence, rigid gate exclusion, and ungated predation."
+      }
+    },
+    {
+      "path": "experiments/non-possessive-support-lab/RESULTS.md",
+      "detail": {
+        "en": "LF5 correlated crisis p_vuln = 0.50 > 1/3 (0.000 unbounded), LF6 stealth vulnerability-flag spoofing (0.000), LF2 premature exit t < K (0.000), and LF3 excess coordination overhead (0.000) are regimes built for boundaries of the Lean cases; the lab is a seeded simulation with no freeze file, not an empirical test."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 via check_generative_viability.py --with-tampers (33 theorems / 66 declarations in NonPossessiveSupport with 0 axioms, 2 theorems in NonPossessiveSupportWitnesses; the package's 51 tamper and hygiene tests PASS under -B -O, 7 of them on NonPossessiveSupport and its bridges; receipt generative-viability-verification.json 20261129T172017.219689Z) and simulated in experiments/non-possessive-support-lab/ (8/8 unit tests PASS under -B -O across 240 seeds 8001..8240; a seeded simulation of the Lean cases with no freeze file, not a held-out test)."
+  },
+  "next_delta": {
+    "en": "Human read by Ren; pair careFieldGate with reserve-residual cadence verification to close the stealth vulnerability-spoofing wall, and test adaptive reserve buffering across correlated crisis shocks."
+  },
+  "correspondence": {
+    "en": "Formalizes non-possessive support between reserves (read with the text 《我想象中的爱场》 that Ren shared and Laozi 51: generating without possessing, acting without presiding, nurturing without dominating) across coupled adaptive viability, quotient fiber indistinguishability, open-interface boundary hiding, shared-code plurality, revocable self-effacing succession, and symmetric vulnerability-absorbing collective gates at L1, read beside a continuous capacity threshold and non-commutative quantum measurement disturbance, while keeping love openly across not_entails."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+  "aliases": [
+    "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
+    "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
+    "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue",
+    "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
+    "GenerativeViability.openInterface_preserves_internal_autonomy",
+    "GenerativeViability.assimilation_collapses_while_plurality_survives",
+    "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
+    "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
+    "GenerativeViability.nonPossessiveSupport_evaluative_firewall",
+    "GenerativeViability.three_class_mean_increment_identity_and_threshold",
+    "GenerativeViability.nonPossessiveSupport_cross_layer_witnesses"
+  ],
+  "dependencies": [
+    {
+      "id": "generative-viability-core",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses GenerativeViability.Core (SharedPoolProcess, sharedPool_uncond_breaches, redundant_witness_worsens_burden, complementary_xor_strict_gain_witness, postProposalHeadroomGate, strictNonDrainGate), ContinuousFEPBridge, and DynamicSubalgebraBoundary."
+      }
+    },
+    {
+      "id": "open-interface-composition-and-replacement",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses Becoming.OpenComposition (hideContract, hideContract_keeps_hidden, OpenComponent.process) in openInterface_preserves_internal_autonomy."
+      }
+    },
+    {
+      "id": "a-code-formed-between-formations",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses Becoming.SharedCodes (impose, impose_loses_iff, source_loses_nothing) in assimilation_collapses_while_plurality_survives."
+      }
+    },
+    {
+      "id": "when-no-route-stands-above-a-revision",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses Becoming.RevisionRoutes (Prospects, above_of_value_exceeds, maximal_of_no_value) in indispensability_trap_vs_self_effacing_handoff."
+      }
+    },
+    {
+      "id": "evaluative-independence-universal",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses Becoming.EvaluativeIndependence (ScopeContinuationModel, unbacked_support_below_narrow, feedback_support_exceeds_narrow, nonWindowMyopic_not_entails, bothSupported_preference_not_entails, risk_attitude_not_entails_both) in symmetric_careFieldGate_admits_vulnerability_and_blocks_predation and nonPossessiveSupport_evaluative_firewall."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "generative-viability-core",
+      "detail": {
+        "en": "Upgrades strictNonDrainGate to the symmetric vulnerability-tolerant careFieldGate and extends Tier B #21 GenerativeViability to non-possessive dyadic and collective care dynamics."
+      }
+    },
+    {
+      "id": "alignment-direction-under-widening",
+      "detail": {
+        "en": "Maps non-possessive love structurally beside the conditional widening direction while preserving evaluative independence across not_entails."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "role": "proof",
+      "declarations": [
+        "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
+        "GenerativeViability.duty_cycle_care_cone_viable_and_rescues",
+        "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue",
+        "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
+        "GenerativeViability.openInterface_preserves_internal_autonomy",
+        "GenerativeViability.assimilation_collapses_while_plurality_survives",
+        "GenerativeViability.plural_mixed_preferences_coexist_viably",
+        "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
+        "GenerativeViability.strictNonDrainGate_excludes_vulnerable_member",
+        "GenerativeViability.unguarded_field_predator_drain_wall",
+        "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
+        "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness",
+        "GenerativeViability.nonPossessiveSupport_evaluative_firewall"
+      ],
+      "sha256": "2e10486595a83d85caec787309aebf838b84dfcfd3ab54d411ab9befe10f8494"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean",
+      "role": "proof",
+      "declarations": [
+        "GenerativeViability.three_class_mean_increment_identity_and_threshold",
+        "GenerativeViability.nonPossessiveSupport_cross_layer_witnesses"
+      ],
+      "sha256": "18255ed0f78529e07ae3b69ebe4486e38c6a45ac109dd79b04077dfce36c40f6"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/check_generative_viability.py",
+      "role": "integration",
+      "sha256": "012fa5583b6fcba98ee0e1130edd9f4dbc4b718b9047968a55fc5202cfd42b2f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py",
+      "role": "provenance",
+      "sha256": "6ae3408e495f7560cd465234436a543b5aba72d0eaba53738690241c24e24e72"
+    },
+    {
+      "path": "experiments/non-possessive-support-lab/run_non_possessive_support_lab.py",
+      "role": "integration",
+      "sha256": "b8645a123611e9d54b795f75d43398ee3c821170a582f9197191ab2f4f547015"
+    },
+    {
+      "path": "experiments/non-possessive-support-lab/test_non_possessive_support_lab.py",
+      "role": "provenance",
+      "sha256": "52a0f3e91673e25a8cf31a6329411fe9538fd167c71bb5d18e90aee876274198"
+    },
+    {
+      "path": "experiments/non-possessive-support-lab/RESULTS.md",
+      "role": "review",
+      "sha256": "0ad922804253035eefe67c1211abad870183f6d6151dbca73230ac1f30c36cf5"
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-28-love-frontier-and-non-possessive-coupling.md",
+      "role": "provenance",
+      "sha256": "bc6dcc75e9f77fd157c0168cdeeea0330476d17b56da9cac2305619b4528b7ad"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
+      "role": "receipt",
+      "sha256": "877c14b143b938de9b70ebb4b294ce543c3ab19b571ffd3e62b7b46ef94d0710",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupport.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
+      "sha256_pointer": "/source_sha256/GenerativeViability.NonPossessiveSupport",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
+      "sha256_pointer": "/source_sha256/GenerativeViability.NonPossessiveSupportWitnesses",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "28 November 2026 (Love Field Frontier): added L1 zero-axiom GenerativeViability.LoveField (33 theorems / 66 declarations) and L2/L3 GenerativeViability.LoveFieldBridges (4 theorems) with 30/30 semantic tamper and hygiene tests (receipt generative-viability-checks/20261127T223853.126661Z) plus failure-first empirical lab experiments/love-field-lab/ (240 seeds 8001..8240, 8/8 -O tests). AI-written."
+    },
+    {
+      "en": "29 November 2026. The statement changed to carry the headline at L1, where the love-field laws are proved. The L2/L3 item is restated as facts placed beside the L1 laws: a real-number threshold with no formal link to careFieldGate, and reused ContinuousFEPBridge and DynamicSubalgebraBoundary facts. One does_not_show item added: no L1 love-field law is lifted to L2 or L3. The correspondence reads the L2/L3 facts beside the L1 grammar. Declarations, source hashes and proof bindings are unchanged."
+    },
+    {
+      "en": "29 November 2026. The love-field-lab is now described as what it is: a seeded, reproducible simulation of the Lean cases (its rates are sampled, and the Lean states none), landed with the proofs, with no freeze file and a fixed verdict column, so not a falsifier or a held-out test; the does_not_show item, the validation scope and the lab counterexample were corrected, and the lab page's first lines and its runner's template say the same. Declarations, Lean source hashes and proof bindings are unchanged."
+    },
+    {
+      "en": "29 November 2026. Declaration lists changed. In LoveFieldBridges, l2_stochastic_care_field_capacity_iff is renamed three_class_mean_increment_identity_and_threshold, statement and proof unchanged: it is a real-number identity and threshold with no hypothesis. l2_assimilation_coarse_defect_vs_plural_refinement and l3_intrusive_definition_disturbs_other_vs_commuting_care are removed from the Lean, the L2/L3 law and the LoveFieldBridges reference: the first was a conjunction of ContinuousFEPBridge theorems and careKeepsFloorsOnlyEnablingSurvivesExit_witness whose third conjunct compared refinedMicroKernel with itself, the second restated conjuncts 1-2 of CognitiveBridges.l3_introspection_disturbance_vs_commuting_widening; neither had a Lean caller. The L2/L3 law now cites the theorems those two gathered (refined_macro_kernel_certifies_viability, variational_burden_freeEnergy_and_cone_iff, two_world_exteroceptive_wall, incompatible_probe_raises_l3_burden, operational_widening_qubit_witness), recorded in generative-viability-core."
+    },
+    {
+      "en": "30 November 2026 (train TR-30N, row NP): the declarations renamed by row NP at what they state, statements and proofs unchanged, are named here by their new names: `genuineLoveFieldLaw_inhabited` → `careKeepsFloorsOnlyEnablingSurvivesExit_witness`. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row NP, at Ren's word that the name was a little random and should be the best for the whole; sources/15-codex-theory-conversations/2026-11-30-the-best-name-for-the-love-field-module.md): the title is now \"Non-possessive support\". The modules move to GenerativeViability.NonPossessiveSupport and GenerativeViability.NonPossessiveSupportWitnesses, the lab to experiments/non-possessive-support-lab, and LoveFieldWitnessParams, witnessLoveFieldParams, loveField_evaluative_firewall and love_field_cross_layer_periodic_table to NonPossessiveSupportWitnessParams, witnessNonPossessiveSupportParams, nonPossessiveSupport_evaluative_firewall and nonPossessiveSupport_cross_layer_witnesses. One statement changed: possessive_vs_enabling_coupled_reserve_fiber_split now defines Possessive (kept at the floor at every tick while coupled, below it after some exit) and NonPossessive, proves the two modes are one of each, and states its certificate clause for Possessive in place of PostExitAutonomous. AI-written."
+    }
+  ],
+  "former_ids": [
+    "non-possessive-generative-coupling-and-love-field"
+  ]
+}

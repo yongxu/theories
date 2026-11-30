@@ -1,0 +1,103 @@
+{"name": "Becoming.Equilibria.BetterResponse.localSearch", "uses": []}
+{"name": "Becoming.Equilibria.Coordination.sim_orbit", "uses": []}
+{"name": "Becoming.Equilibria.Coordination.simultaneous_cycles", "uses": ["Becoming.Equilibria.Coordination.sim_orbit", "Becoming.Law.returns_iff"]}
+{"name": "Becoming.Equilibria.ExactPotential.genOrdinal", "uses": ["Becoming.Naturals.lt_of_add_lt_add_left"]}
+{"name": "Becoming.Equilibria.HawkDove.mixed_only", "uses": ["Becoming.Equilibria.best_against", "Becoming.Equilibria.mutualBest_of_indifferent"]}
+{"name": "Becoming.Equilibria.MatchingPennies.all_mem", "uses": []}
+{"name": "Becoming.Equilibria.MatchingPennies.chase_improves", "uses": []}
+{"name": "Becoming.Equilibria.MatchingPennies.chase_moves", "uses": []}
+{"name": "Becoming.Equilibria.MatchingPennies.cycle", "uses": ["Becoming.Equilibria.MatchingPennies.chase_improves"]}
+{"name": "Becoming.Equilibria.MatchingPennies.half_mix", "uses": ["Becoming.Equilibria.mixed_nash_of_indifferent", "Becoming.Naturals.two_mul"]}
+{"name": "Becoming.Equilibria.MatchingPennies.indifferent", "uses": ["Becoming.add_mul_split"]}
+{"name": "Becoming.Equilibria.MatchingPennies.never_rests", "uses": ["Becoming.Equilibria.MatchingPennies.chase_improves", "Becoming.Equilibria.MatchingPennies.chase_moves", "Becoming.Law.returns_iff"]}
+{"name": "Becoming.Equilibria.MatchingPennies.no_equilibrium", "uses": ["Becoming.Equilibria.MatchingPennies.chase_improves", "Becoming.Equilibria.two_equilibrium_iff_pureNash"]}
+{"name": "Becoming.Equilibria.MatchingPennies.no_potential", "uses": ["Becoming.Equilibria.MatchingPennies.all_mem", "Becoming.Equilibria.MatchingPennies.chase_moves", "Becoming.Equilibria.MatchingPennies.never_rests", "Becoming.Equilibria.no_potential_of_recurring"]}
+{"name": "Becoming.Equilibria.MatchingPennies.only_mixed", "uses": ["Becoming.Equilibria.MatchingPennies.no_equilibrium", "Becoming.Equilibria.two_by_two_equilibrium"]}
+{"name": "Becoming.Equilibria.RPS.no_pure", "uses": []}
+{"name": "Becoming.Equilibria.RPS.uniform_mix", "uses": ["Becoming.add_mul_split"]}
+{"name": "Becoming.Equilibria.Restraint.both_of", "uses": []}
+{"name": "Becoming.Equilibria.Restraint.both_take", "uses": ["Becoming.Equilibria.symm_equilibrium_iff_mutualBest", "Becoming.Weighting.Restraint.wide_best_iff"]}
+{"name": "Becoming.Equilibria.Restraint.course_takes", "uses": ["Becoming.Equilibria.ExactPotential.genOrdinal", "Becoming.Equilibria.Restraint.both_of", "Becoming.Equilibria.Restraint.takers_exact", "Becoming.Equilibria.Restraint.takers_le", "Becoming.Equilibria.comes_to_equilibrium_within_slack", "Becoming.Equilibria.potential_marks", "Becoming.Equilibria.symm_equilibrium_iff_mutualBest", "Becoming.Weighting.Restraint.wide_best_iff", "Becoming.le_dest"]}
+{"name": "Becoming.Equilibria.Restraint.every_exact_is_takers", "uses": ["Becoming.Naturals.add_left_cancel"]}
+{"name": "Becoming.Equilibria.Restraint.improves_adds_taker", "uses": []}
+{"name": "Becoming.Equilibria.Restraint.one_mover", "uses": []}
+{"name": "Becoming.Equilibria.Restraint.ordinal_not_takers", "uses": []}
+{"name": "Becoming.Equilibria.Restraint.slack_attained", "uses": ["Becoming.Equilibria.Restraint.one_mover"]}
+{"name": "Becoming.Equilibria.Restraint.take_rule", "uses": ["Becoming.Equilibria.Restraint.both_take"]}
+{"name": "Becoming.Equilibria.Restraint.takers_exact", "uses": []}
+{"name": "Becoming.Equilibria.Restraint.takers_le", "uses": ["Becoming.cond_le_one"]}
+{"name": "Becoming.Equilibria.StagHunt.every_exact_is_huntPot", "uses": ["Becoming.Naturals.add_left_cancel"]}
+{"name": "Becoming.Equilibria.StagHunt.every_exact_tops_hare", "uses": ["Becoming.Equilibria.StagHunt.every_exact_is_huntPot"]}
+{"name": "Becoming.Equilibria.StagHunt.hare_ranked_lower", "uses": []}
+{"name": "Becoming.Equilibria.StagHunt.huntPot_exact", "uses": []}
+{"name": "Becoming.Equilibria.StagHunt.ordinal_ranks_stag", "uses": []}
+{"name": "Becoming.Equilibria.StagHunt.rule_decides", "uses": ["Becoming.Equilibria.StagHunt.two_equilibria"]}
+{"name": "Becoming.Equilibria.StagHunt.two_equilibria", "uses": ["Becoming.Equilibria.best_against", "Becoming.Equilibria.symm_equilibrium_iff_mutualBest"]}
+{"name": "Becoming.Equilibria.above_start", "uses": []}
+{"name": "Becoming.Equilibria.acyclic_comes_to_equilibrium", "uses": ["Becoming.Equilibria.acyclic_no_loop", "Becoming.Equilibria.rests_iff_equilibrium", "Becoming.LastChange.changes_lt", "Becoming.LastChange.still_of_fixed_at", "Becoming.LastChange.still_stays", "Becoming.Naturals.lt_irrefl", "Becoming.le_dest"]}
+{"name": "Becoming.Equilibria.acyclic_existence_iff_weakly", "uses": ["Becoming.Equilibria.acyclic_of_order", "Becoming.Equilibria.exists_equilibrium_of_acyclic", "Becoming.Opposed.irreflexive", "Becoming.Opposed.transitive"]}
+{"name": "Becoming.Equilibria.acyclic_no_loop", "uses": ["Becoming.Equilibria.rest_in_loop", "Becoming.le_dest"]}
+{"name": "Becoming.Equilibria.acyclic_of_order", "uses": ["Becoming.Equilibria.above_start", "Becoming.Naturals.lt_irrefl"]}
+{"name": "Becoming.Equilibria.best_against", "uses": []}
+{"name": "Becoming.Equilibria.best_choice_iff_lpo", "uses": ["Becoming.Equilibria.bit_potential", "Becoming.Equilibria.equilibrium_of_lpo", "Becoming.cond_le_one"]}
+{"name": "Becoming.Equilibria.bit_potential", "uses": []}
+{"name": "Becoming.Equilibria.bounded_existence_iff_lpo", "uses": ["Becoming.Equilibria.best_choice_iff_lpo", "Becoming.Equilibria.bit_potential", "Becoming.Equilibria.equilibrium_of_lpo", "Becoming.cond_le_one"]}
+{"name": "Becoming.Equilibria.comes_to_equilibrium", "uses": ["Becoming.Equilibria.BetterResponse.localSearch", "Becoming.Equilibria.rests_iff_equilibrium", "Becoming.Training.LocalSearch.improving", "Becoming.Training.comes_to_rest"]}
+{"name": "Becoming.Equilibria.comes_to_equilibrium_within_slack", "uses": ["Becoming.Equilibria.rests_iff_equilibrium", "Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_within_slack", "Becoming.LastChange.still_of_fixed_at", "Becoming.LastChange.still_stays", "Becoming.Naturals.ne_of_lt"]}
+{"name": "Becoming.Equilibria.cycles_of_exact", "uses": ["Becoming.Equilibria.exact_pair", "Becoming.Equilibria.loop_zero"]}
+{"name": "Becoming.Equilibria.equilibrium_iff_frontier", "uses": []}
+{"name": "Becoming.Equilibria.equilibrium_of_lpo", "uses": ["Becoming.CoreHelpers.sub_lt_sub_of_lt", "Becoming.Equilibria.equilibrium_of_max", "Becoming.le_of_sub_eq_zero"]}
+{"name": "Becoming.Equilibria.equilibrium_of_max", "uses": []}
+{"name": "Becoming.Equilibria.equilibrium_of_no_path", "uses": ["Becoming.Equilibria.prepend", "Becoming.Equilibria.settle_on_list"]}
+{"name": "Becoming.Equilibria.exact_of_flat", "uses": ["Becoming.CircleAggregation.flat_iff_potential", "Becoming.Equilibria.le_sumThrough", "Becoming.Equilibria.line_differences", "Becoming.Equilibria.shift_exact"]}
+{"name": "Becoming.Equilibria.exact_pair", "uses": []}
+{"name": "Becoming.Equilibria.exact_potential_iff_cycles", "uses": ["Becoming.Equilibria.cycles_of_exact", "Becoming.Equilibria.exact_of_flat", "Becoming.Equilibria.flat_of_cycles"]}
+{"name": "Becoming.Equilibria.exact_potential_iff_flat", "uses": ["Becoming.Equilibria.cycles_of_exact", "Becoming.Equilibria.exact_of_flat", "Becoming.Equilibria.flat_of_cycles"]}
+{"name": "Becoming.Equilibria.exists_equilibrium_of_acyclic", "uses": ["Becoming.Equilibria.equilibrium_of_no_path", "Becoming.Equilibria.no_long_path"]}
+{"name": "Becoming.Equilibria.exists_equilibrium_of_listed", "uses": ["Becoming.Equilibria.equilibrium_of_max", "Becoming.Naturals.lt_irrefl", "Becoming.Requirement.frontier_exists"]}
+{"name": "Becoming.Equilibria.exists_of_le_foldNatMax", "uses": ["Becoming.Equilibria.le_natMax_cases", "Becoming.Naturals.lt_irrefl"]}
+{"name": "Becoming.Equilibria.flat_of_cycles", "uses": ["Becoming.CircleAggregation.plus_comm", "Becoming.CircleAggregation.same_of_loop", "Becoming.Integers.Same.of_eq", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.Equilibria.from_origin", "uses": ["Becoming.Equilibria.pair_step", "Becoming.Equilibria.pair_zero", "Becoming.Integers.Same.add", "Becoming.Integers.Same.refl", "Becoming.Integers.Same.symm", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.Equilibria.improvements_le", "uses": ["Becoming.Kernel.Enriched.BoundedRankChain.strict_ascent_lower_bound", "Becoming.Settling.extend_gt", "Becoming.Settling.extend_le"]}
+{"name": "Becoming.Equilibria.indifference_arith", "uses": []}
+{"name": "Becoming.Equilibria.jump_step", "uses": []}
+{"name": "Becoming.Equilibria.le_longest", "uses": ["Becoming.CoreHelpers.le_foldNatMax_of_mem"]}
+{"name": "Becoming.Equilibria.le_natMax_cases", "uses": []}
+{"name": "Becoming.Equilibria.le_sumThrough", "uses": []}
+{"name": "Becoming.Equilibria.line_differences", "uses": ["Becoming.Equilibria.from_origin", "Becoming.Equilibria.pair_step", "Becoming.Integers.Same.add", "Becoming.Integers.Same.refl", "Becoming.Integers.Same.symm", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.Equilibria.localSearch_iff_betterResponse", "uses": ["Becoming.Training.LocalSearch.betterResponse"]}
+{"name": "Becoming.Equilibria.longest_lt", "uses": ["Becoming.Equilibria.no_long_path", "Becoming.Equilibria.path_of_le_longest"]}
+{"name": "Becoming.Equilibria.loop_zero", "uses": ["Becoming.CircleAggregation.plus_assoc", "Becoming.CircleAggregation.same_cancel_left", "Becoming.Integers.Same.add", "Becoming.Integers.Same.of_eq", "Becoming.Integers.Same.refl", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.Equilibria.marks_of_rising_steps", "uses": []}
+{"name": "Becoming.Equilibria.mixPays_of_indifferent", "uses": ["Becoming.add_mul_split"]}
+{"name": "Becoming.Equilibria.mixPays_transpose", "uses": ["Becoming.Equilibria.transpose_arith"]}
+{"name": "Becoming.Equilibria.mixed_nash_of_indifferent", "uses": ["Becoming.Equilibria.mixPays_of_indifferent", "Becoming.Equilibria.mixPays_transpose", "Becoming.beq_self"]}
+{"name": "Becoming.Equilibria.mutualBest_of_indifferent", "uses": ["Becoming.Equilibria.mixed_nash_of_indifferent"]}
+{"name": "Becoming.Equilibria.no_long_path", "uses": ["Becoming.gap_of_lt", "Becoming.revisits_within"]}
+{"name": "Becoming.Equilibria.no_potential_of_cycle", "uses": ["Becoming.Equilibria.acyclic_of_order", "Becoming.Naturals.lt_irrefl"]}
+{"name": "Becoming.Equilibria.no_potential_of_recurring", "uses": ["Becoming.Equilibria.potential_marks", "Becoming.not_marks"]}
+{"name": "Becoming.Equilibria.pair_step", "uses": ["Becoming.CircleAggregation.plus_assoc", "Becoming.Integers.Same.add", "Becoming.Integers.Same.of_eq", "Becoming.Integers.Same.refl", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.Equilibria.pair_zero", "uses": []}
+{"name": "Becoming.Equilibria.parity_telescope", "uses": ["Becoming.Gluing.Cycle.lt_of_mem_down", "Becoming.Gluing.Cycle.telescope", "Becoming.Gluing.Cycle.value_pair", "Becoming.oddOver_and", "Becoming.oddOver_congr", "Becoming.oddOver_swap"]}
+{"name": "Becoming.Equilibria.path_of_le_longest", "uses": ["Becoming.Equilibria.exists_of_le_foldNatMax", "Becoming.Equilibria.prepend"]}
+{"name": "Becoming.Equilibria.potential_iff_acyclic", "uses": ["Becoming.Equilibria.no_potential_of_cycle", "Becoming.Equilibria.potential_of_acyclic"]}
+{"name": "Becoming.Equilibria.potential_marks", "uses": ["Becoming.Equilibria.marks_of_rising_steps"]}
+{"name": "Becoming.Equilibria.potential_of_acyclic", "uses": ["Becoming.CoreHelpers.sub_lt_sub_of_lt", "Becoming.Equilibria.le_longest", "Becoming.Equilibria.longest_lt", "Becoming.Equilibria.path_of_le_longest", "Becoming.Equilibria.prepend"]}
+{"name": "Becoming.Equilibria.potential_still_within", "uses": ["Becoming.Equilibria.potential_marks", "Becoming.LastChange.still_within", "Becoming.Naturals.sub_add_cancel"]}
+{"name": "Becoming.Equilibria.prepend", "uses": []}
+{"name": "Becoming.Equilibria.pure_nash_of", "uses": ["Becoming.Equilibria.best_against"]}
+{"name": "Becoming.Equilibria.rest_in_loop", "uses": ["Becoming.LastChange.still_of_fixed_at", "Becoming.LastChange.still_stays", "Becoming.Law.orbit_add"]}
+{"name": "Becoming.Equilibria.rule_iff_lpo", "uses": ["Becoming.Equilibria.best_choice_iff_lpo", "Becoming.Equilibria.bit_potential", "Becoming.Equilibria.comes_to_equilibrium", "Becoming.Equilibria.jump_step", "Becoming.cond_le_one"]}
+{"name": "Becoming.Equilibria.settle_on_list", "uses": ["Becoming.mem_cons_cases"]}
+{"name": "Becoming.Equilibria.shift_exact", "uses": ["Becoming.Integers.nat_rearrange", "Becoming.Naturals.sub_add_cancel", "Becoming.add_right_cancel", "Becoming.add_sub_of_le"]}
+{"name": "Becoming.Equilibria.sperner_one", "uses": ["Becoming.Equilibria.parity_telescope"]}
+{"name": "Becoming.Equilibria.symm_equilibrium_iff_mutualBest", "uses": ["Becoming.EndogenousOrder.sym_pureNash_iff_mutualBest", "Becoming.Equilibria.two_equilibrium_iff_pureNash"]}
+{"name": "Becoming.Equilibria.symmetric_two_act_equilibrium", "uses": ["Becoming.Equilibria.best_against", "Becoming.Equilibria.indifference_arith", "Becoming.Equilibria.mutualBest_of_indifferent", "Becoming.gap_of_lt"]}
+{"name": "Becoming.Equilibria.symmetric_two_act_pure", "uses": ["Becoming.Equilibria.best_against"]}
+{"name": "Becoming.Equilibria.transpose_arith", "uses": ["Becoming.CoreHelpers.mul_add_nat", "Becoming.Naturals.add_congr", "Becoming.Naturals.add_regroup", "Becoming.mul_turn"]}
+{"name": "Becoming.Equilibria.twoDev_menus", "uses": []}
+{"name": "Becoming.Equilibria.twoDev_orbit_on_menu", "uses": ["Becoming.Equilibria.twoDev_menus"]}
+{"name": "Becoming.Equilibria.two_by_two_equilibrium", "uses": ["Becoming.Equilibria.indifference_arith", "Becoming.Equilibria.mixed_nash_of_indifferent", "Becoming.Equilibria.pure_nash_of", "Becoming.gap_of_lt"]}
+{"name": "Becoming.Equilibria.two_comes_to_pureNash", "uses": ["Becoming.Equilibria.comes_to_equilibrium_within_slack", "Becoming.Equilibria.marks_of_rising_steps", "Becoming.Equilibria.twoDev_orbit_on_menu", "Becoming.Equilibria.two_equilibrium_iff_pureNash"]}
+{"name": "Becoming.Equilibria.two_equilibrium_iff_pureNash", "uses": []}
+{"name": "Becoming.Equilibria.unbounded_no_equilibrium", "uses": []}

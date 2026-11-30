@@ -1,0 +1,124 @@
+{
+ "lane": "simpson",
+ "read": "Frozen brief: BRIEF.md (all), FREEZE.md, LANES.md (simpson line), lanes/simpson/SCOUT.json, lanes/simpson/CRITIC.json. Lane output: overlay/Becoming/PooledShares.lean and overlay/Becoming/PooledSelection.lean (every declaration and docstring), build-PooledShares.json, build-PooledSelection.json, uses/PrintUses.lean, uses/uses.txt, plus file times. Stock opened under L/becoming/Becoming: ConditionalWeights.lean (restrict, mass_restrict, whole_restrict, mass_split, mass_restrict_le, Share, Share.le, Share.Same, Share.le_trans, Share.zero_whole, share, share_within, share_zero_whole, restrict_independent, mass_first, Witness.le_not_transitive, Witness.positive_part_zero_whole). SelectionTerm.lean (lt_iff_of_balance, weighted, concord, discord, covariation, exceeds_iff). SelectionLevels.lean (header, whole, whole_total, whole_weighted, whole_length, context, concordWithinBy, discordWithinBy, concordMeans, discordMeans, levels_sized, pairs_context, within_by_one, among_by_one, rises_iff, rises_iff_sized, means_none_of_alike, rises_iff_within_of_alike, among_for_of_rises, within_for_of_rises, Member, holds, groups, equal, AmongWins, WithinWins, the start of ByMeans). Weightings.lean (weighed, Positive, MixedOn, mixed_either_way, widens_iff_every_positive). ClosedCapture.lean 550-650 (Drawn.pool, cross, pool_mono, pool_reads_iff, pool_favours). RuleCapture.lean (CarrierCounts, order, favours). stmts.jsonl (22,957 rows) was searched for among_for, mediant, pool, collaps, `a p + b p = 1`, concordWithinBy, discordMeans, every_positive, Same.trans and share-order shapes. No sized any-amount among_for_of_rises, no share pooling or mediant law, and no Share.Same transitivity were found in what was read. I built nothing and ran no Lean.",
+ "findings": [
+  {
+   "id": "F1",
+   "theorem": "Becoming.PooledSelection.reversal_forces_among_means",
+   "kind": "stops-short",
+   "severity": "medium",
+   "detail": "The proof's core step needs no binary amount and no rate form. From `within : concordWithinBy gs c w a ≤ discordWithinBy gs c w a` and the whole rising, `rises_iff_sized` gives `discordMeans < concordMeans` for any amount. `binary`, `each` and `pooled` serve only to produce `within` and `rises`, through not_for_iff_not_above and selects_for_iff_above. That general step, the sized counterpart of SelectionLevels.among_for_of_rises, is not in the stock (searched by shape in stmts.jsonl) and is proved here only inline. So the docstring has to say the theorem 'is not a case of [among_for_of_rises] by proof term'. That join is in reach. Within_by_one and among_by_one, with pairs_context, which says concordMeans at factor one is m·m times concordAmong for equal sizes m, would make among_for_of_rises a case of the sized law. The binary rate theorem would then be the sized law composed with the bridge.",
+   "end_form": "theorem among_for_of_rises_sized (gs) (w a) (c) {n} (common : ∀ g ∈ gs, g.length * c g = n) (pos : 0 < n) (against : concordWithinBy gs c w a ≤ discordWithinBy gs c w a) (rises : discord (whole gs) w a < concord (whole gs) w a) : discordMeans gs c w a < concordMeans gs c w a, any amount, via rises_iff_sized. Then reversal_forces_among_means := among_for_of_rises_sized ∘ (selects_for_iff_above, not_for_iff_not_above), and SelectionLevels.among_for_of_rises follows from it via within_by_one, among_by_one and pairs_context (the m = 0 case is vacuous)."
+  },
+  {
+   "id": "F2",
+   "theorem": "Becoming.PooledShares (module docstring, 'Siblings' paragraph)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The paragraph says: 'The covariance form of the reversal and of collapsibility is SelectionLevels.among_for_of_rises and SelectionLevels.rises_iff_within_of_alike; Becoming.PooledSelection joins the two forms by proof term.' Neither named theorem is called anywhere in the lane (uses.txt and the source agree). PooledSelection calls SelectionTerm.covariation, SelectionLevels.rises_iff_sized and PooledShares.poolAll_le_of_alike. PooledSelection's own docstring is accurate: it says reversal_forces_among_means is not a case of among_for_of_rises, and it gives rises_iff_within_of_alike only as a pointer.",
+   "end_form": "'Becoming.PooledSelection joins the share form to Price's sized division (SelectionTerm.covariation, SelectionLevels.rises_iff_sized) by proof term; among_for_of_rises and rises_iff_within_of_alike are pointed to, not called' (or land F1, after which among_for_of_rises is called)."
+  },
+  {
+   "id": "F3",
+   "theorem": "Becoming.PooledShares.heavy_pair_decides",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The docstring gives the weight explicitly: 'the weight k = u.part·y.whole + v.part·x.whole + v.part·y.whole + 1 ... leaves the pool of u strictly below'. The statement only says ∃ k, 0 < k ∧ …, a Prop existential, so a user cannot recover the explicit weight from it. The explicit form exists only split across below_of_heavy and big_enough. The statement is true, as is the arithmetic: k² ≥ kA + B + 1 with A = u.p·y.w + v.p·x.w and B = v.p·y.w.",
+   "end_form": "State it with the weight in place: Below (pool (scale K u) v) (pool (scale K x) y) with K := u.part*y.whole + v.part*x.whole + v.part*y.whole + 1 (or a named def heavyWeight u x v y), and keep the ∃ form as its corollary."
+  },
+  {
+   "id": "F4",
+   "theorem": "Becoming.PooledShares.kept_every_positive_weighting_iff",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "The statement is true and has no premise on the shares. ⇒ goes through heavy_pair_decides, with weight (k,1) on the offending pair, using pool_comm. ⇐ goes through poolAll_le_of_cross. But it covers two strata only. For listed strata the ⇐ side exists (kept_under_every_weighting, any weights), while ⇒ for every positive weighting of σ strata is absent. The scout marked the list form optional and the implementer left it, so this is reported only as the end form.",
+   "end_form": "For σ : List K with Distinct σ and DecidableEq K: (∀ wc wt, Positive σ wc → Positive σ wt → (poolAll (σ.map fun k => scale (wc k) (c k))).le (poolAll (σ.map fun k => scale (wt k) (t k)))) ↔ ∀ i ∈ σ, ∀ j ∈ σ, (c i).le (t j)."
+  },
+  {
+   "id": "F5",
+   "theorem": "Becoming.PooledSelection.AmongWinsCase.among_forced",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The docstring says 'The verdict among the groups in SelectionLevels.AmongWins is forced'. The stock witness states the verdict among groups as concordAmong = 5 and discordAmong = 0, which are totals. among_forced proves discordMeans < concordMeans at factor one, a different quantity: m·m times the among-term by pairs_context. No proof term reaches the stock conjunct. On the same data, the stock's own among_for_of_rises already forces discordAmong < concordAmong. The module docstring's wording, 'the term of the means selects for holding back', is the accurate one.",
+   "end_form": "Either word it as the means term, or add the step to discordAmong < concordAmong through pairs_context and among_by_one (which F1's sized law would give for free)."
+  },
+  {
+   "id": "F6",
+   "theorem": "Becoming.PooledShares.Witness.reversal_on_records / Witness.grounded_needed / Witness.alike_keeps",
+   "kind": "test-met-by-construction",
+   "severity": "low",
+   "detail": "Frozen test (c) is met, but only by construction. All four stratum shares in reversal_on_records are rfl, and the pooled shares ⟨2,6⟩ and ⟨4,6⟩ are equally computable by rfl, so the share_split rewrite is a call made to pass the test. It ties the witness to no general law. grounded_needed and alike_keeps evaluate numerals. grounded_needed lists hand-computed pairs ⟨c_k.whole, C⟩ in place of instantiating poolAll_le_of_alike's premise shape (poolAll over σ.map). The reader has to check by hand that ⟨0,1⟩/⟨0,1⟩ and ⟨1,1⟩/⟨1,1⟩ are the alike premises. The implementer already marks grounded_needed as hygiene.",
+   "end_form": "grounded_needed as a refutation of the statement itself, as positive_multiple_needed does: ¬ (∀ (σ : List Bool) (c t : Bool → Share), (∀ k ∈ σ, (c k).le (t k)) → (alike …) → (poolAll (σ.map c)).le (poolAll (σ.map t))), refuted at the listed shares."
+  },
+  {
+   "id": "F7",
+   "theorem": "Becoming.PooledSelection.pooled_not_above_of_alike (premise alike) / EveryGroupAgainst.positive_multiple_needed",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "positive_multiple_needed is a correct ¬∀ in Lean, so the critic's 'drop positivity' amendment is formally false. But it is degenerate: c ≡ 0 makes both `common` and `alike` vacuous. Like grounded_needed, it is representation hygiene, yet it is told as 'needs it' without that label. The substantive premise is `alike`, the groups alike in carrier share. Its necessity is witnessed by the same EveryGroupAgainst data at c ≡ 1, n = 5, where alike fails (4/5 against 1/5 carriers). No theorem states that witness, although every ingredient (sized, binary, each_against, whole_for) is already there.",
+   "end_form": "theorem alike_needed : ¬ (∀ gs w a b c n, (∀ g ∈ gs, g.length * c g = n) → 0 < n → binary → each → (meanShare (whole gs) w a).le (meanShare (whole gs) w b)), refuted at groups, offspring, holds, others, c := fun _ => 1, n := 5. Tell positive_multiple_needed as representation hygiene."
+  },
+  {
+   "id": "F8",
+   "theorem": "Becoming.PooledShares.Share.Same.trans",
+   "kind": "name-mismatch",
+   "severity": "low",
+   "detail": "It is declared inside namespace Becoming.PooledShares, so its full name is Becoming.PooledShares.Share.Same.trans. Dot notation on a ConditionalWeights.Share.Same proof (h.trans) does not reach it. The critic's rename meant a sibling of ConditionalWeights.Share.le_trans. The statement is true (cancel b.whole > 0). The implementer flagged this.",
+   "end_form": "Land it as ConditionalWeights.Share.Same.trans, next to Share.le_trans."
+  },
+  {
+   "id": "F9",
+   "theorem": "Becoming.PooledSelection.not_for_iff_not_above",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The docstring and the module text say 'The whole selects nothing for carrying exactly where …'. The statement is concord ≤ discord, which means the term is not positive and includes selection against. 'Selects nothing' reads as a zero term, which is none_iff's case. The iff itself is correct: le_iff_of_balance on balance_turned gives Wa·Nb ≤ Wb·Na ↔ concord ≤ discord.",
+   "end_form": "'The whole does not select for carrying exactly where the carriers' mean offspring is at most the others'.'"
+  },
+  {
+   "id": "F10",
+   "theorem": "lane receipts (uses/uses.txt)",
+   "kind": "other",
+   "severity": "low",
+   "detail": "uses.txt was printed at 02:22:22, but PooledShares.lean was last written at 02:23:30 and PooledSelection.lean at 02:24:06. The build receipts (02:24:27 and 02:24:32) postdate the final files, but the proof-use printout does not certify them. I checked every claimed call against the final source text, and each is present: share_split→mass_split, mass_restrict; pooled_le_of_alike_record→share_split, poolAll_le_of_alike; pooled_le_of_independent_arm→restrict_independent; iff ⇒ heavy_pair_decides and ⇐ poolAll_le_of_cross; meanShare_balance→covariation; reversal_forces_among_means→rises_iff_sized; pooled_not_above_of_alike→PooledShares.poolAll_le_of_alike. The printer is the implementer's own, not aaRow.",
+   "end_form": "Rerun the uses print (or aaRow) on the final files before landing."
+  }
+ ],
+ "sound": [
+  "Becoming.PooledShares.share_split",
+  "Becoming.PooledShares.le_pool",
+  "Becoming.PooledShares.pool_le",
+  "Becoming.PooledShares.le_pool_iff",
+  "Becoming.PooledShares.pool_le_iff",
+  "Becoming.PooledShares.le_poolAll",
+  "Becoming.PooledShares.poolAll_le",
+  "Becoming.PooledShares.poolAll_le_of_cross",
+  "Becoming.PooledShares.scale_le_scale",
+  "Becoming.PooledShares.kept_under_every_weighting",
+  "Becoming.PooledShares.below_of_heavy",
+  "Becoming.PooledShares.heavy_pair_decides",
+  "Becoming.PooledShares.kept_every_positive_weighting_iff",
+  "Becoming.PooledShares.own_mix_above",
+  "Becoming.PooledShares.own_mix_beats_iff",
+  "Becoming.PooledShares.Share.Same.trans",
+  "Becoming.PooledShares.term_le_of_alike",
+  "Becoming.PooledShares.poolAll_le_of_alike",
+  "Becoming.PooledShares.alike_complement",
+  "Becoming.PooledShares.pooled_le_of_alike_record",
+  "Becoming.PooledShares.pooled_le_of_independent_arm",
+  "Becoming.PooledShares.Witness.reversal",
+  "Becoming.PooledShares.Witness.reversal_on_records",
+  "Becoming.PooledShares.Witness.alike_keeps",
+  "Becoming.PooledShares.Witness.grounded_needed",
+  "Becoming.PooledSelection.meanShare_balance",
+  "Becoming.PooledSelection.selects_for_iff_above",
+  "Becoming.PooledSelection.not_for_iff_not_above",
+  "Becoming.PooledSelection.meanShare_whole",
+  "Becoming.PooledSelection.reversal_forces_among_means",
+  "Becoming.PooledSelection.alike_weights",
+  "Becoming.PooledSelection.pooled_not_above_of_alike",
+  "Becoming.PooledSelection.EveryGroupAgainst.every_group_against_whole_for",
+  "Becoming.PooledSelection.EveryGroupAgainst.positive_multiple_needed",
+  "Becoming.PooledSelection.AmongWinsCase.among_forced"
+ ],
+ "summary": "I read every declaration in both modules against the frozen brief and the stock definitions. Every statement is true as stated, by my reading of the proofs. I built nothing and ran no Lean.\n\n**Statements match the freeze.** The critic's amended forms of poolAll_le_of_alike (grounded on the lower arm only), pooled_le_of_alike_record, pooled_le_of_independent_arm, heavy_pair_decides, own_mix_above and kept_every_positive_weighting_iff are reproduced exactly. pooled_not_above_of_alike adds `0 < n`, as Rule 6 allows, and the reason is valid: positive_multiple_needed is a real ¬∀ in Lean, though at the degenerate factor c ≡ 0.\n\n**The arithmetic checks.**\n- The heavy weight: k² ≥ kA + B + 1.\n- The two-strata iff: ⇒ through heavy_pair_decides, ⇐ through poolAll_le_of_cross.\n- Grounded term cancellation, the two-strata alike complement, and restrict_independent through Share.Same.trans, with a zero-mass branch.\n- The binary balance from covariation, Price's alike means as alike weights, and the counts of EveryGroupAgainst and AmongWins.\n\n**The joins are real.** These calls are present in the final source text:\n- share_split → mass_split\n- pooled_le_of_independent_arm → restrict_independent\n- meanShare_balance → covariation\n- reversal_forces_among_means → rises_iff_sized\n- pooled_not_above_of_alike → PooledShares.poolAll_le_of_alike, which links the two modules.\n\n**Nothing found already in the stock** in what was read. The sharp iff, own_mix_beats_iff, collapsibility on shares and the independent-arm theorem are the substantive gains. share_split and the mediant lemmas are honestly told as identity and infrastructure.\n\n**Main finding (F1, medium, stops-short).** reversal_forces_among_means proves inline a sized any-amount counterpart of among_for_of_rises, which is not in the stock. Stated on its own, it would make both the binary rate theorem and the stock's among_for_of_rises its cases (via within_by_one, among_by_one and pairs_context). That would remove the 'not a case by proof term' caveat.\n\n**Low findings.**\n- **Docstrings that overclaim:**\n  - The PooledShares paragraph implies among_for_of_rises and rises_iff_within_of_alike are joined by proof term; neither is called.\n  - heavy_pair_decides advertises an explicit weight that its ∃ statement hides.\n  - among_forced forces the means term, not the stock's Among conjunct.\n  - 'selects nothing for' is used for ≤.\n- **Two-strata limit:** the positive-weighting iff covers two strata only.\n- **Necessity witness for the real premise:** none states it for `alike`, though EveryGroupAgainst at c ≡ 1, n = 5 is ready.\n- **Name:** Share.Same.trans sits in the wrong namespace.\n- **Stale receipt:** uses.txt predates the final file writes.\n\n**Tests.**\n- Test (a) passes.\n- Test (b): every listed call is in the source.\n- Test (c) is met only by construction: the share_split route in reversal_on_records is a rewrite over rfl numbers.\n- grounded_needed and alike_keeps are evaluations of numerals.\n- positive_multiple_needed refutes a real statement but is representation hygiene, the same kind as grounded_needed.\n- The Rule 2 text is written into both module docstrings beforehand.\n\nThe full suite, core run and gate were deferred by the brief; these were focused reads, not a full pass."
+}

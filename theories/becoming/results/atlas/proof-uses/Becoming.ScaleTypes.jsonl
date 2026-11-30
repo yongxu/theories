@@ -1,0 +1,63 @@
+{"name": "Becoming.ScaleTypes.IntervalMove.comp", "uses": ["Becoming.mul_assoc_nat"]}
+{"name": "Becoming.ScaleTypes.IntervalMove.diffAgree", "uses": ["Becoming.ScaleTypes.affine_le"]}
+{"name": "Becoming.ScaleTypes.IntervalMove.id", "uses": []}
+{"name": "Becoming.ScaleTypes.IntervalMove.ordinal", "uses": ["Becoming.UnreadStandings.le_scaled", "Becoming.le_of_add_le_add_right"]}
+{"name": "Becoming.ScaleTypes.Meaningful.interval_of_ordinal", "uses": ["Becoming.ScaleTypes.IntervalMove.ordinal", "Becoming.ScaleTypes.Meaningful.of_wider"]}
+{"name": "Becoming.ScaleTypes.Meaningful.of_wider", "uses": []}
+{"name": "Becoming.ScaleTypes.Meaningful.ratio_of_interval", "uses": ["Becoming.ScaleTypes.Meaningful.of_wider", "Becoming.ScaleTypes.RatioMove.interval"]}
+{"name": "Becoming.ScaleTypes.OrdinalMove.comp", "uses": []}
+{"name": "Becoming.ScaleTypes.OrdinalMove.id", "uses": []}
+{"name": "Becoming.ScaleTypes.OrdinalMove.inverse_iff", "uses": ["Becoming.ScaleTypes.OrdinalMove.id", "Becoming.ScaleTypes.OrdinalMove.undone_iff"]}
+{"name": "Becoming.ScaleTypes.OrdinalMove.le_self", "uses": ["Becoming.ScaleTypes.OrdinalMove.step"]}
+{"name": "Becoming.ScaleTypes.OrdinalMove.sign_iff_zero", "uses": ["Becoming.UnreadStandings.lt_relabelled"]}
+{"name": "Becoming.ScaleTypes.OrdinalMove.step", "uses": ["Becoming.UnreadStandings.lt_relabelled"]}
+{"name": "Becoming.ScaleTypes.OrdinalMove.undone_iff", "uses": ["Becoming.ScaleTypes.OrdinalMove.id", "Becoming.ScaleTypes.OrdinalMove.le_self"]}
+{"name": "Becoming.ScaleTypes.RatioMove.comp", "uses": ["Becoming.mul_assoc_nat"]}
+{"name": "Becoming.ScaleTypes.RatioMove.id", "uses": []}
+{"name": "Becoming.ScaleTypes.RatioMove.interval", "uses": []}
+{"name": "Becoming.ScaleTypes.Represents.of_rescale", "uses": []}
+{"name": "Becoming.ScaleTypes.Represents.total_preorder", "uses": []}
+{"name": "Becoming.ScaleTypes.add_swap_middle", "uses": []}
+{"name": "Becoming.ScaleTypes.affine_eq3", "uses": ["Becoming.ScaleTypes.affine_triple", "Becoming.add_right_cancel"]}
+{"name": "Becoming.ScaleTypes.affine_le", "uses": ["Becoming.ScaleTypes.affine_pair", "Becoming.UnreadStandings.le_scaled", "Becoming.le_of_add_le_add_right"]}
+{"name": "Becoming.ScaleTypes.affine_pair", "uses": ["Becoming.ScaleTypes.add_swap_middle"]}
+{"name": "Becoming.ScaleTypes.affine_triple", "uses": ["Becoming.ScaleTypes.add_swap_middle", "Becoming.ScaleTypes.affine_pair"]}
+{"name": "Becoming.ScaleTypes.below_lt", "uses": ["Becoming.ScaleTypes.below_mono", "Becoming.ScaleTypes.indicator_le", "Becoming.mem_cons_cases"]}
+{"name": "Becoming.ScaleTypes.below_mono", "uses": ["Becoming.ScaleTypes.indicator_le"]}
+{"name": "Becoming.ScaleTypes.difference_closed_meaningful", "uses": ["Becoming.ScaleTypes.IntervalMove.diffAgree"]}
+{"name": "Becoming.ScaleTypes.equally_spaced_interval_unique", "uses": ["Becoming.ScaleTypes.IntervalMove.diffAgree", "Becoming.ScaleTypes.spaced_fit"]}
+{"name": "Becoming.ScaleTypes.finite_difference_not_interval_unique", "uses": ["Becoming.ScaleTypes.fit_forces"]}
+{"name": "Becoming.ScaleTypes.fit_forces", "uses": []}
+{"name": "Becoming.ScaleTypes.indicator_le", "uses": []}
+{"name": "Becoming.ScaleTypes.interval_meaningful_not_difference_closed", "uses": ["Becoming.ScaleTypes.finite_difference_not_interval_unique", "Becoming.ScaleTypes.ratioThree_extensional", "Becoming.ScaleTypes.ratioThree_interval"]}
+{"name": "Becoming.ScaleTypes.ladder_strict", "uses": ["Becoming.ScaleTypes.affine_le", "Becoming.ScaleTypes.lift_ordinal", "Becoming.UnreadStandings.le_scaled"]}
+{"name": "Becoming.ScaleTypes.le_topBelow", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.le_natMax_right", "Becoming.ScaleTypes.topBelow_cons_neg", "Becoming.ScaleTypes.topBelow_cons_pos", "Becoming.mem_cons_cases"]}
+{"name": "Becoming.ScaleTypes.lift_ordinal", "uses": ["Becoming.ScaleTypes.ordinalMove_of_step"]}
+{"name": "Becoming.ScaleTypes.listed_represented", "uses": ["Becoming.Kernel.Enriched.TotalPreorder.refl", "Becoming.Kernel.Enriched.TotalPreorder.total", "Becoming.Kernel.Enriched.TotalPreorder.trans", "Becoming.ScaleTypes.below_lt", "Becoming.ScaleTypes.below_mono"]}
+{"name": "Becoming.ScaleTypes.listing_needed", "uses": ["Becoming.Lexical.Above.irrefl", "Becoming.ScaleTypes.notAbove_iff", "Becoming.ScaleTypes.rank_total", "Becoming.ScaleTypes.rank_trans", "Becoming.ScoreRepresentation.above_satisfies_comparison", "Becoming.ScoreRepresentation.never_outranked", "Becoming.ScoreRepresentation.no_nat_score_represents"]}
+{"name": "Becoming.ScaleTypes.matching_ordinal", "uses": ["Becoming.ScaleTypes.ordinalMove_of_step", "Becoming.ScaleTypes.topBelow_mono"]}
+{"name": "Becoming.ScaleTypes.meaningful_fixed_by_order", "uses": ["Becoming.ScaleTypes.meaningful_iff_order_closed"]}
+{"name": "Becoming.ScaleTypes.meaningful_iff_order_closed", "uses": ["Becoming.ScaleTypes.matching_ordinal", "Becoming.ScaleTypes.topBelow_at"]}
+{"name": "Becoming.ScaleTypes.natPre_represents", "uses": []}
+{"name": "Becoming.ScaleTypes.nat_score_safe_iff_nested", "uses": ["Becoming.Kernel.Enriched.total_safe_iff_nested", "Becoming.ScaleTypes.listed_represented"]}
+{"name": "Becoming.ScaleTypes.no_representation_above_ascent", "uses": ["Becoming.Kernel.Enriched.BoundedRankChain.strict_ascent_length_le"]}
+{"name": "Becoming.ScaleTypes.notAbove_iff", "uses": ["Becoming.Naturals.succ_ne_zero", "Becoming.ScoreRepresentation.above_iff"]}
+{"name": "Becoming.ScaleTypes.ordinalMove_of_step", "uses": ["Becoming.ScaleTypes.step_mono", "Becoming.ScaleTypes.step_strict", "Becoming.le_dest"]}
+{"name": "Becoming.ScaleTypes.rank_total", "uses": ["Becoming.Naturals.succ_ne_zero"]}
+{"name": "Becoming.ScaleTypes.rank_trans", "uses": []}
+{"name": "Becoming.ScaleTypes.ratioThree_extensional", "uses": []}
+{"name": "Becoming.ScaleTypes.ratioThree_interval", "uses": ["Becoming.ScaleTypes.IntervalMove.ordinal", "Becoming.ScaleTypes.affine_eq3", "Becoming.UnreadStandings.lt_relabelled"]}
+{"name": "Becoming.ScaleTypes.represented_iff_total_preorder", "uses": ["Becoming.ScaleTypes.Represents.total_preorder", "Becoming.ScaleTypes.listed_represented"]}
+{"name": "Becoming.ScaleTypes.represents_rescale", "uses": []}
+{"name": "Becoming.ScaleTypes.rescaled_not_entails", "uses": ["Becoming.Kernel.Modal.Closed.cannot_entail", "Becoming.ScaleTypes.represents_rescale"]}
+{"name": "Becoming.ScaleTypes.rescaled_not_entails_dep", "uses": ["Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep", "Becoming.ScaleTypes.OrdinalMove.id", "Becoming.ScaleTypes.rescaled_paramIndep"]}
+{"name": "Becoming.ScaleTypes.rescaled_paramIndep", "uses": ["Becoming.ScaleTypes.Represents.of_rescale", "Becoming.ScaleTypes.represents_rescale"]}
+{"name": "Becoming.ScaleTypes.spaced_fit", "uses": ["Becoming.Naturals.add_congr", "Becoming.Naturals.two_mul", "Becoming.ScaleTypes.add_swap_middle", "Becoming.add_right_cancel", "Becoming.le_dest"]}
+{"name": "Becoming.ScaleTypes.step_mono", "uses": []}
+{"name": "Becoming.ScaleTypes.step_strict", "uses": []}
+{"name": "Becoming.ScaleTypes.successor_not_undone", "uses": ["Becoming.Naturals.succ_ne_zero", "Becoming.ScaleTypes.OrdinalMove.undone_iff", "Becoming.ScaleTypes.ordinalMove_of_step"]}
+{"name": "Becoming.ScaleTypes.topBelow_at", "uses": ["Becoming.ScaleTypes.le_topBelow", "Becoming.ScaleTypes.topBelow_le"]}
+{"name": "Becoming.ScaleTypes.topBelow_cons_neg", "uses": []}
+{"name": "Becoming.ScaleTypes.topBelow_cons_pos", "uses": []}
+{"name": "Becoming.ScaleTypes.topBelow_le", "uses": ["Becoming.CoreHelpers.natMax_le", "Becoming.ScaleTypes.topBelow_cons_neg", "Becoming.ScaleTypes.topBelow_cons_pos"]}
+{"name": "Becoming.ScaleTypes.topBelow_mono", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.le_natMax_right", "Becoming.CoreHelpers.natMax_le", "Becoming.ScaleTypes.topBelow_cons_neg", "Becoming.ScaleTypes.topBelow_cons_pos"]}

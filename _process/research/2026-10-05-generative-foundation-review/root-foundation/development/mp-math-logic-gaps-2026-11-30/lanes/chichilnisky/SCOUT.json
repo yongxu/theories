@@ -1,0 +1,138 @@
+{
+ "lane": "chichilnisky",
+ "read": "Read: the whole of BRIEF.md (my lane is item 15). Searched stmts.jsonl (22,957 statements) by shape and by name for anonym, unanim, circle, aggregat, winding, degree, antipod, parity, odd, holonomy, cocycle, gluing, glue, Lipschitz and nonexpansive. Grepped the records, chapters 01–08, review/LOGIC.md and the 28 crosswalk files for Chichilnisky, topological social choice, anonymity and unanimity. Read the record a-swap-symmetric-assignment-singles-out-none and the symmetric-obstruction cluster in chapter 05 (codes, roles, identical cells), plus the two Chichilnisky mentions in 08-METHOD and the eventual-widening record. Both concern Chichilnisky 1996 on sustainability (\"dictatorship of the future\"), which is a different result. Opened the Lean of Kernel/FiniteCounting (two_ne_odd, stock_unheld), the heads and outlines of Kernel/Enriched (QuasiDist, IsScaleDPI) and Kernel/DissipativeOpen (no theorem that builds a potential from cycle sums), the Gluing outline (ParitySystem, Gluing.Cycle), Integers (difference pairs), Prelude's Nat helpers, and the free-energy/CellsUnderNoise and FreeEnergyGuarantees symmetry passages. On other rows: row WD's branch files ArrowAggregation.lean (head and outline) and JudgingTogether.lean (outline, including majority_cycle); row SY's joined-6 SymmetryLadder outline (MapFamily, swapFamily; no cyclic group and no winding); row PL's file list (nothing related). Also the board's row MP line, Ren's words of 30 November, and Mathlib-pin Topology/Homotopy/Lifting.lean and Covering/AddCircle.lean. The pin has covering-map lifting; no winding number and no pi_1 of the circle were found. Calibration, using in-memory Python only (no files written, no Lean run), on rules for two parties with places on a cycle of n, anonymous, unanimous, and moving the outcome at most one place when one party moves one place (the discrete torus to C_n). Exhaustive search: n=3 has 27 such rules (all symmetric unanimous ones), n=4 has 20, n=5, 6 and 7 have 0. Adding nearness along one diagonal direction gives 0 already at n=4. The degree-additivity identity (staircase turns = row turns + column turns) was checked on 300 random near maps (N in 2..6, n in 5..7) with 0 failures. Not found in what was read: any theorem on aggregation over a cycle, winding numbers, or a continuous/near anonymous unanimous rule.",
+ "existing": [
+  {
+   "decl": "Becoming.Kernel.FiniteCounting.two_ne_odd",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean:37",
+   "what": "a + a ≠ b + b + 1 with 0 axioms; the parity atom that the final step of the discrete obstruction calls (one turn cannot be shared equally by two)"
+  },
+  {
+   "decl": "Becoming.Integers.Same / plus / swap / Same.trans / Same.add / Same.symm",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Integers.lean:63-92",
+   "what": "integers as difference pairs of naturals with empty axiom reports; the carrier for net turns (forward, backward)"
+  },
+  {
+   "decl": "Becoming.add_right_cancel, lt_of_mul_lt_mul_left, mul_lt_mul_of_pos, add_mul_split",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean:67,883,889,120",
+   "what": "axiom-free Nat cancellation used to cancel n in n*(1+b+b) = n*(a+a)"
+  },
+  {
+   "decl": "PracticalPriorityIdentification.symmetric_assignment_not_unique",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/PracticalPriorityIdentification.lean",
+   "what": "a swap-invariant predicate on two roles holds of exactly one in no case (May-type anonymity). The nearest relative of the new result, but it is periphery (Std) and cannot be called from core; related, not a proof-term join"
+  },
+  {
+   "decl": "Becoming.ArrowAggregation.arrow (also lex_laws, borda_wall, indifference_wall, projection_laws)",
+   "file": ".claude/worktrees/wisdom-domains-20261129/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ArrowAggregation.lean:288",
+   "what": "row WD, unlanded: Arrow for weak orders with walls showing each condition is needed. A sibling impossibility of fair aggregation; the walls style is copied here; no proof-term join (Baryshnikov's topological unification is out of reach)"
+  },
+  {
+   "decl": "Becoming.Gluing.Cycle.contradicts / Gluing.Cycle.telescope",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Gluing.lean:723,741",
+   "what": "Z2 holonomy on a cycle: odd polarity means no global section. The nearest cycle obstruction in core, but a gluing obstruction, not a pullback degree; not a case of or for this lane"
+  },
+  {
+   "decl": "Becoming.Kernel.Enriched.IsScaleDPI / QuasiDist",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean:52,58",
+   "what": "nonexpansive maps of quasi-metrics. One-step nearness is nonexpansiveness for graph distance; a corollary would need a cycle QuasiDist and its triangle law in Nat; not proposed"
+  },
+  {
+   "decl": "Becoming.FreeEnergyGuarantees (identical cells) / Becoming.CellsUnderNoise",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeEnergyGuarantees.lean; free-energy/CellsUnderNoise.lean",
+   "what": "chapter 05's symmetric-start obstructions (Curie, Angluin); the cluster where the new topological member would sit"
+  },
+  {
+   "decl": "IsCoveringMap.existsUnique_continuousMap_lifts, IsCoveringMap.liftPath, AddCircle.isCoveringMap_coe",
+   "file": ".lake/packages/mathlib/Mathlib/Topology/Homotopy/Lifting.lean:421; Mathlib/Topology/Covering/AddCircle.lean:32",
+   "what": "Mathlib-pin tools for an optional continuous two-agent form; no circle degree theory and no Chichilnisky found in the pin"
+  }
+ ],
+ "held_by_other_row": "No row holds Chichilnisky or topological social choice. Row WD holds Arrow (Becoming.ArrowAggregation.arrow) and the three-voter cycle (Becoming.JudgingTogether.majority_cycle) on branch claude/wisdom-domains-20261129, unlanded. Row MP's lane 2 (social-choice) holds Gibbard–Satterthwaite. Cite both; reprove neither.",
+ "proposals": [
+  {
+   "name": "CircleAggregation.closed_turns_whole (with short_closed_turns_zero, move_reverse)",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.CircleAggregation (lanes/chichilnisky/overlay/Becoming/CircleAggregation.lean; imports Becoming.Prelude, Becoming.Integers, Becoming.Kernel.FiniteCounting)",
+   "statement": "open Becoming.Integers\ndef next (n u : Nat) : Nat := if u + 1 = n then 0 else u + 1\ndef Near (n u v : Nat) : Prop := v = u ∨ v = next n u ∨ u = next n v\ndef move (n u v : Nat) : Nat × Nat := if v = u then (0, 0) else if v = next n u then (1, 0) else (0, 1)\ndef turns (n : Nat) (w : Nat → Nat) : Nat → Nat × Nat\n  | 0 => (0, 0)\n  | m + 1 => plus (turns n w m) (move n (w m) (w (m + 1)))\ntheorem closed_turns_whole {n m : Nat} {w : Nat → Nat} (within : ∀ t, t ≤ m → w t < n) (near : ∀ t, t < m → Near n (w t) (w (t + 1))) (closed : w m = w 0) : ∃ a b, Same (turns n w m) (n * a, n * b)\ntheorem short_closed_turns_zero {n m : Nat} {w : Nat → Nat} (within : ∀ t, t ≤ m → w t < n) (near : ∀ t, t < m → Near n (w t) (w (t + 1))) (closed : w m = w 0) (short : m < n) : Same (turns n w m) (0, 0)\ntheorem move_reverse {n u v : Nat} (three : 3 ≤ n) (hu : u < n) (hv : v < n) (near : Near n u v) : move n v u = swap (move n u v)",
+   "joins": "Becoming.Integers.Same, Same.trans, Same.add, plus, swap (Integers.lean). Uses Prelude's add_right_cancel. Proof route: the invariant w 0 + U + n*b = w t + D + n*a by induction on t, over the three cases of move; the short case cancels and bounds U + D ≤ m < n.",
+   "advances": "Infrastructure for the joins below. It says what it means for a closed walk on a cycle to go round a whole number of times, in the core's own integers. It is the discrete lifting lemma, and every later theorem rests on it.",
+   "classical_remainder": "none; everything is finite and decided on Nat equality",
+   "est_lines": 120
+  },
+  {
+   "name": "CircleAggregation.stair_turns_same_row_add_column (with _of_flat and cells_flat_of_five)",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.CircleAggregation",
+   "statement": "structure NearRule (N n : Nat) where\n  rule : Nat → Nat → Nat\n  within : ∀ x y, x ≤ N → y ≤ N → rule x y < n\n  wrapFirst : ∀ y, y ≤ N → rule N y = rule 0 y\n  wrapSecond : ∀ x, x ≤ N → rule x N = rule x 0\n  nearFirst : ∀ x y, x < N → y ≤ N → Near n (rule x y) (rule (x + 1) y)\n  nearSecond : ∀ x y, x ≤ N → y < N → Near n (rule x y) (rule x (y + 1))\ndef rowTurns (F : NearRule N n) : Nat × Nat := turns n (fun t => F.rule t 0) N\ndef columnTurns (F : NearRule N n) : Nat × Nat := turns n (fun t => F.rule 0 t) N\ndef stairTurns (F : NearRule N n) : Nat → Nat × Nat\n  | 0 => (0, 0)\n  | k + 1 => plus (stairTurns F k) (plus (move n (F.rule k k) (F.rule (k + 1) k)) (move n (F.rule (k + 1) k) (F.rule (k + 1) (k + 1))))\ndef CellsFlat (F : NearRule N n) : Prop := ∀ x y, x < N → y < N → Same (plus (move n (F.rule x y) (F.rule (x+1) y)) (move n (F.rule (x+1) y) (F.rule (x+1) (y+1)))) (plus (move n (F.rule x y) (F.rule x (y+1))) (move n (F.rule x (y+1)) (F.rule (x+1) (y+1))))\ntheorem cells_flat_of_five {N n : Nat} (five : 5 ≤ n) (F : NearRule N n) : CellsFlat F\ntheorem stair_turns_same_row_add_column_of_flat {N n : Nat} (F : NearRule N n) (flat : CellsFlat F) : Same (stairTurns F N) (plus (rowTurns F) (columnTurns F))\ntheorem stair_turns_same_row_add_column {N n : Nat} (five : 5 ≤ n) (F : NearRule N n) : Same (stairTurns F N) (plus (rowTurns F) (columnTurns F))",
+   "joins": "Calls closed_turns_whole/short_closed_turns_zero and move_reverse: each 4-cell is a closed walk of length 4 < n. Strip induction over cells, then a staircase induction. Column x = N is read as column 0 through wrapFirst. Becoming.Integers.Same.trans and Same.add carry the arithmetic.",
+   "advances": "A constructive law that needs no anonymity: for any rule that is one-step near on the discrete torus, the outcome's turns along the diagonal are the first party's turns plus the second's. The premise is flat cells, i.e. a cycle longer than a cell's perimeter. This is what continuity forces in any aggregation of cyclic readings, and the dictator shows it concretely as the split (1, 0). It is the minimal universal statement: the 5 ≤ n threshold and the diagonal variant (proposal 7) are both cases of _of_flat.",
+   "classical_remainder": "none",
+   "est_lines": 110
+  },
+  {
+   "name": "CircleAggregation.anonymous_stair_turns_even",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.CircleAggregation",
+   "statement": "def Anonymous (F : NearRule N n) : Prop := ∀ x y, x ≤ N → y ≤ N → F.rule x y = F.rule y x\ntheorem anonymous_stair_turns_even {N n : Nat} (five : 5 ≤ n) (F : NearRule N n) (anon : Anonymous F) : ∃ a b, Same (stairTurns F N) (n * (a + a), n * (b + b))",
+   "joins": "Calls stair_turns_same_row_add_column. Anonymity makes the column walk equal to the row walk, so columnTurns = rowTurns. closed_turns_whole is applied to the row walk, which closes by wrapFirst.",
+   "advances": "A sharp obstruction in its general form. A near rule that treats the two parties alike makes the outcome go round an even number of times as both go round together. So no anonymous near rule respects agreement, and none respects agreement up to any reading of odd degree, such as a rotation or a reflection. This is strictly more than the unanimity form.",
+   "classical_remainder": "none",
+   "est_lines": 30
+  },
+  {
+   "name": "CircleAggregation.no_anonymous_unanimous_near_rule (with unanimous_stair_turns_once)",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.CircleAggregation",
+   "statement": "def Unanimous (F : NearRule n n) : Prop := ∀ x, x < n → F.rule x x = x\ntheorem unanimous_stair_turns_once {n : Nat} (four : 4 ≤ n) (F : NearRule n n) (unan : Unanimous F) : Same (stairTurns F n) (n, 0)\ntheorem no_anonymous_unanimous_near_rule {n : Nat} (five : 5 ≤ n) (F : NearRule n n) : ¬ (Anonymous F ∧ Unanimous F)",
+   "joins": "unanimous_stair_turns_once calls short_closed_turns_zero on the closed 3-walk k → F (k+1) k → next k → k, with 3 < n. no_anonymous_unanimous_near_rule calls anonymous_stair_turns_even and unanimous_stair_turns_once, cancels n using Prelude's lt_of_mul_lt_mul_left and mul_lt_mul_of_pos, and ends in Becoming.Kernel.FiniteCounting.two_ne_odd a b. That last step is the proof-term join with the kernel.",
+   "advances": "The discrete, two-party form of the obstruction Chichilnisky (1980) proved for continuous rules on the circle. On a cycle of at least 5 places, no rule treats two parties alike, keeps their agreement, and moves the outcome at most one place when one party moves one place. It fills the topological slot in chapter 05's cluster of symmetric obstructions, and its last step is the kernel's parity atom. It must not be named Chichilnisky's theorem: it is a finite analogue, not the continuous statement.",
+   "classical_remainder": "none",
+   "est_lines": 70
+  },
+  {
+   "name": "CircleAggregation.four_places_admit",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.CircleAggregation",
+   "statement": "theorem four_places_admit : ∃ F : NearRule 4 4, Anonymous F ∧ Unanimous F\n-- frozen witness: rule x x = x (x < 4); off-diagonal values symmetric: rule 0 1 = 0, rule 0 2 = 0, rule 0 3 = 0, rule 1 2 = 1, rule 1 3 = 0, rule 2 3 = 3; place 4 read as place 0 in either argument (rule 4 y = rule 0 y, rule x 4 = rule x 0)",
+   "joins": "None by proof term. It is the wall that shows the premise 5 ≤ n of no_anonymous_unanimous_near_rule and cells_flat_of_five cannot be lowered: the cell (1,2),(2,2),(2,3),(1,3) carries values 1, 2, 3, 0, so one cell goes once round.",
+   "advances": "Sharpness: the threshold is exactly 'cycle longer than a cell's perimeter'. At 4 places, 20 such rules exist (in-memory exhaustive search); at 5, 6 and 7, none.",
+   "classical_remainder": "none; finite check by cases (if decide on bounded quantifiers brings propext, fall back to match-based case splits)",
+   "est_lines": 80
+  },
+  {
+   "name": "CircleAggregation.each_condition_needed",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.CircleAggregation",
+   "statement": "theorem each_condition_needed {n : Nat} (five : 5 ≤ n) :\n  (∃ F : NearRule n n, Unanimous F ∧ ¬ Anonymous F) ∧\n  (∃ F : NearRule n n, Anonymous F ∧ ¬ Unanimous F) ∧\n  (∃ rule : Nat → Nat → Nat, (∀ x y, rule x y = rule y x) ∧ (∀ x, x < n → rule x x = x) ∧ (∀ y, rule n y = rule 0 y) ∧ (∀ x, rule x n = rule x 0) ∧ ¬ ∀ x y, x ≤ n → y < n → Near n (rule x y) (rule x (y + 1))) ∧\n  (∀ x y, x + 1 < n → y < n → Near n (min x y) (min (x + 1) y))\n-- witnesses: the first party decides (rule x y = x below n, rule n y = 0); the constant place 0; min read with place n as 0 (jumps at (2, n-1) → (2, n)); min on the path 0..n-1, i.e. the cycle cut at the step from n-1 back to 0",
+   "joins": "None by proof term. It follows the walls style of row WD's ArrowAggregation (projection_laws, indifference_wall, borda_wall), cited, not called.",
+   "advances": "Constructive design principles beside the obstruction. Each escape is proved: a chair (drop anonymity), a fixed place (drop agreement), a jump (drop nearness), or a cut, i.e. a reference place where the cycle is opened into a path, on which min is fair, agreement-respecting and near. This is the discrete Chichilnisky–Heal sufficiency for an arc. Reading only (not a theorem claim): with respect to a cut, aggregation exists; this sits beside Ren's 'evaluation is with respect to something'.",
+   "classical_remainder": "none",
+   "est_lines": 70
+  },
+  {
+   "name": "CircleAggregation.no_anonymous_unanimous_near_rule_of_diagonal (optional)",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.CircleAggregation",
+   "statement": "theorem cells_flat_of_diagonal {N n : Nat} (four : 4 ≤ n) (F : NearRule N n) (diag : ∀ x y, x < N → y < N → Near n (F.rule x y) (F.rule (x + 1) (y + 1))) : CellsFlat F\ntheorem no_anonymous_unanimous_near_rule_of_diagonal {n : Nat} (four : 4 ≤ n) (F : NearRule n n) (diag : ∀ x y, x < n → y < n → Near n (F.rule x y) (F.rule (x + 1) (y + 1))) : ¬ (Anonymous F ∧ Unanimous F)",
+   "joins": "Calls stair_turns_same_row_add_column_of_flat, so the threshold-5 law and this one are cases of one statement. Triangles are closed 3-walks, handled by short_closed_turns_zero with 3 < n.",
+   "advances": "The second threshold. When both parties may move one place at once, 4 places already force the obstruction, and 3 places admit every symmetric unanimous rule (search: 0 rules at 4 with one diagonal, 27 at 3). This makes 'cells shorter than the cycle' the single principle behind both thresholds.",
+   "classical_remainder": "none",
+   "est_lines": 60
+  },
+  {
+   "name": "CircleChoice.no_continuous_anonymous_unanimous (optional, second priority)",
+   "placement": "mathlib (new lane file lanes/chichilnisky/CircleChoice.lean; home package to be chosen by the coordinator; imports Mathlib only)",
+   "module": "CircleChoice",
+   "statement": "theorem no_continuous_anonymous_unanimous (F : AddCircle (1 : ℝ) × AddCircle (1 : ℝ) → AddCircle (1 : ℝ)) (cont : Continuous F) (anon : ∀ x y, F (x, y) = F (y, x)) (unan : ∀ x, F (x, x) = x) : False",
+   "joins": "IsCoveringMap.existsUnique_continuousMap_lifts with AddCircle.isCoveringMap_coe: lift F ∘ (coe × coe) to ℝ × ℝ → ℝ. Integer-valued continuous differences on a connected space are constant, so p + q = 1 and p = q. No proof-term join to the core theorem.",
+   "advances": "Calibration. It is Chichilnisky's theorem for two agents in its continuous form, so a reader can check that the discrete law is its finite shadow. The discrete theorem is not derived from it, nor the reverse, and that link stays a reading.",
+   "classical_remainder": "Uses Mathlib's lifting (Classical.choice, propext, Quot.sound). This is real analysis and covering theory, not a named logical principle like LPO, so it is placed Mathlib-side rather than calibrated.",
+   "est_lines": 250
+  }
+ ],
+ "test_that_could_fail": "Frozen now. (1) Lean: no_anonymous_unanimous_near_rule must build with unclean: [] and with_axioms: {}, with NearRule's six fields exactly as frozen (restricted to the square, both wraps, both nearness clauses). Its printed proof uses must include anonymous_stair_turns_even, unanimous_stair_turns_once and Becoming.Kernel.FiniteCounting.two_ne_odd, and anonymous_stair_turns_even's must include stair_turns_same_row_add_column. A bespoke case analysis that bypasses the turns law fails the test. (2) Sharpness: four_places_admit must build with the frozen table. If that table fails nearness under the NearRule encoding, the claimed threshold (5 places, one party moving at a time) is wrong for this encoding, and the implementer reports it rather than changing the table or the premise. Pre-check, in-memory: 20 rules at 4 places, 0 at 5, 6 and 7, 27 at 3. (3) stair_turns_same_row_add_column must hold without anonymity or unanimity. It was pre-checked on 300 random near maps with 0 failures; if a proof needs any further premise, report it as a narrowing. (4) Recognition (Rule 2): take any deployed anonymous, unanimous aggregator of two cyclic readings on a full cycle of at least 5 places with no reading excluded, for example the two-heading circular mean, or a time-of-day midpoint, at one-step resolution. It must have a profile where moving one reading one place moves the outcome more than one place; for the circular mean, this is near antipodal pairs. Finding an implementation that is anonymous, unanimous and near on such a cycle would show the encoding wrong. Systems that do escape are predicted to use a chair, a jump or a cut (for example, excluding night hours).",
+ "verdict": "build",
+ "verdict_reason": "A discrete, finite form is in reach in Init with zero axioms: two parties, a near rule on the discrete torus into a cycle of n places. It is sharp in n, as the search showed. It joins the kernel's parity atom (two_ne_odd) and the core's integers as difference pairs by proof term. It carries a constructive law that needs no anonymity (diagonal turns = row turns + column turns, wherever cells are flat), proved walls for each condition, and the cut construction. Nothing in the stock or on another row's branch proves it. It fills the empty topological slot beside chapter 05's symmetric obstructions and row WD's Arrow.",
+ "risks": "(a) Nat case work on next/move under if, without simp or omega, is laborious; the reversal lemma (needs 3 ≤ n) and the bound U + D ≤ m are the fiddly parts. Expect 400–550 core lines and about 10–15 scratch builds. (b) The four_places_admit witness has many cases. decide over bounded Nat quantifiers may bring propext, in which case use match-based case splits. (c) Telling: the core theorem is a discrete two-party analogue. It must not be called Chichilnisky's theorem, and it does not prove the continuous statement. 'Near' is one-step graph continuity, and the threshold depends on it (true at 5 places for one-at-a-time moves, false at 4), so no page may say 'no fair aggregation on 4 places'. (d) k parties are not covered. Even k would reduce by blocks; odd k needs k-dimensional grid homotopy and divisibility by k, out of reach here, and should be stated as not shown. (e) Do not conflate this with the Chichilnisky 1996 'dictatorship of the future' already cited in eventual-widening and 08-METHOD. (f) Coordination: the sheaf lane (finite-abelian holonomy) and the equilibria lane (1-D Sperner parity) may build their own walk or telescoping atoms. Tell them about closed_turns_whole so the cycle-lifting lemma is stated once. (g) The Mathlib-side continuous form is optional and heavy under load. Build it only after the core lands, if at all."
+}

@@ -46,9 +46,10 @@ and with no division, real number or logarithm.
 * **Shares and surprise.** Less share is more surprise (near-definitional): one share is at most
   another exactly where the other's reciprocal, the whole over the part, is at most its own
   (`Share.le_iff_reciprocal`). The order is reflexive (`Share.le_refl`) and transitive through a
-  share with a positive whole (`Share.le_trans`), a preorder on shares with a positive whole;
-  through `⟨0, 0⟩` it is not transitive (`Witness.le_not_transitive`). A wider event has no smaller
-  share (`share_le_of_included`). Over the pairs of two listed domains weighted by products, two
+  share with a positive whole (`Share.le_trans`, and so is the same ratio, `Share.Same.trans`), a
+  preorder on shares with a positive whole; through `⟨0, 0⟩` it is not transitive
+  (`Witness.le_not_transitive`). A wider event has no smaller share (`share_le_of_included`). Over
+  the pairs of two listed domains weighted by products, two
   independent events weigh the product of their masses (`mass_product`) and take the product of
   their shares, as pairs of naturals (`share_product`). Both are at least as surprising as either
   (`share_product_le`, `share_product_le_right`), and a record of one part leaves the share of an
@@ -376,6 +377,18 @@ theorem le_trans {a b c : Share} (pos : 0 < b.whole) (ab : a.le b) (bc : b.le c)
       _ = b.part * c.whole * a.whole := Naturals.mul_right_comm _ _ _
       _ ≤ c.part * b.whole * a.whole := Nat.mul_le_mul_right _ bc
       _ = c.part * a.whole * b.whole := Naturals.mul_right_comm _ _ _) pos
+
+/-- **The same ratio is transitive through a share with a positive whole**, as the order is
+(`le_trans`). -/
+theorem Same.trans {a b c : Share} (pos : 0 < b.whole) (ab : a.Same b) (bc : b.Same c) :
+    a.Same c :=
+  Nat.eq_of_mul_eq_mul_right pos
+    (calc a.part * c.whole * b.whole
+        = a.part * b.whole * c.whole := Naturals.mul_right_comm _ _ _
+      _ = b.part * a.whole * c.whole := congrArg (· * c.whole) ab
+      _ = b.part * c.whole * a.whole := Naturals.mul_right_comm _ _ _
+      _ = c.part * b.whole * a.whole := congrArg (· * a.whole) bc
+      _ = c.part * a.whole * b.whole := Naturals.mul_right_comm _ _ _)
 
 /-- **`⟨0, 0⟩` compares either way with every share**: it is at most and at least every share, and
 the same ratio as any. A positive part over nothing does not (`Witness.positive_part_zero_whole`). -/

@@ -1,0 +1,69 @@
+{"name": "Becoming.Hysteresis.Hump.basins", "uses": ["Becoming.Hysteresis.all_of_check"]}
+{"name": "Becoming.Hysteresis.Hump.first_rise", "uses": []}
+{"name": "Becoming.Hysteresis.Hump.keeps", "uses": ["Becoming.Hysteresis.Hump.top"]}
+{"name": "Becoming.Hysteresis.Hump.leaving_needs", "uses": ["Becoming.Hysteresis.Hump.ordered", "Becoming.Hysteresis.Hump.thresholds", "Becoming.Hysteresis.fall_needs_draw_at_least", "Becoming.Hysteresis.regime_order", "Becoming.Hysteresis.rise_needs_draw_below", "Becoming.Hysteresis.underDraws_eq_history"]}
+{"name": "Becoming.Hysteresis.Hump.loop", "uses": ["Becoming.Hysteresis.Hump.keeps", "Becoming.Hysteresis.Hump.ordered", "Becoming.Hysteresis.Hump.rests", "Becoming.Hysteresis.Hump.thresholds", "Becoming.Hysteresis.band_high_iff", "Becoming.Hysteresis.band_loop_high", "Becoming.Hysteresis.band_loop_low", "Becoming.Hysteresis.history_within", "Becoming.Hysteresis.regime_history_floor", "Becoming.Hysteresis.regime_order", "Becoming.Hysteresis.underDraws_eq_history", "Becoming.Viability.never_leaves_iff_kernel"]}
+{"name": "Becoming.Hysteresis.Hump.ordered", "uses": ["Becoming.Hysteresis.Hump.phi_tail", "Becoming.Hysteresis.Hump.top", "Becoming.ListTests.false_of_not", "Becoming.ListTests.or_cases", "Becoming.RegimeMargin.below_spec"]}
+{"name": "Becoming.Hysteresis.Hump.phi_tail", "uses": ["Becoming.exists_add_of_le"]}
+{"name": "Becoming.Hysteresis.Hump.rests", "uses": ["Becoming.Hysteresis.iff_of_check"]}
+{"name": "Becoming.Hysteresis.Hump.runs", "uses": []}
+{"name": "Becoming.Hysteresis.Hump.thresholds", "uses": []}
+{"name": "Becoming.Hysteresis.Hump.top", "uses": ["Becoming.Hysteresis.all_of_check"]}
+{"name": "Becoming.Hysteresis.LoopWall.band_law_fails", "uses": ["Becoming.DrawHistory.to_inflow", "Becoming.Hysteresis.all_of_check", "Becoming.Viability.Certificate.kernel", "Becoming.Viability.certificate_disturbed_iff"]}
+{"name": "Becoming.Hysteresis.LoopWall.edge_check_passes_yet_breaks", "uses": ["Becoming.Reach.of_step"]}
+{"name": "Becoming.Hysteresis.LoopWall.no_draw_threshold", "uses": ["Becoming.Hysteresis.iff_of_check"]}
+{"name": "Becoming.Hysteresis.LoopWall.regime_unordered", "uses": []}
+{"name": "Becoming.Hysteresis.Sharper.leaving_needs_zero_draw", "uses": ["Becoming.Hysteresis.Sharper.ordered", "Becoming.Hysteresis.inflow_left_upward"]}
+{"name": "Becoming.Hysteresis.Sharper.ordered", "uses": ["Becoming.Hysteresis.Sharper.phi_tail", "Becoming.Hysteresis.Sharper.top", "Becoming.ListTests.false_of_not", "Becoming.ListTests.or_cases", "Becoming.RegimeMargin.below_spec"]}
+{"name": "Becoming.Hysteresis.Sharper.phi_tail", "uses": ["Becoming.exists_add_of_le"]}
+{"name": "Becoming.Hysteresis.Sharper.top", "uses": ["Becoming.Hysteresis.all_of_check"]}
+{"name": "Becoming.Hysteresis.Walls.dip_mono", "uses": []}
+{"name": "Becoming.Hysteresis.Walls.dominated_needed", "uses": ["Becoming.Reach.of_step"]}
+{"name": "Becoming.Hysteresis.Walls.edge_needed", "uses": ["Becoming.Viability.Certificate.kernel", "Becoming.Viability.certificate_disturbed_iff"]}
+{"name": "Becoming.Hysteresis.Walls.lowering_needed", "uses": ["Becoming.Hysteresis.Walls.dip_mono", "Becoming.Viability.kept_below_iff"]}
+{"name": "Becoming.Hysteresis.Walls.lowering_needed_back", "uses": ["Becoming.Hysteresis.Walls.rise_mono", "Becoming.Reach.of_step"]}
+{"name": "Becoming.Hysteresis.Walls.order_needed", "uses": ["Becoming.Reach.of_step", "Becoming.Reach.trans"]}
+{"name": "Becoming.Hysteresis.Walls.rise_mono", "uses": []}
+{"name": "Becoming.Hysteresis.Walls.self_needed", "uses": ["Becoming.Reach.refl"]}
+{"name": "Becoming.Hysteresis.Walls.trans_needed", "uses": ["Becoming.Reach.of_step", "Becoming.Reach.trans"]}
+{"name": "Becoming.Hysteresis.all_of_check", "uses": ["Becoming.RegimeMargin.below_spec"]}
+{"name": "Becoming.Hysteresis.band_high_forward", "uses": ["Becoming.Hysteresis.highLostAt_exact", "Becoming.Reach.of_step"]}
+{"name": "Becoming.Hysteresis.band_high_iff", "uses": ["Becoming.Hysteresis.band_high_forward", "Becoming.Hysteresis.highLostAt_exact", "Becoming.Viability.kept_below_iff"]}
+{"name": "Becoming.Hysteresis.band_iff_thresholds", "uses": ["Becoming.Hysteresis.band_high_iff", "Becoming.Hysteresis.band_low_iff"]}
+{"name": "Becoming.Hysteresis.band_loop_high", "uses": ["Becoming.Hysteresis.highLostAt_exact", "Becoming.Hysteresis.history_add", "Becoming.Hysteresis.settles_high", "Becoming.Viability.below_closed", "Becoming.Viability.certificate_never_leaves"]}
+{"name": "Becoming.Hysteresis.band_loop_low", "uses": ["Becoming.Hysteresis.history_add", "Becoming.Hysteresis.lowKeptFrom_exact", "Becoming.Hysteresis.settles_low", "Becoming.Viability.below_closed", "Becoming.Viability.certificate_never_leaves"]}
+{"name": "Becoming.Hysteresis.band_low_forward", "uses": ["Becoming.Hysteresis.lowKeptFrom_exact", "Becoming.Reach.of_step"]}
+{"name": "Becoming.Hysteresis.band_low_iff", "uses": ["Becoming.Hysteresis.band_low_forward", "Becoming.Hysteresis.lowKeptFrom_exact", "Becoming.Viability.kept_below_iff"]}
+{"name": "Becoming.Hysteresis.fall_needs_draw_at_least", "uses": ["Becoming.Hysteresis.highLostAt_exact", "Becoming.Hysteresis.highLostAt_le"]}
+{"name": "Becoming.Hysteresis.highLostAt_exact", "uses": ["Becoming.RegimeMargin.leading_exact"]}
+{"name": "Becoming.Hysteresis.highLostAt_le", "uses": ["Becoming.RegimeMargin.leading_le"]}
+{"name": "Becoming.Hysteresis.history_add", "uses": []}
+{"name": "Becoming.Hysteresis.history_below_iff_edge", "uses": ["Becoming.Hysteresis.history_below_orbit", "Becoming.Hysteresis.history_const"]}
+{"name": "Becoming.Hysteresis.history_below_orbit", "uses": ["Becoming.Lasting.below_orbit"]}
+{"name": "Becoming.Hysteresis.history_below_orbit_upto", "uses": ["Becoming.Hysteresis.history_below_orbit", "Becoming.Hysteresis.history_clip"]}
+{"name": "Becoming.Hysteresis.history_clip", "uses": ["Becoming.obs_prefix_lockstep"]}
+{"name": "Becoming.Hysteresis.history_const", "uses": []}
+{"name": "Becoming.Hysteresis.history_within", "uses": []}
+{"name": "Becoming.Hysteresis.iff_of_check", "uses": ["Becoming.RegimeMargin.below_spec"]}
+{"name": "Becoming.Hysteresis.inflow_floor", "uses": []}
+{"name": "Becoming.Hysteresis.inflow_left_upward", "uses": ["Becoming.Hysteresis.inflow_floor", "Becoming.Hysteresis.regime_lowKeptFrom_iff", "Becoming.Hysteresis.regime_order", "Becoming.Hysteresis.rise_needs_draw_below", "Becoming.Hysteresis.underDraws_eq_history"]}
+{"name": "Becoming.Hysteresis.lost_draw_decided_iff_lpo", "uses": ["Becoming.Clear.cases", "Becoming.Clear.false_before", "Becoming.Clear.mono", "Becoming.Clear.or_first", "Becoming.HistoryIdeals.least_true_or_below"]}
+{"name": "Becoming.Hysteresis.lowKeptFrom_exact", "uses": ["Becoming.RegimeMargin.leading_exact"]}
+{"name": "Becoming.Hysteresis.orbit_le_start", "uses": ["Becoming.BandRest.keeps_one_way"]}
+{"name": "Becoming.Hysteresis.orbit_within", "uses": []}
+{"name": "Becoming.Hysteresis.plateau_above", "uses": ["Becoming.Hysteresis.plateau_orbit", "Becoming.le_of_add_le_add_right"]}
+{"name": "Becoming.Hysteresis.plateau_orbit", "uses": ["Becoming.Hysteresis.plateau_step"]}
+{"name": "Becoming.Hysteresis.plateau_passage", "uses": ["Becoming.Hysteresis.plateau_above", "Becoming.Hysteresis.plateau_orbit"]}
+{"name": "Becoming.Hysteresis.plateau_step", "uses": ["Becoming.Naturals.add_sub_of_le", "Becoming.Naturals.sub_add_cancel"]}
+{"name": "Becoming.Hysteresis.regime_held_iff", "uses": ["Becoming.Naturals.le_of_add_le_add_left", "Becoming.Naturals.sub_add_cancel"]}
+{"name": "Becoming.Hysteresis.regime_highLostAt_iff", "uses": ["Becoming.Hysteresis.highLostAt_exact", "Becoming.Hysteresis.regime_held_iff", "Becoming.Hysteresis.regime_order"]}
+{"name": "Becoming.Hysteresis.regime_history_floor", "uses": ["Becoming.Hysteresis.inflow_floor"]}
+{"name": "Becoming.Hysteresis.regime_inflow_kept_iff", "uses": ["Becoming.DrawHistory.to_inflow", "Becoming.Naturals.le_of_add_le_add_left", "Becoming.Naturals.sub_add_cancel"]}
+{"name": "Becoming.Hysteresis.regime_lowKeptFrom_iff", "uses": ["Becoming.Hysteresis.lowKeptFrom_exact", "Becoming.Hysteresis.regime_inflow_kept_iff", "Becoming.Hysteresis.regime_order"]}
+{"name": "Becoming.Hysteresis.regime_order", "uses": ["Becoming.Naturals.sub_antitone"]}
+{"name": "Becoming.Hysteresis.rest_from", "uses": ["Becoming.BandRest.rests_on_band", "Becoming.le_dest"]}
+{"name": "Becoming.Hysteresis.rise_needs_draw_below", "uses": ["Becoming.Hysteresis.lowKeptFrom_exact"]}
+{"name": "Becoming.Hysteresis.settles_high", "uses": ["Becoming.Hysteresis.history_below_orbit_upto", "Becoming.Hysteresis.orbit_within", "Becoming.Hysteresis.rest_from", "Becoming.Hysteresis.start_le_orbit"]}
+{"name": "Becoming.Hysteresis.settles_low", "uses": ["Becoming.Hysteresis.history_below_orbit_upto", "Becoming.Hysteresis.orbit_le_start", "Becoming.Hysteresis.rest_from"]}
+{"name": "Becoming.Hysteresis.start_le_orbit", "uses": ["Becoming.BandRest.keeps_one_way"]}
+{"name": "Becoming.Hysteresis.underDraws_eq_history", "uses": []}

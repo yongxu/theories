@@ -201,7 +201,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionLevels.lean",
       "role": "proof",
-      "sha256": "ea9d8944a79dbde1b94b75921b88716f0a39c5f181af873617a7d4b9e3a57fb8",
+      "sha256": "2e473ccf1d4a4317e1748b691a28b0653f5948c3f85541b5eace46fc81b4eb55",
       "declarations": [
         "Becoming.SelectionLevels.Founding.assorted",
         "Becoming.SelectionLevels.Founding.keeps",
@@ -238,7 +238,7 @@
     {
       "path": "theories/becoming/chapters/04-LIFE.md",
       "role": "statement",
-      "sha256": "7b1536121f7fdaaac047b61527bc1a6b2ea2bbc8b1890d57e4b6027f87c0eee0"
+      "sha256": "cdd303de9d159e83608934c24e716cb62216f4696da75abdc85d825e702a510d"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/us-unequal-sizes/NOTE.md",
@@ -248,7 +248,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
+      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
       "declarations": []
     }
   ],

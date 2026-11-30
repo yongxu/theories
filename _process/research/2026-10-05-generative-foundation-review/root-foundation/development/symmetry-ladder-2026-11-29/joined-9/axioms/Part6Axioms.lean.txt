@@ -1,0 +1,224 @@
+import SchwarzGap
+import ReflectionPairing
+import LocksAndSpread
+import TwoStateFlow
+import ConjugateDV
+import RealStorage
+
+/-! Axiom report of row SY's sixth part (joined-6), one run. AI-written, 30 November 2026.
+The fifth part's 150 lines (`Part5Axioms.lean`) come first, unchanged, then the main new theorems
+of the fix-and-push lanes: every new theorem of lanes Q3 and M3 (Mathlib side), and lane P3's main
+new core theorems, read through the Mathlib-side importers. Lane C3's modules have no Mathlib-side
+importer; the core audit covers them.
+Fifth part's head, kept:
+Lane Q's lines are those of `lanes/Q/joined/axioms/LaneQAxioms.lean`, unchanged; then the main
+new theorems of lane M (Mathlib side) and lane P (its two Mathlib-side theorems and its main core
+theorems, read here through the Mathlib-side importers). -/
+
+-- lane Q (LaneQAxioms.lean)
+#print axioms SymmetryLadderD.reflect_keep_iff_commute
+#print axioms SymmetryLadderD.reflect_keep_of_keep
+#print axioms SymmetryLadderD.reflections_keep_mutually
+#print axioms SymmetryLadderD.trace_conj_eq_of_commute
+#print axioms SymmetryLadderD.heisenberg_fixed_iff_commute
+#print axioms SymmetryLadderD.heisenberg_fixed_iff_commute_of_isometry
+#print axioms SymmetryLadderD.trace_conj_eq_iff_commute
+#print axioms SymmetryLadderD.kraus_mixing_sum
+#print axioms SymmetryLadderD.covariant_of_mixing
+#print axioms SymmetryLadderD.diagonal_unitary
+#print axioms SymmetryLadderD.sum_diagonal_smul
+#print axioms SymmetryLadderD.ampDamp_Z_covariant
+#print axioms SymmetryLadderD.ampDamp_adjoint_fixed_iff
+#print axioms SymmetryLadderD.ampDampFam_symmetry_without_conserved
+#print axioms SymmetryLadderD.ampDampFam_wall_b_zero
+#print axioms SymmetryLadderD.ampDamp_eq_family
+#print axioms SymmetryLadderD.ampDamp_symmetry_without_conserved
+#print axioms SymmetryLadderD.reflect_keep_wall_ha
+#print axioms SymmetryLadderD.reflect_keep_wall_hb
+#print axioms SymmetryLadderD.trace_conj_wall_hU
+#print axioms SymmetryLadderF.commutator_sum_sq
+#print axioms SymmetryLadderF.adjoint_one
+#print axioms SymmetryLadderF.fixed_and_square_iff_commute
+#print axioms SymmetryLadderF.fixed_and_sq_iff_commute_of_hermitian
+#print axioms SymmetryLadderF.covariant_of_phase
+#print axioms SymmetryLadderF.covariant_of_commute
+#print axioms SymmetryLadderF.phase_modulus_wall
+#print axioms SymmetryLadderF.ampDamp_Z_covariant_by_phase
+#print axioms SymmetryLadderF.ampDamp_covariant_not_commuting
+#print axioms SymmetryLadderF.wall_fixed_not_square
+#print axioms SymmetryLadderF.wallChannel_apply_restState
+#print axioms SymmetryLadderF.wall_fixed_not_covariant
+#print axioms SymmetryLadderF.conserved_and_square_iff_by_kraus
+#print axioms SymmetryLadderI.intertwine_sum_sq
+#print axioms SymmetryLadderI.gap_eq_sum_sq
+#print axioms SymmetryLadderI.gap_psd
+#print axioms SymmetryLadderI.commutator_sum_sq_by_intertwine
+#print axioms SymmetryLadderI.gap_eq_zero_iff
+#print axioms SymmetryLadderI.adjoint_mul_of_gap_zero
+#print axioms SymmetryLadderI.gap_eq_zero_iff_mul_right
+#print axioms SymmetryLadderI.adjoint_mul_left_of_gap_zero
+#print axioms SymmetryLadderI.gap_conjTranspose_eq_zero_iff_mul_left
+#print axioms SymmetryLadderI.zeroGap
+#print axioms SymmetryLadderI.multDomain
+#print axioms SymmetryLadderI.mem_multDomain_iff_mul
+#print axioms SymmetryLadderI.multDomainHom
+#print axioms SymmetryLadderI.conj_gap_zero
+#print axioms SymmetryLadderI.conj_multDomain_ne_fixed
+#print axioms SymmetryLadderI.ampDamp_gap_zero_iff
+#print axioms SymmetryLadderI.ampDamp_two_sided_iff
+#print axioms SymmetryLadderI.ampDamp_left_mul_wall
+#print axioms SymmetryLadderI.psd_eq_zero_of_trace_mul_posDef
+#print axioms SymmetryLadderI.dualFaithful_iff_posDef
+#print axioms SymmetryLadderI.faithful_of_unital
+#print axioms SymmetryLadderI.fixed_iff_commute_of_faithful_state
+#print axioms SymmetryLadderI.fixed_iff_commute_of_unital
+#print axioms SymmetryLadderI.fixed_square_of_faithful_state
+#print axioms SymmetryLadderI.covariant_of_fixed_of_faithful_state
+#print axioms SymmetryLadderI.mem_iterZeroGap_iff_forall
+#print axioms SymmetryLadderI.mem_iterZeroGap_succ
+#print axioms SymmetryLadderI.iterZeroGap_eq_of_succ_eq
+#print axioms SymmetryLadderI.iterZeroGap_stable_from_sq
+#print axioms SymmetryLadderI.iterZeroGap_stabilizes
+#print axioms SymmetryLadderI.zeroGap_iterates_stabilize_by_sq
+#print axioms SymmetryLadderI.zeroGap_iterates_stabilize
+#print axioms SymmetryLadderI.stableZeroGap
+#print axioms SymmetryLadderI.stableZeroGap_toSubmodule
+#print axioms SymmetryLadderI.mem_stableZeroGap_iff_sq
+#print axioms SymmetryLadderI.eq_zero_of_gap_zero_of_adjoint_eq_zero
+#print axioms SymmetryLadderI.stableAdjoint_bijective
+#print axioms SymmetryLadderI.stableAut
+#print axioms SymmetryLadderI.stable_automorphism
+#print axioms SymmetryLadderI.ampDamp_faithful_not_unital
+#print axioms SymmetryLadderI.ampDamp_faithful_without_faithful_state
+#print axioms SymmetryLadderI.ampDamp_mem_stable_iff
+#print axioms SymmetryLadderI.ampDamp_stable_not_star_closed
+#print axioms SymmetryLadderI.ampDamp_stableAut_apply
+#print axioms SymmetryLadderI.wallChannel_no_faithful_state
+#print axioms SymmetryLadderI.faithful_state_wall
+#print axioms SymmetryLadderI.classical_gap_of_conserved
+#print axioms SymmetryLadderI.shift_wall
+#print axioms SymmetryLadderReflection.reflectionPairing
+#print axioms SymmetryLadderReflection.reflections_keep_each_other
+
+-- lane M: MarkovConserved
+#print axioms SymmetryLadderD.avg_sq_eq_add_gap
+#print axioms SymmetryLadderD.gap_nonneg
+#print axioms SymmetryLadderD.gap_eq_zero
+#print axioms SymmetryLadderD.gap_eq_zero_iff_at
+#print axioms SymmetryLadderD.spread_eq_zero
+#print axioms SymmetryLadderD.conserved_and_square_iff_at
+#print axioms SymmetryLadderD.conserved_and_square_iff
+#print axioms SymmetryLadderD.square_le_iff_const_along_at
+#print axioms SymmetryLadderD.square_le_iff_const_along
+#print axioms SymmetryLadderD.const_along_iff_commute
+#print axioms SymmetryLadderD.kept_for_all_iff
+#print axioms SymmetryLadderD.baezFong_thm3
+-- lane M: OpennessStorage
+#print axioms SymmetryLadderG.succ_eq_of_local_max
+#print axioms SymmetryLadderG.eq_zero_of_reach_set
+#print axioms SymmetryLadderG.eq_of_agree_reach_set
+#print axioms SymmetryLadderG.spread_eq_zero_of_end
+#print axioms SymmetryLadderG.gap_absorbing
+#print axioms SymmetryLadderG.conserved_and_square_iff_by_gap
+-- lane M: LocksAndSpread
+#print axioms SymmetryLadderJ.gaps_sum_tendsto
+#print axioms SymmetryLadderJ.gaps_sum_tendsto_classes
+#print axioms SymmetryLadderJ.gaps_sum_tendsto_absorbed
+#print axioms SymmetryLadderJ.three_ends_wall
+#print axioms SymmetryLadderJ.exists_recurrent
+#print axioms SymmetryLadderJ.reach_closedClass
+#print axioms SymmetryLadderJ.classLimit_conserved
+#print axioms SymmetryLadderJ.classLimit_eq_one
+#print axioms SymmetryLadderJ.classLimit_eq_zero
+#print axioms SymmetryLadderJ.conserved_eq_sum_classes
+#print axioms SymmetryLadderJ.sum_conserved_classes
+#print axioms SymmetryLadderJ.classReps_exists
+#print axioms SymmetryLadderJ.sum_classLimit_eq_one
+#print axioms SymmetryLadderJ.sum_absorbLimit_eq_one
+#print axioms SymmetryLadderJ.conserved_eq_sum
+#print axioms SymmetryLadderJ.swap_square_wall
+#print axioms SymmetryLadderJ.signed_square_wall
+#print axioms SymmetryLadderJ.signed_absorbing_wall
+#print axioms SymmetryLadderJ.telescope_le_wall
+#print axioms SymmetryLadderJ.reach_set_wall
+#print axioms SymmetryLadderJ.leak_wall
+#print axioms SymmetryLadderJ.closed_not_connected_wall
+#print axioms SymmetryLadderJ.swap_alternation_wall
+#print axioms SymmetryLadderJ.signed_lock_wall
+-- lane M: TwoStateFlow
+#print axioms SymmetryLadderLaneE.TwoState.eq_gen_of_rows
+#print axioms SymmetryLadderLaneE.TwoState.tv_coarsen_iter_gen
+#print axioms SymmetryLadderLaneE.TwoState.tv_tendsto_zero_iff_gen
+#print axioms SymmetryLadderLaneE.TwoState.coarsen_fixed_iff_gen
+#print axioms SymmetryLadderLaneE.TwoState.tv_coarsen_iter_rows
+#print axioms SymmetryLadderLaneE.TwoState.P_two_not_nonneg
+
+-- lane P: Mathlib side (PAxioms.lean) and its main core theorems
+#print axioms Becoming.ConjugateDV.klCost_biconj
+#print axioms Becoming.ConjugateDV.logMoment_biconj
+#print axioms Becoming.ConjugatePairing.biconj_le_both
+#print axioms Becoming.ConjugatePairing.conj_le_iff_of_closed
+#print axioms Becoming.ConjugatePairing.no_fit_unbounded
+#print axioms Becoming.SymmetryLadder.unseen_kept_unseen
+#print axioms Becoming.SymmetryLadder.unseen_thrice
+#print axioms Becoming.SymmetryLadder.closure_symm_gives_dne
+#print axioms Becoming.SymmetryLadder.MapFamily.reaches_symm_iff
+#print axioms Becoming.SymmetryLadder.closed_iff_storage_levels
+#print axioms Becoming.SymmetryLadder.FibreWalls.complete_needed
+#print axioms Becoming.SymmetryLadder.FibreWalls.commuting_needed
+#print axioms Becoming.WeightedCourses.MerminPeres.line_not_edges
+#print axioms Becoming.WeightedCourses.oddCount_not_readings
+#print axioms Becoming.WeightedCourses.CycleEdges.exists_potential_iff
+#print axioms Becoming.WeightedCourses.form_of_potential_set
+#print axioms Becoming.WeightedCourses.Walls.cancellation_needed
+#print axioms Becoming.WeightedCourses.Walls.reverse_needed
+#print axioms Becoming.WeightedCourses.Walls.finite_states_not_enough
+
+-- lane Q3 (KrausConserved, SchwarzGap: every new theorem)
+#print axioms SymmetryLadderF.fixed_iff_commute_of_isometry
+#print axioms SymmetryLadderF.covariant_of_fixed_isometry
+#print axioms SymmetryLadderF.one_add_A3_eq
+#print axioms SymmetryLadderF.wall_fixed_invertible_not_covariant
+#print axioms SymmetryLadderI.classical_apply_eq
+#print axioms SymmetryLadderI.conj_fixed_iff_commute
+#print axioms SymmetryLadderI.dualFaithful_of_faithful_state
+#print axioms SymmetryLadderI.fixed_mem_multDomain_of_faithful_state
+#print axioms SymmetryLadderI.stepBack_stochastic
+#print axioms SymmetryLadderI.faithful_state_not_unital
+#print axioms SymmetryLadderI.apply_adjoint_of_gap_zero
+#print axioms SymmetryLadderI.stableAut_symm_apply
+#print axioms SymmetryLadderI.trace_adjoint_of_unital
+#print axioms SymmetryLadderI.gap_conjTranspose_eq_zero_of_unital
+#print axioms SymmetryLadderI.mem_multDomain_iff_gap_zero_of_unital
+#print axioms SymmetryLadderI.iterate_adjoint_conjTranspose
+#print axioms SymmetryLadderI.stable_star_inverse_of_unital
+#print axioms SymmetryLadderI.wall_fixed_not_multDomain
+#print axioms SymmetryLadderI.stable_faithful_wall
+-- lane M3 (MarkovConserved, LocksAndSpread, TwoStateFlow: every new theorem)
+#print axioms SymmetryLadderJ.classLimit_nonneg
+#print axioms SymmetryLadderJ.two_valued_variance
+#print axioms SymmetryLadderJ.alt_changes_along_every_step
+#print axioms SymmetryLadderJ.signed_commute_wall
+#print axioms SymmetryLadderJ.signed_telescope_wall
+#print axioms SymmetryLadderJ.swap_mass_wall
+#print axioms SymmetryLadderJ.swap_spread_wall
+#print axioms SymmetryLadderJ.swapRest4_stochastic
+#print axioms SymmetryLadderJ.unreached_absorbed_wall
+#print axioms SymmetryLadderD.const_along_nonzero_iff_commute
+#print axioms SymmetryLadderLaneE.TwoState.det_gen_sub
+#print axioms SymmetryLadderLaneE.TwoState.gen_eigen_iff
+#print axioms SymmetryLadderLaneE.TwoState.gen_rows_eq_iff
+#print axioms SymmetryLadderLaneE.TwoState.P_eigen_iff
+-- lane P3 (core, through RealStorage and ReflectionPairing: main new theorems)
+#print axioms Becoming.SymmetryLadder.closure_symm_iff_dne
+#print axioms Becoming.WeightedCourses.potential_set_iff_form
+#print axioms Becoming.WeightedCourses.dichotomy_gives_wem
+#print axioms Becoming.WeightedCourses.Potential.and_differences
+#print axioms Becoming.WeightedCourses.threeCounted_not_readings
+#print axioms Becoming.WeightedCourses.readings_of_counted
+#print axioms Becoming.WeightedCourses.readings_iff_counted
+#print axioms Becoming.WeightedCourses.potential_set_iff_counted
+#print axioms Becoming.WeightedCourses.readings_need_distinct
+#print axioms Becoming.WeightedCourses.Walls.append_right_cancel
+#print axioms Becoming.WeightedCourses.Walls.cycle_needs_commuting
+#print axioms Becoming.WeightedCourses.Walls.assoc_needed

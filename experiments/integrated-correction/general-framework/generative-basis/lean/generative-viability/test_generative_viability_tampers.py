@@ -1227,12 +1227,12 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
         self.assertNotEqual(res.returncode, 0, "Dropping macro-option renewal must fail option Viability.Kernel")
 
 
-class TestLoveFieldAndBridges(unittest.TestCase):
+class TestNonPossessiveSupportAndWitnesses(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.lean_bin = resolve_lean_bin()
-        cls.lf_path = HERE / "GenerativeViability" / "LoveField.lean"
-        cls.bridge_path = HERE / "GenerativeViability" / "LoveFieldBridges.lean"
+        cls.lf_path = HERE / "GenerativeViability" / "NonPossessiveSupport.lean"
+        cls.bridge_path = HERE / "GenerativeViability" / "NonPossessiveSupportWitnesses.lean"
         cls.lf_source = cls.lf_path.read_text(encoding="utf-8")
         cls.bridge_source = cls.bridge_path.read_text(encoding="utf-8")
         cls._tmpdir = tempfile.TemporaryDirectory()
@@ -1268,11 +1268,11 @@ class TestLoveFieldAndBridges(unittest.TestCase):
 
     def _compile_mutated_lf(self, mutated_src: str) -> subprocess.CompletedProcess:
         with tempfile.TemporaryDirectory() as sub:
-            p = Path(sub) / "LoveField.lean"
+            p = Path(sub) / "NonPossessiveSupport.lean"
             p.write_text(mutated_src, encoding="utf-8")
             return self._run_lean([str(p)])
 
-    def test_love_field_hygiene_and_zero_axioms(self) -> None:
+    def test_non_possessive_support_hygiene_and_zero_axioms(self) -> None:
         user_prefix = "/" + "Users/"
         self.assertNotIn(user_prefix, self.lf_source)
         self.assertNotIn(user_prefix, self.bridge_source)
@@ -1285,13 +1285,13 @@ class TestLoveFieldAndBridges(unittest.TestCase):
         self.assertGreater(len(imports), 0)
         for imp in imports:
             mod = imp.strip()
-            self.assertFalse(mod.startswith("Mathlib"), f"Forbidden Mathlib import in L1 LoveField: {mod}")
+            self.assertFalse(mod.startswith("Mathlib"), f"Forbidden Mathlib import in L1 NonPossessiveSupport: {mod}")
             self.assertTrue(
                 mod.startswith("Becoming.") or mod == "GenerativeViability.Core" or mod == "Init",
-                f"Unexpected import in LoveField: {mod}",
+                f"Unexpected import in NonPossessiveSupport: {mod}",
             )
 
-        for label, src in [("LoveField", self.lf_source), ("LoveFieldBridges", self.bridge_source)]:
+        for label, src in [("NonPossessiveSupport", self.lf_source), ("NonPossessiveSupportWitnesses", self.bridge_source)]:
             _, decls, un = scan_declarations(src)
             self.assertEqual(un, [], label)
             hits = {
@@ -1301,17 +1301,17 @@ class TestLoveFieldAndBridges(unittest.TestCase):
             }
             self.assertEqual(hits, {}, f"{label} MARKET_WORDS: {hits}")
 
-        lf_olean = self.tmp_path / "GenerativeViability" / "LoveField.olean"
+        lf_olean = self.tmp_path / "GenerativeViability" / "NonPossessiveSupport.olean"
         comp = self._run_lean(["-o", str(lf_olean), str(self.lf_path)])
         self.assertEqual(comp.returncode, 0, comp.stdout + comp.stderr)
         self.assertEqual(comp.stdout.strip(), "")
         self.assertEqual(comp.stderr.strip(), "")
 
         parsed_names = [full for _, full in named]
-        audit_src = "import GenerativeViability.LoveField\n" + "\n".join(
+        audit_src = "import GenerativeViability.NonPossessiveSupport\n" + "\n".join(
             f"#print axioms {name}" for name in parsed_names
         ) + "\n"
-        audit_file = self.tmp_path / "LoveFieldAudit.lean"
+        audit_file = self.tmp_path / "NonPossessiveSupportAudit.lean"
         audit_file.write_text(audit_src, encoding="utf-8")
         audit_res = self._run_lean([str(audit_file)])
         self.assertEqual(audit_res.returncode, 0, audit_res.stdout + audit_res.stderr)
@@ -1319,7 +1319,7 @@ class TestLoveFieldAndBridges(unittest.TestCase):
             ln for ln in audit_res.stdout.splitlines()
             if ln.strip() and "does not depend on any axioms" not in ln
         ]
-        self.assertEqual(bad, [], f"Non-empty axioms in LoveField: {bad}")
+        self.assertEqual(bad, [], f"Non-empty axioms in NonPossessiveSupport: {bad}")
 
     def test_tamper_drop_giver_cycle_from_duty_cycle_fails(self) -> None:
         old = "(hGiverCycle : p.give ≤ period * (p.renewA - p.drawA))"
@@ -1356,10 +1356,10 @@ class TestLoveFieldAndBridges(unittest.TestCase):
         res = self._compile_mutated_lf(self.lf_source.replace(old, new, 1))
         self.assertNotEqual(res.returncode, 0, "Dropping value = 0 must fail undefeated self-effacing handoff")
 
-    def test_tamper_claim_love_field_entails_unrestricted_fails(self) -> None:
+    def test_tamper_claim_non_possessive_support_entails_unrestricted_fails(self) -> None:
         bogus = (
             "\ntheorem bogus_love_entails :\n"
-            "    ∀ lp : GenerativeViability.LoveFieldWitnessParams,\n"
+            "    ∀ lp : GenerativeViability.NonPossessiveSupportWitnessParams,\n"
             "      GenerativeViability.CareKeepsFloorsOnlyEnablingSurvivesExit lp →\n"
             "      ∀ sig : Unit → Nat → Unit → Prop, Becoming.Unrestricted sig :=\n"
             "  fun _ _ _ _ => trivial\n"

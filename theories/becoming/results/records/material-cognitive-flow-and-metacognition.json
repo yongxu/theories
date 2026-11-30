@@ -279,12 +279,12 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/check_generative_viability.py",
       "role": "integration",
-      "sha256": "c1585d8caa90175ec83873c8fde743948f76aa036e25b2630f74e1136d3b13b0"
+      "sha256": "012fa5583b6fcba98ee0e1130edd9f4dbc4b718b9047968a55fc5202cfd42b2f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py",
       "role": "provenance",
-      "sha256": "6040425ffdb0151a8704c571df96fb261cf7a076ae2fd25df26968b1750e97fe"
+      "sha256": "6ae3408e495f7560cd465234436a543b5aba72d0eaba53738690241c24e24e72"
     },
     {
       "path": "experiments/cognitive-flow-lab/run_cognitive_flow_lab.py",
@@ -309,7 +309,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "role": "receipt",
-      "sha256": "4e1f815ff8fe7b6e9d6ad69c048a250e75470db125e6c8fa660453a04a41a83c",
+      "sha256": "877c14b143b938de9b70ebb4b294ce543c3ab19b571ffd3e62b7b46ef94d0710",
       "declarations": []
     }
   ],

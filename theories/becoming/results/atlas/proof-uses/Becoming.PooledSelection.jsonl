@@ -1,0 +1,22 @@
+{"name": "Becoming.PooledSelection.AmongWinsCase.among_forced", "uses": ["Becoming.PooledSelection.AmongWinsCase.binary", "Becoming.PooledSelection.AmongWinsCase.each_not_for", "Becoming.PooledSelection.AmongWinsCase.sized", "Becoming.PooledSelection.reversal_forces_among_means", "Becoming.PooledShares.below_of_ble", "Becoming.SelectionLevels.equal", "Becoming.SelectionLevels.means_lt_iff_among"]}
+{"name": "Becoming.PooledSelection.AmongWinsCase.binary", "uses": []}
+{"name": "Becoming.PooledSelection.AmongWinsCase.each_not_for", "uses": ["Becoming.PooledShares.le_of_ble"]}
+{"name": "Becoming.PooledSelection.AmongWinsCase.sized", "uses": ["Becoming.SelectionLevels.equal"]}
+{"name": "Becoming.PooledSelection.EveryGroupAgainst.alike_needed", "uses": ["Becoming.PooledSelection.EveryGroupAgainst.binary", "Becoming.PooledSelection.EveryGroupAgainst.each_against", "Becoming.PooledSelection.EveryGroupAgainst.sized", "Becoming.PooledSelection.EveryGroupAgainst.whole_for", "Becoming.PooledShares.not_le_of_below"]}
+{"name": "Becoming.PooledSelection.EveryGroupAgainst.binary", "uses": []}
+{"name": "Becoming.PooledSelection.EveryGroupAgainst.each_against", "uses": ["Becoming.PooledShares.below_of_ble"]}
+{"name": "Becoming.PooledSelection.EveryGroupAgainst.every_group_against_whole_for", "uses": ["Becoming.PooledSelection.EveryGroupAgainst.binary", "Becoming.PooledSelection.EveryGroupAgainst.each_against", "Becoming.PooledSelection.EveryGroupAgainst.sized", "Becoming.PooledSelection.EveryGroupAgainst.whole_for", "Becoming.PooledSelection.reversal_forces_among_means"]}
+{"name": "Becoming.PooledSelection.EveryGroupAgainst.positive_multiple_needed", "uses": ["Becoming.PooledSelection.EveryGroupAgainst.binary", "Becoming.PooledSelection.EveryGroupAgainst.each_against", "Becoming.PooledSelection.EveryGroupAgainst.whole_for", "Becoming.PooledShares.not_le_of_below"]}
+{"name": "Becoming.PooledSelection.EveryGroupAgainst.sized", "uses": []}
+{"name": "Becoming.PooledSelection.EveryGroupAgainst.whole_for", "uses": ["Becoming.PooledShares.below_of_ble"]}
+{"name": "Becoming.PooledSelection.alike_weights", "uses": ["Becoming.Naturals.add_left_cancel", "Becoming.PooledSelection.of_mem_whole", "Becoming.PooledSelection.size_split", "Becoming.SelectionLevels.whole_length", "Becoming.SelectionLevels.whole_total", "Becoming.add_mul_split", "Becoming.mul_assoc_nat", "Becoming.mul_turn", "Becoming.total_congr_on", "Becoming.total_mul"]}
+{"name": "Becoming.PooledSelection.balance_turned", "uses": ["Becoming.PooledSelection.meanShare_balance"]}
+{"name": "Becoming.PooledSelection.meanShare_balance", "uses": ["Becoming.Naturals.add_left_cancel", "Becoming.PooledSelection.size_split", "Becoming.SelectionTerm.covariation", "Becoming.add_mul_split", "Becoming.total_add", "Becoming.total_congr_on"]}
+{"name": "Becoming.PooledSelection.meanShare_whole", "uses": ["Becoming.PooledShares.poolAll_map", "Becoming.SelectionLevels.whole_total", "Becoming.SelectionLevels.whole_weighted"]}
+{"name": "Becoming.PooledSelection.not_for_iff_not_above", "uses": ["Becoming.PooledSelection.balance_turned", "Becoming.SelectionTerm.lt_iff_of_balance"]}
+{"name": "Becoming.PooledSelection.of_mem_whole", "uses": ["Becoming.Reproduction.mem_flatMap_cases"]}
+{"name": "Becoming.PooledSelection.pooled_not_above_of_alike", "uses": ["Becoming.PooledSelection.alike_weights", "Becoming.PooledSelection.meanShare_whole", "Becoming.PooledSelection.weighted_zero", "Becoming.PooledShares.poolAll_le_of_alike"]}
+{"name": "Becoming.PooledSelection.reversal_forces_among_means", "uses": ["Becoming.PooledSelection.not_for_iff_not_above", "Becoming.PooledSelection.of_mem_whole", "Becoming.PooledSelection.selects_for_iff_above", "Becoming.SelectionLevels.among_for_of_rises_sized", "Becoming.total_le"]}
+{"name": "Becoming.PooledSelection.selects_for_iff_above", "uses": ["Becoming.PooledSelection.balance_turned", "Becoming.SelectionTerm.lt_iff_of_balance"]}
+{"name": "Becoming.PooledSelection.size_split", "uses": ["Becoming.total_add", "Becoming.total_congr_on", "Becoming.total_ones"]}
+{"name": "Becoming.PooledSelection.weighted_zero", "uses": []}

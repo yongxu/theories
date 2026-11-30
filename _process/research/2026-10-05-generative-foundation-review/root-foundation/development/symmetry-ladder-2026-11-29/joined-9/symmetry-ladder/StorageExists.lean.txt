@@ -1,0 +1,311 @@
+import Mathlib.Data.Real.Archimedean
+import Mathlib.Tactic
+
+/-!
+# Storage exists exactly where extraction is bounded (row SY, lane E, stage 2)
+
+Steps `step x a y` of a process, each with a real net supply `s x a`. A storage is a
+nonnegative `φ` with `φ y ≤ φ x + s x a` across each step. This file proves, for any state
+space:
+
+* a storage exists exactly where, from each configuration `x`, what the courses from `x` can
+  extract (the negative of their total supply) is bounded above (`storage_exists_iff`);
+* the supremum of that extraction, Willems' available storage, is then the least storage
+  (`isLeast_availableStorage`);
+* a course returning to its start has nonnegative total supply under any storage
+  (`IsStorage.cycle_nonneg`, `cycle_nonneg_of_storage_exists`);
+* with finitely many states and actions the converse holds: a storage exists exactly where
+  every course returning to its start has nonnegative total supply
+  (`storage_exists_iff_of_finite`). By cycle removal (`exists_simple_le`), a course from `x`
+  extracts at most what a course visiting each state once extracts (`SCourse`), and such a
+  course has fewer steps than there are states. Known in another form: on a finite digraph a
+  potential exists exactly where no cycle is negative (attributed to Gallai, as stated in the
+  lecture notes at `review/LITERATURE.md` S9), and Willems' available storage (S7, as stated in
+  secondary sources) is the least nonnegative one; `review/LITERATURE.md` item 8 of its third
+  section outlines this finite converse.
+
+Walls. The wall needs both the floor `0 ≤ φ` and infinitely many states or actions. `Ramp`: on
+the natural numbers, the step `n ↦ n + 1` with supply `-1` has every returning course of
+nonnegative supply, and no storage (`Ramp.no_storage`); without the floor, the signed
+`φ n = -n` meets the bound across every step (`Ramp.signed_bound`). `Fan`: on two states, the
+steps `0 → 1` with supply `-n`, one for each `n : ℕ`, have every returning course of
+nonnegative supply, and no storage (`Fan.no_storage`): the infinity may sit in the actions. With
+finitely many states and actions no such wall exists (`storage_exists_iff_of_finite`). So "no
+cycle gains" does not give a nonnegative storage in general; the bound on extraction is what
+does.
+-/
+
+namespace SymmetryLadderLaneE
+
+variable {S : Type*} {A : Type*}
+
+/-- `Course step s x z σ`: a finite chain of steps from `x` to `z` whose supplies sum to `σ`. -/
+inductive Course (step : S → A → S → Prop) (s : S → A → ℝ) : S → S → ℝ → Prop where
+  | nil (x : S) : Course step s x x 0
+  | cons {x y z : S} {a : A} {σ : ℝ} :
+      step x a y → Course step s y z σ → Course step s x z (s x a + σ)
+
+/-- A storage: nonnegative, and across each step what stands after is within what stood before
+plus the step's supply. -/
+def IsStorage (step : S → A → S → Prop) (s : S → A → ℝ) (φ : S → ℝ) : Prop :=
+  (∀ x, 0 ≤ φ x) ∧ ∀ x a y, step x a y → φ y ≤ φ x + s x a
+
+/-- What the courses from `x` can extract: the negatives of their total supplies. -/
+def Extractable (step : S → A → S → Prop) (s : S → A → ℝ) (x : S) : Set ℝ :=
+  {e | ∃ z σ, Course step s x z σ ∧ e = -σ}
+
+/-- The available storage at `x`: the supremum of what the courses from `x` can extract. -/
+noncomputable def availableStorage (step : S → A → S → Prop) (s : S → A → ℝ) (x : S) : ℝ :=
+  sSup (Extractable step s x)
+
+variable {step : S → A → S → Prop} {s : S → A → ℝ} {φ : S → ℝ}
+
+/-- A storage bounds every course: `φ z ≤ φ x + σ` for a course from `x` to `z` with total
+supply `σ`. -/
+theorem IsStorage.course (h : IsStorage step s φ) {x z : S} {σ : ℝ}
+    (c : Course step s x z σ) : φ z ≤ φ x + σ := by
+  induction c with
+  | nil x => simp
+  | cons st _ ih =>
+    have := h.2 _ _ _ st
+    linarith
+
+/-- The empty course extracts nothing, so `0` is always extractable. -/
+theorem zero_mem_extractable (x : S) : (0 : ℝ) ∈ Extractable step s x :=
+  ⟨x, 0, Course.nil x, by simp⟩
+
+/-- Under a storage `φ`, nothing a course from `x` extracts exceeds `φ x`. -/
+theorem IsStorage.extract_le (h : IsStorage step s φ) (x : S) :
+    ∀ e ∈ Extractable step s x, e ≤ φ x := by
+  rintro e ⟨z, σ, c, rfl⟩
+  have h1 := h.course c
+  have h2 := h.1 z
+  linarith
+
+/-- Where the extraction from every configuration is bounded above, the available storage is a
+storage. -/
+theorem availableStorage_isStorage (hb : ∀ x, BddAbove (Extractable step s x)) :
+    IsStorage step s (availableStorage step s) := by
+  refine ⟨fun x => le_csSup (hb x) (zero_mem_extractable x), fun x a y st => ?_⟩
+  have hne : (Extractable step s y).Nonempty := ⟨0, zero_mem_extractable y⟩
+  refine csSup_le hne ?_
+  rintro e ⟨z, σ, c, rfl⟩
+  have hm : -(s x a + σ) ∈ Extractable step s x := ⟨z, _, Course.cons st c, rfl⟩
+  have := le_csSup (hb x) hm
+  unfold availableStorage
+  linarith
+
+/-- The available storage is below every storage. -/
+theorem availableStorage_le (h : IsStorage step s φ) (x : S) :
+    availableStorage step s x ≤ φ x :=
+  csSup_le ⟨0, zero_mem_extractable x⟩ (h.extract_le x)
+
+/-- **A storage exists exactly where, from each configuration, what courses can extract is
+bounded above.** -/
+theorem storage_exists_iff :
+    (∃ φ, IsStorage step s φ) ↔ ∀ x, BddAbove (Extractable step s x) :=
+  ⟨fun ⟨φ, h⟩ x => ⟨φ x, h.extract_le x⟩,
+   fun hb => ⟨availableStorage step s, availableStorage_isStorage hb⟩⟩
+
+/-- **Where extraction is bounded, the available storage is the least storage** in the
+pointwise order. -/
+theorem isLeast_availableStorage (hb : ∀ x, BddAbove (Extractable step s x)) :
+    IsLeast {φ | IsStorage step s φ} (availableStorage step s) :=
+  ⟨availableStorage_isStorage hb, fun _ hφ x => availableStorage_le hφ x⟩
+
+/-- Under a storage, a course returning to its start has nonnegative total supply. -/
+theorem IsStorage.cycle_nonneg (h : IsStorage step s φ) {x : S} {σ : ℝ}
+    (c : Course step s x x σ) : 0 ≤ σ := by
+  have := h.course c
+  linarith
+
+/-- Where a storage exists, every course returning to its start has nonnegative total supply. -/
+theorem cycle_nonneg_of_storage_exists (h : ∃ φ, IsStorage step s φ) {x : S} {σ : ℝ}
+    (c : Course step s x x σ) : 0 ≤ σ :=
+  h.elim fun _ hφ => hφ.cycle_nonneg c
+
+/-! ## Wall: no gaining cycle, yet no storage -/
+
+namespace Ramp
+
+/-- The step `n ↦ n + 1` on the natural numbers. -/
+def rampStep : ℕ → Unit → ℕ → Prop := fun n _ m => m = n + 1
+
+/-- Each step has supply `-1`: it extracts one unit. -/
+def rampSupply : ℕ → Unit → ℝ := fun _ _ => -1
+
+/-- Along the ramp a course from `x` to `z` with supply `σ` has `z = x - σ`. -/
+theorem course_end {x z : ℕ} {σ : ℝ} (c : Course rampStep rampSupply x z σ) :
+    (z : ℝ) = x - σ := by
+  induction c with
+  | nil x => simp
+  | @cons x y z a σ st _ ih =>
+    have hy : y = x + 1 := st
+    subst hy
+    simp only [rampSupply]
+    push_cast at ih
+    linarith
+
+/-- Every course of the ramp returning to its start has nonnegative (indeed zero) supply. -/
+theorem cycle_nonneg {x : ℕ} {σ : ℝ} (c : Course rampStep rampSupply x x σ) : 0 ≤ σ := by
+  have := course_end c
+  linarith
+
+/-- **The ramp has no storage**, although no returning course gains. -/
+theorem no_storage : ¬ ∃ φ, IsStorage rampStep rampSupply φ := by
+  rintro ⟨φ, h0, hs⟩
+  have key : ∀ n : ℕ, φ n ≤ φ 0 - n := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      have := hs n () (n + 1) rfl
+      simp only [rampSupply] at this
+      push_cast
+      linarith
+  obtain ⟨n, hn⟩ := exists_nat_gt (φ 0)
+  have := key n
+  have := h0 n
+  linarith
+
+/-- **Without the floor the ramp has a signed storage.** `φ n = -n` meets
+`φ y ≤ φ x + s x a` across every step of the ramp (with equality); only `0 ≤ φ` fails. -/
+theorem signed_bound :
+    ∀ x a y, rampStep x a y → -((y : ℕ) : ℝ) ≤ -((x : ℕ) : ℝ) + rampSupply x a := by
+  intro x a y h
+  have hy : y = x + 1 := h
+  subst hy
+  simp only [rampSupply]
+  push_cast
+  linarith
+
+end Ramp
+
+/-! ## Wall: two states, infinitely many actions -/
+
+namespace Fan
+
+/-- From `0` to `1`, one step for each `n : ℕ`. -/
+def fanStep : Fin 2 → ℕ → Fin 2 → Prop := fun x _ y => x = 0 ∧ y = 1
+
+/-- The step `n` extracts `n`. -/
+def fanSupply : Fin 2 → ℕ → ℝ := fun _ n => -n
+
+/-- A course from `1` makes no step. -/
+theorem course_from_one {x z : Fin 2} {σ : ℝ} (c : Course fanStep fanSupply x z σ) :
+    x = 1 → z = 1 ∧ σ = 0 := by
+  induction c with
+  | nil x => exact fun h => ⟨h, rfl⟩
+  | cons st _ _ =>
+    intro h
+    exact absurd (st.1.symm.trans h) (by decide)
+
+/-- Every course returning to its start has supply `0`, so nonnegative. -/
+theorem cycle_nonneg {x : Fin 2} {σ : ℝ} (c : Course fanStep fanSupply x x σ) : 0 ≤ σ := by
+  cases c with
+  | nil => exact le_rfl
+  | cons st c' =>
+    have h := (course_from_one c' st.2).1
+    exact absurd (st.1.symm.trans h) (by decide)
+
+/-- **Two states, no gaining cycle, no storage.** A storage would have `φ 1 ≤ φ 0 - n` for
+every `n`, against `0 ≤ φ 1`. -/
+theorem no_storage : ¬ ∃ φ, IsStorage fanStep fanSupply φ := by
+  rintro ⟨φ, h0, hs⟩
+  obtain ⟨n, hn⟩ := exists_nat_gt (φ 0)
+  have h1 := hs 0 n 1 ⟨rfl, rfl⟩
+  have h2 := h0 1
+  simp only [fanSupply] at h1
+  linarith
+
+end Fan
+
+/-! ## The finite converse: no gaining cycle gives a storage -/
+
+/-- `SCourse step s x z σ l`: a course from `x` to `z` with total supply `σ` visiting the states
+of `l` in order (`l` begins with `x` and ends with `z`), each once. -/
+inductive SCourse (step : S → A → S → Prop) (s : S → A → ℝ) : S → S → ℝ → List S → Prop where
+  | nil (x : S) : SCourse step s x x 0 [x]
+  | cons {x y z : S} {a : A} {σ : ℝ} {l : List S} :
+      step x a y → SCourse step s y z σ l → x ∉ l → SCourse step s x z (s x a + σ) (x :: l)
+
+/-- A course visiting each state once visits no state twice. -/
+theorem SCourse.nodup {x z : S} {σ : ℝ} {l : List S} (c : SCourse step s x z σ l) :
+    l.Nodup := by
+  induction c with
+  | nil x => exact List.nodup_singleton x
+  | cons _ _ hx ih => exact List.nodup_cons.mpr ⟨hx, ih⟩
+
+/-- A course visiting each state once splits at each state it visits: a course to it and a
+course visiting each state once from it, with the supplies adding up. -/
+theorem SCourse.split_at {y z : S} {τ : ℝ} {l : List S} (c : SCourse step s y z τ l) :
+    ∀ {w : S}, w ∈ l →
+      ∃ τ₁ τ₂ l₂, Course step s y w τ₁ ∧ SCourse step s w z τ₂ l₂ ∧ τ = τ₁ + τ₂ := by
+  induction c with
+  | nil x =>
+    intro w hw
+    obtain rfl := List.mem_singleton.mp hw
+    exact ⟨0, 0, [_], Course.nil _, SCourse.nil _, (add_zero 0).symm⟩
+  | @cons x y z a σ l st c hx ih =>
+    intro w hw
+    rcases List.mem_cons.mp hw with rfl | hw'
+    · exact ⟨0, _, _, Course.nil _, SCourse.cons st c hx, (zero_add _).symm⟩
+    · obtain ⟨τ₁, τ₂, l₂, c₁, c₂, e⟩ := ih hw'
+      exact ⟨s x a + τ₁, τ₂, l₂, Course.cons st c₁, c₂, by rw [e, add_assoc]⟩
+
+/-- **Cycle removal.** Where every course returning to its start has nonnegative supply, every
+course from `x` to `z` has a course from `x` to `z` visiting each state once, of no greater
+supply. -/
+theorem exists_simple_le (hcyc : ∀ x σ, Course step s x x σ → 0 ≤ σ) {x z : S} {σ : ℝ}
+    (c : Course step s x z σ) : ∃ σ' l, SCourse step s x z σ' l ∧ σ' ≤ σ := by
+  induction c with
+  | nil x => exact ⟨0, [x], SCourse.nil x, le_rfl⟩
+  | @cons x y z a σ st c ih =>
+    obtain ⟨τ, l, sc, hτ⟩ := ih
+    by_cases hx : x ∈ l
+    · obtain ⟨τ₁, τ₂, l₂, c₁, c₂, e⟩ := sc.split_at hx
+      have hcy := hcyc x _ (Course.cons st c₁)
+      exact ⟨τ₂, l₂, c₂, by linarith⟩
+    · exact ⟨s x a + τ, x :: l, SCourse.cons st sc hx, by linarith⟩
+
+/-- A course visiting the states of `l` once extracts at most `(l.length - 1) * m`, where `m`
+bounds what each step extracts. -/
+theorem SCourse.extract_le {m : ℝ} (hm : ∀ x a, -s x a ≤ m) {x z : S} {τ : ℝ} {l : List S}
+    (c : SCourse step s x z τ l) : -τ ≤ (l.length : ℝ) * m - m := by
+  induction c with
+  | nil x => simp
+  | @cons x y z a σ l st c hx ih =>
+    have := hm x a
+    rw [List.length_cons, Nat.cast_succ, add_mul, one_mul]
+    linarith
+
+/-- **With finitely many states and actions, a storage exists exactly where no cycle gains.** For
+`S` and `A` finite: `(∃ φ, IsStorage step s φ) ↔ ∀ x σ, Course step s x x σ → 0 ≤ σ`. One way is
+`cycle_nonneg_of_storage_exists`. The other: by `exists_simple_le` and `SCourse.extract_le`, what a
+course from `x` extracts is at most `card S * m` with `m = ∑ |s x a|`, so extraction is bounded and
+`storage_exists_iff` applies (the storage is then the available storage,
+`isLeast_availableStorage`). The `Ramp` and `Fan` walls show that neither finiteness can be
+dropped. -/
+theorem storage_exists_iff_of_finite [Fintype S] [Fintype A] :
+    (∃ φ, IsStorage step s φ) ↔ ∀ x σ, Course step s x x σ → 0 ≤ σ := by
+  refine ⟨fun h x σ c => cycle_nonneg_of_storage_exists h c, fun hcyc => ?_⟩
+  have hm : ∀ x a, -s x a ≤ ∑ p : S × A, |s p.1 p.2| := fun x a =>
+    (neg_le_abs (s x a)).trans
+      (Finset.single_le_sum (f := fun p : S × A => |s p.1 p.2|) (fun p _ => abs_nonneg _)
+        (Finset.mem_univ (x, a)))
+  have hm0 : 0 ≤ ∑ p : S × A, |s p.1 p.2| := Finset.sum_nonneg fun p _ => abs_nonneg _
+  refine storage_exists_iff.mpr fun x =>
+    ⟨(Fintype.card S : ℝ) * ∑ p : S × A, |s p.1 p.2|, ?_⟩
+  rintro e ⟨z, σ, c, rfl⟩
+  obtain ⟨σ', l, sc, hle⟩ := exists_simple_le hcyc c
+  have h1 := sc.extract_le hm
+  have h2 : (l.length : ℝ) ≤ Fintype.card S := by exact_mod_cast sc.nodup.length_le_card
+  have h3 := mul_le_mul_of_nonneg_right h2 hm0
+  linarith
+
+end SymmetryLadderLaneE
+
+#print axioms SymmetryLadderLaneE.storage_exists_iff_of_finite
+#print axioms SymmetryLadderLaneE.Ramp.signed_bound
+#print axioms SymmetryLadderLaneE.Fan.no_storage
+#print axioms SymmetryLadderLaneE.Fan.cycle_nonneg

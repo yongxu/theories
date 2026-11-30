@@ -2,6 +2,7 @@ import Becoming.ContinuedClasses
 import Becoming.Decidedness
 import Becoming.Diagonal
 import Becoming.GrammarTransport
+import Becoming.LinearGluing
 
 /-!
 # The World as a model of the grammar, both ways, and where amounts fail (表示)
@@ -55,8 +56,10 @@ of the World modules; no single statement says every World notion is a grammar t
   is `a`", for an inhabited type of relata.
   * Every world's conservation has this form by definition (`World.conserves_form`).
   * Conversely, every relation of the form is some world's (`World.ofConservationForm_conserves`).
-  * Through one conserving pair it is labelled by standings, so it is difunctional
-    (`World.conserves_iff_same_level`, `World.conserves_difunctional`).
+  * Through one conserving pair it is labelled by standings (`World.conserves_iff_same_level`).
+  * It is difunctional as the whole-number case of the exchange law of separable sums: one call of
+    `Amounts.difunctional_of_exchange` (`Becoming.LinearGluing`) at `Amounts.whole`
+    (`World.conserves_difunctional`).
 * *Decidedness.* Conservation and the other relations amounts induce are decided
   (`World.conserves_decided`, `World.amounts_decided`); on one relatum, conservation is a proposition
   `Q` across every step exactly where `Q` is decided (`World.conservation_iff_decided`), a lemma of
@@ -384,11 +387,18 @@ theorem conserves_iff_same_level {w : World} {t : Nat} {g f : w.Relatum} (h : w.
    fun same => Eq.subst (motive := fun n => n + w.flow.taken t g = w.web.level t g + w.flow.given t g)
      same.symm h⟩
 
-/-- So conservation is difunctional. -/
+/-- **Conservation is difunctional**, the whole-number case of the exchange law of separable sums:
+`f`'s standing after the step with what is taken from `g` is a sum of a function of each, and `g`'s
+standing with what is given to it does not depend on `f`, so it is one call of
+`Amounts.difunctional_of_exchange` at `Amounts.whole`, whose addition cancels. -/
 theorem conserves_difunctional {w : World} {t : Nat} {g g' f f' : w.Relatum}
     (h₁ : w.Conserves t g f) (h₂ : w.Conserves t g' f) (h₃ : w.Conserves t g' f') :
     w.Conserves t g f' :=
-  (conserves_iff_same_level h₁ f').mpr ((conserves_iff_same_level h₂ f').mp h₃)
+  Amounts.difunctional_of_exchange (M := Amounts.whole) (fun _ _ c same => add_right_cancel c same)
+    (F := fun x y => w.web.level (t + 1) y + w.flow.taken t x)
+    (G := fun x _ => w.web.level t x + w.flow.given t x)
+    (Amounts.exchange_of_sum (fun y => w.web.level (t + 1) y) (fun x => w.flow.taken t x))
+    (Amounts.exchange_of_left (fun x => w.web.level t x + w.flow.given t x)) h₁ h₂ h₃
 
 /-- Conservation is decided. -/
 theorem conserves_decided (w : World) (t : Nat) (g f : w.Relatum) : Decided (w.Conserves t g f) :=

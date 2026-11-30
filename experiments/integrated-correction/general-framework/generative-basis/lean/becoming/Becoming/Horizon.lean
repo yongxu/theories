@@ -65,7 +65,9 @@ runs unchanged. With no premise:
   adhering to it (`adheres_passes`). It is refutable given Markov's principle
   (`refutable_passes`), and asked of every process exactly then
   (`refutable_passes_iff_markov`): what a refuting history must find is a failed test it is
-  only known not to miss.
+  only known not to miss. One process already asks that much: at the Boolean sequences, the test
+  at `n` failing where move `n` is `true`, the reading is refutable exactly under Markov's
+  principle (`Sequences.refutable_passes_iff_markov`), and the law for every process calls it.
 
 No ethical predicate, ranking or axiom occurs. Whether an actual history continues
 one way or the other is a question for inquiry into it.
@@ -445,25 +447,38 @@ theorem never_not_verifiable : ¬ Verifiable (fun r : Run (process Bool) => ¬ E
       never ⟨h, splice_after _ true (Nat.le_refl h)⟩, splice_agree _ h true⟩)
     (fun ⟨_, atTrue⟩ => nomatch atTrue)
 
-end Sequences
-
-/-- **Asked of every process, the reading of tests is refutable exactly under Markov's
-principle.** The witness: the sequences, the test at `n` failing where the move is `true`; a
-refuting horizon for a sequence not false throughout bounds a search for its `true`. -/
+/-- **At the process of Boolean sequences, the reading "every move is `false`" is refutable exactly
+under Markov's principle.** It is the reading of tests at one fixed process, the test at `n` failing
+where move `n` is `true`. (←) is `refutable_passes`. (→): a refuting horizon `h` for the run of a
+sequence not false throughout bounds the search for its `true`. If none lies below `h`
+(`false_below_or_true`), the run taking the sequence before `h` and `false` from `h` on agrees with it
+up to `h` and passes every test. So the strength `refutable_passes_iff_markov` asks of every process
+is already the strength at this one. -/
 theorem refutable_passes_iff_markov :
-    (∀ (S A : Type) (P : Process S A) (fails : Nat → Run P → Bool),
-      ByPrefixes fails → Refutable (Passes fails)) ↔ Markov :=
-  ⟨fun law s notFalse =>
-    match law Unit Bool (Sequences.process Bool) (fun n r => r.act n)
-        (fun n _ _ agree => agree.2 n (Nat.lt_succ_self n)) (Sequences.run s) notFalse with
+    Refutable (Passes (fun n (r : Run (process Bool)) => r.act n)) ↔ Markov :=
+  ⟨fun refutable s notFalse =>
+    match refutable (run s) notFalse with
     | ⟨h, blocked⟩ =>
       match false_below_or_true s h with
       | .inr found => found
       | .inl below => absurd (fun t =>
           match Nat.lt_or_ge t h with
           | .inl before => (if_pos before).trans (below t before)
-          | .inr after => Sequences.splice_after s false after)
-          (blocked (Sequences.splice s h false) (Sequences.splice_agree s h false)),
+          | .inr after => splice_after s false after)
+          (blocked (splice s h false) (splice_agree s h false)),
+   fun markov => refutable_passes markov fun n _ _ agree => agree.2 n (Nat.lt_succ_self n)⟩
+
+end Sequences
+
+/-- **Asked of every process, the reading of tests is refutable exactly under Markov's
+principle.** (←) is `refutable_passes`. (→) is `Sequences.refutable_passes_iff_markov` at its
+witness: the sequences, the test at `n` failing where the move is `true`. -/
+theorem refutable_passes_iff_markov :
+    (∀ (S A : Type) (P : Process S A) (fails : Nat → Run P → Bool),
+      ByPrefixes fails → Refutable (Passes fails)) ↔ Markov :=
+  ⟨fun law => Sequences.refutable_passes_iff_markov.mp
+      (law Unit Bool (Sequences.process Bool) (fun n r => r.act n)
+        fun n _ _ agree => agree.2 n (Nat.lt_succ_self n)),
    fun markov _ _ _ _ byPrefixes => refutable_passes markov byPrefixes⟩
 
 end Becoming

@@ -1,0 +1,93 @@
+{
+ "lane": "percolation",
+ "read": "I read BRIEF.md, FREEZE.md, the percolation line of LANES.md, and SCOUT.json and CRITIC.json, all in full. I read both overlay modules line by line: lanes/percolation/overlay/Becoming/Correlation.lean (541 lines) and WebEnsembles.lean (483 lines). I also read lister/ListCalls.lean, calls.txt, ListCallsDeep.lean and calls-deep.txt, plus build-Correlation.json, run1.log, run2.log and run6.log.\n\nThe build stands for the current files. run6 (02:22:08) is later than the last edit to either file (02:21:51). The copies in ~/.cache/becoming-lean/scratch/overlay-b66931de70e39ea8 have the same sha256 as the overlay files: 7b222da1… for Correlation and 6e96b7cd… for WebEnsembles.\n\nStock Lean opened under L/becoming/Becoming:\n- Typicality: ones, zeros, weight, extend, courses, mem_courses_iff, total_extend, total_congr, total_add, total_mul, total_weight, ones_add_zeros, atLeast, total_le_mem, concentrated.\n- ConditionalWeights: entry_mul_left, mass_eq_total, mass_and_comm, restrict, mass_restrict, whole_restrict, mass_split, Share and Share.le, share, meetsEach, mass_meetsEach, share_meetsEach, deviates, fallsTo, whole_typical, deviates_bound, fallsWithin_bound, fallsTo_bound. Also ahead and behind, from Typicality.\n- Weighted: mass, IncludedOn, mass_mono.\n- FreeEnergyCounting.rearrange, and ClosedCapture.rearrange (the other argument order).\n- Lasting: orbit_mono, below_orbit.\n- Recurrence: Law.orbit, Law.run.\n- Tolerance: AllBut, AllBut.mono_set, tolerating, tolerating_keeps, countTrue, countTrue_add_not, allBut_iff_count, Triad, Triad.ups, tol0.\n- Prelude: Undecided.upto. TypicalRuns: ofRecord.\n\nOther files:\n- WD's branch at 521e0815b, JudgingTogether.lean: jury_tail, jury_vanishes, fair_stays_half, copy_share and mixture_wall all exist.\n- CorrectionPopulation.common_mode_floor exists, real-valued.\n- Reconfiguration.correlated_faults_break_envelope_channel exists.\n- PairChance: err_withholds, still_giving_le and absorbed_share exist.\n\nI searched stmts.jsonl (22957 rows) with Python regexes on name and statement, by shape:\n- the Harris shape (mass·mass ≤ mass(&&)·(p+q)^n), `weight p' q'`, `p * q' ≤ p' * q`;\n- List Bool → List Bool → Prop, rising/upward predicates on List Bool;\n- correlat, harris, kleitman, fkg;\n- List Bool → Nat → Bool, countTrue monotonicity, upto with zeros, atLeast;\n- mass over courses (n+1), foldr products, and reach-like names.\n\nNone of these turned up an existing Harris inequality, monotonicity in the kept share, countTrue monotonicity, or a law for reach along kept links. The atLeast hits were only concentrated, atLeast_le and TypicalRuns.records_concentrated. I did not build or run Lean.",
+ "findings": [
+  {
+   "id": "F1",
+   "theorem": "Correlation.rising_share_mono",
+   "kind": "stops-short",
+   "severity": "medium",
+   "detail": "The statement is true and the proof is right: the step is FreeEnergyCounting.rearrange with a = p*q', b = p'*q, c = a0', d = a1', and the lister confirms the call.\n\nThe order premise is exactly what the law needs, but only one numeric instance shows it: Witness.premises_needed (iii), 2:1 against 1:2.\n\nThe converse is a few lines away:\n- Take A = entry · 0 at n = 1. Its mass under p:q is p, so the conclusion reads p·(p'+q') ≤ p'·(p+q).\n- Cancelling p·p' gives p·q' ≤ p'·q, by Nat.le_of_add_le_add_left.\n\nSo the natural end is an iff: a rising event's share rises from p:q to p':q' for every rising event exactly when the ratios are ordered. That would replace witness (iii).",
+   "end_form": "theorem rising_share_mono_iff {p q p' q' : Nat} : (∀ A, Rising A → ∀ n, mass (courses n) (weight p q) A * (p' + q') ^ n ≤ mass (courses n) (weight p' q') A * (p + q) ^ n) ↔ p * q' ≤ p' * q. The forward direction instantiates A := (entry · 0), n := 1."
+  },
+  {
+   "id": "F2",
+   "theorem": "Correlation.Witness.premises_needed (conjunct iv) and the module docstring",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "Conjunct (iv) checks one pair under the non-product weighting `agree`: the two rising readings entry·0 and entry·1 give 9 ≤ 12. The theorem docstring and the implementer's report go further: 'Product weights are sufficient (harris), not necessary' and 'product weights suffice but are not necessary'.\n\nThat Harris's law does not need product weights would require every pair of rising events to correlate under agree. One pair does not show it.\n\nThe name premises_needed also covers this conjunct, which shows a premise is not needed. The module docstring's 'so do the log-supermodular weights of the FKG inequality' is a citation of Mathlib's fkg, which is fine.",
+   "end_form": "Either reword (iv) to 'this pair stays positively correlated under a non-product weighting', or check every pair. On courses 2 there are 6 up-closed events, so the check is a finite decide over an explicit list. Optionally split (iv) out as Witness.product_not_needed."
+  },
+  {
+   "id": "F3",
+   "theorem": "WebEnsembles.keptThreshold / kept_correlate (the 'connection events' reading)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "Three texts tell the k = 1 case as reach along kept links:\n- keptThreshold's docstring: 'With every k a = 1 this is reach along kept links';\n- kept_correlate: 'with k = 1, that each is reached from the start';\n- the module docstring: 'connection events among them … Harris's original use in percolation'.\n\nNo Lean statement connects the orbit of keptThreshold (fun _ => 1) to a path or reach predicate. The reading is evident from the definition: s a || 1 ≤ countTrue … means some listed wait gave through a kept link. Even so, the crosswalk move to 'carried in part' leans on 'connection events' by recognition.",
+   "end_form": "A lemma: Law.orbit (keptThreshold (fun _ => 1) ups w) s₀ t b = true ↔ ∃ a chain of at most t links (b_{j+1}, i_j) ∈ ups b_j with entry w i_j = true from some a with s₀ a = true to b. Or tie it to the kernel's relational closure of the kept-link relation."
+  },
+  {
+   "id": "F4",
+   "theorem": "Correlation.harris, Correlation.rising_share_mono",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "Both are proved for the same weight p:q at every step, which is Typicality.weight. 'Product weights' in the classical Harris inequality allows a separate p_i:q_i for each coordinate. The induction in harris_step and mono_step would go through unchanged with step-dependent weights: each step's rearrange uses only that step's p and q.\n\nThe docstrings do state the setting ('each step true with weight p'), so this is not a false claim. But the general product form is in reach, and it is what links of different reliabilities need.",
+   "end_form": "harris_steps (ps qs : List (Nat × Nat)): the same inequality over courses of length ps.length, weighted by the product of each step's own p_i or q_i, with (p+q)^n replaced by ∏(p_i+q_i). The current harris is its case with all steps equal."
+  },
+  {
+   "id": "F5",
+   "theorem": "WebEnsembles.threshold_below_exponential / threshold_above",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "The exponential tail covers only the giving side (zeros ≤ f, so at least n−f ones), through Typicality.concentrated. The withholding side (zeros ≥ f+1) keeps only the Chebyshev bound n·p·q/m².\n\nThreshold_below_exponential also has no below-the-window premise. It is concentrated restricted by one inclusion (gives_atLeast), so it re-packs the stock tail. Its name suggests a window statement, but the bound holds for every f with k+f ≤ n.",
+   "end_form": "Add a flip lemma: weight p q w = weight q p (w.map not), with ones and zeros swapped. Then threshold_above_exponential: mass (fun w => !hubGives f n w) * (u^(f+1) * v^n) ≤ (q*u + p*v)^n * v^(f+1). Either give threshold_below_exponential the window premise, or name it gives_tail."
+  },
+  {
+   "id": "F6",
+   "theorem": "WebEnsembles.hubGives",
+   "kind": "name-mismatch",
+   "severity": "low",
+   "detail": "hubGives f n w = toleratingB (fun _ => f) (fun _ => upto n) (entry w) 0. It reads formation 0, and formation 0 is itself one of the n waits in upto n. The docstring tells it as one formation waiting once on each of n formations.\n\nBecause ups and tol are constant, reading at index n gives the same Boolean, so no statement changes. As modelled, though, the 'hub' waits on itself.",
+   "end_form": "Read the formation at index n, outside upto n, or have the docstring say that formation 0 is one of its own waits."
+  },
+  {
+   "id": "F7",
+   "theorem": "WebEnsembles module docstring; threshold_above/threshold_below",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The module and the report say 'the window narrows like 1/√n'. No statement in Lean varies n. This is a reading of the fixed-n Chebyshev bounds and should be labelled as one. Likewise 'From step 2 on the two events coincide' (the triad) is stated without a check; a decide conjunct would settle it.\n\nThe module's opening, 'This module reads ensembles of webs', heads a module in which the triad witness, the threshold window and fixed_web_event_rising read ensembles of starts on a fixed web. The bullets themselves say so correctly. Test (d) passes, with these notes.",
+   "end_form": ""
+  },
+  {
+   "id": "F8",
+   "theorem": "WebEnsembles.threshold_above / threshold_below",
+   "kind": "trivial-or-repacking",
+   "severity": "low",
+   "detail": "By hubGives_eq, the formation's event is Nat.ble (zeros w) f. Each theorem is then fallsTo_bound or deviates_bound after one arithmetic inclusion (falls_arith / rises_arith) and mass_mono.\n\nThey reach Tolerance.tolerating only through the definition of toleratingB. They call neither toleratingB_iff nor allBut_iff_count; the implementer reported this narrowing, so the join with Tolerance is by definition and not by proof term. The new content is a binomial-tail window on 'at most f zeros'.\n\nThe docstrings honestly say 'The bounds are Chebyshev's, through fallsTo_bound and deviates_bound'.",
+   "end_form": ""
+  }
+ ],
+ "sound": [
+  "Correlation.Below.refl, Rising.slice, Rising.slice_le, Rising.and, Falling.and, Falling.not, Rising.not",
+  "Correlation.mass_succ (calls mass_eq_total, total_extend, total_congr, total_add, total_mul, entry_mul_left; lister-confirmed)",
+  "Correlation.harris_step, pair_product, pair_times_sum, form_le, cancel_cross, share_step, mono_step (arithmetic checked by hand)",
+  "Correlation.harris (true for all natural p q n; induction step is FreeEnergyCounting.rearrange(a0,a1,b0,b1); deep lister shows rearrange, mass_succ, slice_le)",
+  "Correlation.rising_falling_anticorrelate (harris on A and !B, then mass_split and cancel_cross; logic checked)",
+  "Correlation.harris_falling (anticorrelate on !A and B, then mass_split and mass_and_comm)",
+  "Correlation.record_never_lowers (a re-packing of harris by mass_restrict, whole_restrict and whole_typical; its docstring says it adds no law, as the critic decided)",
+  "Correlation.joint_of_pairwise, joint_at_least_product, joint_failure_at_least_product",
+  "Correlation.rising_share_mono (sound; see F1 for the iff end)",
+  "Correlation.Witness.premises_needed conjuncts (i)-(iii): anti 0·2<1·1, ¬(1·1≤0·2), ¬(6≤3); values recomputed by hand",
+  "WebEnsembles.orbit_event_rising (calls Lasting.below_orbit with x := orbit (g w)(start w), v := start w'; the law varies with the course)",
+  "WebEnsembles.fixed_web_event_rising (Lasting.orbit_mono)",
+  "WebEnsembles.ensemble_correlate, ensemble_share_mono (compositions, and their docstrings say so)",
+  "WebEnsembles.countTrue_mono, keptThreshold_mono, keptThreshold_more, kept_correlate, kept_share_mono",
+  "WebEnsembles.toleratingB_iff (plumbing over allBut_iff_count), toleratingB_course, toleratingB_mono (through tolerating_keeps)",
+  "WebEnsembles.count_upto_succ, count_zeros, hub_count, hubGives_eq, falls_arith, rises_arith, gives_atLeast",
+  "WebEnsembles.threshold_above, threshold_below, threshold_below_exponential (true as stated; see F5 and F8)",
+  "WebEnsembles.triadStart_rises, triadGives_rising",
+  "WebEnsembles.Witness.shared_link_correlates (left = e0∧e1, right = e0∧e2: 2·2=4<1·8, checked by hand)",
+  "WebEnsembles.Witness.cascade_manufactures_correlation (step 0 16=16, step 1 first=e1∧e2, second=e0∧e2: 4<8; third conjunct is a real instance of toleratingB_course)"
+ ],
+ "summary": "Every statement in both modules is true as stated, and I checked each proof's logic by hand. The builds stand for the current files: run6 came after the last edit, and the scratch copies have the same sha256 as the overlay. Both audits show unclean [] and with_axioms {}.\n\nNothing here is already in the core stock. My regex sweep of stmts.jsonl found no Harris inequality, no monotonicity in the kept share, and no reach law for kept links. The claimed calls hold in the lister output:\n- harris and rising_share_mono call FreeEnergyCounting.rearrange inside their recursion; the operand mapping is right in both.\n- orbit_event_rising calls Lasting.below_orbit, so the law really varies with the course.\n- toleratingB_mono calls tolerating_keeps.\n- The thresholds call fallsTo_bound and deviates_bound; the exponential form calls concentrated.\n\nThe two narrowings the implementer reported are accurate: harris reaches total_extend only through mass_succ, and the thresholds do not call allBut_iff_count.\n\nFindings:\n- **Medium (F1).** rising_share_mono stops short of an iff. Its order premise is necessary for the law as a whole, and the converse is three lines: entry · 0 at n = 1, then cancel p·p'.\n- **Low (F2).** Witness conjunct (iv) checks one pair under the non-product weighting, yet the docstring says 'product weights are not necessary'.\n- **Low (F3).** 'Connection events' and 'reach along kept links' at k = 1 are told, not proved; no lemma ties keptThreshold to a path predicate.\n- **Low (F4).** harris uses the same p:q at every step. The general product form, with a separate weight for each step, is in reach by the same induction.\n- **Low (F5).** Only the giving side has the exponential tail. threshold_below_exponential has no window premise and re-packs concentrated.\n- **Low (F6).** hubGives reads formation 0, which is one of its own waits.\n- **Low (F7).** '1/√n', 'from step 2 the two events coincide' and the module's opening line on 'ensembles of webs' go beyond what is proved; the opening covers parts that read only ensembles of starts.\n- **Low (F8).** The two threshold windows re-read fallsTo_bound and deviates_bound on 'at most f zeros'. They reach Tolerance only through toleratingB's definition.\n\nTests:\n- (1), (2), (3) and (4) are genuine and could have failed. The witness values were computed beforehand in Python, so (2) mostly guards against encoding slips.\n- Test (d), the independent reader check, is done here. None of 'sharp threshold', 'monotone coupling' or 'product weights needed' appears; kleitman, falling_record_never_raises and rising_share_mono_share are absent. 'Ensembles of webs' appears once, qualified (see F7).\n- No test was met only by construction. The cascade witness's tie to Tolerance's run is a real instance of toleratingB_course, though its correlation values are computed on the Boolean form.\n\nThe crosswalk change to carried in part, for positive association and monotonicity in the kept share, is supported. It would rest more firmly with the reach lemma of F3."
+}

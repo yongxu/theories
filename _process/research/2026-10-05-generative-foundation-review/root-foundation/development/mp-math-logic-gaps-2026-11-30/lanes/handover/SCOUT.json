@@ -1,0 +1,143 @@
+{
+ "lane": "handover",
+ "read": "Read in full: the row MP brief; the record of Ren's words for row MP; board rows SY, PL, WD and MP on main (14007180d) and on the payload branches. Row WD: ROW.md; WD1 REPORT, FINDINGS, FIX and HOME; every statement of RuinAndTime.lean (branch claude/wisdom-domains-20261129 at 521e0815b, identical to the tmp overlay). Row PL: PLAN.md, including its set-aside table; the heads and declarations of the 5 core files and 4 Mathlib-side files on claude/probabilistic-learning-20261129 at 20b15e84d. Row SY: HIS-WORDS, THE-LADDER, REGISTER, LITERATURE, BRIEF-10, joined-6/RESULT.md, the heads and declarations of SymmetryLadder, ConjugatePairing, CoarserSteps, RecurrentCore and ReturnInReadings, and the MarkovConserved head (branch at 4ffaffb5a, last fix round CP4/MQ4 under way); the session memory of how SY began. Swept stmts.jsonl by name and by statement shape (ergodic, Kelly, geometric, Galois, Noether, renormal, coarse, Conley, Lyapunov, a variant/V : S → Nat, betting, martingale, no free lunch, search, shatter, Occam). Ran git grep over main's live Lean for the same words. Read the crosswalk dynamics-physics-complexity.md (Conley/attractor, renormalization, Noether lines). Read the landed FreeEnergyCounting head (bound, bound_eq_iff), Lasting (hitTime, orbit_reaches_iff_variant, numeric_needs_decision), Attraction and Recurrence (Returns, returns_of_reachable, returns_iff_always_reachable, Lossless.no_rise), and the Ville head and theorem list. Listed the Mathlib pin's Dynamics/Ergodic, BirkhoffSum, MeanErgodic and SetFamily/Shatter. No Lean was built or run and no file was written.",
+ "existing": [
+  {
+   "decl": "RuinAndTime.mean, mean_max, mean_max_n, allIn, survives, no_uniform_floor",
+   "file": "/Users/ren/theories/.claude/worktrees/wisdom-domains-20261129/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuinAndTime.lean",
+   "what": "Row WD (unlanded payload 521e0815b). The ensemble mean is (pu+qd)^n. Staking all at even money maximizes the mean at every horizon, yet survives only on the all-win courses, p^n of S^n. Any smaller stake survives every finite course, and no positive floor holds."
+  },
+  {
+   "decl": "RuinAndTime.bet_hedging, typical_order, bet_hedging_witness",
+   "file": "same RuinAndTime.lean",
+   "what": "The ergodicity point in counting form. A type with the larger geometric block wins on a share tending to one, against any mean. The witness (9,1) against (5,5) at weights 2:1 is a gamble with the higher mean that falls behind holding. The HOME paragraph names ergodicity economics as a reading."
+  },
+  {
+   "decl": "RuinAndTime.kelly, kelly_ahead, kelly_equality_fails_below_even",
+   "file": "same RuinAndTime.lean",
+   "what": "Kelly at even money with two outcomes, through FreeEnergyCounting.two_parts. The optimum is (p-q)/S, with equality exactly there. The Kelly stake beats each other fixed stake on a share tending to one (no rate, fixed stakes only)."
+  },
+  {
+   "decl": "SurvivingDraws.mass_all, bad_survives_le, output_bad_le, sample_certificate, copied_does_not_decay",
+   "file": "/Users/ren/theories/.claude/worktrees/probabilistic-learning-20261129/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SurvivingDraws.lean",
+   "what": "Row PL (integrated on its branch at 20b15e84d, unlanded). Finite-class realizable PAC for the rule Narrowing.learn returns, with a sample certificate in Nat. The wall: copied draws do not decay."
+  },
+  {
+   "decl": "UnseenOnAverage.paired_misses, next_value, fair_half, lighter_le, lighter_eq_iff_majority, majority_attains, independent_coins, silence",
+   "file": "/Users/ren/theories/.claude/worktrees/probabilistic-learning-20261129/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnseenOnAverage.lean",
+   "what": "No free lunch for prediction, as one law on paired completions. Fair bits give exactly half. Otherwise the lighter share is a floor, attained exactly by the majority guess. Learners may use independent coins. The totality premise has a wall."
+  },
+  {
+   "decl": "FreeMass.record_half, fair_unread_error, good_turing, shattering_wall; VotedElimination.halving, cube_shattering_wall, halving_diagonal_wall",
+   "file": "/Users/ren/theories/.claude/worktrees/probabilistic-learning-20261129/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeMass.lean and VotedElimination.lean",
+   "what": "Learning-theory NFL (Wolpert 1996, Schaffer 1994): the error on unread lumps is half the free mass. Good–Turing. The VC/shattering lower bound (1/4, with 1/7 at 1/8). Halving, and the deterministic-voter wall."
+  },
+  {
+   "decl": "ProbabilisticLearning.Agnostic.uniform_error_le, Hedge.mixed_regret_le_sqrt, PosteriorConcentration.posterior_tail_le",
+   "file": "/Users/ren/theories/.claude/worktrees/probabilistic-learning-20261129/experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/",
+   "what": "Mathlib side: agnostic Hoeffding with a union bound, Hedge regret, and the posterior tail. The PLAN sets aside the VC fundamental theorem (it needs symmetrization). Sauer–Shelah is in the Mathlib pin (Combinatorics/SetFamily/Shatter.lean). The Occam corollary is optional and not built."
+  },
+  {
+   "decl": "SymmetryLadder.Kept, Unseen, unseen_iff_kept, kept_unseen_kept, unseen_thrice, unseen_by_invariants_iff; ConjugatePairing Galois form",
+   "file": "/Users/ren/theories/tmp/symmetry-ladder-2026-11-29/joined-6/overlay/Becoming/SymmetryLadder.lean, ConjugatePairing.lean",
+   "what": "Row SY (branch 4ffaffb5a, as .lean.txt). 'Galois' is held as the Galois connection: the Birkhoff polarity of 'keeps' between moves and readings. The invariants of a relation see exactly the relations inside its closure. There is no field Galois theory, which is out of scope."
+  },
+  {
+   "decl": "MarkovConserved.conserved_and_square_iff, baezFong_thm3; KrausConserved.fixed_and_square_iff_commute; OpennessStorage.conserved_and_square_iff_by_gap; SymmetryLadder.Merge3.conserved_without_symmetry, Cycle3.symmetry_without_conserved; GeneratorPairing.noether",
+   "file": "/Users/ren/theories/tmp/symmetry-ladder-2026-11-29/joined-6/symmetry-ladder/ and overlay/Becoming/SymmetryLadder.lean",
+   "what": "Noether is held in Baez–Fong's form for finite chains (Thm 3) and for Kraus channels, with walls showing that symmetry and conservation are otherwise independent. GeneratorPairing.noether is an empty restatement, recorded in REGISTER G15."
+  },
+  {
+   "decl": "CoarserSteps.coarser, Erased, erased_coarser_iff, conserved_coarser, IdempotentScale, idempotent_scale_iff; ReturnInReadings.Reduces, reads_orbit, eventually_returning, returns_coarser; TwoStateFlow coarsen",
+   "file": "/Users/ren/theories/tmp/symmetry-ladder-2026-11-29/joined-6/overlay/Becoming/CoarserSteps.lean, ReturnInReadings.lean",
+   "what": "Renormalization is held only as coarse-graining in time, a k-fold step whose idempotent scales are its fixed points. Configuration reduction is held separately, as Reduces. THE-LADDER says 'Scale is time only' and places criticality outside the finitary core. The two are not joined."
+  },
+  {
+   "decl": "RecurrentCore.inCore_iff_returns, returns_iff_reachable_of_period, unlisted_of_never_returns",
+   "file": "/Users/ren/theories/tmp/symmetry-ladder-2026-11-29/joined-6/overlay/Becoming/RecurrentCore.lean",
+   "what": "The recurrent part of a determined law. No Lyapunov or gradient-like part, and no mention of Conley, was found anywhere on SY's branch or study folder in what was read."
+  },
+  {
+   "decl": "Lasting.orbit_reaches_iff_variant, hitTime, hitTime_lowers, numeric_needs_decision; Attraction.returning_absorbing, drawn_iff_not_returns, returns_iff_always_reachable; Recurrence.returns_of_reachable, Lossless.no_rise",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Lasting.lean, Attraction.lean, Recurrence.lean",
+   "what": "Landed. Reaching a target within n steps is equivalent to a numeric variant, and the numeric form for every law needs decided equality. 'Drawn' is equivalent to not returning. Within a list, returning is the same as being had at every step. These are the pieces a finite Conley split needs."
+  },
+  {
+   "decl": "FreeEnergyCounting.bound, bound_eq_iff, bound_given_record, two_parts",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeEnergyCounting.lean",
+   "what": "Landed. The multi-part Gibbs inequality N^N·∏a^n ≤ A^N·∏n^n, with equality exactly in proportion, joined to the posterior. Read at counts = outcome weights and a = bets, it is the horse-race Kelly law. WD1 uses only its two-part case."
+  },
+  {
+   "decl": "ConstructiveSynthesis.Ville.anytime_ville_inequality, kt_bernoulli_eprocess_anytime_valid",
+   "file": "/Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean",
+   "what": "Landed, Mathlib side. Betting e-processes under a null, with the anytime Ville bound. This is the periphery counterpart of a Kelly-numeraire statement; the core has none."
+  }
+ ],
+ "held_by_other_row": "WD holds ergodicity (time average against ensemble mean) and Kelly in Becoming.RuinAndTime, on unlanded payload 521e0815b. PL holds PAC and no free lunch for prediction in SurvivingDraws, UnseenOnAverage, FreeMass, VotedElimination and SeekingOffSupport, plus the ProbabilisticLearning library, integrated on branch 20b15e84d and unlanded. SY holds Galois (as the polarity Galois connection) and Noether (Baez–Fong, Kraus) in SymmetryLadder, ConjugatePairing, MarkovConserved and KrausConserved. It holds renormalization only as coarser time steps (CoarserSteps), with configuration reduction separate (ReturnInReadings.Reduces); this is on branch 4ffaffb5a and unlanded, with its last fix round in progress. Conley is not held by SY, or by any row, in what was read. The MP session's sentence placing it on SY's branch is not supported.",
+ "proposals": [
+  {
+   "name": "RuinAndTime.kelly_race (tell WD)",
+   "placement": "core (Init-only, 0 axioms), in row WD's Becoming.RuinAndTime",
+   "module": "Becoming.RuinAndTime",
+   "statement": "theorem kelly_race {α : Type} (p a o : α → Nat) (hs : List α) (oddsPos : ∀ h, h ∈ hs → 0 < o h) : total hs p ^ total hs p * powerProduct (fun h => a h * o h) p hs ≤ total hs a ^ total hs p * powerProduct (fun h => p h * o h) p hs ∧ (total hs p ^ total hs p * powerProduct (fun h => a h * o h) p hs = total hs a ^ total hs p * powerProduct (fun h => p h * o h) p hs ↔ ∀ h, h ∈ hs → p h * total hs a = a h * total hs p). Helper: powerProduct_mul (a o n) : powerProduct (fun h => a h * o h) n hs = powerProduct a n hs * powerProduct o n hs. Corollary kelly_of_race: RuinAndTime.kelly is the case hs = [up, down], p = (p, q), a = (c+a, c-a), o = (2, 2).",
+   "joins": "FreeEnergyCounting.bound and bound_eq_iff by proof term (times the odds product, cancelled by positivity). RuinAndTime.kelly becomes its two-outcome, even-money case. bound_given_record sits beside it: the same inequality makes the Bayes posterior and the proportional bet optimal.",
+   "advances": "A join. For any number of outcomes and any odds, betting in proportion to the weights is the unique growth optimum, independent of the odds (Kelly 1956; Cover–Thomas ch. 6). It is the free-energy bound read as a bet, so 'bet your beliefs' and 'the posterior minimizes free energy' become one law.",
+   "classical_remainder": "none",
+   "est_lines": 50
+  },
+  {
+   "name": "RuinAndTime.kelly_numeraire (tell WD)",
+   "placement": "core (Init-only, 0 axioms), row WD's module; an optional Mathlib-side anytime corollary in constructive-synthesis",
+   "module": "Becoming.RuinAndTime",
+   "statement": "def stakeWealth (c : Nat) (a : List Bool → Nat) : List Bool → Nat | [] => 1 | true :: w => (c + a w) * stakeWealth c a w | false :: w => (c - a w) * stakeWealth c a w. theorem adaptive_total (c : Nat) (a : List Bool → Nat) (cap : ∀ w, a w ≤ c) : ∀ n, total (Typicality.courses n) (stakeWealth c a) = (2*c)^n. theorem kelly_wealth (p q : Nat) (edge : q ≤ p) : ∀ w, stakeWealth (p+q) (fun _ => p - q) w = weight (2*p) (2*q) w. theorem kelly_numeraire (p q c r n : Nat) (a : List Bool → Nat) (cap : ∀ w, a w ≤ c) (pos : 0 < c) : r * mass p q n (fun w => decide (r * weight (2*p) (2*q) w * c^n ≤ stakeWealth c a w * (p+q)^n)) ≤ (p+q)^n. Sharpness: at r = 1, with the Kelly stake itself on c = p+q, the bound is an equality.",
+   "joins": "Typicality.weight_mul (weight (2p)(2q) w = 2^n · weight p q w on courses of length n, via mem_courses_iff), the total_extend / total_weight induction, and RuinAndTime.mean (adaptive_total is its p = q = 1 case lifted to history-dependent stakes). Recognition: ConstructiveSynthesis.Ville.anytime_ville_inequality. A Mathlib-side corollary could call it for the anytime form, since the ratio of any policy's wealth to Kelly's is a nonnegative martingale.",
+   "advances": "A constructive theorem that pushes kelly_ahead to its end: against every adaptive stake policy, at every horizon, the weight of courses where the policy's wealth reaches r times Kelly's is at most 1/r (Breiman, and Long's numeraire, in exact counting form). It joins Kelly to testing by betting, the e-process line already in the periphery.",
+   "classical_remainder": "none in the core. The almost-sure asymptotic form (Breiman 1961) needs infinite products and is Mathlib-side.",
+   "est_lines": 130
+  },
+  {
+   "name": "RuinAndTime.ensemble_rises_typical_vanishes (tell WD)",
+   "placement": "core (Init-only, 0 axioms), row WD's module",
+   "module": "Becoming.RuinAndTime",
+   "statement": "theorem ensemble_rises_typical_vanishes (p q u d c : Nat) (meanUp : (p+q)*c < p*u + q*d) (gap : G p q u d < G p q c c) : (∀ n, ((p+q)*c)^(n+1) < total (Typicality.courses (n+1)) (fun w => weight p q w * weight u d w)) ∧ ∀ r f : Nat, ∃ N, ∀ n, N ≤ n → r * mass p q n (fun w => decide (c^n ≤ f * weight u d w)) < (p+q)^n.",
+   "joins": "RuinAndTime.mean and FreeEnergyCounting.pow_succ_lt_pow_succ for the first conjunct. For the second, a scaled form of RuinAndTime.typical_order: reversed_gap with the block factor raised by f, using beyond_gap, which already carries the factor m. bet_hedging at (v, z) = (c, c) is its f = 1 case.",
+   "advances": "A sharp obstruction that WD stops short of. bet_hedging gives 'below holding'. The end form of the ergodicity-economics claim (Peters 2019) is that the ensemble mean rises exponentially while, on a share of courses tending to one, wealth falls below every fixed fraction of its start.",
+   "classical_remainder": "none (N is computed)",
+   "est_lines": 100
+  },
+  {
+   "name": "NoFreeSearch.values_uniform (tell PL)",
+   "placement": "core (Init-only, 0 axioms), a new leaf in row PL's layer",
+   "module": "Becoming.NoFreeSearch (imports Becoming.FreeMass)",
+   "statement": "def run (next : List (K × Bool) → K) (h : K → Bool) : Nat → List (K × Bool) | 0 => [] | m+1 => (next (run next h m), h (next (run next h m))) :: run next h m. theorem values_uniform [DecidableEq K] (ks : List K) (distinct : Distinct ks) (next : List (K × Bool) → K) (fresh : ∀ past : List (K × Bool), past.length < ks.length → (∀ e, e ∈ past → e.1 ∈ ks) → next past ∈ ks ∧ ¬ next past ∈ past.map Prod.fst) (m : Nat) (le : m ≤ ks.length) (bs : List Bool) (len : bs.length = m) : total (FreeMass.labelTables ks) (fun h => if (run next h m).map Prod.snd = bs then 1 else 0) = 2 ^ (ks.length - m). Corollary same_performance: for two fresh policies and any perf : List Bool → Nat, total (labelTables ks) (fun h => perf ((run next h m).map Prod.snd)) = total (labelTables ks) (fun h => perf ((run next' h m).map Prod.snd)). Walls: revisit_wall (a policy that queries one key twice gives [true,false] no table), dependence_wall (on the two tables (T,T,F) and (F,F,T), querying a and then c if a is false finds a true by step 2 on both, while the fixed order a, b does so on one).",
+   "joins": "FreeMass.labelTables, tables_cons and tables_length by proof term, through a lemma that the tables agreeing with given bits on m distinct keys number 2^(|ks|−m). The policy's keys are a function of the values seen, so the event is such an agreement. UnseenOnAverage.fair_half and FreeMass.unread_bit are its one-step case.",
+   "advances": "A sharp obstruction PL's plan omits: no free lunch for search and optimization (Wolpert–Macready 1997, Thm 1, counting form). Averaged over all objectives with independent fair values, every black-box policy sees the same distribution of values. A policy's advantage is exactly its match to dependence in the world (the wall), which is the alignment reading that no optimizer succeeds frame-free.",
+   "classical_remainder": "none (DecidableEq K is a stated premise on the key type)",
+   "est_lines": 220
+  },
+  {
+   "name": "ConleySplit.complete_lyapunov (tell SY; unowned if SY declines)",
+   "placement": "core (Init-only, 0 axioms), a new leaf over landed modules only",
+   "module": "Becoming.ConleySplit (imports Becoming.Lasting, Becoming.Attraction)",
+   "statement": "theorem level_where_returns {S : Type u} {T : S → S} {V : S → Nat} (mono : ∀ x, V (T x) ≤ V x) {x : S} (ret : Law.Returns T x) : V (T x) = V x. theorem complete_lyapunov {S : Type u} [DecidableEq S] {T : S → S} {all : List S} (every : ∀ x, x ∈ all) : ∃ V : S → Nat, (∀ x, V x ≤ all.length) ∧ (∀ x, V (T x) ≤ V x) ∧ ∀ x, (V (T x) < V x ↔ ¬ Law.Returns T x). theorem succ_no_strict_descent : ¬ ∃ V : Nat → Nat, ∀ n, V (n + 1) < V n (the list premise is needed; see RecurrentCore.unlisted_of_never_returns beside it). theorem complete_lyapunov_decides {S : Type u} (h : ∀ T : S → S, ∃ V : S → Nat, (∀ x, V (T x) ≤ V x) ∧ ∀ x, (V (T x) < V x ↔ ¬ Law.Returns T x)) (x y : S) : ¬ x = y ∨ ¬ ¬ x = y (at T := fun _ => y).",
+   "joins": "Lasting.hitTime, hitTime_lowers and hitTime_of_reaches (the proof of orbit_reaches_iff_variant) at target := Law.Returns T, with n := all.length. Recurrence.returns_of_reachable bounds V. Attraction.returning_absorbing gives the level steps. Calibration parallel to Lasting.numeric_needs_decision. Optional: on SY's branch, RecurrentCore.inCore_iff_returns restates it at an idempotent scale.",
+   "advances": "A constructive theorem, and a join the crosswalk only read ('a topology-free shadow of Conley's split seems near'). Every finite determined law splits into what returns, where every non-increasing reading is level, and the rest, where one reading (steps to the returning set) strictly descends. This is Conley's fundamental theorem in finite form. In an open space the never-returning course has no such reading.",
+   "classical_remainder": "Decided equality on S. Its necessity is calibrated as weak excluded middle on equality by complete_lyapunov_decides, beside Lasting.numeric_needs_decision. level_where_returns needs no finiteness and no decision.",
+   "est_lines": 170
+  },
+  {
+   "name": "ReturnInReadings.reduces_coarser and erased_reduces (tell SY)",
+   "placement": "core (Init-only, 0 axioms), on row SY's branch",
+   "module": "Becoming.ReturnInReadings",
+   "statement": "theorem reduces_coarser {T : S → S} {T' : Q → Q} {q : S → Q} (h : Reduces T T' q) (k : Nat) : Reduces (CoarserSteps.coarser T k) (CoarserSteps.coarser T' k) q. theorem erased_reduces (h : Reduces T T' q) {x y : S} (e : CoarserSteps.Erased T x y) : CoarserSteps.Erased T' (q x) (q y). theorem idempotent_reduces (h : Reduces T T' q) (sec : Q → S) (back : ∀ y, q (sec y) = y) {k : Nat} (scale : CoarserSteps.IdempotentScale T k) : CoarserSteps.IdempotentScale T' k. Wall erased_reduces_strict: Cycle3.law read by the constant reading into Unit erases every pair, while Cycle3 erases no two distinct configurations (cycle3_wall).",
+   "joins": "ReturnInReadings.reads_orbit and CoarserSteps.orbit_coarser by proof term; CoarserSteps.cycle3_wall for the wall. ProjectedLaws.commuting_composes is the landed form for composing reductions.",
+   "advances": "A join. Coarse-graining in time (CoarserSteps) and in configurations (Reduces) commute, both only merge more, and the fixed points of the time coarsening pass down an exact reduction. The rest of renormalization (a flow on laws, universality, exponents) stays a telling outside the finitary core, as THE-LADDER already says.",
+   "classical_remainder": "none",
+   "est_lines": 50
+  }
+ ],
+ "test_that_could_fail": "Frozen before any build; a failure is kept.\n(a) Handover claims. A script greps each declaration named in 'existing' in the named file: WD at 521e0815b, PL at 20b15e84d, SY in joined-6 and on the branch at 4ffaffb5a as .lean.txt. Any absent name defeats that line. A Conley or Lyapunov hit anywhere in SY's branch or study folder defeats 'not held by SY'.\n(b) kelly_race at three outcomes, p = (3,2,1), odds (2,3,6). At a = p both sides are 6^12. At a = (2,2,2) the left side is 6^6·4^3·6^2·12 = 6^6·27648, strictly below 6^6·6^6 = 6^6·46656.\n(c) kelly_numeraire at p = 2, q = 1, c = 3, n = 2 with the all-in policy. For r = 1 and r = 2 the event is {[true,true]}, of mass 4, and r·4 ≤ 9. At r = 3 it is empty. At the Kelly stake with r = 1 the bound is an equality (mass 9 = 3^2). Any adaptive policy with r·mass > (p+q)^n refutes it.\n(d) ensemble_rises_typical_vanishes on Peters' coin: p = q = 1, u = 15, d = 6, c = 10. The mean factor is 21/20 and G = 90 < 100. The share with wealth at least half the start, computed exactly, is 0.623 at n = 10, 0.240 at n = 50, 0.184 at n = 100, 0.0122 at n = 400 and 2.3e-6 at n = 1600. A compiled statement that disagrees with these, or a needed premise beyond the two stated, defeats it.\n(e) values_uniform on 3 keys, comparing the fixed order a, b, c with the adaptive policy 'a, then b if true, else c, then the rest'. Each of the 8 value sequences of length 3 occurs on exactly 1 of the 8 tables, and each length-2 sequence on 2. The revisiting policy (a, a) gives [true,false] 0 tables.\n(f) complete_lyapunov on concrete laws. On Merge3 (a↦a, b↦a, c↦c) V = (0,1,0), strict exactly at b. On Cycle3 V ≡ 0, with no strict step. On 0↦1↦2↦2, 3↦0, V = (2,1,0,3), strict exactly off {2}. A strict step at a returning configuration, or a level step off it, defeats the law.\n(g) Every core build ends with unclean: [] and with_axioms: {}.",
+ "verdict": "handover",
+ "verdict_reason": "Every item in this lane is held by another row, in unlanded payloads, so nothing is reproved here. WD holds ergodicity and Kelly (RuinAndTime.bet_hedging, kelly, kelly_ahead). PL holds PAC and no free lunch for prediction (SurvivingDraws.output_bad_le, UnseenOnAverage.paired_misses, FreeMass.record_half, shattering_wall). SY holds Galois as the polarity (unseen_iff_kept) and Noether as Baez–Fong and Kraus (baezFong_thm3, fixed_and_square_iff_commute); for Galois and Noether nothing further is owed.\n\nThe owners should be told what is missing:\n- **WD:** the horse-race Kelly law. It is already FreeEnergyCounting.bound read as a bet, so kelly becomes its case.\n- **WD:** the Kelly-numeraire bound against every adaptive policy at every horizon.\n- **WD:** the ergodicity end form: typical wealth falls below every fraction of the start while the mean rises. bet_hedging stops at 'below holding'.\n- **PL:** no free lunch for search (Wolpert–Macready). It is absent from PL's plan and modules.\n- **SY:** renormalization is time-only, and its join with the configuration-side Reduces is unproved.\n- **SY:** Conley is not on SY's branch at all. A finite complete-Lyapunov split is in reach on landed modules alone (Lasting's variant law plus Attraction). If SY declines it, it is unowned and row MP could claim it.",
+ "risks": "- **Payloads reopened.** WD and PL are payloads 'ready for the batch', and SY is in its last fix-and-push round. Adding theorems reopens their payloads, records and homes, and the owners decide whether to. Messages to them must be sent and read, not queued.\n- **Conley needs a decided target.** complete_lyapunov needs Returns T to be decidable from DecidableEq plus the list. The bounded-return lemma (∃ p ≤ |all|) may need a pigeonhole call (Learning.lasso_of_held or Recurrence), and `decide` on Prop or `if`-rewriting may pull in propext. Use explicit Nat.decEq and term proofs.\n- **kelly_numeraire is stated against a comparator.** The comparator is weight(2p,2q)/S^n, which equals Kelly's actual wealth only on the grid c = p+q (kelly_wealth). It must be told as such, not as Kelly at every c.\n- **Two fresh lemmas needed elsewhere.**\n  - ensemble_rises_typical_vanishes needs a scaled typical_order. beyond_gap already carries the factor, but the C/n bound must be re-derived with f, which may be longer than estimated.\n  - values_uniform needs the agreement-count lemma on labelTables, and a fresh-key premise stated on every history, not only reachable ones. Too weak a premise makes it false, and too strong makes it vacuous.\n- **Out of reach in the finitary core.** Breiman's almost-sure optimality, ergodic theorems for chains (the Mathlib pin has only MeanErgodic and BirkhoffSum), the VC fundamental theorem (needs symmetrization), and renormalization proper (flows, universality, exponents).\n- **The MP record needs a correction.** Its sentence 'Galois, Noether, renormalization and Conley on row SY's branch' is wrong for Conley and narrower than it reads for renormalization."
+}

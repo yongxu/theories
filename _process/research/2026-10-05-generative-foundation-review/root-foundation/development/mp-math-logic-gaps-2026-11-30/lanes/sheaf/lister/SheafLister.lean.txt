@@ -1,0 +1,93 @@
+import Lean
+import Becoming.LinearGluing
+import Becoming.FieldElimination
+import Becoming.LinearGluingCases
+
+open Lean Meta
+
+partial def lsStrip : Expr → Expr
+  | .lam _ _ b _ => lsStrip b
+  | .mdata _ e => lsStrip e
+  | e => e
+
+def lsRow (n : Name) : MetaM String := do
+  let env ← getEnv
+  match env.find? n with
+  | none => return "{\"law\": " ++ (toString n).quote ++ ", \"missing\": true}"
+  | some ci =>
+    let val : Option Expr := match ci with
+      | .thmInfo t => some t.value | _ => none
+    let hd := match val with
+      | some v => match (lsStrip v).getAppFn.constName? with | some c => (toString c).quote | none => "null"
+      | none => "null"
+    let consts := match val with | some v => v.getUsedConstants | none => #[]
+    -- follow auxiliary declarations under the theorem's own name (match_, proof_)
+    let mut all := consts
+    for c in consts do
+      if n.isPrefixOf c && c != n then
+        match env.find? c with
+        | some ci' => match ci'.value? with
+          | some v' => all := all ++ v'.getUsedConstants
+          | none => pure ()
+        | none => pure ()
+    let uses := all.filter (fun c => ((`Becoming).isPrefixOf c && !(n.isPrefixOf c)) && match env.find? c with
+          | some (.thmInfo _) => true | _ => false)
+    let recs := all.filter (fun c => match c with
+          | .str _ s => s == "rec" || s == "brecOn" || s == "recAux" || s == "strongRecOn" || s == "binductionOn"
+          | _ => false)
+    let dedup (a : Array Name) : List Name := a.toList.eraseDups
+    return "{\"law\": " ++ (toString n).quote ++ ", \"head\": " ++ hd ++ ", \"uses\": [" ++
+      ", ".intercalate ((dedup uses).map (fun c => (toString c).quote)) ++ "], \"recursors\": [" ++
+      ", ".intercalate ((dedup recs).map (fun c => (toString c).quote)) ++ "]}"
+
+def sameType (a b : Name) : MetaM String := do
+  let ta := (← getConstInfo a).type
+  let tb := (← getConstInfo b).type
+  let d ← isDefEq ta tb
+  return "{\"a\": " ++ (toString a).quote ++ ", \"b\": " ++ (toString b).quote ++ ", \"alpha_equal\": " ++ toString (ta == tb) ++ ", \"defeq\": " ++ toString d ++ "}"
+
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.ParitySystem.contradicts_noGlobal_of_linear))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.ParitySystem.met_le_of_linear))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.ParitySystem.mixture_le_of_linear))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.ParitySystem.global_or_contradicts_of_field))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.World.conserves_difunctional_of_exchange))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.FourCycle.no_witness))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.FourCycle.relaxation_met))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.FourCycle.da_not_separable))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.FourCycle.no_parity_witness))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.FourCycle.orDa_support))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.FourCycle.orDa_unmet))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.FourCycle.or_not_cancel))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.LinearSystem.not_contradicts_of_exchange))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.LinearSystem.read_support_exchange))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.LinearSystem.read_value_invertible))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.LinearSystem.value_exchange))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.LinearSystem.value_exchange_list))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.LinearSystem.support_exchange_list))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.LinearSystem.support_exchange))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.LinearSystem.witness_value))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.LinearSystem.contradicts_noGlobal))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.LinearSystem.contradicts_not_glues))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.LinearSystem.met_le))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.LinearSystem.mixture_le))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.Amounts.difunctional_of_exchange))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.Amounts.invertible_of_mem))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.Amounts.cancel_of_invertible))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.DiscreteField.global_or_contradicts))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.DiscreteField.noGlobal_iff))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.DiscreteField.glues_iff))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.Klein.noGlobal))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.Klein.no_selection_witness))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.DoubleOne.noGlobal))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.DoubleOne.no_selection_witness))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.Square3.noGlobal))
+#eval show MetaM Unit from do IO.println ("ROW " ++ (← lsRow `Becoming.Square3.noGlobal_iff))
+#eval show MetaM Unit from do IO.println ("SAME " ++ (← sameType `Becoming.ParitySystem.contradicts_noGlobal `Becoming.ParitySystem.contradicts_noGlobal_of_linear))
+#eval show MetaM Unit from do IO.println ("SAME " ++ (← sameType `Becoming.ParitySystem.met_le `Becoming.ParitySystem.met_le_of_linear))
+#eval show MetaM Unit from do IO.println ("SAME " ++ (← sameType `Becoming.ParitySystem.mixture_le `Becoming.ParitySystem.mixture_le_of_linear))
+#eval show MetaM Unit from do IO.println ("SAME " ++ (← sameType `Becoming.ParitySystem.global_or_contradicts `Becoming.ParitySystem.global_or_contradicts_of_field))
+#eval show MetaM Unit from do IO.println ("SAME " ++ (← sameType `Becoming.World.conserves_difunctional `Becoming.World.conserves_difunctional_of_exchange))
+#eval show MetaM Unit from do IO.println ("TYPE FourCycle.no_witness: " ++ toString (← Meta.ppExpr (← getConstInfo `Becoming.FourCycle.no_witness).type))
+#eval show MetaM Unit from do IO.println ("TYPE FourCycle.relaxation_met: " ++ toString (← Meta.ppExpr (← getConstInfo `Becoming.FourCycle.relaxation_met).type))
+#eval show MetaM Unit from do IO.println ("TYPE LinearSystem.not_contradicts_of_exchange: " ++ toString (← Meta.ppExpr (← getConstInfo `Becoming.LinearSystem.not_contradicts_of_exchange).type))
+#eval show MetaM Unit from do IO.println ("TYPE LinearSystem.read_support_exchange: " ++ toString (← Meta.ppExpr (← getConstInfo `Becoming.LinearSystem.read_support_exchange).type))

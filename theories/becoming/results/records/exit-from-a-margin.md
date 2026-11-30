@@ -67,7 +67,7 @@ Kolmogorov's maximal inequality (1928), restated in counting form for a balanced
 - related, not a proved adapter: [margin-of-a-regime](margin-of-a-regime.md). The margin vocabulary; the regime's point of no return, where giving reads the level, is a different distance.
 - related, not a proved adapter: [slowing-down-before-an-own-end](slowing-down-before-an-own-end.md). T6's seen half for a condition's own end, in the periphery; here, a dependent's need, given the weighting.
 
-**Used by:** [mean-and-typical-growth-on-a-course](mean-and-typical-growth-on-a-course.md)
+**Used by:** [mean-and-typical-growth-on-a-course](mean-and-typical-growth-on-a-course.md) · [rising-events-hold-together](rising-events-hold-together.md)
 
 <a id="sources--来源"></a>
 ### Sources

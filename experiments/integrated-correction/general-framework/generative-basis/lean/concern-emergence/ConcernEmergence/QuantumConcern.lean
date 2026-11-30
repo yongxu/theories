@@ -7,7 +7,7 @@ import QuantumOperatorLayer.BellBlindness
 import QuantumOperatorLayer.QuantumCommutativeBridge
 import QuantumOperatorLayer.EvaluativeFirewallBridge
 import GenerativeViability.DynamicSubalgebraBoundary
-import GenerativeViability.LoveFieldBridges
+import GenerativeViability.NonPossessiveSupportWitnesses
 import ScaleIrreducibility.OperatorBoundary
 import Mathlib.Algebra.Star.Subalgebra
 import Mathlib.LinearAlgebra.Matrix.Trace

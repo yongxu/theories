@@ -222,6 +222,7 @@
 {"name": "Becoming.RegimeMargin.ends_below", "uses": ["Becoming.RegimeMargin.Adjusted.draw_pos", "Becoming.RegimeMargin.Adjusted.ends_below", "Becoming.RegimeMargin.Adjusted.orbit_regime", "Becoming.RegimeMargin.Adjusted.regime_fromNothing", "Becoming.RegimeMargin.Adjusted.regime_staysShort"]}
 {"name": "Becoming.RegimeMargin.ends_beyond_giving", "uses": ["Becoming.RegimeMargin.ends_below"]}
 {"name": "Becoming.RegimeMargin.ends_iff_below", "uses": ["Becoming.RegimeMargin.Adjusted.draw_pos", "Becoming.RegimeMargin.Adjusted.ends_iff_below", "Becoming.RegimeMargin.Adjusted.orbit_regime", "Becoming.RegimeMargin.Adjusted.regime_fromNothing", "Becoming.RegimeMargin.Adjusted.regime_keeps", "Becoming.RegimeMargin.Adjusted.regime_staysMet", "Becoming.RegimeMargin.Adjusted.regime_staysShort"]}
+{"name": "Becoming.RegimeMargin.falls_at_most", "uses": ["Becoming.le_of_add_le_add_right"]}
 {"name": "Becoming.RegimeMargin.falls_or_bound", "uses": ["Becoming.RegimeMargin.step_falls_by"]}
 {"name": "Becoming.RegimeMargin.falls_within", "uses": ["Becoming.RegimeMargin.falls_or_bound"]}
 {"name": "Becoming.RegimeMargin.holds", "uses": ["Becoming.RegimeMargin.Adjusted.holds", "Becoming.RegimeMargin.Adjusted.orbit_regime", "Becoming.RegimeMargin.Adjusted.regime_keeps", "Becoming.RegimeMargin.Adjusted.regime_staysMet"]}
@@ -236,8 +237,9 @@
 {"name": "Becoming.RegimeMargin.lowered_raises", "uses": ["Becoming.RegimeMargin.root_mono"]}
 {"name": "Becoming.RegimeMargin.lowered_raises_strictly", "uses": ["Becoming.RegimeMargin.lowered_raises"]}
 {"name": "Becoming.RegimeMargin.meets_of_below", "uses": ["Becoming.RegimeMargin.below_spec"]}
-{"name": "Becoming.RegimeMargin.not_before", "uses": ["Becoming.RegimeMargin.orbit_ge", "Becoming.le_of_add_le_add_right"]}
+{"name": "Becoming.RegimeMargin.not_before", "uses": ["Becoming.RegimeMargin.regime_not_before"]}
 {"name": "Becoming.RegimeMargin.orbit_ge", "uses": ["Becoming.RegimeMargin.step_ge"]}
+{"name": "Becoming.RegimeMargin.regime_not_before", "uses": ["Becoming.CoreHelpers.le_sub_add_nat", "Becoming.Naturals.add_sub_of_le", "Becoming.RegimeMargin.falls_at_most"]}
 {"name": "Becoming.RegimeMargin.rests_within", "uses": ["Becoming.BandRest.rests_on_band", "Becoming.RegimeMargin.step_mono"]}
 {"name": "Becoming.RegimeMargin.rises_by_draw", "uses": ["Becoming.RegimeMargin.root_mono", "Becoming.add_sub_of_le"]}
 {"name": "Becoming.RegimeMargin.rises_superadditive", "uses": ["Becoming.Naturals.le_of_add_le_add_left", "Becoming.RegimeMargin.root_mono", "Becoming.le_dest"]}
