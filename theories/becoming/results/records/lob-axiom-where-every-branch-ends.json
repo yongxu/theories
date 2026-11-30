@@ -187,7 +187,14 @@
       "id": "the-world-represented-both-ways",
       "relation": "formal-reuse",
       "detail": {
-        "en": "«尽之拉回» pulls ending on every branch back along a map carrying continuation: ends_reach_iff uses it with the identity map from a relation to its lines, carrying each continuation step to a one-step line, and ends_ranked along a rank into the frame of finite depths."
+        "en": "«尽之拉回» pulls ending on every branch back along a map carrying continuation: ends_reach_iff uses it with the identity map from a relation to its lines, carrying each continuation step to a one-step line, and ends_ranked along a rank, from the amounts’ falls."
+      }
+    },
+    {
+      "id": "shared-laws-on-the-grammar",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "ends_ranked calls Amounts.falls_end at whole numbers with a least loss of one, pulled back along the rank, as World.falls_exhaust does along the levels; ends_below is its case at the identity. A reading, not a call: «尽则不屡» is the recurrence form of the obstruction ends_no_line states for lines."
       }
     },
     {
@@ -212,12 +219,6 @@
       }
     },
     {
-      "id": "shared-laws-on-the-grammar",
-      "detail": {
-        "en": "«尽则不屡» is the recurrence form of the obstruction ends_no_line states for lines."
-      }
-    },
-    {
       "id": "revision-with-an-undecided-value",
       "detail": {
         "en": "Contrasts, not calls: the truth-teller, an unmodalized self-reading, keeps either start, and downward reference is decided under Kleene revision, as a modalized self-reading is on a frame that ends."
@@ -227,6 +228,12 @@
       "id": "a-prediction-read-by-what-it-predicts",
       "detail": {
         "en": "A threshold response, an unmodalized self-reading, has two right predictions, where a modalized one on a frame that ends has one fixed-point value."
+      }
+    },
+    {
+      "id": "a-network-of-dissipative-parts-is-one-part",
+      "detail": {
+        "en": "Checked in a scratch build on 30 November, not landed (paying_storage_ends, paying_storage_lob, rankedSystem): a kernel component over Nat whose supply exceeds its draw by at least one at every input and output lowers its storage at each allowed step, so it ends on every branch and obeys Löb’s axiom wherever its steps are transitive from the point (lobAt_of_frame); Ranked rank is the steps of such a component, with storage the rank, draw zero and supply one. FallsBy.toKernel’s fields give the same shape to a process falling by one (FallsBy)."
       }
     }
   ],
@@ -352,6 +359,9 @@
     },
     {
       "en": "30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently)."
+    },
+    {
+      "en": "30 November 2026, row MP5 (board rule 9): ends_ranked derived from the amounts’ falls law Amounts.falls_end at whole numbers, pulled back along the rank, and ends_below made its case at the identity; ends_below’s own induction went. Statements unchanged; shared-laws-on-the-grammar moved from related to a formal-reuse dependency. The offered kernel meeting (paying_storage_ends, checked in a scratch build) was withdrawn as Lean and is told as a recognition under a-network-of-dissipative-parts-is-one-part. AI-written."
     }
   ],
   "text_versions": []
