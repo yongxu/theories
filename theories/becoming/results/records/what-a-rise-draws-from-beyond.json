@@ -359,7 +359,8 @@
         "Becoming.Web.MetOn",
         "Becoming.Web.MetOn.breaks_of_falls",
         "Becoming.Web.MetOn.stock_eq",
-        "Becoming.Web.slack"
+        "Becoming.Web.slack",
+        "Becoming.Web.MetOn.short_of_falls"
       ],
       "sha256": "b860505f3e185e477d6a01e8f0deaa75393c6ff8c91060606e61a0d84e6386d3"
     },

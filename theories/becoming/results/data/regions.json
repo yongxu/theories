@@ -3635,6 +3635,41 @@
       "region": "knowing",
       "base": "periphery",
       "note": "Finite basis dephasing recovers the diagonal distributions. Joint measurement of equally noisy qubit X and Z effects has an exact visibility threshold."
+    },
+    "a-balanced-margin-runs-out-in-time": {
+      "region": "knowing",
+      "base": "general",
+      "note": "FW6: a balanced margin is ruined in time while its mean is kept; reflection, ruin_in_time, drift_bound (03)"
+    },
+    "a-holding-kept-all-along-a-line": {
+      "region": "life",
+      "base": "general",
+      "note": "FW8: a holding kept all along a line, not at its endpoint; kept_floor, kept_bounded_iff (04)"
+    },
+    "an-answered-breach-does-not-end": {
+      "region": "collective",
+      "base": "general",
+      "note": "FW3: an answered breach does not end; pair_never_returns, return_leaves_unanswered (05)"
+    },
+    "going-past-brings-a-shortfall-elsewhere": {
+      "region": "map",
+      "base": "old-base",
+      "note": "FW5: going past is falling short elsewhere; the cap of FitsBand derived in a closed whole; excess_falls_short, active_fitsBand"
+    },
+    "pooling-across-independent-draws": {
+      "region": "knowing",
+      "base": "general",
+      "note": "FW7: pooling across independent draws defers ruin and raises typical growth; ruin_deferred, block_raised, sign_turns (03)"
+    },
+    "the-sign-of-a-loop-bounds-a-rings-return": {
+      "region": "map",
+      "base": "general",
+      "note": "FW1: a ring answers itself through its loop: the sign of a loop bounds its return; even_returns, odd_returns, one_link"
+    },
+    "verdicts-heard-in-turn-leave-a-floor-of-error": {
+      "region": "collective",
+      "base": "general",
+      "note": "FW2: verdicts heard in turn leave the majority a floor of error; heard_floor, heard_ge_counted (05)"
     }
   },
   "modules": {
