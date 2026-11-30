@@ -12,9 +12,9 @@ Each saying is read against the laws it bears on. **Proved** counts the links a 
 |---|---:|---:|
 | agreement | 46 | 5% |
 | scope | 205 | 20% |
-| situational | 12 | 1% |
+| situational | 14 | 1% |
 | divergence | 524 | 52% |
-| contrary-reading | 95 | 9% |
+| contrary-reading | 94 | 9% |
 | no-counterpart | 128 | 13% |
 
 ## Each wisdom node: how much of it the laws prove
@@ -26,7 +26,7 @@ A wisdom node gathers sayings of many traditions on one matter, read against the
 | `w-passing-on` | 43 | 10 | 49 | 6 | 43 | 0 | 0 |
 | `w-judging-together` | 39 | 9 | 42 | 6 | 34 | 2 | 0 |
 | `w-ruin-and-time` | 35 | 8 | 36 | 7 | 26 | 1 | 0 |
-| `w-reversal` | 33 | 7 | 42 | 4 | 31 | 3 | 0 |
+| `w-reversal` | 33 | 7 | 43 | 4 | 31 | 2 | 0 |
 | `w-measure` | 26 | 8 | 26 | 2 | 21 | 0 | 3 |
 | `w-repair` | 25 | 9 | 28 | 2 | 23 | 0 | 2 |
 | `dt-ending-and-letting-go` | 8 | 4 | 10 | 0 | 10 | 0 | 0 |
@@ -44,7 +44,7 @@ Laws that many sayings bear on but most of which they say more than, or other th
 | [organizational-rule-inheritance](../../records/organizational-rule-inheritance.md) | 22 | 5 | 17 | 0 |
 | [continuation-relative-to-a-class](../../records/continuation-relative-to-a-class.md) | 28 | 5 | 16 | 7 |
 | [self-concern-through-dependence](../../records/self-concern-through-dependence.md) | 23 | 9 | 14 | 0 |
-| [where-a-run-turns](../../records/where-a-run-turns.md) | 19 | 0 | 13 | 2 |
+| [where-a-run-turns](../../records/where-a-run-turns.md) | 19 | 0 | 13 | 1 |
 | [seeking-boundary](../../records/seeking-boundary.md) | 14 | 1 | 11 | 0 |
 | [selection-through-couplings](../../records/selection-through-couplings.md) | 15 | 5 | 10 | 0 |
 | [what-the-dynamics-leave-open](../../records/what-the-dynamics-leave-open.md) | 20 | 0 | 10 | 10 |
@@ -109,6 +109,7 @@ What the laws prove here, no saying in the store yet speaks to: a place to look 
 - [odd-jury-error](../../records/odd-jury-error.md) `even-jury-ties`: One stated case outside the odd-size premise: two judges, correct weight 2, error weight 1, a tie counted as an error (at least one error).
 - [odd-jury-error](../../records/odd-jury-error.md) `majority-cycle`: One stated profile: three voters with the strict rankings A>B>C, B>C>A and C>A>B over three alternatives.
 - [recurrence-without-premise](../../records/recurrence-without-premise.md) `counting-on-never-returns`: One law with no list of every configuration: counting on, n ↦ n + 1, on the whole numbers.
+- [what-demand-leaves-of-renewal](../../records/what-demand-leaves-of-renewal.md) `conserving-take`: Whole-number level x and reserve s, with whole-number demand and renewal. The take min(d(x), s + R(x)) becomes the next level. The next reserve is s + R(x) less that take.
 - [when-success-spends-its-reserve](../../records/when-success-spends-its-reserve.md) `drawing-take-falls`: The reserve course model Reversal.course q M: it starts drawing at success zero with reserve M; while drawing, the take is the lesser of demand q(success) and reserve plus b = q(0), b entering reserve at each drawing step; success rises by the take, the reserve after is reserve + b − take, and drawing continues exactly while that reserve is positive; while released, release clears success to zero, adds one unit to reserve, and restarts drawing once the reserve reaches M. Demand rises strictly with success. Steps t and t + 1 are both drawing, and r(t) + 2b < 2a(t).
 - [when-success-spends-its-reserve](../../records/when-success-spends-its-reserve.md) `request-exceeds-stock`: The reserve course model Reversal.course q M as in drawing-take-falls, demand rising strictly with success, steps t and t + 1 both drawing, and the request at t + 1 above what is available: r(t + 1) + b < q(s(t + 1)).
 - [when-success-spends-its-reserve](../../records/when-success-spends-its-reserve.md) `uncleared-restart`: One course: the reserve course model with demand one above success, supply one per drawing step, capacity five, and the release refill 5 changed to keep accumulated success instead of clearing it.
@@ -132,6 +133,7 @@ Credited, not yet judged: what each saying says brings its outcome. Where its li
 - `s-european-ibsen-majority-never` (`w-judging-together`): The majority: being the many is what keeps it from being right. His speech grounds this in what the many are made of ('the stupid are the overwhelming majority').
 - `s-european-time-heals-quarrel` (`w-repair`): Time: the passing of time is what the proverb says heals every wound.
 - `s-chinese-extremes` (`w-reversal`): The extreme itself: a thing's having developed to its utmost (極) is what brings the turn to the opposite.
+- `s-chinese-mencius-order-disorder` (`w-reversal`): The sentence sets the world’s long past beside the succession of order and disorder. It names no cause of the succession.
 - `s-chinese-pi-image` (`w-reversal`): Obstruction's coming to its end (否終): its having run to its extreme is what topples it; the question 何可長也 adds that its length cannot last.
 - `s-chinese-pi-tai` (`w-reversal`): Obstruction's reaching its extreme (否极): the extreme itself is what brings flow (泰).
 - `s-chinese-pi-tai` (`w-reversal`): Obstruction's reaching its extreme (否极): the extreme itself is what brings flow (泰).

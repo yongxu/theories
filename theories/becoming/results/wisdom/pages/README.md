@@ -45,6 +45,7 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Endogenous order formation, scope co-evolution, course Nash obstruction, and firewall](endogenous-order-scope-coevolution-and-nash.md) | 6 | 1 | 2 | 6 |
 | [Life as a condition of life](life-as-condition-of-life.md) | 5 | 4 | 5 | 6 |
 | [A whole of every part, and a graded whole](a-whole-of-every-part.md) | 5 | 3 | 5 | 5 |
+| [What demand leaves of renewal: collapse, or an alternation that never rests](what-demand-leaves-of-renewal.md) | 5 | 3 | 6 | 7 |
 | [Widening as what every positive weighting ranks](widening-as-what-every-positive-weighting-ranks.md) | 5 | 3 | 4 | 7 |
 | [When an odd jury improves on one judge](odd-jury-error.md) | 5 | 2 | 4 | 6 |
 | [Counting one's own draw misses joint excess](own-count-misses-joint-excess.md) | 5 | 2 | 3 | 6 |
