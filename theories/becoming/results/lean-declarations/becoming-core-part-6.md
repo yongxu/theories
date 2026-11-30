@@ -11,112 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming pure core, part 6 of 9
 
-<a id="module-df7487124c08"></a>
-
-<details>
-<summary>OpenGames.lean — 64 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean`
-
-Imports: `Becoming.HeldForReading`, `Becoming.Kernel.Modal`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [Becoming.OpenGames.seqPerfect_equil_imp_seq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L168) | 168 |
-| [Becoming.OpenGames.seqPerfect_exists_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L181) | 181 |
-| [Becoming.OpenGames.seq_assoc_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L189) | 189 |
-| [Becoming.OpenGames.seqPerfect_assoc_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L196) | 196 |
-| [Becoming.OpenGames.PITerm.perfect_exists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L263) | 263 |
-| [Becoming.OpenGames.Entry.threat_nash](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L297) | 297 |
-| [Becoming.OpenGames.Entry.threat_not_perfect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L307) | 307 |
-| [Becoming.OpenGames.Entry.yield_after_entry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L310) | 310 |
-| [Becoming.OpenGames.Entry.yield_after_out](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L315) | 315 |
-| [Becoming.OpenGames.Entry.enter_first](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L320) | 320 |
-| [Becoming.OpenGames.Entry.enter_best](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L325) | 325 |
-| [Becoming.OpenGames.Entry.yield_best](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L331) | 331 |
-| [Becoming.OpenGames.Entry.perfect_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L340) | 340 |
-| [Becoming.OpenGames.Entry.threat_play_unperfect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L358) | 358 |
-| [Becoming.OpenGames.Entry.nash_not_read_off_play](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L366) | 366 |
-| [Becoming.OpenGames.Entry.perfect_not_read_off_play](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L375) | 375 |
-| [Becoming.OpenGames.Entry.no_closed_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L393) | 393 |
-| [Becoming.OpenGames.Entry.no_play_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L406) | 406 |
-| [Becoming.OpenGames.Entry.selected_enters](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L427) | 427 |
-| [Becoming.OpenGames.Pennies.no_mutual_best](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L473) | 473 |
-| [Becoming.OpenGames.Pennies.par_none](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L483) | 483 |
-| [Becoming.OpenGames.Pennies.wiring_decides_existence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L488) | 488 |
-| [Becoming.OpenGames.Pennies.par_does_not_keep_selection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L495) | 495 |
-| [Becoming.OpenGames.Pennies.blind_not_uniform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L502) | 502 |
-| [Becoming.OpenGames.Pennies.seqPerfect_blind_none](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L511) | 511 |
-| [Becoming.OpenGames.Pennies.seq_blind_none](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L517) | 517 |
-| [Becoming.OpenGames.Pennies.seq_needs_uniform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L524) | 524 |
-
-Definitions and types:
-
-- `structure` [Becoming.OpenGames.OpenGame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L80) (L80)
-- `def` [Becoming.OpenGames.seq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L92) (L92)
-- `def` [Becoming.OpenGames.seqPerfect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L101) (L101)
-- `def` [Becoming.OpenGames.par](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L109) (L109)
-- `def` [Becoming.OpenGames.decision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L121) (L121)
-- `def` [Becoming.OpenGames.UniformSelection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L129) (L129)
-- `def` [Becoming.OpenGames.Selection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L133) (L133)
-- `def` [Becoming.OpenGames.UniformSelection.pointwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L137) (L137)
-- `def` [Becoming.OpenGames.decision_uniform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L142) (L142)
-- `def` [Becoming.OpenGames.seqPerfect_uniform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L150) (L150)
-- `def` [Becoming.OpenGames.seqPerfect_selection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L159) (L159)
-- `def` [Becoming.OpenGames.seq_selection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L173) (L173)
-- `def` [Becoming.OpenGames.blindAfter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L205) (L205)
-- `def` [Becoming.OpenGames.blindAfter_selection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L213) (L213)
-- `def` [Becoming.OpenGames.oneShotFirst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L220) (L220)
-- `def` [Becoming.OpenGames.oneShotSecond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L224) (L224)
-- `def` [Becoming.OpenGames.oneShot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L229) (L229)
-- `def` [Becoming.OpenGames.oneShotClose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L235) (L235)
-- `inductive` [Becoming.OpenGames.PITerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L244) (L244)
-- `def` [Becoming.OpenGames.PITerm.eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L249) (L249)
-- `def` [Becoming.OpenGames.PITerm.select](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L255) (L255)
-- `def` [Becoming.OpenGames.Entry.pay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L277) (L277)
-- `def` [Becoming.OpenGames.Entry.first](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L283) (L283)
-- `def` [Becoming.OpenGames.Entry.second](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L286) (L286)
-- `def` [Becoming.OpenGames.Entry.close](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L289) (L289)
-- `def` [Becoming.OpenGames.Entry.threat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L292) (L292)
-- `def` [Becoming.OpenGames.Entry.firstSel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L418) (L418)
-- `def` [Becoming.OpenGames.Entry.secondSel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L421) (L421)
-- `def` [Becoming.OpenGames.Pennies.pay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L442) (L442)
-- `def` [Becoming.OpenGames.Pennies.first](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L448) (L448)
-- `def` [Becoming.OpenGames.Pennies.blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L451) (L451)
-- `def` [Becoming.OpenGames.Pennies.sees](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L454) (L454)
-- `def` [Becoming.OpenGames.Pennies.closePar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L457) (L457)
-- `def` [Becoming.OpenGames.Pennies.closeSeq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L460) (L460)
-- `def` [Becoming.OpenGames.Pennies.firstSel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L462) (L462)
-- `def` [Becoming.OpenGames.Pennies.blindSel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L465) (L465)
-- `def` [Becoming.OpenGames.Pennies.seesSel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean#L468) (L468)
-
-</details>
-
-<a id="module-9f7e8ff230f1"></a>
-
-<details>
-<summary>OpenGamesOneShot.lean — 7 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGamesOneShot.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGamesOneShot.lean`
-
-Imports: `Becoming.OpenGames`, `Becoming.EndogenousOrder`, `Becoming.Equilibria`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [Becoming.OpenGames.par_decisions_equil_iff_pureNash](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGamesOneShot.lean#L44) | 44 |
-| [Becoming.OpenGames.full_menu_lists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGamesOneShot.lean#L55) | 55 |
-| [Becoming.OpenGames.par_restraint_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGamesOneShot.lean#L62) | 62 |
-| [Becoming.OpenGames.par_decisions_equil_iff_equilibrium](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGamesOneShot.lean#L79) | 79 |
-| [Becoming.OpenGames.pennies_pay_fst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGamesOneShot.lean#L90) | 90 |
-| [Becoming.OpenGames.pennies_pay_snd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGamesOneShot.lean#L94) | 94 |
-| [Becoming.OpenGames.pennies_no_pureNash](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGamesOneShot.lean#L103) | 103 |
-
-</details>
-
 <a id="module-2b6be267f202"></a>
 
 <details>
@@ -4961,6 +4855,58 @@ Definitions and types:
 - `def` [Becoming.Flip.e](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProcessRepresentation.lean#L405) (L405)
 - `def` [Becoming.Forgotten.byTrue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProcessRepresentation.lean#L635) (L635)
 - `def` [Becoming.Forgotten.byFalse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProcessRepresentation.lean#L636) (L636)
+
+</details>
+
+<a id="module-cfe7a096681c"></a>
+
+<details>
+<summary>ProfileReach.lean — 33 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean) · [Theory](../../history/THE-THEORY-OF-BECOMING-REFERENCE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean`
+
+Imports: `Becoming.EdgeClosure`, `Becoming.Metaethics`, `Becoming.ValuationFrames`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.ProfileReach.selfSignificance_reaches_at_least_as_connected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L79) | 79 |
+| [Becoming.ProfileReach.strict_indexed_rival_inconsistent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L87) | 87 |
+| [Becoming.ProfileReach.chain_preserves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L98) | 98 |
+| [Becoming.ProfileReach.tolerant_iff_neutral](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L112) | 112 |
+| [Becoming.ProfileReach.reach_relations_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L118) | 118 |
+| [Becoming.ProfileReach.selfSignificance_valuation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L127) | 127 |
+| [Becoming.ProfileReach.tolerant_chain_reaches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L135) | 135 |
+| [Becoming.ProfileReach.reach_is_livingSignificance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L153) | 153 |
+| [Becoming.ProfileReach.selfSignificance_derives_reachable_livingSignificance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L159) | 159 |
+| [Becoming.ProfileReach.formed_other_has_significance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L204) | 204 |
+| [Becoming.ProfileReach.threshold_selfSignificance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L209) | 209 |
+| [Becoming.ProfileReach.threshold_rival_is_consistent_without_tolerance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L218) | 218 |
+| [Becoming.ProfileReach.tolerant_standpoint_reaches_stranger](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L230) | 230 |
+| [Becoming.ProfileReach.present_aim_evaluator_escapes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L240) | 240 |
+| [Becoming.ProfileReach.closed_self_blocks_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L255) | 255 |
+| [Becoming.ProfileReach.persistence_rival_escapes_self_transcendence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L280) | 280 |
+
+Definitions and types:
+
+- `structure` [Becoming.ProfileReach.Standpoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L55) (L55)
+- `def` [Becoming.ProfileReach.SelfSignificance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L65) (L65)
+- `def` [Becoming.ProfileReach.Monotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L68) (L68)
+- `def` [Becoming.ProfileReach.Supervenes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L71) (L71)
+- `def` [Becoming.ProfileReach.Tolerant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L74) (L74)
+- `def` [Becoming.ProfileReach.valuation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L107) (L107)
+- `def` [Becoming.ProfileReach.reachableFrame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L148) (L148)
+- `inductive` [Becoming.ProfileReach.Occ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L174) (L174)
+- `def` [Becoming.ProfileReach.degree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L177) (L177)
+- `def` [Becoming.ProfileReach.ownOcc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L184) (L184)
+- `def` [Becoming.ProfileReach.reachOcc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L191) (L191)
+- `def` [Becoming.ProfileReach.adjacent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L198) (L198)
+- `def` [Becoming.ProfileReach.standpoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L200) (L200)
+- `def` [Becoming.ProfileReach.closedStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L250) (L250)
+- `def` [Becoming.ProfileReach.profile2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L267) (L267)
+- `def` [Becoming.ProfileReach.productLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L274) (L274)
+- `def` [Becoming.ProfileReach.persistence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProfileReach.lean#L276) (L276)
 
 </details>
 

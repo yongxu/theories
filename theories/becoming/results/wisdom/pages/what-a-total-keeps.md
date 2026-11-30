@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 1 | 2 | 1 | 2 | 0 | 0 | 0 of 3 |
+| 4 | 4 | 1 | 3 | 1 | 2 | 1 | 0 | 0 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -34,4 +34,15 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="lzh-Hant">計本量委則足矣，然而民有飢餓不食者，何也？穀有所藏也。</span>  
   管子, 國蓄 73, V3M04:23, late Warring States to Han, c. 3rd–1st century BCE; stored, verbatim; saying `s-chinese-guanzi-held-grain`, independent line 334
   - **agreement**: Equal totals can conceal the loss of an individual ration. — The two-household model allows (1,1) and (2,0) at the same total. The passage identifies withholding by those who control the grain. (read by WT-chinese-beyond (Codex astra ultra))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Literary Chinese (`lzh`)
+
+#### chinese/confucian/huang-zongxi
+
+- <span lang="lzh-Hant">有積累莫返之害</span>  
+  黃宗羲《明夷待訪錄》, 《明夷待訪錄·田制三》, the first and third of three harms · cx-cc-huang-jilei-mofan, 17th c. CE; stored, verbatim; saying `s-chinese-huang-accumulated-burdens`, independent line 76
+  - **divergence** (read under the wisdom `w-reversal`, of which this law is a case): 黄宗羲: 積累莫返, a burden re-based each time a reform merges its names. — A ratchet by steps: a reform lowers the visible count, the reading forgets what was folded in, and the same item is charged again. I found no law of the new charge: where-a-rising-take-ends excludes takes rising only at some steps and supplies the rise. His remedy is a right rate and a golden 三代 (以什一為則), which the account does not give. His third harm, one rate across soils differing twentyfold, is another lump, with a drain: 土力之日竭. 所税非所出 is not read against the account here. The exact loss of a merge, that the source of the code loses nothing by it, the exact condition under which a selection through a lump still selects what matters, and that a locked course lowers neither share nor rule. Huang gives none of these. Re-read under the defined relations (registry at 2fabada680): Huang explains why tax burdens fail to reverse by showing how an old levy folded into a new one can be imposed again, a fiscal mechanism beyond rising take exhausting its reserve. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Combining old levies in a total hides their identities, and Huang adds that this forgetting lets later rulers impose the same levies again; case changed from when-success-spends-its-reserve to what-a-total-keeps. Version 4 re-read: step 3, divergence unchanged. Pooling tax amounts in a total can hide changes in their components. Reimposing an already consolidated levy and the resulting lasting burden are additional fiscal mechanisms. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
   - not read by a second reader

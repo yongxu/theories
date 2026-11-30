@@ -229,6 +229,41 @@ After round 2, version 2 of the relation definitions was written (`registry.json
 
 *The rule above, from its heading to here, has sha256 `6a5385bf6689762358e6d30690067fb1c98feccacd17e812f687e0a26db1e7eb`. It is not edited after the reader starts; a change is a new rule with a new hash, said before reading.*
 
+## The second reader, round 4 (frozen 30 November 2026, before any link of round 4 is read)
+
+After round 3, version 3 of the relation definitions was written and amended (`registry.json` at `fafac2af1`): a saying may bear on several laws; a practice described is a case and one demanded a remainder; a notion no law defines is a remainder; can- and must-claims against proved cases; no counterpart only after a search in the map's own words; a saying judged against each case record under its premises, never against a node's wording. Rows WD, DT and WAY re-read their passes under it, and row WD added a pass of contrary sayings, all landed on main at `bd000b9ace`. Round 4 reads what no second reader has read as it now stands.
+
+- **Who reads:** a fourth reader. It wrote none of the links and has seen none of rounds 1 to 3, nor the owners' revisions, nor the writers' own second reads: a fresh agent session, given only this rule, version 3 of the definitions and the packets.
+- **Population, per pass:** every link of the pass at `bd000b9ace` whose present relation no second reader has given against its present law. A verdict of rounds 1 to 3 is a reading of the saying, the law the link named when read (or the `other_law` the reader gave instead), and the reader's relation. A reader's no-counterpart with no other law is a reading of the saying with no law. A link is read when one such reading matches its present law and relation; a link whose relation its owner changed after a read is unread. Laws are compared by record id. `second_reader_round4.py` computes this from the tracked checks and the commits each round read: row DT 10 of 22, row WD 143 of 207, row WD's contrary sayings 14 of 14, row WAY's THEWAY.md 21 of 21.
+- **Sample, per pass:** as in round 3, over the population. n = the larger of 25 and a tenth, rounded up, capped at the population. The seed is the integer of the first 8 bytes of sha256 of `r-ws-round-4|` followed by the pass id, and the draw runs over the population sorted by (saying, wisdom). Every relation the population uses appears at least twice where it has two.
+- **The packet, the reader's answer, the verdict and the pass:** as in round 3's rule, under version 3 of the definitions. Where a link names cases, the law is their records, each under its own premises, and a wisdom node's wording is shown only as context. A link whose named law the reader finds wrong, or a no-counterpart link for which it finds a law, is `disagree`.
+- **Where the verdicts go:** `theories/becoming/results/wisdom/checks/r-ws-second-reader-round-4-2026-11-30.jsonl`, each line with `"round": 4`, and a `read.json` beside it. The reader writes nothing else.
+
+*The rule above, from its heading to here, has sha256 `10071112a90e62d9a04b61f9bec9cd7b4598f16dcf652109a53d63a9f11e6c5d`. It is not edited after the reader starts; a change is a new rule with a new hash, said before reading.*
+
+## The second reader, round 5 (frozen 30 November 2026, before any link of round 5 is read)
+
+Row WD took round 4's verdicts on its passes (`5720e9046`, merged at `02ea9464f`) and asked for a fresh sample of what is still unread in its main pass.
+
+- **As round 4's rule, except:** the pass is row WD's main pass at `d71192c2a8`, alone. Its population is every link whose present relation no second reader of rounds 1 to 4 has given against its present law: 114 of 207. The seed is the first 8 bytes of sha256 of `r-ws-round-5|` followed by the pass id. The reader is a fifth, new to the links, to rounds 1 to 4 and to the owners' revisions, under version 3 of the definitions at `fafac2af1`. `second_reader_round5.py` computes the population and the draw.
+- **Where the verdicts go:** `theories/becoming/results/wisdom/checks/r-ws-second-reader-round-5-2026-11-30.jsonl`, each line with `"round": 5`, and a `read.json` beside it.
+
+*The rule above, from its heading to here, has sha256 `42522ebb24ce0e93302c8c20c7fbd8088e56286e94d1bc7925466a7975609aff`. It is not edited after the reader starts; a change is a new rule with a new hash, said before reading.*
+
+## The second reader, round 6 (frozen 30 November 2026, before any link of round 6 is read)
+
+After round 5, version 4 of the relation definitions was written (row WD's entailment test) and its wording settled after a check by a reader who wrote neither and had seen no verdicts (`registry.json` at `5d93a0c80`). Row WD re-read its main pass whole under version 4 (`c00ae0864`, merged at `c3b1a66ec`). At Ren's word, round 6 runs now rather than waiting for a date ([his words](../../../../../../sources/15-codex-theory-conversations/2026-11-30-dont-wait-merge-when-right.md)).
+
+- **Who reads:** a sixth reader. It wrote none of the links and has seen none of rounds 1 to 5, the owners' revisions or the wording check. It is a fresh agent session, which row WD's session starts because this session's own capacity for such readers is spent until 5 December. It is given only this rule, version 4 of the definitions and the packets. The packets, the verdicts and their computation are row WS's.
+- **Population, at `a43da51c0a`:**
+  - row WD's main pass: every link, since no reader has read any under version 4 (207);
+  - row DT's pass: the links whose present relation no second reader of rounds 1 to 5 has given against their present law (2: Mādhava contrary to evaluative-independence-universal, and Zhu Xi to where-a-run-turns).
+- **Sample, per pass:** as in round 4's rule, with the seed taken from `r-ws-round-6|` followed by the pass id. `second_reader_round6.py` computes the population and the draw.
+- **Packet, answer, verdict and pass:** as in round 3's and round 4's rules, under version 4. Each verdict line also carries the link's `cases`, naming the law it judged.
+- **Where the verdicts go:** `theories/becoming/results/wisdom/checks/r-ws-second-reader-round-6-2026-11-30.jsonl`, each line with `"round": 6`, and a `read.json` beside it.
+
+*The rule above, from its heading to here, has sha256 `60fa81f984eb3b4d5ebff9dee7a5dcc309e05cfc20bce14bd7da58a67fbcdcf9`. It is not edited after the reader starts; a change is a new rule with a new hash, said before reading.*
+
 ## The night's lessons, kept as checks
 
 Ren, 30 November, 01:04 WIB: "Oh, let's just pick the long horizon. Best choices for the whole wisdom to have is best representation, right? So, and we improve as we learn, and then we make less or not make the same mistakes." A lesson kept only in prose is met by the next session too late. So each lesson of 29–30 November has a check or a tool that enforces it:

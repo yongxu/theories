@@ -257,7 +257,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RequisiteVariety.lean",
       "role": "proof",
-      "sha256": "abfa0b63c385726c5931e84da5b764d04d9aa9e5143e7abf974ab8c9fc22f6c0",
+      "sha256": "d7e1bbd5cf21f63f17b6eac1d69c72e8d1bd7a725609a0b2b93df8ba13499e90",
       "declarations": [
         "Becoming.RequisiteVariety.ColumnsApart",
         "Becoming.RequisiteVariety.ColumnsApartOn",
@@ -362,7 +362,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "6c650cc48c25e291744057bd51babf8b1fac8848c312fa98c64f4382757a8d82",
+      "sha256": "e2bd59c7587fc6584d012f27320a4074cc2a2a60c07eca00990c6d6526675a56",
       "declarations": []
     }
   ],

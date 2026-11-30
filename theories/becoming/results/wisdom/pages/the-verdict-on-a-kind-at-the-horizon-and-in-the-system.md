@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 of 1 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,4 +23,4 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">A cancerous cell population can be extraordinarily successful in its local reproduction while destroying the organism that makes its existence possible. Conversely, the death of individual cells can be part of the healthy development of an organism.</span>  
   THEWAY.md, line 85, 27 November 2026; stored, verbatim; saying `s-lineage-theway-cancer`, independent line 17
   - **divergence**: extraordinarily successful in its local reproduction while destroying the organism that makes its existence possible. — Step 1: a case of the law's matter: a kind that multiplies while it draws on the condition it needs. Step 2: the first sentence states part of the law (drawers that at least double while the gate is met bring their condition below it, and every group ends where all need the failed one), without the computed bound; what remains is the second sentence, that the death of individual cells can be part of healthy development, a further claim carrying a value. Step 3: adds, denies nothing: divergence. First read as scope on the first sentence alone; the blind second reader (Claude Opus, 30 Nov 2026, second-read/RULE.md sha256 5ec46c6e…) read the saying in both its sentences. Adopted. Beside it: confined-rise-within-a-whole states the first sentence more exactly (a lineage confined to a whole's conditions in excess has no member once they end, whatever selection within raised); that record names whether a given tumour meets its clauses as empirical. (read by Claude (Fable 5.2), 30 Nov 2026, under version 2 of row WS's relation definitions (registry.json, 1bcab0b36), by its four steps; laws read in their records' statements, laws and limits; revised 30 Nov 2026 after the blind second read (second-read/verdicts.jsonl))
-  - not read by a second reader
+  - **checked** by a second reader

@@ -6,7 +6,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 1 | 1 | 0 | 1 | 1 | 0 | 0 of 2 |
+| 3 | 3 | 1 | 2 | 0 | 1 | 2 | 0 | 3 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -19,15 +19,22 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">What is a whole at one level becomes a plurality of interacting wholes at another.</span>  
   THEWAY.md, line 45, 27 November 2026; stored, verbatim; saying `s-lineage-theway-whole-and-plurality`, independent line 14
   - **scope**: a whole at one level becomes a plurality of interacting wholes at another. — Step 1: the law's matter is components composing into a component. Step 2: the saying states part of it, that what is one unit at one level is several interacting units at another (a composite with its boundary hidden is again a component); it does not state the contracts or the kept kernels. Nothing of another kind remains. Step 4: some of it: scope. A second link, to the sealed-cluster law, carries the saying across substrates. The second reader agreed and names a-network-of-dissipative-parts-is-one-part beside it (parts each keeping their own storage inequality pool into one part); that record says no statement composes a network of pooled networks. (read by Claude (Fable 5.2), 30 Nov 2026, under version 2 of row WS's relation definitions (registry.json, 1bcab0b36), by its four steps; laws read in their records' statements, laws and limits)
-  - not read by a second reader
+  - **checked** by a second reader
 
 ## Where they diverge from it or read it contrary
 
 ### English (`eng`)
+
+#### economics/cooperative-infrastructure
+
+- <span lang="eng-Latn">not one, but many, capitalist, libertarian, socialist</span>  
+  theories/the-fork-and-cooperative-infrastructure/README.md, Claims 4 and 5; Genealogy, 2024-07 to 2024-11 and 2026-06-03/05; In Ren's own words, 2024-07-31 · crosswalk cx-fork-plurality-many-societies, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-economics-fork-plurality-many-societies`, independent line 114
+  - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): A shared substrate carrying many societies; plurality as survival architecture. — The architecture as a whole, each society free to fail, ugly societies permitted, the argument that plurality is for survival, and Ren's correction that variety, not irreversibility, is the real danger; the account keeps points of no return as exact laws. That a single shared layer couples what stands on it, which the folder's own architecture has to answer. Re-read under the defined relations (registry at 2fabada680): The shared substrate should let different political societies try their own arrangements, a demand for freedom to experiment beyond survival under independent failure causes. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The proposed shared layer would let unlike societies build on one interface and adds the political aim that each be free to experiment with its own arrangements; case changed from reviewers-count-by-independent-causes to open-interface-composition-and-replacement. Version 4 re-read: step 3, divergence unchanged. Composition preserves viability for components meeting their interface contracts. Political communities' ability to agree on a common layer and pursue their own social ends adds claims about their agreements. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
+  - **checked** by a second reader
 
 #### lineage/theway
 
 - <span lang="eng-Latn">Things differentiate. Differentiated things enter into relationships. Through these relationships, new wholes emerge. Those wholes themselves become the conditions for further differentiation and composition.</span>  
   THEWAY.md, line 41, 27 November 2026; stored, verbatim; saying `s-lineage-theway-wholes-emerge`, independent line 13
   - **divergence**: Through these relationships, new wholes emerge. Those wholes themselves become the conditions for further differentiation and composition. — Step 1: the saying is about parts entering relations and forming wholes that compose further, the law's matter (open components with interface contracts compose by associative gluing and boundary hiding and keep their closed viability kernels). Step 2: it states part of it, that composed wholes compose again; what remains is a further claim, that parts differentiate first and that the new whole becomes a condition of further differentiation. The law takes its components and contracts as given and says nothing of how differences arise. Step 3: adds, denies nothing: divergence. How a whole first forms from parts was searched and not found as a law (see absent). The second reader agreed and names separation-loses-the-relation as closer for 'new wholes emerge through relationships' (a relation forms only by joint action). (read by Claude (Fable 5.2), 30 Nov 2026, under version 2 of row WS's relation definitions (registry.json, 1bcab0b36), by its four steps; laws read in their records' statements, laws and limits)
-  - not read by a second reader
+  - **checked** by a second reader
