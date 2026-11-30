@@ -1,0 +1,212 @@
+Row IR: draft result record `continuations-within-a-symmetry-orbit`
+
+AI-written draft, 30 November 2026, for the train to install after its core run (a
+`recorded-checked` record binds a receipt). Nothing here is applied on the branch. The English is
+held to what `Becoming.RelationalIdentity` proves. THE CHINESE FIELDS ARE ONE PASS BY THE DRAFTING
+SESSION: A SECOND READER MUST READ THEM AGAINST THE ENGLISH AND THE LEAN BEFORE THE RECORD IS
+INSTALLED. Fields left to the installer are marked <INSTALLER>: `reviewed_at_utc`, the receipt in
+`validation_scope`, the `sha256` of each reference, the `proof_bindings`, the review counts.
+
+The id says what is proved: across a step, the relata a keeping naming can continue `c` as lie in one
+symmetry orbit (the orbit of a keeping naming's continuation of `c`). It is a new record, not an
+amendment of `identity-across-steps`: the law is stated for any structure, and conservation is one
+case of it; `identity-across-steps` keeps its statements and gains a `related` entry pointing here.
+
+{
+  "schema_version": 2,
+  "id": "continuations-within-a-symmetry-orbit",
+  "title": {
+    "en": "Continuations within a symmetry orbit: identity read off a structure of relations",
+    "zh": "延续在一对称轨道之内：由关系之结构读同一"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "<INSTALLER>",
+  "statement": {
+    "en": "A structure is two step-indexed families of two-place relations on the relata, one read before each step and one after it. Where some naming keeps a structure, the continuations across a step of the namings keeping it are exactly that naming's continuation followed by a symmetry of the relations after the step. Where the world's own naming keeps it, a relatum is continued as itself by every keeping naming exactly where no symmetry moves it. Conservation is a case: World.fixed_iff and World.continues_as_alike are calls of this law.",
+    "zh": "结构为关系项上二组按步标号之二元关系，一组于每步之前读，一组于其后读。某一改认保持一结构时，保持之诸改认跨一步之延续，恰为该改认之延续后接步后关系之一对称。世界自身之改认保持之时，关系项恰于无对称移动之处被每一保持之改认延续为自身。守恒为其一例：World.fixed_iff 与 World.continues_as_alike 为此律之调用。"
+  },
+  "laws": [
+    {
+      "en": "A naming keeps a structure where, across each step, the relations after it read through the names after it are the relations before it read through the names before it; every naming is read so, with no premise. Across the step from t a keeping naming's continuation is an isomorphism from the relations before the step to those after it.",
+      "zh": "改认保持一结构，谓跨每一步，以步后之名读步后之关系，即以步前之名读步前之关系；每一改认皆可如此读，不加前提。跨自 t 之步，保持之改认之延续为自步前关系至步后关系之同构。",
+      "declarations": [
+        "Becoming.Reidentify.Keeps",
+        "Becoming.Reidentify.Keeps.across",
+        "Becoming.Reidentify.back_across",
+        "Becoming.Reidentify.forth_across"
+      ]
+    },
+    {
+      "en": "The coset law. Where a naming τ keeps a structure, a map f of the relata is the continuation across the step from t of some naming keeping the structure exactly where f is τ's continuation across that step followed by a symmetry of the relations after the step (a bijection with an inverse keeping every relation). One relatum at a time: a keeping naming can continue c as d exactly where d lies in the symmetry orbit of τ's continuation of c. Beyond τ keeping the structure at every step, no premise on the world's own naming or on equality of relata; the naming realizing a given symmetry twists τ's new names after t, and Reidentify.exchangeAfter is the case of the identity naming and a transposition.",
+      "zh": "陪集律。改认 τ 保持一结构时，关系项之映射 f 为某一保持之改认跨自 t 之步之延续，恰于 f 为 τ 跨该步之延续后接步后关系之一对称（有逆且保每一关系之双射）。逐一关系项言之：保持之改认可将 c 延续为 d，恰于 d 在 τ 对 c 之延续之对称轨道中。除 τ 于每步保持结构外，不加关于世界自身改认或关系项相等之前提；实现所给对称之改认于 t 之后扭转 τ 之新名，Reidentify.exchangeAfter 为恒等改认与一对换之例。",
+      "declarations": [
+        "Becoming.SymmetryOrbit",
+        "Becoming.Reidentify.twistAfter",
+        "Becoming.Reidentify.exchangeAfter_eq_twistAfter",
+        "Becoming.continuations_coset",
+        "Becoming.continues_as_coset"
+      ]
+    },
+    {
+      "en": "The orbit law, the case where τ is the world's own naming. Where after each step the relations are those before it (held), a keeping naming can continue c as d exactly where a symmetry of the relations after the step carries c to d, and c is continued as itself by every keeping naming exactly where no symmetry moves it.",
+      "zh": "轨道律，τ 为世界自身之改认之例。每步之后之关系即其前之关系（held）时，保持之改认可将 c 延续为 d，恰于步后关系之一对称将 c 带至 d；c 恰于无对称移动之处被每一保持之改认延续为自身。",
+      "declarations": [
+        "Becoming.continues_as_iff",
+        "Becoming.fixed_iff_orbit"
+      ]
+    },
+    {
+      "en": "Twins. Two relata related alike to every relatum (alike to themselves, to each other both ways, and to and from every other relatum), a symmetric relation between them, are exchanged by a symmetry; so, with equality of relata decided and held, a keeping naming continues a relatum as a twin other than itself, and every relatum fixed by every keeping naming has no twin but itself.",
+      "zh": "孪生。二关系项于每一关系项相关如一（于自身如一，彼此两向如一，于他者之来去皆如一），此关系对称，则二者为一对称所交换；故于关系项相等可判定且 held 时，保持之改认将一关系项延续为其非自身之孪生，而被每一保持之改认固定者除自身外无孪生。",
+      "declarations": [
+        "Becoming.RelatedAlike",
+        "Becoming.RelatedAlike.symm",
+        "Becoming.transpose_cases",
+        "Becoming.iff_through",
+        "Becoming.RelatedAlike.symmetry",
+        "Becoming.RelatedAlike.symmetryOrbit",
+        "Becoming.twin_continues",
+        "Becoming.fixed_no_twin"
+      ]
+    },
+    {
+      "en": "Conservation as a case. Conservation is a structure: before the step, a relatum with what is taken from and given to it across the step comes to standing n; after it, the relatum stands at n (the second place unused). A naming keeps it exactly where it keeps the world balanced, with no premise; the world's own naming keeps it exactly where the world balances; and its symmetry orbits, with equality decided, are the classes of standing after the step. World.fixed_iff and World.continues_as_alike follow as calls, with the same statements (checked by rfl).",
+      "zh": "守恒为一例。守恒为一结构：步前，一关系项连同跨步所取所予，至立度 n；步后，该关系项立于 n（第二位不用）。改认保持之，恰于其保持世界平衡，不加前提；世界自身之改认保持之，恰于世界平衡；关系项相等可判定时，其对称轨道即步后立度之类。World.fixed_iff 与 World.continues_as_alike 由调用而得，陈述相同（以 rfl 核）。",
+      "declarations": [
+        "Becoming.World.conservedBefore",
+        "Becoming.World.standsAfter",
+        "Becoming.World.keeps_conservation_iff",
+        "Becoming.World.conservation_held_iff",
+        "Becoming.World.orbit_standing_iff",
+        "Becoming.World.fixed_iff_as_case",
+        "Becoming.World.fixed_iff_same_statement",
+        "Becoming.World.continues_as_alike_as_case",
+        "Becoming.World.continues_as_alike_same_statement"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "No axiom. Steps are discrete; continuations are one to one at each step (Reidentify). A structure is any pair of step-indexed families of two-place relations, indexed by a type of relation names; a one-place quantity is the case whose second place is unused. The coset law takes a naming keeping the structure at every step; the orbit law takes held, that after each step the relations are those before it, at every step, though its one direction uses it only at the step read. The twins results and orbit_standing_iff take decidable equality of relata.",
+      "zh": "无公理。步为离散；延续于每步一一对应（Reidentify）。结构为任一对按步标号之二元关系族，以关系名之类型为标；一元之量为第二位不用之例。陪集律取一于每步保持结构之改认；轨道律取 held，即每步之后之关系即其前之关系，于每一步，虽其一向只用于所读之步。孪生诸果与 orbit_standing_iff 取关系项相等可判定。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "No relation of World other than conservation is instantiated: no theorem reads identity off requires, need, draws, Feeds, Affects or a reading, and none shows that any naming keeps one of them.",
+      "zh": "除守恒外未例示 World 之任何关系：无定理由 requires、need、draws、Feeds、Affects 或一读法读同一，亦无定理示任一改认保持其一。",
+      "kind": "scope"
+    },
+    {
+      "en": "A structure whose relations after a step are not those before it carried across by some naming is kept by no naming; then no continuation is admitted and \"fixed\" holds vacuously. For one relation R read as before s = R s and after s = R (s+1), held says R never changes.",
+      "zh": "一结构若其步后关系非步前关系经某改认之所承，则无改认保持之；此时无延续被容许，“固定”空真。就一关系 R 读为 before s = R s、after s = R (s+1)，held 谓 R 从不变。",
+      "kind": "scope"
+    },
+    {
+      "en": "Only one-to-one continuations are covered: no splits or merges.",
+      "zh": "只及一一之延续：无分裂与合并。",
+      "kind": "scope"
+    },
+    {
+      "en": "The twins results and orbit_standing_iff take decidable equality of relata; no witness shows it is needed.",
+      "zh": "孪生诸果与 orbit_standing_iff 取关系项相等可判定；无见证示其为必需。",
+      "kind": "scope"
+    },
+    {
+      "en": "Nothing selects a continuation where a symmetry moves a relatum: the law says which continuations are admitted, not which one holds.",
+      "zh": "对称移动一关系项处，无物选一延续：此律言何延续被容许，不言何者成立。",
+      "kind": "non-implication"
+    },
+    {
+      "en": "held is taken at every step, though one direction of the orbit law uses it only at the step read; the weaker premise is not stated as a theorem.",
+      "zh": "held 取于每一步，虽轨道律之一向只用于所读之步；较弱之前提未陈为定理。",
+      "kind": "scope"
+    },
+    {
+      "en": "Nothing about information as such is modelled: \"informational or organizational relations\" in 08 §12 item 8 are not represented beyond arbitrary two-place relations.",
+      "zh": "未模拟信息本身：08 §12 第 8 项之“信息或组织之关系”，除任意二元关系外未有表示。",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RelationalIdentity.lean",
+      "detail": {
+        "en": "DirectedTriangle.wall: on a directed three-cycle, the same before and after every step, no two relata are twins, and yet across every step every relatum is continued as another by a naming keeping the cycle; having no twin is not sufficient for being fixed.",
+        "zh": "DirectedTriangle.wall：于一有向三环，每步前后皆同，无二关系项为孪生，而跨每一步每一关系项皆被一保持此环之改认延续为他者；无孪生不足以被固定。"
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RelationalIdentity.lean",
+      "detail": {
+        "en": "orbit_law_needs_held: on Bool, where no naming keeps a structure, every relatum is continued as itself by every keeping naming, vacuously, although a symmetry of the relations after the step moves it; held cannot be dropped from fixed_iff_orbit.",
+        "zh": "orbit_law_needs_held：于 Bool，无改认保持一结构时，每一关系项被每一保持之改认延续为自身，空真，虽步后关系之一对称移动之；held 不可自 fixed_iff_orbit 去。"
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RelationalIdentity.lean",
+      "detail": {
+        "en": "Flipping.beyond_held: on Bool, with true marked before every step and false after it, the world's own naming does not keep the structure, the naming exchanging the relata at every odd step does, and every keeping naming continues each relatum as the other; the coset law determines the continuation where held fails.",
+        "zh": "Flipping.beyond_held：于 Bool，每步前标 true、步后标 false，世界自身之改认不保持此结构，于每一奇步交换二关系项之改认保持之，而每一保持之改认将每一关系项延续为另一；held 不成立处，陪集律定其延续。"
+      }
+    }
+  ],
+  "standard_boundaries": ["no-ethical-premise", "no-evaluation", "discrete-steps", "formal-not-empirical", "names-provisional", "omission-not-refutation"],
+  "validation_scope": {
+    "en": "Pure core, every axiom report empty: Becoming.RelationalIdentity, a leaf, imports Becoming.ContinuedClasses; 47 declarations, 34 of them theorems. Scratch builds through the shared queue during the design rounds; the core run of record is the train's <INSTALLER: receipt>. Reads after each round by the row's coordinator and an independent AI reader, every finding taken; the rounds are in the study's DESIGN.md <INSTALLER: the count of reads, from the coordinator>.",
+    "zh": "纯核心，每一公理报告为空：Becoming.RelationalIdentity 为叶，导入 Becoming.ContinuedClasses；47 声明，其中 34 定理。设计诸轮中经共享队列作草稿构建；所据之核心运行为列车之 <INSTALLER: 回执>。每轮之后经本行协调者与一独立 AI 读者审阅，所见皆取；诸轮见研究之 DESIGN.md <INSTALLER: 审阅次数，由协调者给>。"
+  },
+  "next_delta": {
+    "en": "Which actual relations of a world (requires, need, draws, Feeds, Affects, a reading) are kept by which namings, and what the admitted continuations are when those relations change across a step, split or merge.",
+    "zh": "一世界之实有关系（requires、need、draws、Feeds、Affects、一读法）为何改认所保持，及此等关系跨步而变、分裂或合并时所容许之延续为何。"
+  },
+  "correspondence": {
+    "en": "08 §12 item 8's open part, continuations derived from informational or organizational relations, is narrowed, not closed: continuations are derived from any structure of relations a naming keeps, and conservation's law of identity is a case, but no relation of the world beyond conservation is instantiated. In group-theoretic terms the admitted continuations form a coset of the automorphism group of the relations after the step, and identity is fixed exactly at the fixed points of that group. The join is by proof and adds lines: the calls World.fixed_iff_as_case and World.continues_as_alike_as_case take 5 and 3 proof lines, the three conservation bridges 23 (14, 2 and 7), against landed proofs of 4 and 2.",
+    "zh": "08 §12 第 8 项之开放部分，即由信息或组织之关系导出之延续，被收窄而未闭合：延续由改认所保持之任一关系结构导出，守恒之同一律为其一例，然守恒之外未例示世界之任何关系。以群论言之，所容许之延续为步后关系之自同构群之一陪集，同一恰于该群之不动点处被固定。此合由证明而成并增行数：调用 World.fixed_iff_as_case 与 World.continues_as_alike_as_case 各占证明 5 与 3 行，三守恒之桥共 23 行（14、2、7），而已落之证明为 4 与 2 行。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RelationalIdentity.lean",
+  "aliases": ["the coset law of continuations", "延续之陪集律", "identity from a relation", "由关系之同一", "Becoming.continuations_coset", "Becoming.fixed_iff_orbit"],
+  "dependencies": [
+    {
+      "id": "identity-across-steps",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reidentify, World.reidentify, World.Conserves, balanced_reidentify_iff, transpose, stepBeyond and Reidentify.exchangeAfter; World.fixed_iff, whose statement World.fixed_iff_as_case shares.",
+        "zh": "Reidentify、World.reidentify、World.Conserves、balanced_reidentify_iff、transpose、stepBeyond 与 Reidentify.exchangeAfter；World.fixed_iff，其陈述与 World.fixed_iff_as_case 相同。"
+      }
+    },
+    {
+      "id": "classes-along-a-continuation",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "World.continues_as_alike, whose statement World.continues_as_alike_as_case shares; the module imports Becoming.ContinuedClasses for it.",
+        "zh": "World.continues_as_alike，其陈述与 World.continues_as_alike_as_case 相同；模块为此导入 Becoming.ContinuedClasses。"
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RelationalIdentity.lean",
+      "role": "proof",
+      "sha256": "<INSTALLER>",
+      "declarations": ["every declaration of the laws above, and Becoming.keeps_through, Becoming.turn_inverse, Becoming.orbit_law_needs_held, Becoming.Flipping.*, Becoming.DirectedTriangle.*: <INSTALLER: list them by full name>"]
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ir-relational-identity-2026-11-30/DESIGN.md",
+      "role": "review"
+    }
+  ],
+  "proof_bindings": "<INSTALLER: as in standings-not-read-off-the-occurrence-model, pointer /source_sha256/Becoming.RelationalIdentity>",
+  "history": [
+    {
+      "en": "30 November 2026, board item IR: added. Identity read off a structure of relations, with conservation as a case; designed and built in four rounds with reads after each, every finding taken.",
+      "zh": "2026年11月30日，工作板条目 IR：增。由关系之结构读同一，守恒为其一例；分四轮设计与构建，每轮后经审阅，所见皆取。"
+    }
+  ]
+}
+
+For `identity-across-steps`, one `related` entry (installer's choice, English and Chinese):
+  {"id": "continuations-within-a-symmetry-orbit", "detail": {"en": "World.fixed_iff and World.continues_as_alike are cases of the coset law for any structure of relations; that record states it.", "zh": "World.fixed_iff 与 World.continues_as_alike 为任一关系结构之陪集律之例；该记录陈之。"}}

@@ -1,0 +1,23 @@
+Row IR: home sentences, old and new
+
+AI-written draft, 30 November 2026. Each "Old" is copied from the chapter on the payload's base
+(6b21c63068) and occurs there once; the train applies "New" after its core run. Nothing here is
+applied on the branch.
+
+=== 1. theories/becoming/chapters/01-ROOT.md, anchor r-identity-across-steps, second Theorem paragraph ("Where identity is forced"), its last sentence
+
+Old:
+In a balanced world with equality of relata decided, every balance-keeping renaming continues a relatum as itself across a step exactly where no other relatum stands after the step as it does (`World.fixed_iff`); where two stand alike, some balance-keeping renaming continues the one as the other (`World.continues_as_alike`), so no record that renamings keep decides between them.
+
+New:
+In a balanced world with equality of relata decided, every balance-keeping renaming continues a relatum as itself across a step exactly where no other relatum stands after the step as it does (`World.fixed_iff`); where two stand alike, some balance-keeping renaming continues the one as the other (`World.continues_as_alike`), so no record that renamings keep decides between them. Both are cases of a law for any structure of relations read before and after each step: where some naming keeps the structure, the continuations across a step of the namings keeping it are exactly that naming's continuation followed by a symmetry of the relations after the step (`continuations_coset`), and where the world's own naming keeps it, a relatum is continued as itself by every keeping naming exactly where no symmetry moves it (`fixed_iff_orbit`); conservation is the structure whose symmetries keep standing after the step, so the two theorems above are calls of this law (`World.fixed_iff_as_case`, `World.continues_as_alike_as_case`). Having no twin is necessary for being fixed and, for relations, not sufficient (`fixed_no_twin`, `DirectedTriangle.wall`). Only conservation is instantiated; which relations of a world a naming keeps is not shown ([record](../results/records/continuations-within-a-symmetry-orbit.md)).
+
+=== 2. theories/becoming/chapters/08-METHOD.md, §12, item 8, its "Open:" clause
+
+Old:
+*Open:* continuations derived from informational or organizational relations.
+
+New:
+Derived from any structure of relations a naming keeps, the continuations admitted across a step lie in a symmetry orbit, with conservation's law a case (`continuations_coset`, `fixed_iff_orbit`; [01](01-ROOT.md#r-identity-across-steps)). *Open:* which informational or organizational relations of a world a naming keeps, and the continuations they admit when they change, split or merge.
+
+Note for the installer: item 8's "Landed:" sentence is unchanged; the new sentence goes before "*Open:*" in the same item.

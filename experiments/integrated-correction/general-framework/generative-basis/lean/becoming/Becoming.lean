@@ -61,6 +61,7 @@ import Becoming.Population
 import Becoming.Identity
 import Becoming.Persistence
 import Becoming.ContinuedClasses
+import Becoming.RelationalIdentity
 import Becoming.WorldRepresentation
 import Becoming.Wholes
 import Becoming.Dissipation
@@ -862,6 +863,7 @@ tagged instance or application.
   along a continuation, the reading of earlier formations in later ones (`Web.WidensAcross`): as
   named where each formation continues itself, unchanged by re-identification, harder to exceed
   with more links, so that a bud adds nothing (`Bud.readings`).
+* `Becoming.RelationalIdentity` (L1): where some naming keeps a structure of relations, the continuations of the namings keeping it are its continuation followed by a symmetry (`continuations_coset`); conservation is a case (board item IR).
 * `Becoming.WorldRepresentation` (L1): the World as a model of the grammar, both ways, and where
   amounts fail. The occurrence model's name-free part: the same-step class (`Web.sameStep`),
   conservation's step (`World.conservationStep`), activity, standing and presence as partial
