@@ -208,7 +208,7 @@
 
 ### 可负担分辨率下的开放未来
 
-`OpenConcern.CrossLayerCondensation.openFuture_condensation_iff` 在 `MicroConstant` 条件下逐动作提升与投影路径。对沿凝聚映射拉回的宏观目标族，第三支柱的 AG EF 在两个方向上都成立。在 W3 中，底线为 1、储备为 5 时，联合支出与接口维持成本迫使每种可负担的观测恰好区分三个伤害块。保留伤害差异的分划达到此预算。储备约束迫使观测区分 FF 与 FT。直接查看这两态构成的闭轨道可见，两者的可达状态相同，故开放未来查询的答案相同。例如，闭环转移保持第一位不变，所以“第一位为真”这一目标恰好从第一位为真的状态始终可达。模态纤维分解与零容差指示函数定理，进而为每个这样的开放未来查询给出精确的实值解码器。`OpenConcern.CrossLayerCondensation.w3_affordable_observation_decodes_open_futures` 把三件事并作一条定理：W3 的凝聚过程恰有闭环微观过程拉回其上的开放未来；保留伤害差异的观测在储备之内；凡在储备之内的观测，都以零误差概括这些开放未来。[Lean 证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CrossLayerCondensation.lean)
+`OpenConcern.CrossLayerCondensation.openFuture_condensation_iff` 在 `MicroConstant` 条件下逐动作提升与投影路径。对沿凝聚映射拉回的宏观目标族，第三支柱的 AG EF 在两个方向上都成立。在 W3 中，底线为 1、储备为 5 时，联合支出与接口维持成本迫使每种可负担的观测恰好区分三个伤害块。保留伤害差异的分划达到此预算。储备约束迫使观测区分 FF 与 FT。直接查看这两态构成的闭轨道可见，两者的可达状态相同，故开放未来查询的答案相同。例如，闭环转移保持第一位不变，所以“第一位为真”这一目标恰好从第一位为真的状态始终可达。模态纤维分解与零容差指示函数定理，进而为每个这样的开放未来查询给出精确的实值解码器。`OpenConcern.CrossLayerCondensation.w3_affordable_observation_decodes_open_futures` 把三件事并作一条定理：对每个宏观目标族，W3 的凝聚过程有开放未来，当且仅当闭环微观过程对其提升族有开放未来；保留伤害差异的观测在储备之内；凡在储备之内的观测，都以零误差概括这些开放未来。[Lean 证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CrossLayerCondensation.lean)
 
 ### 协同交接、测量误差与连续流
 
