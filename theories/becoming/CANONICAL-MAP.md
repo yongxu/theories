@@ -98,8 +98,6 @@ The [formal kernel](KERNEL.md) gives the relational and operational theorems wit
 
 ### 3.3 Law Families by Tier: Where Each Holds and Where It Fails
 
-`four_quadrants_hold` is a conjunction of four groups of proved cells.
-
 | Law Family | Tier | `L1` (Relational) | `L2` (Classical / Real) | `L3` (Quantum Operator) | Structural Reason |
 |---|---|---|---|---|---|
 | **1. Quotient Blindness & Exact-Certificate Iff** | **Tier 0a (`0`-axiom `Init`)** | **Holds** (`Frame`, `SeamLoop`) | **Holds** (`0`-TV split) | **Holds** (`commutant_drain` via `Frame`) | Merging a guard split defeats factorizing monitors. |
