@@ -52,7 +52,7 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 > **若只记住四句话：**
 > 1. **阻碍律（`Q1–Q3`）** 揭示盲商划分、自指锁定、节律滞后与非对易观测*为何*击穿系统。
 > 2. **建设性开放存活性（`floor + V_O + ifaceDraw ≤ reserve`）** 说明回执驱动精细化 $R$、见证汇集 $\otimes$ 与余裕门控*如何*将系统留在可行锥内。
-> 3. **UniversalKernel + 经典性分离：** 数据处理不等式对一切基范数状态空间*一次证明*；一张逐格证明的表标出非对易在何处打破经典捷径。
+> 3. **UniversalKernel + 经典性分离：** 数据处理不等式对一切基范数状态空间成立。在有限维量子模型中，对易的效应可联合测量，有些不对易的非锐效应也可联合测量。
 > 4. **生生伦理** 立于动力学之旁：数学刻画谁能延续、谁承担耗损；*把单向损失算在内*是公开的人机共同承诺，从不伪装成定理。
 
 ---
@@ -103,14 +103,14 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 | **1. 商盲区与精确证书当且仅当** | **Tier 0a（`0` 公理 `Init`）** | **成立**（`Frame`、`SeamLoop`） | 在一个有限见证上**成立**：核心的耦合对齐见证读在一个八状态载体上，其分裂与宏观可靠性的失败都是对核心的调用（`zero_tv_does_not_prevent_fiber_viability_split`；其零 TV 一句比较的是两个点质量） | **成立**（`l3_commutant_drain_viability_split`：核心定理在密度态上的调用） | 任何合并守卫分裂的商划分必击穿因子分解监视器。 |
 | **2. 非扩张数据处理（`DPI`）** | **Tier 0b（度量普适）** | 非扩张性在任一有序标度上对复合封闭（`dpi_scale_comp`）；普通映射的 `{0,1}` 提升是平凡的（`l1_discrete_map_trivial_dpi`） | **成立**（`l2_kernel_tv_dpi_via_baseNorm`，是基范数 `DPI` 的一次调用） | **成立**（`l3_kraus_traceDist_dpi_via_baseNorm`，同一定理的调用） | 容许马尔可夫 / CPTP 信道绝不无中生有地区分两态。 |
 | **3. 收缩管 → 存续核** | **Tier 0b（`α < 1`）** | *仅平凡 `α = 0` 轨道* | **成立**（`MetricLaxSim`、Dobrushin） | 严格收缩 CPTP **成立**（*酉演化 `α = 1` 失效*） | 向安全带的严格收缩构造出 `Viability.Certificate`。 |
-| **4. 联合 POVM 相容性** | **Tier +1（对易域）** | 无联合表陈述；核心中的对应物：语境无关的读出在每一点粘合（`readoutWorld_glues`），故不遵从任何没有全局读法的可能性（`classical_respects_none`，是对 `NoGlobal` 的一次辨认），而方阵的各线没有全局读法（`Square.noGlobal`） | 每一对效应都**成立**（`l2_all_effects_joint_compatible`） | **失效**（`pauli_xz_no_joint_povm`）。一个锐效应与任一效应有联合表，恰在两者对易之处（`sharp_effect_joint_iff_commute_all`）；在核心的方阵上，恰沿其线（`square_joint_iff_same_line`）；每一对都有联合表，恰在指标类型至多一个元素之处（`all_pairs_joint_iff_subsingleton`） | 对锐效应，联合表即对易；两个非锐效应可以有联合表而不对易（`unsharp_joint_without_commuting`）。 |
-| **5. 投影非扰动性** | **Tier +1（对易域）** | 未见 `L1` 陈述 | 对读出**成立**（`l2_projective_instrument_nondisturbing`） | **失效**（`pauli_luders_disturbs_x`） | 测量不相容可观测量必然改变统计。 |
-| **6. Bell-CHSH ≤ 2 与广播** | **Tier +1（对易域）** | 计数形式：语境无关的结果指派按重数列出，平均在四对中至多赢三对（`CHSH.mixture_le`）；广播未见 `L1` 陈述 | **成立**（`l2_bipartite_chsh_bounded`、`l2_universal_broadcastable`） | **失效**（一个 Bell 态取到 `CHSH = 2√2 > 2`；没有 Kraus 信道能同时广播 `\|0⟩` 与 `\|+⟩`） | 一个 Bell 态和一对非对易态打破这两条界。 |
+| **4. 联合 POVM 相容性** | **Tier +1（对易域）** | 无联合表陈述；核心中的对应物：语境无关的读出在每一点粘合（`readoutWorld_glues`），故不遵从任何没有全局读法的可能性（`classical_respects_none`，是对 `NoGlobal` 的一次辨认），而方阵的各线没有全局读法（`Square.noGlobal`） | 每一对效应都**成立**（`l2_all_effects_joint_compatible`） | 在任意有限维数下，两个对角效应都有联合表（`diagonal_effects_joint`）。量子比特的 X、Z 效应取相同可见度 0 ≤ η ≤ 1 时，有联合表当且仅当 2η² ≤ 1，因此 η = 1 的锐效应对没有联合表（`unsharp_xz_joint_iff`）。一个锐效应与任一效应有联合表，恰在两者对易之处（`sharp_effect_joint_iff_commute_all`）；在核心的方阵上，恰沿其线（`square_joint_iff_same_line`）；每一对都有联合表，恰在指标类型至多一个元素之处（`all_pairs_joint_iff_subsingleton`） | 对锐效应，联合表即对易；两个非锐效应可以有联合表而不对易（`unsharp_joint_without_commuting`）。 |
+| **5. 投影非扰动性** | **Tier +1（对易域）** | 未见 `L1` 陈述 | 对读出**成立**（`l2_projective_instrument_nondisturbing`） | 投影测量的 Lüders 信道在所有密度态上保持一个厄米可观测量的期望值，当且仅当每个测量投影都与它对易（`luders_nondisturb_iff_commute`）。 | 对加态测量 Z 会改变 X 的期望值（`pauli_luders_disturbs_x`）。 |
+| **6. Bell-CHSH ≤ 2 与广播** | **Tier +1（对易域）** | 计数形式：语境无关的结果指派按重数列出，平均在四对中至多赢三对（`CHSH.mixture_le`）；广播未见 `L1` 陈述 | **成立**（`l2_bipartite_chsh_bounded`、`l2_universal_broadcastable`） | 两个量子比特的可分态满足 CHSH 界 2。对指定的一组可观测量，一个 Bell 态达到 2√2（`l3_chsh_separable_vs_entangled`）。 | 每对对易的有限维密度态都有共同的广播信道（`commuting_density_broadcastable`）。量子比特的零态和加态没有共同的 Kraus 广播信道。 |
 | **7. 内生中心 `Z(A) = A ∩ A'`** | **Tier +1 边界** | 外生端口 | 固定划分 | 内生边缘模 `Z(A)` | 当且仅当扇区重数 `n_α = 1` 时退化回 `L1`。 |
 | **8. 度量速率（Dobrushin、Petz `χ²`、Youden）** | **Tier +2（度量余裕）** | 需实数提升 | **成立** | **成立**（`barnum_knill_petz_bound`） | 定量余裕速率依赖范数与内积。 |
 | **9. 节律耗竭与滞后** | **Tier +3（动态接口）** | `Nat`（`PacedStock`） | `ℝ` 惯性与样本壁 | 速率依赖 CPTP 半群 | 取决于显式速率比（`H₁, Y, α, L, T`）。 |
 
-*各列之间由证明项承载的联结（[记录](results/records/joins-between-the-layers.md)）：有限马尔可夫核从一点出发必然守住一个守卫，恰在该点属于核心的存续核（取于此核的支撑过程）之处（`sure_iff_kernel`；从一个分布出发，则对每个有正权重的点如此：`sure_from_law`）；一个密度态是某有限分布的对角嵌入，恰在其非对角元全为零之处（`diagonal_iff_classical`）；有限点集上确定的、语境无关的读出，其任何分布都不能在任一密度态下重现核心方阵（映为复矩阵）六条线的联合结果分布（`square_not_classical`）。`L1` 一列读的是普通状态集上的一个关系（可以非确定），不带数量；第 1 行的 `L2` 格是把核心的见证读在一个有限载体上，`L3` 格是核心定理在密度态上的调用。在计算基下已证：一个效应与每个基投影都有联合表，恰在其矩阵为对角之处（`joint_with_basis_iff_diagonal`）。未证明：在一般的基范数空间上，所有效应两两相容恰在态空间为单纯形之处。本次更正未重读：第 3 行与第 7 至 9 行，第 1、3 行的 `L1` 格，以及第 6 行的 `L3` 格。*
+*各列之间由证明项承载的联结（[记录](results/records/joins-between-the-layers.md)）：有限马尔可夫核从一点出发必然守住一个守卫，恰在该点属于核心的存续核（取于此核的支撑过程）之处（`sure_iff_kernel`；从一个分布出发，则对每个有正权重的点如此：`sure_from_law`）；一个密度态是某有限分布的对角嵌入，恰在其非对角元全为零之处（`diagonal_iff_classical`）；有限点集上确定的、语境无关的读出，其任何分布都不能在任一密度态下重现核心方阵（映为复矩阵）六条线的联合结果分布（`square_not_classical`）。`L1` 一列读的是普通状态集上的一个关系（可以非确定），不带数量；第 1 行的 `L2` 格是把核心的见证读在一个有限载体上，`L3` 格是核心定理在密度态上的调用。在计算基下已证：一个效应与每个基投影都有联合表，恰在其矩阵为对角之处（`joint_with_basis_iff_diagonal`）。对于正锥等于其双对偶且态有界的有限维实基范数空间，所有效应都两两相容，当且仅当存在线性同构，将其正锥与单位泛函映到有限经典模型的正锥与单位泛函（[全空间定理](results/records/pairwise-tables-and-independent-generating-points.md)）。第 3 行、第 7 至 9 行以及第 1、3 行的 `L1` 格沿用此前的复核范围。*
 
 *（规则二五域跨语言映射：通过显式 `(前提, 定理, 证伪条件)` 三元组连接 AI 对齐监督、控制论、统计推断、公地治理与道家生生读法——绝不声称 Lean 证明了现实对应。）*
 
