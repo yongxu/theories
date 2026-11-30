@@ -62,7 +62,7 @@
   ],
   "hypotheses": [
     {
-      "en": "Lean v4.30.0-rc2 Tier B #21 package (329 theorems / 637 declarations across 7 source submodules + root re-export): Core (83 thms / 178 decls), CognitiveFlow (125 thms / 261 decls), and NonPossessiveSupport (33 thms / 66 decls) have 0 axioms; L2/L3 bridge modules import Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext]."
+      "en": "Lean v4.30.0-rc2 Tier B #21 package (329 theorems / 637 declarations across 7 source submodules + root re-export): Core (83 thms / 178 decls), ReserveCoupledReading (125 thms / 261 decls), and NonPossessiveSupport (33 thms / 66 decls) have 0 axioms; L2/L3 bridge modules import Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext]."
     },
     {
       "en": "Finite state/action/probe lists in L1, discrete finite-support distributions in L2 variational bridges, and finite-dimensional Type I matrix direct-sum subalgebras in L3."
@@ -107,7 +107,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Record dated 27-28 Nov 2026. Compiled cleanly under Lean v4.30.0-rc2 (check_generative_viability.py --with-tampers, 292 theorems / 567 declarations, Core and CognitiveFlow 0 axioms, 44/44 tamper/hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T195231.218529Z) and tested in generative-viability-lab/ (16/16 PASS) and cognitive-flow-lab/ v5.0.0 (13/13 PASS)."
+    "en": "Record dated 27-28 Nov 2026. Compiled cleanly under Lean v4.30.0-rc2 (check_generative_viability.py --with-tampers, 292 theorems / 567 declarations, Core and ReserveCoupledReading 0 axioms, 44/44 tamper/hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T195231.218529Z) and tested in generative-viability-lab/ (16/16 PASS) and reserve-coupled-reading-lab/ v5.0.0 (13/13 PASS)."
   },
   "next_delta": {
     "en": "Human read by Ren; investigate lagged near-floor adaptive reserve headroom in Regime 3 and noisy counterfactual calibration under high observation noise."
@@ -163,9 +163,9 @@
   ],
   "related": [
     {
-      "id": "material-cognitive-flow-and-metacognition",
+      "id": "reserve-coupled-reading",
       "detail": {
-        "en": "Extends GenerativeViability with zero-axiom L1 CognitiveFlow and L2/L3 CognitiveBridges for inner thought ecology, autonomous flow steering with inhibitory hold, and cross-layer meta-cognition."
+        "en": "Extends GenerativeViability with zero-axiom L1 ReserveCoupledReading and L2/L3 ReserveCoupledReadingBridges for inner thought ecology, autonomous flow steering with inhibitory hold, and cross-layer meta-cognition."
       }
     },
     {
@@ -180,7 +180,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "9a9a8b3042298fecaf4ef42d1891d83670db58e49fa3060c852b729c259585c8"
+      "sha256": "fd52caedccc32d946d215df095241b6f610619e7ad30c8ed6821741b47bad9ba"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/Core.lean",
@@ -238,17 +238,17 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/check_generative_viability.py",
       "role": "integration",
-      "sha256": "012fa5583b6fcba98ee0e1130edd9f4dbc4b718b9047968a55fc5202cfd42b2f"
+      "sha256": "d29c8879bdcc5c7fe298dbd86627c93d3e59367ae3d24f3b6b4c80ee83b62d39"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py",
       "role": "provenance",
-      "sha256": "6ae3408e495f7560cd465234436a543b5aba72d0eaba53738690241c24e24e72"
+      "sha256": "df47a74668c6a067de4141e9da02f96bc75190fd91f45c6aa33088a2c146effc"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/ONE-PAGE-GENERATIVE-CORE.md",
       "role": "review",
-      "sha256": "db46c3614b9ecdb0fcd82a12b5fb4c789940d709f43d4202bf33758850633b5e"
+      "sha256": "dd4da48034a248570ee8fdf11afb359c9755dfe5ec138745250b6ec125a3ec48"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/PAPER-ATTACK.md",
@@ -258,7 +258,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "role": "receipt",
-      "sha256": "877c14b143b938de9b70ebb4b294ce543c3ab19b571ffd3e62b7b46ef94d0710",
+      "sha256": "29d82b292f6e22a3e44662205e319dbd2d57284545e7eadc63e36f1c019bba23",
       "declarations": []
     }
   ],

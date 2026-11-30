@@ -1,0 +1,12 @@
+CONSTANTS Becoming.InternalModel 119
+CONSTANTS Becoming.ConleyResolution 96
+AXIOMS Becoming.TreeThreshold.Tree.node.injEq [propext]
+CONSTANTS Becoming.TreeThreshold 180
+AXIOMS Becoming.GridFixedPoint.GridMap.mk.injEq [propext]
+CONSTANTS Becoming.GridFixedPoint 259
+CONSTANTS Becoming.DescriptionComplexity 141
+AXIOMS Becoming.CircleAggregation.NearGrid.mk.injEq [propext]
+AXIOMS Becoming.CircleAggregation.NearRule.mk.injEq [propext]
+CONSTANTS Becoming.CircleAggregation 350
+CONSTANTS Becoming.Equilibria 299
+CONSTANTS Becoming.OpenGamesOneShot 9

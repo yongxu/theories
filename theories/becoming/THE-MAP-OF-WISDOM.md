@@ -134,7 +134,7 @@ A map that hides its own broken predictions is propaganda, not wisdom. Alongside
 | **See the kernel's invariants and firewalls mapped across traditions, science & AI** | [The Daoli Rosetta](DAOLI-ROSETTA.md) ([中文](DAOLI-ROSETTA.zh.md)) |
 | **Check a real AI loop, institution, or classical reading against exact rational bounds** | [`tools/daoli.py`](../../tools/daoli.py) · [Guarded Alignment Runtime](../../experiments/guarded-alignment-runtime/README.md) (`python3 -B -O tools/daoli.py diagnose all --verify-lean`) |
 | **Inspect the 0-axiom closed-loop coordination proof & 1,960-episode benchmark** | [`experiments/shared-grammar-coordination/`](../../experiments/shared-grammar-coordination/README.md) |
-| **Dive into the full technical spine, Periodic Table & verification ledger** | [Canonical Map](CANONICAL-MAP.md) · [Alignment Foundation](ALIGNMENT-FOUNDATION.md) |
+| **Dive into the full technical spine & verification ledger** | [Canonical Map](CANONICAL-MAP.md) · [Alignment Foundation](ALIGNMENT-FOUNDATION.md) |
 | **Audit proofs and empirical failures yourself in 60 minutes** | [1-Hour Human Audit Guide](HUMAN-AUDIT-GUIDE.md) · [Tests](../../TESTS.md) |
 | **Read the author's first-person motivation** | [Opening Essay: Truth Exists](OPENING.md) · [THEWAY.md](../../THEWAY.md) |
 

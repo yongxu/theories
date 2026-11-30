@@ -1045,7 +1045,7 @@
       "outcome": "no-prediction",
       "quote": "External chronological immutability requires comparing the published digest externally (there is no third-party timestamp server).",
       "quote_path": "experiments/concern-emergence-lab/RESULTS.md",
-      "gloss": "A simulation written alongside the ConcernEmergence Lean package, 40 seeds per regime on shared random tapes, with deterministic controllers. Its freeze file, runner and results landed in one commit, and the results page records a re-stamp of the freeze after the held-out run, so git does not show a prediction fixed before the run. The harm-aware controller kept joint survival at 40/40, 40/40 and 36/40 in CE1 to CE3 against 0/40 for the comparators the freeze names; the dynamics-only controller, identical to it by design wherever no minority-harm channel is present, also survived 40/40 in CE1 and CE2, and the page attributes CE2 to the coalition screening gate, so only CE3 separates harm awareness from dynamics alone. At each of the three walls (CE4 to CE6) every main controller failed jointly, 40/40, while the single-parameter clean counterfactual met its bar (40/40 each); a two-step lookahead crossed the CE4 barrier 40/40, so that wall binds one-step greedy acceptance. No coded gate was bypassed, but a coupled dependent dipped below its floor during a transition 12 times in 8 of 1,360 episodes, including under the harm-aware controller once in CE3 and twice in CE5. Two earlier versions used seeds 9101 to 9140 before this one was run on new seeds."
+      "gloss": "A simulation written alongside the OpenConcern Lean package, 40 seeds per regime on shared random tapes, with deterministic controllers. Its freeze file, runner and results landed in one commit, and the results page records a re-stamp of the freeze after the held-out run, so git does not show a prediction fixed before the run. The harm-aware controller kept joint survival at 40/40, 40/40 and 36/40 in CE1 to CE3 against 0/40 for the comparators the freeze names; the dynamics-only controller, identical to it by design wherever no minority-harm channel is present, also survived 40/40 in CE1 and CE2, and the page attributes CE2 to the coalition screening gate, so only CE3 separates harm awareness from dynamics alone. At each of the three walls (CE4 to CE6) every main controller failed jointly, 40/40, while the single-parameter clean counterfactual met its bar (40/40 each); a two-step lookahead crossed the CE4 barrier 40/40, so that wall binds one-step greedy acceptance. No coded gate was bypassed, but a coupled dependent dipped below its floor during a transition 12 times in 8 of 1,360 episodes, including under the harm-aware controller once in CE3 and twice in CE5. Two earlier versions used seeds 9101 to 9140 before this one was run on new seeds."
     },
     {
       "id": "SGC-C1-C3",
@@ -1159,12 +1159,12 @@
       "id": "CFL",
       "name": "Cognitive-flow regimes CF1 to CF11 restated from their Lean witnesses",
       "thesis": "",
-      "folder": "experiments/cognitive-flow-lab/RESULTS.md",
+      "folder": "experiments/reserve-coupled-reading-lab/RESULTS.md",
       "frozen": "",
       "run": "2026-11-28",
       "outcome": "no-prediction",
       "quote": "so it is not a pre-registered or held-out test and no outcome below is a prediction that could have been reported as failed.",
-      "quote_path": "experiments/cognitive-flow-lab/RESULTS.md",
+      "quote_path": "experiments/reserve-coupled-reading-lab/RESULTS.md",
       "gloss": "Eleven regimes over 440 seeds. Each version of the lab landed in the same commit as its Lean proofs, with no freeze file. The runner has 59 require() checks on outcomes, which stop the run unless each outcome meets its expected value or bound; one more guards against a hardcoded path, and the live controller adds two of its own. Some regimes are stochastic or measured, and their numbers are as run: the false-alarm wall in CF2 (0.150), the linear readout in CF5 (0.225 survival, 0.113 accuracy), the learning-rate sweep in CF9 (0.075, 0.975, 0.175) and the live SQLite WAL runs in CF10. The constructive arms scored from 0.725 to 1.000, and the seven walls it keeps scored from 0.000 to 0.175. The folder's header, written on 29 November with this row, says 62 checks and places the linear readout in CF9 as well; both are mistaken."
     }
   ]

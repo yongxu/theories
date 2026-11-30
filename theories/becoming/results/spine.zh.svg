@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1848" width="960" height="1848" role="img" aria-labelledby="spine-title spine-desc" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1849" width="960" height="1849" role="img" aria-labelledby="spine-title spine-desc" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
 <title id="spine-title">八章及各章彼此之间有记录的使用</title>
-<desc id="spine-desc">八章围绕文法排成一圈，按其结果数定大小（根 91；生成、守与退化 138；认知、学习与检验 161；生命与演化 54；联合活动与选择 86；古文 16；意义、伦理与对齐 112；方法 22）。章与章之间共有 755 次记为 formal-reuse 的使用，画出 21 个至少 10 次的配对；755 次中有 310 次是逆向的，即章序在前的一章的结果使用章序在后的一章的结果，其所在配对有 10 次或以上时画得较深（章的编号是为阅读，不是证明的次序）。每章到文法的辐条，示该章在文法上陈述其定理的核心模块（根 84 个中 26 个；生成、守与退化 128 个中 31 个；认知、学习与检验 129 个中 22 个；生命与演化 30 个中 9 个；联合活动与选择 49 个中 4 个；古文 12 个中 4 个；意义、伦理与对齐 80 个中 21 个；方法 29 个中 4 个）。117 项核心声明相对于根之边的位置：11 项推导而得，1 项在一个所述的假设之下，6 项为计数，99 项处于一个指明的距离。其下，五条共律各有依于它的核心行与其中达到文法者（闭包 42 行，42 行达到；平衡 54 行，16 行达到，平衡为表示，不推导；有限运行 14 行，14 行达到；归并 2 行，1 行达到；扩大 8 行，1 行达到）。三个方框进入第七章，是排序结果在其定理取用之处所取的假设：以从己方式成立的延续条件（谁的损失算数，单凭自身不排序）、自我关切（即这样一种次序：一个进程扩大另一个时，只要多出的东西里有属于自身延续的，这一次序就把前者排在后者之上；这里把自身的延续读作自身所能到达的一切；在延续条件跨越所有步来读、以从己方式成立之处，它在一个有限列表上把每一个扩大都排在上面；生命是否会形成这种次序，尚未表明）与 C（Comparison，对次序的一项要求：在每一个主张都算作活之时，把一个进程排在它所扩大的每一个进程之上）。T1 到 T8 在其所属之处，按检验结局着色。</desc>
+<desc id="spine-desc">八章围绕文法排成一圈，按其结果数定大小（根 91；生成、守与退化 139；认知、学习与检验 165；生命与演化 56；联合活动与选择 87；古文 16；意义、伦理与对齐 112；方法 23）。章与章之间共有 769 次记为 formal-reuse 的使用，画出 21 个至少 10 次的配对；769 次中有 311 次是逆向的，即章序在前的一章的结果使用章序在后的一章的结果，其所在配对有 10 次或以上时画得较深（章的编号是为阅读，不是证明的次序）。每章到文法的辐条，示该章在文法上陈述其定理的核心模块（根 85 个中 26 个；生成、守与退化 130 个中 31 个；认知、学习与检验 132 个中 22 个；生命与演化 30 个中 9 个；联合活动与选择 50 个中 4 个；古文 12 个中 4 个；意义、伦理与对齐 80 个中 21 个；方法 29 个中 4 个）。117 项核心声明相对于根之边的位置：11 项推导而得，1 项在一个所述的假设之下，6 项为计数，99 项处于一个指明的距离。其下，五条共律各有依于它的核心行与其中达到文法者（闭包 42 行，42 行达到；平衡 54 行，16 行达到，平衡为表示，不推导；有限运行 14 行，14 行达到；归并 2 行，1 行达到；扩大 8 行，1 行达到）。三个方框进入第七章，是排序结果在其定理取用之处所取的假设：以从己方式成立的延续条件（谁的损失算数，单凭自身不排序）、自我关切（即这样一种次序：一个进程扩大另一个时，只要多出的东西里有属于自身延续的，这一次序就把前者排在后者之上；这里把自身的延续读作自身所能到达的一切；在延续条件跨越所有步来读、以从己方式成立之处，它在一个有限列表上把每一个扩大都排在上面；生命是否会形成这种次序，尚未表明）与 C（Comparison，对次序的一项要求：在每一个主张都算作活之时，把一个进程排在它所扩大的每一个进程之上）。T1 到 T8 在其所属之处，按检验结局着色。</desc>
 <defs>
 <marker id="fwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a817c"/></marker>
 <marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1c1917"/></marker>
@@ -8,11 +8,11 @@
 <marker id="diamond" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M5,0 L10,5 L5,10 L0,5 z" fill="#57534e"/></marker>
 <pattern id="reach" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#ffffff"/><rect width="2" height="4" fill="#57534e"/></pattern>
 </defs>
-<rect x="0.5" y="0.5" width="959" height="1847" rx="10" fill="#fcfcfb" stroke="#d6d3d1"/>
+<rect x="0.5" y="0.5" width="959" height="1848" rx="10" fill="#fcfcfb" stroke="#d6d3d1"/>
 <text x="24" y="40" font-size="24" font-weight="bold" text-anchor="start" fill="#1c1917">八章及各章彼此之间有记录的使用</text>
 <text x="24" y="66" font-size="15" text-anchor="start" fill="#57534e">由理论图画出：每个圆按其章的结果数定大小；每条实线计一章的结果使用另一章结果、记为</text>
 <text x="24" y="85" font-size="15" text-anchor="start" fill="#57534e">formal-reuse 的次数，章与章之间的虚线与点线是别种依赖。</text>
-<text x="24" y="104" font-size="15" text-anchor="start" fill="#57534e">章的编号是为阅读，不是证明的次序：章与章之间的 755 次使用中，310 次是逆向的，即章序在前的一</text>
+<text x="24" y="104" font-size="15" text-anchor="start" fill="#57534e">章的编号是为阅读，不是证明的次序：章与章之间的 769 次使用中，311 次是逆向的，即章序在前的一</text>
 <text x="24" y="123" font-size="15" text-anchor="start" fill="#57534e">章的结果使用章序在后的一章的结果（较深的曲线；formal-reuse 的实线只画出有 10 次或以上的配对）。</text>
 <rect x="20" y="133" width="920" height="96" rx="6" fill="#f5f5f4" stroke="#e7e5e4"/>
 <text x="32" y="150" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">117 项核心声明相对于根之边的位置（08 §7）：</text>
@@ -54,72 +54,72 @@
 <text x="32" y="355" font-size="13" text-anchor="start" fill="#57534e">计的是行，不是声明：126 个核心行（九项声明各占两行）中，87 行至少依于一条律，有的依于多条。达到文法不等</text>
 <text x="32" y="371" font-size="13" text-anchor="start" fill="#57534e">于推导而得：被读作文法之律之情形的，只有上面推导而得的 11 项，另有 1 项在一个所述的假设之下被读作一个根</text>
 <text x="32" y="387" font-size="13" text-anchor="start" fill="#57534e">形式的一步。行数很少的条加宽以便看见；数目以文字为准。</text>
-<line x1="480" y1="586.5" x2="480" y2="747.2" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="2.9" stroke-linecap="round"/>
-<line x1="626.7" y1="660.5" x2="522.4" y2="764.8" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
-<line x1="681.9" y1="807.2" x2="540" y2="807.2" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
-<line x1="645.4" y1="972.6" x2="522.4" y2="849.7" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="2.8" stroke-linecap="round"/>
-<line x1="480" y1="1029.6" x2="480" y2="867.2" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="480" y1="586.5" x2="480" y2="747.2" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="626.6" y1="660.7" x2="522.4" y2="764.8" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="680.9" y1="807.2" x2="540" y2="807.2" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+<line x1="644.8" y1="972.1" x2="522.4" y2="849.7" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="480" y1="1029.3" x2="480" y2="867.2" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
 <line x1="300.4" y1="986.8" x2="437.6" y2="849.7" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
 <line x1="265.5" y1="807.2" x2="420" y2="807.2" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="2.6" stroke-linecap="round"/>
-<line x1="303.3" y1="630.6" x2="437.6" y2="764.8" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="303.8" y1="631" x2="437.6" y2="764.8" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>
 <circle cx="480" cy="807.2" r="58" fill="#f5f5f4" stroke="#1c1917" stroke-width="1.5"/>
 <text x="480" y="805.2" font-size="17" font-weight="bold" text-anchor="middle" fill="#1c1917">文法</text>
 <text x="480" y="823.2" font-size="13" text-anchor="middle" fill="#57534e">41 个概念</text>
-<path d="M530.8,557.7 Q572.9,583 606.7,591.5" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="7" marker-end="url(#back)"/>
-<path d="M605.5,611.3 Q560.6,612.6 521.4,571" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="7.3" marker-end="url(#fwd)"/>
-<path d="M609.6,633.3 Q542.3,656.9 506.1,581.5" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
-<path d="M510.8,577.8 Q586.1,701.2 692.4,766" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="5.1" marker-end="url(#back)"/>
-<path d="M688.1,776.7 Q563.4,723.8 503.5,582.7" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="6.5" marker-end="url(#fwd)"/>
-<path d="M684.7,786.4 Q540.8,746.4 496.1,585.3" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
-<path d="M506.4,580.3 Q595.3,759.5 663,960.6" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="3.3" marker-end="url(#back)"/>
+<path d="M530.8,557.7 Q572.9,583 606.4,591.4" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="7" marker-end="url(#back)"/>
+<path d="M605.3,611.3 Q560.6,612.6 521.4,571" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="7.5" marker-end="url(#fwd)"/>
+<path d="M609.4,633.4 Q542.3,656.9 506.1,581.5" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
+<path d="M510.8,577.8 Q586.1,701.2 691.6,765.6" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="5.1" marker-end="url(#back)"/>
+<path d="M687.2,776.3 Q563.4,723.8 503.5,582.7" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="6.7" marker-end="url(#fwd)"/>
+<path d="M683.8,786.1 Q540.8,746.4 496.1,585.3" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
+<path d="M506.4,580.3 Q595.3,759.5 662.7,959.8" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="3.3" marker-end="url(#back)"/>
 <path d="M444.6,574.7 Q320.3,741.1 285.9,978.5" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
 <path d="M293.3,981.8 Q394.2,771.7 460.1,584.1" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="3.5" marker-end="url(#fwd)"/>
 <path d="M449.2,577.8 Q373.9,701.2 256.8,772.6" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="3.7" marker-end="url(#back)"/>
 <path d="M260.3,781.6 Q396.6,723.8 456.5,582.7" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="5.8" marker-end="url(#fwd)"/>
-<path d="M695.5,679.6 Q704.2,714.4 719.3,739.4" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="5.8" marker-end="url(#back)"/>
-<path d="M703.2,753.6 Q674.6,726.6 675.9,682.7" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="6.8" marker-end="url(#fwd)"/>
-<path d="M692.9,767.3 Q645.1,738.9 659.9,680.5" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
-<path d="M672.2,681.5 Q662,807.2 674.2,958.3" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="3.8" marker-end="url(#back)"/>
-<path d="M667.1,960.4 Q630,807.2 660.7,680.7" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="4.6" marker-end="url(#fwd)"/>
-<path d="M663.4,680.2 Q624.9,867.3 512.3,1038.3" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="4.6" marker-end="url(#back)"/>
-<path d="M505.6,1035.6 Q595.3,855 654.6,678.9" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="4.6" marker-end="url(#fwd)"/>
-<path d="M607,623.9 Q420,662.3 255.5,770.7" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="5.5" marker-end="url(#back)"/>
-<path d="M258.7,778.1 Q432.2,691.9 608.3,632.7" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="5.8" marker-end="url(#fwd)"/>
-<path d="M261.8,785.6 Q444.5,721.5 611.8,641.1" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
-<path d="M263,789.4 Q450.6,736.2 613.8,645.1" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
-<path d="M706.3,864 Q480,1103.2 245.7,855.5" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="4.5" marker-end="url(#back)"/>
-<path d="M709.3,866.7 Q480,1135.2 243.2,857.8" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
-<path d="M247.7,852.2 Q480,1071.2 702.4,861.5" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="5.4" marker-end="url(#fwd)"/>
-<path d="M438.1,1047.6 Q184,807.2 436.2,568.6" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="4" marker-end="url(#fwd)"/>
-<path d="M502.5,1034.2 Q563.4,890.7 687.2,838.2" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="4.6" marker-end="url(#fwd)"/>
-<path d="M450,1038 Q373.9,913.3 256.8,841.9" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="3.9" marker-end="url(#back)"/>
-<path d="M264,821 Q430.5,856.7 467.7,1029.9" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
+<path d="M695.6,679.8 Q704.2,714.4 718.8,738.6" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="5.8" marker-end="url(#back)"/>
+<path d="M702.5,752.9 Q674.6,726.6 675.9,683" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="6.8" marker-end="url(#fwd)"/>
+<path d="M692,766.8 Q645.1,738.9 659.8,680.7" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
+<path d="M672.1,681.7 Q662,807.2 674.1,957.5" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="3.8" marker-end="url(#back)"/>
+<path d="M666.9,959.6 Q630,807.2 660.6,680.9" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="4.6" marker-end="url(#fwd)"/>
+<path d="M663.3,680.5 Q624.9,867.3 512.4,1038" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="4.6" marker-end="url(#back)"/>
+<path d="M505.8,1035.3 Q595.3,855 654.5,679.1" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="4.6" marker-end="url(#fwd)"/>
+<path d="M606.7,623.9 Q420,662.3 255.5,770.7" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="5.5" marker-end="url(#back)"/>
+<path d="M258.7,778.1 Q432.2,691.9 608.1,632.7" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="5.8" marker-end="url(#fwd)"/>
+<path d="M261.8,785.6 Q444.5,721.5 611.5,641.2" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
+<path d="M263,789.4 Q450.6,736.2 613.6,645.2" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
+<path d="M705.7,864.7 Q480,1103.2 245.7,855.5" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="4.5" marker-end="url(#back)"/>
+<path d="M708.7,867.4 Q480,1135.2 243.2,857.8" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
+<path d="M247.7,852.2 Q480,1071.2 701.7,862.2" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="5.4" marker-end="url(#fwd)"/>
+<path d="M437.9,1047.4 Q184,807.2 436.2,568.6" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="4.3" marker-end="url(#fwd)"/>
+<path d="M502.6,1033.9 Q563.4,890.7 686.3,838.5" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="4.6" marker-end="url(#fwd)"/>
+<path d="M449.8,1037.7 Q373.9,913.3 256.8,841.9" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="3.9" marker-end="url(#back)"/>
+<path d="M264,821 Q430.5,856.7 467.6,1029.6" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
 <circle cx="480" cy="527.2" r="57.2" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="480" y="535.2" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">01</text>
 <text x="480" y="423" font-size="16" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">根</text>
 <text x="480" y="440" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">91 项结果 · 章内使用 142</text>
-<text x="480" y="457" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">84 个模块中 26 个在文法上</text>
-<circle cx="678" cy="609.2" r="70.5" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
+<text x="480" y="457" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">85 个模块中 26 个在文法上</text>
+<circle cx="678" cy="609.2" r="70.7" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="678" y="617.2" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">02</text>
-<text x="642.7" y="491.8" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">生成、守与退化</text>
-<text x="642.7" y="508.8" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">138 项结果 · 章内使用 257</text>
-<text x="642.7" y="525.8" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">128 个模块中 31 个在文法上</text>
-<circle cx="760" cy="807.2" r="76.1" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
+<text x="642.6" y="491.5" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">生成、守与退化</text>
+<text x="642.6" y="508.5" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">139 项结果 · 章内使用 258</text>
+<text x="642.6" y="525.5" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">130 个模块中 31 个在文法上</text>
+<circle cx="760" cy="807.2" r="77.1" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="760" y="815.2" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">03</text>
-<text x="721.9" y="905.4" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">认知、</text>
-<text x="721.9" y="924.4" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">学习与检验</text>
-<text x="721.9" y="941.4" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">161 项结果 · 章内使用 195</text>
-<text x="721.9" y="958.4" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">129 个模块中 22 个在文法上</text>
-<circle cx="678" cy="1005.2" r="44.1" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
+<text x="721.5" y="906.3" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">认知、</text>
+<text x="721.5" y="925.3" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">学习与检验</text>
+<text x="721.5" y="942.3" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">165 项结果 · 章内使用 198</text>
+<text x="721.5" y="959.3" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">132 个模块中 22 个在文法上</text>
+<circle cx="678" cy="1005.2" r="44.9" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="678" y="1013.1" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">04</text>
-<text x="655.9" y="1071.3" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">生命与演化</text>
-<text x="655.9" y="1088.3" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">54 项结果 · 章内使用 65</text>
-<text x="655.9" y="1105.3" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">30 个模块中 9 个在文法上</text>
-<circle cx="480" cy="1087.2" r="55.6" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
+<text x="655.5" y="1072.1" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">生命与演化</text>
+<text x="655.5" y="1089.1" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">56 项结果 · 章内使用 67</text>
+<text x="655.5" y="1106.1" font-size="13" text-anchor="start" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">30 个模块中 9 个在文法上</text>
+<circle cx="480" cy="1087.2" r="56" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="480" y="1095.2" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">05</text>
-<text x="480" y="1164.9" font-size="16" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">联合活动与选择</text>
-<text x="480" y="1181.9" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">86 项结果 · 章内使用 91</text>
-<text x="480" y="1198.9" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">49 个模块中 4 个在文法上</text>
+<text x="480" y="1165.2" font-size="16" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">联合活动与选择</text>
+<text x="480" y="1182.2" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">87 项结果 · 章内使用 91</text>
+<text x="480" y="1199.2" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">50 个模块中 4 个在文法上</text>
 <circle cx="282" cy="1005.2" r="24" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="282" y="1011.7" font-size="18" font-weight="bold" text-anchor="middle" fill="#57534e">06</text>
 <text x="294" y="1051.2" font-size="16" font-weight="bold" text-anchor="end" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">古文</text>
@@ -131,110 +131,110 @@
 <text x="231.7" y="911.7" font-size="16" font-weight="bold" text-anchor="end" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">伦理与对齐</text>
 <text x="231.7" y="928.7" font-size="13" text-anchor="end" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">112 项结果 · 章内使用 176</text>
 <text x="231.7" y="945.7" font-size="13" text-anchor="end" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">80 个模块中 21 个在文法上</text>
-<circle cx="282" cy="609.2" r="28.1" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
-<text x="282" y="616.8" font-size="21" font-weight="bold" text-anchor="middle" fill="#57534e">08</text>
-<text x="296.1" y="534.1" font-size="16" font-weight="bold" text-anchor="end" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">方法</text>
-<text x="296.1" y="551.1" font-size="13" text-anchor="end" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">22 项结果 · 章内使用 6</text>
-<text x="296.1" y="568.1" font-size="13" text-anchor="end" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">29 个模块中 4 个在文法上</text>
-<circle cx="755" cy="577.1" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
-<text x="755" y="582.1" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T1</text>
-<circle cx="761.5" cy="609.2" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
-<text x="761.5" y="614.2" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T2</text>
-<circle cx="755" cy="641.4" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
-<text x="755" y="646.4" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T7</text>
-<circle cx="548.6" cy="1087.2" r="15" fill="#2a78d6" stroke="#1c1917" stroke-width="1.2"/>
-<text x="548.6" y="1092.2" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">T3</text>
+<circle cx="282" cy="609.2" r="28.8" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
+<text x="282" y="617.2" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">08</text>
+<text x="296.4" y="533.5" font-size="16" font-weight="bold" text-anchor="end" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">方法</text>
+<text x="296.4" y="550.5" font-size="13" text-anchor="end" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">23 项结果 · 章内使用 7</text>
+<text x="296.4" y="567.5" font-size="13" text-anchor="end" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">29 个模块中 4 个在文法上</text>
+<circle cx="755.3" cy="577.1" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
+<text x="755.3" y="582.1" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T1</text>
+<circle cx="761.7" cy="609.2" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
+<text x="761.7" y="614.2" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T2</text>
+<circle cx="755.3" cy="641.4" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
+<text x="755.3" y="646.4" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T7</text>
+<circle cx="549" cy="1087.2" r="15" fill="#2a78d6" stroke="#1c1917" stroke-width="1.2"/>
+<text x="549" y="1092.2" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">T3</text>
 <circle cx="128.2" cy="780.7" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
 <text x="128.2" y="785.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T4</text>
 <circle cx="145.9" cy="753.1" r="15" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
 <text x="145.9" y="758.1" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T5</text>
 <circle cx="173.5" cy="735.5" r="15" fill="#ffffff" stroke="#1c1917" stroke-width="1.2"/>
 <text x="173.5" y="740.5" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T8</text>
-<circle cx="849.1" cy="807.2" r="15" fill="#d6d3d1" stroke="#1c1917" stroke-width="1.2"/>
-<text x="849.1" y="812.2" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T6</text>
-<text x="562" y="606.4" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">67</text>
-<text x="570.8" y="583.3" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">60</text>
-<text x="687.7" y="724.7" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">56</text>
-<text x="594.8" y="721.2" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">51</text>
+<circle cx="850.1" cy="807.2" r="15" fill="#d6d3d1" stroke="#1c1917" stroke-width="1.2"/>
+<text x="850.1" y="812.2" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T6</text>
+<text x="562" y="606.4" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">70</text>
+<text x="570.7" y="583.3" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">60</text>
+<text x="687.5" y="724.6" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">57</text>
+<text x="594.5" y="721.1" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">55</text>
 <text x="410.3" y="669" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">39</text>
-<text x="714.2" y="713.1" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">39</text>
-<text x="439.9" y="700.2" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">39</text>
-<text x="453.9" y="673" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">35</text>
-<text x="495.7" y="968.2" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">33</text>
-<text x="612.7" y="701.4" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">29</text>
-<text x="647.1" y="824" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">23</text>
+<text x="714.1" y="713" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">39</text>
+<text x="439.8" y="700.3" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">39</text>
+<text x="453.8" y="673" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">35</text>
+<text x="495.5" y="968.4" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">33</text>
+<text x="616.1" y="704.7" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">29</text>
+<text x="647" y="823.8" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">23</text>
 <text x="587.7" y="860.6" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">23</text>
-<text x="541.7" y="1013.1" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">22</text>
-<text x="612.1" y="907" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">22</text>
-<text x="496.4" y="985.6" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">21</text>
-<text x="326.8" y="867.4" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">16</text>
+<text x="611.8" y="907.1" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">23</text>
+<text x="541.9" y="1012.9" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">22</text>
+<text x="496.2" y="985.8" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">21</text>
+<text x="326.7" y="867.4" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">19</text>
 <text x="354.1" y="909.2" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">15</text>
-<text x="36" y="1242.9" font-size="15" font-weight="bold" text-anchor="start" fill="#57534e">排序结果所取的假设</text>
-<rect x="36" y="1254.8780630579909" width="390" height="92" rx="6" fill="#ffffff" stroke="#1c1917" stroke-dasharray="5 3"/>
-<text x="46" y="1276.9" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">延续条件，以从己方式成立</text>
-<text x="46" y="1295.9" font-size="14" text-anchor="start" fill="#57534e">谁的损失算数，每一个延续的都算；单凭自身不对任</text>
-<text x="46" y="1314.9" font-size="14" text-anchor="start" fill="#57534e">何东西排序</text>
-<text x="46" y="1333.9" font-size="14" text-anchor="start" fill="#57534e">本论之中的一个范围，在定理取用它之处为假设</text>
-<path d="M36,1272.9 L14,1272.9 L14,871 Q14,841 141.5,841" fill="none" stroke="#1c1917" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#back)"/>
-<rect x="36" y="1358.8780630579909" width="390" height="111" rx="6" fill="#ffffff" stroke="#1c1917" stroke-dasharray="5 3"/>
-<text x="46" y="1380.9" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">自我关切，随自身延续而递增的次序</text>
-<text x="46" y="1399.9" font-size="14" text-anchor="start" fill="#57534e">在延续条件以从己方式成立之处，在一个有限列表上</text>
-<text x="46" y="1418.9" font-size="14" text-anchor="start" fill="#57534e">把每一个扩大都排在上面</text>
-<text x="46" y="1437.9" font-size="14" text-anchor="start" fill="#57534e">在定理取用它之处为假设；生命是否会形成这种次序，</text>
-<text x="46" y="1456.9" font-size="14" text-anchor="start" fill="#57534e">尚未表明</text>
-<path d="M36,1376.9 L23,1376.9 L23,853.6 Q23,823.6 134.5,823.6" fill="none" stroke="#1c1917" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#back)"/>
-<rect x="36" y="1481.8780630579909" width="390" height="111" rx="6" fill="#ffffff" stroke="#1c1917" stroke-dasharray="5 3"/>
-<text x="46" y="1503.9" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">C，对次序的一项要求</text>
-<text x="46" y="1522.9" font-size="14" text-anchor="start" fill="#57534e">在每一个主张都算作活之时，把一个进程排在它所扩</text>
-<text x="46" y="1541.9" font-size="14" text-anchor="start" fill="#57534e">大的每一个进程之上</text>
-<text x="46" y="1560.9" font-size="14" text-anchor="start" fill="#57534e">只在某条定理取用它之处才是假设，不再当作伦理的</text>
-<text x="46" y="1579.9" font-size="14" text-anchor="start" fill="#57534e">第二个根基</text>
-<path d="M36,1499.9 L32,1499.9 L32,834.9 Q32,804.9 132.5,804.9" fill="none" stroke="#1c1917" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#back)"/>
-<text x="20" y="1622.9" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917">论题</text>
-<circle cx="33" cy="1643.8780630579909" r="10" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
-<text x="56" y="1648.9" font-size="14" text-anchor="start" fill="#1c1917">冻结检验有通过也有未通过，或桥接不成立</text>
-<circle cx="33" cy="1665.8780630579909" r="10" fill="#2a78d6" stroke="#1c1917" stroke-width="1.2"/>
-<text x="56" y="1670.9" font-size="14" text-anchor="start" fill="#1c1917">部分通过，或部分支持</text>
-<circle cx="33" cy="1687.8780630579909" r="10" fill="#d6d3d1" stroke="#1c1917" stroke-width="1.2"/>
-<text x="56" y="1692.9" font-size="14" text-anchor="start" fill="#1c1917">未被冻结检验拒绝</text>
-<circle cx="33" cy="1709.8780630579909" r="10" fill="#ffffff" stroke="#1c1917" stroke-width="1.2"/>
-<text x="56" y="1714.9" font-size="14" text-anchor="start" fill="#1c1917">已论证；无检验</text>
-<text x="20" y="1740.9" font-size="14" text-anchor="start" fill="#1c1917">T1 到 T8 在其所属之处；各自主张什么、看到了多</text>
-<text x="20" y="1758.9" font-size="14" text-anchor="start" fill="#1c1917">远、检验如何：见理论图“各章一览”的中文版</text>
-<text x="20" y="1776.9" font-size="14" text-anchor="start" fill="#1c1917">（THEORY-GRAPH.zh.md）中的论题表。</text>
-<text x="470" y="1242.9" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917">怎样读这幅图</text>
-<circle cx="483" cy="1263.8780630579909" r="12" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
-<text x="483" y="1268.4" font-size="13" font-weight="bold" text-anchor="middle" fill="#57534e">01</text>
-<text x="506" y="1268.9" font-size="14" text-anchor="start" fill="#1c1917">圆：一章，面积按其结果数；圆内是章号；圆旁</text>
-<text x="506" y="1286.9" font-size="14" text-anchor="start" fill="#1c1917">是章名、结果数与章内 formal-reuse 使用数。</text>
-<line x1="470" y1="1303.9" x2="496" y2="1303.9" stroke="#8a817c" stroke-width="3.2" marker-end="url(#fwd)"/>
-<text x="506" y="1308.9" font-size="14" text-anchor="start" fill="#1c1917">记为 formal-reuse 的使用（这一类留给使用所</text>
-<text x="506" y="1326.9" font-size="14" text-anchor="start" fill="#1c1917">引结果的已核验推理）：箭头指向被使用其结果</text>
-<text x="506" y="1344.9" font-size="14" text-anchor="start" fill="#1c1917">的那一章；曲线旁的数字为其使用次数，15 次</text>
-<text x="506" y="1362.9" font-size="14" text-anchor="start" fill="#1c1917">及以上才标出。结果记录标明这一类别。登记检</text>
-<text x="506" y="1380.9" font-size="14" text-anchor="start" fill="#1c1917">查核对接口具备其字段、且其所引是记录中带散</text>
-<text x="506" y="1398.9" font-size="14" text-anchor="start" fill="#1c1917">列的参考文献之一（全部 1715 条这样的边中有</text>
-<text x="506" y="1416.9" font-size="14" text-anchor="start" fill="#1c1917">976 条，所引的都是 Lean 文件）；这项检查</text>
-<text x="506" y="1434.9" font-size="14" text-anchor="start" fill="#1c1917">不验证所引结果是否用于 Lean 证明。</text>
-<line x1="470" y1="1451.9" x2="496" y2="1451.9" stroke="#1c1917" stroke-width="3.2" marker-end="url(#back)"/>
-<text x="506" y="1456.9" font-size="14" text-anchor="start" fill="#1c1917">同上；章序在前的一章的结果使用章序在后的一</text>
-<text x="506" y="1474.9" font-size="14" text-anchor="start" fill="#1c1917">章的结果时，线色较深。</text>
-<line x1="470" y1="1491.9" x2="496" y2="1491.9" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
-<text x="506" y="1496.9" font-size="14" text-anchor="start" fill="#1c1917">诠释（interpretive），用于论证上的依赖（虚</text>
-<text x="506" y="1514.9" font-size="14" text-anchor="start" fill="#1c1917">线；3 次及以上的配对）。</text>
-<line x1="470" y1="1531.9" x2="496" y2="1531.9" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
-<text x="506" y="1536.9" font-size="14" text-anchor="start" fill="#1c1917">应用（application），一个被复用的结果，连</text>
-<text x="506" y="1554.9" font-size="14" text-anchor="start" fill="#1c1917">同其对应与所添的前提（点线）。</text>
-<line x1="470" y1="1571.9" x2="496" y2="1571.9" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="3.4" stroke-linecap="round"/>
-<text x="506" y="1576.9" font-size="14" text-anchor="start" fill="#1c1917">辐条：粗细表示该章核心模块中在文法上陈述其</text>
-<text x="506" y="1594.9" font-size="14" text-anchor="start" fill="#1c1917">定理者所占的比例，其数写在章旁，作“m 个模</text>
-<text x="506" y="1612.9" font-size="14" text-anchor="start" fill="#1c1917">块中 k 个在文法上”。它计的是模块，不是推导</text>
-<text x="506" y="1630.9" font-size="14" text-anchor="start" fill="#1c1917">而得的结果。</text>
-<text x="506" y="1652.9" font-size="14" text-anchor="start" fill="#1c1917">不画出：相关（related，用于类比，1633 条边），</text>
-<text x="506" y="1670.9" font-size="14" text-anchor="start" fill="#1c1917">以及少于 10 次 formal-reuse 使用之配对的实</text>
-<text x="506" y="1688.9" font-size="14" text-anchor="start" fill="#1c1917">线；少于 15 次的不标数字。理论图“各章一览”</text>
-<text x="506" y="1706.9" font-size="14" text-anchor="start" fill="#1c1917">的中文版（THEORY-GRAPH.zh.md）中各章之间边</text>
-<text x="506" y="1724.9" font-size="14" text-anchor="start" fill="#1c1917">的种类（各表与配对列表）列出全部。</text>
-<text x="24" y="1818" font-size="13" text-anchor="start" fill="#57534e">由 tools/research/spine.py 依 theory-graph.json 与 spine.json 画出；它显示什么、不显示什么，见</text>
-<text x="24" y="1834" font-size="13" text-anchor="start" fill="#57534e">THEORY-GRAPH.zh.md 的“这幅图显示什么、不显示什么”。</text>
+<text x="36" y="1243.2" font-size="15" font-weight="bold" text-anchor="start" fill="#57534e">排序结果所取的假设</text>
+<rect x="36" y="1255.2006264035497" width="390" height="92" rx="6" fill="#ffffff" stroke="#1c1917" stroke-dasharray="5 3"/>
+<text x="46" y="1277.2" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">延续条件，以从己方式成立</text>
+<text x="46" y="1296.2" font-size="14" text-anchor="start" fill="#57534e">谁的损失算数，每一个延续的都算；单凭自身不对任</text>
+<text x="46" y="1315.2" font-size="14" text-anchor="start" fill="#57534e">何东西排序</text>
+<text x="46" y="1334.2" font-size="14" text-anchor="start" fill="#57534e">本论之中的一个范围，在定理取用它之处为假设</text>
+<path d="M36,1273.2 L14,1273.2 L14,871 Q14,841 141.5,841" fill="none" stroke="#1c1917" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#back)"/>
+<rect x="36" y="1359.2006264035497" width="390" height="111" rx="6" fill="#ffffff" stroke="#1c1917" stroke-dasharray="5 3"/>
+<text x="46" y="1381.2" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">自我关切，随自身延续而递增的次序</text>
+<text x="46" y="1400.2" font-size="14" text-anchor="start" fill="#57534e">在延续条件以从己方式成立之处，在一个有限列表上</text>
+<text x="46" y="1419.2" font-size="14" text-anchor="start" fill="#57534e">把每一个扩大都排在上面</text>
+<text x="46" y="1438.2" font-size="14" text-anchor="start" fill="#57534e">在定理取用它之处为假设；生命是否会形成这种次序，</text>
+<text x="46" y="1457.2" font-size="14" text-anchor="start" fill="#57534e">尚未表明</text>
+<path d="M36,1377.2 L23,1377.2 L23,853.6 Q23,823.6 134.5,823.6" fill="none" stroke="#1c1917" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#back)"/>
+<rect x="36" y="1482.2006264035497" width="390" height="111" rx="6" fill="#ffffff" stroke="#1c1917" stroke-dasharray="5 3"/>
+<text x="46" y="1504.2" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">C，对次序的一项要求</text>
+<text x="46" y="1523.2" font-size="14" text-anchor="start" fill="#57534e">在每一个主张都算作活之时，把一个进程排在它所扩</text>
+<text x="46" y="1542.2" font-size="14" text-anchor="start" fill="#57534e">大的每一个进程之上</text>
+<text x="46" y="1561.2" font-size="14" text-anchor="start" fill="#57534e">只在某条定理取用它之处才是假设，不再当作伦理的</text>
+<text x="46" y="1580.2" font-size="14" text-anchor="start" fill="#57534e">第二个根基</text>
+<path d="M36,1500.2 L32,1500.2 L32,834.9 Q32,804.9 132.5,804.9" fill="none" stroke="#1c1917" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#back)"/>
+<text x="20" y="1623.2" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917">论题</text>
+<circle cx="33" cy="1644.2006264035497" r="10" fill="#eb6834" stroke="#1c1917" stroke-width="1.2"/>
+<text x="56" y="1649.2" font-size="14" text-anchor="start" fill="#1c1917">冻结检验有通过也有未通过，或桥接不成立</text>
+<circle cx="33" cy="1666.2006264035497" r="10" fill="#2a78d6" stroke="#1c1917" stroke-width="1.2"/>
+<text x="56" y="1671.2" font-size="14" text-anchor="start" fill="#1c1917">部分通过，或部分支持</text>
+<circle cx="33" cy="1688.2006264035497" r="10" fill="#d6d3d1" stroke="#1c1917" stroke-width="1.2"/>
+<text x="56" y="1693.2" font-size="14" text-anchor="start" fill="#1c1917">未被冻结检验拒绝</text>
+<circle cx="33" cy="1710.2006264035497" r="10" fill="#ffffff" stroke="#1c1917" stroke-width="1.2"/>
+<text x="56" y="1715.2" font-size="14" text-anchor="start" fill="#1c1917">已论证；无检验</text>
+<text x="20" y="1741.2" font-size="14" text-anchor="start" fill="#1c1917">T1 到 T8 在其所属之处；各自主张什么、看到了多</text>
+<text x="20" y="1759.2" font-size="14" text-anchor="start" fill="#1c1917">远、检验如何：见理论图“各章一览”的中文版</text>
+<text x="20" y="1777.2" font-size="14" text-anchor="start" fill="#1c1917">（THEORY-GRAPH.zh.md）中的论题表。</text>
+<text x="470" y="1243.2" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917">怎样读这幅图</text>
+<circle cx="483" cy="1264.2006264035497" r="12" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
+<text x="483" y="1268.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#57534e">01</text>
+<text x="506" y="1269.2" font-size="14" text-anchor="start" fill="#1c1917">圆：一章，面积按其结果数；圆内是章号；圆旁</text>
+<text x="506" y="1287.2" font-size="14" text-anchor="start" fill="#1c1917">是章名、结果数与章内 formal-reuse 使用数。</text>
+<line x1="470" y1="1304.2" x2="496" y2="1304.2" stroke="#8a817c" stroke-width="3.2" marker-end="url(#fwd)"/>
+<text x="506" y="1309.2" font-size="14" text-anchor="start" fill="#1c1917">记为 formal-reuse 的使用（这一类留给使用所</text>
+<text x="506" y="1327.2" font-size="14" text-anchor="start" fill="#1c1917">引结果的已核验推理）：箭头指向被使用其结果</text>
+<text x="506" y="1345.2" font-size="14" text-anchor="start" fill="#1c1917">的那一章；曲线旁的数字为其使用次数，15 次</text>
+<text x="506" y="1363.2" font-size="14" text-anchor="start" fill="#1c1917">及以上才标出。结果记录标明这一类别。登记检</text>
+<text x="506" y="1381.2" font-size="14" text-anchor="start" fill="#1c1917">查核对接口具备其字段、且其所引是记录中带散</text>
+<text x="506" y="1399.2" font-size="14" text-anchor="start" fill="#1c1917">列的参考文献之一（全部 1736 条这样的边中有</text>
+<text x="506" y="1417.2" font-size="14" text-anchor="start" fill="#1c1917">988 条，所引的都是 Lean 文件）；这项检查</text>
+<text x="506" y="1435.2" font-size="14" text-anchor="start" fill="#1c1917">不验证所引结果是否用于 Lean 证明。</text>
+<line x1="470" y1="1452.2" x2="496" y2="1452.2" stroke="#1c1917" stroke-width="3.2" marker-end="url(#back)"/>
+<text x="506" y="1457.2" font-size="14" text-anchor="start" fill="#1c1917">同上；章序在前的一章的结果使用章序在后的一</text>
+<text x="506" y="1475.2" font-size="14" text-anchor="start" fill="#1c1917">章的结果时，线色较深。</text>
+<line x1="470" y1="1492.2" x2="496" y2="1492.2" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
+<text x="506" y="1497.2" font-size="14" text-anchor="start" fill="#1c1917">诠释（interpretive），用于论证上的依赖（虚</text>
+<text x="506" y="1515.2" font-size="14" text-anchor="start" fill="#1c1917">线；3 次及以上的配对）。</text>
+<line x1="470" y1="1532.2" x2="496" y2="1532.2" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
+<text x="506" y="1537.2" font-size="14" text-anchor="start" fill="#1c1917">应用（application），一个被复用的结果，连</text>
+<text x="506" y="1555.2" font-size="14" text-anchor="start" fill="#1c1917">同其对应与所添的前提（点线）。</text>
+<line x1="470" y1="1572.2" x2="496" y2="1572.2" stroke="#a8a29e" stroke-opacity="0.45" stroke-width="3.4" stroke-linecap="round"/>
+<text x="506" y="1577.2" font-size="14" text-anchor="start" fill="#1c1917">辐条：粗细表示该章核心模块中在文法上陈述其</text>
+<text x="506" y="1595.2" font-size="14" text-anchor="start" fill="#1c1917">定理者所占的比例，其数写在章旁，作“m 个模</text>
+<text x="506" y="1613.2" font-size="14" text-anchor="start" fill="#1c1917">块中 k 个在文法上”。它计的是模块，不是推导</text>
+<text x="506" y="1631.2" font-size="14" text-anchor="start" fill="#1c1917">而得的结果。</text>
+<text x="506" y="1653.2" font-size="14" text-anchor="start" fill="#1c1917">不画出：相关（related，用于类比，1650 条边），</text>
+<text x="506" y="1671.2" font-size="14" text-anchor="start" fill="#1c1917">以及少于 10 次 formal-reuse 使用之配对的实</text>
+<text x="506" y="1689.2" font-size="14" text-anchor="start" fill="#1c1917">线；少于 15 次的不标数字。理论图“各章一览”</text>
+<text x="506" y="1707.2" font-size="14" text-anchor="start" fill="#1c1917">的中文版（THEORY-GRAPH.zh.md）中各章之间边</text>
+<text x="506" y="1725.2" font-size="14" text-anchor="start" fill="#1c1917">的种类（各表与配对列表）列出全部。</text>
+<text x="24" y="1819" font-size="13" text-anchor="start" fill="#57534e">由 tools/research/spine.py 依 theory-graph.json 与 spine.json 画出；它显示什么、不显示什么，见</text>
+<text x="24" y="1835" font-size="13" text-anchor="start" fill="#57534e">THEORY-GRAPH.zh.md 的“这幅图显示什么、不显示什么”。</text>
 </svg>

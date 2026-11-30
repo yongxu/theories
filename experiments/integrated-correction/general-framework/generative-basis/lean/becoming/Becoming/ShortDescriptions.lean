@@ -62,8 +62,15 @@ complexity function is stated, and nothing here is Kolmogorov's, Chaitin's or Be
 The Berry and Chaitin limit (a sound certifier of "no description shorter than `L`" that the
 system runs with an overhead is silent beyond its own length plus the overhead) was cut: its
 content lies wholly in the premise that the system describes its own certifier's output, which
-needs a decoder universal for the system's own runs with logarithmic overhead. The constructive
-content in reach is `undescribedBySearchAt_succ_iff`. `paired_covers`, `paired_noSplit` and
+needs a decoder universal for the system's own runs with logarithmic overhead.
+`Becoming.DescriptionComplexity`, which imports this module, states that premise for a numbered
+family of fuelled programs (`Universal`, a member that runs every member under a pairing, with an
+`Overhead`) and proves the limit under it (`chaitin_limit`: a sound member `s` outputs nothing on
+inputs from `2 * o s + 1` on); it builds no universal member in the core. Outside the core,
+`KolmogorovCodes` discharges the premise for Mathlib's partial recursive codes under the pairing
+`word'`, whose overhead is `2 * size e + 1` (`exists_universal_word'`), with the three standard
+axioms. The constructive content in reach in this module is `undescribedBySearchAt_succ_iff`.
+`paired_covers`, `paired_noSplit` and
 `forces_iff_noSplit` (Identity) pair or force lists of one type, so they are cited, not called,
 for things of any type. The Occam corollaries (halving over the rules describable below `k` bits,
 `VotedElimination.realizable_halving`; the draw-based bound `SurvivingDraws.bad_survives_le`) wait

@@ -152,7 +152,7 @@
       "kind": "converse"
     },
     {
-      "en": "No universal machine is built, so no complexity function, invariance theorem, or Berry or Chaitin limit is stated, and nothing here is Kolmogorov's or Chaitin's theorem.",
+      "en": "No universal machine is built here, so no complexity function, invariance theorem, or Berry or Chaitin limit is stated in this record, and nothing here is Kolmogorov's or Chaitin's theorem. In part in two records. The record sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead states invariance and the limit of a sound certifier in the core, under the premise of a member that runs every member of a numbered family with an overhead; it defines no complexity function and builds no such member for all computable functions. The record partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead meets that premise for Mathlib's partial recursive codes, outside the core and on the three standard axioms, with the least description length defined classically. The limit there is linear in the certifier's bit length, not the classical own size plus a constant.",
       "kind": "scope"
     },
     {
@@ -295,7 +295,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ShortDescriptions.lean",
       "role": "proof",
-      "sha256": "f516028e87b13945acbc865fae94156d902b3865b4b2eb88da4f5cf5c95bdb90",
+      "sha256": "324266e43d633618bd9eba2f6805c42da75b91c16c1913ccec95a76d867aee00",
       "declarations": [
         "Becoming.ShortDescriptions.shorter",
         "Becoming.ShortDescriptions.mem_shorter_iff",
@@ -454,7 +454,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "sha256": "6c650cc48c25e291744057bd51babf8b1fac8848c312fa98c64f4382757a8d82",
       "declarations": []
     }
   ],
@@ -542,6 +542,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/kolmogorov/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP2, at row MP's owner's yes): the not-shown item on a universal machine, invariance and the Berry and Chaitin limit now says that row MP2's DescriptionComplexity and, outside the core, KolmogorovCodes answer it in part (records sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead and partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead). Nothing else in the record changed. AI-written."
     }
   ],
   "text_versions": []

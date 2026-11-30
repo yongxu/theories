@@ -70,7 +70,7 @@ Context denotes consequential relations within one unfolding, not an independent
 - related, not a proved adapter: [trace-law-equivalence](trace-law-equivalence.md). Endpoint distinctions remain essential; its theorem is interpreted, not imported or re-proved here.
 - related, not a proved adapter: [conditional-foundation-assessment](conditional-foundation-assessment.md). The new coherence constraint advances the stronger inclusive foundation without reopening the accepted conditional candidate.
 
-**Used by:** [theory-of-becoming-foundation](theory-of-becoming-foundation.md) (interpretive)
+**Used by:** [lax-multi-scale-viability](lax-multi-scale-viability.md) · [theory-of-becoming-foundation](theory-of-becoming-foundation.md) (interpretive)
 
 <a id="sources--来源"></a>
 ### Sources

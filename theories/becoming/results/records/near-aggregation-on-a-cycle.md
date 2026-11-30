@@ -79,6 +79,8 @@ Topological social choice. Chichilnisky ('Social choice and the topology of spac
 - related, not a proved adapter: [readings-within-what-they-read](readings-within-what-they-read.md). Its law names the parity atom as Diagonal.two_ne_odd, a restatement of the kernel's Kernel.FiniteCounting.two_ne_odd; the odd law here calls the kernel's form directly.
 - related, not a proved adapter: [arrow-aggregation](arrow-aggregation.md). Arrow's theorem for weak orders, another obstruction to aggregation treating voters alike, reached by decisive coalitions rather than by turns. No proof-term join.
 
+**Used by:** [a-grid-map-nearly-fixes-some-point](a-grid-map-nearly-fixes-some-point.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

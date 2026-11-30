@@ -1144,8 +1144,9 @@ theorem widens_iff_every_positive {items : List X} {a b : X → Bool} :
 of amounts assigned to what is admitted): on the listed items, with Boolean admission and additive
 natural-number weights positive on every listed item, the grammar's `«广»` of what `a` admits over what
 `b` admits holds exactly when every such weighting weighs `a` above `b`. The left side is the root's
-order (`widensOn_iff`); the weights are a second sort the grammar has none of, and nothing here derives
-them. Mixed comparisons have no unanimous ranking: some positive weighting ranks each direction
+order (`widensOn_iff`); `«广»` uses no weights, the theorem ranges over every such weighting, and
+nothing here derives them. Mixed comparisons have no unanimous ranking: some positive
+weighting ranks each direction
 (`mixed_either_way`). -/
 theorem grammar_widens_iff_every_positive {items : List X} {a b : X → Bool} :
     «广» (admittedOn items a) (admittedOn items b) ↔
