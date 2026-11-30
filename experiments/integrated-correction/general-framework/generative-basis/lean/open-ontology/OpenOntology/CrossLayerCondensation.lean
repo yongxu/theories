@@ -10,7 +10,7 @@ import QuantumOperatorLayer.EvaluativeFirewallBridge
 /-!
 # The W1 Cross-Layer Condensation & Multi-Dimensional Firewall (`OpenOntology.CrossLayerCondensation`)
 
-Track A `#23 OpenOntology`, 28 November 2026. Master cross-layer synthesis joining
+Track A `#23 OpenOntology`, 28 November 2026. cross-layer synthesis joining
 `OpenOntology.Core` (`L1`, `0` authored axioms), `OpenOntology.ScaleCondensation` (`L1`, `0`
 authored axioms), `OpenOntology.ContinuousCondensation` (`L2`, Mathlib),
 `OpenOntology.OperatorTower` (`L3`, Mathlib), `UniversalKernel`, `ScaleIrreducibility.FourQuadrants`,
@@ -894,9 +894,9 @@ theorem openOntology_canonical_three_layer_firewall
     hCoup.1, hSynth.1.2.2.2.2.2,
     ⟨hSynth.2.2.2.2.1, hSynth.2.2.2.2.2.1, hSynth.2.2.2.2.2.2.2⟩⟩
 
-/-! ## Section 3: Master `L0–L3` Open-Ontology cross-layer conjunction -/
+/-! ## Section 3: The `L0–L3` Open-Ontology cross-layer conjunction -/
 
-/-- **Master `L0–L3` cross-layer conjunction of Open Ontology & Endogenous Scale Condensation
+/-- **The `L0–L3` cross-layer conjunction of Open Ontology & Endogenous Scale Condensation
 (`openOntology_cross_layer_conjunction`):**
 Unites all four tiers in one kernel-checked theorem with explicit per-layer attribution:
 1. **`L1` Core & Scale Condensation (`Core` + `ScaleCondensation` + `Becoming.Frame`, `0` authored axioms):**

@@ -134,7 +134,7 @@
 - **Willems 耗散环路网络与紧小增益阈值（`WillemsDissipative.lean`）：** 关系耗散组件 `RelDissipative`（`storage x' - storage x ≤ supplyRate u (out x u)`）可经 `CyclicNetwork.toRelDissipative` 在有限反馈网络上组合。以实数作为内核有序标度（`realScale`），组件即内核组件，网络即内核网络，其中五条定理是对内核定理的调用：三条单组件定理分别调用 `DiscreteDissipative.storage_step_le`、`neutral_pair_invariant` 与 `DiscreteDissipative.storage_trace_le`，网络的加权单步不等式调用 `Network.pooled_le`，网络的单步定理则是单组件定理用于合成后的网络。取非负组件权重。若所有接线允许的状态与输入的加权总供给均 ≤ 0，每个允许步就保持加权储能上界。若初态属于某个子水平集，且该集包含于守卫范围，`sublevel_certifies_kernel` 保证所有有限步可达状态（含初态）满足守卫。给定始于该初态的无穷轨线，`run_stays_viable` 将此结论用于每一时刻。对二组件二次交叉反馈（`0 ≤ γ₁, γ₂`，`supplyRate ≤ γᵢ² u² - y²`），严格正权重 $\lambda_2(\gamma_1, \gamma_2) := (1 + \gamma_1^2)/(1 + \gamma_2^2)$（其分母在 $\gamma_2 = 0$ 处仍严格为正）给出精确代数消去恒等式
   $$(\gamma_1^2 y_2^2 - y_1^2) + \lambda_2(\gamma_1, \gamma_2)(\gamma_2^2 y_1^2 - y_2^2) = -\frac{1 - (\gamma_1\gamma_2)^2}{1 + \gamma_2^2}(y_1^2 + y_2^2),$$
   在 `γ₁ * γ₂ ≤ 1` 时认证永恒 `Viability.Kernel`（`quadratic_small_gain_certifies_kernel`）；并配对具体 `gainComp` 环路在**任意** `γ₁, γ₂ > 0, γ₁ * γ₂ > 1`、非零初态与正储能权重下的参数化逃逸证人（`small_gain_gt_one_escapes_parametric`，具体 `(2, 1)` 证人 `small_gain_gt_one_escapes`）与离散 `Nat` 储备桥（`reserve_headroom_is_willems`，在 `draw ≤ res + renewal` 下 `V(res) = -(res : ℝ)`）。
-- **四象限合取（`FourQuadrants.lean`、`Classicality.lean`、`PureMarginalFactorization.lean`、`Models/{ClassicalL2,QuantumL3}.lean`）：** `four_quadrants_hold` 是四组各自已证命题的合取（`core_kernel_ii_master_synthesis` 另加已登记的跨层合取行、两个模型的基范数分离性和两个证人）：基底无关定理（**第 I 象限**：基范数 DPI、`ContractiveTube`、Willems 环路网络与小增益、通用 Helstrom 界 `abs_effect_diff_le_baseDist`、通用信息—扰动联系 `incompatible_implies_instrument_disturbs`、第 5 节所述的防火墙 2）、分离**第 II 象限**（`ClassicalL2`）与**第 III 象限**（`QuantumL3`）的四项无矩阵 **Tier +1** 经典性谓词，以及精确向下还原（**第 IV 象限**）：
+- **四象限合取（`FourQuadrants.lean`、`Classicality.lean`、`PureMarginalFactorization.lean`、`Models/{ClassicalL2,QuantumL3}.lean`）：** `four_quadrants_hold` 是四组各自已证命题的合取（`core_kernel_ii_root_conjunction` 另加已登记的跨层合取行、两个模型的基范数分离性和两个证人）：基底无关定理（**第 I 象限**：基范数 DPI、`ContractiveTube`、Willems 环路网络与小增益、通用 Helstrom 界 `abs_effect_diff_le_baseDist`、通用信息—扰动联系 `incompatible_implies_instrument_disturbs`、第 5 节所述的防火墙 2）、分离**第 II 象限**（`ClassicalL2`）与**第 III 象限**（`QuantumL3`）的四项无矩阵 **Tier +1** 经典性谓词，以及精确向下还原（**第 IV 象限**）：
 
 | Tier +1 谓词 | 模型 A：经典 `L2`（`ClassicalL2.lean`） | 模型 B：量子 `L3`（`QuantumL3.lean`） | 精确适用范围与边界说明 |
 |---|---|---|---|
@@ -180,13 +180,13 @@
 | [OperationalSpace/CommutingBroadcast.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/CommutingBroadcast.lean) | `8` / `6` | 标准 `3` | `commuting_density_joint_basis`, `commuting_density_broadcastable` | 对每个共同特征空间取正交基，测量后制备同一基矢的两个副本。 |
 | [`OperationalSpace/Models/ClassicalL2.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean) | `40` / `23` | 标准 `3` | `classical_baseNorm_eq_l1`、`classical_isSeparated`、`l2_kernel_tv_dpi_via_baseNorm` 及全部四项 `l2_*` Tier +1 定理 | `l2_projective_instrument_nondisturbing` 专指经典投影读出 `classicalReadoutInstrument obs` |
 | [`OperationalSpace/Models/QuantumL3.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean) | `62` / `41` | 标准 `3` | `quantum_baseNorm_eq_traceNormSplit`、`quantum_isSeparated`、`l3_kraus_traceDist_dpi_via_baseNorm`、全部四项 `l3_*` Tier +1 破裂、`l3_commutative_recovers_l2` | 初等厄米 Riesz 对偶 `rieszHerm`；`bellPhiPlus` 达到 `2√2`；`diagEmbedChannel` 等距 |
-| [`OperationalSpace/FourQuadrants.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/FourQuadrants.lean) 与 [`OperationalSpace.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `14` / `7` | 标准 `3` | `LayerRow`、`four_quadrants_hold`、`coreKernelRow_holds`、`core_kernel_ii_master_synthesis` | 一行由五个命题组成，`Holds` 是它们的合取，所以登记一行，记录的是所选的五个命题均已证明；对 `UniversalKernel` 零向上导入 |
+| [`OperationalSpace/FourQuadrants.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/FourQuadrants.lean) 与 [`OperationalSpace.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `14` / `7` | 标准 `3` | `LayerRow`、`four_quadrants_hold`、`coreKernelRow_holds`、`core_kernel_ii_root_conjunction` | 一行由五个命题组成，`Holds` 是它们的合取，所以登记一行，记录的是所选的五个命题均已证明；对 `UniversalKernel` 零向上导入 |
 
 ---
 
 ## 4. 七支柱建设性与随机综合层（`ConstructiveSynthesis`）
 
-由总定理 [`ConstructiveSynthesis.constructive_synthesis_seven_pillars_conjunction`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean)汇合，七大支柱给出建设性策略综合、博弈均衡提取、反思时序阈值与定量随机保证，每一支柱均配对紧性证人或不可行壁：
+由合取 [`ConstructiveSynthesis.constructive_synthesis_seven_pillars_conjunction`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean)汇合，七大支柱给出建设性策略综合、博弈均衡提取、反思时序阈值与定量随机保证，每一支柱均配对紧性证人或不可行壁：
 
 | # | 支柱模块 | 声明 / 定理 | 公理 | 核心建设性定理与精确前提 | 紧阈值／不可行壁与范围注记 |
 |---|---|---:|---:|---|---|
@@ -211,7 +211,7 @@
 
 ### 共用的构造性行
 
-第 26 号包的 `OpenConcern.CrossLayerCondensation` 模块为这一行单列了证明，与总定理 `openConcern_cross_layer_conjunction` 并列。`UniversalKernel.Base` 导入 `OperationalSpace.Base`。`OperationalSpace` 的 Donsker–Varadhan 模块使用 `GenerativeViability.Core`，而 #21 的连续桥接模块又使用该 Donsker–Varadhan 模块。在这些模块之上组装跨层合取行，便能保持导入顺序。
+第 26 号包的 `OpenConcern.CrossLayerCondensation` 模块为这一行单列了证明，与合取 `openConcern_cross_layer_conjunction` 并列。`UniversalKernel.Base` 导入 `OperationalSpace.Base`。`OperationalSpace` 的 Donsker–Varadhan 模块使用 `GenerativeViability.Core`，而 #21 的连续桥接模块又使用该 Donsker–Varadhan 模块。在这些模块之上组装跨层合取行，便能保持导入顺序。
 
 `OpenConcern.CrossLayerCondensation.openFuture_condensation_iff` 在 `MicroConstant` 条件下逐动作提升与投影路径。对沿凝聚映射拉回的宏观目标族，第三支柱的 AG EF 在两个方向上都成立。在 W3 中，底线为 1、储备为 5 时，联合支出与接口维持成本迫使每种可负担的观测恰好区分三个伤害块。保留伤害差异的分划达到此预算。储备约束迫使观测区分 FF 与 FT。直接查看这两态构成的闭轨道可见，两者的可达状态相同，故开放未来查询的答案相同。例如，闭环转移保持第一位不变，所以“第一位为真”这一目标恰好从第一位为真的状态始终可达。模态纤维分解与零容差指示函数定理，进而为每个这样的开放未来查询给出精确的实值解码器。
 

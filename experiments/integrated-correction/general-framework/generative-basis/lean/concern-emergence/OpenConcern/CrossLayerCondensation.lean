@@ -15,7 +15,7 @@ import GenerativeViability.NonPossessiveSupportWitnesses
 /-!
 # The W3 Harm-Aware Cross-Layer Condensation & Multi-Dimensional Firewall (`OpenConcern.CrossLayerCondensation`)
 
-Deep-Water Track B `#26 OpenConcern`, 28 November 2026. Master cross-layer
+Deep-Water Track B `#26 OpenConcern`, 28 November 2026. Cross-layer
 synthesis uniting:
 - `OpenConcern.Core` (`L1`, `0` authored axioms, `0` Mathlib / `0` project-`L3` imports),
 - `OpenConcern.HarmAwareCondensation` (`L1`, `0` authored axioms, `0` Mathlib / `0` project-`L3` imports),
@@ -67,7 +67,7 @@ synthesis uniting:
    `FastSlowManifold`; and `L3` parametric Type I center growth (`l3Branching ≥ 1`), tower-native
    Pauli Lüders care disturbance (`l3DisturbScale ≥ 1` on `towerPlusState 1`), and the three native
    `QuantumConcernStage` theorems.
-4. **Evaluative Firewalls (`Section 3`) & Master cross-layer conjunction (`Section 4`):**
+4. **Evaluative Firewalls (`Section 3`) & Cross-layer conjunction (`Section 4`):**
    `openConcern_three_layer_combined_firewall`, `openConcern_multi_dim_firewall`,
    `openConcern_coupled_firewall_of_independent`, `openConcern_canonical_three_layer_firewall`,
    and `openConcern_cross_layer_conjunction`. All firewall theorems explicitly instantiate the house
@@ -462,7 +462,7 @@ no `l3DisturbScale`, no `l3Branching`, no unrelated continuous ODE parameters, n
 - `L3 ↔ L2 ↔ L1` stage `l3Stage`, sector bijection `l3ToW1Equiv`, **state-indexed** quantum state
   family `l3StateOf : MacroBlock dom4 eqLeft → DensityState (StageIdx (l3Stage + 1))`, and central
   concern observable `l3CentralConcernObs`.
-Minority-harm protection (3-block `w3HarmEq`), continuous phase transitions, and non-commuting Pauli
+Minority-harm protection (3-block `w3HarmEq`), replicator and discount thresholds, and non-commuting Pauli
 disturbance (`l3DisturbScale` / `towerPlusState`) live in the companion `ConcernPhaseRegimeBundle`. -/
 structure CoupledThreeLayerCoreWitness : Type where
   l1MicroStep : (Bool × Bool) → (Bool × Bool)
@@ -482,7 +482,7 @@ ones with the trace non-constant across states, and an injective tower embedding
 growth. No concern predicate appears in it. It rules out a constant macro step, a constant or
 zero observable, and a constant single `L3` state on the
 2-block `eqLeft` quotient with a non-constant observable (`0 ≠ 1`), while minority-harm protection
-(3-block `w3HarmEq`), continuous phase transitions, and non-commuting Pauli disturbance
+(3-block `w3HarmEq`), replicator and discount thresholds, and non-commuting Pauli disturbance
 (`towerPlusState` / `l3DisturbScale`) live in the companion `ConcernPhaseRegimeBundle`:
 1. **Strict non-constancy (`L1` dynamics & concern observable):**
    `l1MacroStep` takes strictly distinct values on two micro states, and `l1MacroConcernObs` takes

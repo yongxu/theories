@@ -15,9 +15,9 @@ Zero Mathlib imports (`Init` + frozen `Becoming.*` + `GenerativeViability.Core` 
 strictly zero axioms (`#print axioms` empty on every declaration), zero `sorry`/`admit`,
 and zero `MARKET_WORDS` in declaration names.
 
-Formalizes the three L1 pillars connecting physical/metabolic support, concurrent streams of
-thought, autonomous multi-timescale flow adjustment (beyond dualist `Intention → Action`),
-and cognition about cognition (meta-cognition):
+Proves three L1 groups in which reading, holding and refining draw on the reserve that acting
+draws on (read, not proved, as metabolic support, concurrent thought, multi-timescale adjustment
+and meta-cognition):
 
 1. **Pillar I — Material Structure & Inner Ecology of Thoughts:**
    - `concurrent_thoughts_metabolic_overload_breaches` & `concurrent_thought_overload_witness`:
@@ -46,7 +46,7 @@ and cognition about cognition (meta-cognition):
      `(lag - 1) * (dFast - dHold) > 0` reserve, rescues states where unpaused reflection crashes,
      and joins to `HeldForReading` (`観`) where refining partitions lowers decision `shortfall`.
 
-3. **Pillar III — Cognition About Cognition (Meta-Cognition) & Evaluative Firewall:**
+3. **Pillar III — Refining the Reading Partition (read as meta-cognition) & Evaluative Firewall:**
    - `metacognitive_diagonal_tower_breaches_cone`: chasing complete self-transparency along
      `Diagonal.unfolding_open` breaches every finite material ceiling `R_max`, whereas interior
      sweet-spot self-reflection (`c1_coarse_viable_fine_sandwich`) stays viable by leaving diagonal
@@ -1852,7 +1852,7 @@ theorem inhibitory_hold_buys_reading_witness :
     rfl
   exact ⟨hCoup.2.1.2.2.2.2.1, hCrash.1, hCrash.2, hHeadO0, hHeadO', hGain, by decide⟩
 
-/-! ## 3. Cognition About Cognition (Meta-Cognition) & Evaluative Firewall -/
+/-! ## 3. Refining the Reading Partition (read as meta-cognition) & Evaluative Firewall -/
 
 theorem metacognitive_diagonal_tower_breaches_cone
     {Idx : Type} (read : Idx → Nat → Bool) (rep : Nat → List Idx)

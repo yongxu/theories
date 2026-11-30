@@ -35,7 +35,7 @@ Implements harm-aware endogenous scale condensation and open-coalition concern f
    (`4 → 3 → 4` finite configuration blocks, each full state carrying two reserve coordinates
    `(rJoint, rMin)`, `2 → 2 → 3` entities with dynamical `OpenLoopHarmableEntity w3NextOpenProc (.inr ())`,
    `10 → 5 → 5` joint reserves).
-4. **Open Reciprocal `careFieldGate` Coalition Phase Transition & Evaluative Firewall:**
+4. **Open Reciprocal `careFieldGate` Coalition and Gate Regimes & Evaluative Firewall:**
    bundled cross-regime specs (`CoalitionCommonsSpec`, `CoalitionAssortmentSpec`, `CoalitionNashGateSpec`,
    `CoalitionCareFieldSpec`), `coalition_gate_regimes_conjunction` (cross-regime synthesis join
    across four upstream coalition/gate specs — not a single common trajectory), `careFieldSoloStage`,
@@ -1889,7 +1889,7 @@ theorem w3_micro_to_nextScale_concern_chain :
   exact ⟨hPres.1, hMacKern, Nat.lt_succ_self 3, rfl, rfl, Nat.lt_succ_self 3, rfl,
     Nat.lt_succ_self 2, rfl, rfl, rfl, rfl, rfl, hNotSealObs, hNotSealConc, hAt.2.1, rfl, hOpenHarm⟩
 
-/-! ## Part 4: Open Reciprocal `careFieldGate` Coalition Phase Transition & Evaluative Firewall -/
+/-! ## Part 4: Open Reciprocal `careFieldGate` Coalition and Gate Regimes & Evaluative Firewall -/
 
 /-- Bundled regime specification for uncoordinated commons collapse vs. reciprocal pool stabilization
 and open-composition viability (`Becoming.ScopeDynamics`). -/
@@ -2082,7 +2082,7 @@ structure CoalitionCareFieldSpec : Type where
   m_med : EvaluativeIndependence.ScopeContinuationModel
   hMedRet : m_med.downstreamSupport < m_med.feedbackSupport
 
-/-- **Open Reciprocal `careFieldGate` Coalition Phase Transition (`coalition_gate_regimes_conjunction`):**
+/-- **Open Reciprocal `careFieldGate` Coalition and Gate Regimes (`coalition_gate_regimes_conjunction`):**
 Cross-regime synthesis join across four bundled upstream coalition/gate specifications
 (`CoalitionCommonsSpec`, `CoalitionAssortmentSpec`, `CoalitionNashGateSpec`, `CoalitionCareFieldSpec`),
 joining all 12 L1 theorems across `Becoming.ScopeDynamics`, `Becoming.EndogenousOrder`, and

@@ -205,7 +205,7 @@ EXPECTED_RULE9_OWNERS: dict[tuple[str, str], tuple[str, str]] = {
         ("OpenConcern.Core", "OpenOntology.Core"),
     ("OpenConcern.open_concern_universal_non_sealing", "OpenOntology.open_ontology_universal_non_sealing"):
         ("OpenConcern.Core", "OpenOntology.Core"),
-    ("OpenConcern.greedy_trap_and_carer_cases_conjunction", "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent"):
+    ("OpenConcern.greedy_trap_learner_reversal_and_carer_cases_conjunction", "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent"):
         ("OpenConcern.Core", "GenerativeViability.NonPossessiveSupport"),
     ("OpenConcern.scope_ladder_concern_escalation", "Becoming.EvaluativeIndependence.scope_ladder_strict_separations"):
         ("OpenConcern.Core", "Becoming.EvaluativeIndependence"),

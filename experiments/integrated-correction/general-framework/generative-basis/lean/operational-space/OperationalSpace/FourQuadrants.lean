@@ -17,7 +17,7 @@ zero upward imports into `UniversalKernel.*`:
 
 1. **Extensible Domain Row Schema (`LayerRow`, `LayerRow.Holds`):**
    Records `(universalLaw, classicalShift, quantumBreak, downwardRecovery, firewallHolds : Prop)`
-   so domain packages plug concisely into the unified table without duplicating master tables.
+   so domain packages plug concisely into one row schema without restating the quadrants.
 2. **Quadrant I (`QuadrantIUniversal`, `quadrantI_universal`) — Universal across `L0`–`L3`:**
    5-line universal base-norm DPI (`OperationalChannel.baseDist_dpi`), contractive tube viability
    (`ContractiveTube.certifies_kernel`), Willems cyclic network viability and division-free

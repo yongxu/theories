@@ -46,7 +46,7 @@ under coarse-graining or a row-stochastic kernel, from the Donsker–Varadhan bo
 9. `OperationalSpace.CommutingBroadcast` — simultaneous spectral decomposition and a Kraus channel
    reproducing both marginals of each commuting density matrix.
 
-Exposes the top-level master synthesis `OperationalSpace.core_kernel_ii_master_synthesis`.
+Exposes the top-level conjunction `OperationalSpace.core_kernel_ii_root_conjunction`.
 
 All declarations are named and non-private, use no `lemma`, `class`, `opaque`, `sorry`, `admit`,
 `axiom`, `unsafe`, `native_decide`, or unnamed `instance`, contain zero disallowed market words,
@@ -55,7 +55,7 @@ and depend only on Lean's three standard axioms via Mathlib.
 
 namespace OperationalSpace
 
-/-- **Core Kernel II Master Synthesis (`core_kernel_ii_master_synthesis`):**
+/-- **Core Kernel II Root Conjunction (`core_kernel_ii_root_conjunction`):**
 Top-level umbrella theorem uniting:
 1. All four quadrants of `FourQuadrants.four_quadrants_hold` (Universal `L0`–`L3`, Classical `L2`
    + Donsker–Varadhan, Quantum `L3` non-commutative breaks, and exact downward recovery + boundaries),
@@ -64,7 +64,7 @@ Top-level umbrella theorem uniting:
 4. Sharp non-vacuity and threshold witnesses: Willems small-gain escape at `γ₁ * γ₂ = 2 > 1`
    (`Willems.small_gain_gt_one_escapes`) and orthogonal quantum state broadcasting
    (`Quantum.zBasisBroadcast_broadcasts_orthogonal_pair`). -/
-theorem core_kernel_ii_master_synthesis :
+theorem core_kernel_ii_root_conjunction :
     (FourQuadrants.QuadrantIUniversal ∧
       FourQuadrants.QuadrantIIClassical ∧
       FourQuadrants.QuadrantIIIQuantum ∧

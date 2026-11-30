@@ -33,7 +33,7 @@ The sharper unified law holds across all three substrates (stated with exact the
 
 ## cross-layer conjunction of Scale Irreducibility (`FourQuadrants.lean`)
 
-Master synthesis theorem: `Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold`.
+Four-quadrant conjunction: `Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold`.
 
 | Regime | What Holds / Changes | Verified Theorems |
 |---|---|---|

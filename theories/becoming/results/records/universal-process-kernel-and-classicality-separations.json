@@ -49,7 +49,7 @@
       ]
     },
     {
-      "en": "four classicality separations Tier +1 Separations (UniversalKernel.ClassicalitySeparations): Separates four classical/commutative predicates cleanly without conflation via OR: (1) JointPOVMCompatiblePair (commuting observables succeed via l3_commuting_joint_compatible vs. Pauli X/Z failure l3_pauli_not_joint_povm_compatible); (2) ProjectiveNonDisturbing (l3_nondisturb_iff_commutes vs. l3_pauliZ_not_nondisturbing); (3) UniversalBellLocality (l2_lhv_bell_local, l2_diagonal_bell_local, l3_separable_bell_local vs. Bell CHSH 2*sqrt(2) > 2 in l3_full_quantum_violates_bell_local); (4) UniversalBroadcastable (l2_classical_universal_broadcastable via diagonal pushforward vs. rational trace-distance proof l3_no_universal_quantum_cloning showing no qubit CPTP KrausChannel clones |0><0| and |+><+|).",
+      "en": "Four Tier +1 classicality separations (UniversalKernel.ClassicalitySeparations): Separates four classical/commutative predicates cleanly without conflation via OR: (1) JointPOVMCompatiblePair (commuting observables succeed via l3_commuting_joint_compatible vs. Pauli X/Z failure l3_pauli_not_joint_povm_compatible); (2) ProjectiveNonDisturbing (l3_nondisturb_iff_commutes vs. l3_pauliZ_not_nondisturbing); (3) UniversalBellLocality (l2_lhv_bell_local, l2_diagonal_bell_local, l3_separable_bell_local vs. Bell CHSH 2*sqrt(2) > 2 in l3_full_quantum_violates_bell_local); (4) UniversalBroadcastable (l2_classical_universal_broadcastable via diagonal pushforward vs. rational trace-distance proof l3_no_universal_quantum_cloning showing no qubit CPTP KrausChannel clones |0><0| and |+><+|).",
       "declarations": [
         "UniversalKernel.JointPOVMCompatiblePair",
         "UniversalKernel.l3_commuting_joint_compatible",

@@ -15,6 +15,6 @@ barrel (`0` declarations, `0` commands) re-exporting the six submodules:
 - `OpenConcern.ReplicatorThresholds` (`L2`, Mathlib, `0` project-`L3` direct/transitive imports),
 - `OpenConcern.NetworkHandoff` (`L2`, port-compatible coupled handoffs and small gain),
 - `OpenConcern.OperatorConcern` (`L3`, native `QuantumConcernStage` + operator-tower bridges),
-- `OpenConcern.CrossLayerCondensation` (`L1–L3` master synthesis, `NonConstantCondensesAcrossThreeLayers`,
+- `OpenConcern.CrossLayerCondensation` (`L1–L3` cross-layer conjunction, `NonConstantCondensesAcrossThreeLayers`,
   `ConcernPhaseRegimeCells`, and multi-dimensional evaluative firewalls).
 -/

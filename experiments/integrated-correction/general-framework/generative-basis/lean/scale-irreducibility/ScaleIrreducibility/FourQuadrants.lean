@@ -39,7 +39,7 @@ open Becoming.ScaleIrreducibility.OperatorBoundary
 open QuantumOperatorLayer
 open ObservationalFidelity
 
-/-- **Unified `L0–L3` Master cross-layer conjunction (`scaleIrreducibility_four_quadrants_hold`):**
+/-- **`L0–L3` four-quadrant conjunction (`scaleIrreducibility_four_quadrants_hold`):**
 Synthesizes the universal `L0–L3` laws, the `L1 → L2` probabilistic shifts and classical broadcasting,
 all four `UniversalKernel.ClassicalitySeparations` Tier +1 `L2 → L3` separations alongside recursive scale-lift
 and Type I edge-mode breaks, and the exact downward recovery maps in one theorem. -/

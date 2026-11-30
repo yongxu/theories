@@ -66,7 +66,7 @@ module 2 and the winning region of module 1 as cases).
 
 namespace ConstructiveSynthesis
 
-/-- Master flagship theorem joining the core constructive laws, sharp boundary characterizations,
+/-- Conjunction of the core constructive laws, sharp boundary characterizations,
 impossibility walls, and metaethical `not_entails` firewalls across all seven `ConstructiveSynthesis`
 submodules. -/
 theorem constructive_synthesis_seven_pillars_conjunction :

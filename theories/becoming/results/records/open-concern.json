@@ -30,7 +30,7 @@
     {
       "en": "Open concern stages admit non-sealing extensions, finite-circle tower escape, infinite diagonal live-context escape, ScopeLadder escalation (1 -> 2 -> 4 -> 5), and greedy-barrier and one-way downstream wall joins alongside a 0-authored-axiom evaluative firewall.",
       "declarations": [
-        "OpenConcern.greedy_trap_and_carer_cases_conjunction",
+        "OpenConcern.greedy_trap_learner_reversal_and_carer_cases_conjunction",
         "OpenConcern.one_way_downstream_not_entails_and_conditional_bridges",
         "OpenConcern.open_concern_universal_non_sealing",
         "OpenConcern.concern_tower_exceeds_every_fixed_circle",
@@ -96,7 +96,7 @@
       ]
     },
     {
-      "en": "PeriodicTable instantiates W3's 3-block L1-to-L2 harm-condensation bridge, separates the mutually coupled 8-field zero-free-parameter L1 <-> L2 <-> L3 NonConstantCondensesAcrossThreeLayers (on the 2-block eqLeft toggle) cleanly from the companion regime-specific ConcernPhaseRegimeCells, proves the 4-dimension evaluative firewalls, and synthesizes the cross-layer cross-layer conjunction.",
+      "en": "CrossLayerCondensation instantiates W3's 3-block L1-to-L2 harm-condensation bridge, separates the mutually coupled 8-field zero-free-parameter L1 <-> L2 <-> L3 NonConstantCondensesAcrossThreeLayers (on the 2-block eqLeft toggle) cleanly from the companion regime-specific ConcernPhaseRegimeCells, proves the 4-dimension evaluative firewalls, and synthesizes the cross-layer conjunction.",
       "declarations": [
         "OpenConcern.CrossLayerCondensation.w3_l1_to_l2_harm_condensation_instantiation",
         "OpenConcern.CrossLayerCondensation.w3Closed_exact_commutation_and_lumpable",
@@ -385,7 +385,7 @@
         "OpenConcern.w1RelabelStage_admits_diagonal_proj_without_rule2_grounding",
         "OpenConcern.anchored_concernHandoff_rejects_entity_aliasing",
         "OpenConcern.w1_independent_reserve_entity_expansion",
-        "OpenConcern.greedy_trap_and_carer_cases_conjunction",
+        "OpenConcern.greedy_trap_learner_reversal_and_carer_cases_conjunction",
         "OpenConcern.one_way_downstream_not_entails_and_conditional_bridges",
         "OpenConcern.open_concern_universal_non_sealing",
         "OpenConcern.concern_tower_exceeds_every_fixed_circle",
@@ -607,7 +607,7 @@
       "en": "30 November 2026 (train TR-30N, row NP): the declarations renamed by row NP at what they state, statements and proofs unchanged, are named here by their new names: `ConcernPhaseRegimeBundleLaw` → `ConcernPhaseRegimeCells`, `CoupledThreeLayerCoreLaw` → `NonConstantCondensesAcrossThreeLayers`, `concernPhaseRegimeBundleLaw_inhabited` → `concernPhaseRegimeCells_canonical`, `coupledThreeLayerCoreLaw_inhabited` → `nonConstantCondensesAcrossThreeLayers_canonical`. AI-written."
     },
     {
-      "en": "30 November 2026 (row NP stage B, at Ren's word that each name be the best for the whole; sources/15-codex-theory-conversations/2026-11-30-the-best-name-for-the-love-field-module.md): record id concern-emergence-and-open-ontology-phases → open-concern. The package and namespace ConcernEmergence → OpenConcern (concern kept along every handoff chain and never sealed; preservation is a field of the pullback and widening is declared by the stage, so \"emergence\" is not earned), its modules ScaleConcern, ContinuousPhase, CompositionalOpen, QuantumConcern, PeriodicTable → HarmAwareCondensation, ReplicatorThresholds, NetworkHandoff, OperatorConcern, CrossLayerCondensation, and the declarations named for concern emergence, a periodic table, a phase transition, a barrier, a wall or irreversibility → names at what they state (for example concern_emergence_periodic_table → openConcern_cross_layer_conjunction, bistable_hysteresis_irreversibility → bistable_hysteresis_basin_kept_after_parameter_return). Statements and proofs unchanged. The folder concern-emergence/, its checker, tamper suite and receipt keep their file names (the tamper suite is pinned by the foundation freeze), and experiments/concern-emergence-lab keeps its name (its frozen spec pins it). AI-written."
+      "en": "30 November 2026 (row NP stage B, at Ren's word that each name be the best for the whole; sources/15-codex-theory-conversations/2026-11-30-the-best-name-for-the-love-field-module.md): record id concern-emergence-and-open-ontology-phases → open-concern. The package and namespace ConcernEmergence → OpenConcern (concern kept along every handoff chain and never sealed; preservation is a field of the pullback and widening is declared by the stage, so \"emergence\" is not earned), its modules ScaleConcern, ContinuousPhase, CompositionalOpen, QuantumConcern, PeriodicTable → HarmAwareCondensation, ReplicatorThresholds, NetworkHandoff, OperatorConcern, CrossLayerCondensation, and the declarations named for concern emergence, a periodic table, a phase transition, a barrier, a wall or irreversibility (row KJ's list; other names with \"phase\" or \"wall\" are kept) → names at what they state (for example concern_emergence_periodic_table → openConcern_cross_layer_conjunction, bistable_hysteresis_irreversibility → bistable_hysteresis_basin_kept_after_parameter_return). Statements and proofs unchanged. The folder concern-emergence/, its checker, tamper suite and receipt keep their file names (the tamper suite is pinned by the foundation freeze), and experiments/concern-emergence-lab keeps its name (its frozen spec pins it). AI-written."
     }
   ],
   "former_ids": [

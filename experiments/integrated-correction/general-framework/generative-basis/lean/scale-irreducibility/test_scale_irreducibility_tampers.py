@@ -258,7 +258,7 @@ def tamper_specs() -> list[tuple[str, Path, str, str]]:
     ]
 
 
-def run_rule9_periodic_table_join_check(lean_command: list[str], lean_env: dict[str, str]) -> None:
+def run_rule9_four_quadrants_join_check(lean_command: list[str], lean_env: dict[str, str]) -> None:
     snippet_src = """import Lean
 import ScaleIrreducibility.FourQuadrants
 
@@ -307,7 +307,7 @@ def run_all_tampers(build_dir: Path, lean_command: list[str], ml_libs: list[Path
         src = path.read_text(encoding="utf-8")
         scan_source_hygiene(mod_name, src)
         audit_module_axioms_exact(mod_name, src, build_dir, lean_command, lean_env)
-    run_rule9_periodic_table_join_check(lean_command, lean_env)
+    run_rule9_four_quadrants_join_check(lean_command, lean_env)
     specs = tamper_specs()
     require(len(specs) == 14, f"Expected 14 tamper specs, found {len(specs)}")
     for name, src_path, target, replacement in specs:

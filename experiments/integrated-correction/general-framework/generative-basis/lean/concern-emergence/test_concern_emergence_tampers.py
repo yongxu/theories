@@ -1071,7 +1071,7 @@ def run_rule9_kernel_dependency_check(lean_command: list[str], lean_env: dict[st
     joins: list[tuple[str, str]] = [
         ("OpenConcern.concernHandoff_preserves_concern_obligations", "OpenOntology.admissibleHandoff_preserves_source_obligation"),
         ("OpenConcern.open_concern_universal_non_sealing", "OpenOntology.open_ontology_universal_non_sealing"),
-        ("OpenConcern.greedy_trap_and_carer_cases_conjunction", "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent"),
+        ("OpenConcern.greedy_trap_learner_reversal_and_carer_cases_conjunction", "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent"),
         ("OpenConcern.scope_ladder_concern_escalation", "Becoming.EvaluativeIndependence.scope_ladder_strict_separations"),
         ("OpenConcern.HarmAwareCondensation.harmContextEq_core_is_coarsest_harm_lumpable", "Becoming.«定后遍后则核为其内最粗同行之类»"),
         ("OpenConcern.HarmAwareCondensation.w2_dynamics_only_minority_erasure_wall", "Becoming.unresolved_fiber_forces_joint_action"),

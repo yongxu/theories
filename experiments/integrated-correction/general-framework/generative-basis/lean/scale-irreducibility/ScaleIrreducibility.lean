@@ -13,5 +13,5 @@ package unifying `#1` (General Irreducibility & Exponential Interface Capacity) 
 1. `ScaleIrreducibility.Core` (`L1`, `Init` + frozen `Becoming.*`, strictly `0` axioms)
 2. `ScaleIrreducibility.ContinuousMargin` (`L2`, Mathlib + `ObservationalFidelity`)
 3. `ScaleIrreducibility.OperatorBoundary` (`L3`, Mathlib + `QuantumOperatorLayer`)
-4. `ScaleIrreducibility.FourQuadrants` (`L1`–`L3` master synthesis theorem)
+4. `ScaleIrreducibility.FourQuadrants` (`L1`–`L3` cross-layer conjunction theorem)
 -/

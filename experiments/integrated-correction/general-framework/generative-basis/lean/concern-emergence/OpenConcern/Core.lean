@@ -43,7 +43,7 @@ Proves, in six parts, that concern is kept along unindexed open-ontology handoff
    `anchored_concernHandoff_rejects_amnesia`, `anchored_concernHandoff_rejects_wireheading`.
 3. **Cross-Regime Synthesis Joins (Greedy Multi-Entity Barriers & Hard One-Way Downstream
    `not_entails` Wall across their respective upstream specs):**
-   - `greedy_trap_and_carer_cases_conjunction`
+   - `greedy_trap_learner_reversal_and_carer_cases_conjunction`
    - `one_way_downstream_not_entails_and_conditional_bridges`
 4. **Open-Chain Non-Sealing Moral Circle (with `NonConstantHarmPredicate`) & Infinite Diagonal Escape:**
    `adjoinConcernStage`, `open_concern_universal_non_sealing`,
@@ -949,8 +949,8 @@ theorem w1_independent_reserve_entity_expansion :
 
 /-! ## Part 3: Cross-Regime Synthesis Joins (Greedy Barriers & Hard One-Way Wall) -/
 
-/-- **Cross-Regime Synthesis Join — Greedy Multi-Entity Concern Barriers
-(`greedy_trap_and_carer_cases_conjunction`):**
+/-- **Cross-Regime Synthesis Join — Greedy Trap, Learner Reversal and Carer Cases
+(`greedy_trap_learner_reversal_and_carer_cases_conjunction`):**
 Cross-regime synthesis join collecting four upstream L1 barriers across their respective regime
 specifications (without claiming a single common trajectory across all four):
 1. Single-site greedy coordination trap (`single_site_greedy_trap_witness`: `E(00)=4 < E(10)=7, E(01)=11`
@@ -959,7 +959,7 @@ specifications (without claiming a single common trajectory across all four):
 3. Anti-martyrdom over-giving collapse (`martyrdom_overgiving_crashes_giver_and_dependent`);
 4. Solo carer deficit impossibility vs. `m`-carer coalition load-sharing rescue
    (`solo_carer_deficit_impossibility_and_coalition_rescue`). -/
-theorem greedy_trap_and_carer_cases_conjunction
+theorem greedy_trap_learner_reversal_and_carer_cases_conjunction
     {X : Type} (U : EndogenousOrder.OrderUpdater X) (feedback : Nat → X → Bool) {B K T : Nat}
     (probe : X → Bool)
     (ownBase : ∀ x, x ∈ U.items → U.own x = true → probe x = true → U.base x ≤ B)
@@ -1029,7 +1029,7 @@ theorem greedy_trap_and_carer_cases_conjunction
    GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue floorA resA0 renewA
      drawA floorB resB0 renewB drawB m hCInitA hCInitB hCSoloA hCDefB hSoloShort hCoalitionCovers⟩
 
-/-- **Cross-Regime Synthesis Join — Hard One-Way Downstream `not_entails` Wall
+/-- **Cross-Regime Synthesis Join — One-Way Downstream Non-Entailments and Conditional Bridges
 (`one_way_downstream_not_entails_and_conditional_bridges`):**
 Cross-regime synthesis join collecting all five downstream non-entailment and conditional-bridge
 theorems of `Becoming.DownstreamConcernAndMediatedReturn` across their respective regime specs

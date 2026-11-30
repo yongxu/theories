@@ -38,9 +38,9 @@ approximate-condensation minority-harm tubes:
    - `assortOrbit_kernel_to_one_of_lt_coupling`: under `P.c < effectiveCoupling P * P.b`, the
      share stays in `Becoming.Viability.Kernel` on `[x₀, 1)` and converges geometrically to `1`
      (`1 - x_n ≤ σ ^ n * ((1 - x₀) / x₀)`).
-   - Concrete rational phase-flip witnesses `subcriticalAssortWitness` (`3/5 < 1`) and
+   - Concrete rational threshold-crossing witnesses `subcriticalAssortWitness` (`3/5 < 1`) and
      `supercriticalAssortWitness` (`6/5 > 1`), joined in `assortment_threshold_crossing_witness`.
-2. **Bistable Synergy / Critical-Mass Tipping Point & Irreversible Hysteresis:**
+2. **Bistable Synergy / Critical-Mass Tipping Point & Hysteresis:**
    - `BistableSynergyParams`, `tippingPoint S := (S.c - S.b₀) / S.s`, `synergyWideReturn`,
      `synergyNarrowReturn`, `synergyStep`, `synergyOrbit`.
    - `synergyOrbit_two_basins_at_tippingPoint`: for the two-type replicator step with prestated
@@ -541,7 +541,7 @@ noncomputable def supercriticalAssortWitness : AssortmentParams where
   hq0 := by norm_num
   hq1 := by norm_num
 
-/-- **Rational Reciprocal-Gate Phase-Flip Witness (`assortment_threshold_crossing_witness`):**
+/-- **Rational Assortment Threshold-Crossing Witness (`assortment_threshold_crossing_witness`):**
 At identical `(w₀, b, c, r) = (2, 3, 1, 1/5)`, `q = 0` yields `3/5 < 1` (vanishing from every
 interior start) while `q = 1/4` yields `6/5 > 1` (eternal `Viability.Kernel` and convergence to `1`
 from every interior start). -/
@@ -579,7 +579,7 @@ theorem assortment_threshold_crossing_witness :
       assortOrbit_kernel_to_one_of_lt_coupling supercriticalAssortWitness hx0 hx1 hSupGt
     exact ⟨hK, hConv⟩
 
-/-! ## Section 2: Bistable Synergy / Critical-Mass Tipping Point & Irreversible Hysteresis -/
+/-! ## Section 2: Bistable Synergy / Critical-Mass Tipping Point & Hysteresis -/
 
 /-- Parameters of a bistable synergy population where wide-concern return grows linearly with
 wide-concern density `x` (`w_W(x) = w₀ + b₀ + s * x - c`, `w_N(x) = w₀`), with subcritical solo
@@ -835,13 +835,13 @@ theorem synergyOrbit_two_basins_at_tippingPoint (S : BistableSynergyParams) :
     obtain ⟨N, hN⟩ := geom_pow_eventually_lt hσPos.le hσLtOne hC ε hε
     exact ⟨N, fun n hn => by linarith [(hBound n).2, hN n hn]⟩
 
-/-- **Irreversible Bistable Hysteresis (`bistable_hysteresis_basin_kept_after_parameter_return`):**
+/-- **Bistable Hysteresis: the Basin Is Kept After the Parameter Returns (`bistable_hysteresis_basin_kept_after_parameter_return`):**
 Given two synergy regimes `S_low, S_high` with `tippingPoint S_low < tippingPoint S_high` and any
 initial share `x_init ∈ (tippingPoint S_low, tippingPoint S_high)`:
-1. *(Downward irreversible shock):* Under `S_low` alone, `x_init` converges to `1`; yet a finite
+1. *(Downward temporary shock):* Under `S_low` alone, `x_init` converges to `1`; yet a finite
    temporary shock under `S_high` pushes `x_mid` below `tippingPoint S_low` so that restoring
    `S_low` STILL traps `x_mid` in the narrow-lock basin and collapses to `0`.
-2. *(Upward irreversible seeding):* Under `S_high` alone, `x_init` collapses to `0`; yet a finite
+2. *(Upward temporary seeding):* Under `S_high` alone, `x_init` collapses to `0`; yet a finite
    temporary seed/subsidy window under `S_low` pushes `x_mid` above `tippingPoint S_high` so that
    raising parameters back to `S_high` STILL traps `x_mid` in eternal `Viability.Kernel` and
    converges to `1`. -/
@@ -924,7 +924,7 @@ noncomputable def hysteresisHighWitness : BistableSynergyParams where
 /-- **Concrete Rational Bistability & Hysteresis Witness (`bistable_rational_witness`):**
 Verifies `tippingPoint bistableWitness = 1/3`, `tippingPoint hysteresisLowWitness = 1/3`,
 `tippingPoint hysteresisHighWitness = 2/3`, split basin fates on `bistableWitness` (`1/4 → 0` vs
-`1/2 → 1`), and two-way irreversible hysteresis at `x_init = 1/2 ∈ (1/3, 2/3)`. -/
+`1/2 → 1`), and two-way hysteresis at `x_init = 1/2 ∈ (1/3, 2/3)`. -/
 theorem bistable_rational_witness :
     tippingPoint bistableWitness = 1 / 3 ∧
     tippingPoint hysteresisLowWitness = 1 / 3 ∧
