@@ -102,7 +102,6 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [What an optimum does beyond what couples in](what-an-optimum-does-beyond-what-couples-in.md) | 2 | 1 | 1 | 2 |
 | [What self-concern alone ranks](what-self-concern-alone-ranks.md) | 2 | 1 | 1 | 2 |
 | [Where the possible grows](where-the-possible-grows.md) | 2 | 1 | 1 | 2 |
-| [Whether a loop closes, keeps or widens a difference](whether-a-loop-closes-a-difference.md) | 2 | 1 | 2 | 2 |
 | [A projection carrying a law](projection-carrying-a-law.md) | 1 | 2 | 2 | 3 |
 | [A cascade at the histories reached](a-cascade-at-the-histories-reached.md) | 1 | 1 | 1 | 1 |
 | [A certified drain lets nothing outlast its stock](a-certified-drain-lets-nothing-outlast-its-stock.md) | 1 | 1 | 1 | 1 |
@@ -173,4 +172,5 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [What taking all that is given excludes](what-taking-all-excludes.md) | 1 | 1 | 1 | 1 |
 | [What the step across standpoints reaches](what-the-step-across-standpoints-reaches.md) | 1 | 1 | 1 | 1 |
 | [When an older reading helps](when-an-older-reading-helps.md) | 1 | 1 | 1 | 1 |
+| [Whether a loop closes, keeps or widens a difference](whether-a-loop-closes-a-difference.md) | 1 | 1 | 1 | 1 |
 | [The root of wisdom in the theory without the condition](wisdom-root-without-axiom.md) | 1 | 1 | 1 | 1 |
