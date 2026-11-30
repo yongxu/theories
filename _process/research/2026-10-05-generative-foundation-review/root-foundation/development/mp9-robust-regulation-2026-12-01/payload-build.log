@@ -1,0 +1,6 @@
+== joint compile of the worktree's two files (03:25:18)
+LinearInternalModel exit 0
+RobustInternalModel exit 0
+MODULE RobustInternalModel constants 120 axioms [Quot.sound, Classical.choice, propext] beyond-standard []
+audit exit 0
+03:25:38

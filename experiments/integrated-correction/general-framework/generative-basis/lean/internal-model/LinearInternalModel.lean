@@ -1,3 +1,6 @@
+import Mathlib.Algebra.MvPolynomial.Basic
+import Mathlib.Logic.Small.Basic
+import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import Mathlib.LinearAlgebra.Charpoly.Basic
 import Mathlib.FieldTheory.Minpoly.Field
@@ -32,7 +35,15 @@ universe (`observable_iff_annihilators_transfer`, `observable_iff_finite_annihil
 and from every generating controller on coordinates `Fin n → 𝕜`, a form with no universe clause
 (`observable_iff_coordinate_annihilators_transfer`). The dimension of the restricted shift's space
 is at most the degree of any polynomial that kills its start and not the exosystem start
-(`signalSpan_finrank_le_natDegree`).
+(`signalSpan_finrank_le_natDegree`). Transfer of start annihilators, its finite-dimensional form,
+and the finite-dimensional minimal-polynomial test characterize observability when the field
+is small in the controller universe (`observable_iff_annihilators_transfer_of_small`,
+`observable_iff_finite_annihilators_transfer_of_small`,
+`observable_iff_finite_minpoly_annihilates_of_small`),
+and the orbit of `observation_wall` defeats all three equivalences for every field that is not
+small there (`small_iff_transfer_characterizes`, `not_small_finite_observation_wall`,
+`not_small_minpoly_observation_wall`), with a field in `Type (u + 1)` for each test universe
+`Type u` (`exists_field_not_small`).
 
 Reading: on a zero-error course the controller runs by its own step, the linear
 counterpart of `Becoming.InternalModel.held_runs_frozen`. With an injective input map, exact
@@ -476,6 +487,212 @@ theorem observable_iff_coordinate_minpoly_annihilates :
     let e := (Module.finBasis 𝕜 V).equivFun
     rw [← minpoly.algEquiv_eq (e.conjAlgEquiv 𝕜) F]
     exact transfer _ _ _ _ ((generates_conj_iff e).mpr gen)
+
+section ControllerUniverse
+
+universe u k v
+
+/-- Over a field that is not small in the controller universe, every controller space
+in that universe is a subsingleton. -/
+theorem subsingleton_of_not_small (h : ¬ Small.{u} 𝕜) (V : Type u)
+    [AddCommGroup V] [Module 𝕜 V] : Subsingleton V := by
+  by_contra! hV
+  obtain ⟨z, hz⟩ := exists_ne (0 : V)
+  exact h (small_of_injective (smul_left_injective 𝕜 hz))
+
+/-- The fraction field of the rational polynomial ring in variables indexed by `Type u`
+is not small in `Type u`. -/
+theorem not_small_fractionRing : ¬ Small.{u} (FractionRing (MvPolynomial (Type u) ℚ)) := by
+  intro h
+  let R := MvPolynomial (Type u) ℚ
+  exact not_small_type.{u, u} (small_of_injective
+    ((IsFractionRing.injective R (FractionRing R)).comp MvPolynomial.X_injective))
+
+/-- There is a field in `Type (u + 1)` that is not small in `Type u`. -/
+theorem exists_field_not_small : ∃ (𝕜 : Type (u + 1)) (_ : Field 𝕜), ¬ Small.{u} 𝕜 := by
+  exact ⟨FractionRing (MvPolynomial (Type u) ℚ), inferInstance, not_small_fractionRing⟩
+
+/-- If the field is not small in `Type u`, no controller on a space in `Type u` generates
+the first-coordinate signal of `observation_wall`. -/
+theorem not_small_not_generates (h : ¬ Small.{u} 𝕜) :
+    let S := (1 : Module.End 𝕜 𝕜).prodMap (0 : Module.End 𝕜 𝕜)
+    let Γ := LinearMap.fst 𝕜 𝕜 𝕜
+    let w : 𝕜 × 𝕜 := (1, 1)
+    ∀ (V : Type u) [AddCommGroup V] [Module 𝕜 V] (F : Module.End 𝕜 V)
+      (K : V →ₗ[𝕜] 𝕜) (z : V), ¬ Generates F K z S Γ w := by
+  intro S Γ w V _ _ F K z gen
+  haveI := subsingleton_of_not_small h V
+  simpa [Subsingleton.elim z 0, Γ, w] using gen 0
+
+/-- If the field is not small in `Type u`, the excited span is unobservable and start
+annihilators transfer from every generating controller on a space in `Type u`, since no such
+controller generates the signal (`not_small_not_generates`). -/
+theorem not_small_observation_wall (h : ¬ Small.{u} 𝕜) :
+    let S := (1 : Module.End 𝕜 𝕜).prodMap (0 : Module.End 𝕜 𝕜)
+    let Γ := LinearMap.fst 𝕜 𝕜 𝕜
+    let w : 𝕜 × 𝕜 := (1, 1)
+    ¬ ObservableOnOrbit S Γ w ∧
+      ∀ (V : Type u) [AddCommGroup V] [Module 𝕜 V] (F : Module.End 𝕜 V)
+        (K : V →ₗ[𝕜] 𝕜) (z : V) (p : 𝕜[X]),
+        Generates F K z S Γ w → aeval F p z = 0 → aeval S p w = 0 := by
+  intro S Γ w
+  constructor
+  · intro obs
+    have mem : (0, 1) ∈ cyclicSpan S w :=
+      mem_cyclicSpan_iff.mpr ⟨1 - X, by ext <;> simp [S, w]⟩
+    have silent (t : ℕ) : Γ ((S ^ t) (0, 1)) = 0 := by
+      cases t with
+      | zero => rfl
+      | succ t => rw [pow_succ, Module.End.mul_apply, show S (0, 1) = 0 by rfl, map_zero, map_zero]
+    exact one_ne_zero (congrArg Prod.snd (obs _ mem silent))
+  · intro V _ _ F K z p gen _
+    exact (not_small_not_generates h V F K z gen).elim
+
+/-- If the field is not small in `Type u`, the same wall holds for finite-dimensional controllers
+on spaces in `Type u`. -/
+theorem not_small_finite_observation_wall (h : ¬ Small.{u} 𝕜) :
+    let S := (1 : Module.End 𝕜 𝕜).prodMap (0 : Module.End 𝕜 𝕜)
+    let Γ := LinearMap.fst 𝕜 𝕜 𝕜
+    let w : 𝕜 × 𝕜 := (1, 1)
+    ¬ ObservableOnOrbit S Γ w ∧
+      ∀ (V : Type u) [AddCommGroup V] [Module 𝕜 V] [FiniteDimensional 𝕜 V]
+        (F : Module.End 𝕜 V) (K : V →ₗ[𝕜] 𝕜) (z : V) (p : 𝕜[X]),
+        Generates F K z S Γ w → aeval F p z = 0 → aeval S p w = 0 := by
+  exact ⟨(not_small_observation_wall h).1,
+    fun V _ _ _ F K z _ gen _ => (not_small_not_generates h V F K z gen).elim⟩
+
+/-- If the field is not small in `Type u`, the orbit of `observation_wall` is unobservable
+yet passes the minimal-polynomial test from every finite-dimensional generating controller
+on a space in `Type u`. -/
+theorem not_small_minpoly_observation_wall (h : ¬ Small.{u} 𝕜) :
+    let S := (1 : Module.End 𝕜 𝕜).prodMap (0 : Module.End 𝕜 𝕜)
+    let Γ := LinearMap.fst 𝕜 𝕜 𝕜
+    let w : 𝕜 × 𝕜 := (1, 1)
+    ¬ ObservableOnOrbit S Γ w ∧
+      ∀ (V : Type u) [AddCommGroup V] [Module 𝕜 V] [FiniteDimensional 𝕜 V]
+        (F : Module.End 𝕜 V) (K : V →ₗ[𝕜] 𝕜) (z : V),
+        Generates F K z S Γ w → aeval S (minpoly 𝕜 F) w = 0 := by
+  exact ⟨(not_small_observation_wall h).1,
+    fun V _ _ _ F K z gen => (not_small_not_generates h V F K z gen).elim⟩
+
+/-- For every universe `u` there is a field in `Type (u+1)` over which the orbit of
+`observation_wall` is unobservable yet passes the transfer test from every controller
+on a space in `Type u`. -/
+theorem exists_field_observation_wall :
+    ∃ (𝕜 : Type (u + 1)) (_ : Field 𝕜),
+      let S := (1 : Module.End 𝕜 𝕜).prodMap (0 : Module.End 𝕜 𝕜)
+      let Γ := LinearMap.fst 𝕜 𝕜 𝕜
+      let w : 𝕜 × 𝕜 := (1, 1)
+      ¬ ObservableOnOrbit S Γ w ∧
+        ∀ (V : Type u) [AddCommGroup V] [Module 𝕜 V] (F : Module.End 𝕜 V)
+          (K : V →ₗ[𝕜] 𝕜) (z : V) (p : 𝕜[X]),
+          Generates F K z S Γ w → aeval F p z = 0 → aeval S p w = 0 := by
+  obtain ⟨𝕜, inst, h⟩ := exists_field_not_small.{u}
+  exact ⟨𝕜, inst, not_small_observation_wall h⟩
+
+variable {𝕜 : Type k} [Field 𝕜] {U W : Type*}
+  [AddCommGroup U] [Module 𝕜 U] [AddCommGroup W] [Module 𝕜 W]
+  {S : Module.End 𝕜 W} {Γ : W →ₗ[𝕜] U} {w : W}
+
+/-- Observability is equivalent to transfer of start annihilators from every finite-dimensional
+generating controller on a space in `Type u` when the field is small in `Type u`. -/
+theorem observable_iff_finite_annihilators_transfer_of_small [Small.{u} 𝕜] :
+    ObservableOnOrbit S Γ w ↔
+      ∀ (V : Type u) [AddCommGroup V] [Module 𝕜 V] [FiniteDimensional 𝕜 V]
+        (F : Module.End 𝕜 V) (K : V →ₗ[𝕜] U) (z : V) (p : 𝕜[X]),
+        Generates F K z S Γ w → aeval F p z = 0 → aeval S p w = 0 := by
+  constructor
+  · intro obs V _ _ _ F K z p gen hp
+    exact gen.annihilates_of_observable obs hp
+  · intro transfer
+    apply observable_iff_coordinate_annihilators_transfer.mpr
+    intro n F K z p gen hp
+    let e : (Fin n → 𝕜) ≃ₗ[𝕜] Shrink.{u} (Fin n → 𝕜) := (Shrink.linearEquiv 𝕜 _).symm
+    apply transfer _ _ _ _ p ((generates_conj_iff e).mpr gen)
+    rw [aeval_conj_apply, hp, map_zero]
+
+/-- Observability is equivalent to transfer of start annihilators from every generating
+controller on a space in `Type u` when the field is small in `Type u`. -/
+theorem observable_iff_annihilators_transfer_of_small [Small.{u} 𝕜] :
+    ObservableOnOrbit S Γ w ↔
+      ∀ (V : Type u) [AddCommGroup V] [Module 𝕜 V] (F : Module.End 𝕜 V)
+        (K : V →ₗ[𝕜] U) (z : V) (p : 𝕜[X]),
+        Generates F K z S Γ w → aeval F p z = 0 → aeval S p w = 0 := by
+  constructor
+  · intro obs V _ _ F K z p gen hp
+    exact gen.annihilates_of_observable obs hp
+  · intro transfer
+    exact observable_iff_finite_annihilators_transfer_of_small.mpr (fun V _ _ _ => transfer V)
+
+/-- When the field is small in `Type u`, the excited span is observable exactly when every
+finite-dimensional generating controller on a space in `Type u` has a minimal polynomial
+that annihilates the exosystem start under the exosystem step. -/
+theorem observable_iff_finite_minpoly_annihilates_of_small [Small.{u} 𝕜] :
+    ObservableOnOrbit S Γ w ↔
+      ∀ (V : Type u) [AddCommGroup V] [Module 𝕜 V] [FiniteDimensional 𝕜 V]
+        (F : Module.End 𝕜 V) (K : V →ₗ[𝕜] U) (z : V),
+        Generates F K z S Γ w → aeval S (minpoly 𝕜 F) w = 0 := by
+  constructor
+  · intro obs V _ _ _ F K z gen
+    exact gen.minpoly_annihilates_of_observable obs
+  · intro transfer
+    apply observable_iff_coordinate_minpoly_annihilates.mpr
+    intro n F K z gen
+    let e : (Fin n → 𝕜) ≃ₗ[𝕜] Shrink.{u} (Fin n → 𝕜) := (Shrink.linearEquiv 𝕜 _).symm
+    rw [← minpoly.algEquiv_eq (e.conjAlgEquiv 𝕜) F]
+    exact transfer _ _ _ _ ((generates_conj_iff e).mpr gen)
+
+/-- For the orbit of `observation_wall`, transfer from all controllers in `Type u`
+characterizes observability exactly when the field is small in `Type u`. -/
+theorem small_iff_transfer_characterizes :
+    let S := (1 : Module.End 𝕜 𝕜).prodMap (0 : Module.End 𝕜 𝕜)
+    let Γ := LinearMap.fst 𝕜 𝕜 𝕜
+    let w : 𝕜 × 𝕜 := (1, 1)
+    Small.{u} 𝕜 ↔ (ObservableOnOrbit S Γ w ↔
+      ∀ (V : Type u) [AddCommGroup V] [Module 𝕜 V] (F : Module.End 𝕜 V)
+        (K : V →ₗ[𝕜] 𝕜) (z : V) (p : 𝕜[X]),
+        Generates F K z S Γ w → aeval F p z = 0 → aeval S p w = 0) := by
+  intro S Γ w
+  constructor
+  · intro h
+    exact observable_iff_annihilators_transfer_of_small
+  · intro characterizes
+    by_contra h
+    obtain ⟨unobservable, transfer⟩ := not_small_observation_wall h
+    exact unobservable (characterizes.mpr transfer)
+
+/-- Observability is equivalent to transfer of start annihilators from every finite-dimensional
+generating controller on a space in a universe at least the field's. -/
+theorem observable_iff_finite_annihilators_transfer_max :
+    ObservableOnOrbit S Γ w ↔
+      ∀ (V : Type (max k v)) [AddCommGroup V] [Module 𝕜 V] [FiniteDimensional 𝕜 V]
+        (F : Module.End 𝕜 V) (K : V →ₗ[𝕜] U) (z : V) (p : 𝕜[X]),
+        Generates F K z S Γ w → aeval F p z = 0 → aeval S p w = 0 := by
+  haveI : Small.{max k v} 𝕜 := small_max 𝕜
+  exact observable_iff_finite_annihilators_transfer_of_small
+
+/-- Observability is equivalent to transfer of start annihilators from every generating
+controller on a space in a universe at least the field's. -/
+theorem observable_iff_annihilators_transfer_max :
+    ObservableOnOrbit S Γ w ↔
+      ∀ (V : Type (max k v)) [AddCommGroup V] [Module 𝕜 V] (F : Module.End 𝕜 V)
+        (K : V →ₗ[𝕜] U) (z : V) (p : 𝕜[X]),
+        Generates F K z S Γ w → aeval F p z = 0 → aeval S p w = 0 := by
+  haveI : Small.{max k v} 𝕜 := small_max 𝕜
+  exact observable_iff_annihilators_transfer_of_small
+
+/-- Fix a controller universe at least the field's. The excited span is observable exactly
+when every finite-dimensional generating controller in that universe has a minimal polynomial
+that annihilates the exosystem start under the exosystem step. -/
+theorem observable_iff_finite_minpoly_annihilates_max :
+    ObservableOnOrbit S Γ w ↔
+      ∀ (V : Type (max k v)) [AddCommGroup V] [Module 𝕜 V] [FiniteDimensional 𝕜 V]
+        (F : Module.End 𝕜 V) (K : V →ₗ[𝕜] U) (z : V),
+        Generates F K z S Γ w → aeval S (minpoly 𝕜 F) w = 0 := by
+  haveI : Small.{max k v} 𝕜 := small_max 𝕜
+  exact observable_iff_finite_minpoly_annihilates_of_small
+
+end ControllerUniverse
 
 /-- Sequences with values in a nontrivial output space form an infinite-dimensional space. -/
 theorem not_finiteDimensional_signalSpace [Nontrivial U] : ¬ FiniteDimensional 𝕜 (ℕ → U) := by

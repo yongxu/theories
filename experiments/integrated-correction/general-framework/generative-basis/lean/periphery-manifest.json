@@ -244,6 +244,20 @@
       "record": "a-linear-controller-generating-the-signal-carries-the-observed-exosystem-modes"
     },
     {
+      "module": "RobustInternalModel",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "internal-model/RobustInternalModel.lean",
+      "receipt": "internal-model/robust-internal-model-verification.json",
+      "checker": "internal-model/check_robust_internal_model.py",
+      "record": "regulation-under-every-coupling-forces-the-exosystem-into-the-controller"
+    },
+    {
       "module": "PlaneFixedPoint",
       "region": "knowing",
       "layer": "bridges-domain",
