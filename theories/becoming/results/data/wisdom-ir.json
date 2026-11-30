@@ -124,8 +124,8 @@
       "zh_name": "反排序、单调有界秩与尺度下界",
       "brief_en": "Crossed contexts refute total orders; monotone bounded ranks hit an adjacent plateau; catalytic words need (m+1)^k codes (Mathlib axioms).",
       "brief_zh": "语境交错时，没有全序能在所有语境下保持存活；单调有界的秩必有相邻两步相等；催化词族的摘要至少要 (m+1)^k 个码（Mathlib 公理）。",
-      "plain_en": "Whenever two contexts cross (`live c a`, `¬ live c b`, `live d b`, `¬ live d a`), no total relation preserves contextual viability uniformly (`total_refutes_crossed_relations`; nested liveness profiles admit a total preorder via `total_safe_iff_nested`), and on a viable complementary pair with two failing clones no upward-closed binary certificate over a total preorder factors through a scalar summary (`monotone_scalar_collapse`); a **monotone** `BoundedRankChain N` guarantees at least one adjacent equality `rank k = rank (k + 1)` within `≤ N - rank 0` steps (not permanent constancy without persistence); for the constructed catalytic word list `allWords k m : List (List Nat)` and an `ε < 1/2` approximate summary, any covering finite code set satisfies `(m + 1)^k ≤ codes.card` (`≥ k · log₂(m + 1)` bits; constant `1` at `m = 0`), paired with constructed strict `k → k + 1` separation pairs (`scaleIrreducibility_four_quadrants_hold`, Mathlib 3 axioms).",
-      "plain_zh": "只要两语境交错（甲适此而不适彼、乙适彼而不适此），任何全关系皆无法一致保活（`total_refutes_crossed_relations`；当且仅当保活谱嵌套时存在全预序 `total_safe_iff_nested`），且在具可行互补对与两个失效克隆的模型上，任何全预序上的上闭二元认证皆无法经标量摘要分解（`monotone_scalar_collapse`）；**单调**有界秩链 `BoundedRankChain N` 必在至多 `N - rank 0` 步内出现至少一次相邻相等 `rank k = rank (k + 1)`（无持久性假设则不保永驻）；在所构造的 `List (List Nat)` 催化词族 `allWords k m` 及 `ε < 1/2` 近似摘要上，任意覆盖有限码集皆满足 `(m + 1)^k ≤ codes.card`（`≥ k · log₂(m + 1)` 比特，`m = 0` 时退化为常数 `1`），并配以逐阶构造的严格 `k → k + 1` 分离对（`scaleIrreducibility_four_quadrants_hold`，标准 Mathlib 三公理）。",
+      "plain_en": "Whenever two contexts cross (`live c a`, `¬ live c b`, `live d b`, `¬ live d a`), no total relation preserves contextual viability uniformly (`total_refutes_crossed_relations`; nested liveness profiles admit a total preorder via `total_safe_iff_nested`), and on a viable complementary pair with two failing clones no upward-closed binary certificate over a total preorder factors through a scalar summary (`monotone_scalar_collapse`); a **monotone** `BoundedRankChain N` guarantees at least one adjacent equality `rank k = rank (k + 1)` within `≤ N - rank 0` steps (not permanent constancy without persistence); for the constructed catalytic word list `allWords k m : List (List Nat)` and an `ε < 1/2` approximate summary, any covering finite code set satisfies `(m + 1)^k ≤ codes.card` (`≥ k · log₂(m + 1)` bits; constant `1` at `m = 0`; `catalytic_hierarchy_approx_card_and_bit_bound`, Mathlib 3 axioms), paired with constructed strict `k → k + 1` separation pairs (`alikeWithinDepthSeparatedAtNext_holds`, 0 axioms).",
+      "plain_zh": "只要两语境交错（甲适此而不适彼、乙适彼而不适此），任何全关系皆无法一致保活（`total_refutes_crossed_relations`；当且仅当保活谱嵌套时存在全预序 `total_safe_iff_nested`），且在具可行互补对与两个失效克隆的模型上，任何全预序上的上闭二元认证皆无法经标量摘要分解（`monotone_scalar_collapse`）；**单调**有界秩链 `BoundedRankChain N` 必在至多 `N - rank 0` 步内出现至少一次相邻相等 `rank k = rank (k + 1)`（无持久性假设则不保永驻）；在所构造的 `List (List Nat)` 催化词族 `allWords k m` 及 `ε < 1/2` 近似摘要上，任意覆盖有限码集皆满足 `(m + 1)^k ≤ codes.card`（`≥ k · log₂(m + 1)` 比特，`m = 0` 时退化为常数 `1`；`catalytic_hierarchy_approx_card_and_bit_bound`，标准 Mathlib 三公理），并配以逐阶构造的严格 `k → k + 1` 分离对（`alikeWithinDepthSeparatedAtNext_holds`，零公理）。",
       "modality_class": "impossibility_under_premises",
       "rule2_empirical_caveat": "Scalar collapse holds only when viability genuinely crosses contexts (`total_safe_iff_nested`; nested contexts admit a total preorder), while adjacent-plateau rank stabilization separately requires rank-chain monotonicity (`BoundedRankChain`). In `VD1`, every frozen rule on human/LLM valuer agreement across widenings vs. mixed pairs failed, while `UE31b` empirically refuted a 3-number macro summary on flour-beetle life stages.",
       "rule2_empirical_caveat_zh": "标量坍缩仅在存活性确实跨语境交错时成立（`total_safe_iff_nested`；语境嵌套时全预序已足），而有界秩链暂平则另行要求秩链单调性（`BoundedRankChain`）。在 `VD1` 中，关于人机评判者对扩宽与混合对一致性的全部冻结规则皆未通过，而 `UE31b` 实证反驳了拟谷盗虫态上的三数宏观摘要。",
@@ -133,7 +133,8 @@
         "Becoming.Kernel.Enriched.total_refutes_crossed_relations",
         "Becoming.Kernel.Enriched.monotone_scalar_collapse",
         "Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_within_slack",
-        "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold"
+        "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+        "Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
       ],
       "test_ids": [
         "VD1",
@@ -456,8 +457,10 @@
       "lean_anchors": [
         "Becoming.Kernel.Modal.agree_refutes_closed_cert",
         "Becoming.Kernel.Modal.factorizing_cert_iff_closed",
-        "OperationalSpace.FourQuadrants.four_quadrants_hold",
-        "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold"
+        "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
+        "QuantumOperatorLayer.commutant_drain_blind_to_local",
+        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
+        "OperationalSpace.incompatible_implies_instrument_disturbs"
       ]
     },
     {

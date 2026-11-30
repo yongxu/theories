@@ -36440,7 +36440,7 @@
       "QuantumOperatorLayer.typeI_center_eq_span_centralProj",
       "QuantumOperatorLayer.bell_local_marginals_blind_and_global_orthogonal",
       "QuantumOperatorLayer.barnum_knill_petz_bound",
-      "QuantumOperatorLayer.three_layer_operator_synthesis"
+      "QuantumOperatorLayer.petz_specializes_to_bayes"
     ],
     "holds_in": [],
     "fails_in": [],
@@ -36582,7 +36582,7 @@
     "lean": [
       "UniversalKernel.ContractiveTube.certifies_kernel",
       "UniversalKernel.l3_commutant_drain_viability_split",
-      "UniversalKernel.universalKernel_root_conjunction"
+      "UniversalKernel.l3_mixDensity_contractive"
     ],
     "holds_in": [],
     "fails_in": [],
@@ -36651,7 +36651,7 @@
       "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap",
       "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates",
       "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
-      "GenerativeViability.reserveCoupledReading_cross_layer_witnesses",
+      "GenerativeViability.l3_noncommuting_measurement_disturbs_commuting_widens",
       "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
       "GenerativeViability.bidirectional_material_attentional_coupling",
       "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
@@ -36685,7 +36685,7 @@
       "GenerativeViability.assimilation_collapses_while_plurality_survives",
       "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
       "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
-      "GenerativeViability.nonPossessiveSupport_cross_layer_witnesses"
+      "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue"
     ],
     "holds_in": [
       "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
@@ -36719,8 +36719,7 @@
       "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel",
       "OpenOntology.ContinuousCondensation.fastSlow_exact_decay_to_manifold",
       "OpenOntology.OperatorTower.l3_inductive_typeI_center_growth",
-      "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
-      "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction"
+      "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall"
     ],
     "holds_in": [
       "OpenOntology.openKeptNonSealingObsGrow_towerStep",
@@ -36757,7 +36756,7 @@
       "OpenConcern.ReplicatorThresholds.synergyOrbit_two_basins_at_tippingPoint",
       "OpenConcern.ReplicatorThresholds.harm_leakage_threshold_sharp_iff",
       "OpenConcern.OperatorConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
-      "OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction"
+      "OpenConcern.openConcernChain_preserves_concern_and_kernel"
     ],
     "holds_in": [
       "OpenConcern.concernKeptNonSealingEntitiesGrow_towerStep",

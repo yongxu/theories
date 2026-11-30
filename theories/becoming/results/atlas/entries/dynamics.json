@@ -44604,7 +44604,6 @@
       "ObservationalFidelity.sequential_kernel_tv_bound",
       "ObservationalFidelity.tvDist_prodDist_le",
       "ObservationalFidelity.independent_tensor_tv_bound",
-      "ObservationalFidelity.three_regime_error_contrast",
       "ObservationalFidelity.three_regime_kernel_contrast",
       "ObservationalFidelity.rowDefect",
       "ObservationalFidelity.optimal_floor_le_rowDefect",
@@ -47719,14 +47718,13 @@
       "QuantumOperatorLayer.widening_subalgebra_heals_blindness",
       "QuantumOperatorLayer.bell_local_marginals_blind_and_global_orthogonal",
       "QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two",
-      "QuantumOperatorLayer.three_layer_blindness_separation",
       "QuantumOperatorLayer.petz_is_cptp",
       "QuantumOperatorLayer.barnum_knill_petz_bound",
       "QuantumOperatorLayer.chi2_data_processing",
       "QuantumOperatorLayer.traceNorm_sq_le_chi2",
       "QuantumOperatorLayer.diagState_traceDist_eq_tvDist",
       "QuantumOperatorLayer.petz_specializes_to_bayes_any",
-      "QuantumOperatorLayer.three_layer_operator_synthesis"
+      "QuantumOperatorLayer.petz_specializes_to_bayes"
     ],
     "base": "periphery",
     "hypotheses": [
@@ -47810,7 +47808,7 @@
         ]
       },
       {
-        "law": "QuantumOperatorLayer.three_layer_operator_synthesis",
+        "law": "QuantumOperatorLayer.petz_specializes_to_bayes",
         "takes": [
           "qol-finite-type1-posdef"
         ]
@@ -48386,8 +48384,7 @@
       "UniversalKernel.l3_full_quantum_violates_bell_local",
       "UniversalKernel.l3_no_universal_quantum_cloning",
       "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
-      "UniversalKernel.l3_mixDensity_contractive",
-      "UniversalKernel.universalKernel_root_conjunction"
+      "UniversalKernel.l3_mixDensity_contractive"
     ],
     "base": "periphery",
     "hypotheses": [
@@ -48472,7 +48469,7 @@
         ]
       },
       {
-        "law": "UniversalKernel.universalKernel_root_conjunction",
+        "law": "UniversalKernel.l3_mixDensity_contractive",
         "takes": [
           "uk-tier0b-typed-metric-and-contractive-tube",
           "qol-finite-type1-posdef"
@@ -48574,7 +48571,6 @@
       "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
       "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
       "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
-      "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold",
       "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails"
     ],
     "forbids": {
@@ -48635,8 +48631,7 @@
       "Becoming.EvaluativeIndependence.coupled_orbit_invariant_beyond_obs",
       "Becoming.EvaluativeIndependence.feedback_support_exceeds_narrow",
       "Becoming.EvaluativeIndependence.scope_ladder_strict_separations",
-      "Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis",
-      "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
+      "Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis"
     ],
     "base": "any type",
     "hypotheses": [
@@ -48730,7 +48725,6 @@
       "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
       "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
       "GenerativeViability.l3_noncommuting_measurement_disturbs_commuting_widens",
-      "GenerativeViability.reserveCoupledReading_cross_layer_witnesses",
       "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
       "GenerativeViability.bidirectional_material_attentional_coupling",
       "GenerativeViability.scale_inhibitory_hold_widens_headroom",
@@ -48808,7 +48802,7 @@
         ]
       },
       {
-        "law": "GenerativeViability.reserveCoupledReading_cross_layer_witnesses",
+        "law": "GenerativeViability.l3_noncommuting_measurement_disturbs_commuting_widens",
         "takes": [
           "card-discrete-steps",
           "cf-inhibitory-hold-and-tension-refinement"
@@ -48841,8 +48835,7 @@
       "GenerativeViability.unguarded_field_predator_drain_wall",
       "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
       "GenerativeViability.nonPossessiveSupport_evaluative_firewall",
-      "GenerativeViability.three_class_mean_increment_identity_and_threshold",
-      "GenerativeViability.nonPossessiveSupport_cross_layer_witnesses"
+      "GenerativeViability.three_class_mean_increment_identity_and_threshold"
     ],
     "base": "any type",
     "hypotheses": [
@@ -48912,7 +48905,7 @@
         ]
       },
       {
-        "law": "GenerativeViability.nonPossessiveSupport_cross_layer_witnesses",
+        "law": "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue",
         "takes": [
           "card-discrete-steps",
           "lf-two-sided-care-cone-and-symmetric-field-gate"
@@ -48954,8 +48947,7 @@
       "OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening",
       "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
       "OpenOntology.CrossLayerCondensation.w1_l1_to_l2_condensation_instantiation",
-      "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall",
-      "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction"
+      "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall"
     ],
     "base": "any type",
     "hypotheses": [
@@ -49023,7 +49015,7 @@
         ]
       },
       {
-        "law": "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction",
+        "law": "OpenOntology.headroom_handoff_derives_kernel",
         "takes": [
           "card-discrete-steps",
           "oo-open-morphism-anchor-and-condensation"
@@ -49065,8 +49057,7 @@
       "OpenConcern.OperatorConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
       "OpenConcern.OperatorConcern.quantumConcernStage_bell_entangled_entity_irreducible",
       "OpenConcern.CrossLayerCondensation.nonConstantCondensesAcrossThreeLayers_canonical",
-      "OpenConcern.CrossLayerCondensation.openConcern_three_layer_combined_firewall",
-      "OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction"
+      "OpenConcern.CrossLayerCondensation.openConcern_three_layer_combined_firewall"
     ],
     "base": "any type",
     "hypotheses": [
@@ -49134,7 +49125,7 @@
         ]
       },
       {
-        "law": "OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction",
+        "law": "OpenConcern.openConcernChain_preserves_concern_and_kernel",
         "takes": [
           "card-discrete-steps",
           "ce-open-concern-pullback-and-condensation"
