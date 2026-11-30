@@ -103,7 +103,12 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   necessary condition is not sufficient: two pairs, each renewing its own condition, sharing a third
   that one member renews for all, meet the premises of `shared_need_common_feeder` and are joined read
   either way, and every member feeds another and is fed by another, yet the common feeder's closure
-  holds only its own pair (`one_need_not_one_forward`). In a list closed
+  holds only its own pair (`one_need_not_one_forward`). No condition on the totals and the shared
+  needs decides it. Shared needs are read off the web and the totals taken and given
+  (`SharesNeed.of_totals`). On that witness's web, the flow in which all four renew the shared
+  condition, one unit each, has the same totals and so the same shared needs, and is one piece read
+  forward (`same_needs_apart_forward`, `no_link_condition_decides_forward`): who renews a shared need
+  is what the totals and the needs do not show. In a list closed
   under feeding, every present giver to a condition a member requires is a member feeding it
   (`giver_within`); so at a step where a balanced condition a member requires loses less than is taken
   from it, as wherever it rises, something is given to it, all by members (`given_from_within_at`). A
@@ -198,7 +203,8 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   loops in time within every `wholes.length · w` steps, between distinct wholes where no formation of
   a whole gives to its representative's condition (`wholes_flow_loops_in_time`,
   `wholes_flow_plural_loops_in_time`); under that listing each loop of wholes read off the members is
-  a loop of that flow (`WholeLoopInTime.flow`).
+  a loop of that flow (`WholeLoopInTime.flow`). Which further laws of the members pass to that flow,
+  and under which readings of a whole's need, `Becoming.WholeFlows` states.
 * **Fed within every window, or unfed.** In a list closed under feeding whose members each require a
   condition at every step of a stretch, where something gives to each member's condition within
   every `w` steps, every member at every step from `w` steps in is fed before by a member giving
@@ -747,6 +753,20 @@ theorem SharesNeed.given {L : Flow F C} {W : Web F C} {members : List F}
     ⟨inF, inG, c, T, n, givenFromWithin_of_stock_lt closed inF balances
       (fun k below => (requires k below).1) uptake beyond, requires⟩
 
+/-- **Shared needs are read off the web and the totals.** On one web, two flows that take from and give
+to every condition the same totals at every step have the same shared needs: `SharesNeed` reads a flow
+only through balance and what is taken, both totals. -/
+theorem SharesNeed.of_totals {L L' : Flow F C} {W : Web F C} {members : List F}
+    (taken : ∀ t c, L.taken t c = L'.taken t c) (given : ∀ t c, L.given t c = L'.given t c)
+    {f g : F} (shares : SharesNeed L W members f g) : SharesNeed L' W members f g :=
+  match shares with
+  | ⟨inF, inG, c, T, n, balances, requires, uptake, beyond⟩ =>
+    ⟨inF, inG, c, T, n, fun k below x listed => by
+        have kept := balances k below x listed
+        rw [taken, given] at kept
+        exact kept,
+      requires, fun k below => by rw [← taken]; exact uptake k below, beyond⟩
+
 /-- **Chains of shared needs join a lasting group read either way.** In a list closed under feeding,
 every chain of members linked two at a time by a shared need (`SharesNeed`) is a chain of members each
 feeding or fed by the next: each shared need is given from within (`SharesNeed.given`), and
@@ -946,6 +966,19 @@ theorem feeders_stay {x y : Member} (inside : x = .a ∨ x = .b) (fed : flow.Fed
     | exact absurd gives (Nat.lt_irrefl 0)
     | exact False.elim required
 
+/-- The same exchange with the shared condition renewed by all four, one unit each, in place of four
+from `a`: what is taken is unchanged, and so is what each condition is given in total. -/
+def everyone : Flow Member Cond :=
+  ⟨fun _ => members, flow.take,
+    fun _ f x => match x with
+      | .p => (match f with | .a | .b => 1 | .c | .d => 0)
+      | .q => (match f with | .a | .b => 0 | .c | .d => 1)
+      | .s => 1⟩
+
+theorem same_totals (t : Nat) (x : Cond) :
+    flow.taken t x = everyone.taken t x ∧ flow.given t x = everyone.given t x :=
+  ⟨rfl, by cases x <;> rfl⟩
+
 end PairsSharing
 
 /-- **One shared need, every member feeding and fed by another, and still not one piece read forward.**
@@ -1007,6 +1040,55 @@ theorem one_need_not_one_forward :
           ⟨0, rfl, .q, trivial, PairsSharing.listed _, Nat.zero_lt_one⟩⟩,
         ⟨.c, PairsSharing.listed _, (fun same => nomatch same),
           ⟨0, rfl, .q, trivial, PairsSharing.listed _, Nat.zero_lt_one⟩⟩⟩
+
+/-- **The same needs and the same totals, one piece read forward and not.** On `PairsSharing`'s web, its
+flow, where `a` alone renews the shared condition `s` with four units a step, and the flow where all four
+renew it with one unit each take from and give to every condition the same totals at every step. So
+both balance and have the same shared needs (`SharesNeed.of_totals`), every two members sharing `s`.
+Where all four renew `s`, every member lies within every other's feeding closure
+(`Flow.feeding_whole_of_common`); where `a` alone does, not (`one_need_not_one_forward`). Who renews a
+shared need is what the totals and the needs do not show. -/
+theorem same_needs_apart_forward :
+    (∀ t x, PairsSharing.flow.taken t x = PairsSharing.everyone.taken t x ∧
+      PairsSharing.flow.given t x = PairsSharing.everyone.given t x) ∧
+    PairsSharing.everyone.Balances PairsSharing.web ∧
+    (∀ f g, SharesNeed PairsSharing.flow PairsSharing.web PairsSharing.members f g ↔
+      SharesNeed PairsSharing.everyone PairsSharing.web PairsSharing.members f g) ∧
+    (∀ f g, SharesNeed PairsSharing.everyone PairsSharing.web PairsSharing.members f g) ∧
+    PairsSharing.everyone.MutuallyFed PairsSharing.web ∧
+    ¬ PairsSharing.flow.MutuallyFed PairsSharing.web :=
+  have same := PairsSharing.same_totals
+  have balanced : PairsSharing.everyone.Balances PairsSharing.web := fun _ x => by cases x <;> rfl
+  have needs : ∀ f t, PairsSharing.web.requires t f .s := fun f _ => by cases f <;> exact trivial
+  ⟨same, balanced, fun _ _ =>
+      ⟨SharesNeed.of_totals (fun t x => (same t x).1) (fun t x => (same t x).2),
+        SharesNeed.of_totals (fun t x => (same t x).1.symm) (fun t x => (same t x).2.symm)⟩,
+    fun f g => ⟨PairsSharing.listed f, PairsSharing.listed g, .s, 0, 1,
+      fun k _ x _ => balanced (0 + k) x, fun k _ => ⟨needs f (0 + k), needs g (0 + k)⟩,
+      fun _ _ => Nat.succ_pos 3, by decide⟩,
+    Flow.feeding_whole_of_common (t := 0) (c := .s) fun g =>
+      ⟨PairsSharing.listed g, needs g 0, Nat.zero_lt_one⟩,
+    one_need_not_one_forward.2.2.2.2.2.2.2.2.2⟩
+
+/-- **No condition on the totals and the links of shared needs decides one piece read forward.** No
+condition on what is taken and what is given in total at every step and on which members share a
+need, reading each only up to equal values and equivalent links, holds of exactly those balanced flows
+on `PairsSharing`'s web whose members lie within each other's feeding closures: the two flows of
+`same_needs_apart_forward` give it the same values and links and differ in joining. -/
+theorem no_link_condition_decides_forward :
+    ¬ ∃ P : (Nat → PairsSharing.Cond → Nat) → (Nat → PairsSharing.Cond → Nat) →
+        (PairsSharing.Member → PairsSharing.Member → Prop) → Prop,
+      (∀ a a' b b' R R', (∀ t x, a t x = a' t x) → (∀ t x, b t x = b' t x) →
+        (∀ f g, R f g ↔ R' f g) → P a b R → P a' b' R') ∧
+      ∀ L : Flow PairsSharing.Member PairsSharing.Cond, L.Balances PairsSharing.web →
+        (P L.taken L.given (SharesNeed L PairsSharing.web PairsSharing.members) ↔
+          L.MutuallyFed PairsSharing.web) :=
+  fun ⟨_, respects, decides⟩ =>
+    match same_needs_apart_forward with
+    | ⟨same, balanced, links, _, joined, apart⟩ =>
+      apart ((decides PairsSharing.flow PairsSharing.balances).mp
+        (respects _ _ _ _ _ _ (fun t x => (same t x).1.symm) (fun t x => (same t x).2.symm)
+          (fun f g => (links f g).symm) ((decides PairsSharing.everyone balanced).mpr joined)))
 
 open Overshoot (steadyFlow steadyWeb)
 
