@@ -1,6 +1,7 @@
 import Becoming.Assurance
 import Becoming.Gated
 import Becoming.Narrowing
+import Becoming.Kernel.Modal
 
 /-!
 # A gated rule handed on through enacted relations
@@ -360,9 +361,11 @@ theorem no_count_only_decision :
     ¬ ∃ f : Nat × Nat × Nat → Bool,
       f (summary formed) = technical formed twoVote ∧ f (summary revised) = technical revised twoVote :=
   fun ⟨f, h, k⟩ => Bool.noConfusion
-    ((h.trans (by decide : technical formed twoVote = false)).symm.trans
-      ((congrArg f (rfl : summary formed = summary revised)).trans
-        (k.trans (by decide : technical revised twoVote = true))))
+    ((by decide : technical formed twoVote = false).symm.trans
+      ((Kernel.Modal.merged_reads_alike (reads := Eq) (same := Eq)
+          (fun _ _ _ ha hb => ha.symm.trans hb) (judge := f)
+          (rfl : summary formed = summary revised) h k).trans
+        (by decide : technical revised twoVote = true)))
 
 theorem common_history_can_branch_with_different_rules :
     (fork formed [0,1,2,3,4,5]).1.rule = .majority ∧

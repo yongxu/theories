@@ -1,5 +1,5 @@
-{"name": "Becoming.PartialReadout.ExactWithin.lumped", "uses": []}
-{"name": "Becoming.PartialReadout.ExactWithin.ofSection", "uses": []}
+{"name": "Becoming.PartialReadout.ExactWithin.lumped", "uses": ["Becoming.Kernel.Modal.judge_alike_on"]}
+{"name": "Becoming.PartialReadout.ExactWithin.ofSection", "uses": ["Becoming.Kernel.Modal.realized_judge_exact"]}
 {"name": "Becoming.PartialReadout.ExactWithin.retained", "uses": []}
 {"name": "Becoming.PartialReadout.ExactWithin.sound", "uses": []}
 {"name": "Becoming.PartialReadout.LumpedWithin.finer", "uses": []}

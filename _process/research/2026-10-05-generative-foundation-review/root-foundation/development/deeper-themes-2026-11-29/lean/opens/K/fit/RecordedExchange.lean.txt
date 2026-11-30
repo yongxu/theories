@@ -1,0 +1,133 @@
+import Becoming.Gain
+import Becoming.HeldPossible
+
+/-!
+# RaisedRule clocked by an exchange
+
+The physical course swaps one unit in each direction. Its uptake clocks the rule
+of `RaisedRule`; the available queries are exactly that process's held possibilities.
+Here the two exchanging sides exclude the record. `Web.withRecord` counts it as
+another condition.
+-/
+
+namespace Becoming.RecordedExchange
+
+open Generative
+
+/-- The two exchanging sides. The ambient condition `none` is outside the family. -/
+def sides : List (Option Bool) := [some false, some true]
+
+/-- The two sides simultaneously send one unit each to the other. -/
+def swap : Exchange (Option Bool) :=
+  ⟨sides, fun f => Passing.at_ (f.getD false),
+    fun f => Passing.at_ (!(f.getD false))⟩
+
+/-- The course with constant level one, own-condition need one, and a reciprocal swap
+at every step. The record is uncounted in these levels. -/
+def world : World :=
+  ⟨Option Bool, ⟨fun _ => ⟨fun _ => 1, fun _ => True, fun f c => f = c,
+    fun _ _ => 1, fun f c => f = c⟩, fun _ => swap, fun _ => trivial⟩⟩
+
+/-- Clock the stock raised rule by cumulative uptake from c. Uptake zero keeps the
+rule; uptake one raises it. The queried position stays zero along this run. -/
+def clockedCourse (w : World) (c : w.Relatum) (one : ∀ t, w.flow.taken t c ≤ 1) :
+    Run RaisedRule.process where
+  state t := RaisedRule.course.state (w.flow.recorded (fun s f => w.flow.take s f c) t)
+  act _ := ()
+  step t := by
+    let count := w.flow.recorded (fun s f => w.flow.take s f c)
+    have next : count (t + 1) = count t + w.flow.taken t c :=
+      w.flow.recorded_succ _ t
+    cases Nat.eq_zero_or_pos (w.flow.taken t c) with
+    | inl zero => exact Or.inr ⟨next.trans (congrArg (count t + ·) zero), Nat.zero_le _⟩
+    | inr pos => exact Or.inl ⟨next.trans (congrArg (count t + ·) (Nat.le_antisymm (one t) pos)), rfl⟩
+
+/-- The record writes each participating formation's uptake from the first side. -/
+def writes (t : Nat) (f : Option Bool) : Nat :=
+  world.flow.take t f (some false)
+
+/-- The recorded amount in the swapping world. -/
+def recordAt (t : Nat) : Nat := world.flow.recorded writes t
+
+/-- RaisedRule run at the exchange clock, along which the position is zero. -/
+def course : Run RaisedRule.process := clockedCourse world (some false) (fun _ => Nat.le_refl 1)
+
+/-- The held possible of RaisedRule at the actual exchange clock. -/
+def possibleAt (t : Nat) : Nat → Prop :=
+  Reaching.PossibleHeld RaisedRule.process RaisedRule.Same RaisedRule.adm (course.state t)
+
+/-- On the swapping course the queries possible with the rule held are exactly the
+indices through cumulative first-side uptake: RaisedRule.held_iff at that clock. -/
+theorem possible_iff (t x : Nat) : possibleAt t x ↔ x ≤ recordAt t :=
+  RaisedRule.held_iff (recordAt t) x
+
+/-- Every clocked course advances its rule by actual uptake. In this reciprocal swap
+the stock held possible keeps widening while the uncounted levels stay at one.
+The proper pair is closed, balanced, and receives no net rest gift under the first law.
+Its configuration repeats across an opening and cannot read its exchange history. -/
+theorem opening_on_record :
+    (∀ (w : World) (c : w.Relatum) (one : ∀ t, w.flow.taken t c ≤ 1) t,
+      ((clockedCourse w c one).state (t + 1)).1 =
+        ((clockedCourse w c one).state t).1 + w.flow.taken t c) ∧
+    Reaching.KeepsWidening possibleAt ∧
+    (∀ t, (course.state t).2 = 0) ∧
+    (∀ t c, world.web.level t c = 1) ∧
+    (∀ t b, some b ∈ world.flow.present t ∧
+      world.flow.take t (some b) (some b) = 1 ∧
+      world.flow.give t (some b) (some (!b)) = 1) ∧
+    (world.web.config sides 0 = world.web.config sides 1 ∧
+      possibleAt 1 1 ∧ ¬ possibleAt 0 1) ∧
+    world.flow.Gainless ∧ Distinct sides ∧ none ∉ sides ∧
+    world.flow.Balances world.web ∧
+    (∀ t, world.flow.ClosedAt sides t ∧
+      ¬ (world.flow.withImbalance world.web).NetGiver sides t none) ∧
+    ¬ world.flow.CarriesHistory world.web sides 0 := by
+  have clock (n : Nat) : recordAt n = n := by
+    induction n with
+    | zero => rfl
+    | succ n ih => exact (world.flow.recorded_succ writes n).trans (congrArg Nat.succ ih)
+  have toStock (t : Nat) : course.state t = RaisedRule.course.state t :=
+    congrArg RaisedRule.course.state (clock t)
+  have balanced : world.flow.Balances world.web := fun t c => by
+    change Option Bool at c
+    cases c with
+    | none => rfl
+    | some b => cases b <;> rfl
+  have conserving : world.flow.Conserving := fun _ _ distinct closed f present =>
+    (Passing.total_at distinct (Passing.holds_side fun c out => (closed f present c out).2)).trans
+      (Passing.total_at distinct (Passing.holds_side fun c out => (closed f present c out).1)).symm
+  have listed (b : Bool) : some b ∈ sides := by
+    cases b with
+    | false => exact .head _
+    | true => exact .tail _ (.head _)
+  have distinct : Distinct sides :=
+    ⟨fun h => Bool.noConfusion (Option.some.inj (ListTests.mem_singleton_iff.mp h)),
+      (fun h => nomatch h), trivial⟩
+  have outside : none ∉ sides := fun h => match h with
+    | .tail _ (.tail _ no) => nomatch no
+  have closed (t : Nat) : world.flow.ClosedAt sides t := fun f _ c out =>
+    match c with
+    | none => ⟨rfl, rfl⟩
+    | some b => absurd (listed b) out
+  have atClock (t x : Nat) : possibleAt t x ↔
+      Reaching.PossibleHeld RaisedRule.process RaisedRule.Same RaisedRule.adm (RaisedRule.course.state t) x := by
+    unfold possibleAt
+    rw [toStock t]
+  refine ⟨fun w c _ t => w.flow.recorded_succ (fun s f => w.flow.take s f c) t,
+    ?_, fun _ => rfl, fun _ _ => rfl, ?_,
+    ⟨rfl, (possible_iff 1 1).mpr (Nat.le_refl 1),
+      fun h => Nat.not_succ_le_zero 0 ((possible_iff 0 1).mp h)⟩,
+    conserving.gainless, distinct, outside, balanced, fun t => ⟨closed t, (balanced.on sides t).rest_not_netGiver⟩,
+    Flow.uncarried_of_bounded (K := 2) (fun _ _ => Nat.le_refl 2)
+      (fun M => ⟨M, Nat.le_refl _, Nat.succ_pos 1⟩)⟩
+  · have keeps := RaisedRule.held_keeps_widening
+    refine ⟨fun t d x hit => (atClock (t + d) x).mpr (keeps.1 t d x ((atClock t x).mp hit)), ?_⟩
+    intro t
+    obtain ⟨d, x, later, new⟩ := keeps.2 t
+    exact ⟨d, x, (atClock (t + d) x).mpr later, fun hit => new ((atClock t x).mp hit)⟩
+  · intro t b
+    cases b with
+    | false => exact ⟨.head _, rfl, rfl⟩
+    | true => exact ⟨.tail _ (.head _), rfl, rfl⟩
+
+end Becoming.RecordedExchange

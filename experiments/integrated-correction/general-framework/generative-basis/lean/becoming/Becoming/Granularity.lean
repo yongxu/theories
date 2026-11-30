@@ -1245,9 +1245,10 @@ theorem reduced_prefix_cannot_extend {K : Type x} {π : Phase → K}
       π s = π t) :
     ¬ ∃ read : K → BranchingTest Event Empty → Prop,
       ∀ s φ, read (π s) φ ↔ BranchingTest.Holds frame s φ :=
-  fun ⟨read, exact⟩ => internal_loss.2 ((exact .safe lost).mp
-    (Eq.subst (motive := fun k => read k lost) (reduced _ _ same_prefix_tests.2)
-      ((exact .risky lost).mpr internal_loss.1)))
+  fun ⟨read, exact⟩ => internal_loss.2
+    (((Kernel.Modal.exactSummary_iff_fibers (fun φ s => BranchingTest.Holds frame s φ) π).mp
+        ⟨fun φ k => read k φ, fun φ s => exact s φ⟩ _ _ (reduced _ _ same_prefix_tests.2) lost).mp
+      internal_loss.1)
 
 /-! ### Recipes on the witness -/
 

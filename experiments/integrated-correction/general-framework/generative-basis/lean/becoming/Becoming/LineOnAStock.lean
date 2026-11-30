@@ -4,7 +4,7 @@ import Becoming.ReadingsPersist
 /-!
 # A line on a stock: units that leave offspring on a renewed level
 
-AI-written, 16 November 2026; Stage 2 join on `Becoming.WayUnderARule`, 24 November 2026.
+16 November 2026; Stage 2 join on `Becoming.WayUnderARule`, 24 November 2026.
 
 ## The model
 

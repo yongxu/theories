@@ -50,7 +50,7 @@
 {"name": "Becoming.Undecided.rotate_moves", "uses": []}
 {"name": "Becoming.Undecided.settled_from", "uses": ["Becoming.Undecided.Steady.next", "Becoming.Undecided.kept_from", "Becoming.Undecided.settles"]}
 {"name": "Becoming.Undecided.settles", "uses": ["Becoming.Undecided.Le.decided", "Becoming.Undecided.Steady.next", "Becoming.Undecided.settles_within", "Becoming.Undecided.stage_up", "Becoming.Undecided.steady_or_rises", "Becoming.Undecided.upto_length"]}
-{"name": "Becoming.Undecided.settles_within", "uses": ["Becoming.Undecided.kept_from", "Becoming.Undecided.marked_le", "Becoming.Undecided.marked_rises"]}
+{"name": "Becoming.Undecided.settles_within", "uses": ["Becoming.Kernel.Enriched.BoundedRankChain.stabilizes", "Becoming.Undecided.kept_from", "Becoming.Undecided.marked_le", "Becoming.Undecided.marked_mono", "Becoming.Undecided.marked_rises"]}
 {"name": "Becoming.Undecided.some_undecided_or_none", "uses": []}
 {"name": "Becoming.Undecided.stage_fixed", "uses": ["Becoming.Undecided.settles"]}
 {"name": "Becoming.Undecided.stage_le_fixed", "uses": ["Becoming.Undecided.eval_mono_below"]}
@@ -61,4 +61,4 @@
 {"name": "Becoming.Undecided.truthTeller_keeps", "uses": []}
 {"name": "Becoming.Undecided.truthTeller_rests", "uses": []}
 {"name": "Becoming.Undecided.undecided_of_moves", "uses": ["Becoming.Undecided.embed_asBool", "Becoming.Undecided.embed_inj", "Becoming.Undecided.eval_congr", "Becoming.Undecided.eval_embed", "Becoming.Undecided.some_undecided_or_none"]}
-{"name": "Becoming.Undecided.upto_length", "uses": []}
+{"name": "Becoming.Undecided.upto_length", "uses": ["Becoming.Kernel.FiniteCounting.upto_length"]}

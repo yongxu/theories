@@ -5,7 +5,7 @@ import Becoming.PacedStock
 /-!
 # Endogenous detection before capture lock, split evidence, and world-free stationary-contradiction watch
 
-AI-written (f1-lean-builder, Frontier 1, 24 November 2026; Part C added by Track 4, 25 November 2026),
+f1-lean-builder, Frontier 1, 24 November 2026; Part C added by Track 4, 25 November 2026,
 after the pre-Lean paper attacks in
 `_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier1-endogenous-capture-2026-11-24/PAPER-ATTACK.md`
 and

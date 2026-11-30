@@ -1,11 +1,9 @@
 {"name": "Becoming.Diagonal.Says.congr", "uses": ["Becoming.Kernel.Diagonal.Says.congr"]}
-{"name": "Becoming.Diagonal.Unfolds.chases", "uses": []}
-{"name": "Becoming.Diagonal.Unfolds.gap_new", "uses": ["Becoming.Diagonal.Unfolds.chases", "Becoming.Diagonal.Unfolds.keeps", "Becoming.Kernel.Diagonal.Unfolds.gap_new"]}
-{"name": "Becoming.Diagonal.Unfolds.gaps_differ", "uses": ["Becoming.Diagonal.Unfolds.chases", "Becoming.Diagonal.Unfolds.keeps", "Becoming.Kernel.Diagonal.Unfolds.gaps_differ"]}
+{"name": "Becoming.Diagonal.Unfolds.gap_new", "uses": ["Becoming.Kernel.Diagonal.Unfolds.gap_new"]}
+{"name": "Becoming.Diagonal.Unfolds.gaps_differ", "uses": ["Becoming.Kernel.Diagonal.Unfolds.gaps_differ"]}
 {"name": "Becoming.Diagonal.Unfolds.incomplete", "uses": ["Becoming.Diagonal.gap_unsaid"]}
-{"name": "Becoming.Diagonal.Unfolds.keeps", "uses": []}
-{"name": "Becoming.Diagonal.Unfolds.keeps_on", "uses": ["Becoming.Diagonal.Unfolds.chases", "Becoming.Diagonal.Unfolds.keeps", "Becoming.Kernel.Diagonal.Unfolds.keeps_on"]}
-{"name": "Becoming.Diagonal.Unfolds.never_returns", "uses": ["Becoming.Diagonal.Unfolds.chases", "Becoming.Diagonal.Unfolds.keeps", "Becoming.Kernel.Diagonal.Unfolds.never_returns"]}
+{"name": "Becoming.Diagonal.Unfolds.keeps_on", "uses": ["Becoming.Kernel.Diagonal.Unfolds.keeps_on"]}
+{"name": "Becoming.Diagonal.Unfolds.never_returns", "uses": ["Becoming.Kernel.Diagonal.Unfolds.never_returns"]}
 {"name": "Becoming.Diagonal.Unfolds.unheld", "uses": ["Becoming.Diagonal.Unfolds.gaps_differ", "Becoming.Diagonal.stock_unheld", "Becoming.gap_of_lt"]}
 {"name": "Becoming.Diagonal.alike_of_complete", "uses": ["Becoming.Kernel.Diagonal.alike_of_complete"]}
 {"name": "Becoming.Diagonal.claims_gap", "uses": ["Becoming.Kernel.Diagonal.claims_gap"]}
@@ -13,7 +11,7 @@
 {"name": "Becoming.Diagonal.complete_iff_alike", "uses": ["Becoming.Kernel.Diagonal.complete_iff_alike"]}
 {"name": "Becoming.Diagonal.complete_of_alike", "uses": ["Becoming.Kernel.Diagonal.complete_of_alike"]}
 {"name": "Becoming.Diagonal.fixed_of_complete", "uses": ["Becoming.Kernel.Diagonal.fixed_of_complete"]}
-{"name": "Becoming.Diagonal.flip_moves", "uses": []}
+{"name": "Becoming.Diagonal.flip_moves", "uses": ["Becoming.Kernel.Diagonal.flip_moves"]}
 {"name": "Becoming.Diagonal.gap_unsaid", "uses": ["Becoming.Kernel.Diagonal.gap_unsaid"]}
 {"name": "Becoming.Diagonal.moves_not", "uses": ["Becoming.Kernel.Diagonal.moves_not"]}
 {"name": "Becoming.Diagonal.negation_never_rests", "uses": ["Becoming.Diagonal.moves_not"]}
@@ -21,10 +19,10 @@
 {"name": "Becoming.Diagonal.revision_never_rests", "uses": []}
 {"name": "Becoming.Diagonal.stock_unheld", "uses": ["Becoming.Kernel.FiniteCounting.indexed_stock_unheld"]}
 {"name": "Becoming.Diagonal.two_ne_odd", "uses": ["Becoming.Kernel.FiniteCounting.two_ne_odd"]}
-{"name": "Becoming.Diagonal.unfolding_fresh", "uses": []}
+{"name": "Becoming.Diagonal.unfolding_fresh", "uses": ["Becoming.Kernel.Diagonal.unfolding_fresh"]}
 {"name": "Becoming.Diagonal.unfolding_open", "uses": ["Becoming.Diagonal.Unfolds.incomplete", "Becoming.Diagonal.Unfolds.never_returns", "Becoming.Diagonal.Unfolds.unheld", "Becoming.Diagonal.flip_moves", "Becoming.Diagonal.unfolding_unfolds"]}
-{"name": "Becoming.Diagonal.unfolding_unfolds", "uses": ["Becoming.Diagonal.unfolding_fresh", "Becoming.Diagonal.unfolding_zero"]}
-{"name": "Becoming.Diagonal.unfolding_zero", "uses": []}
+{"name": "Becoming.Diagonal.unfolding_unfolds", "uses": ["Becoming.Kernel.Diagonal.unfolding_unfolds"]}
+{"name": "Becoming.Diagonal.unfolding_zero", "uses": ["Becoming.Kernel.Diagonal.unfolding_zero"]}
 {"name": "Becoming.DiagonalRuns.complete_iff_alike", "uses": ["Becoming.Diagonal.complete_iff_alike"]}
 {"name": "Becoming.DiagonalRuns.frame_gap", "uses": ["Becoming.Diagonal.claims_gap"]}
 {"name": "Becoming.DiagonalRuns.gap_new", "uses": ["Becoming.Diagonal.Unfolds.gap_new", "Becoming.DiagonalRuns.run_unfolds"]}
@@ -36,6 +34,6 @@
 {"name": "Becoming.DiagonalRuns.revision_never_rests", "uses": ["Becoming.Branching.law_run_state", "Becoming.Diagonal.revision_never_rests"]}
 {"name": "Becoming.DiagonalRuns.run_unfolds", "uses": ["Becoming.Run.step"]}
 {"name": "Becoming.DiagonalRuns.unfoldingRun_open", "uses": ["Becoming.Diagonal.unfolding_open"]}
-{"name": "Becoming.DiagonalRuns.unfolds_iff", "uses": ["Becoming.Diagonal.Unfolds.chases", "Becoming.Diagonal.Unfolds.keeps", "Becoming.DiagonalRuns.run_unfolds"]}
+{"name": "Becoming.DiagonalRuns.unfolds_iff", "uses": ["Becoming.DiagonalRuns.run_unfolds", "Becoming.Kernel.Diagonal.Unfolds.chases", "Becoming.Kernel.Diagonal.Unfolds.keeps"]}
 {"name": "Becoming.DiagonalRuns.unheld", "uses": ["Becoming.Diagonal.Unfolds.unheld", "Becoming.DiagonalRuns.run_unfolds"]}
 {"name": "Becoming.Frame.self_incomplete", "uses": ["Becoming.Diagonal.claims_incomplete"]}

@@ -3,9 +3,9 @@ import Becoming.PolyCompositionCore
 /-!
 # Open-Ended Composition (`Becoming.OpenEndedComposition`)
 
-AI-written (Frontier 2, 24 November 2026; rebuilt from the Pillar A draft of the same day, which
+Frontier 2, 24 November 2026; rebuilt from the Pillar A draft of the same day, which
 did not compile: about a hundred errors, its build only looking stalled once its output pipe had
-closed). Working
+closed. Working
 names (`EpochFamily`, `EpochCert`, `EpochTotal`, `EpochHandoffGate`, `epochProcess`,
 `SwitchoverHandoffGate`, `switchoverEpochProcess`; `TransformsAcrossEpochs` and epoch-horn
 bridges live in `Becoming.OpenEndedTransformBridge`) are this module's. Every

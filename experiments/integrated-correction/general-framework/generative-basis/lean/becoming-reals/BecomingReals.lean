@@ -12,7 +12,7 @@ import Mathlib.Analysis.Normed.Lp.PiLp
 /-!
 # Becoming over the reals: unified cross-silo bridges and witnesses
 
-AI-written (Wave U5, November 2026).
+Wave U5, November 2026.
 
 This periphery module unifies all nine Mathlib periphery modules (`AlignmentReals`,
 `FreeEnergyReals`, `ExpectedFreeEnergyReals`, `CellsUnderNoise`, `LinearBlankets`,

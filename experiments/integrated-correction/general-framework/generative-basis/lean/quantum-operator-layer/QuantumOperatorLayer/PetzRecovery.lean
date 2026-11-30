@@ -7,7 +7,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 /-!
 # Quantitative Petz Recovery, Barnum–Knill Bound, Quantum χ²₁-Divergence, & Classical Bayes–Petz (`PetzRecovery`)
 
-AI-written (`Worker M3b`, 26 November 2026). Formalizes Capability 4 (`Props 4A, 4B, 4C, 4D` of
+`Worker M3b`, 26 November 2026. Formalizes Capability 4 (`Props 4A, 4B, 4C, 4D` of
 `PAPER-ATTACK.md`) in `QuantumOperatorLayer` under Lean `v4.30.0-rc2` strictly against the
 verified prebuilt Mathlib `.olean` whitelist:
 

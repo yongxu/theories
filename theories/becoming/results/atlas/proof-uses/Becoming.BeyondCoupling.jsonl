@@ -1,4 +1,4 @@
-{"name": "Becoming.Clearing.counting_dweller_unselected", "uses": ["Becoming.Clearing.pool_closes_gap", "Becoming.Clearing.tested_by_dweller", "Becoming.Web.readOffCouplings_alike_of_steps", "Becoming.not_tracks_of_alike"]}
+{"name": "Becoming.Clearing.counting_dweller_unselected", "uses": ["Becoming.Clearing.pool_closes_gap", "Becoming.Clearing.tested_by_dweller", "Becoming.Web.not_tracks_of_alike_couplings", "Becoming.Web.readOffCouplings_alike_iff", "Becoming.Web.readOffCouplings_alike_of_steps"]}
 {"name": "Becoming.Clearing.couplingIn_leaves_dweller", "uses": ["Becoming.Clearing.dweller_beyond_every_coupling", "Becoming.Clearing.reach_middle", "Becoming.Flow.couplingIn_ownClosure_rival"]}
 {"name": "Becoming.Clearing.dweller_beyond_every_coupling", "uses": []}
 {"name": "Becoming.Clearing.read_not_direction", "uses": ["Becoming.Clearing.counting_dweller_unselected", "Becoming.Clearing.tested_by_dweller"]}
@@ -15,13 +15,16 @@
 {"name": "Becoming.Web.SelectsThrough.readOffCouplings", "uses": []}
 {"name": "Becoming.Web.SelectsThroughAll.readOffCouplings", "uses": []}
 {"name": "Becoming.Web.continuationClass_reads", "uses": []}
+{"name": "Becoming.Web.not_tracks_of_alike_couplings", "uses": ["Becoming.Kernel.Modal.agree_refutes_closed_cert"]}
 {"name": "Becoming.Web.readOffContinuations_alike_iff", "uses": ["Becoming.Web.readOffCouplings_alike_iff", "Becoming.Web.readOffCouplings_thresholdOnly_iff"]}
 {"name": "Becoming.Web.readOffCouplings_alike_iff", "uses": ["Becoming.Web.SelectsThroughAll.readOffCouplings", "Becoming.Web.selects_alike_all_iff"]}
 {"name": "Becoming.Web.readOffCouplings_alike_of_steps", "uses": ["Becoming.Web.selects_alike_all_iff"]}
+{"name": "Becoming.Web.readOffCouplings_iff_closed", "uses": ["Becoming.Web.AlikeThrough.symm"]}
 {"name": "Becoming.Web.readOffCouplings_thresholdOnly_iff", "uses": ["Becoming.Web.ReadOffContinuations.couplings"]}
 {"name": "Becoming.Web.separates_continuations", "uses": ["Becoming.Web.continuationClass_reads"]}
+{"name": "Becoming.Web.sound_refuses_alike", "uses": ["Becoming.Kernel.Modal.Closed.not_entails", "Becoming.Web.readOffCouplings_iff_closed"]}
 {"name": "Becoming.act_courses_unselected_throughout", "uses": ["Becoming.Web.readOffCouplings_alike_of_steps", "Becoming.act_courses_unselected_pool"]}
-{"name": "Becoming.not_tracks_of_alike", "uses": []}
+{"name": "Becoming.not_tracks_of_alike", "uses": ["Becoming.Kernel.Modal.agree_refutes_closed_cert"]}
 {"name": "Becoming.ownClosure_not_unrestricted_of_acyclic", "uses": ["Becoming.ownClosure_unrestricted_iff_noOutside", "Becoming.«续无外则同一中心»"]}
 {"name": "Becoming.routeB_universal_closed", "uses": ["Becoming.Flow.ownClosure_rival_of_within", "Becoming.ownClosure_not_unrestricted_of_acyclic", "Becoming.ownClosure_unrestricted_iff"]}
 {"name": "Becoming.significance_courses_unselected", "uses": ["Becoming.act_courses_unselected_throughout"]}

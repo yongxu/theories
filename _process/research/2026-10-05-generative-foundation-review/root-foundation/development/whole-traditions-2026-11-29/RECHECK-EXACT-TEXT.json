@@ -1,0 +1,1005 @@
+{
+ "about": "Row WT: sayings to re-check against an edition, and sayings whose text is owed now that their source is stored (30 Nov 2026). AI-written.",
+ "recheck_exact_text": [
+  {
+   "saying": "s-buddhist-shinran-vow-verse",
+   "url": "https://www.j-soken.net/commentary/chu/0012/",
+   "why": "NFC-normalized on 29 Nov; the edition could not be fetched to check for CJK compatibility ideographs"
+  },
+  {
+   "saying": "s-buddhist-shinran-gift-of-entrusting",
+   "url": "https://www.j-soken.net/commentary/chu/0012/",
+   "why": "NFC-normalized on 29 Nov; the edition could not be fetched to check for CJK compatibility ideographs"
+  },
+  {
+   "saying": "s-chinese-suwen-six-positions-restraint",
+   "url": "https://ctext.org/text.pl?if=gb&node=82670&remap=gb&show=parallel",
+   "why": "NFC-normalized on 29 Nov; the edition could not be fetched to check for CJK compatibility ideographs"
+  },
+  {
+   "saying": "s-chinese-suwen-four-seasons-anticipation",
+   "url": "https://ctext.org/wiki.pl?chapter=316631&if=gb",
+   "why": "NFC-normalized on 29 Nov; the edition could not be fetched to check for CJK compatibility ideographs"
+  },
+  {
+   "saying": "s-chinese-hong-mouths-and-fields",
+   "url": "https://ctext.org/wiki.pl?chapter=982440&if=en",
+   "why": "NFC-normalized on 29 Nov; the edition could not be fetched to check for CJK compatibility ideographs"
+  },
+  {
+   "saying": "s-chinese-suwen-yipian-preserved-qi",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/NLC892-411999005947-8454_%E9%81%93%E8%97%8F_%E7%AC%AC2855%E5%86%8A.pdf",
+   "why": "NFC-normalized on 29 Nov; the edition could not be fetched to check for CJK compatibility ideographs"
+  },
+  {
+   "saying": "s-japanese-hotoku-land-and-labor",
+   "url": "https://www.nishogakusha-kanbun.net/srf/2018/pdf/kangakukindai.pdf#page=28",
+   "why": "NFC-normalized on 29 Nov; the edition could not be fetched to check for CJK compatibility ideographs"
+  },
+  {
+   "saying": "s-japanese-hotoku-last-years-work",
+   "url": "https://www.nishogakusha-kanbun.net/srf/2018/pdf/kangakukindai.pdf#page=28",
+   "why": "NFC-normalized on 29 Nov; the edition could not be fetched to check for CJK compatibility ideographs"
+  },
+  {
+   "saying": "s-japanese-hotoku-next-years-provisions",
+   "url": "https://www.nishogakusha-kanbun.net/srf/2018/pdf/kangakukindai.pdf#page=28",
+   "why": "NFC-normalized on 29 Nov; the edition could not be fetched to check for CJK compatibility ideographs"
+  },
+  {
+   "saying": "s-japanese-baigan-better-cloth",
+   "url": "https://ir.kagoshima-u.ac.jp/record/12704/files/6_Yoshida.pdf#page=8",
+   "why": "NFC-normalized on 29 Nov; the edition could not be fetched to check for CJK compatibility ideographs"
+  },
+  {
+   "saying": "s-japanese-baigan-merchant-and-stipend",
+   "url": "https://ir.kagoshima-u.ac.jp/record/12704/files/6_Yoshida.pdf#page=8",
+   "why": "NFC-normalized on 29 Nov; the edition could not be fetched to check for CJK compatibility ideographs"
+  }
+ ],
+ "recheck_after_import": [
+  {
+   "saying": "s-abrahamic-lev-jubilee",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Leviticus.25.hebrew.json",
+   "level": "marks",
+   "why": "the stored edition differs from the edition quoted in marks or punctuation"
+  },
+  {
+   "saying": "s-abrahamic-lev-ownership",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Leviticus.25.hebrew.json",
+   "level": "marks",
+   "why": "the stored edition differs from the edition quoted in marks or punctuation"
+  },
+  {
+   "saying": "s-abrahamic-lev-gleaning",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Leviticus.19.hebrew.json",
+   "level": "marks",
+   "why": "the stored edition differs from the edition quoted in marks or punctuation"
+  },
+  {
+   "saying": "s-abrahamic-lev-fallow",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Leviticus.25.hebrew.json",
+   "level": "marks",
+   "why": "the stored edition differs from the edition quoted in marks or punctuation"
+  },
+  {
+   "saying": "s-abrahamic-lev-neighbour",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Leviticus.19.hebrew.json",
+   "level": "marks",
+   "why": "the stored edition differs from the edition quoted in marks or punctuation"
+  },
+  {
+   "saying": "s-abrahamic-lev-stranger",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Leviticus.19.hebrew.json",
+   "level": "marks",
+   "why": "the stored edition differs from the edition quoted in marks or punctuation"
+  },
+  {
+   "saying": "s-abrahamic-gen-dominion",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Genesis.1.hebrew.json",
+   "level": "marks",
+   "why": "the stored edition differs from the edition quoted in marks or punctuation"
+  },
+  {
+   "saying": "s-abrahamic-gen-garden",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Genesis.2.hebrew.json",
+   "level": "letters",
+   "why": "the stored edition differs from the edition quoted in marks or punctuation"
+  },
+  {
+   "saying": "s-abrahamic-gen-lamech",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Genesis.4.hebrew.json",
+   "level": "marks",
+   "why": "the stored edition differs from the edition quoted in marks or punctuation"
+  },
+  {
+   "saying": "s-abrahamic-ex-talion",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Exodus.21.hebrew.json",
+   "level": "marks",
+   "why": "the stored edition differs from the edition quoted in marks or punctuation"
+  },
+  {
+   "saying": "s-abrahamic-gen-babel",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Genesis.11.hebrew.json",
+   "level": "marks",
+   "why": "the stored edition differs from the edition quoted in marks or punctuation"
+  },
+  {
+   "saying": "s-abrahamic-job-destruction",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Job.9.hebrew.json",
+   "level": "marks",
+   "why": "the stored edition differs from the edition quoted in marks or punctuation"
+  },
+  {
+   "saying": "s-abrahamic-jonah-cattle",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Jonah.4.hebrew.json",
+   "level": "marks",
+   "why": "the stored edition differs from the edition quoted in marks or punctuation"
+  },
+  {
+   "saying": "s-abrahamic-lev-strengthen",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Leviticus.25.hebrew.json",
+   "level": "marks",
+   "why": "the stored edition differs from the edition quoted in marks or punctuation"
+  },
+  {
+   "saying": "s-abrahamic-q-incomparable",
+   "stored_file": "sources/world-traditions-texts/tanzil.net/quran-uthmani.xml",
+   "level": "not-found",
+   "why": "not found in the stored edition"
+  },
+  {
+   "saying": "s-abrahamic-q-community-duty",
+   "stored_file": "sources/world-traditions-texts/tanzil.net/quran-uthmani.xml",
+   "level": "letters",
+   "why": "the stored edition differs from the edition quoted in marks or punctuation"
+  },
+  {
+   "saying": "s-abrahamic-q-debtor",
+   "stored_file": "sources/world-traditions-texts/tanzil.net/quran-uthmani.xml",
+   "level": "letters",
+   "why": "the stored edition differs from the edition quoted in marks or punctuation"
+  },
+  {
+   "saying": "s-abrahamic-q-recipients",
+   "stored_file": "sources/world-traditions-texts/tanzil.net/quran-uthmani.xml",
+   "level": "not-found",
+   "why": "not found in the stored edition"
+  }
+ ],
+ "owed_text_source_stored": [
+  {
+   "saying": "s-abrahamic-lev-servants",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Leviticus.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-lev-exile-rest",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Leviticus.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-ex-fallow",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Exodus.24.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-ex-sabbath",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Exodus.24.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-deut-prophecy",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Deuteronomy.15.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-gen-good",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Genesis.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-deut-interest",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Deuteronomy.15.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-ex-deliverance",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Exodus.24.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-ex-freedom",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Exodus.24.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-deut-sanctions",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Deuteronomy.15.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-job-friends",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Job.2.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-chron-land-rest",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/II_Chronicles.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-nathan-david",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/II_Samuel.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-elijah-ahab",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/I_Kings.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-amos-bethel",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Amos.5.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-jer-hearing",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Jeremiah.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-jer-prison",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Jeremiah.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-jer-cistern",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Jeremiah.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-micaiah",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/I_Kings.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-jer-peace",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Jeremiah.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-hosea-mercy",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Hosea.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-micah-requires",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Micah.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-ps-earth",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Psalms.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-isa-longevity",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Isaiah.1.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-dan-awakening",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Daniel.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-eccl-retribution",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Ecclesiastes.3.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-eccl-reversal-of-deserts",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Ecclesiastes.3.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-josiah-scroll",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/II_Kings.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-josiah-pledge",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/II_Kings.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-chron-josiah",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/II_Chronicles.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-neh-reading",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Nehemiah.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-jer-covenant",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Jeremiah.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-eccl-recurring",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Ecclesiastes.3.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-isa-new",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Isaiah.1.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-eccl-seasons",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Ecclesiastes.3.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-eccl-mortality",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Ecclesiastes.3.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-peah-admission",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Mishnah_Peah.1.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-gittin-prozbul",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Mishnah_Gittin.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-unanimous-court",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Sanhedrin.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-eruvin-hillel",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Eruvin.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-repentance",
+   "stored_file": "sources/world-traditions-texts/sefaria.org/Mishneh_Torah__Repentance.hebrew.json"
+  },
+  {
+   "saying": "s-abrahamic-q-mutual-duty",
+   "stored_file": "sources/world-traditions-texts/tanzil.net/quran-uthmani.xml"
+  },
+  {
+   "saying": "s-abrahamic-q-khalifa",
+   "stored_file": "sources/world-traditions-texts/tanzil.net/quran-uthmani.xml"
+  },
+  {
+   "saying": "s-abrahamic-q-trust",
+   "stored_file": "sources/world-traditions-texts/tanzil.net/quran-uthmani.xml"
+  },
+  {
+   "saying": "s-abrahamic-q-deeds",
+   "stored_file": "sources/world-traditions-texts/tanzil.net/quran-uthmani.xml"
+  },
+  {
+   "saying": "s-abrahamic-q-riba",
+   "stored_file": "sources/world-traditions-texts/tanzil.net/quran-uthmani.xml"
+  },
+  {
+   "saying": "s-abrahamic-q-multiplied",
+   "stored_file": "sources/world-traditions-texts/tanzil.net/quran-uthmani.xml"
+  },
+  {
+   "saying": "s-abrahamic-q-harvest",
+   "stored_file": "sources/world-traditions-texts/tanzil.net/quran-uthmani.xml"
+  },
+  {
+   "saying": "s-abrahamic-small-herders",
+   "stored_file": "sources/world-traditions-texts/ar.wikisource.org/صحيح_البخاري__كتاب_الجهاد_والسير.json"
+  },
+  {
+   "saying": "s-abrahamic-taymiyya-weights",
+   "stored_file": "sources/world-traditions-texts/ar.wikisource.org/مجموع_الفتاوى__المجلد_الثامن_والعشرون.json"
+  },
+  {
+   "saying": "s-abrahamic-taymiyya-frauds",
+   "stored_file": "sources/world-traditions-texts/ar.wikisource.org/مجموع_الفتاوى__المجلد_الثامن_والعشرون.json"
+  },
+  {
+   "saying": "s-abrahamic-taymiyya-hoards",
+   "stored_file": "sources/world-traditions-texts/ar.wikisource.org/مجموع_الفتاوى__المجلد_الثامن_والعشرون.json"
+  },
+  {
+   "saying": "s-abrahamic-kathir-successors",
+   "stored_file": "sources/world-traditions-texts/ar.wikisource.org/تفسير_ابن_كثير__سورة_البقرة.json"
+  },
+  {
+   "saying": "s-abrahamic-ghazali-causation",
+   "stored_file": "sources/world-traditions-texts/ar.wikisource.org/تهافت_الفلاسفة_(الغزالي).json"
+  },
+  {
+   "saying": "s-abrahamic-ghazali-lawgiver",
+   "stored_file": "sources/world-traditions-texts/ar.wikisource.org/المستصفى__الجزء_الأول.json"
+  },
+  {
+   "saying": "s-abrahamic-ghazali-renunciation",
+   "stored_file": "sources/world-traditions-texts/ar.wikisource.org/المنقذ_من_الضلال.json"
+  },
+  {
+   "saying": "s-abrahamic-khaldun-rule",
+   "stored_file": "sources/world-traditions-texts/ar.wikisource.org/مقدمة_ابن_خلدون__الفصل_السابع_عشر_في_أن_الغاية_التي_تجري_إليها_العصبية_هي_الملك.json"
+  },
+  {
+   "saying": "s-abrahamic-khaldun-obedience",
+   "stored_file": "sources/world-traditions-texts/ar.wikisource.org/مقدمة_ابن_خلدون_-_الجزء_الثالث.json"
+  },
+  {
+   "saying": "s-abrahamic-khaldun-dynasty",
+   "stored_file": "sources/world-traditions-texts/ar.wikisource.org/مقدمة_ابن_خلدون_-_الجزء_الثالث.json"
+  },
+  {
+   "saying": "s-abrahamic-khaldun-prestige",
+   "stored_file": "sources/world-traditions-texts/ar.wikisource.org/مقدمة_ابن_خلدون__الفصل_الخامس_عشر_في_أن_نهاية_الحسب_في_العقب_الواحد_أربعة_آباء.json"
+  },
+  {
+   "saying": "s-abrahamic-khaldun-clients",
+   "stored_file": "sources/world-traditions-texts/ar.wikisource.org/مقدمة_ابن_خلدون_-_الجزء_الثالث.json"
+  },
+  {
+   "saying": "s-abrahamic-khaldun-religious-call",
+   "stored_file": "sources/world-traditions-texts/ar.wikisource.org/مقدمة_ابن_خلدون_-_الجزء_الثالث.json"
+  },
+  {
+   "saying": "s-abrahamic-khaldun-tax",
+   "stored_file": "sources/world-traditions-texts/ar.wikisource.org/مقدمة_ابن_خلدون_-_الجزء_الثالث.json"
+  },
+  {
+   "saying": "s-abrahamic-khaldun-commerce",
+   "stored_file": "sources/world-traditions-texts/ar.wikisource.org/مقدمة_ابن_خلدون_-_الجزء_الثالث.json"
+  },
+  {
+   "saying": "s-abrahamic-khaldun-takings",
+   "stored_file": "sources/world-traditions-texts/ar.wikisource.org/مقدمة_ابن_خلدون_-_الجزء_الثالث.json"
+  },
+  {
+   "saying": "s-abrahamic-mark-commandments",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/Faithlife__SBLGNT/Mark.xml"
+  },
+  {
+   "saying": "s-abrahamic-luke-neighbour",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/Faithlife__SBLGNT/Luke.xml"
+  },
+  {
+   "saying": "s-abrahamic-luke-tower",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/Faithlife__SBLGNT/Luke.xml"
+  },
+  {
+   "saying": "s-abrahamic-paul-senses",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/Faithlife__SBLGNT/1Cor.xml"
+  },
+  {
+   "saying": "s-abrahamic-paul-weak",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/Faithlife__SBLGNT/1Cor.xml"
+  },
+  {
+   "saying": "s-abrahamic-paul-suffering",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/Faithlife__SBLGNT/1Cor.xml"
+  },
+  {
+   "saying": "s-abrahamic-grace",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/Faithlife__SBLGNT/Eph.xml"
+  },
+  {
+   "saying": "s-abrahamic-matt-talion",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/Faithlife__SBLGNT/Matt.xml"
+  },
+  {
+   "saying": "s-abrahamic-matt-forgiveness",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/Faithlife__SBLGNT/Matt.xml"
+  },
+  {
+   "saying": "s-abrahamic-rev-death",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/Faithlife__SBLGNT/Rev.xml"
+  },
+  {
+   "saying": "s-abrahamic-rev-second-death",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/Faithlife__SBLGNT/Rev.xml"
+  },
+  {
+   "saying": "s-abrahamic-augustine-relative",
+   "stored_file": "sources/world-traditions-texts/la.wikisource.org/De_Trinitate_(ed._Migne).json"
+  },
+  {
+   "saying": "s-abrahamic-augustine-privation",
+   "stored_file": "sources/world-traditions-texts/la.wikisource.org/Enchiridion_de_Fide,_Spe_et_Charitate.json"
+  },
+  {
+   "saying": "s-abrahamic-augustine-loves",
+   "stored_file": "sources/world-traditions-texts/la.wikisource.org/De_civitate_Dei_(ed._Migne)__14.json"
+  },
+  {
+   "saying": "s-abrahamic-aquinas-creation-order",
+   "stored_file": "sources/world-traditions-texts/thelatinlibrary.com/aquinas__q1.13.shtml"
+  },
+  {
+   "saying": "s-abrahamic-aquinas-subsistence",
+   "stored_file": "sources/world-traditions-texts/thelatinlibrary.com/aquinas__q1.13.shtml"
+  },
+  {
+   "saying": "s-abrahamic-aquinas-being-good",
+   "stored_file": "sources/world-traditions-texts/thelatinlibrary.com/aquinas__q1.13.shtml"
+  },
+  {
+   "saying": "s-abrahamic-aquinas-good-as-being",
+   "stored_file": "sources/world-traditions-texts/thelatinlibrary.com/aquinas__q1.13.shtml"
+  },
+  {
+   "saying": "s-abrahamic-aquinas-kinds",
+   "stored_file": "sources/world-traditions-texts/thelatinlibrary.com/aquinas__q1.13.shtml"
+  },
+  {
+   "saying": "s-abrahamic-aquinas-inequality",
+   "stored_file": "sources/world-traditions-texts/thelatinlibrary.com/aquinas__q1.13.shtml"
+  },
+  {
+   "saying": "s-abrahamic-aquinas-perish",
+   "stored_file": "sources/world-traditions-texts/thelatinlibrary.com/aquinas__q1.13.shtml"
+  },
+  {
+   "saying": "s-abrahamic-aquinas-other-universe",
+   "stored_file": "sources/world-traditions-texts/thelatinlibrary.com/aquinas__q1.13.shtml"
+  },
+  {
+   "saying": "s-abrahamic-scotus-law",
+   "stored_file": "sources/world-traditions-texts/archive.org/operaomni15duns_djvu.txt"
+  },
+  {
+   "saying": "s-abrahamic-anselm-opposition",
+   "stored_file": "sources/world-traditions-texts/archive.org/patrologiaecursu0158mign_f7g5_djvu.txt"
+  },
+  {
+   "saying": "s-greek-empedocles-love-and-strife",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg4013.tlg004.1st1K-grc1.xml"
+  },
+  {
+   "saying": "s-greek-melissus-no-origin",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg4013.tlg004.1st1K-grc1.xml"
+  },
+  {
+   "saying": "s-greek-plato-metals",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg030.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-plato-guardians",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg030.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-plato-oligarchy-wealth",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg030.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-plato-democracy-liberty",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg030.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-plato-river",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg005.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-plato-wishing-harm",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg024.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-plato-examiners",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg034.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-plato-examiners-challenged",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg034.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-heraclitus-punctuation",
+   "stored_file": "sources/world-traditions-texts/archive.org/aristotelisarsrh00aris_0_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-political-animal",
+   "stored_file": "sources/world-traditions-texts/archive.org/Aristotelis Politica - ed Immisch 1909_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-slavery",
+   "stored_file": "sources/world-traditions-texts/archive.org/Aristotelis Politica - ed Immisch 1909_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-deliberation-rank",
+   "stored_file": "sources/world-traditions-texts/archive.org/Aristotelis Politica - ed Immisch 1909_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-acquisition",
+   "stored_file": "sources/world-traditions-texts/archive.org/Aristotelis Politica - ed Immisch 1909_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-common-property",
+   "stored_file": "sources/world-traditions-texts/archive.org/Aristotelis Politica - ed Immisch 1909_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-regime-benefit",
+   "stored_file": "sources/world-traditions-texts/archive.org/Aristotelis Politica - ed Immisch 1909_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-many-judge",
+   "stored_file": "sources/world-traditions-texts/archive.org/Aristotelis Politica - ed Immisch 1909_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-city-size",
+   "stored_file": "sources/world-traditions-texts/archive.org/Aristotelis Politica - ed Immisch 1909_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-territory",
+   "stored_file": "sources/world-traditions-texts/archive.org/Aristotelis Politica - ed Immisch 1909_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-function",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-habituation",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-practical-outline",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-mean",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-ignorance",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-voluntary-choice",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-responsible-ignorance",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-equity",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-practical-wisdom",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-particulars",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-deliberating",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-cleverness",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-akrasia",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-friends-good",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-slave-as-friend",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-another-self",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-friend-existing",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-few-friends",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-contemplation",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-primary-substance",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0086.tlg006.1st1K-grc1.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-alteration",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0086.tlg013.1st1K-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-growing-flesh",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0086.tlg013.1st1K-grc2.xml"
+  },
+  {
+   "saying": "s-greek-aristotle-change-subject",
+   "stored_file": "sources/world-traditions-texts/archive.org/aristotelisphysi00aris_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-empedocles-oxen",
+   "stored_file": "sources/world-traditions-texts/archive.org/aristotelisphysi00aris_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-coincidence-objection",
+   "stored_file": "sources/world-traditions-texts/archive.org/aristotelisphysi00aris_djvu.txt"
+  },
+  {
+   "saying": "s-greek-aristotle-natural-ends",
+   "stored_file": "sources/world-traditions-texts/archive.org/aristotelisphysi00aris_djvu.txt"
+  },
+  {
+   "saying": "s-greek-epicurus-no-compact",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-epicurus-justice-use",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-epicurus-death",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-epicurus-honour",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-epicurus-wealth",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-epicurus-desires",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-epicurus-desire-opinion",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-scholion-crowns",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-epicurus-death-sensation",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-epicurus-natural-desires",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-epicurus-sufficient-little",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-roman-lucretius-death",
+   "stored_file": "sources/world-traditions-texts/thelatinlibrary.com/lucretius__lucretius1.shtml"
+  },
+  {
+   "saying": "s-roman-lucretius-prenatal-mirror",
+   "stored_file": "sources/world-traditions-texts/thelatinlibrary.com/lucretius__lucretius1.shtml"
+  },
+  {
+   "saying": "s-greek-epictetus-death-judgment",
+   "stored_file": "sources/world-traditions-texts/beta.perseus.tufts.edu/urn_cts_greekLit_tlg0557.tlg002.perseus-grc2_1"
+  },
+  {
+   "saying": "s-greek-commentator-shipwreck",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/papyri__idp.data/62580.xml"
+  },
+  {
+   "saying": "s-greek-commentator-likeness-to-god",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/papyri__idp.data/62580.xml"
+  },
+  {
+   "saying": "s-greek-diogenes-first-attachment",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-diogenes-preferred-indifferents",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-diogenes-virtue-dissent",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-diogenes-animal-justice",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-diogenes-living-cosmos",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-diogenes-boethus",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-diogenes-agrippa",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-porphyry-animal-kinship",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg2034.tlg003.1st1K-grc1.xml"
+  },
+  {
+   "saying": "s-greek-plotinus-one",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg2000.tlg001.1st1K-grc1.xml"
+  },
+  {
+   "saying": "s-greek-polybius-program",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0543.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-polybius-cycle",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0543.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-polybius-mixed-predecessors",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0543.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-polybius-consular-check",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0543.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-polybius-tribunician-check",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0543.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-polybius-people-and-contracts",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0543.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-polybius-anticipated-check",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0543.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-polybius-internal-decay",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0543.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-thucydides-spartan-alarm",
+   "stored_file": "sources/world-traditions-texts/archive.org/thucydidishistor01thuc_djvu.txt"
+  },
+  {
+   "saying": "s-greek-thucydides-common-neglect",
+   "stored_file": "sources/world-traditions-texts/archive.org/thucydidishistor01thuc_djvu.txt"
+  },
+  {
+   "saying": "s-greek-thucydides-faction",
+   "stored_file": "sources/world-traditions-texts/archive.org/thucydidishistor01thuc_djvu.txt"
+  },
+  {
+   "saying": "s-greek-thucydides-melos-envoys",
+   "stored_file": "sources/world-traditions-texts/archive.org/thucydidishistor02thuc_djvu.txt"
+  },
+  {
+   "saying": "s-greek-thucydides-melos-protection",
+   "stored_file": "sources/world-traditions-texts/archive.org/thucydidishistor02thuc_djvu.txt"
+  },
+  {
+   "saying": "s-greek-thucydides-melos-rejoinder",
+   "stored_file": "sources/world-traditions-texts/archive.org/thucydidishistor02thuc_djvu.txt"
+  },
+  {
+   "saying": "s-greek-thucydides-melos-hope",
+   "stored_file": "sources/world-traditions-texts/archive.org/thucydidishistor02thuc_djvu.txt"
+  },
+  {
+   "saying": "s-greek-thucydides-melos-power",
+   "stored_file": "sources/world-traditions-texts/archive.org/thucydidishistor02thuc_djvu.txt"
+  },
+  {
+   "saying": "s-greek-thucydides-melos-fall",
+   "stored_file": "sources/world-traditions-texts/archive.org/thucydidishistor02thuc_djvu.txt"
+  },
+  {
+   "saying": "s-abrahamic-lactantius-cites-cicero",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__csel-dev/stoa0171.stoa009.opp-lat1.xml"
+  },
+  {
+   "saying": "s-roman-cicero-first-attachment",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-latinLit/phi0474.phi048.perseus-lat2.xml"
+  },
+  {
+   "saying": "s-roman-cicero-parental-attachment",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-latinLit/phi0474.phi048.perseus-lat2.xml"
+  },
+  {
+   "saying": "s-roman-cicero-world-reason",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-latinLit/phi0474.phi050.perseus-lat2.xml"
+  },
+  {
+   "saying": "s-greek-plutarch-ship",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0007.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-indian-shankara-superimposition",
+   "stored_file": "sources/world-traditions-texts/archive.org/2015.479388.The-Brahmasutra_djvu.txt"
+  },
+  {
+   "saying": "s-indian-shankara-frustration",
+   "stored_file": "sources/world-traditions-texts/sa.wikisource.org/भगवद्गीताभाष्यम्_-श्रीशङ्करकृतम्.json"
+  },
+  {
+   "saying": "s-indian-ramanuja-knower",
+   "stored_file": "sources/world-traditions-texts/sa.wikisource.org/श्रीभाष्यम्__प्रथमः_भागः.json"
+  },
+  {
+   "saying": "s-indian-ramanuja-body",
+   "stored_file": "sources/world-traditions-texts/sa.wikisource.org/श्रीभाष्यम्__प्रथमः_भागः.json"
+  },
+  {
+   "saying": "s-indian-sriharsa-difference",
+   "stored_file": "sources/world-traditions-texts/archive.org/496131-Khandanakhandakhadya. Vol.i_djvu.txt"
+  },
+  {
+   "saying": "s-indian-madhava-unseen",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/sarit__SARIT-corpus/sarvadarsanasangraha.xml"
+  },
+  {
+   "saying": "s-indian-madhava-body",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/sarit__SARIT-corpus/sarvadarsanasangraha.xml"
+  },
+  {
+   "saying": "s-indian-madhava-enjoyment",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/sarit__SARIT-corpus/sarvadarsanasangraha.xml"
+  },
+  {
+   "saying": "s-african-ani-thoth",
+   "stored_file": "sources/world-traditions-texts/archive.org/Papyrus of Ani Transliteration E.A. Wallis Budge_djvu.txt"
+  },
+  {
+   "saying": "s-african-ani-divine-assembly",
+   "stored_file": "sources/world-traditions-texts/archive.org/Papyrus of Ani Transliteration E.A. Wallis Budge_djvu.txt"
+  },
+  {
+   "saying": "s-african-ani-horus",
+   "stored_file": "sources/world-traditions-texts/archive.org/Papyrus of Ani Transliteration E.A. Wallis Budge_djvu.txt"
+  },
+  {
+   "saying": "s-indigenous-garcilaso-neighbours-work",
+   "stored_file": "sources/world-traditions-texts/archive.org/loscomentariosre02vega_djvu.txt"
+  },
+  {
+   "saying": "s-indigenous-ranapiri-hau",
+   "stored_file": "sources/world-traditions-texts/archive.org/transactionsproc42newz_djvu.txt"
+  },
+  {
+   "saying": "s-greek-airs-waters-places-arriving-physician",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0627.tlg002.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-tibetan-four-tantras-three-diagnostic-methods",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenPecha-Data__I400AD280/I3CN1705.txt"
+  },
+  {
+   "saying": "s-greek-epidemics-antiphon-crisis",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0627.tlg006.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-tibetan-four-tantras-remote-cause-of-illness",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenPecha-Data__I400AD280/I3CN1705.txt"
+  },
+  {
+   "saying": "s-science-bernard-internal-environment",
+   "stored_file": "sources/world-traditions-texts/fr.wikisource.org/Introduction_à_l’étude_de_la_médecine_expérimentale__Deuxième_partie__Chapitre_I.json"
+  },
+  {
+   "saying": "s-greek-ancient-medicine-bodily-measure",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0627.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-greek-ancient-medicine-pilot-in-a-storm",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0627.tlg001.perseus-grc2.xml"
+  },
+  {
+   "saying": "s-tibetan-four-tantras-flowers-and-fruits",
+   "stored_file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenPecha-Data__I400AD280/I3CN1705.txt"
+  },
+  {
+   "saying": "s-persian-gulistan-exiles-and-treasury",
+   "stored_file": "sources/world-traditions-texts/fa.wikisource.org/کلیات_سعدی__گلستان__باب_اول.json"
+  },
+  {
+   "saying": "s-near-eastern-hammurabi-neglected-dyke",
+   "stored_file": "sources/world-traditions-texts/cdli.earth/atf"
+  },
+  {
+   "saying": "s-near-eastern-hammurabi-insolvent-dyke-holder",
+   "stored_file": "sources/world-traditions-texts/cdli.earth/atf"
+  },
+  {
+   "saying": "s-near-eastern-hammurabi-adjacent-fields",
+   "stored_file": "sources/world-traditions-texts/cdli.earth/atf"
+  },
+  {
+   "saying": "s-near-eastern-hammurabi-irrigation-damage-rate",
+   "stored_file": "sources/world-traditions-texts/cdli.earth/atf"
+  }
+ ],
+ "decoder_matches_recorded": "30 Nov 2026: 31 sayings matched by a named decoder are stored with source {path, sha256, decoder, match}, checked by row WS's validator v2 (main f8f4a98a4). 18 remain in recheck_after_import for a reader."
+}

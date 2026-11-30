@@ -7,7 +7,7 @@ import UniversalKernel.Base
 /-!
 # Continuous FEP, Non-Commutative Introspection & Cross-Layer Periodic Table (`GenerativeViability.CognitiveBridges`)
 
-AI-written (27 November 2026) on branch `feat/cognitive-flow-10-10-20261127`.
+27 November 2026 on branch `feat/cognitive-flow-10-10-20261127`.
 Layer 2 (`L2`) and Layer 3 (`L3`) bridge leaf connecting `GenerativeViability.CognitiveFlow` (`L1`),
 `UniversalKernel.Base` (`realOrderedScale`), `GenerativeViability.ContinuousFEPBridge` (`L2`), and
 `GenerativeViability.DynamicSubalgebraBoundary` (`L3`):
@@ -387,7 +387,7 @@ theorem l2_fep_coarse_blindness_vs_refined_flow_viability
         (closedLoopProcess twoWorldPlant twoWorldXs twoWorldActs twoWorldIface [twoWorldProbe] false)
         (fun st => twoWorldPlant.floor ≤ st.res)
         (initClosedState twoWorldO₀ w₀ 6)) ∧
-    GenuineCognitiveFlowLaw witnessFlowParams 7 ∧
+    HoldKeepsFloorSteerFalls witnessFlowParams 7 ∧
     (∀ M : FinKernel (Fin 2) (Fin 2), ∀ α : ℝ, 0 ≤ α →
       ∃ u : Fin 3,
         let spec_fine := l2FlowSpec 1 3 3 1 1 1 1 0 0
@@ -410,7 +410,7 @@ theorem l2_fep_coarse_blindness_vs_refined_flow_viability
   have hMacro := refined_macro_kernel_certifies_viability
   have hTwoWorld := two_world_exteroceptive_wall
   refine ⟨⟨hFep.1, hFep.2.2.2.2.2⟩, hMacro.2.2.1, hMacro.2.2.2.1,
-    fun w₀ => (hTwoWorld.2.2.2 w₀).1, genuineCognitiveFlowLaw_inhabited, ?_⟩
+    fun w₀ => (hTwoWorld.2.2.2 w₀).1, holdKeepsFloorSteerFalls_witness, ?_⟩
   intro M α hα
   obtain ⟨u, _, _, _, _, hFineKern, hFineSave, hCoarseNotHead, _, hCoarseKern⟩ :=
     l2_macro_refinement_flow_wall M α hα 1 7 3 3 1 1 1 1 0 0 0 8
@@ -1250,7 +1250,7 @@ theorem material_cognitive_metacognitive_periodic_table
         networkNodeFocus 1 2 Nat.two_pos ringAdj3 (specialistCounts3 0)
           2 2 2 (fun _ => true) (2 + t) = false)) ∧
     ((epiphenomenalNarrativeOrbit witnessFlowParams 7 8).res < witnessFlowParams.floor ∧
-      GenuineCognitiveFlowLaw witnessFlowParams 7 ∧
+      HoldKeepsFloorSteerFalls witnessFlowParams 7 ∧
       Viability.Kernel (flowProcess (inhibitoryHoldStep witnessFlowParams))
         (fun st => witnessFlowParams.floor ≤ st.res)
         (initFlowState witnessFlowParams
@@ -1286,7 +1286,7 @@ theorem material_cognitive_metacognitive_periodic_table
         (projMeasTotalBurden A_probe pauliZProj pauliZProj_isOrthoProjFamily (fun b => b)
           [plusState] (fun _ _ => 0) pauliX [plusState] 1)) ∧
     (¬ (∀ (pr : FlowParams × Nat),
-        GenuineCognitiveFlowLaw pr.1 pr.2 → ∀ sig : Unit → Nat → Unit → Prop, Unrestricted sig)) ∧
+        HoldKeepsFloorSteerFalls pr.1 pr.2 → ∀ sig : Unit → Nat → Unit → Prop, Unrestricted sig)) ∧
     ((let eco1 := natEcologySpec 1 4 3 1 (by decide)
       let flow1 := natFlowSpec witnessFlowParams 0 0 0
       Viability.Kernel (ecologyProcess eco1) (fun r => 1 ≤ r) 5 ∧
@@ -1407,7 +1407,7 @@ theorem material_cognitive_metacognitive_periodic_table
         le_rfl le_rfl le_rfl (by norm_num) (by norm_num) (by norm_num)
     exact ⟨u, hFineKern, hCoarseKern⟩
   exact ⟨⟨hOver.2.2.2.2, hPin, hHab, hCoreg, hMutual, hNet⟩,
-    ⟨hEpi.2.1, genuineCognitiveFlowLaw_inhabited, hCalHold⟩,
+    ⟨hEpi.2.1, holdKeepsFloorSteerFalls_witness, hCalHold⟩,
     ⟨hOpenSynth, hOpenXor, hOpenDelayed, hImagOpt, hWall, hL3.1.2.2⟩, hFw,
     ⟨⟨hL1Eco.1, hL1Flow.1, hL1Flow.2.2⟩,
       ⟨hL2Wall, hCf2_1tick, hCf2_reset, hCf2.2.1.2.2⟩,

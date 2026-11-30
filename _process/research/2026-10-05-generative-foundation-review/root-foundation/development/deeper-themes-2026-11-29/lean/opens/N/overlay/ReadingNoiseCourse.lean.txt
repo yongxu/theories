@@ -1,0 +1,113 @@
+import Becoming.ReadingNoiseWeight
+import Becoming.ReadingWeight
+
+/-! # The worst course for a fixed list of dated readings
+
+Each list entry receives a fresh independent sign. Even entries bearing the same
+date describe separate observations when repeated. The counted squared error is
+scaled by the square of the total reading weight; no division or rounding occurs. -/
+
+namespace Becoming.ReadingNoiseCourse
+
+open ReadingNoiseWeight
+
+/-- The sum of squared error numerators over the independent signs, including
+both signs for every dated reading, with amplitude `e`. -/
+def courseError {α : Type} {now : Nat} (samples : List α)
+    (date : α → Fin (now + 1)) (weight : α → Nat) (e : Nat) (x : Nat → Nat) : Nat :=
+  countedError e (samples.map weight)
+    (total samples (fun a => x (date a).val * weight a)) (x now * total samples weight)
+
+/-- On any natural ramp, for any finite list of past or present observations with
+natural weights and independent fair signs, the mean squared numerator is the square
+of drift times weighted age, plus the noise variance times the sum of squared weights. -/
+theorem weighted_ramp_error {α : Type} {now : Nat} (samples : List α)
+    (date : α → Fin (now + 1)) (weight : α → Nat) (e base d : Nat) :
+    let lag := d * total samples (fun a => (now - (date a).val) * weight a)
+    courseError samples date weight e (fun t => base + d * t) =
+      2 ^ samples.length *
+        (lag * lag + (e * e) * total samples (fun a => weight a * weight a)) := by
+  dsimp only
+  unfold courseError
+  rw [weighted_error, length_map, total_map]
+  have lag := ReadingWeight.lag_eq_weighted_age samples date weight base d
+  rw [← lag, gap_comm, gap_add_self]
+
+/-- For a fixed finite list of dated readings with independent fair signs, the
+rising ramp has largest counted squared error if each step from any listed
+positive-weight date through the present moves by at most d. -/
+theorem weighted_error_le_ramp {α : Type} {now : Nat} (samples : List α)
+    (date : α → Fin (now + 1)) (weight : α → Nat) (e d : Nat) (x : Nat → Nat)
+    (moves : ∀ a, a ∈ samples → 0 < weight a → ∀ t, (date a).val ≤ t → t < now →
+      gap (x t) (x (t + 1)) ≤ d) :
+    courseError samples date weight e x ≤
+      courseError samples date weight e (fun t => d * t) := by
+  unfold courseError
+  rw [weighted_error, weighted_error, ReadingWeight.ramp_gap_eq_weighted_age]
+  have one (a : α) (listed : a ∈ samples) :
+      gap (x (date a).val * weight a) (x now * weight a) ≤
+        d * ((now - (date a).val) * weight a) := by
+    cases Nat.eq_zero_or_pos (weight a) with
+    | inl zero =>
+      rw [zero, Nat.mul_zero, Nat.mul_zero, Nat.mul_zero, Nat.mul_zero, gap_self]
+      exact Nat.le_refl 0
+    | inr active =>
+      have ends := add_sub_of_le (Nat.le_of_lt_succ (date a).isLt)
+      have change := ReadingAge.newest_error_le x (date a).val (now - (date a).val) d fun i hi =>
+        moves a listed active _ (Nat.le_add_right _ _) (Nat.lt_of_lt_of_le
+          (Nat.add_lt_add_left hi _) (Nat.le_of_eq ends))
+      rw [ends] at change
+      rw [Nat.mul_comm (x (date a).val), Nat.mul_comm (x now), ← mul_assoc_nat,
+        Nat.mul_comm (d * _)]
+      exact Nat.le_trans (gap_mul_le _ _ _) (Nat.mul_le_mul_left _ change)
+  have bound := Nat.le_trans (gap_total _ _ samples) (total_le samples one)
+  rw [total_mul (x now), total_mul d] at bound
+  exact Nat.mul_le_mul_left _ (Nat.add_le_add_right (Nat.mul_le_mul bound bound) _)
+
+/-- On the dates of a window, this map returns the date itself, as a bounded
+date suitable for the weighted reading law. -/
+private def pastDate (now t : Nat) : Fin (now + 1) :=
+  if h : t ≤ now then ⟨t, Nat.lt_succ_of_le h⟩ else ⟨now, Nat.lt_succ_self now⟩
+
+/-- Every date of the displayed window is at or before its right endpoint. -/
+private theorem listed_date {S n t : Nat} (listed : t ∈ steps S (n+1)) :
+    (pastDate (S+n) t).val = t := by
+  have past : t ≤ S+n := Nat.le_of_lt_succ (between_of_mem_steps listed).2
+  rw [pastDate, dif_pos past]
+
+/-- Giving each date in a stretch unit weight gives exactly that many ones. -/
+private theorem unit_weights : ∀ S w, (steps S w).map (fun _ => 1) = List.replicate w 1
+  | _, 0 => rfl
+  | S, w+1 => congrArg (1 :: ·) (unit_weights (S+1) w)
+
+/-- Counting uniform-window sign histories equals counting the same dated
+readings with unit weights for every course, start, positive width and amplitude. -/
+private theorem window_error_eq_courseError (x : Nat → Nat) (e S n : Nat) :
+    total (Typicality.courses (n+1))
+      (ReadingSpread.loss e (total (steps S (n+1)) x) ((n+1)*x (S+n))) =
+    courseError (steps S (n+1)) (pastDate (S+n)) (fun _ => 1) e x := by
+  unfold courseError
+  rw [loss_eq_countedError, unit_weights, total_ones, steps_length, Nat.mul_comm (x (S+n))]
+  have read : total (steps S (n+1)) (fun t => x (pastDate (S+n) t).val * 1) =
+      total (steps S (n+1)) x := by
+    apply total_congr_on
+    intro t listed
+    rw [listed_date listed, Nat.mul_one]
+  rw [read]
+
+/-- The uniform window count is bounded by its ramp count if each step inside
+that window moves by at most d. This applies the weighted law with unit
+reading weights on precisely those dates. -/
+theorem window_error_le_ramp (x : Nat → Nat) (d e S n : Nat)
+    (moves : ∀ t, S ≤ t → t < S+n → gap (x t) (x (t+1)) ≤ d) :
+    total (Typicality.courses (n+1))
+      (ReadingSpread.loss e (total (steps S (n+1)) x) ((n+1)*x (S+n))) ≤
+    total (Typicality.courses (n+1))
+      (ReadingSpread.loss e (total (steps S (n+1)) (fun t => d*t)) ((n+1)*(d*(S+n)))) := by
+  rw [window_error_eq_courseError x e S n, window_error_eq_courseError (fun t => d*t) e S n]
+  apply weighted_error_le_ramp
+  intro a listed _ t after before
+  rw [listed_date listed] at after
+  exact moves t (Nat.le_trans (steps_mem listed) after) before
+
+end Becoming.ReadingNoiseCourse

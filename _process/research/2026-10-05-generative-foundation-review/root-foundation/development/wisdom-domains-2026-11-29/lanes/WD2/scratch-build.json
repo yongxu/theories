@@ -1,0 +1,22 @@
+{
+  "tree": "/Users/ren/theories/tmp/wisdom-domains-2026-11-29/WD2-judging-together/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-0daca1c2369332a3",
+  "modules": 118,
+  "ran": [
+    "Becoming.JudgingTogether",
+    "BecomingJudgingTogetherAxiomAudit"
+  ],
+  "reused": 117,
+  "unclean": [],
+  "audits": {
+    "Becoming.JudgingTogether": {
+      "theorems": 20,
+      "declarations": 30,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.JudgingTogether": 4.237,
+    "BecomingJudgingTogetherAxiomAudit": 0.497
+  }
+}

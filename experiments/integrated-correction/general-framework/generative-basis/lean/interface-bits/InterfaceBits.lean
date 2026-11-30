@@ -6,7 +6,7 @@ import Becoming.RelSpan
 /-!
 # Interface Bits, Confusability Strong Powers, & `C₂` Fiber Clique (`InterfaceBits`)
 
-AI-written (Wave 4 Track B4, 25 November 2026). Mathlib v4.30.0-rc2 periphery module importing
+Wave 4 Track B4, 25 November 2026. Mathlib v4.30.0-rc2 periphery module importing
 `Becoming.RelSpan`. Standard axioms `[propext, Classical.choice, Quot.sound]`, zero `sorryAx`,
 zero `private`/`lemma`/`class`/unnamed `instance`, zero `native_decide`, zero `n = 3, 4` search.
 -/

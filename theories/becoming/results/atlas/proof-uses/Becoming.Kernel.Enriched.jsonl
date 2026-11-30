@@ -43,7 +43,9 @@
 {"name": "Becoming.Kernel.Enriched.iterMap_mono", "uses": []}
 {"name": "Becoming.Kernel.Enriched.iterMap_succ_apply", "uses": []}
 {"name": "Becoming.Kernel.Enriched.monotone_aggregator_clone_dominates", "uses": ["Becoming.Kernel.Enriched.TotalPreorder.refl", "Becoming.Kernel.Enriched.TotalPreorder.total"]}
-{"name": "Becoming.Kernel.Enriched.monotone_chain_stabilizes_within", "uses": ["Becoming.CoreHelpers.sub_lt_sub_of_lt", "Becoming.le_of_sub_eq_zero"]}
+{"name": "Becoming.Kernel.Enriched.monotone_chain_stabilizes_within", "uses": ["Becoming.Kernel.Enriched.witnessed_rank_stabilizes", "Becoming.Naturals.le_sub_of_add_le"]}
 {"name": "Becoming.Kernel.Enriched.monotone_scalar_collapse", "uses": ["Becoming.Kernel.Enriched.TotalPreorder.refl", "Becoming.Kernel.Enriched.TotalPreorder.total", "Becoming.Kernel.Enriched.total_refutes_crossed_relations"]}
 {"name": "Becoming.Kernel.Enriched.total_refutes_crossed_relations", "uses": []}
 {"name": "Becoming.Kernel.Enriched.total_safe_iff_nested", "uses": ["Becoming.Kernel.Enriched.TotalPreorder.total"]}
+{"name": "Becoming.Kernel.Enriched.witnessed_rank_stabilizes", "uses": ["Becoming.Kernel.Enriched.witnessed_rank_steady_or_grown"]}
+{"name": "Becoming.Kernel.Enriched.witnessed_rank_steady_or_grown", "uses": []}

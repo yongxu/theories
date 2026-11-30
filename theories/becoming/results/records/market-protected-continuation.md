@@ -10,7 +10,7 @@
 <a id="laws--规律"></a>
 ## Laws
 
-1. For every process and guard, the invariance kernel holds the configurations from which no course leaves the guard, and a certificate is a set within the guard that every step keeps. A configuration is in the kernel exactly when some certificate contains it; the kernel is itself a certificate and contains every other; and a configuration is in it exactly when it is within the guard and every successor is in it. (`Becoming.Viability.Kernel`, `Becoming.Viability.Certificate`, `Becoming.Viability.kernel_iff_certificate`, `Becoming.Viability.kernel_largest`, `Becoming.Viability.kernel_step_iff`)
+1. For every process and guard, the invariance kernel holds the configurations from which no course leaves the guard; a certificate is a set within the guard that every step keeps. The kernel is a certificate containing every other, so a configuration is in it exactly when some certificate contains it; it is the greatest fixed point of the guarded step: in it exactly when within the guard with every successor in it. (`Becoming.Viability.Kernel`, `Becoming.Viability.Certificate`, `Becoming.Viability.kernel_iff_gfp`, `Becoming.Viability.kernel_iff_certificate`, `Becoming.Viability.kernel_largest`, `Becoming.Viability.kernel_step_iff`)
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
 2. For a law of change driven by disturbances with an admissibility condition, given one admissible disturbance, no history driven by admissible disturbances ever leaves the guard exactly when some set containing the start lies within the guard and is closed under every admissible disturbance. (`Becoming.Viability.never_leaves_iff_certificate`)
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
@@ -47,7 +47,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked with Lean 4.29.1. The core module Becoming.Viability by the consolidated checker (receipts under becoming-checks/), every declaration with an empty axiom report; the periphery MarketInstances by its instance checker (market-instances-checks/) and MarketGenerativity by the finite-transition check (transition-verification.json), reporting only propext, Quot.sound and Classical.choice. The claim comes from the original 39 results; the transition check rebuilt and audited its source without counting it as new.
+Machine-checked with Lean. The core module Becoming.Viability by the consolidated checker (core receipt 20261129T114252.395821Z, Lean 4.30.0-rc2), every declaration with an empty axiom report; the periphery MarketInstances by its instance checker (market-instances-checks/) and MarketGenerativity by the finite-transition check (transition-verification.json), reporting only propext, Quot.sound and Classical.choice. The claim comes from the original 39 results; the transition check rebuilt and audited its source without counting it as new.
 
 Canonical source: [MarketGenerativity.lean](../../../../experiments/market-generativity/formal/MarketGenerativity.lean)
 
@@ -70,7 +70,7 @@ Quantities represent the specified market relations and supports; essential desi
 - related, not a proved adapter: [market-partial-correction-boundary](market-partial-correction-boundary.md). The new result relaxes the correction parameter; the original scope remains preserved and reusable.
 - related, not a proved adapter: [market-finite-support-obstruction](market-finite-support-obstruction.md). Completed finite-support obstruction preserving this record’s narrower result.
 
-**Used by:** [a-response-common-over-a-reading](a-response-common-over-a-reading.md) · [market-finite-support-obstruction](market-finite-support-obstruction.md) · [market-model-share-margin-and-ends](market-model-share-margin-and-ends.md) · [market-partial-correction-boundary](market-partial-correction-boundary.md) · [market-supported-finite-transition](market-supported-finite-transition.md) · [succession-on-a-funded-carrier](succession-on-a-funded-carrier.md)
+**Used by:** [a-response-common-over-a-reading](a-response-common-over-a-reading.md) · [data-processing-as-dissipation](data-processing-as-dissipation.md) · [market-finite-support-obstruction](market-finite-support-obstruction.md) · [market-model-share-margin-and-ends](market-model-share-margin-and-ends.md) · [market-partial-correction-boundary](market-partial-correction-boundary.md) · [market-supported-finite-transition](market-supported-finite-transition.md) · [succession-on-a-funded-carrier](succession-on-a-funded-carrier.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -80,7 +80,7 @@ Quantities represent the specified market relations and supports; essential desi
 | proof | [MarketGenerativity.lean](../../../../experiments/market-generativity/formal/MarketGenerativity.lean) | `MarketGenerativity.safe_history_never_fails`, `MarketGenerativity.example_certificate` |
 | receipt | [transition-verification.json](../../../../experiments/market-generativity/formal/transition-verification.json) | — |
 | integration | [MARKET-INTERNET-DEGENERATION.md](../../../../_process/research/2026-10-05-generative-foundation-review/foundation-assessment/MARKET-INTERNET-DEGENERATION.md) | — |
-| proof | [Viability.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean) | `Becoming.Viability.Kernel`, `Becoming.Viability.Certificate`, `Becoming.Viability.kernel_iff_certificate`, `Becoming.Viability.kernel_largest`, `Becoming.Viability.kernel_step_iff`, `Becoming.Viability.never_leaves_iff_certificate`, `Becoming.Viability.guarded_iff`, `Becoming.Viability.guarded_never_fails_iff`, `Becoming.Viability.Leaves.within_not_kernel`, `Becoming.Viability.needs_admissible` |
+| proof | [Viability.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean) | `Becoming.Viability.Kernel`, `Becoming.Viability.Certificate`, `Becoming.Viability.kernel_iff_gfp`, `Becoming.Viability.kernel_iff_certificate`, `Becoming.Viability.kernel_largest`, `Becoming.Viability.kernel_step_iff`, `Becoming.Viability.never_leaves_iff_certificate`, `Becoming.Viability.guarded_iff`, `Becoming.Viability.guarded_never_fails_iff`, `Becoming.Viability.Leaves.within_not_kernel`, `Becoming.Viability.needs_admissible` |
 | proof | [MarketInstances.lean](../../../../experiments/market-generativity/formal/MarketInstances.lean) | `Becoming.MarketInstances.history_eq`, `Becoming.MarketInstances.guardedHistory_eq`, `Becoming.MarketInstances.worst_admissible`, `Becoming.MarketInstances.never_fails_iff`, `Becoming.MarketInstances.safe_closed`, `Becoming.MarketInstances.safe_never_fails`, `Becoming.MarketInstances.safe_within_kernel` |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names sections [221](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/221.md), [418](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/418.md), [436](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/436.md) | — |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
@@ -102,6 +102,7 @@ Aliases: `MarketGenerativity.safe_history_never_fails`, `Becoming.Viability.kern
 - 1 November 2026: "viability kernel" corrected to "invariance kernel" in laws 1 and 6, the scope and the next step: Viability.Kernel holds where every course stays in the guard, Aubin's invariance kernel; the viability kernel asks only that some course stays (the two coincide for a determined law). A name stating a wrong meaning; no law, declaration or scope changed (with SJ's landing, which re-proves the kernel laws).
 - 7 November 2026, board item AA: the atlas's readers found a line reading false beside the supported transitions; corrected against the Lean and the later records.
 - Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
+- 29 November 2026: law 1 adds that the invariance kernel is the kernel's greatest fixed point of the guarded step (Viability.kernel_iff_gfp, Kernel.Modal.gfp_step_viability with its sides exchanged); kernel_step_iff keeps its statement and is now Kernel.Modal.gfp_fixed at the guarded step read through kernel_iff_gfp, its own trace recursion removed. kernel_iff_certificate is still proved through the grammar's closure lemmas, beside kernel_iff_gfp, so the certificate fact is proved twice. Viability.lean and the core receipt bound to core run 20261129T114252.395821Z; the validation scope names that run.
 - 1 rebinding entry (2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](market-protected-continuation.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -113,4 +114,4 @@ Aliases: `MarketGenerativity.safe_history_never_fails`, `Becoming.Viability.kern
 
 </details>
 
-Documentary review UTC: `2026-11-25T17:52:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-29T11:59:44+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

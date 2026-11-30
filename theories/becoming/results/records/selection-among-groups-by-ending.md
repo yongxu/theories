@@ -78,7 +78,7 @@ Group selection by differential extinction (Wright 1945; Levins 1970 on metapopu
 - related, not a proved adapter: [selection-within-and-among-groups-of-any-sizes](selection-within-and-among-groups-of-any-sizes.md). Ending for groups of any sizes, and a witness of ending using up the differences among groups it acts on.
 - related, not a proved adapter: [drift-offspring-sampled](drift-offspring-sampled.md). A rise by ending among groups, undone by a sampled generation with a bounded weight (Drift.Flow.ended_falls_back).
 
-**Used by:** [drift-offspring-sampled](drift-offspring-sampled.md) · [groups-formed-by-descent](groups-formed-by-descent.md) · [groups-whose-conditions-are-coupled](groups-whose-conditions-are-coupled.md) · [selection-within-and-among-groups-of-any-sizes](selection-within-and-among-groups-of-any-sizes.md)
+**Used by:** [drift-offspring-sampled](drift-offspring-sampled.md) · [groups-formed-by-descent](groups-formed-by-descent.md) · [groups-whose-conditions-are-coupled](groups-whose-conditions-are-coupled.md) · [selection-within-and-among-groups-of-any-sizes](selection-within-and-among-groups-of-any-sizes.md) · [the-verdict-on-a-kind-at-the-horizon-and-in-the-system](the-verdict-on-a-kind-at-the-horizon-and-in-the-system.md)
 
 <a id="sources--来源"></a>
 ### Sources

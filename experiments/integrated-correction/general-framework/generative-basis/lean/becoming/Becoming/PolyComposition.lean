@@ -6,7 +6,7 @@ import Becoming.RelSpan
 /-!
 # Polynomial composition: mode-dependent ports, anchored self-modification, serialized reconfiguration, and coupled-substrate small gain
 
-This module (`AI-written` for Wave U3, `L1`, `0`-axiom `Init`-only core) extends
+This module (Wave U3, `L1`, `0`-axiom `Init`-only core) extends
 `Becoming.OpenComposition`, `Becoming.Reconfiguration`, and `Becoming.PoolFromCourse` with:
 
 * **Part 0:** Shared zero-axiom helpers for port-list draw summation (`sumPortDraws`,
@@ -29,12 +29,15 @@ This module (`AI-written` for Wave U3, `L1`, `0`-axiom `Init`-only core) extends
   `serialReconfig_kernel`) and `ConcurrentSerialWitness`.
 * **Part 4:** Coupled-substrate compositional `LaxSim` and small-gain theorem
   (`OpenPortProcess`, `SubstratePortProcess`, `coupledMacroProcess`, `SubstrateLaxSim`,
-  `OpenSubLaxSim`, `jointOneStepGain`, `iterStepGain`, `closedTrace_proj`,
-  `coupled_excursion_bound`, `coupled_closed_laxSim`, `coupled_closed_lax_kernel`) and
-  `CoupledSmallGainWitness`.
+  `OpenSubLaxSim`), the product of two open lax simulations over one substrate
+  (`composeTol`, `pairPortProcess`, `openPort_compose_trace`, `OpenSubLaxSim.compose`), the
+  one-component closing law (`closedMacroProcess`, `closeOneStepGain`, `closeBlockGain`,
+  `closed_excursion_bound`, `closed_laxSim`, `closed_lax_kernel_with`, `closed_lax_kernel`), the binary small-gain theorem
+  as its application to `OpenSubLaxSim.compose` (`jointOneStepGain`, `coupledBlockGain`,
+  `coupled_closed_laxSim`, `coupled_closed_lax_kernel`), and `CoupledSmallGainWitness`.
 
 All declarations compile from Lean's prelude alone with empty axiom reports (`0` axioms, complete proofs).
--- AI-written, 24 November 2026
+-- 24 November 2026
 -/
 
 namespace Becoming.PolyComposition
@@ -2345,7 +2348,548 @@ structure OpenSubLaxSim {S Obs Dist Int Ext QX QA BA : Type}
     (OpenPortProcess C tol obs).step s (xSub, al, d) s' →
     MA.d (πA s') q ≤ β r rX + η
 
-/-- Single micro-step excursion amplification across substrate and both components. -/
+/-- Tolerance of a pair of components under the product contract, as a function of the parts'
+tolerances; the same term as `(OpenComposition.composeContract cA cB).tol`. -/
+def composeTol {ObsA ObsB DistA DistB : Type}
+    (tolA : ObsA × Bool → DistA → Prop) (tolB : ObsB × Bool → DistB → Prop) :
+    (ObsA × ObsB) × Bool → DistA × DistB → Prop :=
+  fun oa d => tolA (oa.1.1, oa.2) d.1 ∧ tolB (oa.1.2, oa.2) d.2
+
+/-- Two component macro abstractions reading one substrate macro state `QX`, stepped together. -/
+def pairPortProcess {QX QA QB BA BB : Type}
+    (RA : Process QA (QX × BA)) (RB : Process QB (QX × BB)) :
+    Process (QA × QB) (QX × (BA × BB)) where
+  step q a q' := RA.step q.1 (a.1, a.2.1) q'.1 ∧ RB.step q.2 (a.1, a.2.2) q'.2
+
+/-- Macro process of a substrate abstraction `RX` closed with one component abstraction `RC`
+through the macro boundary draw `drawQ`. -/
+def closedMacroProcess {Ext QX QC BX BC : Type}
+    (RX : Process QX ((Ext → Nat) × BX)) (RC : Process QC (QX × BC))
+    (drawQ : QC → Ext → Nat) : Process (QX × QC) (BX × BC) where
+  step q b q' := RX.step q.1 (drawQ q.2, b.1) q'.1 ∧ RC.step q.2 (q.1, b.2) q'.2
+
+/-- An inflationary self-map never lowers a value under iteration. -/
+theorem le_iterMap_of_le {g : Nat → Nat} (infl : ∀ r, r ≤ g r) :
+    ∀ (n r : Nat), r ≤ Viability.iterMap g n r
+  | 0, r => Nat.le_refl r
+  | n + 1, r => Nat.le_trans (infl r) (le_iterMap_of_le infl n (g r))
+
+/-- Under an inflationary self-map, more iterations give a value at least as large. -/
+theorem iterMap_le_of_steps_le {g : Nat → Nat} (infl : ∀ r, r ≤ g r) :
+    ∀ {n₁ n₂ : Nat} (r : Nat), n₁ ≤ n₂ → Viability.iterMap g n₁ r ≤ Viability.iterMap g n₂ r := by
+  intro n₁ n₂ r le
+  induction n₁ generalizing n₂ r with
+  | zero => exact le_iterMap_of_le infl n₂ r
+  | succ n₁ ih =>
+    cases n₂ with
+    | zero => exact absurd le (Nat.not_succ_le_zero n₁)
+    | succ n₂ => exact ih (g r) (Nat.le_of_succ_le_succ le)
+
+/-- One micro-step excursion amplification of a substrate closed with one component: the max of
+the substrate's excursion at the component's draw modulus and the component's own excursion. -/
+def closeOneStepGain
+    {Ext Env QX BX S Obs Dist Int QC BC : Type}
+    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
+    {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat}
+    {MX : SlackDist QX}
+    {C : OpenComposition.OpenComponent S Obs Dist Int Ext} {tol : Obs × Bool → Dist → Prop}
+    {obs : (Ext → Nat) → Obs} {RC : Process QC (QX × BC)} {πC : S → QC}
+    {drawQ : QC → Ext → Nat} {MC : SlackDist QC}
+    (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX)
+    (simC : OpenSubLaxSim C tol obs RC πC drawQ σ MC MX πX simX.EpochX simX.EpochQX)
+    (r : Nat) : Nat :=
+  CoreHelpers.natMax (simX.β r (simC.drawMod r) + simX.η) (simC.β r r + simC.η)
+
+theorem closeOneStepGain_mono
+    {Ext Env QX BX S Obs Dist Int QC BC : Type}
+    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
+    {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat}
+    {MX : SlackDist QX}
+    {C : OpenComposition.OpenComponent S Obs Dist Int Ext} {tol : Obs × Bool → Dist → Prop}
+    {obs : (Ext → Nat) → Obs} {RC : Process QC (QX × BC)} {πC : S → QC}
+    {drawQ : QC → Ext → Nat} {MC : SlackDist QC}
+    (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX)
+    (simC : OpenSubLaxSim C tol obs RC πC drawQ σ MC MX πX simX.EpochX simX.EpochQX)
+    {r₁ r₂ : Nat} (le : r₁ ≤ r₂) :
+    closeOneStepGain simX simC r₁ ≤ closeOneStepGain simX simC r₂ :=
+  CoreHelpers.natMax_le
+    (Nat.le_trans
+      (Nat.add_le_add_right (simX.β_mono le (simC.drawMod_mono le)) simX.η)
+      (CoreHelpers.le_natMax_left _ _))
+    (Nat.le_trans
+      (Nat.add_le_add_right (simC.β_mono le le) simC.η)
+      (CoreHelpers.le_natMax_right _ _))
+
+theorem le_closeOneStepGain
+    {Ext Env QX BX S Obs Dist Int QC BC : Type}
+    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
+    {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat}
+    {MX : SlackDist QX}
+    {C : OpenComposition.OpenComponent S Obs Dist Int Ext} {tol : Obs × Bool → Dist → Prop}
+    {obs : (Ext → Nat) → Obs} {RC : Process QC (QX × BC)} {πC : S → QC}
+    {drawQ : QC → Ext → Nat} {MC : SlackDist QC}
+    (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX)
+    (simC : OpenSubLaxSim C tol obs RC πC drawQ σ MC MX πX simX.EpochX simX.EpochQX)
+    (r : Nat) :
+    r ≤ closeOneStepGain simX simC r :=
+  Nat.le_trans (simX.β_ge_left r (simC.drawMod r))
+    (Nat.le_trans (Nat.le_add_right _ simX.η) (CoreHelpers.le_natMax_left _ _))
+
+/-- One-block gain of a substrate closed with one component over block stride bound `Mstride`:
+the excursion radius after `Mstride - 1` micro-steps feeds the draw modulus and the component gain. -/
+def closeBlockGain
+    {Ext Env QX BX S Obs Dist Int QC BC : Type}
+    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
+    {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat}
+    {MX : SlackDist QX}
+    {C : OpenComposition.OpenComponent S Obs Dist Int Ext} {tol : Obs × Bool → Dist → Prop}
+    {obs : (Ext → Nat) → Obs} {RC : Process QC (QX × BC)} {πC : S → QC}
+    {drawQ : QC → Ext → Nat} {MC : SlackDist QC}
+    (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX)
+    (simC : OpenSubLaxSim C tol obs RC πC drawQ σ MC MX πX simX.EpochX simX.EpochQX)
+    (Mstride r : Nat) : Nat :=
+  let rExc := Viability.iterMap (closeOneStepGain simX simC) (Mstride - 1) r
+  CoreHelpers.natMax (simX.gain r (simC.drawMod rExc)) (simC.gain r rExc)
+
+/-- A port-level trace of `A ⊕ B` under the product tolerance splits into port-level traces of
+`A` and of `B` of the same length, each carrying every substrate value of the original word, so
+any predicate `P` on those values transfers. -/
+theorem openPort_compose_trace
+    {SA ObsA DistA IntA SB ObsB DistB IntB Ext : Type}
+    {A : OpenComposition.OpenComponent SA ObsA DistA IntA Ext}
+    {B : OpenComposition.OpenComponent SB ObsB DistB IntB Ext}
+    {tolA : ObsA × Bool → DistA → Prop} {tolB : ObsB × Bool → DistB → Prop}
+    {obsA : (Ext → Nat) → ObsA} {obsB : (Ext → Nat) → ObsB}
+    (P : (Ext → Nat) → Prop) :
+    ∀ {s s' : SA × SB} {w : List ((Ext → Nat) × Bool × (DistA × DistB))},
+      Trace (OpenPortProcess (OpenComposition.OpenComponent.compose A B) (composeTol tolA tolB)
+        (fun x => (obsA x, obsB x))) s w s' →
+      (∀ a, a ∈ w → P a.1) →
+      ∃ wA wB, wA.length = w.length ∧ wB.length = w.length ∧
+        Trace (OpenPortProcess A tolA obsA) s.1 wA s'.1 ∧
+        Trace (OpenPortProcess B tolB obsB) s.2 wB s'.2 ∧
+        (∀ a, a ∈ wA → P a.1) ∧ (∀ a, a ∈ wB → P a.1) := by
+  intro s s' w tr
+  induction tr with
+  | nil s =>
+    intro _
+    exact ⟨[], [], rfl, rfl, .nil s.1, .nil s.2,
+      fun _ ha => False.elim (ListTests.not_mem_nil ha),
+      fun _ ha => False.elim (ListTests.not_mem_nil ha)⟩
+  | @cons s₁ s₂ _ a wTail hstep _ ih =>
+    intro hP
+    obtain ⟨wA, wB, lA, lB, trA, trB, pA, pB⟩ :=
+      ih (fun b hb => hP b (ListTests.mem_cons_iff.mpr (Or.inr hb)))
+    obtain ⟨hTol, hEq⟩ := hstep
+    have hsA : (OpenPortProcess A tolA obsA).step s₁.1 (a.1, a.2.1, a.2.2.1) s₂.1 :=
+      ⟨hTol.1, congrArg Prod.fst hEq⟩
+    have hsB : (OpenPortProcess B tolB obsB).step s₁.2 (a.1, a.2.1, a.2.2.2) s₂.2 :=
+      ⟨hTol.2, congrArg Prod.snd hEq⟩
+    have hHead : P a.1 := hP a (ListTests.mem_cons_iff.mpr (Or.inl rfl))
+    refine ⟨(a.1, a.2.1, a.2.2.1) :: wA, (a.1, a.2.1, a.2.2.2) :: wB,
+      congrArg Nat.succ lA, congrArg Nat.succ lB, .cons hsA trA, .cons hsB trB, ?_, ?_⟩
+    · intro b hb
+      cases ListTests.mem_cons_iff.mp hb with
+      | inl h => rw [h]; exact hHead
+      | inr h => exact pA b h
+    · intro b hb
+      cases ListTests.mem_cons_iff.mp hb with
+      | inl h => rw [h]; exact hHead
+      | inr h => exact pB b h
+
+/-- Product of two open lax simulations over one shared, still-open substrate. No absorption,
+certificate or contract is assumed, and no feedback is closed here: feedback enters only at
+`closed_laxSim`. Draw moduli add; gain and ε take the max; the one-step excursion bound is the
+max of the parts' `β r rX + η`, carried inside `β` with `η := 0`. -/
+def OpenSubLaxSim.compose
+    {SA ObsA DistA IntA SB ObsB DistB IntB Ext QX QA BA QB BB : Type}
+    {A : OpenComposition.OpenComponent SA ObsA DistA IntA Ext}
+    {B : OpenComposition.OpenComponent SB ObsB DistB IntB Ext}
+    {tolA : ObsA × Bool → DistA → Prop} {tolB : ObsB × Bool → DistB → Prop}
+    {obsA : (Ext → Nat) → ObsA} {obsB : (Ext → Nat) → ObsB}
+    {RA : Process QA (QX × BA)} {RB : Process QB (QX × BB)}
+    {πA : SA → QA} {πB : SB → QB} {drawQA : QA → Ext → Nat} {drawQB : QB → Ext → Nat}
+    {σ : Nat → Nat} {MA : SlackDist QA} {MB : SlackDist QB} {MX : SlackDist QX}
+    {πX : (Ext → Nat) → QX} {EpochX : Nat → (Ext → Nat) → Prop} {EpochQX : Nat → QX → Prop}
+    (simA : OpenSubLaxSim A tolA obsA RA πA drawQA σ MA MX πX EpochX EpochQX)
+    (simB : OpenSubLaxSim B tolB obsB RB πB drawQB σ MB MX πX EpochX EpochQX) :
+    OpenSubLaxSim (OpenComposition.OpenComponent.compose A B) (composeTol tolA tolB)
+      (fun x => (obsA x, obsB x)) (pairPortProcess RA RB)
+      (fun s => (πA s.1, πB s.2)) (fun q k => drawQA q.1 k + drawQB q.2 k)
+      σ (OpenComposition.SlackDist.max MA MB) MX πX EpochX EpochQX where
+  Epoch t s := simA.Epoch t s.1 ∧ simB.Epoch t s.2
+  EpochQ k q := simA.EpochQ k q.1 ∧ simB.EpochQ k q.2
+  epoch_step t s a s' ep epX hstep :=
+    ⟨simA.epoch_step t s.1 (a.1, a.2.1, a.2.2.1) s'.1 ep.1 epX
+      ⟨hstep.1.1, congrArg Prod.fst hstep.2⟩,
+     simB.epoch_step t s.2 (a.1, a.2.1, a.2.2.2) s'.2 ep.2 epX
+      ⟨hstep.1.2, congrArg Prod.snd hstep.2⟩⟩
+  epoch_proj k s ep := ⟨simA.epoch_proj k s.1 ep.1, simB.epoch_proj k s.2 ep.2⟩
+  gain r rX := CoreHelpers.natMax (simA.gain r rX) (simB.gain r rX)
+  gain_mono h₁ h₂ :=
+    CoreHelpers.natMax_le
+      (Nat.le_trans (simA.gain_mono h₁ h₂) (CoreHelpers.le_natMax_left _ _))
+      (Nat.le_trans (simB.gain_mono h₁ h₂) (CoreHelpers.le_natMax_right _ _))
+  ε := CoreHelpers.natMax simA.ε simB.ε
+  β r rX := CoreHelpers.natMax (simA.β r rX + simA.η) (simB.β r rX + simB.η)
+  β_mono h₁ h₂ :=
+    CoreHelpers.natMax_le
+      (Nat.le_trans (Nat.add_le_add_right (simA.β_mono h₁ h₂) simA.η)
+        (CoreHelpers.le_natMax_left _ _))
+      (Nat.le_trans (Nat.add_le_add_right (simB.β_mono h₁ h₂) simB.η)
+        (CoreHelpers.le_natMax_right _ _))
+  β_ge_left r rX :=
+    Nat.le_trans (simA.β_ge_left r rX)
+      (Nat.le_trans (Nat.le_add_right _ simA.η) (CoreHelpers.le_natMax_left _ _))
+  η := 0
+  drawMod r := simA.drawMod r + simB.drawMod r
+  drawMod_mono h := Nat.add_le_add (simA.drawMod_mono h) (simB.drawMod_mono h)
+  draw_lip t s q r k ep hd :=
+    Nat.le_trans (distNat_add_le (A.drawExt s.1 k) (drawQA q.1 k) (B.drawExt s.2 k) (drawQB q.2 k))
+      (Nat.add_le_add
+        (simA.draw_lip t s.1 q.1 r k ep.1 (Nat.le_trans (CoreHelpers.le_natMax_left _ _) hd))
+        (simB.draw_lip t s.2 q.2 r k ep.2 (Nat.le_trans (CoreHelpers.le_natMax_right _ _) hd)))
+  sim_block k s q qX r rX w s' ep epQ epQX d_le hw w_len tr := by
+    obtain ⟨wA, wB, lA, lB, trA, trB, hwA, hwB⟩ :=
+      openPort_compose_trace (fun x => (∃ t, EpochX t x) ∧ MX.d (πX x) qX ≤ rX) tr hw
+    obtain ⟨bA, qA', stepA, epA', dA'⟩ :=
+      simA.sim_block k s.1 q.1 qX r rX wA s'.1 ep.1 epQ.1 epQX
+        (Nat.le_trans (CoreHelpers.le_natMax_left _ _) d_le) hwA (lA.trans w_len) trA
+    obtain ⟨bB, qB', stepB, epB', dB'⟩ :=
+      simB.sim_block k s.2 q.2 qX r rX wB s'.2 ep.2 epQ.2 epQX
+        (Nat.le_trans (CoreHelpers.le_natMax_right _ _) d_le) hwB (lB.trans w_len) trB
+    exact ⟨(bA, bB), (qA', qB'), ⟨stepA, stepB⟩, ⟨epA', epB'⟩,
+      CoreHelpers.natMax_le
+        (Nat.le_trans dA'
+          (Nat.add_le_add (CoreHelpers.le_natMax_left _ _) (CoreHelpers.le_natMax_left _ _)))
+        (Nat.le_trans dB'
+          (Nat.add_le_add (CoreHelpers.le_natMax_right _ _) (CoreHelpers.le_natMax_right _ _)))⟩
+  step_excursion k s q qX r rX t xSub al d s' ep epX epQ epQX d_le dX hstep :=
+    CoreHelpers.natMax_le
+      (Nat.le_trans
+        (simA.step_excursion k s.1 q.1 qX r rX t xSub al d.1 s'.1 ep.1 epX epQ.1 epQX
+          (Nat.le_trans (CoreHelpers.le_natMax_left _ _) d_le) dX
+          ⟨hstep.1.1, congrArg Prod.fst hstep.2⟩)
+        (Nat.le_trans (CoreHelpers.le_natMax_left _ _) (Nat.le_add_right _ 0)))
+      (Nat.le_trans
+        (simB.step_excursion k s.2 q.2 qX r rX t xSub al d.2 s'.2 ep.2 epX epQ.2 epQX
+          (Nat.le_trans (CoreHelpers.le_natMax_right _ _) d_le) dX
+          ⟨hstep.1.2, congrArg Prod.snd hstep.2⟩)
+        (Nat.le_trans (CoreHelpers.le_natMax_right _ _) (Nat.le_add_right _ 0)))
+
+/-- Excursion and action-perturbation bound along any closed trace of one component `C` under
+contract `c` with the substrate, by structural `Trace` induction and `ListTests.mem_cons_iff`:
+the trace splits into a substrate port trace and a component port trace, the distance to the
+block-start macro state `q` after `n` steps is at most the `n`-th iterate of
+`closeOneStepGain`, and every action before the last step is within the previous iterate. -/
+theorem closed_excursion_bound
+    {Ext Env QX BX S Obs Dist Int QC BC : Type}
+    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
+    {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat}
+    {MX : SlackDist QX}
+    {C : OpenComposition.OpenComponent S Obs Dist Int Ext} {init : S}
+    (c : OpenComposition.InterfaceContract C init) {obs : (Ext → Nat) → Obs}
+    {RC : Process QC (QX × BC)} {πC : S → QC} {drawQ : QC → Ext → Nat} {MC : SlackDist QC}
+    (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX)
+    (simC : OpenSubLaxSim C c.tol obs RC πC drawQ σ MC MX πX simX.EpochX simX.EpochQX)
+    (channel : Bool → Nat → Env → Bool)
+    {k t : Nat} {q : QX × QC} (epQX : simX.EpochQX k q.1) (epQC : simC.EpochQ k q.2) :
+    ∀ {st st' : (Ext → Nat) × S} {w : List (Env × Dist)} {r : Nat},
+      simX.EpochX t st.1 → simC.Epoch t st.2 → c.K st.2 →
+      (OpenComposition.SlackDist.max MX MC).d (πX st.1, πC st.2) q ≤ r →
+      Trace (OpenComposition.closedProcess C c obs channel G envDraw jointAdm) st w st' →
+      ∃ wX wC, wX.length = w.length ∧ wC.length = w.length ∧
+        Trace (SubstratePortProcess G envDraw jointAdm) st.1 wX st'.1 ∧
+        Trace (OpenPortProcess C c.tol obs) st.2 wC st'.2 ∧
+        let rMax := Viability.iterMap (closeOneStepGain simX simC) w.length r
+        let rPrev := match w.length with
+          | 0 => r
+          | l + 1 => Viability.iterMap (closeOneStepGain simX simC) l r
+        (OpenComposition.SlackDist.max MX MC).d (πX st'.1, πC st'.2) q ≤ rMax ∧
+        (∀ a, a ∈ wX → ∀ j, distNat (a.1 j) (drawQ q.2 j) ≤ simC.drawMod rPrev) ∧
+        (∀ a, a ∈ wC → (∃ t', simX.EpochX t' a.1) ∧ MX.d (πX a.1) q.1 ≤ rPrev) := by
+  intro st st' w r epX epC epK d_le tr
+  induction tr generalizing t r with
+  | nil st =>
+    refine ⟨[], [], rfl, rfl, .nil st.1, .nil st.2, d_le, ?_, ?_⟩
+    · intro a ha; exact False.elim (ListTests.not_mem_nil ha)
+    · intro a ha; exact False.elim (ListTests.not_mem_nil ha)
+  | @cons st₁ st₂ _ m wTail hstep htr ih =>
+    obtain ⟨⟨hEnv, hTol⟩, hEq⟩ := hstep
+    let al := channel (C.emitAlarm st₁.2 (obs st₁.1)) (C.silenceLoad st₁.2) m.1
+    let aX : (Ext → Nat) × Env := (fun j => C.drawExt st₁.2 j, m.1)
+    let aC : (Ext → Nat) × Bool × Dist := (st₁.1, al, m.2)
+    have hsX : (SubstratePortProcess G envDraw jointAdm).step st₁.1 aX st₂.1 :=
+      ⟨hEnv, congrArg Prod.fst hEq⟩
+    have hsC : (OpenPortProcess C c.tol obs).step st₁.2 aC st₂.2 :=
+      ⟨hTol (obs st₁.1, al), congrArg Prod.snd hEq⟩
+    have dX : MX.d (πX st₁.1) q.1 ≤ r :=
+      Nat.le_trans (CoreHelpers.le_natMax_left _ _) d_le
+    have dC : MC.d (πC st₁.2) q.2 ≤ r :=
+      Nat.le_trans (CoreHelpers.le_natMax_right _ _) d_le
+    have haX : ∀ j, distNat (aX.1 j) (drawQ q.2 j) ≤ simC.drawMod r := fun j =>
+      simC.draw_lip t st₁.2 q.2 r j epC dC
+    have dX₁ : MX.d (πX st₂.1) q.1 ≤ simX.β r (simC.drawMod r) + simX.η :=
+      simX.step_excursion k st₁.1 q.1 (drawQ q.2) r (simC.drawMod r) t aX.1 m.1 st₂.1
+        epX epQX dX haX hsX
+    have dC₁ : MC.d (πC st₂.2) q.2 ≤ simC.β r r + simC.η :=
+      simC.step_excursion k st₁.2 q.2 q.1 r r t st₁.1 al m.2 st₂.2
+        epC epX epQC epQX dC dX hsC
+    have d₁ : (OpenComposition.SlackDist.max MX MC).d (πX st₂.1, πC st₂.2) q ≤
+        closeOneStepGain simX simC r :=
+      CoreHelpers.natMax_le
+        (Nat.le_trans dX₁ (CoreHelpers.le_natMax_left _ _))
+        (Nat.le_trans dC₁ (CoreHelpers.le_natMax_right _ _))
+    have epX₁ := simX.epoch_step t st₁.1 aX st₂.1 epX hsX
+    have epC₁ := simC.epoch_step t st₁.2 aC st₂.2 epC epX hsC
+    have epK₁ : c.K st₂.2 :=
+      c.cert.closed st₁.2 ((obs st₁.1, al), m.2) st₂.2
+        ⟨hTol (obs st₁.1, al), congrArg Prod.snd hEq⟩ epK
+    obtain ⟨wX, wC, lX, lC, trX, trC, dEnd, hwX, hwC⟩ :=
+      ih (t := t + 1) (r := closeOneStepGain simX simC r) epX₁ epC₁ epK₁ d₁
+    have r_le : r ≤ Viability.iterMap (closeOneStepGain simX simC) wTail.length r :=
+      le_iterMap_of_le (le_closeOneStepGain simX simC) wTail.length r
+    refine ⟨aX :: wX, aC :: wC, congrArg Nat.succ lX, congrArg Nat.succ lC,
+      .cons hsX trX, .cons hsC trC, dEnd, ?_, ?_⟩
+    · intro a ha j
+      cases ListTests.mem_cons_iff.mp ha with
+      | inl hHead =>
+        rw [hHead]
+        exact Nat.le_trans (haX j) (simC.drawMod_mono r_le)
+      | inr hTail =>
+        cases hlen : wTail.length with
+        | zero =>
+          have hlenX : wX.length = 0 := lX.trans hlen
+          cases wX with
+          | nil => exact False.elim (ListTests.not_mem_nil hTail)
+          | cons _ _ => exact absurd hlenX (Naturals.succ_ne_zero _)
+        | succ l =>
+          have h := hwX a hTail j
+          rw [hlen] at h
+          change distNat (a.1 j) (drawQ q.2 j) ≤
+            simC.drawMod (Viability.iterMap (closeOneStepGain simX simC) l
+              (closeOneStepGain simX simC r)) at h
+          change distNat (a.1 j) (drawQ q.2 j) ≤
+            simC.drawMod (Viability.iterMap (closeOneStepGain simX simC) wTail.length r)
+          rw [hlen]
+          exact h
+    · intro a ha
+      cases ListTests.mem_cons_iff.mp ha with
+      | inl hHead =>
+        rw [hHead]
+        exact ⟨⟨t, epX⟩, Nat.le_trans dX r_le⟩
+      | inr hTail =>
+        cases hlen : wTail.length with
+        | zero =>
+          have hlenC : wC.length = 0 := lC.trans hlen
+          cases wC with
+          | nil => exact False.elim (ListTests.not_mem_nil hTail)
+          | cons _ _ => exact absurd hlenC (Naturals.succ_ne_zero _)
+        | succ l =>
+          have h := hwC a hTail
+          rw [hlen] at h
+          change (∃ t', simX.EpochX t' a.1) ∧ MX.d (πX a.1) q.1 ≤
+            Viability.iterMap (closeOneStepGain simX simC) l (closeOneStepGain simX simC r) at h
+          change (∃ t', simX.EpochX t' a.1) ∧ MX.d (πX a.1) q.1 ≤
+            Viability.iterMap (closeOneStepGain simX simC) wTail.length r
+          rw [hlen]
+          exact h
+
+/-- Closing law for one open component: an open lax simulation `simC` of `C` over the
+substrate simulation `simX` gives a `LaxSim` of the closed system `closedProcess C c ..` onto
+`closedMacroProcess RX RC drawQ`, with `c.K` inside `Epoch`, block gain `closeBlockGain`,
+excursion `Mstride - 1` iterates of `closeOneStepGain`, `ε := max simX.ε simC.ε`, `η := 0`. -/
+def closed_laxSim
+    {Ext Env QX BX S Obs Dist Int QC BC : Type}
+    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
+    {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat}
+    (strict_σ : Strict σ) (Mstride : Nat) (stride_le : ∀ k, σ (k + 1) - σ k ≤ Mstride)
+    {MX : SlackDist QX}
+    {C : OpenComposition.OpenComponent S Obs Dist Int Ext} {init : S}
+    (c : OpenComposition.InterfaceContract C init) (obs : (Ext → Nat) → Obs)
+    {RC : Process QC (QX × BC)} {πC : S → QC} {drawQ : QC → Ext → Nat} {MC : SlackDist QC}
+    (channel : Bool → Nat → Env → Bool)
+    (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX)
+    (simC : OpenSubLaxSim C c.tol obs RC πC drawQ σ MC MX πX simX.EpochX simX.EpochQX) :
+    LaxSim (OpenComposition.closedProcess C c obs channel G envDraw jointAdm)
+      (closedMacroProcess RX RC drawQ) (fun st => (πX st.1, πC st.2)) σ
+      (OpenComposition.SlackDist.max MX MC) where
+  strict := strict_σ
+  Epoch t st := simX.EpochX t st.1 ∧ simC.Epoch t st.2 ∧ c.K st.2
+  EpochQ k q := simX.EpochQX k q.1 ∧ simC.EpochQ k q.2
+  epoch_step t st m st' ep hstep := by
+    obtain ⟨epX, epC, epK⟩ := ep
+    obtain ⟨⟨hEnv, hTol⟩, hEq⟩ := hstep
+    let al := channel (C.emitAlarm st.2 (obs st.1)) (C.silenceLoad st.2) m.1
+    let aX : (Ext → Nat) × Env := (fun j => C.drawExt st.2 j, m.1)
+    let aC : (Ext → Nat) × Bool × Dist := (st.1, al, m.2)
+    have hsX : (SubstratePortProcess G envDraw jointAdm).step st.1 aX st'.1 :=
+      ⟨hEnv, congrArg Prod.fst hEq⟩
+    have hsC : (OpenPortProcess C c.tol obs).step st.2 aC st'.2 :=
+      ⟨hTol (obs st.1, al), congrArg Prod.snd hEq⟩
+    exact ⟨simX.epoch_step t st.1 aX st'.1 epX hsX,
+      simC.epoch_step t st.2 aC st'.2 epC epX hsC,
+      c.cert.closed st.2 ((obs st.1, al), m.2) st'.2
+        ⟨hTol (obs st.1, al), congrArg Prod.snd hEq⟩ epK⟩
+  epoch_proj k st ep := ⟨simX.epoch_proj k st.1 ep.1, simC.epoch_proj k st.2 ep.2.1⟩
+  α := closeBlockGain simX simC Mstride
+  β r := Viability.iterMap (closeOneStepGain simX simC) (Mstride - 1) r
+  α_mono {r₁ r₂} le := by
+    have rExc_le : Viability.iterMap (closeOneStepGain simX simC) (Mstride - 1) r₁ ≤
+        Viability.iterMap (closeOneStepGain simX simC) (Mstride - 1) r₂ :=
+      Viability.natOrderedScale.iterMap_mono (fun h => closeOneStepGain_mono simX simC h)
+        (Mstride - 1) le
+    exact CoreHelpers.natMax_le
+      (Nat.le_trans (simX.gain_mono le (simC.drawMod_mono rExc_le))
+        (CoreHelpers.le_natMax_left _ _))
+      (Nat.le_trans (simC.gain_mono le rExc_le) (CoreHelpers.le_natMax_right _ _))
+  β_mono le :=
+    Viability.natOrderedScale.iterMap_mono (fun h => closeOneStepGain_mono simX simC h)
+      (Mstride - 1) le
+  β_ge_id r := le_iterMap_of_le (le_closeOneStepGain simX simC) (Mstride - 1) r
+  ε := CoreHelpers.natMax simX.ε simC.ε
+  η := 0
+  sim_block k st q r w st' epS epQ d_le w_len tr := by
+    obtain ⟨epX, epC, epK⟩ := epS
+    obtain ⟨epQX, epQC⟩ := epQ
+    obtain ⟨wX, wC, lX, lC, trX, trC, _, hwX, hwC⟩ :=
+      closed_excursion_bound c simX simC channel epQX epQC epX epC epK d_le tr
+    have hpos : 0 < w.length := by
+      rw [w_len]
+      exact Naturals.le_sub_of_add_le (strict_σ k)
+    cases hwl : w.length with
+    | zero => exact absurd hwl (Nat.ne_of_gt hpos)
+    | succ l =>
+      have hl_le : l ≤ Mstride - 1 := by
+        have h1 : 1 + l ≤ Mstride :=
+          Nat.add_comm l 1 ▸ (hwl ▸ (w_len ▸ stride_le k))
+        exact Naturals.le_sub_of_add_le h1
+      have hrExc : Viability.iterMap (closeOneStepGain simX simC) l r ≤
+          Viability.iterMap (closeOneStepGain simX simC) (Mstride - 1) r :=
+        iterMap_le_of_steps_le (le_closeOneStepGain simX simC) r hl_le
+      let rExc := Viability.iterMap (closeOneStepGain simX simC) (Mstride - 1) r
+      have hwX' : ∀ a, a ∈ wX → ∀ j, distNat (a.1 j) (drawQ q.2 j) ≤ simC.drawMod rExc :=
+        fun a ha j => by
+          have h := hwX a ha j
+          rw [hwl] at h
+          exact Nat.le_trans h (simC.drawMod_mono hrExc)
+      have hwC' : ∀ a, a ∈ wC → (∃ t', simX.EpochX t' a.1) ∧ MX.d (πX a.1) q.1 ≤ rExc :=
+        fun a ha => by
+          have h := hwC a ha
+          rw [hwl] at h
+          exact ⟨h.1, Nat.le_trans h.2 hrExc⟩
+      have dX : MX.d (πX st.1) q.1 ≤ r := Nat.le_trans (CoreHelpers.le_natMax_left _ _) d_le
+      have dC : MC.d (πC st.2) q.2 ≤ r := Nat.le_trans (CoreHelpers.le_natMax_right _ _) d_le
+      obtain ⟨bX, qX', stepX, epQX', dX'⟩ :=
+        simX.sim_block k st.1 q.1 (drawQ q.2) r (simC.drawMod rExc) wX st'.1
+          epX epQX dX hwX' (lX.trans w_len) trX
+      obtain ⟨bC, qC', stepC, epQC', dC'⟩ :=
+        simC.sim_block k st.2 q.2 q.1 r rExc wC st'.2
+          epC epQC epQX dC hwC' (lC.trans w_len) trC
+      refine ⟨(bX, bC), (qX', qC'), ⟨stepX, stepC⟩, ⟨epQX', epQC'⟩, ?_⟩
+      exact CoreHelpers.natMax_le
+        (Nat.le_trans dX'
+          (Nat.add_le_add (CoreHelpers.le_natMax_left _ _) (CoreHelpers.le_natMax_left _ _)))
+        (Nat.le_trans dC'
+          (Nat.add_le_add (CoreHelpers.le_natMax_right _ _) (CoreHelpers.le_natMax_right _ _)))
+  excursion k st q r w₁ u epS epQ d_le w₁_lt tr := by
+    obtain ⟨epX, epC, epK⟩ := epS
+    obtain ⟨epQX, epQC⟩ := epQ
+    obtain ⟨_, _, _, _, _, _, dEnd, _⟩ :=
+      closed_excursion_bound c simX simC channel epQX epQC epX epC epK d_le tr
+    have hlt : w₁.length ≤ Mstride - 1 :=
+      Naturals.le_sub_of_add_le (Nat.add_comm w₁.length 1 ▸ Nat.le_trans w₁_lt (stride_le k))
+    exact Nat.le_trans dEnd
+      (Nat.le_trans (iterMap_le_of_steps_le (le_closeOneStepGain simX simC) r hlt)
+        (Nat.le_add_right _ 0))
+
+theorem laxSim_trace_epoch {S A Q B : Type}
+    {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
+    (sim : LaxSim P R π σ M) :
+    ∀ {t : Nat} {s u : S} {w : List A},
+      sim.Epoch t s → Trace P s w u → sim.Epoch (t + w.length) u :=
+  sim.epoch_trace
+
+/-- **Closing one open component, with any floor predicate** (`closed_lax_kernel_with`):
+from a macro certificate `certQ` of `closedMacroProcess RX RC drawQ`, absorption `α Δ + ε ≤ Δ`
+of `closed_laxSim`, a margin `margin` giving `P u` at every fine state `u` whose macro value is
+within `β Δ + η` of a guarded macro state, initial epochs and `initQ`, the closed system
+`closedProcess C c ..` started at `(x₀, init)` has `Viability.Kernel` of `P u ∧ c.K u.2`. `P` may
+read the component's state as well as the substrate. -/
+theorem closed_lax_kernel_with
+    {Ext Env QX BX S Obs Dist Int QC BC : Type}
+    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
+    {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat}
+    (strict_σ : Strict σ) (Mstride : Nat) (stride_le : ∀ k, σ (k + 1) - σ k ≤ Mstride)
+    {MX : SlackDist QX}
+    {C : OpenComposition.OpenComponent S Obs Dist Int Ext} {init : S}
+    (c : OpenComposition.InterfaceContract C init) (obs : (Ext → Nat) → Obs)
+    {RC : Process QC (QX × BC)} {πC : S → QC} {drawQ : QC → Ext → Nat} {MC : SlackDist QC}
+    (channel : Bool → Nat → Env → Bool)
+    (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX)
+    (simC : OpenSubLaxSim C c.tol obs RC πC drawQ σ MC MX πX simX.EpochX simX.EpochQX)
+    {guardQ KQ : QX × QC → Prop}
+    (certQ : Viability.Certificate (closedMacroProcess RX RC drawQ) guardQ KQ)
+    (P : (Ext → Nat) × S → Prop) (Δ : Nat)
+    (absorb :
+      (closed_laxSim strict_σ Mstride stride_le c obs channel simX simC).α Δ +
+      (closed_laxSim strict_σ Mstride stride_le c obs channel simX simC).ε ≤ Δ)
+    (margin : ∀ (q : QX × QC) (u : (Ext → Nat) × S), guardQ q →
+      (OpenComposition.SlackDist.max MX MC).d (πX u.1, πC u.2) q ≤
+        (closed_laxSim strict_σ Mstride stride_le c obs channel simX simC).β Δ +
+        (closed_laxSim strict_σ Mstride stride_le c obs channel simX simC).η →
+      P u)
+    {x₀ : Ext → Nat} (epX₀ : simX.EpochX (σ 0) x₀) (epC₀ : simC.Epoch (σ 0) init)
+    (initQ : KQ (πX x₀, πC init)) :
+    Viability.Kernel (OpenComposition.closedProcess C c obs channel G envDraw jointAdm)
+      (fun u => P u ∧ c.K u.2) (x₀, init) := by
+  let sim := closed_laxSim strict_σ Mstride stride_le c obs channel simX simC
+  have hP : Viability.Kernel (OpenComposition.closedProcess C c obs channel G envDraw jointAdm)
+      P (x₀, init) :=
+    lax_kernel_of_certificate sim certQ Δ absorb margin ⟨epX₀, epC₀, c.init_in⟩ initQ
+  intro u ⟨w, tr⟩
+  exact ⟨hP u ⟨w, tr⟩, (laxSim_trace_epoch sim ⟨epX₀, epC₀, c.init_in⟩ tr).2.2⟩
+
+/-- **Closing law for one open component** (`closed_lax_kernel`): from a macro certificate
+`certQ` of `closedMacroProcess RX RC drawQ`, absorption `α Δ + ε ≤ Δ` of `closed_laxSim`, a
+substrate margin `margin` at radius `β Δ + η`, initial epochs and `initQ`, the closed system
+`closedProcess C c ..` started at `(x₀, init)` has `Viability.Kernel` of `closedGuard C c x_crit`.
+Proved as `closed_lax_kernel_with` at the substrate floor, with the contract's caps read off
+`c.K` by `c.cert.within`. -/
+theorem closed_lax_kernel
+    {Ext Env QX BX S Obs Dist Int QC BC : Type}
+    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
+    {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat}
+    (strict_σ : Strict σ) (Mstride : Nat) (stride_le : ∀ k, σ (k + 1) - σ k ≤ Mstride)
+    {MX : SlackDist QX}
+    {C : OpenComposition.OpenComponent S Obs Dist Int Ext} {init : S}
+    (c : OpenComposition.InterfaceContract C init) (obs : (Ext → Nat) → Obs)
+    {RC : Process QC (QX × BC)} {πC : S → QC} {drawQ : QC → Ext → Nat} {MC : SlackDist QC}
+    (channel : Bool → Nat → Env → Bool)
+    (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX)
+    (simC : OpenSubLaxSim C c.tol obs RC πC drawQ σ MC MX πX simX.EpochX simX.EpochQX)
+    {guardQ KQ : QX × QC → Prop}
+    (certQ : Viability.Certificate (closedMacroProcess RX RC drawQ) guardQ KQ)
+    (x_crit : Ext → Nat) (Δ : Nat)
+    (absorb :
+      (closed_laxSim strict_σ Mstride stride_le c obs channel simX simC).α Δ +
+      (closed_laxSim strict_σ Mstride stride_le c obs channel simX simC).ε ≤ Δ)
+    (margin : ∀ (q : QX × QC) (u : (Ext → Nat) × S), guardQ q →
+      (OpenComposition.SlackDist.max MX MC).d (πX u.1, πC u.2) q ≤
+        (closed_laxSim strict_σ Mstride stride_le c obs channel simX simC).β Δ +
+        (closed_laxSim strict_σ Mstride stride_le c obs channel simX simC).η →
+      ∀ k, x_crit k ≤ u.1 k)
+    {x₀ : Ext → Nat} (epX₀ : simX.EpochX (σ 0) x₀) (epC₀ : simC.Epoch (σ 0) init)
+    (initQ : KQ (πX x₀, πC init)) :
+    Viability.Kernel (OpenComposition.closedProcess C c obs channel G envDraw jointAdm)
+      (OpenComposition.closedGuard C c x_crit) (x₀, init) :=
+  fun u hu =>
+    let h := closed_lax_kernel_with strict_σ Mstride stride_le c obs channel simX simC certQ
+      (fun u => ∀ k, x_crit k ≤ u.1 k) Δ absorb margin epX₀ epC₀ initQ u hu
+    ⟨h.1, c.cert.within u.2 h.2⟩
+
+/-- Single micro-step excursion amplification across substrate and both components: the
+one-component amplification `closeOneStepGain` of `simA.compose simB`. -/
 def jointOneStepGain
     {Ext Env QX BX SA ObsA DistA IntA QA BA SB ObsB DistB IntB QB BB : Type}
     {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
@@ -2361,41 +2905,9 @@ def jointOneStepGain
     (simA : OpenSubLaxSim A tolA obsA RA πA drawQA σ MA MX πX simX.EpochX simX.EpochQX)
     (simB : OpenSubLaxSim B tolB obsB RB πB drawQB σ MB MX πX simX.EpochX simX.EpochQX)
     (r : Nat) : Nat :=
-  CoreHelpers.natMax
-    (simX.β r (simA.drawMod r + simB.drawMod r) + simX.η)
-    (CoreHelpers.natMax (simA.β r r + simA.η) (simB.β r r + simB.η))
+  closeOneStepGain simX (simA.compose simB) r
 
-theorem jointOneStepGain_mono
-    {Ext Env QX BX SA ObsA DistA IntA QA BA SB ObsB DistB IntB QB BB : Type}
-    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
-    {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat}
-    {MX : SlackDist QX}
-    {A : OpenComposition.OpenComponent SA ObsA DistA IntA Ext} {tolA : ObsA × Bool → DistA → Prop}
-    {obsA : (Ext → Nat) → ObsA} {RA : Process QA (QX × BA)} {πA : SA → QA}
-    {drawQA : QA → Ext → Nat} {MA : SlackDist QA}
-    {B : OpenComposition.OpenComponent SB ObsB DistB IntB Ext} {tolB : ObsB × Bool → DistB → Prop}
-    {obsB : (Ext → Nat) → ObsB} {RB : Process QB (QX × BB)} {πB : SB → QB}
-    {drawQB : QB → Ext → Nat} {MB : SlackDist QB}
-    (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX)
-    (simA : OpenSubLaxSim A tolA obsA RA πA drawQA σ MA MX πX simX.EpochX simX.EpochQX)
-    (simB : OpenSubLaxSim B tolB obsB RB πB drawQB σ MB MX πX simX.EpochX simX.EpochQX)
-    {r₁ r₂ : Nat} (le : r₁ ≤ r₂) :
-    jointOneStepGain simX simA simB r₁ ≤ jointOneStepGain simX simA simB r₂ :=
-  CoreHelpers.natMax_le
-    (Nat.le_trans
-      (Nat.add_le_add_right
-        (simX.β_mono le (Nat.add_le_add (simA.drawMod_mono le) (simB.drawMod_mono le)))
-        simX.η)
-      (CoreHelpers.le_natMax_left _ _))
-    (Nat.le_trans
-      (CoreHelpers.natMax_le
-        (Nat.le_trans (Nat.add_le_add_right (simA.β_mono le le) simA.η)
-          (CoreHelpers.le_natMax_left _ _))
-        (Nat.le_trans (Nat.add_le_add_right (simB.β_mono le le) simB.η)
-          (CoreHelpers.le_natMax_right _ _)))
-      (CoreHelpers.le_natMax_right _ _))
-
-theorem le_jointOneStepGain
+example
     {Ext Env QX BX SA ObsA DistA IntA QA BA SB ObsB DistB IntB QB BB : Type}
     {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
     {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat}
@@ -2410,347 +2922,19 @@ theorem le_jointOneStepGain
     (simA : OpenSubLaxSim A tolA obsA RA πA drawQA σ MA MX πX simX.EpochX simX.EpochQX)
     (simB : OpenSubLaxSim B tolB obsB RB πB drawQB σ MB MX πX simX.EpochX simX.EpochQX)
     (r : Nat) :
-    r ≤ jointOneStepGain simX simA simB r :=
-  Nat.le_trans (simX.β_ge_left r (simA.drawMod r + simB.drawMod r))
-    (Nat.le_trans (Nat.le_add_right _ simX.η) (CoreHelpers.le_natMax_left _ _))
+    jointOneStepGain simX simA simB r =
+      CoreHelpers.natMax (simX.β r (simA.drawMod r + simB.drawMod r) + simX.η)
+        (CoreHelpers.natMax (simA.β r r + simA.η) (simB.β r r + simB.η)) := rfl
 
-/-- Iterated micro-step excursion bound over `n` micro-steps inside a block (`Viability.iterMap`). -/
-def iterStepGain
-    {Ext Env QX BX SA ObsA DistA IntA QA BA SB ObsB DistB IntB QB BB : Type}
-    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
-    {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat}
-    {MX : SlackDist QX}
-    {A : OpenComposition.OpenComponent SA ObsA DistA IntA Ext} {tolA : ObsA × Bool → DistA → Prop}
-    {obsA : (Ext → Nat) → ObsA} {RA : Process QA (QX × BA)} {πA : SA → QA}
-    {drawQA : QA → Ext → Nat} {MA : SlackDist QA}
-    {B : OpenComposition.OpenComponent SB ObsB DistB IntB Ext} {tolB : ObsB × Bool → DistB → Prop}
-    {obsB : (Ext → Nat) → ObsB} {RB : Process QB (QX × BB)} {πB : SB → QB}
-    {drawQB : QB → Ext → Nat} {MB : SlackDist QB}
-    (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX)
-    (simA : OpenSubLaxSim A tolA obsA RA πA drawQA σ MA MX πX simX.EpochX simX.EpochQX)
-    (simB : OpenSubLaxSim B tolB obsB RB πB drawQB σ MB MX πX simX.EpochX simX.EpochQX)
-    (r : Nat) : Nat → Nat
-  | 0 => r
-  | n + 1 => iterStepGain simX simA simB (jointOneStepGain simX simA simB r) n
+example {Ext QX QA QB BX BA BB : Type}
+    (RX : Process QX ((Ext → Nat) × BX)) (RA : Process QA (QX × BA)) (RB : Process QB (QX × BB))
+    (drawQA : QA → Ext → Nat) (drawQB : QB → Ext → Nat) :
+    coupledMacroProcess RX RA RB drawQA drawQB =
+      closedMacroProcess RX (pairPortProcess RA RB) (fun q k => drawQA q.1 k + drawQB q.2 k) :=
+  rfl
 
-theorem iterStepGain_eq_iterMap
-    {Ext Env QX BX SA ObsA DistA IntA QA BA SB ObsB DistB IntB QB BB : Type}
-    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
-    {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat}
-    {MX : SlackDist QX}
-    {A : OpenComposition.OpenComponent SA ObsA DistA IntA Ext} {tolA : ObsA × Bool → DistA → Prop}
-    {obsA : (Ext → Nat) → ObsA} {RA : Process QA (QX × BA)} {πA : SA → QA}
-    {drawQA : QA → Ext → Nat} {MA : SlackDist QA}
-    {B : OpenComposition.OpenComponent SB ObsB DistB IntB Ext} {tolB : ObsB × Bool → DistB → Prop}
-    {obsB : (Ext → Nat) → ObsB} {RB : Process QB (QX × BB)} {πB : SB → QB}
-    {drawQB : QB → Ext → Nat} {MB : SlackDist QB}
-    (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX)
-    (simA : OpenSubLaxSim A tolA obsA RA πA drawQA σ MA MX πX simX.EpochX simX.EpochQX)
-    (simB : OpenSubLaxSim B tolB obsB RB πB drawQB σ MB MX πX simX.EpochX simX.EpochQX)
-    (r : Nat) : ∀ n : Nat,
-      iterStepGain simX simA simB r n =
-        Viability.iterMap (jointOneStepGain simX simA simB) n r
-  | 0 => rfl
-  | n + 1 => iterStepGain_eq_iterMap simX simA simB (jointOneStepGain simX simA simB r) n
-
-theorem iterStepGain_mono_r
-    {Ext Env QX BX SA ObsA DistA IntA QA BA SB ObsB DistB IntB QB BB : Type}
-    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
-    {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat}
-    {MX : SlackDist QX}
-    {A : OpenComposition.OpenComponent SA ObsA DistA IntA Ext} {tolA : ObsA × Bool → DistA → Prop}
-    {obsA : (Ext → Nat) → ObsA} {RA : Process QA (QX × BA)} {πA : SA → QA}
-    {drawQA : QA → Ext → Nat} {MA : SlackDist QA}
-    {B : OpenComposition.OpenComponent SB ObsB DistB IntB Ext} {tolB : ObsB × Bool → DistB → Prop}
-    {obsB : (Ext → Nat) → ObsB} {RB : Process QB (QX × BB)} {πB : SB → QB}
-    {drawQB : QB → Ext → Nat} {MB : SlackDist QB}
-    (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX)
-    (simA : OpenSubLaxSim A tolA obsA RA πA drawQA σ MA MX πX simX.EpochX simX.EpochQX)
-    (simB : OpenSubLaxSim B tolB obsB RB πB drawQB σ MB MX πX simX.EpochX simX.EpochQX)
-    {r₁ r₂ : Nat} (le : r₁ ≤ r₂) (n : Nat) :
-    iterStepGain simX simA simB r₁ n ≤ iterStepGain simX simA simB r₂ n := by
-  rw [iterStepGain_eq_iterMap, iterStepGain_eq_iterMap]
-  exact Viability.natOrderedScale.iterMap_mono (fun h => jointOneStepGain_mono simX simA simB h) n le
-
-theorem iterStepGain_mono_n
-    {Ext Env QX BX SA ObsA DistA IntA QA BA SB ObsB DistB IntB QB BB : Type}
-    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
-    {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat}
-    {MX : SlackDist QX}
-    {A : OpenComposition.OpenComponent SA ObsA DistA IntA Ext} {tolA : ObsA × Bool → DistA → Prop}
-    {obsA : (Ext → Nat) → ObsA} {RA : Process QA (QX × BA)} {πA : SA → QA}
-    {drawQA : QA → Ext → Nat} {MA : SlackDist QA}
-    {B : OpenComposition.OpenComponent SB ObsB DistB IntB Ext} {tolB : ObsB × Bool → DistB → Prop}
-    {obsB : (Ext → Nat) → ObsB} {RB : Process QB (QX × BB)} {πB : SB → QB}
-    {drawQB : QB → Ext → Nat} {MB : SlackDist QB}
-    (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX)
-    (simA : OpenSubLaxSim A tolA obsA RA πA drawQA σ MA MX πX simX.EpochX simX.EpochQX)
-    (simB : OpenSubLaxSim B tolB obsB RB πB drawQB σ MB MX πX simX.EpochX simX.EpochQX) :
-    ∀ {n₁ n₂ r}, n₁ ≤ n₂ →
-      iterStepGain simX simA simB r n₁ ≤ iterStepGain simX simA simB r n₂ := by
-  have hzero : ∀ (m r : Nat), r ≤ iterStepGain simX simA simB r m := by
-    intro m
-    induction m with
-    | zero => intro r; exact Nat.le_refl r
-    | succ m ih =>
-      intro r
-      exact Nat.le_trans (le_jointOneStepGain simX simA simB r)
-        (ih (jointOneStepGain simX simA simB r))
-  intro n₁ n₂ r le
-  induction n₁ generalizing n₂ r with
-  | zero => exact hzero n₂ r
-  | succ n₁ ih =>
-    cases n₂ with
-    | zero => exact absurd le (Nat.not_succ_le_zero n₁)
-    | succ n₂ =>
-      exact ih (Nat.le_of_succ_le_succ le)
-
-theorem le_iterStepGain
-    {Ext Env QX BX SA ObsA DistA IntA QA BA SB ObsB DistB IntB QB BB : Type}
-    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
-    {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat}
-    {MX : SlackDist QX}
-    {A : OpenComposition.OpenComponent SA ObsA DistA IntA Ext} {tolA : ObsA × Bool → DistA → Prop}
-    {obsA : (Ext → Nat) → ObsA} {RA : Process QA (QX × BA)} {πA : SA → QA}
-    {drawQA : QA → Ext → Nat} {MA : SlackDist QA}
-    {B : OpenComposition.OpenComponent SB ObsB DistB IntB Ext} {tolB : ObsB × Bool → DistB → Prop}
-    {obsB : (Ext → Nat) → ObsB} {RB : Process QB (QX × BB)} {πB : SB → QB}
-    {drawQB : QB → Ext → Nat} {MB : SlackDist QB}
-    (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX)
-    (simA : OpenSubLaxSim A tolA obsA RA πA drawQA σ MA MX πX simX.EpochX simX.EpochQX)
-    (simB : OpenSubLaxSim B tolB obsB RB πB drawQB σ MB MX πX simX.EpochX simX.EpochQX)
-    (r n : Nat) :
-    r ≤ iterStepGain simX simA simB r n :=
-  iterStepGain_mono_n simX simA simB (Nat.zero_le n)
-
-/-- Project a closed composed trace onto `SubstratePortProcess`, `OpenPortProcess A`, and
-`OpenPortProcess B` by structural `Trace` induction. -/
-theorem closedTrace_proj
-    {SA ObsA DistA IntA SB ObsB DistB IntB Ext Env : Type}
-    {A : OpenComposition.OpenComponent SA ObsA DistA IntA Ext}
-    {B : OpenComposition.OpenComponent SB ObsB DistB IntB Ext}
-    {initA : SA} {initB : SB}
-    (cA : OpenComposition.InterfaceContract A initA)
-    (cB : OpenComposition.InterfaceContract B initB)
-    (obsA : (Ext → Nat) → ObsA)
-    (obsB : (Ext → Nat) → ObsB)
-    (channel : Bool → Nat → Env → Bool)
-    (G : Ext → (Ext → Nat) → Nat)
-    (envDraw : Env → Ext → Nat)
-    (jointAdm : Env → Prop) :
-    ∀ {st st' : (Ext → Nat) × (SA × SB)} {w : List (Env × (DistA × DistB))},
-      Trace (OpenComposition.closedProcess (OpenComposition.OpenComponent.compose A B)
-        (OpenComposition.composeContract cA cB)
-        (fun x => (obsA x, obsB x)) channel G envDraw jointAdm) st w st' →
-      ∃ wX wA wB,
-        wX.length = w.length ∧ wA.length = w.length ∧ wB.length = w.length ∧
-        Trace (SubstratePortProcess G envDraw jointAdm) st.1 wX st'.1 ∧
-        Trace (OpenPortProcess A cA.tol obsA) st.2.1 wA st'.2.1 ∧
-        Trace (OpenPortProcess B cB.tol obsB) st.2.2 wB st'.2.2 := by
-  intro st st' w tr
-  induction tr with
-  | nil st =>
-    exact ⟨[], [], [], rfl, rfl, rfl, .nil st.1, .nil st.2.1, .nil st.2.2⟩
-  | @cons st₁ st₂ _ m wTail hstep htr ih =>
-    obtain ⟨wX, wA, wB, lX, lA, lB, trX, trA, trB⟩ := ih
-    obtain ⟨⟨hEnv, hTol⟩, hEq⟩ := hstep
-    let al := channel
-      (A.emitAlarm st₁.2.1 (obsA st₁.1) || B.emitAlarm st₁.2.2 (obsB st₁.1))
-      (A.silenceLoad st₁.2.1 + B.silenceLoad st₁.2.2) m.1
-    let aX : (Ext → Nat) × Env := (fun k => A.drawExt st₁.2.1 k + B.drawExt st₁.2.2 k, m.1)
-    let aA : (Ext → Nat) × Bool × DistA := (st₁.1, al, m.2.1)
-    let aB : (Ext → Nat) × Bool × DistB := (st₁.1, al, m.2.2)
-    have hsX : (SubstratePortProcess G envDraw jointAdm).step st₁.1 aX st₂.1 :=
-      ⟨hEnv, congrArg Prod.fst hEq⟩
-    have hsA : (OpenPortProcess A cA.tol obsA).step st₁.2.1 aA st₂.2.1 :=
-      ⟨(hTol ((obsA st₁.1, obsB st₁.1), al)).1, congrArg (fun p => p.2.1) hEq⟩
-    have hsB : (OpenPortProcess B cB.tol obsB).step st₁.2.2 aB st₂.2.2 :=
-      ⟨(hTol ((obsA st₁.1, obsB st₁.1), al)).2, congrArg (fun p => p.2.2) hEq⟩
-    exact ⟨aX :: wX, aA :: wA, aB :: wB,
-      congrArg Nat.succ lX, congrArg Nat.succ lA, congrArg Nat.succ lB,
-      .cons hsX trX, .cons hsA trA, .cons hsB trB⟩
-
-/-- Excursion and action-perturbation bound along any closed composed trace by structural
-`Trace` induction and `ListTests.mem_cons_iff` (never `List.mem_append` or `decide` on `Mem`). -/
-theorem coupled_excursion_bound
-    {Ext Env QX BX SA ObsA DistA IntA QA BA SB ObsB DistB IntB QB BB : Type}
-    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
-    {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat}
-    {MX : SlackDist QX}
-    {A : OpenComposition.OpenComponent SA ObsA DistA IntA Ext} {initA : SA}
-    (cA : OpenComposition.InterfaceContract A initA) {obsA : (Ext → Nat) → ObsA}
-    {RA : Process QA (QX × BA)} {πA : SA → QA} {drawQA : QA → Ext → Nat} {MA : SlackDist QA}
-    {B : OpenComposition.OpenComponent SB ObsB DistB IntB Ext} {initB : SB}
-    (cB : OpenComposition.InterfaceContract B initB) {obsB : (Ext → Nat) → ObsB}
-    {RB : Process QB (QX × BB)} {πB : SB → QB} {drawQB : QB → Ext → Nat} {MB : SlackDist QB}
-    (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX)
-    (simA : OpenSubLaxSim A cA.tol obsA RA πA drawQA σ MA MX πX simX.EpochX simX.EpochQX)
-    (simB : OpenSubLaxSim B cB.tol obsB RB πB drawQB σ MB MX πX simX.EpochX simX.EpochQX)
-    (channel : Bool → Nat → Env → Bool)
-    {k t : Nat} {q : QX × (QA × QB)}
-    (epQX : simX.EpochQX k q.1) (epQA : simA.EpochQ k q.2.1) (epQB : simB.EpochQ k q.2.2) :
-    ∀ {st st' : (Ext → Nat) × (SA × SB)} {w : List (Env × (DistA × DistB))} {r : Nat},
-      simX.EpochX t st.1 → simA.Epoch t st.2.1 → simB.Epoch t st.2.2 →
-      cA.K st.2.1 → cB.K st.2.2 →
-      (OpenComposition.SlackDist.max MX (OpenComposition.SlackDist.max MA MB)).d
-        (πX st.1, (πA st.2.1, πB st.2.2)) q ≤ r →
-      Trace (OpenComposition.closedProcess (OpenComposition.OpenComponent.compose A B)
-        (OpenComposition.composeContract cA cB)
-        (fun x => (obsA x, obsB x)) channel G envDraw jointAdm) st w st' →
-      ∃ wX wA wB,
-        wX.length = w.length ∧ wA.length = w.length ∧ wB.length = w.length ∧
-        Trace (SubstratePortProcess G envDraw jointAdm) st.1 wX st'.1 ∧
-        Trace (OpenPortProcess A cA.tol obsA) st.2.1 wA st'.2.1 ∧
-        Trace (OpenPortProcess B cB.tol obsB) st.2.2 wB st'.2.2 ∧
-        let rMax := iterStepGain simX simA simB r w.length
-        let rPrev := match w.length with
-          | 0 => r
-          | l + 1 => iterStepGain simX simA simB r l
-        (OpenComposition.SlackDist.max MX (OpenComposition.SlackDist.max MA MB)).d
-          (πX st'.1, (πA st'.2.1, πB st'.2.2)) q ≤ rMax ∧
-        (∀ a, a ∈ wX → ∀ j,
-          distNat (a.1 j) (drawQA q.2.1 j + drawQB q.2.2 j) ≤
-            simA.drawMod rPrev + simB.drawMod rPrev) ∧
-        (∀ a, a ∈ wA → (∃ t', simX.EpochX t' a.1) ∧ MX.d (πX a.1) q.1 ≤ rPrev) ∧
-        (∀ a, a ∈ wB → (∃ t', simX.EpochX t' a.1) ∧ MX.d (πX a.1) q.1 ≤ rPrev) := by
-  intro st st' w r epX epA epB epKA epKB d_le tr
-  induction tr generalizing t r with
-  | nil st =>
-    refine ⟨[], [], [], rfl, rfl, rfl, .nil st.1, .nil st.2.1, .nil st.2.2,
-      d_le, ?_, ?_, ?_⟩
-    · intro a ha; exact False.elim (ListTests.not_mem_nil ha)
-    · intro a ha; exact False.elim (ListTests.not_mem_nil ha)
-    · intro a ha; exact False.elim (ListTests.not_mem_nil ha)
-  | @cons st₁ st₂ _ m wTail hstep htr ih =>
-    obtain ⟨⟨hEnv, hTol⟩, hEq⟩ := hstep
-    let al := channel
-      (A.emitAlarm st₁.2.1 (obsA st₁.1) || B.emitAlarm st₁.2.2 (obsB st₁.1))
-      (A.silenceLoad st₁.2.1 + B.silenceLoad st₁.2.2) m.1
-    let aX : (Ext → Nat) × Env := (fun j => A.drawExt st₁.2.1 j + B.drawExt st₁.2.2 j, m.1)
-    let aA : (Ext → Nat) × Bool × DistA := (st₁.1, al, m.2.1)
-    let aB : (Ext → Nat) × Bool × DistB := (st₁.1, al, m.2.2)
-    have hsX : (SubstratePortProcess G envDraw jointAdm).step st₁.1 aX st₂.1 :=
-      ⟨hEnv, congrArg Prod.fst hEq⟩
-    have hsA : (OpenPortProcess A cA.tol obsA).step st₁.2.1 aA st₂.2.1 :=
-      ⟨(hTol ((obsA st₁.1, obsB st₁.1), al)).1, congrArg (fun p => p.2.1) hEq⟩
-    have hsB : (OpenPortProcess B cB.tol obsB).step st₁.2.2 aB st₂.2.2 :=
-      ⟨(hTol ((obsA st₁.1, obsB st₁.1), al)).2, congrArg (fun p => p.2.2) hEq⟩
-    have dX : MX.d (πX st₁.1) q.1 ≤ r :=
-      Nat.le_trans (CoreHelpers.le_natMax_left _ _) d_le
-    have dA : MA.d (πA st₁.2.1) q.2.1 ≤ r :=
-      Nat.le_trans (CoreHelpers.le_natMax_left _ _)
-        (Nat.le_trans (CoreHelpers.le_natMax_right _ _) d_le)
-    have dB : MB.d (πB st₁.2.2) q.2.2 ≤ r :=
-      Nat.le_trans (CoreHelpers.le_natMax_right _ _)
-        (Nat.le_trans (CoreHelpers.le_natMax_right _ _) d_le)
-    have haX : ∀ j, distNat (aX.1 j) (drawQA q.2.1 j + drawQB q.2.2 j) ≤
-        simA.drawMod r + simB.drawMod r := fun j =>
-      Nat.le_trans (distNat_add_le _ _ _ _)
-        (Nat.add_le_add (simA.draw_lip t st₁.2.1 q.2.1 r j epA dA)
-                        (simB.draw_lip t st₁.2.2 q.2.2 r j epB dB))
-    have dX₁ : MX.d (πX st₂.1) q.1 ≤ simX.β r (simA.drawMod r + simB.drawMod r) + simX.η :=
-      simX.step_excursion k st₁.1 q.1 (fun j => drawQA q.2.1 j + drawQB q.2.2 j)
-        r (simA.drawMod r + simB.drawMod r) t aX.1 m.1 st₂.1 epX epQX dX haX hsX
-    have dA₁ : MA.d (πA st₂.2.1) q.2.1 ≤ simA.β r r + simA.η :=
-      simA.step_excursion k st₁.2.1 q.2.1 q.1 r r t st₁.1 al m.2.1 st₂.2.1
-        epA epX epQA epQX dA dX hsA
-    have dB₁ : MB.d (πB st₂.2.2) q.2.2 ≤ simB.β r r + simB.η :=
-      simB.step_excursion k st₁.2.2 q.2.2 q.1 r r t st₁.1 al m.2.2 st₂.2.2
-        epB epX epQB epQX dB dX hsB
-    have d₁ : (OpenComposition.SlackDist.max MX (OpenComposition.SlackDist.max MA MB)).d
-        (πX st₂.1, (πA st₂.2.1, πB st₂.2.2)) q ≤ jointOneStepGain simX simA simB r :=
-      CoreHelpers.natMax_le
-        (Nat.le_trans dX₁ (CoreHelpers.le_natMax_left _ _))
-        (Nat.le_trans
-          (CoreHelpers.natMax_le
-            (Nat.le_trans dA₁ (CoreHelpers.le_natMax_left _ _))
-            (Nat.le_trans dB₁ (CoreHelpers.le_natMax_right _ _)))
-          (CoreHelpers.le_natMax_right _ _))
-    have epX₁ := simX.epoch_step t st₁.1 aX st₂.1 epX hsX
-    have epA₁ := simA.epoch_step t st₁.2.1 aA st₂.2.1 epA epX hsA
-    have epB₁ := simB.epoch_step t st₁.2.2 aB st₂.2.2 epB epX hsB
-    have epKA₁ : cA.K st₂.2.1 :=
-      cA.cert.closed st₁.2.1 ((obsA st₁.1, al), m.2.1) st₂.2.1
-        ⟨(hTol ((obsA st₁.1, obsB st₁.1), al)).1, congrArg (fun p => p.2.1) hEq⟩ epKA
-    have epKB₁ : cB.K st₂.2.2 :=
-      cB.cert.closed st₁.2.2 ((obsB st₁.1, al), m.2.2) st₂.2.2
-        ⟨(hTol ((obsA st₁.1, obsB st₁.1), al)).2, congrArg (fun p => p.2.2) hEq⟩ epKB
-    obtain ⟨wX, wA, wB, lX, lA, lB, trX, trA, trB, dEnd, hwX, hwA, hwB⟩ :=
-      ih (t := t + 1) (r := jointOneStepGain simX simA simB r)
-        epX₁ epA₁ epB₁ epKA₁ epKB₁ d₁
-    refine ⟨aX :: wX, aA :: wA, aB :: wB,
-      congrArg Nat.succ lX, congrArg Nat.succ lA, congrArg Nat.succ lB,
-      .cons hsX trX, .cons hsA trA, .cons hsB trB, dEnd, ?_, ?_, ?_⟩
-    · intro a ha j
-      cases ListTests.mem_cons_iff.mp ha with
-      | inl hHead =>
-        rw [hHead]
-        have r_le : r ≤ iterStepGain simX simA simB r wTail.length :=
-          le_iterStepGain simX simA simB r wTail.length
-        exact Nat.le_trans (haX j)
-          (Nat.add_le_add (simA.drawMod_mono r_le) (simB.drawMod_mono r_le))
-      | inr hTail =>
-        cases hlen : wTail.length with
-        | zero =>
-          have hlenX : wX.length = 0 := lX.trans hlen
-          cases wX with
-          | nil => exact False.elim (ListTests.not_mem_nil hTail)
-          | cons _ _ => exact absurd hlenX (Naturals.succ_ne_zero _)
-        | succ l =>
-          have h := hwX a hTail j
-          rw [hlen] at h
-          change distNat (a.1 j) (drawQA q.2.1 j + drawQB q.2.2 j) ≤
-            simA.drawMod (iterStepGain simX simA simB (jointOneStepGain simX simA simB r) l) +
-            simB.drawMod (iterStepGain simX simA simB (jointOneStepGain simX simA simB r) l) at h
-          change distNat (a.1 j) (drawQA q.2.1 j + drawQB q.2.2 j) ≤
-            simA.drawMod (iterStepGain simX simA simB r wTail.length) +
-            simB.drawMod (iterStepGain simX simA simB r wTail.length)
-          rw [hlen]
-          exact h
-    · intro a ha
-      cases ListTests.mem_cons_iff.mp ha with
-      | inl hHead =>
-        rw [hHead]
-        exact ⟨⟨t, epX⟩, Nat.le_trans dX (le_iterStepGain simX simA simB r wTail.length)⟩
-      | inr hTail =>
-        cases hlen : wTail.length with
-        | zero =>
-          have hlenA : wA.length = 0 := lA.trans hlen
-          cases wA with
-          | nil => exact False.elim (ListTests.not_mem_nil hTail)
-          | cons _ _ => exact absurd hlenA (Naturals.succ_ne_zero _)
-        | succ l =>
-          have h := hwA a hTail
-          rw [hlen] at h
-          change (∃ t', simX.EpochX t' a.1) ∧ MX.d (πX a.1) q.1 ≤
-            iterStepGain simX simA simB (jointOneStepGain simX simA simB r) l at h
-          change (∃ t', simX.EpochX t' a.1) ∧ MX.d (πX a.1) q.1 ≤
-            iterStepGain simX simA simB r wTail.length
-          rw [hlen]
-          exact h
-    · intro a ha
-      cases ListTests.mem_cons_iff.mp ha with
-      | inl hHead =>
-        rw [hHead]
-        exact ⟨⟨t, epX⟩, Nat.le_trans dX (le_iterStepGain simX simA simB r wTail.length)⟩
-      | inr hTail =>
-        cases hlen : wTail.length with
-        | zero =>
-          have hlenB : wB.length = 0 := lB.trans hlen
-          cases wB with
-          | nil => exact False.elim (ListTests.not_mem_nil hTail)
-          | cons _ _ => exact absurd hlenB (Naturals.succ_ne_zero _)
-        | succ l =>
-          have h := hwB a hTail
-          rw [hlen] at h
-          change (∃ t', simX.EpochX t' a.1) ∧ MX.d (πX a.1) q.1 ≤
-            iterStepGain simX simA simB (jointOneStepGain simX simA simB r) l at h
-          change (∃ t', simX.EpochX t' a.1) ∧ MX.d (πX a.1) q.1 ≤
-            iterStepGain simX simA simB r wTail.length
-          rw [hlen]
-          exact h
-
-/-- Combined one-block gain of `coupled_closed_laxSim` over block stride bound `Mstride`. -/
+/-- Combined one-block gain of `coupled_closed_laxSim` over block stride bound `Mstride`: the
+one-component block gain `closeBlockGain` of `simA.compose simB`. -/
 def coupledBlockGain
     {Ext Env QX BX SA ObsA DistA IntA QA BA SB ObsB DistB IntB QB BB : Type}
     {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
@@ -2766,13 +2950,11 @@ def coupledBlockGain
     (simA : OpenSubLaxSim A tolA obsA RA πA drawQA σ MA MX πX simX.EpochX simX.EpochQX)
     (simB : OpenSubLaxSim B tolB obsB RB πB drawQB σ MB MX πX simX.EpochX simX.EpochQX)
     (Mstride r : Nat) : Nat :=
-  let rExc := iterStepGain simX simA simB r (Mstride - 1)
-  CoreHelpers.natMax
-    (simX.gain r (simA.drawMod rExc + simB.drawMod rExc))
-    (CoreHelpers.natMax (simA.gain r rExc) (simB.gain r rExc))
+  closeBlockGain simX (simA.compose simB) Mstride r
 
 /-- Compositional coupled-substrate `LaxSim` closing `A ⊕ B` onto `G` against
-`coupledMacroProcess RX RA RB`, including `cA.K st.2.1 ∧ cB.K st.2.2` inside `Epoch`. -/
+`coupledMacroProcess RX RA RB`: the closing law `closed_laxSim` applied to the product contract
+and to `simA.compose simB`; `Epoch` carries `cA.K st.2.1 ∧ cB.K st.2.2`. -/
 def coupled_closed_laxSim
     {Ext Env QX BX SA ObsA DistA IntA QA BA SB ObsB DistB IntB QB BB : Type}
     {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
@@ -2796,142 +2978,41 @@ def coupled_closed_laxSim
       (coupledMacroProcess RX RA RB drawQA drawQB)
       (fun st => (πX st.1, (πA st.2.1, πB st.2.2)))
       σ
-      (OpenComposition.SlackDist.max MX (OpenComposition.SlackDist.max MA MB)) where
-  strict := strict_σ
-  Epoch t st :=
-    simX.EpochX t st.1 ∧ simA.Epoch t st.2.1 ∧ simB.Epoch t st.2.2 ∧ cA.K st.2.1 ∧ cB.K st.2.2
-  EpochQ k q := simX.EpochQX k q.1 ∧ simA.EpochQ k q.2.1 ∧ simB.EpochQ k q.2.2
-  epoch_step t st m st' ep hstep := by
-    obtain ⟨epX, epA, epB, epKA, epKB⟩ := ep
-    obtain ⟨⟨hEnv, hTol⟩, hEq⟩ := hstep
-    let al := channel
-      (A.emitAlarm st.2.1 (obsA st.1) || B.emitAlarm st.2.2 (obsB st.1))
-      (A.silenceLoad st.2.1 + B.silenceLoad st.2.2) m.1
-    let aX : (Ext → Nat) × Env := (fun k => A.drawExt st.2.1 k + B.drawExt st.2.2 k, m.1)
-    let aA : (Ext → Nat) × Bool × DistA := (st.1, al, m.2.1)
-    let aB : (Ext → Nat) × Bool × DistB := (st.1, al, m.2.2)
-    have hsX : (SubstratePortProcess G envDraw jointAdm).step st.1 aX st'.1 :=
-      ⟨hEnv, congrArg Prod.fst hEq⟩
-    have hsA : (OpenPortProcess A cA.tol obsA).step st.2.1 aA st'.2.1 :=
-      ⟨(hTol ((obsA st.1, obsB st.1), al)).1, congrArg (fun p => p.2.1) hEq⟩
-    have hsB : (OpenPortProcess B cB.tol obsB).step st.2.2 aB st'.2.2 :=
-      ⟨(hTol ((obsA st.1, obsB st.1), al)).2, congrArg (fun p => p.2.2) hEq⟩
-    exact ⟨simX.epoch_step t st.1 aX st'.1 epX hsX,
-      simA.epoch_step t st.2.1 aA st'.2.1 epA epX hsA,
-      simB.epoch_step t st.2.2 aB st'.2.2 epB epX hsB,
-      cA.cert.closed st.2.1 ((obsA st.1, al), m.2.1) st'.2.1
-        ⟨(hTol ((obsA st.1, obsB st.1), al)).1, congrArg (fun p => p.2.1) hEq⟩ epKA,
-      cB.cert.closed st.2.2 ((obsB st.1, al), m.2.2) st'.2.2
-        ⟨(hTol ((obsA st.1, obsB st.1), al)).2, congrArg (fun p => p.2.2) hEq⟩ epKB⟩
-  epoch_proj k st ep :=
-    ⟨simX.epoch_proj k st.1 ep.1, simA.epoch_proj k st.2.1 ep.2.1, simB.epoch_proj k st.2.2 ep.2.2.1⟩
-  α := coupledBlockGain simX simA simB Mstride
-  β r := iterStepGain simX simA simB r (Mstride - 1)
-  α_mono {r₁ r₂} le := by
-    have rExc_le : iterStepGain simX simA simB r₁ (Mstride - 1) ≤
-        iterStepGain simX simA simB r₂ (Mstride - 1) :=
-      iterStepGain_mono_r simX simA simB le (Mstride - 1)
-    exact CoreHelpers.natMax_le
-      (Nat.le_trans
-        (simX.gain_mono le (Nat.add_le_add (simA.drawMod_mono rExc_le) (simB.drawMod_mono rExc_le)))
-        (CoreHelpers.le_natMax_left _ _))
-      (Nat.le_trans
-        (CoreHelpers.natMax_le
-          (Nat.le_trans (simA.gain_mono le rExc_le) (CoreHelpers.le_natMax_left _ _))
-          (Nat.le_trans (simB.gain_mono le rExc_le) (CoreHelpers.le_natMax_right _ _)))
-        (CoreHelpers.le_natMax_right _ _))
-  β_mono le := iterStepGain_mono_r simX simA simB le (Mstride - 1)
-  β_ge_id r := le_iterStepGain simX simA simB r (Mstride - 1)
-  ε := CoreHelpers.natMax simX.ε (CoreHelpers.natMax simA.ε simB.ε)
-  η := 0
-  sim_block k st q r w st' epS epQ d_le w_len tr := by
-    obtain ⟨epX, epA, epB, epKA, epKB⟩ := epS
-    obtain ⟨epQX, epQA, epQB⟩ := epQ
-    obtain ⟨wX, wA, wB, lX, lA, lB, trX, trA, trB, _, hwX, hwA, hwB⟩ :=
-      coupled_excursion_bound cA cB simX simA simB channel epQX epQA epQB
-        epX epA epB epKA epKB d_le tr
-    have hpos : 0 < w.length := by
-      rw [w_len]
-      exact Naturals.le_sub_of_add_le (strict_σ k)
-    cases hwl : w.length with
-    | zero => exact absurd hwl (Nat.ne_of_gt hpos)
-    | succ l =>
-      have hl_le : l ≤ Mstride - 1 := by
-        have h1 : 1 + l ≤ Mstride :=
-          Nat.add_comm l 1 ▸ (hwl ▸ (w_len ▸ stride_le k))
-        exact Naturals.le_sub_of_add_le h1
-      have hrExc : iterStepGain simX simA simB r l ≤ iterStepGain simX simA simB r (Mstride - 1) :=
-        iterStepGain_mono_n simX simA simB hl_le
-      let rExc := iterStepGain simX simA simB r (Mstride - 1)
-      have hwX' : ∀ a, a ∈ wX → ∀ j,
-          distNat (a.1 j) (drawQA q.2.1 j + drawQB q.2.2 j) ≤
-            simA.drawMod rExc + simB.drawMod rExc := fun a ha j => by
-        have h := hwX a ha j
-        rw [hwl] at h
-        exact Nat.le_trans h (Nat.add_le_add (simA.drawMod_mono hrExc) (simB.drawMod_mono hrExc))
-      have hwA' : ∀ a, a ∈ wA → (∃ t', simX.EpochX t' a.1) ∧ MX.d (πX a.1) q.1 ≤ rExc :=
-        fun a ha => by
-          have h := hwA a ha
-          rw [hwl] at h
-          exact ⟨h.1, Nat.le_trans h.2 hrExc⟩
-      have hwB' : ∀ a, a ∈ wB → (∃ t', simX.EpochX t' a.1) ∧ MX.d (πX a.1) q.1 ≤ rExc :=
-        fun a ha => by
-          have h := hwB a ha
-          rw [hwl] at h
-          exact ⟨h.1, Nat.le_trans h.2 hrExc⟩
-      have dX : MX.d (πX st.1) q.1 ≤ r := Nat.le_trans (CoreHelpers.le_natMax_left _ _) d_le
-      have dA : MA.d (πA st.2.1) q.2.1 ≤ r :=
-        Nat.le_trans (CoreHelpers.le_natMax_left _ _)
-          (Nat.le_trans (CoreHelpers.le_natMax_right _ _) d_le)
-      have dB : MB.d (πB st.2.2) q.2.2 ≤ r :=
-        Nat.le_trans (CoreHelpers.le_natMax_right _ _)
-          (Nat.le_trans (CoreHelpers.le_natMax_right _ _) d_le)
-      obtain ⟨bX, qX', stepX, epQX', dX'⟩ :=
-        simX.sim_block k st.1 q.1 (fun j => drawQA q.2.1 j + drawQB q.2.2 j)
-          r (simA.drawMod rExc + simB.drawMod rExc) wX st'.1
-          epX epQX dX hwX' (lX.trans w_len) trX
-      obtain ⟨bA, qA', stepA, epQA', dA'⟩ :=
-        simA.sim_block k st.2.1 q.2.1 q.1 r rExc wA st'.2.1
-          epA epQA epQX dA hwA' (lA.trans w_len) trA
-      obtain ⟨bB, qB', stepB, epQB', dB'⟩ :=
-        simB.sim_block k st.2.2 q.2.2 q.1 r rExc wB st'.2.2
-          epB epQB epQX dB hwB' (lB.trans w_len) trB
-      refine ⟨(bX, (bA, bB)), (qX', (qA', qB')), ⟨stepX, stepA, stepB⟩, ⟨epQX', epQA', epQB'⟩, ?_⟩
-      exact CoreHelpers.natMax_le
-        (Nat.le_trans dX'
-          (Nat.add_le_add (CoreHelpers.le_natMax_left _ _) (CoreHelpers.le_natMax_left _ _)))
-        (Nat.le_trans
-          (CoreHelpers.natMax_le
-            (Nat.le_trans dA'
-              (Nat.add_le_add
-                (Nat.le_trans (CoreHelpers.le_natMax_left _ _) (CoreHelpers.le_natMax_right _ _))
-                (Nat.le_trans (CoreHelpers.le_natMax_left _ _) (CoreHelpers.le_natMax_right _ _))))
-            (Nat.le_trans dB'
-              (Nat.add_le_add
-                (Nat.le_trans (CoreHelpers.le_natMax_right _ _) (CoreHelpers.le_natMax_right _ _))
-                (Nat.le_trans (CoreHelpers.le_natMax_right _ _) (CoreHelpers.le_natMax_right _ _)))))
-          (Nat.le_refl _))
-  excursion k st q r w₁ u epS epQ d_le w₁_lt tr := by
-    obtain ⟨epX, epA, epB, epKA, epKB⟩ := epS
-    obtain ⟨epQX, epQA, epQB⟩ := epQ
-    obtain ⟨_, _, _, _, _, _, _, _, _, dEnd, _⟩ :=
-      coupled_excursion_bound cA cB simX simA simB channel epQX epQA epQB
-        epX epA epB epKA epKB d_le tr
-    have hlt : w₁.length ≤ Mstride - 1 :=
-      Naturals.le_sub_of_add_le (Nat.add_comm w₁.length 1 ▸ Nat.le_trans w₁_lt (stride_le k))
-    exact Nat.le_trans dEnd (Nat.le_trans (iterStepGain_mono_n simX simA simB hlt) (Nat.le_add_right _ 0))
+      (OpenComposition.SlackDist.max MX (OpenComposition.SlackDist.max MA MB)) :=
+  closed_laxSim strict_σ Mstride stride_le (OpenComposition.composeContract cA cB)
+    (fun x => (obsA x, obsB x)) channel simX (simA.compose simB)
 
-theorem laxSim_trace_epoch {S A Q B : Type}
-    {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
-    (sim : LaxSim P R π σ M) :
-    ∀ {t : Nat} {s u : S} {w : List A},
-      sim.Epoch t s → Trace P s w u → sim.Epoch (t + w.length) u :=
-  sim.epoch_trace
+example
+    {Ext Env QX BX SA ObsA DistA IntA QA BA SB ObsB DistB IntB QB BB : Type}
+    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
+    {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat}
+    (strict_σ : Strict σ) (Mstride : Nat) (stride_le : ∀ k, σ (k + 1) - σ k ≤ Mstride)
+    {MX : SlackDist QX}
+    {A : OpenComposition.OpenComponent SA ObsA DistA IntA Ext} {initA : SA}
+    (cA : OpenComposition.InterfaceContract A initA) (obsA : (Ext → Nat) → ObsA)
+    {RA : Process QA (QX × BA)} {πA : SA → QA} {drawQA : QA → Ext → Nat} {MA : SlackDist QA}
+    {B : OpenComposition.OpenComponent SB ObsB DistB IntB Ext} {initB : SB}
+    (cB : OpenComposition.InterfaceContract B initB) (obsB : (Ext → Nat) → ObsB)
+    {RB : Process QB (QX × BB)} {πB : SB → QB} {drawQB : QB → Ext → Nat} {MB : SlackDist QB}
+    (channel : Bool → Nat → Env → Bool)
+    (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX)
+    (simA : OpenSubLaxSim A cA.tol obsA RA πA drawQA σ MA MX πX simX.EpochX simX.EpochQX)
+    (simB : OpenSubLaxSim B cB.tol obsB RB πB drawQB σ MB MX πX simX.EpochX simX.EpochQX)
+    (Δ : Nat) :
+    (coupled_closed_laxSim strict_σ Mstride stride_le cA obsA cB obsB channel simX simA simB).α Δ =
+        coupledBlockGain simX simA simB Mstride Δ ∧
+      (coupled_closed_laxSim strict_σ Mstride stride_le cA obsA cB obsB channel simX simA simB).ε =
+        CoreHelpers.natMax simX.ε (CoreHelpers.natMax simA.ε simB.ε) ∧
+      (coupled_closed_laxSim strict_σ Mstride stride_le cA obsA cB obsB channel simX simA simB).β Δ =
+        Viability.iterMap (jointOneStepGain simX simA simB) (Mstride - 1) Δ :=
+  ⟨rfl, rfl, rfl⟩
 
 /-- **Small-gain infinite-horizon kernel theorem** (`coupled_closed_lax_kernel`):
-from macro certificate `certQ`, small-gain absorption `coupledBlockGain ... Δ + ε ≤ Δ`,
+from macro certificate `certQ`, small-gain absorption `coupledBlockGain ... Δ + ε ≤ Δ` (the
+`α Δ` and `ε` of `coupled_closed_laxSim`, equal by `rfl` in the example above),
 initial epoch membership, and substrate guard margin `margin`, proves full `Viability.Kernel`
-for the closed coupled system `closedProcess (A ⊕ B) ...`. -/
+for the closed coupled system `closedProcess (A ⊕ B) ...`. Proved as the one-component closing
+law `closed_lax_kernel` applied to the product contract and to `simA.compose simB`. -/
 theorem coupled_closed_lax_kernel
     {Ext Env QX BX SA ObsA DistA IntA QA BA SB ObsB DistB IntB QB BB : Type}
     {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
@@ -2972,21 +3053,10 @@ theorem coupled_closed_lax_kernel
         (fun x => (obsA x, obsB x)) channel G envDraw jointAdm)
       (OpenComposition.closedGuard (OpenComposition.OpenComponent.compose A B)
         (OpenComposition.composeContract cA cB) x_crit)
-      (x₀, (initA, initB)) := by
-  let sim := coupled_closed_laxSim strict_σ Mstride stride_le cA obsA cB obsB channel simX simA simB
-  have hSub :
-      Viability.Kernel
-        (OpenComposition.closedProcess (OpenComposition.OpenComponent.compose A B)
-          (OpenComposition.composeContract cA cB)
-          (fun x => (obsA x, obsB x)) channel G envDraw jointAdm)
-        (fun u => ∀ k, x_crit k ≤ u.1 k)
-        (x₀, (initA, initB)) :=
-    lax_kernel_of_certificate sim certQ Δ absorb margin ⟨epX₀, epA₀, epB₀, cA.init_in, cB.init_in⟩ initQ
-  intro u ⟨w, tr⟩
-  have hXCrit : ∀ k, x_crit k ≤ u.1 k := hSub u ⟨w, tr⟩
-  have epU := laxSim_trace_epoch sim ⟨epX₀, epA₀, epB₀, cA.init_in, cB.init_in⟩ tr
-  have hWithin := (OpenComposition.composeContract cA cB).cert.within u.2 ⟨epU.2.2.2.1, epU.2.2.2.2⟩
-  exact ⟨hXCrit, hWithin⟩
+      (x₀, (initA, initB)) :=
+  closed_lax_kernel strict_σ Mstride stride_le (OpenComposition.composeContract cA cB)
+    (fun x => (obsA x, obsB x)) channel simX (simA.compose simB) certQ x_crit Δ absorb margin
+    epX₀ (And.intro epA₀ epB₀) initQ
 
 /-! ### Witness 4: `CoupledSmallGainWitness` -/
 
@@ -3158,11 +3228,11 @@ theorem le_sub_of_distNat_le {x c r : Nat} (hr : r ≤ c) (h : distNat x c ≤ r
           (Nat.add_le_add_left hcx x))
     exact Becoming.le_of_add_le_add_right r hsum
 
-theorem half_const_step_lip (a b : Nat) (ha : a ≤ 24) (hb : b ≤ 24) :
-    distNat (a + (24 - a) / 2) (b + (24 - b) / 2) ≤ (distNat a b + 1) / 2 := by
-  suffices hmono : ∀ x y : Nat, x ≤ y → y ≤ 24 →
-      y + (24 - y) / 2 - (x + (24 - x) / 2) ≤ (y - x + 1) / 2 ∧
-      x + (24 - x) / 2 ≤ y + (24 - y) / 2 by
+theorem half_step_lip (C a b : Nat) (ha : a ≤ C) (hb : b ≤ C) :
+    distNat (a + (C - a) / 2) (b + (C - b) / 2) ≤ (distNat a b + 1) / 2 := by
+  suffices hmono : ∀ x y : Nat, x ≤ y → y ≤ C →
+      y + (C - y) / 2 - (x + (C - x) / 2) ≤ (y - x + 1) / 2 ∧
+      x + (C - x) / 2 ≤ y + (C - y) / 2 by
     cases Nat.le_total a b with
     | inl le =>
       have h := hmono a b le hb
@@ -3174,58 +3244,65 @@ theorem half_const_step_lip (a b : Nat) (ha : a ≤ 24) (hb : b ≤ 24) :
       unfold distNat
       rw [sub_eq_zero_of_le h.2, Nat.add_zero, sub_eq_zero_of_le ge, Nat.add_zero]
       exact h.1
-  intro x y hxy hy24
-  have hdiff : 24 - x = (24 - y) + (y - x) := by
+  intro x y hxy hyC
+  have hdiff : C - x = (C - y) + (y - x) := by
     have h1 : x + (y - x) = y := Naturals.add_sub_of_le hxy
-    have h2 : y + (24 - y) = 24 := Naturals.add_sub_of_le hy24
-    have h3 : x + ((24 - y) + (y - x)) = 24 := by
-      rw [← Nat.add_assoc, Nat.add_comm x (24 - y), Nat.add_assoc, h1, Nat.add_comm (24 - y) y, h2]
+    have h2 : y + (C - y) = C := Naturals.add_sub_of_le hyC
+    have h3 : x + ((C - y) + (y - x)) = C := by
+      rw [← Nat.add_assoc, Nat.add_comm x (C - y), Nat.add_assoc, h1, Nat.add_comm (C - y) y, h2]
     exact (congrArg (· - x) h3).symm.trans
-      (Naturals.add_sub_cancel_left x ((24 - y) + (y - x)))
-  have hdiv_ub : (24 - x) / 2 ≤ (24 - y) / 2 + (y - x + 1) / 2 := by
+      (Naturals.add_sub_cancel_left x ((C - y) + (y - x)))
+  have hdiv_ub : (C - x) / 2 ≤ (C - y) / 2 + (y - x + 1) / 2 := by
     rw [hdiff]
-    exact add_div_le_nat (by decide : 0 < 2) (24 - y) (y - x)
-  have hdiv_le : (24 - x) / 2 ≤ (24 - y) / 2 + (y - x) :=
+    exact add_div_le_nat (by decide : 0 < 2) (C - y) (y - x)
+  have hdiv_le : (C - x) / 2 ≤ (C - y) / 2 + (y - x) :=
     Nat.le_trans hdiv_ub (Nat.add_le_add_left (succ_div2_le (y - x)) _)
-  have hle_step : x + (24 - x) / 2 ≤ y + (24 - y) / 2 := by
-    calc x + (24 - x) / 2 ≤ x + ((24 - y) / 2 + (y - x)) := Nat.add_le_add_left hdiv_le x
-      _ = (x + (y - x)) + (24 - y) / 2 := by
-          rw [Nat.add_comm ((24 - y) / 2) (y - x), ← Nat.add_assoc]
-      _ = y + (24 - y) / 2 := congrArg (· + (24 - y) / 2) (Naturals.add_sub_of_le hxy)
-  have h2sum : ((24 - y) / 2 + (y - x) / 2) * 2 ≤ 24 - x := by
-    calc ((24 - y) / 2 + (y - x) / 2) * 2
-        = (24 - y) / 2 * 2 + (y - x) / 2 * 2 := Becoming.add_mul_split _ _ 2
-      _ = 2 * ((24 - y) / 2) + 2 * ((y - x) / 2) := by
-          rw [two_mul_eq_mul_two ((24 - y) / 2), two_mul_eq_mul_two ((y - x) / 2)]
-      _ ≤ (24 - y) + (y - x) := Nat.add_le_add (two_mul_div_two_le (24 - y)) (two_mul_div_two_le (y - x))
-      _ = 24 - x := hdiff.symm
-  have hdiv_lb : (24 - y) / 2 + (y - x) / 2 ≤ (24 - x) / 2 :=
+  have hle_step : x + (C - x) / 2 ≤ y + (C - y) / 2 := by
+    calc x + (C - x) / 2 ≤ x + ((C - y) / 2 + (y - x)) := Nat.add_le_add_left hdiv_le x
+      _ = (x + (y - x)) + (C - y) / 2 := by
+          rw [Nat.add_comm ((C - y) / 2) (y - x), ← Nat.add_assoc]
+      _ = y + (C - y) / 2 := congrArg (· + (C - y) / 2) (Naturals.add_sub_of_le hxy)
+  have h2sum : ((C - y) / 2 + (y - x) / 2) * 2 ≤ C - x := by
+    calc ((C - y) / 2 + (y - x) / 2) * 2
+        = (C - y) / 2 * 2 + (y - x) / 2 * 2 := Becoming.add_mul_split _ _ 2
+      _ = 2 * ((C - y) / 2) + 2 * ((y - x) / 2) := by
+          rw [two_mul_eq_mul_two ((C - y) / 2), two_mul_eq_mul_two ((y - x) / 2)]
+      _ ≤ (C - y) + (y - x) := Nat.add_le_add (two_mul_div_two_le (C - y)) (two_mul_div_two_le (y - x))
+      _ = C - x := hdiff.symm
+  have hdiv_lb : (C - y) / 2 + (y - x) / 2 ≤ (C - x) / 2 :=
     Nat.le_trans
       (Nat.le_of_eq (CoreHelpers.div_mul_add_rem (by decide : 0 < 2) (by decide : 0 < 2) _).symm)
       (div_mono_nat h2sum 2)
-  have hadd : y + (24 - y) / 2 ≤ x + (24 - x) / 2 + (y - x + 1) / 2 := by
-    calc y + (24 - y) / 2
-        = (x + (y - x)) + (24 - y) / 2 := congrArg (· + _) (Naturals.add_sub_of_le hxy).symm
-      _ = (x + ((y - x) / 2 + (y - x + 1) / 2)) + (24 - y) / 2 :=
-          congrArg (fun z => (x + z) + (24 - y) / 2) (div2_add_div2_succ (y - x))
-      _ = x + (((y - x) / 2 + (y - x + 1) / 2) + (24 - y) / 2) := Nat.add_assoc _ _ _
-      _ = x + (((y - x) / 2 + (24 - y) / 2) + (y - x + 1) / 2) :=
-          congrArg (x + ·) (Nat.add_right_comm ((y - x) / 2) ((y - x + 1) / 2) ((24 - y) / 2))
-      _ = x + ((24 - y) / 2 + (y - x) / 2) + (y - x + 1) / 2 := by
-          rw [Nat.add_comm ((y - x) / 2) ((24 - y) / 2)]
+  have hadd : y + (C - y) / 2 ≤ x + (C - x) / 2 + (y - x + 1) / 2 := by
+    calc y + (C - y) / 2
+        = (x + (y - x)) + (C - y) / 2 := congrArg (· + _) (Naturals.add_sub_of_le hxy).symm
+      _ = (x + ((y - x) / 2 + (y - x + 1) / 2)) + (C - y) / 2 :=
+          congrArg (fun z => (x + z) + (C - y) / 2) (div2_add_div2_succ (y - x))
+      _ = x + (((y - x) / 2 + (y - x + 1) / 2) + (C - y) / 2) := Nat.add_assoc _ _ _
+      _ = x + (((y - x) / 2 + (C - y) / 2) + (y - x + 1) / 2) :=
+          congrArg (x + ·) (Nat.add_right_comm ((y - x) / 2) ((y - x + 1) / 2) ((C - y) / 2))
+      _ = x + ((C - y) / 2 + (y - x) / 2) + (y - x + 1) / 2 := by
+          rw [Nat.add_comm ((y - x) / 2) ((C - y) / 2)]
           exact (Nat.add_assoc x _ _).symm
-      _ ≤ x + (24 - x) / 2 + (y - x + 1) / 2 :=
+      _ ≤ x + (C - x) / 2 + (y - x + 1) / 2 :=
           Nat.add_le_add_right (Nat.add_le_add_left hdiv_lb x) _
   exact ⟨Naturals.sub_le_of_le_add hadd, hle_step⟩
 
-theorem sgSubStep_within_24 (x h : Nat) (hx : x ≤ 24) : x - h + (24 - (x - h)) / 2 ≤ 24 := by
-  have he : x - h ≤ 24 := Nat.le_trans (Nat.sub_le x h) hx
-  have hd : 2 * ((24 - (x - h)) / 2) ≤ 24 - (x - h) := two_mul_div_two_le _
-  have hle : (24 - (x - h)) / 2 ≤ 24 - (x - h) := by
-    calc (24 - (x - h)) / 2 ≤ (24 - (x - h)) / 2 + (24 - (x - h)) / 2 := Nat.le_add_right _ _
-      _ = 2 * ((24 - (x - h)) / 2) := (Naturals.two_mul _).symm
-      _ ≤ 24 - (x - h) := hd
+theorem halfStep_le (C x h : Nat) (hx : x ≤ C) : x - h + (C - (x - h)) / 2 ≤ C := by
+  have he : x - h ≤ C := Nat.le_trans (Nat.sub_le x h) hx
+  have hd : 2 * ((C - (x - h)) / 2) ≤ C - (x - h) := two_mul_div_two_le _
+  have hle : (C - (x - h)) / 2 ≤ C - (x - h) := by
+    calc (C - (x - h)) / 2 ≤ (C - (x - h)) / 2 + (C - (x - h)) / 2 := Nat.le_add_right _ _
+      _ = 2 * ((C - (x - h)) / 2) := (Naturals.two_mul _).symm
+      _ ≤ C - (x - h) := hd
   exact Nat.le_trans (Nat.add_le_add_left hle (x - h)) (Nat.le_of_eq (Naturals.add_sub_of_le he))
+
+theorem half_const_step_lip (a b : Nat) (ha : a ≤ 24) (hb : b ≤ 24) :
+    distNat (a + (24 - a) / 2) (b + (24 - b) / 2) ≤ (distNat a b + 1) / 2 :=
+  half_step_lip 24 a b ha hb
+
+theorem sgSubStep_within_24 (x h : Nat) (hx : x ≤ 24) : x - h + (24 - (x - h)) / 2 ≤ 24 :=
+  halfStep_le 24 x h hx
 
 def sgSimX : SubstrateLaxSim G_sg sgEnvDraw sgJointAdm sgRX (fun x => x ()) id SlackDist.nat where
   EpochX := sgEpochX
@@ -3478,8 +3555,8 @@ theorem coupled_small_gain_viable :
   let sim := coupled_closed_laxSim strictId 1 strideLe cA sgObs cB sgObs
     sgChannel sgSimX simA simB
   have habsorb : sim.α 4 + sim.ε ≤ 4 := by
-    dsimp only [sim, coupled_closed_laxSim, coupledBlockGain, iterStepGain, Viability.iterMap,
-      sgSimX, sgSimComp, CoreHelpers.natMax]
+    dsimp only [sim, coupled_closed_laxSim, closed_laxSim, closeBlockGain, closeOneStepGain,
+      OpenSubLaxSim.compose, Viability.iterMap, sgSimX, sgSimComp, CoreHelpers.natMax]
     decide
   have hmargin : ∀ q (u : (Unit → Nat) × ((Nat × Bool) × (Nat × Bool))), sgGuardQ q →
       (OpenComposition.SlackDist.max SlackDist.nat
@@ -3516,8 +3593,8 @@ theorem coupled_small_gain_viable :
       (fun st => 16 ≤ st.1 () ∧ 6 ≤ st.2.1.1 ∧ 6 ≤ st.2.2.1)
       (sgGoodX0, (sgGoodInitA, sgGoodInitB)) :=
     lax_kernel_of_certificate sim sgMacroCert 4 habsorb hmargin
-      ⟨hEpX0, ⟨by decide, by decide⟩, ⟨by decide, by decide⟩,
-       ⟨by decide, by decide⟩, ⟨by decide, by decide⟩⟩ rfl
+      ⟨hEpX0, ⟨⟨by decide, by decide⟩, ⟨by decide, by decide⟩⟩,
+       ⟨⟨by decide, by decide⟩, ⟨by decide, by decide⟩⟩⟩ rfl
   exact ⟨hKern1, hKern2⟩
 
 def compBad : OpenComposition.OpenComponent (Nat × Bool) Nat Unit Empty Unit where

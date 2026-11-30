@@ -1,0 +1,4537 @@
+{
+ "work": "Original-language texts that row WT's eight tradition readings quote (29–30 November 2026): medicine; Indian thought; Buddhist thought beyond the stored Chinese texts; Greek and Roman; Abrahamic; Indigenous and African; the traditions the crosswalk had not opened; Chinese thought beyond the canon read before.",
+ "approval": "Ren, 30 November 2026, in row WT's session, on the import list: \"Only a is enough\" (tier A: public domain, or an open licence). Tiers B (non-commercial licences) and C (in copyright, licence unclear, or access refused) are not stored; the list is in the study folder.",
+ "edition": "Each file is the source's response body, byte for byte, as retrieved: Wikisource pages as MediaWiki API responses (action=query, prop=revisions, rvprop=ids|timestamp|content, rvslots=main, format=json, formatversion=2, redirects=1), with the revision recorded per file; Sefaria chapters as API v3 responses, Hebrew version, with the version and licence it reports; PerseusDL, OpenGreekAndLatin and SuttaCentral files from GitHub as stored there; archive.org OCR text of public-domain printings; The Latin Library pages; the Tanzil Uthmani text. None is collated with a printed edition here.",
+ "retrieval": "30 November 2026, by tmp/whole-traditions-2026-11-29/import/fetch_tier_a.py (one request at a time per site, never overwriting a file), with a generic research user agent.",
+ "license": "Every file is in the public domain or under an open licence, as recorded per file (`licence`): pre-modern texts are public domain; Wikisource markup and PerseusDL / OpenGreekAndLatin XML are CC BY-SA 4.0; SuttaCentral root texts CC0; Sefaria versions as each reports; Tanzil allows verbatim copies; archive.org files are scans or OCR of printings before 1929.",
+ "markup": "Wikisource wikitext and HTML carry markup; a reading strips it (read_text() in the study's tools/verify_wt.py).",
+ "reading_scope": "Only the passages the sayings quote were read closely; retaining whole texts or chapters does not imply reading them whole.",
+ "files": [
+  {
+   "file": "ar.wikisource.org/كتاب_الرسالة__باب_الإجماع.json",
+   "sha256": "b99498b424ccd3afeef153196187925a3e26e39449171a945c2e6005438a38bf",
+   "bytes": 5026,
+   "source_url": "https://ar.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%D9%83%D8%AA%D8%A7%D8%A8_%D8%A7%D9%84%D8%B1%D8%B3%D8%A7%D9%84%D8%A9/%D8%A8%D8%A7%D8%A8_%D8%A7%D9%84%D8%A5%D8%AC%D9%85%D8%A7%D8%B9",
+   "retrieved": "2026-11-29T18:19:03Z",
+   "content_type": "existing",
+   "works": [
+    "Adherence report transmitted through ʿUmar in al-Shāfiʿī’s al-Risāla",
+    "Al-Shāfiʿī, al-Risāla"
+   ],
+   "langs": [
+    "arb"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-abrahamic-shafii-consensus",
+    "s-abrahamic-shafii-report"
+   ],
+   "wikisource": [
+    {
+     "title": "كتاب الرسالة/باب الإجماع",
+     "revid": 58752,
+     "timestamp": "2009-03-17T19:30:00Z"
+    }
+   ]
+  },
+  {
+   "file": "archive.org/constitutionoffi00parkuoft_djvu.txt",
+   "sha256": "79016fde449390a3840250eb1ef3b0afda77dd60d6d1dd39cd0e2577cc87de7c",
+   "bytes": 607027,
+   "source_url": "https://archive.org/stream/constitutionoffi00parkuoft/constitutionoffi00parkuoft_djvu.txt",
+   "retrieved": "2026-11-29T18:19:05Z",
+   "content_type": "existing",
+   "works": [
+    "Arthur C. Parker, The Constitution of the Five Nations"
+   ],
+   "langs": [
+    "eng"
+   ],
+   "edition": null,
+   "licence": "public domain (Arthur C. Parker, The Constitution of the Five Nations, Albany 1916; OCR text of the archive.org scan)",
+   "sayings": [
+    "s-indigenous-parker-clan-removal",
+    "s-indigenous-parker-unborn"
+   ]
+  },
+  {
+   "file": "journals.plos.org/article__id_10.1371_journal.pone.0021922",
+   "sha256": "a2a16ffb2fa681ea275ba16a9bff9dcffe444ab22bec31e4ed265871340284fb",
+   "bytes": 258857,
+   "source_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0021922",
+   "retrieved": "2026-11-29T18:19:07Z",
+   "content_type": "existing",
+   "works": [
+    "P. R. Hunt et al., Extension of Lifespan in C. elegans by Naphthoquinones That Act through Stress Hormesis Mechanisms"
+   ],
+   "langs": [
+    "eng"
+   ],
+   "edition": null,
+   "licence": "CC BY 4.0 (PLOS ONE)",
+   "sayings": [
+    "s-science-hunt-hormetic-lifespan-response",
+    "s-science-hunt-induced-stress-response"
+   ]
+  },
+  {
+   "file": "en.wikisource.org/Page__Early_Greek_philosophy_by_John_Burnet,_3rd_edition,_1920.djvu__66.json",
+   "sha256": "24a6ccf69ef1bef2266e5dbc2b7efae18ee63ca6e5973f6fa452a38dadd541d7",
+   "bytes": 3469,
+   "source_url": "https://en.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=Page%3AEarly_Greek_philosophy_by_John_Burnet%2C_3rd_edition%2C_1920.djvu/66",
+   "retrieved": "2026-11-29T18:19:10Z",
+   "content_type": "existing",
+   "works": [
+    "Anaximander, fragment in Simplicius, Commentary on the Physics"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-anaximander-recompense"
+   ],
+   "wikisource": [
+    {
+     "title": "Page:Early Greek philosophy by John Burnet, 3rd edition, 1920.djvu/66",
+     "revid": 9923142,
+     "timestamp": "2020-02-09T13:49:11Z"
+    }
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0627.tlg012.perseus-grc2.xml",
+   "sha256": "1c43e55f333667ecd9befa4b08cbc01cca6493cf9636627c8a87b9eec90b9b3c",
+   "bytes": 164164,
+   "source_url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg012/tlg0627.tlg012.perseus-grc2.xml",
+   "retrieved": "2026-11-29T18:19:11Z",
+   "content_type": "existing",
+   "works": [
+    "Aphorisms"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": null,
+   "licence": "PerseusDL / OpenGreekAndLatin XML, CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-aphorisms-fourteen-day-crisis",
+    "s-greek-aphorisms-fourth-and-seventh-days"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0086.tlg002.1st1K-grc2.xml",
+   "sha256": "ed8e8daed9f9d5139952052574cd8de06631ffeb648253b080ee5e08c595d8fa",
+   "bytes": 301064,
+   "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0086/tlg002/tlg0086.tlg002.1st1K-grc2.xml",
+   "retrieved": "2026-11-29T18:19:13Z",
+   "content_type": "existing",
+   "works": [
+    "Aristotle, De anima"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": null,
+   "licence": "PerseusDL / OpenGreekAndLatin XML, CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-aristotle-soul"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0086.tlg010.perseus-grc2.xml",
+   "sha256": "4c86c8f734876d2a19b0b58fa2aea08f002ce145c7c547d428b7662098a7bba8",
+   "bytes": 748670,
+   "source_url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0086/tlg010/tlg0086.tlg010.perseus-grc2.xml",
+   "retrieved": "2026-11-29T18:19:15Z",
+   "content_type": "existing",
+   "works": [
+    "Aristotle, Nicomachean Ethics"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": null,
+   "licence": "PerseusDL / OpenGreekAndLatin XML, CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-aristotle-akrasia",
+    "s-greek-aristotle-another-self",
+    "s-greek-aristotle-cleverness",
+    "s-greek-aristotle-contemplation",
+    "s-greek-aristotle-deliberating",
+    "s-greek-aristotle-equity",
+    "s-greek-aristotle-few-friends",
+    "s-greek-aristotle-friend-existing",
+    "s-greek-aristotle-friends-good",
+    "s-greek-aristotle-function",
+    "s-greek-aristotle-habituation",
+    "s-greek-aristotle-ignorance",
+    "s-greek-aristotle-mean",
+    "s-greek-aristotle-particulars",
+    "s-greek-aristotle-practical-outline",
+    "s-greek-aristotle-practical-wisdom",
+    "s-greek-aristotle-responsible-ignorance",
+    "s-greek-aristotle-self-sufficient-life",
+    "s-greek-aristotle-slave-as-friend",
+    "s-greek-aristotle-voluntary-choice"
+   ]
+  },
+  {
+   "file": "beta.perseus.tufts.edu/urn_cts_greekLit_tlg0557.tlg002.perseus-grc2_1",
+   "sha256": "aef33658f29d89c3154d2555adc02282f6f2acba2a255aac5ebe4197814a79f5",
+   "bytes": 51024,
+   "source_url": "https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0557.tlg002.perseus-grc2%3A1/",
+   "retrieved": "2026-11-29T18:19:17Z",
+   "content_type": "existing",
+   "works": [
+    "Epictetus, Handbook (compiled by Arrian)"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": null,
+   "licence": "Perseus Digital Library text (Schenkl 1916), CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-epictetus-control",
+    "s-greek-epictetus-death-judgment"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0627.tlg006.perseus-grc2.xml",
+   "sha256": "31b2d75fad73df607489c7e57eea141a3550477d050fdbd5839fe87099a29bdf",
+   "bytes": 173038,
+   "source_url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg006/tlg0627.tlg006.perseus-grc2.xml",
+   "retrieved": "2026-11-29T18:19:18Z",
+   "content_type": "existing",
+   "works": [
+    "Epidemics"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": null,
+   "licence": "PerseusDL / OpenGreekAndLatin XML, CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-epidemics-antiphon-crisis",
+    "s-greek-epidemics-help-or-avoid-harm"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0627.tlg001.perseus-grc2.xml",
+   "sha256": "c9f5b45061a48e642e92a8f2d179e7c68e1cd777e6cdc72f294360257da24d14",
+   "bytes": 76127,
+   "source_url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg001/tlg0627.tlg001.perseus-grc2.xml",
+   "retrieved": "2026-11-29T18:19:20Z",
+   "content_type": "existing",
+   "works": [
+    "On Ancient Medicine"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": null,
+   "licence": "PerseusDL / OpenGreekAndLatin XML, CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-ancient-medicine-bodily-measure",
+    "s-greek-ancient-medicine-meal-histories",
+    "s-greek-ancient-medicine-pilot-in-a-storm"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0057.tlg009.1st1K-grc2.xml",
+   "sha256": "4fc302a44beb51a73d50965a410aa1698c24608fac25e1ccba2670574dc5732f",
+   "bytes": 477651,
+   "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg009/tlg0057.tlg009.1st1K-grc2.xml",
+   "retrieved": "2026-11-29T18:19:22Z",
+   "content_type": "existing",
+   "works": [
+    "On Mixtures"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": null,
+   "licence": "PerseusDL / OpenGreekAndLatin XML, CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-galen-breadth-of-health"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0057.tlg017.1st1K-grc1.xml",
+   "sha256": "c88d5b0a58305fc8454e93b2a4448f683d121fb44305b8858e1e68e6556b19c9",
+   "bytes": 3144211,
+   "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0057/tlg017/tlg0057.tlg017.1st1K-grc1.xml",
+   "retrieved": "2026-11-29T18:19:25Z",
+   "content_type": "existing",
+   "works": [
+    "On the Usefulness of the Parts"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": null,
+   "licence": "PerseusDL / OpenGreekAndLatin XML, CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-galen-anatomy-as-hymn"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg002.perseus-grc2.xml",
+   "sha256": "ca0a81e96e866bdb32fecbf0f94033d986c4fb45febbab22cab8e0e393273653",
+   "bytes": 120676,
+   "source_url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg002/tlg0059.tlg002.perseus-grc2.xml",
+   "retrieved": "2026-11-29T18:19:27Z",
+   "content_type": "existing",
+   "works": [
+    "Plato, Apology"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": null,
+   "licence": "PerseusDL / OpenGreekAndLatin XML, CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-plato-artisans"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg009.perseus-grc2.xml",
+   "sha256": "e0c75d9e5856bbb92ba51b205c078b7692127492b331d89c73e857fb7babe00e",
+   "bytes": 203250,
+   "source_url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg009/tlg0059.tlg009.perseus-grc2.xml",
+   "retrieved": "2026-11-29T18:19:30Z",
+   "content_type": "existing",
+   "works": [
+    "Plato, Parmenides"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": null,
+   "licence": "PerseusDL / OpenGreekAndLatin XML, CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-plato-participation"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg004.perseus-grc2.xml",
+   "sha256": "f7e26d7d4126e46f6546600ae9ad445836814fad8c3551e1a5b0f454f3e9e1a6",
+   "bytes": 466927,
+   "source_url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg004/tlg0059.tlg004.perseus-grc2.xml",
+   "retrieved": "2026-11-29T18:19:32Z",
+   "content_type": "existing",
+   "works": [
+    "Plato, Phaedo"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": null,
+   "licence": "PerseusDL / OpenGreekAndLatin XML, CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-plato-stable-forms"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg022.perseus-grc2.xml",
+   "sha256": "1ff1780c6c39fb7affa4ab7956b9f22e7c372486fc7711243a189b51101d09a5",
+   "bytes": 259828,
+   "source_url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg022/tlg0059.tlg022.perseus-grc2.xml",
+   "retrieved": "2026-11-29T18:19:34Z",
+   "content_type": "existing",
+   "works": [
+    "Plato, Protagoras"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": null,
+   "licence": "PerseusDL / OpenGreekAndLatin XML, CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-plato-unwilling-error",
+    "s-greek-plato-virtue-inquiry"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg030.perseus-grc2.xml",
+   "sha256": "bc433e38c3d3432d882b40af3ca6930d4110a89d291943ebac8d001a6e774ba7",
+   "bytes": 1298248,
+   "source_url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg030/tlg0059.tlg030.perseus-grc2.xml",
+   "retrieved": "2026-11-29T18:19:38Z",
+   "content_type": "existing",
+   "works": [
+    "Plato, Republic"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": null,
+   "licence": "PerseusDL / OpenGreekAndLatin XML, CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-plato-cave-honours",
+    "s-greek-plato-compact",
+    "s-greek-plato-democracy-liberty",
+    "s-greek-plato-good",
+    "s-greek-plato-guardians",
+    "s-greek-plato-metals",
+    "s-greek-plato-oligarchy-wealth",
+    "s-greek-plato-regime-births",
+    "s-greek-plato-stronger"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg007.perseus-grc2.xml",
+   "sha256": "83a44ba4eb09f458d4189f016233ead0863f321246a6f1bef92fc8d461c76b2b",
+   "bytes": 287895,
+   "source_url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg007/tlg0059.tlg007.perseus-grc2.xml",
+   "retrieved": "2026-11-29T18:19:40Z",
+   "content_type": "existing",
+   "works": [
+    "Plato, Sophist"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": null,
+   "licence": "PerseusDL / OpenGreekAndLatin XML, CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-plato-power"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg006.perseus-grc2.xml",
+   "sha256": "b1457d6fe4b3eed6110f6dda1e878705fa717a6438298adfbf3ca3319a8163fe",
+   "bytes": 383705,
+   "source_url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg006/tlg0059.tlg006.perseus-grc2.xml",
+   "retrieved": "2026-11-29T18:19:42Z",
+   "content_type": "existing",
+   "works": [
+    "Plato, Theaetetus"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": null,
+   "licence": "PerseusDL / OpenGreekAndLatin XML, CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-plato-dissenter",
+    "s-greek-plato-flux",
+    "s-greek-plato-measure"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg031.perseus-grc2.xml",
+   "sha256": "8f58216a930089214b5adfef8b3a0121402b1e3122d76f8fc74bb8b9f6fb0d9d",
+   "bytes": 325452,
+   "source_url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg031/tlg0059.tlg031.perseus-grc2.xml",
+   "retrieved": "2026-11-29T18:19:44Z",
+   "content_type": "existing",
+   "works": [
+    "Plato, Timaeus"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": null,
+   "licence": "PerseusDL / OpenGreekAndLatin XML, CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-plato-being-and-becoming"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0544.tlg001.1st1K-grc1.xml",
+   "sha256": "6aa8ff81867ed4fa78b8681ff38cb3305a47a76cd1f61209da9f66ddb88a9ddc",
+   "bytes": 819766,
+   "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0544/tlg001/tlg0544.tlg001.1st1K-grc1.xml",
+   "retrieved": "2026-11-29T18:19:46Z",
+   "content_type": "existing",
+   "works": [
+    "Sextus Empiricus, Outlines of Pyrrhonism"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": null,
+   "licence": "PerseusDL / OpenGreekAndLatin XML, CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-sextus-calm",
+    "s-greek-sextus-criterion",
+    "s-greek-sextus-five-modes",
+    "s-greek-sextus-induction",
+    "s-greek-sextus-reciprocity",
+    "s-greek-sextus-sceptical-practice"
+   ]
+  },
+  {
+   "file": "sefaria.org/Amos.5.hebrew.json",
+   "sha256": "2e2b2adb6a271683e1e9335644a8916a562e7d44b6d83e18cc127f5b5e14bae4",
+   "bytes": 25104,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Amos.5?version=hebrew",
+   "retrieved": "2026-11-29T18:19:47Z",
+   "content_type": "existing",
+   "works": [
+    "Amos"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah",
+   "licence": "Sefaria: CC-BY-SA",
+   "sayings": [
+    "s-abrahamic-amos-bethel",
+    "s-abrahamic-amos-justice"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Deuteronomy.15.hebrew.json",
+   "sha256": "a0e80418efabe43fe4b0f01a35b6349302ae31625fa5e42a9057be9043c1e204",
+   "bytes": 40714,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Deuteronomy.15?version=hebrew",
+   "retrieved": "2026-11-29T18:19:49Z",
+   "content_type": "existing",
+   "works": [
+    "Deuteronomy"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah",
+   "licence": "Sefaria: CC-BY-SA",
+   "sayings": [
+    "s-abrahamic-deut-interest",
+    "s-abrahamic-deut-prophecy",
+    "s-abrahamic-deut-remission",
+    "s-abrahamic-deut-sabbath",
+    "s-abrahamic-deut-sanctions"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Deuteronomy.5.hebrew.json",
+   "sha256": "a34dee17e08e1ad5ab4c5d143c144905cd171e736efc4f4b033cb29541cf651a",
+   "bytes": 45710,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Deuteronomy.5?version=hebrew",
+   "retrieved": "2026-11-29T18:19:51Z",
+   "content_type": "existing",
+   "works": [
+    "Deuteronomy"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah",
+   "licence": "Sefaria: CC-BY-SA",
+   "sayings": [
+    "s-abrahamic-deut-interest",
+    "s-abrahamic-deut-prophecy",
+    "s-abrahamic-deut-remission",
+    "s-abrahamic-deut-sabbath",
+    "s-abrahamic-deut-sanctions"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Ecclesiastes.3.hebrew.json",
+   "sha256": "de1f6207296264cbc316b24a3603184f74f21d58d998cdbc2bbff459f3e9ef0b",
+   "bytes": 29132,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Ecclesiastes.3?version=hebrew",
+   "retrieved": "2026-11-29T18:19:54Z",
+   "content_type": "existing",
+   "works": [
+    "Ecclesiastes"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah",
+   "licence": "Sefaria: CC-BY-SA",
+   "sayings": [
+    "s-abrahamic-eccl-enjoyment",
+    "s-abrahamic-eccl-mortality",
+    "s-abrahamic-eccl-recurring",
+    "s-abrahamic-eccl-retribution",
+    "s-abrahamic-eccl-reversal-of-deserts",
+    "s-abrahamic-eccl-seasons"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Exodus.24.hebrew.json",
+   "sha256": "706f4075947d9a21480a14317a6758aad484fcc36f6fe3351d52e856b11f4a44",
+   "bytes": 38868,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Exodus.24?version=hebrew",
+   "retrieved": "2026-11-29T18:19:56Z",
+   "content_type": "existing",
+   "works": [
+    "Exodus"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah",
+   "licence": "Sefaria: CC-BY-SA",
+   "sayings": [
+    "s-abrahamic-ex-covenant-blood",
+    "s-abrahamic-ex-deliverance",
+    "s-abrahamic-ex-fallow",
+    "s-abrahamic-ex-freedom",
+    "s-abrahamic-ex-sabbath",
+    "s-abrahamic-ex-talion"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Isaiah.1.hebrew.json",
+   "sha256": "38113ad9c16de91c21f37d804101fc22e35cd8316d11df35e0857021a55097cb",
+   "bytes": 26893,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Isaiah.1?version=hebrew",
+   "retrieved": "2026-11-29T18:19:58Z",
+   "content_type": "existing",
+   "works": [
+    "Isaiah"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah",
+   "licence": "Sefaria: CC-BY-SA",
+   "sayings": [
+    "s-abrahamic-isa-longevity",
+    "s-abrahamic-isa-new",
+    "s-abrahamic-isa-orphan-widow"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Job.2.hebrew.json",
+   "sha256": "c04c309ba88f092a690d17bc16a1aab3955e64d6492b478341c0e2356f583ba1",
+   "bytes": 23474,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Job.2?version=hebrew",
+   "retrieved": "2026-11-29T18:20:00Z",
+   "content_type": "existing",
+   "works": [
+    "Job"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah",
+   "licence": "Sefaria: CC-BY-SA",
+   "sayings": [
+    "s-abrahamic-job-destruction",
+    "s-abrahamic-job-friends",
+    "s-abrahamic-job-without-cause"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Mishneh_Torah__Gifts_to_the_Poor.10.hebrew.json",
+   "sha256": "a7f19320259661c794c30a99a505c8c775cf8b9997cf5cf30b615f8fd8fb3ac1",
+   "bytes": 22866,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_Gifts_to_the_Poor.10?version=hebrew",
+   "retrieved": "2026-11-29T18:20:03Z",
+   "content_type": "existing",
+   "works": [
+    "Maimonides, Mishneh Torah, Gifts to the Poor"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Torat Emet 363",
+   "licence": "Sefaria: Public Domain",
+   "sayings": [
+    "s-abrahamic-gifts-independence"
+   ],
+   "sefaria": {
+    "versionTitle": "Torat Emet 363",
+    "license": "Public Domain",
+    "versionSource": "http://www.toratemetfreeware.com/index.html?downloads"
+   }
+  },
+  {
+   "file": "sefaria.org/Mishnah_Bava_Kamma.8.hebrew.json",
+   "sha256": "01ff15e361e98db273bc8c36f4202f5b119baa3c3d12abd88d9513d285f5c9f1",
+   "bytes": 19461,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Mishnah_Bava_Kamma.8?version=hebrew",
+   "retrieved": "2026-11-29T18:20:05Z",
+   "content_type": "existing",
+   "works": [
+    "Mishnah Bava Kamma"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Torat Emet 357",
+   "licence": "Sefaria: Public Domain",
+   "sayings": [
+    "s-abrahamic-damages"
+   ],
+   "sefaria": {
+    "versionTitle": "Torat Emet 357",
+    "license": "Public Domain",
+    "versionSource": "http://www.toratemetfreeware.com/index.html?downloads"
+   }
+  },
+  {
+   "file": "sefaria.org/Mishnah_Eduyot.1.hebrew.json",
+   "sha256": "a1c0bf5fdb7e28e34f55044d6eba700637064bd395388b64a74da2aeb00f0c2c",
+   "bytes": 20121,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Mishnah_Eduyot.1?version=hebrew",
+   "retrieved": "2026-11-29T18:20:08Z",
+   "content_type": "existing",
+   "works": [
+    "Mishnah Eduyot"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Torat Emet 357",
+   "licence": "Sefaria: Public Domain",
+   "sayings": [
+    "s-abrahamic-eduyot-attribution",
+    "s-abrahamic-eduyot-reliance"
+   ],
+   "sefaria": {
+    "versionTitle": "Torat Emet 357",
+    "license": "Public Domain",
+    "versionSource": "http://www.toratemetfreeware.com/index.html?downloads"
+   }
+  },
+  {
+   "file": "sefaria.org/Mishnah_Peah.1.hebrew.json",
+   "sha256": "8a8ac8915940b5b15a5d4db9ca67e5d188d53a311f1b3994bd0d73abc70dbddb",
+   "bytes": 11956,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Mishnah_Peah.1?version=hebrew",
+   "retrieved": "2026-11-29T18:20:10Z",
+   "content_type": "existing",
+   "works": [
+    "Mishnah Peah"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Torat Emet 357",
+   "licence": "Sefaria: Public Domain",
+   "sayings": [
+    "s-abrahamic-peah-admission",
+    "s-abrahamic-peah-size"
+   ],
+   "sefaria": {
+    "versionTitle": "Torat Emet 357",
+    "license": "Public Domain",
+    "versionSource": "http://www.toratemetfreeware.com/index.html?downloads"
+   }
+  },
+  {
+   "file": "sefaria.org/Mishnah_Sheviit.10.hebrew.json",
+   "sha256": "721bb348466186585226625b7a8994af0a1cca67fffb08382a006e9bc42ee4c2",
+   "bytes": 14430,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Mishnah_Sheviit.10?version=hebrew",
+   "retrieved": "2026-11-29T18:20:12Z",
+   "content_type": "existing",
+   "works": [
+    "Mishnah Sheviit"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Torat Emet 357",
+   "licence": "Sefaria: Public Domain",
+   "sayings": [
+    "s-abrahamic-sheviit-prozbul"
+   ],
+   "sefaria": {
+    "versionTitle": "Torat Emet 357",
+    "license": "Public Domain",
+    "versionSource": "http://www.toratemetfreeware.com/index.html?downloads"
+   }
+  },
+  {
+   "file": "sefaria.org/Pirkei_Avot.1.hebrew.json",
+   "sha256": "fd61fe6440056602b62211d2daf6e315c5dd29e5f3433539ba0128bb3359cf57",
+   "bytes": 21109,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Pirkei_Avot.1?version=hebrew",
+   "retrieved": "2026-11-29T18:20:14Z",
+   "content_type": "existing",
+   "works": [
+    "Pirkei Avot"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Torat Emet 357",
+   "licence": "Sefaria: Public Domain",
+   "sayings": [
+    "s-abrahamic-avot-three"
+   ],
+   "sefaria": {
+    "versionTitle": "Torat Emet 357",
+    "license": "Public Domain",
+    "versionSource": "http://www.toratemetfreeware.com/index.html?downloads"
+   }
+  },
+  {
+   "file": "sefaria.org/Proverbs.1.hebrew.json",
+   "sha256": "ba301350dcaa6076b5dde9a5bd124d6ce268a4813b253bf293f1552f72d003c4",
+   "bytes": 23798,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Proverbs.1?version=hebrew",
+   "retrieved": "2026-11-29T18:20:16Z",
+   "content_type": "existing",
+   "works": [
+    "Proverbs"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah",
+   "licence": "Sefaria: CC-BY-SA",
+   "sayings": [
+    "s-abrahamic-prov-hearing",
+    "s-abrahamic-prov-reverence"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Proverbs.18.hebrew.json",
+   "sha256": "571d6b7b1075fc3d65d57a3a04f4055e918638a54b5027812432987a62dcb00a",
+   "bytes": 22371,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Proverbs.18?version=hebrew",
+   "retrieved": "2026-11-29T18:20:18Z",
+   "content_type": "existing",
+   "works": [
+    "Proverbs"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah",
+   "licence": "Sefaria: CC-BY-SA",
+   "sayings": [
+    "s-abrahamic-prov-hearing",
+    "s-abrahamic-prov-reverence"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "thelatinlibrary.com/justinian__digest5.shtml",
+   "sha256": "0a078bdaedfef25f4bd100e035cd834c477b5e13bdebe18d0eace5144a3a5665",
+   "bytes": 136596,
+   "source_url": "https://www.thelatinlibrary.com/justinian/digest5.shtml",
+   "retrieved": "2026-11-29T18:20:20Z",
+   "content_type": "existing",
+   "works": [
+    "Alfenus Varus, Digest, excerpt in Justinian’s Digest"
+   ],
+   "langs": [
+    "lat"
+   ],
+   "edition": null,
+   "licence": "The Latin Library: public-domain texts, free to use",
+   "sayings": [
+    "s-roman-alfenus-identity"
+   ]
+  },
+  {
+   "file": "thelatinlibrary.com/cicero__leg1.shtml",
+   "sha256": "015bb426de88092364f848ce72f064dba24a54eedd6fdcd9ee7ce71c2318de8c",
+   "bytes": 49016,
+   "source_url": "https://www.thelatinlibrary.com/cicero/leg1.shtml",
+   "retrieved": "2026-11-29T18:20:23Z",
+   "content_type": "existing",
+   "works": [
+    "Cicero, De legibus"
+   ],
+   "langs": [
+    "lat"
+   ],
+   "edition": null,
+   "licence": "The Latin Library: public-domain texts, free to use",
+   "sayings": [
+    "s-roman-cicero-divine-law",
+    "s-roman-cicero-reason-in-nature"
+   ]
+  },
+  {
+   "file": "thelatinlibrary.com/cicero__leg2.shtml",
+   "sha256": "99e965f265a2fb27ba5a589b3f1024902a68a51a9f5a3317bb28a7a1220691b5",
+   "bytes": 56957,
+   "source_url": "https://www.thelatinlibrary.com/cicero/leg2.shtml",
+   "retrieved": "2026-11-29T18:20:26Z",
+   "content_type": "existing",
+   "works": [
+    "Cicero, De legibus"
+   ],
+   "langs": [
+    "lat"
+   ],
+   "edition": null,
+   "licence": "The Latin Library: public-domain texts, free to use",
+   "sayings": [
+    "s-roman-cicero-divine-law",
+    "s-roman-cicero-reason-in-nature"
+   ]
+  },
+  {
+   "file": "thelatinlibrary.com/justinian__institutes2.shtml",
+   "sha256": "f7bb57cefd5f25538c6ed26dc25a19e09db1e562c73dc038437f4cbf87d04b15",
+   "bytes": 124935,
+   "source_url": "https://www.thelatinlibrary.com/justinian/institutes2.shtml",
+   "retrieved": "2026-11-29T18:20:29Z",
+   "content_type": "existing",
+   "works": [
+    "Justinian, Institutes"
+   ],
+   "langs": [
+    "lat"
+   ],
+   "edition": null,
+   "licence": "The Latin Library: public-domain texts, free to use",
+   "sayings": [
+    "s-roman-justinian-common-things",
+    "s-roman-justinian-consumables",
+    "s-roman-justinian-replace-flock",
+    "s-roman-justinian-usufruct"
+   ]
+  },
+  {
+   "file": "thelatinlibrary.com/juvenal__6.shtml",
+   "sha256": "6509dc0986fe5dc97d8059548b93e88dc0c25edced9bbaac5724079f9565dcd3",
+   "bytes": 55776,
+   "source_url": "https://www.thelatinlibrary.com/juvenal/6.shtml",
+   "retrieved": "2026-11-29T18:20:32Z",
+   "content_type": "existing",
+   "works": [
+    "Juvenal, Satires"
+   ],
+   "langs": [
+    "lat"
+   ],
+   "edition": null,
+   "licence": "The Latin Library: public-domain texts, free to use",
+   "sayings": [
+    "s-roman-juvenal-guards-question",
+    "s-roman-juvenal-watchers"
+   ]
+  },
+  {
+   "file": "thelatinlibrary.com/lucretius__lucretius1.shtml",
+   "sha256": "3b586e2e0f6b00fe310905fa235068491e462ef2afb3fdcae5e6c37362b87941",
+   "bytes": 83829,
+   "source_url": "https://www.thelatinlibrary.com/lucretius/lucretius1.shtml",
+   "retrieved": "2026-11-29T18:20:35Z",
+   "content_type": "existing",
+   "works": [
+    "Lucretius, De rerum natura"
+   ],
+   "langs": [
+    "lat"
+   ],
+   "edition": null,
+   "licence": "The Latin Library: public-domain texts, free to use",
+   "sayings": [
+    "s-roman-lucretius-death",
+    "s-roman-lucretius-prenatal-mirror",
+    "s-roman-lucretius-reproductive-support",
+    "s-roman-lucretius-seeds"
+   ]
+  },
+  {
+   "file": "thelatinlibrary.com/lucretius__lucretius5.shtml",
+   "sha256": "3c0cf841301bc2e6586af50643fac7526d0a8a7a7bcd1ddd3e6a892f7abc0c74",
+   "bytes": 72419,
+   "source_url": "https://www.thelatinlibrary.com/lucretius/lucretius5.shtml",
+   "retrieved": "2026-11-29T18:20:38Z",
+   "content_type": "existing",
+   "works": [
+    "Lucretius, De rerum natura"
+   ],
+   "langs": [
+    "lat"
+   ],
+   "edition": null,
+   "licence": "The Latin Library: public-domain texts, free to use",
+   "sayings": [
+    "s-roman-lucretius-death",
+    "s-roman-lucretius-prenatal-mirror",
+    "s-roman-lucretius-reproductive-support",
+    "s-roman-lucretius-seeds"
+   ]
+  },
+  {
+   "file": "thelatinlibrary.com/justinian__digest7.shtml",
+   "sha256": "12794031acb9509e2a420e0df8d04a4aaad4d02592cc9bcbb4df0a01f1adc577",
+   "bytes": 117748,
+   "source_url": "https://www.thelatinlibrary.com/justinian/digest7.shtml",
+   "retrieved": "2026-11-29T18:20:41Z",
+   "content_type": "existing",
+   "works": [
+    "Paul, On Vitellius III, excerpt in Justinian’s Digest"
+   ],
+   "langs": [
+    "lat"
+   ],
+   "edition": null,
+   "licence": "The Latin Library: public-domain texts, free to use",
+   "sayings": [
+    "s-roman-paul-usufruct"
+   ]
+  },
+  {
+   "file": "thelatinlibrary.com/aquinas__q1.13.shtml",
+   "sha256": "e5dfb1e6820d05d7ff5966ff38976677435faf4b92f7a3d87a80da8903d00331",
+   "bytes": 61730,
+   "source_url": "https://www.thelatinlibrary.com/aquinas/q1.13.shtml",
+   "retrieved": "2026-11-29T18:20:48Z",
+   "content_type": "existing",
+   "works": [
+    "Thomas Aquinas, Summa theologiae"
+   ],
+   "langs": [
+    "lat"
+   ],
+   "edition": null,
+   "licence": "The Latin Library: public-domain texts, free to use",
+   "sayings": [
+    "s-abrahamic-aquinas-being-good",
+    "s-abrahamic-aquinas-creation-order",
+    "s-abrahamic-aquinas-good-as-being",
+    "s-abrahamic-aquinas-inequality",
+    "s-abrahamic-aquinas-kinds",
+    "s-abrahamic-aquinas-mixed",
+    "s-abrahamic-aquinas-other-universe",
+    "s-abrahamic-aquinas-perish",
+    "s-abrahamic-aquinas-subsistence"
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/春秋繁露__卷11.json",
+   "sha256": "2934352cca6de51c9441538fa0e4a0feba7e70b490db161d159b04c9ce3e672f",
+   "bytes": 15114,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E6%98%A5%E7%A7%8B%E7%B9%81%E9%9C%B2/%E5%8D%B711",
+   "retrieved": "2026-11-29T18:20:49Z",
+   "content_type": "existing",
+   "works": [
+    "Chunqiu fanlu"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-chunqiu-fanlu-filial-conduct",
+    "s-chinese-chunqiu-fanlu-five-generations"
+   ],
+   "wikisource": [
+    {
+     "title": "春秋繁露/卷11",
+     "revid": 50816,
+     "timestamp": "2007-01-26T16:25:40Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/黃帝內經__靈樞第十卷.json",
+   "sha256": "e111efd41cfaad2a6caea9b4e2285a23e24ca269688d343ec0529fd7d613f867",
+   "bytes": 19929,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E9%9D%88%E6%A8%9E%E7%AC%AC%E5%8D%81%E5%8D%B7",
+   "retrieved": "2026-11-29T18:20:56Z",
+   "content_type": "existing",
+   "works": [
+    "Huangdi neijing, Lingshu"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-lingshu-harm-from-needling",
+    "s-chinese-lingshu-two-vulnerabilities"
+   ],
+   "wikisource": [
+    {
+     "title": "黃帝內經/靈樞第十卷",
+     "revid": 1529478,
+     "timestamp": "2019-01-14T10:04:25Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/黃帝內經__素問第一卷.json",
+   "sha256": "8291b6ea79df16e4fabf6701442c126935e97f0caa5fef655384c07a3707bb1b",
+   "bytes": 13603,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%B8%80%E5%8D%B7",
+   "retrieved": "2026-11-29T18:21:02Z",
+   "content_type": "existing",
+   "works": [
+    "Huangdi neijing, Suwen"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-suwen-digging-a-well-when-thirsty",
+    "s-chinese-suwen-excess-and-restraint",
+    "s-chinese-suwen-nourish-yang-and-yin",
+    "s-chinese-suwen-treat-before-illness"
+   ],
+   "wikisource": [
+    {
+     "title": "黃帝內經/素問第一卷",
+     "revid": 2083230,
+     "timestamp": "2021-10-17T14:30:13Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/黃帝內經__素問第十九卷.json",
+   "sha256": "a8d45a4c04de25c3ba0bca5703339a68ac30b2cc783b63992fe357a866c3d287",
+   "bytes": 19062,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E5%8D%81%E4%B9%9D%E5%8D%B7",
+   "retrieved": "2026-11-29T18:21:09Z",
+   "content_type": "existing",
+   "works": [
+    "Huangdi neijing, Suwen"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-suwen-digging-a-well-when-thirsty",
+    "s-chinese-suwen-excess-and-restraint",
+    "s-chinese-suwen-nourish-yang-and-yin",
+    "s-chinese-suwen-treat-before-illness"
+   ],
+   "wikisource": [
+    {
+     "title": "黃帝內經/素問第十九卷",
+     "revid": 2086230,
+     "timestamp": "2021-11-06T13:47:38Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/難經本義__卷下.json",
+   "sha256": "2851b6c2c8d74e7f25f795b3a3458c32f6a43a9bc8d859ddf492e83582e08d52",
+   "bytes": 26587,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E9%9B%A3%E7%B6%93%E6%9C%AC%E7%BE%A9/%E5%8D%B7%E4%B8%8B",
+   "retrieved": "2026-11-29T18:21:17Z",
+   "content_type": "existing",
+   "works": [
+    "Nanjing"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-nanjing-five-checks-on-excess",
+    "s-chinese-nanjing-protect-the-next-organ"
+   ],
+   "wikisource": [
+    {
+     "title": "難經本義/卷下",
+     "revid": 1324900,
+     "timestamp": "2017-11-23T09:39:38Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/傷寒論.json",
+   "sha256": "dee64aae0589c44779b9a20fa6b4654d6e2bce251f1d7ee1b46782be00572773",
+   "bytes": 133890,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E5%82%B7%E5%AF%92%E8%AB%96",
+   "retrieved": "2026-11-29T18:21:24Z",
+   "content_type": "existing",
+   "works": [
+    "Shanghan lun"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-shanghan-reread-after-treatment",
+    "s-chinese-shanghan-sign-after-purging"
+   ],
+   "wikisource": [
+    {
+     "title": "傷寒論",
+     "revid": 2607901,
+     "timestamp": "2025-10-18T22:56:23Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/史記__卷130.json",
+   "sha256": "39c7d511ebe901095aabb490870b819d597a8189cf6322731120fce6d4a1b7fa",
+   "bytes": 29435,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E5%8F%B2%E8%A8%98/%E5%8D%B7130",
+   "retrieved": "2026-11-29T18:21:31Z",
+   "content_type": "existing",
+   "works": [
+    "Shiji, Taishigong zixu"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-sima-tan-order-of-four-seasons"
+   ],
+   "wikisource": [
+    {
+     "title": "史記 (維基文庫點校本)/卷130",
+     "revid": 13509856,
+     "timestamp": "2026-11-24T22:14:32Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/退溪先生文集__卷之七.json",
+   "sha256": "e725dc990d7217bc334c865de6154faadb96dde664b956ceb30f5b1c32e4d43c",
+   "bytes": 77383,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E9%80%80%E6%BA%AA%E5%85%88%E7%94%9F%E6%96%87%E9%9B%86/%E5%8D%B7%E4%B9%8B%E4%B8%83",
+   "retrieved": "2026-11-29T18:21:38Z",
+   "content_type": "existing",
+   "works": [
+    "Yi Hwang (T’oegye), Ten Diagrams of Sage Learning"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-korean-toegye-principle-and-feelings"
+   ],
+   "wikisource": [
+    {
+     "title": "退溪先生文集/卷之七",
+     "revid": 6086685,
+     "timestamp": "2026-06-03T18:07:04Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/栗谷先生全書__卷九.json",
+   "sha256": "87c8f92b774dd9b2747c140ecbbc6436f94a55b15effb4b4aae81967883c90c4",
+   "bytes": 56471,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E6%A0%97%E8%B0%B7%E5%85%88%E7%94%9F%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B9%9D",
+   "retrieved": "2026-11-29T18:21:45Z",
+   "content_type": "existing",
+   "works": [
+    "Yi I (Yulgok), Reply to Sŏng Hon"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-korean-yulgok-what-issues"
+   ],
+   "wikisource": [
+    {
+     "title": "栗谷先生全書/卷九",
+     "revid": 2442591,
+     "timestamp": "2024-07-31T15:25:40Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/史記__卷006.json",
+   "sha256": "82b25539b9950f90f3c5952be5723b826bedbb50a4533d43d5601c011c4c1153",
+   "bytes": 49191,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E5%8F%B2%E8%A8%98/%E5%8D%B7006",
+   "retrieved": "2026-11-29T18:21:52Z",
+   "content_type": "existing",
+   "works": [
+    "史記"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-shiji-jiran-harvests",
+    "s-chinese-shiji-pingzhun",
+    "s-chinese-shiji-qin-water-rule",
+    "s-chinese-shiji-unbidden-supply",
+    "s-chinese-shiji-zouyan-five-powers"
+   ],
+   "wikisource": [
+    {
+     "title": "史記 (維基文庫點校本)/卷006",
+     "revid": 13508767,
+     "timestamp": "2026-11-24T21:57:15Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/史記__卷030.json",
+   "sha256": "e83a85eab969e0ab6a9b6458d281a3376e5a3a313adc05196fd638d0a196660c",
+   "bytes": 20327,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E5%8F%B2%E8%A8%98/%E5%8D%B7030",
+   "retrieved": "2026-11-29T18:21:59Z",
+   "content_type": "existing",
+   "works": [
+    "史記"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-shiji-jiran-harvests",
+    "s-chinese-shiji-pingzhun",
+    "s-chinese-shiji-qin-water-rule",
+    "s-chinese-shiji-unbidden-supply",
+    "s-chinese-shiji-zouyan-five-powers"
+   ],
+   "wikisource": [
+    {
+     "title": "史記 (維基文庫點校本)/卷030",
+     "revid": 13508980,
+     "timestamp": "2026-11-24T22:00:29Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/史記__卷074.json",
+   "sha256": "215f9c6789c2455a12ed82e21af968a1f568f91c587d281838ca2408dfc551fd",
+   "bytes": 6031,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E5%8F%B2%E8%A8%98/%E5%8D%B7074",
+   "retrieved": "2026-11-29T18:22:05Z",
+   "content_type": "existing",
+   "works": [
+    "史記"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-shiji-jiran-harvests",
+    "s-chinese-shiji-pingzhun",
+    "s-chinese-shiji-qin-water-rule",
+    "s-chinese-shiji-unbidden-supply",
+    "s-chinese-shiji-zouyan-five-powers"
+   ],
+   "wikisource": [
+    {
+     "title": "史記 (維基文庫點校本)/卷074",
+     "revid": 13509376,
+     "timestamp": "2026-11-24T22:06:55Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/史記__卷129.json",
+   "sha256": "ecfbca47112df78f111a7156739273660fb1522573ea902f1fb9aa48378e5a84",
+   "bytes": 18929,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E5%8F%B2%E8%A8%98/%E5%8D%B7129",
+   "retrieved": "2026-11-29T18:22:12Z",
+   "content_type": "existing",
+   "works": [
+    "史記"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-shiji-jiran-harvests",
+    "s-chinese-shiji-pingzhun",
+    "s-chinese-shiji-qin-water-rule",
+    "s-chinese-shiji-unbidden-supply",
+    "s-chinese-shiji-zouyan-five-powers"
+   ],
+   "wikisource": [
+    {
+     "title": "史記 (維基文庫點校本)/卷129",
+     "revid": 13509853,
+     "timestamp": "2026-11-24T22:14:30Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/呂氏春秋__卷一.json",
+   "sha256": "c783ac7bc15ac43f886a75f983701e31a10b135a43ce572f8f0d679c8f17e0af",
+   "bytes": 26918,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E5%91%82%E6%B0%8F%E6%98%A5%E7%A7%8B/%E5%8D%B7%E4%B8%80",
+   "retrieved": "2026-11-29T18:22:19Z",
+   "content_type": "existing",
+   "works": [
+    "呂氏春秋"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-lushi-changed-ford",
+    "s-chinese-lushi-forced-life",
+    "s-chinese-lushi-laws-and-time",
+    "s-chinese-lushi-omens",
+    "s-chinese-lushi-spring-nests",
+    "s-chinese-lushi-water-after-fire",
+    "s-chinese-lushi-zihuazi-ranks"
+   ],
+   "wikisource": [
+    {
+     "title": "呂氏春秋注/孟春紀",
+     "revid": 2178555,
+     "timestamp": "2022-09-12T13:27:56Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/呂氏春秋__卷二.json",
+   "sha256": "187b3f2db35c1ba3f2e5aeb66fb3325a20038ddbdb2c2e269c7d4a8f5ed846d1",
+   "bytes": 19952,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E5%91%82%E6%B0%8F%E6%98%A5%E7%A7%8B/%E5%8D%B7%E4%BA%8C",
+   "retrieved": "2026-11-29T18:22:25Z",
+   "content_type": "existing",
+   "works": [
+    "呂氏春秋"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-lushi-changed-ford",
+    "s-chinese-lushi-forced-life",
+    "s-chinese-lushi-laws-and-time",
+    "s-chinese-lushi-omens",
+    "s-chinese-lushi-spring-nests",
+    "s-chinese-lushi-water-after-fire",
+    "s-chinese-lushi-zihuazi-ranks"
+   ],
+   "wikisource": [
+    {
+     "title": "呂氏春秋注/仲春紀",
+     "revid": 2178553,
+     "timestamp": "2022-09-12T13:27:12Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/呂氏春秋__卷十三.json",
+   "sha256": "48a685fdfa834decc1cfffea19eb1c97650aaa53146ca527b8d7e4b4ba37637e",
+   "bytes": 14447,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E5%91%82%E6%B0%8F%E6%98%A5%E7%A7%8B/%E5%8D%B7%E5%8D%81%E4%B8%89",
+   "retrieved": "2026-11-29T18:22:32Z",
+   "content_type": "existing",
+   "works": [
+    "呂氏春秋"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-lushi-changed-ford",
+    "s-chinese-lushi-forced-life",
+    "s-chinese-lushi-laws-and-time",
+    "s-chinese-lushi-omens",
+    "s-chinese-lushi-spring-nests",
+    "s-chinese-lushi-water-after-fire",
+    "s-chinese-lushi-zihuazi-ranks"
+   ],
+   "wikisource": [
+    {
+     "title": "呂氏春秋/卷十三",
+     "revid": 2327720,
+     "timestamp": "2023-10-29T10:07:45Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/呂氏春秋__卷十五.json",
+   "sha256": "42461e0b61d6f2810ca999c1f8471ed107e3a3c2f052989e43bdd09ffcd04bc1",
+   "bytes": 24078,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E5%91%82%E6%B0%8F%E6%98%A5%E7%A7%8B/%E5%8D%B7%E5%8D%81%E4%BA%94",
+   "retrieved": "2026-11-29T18:22:39Z",
+   "content_type": "existing",
+   "works": [
+    "呂氏春秋"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-lushi-changed-ford",
+    "s-chinese-lushi-forced-life",
+    "s-chinese-lushi-laws-and-time",
+    "s-chinese-lushi-omens",
+    "s-chinese-lushi-spring-nests",
+    "s-chinese-lushi-water-after-fire",
+    "s-chinese-lushi-zihuazi-ranks"
+   ],
+   "wikisource": [
+    {
+     "title": "呂氏春秋/卷十五",
+     "revid": 2327722,
+     "timestamp": "2023-10-29T10:07:50Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/太平經__02.json",
+   "sha256": "4c6a9dbf2be545199e11f6ced6873d38a96808148723c995c6f8fdb62bcdd841",
+   "bytes": 21080,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E5%A4%AA%E5%B9%B3%E7%B6%93/02",
+   "retrieved": "2026-11-29T18:22:45Z",
+   "content_type": "existing",
+   "works": [
+    "太平經"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-taiping-inherited-burden"
+   ],
+   "wikisource": [
+    {
+     "title": "太平經/02",
+     "revid": 1171321,
+     "timestamp": "2017-07-24T03:51:41Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/日知錄集釋__13.json",
+   "sha256": "ba9e2c7a4a0caf025609673b9b32b28eadf3b2bcbc2a59ab2541eacf5830b6fb",
+   "bytes": 87686,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E6%97%A5%E7%9F%A5%E9%8C%84%E9%9B%86%E9%87%8B/13",
+   "retrieved": "2026-11-29T18:22:52Z",
+   "content_type": "existing",
+   "works": [
+    "日知錄"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-gu-yanwu-commoner",
+    "s-chinese-gu-yanwu-two-endings"
+   ],
+   "wikisource": [
+    {
+     "title": "日知錄集釋/13",
+     "revid": 1305206,
+     "timestamp": "2017-09-03T02:44:53Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/封建論_(柳宗元).json",
+   "sha256": "3892569cf1be2946374c16eb01159ceebc9e021dc02e763d34b3d7e6932c5722",
+   "bytes": 6651,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E5%B0%81%E5%BB%BA%E8%AB%96_%28%E6%9F%B3%E5%AE%97%E5%85%83%29",
+   "retrieved": "2026-11-29T18:22:59Z",
+   "content_type": "existing",
+   "works": [
+    "柳宗元《封建論》"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-liu-zongyuan-enfeoffment"
+   ],
+   "wikisource": [
+    {
+     "title": "封建論 (柳宗元)",
+     "revid": 11121019,
+     "timestamp": "2026-10-06T03:10:46Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/詩經__木瓜.json",
+   "sha256": "bd770de00ddd091e9ecd0d8215b0004b4587e9cbe880d7044e5f692b262f2deb",
+   "bytes": 1064,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E8%A9%A9%E7%B6%93/%E6%9C%A8%E7%93%9C",
+   "retrieved": "2026-11-29T18:23:05Z",
+   "content_type": "existing",
+   "works": [
+    "毛詩小序",
+    "詩經"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-mao-mugua-preface",
+    "s-chinese-shijing-dang-mirror",
+    "s-chinese-shijing-mugua-lasting-affection",
+    "s-chinese-shijing-wenwang-ancestor",
+    "s-chinese-shijing-wenwang-changing-mandate",
+    "s-chinese-shijing-wenwang-command",
+    "s-chinese-shijing-wenwang-example"
+   ],
+   "wikisource": [
+    {
+     "title": "詩經/木瓜",
+     "revid": 2387058,
+     "timestamp": "2024-04-07T14:06:31Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/淮南子__主術訓.json",
+   "sha256": "7c8b5d0f57b745eee500f35cbcd39ddb71db601d87384f8a7d3e32505461d34e",
+   "bytes": 36185,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E6%B7%AE%E5%8D%97%E5%AD%90/%E4%B8%BB%E8%A1%93%E8%A8%93",
+   "retrieved": "2026-11-29T18:23:12Z",
+   "content_type": "existing",
+   "works": [
+    "淮南子"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-huainanzi-palace",
+    "s-chinese-huainanzi-yaolue-zhushu"
+   ],
+   "wikisource": [
+    {
+     "title": "淮南子/主術訓",
+     "revid": 1513234,
+     "timestamp": "2018-11-11T10:10:28Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/淮南子__要略.json",
+   "sha256": "59cb4fc7fff9210ff787ac1d0a696e04832a8c7afd699686a8cd964f2a84a829",
+   "bytes": 12843,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E6%B7%AE%E5%8D%97%E5%AD%90/%E8%A6%81%E7%95%A5",
+   "retrieved": "2026-11-29T18:23:19Z",
+   "content_type": "existing",
+   "works": [
+    "淮南子"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-huainanzi-palace",
+    "s-chinese-huainanzi-yaolue-zhushu"
+   ],
+   "wikisource": [
+    {
+     "title": "淮南子/要略",
+     "revid": 9458285,
+     "timestamp": "2026-09-08T09:22:04Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/漢書__卷021.json",
+   "sha256": "d90cf123e21c5a8707703f7ec3bb74f4e94f81a94a353c601d64941ed132996e",
+   "bytes": 65347,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E6%BC%A2%E6%9B%B8/%E5%8D%B7021",
+   "retrieved": "2026-11-29T18:23:26Z",
+   "content_type": "existing",
+   "works": [
+    "漢書"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-hanshu-han-fire",
+    "s-chinese-hanshu-likui-grain",
+    "s-chinese-hanshu-succession-mother-child"
+   ],
+   "wikisource": [
+    {
+     "title": "漢書/卷021",
+     "revid": 1373695,
+     "timestamp": "2018-02-24T21:12:41Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/漢書__卷024上.json",
+   "sha256": "f6e3f3649611dcb9233b39c545942ff1b84b8f07bd241f8beeb985691343b97b",
+   "bytes": 49266,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E6%BC%A2%E6%9B%B8/%E5%8D%B7024%E4%B8%8A",
+   "retrieved": "2026-11-29T18:23:33Z",
+   "content_type": "existing",
+   "works": [
+    "漢書"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-hanshu-han-fire",
+    "s-chinese-hanshu-likui-grain",
+    "s-chinese-hanshu-succession-mother-child"
+   ],
+   "wikisource": [
+    {
+     "title": "漢書/卷024",
+     "revid": 7498330,
+     "timestamp": "2026-06-12T07:01:59Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/漢書__卷025下.json",
+   "sha256": "026578637df7fc5ccc52e9f718ad39c21509780d342e3024c057d08a2a6990b7",
+   "bytes": 61429,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E6%BC%A2%E6%9B%B8/%E5%8D%B7025%E4%B8%8B",
+   "retrieved": "2026-11-29T18:23:40Z",
+   "content_type": "existing",
+   "works": [
+    "漢書"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-hanshu-han-fire",
+    "s-chinese-hanshu-likui-grain",
+    "s-chinese-hanshu-succession-mother-child"
+   ],
+   "wikisource": [
+    {
+     "title": "漢書/卷025",
+     "revid": 7498608,
+     "timestamp": "2026-06-12T07:04:52Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/焚書__卷3.json",
+   "sha256": "fc6bf7752f978c3eec941ca0beb84e8326542e814f35a817916644afaee44f6f",
+   "bytes": 96460,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E7%84%9A%E6%9B%B8/%E5%8D%B73",
+   "retrieved": "2026-11-29T18:23:47Z",
+   "content_type": "existing",
+   "works": [
+    "焚書"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-li-zhi-borrowed-judgment",
+    "s-chinese-li-zhi-child-heart"
+   ],
+   "wikisource": [
+    {
+     "title": "焚書/卷3",
+     "revid": 7904681,
+     "timestamp": "2026-06-28T01:39:59Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/病梅館記.json",
+   "sha256": "91fdbb257bb4ca9e92ba7f5f5d2ac10fd15856b079f035036b221b4b585cb1e5",
+   "bytes": 1649,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E7%97%85%E6%A2%85%E9%A4%A8%E8%A8%98",
+   "retrieved": "2026-11-29T18:23:54Z",
+   "content_type": "existing",
+   "works": [
+    "病梅館記"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-gong-plums-observation",
+    "s-chinese-gong-plums-pledge",
+    "s-chinese-gong-plums-premium"
+   ],
+   "wikisource": [
+    {
+     "title": "病梅館記",
+     "revid": 2190365,
+     "timestamp": "2022-11-05T15:16:01Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/神滅論.json",
+   "sha256": "0a2f78e0addcb318347d88ed642d8e5cfabbd6cd3232e8ab3b277ff12eab8d80",
+   "bytes": 8192,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E7%A5%9E%E6%BB%85%E8%AB%96",
+   "retrieved": "2026-11-29T18:24:00Z",
+   "content_type": "existing",
+   "works": [
+    "神滅論"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-fan-zhen-form-function"
+   ],
+   "wikisource": [
+    {
+     "title": "神滅論",
+     "revid": 877306,
+     "timestamp": "2017-06-07T23:56:20Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/禮記__月令.json",
+   "sha256": "d9f2caf43c020e344074bdfbe3232d9bda0602e3ea7d339878911a87b7f47d4b",
+   "bytes": 20269,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E7%A6%AE%E8%A8%98/%E6%9C%88%E4%BB%A4",
+   "retrieved": "2026-11-29T18:24:07Z",
+   "content_type": "existing",
+   "works": [
+    "禮記"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-liji-spring-nests"
+   ],
+   "wikisource": [
+    {
+     "title": "禮記/月令",
+     "revid": 11117084,
+     "timestamp": "2026-10-02T08:40:46Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/管子__第80篇輕重甲.json",
+   "sha256": "c73f080a0892c03dd1525b5255aa3163fcd780f9ada987429a7c1df5a5946ae9",
+   "bytes": 14787,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E7%AE%A1%E5%AD%90/%E7%AC%AC80%E7%AF%87%E8%BC%95%E9%87%8D%E7%94%B2",
+   "retrieved": "2026-11-29T18:24:13Z",
+   "content_type": "existing",
+   "works": [
+    "管子"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-guanzi-people-and-stores",
+    "s-chinese-guanzi-qingzhong-no-fixed-calculation"
+   ],
+   "wikisource": [
+    {
+     "title": "管子/第80篇輕重甲",
+     "revid": 2325793,
+     "timestamp": "2023-10-25T04:51:32Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/訓儉示康.json",
+   "sha256": "8ed45930cdbe0148c211eb68ca145f9d2640cb3eb13ad85360aa89f24d360c97",
+   "bytes": 3738,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E8%A8%93%E5%84%89%E7%A4%BA%E5%BA%B7",
+   "retrieved": "2026-11-29T18:24:20Z",
+   "content_type": "existing",
+   "works": [
+    "訓儉示康"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-sima-guang-acquired-habits"
+   ],
+   "wikisource": [
+    {
+     "title": "訓儉示康",
+     "revid": 124549,
+     "timestamp": "2008-09-04T14:56:47Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/詩經__文王.json",
+   "sha256": "9318ce48bb3c580de36fa3ea9b438644e6dbb893e9763bf70510c6bebd410898",
+   "bytes": 1647,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E8%A9%A9%E7%B6%93/%E6%96%87%E7%8E%8B",
+   "retrieved": "2026-11-29T18:24:26Z",
+   "content_type": "existing",
+   "works": [
+    "詩經"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-shijing-dang-mirror",
+    "s-chinese-shijing-mugua-lasting-affection",
+    "s-chinese-shijing-wenwang-ancestor",
+    "s-chinese-shijing-wenwang-changing-mandate",
+    "s-chinese-shijing-wenwang-command",
+    "s-chinese-shijing-wenwang-example"
+   ],
+   "wikisource": [
+    {
+     "title": "詩經/文王",
+     "revid": 8738399,
+     "timestamp": "2026-08-29T03:45:24Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/詩經__蕩.json",
+   "sha256": "0c9e82b9fa740e47f638cf266180f921b31d204d23c0b7736d41167e6ba79693",
+   "bytes": 1835,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E8%A9%A9%E7%B6%93/%E8%95%A9",
+   "retrieved": "2026-11-29T18:24:33Z",
+   "content_type": "existing",
+   "works": [
+    "詩經"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-shijing-dang-mirror",
+    "s-chinese-shijing-mugua-lasting-affection",
+    "s-chinese-shijing-wenwang-ancestor",
+    "s-chinese-shijing-wenwang-changing-mandate",
+    "s-chinese-shijing-wenwang-command",
+    "s-chinese-shijing-wenwang-example"
+   ],
+   "wikisource": [
+    {
+     "title": "詩經/蕩",
+     "revid": 8738419,
+     "timestamp": "2026-08-29T03:47:04Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/讀通鑒論__卷01.json",
+   "sha256": "ac4647a6e243aa4146d560b6e7d9e58120147e04794e544e6b6e4aa22d7110fd",
+   "bytes": 11159,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E8%AE%80%E9%80%9A%E9%91%92%E8%AB%96/%E5%8D%B701",
+   "retrieved": "2026-11-29T18:24:39Z",
+   "content_type": "existing",
+   "works": [
+    "讀通鑒論"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-wang-fuzhi-tendency-and-principle"
+   ],
+   "wikisource": [
+    {
+     "title": "讀通鑒論/卷01",
+     "revid": 2306224,
+     "timestamp": "2023-08-06T18:22:49Z"
+    }
+   ]
+  },
+  {
+   "file": "zh.wikisource.org/鹽鐵論__卷一.json",
+   "sha256": "7c9eb64d0d1d37feb3401e83d5b86f873c169c92f8162b13a47c0734f18310b1",
+   "bytes": 21762,
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E9%B9%BD%E9%90%B5%E8%AB%96/%E5%8D%B7%E4%B8%80",
+   "retrieved": "2026-11-29T18:24:52Z",
+   "content_type": "existing",
+   "works": [
+    "鹽鐵論"
+   ],
+   "langs": [
+    "lzh"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-chinese-yantielun-bulk-purchases",
+    "s-chinese-yantielun-competing-with-people",
+    "s-chinese-yantielun-frontier-expenses",
+    "s-chinese-yantielun-official-price-rule"
+   ],
+   "wikisource": [
+    {
+     "title": "鹽鐵論/卷01",
+     "revid": 11127048,
+     "timestamp": "2026-10-12T19:23:35Z"
+    }
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/an6.55_root-pli-ms.json",
+   "sha256": "e78e5c54667c064b4f5089d9daa2c3370729d7f06ab2162fa2c7436f1c8b63b2",
+   "bytes": 10254,
+   "source_url": "https://raw.githubusercontent.com/suttacentral/bilara-data/published/root/pli/ms/sutta/an/an6/an6.55_root-pli-ms.json",
+   "retrieved": "2026-11-29T18:24:53Z",
+   "content_type": "existing",
+   "works": [
+    "Aṅguttara Nikāya · Soṇasutta"
+   ],
+   "langs": [
+    "pli"
+   ],
+   "edition": null,
+   "licence": "SuttaCentral bilara-data root text, CC0",
+   "sayings": [
+    "s-buddhist-lute-and-effort"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/dn16_root-pli-ms.json",
+   "sha256": "b876c751764f72fecd74c6dd3af7adc243d4f7a695c6002583100d80ec83e159",
+   "bytes": 193334,
+   "source_url": "https://raw.githubusercontent.com/suttacentral/bilara-data/published/root/pli/ms/sutta/dn/dn16_root-pli-ms.json",
+   "retrieved": "2026-11-29T18:24:55Z",
+   "content_type": "existing",
+   "works": [
+    "Dīgha Nikāya · Mahāparinibbānasutta"
+   ],
+   "langs": [
+    "pli"
+   ],
+   "edition": null,
+   "licence": "SuttaCentral bilara-data root text, CC0",
+   "sayings": [
+    "s-buddhist-teaching-after-death"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/dn2_root-pli-ms.json",
+   "sha256": "618bd8b69cda5bc6f316ded24faed55753a59142d60a3452414633f19c72477e",
+   "bytes": 88116,
+   "source_url": "https://raw.githubusercontent.com/suttacentral/bilara-data/published/root/pli/ms/sutta/dn/dn2_root-pli-ms.json",
+   "retrieved": "2026-11-29T18:24:57Z",
+   "content_type": "existing",
+   "works": [
+    "Dīgha Nikāya · Sāmaññaphalasutta"
+   ],
+   "langs": [
+    "pli"
+   ],
+   "edition": null,
+   "licence": "SuttaCentral bilara-data root text, CC0",
+   "sayings": [
+    "s-buddhist-acknowledging-a-wrong",
+    "s-buddhist-cost-of-the-killing"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/mn61_root-pli-ms.json",
+   "sha256": "36e006d9be69c0646ad6dc98deb1677dbd91dae933eb7aa34a787a6fe2cfbf78",
+   "bytes": 18275,
+   "source_url": "https://raw.githubusercontent.com/suttacentral/bilara-data/published/root/pli/ms/sutta/mn/mn61_root-pli-ms.json",
+   "retrieved": "2026-11-29T18:24:59Z",
+   "content_type": "existing",
+   "works": [
+    "Majjhima Nikāya · Ambalaṭṭhikarāhulovādasutta"
+   ],
+   "langs": [
+    "pli"
+   ],
+   "edition": null,
+   "licence": "SuttaCentral bilara-data root text, CC0",
+   "sayings": [
+    "s-buddhist-examining-action"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn22.59_root-pli-ms.json",
+   "sha256": "bee5f0d60667161a14d78e4710b96710fca3bfc44025f4bffb0b0f61789ffbae",
+   "bytes": 5682,
+   "source_url": "https://raw.githubusercontent.com/suttacentral/bilara-data/published/root/pli/ms/sutta/sn/sn22/sn22.59_root-pli-ms.json",
+   "retrieved": "2026-11-29T18:25:01Z",
+   "content_type": "existing",
+   "works": [
+    "Saṁyutta Nikāya · Anattalakkhaṇasutta"
+   ],
+   "langs": [
+    "pli"
+   ],
+   "edition": null,
+   "licence": "SuttaCentral bilara-data root text, CC0",
+   "sayings": [
+    "s-buddhist-appropriating-the-aggregates",
+    "s-buddhist-disenchantment-and-release",
+    "s-buddhist-form-resists-command"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn56.11_root-pli-ms.json",
+   "sha256": "c733b9ad6007f88b95bedd8904599f76d9b7fa999be2d56b9cd87c5acb4550d7",
+   "bytes": 7858,
+   "source_url": "https://raw.githubusercontent.com/suttacentral/bilara-data/published/root/pli/ms/sutta/sn/sn56/sn56.11_root-pli-ms.json",
+   "retrieved": "2026-11-29T18:25:03Z",
+   "content_type": "existing",
+   "works": [
+    "Saṁyutta Nikāya · Dhammacakkappavattanasutta"
+   ],
+   "langs": [
+    "pli"
+   ],
+   "edition": null,
+   "licence": "SuttaCentral bilara-data root text, CC0",
+   "sayings": [
+    "s-buddhist-abandoning-the-origin",
+    "s-buddhist-developing-the-path",
+    "s-buddhist-eightfold-middle-path",
+    "s-buddhist-realizing-cessation",
+    "s-buddhist-relinquishing-craving",
+    "s-buddhist-three-cravings",
+    "s-buddhist-understanding-suffering"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn12.15_root-pli-ms.json",
+   "sha256": "d4a413af2f647706d83cd0a0840ba7643f5971893c752b78d7ba5858ca4cae4d",
+   "bytes": 2105,
+   "source_url": "https://raw.githubusercontent.com/suttacentral/bilara-data/published/root/pli/ms/sutta/sn/sn12/sn12.15_root-pli-ms.json",
+   "retrieved": "2026-11-29T18:25:05Z",
+   "content_type": "existing",
+   "works": [
+    "Saṁyutta Nikāya · Kaccānagottasutta"
+   ],
+   "langs": [
+    "pli"
+   ],
+   "edition": null,
+   "licence": "SuttaCentral bilara-data root text, CC0",
+   "sayings": [
+    "s-buddhist-two-extremes-of-existence"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn12.67_root-pli-ms.json",
+   "sha256": "028bdba671fd9bcdac6efeadf22ade00515bcfb010545c9d5fd3063ef2e8feda",
+   "bytes": 6846,
+   "source_url": "https://raw.githubusercontent.com/suttacentral/bilara-data/published/root/pli/ms/sutta/sn/sn12/sn12.67_root-pli-ms.json",
+   "retrieved": "2026-11-29T18:25:07Z",
+   "content_type": "existing",
+   "works": [
+    "Saṁyutta Nikāya · Naḷakalāpīsutta"
+   ],
+   "langs": [
+    "pli"
+   ],
+   "edition": null,
+   "licence": "SuttaCentral bilara-data root text, CC0",
+   "sayings": [
+    "s-buddhist-remove-either-bundle",
+    "s-buddhist-two-bundles-of-reeds"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn12.20_root-pli-ms.json",
+   "sha256": "2addcbe74e0120785c6c00d1747d8ca4d001b98300a46773a071a87b0a8a42dd",
+   "bytes": 5245,
+   "source_url": "https://raw.githubusercontent.com/suttacentral/bilara-data/published/root/pli/ms/sutta/sn/sn12/sn12.20_root-pli-ms.json",
+   "retrieved": "2026-11-29T18:25:09Z",
+   "content_type": "existing",
+   "works": [
+    "Saṁyutta Nikāya · Paccayasutta"
+   ],
+   "langs": [
+    "pli"
+   ],
+   "edition": null,
+   "licence": "SuttaCentral bilara-data root text, CC0",
+   "sayings": [
+    "s-buddhist-specific-conditionality-stands"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn12.1_root-pli-ms.json",
+   "sha256": "a02ec93b89300078c7aae9ba0d944bd25d1b71ff6bb48f8573b39c3966cc2528",
+   "bytes": 2508,
+   "source_url": "https://raw.githubusercontent.com/suttacentral/bilara-data/published/root/pli/ms/sutta/sn/sn12/sn12.1_root-pli-ms.json",
+   "retrieved": "2026-11-29T18:25:11Z",
+   "content_type": "existing",
+   "works": [
+    "Saṁyutta Nikāya · Paṭiccasamuppādasutta"
+   ],
+   "langs": [
+    "pli"
+   ],
+   "edition": null,
+   "licence": "SuttaCentral bilara-data root text, CC0",
+   "sayings": [
+    "s-buddhist-twelve-links-arising",
+    "s-buddhist-twelve-links-cessation"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn15.1_root-pli-ms.json",
+   "sha256": "157a0ebcde42ccfa9cc46fcadfa171e3e5e824d8b436f2cf2c393e4a5fe6f210",
+   "bytes": 1734,
+   "source_url": "https://raw.githubusercontent.com/suttacentral/bilara-data/published/root/pli/ms/sutta/sn/sn15/sn15.1_root-pli-ms.json",
+   "retrieved": "2026-11-29T18:25:13Z",
+   "content_type": "existing",
+   "works": [
+    "Saṁyutta Nikāya · Tiṇakaṭṭhasutta"
+   ],
+   "langs": [
+    "pli"
+   ],
+   "edition": null,
+   "licence": "SuttaCentral bilara-data root text, CC0",
+   "sayings": [
+    "s-buddhist-no-discernible-first-point"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn12.23_root-pli-ms.json",
+   "sha256": "71d49725eb60a17fa4320c78e7e451d738dfb3bccb21dff7389a44166bcb84a6",
+   "bytes": 7015,
+   "source_url": "https://raw.githubusercontent.com/suttacentral/bilara-data/published/root/pli/ms/sutta/sn/sn12/sn12.23_root-pli-ms.json",
+   "retrieved": "2026-11-29T18:25:16Z",
+   "content_type": "existing",
+   "works": [
+    "Saṁyutta Nikāya · Upanisasutta"
+   ],
+   "langs": [
+    "pli"
+   ],
+   "edition": null,
+   "licence": "SuttaCentral bilara-data root text, CC0",
+   "sayings": [
+    "s-buddhist-gladness-to-concentration"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn12.52_root-pli-ms.json",
+   "sha256": "ac6ab00d3171a754303a3ba7554b786b5c41ecd562d1fb6506bfea43bd835658",
+   "bytes": 2594,
+   "source_url": "https://raw.githubusercontent.com/suttacentral/bilara-data/published/root/pli/ms/sutta/sn/sn12/sn12.52_root-pli-ms.json",
+   "retrieved": "2026-11-29T18:25:18Z",
+   "content_type": "existing",
+   "works": [
+    "Saṁyutta Nikāya · Upādānasutta"
+   ],
+   "langs": [
+    "pli"
+   ],
+   "edition": null,
+   "licence": "SuttaCentral bilara-data root text, CC0",
+   "sayings": [
+    "s-buddhist-dwelling-on-gratification",
+    "s-buddhist-unfed-fire"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/suttacentral__bilara-data/sn12.2_root-pli-ms.json",
+   "sha256": "b10cae42953f843f6f431ac84847161e1ce3ccfe57f34df09cae5648d9b5ee0e",
+   "bytes": 5591,
+   "source_url": "https://raw.githubusercontent.com/suttacentral/bilara-data/published/root/pli/ms/sutta/sn/sn12/sn12.2_root-pli-ms.json",
+   "retrieved": "2026-11-29T18:25:20Z",
+   "content_type": "existing",
+   "works": [
+    "Saṁyutta Nikāya · Vibhaṅgasutta"
+   ],
+   "langs": [
+    "pli"
+   ],
+   "edition": null,
+   "licence": "SuttaCentral bilara-data root text, CC0",
+   "sayings": [
+    "s-buddhist-ignorance-four-truths"
+   ]
+  },
+  {
+   "file": "ru.wikisource.org/Церковь_одна_(Хомяков).json",
+   "sha256": "e6fa9f83946e4efeac755c0581cad7a76a518ab9ac1b5414424690942b999c61",
+   "bytes": 81042,
+   "source_url": "https://ru.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%BE%D0%B4%D0%BD%D0%B0_%28%D0%A5%D0%BE%D0%BC%D1%8F%D0%BA%D0%BE%D0%B2%29",
+   "retrieved": "2026-11-29T18:25:21Z",
+   "content_type": "existing",
+   "works": [
+    "Aleksei Khomiakov, Церковь одна (The Church Is One)"
+   ],
+   "langs": [
+    "rus"
+   ],
+   "edition": null,
+   "licence": "pre-modern text public domain; Wikisource markup CC BY-SA 4.0",
+   "sayings": [
+    "s-abrahamic-khomiakov-unity",
+    "s-abrahamic-khomiakov-whole"
+   ],
+   "wikisource": [
+    {
+     "title": "Церковь одна (Хомяков)",
+     "revid": 5308708,
+     "timestamp": "2025-02-25T04:42:44Z"
+    }
+   ]
+  },
+  {
+   "file": "projectmadurai.org/pmuni0017.html",
+   "sha256": "fa43c3415d833987d17a3dca6226214ab1bac3cd5fb3c8df8d44d7feb0c56c9a",
+   "bytes": 401047,
+   "source_url": "https://projectmadurai.org/pm_etexts/utf8/pmuni0017.html",
+   "retrieved": "2026-11-29T18:25:24Z",
+   "content_type": "existing",
+   "works": [
+    "Tiruvaḷḷuvar, Tirukkuṟaḷ"
+   ],
+   "langs": [
+    "tam"
+   ],
+   "edition": null,
+   "licence": "public-domain text; Project Madurai e-text, free to distribute with its header page kept",
+   "sayings": [
+    "s-indian-kural-axle",
+    "s-indian-kural-counsel",
+    "s-indian-kural-farmers",
+    "s-indian-kural-feeder-gifts",
+    "s-indian-kural-giving",
+    "s-indian-kural-plough",
+    "s-indian-kural-plough-eat",
+    "s-indian-kural-repair",
+    "s-indian-kural-shade",
+    "s-indian-kural-share"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/Faithlife__SBLGNT/1Cor.xml",
+   "sha256": "5a12d44dd6a9c7c236da21dc85a1d60915c54c988c59ba456f27bf528da1812b",
+   "bytes": 342330,
+   "source_url": "https://raw.githubusercontent.com/Faithlife/SBLGNT/master/data/sblgnt/xml/1Cor.xml",
+   "retrieved": "2026-11-29T18:25:24Z",
+   "content_type": "existing",
+   "works": [
+    "1 Corinthians"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "SBL Greek New Testament (SBL and Logos, 2010; v1.2 2023), Faithlife/SBLGNT",
+   "licence": "CC BY 4.0",
+   "sayings": [
+    "s-abrahamic-paul-senses",
+    "s-abrahamic-paul-suffering",
+    "s-abrahamic-paul-weak"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0627.tlg002.perseus-grc2.xml",
+   "sha256": "35d89f73be4857a3ca6dd048cb4c7e5dd04937115dfb64ee3d60552e5bc1d395",
+   "bytes": 101276,
+   "source_url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0627/tlg002/tlg0627.tlg002.perseus-grc2.xml",
+   "retrieved": "2026-11-29T18:25:27Z",
+   "content_type": "existing",
+   "works": [
+    "Airs, Waters, Places"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "Hippocrates, Peri aeron hudaton topon, ed. W. H. S. Jones (Loeb vol. 1, 1923), Perseus TEI",
+   "licence": "CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-airs-waters-places-arriving-physician"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/papyri__idp.data/62580.xml",
+   "sha256": "eeb9ce473357fb24e590dd66f747e58466a4047ba8c152e754e7c5b0653f65f5",
+   "bytes": 440390,
+   "source_url": "https://raw.githubusercontent.com/papyri/idp.data/master/DCLP/62/62580.xml",
+   "retrieved": "2026-11-29T18:25:29Z",
+   "content_type": "existing",
+   "works": [
+    "Anonymous Commentary on Plato’s Theaetetus"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "P.Berol. inv. 9782 (TM 62580, MP3 1393), Digital Corpus of Literary Papyri transcription (principal edition papyri.info/biblio/95256)",
+   "licence": "CC BY 3.0",
+   "sayings": [
+    "s-greek-commentator-likeness-to-god",
+    "s-greek-commentator-shipwreck"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0086.tlg006.1st1K-grc1.xml",
+   "sha256": "84bffcc8822d489498e2f5e92a2efdc8231cb1dc18318917637f330870fee126",
+   "bytes": 138192,
+   "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0086/tlg006/tlg0086.tlg006.1st1K-grc1.xml",
+   "retrieved": "2026-11-29T18:25:31Z",
+   "content_type": "existing",
+   "works": [
+    "Aristotle, Categories"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "Aristotle, Categoriae, ed. I. Bekker (Aristotelis Opera, 1837), First1KGreek TEI",
+   "licence": "CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-aristotle-primary-substance"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0086.tlg013.1st1K-grc2.xml",
+   "sha256": "7f7890642b1777def5bfaebd6c1d3d041ea47ad15134ed291e0561233938de46",
+   "bytes": 246037,
+   "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0086/tlg013/tlg0086.tlg013.1st1K-grc2.xml",
+   "retrieved": "2026-11-29T18:25:33Z",
+   "content_type": "existing",
+   "works": [
+    "Aristotle, On Generation and Corruption"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "Aristotle, De generatione et corruptione, ed. C. Prantl (Teubner, 1881), First1KGreek TEI",
+   "licence": "CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-aristotle-alteration",
+    "s-greek-aristotle-growing-flesh"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0004.tlg001.perseus-grc2.xml",
+   "sha256": "828db28452993ff6b3c6ac7d0b2602f22c74e40ad2fd5ca7693606ebfc44da73",
+   "bytes": 1660665,
+   "source_url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0004/tlg001/tlg0004.tlg001.perseus-grc2.xml",
+   "retrieved": "2026-11-29T18:25:35Z",
+   "content_type": "existing",
+   "works": [
+    "Diogenes Laertius, Lives of Eminent Philosophers",
+    "Epicurus, Letter to Menoeceus",
+    "Epicurus, Principal Doctrines",
+    "Scholion on Epicurus, Principal Doctrines"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "Diogenes Laertius, Vitae philosophorum, ed. R. D. Hicks (Loeb, 1925), Perseus TEI",
+   "licence": "CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-diogenes-agrippa",
+    "s-greek-diogenes-animal-justice",
+    "s-greek-diogenes-boethus",
+    "s-greek-diogenes-first-attachment",
+    "s-greek-diogenes-living-cosmos",
+    "s-greek-diogenes-preferred-indifferents",
+    "s-greek-diogenes-virtue-dissent",
+    "s-greek-epicurus-death",
+    "s-greek-epicurus-death-sensation",
+    "s-greek-epicurus-desire-opinion",
+    "s-greek-epicurus-desires",
+    "s-greek-epicurus-honour",
+    "s-greek-epicurus-justice-use",
+    "s-greek-epicurus-natural-desires",
+    "s-greek-epicurus-no-compact",
+    "s-greek-epicurus-sufficient-little",
+    "s-greek-epicurus-wealth",
+    "s-greek-scholion-crowns"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg4013.tlg004.1st1K-grc1.xml",
+   "sha256": "b6e9955ca0341af7f0172e6aed86ed7630c3ef6f99d5e8f594bad9f15416dbbf",
+   "bytes": 6315610,
+   "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg4013/tlg004/tlg4013.tlg004.1st1K-grc1.xml",
+   "retrieved": "2026-11-29T18:25:39Z",
+   "content_type": "existing",
+   "works": [
+    "Empedocles, Fragments",
+    "Melissus, fragment in Simplicius, Commentary on the Physics"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "Simplicius, In Aristotelis Physicorum libros commentaria, ed. H. Diels (CAG IX-X, 1882-1895), First1KGreek TEI",
+   "licence": "CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-empedocles-love-and-strife",
+    "s-greek-melissus-no-origin"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/Faithlife__SBLGNT/Eph.xml",
+   "sha256": "9edf592842f0a94d35790ad999ed51049a19510178bd2b858c3f29849d44df45",
+   "bytes": 120457,
+   "source_url": "https://raw.githubusercontent.com/Faithlife/SBLGNT/master/data/sblgnt/xml/Eph.xml",
+   "retrieved": "2026-11-29T18:25:41Z",
+   "content_type": "existing",
+   "works": [
+    "Ephesians"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "SBL Greek New Testament (SBL and Logos, 2010; v1.2 2023), Faithlife/SBLGNT",
+   "licence": "CC BY 4.0",
+   "sayings": [
+    "s-abrahamic-grace"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0557.tlg002.perseus-grc2.xml",
+   "sha256": "385d87958e5288fe380583d0925587bb20d47f4e2e348a8013b666fe459b6bf6",
+   "bytes": 85910,
+   "source_url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0557/tlg002/tlg0557.tlg002.perseus-grc2.xml",
+   "retrieved": "2026-11-29T18:25:43Z",
+   "content_type": "existing",
+   "works": [
+    "Epictetus, Handbook (compiled by Arrian)"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "Epictetus, Enchiridion, ed. H. Schenkl (Teubner, 1916), Perseus TEI",
+   "licence": "CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-epictetus-death-judgment"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/Faithlife__SBLGNT/Luke.xml",
+   "sha256": "960c0f7743f6ee68b7ee341991b76e14e83143eac4ba1f2df179327ec4bae8d5",
+   "bytes": 970739,
+   "source_url": "https://raw.githubusercontent.com/Faithlife/SBLGNT/master/data/sblgnt/xml/Luke.xml",
+   "retrieved": "2026-11-29T18:25:45Z",
+   "content_type": "existing",
+   "works": [
+    "Luke"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "SBL Greek New Testament (SBL and Logos, 2010; v1.2 2023), Faithlife/SBLGNT",
+   "licence": "CC BY 4.0",
+   "sayings": [
+    "s-abrahamic-luke-neighbour",
+    "s-abrahamic-luke-tower"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/Faithlife__SBLGNT/Mark.xml",
+   "sha256": "5901ccefcd7d9aedfaf228b1f99c3a13f37b4509c1b38d16123a860247a59d76",
+   "bytes": 572329,
+   "source_url": "https://raw.githubusercontent.com/Faithlife/SBLGNT/master/data/sblgnt/xml/Mark.xml",
+   "retrieved": "2026-11-29T18:25:47Z",
+   "content_type": "existing",
+   "works": [
+    "Mark"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "SBL Greek New Testament (SBL and Logos, 2010; v1.2 2023), Faithlife/SBLGNT",
+   "licence": "CC BY 4.0",
+   "sayings": [
+    "s-abrahamic-mark-commandments"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/Faithlife__SBLGNT/Matt.xml",
+   "sha256": "98030ff7ddec7d1b89811c912b64e52a6c6a5806048e619abc708fe19a416424",
+   "bytes": 909675,
+   "source_url": "https://raw.githubusercontent.com/Faithlife/SBLGNT/master/data/sblgnt/xml/Matt.xml",
+   "retrieved": "2026-11-29T18:25:50Z",
+   "content_type": "existing",
+   "works": [
+    "Matthew"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "SBL Greek New Testament (SBL and Logos, 2010; v1.2 2023), Faithlife/SBLGNT",
+   "licence": "CC BY 4.0",
+   "sayings": [
+    "s-abrahamic-matt-forgiveness",
+    "s-abrahamic-matt-talion"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg005.perseus-grc2.xml",
+   "sha256": "b55c8e9dbc6b5a2eabea4e1a55db8ee855ac06996eb93bf39771570de4f51c9f",
+   "bytes": 293724,
+   "source_url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg005/tlg0059.tlg005.perseus-grc2.xml",
+   "retrieved": "2026-11-29T18:25:52Z",
+   "content_type": "existing",
+   "works": [
+    "Plato, Cratylus"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "Plato, Cratylus, ed. J. Burnet (Platonis Opera, OCT), Perseus TEI",
+   "licence": "CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-plato-river"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg034.perseus-grc2.xml",
+   "sha256": "de3d272bce1402708b848682c743241ff10c67c496030ac5cf8f6e997688f079",
+   "bytes": 1512993,
+   "source_url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg034/tlg0059.tlg034.perseus-grc2.xml",
+   "retrieved": "2026-11-29T18:25:55Z",
+   "content_type": "existing",
+   "works": [
+    "Plato, Laws"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "Plato, Leges, ed. J. Burnet (Platonis Opera, OCT), Perseus TEI",
+   "licence": "CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-plato-examiners",
+    "s-greek-plato-examiners-challenged"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg024.perseus-grc2.xml",
+   "sha256": "709778fae0c383601225b2cf2b74b041159183977e5f694474647f3035379f70",
+   "bytes": 163322,
+   "source_url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg024/tlg0059.tlg024.perseus-grc2.xml",
+   "retrieved": "2026-11-29T18:25:57Z",
+   "content_type": "existing",
+   "works": [
+    "Plato, Meno"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "Plato, Meno, ed. J. Burnet (Platonis Opera, OCT), Perseus TEI",
+   "licence": "CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-plato-wishing-harm"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg2000.tlg001.1st1K-grc1.xml",
+   "sha256": "29a60f4609740c4a858f1cc517182b7fc90d19333ebbf47ae09f927520600bec",
+   "bytes": 3076142,
+   "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg2000/tlg001/tlg2000.tlg001.1st1K-grc1.xml",
+   "retrieved": "2026-11-29T18:25:59Z",
+   "content_type": "existing",
+   "works": [
+    "Plotinus, Enneads"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "Plotinus, Enneades, ed. R. Volkmann (Teubner, 1883-1884), First1KGreek TEI",
+   "licence": "CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-plotinus-one"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0007.tlg001.perseus-grc2.xml",
+   "sha256": "5641c46e8ef6fac54864ef6a4689f049c824e1ad8b93df5c6f60405cfa05c214",
+   "bytes": 127228,
+   "source_url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg001/tlg0007.tlg001.perseus-grc2.xml",
+   "retrieved": "2026-11-29T18:26:01Z",
+   "content_type": "existing",
+   "works": [
+    "Plutarch, Life of Theseus"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "Plutarch, Theseus, ed. B. Perrin (Loeb, 1914), Perseus TEI",
+   "licence": "CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-plutarch-ship"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0543.tlg001.perseus-grc2.xml",
+   "sha256": "cacc37c4f83cb7b4a7164e9088abb1c8fa9937d4cc1c834446d3c33f688fb6b9",
+   "bytes": 5521967,
+   "source_url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0543/tlg001/tlg0543.tlg001.perseus-grc2.xml",
+   "retrieved": "2026-11-29T18:26:04Z",
+   "content_type": "existing",
+   "works": [
+    "Polybius, Histories"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "Polybius, Historiae, ed. T. Büttner-Wobst (Teubner, 1889-1904), Perseus TEI",
+   "licence": "CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-polybius-anticipated-check",
+    "s-greek-polybius-consular-check",
+    "s-greek-polybius-cycle",
+    "s-greek-polybius-internal-decay",
+    "s-greek-polybius-mixed-predecessors",
+    "s-greek-polybius-people-and-contracts",
+    "s-greek-polybius-program",
+    "s-greek-polybius-tribunician-check"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg2034.tlg003.1st1K-grc1.xml",
+   "sha256": "5e4939ca7c66ca1ebca7b2c774e8887d49628ca764a64fac5c5744d6bdd05847",
+   "bytes": 457508,
+   "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg2034/tlg003/tlg2034.tlg003.1st1K-grc1.xml",
+   "retrieved": "2026-11-29T18:26:07Z",
+   "content_type": "existing",
+   "works": [
+    "Porphyry, On Abstinence"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "Porphyry, De abstinentia, ed. A. Nauck (Opuscula tria, Teubner, 1860), First1KGreek TEI",
+   "licence": "CC BY-SA 4.0",
+   "sayings": [
+    "s-greek-porphyry-animal-kinship"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/Faithlife__SBLGNT/Rev.xml",
+   "sha256": "f6ba340dfd9010436aac55a17246ed45ef24c6b8e4510dc4bcb62c0a9ac4bc83",
+   "bytes": 474728,
+   "source_url": "https://raw.githubusercontent.com/Faithlife/SBLGNT/master/data/sblgnt/xml/Rev.xml",
+   "retrieved": "2026-11-29T18:26:09Z",
+   "content_type": "existing",
+   "works": [
+    "Revelation"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "SBL Greek New Testament (SBL and Logos, 2010; v1.2 2023), Faithlife/SBLGNT",
+   "licence": "CC BY 4.0",
+   "sayings": [
+    "s-abrahamic-rev-death",
+    "s-abrahamic-rev-second-death"
+   ]
+  },
+  {
+   "file": "archive.org/patrologiaecursu0158mign_f7g5_djvu.txt",
+   "sha256": "90c8383a5312d57171dbb9020ac0095d433952ccb805ed2bb70753c51241640f",
+   "bytes": 3653321,
+   "source_url": "https://archive.org/download/patrologiaecursu0158mign_f7g5/patrologiaecursu0158mign_f7g5_djvu.txt",
+   "retrieved": "2026-11-29T18:26:17Z",
+   "content_type": "existing",
+   "works": [
+    "Anselm, On the Procession of the Holy Spirit"
+   ],
+   "langs": [
+    "lat"
+   ],
+   "edition": "J.-P. Migne, Patrologia Latina 158 (Paris), De processione Spiritus Sancti contra Graecos, cols. 285ff., archive.org OCR",
+   "licence": "public domain (19th-century printing; no licence stated on the item)",
+   "sayings": [
+    "s-abrahamic-anselm-opposition"
+   ]
+  },
+  {
+   "file": "la.wikisource.org/De_civitate_Dei_(ed._Migne)__14.json",
+   "sha256": "cb649dd4115ee7f053798073b76b725bab9b38066171342494986cad2ef537ba",
+   "bytes": 92864,
+   "source_url": "https://la.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&formatversion=2&titles=De_civitate_Dei_(ed._Migne)/14",
+   "retrieved": "2026-11-29T18:26:18Z",
+   "content_type": "existing",
+   "works": [
+    "Augustine, City of God"
+   ],
+   "langs": [
+    "lat"
+   ],
+   "edition": "Augustine, De civitate Dei XIV, Migne PL 41 text via Corpus Corporum, la.wikisource",
+   "licence": "CC BY-SA 4.0 (Wikisource terms; underlying text public domain)",
+   "sayings": [
+    "s-abrahamic-augustine-loves"
+   ]
+  },
+  {
+   "file": "la.wikisource.org/De_Trinitate_(ed._Migne).json",
+   "sha256": "ed4a6063584e1e56fc5712f9af01df3db9450dfe507da5b7d2a05fe2c6e4e47d",
+   "bytes": 669082,
+   "source_url": "https://la.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&formatversion=2&titles=De_Trinitate_(ed._Migne)",
+   "retrieved": "2026-11-29T18:26:26Z",
+   "content_type": "existing",
+   "works": [
+    "Augustine, De Trinitate"
+   ],
+   "langs": [
+    "lat"
+   ],
+   "edition": "Augustine, De Trinitate, Migne PL 42 (1841) text via Corpus Corporum, la.wikisource",
+   "licence": "CC BY-SA 4.0 (Wikisource terms; underlying text public domain)",
+   "sayings": [
+    "s-abrahamic-augustine-relative"
+   ]
+  },
+  {
+   "file": "la.wikisource.org/Enchiridion_de_Fide,_Spe_et_Charitate.json",
+   "sha256": "14b47a5c179607df6dd94d929c18098cb7ee67e84d639d52b1501f92b95b32ac",
+   "bytes": 152428,
+   "source_url": "https://la.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&formatversion=2&titles=Enchiridion_de_Fide,_Spe_et_Charitate",
+   "retrieved": "2026-11-29T18:26:33Z",
+   "content_type": "existing",
+   "works": [
+    "Augustine, Enchiridion"
+   ],
+   "langs": [
+    "lat"
+   ],
+   "edition": "Augustine, Enchiridion ad Laurentium, Maurist text as given by augustinus.it, la.wikisource",
+   "licence": "CC BY-SA 4.0 (Wikisource terms; underlying text public domain)",
+   "sayings": [
+    "s-abrahamic-augustine-privation"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-latinLit/phi0474.phi048.perseus-lat2.xml",
+   "sha256": "169e1c52a51692a7af4e1c74217973f063544392946365c45ea8e1c95988e863",
+   "bytes": 532712,
+   "source_url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0474/phi048/phi0474.phi048.perseus-lat2.xml",
+   "retrieved": "2026-11-29T18:26:34Z",
+   "content_type": "existing",
+   "works": [
+    "Cicero, De finibus (Cato speaking)"
+   ],
+   "langs": [
+    "lat"
+   ],
+   "edition": "Cicero, De finibus bonorum et malorum, ed. T. Schiche (Teubner, 1915), Perseus TEI",
+   "licence": "CC BY-SA 4.0",
+   "sayings": [
+    "s-roman-cicero-first-attachment",
+    "s-roman-cicero-parental-attachment"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/PerseusDL__canonical-latinLit/phi0474.phi050.perseus-lat2.xml",
+   "sha256": "7c093bd889c24c235fd29b3d385075e10c53e39394585c00a374ab36ed64bcce",
+   "bytes": 328419,
+   "source_url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0474/phi050/phi0474.phi050.perseus-lat2.xml",
+   "retrieved": "2026-11-29T18:26:36Z",
+   "content_type": "existing",
+   "works": [
+    "Cicero, De natura deorum (Balbus speaking)"
+   ],
+   "langs": [
+    "lat"
+   ],
+   "edition": "Cicero, De natura deorum, ed. O. Plasberg (Teubner, 1917), Perseus TEI",
+   "licence": "CC BY-SA 4.0",
+   "sayings": [
+    "s-roman-cicero-world-reason"
+   ]
+  },
+  {
+   "file": "archive.org/operaomni15duns_djvu.txt",
+   "sha256": "faf20d06bb1f899b5234c6e5d901a4608f7dc879ada60403b796244b55de7c0e",
+   "bytes": 4489414,
+   "source_url": "https://archive.org/download/operaomni15duns/operaomni15duns_djvu.txt",
+   "retrieved": "2026-11-29T18:26:45Z",
+   "content_type": "existing",
+   "works": [
+    "Duns Scotus, Ordinatio"
+   ],
+   "langs": [
+    "lat"
+   ],
+   "edition": "John Duns Scotus, Opera omnia vol. 15 (Paris: Vivès), Quaestiones in III Sententiarum (Opus Oxoniense), dist. 37, archive.org OCR",
+   "licence": "public domain (1890s printing; no licence stated on the item)",
+   "sayings": [
+    "s-abrahamic-scotus-law"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/OpenGreekAndLatin__csel-dev/stoa0171.stoa009.opp-lat1.xml",
+   "sha256": "365fbc5eb2f77f08d0ac46876d51c5127acc44e82cdc78e4f7eab49f0374db21",
+   "bytes": 3097946,
+   "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/csel-dev/master/data/stoa0171/stoa009/stoa0171.stoa009.opp-lat1.xml",
+   "retrieved": "2026-11-29T18:26:47Z",
+   "content_type": "existing",
+   "works": [
+    "Lactantius, Divine Institutes"
+   ],
+   "langs": [
+    "lat"
+   ],
+   "edition": "Lactantius, Divinae institutiones, ed. S. Brandt and G. Laubmann (CSEL 19, 1890), csel-dev machine-corrected TEI",
+   "licence": "CC BY-SA 4.0",
+   "sayings": [
+    "s-abrahamic-lactantius-cites-cicero"
+   ]
+  },
+  {
+   "file": "la.wikisource.org/Summa_Theologiae__Prima_pars__Quaestio_V__Summa_Theologiae__Prima_pars__Quaestio_XXV__Summa_Theologiae__Prima_pars__Quaestio_XXVIII__Summa_T__5e6cd5f300.json",
+   "sha256": "3c4e09c9fe4361cfccd1b206de8c417ed9a1808984cd0b4f18bf782836c6b306",
+   "bytes": 139708,
+   "source_url": "https://la.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&formatversion=2&titles=Summa_Theologiae/Prima_pars/Quaestio_V%7CSumma_Theologiae/Prima_pars/Quaestio_XXV%7CSumma_Theologiae/Prima_pars/Quaestio_XXVIII%7CSumma_Theologiae/Prima_pars/Quaestio_XXIX%7CSumma_Theologiae/Prima_pars/Quaestio_XLVII%7CSumma_Theologiae/Prima_pars/Quaestio_XLVIII",
+   "retrieved": "2026-11-29T18:27:10Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Thomas Aquinas, Summa theologiae"
+   ],
+   "langs": [
+    "lat"
+   ],
+   "edition": "Thomas Aquinas, Summa theologiae I, qq. 5, 25, 28, 29, 47, 48 (Leonine text, cited as 'Iª q. 5'), la.wikisource",
+   "licence": "CC BY-SA 4.0 (Wikisource terms; underlying text public domain)",
+   "sayings": [
+    "s-abrahamic-aquinas-being-good",
+    "s-abrahamic-aquinas-creation-order",
+    "s-abrahamic-aquinas-good-as-being",
+    "s-abrahamic-aquinas-inequality",
+    "s-abrahamic-aquinas-kinds",
+    "s-abrahamic-aquinas-other-universe",
+    "s-abrahamic-aquinas-perish",
+    "s-abrahamic-aquinas-subsistence"
+   ]
+  },
+  {
+   "file": "archive.org/Aristotelis Politica - ed Immisch 1909_djvu.txt",
+   "sha256": "28b6240abf573741bebb76ecc748246d788c74ce30bd7b9a478fff408efc5b20",
+   "bytes": 1435758,
+   "source_url": "https://archive.org/download/aristotelis-politica-ed-immisch-1909/Aristotelis%20Politica%20-%20ed%20Immisch%201909_djvu.txt",
+   "retrieved": "2026-11-29T18:27:14Z",
+   "content_type": "text/plain; charset=utf-8",
+   "works": [
+    "Aristotle, Politics"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "Aristotle, Politica, ed. O. Immisch (Teubner, Leipzig, 1909), archive.org scan OCR",
+   "licence": "public domain (Public Domain Mark 1.0 on the item)",
+   "sayings": [
+    "s-greek-aristotle-acquisition",
+    "s-greek-aristotle-city-size",
+    "s-greek-aristotle-common-property",
+    "s-greek-aristotle-deliberation-rank",
+    "s-greek-aristotle-many-judge",
+    "s-greek-aristotle-political-animal",
+    "s-greek-aristotle-regime-benefit",
+    "s-greek-aristotle-slavery",
+    "s-greek-aristotle-territory"
+   ]
+  },
+  {
+   "file": "archive.org/aristotelisarsrh00aris_0_djvu.txt",
+   "sha256": "ab13889d2015d635ce492ade8db64ad37ea5a396f3347e587fd64b6196dfda07",
+   "bytes": 1088826,
+   "source_url": "https://archive.org/download/aristotelisarsrh00aris_0/aristotelisarsrh00aris_0_djvu.txt",
+   "retrieved": "2026-11-29T18:27:22Z",
+   "content_type": "text/plain; charset=utf-8",
+   "works": [
+    "Aristotle, Rhetoric"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "Aristotle, Ars rhetorica, ed. A. Roemer, 2nd ed. (Teubner, Leipzig, 1898), archive.org scan OCR",
+   "licence": "public domain (printed 1898; editor died 1913; the item states no licence)",
+   "sayings": [
+    "s-greek-aristotle-heraclitus-punctuation"
+   ]
+  },
+  {
+   "file": "archive.org/aristotelisphysi00aris_djvu.txt",
+   "sha256": "673b0250d76b0a8c62fe92f4113a7afa8562eeb81dd5cf66d03571b5d2552da5",
+   "bytes": 843459,
+   "source_url": "https://archive.org/download/aristotelisphysi00aris/aristotelisphysi00aris_djvu.txt",
+   "retrieved": "2026-11-29T18:27:28Z",
+   "content_type": "text/plain; charset=utf-8",
+   "works": [
+    "Aristotle, Physics"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "Aristotle, Physica, ed. C. Prantl (Teubner, Leipzig, 1879), archive.org scan OCR",
+   "licence": "public domain (printed 1879; editor died 1888; the item states no licence)",
+   "sayings": [
+    "s-greek-aristotle-change-subject",
+    "s-greek-aristotle-coincidence-objection",
+    "s-greek-aristotle-empedocles-oxen",
+    "s-greek-aristotle-natural-ends"
+   ]
+  },
+  {
+   "file": "archive.org/thucydidishistor01thuc_djvu.txt",
+   "sha256": "55ca9e36c94d5a06c3a31a3704a9bba787318828b56ada099d95fe351c3911d1",
+   "bytes": 1368235,
+   "source_url": "https://archive.org/download/thucydidishistor01thuc/thucydidishistor01thuc_djvu.txt",
+   "retrieved": "2026-11-29T18:27:39Z",
+   "content_type": "text/plain; charset=utf-8",
+   "works": [
+    "Thucydides, History of the Peloponnesian War"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "Thucydides, Historiae, ed. H. Stuart Jones, vol. 1, books 1-4 (OCT, Oxford, 1898), archive.org scan OCR",
+   "licence": "public domain (printed 1898; editor died 1939; the item states no licence)",
+   "sayings": [
+    "s-greek-thucydides-common-neglect",
+    "s-greek-thucydides-faction",
+    "s-greek-thucydides-spartan-alarm"
+   ]
+  },
+  {
+   "file": "archive.org/thucydidishistor02thuc_djvu.txt",
+   "sha256": "a040d5ba518ada6c6e1ffca127774b0e68c52f625b50684d3676f9d797301074",
+   "bytes": 1234316,
+   "source_url": "https://archive.org/download/thucydidishistor02thuc/thucydidishistor02thuc_djvu.txt",
+   "retrieved": "2026-11-29T18:27:52Z",
+   "content_type": "text/plain; charset=utf-8",
+   "works": [
+    "Thucydides, History of the Peloponnesian War"
+   ],
+   "langs": [
+    "grc"
+   ],
+   "edition": "Thucydides, Historiae, ed. H. Stuart Jones, vol. 2, books 5-8 (OCT, Oxford, 1898 per the item; printings dated 1902 exist), archive.org scan OCR",
+   "licence": "public domain (printed 1898; editor died 1939; the item states no licence)",
+   "sayings": [
+    "s-greek-thucydides-melos-envoys",
+    "s-greek-thucydides-melos-fall",
+    "s-greek-thucydides-melos-hope",
+    "s-greek-thucydides-melos-power",
+    "s-greek-thucydides-melos-protection",
+    "s-greek-thucydides-melos-rejoinder"
+   ]
+  },
+  {
+   "file": "archive.org/bub_gb_vF8BAAAAYAAJ_djvu.txt",
+   "sha256": "5bd2bb8d09e0c813ae4909eb1c4868b012a13d34ea61a1a554701e5240174bf5",
+   "bytes": 433077,
+   "source_url": "https://archive.org/download/bub_gb_vF8BAAAAYAAJ/bub_gb_vF8BAAAAYAAJ_djvu.txt",
+   "retrieved": "2026-11-29T18:27:57Z",
+   "content_type": "text/plain; charset=utf-8",
+   "works": [
+    "Lucretius, De rerum natura"
+   ],
+   "langs": [
+    "lat"
+   ],
+   "edition": "Lucretius, De rerum natura libri sex, recognovit H. A. J. Munro (Harper's Greek and Latin Texts, New York, 1861; Munro's 1860 recension), archive.org scan OCR",
+   "licence": "public domain (Public Domain Mark 1.0 on the item)",
+   "sayings": [
+    "s-roman-lucretius-death",
+    "s-roman-lucretius-prenatal-mirror"
+   ]
+  },
+  {
+   "file": "cdli.earth/atf",
+   "sha256": "3ce4bbb466502003af7efcbb1b90f0bf9e17d8b81ed2ce52700af25fd0b7a532",
+   "bytes": 85715,
+   "source_url": "https://cdli.earth/inscriptions/2346002/atf",
+   "retrieved": "2026-11-29T18:27:59Z",
+   "content_type": "text/x-c-atf; charset=UTF-8",
+   "works": [
+    "Code of Hammurabi"
+   ],
+   "langs": [
+    "akk"
+   ],
+   "edition": "CDLI P249253, Louvre Sb 8 stele (RIME 4.03.06.add21, ex. 01), whole text",
+   "licence": "CDLI terms of use: transliterations may be freely copied, aggregated and re-used, with credit to CDLI",
+   "sayings": [
+    "s-near-eastern-hammurabi-adjacent-fields",
+    "s-near-eastern-hammurabi-insolvent-dyke-holder",
+    "s-near-eastern-hammurabi-irrigation-damage-rate",
+    "s-near-eastern-hammurabi-neglected-dyke"
+   ]
+  },
+  {
+   "file": "ar.wikisource.org/تهافت_الفلاسفة_(الغزالي).json",
+   "sha256": "5a915da72eb3ecc23d4596ed22aa762816fff88e0d1286a636c4e690add04722",
+   "bytes": 474700,
+   "source_url": "https://ar.wikisource.org/w/api.php?action=parse&page=%D8%AA%D9%87%D8%A7%D9%81%D8%AA_%D8%A7%D9%84%D9%81%D9%84%D8%A7%D8%B3%D9%81%D8%A9_%28%D8%A7%D9%84%D8%BA%D8%B2%D8%A7%D9%84%D9%8A%29&prop=wikitext&format=json&formatversion=2&redirects=1",
+   "retrieved": "2026-11-29T18:28:00Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Al-Ghazālī, Tahāfut al-falāsifa"
+   ],
+   "langs": [
+    "arb"
+   ],
+   "edition": "Arabic Wikisource, تهافت الفلاسفة (الغزالي), whole work",
+   "licence": "Public domain text; Wikisource page text CC BY-SA 4.0",
+   "sayings": [
+    "s-abrahamic-ghazali-causation"
+   ]
+  },
+  {
+   "file": "ar.wikisource.org/المنقذ_من_الضلال.json",
+   "sha256": "3ece4eb40fd59604d0fe7e842bc4eee18cf0182fa05dbf281f5cf5a60efa94d7",
+   "bytes": 117296,
+   "source_url": "https://ar.wikisource.org/w/api.php?action=parse&page=%D8%A7%D9%84%D9%85%D9%86%D9%82%D8%B0_%D9%85%D9%86_%D8%A7%D9%84%D8%B6%D9%84%D8%A7%D9%84&prop=wikitext&format=json&formatversion=2&redirects=1",
+   "retrieved": "2026-11-29T18:28:07Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Al-Ghazālī, al-Munqidh min al-ḍalāl"
+   ],
+   "langs": [
+    "arb"
+   ],
+   "edition": "Arabic Wikisource, المنقذ من الضلال, whole work",
+   "licence": "Public domain text; Wikisource page text CC BY-SA 4.0",
+   "sayings": [
+    "s-abrahamic-ghazali-renunciation"
+   ]
+  },
+  {
+   "file": "ar.wikisource.org/المستصفى__الجزء_الأول.json",
+   "sha256": "c9ea55ea21781ccfdc9070a7bc25b4c303178c4db401b0046be7f793d955bc10",
+   "bytes": 2041741,
+   "source_url": "https://ar.wikisource.org/w/api.php?action=parse&page=%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%B5%D9%81%D9%89/%D8%A7%D9%84%D8%AC%D8%B2%D8%A1_%D8%A7%D9%84%D8%A3%D9%88%D9%84&prop=wikitext&format=json&formatversion=2&redirects=1",
+   "retrieved": "2026-11-29T18:28:16Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Al-Ghazālī, al-Mustaṣfā"
+   ],
+   "langs": [
+    "arb"
+   ],
+   "edition": "Arabic Wikisource, المستصفى, volume I",
+   "licence": "Public domain text; Wikisource page text CC BY-SA 4.0",
+   "sayings": [
+    "s-abrahamic-ghazali-lawgiver"
+   ]
+  },
+  {
+   "file": "ar.wikisource.org/تفسير_ابن_كثير__سورة_البقرة.json",
+   "sha256": "63289490b6b3506d950772b0976163591934eb4c8756d380218c6d45eb7cf15a",
+   "bytes": 1195945,
+   "source_url": "https://ar.wikisource.org/w/api.php?action=parse&page=%D8%AA%D9%81%D8%B3%D9%8A%D8%B1_%D8%A7%D8%A8%D9%86_%D9%83%D8%AB%D9%8A%D8%B1/%D8%B3%D9%88%D8%B1%D8%A9_%D8%A7%D9%84%D8%A8%D9%82%D8%B1%D8%A9&prop=wikitext&format=json&formatversion=2&redirects=1",
+   "retrieved": "2026-11-29T18:28:24Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Ibn Kathīr, Tafsīr al-Qurʾān al-ʿaẓīm"
+   ],
+   "langs": [
+    "arb"
+   ],
+   "edition": "Arabic Wikisource, تفسير ابن كثير, Sura 2 page",
+   "licence": "Public domain text; Wikisource page text CC BY-SA 4.0",
+   "sayings": [
+    "s-abrahamic-kathir-successors"
+   ]
+  },
+  {
+   "file": "ar.wikisource.org/مقدمة_ابن_خلدون_-_الجزء_الثالث.json",
+   "sha256": "1fcb10f4db15d4c0d75c1b589afa03383d3f608ad68d1db10e64df3233113de2",
+   "bytes": 674853,
+   "source_url": "https://ar.wikisource.org/w/api.php?action=parse&page=%D9%85%D9%82%D8%AF%D9%85%D8%A9_%D8%A7%D8%A8%D9%86_%D8%AE%D9%84%D8%AF%D9%88%D9%86_-_%D8%A7%D9%84%D8%AC%D8%B2%D8%A1_%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB&prop=wikitext&format=json&formatversion=2",
+   "retrieved": "2026-11-29T18:28:31Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Ibn Khaldūn, al-Muqaddimah"
+   ],
+   "langs": [
+    "arb"
+   ],
+   "edition": "Arabic Wikisource, مقدمة ابن خلدون - الجزء الثالث (all of chapter III)",
+   "licence": "Public domain text; Wikisource page text CC BY-SA 4.0",
+   "sayings": [
+    "s-abrahamic-khaldun-clients",
+    "s-abrahamic-khaldun-commerce",
+    "s-abrahamic-khaldun-dynasty",
+    "s-abrahamic-khaldun-obedience",
+    "s-abrahamic-khaldun-religious-call",
+    "s-abrahamic-khaldun-takings",
+    "s-abrahamic-khaldun-tax"
+   ]
+  },
+  {
+   "file": "ar.wikisource.org/مقدمة_ابن_خلدون__الفصل_الخامس_عشر_في_أن_نهاية_الحسب_في_العقب_الواحد_أربعة_آباء.json",
+   "sha256": "3215946f0fce91d4a0c04d2ee42f219dee88a58db0c55aee0a659e06ef150bd4",
+   "bytes": 7193,
+   "source_url": "https://ar.wikisource.org/w/api.php?action=parse&page=%D9%85%D9%82%D8%AF%D9%85%D8%A9_%D8%A7%D8%A8%D9%86_%D8%AE%D9%84%D8%AF%D9%88%D9%86/%D8%A7%D9%84%D9%81%D8%B5%D9%84_%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3_%D8%B9%D8%B4%D8%B1_%D9%81%D9%8A_%D8%A3%D9%86_%D9%86%D9%87%D8%A7%D9%8A%D8%A9_%D8%A7%D9%84%D8%AD%D8%B3%D8%A8_%D9%81%D9%8A_%D8%A7%D9%84%D8%B9%D9%82%D8%A8_%D8%A7%D9%84%D9%88%D8%A7%D8%AD%D8%AF_%D8%A3%D8%B1%D8%A8%D8%B9%D8%A9_%D8%A2%D8%A8%D8%A7%D8%A1&prop=wikitext&format=json&formatversion=2&redirects=1",
+   "retrieved": "2026-11-29T18:28:38Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Ibn Khaldūn, al-Muqaddimah"
+   ],
+   "langs": [
+    "arb"
+   ],
+   "edition": "Arabic Wikisource, chapter II, فصل 15 (prestige lasts four generations)",
+   "licence": "Public domain text; Wikisource page text CC BY-SA 4.0",
+   "sayings": [
+    "s-abrahamic-khaldun-prestige"
+   ]
+  },
+  {
+   "file": "ar.wikisource.org/مقدمة_ابن_خلدون__الفصل_السابع_عشر_في_أن_الغاية_التي_تجري_إليها_العصبية_هي_الملك.json",
+   "sha256": "0331022b226500f280ba0c12290400659aee7368f778e185ce112c01946f8708",
+   "bytes": 5010,
+   "source_url": "https://ar.wikisource.org/w/api.php?action=parse&page=%D9%85%D9%82%D8%AF%D9%85%D8%A9_%D8%A7%D8%A8%D9%86_%D8%AE%D9%84%D8%AF%D9%88%D9%86/%D8%A7%D9%84%D9%81%D8%B5%D9%84_%D8%A7%D9%84%D8%B3%D8%A7%D8%A8%D8%B9_%D8%B9%D8%B4%D8%B1_%D9%81%D9%8A_%D8%A3%D9%86_%D8%A7%D9%84%D8%BA%D8%A7%D9%8A%D8%A9_%D8%A7%D9%84%D8%AA%D9%8A_%D8%AA%D8%AC%D8%B1%D9%8A_%D8%A5%D9%84%D9%8A%D9%87%D8%A7_%D8%A7%D9%84%D8%B9%D8%B5%D8%A8%D9%8A%D8%A9_%D9%87%D9%8A_%D8%A7%D9%84%D9%85%D9%84%D9%83&prop=wikitext&format=json&formatversion=2&redirects=1",
+   "retrieved": "2026-11-29T18:28:44Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Ibn Khaldūn, al-Muqaddimah"
+   ],
+   "langs": [
+    "arb"
+   ],
+   "edition": "Arabic Wikisource, chapter II, فصل 17 (the goal of group feeling is royal authority)",
+   "licence": "Public domain text; Wikisource page text CC BY-SA 4.0",
+   "sayings": [
+    "s-abrahamic-khaldun-rule"
+   ]
+  },
+  {
+   "file": "ar.wikisource.org/مجموع_الفتاوى__المجلد_الثامن_والعشرون.json",
+   "sha256": "ad04fa0bf3e0a52e29f5948bde6d7f386d94149f5a17067e3b7bad6c5417e52e",
+   "bytes": 1262025,
+   "source_url": "https://ar.wikisource.org/w/api.php?action=parse&page=%D9%85%D8%AC%D9%85%D9%88%D8%B9_%D8%A7%D9%84%D9%81%D8%AA%D8%A7%D9%88%D9%89/%D8%A7%D9%84%D9%85%D8%AC%D9%84%D8%AF_%D8%A7%D9%84%D8%AB%D8%A7%D9%85%D9%86_%D9%88%D8%A7%D9%84%D8%B9%D8%B4%D8%B1%D9%88%D9%86&prop=wikitext&format=json&formatversion=2&redirects=1",
+   "retrieved": "2026-11-29T18:28:52Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Ibn Taymiyya, al-Ḥisba fī al-Islām"
+   ],
+   "langs": [
+    "arb"
+   ],
+   "edition": "Arabic Wikisource, Majmūʿ al-Fatāwā vol. 28, which contains قاعدة في الحسبة",
+   "licence": "Public domain text; Wikisource page text CC BY-SA 4.0",
+   "sayings": [
+    "s-abrahamic-taymiyya-frauds",
+    "s-abrahamic-taymiyya-hoards",
+    "s-abrahamic-taymiyya-weights"
+   ]
+  },
+  {
+   "file": "tanzil.net/quran-uthmani.xml",
+   "sha256": "8c5aeae20363a98f6963720d29fce040ca8b56a8e75f8b564c257fce7f6d0417",
+   "bytes": 1541387,
+   "source_url": "https://tanzil.net/pub/download/index.php?quranType=uthmani&outType=xml&marks=true&sajdah=true&tatweel=true&alef=true",
+   "retrieved": "2026-11-29T18:28:54Z",
+   "content_type": "application/octet-stream; charset=utf-8",
+   "works": [
+    "Qur’an"
+   ],
+   "langs": [
+    "arb"
+   ],
+   "edition": "Tanzil Quran Text, Uthmani, version 1.1",
+   "licence": "CC BY 3.0 header with Tanzil terms: verbatim copies only, keep the notice, credit and link tanzil.net",
+   "sayings": [
+    "s-abrahamic-q-animals",
+    "s-abrahamic-q-balance",
+    "s-abrahamic-q-community-duty",
+    "s-abrahamic-q-consultation",
+    "s-abrahamic-q-debtor",
+    "s-abrahamic-q-deeds",
+    "s-abrahamic-q-harvest",
+    "s-abrahamic-q-incomparable",
+    "s-abrahamic-q-joseph",
+    "s-abrahamic-q-khalifa",
+    "s-abrahamic-q-multiplied",
+    "s-abrahamic-q-mutual-duty",
+    "s-abrahamic-q-pardon",
+    "s-abrahamic-q-recipients",
+    "s-abrahamic-q-repel",
+    "s-abrahamic-q-riba",
+    "s-abrahamic-q-righteousness",
+    "s-abrahamic-q-talion",
+    "s-abrahamic-q-trust",
+    "s-abrahamic-q-workmanship",
+    "s-abrahamic-q112"
+   ]
+  },
+  {
+   "file": "ar.wikisource.org/صحيح_البخاري__كتاب_الجهاد_والسير.json",
+   "sha256": "60d7c2cb37bd12c47f034035631a49d701d2bb9ceae714fd6b8589fa0b79967b",
+   "bytes": 361743,
+   "source_url": "https://ar.wikisource.org/w/api.php?action=parse&page=%D8%B5%D8%AD%D9%8A%D8%AD_%D8%A7%D9%84%D8%A8%D8%AE%D8%A7%D8%B1%D9%8A/%D9%83%D8%AA%D8%A7%D8%A8_%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%AF_%D9%88%D8%A7%D9%84%D8%B3%D9%8A%D8%B1&prop=wikitext&format=json&formatversion=2&redirects=1",
+   "retrieved": "2026-11-29T18:28:59Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Ṣaḥīḥ al-Bukhārī"
+   ],
+   "langs": [
+    "arb"
+   ],
+   "edition": "Arabic Wikisource, صحيح البخاري, كتاب الجهاد والسير",
+   "licence": "Public domain text; Wikisource page text CC BY-SA 4.0",
+   "sayings": [
+    "s-abrahamic-small-herders"
+   ]
+  },
+  {
+   "file": "archive.org/Papyrus of Ani Transliteration E.A. Wallis Budge_djvu.txt",
+   "sha256": "719d1b66d41077a5056f5e06708a20536741faf9ac9cb50b739fb5f8156edcc2",
+   "bytes": 1108462,
+   "source_url": "https://archive.org/download/papyrus-of-ani-transliteration-e.-a.-wallis-budge/Papyrus%20of%20Ani%20Transliteration%20E.A.%20Wallis%20Budge_djvu.txt",
+   "retrieved": "2026-11-29T18:29:04Z",
+   "content_type": "text/plain; charset=utf-8",
+   "works": [
+    "Papyrus of Ani"
+   ],
+   "langs": [
+    "egy"
+   ],
+   "edition": "E. A. W. Budge, The Book of the Dead: The Papyrus of Ani, Egyptian text with interlinear transliteration and translation (1895), Heidelberg University Library scan on archive.org",
+   "licence": "Public domain (1895)",
+   "sayings": [
+    "s-african-ani-divine-assembly",
+    "s-african-ani-horus",
+    "s-african-ani-thoth"
+   ]
+  },
+  {
+   "file": "fa.wikisource.org/کلیات_سعدی__گلستان__باب_اول.json",
+   "sha256": "775a7ed929ad7293066fec2b54ca2b86db7904ac3e62d08c87566e70f760a8ba",
+   "bytes": 321421,
+   "source_url": "https://fa.wikisource.org/w/api.php?action=parse&page=%DA%A9%D9%84%DB%8C%D8%A7%D8%AA_%D8%B3%D8%B9%D8%AF%DB%8C/%DA%AF%D9%84%D8%B3%D8%AA%D8%A7%D9%86/%D8%A8%D8%A7%D8%A8_%D8%A7%D9%88%D9%84&prop=text&format=json&formatversion=2",
+   "retrieved": "2026-11-29T18:29:13Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Saʿdī, Gulistān"
+   ],
+   "langs": [
+    "fas"
+   ],
+   "edition": "Persian Wikisource, کلیات سعدی/گلستان/باب اول (Foroughi edition, proofread from scan)",
+   "licence": "Public domain text; Wikisource page text CC BY-SA 4.0",
+   "sayings": [
+    "s-persian-gulistan-exiles-and-treasury"
+   ]
+  },
+  {
+   "file": "fr.wikisource.org/Introduction_à_l’étude_de_la_médecine_expérimentale__Deuxième_partie__Chapitre_I.json",
+   "sha256": "34ee8727dbca0c1fa40e64645b908de91e295a08002c846ff3c6c4846a4d7deb",
+   "bytes": 104442,
+   "source_url": "https://fr.wikisource.org/w/api.php?action=parse&page=Introduction_%C3%A0_l%E2%80%99%C3%A9tude_de_la_m%C3%A9decine_exp%C3%A9rimentale/Deuxi%C3%A8me_partie/Chapitre_I&prop=text&format=json&formatversion=2&redirects=1",
+   "retrieved": "2026-11-29T18:29:14Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Claude Bernard, Introduction à l'étude de la médecine expérimentale"
+   ],
+   "langs": [
+    "fra"
+   ],
+   "edition": "French Wikisource, Baillière 1865, Deuxième partie, Chapitre I",
+   "licence": "Public domain text; Wikisource page text CC BY-SA 4.0",
+   "sayings": [
+    "s-science-bernard-internal-environment"
+   ]
+  },
+  {
+   "file": "sefaria.org/I_Kings.hebrew.json",
+   "sha256": "0b6c52c98bb9365369ecf59f51075fac339b3d9a15396e96386f5d3c274b560e",
+   "bytes": 270879,
+   "source_url": "https://www.sefaria.org/api/v3/texts/I_Kings?version=hebrew",
+   "retrieved": "2026-11-29T18:29:21Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "1 Kings"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah (MAM), Aleppo-Codex based, via Sefaria",
+   "licence": "CC BY-SA (Sefaria reports 'CC-BY-SA', no version)",
+   "sayings": [
+    "s-abrahamic-elijah-ahab",
+    "s-abrahamic-micaiah"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/II_Chronicles.hebrew.json",
+   "sha256": "194a9db46c6ccd9df07eeb8093c7e2fd5197d4ed07419b4a5dfdb431a1f11999",
+   "bytes": 286951,
+   "source_url": "https://www.sefaria.org/api/v3/texts/II_Chronicles?version=hebrew",
+   "retrieved": "2026-11-29T18:29:24Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "2 Chronicles"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah (MAM), Aleppo-Codex based, via Sefaria",
+   "licence": "CC BY-SA (Sefaria reports 'CC-BY-SA', no version)",
+   "sayings": [
+    "s-abrahamic-chron-josiah",
+    "s-abrahamic-chron-land-rest"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/II_Kings.hebrew.json",
+   "sha256": "7620b098036cc2d3d481242f9449dbf13b6633ff76dcc4311ff24c7cfbf06b81",
+   "bytes": 254845,
+   "source_url": "https://www.sefaria.org/api/v3/texts/II_Kings?version=hebrew",
+   "retrieved": "2026-11-29T18:29:26Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "2 Kings"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah (MAM), Aleppo-Codex based, via Sefaria",
+   "licence": "CC BY-SA (Sefaria reports 'CC-BY-SA', no version)",
+   "sayings": [
+    "s-abrahamic-josiah-pledge",
+    "s-abrahamic-josiah-scroll"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/II_Samuel.hebrew.json",
+   "sha256": "c0c161647ad222e9e04f37a180d60440cd9c4138882b4284dcefaa4bd8f7f401",
+   "bytes": 242701,
+   "source_url": "https://www.sefaria.org/api/v3/texts/II_Samuel?version=hebrew",
+   "retrieved": "2026-11-29T18:29:29Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "2 Samuel"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah (MAM), Aleppo-Codex based, via Sefaria",
+   "licence": "CC BY-SA (Sefaria reports 'CC-BY-SA', no version)",
+   "sayings": [
+    "s-abrahamic-nathan-david"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Amos.hebrew.json",
+   "sha256": "c2b8ad56c1b205274fbb8e341f787b57eebb14c8120f2bbbe4b3dbf69f8098c9",
+   "bytes": 58271,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Amos?version=hebrew",
+   "retrieved": "2026-11-29T18:29:32Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Amos"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah (MAM), Aleppo-Codex based, via Sefaria",
+   "licence": "CC BY-SA (Sefaria reports 'CC-BY-SA', no version)",
+   "sayings": [
+    "s-abrahamic-amos-bethel"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Daniel.hebrew.json",
+   "sha256": "dd5e0bb96092911d8ffba25bd07318bb7d89c923df468fc585f69fa506c9dccb",
+   "bytes": 150700,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Daniel?version=hebrew",
+   "retrieved": "2026-11-29T18:29:34Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Daniel"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah (MAM), Aleppo-Codex based, via Sefaria",
+   "licence": "CC BY-SA (Sefaria reports 'CC-BY-SA', no version)",
+   "sayings": [
+    "s-abrahamic-dan-awakening"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Deuteronomy.hebrew.json",
+   "sha256": "f3fd7726f9fe15acedcd7ddd6319b58e79aae5577a0fe7b8eb702c385208b011",
+   "bytes": 324074,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Deuteronomy?version=hebrew",
+   "retrieved": "2026-11-29T18:29:37Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Deuteronomy"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah (MAM), Aleppo-Codex based, via Sefaria",
+   "licence": "CC BY-SA (Sefaria reports 'CC-BY-SA', no version)",
+   "sayings": [
+    "s-abrahamic-deut-interest",
+    "s-abrahamic-deut-prophecy",
+    "s-abrahamic-deut-sanctions"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Ecclesiastes.hebrew.json",
+   "sha256": "d29c15e1cd5284a9d9b911161adecc896759711c7aad247256a2b5be5a3d630d",
+   "bytes": 79121,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Ecclesiastes?version=hebrew",
+   "retrieved": "2026-11-29T18:29:40Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Ecclesiastes"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah (MAM), Aleppo-Codex based, via Sefaria",
+   "licence": "CC BY-SA (Sefaria reports 'CC-BY-SA', no version)",
+   "sayings": [
+    "s-abrahamic-eccl-mortality",
+    "s-abrahamic-eccl-recurring",
+    "s-abrahamic-eccl-retribution",
+    "s-abrahamic-eccl-reversal-of-deserts",
+    "s-abrahamic-eccl-seasons"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Exodus.hebrew.json",
+   "sha256": "afec7a78db8c8db34600843734eb7ddd32b6a3918937f9e22d1e176d492730ca",
+   "bytes": 365842,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Exodus?version=hebrew",
+   "retrieved": "2026-11-29T18:29:43Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Exodus"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah (MAM), Aleppo-Codex based, via Sefaria",
+   "licence": "CC BY-SA (Sefaria reports 'CC-BY-SA', no version)",
+   "sayings": [
+    "s-abrahamic-ex-deliverance",
+    "s-abrahamic-ex-fallow",
+    "s-abrahamic-ex-freedom",
+    "s-abrahamic-ex-sabbath"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Genesis.hebrew.json",
+   "sha256": "e0f79773496b0807d96d5841983c0bbc1d7e314b1a12104484a47feb297381cc",
+   "bytes": 438350,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Genesis?version=hebrew",
+   "retrieved": "2026-11-29T18:29:46Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Genesis"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah (MAM), Aleppo-Codex based, via Sefaria",
+   "licence": "CC BY-SA (Sefaria reports 'CC-BY-SA', no version)",
+   "sayings": [
+    "s-abrahamic-gen-good"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Hosea.hebrew.json",
+   "sha256": "6d857052fdcd17449ef18ca030c4f279b1a7f80cc2d66463016bd036283d2545",
+   "bytes": 63189,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Hosea?version=hebrew",
+   "retrieved": "2026-11-29T18:29:49Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Hosea"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah (MAM), Aleppo-Codex based, via Sefaria",
+   "licence": "CC BY-SA (Sefaria reports 'CC-BY-SA', no version)",
+   "sayings": [
+    "s-abrahamic-hosea-mercy"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Isaiah.hebrew.json",
+   "sha256": "5357fbc409bb48e99fe76d785ad952c3fd4de8f73546b872d8ffbec2f6ba359a",
+   "bytes": 349766,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Isaiah?version=hebrew",
+   "retrieved": "2026-11-29T18:29:52Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Isaiah"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah (MAM), Aleppo-Codex based, via Sefaria",
+   "licence": "CC BY-SA (Sefaria reports 'CC-BY-SA', no version)",
+   "sayings": [
+    "s-abrahamic-isa-longevity",
+    "s-abrahamic-isa-new"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Jeremiah.hebrew.json",
+   "sha256": "8eb9ce44df1d98c40511fd4545afe33f0b19b48833513716be7a852d08d9fd03",
+   "bytes": 440559,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Jeremiah?version=hebrew",
+   "retrieved": "2026-11-29T18:29:55Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Jeremiah"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah (MAM), Aleppo-Codex based, via Sefaria",
+   "licence": "CC BY-SA (Sefaria reports 'CC-BY-SA', no version)",
+   "sayings": [
+    "s-abrahamic-jer-cistern",
+    "s-abrahamic-jer-covenant",
+    "s-abrahamic-jer-hearing",
+    "s-abrahamic-jer-peace",
+    "s-abrahamic-jer-prison"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Job.hebrew.json",
+   "sha256": "98df9f735366e25d536c7752fdf529e8997c5061ec92c03380b776a69e0e0192",
+   "bytes": 177151,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Job?version=hebrew",
+   "retrieved": "2026-11-29T18:29:58Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Job"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah (MAM), Aleppo-Codex based, via Sefaria",
+   "licence": "CC BY-SA (Sefaria reports 'CC-BY-SA', no version)",
+   "sayings": [
+    "s-abrahamic-job-friends"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Leviticus.hebrew.json",
+   "sha256": "f02761b1a83d799dc84fe56ad6c09fd3e82c988c7750472c6c83e4ffe14a9406",
+   "bytes": 262212,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Leviticus?version=hebrew",
+   "retrieved": "2026-11-29T18:30:01Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Leviticus"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah (MAM), Aleppo-Codex based, via Sefaria",
+   "licence": "CC BY-SA (Sefaria reports 'CC-BY-SA', no version)",
+   "sayings": [
+    "s-abrahamic-lev-exile-rest",
+    "s-abrahamic-lev-servants"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Mishneh_Torah__Repentance.hebrew.json",
+   "sha256": "49ded223c9c1648ff4201f9300d16187060f7c07731d11e3059e6a90ad9c48df",
+   "bytes": 127446,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_Repentance?version=hebrew",
+   "retrieved": "2026-11-29T18:30:03Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Maimonides, Mishneh Torah, Repentance"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Torat Emet 363, via Sefaria",
+   "licence": "Public Domain (as reported by Sefaria)",
+   "sayings": [
+    "s-abrahamic-repentance"
+   ],
+   "sefaria": {
+    "versionTitle": "Torat Emet 363",
+    "license": "Public Domain",
+    "versionSource": "http://www.toratemetfreeware.com/index.html?downloads"
+   }
+  },
+  {
+   "file": "sefaria.org/Micah.hebrew.json",
+   "sha256": "421a9b92a699adf53eae45a4979bd535c860c8467d4e24973d3d4ee21bf7fd1a",
+   "bytes": 46836,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Micah?version=hebrew",
+   "retrieved": "2026-11-29T18:30:06Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Micah"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah (MAM), Aleppo-Codex based, via Sefaria",
+   "licence": "CC BY-SA (Sefaria reports 'CC-BY-SA', no version)",
+   "sayings": [
+    "s-abrahamic-micah-requires"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Mishnah_Gittin.hebrew.json",
+   "sha256": "a903e9d5f6a6aa96376745a3fcec284ab0663a2bf4eb84ad33dd904994885b95",
+   "bytes": 69864,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Mishnah_Gittin?version=hebrew",
+   "retrieved": "2026-11-29T18:30:08Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Mishnah Gittin"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Torat Emet 357, via Sefaria",
+   "licence": "Public Domain (as reported by Sefaria)",
+   "sayings": [
+    "s-abrahamic-gittin-prozbul"
+   ],
+   "sefaria": {
+    "versionTitle": "Torat Emet 357",
+    "license": "Public Domain",
+    "versionSource": "http://www.toratemetfreeware.com/index.html?downloads"
+   }
+  },
+  {
+   "file": "sefaria.org/Mishnah_Peah.hebrew.json",
+   "sha256": "43659a51e565892218b7eab47049bfdc9b417c0e20bea42b7c5073d16958e7a7",
+   "bytes": 48671,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Mishnah_Peah?version=hebrew",
+   "retrieved": "2026-11-29T18:30:10Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Mishnah Peah"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Torat Emet 357, via Sefaria",
+   "licence": "Public Domain (as reported by Sefaria)",
+   "sayings": [
+    "s-abrahamic-peah-admission"
+   ],
+   "sefaria": {
+    "versionTitle": "Torat Emet 357",
+    "license": "Public Domain",
+    "versionSource": "http://www.toratemetfreeware.com/index.html?downloads"
+   }
+  },
+  {
+   "file": "sefaria.org/Nehemiah.hebrew.json",
+   "sha256": "83711f2ce9c3429ff7eb1d87e5fd92239429d43ba9c276f47e4148e12bc40604",
+   "bytes": 134807,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Nehemiah?version=hebrew",
+   "retrieved": "2026-11-29T18:30:13Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Nehemiah"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah (MAM), Aleppo-Codex based, via Sefaria",
+   "licence": "CC BY-SA (Sefaria reports 'CC-BY-SA', no version)",
+   "sayings": [
+    "s-abrahamic-neh-reading"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Psalms.hebrew.json",
+   "sha256": "dede1170922126acb1f757cb79d376d328ce18bf48cd82a8a661bab83243315e",
+   "bytes": 421456,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Psalms?version=hebrew",
+   "retrieved": "2026-11-29T18:30:16Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Psalms"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah (MAM), Aleppo-Codex based, via Sefaria",
+   "licence": "CC BY-SA (Sefaria reports 'CC-BY-SA', no version)",
+   "sayings": [
+    "s-abrahamic-ps-earth"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "archive.org/transactionsproc42newz_djvu.txt",
+   "sha256": "53837ecc40ebf8bf9f18a8bd149940848ebfec560e224a44116daa217ee82bd9",
+   "bytes": 2911697,
+   "source_url": "https://archive.org/download/transactionsproc42newz/transactionsproc42newz_djvu.txt",
+   "retrieved": "2026-11-29T18:30:23Z",
+   "content_type": "text/plain; charset=utf-8",
+   "works": [
+    "Tāmati Ranapiri’s account of hau, reported by Elsdon Best"
+   ],
+   "langs": [
+    "mri"
+   ],
+   "edition": "Elsdon Best, 'Maori Forest Lore ... Part III', Transactions and Proceedings of the New Zealand Institute 42 (1909), whole volume",
+   "licence": "Public domain (1909)",
+   "sayings": [
+    "s-indigenous-ranapiri-hau"
+   ]
+  },
+  {
+   "file": "raw.githubusercontent.com/sarit__SARIT-corpus/sarvadarsanasangraha.xml",
+   "sha256": "409af386c50dd98673154a8c85d5b07622e739085a4856847db77cb16a0cbe97",
+   "bytes": 468798,
+   "source_url": "https://raw.githubusercontent.com/sarit/SARIT-corpus/master/sarvadarsanasangraha.xml",
+   "retrieved": "2026-11-29T18:30:46Z",
+   "content_type": "text/plain; charset=utf-8",
+   "works": [
+    "Mādhava, Sarvadarśanasaṃgraha"
+   ],
+   "langs": [
+    "san"
+   ],
+   "edition": "Sarvadarśanasaṃgraha, ed. V. S. Abhyankar (BORI, Poona 1924), SARIT TEI, whole work",
+   "licence": "CC BY-SA 4.0 (SARIT)",
+   "sayings": [
+    "s-indian-madhava-body",
+    "s-indian-madhava-enjoyment",
+    "s-indian-madhava-unseen"
+   ]
+  },
+  {
+   "file": "sa.wikisource.org/श्रीभाष्यम्__प्रथमः_भागः.json",
+   "sha256": "3af09282266b4dc473b78acaa49bbc1862c8d50655d574168e6d9f5af599ad50",
+   "bytes": 1192728,
+   "source_url": "https://sa.wikisource.org/w/api.php?action=parse&page=%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AD%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%AF%E0%A4%AE%E0%A5%8D/%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A5%E0%A4%AE%E0%A4%83_%E0%A4%AD%E0%A4%BE%E0%A4%97%E0%A4%83&prop=wikitext&format=json&formatversion=2&redirects=1",
+   "retrieved": "2026-11-29T18:30:49Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Rāmānuja, Śrībhāṣya"
+   ],
+   "langs": [
+    "san"
+   ],
+   "edition": "Sanskrit Wikisource, श्रीभाष्यम्, part I (from 1.1.1)",
+   "licence": "Public domain text; Wikisource page text CC BY-SA 4.0",
+   "sayings": [
+    "s-indian-ramanuja-body",
+    "s-indian-ramanuja-knower"
+   ]
+  },
+  {
+   "file": "sa.wikisource.org/भगवद्गीताभाष्यम्_-श्रीशङ्करकृतम्.json",
+   "sha256": "fc02ad3fe60aef99081d21320128b5eb48832e946a921cdb5dfe5d379adf1521",
+   "bytes": 1009871,
+   "source_url": "https://sa.wikisource.org/w/api.php?action=parse&page=%E0%A4%AD%E0%A4%97%E0%A4%B5%E0%A4%A6%E0%A5%8D%E0%A4%97%E0%A5%80%E0%A4%A4%E0%A4%BE%E0%A4%AD%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%AF%E0%A4%AE%E0%A5%8D_-%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%B6%E0%A4%99%E0%A5%8D%E0%A4%95%E0%A4%B0%E0%A4%95%E0%A5%83%E0%A4%A4%E0%A4%AE%E0%A5%8D&prop=wikitext&format=json&formatversion=2&redirects=1",
+   "retrieved": "2026-11-29T18:30:56Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Śaṅkara, Bhagavadgītābhāṣya"
+   ],
+   "langs": [
+    "san"
+   ],
+   "edition": "Sanskrit Wikisource, भगवद्गीताभाष्यम् (Śaṅkara), whole work",
+   "licence": "Public domain text; Wikisource page text CC BY-SA 4.0",
+   "sayings": [
+    "s-indian-shankara-frustration"
+   ]
+  },
+  {
+   "file": "archive.org/2015.479388.The-Brahmasutra_djvu.txt",
+   "sha256": "4b6855b8f751a6864d586377332086b6a955f2f9ee7c19afa23277f254eabebe",
+   "bytes": 2040514,
+   "source_url": "https://archive.org/download/in.ernet.dli.2015.479388/2015.479388.The-Brahmasutra_djvu.txt",
+   "retrieved": "2026-11-29T18:31:00Z",
+   "content_type": "text/plain; charset=utf-8",
+   "works": [
+    "Śaṅkara, Brahmasūtrabhāṣya"
+   ],
+   "langs": [
+    "san"
+   ],
+   "edition": "Brahmasūtra-Śāṅkarabhāṣya, Catuḥsūtrī portion, with Bhāmatī, Kalpataru and Parimala, ed. Anantakṛṣṇa Śāstrī and V. L. Paṇśīkar (Nirṇaya Sāgara, Bombay 1915)",
+   "licence": "Public domain (1915)",
+   "sayings": [
+    "s-indian-shankara-superimposition"
+   ]
+  },
+  {
+   "file": "archive.org/496131-Khandanakhandakhadya. Vol.i_djvu.txt",
+   "sha256": "3326ca3a57eb7dcac34bacc035e371c5c45f43daf20a93ccd2a1f0832655d51f",
+   "bytes": 2183761,
+   "source_url": "https://archive.org/download/dli.ernet.496131/496131-Khandanakhandakhadya.%20Vol.i_djvu.txt",
+   "retrieved": "2026-11-29T18:31:06Z",
+   "content_type": "text/plain; charset=utf-8",
+   "works": [
+    "Śrīharṣa, Khaṇḍanakhaṇḍakhādya"
+   ],
+   "langs": [
+    "san"
+   ],
+   "edition": "Khaṇḍanakhaṇḍakhādya, vol. I (Chowkhamba Sanskrit Book-Depot, Benares 1914), Digital Library of India scan",
+   "licence": "Public domain (1914)",
+   "sayings": [
+    "s-indian-sriharsa-difference"
+   ]
+  },
+  {
+   "file": "archive.org/loscomentariosre02vega_djvu.txt",
+   "sha256": "722b712ba6a055df98a598af2311981ca3f47eaae3b9006a6c7ae875a3817b67",
+   "bytes": 1045682,
+   "source_url": "https://archive.org/download/loscomentariosre02vega/loscomentariosre02vega_djvu.txt",
+   "retrieved": "2026-11-29T18:31:14Z",
+   "content_type": "text/plain; charset=utf-8",
+   "works": [
+    "Inca Garcilaso de la Vega, Comentarios reales de los Incas, first part"
+   ],
+   "langs": [
+    "spa"
+   ],
+   "edition": "Los comentarios reales de los incas, ed. H. H. Urteaga (Lima: Sanmartí, 1918), vol. 2",
+   "licence": "Public domain (1918)",
+   "sayings": [
+    "s-indigenous-garcilaso-neighbours-work"
+   ]
+  },
+  {
+   "file": "sefaria.org/Eruvin.hebrew.json",
+   "sha256": "5ebda10a98e50f21ba402cc32773f1e813eb2e2cc77fedb0e00aaebb6cbf518c",
+   "bytes": 665089,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Eruvin?version=hebrew%7CWikisource%20Talmud%20Bavli",
+   "retrieved": "2026-11-29T18:31:15Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Babylonian Talmud, Eruvin"
+   ],
+   "langs": [
+    "tmr"
+   ],
+   "edition": "Wikisource Talmud Bavli, via Sefaria",
+   "licence": "CC BY-SA (Sefaria reports 'CC-BY-SA')",
+   "sayings": [
+    "s-abrahamic-eruvin-hillel"
+   ],
+   "sefaria": {
+    "versionTitle": "Wikisource Talmud Bavli",
+    "license": "CC-BY-SA",
+    "versionSource": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99"
+   }
+  },
+  {
+   "file": "sefaria.org/Sanhedrin.hebrew.json",
+   "sha256": "ff3909076b4ed0471894bead16ecdc69155a1d28002aa21a672d5e650e6d3c9b",
+   "bytes": 967934,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Sanhedrin?version=hebrew%7CWikisource%20Talmud%20Bavli",
+   "retrieved": "2026-11-29T18:31:18Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Babylonian Talmud, Sanhedrin"
+   ],
+   "langs": [
+    "tmr"
+   ],
+   "edition": "Wikisource Talmud Bavli, via Sefaria",
+   "licence": "CC BY-SA (Sefaria reports 'CC-BY-SA')",
+   "sayings": [
+    "s-abrahamic-unanimous-court"
+   ],
+   "sefaria": {
+    "versionTitle": "Wikisource Talmud Bavli",
+    "license": "CC-BY-SA",
+    "versionSource": "http://he.wikisource.org/wiki/%D7%AA%D7%9C%D7%9E%D7%95%D7%93_%D7%91%D7%91%D7%9C%D7%99"
+   }
+  },
+  {
+   "file": "raw.githubusercontent.com/OpenPecha-Data__I400AD280/I3CN1705.txt",
+   "sha256": "de27dcbc1635014f9ae9bfebaecca4c249afc053fbe17f1db0db6c7d2c320fc9",
+   "bytes": 392051,
+   "source_url": "https://raw.githubusercontent.com/OpenPecha-Data/I400AD280/master/I400AD280.opf/base/I3CN1705.txt",
+   "retrieved": "2026-11-29T18:31:19Z",
+   "content_type": "text/plain; charset=utf-8",
+   "works": [
+    "rGyud bzhi (Four Tantras)"
+   ],
+   "langs": [
+    "xct"
+   ],
+   "edition": "rGyud bzhi las rtsa rgyud dang bshad rgyud (Root and Explanatory Tantras), BDRC W3CN1703, OCR via OpenPecha I400AD280",
+   "licence": "CC0; public domain (OpenPecha metadata; BDRC CopyrightPublicDomain)",
+   "sayings": [
+    "s-tibetan-four-tantras-flowers-and-fruits",
+    "s-tibetan-four-tantras-remote-cause-of-illness",
+    "s-tibetan-four-tantras-three-diagnostic-methods"
+   ]
+  },
+  {
+   "file": "sefaria.org/Exodus.21.hebrew.json",
+   "sha256": "d08b7c4daedd4e14f55fc8095ea5d0ddbcd7660b56cba64b20234c6b62481ddc",
+   "bytes": 43471,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Exodus.21?version=hebrew",
+   "retrieved": "2026-11-29T18:31:20Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Exodus"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah",
+   "licence": "Sefaria: CC-BY-SA",
+   "sayings": [
+    "s-abrahamic-ex-talion"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Genesis.1.hebrew.json",
+   "sha256": "ba001c981fdd7c93c3e71f73742a2ce4f131924ec8f3dc99a87d81acdae42cba",
+   "bytes": 58079,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Genesis.1?version=hebrew",
+   "retrieved": "2026-11-29T18:31:23Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Genesis"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah",
+   "licence": "Sefaria: CC-BY-SA",
+   "sayings": [
+    "s-abrahamic-gen-dominion"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Genesis.2.hebrew.json",
+   "sha256": "0a6f35f52c8c0f6cc9103d331d7d73db8e9a0016e823e1829b4809f4f3fcb24d",
+   "bytes": 47588,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Genesis.2?version=hebrew",
+   "retrieved": "2026-11-29T18:31:25Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Genesis"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah",
+   "licence": "Sefaria: CC-BY-SA",
+   "sayings": [
+    "s-abrahamic-gen-garden"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Genesis.4.hebrew.json",
+   "sha256": "3c69deb005506b0bfad4c0987a6466c9f4cc28f34c65351827bcac5b0d72d4d9",
+   "bytes": 46839,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Genesis.4?version=hebrew",
+   "retrieved": "2026-11-29T18:31:28Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Genesis"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah",
+   "licence": "Sefaria: CC-BY-SA",
+   "sayings": [
+    "s-abrahamic-gen-lamech"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Genesis.11.hebrew.json",
+   "sha256": "60c12004d948354d3b803eb3cd54dad3d65c907a734247e2115b4bbf25049fb3",
+   "bytes": 44682,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Genesis.11?version=hebrew",
+   "retrieved": "2026-11-29T18:31:30Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Genesis"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah",
+   "licence": "Sefaria: CC-BY-SA",
+   "sayings": [
+    "s-abrahamic-gen-babel"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Job.9.hebrew.json",
+   "sha256": "7baa883d233c90a8b6617a33c7f1166b08220fc4a68e88edfb5a437d7576c2d0",
+   "bytes": 24255,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Job.9?version=hebrew",
+   "retrieved": "2026-11-29T18:31:33Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Job"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah",
+   "licence": "Sefaria: CC-BY-SA",
+   "sayings": [
+    "s-abrahamic-job-destruction"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Jonah.4.hebrew.json",
+   "sha256": "35b05ec806d05826adfdc8b3d4653036b29f02da9e23c00968d2e1cc07a6f6de",
+   "bytes": 24078,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Jonah.4?version=hebrew",
+   "retrieved": "2026-11-29T18:31:35Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Jonah"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah",
+   "licence": "Sefaria: CC-BY-SA",
+   "sayings": [
+    "s-abrahamic-jonah-cattle"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Leviticus.19.hebrew.json",
+   "sha256": "075cb05967b1eafbe73b57ce899481b2a02b240b23fee71373d1d82ceeba54b5",
+   "bytes": 42413,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Leviticus.19?version=hebrew",
+   "retrieved": "2026-11-29T18:31:38Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Leviticus"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah",
+   "licence": "Sefaria: CC-BY-SA",
+   "sayings": [
+    "s-abrahamic-lev-gleaning",
+    "s-abrahamic-lev-neighbour",
+    "s-abrahamic-lev-stranger"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  },
+  {
+   "file": "sefaria.org/Leviticus.25.hebrew.json",
+   "sha256": "e746f23763aa45943e662867083b951682f4867b77057446b82f97d3124a0121",
+   "bytes": 47471,
+   "source_url": "https://www.sefaria.org/api/v3/texts/Leviticus.25?version=hebrew",
+   "retrieved": "2026-11-29T18:31:40Z",
+   "content_type": "application/json; charset=utf-8",
+   "works": [
+    "Leviticus"
+   ],
+   "langs": [
+    "hbo"
+   ],
+   "edition": "Miqra according to the Masorah",
+   "licence": "Sefaria: CC-BY-SA",
+   "sayings": [
+    "s-abrahamic-lev-fallow",
+    "s-abrahamic-lev-jubilee",
+    "s-abrahamic-lev-ownership",
+    "s-abrahamic-lev-servants",
+    "s-abrahamic-lev-strengthen"
+   ],
+   "sefaria": {
+    "versionTitle": "Miqra according to the Masorah",
+    "license": "CC-BY-SA",
+    "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+   }
+  }
+ ],
+ "external": [
+  {
+   "path": "/Users/ren/Documents/theories-external/world-traditions-2026-11-30/raw.githubusercontent.com/peatysharing__bibliography/1929 - Walter Cannon - Organization For Physiological Homeostasis.pdf",
+   "sha256": "05346ed4cf3550f49b77ccbc0eebbf5ce50dc01447a8a9b050be5f8eeef1b233",
+   "bytes": 4303544,
+   "source_url": "https://raw.githubusercontent.com/peatysharing/bibliography/main/Walter%20Cannon/1929%20-%20Walter%20Cannon%20-%20Organization%20For%20Physiological%20Homeostasis.pdf",
+   "retrieved": "2026-11-29T18:19:08Z",
+   "works": [
+    "Walter B. Cannon, Organization for Physiological Homeostasis"
+   ],
+   "licence": "PerseusDL / OpenGreekAndLatin XML, CC BY-SA 4.0",
+   "sayings": [
+    "s-science-cannon-cooperating-effectors",
+    "s-science-cannon-homeostatic-limits",
+    "s-science-cannon-opposing-factors"
+   ],
+   "note": "a PDF scan, kept outside the repository (as the October archives were), bound by its SHA-256; scans are not checked word for word"
+  },
+  {
+   "path": "/Users/ren/Documents/theories-external/world-traditions-2026-11-30/library.collegeofstoicphilosophers.org/stoicorumveterum03arniuoft.pdf",
+   "sha256": "76b22f901d11569a79be62b70141e319b49b5ef9b9e4844516b927439f66b699",
+   "bytes": 16576807,
+   "source_url": "https://library.collegeofstoicphilosophers.org/stoicorumveterum03arniuoft.pdf",
+   "retrieved": "2026-11-29T18:20:46Z",
+   "works": [
+    "Seneca, Moral Letters to Lucilius"
+   ],
+   "licence": "to confirm with the site",
+   "sayings": [
+    "s-roman-seneca-constitution"
+   ],
+   "note": "a PDF scan, kept outside the repository (as the October archives were), bound by its SHA-256; scans are not checked word for word"
+  },
+  {
+   "path": "/Users/ren/Documents/theories-external/world-traditions-2026-11-30/upload.wikimedia.org/NLC892-411999005947-8454_道藏_第2855冊.pdf",
+   "sha256": "521435b5c93b80bbf6f82c0adc1c2541f301ad8543774667c2cf88f6f02ce22c",
+   "bytes": 6680360,
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/5/57/NLC892-411999005947-8454_%E9%81%93%E8%97%8F_%E7%AC%AC2855%E5%86%8A.pdf",
+   "retrieved": "2026-11-29T18:20:50Z",
+   "works": [
+    "Huangdi neijing Suwen yipian"
+   ],
+   "licence": "to confirm with the site",
+   "sayings": [
+    "s-chinese-suwen-yipian-preserved-qi"
+   ],
+   "note": "a PDF scan, kept outside the repository (as the October archives were), bound by its SHA-256; scans are not checked word for word"
+  },
+  {
+   "path": "/Users/ren/Documents/theories-external/world-traditions-2026-11-30/archive.org/gri_33125008470102.pdf",
+   "sha256": "47ca22c8da71928975fd1472e148b0b3c5f5a4d3c95b74a1c60bd61ffeccfa52",
+   "bytes": 5609909,
+   "source_url": "https://archive.org/download/gri_33125008470102/gri_33125008470102.pdf",
+   "retrieved": "2026-11-29T18:29:11Z",
+   "works": [
+    "Quiriguá Stela C"
+   ],
+   "licence": "Public domain (1899-1902)",
+   "sayings": [
+    "s-mesoamerican-quirigua-calendar-hearth",
+    "s-mesoamerican-quirigua-oversight"
+   ],
+   "note": "a PDF scan, kept outside the repository (as the October archives were), bound by its SHA-256; scans are not checked word for word"
+  },
+  {
+   "path": "/Users/ren/Documents/theories-external/world-traditions-2026-11-30/archive.org/philosophiabessi00pari.pdf",
+   "sha256": "1a767b3dd390f6eb10d1a4c58e4426b28f4d5a930b84e8c880dc0868d0942691",
+   "bytes": 8760776,
+   "source_url": "https://archive.org/download/philosophiabessi00pari/philosophiabessi00pari.pdf",
+   "retrieved": "2026-11-29T18:29:19Z",
+   "works": [
+    "Ḥatäta attributed to Zärʾa Yaʿəqob"
+   ],
+   "licence": "Public domain (1904)",
+   "sayings": [
+    "s-african-hatata-equal-before-god",
+    "s-african-hatata-sale-of-persons"
+   ],
+   "note": "a PDF scan, kept outside the repository (as the October archives were), bound by its SHA-256; scans are not checked word for word"
+  },
+  {
+   "path": "/Users/ren/Documents/theories-external/world-traditions-2026-11-30/archive.org/yragasuttaofvetm00jaco.pdf",
+   "sha256": "b143062fcaa0f38e8824d9511ddc9cb7d8b1631d425964e6ffdb0b318fe0495f",
+   "bytes": 12495128,
+   "source_url": "https://archive.org/download/yragasuttaofvetm00jaco/yragasuttaofvetm00jaco.pdf",
+   "retrieved": "2026-11-29T18:30:38Z",
+   "works": [
+    "Ācārāṅga Sūtra"
+   ],
+   "licence": "Public domain (1882)",
+   "sayings": [
+    "s-indian-ac-everlasting",
+    "s-indian-ac-noninjury"
+   ],
+   "note": "a PDF scan, kept outside the repository (as the October archives were), bound by its SHA-256; scans are not checked word for word"
+  },
+  {
+   "path": "/Users/ren/Documents/theories-external/world-traditions-2026-11-30/link.springer.com/s10781-014-9227-6.pdf",
+   "sha256": "bc215744b7bead61f746469b451bbf3f17a9da5e691cb2f2074fae91e3c22c25",
+   "bytes": 240780,
+   "source_url": "https://link.springer.com/content/pdf/10.1007/s10781-014-9227-6.pdf",
+   "retrieved": "2026-11-29T18:30:46Z",
+   "works": [
+    "Candrakīrti, Madhyamakāvatāra"
+   ],
+   "licence": "CC BY 4.0",
+   "sayings": [
+    "s-buddhist-chariot-dependent-designation",
+    "s-buddhist-result-without-store"
+   ],
+   "note": "a PDF scan, kept outside the repository (as the October archives were), bound by its SHA-256; scans are not checked word for word"
+  }
+ ],
+ "used_by": [
+  "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/whole-traditions-2026-11-29/sayings/",
+  "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/whole-traditions-2026-11-29/tools/verify_wt.py"
+ ],
+ "skipped_after_download": [
+  {
+   "source_url": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/resources/PtahhotepHiP.xml",
+   "works": [
+    "The Instruction of Ptahhotep"
+   ],
+   "sayings": [
+    "s-near-eastern-ptahhotep-hear-petitioner"
+   ],
+   "why": "no licence stated by the site"
+  },
+  {
+   "source_url": "https://api.banidb.com/v2/angs/967/G",
+   "works": [
+    "Guru Granth Sahib, Rāmkalī kī Vār, Balvand and Sattā"
+   ],
+   "sayings": [
+    "s-indian-khivi-langar"
+   ],
+   "why": "the API response bundles modern translations that carry no reuse licence; the Gurmukhi alone to be found from an open source"
+  },
+  {
+   "source_url": "https://fr.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=Essai_sur_le_don",
+   "works": [
+    "Marcel Mauss, Essai sur le don"
+   ],
+   "sayings": [
+    "s-science-mauss-gift-obligations",
+    "s-science-mauss-give-receive",
+    "s-science-mauss-hau",
+    "s-science-mauss-northwest-potlatch"
+   ],
+   "why": "a transclusion page: the text is on the proofread pages of L'Année sociologique I (1923–24), not fetched"
+  },
+  {
+   "source_url": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json&formatversion=2&redirects=1&titles=%E9%83%A1%E7%B8%A3%E8%AB%96",
+   "works": [
+    "郡縣論"
+   ],
+   "sayings": [
+    "s-chinese-gu-yanwu-local-power"
+   ],
+   "why": "a transclusion page: the text is on the subpages 郡縣論一 to 九, not fetched"
+  }
+ ]
+}

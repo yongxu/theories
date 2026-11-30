@@ -12,7 +12,7 @@ import Mathlib.Tactic
 /-!
 # Continuous & Stochastic Scale Condensation, Slow Manifolds, & Fixed-Dimension Walls (`OpenOntology.ContinuousCondensation`)
 
-AI-written (Track A `#23 OpenOntology`, 28 November 2026). Strictly `L2` Mathlib layer
+Track A `#23 OpenOntology`, 28 November 2026. Strictly `L2` Mathlib layer
 (ZERO `QuantumOperatorLayer` or `UniversalKernel.Instances` imports), formalizing:
 
 1. **Approximate Stochastic Condensation (`ApproxCondensation`) & `δ = 0` Recovery:**

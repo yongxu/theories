@@ -3,8 +3,8 @@ import OperationalSpace.Base
 /-!
 # Universal Process Kernel — Base Interfaces (`UniversalKernel.Base`)
 
-AI-written (Phase C2 + ECW1 Downward Inversion + Wave 1 Core Kernel II Inversion,
-27–28 November 2026). Delegates Tier 0b substrate-independent operational interfaces
+Phase C2 + ECW1 Downward Inversion + Wave 1 Core Kernel II Inversion,
+27–28 November 2026. Delegates Tier 0b substrate-independent operational interfaces
 downward onto `OperationalSpace.Base` (Core Kernel II, sitting directly above `0`-axiom `L0`
 `Becoming.Frame`, `Becoming.Viability`, and `Becoming.Significance`, with zero upward imports
 into `SeamLoop`, `MasterSpine`, `ObservationalFidelity`, `AlignmentReals`, or

@@ -5,7 +5,7 @@ import Becoming.Clearing
 /-!
 # Evaluative Independence Spine Bridge (`Becoming.EvaluativeBridge`)
 
-AI-written (27 November 2026). `L1`, `0`-axiom, `0`-`sorry`, pure-`Init` bridge connecting
+27 November 2026. `L1`, `0`-axiom, `0`-`sorry`, pure-`Init` bridge connecting
 `Becoming.EvaluativeIndependence` to `Becoming.Boundaries`, `Becoming.Clearing`, and
 `Becoming.Significance` (with `PremiseWitnesses` and `RoutesToC` refactored directly in those
 modules below `EvaluativeIndependence`):

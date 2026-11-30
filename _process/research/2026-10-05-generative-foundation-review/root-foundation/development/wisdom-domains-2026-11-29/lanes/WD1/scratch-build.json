@@ -1,0 +1,22 @@
+{
+  "tree": "/Users/ren/theories/tmp/wisdom-domains-2026-11-29/WD1-ruin-and-time/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-8ed9b8f75ee154ca",
+  "modules": 118,
+  "ran": [
+    "Becoming.RuinAndTime",
+    "BecomingRuinAndTimeAxiomAudit"
+  ],
+  "reused": 117,
+  "unclean": [],
+  "audits": {
+    "Becoming.RuinAndTime": {
+      "theorems": 22,
+      "declarations": 24,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.RuinAndTime": 2.344,
+    "BecomingRuinAndTimeAxiomAudit": 0.543
+  }
+}

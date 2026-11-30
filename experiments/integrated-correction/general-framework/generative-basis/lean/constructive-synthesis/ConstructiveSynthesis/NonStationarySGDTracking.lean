@@ -6,7 +6,7 @@ import Mathlib.Tactic
 /-!
 # Non-Stationary Moving-Target SGD Tracking, Viability Kernels, & Instability Walls (`ConstructiveSynthesis.SGDTracking`)
 
-AI-written (Wave 3B Pillar 5b, 28 November 2026). Formalized in Lean 4.30.0-rc2 over `ℝ` using an
+Wave 3B Pillar 5b, 28 November 2026. Formalized in Lean 4.30.0-rc2 over `ℝ` using an
 explicit Euclidean inner product on `Fin d → ℝ` (avoiding Mathlib's default `ℓ_∞` sup norm on pi
 types), `Mathlib.Data.Real.Sqrt`, finite-support noise laws (`ObservationalFidelity.FinDist`), and
 the `0`-axiom viability invariance engine (`Becoming.Viability`). Every declaration depends only on
@@ -26,10 +26,11 @@ Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), with
    - Defines star (one-point) `μ`-`L` cocoercivity anchored at equilibrium `wStar`,
      `IsMuLCocoercive μ L grad wStar` (`eucNorm (grad w - ((L+μ)/2) • e) ≤ ((L-μ)/2) * eucNorm e`),
      and proves exact equivalence to the anchored Baillon–Haddad / Nesterov inner-product
-     inequality (`isMuLCocoercive_iff_inner_product`). This condition is implied by global
-     `μ`-strong convexity plus `L`-smoothness, and is strictly more general (for example,
-     `g(x) = x * (2 + sin x)` satisfies star-cocoercivity at `0` with `μ = 1, L = 3` without
-     global convexity).
+     inequality (`isMuLCocoercive_iff_inner_product`). At `w = wStar` the right side is `0`, so
+     the definition forces `grad wStar = 0`. The condition is implied by global `μ`-strong convexity with
+     `L`-smoothness when `wStar` is the minimizer (`grad wStar = 0`), and global convexity is not
+     required (an example, not proved here: `g(x) = x * (2 + sin x)` satisfies
+     star-cocoercivity at `0` with `μ = 1, L = 3` without global convexity).
    - Proves the sharp contraction law across every step size `η : ℝ`
      (`cocoercive_implies_grad_step_contraction`):
      `eucNorm ((w - η • grad w) - wStar) ≤ contractRate μ L η * eucNorm (w - wStar)`
@@ -289,9 +290,10 @@ theorem eucNorm_sub_le {d : ℕ} (x y : Fin d → ℝ) :
 
 /-- Star (one-point) `μ`-`L` cocoercivity of a gradient map `grad` anchored at equilibrium
     `wStar`: `‖grad w - ((L + μ) / 2) • (w - wStar)‖₂ ≤ ((L - μ) / 2) * ‖w - wStar‖₂`.
-    Implied by global `μ`-strong convexity plus `L`-smoothness, and strictly more general
-    (e.g., `g(x) = x * (2 + sin x)` satisfies star-cocoercivity at `0` with `μ = 1, L = 3`
-    without global convexity). -/
+    At `w = wStar` the right side is `0`, so it forces `grad wStar = 0`. Implied by global `μ`-strong convexity with
+    `L`-smoothness when `wStar` is the minimizer (`grad wStar = 0`); global convexity is not
+    required (an example, not proved here: `g(x) = x * (2 + sin x)` satisfies
+    star-cocoercivity at `0` with `μ = 1, L = 3` without global convexity). -/
 def IsMuLCocoercive {d : ℕ} (μ L : ℝ)
     (grad : (Fin d → ℝ) → (Fin d → ℝ)) (wStar : Fin d → ℝ) : Prop :=
   ∀ w : Fin d → ℝ,
@@ -300,7 +302,8 @@ def IsMuLCocoercive {d : ℕ} (μ L : ℝ)
 /-- Equivalence of star (one-point) `μ`-`L` cocoercivity anchored at `wStar` with the
     one-point Baillon–Haddad / Nesterov inner-product inequality
     `‖grad w‖₂² + μ L ‖w - wStar‖₂² ≤ (L + μ) ⟨grad w, w - wStar⟩` (implied by global
-    `μ`-strong convexity + `L`-smoothness, and strictly weaker than global convexity). -/
+    `μ`-strong convexity with `L`-smoothness when `wStar` is the minimizer, `grad wStar = 0`;
+    global convexity is not required). -/
 theorem isMuLCocoercive_iff_inner_product {d : ℕ} {μ L : ℝ} (hμL : μ ≤ L)
     (grad : (Fin d → ℝ) → (Fin d → ℝ)) (wStar : Fin d → ℝ) :
     IsMuLCocoercive μ L grad wStar ↔

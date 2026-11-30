@@ -17,7 +17,7 @@ import Becoming.CoreHelpers
 /-!
 # Active Inquiry Loop: Probing Margin, Epistemic Silence, Cascade Capture, Latency/Thresholds, and Blanket Screening
 
-This module (`AI-written` for Wave U4-A `L1`) joins open/poly-modal adaptive loops
+This module (Wave U4-A `L1`) joins open/poly-modal adaptive loops
 (`Becoming.OpenComposition`, `Becoming.PolyComposition`), causal underdetermination and
 limit/online learning bounds (`Becoming.CausalAbstraction`, `Becoming.Learnable`,
 `Becoming.LearnableRuns`, `Becoming.LimitVerification`), finite-latency and threshold

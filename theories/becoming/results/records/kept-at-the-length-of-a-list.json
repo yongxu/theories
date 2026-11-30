@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-29T12:21:29+00:00",
   "statement": {
     "en": "Where a list holds every member of a start that a monotone step takes into itself, what is in the iterate at the list's length is in every iterate, and is the largest class in the start the step preserves. Keeping under every course, along some course, by choice and through a reading are cases.",
     "zh": "单调之步把起始类带入其自身，且一列表容纳起始类的每个成员时：在列表长度处之迭代中的，就在每一迭代中，且它是起始类之内该步所保持的最大类。每条进程下的保持、沿某条进程的保持、凭选择的保持与经由读取的保持，皆为其例。"
@@ -31,6 +31,23 @@
         "Becoming.Iteration.not_iter_of_not_succ",
         "Becoming.Iteration.iter_iff_stages",
         "Becoming.remove_mem"
+      ]
+    },
+    {
+      "en": "Where moreover every value of the step lies in the start, a state is in the iterate at the list's length exactly where some class the step preserves holds it: that iterate is the kernel's greatest fixed point of the step, proved from the largest-class law alone. The law of a relation's closure below, and the winning beliefs of a partially observed safety game in the constructive-synthesis package, are its cases.",
+      "zh": "若该步的每个值又都在起始类之内：一状态在列表长度处的迭代之中，恰当某个为该步所保持的类含有它；即该迭代就是内核中该步的最大不动点，仅由“最大类”之律证得。下文关系闭包之律，以及构造综合包中部分观测安全博弈的必胜信念，皆为其例。",
+      "declarations": [
+        "Becoming.Iteration.iter_iff_gfp",
+        "Becoming.Kernel.Modal.Gfp"
+      ]
+    },
+    {
+      "en": "Witness: where from state 1 one move keeps the guard (the states below 3) and the other leaves it, at the length of [0, 1, 2] state 1 is in the choice step's iterate and not in the iterate over all moves, both read off by the law. Contrast: on a descending process with the guard 'not 0', which no list holds, state k + 1 is in iterate k for every k and no state is in the greatest fixed point.",
+      "zh": "见证：在一过程中，自状态 1 一动保持守卫（小于 3 的状态），另一动离开它；在列表 [0, 1, 2] 的长度处，状态 1 在选择之步的迭代之中，而不在遍及每个动之步的迭代之中，二者皆由此律读出。对照：在下降过程上取守卫“非 0”，无列表容纳之；对每个 k，状态 k + 1 在第 k 迭代中，而无一状态在最大不动点中。",
+      "declarations": [
+        "Becoming.GuardHorizon.OneMoveKeeps.iterates_at_length",
+        "Becoming.GuardHorizon.Descent.in_iterate",
+        "Becoming.GuardHorizon.Descent.not_in_gfp"
       ]
     },
     {
@@ -229,8 +246,8 @@
     "conditional-not-universal"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261121T212524.793950Z): the declarations cited, in two new modules and in sections added to ten others, have empty axiom reports; the checker verifies core purity. Written by an Astra 6.2 implementer from briefs frozen before each build, with what would count against each; read by readers who took no part (Opus, Fable, Astra), by program on small cases, and by two other sessions; not reviewed by a person.",
-    "zh": "由统一的 Lean 4.29.1 检查器机器检验（回执 20261121T212524.793950Z）：所引声明（在两个新模块与另外十个模块新增的小节中）公理报告皆空；检查器核验核心纯净。由 Astra 6.2 实现者按各次构建前冻结的说明书写成，说明书预先写明何者算作反证；经未参与的读者（Opus、Fable、Astra）审读，以小例程序核对，并经另两个会话审读。"
+    "en": "Machine-checked by the consolidated Lean checker (core receipt 20261129T114252.395821Z, Lean 4.30.0-rc2): every declaration cited has an empty axiom report, and the checker verifies core purity. The partial-observation case is checked by the constructive-synthesis package receipt (20261129T122248.854517Z) under Mathlib's three standard axioms.",
+    "zh": "由统一的 Lean 检查器机器检验（核心回执 20261129T114252.395821Z，Lean 4.30.0-rc2）：所引每个声明的公理报告皆空，检查器核验核心纯净。部分观测之例由构造综合包的回执（20261129T122248.854517Z）在 Mathlib 的三条标准公理下核验。"
   },
   "next_delta": {
     "en": "A case with a level that runs down and a reading in one statement; the run from a family that keeps moving as a call.",
@@ -327,6 +344,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CommonResponse.lean",
       "role": "proof",
       "declarations": [
+        "Becoming.Iteration.iter_iff_gfp",
         "Becoming.closure_iff_reach_within",
         "Becoming.held_iff_iter",
         "Becoming.held_iff_iter_pred_length",
@@ -335,7 +353,7 @@
         "Becoming.reach_within_pred_length",
         "Becoming.regionStep"
       ],
-      "sha256": "988b1918d0261e3cb589cb7ccd1fa5592e16a8d2b589313fbc97667c95e13f16"
+      "sha256": "5fc99e5f1c4a3135cc0d801079a39d2c256e406815ecdb9909d0b25cffd04ca5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean",
@@ -344,7 +362,7 @@
         "Becoming.Viability.kernel_iff_iter",
         "Becoming.Viability.kernel_iff_iter_pred_length"
       ],
-      "sha256": "3d7669843733db6c8a1583bc57d39426a16c1e3ee67b6fcc67968f7d8da560a9"
+      "sha256": "f1cdc5aa558aeced700236d159cceb99a1298630f9228bdbc746e25848ea7fe3"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Lasting.lean",
@@ -364,12 +382,15 @@
         "Becoming.Parting.courseStep",
         "Becoming.Parting.iter_iff_continues"
       ],
-      "sha256": "b92c85e8d58fbd18680a098c0bb7877d06effa6f95d18438090d740cae719c4b"
+      "sha256": "f7a7954b6c674edbe28afd5117ca1aba9fbcbd30e874bd00df6d839ee03e302d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean",
       "role": "proof",
       "declarations": [
+        "Becoming.GuardHorizon.Descent.in_iterate",
+        "Becoming.GuardHorizon.Descent.not_in_gfp",
+        "Becoming.GuardHorizon.OneMoveKeeps.iterates_at_length",
         "Becoming.GuardHorizon.choiceStep",
         "Becoming.GuardHorizon.closed_viable",
         "Becoming.GuardHorizon.iter_iff_viable",
@@ -390,7 +411,7 @@
         "Becoming.GuardHorizon.viable_iff_every_horizon",
         "Becoming.GuardHorizon.viable_persists"
       ],
-      "sha256": "f783af06a2c37b75b37ef635fc0f2efbf6468777c71767a3b96ec8a01b89d2b7"
+      "sha256": "7788acb674068ace5eac5bc2d9e90b8c3a0d69ddfe1620ba1d40a66d35d7d461"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean",
@@ -447,9 +468,18 @@
       "sha256": "31b6bd683dcc9158c977a0cd7741c30f09e93691e50b60535be09d92958bac71"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Kernel.Modal.Gfp",
+        "Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure"
+      ],
+      "sha256": "914ec6c781db561690e9ec9e67f0c7a5ff328f5564972f9aeababd5ace9a207a"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
       "declarations": []
     }
   ],
@@ -537,6 +567,13 @@
       "sha256_pointer": "/source_sha256/Becoming.ReachableRanges",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Kernel.Modal",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
@@ -551,6 +588,10 @@
     {
       "en": "22 November 2026, board row FM: two corrections of the telling, found by readers of the atlas entry for this law (board row DJ, study folder the-list-law-on-the-atlas-2026-11-22) and set against the Lean by the session that holds row FM. Law 7 said that a list holds every state; the Lean asks a list of every state at which membership in the start gives G (Iteration.iter_gives_persists, iter_shortens, iter_within_length), which a list of every state meets; iter_within_pred_length does ask a list of every state. Law 14 (Reaching.guarded_not_keepsWidening) stands beside the law: its proof calls Reaching.not_keepsWidening_of_listed and no declaration of PredicateIteration. Added to what is not shown: the number of an iterate is not read as a time by the law. A reader who took no part then set the corrected places against the Lean and passed them, and recommended two more mends, made with them: law 7 now tells every declaration it lists (each iterate inside the next; the state in the definition of commuting; the equivalence with the iterates of the step on what gives G; the step on what gives G said in words, at the coordinating session's remark; and the form with a list of n + 1 members, with its further premise), and law 3's English says, as its Chinese did, that lasting is for as many steps as the list is long. No Lean changed; the title is unchanged. AI-written (Claude Fable, board row FM).",
       "zh": "2026年11月22日，工作板条目 FM：对表述的两处更正，由此律之图谱条目的读者发现（工作板条目 DJ，研究文件夹 the-list-law-on-the-atlas-2026-11-22），并由持有条目 FM 的会话对照 Lean 核对。第七条原称“一列表容纳每个状态”；Lean 所要求的是容纳每个“在起始类中便给出 G”的状态的列表（Iteration.iter_gives_persists、iter_shortens、iter_within_length），容纳每个状态的列表满足之；iter_within_pred_length 则确实要求容纳每个状态的列表。第十四条（Reaching.guarded_not_keepsWidening）在此律之旁：其证调用 Reaching.not_keepsWidening_of_listed，不用 PredicateIteration 的任何声明。“未表明者”中增一条：此律不把迭代之序号读作时间。随后一位未参与的读者对照 Lean 核对了更正之处并予通过，另建议两处修补，一并作出：第七条现已述及其所列每一声明（每一迭代在下一迭代之内；可交换之定义中的状态；与“给出 G 之步”诸迭代的等价；“给出 G 之步”的文字说明（应协调会话之言）；以及列表有 n + 1 个成员之形及其另一前提）；第三条英文现与其中文一致，说明“持续”是持续与列表等长的步数。Lean 未改；标题不变。AI 撰写（Claude Fable，工作板条目 FM）。"
+    },
+    {
+      "en": "29 November 2026: two laws added. Listed iteration of a monotone step whose values lie in the start computes the kernel's greatest fixed point (Iteration.iter_iff_gfp, from iter_largest alone), with a witness and a contrast in GuardHorizon (OneMoveKeeps.iterates_at_length; Descent.in_iterate and Descent.not_in_gfp). held_iff_iter keeps its statement and is now Kernel.Modal.gfp_guardBoxOp_iff_within_closure composed with iter_iff_gfp, so it no longer shows each side inside the other and no longer calls «所闭之承最大», which no proof term now calls and which is still proved from the grammar's closure lemmas, not from the kernel. The partial-observation winning region (ConstructiveSynthesis.winningBelief_iff_predicateIteration) is now a call of iter_iff_gfp through mem_winningBelief_iff_gfp, checked by that package's receipt of the same day (20261129T122248.854517Z). GuardHorizon's choiceStep and Closed are now abbreviations, with the statements this record cites unchanged; viable_iff_closed is now a call of ControlKernel.ctrlKernel_iff_iter, and so a case of iter_iff_gfp. Kernel/Modal.lean added as a source; hashes and the receipt bound to core run 20261129T114252.395821Z; validation scope restated for that run.",
+      "zh": "2026年11月29日：新增两条律。单调之步（其值皆在起始类之内）的列表迭代即计算内核的最大不动点（Iteration.iter_iff_gfp，仅由 iter_largest 证得），GuardHorizon 中有其见证与对照（OneMoveKeeps.iterates_at_length；Descent.in_iterate 与 Descent.not_in_gfp）。held_iff_iter 陈述不变，现为 Kernel.Modal.gfp_guardBoxOp_iff_within_closure 与 iter_iff_gfp 之复合，不再证两边互含，也不再调用 «所闭之承最大»；后者现无证明项调用，仍由语法的闭包引理证出，而非由内核证出。部分观测的必胜区域（ConstructiveSynthesis.winningBelief_iff_predicateIteration）现经 mem_winningBelief_iff_gfp 调用 iter_iff_gfp，已由该包当日回执（20261129T122248.854517Z）核验。GuardHorizon 的 choiceStep 与 Closed 现为缩写，此记录所引陈述不变；viable_iff_closed 现为 ControlKernel.ctrlKernel_iff_iter 的调用，故亦为 iter_iff_gfp 之例。新增来源 Kernel/Modal.lean；哈希与回执绑定于核心运行 20261129T114252.395821Z；检验范围按此运行重述。"
     }
   ]
 }

@@ -4,7 +4,7 @@ import ObservationalFidelity
 /-!
 # Incompatible Observables, Lüders Disturbance, Robertson Uncertainty, & Commuting Joint Laws (`IncompatibleObservables`)
 
-AI-written (`Worker M2b`, 26 November 2026). Capability 1 (`R2.1`) of `QuantumOperatorLayer`,
+`Worker M2b`, 26 November 2026. Capability 1 (`R2.1`) of `QuantumOperatorLayer`,
 compiled with Lean `v4.30.0-rc2` strictly against `QuantumOperatorLayer.QuantumOperatorBase`,
 `ObservationalFidelity`, and the verified prebuilt Mathlib `.olean` whitelist.
 

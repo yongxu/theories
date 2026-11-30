@@ -1,10 +1,16 @@
+{"name": "Becoming.Gated.KeptByAt.change_passes", "uses": ["Becoming.Gated.KeptByAt.preserved", "Becoming.Gated.leaving_passes_allowed"]}
+{"name": "Becoming.Gated.KeptByAt.preserved", "uses": []}
+{"name": "Becoming.Gated.PreservedBy.allowed", "uses": []}
 {"name": "Becoming.Gated.change_located", "uses": ["Generative.Trace.brecOn"]}
-{"name": "Becoming.Gated.change_passes_gate", "uses": ["Generative.Trace.brecOn"]}
+{"name": "Becoming.Gated.change_passes_gate", "uses": ["Becoming.Gated.keptBy_iff_preserved", "Becoming.Gated.leaving_passes_gate"]}
+{"name": "Becoming.Gated.gate_decides", "uses": []}
 {"name": "Becoming.Gated.keptBy_iff_preserved", "uses": []}
 {"name": "Becoming.Gated.keptBy_iff_reflected", "uses": []}
 {"name": "Becoming.Gated.kept_along", "uses": ["Generative.Trace.brecOn"]}
 {"name": "Becoming.Gated.kept_along_iff", "uses": ["Becoming.Gated.kept_along"]}
-{"name": "Becoming.Gated.leaving_passes_gate", "uses": ["Generative.Trace.brecOn"]}
+{"name": "Becoming.Gated.leaving_passes_allowed", "uses": ["Generative.Trace.brecOn"]}
+{"name": "Becoming.Gated.leaving_passes_gate", "uses": ["Becoming.Gated.PreservedBy.allowed", "Becoming.Gated.gate_decides", "Becoming.Gated.leaving_passes_allowed", "Becoming.Gated.mem_of_split"]}
+{"name": "Becoming.Gated.mem_of_split", "uses": []}
 {"name": "Becoming.Gated.origin", "uses": ["Generative.Trace.brecOn"]}
 {"name": "Becoming.Gated.origin_of_decides", "uses": ["Generative.Trace.brecOn"]}
 {"name": "Becoming.Gated.origin_of_propositions_iff", "uses": ["Becoming.Gated.origin_of_decides"]}

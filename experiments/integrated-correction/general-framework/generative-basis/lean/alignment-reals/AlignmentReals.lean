@@ -12,7 +12,7 @@ import Becoming.MultiScaleViability
 /-!
 # Alignment over the reals: inertia, stochastic delay, metric lax tubes, and feature leakage
 
-AI-written, 23 November 2026.
+23 November 2026.
 
 This periphery module extends the pure `Nat`-level Becoming core (`Becoming.PacedStock`,
 `Becoming.AdaptiveLoops`, `Becoming.MultiScaleViability`) over Mathlib's `ℝ` in four directions:

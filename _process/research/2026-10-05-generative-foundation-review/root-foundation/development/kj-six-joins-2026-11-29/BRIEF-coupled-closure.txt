@@ -1,0 +1,624 @@
+# Build brief: Closure of coupled lax composition, so abstraction can be iterated
+
+Decision at design freeze: build_reduced. Nothing was built or run; this is a design re-checked against the sources and by read-only simulation of the instance's step laws.
+
+What survives both attacks is a true join, so the design is frozen, reduced to one landing. The binary small-gain theorem becomes one application of a one-component closing law (`closed_lax_kernel`) to an open lax simulation of A ⊕ B that is built from the parts' simulations (`OpenSubLaxSim.compose`). That composite is a component: it can be composed again or closed, which gives N parts over one substrate under one summed-draw condition, and replacement of a part with smaller moduli without re-checking the absorption.
+
+Changes taken from the attacks:
+- **Helpers retired, not wrapped.** Nine Part-4 helpers lose their last caller and go (`iterStepGain` and its four lemmas, `jointOneStepGain_mono`, `le_jointOneStepGain`, `closedTrace_proj`, `coupled_excursion_bound`). `jointOneStepGain` and `coupledBlockGain` stay as one-line defs because the record's hypothesis sentence names `coupledBlockGain Δ + ε ≤ Δ`. This departs from "public names stay" for three record-pinned internal names; the record's two declaration lists and law-4 sentence change in the same landing. If the coordinator holds the names rule strictly, the fallback is to keep `closedTrace_proj` and `coupled_excursion_bound` with about 60 lines of glue and `iterStepGain` as a one-line def.
+- **`coupledMacroProcess` body left alone**, because MasterSpine's `wCertQ` rewrites on its syntactic shape (MasterSpine.lean:2579-2620).
+- **Instance replaced.** The G_sg three-part instance was provable from draw caps alone; my search found no cap-insufficient three-part instance with a disturbance on that substrate (range 24, unconditional floor 12). The new instance uses the same substrate law at range 240: three parts with different draw laws, a disturbance on every part (ε = 1), absorption 9 ≤ 10 (strict), 8 disturbance choices per step, and an explicit state showing the floor is not inductive under the contracts' caps (55 > 52).
+- **Contrast replaced.** Each pair of one part kind has the kernel at 184 by the old binary theorem; a third identical part takes the substrate to 180 in one step, and the accumulated condition fails at every radius up to 10 for every valid draw modulus.
+- **`OpenSubLaxSim.hide` removed from this build**, with the claim that it supplies MasterSpine's `simA`. It has no frozen non-void two-substrate instance and no user. So this landing closes breadth (N parts on one substrate), not depth (a sealed cluster as a component of an outer substrate); the review's gap is half closed and the telling must say so.
+
+Not exercised by any instance, and told as such: the excursion accumulation (β, η, the iterate) at stride 2 or more. Every instance in the package has Mstride = 1.
+
+## Acceptance facts to collect
+
+- Proof-uses entry of `coupled_closed_lax_kernel` after the rerun: which declarations its proof term uses. Expected to list `closed_lax_kernel` and `OpenSubLaxSim.compose`, and no longer `lax_kernel_of_certificate` or `Viability.Certificate.within` directly (today it lists those).
+- Proof-uses entry of `coupled_closed_laxSim`: expected `closed_laxSim` and `OpenSubLaxSim.compose` only.
+- Proof-uses entries of `OpenSubLaxSim.compose`'s proof fields: whether `sim_block` uses `simA.sim_block`, `simB.sim_block` and `openPort_compose_trace`, and `draw_lip` uses `distNat_add_le`. Its binder list: two simulations and nothing else (no Δ, absorption, certificate or contract).
+- Whether the two `example ... := rfl` guards compile: `jointOneStepGain` against the old explicit formula, and `coupledMacroProcess` against `closedMacroProcess RX (pairPortProcess RA RB) ..`.
+- `git diff` of PolyComposition.lean: the binder and statement lines of `coupledMacroProcess` (and its body), `jointOneStepGain`, `coupledBlockGain`, `coupled_closed_laxSim`, `coupled_closed_lax_kernel`, `half_const_step_lip`, `sgSubStep_within_24`, `coupled_small_gain_viable`; the list of deleted declaration names (nine expected); the net line change of Part 4.
+- The number `coupled_small_gain_viable` proves after the fold: still `sim.α 4 + sim.ε ≤ 4`.
+- Whether MasterSpine.lean is byte-identical and its lines 2579-2620 (`wCertQ`), 3668-3673 (`absorb` show) and 3675-3681 (`marginQ`) elaborate.
+- `#print axioms` for every new declaration and for the restated ones, in particular `composeListSim`, `OpenSubLaxSim.compose`, `iterMap_congr`, `closed_lax_kernel_of_slackLe`, `third_part_contrast` (uses `Nat.lt_or_ge`).
+- Proof-uses entry of `three_part_lax_kernel`: expected `composeList_closed_lax_kernel`; of `composeList_closed_lax_kernel`: `closed_lax_kernel`, `composeList_closed_absorb`, `composeListSim_epoch_init`; of `composeList_closed_absorb`: `iterMap_congr` and the four `composeListSim_*_eq_*` lemmas.
+- Numbers of the three-part instance as proved: fixed point (198; 99, 99, 99); draw moduli at 10 are 4, 1, 1 (sum 6); substrate gain 8; part gains 7, 7, 7; ε = 1; absorption 9 ≤ 10; floor 188. Which hypotheses are trivial there: `excursion` is `Nat.le_refl 10` (stride 1).
+- Numbers of `floor_not_inductive_under_caps`: caps 31 + 12 + 12 = 55; state (188; 121, 121, 121, head phase true); successor substrate value 186.
+- Hypotheses of `closed_lax_kernel_of_slackLe`: absorption and margin are about the original simulation only. Whether `replaced_head_lax_kernel`'s proof contains a `decide` of an absorption inequality for the replacement (expected none), and which `SlackLe` field is strict (drawMod: (r+3)/4 against (r+3)/4 + 1).
+- Proof-uses entry of `pair_lax_kernel`: expected `coupled_closed_lax_kernel` (an instance of the old theorem with ε = 1). Its numbers: fixed point (192; 96, 96), Δ = 8, draw moduli 3 + 3, substrate gain 7, part gain 6, 7 + 1 = 8 ≤ 8, floor 184.
+- Numbers of `third_part_contrast`: `(thirdPartOrbit 1).1 () = 180` by `rfl` against floor 184; the two probes used for the modulus bounds ((0, true) against 0 at r = 0; (8, true) against 3 at r = 5); the range Δ ≤ 10; that the process in the `¬ Kernel` clause is the real `closedProcess` of `composeListComponent partsComp (4, true) [(4, true), (4, true)]`.
+- Whether any instance in the package has Mstride ≥ 2 (expected none), so the excursion accumulation is exercised by no instance.
+- The record's law-4 sentence and declaration lists after the edit, and which names it no longer lists.
+- Which checks ran (focused scratch build of 10 modules, proof_uses) and that the full gate was deliberately deferred.
+
+## Brief
+
+# Build brief: open lax composition and the one-component closing law
+
+## What we are doing
+
+The `theories` repository proves, in Lean 4 with an `Init`-only core and empty axiom reports, laws of how open systems compose across scales. The 29 November review found that `coupled_closed_lax_kernel` (the binary small-gain theorem) returns a closed system, so its result cannot be used again as a component. This build makes the open abstraction of A ⊕ B a constructed object and makes the old theorem a call.
+
+Work in `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/`. Paths below are relative to it; line numbers are of main at c51186563.
+
+What this build does NOT do: a sealed cluster with its own hidden substrate as a component of an outer substrate (`OpenSubLaxSim.hide`) is not built. MasterSpine's `wSimA` (MasterSpine.lean:2343) stays hand-built. Say "N parts over one substrate, and static replacement of a part", not "abstraction can be iterated in depth".
+
+## Rules for every proof
+
+- Empty axiom report on every declaration. No `simp` (any form), `omega`, `funext`, `propext`, `Classical`, `native_decide`, `Prod.mk.injEq`, `rw` with an `Iff`, `List.map` or its length/membership lemmas, `List.mem_append`.
+- Pair components by `congrArg Prod.fst` / `congrArg Prod.snd` / `congrArg (fun p => p.2.1)`, as PolyComposition.lean:2564-2568.
+- List membership only by `ListTests.mem_cons_iff` and `ListTests.not_mem_nil` (Prelude.lean:257, 263). Projected words are built inside the trace induction as existential lists.
+- Arithmetic by `Nat.le_trans`, `Nat.add_le_add`, `div_mono_nat` (CoreHelpers.lean:474), `CoreHelpers.natMax_le` / `le_natMax_left` / `le_natMax_right` (CoreHelpers.lean:35/24/29).
+- `decide` only on closed numeral goals after `dsimp only [...]` (pattern at PolyComposition.lean:3480-3483). Orbit values by `rfl`.
+- Function equality is never used: compare iterates pointwise.
+- Run `#print axioms` first on `composeListSim` (it must compile by structural recursion on the tail, like `composeListContract`, OpenComposition.lean:1764) and on `OpenSubLaxSim.compose`.
+- Names are plain; no "master", "unified", "genuine". Docstrings state hypotheses and conclusion exactly.
+- Machine rule: run only the focused checks (scratch build of `Becoming.PolyComposition`, the new module and the 8 importers, then `proof_uses.py`). Do not run the full gate or suite. Check `uptime` first; never start a second copy of a live run.
+
+## Part A. Edit `Becoming/PolyComposition.lean` (Part 4 and the witness namespace only)
+
+### A1. Unchanged
+`OpenPortProcess` (:2239), `SubstratePortProcess` (:2247), `coupledMacroProcess` (:2259, body NOT touched), `SubstrateLaxSim` (:2273), `OpenSubLaxSim` (:2307), `laxSim_trace_epoch` (:2924). Binder blocks and statements of `jointOneStepGain` (:2349-2363), `coupledBlockGain` (:2754-2768), `coupled_closed_laxSim` (:2776-2799), `coupled_closed_lax_kernel` (:2935-2975). Parts 0-3.
+
+### A2. New definitions, placed after `OpenSubLaxSim` (:2346)
+
+```lean
+def composeTol {ObsA ObsB DistA DistB : Type}
+    (tolA : ObsA × Bool → DistA → Prop) (tolB : ObsB × Bool → DistB → Prop) :
+    (ObsA × ObsB) × Bool → DistA × DistB → Prop :=
+  fun oa d => tolA (oa.1.1, oa.2) d.1 ∧ tolB (oa.1.2, oa.2) d.2
+
+def pairPortProcess {QX QA QB BA BB : Type}
+    (RA : Process QA (QX × BA)) (RB : Process QB (QX × BB)) :
+    Process (QA × QB) (QX × (BA × BB)) where
+  step q a q' := RA.step q.1 (a.1, a.2.1) q'.1 ∧ RB.step q.2 (a.1, a.2.2) q'.2
+
+def closedMacroProcess {Ext QX QC BX BC : Type}
+    (RX : Process QX ((Ext → Nat) × BX)) (RC : Process QC (QX × BC))
+    (drawQ : QC → Ext → Nat) : Process (QX × QC) (BX × BC) where
+  step q b q' := RX.step q.1 (drawQ q.2, b.1) q'.1 ∧ RC.step q.2 (q.1, b.2) q'.2
+
+theorem le_iterMap_of_le {g : Nat → Nat} (infl : ∀ r, r ≤ g r) :
+    ∀ (n r : Nat), r ≤ Viability.iterMap g n r
+theorem iterMap_le_of_steps_le {g : Nat → Nat} (infl : ∀ r, r ≤ g r) :
+    ∀ {n₁ n₂ : Nat} (r : Nat), n₁ ≤ n₂ → Viability.iterMap g n₁ r ≤ Viability.iterMap g n₂ r
+```
+`composeTol tolA tolB` is the same term as `(OpenComposition.composeContract cA cB).tol` (OpenComposition.lean:356). `Viability.iterMap` is at Viability.lean:406 (`iterMap g (n+1) x = iterMap g n (g x)`). The two iterate lemmas are the bodies of the present `hzero` and `iterStepGain_mono_n` (:2491-2506) for an arbitrary inflationary `g`.
+
+With the one-component binder block
+`{Ext Env QX BX S Obs Dist Int QC BC : Type} {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop} {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat} {MX : SlackDist QX} {C : OpenComposition.OpenComponent S Obs Dist Int Ext} {tol : Obs × Bool → Dist → Prop} {obs : (Ext → Nat) → Obs} {RC : Process QC (QX × BC)} {πC : S → QC} {drawQ : QC → Ext → Nat} {MC : SlackDist QC} (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX) (simC : OpenSubLaxSim C tol obs RC πC drawQ σ MC MX πX simX.EpochX simX.EpochQX)`:
+
+```lean
+def closeOneStepGain (simX) (simC) (r : Nat) : Nat :=
+  CoreHelpers.natMax (simX.β r (simC.drawMod r) + simX.η) (simC.β r r + simC.η)
+theorem closeOneStepGain_mono (simX) (simC) {r₁ r₂ : Nat} (le : r₁ ≤ r₂) :
+    closeOneStepGain simX simC r₁ ≤ closeOneStepGain simX simC r₂
+theorem le_closeOneStepGain (simX) (simC) (r : Nat) : r ≤ closeOneStepGain simX simC r
+def closeBlockGain (simX) (simC) (Mstride r : Nat) : Nat :=
+  let rExc := Viability.iterMap (closeOneStepGain simX simC) (Mstride - 1) r
+  CoreHelpers.natMax (simX.gain r (simC.drawMod rExc)) (simC.gain r rExc)
+```
+Proofs: the bodies at :2384-2396 and :2414-2415 with one component.
+
+### A3. The constructor
+
+```lean
+theorem openPort_compose_trace
+    {SA ObsA DistA IntA SB ObsB DistB IntB Ext : Type}
+    {A : OpenComposition.OpenComponent SA ObsA DistA IntA Ext}
+    {B : OpenComposition.OpenComponent SB ObsB DistB IntB Ext}
+    {tolA : ObsA × Bool → DistA → Prop} {tolB : ObsB × Bool → DistB → Prop}
+    {obsA : (Ext → Nat) → ObsA} {obsB : (Ext → Nat) → ObsB}
+    (P : (Ext → Nat) → Prop) :
+    ∀ {s s' : SA × SB} {w : List ((Ext → Nat) × Bool × (DistA × DistB))},
+      Trace (OpenPortProcess (OpenComposition.OpenComponent.compose A B) (composeTol tolA tolB)
+        (fun x => (obsA x, obsB x))) s w s' →
+      (∀ a, a ∈ w → P a.1) →
+      ∃ wA wB, wA.length = w.length ∧ wB.length = w.length ∧
+        Trace (OpenPortProcess A tolA obsA) s.1 wA s'.1 ∧
+        Trace (OpenPortProcess B tolB obsB) s.2 wB s'.2 ∧
+        (∀ a, a ∈ wA → P a.1) ∧ (∀ a, a ∈ wB → P a.1)
+
+/-- Product of two open lax simulations over one shared, still-open substrate. No absorption,
+certificate or contract is assumed, and no feedback is closed here: feedback enters only at
+`closed_laxSim`. Draw moduli add; gain and ε take the max; the one-step excursion bound is the
+max of the parts' `β r rX + η`, carried inside `β` with `η := 0`. -/
+def OpenSubLaxSim.compose
+    {SA ObsA DistA IntA SB ObsB DistB IntB Ext QX QA BA QB BB : Type}
+    {A : OpenComposition.OpenComponent SA ObsA DistA IntA Ext}
+    {B : OpenComposition.OpenComponent SB ObsB DistB IntB Ext}
+    {tolA : ObsA × Bool → DistA → Prop} {tolB : ObsB × Bool → DistB → Prop}
+    {obsA : (Ext → Nat) → ObsA} {obsB : (Ext → Nat) → ObsB}
+    {RA : Process QA (QX × BA)} {RB : Process QB (QX × BB)}
+    {πA : SA → QA} {πB : SB → QB} {drawQA : QA → Ext → Nat} {drawQB : QB → Ext → Nat}
+    {σ : Nat → Nat} {MA : SlackDist QA} {MB : SlackDist QB} {MX : SlackDist QX}
+    {πX : (Ext → Nat) → QX} {EpochX : Nat → (Ext → Nat) → Prop} {EpochQX : Nat → QX → Prop}
+    (simA : OpenSubLaxSim A tolA obsA RA πA drawQA σ MA MX πX EpochX EpochQX)
+    (simB : OpenSubLaxSim B tolB obsB RB πB drawQB σ MB MX πX EpochX EpochQX) :
+    OpenSubLaxSim (OpenComposition.OpenComponent.compose A B) (composeTol tolA tolB)
+      (fun x => (obsA x, obsB x)) (pairPortProcess RA RB)
+      (fun s => (πA s.1, πB s.2)) (fun q k => drawQA q.1 k + drawQB q.2 k)
+      σ (OpenComposition.SlackDist.max MA MB) MX πX EpochX EpochQX where
+  Epoch t s := simA.Epoch t s.1 ∧ simB.Epoch t s.2
+  EpochQ k q := simA.EpochQ k q.1 ∧ simB.EpochQ k q.2
+  gain r rX := CoreHelpers.natMax (simA.gain r rX) (simB.gain r rX)
+  ε := CoreHelpers.natMax simA.ε simB.ε
+  β r rX := CoreHelpers.natMax (simA.β r rX + simA.η) (simB.β r rX + simB.η)
+  η := 0
+  drawMod r := simA.drawMod r + simB.drawMod r
+  -- proof fields below
+```
+Proof plan.
+- `openPort_compose_trace`: `intro s s' w tr; induction tr with | nil | @cons ..` as `closedTrace_proj` does today (:2550-2571). A composite step is `⟨hTol, hEq⟩`; the A step is `⟨hTol.1, congrArg Prod.fst hEq⟩` at action `(a.1, a.2.1, a.2.2.1)`, the B step `⟨hTol.2, congrArg Prod.snd hEq⟩` at `(a.1, a.2.1, a.2.2.2)` (`OpenComponent.compose.next` is at OpenComposition.lean:336).
+- `epoch_step`: the two parts' `epoch_step` on those steps. `epoch_proj`: pair of the parts'.
+- `gain_mono`, `β_mono`: `natMax_le` of `Nat.le_trans (part mono) (le_natMax_* ..)`. `β_ge_left r rX`: `simA.β_ge_left`, then `Nat.le_add_right`, then `le_natMax_left`. `drawMod_mono`: `Nat.add_le_add`.
+- `draw_lip`: `distNat_add_le` (MultiScaleViability.lean:53), then the parts' `draw_lip` with the part distance read off the max by `le_natMax_left/right`.
+- `sim_block`: `openPort_compose_trace` with `P := fun x => (∃ t, EpochX t x) ∧ MX.d (πX x) qX ≤ rX`, then `simA.sim_block` and `simB.sim_block`; result `⟨(bA, bB), (qA', qB'), ⟨stepA, stepB⟩, ⟨epA', epB'⟩, natMax_le (Nat.le_trans dA' (Nat.add_le_add (le_natMax_left _ _) (le_natMax_left _ _))) (Nat.le_trans dB' (Nat.add_le_add (le_natMax_right _ _) (le_natMax_right _ _)))⟩`.
+- `step_excursion`: `natMax_le` of the parts' `step_excursion`, each followed by `le_natMax_*` and `Nat.le_add_right _ 0`.
+
+### A4. Closing law
+
+```lean
+theorem closed_excursion_bound
+    {…one-component binders with {init : S} (c : OpenComposition.InterfaceContract C init), tol := c.tol…}
+    (simX) (simC : OpenSubLaxSim C c.tol obs RC πC drawQ σ MC MX πX simX.EpochX simX.EpochQX)
+    (channel : Bool → Nat → Env → Bool)
+    {k t : Nat} {q : QX × QC} (epQX : simX.EpochQX k q.1) (epQC : simC.EpochQ k q.2) :
+    ∀ {st st' : (Ext → Nat) × S} {w : List (Env × Dist)} {r : Nat},
+      simX.EpochX t st.1 → simC.Epoch t st.2 → c.K st.2 →
+      (OpenComposition.SlackDist.max MX MC).d (πX st.1, πC st.2) q ≤ r →
+      Trace (OpenComposition.closedProcess C c obs channel G envDraw jointAdm) st w st' →
+      ∃ wX wC, wX.length = w.length ∧ wC.length = w.length ∧
+        Trace (SubstratePortProcess G envDraw jointAdm) st.1 wX st'.1 ∧
+        Trace (OpenPortProcess C c.tol obs) st.2 wC st'.2 ∧
+        let rMax := Viability.iterMap (closeOneStepGain simX simC) w.length r
+        let rPrev := match w.length with
+          | 0 => r
+          | l + 1 => Viability.iterMap (closeOneStepGain simX simC) l r
+        (OpenComposition.SlackDist.max MX MC).d (πX st'.1, πC st'.2) q ≤ rMax ∧
+        (∀ a, a ∈ wX → ∀ j, distNat (a.1 j) (drawQ q.2 j) ≤ simC.drawMod rPrev) ∧
+        (∀ a, a ∈ wC → (∃ t', simX.EpochX t' a.1) ∧ MX.d (πX a.1) q.1 ≤ rPrev)
+
+def closed_laxSim
+    {Ext Env QX BX S Obs Dist Int QC BC : Type}
+    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
+    {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat}
+    (strict_σ : Strict σ) (Mstride : Nat) (stride_le : ∀ k, σ (k + 1) - σ k ≤ Mstride)
+    {MX : SlackDist QX}
+    {C : OpenComposition.OpenComponent S Obs Dist Int Ext} {init : S}
+    (c : OpenComposition.InterfaceContract C init) (obs : (Ext → Nat) → Obs)
+    {RC : Process QC (QX × BC)} {πC : S → QC} {drawQ : QC → Ext → Nat} {MC : SlackDist QC}
+    (channel : Bool → Nat → Env → Bool)
+    (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX)
+    (simC : OpenSubLaxSim C c.tol obs RC πC drawQ σ MC MX πX simX.EpochX simX.EpochQX) :
+    LaxSim (OpenComposition.closedProcess C c obs channel G envDraw jointAdm)
+      (closedMacroProcess RX RC drawQ) (fun st => (πX st.1, πC st.2)) σ
+      (OpenComposition.SlackDist.max MX MC) where
+  strict := strict_σ
+  Epoch t st := simX.EpochX t st.1 ∧ simC.Epoch t st.2 ∧ c.K st.2
+  EpochQ k q := simX.EpochQX k q.1 ∧ simC.EpochQ k q.2
+  α := closeBlockGain simX simC Mstride
+  β r := Viability.iterMap (closeOneStepGain simX simC) (Mstride - 1) r
+  ε := CoreHelpers.natMax simX.ε simC.ε
+  η := 0
+  -- epoch_step, epoch_proj, α_mono, β_mono, β_ge_id, sim_block, excursion
+
+theorem closed_lax_kernel
+    {…binders of closed_laxSim…}
+    (strict_σ) (Mstride) (stride_le) (c) (obs) (channel) (simX) (simC)
+    {guardQ KQ : QX × QC → Prop}
+    (certQ : Viability.Certificate (closedMacroProcess RX RC drawQ) guardQ KQ)
+    (x_crit : Ext → Nat) (Δ : Nat)
+    (absorb :
+      (closed_laxSim strict_σ Mstride stride_le c obs channel simX simC).α Δ +
+      (closed_laxSim strict_σ Mstride stride_le c obs channel simX simC).ε ≤ Δ)
+    (margin : ∀ (q : QX × QC) (u : (Ext → Nat) × S), guardQ q →
+      (OpenComposition.SlackDist.max MX MC).d (πX u.1, πC u.2) q ≤
+        (closed_laxSim strict_σ Mstride stride_le c obs channel simX simC).β Δ +
+        (closed_laxSim strict_σ Mstride stride_le c obs channel simX simC).η →
+      ∀ k, x_crit k ≤ u.1 k)
+    {x₀ : Ext → Nat} (epX₀ : simX.EpochX (σ 0) x₀) (epC₀ : simC.Epoch (σ 0) init)
+    (initQ : KQ (πX x₀, πC init)) :
+    Viability.Kernel (OpenComposition.closedProcess C c obs channel G envDraw jointAdm)
+      (OpenComposition.closedGuard C c x_crit) (x₀, init)
+```
+Proof plan. Each is the existing binary text with one component.
+- `closed_excursion_bound`: the induction at :2616-2751 with A/B collapsed. A closed step `⟨⟨hEnv, hTol⟩, hEq⟩` gives the substrate step `⟨hEnv, congrArg Prod.fst hEq⟩` at `(fun j => C.drawExt st.2 j, m.1)` and the component step `⟨hTol (obs st.1, al), congrArg Prod.snd hEq⟩` at `(st.1, al, m.2)` with `al := channel (C.emitAlarm st.2 (obs st.1)) (C.silenceLoad st.2) m.1` (`closedStep`, OpenComposition.lean:1035-1044). Use `simC.draw_lip`, `simX.step_excursion`, `simC.step_excursion`, the two `epoch_step`, `c.cert.closed`, `le_iterMap_of_le (le_closeOneStepGain simX simC)`, and the `cases hlen : wTail.length` / `change` pattern of :2693-2709 (it works unchanged because `iterMap g (l+1) r` unfolds to `iterMap g l (g r)`).
+- `closed_laxSim`: `sim_block` is :2847-2913 with `simX.sim_block k st.1 q.1 (drawQ q.2) r (simC.drawMod rExc) ..` and one `simC.sim_block k st.2 q.2 q.1 r rExc ..`; `excursion` is :2914-2922. `β_mono` by `Viability.natOrderedScale.iterMap_mono` (Viability.lean:511, used at :2473); `β_ge_id` by `le_iterMap_of_le`; step-count monotonicity by `iterMap_le_of_steps_le`.
+- `closed_lax_kernel`: the present body :2976-2989: `lax_kernel_of_certificate` (MultiScaleViability.lean:266) with epoch `⟨epX₀, epC₀, c.init_in⟩`, then `laxSim_trace_epoch` and `c.cert.within u.2 epU.2.2`.
+
+### A5. Old declarations that become calls (statements unchanged)
+
+```lean
+def jointOneStepGain … (r : Nat) : Nat := closeOneStepGain simX (simA.compose simB) r
+def coupledBlockGain … (Mstride r : Nat) : Nat := closeBlockGain simX (simA.compose simB) Mstride r
+def coupled_closed_laxSim … :=
+  closed_laxSim strict_σ Mstride stride_le (OpenComposition.composeContract cA cB)
+    (fun x => (obsA x, obsB x)) channel simX (simA.compose simB)
+theorem coupled_closed_lax_kernel … :=
+  closed_lax_kernel strict_σ Mstride stride_le (OpenComposition.composeContract cA cB)
+    (fun x => (obsA x, obsB x)) channel simX (simA.compose simB) certQ x_crit Δ absorb margin
+    epX₀ (And.intro epA₀ epB₀) initQ
+```
+Premise each old proof was arguing:
+- `coupled_closed_lax_kernel`: that the pair under the product contract is one component with an open lax simulation; it then redid the contract's `within` step for the product contract (:2985-2989).
+- `coupled_closed_laxSim`: (i) that two sibling port simulations pair under the max metric with summed draws, now the `sim_block`, `step_excursion`, `draw_lip` fields of `compose`; (ii) that a closed trace splits into port traces with an excursion bound, now `closed_excursion_bound`.
+- `jointOneStepGain`, `coupledBlockGain`: the pair's draw sum and excursion max written inline.
+
+These type-check by unfolding only: `(composeContract cA cB).tol` to `composeTol ..`; `coupledMacroProcess RX RA RB drawQA drawQB` and `closedMacroProcess RX (pairPortProcess RA RB) (fun q k => drawQA q.1 k + drawQB q.2 k)` to the same step relation; `x + 0` to `x`. Add explicit type ascriptions if the elaborator asks. Keep these two guards in the file:
+```lean
+example … (r : Nat) : jointOneStepGain simX simA simB r =
+    CoreHelpers.natMax (simX.β r (simA.drawMod r + simB.drawMod r) + simX.η)
+      (CoreHelpers.natMax (simA.β r r + simA.η) (simB.β r r + simB.η)) := rfl
+example … : coupledMacroProcess RX RA RB drawQA drawQB =
+    closedMacroProcess RX (pairPortProcess RA RB) (fun q k => drawQA q.1 k + drawQB q.2 k) := rfl
+```
+If the first `rfl` fails, the composite's moduli were changed and the old theorem's `absorb` hypothesis no longer means what it did.
+
+### A6. Retired (deleted, with the record updated in the same landing)
+`jointOneStepGain_mono` (:2368), `le_jointOneStepGain` (:2398), `iterStepGain` (:2418), `iterStepGain_eq_iterMap` (:2436), `iterStepGain_mono_r` (:2456), `iterStepGain_mono_n` (:2475), `le_iterStepGain` (:2508), `closedTrace_proj` (:2528, no caller today), `coupled_excursion_bound` (:2575). No file outside PolyComposition.lean names any of them. Replaced by: `Viability.iterMap` with `le_iterMap_of_le` / `iterMap_le_of_steps_le`, `closeOneStepGain_mono`, `le_closeOneStepGain`, `closed_excursion_bound`.
+
+### A7. Witness namespace `CoupledSmallGainWitness`
+- Add, before `half_const_step_lip` (:3161):
+```lean
+theorem half_step_lip (C a b : Nat) (ha : a ≤ C) (hb : b ≤ C) :
+    distNat (a + (C - a) / 2) (b + (C - b) / 2) ≤ (distNat a b + 1) / 2
+theorem halfStep_le (C x h : Nat) (hx : x ≤ C) : x - h + (C - (x - h)) / 2 ≤ C
+```
+with the present proofs (:3163-3219, :3222-3228), `24` replaced by `C`. Then `half_const_step_lip a b ha hb := half_step_lip 24 a b ha hb` and `sgSubStep_within_24 x h hx := halfStep_le 24 x h hx` (statements unchanged; neither old proof used the value 24).
+- `coupled_small_gain_viable`: the `dsimp only` list at :3481-3482 becomes `[sim, coupled_closed_laxSim, closed_laxSim, closeBlockGain, closeOneStepGain, OpenSubLaxSim.compose, Viability.iterMap, sgSimX, sgSimComp, CoreHelpers.natMax]`; the epoch tuple at :3519-3520 is re-bracketed to `⟨hEpX0, ⟨epA, epB⟩, ⟨kA, kB⟩⟩`. The number proved stays `sim.α 4 + sim.ε ≤ 4`.
+- Module docstring (:30-34): replace the retired names by the new ones.
+
+Size: about 510 lines removed, about 560 written in Part 4, about 25 in the witness.
+
+## Part B. New file `Becoming/OpenLaxComposition.lean`
+
+`import Becoming.PolyComposition`; `namespace Becoming.PolyComposition`; same `open` lines as PolyComposition.lean:42-43. A leaf: corollaries of the closing law and their witness. About 950 lines.
+
+### B1. Iterate comparison
+```lean
+theorem iterMap_congr {f g : Nat → Nat} (h : ∀ r, f r = g r) :
+    ∀ (n r : Nat), Viability.iterMap f n r = Viability.iterMap g n r
+theorem iterMap_le_iterMap {f g : Nat → Nat} (h : ∀ r, f r ≤ g r)
+    (g_mono : ∀ {a b : Nat}, a ≤ b → g a ≤ g b) :
+    ∀ (n : Nat) {x y : Nat}, x ≤ y → Viability.iterMap f n x ≤ Viability.iterMap g n y
+```
+Plain induction on `n`.
+
+### B2. Smaller moduli
+```lean
+/-- `sim'` simulates onto the same macro process, macro draw and metric as `sim`, with pointwise
+smaller moduli. Fields are about moduli only. -/
+structure OpenSubLaxSim.SlackLe
+    {S S' Obs Obs' Dist Dist' Int Int' Ext QX QA BA : Type}
+    {C : OpenComposition.OpenComponent S Obs Dist Int Ext}
+    {C' : OpenComposition.OpenComponent S' Obs' Dist' Int' Ext}
+    {tol : Obs × Bool → Dist → Prop} {tol' : Obs' × Bool → Dist' → Prop}
+    {obs : (Ext → Nat) → Obs} {obs' : (Ext → Nat) → Obs'}
+    {RA : Process QA (QX × BA)} {πA : S → QA} {πA' : S' → QA} {drawQA : QA → Ext → Nat}
+    {σ : Nat → Nat} {MA : SlackDist QA} {MX : SlackDist QX} {πX : (Ext → Nat) → QX}
+    {EpochX : Nat → (Ext → Nat) → Prop} {EpochQX : Nat → QX → Prop}
+    (sim' : OpenSubLaxSim C' tol' obs' RA πA' drawQA σ MA MX πX EpochX EpochQX)
+    (sim : OpenSubLaxSim C tol obs RA πA drawQA σ MA MX πX EpochX EpochQX) : Prop where
+  gain_le : ∀ r rX, sim'.gain r rX ≤ sim.gain r rX
+  ε_le : sim'.ε ≤ sim.ε
+  excursion_le : ∀ r rX, sim'.β r rX + sim'.η ≤ sim.β r rX + sim.η
+  drawMod_le : ∀ r, sim'.drawMod r ≤ sim.drawMod r
+
+theorem OpenSubLaxSim.SlackLe.compose_left {…} {simA' …} {simA …}
+    (le : OpenSubLaxSim.SlackLe simA' simA)
+    (simB : OpenSubLaxSim B tolB obsB RB πB drawQB σ MB MX πX EpochX EpochQX) :
+    OpenSubLaxSim.SlackLe (simA'.compose simB) (simA.compose simB)
+
+/-- Monotonicity of the absorption in the moduli: the certificate, Δ and absorption of the
+original give the kernel of the system with the replacement. The replacement brings its own
+full simulation; no relation between `C'` and `C` is used. The margin is stated on macro
+values, a stronger premise than `closed_lax_kernel`'s fine-state margin. -/
+theorem closed_lax_kernel_of_slackLe
+    {Ext Env QX BX S S' Obs Obs' Dist Dist' Int Int' QC BC : Type}
+    {G …} {envDraw …} {jointAdm …} {RX …} {πX …} {σ : Nat → Nat}
+    (strict_σ : Strict σ) (Mstride : Nat) (stride_le : ∀ k, σ (k + 1) - σ k ≤ Mstride)
+    {MX : SlackDist QX}
+    {C : OpenComposition.OpenComponent S Obs Dist Int Ext} {init : S}
+    (c : OpenComposition.InterfaceContract C init) (obs : (Ext → Nat) → Obs)
+    {C' : OpenComposition.OpenComponent S' Obs' Dist' Int' Ext} {init' : S'}
+    (c' : OpenComposition.InterfaceContract C' init') (obs' : (Ext → Nat) → Obs')
+    {RC : Process QC (QX × BC)} {πC : S → QC} {πC' : S' → QC}
+    {drawQ : QC → Ext → Nat} {MC : SlackDist QC}
+    (channel : Bool → Nat → Env → Bool)
+    (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX)
+    (simC : OpenSubLaxSim C c.tol obs RC πC drawQ σ MC MX πX simX.EpochX simX.EpochQX)
+    (simC' : OpenSubLaxSim C' c'.tol obs' RC πC' drawQ σ MC MX πX simX.EpochX simX.EpochQX)
+    (le : OpenSubLaxSim.SlackLe simC' simC)
+    {guardQ KQ : QX × QC → Prop}
+    (certQ : Viability.Certificate (closedMacroProcess RX RC drawQ) guardQ KQ)
+    (x_crit : Ext → Nat) (Δ : Nat)
+    (absorb :
+      (closed_laxSim strict_σ Mstride stride_le c obs channel simX simC).α Δ +
+      (closed_laxSim strict_σ Mstride stride_le c obs channel simX simC).ε ≤ Δ)
+    (margin : ∀ (q : QX × QC) (x : Ext → Nat) (p : QC), guardQ q →
+      (OpenComposition.SlackDist.max MX MC).d (πX x, p) q ≤
+        (closed_laxSim strict_σ Mstride stride_le c obs channel simX simC).β Δ +
+        (closed_laxSim strict_σ Mstride stride_le c obs channel simX simC).η →
+      ∀ k, x_crit k ≤ x k)
+    {x₀ : Ext → Nat} (epX₀ : simX.EpochX (σ 0) x₀) (epC₀' : simC'.Epoch (σ 0) init')
+    (initQ : KQ (πX x₀, πC' init')) :
+    Viability.Kernel (OpenComposition.closedProcess C' c' obs' channel G envDraw jointAdm)
+      (OpenComposition.closedGuard C' c' x_crit) (x₀, init')
+```
+Proof plan: `closeOneStepGain simX simC' r ≤ closeOneStepGain simX simC r` from `simX.β_mono (Nat.le_refl r) (le.drawMod_le r)` (:2290) and `le.excursion_le r r`; lift to the iterate by `iterMap_le_iterMap` with `closeOneStepGain_mono simX simC`; bound `closeBlockGain` by `simX.gain_mono` (:2287), `le.gain_le`, `simC.gain_mono` (:2326), `simC.drawMod_mono` (:2333); so `absorb'` is `Nat.le_trans (Nat.add_le_add hBlock hε) absorb`; `margin'` weakens the radius and applies `margin q u.1 (πC' u.2)`; then `closed_lax_kernel` for `C'`. `compose_left` is four `natMax` / `+` monotonicity steps. No separate list-head lemma is needed: the cons clause of `composeListSim` is a `compose`.
+
+### B3. N parts over one substrate
+```lean
+def listPortProcess {α Q QX BQ : Type} (R : α → Process Q (QX × BQ)) (head : α) :
+    (tail : List α) →
+    Process (OpenComposition.ListCarrier Q tail) (QX × OpenComposition.ListCarrier BQ tail)
+  | [] => R head
+  | next :: rest => pairPortProcess (R head) (listPortProcess R next rest)
+def composeListProj {α S Q : Type} (π : α → S → Q) (head : α) :
+    (tail : List α) → OpenComposition.ListCarrier S tail → OpenComposition.ListCarrier Q tail
+  | [] => π head
+  | next :: rest => fun s => (π head s.1, composeListProj π next rest s.2)
+def composeListDrawQ {α Q Ext : Type} (drawQ : α → Q → Ext → Nat) (head : α) :
+    (tail : List α) → OpenComposition.ListCarrier Q tail → Ext → Nat
+  | [] => drawQ head
+  | next :: rest => fun q k => drawQ head q.1 k + composeListDrawQ drawQ next rest q.2 k
+def composeListMetric {α Q : Type} (M : α → SlackDist Q) (head : α) :
+    (tail : List α) → SlackDist (OpenComposition.ListCarrier Q tail)
+  | [] => M head
+  | next :: rest => OpenComposition.SlackDist.max (M head) (composeListMetric M next rest)
+
+def composeListSim {α S Obs Dist Int Ext QX Q BQ : Type}
+    {comp : α → OpenComposition.OpenComponent S Obs Dist Int Ext} {init : α → S}
+    (contract : (i : α) → OpenComposition.InterfaceContract (comp i) (init i))
+    {obsFn : (Ext → Nat) → Obs}
+    {R : α → Process Q (QX × BQ)} {π : α → S → Q} {drawQ : α → Q → Ext → Nat}
+    {σ : Nat → Nat} {M : α → SlackDist Q} {MX : SlackDist QX} {πX : (Ext → Nat) → QX}
+    {EpochX : Nat → (Ext → Nat) → Prop} {EpochQX : Nat → QX → Prop}
+    (sim : (i : α) → OpenSubLaxSim (comp i) (contract i).tol obsFn (R i) (π i) (drawQ i)
+      σ (M i) MX πX EpochX EpochQX)
+    (head : α) : (tail : List α) →
+    OpenSubLaxSim (OpenComposition.composeListComponent comp head tail)
+      (OpenComposition.composeListContract contract head tail).tol
+      (OpenComposition.composeListObs obsFn tail)
+      (listPortProcess R head tail) (composeListProj π head tail)
+      (composeListDrawQ drawQ head tail) σ (composeListMetric M head tail) MX πX EpochX EpochQX
+  | [] => sim head
+  | next :: rest => (sim head).compose (composeListSim contract sim next rest)
+
+theorem composeListSim_drawMod_eq_sum … (r : Nat) : ∀ (tail : List α) (head : α),
+    (composeListSim contract sim head tail).drawMod r =
+      OpenComposition.listSum (fun i => (sim i).drawMod r) head tail
+theorem composeListSim_gain_eq_max … (r rX : Nat) : ∀ (tail : List α) (head : α),
+    (composeListSim contract sim head tail).gain r rX =
+      OpenComposition.listMax (fun i => (sim i).gain r rX) head tail
+theorem composeListSim_ε_eq_max … : ∀ (tail : List α) (head : α),
+    (composeListSim contract sim head tail).ε =
+      OpenComposition.listMax (fun i => (sim i).ε) head tail
+theorem composeListSim_excursion_eq_max … (r rX : Nat) : ∀ (tail : List α) (head : α),
+    (composeListSim contract sim head tail).β r rX + (composeListSim contract sim head tail).η =
+      OpenComposition.listMax (fun i => (sim i).β r rX + (sim i).η) head tail
+theorem composeListSim_epoch_init … (t : Nat) : ∀ (tail : List α) (head : α),
+    (∀ i, i = head ∨ i ∈ tail → (sim i).Epoch t (init i)) →
+    (composeListSim contract sim head tail).Epoch t (OpenComposition.composeListInit init head tail)
+
+theorem composeList_closed_absorb
+    {α S Obs Dist Int Ext Env QX BX Q BQ : Type} {G …} {envDraw …} {jointAdm …}
+    {RX : Process QX ((Ext → Nat) × BX)} {πX …} {σ : Nat → Nat}
+    (strict_σ : Strict σ) (Mstride : Nat) (stride_le : ∀ k, σ (k + 1) - σ k ≤ Mstride)
+    {MX : SlackDist QX}
+    {comp : α → OpenComposition.OpenComponent S Obs Dist Int Ext} {init : α → S}
+    (contract : (i : α) → OpenComposition.InterfaceContract (comp i) (init i))
+    (obsFn : (Ext → Nat) → Obs)
+    {R : α → Process Q (QX × BQ)} {π : α → S → Q} {drawQ : α → Q → Ext → Nat}
+    {M : α → SlackDist Q} (channel : Bool → Nat → Env → Bool)
+    (simX : SubstrateLaxSim G envDraw jointAdm RX πX σ MX)
+    (sim : (i : α) → OpenSubLaxSim (comp i) (contract i).tol obsFn (R i) (π i) (drawQ i)
+      σ (M i) MX πX simX.EpochX simX.EpochQX)
+    (head : α) (tail : List α) (Δ ρ : Nat)
+    (excursion : Viability.iterMap
+      (fun r => CoreHelpers.natMax
+        (simX.β r (OpenComposition.listSum (fun i => (sim i).drawMod r) head tail) + simX.η)
+        (OpenComposition.listMax (fun i => (sim i).β r r + (sim i).η) head tail))
+      (Mstride - 1) Δ ≤ ρ)
+    (absorb : CoreHelpers.natMax
+        (simX.gain Δ (OpenComposition.listSum (fun i => (sim i).drawMod ρ) head tail))
+        (OpenComposition.listMax (fun i => (sim i).gain Δ ρ) head tail) +
+      CoreHelpers.natMax simX.ε (OpenComposition.listMax (fun i => (sim i).ε) head tail) ≤ Δ) :
+    ((closed_laxSim strict_σ Mstride stride_le
+        (OpenComposition.composeListContract contract head tail)
+        (OpenComposition.composeListObs obsFn tail) channel simX
+        (composeListSim contract sim head tail)).α Δ +
+     (closed_laxSim … (composeListSim contract sim head tail)).ε ≤ Δ) ∧
+    ((closed_laxSim … (composeListSim contract sim head tail)).β Δ +
+     (closed_laxSim … (composeListSim contract sim head tail)).η ≤ ρ)
+
+/-- N components coupled through one substrate have the kernel under one accumulated condition
+in the parts' own moduli: with excursion radius ρ (ρ = Δ at stride 1),
+max(substrate gain at (Δ, sum of draw moduli at ρ), max of part gains at (Δ, ρ))
++ max(substrate ε, part ε) ≤ Δ. -/
+theorem composeList_closed_lax_kernel
+    {…binders of composeList_closed_absorb through (head) (tail)…}
+    {guardQ KQ : QX × OpenComposition.ListCarrier Q tail → Prop}
+    (certQ : Viability.Certificate
+      (closedMacroProcess RX (listPortProcess R head tail) (composeListDrawQ drawQ head tail))
+      guardQ KQ)
+    (x_crit : Ext → Nat) (Δ ρ : Nat) (excursion : …as above…) (absorb : …as above…)
+    (margin : ∀ (q : QX × OpenComposition.ListCarrier Q tail) (x : Ext → Nat)
+        (p : OpenComposition.ListCarrier Q tail), guardQ q →
+      (OpenComposition.SlackDist.max MX (composeListMetric M head tail)).d (πX x, p) q ≤ ρ →
+      ∀ k, x_crit k ≤ x k)
+    {x₀ : Ext → Nat} (epX₀ : simX.EpochX (σ 0) x₀)
+    (ep₀ : ∀ i, i = head ∨ i ∈ tail → (sim i).Epoch (σ 0) (init i))
+    (initQ : KQ (πX x₀,
+      composeListProj π head tail (OpenComposition.composeListInit init head tail))) :
+    Viability.Kernel
+      (OpenComposition.closedProcess (OpenComposition.composeListComponent comp head tail)
+        (OpenComposition.composeListContract contract head tail)
+        (OpenComposition.composeListObs obsFn tail) channel G envDraw jointAdm)
+      (OpenComposition.closedGuard (OpenComposition.composeListComponent comp head tail)
+        (OpenComposition.composeListContract contract head tail) x_crit)
+      (x₀, OpenComposition.composeListInit init head tail)
+```
+Proof plan.
+- `composeListSim` follows `composeListContract` clause for clause (OpenComposition.lean:1764-1770); the nil clause needs `composeListObs obsFn []` to be `obsFn` up to eta and the cons clause needs the list definitions to unfold to `compose`, `composeTol`, `pairPortProcess`, as relied on at OpenComposition.lean:1934-1944.
+- The four accumulation lemmas: `| [], _ => rfl`; cons by `show <head> ⊕ <rest> = <head> ⊕ listOp .. next rest` then `rw [IH]`, as OpenComposition.lean:1789-1793. They are bookkeeping, not results.
+- `composeListSim_epoch_init`: nil `h head (Or.inl rfl)`; cons `⟨h head (Or.inl rfl), IH (fun i hi => h i (Or.inr (ListTests.mem_cons_iff.mpr hi)))⟩`.
+- `composeList_closed_absorb`: pointwise, `closeOneStepGain simX simC r` equals the displayed function (by `_drawMod_eq_sum` and `_excursion_eq_max r r`); `iterMap_congr` turns `excursion` into `rExc ≤ ρ`; then monotonicity (`simX.gain_mono`, `simC.gain_mono`, `simC.drawMod_mono`) and the three equalities give the first conjunct; the second is `rExc + 0 ≤ ρ`.
+- `composeList_closed_lax_kernel`: `closed_lax_kernel` with `absorb := (composeList_closed_absorb ..).1`, margin weakened by `.2` and applied at `x := u.1`, `p := composeListProj π head tail u.2`, epoch from `composeListSim_epoch_init`.
+
+### B4. Witness, `namespace ThreePartWitness` (opens `CoupledSmallGainWitness`)
+
+Reused from PolyComposition.lean: `sgObs` (:3066), `sgChannel` (:3065), `sgEnvDraw` (:3067), `sgJointAdm` (:3068), `distNat_le_of_le` (:3139), `le_sub_of_distNat_le` (:3150), `distNat_div_le` (:227), `distNat_natMin_const_le` (:96), `distNat_add_one` (MultiScaleViability.lean:64), `half_step_lip`, `halfStep_le` (A7).
+
+```lean
+def G240 (_ : Unit) (e : Unit → Nat) : Nat := (240 - e ()) / 2
+def subStep240 (x h : Unit → Nat) : Unit → Nat :=
+  RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G240 h x
+def RX240 : Process Nat ((Unit → Nat) × Unit) where
+  step qX a qX' := qX' = subStep240 (fun _ => qX) a.1 ()
+def epochX240 (_ : Nat) (x : Unit → Nat) : Prop := x () ≤ 240
+def epochQX240 (_ : Nat) (qX : Nat) : Prop := qX ≤ 240
+def simX240 : SubstrateLaxSim G240 sgEnvDraw sgJointAdm RX240 (fun x => x ()) id SlackDist.nat
+  -- EpochX := epochX240, EpochQX := epochQX240, gain rX rH := (rX + rH + 1) / 2, ε := 0,
+  -- β rX rH := rX + rH + 240, η := 0; proofs: sgSimX (:3230-3276) with 24 → 240
+
+def partComp (k : Nat) (bit : Bool) :
+    OpenComposition.OpenComponent (Nat × Bool) Nat Bool Empty Unit where
+  next st oa d := ((st.1 + CoreHelpers.natMin 240 oa.1) / 3 + (if d then 1 else 0), !st.2)
+  drawInt _ e := Empty.elim e
+  drawExt st _ := st.1 / k + (if bit && st.2 then 1 else 0)
+  emitAlarm _ _ := false
+  silenceLoad _ := 0
+  favours _ := False
+
+def partContract (k : Nat) (bit : Bool) (init : Nat × Bool) (hInit : init.1 ≤ 121) :
+    OpenComposition.InterfaceContract (partComp k bit) init
+  -- tol _ _ := True, warnObs _ := False, preCapExt _ := 121 / k + (if bit then 1 else 0),
+  -- postBudgetExt the same, maxSilence := 0, maxLag := 0, K st := st.1 ≤ 121, eta _ := 0;
+  -- shape of compGoodContract (:3017-3063)
+
+def partMacro : Process Nat (Nat × Unit) where
+  step q a q' := q' = (q + CoreHelpers.natMin 240 a.1) / 3
+def partDrawQ (k : Nat) (q : Nat) (_ : Unit) : Nat := q / k
+
+def partSim (k : Nat) (bit : Bool) (init : Nat × Bool) (hInit : init.1 ≤ 121) :
+    OpenSubLaxSim (partComp k bit) (partContract k bit init hInit).tol sgObs partMacro Prod.fst
+      (partDrawQ k) id SlackDist.nat SlackDist.nat (fun x => x ()) epochX240 epochQX240
+  -- Epoch _ st := st.1 ≤ 121, EpochQ _ q := q ≤ 121, gain r rX := (r + rX + 2) / 3, ε := 1,
+  -- β r rX := r + rX + 121, η := 0, drawMod r := (r + (k - 1)) / k + (if bit then 1 else 0)
+
+def partsComp (p : Nat × Bool) := partComp p.1 p.2
+def partsContract (u : Nat) (hu : u ≤ 121) (p : Nat × Bool) :
+    OpenComposition.InterfaceContract (partsComp p) (u, false) := partContract p.1 p.2 (u, false) hu
+def partsSim (u : Nat) (hu : u ≤ 121) (p : Nat × Bool) := partSim p.1 p.2 (u, false) hu
+```
+The disturbance `d : Bool` adds 1 to a part's next state; the macro ignores it, which is the part's ε = 1. The phase bit flips every step, is hidden from the macro (`Prod.fst`) and adds 1 to the draw when `bit`. All disturbances are admitted (`tol := True`), so each step of three parts has 8 successors.
+
+Proof plan for the fields.
+- Contract `cert` (via `Viability.certificate_disturbed_iff.mpr`): draw cap by `Nat.add_le_add (div_mono_nat hK k) _` with the Bool part by `cases bit <;> cases st.2 <;> decide`; closure `(u + natMin 240 o) / 3 + [d] ≤ 121` from `u ≤ 121`, `CoreHelpers.natMin_le_left 240 _`, `div_mono_nat .. 3` and `decide : 361 / 3 + 1 ≤ 121`.
+- `partSim.draw_lip`: `distNat_div_le st.1 q k`, then `cases bit`, `cases st.2`, with `distNat_add_one` in the (true, true) case, as :3310-3322.
+- `partSim.sim_block` (stride 1, shape of :3323-3360): `distNat_natMin_const_le 240`, `distNat_add_le`, `distNat_div_le _ _ 3`, then `cases a.2.2` with `distNat_add_one` for the disturbance; macro successor `(q + natMin 240 qX) / 3 ≤ 120`.
+- `partSim.step_excursion`, `epoch_step`: both states ≤ 121, `distNat_le_of_le`.
+- `simX240.sim_block`: `distNat_sub_le` then `half_step_lip 240`.
+
+Instances (σ := `id`, Mstride := 1, as :3476-3477).
+```lean
+def tripleCert : Viability.Certificate
+    (closedMacroProcess RX240 (listPortProcess (fun _ => partMacro) (4, true) [(10, false), (10, false)])
+      (composeListDrawQ (fun p => partDrawQ p.1) (4, true) [(10, false), (10, false)]))
+    (fun q => q = (198, (99, (99, 99)))) (fun q => q = (198, (99, (99, 99))))
+
+theorem three_part_lax_kernel :
+    Viability.Kernel
+      (OpenComposition.closedProcess
+        (OpenComposition.composeListComponent partsComp (4, true) [(10, false), (10, false)])
+        (OpenComposition.composeListContract (partsContract 99 (by decide)) (4, true) [(10, false), (10, false)])
+        (OpenComposition.composeListObs sgObs [(10, false), (10, false)])
+        sgChannel G240 sgEnvDraw sgJointAdm)
+      (OpenComposition.closedGuard
+        (OpenComposition.composeListComponent partsComp (4, true) [(10, false), (10, false)])
+        (OpenComposition.composeListContract (partsContract 99 (by decide)) (4, true) [(10, false), (10, false)])
+        (fun _ => 188))
+      (fun _ => 198, OpenComposition.composeListInit (fun _ => (99, false)) (4, true) [(10, false), (10, false)])
+
+/-- A state at the floor, inside the contracts' invariant and within their draw caps (total 55),
+whose successor is below the floor: the floor is not inductive under the contracts alone. -/
+theorem floor_not_inductive_under_caps :
+    let C := OpenComposition.composeListComponent partsComp (4, true) [(10, false), (10, false)]
+    let c := OpenComposition.composeListContract (partsContract 99 (by decide)) (4, true) [(10, false), (10, false)]
+    let st : (Unit → Nat) × ((Nat × Bool) × ((Nat × Bool) × (Nat × Bool))) :=
+      (fun _ => 188, ((121, true), ((121, false), (121, false))))
+    188 ≤ st.1 () ∧ c.K st.2 ∧ C.drawExt st.2 () ≤ c.preCapExt () ∧ c.preCapExt () = 55 ∧
+    (OpenComposition.closedStep C (OpenComposition.composeListObs sgObs [(10, false), (10, false)])
+      sgChannel G240 sgEnvDraw st ((), (false, (false, false)))).1 () = 186
+
+theorem partComp_coupling :
+    ((partComp 4 true).next (99, false) (120, false) false).1 = 73 ∧
+    ((partComp 4 true).next (99, false) (240, false) false).1 = 113 ∧
+    (partComp 4 true).drawExt (96, false) () = 24 ∧ (partComp 4 true).drawExt (100, false) () = 25 ∧
+    (partComp 4 true).drawExt (96, true) () = 25 ∧
+    (partComp 10 false).drawExt (99, false) () = 9 ∧ (partComp 10 false).drawExt (100, false) () = 10
+
+/-- Head replaced by the same law without the phase draw; the absorption used is the original list's. -/
+theorem replaced_head_lax_kernel :
+    Viability.Kernel
+      (OpenComposition.closedProcess
+        (OpenComposition.composeListComponent partsComp (4, false) [(10, false), (10, false)]) …)
+      (OpenComposition.closedGuard … (fun _ => 188))
+      (fun _ => 198, OpenComposition.composeListInit (fun _ => (99, false)) (4, false) [(10, false), (10, false)])
+
+theorem pair_lax_kernel :
+    Viability.Kernel
+      (OpenComposition.closedProcess (OpenComposition.OpenComponent.compose (partComp 4 true) (partComp 4 true))
+        (OpenComposition.composeContract (partContract 4 true (96, false) (by decide)) (partContract 4 true (96, false) (by decide)))
+        (fun x => (sgObs x, sgObs x)) sgChannel G240 sgEnvDraw sgJointAdm)
+      (OpenComposition.closedGuard … (fun _ => 184))
+      (fun _ => 192, ((96, false), (96, false)))
+
+def thirdPartOrbit : Nat → (Unit → Nat) × ((Nat × Bool) × ((Nat × Bool) × (Nat × Bool)))
+  | 0 => (fun _ => 192, ((96, false), ((96, false), (96, false))))
+  | t + 1 => OpenComposition.closedStep
+      (OpenComposition.composeListComponent partsComp (4, true) [(4, true), (4, true)])
+      (OpenComposition.composeListObs sgObs [(4, true), (4, true)]) sgChannel G240 sgEnvDraw
+      (thirdPartOrbit t) ((), (false, (false, false)))
+
+theorem third_part_contrast :
+    (thirdPartOrbit 1).1 () = 180 ∧
+    ¬ Viability.Kernel
+      (OpenComposition.closedProcess
+        (OpenComposition.composeListComponent partsComp (4, true) [(4, true), (4, true)])
+        (OpenComposition.composeListContract (partsContract 96 (by decide)) (4, true) [(4, true), (4, true)])
+        (OpenComposition.composeListObs sgObs [(4, true), (4, true)]) sgChannel G240 sgEnvDraw sgJointAdm)
+      (fun st => 184 ≤ st.1 ()) (thirdPartOrbit 0) ∧
+    (∀ d : Nat → Nat, (∀ {r₁ r₂ : Nat}, r₁ ≤ r₂ → d r₁ ≤ d r₂) →
+      (∀ (s : Nat × Bool) (q r : Nat), s.1 ≤ 121 → distNat s.1 q ≤ r →
+        distNat ((partComp 4 true).drawExt s ()) (partDrawQ 4 q ()) ≤ d r) →
+      ∀ Δ : Nat, Δ ≤ 10 → ¬ (simX240.gain Δ (d Δ + (d Δ + d Δ)) + 1 ≤ Δ))
+```
+Proof plan and numbers (every number below was checked by simulation, none compiled).
+- `tripleCert`: as `sgMacroCert` (:3376-3395). Macro step at (198, (99, (99, 99))): draws 99/4 + (99/10 + 99/10) = 24 + 18 = 42; 198 − 42 = 156; 156 + (240 − 156)/2 = 198; parts (99 + 198)/3 = 99.
+- `three_part_lax_kernel`: `composeList_closed_lax_kernel` at Δ = ρ = 10. `excursion` is `Nat.le_refl 10`. `absorb` by `dsimp only [...]; decide`: draw moduli (10+3)/4 + 1 = 4, (10+9)/10 = 1, 1, sum 6; substrate gain (10 + 6 + 1)/2 = 8; part gains (10 + 10 + 2)/3 = 7 each; ε = max(0, 1, 1, 1) = 1; 8 + 1 = 9 ≤ 10. `margin` by `le_sub_of_distNat_le (by decide : 10 ≤ 198)`. Conclusion: substrate ≥ 188 forever under every disturbance sequence.
+- What the instance shows and does not: the sum does not decide pass or fail at Δ = 10 (the head's modulus alone gives 7 + 1 = 8); the smallest passing radius is 7 (7 ≤ 7), and 6 fails (7 > 6). Simulation over all disturbances: 165 reachable states, substrate in [195, 198], part states in [97, 100]. Stride is 1, so `excursion`, β and η are not exercised.
+- `floor_not_inductive_under_caps`: caps 121/4 + 1 = 31, 121/10 = 12, 12, total 55; 188 − 55 = 133; 133 + (240 − 133)/2 = 186 < 188. `K` is the box `u ≤ 121`, which any contract with `tol := True` must contain (it is reached under input 240 with the disturbance on). Conjuncts by `Nat.le_refl`, `decide`, `rfl`.
+- `replaced_head_lax_kernel`: `closed_lax_kernel_of_slackLe` with `simC := composeListSim .. (4, true) ..`, `simC' := composeListSim .. (4, false) ..`, `le := (headLe).compose_left (composeListSim .. (10, false) [(10, false)])` where `headLe : SlackLe (partSim 4 false ..) (partSim 4 true ..)` has `drawMod_le` strict by 1 ((r+3)/4 against (r+3)/4 + 1) and the other fields equal; `absorb` and the radius bound from `composeList_closed_absorb` for the ORIGINAL list. No absorption inequality is decided for the replacement. The replaced system is not a sub-behaviour of the original (simulation: 204 reachable states, 42 not reachable in the original).
+- `pair_lax_kernel`: by `coupled_closed_lax_kernel` (the old theorem, now a call) with a one-point certificate on `coupledMacroProcess RX240 partMacro partMacro (partDrawQ 4) (partDrawQ 4)` at (192, (96, 96)) (192 − 48 = 144; 144 + 48 = 192; (96 + 192)/3 = 96), Δ = 8: draw moduli (8+3)/4 + 1 = 3 each; substrate gain (8 + 6 + 1)/2 = 7; part gain (8 + 8 + 2)/3 = 6; 7 + 1 = 8 ≤ 8 (tight). Floor 184. Simulation: 47 states, substrate in [190, 193].
+- `third_part_contrast`: orbit value by `rfl` (draws 24·3 = 72; 192 − 72 = 120; 120 + 60 = 180). No kernel: the one-step trace `.cons ⟨⟨trivial, fun _ => ⟨trivial, trivial, trivial⟩⟩, rfl⟩ (.nil _)` reaches 180 < 184. Last clause: validity at `s = (0, true), q = 0, r = 0` gives `1 ≤ d 0`; at `s = (8, true), q = 3, r = 5` gives `3 ≤ d 5`; split by `Nat.lt_or_ge Δ 5` (used at :199); for Δ ≤ 4 the sum is ≥ 3 and for 5 ≤ Δ ≤ 10 it is ≥ 9, so `Δ * 2 ≤ Δ + sum + 1`, hence `Δ + 1 ≤ gain + 1`; finish as `hAnyFail` (:3670-3684) with `div_mono_nat`, `CoreHelpers.div_mul_add_rem`, `Nat.lt_irrefl`.
+- What the contrast says and does not: every pair of this part kind keeps 184; a third identical part breaks 184 in one step. The triple is not unviable at every floor: with the sims' own moduli its condition fails for every Δ ≤ 19 and holds at Δ = 20 around its own fixed point (176; 87), a floor of 156. The docstring must say this.
+
+## Part C. Other files
+- `Becoming.lean`: import `Becoming.OpenLaxComposition` and add its line to the module list, where `Becoming.PolyCompositionCore` is entered (import at :456, list near :5462); update the PolyComposition line's declaration names. Enter the module in `README.md` / `README.zh.md` where PolyCompositionCore is (README.md:454).
+- Record `theories/becoming/results/records/polynomial-dynamic-interfaces-and-coupled-laxity.json`: in `/laws/4/declarations` and `/references/0/declarations` replace `iterStepGain`, `closedTrace_proj`, `coupled_excursion_bound` by `OpenSubLaxSim.compose`, `closeOneStepGain`, `closeBlockGain`, `closed_excursion_bound`, `closed_laxSim`, `closed_lax_kernel`; rewrite `/laws/4/en` ("two fixed OpenComponents", "via coupled_excursion_bound") to the true sentence; add the new module's reference and laws. Generated pages are rendered, never hand-edited (`_process/RESULT-WORKFLOW.md`). Run `tools/research/proof_uses.py` after the core run and before the render.
+- `MasterSpine.lean`: no edit. It re-elaborates. The `show` at :3668-3673 and the `marginQ` proof at :3675-3681 depend on the new definitions unfolding to the same numerals at `Mstride := 1`, `Δ := 0`; if the `show` no longer elaborates it is the one place to restate.
+
+## Rebuild
+`Becoming.PolyComposition`, its 8 transitive importers (`Becoming`, `ActiveInquiryLoop`, `DownstreamConcernAndMediatedReturn`, `EndogenousEmergence`, `EndogenousOrder`, `ExtensionOverExchange`, `MasterSpine`, `OplaxHistoryBridges`) and the new module: 10 modules. `OpenComposition` (36 importers), `MultiScaleViability` (42) and `Viability` (134) are not edited.
+
+## Limits to state in the telling
+- Breadth, not depth: N uniform-type parts over one substrate and one sampling schedule; no sealed cluster as a component of an outer substrate; MasterSpine's composite simulation is still supplied by hand.
+- `compose` carries no small-gain content; absorption is used once, at closing.
+- Replacement is before the run and is monotonicity of the absorption in the moduli.
+- The excursion accumulation is proved and exercised by no instance: every instance has Mstride = 1. `step_excursion` bounds the distance to the block-start macro state (PolyComposition.lean:2299-2303), so on this substrate family β carries a drift of about half the range, larger than any margin above the unconditional floor.
+- Both unlanded branches (`feat/lean-l3-core-compression-20261129`, `feat/lean-elegant-completion-20261129`) touch none of these files.

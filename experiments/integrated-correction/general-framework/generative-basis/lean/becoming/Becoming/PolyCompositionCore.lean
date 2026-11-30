@@ -18,7 +18,7 @@ with zero `Reconfiguration`, `PoolFromCourse`, or `RelSpan` dependencies):
   `anchoredSelfModContract`, `anchored_selfMod_viable`, `monotone_selfWidening_viable`).
 
 Opens `namespace Becoming.PolyComposition` so every fully qualified declaration name is preserved.
-AI-written (Explanatory Compression Wave 3, 27 November 2026).
+Explanatory Compression Wave 3, 27 November 2026.
 -/
 
 namespace Becoming.PolyComposition

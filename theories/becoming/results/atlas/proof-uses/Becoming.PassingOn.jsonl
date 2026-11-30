@@ -1,0 +1,12 @@
+{"name": "Becoming.PassingOn.best_balance", "uses": ["Becoming.Drift.lost_weight", "Becoming.PassingOn.best_cons", "Becoming.Typicality.total_congr", "Becoming.Typicality.total_weight", "Becoming.total_add", "Becoming.total_mul"]}
+{"name": "Becoming.PassingOn.best_cons", "uses": []}
+{"name": "Becoming.PassingOn.best_direction", "uses": ["Becoming.Naturals.two_mul", "Becoming.PassingOn.best_balance", "Becoming.add_right_cancel"]}
+{"name": "Becoming.PassingOn.empty_cohort", "uses": []}
+{"name": "Becoming.PassingOn.first_rising_size", "uses": ["Becoming.Clear.false_before", "Becoming.Clear.first_of_true", "Becoming.Clear.not_both", "Becoming.Naturals.two_mul", "Becoming.PassingOn.best_balance", "Becoming.PassingOn.rises_by_bound", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.PassingOn.no_gain_wall", "uses": ["Becoming.PassingOn.best_balance", "Becoming.add_right_cancel"]}
+{"name": "Becoming.PassingOn.one_learner_falls", "uses": ["Becoming.Naturals.two_mul"]}
+{"name": "Becoming.PassingOn.retaining_teacher", "uses": []}
+{"name": "Becoming.PassingOn.rises_by_bound", "uses": ["Becoming.FreeEnergyCounting.bernoulli", "Becoming.FreeEnergyCounting.self_pow_pos", "Becoming.Naturals.le_of_add_le_add_left", "Becoming.Naturals.two_mul", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.PassingOn.shared_error_wall", "uses": []}
+{"name": "Becoming.PassingOn.tie_wall", "uses": []}
+{"name": "Becoming.PassingOn.weaker_teacher_wall", "uses": []}

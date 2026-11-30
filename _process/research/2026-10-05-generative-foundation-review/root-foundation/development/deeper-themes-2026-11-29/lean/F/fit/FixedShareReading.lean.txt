@@ -1,0 +1,122 @@
+import Becoming.Propagation
+import Becoming.CoreHelpers
+import Becoming.Substitution
+
+/-! # A newest share that keeps the reading within a margin
+
+A reading is stored as a numerator and a positive denominator. Each update
+retains `r` shares of the old reading and takes `f` shares of the new target.
+Both the update and the error comparisons are exact natural-number expressions. -/
+
+namespace Becoming.FixedShareReading
+
+/-- After n updates from time S, the numerator and denominator of the mixed
+reading. At the first update the new reading is x(S+1). -/
+def after (x r f : Nat → Nat) (S : Nat) (initial : Nat × Nat) : Nat → Nat × Nat
+  | 0 => initial
+  | i + 1 =>
+    let old := after x r f S initial i
+    let t := S + i
+    (r t * old.1 + f t * (old.2 * x (t + 1)), (r t + f t) * old.2)
+
+/-- With old reading a/s and target moving from x to y, mixing in y leaves a
+scaled error at most r times the old scaled error plus r·s times the target movement. -/
+theorem mixed_gap_le (r f a s x y : Nat) :
+    gap (r*a + f*(s*y)) (((r+f)*s)*y) ≤ r*(gap a (s*x) + s*gap x y) := by
+  rw [mul_assoc_nat (r+f), add_mul_split r f]
+  have sum := gap_add (r*a) (f*(s*y)) (r*(s*y)) (f*(s*y))
+  rw [gap_self, Nat.add_zero] at sum
+  exact Nat.le_trans sum (Nat.le_trans (gap_mul_le r a (s*y)) (Nat.mul_le_mul_left r
+    (Nat.le_trans (gap_triangle a (s*x) (s*y)) (Nat.add_le_add_left (gap_mul_le s x y) _))))
+
+/-- Mixing r old shares and f new shares preserves an error margin M on every
+move of size at most d exactly when r·d ≤ f·M. At initial error M, a move of
+size d directly away from the estimate tests the boundary. -/
+theorem mix_keeps_margin_iff (r f d M : Nat) :
+    (∀ a s x y : Nat, gap a (s*x) ≤ s*M → gap x y ≤ d →
+      gap (r*a + f*(s*y)) (((r+f)*s)*y) ≤ ((r+f)*s)*M) ↔ r*d ≤ f*M := by
+  constructor
+  · intro every
+    have start : gap 0 (1*M) ≤ 1*M := by
+      rw [gap_comm, gap_zero]
+      exact Nat.le_refl _
+    have move : gap M (M+d) ≤ d := Nat.le_of_eq ((gap_comm _ _).trans (gap_add_self _ _))
+    have out := every 0 1 M (M+d) start move
+    rw [Nat.mul_zero, Nat.zero_add, Nat.one_mul, Nat.mul_one,
+      add_mul_split r f (M+d), Nat.add_comm (r*(M+d)), gap_comm, gap_add_self,
+      Nat.mul_add, add_mul_split] at out
+    exact Naturals.le_of_add_le_add_left out
+  · intro keeps a s x y start move
+    calc
+      _ ≤ r*(gap a (s*x) + s*gap x y) := mixed_gap_le r f a s x y
+      _ ≤ r*(s*M + s*d) := Nat.mul_le_mul_left r (Nat.add_le_add start (Nat.mul_le_mul_left s move))
+      _ = s*(r*M + r*d) := by rw [← Nat.mul_add, mul_turn r s, Nat.mul_add r]
+      _ ≤ s*(r*M + f*M) := Nat.mul_le_mul_left s (Nat.add_le_add_left keeps _)
+      _ = _ := by rw [← add_mul_split, mul_turn, ← mul_assoc_nat]
+
+/-- Starting with positive denominator and error within M, the mixed reading
+remains within M after n updates if every intervening target move is at most d,
+the weights sum to a positive number, and the fresh share satisfies r·d ≤ f·M. -/
+theorem after_within_margin (x r f : Nat → Nat) (S : Nat) (initial : Nat × Nat)
+    (d M : Nat) (den : 0 < initial.2) (near : gap initial.1 (initial.2 * x S) ≤ initial.2*M) :
+    ∀ n, (∀ i, i < n → 0 < r (S+i) + f (S+i) ∧
+      gap (x (S+i)) (x (S+i+1)) ≤ d ∧ r (S+i)*d ≤ f (S+i)*M) →
+      let e := after x r f S initial n
+      0 < e.2 ∧ gap e.1 (e.2 * x (S+n)) ≤ e.2*M
+  | 0, _ => ⟨den, near⟩
+  | n+1, steps =>
+    have old := after_within_margin x r f S initial d M den near n
+      fun i hi => steps i (Nat.lt_succ_of_lt hi)
+    have step := steps n (Nat.lt_succ_self n)
+    ⟨Nat.mul_pos step.1 old.1,
+     (mix_keeps_margin_iff _ _ _ _).mpr step.2.2 _ _ _ _ old.2 step.2.1⟩
+
+/-- If the recursively mixed reading is within the margin at offset T and outside it
+at n, and the intervening moves are at most d, some crossing step in [T,n) had
+fresh weight too small to preserve that margin. Offsets are measured from S. -/
+theorem leaving_margin_needs_small_share (x r f : Nat → Nat) (S : Nat)
+    (initial : Nat × Nat) (d M T n : Nat) (order : T ≤ n)
+    (moves : ∀ i, T ≤ i → i < n → gap (x (S + i)) (x (S + i + 1)) ≤ d) :
+    let e := after x r f S initial
+    let within := fun i => gap (e i).1 ((e i).2 * x (S + i)) ≤ (e i).2 * M
+    within T → ¬ within n →
+      ∃ i, T ≤ i ∧ i < n ∧ within i ∧ ¬ within (i + 1) ∧ f (S + i) * M < r (S + i) * d := by
+  intro e within start outside
+  letI : DecidablePred within := fun i => Nat.decLe _ _
+  obtain ⟨i, later, before, near, far⟩ := ceasing_step (p := within) order start outside
+  refine ⟨i, later, before, near, far, ?_⟩
+  cases Nat.lt_or_ge (f (S + i) * M) (r (S + i) * d) with
+  | inl small => exact small
+  | inr safe =>
+    exact False.elim (far ((mix_keeps_margin_iff _ _ _ _).2 safe
+      (e i).1 (e i).2 (x (S + i)) (x (S + i + 1)) near (moves i later before)))
+
+/-- For exact mixing on a course of bounded step size, errors above every margin
+arbitrarily late force arbitrarily small fresh shares on every tail. Specifically,
+for each j and tail some step there has retained weight greater than j fresh weights.
+Positive initial denominator and positive weight sums keep all errors comparable. -/
+theorem unbounded_error_needs_small_shares (x r f : Nat → Nat) (S : Nat) (initial : Nat × Nat)
+    (d : Nat) (positive : 0 < initial.2)
+    (steps : ∀ i, 0 < r (S+i) + f (S+i) ∧ gap (x (S+i)) (x (S+i+1)) ≤ d) :
+    let e := after x r f S initial
+    (∀ T M, ∃ n, T ≤ n ∧ (e n).2 * M < gap (e n).1 ((e n).2 * x (S+n))) →
+      ∀ T j, ∃ i, T ≤ i ∧ j * f (S+i) < r (S+i) := by
+  intro e unbounded T j
+  have den (i : Nat) : 0 < (e i).2 := by
+    induction i with
+    | zero => exact positive
+    | succ i ih => exact Nat.mul_pos (steps i).1 ih
+  let M := CoreHelpers.natMax (gap (e T).1 ((e T).2 * x (S+T))) (j*d)
+  have near : gap (e T).1 ((e T).2 * x (S+T)) ≤ (e T).2 * M :=
+    Nat.le_trans (CoreHelpers.le_natMax_left _ _) (Nat.le_trans (Nat.le_of_eq (Nat.one_mul M).symm)
+      (Nat.mul_le_mul_right M (den T)))
+  obtain ⟨n, order, far⟩ := unbounded T M
+  obtain ⟨i, later, _, _, _, small⟩ := leaving_margin_needs_small_share x r f S initial d M T n order
+    (fun t _ _ => (steps t).2) near (Nat.not_le_of_gt far)
+  refine ⟨i, later, Naturals.lt_of_mul_lt_mul_right (v := d) ?_⟩
+  calc
+    _ = f (S+i) * (j*d) := (mul_assoc_nat _ _ _).trans (mul_turn _ _ _)
+    _ ≤ f (S+i) * M := Nat.mul_le_mul_left _ (CoreHelpers.le_natMax_right _ _)
+    _ < _ := small
+
+end Becoming.FixedShareReading

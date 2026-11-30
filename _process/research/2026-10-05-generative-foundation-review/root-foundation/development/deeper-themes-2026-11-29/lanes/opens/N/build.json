@@ -1,0 +1,66 @@
+{
+  "tree": "/Users/ren/theories/tmp/deeper-themes-2026-11-29/opens/N/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-6db08c5222301e30",
+  "modules": 51,
+  "ran": [],
+  "reused": 62,
+  "unclean": [],
+  "audits": {
+    "Becoming.ReadingAge": {
+      "theorems": 3,
+      "declarations": 3,
+      "with_axioms": {}
+    },
+    "Becoming.ReadingLag": {
+      "theorems": 2,
+      "declarations": 2,
+      "with_axioms": {}
+    },
+    "Becoming.ReadingNoiseCourse": {
+      "theorems": 3,
+      "declarations": 4,
+      "with_axioms": {}
+    },
+    "Becoming.ReadingNoiseWeight": {
+      "theorems": 5,
+      "declarations": 6,
+      "with_axioms": {}
+    },
+    "Becoming.ReadingSpread": {
+      "theorems": 4,
+      "declarations": 5,
+      "with_axioms": {}
+    },
+    "Becoming.ReadingWeight": {
+      "theorems": 4,
+      "declarations": 6,
+      "with_axioms": {}
+    },
+    "Becoming.ReadingWindow": {
+      "theorems": 3,
+      "declarations": 3,
+      "with_axioms": {}
+    },
+    "Becoming.ReadingWindowChoice": {
+      "theorems": 8,
+      "declarations": 9,
+      "with_axioms": {}
+    },
+    "Becoming.ReadingWindowError": {
+      "theorems": 5,
+      "declarations": 7,
+      "with_axioms": {}
+    },
+    "Becoming.ReadingWindowExtremes": {
+      "theorems": 2,
+      "declarations": 2,
+      "with_axioms": {}
+    },
+    "Becoming.ReadingWindowOrder": {
+      "theorems": 5,
+      "declarations": 9,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {}
+}

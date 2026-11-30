@@ -1,0 +1,56 @@
+{
+  "tree": "/Users/ren/theories/tmp/deeper-themes-2026-11-29/opens/S/fit",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/fit-ec3ea7aa576efe95",
+  "modules": 72,
+  "ran": [
+    "Becoming.EventualWideningInstances",
+    "BecomingEventualWideningInstancesAxiomAudit",
+    "BecomingEventualWideningInstancesSignatures",
+    "Becoming.ComparingCourses",
+    "BecomingComparingCoursesAxiomAudit",
+    "BecomingComparingCoursesSignatures",
+    "Becoming.RecordExtension.PreludeOnly",
+    "Becoming.EventualWideningInstances.PreludeOnly",
+    "Becoming.ComparingCourses.PreludeOnly"
+  ],
+  "reused": 141,
+  "unclean": [],
+  "audits": {
+    "Becoming.BoundedAdmissions": {
+      "theorems": 1,
+      "declarations": 2,
+      "with_axioms": {}
+    },
+    "Becoming.ComparingCourses": {
+      "theorems": 189,
+      "declarations": 242,
+      "with_axioms": {}
+    },
+    "Becoming.EventualWideningInstances": {
+      "theorems": 79,
+      "declarations": 102,
+      "with_axioms": {}
+    },
+    "Becoming.RecordExtension": {
+      "theorems": 2,
+      "declarations": 2,
+      "with_axioms": {}
+    },
+    "Becoming.WideningRecord": {
+      "theorems": 4,
+      "declarations": 5,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.EventualWideningInstances": 0.662,
+    "BecomingEventualWideningInstancesAxiomAudit": 0.382,
+    "BecomingEventualWideningInstancesSignatures": 0.43,
+    "Becoming.ComparingCourses": 1.171,
+    "BecomingComparingCoursesAxiomAudit": 0.446,
+    "BecomingComparingCoursesSignatures": 0.601,
+    "Becoming.RecordExtension.PreludeOnly": 0.29,
+    "Becoming.EventualWideningInstances.PreludeOnly": 0.566,
+    "Becoming.ComparingCourses.PreludeOnly": 0.932
+  }
+}

@@ -64,15 +64,16 @@ variable {A : Type u} {B : Type v}
 
 /-! ## The gap -/
 
-/-- Some member says `g`: its value is alike with `g`'s at every `x`. -/
+/-- Some member says `g`: its value is alike with `g`'s at every `x`
+(`Becoming.Kernel.Diagonal.Says` under its `Diagonal` name). -/
 def Says (same : B → B → Prop) (ψ : A → A → B) (g : A → B) : Prop :=
-  ∃ a, ∀ x, same (ψ a x) (g x)
+  _root_.Becoming.Kernel.Diagonal.Says same ψ g
 
-/-- Each member's value at itself, moved by `f`. -/
-def gap (f : B → B) (ψ : A → A → B) (x : A) : B := f (ψ x x)
+/-- Each member's value at itself, moved by `f` (`Becoming.Kernel.Diagonal.gap`). -/
+def gap (f : B → B) (ψ : A → A → B) (x : A) : B := _root_.Becoming.Kernel.Diagonal.gap f ψ x
 
-/-- `f` leaves no value alike with its image. -/
-def Moves (same : B → B → Prop) (f : B → B) : Prop := ∀ b, ¬ same b (f b)
+/-- `f` leaves no value alike with its image (`Becoming.Kernel.Diagonal.Moves`). -/
+def Moves (same : B → B → Prop) (f : B → B) : Prop := _root_.Becoming.Kernel.Diagonal.Moves same f
 
 /-- No member says the gap. -/
 theorem gap_unsaid {same : B → B → Prop} {f : B → B} (moves : Moves same f) (ψ : A → A → B) :
@@ -126,10 +127,11 @@ theorem complete_iff_alike [DecidableEq B] (a₀ : A) (b₀ : B) :
 
 /-! ## Completion is an unfolding -/
 
-/-- A family that keeps what it said and next says what it missed. -/
-structure Unfolds (same : B → B → Prop) (f : B → B) (φ : Nat → A → A → B) : Prop where
-  keeps : ∀ n g, Says same (φ n) g → Says same (φ (n + 1)) g
-  chases : ∀ n, Says same (φ (n + 1)) (gap f (φ n))
+/-- A family that keeps what it said and next says what it missed. This is
+`Becoming.Kernel.Diagonal.Unfolds` under its `Diagonal` name, with the same fields `keeps` and
+`chases`. -/
+abbrev Unfolds (same : B → B → Prop) (f : B → B) (φ : Nat → A → A → B) : Prop :=
+  _root_.Becoming.Kernel.Diagonal.Unfolds same f φ
 
 section Unfolding
 
@@ -137,7 +139,7 @@ variable {same : B → B → Prop} {f : B → B} {φ : Nat → A → A → B}
 
 theorem Unfolds.keeps_on (U : Unfolds same f φ) {g : A → B} :
     ∀ n k, Says same (φ n) g → Says same (φ (n + k)) g :=
-  Kernel.Diagonal.Unfolds.keeps_on (f := f) ⟨U.keeps, U.chases⟩
+  _root_.Becoming.Kernel.Diagonal.Unfolds.keeps_on U (g := g)
 
 /-- At every step something is missing: that step's own gap. This is `gap_unsaid` at step `n`, and
 holds for every sequence of families, unfolding or not; the unfolding is taken so that
@@ -149,18 +151,18 @@ theorem Unfolds.incomplete (_ : Unfolds same f φ) (moves : Moves same f) (n : N
 /-- A gap is said at no step up to its own. -/
 theorem Unfolds.gap_new (U : Unfolds same f φ) (moves : Moves same f) (m k : Nat) :
     ¬ Says same (φ m) (gap f (φ (m + k))) :=
-  Kernel.Diagonal.Unfolds.gap_new ⟨U.keeps, U.chases⟩ moves m k
+  _root_.Becoming.Kernel.Diagonal.Unfolds.gap_new U moves m k
 
 /-- No two gaps are alike: what is missed is new each time. -/
 theorem Unfolds.gaps_differ (U : Unfolds same f φ) (moves : Moves same f)
     (trans : ∀ b b' b'', same b b' → same b' b'' → same b b'') (m k : Nat) :
     ¬ ∀ x, same (gap f (φ m) x) (gap f (φ (m + 1 + k)) x) :=
-  Kernel.Diagonal.Unfolds.gaps_differ ⟨U.keeps, U.chases⟩ moves trans m k
+  _root_.Becoming.Kernel.Diagonal.Unfolds.gaps_differ U moves trans m k
 
 /-- The family never returns: every later step says something no earlier step did. -/
 theorem Unfolds.never_returns (U : Unfolds same f φ) (moves : Moves same f) (n k : Nat) :
     ¬ ∀ g, Says same (φ (n + 1 + k)) g → Says same (φ n) g :=
-  Kernel.Diagonal.Unfolds.never_returns ⟨U.keeps, U.chases⟩ moves n k
+  _root_.Becoming.Kernel.Diagonal.Unfolds.never_returns U moves n k
 
 end Unfolding
 
@@ -191,39 +193,20 @@ theorem Unfolds.unheld {same : B → B → Prop} {f : B → B} {φ : Nat → A �
 /-! ## An unfolding exists -/
 
 /-- At step `n + 1` the member `n + 1` takes up the gap of step `n`; members not yet reached
-take `false`. -/
-def unfolding : Nat → Nat → Nat → Bool
-  | 0, _, _ => false
-  | n + 1, a, x => if a = n + 1 then !(unfolding n x x) else unfolding n a x
+take `false`. This is `Becoming.Kernel.Diagonal.unfolding` under its `Diagonal` name. -/
+def unfolding : Nat → Nat → Nat → Bool := _root_.Becoming.Kernel.Diagonal.unfolding
 
-theorem unfolding_fresh : ∀ n a, n < a → ∀ x, unfolding n a x = false
-  | 0, _, _, _ => rfl
-  | n + 1, a, h, x => by
-    have ne : a ≠ n + 1 := fun e => Nat.lt_irrefl (n + 1) (e ▸ h)
-    show (if a = n + 1 then !(unfolding n x x) else unfolding n a x) = false
-    exact (if_neg ne).trans (unfolding_fresh n a (Nat.lt_of_succ_lt h) x)
+theorem unfolding_fresh : ∀ n a, n < a → ∀ x, unfolding n a x = false :=
+  _root_.Becoming.Kernel.Diagonal.unfolding_fresh
 
-theorem unfolding_zero : ∀ n x, unfolding n 0 x = false
-  | 0, _ => rfl
-  | n + 1, x => by
-    show (if (0 : Nat) = n + 1 then !(unfolding n x x) else unfolding n 0 x) = false
-    exact (if_neg (fun e : (0 : Nat) = n + 1 => nomatch e)).trans (unfolding_zero n x)
+theorem unfolding_zero : ∀ n x, unfolding n 0 x = false :=
+  _root_.Becoming.Kernel.Diagonal.unfolding_zero
 
-theorem flip_moves : Moves (@Eq Bool) (fun b => !b)
-  | true => fun h => nomatch h
-  | false => fun h => nomatch h
+theorem flip_moves : Moves (@Eq Bool) (fun b => !b) :=
+  _root_.Becoming.Kernel.Diagonal.flip_moves
 
-theorem unfolding_unfolds : Unfolds Eq (fun b => !b) unfolding where
-  keeps n g := fun ⟨a, ha⟩ =>
-    match decEq a (n + 1) with
-    | isTrue e => ⟨0, fun x => (unfolding_zero (n + 1) x).trans
-        ((unfolding_fresh n a (e ▸ Nat.lt_succ_self n) x).symm.trans (ha x))⟩
-    | isFalse ne => ⟨a, fun x => by
-        show (if a = n + 1 then !(unfolding n x x) else unfolding n a x) = g x
-        exact (if_neg ne).trans (ha x)⟩
-  chases n := ⟨n + 1, fun x => by
-    show (if n + 1 = n + 1 then !(unfolding n x x) else unfolding n (n + 1) x) = !(unfolding n x x)
-    exact if_pos rfl⟩
+theorem unfolding_unfolds : Unfolds Eq (fun b => !b) unfolding :=
+  _root_.Becoming.Kernel.Diagonal.unfolding_unfolds
 
 /-- It never closes and never returns, and no finite stock holds what it misses. -/
 theorem unfolding_open (L : Nat) (r : Nat → Nat → Bool) :

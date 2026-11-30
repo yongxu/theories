@@ -67,6 +67,8 @@ Sustaining, drawing and repair differentiate roles within one unfolding. The inh
 - related, not a proved adapter: [renewing-consuming-formation](renewing-consuming-formation.md). A separately checked wear law supplies depletion bounds; no import or model adapter is claimed here.
 - related, not a proved adapter: [endpoint-loss-and-return](endpoint-loss-and-return.md). Reformation and return to an entire configuration are different targets; recovery does not erase interruption. Interpretive relation only.
 
+**Used by:** [when-success-spends-its-reserve](when-success-spends-its-reserve.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

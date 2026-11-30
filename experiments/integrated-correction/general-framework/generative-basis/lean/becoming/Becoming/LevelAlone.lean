@@ -3,7 +3,7 @@ import Becoming.TurningInTime
 /-!
 # A reading of the level alone, over every marking that does not mark the start's level
 
-AI-written (Claude Fable, board row FM), 23 November 2026, with a repair by a reader of another kind
+Claude Fable, board row FM, 23 November 2026, with a repair by a reader of another kind
 of model.
 
 ## The question

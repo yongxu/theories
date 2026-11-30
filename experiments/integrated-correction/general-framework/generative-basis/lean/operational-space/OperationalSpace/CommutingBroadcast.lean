@@ -5,7 +5,7 @@ import Mathlib.Analysis.Matrix.Hermitian
 /-!
 # Broadcasting commuting density matrices
 
-AI-written, 29 November 2026. Measuring a joint eigenbasis and preparing two copies of
+29 November 2026. Measuring a joint eigenbasis and preparing two copies of
 the observed basis vector preserves both marginals of each input. The converse for an
 arbitrary pair of mixed states (Barnum et al.) remains open in this development.
 -/
