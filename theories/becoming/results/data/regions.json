@@ -3485,6 +3485,11 @@
       "region": "method",
       "base": "periphery",
       "note": "Representation.PerronGap (Mathlib side): settling, a gap below the root and simplicity for positive matrices; dominance for primitive ones (row MP2 perron, 08 §4)"
+    },
+    "a-composition-runs-down-or-renews-in-time": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WhatLasts (row EV22): a composition runs down or renews in time; home 04 §1"
     }
   },
   "modules": {
