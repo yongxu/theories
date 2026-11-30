@@ -1,0 +1,9 @@
+{
+ "lane": "chichilnisky",
+ "unhandled": [],
+ "new_problems": [
+  "Nit, theorem docstring overclaims (overlay/Becoming/CircleAggregation.lean:676). anonymous_stair_turns_even_of_flat's bold heading still reads 'Under anonymity the staircase goes round an even number of times', without the flat-cells premise. This is the same slip new finding 1 fixed in the module docstring, and the new four_stair_turns_once contradicts it. The body's next words say 'with flat cells', so the fix is to bring that premise into the heading: 'Under anonymity, with flat cells, ...'.",
+  "Nit, the counterexample is cited for more than it states (lines 46-47 and 1270-1276). The module docstring says that without flat cells the staircase 'need not' go round an even number of times, and four_stair_turns_once's docstring says '(4, 0), an odd number of rounds, so anonymous_stair_turns_even_of_flat needs its flat-cells premise'. The theorem proves only Anonymous fourRule and Same (stairTurns ...) (4, 0). It does not prove that (4, 0) is not alike (4·(a+a), 4·(b+b)). That step is by hand and is not in the Lean. Either add the negation as a conjunct (for example through the two_ne_odd route of anonymous_diagonal_not_odd_of_flat), or reword the docstrings to say only what is proved: the staircase turns (4, 0), once round."
+ ],
+ "verdict": "ready"
+}

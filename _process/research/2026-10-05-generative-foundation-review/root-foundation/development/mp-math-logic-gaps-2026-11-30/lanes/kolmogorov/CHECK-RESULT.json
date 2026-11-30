@@ -1,0 +1,85 @@
+{
+ "lane": "kolmogorov",
+ "per_finding": [
+  {
+   "id": "F1",
+   "status": "resolved",
+   "note": "The header (lines 19-22) and the few_short_descriptions docstring now say `once` is sufficient and cannot be dropped (shared_description_breaks_count). They also say it is not necessary at the words shorter than k, and that forces_iff_noSplit's 'exactly' is a statement over all lists. once_not_necessary proves the counterexample for every list and k. I checked its proof: a described member forces 2 ≤ k, and at_most_two bounds a repetition-free list of Bools by 2."
+  },
+  {
+   "id": "F2",
+   "status": "pushed-to-end",
+   "note": "well_predicted_count is an equality, not only a bound. It is proved by two length_le_of_matched calls, using replay_rightMarks and rightMarks_replay as the bijection on courses n. few_well_predicted is my end form, proved through Typicality.few_far_ahead (the lister confirms). predicted_codable keeps the route frozen in T7 (far_ahead_codable and replay_rightMarks); the frozen test justifies that."
+  },
+  {
+   "id": "F3",
+   "status": "pushed-to-end",
+   "note": "exists_unmatched is the general law: any D and ds, S weakly decided on members, ds.length < xs.length. exists_undescribed is its case. Frame.exists_fresh is a case by recognition at S e c := image c = e; I checked its premises (Distinct lw, lb.length < lw.length, DecidableEq). The docstring calls Web.arisesFrom_of_more a 'form', not a case, which is right because it decides Continues as a whole. incompressible_exists now calls Frame.exists_fresh by proof term (lister)."
+  },
+  {
+   "id": "F4",
+   "status": "pushed-to-end",
+   "note": "uncodable_iff is now stated over any X, through codable_of_lt and few_short_descriptions. words_uncodable_iff keeps the forced_iff_more call that T7 freezes (lister). The duplication that leaves is entered below as a new nit."
+  },
+  {
+   "id": "F5",
+   "status": "resolved",
+   "note": "The header (lines 66-68) and the codable_of_lt docstring say that paired_covers, paired_noSplit and forces_iff_noSplit are cited, not called. words_uncodable_iff reaches the first two through forced_iff_more, which is true of forced_iff_more's proof. Generalising Identity.paired to two types is still owed, outside the lane, to Identity's owner."
+  },
+  {
+   "id": "F6",
+   "status": "pushed-to-end",
+   "note": "UndescribedBySearchAt n is defined, and undescribedBySearchAt_succ_iff proves pointing at any single length n+1 ↔ LLPOForDecided. I checked UndescribedBySearchAt.lower. Under raise, true::y is output at once by y, a description of n bits. So the pointed word must be false::y, with y never output under Out from a shorter description. at_one brings any n+1 to length 1, so length 1 alone is LLPO, as asked. Length 0 holds outright."
+  },
+  {
+   "id": "F7",
+   "status": "pushed-to-end",
+   "note": "The premise is weakened from Decided to WeaklyDecided. This is the minimum at this shape, since the proof uses only Decided (¬¬S), and that is WeaklyDecided S unfolded. undescribed_iff_weakly proves that the premise-free form over all types ↔ ∀ p, WeaklyDecided p, in the pattern of exists_undominated_iff_weakly. I checked both directions; forward uses Bool, S b _ := cond b p (¬p), k = 1. De Morgan enters only through the cited Presence.weakly_of_deMorgan, which is accurate."
+  },
+  {
+   "id": "F8",
+   "status": "resolved",
+   "note": "The Tests section names the tests that could fail: shorter_length, well_predicted_count, the two calibrations, and the premise tests. T2, T5 and T5b are labelled 'Check (non-vacuity)'. far_ahead_of_predicted is removed."
+  },
+  {
+   "id": "F9",
+   "status": "pushed-to-end",
+   "note": "most_incompressible_attained: for k ≤ n, the lookup decoder on a repetition-free part ys of courses n, of length 2^k − 1, leaves exactly 2^n − 2^k + 1 words undescribed. I checked both counting directions: lookup_mem gives ≤, and lookup_covers gives ≥."
+  }
+ ],
+ "new_findings": [
+  {
+   "theorem": "module header line 51 and section heading 'Prediction is compression' (line 686)",
+   "kind": "docstring-overclaims",
+   "severity": "nit",
+   "detail": "The title states an identity, but only one direction is proved: the records a predictor guesses right often have short codes, and there is the count. The converse, that a short code gives a predictor that guesses well, is not stated. A reader may take it as proved. End form: 'What a predictor guesses well is compressible' or 'Prediction gives compression'."
+  },
+  {
+   "theorem": "well_predicted_count (docstring title)",
+   "kind": "docstring-overclaims",
+   "severity": "nit",
+   "detail": "The bold title, 'Every predictor is right as often as a fair coin shows true', leaves out the qualifier 'over all records of n bits / under fair coins'. Read per record it is false: rightMarks repeatLast [false,false,false] = [true,true,true], right every time. The body says it correctly. End form for the title: 'Over the records of n bits, every predictor is right at least k times on as many records as have at least k ones'."
+  },
+  {
+   "theorem": "predicted_codable (docstring), module header line 36",
+   "kind": "docstring-overclaims",
+   "severity": "nit",
+   "detail": "Two readings drop k ≤ n.\n(a) predicted_codable's 'Read the other way … defeats the predictor more than n − k times' is false under Nat subtraction when k > n. Take n = 1, k = 2, j = 0, which meets 4 < 9. Every record has no description shorter than 0 bits, yet repeatLast guesses [false] right and is defeated 0 times. End form: 'is guessed right fewer than k times'.\n(b) The header's 'a bound some decoder attains' needs k ≤ n, which most_incompressible_attained assumes. At n = 1, k = 2 attainment would need U + 4 = 3. End form: add 'for k ≤ n'."
+  },
+  {
+   "theorem": "words_uncodable_iff",
+   "kind": "trivial-or-repacking",
+   "severity": "nit",
+   "detail": "Its statement is uncodable_iff at X := List Bool, a second statement of one law. It is kept only to carry the frozen T7 call of forced_iff_more, and its docstring says so. For the register: fold it into uncodable_iff if T7 is ever re-frozen; four_not_codable already carries a forced_iff_more call."
+  },
+  {
+   "theorem": "exists_unmatched",
+   "kind": "hidden-premise",
+   "severity": "nit",
+   "detail": "The docstring says the relation relates 'no member of ds to two members', but the binder `once` quantifies over every c : D. This is harmless: restrict S to c ∈ ds, which keeps the weak decision because that is asked only on members, and the docstring's form follows. Still, the statement asks for more than the docstring says. End form: once : ∀ x x' c, x ∈ xs → x' ∈ xs → c ∈ ds → S x c → S x' c → x = x'."
+  }
+ ],
+ "telling": "Becoming.ShortDescriptions is a core module (Init only; its scratch build reports no axioms). It proves that when no word of bits describes two members of a list without repetition, fewer than 2^k members can have descriptions shorter than k bits. A decoder that does this exists exactly when the list has fewer than 2^k members: this is length_le_of_matched, and over words forced_iff_more, read at the 2^k − 1 words shorter than k. Where whether a word describes a thing is weakly decided (it fails, or its failure is refuted), a member with no short description is exhibited with no classical principle. Without that premise, the statement over all types is exactly weak excluded middle. When a deterministic, decided search can take unboundedly many steps to output a description's word, 'not every n-bit word is output from a shorter description' needs no principle, but pointing at one never-output word at any single positive length is equivalent to LLPO for decided families. Two joins are by proof term: the first 2^k gaps of a Lawvere unfolding cannot all be read off words shorter than k (PacedStock.diagonal_covering_stock_le); and for every predictor of the next bit from the earlier bits, the n-bit records it guesses right at least k times are as many as the n-bit words with at least k ones, so times 3^k at most 4^n (Typicality.few_far_ahead), and they have codes shorter than j where 4^n < 3^k·2^j. No universal machine is built, so no complexity function, invariance theorem, or Berry or Chaitin limit is stated.",
+ "verdict": "ready-with-register",
+ "summary": "I read the module as it now stands: /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/kolmogorov/overlay/Becoming/ShortDescriptions.lean, 985 lines, sha256 3dbdff21…9697, which matches the report. I checked it against the stock it cites: Decided, WeaklyDecided, exists_undominated_iff_weakly and Decided.exists_not_in (Decidedness); not_not_all and length_le_of_matched (Prelude); Frame.exists_fresh (LossMatching); arisesFrom_of_more, forces_iff_noSplit, paired*, forced_iff_more (Identity); EitherNever, EitherThroughout(.list), LLPO and LLPOForDecided (Likeness); Presence.weakly_of_deMorgan; Diagonal.Moves/Unfolds; PacedStock.diagonal_covering_stock_le; and Typicality ones/weight/atLeast/few_far_ahead.\n\n**Per finding:** F1, F5 and F8 are resolved. F2, F3, F4, F6, F7 and F9 are pushed to their end forms or past them:\n- an equality for every predictor;\n- a general unmatched-witness law;\n- an iff over any X;\n- LLPO at every single positive length;\n- the premise weakened to WeaklyDecided, with an exact iff to weak excluded middle;\n- the attainment theorem.\n\nI checked the new proofs by reading them: raise and lower, once_not_necessary, undescribed_iff_weakly, well_predicted_count, most_incompressible_attained. No statement is false.\n\n**Five new nits, all docstring-level:**\n- 'Prediction is compression' states an identity, but only one direction is proved.\n- well_predicted_count's title leaves out 'over all records'.\n- Two readings drop k ≤ n: predicted_codable's 'more than n − k defeats' and the header's 'a bound some decoder attains'.\n- words_uncodable_iff restates a case of uncodable_iff, kept only for the frozen T7 call.\n- exists_unmatched's docstring states a weaker `once` than its binder asks.\n\n**Owed outside the lane:** a two-type Identity.paired (to Identity's owner), and the Occam corollaries (to row PL after it lands).\n\n**Receipts:** the build JSON (02:48:18) postdates the last edit (02:48:05), and the scratch copy is byte-identical to the overlay. The lister output (02:47:28) predates that last edit by 37 s, but the calls I read in the final proof text match its rows. No helper lemma (length_filter_split, distinct_filter, exists_distinct_part, at_most_two) was found in stmts.jsonl or by grepping the core.\n\nI ran no Lean, as the second reader. The build receipt (unclean [], with_axioms {}) is taken as reported."
+}

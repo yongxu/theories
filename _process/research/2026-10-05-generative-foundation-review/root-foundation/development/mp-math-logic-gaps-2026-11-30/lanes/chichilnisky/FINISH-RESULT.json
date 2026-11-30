@@ -1,0 +1,46 @@
+{
+ "lane": "chichilnisky",
+ "handled": [
+  {
+   "finding": "New finding 1: the module docstring's even-staircase sentence dropped the flat-cells premise; 'five places, the perimeter of a cell'; 'the prelude's Nat.eq_of_mul_eq_mul_left'",
+   "action": "pushed",
+   "note": "The sentence now reads 'With flat cells, under anonymity ...'. Its counterexample is proved as the new theorem four_stair_turns_once: fourRule is anonymous and its staircase turns alike (4, 0). The proof calls stair_turns_same_diagonal_turns_of_stairFlat, stairFlat_of_four and unanimous_diagonal_turns_once (lister row). 'Perimeter' now reads 'one more than the four steps round a cell'. The citation now says 'Init's'."
+  },
+  {
+   "finding": "New finding 2: stair_turns_same_diagonal_turns_of_stairFlat says 'No nearness is assumed' although F : NearGrid carries nearness",
+   "action": "fixed",
+   "note": "The docstring now says the proof uses no nearness, although F carries it, and that the proof adds the stairs one at a time (stair_same_diagonal_upto)."
+  },
+  {
+   "finding": "New finding 3: a global Decidable instance for Integers.Same sits in a leaf module, and both instances are anonymous, with no audit row of their own",
+   "action": "fixed",
+   "note": "The Same instance is now 'local instance decidableSame', and the Near instance is named decidableNear. Both now have audit rows (146 declarations, with_axioms {}). Moving decidableSame to Integers.lean is registered as an optional stock edit for the integrator."
+  },
+  {
+   "finding": "New finding 4: closed_iff_turns_whole asks for bounds at every step and uses only the two ends",
+   "action": "pushed",
+   "note": "The premise is now (first : w 0 < n) (last : w m < n). Its docstring, closed_turns_whole's docstring and the module docstring are updated. No other theorem calls it."
+  },
+  {
+   "finding": "New finding 5: the lister output predated the final edit; the report's 'first theorem to use NearGrid.within' remark was inexact",
+   "action": "fixed",
+   "note": "The lister was rerun on the final olean. Its 40 earlier rows are identical, and one row was added for four_stair_turns_once. The overlay's sha256 equals the build's copy. The 'first use of within' remark is corrected in REGISTER.md: anonymous_diagonal_not_odd_of_flat also uses it."
+  },
+  {
+   "finding": "Second-reader register: rotation and reflection cases, more than two parties, literature check, potential-game join, landing",
+   "action": "registered",
+   "note": "In REGISTER.md, each with its exact edit and owner: landing and Integers.lean go to the integrator, the potential-game join to the joiner, and the rotation and reflection cases, more than two parties and the literature check to row MP."
+  }
+ ],
+ "build": "Core Becoming.CircleAggregation (r3run1.out, copied to build-CircleAggregation.json): unclean [], with_axioms {}, 109 theorems, 146 declarations, clean on the first build. Lister rerun on the final olean. This round used 2 Lean runs (lane total 12). No Mathlib-side file: CircleChoice was cut. The full suite was deliberately not run.",
+ "register": "# Lane chichilnisky (row MP): register\n\n## What the lane proves\n\nTwo parties each name one of `n` places on a cycle. A rule on the discrete torus is *near* when moving one party one place moves the outcome at most one place.\n\n- On at least five places no near rule is both anonymous and unanimous.\n- Such a rule exists exactly when `1 ≤ n ≤ 4`. If moving both parties at once must also move the outcome at most one place, it exists exactly when `1 ≤ n ≤ 3`.\n\nThe proof runs through three laws:\n\n1. A discrete lifting lemma: a closed near walk goes round a whole number of times, and a walk whose first and last places are below `n` is closed exactly when it does so.\n2. A grid law stated over labels: the cells are flat exactly when the labels are differences of a potential, and then the staircase sum is the row sum plus the column sum.\n3. A two-condition law: on at least two places, flat cells and flat stairs together rule out an anonymous, unanimous rule. It ends in the kernel's `two_ne_odd`.\n\nWalls show that each premise is needed. This is a finite two-party analogue of Chichilnisky (1980), not the continuous theorem.\n\n## Module and count\n\n- `Becoming.CircleAggregation`: a core module, `Init` and core imports only. File: `overlay/Becoming/CircleAggregation.lean`, sha256 `44be9d6773bf90d8cfb341dee15c68929205314b15647801687e31e588a7091e`.\n- Build `r3run1.out` (copied to `build-CircleAggregation.json`): `unclean: []`, `with_axioms: {}`, 109 theorems, 146 declarations.\n- Both instances are now named, so every declaration has its own audit row.\n- The lister was rerun on this olean (`lister/lister-out.txt`; the round-2 copy is `lister/lister-out-round2.txt`). Its 40 earlier rows are unchanged, and one row was added.\n- This round used 2 Lean runs (1 build, 1 lister); the lane total is 12. The full suite was deliberately not run.\n\n## Fixed this round (second reader's new findings)\n\n1. **Module docstring.**\n   - The even-staircase sentence now carries the flat-cells premise. Its counterexample is proved: `four_stair_turns_once` shows that `fourRule` is anonymous and its staircase turns alike `(4, 0)`. The proof calls `stair_turns_same_diagonal_turns_of_stairFlat`, `stairFlat_of_four` and `unanimous_diagonal_turns_once`.\n   - \"Five places, the perimeter of a cell\" now reads \"one more than the four steps round a cell\".\n   - The citation of `Nat.eq_of_mul_eq_mul_left` now says \"Init's\".\n2. **`stair_turns_same_diagonal_turns_of_stairFlat`.** The docstring now says that the proof uses no nearness, although `F` carries it.\n3. **Decidable instance for `Integers.Same`.** It is now `local instance decidableSame`, so importers do not acquire it. The instance for `Near` is named `decidableNear`.\n4. **`closed_iff_turns_whole`.** The premise `∀ t ≤ m, w t < n` is replaced by `first : w 0 < n` and `last : w m < n`, the two bounds the proof uses. Its docstring, `closed_turns_whole`'s docstring and the module docstring are updated to match.\n5. **Lister timing.** The lister was rerun on the final olean (see above).\n\nThere were no findings still `unresolved`.\n\nCorrection to `PUSH-RESULT.json`: the `n = 0` case of the existence iffs is not the first use of `NearGrid.within`. `anonymous_diagonal_not_odd_of_flat` also uses it, to get `0 < n`.\n\n## Owed\n\n1. **Landing.** Owner: row MP's integrator.\n   - Copy the overlay file to `L/becoming/Becoming/CircleAggregation.lean`.\n   - Add `import Becoming.CircleAggregation` to the core root `Becoming.lean`, and enter the module in the checker's core module list.\n   - Then run the core, `tools/research/proof_uses.py`, the result record and the renders, per `_process/RESULT-WORKFLOW.md`.\n   - The kernel-page line has already been sent to row KP (`OWED.md`).\n2. **Home of `decidableSame`.** Optional. Owner: the integrator; it is a stock edit to `Integers.lean`.\n   - When a second module needs it, add `instance decidableSame (x y : Nat × Nat) : Decidable (Same x y) := inferInstanceAs (Decidable (x.1 + y.2 = y.1 + x.2))` inside `namespace Becoming.Integers` in `L/becoming/Becoming/Integers.lean`.\n   - Then delete the `local instance` in `CircleAggregation`.\n3. **Potential-game join.** Owner: row MP's joiner, per `LANES.md` (lane equilibria was told not to build it).\n   - State the two-player exact-potential (four-cycle) criterion as a case of `CircleAggregation.flat_iff_potential`.\n   - Take `h x y` as player 1's payoff change along `x` and `v x y` as player 2's along `y`, both as difference pairs. The four-cycle condition is then `Flat N h v`.\n4. **Rotation and reflection cases.** Owner: row MP, this lane in a later round.\n   - Both apply `anonymous_diagonal_not_odd_of_flat`: at `j = 1, l = 0` for a rule with `rule x x = (x + r) mod n`, and at `j = 0, l = 1` for `rule x x = (n - x) mod n`.\n   - Each needs a diagonal-turns lemma like `unanimous_diagonal_turns_once`. Not stated.\n5. **More than two parties.** Not attempted. Owner: row MP.\n6. **Literature check.** Owner: a row MP reader, before any record claims novelty for the combinatorics.\n   - Check Baigent's proximity preservation (1987) and Baryshnikov's discrete account (1993).\n   - Both were named from memory by the critic.\n7. **Not owed.** The continuous Mathlib form `CircleChoice` was cut by the critic.\n",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/chichilnisky/overlay/Becoming/CircleAggregation.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/chichilnisky/REGISTER.md",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/chichilnisky/build-CircleAggregation.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/chichilnisky/r3run1.out",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/chichilnisky/lister/ListCircle.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/chichilnisky/lister/lister-out.txt",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/chichilnisky/lister/lister-out-round2.txt"
+ ]
+}

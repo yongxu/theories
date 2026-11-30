@@ -120,12 +120,13 @@
         "FreeEnergy",
         "EntropyProduction",
         "Representation",
-        "SlowingDown"
+        "SlowingDown",
+        "DualGluing"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
       "freeze_policy": "additive-bridge",
-      "description": "Applied domain translations (free energy, linear blankets, entropy production, frequency representation, slowing down).",
+      "description": "Applied domain translations (free energy, linear blankets, entropy production, frequency representation and Perron certificates, slowing down and the fold, gluing by dual witnesses).",
       "modules": [
         "FreeEnergyReals",
         "ExpectedFreeEnergyReals",
@@ -133,7 +134,10 @@
         "LinearBlankets",
         "EntropyProduction",
         "Representation",
-        "SlowingDown"
+        "Representation.Perron",
+        "SlowingDown",
+        "FoldBifurcation",
+        "DualGluing"
       ]
     },
     "bridges-legacy": {

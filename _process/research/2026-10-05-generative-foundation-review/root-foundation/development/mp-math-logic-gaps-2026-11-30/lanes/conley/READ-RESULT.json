@@ -1,0 +1,124 @@
+{
+ "lane": "conley",
+ "read": "Frozen brief: BRIEF.md (all), FREEZE.md, the conley line of LANES.md, and the Conley items of lanes/conley/SCOUT.json and CRITIC.json (proposal 4, item 4, the amended_statement, missed_by_scout, test_verdict (f)). Lane output: overlay/Becoming/ConleySplit.lean (all 585 lines, every declaration and docstring), build-ConleySplit.json and run4.out (unclean [], with_axioms {}, 39 theorems). Stock sources under L/becoming/Becoming: Lasting.lean 730-900 (reaches_iff_orbit, hitTime, hitTime_succ, hitTime_stable, hitTime_of_reaches, hitTime_lowers, orbit_reaches_iff_variant, variant_decides, numeric_needs_decision); Recurrence.lean (Branching.Reachable, Branching.Returns, Law.process, Law.Returns abbrev at 486, orbit, orbit_shift, reachable_iff, returns_iff, Returns.undo, succ_open); Attraction.lean (Absorbing, returning_absorbing, returns_iff_reachable_count, enters_returning_within); Renewal.falls_not_recurring; RenewalBound.renewal_within_rank_bound and renewal_within_rank_plus_one_steps; Junctures.lean 160-310 (leadsWithin, leadsWithin_sound, leadsWithin_complete, leads_bound, reach_iff_leads, reach_decided_listed); Labelled.lean 880-920 (keeps_reach_iff_returns, same_reach_iff_returns, not_returns_iff_loses); Tolerance.lean 590-620 (countTrue, countTrue_add_not). Grepped stmts.jsonl for no_rise, level/constant-on-cycle shapes, countTrue, reachCount, Returns paired with a Nat reading, monotone readings along P.step or Reach, and the Returns-to-Reach laws. Nearest hits were Onward.lossless_no_rise, Branching.law_reach_iff, step_back, reach_iff_leads and reach_decided_listed. Ran grep -i lyapunov|conley over every .lean file in L (outside .lake). Checked that the six imported modules and Tolerance are tracked on main. I built and ran no Lean.",
+ "findings": [
+  {
+   "id": "F1",
+   "theorem": "split_needs_wem (and the module docstring's 'open' sentence)",
+   "kind": "stops-short",
+   "severity": "medium",
+   "detail": "The question left open (whether weak excluded middle suffices) can be closed in the same Prop/Type sense as Lasting.numeric_needs_decision. On a listed type, decided apartness `∀ a b, Decidable (¬ a = b)` gives a split of every law: apply entry_split at the target `fun x => ¬¬ Law.Returns T x`. (1) ¬ Returns T x ↔ ∀ z ∈ all, ¬ orbit T z |all| = x, by returns_iff_reachable_count, reachable_iff and every, so the target is decided. (2) It is absorbing: returning_absorbing under ¬¬. (3) Every course meets it within |all| steps: enters_returning_within. (4) The strict clause becomes ¬¬¬Returns ↔ ¬Returns, which holds constructively. The zero clause becomes V x = 0 ↔ ¬¬ Returns T x. So the calibration is tight: decided apartness suffices and WEM is necessary (split_needs_wem); for the zero clause, decided equality suffices and is necessary (zero_split_decides). The sentence 'Whether weak excluded middle on equality suffices for the split ... is open' also omits 'with a list'. Read literally it is false: Nat has decidable equality, yet succ_no_split holds.",
+   "end_form": "theorem split_of_apartness {all : List S} (every : ∀ x, x ∈ all) [∀ a b : S, Decidable (¬ a = b)] (T : S → S) : ∃ V : S → Nat, (∀ x, V x ≤ all.length) ∧ (∀ x, V (T x) ≤ V x) ∧ (∀ x, V x = 0 ↔ ¬¬ Law.Returns T x) ∧ ∀ x, (V (T x) < V x ↔ ¬ Law.Returns T x)  -- by entry_split at fun x => ¬¬ Law.Returns T x"
+  },
+  {
+   "id": "F2",
+   "theorem": "split_enters / no_split_off_return / returning_split",
+   "kind": "stops-short",
+   "severity": "medium",
+   "detail": "The module has three pieces: one direction with a decision (split_enters), its contrapositive without a decision (no_split_off_return), and one sufficient condition (the list, in returning_split). It never states the exact condition the three add up to: with returning decided, a split exists exactly when every course meets a returning configuration. The list is only one way to get that, through enters_returning; Nat.pred has a split and no list. The bounded form follows now from entry_split, with returning_absorbing supplying the absorption, together with split_enters. The unbounded form needs a first-hit search by Acc recursion. I have not checked that the search is axiom-free in Init.",
+   "end_form": "theorem split_iff_enters [DecidablePred (Law.Returns T)] (n : Nat) : (∀ s, ∃ k, k ≤ n ∧ Law.Returns T (Law.orbit T s k)) ↔ ∃ V : S → Nat, (∀ x, V x ≤ n) ∧ (∀ x, V (T x) ≤ V x) ∧ ∀ x, (V (T x) < V x ↔ ¬ Law.Returns T x); unbounded: (∃ V, mono ∧ strict) ↔ ∀ s, ∃ k, Law.Returns T (Law.orbit T s k)"
+  },
+  {
+   "id": "F3",
+   "theorem": "no_split_off_return (and succ_no_split)",
+   "kind": "trivial-or-repacking",
+   "severity": "low",
+   "detail": "The proof uses only mono and the ← half of the iff (¬Returns → falls), and falling at every step of the orbit already implies never rising. So the wall is falls_not_recurring along one orbit, that is, no infinite descent in Nat. The premises it states are stronger than the proof needs.",
+   "end_form": "theorem no_fall_off_return (never : ∀ k, ¬ Law.Returns T (Law.orbit T s k)) : ¬ ∃ V : S → Nat, ∀ x, ¬ Law.Returns T x → V (T x) < V x"
+  },
+  {
+   "id": "F4",
+   "theorem": "split_needs_wem",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "The proof never uses the hypothesis's mono clause (∀ x, V (T x) ≤ V x). It uses only both directions of the strict iff at the constant law. Dropping the clause strengthens the theorem.",
+   "end_form": "(h : ∀ T : S → S, ∃ V : S → Nat, ∀ x, (V (T x) < V x ↔ ¬ Law.Returns T x)) (x y : S) : ¬ x = y ∨ ¬ ¬ x = y"
+  },
+  {
+   "id": "F5",
+   "theorem": "returning_split (first clause)",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "The clause returnRank ≤ all.length is the critic's frozen form, and it is loose. returnRank x < all.length holds: enters_returning_within gives a returning step k < |all|, and returnRank_entry makes returnRank the least such step. The sharp bound is the number of listed configurations that do not return, because the configurations before entry are distinct and none of them returns. Chain4.s3 attains it (3; the non-returning configurations are s0, s1, s3).",
+   "end_form": "∀ x, returnRank T every x < all.length; sharper: returnRank T every x ≤ countTrue (fun z => !decide (Law.Returns T z)) all, attained at Chain4.s3"
+  },
+  {
+   "id": "F6",
+   "theorem": "split_enters",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The statement is RenewalBound.renewal_within_rank_plus_one_steps at rank n := V (orbit T s n) with start 0, which is also Lasting.orbit_reaches_iff_variant.mpr at the target Returns T. That makes it a near re-packing, though critic item 6 asked for it. The docstring calls it 'the converse of Law.enters_returning_within', but it is not a converse. It is a second sufficient condition. Combined with returning_split it gives back only ≤ |all|, not the < |all| of enters_returning_within. Its natural home is the iff of F2.",
+   "end_form": "fold into split_iff_enters (F2)"
+  },
+  {
+   "id": "F7",
+   "theorem": "level_where_returns / reachCount_component",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "level_where_returns has a relational form that needs no list and no decision. For any process, a reading that never rises along steps is level on every step x → y that can be undone (Reach P y x), because along Reach the reading never rises. level_where_returns is then its case at Law.process T, by law_returns_iff_reach. reachCount_component follows too, since every step of a path inside a mutual-reach class can be undone. So every such reading is constant on mutual-reach classes, not only reachCount. I did not find this in stmts.jsonl; the nearest statement is Onward.lossless_no_rise, which needs lossless, a list and K.",
+   "end_form": "theorem level_where_undone {P : Process S A} {V : S → Nat} (mono : ∀ x a y, P.step x a y → V y ≤ V x) {x y : S} {a : A} (step : P.step x a y) (back : Reach P y x) : V y = V x; and: Reach P x y → Reach P y x → V y = V x"
+  },
+  {
+   "id": "F8",
+   "theorem": "Fork3.falls_from_returning (vs critic's 'returning_split as its case at Law.process T')",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "The module correctly makes only law_split, the ∃ form, a case of reach_split. Fork3 shows the zero clause cannot carry over to branching processes, but it shows this only for reachCount. The general witness, that determinism is needed for returning_split's zero clause, is one line from falls_from_returning's facts: q returns, and V q > V r ≥ 0.",
+   "end_form": "theorem Fork3.no_zero_split : ¬ ∃ V : Merge3.C → Nat, (∀ x a y, process.step x a y → V y ≤ V x) ∧ (∀ x a y, process.step x a y → (V y < V x ↔ ¬ Reach process y x)) ∧ ∀ x, (V x = 0 ↔ Branching.Returns process x)"
+  },
+  {
+   "id": "F9",
+   "theorem": "countTrue, countTrue_le_length, countTrue_mono, countTrue_congr, countTrue_lt",
+   "kind": "already-in-stock",
+   "severity": "low",
+   "detail": "Tolerance.countTrue (Tolerance.lean:598, with countTrue_add_not) is already a core count of the members passing a Boolean test. ConleySplit redefines it with an equivalent body (cond f a 1 0 + ... against bif ... + 1) and proves its own lemmas. Importing Tolerance would pull in Withholding, FaultEnvelopes and PredicateIteration, so keeping a local copy may be the lighter choice. Under rule 4, the docstring should at least point to Tolerance.countTrue.",
+   "end_form": ""
+  },
+  {
+   "id": "F10",
+   "theorem": "module docstring (last paragraph)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "'No Conley or Lyapunov statement was found in the stock before this module' is too broad. Lyapunov statements exist on the Mathlib side: systems-complexity/analysis/adaptive-verification/sources/RealFeedback.lean (lyapunov_step, lyapunov_contraction, lyapunov_geometric_bound), VaryingFeedback.lean:230, and operational-space WillemsDissipative.lean:286 (the small-gain Lyapunov weight). They are quantitative stability functions, not a split, so the sentence should be limited to the core stock and to Conley's split.",
+   "end_form": "'No Conley split, and no Lyapunov reading of returning, was found in the core stock (stmts.jsonl); Mathlib-side Lyapunov stability laws are in RealFeedback and WillemsDissipative.'"
+  },
+  {
+   "id": "F11",
+   "theorem": "reachB_iff",
+   "kind": "other",
+   "severity": "low",
+   "detail": "reachB_iff is the general form of Branching.reach_iff_leads (Junctures.lean:280). It drops that law's `returns` premise by adding the x = z disjunct. The docstring does not point to reach_iff_leads, and the join is left unmade: with reachB_iff, reach_decided_listed no longer needs its `returns` premise.",
+   "end_form": "cite Branching.reach_iff_leads in the docstring; optionally reach_decided_listed without `returns` as a case of reachB_iff"
+  }
+ ],
+ "sound": [
+  "level_where_returns (calls Law.Returns.undo; true with no list and no decision)",
+  "orbit_no_rise",
+  "entry_at_target",
+  "entry_off_target",
+  "entry_zero_iff",
+  "entry_split (calls hitTime_of_reaches, hitTime_lowers, Lasting.reaches_iff_orbit, hitTime_succ; the absorbing premise is needed for the mono clause)",
+  "entry_descends (calls hitTime_stable)",
+  "entry_time (calls Law.orbit_shift)",
+  "returnsDecided (via returns_iff_reachable_count, reachable_iff)",
+  "returning_split (verbatim the critic's amended statement; case of entry_split by returning_absorbing and enters_returning_within)",
+  "returnRank_entry",
+  "split_enters (sound; see F6)",
+  "no_split_off_return (sound; calls falls_not_recurring; see F3)",
+  "succ_no_split (calls no_split_off_return and Law.succ_open)",
+  "const_returns_iff (calls Law.returns_iff)",
+  "split_needs_wem (sound; see F1, F4)",
+  "zero_split_decides",
+  "law_returns_iff_reach",
+  "reachB_iff (calls leadsWithin_sound, leadsWithin_complete, leads_bound)",
+  "reach_along (calls same_reach_iff_returns and not_returns_iff_loses)",
+  "reach_split",
+  "reachCount_component",
+  "lawEdge_decides",
+  "law_split (case of reach_split at Law.process T)",
+  "cond_one_le, countTrue_le_length, countTrue_mono, countTrue_congr, countTrue_lt",
+  "Merge3.ranks, Merge3.falls_only_at_b, Cycle3.ranks, Chain4.ranks, Chain4.falls_off_two, Chain4.counts, Fork3.counts (decide checks of the definitions; values fixed by the scout and critic before the build, so they could fail; not met by construction)",
+  "Fork3.falls_from_returning (uses reach_split and reachB_iff)"
+ ],
+ "summary": "I read every theorem. Each statement says what its name and docstring claim, with its premises visible, and the proof logic holds as read; I built and ran no Lean. Every call the implementer lists as 'by proof term' is in the proof text: Returns.undo, hitTime_of_reaches/lowers/stable, returning_absorbing, enters_returning_within, returns_iff_reachable_count, renewal_within_rank_bound, falls_not_recurring, succ_open, same_reach_iff_returns, not_returns_iff_loses, and leadsWithin_sound/complete/leads_bound. returning_split, level_where_returns, succ_no_split and split_needs_wem match the critic's frozen statements. returning_split is a genuine case of the general entry_split, and law_split is a genuine case of the relational reach_split. The frozen test (f) is a real decide check of the definitions; its values were fixed before the build. No statement is false.\n\nMain finding (F1): the question the module leaves open (whether weak excluded middle suffices) can be closed in the same sense as numeric_needs_decision. With a list, decided apartness (∀ a b, Decidable (¬ a = b)) gives the split by entry_split at the target ¬¬Returns T, so the calibration becomes tight. Read without a list, the 'open' sentence is false, by succ_no_split on Nat.\n\nF2: the exact list-free condition is not stated. With returning decided, a split exists exactly when every course meets a returning configuration; the bounded form is in reach from entry_split and split_enters.\n\nSmaller points:\n- Idle premises: mono in no_split_off_return (which is falls_not_recurring along one orbit) and in split_needs_wem.\n- returning_split's bound ≤ |all| is loose: < |all| holds, and the sharp bound is the number of non-returning configurations.\n- split_enters re-packs renewal_within_rank_plus_one_steps, and it is not the 'converse' of enters_returning_within that its docstring calls it.\n- level_where_returns has a relational form; it and reachCount_component would be cases of it.\n- There is no general witness that the zero clause fails on branching processes.\n- countTrue duplicates Tolerance.countTrue.\n- The docstring's 'no Lyapunov in the stock' is too broad: RealFeedback and WillemsDissipative have Lyapunov laws.\n- reachB_iff generalizes Branching.reach_iff_leads without citing it."
+}

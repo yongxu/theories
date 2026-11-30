@@ -1,0 +1,90 @@
+{
+ "lane": "open-games",
+ "per_finding": [
+  {
+   "id": "F1",
+   "status": "pushed-to-end",
+   "note": "Done as asked. PerfectInTurn.lean:319 perfect_exists_iff states (∃ rules, Perfect G low rules k N) ↔ ∀ d t a, low d t a ≤ a. The forward direction is Nat.le_trans on Perfect's first conjunct. The backward direction is revised_perfect from start low at round N*k. The old non-iff perfect_exists is gone; its content is the mpr."
+  },
+  {
+   "id": "F2",
+   "status": "pushed-to-end",
+   "note": "revised_forgets_start (:250) is the reader's end form for any two starts. revised_one_profile (:287) says one profile from round N*k on. revised_perfect (:303) holds for every m ≥ N*k given 0 < m or a start within bounds, which is sharper than the end form's N*k+1. revised_settles is now a case through revised_shift. The stock's revised_at_floors first conjunct is re-derived as floors_from_every_start (:370), with bound N*k and no starts premise. That is not a generalization of the stock theorem, and the module doc's comparison is wrong (new finding 1)."
+  },
+  {
+   "id": "F3",
+   "status": "pushed-to-end",
+   "note": "perfect_iff_no_rule_change (:445) proves both directions at every node (d < k, t, any amount a, reached or not). Forward goes through later_resists_rule_change. The converse uses the one-point deviation changedAt plus later_congr. I checked the rw [here, lat] step by hand. The module doc now calls subgame perfection 'a reading of the iff'. The link to APS.one_shot_deviation_principle (one direction only, history-dependent, discounted, on ℝ) is by telling only, and the docstring says so."
+  },
+  {
+   "id": "F4",
+   "status": "pushed-to-end",
+   "note": "OpenGames.lean:179 seqPerfect_exists_iff is the end form. Only the reverse direction uses sG. seq_needs_uniform (:522) now has Type-valued Selection premises, which gives the stronger negation, and its witness is first with blindAfter through blindAfter_selection. seqPerfect_blind_none (:509) goes through the iff and blind_not_uniform. I checked all three by hand."
+  },
+  {
+   "id": "F5",
+   "status": "pushed-to-end",
+   "note": "oneShot (:227) takes two lists. par_decisions_equil_iff_pureNash takes menu₁, menu₂ with lists₁, lists₂ and matches PureNash's two menus; I checked the unfolding by hand. It covers PureNash only where each menu is listed by a finite nonempty list. The push report's 'covers PureNash in full' goes further than the statement (new finding 4)."
+  },
+  {
+   "id": "F6",
+   "status": "resolved",
+   "note": "The local mem_false_true is gone. Uses are List.Mem constructors or Eq.subst, and the module doc points to PremiseRecognition.mem_false_true, which exists at PremiseRecognition.lean:370. wide_lists and all_lists are merged into full_menu_lists, whose docstring notes that Restraint.wide is this menu."
+  },
+  {
+   "id": "F7",
+   "status": "resolved",
+   "note": "The module doc now says the composition laws 'hold by unfolding the wiring'. The no_closed_cert and no_play_certificate docstrings call them kernel theorems instantiated, cases of the stock law and not new laws. Both are kept as the critic's amended P4 asks; a joiner may fold them."
+  },
+  {
+   "id": "F8",
+   "status": "resolved",
+   "note": "selected_enters is now (perfect_iff _).mp applied to the selection's own proof. That is still construction plus perfect_iff, and the push report says so. Test (2)'s first conjunct and test (5) are reported as construction-only. Tests (1), (3), (4 as amended), (6)/(8) and (7) carry content."
+  },
+  {
+   "id": "F9",
+   "status": "resolved",
+   "note": "OpenGames.lean:64-66 now uses the reader's end form: not given as a StrictDoubleCat instance, and no theorem says it cannot be one."
+  },
+  {
+   "id": "F10",
+   "status": "pushed-to-end",
+   "note": "later_congr_iff (:165) proves the exact boundary d < k ∨ j = 0 for fixed k, d, j over all G, rules, rules', N, t. The witness is later_changed_differs (identity law, changedAt at (d,1,1) leaving 0). later_congr_needs_drawer is its case at k=0, d=0, j=1. This satisfies FREEZE rule 6."
+  }
+ ],
+ "new_findings": [
+  {
+   "theorem": "Becoming.PerfectInTurn module docstring (bullet 'The stock's floor result as a case', line 25-29); Becoming.Optimum.InTurn.floors_from_every_start",
+   "kind": "docstring-overclaims",
+   "severity": "medium",
+   "detail": "The sentence 'neither bound is the better in general' is false. Under floors_perfect's premises (u < v < k), k ≥ 2, and k ≥ 3 when u ≠ 0. The stock's revised_at_floors admits p = 2 when u = 0 and p = 3 otherwise, so its p*N ≤ N*k always, with equality only at k = 2, or k = 3 with u = 1. For a start outside the bounds, the stock applied to revise start (within bounds by revise_revises.1), together with revised_shift, reaches the floor from round p*N + 1. So floors_from_every_start improves on the stock by at most one round, and only in those equality cases. It is a re-derivation of the stock's conclusion by another route (general forgetting with floors_perfect), not a case-making generalization, and the heading 'The stock's floor result as a case' says more than that. End form: 'This re-derives the first conjunct of revised_at_floors by revised_one_profile and floors_perfect, from any start, from round N*k on; the stock's p*N is never larger under these premises, and the stock reaches any start one round later.'"
+  },
+  {
+   "theorem": "Becoming.PerfectInTurn module docstring ('Existence, exactly' bullet, line 21-22)",
+   "kind": "docstring-imprecise",
+   "severity": "nit",
+   "detail": "'every round from N * k on is perfect (from round N * k + 1 for a start outside the bounds)' suggests that an out-of-bounds start needs an extra round in general. revised_perfect gives round N*k for every start whenever N*k > 0. The start's bounds matter only at round 0, that is, only when N = 0 or k = 0, and there they are exactly needed. revised_perfect's own docstring is closer: 'round 0 only where the start is within its bounds'."
+  },
+  {
+   "theorem": "Becoming.OpenGames.pennies_no_pureNash (OpenGamesOneShot) vs lane equilibria's MatchingPennies.no_equilibrium",
+   "kind": "duplicate-across-lanes",
+   "severity": "low",
+   "detail": "Lane equilibria's Equilibria.lean:936 MatchingPennies.no_equilibrium already states, as its second conjunct, ∀ x y, ¬ EndogenousOrder.PureNash matcher mismatcher (fun _ => true) (fun _ => true) x y. That is the same fact as pennies_no_pureNash, since matcher and mismatcher equal Pennies.pay's components on Bool. The OneShot module doc says that lane 'states the potential-game face of the same witness', which leaves out that it also states the PureNash failure. Neither overlay can call the other, so the joiner keeps one and makes the other its case, and both docstrings should say which."
+  },
+  {
+   "theorem": "Becoming.OpenGames.par_decisions_equil_iff_pureNash; OpenGames and OpenGamesOneShot module docs",
+   "kind": "docstring-overclaims",
+   "severity": "nit",
+   "detail": "The sentences 'the stock's PureNash ... is the case of parallel wiring of decisions' and 'The one-shot parallel composite of two decisions is the stock's EndogenousOrder.PureNash' need the lists₁ and lists₂ premises. The bridge covers PureNash only where each menu admits exactly the members of a finite nonempty list. PureNash on, for example, A = Nat with menu = fun _ => true is not covered. Every stock use read is on Bool menus, so the join covers the stock's uses. The push report's 'covers PureNash in full' should be narrowed to that."
+  },
+  {
+   "theorem": "Becoming.OpenGames.Pennies.seq_needs_uniform docstring; PerfectInTurn module doc bullet on perfect_iff_no_rule_change; Becoming.Optimum.InTurn.later_changed_differs docstring",
+   "kind": "docstring-imprecise",
+   "severity": "nit",
+   "detail": "(a) seq_needs_uniform describes its premise as 'a strategy at equilibrium at every input against every continuation'. That reads as a uniform selection, the very premise it shows to bind. It should say 'at each input and continuation, a strategy at equilibrium there'. (b) The module bullet for perfect_iff_no_rule_change omits that the deviating rule stays within the drawer's bounds; the theorem docstring has it. (c) later_changed_differs' docstring does not name the identity law G = fun _ x => x or the level 1 at step 0 that its statement fixes."
+  }
+ ],
+ "telling": "Becoming.OpenGames builds deterministic open games with sequential, perfect-sequential and parallel wiring, and decisions that choose from finite nonempty menus, which may depend on the history, by natural-number utilities. Through HeldForReading.bestOf_best, every finite chain of decisions in perfect sequence has, against every continuation, a profile at equilibrium at every input and at every history of each later part. Given a selection of the earlier part, a perfect composite has an equilibrium exactly where the later part has one strategy at equilibrium at every history. Two witnesses bound this. In an entry game a threat at an unreached history is an equilibrium when checked at the history played but is not perfect, and profiles with one play split on equilibrium, so by the kernel's agree_refutes_closed_cert and exactSummary_iff_fibers no certificate closed under same play decides it. Matching pennies has no equilibrium in parallel, or in sequence with a later mover that does not read the history, though each part has a selection. Becoming.OpenGamesOneShot shows that two decisions in parallel are at equilibrium exactly at EndogenousOrder.PureNash on finitely listed menus. In the stock's drawers-in-turn model (Becoming.PerfectInTurn), a perfect profile exists exactly where every floor is at most what is given. From round N·k on, revision from any start is one perfect profile (round 0 only for a start within bounds). A profile is perfect exactly where its rules stay within bounds and no drawer gains at any node by changing its whole rule within bounds while the others keep theirs. That last result is linked to the Mathlib side's one_shot_deviation_principle and to the open-games chains only by telling.",
+ "verdict": "ready-with-register",
+ "summary": "The lane is ready, with five docstring and cross-lane items for the register. All ten first-read findings are settled: seven pushed to their end, three resolved. None was withdrawn and none is unresolved. One new finding is medium: a docstring sentence comparing round bounds with the stock is wrong.\n\n**How I checked.** I read the frozen brief and the three files as they stand, without building or running Lean. Their sha256 hashes match the push report (a87a12b5…, b15cc298…, c6d82fe7…). build-all.json is newer than every file and shows `unclean: []` and `with_axioms: {}`. It lists 29, 27 and 4 theorems, and I recounted the 29 for PerfectInTurn. I checked by hand every new proof the push added:\n- perfect_exists_iff;\n- forgets_step and forgets_from_end (the induction on e and c);\n- revised_forgets_start, revised_perfect (the settled step through revised_one_profile and revised_shift) and revised_stays_at_floor;\n- later_congr_iff and its witness later_changed_differs;\n- perfect_iff_no_rule_change, converse through changedAt and later_congr;\n- seqPerfect_exists_iff, seq_needs_uniform with Selection premises, and seqPerfect_blind_none;\n- the two-menu PureNash bridge.\n\nThe lister output confirms the calls the docstrings name by proof term: bestOf_best, agree_refutes_closed_cert, exactSummary_iff_fibers, wide_best_iff, par_none, revise_revises and floors_perfect. The cited stock and Mathlib-side names all exist: PremiseRecognition.mem_false_true, Coupled.perfect_uncoupled, and APS one_shot_deviation_principle, static_nash_in_selfGenSet, coop_grim_trigger_coalition2_step and coop_in_selfGenSet_of_threshold. APS one_shot_deviation_principle proves one direction only, so calling the new iff its counterpart 'by telling' is fair. A search of stmts.jsonl for negated existence of PureNash, MutualBest or Perfect found nothing. No new lemma restates a stock InTurn lemma.\n\n**New findings.**\n1. (Medium.) PerfectInTurn's module doc says of floors_from_every_start that 'neither bound is the better in general'. That is false. Under floors_perfect's premises the stock's p·N is never larger than N·k. With one revision round the stock also covers any start, from p·N+1. So floors_from_every_start re-derives the stock's result by another route rather than making it a case, and the heading 'The stock's floor result as a case' says more than that.\n2. (Low.) Lane equilibria's MatchingPennies.no_equilibrium already states the same PureNash failure as pennies_no_pureNash, and the OneShot module doc leaves this out. The joiner keeps one and makes the other its case.\n3. (Nits.)\n   - The 'N·k + 1 for a start outside the bounds' wording is imprecise.\n   - The PureNash bridge needs finitely listed menus, which 'is the stock's PureNash' does not say.\n   - Three docstrings need a word: seq_needs_uniform, the module bullet for perfect_iff_no_rule_change, and later_changed_differs.\n\n**Left from before, and reported by the implementer:** existence for coupled drawers, and the value-of-information join.\n\nThe build evidence is the implementer's 14 queue runs. The full suite, the core run and the gate were deliberately deferred. I wrote no files."
+}

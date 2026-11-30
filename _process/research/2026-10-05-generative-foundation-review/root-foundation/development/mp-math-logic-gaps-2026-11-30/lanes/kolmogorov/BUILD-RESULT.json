@@ -1,0 +1,186 @@
+{
+ "lane": "kolmogorov",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/kolmogorov/overlay/Becoming/ShortDescriptions.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/kolmogorov/build-ShortDescriptions.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/kolmogorov/Lister.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/kolmogorov/lister-ShortDescriptions.txt"
+ ],
+ "modules": [
+  "Becoming.ShortDescriptions"
+ ],
+ "theorems": [
+  {
+   "name": "shorter_length",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "∀ k, (shorter k).length + 1 = 2 ^ k, where shorter k lists every word of length below k (mem_shorter_iff), without repetition (distinct_shorter)",
+   "calls": ""
+  },
+  {
+   "name": "few_short_descriptions",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "Distinct xs, each member has some p with p.length < k and S x p, no p describes two members ⇒ xs.length < 2 ^ k",
+   "calls": "Becoming.length_le_of_matched"
+  },
+  {
+   "name": "uncodable_iff",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "For distinct xs : List (List Bool): (∀ functional S, ¬ every x ∈ xs has a p with p.length < k and S p x) ↔ 2 ^ k ≤ xs.length",
+   "calls": "Becoming.forced_iff_more"
+  },
+  {
+   "name": "codable_of_lt",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "xs.length < 2 ^ k ⇒ ∃ d : List Bool → Option X, ∀ x ∈ xs, ∃ p, p.length < k ∧ d p = some x",
+   "calls": ""
+  },
+  {
+   "name": "codable_iff",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "Distinct xs ⇒ ((∃ d, ∀ x ∈ xs, ∃ p, p.length < k ∧ d p = some x) ↔ xs.length < 2 ^ k)",
+   "calls": ""
+  },
+  {
+   "name": "exists_undescribed",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "S decided, Distinct xs, no p describes two members, 2 ^ k ≤ xs.length ⇒ ∃ x ∈ xs, ∀ p, p.length < k → ¬ S x p (no principle)",
+   "calls": "Becoming.Decided.exists_not_in, Becoming.Decided.exists_mem"
+  },
+  {
+   "name": "incompressible_exists",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "∀ d : List Bool → Option (List Bool), ∀ n, ∃ x, x.length = n ∧ ∀ p, p.length < n → d p ≠ some x",
+   "calls": "Becoming.TypicalRuns.distinct_courses"
+  },
+  {
+   "name": "incompressible_record",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "∀ d n, ∃ r : Run (Parting.free Bool), ∀ p, p.length < n → d p ≠ some (TypicalRuns.record r n)",
+   "calls": "Becoming.TypicalRuns.mem_courses_iff"
+  },
+  {
+   "name": "most_incompressible",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "2 ^ n < ((courses n).filter fun x => !describedBelow d k x).length + 2 ^ k",
+   "calls": ""
+  },
+  {
+   "name": "search_not_all_described",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "Out deterministic (one output per description, any steps) ⇒ ¬ ∀ x, x.length = n → ∃ p, p.length < n ∧ ∃ t, Out p t x",
+   "calls": ""
+  },
+  {
+   "name": "undescribedBySearch_iff_llpoForDecided",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "UndescribedBySearch (for every decided deterministic Out and every n, some x of length n is output by no p shorter than n at any t) ↔ LLPOForDecided",
+   "calls": "Becoming.eitherNever_iff_llpoForDecided, Becoming.EitherThroughout.list, Becoming.eitherThroughout_iff_llpoForDecided"
+  },
+  {
+   "name": "UndescribedBySearch.llpo",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "UndescribedBySearch → LLPO",
+   "calls": "Becoming.LLPO.of_forDecided"
+  },
+  {
+   "name": "determinism_needed",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "Dropping determinism, the conclusion of UndescribedBySearch is refuted (Out p t x := p = [], n = 1)",
+   "calls": ""
+  },
+  {
+   "name": "gaps_need_long_codes",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "For U : Diagonal.Unfolds same f φ with Moves, symm, trans, and any read : List Bool → A → B: ¬ ∀ i < 2 ^ k, ∃ p, p.length < k ∧ ∀ x, same (read p x) (gap f (φ i) x)",
+   "calls": "Becoming.PacedStock.diagonal_covering_stock_le"
+  },
+  {
+   "name": "far_ahead_codable",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "4 ^ n < 3 ^ k * 2 ^ j ⇒ ∃ d, ∀ w, w.length = n → k ≤ ones w → ∃ p, p.length < j ∧ d p = some w",
+   "calls": "Becoming.Typicality.few_far_ahead"
+  },
+  {
+   "name": "replay_rightMarks",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "∀ pred w, replay pred (rightMarks pred w) = w",
+   "calls": ""
+  },
+  {
+   "name": "predicted_codable",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "4 ^ n < 3 ^ k * 2 ^ j ⇒ ∃ d, ∀ w, w.length = n → k ≤ ones (rightMarks pred w) → ∃ p, p.length < j ∧ d p = some w",
+   "calls": ""
+  },
+  {
+   "name": "four_not_codable / three_codable / first_two_gaps_need_a_bit / repeated_member_breaks_count / shared_description_breaks_count / unfolding_gaps_codable / far_ahead_of_predicted / repeatLast_round_trip",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "Tests: 4 words of 2 bits uncodable below 2; 3 codable; first two unfolding gaps not both read off []; each premise of the count needed; 2^k−1 gaps codable (codable_of_lt example); far_ahead_codable is the constant-true predictor case; repeatLast round trip",
+   "calls": "Becoming.forced_iff_more (four_not_codable); Becoming.Diagonal.unfolding_unfolds, Becoming.Diagonal.flip_moves"
+  }
+ ],
+ "build": {
+  "runs": 4,
+  "unclean": "[]",
+  "with_axioms": "{}",
+  "theorem_count": 43,
+  "mathlib_clean": "n/a (no Mathlib-side file)"
+ },
+ "tests": [
+  {
+   "test": "T1 shorter_length for every k",
+   "result": "passed",
+   "why": "Proved for all k by recursion; mem_shorter_iff and distinct_shorter beside it."
+  },
+  {
+   "test": "T2 sharp at k = 2",
+   "result": "passed",
+   "why": "four_not_codable calls forced_iff_more with the general count, and three_codable calls codable_of_lt; neither uses decide on the instance."
+  },
+  {
+   "test": "T3 calibration both ways",
+   "result": "passed",
+   "why": "The forward direction uses the hypothesis at n = 1 only, through EitherNever. UndescribedBySearch.llpo gives standard LLPO."
+  },
+  {
+   "test": "T3a backward calls EitherThroughout.list and eitherThroughout_iff_llpoForDecided",
+   "result": "passed",
+   "why": "The lister shows both, and eitherNever_iff_llpoForDecided, in its uses."
+  },
+  {
+   "test": "T3b determinism premise needed; premise tests for the count",
+   "result": "passed",
+   "why": "determinism_needed refutes the pointing for Out p t x := p = []. repeated_member_breaks_count and shared_description_breaks_count show the conclusion fails with every other premise met."
+  },
+  {
+   "test": "T4 Berry/Chaitin threshold",
+   "result": "not-run",
+   "why": "Cut by the critic."
+  },
+  {
+   "test": "T5 diagonal at k = 1",
+   "result": "passed",
+   "why": "first_two_gaps_need_a_bit is gaps_need_long_codes at Diagonal.unfolding_unfolds. The 2^k − 1 attainment is kept only as the labelled codable_of_lt example unfolding_gaps_codable."
+  },
+  {
+   "test": "T5b predictor recoding",
+   "result": "met-by-construction",
+   "why": "repeatLast_round_trip specialises replay_rightMarks, and the rfl only shows the marks differ from the record. far_ahead_of_predicted (the constant-true case via rightMarks_true) is the part that could fail."
+  },
+  {
+   "test": "T6 unclean [] and with_axioms {}",
+   "result": "passed",
+   "why": "Last scratch build: unclean [], 43 theorems / 54 declarations, with_axioms {}, no warnings."
+  },
+  {
+   "test": "T7 proof-term calls",
+   "result": "passed",
+   "why": "The aaRow lister output (lister-ShortDescriptions.txt) shows each of the seven required calls."
+  }
+ ],
+ "failed_statements": [],
+ "taken_and_left": "Taken from what the scout missed:\n- 1, forced_iff_more: uncodable_iff and four_not_codable call it. forces_iff_noSplit and paired_covers/paired_noSplit are cited in the docstrings. They cannot be called for general X, because they pair lists of one type.\n- 2, Frame.exists_fresh: cited as the functional case of exists_undescribed.\n- 3, EitherThroughout.list: the backward calibration in about 20 lines.\n- 5, TypicalRuns records: incompressible_record.\n- 6, prediction is compression: rightMarks, replay and predicted_codable.\n\nLeft:\n- 4, linear_lt_two_pow: moot, because Berry was cut.\n- 7, the PL Occam corollaries: they wait on row PL's landing and are noted in the module header.\n\nCut:\n- The NoneShorter / silent_beyond / no_selector / self_speaks_within / exist_but_unselected family, as the critic decided. The header says what a real Berry–Chaitin limit would need.\n\nTaken as optional extras: most_incompressible and incompressible_record.",
+ "stacked_on": "",
+ "doubts": "- **Thinness.** few_short_descriptions, codable_iff and uncodable_iff are stock pigeonhole laws read at the words shorter than k. Their docstrings say so. What is new is the list, its count, the exact iff, and the joins.\n- **First-draft axiom leaks.** Two definitions brought in propext, and both were replaced:\n  - the `if p = q` decoder with an overlapping wildcard match, now `pick (decEq p q)` with three non-overlapping cases;\n  - `Nat.succ_ne_zero` / `Nat.succ.inj` in length_one, now `Naturals.succ_ne_zero` and `LLPO.succ_inj`.\n- **One weak test.** T5b's nonconstant-predictor test is a specialisation.\n- **Constructive limit.** gaps_need_long_codes is stated negatively. Which gap needs the long code is not exhibited, because that would need a decision of sameness.",
+ "report": "One core module, Becoming.ShortDescriptions (658 lines, sha256 be1d9fa0…440f), lives in the lane overlay. Its last scratch build reports unclean [] and with_axioms {}: 43 theorems and 54 declarations, with no warnings or errors. I used 4 Lean runs through the queue: 3 builds and 1 lister run. No full suite or core run was made, by design.\n\nWhat is proved:\n- **The count.** The words shorter than k (`shorter k`) number exactly 2^k − 1 and are listed without repetition. If no description describes two things, fewer than 2^k distinct things have descriptions shorter than k. This is length_le_of_matched by proof term. Over words it is forced_iff_more (uncodable_iff).\n- **The count is exact.** A decoder giving each member of a distinct list a description shorter than k exists iff the list has fewer than 2^k members (codable_iff).\n- **Constructive witnesses.** Where whether a word describes a thing is decided, an undescribed member is exhibited with no principle (exists_undescribed, through Decided.exists_not_in). Three cases follow:\n  - every decoder leaves some n-bit word, and some n-step run record, without a shorter description;\n  - more than 2^n − 2^k words of n bits have no description shorter than k (most_incompressible).\n- **The calibration.** Descriptions here are found by search, so whether one ever outputs a word is not decided.\n  - That not every n-bit word is output by a shorter description needs no principle (search_not_all_described).\n  - Pointing, at every length, to a word that no search ever outputs is exactly LLPOForDecided (undescribedBySearch_iff_llpoForDecided). The forward direction goes through EitherNever at n = 1; the backward direction through EitherThroughout.list.\n  - Without determinism the pointing is refuted (determinism_needed).\n- **The diagonal in bits.** The gaps of the first 2^k stages of any Diagonal.Unfolds are not all read off words shorter than k. This is PacedStock.diagonal_covering_stock_le by proof term.\n- **Prediction and compression.**\n  - far_ahead_codable calls Typicality.few_far_ahead: words with at least k ones have codes shorter than j where 4^n < 3^k·2^j.\n  - predicted_codable recodes a record by a predictor's right-marks and inverts by replay (replay_rightMarks). Any record a predictor guesses right at least k times then has such a code.\n  - far_ahead_codable is the constant-true case of predicted_codable (far_ahead_of_predicted).\n\nThe frozen tests:\n- T1, T2, T3 (with T3a and T3b), T5, T6 and T7 passed. The aaRow lister confirms every call named in T7.\n- T4 went with the critic's cut of Berry–Chaitin.\n- T5b's nonconstant-predictor part is met by construction only; its constant-predictor part is the one that could fail.\n\nNo frozen statement turned out false."
+}

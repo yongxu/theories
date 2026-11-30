@@ -1,0 +1,264 @@
+{
+ "schema_version": 2,
+ "id": "pareto-and-two-spheres-cycle",
+ "title": {
+  "en": "Sen's Paretian liberal, and choosing from a menu"
+ },
+ "kind": "theorem",
+ "status": "open",
+ "family": "F01",
+ "reviewed_at_utc": "2026-11-29T21:40:00+00:00",
+ "statement": {
+  "en": "Weak Pareto with two distinct voters each decisive over a pair of distinct alternatives gives a social cycle at some profile wherever ballots hold the chains of two to four alternatives; a listed menu with weakly decided comparisons chooses on every nonempty part exactly where it has no cycle."
+ },
+ "laws": [
+  {
+   "en": "With decidable equality of voters and alternatives and ballots holding the chains of two to four distinct alternatives, a social relation meeting weak Pareto, with two distinct voters each decisive both ways over a pair of distinct alternatives, has a cycle at some profile. No transitivity, completeness or independence is asked of the social relation, and nothing of the electorate's size.",
+   "declarations": [
+    "Becoming.RightsAndUnanimity.pareto_and_two_spheres_cycle",
+    "Becoming.RightsAndUnanimity.WeakPareto",
+    "Becoming.RightsAndUnanimity.DecisiveOver",
+    "Becoming.RightsAndUnanimity.Chains",
+    "Becoming.RightsAndUnanimity.sen_profile"
+   ]
+  },
+  {
+   "en": "By cases on how the two pairs meet: on one pair, the two decisive voters alone give a cycle, without Pareto; on pairs sharing one alternative, or disjoint, Pareto is used as well. Score ballots, a higher score ranking first, hold every chain the cases need.",
+   "declarations": [
+    "Becoming.RightsAndUnanimity.same_pair",
+    "Becoming.RightsAndUnanimity.shared",
+    "Becoming.RightsAndUnanimity.disjoint",
+    "Becoming.RightsAndUnanimity.duo",
+    "Becoming.RightsAndUnanimity.scores_chains",
+    "Becoming.RightsAndUnanimity.byScore"
+   ]
+  },
+  {
+   "en": "Under the same premises some profile has a nonempty listed menu among whose members the social relation cycles, none of them undominated. It follows from the cycle with no decidedness: a cycle's members form a listed menu holding its start, among which it runs, each bettered by a member.",
+   "declarations": [
+    "Becoming.RightsAndUnanimity.pareto_and_two_spheres_no_choice",
+    "Becoming.RightsAndUnanimity.cycle_menu",
+    "Becoming.RightsAndUnanimity.reach_members",
+    "Becoming.RightsAndUnanimity.no_undominated_of_cover",
+    "Becoming.Among",
+    "Becoming.among_sub"
+   ]
+  },
+  {
+   "en": "On a listed menu where whether one member betters another is weakly decided, every nonempty part of the menu has an undominated member exactly where the relation has no cycle among the menu's members; from choosing to acyclicity no decidedness is used.",
+   "declarations": [
+    "Becoming.RightsAndUnanimity.acyclic_iff_choosable",
+    "Becoming.RightsAndUnanimity.acyclic_of_choosable",
+    "Becoming.RightsAndUnanimity.choosable_of_acyclic"
+   ]
+  },
+  {
+   "en": "A nonempty listed menu with weakly decided comparisons and no cycle among its members has an undominated member: a search moving to a member whose bettering it is not refuted revisits one within the menu's length, and the steps between are an unrefuted cycle. An irreflexive relation transitive on the menu has no cycle there, so the stock law for such relations is a case.",
+   "declarations": [
+    "Becoming.exists_undominated_of_acyclic",
+    "Becoming.undominated_or_bettered",
+    "Becoming.undominated_or_chain",
+    "Becoming.reach_of_chain",
+    "Becoming.WeaklyDecided.decided_not_not",
+    "Becoming.acyclic_of_transitive",
+    "Becoming.among_closed"
+   ]
+  },
+  {
+   "en": "Both premises are needed. One voter decisive over every pair, with weak Pareto, is met by copying that voter's scores, acyclic at every profile. Two spheres on different pairs without Pareto are met by taking only their verdicts, acyclic at every profile, since two single edges never reversed have an acyclic union. On score ballots Pareto and both spheres are met together.",
+   "declarations": [
+    "Becoming.RightsAndUnanimity.one_sphere_wall",
+    "Becoming.RightsAndUnanimity.no_pareto_wall",
+    "Becoming.RightsAndUnanimity.acyclic_two_edges",
+    "Becoming.RightsAndUnanimity.SphereEdge",
+    "Becoming.RightsAndUnanimity.sen_premises_met"
+   ]
+  }
+ ],
+ "hypotheses": [
+  {
+   "en": "Voters and alternatives of any type with decidable equality; ballots of any type, read by a relation 'this ballot ranks a strictly above b'. For every chain of two, three or four distinct alternatives the domain holds a ballot ranking each strictly above the next; nothing more is asked of the domain or of the electorate's size."
+  },
+  {
+   "en": "The social relation at a profile is any relation on alternatives: no transitivity, completeness or independence of irrelevant alternatives is assumed."
+  },
+  {
+   "en": "Weak Pareto: what every ballot ranks strictly above another is socially above it. Voter i is decisive over x, y where i's strict comparison of the pair, either way round, is the society's. The two voters are distinct, and each pair is of distinct alternatives."
+  },
+  {
+   "en": "The choice law reads a menu as a list; whether one member betters another is weakly decided on it (it fails, or its failure is refuted); an undominated member is one no member of the menu betters."
+  }
+ ],
+ "does_not_show": [
+  {
+   "en": "One voter decisive over every pair, with weak Pareto, is met by an acyclic rule: the two spheres must belong to distinct voters.",
+   "kind": "non-implication",
+   "witness": "Becoming.RightsAndUnanimity.one_sphere_wall"
+  },
+  {
+   "en": "Two spheres on different pairs without weak Pareto are met by a rule acyclic at every profile.",
+   "kind": "non-implication",
+   "witness": "Becoming.RightsAndUnanimity.no_pareto_wall"
+  },
+  {
+   "en": "From a part with no undominated member, with comparisons weakly decided, the choice law gives only that acyclicity is refuted, not an exhibited cycle.",
+   "kind": "converse",
+   "witness": "Becoming.RightsAndUnanimity.acyclic_iff_choosable"
+  },
+  {
+   "en": "That a protected sphere is a right in any normative sense, or which spheres an actual society protects: a right is read here only as decisiveness over a pair.",
+   "kind": "correspondence"
+  },
+  {
+   "en": "No join by proof to rights read as lexical protection against aggregation, or to the standpoints' Pareto relation.",
+   "kind": "scope"
+  },
+  {
+   "en": "Sen's and Gibbard's later resolutions, such as rights waived or conditioned on respecting others' rights, are not stated.",
+   "kind": "scope"
+  }
+ ],
+ "counterexamples": [],
+ "standard_boundaries": [
+  "no-ethical-premise",
+  "formal-not-empirical",
+  "decidability"
+ ],
+ "validation_scope": {
+  "en": "The payload's scratch build from the worktree, after the folds (payload-scratch-build.json) audits RightsAndUnanimity, which imports only Grammar and Decidedness, and Decidedness, which now holds the acyclic-choice law: unclean empty, every axiom report empty, RightsAndUnanimity at 29 theorems and 35 declarations. The lister, on the lane's earlier build, shows pareto_and_two_spheres_no_choice calling the cycle theorem and cycle_menu, and acyclic_iff_choosable both halves. A Python enumeration checks the choice law on every relation over three and four alternatives, and Sen's premises and walls on score ballots. The premises' joint consistency is met by construction."
+ },
+ "next_delta": {
+  "en": "Bind the integrated core receipt to the checked source, and give the stock exists_undominated the proof that calls exists_undominated_of_acyclic, with the search moved into Decidedness. Then rights a voter may waive, on the same social relation."
+ },
+ "correspondence": {
+  "en": "Sen, 'The Impossibility of a Paretian Liberal' (1970): an unrestricted domain, weak Pareto and minimal liberalism (two individuals each decisive over one pair) admit no social decision function, a relation choosing from every finite menu. Here the domain need hold only the chains of two to four alternatives, nothing is asked of the social relation, the cycle is at an explicit profile, and the failure of choice follows from it. The choice law is the finite form, for a strict relation, of Sen's lemma that a relation chooses from every finite menu exactly where it is acyclic (Collective Choice and Social Welfare, 1970), with weak decidedness for one direction and none for the other. Sources from the AI's knowledge; locators unverified. Read in the account, a reading: unanimity and protected spheres, each a condition on how a pool's relation reads ballots, together leave a menu with nothing to choose."
+ },
+ "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RightsAndUnanimity.lean",
+ "aliases": [
+  "Sen's Paretian liberal",
+  "Becoming.RightsAndUnanimity.pareto_and_two_spheres_cycle",
+  "Becoming.RightsAndUnanimity.acyclic_iff_choosable"
+ ],
+ "dependencies": [
+  {
+   "id": "continuation-relative-to-a-class",
+   "relation": "formal-reuse",
+   "detail": {
+    "en": "The grammar's reach «及», its monotonicity «及之单调» and acyclicity «无环»: the cycle, the menu among whose members it runs and the choice law are stated in them."
+   }
+  },
+  {
+   "id": "recurrence-without-premise",
+   "relation": "formal-reuse",
+   "detail": {
+    "en": "exists_undominated_of_acyclic calls revisits_within, pigeonhole with membership as given, on the search's chain through the menu after as many steps as the menu has members."
+   }
+  }
+ ],
+ "related": [
+  {
+   "id": "practical-judgment-under-living-significance",
+   "detail": {
+    "en": "Its exists_undominated (an irreflexive, transitive, weakly decided relation on a nonempty listed menu has an undominated member) is a case of exists_undominated_of_acyclic, proved at its own statement by an example in this module; until the stock proof is replaced, it does not call the new law."
+   }
+  },
+  {
+   "id": "what-choices-show-of-an-order",
+   "detail": {
+    "en": "There strict choices come from a strict order exactly where the shown relation has no cycle; here a listed menu chooses on every nonempty part exactly where the relation has no cycle among its members. Neither proof calls the other."
+   }
+  },
+  {
+   "id": "protection-priority-excludes-uniform-aggregation",
+   "detail": {
+    "en": "Rights read as lexical protection against aggregation; here a right is decisiveness over a pair. Not joined by proof."
+   }
+  },
+  {
+   "id": "strategy-proof-choice-has-a-dictator",
+   "detail": {
+    "en": "Gibbard–Satterthwaite on the same reading of voters and ballots, derived from Arrow's theorem. Neither proof calls the other."
+   }
+  }
+ ],
+ "references": [
+  {
+   "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RightsAndUnanimity.lean",
+   "role": "proof",
+   "sha256": "f8558562b3c7d4406bde0e4641b29a45007697b392bc04a1abc075cc8f715046",
+   "declarations": [
+    "Becoming.RightsAndUnanimity.Chains",
+    "Becoming.RightsAndUnanimity.DecisiveOver",
+    "Becoming.RightsAndUnanimity.SphereEdge",
+    "Becoming.RightsAndUnanimity.WeakPareto",
+    "Becoming.RightsAndUnanimity.acyclic_iff_choosable",
+    "Becoming.RightsAndUnanimity.acyclic_of_choosable",
+    "Becoming.RightsAndUnanimity.acyclic_two_edges",
+    "Becoming.RightsAndUnanimity.byScore",
+    "Becoming.RightsAndUnanimity.choosable_of_acyclic",
+    "Becoming.RightsAndUnanimity.cycle_menu",
+    "Becoming.RightsAndUnanimity.disjoint",
+    "Becoming.RightsAndUnanimity.duo",
+    "Becoming.RightsAndUnanimity.no_pareto_wall",
+    "Becoming.RightsAndUnanimity.no_undominated_of_cover",
+    "Becoming.RightsAndUnanimity.one_sphere_wall",
+    "Becoming.RightsAndUnanimity.pareto_and_two_spheres_cycle",
+    "Becoming.RightsAndUnanimity.pareto_and_two_spheres_no_choice",
+    "Becoming.RightsAndUnanimity.reach_members",
+    "Becoming.RightsAndUnanimity.same_pair",
+    "Becoming.RightsAndUnanimity.scores_chains",
+    "Becoming.RightsAndUnanimity.sen_premises_met",
+    "Becoming.RightsAndUnanimity.sen_profile",
+    "Becoming.RightsAndUnanimity.shared"
+   ]
+  },
+  {
+   "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Decidedness.lean",
+   "role": "proof",
+   "sha256": "44746bc95bc5dcc39a2c1b29aab9a84a384bf98e42f96d8d11c8b0e21b305018",
+   "declarations": [
+    "Becoming.Undominated",
+    "Becoming.WeaklyDecided",
+    "Becoming.exists_undominated",
+    "Becoming.Decided.exists_mem",
+    "Becoming.Among",
+    "Becoming.acyclic_of_transitive",
+    "Becoming.among_closed",
+    "Becoming.among_sub",
+    "Becoming.WeaklyDecided.decided_not_not",
+    "Becoming.exists_undominated_of_acyclic",
+    "Becoming.reach_of_chain",
+    "Becoming.undominated_or_bettered",
+    "Becoming.undominated_or_chain"
+   ]
+  },
+  {
+   "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Grammar.lean",
+   "role": "proof",
+   "sha256": "2093db006e8951b772c73a94ef8ca565b606d25055d44794c42e6d5b4a13c7b9",
+   "declarations": [
+    "Becoming.«及»",
+    "Becoming.«无环»",
+    "Becoming.«及之单调»"
+   ]
+  },
+  {
+   "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+   "role": "proof",
+   "sha256": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
+   "declarations": [
+    "Becoming.revisits_within"
+   ]
+  }
+ ],
+ "proof_bindings": [],
+ "history": [
+  {
+   "en": "30 November 2026. Row MP's social-choice lane built the module as a leaf importing only Grammar and Decidedness, after a scout's sweep and an independent critic's amendments: the no-choice form stated with Undominated, a second wall without Pareto, the decorative strict-order and frontier conjuncts cut, and the acyclic-menu choice law the critic named. Two independent reads followed: after the first, the choice law was pushed to its iff and the no-choice form derived from the cycle by proof term; the second found only wording, fixed before the joint build of row MP's lanes, and a last check found nothing unhandled. That the stock exists_undominated is a case is checked by an unnamed example at its own statement; moving the search into Decidedness, so that the stock proof calls it, is registered for landing."
+  },
+  {
+   "en": "draft; status set to recorded-checked with the core receipt at landing"
+  }
+ ],
+ "text_versions": []
+}

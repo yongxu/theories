@@ -1,0 +1,247 @@
+{
+  "tree": "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/base/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-9bb814a37465270e",
+  "modules": 274,
+  "ran": [
+    "Becoming.CircleAggregation",
+    "BecomingCircleAggregationAxiomAudit",
+    "Becoming.ConleySplit",
+    "BecomingConleySplitAxiomAudit",
+    "Becoming.Correlation",
+    "BecomingCorrelationAxiomAudit",
+    "Becoming.Equilibria",
+    "BecomingEquilibriaAxiomAudit",
+    "Becoming.LinearGluing",
+    "BecomingLinearGluingAxiomAudit",
+    "Becoming.FieldElimination",
+    "BecomingFieldEliminationAxiomAudit",
+    "Becoming.Hysteresis",
+    "BecomingHysteresisAxiomAudit",
+    "Becoming.ScaleTypes",
+    "BecomingScaleTypesAxiomAudit",
+    "Becoming.LevelComparability",
+    "BecomingLevelComparabilityAxiomAudit",
+    "Becoming.LinearGluingCases",
+    "BecomingLinearGluingCasesAxiomAudit",
+    "Becoming.LobDerivability",
+    "BecomingLobDerivabilityAxiomAudit",
+    "Becoming.LobFrame",
+    "BecomingLobFrameAxiomAudit",
+    "Becoming.ModalAgents",
+    "BecomingModalAgentsAxiomAudit",
+    "Becoming.NoFreeSearch",
+    "BecomingNoFreeSearchAxiomAudit",
+    "Becoming.OpenGames",
+    "BecomingOpenGamesAxiomAudit",
+    "Becoming.OpenGamesOneShot",
+    "BecomingOpenGamesOneShotAxiomAudit",
+    "Becoming.PerfectInTurn",
+    "BecomingPerfectInTurnAxiomAudit",
+    "Becoming.PooledShares",
+    "BecomingPooledSharesAxiomAudit",
+    "Becoming.PooledSelection",
+    "BecomingPooledSelectionAxiomAudit",
+    "Becoming.RequisiteVariety",
+    "BecomingRequisiteVarietyAxiomAudit",
+    "Becoming.RightsAndUnanimity",
+    "BecomingRightsAndUnanimityAxiomAudit",
+    "Becoming.RobustReading",
+    "BecomingRobustReadingAxiomAudit",
+    "Becoming.ShareMixing",
+    "BecomingShareMixingAxiomAudit",
+    "Becoming.ShortDescriptions",
+    "BecomingShortDescriptionsAxiomAudit",
+    "Becoming.StrategyProof",
+    "BecomingStrategyProofAxiomAudit",
+    "Becoming.WebEnsembles",
+    "BecomingWebEnsemblesAxiomAudit"
+  ],
+  "reused": 248,
+  "unclean": [],
+  "audits": {
+    "Becoming.CircleAggregation": {
+      "theorems": 109,
+      "declarations": 146,
+      "with_axioms": {}
+    },
+    "Becoming.ConleySplit": {
+      "theorems": 74,
+      "declarations": 98,
+      "with_axioms": {}
+    },
+    "Becoming.Correlation": {
+      "theorems": 44,
+      "declarations": 53,
+      "with_axioms": {}
+    },
+    "Becoming.Equilibria": {
+      "theorems": 91,
+      "declarations": 130,
+      "with_axioms": {}
+    },
+    "Becoming.FieldElimination": {
+      "theorems": 15,
+      "declarations": 28,
+      "with_axioms": {}
+    },
+    "Becoming.Hysteresis": {
+      "theorems": 73,
+      "declarations": 92,
+      "with_axioms": {}
+    },
+    "Becoming.LevelComparability": {
+      "theorems": 95,
+      "declarations": 132,
+      "with_axioms": {}
+    },
+    "Becoming.LinearGluing": {
+      "theorems": 29,
+      "declarations": 45,
+      "with_axioms": {}
+    },
+    "Becoming.LinearGluingCases": {
+      "theorems": 59,
+      "declarations": 107,
+      "with_axioms": {}
+    },
+    "Becoming.LobDerivability": {
+      "theorems": 12,
+      "declarations": 16,
+      "with_axioms": {}
+    },
+    "Becoming.LobFrame": {
+      "theorems": 36,
+      "declarations": 45,
+      "with_axioms": {}
+    },
+    "Becoming.ModalAgents": {
+      "theorems": 12,
+      "declarations": 16,
+      "with_axioms": {}
+    },
+    "Becoming.NoFreeSearch": {
+      "theorems": 43,
+      "declarations": 58,
+      "with_axioms": {}
+    },
+    "Becoming.OpenGames": {
+      "theorems": 27,
+      "declarations": 64,
+      "with_axioms": {}
+    },
+    "Becoming.OpenGamesOneShot": {
+      "theorems": 7,
+      "declarations": 7,
+      "with_axioms": {}
+    },
+    "Becoming.PerfectInTurn": {
+      "theorems": 28,
+      "declarations": 29,
+      "with_axioms": {}
+    },
+    "Becoming.PooledSelection": {
+      "theorems": 25,
+      "declarations": 32,
+      "with_axioms": {}
+    },
+    "Becoming.PooledShares": {
+      "theorems": 51,
+      "declarations": 61,
+      "with_axioms": {}
+    },
+    "Becoming.RequisiteVariety": {
+      "theorems": 37,
+      "declarations": 48,
+      "with_axioms": {}
+    },
+    "Becoming.RightsAndUnanimity": {
+      "theorems": 37,
+      "declarations": 44,
+      "with_axioms": {}
+    },
+    "Becoming.RobustReading": {
+      "theorems": 11,
+      "declarations": 15,
+      "with_axioms": {}
+    },
+    "Becoming.ScaleTypes": {
+      "theorems": 63,
+      "declarations": 89,
+      "with_axioms": {}
+    },
+    "Becoming.ShareMixing": {
+      "theorems": 94,
+      "declarations": 99,
+      "with_axioms": {}
+    },
+    "Becoming.ShortDescriptions": {
+      "theorems": 64,
+      "declarations": 78,
+      "with_axioms": {}
+    },
+    "Becoming.StrategyProof": {
+      "theorems": 85,
+      "declarations": 136,
+      "with_axioms": {}
+    },
+    "Becoming.WebEnsembles": {
+      "theorems": 42,
+      "declarations": 52,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.CircleAggregation": 1.03,
+    "BecomingCircleAggregationAxiomAudit": 0.213,
+    "Becoming.ConleySplit": 0.738,
+    "BecomingConleySplitAxiomAudit": 0.362,
+    "Becoming.Correlation": 0.746,
+    "BecomingCorrelationAxiomAudit": 0.325,
+    "Becoming.Equilibria": 0.943,
+    "BecomingEquilibriaAxiomAudit": 0.411,
+    "Becoming.LinearGluing": 0.838,
+    "BecomingLinearGluingAxiomAudit": 0.346,
+    "Becoming.FieldElimination": 0.571,
+    "BecomingFieldEliminationAxiomAudit": 0.312,
+    "Becoming.Hysteresis": 0.643,
+    "BecomingHysteresisAxiomAudit": 0.334,
+    "Becoming.ScaleTypes": 0.751,
+    "BecomingScaleTypesAxiomAudit": 0.347,
+    "Becoming.LevelComparability": 0.751,
+    "BecomingLevelComparabilityAxiomAudit": 0.352,
+    "Becoming.LinearGluingCases": 0.792,
+    "BecomingLinearGluingCasesAxiomAudit": 0.331,
+    "Becoming.LobDerivability": 0.384,
+    "BecomingLobDerivabilityAxiomAudit": 0.319,
+    "Becoming.LobFrame": 0.683,
+    "BecomingLobFrameAxiomAudit": 0.349,
+    "Becoming.ModalAgents": 0.369,
+    "BecomingModalAgentsAxiomAudit": 0.36,
+    "Becoming.NoFreeSearch": 0.766,
+    "BecomingNoFreeSearchAxiomAudit": 0.392,
+    "Becoming.OpenGames": 1.837,
+    "BecomingOpenGamesAxiomAudit": 0.371,
+    "Becoming.OpenGamesOneShot": 1.149,
+    "BecomingOpenGamesOneShotAxiomAudit": 0.365,
+    "Becoming.PerfectInTurn": 0.503,
+    "BecomingPerfectInTurnAxiomAudit": 0.324,
+    "Becoming.PooledShares": 0.788,
+    "BecomingPooledSharesAxiomAudit": 0.32,
+    "Becoming.PooledSelection": 0.477,
+    "BecomingPooledSelectionAxiomAudit": 0.331,
+    "Becoming.RequisiteVariety": 0.54,
+    "BecomingRequisiteVarietyAxiomAudit": 0.362,
+    "Becoming.RightsAndUnanimity": 0.57,
+    "BecomingRightsAndUnanimityAxiomAudit": 0.362,
+    "Becoming.RobustReading": 0.377,
+    "BecomingRobustReadingAxiomAudit": 0.413,
+    "Becoming.ShareMixing": 0.969,
+    "BecomingShareMixingAxiomAudit": 0.359,
+    "Becoming.ShortDescriptions": 0.789,
+    "BecomingShortDescriptionsAxiomAudit": 0.344,
+    "Becoming.StrategyProof": 0.72,
+    "BecomingStrategyProofAxiomAudit": 0.39,
+    "Becoming.WebEnsembles": 0.569,
+    "BecomingWebEnsemblesAxiomAudit": 0.385
+  }
+}
