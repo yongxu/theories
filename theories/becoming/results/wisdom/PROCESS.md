@@ -51,8 +51,9 @@ The sayings themselves are the sources, quoted as written. Honesty is the floor 
 
 Where the first passes stand:
 - **Row WT** qualifies on 1–4 and 9 (88.6%, an upper bound, since its relations were visible to the reader), and on 10 through the page Ren read.
-- **Row DT's pass as drawn** did not qualify on 9. Its corrected pass waits for a new sample.
-- **Row WD's pass** qualifies on 1–4, and not on 9: agree or near 42.3% of judged, agree 30.8%, cannot judge 3.7% (27 links, read blind). Its owner decides what to change.
+- **Row DT's pass as drawn** did not qualify on 9.
+- **Row WD's pass** qualifies on 1–4, and not on 9: agree or near 42.3% of judged, agree 30.8%, cannot judge 3.7% (27 links, read blind).
+- **Rows DT and WD have since re-read their passes under the definitions below** (`c8e924912`, `9b715e1a7`). Their fresh samples are being read under a second rule, frozen before reading (row WS's PLAN.md, round 2), by a reader new to the links and to round 1. Until those verdicts land, neither re-read pass qualifies on 9.
 
 The two blind reads failed on one line. Of the links their writers marked `scope`, the second reader read 10 of row DT's 19 and 13 of row WD's 19 as `divergence`: a saying that meets part of the law and asks for more (a duty, a practice, a ground) than the law carries. A second line split as often without failing anyone, since the rule counts it as near. Of the links their writers marked `contrary-reading`, the reader read 31 as `divergence`: 27 of row WT's (22 of them on the page Ren read), 3 of row DT's and 1 of row WD's. Each is a saying that adds a command or a god to the matter without denying the law. The registry named the relations and defined none, so each reader drew both lines for itself.
 
