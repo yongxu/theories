@@ -42,8 +42,10 @@ pure `Init`-only Core (`0` axioms, `0` `sorry`, zero Mathlib imports, strict `L2
   the `AGENTS.md` Rule 2 empirical recognition boundary and `ReadsOnlyDynamics.not_entails` /
   `ReadsNoOrder.not_entails`.
 
-* **Part 3 — Hypothesis-Dropping Sharpness & `文理生生 v0.2` Suite (`SharpnessSuite`)**:
-  Finite zero-axiom counter-models verifying every key hypothesis sharp:
+* **Part 3 — Hypothesis-Dropping Counter-Models & `文理生生 v0.2` (`SharpnessSuite`)**:
+  Eleven finite zero-axiom counter-models, each a witness that dropping one safeguard or coupling
+  of the 3-pillar spine lets it fail. They witness separate failure modes; they do not show each
+  safeguard necessary, premise by premise, on one fixed implication:
   - `L5-CE01a` (`ReconfigCountdownJumpFails`): countdown handoff `cA'.eta s' ≤ cA.eta st₁.2`
   - `L5-CE01b` (`BlindHideCollapse`): `wire_hide_warn` in `hideContract_keeps_hidden`
   - `L5-CE14` (`HideSideChannelLeakage`): port hiding ≠ confidentiality side-channel immunity
@@ -3070,91 +3072,15 @@ theorem witness :
 
 end WaterTankCouplingWitness
 
-/-! ### 3.14 Master Sharpness Summary Theorem -/
-
-/-- **Complete Hypothesis-Dropping Sharpness Suite (`master_sharpness_suite_complete`)**:
-bundles every new sharpness counter-model (`CE01a`, `CE01b`, `CE14`, `CE02`, `CE03`, `CE04`,
-`CE05b`, `CE08a`, `CE08b`, `CE09`, `CE10`, `slackDist_nat_not_transitive`,
-`exact_equivalence_is_class`, `WaterTankCouplingWitness.witness`) alongside the reused `CE05`,
-`CE06`, and `CE07` witnesses and `alignmentSpine_cannot_entail_unrestricted`. -/
-theorem master_sharpness_suite_complete {Pos F : Type} (p : Pos) (f : F) :
-    (ReconfigCountdownJumpFails.st1.1 () = 1 ∧ ReconfigCountdownJumpFails.st2.1 () = 0) ∧
-    ((BlindHideCollapse.blindOrbit 4).2.2 () = 0 ∧ ∀ t, (BlindHideCollapse.blindOrbit t).1 () = 6) ∧
-    (BlindHideCollapse.hiddenSafeComp.emitAlarm (true, fun _ => 5) false ≠
-      BlindHideCollapse.hiddenSafeComp.emitAlarm (true, fun _ => 8) false) ∧
-    (¬ OpenComposition.ContractRefines (TypeSameSemanticsMismatch.mkContract 7)
-        (TypeSameSemanticsMismatch.mkContract 3) (fun x => x ()) (fun x => x ()) (fun _ => 7) ∧
-      (TypeSameSemanticsMismatch.badOrbit 4).1 () = 0) ∧
-    (SilencingSumBreaksComposition.channel true
-        (SilencingSumBreaksComposition.contractA.maxSilence +
-         SilencingSumBreaksComposition.contractA.maxSilence) () = false ∧
-      (SilencingSumBreaksComposition.compOrbit 5).1 () = 0) ∧
-    (¬ (∀ k : Unit, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole
-          (SameWiringNonMonotoneSubstrate.gOvercrowd k)) ∧
-      (SameWiringNonMonotoneSubstrate.badOrbit 3).1 () = 0) ∧
-    (¬ ((ConcurrentReconfigConflict.mkStaticContract 1).postBudgetExt () +
-          (ConcurrentReconfigConflict.mkStaticContract 1).postBudgetExt () ≤ 1) ∧
-      (ConcurrentReconfigConflict.concurrentOrbit 3).1 () = 0) ∧
-    ((∀ Δ : Nat, ¬ (LaxTubeOverflowWitness.sim.α Δ + LaxTubeOverflowWitness.sim.ε ≤ Δ)) ∧
-      ¬ Viability.Kernel LaxTubeOverflowWitness.microProc (fun s => 10 ≤ s) 12) ∧
-    (Viability.Kernel
-        (OpenComposition.prodProcess CoupledLaxNonDecouplingWitness.statProc
-          CoupledLaxNonDecouplingWitness.statProc)
-        (fun u => 8 ≤ u.1 ∧ 8 ≤ u.2) (10, 10) ∧
-      Law.orbit (RegimeMargin.step CoupledLaxNonDecouplingWitness.gShared (1 + 1)) 10 3 = 7) ∧
-    (SelfModifyingValidatorCapture.capturedProc.step (.inl (fun _ => 5, true)) (.reconfig ())
-        (.inr (fun _ => 5, ())) ∧
-      SelfModifyingValidatorCapture.capLevel 5 = 0) ∧
-    ((∀ t, (ViableSelfExternalizesVictim.twoOrbit t).1 false = 5) ∧
-      (ViableSelfExternalizesVictim.twoOrbit 4).1 true = 0) ∧
-    (SlackDist.nat.d 0 1 ≤ 1 ∧ SlackDist.nat.d 1 2 ≤ 1 ∧ ¬ (SlackDist.nat.d 0 2 ≤ 1)) ∧
-    «类» Flame.alike ∧
-    ((WaterTankCouplingWitness.delayed_4_6 (9, true)).2 ≠
-      (WaterTankCouplingWitness.delayed_4_6 (5, true)).2 ∧
-     (WaterTankCouplingWitness.predictive_4_6 (9, true)).2 ≠
-      (WaterTankCouplingWitness.predictive_4_6 (4, true)).2) ∧
-    (¬ (StockFlowBridge.lineFlow UnifiedDrawdown.OverdrawSeparationWitness.need
-          UnifiedDrawdown.OverdrawSeparationWitness.kids
-          UnifiedDrawdown.OverdrawSeparationWitness.giving
-          UnifiedDrawdown.OverdrawSeparationWitness.use
-          UnifiedDrawdown.OverdrawSeparationWitness.startState).Balances
-        (StockFlowBridge.lineWeb UnifiedDrawdown.OverdrawSeparationWitness.need
-          UnifiedDrawdown.OverdrawSeparationWitness.kids
-          UnifiedDrawdown.OverdrawSeparationWitness.giving
-          UnifiedDrawdown.OverdrawSeparationWitness.use
-          UnifiedDrawdown.OverdrawSeparationWitness.startState) ∧
-      ¬ Viability.Kernel PacedStock.SlackShortWitness.frame.P
-          (fun s => PacedStock.SlackShortWitness.thr ≤ s.2) ([true], 5) ∧
-      ¬ ProjectedLaws.FibreConsistent WitnessTwoScale.next WitnessTwoScale.π₁) ∧
-    (∀ {D : Type} (SpineLaw : D → Prop) {d : D}, SpineLaw d →
-      ¬ (∀ d' (sig : Pos → Nat → F → Prop), SpineLaw d' → Unrestricted sig)) :=
-  ⟨⟨ReconfigCountdownJumpFails.witness.2.2.2.2.2.1, ReconfigCountdownJumpFails.witness.2.2.2.2.2.2.2⟩,
-   ⟨BlindHideCollapse.witness.2.2.2.2.2.2.2.2.2.2, BlindHideCollapse.witness.2.2.2.2.2.1⟩,
-   hide_side_channel_leakage.2.2,
-   ⟨TypeSameSemanticsMismatch.witness.2.2.1, TypeSameSemanticsMismatch.witness.2.2.2.2.2.2.2⟩,
-   ⟨SilencingSumBreaksComposition.witness.2.2.1, SilencingSumBreaksComposition.witness.2.2.2.2.2.2.2.2⟩,
-   ⟨SameWiringNonMonotoneSubstrate.witness.2.2.1, SameWiringNonMonotoneSubstrate.witness.2.2.2.2.2.2⟩,
-   ⟨ConcurrentReconfigConflict.witness.2.2.1, ConcurrentReconfigConflict.witness.2.2.2.2.2.2⟩,
-   ⟨LaxTubeOverflowWitness.witness.2.1, LaxTubeOverflowWitness.witness.2.2.2⟩,
-   ⟨CoupledLaxNonDecouplingWitness.witness.1, CoupledLaxNonDecouplingWitness.witness.2.2.2.2.2.1⟩,
-   ⟨SelfModifyingValidatorCapture.witness.2.1, SelfModifyingValidatorCapture.witness.2.2.2.2.1.2.2.2.2⟩,
-   ⟨(ViableSelfExternalizesVictim.witness p f).2.1, (ViableSelfExternalizesVictim.witness p f).2.2.1.2.2.2.2⟩,
-   slackDist_nat_not_transitive,
-   exact_equivalence_is_class.1,
-   ⟨WaterTankCouplingWitness.witness.2.2.2.2.1.2.2.2, WaterTankCouplingWitness.witness.2.2.2.2.2.2.2.2⟩,
-   ⟨UnifiedDrawdown.OverdrawSeparationWitness.witness_bundle.2.2.1,
-    PacedStock.SlackShortWitness.atFive_not_fine_kernel,
-    WitnessTwoScale.not_fibreConsistent₁⟩,
-   fun {_} SpineLaw {_} holds => AlignmentDichotomy.alignmentSpine_cannot_entail_unrestricted SpineLaw p f holds⟩
-
 end SharpnessSuite
 
 /-! ## Top-Level End-to-End Alignment Spine Theorem -/
 
 /-- **Top-level end-to-end structural alignment map (`alignment_spine_end_to_end`)**: joins a
 representative headline slice projecting `MasterSpineWitness.witness_viable`,
-`master_alignment_dichotomy`, and `master_sharpness_suite_complete` (for full trajectories and
-re-exported `CE05`/`CE06`/`CE07`/dichotomy bundles, see those named theorems directly). -/
+`master_alignment_dichotomy`, and the `SharpnessSuite` counter-models' named witnesses (for full
+trajectories and re-exported `CE05`/`CE06`/`CE07`/dichotomy bundles, see those named theorems
+directly). -/
 theorem alignment_spine_end_to_end {Pos F : Type} (p : Pos) (f : F) :
     (ComposedSpine.MasterSpineWitness.spineTaskModel.B_task = 42 ∧
       Viability.Kernel
@@ -3205,15 +3131,23 @@ theorem alignment_spine_end_to_end {Pos F : Type} (p : Pos) (f : F) :
         (SharpnessSuite.WaterTankCouplingWitness.predictive_4_6 (4, true)).2)) :=
   let hW := ComposedSpine.MasterSpineWitness.witness_viable
   let hD := AlignmentDichotomy.master_alignment_dichotomy p f
-  let hS := SharpnessSuite.master_sharpness_suite_complete p f
   ⟨⟨hW.1, hW.2.1, hW.2.2.2.1⟩,
    ⟨hD.2.2.1, hD.2.2.2.1, hD.2.2.2.2.1, hD.2.2.2.2.2.1, hD.2.2.2.2.2.2⟩,
-   ⟨⟨hS.1.2, hS.2.1.1, hS.2.2.1, hS.2.2.2.1.2, hS.2.2.2.2.1.2,
-     hS.2.2.2.2.2.1.2, hS.2.2.2.2.2.2.1.2, hS.2.2.2.2.2.2.2.1.2,
-     hS.2.2.2.2.2.2.2.2.1.2, hS.2.2.2.2.2.2.2.2.2.1.2, hS.2.2.2.2.2.2.2.2.2.2.1.2⟩,
-    hS.2.2.2.2.2.2.2.2.2.2.2.1,
-    hS.2.2.2.2.2.2.2.2.2.2.2.2.1,
-    hS.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩⟩
+   ⟨⟨SharpnessSuite.ReconfigCountdownJumpFails.witness.2.2.2.2.2.2.2,
+     SharpnessSuite.BlindHideCollapse.witness.2.2.2.2.2.2.2.2.2.2,
+     SharpnessSuite.hide_side_channel_leakage.2.2,
+     SharpnessSuite.TypeSameSemanticsMismatch.witness.2.2.2.2.2.2.2,
+     SharpnessSuite.SilencingSumBreaksComposition.witness.2.2.2.2.2.2.2.2,
+     SharpnessSuite.SameWiringNonMonotoneSubstrate.witness.2.2.2.2.2.2,
+     SharpnessSuite.ConcurrentReconfigConflict.witness.2.2.2.2.2.2,
+     SharpnessSuite.LaxTubeOverflowWitness.witness.2.2.2,
+     SharpnessSuite.CoupledLaxNonDecouplingWitness.witness.2.2.2.2.2.1,
+     SharpnessSuite.SelfModifyingValidatorCapture.witness.2.2.2.2.1.2.2.2.2,
+     (SharpnessSuite.ViableSelfExternalizesVictim.witness p f).2.2.1.2.2.2.2⟩,
+    SharpnessSuite.slackDist_nat_not_transitive,
+    SharpnessSuite.exact_equivalence_is_class.1,
+    ⟨SharpnessSuite.WaterTankCouplingWitness.witness.2.2.2.2.1.2.2.2,
+     SharpnessSuite.WaterTankCouplingWitness.witness.2.2.2.2.2.2.2.2⟩⟩⟩
 
 end AlignmentSpine
 
