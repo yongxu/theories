@@ -1,0 +1,8 @@
+# Independent read under version 7
+
+The checker receives the saying, its edition or citation, any passage recovered in the study, and whole candidate result records in alphabetical order. The packet carries an opaque item ID. In a multi-record packet, judge the closest law and name it. Read the current registry's meanings and tests. Respect where a cited or withheld text limits what can be concluded. Restate which clause the comparison depends on. Distinguish what the law assumes from what it proves. Where the saying permits different readings, give each. Preserve the wording that makes each reading possible. Work only from the blind inputs, the law catalogue, and the stored source or Lean declaration if needed. Never read the pass, prior notes, other checkers' outputs, or the first readers' work.
+
+Return one JSON line per item with id, relation, wisdom (record id or null), clause, reason, and the number of the decisive step in the registry. Describe a witness when the conclusion depends on one. Record any source limit or open readings with the reason.
+
+Before the checkers read, the inclusion rule is fixed as every proposed change of relation, bound record or cases, and every first reading marked unsure. Sort by saying ID and line, then alternate between two readers. A matching relation about a different clause or law still requires adjudication. Where both readings are open on the sentence and its source, retain both and use the registry's rule for open readings. A demonstrable source or theorem error is corrected on its evidence. Store the checker's actual verdict beside the resulting decision. The check population is selected by uncertainty and change.
+
