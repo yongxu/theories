@@ -1,0 +1,530 @@
+{
+ "record": "mean-and-typical-growth-on-a-course",
+ "owner": "WD",
+ "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md)",
+ "checked_by": "a second Opus session for row WD, 1 December 2026, entry by entry against the Lean (SECOND-READ-1.md, SECOND-READ-2.md); its fixes applied by row WD's session",
+ "entries": [
+  {
+   "id": "larger-block-leads-most-courses",
+   "kind": "region",
+   "where": {
+    "en": "Two environments, up and down, drawn afresh at each step with natural weights p and q; every course of n steps is present and weighs the product of its step weights. Two types start equally and face the same course: A multiplies by natural factors u (up) and d (down), B by v and z. B's geometric block is strictly larger: G(u,d) = u^p·d^q < G(v,z) = v^p·z^q. Factors and weights may be zero; p+q > 0 follows from the gap.",
+    "zh": "两种环境（升、降），每步以自然数权重 p 与 q 重新抽取；n 步的每一进程皆在场，其权重为各步权重之积。两类型起点相同、面对同一进程：A 乘以自然数因子 u（升）与 d（降），B 乘以 v 与 z。B 之几何块严格更大：G(u,d) = u^p·d^q < G(v,z) = v^p·z^q。因子与权重可为零；p+q > 0 由此差推出。"
+   },
+   "proves": {
+    "en": "Some constant C makes n times the weight of the courses on which B ends behind or tied with A at most C·(p+q)^n at every horizon n; and for every natural r, past some horizon, r times that weight stays below (p+q)^n. So B ends strictly ahead on a share of courses tending to one, whatever the means. The theorems do not say B is ahead on every course, or on every course that carries weight.",
+    "zh": "存在常数 C，使在每一时限 n，B 终于落后或与 A 持平之进程的权重乘以 n 至多为 C·(p+q)^n；且对每一自然数 r，过某一时限后，r 乘以该权重保持低于 (p+q)^n。故无论均值如何，B 在趋于一的份额的进程上终于严格领先。定理并未说 B 在每一进程上、或在每一有权重的进程上都领先。"
+   },
+   "extent": "share-to-one",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RuinAndTime.typical_order",
+    "Becoming.RuinAndTime.bet_hedging",
+    "Becoming.RuinAndTime.G",
+    "Becoming.RuinAndTime.mass"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RuinAndTime.bet_hedging_witness"
+   }
+  },
+  {
+   "id": "mean-against-block",
+   "kind": "region",
+   "where": {
+    "en": "The conditions of larger-block-leads-most-courses (strict block gap G(u,d) < G(v,z)), and A has the higher one-step mean: p·v + q·z < p·u + q·d.",
+    "zh": "larger-block-leads-most-courses 之条件（严格几何块差 G(u,d) < G(v,z)），且 A 之单步均值更高：p·v + q·z < p·u + q·d。"
+   },
+   "proves": {
+    "en": "At every positive horizon A's weighted endpoint sum, (p·u+q·d)^n, is strictly greater than B's, while B still ends strictly ahead on a share of courses tending to one.",
+    "zh": "在每一正时限，A 之加权终点和 (p·u+q·d)^n 严格大于 B 之加权终点和；而 B 仍在趋于一的份额的进程上终于严格领先。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RuinAndTime.bet_hedging",
+    "Becoming.RuinAndTime.mean"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RuinAndTime.bet_hedging_witness"
+   }
+  },
+  {
+   "id": "smaller-block-leads-some-courses",
+   "kind": "region",
+   "where": {
+    "en": "One stated case: p = 2, q = 1; A has factors 9 and 1, B (holding still at 5) has factors 5 and 5; equivalently an even-money stake of 4 out of 5 against holding. Blocks 81 < 125.",
+    "zh": "一个陈述的例子：p = 2，q = 1；A 之因子为 9 与 1，B（静持于 5）之因子为 5 与 5；亦即五中押四的等额押注对静持。几何块 81 < 125。"
+   },
+   "proves": {
+    "en": "The courses on which A ends strictly above B weigh 8 of 27 at three steps and 48 of 81 at four: that share rises between these horizons, and it is positive. Argued, not stated in Lean: on the all-up course, of weight 2^n, A ends above B at every horizon (9^n > 5^n), so the larger block's lead is not on every course that carries weight.",
+    "zh": "A 终于严格高于 B 之进程，三步时权重为 27 中之 8，四步时为 81 中之 48：此份额在这两个时限之间上升，且为正。论证而得、Lean 未陈述：在权重为 2^n 的全升进程上，A 在每一时限都终于高于 B（9^n > 5^n），故较大几何块之领先并不在每一有权重的进程上。"
+   },
+   "extent": "positive-share",
+   "basis": "example",
+   "declarations": [
+    "Becoming.RuinAndTime.above_start_rises"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RuinAndTime.above_start_rises"
+   }
+  },
+  {
+   "id": "identical-factors-tie",
+   "kind": "region",
+   "where": {
+    "en": "A type whose up and down factors are both the holding factor c, at any weights p, q and any horizon n.",
+    "zh": "一个升、降因子皆等于静持因子 c 的类型，在任意权重 p、q 与任意时限 n。"
+   },
+   "proves": {
+    "en": "Every course ends exactly at its starting wealth (holding_weight), so the courses reaching the start carry the whole weight (p+q)^n. Stated in Lean at p = 2, q = 1, three steps: for two identical types (factors 5 and 5), the courses on which one ends at or below the other carry the whole weight 27. Argued, not stated in Lean: identical types tie on every course, so neither ends strictly ahead on any weight.",
+    "zh": "每一进程都恰终于其起始财富（holding_weight），故达到起点之进程带有全部权重 (p+q)^n。Lean 在 p = 2、q = 1、三步处陈述：对两个相同类型（因子 5 与 5），一方终于不高于另一方之进程带有全部权重 27。论证而得、Lean 未陈述：相同类型在每一进程上持平，故谁都不在任何权重上严格领先。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RuinAndTime.fraction_without_gap",
+    "Becoming.RuinAndTime.holding_weight",
+    "Becoming.RuinAndTime.boundaries"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RuinAndTime.boundaries"
+   }
+  },
+  {
+   "id": "below-holding-sinks",
+   "kind": "region",
+   "where": {
+    "en": "The two-environment course model (weights p and q, every course present, product weights). A holding multiplies by natural factors u and d against holding still at factor c, starting at c^n, and its block is strictly below holding still's: u^p·d^q < c^(p+q).",
+    "zh": "两环境进程模型（权重 p 与 q，每一进程皆在场，权重相乘）。某持有乘以自然数因子 u 与 d，对照以因子 c 静持，起点为 c^n；其几何块严格低于静持之几何块：u^p·d^q < c^(p+q)。"
+   },
+   "proves": {
+    "en": "For all naturals r and f, past some horizon, r times the weight of the courses on which wealth ends at or above 1/f of its start stays below (p+q)^n: for each positive natural f, wealth ends below 1/f of its start on a share of courses tending to one. Its weighted endpoint sum is still (p·u+q·d)^n, which can exceed holding's. This is at late finite horizons, in counts; it does not state almost-sure ruin on infinite courses.",
+    "zh": "对一切自然数 r 与 f，过某一时限后，r 乘以财富终于其起点 1/f 或以上之进程的权重保持低于 (p+q)^n：对每一正自然数 f，财富在趋于一的份额的进程上终于其起点的 1/f 以下。其加权终点和仍为 (p·u+q·d)^n，可大于静持之加权终点和。此为在足够晚的有限时限、以计数而言；并未陈述无限进程上的几乎必然破产。"
+   },
+   "extent": "share-to-one",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RuinAndTime.below_every_fraction",
+    "Becoming.RuinAndTime.mean",
+    "Becoming.RuinAndTime.G",
+    "Becoming.RuinAndTime.mass"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "p = q = 1, u = 15, d = 6, c = 10: G(15,6) = 15·6 = 90 < G(10,10) = 100, so below_every_fraction applies. By mean the weighted endpoint sum is (15+6)^n = 21^n against holding's 20^n. An unnamed example in RuinAndTime.lean computes the courses reaching at least half the start (f = 2): 11 of 16 at four steps and 42 of 64 at six. Argued, not stated in Lean as a named declaration."
+   }
+  },
+  {
+   "id": "all-in-lives-only-on-all-wins",
+   "kind": "region",
+   "where": {
+    "en": "An even-money stake of everything (factor 2 on a win, 0 on a loss), at any weights p (win) and q (loss) and any horizon n, every course present with product weights.",
+    "zh": "等额押注全部（赢时因子 2，输时因子 0），在任意权重 p（赢）与 q（输）及任意时限 n，每一进程皆在场，权重相乘。"
+   },
+   "proves": {
+    "en": "The courses on which wealth stays positive weigh exactly p^n out of (p+q)^n. A single loss multiplies wealth by 0 (stated for one step); argued from the factor 0, every course with a loss ends at zero. Where q = 0 the surviving courses carry the whole weight (stated at p = 2, three steps).",
+    "zh": "财富保持为正之进程，其权重恰为 (p+q)^n 中之 p^n。一次输即令财富乘以 0（对一步已陈述）；由因子 0 论证而得：每一含输之进程都终于零。若 q = 0，存活进程带有全部权重（在 p = 2、三步处已陈述）。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RuinAndTime.allIn",
+    "Becoming.RuinAndTime.boundaries"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RuinAndTime.boundaries"
+   }
+  },
+  {
+   "id": "edge-all-in-max-mean",
+   "kind": "region",
+   "where": {
+    "en": "An even-money fixed stake a out of c with a ≤ c (factors c+a and c−a), and the win weight strictly above the loss weight: q < p.",
+    "zh": "等额固定押注：c 中押 a，a ≤ c（因子 c+a 与 c−a），且赢之权重严格大于输之权重：q < p。"
+   },
+   "proves": {
+    "en": "The one-step mean numerator p(c+a) + q(c−a) is at most 2pc, with equality exactly at a = c; at every positive horizon n the weighted endpoint sum is at most (2pc)^n, with equality exactly at a = c. Staking everything alone maximizes the mean.",
+    "zh": "单步均值分子 p(c+a) + q(c−a) 至多为 2pc，恰在 a = c 时取等；在每一正时限 n，加权终点和至多为 (2pc)^n，恰在 a = c 时取等。唯有押上全部使均值最大。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RuinAndTime.mean_max",
+    "Becoming.RuinAndTime.mean_max_n",
+    "Becoming.RuinAndTime.mean"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "p = 2, q = 1, c = 1. q = 1 < p = 2 and a ≤ c for a ∈ {0, 1}. At a = 1: 2·2 + 1·0 = 4 = 2pc. At a = 0: 2·1 + 1·1 = 3 < 4. Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "fair-weights-mean-tie",
+   "kind": "region",
+   "where": {
+    "en": "One stated case: equal weights p = q = 1; staking nothing (factors 1 and 1) against staking everything (factors 2 and 0).",
+    "zh": "一个陈述的例子：权重相等 p = q = 1；不押（因子 1 与 1）对押上全部（因子 2 与 0）。"
+   },
+   "proves": {
+    "en": "The two have equal weighted endpoint sums at every horizon.",
+    "zh": "二者在每一时限都有相等的加权终点和。"
+   },
+   "extent": "every",
+   "basis": "example",
+   "declarations": [
+    "Becoming.RuinAndTime.mean_max_tie"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RuinAndTime.mean_max_tie"
+   }
+  },
+  {
+   "id": "reserve-stays-positive",
+   "kind": "region",
+   "where": {
+    "en": "An even-money fixed stake a out of c that keeps a reserve: a < c (factors c+a and c−a).",
+    "zh": "保留余额的等额固定押注：c 中押 a，a < c（因子 c+a 与 c−a）。"
+   },
+   "proves": {
+    "en": "The wealth numerator is positive on every finite course, whatever its weight.",
+    "zh": "在每一有限进程上（无论其权重），财富分子皆为正。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RuinAndTime.survives"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RuinAndTime.no_uniform_floor"
+   }
+  },
+  {
+   "id": "reserve-no-floor",
+   "kind": "region",
+   "where": {
+    "en": "One stated case: a stake of 1 out of 3 (factors 4 and 2) on the course of losses only.",
+    "zh": "一个陈述的例子：三中押一（因子 4 与 2），在全输之进程上。"
+   },
+   "proves": {
+    "en": "For every natural r there is a horizon n at which the wealth on the all-loss course, 2^n out of 3^n, is below 1/r of the start: positive wealth on every finite course leaves no positive floor.",
+    "zh": "对每一自然数 r，存在时限 n，使全输进程上的财富 3^n 中之 2^n 低于起点的 1/r：在每一有限进程上财富为正，并不留下任何正的下限。"
+   },
+   "extent": "some",
+   "basis": "example",
+   "declarations": [
+    "Becoming.RuinAndTime.no_uniform_floor",
+    "Becoming.RuinAndTime.survives"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RuinAndTime.no_uniform_floor"
+   }
+  },
+  {
+   "id": "kelly-stake-attains",
+   "kind": "region",
+   "where": {
+    "en": "An even-money stake a out of c with a ≤ c, win weight at least loss weight (q ≤ p), S = p+q, and (p+q)·a = c·(p−q).",
+    "zh": "等额押注：c 中押 a，a ≤ c，赢之权重不小于输之权重（q ≤ p），S = p+q，且 (p+q)·a = c·(p−q)。"
+   },
+   "proves": {
+    "en": "The scaled geometric block S^S·G(c+a, c−a) equals c^S·G(2p, 2q), the largest any stake a ≤ c attains. On the grid c = S the stake p−q is this stake: its wealth numerator equals the course weight with factors 2p and 2q on every course.",
+    "zh": "缩放几何块 S^S·G(c+a, c−a) 等于 c^S·G(2p, 2q)，即任何押注 a ≤ c 所能达到的最大值。在网格 c = S 上，押注 p−q 即此押注：其财富分子在每一进程上都等于因子为 2p 与 2q 的进程权重。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RuinAndTime.kelly",
+    "Becoming.RuinAndTime.kelly_wealth",
+    "Becoming.RuinAndTime.kelly_factors",
+    "Becoming.RuinAndTime.stakeWealth",
+    "Becoming.RuinAndTime.stakeWealth_const"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "p = 2, q = 1, c = 3, a = 1: q ≤ p, a ≤ c, and (p+q)·a = 3 = c·(p−q) = 3. Both sides are 3^3·G(4,2) = 27·(16·2). Argued, not stated in Lean (an unnamed example in the file states the case c = 6, a = 2)."
+   }
+  },
+  {
+   "id": "other-stake-below-kelly",
+   "kind": "region",
+   "where": {
+    "en": "An even-money stake a out of c with a ≤ c, q ≤ p, S = p+q, and (p+q)·a ≠ c·(p−q).",
+    "zh": "等额押注：c 中押 a，a ≤ c，q ≤ p，S = p+q，且 (p+q)·a ≠ c·(p−q)。"
+   },
+   "proves": {
+    "en": "The scaled geometric block S^S·G(c+a, c−a) is strictly below c^S·G(2p, 2q): the theorem gives at most, with equality exactly at the Kelly equation; the strict form follows in one step.",
+    "zh": "缩放几何块 S^S·G(c+a, c−a) 严格低于 c^S·G(2p, 2q)：定理给出至多，且恰在凯利等式处取等；严格形式一步即得。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RuinAndTime.kelly"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "p = 2, q = 1, c = 3, a = 0: (p+q)·a = 0 ≠ 3 = c·(p−q). S^S·G(3,3) = 27·(9·3) = 729 < 3^3·G(4,2) = 27·32 = 864. Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "kelly-ahead-on-grid",
+   "kind": "region",
+   "where": {
+    "en": "The two-environment course model on the grid c = p+q, with q ≤ p; the Kelly stake p−q (factors 2p and 2q) against any other fixed even-money stake a ≤ p+q, a ≠ p−q.",
+    "zh": "两环境进程模型，网格 c = p+q，q ≤ p；凯利押注 p−q（因子 2p 与 2q）对任何其他等额固定押注 a ≤ p+q，a ≠ p−q。"
+   },
+   "proves": {
+    "en": "For every natural r, past some horizon, r times the weight of the courses on which the Kelly stake ends behind or tied with stake a stays below (p+q)^n: the Kelly stake ends strictly ahead on a share of courses tending to one. It is not stated to be ahead on every course.",
+    "zh": "对每一自然数 r，过某一时限后，r 乘以凯利押注终于落后或与押注 a 持平之进程的权重保持低于 (p+q)^n：凯利押注在趋于一的份额的进程上终于严格领先。并未陈述它在每一进程上都领先。"
+   },
+   "extent": "share-to-one",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RuinAndTime.kelly_ahead",
+    "Becoming.RuinAndTime.kelly",
+    "Becoming.RuinAndTime.kelly_factors",
+    "Becoming.RuinAndTime.bet_hedging"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "p = 2, q = 1, c = 3, a = 0 (holding): q ≤ p, a ≤ 3, a ≠ p−q = 1. Kelly factors 4 and 2 give block G(4,2) = 32 against G(3,3) = 27. Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "kelly-equation-below-edge",
+   "kind": "region",
+   "where": {
+    "en": "One stated case outside q ≤ p: p = 1, q = 2, c = 3, stake 0.",
+    "zh": "q ≤ p 之外的一个陈述的例子：p = 1，q = 2，c = 3，押注 0。"
+   },
+   "proves": {
+    "en": "In natural-number subtraction the stake 0 satisfies 3·0 = 3·(1−2), while its scaled block 3^3·G(3,3) is strictly below 3^3·G(2,4).",
+    "zh": "在自然数减法中，押注 0 满足 3·0 = 3·(1−2)，而其缩放几何块 3^3·G(3,3) 严格低于 3^3·G(2,4)。"
+   },
+   "extent": "every",
+   "basis": "example",
+   "declarations": [
+    "Becoming.RuinAndTime.kelly_equality_fails_below_even"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RuinAndTime.kelly_equality_fails_below_even"
+   }
+  },
+  {
+   "id": "numeraire-bound",
+   "kind": "region",
+   "where": {
+    "en": "A positive grid size c > 0; a stake rule that chooses the amount staked out of c from the earlier course, every stake at most c, with wealth numerator A(w); K(w) the course weight with factors 2p and 2q; any weights p, q (no edge or grid premise), any horizon n and natural r.",
+    "zh": "正网格大小 c > 0；一个依先前进程选择 c 中押注额的押注规则，每次押注至多为 c，财富分子为 A(w)；K(w) 为因子 2p 与 2q 的进程权重；任意权重 p、q（无优势或网格前提），任意时限 n 与自然数 r。"
+   },
+   "proves": {
+    "en": "At every horizon, r times the weight of the courses on which r·K(w)·c^n ≤ A(w)·(p+q)^n is at most (p+q)^n: whatever the rule, it reaches r times Kelly wealth on at most 1/r of the weight. Across all courses, unweighted, the wealth numerators sum to (2c)^n however the rule adapts. This holds at each fixed horizon, in counts; it does not state Breiman's almost-sure optimality.",
+    "zh": "在每一时限，r 乘以满足 r·K(w)·c^n ≤ A(w)·(p+q)^n 之进程的权重至多为 (p+q)^n：无论何种规则，它达到凯利财富之 r 倍的进程至多占权重的 1/r。在所有进程上（不加权），无论规则如何调整，财富分子之和为 (2c)^n。此在每一固定时限、以计数而言成立；并未陈述 Breiman 的几乎必然最优。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RuinAndTime.kelly_numeraire",
+    "Becoming.RuinAndTime.adaptive_total",
+    "Becoming.RuinAndTime.stakeWealth",
+    "Becoming.RuinAndTime.mass"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RuinAndTime.numeraire_attained"
+   }
+  },
+  {
+   "id": "numeraire-attained",
+   "kind": "region",
+   "where": {
+    "en": "One stated case: p = q = c = 1, staking everything at every step.",
+    "zh": "一个陈述的例子：p = q = c = 1，每步押上全部。"
+   },
+   "proves": {
+    "en": "At every horizon n, the courses reaching 2^n times Kelly wealth weigh exactly 1/2^n of the whole, so the numeraire bound holds with equality at r = 2^n.",
+    "zh": "在每一时限 n，达到凯利财富 2^n 倍之进程，其权重恰为全体的 1/2^n，故计价界在 r = 2^n 处取等。"
+   },
+   "extent": "every",
+   "basis": "example",
+   "declarations": [
+    "Becoming.RuinAndTime.numeraire_attained",
+    "Becoming.RuinAndTime.allIn"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RuinAndTime.numeraire_attained"
+   }
+  },
+  {
+   "id": "numeraire-walls",
+   "kind": "region",
+   "where": {
+    "en": "Two stated one-step cases at p = q = 1: grid size c = 0 with stake 0; and c = 1 with a stake of 2, above the cap.",
+    "zh": "p = q = 1 处的两个陈述的单步例子：网格大小 c = 0、押注 0；以及 c = 1、押注 2（超过上限）。"
+   },
+   "proves": {
+    "en": "At c = 0, twice the weight of the courses meeting the threshold at r = 2 exceeds the whole 2; at stake 2 out of 1, three times the weight meeting it at r = 3 exceeds 2. The numeraire bound fails in both.",
+    "zh": "在 c = 0 时，于 r = 2 达到门槛之进程权重的两倍超过全体 2；在一中押二时，于 r = 3 达到门槛之权重的三倍超过 2。两者中计价界皆不成立。"
+   },
+   "extent": "every",
+   "basis": "example",
+   "declarations": [
+    "Becoming.RuinAndTime.numeraire_walls"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RuinAndTime.numeraire_walls"
+   }
+  },
+  {
+   "id": "copied-draw",
+   "kind": "region",
+   "where": {
+    "en": "One stated case outside fresh draws: staking everything at p = 2, q = 1 over two steps, once with two fresh draws and once with one draw used twice.",
+    "zh": "重新抽取之外的一个陈述的例子：在 p = 2、q = 1 时两步押上全部，一次为两次重新抽取，一次为一次抽取用两遍。"
+   },
+   "proves": {
+    "en": "The surviving share with one draw used twice is strictly larger than with fresh draws (the Lean states the strict inequality; computed, 2/3 against 4/9).",
+    "zh": "一次抽取用两遍时的存活份额严格大于重新抽取时（Lean 陈述此严格不等式；计算得 2/3 对 4/9）。"
+   },
+   "extent": "every",
+   "basis": "example",
+   "declarations": [
+    "Becoming.RuinAndTime.boundaries"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RuinAndTime.boundaries"
+   }
+  },
+  {
+   "id": "block-gap",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever B's geometric block is strictly larger than A's, B ends strictly ahead on a share of courses tending to one; where the two types are identical they tie on every course (stated for a type identical to holding still and at one case; in general argued, not stated in Lean). The strict gap is sufficient; the Lean says nothing of distinct factors with equal blocks.",
+    "zh": "凡 B 之几何块严格大于 A 之处，B 在趋于一的份额的进程上终于严格领先；两类型相同之处，它们在每一进程上持平（对与静持相同的类型及一个例子已陈述；一般情形为论证、Lean 未陈述）。严格差是充分条件；对于因子不同而几何块相等者，Lean 未置一词。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "larger-block-leads-most-courses",
+    "identical-factors-tie"
+   ],
+   "declarations": [
+    "Becoming.RuinAndTime.typical_order",
+    "Becoming.RuinAndTime.bet_hedging",
+    "Becoming.RuinAndTime.boundaries"
+   ]
+  },
+  {
+   "id": "holding-gap",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever a holding's block is strictly below holding still's, wealth ends below each 1/f of its start on a share tending to one; with factors equal to the holding factor (u = d = c, f = 1) every course reaches the start. The strict gap is sufficient.",
+    "zh": "凡某持有之几何块严格低于静持之处，财富在趋于一的份额的进程上终于其起点的每一 1/f 以下；因子等于静持因子时（u = d = c，f = 1），每一进程都达到起点。严格差是充分条件。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "below-holding-sinks",
+    "identical-factors-tie"
+   ],
+   "declarations": [
+    "Becoming.RuinAndTime.below_every_fraction",
+    "Becoming.RuinAndTime.fraction_without_gap"
+   ]
+  },
+  {
+   "id": "reserve",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever a reserve is kept (a < c), wealth is positive on every finite course; staking everything, a loss sets wealth to zero and only all-win courses survive. A reserve is sufficient for survival on every course.",
+    "zh": "凡保留余额（a < c）之处，财富在每一有限进程上为正；押上全部时，一次输即令财富为零，唯全赢之进程存活。保留余额是每一进程上存活的充分条件。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "reserve-stays-positive",
+    "all-in-lives-only-on-all-wins"
+   ],
+   "declarations": [
+    "Becoming.RuinAndTime.survives",
+    "Becoming.RuinAndTime.allIn",
+    "Becoming.RuinAndTime.boundaries"
+   ]
+  },
+  {
+   "id": "edge-for-unique-mean-max",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever the win weight is strictly above the loss weight (q < p), staking everything alone maximizes the mean at every positive horizon; at equal weights p = q = 1 staking nothing ties it. q < p is sufficient for the unique maximum.",
+    "zh": "凡赢之权重严格大于输之权重（q < p）之处，唯有押上全部在每一正时限使均值最大；在等权 p = q = 1 时，不押与之持平。q < p 是唯一最大之充分条件。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "edge-all-in-max-mean",
+    "fair-weights-mean-tie"
+   ],
+   "declarations": [
+    "Becoming.RuinAndTime.mean_max_n",
+    "Becoming.RuinAndTime.mean_max_tie"
+   ]
+  },
+  {
+   "id": "kelly-equation",
+   "kind": "decides",
+   "where": {
+    "en": "Under q ≤ p and a ≤ c, the scaled block equals the Kelly bound exactly where (p+q)·a = c·(p−q), and is strictly below it elsewhere.",
+    "zh": "在 q ≤ p 且 a ≤ c 之下，缩放几何块恰在 (p+q)·a = c·(p−q) 处等于凯利之界，在他处严格低于它。"
+   },
+   "form": "exactly-where",
+   "separates": [
+    "kelly-stake-attains",
+    "other-stake-below-kelly"
+   ],
+   "declarations": [
+    "Becoming.RuinAndTime.kelly"
+   ]
+  },
+  {
+   "id": "kelly-edge",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever q ≤ p, the Kelly equation picks out exactly the stakes that attain the bound; at p = 1, q = 2 the truncated equation admits stake 0, whose block is below. q ≤ p is sufficient for the equation to decide.",
+    "zh": "凡 q ≤ p 之处，凯利等式恰挑出达到该界之押注；在 p = 1、q = 2 时，截断等式接纳押注 0，而其几何块低于该界。q ≤ p 是此等式能作决定的充分条件。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "kelly-stake-attains",
+    "kelly-equation-below-edge"
+   ],
+   "declarations": [
+    "Becoming.RuinAndTime.kelly",
+    "Becoming.RuinAndTime.kelly_equality_fails_below_even"
+   ]
+  },
+  {
+   "id": "numeraire-premises",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever c > 0 and every stake is at most c, a rule reaches r times Kelly wealth on at most 1/r of the weight; at c = 0, or with a stake above the cap, stated one-step cases break the bound. Positive grid and cap together are sufficient.",
+    "zh": "凡 c > 0 且每次押注至多为 c 之处，规则达到凯利财富 r 倍的进程至多占权重的 1/r；在 c = 0 或押注超过上限时，所陈述的单步例子打破此界。正网格与上限合起来是充分条件。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "numeraire-bound",
+    "numeraire-walls"
+   ],
+   "declarations": [
+    "Becoming.RuinAndTime.kelly_numeraire",
+    "Becoming.RuinAndTime.numeraire_walls"
+   ]
+  }
+ ]
+}

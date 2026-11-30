@@ -17,7 +17,8 @@ the radius: the coarsening closes at `Δ` exactly when its source closes at `Δ`
   step `dropStep`).
 * **Peak of the first `n + 1` iterates** (`peakIter`): above every iterate up to `n`
   (`iterMap_le_peakIter`), monotone in its start, and at most `Δ` from a start at most `Δ` when
-  one step keeps `Δ` (`peakIter_le_of_absorb`).
+  one step keeps `Δ` (`peakIter_le_of_absorb`); iterating `x ↦ max x (f x)` (pointwise, for
+  monotone `f`) is `peakIter f` (`iterMap_eq_peakIter`).
 * **Closing predicates:** `LaxSim.UnitCertifiesAt` (a unit-stride closing at `Δ`: macro
   certificate, absorption, a margin at `Δ` itself, the start in the epoch) and
   `PathLaxSim.CertifiesAt` (the premises of `path_lax_kernel_of_certificate` at `Δ`). Each gives a
@@ -34,6 +35,10 @@ the radius: the coarsening closes at `Δ` exactly when its source closes at `Δ`
   at the same `Δ`, with the block orbit of its certificate as the unit certificate; premise `det`
   only), `LaxSim.coarsen_closes` (a unit-stride closing at `Δ` on whose certificate set `stepQ q` is a
   step of `R` (`liveK`) gives a closing of every coarsening at `Δ`), and `LaxSim.coarsen_certifiesAt_iff`.
+* **A path tower whose upper level is a coarsening** (`PathTowerWitness`): `LaxSim.compPath` of a
+  stride-2 lower level (`lower`, the counter `· + 1` against `· + 2`) under `LaxSim.coarsen` at
+  `n = 1` (`upper`), with placement at `ρ = 0` (`place`), closes the guard `2 ≤ u` from `3` at
+  stride `4` at `Δ = 0` (`tower_certifies`). This does not show that a tower is needed.
 
 This is a statement about this coarsening of a unit-stride simulation at a fixed radius: it says
 nothing about simulations given directly at a coarser stride, whose excursion and epochs need not
@@ -148,6 +153,34 @@ theorem peakIter_le_of_absorb {f : Nat → Nat} (mono : ∀ {a b}, a ≤ b → f
   | 0, _, h => h
   | n + 1, _, h =>
     CoreHelpers.natMax_le h (peakIter_le_of_absorb mono absorb n (Nat.le_trans (mono h) absorb))
+
+/-- **Iterating `x ↦ max x (f x)` is the peak of the iterates of `f`** (`iterMap_eq_peakIter`): for
+a monotone `f : Nat → Nat` and any `g` with `g x = max x (f x)` at every `x` (`hg`, pointwise), the
+`n`-th iterate of `g` from `r` is `peakIter f n r`, the largest of `r, f r, …, f^[n] r`. By
+induction on `n`: where `r ≤ f r`, `g r = f r` and the peak from `f r` is at least `r`; where
+`f r < r`, `g r = r` and every iterate of `f` from `r` stays at or below `r`
+(`peakIter_le_of_absorb`). -/
+theorem iterMap_eq_peakIter {f g : Nat → Nat} (mono : ∀ {a b}, a ≤ b → f a ≤ f b)
+    (hg : ∀ x, g x = CoreHelpers.natMax x (f x)) :
+    ∀ n r, Viability.iterMap g n r = peakIter f n r
+  | 0, _ => rfl
+  | n + 1, r =>
+    match Nat.decLe r (f r) with
+    | isTrue rise =>
+      have e : g r = f r := (hg r).trans (if_pos rise)
+      (congrArg (Viability.iterMap g n) e).trans
+        ((iterMap_eq_peakIter mono hg n (f r)).trans
+          (if_pos (Nat.le_trans rise (le_peakIter f n (f r)))).symm)
+    | isFalse fall =>
+      have hf : f r ≤ r := Nat.le_of_lt (Nat.gt_of_not_le fall)
+      have e : g r = r := (hg r).trans (if_neg fall)
+      ((congrArg (Viability.iterMap g n) e).trans
+        ((iterMap_eq_peakIter mono hg n r).trans
+          (Nat.le_antisymm (peakIter_le_of_absorb mono hf n (Nat.le_refl r))
+            (le_peakIter f n r)))).trans
+        (Nat.le_antisymm
+          (CoreHelpers.natMax_le (Nat.le_refl r) (peakIter_le_of_absorb mono hf n hf))
+          (CoreHelpers.le_natMax_left _ _)).symm
 
 /-! ## Closing predicates -/
 
@@ -390,5 +423,186 @@ theorem LaxSim.coarsen_certifiesAt_iff (sim : LaxSim P R π id M) (stepQ : Q →
      sim.coarsen_closes stepQ det n cert (fun q _ => live q) Δ absorb margin epoch₀ init⟩
 
 end Closing
+
+/-! ## A two-level path tower whose upper level is a coarsening
+
+`PathTowerWitness` builds `LaxSim.compPath` at a moving upper path: the lower level is the counter
+`· + 1` read at stride `2` against the counter `· + 2` (`lower`), the upper level is the identity
+of `· + 2` at unit stride read in blocks of `2` by `LaxSim.coarsen` (`upper`, whose macro path
+inside a block moves), and the composite path `mid q i` is the upper path at `half i`. The
+placement premise holds at `ρ = 0` (`place`), and the composite closes the guard `2 ≤ u` from the
+start `3` at stride `4` at `Δ = 0` (`tower_certifies`). -/
+
+namespace PathTowerWitness
+
+/-- The fine counter: one step adds `1`. -/
+def P : Process Nat Unit := detProcess (· + 1)
+
+/-- The middle counter: one step adds `2`. -/
+def R₁ : Process Nat Unit := detProcess (· + 2)
+
+/-- The guard: at least `2`. -/
+def G (u : Nat) : Prop := 2 ≤ u
+
+/-- Fewer than two steps of `· + 1` from a state within `r` of `q` end within `r + 1` of `q`. -/
+private theorem lower_excursion_bound (s q r : Nat) (d : distNat s q ≤ r) :
+    ∀ L, L < 2 → distNat (Viability.iterMap (· + 1) L s) q ≤ r + 1
+  | 0, _ => Nat.le_trans d (Nat.le_succ r)
+  | 1, _ => Nat.le_trans (distNat_add_one s q) (Nat.add_le_add_right d 1)
+  | n + 2, h => absurd h (Nat.not_lt_of_le (Nat.le_add_left 2 n))
+
+/-- **The lower level** (`lower`): the counter `· + 1` read at stride `2` against the counter
+`· + 2`, with `π = id`, `α = β = id`, `ε = 0`, `η = 1` and epochs `True`. A block of two fine
+steps adds `2` on both sides (`distNat_add_le`); inside a block the fine counter is at most one
+step ahead. -/
+def lower : LaxSim P R₁ id (fun j => 2 * j) SlackDist.nat where
+  strict k := Nat.lt_succ_of_le (Nat.le_succ (2 * k))
+  Epoch _ _ := True
+  EpochQ _ _ := True
+  epoch_step _ _ _ _ _ _ := trivial
+  epoch_proj _ _ _ := trivial
+  α := id
+  β := id
+  α_mono h := h
+  β_mono h := h
+  β_ge_id r := Nat.le_refl r
+  ε := 0
+  η := 1
+  sim_block k s q r w s' _ _ d hlen tr :=
+    have e : s' = Viability.iterMap (· + 1) w.length s :=
+      Viability.trace_detProcess_eq_iterMap _ tr
+    have hL : w.length = 2 := hlen.trans (coarsen_block_length 1 k)
+    have e' : s' = Viability.iterMap (· + 1) 2 s :=
+      Eq.subst (motive := fun n => s' = Viability.iterMap (· + 1) n s) hL e
+    ⟨(), q + 2, rfl, trivial,
+      Eq.subst (motive := fun x => distNat x (q + 2) ≤ r + 0) e'.symm
+        (Nat.le_trans (distNat_add_le s q 2 2)
+          (Nat.add_le_add d (Nat.le_of_eq (distNat_self 2))))⟩
+  excursion k s q r w₁ _ _ _ d lt tr :=
+    Eq.subst (motive := fun x => distNat x q ≤ r + 1)
+      (Viability.trace_detProcess_eq_iterMap _ tr).symm
+      (lower_excursion_bound s q r d w₁.length
+        (Nat.lt_of_lt_of_le lt (Nat.le_of_eq (coarsen_block_length 1 k))))
+
+/-- **The upper source** (`unitUpper`): the identity on the counter `· + 2` at unit stride, with
+`α = β = id`, `ε = η = 0` and epochs `True`. -/
+def unitUpper : LaxSim R₁ R₁ id id SlackDist.nat where
+  strict k := Nat.lt_succ_self k
+  Epoch _ _ := True
+  EpochQ _ _ := True
+  epoch_step _ _ _ _ _ _ := trivial
+  epoch_proj _ _ _ := trivial
+  α := id
+  β := id
+  α_mono h := h
+  β_mono h := h
+  β_ge_id r := Nat.le_refl r
+  ε := 0
+  η := 0
+  sim_block k s q r w s' _ _ d hlen tr :=
+    have e : s' = Viability.iterMap (· + 2) w.length s :=
+      Viability.trace_detProcess_eq_iterMap _ tr
+    have e' : s' = Viability.iterMap (· + 2) 1 s :=
+      Eq.subst (motive := fun n => s' = Viability.iterMap (· + 2) n s) (hlen.trans (succ_sub_self k)) e
+    ⟨(), q + 2, rfl, trivial,
+      Eq.subst (motive := fun x => distNat x (q + 2) ≤ r + 0) e'.symm
+        (Nat.le_trans (distNat_add_le s q 2 2)
+          (Nat.add_le_add d (Nat.le_of_eq (distNat_self 2))))⟩
+  excursion k s q r w₁ u _ _ d lt tr := by
+    cases w₁ with
+    | nil =>
+      cases tr with
+      | nil _ => exact d
+    | cons a rest =>
+      exact absurd (Nat.lt_of_lt_of_le lt (Nat.le_of_eq (succ_sub_self k)))
+        (fun h => Nat.not_succ_le_zero rest.length (Nat.le_of_succ_le_succ h))
+
+/-- **The upper level** (`upper`): `unitUpper` read in blocks of `2` steps (`LaxSim.coarsen` at
+`n = 1`), a path simulation onto `· + 2` iterated twice whose macro path inside a block is
+`· + 2` iterated. -/
+def upper := unitUpper.coarsen (· + 2) (fun _ _ _ h => h) 1
+
+/-- Half, rounded down. -/
+def half : Nat → Nat
+  | 0 => 0
+  | 1 => 0
+  | n + 2 => half n + 1
+
+/-- `half i = j` on `2 j ≤ i < 2 j + 2`. -/
+private theorem half_eq : ∀ j i, 2 * j ≤ i → i < 2 * j + 2 → half i = j
+  | 0, 0, _, _ => rfl
+  | 0, 1, _, _ => rfl
+  | 0, i + 2, _, hi => absurd hi (Nat.not_lt_of_le (Nat.le_add_left 2 i))
+  | j + 1, 0, lo, _ => absurd lo (Nat.not_le_of_lt (Nat.zero_lt_succ (2 * j + 1)))
+  | j + 1, 1, lo, _ =>
+    absurd lo (Nat.not_le_of_lt (Nat.succ_lt_succ (Nat.zero_lt_succ (2 * j))))
+  | j + 1, i + 2, lo, hi =>
+    congrArg (· + 1) (half_eq j i (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ lo))
+      (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ hi)))
+
+/-- `2 (2 k + j) - 2 (2 k) = 2 j`. -/
+private theorem double_offset (k j : Nat) : 2 * ((1 + 1) * k + j) - 2 * ((1 + 1) * k) = 2 * j :=
+  (congrArg (· - 2 * ((1 + 1) * k)) (Nat.mul_add 2 ((1 + 1) * k) j)).trans
+    (Naturals.add_sub_cancel_left (2 * ((1 + 1) * k)) (2 * j))
+
+/-- **Placement at `ρ = 0`** (`place`): a fine offset `i` between the `j`-th and `(j + 1)`-th
+lower block boundaries of upper block `k` (`2 j ≤ i < 2 j + 2`) has `half i = j`, so the upper
+macro path at `j` is the composite path at `i`. -/
+theorem place : ∀ k j i q, j < (1 + 1) * (k + 1) - (1 + 1) * k →
+    2 * ((1 + 1) * k + j) - 2 * ((1 + 1) * k) ≤ i → i < 2 * ((1 + 1) * k + j + 1) - 2 * ((1 + 1) * k) →
+    SlackDist.nat.d (upper.mid q j) (Viability.iterMap (· + 2) (half i) q) ≤ 0 :=
+  fun k j i q _ lo hi =>
+    have h : half i = j :=
+      half_eq j i (Nat.le_trans (Nat.le_of_eq (double_offset k j).symm) lo)
+        (Nat.lt_of_lt_of_le hi (Nat.le_of_eq (double_offset k (j + 1))))
+    Eq.subst (motive := fun n =>
+        distNat (Viability.iterMap (· + 2) j q) (Viability.iterMap (· + 2) n q) ≤ 0)
+      h.symm (Nat.le_of_eq (distNat_self _))
+
+/-- **The tower** (`tower`): `LaxSim.compPath` of `lower` under `upper`, at `μ₂ = id`, `Δ₁ = 0`,
+the composite path `mid q i = (· + 2)^[half i] q` and `ρ = 0`; a path lax simulation of the fine
+counter onto `· + 2` iterated twice, at stride `4`. -/
+def tower : PathLaxSim P (detProcess (Viability.iterMap (· + 2) (1 + 1))) (fun s => id (id s))
+    (fun k => 2 * ((1 + 1) * k)) SlackDist.nat :=
+  LaxSim.compPath lower upper (fun _ _ _ => trivial) id (fun h => h) (fun _ _ => Nat.le_refl _) 0
+    (Nat.le_refl _) (fun q i => Viability.iterMap (· + 2) (half i) q) 0 place
+
+/-- The counter `· + 2` iterated is at least its start. -/
+private theorem le_iterMap_add_two : ∀ n q, q ≤ Viability.iterMap (· + 2) n q
+  | 0, q => Nat.le_refl q
+  | n + 1, q => Nat.le_trans (Nat.le_add_right q 2) (le_iterMap_add_two n (q + 2))
+
+/-- **The tower closes at stride `4` at `Δ = 0`** (`tower_certifies`): the first tower in this
+development whose upper level is a coarsening, closing the guard `2 ≤ u` from the start `3` at
+stride `4` at `Δ = 0`. The certificate is `3 ≤ ·` (guard and set), kept by the macro step
+`· + 4`; absorption is `tower.α 0 + tower.ε = 0`; the margin radius `tower.β 0 + tower.η` is `1`,
+and a state within `1` of the composite path, which is at least its block start `≥ 3`, is at least
+`2`. The guard is kept by the counter's monotonicity alone. This does not show that a tower is
+needed: a one-level `LaxSim.coarsen` at `n = 3` closes the same guard (argued, not built here: the
+identity of `· + 1` at unit stride, coarsened at `n = 3`, has margin radius `0`). -/
+theorem tower_certifies : tower.CertifiesAt G 3 0 :=
+  ⟨fun q => 3 ≤ q, fun q => 3 ≤ q,
+    ⟨fun _ held => held,
+     fun q _ _ st hK =>
+       Eq.subst (motive := fun x => 3 ≤ x) st.symm
+         (Nat.le_trans hK (Nat.le_add_right q 4))⟩,
+    Nat.le_refl 3,
+    Nat.le_refl 0,
+    fun q i u hK _ hd =>
+      have hd1 : distNat u (Viability.iterMap (· + 2) (half i) q) ≤ 1 := hd
+      have hm : 3 ≤ Viability.iterMap (· + 2) (half i) q :=
+        Nat.le_trans hK (le_iterMap_add_two (half i) q)
+      have hsub : Viability.iterMap (· + 2) (half i) q - u ≤ 1 :=
+        Nat.le_trans (Nat.le_add_left _ (u - Viability.iterMap (· + 2) (half i) q)) hd1
+      Nat.le_of_succ_le_succ
+        (Nat.le_trans hm
+          (Nat.le_trans (Nat.le_add_right _ (u - Viability.iterMap (· + 2) (half i) q))
+            (Nat.le_trans
+              (Nat.le_of_eq (add_sub_turn (Viability.iterMap (· + 2) (half i) q) u).symm)
+              (Nat.add_le_add_left hsub u)))),
+    trivial,
+    trivial⟩
+
+end PathTowerWitness
 
 end Becoming

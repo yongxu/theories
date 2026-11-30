@@ -247,6 +247,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridSperner.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GroupEnding.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Growth.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HaltingGap.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Handoff.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldForReading.lean",
@@ -295,6 +296,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LearnedGrouping.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Learning.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeastLoss.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LevelAlone.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LevelComparability.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LevelCoupling.lean",
@@ -403,6 +405,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Regrouping.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Regulation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Rejoining.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RelationalIdentity.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RelativePosition.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Remainder.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Renewal.lean",
@@ -440,6 +443,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SampledSelection.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Sampling.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScaleTypes.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SchemeUniversal.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScoreRepresentation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
@@ -486,6 +490,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Transmission.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeSubcritical.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeThreshold.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeWeb.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TurningInTime.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TwoCycles.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Typicality.lean",
@@ -501,6 +506,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Verification.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/VotedElimination.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WayUnderARule.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WebSubcritical.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weighted.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WeightedCommuting.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weightings.lean",
@@ -525,6 +531,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/RelationalRenewal.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/WisdomFallibleJudgment.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/finite-prob-krylov/FiniteProbKrylov.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/fixed-point/PlaneFixedPoint.lean",
@@ -559,6 +566,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronGap.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronPrimitive.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/SurvivalDistinguishability.lean",
@@ -2423,6 +2431,115 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeSubcritical.lean"
       ]
     },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/README.md": {
+      "title": "The second wave of what row MP4 left unproved, each piece in the strongest form reached (row MP6)",
+      "local_links": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp4-next-step-2026-11-30/README.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/ASSEMBLY-READ-A.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/ASSEMBLY-READ-B.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/BRIEF.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/FULL-CLAIMS.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/INSTALL.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/env-audit.log",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/fold-scratch-build.json",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/payload-mathlib.txt",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/payload-scratch-build.json",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/scouts",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HaltingGap.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SchemeFamily.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SchemeUniversal.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeWeb.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WebSubcritical.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean",
+        "sources/15-codex-theory-conversations/2026-11-30-go-on-to-what-stays-unproved.md"
+      ]
+    },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/halt/REPORT-2.md": {
+      "title": "MP6 halt · Stage 2",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean"
+      ]
+    },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/halt/REPORT.md": {
+      "title": "MP6 halt · Consolidated lane report",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HaltingGap.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SchemeFamily.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SchemeUniversal.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean"
+      ]
+    },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/perron3/FIX-1-REPORT.md": {
+      "title": "MP6 · perron3 · Fix pass 1",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean"
+      ]
+    },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/perron3/REPORT-2.md": {
+      "title": "MP6 · perron3 · Stage 2",
+      "local_links": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/perron3/REPORT.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean"
+      ]
+    },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/perron3/REPORT.md": {
+      "title": "MP6 · perron3 · Peripheral spectrum of an irreducible matrix",
+      "local_links": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/perron3/FIX-2.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/perron3/axioms.log",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/perron3/build.log",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean"
+      ]
+    },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/tree/FIX-1-REPORT.md": {
+      "title": "MP6 tree lane, stage 1 · Fix pass 1",
+      "local_links": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/tree/build.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeWeb.lean"
+      ]
+    },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/tree/REPORT-2.md": {
+      "title": "MP6 tree lane · Stage 2",
+      "local_links": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/tree/OWNER-YES.md",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/tree/build.json",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/tree/treesubcritical-statements.diff",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/tree/treethreshold-statements.diff",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeSubcritical.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeThreshold.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeWeb.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WebSubcritical.lean"
+      ]
+    },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/tree/REPORT.md": {
+      "title": "MP6 tree lane · Consolidated report",
+      "local_links": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/tree/build.json",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/tree/treesubcritical-statements.diff",
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/tree/treethreshold-statements.diff",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeSubcritical.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeThreshold.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeWeb.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WebSubcritical.lean"
+      ]
+    },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/web/FIX-1-REPORT.md": {
+      "title": "MP6 web — fix pass 1",
+      "local_links": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/web/build.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WebSubcritical.lean"
+      ]
+    },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/web/REPORT.md": {
+      "title": "MP6 web — connection below the degree bound",
+      "local_links": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp6-second-wave-2026-11-30/lanes/web/build.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WebSubcritical.lean"
+      ]
+    },
     "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/og-organism/DESIGN.md": {
       "title": "OG: an organism on the root — design",
       "local_links": [
@@ -3996,6 +4113,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Growth.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardedStep.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HaltingGap.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Handoff.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldForReading.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean",
@@ -4061,6 +4179,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Learning.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LearningRuns.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeastLoss.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LevelAlone.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LevelComparability.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LevelCoupling.lean",
@@ -4205,6 +4324,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Regulation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Rejoining.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RelSpan.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RelationalIdentity.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RelativePosition.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Relevance.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Remainder.lean",
@@ -4250,6 +4370,8 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SampledSelection.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Sampling.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScaleTypes.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SchemeFamily.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SchemeUniversal.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopedReach.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScoreRepresentation.lean",
@@ -4297,6 +4419,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StrategyProof.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StrengthFlows.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StrictTransport.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StrideTube.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StridedLaxComposition.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Stuttering.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Substitution.lean",
@@ -4317,6 +4440,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeSearch.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeSubcritical.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeThreshold.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeWeb.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TurningInTime.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TwoCycles.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TypicalRuns.lean",
@@ -4341,6 +4465,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WayStepCore.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WayUnderARule.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WebEnsembles.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WebSubcritical.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weighted.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WeightedCommuting.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WeightedTraces.lean",
@@ -4644,6 +4769,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/Core.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CrossLayerCondensation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/OperatorConcern.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholds.lean",
@@ -4665,6 +4791,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/Core.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CrossLayerCondensation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/OperatorConcern.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholds.lean",
@@ -4991,8 +5118,11 @@
       "title": "Joins between the layers",
       "local_links": [
         "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FiniteSeparation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean",
@@ -7189,6 +7319,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CrossLayerCondensation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholds.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
@@ -7243,6 +7374,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CrossLayerCondensation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholds.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
@@ -7829,6 +7961,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronGap.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronPrimitive.lean",
         "experiments/integrated-correction/general-framework/generative-basis/mathematical-abstraction/completion/formal/FiniteBranchingCorrespondence.lean",
         "experiments/self-rewarding-lock/README.md",

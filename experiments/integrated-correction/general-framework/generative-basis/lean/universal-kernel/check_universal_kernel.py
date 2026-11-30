@@ -86,12 +86,17 @@ SCOPE = (
     "Becoming.Viability.ScaleTube -> Becoming.Viability.Certificate derivation, L3 SubalgebraBoundary "
     "commutant-drain viability split & widening calling Tier 0a Becoming.agree_refutes_factorizing_cert "
     "and Becoming.widening_heals_pair_breaks_agree, standalone MetaethicalFirewallWitness grounded in "
-    "Becoming.dynamicsLaw_cannot_entail_unrestricted, four separated Tier +1 predicates "
-    "(JointPOVMCompatiblePair, ProjectiveNonDisturbing, UniversalBellLocality, UniversalBroadcastable "
-    "with l3_no_universal_quantum_cloning derived downward from OperationalSpace.no_broadcasting_of_dist_expansion), "
+    "Becoming.dynamicsLaw_cannot_entail_unrestricted, four separated Tier +1 predicates joined to "
+    "OperationalSpace's matrix-free four (JointPOVMCompatiblePair iff JointEffectCompatible on effect "
+    "matrices through QuantumL3.jointEffectCompatible_iff_psd_table; ProjectiveNonDisturbing gives "
+    "InstrumentNonDisturbing of QuantumL3.ludersInstrument, with l3_pauliZ_not_nondisturbing the "
+    "contrapositive of l3_pauliZ_instrument_disturbs; CHSHBounded gives UniversalBellLocality, with "
+    "l3_separable_bell_local a call of l3_chsh_separable_vs_entangled; UniversalBroadcastable iff "
+    "StateBroadcastable on every state, with l3_no_universal_quantum_cloning a call of "
+    "QuantumL3.l3_no_cloning_zeroQubit_plusState from OperationalSpace.no_cloning_of_product_dist_expansion), "
     "and L1/L2/L3 instances backed directly by OperationalSpace.Models.{ClassicalL2,QuantumL3} "
     "(l2_kernel_tv_dpi_via_operational_space, compatibility wrapper l2_kernel_tv_dpi_from_quantum, "
-    "and l3_kraus_obeys_dpi)."
+    "l3_kraus_obeys_dpi, and l3_mixDensity_contractive a case of OperationalSpace.baseDist_mixState_le)."
 )
 
 SCOPE_OPEN = re.compile(r"^\s*(namespace|section)\s+([^\s]+)")

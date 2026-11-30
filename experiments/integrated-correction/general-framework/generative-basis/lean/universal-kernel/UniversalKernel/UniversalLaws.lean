@@ -17,9 +17,6 @@ upward imports into `L1` wave spine modules or `L2`/`L3` periphery packages:
    `ContractiveTube.toViabilityCertificate`, `ContractiveTube.certifies_kernel`):**
    1-line specializations of `0`-axiom `Becoming.Viability.ScaleTube.toViabilityInvariant`,
    `toViabilityCertificate`, and `certifies_kernel` via `OperationalSpace.ContractiveTube.toScaleTube`.
-3. **Standalone Metaethical Firewall (`metaethical_firewall_universal`):**
-   Grounds `MetaethicalFirewallWitness` directly in `Becoming.dynamicsLaw_cannot_entail_unrestricted`
-   (`Becoming.Significance`), detaching `UniversalKernel` from `Becoming.MasterSpine`.
 -/
 
 namespace UniversalKernel
@@ -84,20 +81,5 @@ theorem ContractiveTube.certifies_kernel {S : Type u} (T : ContractiveTube S)
     {s : S} (hs : T.tubeSet s) :
     Becoming.Viability.Kernel (detProcess T.step) T.viable s :=
   T.toScaleTube.certifies_kernel hs
-
-/-! ## Section 3: Standalone Metaethical Firewall (`not_entails`) -/
-
-/-- **Standalone Metaethical Firewall (`metaethical_firewall_universal`):**
-Any inhabited descriptive/viability law `w.Law w.d` fails to entail `Becoming.Unrestricted sig`
-universally across evaluations (`Becoming.dynamicsLaw_cannot_entail_unrestricted`), together with
-the witness's explicit adverse evaluation falsifying `Becoming.Unrestricted`. -/
-theorem metaethical_firewall_universal {Pos F D : Type}
-    (w : MetaethicalFirewallWitness Pos F D) :
-    ¬ (∀ d' (sig : Pos → Nat → F → Prop), w.Law d' → Becoming.Unrestricted sig) ∧
-    ¬ Becoming.Unrestricted w.adverseEval :=
-  ⟨fun entails =>
-     Becoming.dynamicsLaw_cannot_entail_unrestricted w.holds w.p w.f
-       (fun d' h sig => entails d' sig h),
-   w.notUnrestricted⟩
 
 end UniversalKernel

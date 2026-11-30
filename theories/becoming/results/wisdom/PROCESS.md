@@ -122,6 +122,8 @@ A map that covers only part of its record says so in `partial` {en, zh}: the law
 - A vacuous region is left unplaced. `outside` is only for a region the saying's own conditions exclude.
 - On a fails placement, `extent` says how widely the saying fails there. In a weighted law, `positive-share` is a positive share of the weight.
 - A boundary with one side outside the saying's conditions may be placed as `decides` in a situational link as well as in a contrary-reading.
+- Where a region both proves only part of a claim and holds on some runs, `part` wins.
+- A link whose saying is about one actual bearer (the cosmos, one dynasty, one person) says `"bearer": "one"`. Then only class laws decide, as version 7 says: a holds or fails placement counts as a side only where its region's basis is a class, never a recorded example. Which side the bearer is on is a recognition.
 - `credits` for a reported noun phrase that names no cause ("infinite growth on a finite planet") says it credits nothing beyond the thing itself.
 
 A link places its saying on maps: each entry of its `situations` may be `{"at": "<record>#<id>", "holds": "holds" | "fails" | "decides" | "outside", "extent": …, "clause": {en, zh}}`. The clause is what is specific to the saying. The placement's extent may not exceed what the region proves, and `outside` marks a region the saying's own conditions exclude. Entries written inline stay valid. The relation is read off the link's holds and fails, cited or inline.
