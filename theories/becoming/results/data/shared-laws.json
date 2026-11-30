@@ -1,7 +1,7 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261130T144821.220152Z",
- "core_sources_sha256": "ff0b150bb9b40b866c633b9f5d56d3e1f438fa36644aceb736d6c2dea940b1ba",
+ "core_receipt": "20261130T154309.281776Z",
+ "core_sources_sha256": "f82e864ffa79ad9ad83a64070212b20ea6619e6b4276248df14451233b21077f",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
@@ -58,17 +58,17 @@
   ]
  },
  "counts": {
-  "laws": 5297,
+  "laws": 5305,
   "no_declarations": 9,
-  "outside": 572,
-  "grammar": 1340,
+  "outside": 574,
+  "grammar": 1345,
   "balance, represented": 669,
   "anchor, not reached": 113,
-  "no shared law": 2594,
-  "vocabulary_only": 131,
-  "closure": 773,
-  "balance": 994,
-  "return": 320,
+  "no shared law": 2595,
+  "vocabulary_only": 129,
+  "closure": 778,
+  "balance": 998,
+  "return": 322,
   "lumping": 103,
   "order": 125
  },
@@ -34663,7 +34663,19 @@
      "Becoming.LaxSim.certifiedSet_start",
      "Becoming.LaxSim.certifiedSet_invariant",
      "Becoming.LaxSim.unit_stride_certificate",
-     "Becoming.PolyComposition.ThreePartWitness.three_part_fine_certificate"
+     "Becoming.PolyComposition.ThreePartWitness.three_part_fine_certificate",
+     "Becoming.PathLaxSim.certifiedSet",
+     "Becoming.PathLaxSim.blockSet",
+     "Becoming.PathLaxSim.certifiedSet_sub_blockSet",
+     "Becoming.PathLaxSim.blockSet_unit",
+     "Becoming.PathLaxSim.certifiedSet_start",
+     "Becoming.PathLaxSim.blockSet_least",
+     "Becoming.PathLaxSim.blockSet_invariant",
+     "Becoming.PathLaxSim.blockSet_certificate",
+     "Becoming.PathLaxSim.certifiedSet_within",
+     "Becoming.PathLaxSim.certifiedSet_invariant",
+     "Becoming.PathLaxSim.unit_stride_certificate",
+     "Becoming.LaxSim.certifiedSet_toPath"
     ],
     "shared_laws": [],
     "grammar": false,
@@ -34714,7 +34726,51 @@
      "Becoming.dwell_held_trace",
      "Becoming.no_start_inside",
      "Becoming.LaxSim.dwellSim",
-     "Becoming.LaxSim.dwell_lax_kernel"
+     "Becoming.LaxSim.dwell_lax_kernel",
+     "Becoming.PathLaxSim.CommonEpochs",
+     "Becoming.PathLaxSim.dwellSim",
+     "Becoming.PathLaxSim.dwell_lax_kernel",
+     "Becoming.Viability.kernel_of_stepMap",
+     "Becoming.dwell_of_member_trace",
+     "Becoming.kernel_of_dwell",
+     "Becoming.dwellLaw_step_of_starts",
+     "Becoming.dwell_kernel_of_starts",
+     "Becoming.minDwellLaw",
+     "Becoming.SwitchedDrainWitness.hold_true",
+     "Becoming.SwitchedDrainWitness.min_dwell_leaves",
+     "Becoming.SwitchedDrainWitness.aligned_not_duration",
+     "Becoming.SwitchedDrainWitness.dwell_unit_leaves",
+     "Becoming.SwitchedDrainWitness.unit_absorb_forced",
+     "Becoming.SwitchedDrainWitness.unit_wide_epochs_never_absorb",
+     "Becoming.SwitchedDrainWitness.narrowSim",
+     "Becoming.SwitchedDrainWitness.narrow_unit_certifies"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 11,
+    "declarations": [
+     "Becoming.iterMap_absorb_iff",
+     "Becoming.iterMap_absorb_slack",
+     "Becoming.iterMap_absorb_slack_of_step",
+     "Becoming.dropStep",
+     "Becoming.slack_two_contrast",
+     "Becoming.peakIter",
+     "Becoming.peakIter_le_of_absorb",
+     "Becoming.LaxSim.UnitCertifiesAt",
+     "Becoming.LaxSim.UnitCertifiesAt.kernel",
+     "Becoming.LaxSim.unitCertifiesAt_of_closing",
+     "Becoming.PathLaxSim.CertifiesAt",
+     "Becoming.PathLaxSim.CertifiesAt.kernel",
+     "Becoming.LaxSim.unit_chain",
+     "Becoming.LaxSim.coarsen",
+     "Becoming.LaxSim.coarsen_certifiesAt_unit",
+     "Becoming.LaxSim.coarsen_closes",
+     "Becoming.LaxSim.coarsen_certifiesAt_iff"
     ],
     "shared_laws": [
      "closure"
@@ -37391,6 +37447,20 @@
      "Becoming.WhatLasts.no_shared_need_condition_decides_forward",
      "Becoming.WhatLasts.PairsSharing.everyone",
      "Becoming.WhatLasts.PairsSharing.same_totals"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 7,
+    "declarations": [
+     "Becoming.WhatLasts.wholes_shared_needs_join",
+     "Becoming.WhatLasts.kinds_joined_not_forward",
+     "Becoming.«保之所闭»"
     ],
     "shared_laws": [
      "closure",
@@ -40607,7 +40677,6 @@
      "closure"
     ],
     "grammar": true,
-    "grammar_vocabulary_only": true,
     "dependence": "grammar"
    },
    {
@@ -44974,6 +45043,44 @@
      "LayerJoins.classical_generatedBy",
      "LayerJoins.classical_linearIndependent"
     ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "LayerJoins.finite_farkas",
+     "LayerJoins.not_inCone_of_separated",
+     "LayerJoins.exposedAt_iff_irredundant",
+     "LayerJoins.exposedAt_of_irredundant",
+     "LayerJoins.irredundant_of_exposedAt",
+     "LayerJoins.exists_irredundant_subfamily"
+    ],
+    "outside": [
+     "LayerJoins.finite_farkas",
+     "LayerJoins.not_inCone_of_separated",
+     "LayerJoins.exposedAt_iff_irredundant",
+     "LayerJoins.exposedAt_of_irredundant",
+     "LayerJoins.irredundant_of_exposedAt",
+     "LayerJoins.exists_irredundant_subfamily"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "LayerJoins.exists_exposed_presentation",
+     "LayerJoins.all_pairs_joint_iff_classical_of_finitelyGenerated",
+     "LayerJoins.GeneratedBy.strictUnit",
+     "LayerJoins.strictUnit_of_classical_equiv",
+     "LayerJoins.classical_finitelyGenerated",
+     "LayerJoins.classical_strictUnit"
+    ],
+    "outside": [
+     "LayerJoins.exists_exposed_presentation",
+     "LayerJoins.all_pairs_joint_iff_classical_of_finitelyGenerated",
+     "LayerJoins.GeneratedBy.strictUnit",
+     "LayerJoins.strictUnit_of_classical_equiv",
+     "LayerJoins.classical_finitelyGenerated",
+     "LayerJoins.classical_strictUnit"
+    ]
    }
   ],
   "pareto-and-two-spheres-cycle": [
@@ -46015,7 +46122,11 @@
      "Becoming.PolyComposition.StrideTwoWitness.triple_margin_seven",
      "Becoming.PolyComposition.StrideTwoWitness.three_part_stride_one_seven",
      "Becoming.PolyComposition.StrideTwoWitness.triple_absorb_fails_six",
-     "Becoming.PolyComposition.StrideTwoWitness.triple2_absorb_fails_six"
+     "Becoming.PolyComposition.StrideTwoWitness.triple2_absorb_fails_six",
+     "Becoming.PolyComposition.StrideTwoWitness.tripleStep",
+     "Becoming.PolyComposition.StrideTwoWitness.tripleStep_det",
+     "Becoming.PolyComposition.StrideTwoWitness.tripleStep_live",
+     "Becoming.PolyComposition.StrideTwoWitness.three_part_coarsened_certifies_191"
     ],
     "shared_laws": [
      "closure"
@@ -46189,7 +46300,18 @@
      "Becoming.PolyComposition.OpenSubLaxSim.held_chain",
      "Becoming.PolyComposition.OpenSubLaxSim.coarsenPath",
      "Becoming.PolyComposition.StrideTwoWitness.simX240x2",
-     "Becoming.PolyComposition.StrideTwoWitness.partPathSim"
+     "Becoming.PolyComposition.StrideTwoWitness.partPathSim",
+     "Becoming.PolyComposition.heldDraw",
+     "Becoming.PolyComposition.heldRel",
+     "Becoming.PolyComposition.heldDraw_trace_det",
+     "Becoming.PolyComposition.heldRel_step_heldMacro",
+     "Becoming.PolyComposition.SubstrateLaxSim.block_chain",
+     "Becoming.PolyComposition.SubstrateLaxSim.coarsenPath_absorb_iff",
+     "Becoming.PolyComposition.SubstrateLaxSim.coarsenPath_absorb_slack",
+     "Becoming.PolyComposition.OpenSubLaxSim.coarsenPath_absorb_iff",
+     "Becoming.PolyComposition.OpenSubLaxSim.coarsenPath_absorb_slack",
+     "Becoming.PolyComposition.coarsened_closed_absorb_unit",
+     "Becoming.PolyComposition.StrideTwoWitness.part_coarsened_closed_absorb_unit"
     ],
     "shared_laws": [],
     "grammar": false,
@@ -80476,19 +80598,20 @@
     "law": 3,
     "declarations": [
      "Becoming.grouped_pos",
+     "Becoming.grouped_pos_of_mem",
      "Becoming.Flow.wholes_acting",
      "Becoming.Flow.wholes_taking",
      "Becoming.Flow.wholes_fedBy_members",
      "Becoming.Flow.wholes_fedClosed_image",
      "Becoming.Flow.wholes_withinFeeding",
-     "Becoming.WhatLasts.SharesNeed.wholes"
+     "Becoming.WhatLasts.SharesNeed.wholes",
+     "Becoming.«保之所闭»"
     ],
     "shared_laws": [
      "closure",
      "balance"
     ],
     "grammar": true,
-    "grammar_vocabulary_only": true,
     "dependence": "grammar"
    },
    {
@@ -80502,7 +80625,8 @@
      "Becoming.Web.supported_of_whole",
      "Becoming.Web.dependent_of_whole",
      "Becoming.Web.wholesWith_supported_iff",
-     "Becoming.Web.wholes_covers"
+     "Becoming.Web.wholes_covers",
+     "Becoming.Web.ReadsNeediest"
     ],
     "shared_laws": [],
     "grammar": false,
@@ -80511,12 +80635,93 @@
    {
     "law": 5,
     "declarations": [
+     "Becoming.Web.NeedBounded",
+     "Becoming.Web.NeedCovers",
+     "Becoming.Web.NeedBounded.attained",
+     "Becoming.Web.met_of_bounded",
+     "Becoming.Web.met_of_covers",
+     "Becoming.Web.unmet_of_bounded",
+     "Becoming.Web.unmet_of_covers",
+     "Becoming.Web.wholesWith_kept",
+     "Becoming.Web.kept_of_whole",
+     "Becoming.Web.wholesWith_renewed",
+     "Becoming.Web.renewed_of_whole",
+     "Becoming.Web.wholesWith_consumed",
+     "Becoming.Web.consumed_of_whole",
+     "Becoming.Web.wholesWith_broken_iff",
+     "Becoming.Web.lost_of_whole"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 6,
+    "declarations": [
      "Becoming.WhatLasts.memberDraw_wholes",
      "Becoming.WhatLasts.DrawGate.DrainedBy.wholes"
     ],
     "shared_laws": [],
     "grammar": false,
     "dependence": "no shared law"
+   },
+   {
+    "law": 7,
+    "declarations": [
+     "Becoming.count_le_length",
+     "Becoming.Flow.not_more_of_bounded",
+     "Becoming.Flow.wholes_not_more",
+     "Becoming.Flow.wholes_takers_regroup",
+     "Becoming.Flow.More.wholes_unbounded",
+     "Becoming.Flow.More.wholes_no_capacity",
+     "Becoming.sign_total_le_count",
+     "Becoming.count_grouped_le",
+     "Becoming.Flow.wholes_takers_le",
+     "Becoming.Flow.wholes_renewers_le",
+     "Becoming.total_grouped_swap",
+     "Becoming.Flow.wholes_capacity"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 8,
+    "declarations": [
+     "Becoming.Flow.wholes_give_eq_zero_iff",
+     "Becoming.WhatLasts.wholes_at_member",
+     "Becoming.WhatLasts.wholes_lasting_premises",
+     "Becoming.WhatLasts.wholes_fed_by_other_kinds",
+     "Becoming.WhatLasts.wholes_kinds_loop"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 9,
+    "declarations": [
+     "Becoming.Flow.wholesNet",
+     "Becoming.add_sub_turn",
+     "Becoming.book_iff",
+     "Becoming.Flow.wholesNet_balancesOn_iff",
+     "Becoming.Flow.wholesNet_fedBy",
+     "Becoming.Flow.wholesNet_withinFeeding"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
    }
   ],
   "widening-along-a-reading": [
@@ -81801,7 +82006,7 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.30.0-rc2",
-   "modules_sha256": "2c5869cfcad5d8d82cfc6ecae7f2f1756b0026c647ffb2141e4fc0df6b07803e",
+   "modules_sha256": "2d6a943c828203ee7cbc68d35d549914a5f7183240efa0724cfdf81c42c0331b",
    "check_sha256": "2774f8e65f4bc3a34f6816fb469eff2975e1ef96f19edd6ad58717e7c4c9472f",
    "ran": true
   },
