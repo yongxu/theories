@@ -12,7 +12,7 @@ In reading order; the numbering is for reading, not an order of proof.
 
 | | Chapter | What its results concern | Results stated | Reading time |
 |---|---|---|---|---|
-| 1 | [The root: continuation relative to a class](01-ROOT.md) | The root: relation, condition, class, continuation, core | 91 | 196–255 minutes |
+| 1 | [The root: continuation relative to a class](01-ROOT.md) | The root: relation, condition, class, continuation, core | 91 | 196–254 minutes |
 | 2 | [Generation, keeping and degeneration](02-MAP.md) | The map: generation, keeping, degeneration, orders, capture and the lock | 109 | 257–335 minutes |
 | 3 | [Knowing, learning and testing](03-KNOWING.md) | Knowing and testing | 147 | 342–444 minutes |
 | 4 | [Life and evolution](04-LIFE.md) | Life and evolution | 59 | 168–218 minutes |

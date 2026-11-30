@@ -30,7 +30,7 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- What conservation's equation fixes of standings in worlds with exchange, beyond not fixing them up to a unit on a class holding the premised pair; on a class holding no two worlds that are a pair as in the fourth law (on the same relata, agreeing on every such relation, standing at 1 and 2 and at 1 and 4 at the same two occurrences), a reading up to a unit is not ruled out here.
+- What conservation's equation fixes of standings in worlds with exchange, beyond not fixing them up to a unit on a class holding the premised pair; on a class holding no two worlds that meet the pair law's premises, no reading up to a unit is ruled out.
 - With exchange one relabelling is shown, squaring, with takes chosen so that conservation's step agrees between the two worlds: no family of relabellings, and no refuting pair among worlds with giving, needs or requirements, with more than one relatum taken from, with what is taken entering a standing, or with amounts other than whole numbers.
 - Relations that read a value or a difference of amounts, such as "standing is n", which a re-identification carries and which read the count.
 - Every relation a World carries, the grammar root itself, another model of the World, or a unit that changes from step to step.
