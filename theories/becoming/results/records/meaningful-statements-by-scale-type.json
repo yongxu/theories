@@ -1,0 +1,325 @@
+{
+  "schema_version": 2,
+  "id": "meaningful-statements-by-scale-type",
+  "title": {
+    "en": "Scale types: meaningful statements and whole-number representations"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "statement": {
+    "en": "A statement about scores is meaningful at a scale when every admissible move keeps its truth. Ordinal moves keep and reflect representations; on a listed carrier, ordinal meaningfulness is fixedness by the induced order, and a decidable relation is represented exactly when it is a total preorder."
+  },
+  "laws": [
+    {
+      "en": "The ordinal moves of the whole numbers (keeping the order of every two values, exactly the strictly increasing maps), the interval moves x ↦ k·x + c and the ratio moves x ↦ k·x, with 0 < k, each contain the identity and are closed under composition; every ratio move is an interval move and every interval move an ordinal move.",
+      "declarations": [
+        "Becoming.ScaleTypes.OrdinalMove",
+        "Becoming.ScaleTypes.IntervalMove",
+        "Becoming.ScaleTypes.RatioMove",
+        "Becoming.ScaleTypes.OrdinalMove.id",
+        "Becoming.ScaleTypes.OrdinalMove.comp",
+        "Becoming.ScaleTypes.IntervalMove.id",
+        "Becoming.ScaleTypes.IntervalMove.comp",
+        "Becoming.ScaleTypes.RatioMove.id",
+        "Becoming.ScaleTypes.RatioMove.comp",
+        "Becoming.ScaleTypes.RatioMove.interval",
+        "Becoming.ScaleTypes.IntervalMove.ordinal",
+        "Becoming.ScaleTypes.OrdinalMove.step",
+        "Becoming.ScaleTypes.ordinalMove_of_step"
+      ]
+    },
+    {
+      "en": "An ordinal move never moves a value down, so some ordinal move takes g x back to x exactly when g x = x, and the only ordinal move with an ordinal inverse is the identity; the successor is an ordinal move that no ordinal move undoes at 0. An ordinal move fixes 0 exactly when it keeps the sign of every value.",
+      "declarations": [
+        "Becoming.ScaleTypes.OrdinalMove.le_self",
+        "Becoming.ScaleTypes.OrdinalMove.undone_iff",
+        "Becoming.ScaleTypes.OrdinalMove.inverse_iff",
+        "Becoming.ScaleTypes.successor_not_undone",
+        "Becoming.ScaleTypes.OrdinalMove.sign_iff_zero"
+      ]
+    },
+    {
+      "en": "Meaningfulness at a family of moves gives meaningfulness at every narrower family, and the ladder is strict: a comparison of differences is meaningful at the interval rung and not the ordinal, a comparison of ratios at the ratio rung and not the interval, and a value equation not even at the ratio rung.",
+      "declarations": [
+        "Becoming.ScaleTypes.Meaningful",
+        "Becoming.ScaleTypes.Meaningful.of_wider",
+        "Becoming.ScaleTypes.Meaningful.interval_of_ordinal",
+        "Becoming.ScaleTypes.Meaningful.ratio_of_interval",
+        "Becoming.ScaleTypes.ladder_strict"
+      ]
+    },
+    {
+      "en": "Ordinal moves keep and reflect representations of an order, scores with le a b exactly when φ a ≤ φ b. So where φ represents an order and an ordinal move of φ falsifies a statement, not every representation of the order satisfies it; with the move as parameter, representing is parameter independent, and the dynamics-indexed form is the firewall's cannot-entail law at that law.",
+      "declarations": [
+        "Becoming.ScaleTypes.Represents",
+        "Becoming.ScaleTypes.rescale",
+        "Becoming.ScaleTypes.Rescaled",
+        "Becoming.ScaleTypes.represents_rescale",
+        "Becoming.ScaleTypes.Represents.of_rescale",
+        "Becoming.ScaleTypes.rescaled_not_entails",
+        "Becoming.ScaleTypes.rescaled_paramIndep",
+        "Becoming.ScaleTypes.rescaled_not_entails_dep"
+      ]
+    },
+    {
+      "en": "On a carrier listed by a finite list, a statement about scores that does not tell pointwise-equal scores apart keeps its truth under every ordinal move exactly when it is closed under inducing the same order; so two representations of one order agree on every such statement.",
+      "declarations": [
+        "Becoming.ScaleTypes.SameOrder",
+        "Becoming.ScaleTypes.Extensional",
+        "Becoming.ScaleTypes.topBelow",
+        "Becoming.ScaleTypes.topBelow_at",
+        "Becoming.ScaleTypes.matching",
+        "Becoming.ScaleTypes.matching_ordinal",
+        "Becoming.ScaleTypes.meaningful_iff_order_closed",
+        "Becoming.ScaleTypes.meaningful_fixed_by_order"
+      ]
+    },
+    {
+      "en": "A statement fixed by the comparisons of differences is meaningful at the interval rung, but not conversely: on three listed points, that one difference is three times another is interval-meaningful and extensional, holds at (0, 1, 3) and fails at (0, 1, 4), which agree on every comparison of differences.",
+      "declarations": [
+        "Becoming.ScaleTypes.DiffAgree",
+        "Becoming.ScaleTypes.IntervalMove.diffAgree",
+        "Becoming.ScaleTypes.difference_closed_meaningful",
+        "Becoming.ScaleTypes.ratioThree",
+        "Becoming.ScaleTypes.ratioThree_interval",
+        "Becoming.ScaleTypes.interval_meaningful_not_difference_closed"
+      ]
+    },
+    {
+      "en": "A decidable relation on a listed carrier has a whole-number representation exactly when it is a total preorder, the count of listed elements at or below representing it. With decidable contextual dominance, a whole-number score that never loses liveness in any context when moving up exists exactly where the liveness profiles are nested.",
+      "declarations": [
+        "Becoming.ScaleTypes.Represents.total_preorder",
+        "Becoming.ScaleTypes.below",
+        "Becoming.ScaleTypes.listed_represented",
+        "Becoming.ScaleTypes.represented_iff_total_preorder",
+        "Becoming.ScaleTypes.nat_score_safe_iff_nested"
+      ]
+    },
+    {
+      "en": "Off a listing, the lexical order with protection above any number of gains is a decidable total preorder on the whole numbers that no whole-number score represents; above an endless strict ascent bounded by one element, no score represents the order.",
+      "declarations": [
+        "Becoming.ScaleTypes.notAbove_decidable",
+        "Becoming.ScaleTypes.listing_needed",
+        "Becoming.ScaleTypes.no_representation_above_ascent"
+      ]
+    },
+    {
+      "en": "On three points, the scores (0, 1, 3) and (0, 1, 4) agree on every comparison of values and of differences and no whole-number interval move takes either to the other, while a score agrees with (0, 1, 2) on every comparison of differences exactly when it is a whole-number interval move of it.",
+      "declarations": [
+        "Becoming.ScaleTypes.Point",
+        "Becoming.ScaleTypes.low",
+        "Becoming.ScaleTypes.high",
+        "Becoming.ScaleTypes.spaced",
+        "Becoming.ScaleTypes.finite_difference_not_interval_unique",
+        "Becoming.ScaleTypes.spaced_fit",
+        "Becoming.ScaleTypes.equally_spaced_interval_unique"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Scores take whole-number values on any carrier; a family of moves is any predicate on maps of the whole numbers; a statement is meaningful at a family when every move in it keeps the statement's truth at every score."
+    },
+    {
+      "en": "For order-dependence and finite representation: a list containing every element of the carrier, statements that do not tell pointwise-equal scores apart, and a decidable relation or decidable contextual dominance."
+    },
+    {
+      "en": "For the dynamics-indexed firewall: a satisfiable law over any type, with the ordinal move as the parameter, the identity at the witness and the falsifying move as the rival."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Stevens's groups: on the whole numbers the families are monoids whose only member with an inverse of its kind is the identity, proved for ordinal moves and one step from it for the others; values that can be moved back are not built.",
+      "kind": "scope"
+    },
+    {
+      "en": "A statement meaningful at the interval rung need not be fixed by the comparisons of differences, even on a listed carrier.",
+      "kind": "converse",
+      "witness": "Becoming.ScaleTypes.interval_meaningful_not_difference_closed"
+    },
+    {
+      "en": "Finite difference data need not fix an interval scale: (0, 1, 3) and (0, 1, 4) agree on every comparison and neither is an interval move of the other.",
+      "kind": "non-implication",
+      "witness": "Becoming.ScaleTypes.finite_difference_not_interval_unique"
+    },
+    {
+      "en": "Which finite difference data fix an interval scale in general: only (0, 1, 2), where they do, and (0, 1, 3), where they do not, are settled.",
+      "kind": "scope"
+    },
+    {
+      "en": "A decidable total preorder off a listed carrier need not have a whole-number representation.",
+      "kind": "non-implication",
+      "witness": "Becoming.ScaleTypes.listing_needed"
+    },
+    {
+      "en": "The dynamics-indexed firewall concludes no more than the plain form, which gives it at once; what the join adds is that representing does not vary with the ordinal move.",
+      "kind": "non-implication",
+      "witness": "Becoming.ScaleTypes.rescaled_not_entails_dep"
+    },
+    {
+      "en": "Whether every case of the parameter-independence firewall is a measurement case: its parameter is any type, while the moves are maps of the whole numbers.",
+      "kind": "scope"
+    },
+    {
+      "en": "Additive and difference representations under cancellation conditions, and representations of countable orders in the rationals, are not stated.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "decidability"
+  ],
+  "validation_scope": {
+    "en": "A focused scratch build of the joint overlay (273 modules) audits this module, 63 theorems in 89 declarations, with an empty axiom report; Init and core modules only. The lister's proof heads show the calls named in the dependencies, among them the kernel's Closed.cannot_entail, ParamIndep.cannot_entail_dep, total_safe_iff_nested and BoundedRankChain.strict_ascent_length_le. An independent AI checker read the file in full and checked the proofs by hand; a confirming pass found nothing unhandled. The core run, the full suite and a person's review are not yet done. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report."
+  },
+  "next_delta": {
+    "en": "Characterize which finite difference data fix an interval scale, and state additive and difference representations under cancellation conditions on the Mathlib side, through a theorem of the alternative."
+  },
+  "correspondence": {
+    "en": "Stevens's scale types (1946) and the meaningfulness criterion of representational measurement theory (Suppes and Zinnes 1963; Krantz, Luce, Suppes and Tversky, Foundations of Measurement, 1971; Roberts 1979, as recalled): a statement about measured values is meaningful when every admissible transformation of the scale keeps its truth. The finite ordinal representation theorem, a weak order on a finite set represented by a numerical score, is stated here with whole-number scores counted from a list; Cantor's countable case into the rationals is Mathlib's Order.embedding_from_countable_to_dense, cited, not restated. On whole numbers the admissible moves form monoids, not Stevens's groups. The still-world relabelling and the finer unit of the standings record are the ordinal rung fixing 0 and the ratio rung. Locators unverified."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScaleTypes.lean",
+  "aliases": [
+    "scale types",
+    "meaningfulness",
+    "the measurement firewall",
+    "Becoming.ScaleTypes.meaningful_iff_order_closed",
+    "Becoming.ScaleTypes.represented_iff_total_preorder"
+  ],
+  "dependencies": [
+    {
+      "id": "standings-not-read-off-the-occurrence-model",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "OrdinalMove.step, OrdinalMove.sign_iff_zero and ratioThree_interval use UnreadStandings.lt_relabelled; IntervalMove.ordinal, affine_le and ladder_strict use UnreadStandings.le_scaled. OrdinalMove.sign_iff_zero states the premises of World.stillAt_relabel_agree in the ladder's terms."
+      }
+    },
+    {
+      "id": "evaluative-independence-universal",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "rescaled_not_entails_dep is the kernel's ParamIndep.cannot_entail_dep at rescaled_paramIndep, the law the record states as Independent.cannot_entail_dep; rescaled_not_entails calls the kernel's Closed.cannot_entail at represents_rescale."
+      }
+    },
+    {
+      "id": "protection-priority-excludes-uniform-aggregation",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "listing_needed calls ScoreRepresentation.no_nat_score_represents, meeting its two hypotheses through above_satisfies_comparison and never_outranked."
+      }
+    },
+    {
+      "id": "classification-robust-generative-comparison",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "listing_needed's reflexivity clause is Lexical.Above.irrefl, from the record's lexical order."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "what-discrete-steps-and-whole-amounts-represent",
+      "detail": {
+        "en": "An endless strict descent has no whole-number reading there (Amounts.no_whole_reading), the dual of no_representation_above_ascent; it is stronger and is cited, not restated."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScaleTypes.lean",
+      "role": "proof",
+      "sha256": "a0ab33a103dbc2423f5b789fd557d5305d73d4dc347b4d894d2fb2f17f2783d0",
+      "declarations": [
+        "Becoming.ScaleTypes.OrdinalMove",
+        "Becoming.ScaleTypes.IntervalMove",
+        "Becoming.ScaleTypes.RatioMove",
+        "Becoming.ScaleTypes.OrdinalMove.id",
+        "Becoming.ScaleTypes.OrdinalMove.comp",
+        "Becoming.ScaleTypes.IntervalMove.id",
+        "Becoming.ScaleTypes.IntervalMove.comp",
+        "Becoming.ScaleTypes.RatioMove.id",
+        "Becoming.ScaleTypes.RatioMove.comp",
+        "Becoming.ScaleTypes.RatioMove.interval",
+        "Becoming.ScaleTypes.IntervalMove.ordinal",
+        "Becoming.ScaleTypes.OrdinalMove.step",
+        "Becoming.ScaleTypes.ordinalMove_of_step",
+        "Becoming.ScaleTypes.OrdinalMove.le_self",
+        "Becoming.ScaleTypes.OrdinalMove.undone_iff",
+        "Becoming.ScaleTypes.OrdinalMove.inverse_iff",
+        "Becoming.ScaleTypes.successor_not_undone",
+        "Becoming.ScaleTypes.OrdinalMove.sign_iff_zero",
+        "Becoming.ScaleTypes.Meaningful",
+        "Becoming.ScaleTypes.Meaningful.of_wider",
+        "Becoming.ScaleTypes.Meaningful.interval_of_ordinal",
+        "Becoming.ScaleTypes.Meaningful.ratio_of_interval",
+        "Becoming.ScaleTypes.ladder_strict",
+        "Becoming.ScaleTypes.Represents",
+        "Becoming.ScaleTypes.rescale",
+        "Becoming.ScaleTypes.Rescaled",
+        "Becoming.ScaleTypes.represents_rescale",
+        "Becoming.ScaleTypes.Represents.of_rescale",
+        "Becoming.ScaleTypes.rescaled_not_entails",
+        "Becoming.ScaleTypes.rescaled_paramIndep",
+        "Becoming.ScaleTypes.rescaled_not_entails_dep",
+        "Becoming.ScaleTypes.SameOrder",
+        "Becoming.ScaleTypes.Extensional",
+        "Becoming.ScaleTypes.topBelow",
+        "Becoming.ScaleTypes.topBelow_at",
+        "Becoming.ScaleTypes.matching",
+        "Becoming.ScaleTypes.matching_ordinal",
+        "Becoming.ScaleTypes.meaningful_iff_order_closed",
+        "Becoming.ScaleTypes.meaningful_fixed_by_order",
+        "Becoming.ScaleTypes.DiffAgree",
+        "Becoming.ScaleTypes.IntervalMove.diffAgree",
+        "Becoming.ScaleTypes.difference_closed_meaningful",
+        "Becoming.ScaleTypes.ratioThree",
+        "Becoming.ScaleTypes.ratioThree_interval",
+        "Becoming.ScaleTypes.interval_meaningful_not_difference_closed",
+        "Becoming.ScaleTypes.Represents.total_preorder",
+        "Becoming.ScaleTypes.below",
+        "Becoming.ScaleTypes.listed_represented",
+        "Becoming.ScaleTypes.represented_iff_total_preorder",
+        "Becoming.ScaleTypes.nat_score_safe_iff_nested",
+        "Becoming.ScaleTypes.notAbove_decidable",
+        "Becoming.ScaleTypes.listing_needed",
+        "Becoming.ScaleTypes.no_representation_above_ascent",
+        "Becoming.ScaleTypes.Point",
+        "Becoming.ScaleTypes.low",
+        "Becoming.ScaleTypes.high",
+        "Becoming.ScaleTypes.spaced",
+        "Becoming.ScaleTypes.finite_difference_not_interval_unique",
+        "Becoming.ScaleTypes.spaced_fit",
+        "Becoming.ScaleTypes.equally_spaced_interval_unique"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScaleTypes.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.ScaleTypes",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026, row MP, lane measurement, at Ren's word (sources/15-codex-theory-conversations/2026-11-30-pieces-from-logic-topology-mathematics-philosophy.md) to add the pieces the map misses from logic, topology, other mathematics and philosophy of science. A scout and a critic froze the lane's brief, an implementer built Becoming.ScaleTypes, an independent checker read it in full (its findings taken; the finite-difference wall pushed to its end with the equally spaced case) and a confirming pass found it ready after one docstring nit."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/measurement/record-draft-2.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    }
+  ],
+  "text_versions": []
+}

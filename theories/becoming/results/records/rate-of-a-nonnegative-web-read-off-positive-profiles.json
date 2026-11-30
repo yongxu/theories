@@ -1,0 +1,286 @@
+{
+  "schema_version": 2,
+  "id": "rate-of-a-nonnegative-web-read-off-positive-profiles",
+  "title": {
+    "en": "The rate of a nonnegative web, read off positive profiles"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "statement": {
+    "en": "The rate of a nonnegative real square matrix lies between any bounds within which it carries a positive profile, is the eigenvalue of every positive eigenvector, bounds every complex eigenvalue's modulus, and is below one exactly where some positive profile or weighting strictly falls."
+  },
+  "laws": [
+    {
+      "en": "For a real square matrix with nonnegative entries, acting on profiles with the sup norm, where a positive profile v has lo·v ≤ Mv ≤ hi·v entrywise, the rate lies between lo and hi. The lower half holds for every nonnegative nonzero profile and every lo, so no nonnegative nonzero eigenvector has an eigenvalue above the rate; the least and greatest row sums bound the rate.",
+      "declarations": [
+        "Becoming.Representation.Perron.step",
+        "Becoming.Representation.Perron.step_pow",
+        "Becoming.Representation.Perron.rate_le_of_profile",
+        "Becoming.Representation.Perron.le_rate_of_profile",
+        "Becoming.Representation.Perron.rate_between",
+        "Becoming.Representation.Perron.rate_rowsum_between",
+        "Becoming.Representation.Perron.eigen_le_rate"
+      ]
+    },
+    {
+      "en": "The rate is the eigenvalue of every positive eigenvector. With it the powers' norms tend to zero exactly where that eigenvalue is below one, and where a nonnegative nonzero profile grows by a factor above one the powers' norms exceed every bound.",
+      "declarations": [
+        "Becoming.Representation.Perron.rate_eq_of_eigen",
+        "Becoming.Representation.Perron.vanishes_iff_eigen",
+        "Becoming.Representation.Perron.runaway_of_profile"
+      ]
+    },
+    {
+      "en": "The rate is below one exactly where some positive profile strictly falls, Mv < v entrywise, and exactly where some positive weighting w strictly falls, the sum over i of w_i M_ij below w_j for every j. For every real square matrix the transpose has the same rate.",
+      "declarations": [
+        "Becoming.Representation.Perron.rate_lt_one_iff_profile",
+        "Becoming.Representation.Perron.rate_lt_one_iff_transpose",
+        "Becoming.Representation.Perron.rate_transpose",
+        "Becoming.Representation.Perron.rate_lt_one_iff_left_profile"
+      ]
+    },
+    {
+      "en": "A weighting whose weighted column sums are at most its weights is a storage of the web read as a Willems component on nonnegative profiles with supply zero, so every state within a sublevel of the weighted total lies in that sublevel's viability kernel: no course of the web from it leaves the sublevel. Below rate one a strictly falling positive storage exists.",
+      "declarations": [
+        "Becoming.Representation.Perron.Profiles",
+        "Becoming.Representation.Perron.weighted_le",
+        "Becoming.Representation.Perron.linearComponent",
+        "Becoming.Representation.Perron.storage_of_left_profile",
+        "Becoming.Representation.Perron.falling_storage_of_rate_lt_one"
+      ]
+    },
+    {
+      "en": "For every real square matrix the step's operator norm is at most b ≥ 0 exactly where every absolute row sum is, and every complex eigenvalue has modulus at most the rate. So where a nonnegative matrix has a positive eigenvector at ρ, the rate is ρ and bounds every complex eigenvalue's modulus. Between nonnegative matrices the rate is monotone in the entries.",
+      "declarations": [
+        "Becoming.Representation.Perron.abs_rowsum_le",
+        "Becoming.Representation.Perron.norm_step_le_iff",
+        "Becoming.Representation.Perron.norm_complex_mulVec_le",
+        "Becoming.Representation.Perron.complex_pow_mulVec_eigen",
+        "Becoming.Representation.Perron.eigen_abs_le_rate",
+        "Becoming.Representation.Perron.rate_is_spectral_radius",
+        "Becoming.Representation.Perron.norm_step_eq_ones",
+        "Becoming.Representation.Perron.rate_mono"
+      ]
+    },
+    {
+      "en": "A matrix with positive entries has a positive eigenvector at a positive eigenvalue, and every nonnegative nonzero eigenvector has that eigenvalue and is a positive multiple of it. The same holds of a nonnegative matrix some positive power of which has positive entries, and its rate is that eigenvalue.",
+      "declarations": [
+        "Becoming.Representation.Perron.exists_pos_eigen_of_pos",
+        "Becoming.Representation.Perron.pos_eigen_unique",
+        "Becoming.Representation.Perron.exists_pos_eigen_of_primitive",
+        "Becoming.Representation.Perron.pos_eigen_unique_of_primitive",
+        "Becoming.Representation.Perron.primitive_rate_is_root"
+      ]
+    },
+    {
+      "en": "Checks: the juvenile-adult step with rows (0, 2) and (1, 1) has rate 2, the step with rows (1/2, 1/4) and (1/4, 1/2) rate 3/4, and the golden step with rows (2, 1) and (1, 1) rate (3 + √5)/2.",
+      "declarations": [
+        "Becoming.Representation.Perron.leslie_rate",
+        "Becoming.Representation.Perron.neumann_rate",
+        "Becoming.Representation.Perron.golden_rate"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "A finite index type with decidable equality, nonempty where a profile or a Perron law needs it. A real square matrix acts on profiles from the index to the reals with the sup norm as a continuous linear map; its rate is the least k-th root of its k-th power's norm, in the normed ring of such maps."
+    },
+    {
+      "en": "The profile, eigenvector, storage and monotonicity laws take nonnegative entries; the norm law, the transpose law and the complex eigenvalue bound hold for every real square matrix."
+    },
+    {
+      "en": "Perron's laws take positive entries, or nonnegative entries with some positive power whose entries are positive; the existence proof uses compactness of the simplex. Lean's three standard axioms are used on this side."
+    },
+    {
+      "en": "The storage reads the web as a Willems component on nonnegative profiles, its storage the weighted total and its supply zero, for a weighting whose weighted column sums are at most its weights."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "A positive power with positive entries does not give a positive eigenvector at a positive eigenvalue without nonnegative entries: the 1×1 matrix −1 has a positive square.",
+      "kind": "non-implication",
+      "witness": "Becoming.Representation.Perron.primitive_needs_nonneg"
+    },
+    {
+      "en": "A positive zero-th power does not give it: the 1×1 zero matrix's zero-th power is positive, and it has no positive eigenvector at a positive eigenvalue.",
+      "kind": "non-implication",
+      "witness": "Becoming.Representation.Perron.primitive_needs_positive_power"
+    },
+    {
+      "en": "The simplicity of the Perron root and its strict dominance over the other eigenvalues of a primitive web are not stated; only that every complex eigenvalue's modulus is at most the rate.",
+      "kind": "scope",
+      "witness": "Becoming.Representation.Perron.eigen_abs_le_rate"
+    },
+    {
+      "en": "That every nonnegative matrix has a nonnegative eigenvector at its rate, the reducible case, is not stated; only that a nonnegative nonzero eigenvector's eigenvalue is at most the rate.",
+      "kind": "scope",
+      "witness": "Becoming.Representation.Perron.eigen_le_rate"
+    },
+    {
+      "en": "That the rate is the largest eigenvalue modulus of a matrix with no positive eigenvector, Gelfand's formula, is not stated here.",
+      "kind": "scope"
+    },
+    {
+      "en": "Strict monotonicity of the rate in the entries is not stated; the settling of proportions under a primitive web is not stated.",
+      "kind": "scope",
+      "witness": "Becoming.Representation.Perron.rate_mono"
+    },
+    {
+      "en": "That an actual structured population or coupled web acts by one fixed nonnegative matrix at every step is a correspondence the theorems do not show.",
+      "kind": "correspondence"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "Compiled with lake env lean at the pinned toolchain through the lane queue, exit 0 with no output, at the hash bound here: 55 theorems, no sorry, axiom or private, Lean's three standard axioms allowed. Two readers who did not write it read the file before the finishing pass, which added the absolute row-sum norm law and the complex eigenvalue bound with its corollary and lemmas; those six statements await an independent read. The package receipt is bound at landing. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report."
+  },
+  "next_delta": {
+    "en": "Identify this rate with the rate of the matrix in Mathlib's Matrix.linftyOpNormedRing and the primitivity premise with Matrix.IsPrimitive, once those modules are compiled at the pin; then the Perron root's strict dominance over the other eigenvalues of a primitive web."
+  },
+  "correspondence": {
+    "en": "Perron's theorem for positive matrices (Perron 1907, Math. Ann. 64) and its extension to nonnegative ones (Frobenius 1912), here for positive and primitive matrices with the rate in place of the spectral radius. The two-sided bounds are the Collatz–Wielandt bounds (Collatz 1942; Wielandt 1950). The rate is the spectral radius by Gelfand's formula (1941), cited; here one half, every eigenvalue's modulus at most the rate, holds for every real square matrix, with equality where a nonnegative matrix has a positive eigenvector. A falling positive weighting is a linear storage in Willems's sense (Willems 1972), a linear copositive Lyapunov function of a positive system. The checks are a Leslie-type juvenile-adult step (Leslie 1945) and the golden step of Fibonacci growth. Mathlib's Matrix.IsPrimitive is the primitivity premise spelled out here. Locators unverified: from the AI's knowledge, not checked against the texts."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean",
+  "aliases": [
+    "Perron certificates for the rate of a nonnegative web",
+    "Collatz–Wielandt bounds for the rate",
+    "Perron's theorem for positive and primitive matrices",
+    "Becoming.Representation.Perron.rate_eq_of_eigen",
+    "Becoming.Representation.Perron.primitive_rate_is_root"
+  ],
+  "dependencies": [
+    {
+      "id": "what-discrete-steps-and-whole-amounts-represent",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reads a matrix's step in Representation's normed ring: rate, rate_le, rate_bdd and rate_nonneg for the bounds, rate_smul for the scaling, vanishes_iff for the falling profile, the transpose and vanishes_iff_eigen, and unbounded_of_one_lt for runaway_of_profile."
+      },
+      "interface": {
+        "output": {
+          "en": "In any normed ring with a unit of norm one the powers' norms tend to zero exactly where the rate is below one, and above rate one they exceed every bound."
+        },
+        "input": {
+          "en": "The step of a real square matrix on sup-norm profiles, an element of the normed ring of continuous linear maps."
+        },
+        "conditions": {
+          "en": "A nonempty index, for the unit of norm one; nonnegative entries for the profile laws."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "two-kinds-breeding-into-each-other-forget-their-start",
+      "detail": {
+        "en": "The two-kind step in counts: there every pair of courses forgets its start, the settling of proportions this record does not state, and under the golden step no population keeps its share."
+      }
+    },
+    {
+      "id": "market-protected-continuation",
+      "detail": {
+        "en": "The invariance kernel and certificates that each sublevel of a falling weighting is."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean",
+      "role": "proof",
+      "sha256": "63cdfcfef2ed95cc61e2619fc90aa00a89ba45925fc8d5dbc2d40595208d1827",
+      "declarations": [
+        "Becoming.Representation.Perron.step",
+        "Becoming.Representation.Perron.step_pow",
+        "Becoming.Representation.Perron.rate_le_of_profile",
+        "Becoming.Representation.Perron.le_rate_of_profile",
+        "Becoming.Representation.Perron.rate_between",
+        "Becoming.Representation.Perron.rate_rowsum_between",
+        "Becoming.Representation.Perron.eigen_le_rate",
+        "Becoming.Representation.Perron.rate_eq_of_eigen",
+        "Becoming.Representation.Perron.vanishes_iff_eigen",
+        "Becoming.Representation.Perron.runaway_of_profile",
+        "Becoming.Representation.Perron.rate_lt_one_iff_profile",
+        "Becoming.Representation.Perron.rate_lt_one_iff_transpose",
+        "Becoming.Representation.Perron.rate_transpose",
+        "Becoming.Representation.Perron.rate_lt_one_iff_left_profile",
+        "Becoming.Representation.Perron.Profiles",
+        "Becoming.Representation.Perron.weighted_le",
+        "Becoming.Representation.Perron.linearComponent",
+        "Becoming.Representation.Perron.storage_of_left_profile",
+        "Becoming.Representation.Perron.falling_storage_of_rate_lt_one",
+        "Becoming.Representation.Perron.abs_rowsum_le",
+        "Becoming.Representation.Perron.norm_step_le_iff",
+        "Becoming.Representation.Perron.norm_complex_mulVec_le",
+        "Becoming.Representation.Perron.complex_pow_mulVec_eigen",
+        "Becoming.Representation.Perron.eigen_abs_le_rate",
+        "Becoming.Representation.Perron.rate_is_spectral_radius",
+        "Becoming.Representation.Perron.norm_step_eq_ones",
+        "Becoming.Representation.Perron.rate_mono",
+        "Becoming.Representation.Perron.exists_pos_eigen_of_pos",
+        "Becoming.Representation.Perron.pos_eigen_unique",
+        "Becoming.Representation.Perron.exists_pos_eigen_of_primitive",
+        "Becoming.Representation.Perron.pos_eigen_unique_of_primitive",
+        "Becoming.Representation.Perron.primitive_rate_is_root",
+        "Becoming.Representation.Perron.leslie_rate",
+        "Becoming.Representation.Perron.neumann_rate",
+        "Becoming.Representation.Perron.golden_rate",
+        "Becoming.Representation.Perron.primitive_needs_nonneg",
+        "Becoming.Representation.Perron.primitive_needs_positive_power"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean",
+      "role": "proof",
+      "sha256": "c55dceabfd41ac5f0a7db9644c4387498df043410ae8a523d3dda79563819955",
+      "declarations": [
+        "Becoming.Representation.rate",
+        "Becoming.Representation.rate_le",
+        "Becoming.Representation.rate_bdd",
+        "Becoming.Representation.rate_nonneg",
+        "Becoming.Representation.rate_smul",
+        "Becoming.Representation.vanishes_iff",
+        "Becoming.Representation.unbounded_of_one_lt"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean",
+      "role": "proof",
+      "sha256": "f86d07c21541fc33bd8a40e6fa7648c5beb2495d9a98c477a6ba06e561955c01",
+      "declarations": [
+        "OperationalSpace.Willems.RelDissipative",
+        "OperationalSpace.Willems.RelDissipative.ofDet",
+        "OperationalSpace.Willems.RelDissipative.sublevel_certifies_kernel"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "30 November 2026, row MP, lane perron, among the gaps of topology, logic, mathematics and philosophy of science Ren asked to add. A scout proposed the statements and froze its tests before any build; a critic amended them; the lane built the Mathlib-side file PerronCertificate.lean, to land in the representation package as Representation.Perron. A first reader's findings were resolved (the lower Collatz-Wielandt bound for any lo and any nonnegative nonzero profile, primitive uniqueness without 0 < k, the witness for nonnegativity), and the bridges to Mathlib's matrix norm and Matrix.IsPrimitive were pushed to landing, their modules not being compiled at the pin. A second reader's new findings were closed by a finishing pass, which proved the complex eigenvalue bound for every real square matrix; a confirming read found nothing unhandled."
+    },
+    {
+      "en": "The six statements the finishing pass added (abs_rowsum_le, norm_step_le_iff, norm_complex_mulVec_le, complex_pow_mulVec_eigen, eigen_abs_le_rate, rate_is_spectral_radius) have not been read by anyone who did not write them."
+    },
+    {
+      "en": "30 November 2026, payload review: the six statements were read by a reader who did not write them, verdict ready. On its low points, rate_is_spectral_radius's docstring now says that its spectral-radius reading and its primitive case are one-line compositions not stated as theorems; the duplicated eigen lemma and three proofs that repeat abs_rowsum_le are registered for later."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the package receipt at landing; the bytes hashed here are lanes/perron/PerronCertificate.lean, to be copied unchanged to the canonical path, and the hash rebound if the owed bridges are added there"
+    },
+    {
+      "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/perron/record-draft-2.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    }
+  ],
+  "text_versions": []
+}

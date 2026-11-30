@@ -1,0 +1,297 @@
+{
+  "schema_version": 2,
+  "id": "one-reading-whichever-model-holds",
+  "title": {
+    "en": "One reading whichever model holds"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F05",
+  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "statement": {
+    "en": "One decoder of observations, the same under every model, reads a target exactly where the target agrees at any two worlds any two models send to one observation; for the family a Boolean sequence discloses, refuting that reading at finite stages is exactly Markov's principle."
+  },
+  "laws": [
+    {
+      "en": "For any models, worlds and observations and any target on worlds, there is one decoder of observations, the same under every model, holding at the observation of each world under each model exactly where the target holds at that world, exactly where the target agrees at any two worlds that any two models send to one observation. It is the fiber law of exact summaries, on pairs of a model and a world.",
+      "declarations": [
+        "Becoming.RobustReading.RobustExact",
+        "Becoming.RobustReading.robustExact_iff_cross_fibers"
+      ]
+    },
+    {
+      "en": "A certificate of observations is sound for the target under every model exactly where it lies below the fiber box: every world any model sends to an observation it grants is inside the target. The box is itself sound, so every sound certificate withholds an observation exactly where the box fails there; every complete one grants it exactly where some world a model sends there is inside.",
+      "declarations": [
+        "Becoming.RobustReading.sound_iff_below_fiberBox",
+        "Becoming.RobustReading.sound_withholds_iff",
+        "Becoming.RobustReading.complete_grants_iff"
+      ]
+    },
+    {
+      "en": "Where one model sends a world inside the target, and another a world outside it, to one observation, every certificate sound under every model withholds that observation, every complete one grants it, and none is both complete and sound. It is the kernel's split refutation of closed certificates, agreement being the same observation.",
+      "declarations": [
+        "Becoming.RobustReading.two_sided_erases"
+      ]
+    },
+    {
+      "en": "Under two models of one bit, the observation being the world or its negation, each model alone reads the world being true exactly, no decoder reads it whichever model holds, and no certificate sound under both models, for the target or for its failure, grants any observation.",
+      "declarations": [
+        "Becoming.RobustReading.flipObs",
+        "Becoming.RobustReading.IsTrue",
+        "Becoming.RobustReading.each_model_exact_pool_erases"
+      ]
+    },
+    {
+      "en": "For the family a Boolean sequence discloses, one model reading the world as it is and the model n negating it where the sequence is true at n, the world being true is read robustly exactly where the sequence is false throughout.",
+      "declarations": [
+        "Becoming.RobustReading.coded",
+        "Becoming.RobustReading.robustExact_coded_iff"
+      ]
+    },
+    {
+      "en": "On the process of Boolean sequences, the reading that every move is false is refutable at finite stages exactly under Markov's principle, at this one process. Transported along the law above, so is robust reading of the family each run discloses.",
+      "declarations": [
+        "Becoming.Sequences.refutable_passes_iff_markov",
+        "Becoming.RobustReading.refutable_coded_iff_markov"
+      ]
+    },
+    {
+      "en": "At the family each run of Boolean sequences discloses, every run is approached at every horizon by an agreeing run over which the reading is not robust, and no finite stage verifies a robust reading.",
+      "declarations": [
+        "Becoming.RobustReading.adheres_not_coded_robust",
+        "Becoming.RobustReading.coded_not_verifiable"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "No axiom. Models, worlds and observations are of any types, the target is any proposition on worlds, and decoders and certificates are propositions on observations."
+    },
+    {
+      "en": "A decoder is one for the whole family, and soundness and completeness of a certificate are required under every model at once."
+    },
+    {
+      "en": "The disclosed family is read on the process of Boolean sequences at each run's moves. Markov's principle (a Boolean sequence not false throughout has a true term) is the other side of the calibration, neither assumed nor refuted."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "That each model of a family reads a target exactly does not give one reading whichever model holds: under two one-bit models each reads exactly, and nothing sound under both grants an observation.",
+      "kind": "non-implication",
+      "witness": "Becoming.RobustReading.each_model_exact_pool_erases"
+    },
+    {
+      "en": "Refuting a robust reading at finite stages without Markov's principle: at the family a Boolean sequence discloses, that refutability is exactly Markov's principle.",
+      "kind": "non-implication",
+      "witness": "Becoming.RobustReading.refutable_coded_iff_markov"
+    },
+    {
+      "en": "That a robust reading is verified at some finite stage: at the disclosed family every run is approached by runs over which the reading is not robust.",
+      "kind": "non-implication",
+      "witness": "Becoming.RobustReading.coded_not_verifiable"
+    },
+    {
+      "en": "From the failure of a robust reading, a pair of worlds two models send to one observation: at the disclosed family the failure is equivalent to the sequence not being false throughout, and exhibiting a negating model from that is what Markov's principle gives (not stated).",
+      "kind": "scope",
+      "witness": "Becoming.RobustReading.robustExact_coded_iff"
+    },
+    {
+      "en": "That an actual family of models meets these premises, or holds the true model, so that the shared reading is right of the world: that is a recognition for each application.",
+      "kind": "correspondence"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "Focused scratch builds of the core overlay, the lane's alone and the joint build of thirty new core modules, and the payload's scratch build from the worktree, after the folds (payload-scratch-build.json) report 10 theorems and 14 declarations for this module, its Markov calibration at one process having moved into Horizon, with empty axiom reports and no unclean module; a lister run gives each proof's calls. Two independent reads and a confirm pass checked each statement by hand against the stock it calls. The full suite was deliberately not run; the core receipt is bound at landing. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report."
+  },
+  "next_delta": {
+    "en": "State that a family reads a target robustly exactly where each two of its models do, and that at the disclosed family exhibiting a confused pair from the failure of a robust reading is exactly Markov's principle."
+  },
+  "correspondence": {
+    "en": "Robustness analysis (Levins 1966, The strategy of model building in population biology; Wimsatt 1981, Robustness, reliability, and overdetermination; Weisberg 2006, Robustness analysis; from the AI's knowledge, locators unverified) trusts a conclusion that models with different premises share. Here it has an exact form: one reading common to every model exists exactly where no two models send a world inside the target and one outside it to one observation, and pooling models can erase what each alone reads. Orzack and Sober (1993) object that a robust conclusion need not hold of the world; its derivational form is the firewall's law that a satisfiable law independent of a parameter entails a target only where the target holds at every value of it. At the family a Boolean sequence discloses, robust reading is Horizon's reading that every test passes, refuted at finite stages exactly under Markov's principle and never verified, the refutation and verification of Kelly (1996), calibrated at one fixed process as LOGIC.md L-17 asks in question 47. Reading: beside the runtime's complementary witnesses, the one-bit witness is the XOR wall with the model as the unread channel."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean",
+  "aliases": [
+    "Becoming.RobustReading.robustExact_iff_cross_fibers",
+    "Becoming.RobustReading.RobustExact",
+    "one reading whichever model holds",
+    "robust reading",
+    "robustness analysis"
+  ],
+  "dependencies": [
+    {
+      "id": "what-a-finite-history-refutes",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The fixed-process calibration's converse is the refutability of passing tests given Markov's principle; its forward direction uses the all-false-or-true prefix of a Boolean sequence and the splice of a constant after a horizon. Non-verifiability at the disclosed family is never occurring not verifiable, transported, and the approach by non-robust runs uses the same splice."
+      },
+      "interface": {
+        "output": {
+          "en": "Given Markov's principle a reading of tests, each test decided by prefixes, is refutable; each finite prefix of a Boolean sequence is all false or shows a true term; splicing a constant after a horizon keeps agreement within it; on all sequences never occurring is not verifiable."
+        },
+        "input": {
+          "en": "Both directions of the calibration at the process of Boolean sequences, the approach of every run by runs over which the disclosed family does not read robustly, and the non-verifiability of robust reading there."
+        },
+        "conditions": {
+          "en": "The process of Boolean sequences with the test at n reading move n; Markov's principle only for the converse direction."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean"
+      }
+    },
+    {
+      "id": "a-history-read-off-its-finite-stretches",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The calibration is carried from the reading that every move is false to robust reading of the disclosed family through refutability at the runs' ideals, where readings equivalent at every run are refutable together (Ideals.RefutableBy.congr, in that record's module Ideals but not among its listed declarations)."
+      },
+      "interface": {
+        "output": {
+          "en": "Refutability of a reading of runs is refutability at the runs' ideals, and readings equivalent at every point are refutable at the ideals together."
+        },
+        "input": {
+          "en": "The transport of the fixed-process calibration along the equivalence of robust reading with every move being false."
+        },
+        "conditions": {
+          "en": "None beyond the equivalence at every run."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "control-coherence-loss",
+      "detail": {
+        "en": "There the same fiber law for any reduction and observable: a decoder exists only where the observable agrees across what the reduction merges. Here the reduction sends a model and a world to an observation."
+      }
+    },
+    {
+      "id": "risk-certificate-outcome-distinction",
+      "detail": {
+        "en": "There a judge reading only a reduction is right on a listed family exactly where the reduction merges nothing the judged value tells apart, with no choice. Here the family is of pairs of a model and a world, and the decoder is a proposition."
+      }
+    },
+    {
+      "id": "fallible-witness-diagnosability",
+      "detail": {
+        "en": "There two answers are told apart by every complete report exactly where every cross pair of admitted fault sets leaves a common witness. Here a target is read under every model exactly where no observation is reached from both sides of it."
+      }
+    },
+    {
+      "id": "certificates-sound-and-available",
+      "detail": {
+        "en": "There pooling the fault sets of several models keeps certificates sound but can lose availability, and a diagnosis need not identify the model. Here a certificate sound under every model grants only below the fiber box."
+      }
+    },
+    {
+      "id": "evaluative-independence-universal",
+      "detail": {
+        "en": "There a satisfiable law independent of a parameter entails a target only where the target holds at every value of it: the derivational form of the point that a conclusion shared by models need not hold of the world."
+      }
+    },
+    {
+      "id": "a-reading-kept-by-its-update",
+      "detail": {
+        "en": "There every two of three worlds share an act leading into the task and no act does at all three, so a common act is not settled pair by pair. Here the condition for one common reading is on pairs of observation-sharing worlds."
+      }
+    },
+    {
+      "id": "what-a-finite-stretch-verifies",
+      "detail": {
+        "en": "There, asked of every process, every verifiable reading having a refutable complement gives Markov's principle. Its argument at runs is the one the fixed-process calibration here states; the reduction of that proof to it is not stated."
+      }
+    },
+    {
+      "id": "where-a-move-is-formed",
+      "detail": {
+        "en": "There a move formed by whether two bits differ is formed by neither alone. In the one-bit witness here the target is the observation compared with the model, and the observation alone reads nothing."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean",
+      "role": "proof",
+      "sha256": "1a7145895e4d8e6ff7f8530133b42ff0db52c2a4f36f635bcea4554d385f62c4",
+      "declarations": [
+        "Becoming.RobustReading.RobustExact",
+        "Becoming.RobustReading.robustExact_iff_cross_fibers",
+        "Becoming.RobustReading.sound_iff_below_fiberBox",
+        "Becoming.RobustReading.sound_withholds_iff",
+        "Becoming.RobustReading.complete_grants_iff",
+        "Becoming.RobustReading.two_sided_erases",
+        "Becoming.RobustReading.flipObs",
+        "Becoming.RobustReading.IsTrue",
+        "Becoming.RobustReading.each_model_exact_pool_erases",
+        "Becoming.RobustReading.coded",
+        "Becoming.RobustReading.robustExact_coded_iff",
+        "Becoming.RobustReading.refutable_coded_iff_markov",
+        "Becoming.RobustReading.adheres_not_coded_robust",
+        "Becoming.RobustReading.coded_not_verifiable"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+      "role": "proof",
+      "sha256": "914ec6c781db561690e9ec9e67f0c7a5ff328f5564972f9aeababd5ace9a207a",
+      "declarations": [
+        "Becoming.Kernel.Modal.ExactSummary",
+        "Becoming.Kernel.Modal.exactSummary_iff_fibers",
+        "Becoming.Kernel.Modal.agree_refutes_closed_cert"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Horizon.lean",
+      "role": "proof",
+      "sha256": "7ac1c633a503239e3a1223bd29328a508cca720fa1bcea3187187b44df6fae36",
+      "declarations": [
+        "Becoming.Sequences.refutable_passes_iff_markov"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.RobustReading",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Kernel.Modal",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Horizon.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Horizon",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026, row MP (pieces from logic, topology, other mathematics and philosophy of science), lane robustness, at Ren's word 'let's add them all' (sources/15-codex-theory-conversations/2026-11-30-pieces-from-logic-topology-mathematics-philosophy.md). A scout and a critic narrowed the lane to a leaf that calls Kernel I's fiber law and split refutation and Horizon's laws. Two independent reads and a confirm pass followed; the second read added the positive soundness law, scoped the names of the coded-family theorems to that family, and marked as not stated the docstring claims resting on checks that do not land."
+    },
+    {
+      "en": "Draft; status set to recorded-checked with the core receipt at landing. The canonical source names the landing path; its hash is that of the joint overlay file tmp/math-logic-gaps-2026-11-30/joint/overlay/Becoming/RobustReading.lean."
+    },
+    {
+      "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/robustness/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    }
+  ],
+  "text_versions": []
+}

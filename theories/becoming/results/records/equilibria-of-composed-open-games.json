@@ -1,0 +1,361 @@
+{
+  "schema_version": 2,
+  "id": "equilibria-of-composed-open-games",
+  "title": {
+    "en": "Equilibria of composed open games"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "statement": {
+    "en": "Every finite chain of decisions on finite nonempty menus, wired in perfect sequence, has against each continuation a profile at equilibrium at every history; given a selection of the earlier part, a perfect composite has an equilibrium exactly where the later part has one strategy at equilibrium at every history."
+  },
+  "laws": [
+    {
+      "en": "An open game has strategies, a play from each input, a coplay passing back what returns, and an equilibrium at an input against a continuation. Sequential wiring checks the later game at the history played, perfect sequential wiring at every history of its input type, parallel wiring each game against the other's play; a decision is at equilibrium where its move is best on its menu there.",
+      "declarations": [
+        "Becoming.OpenGames.OpenGame",
+        "Becoming.OpenGames.seq",
+        "Becoming.OpenGames.seqPerfect",
+        "Becoming.OpenGames.par",
+        "Becoming.OpenGames.decision",
+        "Becoming.OpenGames.UniformSelection",
+        "Becoming.OpenGames.Selection",
+        "Becoming.OpenGames.UniformSelection.pointwise",
+        "Becoming.OpenGames.seqPerfect_equil_imp_seq"
+      ]
+    },
+    {
+      "en": "A decision on a finite nonempty menu has, against each continuation, one strategy at equilibrium at every history. A part with a strategy at equilibrium at each input, placed before a part with such a uniform selection, gives a composite with one at each input, in both sequential forms; so every finite chain of decisions in perfect sequence has, against each continuation, a profile at equilibrium at every input.",
+      "declarations": [
+        "Becoming.OpenGames.decision_uniform",
+        "Becoming.OpenGames.seqPerfect_uniform",
+        "Becoming.OpenGames.seqPerfect_selection",
+        "Becoming.OpenGames.seq_selection",
+        "Becoming.OpenGames.PITerm",
+        "Becoming.OpenGames.PITerm.eval",
+        "Becoming.OpenGames.PITerm.select",
+        "Becoming.OpenGames.PITerm.perfect_exists"
+      ]
+    },
+    {
+      "en": "Given a selection of the earlier part, a perfect sequential composite has a profile at equilibrium at an input against a continuation exactly where the later part has one strategy at equilibrium against it at every history of its input type. Three games in sequence are at equilibrium alike however they are bracketed, in both sequential forms.",
+      "declarations": [
+        "Becoming.OpenGames.seqPerfect_exists_iff",
+        "Becoming.OpenGames.seq_assoc_iff",
+        "Becoming.OpenGames.seqPerfect_assoc_iff"
+      ]
+    },
+    {
+      "en": "In an entry game the threat to fight after entry, a history never reached, is at equilibrium at the history played and not in the perfect form. The perfect profiles are exactly entering and yielding after either move, the profile composed from the two decisions' selections is that one, and none plays what the threat plays.",
+      "declarations": [
+        "Becoming.OpenGames.Entry.pay",
+        "Becoming.OpenGames.Entry.first",
+        "Becoming.OpenGames.Entry.second",
+        "Becoming.OpenGames.Entry.close",
+        "Becoming.OpenGames.Entry.threat",
+        "Becoming.OpenGames.Entry.threat_nash",
+        "Becoming.OpenGames.Entry.threat_not_perfect",
+        "Becoming.OpenGames.Entry.yield_after_entry",
+        "Becoming.OpenGames.Entry.yield_after_out",
+        "Becoming.OpenGames.Entry.enter_first",
+        "Becoming.OpenGames.Entry.enter_best",
+        "Becoming.OpenGames.Entry.yield_best",
+        "Becoming.OpenGames.Entry.perfect_iff",
+        "Becoming.OpenGames.Entry.threat_play_unperfect",
+        "Becoming.OpenGames.Entry.firstSel",
+        "Becoming.OpenGames.Entry.secondSel",
+        "Becoming.OpenGames.Entry.selected_enters"
+      ]
+    },
+    {
+      "en": "In the entry game two profiles with one play differ on equilibrium, in each form. So there no certificate closed under same play is sound and complete for equilibrium at the history played, and the play is no exact summary of equilibrium in either form: the kernel's split refutation and its law of exact summaries through fibres, at this game.",
+      "declarations": [
+        "Becoming.OpenGames.Entry.nash_not_read_off_play",
+        "Becoming.OpenGames.Entry.perfect_not_read_off_play",
+        "Becoming.OpenGames.Entry.no_closed_cert",
+        "Becoming.OpenGames.Entry.no_play_certificate"
+      ]
+    },
+    {
+      "en": "Matching pennies has no equilibrium in parallel though each part has a uniform selection; with the second seeing the first, perfect sequence has one. In matching pennies a later mover not reading the history has a strategy at equilibrium at each history and none at all of them, and after the first neither sequential composite has an equilibrium, though both parts have selections.",
+      "declarations": [
+        "Becoming.OpenGames.Pennies.pay",
+        "Becoming.OpenGames.Pennies.first",
+        "Becoming.OpenGames.Pennies.blind",
+        "Becoming.OpenGames.Pennies.sees",
+        "Becoming.OpenGames.Pennies.closePar",
+        "Becoming.OpenGames.Pennies.closeSeq",
+        "Becoming.OpenGames.Pennies.firstSel",
+        "Becoming.OpenGames.Pennies.blindSel",
+        "Becoming.OpenGames.Pennies.seesSel",
+        "Becoming.OpenGames.Pennies.no_mutual_best",
+        "Becoming.OpenGames.Pennies.par_none",
+        "Becoming.OpenGames.Pennies.wiring_decides_existence",
+        "Becoming.OpenGames.Pennies.par_does_not_keep_selection",
+        "Becoming.OpenGames.blindAfter",
+        "Becoming.OpenGames.blindAfter_selection",
+        "Becoming.OpenGames.Pennies.blind_not_uniform",
+        "Becoming.OpenGames.Pennies.seqPerfect_blind_none",
+        "Becoming.OpenGames.Pennies.seq_blind_none",
+        "Becoming.OpenGames.Pennies.seq_needs_uniform"
+      ]
+    },
+    {
+      "en": "Where two Boolean menus admit exactly the members of finite nonempty lists, two decisions played at once are at equilibrium exactly at a two-chooser pure Nash equilibrium on those menus, and, for moves on the menus, at an equilibrium of the pair game; the prisoner's dilemma's only equilibrium is that both take, and matching pennies has no pure Nash equilibrium.",
+      "declarations": [
+        "Becoming.OpenGames.oneShotFirst",
+        "Becoming.OpenGames.oneShotSecond",
+        "Becoming.OpenGames.oneShot",
+        "Becoming.OpenGames.oneShotClose",
+        "Becoming.OpenGames.par_decisions_equil_iff_pureNash",
+        "Becoming.OpenGames.par_decisions_equil_iff_equilibrium",
+        "Becoming.OpenGames.full_menu_lists",
+        "Becoming.OpenGames.par_restraint_iff",
+        "Becoming.OpenGames.pennies_pay_fst",
+        "Becoming.OpenGames.pennies_pay_snd",
+        "Becoming.OpenGames.pennies_no_pureNash"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Deterministic open games with strategies of any type; equilibrium at an input is given against a continuation saying what comes back from each output. Decisions choose from a finite nonempty list of moves that may depend on the history, by a natural-number utility of what comes back; the decisions of a chain share one outcome type."
+    },
+    {
+      "en": "Selections are data: for each input and continuation a strategy with its equilibrium; a uniform selection gives one strategy for every input. The exact condition for a perfect composite takes a selection of the earlier part."
+    },
+    {
+      "en": "For the bridge to pure Nash equilibrium each Boolean menu admits exactly the members of a finite nonempty list; the pair-game form also takes the two moves on their menus. The witnesses have two moves each, on Bool, with natural-number values."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Equilibrium at the history played does not give the perfect form: a threat at an unreached history passes the first and fails the second.",
+      "kind": "non-implication",
+      "witness": "Becoming.OpenGames.Entry.threat_not_perfect"
+    },
+    {
+      "en": "Parts each with a uniform selection need not have a parallel composite with an equilibrium.",
+      "kind": "non-implication",
+      "witness": "Becoming.OpenGames.Pennies.par_does_not_keep_selection"
+    },
+    {
+      "en": "Parts each with a selection, a strategy at equilibrium at each input that may differ from input to input, need not have a sequential composite with an equilibrium; the premise that the later part's selection is uniform binds.",
+      "kind": "non-implication",
+      "witness": "Becoming.OpenGames.Pennies.seq_needs_uniform"
+    },
+    {
+      "en": "The play does not determine whether a profile is at equilibrium, in either sequential form.",
+      "kind": "non-implication",
+      "witness": "Becoming.OpenGames.Entry.no_play_certificate"
+    },
+    {
+      "en": "Mixed strategies and their equilibria in open games.",
+      "kind": "scope"
+    },
+    {
+      "en": "Pure Nash equilibrium on a menu admitting infinitely many moves, such as all natural numbers, lies outside the bridge.",
+      "kind": "scope"
+    },
+    {
+      "en": "A join by proof term with the account's spans, oplax histories, polynomial or open-interface composition; sequential wiring is associative only up to rebracketing of strategies.",
+      "kind": "correspondence"
+    },
+    {
+      "en": "Information read through a model, beyond a later mover blind to the history.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "pointwise-properties",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "The joint scratch build of row MP's overlay compiles OpenGames and OpenGamesOneShot with no unclean module and empty axiom reports for all 71 declarations. The proof-term lister confirms the calls named on bestOf_best, agree_refutes_closed_cert, exactSummary_iff_fibers and wide_best_iff; two independent reads checked every new proof by hand, and the joined form of pennies_no_pureNash, through lane equilibria's MatchingPennies.no_equilibrium, was read in the joint overlay. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report."
+  },
+  "next_delta": {
+    "en": "Bind the integrated core receipt to the checked source. Then an imperfect-information decision whose equilibrium is stated through a reading's model, so that the blind later mover stands beside the worth of a reading; and mixed equilibria of open games in the periphery."
+  },
+  "correspondence": {
+    "en": "Deterministic open games with sequential and parallel composition, after Ghani, Hedges, Winschel and Zahn, 'Compositional game theory' (LICS 2018), and Hedges's thesis (2016): their sequential composition checks the later game at the history played, so its equilibria are Nash, not subgame perfect, a notion they call weaker than Escardó and Oliva's optimal strategies. The perfect wiring here checks every history, as those optimal strategies do, and the entry game witnesses the gap. Backward induction for finite games of perfect information (Zermelo 1913, as usually read, see Schwalbe and Walker 2001; Kuhn 1953) is the chain theorem for decisions on finite menus; the uniform selections read beside selection functions composed in sequence (Escardó and Oliva 2010). The threat at an unreached history is Selten's subgame perfection (1965) in an entry game, the form of his chain-store game (1978). Matching pennies is the standard game with no pure equilibrium; mixed existence (Nash 1951) is not stated. Readings, not containments; all locators unverified, from the AI's knowledge."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean",
+  "aliases": [
+    "open games",
+    "compositional game theory",
+    "backward induction on open games",
+    "subgame perfection in open games",
+    "Becoming.OpenGames.seqPerfect_exists_iff",
+    "Becoming.OpenGames.PITerm.perfect_exists"
+  ],
+  "dependencies": [
+    {
+      "id": "what-holding-for-a-reading-is-worth",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "HeldForReading.BestAt is a decision's equilibrium (decision, blindAfter); HeldForReading.bestOf and bestOf_best, a best act on every nonempty list, give decision_uniform and blindAfter_selection, from which PITerm.select builds every chain's selection."
+      }
+    },
+    {
+      "id": "endogenous-order-scope-coevolution-and-nash",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "EndogenousOrder.PureNash is the right side of par_decisions_equil_iff_pureNash, its two menus matched to the decisions' lists; sym_pureNash_iff_mutualBest carries it to Weighting.MutualBest in par_restraint_iff."
+      }
+    },
+    {
+      "id": "what-would-give-c",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Weighting.Restraint.ownScore, Restraint.wide and wide_best_iff: the prisoner's dilemma menu and its only mutual best response, which par_restraint_iff reads as the only equilibrium of two decisions at once."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "perfect-profiles-of-drawers-in-turn-exist",
+      "detail": {
+        "en": "Backward induction on the stock's drawers in turn, whose rules read the level and not the history; joined by telling, not by proof term."
+      }
+    },
+    {
+      "id": "joint-plan-composition",
+      "detail": {
+        "en": "Parts' plans zipped into a joint plan keep both guards where they are compatible; here parts' selections compose into a composite's where the later part's is uniform. A shared shape, no proof-term join."
+      }
+    },
+    {
+      "id": "open-interface-composition-and-replacement",
+      "detail": {
+        "en": "Port-split contract composition and hiding; no join by proof term with open games was found."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean",
+      "role": "proof",
+      "sha256": "b51a83984de10179831832efa75469f1e343e4cd25b3fc717c9939e82f8c8972",
+      "declarations": [
+        "Becoming.OpenGames.OpenGame",
+        "Becoming.OpenGames.seq",
+        "Becoming.OpenGames.seqPerfect",
+        "Becoming.OpenGames.par",
+        "Becoming.OpenGames.decision",
+        "Becoming.OpenGames.UniformSelection",
+        "Becoming.OpenGames.Selection",
+        "Becoming.OpenGames.UniformSelection.pointwise",
+        "Becoming.OpenGames.decision_uniform",
+        "Becoming.OpenGames.seqPerfect_uniform",
+        "Becoming.OpenGames.seqPerfect_selection",
+        "Becoming.OpenGames.seqPerfect_equil_imp_seq",
+        "Becoming.OpenGames.seq_selection",
+        "Becoming.OpenGames.seqPerfect_exists_iff",
+        "Becoming.OpenGames.seq_assoc_iff",
+        "Becoming.OpenGames.seqPerfect_assoc_iff",
+        "Becoming.OpenGames.blindAfter",
+        "Becoming.OpenGames.blindAfter_selection",
+        "Becoming.OpenGames.oneShotFirst",
+        "Becoming.OpenGames.oneShotSecond",
+        "Becoming.OpenGames.oneShot",
+        "Becoming.OpenGames.oneShotClose",
+        "Becoming.OpenGames.PITerm",
+        "Becoming.OpenGames.PITerm.eval",
+        "Becoming.OpenGames.PITerm.select",
+        "Becoming.OpenGames.PITerm.perfect_exists",
+        "Becoming.OpenGames.Entry.pay",
+        "Becoming.OpenGames.Entry.first",
+        "Becoming.OpenGames.Entry.second",
+        "Becoming.OpenGames.Entry.close",
+        "Becoming.OpenGames.Entry.threat",
+        "Becoming.OpenGames.Entry.threat_nash",
+        "Becoming.OpenGames.Entry.threat_not_perfect",
+        "Becoming.OpenGames.Entry.yield_after_entry",
+        "Becoming.OpenGames.Entry.yield_after_out",
+        "Becoming.OpenGames.Entry.enter_first",
+        "Becoming.OpenGames.Entry.enter_best",
+        "Becoming.OpenGames.Entry.yield_best",
+        "Becoming.OpenGames.Entry.perfect_iff",
+        "Becoming.OpenGames.Entry.threat_play_unperfect",
+        "Becoming.OpenGames.Entry.nash_not_read_off_play",
+        "Becoming.OpenGames.Entry.perfect_not_read_off_play",
+        "Becoming.OpenGames.Entry.no_closed_cert",
+        "Becoming.OpenGames.Entry.no_play_certificate",
+        "Becoming.OpenGames.Entry.firstSel",
+        "Becoming.OpenGames.Entry.secondSel",
+        "Becoming.OpenGames.Entry.selected_enters",
+        "Becoming.OpenGames.Pennies.pay",
+        "Becoming.OpenGames.Pennies.first",
+        "Becoming.OpenGames.Pennies.blind",
+        "Becoming.OpenGames.Pennies.sees",
+        "Becoming.OpenGames.Pennies.closePar",
+        "Becoming.OpenGames.Pennies.closeSeq",
+        "Becoming.OpenGames.Pennies.firstSel",
+        "Becoming.OpenGames.Pennies.blindSel",
+        "Becoming.OpenGames.Pennies.seesSel",
+        "Becoming.OpenGames.Pennies.no_mutual_best",
+        "Becoming.OpenGames.Pennies.par_none",
+        "Becoming.OpenGames.Pennies.wiring_decides_existence",
+        "Becoming.OpenGames.Pennies.par_does_not_keep_selection",
+        "Becoming.OpenGames.Pennies.blind_not_uniform",
+        "Becoming.OpenGames.Pennies.seqPerfect_blind_none",
+        "Becoming.OpenGames.Pennies.seq_blind_none",
+        "Becoming.OpenGames.Pennies.seq_needs_uniform"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGamesOneShot.lean",
+      "role": "proof",
+      "sha256": "b19768190c2d47f0451efd53083ec8fed699f2b8f9374636a7320094f1c5dd3e",
+      "declarations": [
+        "Becoming.OpenGames.par_decisions_equil_iff_pureNash",
+        "Becoming.OpenGames.full_menu_lists",
+        "Becoming.OpenGames.par_restraint_iff",
+        "Becoming.OpenGames.par_decisions_equil_iff_equilibrium",
+        "Becoming.OpenGames.pennies_pay_fst",
+        "Becoming.OpenGames.pennies_pay_snd",
+        "Becoming.OpenGames.pennies_no_pureNash"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.OpenGames",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGamesOneShot.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.OpenGamesOneShot",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. Row MP, on the gaps a sweep found in topology, logic, other mathematics and the philosophy of science, which Ren asked to add (\"let's add them all\"); lane open-games. A scout swept the stock and proposed statements, a critic amended them, and the lane built OpenGames, its one-shot bridge and PerfectInTurn in the pure core. A first independent read raised ten findings, seven pushed to their end and three resolved; a second read raised five docstring and cross-lane items, which the finishing pass fixed. The full suite, the core run and the gate were deferred to the integrator's batch. At the join, pennies_no_pureNash became the case of lane equilibria's MatchingPennies.no_equilibrium, carried point by point, and the pair-game form par_decisions_equil_iff_equilibrium was added. Entry.no_closed_cert and Entry.no_play_certificate are the kernel's Modal theorems instantiated, kept at the critic's request; the integrator may fold them into the module's text."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/open-games/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    }
+  ],
+  "text_versions": []
+}
