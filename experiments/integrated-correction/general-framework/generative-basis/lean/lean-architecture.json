@@ -48,9 +48,9 @@
       "mathlib": false,
       "axiom_policy": "zero-axiom",
       "freeze_policy": "health-audited-refactorable",
-      "description": "Full 0-axiom Init-only discrete relational spine and instance/application ring (568 closure modules, 546 core).",
-      "closure_count": 568,
-      "core_count": 546
+      "description": "Full 0-axiom Init-only discrete relational spine and instance/application ring (570 closure modules, 548 core).",
+      "closure_count": 570,
+      "core_count": 548
     },
     "L0-universal": {
       "package": "BecomingUniversal",
