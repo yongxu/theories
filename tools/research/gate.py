@@ -384,9 +384,10 @@ CHECKS: tuple[Check, ...] = (
     Check('secrets', (*PY, 'tools/research/research.py', 'secrets'), ('**',),
           note='every tracked file, for credential patterns'),
     Check('strict', (*PY, 'tools/research/research.py', 'check', '--strict-fresh'), ('**',), added=True, heavy=True,
-          env=(('rg', '--version'),), unread=('tools/research/tests/**', '.github/**'),
+          env=(('rg', '--version'),), unread=('tools/research/tests/**', '.github/**', '_process/board/**'),
           unread_when=((BOARD, 'same_headings'),),
-          note='records, their sources and receipts, every generated page, the directory indexes and the Lean catalogue'),
+          note='records, their sources and receipts, every generated page, the directory indexes and the Lean catalogue; '
+               'not the board\'s files under _process/board/ (row NS), which the board check reads'),
     Check('links', (*PY, 'tools/research/research.py', 'links'), ('**/*.md', '**/.gitignore', '.gitattributes', *RESEARCH_TOOLS), added=True,
           note='relative links and anchors in Markdown: a target vanishes only by a deletion or a change to Markdown'),
     # Only the integrator's batch writes the six directory indexes (row NS, at Ren's word of 30 November 2026), so a
@@ -394,8 +395,12 @@ CHECKS: tuple[Check, ...] = (
     # fails on them until `research.py render --indexes` (seconds) has run after its last merge of main.
     Check('indexes', (*PY, 'tools/research/research.py', 'check', '--indexes'), ('**',), added=True, full_only=True,
           note='the six directory indexes against what `research.py render --indexes` would write; a full run only'),
-    Check('board', (*PY, 'tools/research/gate.py', 'board'), (BOARD,),
-          note='the board parses, its Queue line loses nothing but the head clause, it does not shrink sharply'),
+    # Before row NS's cut-over the board is one tracked page; after it, files under _process/board/ and an untracked
+    # view (tools/research/board.py). Both reads are optional, so neither state is a stale rule.
+    Check('board', (*PY, 'tools/research/gate.py', 'board'), ('?' + BOARD, '?_process/board/**'),
+          note='the board: its files parse and assemble into the page; a row leaves only to closed/, a clause is never '
+               'deleted and a landed one never changes; each commit changes only its own row; before the cut-over, '
+               'the one page and its Queue line'),
     Check('frozen', (*PY, 'tools/research/gate.py', 'frozen'), (), derived='frozen_paths',
           note='every frozen file is the bytes its manifest names; nothing a pin froze has changed'),
     Check('receipt', (*PY, 'tools/research/gate.py', 'receipt'), (LEAN + '/**',),
@@ -616,7 +621,7 @@ def plan(base='main', checks=CHECKS, train=()) -> dict:
     before = [{'step': s.name, 'command': s.command, 'note': s.note} for s in STEPS
               if ((s.follows in selected) if s.follows else any(matches(p, s.reads) or not placed(p) for _, p in changed))
               or (s.when and globals()[s.when](start, changed))]
-    board_only = bool(changed) and all(p == BOARD for _, p in changed)
+    board_only = bool(changed) and all(p == BOARD or p.startswith('_process/board/') for _, p in changed)
     return {'base': base, 'changed': len(changed), 'unplaced': [p for _, p in changed if not placed(p)][:20],
             'board_only': board_only, 'stale_rules': stale_rules(checks), 'before_the_gate': before,
             'selected': selected, 'skipped': [c.name for c in checks if c.name not in selected],
@@ -1550,7 +1555,8 @@ def main(argv=None):
     elif args.command == 'restated':
         result, code = restated(args.base), 0
     elif args.command == 'board':
-        result = board_check(args.base)
+        from tools.research import board
+        result = board.check(args.base) if board.Files(ROOT, 'HEAD').exists() else board_check(args.base)
         code = 1 if result['errors'] else 0
     elif args.command == 'frozen':
         result = frozen_check(args.base, args.all)
