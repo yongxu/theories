@@ -4,17 +4,15 @@ import QuantumOperatorLayer.SubalgebraBoundary
 import QuantumOperatorLayer.BellBlindness
 import QuantumOperatorLayer.PetzRecovery
 import Becoming.OpenComposition
-import Becoming.OplaxHistory
-import Becoming.PacedStock
 import ObservationalFidelity
 
 /-!
-# Commutative Degeneration Bridges & Three-Layer Operator Synthesis (`QuantumCommutativeBridge`)
+# Commutative Degeneration Bridges (`QuantumCommutativeBridge`)
 
 `Worker M4`, 26 November 2026. Implements R4 unified commutative-degeneration
 bridges joining Layer 3 (`QuantumOperatorBase`, `IncompatibleObservables`, `SubalgebraBoundary`,
 `BellBlindness`, `PetzRecovery`) back to Layer 2 (`ObservationalFidelity`) and Layer 1
-(`Becoming.OpenComposition`, `Becoming.OplaxHistory`, `Becoming.PacedStock`):
+(`Becoming.OpenComposition`):
 
 1. **Diagonal Embedding & TV Identity (`diagState`, `diagState_traceDist_eq_tvDist`):**
    `traceDist (diagState p) (diagState q) = ObservationalFidelity.tvDist p q`, plus
@@ -29,15 +27,6 @@ bridges joining Layer 3 (`QuantumOperatorBase`, `IncompatibleObservables`, `Suba
    At `n_α = 1` (`I α = Unit`), `A = Z(A) ≤ A'`, `A` is commutative, `A`-local dynamics preserve
    all `A`-expectations, `edgeLaw`, `drawInt`, `drawExt`, and `favours`, and when `m_α = 1` as well,
    `condExpChannel` and `drawInt` collapse to the classical `edgeLaw` sector distribution.
-5. **Unified Three-Layer Synthesis (`three_layer_operator_synthesis`):**
-   Joins Layer 1 (`OpenComponent`, `C2CoupledAlignmentWitness.c2_coupled_fiber_split`,
-   `PacedStock.slack_certifies_fine_kernel`), Layer 2 (`ObservationalFidelity.tvDist`,
-   `per_query_not_implies_joint_marginal`, `zero_tv_does_not_prevent_fiber_viability_split`,
-   `viability_risk_transfer_bound`), and Layer 3 (`pauli_xz_no_joint_povm`,
-   `luders_nondisturb_iff_commute`, `typeI_center_eq_span_centralProj`,
-   `commutant_drain_blind_to_local`, `three_layer_blindness_separation`, `barnum_knill_petz_bound`,
-   `chi2_data_processing`, `traceNorm_sq_le_chi2`, `classical_bayes_petz_recovery_bound`,
-   `diagState_traceDist_eq_tvDist`, `petz_specializes_to_bayes`).
 -/
 
 namespace QuantumOperatorLayer
@@ -624,157 +613,5 @@ theorem commutative_subalgebra_induced_openComponent {Λ : Type} [Fintype Λ] [D
       have hunit : x.2.1 = () ∧ x.2.2 = () := ⟨Subsingleton.elim _ _, Subsingleton.elim _ _⟩
       rw [hunit.1, hunit.2, Matrix.diagonal_apply_eq, Complex.norm_real,
         Real.norm_of_nonneg ((edgeLaw (fun _ : Λ => Unit) (fun _ : Λ => Unit) s.1).nonneg x.1)]
-
-/-! ## Section 5: Unified Three-Layer Operator Synthesis -/
-
-/-- **Unified Three-Layer Operator Synthesis (`three_layer_operator_synthesis`):**
-Joins all three layers of the Theory of Becoming formal map in a single verified theorem:
-- **Layer 1 (`Becoming`):** `OpenComposition.OpenComponent` (via `composedSubalgebraComponent`),
-  `OplaxHistory.C2CoupledAlignmentWitness.c2_coupled_fiber_split`, and `PacedStock.slack_certifies_fine_kernel`.
-- **Layer 2 (`ObservationalFidelity`):** `tvDist`, `per_query_not_implies_joint_marginal`,
-  `zero_tv_does_not_prevent_fiber_viability_split`, and `viability_risk_transfer_bound`.
-- **Layer 3 (`QuantumOperatorLayer` & R4 Bridges):**
-  1. Intrinsic non-commuting incompatibility (`pauli_xz_no_joint_povm`) and exact Lüders non-disturbance
-     (`luders_nondisturb_iff_commute`),
-  2. Endogenous Type I center/edge-mode algebra (`typeI_center_eq_span_centralProj`) and commutant
-     blindness (`commutant_drain_blind_to_local`),
-  3. Universal three-layer blindness separation (`three_layer_blindness_separation`),
-  4. Quantitative Petz recovery: Barnum–Knill (`barnum_knill_petz_bound`), `χ²₁` Schur-complement DPI
-     (`chi2_data_processing`) & trace-norm bound (`traceNorm_sq_le_chi2`), and classical Bayes–Petz
-     KL + Pinsker (`classical_bayes_petz_recovery_bound`),
-  5. Exact commutative degeneration bridges (`diagState_traceDist_eq_tvDist`, `petz_specializes_to_bayes`). -/
-theorem three_layer_operator_synthesis :
-    -- Layer 1: Deterministic OplaxHistory split & PacedStock block-cadence certificate
-    (Becoming.OplaxHistory.FiberViabilitySplit
-        Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2ProjMicro
-        (Becoming.Viability.Kernel Becoming.OplaxHistory.C2CoupledAlignmentWitness.proc
-          Becoming.OplaxHistory.C2CoupledAlignmentWitness.guardS) ∧
-      (∀ {S A B C : Type} (F : Becoming.Frame S A C) (expand : B → List A)
-        (stock : S → ℕ) (thr stepDrop L : ℕ) {s : S},
-        Becoming.PacedStock.CoveredByBlocks F expand s →
-        (∀ {u : S} {a : A} {w : S}, Becoming.Reach F.P s u → F.P.step u a w → stock u ≤ stock w + stepDrop) →
-        (∀ blk, (expand blk).length ≤ L) →
-        Becoming.Viability.Kernel (F.blocks expand).P (fun v => thr + stepDrop * (L - 1) ≤ stock v) s →
-        Becoming.Viability.Kernel F.P (fun v => thr ≤ stock v) s)) ∧
-    -- Layer 2: ObservationalFidelity multi-query separation, zero-TV split, & risk-transfer bound
-    ((∃ ν₁ : ObservationalFidelity.FinDist (Bool × Bool),
-        ObservationalFidelity.diagSupport ν₁ ∧
-        ObservationalFidelity.tvDist (ObservationalFidelity.pushforward Prod.fst ν₁)
-          ObservationalFidelity.fourFifthsBool = 0) ∧
-      (∀ ν : ObservationalFidelity.FinDist (Bool × Bool),
-        ObservationalFidelity.diagSupport ν →
-        (3 / 5 : ℝ) ≤
-          ObservationalFidelity.tvDist (ObservationalFidelity.pushforward Prod.fst ν)
-            ObservationalFidelity.fourFifthsBool +
-          ObservationalFidelity.tvDist (ObservationalFidelity.pushforward Prod.snd ν)
-            ObservationalFidelity.oneFifthBool) ∧
-      Becoming.OplaxHistory.FiberViabilitySplit
-        ObservationalFidelity.c2FinProj ObservationalFidelity.c2FinViable ∧
-      (∀ {U O : Type} [Fintype U] [Fintype O]
-        (f : U → O) (K : ObservationalFidelity.FinKernel U U) (L : ObservationalFidelity.FinKernel O O)
-        (h : U → ℝ) (b : O → ℝ) {γ : ℝ},
-        (∀ u, |h u - b (f u)| ≤ γ) → (∀ o, 0 ≤ b o ∧ b o ≤ 1) →
-        ∀ (n : ℕ) (p0 : ObservationalFidelity.FinDist U) (lam0 : ObservationalFidelity.FinDist O),
-          |∑ u, (ObservationalFidelity.iterKernel K n p0).w u * h u -
-              ∑ o, (ObservationalFidelity.iterKernel L n lam0).w o * b o| ≤
-            γ + ObservationalFidelity.tvDist
-              (ObservationalFidelity.pushforward f (ObservationalFidelity.iterKernel K n p0))
-              (ObservationalFidelity.iterKernel L n lam0))) ∧
-    -- Layer 3 Cap 1: Intrinsic Pauli (X, Z) joint-POVM impossibility & Lüders non-disturbance iff
-    ((¬ ∃ G : Bool × Bool → Matrix (Fin 2) (Fin 2) ℂ,
-        (∀ ab, IsPosSemidef (G ab)) ∧
-        G (true, true) + G (true, false) = projZ0 ∧
-        G (false, true) + G (false, false) = projZ1 ∧
-        G (true, true) + G (false, true) = projXPlus ∧
-        G (true, false) + G (false, false) = projXMinus) ∧
-      (∀ {n κ : Type} [Fintype n] [DecidableEq n] [Fintype κ] [DecidableEq κ]
-        (P : κ → Matrix n n ℂ) (hP : IsOrthoProjFamily P)
-        (B : Matrix n n ℂ) (_ : IsHermitian B),
-        (∀ ρ : DensityState n, (B * (ludersChannel P hP).apply ρ.mat).trace = (B * ρ.mat).trace) ↔
-          (∀ k, P k * B = B * P k))) ∧
-    -- Layer 3 Cap 2: Endogenous Type I center & commutant-drain blindness on OpenComponent
-    ((∀ {Λ : Type} [Fintype Λ] [DecidableEq Λ]
-        (I J : Λ → Type) [∀ α, Fintype (I α)] [∀ α, DecidableEq (I α)] [∀ α, Nonempty (I α)]
-        [∀ α, Fintype (J α)] [∀ α, DecidableEq (J α)] [∀ α, Nonempty (J α)],
-        (localSubalgebra I J ⊓ StarSubalgebra.centralizer ℂ
-          (localSubalgebra I J : Set (Matrix (SectorIdx I J) (SectorIdx I J) ℂ))) =
-          centerAlgebra I J) ∧
-      (∀ {Λ : Type} [Fintype Λ] [DecidableEq Λ]
-        (I J : Λ → Type) [∀ α, Fintype (I α)] [∀ α, DecidableEq (I α)] [∀ α, Nonempty (I α)]
-        [∀ α, Fintype (J α)] [∀ α, DecidableEq (J α)] [∀ α, Nonempty (J α)]
-        (κA : Type) [Fintype κA] [DecidableEq κA]
-        (scale : ℕ) {HA : Matrix (SectorIdx I J) (SectorIdx I J) ℂ},
-        HA ∈ localSubalgebra I J → ∀ (warnA : ℕ) (threshA : ℝ) (α₀ : Λ) {j₀ j₁ : J α₀},
-        j₀ ≠ j₁ →
-        ∃ (B : Matrix (SectorIdx I J) (SectorIdx I J) ℂ)
-          (ρ : DensityState (SectorIdx I J))
-          (Ψ : DistA' I J ((α : Λ) × J α)),
-          IsHermitian B ∧ B ∈ commutantSubalgebra I J ∧ B ∉ centerAlgebra I J ∧
-          (inducedLocalComponent I J κA scale HA warnA threshA).drawInt (Ψ.val.applyDensity ρ, 0) =
-            (inducedLocalComponent I J κA scale HA warnA threshA).drawInt (ρ, 0) ∧
-          (B * ρ.mat).trace.re = 1 ∧ (B * Ψ.val.apply ρ.mat).trace.re = 0)) ∧
-    -- Layer 3 Cap 3: Universal three-layer blindness & CHSH separation
-    ((bellPhiPlus.mat * bellChshOp).trace.re = 2 * Real.sqrt 2 ∧
-      (2 : ℝ) < (bellPhiPlus.mat * bellChshOp).trace.re ∧
-      ¬ IsSeparable bellPhiPlus ∧
-      traceDist bellPhiPlus bellPhiMinus = 1) ∧
-    -- Layer 3 Cap 4 & R4 Commutative Bridges: Barnum-Knill, χ²₁ DPI & bound, Bayes-Petz KL+Pinsker, TV=traceDist, Petz=Bayes
-    ((∀ {ι ι' m n : Type} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
-        [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
-        (Φ : KrausChannel ι m n) (R : KrausChannel ι' n m)
-        (σ : DensityState m) (σw : PosSpectralWitness σ.mat)
-        (τw : PosSpectralWitness (Φ.apply σ.mat)),
-        (entanglementFidelity σ.mat (R.comp Φ)) ^ 2 ≤
-          entanglementFidelity σ.mat ((petzChannel Φ σw τw).comp Φ)) ∧
-      (∀ {ι m n : Type} [Fintype ι] [Fintype m] [DecidableEq m]
-        [Fintype n] [DecidableEq n]
-        (Φ : KrausChannel ι m n) (ρ σ : DensityState m)
-        (hσ : IsPosDef σ.mat) (hΦσ : IsPosDef (Φ.apply σ.mat)),
-        chi2Divergence (Φ.applyDensity ρ) (Φ.applyDensity σ) hΦσ ≤
-          chi2Divergence ρ σ hσ) ∧
-      (∀ {n : Type} [Fintype n] [DecidableEq n]
-        (ρ σ : DensityState n) (hσ : IsPosDef σ.mat)
-        (_ : SpectralWitness (ρ.mat - σ.mat)),
-        (traceNormSplit (ρ.mat - σ.mat)) ^ 2 ≤ chi2Divergence ρ σ hσ) ∧
-      (∀ {X Y : Type} [Fintype X] [Fintype Y]
-        (p q : ObservationalFidelity.FinDist X) (K : ObservationalFidelity.FinKernel X Y),
-        (∀ x, 0 < q.w x) → (∀ y, 0 < (ObservationalFidelity.pushKernel K q).w y) →
-        2 * (ObservationalFidelity.tvDist p (bayesRecover q K (ObservationalFidelity.pushKernel K p))) ^ 2 ≤
-          klDiv p (bayesRecover q K (ObservationalFidelity.pushKernel K p)) ∧
-        klDiv p (bayesRecover q K (ObservationalFidelity.pushKernel K p)) ≤
-          klDiv p q - klDiv (ObservationalFidelity.pushKernel K p) (ObservationalFidelity.pushKernel K q)) ∧
-      (∀ {U : Type} [Fintype U] [DecidableEq U]
-        (p q : ObservationalFidelity.FinDist U),
-        traceDist (diagState p) (diagState q) = ObservationalFidelity.tvDist p q) ∧
-      (∀ {U V : Type} [Fintype U] [DecidableEq U] [Fintype V] [DecidableEq V]
-        (q : ObservationalFidelity.FinDist U) (K : ObservationalFidelity.FinKernel U V)
-        (hq : ∀ u, 0 < q.w u) (hKq : ∀ v, 0 < (ObservationalFidelity.pushKernel K q).w v)
-        (r : ObservationalFidelity.FinDist V),
-        (petzChannel (kernelToKraus K)
-            (diagPosSpectralWitness q hq)
-            (diagPushPosSpectralWitness q K hKq)).apply (diagState r).mat =
-          (diagState (bayesRecover q K r)).mat)) := by
-  have h3 := three_layer_blindness_separation
-  refine ⟨⟨h3.1, fun {_ _ _ _} F expand stock thr stepDrop L {_} cov drop lenB bk =>
-      Becoming.PacedStock.slack_certifies_fine_kernel F expand stock thr stepDrop L cov drop lenB bk⟩,
-    ⟨ObservationalFidelity.per_query_not_implies_joint_marginal.1,
-      ObservationalFidelity.per_query_not_implies_joint_marginal.2.2,
-      ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split.2.2.2.1,
-      fun {_ _} _ _ f K L h b {_} hγ hb n p0 lam0 =>
-        ObservationalFidelity.viability_risk_transfer_bound f K L h b hγ hb n p0 lam0⟩,
-    ⟨pauli_xz_no_joint_povm,
-      fun {_ _} _ _ _ _ P hP B hB => luders_nondisturb_iff_commute P hP B hB⟩,
-    ⟨fun {_} _ _ I J _ _ _ _ _ _ => typeI_center_eq_span_centralProj I J, ?_⟩,
-    ⟨bell_chsh_eq_two_sqrt_two.1, bell_chsh_eq_two_sqrt_two.2, bell_not_separable, bell_traceDist_eq_one⟩,
-    ⟨fun {_ _ _ _} _ _ _ _ _ _ _ _ Φ R σ σw τw => barnum_knill_petz_bound Φ R σ σw τw,
-      fun {_ _ _} _ _ _ _ _ Φ ρ σ hσ hΦσ => chi2_data_processing Φ ρ σ hσ hΦσ,
-      fun {_} _ _ ρ σ hσ wΔ => traceNorm_sq_le_chi2 ρ σ hσ wΔ,
-      fun {_ _} _ _ p q K hq hKq => classical_bayes_petz_recovery_bound p q K hq hKq,
-      fun {_} _ _ p q => diagState_traceDist_eq_tvDist p q,
-      fun {_ _} _ _ _ _ q K hq hKq r => petz_specializes_to_bayes q K hq hKq r⟩⟩
-  intro Λ _ _ I J _ _ _ _ _ _ κA _ _ scale HA hHA warnA threshA α₀ j₀ j₁ hne
-  obtain ⟨B, ρ, Ψ, hBherm, hBmem, hBnot, _, hdraw, _, _, h1, h0⟩ :=
-    commutant_drain_blind_to_local I J κA scale hHA warnA threshA α₀ hne
-  exact ⟨B, ρ, Ψ, hBherm, hBmem, hBnot, hdraw, h1, h0⟩
 
 end QuantumOperatorLayer
