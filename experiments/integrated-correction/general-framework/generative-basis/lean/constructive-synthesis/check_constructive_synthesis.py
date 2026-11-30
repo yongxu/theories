@@ -274,6 +274,13 @@ def scan_constructive_module(name: str, data: bytes) -> list[dict[str, str]]:
         (name, "Disallowed token or declaration keyword in source", bad_tok.group(0) if bad_tok else None),
     )
 
+    # The root `ConstructiveSynthesis` is an import-only umbrella since row NPC retired its
+    # conjunction: it has no declaration to scan, and is accepted only if every line of its code
+    # (comments stripped) is an import.
+    if name == TARGET:
+        import_only = all(line.strip().startswith("import ") for line in code.splitlines() if line.strip())
+        require(import_only, (name, "Root umbrella must hold imports only"))
+        return []
     registry = mc.strict_scan(source, target=name)
     legacy = mc.normalized_legacy_scan(source)
     require(
