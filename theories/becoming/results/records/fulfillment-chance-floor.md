@@ -64,7 +64,7 @@ Coupling, time window, coverage and validity of the undertaking need evidence; w
 - none
 - related, not a proved adapter: [practical-judgment-under-living-significance](practical-judgment-under-living-significance.md). Bounded responsibility, one of the practical commitments, supports the undertaking interpretation; the pure mass inequality does not itself require that normative premise.
 
-**Used by:** [conditioning-by-restriction](conditioning-by-restriction.md) · [exit-from-a-margin](exit-from-a-margin.md) · [mutual-giving-after-a-breach](mutual-giving-after-a-breach.md)
+**Used by:** [conditioning-by-restriction](conditioning-by-restriction.md) · [exit-from-a-margin](exit-from-a-margin.md) · [mean-and-typical-growth-on-a-course](mean-and-typical-growth-on-a-course.md) · [mutual-giving-after-a-breach](mutual-giving-after-a-breach.md)
 
 <a id="sources--来源"></a>
 ### Sources

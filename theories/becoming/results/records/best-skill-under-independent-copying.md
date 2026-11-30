@@ -5,7 +5,7 @@
 
 `best-skill-under-independent-copying` · **recorded-checked** · theorem · F01 · [record](best-skill-under-independent-copying.json) · [register](../../../../RESULTS.md)
 
-> After one handoff from the best teacher, the best of a nonempty cohort of independent copies gains a level unless all lose one. With positive gain weight, its expected score exceeds the teacher's level from a first cohort size at most one more than the loss weight.
+> In nonempty cohorts copying the last best by independent unit steps, the learner share ending against the bias vanishes along odd horizons. Mean change is linear in time at positive total weight, and with positive gain weight the bias is toward a fall below the first rising size except at a tie.
 
 <a id="laws--规律"></a>
 ## Laws
@@ -18,6 +18,20 @@
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 4. A single learner's weighted score falls below the teacher's when the loss weight exceeds the gain weight. (`Becoming.PassingOn.one_learner_falls`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+5. For every positive cohort size N, a fall weighs d = b^N and a rise weighs u = T − d, where T = (a+b)^N. Each learner history matches exactly one sequence of maxima, whose product weight its matching histories carry, so any statistic of that sequence has the same weighted total on learner histories as on rise/fall courses. (`Becoming.PassingOn.handoff_total`, `Becoming.PassingOn.handoff_weights`, `Becoming.PassingOn.generation_course_weight`, `Becoming.PassingOn.matching_course_total`, `Becoming.PassingOn.learner_course_total`)
+   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+6. On rise/fall courses of G independent generations, carried to learner histories by the exact transfer, the weighted rise count is G u (u+d)^(G−1). As a cross-multiplied identity in naturals, the rise and fall counts give signed mean change G(u−d)/(u+d) when u+d > 0, linear in G. (`Becoming.PassingOn.generations_balance`, `Becoming.PassingOn.generations_change`, `Becoming.PassingOn.learner_course_total`)
+   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+7. For N > 0 and every horizon G, the learner histories ending at or above the start (falls ≤ rises) weigh the upper endpoint mass endMass u d G false out of T^G, with the analogous identity below. At G = 2k+1 each side holds exactly when at least k+1 steps point toward it, so its mass is the corresponding odd-jury majority mass. (`Becoming.PassingOn.learner_endpoint_mass`, `Becoming.PassingOn.odd_endpoint`, `Becoming.PassingOn.swap_counts`, `Becoming.PassingOn.odd_endpoint_mass`)
+   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+8. For u < d and every natural M, eventually at every odd horizon M times the learner-history mass ending at or above the start is strictly less than the whole. For d < u the same holds for the mass ending at or below the start. (`Becoming.PassingOn.lost_generation_courses`, `Becoming.PassingOn.kept_generation_courses`, `Becoming.PassingOn.lost_across_generations`, `Becoming.PassingOn.kept_across_generations`)
+   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+9. With equal positive generation weights, exactly half of the weight finishes on either side at every odd horizon. (`Becoming.PassingOn.learner_endpoint_mass`, `Becoming.PassingOn.tied_across_generations`)
+   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+10. For 0 < N, reading u and d as generation weights, u < d exactly when (a+b)^N < 2 b^N. For a > 0 that holds exactly below the first size at which the expected best exceeds the teacher, except at a tie (u = d); the count equivalences include N = 0. (`Becoming.PassingOn.handoff_bias`, `Becoming.PassingOn.lost_iff_below_threshold`)
+    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+11. When all learners repeat one draw, any nonempty cohort rises with weight a and falls with weight b. When every generation repeats one draw with rise weight 1 and fall weight 2, the share ending at or above the start stays 1/3 at every odd horizon. (`Becoming.PassingOn.copied_learners`, `Becoming.PassingOn.copied_luck_wall`)
+    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 
 <a id="conditions--条件"></a>
 ## Conditions
@@ -25,6 +39,8 @@
 - There are N learners. Each copies the same best teacher with score one, gaining one level with natural weight a or losing one with natural weight b. The weight of a cohort is the product of its learners' weights.
 - The best is taken among the learners after one handoff. At size zero there is no maximum and its contribution defaults to zero. An expected maximum requires a nonempty cohort and positive total weight.
 - The cutoff requires positive gain weight.
+- Across generations cohort size and learner weights stay fixed, each nonempty cohort copies the preceding best, and weights multiply across generations as well as within cohorts. Levels can rise and fall without a floor or ceiling.
+- Shares require positive total weight. The vanishing results compare the endpoint with the starting level at odd horizons under a strict inequality between the generation weights.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -32,39 +48,40 @@
 - Below the cutoff the expected best can equal the teacher's level, as one learner with equal unit weights shows. Witness: `Becoming.PassingOn.tie_wall`.
 - At gain weight zero and loss weight one the weighted best is zero at every size. Witness: `Becoming.PassingOn.no_gain_wall`.
 - An empty cohort supplies no learner score. Witness: `Becoming.PassingOn.empty_cohort`.
-- At gain and loss weights one and two, the best of an independent pair gains on weight 5 of 9, and repeating one draw loses on weight 2 of 3. Witness: `Becoming.PassingOn.shared_error_wall`.
+- At weights (1,2), an independent pair gains on weight 5 of 9, while two copies lose on weight 2 of 3, the two-learner case of the shared-draw formula. Its n = 1 case matches copied_learners by recognition. Witness: `Becoming.PassingOn.shared_error_wall`.
 - Retaining the teacher keeps the next best at least one even if every learner loses. Witness: `Becoming.PassingOn.retaining_teacher`.
 - The weaker-teacher example only compares a single gain to a supplied score of three (2 < 3). Witness: `Becoming.PassingOn.weaker_teacher_wall`.
-- The theorem compares the best after one handoff, leaving the cohort mean and skill loss over successive handoffs unaddressed.
+- With one draw shared across generations the disfavored endpoint can retain a constant positive share. Witness: `Becoming.PassingOn.copied_luck_wall`.
+- An even horizon can end level, so the two weak endpoint events overlap, each weighing 3 of 4 after two fair steps. Witness: `Becoming.PassingOn.even_tie_wall`.
 
 **Standard boundaries:** A law of the formal model; its correspondence to actual systems is a separate obligation.
 
 <a id="evidence--证据"></a>
 ## Evidence
 
-The queued scratch build in build.json checked 12 theorems and 3 definitions with an empty axiom report. PassingOnChecks.lean retains all 150 comparisons of the weighted score and total weight with direct enumeration for weights zero through four and sizes one through six, plus the empty-cohort check for arbitrary weights. The combined-tree core receipt `20261129T191502.046872Z` binds each cited module's source hash, with an empty authored axiom report.
+The joint queued scratch build reports 33 theorems in PassingOn and 20 in JudgingTogether, with empty axiom reports. Enumeration covers 150 one-handoff comparisons, 25 empty cohorts and 135 learner-history grids. Concrete Lean equalities check learner masses 7/27, 425/729 and 304/729 at three generations, an even return and the empty history.
 
 Canonical source: [PassingOn.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PassingOn.lean)
 
 <a id="next--下一步"></a>
 ## Next
 
-Measure how often learners in a common cohort improve together and how often every learner loses.
+Measure how often all learners in a cohort lose a level together and whether the outcomes of successive cohorts retain dependence after conditioning on the preceding best.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Read alongside Henrich (2004), cohort size affects the best of independent copies. Henrich's Gumbel gain grows with ln N. Here the gain is capped at one level and the observable is the expected maximum after one handoff. The Bhagavad Gītā 4.1–3 recounts teaching passed through named recipients and lost over generations, beyond the span of this comparison. Applying the theorem to a cohort requires evidence for the teacher choice, the two score changes and the product weights.
+Read with Henrich (2004), below the first rising cohort size the best tends to end below where it started along odd horizons, except at a tie. This counting form takes one-level steps. His Gumbel gains grow with ln N. Bhagavad Gītā 4.1–3 recounts a teaching lost over a long succession. The theorem compares the best learner’s level with its start. Recognizing its premises in a population requires evidence for teacher choice, step sizes and independence within and across cohorts.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
 
-- **formal-reuse**: [drift-offspring-sampled](drift-offspring-sampled.md). The all-loss term comes from the weight of courses with zero gains.
-  - Output: Courses with no draw of the first kind weigh b^N.
-  - Input: The term subtracted from twice the total in the best-score balance.
-  - Preserved conditions: A course has N draws with product weights a and b. [PassingOn.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PassingOn.lean)
+- **formal-reuse**: [drift-offspring-sampled](drift-offspring-sampled.md). The all-loss count sets the falling weight. The weighted counts of zeros and ones give the rise count and signed mean change.
+  - Output: The all-loss mass is b^N. Both the rise and fall counts on product courses have known weighted first moments.
+  - Input: The weight of a falling maximum and the cross-multiplied difference between total rises and total falls.
+  - Preserved conditions: Learner draws have product weights within a cohort, and fresh cohorts have product weights across generations. [PassingOn.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PassingOn.lean)
 - **formal-reuse**: [typicality-by-counting](typicality-by-counting.md). The total course weight supplies the teacher-score baseline.
   - Output: The courses of N binary draws weigh (a + b)^N.
   - Input: The denominator of the mean and the baseline in the sign comparison.
@@ -77,6 +94,14 @@ Read alongside Henrich (2004), cohort size affects the best of independent copie
   - Output: A Boolean test that succeeds has a first success, with every earlier test false.
   - Input: The strict weight inequality succeeds at b + 1, so its first success is at most b + 1.
   - Preserved conditions: The test compares natural counts and a positive gain weight supplies a successful size. [PassingOn.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PassingOn.lean)
+- **formal-reuse**: [conditioning-by-restriction](conditioning-by-restriction.md). The mass of independent histories meeting successive cohort events factors into one-handoff masses.
+  - Output: A product of one-event masses for a specified event at each step.
+  - Input: The weight of the rise/fall course obtained by retaining only the best of each cohort.
+  - Preserved conditions: A fresh cohort is independently drawn at each handoff. [PassingOn.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PassingOn.lean)
+- **formal-reuse**: [odd-jury-error](odd-jury-error.md). At odd horizons either endpoint is a majority of steps to that side. The jury bound then applies to the less likely direction, and its fair case gives the tied mass.
+  - Output: For independent binary votes the less likely majority has vanishing share along odd horizons. Equal positive weights give it half.
+  - Input: The odd endpoint mass on rise/fall courses and, through the exact endpoint identity, on learner histories.
+  - Preserved conditions: There are 2k+1 independent steps with fixed weights. Vanishing requires strict bias, and the half-share reading requires equal positive weights. [PassingOn.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PassingOn.lean)
 - related, not a proved adapter: [mutation-and-the-balance-it-sets](mutation-and-the-balance-it-sets.md). The observable there is the share of carriers after reproduction. Here it is the maximum level among the learners.
 
 <a id="sources--来源"></a>
@@ -84,14 +109,20 @@ Read alongside Henrich (2004), cohort size affects the best of independent copie
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [PassingOn.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PassingOn.lean) | `Becoming.PassingOn.best?`, `Becoming.PassingOn.B`, `Becoming.PassingOn.T`, `Becoming.PassingOn.best_cons`, `Becoming.PassingOn.best_balance`, `Becoming.PassingOn.best_direction`, `Becoming.PassingOn.rises_by_bound`, `Becoming.PassingOn.first_rising_size`, `Becoming.PassingOn.one_learner_falls`, `Becoming.PassingOn.tie_wall`, `Becoming.PassingOn.no_gain_wall`, `Becoming.PassingOn.empty_cohort`, `Becoming.PassingOn.shared_error_wall`, `Becoming.PassingOn.retaining_teacher`, `Becoming.PassingOn.weaker_teacher_wall` |
-| proof | [Drift.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Drift.lean) | `Becoming.Drift.lost_weight` |
-| proof | [Typicality.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Typicality.lean) | `Becoming.Typicality.courses`, `Becoming.Typicality.weight`, `Becoming.Typicality.total_weight`, `Becoming.Typicality.total_add`, `Becoming.Typicality.total_mul`, `Becoming.Typicality.total_congr` |
+| proof | [PassingOn.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PassingOn.lean) | `Becoming.PassingOn.best?`, `Becoming.PassingOn.B`, `Becoming.PassingOn.T`, `Becoming.PassingOn.best_cons`, `Becoming.PassingOn.best_balance`, `Becoming.PassingOn.best_direction`, `Becoming.PassingOn.rises_by_bound`, `Becoming.PassingOn.first_rising_size`, `Becoming.PassingOn.one_learner_falls`, `Becoming.PassingOn.tie_wall`, `Becoming.PassingOn.no_gain_wall`, `Becoming.PassingOn.empty_cohort`, `Becoming.PassingOn.shared_error_wall`, `Becoming.PassingOn.retaining_teacher`, `Becoming.PassingOn.weaker_teacher_wall`, `Becoming.PassingOn.riseWeight`, `Becoming.PassingOn.matchesHandoff`, `Becoming.PassingOn.handoff_weights`, `Becoming.PassingOn.generation_course_weight`, `Becoming.PassingOn.generations_balance`, `Becoming.PassingOn.endsToward`, `Becoming.PassingOn.endMass`, `Becoming.PassingOn.odd_endpoint`, `Becoming.PassingOn.swap_counts`, `Becoming.PassingOn.odd_endpoint_mass`, `Becoming.PassingOn.lost_across_generations`, `Becoming.PassingOn.kept_across_generations`, `Becoming.PassingOn.tied_across_generations`, `Becoming.PassingOn.handoff_bias`, `Becoming.PassingOn.lost_iff_below_threshold`, `Becoming.PassingOn.copied_learners`, `Becoming.PassingOn.copied_luck_wall`, `Becoming.PassingOn.even_tie_wall`, `Becoming.PassingOn.handoff_total`, `Becoming.PassingOn.generations_change`, `Becoming.PassingOn.learnerCourse`, `Becoming.PassingOn.matchesCourse`, `Becoming.PassingOn.matching_course_total`, `Becoming.PassingOn.learner_course_total`, `Becoming.PassingOn.learnerEndpointShare`, `Becoming.PassingOn.learner_endpoint_mass`, `Becoming.PassingOn.lost_generation_courses`, `Becoming.PassingOn.kept_generation_courses` |
+| proof | [Drift.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Drift.lean) | `Becoming.Drift.lost_weight`, `Becoming.Drift.weighted_zeros_step`, `Becoming.Drift.expected_zeros`, `Becoming.Drift.expected_ones` |
+| proof | [Typicality.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Typicality.lean) | `Becoming.Typicality.courses`, `Becoming.Typicality.weight`, `Becoming.Typicality.total_weight`, `Becoming.Typicality.total_add`, `Becoming.Typicality.total_mul`, `Becoming.Typicality.total_congr`, `Becoming.Typicality.mem_courses_iff`, `Becoming.Typicality.ones_add_zeros`, `Becoming.Typicality.total_congr_mem`, `Becoming.Typicality.total_extend`, `Becoming.Typicality.weight_pow`, `Becoming.Typicality.atLeast`, `Becoming.Typicality.ones`, `Becoming.Typicality.zeros` |
 | proof | [FreeEnergyCounting.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeEnergyCounting.lean) | `Becoming.FreeEnergyCounting.bernoulli`, `Becoming.FreeEnergyCounting.self_pow_pos` |
 | proof | [Change.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Change.lean) | `Becoming.Clear.first_of_true`, `Becoming.Clear.false_before`, `Becoming.Clear.not_both` |
+| proof | [ConditionalWeights.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConditionalWeights.lean) | `Becoming.ConditionalWeights.mass_eq_total`, `Becoming.ConditionalWeights.mass_map`, `Becoming.ConditionalWeights.mass_meetsEach`, `Becoming.ConditionalWeights.independentWeight`, `Becoming.ConditionalWeights.meetsEach`, `Becoming.ConditionalWeights.share`, `Becoming.ConditionalWeights.Share`, `Becoming.ConditionalWeights.mass_mul_right`, `Becoming.ConditionalWeights.whole_courses`, `Becoming.ConditionalWeights.whole_typical` |
+| proof | [JudgingTogether.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean) | `Becoming.JudgingTogether.errorMass`, `Becoming.JudgingTogether.jury_vanishes`, `Becoming.JudgingTogether.fair_stays_half` |
+| proof | [Weighted.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weighted.lean) | `Becoming.courses`, `Becoming.openSteps`, `Becoming.mass` |
+| proof | [FinerTraces.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinerTraces.lean) | `Becoming.FinerTraces.of_mem_joinMap`, `Becoming.FinerTraces.of_mem_openSteps` |
+| proof | [Flow.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean) | `Becoming.total_swap` |
+| proof | [Population.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Population.lean) | `Becoming.total_congr_on` |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
-Aliases: `Becoming.PassingOn.best_balance`, `Becoming.PassingOn.best_direction`, `Becoming.PassingOn.first_rising_size`
+Aliases: `Becoming.PassingOn.best_balance`, `Becoming.PassingOn.best_direction`, `Becoming.PassingOn.first_rising_size`, `Becoming.PassingOn.generations_balance`, `Becoming.PassingOn.learner_endpoint_mass`, `Becoming.PassingOn.lost_across_generations`, `Becoming.PassingOn.kept_across_generations`, `Becoming.PassingOn.lost_iff_below_threshold`
 
 <a id="history--沿革"></a>
 ### History
@@ -100,7 +131,8 @@ Aliases: `Becoming.PassingOn.best_balance`, `Becoming.PassingOn.best_direction`,
 - Extended balance, direction and the cutoff comparison to size zero. The best after one handoff can tie below the cutoff. Added the first-true proof dependency and the cultural readings.
 - draft; status set to recorded-checked with the core receipt at landing
 - 30 November 2026 (train TR-30N, row WD's install step 2): installed from lanes/WD6/record-draft.json; status recorded-checked; proofs bound to core receipt 20261129T191502.046872Z. AI-written.
+- Round 2 of row WD (30 Nov): passing on across generations through JudgingTogether.jury_vanishes, with the learner-level endpoint identity, built and read twice; content installed by the row from its reviewed draft; proof bindings to be re-pointed by the next train's core run.
 
 </details>
 
-Documentary review UTC: `2026-11-29T19:25:39+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T06:38:50+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -10,7 +10,7 @@
 <a id="laws--规律"></a>
 ## Laws
 
-1. For initial level ℓ, the deadline N is zero if ℓ < m and otherwise ⌊(ℓ−m)/δ⌋+1. If total uptake covers renewal plus δ at every step before that deadline that still meets the gate, the level is below m at the deadline and stays below thereafter. (`Becoming.SelectionHorizon.drawDeadline`, `Becoming.SelectionHorizon.deficit_while_met_ends`)
+1. For initial level ℓ, the deadline N is zero if ℓ < m and otherwise ⌊(ℓ−m)/δ⌋+1. If total uptake covers renewal plus δ at every step before that deadline that still meets the gate, the level is below m at the deadline and stays below thereafter. It is the one-condition case of Flow.family_deficit_while_met_below. (`Becoming.SelectionHorizon.drawDeadline`, `Becoming.SelectionHorizon.deficit_while_met_ends`, `Becoming.Flow.family_deficit_while_met_below`)
    - *Shared laws, by Lean dependency:* balance; its declarations do not reach the grammar, which represents balance and cannot state it without amounts.
 2. If the drawing kind alone takes at least the total renewal plus δ, total uptake also covers that deficit. A member can need the full level at every step while uptake and renewal both stay zero. (`Becoming.SelectionHorizon.memberDraw`, `Becoming.SelectionHorizon.deficit_of_memberDraw`, `Becoming.SelectionHorizon.met_without_draw`)
    - *Shared laws, by Lean dependency:* balance; its declarations do not reach the grammar, which represents balance and cannot state it without amounts.
@@ -90,11 +90,13 @@ The selection term compares offspring numbers for the same inherited drawing mar
   - Output: Keeping an offspring rule through a prefix preserves the whole selection terms on that prefix.
   - Input: The ending and continuing two-group courses agree on both terms at every step strictly before T.
   - Preserved conditions: For a positive cutoff T the replacement rule takes effect at T. At T = 0 the prefix is empty. [SelectionHorizon.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean)
-- **formal-reuse**: [unified-drawdown-overdraw-and-aliasing](unified-drawdown-overdraw-and-aliasing.md). deficit_while_met_ends calls Flow.below_of_deficit_within on one condition. Flow.held_excess_ends_within in the drawdown record’s bridge module uses that same crossing theorem.
+- **formal-reuse**: [unified-drawdown-overdraw-and-aliasing](unified-drawdown-overdraw-and-aliasing.md). deficit_while_met_ends calls Flow.family_deficit_while_met_below on one condition; that law's branch in which every step meets the gate restates the arithmetic of Flow.below_of_deficit_within, which sits above Continuation in UnifiedDrawdown, the theorem Flow.held_excess_ends_within also uses.
   - Output: A sustained deficit on a balanced condition takes its level below the gate once the cumulative shortfall exceeds its margin.
-  - Input: If the gate were still met at the deadline it would have been met throughout the prefix, supplying the deficit at every step needed by the crossing proof.
+  - Input: The first step below the gate is found by a search; if none comes before the deadline, the deficit held at every step.
   - Preserved conditions: The prefix has balance, a positive shortfall while the gate is met, and enough steps by drawDeadline. [SelectionHorizon.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean)
 - related, not a proved adapter: [a-rule-read-with-or-against-its-share](a-rule-read-with-or-against-its-share.md). On offspring counts, a rule read from the share can sustain one kind’s advantage or keep both kinds in the population, depending on its direction and the gaps between readings.
+
+**Used by:** [a-certified-drain-lets-nothing-outlast-its-stock](a-certified-drain-lets-nothing-outlast-its-stock.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -104,6 +106,8 @@ The selection term compares offspring numbers for the same inherited drawing mar
 | proof | [SelectionHorizon.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean) | `Becoming.SelectionHorizon.drawDeadline`, `Becoming.SelectionHorizon.deficit_while_met_ends`, `Becoming.SelectionHorizon.memberDraw`, `Becoming.SelectionHorizon.deficit_of_memberDraw`, `Becoming.SelectionHorizon.met_without_draw`, `Becoming.SelectionHorizon.DrawingCourse.count_through`, `Becoming.SelectionHorizon.firstDrawStep_spec`, `Becoming.SelectionHorizon.DrawingCourse.deficit_from_threshold`, `Becoming.SelectionHorizon.crossingBound`, `Becoming.SelectionHorizon.DrawingCourse.below_by_bound`, `Becoming.SelectionHorizon.crossingStep`, `Becoming.SelectionHorizon.DrawingCourse.first_crossing`, `Becoming.SelectionHorizon.selected_draw_ends`, `Becoming.SelectionHorizon.against_of_ended_sized`, `Becoming.SelectionHorizon.own_condition_at_horizon`, `Becoming.SelectionHorizon.shared_condition_at_horizon`, `Becoming.SelectionHorizon.TwoGroups.opposite_at_horizon` |
 | provenance | [2026-11-29-a-better-theory-of-evolution.md](../../../../sources/15-codex-theory-conversations/2026-11-29-a-better-theory-of-evolution.md) | — |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
+| proof | [Continuation.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Continuation.lean) | `Becoming.Flow.family_deficit_while_met_below` |
+| provenance | [2026-11-30-no-toy-work-the-link-to-complete.md](../../../../sources/15-codex-theory-conversations/2026-11-30-no-toy-work-the-link-to-complete.md) | — |
 
 Aliases: `selection on drawing at a group's first gate failure`, `首次跌破门槛时对汲取的选择`, `Becoming.SelectionHorizon.selected_draw_ends`, `Becoming.SelectionHorizon.own_condition_at_horizon`, `Becoming.SelectionHorizon.shared_condition_at_horizon`, `Becoming.SelectionHorizon.TwoGroups.opposite_at_horizon`
 
@@ -111,6 +115,7 @@ Aliases: `selection on drawing at a group's first gate failure`, `首次跌破�
 ### History
 
 - 29 November 2026. At Ren’s request for a better theory of evolution, EV17 asked how the horizon and the larger system change what selection favours. The World proof joined the loss of a group’s condition to selection within it, and a separate two-group construction gave matching earlier terms with opposite verdicts at the horizon.
+- 30 November 2026. At Ren's word "no toy work … finish elegantly", the family drawdown became the case loss = 1 of one law that needs its deficit only at the steps at which the family's stock still meets the gate: Flow.family_deficit_while_met_below, with its ending form Flow.family_deficit_while_met_ends. family_excess_ends_at is _ends at loss 1; EV17's one-condition deficit law is _below on one condition.
 
 </details>
 
