@@ -194,6 +194,41 @@ theorem jury_improves (p q k : Nat) (hq : 0 < q) (h : q < p) :
     (Nat.mul_pos (binom_pos _ _ index) (Nat.pow_pos (Nat.mul_pos (Nat.lt_trans hq h) hq)))
     (SupportGated.sub_pos_of_lt h))
 
+/-- When wrong votes have the greater weight, each added pair raises the error share. -/
+theorem jury_worsens (p q k : Nat) (hp : 0 < p) (below : p < q) :
+    (p + q) ^ 2 * errorMass p q k < errorMass p q (k + 1) := by
+  let pivot := Loops.binom (2*k+1) k * (p*q)^(k+1)
+  have index : k ≤ 2*k+1 := by
+    rw [Naturals.two_mul]
+    exact Nat.le_trans (Nat.le_add_right _ _) (Nat.le_succ _)
+  have pos : 0 < pivot :=
+    Nat.mul_pos (binom_pos _ _ index) (Nat.pow_pos (Nat.mul_pos hp (Nat.lt_trans hp below)))
+  apply Nat.lt_of_not_ge
+  intro noRise
+  exact Nat.ne_of_lt (Nat.add_lt_add_of_le_of_lt noRise (Nat.mul_lt_mul_of_pos_left below pos))
+    (jury_balance p q k)
+
+/-- At an odd size, exchanging correct and wrong weights counts the complementary mass.
+In the two balance equations each gain is the other equation's loss. -/
+theorem jury_complement (p q k : Nat) :
+    errorMass p q k + errorMass q p k = (p + q) ^ (2*k+1) := by
+  induction k with
+  | zero =>
+    change (q*1 + (0+0)) + (p*1 + (0+0)) = 1*(p+q)
+    rw [Nat.mul_one, Nat.mul_one, Nat.one_mul]
+    exact Nat.add_comm q p
+  | succ k ih =>
+    let pivot := Loops.binom (2*k+1) k * (p*q)^(k+1)
+    have mirror := jury_balance q p k
+    rw [Nat.add_comm q p, Nat.mul_comm q p] at mirror
+    have both := Naturals.add_congr (jury_balance p q k) mirror
+    change (_ + pivot*p) + (_ + pivot*q) = (_ + pivot*q) + (_ + pivot*p) at both
+    rw [Nat.add_add_add_comm, Nat.add_add_add_comm (_ * errorMass p q k),
+      Nat.add_comm (pivot*q)] at both
+    have step := add_right_cancel _ both
+    rw [← Nat.mul_add, ih, ← Naturals.pow_add, Nat.add_comm 2 (2*k+1)] at step
+    exact step.trans (congrArg ((p+q)^·) (by rw [Nat.mul_succ]))
+
 theorem fair_stays_half (p k : Nat) : errorMass p p k = p * (2 * p) ^ (2 * k) := by
   induction k with
   | zero => rfl
@@ -273,6 +308,15 @@ theorem jury_vanishes (p q M : Nat) (h : q < p) :
     (Nat.lt_of_lt_of_le ((mul_assoc_nat _ _ _) ▸ grow)
       (Nat.le_mul_of_pos_right _ sPos))
 
+/-- The correct share tends to zero whenever wrong votes outweigh correct votes. -/
+theorem jury_error_tends_to_one (p q M : Nat) (below : p < q) :
+    ∃ K, ∀ k ≥ K, M * ((p+q)^(2*k+1) - errorMass p q k) < (p+q)^(2*k+1) := by
+  obtain ⟨K, vanishes⟩ := jury_vanishes q p M below
+  refine ⟨K, fun k late => ?_⟩
+  have complement := jury_complement p q k
+  rw [← complement, Naturals.add_sub_cancel_left, complement, Nat.add_comm p q]
+  exact vanishes k late
+
 /-- Strict majority, with true meaning error when the reports are error bits. -/
 def maj (w : List Bool) : Bool := decide (w.length < 2 * ones w)
 
@@ -318,6 +362,53 @@ theorem maj_copies (b : Bool) (n : Nat) : maj (List.replicate (n + 1) b) = b := 
   cases b
   · exact decide_eq_false (Nat.not_lt_zero _)
   · exact decide_eq_true (by rw [Naturals.two_mul]; exact Nat.lt_add_of_pos_right (Nat.succ_pos n))
+
+/-- The all-wrong and all-correct courses, their verdicts and their weights. -/
+theorem unanimous_course (p q k : Nat) (b : Bool) :
+    let n := 2*k+1
+    let w := List.replicate n b
+    w ∈ Typicality.courses n ∧ maj w = b ∧ weight q p w = (if b then q else p)^n := by
+  have wt : ∀ n, weight q p (List.replicate n b) = (if b then q else p)^n := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ n ih => cases b <;> exact (congrArg (_ * ·) ih).trans (Nat.mul_comm _ _)
+  exact ⟨mem_courses_iff.mpr (GrammarLaws.length_replicate b _), maj_copies b _, wt _⟩
+
+theorem unanimous_error_le (p q k : Nat) : q^(2*k+1) ≤ errorMass p q k := by
+  obtain ⟨inside, verdict, wt⟩ := unanimous_course p q k true
+  have part := congrArg ConditionalWeights.Share.part (jury_share p q k)
+  change mass _ _ maj = errorMass p q k at part
+  rw [ConditionalWeights.mass_eq_total] at part
+  change weight q p _ = q^(2*k+1) at wt
+  rw [← part, ← wt]
+  have counted := le_total_of_mem (q := fun w => if maj w = true then weight q p w else 0) inside
+  change (if maj (List.replicate (2*k+1) true) = true then _ else _) ≤ _ at counted
+  rw [if_pos verdict] at counted
+  exact counted
+
+theorem jury_error_pos_iff (p q k : Nat) : 0 < errorMass p q k ↔ 0 < q := by
+  constructor
+  · intro pos
+    cases q with
+    | zero =>
+      have bound := jury_vs_one p 0 k (Nat.zero_le p)
+      rw [Nat.zero_mul] at bound
+      exact Nat.lt_of_lt_of_le pos bound
+    | succ q => exact Nat.succ_pos q
+  · intro pos
+    exact Nat.lt_of_lt_of_le (Nat.pow_pos pos) (unanimous_error_le p q k)
+
+/-- The correct majority has at least the all-correct course's weight, for every q. -/
+theorem unanimous_correct_le (p q k : Nat) :
+    p^(2*k+1) ≤ (p+q)^(2*k+1) - errorMass p q k := by
+  rw [← jury_complement p q k, Naturals.add_sub_cancel_left]
+  exact unanimous_error_le q p k
+
+theorem jury_correct_pos_iff (p q k : Nat) :
+    0 < (p+q)^(2*k+1) - errorMass p q k ↔ 0 < p := by
+  rw [← jury_complement p q k, Naturals.add_sub_cancel_left]
+  exact jury_error_pos_iff q p k
 
 theorem copy_share {W : Type u} (Ω : List W) (μ : W → Nat)
     (r : Nat → W → Bool) (fallback : Bool) (n : Nat) :

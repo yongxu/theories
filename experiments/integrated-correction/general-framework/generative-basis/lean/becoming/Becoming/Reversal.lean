@@ -409,6 +409,19 @@ theorem two_rest_cost (g : Nat → Nat) (H : Nat) (rests : TwoRests g H) :
       unit ▸ (basin θ top).trans (if_neg (Nat.lt_irrefl _)),
       (cut 1 (Nat.le_trans pos top)).2 aboveOne⟩
 
+/-- At every time from H on, the same basin threshold gives the endpoint. -/
+theorem two_rest_stays (g : Nat → Nat) (H : Nat) (rests : TwoRests g H)
+    {x n : Nat} (within : x ≤ H) (late : H ≤ n) :
+    Law.orbit g x n = if x < threshold g H then 0 else H := by
+  induction late with
+  | refl => exact (two_rest_cost g H rests).2.2.1 x within
+  | step _ ih =>
+    change g (Law.orbit g x _) = _
+    rw [ih]
+    cases Nat.decLt x (threshold g H) with
+    | isTrue lt => rw [if_pos lt]; exact rests.low
+    | isFalse ge => rw [if_neg ge]; exact rests.high
+
 /-! ## Frozen course and walls -/
 
 theorem frozen_run :

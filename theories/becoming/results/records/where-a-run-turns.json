@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:28:17+00:00",
+  "reviewed_at_utc": "2026-11-30T20:12:45+00:00",
   "statement": {
     "en": "A step keeping a relation holds it at each step of a run that starts in it; where a run turns, two states in order on it show the step breaking it, on a regime giving falling as more is left. A step reversing the order on a band it keeps ends every run from within at rest or period two.",
     "zh": "保持一个关系的步，使从此关系出发的运行每一步皆处于此关系；运行转向之处，运行上两个有序之态显出步破坏此关系，在体制上即所剩愈多而所给愈少。在其所保之带上反序之步，使带内出发的每个运行终于静止或二周期。"
@@ -37,6 +37,14 @@
       ]
     },
     {
+      "en": "If the first step does not raise the level and step n raises it, some k < n has a strict fall followed immediately by a strict rise. Under a standing draw H, the earlier level leaves strictly more after the draw, yet receives strictly less than the next level.",
+      "zh": "若第一步未升，而第 n 步上升，则存在 k < n，使第 k 步严格下降，下一步严格上升。在固定抽取量 H 下，先一水平被抽取后所余严格较多，所得补给却严格较少。",
+      "declarations": [
+        "Becoming.TurnsBothWays.FallThenRise.names_levels",
+        "Becoming.TurnsBothWays.FallThenRise.regime_overcompensates"
+      ]
+    },
+    {
       "en": "A step that keeps the order of the levels up to hi and keeps them within hi brings every run starting within the band to rest within hi steps. A step that reverses the order there and keeps the band brings every run starting within it to rest or period two: from step hi + hi the run is had again two steps later.",
       "zh": "在至 hi 的水平上保序、且使其保持在 hi 之内的步，使带内出发的每个运行至多 hi 步后静止。在那里反序且保带之步，使带内出发的每个运行终于静止或二周期：自第 hi + hi 步起，运行每两步复得。",
       "declarations": [
@@ -44,6 +52,18 @@
         "Becoming.RunTurns.orbit_twice",
         "Becoming.RunTurns.step_after_twice",
         "Becoming.RunTurns.reversing_period_two"
+      ]
+    },
+    {
+      "en": "If g keeps the natural levels 0 through hi in the band and strictly reverses their order, then g(x) + x = hi and g(g(x)) = x throughout. There is at most one fixed level. Every run starting off a fixed level moves at every step and returns two steps later, beginning at step zero. Each moving pair straddles any fixed level. At hi = 2 the step x ↦ 2 − x fixes 1 and the run from 0 is 0 at every even time and 2 at every odd time.",
+      "zh": "自然数带 0 至 hi 上，若 g 保持带内且严格反序，则带内处处有 g(x) + x = hi 和 g(g(x)) = x，至多有一个不动水平。从非不动水平出发，自第零步起每步都动，两步即返。若有不动水平，每对相邻的变动水平分居其两侧。取 hi = 2，步 x ↦ 2 − x 固定 1，从 0 出发逢偶数步在 0，逢奇数步在 2。",
+      "declarations": [
+        "Becoming.TurnsBothWays.StrictReversal.reflection",
+        "Becoming.TurnsBothWays.StrictReversal.involution",
+        "Becoming.TurnsBothWays.StrictReversal.fixed_unique",
+        "Becoming.TurnsBothWays.StrictReversal.alternates",
+        "Becoming.TurnsBothWays.StrictReversal.crosses_fixed",
+        "Becoming.TurnsBothWays.StrictReversal.three_levels"
       ]
     },
     {
@@ -197,6 +217,20 @@
       "sha256": "1176b5c41afe1e6c9bafc70e413bab8244c4431f5dae0375588c636fa2f77c5d"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TurnsBothWays.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.TurnsBothWays.FallThenRise.names_levels",
+        "Becoming.TurnsBothWays.FallThenRise.regime_overcompensates",
+        "Becoming.TurnsBothWays.StrictReversal.reflection",
+        "Becoming.TurnsBothWays.StrictReversal.involution",
+        "Becoming.TurnsBothWays.StrictReversal.fixed_unique",
+        "Becoming.TurnsBothWays.StrictReversal.alternates",
+        "Becoming.TurnsBothWays.StrictReversal.crosses_fixed",
+        "Becoming.TurnsBothWays.StrictReversal.three_levels"
+      ]
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BandRest.lean",
       "role": "proof",
       "declarations": [
@@ -265,6 +299,9 @@
     {
       "en": "10 November 2026: the first law, that a step keeping a relation never turns a run that starts in it, stated once as BandRest.keeps_one_way, below the regime, on AA's word, not at Lasting, whose 69 dependents would rebuild and re-point for no gain in what is said; BandRest.rests_on_band and RegimeMargin's four one-way runs cite it, their statements unchanged; the two-run comparisons keep Lasting.orbit_mono, and the capture lock's not falling is not rewritten. If a law beside Lasting later needs it, it moves down then. Its one reader (GPT astra through Codex, high effort; cy-reader-2.md) found no statement changed and the four rewritten proofs the one-way copies; the hypotheses and the related late-reading line, written for the earlier first law, were corrected.",
       "zh": "2026年11月10日：首律，即保持一个关系的步永不使从此关系出发的运行转向，作为 BandRest.keeps_one_way 在体制之下陈述一次；依 AA 之言，不在 Lasting，因其 69 个依赖模块会为所言无增之事而重建、重新指向；BandRest.rests_on_band 与 RegimeMargin 的四个单向运行引用它，陈述皆不变；两个运行之比较仍用 Lasting.orbit_mono，捕获之锁的不下降未改写。若日后 Lasting 旁的某律需要它，届时再下移。其一位读者（经 Codex 的 GPT astra，高强度；cy-reader-2.md）未见任何陈述改变，并确认四个改写的证明正是单向之副本；为先前首律写的假设与迟读之相关条已改正。"
+    },
+    {
+      "en": "1 December 2026, row WDL. Added the fall-then-rise witnesses and the strict reversal law with its three-level example."
     }
   ]
 }

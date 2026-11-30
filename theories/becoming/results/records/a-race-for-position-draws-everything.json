@@ -8,10 +8,10 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-30T20:12:45+00:00",
   "statement": {
-    "en": "Drawers in turn, each ranking its position against what all draw, draw everything at every step wherever what stands from nothing is least and there are at least two; where something left would stop what stands next, a drawer keeps it to stop it.",
-    "zh": "轮流的抽取者各按其相对全体所抽的位次排序，凡无中所立者最少且至少有两个抽取者处，每一步都全部抽取；所留会止住下一步所立时，抽取者留下它以止住它。"
+    "en": "With at least two drawers acting in turn, if what stands from nothing is least, every profile perfect for position draws everything before the horizon. In the two-step Stopping example a perfect profile exists in which the second drawer keeps one whenever first given a positive amount.",
+    "zh": "至少两个抽取者轮流行动，若无中所立者最少，则每个为位次完美的组合在视野内每一步都全部抽取。在两步的 Stopping 例中，存在一个完美组合，第二个抽取者第一步只要得到正量就留下一个单位。"
   },
   "laws": [
     {
@@ -67,6 +67,15 @@
         "Becoming.Optimum.InTurn.Stopping.not_least",
         "Becoming.Optimum.InTurn.Stopping.zero_not_perfect",
         "Becoming.Optimum.InTurn.Stopping.perfect_keeps"
+      ]
+    },
+    {
+      "en": "In Stopping with two drawers and two steps, the first drawer takes everything at both steps. The second takes everything at the last step and leaves min(1,a) from any amount a offered at the first. This profile is perfect for position, including when a ≥ 2 and the second drawer keeps one.",
+      "zh": "在 Stopping 的两个抽取者、两步例中，第一个抽取者两步均取尽。第二个抽取者在末步取尽，在首步得到任意数量 a 时留下 min(1,a)。此组合为位次完美，故即使 a ≥ 2，第二个抽取者也留下一个单位。",
+      "declarations": [
+        "Becoming.TurnsBothWays.Stopping.profile",
+        "Becoming.TurnsBothWays.Stopping.profile_perfect",
+        "Becoming.TurnsBothWays.Stopping.keeps_one"
       ]
     }
   ],
@@ -211,6 +220,15 @@
       "sha256": "801d29736a67670f98698675593f2d8f702e007da7c64a0db50aadd987a24aed"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TurnsBothWays.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.TurnsBothWays.Stopping.profile",
+        "Becoming.TurnsBothWays.Stopping.profile_perfect",
+        "Becoming.TurnsBothWays.Stopping.keeps_one"
+      ]
+    },
+    {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
       "role": "integration",
       "sha256": "e79c8a6f7d26927eaf300c3ce7a673f6ade9ed6b099298791ce1166c67426c77"
@@ -244,6 +262,9 @@
     {
       "en": "22 October 2026, PL1 landing (with CK1, CR1, EM1): THE-THEORY-OF-BECOMING.md re-pointed. Since this record's reviewed hash, the cited text changed only by additions in sections 5, 7.4, 7.5, 7.7, 8.1 item 3 and 8.7 (pools along a run, what a center can know by a step, the deployed pipelines, learners that generalize). Read before re-pointing. The claim is unchanged.",
       "zh": "2026年10月22日，PL1 落地（与 CK1、CR1、EM1）：THE-THEORY-OF-BECOMING.md 重新指向。自本记录所审哈希以来，所引文字只因第 5、7.4、7.5、7.7 节、8.1 第 3 项与 8.7 的增补而变（沿历程的合池、中心逐步能知者、已部署流程、跨状态推广的学习者）。重新指向前已读。论断不变。"
+    },
+    {
+      "en": "1 December 2026, row WDL. Constructed a perfect profile for the particular Stopping world. The summary now gives that scope."
     }
   ]
 }

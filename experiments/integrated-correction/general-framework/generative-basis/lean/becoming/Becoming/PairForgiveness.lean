@@ -175,6 +175,27 @@ theorem endpoint_floor (p q g h : Nat) : ∀ (s : Actions) (n : Nat),
     rw [mass_mul_right, round_whole, Nat.mul_comm (B p q g h) k] at lower
     exact (mul_assoc_nat _ _ _ ▸ lower : U q g * (B p q g h ^ n * B p q g h) ≤ _)
 
+/-- The restoring round has weight precisely when both clean delivery and pardon do. -/
+theorem restoring_weight_pos (q g : Nat) : 0 < U q g ↔ 0 < q ∧ 0 < g :=
+  Iff.intro (fun pos => by
+    cases q with
+    | zero => rw [U, Nat.zero_mul] at pos; exact False.elim (Nat.lt_irrefl 0 pos)
+    | succ q =>
+      cases g with
+      | zero => exact False.elim (Nat.lt_irrefl 0 pos)
+      | succ g => exact ⟨Nat.succ_pos _, Nat.succ_pos _⟩)
+    (fun ⟨cleanPos, pardonPos⟩ => Nat.pow_pos (Nat.mul_pos cleanPos pardonPos))
+
+/-- Positivity of the lower bound in `endpoint_floor` at every positive horizon. -/
+theorem endpoint_floor_pos (p q g h n : Nat) (totalPos : 0 < B p q g h) :
+    0 < U q g * B p q g h ^ n ↔ 0 < q ∧ 0 < g :=
+  Iff.intro (fun pos => (restoring_weight_pos q g).mp (by
+    rcases Nat.eq_zero_or_pos (U q g) with zero | positive
+    · rw [zero, Nat.zero_mul] at pos
+      exact False.elim (Nat.lt_irrefl 0 pos)
+    · exact positive))
+    (fun both => Nat.mul_pos ((restoring_weight_pos q g).mpr both) (Nat.pow_pos totalPos))
+
 def missed (r : Round) := !decide (step DD r.1 r.2 = CC)
 
 theorem miss_return (p q g h : Nat) (s : Actions) (n : Nat) :
