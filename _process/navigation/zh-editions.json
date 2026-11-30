@@ -15,22 +15,21 @@
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-11-30",
-   "english": "d8cbd5996a0b1a946313ad8932daf3a1448e56fd697cf7a94377cd1dee3bd867",
-   "chinese": "5511110b10add5efb5b215a157200eea2b3b30782e0702f8b9fea709f382a70c",
-   "english_commit": "006cce0b49"
+   "english": "49aa68a4a060b4b5ac5b37bfbee5b4e2420d2505ce865e3e0b5d4a75377a04cc",
+   "chinese": "70d07260d3fb601b93e693d80b3157292b7e07dd08d05cc6508fdf644cf4dea6",
+   "english_commit": "4810c43fae"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-11-30",
-   "english": "85e2e78463e74c46d459b9854034c76533835933ea8461a99f7cb22d77543485",
-   "chinese": "28f0a7f7a3e7c6c7c72b58c979ce599aabfa7a6ffecd5cf05054d25a1d0a1a7a",
-   "english_commit": "aae6f34bc9",
-   "unchanged": "the English shortened two record-link tags to 'non-possessive' for its reading cap; the Chinese tags 非占有扶持 stand as they are"
+   "english": "1cbb22af35e95675e06d997779df23fccfdf42b2625444728b8f73495b7ea42c",
+   "chinese": "88d38f926513031647f6fc46865dcc1c84f419ef779426fd22d3a8cafe2c4698",
+   "english_commit": "4810c43fae"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-11-30",
-   "english": "3ffb2348d69c462f9c3ff2d403bdafd8e1b62339d04aa423b19ec877b02e33ac",
-   "chinese": "0b7b30b34090e4f4c670d8463c7393838032e22f0bdf3d1a8c9ab4d1ae1b5259",
-   "english_commit": "006cce0b49"
+   "english": "1daf845f287b76066702dffad240f21b1cc9df52e6f41de6e93e2ceea079963b",
+   "chinese": "f49162043f23fd08ac2a7060a603544d42540a5c6ef742cc93ebefbd0dace12b",
+   "english_commit": "4810c43fae"
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-11-30",
