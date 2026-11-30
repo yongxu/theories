@@ -1,0 +1,319 @@
+{
+  "schema_version": 2,
+  "id": "joins-between-the-layers",
+  "title": {
+    "en": "Joins between the relational, probabilistic and operator models"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T11:32:14+00:00",
+  "statement": {
+    "en": "What a finite stochastic system surely keeps is fixed by the relational kernel of its support. A sharp effect has a joint table with another exactly where they commute. The integer square's lines are its jointly measurable pairs, and the classical model is the diagonal states."
+  },
+  "laws": [
+    {
+      "en": "For a finite Markov kernel and a decidable guard, the law at every step puts zero mass outside the guard, from a point, exactly when the point lies in the invariance kernel of the support process; from any initial law, exactly when every point of positive weight does. A certificate of the support process gives this, and kernels with one support agree on it.",
+      "declarations": [
+        "LayerJoins.sure_iff_kernel",
+        "LayerJoins.sure_from_law",
+        "LayerJoins.support_iterKernel_law",
+        "LayerJoins.certificate_gives_sure",
+        "LayerJoins.same_support_same_sure"
+      ]
+    },
+    {
+      "en": "On the finite-dimensional quantum base-norm space, a Hermitian idempotent effect and any effect have a joint table exactly when the matrix of the first commutes with the matrix representing the second. A positive matrix below a Hermitian idempotent is absorbed by it on both sides.",
+      "declarations": [
+        "LayerJoins.sharp_effect_joint_iff_commute_all",
+        "LayerJoins.sharp_effect_joint_iff_commute",
+        "LayerJoins.sharp_joint_iff_commute",
+        "LayerJoins.below_sharp_absorbed",
+        "LayerJoins.effect_eq_effectOfMatrix"
+      ]
+    },
+    {
+      "en": "For the integer Mermin–Peres observables cast to complex matrices, the eigenprojector effects of two cells have a joint table exactly when one line holds both cells, for either sign of each. The cast carries the integer product to the matrix product, so each line's product keeps its sign.",
+      "declarations": [
+        "LayerJoins.square_joint_iff_same_line",
+        "LayerJoins.square_joint_iff_commute_obs",
+        "LayerJoins.toComplex_mul",
+        "LayerJoins.quantum_square_lines"
+      ]
+    },
+    {
+      "en": "Each line's eight products of eigenprojectors form an orthogonal projection family. In every density state its outcome distribution puts mass one on the line's parity, and two lines through one cell give that cell one marginal. No distribution over deterministic context-free readouts on a finite type of points reproduces all six lines' outcome distributions.",
+      "declarations": [
+        "LayerJoins.lineProj_isOrthoProjFamily",
+        "LayerJoins.lineDist_eq_orthoProjDist",
+        "LayerJoins.quantum_line_sure",
+        "LayerJoins.lineDist_agree",
+        "LayerJoins.square_not_classical",
+        "LayerJoins.classical_some_context_unsure",
+        "LayerJoins.classical_respects_none",
+        "LayerJoins.classical_no_square"
+      ]
+    },
+    {
+      "en": "A density state is the diagonal embedding of a finite distribution exactly when its off-diagonal entries vanish, and exactly when it commutes with every diagonal projector of the computational basis. The embedding is injective.",
+      "declarations": [
+        "LayerJoins.diagonal_iff_classical",
+        "LayerJoins.commutes_with_diagonals_iff_classical",
+        "LayerJoins.diagState_injective"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "A finite state type with decidable equality, a decidable guard, and a homogeneous kernel given by one law on states for each state."
+    },
+    {
+      "en": "A finite index type, complex matrices, and effects of the quantum base-norm space: linear forms that are nonnegative on positive semidefinite Hermitian matrices and lie below the trace there."
+    },
+    {
+      "en": "The nine observables are the core's integer matrices cast entrywise, with the value true standing for −1. A classical model is a finite type of points, one Boolean readout for each cell, and a distribution over points."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Sure keeping is zero mass outside the guard in the law at each step. No measure on paths is built, and nothing is said of what must eventually happen, where probability one and every course differ.",
+      "kind": "scope"
+    },
+    {
+      "en": "The joint-table law of the square is proved on this model. No general theorem takes a family without a global assignment to a pair of effects without a joint table.",
+      "kind": "non-implication"
+    },
+    {
+      "en": "It is not shown that a base-norm space whose effects are pairwise compatible is classical.",
+      "kind": "converse"
+    },
+    {
+      "en": "Classical models whose outcomes are random given the point are outside the statement: the readouts are deterministic and the same in every context.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean",
+      "detail": {
+        "en": "Two kernels on two states with one support leave the guard in one step with probability one half and three quarters. (LayerJoins.support_forgets_amounts)"
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
+      "detail": {
+        "en": "The projectors onto the first basis vector and onto the plus vector do not commute, so their effects have no joint table. (LayerJoins.pauli_break_is_case)"
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean",
+      "detail": {
+        "en": "Two cells sharing no row and no column have no joint table, for either sign of each. (LayerJoins.square_off_line_not_joint)"
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "Each of the four modules has a verification receipt recording its compiled declarations, source hash and axiom dependencies: Lean's three standard axioms, and none for the classical statement at a point. One independent reader, who wrote none of the modules, read every headline statement against the definitions it rests on."
+  },
+  "next_delta": {
+    "en": "Prove that a base-norm space whose effects are pairwise compatible is classical, and derive the two-level incompatibility theorem of the operator model from the commutation law."
+  },
+  "correspondence": {
+    "en": "Kochen and Specker (1967) for the theorem; Mermin (1990) and Peres (1990) for the square. That a projection and an effect are jointly measurable exactly under commutation, and that almost-sure invariance of a finite Markov chain depends on its support graph alone, are standard results, cited here from recollection with no source read in the repository. The fronts call the three sides L1, L2 and L3. The statement at a point of a classical model is a recognition: respecting the possibilities there is a global assignment."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean",
+  "aliases": [
+    "LayerJoins.sure_iff_kernel",
+    "LayerJoins.sharp_effect_joint_iff_commute",
+    "LayerJoins.square_joint_iff_same_line",
+    "LayerJoins.square_not_classical",
+    "LayerJoins.diagonal_iff_classical"
+  ],
+  "dependencies": [
+    {
+      "id": "observational-fidelity-and-multi-regime-error",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The finite distributions, kernels, their push-forward and its iteration are that package's."
+      }
+    },
+    {
+      "id": "universal-process-kernel-and-classicality-separations",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The joint-table predicate, the quantum base-norm space and the effect of a matrix are the operational package's."
+      }
+    },
+    {
+      "id": "quantum-operator-layer-three-layer-architecture",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Positive semidefinite matrices, density states, orthogonal projection families with their outcome distribution, and the diagonal embedding are the operator layer's."
+      }
+    },
+    {
+      "id": "claims-shown-in-context",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The square, its lines, its supports and the absence of a global assignment are the core's, as are the integer observables with their line products and commutation laws."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean",
+      "role": "proof",
+      "sha256": "c6a2ac1dd08c6ed49c7d0d03ecd1b332c79f08705fd4d8a433e5386d9c4594c6"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean",
+      "role": "proof",
+      "sha256": "d422911cf8725cf8ecc6082c153b7cf68bf6fdb92b3f8d4bccf08ee8d0252b4c",
+      "declarations": [
+        "LayerJoins.supportProcess",
+        "LayerJoins.massOff",
+        "LayerJoins.support_iterKernel_law",
+        "LayerJoins.support_iterKernel",
+        "LayerJoins.sure_iff_kernel",
+        "LayerJoins.sure_from_law",
+        "LayerJoins.certificate_gives_sure",
+        "LayerJoins.same_support_same_sure",
+        "LayerJoins.support_forgets_amounts"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
+      "role": "proof",
+      "sha256": "bfb81ad3d4a3c9ceb1d09138cd1d30095cad73ae579eb2da77080ee483e70d1e",
+      "declarations": [
+        "LayerJoins.below_sharp_absorbed",
+        "LayerJoins.sharp_effect_joint_iff_commute",
+        "LayerJoins.sharp_joint_iff_commute",
+        "LayerJoins.effect_eq_effectOfMatrix",
+        "LayerJoins.sharp_effect_joint_iff_commute_all",
+        "LayerJoins.pauli_break_is_case"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean",
+      "role": "proof",
+      "sha256": "f5aa7c9d2b46d4a55f1992893c63d445548fbf60e8d6a7b0ba1298236bd61749",
+      "declarations": [
+        "LayerJoins.classical_respects_none",
+        "LayerJoins.classical_some_context_unsure",
+        "LayerJoins.classical_no_square",
+        "LayerJoins.toComplex_mul",
+        "LayerJoins.quantum_square_lines",
+        "LayerJoins.lineProj_isOrthoProjFamily",
+        "LayerJoins.lineDist_eq_orthoProjDist",
+        "LayerJoins.quantum_line_sure",
+        "LayerJoins.lineDist_agree",
+        "LayerJoins.square_joint_iff_commute_obs",
+        "LayerJoins.square_off_line_not_joint",
+        "LayerJoins.square_joint_iff_same_line",
+        "LayerJoins.square_not_classical"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean",
+      "role": "proof",
+      "sha256": "be85ae1c50d216a78f62c0c45e6877dde1924c34147133095f3994c8f39c4881",
+      "declarations": [
+        "LayerJoins.diagonal_iff_classical",
+        "LayerJoins.commutes_with_diagonals_iff_classical",
+        "LayerJoins.diagState_injective"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sure_safety.py",
+      "role": "integration",
+      "sha256": "860e120ecedab822ef38a4232d1362d98d5917a94f85d8f7ff2c826c58a90d8a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sharp_compatibility.py",
+      "role": "integration",
+      "sha256": "423a9335e792bbd63af5302379ca4d66e7b42aecc0ac0df404591a2019837af3"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_context_join.py",
+      "role": "integration",
+      "sha256": "ab66ac77c8ef63c328e7443ef7aa4a50c07dc4fe828187631804caf724c71859"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_diagonal_image.py",
+      "role": "integration",
+      "sha256": "97b0db3ab3915adeabaf60fc3ddc7b7dfb0c752ca47d0366f69de1bdfed43a5b"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sure-safety-verification.json",
+      "role": "receipt",
+      "sha256": "9d18629e71c1f2f279ccfee9afe79e149187024aceb86a477d820a58f4e68e79"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
+      "role": "receipt",
+      "sha256": "1a47bb654bd80544481397401d0abbea9880bfbc7e31f2d9d51a3e58269fc707"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/context-join-verification.json",
+      "role": "receipt",
+      "sha256": "0c56e4b69c601de60195914689a94723100f04b9322e530b6f11ba7163b355dd"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/diagonal-image-verification.json",
+      "role": "receipt",
+      "sha256": "cfe7bd480be8bf123ed085b595a131807d694b7c2a75e57c2b386db83bad9f39"
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/layer-joins-2026-11-30/README.md",
+      "role": "review",
+      "sha256": "0ed333459bbbfa6b19ec334985f69fdc1b93f1489adba5c4a2ff70fdfe677118"
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-why-are-there-layers.md",
+      "role": "provenance",
+      "sha256": "16d0e7612ba3c8ad1356937bfd2b76e5a9daf58fd57fc36d0320a12ad3f2cbdf"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sure-safety-verification.json",
+      "sha256_pointer": "/source_sha256/LayerJoins.SureSafety",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
+      "sha256_pointer": "/source_sha256/LayerJoins.SharpCompatibility",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/context-join-verification.json",
+      "sha256_pointer": "/source_sha256/LayerJoins.ContextJoin",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/diagonal-image-verification.json",
+      "sha256_pointer": "/source_sha256/LayerJoins.DiagonalImage",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. Row LJ registered four joins between the layers at Ren's word, after his question why there are layers. A first form of the square's statistics, a trace identity that used only the unit trace of the state, was withdrawn after an independent read and replaced before registration."
+    }
+  ]
+}
