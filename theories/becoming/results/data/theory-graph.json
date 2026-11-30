@@ -5,7 +5,7 @@
   "atlas_nodes": 0,
   "total_nodes": 3733,
   "formal_reuse_edges": 1837,
-  "total_edges": 9054,
+  "total_edges": 9060,
   "formal_reuse_proof_use_counts": {
    "confirmed_direct": 1349,
    "confirmed_reverse_only": 68,
@@ -44172,6 +44172,11 @@
   },
   {
    "from": "record:a-balanced-margin-runs-out-in-time",
+   "to": "record:a-holding-kept-all-along-a-line",
+   "type": "related"
+  },
+  {
+   "from": "record:a-balanced-margin-runs-out-in-time",
    "to": "record:exit-from-a-margin",
    "type": "formal-reuse",
    "proof_use_matches": [
@@ -44270,6 +44275,11 @@
    "type": "formal-reuse",
    "interface": true,
    "proof_use_status": "unconfirmed_direct"
+  },
+  {
+   "from": "record:a-cascade-at-the-histories-reached",
+   "to": "record:verdicts-heard-in-turn-leave-a-floor-of-error",
+   "type": "related"
   },
   {
    "from": "record:a-certified-drain-lets-nothing-outlast-its-stock",
@@ -45451,6 +45461,11 @@
    "from": "record:a-holding-kept-all-along-a-line",
    "to": "module:Becoming.KeptAllAlong",
    "type": "proved-in"
+  },
+  {
+   "from": "record:a-holding-kept-all-along-a-line",
+   "to": "record:a-balanced-margin-runs-out-in-time",
+   "type": "related"
   },
   {
    "from": "record:a-holding-kept-all-along-a-line",
@@ -59915,6 +59930,16 @@
    "from": "record:exit-from-a-margin",
    "to": "module:Becoming.Weighted",
    "type": "proved-in"
+  },
+  {
+   "from": "record:exit-from-a-margin",
+   "to": "record:a-balanced-margin-runs-out-in-time",
+   "type": "related"
+  },
+  {
+   "from": "record:exit-from-a-margin",
+   "to": "record:a-holding-kept-all-along-a-line",
+   "type": "related"
   },
   {
    "from": "record:exit-from-a-margin",
@@ -76694,6 +76719,11 @@
    "to": "record:generalization-through-lumping",
    "type": "formal-reuse",
    "proof_use_status": "unconfirmed_direct"
+  },
+  {
+   "from": "record:readers-reading-readers",
+   "to": "record:verdicts-heard-in-turn-leave-a-floor-of-error",
+   "type": "related"
   },
   {
    "from": "record:readers-reading-readers",
