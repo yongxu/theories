@@ -5,6 +5,8 @@ import LayerJoins.DiagonalImage
 import LayerJoins.ClassicalFamilies
 import LayerJoins.PairwiseTables
 import LayerJoins.GeneratedCones
+import LayerJoins.FiniteSeparation
+import LayerJoins.FinitelyGeneratedCones
 
 /-!
 # Joins between the layers
@@ -14,5 +16,6 @@ packages: a surely kept guard and the core's viability kernel of the support pro
 table and commutation for a sharp effect; the core's Mermin–Peres square in the operator model;
 the classical model as the diagonal states; the diagonal effects as the effects with a joint table
 with every basis projector; pairwise joint tables on a finitely generated cone exactly where its
-exposed generating points are linearly independent.
+exposed generating points are linearly independent; the Farkas alternative for finitely many
+points, and with it the same statement for every finitely generated cone with a strict unit.
 -/

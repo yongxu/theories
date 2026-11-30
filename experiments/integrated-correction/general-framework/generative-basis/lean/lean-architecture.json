@@ -72,7 +72,9 @@
         "LayerJoins.DiagonalImage",
         "LayerJoins.ClassicalFamilies",
         "LayerJoins.PairwiseTables",
-        "LayerJoins.GeneratedCones"
+        "LayerJoins.GeneratedCones",
+        "LayerJoins.FiniteSeparation",
+        "LayerJoins.FinitelyGeneratedCones"
       ]
     },
     "L2-continuous": {
