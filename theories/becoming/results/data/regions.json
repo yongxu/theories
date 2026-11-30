@@ -3490,6 +3490,11 @@
       "region": "life",
       "base": "old-base",
       "note": "WhatLasts (row EV22): a composition runs down or renews in time; home 04 §1"
+    },
+    "wholes-summed-into-a-flow-of-their-own": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WholeFlows (row EV22): wholes summed into a flow of their own; home 04 §1"
     }
   },
   "modules": {
