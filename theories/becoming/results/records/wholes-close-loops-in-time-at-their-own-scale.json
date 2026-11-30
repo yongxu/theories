@@ -1,0 +1,229 @@
+{
+  "schema_version": 2,
+  "id": "wholes-close-loops-in-time-at-their-own-scale",
+  "title": {
+    "en": "Wholes close loops of feeding in time at their own scale",
+    "zh": "整体在其自身尺度上于时间中闭合供给之环"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T12:00:00+00:00",
+  "statement": {
+    "en": "Group the members of a list with a member, meeting the premises of loops in time, into listed wholes, each member's whole listed and each listed whole holding a member. From the members' premises alone, every window of wholes·w steps of the stretch holds a loop of wholes in time.",
+    "zh": "把有成员且满足时间中之环前提的列表的成员分组为列出的整体，每个成员的整体被列出，每个列出的整体含一成员。仅凭成员的前提，区间内每个 wholes·w 步的窗口都含一个整体的时间之环。"
+  },
+  "laws": [
+    {
+      "en": "Predecessors within w steps pass to any grouping onto a covering list, through the grammar's image: the group of a member's predecessor precedes its group. So the finite line law in time holds for the groups, with their number in place of the members'; listed without repeats, groups are no more than members.",
+      "zh": "w 步内的前驱，经文法之像，传至任何映满一个覆盖列表的分组：成员前驱所在之组先于其组。故时间中的有限之线律对各组成立，以组数代成员数；不重复列出时，组数不多于成员数。",
+      "declarations": [
+        "Becoming.FiniteCycles.PredecessorsWithin.regroup",
+        "Becoming.FiniteCycles.reach_image",
+        "Becoming.FiniteCycles.image_image",
+        "Becoming.FiniteCycles.groups_length_le",
+        "Becoming.FiniteCycles.returns_within"
+      ]
+    },
+    {
+      "en": "Grouped into wholes, from the members' premises alone, every listed whole at every step from wholes·w steps into the stretch through its end is the end of, or is reached from the end of, a loop of wholes in time begun at most wholes·w steps earlier; where no member gives, on the stretch, to the consumed condition of a member of its own whole, each link joins distinct wholes.",
+      "zh": "分组为整体后，仅凭成员的前提，自区间第 wholes·w 步起至末，每个列出的整体在每一步或即一个起于至多 wholes·w 步前的整体时间之环的终点，或由其所达及；若无成员在区间内给予本整体成员所消耗的条件，每一环节都连接不同的整体。",
+      "declarations": [
+        "Becoming.WhatLasts.WholesFeedBefore",
+        "Becoming.WhatLasts.WholeLoopInTime",
+        "Becoming.WhatLasts.predecessorsWithin_feedsBefore",
+        "Becoming.WhatLasts.wholes_loops_in_time",
+        "Becoming.WhatLasts.whole_loop_in_time_within",
+        "Becoming.WhatLasts.wholes_plural_loops_in_time"
+      ]
+    },
+    {
+      "en": "Every loop in time of members is a loop in time of their wholes, and loops of wholes go up any tower of groupings. Where no two members share a whole, a loop of wholes is a loop of members; a link between two members of one whole is already a loop of that whole.",
+      "zh": "成员的每个时间之环都是其整体的时间之环，整体之环沿任意分组之塔上行。若无两成员同属一个整体，整体之环即成员之环；同一整体两成员之间的一个环节已是该整体之环。",
+      "declarations": [
+        "Becoming.WhatLasts.LoopInTime.whole",
+        "Becoming.WhatLasts.WholeLoopInTime.up",
+        "Becoming.WhatLasts.WholeLoopInTime.lift",
+        "Becoming.WhatLasts.FeedsBefore.whole_loop"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "The members meet the premises of loops in time: closure under feeding, balance, consumption at every step of one stretch, and no consumed condition falling by w across w steps.",
+      "zh": "成员满足时间中之环的前提：供给下闭合、平衡、在同一区间每一步消耗，且被消耗条件在 w 步内下降都少于 w。"
+    },
+    {
+      "en": "A grouping q of formations into wholes and a list of wholes: each member's whole is listed and each listed whole holds a member.",
+      "zh": "一个把形成分组为整体的映射 q 与整体之列表：每个成员的整体被列出，每个列出的整体含一成员。"
+    },
+    {
+      "en": "For the window bound, a listed whole exists and the stretch has at least wholes·w steps; for the plural form, no member gives on the stretch to the consumed condition of a member of its own whole.",
+      "zh": "就窗口之界，存在列出的整体且区间至少 wholes·w 步；就多元形式，无成员在区间内给予本整体成员所消耗的条件。"
+    },
+    {
+      "en": "For lifting, no two distinct members share a whole.",
+      "zh": "就提升而言，没有两个不同成员同属一个整体。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Nothing at the wholes' scale is a flow: wholes have no balance, levels or takes of their own here; their feeding is read off the members' through the image.",
+      "zh": "整体的尺度上并无流：此处整体没有自己的平衡、水平或汲取；其供给经由像从成员读出。",
+      "kind": "scope"
+    },
+    {
+      "en": "Links of a loop of wholes meet in a whole, not in one member: a whole fed through one member and giving through another counts, with no handoff between them traced.",
+      "zh": "整体之环的环节在整体处相接，而非在某一成员：经一成员受供给、经另一成员给予者亦计入，其间的交接未被追踪。",
+      "kind": "scope"
+    },
+    {
+      "en": "For one whole the window bound says only that some member is given to within every w steps; the bound is not shown attained at any scale above the members'.",
+      "zh": "仅有一个整体时，窗口之界只表明每 w 步内有某成员得到给予；未证明此界在成员以上的任何尺度被取到。",
+      "kind": "scope"
+    },
+    {
+      "en": "Only one grouping map at a time is treated and time is not coarsened; a whole is a set of members, not a formation of its own.",
+      "zh": "一次只处理一个分组映射，时间不粗化；整体是成员之集，而非自身的一个形成。",
+      "kind": "scope"
+    },
+    {
+      "en": "Reading a whole's loop that no member is on as the step at which parts live as one is a reading on the map, not a theorem.",
+      "zh": "把无成员在其上的整体之环读作部分结合为一之步，是地图上的一种解读，而非定理。",
+      "kind": "non-implication"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+      "detail": {
+        "en": "Read as one whole, the exchange-once pair with a positive gift closes a loop of the whole of one link at step stock, while no loop in time of its members exists: a loop of wholes need not lift where members are merged.",
+        "zh": "读作一个整体时，gift 为正的只交换一次之对在第 stock 步闭合一个仅一环节的整体之环，而其成员没有任何时间中的环：成员相并时，整体之环不必能提升。"
+      },
+      "declarations": [
+        "Becoming.WhatLasts.exchange_once_whole_loop",
+        "Becoming.WhatLasts.exchange_once_without_loop_in_time"
+      ]
+    }
+  ],
+  "standard_boundaries": [
+    "discrete-steps",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The scratch build compiled Becoming.FiniteCycles (13 theorems, 17 declarations) and Becoming.WhatLasts (59 theorems, 74 declarations) with empty axiom lists; the environment audit of their generated constants admitted only the earlier DrawGate.mk.injEq on propext. Two independent reads are folded in. Receipts and source bindings are left to the next train.",
+    "zh": "暂存构建已编译 Becoming.FiniteCycles（13 项定理、17 项声明）与 Becoming.WhatLasts（59 项定理、74 项声明），公理列表均为空；生成常量的环境审计只放行此前已有的 DrawGate.mk.injEq（依赖 propext）。两次独立审读已采纳。回执与源码绑定留待下一班列车。"
+  },
+  "next_delta": {
+    "en": "A whole with a flow of its own: wholes summing their members' exchanges, and which of the members' laws pass to it; a loop of wholes between distinct wholes that lifts to no loop of members; whether draining and renewing exhaust the courses at a horizon.",
+    "zh": "有自身之流的整体：整体汇总其成员的交换，以及成员的哪些定律传至整体；在不同整体之间、却不能提升为成员之环的整体之环；在某时界，耗尽与更新是否穷尽所有进程。"
+  },
+  "correspondence": {
+    "en": "To read the theorem across scales (cells and organs, organisms and populations, firms and markets) a reader must recognise the members' premises at the finest scale considered, through a stretch of at least wholes·w steps, and, at each coarser scale read, a grouping whose list holds every member's whole once, each with a member. Then, as a reading and not a derivation, at each such scale every window of wholes·w steps of the stretch holds a loop of wholes in time, a bound no larger than the members', with nothing further to recognise at that scale beyond the listing; and a loop seen at a coarse scale may be no loop of the parts. Against the reading: wholes so recognised through wholes·w steps with no chain of givings returning to a whole would show a premise misrecognised (a member's premise, a member's whole left unlisted, or a listed whole without a member). A coarse loop is no evidence of a loop among particular parts where the grouping merges them.",
+    "zh": "要跨尺度读出此定理（细胞与器官、生物与种群、企业与市场），须在所考虑的最细尺度上、在至少 wholes·w 步的区间内认定成员的前提，并在所读的每个较粗尺度上认定一个分组，其列表把每个成员的整体各列一次，且各含一成员。此时，作为解读而非推导：在每个这样的尺度上，区间内每个 wholes·w 步的窗口都含一个整体的时间之环，此界不大于成员之界，且在该尺度除列表外无需另作认定；而在粗尺度看到的环可能不是部分之环。可反驳此解读者：如此认定的整体历经 wholes·w 步而无返回某整体的给予之链，则表明某前提认定有误（某成员的前提、某成员的整体未列出，或某列出的整体不含成员）。分组把部分相并时，粗尺度之环不是特定部分之间有环的证据。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+  "aliases": [
+    "loops of wholes in time",
+    "整体的时间之环",
+    "loops of compositions across scales",
+    "Becoming.WhatLasts.wholes_loops_in_time",
+    "Becoming.WhatLasts.WholeLoopInTime.lift",
+    "Becoming.FiniteCycles.PredecessorsWithin.regroup"
+  ],
+  "dependencies": [
+    {
+      "id": "what-lasts-closes-loops-in-time",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "wholes_loops_in_time is returns_in_time applied to the members' predecessors (predecessorsWithin_feedsBefore) passed to the grouping.",
+        "zh": "wholes_loops_in_time 是把成员的前驱（predecessorsWithin_feedsBefore）传至分组后应用 returns_in_time。"
+      },
+      "interface": {
+        "output": {
+          "en": "Each member has a feeding predecessor within every w steps of the stretch.",
+          "zh": "每个成员在区间内每 w 步内都有供给的前驱。"
+        },
+        "input": {
+          "en": "The grouping passes these predecessors to the wholes.",
+          "zh": "分组把这些前驱传给整体。"
+        },
+        "conditions": {
+          "en": "Each member's whole listed; each listed whole holding a member.",
+          "zh": "每个成员的整体被列出；每个列出的整体含一成员。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "what-lasts-closes-loops-in-time",
+      "detail": {
+        "en": "The members' scale: loops of feeding in time within every length·w steps.",
+        "zh": "成员的尺度：每 length·w 步内的时间中供给之环。"
+      }
+    },
+    {
+      "id": "what-lasts-is-fed-from-within-through-a-loop",
+      "detail": {
+        "en": "Loops of feeding with time collapsed.",
+        "zh": "时间折叠后的供给之环。"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+      "role": "proof",
+      "sha256": "62dcdfabd8f2c53f636353ae6f8da153442c74382ef08475cfbfbac0f1b885ad",
+      "declarations": [
+        "Becoming.WhatLasts.WholesFeedBefore",
+        "Becoming.WhatLasts.WholeLoopInTime",
+        "Becoming.WhatLasts.LoopInTime.whole",
+        "Becoming.WhatLasts.FeedsBefore.whole_loop",
+        "Becoming.WhatLasts.WholeLoopInTime.up",
+        "Becoming.WhatLasts.WholeLoopInTime.lift",
+        "Becoming.WhatLasts.predecessorsWithin_feedsBefore",
+        "Becoming.WhatLasts.wholes_loops_in_time",
+        "Becoming.WhatLasts.whole_loop_in_time_within",
+        "Becoming.WhatLasts.wholes_plural_loops_in_time",
+        "Becoming.WhatLasts.exchange_once_whole_loop"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean",
+      "role": "proof",
+      "sha256": "2905a0281ef5f286507503f4df4324f42c4d2a4d71764c5537f87dca139f2aba",
+      "declarations": [
+        "Becoming.FiniteCycles.returns_within",
+        "Becoming.FiniteCycles.reach_image",
+        "Becoming.FiniteCycles.image_image",
+        "Becoming.FiniteCycles.groups_length_le",
+        "Becoming.FiniteCycles.PredecessorsWithin.regroup"
+      ]
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.WhatLasts",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.FiniteCycles",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. At Ren's word \"please\", to the cross-scale step EV20 left open, row EV21 showed that grouped into wholes a lasting composition closes loops of wholes in time from its members' premises alone, that loops pass up a tower and lift where members are kept apart, and that a whole can close a loop no member is on.",
+      "zh": "2026年11月30日，依 Ren“请”之言，就 EV20 留下的跨尺度一步，EV21 表明：分组为整体后，持续的组合仅凭成员的前提便在时间中闭合整体之环；环沿塔上行，成员不相并时可提升；整体可闭合无成员在其上的环。"
+    }
+  ]
+}
