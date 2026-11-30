@@ -76,6 +76,7 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Endpoint opportunity loss and return](endpoint-loss-and-return.md) | 3 | 3 | 3 | 3 |
 | [Reserve-coupled reading: the hold before steering, parametric L1-L3 bridges, and co-regulation](reserve-coupled-reading.md) | 3 | 3 | 3 | 5 |
 | [What the step across standpoints reaches](what-the-step-across-standpoints-reaches.md) | 3 | 3 | 3 | 3 |
+| [When success empties its reserve](when-success-spends-its-reserve.md) | 3 | 3 | 4 | 5 |
 | [A pair tolerates only within a window](a-pair-tolerates-only-within-a-window.md) | 3 | 2 | 3 | 3 |
 | [A reading informed and revalued](a-reading-informed-and-revalued.md) | 3 | 2 | 3 | 3 |
 | [Best skill under independent copying](best-skill-under-independent-copying.md) | 3 | 2 | 3 | 3 |
@@ -118,7 +119,6 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Two kinds breeding into each other forget their start](two-kinds-breeding-into-each-other-forget-their-start.md) | 2 | 2 | 2 | 2 |
 | [What holding an act for a reading is worth](what-holding-for-a-reading-is-worth.md) | 2 | 2 | 2 | 2 |
 | [What lasts is fed from within, through a loop](what-lasts-is-fed-from-within-through-a-loop.md) | 2 | 2 | 2 | 3 |
-| [When success empties its reserve](when-success-spends-its-reserve.md) | 2 | 2 | 2 | 2 |
 | [Where a run of a regime comes to rest](where-a-run-of-a-regime-comes-to-rest.md) | 2 | 2 | 3 | 4 |
 | [Where novelty's gain comes from](where-novelty-gain-comes-from.md) | 2 | 2 | 2 | 2 |
 | [Whether a loop closes, keeps or widens a difference](whether-a-loop-closes-a-difference.md) | 2 | 2 | 2 | 2 |

@@ -1,8 +1,8 @@
 {
  "record": "mean-and-typical-growth-on-a-course",
  "owner": "WD",
- "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md)",
- "checked_by": "a second Opus session for row WD, 1 December 2026, entry by entry against the Lean (SECOND-READ-1.md, SECOND-READ-2.md); its fixes applied by row WD's session",
+ "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md); updated by Codex for row WD after train TR-30M",
+ "checked_by": "Opus sessions for row WD, 1 December 2026, entry by entry against the Lean (tmp/wisdom-domains-2026-11-29/maps/SECOND-READ-1.md, SECOND-READ-2.md; for row WDL's laws, tmp/wisdom-domains-2026-11-29/wdl/SECOND-READ-MAPS.md); their fixes applied by row WD's session",
  "entries": [
   {
    "id": "larger-block-leads-most-courses",
@@ -58,13 +58,14 @@
     "zh": "一个陈述的例子：p = 2，q = 1；A 之因子为 9 与 1，B（静持于 5）之因子为 5 与 5；亦即五中押四的等额押注对静持。几何块 81 < 125。"
    },
    "proves": {
-    "en": "The courses on which A ends strictly above B weigh 8 of 27 at three steps and 48 of 81 at four: that share rises between these horizons, and it is positive. Argued, not stated in Lean: on the all-up course, of weight 2^n, A ends above B at every horizon (9^n > 5^n), so the larger block's lead is not on every course that carries weight.",
-    "zh": "A 终于严格高于 B 之进程，三步时权重为 27 中之 8，四步时为 81 中之 48：此份额在这两个时限之间上升，且为正。论证而得、Lean 未陈述：在权重为 2^n 的全升进程上，A 在每一时限都终于高于 B（9^n > 5^n），故较大几何块之领先并不在每一有权重的进程上。"
+    "en": "The courses on which A finishes strictly above B weigh 8 of 27 at three steps and 48 of 81 at four. This positive share rises between those horizons. On the all-up course of weight 2ⁿ, A finishes above B at every positive horizon since 9ⁿ > 5ⁿ (argued from the course products).",
+    "zh": "A 终于严格高于 B 的进程在三步时权重为 27 中的 8，四步时为 81 中的 48。这一正份额在两个时限之间上升。在权重为 2ⁿ 的全升进程上，每一正时限都有 9ⁿ > 5ⁿ，故 A 终于高于 B（此句由进程乘积推得）。"
    },
    "extent": "positive-share",
    "basis": "example",
    "declarations": [
-    "Becoming.RuinAndTime.above_start_rises"
+    "Becoming.RuinAndTime.above_start_rises",
+    "Becoming.RuinAndTime.bet_hedging_witness"
    ],
    "witness": {
     "kind": "lean",
@@ -92,6 +93,52 @@
    "witness": {
     "kind": "lean",
     "name": "Becoming.RuinAndTime.boundaries"
+   }
+  },
+  {
+   "id": "both-factors-reach-holding",
+   "kind": "region",
+   "where": {
+    "en": "The up and down wealth factors u and d and the holding factor c are natural numbers, with c ≤ u and c ≤ d. Draw weights and horizon are arbitrary.",
+    "zh": "上涨、下跌的财富因子 u、d 和静持因子 c 均为自然数，且 c ≤ u、c ≤ d。抽取权重和时限任意。"
+   },
+   "proves": {
+    "en": "On every course of length n, including courses of zero draw weight, the wealth numerator is at least the holding numerator cⁿ. For c > 0 this leaves wealth at or above its start.",
+    "zh": "在每条长度为 n 的进程上，包括抽取权重为零的进程，财富分子均至少为静持分子 cⁿ。若 c > 0，终点财富便不低于起点。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RuinAndTime.above_holding",
+    "Becoming.RuinAndTime.holding_weight"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RuinAndTime.boundaries",
+    "existence": "The comparison of factors (5,5) with holding at 5 in boundaries has c = u = d = 5."
+   }
+  },
+  {
+   "id": "all-down-below-holding",
+   "kind": "region",
+   "where": {
+    "en": "In the two-environment product model let d < c, with positive down weight q and horizon n ≥ 1. The up factor u and up weight p are arbitrary.",
+    "zh": "在两种环境的乘积模型中，设 d < c，下跌权重 q 为正，时限 n ≥ 1。上涨因子 u 与上涨权重 p 任意。"
+   },
+   "proves": {
+    "en": "At each such horizon the all-down course is present with draw weight qⁿ > 0. Its wealth numerator is dⁿ < cⁿ, so a positive share finishes below holding.",
+    "zh": "在每一这样的时限，全跌进程都在，抽取权重为 qⁿ > 0。其财富分子为 dⁿ < cⁿ，故有正份额终于静持之下。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RuinAndTime.all_down_weight",
+    "Becoming.RuinAndTime.all_down_below",
+    "Becoming.RuinAndTime.holding_weight"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "p = q = 1, u = 4, d = 2, c = 3, n = 1: d = 2 < 3 = c, q = 1 > 0, n = 1 ≥ 1. The all-down course [false] has draw weight q¹ = 1 and wealth numerator d¹ = 2 < 3 = c¹ (all_down_below). Argued, not stated in Lean."
    }
   },
   {
@@ -209,18 +256,19 @@
    "id": "reserve-no-floor",
    "kind": "region",
    "where": {
-    "en": "One stated case: a stake of 1 out of 3 (factors 4 and 2) on the course of losses only.",
-    "zh": "一个陈述的例子：三中押一（因子 4 与 2），在全输之进程上。"
+    "en": "One fixed even-money stake, 1 out of 3, with wealth factors 4 and 2 on the possible courses of wins and losses.",
+    "zh": "一个固定的等额押注，三中押一，各条输赢进程上的财富因子为 4 和 2。"
    },
    "proves": {
-    "en": "For every natural r there is a horizon n at which the wealth on the all-loss course, 2^n out of 3^n, is below 1/r of the start: positive wealth on every finite course leaves no positive floor.",
-    "zh": "对每一自然数 r，存在时限 n，使全输进程上的财富 3^n 中之 2^n 低于起点的 1/r：在每一有限进程上财富为正，并不留下任何正的下限。"
+    "en": "For every natural r there is a horizon n where the all-loss course satisfies r·2ⁿ < 3ⁿ. For r > 0 its wealth is below 1/r of its start, even though this stake stays positive on every finite course.",
+    "zh": "对任意自然数 r，都有时限 n 使全输进程满足 r·2ⁿ < 3ⁿ。若 r > 0，其财富低于起点的 1/r，尽管此押注在每条有限进程上都保持正值。"
    },
    "extent": "some",
    "basis": "example",
    "declarations": [
     "Becoming.RuinAndTime.no_uniform_floor",
-    "Becoming.RuinAndTime.survives"
+    "Becoming.RuinAndTime.survives",
+    "Becoming.RuinAndTime.all_down_weight"
    ],
    "witness": {
     "kind": "lean",
@@ -442,13 +490,51 @@
    ]
   },
   {
+   "id": "both-factors-suffice",
+   "kind": "decides",
+   "where": {
+    "en": "Every course, including courses of zero draw weight, reaches the holding numerator at every horizon exactly when c ≤ u and c ≤ d. The converse is argued by trichotomy against c for each factor: the one-step up and down courses have wealth numerators u and d (weight_pow; all_down_weight), so either shortfall already fails at one step. If d < c and q > 0, the all-down loss carries positive weight at every positive horizon.",
+    "zh": "在每个时限，每条进程（包括抽取权重为零的进程）的财富分子都至少达到静持分子，当且仅当 c ≤ u 且 c ≤ d。逆向由两个因子各自与 c 的三分比较推得：一步上涨、一步下跌的财富分子分别为 u、d（weight_pow、all_down_weight），任一因子低于 c，一步即达不到静持。若 d < c 且 q > 0，每一正时限的全跌亏损进程都带有正权重。"
+   },
+   "form": "exactly-where",
+   "separates": [
+    "both-factors-reach-holding",
+    "all-down-below-holding"
+   ],
+   "declarations": [
+    "Becoming.RuinAndTime.above_holding",
+    "Becoming.RuinAndTime.all_down_below",
+    "Becoming.RuinAndTime.all_down_weight",
+    "Becoming.RuinAndTime.holding_weight",
+    "Becoming.Typicality.weight_pow"
+   ]
+  },
+  {
+   "id": "down-factor-and-holding",
+   "kind": "decides",
+   "where": {
+    "en": "For ordered factors d ≤ u, positive down weight q and any horizon n ≥ 1, every course carrying positive draw weight reaches at least cⁿ exactly when c ≤ d. If d < c, the all-down course witnesses the strict loss at that horizon.",
+    "zh": "在 d ≤ u、下跌权重 q 为正且时限 n ≥ 1 时，每条抽取权重为正的进程的财富分子均至少为 cⁿ，当且仅当 c ≤ d。若 d < c，该时限的全跌进程即见证严格亏损。"
+   },
+   "form": "exactly-where",
+   "separates": [
+    "both-factors-reach-holding",
+    "all-down-below-holding"
+   ],
+   "declarations": [
+    "Becoming.RuinAndTime.all_above_holding_iff",
+    "Becoming.RuinAndTime.all_down_below",
+    "Becoming.RuinAndTime.above_holding"
+   ]
+  },
+  {
    "id": "reserve",
    "kind": "decides",
    "where": {
-    "en": "Wherever a reserve is kept (a < c), wealth is positive on every finite course; staking everything, a loss sets wealth to zero and only all-win courses survive. A reserve is sufficient for survival on every course.",
-    "zh": "凡保留余额（a < c）之处，财富在每一有限进程上为正；押上全部时，一次输即令财富为零，唯全赢之进程存活。保留余额是每一进程上存活的充分条件。"
+    "en": "For an even-money stake a ≤ c, wealth stays positive on every finite course exactly when a < c. The converse is argued by trichotomy of a and c: feasibility excludes a > c, and at a = c the single-loss course has wealth factor c − a = 0, whatever its draw weight.",
+    "zh": "对等额押注 a ≤ c，每条有限进程上的财富都保持为正，当且仅当 a < c。逆向由 a 与 c 的三分比较推得：可行性排除了 a > c；a = c 时，一步亏损的财富因子 c − a 为零，与其抽取权重无关。"
    },
-   "form": "sufficient",
+   "form": "exactly-where",
    "separates": [
     "reserve-stays-positive",
     "all-in-lives-only-on-all-wins"
@@ -456,7 +542,8 @@
    "declarations": [
     "Becoming.RuinAndTime.survives",
     "Becoming.RuinAndTime.allIn",
-    "Becoming.RuinAndTime.boundaries"
+    "Becoming.RuinAndTime.boundaries",
+    "Becoming.RuinAndTime.stakeWealth_const"
    ]
   },
   {
