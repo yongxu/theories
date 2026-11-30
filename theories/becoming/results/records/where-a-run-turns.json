@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:28:17+00:00",
+  "reviewed_at_utc": "2026-11-30T20:46:40+00:00",
   "statement": {
     "en": "A step keeping a relation holds it at each step of a run that starts in it; where a run turns, two states in order on it show the step breaking it, on a regime giving falling as more is left. A step reversing the order on a band it keeps ends every run from within at rest or period two.",
     "zh": "保持一个关系的步，使从此关系出发的运行每一步皆处于此关系；运行转向之处，运行上两个有序之态显出步破坏此关系，在体制上即所剩愈多而所给愈少。在其所保之带上反序之步，使带内出发的每个运行终于静止或二周期。"
@@ -37,6 +37,14 @@
       ]
     },
     {
+      "en": "If the first step does not raise the level and step n raises it, some k < n has a strict fall followed immediately by a strict rise. Under a standing draw H, the earlier level leaves strictly more after the draw, yet receives strictly less than the next level.",
+      "zh": "若第一步未升，而第 n 步上升，则存在 k < n，使第 k 步严格下降，下一步严格上升。在固定抽取量 H 下，先一水平被抽取后所余严格较多，所得补给却严格较少。",
+      "declarations": [
+        "Becoming.TurnsBothWays.FallThenRise.names_levels",
+        "Becoming.TurnsBothWays.FallThenRise.regime_overcompensates"
+      ]
+    },
+    {
       "en": "A step that keeps the order of the levels up to hi and keeps them within hi brings every run starting within the band to rest within hi steps. A step that reverses the order there and keeps the band brings every run starting within it to rest or period two: from step hi + hi the run is had again two steps later.",
       "zh": "在至 hi 的水平上保序、且使其保持在 hi 之内的步，使带内出发的每个运行至多 hi 步后静止。在那里反序且保带之步，使带内出发的每个运行终于静止或二周期：自第 hi + hi 步起，运行每两步复得。",
       "declarations": [
@@ -44,6 +52,19 @@
         "Becoming.RunTurns.orbit_twice",
         "Becoming.RunTurns.step_after_twice",
         "Becoming.RunTurns.reversing_period_two"
+      ]
+    },
+    {
+      "en": "If g keeps the natural levels 0 through hi in the band and strictly reverses their order, then g(x) + x = hi and g(g(x)) = x throughout. There is at most one fixed level in the band. Every run starting in the band off a fixed level moves at every step and returns two steps later, beginning at step zero. From a start x in the band the even-time level is x and the odd-time level is g(x). Each nonfixed band level and its image straddle any fixed level in the band. At hi = 2 the step x ↦ 2 − x fixes 1 and the run from 0 is 0 at every even time and 2 at every odd time.",
+      "zh": "自然数带 0 至 hi 上，若 g 保持带内且严格反序，则带内处处有 g(x) + x = hi 和 g(g(x)) = x，带内至多有一个不动水平。从带内非不动水平出发，自第零步起每步都动，两步即返。从带内水平 x 出发，偶数步的水平为 x，奇数步为 g(x)。若带内有不动水平，则带内每个非不动水平与其像分居其两侧。取 hi = 2，步 x ↦ 2 − x 固定 1，从 0 出发逢偶数步在 0，逢奇数步在 2。",
+      "declarations": [
+        "Becoming.TurnsBothWays.StrictReversal.reflection",
+        "Becoming.TurnsBothWays.StrictReversal.involution",
+        "Becoming.TurnsBothWays.StrictReversal.fixed_unique",
+        "Becoming.TurnsBothWays.StrictReversal.alternates",
+        "Becoming.TurnsBothWays.StrictReversal.orbit_even_odd",
+        "Becoming.TurnsBothWays.StrictReversal.crosses_fixed",
+        "Becoming.TurnsBothWays.StrictReversal.three_levels"
       ]
     },
     {
@@ -62,6 +83,14 @@
     {
       "en": "No axiom. A determined law's run on one carrier; for the first law any relation the step keeps and a start whose first step stands in it, for the second a relation decided on every pair, for the rest natural-number levels; on the regime the draw taken first, what is left being x - H in natural subtraction; for period two a start within a band up to hi that the step keeps and on which it reverses the order.",
       "zh": "不加公理。一个载体上定律的运行；首律要求步所保持的任一关系、且起点的第一步处于其中，次律要求关系对每对皆可判定，其余为带其序的自然数水平；体制中先汲取，所剩为自然数减法 x - H；二周期要求起点在步所保持、且在其上反序的至 hi 之带内。"
+    },
+    {
+      "en": "For strict reversal, g maps 0 through hi into the same band and a < b ≤ hi implies g(b) < g(a). The run starts at x ≤ hi. It moves at every step if g(x) ≠ x.",
+      "zh": "严格反序要求 g 将 0 至 hi 的水平映回带内，且 a < b ≤ hi 时有 g(b) < g(a)。起点满足 x ≤ hi；若 g(x) ≠ x，则每一步都动。"
+    },
+    {
+      "en": "For the fall-then-rise witness, the first step does not raise the level and the level at n+1 strictly exceeds the level at n. In the regime case the same draw H is taken at each step before giving.",
+      "zh": "先降后升的见证要求第一步未升，且第 n+1 步的水平严格高于第 n 步。体制情形中，每一步都先抽取固定量 H，再给予补给。"
     }
   ],
   "does_not_show": [
@@ -112,8 +141,8 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261110T010039.815631Z): the declarations of Becoming.RunTurns and Becoming.BandRest have empty axiom reports, RegimeMargin.rests_within is derived from the band law and RegimeMargin's four one-way runs cite the first law, their statements unchanged, and the checker verifies core purity. One reader of another model family read the Lean, this record and its home; its findings were taken.",
-    "zh": "Lean 4.29.1 合并检查器实查（回执 20261110T010039.815631Z）：Becoming.RunTurns 与 Becoming.BandRest 的声明公理报告为空；RegimeMargin.rests_within 由带上之律推出，RegimeMargin 的四个单向运行引用首律，陈述皆不变；检查器并核对核心纯净。另一模型家族的一位读者读了 Lean、本记录及其家，其所见已采纳。"
+    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261110T010039.815631Z): the declarations of Becoming.RunTurns and Becoming.BandRest have empty axiom reports, RegimeMargin.rests_within is derived from the band law and RegimeMargin's four one-way runs cite the first law, their statements unchanged, and the checker verifies core purity. One reader of another model family read the Lean, this record and its home; its findings were taken. On the combined tree, core receipt 20261130T204237.477855Z passed on Lean 4.30.0-rc2 and bound the cited core source files with empty authored axiom reports.",
+    "zh": "Lean 4.29.1 合并检查器实查（回执 20261110T010039.815631Z）：Becoming.RunTurns 与 Becoming.BandRest 的声明公理报告为空；RegimeMargin.rests_within 由带上之律推出，RegimeMargin 的四个单向运行引用首律，陈述皆不变；检查器并核对核心纯净。另一模型家族的一位读者读了 Lean、本记录及其家，其所见已采纳。 合并后的核心回执 20261130T204237.477855Z 在 Lean 4.30.0-rc2 上通过，绑定了所引核心源码，各撰写声明的公理报告均为空。"
   },
   "next_delta": {
     "en": "Hysteresis: distinct collapse and recovery thresholds under a parameter moved and moved back.",
@@ -197,6 +226,22 @@
       "sha256": "1176b5c41afe1e6c9bafc70e413bab8244c4431f5dae0375588c636fa2f77c5d"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TurnsBothWays.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.TurnsBothWays.FallThenRise.names_levels",
+        "Becoming.TurnsBothWays.FallThenRise.regime_overcompensates",
+        "Becoming.TurnsBothWays.StrictReversal.reflection",
+        "Becoming.TurnsBothWays.StrictReversal.involution",
+        "Becoming.TurnsBothWays.StrictReversal.fixed_unique",
+        "Becoming.TurnsBothWays.StrictReversal.alternates",
+        "Becoming.TurnsBothWays.StrictReversal.orbit_even_odd",
+        "Becoming.TurnsBothWays.StrictReversal.crosses_fixed",
+        "Becoming.TurnsBothWays.StrictReversal.three_levels"
+      ],
+      "sha256": "d25113b99548a299a969472c53039350585ad750833318f9482108d0f8d09860"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BandRest.lean",
       "role": "proof",
       "declarations": [
@@ -233,7 +278,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "9d11d394d261a0999d2d77cf3d09a1db8d507a71bb7b378aed8d7fe8127bf228",
+      "sha256": "a52fbc1085a953107cdda3e5a2d46165a4270d3ac31af4373963fbc95a239f32",
       "declarations": []
     }
   ],
@@ -251,6 +296,13 @@
       "sha256_pointer": "/source_sha256/Becoming.BandRest",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TurnsBothWays.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.TurnsBothWays",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
@@ -265,6 +317,12 @@
     {
       "en": "10 November 2026: the first law, that a step keeping a relation never turns a run that starts in it, stated once as BandRest.keeps_one_way, below the regime, on AA's word, not at Lasting, whose 69 dependents would rebuild and re-point for no gain in what is said; BandRest.rests_on_band and RegimeMargin's four one-way runs cite it, their statements unchanged; the two-run comparisons keep Lasting.orbit_mono, and the capture lock's not falling is not rewritten. If a law beside Lasting later needs it, it moves down then. Its one reader (GPT astra through Codex, high effort; cy-reader-2.md) found no statement changed and the four rewritten proofs the one-way copies; the hypotheses and the related late-reading line, written for the earlier first law, were corrected.",
       "zh": "2026年11月10日：首律，即保持一个关系的步永不使从此关系出发的运行转向，作为 BandRest.keeps_one_way 在体制之下陈述一次；依 AA 之言，不在 Lasting，因其 69 个依赖模块会为所言无增之事而重建、重新指向；BandRest.rests_on_band 与 RegimeMargin 的四个单向运行引用它，陈述皆不变；两个运行之比较仍用 Lasting.orbit_mono，捕获之锁的不下降未改写。若日后 Lasting 旁的某律需要它，届时再下移。其一位读者（经 Codex 的 GPT astra，高强度；cy-reader-2.md）未见任何陈述改变，并确认四个改写的证明正是单向之副本；为先前首律写的假设与迟读之相关条已改正。"
+    },
+    {
+      "en": "1 December 2026, row WDL. Added the fall-then-rise witnesses and the strict reversal law with its three-level example."
+    },
+    {
+      "en": "1 December 2026, WDL reader revision. Restricted the oscillating run and fixed-level statements to the band, stated the even and odd values, and made both turn hypotheses explicit."
     }
   ]
 }

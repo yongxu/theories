@@ -28,6 +28,8 @@
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 9. The cone over a disc in three dimensions, with unit the third coordinate, is its own double dual, has bounded states and is not finitely generated. Two of its effects have no joint table, and no linear equivalence carries its cone and unit onto a finite classical model's. (`LayerJoins.disc_dualClosed`, `LayerJoins.disc_boundedStates`, `LayerJoins.disc_not_finitelyGenerated`, `LayerJoins.disc_has_incompatible_pair`, `LayerJoins.disc_coordinates_incompatible`, `LayerJoins.disc_not_classical_equiv`)
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
+10. For a finite index type, the quantum positive semidefinite cone is dual-closed and its states are bounded by the trace unit. A real-linear equivalence carries the cone and unit onto those of a finite classical model exactly where the index type has at most one element. (`LayerJoins.quantum_classical_equiv_iff_subsingleton`, `LayerJoins.quantum_dualClosed`, `LayerJoins.quantum_boundedStates`, `LayerJoins.quantum_finiteDimensional`)
+    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 
 <a id="conditions--条件"></a>
 ## Conditions
@@ -42,7 +44,7 @@
 
 - Where the positive cone is not its own double dual, a joint table for every pair does not give the classical model: an open quadrant of the plane with the origin has one for every pair. Witness: `LayerJoins.dualClosed_needed`.
 - Where the unit vanishes at a nonzero positive element, a joint table for every pair does not give the classical model: on a quadrant of the plane with unit one coordinate, every effect is a multiple of the unit. Witness: `LayerJoins.strictUnit_needed`.
-- Nothing is said in infinite dimension. Among cones that are not finitely generated, the two premises are verified for the cone over a disc and for no other.
+- The induction uses finite dimension. The quantum application checks the two cone premises directly, without deciding finite generation for two or more levels.
 - **Counterexample:** The cone over four corners of a square in three dimensions, with unit the third coordinate, is a base-norm space with exposed, linearly dependent generating points; its two coordinate effects have no joint table. (LayerJoins.square_coordinates_incompatible) [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean)
 - **Counterexample:** Two points with their midpoint: every pair of effects has a table and the three points are dependent; the midpoint is a redundant generating point. (LayerJoins.exposed_premise_needed) [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PairwiseTables.lean)
 - **Counterexample:** One zero point: it is exposed and every pair of effects has the zero table, no functional is one at it, and it is not linearly independent. (LayerJoins.unit_premise_needed) [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PairwiseTables.lean)
@@ -57,14 +59,14 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Each of the seven modules has a verification receipt recording its compiled declarations, source hash and axiom dependencies, which are Lean's three standard axioms. One independent reader, who wrote none of them, read every headline statement against the definitions it rests on.
+Each of the eight modules has a verification receipt recording its compiled declarations, source hash and axiom dependencies, which are Lean's three standard axioms. The first seven modules and the quantum application each received an independent reading.
 
 Canonical source: [GeneratedCones.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean)
 
 <a id="next--下一步"></a>
 ## Next
 
-Verify the two premises for the positive semidefinite cone of a quantum system, so that its incompatible pairs are a case of the general theorem, and treat infinite dimension.
+Determine whether the quantum cone on two or more levels is finitely generated, and treat infinite dimension.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -77,7 +79,7 @@ Plávala (2016) proves, for compact convex state spaces in finite dimension, tha
 ### Dependencies
 
 - **formal-reuse**: [universal-process-kernel-and-classicality-separations](universal-process-kernel-and-classicality-separations.md). The base-norm space, its effects, the joint-table predicate and the classical model are the operational package's.
-- related, not a proved adapter: [joins-between-the-layers](joins-between-the-layers.md). The quantum model's own form: every pair of effects has a joint table exactly where the index type has at most one element.
+- **formal-reuse**: [joins-between-the-layers](joins-between-the-layers.md). The quantum equivalence uses the criterion that every pair of quantum effects has a joint table exactly where the index type has at most one element.
 
 <a id="sources--来源"></a>
 ### Sources
@@ -91,6 +93,7 @@ Plávala (2016) proves, for compact convex state spaces in finite dimension, tha
 | proof | [DualClosed.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DualClosed.lean) | `LayerJoins.strictUnit_of_boundedStates`, `LayerJoins.exists_atom`, `LayerJoins.exists_state`, `LayerJoins.exists_maximizing_state` |
 | proof | [ClosedCones.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean) | `LayerJoins.exists_apex_of_allPairs`, `LayerJoins.dualClosed_faceSpace`, `LayerJoins.boundedStates_faceSpace`, `LayerJoins.allPairs_faceSpace`, `LayerJoins.exists_independent_presentation`, `LayerJoins.all_pairs_joint_iff_classical_of_dualClosed`, `LayerJoins.allPairs_iff_exists_independent_presentation`, `LayerJoins.finitelyGenerated_of_allPairs`, `LayerJoins.exists_incompatible_pair_of_not_finitelyGenerated`, `LayerJoins.dualClosed_of_finitelyGenerated`, `LayerJoins.boundedStates_of_finitelyGenerated`, `LayerJoins.finiteDimensional_of_finitelyGenerated`, `LayerJoins.dualClosed_of_classical_equiv`, `LayerJoins.dualClosed_needed`, `LayerJoins.boundedStates_needed` |
 | proof | [DiscCone.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiscCone.lean) | `LayerJoins.disc_boundedStates`, `LayerJoins.disc_dualClosed`, `LayerJoins.disc_coordinates_incompatible`, `LayerJoins.disc_not_classical_equiv`, `LayerJoins.disc_not_finitelyGenerated`, `LayerJoins.disc_has_incompatible_pair` |
+| proof | [QuantumCone.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/QuantumCone.lean) | `LayerJoins.quantum_classical_equiv_iff_subsingleton`, `LayerJoins.quantum_dualClosed`, `LayerJoins.quantum_boundedStates`, `LayerJoins.quantum_finiteDimensional` |
 | integration | [check_pairwise_tables.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_pairwise_tables.py) | — |
 | integration | [check_generated_cones.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_generated_cones.py) | — |
 | integration | [check_finite_separation.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_finite_separation.py) | — |
@@ -98,6 +101,7 @@ Plávala (2016) proves, for compact convex state spaces in finite dimension, tha
 | integration | [check_dual_closed.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_dual_closed.py) | — |
 | integration | [check_closed_cones.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_closed_cones.py) | — |
 | integration | [check_disc_cone.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_disc_cone.py) | — |
+| integration | [check_quantum_cone.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_quantum_cone.py) | — |
 | receipt | [pairwise-tables-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/pairwise-tables-verification.json) | — |
 | receipt | [generated-cones-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/generated-cones-verification.json) | — |
 | receipt | [finite-separation-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finite-separation-verification.json) | — |
@@ -105,10 +109,11 @@ Plávala (2016) proves, for compact convex state spaces in finite dimension, tha
 | receipt | [dual-closed-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dual-closed-verification.json) | — |
 | receipt | [closed-cones-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/closed-cones-verification.json) | — |
 | receipt | [disc-cone-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/disc-cone-verification.json) | — |
+| receipt | [quantum-cone-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/quantum-cone-verification.json) | — |
 | review | [README.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/pairwise-tables-2026-11-30/README.md) | — |
 | provenance | [2026-11-30-prove-the-general-base-norm-statement.md](../../../../sources/15-codex-theory-conversations/2026-11-30-prove-the-general-base-norm-statement.md) | — |
 
-Aliases: `LayerJoins.all_pairs_joint_iff_linearIndependent`, `LayerJoins.allPairsAt_iff_linearIndependent`, `LayerJoins.all_pairs_joint_iff_classical`, `LayerJoins.square_coordinates_incompatible`, `LayerJoins.all_pairs_joint_iff_classical_of_finitelyGenerated`, `LayerJoins.finite_farkas`, `LayerJoins.all_pairs_joint_iff_classical_of_dualClosed`, `LayerJoins.exists_incompatible_pair_of_not_finitelyGenerated`, `LayerJoins.disc_not_finitelyGenerated`
+Aliases: `LayerJoins.all_pairs_joint_iff_linearIndependent`, `LayerJoins.allPairsAt_iff_linearIndependent`, `LayerJoins.all_pairs_joint_iff_classical`, `LayerJoins.square_coordinates_incompatible`, `LayerJoins.all_pairs_joint_iff_classical_of_finitelyGenerated`, `LayerJoins.finite_farkas`, `LayerJoins.all_pairs_joint_iff_classical_of_dualClosed`, `LayerJoins.exists_incompatible_pair_of_not_finitelyGenerated`, `LayerJoins.disc_not_finitelyGenerated`, `LayerJoins.quantum_classical_equiv_iff_subsingleton`
 
 <a id="history--沿革"></a>
 ### History
@@ -116,7 +121,8 @@ Aliases: `LayerJoins.all_pairs_joint_iff_linearIndependent`, `LayerJoins.allPair
 - 30 November 2026. Row SX registered the two modules at Ren's word, after row LJ closed with the statement named as not proved. The modules were first written as SimplexCompatibility and PolytopeStates and renamed; an independent read had two readings, the simplex property and the classical equivalence, made theorems before registration.
 - 30 November 2026. At Ren's word the exposedness premise was removed: the Farkas alternative for finite families, exposedness exactly at irredundant points, and the statement for every finitely generated cone with a unit positive at nonzero positive elements, with a quadrant as the witness that this premise is needed.
 - 30 November 2026. At Ren's word the statement was proved without finite generation: for a finite-dimensional space whose positive cone is its own double dual and whose states are bounded, by induction on dimension; each premise shown needed by a witness; the cone over a disc verified as a case that is not finitely generated.
+- 1 December 2026. The quantum positive semidefinite cone meets both premises, joining the general theorem to row LJ’s criterion for compatibility of all pairs of quantum effects.
 
 </details>
 
-Documentary review UTC: `2026-11-30T18:28:42+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T20:13:32+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

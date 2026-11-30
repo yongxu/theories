@@ -4,9 +4,9 @@
 
 争位次的轮流抽取者全部抽取
 
-**The law** ([record](../../records/a-race-for-position-draws-everything.md), recorded-checked). Drawers in turn, each ranking its position against what all draw, draw everything at every step wherever what stands from nothing is least and there are at least two; where something left would stop what stands next, a drawer keeps it to stop it.
+**The law** ([record](../../records/a-race-for-position-draws-everything.md), recorded-checked). With at least two drawers acting in turn, if what stands from nothing is least, every profile perfect for position draws everything before the horizon. In the two-drawer, two-step Stopping example, every perfect profile has the second drawer keep the unit when first offered one. There is a perfect profile in which the second drawer keeps one from every positive first offer.
 
-轮流的抽取者各按其相对全体所抽的位次排序，凡无中所立者最少且至少有两个抽取者处，每一步都全部抽取；所留会止住下一步所立时，抽取者留下它以止住它。
+至少两个抽取者轮流行动，若无中所立者最少，则每个为位次完美的组合在视野内每一步都全部抽取。在两个抽取者、两步的 Stopping 例中，每个完美组合都使第二个抽取者在首步得到一个单位时留下这一个单位。又存在一个完美组合，第二个抽取者首步只要得到正量就留下一个单位。
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|

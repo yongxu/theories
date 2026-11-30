@@ -10,11 +10,21 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 1 of 1 |
+| 2 | 2 | 2 | 2 | 0 | 0 | 0 | 2 | 0 | 1 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where they diverge from it or read it contrary
+
+### Ancient Hebrew (`hbo`)
+
+#### abrahamic/hebrew-bible/torah
+
+- <span lang="hbo-Hebr" dir="rtl">וַיַּנִּחֵהוּ בְגַן-עֵדֶן, לְעָבְדָהּ וּלְשָׁמְרָהּ.</span>  
+  Genesis, 2:15, first millennium BCE (composition and transmission); cited; saying `s-abrahamic-gen-garden`, independent line 165
+  - rendering (eng, Jewish Publication Society of America (1917)): <span lang="eng">and put him into the garden of Eden to dress it and to keep it.</span>
+  - **divergence**: He placed the human in the garden to cultivate it and keep it. — The sentence gives God's act and its purpose, so the work and the keeping are a role assigned by an agent the saying adds; the verse does not say how much is taken or how the garden is kept. The law proves only that taking within what is given keeps the level, and ranks no course. The source gives the human a place and a charge; later readings (the first reader's note on Laudato si' and on dominion) read it as care, which is the reader's, not the verse's. Version 7 re-read r-ur3-02: The cited verse gives cultivation and guardianship as the purpose of the human’s placement, while neither a balanced budget for taking nor an invariant-set certificate describes the assignment of that vocation. Blind read: The infinitives give the purpose of the placement. The general invariance law in this record characterizes protection by a set closed under all admissible steps. It neither assigns a gardener nor gives this purpose or warrants that the garden will remain safe. The verse does not assert recovery of a depleted stock. Decision: The purpose clause can be read as an assignment of office or as a charge to protect. Guarded invariance makes the second comparison intelligible. The appointment itself and the guard's actual preservation remain outside the theorem. (read by UR-L02 (Claude Opus))
+  - relation adopted from the second reader by the link's owner (The infinitives give the purpose of the placement. The general invariance law in this record characterizes protection by a set closed under all admissible steps. It neither assigns a gardener nor gives this purpose or warrants that the garden will remain safe. The verse does not assert recovery of a depleted stock.)
 
 ### English (`eng`)
 

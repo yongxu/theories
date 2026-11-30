@@ -9,6 +9,27 @@
 {"name": "Becoming.LaxSim.uniform_kernel", "uses": ["Becoming.lax_kernel_of_certificate"]}
 {"name": "Becoming.LaxSim.unit_stride_not_needed", "uses": ["Becoming.LaxSim.familyNeeded_iff", "Becoming.LaxSim.unit_stride_pooled_kernel"]}
 {"name": "Becoming.LaxSim.unit_stride_pooled_kernel", "uses": ["Becoming.LaxSim.certifiedSet_start", "Becoming.LaxSim.family_unit_stride_certificate", "Becoming.Viability.Certificate.kernel"]}
+{"name": "Becoming.ModeMenuWitness.K_within", "uses": []}
+{"name": "Becoming.ModeMenuWitness.drop_closed", "uses": []}
+{"name": "Becoming.ModeMenuWitness.floor", "uses": ["Becoming.CoreHelpers.le_sub_add_nat"]}
+{"name": "Becoming.ModeMenuWitness.g_bound", "uses": ["Becoming.CoreHelpers.le_add_sub_self_nat", "Becoming.ModeMenuWitness.g_mono", "Becoming.ModeMenuWitness.g_shift", "Becoming.Naturals.sub_le_of_le_add"]}
+{"name": "Becoming.ModeMenuWitness.g_hi", "uses": ["Becoming.CoreHelpers.ite_neg'"]}
+{"name": "Becoming.ModeMenuWitness.g_lo", "uses": ["Becoming.CoreHelpers.ite_pos'"]}
+{"name": "Becoming.ModeMenuWitness.g_mono", "uses": ["Becoming.ModeMenuWitness.g_shift", "Becoming.le_dest"]}
+{"name": "Becoming.ModeMenuWitness.g_shift", "uses": ["Becoming.ModeMenuWitness.g_step"]}
+{"name": "Becoming.ModeMenuWitness.g_step", "uses": ["Becoming.ModeMenuWitness.g_hi", "Becoming.ModeMenuWitness.g_lo", "Becoming.ModeMenuWitness.g_step_39", "Becoming.ModeMenuWitness.step_id", "Becoming.ModeMenuWitness.step_of_eq", "Becoming.ModeMenuWitness.step_pred"]}
+{"name": "Becoming.ModeMenuWitness.g_step_39", "uses": []}
+{"name": "Becoming.ModeMenuWitness.le_block", "uses": []}
+{"name": "Becoming.ModeMenuWitness.member_cert", "uses": ["Becoming.ModeMenuWitness.K_within", "Becoming.ModeMenuWitness.drop_closed"]}
+{"name": "Becoming.ModeMenuWitness.members_not_menu", "uses": ["Becoming.ModeMenuWitness.floor", "Becoming.ModeMenuWitness.member_cert", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within", "Becoming.lax_kernel_of_certificate"]}
+{"name": "Becoming.ModeMenuWitness.menu_cert", "uses": ["Becoming.ModeMenuWitness.K_within", "Becoming.ModeMenuWitness.drop_closed", "Becoming.ModeMenuWitness.recover_closed", "Becoming.Viability.certificate_pooled_iff"]}
+{"name": "Becoming.ModeMenuWitness.menu_on_grid_kept", "uses": ["Becoming.LaxCausalAbs.sampled_kernel", "Becoming.ModeMenuWitness.floor", "Becoming.ModeMenuWitness.menu_cert"]}
+{"name": "Becoming.ModeMenuWitness.nextM_block", "uses": ["Becoming.ModeMenuWitness.nextM_even", "Becoming.SwitchedDrainWitness.cond_twice", "Becoming.SwitchedDrainWitness.next_odd", "Becoming.SwitchedDrainWitness.odd_succ_of_even"]}
+{"name": "Becoming.ModeMenuWitness.nextM_even", "uses": ["Becoming.SwitchedDrainWitness.next_even"]}
+{"name": "Becoming.ModeMenuWitness.recover_closed", "uses": []}
+{"name": "Becoming.ModeMenuWitness.step_id", "uses": []}
+{"name": "Becoming.ModeMenuWitness.step_of_eq", "uses": []}
+{"name": "Becoming.ModeMenuWitness.step_pred", "uses": ["Becoming.CoreHelpers.le_sub_add_nat"]}
 {"name": "Becoming.PathLaxSim.dwell_lax_kernel", "uses": ["Becoming.path_lax_kernel_of_certificate"]}
 {"name": "Becoming.SwitchedDrainWitness.aligned_not_duration", "uses": ["Becoming.SwitchedDrainWitness.dwell_kernel", "Becoming.SwitchedDrainWitness.min_dwell_leaves"]}
 {"name": "Becoming.SwitchedDrainWitness.beq_not_self", "uses": []}

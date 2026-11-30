@@ -10,7 +10,7 @@
 <a id="laws--规律"></a>
 ## Laws
 
-1. For up and down factors u,d with draw weights p,q, the weighted endpoint sum over n steps equals (pu+qd)ⁿ. Only all-win courses keep the even-money all-in stake alive, of weight pⁿ out of Sⁿ, where S=p+q. (`Becoming.RuinAndTime.mean`, `Becoming.RuinAndTime.allIn`)
+1. For up and down factors u,d with draw weights p,q, the weighted endpoint sum over n steps equals (pu+qd)ⁿ. The courses on which the even-money all-in stake stays positive have weight pⁿ out of Sⁿ, where S=p+q. (`Becoming.RuinAndTime.mean`, `Becoming.RuinAndTime.allIn`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 2. At even money, a is the amount staked out of c. For a≤c and q<p the one-step mean numerator is at most 2pc and the n-step weighted endpoint sum is at most (2pc)ⁿ for n>0, each with equality exactly at a=c. With a<c wealth stays positive on every finite course. (`Becoming.RuinAndTime.mean_max`, `Becoming.RuinAndTime.mean_max_n`, `Becoming.RuinAndTime.survives`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
@@ -26,12 +26,14 @@
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 8. If G(u,d)<G(c,c), then for all naturals r and f there is N such that for every n≥N, r times the mass of courses with cⁿ≤f·weight(u,d) is strictly below Sⁿ. For f>0, wealth ends below 1/f of its start on a share tending to one. The weighted endpoint sum is still (pu+qd)ⁿ, which can exceed (Sc)ⁿ: at p=q=1 and (u,d,c)=(15,6,10) it is 21ⁿ against 20ⁿ. (`Becoming.RuinAndTime.below_every_fraction`, `Becoming.RuinAndTime.mean`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+9. If both u and d are at least c, every course of length n has wealth numerator at least cⁿ. If d < c and q > 0, at every n ≥ 1 the all-down course has weight qⁿ > 0 and wealth numerator dⁿ < cⁿ. Thus for d ≤ u, q > 0 and n ≥ 1, all supported courses reach cⁿ exactly when c ≤ d. (`Becoming.RuinAndTime.above_holding`, `Becoming.RuinAndTime.all_down_weight`, `Becoming.RuinAndTime.all_down_below`, `Becoming.RuinAndTime.all_above_holding_iff`)
+   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 
 <a id="conditions--条件"></a>
 ## Conditions
 
-- Two environments are drawn with fixed natural weights p and q. A course weighs the product of its step weights. Both types start equally, face the same course and multiply by fixed natural factors. Shares use p+q>0: it follows from a strict block gap, and is its own premise for the numeraire bound.
-- An even-money stake a out of c, fixed or chosen by a rule from the earlier course, multiplies wealth by (c+a)/c on a win and (c−a)/c on a loss, for c>0 and a≤c. The identities allow c=0; the numeraire bound needs c>0 and every stake at most c. Kelly's ratio K(w)/Sⁿ (K: course weight of factors 2p, 2q) is the proportional allocation p/S, q/S at every p, q; on c=S with q≤p the up stake p−q realizes it.
+- Two environments are drawn with fixed natural weights p and q. A course weighs the product of its step weights. Both types start equally, face the same course and multiply by fixed natural factors. Shares use p+q > 0. The proof of the fraction bound derives positivity from its strict block gap.
+- An even-money stake a out of c, fixed or chosen by a rule from the earlier course, multiplies wealth by (c+a)/c on a win and (c−a)/c on a loss, for c>0 and a≤c. The identities allow c=0; the numeraire bound needs c>0 and every stake at most c. For S = p+q > 0, the proportional-allocation reading identifies the benchmark with weights p/S and q/S. On c=S with q≤p, the up stake p−q realizes its factor numerators 2p and 2q.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -48,7 +50,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-The focused scratch build checked 37 declarations, including 34 theorems, with an empty axiom report. Decide checks in the module fix the adaptive stake test (wealths 12, 12, 10 and 2; threshold masses 4 and 0) and the fraction masses 11 of 16 and 42 of 64. The enumeration script agrees with each frozen instance, the all-in equality to n = 10 and both walls; its 95,732 positive-factor and 4,572 zero-parameter configurations test typical_order's reversed-endpoint bound.
+The focused scratch build checked 37 declarations, including 34 theorems, with an empty axiom report. Decide checks in the module fix the adaptive stake test (wealths 12, 12, 10 and 2; threshold masses 4 and 0) and the fraction masses 11 of 16 and 42 of 64. The enumeration script agrees with each frozen instance, the all-in equality to n = 10 and both walls; its 95,732 positive-factor and 4,572 zero-parameter configurations test typical_order's reversed-endpoint bound. On the combined tree, core receipt 20261130T204237.477855Z passed on Lean 4.30.0-rc2 and bound the cited core source files with empty authored axiom reports.
 
 Canonical source: [RuinAndTime.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuinAndTime.lean)
 
@@ -80,7 +82,7 @@ Read as offspring counts on shared environments, the two endpoint products give 
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [RuinAndTime.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuinAndTime.lean) | `Becoming.RuinAndTime.above_start_rises`, `Becoming.RuinAndTime.adaptive_total`, `Becoming.RuinAndTime.allIn`, `Becoming.RuinAndTime.below_every_fraction`, `Becoming.RuinAndTime.bet_hedging`, `Becoming.RuinAndTime.bet_hedging_witness`, `Becoming.RuinAndTime.boundaries`, `Becoming.RuinAndTime.fraction_without_gap`, `Becoming.RuinAndTime.kelly`, `Becoming.RuinAndTime.kelly_ahead`, `Becoming.RuinAndTime.kelly_equality_fails_below_even`, `Becoming.RuinAndTime.kelly_numeraire`, `Becoming.RuinAndTime.kelly_wealth`, `Becoming.RuinAndTime.mean`, `Becoming.RuinAndTime.mean_max`, `Becoming.RuinAndTime.mean_max_n`, `Becoming.RuinAndTime.mean_max_tie`, `Becoming.RuinAndTime.no_uniform_floor`, `Becoming.RuinAndTime.numeraire_attained`, `Becoming.RuinAndTime.numeraire_walls`, `Becoming.RuinAndTime.stakeWealth`, `Becoming.RuinAndTime.stakeWealth_const`, `Becoming.RuinAndTime.survives`, `Becoming.RuinAndTime.typical_order` |
+| proof | [RuinAndTime.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuinAndTime.lean) | `Becoming.RuinAndTime.above_start_rises`, `Becoming.RuinAndTime.adaptive_total`, `Becoming.RuinAndTime.allIn`, `Becoming.RuinAndTime.below_every_fraction`, `Becoming.RuinAndTime.bet_hedging`, `Becoming.RuinAndTime.bet_hedging_witness`, `Becoming.RuinAndTime.boundaries`, `Becoming.RuinAndTime.fraction_without_gap`, `Becoming.RuinAndTime.kelly`, `Becoming.RuinAndTime.kelly_ahead`, `Becoming.RuinAndTime.kelly_equality_fails_below_even`, `Becoming.RuinAndTime.kelly_numeraire`, `Becoming.RuinAndTime.kelly_wealth`, `Becoming.RuinAndTime.mean`, `Becoming.RuinAndTime.mean_max`, `Becoming.RuinAndTime.mean_max_n`, `Becoming.RuinAndTime.mean_max_tie`, `Becoming.RuinAndTime.no_uniform_floor`, `Becoming.RuinAndTime.numeraire_attained`, `Becoming.RuinAndTime.numeraire_walls`, `Becoming.RuinAndTime.stakeWealth`, `Becoming.RuinAndTime.stakeWealth_const`, `Becoming.RuinAndTime.survives`, `Becoming.RuinAndTime.typical_order`, `Becoming.RuinAndTime.above_holding`, `Becoming.RuinAndTime.all_down_weight`, `Becoming.RuinAndTime.all_down_below`, `Becoming.RuinAndTime.all_above_holding_iff` |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `Kelly fraction for even-money stakes`, `Bet-hedging on shared environments`, `Fixed-horizon Kelly numeraire property`
@@ -92,7 +94,8 @@ Aliases: `Kelly fraction for even-money stakes`, `Bet-hedging on shared environm
 - draft; status set to recorded-checked with the core receipt at landing
 - 30 November 2026 (train TR-30N, row WD's install step 2): installed from lanes/WD1/record-draft.json; status recorded-checked; proofs bound to core receipt 20261129T191502.046872Z. AI-written.
 - Round 2 of row WD (30 Nov): kelly_numeraire (fixed-horizon numeraire property, Markov form) and below_every_fraction, proposed by row MP's critic, built and read; content installed by the row from its reviewed draft; proof bindings to be re-pointed by the next train's core run.
+- 1 December 2026, row WDL. Added the coursewise holding boundary and its all-down witness at each positive horizon.
 
 </details>
 
-Documentary review UTC: `2026-11-30T06:38:50+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T20:46:40+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

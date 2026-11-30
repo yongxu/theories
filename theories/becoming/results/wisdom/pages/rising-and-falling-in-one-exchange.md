@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 1 | 2 | 0 | 0 | 0 | 2 | 0 | 0 of 2 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 1 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -18,16 +18,9 @@ An independent line counts sayings that come from one another (translation, comm
 
 ### Ancient Greek (to 1453) (`grc`)
 
-#### greek/presocratic/heraclitean
-
-- <span lang="grc-Grek">βασιλεύς</span>  
-  Heraclitus, Fragments, DK 22 B53 (war as father and king), c. 500 BCE; cited; saying `s-greek-heraclitus-b53`, independent line 401
-  - **divergence**: Heraclitus DK 22 B53: war is father of all and king of all; some it has shown as gods, others as humans, some it has made slaves, others free. Met: law 3, in a balanced flow dissipated on a family, a member rising comes with another member falling across the same step. — The saying makes war the cause and ruler of all things and of their ranks, an agent and cause the record does not include. The record proves only that a rise comes with a fall in the same exchange; its does_not_show says it does not show that one arising comes through another's loss. So the record neither proves nor denies that contention generates and sorts everything. (read by UR-L07 (Claude Opus))
-  - not read by a second reader
-
 #### greek/presocratic/milesian
 
 - <span lang="grc-Grek">ἐξ ὧν δὲ ἡ γένεσις</span>  
   Anaximander, fragment in Simplicius, Commentary on the Physics, DK 12 B1, Simplicius In Phys. 24.13–21 (beginning of quotation disputed), 6th century BCE (reported in 6th century CE); stored, verbatim; saying `s-greek-anaximander-recompense`, independent line 410
-  - **divergence**: Anaximander DK 12 B1 in Simplicius In Phys. 24.17-20 (stored First1KGreek text; where the quotation begins is disputed, Burnet starting it later than Diels): from the things from which existing things come to be, into these their passing away also comes, according to necessity; for they give justice and recompense to one another for their injustice according to the ordering of time. Met: law 3, a rise comes with another member's fall in one balanced, dissipated exchange. — The saying asserts that passing away returns into the sources of coming to be, under necessity, and that things repay one another over time, in words of justice and injustice that Simplicius calls poetic. The record proves that in one exchange a rise comes with a fall; it does not show that one comes through the other, that what falls is what rose before, or any repayment over time. The names of justice and injustice are the saying's own. (read by UR-L07 (Claude Opus))
-  - not read by a second reader
+  - **divergence**: DK 12 B1 in Simplicius, the claim that things perish into the very sources from which they arise, in the words Burnet attributes to Diels’ longer quotation boundary. — The saying asserts that passing away returns into the sources of coming to be, under necessity, and that things repay one another over time, in words of justice and injustice that Simplicius calls poetic. The record proves that in one exchange a rise comes with a fall; it does not show that one comes through the other, that what falls is what rose before, or any repayment over time. The names of justice and injustice are the saying's own. Version 7 re-read r-ur3-07: A same-step fall somewhere in the family leaves the source and destination of a thing across its lifetime undetermined, and Burnet treats the opening that contains these words as possibly the reporter’s. (read by UR-L07 (Claude Opus))
+  - **checked** by a second reader

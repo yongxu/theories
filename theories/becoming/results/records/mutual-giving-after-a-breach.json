@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T19:25:39+00:00",
+  "reviewed_at_utc": "2026-11-30T20:46:40+00:00",
   "statement": {
     "en": "Two pardons and two clean deliveries restore mutual giving from every start. Under independent draws of positive total weight, their share is a floor at every positive time, exact in one round from mutual withholding and positive exactly when clean delivery and pardon both have positive weight."
   },
@@ -27,11 +27,14 @@
       ]
     },
     {
-      "en": "From any start at least U·Bⁿ ends in mutual giving at round n+1, and at most (B−U)ⁿ misses it throughout rounds one to n. For B > 0 the endpoint share floor U/B is positive exactly when q > 0 and g > 0.",
+      "en": "From any start at least U·Bⁿ ends in mutual giving at round n+1, and at most (B−U)ⁿ misses it throughout rounds one to n. U is positive exactly when q and g are both positive. At every n the same equivalence holds for U·Bⁿ, so for B > 0 the endpoint share floor U/B is positive exactly when q > 0 and g > 0.",
       "declarations": [
         "Becoming.PairForgiveness.endpoint_floor",
-        "Becoming.PairForgiveness.miss_return"
-      ]
+        "Becoming.PairForgiveness.miss_return",
+        "Becoming.PairForgiveness.restoring_weight_pos",
+        "Becoming.PairForgiveness.endpoint_floor_pos"
+      ],
+      "zh": "从任何起点出发，第 n+1 轮终点互予的权重至少为 U·Bⁿ，前 n 轮始终未互予的权重至多为 (B−U)ⁿ。U 为正当且仅当 q 与 g 均为正。对任意 n，U·Bⁿ 为正也恰在此条件下。因此当 B > 0 时，终点份额的下界 U/B 为正当且仅当 q > 0 且 g > 0。"
     },
     {
       "en": "At g=0 every supported round agrees with strict answering on the last actions, so mutual giving requires previous mutual giving and two clean deliveries. Its n-round endpoint weight is (qh)^(2n) from mutual giving and zero from every other start.",
@@ -46,6 +49,35 @@
       "declarations": [
         "Becoming.PairForgiveness.frozen_counts"
       ]
+    },
+    {
+      "en": "At zero pardon weight, every supported round from mutual withholding preserves it.",
+      "zh": "宽恕的权重为零时，从双方都不予出发，每个有正权重的轮次都保持双方不予。",
+      "declarations": [
+        "Becoming.PairForgiveness.zero_pardon_trap"
+      ]
+    },
+    {
+      "en": "At zero clean-delivery weight, every supported round suppresses both gifts, even with pardons.",
+      "zh": "无误交付的权重为零时，即使宽恕，每个有正权重的轮次也都使双方不予。",
+      "declarations": [
+        "Becoming.PairForgiveness.zero_clean"
+      ]
+    },
+    {
+      "en": "With each pardon equal to its own error, both bits have positive marginals at unit weights and mutual withholding persists along every course.",
+      "zh": "各方的宽恕位等于自身的出错位时，单位权重下两位各有正的边际权重；从双方不予出发，每条这样的进程都保持双方不予。",
+      "declarations": [
+        "Becoming.PairForgiveness.coupled_trap",
+        "Becoming.PairForgiveness.coupled_marginals"
+      ]
+    },
+    {
+      "en": "From mutual withholding, the all-error, all-pardon course misses mutual giving throughout any finite horizon.",
+      "zh": "从双方不予出发，即使双方每轮都宽恕，全错进程在任意有限轮数内都没有互予。",
+      "declarations": [
+        "Becoming.PairForgiveness.all_error_misses"
+      ]
     }
   ],
   "hypotheses": [
@@ -58,24 +90,9 @@
   ],
   "does_not_show": [
     {
-      "en": "At zero pardon weight, every supported round from mutual withholding preserves it.",
-      "kind": "non-implication",
-      "witness": "Becoming.PairForgiveness.zero_pardon_trap"
-    },
-    {
-      "en": "At zero clean-delivery weight, every supported round suppresses both gifts, even with pardons.",
-      "kind": "non-implication",
-      "witness": "Becoming.PairForgiveness.zero_clean"
-    },
-    {
-      "en": "With each pardon equal to its own error, both bits have positive marginals at unit weights and mutual withholding persists along every course.",
-      "kind": "non-implication",
-      "witness": "Becoming.PairForgiveness.coupled_trap"
-    },
-    {
-      "en": "An all-error course misses mutual giving for every finite horizon, even when both players always pardon on that course.",
-      "kind": "non-implication",
-      "witness": "Becoming.PairForgiveness.all_error_misses"
+      "en": "The endpoint and avoidance counts measure mutual giving. They provide no payoff comparison for choosing the pardon rule.",
+      "zh": "终点与避开互予的计数衡量双方是否互予；它们未给出选择宽恕规则的收益比较。",
+      "kind": "scope"
     }
   ],
   "counterexamples": [],
@@ -84,7 +101,7 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "The focused scratch build checked 21 theorems in 44 declarations with an empty axiom report. Direct enumeration checked four starts, weights from zero through two and horizons one and two. The unit-weight counts from mutual withholding agree with the Lean witness. The core receipt and proof bindings await landing. The combined-tree core receipt `20261129T191502.046872Z` binds each cited module's source hash, with an empty authored axiom report."
+    "en": "The focused scratch build checked 21 theorems in 44 declarations with an empty axiom report. Direct enumeration checked four starts, weights from zero through two and horizons one and two. The unit-weight counts from mutual withholding agree with the Lean witness. On the combined tree, core receipt 20261130T204237.477855Z passed on Lean 4.30.0-rc2 and bound the cited core source files with empty authored axiom reports."
   },
   "next_delta": {
     "en": "Run the pardon rule through PairSelection.step, which retains the previous two actions, and compare it with the deterministic window over a common horizon."
@@ -145,7 +162,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean",
       "role": "proof",
-      "sha256": "739c8acb4a57fab02098b3f3e45effc028f23088e63aa422521fcfe9ca034ee5",
+      "sha256": "5303f828c10cda45deb49d29584faad65204207528c56cc837d92bb01e803349",
       "declarations": [
         "Becoming.PairForgiveness.all_error_misses",
         "Becoming.PairForgiveness.clean_pardons_restore",
@@ -161,13 +178,15 @@
         "Becoming.PairForgiveness.whole",
         "Becoming.PairForgiveness.zero_clean",
         "Becoming.PairForgiveness.zero_pardon_answering",
-        "Becoming.PairForgiveness.zero_pardon_trap"
+        "Becoming.PairForgiveness.zero_pardon_trap",
+        "Becoming.PairForgiveness.restoring_weight_pos",
+        "Becoming.PairForgiveness.endpoint_floor_pos"
       ]
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "9d11d394d261a0999d2d77cf3d09a1db8d507a71bb7b378aed8d7fe8127bf228",
+      "sha256": "a52fbc1085a953107cdda3e5a2d46165a4270d3ac31af4373963fbc95a239f32",
       "declarations": []
     }
   ],
@@ -192,6 +211,12 @@
     },
     {
       "en": "30 November 2026 (train TR-30N, row WD's install step 2): installed from lanes/WD5/record-draft.json; status recorded-checked; proofs bound to core receipt 20261129T191502.046872Z. AI-written."
+    },
+    {
+      "en": "1 December 2026, row WDL. Added the two positivity equivalences and moved four proved course and support statements into the laws."
+    },
+    {
+      "en": "1 December 2026, WDL reader revision. The mass-floor equivalence holds for all weights. The share floor uses a positive denominator and is positive exactly when clean delivery and pardon both have positive weight."
     }
   ]
 }

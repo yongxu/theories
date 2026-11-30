@@ -1,0 +1,5 @@
+== lean LinearInternalModel (01:48:47)
+exit 0 (01:48:53)
+== axioms
+MODULE LinearInternalModel constants 68 axioms [Quot.sound, Classical.choice, propext] beyond-standard []
+exit 0
