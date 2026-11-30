@@ -469,7 +469,7 @@
         "Becoming.«部分恒等之像»",
         "Becoming.«静之像»"
       ],
-      "sha256": "f7d9f3a3942bf10a3df59778aeea7518a0383f64d651516baaf6cce16a27f4f2"
+      "sha256": "7297fe05eaa556cc0b83b2f8bd42f8b80664ebf4c0204e3a816e1d87947772cc"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WorldRepresentation.lean",
@@ -569,7 +569,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean",
       "role": "proof",
-      "sha256": "ad75f543221246585f178439d86fa8f0459bb5107edd4a3878a7179ff4cff0d4"
+      "sha256": "1c5572b1787e8c9dc8c36a1cd047a7a75127f35d397d7b7d0971408616de8f56"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarMap.lean",
