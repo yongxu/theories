@@ -15,21 +15,21 @@
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-12-01",
-   "english": "e044937ed97d1d6c930203f2a88335f13ef26c77adbd869cf6037b91959c0539",
-   "chinese": "9be2f1aebc1d2f887bbcb8dc04df15c60d0adf3fe046815cb9c6b3f87ca87772",
-   "english_commit": "012518af43"
+   "english": "23d68b4ac60d43848a9d13dab15278a81c3b51d42e79c54fd3af5f567bef9b03",
+   "chinese": "5d198b4226cb9649d9d869ede368314abd00a6b5c416e6be8f9ce7c95b3fc586",
+   "english_commit": "2d0e00255c"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-12-01",
-   "english": "dbedc6ebda921c6c80bbf2ce082a0399a0b66786e32d515923b1eef3633352f3",
-   "chinese": "7d932aaecb268cff9fd5c7cb44dd7e5cbf483e25ac76744093a17585d8f08589",
-   "english_commit": "e255650698"
+   "english": "e0adfbca0a05ccc030d0cdc6c3664773ba9a03cfe50778ba6d696b7608cda997",
+   "chinese": "b93a21ca73c4b90853bdcbbcd30e7e276d7ca4704cd9cd18da389fb772826ec0",
+   "english_commit": "2d0e00255c"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-12-01",
-   "english": "b42ab3546163f937ce7f23e363c6bac559aea4e229482ce599501af3390e2f0b",
-   "chinese": "faa06b7849f1bef947d2be7ba8e4e755c9074097465e40a5ba20cb55909d0076",
-   "english_commit": "012518af43"
+   "english": "9d56e44b2359089fb206bc201f7382aa436f26dbe29eeeef23ef6ea1539d12c0",
+   "chinese": "af357ecf279ccc66e972f58384782c488f84385145418ed564e93addc1457ad2",
+   "english_commit": "2d0e00255c"
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-12-01",
