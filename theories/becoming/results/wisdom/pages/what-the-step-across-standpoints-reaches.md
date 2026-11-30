@@ -10,11 +10,20 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 2 | 2 | 0 | 0 | 0 | 2 | 0 | 1 of 2 |
+| 3 | 3 | 3 | 3 | 0 | 0 | 0 | 3 | 0 | 1 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where they diverge from it or read it contrary
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/presocratic/heraclitean
+
+- <span lang="grc-Grek">ξυνοῦ</span>  
+  Heraclitus, Fragments, DK 22 B2 (common logos and private understanding), c. 500 BCE; cited; saying `s-greek-heraclitus-b2`, independent line 404
+  - **divergence**: DK B2 calls the logos common, even while the many live as if they had a private understanding. — The record proves that selections through pooled coupling separate whatever some member couples apart, and are a member's own only where whatever that member couples alike every member does. The saying asserts that an account is common (the logos, a notion no law defines) and recognizes that the many live by private understanding; neither is a consequence. The sentence before it in Sextus' report, therefore one must follow the common, is a demand and another claim. Version 7 re-read r-ur3-07: A proposition can have the same content at every standpoint, but neither that equivalence nor a comparison of pooled observations establishes that the logos has this standing or that people live by their own understanding. Blind read: The packet gives the single word ξυνοῦ and identifies this contrast in the DK B2 locator. Neither pool-separation nor standpoint-invariance of the significance of continuation identifies a common logos or people's private understanding. The supplied fragment does not say private observations are pooled or significance is invariant. Decision: B2 contrasts a common logos with private understanding. Standpoint invariance can express the common-content reading but cannot identify logos with the invariant; a reading confined to the logos doctrine has no such formal counterpart. (read by UR-L07 (Claude Opus))
+  - second reader reads it as **no-counterpart** (disagree): The packet gives the single word ξυνοῦ and identifies this contrast in the DK B2 locator. Neither pool-separation nor standpoint-invariance of the significance of continuation identifies a common logos or people's private understanding. The supplied fragment does not say private observations are pooled or significance is invariant.
 
 ### Latin (`lat`)
 
@@ -23,7 +32,7 @@ An independent line counts sayings that come from one another (translation, comm
 - *the original text is owed*  
   Lucretius, De rerum natura, III.830–831, 1st century BCE; text owed; saying `s-roman-lucretius-death`, independent line 481
   - rendering (eng, William Ellery Leonard): <span lang="eng">nor concerns us in the least</span>
-  - **divergence**: Lucretius III.830-831 (Leonard's English, MIT Classics): therefore death is nothing to us and concerns us not at all, since the nature of the mind is mortal. Met: the record's premise that each standpoint presupposes significance for its own center's continuation, from which, with invariance across standpoints, the centers' continuation is forced to have significance. — The saying denies that one's own ending concerns oneself, grounded in the mind's mortality. In the record a standpoint's presupposition about its own continuation is a hypothesis; denying it is denying a premise, which is divergence. The record adds what follows where it is held: exactly the centers' continuation has significance from every standpoint. Lucretius' ground, that nothing remains to feel after death, is about experience, which no law defines. (read by UR-L07 (Claude Opus))
+  - **divergence**: De rerum natura III.830–831, Lucretius denies that death concerns us and gives the mortality of mind as his reason. — The saying denies that one's own ending concerns oneself, grounded in the mind's mortality. In the record a standpoint's presupposition about its own continuation is a hypothesis; denying it is denying a premise, which is divergence. The record adds what follows where it is held: exactly the centers' continuation has significance from every standpoint. Lucretius' ground, that nothing remains to feel after death, is about experience, which no law defines. Version 7 re-read r-ur3-07: The record takes each living standpoint’s concern for its own continuation as a hypothesis, which neither establishes a concern experienced after death nor refutes Lucretius’ conclusion from the mind’s mortality. (read by UR-L07 (Claude Opus))
   - not read by a second reader
 
 ### Literary Chinese (`lzh`)

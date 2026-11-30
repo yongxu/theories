@@ -6,3 +6,5 @@ Return one JSON line per item with id, relation, wisdom (record id or null), cla
 
 Before the checkers read, the inclusion rule is fixed as every proposed change of relation, bound record or cases, and every first reading marked unsure. Sort by saying ID and line, then alternate between two readers. A matching relation about a different clause or law still requires adjudication. Where both readings are open on the sentence and its source, retain both and use the registry's rule for open readings. A demonstrable source or theorem error is corrected on its evidence. Store the checker's actual verdict beside the resulting decision. The check population is selected by uncertainty and change.
 
+
+If the available citation identifies a work but leaves its claim indeterminate, return cannot-judge and identify the missing evidence. This records abstention separately from a finding of no counterpart. A proposed change without adequate independent support remains provisional, with the original binding retained.

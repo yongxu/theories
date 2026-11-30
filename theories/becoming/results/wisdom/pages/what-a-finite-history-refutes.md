@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 3 | 3 | 0 | 0 | 1 | 2 | 0 | 0 of 3 |
+| 3 | 3 | 2 | 3 | 0 | 0 | 1 | 2 | 0 | 0 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -38,14 +38,12 @@ An independent line counts sayings that come from one another (translation, comm
 - *the original text is owed*  
   Plato, Laws, XII 947e–948a, 4th century BCE; text owed; saying `s-greek-plato-examiners-challenged`, independent line 436
   - rendering (eng, Benjamin Jowett): <span lang="eng">he who pleases shall indict him</span>
-  - **divergence**: If any of those who passed, trusting in having been judged, shows himself bad after the judgment, the law shall direct that whoever wishes may indict him (Laws XII 948a), read with 946d-e: an official who escapes condemnation may in turn accuse the examiners. It meets the law's matter: a reading made of tests (no test ever fails) is refutable by a finite history and not verified by any passed prefix. — The law proves that a record of passed tests does not settle a reading that every later test passes, which is why an acquittal can be followed by later misconduct and why a standing challenge does work. The saying is a command: it demands a practice (open indictment by anyone, with penalties for failed accusers), which no statement of the dynamics entails. The record states that which actual readings are refutable depends on the process. (read by UR-L06 (Claude Opus))
+  - **divergence**: The Athenian Stranger directs that anyone who wishes may bring charges against an examiner who becomes bad after passing judgment. — The law proves that a record of passed tests does not settle a reading that every later test passes, which is why an acquittal can be followed by later misconduct and why a standing challenge does work. The saying is a command: it demands a practice (open indictment by anyone, with penalties for failed accusers), which no statement of the dynamics entails. The record states that which actual readings are refutable depends on the process. Version 7 re-read r-ur3-06: In the all-sequences process any clean prefix allows a later violation, while the right to bring an indictment after a favorable judgment is the Stranger's legislative proposal. (read by UR-L06 (Claude Opus))
   - not read by a second reader
 
-### Sanskrit (`san`)
+#### greek/presocratic/heraclitean
 
-#### buddhist/madhyamaka
-
-- <span lang="san-Latn">nāsti ca mama pratijñā tasmānnaivāsti me doṣaḥ</span>  
-  Nāgārjuna, Vigrahavyāvartanī, 28–29, quoted 29cd, c. 2nd–3rd century CE; cited; saying `s-buddhist-no-thesis`, independent line 310
-  - **divergence**: Vigrahavyāvartanī 29cd (packet text): and I have no thesis; therefore there is no fault of mine. It meets the record's laws, which speak to what can be refuted, a reading and the runs outside it. — The source asserts that one who advances no thesis offers nothing to fault. The account's refutation is always of a reading, a class of runs; having no reading at all lies outside its premises, so the law neither proves nor denies the inference. A reading that excludes no run is never refuted by any history, but treating 'no thesis' as such a reading is not what Nāgārjuna says and is not taken as the saying. (read by UR-L09 (Claude Opus))
-  - not read by a second reader
+- <span lang="grc-Grek">Δίκης</span>  
+  Heraclitus, Fragments, DK 22 B94 (the sun’s measures and the ministers of Justice), c. 500 BCE; cited; saying `s-greek-heraclitus-b94`, independent line 400
+  - **divergence**: DK B94, the conditional that if the sun transgresses its measures the helpers of Justice will find it out. — The saying asserts that a quantity is held within its measures and adds agents (the Erinyes, Justice) who detect and correct a departure. The record proves that a level opposed from both sides within its gap does not cross its mark and settles there, and that a rule reading late needs a band of a stated width; it includes no enforcer beyond the exchange and says nothing of the sun. Version 7 re-read r-ur3-07: A violation can have a finite detecting prefix under the stated test hypotheses, but that possibility neither appoints an agent who will discover it nor establishes the separate assertion that the sun will keep its measures. Blind read: Δίκης alone is a genitive; the locator identifies B94, where a potential transgression and its discovery are distinct from prevention. Regulation can prevent overshoot with appropriately bounded exchanges or oscillate if the bound fails. Neither dynamical witness is the Sun, and detecting an offense by agents of Justice is not proved by opposing a level’s departure. Fault-separated reporting would assume a reporting apparatus absent from the saying. Decision: The two assertions concern staying within limits and discovering a breach. The finite-refutation result is the closer binding for the expressly conditional discovery clause. Regulation bears on the first assertion and does not entail discovery by an agent. (read by UR-L07 (Claude Opus))
+  - relation adopted from the second reader by the link's owner (Δίκης alone is a genitive; the locator identifies B94, where a potential transgression and its discovery are distinct from prevention. Regulation can prevent overshoot with appropriately bounded exchanges or oscillate if the bound fails. Neither dynamical witness is the Sun, and detecting an offense by agents of Justice is not proved by opposing a level’s departure. Fault-separated reporting would assume a reporting apparatus absent from the saying.)

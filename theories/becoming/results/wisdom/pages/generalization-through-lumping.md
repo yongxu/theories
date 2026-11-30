@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 10 | 6 | 2 | 5 | 4 | 5 | 0 | 1 | 0 | 1 of 10 |
+| 11 | 7 | 3 | 6 | 4 | 5 | 0 | 2 | 0 | 2 of 11 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -71,11 +71,20 @@ An independent line counts sayings that come from one another (translation, comm
 
 ## Where they diverge from it or read it contrary
 
+### Literary Chinese (`lzh`)
+
+#### chinese/poetry/zhou-odes
+
+- <span lang="lzh-Hant">殷鑒不遠，在夏后之世。</span>  
+  詩經, 大雅·蕩, final stanza, Western Zhou, c. 11th–8th century BCE; stored, verbatim; saying `s-chinese-shijing-dang-mirror`, independent line 355
+  - **divergence**: The ode's King Wen points Shang to the age of Xia as a nearby historical warning. — The ode puts in King Wen's mouth that the warning for Shang lies in Xia's recent fall. Its matter is an earlier house's ending read as a lesson for a later one. Searched for a law in which one formation's ending is evidence for another's course or a precedent near at hand; none states it. The nearest laws read a loss in time within one course (a-loss-read-before-its-point-of-no-return), read through another's couplings while it lives (reading-anothers-couplings-is-pooling), or eliminate readings refuted by a history (learning-by-refutation, what-a-finite-history-refutes); none carries a lesson from a past ending to a different bearer, which would need a likeness between the two that the saying supplies. Version 7 re-read r-ur3-10: The transfer theorem gives a condition for an observed outcome to carry to a further case, while the ode presents Xia as an instructive precedent without saying that Shang must repeat its outcome. (read by UR-L11 (Claude Opus))
+  - **checked** by a second reader
+
 ### Sanskrit (`san`)
 
 #### buddhist/epistemology/pramana
 
 - <span lang="san-Latn">anyat sāmānyalakṣaṇam</span>  
   Dharmakīrti, Nyāyabindu, I.16–17, quoted I.16, c. 7th century CE; cited; saying `s-buddhist-inference-generality`, independent line 320
-  - **divergence**: Nyāyabindu I.16–17, quoted I.16, in its sentence: the other, the generally characterised (sāmānyalakṣaṇa), is the object of inference. It meets law 2, which speaks to how data fix a value at an unobserved case: only through a lumping that puts the case with an observed one, so that what is fixed is the value shared across the lump. — The source defines the object of inference as the general characteristic, against perception's particular. The account proves that an extension from data to an unobserved case reaches it only through a lumping and fixes only the value common to the lump; that inference is such an extension, and that its object is therefore the general, is a reading the law does not give, so the definition is neither proved nor denied. The near fit is worth a second reading, with the law's premise of a lumping supplied from outside the learning. (read by UR-L09 (Claude Opus))
+  - **divergence**: The generally characterized, contrasted with the perceptual particular, is the object of inference. — The source defines the object of inference as the general characteristic, against perception's particular. The account proves that an extension from data to an unobserved case reaches it only through a lumping and fixes only the value common to the lump; that inference is such an extension, and that its object is therefore the general, is a reading the law does not give, so the definition is neither proved nor denied. The near fit is worth a second reading, with the law's premise of a lumping supplied from outside the learning. Version 7 re-read r-ur3-08: Agreement across a supplied grouping can determine a value at an unobserved input, but that theorem gives no definition of what inference in general takes as its object. (read by UR-L09 (Claude Opus))
   - not read by a second reader
