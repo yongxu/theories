@@ -33,7 +33,7 @@
 {"name": "Becoming.«异之对应»", "uses": ["Becoming.«对应之逐点»", "Becoming.«续之对应»"]}
 {"name": "Becoming.«所及之对应»", "uses": ["Becoming.«一一对应».to_eq_iff", "Becoming.«相续之对应»"]}
 {"name": "Becoming.«所及有传之对应»", "uses": ["Becoming.«一一对应».to_back", "Becoming.«传之对应»", "Becoming.«所及之对应»"]}
-{"name": "Becoming.«所闭之对应»", "uses": ["Becoming.«一一对应».back_to", "Becoming.«对应之回»", "Becoming.«对应之逐点»"]}
+{"name": "Becoming.«所闭之对应»", "uses": ["Becoming.«一一对应».back_to", "Becoming.«保之所闭»", "Becoming.«对应之回»", "Becoming.«对应之逐点»", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.«无环之对应»", "uses": ["Becoming.«一一对应».to_back", "Becoming.«及之对应»"]}
 {"name": "Becoming.«有前之对应»", "uses": ["Becoming.«一一对应».to_back", "Becoming.«续之对应»"]}
 {"name": "Becoming.«有后之对应»", "uses": ["Becoming.«一一对应».to_back", "Becoming.«续之对应»"]}

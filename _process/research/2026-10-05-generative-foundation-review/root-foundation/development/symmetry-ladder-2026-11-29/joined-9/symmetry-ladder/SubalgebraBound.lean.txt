@@ -1,0 +1,1174 @@
+import IteratedChannel
+import Mathlib.RepresentationTheory.AlgebraRepresentation.Basic
+import Mathlib.RingTheory.SimpleModule.Basic
+import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.Algebra.Module.Projective
+import Mathlib.LinearAlgebra.Matrix.DotProduct
+
+/-!
+# Row OE: Burnside, the dimension bound, and how many steps the zero-gap chain needs
+
+Row SY's register (`REGISTER-SIX.md`, sixth part of the symmetry ladder) left two entries open about
+`SchwarzGap`'s chain `iterZeroGap Φ k` of a channel `Φ` on `Matrix n n ℂ` (step `k` holds the `A`
+with zero gap at `A, Φ.adjoint A, …, Φ.adjoint^[k-1] A`; it is a chain of unital subalgebras,
+`IteratedChannel.iterZeroGap_eq_toSubmodule_iInf`, constant after its first equal step,
+`iterZeroGap_eq_of_succ_eq`): **C1**, the step bound `N² - N + 1`, and **C2**, whether it is
+attained at `N = 2`. Here `n` is the index type and `N = Fintype.card n`. Both entries are answered
+here, and the bound is pushed one step further. Every statement below is proved, with no premise
+beyond those written.
+
+1. **Burnside's theorem** (`eq_top_of_no_invariant`): for `V` finite-dimensional and nonzero over
+   `ℂ`, a subalgebra of `Module.End ℂ V` keeping no subspace other than `⊥` and `⊤` is `⊤`.
+   Representation form (`exists_smul_eq_of_isSimpleModule`): for a `ℂ`-algebra `A` and a simple
+   `A`-module `V`, finite-dimensional over `ℂ`, with `[IsScalarTower ℂ A V]`, every `ℂ`-linear map
+   of `V` is the action of some `a : A`. Proof: Schur over `ℂ` (Mathlib's
+   `IsSimpleModule.algebraMap_end_bijective_of_isAlgClosed`) and Jacobson density (Mathlib's
+   `jacobson_density`) on a basis. Matrix form: `exists_invariant_of_ne_top_matrix`. The pinned
+   Mathlib was searched for Burnside's theorem and the dimension bound; its "Burnside" hits are
+   Burnside's lemma on counting orbits (`GroupTheory/GroupAction/Quotient.lean`) and Burnside's
+   normal `p`-complement theorem (`GroupTheory/Transfer.lean`), neither of them this theorem.
+2. **The dimension bound.** The stabilizer of a subspace `W` of dimension `d` in a space of
+   dimension `N` has dimension `N² - d (N - d)` (`finrank_ker_offBlock_add`, as
+   `dim + d (N - d) = N²`), so a proper subalgebra of `Module.End ℂ V` or of `Matrix n n ℂ` has
+   dimension at most `N² - N + 1` (`finrank_le_of_ne_top`, `finrank_le_of_ne_top_matrix`;
+   `d (N - d) ≥ N - 1` for `0 < d < N`). Neither bound needs `V ≠ 0` or `n` nonempty: there every
+   subalgebra is `⊤`.
+3. **C1, the register's end form** (`iterZeroGap_stable_from_sq_sub_card_add_one`): for every
+   channel, `iterZeroGap Φ m = iterZeroGap Φ (N² - N + 1)` for `m ≥ N² - N + 1`.
+4. **Pushed one step: the chain is constant from step `N² - N`** (`iterZeroGap_stable_from_sq_sub_card`,
+   no premise), so C1's bound is never needed (`iterZeroGap_sq_sub_card_add_one_eq`). This is at
+   least as sharp as `IteratedChannel.iterZeroGap_stable_from_sq_sub_one` (`N² - 1`) for every `N`.
+   The steps:
+   * the dichotomy `kills_or_top`: if `X * Q` has zero gap for every `X`, then `Q * K i = 0` for
+     every Kraus operator or every matrix has zero gap;
+   * a line: if the zero-gap subalgebra is proper, keeps a line `W` and has dimension `N² - N + 1`,
+     then for some `w ≠ 0` in `W` the channel is `Φ.apply ρ = (tr ρ / ⟨w, w⟩) • w wᴴ` and its dual
+     map is `Φ.adjoint X = (⟨w, X w⟩ / ⟨w, w⟩) • 1` (`replacement_of_line`, through
+     `replacement_of_kills`), the replacement channel onto `w`; so
+     `iterZeroGap Φ 2 = iterZeroGap Φ 1` (`iterZeroGap_two_eq_one_of_line`);
+   * a hyperplane (`eq_top_of_hyperplane`): for `N ≥ 3` no proper zero-gap subalgebra contains the
+     stabilizer of a hyperplane (the traces of the images of the rank-one idempotents into it are
+     one natural number `r`, and `N = r (N - 1)` has no solution);
+   * so a first step at dimension `N² - N + 1` is followed by an equal one
+     (`iterZeroGap_two_eq_one_of_finrank`, `N ≥ 2`), and otherwise the chain starts its descent
+     from at most `N² - N`.
+5. **C2, answered** (`not_iterZeroGap_bound_attained_fin_two`, the negation of the register's end
+   form, about `KrausChannel (Fin 4) (Fin 2) (Fin 2)`): no such channel needs step 3. For any Kraus
+   index and `card n = 2`, `iterZeroGap Φ 3 = iterZeroGap Φ 2`
+   (`iterZeroGap_three_eq_two_of_card_two`). The bound 2 is attained: dephasing in the basis of the
+   reflection `[[3/5, 4/5], [4/5, -3/5]]` has `iterZeroGap Φ 2 ≠ iterZeroGap Φ 1`
+   (`rotDephase_iterZeroGap_two_ne_one`; both together in `fin_two_step_bound_sharp`: constant
+   from step 2 for a Kraus index in any universe; not constant from step 1 for
+   `KrausChannel (Fin 2) (Fin 2) (Fin 2)`). This agrees with the numeric scout in
+   `review/SCOUT-OE.md`, evidence, not proof.
+6. **How sharp `N² - N` is.** For `N ≤ 2` it is the least step from which every chain is constant:
+   at `N = 0, 1` it is `0`, and at `N = 2` it is `2` and attained (item 5). At `N = 3` that least
+   step lies between `3` and `6` (`fin_three_step_bound_between`): measuring in one orthonormal
+   basis of `ℂ³` and preparing in another (`rotThree`) has `iterZeroGap Φ 3 ≠ iterZeroGap Φ 2`
+   (`rotThree_iterZeroGap_three_ne_two`).
+
+Not settled here: whether steps 4, 5 or 6 are ever needed at `N = 3`, and, for `N ≥ 3`, whether
+step `N² - N` is ever needed and how long the longest chain is.
+-/
+
+namespace SymmetryLadderI.Bound
+
+open Module
+
+/-! ## 1. Burnside -/
+
+section Burnside
+
+variable {A V : Type*} [Ring A] [Algebra ℂ A] [AddCommGroup V] [Module ℂ V] [Module A V]
+  [IsScalarTower ℂ A V] [IsSimpleModule A V] [FiniteDimensional ℂ V]
+
+/-- **Burnside, representation form.** For a `ℂ`-algebra `A` acting on a simple module `V`,
+finite-dimensional over `ℂ` with compatible scalars, every `ℂ`-linear map `T` of `V` is the action
+of some `a : A`: `T v = a • v` for every `v`. -/
+theorem exists_smul_eq_of_isSimpleModule (T : Module.End ℂ V) : ∃ a : A, ∀ v, T v = a • v := by
+  classical
+  have hS := (IsSimpleModule.algebraMap_end_bijective_of_isAlgClosed (A := A) (V := V) ℂ).2
+  let f : Module.End (Module.End A V) V :=
+    { toFun := T
+      map_add' := T.map_add
+      map_smul' := fun g v => by
+        obtain ⟨c, rfl⟩ := hS g
+        show T ((algebraMap ℂ (Module.End A V) c) v) = (algebraMap ℂ (Module.End A V) c) (T v)
+        rw [Module.algebraMap_end_apply, Module.algebraMap_end_apply, T.map_smul] }
+  let b := Module.finBasis ℂ V
+  obtain ⟨r, hr⟩ := jacobson_density f (Finset.univ.image b)
+  let L : V →ₗ[ℂ] V :=
+    { toFun := fun v => r • v
+      map_add' := smul_add r
+      map_smul' := fun c v => smul_comm r c v }
+  have hTL : T = L := b.ext fun i => hr (b i) (Finset.mem_image_of_mem b (Finset.mem_univ i))
+  exact ⟨r, fun v => LinearMap.congr_fun hTL v⟩
+
+end Burnside
+
+section Subalgebra
+
+variable {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+
+/-- **Burnside's theorem.** For `V` finite-dimensional and nonzero over `ℂ`, a subalgebra `S` of
+`Module.End ℂ V` such that every subspace kept by all of `S` is `⊥` or `⊤` is all of
+`Module.End ℂ V`. -/
+theorem eq_top_of_no_invariant [Nontrivial V] (S : Subalgebra ℂ (Module.End ℂ V))
+    (h : ∀ W : Submodule ℂ V, (∀ T ∈ S, ∀ w ∈ W, T w ∈ W) → W = ⊥ ∨ W = ⊤) : S = ⊤ := by
+  haveI : IsSimpleOrder (Submodule S V) :=
+    { exists_pair_ne := ⟨⊥, ⊤, bot_ne_top⟩
+      eq_bot_or_eq_top := fun N => by
+        rcases h (N.restrictScalars ℂ) (fun T hT w hw => N.smul_mem (⟨T, hT⟩ : S) hw) with
+          h0 | h1
+        · left
+          rwa [Submodule.restrictScalars_eq_bot_iff] at h0
+        · right
+          rwa [Submodule.restrictScalars_eq_top_iff] at h1 }
+  haveI : IsSimpleModule S V := ⟨⟩
+  rw [eq_top_iff]
+  intro T _
+  obtain ⟨a, ha⟩ := exists_smul_eq_of_isSimpleModule (A := S) T
+  have hT : T = (a : Module.End ℂ V) := LinearMap.ext fun v => ha v
+  rw [hT]
+  exact a.2
+
+/-- A proper subalgebra keeps a subspace other than `⊥` and `⊤`. -/
+theorem exists_invariant_of_ne_top [Nontrivial V] {S : Subalgebra ℂ (Module.End ℂ V)}
+    (hS : S ≠ ⊤) : ∃ W : Submodule ℂ V, W ≠ ⊥ ∧ W ≠ ⊤ ∧ ∀ T ∈ S, ∀ w ∈ W, T w ∈ W := by
+  by_contra hne
+  refine hS (eq_top_of_no_invariant S fun W hW => ?_)
+  by_contra h
+  exact hne ⟨W, fun h0 => h (Or.inl h0), fun h1 => h (Or.inr h1), hW⟩
+
+/-! ## 2. The dimension bound -/
+
+/-- `T ↦ (w ↦ T w mod W)`, from `End V` to `Hom(W, V ⧸ W)`; its kernel is the stabilizer of
+`W` (`mem_ker_offBlock`). -/
+noncomputable def offBlock (W : Submodule ℂ V) : Module.End ℂ V →ₗ[ℂ] (W →ₗ[ℂ] V ⧸ W) where
+  toFun T := W.mkQ ∘ₗ T ∘ₗ W.subtype
+  map_add' T T' := LinearMap.ext fun w => by simp
+  map_smul' c T := LinearMap.ext fun w => by simp
+
+omit [FiniteDimensional ℂ V] in
+theorem mem_ker_offBlock {W : Submodule ℂ V} {T : Module.End ℂ V} :
+    T ∈ LinearMap.ker (offBlock W) ↔ ∀ w ∈ W, T w ∈ W := by
+  rw [LinearMap.mem_ker]
+  constructor
+  · intro h w hw
+    have h1 : W.mkQ (T w) = 0 := LinearMap.congr_fun h ⟨w, hw⟩
+    rwa [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at h1
+  · intro h
+    refine LinearMap.ext fun w => ?_
+    show W.mkQ (T w) = 0
+    rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
+    exact h w w.2
+
+theorem offBlock_surjective (W : Submodule ℂ V) : Function.Surjective (offBlock W) := by
+  intro g
+  obtain ⟨p, hp⟩ := W.subtype.exists_leftInverse_of_injective W.ker_subtype
+  obtain ⟨s, hs⟩ := W.mkQ.exists_rightInverse_of_surjective W.range_mkQ
+  refine ⟨s ∘ₗ g ∘ₗ p, LinearMap.ext fun w => ?_⟩
+  have h1 : p (w : V) = w := LinearMap.congr_fun hp w
+  have h2 : W.mkQ (s (g w)) = g w := LinearMap.congr_fun hs (g w)
+  show W.mkQ (s (g (p (w : V)))) = g w
+  rw [h1, h2]
+
+/-- **The stabilizer's dimension.** `dim Stab(W) + d (N - d) = N²`, with `d = dim W`, `N = dim V`. -/
+theorem finrank_ker_offBlock_add (W : Submodule ℂ V) :
+    finrank ℂ (LinearMap.ker (offBlock W)) + finrank ℂ W * (finrank ℂ V - finrank ℂ W) =
+      finrank ℂ V * finrank ℂ V := by
+  have hrn := LinearMap.finrank_range_add_finrank_ker (offBlock W)
+  have hE : finrank ℂ (Module.End ℂ V) = finrank ℂ V * finrank ℂ V :=
+    Module.finrank_linearMap (R := ℂ) (S := ℂ) (M := V) (N := V)
+  have hH : finrank ℂ (W →ₗ[ℂ] V ⧸ W) = finrank ℂ W * finrank ℂ (V ⧸ W) :=
+    Module.finrank_linearMap (R := ℂ) (S := ℂ) (M := W) (N := V ⧸ W)
+  rw [LinearMap.range_eq_top.mpr (offBlock_surjective W), finrank_top, hH, hE] at hrn
+  have hq := Submodule.finrank_quotient_add_finrank W
+  have : finrank ℂ (V ⧸ W) = finrank ℂ V - finrank ℂ W := by omega
+  rw [this] at hrn
+  omega
+
+theorem finrank_add_le_of_invariant {S : Subalgebra ℂ (Module.End ℂ V)} {W : Submodule ℂ V}
+    (hW : ∀ T ∈ S, ∀ w ∈ W, T w ∈ W) :
+    finrank ℂ S + finrank ℂ W * (finrank ℂ V - finrank ℂ W) ≤ finrank ℂ V * finrank ℂ V := by
+  have hle : Subalgebra.toSubmodule S ≤ LinearMap.ker (offBlock W) :=
+    fun T hT => mem_ker_offBlock.mpr (hW T hT)
+  have h1 := Submodule.finrank_mono hle
+  rw [Subalgebra.finrank_toSubmodule] at h1
+  have h2 := finrank_ker_offBlock_add W
+  omega
+
+/-- **The dimension bound.** A proper subalgebra of `Module.End ℂ V` (`V` finite-dimensional) has
+dimension at most `N² - N + 1`, `N = dim V`. -/
+theorem finrank_le_of_ne_top {S : Subalgebra ℂ (Module.End ℂ V)} (hS : S ≠ ⊤) :
+    finrank ℂ S ≤ finrank ℂ V ^ 2 - finrank ℂ V + 1 := by
+  rcases subsingleton_or_nontrivial V with hV | hV
+  · exfalso
+    haveI : Subsingleton (Module.End ℂ V) :=
+      ⟨fun f g => LinearMap.ext fun v => Subsingleton.elim _ _⟩
+    exact hS (Subsingleton.elim _ _)
+  obtain ⟨W, hb, ht, hW⟩ := exists_invariant_of_ne_top hS
+  have key := finrank_add_le_of_invariant hW
+  have hd : 0 < finrank ℂ W := Nat.pos_of_ne_zero fun h => hb (Submodule.finrank_eq_zero.mp h)
+  have hd' : finrank ℂ W < finrank ℂ V := Submodule.finrank_lt ht
+  have hm : finrank ℂ V - 1 ≤ finrank ℂ W * (finrank ℂ V - finrank ℂ W) := by
+    obtain ⟨a, ha⟩ : ∃ a, finrank ℂ W = a + 1 := ⟨finrank ℂ W - 1, by omega⟩
+    obtain ⟨b, hb⟩ : ∃ b, finrank ℂ V - finrank ℂ W = b + 1 :=
+      ⟨finrank ℂ V - finrank ℂ W - 1, by omega⟩
+    have hv : finrank ℂ V - 1 = a + b + 1 := by omega
+    rw [hv, hb, ha]
+    nlinarith [Nat.zero_le (a * b)]
+  rw [sq]
+  omega
+
+/-- **The dimension bound, matrix form.** A proper subalgebra of `Matrix n n ℂ` has dimension at
+most `N² - N + 1`, `N = card n`. -/
+theorem finrank_le_of_ne_top_matrix {n : Type*} [Fintype n] [DecidableEq n]
+    {S : Subalgebra ℂ (Matrix n n ℂ)} (hS : S ≠ ⊤) :
+    finrank ℂ S ≤ Fintype.card n ^ 2 - Fintype.card n + 1 := by
+  let e : Matrix n n ℂ ≃ₐ[ℂ] Module.End ℂ (n → ℂ) := Matrix.toLinAlgEquiv'
+  have hS' : S.map e.toAlgHom ≠ ⊤ := by
+    intro h
+    apply hS
+    rw [eq_top_iff]
+    intro X _
+    have hX : e X ∈ S.map e.toAlgHom := by rw [h]; exact Algebra.mem_top
+    obtain ⟨Y, hY, hYX⟩ := Subalgebra.mem_map.mp hX
+    have hXY : Y = X := e.injective hYX
+    rw [← hXY]
+    exact hY
+  have h := finrank_le_of_ne_top hS'
+  rw [Module.finrank_fintype_fun_eq_card] at h
+  have he : finrank ℂ (S.map e.toAlgHom) = finrank ℂ S :=
+    (LinearEquiv.finrank_eq
+      (Subalgebra.equivMapOfInjective S e.toAlgHom e.injective).toLinearEquiv).symm
+  rw [he] at h
+  exact h
+
+end Subalgebra
+
+/-! ## 3. C1: the step bound `N² - N + 1` -/
+
+section Chain
+
+open SymmetryLadderI SymmetryLadderI.Iterated QuantumOperatorLayer
+
+attribute [local instance] SymmetryLadderI.instFDMatrix
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- **C1, the register's end form.** For every channel, the chain `iterZeroGap Φ k` is constant
+from step `N² - N + 1` (`N = card n`). Step 0 is all matrices; each step is a unital subalgebra
+(`iterZeroGap_eq_toSubmodule_iInf`); the first strict step lands in a proper one, of dimension at
+most `N² - N + 1` (`finrank_le_of_ne_top_matrix`); every later strict step drops at least 1 and
+keeps `1`; and one equal step makes the chain constant (`iterZeroGap_eq_of_succ_eq`). Sharpened by
+one step in `iterZeroGap_stable_from_sq_sub_card`. -/
+theorem iterZeroGap_stable_from_sq_sub_card_add_one (Φ : KrausChannel ι n n) :
+    ∀ m, Fintype.card n ^ 2 - Fintype.card n + 1 ≤ m →
+      iterZeroGap Φ m = iterZeroGap Φ (Fintype.card n ^ 2 - Fintype.card n + 1) := by
+  suffices h : ∃ k, k ≤ Fintype.card n ^ 2 - Fintype.card n + 1 ∧
+      iterZeroGap Φ (k + 1) = iterZeroGap Φ k by
+    obtain ⟨k, hk, heq⟩ := h
+    have hall := iterZeroGap_eq_of_succ_eq Φ heq
+    intro m hm
+    rw [hall m (le_trans hk hm), hall _ hk]
+  by_cases h1 : iterZeroGap Φ 1 = iterZeroGap Φ 0
+  · exact ⟨0, Nat.zero_le _, h1⟩
+  rcases isEmpty_or_nonempty n with hn | hn
+  · exfalso
+    apply h1
+    ext A
+    have hA : A = 0 := by
+      ext i j
+      exact (IsEmpty.false i).elim
+    rw [hA]
+    exact ⟨fun _ => zero_mem _, fun _ => zero_mem _⟩
+  have hpos : ∀ k, 1 ≤ Module.finrank ℂ (iterZeroGap Φ k) := fun k => by
+    rw [Nat.one_le_iff_ne_zero, Ne, Submodule.finrank_eq_zero]
+    intro h
+    have h1 := one_mem_iterZeroGap Φ k
+    rw [h, Submodule.mem_bot] at h1
+    exact one_ne_zero h1
+  have hb : Module.finrank ℂ (iterZeroGap Φ 1) ≤ Fintype.card n ^ 2 - Fintype.card n + 1 := by
+    have hne : iterZeroGap Φ 1 ≠ ⊤ := h1
+    rw [iterZeroGap_eq_toSubmodule_iInf] at hne ⊢
+    rw [Subalgebra.finrank_toSubmodule]
+    refine finrank_le_of_ne_top_matrix fun htop => hne ?_
+    rw [htop]
+    rfl
+  obtain ⟨k, hk, hkeq⟩ := Becoming.Kernel.Enriched.antitone_chain_stabilizes
+    (fun k => Module.finrank ℂ (iterZeroGap Φ (k + 1)) - 1)
+    (fun k => Nat.sub_le_sub_right
+      (Submodule.finrank_mono (iterZeroGap_antitone Φ (Nat.le_succ (k + 1)))) 1)
+  have hfin : Module.finrank ℂ (iterZeroGap Φ (k + 1 + 1)) =
+      Module.finrank ℂ (iterZeroGap Φ (k + 1)) := by
+    have a := hpos (k + 1 + 1)
+    have b := hpos (k + 1)
+    have c : Module.finrank ℂ (iterZeroGap Φ (k + 1 + 1)) - 1 =
+        Module.finrank ℂ (iterZeroGap Φ (k + 1)) - 1 := hkeq
+    omega
+  have heq : iterZeroGap Φ (k + 1 + 1) = iterZeroGap Φ (k + 1) :=
+    Submodule.eq_of_le_of_finrank_eq (iterZeroGap_antitone Φ (Nat.le_succ (k + 1))) hfin
+  refine ⟨k + 1, ?_, heq⟩
+  have hk' : k ≤ Module.finrank ℂ (iterZeroGap Φ 1) - 1 := hk
+  have := hpos 1
+  omega
+
+end Chain
+
+/-! ## 4. Where every matrix killing a vector has zero gap: the dichotomy and the line case -/
+
+section Line
+
+open SymmetryLadderI SymmetryLadderI.Iterated QuantumOperatorLayer Matrix
+open scoped ComplexOrder
+
+attribute [local instance] SymmetryLadderI.instFDMatrix
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- A matrix sending every vector to zero is zero. -/
+theorem eq_zero_of_mulVec_eq_zero {M : Matrix n n ℂ} (h : ∀ v, M *ᵥ v = 0) : M = 0 := by
+  have h0 : Matrix.toLin' M = 0 := LinearMap.ext fun v => by rw [Matrix.toLin'_apply]; exact h v
+  exact Matrix.toLin'.injective (by rw [h0, map_zero])
+
+omit [DecidableEq n] in
+/-- Every vector is reached from a nonzero `y` by some matrix (a rank-one one). -/
+theorem exists_mulVec_eq {y : n → ℂ} (hy : y ≠ 0) (z : n → ℂ) :
+    ∃ X : Matrix n n ℂ, X *ᵥ y = z := by
+  have hd : star y ⬝ᵥ y ≠ 0 := by rwa [Ne, dotProduct_star_self_eq_zero]
+  refine ⟨(star y ⬝ᵥ y)⁻¹ • vecMulVec z (star y), ?_⟩
+  rw [smul_mulVec, vecMulVec_mulVec, op_smul_eq_smul, smul_smul, inv_mul_cancel₀ hd, one_smul]
+
+/-- **The dichotomy.** Let `X * Q` have zero gap for every `X`. Then either `Q * K i = 0` for
+every Kraus operator, or every matrix has zero gap. -/
+theorem kills_or_top (Φ : KrausChannel ι n n) {Q : Matrix n n ℂ}
+    (hXQ : ∀ X : Matrix n n ℂ, X * Q ∈ zeroGap Φ) :
+    (∀ i, Q * Φ.kraus i = 0) ∨ ∀ X : Matrix n n ℂ, X ∈ zeroGap Φ := by
+  have hQ : gap Φ Q = 0 := by
+    have h := hXQ 1
+    rw [Matrix.one_mul] at h
+    exact h
+  have hmulQ : ∀ Y, Φ.adjoint (Y * Q) = Φ.adjoint Y * Φ.adjoint Q :=
+    fun Y => adjoint_mul_of_gap_zero Φ hQ Y
+  have hYQ : ∀ Y i, Y * Q * Φ.kraus i = Φ.kraus i * (Φ.adjoint Y * Φ.adjoint Q) := fun Y i => by
+    rw [← hmulQ]
+    exact (gap_eq_zero_iff Φ _).mp ((mem_zeroGap Φ _).mp (hXQ Y)) i
+  have hQK : ∀ i, Q * Φ.kraus i = Φ.kraus i * Φ.adjoint Q := fun i => by
+    have h := hYQ 1 i
+    rwa [Matrix.one_mul, Φ.adjoint_one, Matrix.one_mul] at h
+  by_cases hall : ∀ i, Φ.kraus i * Φ.adjoint Q = 0
+  · left
+    intro i
+    rw [hQK i, hall i]
+  right
+  obtain ⟨j, hj⟩ := not_forall.mp hall
+  obtain ⟨u, hu⟩ : ∃ u, (Φ.kraus j * Φ.adjoint Q) *ᵥ u ≠ 0 := by
+    by_contra hcon
+    exact hj (eq_zero_of_mulVec_eq_zero fun v => Classical.byContradiction fun h => hcon ⟨v, h⟩)
+  have hKj : ∀ X, Φ.kraus j *ᵥ ((Φ.adjoint X * Φ.adjoint Q) *ᵥ u) =
+      X *ᵥ ((Φ.kraus j * Φ.adjoint Q) *ᵥ u) := fun X => by
+    have h' : X * (Φ.kraus j * Φ.adjoint Q) = Φ.kraus j * (Φ.adjoint X * Φ.adjoint Q) := by
+      rw [← hQK j, ← Matrix.mul_assoc]
+      exact hYQ X j
+    rw [mulVec_mulVec, ← h', ← mulVec_mulVec]
+  have hsurj : Function.Surjective (Matrix.mulVecLin (Φ.kraus j)) := fun z => by
+    obtain ⟨X, hX⟩ := exists_mulVec_eq hu z
+    exact ⟨(Φ.adjoint X * Φ.adjoint Q) *ᵥ u, by rw [Matrix.mulVecLin_apply, hKj, hX]⟩
+  have hinj : Function.Injective (Matrix.mulVecLin (Φ.kraus j)) :=
+    LinearMap.injective_iff_surjective.mpr hsurj
+  have hspan : ∀ z, ∃ X, (Φ.adjoint X * Φ.adjoint Q) *ᵥ u = z := fun z => by
+    obtain ⟨X, hX⟩ := exists_mulVec_eq hu (Φ.kraus j *ᵥ z)
+    refine ⟨X, hinj ?_⟩
+    rw [Matrix.mulVecLin_apply, Matrix.mulVecLin_apply, hKj, hX]
+  intro X
+  rw [mem_zeroGap, gap_eq_zero_iff]
+  intro i
+  rw [← sub_eq_zero]
+  apply eq_zero_of_mulVec_eq_zero
+  intro z
+  obtain ⟨X', rfl⟩ := hspan z
+  have e1 : Φ.adjoint X * (Φ.adjoint X' * Φ.adjoint Q) = Φ.adjoint (X * X') * Φ.adjoint Q := by
+    rw [← hmulQ X', ← hmulQ (X * X'),
+      ← adjoint_mul_of_gap_zero Φ ((mem_zeroGap Φ _).mp (hXQ X')) X, Matrix.mul_assoc]
+  have a1 : X * Φ.kraus i * (Φ.adjoint X' * Φ.adjoint Q) = X * X' * Q * Φ.kraus i := by
+    rw [Matrix.mul_assoc, ← hYQ X' i]
+    simp only [Matrix.mul_assoc]
+  have a2 : Φ.kraus i * Φ.adjoint X * (Φ.adjoint X' * Φ.adjoint Q) =
+      X * X' * Q * Φ.kraus i := by
+    rw [Matrix.mul_assoc, e1, ← hYQ (X * X') i]
+  rw [mulVec_mulVec, Matrix.sub_mul, a1, a2, sub_self, zero_mulVec]
+
+/-- **Kraus operators with values in a line give a scalar dual map.** If `g ⬝ᵥ w = 1` and
+`(1 - vecMulVec w g) * K i = 0` for every Kraus operator, then
+`Φ.adjoint X = (⟨w, X w⟩ / ⟨w, w⟩) • 1` for every `X`. -/
+theorem adjoint_eq_smul_one (Φ : KrausChannel ι n n) {w g : n → ℂ} (hgw : g ⬝ᵥ w = 1)
+    (hK : ∀ i, (1 - vecMulVec w g) * Φ.kraus i = 0) (X : Matrix n n ℂ) :
+    Φ.adjoint X = ((star w ⬝ᵥ (X *ᵥ w)) / (star w ⬝ᵥ w)) • 1 := by
+  obtain ⟨b, hb⟩ : ∃ b : ι → n → ℂ, ∀ i, Φ.kraus i = vecMulVec w (b i) := by
+    refine ⟨fun i => g ᵥ* Φ.kraus i, fun i => ?_⟩
+    have h := hK i
+    rw [Matrix.sub_mul, Matrix.one_mul, sub_eq_zero, vecMulVec_mul] at h
+    exact h
+  have hE : ∀ Y : Matrix n n ℂ, Φ.adjoint Y =
+      (star w ⬝ᵥ (Y *ᵥ w)) • ∑ i, vecMulVec (star (b i)) (b i) := fun Y => by
+    rw [Finset.smul_sum]
+    show ∑ i, (Φ.kraus i)ᴴ * Y * Φ.kraus i = _
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [hb i, conjTranspose_vecMulVec, vecMulVec_mul, vecMulVec_mul_vecMulVec, vecMulVec_smul,
+      dotProduct_mulVec]
+  have hw : w ≠ 0 := by
+    rintro rfl
+    rw [dotProduct_zero] at hgw
+    exact zero_ne_one hgw
+  have hd : star w ⬝ᵥ w ≠ 0 := by rwa [Ne, dotProduct_star_self_eq_zero]
+  have hM : (star w ⬝ᵥ w) • ∑ i, vecMulVec (star (b i)) (b i) = 1 := by
+    have h := hE 1
+    rw [Φ.adjoint_one, one_mulVec] at h
+    exact h.symm
+  rw [hE X, ← hM, smul_smul, div_mul_cancel₀ _ hd]
+
+/-- **A scalar dual map stops the chain at step 1.** -/
+theorem iterZeroGap_two_eq_one_of_scalar (Φ : KrausChannel ι n n) (c : Matrix n n ℂ → ℂ)
+    (hc : ∀ X, Φ.adjoint X = c X • 1) : iterZeroGap Φ 2 = iterZeroGap Φ 1 := by
+  ext A
+  rw [mem_iterZeroGap_succ Φ 1 A, mem_iterZeroGap_succ Φ 0 A]
+  constructor
+  · rintro ⟨h, _⟩
+    exact ⟨h, Submodule.mem_top⟩
+  · rintro ⟨h, _⟩
+    refine ⟨h, ?_⟩
+    rw [mem_iterZeroGap_succ Φ 0, hc A]
+    exact ⟨gap_smul _ (gap_one Φ), Submodule.mem_top⟩
+
+/-- **Kraus operators with values in a line give the replacement channel.** If `g ⬝ᵥ w = 1` and
+`(1 - vecMulVec w g) * K i = 0` for every Kraus operator, then
+`Φ.apply ρ = (tr ρ / ⟨w, w⟩) • w wᴴ` for every `ρ`. -/
+theorem apply_eq_smul_of_kraus (Φ : KrausChannel ι n n) {w g : n → ℂ} (hgw : g ⬝ᵥ w = 1)
+    (hK : ∀ i, (1 - vecMulVec w g) * Φ.kraus i = 0) (ρ : Matrix n n ℂ) :
+    Φ.apply ρ = (ρ.trace / (star w ⬝ᵥ w)) • vecMulVec w (star w) := by
+  obtain ⟨b, hb⟩ : ∃ b : ι → n → ℂ, ∀ i, Φ.kraus i = vecMulVec w (b i) := by
+    refine ⟨fun i => g ᵥ* Φ.kraus i, fun i => ?_⟩
+    have h := hK i
+    rw [Matrix.sub_mul, Matrix.one_mul, sub_eq_zero, vecMulVec_mul] at h
+    exact h
+  have hw : w ≠ 0 := by
+    rintro rfl
+    rw [dotProduct_zero] at hgw
+    exact zero_ne_one hgw
+  have hd : star w ⬝ᵥ w ≠ 0 := by rwa [Ne, dotProduct_star_self_eq_zero]
+  have hM : ∑ i, vecMulVec (star (b i)) (b i) = (star w ⬝ᵥ w)⁻¹ • 1 := by
+    have h := Φ.tp
+    rw [Finset.sum_congr rfl fun i _ => by
+      rw [hb i, conjTranspose_vecMulVec, vecMulVec_mul_vecMulVec, vecMulVec_smul],
+      ← Finset.smul_sum] at h
+    rw [← h, smul_smul, inv_mul_cancel₀ hd, one_smul]
+  have hterm : ∀ i, Φ.kraus i * ρ * (Φ.kraus i)ᴴ =
+      (ρ * vecMulVec (star (b i)) (b i)).trace • vecMulVec w (star w) := fun i => by
+    have hs : (b i ᵥ* ρ) ⬝ᵥ star (b i) = (ρ * vecMulVec (star (b i)) (b i)).trace := by
+      rw [mul_vecMulVec, trace_vecMulVec, ← dotProduct_mulVec, dotProduct_comm]
+    rw [hb i, conjTranspose_vecMulVec, vecMulVec_mul, vecMulVec_mul_vecMulVec, vecMulVec_smul, hs]
+  show ∑ i, Φ.kraus i * ρ * (Φ.kraus i)ᴴ = _
+  rw [Finset.sum_congr rfl fun i _ => hterm i, ← Finset.sum_smul, ← Matrix.trace_sum,
+    ← Matrix.mul_sum, hM, Matrix.mul_smul, Matrix.mul_one, Matrix.trace_smul, smul_eq_mul,
+    div_eq_inv_mul]
+
+omit [DecidableEq n] in
+/-- The vector `star w / ⟨w, w⟩` of a nonzero `w` pairs with `w` to `1`. -/
+theorem dual_dotProduct_self {w : n → ℂ} (hw : w ≠ 0) :
+    ((star w ⬝ᵥ w)⁻¹ • star w) ⬝ᵥ w = 1 := by
+  rw [smul_dotProduct, smul_eq_mul, inv_mul_cancel₀ (by rwa [Ne, dotProduct_star_self_eq_zero])]
+
+/-- **Where every matrix killing a nonzero `w` has zero gap and the zero-gap set is proper, every
+Kraus operator has range in the line through `w`**: `(1 - w gᵀ) * K i = 0` with
+`g = star w / ⟨w, w⟩` (by `kills_or_top` at `Q = 1 - w gᵀ`, which kills `w`). -/
+theorem kraus_mem_line_of_kills (Φ : KrausChannel ι n n) {w : n → ℂ} (hw : w ≠ 0)
+    (hne : zeroGap Φ ≠ ⊤) (hker : ∀ A : Matrix n n ℂ, A *ᵥ w = 0 → A ∈ zeroGap Φ) :
+    ∀ i, (1 - vecMulVec w ((star w ⬝ᵥ w)⁻¹ • star w)) * Φ.kraus i = 0 := by
+  have hQw : (1 - vecMulVec w ((star w ⬝ᵥ w)⁻¹ • star w)) *ᵥ w = 0 := by
+    rw [sub_mulVec, one_mulVec, vecMulVec_mulVec, dual_dotProduct_self hw, op_smul_eq_smul,
+      one_smul, sub_self]
+  rcases kills_or_top Φ (Q := 1 - vecMulVec w ((star w ⬝ᵥ w)⁻¹ • star w))
+      (fun X => hker _ (by rw [← mulVec_mulVec, hQw, mulVec_zero])) with hK | htop
+  · exact hK
+  · exact absurd (eq_top_iff.mpr fun X _ => htop X) hne
+
+/-- **The replacement channel.** Where every matrix killing a nonzero `w` has zero gap and the
+zero-gap set is proper, `Φ.apply ρ = (tr ρ / ⟨w, w⟩) • w wᴴ` for every `ρ` and
+`Φ.adjoint X = (⟨w, X w⟩ / ⟨w, w⟩) • 1` for every `X`. -/
+theorem replacement_of_kills (Φ : KrausChannel ι n n) {w : n → ℂ} (hw : w ≠ 0)
+    (hne : zeroGap Φ ≠ ⊤) (hker : ∀ A : Matrix n n ℂ, A *ᵥ w = 0 → A ∈ zeroGap Φ) :
+    (∀ ρ : Matrix n n ℂ, Φ.apply ρ = (ρ.trace / (star w ⬝ᵥ w)) • vecMulVec w (star w)) ∧
+      ∀ X : Matrix n n ℂ, Φ.adjoint X = ((star w ⬝ᵥ (X *ᵥ w)) / (star w ⬝ᵥ w)) • 1 :=
+  ⟨apply_eq_smul_of_kraus Φ (dual_dotProduct_self hw) (kraus_mem_line_of_kills Φ hw hne hker),
+    adjoint_eq_smul_one Φ (dual_dotProduct_self hw) (kraus_mem_line_of_kills Φ hw hne hker)⟩
+
+/-- **Where every matrix killing a nonzero `w` has zero gap and the zero-gap set is proper, the
+chain stops at step 1** (the dual map is scalar, `replacement_of_kills`). -/
+theorem iterZeroGap_two_eq_one_of_kills (Φ : KrausChannel ι n n) {w : n → ℂ} (hw : w ≠ 0)
+    (hne : zeroGap Φ ≠ ⊤) (hker : ∀ A : Matrix n n ℂ, A *ᵥ w = 0 → A ∈ zeroGap Φ) :
+    iterZeroGap Φ 2 = iterZeroGap Φ 1 :=
+  iterZeroGap_two_eq_one_of_scalar Φ _ (replacement_of_kills Φ hw hne hker).2
+
+/-- `iterZeroGap Φ 1` is the zero-gap subalgebra. -/
+theorem iterZeroGap_one (Φ : KrausChannel ι n n) :
+    iterZeroGap Φ 1 = Subalgebra.toSubmodule (zeroGap Φ) := by
+  ext A
+  rw [mem_iterZeroGap_succ Φ 0 A, Subalgebra.mem_toSubmodule, mem_zeroGap]
+  exact ⟨fun h => h.1, fun h => ⟨h, Submodule.mem_top⟩⟩
+
+/-- **A subalgebra as large as the stabilizer of `W` is that stabilizer**, matrix form: if every
+`A ∈ R` keeps `W` and `dim R + d (N - d) = N²` (`d = dim W`, `N = card n`), every matrix keeping `W` is in `R`. -/
+theorem mem_of_keeps_of_finrank {R : Subalgebra ℂ (Matrix n n ℂ)} {W : Submodule ℂ (n → ℂ)}
+    (hinv : ∀ A ∈ R, ∀ x ∈ W, A *ᵥ x ∈ W)
+    (hdim : finrank ℂ R + finrank ℂ W * (Fintype.card n - finrank ℂ W) =
+      Fintype.card n * Fintype.card n)
+    {A : Matrix n n ℂ} (hA : ∀ x ∈ W, A *ᵥ x ∈ W) : A ∈ R := by
+  let e : Matrix n n ℂ ≃ₐ[ℂ] Module.End ℂ (n → ℂ) := Matrix.toLinAlgEquiv'
+  have hle : Subalgebra.toSubmodule (R.map e.toAlgHom) ≤ LinearMap.ker (offBlock W) := by
+    intro T hT
+    obtain ⟨B, hB, rfl⟩ := Subalgebra.mem_map.mp hT
+    refine mem_ker_offBlock.mpr fun x hx => ?_
+    show Matrix.toLinAlgEquiv' B x ∈ W
+    rw [Matrix.toLinAlgEquiv'_apply]
+    exact hinv B hB x hx
+  have hfe : finrank ℂ (R.map e.toAlgHom) = finrank ℂ R :=
+    (LinearEquiv.finrank_eq
+      (Subalgebra.equivMapOfInjective R e.toAlgHom e.injective).toLinearEquiv).symm
+  have hk := finrank_ker_offBlock_add W
+  rw [Module.finrank_fintype_fun_eq_card] at hk
+  have heq : Subalgebra.toSubmodule (R.map e.toAlgHom) = LinearMap.ker (offBlock W) :=
+    Submodule.eq_of_le_of_finrank_eq hle (by rw [Subalgebra.finrank_toSubmodule, hfe]; omega)
+  have heA : e A ∈ R.map e.toAlgHom := by
+    rw [← Subalgebra.mem_toSubmodule, heq]
+    refine mem_ker_offBlock.mpr fun x hx => ?_
+    show Matrix.toLinAlgEquiv' A x ∈ W
+    rw [Matrix.toLinAlgEquiv'_apply]
+    exact hA x hx
+  obtain ⟨B, hB, hBA⟩ := Subalgebra.mem_map.mp heA
+  have hBA' : B = A := e.injective hBA
+  rw [← hBA']
+  exact hB
+
+/-- **Burnside, matrix form**: a proper subalgebra of `Matrix n n ℂ` (`n` nonempty) keeps a
+subspace of `n → ℂ` other than `⊥` and `⊤`. -/
+theorem exists_invariant_of_ne_top_matrix [Nonempty n] {S : Subalgebra ℂ (Matrix n n ℂ)}
+    (hS : S ≠ ⊤) :
+    ∃ W : Submodule ℂ (n → ℂ), W ≠ ⊥ ∧ W ≠ ⊤ ∧ ∀ A ∈ S, ∀ x ∈ W, A *ᵥ x ∈ W := by
+  let e : Matrix n n ℂ ≃ₐ[ℂ] Module.End ℂ (n → ℂ) := Matrix.toLinAlgEquiv'
+  have hS' : S.map e.toAlgHom ≠ ⊤ := by
+    intro h
+    apply hS
+    rw [eq_top_iff]
+    intro X _
+    have hX : e X ∈ S.map e.toAlgHom := by rw [h]; exact Algebra.mem_top
+    obtain ⟨Y, hY, hYX⟩ := Subalgebra.mem_map.mp hX
+    have hXY : Y = X := e.injective hYX
+    rw [← hXY]
+    exact hY
+  obtain ⟨W, hb, ht, hW⟩ := exists_invariant_of_ne_top hS'
+  refine ⟨W, hb, ht, fun A hA x hx => ?_⟩
+  have h := hW (e A) (Subalgebra.mem_map.mpr ⟨A, hA, rfl⟩) x hx
+  rwa [show e A x = A *ᵥ x from Matrix.toLinAlgEquiv'_apply A x] at h
+
+/-- A line `W` kept by a zero-gap subalgebra of dimension `N² - N + 1` (as `dim + (N - 1) = N²`,
+`N = card n`) contains some nonzero `w ∈ W` (so `W = span w`) such that every matrix killing `w`
+has zero gap. -/
+theorem exists_kills_of_line (Φ : KrausChannel ι n n) {W : Submodule ℂ (n → ℂ)}
+    (hW : finrank ℂ W = 1) (hinv : ∀ A ∈ zeroGap Φ, ∀ x ∈ W, A *ᵥ x ∈ W)
+    (hdim : finrank ℂ (zeroGap Φ) + (Fintype.card n - 1) = Fintype.card n * Fintype.card n) :
+    ∃ w ∈ W, w ≠ 0 ∧ ∀ A : Matrix n n ℂ, A *ᵥ w = 0 → A ∈ zeroGap Φ := by
+  obtain ⟨v, hv, hspan⟩ := finrank_eq_one_iff'.mp hW
+  refine ⟨(v : n → ℂ), v.2, fun h => hv (Subtype.ext h), fun A hA => ?_⟩
+  refine mem_of_keeps_of_finrank hinv (by rw [hW, one_mul]; exact hdim) fun x hx => ?_
+  obtain ⟨c, hc⟩ := hspan ⟨x, hx⟩
+  have hx' : x = c • (v : n → ℂ) := by
+    have := congrArg Subtype.val hc
+    simpa using this.symm
+  rw [hx', mulVec_smul, hA, smul_zero]
+  exact W.zero_mem
+
+/-- **A first step at the bound keeping a line is a replacement channel.** If the zero-gap
+subalgebra is proper, keeps a line `W` and has dimension `N² - N + 1` (as `dim + (N - 1) = N²`,
+`N = card n`), then some `w ≠ 0` in `W` has `Φ.apply ρ = (tr ρ / ⟨w, w⟩) • w wᴴ` and
+`Φ.adjoint X = (⟨w, X w⟩ / ⟨w, w⟩) • 1`, for every `ρ` and every `X`. -/
+theorem replacement_of_line (Φ : KrausChannel ι n n) {W : Submodule ℂ (n → ℂ)}
+    (hW : finrank ℂ W = 1) (hinv : ∀ A ∈ zeroGap Φ, ∀ x ∈ W, A *ᵥ x ∈ W)
+    (hdim : finrank ℂ (zeroGap Φ) + (Fintype.card n - 1) = Fintype.card n * Fintype.card n)
+    (hne : zeroGap Φ ≠ ⊤) :
+    ∃ w ∈ W, w ≠ 0 ∧
+      (∀ ρ : Matrix n n ℂ, Φ.apply ρ = (ρ.trace / (star w ⬝ᵥ w)) • vecMulVec w (star w)) ∧
+        ∀ X : Matrix n n ℂ, Φ.adjoint X = ((star w ⬝ᵥ (X *ᵥ w)) / (star w ⬝ᵥ w)) • 1 := by
+  obtain ⟨w, hwW, hw, hker⟩ := exists_kills_of_line Φ hW hinv hdim
+  exact ⟨w, hwW, hw, replacement_of_kills Φ hw hne hker⟩
+
+/-- **The first step at the bound, keeping a line, stops the chain.** Under the premises of
+`replacement_of_line`, `iterZeroGap Φ 2 = iterZeroGap Φ 1`. -/
+theorem iterZeroGap_two_eq_one_of_line (Φ : KrausChannel ι n n) {W : Submodule ℂ (n → ℂ)}
+    (hW : finrank ℂ W = 1) (hinv : ∀ A ∈ zeroGap Φ, ∀ x ∈ W, A *ᵥ x ∈ W)
+    (hdim : finrank ℂ (zeroGap Φ) + (Fintype.card n - 1) = Fintype.card n * Fintype.card n)
+    (hne : zeroGap Φ ≠ ⊤) : iterZeroGap Φ 2 = iterZeroGap Φ 1 := by
+  obtain ⟨w, -, hw, hker⟩ := exists_kills_of_line Φ hW hinv hdim
+  exact iterZeroGap_two_eq_one_of_kills Φ hw hne hker
+
+end Line
+
+/-! ## 5. The bound `N² - N + 1` is never attained: the chain is constant from step `N² - N` -/
+
+section Hyperplane
+
+open SymmetryLadderI SymmetryLadderI.Iterated QuantumOperatorLayer Matrix
+open scoped ComplexOrder
+
+attribute [local instance] SymmetryLadderI.instFDMatrix
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- The trace of an idempotent matrix is a natural number (the dimension of its range). -/
+theorem trace_eq_natCast_of_mul_self {T : Matrix n n ℂ} (hT : T * T = T) :
+    ∃ k : ℕ, T.trace = k := by
+  have hI : IsIdempotentElem (Matrix.toLin' T) := by
+    show Matrix.toLin' T * Matrix.toLin' T = Matrix.toLin' T
+    rw [Module.End.mul_eq_comp, ← Matrix.toLin'_mul, hT]
+  exact ⟨finrank ℂ (LinearMap.range (Matrix.toLin' T)), by
+    rw [← Matrix.trace_toLin'_eq]
+    exact (LinearMap.IsIdempotentElem.isProj_range _ hI).trace⟩
+
+/-- `tr (Φ.adjoint X) = tr (X * ∑ i, K i * K iᴴ)`. -/
+theorem trace_adjoint_eq (Φ : KrausChannel ι n n) (X : Matrix n n ℂ) :
+    (Φ.adjoint X).trace = (X * ∑ i, Φ.kraus i * (Φ.kraus i)ᴴ).trace := by
+  show (∑ i, (Φ.kraus i)ᴴ * X * Φ.kraus i).trace = _
+  rw [Matrix.trace_sum, Matrix.mul_sum, Matrix.trace_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Matrix.trace_mul_comm, Matrix.trace_mul_comm X, Matrix.mul_assoc]
+
+/-- **No hyperplane stabilizer is a proper zero-gap set when `N ≥ 3`** (`N = card n`). Let `H`
+have dimension `N - 1`, `N ≥ 3`, and let every matrix keeping `H` have zero gap. Then every matrix has zero gap.
+(The dichotomy puts every Kraus operator's range in `H`; on the rank-one maps into `H` the dual map
+is multiplicative, so the traces of the images of the rank-one idempotents into `H` are one natural
+number `r`, `∑ K i K iᴴ` acts as `r` on `H`, and its trace gives `N = r (N - 1)`.) -/
+theorem eq_top_of_hyperplane (Φ : KrausChannel ι n n) {H : Submodule ℂ (n → ℂ)}
+    (hH : finrank ℂ H + 1 = Fintype.card n) (hn : 3 ≤ Fintype.card n)
+    (hstab : ∀ A : Matrix n n ℂ, (∀ x ∈ H, A *ᵥ x ∈ H) → A ∈ zeroGap Φ) :
+    zeroGap Φ = ⊤ := by
+  by_contra hne
+  -- a functional `g` with kernel `H` and `g ⬝ᵥ a = 1`
+  have hHtop : H ≠ ⊤ := by
+    intro h
+    rw [h, finrank_top, Module.finrank_fintype_fun_eq_card] at hH
+    omega
+  obtain ⟨a, -, ha⟩ := SetLike.exists_of_lt (lt_top_iff_ne_top.mpr hHtop)
+  obtain ⟨f, hfa, hfH⟩ := Submodule.exists_dual_map_eq_bot_of_notMem ha inferInstance
+  have hfH' : ∀ h ∈ H, f h = 0 := fun h hh => by
+    have hm : f h ∈ H.map f := Submodule.mem_map_of_mem hh
+    rwa [hfH, Submodule.mem_bot] at hm
+  have hker : LinearMap.ker f = H := by
+    refine (Submodule.eq_of_le_of_finrank_le (fun h hh => hfH' h hh) ?_).symm
+    have hlt := Submodule.finrank_lt (s := LinearMap.ker f) fun h => hfa (by
+      have hm : a ∈ LinearMap.ker f := h ▸ Submodule.mem_top
+      exact hm)
+    rw [Module.finrank_fintype_fun_eq_card] at hlt
+    omega
+  set g : n → ℂ := fun j => (f a)⁻¹ * f (fun k => if j = k then 1 else 0) with hg
+  have hgx : ∀ x : n → ℂ, g ⬝ᵥ x = (f a)⁻¹ * f x := fun x => by
+    rw [LinearMap.pi_apply_eq_sum_univ f x, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    simp only [hg, smul_eq_mul]
+    ring
+  have hga : g ⬝ᵥ a = 1 := by rw [hgx, inv_mul_cancel₀ hfa]
+  have hPH : ∀ x : n → ℂ, x - (g ⬝ᵥ x) • a ∈ H := fun x => by
+    rw [← hker, LinearMap.mem_ker, map_sub, map_smul, hgx, smul_eq_mul, mul_assoc,
+      mul_comm (f x) (f a), ← mul_assoc, inv_mul_cancel₀ hfa, one_mul, sub_self]
+  have hPx : ∀ x : n → ℂ, (1 - vecMulVec a g) *ᵥ x = x - (g ⬝ᵥ x) • a := fun x => by
+    rw [sub_mulVec, one_mulVec, vecMulVec_mulVec, op_smul_eq_smul]
+  -- the dichotomy: every Kraus operator has range in `H`
+  have hQ : ∀ i, vecMulVec a g * Φ.kraus i = 0 := by
+    have hXQ : ∀ X : Matrix n n ℂ, X * vecMulVec a g ∈ zeroGap Φ := fun X =>
+      hstab _ fun x hx => by
+        rw [← mulVec_mulVec, vecMulVec_mulVec, hgx, hfH' x hx, mul_zero, MulOpposite.op_zero,
+          zero_smul, mulVec_zero]
+        exact H.zero_mem
+    rcases kills_or_top Φ hXQ with h | h
+    · exact h
+    · exact absurd (eq_top_iff.mpr fun X _ => h X) hne
+  -- rank-one maps into `H`
+  have hrk : ∀ h ∈ H, ∀ f' : n → ℂ, gap Φ (vecMulVec h f') = 0 := fun h hh f' =>
+    (mem_zeroGap Φ _).mp (hstab _ fun x _ => by
+      rw [vecMulVec_mulVec, op_smul_eq_smul]
+      exact H.smul_mem _ hh)
+  have hunit : ∀ v : n → ℂ, v ≠ 0 → ((star v ⬝ᵥ v)⁻¹ • star v) ⬝ᵥ v = 1 := fun v hv => by
+    rw [smul_dotProduct, smul_eq_mul, inv_mul_cancel₀ (by rwa [Ne, dotProduct_star_self_eq_zero])]
+  have hHbot : H ≠ ⊥ := by
+    intro h
+    rw [h, finrank_bot] at hH
+    omega
+  obtain ⟨h0, hh0, hh0ne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hHbot
+  set f0 : n → ℂ := (star h0 ⬝ᵥ h0)⁻¹ • star h0 with hf0
+  have hf0h0 : f0 ⬝ᵥ h0 = 1 := hunit h0 hh0ne
+  -- `r`, the trace of the image of one rank-one idempotent, is a natural number
+  obtain ⟨k, hk⟩ := trace_eq_natCast_of_mul_self (T := Φ.adjoint (vecMulVec h0 f0)) (by
+    rw [← adjoint_mul_of_gap_zero Φ (hrk h0 hh0 f0), vecMulVec_mul_vecMulVec, hf0h0, one_smul])
+  -- every rank-one idempotent into `H` gives the same trace
+  have hconst : ∀ h ∈ H, ∀ f' : n → ℂ, f' ⬝ᵥ h = 1 →
+      (Φ.adjoint (vecMulVec h f')).trace = (Φ.adjoint (vecMulVec h0 f0)).trace := by
+    intro h hh f' hf'
+    have e1 : vecMulVec h f' = vecMulVec h f0 * vecMulVec h0 f' := by
+      rw [vecMulVec_mul_vecMulVec, hf0h0, one_smul]
+    have e2 : vecMulVec h0 f0 = vecMulVec h0 f' * vecMulVec h f0 := by
+      rw [vecMulVec_mul_vecMulVec, hf', one_smul]
+    rw [e1, e2, adjoint_mul_of_gap_zero Φ (hrk h0 hh0 f'),
+      adjoint_mul_of_gap_zero Φ (hrk h hh f0), Matrix.trace_mul_comm]
+  -- extended linearly: `tr (Φ.adjoint (h f'ᵀ)) = r (f' ⬝ᵥ h)` on `H`
+  have hlin : ∀ h ∈ H, ∀ f' : n → ℂ,
+      (Φ.adjoint (vecMulVec h f')).trace = (k : ℂ) * (f' ⬝ᵥ h) := by
+    intro h hh f'
+    by_cases hz : h = 0
+    · rw [hz, zero_vecMulVec, adjoint_zero, Matrix.trace_zero, dotProduct_zero, mul_zero]
+    have hu := hunit h hz
+    have hsum := hconst h hh (f' + (1 - f' ⬝ᵥ h) • ((star h ⬝ᵥ h)⁻¹ • star h)) (by
+      rw [add_dotProduct, smul_dotProduct, hu, smul_eq_mul, mul_one]
+      ring)
+    have hu' := hconst h hh _ hu
+    rw [vecMulVec_add, vecMulVec_smul, adjoint_add, adjoint_smul, Matrix.trace_add,
+      Matrix.trace_smul, hu', smul_eq_mul, hk] at hsum
+    linear_combination hsum
+  -- `M = ∑ K i K iᴴ` acts as `r` on `H`
+  set M : Matrix n n ℂ := ∑ i, Φ.kraus i * (Φ.kraus i)ᴴ with hM
+  have hMh : ∀ h ∈ H, M *ᵥ h = (k : ℂ) • h := fun h hh => by
+    ext j
+    have e := hlin h hh (Pi.single j 1)
+    rw [trace_adjoint_eq, vecMulVec_mul, trace_vecMulVec, dotProduct_comm,
+      ← dotProduct_mulVec] at e
+    simp only [single_dotProduct, one_mul] at e
+    rw [Pi.smul_apply, smul_eq_mul]
+    exact e
+  -- two traces of `M`
+  have htrM : M.trace = Fintype.card n := by
+    rw [hM, Matrix.trace_sum,
+      Finset.sum_congr rfl fun i _ => Matrix.trace_mul_comm (Φ.kraus i) (Φ.kraus i)ᴴ,
+      ← Matrix.trace_sum, Φ.tp, Matrix.trace_one]
+  have hMP : M * (1 - vecMulVec a g) = (k : ℂ) • (1 - vecMulVec a g) := by
+    refine sub_eq_zero.mp (eq_zero_of_mulVec_eq_zero fun x => ?_)
+    rw [sub_mulVec, ← mulVec_mulVec, smul_mulVec, hPx, hMh _ (hPH x), sub_self]
+  have hMQ : (M * vecMulVec a g).trace = 0 := by
+    rw [hM, Finset.sum_mul, Matrix.trace_sum]
+    refine Finset.sum_eq_zero fun i _ => ?_
+    rw [Matrix.mul_assoc, Matrix.trace_mul_comm, Matrix.mul_assoc, hQ i, Matrix.mul_zero,
+      Matrix.trace_zero]
+  have htr : M.trace = (k : ℂ) * (Fintype.card n - 1) := by
+    have hsplit : M = M * (1 - vecMulVec a g) + M * vecMulVec a g := by
+      rw [← Matrix.mul_add, sub_add_cancel, Matrix.mul_one]
+    rw [hsplit, Matrix.trace_add, hMQ, hMP, Matrix.trace_smul, Matrix.trace_sub,
+      Matrix.trace_one, trace_vecMulVec, dotProduct_comm, hga, smul_eq_mul, add_zero]
+  -- `N = r (N - 1)` has no solution in naturals for `N ≥ 3`
+  rw [htrM] at htr
+  obtain ⟨m, hm⟩ : ∃ m, Fintype.card n = m + 2 := ⟨Fintype.card n - 2, by omega⟩
+  have hnat : m + 2 = k * (m + 1) := by
+    have hc : ((m + 2 : ℕ) : ℂ) = ((k * (m + 1) : ℕ) : ℂ) := by
+      rw [← hm, htr, hm]
+      push_cast
+      ring
+    exact_mod_cast hc
+  rcases k with _ | _ | k
+  · omega
+  · omega
+  · nlinarith
+
+/-- Matrix form of `finrank_add_le_of_invariant`. -/
+theorem finrank_add_le_of_keeps_matrix {R : Subalgebra ℂ (Matrix n n ℂ)}
+    {W : Submodule ℂ (n → ℂ)} (hinv : ∀ A ∈ R, ∀ x ∈ W, A *ᵥ x ∈ W) :
+    finrank ℂ R + finrank ℂ W * (Fintype.card n - finrank ℂ W) ≤
+      Fintype.card n * Fintype.card n := by
+  let e : Matrix n n ℂ ≃ₐ[ℂ] Module.End ℂ (n → ℂ) := Matrix.toLinAlgEquiv'
+  have h := finrank_add_le_of_invariant (S := R.map e.toAlgHom) (W := W) fun T hT x hx => by
+    obtain ⟨B, hB, rfl⟩ := Subalgebra.mem_map.mp hT
+    show Matrix.toLinAlgEquiv' B x ∈ W
+    rw [Matrix.toLinAlgEquiv'_apply]
+    exact hinv B hB x hx
+  have hfe : finrank ℂ (R.map e.toAlgHom) = finrank ℂ R :=
+    (LinearEquiv.finrank_eq
+      (Subalgebra.equivMapOfInjective R e.toAlgHom e.injective).toLinearEquiv).symm
+  rw [hfe, Module.finrank_fintype_fun_eq_card] at h
+  exact h
+
+/-- **A first step at the bound stops the chain.** If the zero-gap subalgebra has dimension
+`N² - N + 1` (written `dim + (N - 1) = N²`, `N = card n`) and `N ≥ 2`, then
+`iterZeroGap Φ 2 = iterZeroGap Φ 1`. By Burnside it keeps a subspace of dimension `d` with
+`d (N - d) = N - 1`, so a line (`iterZeroGap_two_eq_one_of_line`) or, for `N ≥ 3`, a hyperplane,
+which no proper zero-gap set is the stabilizer of (`eq_top_of_hyperplane`). -/
+theorem iterZeroGap_two_eq_one_of_finrank (Φ : KrausChannel ι n n)
+    (hdim : finrank ℂ (zeroGap Φ) + (Fintype.card n - 1) = Fintype.card n * Fintype.card n)
+    (hn : 2 ≤ Fintype.card n) : iterZeroGap Φ 2 = iterZeroGap Φ 1 := by
+  haveI : Nonempty n := Fintype.card_pos_iff.mp (by omega)
+  have hne : zeroGap Φ ≠ ⊤ := by
+    intro h
+    rw [h] at hdim
+    have htop : finrank ℂ (⊤ : Subalgebra ℂ (Matrix n n ℂ)) =
+        Fintype.card n * Fintype.card n := by
+      rw [← Subalgebra.finrank_toSubmodule, Algebra.top_toSubmodule, finrank_top,
+        Module.finrank_matrix, Module.finrank_self, mul_one]
+    omega
+  obtain ⟨W, hb, ht, hW⟩ := exists_invariant_of_ne_top_matrix hne
+  have hle := finrank_add_le_of_keeps_matrix hW
+  have hd0 : 0 < finrank ℂ W := Nat.pos_of_ne_zero fun h => hb (Submodule.finrank_eq_zero.mp h)
+  have hd1 : finrank ℂ W < Fintype.card n := by
+    have h := Submodule.finrank_lt ht
+    rwa [Module.finrank_fintype_fun_eq_card] at h
+  obtain ⟨a, ha⟩ : ∃ a, finrank ℂ W = a + 1 := ⟨finrank ℂ W - 1, by omega⟩
+  obtain ⟨b, hb'⟩ : ∃ b, Fintype.card n - finrank ℂ W = b + 1 :=
+    ⟨Fintype.card n - finrank ℂ W - 1, by omega⟩
+  have hn' : Fintype.card n - 1 = a + b + 1 := by omega
+  rw [hb', ha] at hle
+  rw [hn'] at hdim
+  have hab : a * b = 0 := by nlinarith
+  have hexact : finrank ℂ (zeroGap Φ) + finrank ℂ W * (Fintype.card n - finrank ℂ W) =
+      Fintype.card n * Fintype.card n := by
+    rw [hb', ha]
+    nlinarith
+  rcases Nat.mul_eq_zero.mp hab with h | h
+  · have hW1 : finrank ℂ W = 1 := by omega
+    exact iterZeroGap_two_eq_one_of_line Φ hW1 hW (by rw [hn']; exact hdim) hne
+  · by_cases hn3 : 3 ≤ Fintype.card n
+    · exact absurd (eq_top_of_hyperplane Φ (H := W) (by omega) hn3
+        fun A hA => mem_of_keeps_of_finrank hW hexact hA) hne
+    · have hW1 : finrank ℂ W = 1 := by omega
+      exact iterZeroGap_two_eq_one_of_line Φ hW1 hW (by rw [hn']; exact hdim) hne
+
+/-- **C1 sharpened by one step: the chain is constant from step `N² - N`**, with `N = card n` and
+no premise. So the bound `N² - N + 1` of `iterZeroGap_stable_from_sq_sub_card_add_one` is never
+needed: the first strict step lands in a proper unital subalgebra (dimension at most
+`N² - N + 1`, `finrank_le_of_ne_top_matrix`); if it lands at that dimension the next step is equal
+(`iterZeroGap_two_eq_one_of_finrank`), and otherwise every later strict step drops at least 1 from
+at most `N² - N`. -/
+theorem iterZeroGap_stable_from_sq_sub_card (Φ : KrausChannel ι n n) :
+    ∀ m, Fintype.card n ^ 2 - Fintype.card n ≤ m →
+      iterZeroGap Φ m = iterZeroGap Φ (Fintype.card n ^ 2 - Fintype.card n) := by
+  suffices h : ∃ k, k ≤ Fintype.card n ^ 2 - Fintype.card n ∧
+      iterZeroGap Φ (k + 1) = iterZeroGap Φ k by
+    obtain ⟨k, hk, heq⟩ := h
+    have hall := iterZeroGap_eq_of_succ_eq Φ heq
+    intro m hm
+    rw [hall m (le_trans hk hm), hall _ hk]
+  by_cases h1 : iterZeroGap Φ 1 = iterZeroGap Φ 0
+  · exact ⟨0, Nat.zero_le _, h1⟩
+  rcases isEmpty_or_nonempty n with hn | hn
+  · exfalso
+    apply h1
+    ext A
+    have hA : A = 0 := by
+      ext i j
+      exact (IsEmpty.false i).elim
+    rw [hA]
+    exact ⟨fun _ => zero_mem _, fun _ => zero_mem _⟩
+  have hpos : ∀ k, 1 ≤ Module.finrank ℂ (iterZeroGap Φ k) := fun k => by
+    rw [Nat.one_le_iff_ne_zero, Ne, Submodule.finrank_eq_zero]
+    intro h
+    have h1 := one_mem_iterZeroGap Φ k
+    rw [h, Submodule.mem_bot] at h1
+    exact one_ne_zero h1
+  have h0 : Module.finrank ℂ (iterZeroGap Φ 0) = Fintype.card n * Fintype.card n := by
+    show Module.finrank ℂ (⊤ : Submodule ℂ (Matrix n n ℂ)) = _
+    rw [finrank_top, Module.finrank_matrix, Module.finrank_self, mul_one]
+  have hlt : Module.finrank ℂ (iterZeroGap Φ 1) < Fintype.card n * Fintype.card n := by
+    rw [← h0]
+    exact Submodule.finrank_lt_finrank_of_lt
+      (lt_of_le_of_ne (iterZeroGap_antitone Φ (Nat.zero_le 1)) h1)
+  have hR : finrank ℂ (zeroGap Φ) = Module.finrank ℂ (iterZeroGap Φ 1) := by
+    rw [iterZeroGap_one, Subalgebra.finrank_toSubmodule]
+  have hb : Module.finrank ℂ (iterZeroGap Φ 1) ≤ Fintype.card n ^ 2 - Fintype.card n + 1 := by
+    rw [← hR]
+    refine finrank_le_of_ne_top_matrix fun htop => h1 ?_
+    rw [iterZeroGap_one, htop]
+    rfl
+  have hsq : Fintype.card n ^ 2 = Fintype.card n * Fintype.card n := sq _
+  have hN2 : 2 ≤ Fintype.card n := by
+    by_contra hc
+    have hle : Fintype.card n * Fintype.card n ≤ 1 * 1 := Nat.mul_le_mul (by omega) (by omega)
+    have := hpos 1
+    omega
+  have h2N : 2 * Fintype.card n ≤ Fintype.card n * Fintype.card n := Nat.mul_le_mul_right _ hN2
+  by_cases hmax : Module.finrank ℂ (iterZeroGap Φ 1) = Fintype.card n ^ 2 - Fintype.card n + 1
+  · refine ⟨1, by omega, iterZeroGap_two_eq_one_of_finrank Φ ?_ hN2⟩
+    rw [hR, hmax]
+    omega
+  obtain ⟨k, hk, hkeq⟩ := Becoming.Kernel.Enriched.antitone_chain_stabilizes
+    (fun k => Module.finrank ℂ (iterZeroGap Φ (k + 1)) - 1)
+    (fun k => Nat.sub_le_sub_right
+      (Submodule.finrank_mono (iterZeroGap_antitone Φ (Nat.le_succ (k + 1)))) 1)
+  have hfin : Module.finrank ℂ (iterZeroGap Φ (k + 1 + 1)) =
+      Module.finrank ℂ (iterZeroGap Φ (k + 1)) := by
+    have a := hpos (k + 1 + 1)
+    have b := hpos (k + 1)
+    have c : Module.finrank ℂ (iterZeroGap Φ (k + 1 + 1)) - 1 =
+        Module.finrank ℂ (iterZeroGap Φ (k + 1)) - 1 := hkeq
+    omega
+  have heq : iterZeroGap Φ (k + 1 + 1) = iterZeroGap Φ (k + 1) :=
+    Submodule.eq_of_le_of_finrank_eq (iterZeroGap_antitone Φ (Nat.le_succ (k + 1))) hfin
+  refine ⟨k + 1, ?_, heq⟩
+  have hk' : k ≤ Module.finrank ℂ (iterZeroGap Φ 1) - 1 := hk
+  have := hpos 1
+  omega
+
+/-- **C1's bound is never attained**: for every channel,
+`iterZeroGap Φ (N² - N + 1) = iterZeroGap Φ (N² - N)`. -/
+theorem iterZeroGap_sq_sub_card_add_one_eq (Φ : KrausChannel ι n n) :
+    iterZeroGap Φ (Fintype.card n ^ 2 - Fintype.card n + 1) =
+      iterZeroGap Φ (Fintype.card n ^ 2 - Fintype.card n) :=
+  iterZeroGap_stable_from_sq_sub_card Φ _ (Nat.le_succ _)
+
+end Hyperplane
+
+/-! ## 6. At `N = 2`: the step bound is 2, and it is attained -/
+
+section TwoByTwo
+
+open SymmetryLadderI SymmetryLadderI.Iterated QuantumOperatorLayer Matrix
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- **C2, answered: at `card n = 2` the bound 3 is not attained.** For every channel on a
+two-element type (any Kraus index), `iterZeroGap Φ 3 = iterZeroGap Φ 2`: the case `N = 2` of
+`iterZeroGap_stable_from_sq_sub_card`. -/
+theorem iterZeroGap_three_eq_two_of_card_two (Φ : KrausChannel ι n n)
+    (hn : Fintype.card n = 2) : iterZeroGap Φ 3 = iterZeroGap Φ 2 := by
+  have h := iterZeroGap_stable_from_sq_sub_card Φ 3 (by rw [hn]; norm_num)
+  rw [hn] at h
+  exact h
+
+/-- **C2's register end form is false**: no channel `KrausChannel (Fin 4) (Fin 2) (Fin 2)` needs
+step 3. For any Kraus index, see `iterZeroGap_three_eq_two_of_card_two`. -/
+theorem not_iterZeroGap_bound_attained_fin_two :
+    ¬ ∃ Φ : KrausChannel (Fin 4) (Fin 2) (Fin 2), iterZeroGap Φ 3 ≠ iterZeroGap Φ 2 := by
+  rintro ⟨Φ, h⟩
+  exact h (iterZeroGap_three_eq_two_of_card_two Φ (Fintype.card_fin 2))
+
+/-- **At `card n = 2` the chain is constant from step 2.** -/
+theorem iterZeroGap_stable_from_two_of_card_two (Φ : KrausChannel ι n n)
+    (hn : Fintype.card n = 2) : ∀ m, 2 ≤ m → iterZeroGap Φ m = iterZeroGap Φ 2 :=
+  iterZeroGap_eq_of_succ_eq Φ (iterZeroGap_three_eq_two_of_card_two Φ hn)
+
+/-- `D₀ = |0⟩⟨u|`, `u = (3/5, 4/5)`. -/
+noncomputable def D0 : Matrix (Fin 2) (Fin 2) ℂ := !![3 / 5, 4 / 5; 0, 0]
+
+/-- `D₁ = |1⟩⟨v|`, `v = (4/5, -3/5)`. -/
+noncomputable def D1 : Matrix (Fin 2) (Fin 2) ℂ := !![0, 0; 4 / 5, -3 / 5]
+
+/-- `D₀ᴴ`. -/
+noncomputable def D0d : Matrix (Fin 2) (Fin 2) ℂ := !![3 / 5, 0; 4 / 5, 0]
+
+/-- `D₁ᴴ`. -/
+noncomputable def D1d : Matrix (Fin 2) (Fin 2) ℂ := !![0, 4 / 5; 0, -3 / 5]
+
+/-- The two Kraus operators, indexed by `Fin 2`. -/
+noncomputable def krausRD : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ := ![D0, D1]
+
+theorem D0_conjTranspose : D0ᴴ = D0d := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [D0, D0d, Matrix.conjTranspose_apply]
+
+theorem D1_conjTranspose : D1ᴴ = D1d := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [D1, D1d, Matrix.conjTranspose_apply]
+
+/-- **Dephasing in a rotated basis**: Kraus operators `D₀ = P₀ U`, `D₁ = P₁ U` with the reflection
+`U = [[3/5, 4/5], [4/5, -3/5]]`; its dual map is `X ↦ U diag(X) U`. -/
+noncomputable def rotDephase : KrausChannel (Fin 2) (Fin 2) (Fin 2) where
+  kraus := krausRD
+  tp := by
+    rw [Fin.sum_univ_two]
+    simp only [krausRD, Matrix.cons_val_zero, Matrix.cons_val_one]
+    rw [D0_conjTranspose, D1_conjTranspose]
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      norm_num [D0, D1, D0d, D1d, Matrix.mul_apply, Fin.sum_univ_two]
+
+theorem rotDephase_adjoint (Y : Matrix (Fin 2) (Fin 2) ℂ) :
+    rotDephase.adjoint Y = D0d * Y * D0 + D1d * Y * D1 := by
+  simp only [KrausChannel.adjoint, rotDephase, Fin.sum_univ_two, krausRD, Matrix.cons_val_zero,
+    Matrix.cons_val_one]
+  rw [D0_conjTranspose, D1_conjTranspose]
+
+/-- `|0⟩⟨0|` has zero gap for `rotDephase`. -/
+theorem rotDephase_gap_E00 : gap rotDephase !![1, 0; 0, 0] = 0 := by
+  rw [gap_eq_zero_iff, rotDephase_adjoint]
+  intro i
+  fin_cases i
+  all_goals
+    ext a b
+    fin_cases a <;> fin_cases b <;>
+      norm_num [rotDephase, krausRD, D0, D1, D0d, D1d, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- The image `B = Φ.adjoint |0⟩⟨0|` (`Φ = rotDephase`) does not have zero gap: the `(1, 0)`
+entries of `B * D₀` and `D₀ * Φ.adjoint B` are `36/125` and `0`. -/
+theorem rotDephase_gap_adjoint_E00_ne :
+    gap rotDephase (rotDephase.adjoint !![1, 0; 0, 0]) ≠ 0 := by
+  intro h
+  have h0 := (gap_eq_zero_iff _ _).mp h 0
+  have e := congrFun (congrFun h0 1) 0
+  rw [rotDephase_adjoint] at e
+  norm_num [rotDephase, krausRD, D0, D1, D0d, D1d, Matrix.mul_apply, Fin.sum_univ_two] at e
+
+/-- **Step 2 is needed at `N = 2`.** For `rotDephase`, `iterZeroGap Φ 2 ≠ iterZeroGap Φ 1`:
+`|0⟩⟨0|` is in the first and not the second. -/
+theorem rotDephase_iterZeroGap_two_ne_one :
+    iterZeroGap rotDephase 2 ≠ iterZeroGap rotDephase 1 := by
+  intro h
+  have hA : (!![1, 0; 0, 0] : Matrix (Fin 2) (Fin 2) ℂ) ∈ iterZeroGap rotDephase 1 := by
+    rw [mem_iterZeroGap_succ rotDephase 0]
+    exact ⟨rotDephase_gap_E00, Submodule.mem_top⟩
+  rw [← h, mem_iterZeroGap_succ rotDephase 1, mem_iterZeroGap_succ rotDephase 0] at hA
+  exact rotDephase_gap_adjoint_E00_ne hA.2.1
+
+/-- **At `N = 2` the step bound is 2, and it is attained** (constant from step 2 for a Kraus index
+in any universe, `iterZeroGap_stable_from_two_of_card_two`; not constant from step 1 for
+`KrausChannel (Fin 2) (Fin 2) (Fin 2)`, `rotDephase_iterZeroGap_two_ne_one`). -/
+theorem fin_two_step_bound_sharp :
+    (∀ (ι : Type*) [Fintype ι] (Φ : KrausChannel ι (Fin 2) (Fin 2)),
+        ∀ m, 2 ≤ m → iterZeroGap Φ m = iterZeroGap Φ 2) ∧
+      ∃ Φ : KrausChannel (Fin 2) (Fin 2) (Fin 2), iterZeroGap Φ 2 ≠ iterZeroGap Φ 1 :=
+  ⟨fun _ _ Φ => iterZeroGap_stable_from_two_of_card_two Φ (Fintype.card_fin 2),
+    ⟨rotDephase, rotDephase_iterZeroGap_two_ne_one⟩⟩
+
+end TwoByTwo
+
+/-! ## 7. At `N = 3`: a channel that needs step 3 -/
+
+section ThreeByThree
+
+open SymmetryLadderI QuantumOperatorLayer Matrix
+
+/-- `F₀ = |0⟩⟨u₀|`, `u₀ = (0, 3/5, 4/5)`. -/
+noncomputable def F0 : Matrix (Fin 3) (Fin 3) ℂ := !![0, 3 / 5, 4 / 5; 0, 0, 0; 0, 0, 0]
+
+/-- `F₁ = |1⟩⟨u₁|`, `u₁ = (0, 4/5, -3/5)`. -/
+noncomputable def F1 : Matrix (Fin 3) (Fin 3) ℂ := !![0, 0, 0; 0, 4 / 5, -3 / 5; 0, 0, 0]
+
+/-- `F₂ = |2⟩⟨u₂|`, `u₂ = (1, 0, 0)`. -/
+noncomputable def F2 : Matrix (Fin 3) (Fin 3) ℂ := !![0, 0, 0; 0, 0, 0; 1, 0, 0]
+
+/-- `F₀ᴴ`. -/
+noncomputable def F0d : Matrix (Fin 3) (Fin 3) ℂ := !![0, 0, 0; 3 / 5, 0, 0; 4 / 5, 0, 0]
+
+/-- `F₁ᴴ`. -/
+noncomputable def F1d : Matrix (Fin 3) (Fin 3) ℂ := !![0, 0, 0; 0, 4 / 5, 0; 0, -3 / 5, 0]
+
+/-- `F₂ᴴ`. -/
+noncomputable def F2d : Matrix (Fin 3) (Fin 3) ℂ := !![0, 0, 1; 0, 0, 0; 0, 0, 0]
+
+/-- The three Kraus operators, indexed by `Fin 3`. -/
+noncomputable def krausR3 : Fin 3 → Matrix (Fin 3) (Fin 3) ℂ := ![F0, F1, F2]
+
+theorem F0_conjTranspose : F0ᴴ = F0d := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [F0, F0d, Matrix.conjTranspose_apply]
+
+theorem F1_conjTranspose : F1ᴴ = F1d := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [F1, F1d, Matrix.conjTranspose_apply]
+
+theorem F2_conjTranspose : F2ᴴ = F2d := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [F2, F2d, Matrix.conjTranspose_apply]
+
+/-- **Measure in one orthonormal basis, prepare in another, on `ℂ³`**: Kraus operators
+`F_k = |k⟩⟨u_k|` for the orthonormal rows `u_k` of `U = [[0, 3/5, 4/5], [0, 4/5, -3/5], [1, 0, 0]]`;
+its dual map is `X ↦ ∑ k, X k k • u_k u_kᵀ`. -/
+noncomputable def rotThree : KrausChannel (Fin 3) (Fin 3) (Fin 3) where
+  kraus := krausR3
+  tp := by
+    simp only [Fin.sum_univ_three, krausR3, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+    rw [F0_conjTranspose, F1_conjTranspose, F2_conjTranspose]
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      norm_num [F0, F1, F2, F0d, F1d, F2d, Matrix.mul_apply, Fin.sum_univ_three]
+
+theorem rotThree_adjoint (Y : Matrix (Fin 3) (Fin 3) ℂ) :
+    rotThree.adjoint Y = F0d * Y * F0 + F1d * Y * F1 + F2d * Y * F2 := by
+  simp only [KrausChannel.adjoint, rotThree, Fin.sum_univ_three, krausR3, Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+  rw [F0_conjTranspose, F1_conjTranspose, F2_conjTranspose]
+
+/-- `Φ.adjoint |2⟩⟨2| = |0⟩⟨0|` for `Φ = rotThree`. -/
+theorem rotThree_adjoint_E22 :
+    rotThree.adjoint !![0, 0, 0; 0, 0, 0; 0, 0, 1] = !![1, 0, 0; 0, 0, 0; 0, 0, 0] := by
+  rw [rotThree_adjoint]
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    norm_num [F0, F1, F2, F0d, F1d, F2d, Matrix.mul_apply, Fin.sum_univ_three]
+
+/-- `Φ.adjoint |0⟩⟨0| = u₀ u₀ᵀ` for `Φ = rotThree`. -/
+theorem rotThree_adjoint_E00 :
+    rotThree.adjoint !![1, 0, 0; 0, 0, 0; 0, 0, 0] =
+      !![0, 0, 0; 0, 9 / 25, 12 / 25; 0, 12 / 25, 16 / 25] := by
+  rw [rotThree_adjoint]
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    norm_num [F0, F1, F2, F0d, F1d, F2d, Matrix.mul_apply, Fin.sum_univ_three]
+
+/-- Zero gap for `rotThree`, one Kraus operator at a time. -/
+theorem rotThree_gap_eq_zero {A D : Matrix (Fin 3) (Fin 3) ℂ} (hD : rotThree.adjoint A = D)
+    (h0 : A * F0 = F0 * D) (h1 : A * F1 = F1 * D) (h2 : A * F2 = F2 * D) :
+    gap rotThree A = 0 := by
+  rw [gap_eq_zero_iff, hD]
+  intro i
+  fin_cases i
+  exacts [h0, h1, h2]
+
+/-- `|2⟩⟨2|` has zero gap for `rotThree`. -/
+theorem rotThree_gap_E22 : gap rotThree !![0, 0, 0; 0, 0, 0; 0, 0, 1] = 0 := by
+  refine rotThree_gap_eq_zero rotThree_adjoint_E22 ?_ ?_ ?_
+  all_goals
+    ext a b
+    fin_cases a <;> fin_cases b <;>
+      simp [F0, F1, F2, Matrix.mul_apply, Fin.sum_univ_three]
+
+/-- `|0⟩⟨0|` has zero gap for `rotThree`. -/
+theorem rotThree_gap_E00 : gap rotThree !![1, 0, 0; 0, 0, 0; 0, 0, 0] = 0 := by
+  refine rotThree_gap_eq_zero rotThree_adjoint_E00 ?_ ?_ ?_
+  all_goals
+    ext a b
+    fin_cases a <;> fin_cases b <;>
+      simp [F0, F1, F2, Matrix.mul_apply, Fin.sum_univ_three] <;> norm_num
+
+/-- `B = u₀ u₀ᵀ = Φ.adjoint |0⟩⟨0|` (`Φ = rotThree`) does not have zero gap: the `(2, 1)` entries
+of `B * F₁` and `F₁ * Φ.adjoint B` are `48/125` and `0`. -/
+theorem rotThree_gap_B_ne :
+    gap rotThree !![0, 0, 0; 0, 9 / 25, 12 / 25; 0, 12 / 25, 16 / 25] ≠ 0 := by
+  intro h
+  have h1 : !![0, 0, 0; 0, 9 / 25, 12 / 25; 0, 12 / 25, 16 / 25] * F1 =
+      F1 * rotThree.adjoint !![0, 0, 0; 0, 9 / 25, 12 / 25; 0, 12 / 25, 16 / 25] :=
+    (gap_eq_zero_iff _ _).mp h 1
+  have e := congrFun (congrFun h1 2) 1
+  simp [F1, Matrix.mul_apply, Fin.sum_univ_three] at e
+
+/-- **Step 3 is needed at `N = 3`.** For `rotThree`, `iterZeroGap Φ 3 ≠ iterZeroGap Φ 2`:
+`|2⟩⟨2|` is in `iterZeroGap Φ 2` and not in `iterZeroGap Φ 3` (`|2⟩⟨2| ↦ |0⟩⟨0| ↦ u₀ u₀ᵀ`, and
+only the last has nonzero gap). -/
+theorem rotThree_iterZeroGap_three_ne_two :
+    iterZeroGap rotThree 3 ≠ iterZeroGap rotThree 2 := by
+  intro h
+  have hA : (!![0, 0, 0; 0, 0, 0; 0, 0, 1] : Matrix (Fin 3) (Fin 3) ℂ) ∈
+      iterZeroGap rotThree 2 := by
+    rw [mem_iterZeroGap_succ rotThree 1, mem_iterZeroGap_succ rotThree 0, rotThree_adjoint_E22]
+    exact ⟨rotThree_gap_E22, rotThree_gap_E00, Submodule.mem_top⟩
+  rw [← h, mem_iterZeroGap_succ rotThree 2, mem_iterZeroGap_succ rotThree 1,
+    mem_iterZeroGap_succ rotThree 0, rotThree_adjoint_E22, rotThree_adjoint_E00] at hA
+  exact rotThree_gap_B_ne hA.2.2.1
+
+/-- **At `N = 3` the least step from which every chain is constant lies between 3 and 6.** Every
+channel on `Fin 3` has its chain constant from step `3² - 3 = 6`
+(`iterZeroGap_stable_from_sq_sub_card`), and `rotThree` does not have it constant from step 2. -/
+theorem fin_three_step_bound_between :
+    (∀ (ι : Type*) [Fintype ι] (Φ : KrausChannel ι (Fin 3) (Fin 3)),
+        ∀ m, 6 ≤ m → iterZeroGap Φ m = iterZeroGap Φ 6) ∧
+      ∃ Φ : KrausChannel (Fin 3) (Fin 3) (Fin 3), iterZeroGap Φ 3 ≠ iterZeroGap Φ 2 :=
+  ⟨fun _ _ Φ => iterZeroGap_stable_from_sq_sub_card Φ,
+    ⟨rotThree, rotThree_iterZeroGap_three_ne_two⟩⟩
+
+end ThreeByThree
+
+end SymmetryLadderI.Bound

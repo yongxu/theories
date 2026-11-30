@@ -8,9 +8,9 @@
 
 执行一任务者，乃执行之部分之一区域，每次交付皆终于其中，或全程持守，或仅终时复得。各交付持守或复得他者所用者时合成成立，某交付改变其任务所未列者时可失败。交付所带者为全部可能之包含，而非扩大。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 2 | 1 | 3 | 0 | 2 | 0 | 2 | 0 of 4 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 2 | 1 | 3 | 0 | 2 | 0 | 1 | 2 | 1 of 5 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -32,6 +32,13 @@ An independent line counts sayings that come from one another (translation, comm
 ## Where they diverge from it or read it contrary
 
 ### Sanskrit (`san`)
+
+#### indian/nyaya
+
+- <span lang="san-Latn">na pradīpaprakāśasiddhivat tatsiddheḥ</span>  
+  Nyāyasūtra, 2.1.19–20, reply in 19, c. 2nd century BCE–4th century CE, layers disputed; cited; saying `s-indian-nyaya-lamp`, independent line 603
+  - **divergence**: No [regress], because the establishing of the means of knowing is like the establishing of a lamp's light (Nyāyasūtra 2.1.19, the reply to 2.1.17's objection that proving each means needs a further means). The record's matter is a regress of performers within one delivery: on a tower with no top, every delivery is had with the performers from some level up held, so only finitely many levels act. — The source grounds the end of the regress in the lamp, which shows itself and others: a mechanism the record does not have; the record's regress ends because a delivery is finite and the upper levels are held. Recognition set aside: establishing a means of knowing read as a delivery on a tower. Sibling s-indian-vatsyayana-lamp was read as scope against this record by row WT. (read by UR-L08 (Claude Opus))
+  - **checked** by a second reader
 
 #### indian/vedanta
 

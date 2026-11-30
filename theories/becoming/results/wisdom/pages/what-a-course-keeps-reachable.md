@@ -8,9 +8,9 @@
 
 覆盖即逐偏移比较进程保持可达者，它蕴含当下之包含，故仅带滞后之序才把持续扩大的范围置于起进程且当下更宽者之上，此判定 C 不定。在一分支见证上，实现之扩大与可达之扩大于一对进程方向相反。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 1 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -22,5 +22,5 @@ An independent line counts sayings that come from one another (translation, comm
 
 - <span lang="cmn-Hant">留有餘地</span>  
   《成語典》, 修訂本參考資料，留有餘地, modern attestation, earlier use undated; cited; saying `s-chinese-reserve-room`, independent line 83
-  - **divergence** (read under the wisdom `w-ruin-and-time`, of which this law is a case): Leave room to maneuver. — Leaving room to maneuver includes keeping resources available for a later need. Re-read under the defined relations (registry at 2fabada680): The injunction to leave room for maneuver asks someone to preserve a reserve, beyond the bound on how long a reserve already held can carry activity. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The idiom enjoins leaving future moves available, adding counsel to the comparison of what courses keep reachable; case changed from reserve-defers-ending to what-a-course-keeps-reachable. Version 4 re-read: step 3, divergence unchanged. Covering compares what different courses keep reachable. The idiom advises someone to leave that room when choosing a course. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
+  - **divergence** (read under the wisdom `w-ruin-and-time`, of which this law is a case): That in speaking or acting one should leave room to manoeuvre, not going to the limit: a configuration covers another where every course from the other is included by some course from it, and covering implies inclusion now (Reaching.Covers, a definition; Reaching.Covers.now, a consequence); nothing is added to the whole possible along a course, and a step losing a possibility has no way back (Run.possible_of_later, Run.not_possible_returns, consequences). The record compares what courses keep reachable and demands no keeping of room. — Leaving room to maneuver includes keeping resources available for a later need. Re-read under the defined relations (registry at 2fabada680): The injunction to leave room for maneuver asks someone to preserve a reserve, beyond the bound on how long a reserve already held can carry activity. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The idiom enjoins leaving future moves available, adding counsel to the comparison of what courses keep reachable; case changed from reserve-defers-ending to what-a-course-keeps-reachable. Version 4 re-read: step 3, divergence unchanged. Covering compares what different courses keep reachable. The idiom advises someone to leave that room when choosing a course. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30; v6 re-read r-wd-v6-2026-11-30 (Opus, six lanes; second reader on changes and witnesses))
   - **checked** by a second reader

@@ -1,0 +1,110 @@
+import Becoming.WeightedCourses
+
+/-!
+# The parity form and the separation principle, under unique choice into `Bool` (row OE, P1)
+
+*AI-written, 30 November 2026, by board row OE at Ren's word "push the frontier further finish the
+still open". A study file of row SY (`joined-9/`), not registered. It uses no axiom: every
+principle below is a premise.*
+
+Row SY's register entry P1 (`review/REGISTER-SIX.md`) asks whether the two-claim parity form for
+claims listed without repetition, asked for every type, is exactly the separation principle
+(distinct points are told apart by some map to `Bool`). PAR proved one half
+(`distinct_form_of_separated`) and, for the other, that two different inseparable points would
+give weak excluded middle (`distinct_form_gives_wem`, with function extensionality on empty
+domains, `fe`). The register records that weak excluded middle gives no `Bool`-valued separating
+map in Lean's logic, since a `Prop` disjunction does not eliminate into `Bool` and there is no
+unique choice.
+
+This file supplies exactly that step as a premise and closes P1 under it:
+
+- `UniqueChoiceBool`: a relation from a type to `Bool` that holds of exactly one value at each
+  point is the graph of a function. It is a premise here, not an axiom; classically it holds.
+- `separating_of_wem_of_uniqueChoice`: under it, weak excluded middle at the propositions
+  `z = x` alone tells two different points apart by a map to `Bool` (the characteristic map of
+  `¬ ¬ z = x`).
+- `distinct_form_gives_separated_of_uniqueChoice`: so the two-claim form gives the separation
+  principle, given `fe` and unique choice into `Bool`.
+- `distinct_form_iff_separated_of_uniqueChoice`: with PAR's `distinct_form_of_separated`, the
+  form is exactly the separation principle under these two premises. This is register P1's end
+  form with unique choice into `Bool` added.
+
+What stays open is P1 in the choice-free fragment (no `Classical.choice`), the setting of the
+axiom-free core: whether the form gives the separation principle there with no unique choice.
+With `Classical.choice`, unique choice into `Bool`, weak excluded middle and the separation
+principle are all theorems, so P1 is closed trivially in the repository's classical files; the
+question has content only without choice. Showing that the form does not give the principle
+there would need a model of the choice-free fragment in which the form holds and some two
+different points are inseparable, such as one where weak excluded middle holds and unique choice
+into `Bool` fails. Such a model is not stated in Lean here (register P2 to P4 and R1 record the
+same kind of gap).
+
+The premise `fe` is provable from function extensionality (`funext fun a => (na a).elim`), at the
+cost of the axiom `Quot.sound` through `funext`. It is kept as a premise, as in PAR's file, so
+that every theorem here depends on no axiom.
+-/
+
+namespace Becoming.WeightedCourses
+
+/-- **Unique choice into `Bool`**: a relation from a type to `Bool` that holds of exactly one value
+at each point is the graph of a function. A principle, used only as a premise. -/
+def UniqueChoiceBool : Prop :=
+  ∀ (C : Type) (R : C → Bool → Prop), (∀ z, ∃ b, R z b ∧ ∀ b', R z b' → b' = b) →
+    ∃ e : C → Bool, ∀ z, R z (e z)
+
+/-- **Under unique choice into `Bool`, weak excluded middle at `z = x` tells two different points
+apart.** If `¬ x = y`, every `z` has `¬ z = x ∨ ¬ ¬ z = x` (weak excluded middle at the
+propositions `z = x`, a premise weaker than weak excluded middle), and unique choice into `Bool`
+holds, then no map `e : C → Bool` takes one value at `x` and `y` is false, i.e. some map tells them
+apart: the relation "`b = true` and `¬ ¬ z = x`, or `b = false` and `¬ z = x`" holds of exactly
+one value at each `z`, and its function sends `x` to `true` and `y` to `false`. No axiom. -/
+theorem separating_of_wem_of_uniqueChoice (uc : UniqueChoiceBool) {C : Type} {x : C}
+    (wem : ∀ z : C, ¬ z = x ∨ ¬ ¬ z = x) {y : C} (ne : ¬ x = y) :
+    ¬ ∀ e : C → Bool, e x = e y := fun all =>
+  match uc C (fun z b => (b = true ∧ ¬ ¬ z = x) ∨ (b = false ∧ ¬ z = x)) (fun z =>
+      match wem z with
+      | .inl n => ⟨false, .inr ⟨rfl, n⟩, fun _ r => match r with
+          | .inl ⟨_, nn⟩ => (nn n).elim
+          | .inr ⟨h, _⟩ => h⟩
+      | .inr nn => ⟨true, .inl ⟨rfl, nn⟩, fun _ r => match r with
+          | .inl ⟨h, _⟩ => h
+          | .inr ⟨_, n⟩ => (nn n).elim⟩) with
+  | ⟨e, he⟩ =>
+    have ex : e x = true := match he x with
+      | .inl ⟨h, _⟩ => h
+      | .inr ⟨_, n⟩ => (n rfl).elim
+    have ey : e y = false := match he y with
+      | .inl ⟨_, nn⟩ => (nn fun h => ne h.symm).elim
+      | .inr ⟨h, _⟩ => h
+    Bool.noConfusion (show true = false from ex.symm.trans ((all e).trans ey))
+
+/-- **The two-claim form for claims listed without repetition gives the separation principle,
+under unique choice into `Bool`**, with function extensionality on empty domains as a premise:
+two different inseparable points would give weak excluded middle (`distinct_form_gives_wem`),
+which under unique choice into `Bool` separates them (`separating_of_wem_of_uniqueChoice`). No
+axiom. -/
+theorem distinct_form_gives_separated_of_uniqueChoice (uc : UniqueChoiceBool)
+    (fe : ∀ A : Prop, ¬ A → (fun _ : A => false) = fun _ => true)
+    (h : ∀ (K C : Type) (S : ParitySystem K C) (k : K), Distinct S.claims → EvenClosed S k →
+      ((∀ v, S.value k v = false) ∨
+        ∃ c₁ c₂, c₁ ∈ S.claims ∧ c₂ ∈ S.claims ∧ ∀ v, S.value k v = addParity (v c₁) (v c₂))) :
+    ∀ (C : Type) (x y : C), ¬ x = y → ¬ ∀ e : C → Bool, e x = e y :=
+  fun _ _ _ ne all =>
+    separating_of_wem_of_uniqueChoice uc (fun z => distinct_form_gives_wem fe h ne all (z = _))
+      ne all
+
+/-- **Register P1's end form, under unique choice into `Bool`.** Given function extensionality on
+empty domains and unique choice into `Bool`, the two-claim form for claims listed without
+repetition, asked for every type, holds exactly where the separation principle does: one way is
+PAR's `distinct_form_of_separated` (no premise), the other is
+`distinct_form_gives_separated_of_uniqueChoice`. No axiom. Without unique choice into `Bool`, in
+the choice-free fragment, the question stays open (with `Classical.choice` it is trivial). -/
+theorem distinct_form_iff_separated_of_uniqueChoice (uc : UniqueChoiceBool)
+    (fe : ∀ A : Prop, ¬ A → (fun _ : A => false) = fun _ => true) :
+    (∀ (K C : Type) (S : ParitySystem K C) (k : K), Distinct S.claims → EvenClosed S k →
+      ((∀ v, S.value k v = false) ∨
+        ∃ c₁ c₂, c₁ ∈ S.claims ∧ c₂ ∈ S.claims ∧ ∀ v, S.value k v = addParity (v c₁) (v c₂))) ↔
+      ∀ (C : Type) (x y : C), ¬ x = y → ¬ ∀ e : C → Bool, e x = e y :=
+  ⟨distinct_form_gives_separated_of_uniqueChoice uc fe, distinct_form_of_separated⟩
+
+end Becoming.WeightedCourses

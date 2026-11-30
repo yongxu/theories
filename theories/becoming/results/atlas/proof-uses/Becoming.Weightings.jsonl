@@ -151,7 +151,7 @@
 {"name": "Becoming.Flow.take_le_storeFall", "uses": ["Becoming.Naturals.le_of_add_le_add_left", "Becoming.across", "Becoming.le_total_of_mem"]}
 {"name": "Becoming.Flow.taken_store", "uses": ["Becoming.Flow.rise_le_given", "Becoming.Naturals.add_left_cancel", "Becoming.across", "Becoming.excess_add_of_le"]}
 {"name": "Becoming.Flow.uptake_le_tiers", "uses": ["Becoming.Amounts.total_steps_le", "Becoming.Flow.accumulates_on", "Becoming.Flow.replenishment_le_uptake"]}
-{"name": "Becoming.Flow.withinFeeding_of_upTo", "uses": []}
+{"name": "Becoming.Flow.withinFeeding_of_upTo", "uses": ["Becoming.«保之所闭»", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.Framed.framing_alone", "uses": ["Becoming.Framed.increasing", "Becoming.Framed.widensBy", "Becoming.Weighting.reads_increasingAt"]}
 {"name": "Becoming.Framed.increasing", "uses": ["Becoming.Weighting.ranksNet_increasingAt"]}
 {"name": "Becoming.Framed.widensBy", "uses": []}

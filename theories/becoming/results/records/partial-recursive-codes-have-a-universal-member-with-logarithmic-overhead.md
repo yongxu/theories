@@ -63,7 +63,7 @@ Kleene's enumeration of the partial recursive functions with a universal functio
   - Preserved conditions: Fuel monotonicity (Code.evaln_mono); soundness of s with respect to K under that universal member. [KolmogorovCodes.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean)
 - related, not a proved adapter: [short-descriptions-by-counting](short-descriptions-by-counting.md). That record states no Berry or Chaitin limit; ShortDescriptions' module note names as the missing premise a decoder universal for the system's own runs with logarithmic overhead. exists_universal_word' gives one for Mathlib's codes, with overhead 2·size e + 1 in the bit length of the code number.
 
-**Used by:** [partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing](partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing.md)
+**Used by:** [no-partial-recursive-code-decides-diagonal-halting](no-partial-recursive-code-decides-diagonal-halting.md) · [partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing](partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing.md)
 
 <a id="sources--来源"></a>
 ### Sources

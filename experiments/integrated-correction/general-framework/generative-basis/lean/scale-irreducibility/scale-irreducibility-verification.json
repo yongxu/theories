@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "utc": "20261130T133705.935796Z",
+  "utc": "20261130T190644.674539Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "python_optimize": false,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/scale-irreducibility-checks/20261130T133705.935796Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/scale-irreducibility-checks/20261130T190644.674539Z",
   "target_module": "ScaleIrreducibility",
   "bridge_module": "ScaleIrreducibility",
   "package_modules": [
@@ -459,10 +459,10 @@
     "ScaleIrreducibility": "scale-irreducibility/ScaleIrreducibility.lean"
   },
   "source_sha256": {
-    "Becoming.Prelude": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
+    "Becoming.Prelude": "b2615ba25aad4c95207aedd6b8b8bf50049e1e17c075b87cf0f53687c223b391",
     "Becoming.Grammar": "cfba51cd3747dcd00f7cb25ad52fd3bd7cecc5f366913f89910a44a7e8448645",
     "Becoming.GrammarMap": "ff2f5d683a74d5d9fbc6f1042317a5e74d308cce8442ae2f52001790b5d39e2a",
-    "Becoming.GrammarLaws": "ad75f543221246585f178439d86fa8f0459bb5107edd4a3878a7179ff4cff0d4",
+    "Becoming.GrammarLaws": "1c5572b1787e8c9dc8c36a1cd047a7a75127f35d397d7b7d0971408616de8f56",
     "GenerativeCore": "e3daca1b729118fc309585a5d3ba1af60ac99cd80bab41e477aed204177069e8",
     "Becoming.Kernel.Modal": "914ec6c781db561690e9ec9e67f0c7a5ff328f5564972f9aeababd5ace9a207a",
     "Becoming.CoreHelpers": "158b265796c3b438d8331633057b6f978e11f966f0c3a3f6cc44b434a25a0ca4",
@@ -481,7 +481,7 @@
     "Becoming.Dependence": "6c522be9ffb1099e2cb1a97e9aa6fed196c6552f7c224b3c75fe965e6204ef80",
     "Becoming.Restoration": "1da0f5d666aed89645f7eab3206701c2e366470440693eda7728f478dc8fc114",
     "Becoming.Arising": "77e62221c4556f61fd75c45ca7f9e1cd8528f08c9e14f7bbbc86867e2f6d4c71",
-    "Becoming.Flow": "3e88ad9f714b60ef56bdec298d89aa8b843c4d225f07993ee39f022af3016e05",
+    "Becoming.Flow": "938203a7f0f9cc6a433bf5c2f5beecda8ff3deb37b2dea64f28af893de246304",
     "Becoming.Change": "537e5f614427fbb047400d2dc901a1ead289724ad69d7fe1e803d5522e1248a9",
     "Becoming.Evolution": "ff397af9f86d0a1e4e7546cb8072c350b4b34e8574a751f31f491b93af480e66",
     "Becoming.Population": "ff6f2ba5ddcb739270d987a8ddc145ff6075df55a987f7debddd75fe90796a2f",
@@ -529,7 +529,7 @@
     "Becoming.Laws": "705b301c0e12a4b8393cbc46f08ddd19b8b6240d747cd9122b0b3651a2212380",
     "Becoming.RelSpan": "5fc36cf1ad5e44259f19936abff2294baeff28263c74401a6e02ae2217a0be43",
     "Becoming.OplaxHistory": "6a55079416ecbeb4c8c860d09f533725590d204598bf98d23e285dd602e3fa60",
-    "ScaleIrreducibility.Core": "69a58cc2bb9b444e568dcb183bb0a28bc4baae6e12946dadf3eb2062abd6656d",
+    "ScaleIrreducibility.Core": "6935087abc4b28ce803f7378d01479f3132b171ba09999d7094eb6042811dc48",
     "FiniteProbKrylov": "b186b2c44be91e202630fa9f86c0a5610ee1b9eca95aad7f9000d755f615e99e",
     "Becoming.Joint": "f00f55338b2185622319a740c153d44fe0e66ee8cd30eda26565335e370b0e8f",
     "Becoming.Experiment": "7634077005d8a36d9d0a9c0f85fc408aa7a13a97aa6db60b43a5c4c722086045",
@@ -563,7 +563,7 @@
     "Becoming.BandRest": "80ae380b566152611eeb7993a85ab3a78d4e1841e8dda7498f2c2be57c818850",
     "Becoming.RegimeMargin": "6282ca8176071e7ede6eefb26b8e36cde9d21cb439c9e237cd84509a052008ad",
     "Becoming.WayStepCore": "418c8f9a8584e6cd996f0342a35529898268a3bc1137132d4ac2fee934f817ed",
-    "Becoming.MultiScaleViability": "79f71720264dd2de2ff5254c09d7b5af0d2312cfba53f8acd2d24570e4722386",
+    "Becoming.MultiScaleViability": "82bc79218876f09c56fba28f911133451be98f2cc761982c21837940858c8a79",
     "Becoming.PacedStock": "0b14f831060e163bb226c790ca1695ba2483fdfa322b55a71e8905cc3c63613c",
     "Becoming.Weighted": "5e682f2cd58cc360f36b8c45e04469a49e4c0309de508afdf058632d7248b497",
     "Becoming.Typicality": "42305f66dc2b31408accad4055bd0a764f9a221bc3b9574c505e9659c6df399f",
@@ -636,14 +636,14 @@
     "OperationalSpace.RealScale": "7375bc68272b5547295e8016fde49ba3f12e2519b799143a710912cd470370b0",
     "OperationalSpace.Base": "1896f4ebffe9bcdfd74c8df92c18be5168b4e2693769a7845bed0fa60bf66fa6",
     "UniversalKernel.Base": "280ad84ce0a068cf090ad1d8b193b60263170060842902e18072fbf0779c179b",
-    "UniversalKernel.UniversalLaws": "81ac2819deee622fd7c2cf4ac4accd6852391e2af8859e5feba70131e709f6d5",
+    "UniversalKernel.UniversalLaws": "b4f5814222730e48925f81e9e112f50b114c8418d8edf6aa05dbf0230a9fd6fb",
     "QuantumOperatorLayer.QuantumOperatorBase": "af90efe3c7b7baf0c7ca23abd90d2e2f381e8314351d4e9d8afa617f0e1e0b36",
     "QuantumOperatorLayer.IncompatibleObservables": "e39bed577d5d4c7b68ea946aa670cdb6782369c24aace0d118000286f0f55282",
     "QuantumOperatorLayer.SubalgebraBoundary": "540787972462b244afadae068fe1c26ef56cfeb8295a268211d049c9cc2cdfb1",
     "QuantumOperatorLayer.BellBlindness": "cfebecf027c0f1749af159e29c9980a377a5ea21413f4ba485578e45b6fea097",
     "QuantumOperatorLayer.PetzRecovery": "df4e7cfbb8e42fd70a0ca64a09b816cd16a6437eaa9f404f304192fc5b2f08ed",
     "QuantumOperatorLayer.QuantumCommutativeBridge": "596e902d6f43b0afe5177176140487940f9f5d600149d113df4457054b04ccc2",
-    "QuantumOperatorLayer.EvaluativeFirewallBridge": "601b38fbb073214a28bc87aafed68f7dd3eebd68987277b5aad181f87c0a6ace",
+    "QuantumOperatorLayer.EvaluativeFirewallBridge": "2203f33ad2906fd5a1bd78fefd406619c9faecb91d87d8a741d5374dd53f8f87",
     "QuantumOperatorLayer": "9456a672e7d59f7c83a3cc094d05df7cb5c2cf8355be4f90518f59d5b2b3d2f0",
     "OperationalSpace.Classicality": "86b6d01d9c8a3fd2eac35bbbe9d1f1e8282c959ecacb56ea48cecc2f1ad91fbe",
     "OperationalSpace.PureMarginalFactorization": "41c098507dc5d89795a0024c5f55c1b7552c5c83190629eb472f77730879c985",
@@ -653,13 +653,13 @@
     "Becoming.PremiseRecognition": "e999385c6e43ae7cdb0e64eb9be9fe397e43f2b0d6e3c1504b6bfddc703e12d2",
     "Becoming.HandoffOptionEntry": "935a9d00eed277f7c1e6ab9034a74e9f62fe6d714665dbdc86ea25298f622cfd",
     "OperationalSpace.Models.ClassicalL2": "c2e534adebfdfbf9f1afc0e48295c78e55a25e1f674390e3ee1793a020368ca4",
-    "OperationalSpace.Models.QuantumL3": "ca112781d9f3c3aa22809e34da8927133ca262f367d9df7ce28590abf0776f4e",
-    "UniversalKernel.ClassicalitySeparations": "cd570cbd90decf1ea010960a891da65f65a7918ade628501baf2a7d439666be0",
+    "OperationalSpace.Models.QuantumL3": "0b7a2d95460ace1ca50063ff903a28a00bae1902398187ff1d8c6d16e5ab6a81",
+    "UniversalKernel.ClassicalitySeparations": "c16eb0f222a864ee1fb0d3af2169c612557b35591ad1741c133ae9d4b61e06bb",
     "ScaleIrreducibility.OperatorBoundary": "f1aa3073d7da69622aae707e15c7a6b2a7e375610e2a9a38f1dd0507d5f26bb1",
     "Becoming.BoundedSignificance": "e02b71ef69f4d7ec07317c3b86ad68d9216989af880c8c21c7bb60773747e71b",
     "Becoming.Boundaries": "6f80291124914c32ad379e25853eea9bb56cf46138b870b7ef06988579ec1c72",
     "Becoming.GroupEnding": "2f0a1fa08ac31757e960a67b99a7e874c511de1a1d3ea187a6af336fa303501e",
-    "Becoming.Weightings": "baa55032382d30650508ba7ab44ce260ce50462e304494b44a002cf2acd7f799",
+    "Becoming.Weightings": "a5d64f8efe39394a48cfdf553489968ce74fb3135e3da9d38b98a2bd94a10287",
     "Becoming.StrainWorldCore": "4465ecf131972f1adc85780c18f89f3833cfecc870c0cb019d97b0b79676c253",
     "Becoming.CausalConeDownstream": "e458981348c1e0e8f90786ed5d02efe8b65dd56a5ea41814ea91ba56617fead8",
     "Becoming.StrainWorldConeBridge": "51041ee32518a2651d202c52602e918fc81c3bcce56972d8a75252034ea8a20b",
@@ -675,14 +675,14 @@
     "Becoming.Stock": "37efefc4afdd4ea21c31e60422ea63a4e8d74ce58e28bba1743512f1842bfa2c",
     "Becoming.Revision": "364b4b03df4f7c539e5f56bb978962afab2d7797f481a057e136f4ca1e192caf",
     "Becoming.OpenedCorrection": "b1d5b92dd61af5a0d12d3af51902c3f1c9f0f192cac2df358d0de23c299d360d",
-    "GenerativeViability.Core": "e113ed3701ac151db036fa5fb5dc7957777c6c88ed3d4e0506365e305a24a480",
+    "GenerativeViability.Core": "f122a223b4051a533dfce15330323c6c31d5f30ee2f790380708f38751704c8d",
     "Becoming.SharedEncounter": "ed0a94bbb864160194e3412ef712dfb0831bd489325208c6131ab8e1e5b28147",
     "ScaleIrreducibility.LearnedInterface": "aef4adbffd2782cdb3c3fe78d6153012fb181822345d77829cb8dd8c4aff9d2c",
     "ScaleIrreducibility": "5f19f929d8aeae156e6598be796029d9fc06fc3352d73f15693b4e01fa4b79a3"
   },
   "checker_sha256": "2946800607f98dbd37d7e60f5b99089d32d8c18590516b60bc2f8d9e6b24997a",
   "tamper_script_sha256": "547c7f9d83aeb85b4f735123058ba23913e42ad2981159043af4462ed095045e",
-  "source_commit": "6d1c05dc9a64cfb0445ac64b0372719810a6bfad",
+  "source_commit": "cd684c0dfd14479ad4ca1d6bce61de909037c94f",
   "scope": "L1-L3-constructive (Core strictly 0-axiom; L2/L3 standard Mathlib axioms)",
   "lean_steps": [
     {
@@ -691,8 +691,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261130T161415.483823Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -721,7 +721,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -741,7 +741,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -751,7 +751,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261129T153140.232351Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -761,7 +761,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -771,7 +771,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -781,7 +781,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261129T153140.232351Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -791,7 +791,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -801,7 +801,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T092844.377376Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -811,7 +811,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -821,7 +821,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -841,7 +841,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -851,7 +851,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -861,7 +861,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -871,7 +871,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -881,7 +881,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -891,7 +891,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -901,7 +901,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -911,7 +911,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -921,7 +921,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -931,7 +931,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -941,7 +941,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -951,7 +951,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -961,7 +961,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -971,7 +971,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -981,7 +981,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -991,7 +991,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1001,7 +1001,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1011,7 +1011,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1021,7 +1021,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1031,7 +1031,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1041,7 +1041,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1051,7 +1051,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1061,7 +1061,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1071,7 +1071,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1081,7 +1081,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1091,7 +1091,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1101,7 +1101,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1121,7 +1121,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1131,7 +1131,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1141,7 +1141,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1151,7 +1151,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1161,8 +1161,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
+        "utc": "20261130T161528.069747Z",
+        "checker": "open-ontology"
       }
     },
     {
@@ -1171,8 +1171,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
+        "utc": "20261130T161528.069747Z",
+        "checker": "open-ontology"
       }
     },
     {
@@ -1181,7 +1181,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1191,7 +1191,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1201,7 +1201,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1211,7 +1211,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1221,7 +1221,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1231,7 +1231,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1241,7 +1241,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1251,7 +1251,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1261,7 +1261,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1271,7 +1271,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1281,7 +1281,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1291,7 +1291,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1301,7 +1301,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1311,7 +1311,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1321,7 +1321,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1331,7 +1331,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1341,7 +1341,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1351,8 +1351,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
+        "utc": "20261130T161528.069747Z",
+        "checker": "open-ontology"
       }
     },
     {
@@ -1361,7 +1361,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1371,7 +1371,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261129T153140.232351Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1381,13 +1381,13 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
     {
       "module": "ScaleIrreducibility.Core",
-      "seconds": 1.853,
+      "seconds": 1.72,
       "exit": 0,
       "clean_output": true
     },
@@ -1407,7 +1407,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1417,7 +1417,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1427,7 +1427,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1437,7 +1437,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1447,7 +1447,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1457,7 +1457,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1467,7 +1467,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261129T153140.232351Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1477,7 +1477,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1487,8 +1487,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261130T161415.483823Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1497,7 +1497,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1507,7 +1507,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1517,7 +1517,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1527,8 +1527,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
+        "utc": "20261130T161528.069747Z",
+        "checker": "open-ontology"
       }
     },
     {
@@ -1537,7 +1537,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1547,7 +1547,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1557,7 +1557,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1567,7 +1567,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1577,7 +1577,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1587,7 +1587,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1607,7 +1607,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1617,7 +1617,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1627,7 +1627,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1637,7 +1637,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1647,7 +1647,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1657,7 +1657,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1667,7 +1667,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1677,7 +1677,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1687,7 +1687,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1697,35 +1697,39 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
     {
       "module": "Becoming.RegimeMargin",
-      "seconds": 3.017,
-      "exit": 0,
-      "clean_output": true
-    },
-    {
-      "module": "Becoming.WayStepCore",
-      "seconds": 0.949,
-      "exit": 0,
-      "clean_output": true
-    },
-    {
-      "module": "Becoming.MultiScaleViability",
       "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
     {
+      "module": "Becoming.WayStepCore",
+      "seconds": 0.0,
+      "exit": 0,
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T161415.483823Z",
+        "checker": "scale-irreducibility"
+      }
+    },
+    {
+      "module": "Becoming.MultiScaleViability",
+      "seconds": 2.59,
+      "exit": 0,
+      "clean_output": true
+    },
+    {
       "module": "Becoming.PacedStock",
-      "seconds": 3.479,
+      "seconds": 2.924,
       "exit": 0,
       "clean_output": true
     },
@@ -1735,7 +1739,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1745,7 +1749,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1755,7 +1759,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1765,7 +1769,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1775,7 +1779,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1795,7 +1799,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1815,7 +1819,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1825,7 +1829,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1835,8 +1839,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
+        "utc": "20261130T161528.069747Z",
+        "checker": "open-ontology"
       }
     },
     {
@@ -1845,8 +1849,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261130T161415.483823Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -1855,7 +1859,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1865,7 +1869,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1875,7 +1879,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1885,8 +1889,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
+        "utc": "20261130T161528.069747Z",
+        "checker": "open-ontology"
       }
     },
     {
@@ -1895,7 +1899,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1905,7 +1909,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1915,7 +1919,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1925,7 +1929,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1935,8 +1939,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
+        "utc": "20261130T161528.069747Z",
+        "checker": "open-ontology"
       }
     },
     {
@@ -1945,7 +1949,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1955,7 +1959,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1965,7 +1969,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1975,8 +1979,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
+        "utc": "20261130T161528.069747Z",
+        "checker": "open-ontology"
       }
     },
     {
@@ -1985,7 +1989,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1995,7 +1999,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2005,7 +2009,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2015,7 +2019,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2025,7 +2029,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2035,7 +2039,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2045,7 +2049,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2055,7 +2059,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2065,7 +2069,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2075,7 +2079,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2085,7 +2089,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2095,7 +2099,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2105,7 +2109,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2115,7 +2119,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2125,7 +2129,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2135,7 +2139,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2145,7 +2149,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2155,8 +2159,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
+        "utc": "20261130T161528.069747Z",
+        "checker": "open-ontology"
       }
     },
     {
@@ -2165,7 +2169,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2175,8 +2179,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261130T161415.483823Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2185,7 +2189,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2195,7 +2199,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2205,7 +2209,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2215,7 +2219,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2225,7 +2229,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2235,25 +2239,25 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
+        "utc": "20261130T161528.069747Z",
+        "checker": "open-ontology"
       }
     },
     {
       "module": "Becoming.OpenComposition",
-      "seconds": 3.524,
+      "seconds": 3.509,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.AdaptiveLoops",
-      "seconds": 3.876,
+      "seconds": 3.132,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "AlignmentReals",
-      "seconds": 15.599,
+      "seconds": 11.651,
       "exit": 0,
       "clean_output": true
     },
@@ -2263,7 +2267,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2273,19 +2277,19 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
+        "utc": "20261130T161528.069747Z",
+        "checker": "open-ontology"
       }
     },
     {
       "module": "Becoming.CausalAbstraction",
-      "seconds": 3.683,
+      "seconds": 3.033,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.PolyCompositionCore",
-      "seconds": 3.033,
+      "seconds": 2.039,
       "exit": 0,
       "clean_output": true
     },
@@ -2295,7 +2299,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2305,7 +2309,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2315,7 +2319,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2325,8 +2329,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261130T161415.483823Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2335,37 +2339,37 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
     {
       "module": "Becoming.Reconfiguration",
-      "seconds": 2.69,
+      "seconds": 1.813,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.PolyComposition",
-      "seconds": 7.223,
+      "seconds": 4.572,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.OplaxHistoryBridges",
-      "seconds": 0.796,
+      "seconds": 0.772,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "ObservationalFidelity",
-      "seconds": 8.47,
+      "seconds": 7.802,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "ScaleIrreducibility.ContinuousMargin",
-      "seconds": 11.559,
+      "seconds": 9.374,
       "exit": 0,
       "clean_output": true
     },
@@ -2375,7 +2379,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2385,7 +2389,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2395,19 +2399,15 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
     {
       "module": "UniversalKernel.UniversalLaws",
-      "seconds": 0.0,
+      "seconds": 14.074,
       "exit": 0,
-      "clean_output": true,
-      "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
-      }
+      "clean_output": true
     },
     {
       "module": "QuantumOperatorLayer.QuantumOperatorBase",
@@ -2421,43 +2421,43 @@
     },
     {
       "module": "QuantumOperatorLayer.IncompatibleObservables",
-      "seconds": 16.169,
+      "seconds": 15.276,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "QuantumOperatorLayer.SubalgebraBoundary",
-      "seconds": 37.353,
+      "seconds": 48.764,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "QuantumOperatorLayer.BellBlindness",
-      "seconds": 23.056,
+      "seconds": 22.76,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "QuantumOperatorLayer.PetzRecovery",
-      "seconds": 36.859,
+      "seconds": 48.563,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "QuantumOperatorLayer.QuantumCommutativeBridge",
-      "seconds": 8.488,
+      "seconds": 9.338,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "QuantumOperatorLayer.EvaluativeFirewallBridge",
-      "seconds": 10.941,
+      "seconds": 24.599,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "QuantumOperatorLayer",
-      "seconds": 7.422,
+      "seconds": 4.066,
       "exit": 0,
       "clean_output": true
     },
@@ -2467,13 +2467,13 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
     {
       "module": "OperationalSpace.PureMarginalFactorization",
-      "seconds": 9.558,
+      "seconds": 11.591,
       "exit": 0,
       "clean_output": true
     },
@@ -2483,8 +2483,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261130T161415.483823Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2493,7 +2493,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2503,51 +2503,43 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
     {
       "module": "Becoming.PremiseRecognition",
-      "seconds": 0.0,
+      "seconds": 1.825,
       "exit": 0,
-      "clean_output": true,
-      "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
-      }
+      "clean_output": true
     },
     {
       "module": "Becoming.HandoffOptionEntry",
-      "seconds": 0.0,
+      "seconds": 1.543,
       "exit": 0,
-      "clean_output": true,
-      "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
-      }
+      "clean_output": true
     },
     {
       "module": "OperationalSpace.Models.ClassicalL2",
-      "seconds": 14.5,
+      "seconds": 13.642,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "OperationalSpace.Models.QuantumL3",
-      "seconds": 11.108,
+      "seconds": 10.046,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "UniversalKernel.ClassicalitySeparations",
-      "seconds": 8.645,
+      "seconds": 5.031,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "ScaleIrreducibility.OperatorBoundary",
-      "seconds": 5.276,
+      "seconds": 4.975,
       "exit": 0,
       "clean_output": true
     },
@@ -2557,7 +2549,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2567,7 +2559,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2577,7 +2569,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2587,7 +2579,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2597,49 +2589,49 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
     {
       "module": "Becoming.CausalConeDownstream",
-      "seconds": 1.674,
+      "seconds": 1.24,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.StrainWorldConeBridge",
-      "seconds": 1.054,
+      "seconds": 0.628,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.EndogenousDetectionRace",
-      "seconds": 4.596,
+      "seconds": 3.045,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.EndogenousHeadroomDP",
-      "seconds": 1.515,
+      "seconds": 1.248,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.OpenEndedComposition",
-      "seconds": 2.541,
+      "seconds": 1.893,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.PulseSiteCapDiscovery",
-      "seconds": 1.891,
+      "seconds": 0.935,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.DynamicSiteCapDiscovery",
-      "seconds": 1.952,
+      "seconds": 0.966,
       "exit": 0,
       "clean_output": true
     },
@@ -2649,8 +2641,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261130T161415.483823Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2659,8 +2651,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261130T161415.483823Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -2669,7 +2661,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2679,7 +2671,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2689,7 +2681,7 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2699,8 +2691,8 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
+        "utc": "20261130T161528.069747Z",
+        "checker": "open-ontology"
       }
     },
     {
@@ -2709,13 +2701,13 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
     {
       "module": "GenerativeViability.Core",
-      "seconds": 3.358,
+      "seconds": 2.585,
       "exit": 0,
       "clean_output": true
     },
@@ -2725,19 +2717,19 @@
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T161415.483823Z",
         "checker": "scale-irreducibility"
       }
     },
     {
       "module": "ScaleIrreducibility.LearnedInterface",
-      "seconds": 0.904,
+      "seconds": 0.543,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "ScaleIrreducibility",
-      "seconds": 4.251,
+      "seconds": 3.497,
       "exit": 0,
       "clean_output": true
     }
@@ -2796,8 +2788,8 @@
       "layer_role": "L1-zero-axiom-core",
       "allowed_axioms": [],
       "axioms": [],
-      "theorems": 80,
-      "declaration_count": 119,
+      "theorems": 79,
+      "declaration_count": 118,
       "declarations": [
         {
           "name": "Becoming.ScaleIrreducibility.natBle_true_to_le",
@@ -3388,15 +3380,10 @@
           "name": "Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds",
           "kind": "theorem",
           "axioms": []
-        },
-        {
-          "name": "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails",
-          "kind": "theorem",
-          "axioms": []
         }
       ],
       "environment_audit": {
-        "module_constants": 405,
+        "module_constants": 404,
         "source_private_declarations": 0,
         "compiler_private_constants": 0,
         "axioms": [],
@@ -3894,11 +3881,11 @@
     }
   ],
   "tampers_checked": true,
-  "elapsed_seconds": 205.165,
+  "elapsed_seconds": 211.902,
   "artifact_sha256": {
     "ScaleIrreducibility.ContinuousMargin.lean": "92fdcf43009268e1976394f1822b1a671b634f384340e84f929c09dec7ec085f",
     "ScaleIrreducibility.ContinuousMargin.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "ScaleIrreducibility.Core.lean": "69a58cc2bb9b444e568dcb183bb0a28bc4baae6e12946dadf3eb2062abd6656d",
+    "ScaleIrreducibility.Core.lean": "6935087abc4b28ce803f7378d01479f3132b171ba09999d7094eb6042811dc48",
     "ScaleIrreducibility.Core.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ScaleIrreducibility.LearnedInterface.lean": "aef4adbffd2782cdb3c3fe78d6153012fb181822345d77829cb8dd8c4aff9d2c",
     "ScaleIrreducibility.LearnedInterface.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -3911,7 +3898,7 @@
     "ScaleIrreducibilityContinuousMarginAudit.lean": "32632dce5e82c5b97dfe98bba639ff3e6951e50b9612d93fdaa6de978023b1e4",
     "ScaleIrreducibilityContinuousMarginAudit.log": "04b2fc7586154a07b970832c47e67506ad3e5ccb79acbad5f2b9f893e0f1e08d",
     "ScaleIrreducibilityCoreAudit.lean": "232f07f8b7b7e081430abc5853525b40694751ca510ccc1e21d9660fd8693b4b",
-    "ScaleIrreducibilityCoreAudit.log": "61d6c8af7eb297c0b2db2ada53eadc7a5f3e712288a4db1aa54d6e74f84f761f",
+    "ScaleIrreducibilityCoreAudit.log": "e67c0673e408dec3e1d0923363d40a7f830856665e8c060ae9c7e19cebdd5d6f",
     "ScaleIrreducibilityLearnedInterfaceAudit.lean": "95086c10a917ee90dcb6805c06f2da995f39c9934252dee7b8dbe45f67b3c559",
     "ScaleIrreducibilityLearnedInterfaceAudit.log": "92d7dd54125fad1a0995942b227295af78f5b51bff2ddd6da02a965a77a12386",
     "ScaleIrreducibilityOperatorBoundaryAudit.lean": "057fbac9def604fcbf7c5b0f18953b0b11ef6f0ac94d8349486d885c391ed3f1",

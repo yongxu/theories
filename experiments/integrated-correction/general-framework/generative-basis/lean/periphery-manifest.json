@@ -160,6 +160,20 @@
       "record": "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step"
     },
     {
+      "module": "Representation.PerronIrreducible",
+      "region": "method",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "representation/Representation/PerronIrreducible.lean",
+      "receipt": "representation/perron-irreducible-verification.json",
+      "checker": "representation/check_perron_irreducible.py",
+      "record": "irreducible-web-outer-eigenvalues-are-rate-times-period-roots-positive-power-iff-period-one"
+    },
+    {
       "module": "SlowingDown",
       "region": "map",
       "layer": "bridges-domain",
@@ -228,6 +242,20 @@
       "receipt": "description-complexity/kolmogorov-pairing-verification.json",
       "checker": "description-complexity/check_kolmogorov_pairing.py",
       "record": "partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing"
+    },
+    {
+      "module": "KolmogorovHalting",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "description-complexity/KolmogorovHalting.lean",
+      "receipt": "description-complexity/kolmogorov-halting-verification.json",
+      "checker": "description-complexity/check_kolmogorov_halting.py",
+      "record": "no-partial-recursive-code-decides-diagonal-halting"
     },
     {
       "module": "LinearInternalModel",
@@ -521,6 +549,76 @@
       "source": "layer-joins/LayerJoins/GeneratedCones.lean",
       "receipt": "layer-joins/generated-cones-verification.json",
       "checker": "layer-joins/check_generated_cones.py",
+      "record": "pairwise-tables-and-independent-generating-points"
+    },
+    {
+      "module": "LayerJoins.FiniteSeparation",
+      "region": "knowing",
+      "layer": "L0-universal",
+      "package": "BecomingUniversal",
+      "role": "cross-layer-join",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "layer-joins/LayerJoins/FiniteSeparation.lean",
+      "receipt": "layer-joins/finite-separation-verification.json",
+      "checker": "layer-joins/check_finite_separation.py",
+      "record": "pairwise-tables-and-independent-generating-points"
+    },
+    {
+      "module": "LayerJoins.FinitelyGeneratedCones",
+      "region": "knowing",
+      "layer": "L0-universal",
+      "package": "BecomingUniversal",
+      "role": "cross-layer-join",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "layer-joins/LayerJoins/FinitelyGeneratedCones.lean",
+      "receipt": "layer-joins/finitely-generated-cones-verification.json",
+      "checker": "layer-joins/check_finitely_generated_cones.py",
+      "record": "pairwise-tables-and-independent-generating-points"
+    },
+    {
+      "module": "LayerJoins.DualClosed",
+      "region": "knowing",
+      "layer": "L0-universal",
+      "package": "BecomingUniversal",
+      "role": "cross-layer-join",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "layer-joins/LayerJoins/DualClosed.lean",
+      "receipt": "layer-joins/dual-closed-verification.json",
+      "checker": "layer-joins/check_dual_closed.py",
+      "record": "pairwise-tables-and-independent-generating-points"
+    },
+    {
+      "module": "LayerJoins.ClosedCones",
+      "region": "knowing",
+      "layer": "L0-universal",
+      "package": "BecomingUniversal",
+      "role": "cross-layer-join",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "layer-joins/LayerJoins/ClosedCones.lean",
+      "receipt": "layer-joins/closed-cones-verification.json",
+      "checker": "layer-joins/check_closed_cones.py",
+      "record": "pairwise-tables-and-independent-generating-points"
+    },
+    {
+      "module": "LayerJoins.DiscCone",
+      "region": "knowing",
+      "layer": "L0-universal",
+      "package": "BecomingUniversal",
+      "role": "cross-layer-join",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "layer-joins/LayerJoins/DiscCone.lean",
+      "receipt": "layer-joins/disc-cone-verification.json",
+      "checker": "layer-joins/check_disc_cone.py",
       "record": "pairwise-tables-and-independent-generating-points"
     },
     {

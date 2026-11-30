@@ -1,0 +1,440 @@
+{
+ "record": "coupled-regimes",
+ "owner": "WD",
+ "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md)",
+ "checked_by": "a second Opus session for row WD, 1 December 2026, entry by entry against the Lean (SECOND-READ-1.md, SECOND-READ-2.md); its fixes applied by row WD's session",
+ "entries": [
+  {
+   "id": "order-kept",
+   "kind": "region",
+   "where": {
+    "en": "Two conditions in any amounts with a draw (amounts linearly ordered, with a truncated difference: what is left of a once b is taken, nothing where b is not within a). Each draw takes first, as much as there is; each condition's next level is what its draw leaves of it with what it gives, and each giving is a law of what the draws leave of both. Mutual support: each giving rises with what is left of each. For the ending clause: a part of the state that keeps the order of states (for example either level), and a state at or below another in both levels.",
+    "zh": "两个条件，在任何带汲取的量中（量线性有序且有截断差：自 a 取 b 后所余，b 不在 a 之内时为无）。各汲取先取，有多少取多少；各条件的下一水平是其汲取所余加上它所给，各所给是两者汲取所余之律。相互支持：各所给随两者所余而升。就终结一句而言：所读的状态之一部分保持状态之序（例如任一水平），且一个状态在两个水平上皆处于或低于另一个。"
+   },
+   "proves": {
+    "en": "Every coupled step keeps the order of states: a state at or below another in both levels stays so after the step, and the runs from the two stay so at every step. So a condition that ends (is nothing from some step on) from a state ends from every state at or below it in both levels.",
+    "zh": "每个耦合之步都保持状态之序：在两个水平上皆处于或低于另一状态的状态，步后仍然如此，自两者出发的运行在每一步皆如此。故自一状态终结（自某步起为无）的条件，自两个水平上皆处于或低于它的每个状态终结。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RegimeMargin.Drawn",
+    "Becoming.RegimeMargin.Drawn.Rises",
+    "Becoming.RegimeMargin.Drawn.Below",
+    "Becoming.RegimeMargin.Drawn.sub_mono",
+    "Becoming.RegimeMargin.Coupled.left",
+    "Becoming.RegimeMargin.Coupled.step",
+    "Becoming.RegimeMargin.Coupled.Ends",
+    "Becoming.RegimeMargin.Coupled.step_mono",
+    "Becoming.RegimeMargin.Coupled.run_below",
+    "Becoming.RegimeMargin.Coupled.ends_of_below",
+    "Becoming.RegimeMargin.Coupled.pair_rises",
+    "Becoming.RegimeMargin.Coupled.ends_pair",
+    "Becoming.RegimeMargin.Coupled.Indexed.step_mono",
+    "Becoming.RegimeMargin.Coupled.Indexed.run_below",
+    "Becoming.RegimeMargin.Coupled.Indexed.ends_of_below"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RegimeMargin.Coupled.MutualActivation.saves"
+   }
+  },
+  {
+   "id": "order-broken",
+   "kind": "region",
+   "where": {
+    "en": "Whole numbers, draws of one each. The first gives one where at least one is left of it and nothing of the second, otherwise nothing; the second gives one where nothing is left of the first and at least one of it, otherwise nothing. Each giving falls as what is left of the other rises; there is no mutual support.",
+    "zh": "整数，各汲取为一。第一个在其所余至少为一且第二个一无所余处给一，否则给无；第二个在第一个一无所余且其所余至少为一处给一，否则给无。各所给随对方所余上升而降；无相互支持。"
+   },
+   "proves": {
+    "en": "One constructed pair: the first's giving does not rise with what is left; the coupled step keeps a band up to two; the first does not end from two and nothing, nor the second from nothing and two; from two and two both end, though two and nothing lies below two and two. With the band at two, the first's threshold is two with its partner at nothing and three with its partner at two: it rises with the partner.",
+    "zh": "一个构造的对：第一个的所给不随所余而升；耦合之步保持至二的带；第一个自二与无不终结，第二个自无与二亦不终结；自二与二两者皆终结，而二与无在二与二之下。带为二时，第一个的阈值在伙伴为无时为二，伙伴为二时为三：随伙伴上升而升。"
+   },
+   "extent": "every",
+   "basis": "example",
+   "declarations": [
+    "Becoming.RegimeMargin.Coupled.MutualInhibition.first",
+    "Becoming.RegimeMargin.Coupled.MutualInhibition.second",
+    "Becoming.RegimeMargin.Coupled.MutualInhibition.first_le",
+    "Becoming.RegimeMargin.Coupled.MutualInhibition.second_le",
+    "Becoming.RegimeMargin.Coupled.MutualInhibition.band",
+    "Becoming.RegimeMargin.Coupled.MutualInhibition.breaks_order",
+    "Becoming.RegimeMargin.Coupled.threshold",
+    "Becoming.RegimeMargin.Coupled.Band"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RegimeMargin.Coupled.MutualInhibition.breaks_order"
+   }
+  },
+  {
+   "id": "rests-in-band",
+   "kind": "region",
+   "where": {
+    "en": "Whole numbers. Two conditions under draws H₁ and H₂, each taken first, as much as there is; mutual support (each giving rises with what is left of each); a band up to hi that the coupled step keeps (every state with both levels at most hi steps to a state with both levels at most hi); a start with both levels at most hi.",
+    "zh": "整数。两个条件在汲取 H₁ 与 H₂ 之下，各先取，有多少取多少；相互支持（各所给随两者所余而升）；耦合之步所保持的至 hi 的带（两个水平皆至多 hi 的每个状态，一步后两个水平皆至多 hi）；起点两个水平皆至多 hi。"
+   },
+   "proves": {
+    "en": "Every run from such a start stays within the band; at every state in the band each condition gives at most its draw; what each draw leaves never rises from one step to the next; once what the draws leave of both repeats across a step, the run is still from the next step on. These four are stated for a web of conditions (Coupled.Indexed) and hold of the pair read as the web indexed by two (pair_run, band_web). The run is still from some step at most one more than what the draws leave of both at the start, added, so at most 2 hi + 1 (rests_by, comes_to_rest, stated for the pair).",
+    "zh": "自此起点的每个运行都留在带内；在带内的每个状态，各条件所给不超过其汲取；各汲取所余逐步从不上升；一旦两者的汲取所余跨一步重复，运行自下一步起静止。此四者陈述于条件之网（Coupled.Indexed），对读作以二为指标之网的对成立（pair_run、band_web）。运行至多自起点两者汲取所余之和加一的某步起静止，故至多自第 2 hi + 1 步起（rests_by、comes_to_rest，陈述于对）。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RegimeMargin.Coupled.Band",
+    "Becoming.RegimeMargin.Coupled.Indexed.Band",
+    "Becoming.RegimeMargin.Coupled.band_web",
+    "Becoming.RegimeMargin.Coupled.pair_run",
+    "Becoming.RegimeMargin.Coupled.pair_rises",
+    "Becoming.RegimeMargin.Coupled.given_within",
+    "Becoming.RegimeMargin.Coupled.left_le",
+    "Becoming.RegimeMargin.Coupled.Indexed.within_draw",
+    "Becoming.RegimeMargin.Coupled.Indexed.run_within",
+    "Becoming.RegimeMargin.Coupled.Indexed.left_falls",
+    "Becoming.RegimeMargin.Coupled.Indexed.Pointwise",
+    "Becoming.RegimeMargin.Coupled.Indexed.pointwise_of_rises",
+    "Becoming.RegimeMargin.Coupled.Indexed.step_alike",
+    "Becoming.RegimeMargin.Coupled.Indexed.still_of_left",
+    "Becoming.RegimeMargin.Coupled.Indexed.rests_by",
+    "Becoming.RegimeMargin.Coupled.Indexed.comes_to_rest",
+    "Becoming.RegimeMargin.Coupled.pair_still",
+    "Becoming.RegimeMargin.Coupled.rests_by",
+    "Becoming.RegimeMargin.Coupled.comes_to_rest",
+    "Becoming.LastChange.StillFrom"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RegimeMargin.Coupled.MutualActivation.saves"
+   }
+  },
+  {
+   "id": "ends-below-threshold",
+   "kind": "region",
+   "where": {
+    "en": "As in rests-in-band (whole numbers, mutual support, a band up to hi the coupled step keeps), with the first's level x and its partner's level y both at most hi, and x below the first's threshold for y: the least level up to hi + 1 from which the first is not nothing at step 2 hi + 1, found by a finite search.",
+    "zh": "如 rests-in-band（整数、相互支持、耦合之步所保持的至 hi 的带），第一个的水平 x 与伙伴的水平 y 皆至多 hi，且 x 低于第一个对 y 的阈值：自其起第一个在第 2 hi + 1 步不为无的、至 hi + 1 的最小水平，由有限搜索求得。"
+   },
+   "proves": {
+    "en": "In every such run the first ends: the run is still from some step at most 2 hi + 1, and there the first is nothing. Whether it ends is read off its level at step 2 hi + 1.",
+    "zh": "每个这样的运行中第一个终结：运行至多自第 2 hi + 1 步的某步起静止，其时第一个为无。它是否终结由其在第 2 hi + 1 步的水平读出。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RegimeMargin.Coupled.ending",
+    "Becoming.RegimeMargin.Coupled.threshold",
+    "Becoming.RegimeMargin.Coupled.threshold_pair",
+    "Becoming.RegimeMargin.Coupled.ends_iff",
+    "Becoming.RegimeMargin.Coupled.ends_iff_below",
+    "Becoming.RegimeMargin.Coupled.fates",
+    "Becoming.RegimeMargin.Coupled.comes_to_rest",
+    "Becoming.RegimeMargin.Coupled.Band",
+    "Becoming.RegimeMargin.Coupled.Indexed.ends_iff",
+    "Becoming.RegimeMargin.Coupled.Indexed.ends_iff_below",
+    "Becoming.RegimeMargin.Coupled.Indexed.fates",
+    "Becoming.RegimeMargin.Coupled.Ends"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RegimeMargin.Coupled.MutualActivation.saves"
+   }
+  },
+  {
+   "id": "holds-from-threshold",
+   "kind": "region",
+   "where": {
+    "en": "As in ends-below-threshold, but with x at or above the first's threshold for y.",
+    "zh": "如 ends-below-threshold，但 x 处于或高于第一个对 y 的阈值。"
+   },
+   "proves": {
+    "en": "In every such run the first never ends: the run is still from some step at most 2 hi + 1, and there the first is something.",
+    "zh": "每个这样的运行中第一个永不终结：运行至多自第 2 hi + 1 步的某步起静止，其时第一个为有。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RegimeMargin.Coupled.ending",
+    "Becoming.RegimeMargin.Coupled.threshold",
+    "Becoming.RegimeMargin.Coupled.threshold_pair",
+    "Becoming.RegimeMargin.Coupled.ends_iff_below",
+    "Becoming.RegimeMargin.Coupled.fates",
+    "Becoming.RegimeMargin.Coupled.comes_to_rest",
+    "Becoming.RegimeMargin.Coupled.Band",
+    "Becoming.RegimeMargin.Coupled.Indexed.ends_iff_below",
+    "Becoming.RegimeMargin.Coupled.Indexed.fates",
+    "Becoming.RegimeMargin.Coupled.Ends"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RegimeMargin.Coupled.MutualActivation.saves"
+   }
+  },
+  {
+   "id": "threshold-exact",
+   "kind": "decides",
+   "where": {
+    "en": "Within a band up to hi that the coupled step keeps, under mutual support, in whole numbers, both levels at most hi: the first ends exactly where its level is below its threshold for its partner's level. The threshold does not rise as the partner's level rises up to hi; that a first level which holds with its partner at y holds with its partner higher, up to hi, is argued from this and ends_iff_below. Example: under the giving of one where at least one is left of each, draws of one and a band up to two, from two the first ends with its partner at nothing (threshold three) and holds with its partner at two (threshold two).",
+    "zh": "在耦合之步保持的至 hi 的带内，相互支持下，整数中，两个水平皆至多 hi：第一个恰在其水平低于其对伙伴水平之阈值处终结。阈值不随伙伴水平（至 hi）上升而升；伙伴在 y 时维持的第一个水平，伙伴更高（至 hi）时亦维持，是由此与 ends_iff_below 论证所得。例：两者所余皆至少为一处给一、汲取为一、带至二之下，自二出发，伙伴为无时第一个终结（阈值为三），伙伴为二时维持（阈值为二）。"
+   },
+   "form": "exactly-where",
+   "separates": [
+    "ends-below-threshold",
+    "holds-from-threshold"
+   ],
+   "declarations": [
+    "Becoming.RegimeMargin.Coupled.ends_iff_below",
+    "Becoming.RegimeMargin.Coupled.threshold",
+    "Becoming.RegimeMargin.Coupled.threshold_falls",
+    "Becoming.RegimeMargin.Coupled.fates",
+    "Becoming.RegimeMargin.Coupled.MutualActivation.giving",
+    "Becoming.RegimeMargin.Coupled.MutualActivation.giving_rises",
+    "Becoming.RegimeMargin.Coupled.MutualActivation.giving_le",
+    "Becoming.RegimeMargin.Coupled.MutualActivation.band",
+    "Becoming.RegimeMargin.Coupled.MutualActivation.saves"
+   ]
+  },
+  {
+   "id": "band-without-support-never-rests",
+   "kind": "region",
+   "where": {
+    "en": "Whole numbers, draws of one each. The first gives two where nothing is left of it and nothing where anything is left, reading only what is left of itself (a giving that does not rise); the second gives nothing. The coupled step keeps a band up to two. Start: the first at one, the second at nothing.",
+    "zh": "整数，各汲取为一。第一个在其一无所余处给二、有所余处给无，只读自身所余（不上升的所给）；第二个给无。耦合之步保持至二的带。起点：第一个为一，第二个为无。"
+   },
+   "proves": {
+    "en": "One constructed run: the first's giving does not rise with what is left, the band up to two is kept, and the run is not still from any step.",
+    "zh": "一个构造的运行：第一个的所给不随所余而升，至二的带得保持，运行自任何一步起皆不静止。"
+   },
+   "extent": "every",
+   "basis": "example",
+   "declarations": [
+    "Becoming.RegimeMargin.Coupled.alternation_never_rests",
+    "Becoming.RegimeMargin.Alternation.giving",
+    "Becoming.RegimeMargin.Alternation.keeps",
+    "Becoming.RegimeMargin.Alternation.alternates",
+    "Becoming.RegimeMargin.Coupled.first_regime",
+    "Becoming.RegimeMargin.Coupled.Band",
+    "Becoming.LastChange.StillFrom"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RegimeMargin.Coupled.alternation_never_rests"
+   }
+  },
+  {
+   "id": "support-within-band",
+   "kind": "decides",
+   "where": {
+    "en": "Within a band the coupled step keeps, in whole numbers, from a start in the band: mutual support is sufficient for the run to be still from some step at most 2 hi + 1; without it a run in a band can fail ever to be still (the alternation). Rest without mutual support also occurs: under mutual inhibition both conditions end from two and two (MutualInhibition.breaks_order), so from some step both levels are nothing and the run is still there (argued from both ending, not stated); so mutual support is not needed for rest.",
+    "zh": "在耦合之步所保持的带内，整数中，自带内起点：相互支持足以使运行至多自第 2 hi + 1 步的某步起静止；无相互支持时，带内的运行可以永不静止（交替）。无相互支持时也有静止：相互抑制下两者自二与二皆终结（MutualInhibition.breaks_order），故自某步起两个水平皆为无，运行在此静止（由两者皆终结论证所得，并非陈述）；故静止不需要相互支持。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "rests-in-band",
+    "band-without-support-never-rests"
+   ],
+   "declarations": [
+    "Becoming.RegimeMargin.Coupled.comes_to_rest",
+    "Becoming.RegimeMargin.Coupled.alternation_never_rests",
+    "Becoming.RegimeMargin.Coupled.MutualInhibition.breaks_order"
+   ]
+  },
+  {
+   "id": "cycle-beyond-band",
+   "kind": "region",
+   "where": {
+    "en": "Whole numbers, draws of one each. The first gives two where at least one is left of it and at least two of the second, otherwise nothing; the second gives two where at least two are left of the first and at least one of it, otherwise nothing. Both givings rise with what is left of each (mutual support), and each gives nothing wherever nothing is left of the other. The step keeps no band up to any hi of three or more. Start: two and three.",
+    "zh": "整数，各汲取为一。第一个在其所余至少为一且第二个所余至少为二处给二，否则给无；第二个在第一个所余至少为二且其所余至少为一处给二，否则给无。两个所给皆随两者所余而升（相互支持），各在对方一无所余处给无。耦合之步不保持任何至三或以上之 hi 的带。起点：二与三。"
+   },
+   "proves": {
+    "en": "One constructed pair: each alone ends from every level (the first from any level with the second at nothing, the second from any level with the first at nothing); yet the run from two and three is at two and three and at three and two in turn at every step, stays within three, neither condition ever ends, and the run is not still from any step.",
+    "zh": "一个构造的对：各自单独自每个水平终结（第二个为无时第一个自任何水平终结，第一个为无时第二个自任何水平终结）；而自二与三出发的运行每步在二与三、三与二之间交替，留在三之内，两个条件皆永不终结，运行自任何一步起皆不静止。"
+   },
+   "extent": "every",
+   "basis": "example",
+   "declarations": [
+    "Becoming.RegimeMargin.Coupled.Relay.first",
+    "Becoming.RegimeMargin.Coupled.Relay.second",
+    "Becoming.RegimeMargin.Coupled.Relay.first_rises",
+    "Becoming.RegimeMargin.Coupled.Relay.second_rises",
+    "Becoming.RegimeMargin.Coupled.Relay.first_zero",
+    "Becoming.RegimeMargin.Coupled.Relay.first_of_zero",
+    "Becoming.RegimeMargin.Coupled.Relay.second_zero",
+    "Becoming.RegimeMargin.Coupled.Relay.second_of_zero",
+    "Becoming.RegimeMargin.Coupled.Relay.first_alone",
+    "Becoming.RegimeMargin.Coupled.Relay.second_alone",
+    "Becoming.RegimeMargin.Coupled.Relay.between",
+    "Becoming.RegimeMargin.Coupled.Relay.cycles",
+    "Becoming.RegimeMargin.Coupled.Relay.threshold_beyond_band",
+    "Becoming.RegimeMargin.Coupled.drains"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RegimeMargin.Coupled.Relay.cycles"
+   }
+  },
+  {
+   "id": "band-under-support",
+   "kind": "decides",
+   "where": {
+    "en": "Under mutual support in whole numbers: a band the coupled step keeps that holds the start is sufficient for the run to be still from some step at most 2 hi + 1. Without such a band a run can move between two states for ever: the relay keeps no band up to three or more (Relay.threshold_beyond_band, stated for the web and read on the pair through band_web), and its start, two and three, lies within no band up to two (argued).",
+    "zh": "整数中相互支持下：耦合之步所保持且含起点的带，足以使运行至多自第 2 hi + 1 步的某步起静止。无此带时运行可以永远在两个状态之间移动：接力不保持任何至三或以上的带（Relay.threshold_beyond_band，陈述于网，经 band_web 读于对），其起点二与三不在任何至二的带内（论证所得）。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "rests-in-band",
+    "cycle-beyond-band"
+   ],
+   "declarations": [
+    "Becoming.RegimeMargin.Coupled.comes_to_rest",
+    "Becoming.RegimeMargin.Coupled.Relay.cycles",
+    "Becoming.RegimeMargin.Coupled.Relay.threshold_beyond_band"
+   ]
+  },
+  {
+   "id": "partner-within-draw-drains",
+   "kind": "region",
+   "where": {
+    "en": "Any amounts with a draw. The second gives nothing wherever nothing is left of the first, whatever is left of the second. A state whose first level is within the first's draw (at most H₁).",
+    "zh": "任何带汲取的量。第一个一无所余处，无论第二个所余如何，第二个给无。一个状态，其第一个水平在第一个的汲取之内（至多 H₁）。"
+   },
+   "proves": {
+    "en": "From every such state the second's next level is what its draw leaves of it.",
+    "zh": "自每个这样的状态，第二个的下一水平即其汲取所余。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RegimeMargin.Coupled.drains",
+    "Becoming.RegimeMargin.Coupled.Indexed.drains",
+    "Becoming.RegimeMargin.Coupled.Indexed.DependsOn",
+    "Becoming.RegimeMargin.Coupled.step"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RegimeMargin.Coupled.Relay.second_alone"
+   }
+  },
+  {
+   "id": "ends-after-partner",
+   "kind": "region",
+   "where": {
+    "en": "Whole numbers. The second gives nothing wherever nothing is left of the first. For the first two clauses: the first stays within its draw at every step from step N on. For the last clause: the second's draw H₂ positive and the first ending.",
+    "zh": "整数。第一个一无所余处第二个给无。就前两句而言：第一个自第 N 步起每步都在其汲取之内。就末句而言：第二个的汲取 H₂ 为正，且第一个终结。"
+   },
+   "proves": {
+    "en": "In every such run the second's level at step N + k is its level at N less H₂ times k (nothing where that is more); where H₂ is positive it is nothing from step N plus its level at N on. Where H₂ is positive, wherever the first ends the second ends.",
+    "zh": "每个这样的运行中，第二个在第 N + k 步的水平是其在 N 的水平减 H₂ 乘 k（超过时为无）；H₂ 为正时，它自第 N 步加其在 N 的水平之步起为无。H₂ 为正时，凡第一个终结处第二个终结。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RegimeMargin.Coupled.ends_after",
+    "Becoming.RegimeMargin.Coupled.ends_of_partner",
+    "Becoming.RegimeMargin.Coupled.Indexed.ends_after",
+    "Becoming.RegimeMargin.Coupled.Indexed.ends_of_partner",
+    "Becoming.RegimeMargin.Coupled.Indexed.drains",
+    "Becoming.RegimeMargin.Coupled.pair_run",
+    "Becoming.RegimeMargin.Coupled.ends_pair",
+    "Becoming.RegimeMargin.Coupled.Ends"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RegimeMargin.Coupled.Relay.second_alone"
+   }
+  },
+  {
+   "id": "end-together",
+   "kind": "region",
+   "where": {
+    "en": "Whole numbers. Each condition gives nothing wherever nothing is left of the other; both draws positive.",
+    "zh": "整数。各条件在对方一无所余处给无；两个汲取皆为正。"
+   },
+   "proves": {
+    "en": "From every start, the first ends exactly where the second ends.",
+    "zh": "自每个起点，第一个恰在第二个终结处终结。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RegimeMargin.Coupled.ends_together",
+    "Becoming.RegimeMargin.Coupled.Indexed.ends_together",
+    "Becoming.RegimeMargin.Coupled.Indexed.ends_downstream",
+    "Becoming.RegimeMargin.Coupled.Indexed.ends_of_partner",
+    "Becoming.RegimeMargin.Coupled.Ends"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RegimeMargin.Coupled.Relay.cycles"
+   }
+  },
+  {
+   "id": "reads-only-itself",
+   "kind": "region",
+   "where": {
+    "en": "Whole numbers. The first's giving is a law g of what is left of it alone; the second's giving and both draws are any.",
+    "zh": "整数。第一个的所给是只关于其自身所余的律 g；第二个的所给与两个汲取任意。"
+   },
+   "proves": {
+    "en": "At every step of every run, the first's level is the level of the single condition's regime under g and its draw H₁ from the first's start, whatever the second does.",
+    "zh": "每个运行的每一步，第一个的水平即自第一个起点、在 g 与其汲取 H₁ 下单一条件之体制的水平，无论第二个如何。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RegimeMargin.Coupled.first_regime",
+    "Becoming.RegimeMargin.step",
+    "Becoming.RegimeMargin.Coupled.step"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RegimeMargin.Coupled.alternation_never_rests"
+   }
+  },
+  {
+   "id": "fixed-state-stays",
+   "kind": "region",
+   "where": {
+    "en": "Whole numbers, any givings and draws. A state the coupled step leaves as it is.",
+    "zh": "整数，任意所给与汲取。耦合之步不改变的一个状态。"
+   },
+   "proves": {
+    "en": "The run from it is at it at every step, and a run that reaches it at step T is at it at every step from T on.",
+    "zh": "自它出发的运行每步都在它；在第 T 步到达它的运行自 T 起每步都在它。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RegimeMargin.Coupled.stays",
+    "Becoming.RegimeMargin.Coupled.stays_from"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "Givings MutualActivation.giving for both (one where at least one is left of each, else nothing), draws of one, state two and two: the draws leave one and one; each gives one; the next state is one plus one and one plus one, that is two and two, so the step leaves it as it is and stays applies. Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "roles-exchanged",
+   "kind": "region",
+   "where": {
+    "en": "Two conditions in any amounts with a draw, each draw taken first, as much as there is, each giving a law of what the draws leave of both; any start.",
+    "zh": "两个条件，在任何带汲取的量中，各汲取先取、有多少取多少，各所给是两者汲取所余之律；任意起点。"
+   },
+   "proves": {
+    "en": "Exchanging the two conditions, their draws and the arguments of their givings exchanges the levels at every step of the run from the exchanged start; the second ends exactly where, with the roles exchanged, the first does.",
+    "zh": "交换两个条件、其汲取及其所给的自变量，则自交换后的起点出发的运行，每一步的水平都被交换；第二个恰在角色交换后第一个终结之处终结。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RegimeMargin.Coupled.run_swap",
+    "Becoming.RegimeMargin.Coupled.ends_swap",
+    "Becoming.RegimeMargin.Coupled.step",
+    "Becoming.RegimeMargin.Coupled.Ends"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "Whole numbers, both givings MutualActivation.giving (one where at least one is left of each, else nothing; it reads its two arguments alike), draws of one, start two and nothing. What is left is one and nothing, each gives nothing, the next state is one and nothing; from the exchanged start, nothing and two, what is left is nothing and one, and the next state is nothing and one: the levels are exchanged. Argued, not stated in Lean."
+   }
+  }
+ ]
+}

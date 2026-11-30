@@ -1,5 +1,6 @@
 import GenerativeViability.Core
 import GenerativeViability.ReserveCoupledReading
+import GenerativeViability.HoldBeforeSteering
 import GenerativeViability.ContinuousFEPBridge
 import GenerativeViability.DynamicSubalgebraBoundary
 import UniversalKernel.Base
@@ -8,18 +9,19 @@ import UniversalKernel.Base
 # Reserve-Coupled Reading over ℝ and Operators: Real Instances (`GenerativeViability.ReserveCoupledReadingBridges`)
 
 27 November 2026 on branch `feat/cognitive-flow-10-10-20261127`.
-Layer 2 (`L2`) and Layer 3 (`L3`) bridge leaf connecting `GenerativeViability.ReserveCoupledReading` (`L1`),
+Layer 2 (`L2`) and Layer 3 (`L3`) bridge leaf connecting `GenerativeViability.ReserveCoupledReading` and
+`GenerativeViability.HoldBeforeSteering` (`L1`),
 `UniversalKernel.Base` (`realOrderedScale`), `GenerativeViability.ContinuousFEPBridge` (`L2`), and
 `GenerativeViability.DynamicSubalgebraBoundary` (`L3`):
 
 1. **Gap 3-L2 (`l2EcologySpec`, `l2FlowSpec`, `l2_parametric_ecology_and_fep_flow_bridge`,
    `l2_fep_coarse_blindness_vs_refined_flow_viability`):**
-   - Instantiates `ReserveCoupledReading.OrderedEcologySpec ℝ` and `ReserveCoupledReading.OrderedFlowSpec ℝ` via
+   - Instantiates `ReserveCoupledReading.OrderedEcologySpec ℝ` and `HoldBeforeSteering.OrderedFlowSpec ℝ` via
      `UniversalKernel.realOrderedScale`, connecting `l2Burden`, `FreeEnergy.divergence`, Dobrushin
      `tvDist`, and `rowDefect` / `O → O'` refinement directly to
      `ReserveCoupledReading.scale_ecology_viable_kernel`, `ReserveCoupledReading.scale_ecology_overload_breaches`,
-     `ReserveCoupledReading.scale_inhibitory_hold_widens_headroom`, and
-     `ReserveCoupledReading.scale_disturbance_breaks_headroom`.
+     `HoldBeforeSteering.scale_inhibitory_hold_widens_headroom`, and
+     `HoldBeforeSteering.scale_disturbance_breaks_headroom`.
 
 2. **Gap 3-L3 (`l3FlowSpec`, `l3_parametric_commuting_vs_pauli_wall`,
    `l3_noncommuting_measurement_disturbs_commuting_widens`):**
@@ -27,10 +29,10 @@ Layer 2 (`L2`) and Layer 3 (`L3`) bridge leaf connecting `GenerativeViability.Re
      and `maxDisturbDraw`.
    - Under commuting observables (`[P k, M] = 0`), `maxDisturbDraw = 0` via
      `QuantumOperatorLayer.luders_nondisturb_iff_commute`, certifying `Viability.Kernel` and hold
-     widening directly from `ReserveCoupledReading.scale_inhibitory_hold_widens_headroom`.
+     widening directly from `HoldBeforeSteering.scale_inhibitory_hold_widens_headroom`.
    - Under non-commuting observables (`[pauliZProj, pauliX] ≠ 0`, `pauli_xz_no_joint_povm`),
      `incompatible_probe_raises_l3_burden` adds positive disturbance `excess` that breaks headroom
-     and `Viability.Kernel` via `ReserveCoupledReading.scale_disturbance_breaks_headroom`.
+     and `Viability.Kernel` via `HoldBeforeSteering.scale_disturbance_breaks_headroom`.
 
 3. **Gap 5 (`bernoulliProb`, `cf2_precision_agility_tradeoff_l2`,
    `l2_stochastic_hold_precision_calibration_iff`):**

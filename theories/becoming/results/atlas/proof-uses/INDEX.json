@@ -4,13 +4,13 @@
  "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
  "toolchain": "leanprover/lean4:v4.30.0-rc2",
  "printed_from": {
-  "commit": "63a5c18dcc813f3b74a1dc3230312e18dc514d42",
-  "core_run": "20261130T144821.220152Z"
+  "commit": "2460c9a11a0f1b939f9f25a0551ca4f0e0555dbf",
+  "core_run": "20261130T185202.384948Z"
  },
- "core_sources_sha256": "ff0b150bb9b40b866c633b9f5d56d3e1f438fa36644aceb736d6c2dea940b1ba",
+ "core_sources_sha256": "9ff53111964bd9df8e69a542aea6ecbb5ba3195e709057b52e2c21c5a648df1e",
  "modules": {
   "Becoming": {
-   "source_sha256": "9dfe8407d8790e93326512ba99c732c708e747bd988acf50a802132d25889af4",
+   "source_sha256": "384947f60d2dce13b52509dac120ee7b2719594fd3ee075e88d533b103b84302",
    "theorems": 0
   },
   "Becoming.Acceptance": {
@@ -46,8 +46,8 @@
    "theorems": 40
   },
   "Becoming.AlignmentSpine": {
-   "source_sha256": "ce9bf4fe024330ef506bd0d5966269540d437154206522dc57de0a1bb5200318",
-   "theorems": 68
+   "source_sha256": "fb18a8575def39c3858c2b11e99c23644287276b9c33ce8ea8cf81c6a8f89c2b",
+   "theorems": 66
   },
   "Becoming.Alternatives": {
    "source_sha256": "9eadb20600d8c26388141ea7ef7d0f38131828bffe49907e9241180a72b29e5c",
@@ -226,7 +226,7 @@
    "theorems": 40
   },
   "Becoming.ConditionInTime": {
-   "source_sha256": "9b3a6ef4399bab8d8e528f1e550a60604a3ddaffe0ae46ffd1e87474f1012d85",
+   "source_sha256": "59bc523193c99f3adf19b26485f40d16321933078b37079c9286f576156860a9",
    "theorems": 49
   },
   "Becoming.ConditionalWeights": {
@@ -402,11 +402,11 @@
    "theorems": 37
   },
   "Becoming.DescriptionComplexity": {
-   "source_sha256": "0aa7a6437f124c0c37b2dfc7ab1d907de1125b6924bd6caa80482e9740b81bd9",
-   "theorems": 46
+   "source_sha256": "c6a9183edbd06a7df1b34f6c78e3c91294ba41fa159d9397b6729f0794e67360",
+   "theorems": 47
   },
   "Becoming.DescriptionPairing": {
-   "source_sha256": "e4dc2a03c1eb0630e3c28de5df525bc764260f9ee7360b14c07724170417a4f3",
+   "source_sha256": "bcaa6639b0351139e2197b0edbed2d1a049a8c4257972b3e7fa8615f6a9d1d11",
    "theorems": 20
   },
   "Becoming.Diagonal": {
@@ -438,8 +438,8 @@
    "theorems": 126
   },
   "Becoming.DownstreamConcernAndMediatedReturn": {
-   "source_sha256": "3a8ff5d68ca959454e58327070a7921dc48c5ddda948d2f61256dc33f39005a9",
-   "theorems": 52
+   "source_sha256": "265b29930ff556f27a636d49d3ba564cf740a1ae14be530185a324ec8fd75ba3",
+   "theorems": 51
   },
   "Becoming.DownstreamFirewall": {
    "source_sha256": "98513dbd987337df3d9fb0971b8c075d10296bf8acd1ae870a86cf7198631fa8",
@@ -554,8 +554,8 @@
    "theorems": 3
   },
   "Becoming.FamilyLaxViability": {
-   "source_sha256": "7a0c6fd9bef169ab3cc54cd516867adbae838f7fab4796c38873157263a5c0b0",
-   "theorems": 52
+   "source_sha256": "c79167d768ecf7a1189850b8c0d5e3ec457fe08b3250ea6491cf9015b9d2290d",
+   "theorems": 80
   },
   "Becoming.FaultEnvelopes": {
    "source_sha256": "020c64bdc60178c891a4ffa168d275efb35c4cddd8356ae3b4ad1521e5c9ec88",
@@ -586,8 +586,8 @@
    "theorems": 9
   },
   "Becoming.Flow": {
-   "source_sha256": "3e88ad9f714b60ef56bdec298d89aa8b843c4d225f07993ee39f022af3016e05",
-   "theorems": 105
+   "source_sha256": "938203a7f0f9cc6a433bf5c2f5beecda8ff3deb37b2dea64f28af893de246304",
+   "theorems": 107
   },
   "Becoming.FlowCenters": {
    "source_sha256": "318b0fdeead1687bbde7f36b91542f42dd2f49b9e8868e2a37e66a96d8743b98",
@@ -682,8 +682,8 @@
    "theorems": 9
   },
   "Becoming.GrammarLaws": {
-   "source_sha256": "ad75f543221246585f178439d86fa8f0459bb5107edd4a3878a7179ff4cff0d4",
-   "theorems": 225
+   "source_sha256": "1c5572b1787e8c9dc8c36a1cd047a7a75127f35d397d7b7d0971408616de8f56",
+   "theorems": 226
   },
   "Becoming.GrammarMap": {
    "source_sha256": "ff2f5d683a74d5d9fbc6f1042317a5e74d308cce8442ae2f52001790b5d39e2a",
@@ -710,7 +710,7 @@
    "theorems": 6
   },
   "Becoming.GrammarTransport": {
-   "source_sha256": "f7d9f3a3942bf10a3df59778aeea7518a0383f64d651516baaf6cce16a27f4f2",
+   "source_sha256": "7297fe05eaa556cc0b83b2f8bd42f8b80664ebf4c0204e3a816e1d87947772cc",
    "theorems": 55
   },
   "Becoming.Granularity": {
@@ -740,6 +740,10 @@
   "Becoming.GuardedStep": {
    "source_sha256": "4600fd6edc2791c9852ac320041fa2dd772e63a660dec285a9d34c9edb38404c",
    "theorems": 14
+  },
+  "Becoming.HaltingGap": {
+   "source_sha256": "7702554aa5c76226616c947f8b1f8ca5450b0bba59ffecce1d0183ce420dba6d",
+   "theorems": 13
   },
   "Becoming.Handoff": {
    "source_sha256": "b062315f1166b61ea22a0b6c5b1f832378dad9ae05810b98df271639c409afc8",
@@ -997,6 +1001,10 @@
    "source_sha256": "7e64486f22585d7e8031d3a3e1d6015f26ffbad9296085eb49dd97cb7dbdce83",
    "theorems": 57
   },
+  "Becoming.LaxCoarsening": {
+   "source_sha256": "d7e4b9c7804958a9b7ac33c84065c9481666612c3731b6dacdbb402ff1b43d1f",
+   "theorems": 24
+  },
   "Becoming.Learnable": {
    "source_sha256": "c84bc7f764ed3be27cd64140685fafa1939cef4e5e0376a747ac7b10696434a2",
    "theorems": 17
@@ -1020,6 +1028,10 @@
   "Becoming.LeastLoss": {
    "source_sha256": "9a3b1550dcabc6dff458eb81ee6833e6d90ff0d38175f75c39a46f394e49bd16",
    "theorems": 55
+  },
+  "Becoming.LeftOfRenewal": {
+   "source_sha256": "896517f94ebb7d2ce2a8192396f1d75429a8bd8fbf1cef198e326196857871dc",
+   "theorems": 43
   },
   "Becoming.LevelAlone": {
    "source_sha256": "d0f0c0bc3f477ed9237588255b663f9ae8bd2d4857343d6dbdd4f5c585b03bcb",
@@ -1154,7 +1166,7 @@
    "theorems": 36
   },
   "Becoming.MasterSpine": {
-   "source_sha256": "1b192468c87d2f466ea70b460e3c9df6fef0208b2cc7cd1f1034ce3381447725",
+   "source_sha256": "5d21f02bb66932a4204980a765f676bfd2a3bdfc92d0225c9723b55cc7590ea0",
    "theorems": 122
   },
   "Becoming.MatchedCourses": {
@@ -1194,8 +1206,8 @@
    "theorems": 11
   },
   "Becoming.MultiScaleViability": {
-   "source_sha256": "79f71720264dd2de2ff5254c09d7b5af0d2312cfba53f8acd2d24570e4722386",
-   "theorems": 92
+   "source_sha256": "82bc79218876f09c56fba28f911133451be98f2cc761982c21837940858c8a79",
+   "theorems": 108
   },
   "Becoming.MutualDependence": {
    "source_sha256": "30c83684166ad1400ca941995128e33927f858475036b2f84039cbee45c4c4ce",
@@ -1426,8 +1438,8 @@
    "theorems": 23
   },
   "Becoming.Prelude": {
-   "source_sha256": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
-   "theorems": 176
+   "source_sha256": "b2615ba25aad4c95207aedd6b8b8bf50049e1e17c075b87cf0f53687c223b391",
+   "theorems": 177
   },
   "Becoming.PremiseRecognition": {
    "source_sha256": "e999385c6e43ae7cdb0e64eb9be9fe397e43f2b0d6e3c1504b6bfddc703e12d2",
@@ -1498,7 +1510,7 @@
    "theorems": 34
   },
   "Becoming.ReadOffInTime": {
-   "source_sha256": "0173135c24dcfafa532638a2339488a7f106e520bec79eada292466708f67733",
+   "source_sha256": "71a9c0d0a9a82e9eb77e52cfe82815ee6e0ad73117e10c24b0fcaf7b3974a203",
    "theorems": 62
   },
   "Becoming.ReadStages": {
@@ -1608,6 +1620,10 @@
   "Becoming.RelSpan": {
    "source_sha256": "5fc36cf1ad5e44259f19936abff2294baeff28263c74401a6e02ae2217a0be43",
    "theorems": 50
+  },
+  "Becoming.RelationalIdentity": {
+   "source_sha256": "5d43cc90ed8d47daab9c1272d87148ba5bc9c1f231f9a9919cc02258ee853801",
+   "theorems": 34
   },
   "Becoming.RelativePosition": {
    "source_sha256": "485e49e5fb6a530a699aad9aca1f2903915f68fcdb29c3da9fb50cc7d1ca466a",
@@ -1788,6 +1804,14 @@
   "Becoming.ScaleTypes": {
    "source_sha256": "a0ab33a103dbc2423f5b789fd557d5305d73d4dc347b4d894d2fb2f17f2783d0",
    "theorems": 63
+  },
+  "Becoming.SchemeFamily": {
+   "source_sha256": "8cc38ac2f5c14ad71e243ff7ab2513458af20b2ad2ee1eab94ee8883155b4cdf",
+   "theorems": 34
+  },
+  "Becoming.SchemeUniversal": {
+   "source_sha256": "3263f88c23f897f53b0728875a4e37903e8fcb3d742bc88ff8d16d5f3697738a",
+   "theorems": 43
   },
   "Becoming.ScopeDynamics": {
    "source_sha256": "d5252265ad1a1212a93a41795f1a5b8c9cbb7fd31e70e6009e80e8c6610b879a",
@@ -1989,9 +2013,13 @@
    "source_sha256": "f5d945b3e51c291482631f00c1d712746027b5c5f482d3416bbf2d6d70acb50e",
    "theorems": 18
   },
+  "Becoming.StrideTube": {
+   "source_sha256": "9aa1a086833af61b7581c857729766d8ac55ad9d8ad9c639936851af58791da4",
+   "theorems": 22
+  },
   "Becoming.StridedLaxComposition": {
-   "source_sha256": "be6a94ffd60dbb200e7c9709ecda29f49d851861ecd8a4393cac9832d6a30d27",
-   "theorems": 49
+   "source_sha256": "1d4acd0efd220038acfb9333f7beff3d8f986fca764104b5fd4aa0b4a839eafe",
+   "theorems": 71
   },
   "Becoming.Stuttering": {
    "source_sha256": "1a50f7f842eb8664090c0a9482398d2d725cf5d668d7778ecd882a72a6e7e219",
@@ -2062,12 +2090,16 @@
    "theorems": 35
   },
   "Becoming.TreeSubcritical": {
-   "source_sha256": "61615fb987491e1ce8f5159d142fb1e1c385d969ac8685c8c2e0f4ccb4dfc842",
+   "source_sha256": "f16afcd88e9bfee5d66327d211c8003f7203a1406ea0efb3437e0c4a3df91958",
    "theorems": 7
   },
   "Becoming.TreeThreshold": {
-   "source_sha256": "b9c99ed60d5e7fb1a9ae51fdcd7642ff1798826a4e4f686b91769ddf9a979acf",
-   "theorems": 79
+   "source_sha256": "ac1e02c4ee855f2f4ca45fb8eb492ef5876a96490474b34ce804bd73a04f42d0",
+   "theorems": 75
+  },
+  "Becoming.TreeWeb": {
+   "source_sha256": "b2bde838588846f432f433029f22b93a9f26b1f61105f0616ec834ecc5b37841",
+   "theorems": 38
   },
   "Becoming.TurningInTime": {
    "source_sha256": "e960d45a820a199d5a17e0c9f3b5368bbbbaa42cc90f4edd0b697a290e761785",
@@ -2118,11 +2150,11 @@
    "theorems": 8
   },
   "Becoming.UnreadStandings": {
-   "source_sha256": "952b984a88fa43cd8b70899071785465bef50fe596dbdd82c3f80a6165bd8d81",
+   "source_sha256": "4fdade873bd522f8c709e018bcd24b030657254048ad52497d7fdd4c24c94e27",
    "theorems": 30
   },
   "Becoming.UnreadUnderExchange": {
-   "source_sha256": "4e3b5d31dd55d769b256ce3a5810e41a093bcbe0c2978041284dbcf311af0854",
+   "source_sha256": "1d925be34722ae1dad6d02d2c672f4c2f31e0dc66e55f4c54641c32b6feb99f2",
    "theorems": 30
   },
   "Becoming.Unrolling": {
@@ -2165,6 +2197,10 @@
    "source_sha256": "dcf30779de8b1bc4f05905cded0d65cd5eefc1b8d66bc485f16c4ff9758d4f3a",
    "theorems": 43
   },
+  "Becoming.WebSubcritical": {
+   "source_sha256": "98926b36accb25a7172d5d25d1f526430ffc32a4566964c3b97a2f0d3bcbca62",
+   "theorems": 44
+  },
   "Becoming.Weighted": {
    "source_sha256": "5e682f2cd58cc360f36b8c45e04469a49e4c0309de508afdf058632d7248b497",
    "theorems": 52
@@ -2178,20 +2214,20 @@
    "theorems": 6
   },
   "Becoming.Weightings": {
-   "source_sha256": "baa55032382d30650508ba7ab44ce260ce50462e304494b44a002cf2acd7f799",
+   "source_sha256": "a5d64f8efe39394a48cfdf553489968ce74fb3135e3da9d38b98a2bd94a10287",
    "theorems": 387
   },
   "Becoming.WhatLasts": {
-   "source_sha256": "d3cae1a3e636d65e8c215cfda07d0ee3139b8d654a078046a2afdab2c02fe4ef",
-   "theorems": 148
+   "source_sha256": "14118817befdb54c88bba2dadc13459430019654a29af76c336d328ccbcfdc66",
+   "theorems": 160
   },
   "Becoming.WholeAmounts": {
    "source_sha256": "d98c7088f1948cd8d72bd4d7703b10dd155642f82fff9ff0d2098acd370bd7fb",
    "theorems": 7
   },
   "Becoming.WholeFlows": {
-   "source_sha256": "07fd91ca5d0d1536be6b5e7260dc184e44c02035586de47df95da47e59f4957e",
-   "theorems": 23
+   "source_sha256": "2f85bc90dfe31bd7c15429e72ff4b3b80c17c77af4f035d4d49e8a8ab9afe29b",
+   "theorems": 67
   },
   "Becoming.Wholes": {
    "source_sha256": "1b51f022aa47316aa471760dd29d49190a55fa2d473cebb224d0ba235edd5c3b",
@@ -2247,8 +2283,8 @@
   }
  },
  "counts": {
-  "modules": 559,
-  "theorems": 26957,
-  "uses_without_row": 113
+  "modules": 568,
+  "theorems": 27372,
+  "uses_without_row": 119
  }
 }

@@ -1,0 +1,1209 @@
+import Mathlib.Probability.Kernel.IonescuTulcea.Traj
+import Mathlib.Probability.Martingale.Convergence
+import Mathlib.Probability.Martingale.Centering
+import Mathlib.Analysis.Convex.Jensen
+import Mathlib.Analysis.Convex.Continuous
+import LocksAndSpread
+
+/-!
+# The path measure of a finite chain (row OE, lane `oe-path`; row SY's open end "a path measure")
+
+AI-written draft, 30 November 2026, at Ren's word "push the frontier further finish the still
+open" (row OE). Not landed; it stays in row SY's study (`tmp/symmetry-ladder-2026-11-29/`).
+
+A finite state type `ι` with the discrete σ-algebra (`[Fintype ι] [MeasurableSpace ι]
+[DiscreteMeasurableSpace ι]`), a transition matrix `P` (`SymmetryLadderD.Stochastic P`: entries
+nonnegative, rows summing to one), and a start `x`. The study's averaging `avg`, its powers
+`avgPow` (`SymmetryLadderG`), the square gap `gap` (`SymmetryLadderD`) and the closed-class
+machinery (`SymmetryLadderJ`: `Recurrent`, `ClassReps`, `classLimit`) are imported, not copied.
+Paths are `ω : ℕ → ι`, the state at time `n` is `ω n`, and the filtration is Mathlib's
+`Filtration.piLE`, by Mathlib's definition the sets depending only on the coordinates up to time
+`n`; `F n` below is `Filtration.piLE n`.
+
+Proved (every statement for every `P` with `Stochastic P` and every start `x`; further premises
+named):
+
+* **The path measure** `pathMeasure P hP x`: Ionescu-Tulcea's `Kernel.traj` (Mathlib) for the
+  kernels "draw the next state from row `ω n` of `P`", started at the path that is `x` at time
+  `0`. It is a probability measure (`pathMeasure_isProb`) and the path starts at `x` almost
+  surely (`start_ae`).
+* **The one-step Markov property, conditioned on the past** (`condExp_step`): for any
+  `h : ι → ι → ℝ`, `E[h (X n) (X (n+1)) | F n] = ∑ j, P (X n) j * h (X n) j` almost surely;
+  integrated, `integral_step`.
+* **The law at time `n` is the study's operator** (`integral_eval`): `E[g (X n)] = (Pⁿ g) x` for
+  every `g : ι → ℝ`. **The finite-dimensional law** (`integral_cyl`, `measureReal_cyl`, with
+  `[DecidableEq ι]`): for every word `w`,
+  `P(X 0 = w 0, …, X n = w n) = 1{w 0 = x} · ∏ k < n, P (w k) (w (k+1))`.
+* **The martingale** (`martingale`): for `f` conserved on average (`avg P f = f`), `f (X n)` is a
+  martingale (Mathlib's `Martingale`) for `Filtration.piLE`. **The premise is exactly what is
+  needed:** from one start, `f (X n)` is a martingale exactly where `avg P f s = f s` at every
+  state `s` that `x` reaches (`martingale_iff_at`); from every start, exactly where
+  `avg P f = f` (`martingale_iff`). Behind the first: almost surely the path stays among the
+  states `x` reaches (`ae_reach`), and each of them has positive chance at some time
+  (`exists_pos_of_reach`).
+* **The square gap is the expected squared increment**, for any reading `f`, conserved or not:
+  `E[(f (X (n+1)) - f (X n))² | F n] = gap P f (X n)` almost surely (`condExp_sq_increment`), so
+  `E[(f (X (n+1)) - f (X n))²] = (Pⁿ (gap P f)) x` (`integral_sq_increment`) and
+  `E[∑ t < n, gap P f (X t)] = ∑ t < n, (Pᵗ (gap P f)) x` (`integral_sum_gaps`).
+* **Doob's decomposition, with the gap as the predictable part.** For `f` conserved on average:
+  the predictable part of `f (X n)²` in Mathlib's Doob decomposition (`predictablePart`) is, for
+  each `n`, almost surely `∑ t < n, gap P f (X t)` (`predictablePart_sq`), and
+  `f (X n)² - ∑ t < n, gap P f (X t)` is a martingale (`martingale_sq_sub_gaps`).
+* **The final value.** For `f` conserved on average: `f (X n)` converges almost surely
+  (`ae_tendsto`, by Mathlib's martingale convergence theorem; the limit is Mathlib's
+  `limitProcess`). For any `L` with `f (X n) → L` almost surely: `E[L] = f x`
+  (`integral_limit`); the summed gaps up to `n` are the expected squared displacement,
+  `∑ t < n, (Pᵗ gap) x = E[(f (X n) - f x)²]` (`sum_gaps_eq_integral`); they tend to the variance
+  of the final value `E[(L - f x)²]` (`gaps_sum_tendsto_variance`) and to `E[L²] - (f x)²`
+  (`gaps_sum_tendsto_sq`); so the limit of the study's `gaps_sum_tendsto`,
+  `sup_n (Pⁿ f²) x - (f x)²`, equals both (`variance_eq_sup`), and the limit of
+  `gaps_sum_tendsto_classes`, `∑_{c ∈ R} classLimit c x * (f c - f x)²`, is `E[(L - f x)²]`
+  (`variance_eq_classes`, for any representatives `R` of the closed classes). **The bracket
+  summed to infinity** (`tsum_gaps`): the gaps along the path are summable almost surely, their
+  sum is integrable, and `E[∑' t, gap P f (X t)] = E[(L - f x)²]`.
+* **The law of the final value.** For `f` conserved on average, `f (X n) → L` almost surely and
+  any representatives `R` of the closed classes: `E[Φ L - Ψ L] = ∑_{c ∈ R} classLimit c x *
+  (Φ (f c) - Ψ (f c))` for `Φ`, `Ψ` convex on `ℝ` (`integral_limit_dc`); through a tent written
+  as a difference of convex functions (`tent_eq`), `P(L = v) = ∑_{c ∈ R} classLimit c x *
+  1{f c = v}` for every value `v` (`integral_limit_indicator`, `measureReal_limit_eq`); since `L`
+  takes values of `f` almost surely (`ae_limit_mem_range`), `E[Φ L] = ∑_{c ∈ R} classLimit c x *
+  Φ (f c)` for every `Φ : ℝ → ℝ` (`integral_limit_comp`), and the image of the path measure under
+  `L` is `∑_{c ∈ R} classLimit c x • δ_{f c}` (`map_limit`). The matrix step behind it
+  (`tendsto_avgPow_classes`): a reading with `g ≤ P g` that is constant along the reach of every
+  recurrent state has `(Pⁿ g) i → ∑_{c ∈ R} g c * classLimit c i`.
+* **Entering a closed class.** For `C` closed under the chain's steps (`C i → 0 < P i j → C j`):
+  almost surely, once the path is in `C` it stays (`ae_stays`), and `(Pⁿ 1_C) x → P(∃ n, C (X n))`
+  (`tendsto_enter`). Hence, for every state `c`, `P(∃ n, c reaches X n) = classLimit P c x`
+  (`measureReal_enter`); for a recurrent `c`, `Reach P c` is a closed class
+  (`SymmetryLadderJ.reach_closedClass`), so this is the chance of entering that class. Almost
+  surely the path is at a recurrent state at some time (`ae_enter_recurrent`), so, for any
+  representatives `R`, it enters the class of some `c ∈ R` (`ae_enter`), and at most one of the
+  classes of `R` is entered (`ae_enter_unique`). For `f` conserved on average, `f (X n)` is
+  almost surely eventually constant at the value of a closed class (`ae_eventually_const`), and,
+  for any `L` with `f (X n) → L` almost surely, on entering the class of a recurrent `c` the
+  final value `L` is `f c` (`ae_limit_of_enter`). Together, `ae_enter`, `ae_enter_unique`,
+  `ae_limit_of_enter` and `measureReal_enter` say that the final value is the value of the one
+  class of `R` entered, and that the class of `c` is entered with the study's chance
+  `classLimit c x`; `map_limit` gives the same law of `L` without mentioning entry.
+* `final_value` gathers the statements on the final value for the limit the martingale theorem
+  supplies.
+
+Study entries this answers: the front's open end "a path measure"
+(`development/symmetry-ladder-2026-11-29/FRONT.md`, "Where the line ends", last line of "Still
+short"); the row "4: summed gaps as a variance" of `FRONT.md`'s literature table (line 74),
+"Doob's decomposition, here without a path measure"; register row G6 (`review/REGISTER.md`),
+which records the path measure as not in the tree; `LocksAndSpread`'s "no path measure is
+formalised" and the remark at `gaps_sum_tendsto` that "the summed gaps are the expected bracket
+of the martingale `f(Xₙ)`; here no path measure is used"; and `review/LITERATURE.md` item 6 of
+§3 (line 78), which reads `f(Xₙ)` as a bounded martingale with `E_x[∑ gaps] = Var_x(f(X_∞))`
+(S10) and notes that a path measure was not searched. Here that reading is proved on the path
+measure: `E[∑' t, gap P f (X t)] = Var(L)` with `E[L] = f x` (`tsum_gaps`, `integral_limit`),
+and the law of `L` with it.
+
+Not proved here: uniqueness of the path measure (that any probability measure on paths with
+this finite-dimensional law is `pathMeasure`; Mathlib's `Kernel.eq_traj` is the tool, not
+called); a start from a distribution rather than a point; any rate of convergence.
+
+Sources: the Ionescu-Tulcea theorem and `condExp_traj` are Mathlib's
+(`Probability/Kernel/IonescuTulcea/Traj.lean`, after Kallenberg, *Foundations of Modern
+Probability*, Thm 8.24); the almost-sure martingale convergence theorem is Mathlib's
+`Submartingale.ae_tendsto_limitProcess`; Jensen's inequality is Mathlib's
+`ConvexOn.map_sum_le`.
+-/
+
+namespace SymmetryLadderD.Path
+
+open MeasureTheory ProbabilityTheory Filter Topology Finset Preorder
+open SymmetryLadderD (avg Stochastic gap)
+open SymmetryLadderG (avgPow)
+open scoped ENNReal
+
+variable {ι : Type*} [Fintype ι] [MeasurableSpace ι] [DiscreteMeasurableSpace ι]
+
+/-! ## 1. The path measure -/
+
+/-- One step from `i`: the measure on `ι` giving mass `P i j` to each `j`. -/
+noncomputable def stepMeasure (P : ι → ι → ℝ) (i : ι) : Measure ι :=
+  ∑ j, ENNReal.ofReal (P i j) • Measure.dirac j
+
+omit [DiscreteMeasurableSpace ι] in
+theorem stepMeasure_isProb {P : ι → ι → ℝ} (hP : Stochastic P) (i : ι) :
+    IsProbabilityMeasure (stepMeasure P i) := by
+  constructor
+  simp only [stepMeasure, Measure.coe_finsetSum, Finset.sum_apply, Measure.smul_apply,
+    measure_univ, smul_eq_mul, mul_one]
+  rw [← ENNReal.ofReal_sum_of_nonneg (fun j _ => hP.nonneg i j), hP.rows i, ENNReal.ofReal_one]
+
+/-- Integrating against one step is the study's averaging. -/
+theorem integral_stepMeasure {P : ι → ι → ℝ} (hP : Stochastic P) (i : ι) (g : ι → ℝ) :
+    ∫ j, g j ∂stepMeasure P i = ∑ j, P i j * g j := by
+  rw [stepMeasure, integral_finsetSum_measure fun j _ =>
+    (Integrable.of_finite (μ := Measure.dirac j)).smul_measure ENNReal.ofReal_ne_top]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [integral_smul_measure, integral_dirac, ENNReal.toReal_ofReal (hP.nonneg i j), smul_eq_mul]
+
+/-- The one-step kernel of `P` on `ι`. -/
+noncomputable def stepKernel (P : ι → ι → ℝ) : Kernel ι ι :=
+  Kernel.ofFunOfCountable (stepMeasure P)
+
+/-- The kernels fed to Ionescu-Tulcea: given the path up to time `n`, the next state is drawn
+from row `ω n` of `P`. -/
+noncomputable def chainKernel (P : ι → ι → ℝ) (n : ℕ) : Kernel (Π _ : Iic n, ι) ι :=
+  (stepKernel P).comap (fun h => h ⟨n, Finset.mem_Iic.2 le_rfl⟩) (measurable_pi_apply _)
+
+theorem chainKernel_isMarkov {P : ι → ι → ℝ} (hP : Stochastic P) (n : ℕ) :
+    IsMarkovKernel (chainKernel P n) := by
+  haveI : IsMarkovKernel (stepKernel P) := ⟨fun i => stepMeasure_isProb hP i⟩
+  unfold chainKernel
+  infer_instance
+
+/-- **The path measure** of the chain `P` started at `x`: Ionescu-Tulcea's `Kernel.traj` for
+the kernels `chainKernel P`, at the path `fun _ => x` up to time `0`. -/
+noncomputable def pathMeasure (P : ι → ι → ℝ) (hP : Stochastic P) (x : ι) : Measure (ℕ → ι) :=
+  haveI := chainKernel_isMarkov hP
+  Kernel.traj (X := fun _ => ι) (chainKernel P) 0 (fun _ => x)
+
+instance pathMeasure_isProb {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) :
+    IsProbabilityMeasure (pathMeasure P hP x) := by
+  haveI := chainKernel_isMarkov hP
+  unfold pathMeasure
+  infer_instance
+
+/-- The path starts at `x`, almost surely. -/
+theorem start_ae {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) :
+    ∀ᵐ ω ∂pathMeasure P hP x, ω 0 = x := by
+  haveI := chainKernel_isMarkov hP
+  unfold pathMeasure
+  rw [← Kernel.traj_map_updateFinset]
+  have hs : MeasurableSet {ω : ℕ → ι | ω 0 = x} := by
+    have h0 := (measurable_pi_apply (X := fun _ : ℕ => ι) 0) (measurableSet_singleton x)
+    exact h0
+  refine (ae_map_iff measurable_updateFinset_left.aemeasurable hs).2 (ae_of_all _ fun ω => ?_)
+  simp [Function.updateFinset]
+
+/-! ## Measurability and integrability of readings of the path -/
+
+theorem measurable_two (h : ι → ι → ℝ) (m n : ℕ) :
+    Measurable fun ω : ℕ → ι => h (ω m) (ω n) := by
+  have hp : Measurable fun ω : ℕ → ι => (ω m, ω n) :=
+    (measurable_pi_apply m).prodMk (measurable_pi_apply n)
+  exact (Measurable.of_discrete (f := fun p : ι × ι => h p.1 p.2)).comp hp
+
+theorem integrable_two (ν : Measure (ℕ → ι)) [IsFiniteMeasure ν] (h : ι → ι → ℝ) (m n : ℕ) :
+    Integrable (fun ω : ℕ → ι => h (ω m) (ω n)) ν := by
+  refine Integrable.of_bound (measurable_two h m n).aestronglyMeasurable (∑ i, ∑ j, ‖h i j‖)
+    (ae_of_all _ fun ω => ?_)
+  calc ‖h (ω m) (ω n)‖ ≤ ∑ j, ‖h (ω m) j‖ :=
+        Finset.single_le_sum (f := fun j => ‖h (ω m) j‖) (fun j _ => norm_nonneg _)
+          (Finset.mem_univ _)
+    _ ≤ ∑ i, ∑ j, ‖h i j‖ :=
+        Finset.single_le_sum (f := fun i => ∑ j, ‖h i j‖)
+          (fun i _ => Finset.sum_nonneg fun j _ => norm_nonneg _) (Finset.mem_univ _)
+
+theorem integrable_one (ν : Measure (ℕ → ι)) [IsFiniteMeasure ν] (g : ι → ℝ) (n : ℕ) :
+    Integrable (fun ω : ℕ → ι => g (ω n)) ν :=
+  integrable_two ν (fun _ j => g j) n n
+
+omit [Fintype ι] in
+/-- A reading of the state at time `n` is measurable for the events decided up to time `n`. -/
+theorem measurable_piLE (g : ι → ℝ) (n : ℕ) :
+    Measurable[Filtration.piLE (X := fun _ : ℕ => ι) n] fun ω : ℕ → ι => g (ω n) := by
+  rw [Filtration.piLE_eq_comap_frestrictLe]
+  exact (Measurable.of_discrete.comp
+    (measurable_pi_apply (⟨n, Finset.mem_Iic.2 le_rfl⟩ : Iic n))).comp
+    (comap_measurable _)
+
+/-! ## 2. One step, conditioned on the past -/
+
+/-- **The one-step Markov property, in the form the study needs.** For any `h : ι → ι → ℝ`, the
+conditional expectation of `h (X n) (X (n+1))` given the path up to time `n` is
+`∑ j, P (X n) j * h (X n) j`, almost surely. -/
+theorem condExp_step {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) (n : ℕ) (h : ι → ι → ℝ) :
+    (pathMeasure P hP x)[fun ω => h (ω n) (ω (n + 1)) | Filtration.piLE n]
+      =ᵐ[pathMeasure P hP x] fun ω => ∑ j, P (ω n) j * h (ω n) j := by
+  haveI := chainKernel_isMarkov hP
+  haveI := pathMeasure_isProb hP x
+  have hint := integrable_two (pathMeasure P hP x) h n (n + 1)
+  unfold pathMeasure at hint ⊢
+  filter_upwards [Kernel.condExp_traj (Nat.zero_le n) hint] with ω hω
+  rw [hω, Kernel.integral_traj _ (measurable_two h n (n + 1)).aestronglyMeasurable]
+  have e1 : ∀ y : ℕ → ι, Function.updateFinset y (Iic n) (frestrictLe n ω) n = ω n :=
+    fun y => by simp [Function.updateFinset]
+  have e2 : ∀ y : ℕ → ι, Function.updateFinset y (Iic n) (frestrictLe n ω) (n + 1) = y (n + 1) :=
+    fun y => by simp [Function.updateFinset]
+  simp only [e1, e2]
+  have hmap : (Kernel.traj (X := fun _ => ι) (chainKernel P) n (frestrictLe n ω)).map
+      (fun y => y (n + 1)) = stepMeasure P (ω n) := by
+    rw [← Kernel.map_apply _ (measurable_pi_apply _), Kernel.map_traj_succ_self]
+    rfl
+  calc ∫ y, h (ω n) (y (n + 1)) ∂Kernel.traj (X := fun _ => ι) (chainKernel P) n (frestrictLe n ω)
+      = ∫ j, h (ω n) j ∂(Kernel.traj (X := fun _ => ι) (chainKernel P) n (frestrictLe n ω)).map
+          (fun y => y (n + 1)) :=
+        (integral_map (measurable_pi_apply _).aemeasurable
+          Measurable.of_discrete.aestronglyMeasurable).symm
+    _ = ∑ j, P (ω n) j * h (ω n) j := by rw [hmap, integral_stepMeasure hP]
+
+/-- Integrated: `E[h (X n) (X (n+1))] = E[∑ j, P (X n) j * h (X n) j]`. -/
+theorem integral_step {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) (n : ℕ) (h : ι → ι → ℝ) :
+    ∫ ω, h (ω n) (ω (n + 1)) ∂pathMeasure P hP x =
+      ∫ ω, (∑ j, P (ω n) j * h (ω n) j) ∂pathMeasure P hP x := by
+  calc ∫ ω, h (ω n) (ω (n + 1)) ∂pathMeasure P hP x
+      = ∫ ω, ((pathMeasure P hP x)[fun ω => h (ω n) (ω (n + 1)) |
+          Filtration.piLE (X := fun _ : ℕ => ι) n]) ω ∂pathMeasure P hP x :=
+        (integral_condExp ((Filtration.piLE (X := fun _ : ℕ => ι)).le n)).symm
+    _ = _ := integral_congr_ae (condExp_step hP x n h)
+
+/-- **The law at time `n` is the study's operator.** `E[g (X n)] = (Pⁿ g) x`. -/
+theorem integral_eval {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) (n : ℕ) (g : ι → ℝ) :
+    ∫ ω, g (ω n) ∂pathMeasure P hP x = avgPow P n g x := by
+  induction n generalizing g with
+  | zero =>
+    rw [integral_congr_ae ((start_ae hP x).mono fun ω hω => congrArg g hω)]
+    simp [avgPow]
+  | succ n ih =>
+    have e := integral_step hP x n (fun _ j => g j)
+    rw [e]
+    change ∫ ω, avg P g (ω n) ∂pathMeasure P hP x = _
+    rw [ih, SymmetryLadderJ.avgPow_succ']
+
+/-! ## The finite-dimensional law -/
+
+section Cylinder
+
+variable [DecidableEq ι]
+
+omit [Fintype ι] in
+theorem measurable_cyl (w : ℕ → ι) {m n : ℕ} (hn : n ≤ m + 1) :
+    Measurable[Filtration.piLE (X := fun _ : ℕ => ι) m]
+      fun ω : ℕ → ι => ∏ k ∈ range n, (if ω k = w k then (1 : ℝ) else 0) :=
+  Finset.measurable_prod _ fun k hk =>
+    (measurable_piLE (fun i => if i = w k then (1 : ℝ) else 0) k).mono
+      ((Filtration.piLE (X := fun _ : ℕ => ι)).mono
+        (Nat.lt_succ_iff.1 (lt_of_lt_of_le (Finset.mem_range.1 hk) hn))) le_rfl
+
+omit [Fintype ι] in
+theorem integrable_cyl (ν : Measure (ℕ → ι)) [IsFiniteMeasure ν] (w : ℕ → ι) (n : ℕ) :
+    Integrable (fun ω : ℕ → ι => ∏ k ∈ range n, (if ω k = w k then (1 : ℝ) else 0)) ν := by
+  refine Integrable.of_bound
+    (((measurable_cyl w (m := n) (n := n) (Nat.le_succ n)).mono
+      ((Filtration.piLE (X := fun _ : ℕ => ι)).le n) le_rfl).aestronglyMeasurable) 1
+    (ae_of_all _ fun ω => ?_)
+  rw [norm_prod]
+  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun k _ => by split_ifs <;> simp
+
+/-- **The finite-dimensional law is the product of matrix entries.** For any word `w`:
+`E[∏ k ≤ n, 1{X k = w k}] = 1{w 0 = x} · ∏ k < n, P (w k) (w (k+1))`. -/
+theorem integral_cyl {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) (w : ℕ → ι) (n : ℕ) :
+    ∫ ω, ∏ k ∈ range (n + 1), (if ω k = w k then (1 : ℝ) else 0) ∂pathMeasure P hP x =
+      (if w 0 = x then 1 else 0) * ∏ k ∈ range n, P (w k) (w (k + 1)) := by
+  induction n with
+  | zero =>
+    simp only [zero_add, Finset.prod_range_one, Finset.prod_range_zero, mul_one]
+    refine (integral_eval hP x 0 (fun i => if i = w 0 then (1 : ℝ) else 0)).trans ?_
+    exact if_congr eq_comm rfl rfl
+  | succ n ih =>
+    have hIm := measurable_cyl w (m := n) (n := n + 1) le_rfl
+    have hYi : Integrable (fun ω : ℕ → ι => if ω (n + 1) = w (n + 1) then (1 : ℝ) else 0)
+        (pathMeasure P hP x) :=
+      integrable_one _ (fun i => if i = w (n + 1) then (1 : ℝ) else 0) (n + 1)
+    have hsplit : (fun ω : ℕ → ι => ∏ k ∈ range (n + 1 + 1),
+        (if ω k = w k then (1 : ℝ) else 0)) =
+        (fun ω : ℕ → ι => ∏ k ∈ range (n + 1), (if ω k = w k then (1 : ℝ) else 0)) *
+          (fun ω : ℕ → ι => if ω (n + 1) = w (n + 1) then (1 : ℝ) else 0) :=
+      funext fun ω => Finset.prod_range_succ _ _
+    have hIYi := integrable_cyl (pathMeasure P hP x) w (n + 1 + 1)
+    rw [hsplit] at hIYi
+    have hpull := condExp_mul_of_stronglyMeasurable_left hIm.stronglyMeasurable hIYi hYi
+    have hY := condExp_step hP x n (fun _ j => if j = w (n + 1) then (1 : ℝ) else 0)
+    have hpt : ∀ ω : ℕ → ι, (∏ k ∈ range (n + 1), (if ω k = w k then (1 : ℝ) else 0)) *
+        (∑ j, P (ω n) j * (if j = w (n + 1) then (1 : ℝ) else 0)) =
+        (∏ k ∈ range (n + 1), (if ω k = w k then (1 : ℝ) else 0)) * P (w n) (w (n + 1)) := by
+      intro ω
+      simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      by_cases h : ω n = w n
+      · rw [h]
+      · rw [Finset.prod_eq_zero (Finset.mem_range.2 (Nat.lt_succ_self n)) (if_neg h),
+          zero_mul, zero_mul]
+    calc ∫ ω, ∏ k ∈ range (n + 1 + 1), (if ω k = w k then (1 : ℝ) else 0) ∂pathMeasure P hP x
+        = ∫ ω, ((pathMeasure P hP x)[(fun ω : ℕ → ι => ∏ k ∈ range (n + 1),
+            (if ω k = w k then (1 : ℝ) else 0)) *
+            (fun ω : ℕ → ι => if ω (n + 1) = w (n + 1) then (1 : ℝ) else 0) |
+            Filtration.piLE (X := fun _ : ℕ => ι) n]) ω ∂pathMeasure P hP x := by
+          rw [integral_condExp ((Filtration.piLE (X := fun _ : ℕ => ι)).le n), ← hsplit]
+      _ = ∫ ω, (∏ k ∈ range (n + 1), (if ω k = w k then (1 : ℝ) else 0)) *
+            P (w n) (w (n + 1)) ∂pathMeasure P hP x := by
+          refine integral_congr_ae ?_
+          filter_upwards [hpull, hY] with ω h1 h2
+          rw [h1, Pi.mul_apply, h2]
+          exact hpt ω
+      _ = (if w 0 = x then 1 else 0) * ∏ k ∈ range (n + 1), P (w k) (w (k + 1)) := by
+          rw [integral_mul_const, ih, Finset.prod_range_succ, mul_assoc]
+
+/-- The same, as the chance of a cylinder:
+`P(X 0 = w 0, …, X n = w n) = 1{w 0 = x} · ∏ k < n, P (w k) (w (k+1))`. -/
+theorem measureReal_cyl {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) (w : ℕ → ι) (n : ℕ) :
+    (pathMeasure P hP x).real {ω | ∀ k ∈ range (n + 1), ω k = w k} =
+      (if w 0 = x then 1 else 0) * ∏ k ∈ range n, P (w k) (w (k + 1)) := by
+  have hs : MeasurableSet {ω : ℕ → ι | ∀ k ∈ range (n + 1), ω k = w k} := by
+    have e : {ω : ℕ → ι | ∀ k ∈ range (n + 1), ω k = w k} =
+        ⋂ k ∈ range (n + 1), {ω : ℕ → ι | ω k = w k} := by
+      ext ω
+      simp
+    rw [e]
+    exact Finset.measurableSet_biInter _ fun k _ => by
+      have h0 := (measurable_pi_apply (X := fun _ : ℕ => ι) k) (measurableSet_singleton (w k))
+      exact h0
+  rw [← integral_indicator_one hs, ← integral_cyl hP x w n]
+  refine integral_congr_ae (ae_of_all _ fun ω => ?_)
+  by_cases h : ∀ k ∈ range (n + 1), ω k = w k
+  · rw [Set.indicator_of_mem
+      (show ω ∈ {ω : ℕ → ι | ∀ k ∈ range (n + 1), ω k = w k} from h), Pi.one_apply]
+    exact (Finset.prod_eq_one fun k hk => if_pos (h k hk)).symm
+  · rw [Set.indicator_of_notMem
+      (show ω ∉ {ω : ℕ → ι | ∀ k ∈ range (n + 1), ω k = w k} from h)]
+    push Not at h
+    obtain ⟨k, hk, hne⟩ := h
+    exact (Finset.prod_eq_zero hk (if_neg hne)).symm
+
+end Cylinder
+
+/-! ## 3. The martingale -/
+
+omit [Fintype ι] in
+theorem stronglyAdapted_eval (g : ι → ℝ) :
+    StronglyAdapted (Filtration.piLE (X := fun _ : ℕ => ι)) (fun n (ω : ℕ → ι) => g (ω n)) :=
+  fun n => (measurable_piLE g n).stronglyMeasurable
+
+/-- **`f (X n)` is a martingale** for `Filtration.piLE`, for `f` conserved on average. -/
+theorem martingale {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) :
+    Martingale (fun n (ω : ℕ → ι) => f (ω n)) (Filtration.piLE (X := fun _ : ℕ => ι))
+      (pathMeasure P hP x) := by
+  refine martingale_nat (stronglyAdapted_eval f) (fun n => integrable_one _ f n) (fun n => ?_)
+  have h2 : (fun ω : ℕ → ι => ∑ j, P (ω n) j * f j) =ᵐ[pathMeasure P hP x]
+      fun ω => f (ω n) := ae_of_all _ fun ω => hf (ω n)
+  exact ((condExp_step hP x n (fun _ j => f j)).trans h2).symm
+
+/-- **The premise is exactly what is needed.** `f (X n)` is a martingale under the path measure
+from every start exactly where `f` is conserved on average. -/
+theorem martingale_iff {P : ι → ι → ℝ} (hP : Stochastic P) (f : ι → ℝ) :
+    (∀ x, Martingale (fun n (ω : ℕ → ι) => f (ω n)) (Filtration.piLE (X := fun _ : ℕ => ι))
+      (pathMeasure P hP x)) ↔ ∀ i, avg P f i = f i := by
+  refine ⟨fun h i => ?_, fun hf x => martingale hP x hf⟩
+  have e : ∫ ω, f (ω 1) ∂pathMeasure P hP i = ∫ ω, f (ω 0) ∂pathMeasure P hP i :=
+    calc ∫ ω, f (ω 1) ∂pathMeasure P hP i
+        = ∫ ω, ((pathMeasure P hP i)[fun ω : ℕ → ι => f (ω 1) |
+            Filtration.piLE (X := fun _ : ℕ => ι) 0]) ω ∂pathMeasure P hP i :=
+          (integral_condExp ((Filtration.piLE (X := fun _ : ℕ => ι)).le 0)).symm
+      _ = _ := integral_congr_ae ((h i).2 0 1 zero_le_one)
+  rw [integral_eval, integral_eval] at e
+  exact e
+
+omit [MeasurableSpace ι] [DiscreteMeasurableSpace ι] in
+/-- From `x`, every state `x` reaches has positive chance at some time:
+`0 < (Pⁿ 1_s) x` for some `n`. -/
+theorem exists_pos_of_reach [DecidableEq ι] {P : ι → ι → ℝ} (hP : Stochastic P) {x s : ι}
+    (h : SymmetryLadderG.Reach P x s) :
+    ∃ n, 0 < avgPow P n (fun i => if i = s then (1 : ℝ) else 0) x := by
+  induction h with
+  | refl i =>
+    refine ⟨0, ?_⟩
+    show (0 : ℝ) < if i = i then 1 else 0
+    rw [if_pos rfl]
+    exact one_pos
+  | @step i j k hij _ ih =>
+    obtain ⟨n, hn⟩ := ih
+    refine ⟨n + 1, ?_⟩
+    rw [SymmetryLadderJ.avgPow_succ]
+    have hnn := SymmetryLadderG.avgPow_nonneg hP n (g := fun i => if i = k then (1 : ℝ) else 0)
+      (fun i => by dsimp only; split_ifs <;> norm_num)
+    calc (0 : ℝ) < P i j * avgPow P n (fun i => if i = k then (1 : ℝ) else 0) j := mul_pos hij hn
+      _ ≤ ∑ l, P i l * avgPow P n (fun i => if i = k then (1 : ℝ) else 0) l :=
+        Finset.single_le_sum
+          (f := fun l => P i l * avgPow P n (fun i => if i = k then (1 : ℝ) else 0) l)
+          (fun l _ => mul_nonneg (hP.nonneg i l) (hnn l)) (Finset.mem_univ j)
+
+/-- **Almost surely the path stays among the states `x` reaches.** -/
+theorem ae_reach {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) :
+    ∀ᵐ ω ∂pathMeasure P hP x, ∀ n, SymmetryLadderG.Reach P x (ω n) := by
+  classical
+  rw [ae_all_iff]
+  intro n
+  have hg : ∀ s, SymmetryLadderG.Reach P x s →
+      (if SymmetryLadderG.Reach P x s then (0 : ℝ) else 1) =
+        (if SymmetryLadderG.Reach P x x then (0 : ℝ) else 1) := fun s hs => by
+    rw [if_pos hs, if_pos (SymmetryLadderG.Reach.refl x)]
+  have h0 : avgPow P n (fun s => if SymmetryLadderG.Reach P x s then (0 : ℝ) else 1) x = 0 := by
+    rw [SymmetryLadderJ.avgPow_eq_of_const_on_reach hP n x hg,
+      if_pos (SymmetryLadderG.Reach.refl x)]
+  have hint : ∫ ω, (if SymmetryLadderG.Reach P x (ω n) then (0 : ℝ) else 1)
+      ∂pathMeasure P hP x = 0 :=
+    (integral_eval hP x n (fun s => if SymmetryLadderG.Reach P x s then (0 : ℝ) else 1)).trans h0
+  have hnn : 0 ≤ fun ω : ℕ → ι => if SymmetryLadderG.Reach P x (ω n) then (0 : ℝ) else 1 :=
+    fun ω => by
+      show (0 : ℝ) ≤ if SymmetryLadderG.Reach P x (ω n) then (0 : ℝ) else 1
+      split_ifs <;> norm_num
+  have hz := (integral_eq_zero_iff_of_nonneg hnn
+    (integrable_one _ (fun s => if SymmetryLadderG.Reach P x s then (0 : ℝ) else 1) n)).1 hint
+  filter_upwards [hz] with ω hω
+  by_contra h
+  have h1 : (if SymmetryLadderG.Reach P x (ω n) then (0 : ℝ) else 1) = 0 := hω
+  rw [if_neg h] at h1
+  exact one_ne_zero h1
+
+/-- **The martingale at one start.** `f (X n)` is a martingale under the path measure from `x`
+exactly where `f` is conserved on average at every state `x` reaches. -/
+theorem martingale_iff_at {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) (f : ι → ℝ) :
+    Martingale (fun n (ω : ℕ → ι) => f (ω n)) (Filtration.piLE (X := fun _ : ℕ => ι))
+      (pathMeasure P hP x) ↔ ∀ s, SymmetryLadderG.Reach P x s → avg P f s = f s := by
+  classical
+  constructor
+  · intro h s hs
+    obtain ⟨n, hn⟩ := exists_pos_of_reach hP hs
+    by_contra hne
+    have hae : ∀ᵐ ω ∂pathMeasure P hP x, avg P f (ω n) = f (ω n) := by
+      filter_upwards [condExp_step hP x n (fun _ j => f j), h.2 n (n + 1) (Nat.le_succ n)]
+        with ω e1 e2
+      exact e1.symm.trans e2
+    have hz : ∫ ω, (if ω n = s then (1 : ℝ) else 0) ∂pathMeasure P hP x = 0 := by
+      refine integral_eq_zero_of_ae ?_
+      filter_upwards [hae] with ω hω
+      by_cases hs' : ω n = s
+      · rw [hs'] at hω
+        exact absurd hω hne
+      · show (if ω n = s then (1 : ℝ) else 0) = 0
+        rw [if_neg hs']
+    exact hn.ne' ((integral_eval hP x n (fun i => if i = s then (1 : ℝ) else 0)).symm.trans hz)
+  · intro hf
+    refine martingale_nat (stronglyAdapted_eval f) (fun n => integrable_one _ f n) (fun n => ?_)
+    have h2 : (fun ω : ℕ → ι => ∑ j, P (ω n) j * f j) =ᵐ[pathMeasure P hP x]
+        fun ω => f (ω n) := by
+      filter_upwards [ae_reach hP x] with ω hω
+      exact hf (ω n) (hω n)
+    exact ((condExp_step hP x n (fun _ j => f j)).trans h2).symm
+
+/-! ## 4. The square gap is the expected squared increment -/
+
+/-- Given the path up to time `n`, the expected squared increment of any reading `f` is its
+square gap at the present state. -/
+theorem condExp_sq_increment {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) (f : ι → ℝ) (n : ℕ) :
+    (pathMeasure P hP x)[fun ω => (f (ω (n + 1)) - f (ω n)) ^ 2 | Filtration.piLE n]
+      =ᵐ[pathMeasure P hP x] fun ω => gap P f (ω n) :=
+  condExp_step hP x n (fun i j => (f j - f i) ^ 2)
+
+/-- **The square gap joined to runs.** For any reading `f`:
+`E[(f (X (n+1)) - f (X n))²] = (Pⁿ (gap P f)) x`. -/
+theorem integral_sq_increment {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) (f : ι → ℝ)
+    (n : ℕ) :
+    ∫ ω, (f (ω (n + 1)) - f (ω n)) ^ 2 ∂pathMeasure P hP x = avgPow P n (gap P f) x := by
+  rw [← integral_eval hP x n (gap P f)]
+  exact integral_step hP x n (fun i j => (f j - f i) ^ 2)
+
+/-- **The expected bracket along runs.** For any reading `f`:
+`E[∑ t < n, gap P f (X t)] = ∑ t < n, (Pᵗ (gap P f)) x`. -/
+theorem integral_sum_gaps {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) (f : ι → ℝ) (n : ℕ) :
+    ∫ ω, ∑ t ∈ range n, gap P f (ω t) ∂pathMeasure P hP x =
+      ∑ t ∈ range n, avgPow P t (gap P f) x := by
+  rw [integral_finsetSum _ fun t _ => integrable_one _ (gap P f) t]
+  exact Finset.sum_congr rfl fun t _ => integral_eval hP x t (gap P f)
+
+/-- **`f (X n)²` less the summed gaps is a martingale.** For `f` conserved on average,
+`f (X n)² - ∑ t < n, gap P f (X t)` is a martingale for `Filtration.piLE`; that the summed gaps
+are the predictable part of `f (X n)²` in Mathlib's Doob decomposition is
+`predictablePart_sq`. -/
+theorem martingale_sq_sub_gaps {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) :
+    Martingale (fun n (ω : ℕ → ι) => f (ω n) ^ 2 - ∑ t ∈ range n, gap P f (ω t))
+      (Filtration.piLE (X := fun _ : ℕ => ι)) (pathMeasure P hP x) := by
+  have hB : ∀ n k, k ≤ n + 1 → Measurable[Filtration.piLE (X := fun _ : ℕ => ι) n]
+      (fun ω : ℕ → ι => ∑ t ∈ range k, gap P f (ω t)) := fun n k hk =>
+    Finset.measurable_sum _ fun t ht => (measurable_piLE (gap P f) t).mono
+      ((Filtration.piLE (X := fun _ : ℕ => ι)).mono
+        (Nat.lt_succ_iff.1 (lt_of_lt_of_le (Finset.mem_range.1 ht) hk))) le_rfl
+  have hBi : ∀ k, Integrable (fun ω : ℕ → ι => ∑ t ∈ range k, gap P f (ω t))
+      (pathMeasure P hP x) := fun k =>
+    integrable_finsetSum _ fun t _ => integrable_one _ (gap P f) t
+  refine martingale_nat (fun n => ?_) (fun n => ?_) (fun n => ?_)
+  · exact ((measurable_piLE (fun i => f i ^ 2) n).sub (hB n n (Nat.le_succ n))).stronglyMeasurable
+  · exact (integrable_one _ (fun i => f i ^ 2) n).sub (hBi n)
+  · have hAi : Integrable (fun ω : ℕ → ι => f (ω (n + 1)) ^ 2) (pathMeasure P hP x) :=
+      integrable_one _ (fun i => f i ^ 2) (n + 1)
+    have hA : (pathMeasure P hP x)[fun ω : ℕ → ι => f (ω (n + 1)) ^ 2 |
+        Filtration.piLE (X := fun _ : ℕ => ι) n]
+        =ᵐ[pathMeasure P hP x] fun ω => f (ω n) ^ 2 + gap P f (ω n) := by
+      refine (condExp_step hP x n (fun _ j => f j ^ 2)).trans (ae_of_all _ fun ω => ?_)
+      exact SymmetryLadderG.avg_sq_of_conserved hP.rows hf (ω n)
+    have hBm : (pathMeasure P hP x)[fun ω : ℕ → ι => ∑ t ∈ range (n + 1), gap P f (ω t) |
+        Filtration.piLE (X := fun _ : ℕ => ι) n] =
+        fun ω : ℕ → ι => ∑ t ∈ range (n + 1), gap P f (ω t) :=
+      condExp_of_stronglyMeasurable ((Filtration.piLE (X := fun _ : ℕ => ι)).le n)
+        (hB n (n + 1) le_rfl).stronglyMeasurable (hBi (n + 1))
+    have hsub := condExp_sub hAi (hBi (n + 1)) (Filtration.piLE (X := fun _ : ℕ => ι) n)
+    rw [hBm] at hsub
+    refine (hsub.trans ?_).symm
+    filter_upwards [hA] with ω hω
+    show (pathMeasure P hP x)[fun ω : ℕ → ι => f (ω (n + 1)) ^ 2 |
+        Filtration.piLE (X := fun _ : ℕ => ι) n] ω - ∑ t ∈ range (n + 1), gap P f (ω t) =
+      f (ω n) ^ 2 - ∑ t ∈ range n, gap P f (ω t)
+    rw [hω, Finset.sum_range_succ]
+    ring
+
+/-- **Doob's decomposition: the predictable part of `f (X n)²` is the summed gap.** For `f`
+conserved on average, the predictable part of `f (X n)²` in Mathlib's Doob decomposition
+(`MeasureTheory.predictablePart`) is, for each `n`, almost surely `∑ t < n, gap P f (X t)`. -/
+theorem predictablePart_sq {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) (n : ℕ) :
+    predictablePart (fun n (ω : ℕ → ι) => f (ω n) ^ 2) (Filtration.piLE (X := fun _ : ℕ => ι))
+      (pathMeasure P hP x) n =ᵐ[pathMeasure P hP x]
+      fun ω => ∑ t ∈ range n, gap P f (ω t) := by
+  have h : ∀ t, (pathMeasure P hP x)[(fun n (ω : ℕ → ι) => f (ω n) ^ 2) (t + 1) -
+      (fun n (ω : ℕ → ι) => f (ω n) ^ 2) t | Filtration.piLE (X := fun _ : ℕ => ι) t]
+      =ᵐ[pathMeasure P hP x] fun ω => gap P f (ω t) := fun t => by
+    have hA : Integrable ((fun n (ω : ℕ → ι) => f (ω n) ^ 2) (t + 1)) (pathMeasure P hP x) :=
+      integrable_one _ (fun i => f i ^ 2) (t + 1)
+    have hB : Integrable ((fun n (ω : ℕ → ι) => f (ω n) ^ 2) t) (pathMeasure P hP x) :=
+      integrable_one _ (fun i => f i ^ 2) t
+    have hBm : (pathMeasure P hP x)[(fun n (ω : ℕ → ι) => f (ω n) ^ 2) t |
+        Filtration.piLE (X := fun _ : ℕ => ι) t] = (fun n (ω : ℕ → ι) => f (ω n) ^ 2) t :=
+      condExp_of_stronglyMeasurable ((Filtration.piLE (X := fun _ : ℕ => ι)).le t)
+        (measurable_piLE (fun i => f i ^ 2) t).stronglyMeasurable hB
+    have hAc : (pathMeasure P hP x)[(fun n (ω : ℕ → ι) => f (ω n) ^ 2) (t + 1) |
+        Filtration.piLE (X := fun _ : ℕ => ι) t]
+        =ᵐ[pathMeasure P hP x] fun ω => f (ω t) ^ 2 + gap P f (ω t) := by
+      refine (condExp_step hP x t (fun _ j => f j ^ 2)).trans (ae_of_all _ fun ω => ?_)
+      exact SymmetryLadderG.avg_sq_of_conserved hP.rows hf (ω t)
+    filter_upwards [condExp_sub hA hB (Filtration.piLE (X := fun _ : ℕ => ι) t), hAc]
+      with ω h1 h2
+    rw [h1, Pi.sub_apply, h2, hBm]
+    show f (ω t) ^ 2 + gap P f (ω t) - f (ω t) ^ 2 = gap P f (ω t)
+    ring
+  filter_upwards [ae_all_iff.2 h] with ω hω
+  show (∑ i ∈ range n, (pathMeasure P hP x)[(fun n (ω : ℕ → ι) => f (ω n) ^ 2) (i + 1) -
+      (fun n (ω : ℕ → ι) => f (ω n) ^ 2) i | Filtration.piLE (X := fun _ : ℕ => ι) i]) ω = _
+  rw [Finset.sum_apply]
+  exact Finset.sum_congr rfl fun t _ => hω t
+
+/-! ## 5. The final value -/
+
+omit [MeasurableSpace ι] [DiscreteMeasurableSpace ι] in
+theorem avgPow_conserved {P : ι → ι → ℝ} {f : ι → ℝ} (hf : ∀ i, avg P f i = f i) (n : ℕ) :
+    avgPow P n f = f := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [SymmetryLadderJ.avgPow_succ, ih]
+    exact funext hf
+
+/-- **`f (X n)` converges almost surely** (a bounded martingale), to Mathlib's
+`limitProcess`. -/
+theorem ae_tendsto {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) :
+    ∀ᵐ ω ∂pathMeasure P hP x, Tendsto (fun n => f (ω n)) atTop
+      (𝓝 ((Filtration.piLE (X := fun _ : ℕ => ι)).limitProcess
+        (fun n (ω : ℕ → ι) => f (ω n)) (pathMeasure P hP x) ω)) := by
+  refine (martingale hP x hf).submartingale.ae_tendsto_limitProcess
+    (R := ∑ i, ‖f i‖₊) (fun n => ?_)
+  refine (eLpNorm_le_of_ae_nnnorm_bound (C := ∑ i, ‖f i‖₊) (ae_of_all _ fun ω => ?_)).trans ?_
+  · exact Finset.single_le_sum (f := fun i => ‖f i‖₊) (fun i _ => zero_le)
+      (Finset.mem_univ (ω n))
+  · simp [ENNReal.smul_def]
+
+/-- Dominated convergence along the path: if `f (X n) → L` almost surely, then
+`E[φ (f (X n))] → E[φ L]` for every continuous `φ`. -/
+theorem tendsto_integral_comp {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {f : ι → ℝ}
+    {L : (ℕ → ι) → ℝ}
+    (hL : ∀ᵐ ω ∂pathMeasure P hP x, Tendsto (fun n => f (ω n)) atTop (𝓝 (L ω)))
+    {φ : ℝ → ℝ} (hφ : Continuous φ) :
+    Tendsto (fun n => ∫ ω, φ (f (ω n)) ∂pathMeasure P hP x) atTop
+      (𝓝 (∫ ω, φ (L ω) ∂pathMeasure P hP x)) := by
+  refine tendsto_integral_of_dominated_convergence (fun _ => ∑ i, ‖φ (f i)‖)
+    (fun n => (integrable_one _ (fun i => φ (f i)) n).aestronglyMeasurable)
+    (integrable_const _) (fun n => ae_of_all _ fun ω => ?_) ?_
+  · exact Finset.single_le_sum (f := fun i => ‖φ (f i)‖) (fun i _ => norm_nonneg _)
+      (Finset.mem_univ (ω n))
+  · filter_upwards [hL] with ω hω
+    exact (hφ.tendsto (L ω)).comp hω
+
+/-- **The final value has mean `f x`.** -/
+theorem integral_limit {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) {L : (ℕ → ι) → ℝ}
+    (hL : ∀ᵐ ω ∂pathMeasure P hP x, Tendsto (fun n => f (ω n)) atTop (𝓝 (L ω))) :
+    ∫ ω, L ω ∂pathMeasure P hP x = f x := by
+  have h := tendsto_integral_comp hP x hL continuous_id
+  have e : (fun n => ∫ ω, id (f (ω n)) ∂pathMeasure P hP x) = fun _ => f x :=
+    funext fun n => by
+      rw [show (fun ω : ℕ → ι => id (f (ω n))) = fun ω => f (ω n) from rfl, integral_eval,
+        avgPow_conserved hf]
+  rw [e] at h
+  exact tendsto_nhds_unique h tendsto_const_nhds
+
+/-- **The telescope in runs.** For `f` conserved on average, the summed square gaps up to `n`
+are the expected squared displacement: `∑ t < n, (Pᵗ gap) x = E[(f (X n) - f x)²]`. -/
+theorem sum_gaps_eq_integral {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) (n : ℕ) :
+    ∑ t ∈ range n, avgPow P t (gap P f) x = ∫ ω, (f (ω n) - f x) ^ 2 ∂pathMeasure P hP x := by
+  have hg : gap P (fun j => f j - f x) = gap P f := funext fun i => by
+    simp only [SymmetryLadderD.gap, sub_sub_sub_cancel_right]
+  have hf' : ∀ i, avg P (fun j => f j - f x) i = f i - f x := fun i => by
+    rw [SymmetryLadderG.avg_sub P f (fun _ => f x) i, hf i, SymmetryLadderJ.avg_const hP.rows]
+  have e := SymmetryLadderJ.telescope_sq hP.rows hf' n x
+  have h0 : (f x - f x) ^ 2 = 0 := by ring
+  rw [hg, h0, sub_zero] at e
+  rw [e, integral_eval hP x n (fun j => (f j - f x) ^ 2)]
+
+/-- **The summed gaps converge to the variance of the final value.** For `f` conserved on
+average and any `L` with `f (X n) → L` almost surely:
+`∑ t < n, (Pᵗ gap) x → E[(L - f x)²]`, and `E[L] = f x` (`integral_limit`). -/
+theorem gaps_sum_tendsto_variance {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) {L : (ℕ → ι) → ℝ}
+    (hL : ∀ᵐ ω ∂pathMeasure P hP x, Tendsto (fun n => f (ω n)) atTop (𝓝 (L ω))) :
+    Tendsto (fun n => ∑ t ∈ range n, avgPow P t (gap P f) x) atTop
+      (𝓝 (∫ ω, (L ω - f x) ^ 2 ∂pathMeasure P hP x)) := by
+  rw [funext (sum_gaps_eq_integral hP x hf)]
+  exact tendsto_integral_comp hP x hL (φ := fun r => (r - f x) ^ 2) (by fun_prop)
+
+/-- The same limit as the second moment: `∑ t < n, (Pᵗ gap) x → E[L²] - (f x)²`. -/
+theorem gaps_sum_tendsto_sq {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) {L : (ℕ → ι) → ℝ}
+    (hL : ∀ᵐ ω ∂pathMeasure P hP x, Tendsto (fun n => f (ω n)) atTop (𝓝 (L ω))) :
+    Tendsto (fun n => ∑ t ∈ range n, avgPow P t (gap P f) x) atTop
+      (𝓝 (∫ ω, L ω ^ 2 ∂pathMeasure P hP x - f x ^ 2)) := by
+  rw [funext fun n => SymmetryLadderJ.telescope_sq hP.rows hf n x]
+  have h := tendsto_integral_comp hP x hL (φ := fun r => r ^ 2) (by fun_prop)
+  simp only [integral_eval hP x _ (fun j => f j ^ 2)] at h
+  exact h.sub_const _
+
+/-- **The study's limit is the variance of the final value.** The limit in
+`SymmetryLadderJ.gaps_sum_tendsto`, `sup_n (Pⁿ f²) x - (f x)²`, equals `E[(L - f x)²]` and
+`E[L²] - (f x)²`. -/
+theorem variance_eq_sup {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) {L : (ℕ → ι) → ℝ}
+    (hL : ∀ᵐ ω ∂pathMeasure P hP x, Tendsto (fun n => f (ω n)) atTop (𝓝 (L ω))) :
+    ∫ ω, (L ω - f x) ^ 2 ∂pathMeasure P hP x =
+        (⨆ n, avgPow P n (fun j => f j ^ 2) x) - f x ^ 2 ∧
+      ∫ ω, L ω ^ 2 ∂pathMeasure P hP x - f x ^ 2 =
+        (⨆ n, avgPow P n (fun j => f j ^ 2) x) - f x ^ 2 :=
+  ⟨tendsto_nhds_unique (gaps_sum_tendsto_variance hP x hf hL)
+      (SymmetryLadderJ.gaps_sum_tendsto hP hf x),
+    tendsto_nhds_unique (gaps_sum_tendsto_sq hP x hf hL)
+      (SymmetryLadderJ.gaps_sum_tendsto hP hf x)⟩
+
+/-- **The run variance is the study's class variance.** For any set of representatives `R` of
+the closed classes: `E[(L - f x)²] = ∑_{c ∈ R} classLimit c x * (f c - f x)²`, the limit in
+`SymmetryLadderJ.gaps_sum_tendsto_classes`. -/
+theorem variance_eq_classes {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {R : Finset ι}
+    (hR : SymmetryLadderJ.ClassReps P R) {f : ι → ℝ} (hf : ∀ i, avg P f i = f i)
+    {L : (ℕ → ι) → ℝ}
+    (hL : ∀ᵐ ω ∂pathMeasure P hP x, Tendsto (fun n => f (ω n)) atTop (𝓝 (L ω))) :
+    ∫ ω, (L ω - f x) ^ 2 ∂pathMeasure P hP x =
+      ∑ c ∈ R, SymmetryLadderJ.classLimit P c x * (f c - f x) ^ 2 :=
+  tendsto_nhds_unique (gaps_sum_tendsto_variance hP x hf hL)
+    (SymmetryLadderJ.gaps_sum_tendsto_classes hP hR hf x)
+
+/-- **The bracket along runs, summed to infinity.** For `f` conserved on average and
+`f (X n) → L` almost surely: the gaps along the path are summable almost surely, their sum
+`∑' t, gap P f (X t)` is integrable, and `E[∑' t, gap P f (X t)] = E[(L - f x)²]`. -/
+theorem tsum_gaps {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) {L : (ℕ → ι) → ℝ}
+    (hL : ∀ᵐ ω ∂pathMeasure P hP x, Tendsto (fun n => f (ω n)) atTop (𝓝 (L ω))) :
+    (∀ᵐ ω ∂pathMeasure P hP x, Summable fun t => gap P f (ω t)) ∧
+      Integrable (fun ω => ∑' t, gap P f (ω t)) (pathMeasure P hP x) ∧
+      ∫ ω, ∑' t, gap P f (ω t) ∂pathMeasure P hP x =
+        ∫ ω, (L ω - f x) ^ 2 ∂pathMeasure P hP x := by
+  have hnn : ∀ i, 0 ≤ gap P f i := SymmetryLadderD.gap_nonneg hP.nonneg f
+  have hapnn : ∀ t, 0 ≤ avgPow P t (gap P f) x := fun t =>
+    SymmetryLadderG.avgPow_nonneg hP t hnn x
+  have hsum : HasSum (fun t => avgPow P t (gap P f) x)
+      (∫ ω, (L ω - f x) ^ 2 ∂pathMeasure P hP x) :=
+    (hasSum_iff_tendsto_nat_of_nonneg hapnn _).2 (gaps_sum_tendsto_variance hP x hf hL)
+  have hmeas : ∀ t, Measurable fun ω : ℕ → ι => gap P f (ω t) := fun t =>
+    (Measurable.of_discrete (f := gap P f)).comp (measurable_pi_apply t)
+  have hlin : ∀ t, ∫⁻ ω, ‖gap P f (ω t)‖ₑ ∂pathMeasure P hP x =
+      ENNReal.ofReal (avgPow P t (gap P f) x) := fun t => by
+    rw [← integral_eval hP x t (gap P f), ofReal_integral_eq_lintegral_ofReal
+      (integrable_one _ (gap P f) t) (ae_of_all _ fun ω => hnn _)]
+    exact lintegral_congr fun ω => Real.enorm_of_nonneg (hnn _)
+  have hfin : ∑' t, ∫⁻ ω, ‖gap P f (ω t)‖ₑ ∂pathMeasure P hP x ≠ ⊤ := by
+    simp_rw [hlin]
+    rw [← ENNReal.ofReal_tsum_of_nonneg hapnn hsum.summable]
+    exact ENNReal.ofReal_ne_top
+  have hm : ∀ t, Measurable fun ω : ℕ → ι => ‖gap P f (ω t)‖ₑ := fun t => (hmeas t).enorm
+  have hsumm : ∀ᵐ ω ∂pathMeasure P hP x, Summable fun t => gap P f (ω t) := by
+    have hlt := ae_lt_top (Measurable.tsum hm)
+      (by rw [lintegral_tsum fun t => (hm t).aemeasurable]; exact hfin)
+    filter_upwards [hlt] with ω hω
+    exact Summable.of_nnnorm (ENNReal.tsum_coe_ne_top_iff_summable.1 hω.ne)
+  refine ⟨hsumm, ⟨?_, ?_⟩, ?_⟩
+  · refine aestronglyMeasurable_of_tendsto_ae
+      (f := fun n (ω : ℕ → ι) => ∑ t ∈ range n, gap P f (ω t)) atTop
+      (fun n => (Finset.measurable_sum _ fun t _ => hmeas t).aestronglyMeasurable) ?_
+    filter_upwards [hsumm] with ω hω
+    exact hω.hasSum.tendsto_sum_nat
+  · show ∫⁻ ω, ‖∑' t, gap P f (ω t)‖ₑ ∂pathMeasure P hP x < ⊤
+    calc ∫⁻ ω, ‖∑' t, gap P f (ω t)‖ₑ ∂pathMeasure P hP x
+        ≤ ∫⁻ ω, ∑' t, ‖gap P f (ω t)‖ₑ ∂pathMeasure P hP x :=
+          lintegral_mono fun ω => enorm_tsum_le_tsum_enorm
+      _ = ∑' t, ∫⁻ ω, ‖gap P f (ω t)‖ₑ ∂pathMeasure P hP x :=
+          lintegral_tsum fun t => (hm t).aemeasurable
+      _ < ⊤ := lt_top_iff_ne_top.2 hfin
+  · rw [integral_tsum (fun t => (hmeas t).aestronglyMeasurable) hfin,
+      tsum_congr fun t => integral_eval hP x t (gap P f)]
+    exact hsum.tsum_eq
+
+/-! ## 6. The law of the final value -/
+
+omit [MeasurableSpace ι] [DiscreteMeasurableSpace ι] in
+/-- A reading with `g ≤ P g` that is constant along the reach of every recurrent state:
+`(Pⁿ g) i → ∑_{c ∈ R} g c * classLimit c i`. -/
+theorem tendsto_avgPow_classes {P : ι → ι → ℝ} (hP : Stochastic P) {R : Finset ι}
+    (hR : SymmetryLadderJ.ClassReps P R) {g : ι → ℝ} (hg : ∀ i, g i ≤ avg P g i)
+    (hc : ∀ r, SymmetryLadderJ.Recurrent P r → ∀ s, SymmetryLadderG.Reach P r s → g s = g r)
+    (i : ι) :
+    Tendsto (fun n => avgPow P n g i) atTop
+      (𝓝 (∑ c ∈ R, g c * SymmetryLadderJ.classLimit P c i)) := by
+  have hL := SymmetryLadderJ.tendsto_of_sub hP hg
+  have hLc := SymmetryLadderJ.limit_conserved hL
+  have hrec : ∀ r, SymmetryLadderJ.Recurrent P r → (⨆ n, avgPow P n g r) = g r :=
+    fun r hr => by
+      have h : ∀ n, avgPow P n g r = g r := fun n =>
+        SymmetryLadderJ.avgPow_eq_of_const_on_reach hP n r (hc r hr)
+      simp only [h, ciSup_const]
+  have e : (⨆ n, avgPow P n g i) = ∑ c ∈ R, g c * SymmetryLadderJ.classLimit P c i :=
+    (SymmetryLadderJ.conserved_eq_sum_classes hP hR hLc i).trans
+      (Finset.sum_congr rfl fun c hc' => by
+        show (⨆ n, avgPow P n g c) * _ = _
+        rw [hrec c (hR.recurrent c hc')])
+  rw [← e]
+  exact hL i
+
+/-- **The law of the final value, against differences of convex functions.** For `f` conserved
+on average, `f (X n) → L` almost surely, any representatives `R` of the closed classes, and
+`Φ`, `Ψ` convex on `ℝ`: `E[Φ L - Ψ L] = ∑_{c ∈ R} classLimit c x * (Φ (f c) - Ψ (f c))`. -/
+theorem integral_limit_dc {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {R : Finset ι}
+    (hR : SymmetryLadderJ.ClassReps P R) {f : ι → ℝ} (hf : ∀ i, avg P f i = f i)
+    {L : (ℕ → ι) → ℝ}
+    (hL : ∀ᵐ ω ∂pathMeasure P hP x, Tendsto (fun n => f (ω n)) atTop (𝓝 (L ω)))
+    {Φ Ψ : ℝ → ℝ} (hΦ : ConvexOn ℝ Set.univ Φ) (hΨ : ConvexOn ℝ Set.univ Ψ) :
+    ∫ ω, (Φ (L ω) - Ψ (L ω)) ∂pathMeasure P hP x =
+      ∑ c ∈ R, SymmetryLadderJ.classLimit P c x * (Φ (f c) - Ψ (f c)) := by
+  have hsub : ∀ {φ : ℝ → ℝ}, ConvexOn ℝ Set.univ φ →
+      ∀ i, φ (f i) ≤ avg P (fun j => φ (f j)) i := by
+    intro φ hφ i
+    calc φ (f i) = φ (∑ j, P i j • f j) := congrArg φ (hf i).symm
+      _ ≤ ∑ j, P i j • φ (f j) :=
+        hφ.map_sum_le (fun j _ => hP.nonneg i j) (hP.rows i) (fun j _ => Set.mem_univ _)
+      _ = avg P (fun j => φ (f j)) i := by simp only [avg, smul_eq_mul]
+  have hconst : ∀ φ : ℝ → ℝ, ∀ r, SymmetryLadderJ.Recurrent P r →
+      ∀ s, SymmetryLadderG.Reach P r s → φ (f s) = φ (f r) := fun φ r hr s hs => by
+    rw [SymmetryLadderJ.const_on_closed_class hP hf (SymmetryLadderJ.reach_closedClass hr) hs
+      (SymmetryLadderG.Reach.refl r)]
+  have h1 := tendsto_avgPow_classes hP hR (hsub hΦ) (hconst Φ) x
+  have h2 := tendsto_avgPow_classes hP hR (hsub hΨ) (hconst Ψ) x
+  have h3 := tendsto_integral_comp hP x hL (φ := fun r => Φ r - Ψ r)
+    ((continuousOn_univ.1 (hΦ.continuousOn isOpen_univ)).sub
+      (continuousOn_univ.1 (hΨ.continuousOn isOpen_univ)))
+  have e : (fun n => ∫ ω, (Φ (f (ω n)) - Ψ (f (ω n))) ∂pathMeasure P hP x) =
+      fun n => avgPow P n (fun j => Φ (f j)) x - avgPow P n (fun j => Ψ (f j)) x :=
+    funext fun n => (integral_eval hP x n (fun j => Φ (f j) - Ψ (f j))).trans
+      (congrFun (SymmetryLadderG.avgPow_sub P n (fun j => Φ (f j)) (fun j => Ψ (f j))) x)
+  rw [e] at h3
+  refine (tendsto_nhds_unique h3 (h1.sub h2)).trans ?_
+  rw [← Finset.sum_sub_distrib]
+  exact Finset.sum_congr rfl fun c _ => by
+    show Φ (f c) * _ - Ψ (f c) * _ = _
+    ring
+
+theorem convexOn_abs_sub (a : ℝ) : ConvexOn ℝ Set.univ fun r : ℝ => |r - a| := by
+  refine ⟨convex_univ, fun r _ s _ p q hp hq hpq => ?_⟩
+  simp only [smul_eq_mul]
+  have e : p * r + q * s - a = p * (r - a) + q * (s - a) := by linear_combination a * hpq
+  rw [e]
+  calc |p * (r - a) + q * (s - a)| ≤ |p * (r - a)| + |q * (s - a)| := abs_add_le _ _
+    _ = p * |r - a| + q * |s - a| := by rw [abs_mul, abs_mul, abs_of_nonneg hp, abs_of_nonneg hq]
+
+omit [MeasurableSpace ι] [DiscreteMeasurableSpace ι] in
+theorem exists_sep (f : ι → ℝ) (v : ℝ) : ∃ ε > 0, ∀ i, f i ≠ v → ε ≤ |f i - v| := by
+  classical
+  by_cases hne : (Finset.univ.filter fun i => f i ≠ v).Nonempty
+  · obtain ⟨i0, hi0, hmin⟩ := Finset.exists_min_image _ (fun i => |f i - v|) hne
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi0 hmin
+    exact ⟨|f i0 - v|, abs_pos.2 (sub_ne_zero.2 hi0), fun i hi => hmin i hi⟩
+  · exact ⟨1, one_pos, fun i hi => absurd ⟨i, by simp [hi]⟩ hne⟩
+
+/-- The tent of half-width `ε` at `v`, as a difference of convex functions, is the indicator of
+`v` at every point at distance `0` or at least `ε` from `v`. -/
+theorem tent_eq {ε : ℝ} (hε : 0 < ε) {v r : ℝ} (hr : r ≠ v → ε ≤ |r - v|) :
+    (|r - (v - ε)| + |r - (v + ε)|) / (2 * ε) - |r - v| / ε = if r = v then 1 else 0 := by
+  by_cases h : r = v
+  · rw [if_pos h, h, sub_self, abs_zero, zero_div, sub_zero, sub_sub_cancel,
+      sub_add_cancel_left, abs_neg, abs_of_pos hε, ← two_mul, div_self (by positivity)]
+  · rw [if_neg h]
+    rcases le_abs'.1 (hr h) with h' | h'
+    · rw [abs_of_nonpos (by linarith : r - (v - ε) ≤ 0), abs_of_nonpos (by linarith : r - (v + ε) ≤ 0),
+        abs_of_nonpos (by linarith : r - v ≤ 0)]
+      have e : -(r - (v - ε)) + -(r - (v + ε)) = 2 * -(r - v) := by ring
+      rw [e, mul_div_mul_left _ _ two_ne_zero, sub_self]
+    · rw [abs_of_nonneg (by linarith : 0 ≤ r - (v - ε)), abs_of_nonneg (by linarith : 0 ≤ r - (v + ε)),
+        abs_of_nonneg (by linarith : 0 ≤ r - v)]
+      have e : r - (v - ε) + (r - (v + ε)) = 2 * (r - v) := by ring
+      rw [e, mul_div_mul_left _ _ two_ne_zero, sub_self]
+
+/-- An almost-sure limit of `f (X n)` is almost everywhere strongly measurable. -/
+theorem aestronglyMeasurable_limit {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {f : ι → ℝ}
+    {L : (ℕ → ι) → ℝ}
+    (hL : ∀ᵐ ω ∂pathMeasure P hP x, Tendsto (fun n => f (ω n)) atTop (𝓝 (L ω))) :
+    AEStronglyMeasurable L (pathMeasure P hP x) :=
+  aestronglyMeasurable_of_tendsto_ae (f := fun n (ω : ℕ → ι) => f (ω n)) atTop
+    (fun n => (integrable_one _ f n).aestronglyMeasurable) hL
+
+/-- An almost-sure limit of `f (X n)` takes values of `f`, almost surely. -/
+theorem ae_limit_mem_range {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {f : ι → ℝ}
+    {L : (ℕ → ι) → ℝ}
+    (hL : ∀ᵐ ω ∂pathMeasure P hP x, Tendsto (fun n => f (ω n)) atTop (𝓝 (L ω))) :
+    ∀ᵐ ω ∂pathMeasure P hP x, L ω ∈ Set.range f := by
+  filter_upwards [hL] with ω hω
+  exact (Set.finite_range f).isClosed.mem_of_tendsto hω
+    (Eventually.of_forall fun n => ⟨ω n, rfl⟩)
+
+/-- **The law of the final value.** For `f` conserved on average, `f (X n) → L` almost surely,
+any representatives `R` of the closed classes and any value `v`:
+`E[1{L = v}] = ∑_{c ∈ R} classLimit c x * 1{f c = v}`. -/
+theorem integral_limit_indicator {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {R : Finset ι}
+    (hR : SymmetryLadderJ.ClassReps P R) {f : ι → ℝ} (hf : ∀ i, avg P f i = f i)
+    {L : (ℕ → ι) → ℝ}
+    (hL : ∀ᵐ ω ∂pathMeasure P hP x, Tendsto (fun n => f (ω n)) atTop (𝓝 (L ω))) (v : ℝ) :
+    ∫ ω, (if L ω = v then (1 : ℝ) else 0) ∂pathMeasure P hP x =
+      ∑ c ∈ R, SymmetryLadderJ.classLimit P c x * (if f c = v then 1 else 0) := by
+  obtain ⟨ε, hε, hsep⟩ := exists_sep f v
+  have hΦ : ConvexOn ℝ Set.univ fun r : ℝ => (|r - (v - ε)| + |r - (v + ε)|) / (2 * ε) := by
+    have h := ((convexOn_abs_sub (v - ε)).add (convexOn_abs_sub (v + ε))).smul
+      (c := (2 * ε)⁻¹) (by positivity)
+    convert h using 1
+    funext r
+    simp only [Pi.add_apply, smul_eq_mul]
+    ring
+  have hΨ : ConvexOn ℝ Set.univ fun r : ℝ => |r - v| / ε := by
+    have h := (convexOn_abs_sub v).smul (c := ε⁻¹) (by positivity)
+    convert h using 1
+    funext r
+    simp only [smul_eq_mul]
+    ring
+  have hmem := ae_limit_mem_range hP x hL
+  have h := integral_limit_dc hP x hR hf hL hΦ hΨ
+  calc ∫ ω, (if L ω = v then (1 : ℝ) else 0) ∂pathMeasure P hP x
+      = ∫ ω, ((|L ω - (v - ε)| + |L ω - (v + ε)|) / (2 * ε) - |L ω - v| / ε)
+          ∂pathMeasure P hP x := by
+        refine integral_congr_ae ?_
+        filter_upwards [hmem] with ω hω
+        obtain ⟨i, hi⟩ := hω
+        rw [← hi]
+        exact (tent_eq hε (hsep i)).symm
+    _ = ∑ c ∈ R, SymmetryLadderJ.classLimit P c x * (if f c = v then 1 else 0) :=
+        h.trans (Finset.sum_congr rfl fun c _ => by
+          show _ * ((|f c - (v - ε)| + |f c - (v + ε)|) / (2 * ε) - |f c - v| / ε) = _
+          rw [tent_eq hε (hsep c)])
+
+/-- The same as a chance: `P(L = v) = ∑_{c ∈ R} classLimit c x * 1{f c = v}`. -/
+theorem measureReal_limit_eq {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {R : Finset ι}
+    (hR : SymmetryLadderJ.ClassReps P R) {f : ι → ℝ} (hf : ∀ i, avg P f i = f i)
+    {L : (ℕ → ι) → ℝ}
+    (hL : ∀ᵐ ω ∂pathMeasure P hP x, Tendsto (fun n => f (ω n)) atTop (𝓝 (L ω))) (v : ℝ) :
+    (pathMeasure P hP x).real (L ⁻¹' {v}) =
+      ∑ c ∈ R, SymmetryLadderJ.classLimit P c x * (if f c = v then 1 else 0) := by
+  have hLs := aestronglyMeasurable_limit hP x hL
+  have hs : NullMeasurableSet (L ⁻¹' {v}) (pathMeasure P hP x) :=
+    hLs.aemeasurable.nullMeasurableSet_preimage (measurableSet_singleton v)
+  have e : (fun ω : ℕ → ι => if L ω = v then (1 : ℝ) else 0) =
+      Set.indicator (L ⁻¹' {v}) (fun _ => (1 : ℝ)) := funext fun ω => by
+    by_cases h : L ω = v
+    · rw [if_pos h, Set.indicator_of_mem (show ω ∈ L ⁻¹' {v} from h)]
+    · rw [if_neg h, Set.indicator_of_notMem (show ω ∉ L ⁻¹' {v} from h)]
+  have h1 := integral_limit_indicator hP x hR hf hL v
+  rw [e, integral_indicator₀ hs, setIntegral_const, smul_eq_mul, mul_one] at h1
+  exact h1
+
+/-- **The law of the final value, for every reading of it.** For `f` conserved on average,
+`f (X n) → L` almost surely, any representatives `R` of the closed classes, and every
+`Φ : ℝ → ℝ`: `E[Φ L] = ∑_{c ∈ R} classLimit c x * Φ (f c)`. -/
+theorem integral_limit_comp {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {R : Finset ι}
+    (hR : SymmetryLadderJ.ClassReps P R) {f : ι → ℝ} (hf : ∀ i, avg P f i = f i)
+    {L : (ℕ → ι) → ℝ}
+    (hL : ∀ᵐ ω ∂pathMeasure P hP x, Tendsto (fun n => f (ω n)) atTop (𝓝 (L ω)))
+    (Φ : ℝ → ℝ) :
+    ∫ ω, Φ (L ω) ∂pathMeasure P hP x =
+      ∑ c ∈ R, SymmetryLadderJ.classLimit P c x * Φ (f c) := by
+  have hLm := (aestronglyMeasurable_limit hP x hL).aemeasurable
+  have hind : ∀ v : ℝ, Integrable (fun ω => if L ω = v then (1 : ℝ) else 0)
+      (pathMeasure P hP x) := fun v => by
+    refine Integrable.of_bound ?_ 1 (ae_of_all _ fun ω => ?_)
+    · exact ((Measurable.ite (p := fun r : ℝ => r = v) (measurableSet_singleton v)
+        measurable_const measurable_const).comp_aemeasurable hLm).aestronglyMeasurable
+    · show ‖if L ω = v then (1 : ℝ) else 0‖ ≤ 1
+      split_ifs <;> simp
+  have e : (fun ω => Φ (L ω)) =ᵐ[pathMeasure P hP x]
+      fun ω => ∑ v ∈ Finset.univ.image f, Φ v * (if L ω = v then (1 : ℝ) else 0) := by
+    filter_upwards [ae_limit_mem_range hP x hL] with ω hω
+    obtain ⟨i, hi⟩ := hω
+    have hmem : L ω ∈ Finset.univ.image f := hi ▸ Finset.mem_image_of_mem f (Finset.mem_univ i)
+    simp only [mul_ite, mul_one, mul_zero]
+    rw [Finset.sum_ite_eq, if_pos hmem]
+  rw [integral_congr_ae e, integral_finsetSum _ fun v _ => (hind v).const_mul (Φ v)]
+  simp_rw [integral_const_mul, integral_limit_indicator hP x hR hf hL, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  have h1 : ∀ v, Φ v * (SymmetryLadderJ.classLimit P c x * if f c = v then (1 : ℝ) else 0) =
+      if f c = v then SymmetryLadderJ.classLimit P c x * Φ v else 0 := fun v => by
+    split_ifs <;> ring
+  simp_rw [h1]
+  rw [Finset.sum_ite_eq, if_pos (Finset.mem_image_of_mem f (Finset.mem_univ c))]
+
+/-- **The law of the final value as a measure.** Under the premises of `integral_limit_comp`:
+the image of the path measure under `L` is `∑_{c ∈ R} classLimit c x • δ_{f c}`. -/
+theorem map_limit {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {R : Finset ι}
+    (hR : SymmetryLadderJ.ClassReps P R) {f : ι → ℝ} (hf : ∀ i, avg P f i = f i)
+    {L : (ℕ → ι) → ℝ}
+    (hL : ∀ᵐ ω ∂pathMeasure P hP x, Tendsto (fun n => f (ω n)) atTop (𝓝 (L ω))) :
+    (pathMeasure P hP x).map L =
+      ∑ c ∈ R, ENNReal.ofReal (SymmetryLadderJ.classLimit P c x) • Measure.dirac (f c) := by
+  have hLm := (aestronglyMeasurable_limit hP x hL).aemeasurable
+  ext s hs
+  have h := integral_limit_comp hP x hR hf hL (s.indicator 1)
+  have e : (fun ω => s.indicator (1 : ℝ → ℝ) (L ω)) = (L ⁻¹' s).indicator (fun _ => (1 : ℝ)) :=
+    funext fun ω => by
+      by_cases h' : L ω ∈ s
+      · rw [Set.indicator_of_mem h', Set.indicator_of_mem (show ω ∈ L ⁻¹' s from h')]
+        rfl
+      · rw [Set.indicator_of_notMem h', Set.indicator_of_notMem (show ω ∉ L ⁻¹' s from h')]
+  rw [e, integral_indicator₀ (hLm.nullMeasurableSet_preimage hs), setIntegral_const, smul_eq_mul,
+    mul_one] at h
+  rw [Measure.map_apply_of_aemeasurable hLm hs, ← ofReal_measureReal, h]
+  simp only [Measure.coe_finsetSum, Finset.sum_apply, Measure.smul_apply, smul_eq_mul,
+    Measure.dirac_apply' _ hs]
+  rw [ENNReal.ofReal_sum_of_nonneg fun c _ => mul_nonneg
+    (SymmetryLadderJ.classLimit_nonneg hP c x) (Set.indicator_nonneg (fun _ _ => by simp) _)]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  by_cases h' : f c ∈ s
+  · simp [Set.indicator_of_mem h']
+  · simp [Set.indicator_of_notMem h']
+
+/-! ## 7. Entering a closed class -/
+
+omit [Fintype ι] in
+theorem measurableSet_enter (C : ι → Prop) : MeasurableSet {ω : ℕ → ι | ∃ n, C (ω n)} := by
+  rw [Set.setOf_exists]
+  exact MeasurableSet.iUnion fun n => by
+    have h0 := (measurable_pi_apply (X := fun _ : ℕ => ι) n)
+      (MeasurableSet.of_discrete (s := {s : ι | C s}))
+    exact h0
+
+/-- **Once in a closed set, always in it, almost surely.** For `C` closed under the chain's
+steps (`C i → 0 < P i j → C j`). -/
+theorem ae_stays {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {C : ι → Prop}
+    (hC : ∀ i j, C i → 0 < P i j → C j) :
+    ∀ᵐ ω ∂pathMeasure P hP x, ∀ n m, n ≤ m → C (ω n) → C (ω m) := by
+  classical
+  have hstep : ∀ᵐ ω ∂pathMeasure P hP x, ∀ n, C (ω n) → C (ω (n + 1)) := by
+    rw [ae_all_iff]
+    intro n
+    have hz : ∫ ω, (if C (ω n) ∧ ¬ C (ω (n + 1)) then (1 : ℝ) else 0)
+        ∂pathMeasure P hP x = 0 := by
+      refine (integral_step hP x n (fun i j => if C i ∧ ¬ C j then (1 : ℝ) else 0)).trans
+        (integral_eq_zero_of_ae (ae_of_all _ fun ω => ?_))
+      show ∑ j, P (ω n) j * (if C (ω n) ∧ ¬ C j then (1 : ℝ) else 0) = 0
+      refine Finset.sum_eq_zero fun j _ => ?_
+      by_cases hij : C (ω n) ∧ ¬ C j
+      · have h0 : P (ω n) j = 0 :=
+          le_antisymm (not_lt.1 fun hp => hij.2 (hC _ _ hij.1 hp)) (hP.nonneg _ _)
+        rw [h0, zero_mul]
+      · rw [if_neg hij, mul_zero]
+    have hnn : 0 ≤ fun ω : ℕ → ι => if C (ω n) ∧ ¬ C (ω (n + 1)) then (1 : ℝ) else 0 :=
+      fun ω => by
+        show (0 : ℝ) ≤ if C (ω n) ∧ ¬ C (ω (n + 1)) then (1 : ℝ) else 0
+        split_ifs <;> norm_num
+    have hz' := (integral_eq_zero_iff_of_nonneg hnn
+      (integrable_two _ (fun i j => if C i ∧ ¬ C j then (1 : ℝ) else 0) n (n + 1))).1 hz
+    filter_upwards [hz'] with ω hω hn
+    by_contra hn1
+    have h1 : (if C (ω n) ∧ ¬ C (ω (n + 1)) then (1 : ℝ) else 0) = 0 := hω
+    rw [if_pos ⟨hn, hn1⟩] at h1
+    exact one_ne_zero h1
+  filter_upwards [hstep] with ω hω n m hnm hn
+  induction m, hnm using Nat.le_induction with
+  | base => exact hn
+  | succ m _ ih => exact hω m ih
+
+/-- **The chance of ever entering a closed set.** For `C` closed under the chain's steps:
+`(Pⁿ 1_C) x → P(∃ n, C (X n))`. -/
+theorem tendsto_enter {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {C : ι → Prop}
+    (hC : ∀ i j, C i → 0 < P i j → C j) :
+    Tendsto (fun n => avgPow P n ({s | C s}.indicator 1) x) atTop
+      (𝓝 ((pathMeasure P hP x).real {ω | ∃ n, C (ω n)})) := by
+  rw [← integral_indicator_one (measurableSet_enter C)]
+  have e : (fun n => avgPow P n ({s | C s}.indicator 1) x) =
+      fun n => ∫ ω, {s | C s}.indicator (1 : ι → ℝ) (ω n) ∂pathMeasure P hP x :=
+    funext fun n => (integral_eval hP x n _).symm
+  rw [e]
+  refine tendsto_integral_of_dominated_convergence (fun _ => 1)
+    (fun n => (integrable_one _ ({s | C s}.indicator (1 : ι → ℝ)) n).aestronglyMeasurable)
+    (integrable_const _) (fun n => ae_of_all _ fun ω => ?_) ?_
+  · show ‖{s | C s}.indicator (1 : ι → ℝ) (ω n)‖ ≤ 1
+    by_cases h : C (ω n)
+    · rw [Set.indicator_of_mem (show ω n ∈ {s | C s} from h)]
+      simp
+    · rw [Set.indicator_of_notMem (show ω n ∉ {s | C s} from h)]
+      simp
+  · filter_upwards [ae_stays hP x hC] with ω hω
+    show Tendsto (fun n => {s | C s}.indicator (1 : ι → ℝ) (ω n)) atTop
+      (𝓝 ({ω : ℕ → ι | ∃ n, C (ω n)}.indicator 1 ω))
+    by_cases h : ∃ n, C (ω n)
+    · obtain ⟨n0, hn0⟩ := h
+      rw [Set.indicator_of_mem (show ω ∈ {ω : ℕ → ι | ∃ n, C (ω n)} from ⟨n0, hn0⟩)]
+      exact tendsto_atTop_of_eventually_const (i₀ := n0) fun m hm =>
+        Set.indicator_of_mem (show ω m ∈ {s | C s} from hω n0 m hm hn0) _
+    · rw [Set.indicator_of_notMem (show ω ∉ {ω : ℕ → ι | ∃ n, C (ω n)} from h)]
+      push Not at h
+      exact tendsto_atTop_of_eventually_const (i₀ := 0) fun m _ =>
+        Set.indicator_of_notMem (show ω m ∉ {s | C s} from h m) _
+
+/-- **The study's entrance chance is the chance of ever reaching.** For every state `c`:
+`P(∃ n, c reaches X n) = classLimit P c x`. For a recurrent `c`, `Reach P c` is a closed class
+(`SymmetryLadderJ.reach_closedClass`), so this is the chance of entering that class. -/
+theorem measureReal_enter {P : ι → ι → ℝ} (hP : Stochastic P) (x c : ι) :
+    (pathMeasure P hP x).real {ω | ∃ n, SymmetryLadderG.Reach P c (ω n)} =
+      SymmetryLadderJ.classLimit P c x := by
+  have h1 := tendsto_enter hP x (C := SymmetryLadderG.Reach P c)
+    fun i j hi hp => SymmetryLadderJ.reach_tail hi hp
+  have e : ({s | SymmetryLadderG.Reach P c s}.indicator 1 : ι → ℝ) =
+      SymmetryLadderJ.classInd P c := funext fun s => by
+    by_cases h : SymmetryLadderG.Reach P c s
+    · rw [Set.indicator_of_mem (show s ∈ {s | SymmetryLadderG.Reach P c s} from h)]
+      simp [SymmetryLadderJ.classInd, h]
+    · rw [Set.indicator_of_notMem (show s ∉ {s | SymmetryLadderG.Reach P c s} from h)]
+      simp [SymmetryLadderJ.classInd, h]
+  have h2 : Tendsto (fun n => avgPow P n ({s | SymmetryLadderG.Reach P c s}.indicator 1) x)
+      atTop (𝓝 (SymmetryLadderJ.classLimit P c x)) := by
+    rw [e]
+    exact SymmetryLadderJ.tendsto_classLimit hP c x
+  exact tendsto_nhds_unique h1 h2
+
+/-- **Almost surely the path is at a recurrent state at some time.** -/
+theorem ae_enter_recurrent {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) :
+    ∀ᵐ ω ∂pathMeasure P hP x, ∃ n, SymmetryLadderJ.Recurrent P (ω n) := by
+  obtain ⟨R, hR⟩ := SymmetryLadderJ.classReps_exists P
+  have hC : ∀ i j, SymmetryLadderJ.Recurrent P i → 0 < P i j → SymmetryLadderJ.Recurrent P j :=
+    fun i j hi hp => SymmetryLadderJ.recurrent_of_reach hi
+      (SymmetryLadderG.Reach.step hp (SymmetryLadderG.Reach.refl j))
+  have h1 := tendsto_enter hP x hC
+  have hin : ∀ i, SymmetryLadderJ.Recurrent P i →
+      ({s | SymmetryLadderJ.Recurrent P s}.indicator (1 : ι → ℝ)) i = 1 := fun i hi => by
+    rw [Set.indicator_of_mem (show i ∈ {s | SymmetryLadderJ.Recurrent P s} from hi)]
+    rfl
+  have hsub : ∀ i, ({s | SymmetryLadderJ.Recurrent P s}.indicator (1 : ι → ℝ)) i ≤
+      avg P ({s | SymmetryLadderJ.Recurrent P s}.indicator (1 : ι → ℝ)) i := fun i => by
+    by_cases hi : SymmetryLadderJ.Recurrent P i
+    · have h' : avg P ({s | SymmetryLadderJ.Recurrent P s}.indicator (1 : ι → ℝ)) i = 1 := by
+        rw [← hP.rows i]
+        show ∑ j, P i j * ({s | SymmetryLadderJ.Recurrent P s}.indicator (1 : ι → ℝ)) j =
+          ∑ j, P i j
+        refine Finset.sum_congr rfl fun j _ => ?_
+        rcases (hP.nonneg i j).lt_or_eq with hp | hp
+        · rw [hin j (hC i j hi hp), mul_one]
+        · rw [← hp, zero_mul]
+      rw [h', hin i hi]
+    · rw [Set.indicator_of_notMem (show i ∉ {s | SymmetryLadderJ.Recurrent P s} from hi)]
+      exact SymmetryLadderG.avg_nonneg hP
+        (fun j => Set.indicator_nonneg (fun _ _ => by simp) j) i
+  have hconst : ∀ r, SymmetryLadderJ.Recurrent P r → ∀ s, SymmetryLadderG.Reach P r s →
+      ({s | SymmetryLadderJ.Recurrent P s}.indicator (1 : ι → ℝ)) s =
+        ({s | SymmetryLadderJ.Recurrent P s}.indicator (1 : ι → ℝ)) r := fun r hr s hs => by
+    rw [hin s (SymmetryLadderJ.recurrent_of_reach hr hs), hin r hr]
+  have h2 := tendsto_avgPow_classes hP hR hsub hconst x
+  have hsum : ∑ c ∈ R, ({s | SymmetryLadderJ.Recurrent P s}.indicator (1 : ι → ℝ)) c *
+      SymmetryLadderJ.classLimit P c x = 1 := by
+    rw [← SymmetryLadderJ.sum_classLimit_eq_one hP hR x]
+    exact Finset.sum_congr rfl fun c hc => by rw [hin c (hR.recurrent c hc), one_mul]
+  rw [hsum] at h2
+  have hone := tendsto_nhds_unique h1 h2
+  have hμ : pathMeasure P hP x {ω | ∃ n, SymmetryLadderJ.Recurrent P (ω n)} = 1 := by
+    rw [← ofReal_measureReal, hone, ENNReal.ofReal_one]
+  rw [ae_iff]
+  exact (prob_compl_eq_zero_iff (measurableSet_enter _)).2 hμ
+
+/-- **Almost surely the path enters a closed class**: for representatives `R`, some `c ∈ R`
+has `c` reaching `X n` for some `n`. -/
+theorem ae_enter {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {R : Finset ι}
+    (hR : SymmetryLadderJ.ClassReps P R) :
+    ∀ᵐ ω ∂pathMeasure P hP x, ∃ c ∈ R, ∃ n, SymmetryLadderG.Reach P c (ω n) := by
+  filter_upwards [ae_enter_recurrent hP x] with ω hω
+  obtain ⟨n, hn⟩ := hω
+  obtain ⟨c, hc, hrc⟩ := hR.cover (ω n) hn
+  exact ⟨c, hc, n, hn c hrc⟩
+
+theorem ae_stays_reach {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) :
+    ∀ᵐ ω ∂pathMeasure P hP x, ∀ c n m, n ≤ m → SymmetryLadderG.Reach P c (ω n) →
+      SymmetryLadderG.Reach P c (ω m) :=
+  ae_all_iff.2 fun c => ae_stays hP x (C := SymmetryLadderG.Reach P c)
+    fun _ _ hi hp => SymmetryLadderJ.reach_tail hi hp
+
+/-- **At most one of the classes of `R` is entered**, almost surely. -/
+theorem ae_enter_unique {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {R : Finset ι}
+    (hR : SymmetryLadderJ.ClassReps P R) :
+    ∀ᵐ ω ∂pathMeasure P hP x, ∀ c ∈ R, ∀ c' ∈ R, (∃ n, SymmetryLadderG.Reach P c (ω n)) →
+      (∃ n, SymmetryLadderG.Reach P c' (ω n)) → c = c' := by
+  filter_upwards [ae_stays_reach hP x] with ω hs
+  intro c hc c' hc' h1 h2
+  obtain ⟨n, hn⟩ := h1
+  obtain ⟨n', hn'⟩ := h2
+  have a := hs c n (max n n') (le_max_left _ _) hn
+  have b := hs c' n' (max n n') (le_max_right _ _) hn'
+  exact (hR.separate c' hc' c hc
+    (SymmetryLadderJ.reach_trans b ((hR.recurrent c hc) _ a))).symm
+
+/-- **`f (X n)` is eventually constant**, almost surely, at the value of a closed class: for
+`f` conserved on average there are a recurrent `c` and a time after which `f (X m) = f c`. -/
+theorem ae_eventually_const {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) :
+    ∀ᵐ ω ∂pathMeasure P hP x, ∃ c, SymmetryLadderJ.Recurrent P c ∧
+      ∃ n0, ∀ m ≥ n0, f (ω m) = f c := by
+  obtain ⟨R, hR⟩ := SymmetryLadderJ.classReps_exists P
+  filter_upwards [ae_enter hP x hR, ae_stays_reach hP x] with ω he hs
+  obtain ⟨c, hc, n0, hn0⟩ := he
+  exact ⟨c, hR.recurrent c hc, n0, fun m hm =>
+    SymmetryLadderJ.const_on_closed_class hP hf
+      (SymmetryLadderJ.reach_closedClass (hR.recurrent c hc)) (hs c n0 m hm hn0)
+      (SymmetryLadderG.Reach.refl c)⟩
+
+/-- **On entering the class of `c`, the final value is `f c`**, almost surely. -/
+theorem ae_limit_of_enter {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) {L : (ℕ → ι) → ℝ}
+    (hL : ∀ᵐ ω ∂pathMeasure P hP x, Tendsto (fun n => f (ω n)) atTop (𝓝 (L ω))) :
+    ∀ᵐ ω ∂pathMeasure P hP x, ∀ c, SymmetryLadderJ.Recurrent P c →
+      (∃ n, SymmetryLadderG.Reach P c (ω n)) → L ω = f c := by
+  filter_upwards [hL, ae_stays_reach hP x] with ω hω hs c hc hn
+  obtain ⟨n0, hn0⟩ := hn
+  have hev : ∀ m ≥ n0, f (ω m) = f c := fun m hm =>
+    SymmetryLadderJ.const_on_closed_class hP hf (SymmetryLadderJ.reach_closedClass hc)
+      (hs c n0 m hm hn0) (SymmetryLadderG.Reach.refl c)
+  exact tendsto_nhds_unique hω (tendsto_atTop_of_eventually_const hev)
+
+/-- **All together, for the limit the martingale theorem supplies.** For `f` conserved on
+average there is `L` with `f (X n) → L` almost surely, `E[L] = f x`, the summed gaps tending to
+`E[(L - f x)²]`, which is `sup_n (Pⁿ f²) x - (f x)²`, and, for any representatives `R` of the
+closed classes, `P(L = v) = ∑_{c ∈ R} classLimit c x * 1{f c = v}` for every value `v`. -/
+theorem final_value {P : ι → ι → ℝ} (hP : Stochastic P) (x : ι) {f : ι → ℝ}
+    (hf : ∀ i, avg P f i = f i) :
+    ∃ L : (ℕ → ι) → ℝ,
+      (∀ᵐ ω ∂pathMeasure P hP x, Tendsto (fun n => f (ω n)) atTop (𝓝 (L ω))) ∧
+      ∫ ω, L ω ∂pathMeasure P hP x = f x ∧
+      Tendsto (fun n => ∑ t ∈ range n, avgPow P t (gap P f) x) atTop
+        (𝓝 (∫ ω, (L ω - f x) ^ 2 ∂pathMeasure P hP x)) ∧
+      ∫ ω, (L ω - f x) ^ 2 ∂pathMeasure P hP x =
+        (⨆ n, avgPow P n (fun j => f j ^ 2) x) - f x ^ 2 ∧
+      ∀ R : Finset ι, SymmetryLadderJ.ClassReps P R → ∀ v : ℝ,
+        (pathMeasure P hP x).real (L ⁻¹' {v}) =
+          ∑ c ∈ R, SymmetryLadderJ.classLimit P c x * (if f c = v then 1 else 0) := by
+  have hL := ae_tendsto hP x hf
+  exact ⟨_, hL, integral_limit hP x hf hL, gaps_sum_tendsto_variance hP x hf hL,
+    (variance_eq_sup hP x hf hL).1, fun R hR v => measureReal_limit_eq hP x hR hf hL v⟩
+
+end SymmetryLadderD.Path

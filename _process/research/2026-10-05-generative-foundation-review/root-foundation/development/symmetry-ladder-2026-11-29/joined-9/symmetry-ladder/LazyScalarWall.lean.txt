@@ -1,0 +1,269 @@
+import PeripheralSpectrum
+
+/-!
+# The lazy gambler's stable set is the scalars: the converse of the two-sided spectral theorem fails (row OE; register H2)
+
+`PeripheralSpectrum`'s `spectrum_stableStar_eq_of_dualFaithful_of_mul_closed` says: where the
+dual map is faithful and the product of two peripheral matrices is peripheral, the spectrum of
+the dual map on the two-sided stable part `stableStar Φ` is its spectrum on the unit circle.
+Register entry H2 (`review/REGISTER-SIX.md`, section C) argued by hand that the converse fails
+for the lazy gambler (`lazyChannel`, chain `!![1, 0, 0; 1/4, 1/2, 1/4; 0, 0, 1]`, whose dual
+map is faithful, `lazy_faithful`). This file proves it.
+
+Proved:
+
+1. `entry_of_mul_single_eq`: intertwining with a matrix unit. If `c ≠ 0` and
+   `s * single j i c = single j i c * D`, then column `j` of `s` is `D i i` at row `j` and `0`
+   elsewhere. No other premise.
+2. `lazy_gap_zero_iff`, `lazy_mem_stable_iff`, `lazy_zeroGap_eq_bot`,
+   `lazy_stableZeroGap_eq_bot`: the zero-gap set and the stable set of the lazy gambler are
+   exactly the scalars `c • 1` (`⊥` as subalgebras). `lazy_gap_zero_diag` had only
+   `s 0 0 = s 2 2`.
+3. `lazy_eq_one_of_eigen`, `lazy_peripheral_spectrum`: the only eigenvalue of modulus one of the
+   lazy gambler's dual map is `1`, so its spectrum on the unit circle is `{1}`.
+4. `lazy_spectrum_stableStar`: the spectrum of the dual map on `stableStar lazyChannel` is `{1}`.
+5. `lazy_stable_scalar_wall` (H2's end form, unchanged): the stable set is closed under the
+   conjugate transpose; the spectrum on `stableStar` equals the spectrum on the unit circle; yet
+   the peripheral part is not closed under products (`lazy_peripheral_not_mul_closed`).
+6. `spectrum_stableStar_eq_not_mul_closed`: the converse, stated over all channels on `Fin 3`
+   with index type `Fin 3 × Fin 3` and the premise `DualFaithful`, is false.
+-/
+
+namespace SymmetryLadderI.OpenEnds
+
+open Matrix QuantumOperatorLayer Filter Topology
+open SymmetryLadderI.Peripheral
+open scoped Matrix
+
+attribute [local instance] SymmetryLadderI.instFDMatrix
+
+/-- **Intertwining with a matrix unit.** For `c ≠ 0`: if `s * single j i c = single j i c * D`,
+then for every `a`, `s a j = D i i` where `a = j` and `s a j = 0` otherwise (the equation read at
+entry `(a, i)`). No other premise. -/
+theorem entry_of_mul_single_eq {n : Type*} [Fintype n] [DecidableEq n] {s D : Matrix n n ℂ}
+    {j i : n} {c : ℂ} (hc : c ≠ 0) (h : s * single j i c = single j i c * D) (a : n) :
+    s a j = if a = j then D i i else 0 := by
+  have e := congrFun (congrFun h a) i
+  rw [mul_single_apply_same] at e
+  by_cases haj : a = j
+  · subst haj
+    rw [single_mul_apply_same] at e
+    rw [if_pos rfl]
+    exact mul_right_cancel₀ hc (e.trans (mul_comm _ _))
+  · rw [single_mul_apply_of_ne (h := haj)] at e
+    rw [if_neg haj]
+    exact (mul_eq_zero.mp e).resolve_right hc
+
+/-- The Kraus operators of the lazy gambler as lane F's channel:
+`K (i, j) = √(P i j) • |j⟩⟨i|`. By definition. -/
+theorem lazy_kraus (i j : Fin 3) :
+    lazyChannel.kraus (i, j) = single j i ((Real.sqrt (lazyGambler i j) : ℝ) : ℂ) := rfl
+
+/-- Where a step of the chain has positive probability, its Kraus coefficient is nonzero. -/
+theorem lazy_sqrt_ne_zero {i j : Fin 3} (h : 0 < lazyGambler i j) :
+    ((Real.sqrt (lazyGambler i j) : ℝ) : ℂ) ≠ 0 := by
+  rw [Complex.ofReal_ne_zero]
+  exact (Real.sqrt_pos.mpr h).ne'
+
+/-- **The zero-gap matrices of the lazy gambler are the scalars.** `gap lazyChannel s = 0`
+exactly where `s = c • 1` for some `c`. With `D = Φ.adjoint s`, the intertwining equations
+`s * K = K * D` (`gap_eq_zero_iff`) at the five steps of positive probability, read by
+`entry_of_mul_single_eq`, give: the steps `0 → 0`, `1 → 1`, `2 → 2` put zeros off the diagonal
+of columns `0`, `1`, `2` and `s 1 1 = D 1 1`; the steps `1 → 0` and `1 → 2` give
+`s 0 0 = D 1 1` and `s 2 2 = D 1 1`. No premise. -/
+theorem lazy_gap_zero_iff (s : Matrix (Fin 3) (Fin 3) ℂ) :
+    gap lazyChannel s = 0 ↔ ∃ c : ℂ, s = c • (1 : Matrix (Fin 3) (Fin 3) ℂ) := by
+  constructor
+  · intro h
+    have hc := (gap_eq_zero_iff _ s).mp h
+    have E : ∀ i j : Fin 3, 0 < lazyGambler i j → ∀ a,
+        s a j = if a = j then (lazyChannel.adjoint s) i i else 0 := by
+      intro i j hp a
+      have h1 := hc (i, j)
+      rw [lazy_kraus] at h1
+      exact entry_of_mul_single_eq (lazy_sqrt_ne_zero hp) h1 a
+    have p00 : 0 < lazyGambler 0 0 := by norm_num [lazyGambler]
+    have p10 : 0 < lazyGambler 1 0 := by norm_num [lazyGambler]
+    have p11 : 0 < lazyGambler 1 1 := by norm_num [lazyGambler]
+    have p12 : 0 < lazyGambler 1 2 := by
+      rw [show lazyGambler 1 2 = lazyGambler 1 0 from rfl]
+      exact p10
+    have p22 : 0 < lazyGambler 2 2 := by
+      rw [show lazyGambler 2 2 = lazyGambler 0 0 from rfl]
+      exact p00
+    have e10 := E 0 0 p00 1
+    have e20 := E 0 0 p00 2
+    have e01 := E 1 1 p11 0
+    have e21 := E 1 1 p11 2
+    have e11 := E 1 1 p11 1
+    have e02 := E 2 2 p22 0
+    have e12 := E 2 2 p22 1
+    have e00 := E 1 0 p10 0
+    have e22 := E 1 2 p12 2
+    rw [if_neg (by decide)] at e10 e20 e01 e21 e02 e12
+    rw [if_pos rfl] at e11 e00 e22
+    refine ⟨s 0 0, ?_⟩
+    ext a b
+    fin_cases a <;> fin_cases b <;>
+      simp [e10, e20, e01, e21, e02, e12, e11, e00, e22]
+  · rintro ⟨c, rfl⟩
+    exact gap_smul c (gap_one _)
+
+/-- **The stable set of the lazy gambler is the scalars**: `A ∈ stableZeroGap lazyChannel`
+exactly where `A = c • 1` for some `c` (`lazy_gap_zero_iff`; a scalar is stable, the stable set
+being a subalgebra). No premise. -/
+theorem lazy_mem_stable_iff (A : Matrix (Fin 3) (Fin 3) ℂ) :
+    A ∈ stableZeroGap lazyChannel ↔ ∃ c : ℂ, A = c • (1 : Matrix (Fin 3) (Fin 3) ℂ) := by
+  constructor
+  · intro h
+    exact (lazy_gap_zero_iff A).mp (gap_zero_of_mem_stable _ h)
+  · rintro ⟨c, rfl⟩
+    exact Subalgebra.smul_mem _ (Subalgebra.one_mem _) c
+
+/-- A matrix lies in the bottom subalgebra exactly where it is a scalar `c • 1`. -/
+theorem mem_bot_iff_smul_one {n : Type*} [Fintype n] [DecidableEq n]
+    (A : Matrix n n ℂ) :
+    A ∈ (⊥ : Subalgebra ℂ (Matrix n n ℂ)) ↔ ∃ c : ℂ, A = c • (1 : Matrix n n ℂ) := by
+  rw [Algebra.mem_bot]
+  constructor
+  · rintro ⟨c, rfl⟩
+    exact ⟨c, Algebra.algebraMap_eq_smul_one c⟩
+  · rintro ⟨c, rfl⟩
+    exact ⟨c, Algebra.algebraMap_eq_smul_one c⟩
+
+/-- The zero-gap subalgebra of the lazy gambler is `⊥`, the scalars. -/
+theorem lazy_zeroGap_eq_bot : zeroGap lazyChannel = ⊥ := by
+  ext A
+  rw [mem_zeroGap, mem_bot_iff_smul_one]
+  exact lazy_gap_zero_iff A
+
+/-- The stable subalgebra of the lazy gambler is `⊥`, the scalars. -/
+theorem lazy_stableZeroGap_eq_bot : stableZeroGap lazyChannel = ⊥ := by
+  ext A
+  rw [mem_bot_iff_smul_one]
+  exact lazy_mem_stable_iff A
+
+/-- **The only eigenvalue of modulus one of the lazy gambler's dual map is `1`.** If `A ≠ 0`,
+`‖μ‖ = 1` and `Φ.adjoint A = μ • A`, then `μ = 1`. The dual map sends `A` to the diagonal matrix
+`diag (i ↦ ∑ j, P i j * A j j)` (`classical_adjoint_apply`). Suppose `μ ≠ 1` (then also
+`μ ≠ 0`, as `‖μ‖ = 1`). The off-diagonal entries of `μ • A` are those of a diagonal matrix, so
+`A`'s are `0`. The dual map keeps the corner entries (`lazy_adjoint_corner`:
+`(Φ.adjoint A) 0 0 = A 0 0` and `(Φ.adjoint A) 2 2 = A 2 2`), so `μ * A 0 0 = A 0 0` and
+`μ * A 2 2 = A 2 2`, and with `μ ≠ 1` both corners are `0`. Then `μ * A 1 1 = (1/2) * A 1 1`, and
+`μ ≠ 1/2` gives `A 1 1 = 0`. So `A = 0`, against `A ≠ 0`. -/
+theorem lazy_eq_one_of_eigen {A : Matrix (Fin 3) (Fin 3) ℂ} (hA : A ≠ 0) {μ : ℂ}
+    (hμ : ‖μ‖ = 1) (h : lazyChannel.adjoint A = μ • A) : μ = 1 := by
+  by_contra hne
+  apply hA
+  have hμ0 : μ ≠ 0 := by
+    rintro rfl
+    rw [norm_zero] at hμ
+    exact zero_ne_one hμ
+  have hd : μ • A = diagonal fun i => ∑ j, (lazyGambler i j : ℂ) * A j j := by
+    rw [← h]
+    exact classical_adjoint_apply lazyGambler_stochastic A
+  have ent : ∀ a b, μ * A a b = (diagonal fun i => ∑ j, (lazyGambler i j : ℂ) * A j j) a b :=
+    fun a b => by rw [← hd, Matrix.smul_apply, smul_eq_mul]
+  have off : ∀ a b, a ≠ b → A a b = 0 := fun a b hab => by
+    have e := ent a b
+    rw [diagonal_apply_ne _ hab] at e
+    exact (mul_eq_zero.mp e).resolve_left hμ0
+  have c := lazy_adjoint_corner A
+  rw [h] at c
+  simp only [Matrix.smul_apply, smul_eq_mul] at c
+  have d0 : A 0 0 = 0 := by
+    have e : (μ - 1) * A 0 0 = 0 := by linear_combination c.1
+    exact (mul_eq_zero.mp e).resolve_left (sub_ne_zero.mpr hne)
+  have d2 : A 2 2 = 0 := by
+    have e : (μ - 1) * A 2 2 = 0 := by linear_combination c.2
+    exact (mul_eq_zero.mp e).resolve_left (sub_ne_zero.mpr hne)
+  have d1 : A 1 1 = 0 := by
+    have e11 := ent 1 1
+    rw [diagonal_apply_eq, Fin.sum_univ_three, d0, d2] at e11
+    have g11 : ((lazyGambler 1 1 : ℝ) : ℂ) = 1 / 2 := by norm_num [lazyGambler]
+    rw [g11] at e11
+    have e : (μ - 1 / 2) * A 1 1 = 0 := by linear_combination e11
+    have hμh : μ - 1 / 2 ≠ 0 := by
+      intro h0
+      rw [sub_eq_zero.mp h0, norm_div, norm_one, Complex.norm_ofNat] at hμ
+      norm_num at hμ
+    exact (mul_eq_zero.mp e).resolve_left hμh
+  ext a b
+  rw [Matrix.zero_apply]
+  fin_cases a <;> fin_cases b
+  all_goals first | exact d0 | exact d1 | exact d2 | exact off _ _ (by decide)
+
+/-- **The spectrum of the lazy gambler's dual map on the unit circle is `{1}`**
+(`lazy_eq_one_of_eigen`; `1` is an eigenvalue, the dual map fixing `1`). No premise. -/
+theorem lazy_peripheral_spectrum :
+    {μ | μ ∈ spectrum ℂ (adjointLin lazyChannel) ∧ ‖μ‖ = 1} = {1} := by
+  ext μ
+  simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
+  constructor
+  · rintro ⟨hμ, hμ1⟩
+    obtain ⟨v, hv⟩ := (Module.End.hasEigenvalue_iff_mem_spectrum.mpr hμ).exists_hasEigenvector
+    have hv' := Module.End.hasEigenvector_iff.mp hv
+    exact lazy_eq_one_of_eigen hv'.2 hμ1 (Module.End.mem_eigenspace_iff.mp hv'.1)
+  · rintro rfl
+    refine ⟨Module.End.hasEigenvalue_iff_mem_spectrum.mp
+      (Module.End.hasEigenvalue_of_hasEigenvector (x := (1 : Matrix (Fin 3) (Fin 3) ℂ))
+        (Module.End.hasEigenvector_iff.mpr ⟨Module.End.mem_eigenspace_iff.mpr ?_,
+          one_ne_zero⟩)), norm_one⟩
+    rw [one_smul]
+    exact lazyChannel.adjoint_one
+
+/-- `1` lies in the two-sided stable part of the lazy gambler. -/
+theorem lazy_one_mem_stableStar : (1 : Matrix (Fin 3) (Fin 3) ℂ) ∈ stableStar lazyChannel :=
+  (mem_stableStar _ _).mpr ⟨Subalgebra.one_mem _, by
+    rw [conjTranspose_one]
+    exact Subalgebra.one_mem _⟩
+
+/-- **The spectrum of the dual map on the lazy gambler's two-sided stable part is `{1}`.** It is
+contained in the spectrum on the unit circle (`stableStar_star_automorphism_of_dualFaithful`
+with `lazy_faithful`), which is `{1}` (`lazy_peripheral_spectrum`), and `1` is an eigenvalue
+there, with eigenvector `1`. -/
+theorem lazy_spectrum_stableStar : spectrum ℂ (stableStarAdjoint lazyChannel) = {1} := by
+  apply Set.Subset.antisymm
+  · intro μ hμ
+    have h := (stableStar_star_automorphism_of_dualFaithful lazyChannel lazy_faithful).2.2.2.2.2 hμ
+    rw [lazy_peripheral_spectrum] at h
+    exact h
+  · rw [Set.singleton_subset_iff]
+    refine Module.End.hasEigenvalue_iff_mem_spectrum.mp
+      (Module.End.hasEigenvalue_of_hasEigenvector (x := ⟨1, lazy_one_mem_stableStar⟩)
+        (Module.End.hasEigenvector_iff.mpr ⟨Module.End.mem_eigenspace_iff.mpr ?_,
+          fun h0 => one_ne_zero (congrArg Subtype.val h0)⟩))
+    refine Subtype.ext ?_
+    show lazyChannel.adjoint 1 = (1 : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ)
+    rw [one_smul]
+    exact lazyChannel.adjoint_one
+
+/-- **H2: the converse of `spectrum_stableStar_eq_of_dualFaithful_of_mul_closed` fails.** For
+the lazy gambler, whose dual map is faithful (`lazy_faithful`): its stable set is closed under
+the conjugate transpose (it is the scalars, `lazy_mem_stable_iff`); the spectrum of the dual map
+on the two-sided stable part equals its spectrum on the unit circle (both are `{1}`,
+`lazy_spectrum_stableStar`, `lazy_peripheral_spectrum`); yet the product of two peripheral
+matrices need not be peripheral (`lazy_peripheral_not_mul_closed`). -/
+theorem lazy_stable_scalar_wall :
+    (∀ A ∈ stableZeroGap lazyChannel, Aᴴ ∈ stableZeroGap lazyChannel) ∧
+    spectrum ℂ (stableStarAdjoint lazyChannel) =
+      {μ | μ ∈ spectrum ℂ (adjointLin lazyChannel) ∧ ‖μ‖ = 1} ∧
+    ¬ ∀ A ∈ peripheral lazyChannel, ∀ B ∈ peripheral lazyChannel,
+      A * B ∈ peripheral lazyChannel := by
+  refine ⟨fun A hA => ?_, by rw [lazy_spectrum_stableStar, lazy_peripheral_spectrum],
+    lazy_peripheral_not_mul_closed⟩
+  obtain ⟨c, rfl⟩ := (lazy_mem_stable_iff A).mp hA
+  rw [conjTranspose_smul, conjTranspose_one]
+  exact Subalgebra.smul_mem _ (Subalgebra.one_mem _) _
+
+/-- **The converse, stated over channels, is false.** It is not the case that every channel on
+`Fin 3` with Kraus index `Fin 3 × Fin 3` and a faithful dual map, whose spectrum on the two-sided
+stable part equals its spectrum on the unit circle, has its peripheral part closed under products:
+the lazy gambler is a counterexample (`lazy_faithful`, `lazy_stable_scalar_wall`). -/
+theorem spectrum_stableStar_eq_not_mul_closed :
+    ¬ ∀ Φ : KrausChannel (Fin 3 × Fin 3) (Fin 3) (Fin 3), DualFaithful Φ →
+      spectrum ℂ (stableStarAdjoint Φ) = {μ | μ ∈ spectrum ℂ (adjointLin Φ) ∧ ‖μ‖ = 1} →
+      ∀ A ∈ peripheral Φ, ∀ B ∈ peripheral Φ, A * B ∈ peripheral Φ :=
+  fun h => lazy_stable_scalar_wall.2.2 (h lazyChannel lazy_faithful lazy_stable_scalar_wall.2.1)
+
+end SymmetryLadderI.OpenEnds

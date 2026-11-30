@@ -227,6 +227,269 @@ class IndexAndPages(unittest.TestCase):
             self.assertNotIn('天命靡常', text)                      # agreement and scope are not listed
             self.assertIn('(contrary.md)', (out / 'README.md').read_text(encoding='utf-8'))
 
+    def test_frontier_page_counts_what_the_laws_prove_against_what_they_leave_beside(self):
+        with tempfile.TemporaryDirectory() as d:
+            conn = self.build(d)
+            out = Path(d, 'pages')
+            wisdom.write_pages(str(out), conn, d)
+            text = (out / 'frontier.md').read_text(encoding='utf-8')
+            self.assertIn('| agreement | 1 | 33% |', text)
+            self.assertIn('| contrary-reading | 1 | 33% |', text)
+            self.assertIn('(frontier.md)', (out / 'README.md').read_text(encoding='utf-8'))
+
+
+CREDITS = {'en': 'reaching the extreme', 'zh': '到达极端'}
+
+
+class Situations(unittest.TestCase):
+    """Ren, 1 December 2026: where a saying holds and where it fails is mapped, each with its law and witness; version 7
+    reads the relation off the map (holds and fails: situational; holds only: scope or agreement; fails only:
+    contrary-reading)."""
+    HOLDS = {'holds': 'holds', 'where': {'en': 'the next level is what demand leaves', 'zh': '下一水平为需求所余'},
+             'law': 'law-x', 'declarations': ['A.turns'], 'extent': 'every', 'basis': 'class',
+             'witness': {'kind': 'lean', 'name': 'A.turns', 'existence': 'A.turns_exists'}}
+    FAILS = {'holds': 'fails', 'where': 'the step keeps order', 'law': 'law-x', 'declarations': ['A.rests'],
+             'extent': 'every', 'basis': 'class',
+             'witness': {'kind': 'argued', 'detail': 'x ↦ min(x+1, 2) from 0; each premise met because …'}}
+    DECIDES = {'holds': 'decides', 'where': 'a run turns only where the step breaks order', 'law': 'law-x',
+               'declarations': ['A.absent'], 'separates': [1, 2]}
+
+    def root(self, d):
+        Path(d, 'L').mkdir()
+        Path(d, 'L', 'A.lean').write_text('namespace A\ntheorem turns : True := trivial\ntheorem rests : True := trivial\nend A\n',
+                                          encoding='utf-8')
+        rec = Path(d, 'theories', 'becoming', 'results', 'records')
+        rec.mkdir(parents=True)
+        (rec / 'law-x.json').write_text(json.dumps({'id': 'law-x', 'title': {'en': 'Law X'}, 'statement': {'en': 'X holds.'},
+                                                    'status': 'recorded-checked', 'proof_bindings': [{'source': 'L/A.lean'}]}),
+                                        encoding='utf-8')
+
+    def check(self, d, link):
+        a = Path(d, 'r-a')
+        jsonl(a / 'sayings.jsonl', [saying('s-chinese-a', '否極泰來')])
+        jsonl(a / 'links.jsonl', [{'saying': 's-chinese-a', 'wisdom': 'law-x', 'read_by': 'r', 'checked': False, **link}])
+        rep = wisdom.Report()
+        rows_by = wisdom.check_folders([str(a)], [], REG, d, rep)
+        return rep, rows_by
+
+    def test_situational_is_a_relation_decided_by_a_step(self):
+        self.assertIn('situational', REG['relations'])
+        self.assertIn('situational', REG['relation_meanings'])
+        self.assertTrue(any('situational' in t['decides'] for t in REG['relation_tests']))
+
+    def test_the_relation_is_read_off_the_map(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            for rel in ('contrary-reading', 'situational'):
+                rep, _ = self.check(d, {'relation': rel})
+                self.assertIn('situations owed: where the saying holds and where it fails, each with its law and witness', rep.warnings)
+            for rel, sits, ok in (('situational', [self.HOLDS, self.FAILS, self.DECIDES], True),
+                                  ('contrary-reading', [self.HOLDS, self.FAILS], False),     # a proved side: situational
+                                  ('contrary-reading', [self.FAILS], True),
+                                  ('scope', [self.HOLDS], True), ('scope', [self.HOLDS, self.FAILS], False),
+                                  ('situational', [self.FAILS], False), ('divergence', [self.FAILS], False)):
+                rep, _ = self.check(d, {'relation': rel, 'situations': sits})
+                self.assertEqual(not any('read off the map' in e for e in rep.errors), ok, (rel, [x['holds'] for x in sits]))
+
+    def test_a_situational_link_holds_on_every_course_and_its_decides_separates(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            weak = {**self.HOLDS, 'extent': 'share-to-one'}
+            rep, _ = self.check(d, {'relation': 'situational', 'credits': CREDITS, 'situations': [weak, self.FAILS, self.DECIDES]})
+            self.assertTrue(any('its entries give contrary-reading' in e for e in rep.errors))   # a weak holding is no holds side
+            rep, _ = self.check(d, {'relation': 'contrary-reading', 'situations': [weak, self.FAILS]})
+            self.assertEqual(rep.errors, [])                                                  # the truthful map of "always"
+            weighted = {**self.HOLDS, 'extent': 'every-weighted'}        # every course that carries weight: a holds side
+            rep, _ = self.check(d, {'relation': 'situational', 'credits': CREDITS, 'situations': [weighted, self.FAILS, self.DECIDES]})
+            self.assertEqual(rep.errors, [])
+            rep, _ = self.check(d, {'relation': 'situational', 'credits': CREDITS,
+                                    'situations': [{**self.HOLDS, 'extent': 'positive-share'}, self.FAILS, self.DECIDES]})
+            self.assertTrue(any('its entries give contrary-reading' in e for e in rep.errors))
+            part = {'holds': 'part', 'where': 'the return alone', 'law': 'law-x', 'declarations': ['A.turns'],
+                    'clause': {'en': 'the return is proved; the fixed order of six forms is not', 'zh': '复归得证；六体之定序未证'}}
+            rep, _ = self.check(d, {'relation': 'contrary-reading', 'situations': [part, self.FAILS]})
+            self.assertEqual(rep.errors, [])                                                  # a part is never a holds side
+            rep, _ = self.check(d, {'relation': 'divergence', 'situations': [{k: v for k, v in part.items() if k != 'clause'}]})
+            self.assertTrue(any('a part names in its clause' in e for e in rep.errors))
+            rep, _ = self.check(d, {'relation': 'situational', 'situations': [self.HOLDS, self.FAILS, {**self.DECIDES, 'separates': [1, 1]}]})
+            self.assertTrue(any('separates names one holds entry and one fails entry' in e for e in rep.errors))
+            rep, _ = self.check(d, {'relation': 'situational', 'situations': [self.HOLDS, self.FAILS, {k: v for k, v in self.DECIDES.items() if k != 'separates'}]})
+            self.assertTrue(any('names the holds and fails entries it separates' in e for e in rep.errors))
+            outside = {'holds': 'outside', 'where': 'an inflow matching every request', 'law': 'law-x', 'declarations': ['A.turns']}
+            rep, _ = self.check(d, {'relation': 'contrary-reading', 'situations': [self.FAILS, outside]})
+            self.assertEqual(rep.errors, [])
+
+    def test_each_situation_has_a_live_law_declarations_extent_basis_and_a_witness(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            rep, _ = self.check(d, {'relation': 'situational', 'credits': CREDITS, 'situations': [self.HOLDS, self.FAILS, self.DECIDES]})
+            self.assertEqual(rep.errors, [])
+            self.assertIn("a situation names a declaration not found in its law's Lean files", rep.warnings)   # A.absent
+            bad = [{**self.FAILS, 'witness': {'kind': 'argued'}}, {**self.HOLDS, 'law': 'law-gone'},
+                   {**self.HOLDS, 'holds': 'sometimes'}, {**self.FAILS, 'declarations': []},
+                   {**self.HOLDS, 'extent': 'mostly'}, {**self.FAILS, 'basis': 'hope'}]
+            rep, _ = self.check(d, {'relation': 'situational', 'situations': bad})
+            for why in ('argued witness says', "'law-gone' is not a live", 'holds is one of', 'declarations names',
+                        'extent is one of', 'basis is class'):
+                self.assertTrue(any(why in e for e in rep.errors), why)
+
+    def test_a_map_with_a_boundary_owes_what_the_saying_credits(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            rep, _ = self.check(d, {'relation': 'situational', 'situations': [self.HOLDS, self.FAILS, self.DECIDES]})
+            self.assertTrue(any('credits says what the saying itself says brings its outcome' in e for e in rep.errors))
+
+    def write_map(self, d, **over):
+        m = {'record': 'law-x', 'owner': 'WD', 'written_by': 'w', 'checked_by': 'c', 'entries': [
+            {'id': 'turns', 'kind': 'region', 'where': {'en': 'the step breaks order', 'zh': '步破序'},
+             'proves': {'en': 'every run turns'}, 'extent': 'every', 'basis': 'class', 'declarations': ['A.turns'],
+             'witness': {'kind': 'lean', 'name': 'A.turns'}},
+            {'id': 'rests', 'kind': 'region', 'where': 'the step keeps order', 'proves': 'a run rests at its extreme on a share tending to one',
+             'extent': 'share-to-one', 'basis': 'class', 'declarations': ['A.rests'], 'witness': {'kind': 'argued', 'detail': 'x ↦ min(x+1, 2)'}},
+            {'id': 'order', 'kind': 'decides', 'where': 'the step breaks order', 'form': 'necessary',
+             'separates': ['turns', 'rests'], 'declarations': ['A.turns']}]}
+        m.update(over)
+        Path(d, 'theories', 'becoming', 'results', 'wisdom', 'maps').mkdir(parents=True, exist_ok=True)
+        Path(d, 'theories', 'becoming', 'results', 'wisdom', 'maps', 'law-x.json').write_text(json.dumps(m, ensure_ascii=False), encoding='utf-8')
+
+    def test_outside_and_part_entries_index_and_render(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            outside = {'holds': 'outside', 'where': 'an inflow matching every request', 'law': 'law-x', 'declarations': ['A.turns']}
+            part = {'holds': 'part', 'where': 'the return alone', 'law': 'law-x', 'declarations': ['A.turns'],
+                    'clause': {'en': 'the return is proved; the order of six forms is not'}}
+            rep, rows_by = self.check(d, {'relation': 'contrary-reading', 'situations': [self.FAILS, outside, part]})
+            self.assertEqual(rep.errors, [])
+            conn = sqlite3.connect(':memory:')
+            wisdom.index_tables(conn, rows_by, REG, {'law-x'})           # the table's constraint takes every kind
+            text = '\n'.join(wisdom._situations(conn, 1))
+            self.assertIn('**Outside what the saying says** where an inflow matching every request', text)
+            self.assertIn('**Proves only part of it** where the return alone: the return is proved', text)
+
+    def test_one_actual_bearer_is_decided_by_class_laws_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            example = {**self.HOLDS, 'basis': 'example'}
+            rep, _ = self.check(d, {'relation': 'situational', 'credits': CREDITS, 'situations': [example, self.FAILS, self.DECIDES]})
+            self.assertEqual(rep.errors, [])                              # a recorded example is a holds side for a kind
+            rep, rows_by = self.check(d, {'relation': 'situational', 'bearer': 'one', 'credits': CREDITS,
+                                          'situations': [example, self.FAILS, self.DECIDES]})
+            self.assertTrue(any('its entries give contrary-reading' in e for e in rep.errors))   # not for one bearer
+            rep, rows_by = self.check(d, {'relation': 'contrary-reading', 'bearer': 'one', 'credits': CREDITS,
+                                          'situations': [example, self.FAILS, self.DECIDES]})
+            self.assertEqual(rep.errors, [])
+            conn = sqlite3.connect(':memory:')
+            wisdom.index_tables(conn, rows_by, REG, {'law-x'})
+            self.assertIn('About one actual bearer: only class laws decide', '\n'.join(wisdom._situations(conn, 1)))
+            rep, _ = self.check(d, {'relation': 'contrary-reading', 'bearer': 'many', 'situations': [self.FAILS]})
+            self.assertTrue(any('bearer, where given, is "one"' in e for e in rep.errors))
+
+    def test_a_laws_map_is_checked_once_and_sayings_are_placed_on_it(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            self.write_map(d)
+            placed = [{'at': 'law-x#turns', 'holds': 'holds', 'extent': 'every', 'clause': {'en': 'at its extreme', 'zh': '于其极'}},
+                      {'at': 'law-x#rests', 'holds': 'fails', 'extent': 'share-to-one'},
+                      {'at': 'law-x#order', 'holds': 'decides'}]
+            rep, rows_by = self.check(d, {'relation': 'situational', 'credits': CREDITS, 'situations': placed})
+            self.assertEqual(rep.errors, [])
+            rep, _ = self.check(d, {'relation': 'contrary-reading', 'situations': [{**placed[1], 'extent': 'every'}]})
+            self.assertTrue(any('exceeds what the map proves there (share-to-one)' in e for e in rep.errors))
+            rep, _ = self.check(d, {'relation': 'contrary-reading', 'situations': [{'at': 'law-x#nowhere', 'holds': 'fails', 'extent': 'some'}]})
+            self.assertTrue(any("names no entry of a law's map" in e for e in rep.errors))
+            rep, _ = self.check(d, {'relation': 'contrary-reading', 'credits': CREDITS,
+                                    'situations': [placed[1] | {'extent': 'some'}, {'at': 'law-x#turns', 'holds': 'decides'}]})
+            self.assertTrue(any('a decides placement cites a boundary' in e for e in rep.errors))
+            conn = sqlite3.connect(':memory:')
+            wisdom.index_tables(conn, rows_by, REG, {'law-x'}, maps=wisdom.load_maps(d))
+            out = Path(d, 'pages')
+            wisdom.write_pages(str(out), conn, d)
+            text = (out / 'law-x.md').read_text(encoding='utf-8')
+            self.assertLess(text.index("## The law's map"), text.index('## Where they hold in some situations'))
+            self.assertIn('- **`turns`** where the step breaks order (步破序). The laws prove: every run turns (on every course', text)
+            self.assertIn('  - holds for `s-chinese-a`', text)
+            self.assertIn('**`order`, what decides**: only where the step breaks order, between `turns | rests`', text)
+            self.assertIn('**The saying credits** reaching the extreme (到达极端).', text)
+            self.assertIn('**Holds** (on every course) where the step breaks order (步破序): at its extreme (于其极)', text)
+            front = (out / 'frontier.md').read_text(encoding='utf-8')
+            self.assertIn('Credited, not yet judged', front)
+            self.assertIn('`s-chinese-a` ([law-x](law-x.md)): reaching the extreme', front)
+
+    def test_a_map_names_its_record_owner_and_two_regions_a_boundary_separates(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            self.write_map(d, owner='', record='law-y', entries=[
+                {'id': 'a', 'kind': 'region', 'where': 'w', 'proves': 'p', 'extent': 'always', 'basis': 'class',
+                 'declarations': ['A.turns'], 'witness': {'kind': 'lean', 'name': 'A.turns'}},
+                {'id': 'a', 'kind': 'decides', 'where': 'w', 'form': 'iff', 'separates': ['a', 'law-z#b'], 'declarations': ['A.turns']}])
+            rep, _ = self.check(d, {'relation': 'divergence'})
+            for why in ("a map is named by its record", 'owner names the row', "entry id 'a' is used twice", 'extent is one of',
+                        'form is one of', 'separates names two regions'):
+                self.assertTrue(any(why in e for e in rep.errors), why)
+            unplaced = sqlite3.connect(':memory:')
+            self.write_map(d)
+            _, rows_by = self.check(d, {'relation': 'divergence'})
+            wisdom.index_tables(unplaced, rows_by, REG, {'law-x'}, maps=wisdom.load_maps(d))
+            front = wisdom.frontier_page(unplaced)
+            self.assertIn("## Regions of the laws' maps no saying is placed on", front)
+            self.assertIn('`rests`: the step keeps order', front)
+            self.write_map(d, partial={'en': 'law 3 is not yet mapped', 'zh': '第三律尚未映射'})
+            _, rows_by = self.check(d, {'relation': 'divergence'})
+            conn = sqlite3.connect(':memory:')
+            wisdom.index_tables(conn, rows_by, REG, {'law-x'}, maps=wisdom.load_maps(d))
+            self.assertIn("## The laws' maps not yet whole", wisdom.frontier_page(conn))
+            self.assertIn('*This map is partial:* law 3 is not yet mapped (第三律尚未映射)', '\n'.join(wisdom._law_map(conn, 'law-x')))
+
+    def test_the_pages_show_the_map_first(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            _, rows_by = self.check(d, {'relation': 'situational', 'part': 'q', 'note': 'm', 'credits': CREDITS,
+                                        'situations': [self.DECIDES, self.FAILS, self.HOLDS]})
+            conn = sqlite3.connect(':memory:')
+            wisdom.index_tables(conn, rows_by, REG, {'law-x'})
+            out = Path(d, 'pages')
+            wisdom.write_pages(str(out), conn, d)
+            text = (out / 'law-x.md').read_text(encoding='utf-8')
+            self.assertIn('## Where they hold in some situations and fail in others', text)
+            h = text.index('**Holds** (on every course) where the next level is what demand leaves (下一水平为需求所余)')
+            f = text.index('**Fails** (on every course) where the step keeps order')
+            w = text.index('**What decides** where a run turns only where the step breaks order')
+            self.assertLess(h, f)
+            self.assertLess(f, w)
+            self.assertLess(w, text.index('**situational**'))             # the map comes before the relation
+            self.assertIn('witness `A.turns` in Lean; that such a case exists: A.turns_exists', text)
+            self.assertIn('witness argued, not in Lean: x ↦ min(x+1, 2)', text)
+
+
+class PacketRecord(unittest.TestCase):
+    def test_a_packet_carries_the_record_whole_and_leaves_out_its_readings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'L').mkdir()
+            (root / 'L' / 'A.lean').write_text(
+                'namespace A\ndef giving (n : Nat) : Nat := n\n@[simp] theorem keeps : True := trivial\n'
+                'theorem twice : True := trivial\nlemma twice : True := trivial\nend A\n', encoding='utf-8')
+            rec = {'id': 'r1', 'title': {'en': 'T'}, 'statement': {'en': 'S'}, 'hypotheses': [{'en': 'H'}],
+                   'laws': [{'en': 'L1', 'declarations': ['A.giving', 'A.keeps', 'A.twice', 'A.absent']}],
+                   'does_not_show': [{'en': 'D', 'kind': 'converse'}],
+                   'counterexamples': [{'path': 'L/A.lean', 'detail': {'en': 'C'}}],
+                   'correspondence': {'en': 'a reading'}, 'history': ['h'], 'references': ['ref'],
+                   'proof_bindings': [{'source': 'L/A.lean', 'receipt': 'r.json'}]}
+            d = root / 'theories' / 'becoming' / 'results' / 'records'
+            d.mkdir(parents=True)
+            (d / 'r1.json').write_text(json.dumps(rec), encoding='utf-8')
+            got = wisdom.packet_record('r1', str(root))
+            self.assertEqual(set(got), {'id', 'title', 'statement', 'hypotheses', 'laws', 'does_not_show', 'counterexamples'})
+            self.assertEqual(got['hypotheses'], ['H'])
+            self.assertEqual(got['does_not_show'], [{'claim': 'D', 'kind': 'converse'}])
+            self.assertEqual(got['counterexamples'], [{'detail': 'C', 'file': 'L/A.lean'}])
+            decls = got['laws'][0]['declarations']
+            self.assertEqual(decls[0], {'name': 'A.giving', 'kind': 'def', 'file': 'L/A.lean'})
+            self.assertEqual(decls[1], {'name': 'A.keeps', 'kind': 'theorem', 'file': 'L/A.lean'})
+            self.assertEqual(decls[2], {'name': 'A.twice'}, 'two heads: the builder cannot tell, so it gives the name only')
+            self.assertEqual(decls[3], {'name': 'A.absent'})
+            self.assertIsNone(wisdom.packet_record('nothing', str(root)))
+
 
 if __name__ == '__main__':
     unittest.main()

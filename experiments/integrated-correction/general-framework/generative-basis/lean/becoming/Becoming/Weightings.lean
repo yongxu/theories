@@ -4909,9 +4909,7 @@ theorem active_of_withinFeedingUpTo {L : Flow F C} {W : Web F C} (acting : L.Act
 theorem withinFeeding_of_upTo {L : Flow F C} {W : Web F C} {f : F} {T : Nat} {g : F}
     (within : L.WithinFeedingUpTo W f T g) : L.WithinFeeding W f g :=
   match within with
-  | ⟨_, reached⟩ => fun region closed holds =>
-    reached (fun e => region e.1) (fun e e' inside ⟨_, fed⟩ => closed e.1 e'.1 inside ⟨e'.2, fed⟩)
-      holds
+  | ⟨_, reached⟩ => «保之所闭» Prod.fst (fun _ e' ⟨_, fed⟩ => «缘在所闭» ⟨e'.2, fed⟩) reached
 
 end Flow
 

@@ -1,0 +1,68 @@
+'SymmetryLadderI.IterateSteps.psd_mul_kraus_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.mul_mem_zeroGap_of_mul_kraus_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.IterateSteps.eq_zero_of_forall_mul_mul_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.IterateSteps.adjoint_eq_zero_of_forall_mul_mem_zeroGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.IterateSteps.exists_psd_adjoint_eq_zero_of_not_dualFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.IterateSteps.iterate_adjoint_psd_eq_zero_of_zeroGap_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.IterateSteps.iterate_adjoint_psd_eq_zero_of_multDomain_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.IterateSteps.zeroGap_iterChannel_succ_le_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.IterateSteps.multDomain_iterChannel_succ_le_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.IterateSteps.antitone_from_of_step' depends on axioms: [propext]
+'SymmetryLadderI.IterateSteps.zeroGap_iterChannel_antitone_of_succ_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.IterateSteps.multDomain_iterChannel_antitone_of_succ_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.IterateSteps.zeroGap_iterChannel_succ_eq_of_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.IterateSteps.multDomain_iterChannel_succ_eq_of_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.IterateSteps.zeroGap_iterChannel_eq_of_succ_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.IterateSteps.multDomain_iterChannel_eq_of_succ_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.IterateSteps.shift_step_zero_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.lasso4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.lasso4_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.lassoChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.lasso_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.lasso_adjoint_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.lasso_adjoint_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.lasso_adjoint_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.lasso_adjoint_iterate_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.lasso_zeroGap_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.single_diag_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.single_diag_apply_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.lasso_E33_mem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.lasso_E11_not_mem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.lasso_E22_not_mem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.lasso_E11_mem_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.lasso_E22_not_mem_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.lasso_E33_not_mem_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.lasso_E22_mem_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.lasso_E11_not_mem_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.lasso_E33_not_mem_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.lasso_not_dualFaithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.lasso_zeroGap_succ_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.IterateSteps.lasso_never_settles_wall' depends on axioms: [propext, Classical.choice, Quot.sound]

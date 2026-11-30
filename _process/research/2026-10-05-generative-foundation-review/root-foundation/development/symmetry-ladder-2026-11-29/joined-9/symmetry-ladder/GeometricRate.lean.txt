@@ -1,0 +1,1550 @@
+import PeripheralSpectrum
+import LocksAndSpread
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Topology.Algebra.Module.FiniteDimension
+import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+/-!
+# Rates of convergence (row OE, lane `oe-rate`)
+
+Row SY's study proved that iterates converge (the dual map of a channel on its decaying part, the
+mass off the absorbing states of a chain, the summed square gaps) with no rate; its front lists
+"a rate of convergence" among what is still open, and its register records "no rate"
+(`review/REGISTER.md` row G6) and the wanted form `(1 - δ) ^ (n / card ι)` for the mass off the
+absorbing states (row G32). This file gives the rates, sharp up to the boundary, and at the
+boundary a sufficient condition and a wall.
+
+**One step lemma, on which every rate bound here rests** (except at the boundary modulus, where
+`exists_bound_of_eigen_le` computes the powers of eigenvectors directly). `le_pow_div_of_step`:
+if `m ≥ 1`, `0 ≤ c`, `g s ≤ B` for `s < m` and `g (k + m) ≤ c g k` for every `k`, then
+`g n ≤ c ^ (n / m) B`, with `n / m` the natural-number quotient. With `pow_div_le_root_pow`
+(`c ^ (n / m) ≤ c⁻¹ (c ^ (1 / m)) ^ n` for `0 < c ≤ 1`, where `c ^ (1 / m)` is a real power) it
+gives
+`le_geometric_of_step` (also `0 ≤ B`) and the certificate `norm_pow_apply_le_of_step` (any
+seminormed module, no finite dimension): if `m ≥ 1`, `0 < c ≤ 1`, `0 ≤ M`, `‖T ^ s y‖ ≤ M ‖y‖`
+for `s < m` and `‖T ^ m y‖ ≤ c ‖y‖`, then `‖T ^ k x‖ ≤ c⁻¹ M (c ^ (1 / m)) ^ k ‖x‖`. Two routes
+supply the step `m` and the factor `c`:
+
+* **finite dimension** (a finite-dimensional normed space over a complete nontrivially normed
+  field): if `T ^ k x → 0` for every `x`, there are `C ≥ 0` and `0 ≤ r < 1` with
+  `‖T ^ k x‖ ≤ C rᵏ ‖x‖` (`exists_geometric_of_tendsto`: a basis gives a step `m ≥ 1` with
+  operator bound below `1 / 2`, so `r = (1 / 2) ^ (1 / m)`); the same on a subspace the map keeps
+  (`exists_geometric_of_invariant`) and, with no premise on the map, on its decaying part
+  `decayingOf T` (`exists_geometric_on_decayingOf`). Channels, `chain_rate`, `sub_geometric` and
+  its cases, and the sharp bounds go this way;
+* **counting** (chains only): the mass off the absorbing states after `card ι` steps is below one
+  from every state (`mass_off_card_lt_one`, sets of states that stop growing by step `card ι`),
+  and `mass_off_le_pow_div` is the step lemma state by state. `mass_off_card_rate`,
+  `mass_off_card_rate_explicit` and `mass_off_geometric` go this way.
+
+**Sharp up to the boundary** (a finite-dimensional complex normed space).
+
+* `exists_bound_of_eigen_lt`: every `ρ > 0` above the moduli of all eigenvalues of `T` is a rate,
+  for some `C ≥ 0` (`‖T ^ k x‖ ≤ C ρᵏ ‖x‖`); `exists_bound_of_eigen_lt_of_invariant`: on a
+  subspace `W` the map keeps, every `ρ > 0` above the moduli of the eigenvalues with an
+  eigenvector in `W`. On the decaying part such an eigenvalue has modulus below one
+  (`norm_lt_one_of_mem_decayingOf_of_eigen`); let `ρ*` be the largest of these moduli;
+* `le_of_pow_le_mul_pow`, a lemma on real numbers (if `0 ≤ s` and `a ^ k ≤ C s ^ k` for every
+  `k`, then `a ≤ s`), applied with `a = ‖μ‖` for chains and `a = ‖μ‖²` for channels: no rate lies
+  below one of them;
+* the boundary `ρ = ρ*` (for `ρ* > 0`): `exists_bound_of_eigen_le` (all eigenvalues of `T` of
+  modulus at most `ρ`) and `exists_bound_of_eigen_le_of_invariant` (those with an eigenvector in
+  `W`): it is a rate where, at modulus `ρ`, the generalized eigenvectors (in `W`) are
+  eigenvectors. `halfJ_boundary_wall` and `chain_rate_of_eigen_le_needs_jordan`: without that
+  condition `chain_rate_of_eigen_le` is false, for a three-state chain at `s = ρ* = 1 / 2`
+  (a Jordan block). `shift3_boundary_wall`: the same failure at `ρ* = 0`, outside `0 < ρ`.
+
+So (for `ρ* > 0`) the set of rates (of `s > 0`; of `s ≥ 0` for the lower bound) lies between `(ρ*, ∞)` and
+`[ρ*, ∞)`, and the boundary needs the condition above. If no eigenvector decays, the decaying part
+is `{0}` (a nonzero complex subspace the map keeps holds an eigenvector) and every `s ≥ 0` is
+trivially a rate; that sentence is argued here, not a theorem of this file.
+
+**Channels** (every Kraus channel; `energy Z = re trace (Zᴴ Z) = ∑ |Z_ij|²`, the measure of
+`PeripheralSpectrum`; for the Frobenius norm take square roots, so energy rates are squares of
+norm rates):
+
+* `channel_rate` (no premise): `C ≥ 0`, `0 ≤ r < 1` with
+  `energy (Φ.adjoint^[k] A) ≤ C rᵏ energy A` for every `A ∈ decaying Φ` and every `k`;
+* `channel_rate_of_eigen_lt`: every `s > 0` above `‖μ‖²` for all eigenvalues `μ` of the dual map
+  with `‖μ‖ < 1` is such a rate, for some `C ≥ 0`;
+* `channel_rate_of_eigen_le`: `s > 0` at least every such `‖μ‖²` is a rate where, for `‖μ‖² = s`,
+  the decaying generalized eigenvectors of `μ` are eigenvectors;
+* `rate_ge_of_eigen`: no `s ≥ 0` below `‖μ‖²` for any such eigenvalue `μ` is a rate.
+
+**Chains** (`P : ι → ι → ℝ`, `ι` finite):
+
+* `chain_rate` (no premise, not even stochasticity): `C ≥ 0`, `0 ≤ r < 1`, depending on `P` only,
+  with `|(Pⁿ g) i| ≤ C rⁿ ‖g‖` for every reading `g` with `Pⁿ g → 0` (`‖g‖` the largest `|g j|`);
+* with the eigenvalues of the complex averaging `avgLinC P` (a real chain can have non-real
+  eigenvalues): `chain_rate_of_eigen_lt` (every `s > 0` above `‖μ‖` for all of them inside the
+  circle is a rate), `chain_rate_of_eigen_le` (the boundary, under the same condition on
+  generalized eigenvectors), `chain_rate_ge_of_eigen` (no `s ≥ 0` below `‖μ‖` for any such
+  eigenvalue is a rate);
+* `sub_geometric` (transition matrix): where `g ≤ P g`, the remainder `supLim g i - (Pⁿ g) i`
+  of `tendsto_of_sub` lies in `[0, C rⁿ ‖supLim g - g‖]`. Its cases:
+  - `gaps_sum_geometric` (row G6; `f` conserved on average): the limit of `gaps_sum_tendsto`
+    minus the partial sum over `t < n` lies in `[0, C rⁿ ‖f‖²]`, periodic chains included, `C`
+    and `r` depending on `P` only; `gaps_sum_geometric_of_tendsto`: the same for any limit of
+    the partial sums, so for those of `gaps_sum_tendsto_classes` (`gaps_sum_geometric_classes`),
+    `gaps_sum_tendsto_absorbed` (`gaps_sum_geometric_absorbed`, under reachability) and
+    `gaps_sum_tendsto_spread` (`gaps_sum_geometric_spread`, under reachability and two values);
+  - `absorb_geometric`: for absorbing `a`, `absorbLimit a i - (Pⁿ 1_{a}) i ∈ [0, C rⁿ]`;
+* the mass off the absorbing states (transition matrix; premise of `mass_off_tendsto_zero`:
+  every state reaches an absorbing state):
+  - `mass_off_card_rate` (row G32's form, with `δ ≤ 1` added): `0 < δ ≤ 1` with
+    `(Pⁿ off) i ≤ (1 - δ) ^ (n / card ι)`, `n / card ι` the natural-number quotient;
+    `mass_off_card_rate_explicit`: for nonempty `ι`,
+    `δ = 1 - maxᵢ (P^{card ι} off) i`;
+  - `mass_off_le_pow_div` (transition matrix, `0 ≤ c`, no reachability): if `(Pᵐ off) i ≤ c`
+    for every `i`, then `(Pⁿ off) i ≤ c ^ (n / m)`;
+  - `mass_off_geometric`: `(Pⁿ off) i ≤ C rⁿ`, with `r = (max (1 - δ) (1 / 2)) ^ (1 / card ι)`
+    and `C = (max (1 - δ) (1 / 2))⁻¹ ≤ 2`.
+
+**What is not reached here.** (1) At the boundary, the condition on generalized eigenvectors is
+shown sufficient (`exists_bound_of_eigen_le`), and `chain_rate_of_eigen_le_needs_jordan` shows
+that `chain_rate_of_eigen_le` is false without it (at `s = 1 / 2`, `halfJ_boundary_wall`); that
+the condition is necessary for every map is not proved. No channel wall at `s > 0` is stated:
+the channel `shiftChannel` of `jordan_wall` is the chain of `shift3_boundary_wall` as a channel
+and carries its Jordan block for `0` in its decaying part, at modulus `0`; its other eigenvalues
+are not computed here. (2) The constants are existential except in the certificates and in
+`mass_off_card_rate_explicit`: `C`, `r` are not bounded in terms of the entries of `P` or the
+Kraus operators, and no path-product lower bound on `δ` is proved. (3) The path measure, the
+other open end of the same line, is not in this lane.
+-/
+
+namespace SymmetryLadderI.Rate
+
+open Filter Topology Finset
+
+/-! ## 1. One step lemma: a sequence that shrinks by `c` every `m` steps -/
+
+section Certificate
+
+/-- **A sequence that shrinks by `c` every `m` steps is below `c ^ (n / m)` times a bound on its
+first `m` values.** If `m ≥ 1`, `0 ≤ c`, `g s ≤ B` for every `s < m`, and
+`g (k + m) ≤ c * g k` for every `k`, then `g n ≤ c ^ (n / m) * B` for every `n` (`n / m` the
+natural-number quotient). -/
+theorem le_pow_div_of_step {g : ℕ → ℝ} {m : ℕ} (hm : 1 ≤ m) {c B : ℝ} (hc : 0 ≤ c)
+    (hB : ∀ s < m, g s ≤ B) (hstep : ∀ k, g (k + m) ≤ c * g k) (n : ℕ) :
+    g n ≤ c ^ (n / m) * B := by
+  have hq : ∀ q s, s < m → g (q * m + s) ≤ c ^ q * B := by
+    intro q s hs
+    induction q with
+    | zero => simpa using hB s hs
+    | succ q ih =>
+      have e : (q + 1) * m + s = (q * m + s) + m := by ring
+      rw [e]
+      calc g (q * m + s + m) ≤ c * g (q * m + s) := hstep _
+        _ ≤ c * (c ^ q * B) := mul_le_mul_of_nonneg_left ih hc
+        _ = c ^ (q + 1) * B := by ring
+  have h1 := hq (n / m) (n % m) (Nat.mod_lt n (by omega))
+  rwa [Nat.div_add_mod'] at h1
+
+/-- **The `m`-th root rate.** For `0 < c ≤ 1` and `m ≥ 1`:
+`c ^ (n / m) ≤ c⁻¹ (c ^ (1 / m)) ^ n` for every `n`. -/
+theorem pow_div_le_root_pow {c : ℝ} (hc0 : 0 < c) (hc1 : c ≤ 1) {m : ℕ} (hm : 1 ≤ m) (n : ℕ) :
+    c ^ (n / m) ≤ c⁻¹ * (c ^ ((m : ℝ)⁻¹)) ^ n := by
+  obtain ⟨r, hr⟩ : ∃ r : ℝ, r = c ^ ((m : ℝ)⁻¹) := ⟨_, rfl⟩
+  rw [← hr]
+  have hrm : r ^ m = c := by
+    rw [hr]
+    exact Real.rpow_inv_natCast_pow hc0.le (by omega)
+  have hr0 : 0 ≤ r := by
+    rw [hr]
+    exact Real.rpow_nonneg hc0.le _
+  have hr1 : r ≤ 1 := by
+    rw [hr]
+    exact Real.rpow_le_one hc0.le hc1 (by positivity)
+  have h3 : c ≤ r ^ (n % m) := by
+    rw [← hrm]
+    exact pow_le_pow_of_le_one hr0 hr1 (Nat.mod_lt n (by omega)).le
+  have e : r ^ n = r ^ (m * (n / m)) * r ^ (n % m) := by rw [← pow_add, Nat.div_add_mod]
+  have hX : 0 ≤ r ^ (m * (n / m)) := pow_nonneg hr0 _
+  calc c ^ (n / m) = r ^ (m * (n / m)) := by rw [pow_mul, hrm]
+    _ = c⁻¹ * (r ^ (m * (n / m)) * c) := by
+        rw [mul_comm (r ^ _) c, ← mul_assoc, inv_mul_cancel₀ hc0.ne', one_mul]
+    _ ≤ c⁻¹ * (r ^ (m * (n / m)) * r ^ (n % m)) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h3 hX) (inv_nonneg.mpr hc0.le)
+    _ = c⁻¹ * r ^ n := by rw [e]
+
+/-- **A sequence that shrinks by `c` every `m` steps decays geometrically, at rate
+`c ^ (1 / m)`.** If `m ≥ 1`, `0 < c ≤ 1`, `0 ≤ B`, `g s ≤ B` for every `s < m`, and
+`g (k + m) ≤ c * g k` for every `k`, then `g n ≤ c⁻¹ B (c ^ (1 / m)) ^ n` for every `n`. -/
+theorem le_geometric_of_step {g : ℕ → ℝ} {m : ℕ} (hm : 1 ≤ m) {c B : ℝ} (hc0 : 0 < c)
+    (hc1 : c ≤ 1) (hB0 : 0 ≤ B) (hB : ∀ s < m, g s ≤ B) (hstep : ∀ k, g (k + m) ≤ c * g k)
+    (n : ℕ) : g n ≤ c⁻¹ * B * (c ^ ((m : ℝ)⁻¹)) ^ n :=
+  calc g n ≤ c ^ (n / m) * B := le_pow_div_of_step hm hc0.le hB hstep n
+    _ ≤ (c⁻¹ * (c ^ ((m : ℝ)⁻¹)) ^ n) * B :=
+        mul_le_mul_of_nonneg_right (pow_div_le_root_pow hc0 hc1 hm n) hB0
+    _ = c⁻¹ * B * (c ^ ((m : ℝ)⁻¹)) ^ n := by ring
+
+/-- **A certificate for a geometric rate, in any seminormed module.** If `m ≥ 1`, `0 < c ≤ 1`,
+`0 ≤ M`, `‖T ^ s y‖ ≤ M ‖y‖` for every `s < m` and `y`, and `‖T ^ m y‖ ≤ c ‖y‖` for every `y`,
+then `‖T ^ k x‖ ≤ c⁻¹ M (c ^ (1 / m)) ^ k ‖x‖` for every `k` and `x`. No finite dimension. -/
+theorem norm_pow_apply_le_of_step {𝕜 E : Type*} [Semiring 𝕜] [SeminormedAddCommGroup E]
+    [Module 𝕜 E] (T : E →ₗ[𝕜] E) {m : ℕ} (hm : 1 ≤ m) {c M : ℝ} (hc0 : 0 < c) (hc1 : c ≤ 1)
+    (hM0 : 0 ≤ M) (hM : ∀ s < m, ∀ y, ‖(T ^ s) y‖ ≤ M * ‖y‖)
+    (hstep : ∀ y, ‖(T ^ m) y‖ ≤ c * ‖y‖) (k : ℕ) (x : E) :
+    ‖(T ^ k) x‖ ≤ c⁻¹ * M * (c ^ ((m : ℝ)⁻¹)) ^ k * ‖x‖ := by
+  have h := le_geometric_of_step (g := fun k => ‖(T ^ k) x‖) hm hc0 hc1
+    (mul_nonneg hM0 (norm_nonneg x)) (fun s hs => hM s hs x) (fun k => by
+      show ‖(T ^ (k + m)) x‖ ≤ c * ‖(T ^ k) x‖
+      rw [add_comm, pow_add, Module.End.mul_apply]
+      exact hstep _) k
+  calc ‖(T ^ k) x‖ ≤ c⁻¹ * (M * ‖x‖) * (c ^ ((m : ℝ)⁻¹)) ^ k := h
+    _ = c⁻¹ * M * (c ^ ((m : ℝ)⁻¹)) ^ k * ‖x‖ := by ring
+
+end Certificate
+
+/-! ## 2. Finite dimension: convergence to zero is geometric -/
+
+section Decaying
+
+variable {R V : Type*} [Semiring R] [AddCommMonoid V] [Module R V] [TopologicalSpace V]
+  [ContinuousAdd V] [ContinuousConstSMul R V]
+
+/-- **The decaying part of a linear map**: the vectors whose iterates tend to `0`. A subspace,
+with no premise. -/
+def decayingOf (T : V →ₗ[R] V) : Submodule R V where
+  carrier := {x | Tendsto (fun k => (T ^ k) x) atTop (𝓝 0)}
+  add_mem' := fun {x y} hx hy => by
+    have hx' : Tendsto (fun k => (T ^ k) x) atTop (𝓝 0) := hx
+    have hy' : Tendsto (fun k => (T ^ k) y) atTop (𝓝 0) := hy
+    show Tendsto (fun k => (T ^ k) (x + y)) atTop (𝓝 0)
+    simp only [map_add]
+    simpa using hx'.add hy'
+  zero_mem' := by
+    show Tendsto (fun k => (T ^ k) 0) atTop (𝓝 0)
+    simp only [map_zero]
+    exact tendsto_const_nhds
+  smul_mem' := fun c {x} hx => by
+    have hx' : Tendsto (fun k => (T ^ k) x) atTop (𝓝 0) := hx
+    show Tendsto (fun k => (T ^ k) (c • x)) atTop (𝓝 0)
+    simp only [map_smul]
+    simpa using hx'.const_smul c
+
+theorem mem_decayingOf (T : V →ₗ[R] V) (x : V) :
+    x ∈ decayingOf T ↔ Tendsto (fun k => (T ^ k) x) atTop (𝓝 0) := Iff.rfl
+
+/-- The map keeps its decaying part. -/
+theorem apply_mem_decayingOf (T : V →ₗ[R] V) {x : V} (hx : x ∈ decayingOf T) :
+    T x ∈ decayingOf T := by
+  rw [mem_decayingOf] at hx ⊢
+  exact ((tendsto_add_atTop_iff_nat 1).mpr hx).congr fun k => by
+    rw [pow_succ, Module.End.mul_apply]
+
+omit [TopologicalSpace V] [ContinuousAdd V] [ContinuousConstSMul R V] in
+/-- The powers of a restriction act as the powers of the map. -/
+theorem restrict_pow_apply_coe (T : V →ₗ[R] V) {W : Submodule R V} (hW : ∀ x ∈ W, T x ∈ W)
+    (k : ℕ) (w : W) : (((T.restrict hW) ^ k) w : V) = (T ^ k) (w : V) := by
+  induction k generalizing w with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ', pow_succ', Module.End.mul_apply, Module.End.mul_apply,
+      LinearMap.restrict_coe_apply, ih]
+
+end Decaying
+
+section FiniteDim
+
+variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+
+/-- In a finite-dimensional normed space over a complete nontrivially normed field, the
+coordinates in a basis are bounded by the norm: `‖b.repr x i‖ ≤ K i ‖x‖`. -/
+theorem exists_basis_coord_bound :
+    ∃ (b : Module.Basis (Fin (Module.finrank 𝕜 E)) 𝕜 E) (K : Fin (Module.finrank 𝕜 E) → ℝ),
+      (∀ i, 0 ≤ K i) ∧ ∀ i x, ‖b.repr x i‖ ≤ K i * ‖x‖ :=
+  ⟨Module.finBasis 𝕜 E, fun i => ‖LinearMap.toContinuousLinearMap ((Module.finBasis 𝕜 E).coord i)‖,
+    fun i => norm_nonneg _, fun i x => by
+      have h := (LinearMap.toContinuousLinearMap ((Module.finBasis 𝕜 E).coord i)).le_opNorm x
+      rwa [LinearMap.coe_toContinuousLinearMap', Module.Basis.coord_apply] at h⟩
+
+omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
+/-- A linear map is bounded by its values on a basis whose coordinates are bounded:
+`‖A x‖ ≤ (∑ i, K i ‖A (b i)‖) ‖x‖`. -/
+theorem norm_apply_le_basis {ι : Type*} [Fintype ι] (A : E →ₗ[𝕜] E) (b : Module.Basis ι 𝕜 E)
+    {K : ι → ℝ} (hK : ∀ i x, ‖b.repr x i‖ ≤ K i * ‖x‖) (x : E) :
+    ‖A x‖ ≤ (∑ i, K i * ‖A (b i)‖) * ‖x‖ := by
+  conv_lhs => rw [← b.sum_repr x]
+  rw [map_sum]
+  refine (norm_sum_le _ _).trans ?_
+  rw [Finset.sum_mul]
+  refine Finset.sum_le_sum fun i _ => ?_
+  rw [map_smul, norm_smul]
+  calc ‖b.repr x i‖ * ‖A (b i)‖ ≤ (K i * ‖x‖) * ‖A (b i)‖ :=
+        mul_le_mul_of_nonneg_right (hK i x) (norm_nonneg _)
+    _ = K i * ‖A (b i)‖ * ‖x‖ := by ring
+
+/-- **Convergence to zero is geometric in finite dimension.** On a finite-dimensional normed
+space over a complete nontrivially normed field, if `T ^ k x → 0` for every `x`, there are
+`C ≥ 0` and `0 ≤ r < 1` with `‖T ^ k x‖ ≤ C r ^ k ‖x‖` for every `k` and `x`. From a basis:
+`‖T ^ k x‖ ≤ a k ‖x‖` with `a k → 0` (`norm_apply_le_basis`); some `m ≥ 1` has `a m < 1 / 2`,
+and `norm_pow_apply_le_of_step` gives the rate `(1 / 2) ^ (1 / m)`. -/
+theorem exists_geometric_of_tendsto (T : E →ₗ[𝕜] E)
+    (hT : ∀ x, Tendsto (fun k => (T ^ k) x) atTop (𝓝 0)) :
+    ∃ C r : ℝ, 0 ≤ C ∧ 0 ≤ r ∧ r < 1 ∧ ∀ k x, ‖(T ^ k) x‖ ≤ C * r ^ k * ‖x‖ := by
+  obtain ⟨b, K, hK0, hK⟩ := exists_basis_coord_bound (𝕜 := 𝕜) (E := E)
+  have hbound : ∀ k x, ‖(T ^ k) x‖ ≤ (∑ i, K i * ‖(T ^ k) (b i)‖) * ‖x‖ := fun k x =>
+    norm_apply_le_basis (T ^ k) b hK x
+  have ha0 : ∀ k, 0 ≤ ∑ i, K i * ‖(T ^ k) (b i)‖ := fun k =>
+    Finset.sum_nonneg fun i _ => mul_nonneg (hK0 i) (norm_nonneg _)
+  have ha : Tendsto (fun k => ∑ i, K i * ‖(T ^ k) (b i)‖) atTop (𝓝 0) := by
+    have h : ∀ i, Tendsto (fun k => K i * ‖(T ^ k) (b i)‖) atTop (𝓝 0) := fun i => by
+      have := ((hT (b i)).norm).const_mul (K i)
+      rwa [norm_zero, mul_zero] at this
+    have := tendsto_finsetSum (Finset.univ : Finset (Fin (Module.finrank 𝕜 E))) fun i _ => h i
+    simpa using this
+  obtain ⟨m, hm_half, hm1⟩ : ∃ m, (∑ i, K i * ‖(T ^ m) (b i)‖) < 1 / 2 ∧ 1 ≤ m :=
+    ((ha.eventually (Iio_mem_nhds (by norm_num : (0 : ℝ) < 1 / 2))).and
+      (eventually_ge_atTop 1)).exists
+  have hM0 : 0 ≤ ∑ s ∈ range m, ∑ i, K i * ‖(T ^ s) (b i)‖ :=
+    Finset.sum_nonneg fun s _ => ha0 s
+  refine ⟨(1 / 2 : ℝ)⁻¹ * ∑ s ∈ range m, ∑ i, K i * ‖(T ^ s) (b i)‖,
+    (1 / 2 : ℝ) ^ ((m : ℝ)⁻¹), mul_nonneg (by norm_num) hM0, Real.rpow_nonneg (by norm_num) _,
+    Real.rpow_lt_one (by norm_num) (by norm_num) (inv_pos.mpr (Nat.cast_pos.mpr hm1)),
+    fun k x => ?_⟩
+  exact norm_pow_apply_le_of_step T hm1 (by norm_num) (by norm_num) hM0
+    (fun s hs y => (hbound s y).trans (mul_le_mul_of_nonneg_right
+      (Finset.single_le_sum (f := fun s => ∑ i, K i * ‖(T ^ s) (b i)‖) (fun j _ => ha0 j)
+        (Finset.mem_range.mpr hs)) (norm_nonneg y)))
+    (fun y => (hbound m y).trans (mul_le_mul_of_nonneg_right hm_half.le (norm_nonneg y))) k x
+
+/-- **The same on a subspace the map keeps.** If `T` maps `W` into itself and `T ^ k x → 0` for
+every `x ∈ W`, there are `C ≥ 0` and `0 ≤ r < 1` with `‖T ^ k x‖ ≤ C r ^ k ‖x‖` on `W`. -/
+theorem exists_geometric_of_invariant (T : E →ₗ[𝕜] E) {W : Submodule 𝕜 E}
+    (hW : ∀ x ∈ W, T x ∈ W) (hdec : ∀ x ∈ W, Tendsto (fun k => (T ^ k) x) atTop (𝓝 0)) :
+    ∃ C r : ℝ, 0 ≤ C ∧ 0 ≤ r ∧ r < 1 ∧ ∀ x ∈ W, ∀ k, ‖(T ^ k) x‖ ≤ C * r ^ k * ‖x‖ := by
+  have hpow : ∀ k (w : W), (((T.restrict hW) ^ k) w : E) = (T ^ k) (w : E) :=
+    restrict_pow_apply_coe T hW
+  obtain ⟨C, r, hC, hr0, hr1, h⟩ := exists_geometric_of_tendsto (T.restrict hW) fun w => by
+    rw [tendsto_zero_iff_norm_tendsto_zero]
+    have h := hdec w w.2
+    rw [tendsto_zero_iff_norm_tendsto_zero] at h
+    exact h.congr fun k => by rw [Submodule.coe_norm, hpow]
+  refine ⟨C, r, hC, hr0, hr1, fun x hx k => ?_⟩
+  have := h k ⟨x, hx⟩
+  rwa [Submodule.coe_norm, Submodule.coe_norm, hpow] at this
+
+/-- **Every linear map on a finite-dimensional normed space over a complete nontrivially normed
+field decays geometrically on its decaying part**, with no premise on the map: there are `C ≥ 0`
+and `0 ≤ r < 1` with `‖T ^ k x‖ ≤ C r ^ k ‖x‖` for every `x ∈ decayingOf T` and every `k`. -/
+theorem exists_geometric_on_decayingOf (T : E →ₗ[𝕜] E) :
+    ∃ C r : ℝ, 0 ≤ C ∧ 0 ≤ r ∧ r < 1 ∧
+      ∀ x ∈ decayingOf T, ∀ k, ‖(T ^ k) x‖ ≤ C * r ^ k * ‖x‖ :=
+  exists_geometric_of_invariant T (fun _ hx => apply_mem_decayingOf T hx) fun _ hx => hx
+
+end FiniteDim
+
+/-! ## 3. Sharp up to the boundary: every rate above the eigenvalues, none below -/
+
+section Sharp
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+
+/-- **Any rate above the moduli of the eigenvalues holds.** On a finite-dimensional complex normed
+space, if `0 < ρ` and every eigenvalue `μ` of `T` has `‖μ‖ < ρ`, there is `C ≥ 0` with
+`‖T ^ k x‖ ≤ C ρ ^ k ‖x‖` for every `k` and `x`. The map `S = ρ⁻¹ T` has every eigenvalue inside
+the unit circle; its generalized eigenspaces span (`iSup_maxGenEigenspace_eq_top`) and each decays
+(`tendsto_pow_apply_of_mem_maxGenEigenspace`), so `exists_geometric_of_tendsto` bounds `S ^ k`. -/
+theorem exists_bound_of_eigen_lt (T : Module.End ℂ E) {ρ : ℝ} (hρ : 0 < ρ)
+    (heig : ∀ μ : ℂ, T.HasEigenvalue μ → ‖μ‖ < ρ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ k x, ‖(T ^ k) x‖ ≤ C * ρ ^ k * ‖x‖ := by
+  have hρC : (ρ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hρ.ne'
+  obtain ⟨S, hSdef⟩ : ∃ S : Module.End ℂ E, S = (ρ : ℂ)⁻¹ • T := ⟨_, rfl⟩
+  have hSeig : ∀ μ : ℂ, S.HasEigenvalue μ → ‖μ‖ < 1 := by
+    intro μ hμ
+    obtain ⟨v, hv⟩ := Module.End.HasEigenvalue.exists_hasEigenvector hμ
+    have hv0 : v ≠ 0 := (Module.End.hasEigenvector_iff.mp hv).2
+    have hSv : S v = μ • v := hv.apply_eq_smul
+    have hTv : T v = ((ρ : ℂ) * μ) • v := by
+      rw [hSdef, LinearMap.smul_apply] at hSv
+      calc T v = (ρ : ℂ) • ((ρ : ℂ)⁻¹ • T v) := by rw [smul_smul, mul_inv_cancel₀ hρC, one_smul]
+        _ = (ρ : ℂ) • (μ • v) := by rw [hSv]
+        _ = ((ρ : ℂ) * μ) • v := smul_smul _ _ _
+    have hT := heig _ (Module.End.hasEigenvalue_of_hasEigenvector
+      (Module.End.hasEigenvector_iff.mpr ⟨Module.End.mem_eigenspace_iff.mpr hTv, hv0⟩))
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hρ.le] at hT
+    exact lt_of_mul_lt_mul_left (by linarith) hρ.le
+  have hall : ∀ x, Tendsto (fun k => (S ^ k) x) atTop (𝓝 0) := by
+    intro x
+    have hle : (⨆ μ, S.maxGenEigenspace μ) ≤ decayingOf S := iSup_le fun μ => by
+      by_cases h : ‖μ‖ < 1
+      · intro y hy
+        exact SymmetryLadderI.Peripheral.tendsto_pow_apply_of_mem_maxGenEigenspace S h hy
+      · have hbot : S.maxGenEigenspace μ = ⊥ := by
+          by_contra hne
+          exact h (hSeig μ (Module.End.HasUnifEigenvalue.lt (k := ⊤) (m := 1) zero_lt_one hne))
+        rw [hbot]
+        exact bot_le
+    have hx : x ∈ (⨆ μ, S.maxGenEigenspace μ) := by
+      rw [Module.End.iSup_maxGenEigenspace_eq_top S]
+      exact Submodule.mem_top
+    exact hle hx
+  obtain ⟨C, r, hC, hr0, hr1, h⟩ := exists_geometric_of_tendsto S hall
+  refine ⟨C, hC, fun k x => ?_⟩
+  have hS : (S ^ k) x = ((ρ : ℂ)⁻¹) ^ k • (T ^ k) x := by
+    rw [hSdef, smul_pow, LinearMap.smul_apply]
+  have hnorm : ‖(T ^ k) x‖ = ρ ^ k * ‖(S ^ k) x‖ := by
+    rw [hS, norm_smul, norm_pow, norm_inv, Complex.norm_real, Real.norm_of_nonneg hρ.le,
+      ← mul_assoc, ← mul_pow, mul_inv_cancel₀ hρ.ne', one_pow, one_mul]
+  have hrk : r ^ k ≤ 1 := pow_le_one₀ hr0 hr1.le
+  rw [hnorm]
+  calc ρ ^ k * ‖(S ^ k) x‖ ≤ ρ ^ k * (C * r ^ k * ‖x‖) :=
+        mul_le_mul_of_nonneg_left (h k x) (pow_nonneg hρ.le k)
+    _ ≤ ρ ^ k * (C * 1 * ‖x‖) := by gcongr
+    _ = C * ρ ^ k * ‖x‖ := by ring
+
+
+omit [FiniteDimensional ℂ E] in
+/-- An eigenvalue of the restriction to a kept subspace has an eigenvector in the subspace. -/
+theorem exists_eigen_of_restrict (T : Module.End ℂ E) {W : Submodule ℂ E}
+    (hW : ∀ x ∈ W, T x ∈ W) {μ : ℂ} (hμ : Module.End.HasEigenvalue (T.restrict hW) μ) :
+    ∃ x ∈ W, x ≠ 0 ∧ T x = μ • x := by
+  obtain ⟨w, hw⟩ := Module.End.HasEigenvalue.exists_hasEigenvector hμ
+  have hw0 : w ≠ 0 := (Module.End.hasEigenvector_iff.mp hw).2
+  have hTw : T.restrict hW w = μ • w := hw.apply_eq_smul
+  refine ⟨w, w.2, fun h0 => hw0 (Subtype.ext h0), ?_⟩
+  have := congrArg Subtype.val hTw
+  rwa [LinearMap.restrict_coe_apply] at this
+
+/-- **The same on a subspace the map keeps.** If `T` maps `W` into itself, `0 < ρ`, and every
+eigenvector of `T` in `W` has an eigenvalue of modulus below `ρ`, there is `C ≥ 0` with
+`‖T ^ k x‖ ≤ C ρ ^ k ‖x‖` for every `x ∈ W` and every `k`. -/
+theorem exists_bound_of_eigen_lt_of_invariant (T : Module.End ℂ E) {W : Submodule ℂ E}
+    (hW : ∀ x ∈ W, T x ∈ W) {ρ : ℝ} (hρ : 0 < ρ)
+    (heig : ∀ (μ : ℂ) (x : E), x ∈ W → x ≠ 0 → T x = μ • x → ‖μ‖ < ρ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ W, ∀ k, ‖(T ^ k) x‖ ≤ C * ρ ^ k * ‖x‖ := by
+  obtain ⟨C, hC, h⟩ := exists_bound_of_eigen_lt (T.restrict hW) hρ fun μ hμ => by
+    obtain ⟨x, hx, hx0, hTx⟩ := exists_eigen_of_restrict T hW hμ
+    exact heig μ x hx hx0 hTx
+  refine ⟨C, hC, fun x hx k => ?_⟩
+  have := h k ⟨x, hx⟩
+  rwa [Submodule.coe_norm, Submodule.coe_norm, restrict_pow_apply_coe] at this
+
+/-- **An eigenvector in a generalized eigenspace has that eigenvalue**: if `x ≠ 0`,
+`T x = ν • x` and `x` lies in the generalized eigenspace of `μ`, then `ν = μ`. -/
+theorem eq_of_eigen_of_mem_maxGenEigenspace {K V : Type*} [Field K] [AddCommGroup V]
+    [Module K V] (T : Module.End K V) {μ ν : K} {x : V} (hx0 : x ≠ 0) (hTx : T x = ν • x)
+    (hx : x ∈ T.maxGenEigenspace μ) : ν = μ := by
+  obtain ⟨k, hk⟩ := (Module.End.mem_maxGenEigenspace T μ x).mp hx
+  have hv : (T - μ • 1).HasEigenvector (ν - μ) x :=
+    Module.End.hasEigenvector_iff.mpr ⟨Module.End.mem_eigenspace_iff.mpr (by
+      rw [LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply, hTx, sub_smul]), hx0⟩
+  rw [hv.pow_apply k] at hk
+  have h0 := (smul_eq_zero.mp hk).resolve_right hx0
+  by_contra hne
+  exact pow_ne_zero k (sub_ne_zero.mpr hne) h0
+
+omit [FiniteDimensional ℂ E] in
+/-- The vectors whose iterates grow at most like `ρ ^ k`. A subspace (used with `ρ > 0`). -/
+def boundedOf (T : Module.End ℂ E) (ρ : ℝ) : Submodule ℂ E where
+  carrier := {x | ∃ M : ℝ, ∀ k, ‖(T ^ k) x‖ ≤ M * ρ ^ k}
+  add_mem' := fun {x y} hx hy => by
+    obtain ⟨M1, h1⟩ := hx
+    obtain ⟨M2, h2⟩ := hy
+    show ∃ M : ℝ, ∀ k, ‖(T ^ k) (x + y)‖ ≤ M * ρ ^ k
+    refine ⟨M1 + M2, fun k => ?_⟩
+    rw [map_add]
+    calc ‖(T ^ k) x + (T ^ k) y‖ ≤ ‖(T ^ k) x‖ + ‖(T ^ k) y‖ := norm_add_le _ _
+      _ ≤ M1 * ρ ^ k + M2 * ρ ^ k := add_le_add (h1 k) (h2 k)
+      _ = (M1 + M2) * ρ ^ k := by ring
+  zero_mem' := by
+    show ∃ M : ℝ, ∀ k, ‖(T ^ k) 0‖ ≤ M * ρ ^ k
+    exact ⟨0, fun k => by simp⟩
+  smul_mem' := fun c {x} hx => by
+    obtain ⟨M, h⟩ := hx
+    show ∃ M' : ℝ, ∀ k, ‖(T ^ k) (c • x)‖ ≤ M' * ρ ^ k
+    refine ⟨‖c‖ * M, fun k => ?_⟩
+    rw [map_smul, norm_smul, mul_assoc]
+    exact mul_le_mul_of_nonneg_left (h k) (norm_nonneg c)
+
+omit [FiniteDimensional ℂ E] in
+theorem mem_boundedOf (T : Module.End ℂ E) (ρ : ℝ) (x : E) :
+    x ∈ boundedOf T ρ ↔ ∃ M : ℝ, ∀ k, ‖(T ^ k) x‖ ≤ M * ρ ^ k := Iff.rfl
+
+/-- **At the boundary: the largest modulus is itself a rate where its generalized eigenvectors
+are eigenvectors.** On a finite-dimensional complex normed space, if `0 < ρ`, every eigenvalue
+of `T` has modulus at most `ρ`, and for every `μ` with `‖μ‖ = ρ` the generalized eigenspace of
+`μ` lies in its eigenspace, there is `C ≥ 0` with `‖T ^ k x‖ ≤ C ρ ^ k ‖x‖` for every `k` and
+`x`. Each generalized eigenspace grows at most like `ρ ^ k` (below `ρ` by
+`exists_bound_of_eigen_lt_of_invariant`, at `ρ` because it consists of eigenvectors, above `ρ`
+it is `⊥`), they span
+(`iSup_maxGenEigenspace_eq_top`), and a basis makes the bound uniform (`norm_apply_le_basis`). -/
+theorem exists_bound_of_eigen_le (T : Module.End ℂ E) {ρ : ℝ} (hρ : 0 < ρ)
+    (heig : ∀ μ : ℂ, T.HasEigenvalue μ → ‖μ‖ ≤ ρ)
+    (hsemi : ∀ μ : ℂ, ‖μ‖ = ρ → T.maxGenEigenspace μ ≤ T.eigenspace μ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ k x, ‖(T ^ k) x‖ ≤ C * ρ ^ k * ‖x‖ := by
+  have hle : (⨆ μ, T.maxGenEigenspace μ) ≤ boundedOf T ρ := iSup_le fun μ => by
+    rcases lt_trichotomy ‖μ‖ ρ with h | h | h
+    · obtain ⟨C, _, hb⟩ := exists_bound_of_eigen_lt_of_invariant T
+        (W := T.maxGenEigenspace μ)
+        (fun x hx => Module.End.mapsTo_maxGenEigenspace_of_comm (Commute.refl T) μ hx) hρ
+        (fun ν x hx hx0 hTx => by
+          rw [eq_of_eigen_of_mem_maxGenEigenspace T hx0 hTx hx]
+          exact h)
+      intro x hx
+      refine (mem_boundedOf T ρ x).mpr ⟨C * ‖x‖, fun k => ?_⟩
+      calc ‖(T ^ k) x‖ ≤ C * ρ ^ k * ‖x‖ := hb x hx k
+        _ = C * ‖x‖ * ρ ^ k := by ring
+    · intro x hx
+      have hTx : T x = μ • x := Module.End.mem_eigenspace_iff.mp (hsemi μ h hx)
+      have hpow : ∀ k, (T ^ k) x = μ ^ k • x := fun k => by
+        induction k with
+        | zero => simp
+        | succ k ih =>
+          rw [pow_succ' T k, Module.End.mul_apply, ih, map_smul, hTx, smul_smul, ← pow_succ]
+      refine (mem_boundedOf T ρ x).mpr ⟨‖x‖, fun k => ?_⟩
+      rw [hpow, norm_smul, norm_pow, h, mul_comm]
+    · have hbot : T.maxGenEigenspace μ = ⊥ := by
+        by_contra hne
+        have := heig μ (Module.End.HasUnifEigenvalue.lt (k := ⊤) (m := 1) zero_lt_one hne)
+        linarith
+      rw [hbot]
+      exact bot_le
+  have hpt : ∀ x, ∃ M : ℝ, ∀ k, ‖(T ^ k) x‖ ≤ M * ρ ^ k := fun x => by
+    have hx : x ∈ (⨆ μ, T.maxGenEigenspace μ) := by
+      rw [Module.End.iSup_maxGenEigenspace_eq_top T]
+      exact Submodule.mem_top
+    exact (mem_boundedOf T ρ x).mp (hle hx)
+  obtain ⟨b, K, hK0, hK⟩ := exists_basis_coord_bound (𝕜 := ℂ) (E := E)
+  choose M hM using fun i => hpt (b i)
+  refine ⟨∑ i, K i * max (M i) 0,
+    Finset.sum_nonneg fun i _ => mul_nonneg (hK0 i) (le_max_right _ _), fun k x => ?_⟩
+  have e : ∑ i, K i * (max (M i) 0 * ρ ^ k) = (∑ i, K i * max (M i) 0) * ρ ^ k := by
+    rw [Finset.sum_mul]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  calc ‖(T ^ k) x‖ ≤ (∑ i, K i * ‖(T ^ k) (b i)‖) * ‖x‖ := norm_apply_le_basis (T ^ k) b hK x
+    _ ≤ (∑ i, K i * (max (M i) 0 * ρ ^ k)) * ‖x‖ :=
+        mul_le_mul_of_nonneg_right (Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left
+          ((hM i k).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (pow_nonneg hρ.le k)))
+          (hK0 i)) (norm_nonneg x)
+    _ = (∑ i, K i * max (M i) 0) * ρ ^ k * ‖x‖ := by rw [e]
+
+/-- **The boundary on a subspace the map keeps.** If `T` maps `W` into itself, `0 < ρ`, every
+eigenvector of `T` in `W` has an eigenvalue of modulus at most `ρ`, and for every `μ` with
+`‖μ‖ = ρ` every vector of `W` in the generalized eigenspace of `μ` is an eigenvector for `μ`
+(or `0`), there is `C ≥ 0` with `‖T ^ k x‖ ≤ C ρ ^ k ‖x‖` for every `x ∈ W` and every `k`. -/
+theorem exists_bound_of_eigen_le_of_invariant (T : Module.End ℂ E) {W : Submodule ℂ E}
+    (hW : ∀ x ∈ W, T x ∈ W) {ρ : ℝ} (hρ : 0 < ρ)
+    (heig : ∀ (μ : ℂ) (x : E), x ∈ W → x ≠ 0 → T x = μ • x → ‖μ‖ ≤ ρ)
+    (hsemi : ∀ μ : ℂ, ‖μ‖ = ρ → ∀ x ∈ W, x ∈ T.maxGenEigenspace μ → T x = μ • x) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ W, ∀ k, ‖(T ^ k) x‖ ≤ C * ρ ^ k * ‖x‖ := by
+  obtain ⟨C, hC, h⟩ := exists_bound_of_eigen_le (T.restrict hW) hρ
+    (fun μ hμ => by
+      obtain ⟨x, hx, hx0, hTx⟩ := exists_eigen_of_restrict T hW hμ
+      exact heig μ x hx hx0 hTx)
+    (fun μ hμ w hw => by
+      rw [Module.End.mem_eigenspace_iff]
+      have hsub : T.restrict hW - μ • 1 = (T - μ • 1).restrict (fun x hx => by
+          simpa using W.sub_mem (hW x hx) (W.smul_mem μ hx)) :=
+        LinearMap.ext fun v => Subtype.ext (by simp)
+      have hw' : (w : E) ∈ T.maxGenEigenspace μ := by
+        obtain ⟨k, hk⟩ := (Module.End.mem_maxGenEigenspace _ μ w).mp hw
+        rw [Module.End.mem_maxGenEigenspace]
+        refine ⟨k, ?_⟩
+        rw [hsub] at hk
+        have := congrArg Subtype.val hk
+        rwa [restrict_pow_apply_coe, Submodule.coe_zero] at this
+      apply Subtype.ext
+      rw [LinearMap.restrict_coe_apply, Submodule.coe_smul]
+      exact hsemi μ hμ w w.2 hw')
+  refine ⟨C, hC, fun x hx k => ?_⟩
+  have := h k ⟨x, hx⟩
+  rwa [Submodule.coe_norm, Submodule.coe_norm, restrict_pow_apply_coe] at this
+
+/-- **No rate below an eigenvalue**, a lemma on real numbers: if `0 ≤ s` and `a ^ k ≤ C s ^ k`
+for every `k`, then `a ≤ s` (otherwise `C (s / a) ^ k → 0` falls below `1`). It is applied with
+`a = ‖μ‖` for chains (`chain_rate_ge_of_eigen`) and `a = ‖μ‖ ^ 2` for channels
+(`rate_ge_of_eigen`). -/
+theorem le_of_pow_le_mul_pow {a s C : ℝ} (hs : 0 ≤ s) (h : ∀ k : ℕ, a ^ k ≤ C * s ^ k) :
+    a ≤ s := by
+  by_contra hlt
+  rw [not_le] at hlt
+  have ha : 0 < a := lt_of_le_of_lt hs hlt
+  have hq0 : 0 ≤ s / a := div_nonneg hs ha.le
+  have hq1 : s / a < 1 := (div_lt_one ha).mpr hlt
+  have ht := (tendsto_pow_atTop_nhds_zero_of_lt_one hq0 hq1).const_mul C
+  rw [mul_zero] at ht
+  obtain ⟨k, hk⟩ := (ht.eventually (Iio_mem_nhds (by norm_num : (0 : ℝ) < 1))).exists
+  have hk' : C * (s / a) ^ k < 1 := hk
+  have hak : 0 < a ^ k := pow_pos ha k
+  have e : C * (s / a) ^ k = C * s ^ k / a ^ k := by rw [div_pow, mul_div_assoc]
+  rw [e, div_lt_one hak] at hk'
+  linarith [h k]
+
+/-- **A decaying eigenvector has an eigenvalue inside the unit circle**, for every linear map on a
+normed space: if `x ≠ 0`, `T x = μ • x` and `T ^ k x → 0`, then `‖μ‖ < 1`. -/
+theorem norm_lt_one_of_mem_decayingOf_of_eigen {𝕜 F : Type*} [NormedField 𝕜]
+    [NormedAddCommGroup F] [NormedSpace 𝕜 F] (T : Module.End 𝕜 F) {μ : 𝕜} {x : F}
+    (hx : x ∈ decayingOf T) (hx0 : x ≠ 0) (hTx : T x = μ • x) : ‖μ‖ < 1 := by
+  by_contra h
+  rw [not_lt] at h
+  have hpow : ∀ k, (T ^ k) x = μ ^ k • x := fun k =>
+    Module.End.HasEigenvector.pow_apply
+      (Module.End.hasEigenvector_iff.mpr ⟨Module.End.mem_eigenspace_iff.mpr hTx, hx0⟩) k
+  have hx' : Tendsto (fun k => ‖(T ^ k) x‖) atTop (𝓝 0) := by
+    have := ((mem_decayingOf T x).mp hx).norm
+    rwa [norm_zero] at this
+  have hpos : 0 < ‖x‖ := norm_pos_iff.mpr hx0
+  obtain ⟨k, hk⟩ := (hx'.eventually (Iio_mem_nhds hpos)).exists
+  have hk' : ‖(T ^ k) x‖ < ‖x‖ := hk
+  rw [hpow, norm_smul, norm_pow] at hk'
+  have h1 : 1 ≤ ‖μ‖ ^ k := one_le_pow₀ h
+  nlinarith
+
+end Sharp
+
+/-! ## 4. Chains -/
+
+section Chains
+
+open SymmetryLadderD (avg Stochastic)
+open SymmetryLadderG (avgPow Reach Absorbing)
+open SymmetryLadderJ (offAbsorbing sqLimit classLimit ClassReps absorbLimit indic)
+
+variable {ι : Type*} [Fintype ι]
+
+/-- The averaging by `P` as a linear map on readings `ι → ℝ`. -/
+noncomputable def avgLin (P : ι → ι → ℝ) : (ι → ℝ) →ₗ[ℝ] (ι → ℝ) where
+  toFun g := avg P g
+  map_add' g h := funext fun i => SymmetryLadderJ.avg_add P g h i
+  map_smul' c g := funext fun i => by
+    simp only [avg, Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j _ => by ring
+
+/-- `Pⁿ` is the `n`-th power of the averaging map. -/
+theorem avgPow_eq (P : ι → ι → ℝ) (n : ℕ) (g : ι → ℝ) : avgPow P n g = (avgLin P ^ n) g := by
+  rw [Module.End.coe_pow]
+  rfl
+
+/-- **Every finite chain has a geometric rate on its decaying readings**, with no premise (not
+even stochasticity): there are `C ≥ 0` and `0 ≤ r < 1`, depending on `P` only, such that every
+reading `g` with `(Pⁿ g) i → 0` at every state has `|(Pⁿ g) i| ≤ C rⁿ ‖g‖` (`‖g‖` the largest
+`|g j|`) for every `n` and `i`. -/
+theorem chain_rate (P : ι → ι → ℝ) :
+    ∃ C r : ℝ, 0 ≤ C ∧ 0 ≤ r ∧ r < 1 ∧ ∀ g : ι → ℝ,
+      (∀ i, Tendsto (fun n => avgPow P n g i) atTop (𝓝 0)) →
+        ∀ n i, |avgPow P n g i| ≤ C * r ^ n * ‖g‖ := by
+  obtain ⟨C, r, hC, hr0, hr1, h⟩ := exists_geometric_on_decayingOf (avgLin P)
+  refine ⟨C, r, hC, hr0, hr1, fun g hg n i => ?_⟩
+  have hmem : g ∈ decayingOf (avgLin P) := by
+    rw [mem_decayingOf]
+    refine tendsto_pi_nhds.mpr fun i => ?_
+    simp only [← avgPow_eq, Pi.zero_apply]
+    exact hg i
+  have h1 := h g hmem n
+  rw [← avgPow_eq] at h1
+  calc |avgPow P n g i| = ‖avgPow P n g i‖ := (Real.norm_eq_abs _).symm
+    _ ≤ ‖avgPow P n g‖ := norm_le_pi_norm _ i
+    _ ≤ C * r ^ n * ‖g‖ := h1
+
+/-- `Pⁿ` is monotone in the reading, for a matrix with nonnegative entries. -/
+theorem avgPow_mono {P : ι → ι → ℝ} (hnn : ∀ i j, 0 ≤ P i j) (n : ℕ) {g h : ι → ℝ}
+    (hgh : ∀ j, g j ≤ h j) : ∀ i, avgPow P n g i ≤ avgPow P n h i := by
+  induction n with
+  | zero => exact hgh
+  | succ n ih =>
+    intro i
+    rw [SymmetryLadderJ.avgPow_succ, SymmetryLadderJ.avgPow_succ]
+    show ∑ j, P i j * avgPow P n g j ≤ ∑ j, P i j * avgPow P n h j
+    exact Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (ih j) (hnn i j)
+
+/-- `Pⁿ` commutes with multiplying the reading by a number. -/
+theorem avgPow_smul (P : ι → ι → ℝ) (n : ℕ) (c : ℝ) (g : ι → ℝ) (i : ι) :
+    avgPow P n (fun j => c * g j) i = c * avgPow P n g i := by
+  have e : (fun j => c * g j) = c • g := rfl
+  rw [e, avgPow_eq, avgPow_eq, map_smul]
+  rfl
+
+/-! ### The rate of monotone convergence: `tendsto_of_sub` -/
+
+/-- The limit of `(Pⁿ g) i`, as the supremum over `n` (`tendsto_of_sub`). `sqLimit P f` is
+`supLim P (f²)` and `absorbLimit P a` is `supLim P 1_{a}`, both by `rfl`. -/
+noncomputable def supLim (P : ι → ι → ℝ) (g : ι → ℝ) (i : ι) : ℝ := ⨆ n, avgPow P n g i
+
+/-- **Where `g ≤ P g`, `Pⁿ g` reaches its limit at a geometric rate, for every finite chain.**
+For a transition matrix there are `C ≥ 0` and `0 ≤ r < 1`, depending on `P` only, such that for
+every `g` with `g ≤ P g`, every `n` and every state `i`, the remainder
+`supLim g i - (Pⁿ g) i` lies in `[0, C rⁿ ‖supLim g - g‖]`. The remainder is
+`Pⁿ (supLim g - g)` (the limit is conserved, `limit_conserved`), which tends to `0`, so
+`chain_rate` applies. Periodic chains are included. -/
+theorem sub_geometric {P : ι → ι → ℝ} (hP : Stochastic P) :
+    ∃ C r : ℝ, 0 ≤ C ∧ 0 ≤ r ∧ r < 1 ∧ ∀ g : ι → ℝ, (∀ j, g j ≤ avg P g j) → ∀ n i,
+      0 ≤ supLim P g i - avgPow P n g i ∧
+      supLim P g i - avgPow P n g i ≤ C * r ^ n * ‖fun j => supLim P g j - g j‖ := by
+  obtain ⟨C, r, hC, hr0, hr1, h⟩ := chain_rate P
+  refine ⟨C, r, hC, hr0, hr1, fun g hsub n i => ?_⟩
+  have hL : ∀ j, Tendsto (fun m => avgPow P m g j) atTop (𝓝 (supLim P g j)) :=
+    SymmetryLadderJ.tendsto_of_sub hP hsub
+  have hLc : ∀ j, avg P (supLim P g) j = supLim P g j := SymmetryLadderJ.limit_conserved hL
+  have hLpow : ∀ m, avgPow P m (supLim P g) = supLim P g := by
+    intro m
+    induction m with
+    | zero => rfl
+    | succ m ih =>
+      rw [SymmetryLadderJ.avgPow_succ, ih]
+      exact funext hLc
+  have hle : ∀ j m, avgPow P m g j ≤ supLim P g j := fun j m =>
+    (SymmetryLadderJ.avgPow_monotone hP hsub j).ge_of_tendsto (hL j) m
+  have hpow : ∀ m j, avgPow P m (fun k => supLim P g k - g k) j =
+      supLim P g j - avgPow P m g j := fun m j => by
+    have e := congrFun (SymmetryLadderG.avgPow_sub P m (supLim P g) g) j
+    rw [hLpow] at e
+    exact e
+  have hdec : ∀ j, Tendsto (fun m => avgPow P m (fun k => supLim P g k - g k) j) atTop
+      (𝓝 0) := fun j => by
+    have := (tendsto_const_nhds (x := supLim P g j)).sub (hL j)
+    rw [sub_self] at this
+    exact this.congr fun m => (hpow m j).symm
+  refine ⟨sub_nonneg.mpr (hle i n), ?_⟩
+  rw [← hpow]
+  exact (le_abs_self _).trans (h _ hdec n i)
+
+/-- **The summed gaps approach their limit at a geometric rate, for every finite chain.** For a
+transition matrix there are `C ≥ 0` and `0 ≤ r < 1`, depending on `P` only, such that for every
+`f` conserved on average, every `n` and every state `i`, the remainder
+`(sqLimit f i - (f i)²) - ∑ t < n, (Pᵗ gap f) i` (the limit of `gaps_sum_tendsto` minus the
+partial sum) lies in `[0, C rⁿ ‖f‖²]`. The case `g = f²` of `sub_geometric`, through
+`telescope_sq`. Periodic chains are included. -/
+theorem gaps_sum_geometric {P : ι → ι → ℝ} (hP : Stochastic P) :
+    ∃ C r : ℝ, 0 ≤ C ∧ 0 ≤ r ∧ r < 1 ∧ ∀ f : ι → ℝ, (∀ i, avg P f i = f i) → ∀ n i,
+      0 ≤ (sqLimit P f i - f i ^ 2) - ∑ t ∈ range n, avgPow P t (SymmetryLadderD.gap P f) i ∧
+      (sqLimit P f i - f i ^ 2) - ∑ t ∈ range n, avgPow P t (SymmetryLadderD.gap P f) i ≤
+        C * r ^ n * ‖f‖ ^ 2 := by
+  obtain ⟨C, r, hC, hr0, hr1, h⟩ := sub_geometric hP
+  refine ⟨C, r, hC, hr0, hr1, fun f hf n i => ?_⟩
+  have hsub : ∀ j, f j ^ 2 ≤ avg P (fun k => f k ^ 2) j := fun j => by
+    rw [SymmetryLadderG.avg_sq_of_conserved hP.rows hf j]
+    linarith [SymmetryLadderJ.gap_nonneg hP f j]
+  have hfk : ∀ k, f k ^ 2 ≤ ‖f‖ ^ 2 := fun k => by
+    have h0 := norm_le_pi_norm f k
+    rw [Real.norm_eq_abs] at h0
+    have := pow_le_pow_left₀ (abs_nonneg (f k)) h0 2
+    rwa [sq_abs] at this
+  have hbd : ∀ j, supLim P (fun k => f k ^ 2) j ≤ ‖f‖ ^ 2 := fun j =>
+    le_of_tendsto' (SymmetryLadderJ.tendsto_of_sub hP hsub j) fun m =>
+      SymmetryLadderJ.avgPow_le hP m hfk j
+  have hnorm : ‖fun j => supLim P (fun k => f k ^ 2) j - f j ^ 2‖ ≤ ‖f‖ ^ 2 := by
+    refine (pi_norm_le_iff_of_nonneg (by positivity)).mpr fun j => ?_
+    have h0j : 0 ≤ supLim P (fun k => f k ^ 2) j - f j ^ 2 := (h _ hsub 0 j).1
+    rw [Real.norm_eq_abs, abs_of_nonneg h0j]
+    linarith [hbd j, sq_nonneg (f j)]
+  have e : (sqLimit P f i - f i ^ 2) - ∑ t ∈ range n, avgPow P t (SymmetryLadderD.gap P f) i =
+      supLim P (fun k => f k ^ 2) i - avgPow P n (fun k => f k ^ 2) i := by
+    rw [SymmetryLadderJ.telescope_sq hP.rows hf n i]
+    show (supLim P (fun k => f k ^ 2) i - f i ^ 2) - _ = _
+    ring
+  obtain ⟨h0, h1⟩ := h _ hsub n i
+  rw [e]
+  exact ⟨h0, h1.trans (mul_le_mul_of_nonneg_left hnorm (mul_nonneg hC (pow_nonneg hr0 n)))⟩
+
+/-- **Any limit of the summed gaps is approached at the same rate.** For a transition matrix
+there are `C ≥ 0` and `0 ≤ r < 1`, depending on `P` only, such that for every `f` conserved on
+average, every state `i`, every `L` that the partial sums `∑ t < n, (Pᵗ gap f) i` tend to, and
+every `n`, the remainder `L - ∑ t < n, (Pᵗ gap f) i` lies in `[0, C rⁿ ‖f‖²]`. (`L` is the limit
+of `gaps_sum_tendsto`, by `tendsto_nhds_unique`.) -/
+theorem gaps_sum_geometric_of_tendsto {P : ι → ι → ℝ} (hP : Stochastic P) :
+    ∃ C r : ℝ, 0 ≤ C ∧ 0 ≤ r ∧ r < 1 ∧ ∀ f : ι → ℝ, (∀ i, avg P f i = f i) →
+      ∀ (i : ι) (L : ℝ),
+        Tendsto (fun n => ∑ t ∈ range n, avgPow P t (SymmetryLadderD.gap P f) i) atTop (𝓝 L) →
+        ∀ n, 0 ≤ L - ∑ t ∈ range n, avgPow P t (SymmetryLadderD.gap P f) i ∧
+          L - ∑ t ∈ range n, avgPow P t (SymmetryLadderD.gap P f) i ≤ C * r ^ n * ‖f‖ ^ 2 := by
+  obtain ⟨C, r, hC, hr0, hr1, h⟩ := gaps_sum_geometric hP
+  refine ⟨C, r, hC, hr0, hr1, fun f hf i L hL n => ?_⟩
+  rw [tendsto_nhds_unique hL (SymmetryLadderJ.gaps_sum_tendsto hP hf i)]
+  exact h f hf n i
+
+/-- **The same for the limit of `gaps_sum_tendsto_classes`**, the variance of the value of the
+closed class entered: for any representatives `R` of the closed classes, the remainder
+`∑_{c ∈ R} classLimit c i (f c - f i)² - ∑ t < n, (Pᵗ gap f) i` lies in `[0, C rⁿ ‖f‖²]`. -/
+theorem gaps_sum_geometric_classes {P : ι → ι → ℝ} (hP : Stochastic P) :
+    ∃ C r : ℝ, 0 ≤ C ∧ 0 ≤ r ∧ r < 1 ∧ ∀ R : Finset ι, ClassReps P R →
+      ∀ f : ι → ℝ, (∀ i, avg P f i = f i) → ∀ n i,
+        0 ≤ (∑ c ∈ R, classLimit P c i * (f c - f i) ^ 2) -
+          ∑ t ∈ range n, avgPow P t (SymmetryLadderD.gap P f) i ∧
+        (∑ c ∈ R, classLimit P c i * (f c - f i) ^ 2) -
+          ∑ t ∈ range n, avgPow P t (SymmetryLadderD.gap P f) i ≤ C * r ^ n * ‖f‖ ^ 2 := by
+  obtain ⟨C, r, hC, hr0, hr1, h⟩ := gaps_sum_geometric_of_tendsto hP
+  exact ⟨C, r, hC, hr0, hr1, fun R hR f hf n i =>
+    h f hf i _ (SymmetryLadderJ.gaps_sum_tendsto_classes hP hR hf i) n⟩
+
+open Classical in
+/-- **The same for the limit of `gaps_sum_tendsto_absorbed`**, the variance of the absorbed
+value, under its premise (every state reaches an absorbing state): the remainder
+`∑ₐ absorbLimit a i (f a - f i)² - ∑ t < n, (Pᵗ gap f) i` lies in `[0, C rⁿ ‖f‖²]`. -/
+theorem gaps_sum_geometric_absorbed {P : ι → ι → ℝ} (hP : Stochastic P)
+    (hreach : ∀ i, ∃ a, Absorbing P a ∧ Reach P i a) :
+    ∃ C r : ℝ, 0 ≤ C ∧ 0 ≤ r ∧ r < 1 ∧ ∀ f : ι → ℝ, (∀ i, avg P f i = f i) → ∀ n i,
+      0 ≤ (∑ a ∈ univ.filter (Absorbing P), absorbLimit P a i * (f a - f i) ^ 2) -
+        ∑ t ∈ range n, avgPow P t (SymmetryLadderD.gap P f) i ∧
+      (∑ a ∈ univ.filter (Absorbing P), absorbLimit P a i * (f a - f i) ^ 2) -
+        ∑ t ∈ range n, avgPow P t (SymmetryLadderD.gap P f) i ≤ C * r ^ n * ‖f‖ ^ 2 := by
+  obtain ⟨C, r, hC, hr0, hr1, h⟩ := gaps_sum_geometric_of_tendsto hP
+  exact ⟨C, r, hC, hr0, hr1, fun f hf n i =>
+    h f hf i _ (SymmetryLadderJ.gaps_sum_tendsto_absorbed hP hreach hf i) n⟩
+
+/-- **The same for the limit of `gaps_sum_tendsto_spread`**, under its premises (every state
+reaches an absorbing state; `f` takes only the values `m`, `M` at the absorbing states): the
+remainder `(M - f i)(f i - m) - ∑ t < n, (Pᵗ gap f) i` lies in `[0, C rⁿ ‖f‖²]`. -/
+theorem gaps_sum_geometric_spread {P : ι → ι → ℝ} (hP : Stochastic P)
+    (hreach : ∀ i, ∃ a, Absorbing P a ∧ Reach P i a) :
+    ∃ C r : ℝ, 0 ≤ C ∧ 0 ≤ r ∧ r < 1 ∧ ∀ f : ι → ℝ, (∀ i, avg P f i = f i) →
+      ∀ m M : ℝ, (∀ a, Absorbing P a → f a = m ∨ f a = M) → ∀ n i,
+        0 ≤ SymmetryLadderG.spread m M f i -
+          ∑ t ∈ range n, avgPow P t (SymmetryLadderD.gap P f) i ∧
+        SymmetryLadderG.spread m M f i -
+          ∑ t ∈ range n, avgPow P t (SymmetryLadderD.gap P f) i ≤ C * r ^ n * ‖f‖ ^ 2 := by
+  obtain ⟨C, r, hC, hr0, hr1, h⟩ := gaps_sum_geometric_of_tendsto hP
+  exact ⟨C, r, hC, hr0, hr1, fun f hf m M htwo n i =>
+    h f hf i _ (SymmetryLadderJ.gaps_sum_tendsto_spread hP hreach hf htwo i) n⟩
+
+/-- **The absorption chances reach their limits at a geometric rate.** For a transition matrix
+there are `C ≥ 0` and `0 ≤ r < 1` such that for every absorbing `a`, every `n` and every state
+`i`, `absorbLimit a i - (Pⁿ 1_{a}) i` (the limit of `tendsto_absorbLimit` minus the chance of
+being at `a` after `n` steps) lies in `[0, C rⁿ]`. The case `g = 1_{a}` of `sub_geometric`. -/
+theorem absorb_geometric {P : ι → ι → ℝ} (hP : Stochastic P) :
+    ∃ C r : ℝ, 0 ≤ C ∧ 0 ≤ r ∧ r < 1 ∧ ∀ a, Absorbing P a → ∀ n i,
+      0 ≤ absorbLimit P a i - avgPow P n (indic a) i ∧
+      absorbLimit P a i - avgPow P n (indic a) i ≤ C * r ^ n := by
+  obtain ⟨C, r, hC, hr0, hr1, h⟩ := sub_geometric hP
+  refine ⟨C, r, hC, hr0, hr1, fun a ha n i => ?_⟩
+  have hsub := SymmetryLadderJ.indic_sub hP ha
+  have hbd : ∀ j, supLim P (indic a) j ≤ 1 := fun j =>
+    le_of_tendsto' (SymmetryLadderJ.tendsto_of_sub hP hsub j) fun m =>
+      SymmetryLadderJ.absorbedBy_le_one hP a m j
+  have hnorm : ‖fun j => supLim P (indic a) j - indic a j‖ ≤ 1 := by
+    refine (pi_norm_le_iff_of_nonneg zero_le_one).mpr fun j => ?_
+    have h0j : 0 ≤ supLim P (indic a) j - indic a j := (h _ hsub 0 j).1
+    rw [Real.norm_eq_abs, abs_of_nonneg h0j]
+    linarith [hbd j, SymmetryLadderJ.indic_nonneg a j]
+  obtain ⟨h0, h1⟩ := h _ hsub n i
+  refine ⟨h0, h1.trans ?_⟩
+  calc C * r ^ n * ‖fun j => supLim P (indic a) j - indic a j‖ ≤ C * r ^ n * 1 :=
+        mul_le_mul_of_nonneg_left hnorm (mul_nonneg hC (pow_nonneg hr0 n))
+    _ = C * r ^ n := mul_one _
+
+/-! ### The mass off the absorbing states: the rate per `card ι` steps, and a geometric rate -/
+
+omit [Fintype ι] in
+theorem offAbsorbing_nonneg (P : ι → ι → ℝ) (j : ι) : 0 ≤ offAbsorbing P j := by
+  unfold offAbsorbing; split_ifs <;> norm_num
+
+omit [Fintype ι] in
+theorem offAbsorbing_le_one (P : ι → ι → ℝ) (j : ι) : offAbsorbing P j ≤ 1 := by
+  unfold offAbsorbing; split_ifs <;> norm_num
+
+/-- `P` spends `offAbsorbing`: `P off ≤ off` (as in the proof of `mass_off_tendsto_zero`). -/
+theorem avg_offAbsorbing_le {P : ι → ι → ℝ} (hP : Stochastic P) (j : ι) :
+    avg P (offAbsorbing P) j ≤ offAbsorbing P j := by
+  by_cases ha : Absorbing P j
+  · exact (SymmetryLadderJ.avg_absorbing hP ha _).le
+  · rw [show offAbsorbing P j = 1 by simp [offAbsorbing, ha]]
+    exact SymmetryLadderJ.avg_le hP (offAbsorbing_le_one P) j
+
+/-- **A certificate in the register's form.** For a transition matrix `P` and `0 ≤ c`: if after
+`m` steps the chance of being off the absorbing states is at most `c` from every state, then
+after `n` steps it is at most `c ^ (n / m)` from every state. No reachability. For `m ≥ 1` it is
+`le_pow_div_of_step` state by state, with the step `Pᵐ off ≤ c • off`; for `m = 0`,
+`n / 0 = 0`. -/
+theorem mass_off_le_pow_div {P : ι → ι → ℝ} (hP : Stochastic P) {m : ℕ} {c : ℝ} (hc : 0 ≤ c)
+    (hm : ∀ i, avgPow P m (offAbsorbing P) i ≤ c) (n : ℕ) (i : ι) :
+    avgPow P n (offAbsorbing P) i ≤ c ^ (n / m) := by
+  rcases Nat.eq_zero_or_pos m with h0 | hpos
+  · subst h0
+    rw [Nat.div_zero, pow_zero]
+    exact SymmetryLadderJ.avgPow_le hP n (offAbsorbing_le_one P) i
+  have hbase : ∀ j, avgPow P m (offAbsorbing P) j ≤ c * offAbsorbing P j := fun j => by
+    by_cases ha : Absorbing P j
+    · rw [SymmetryLadderJ.avgPow_absorbing hP ha]
+      simp [offAbsorbing, ha]
+    · rw [show offAbsorbing P j = 1 by simp [offAbsorbing, ha], mul_one]
+      exact hm j
+  have h := le_pow_div_of_step (g := fun k => avgPow P k (offAbsorbing P) i) hpos hc (B := 1)
+    (fun s _ => SymmetryLadderJ.avgPow_le hP s (offAbsorbing_le_one P) i) (fun k => by
+      show avgPow P (k + m) (offAbsorbing P) i ≤ c * avgPow P k (offAbsorbing P) i
+      have e : avgPow P (k + m) (offAbsorbing P) =
+          avgPow P k (avgPow P m (offAbsorbing P)) := Function.iterate_add_apply _ _ _ _
+      rw [e]
+      calc avgPow P k (avgPow P m (offAbsorbing P)) i
+          ≤ avgPow P k (fun l => c * offAbsorbing P l) i := avgPow_mono hP.nonneg k hbase i
+        _ = c * avgPow P k (offAbsorbing P) i := avgPow_smul P k c _ i) n
+  rwa [mul_one] at h
+
+/-- **An increasing sequence of finite sets, each a function of the one before, stops growing by
+step `card ι`.** If `Z k ⊆ Z (k + 1)` for every `k`, and `Z (k + 1) = Z k` gives
+`Z (k + 2) = Z (k + 1)`, then every `Z m` lies in `Z (card ι)`. -/
+theorem subset_card_of_mono {Z : ℕ → Finset ι}
+    (hmono : ∀ k, Z k ⊆ Z (k + 1)) (hstep : ∀ k, Z (k + 1) = Z k → Z (k + 1 + 1) = Z (k + 1))
+    (m : ℕ) : Z m ⊆ Z (Fintype.card ι) := by
+  have hmon : Monotone Z := monotone_nat_of_le_succ hmono
+  have hstay : ∀ k, Z (k + 1) = Z k → ∀ j, Z (k + j) = Z k := by
+    intro k hk j
+    have hs : ∀ j, Z (k + j + 1) = Z (k + j) := by
+      intro j
+      induction j with
+      | zero => exact hk
+      | succ j ih => exact hstep (k + j) ih
+    induction j with
+    | zero => rfl
+    | succ j ih => rw [← add_assoc, hs j, ih]
+  by_cases h : ∃ k < Fintype.card ι, Z (k + 1) = Z k
+  · obtain ⟨k, hk, heq⟩ := h
+    rcases le_or_gt m (Fintype.card ι) with hm | hm
+    · exact hmon hm
+    · have e : m = k + (m - k) := by omega
+      rw [e, hstay k heq (m - k)]
+      exact hmon hk.le
+  · simp only [not_exists, not_and] at h
+    have hcard : ∀ k ≤ Fintype.card ι, k ≤ (Z k).card := by
+      intro k
+      induction k with
+      | zero => intro _; exact Nat.zero_le _
+      | succ k ih =>
+        intro hk
+        have hlt : (Z k).card < (Z (k + 1)).card :=
+          Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨hmono k, fun e => h k hk e.symm⟩)
+        have := ih (by omega)
+        omega
+    have huniv : Z (Fintype.card ι) = Finset.univ :=
+      Finset.eq_univ_of_card _ (le_antisymm (Finset.card_le_univ _) (hcard _ le_rfl))
+    rw [huniv]
+    exact Finset.subset_univ _
+
+/-- **After `card ι` steps the chance of being off the absorbing states is below one, from every
+state**, where every state reaches an absorbing state (transition matrix). The states from which
+the chance after `k` steps is below one grow with `k`, each set a function of the one before (a
+state is in the next set exactly where it steps with positive chance into the current one), so
+they stop growing by step `card ι` (`subset_card_of_mono`); by reachability every state enters.
+No limit is used. -/
+theorem mass_off_card_lt_one {P : ι → ι → ℝ} (hP : Stochastic P)
+    (hreach : ∀ i, ∃ a, Absorbing P a ∧ Reach P i a) (i : ι) :
+    avgPow P (Fintype.card ι) (offAbsorbing P) i < 1 := by
+  have hle1 : ∀ k j, avgPow P k (offAbsorbing P) j ≤ 1 := fun k j =>
+    SymmetryLadderJ.avgPow_le hP k (offAbsorbing_le_one P) j
+  have hF : ∀ k i j, 0 < P i j → avgPow P k (offAbsorbing P) j < 1 →
+      avgPow P (k + 1) (offAbsorbing P) i < 1 := by
+    intro k i j hp hu
+    rw [SymmetryLadderJ.avgPow_succ]
+    show ∑ j', P i j' * avgPow P k (offAbsorbing P) j' < 1
+    calc ∑ j', P i j' * avgPow P k (offAbsorbing P) j' < ∑ j', P i j' :=
+          Finset.sum_lt_sum (fun j' _ => mul_le_of_le_one_right (hP.nonneg i j') (hle1 k j'))
+            ⟨j, Finset.mem_univ j, mul_lt_of_lt_one_right hp hu⟩
+      _ = 1 := hP.rows i
+  have hF' : ∀ k i, avgPow P (k + 1) (offAbsorbing P) i < 1 →
+      ∃ j, 0 < P i j ∧ avgPow P k (offAbsorbing P) j < 1 := by
+    intro k i h
+    by_contra hne
+    simp only [not_exists, not_and, not_lt] at hne
+    have e : avgPow P (k + 1) (offAbsorbing P) i = 1 := by
+      rw [SymmetryLadderJ.avgPow_succ]
+      show ∑ j, P i j * avgPow P k (offAbsorbing P) j = 1
+      rw [← hP.rows i]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rcases (hP.nonneg i j).lt_or_eq with hp | hp
+      · rw [le_antisymm (hle1 k j) (hne j hp), mul_one]
+      · rw [← hp, zero_mul]
+    linarith
+  set Z : ℕ → Finset ι := fun k => Finset.univ.filter fun i => avgPow P k (offAbsorbing P) i < 1
+    with hZ
+  have hmemZ : ∀ k i, i ∈ Z k ↔ avgPow P k (offAbsorbing P) i < 1 := fun k i => by
+    simp [hZ]
+  have hmono : ∀ k, Z k ⊆ Z (k + 1) := fun k i hi => by
+    rw [hmemZ] at hi ⊢
+    exact lt_of_le_of_lt (SymmetryLadderJ.avgPow_antitone hP (avg_offAbsorbing_le hP) i
+      (Nat.le_succ k)) hi
+  have hchar : ∀ k i, i ∈ Z (k + 1) ↔ ∃ j, 0 < P i j ∧ j ∈ Z k := fun k i => by
+    rw [hmemZ]
+    constructor
+    · intro h
+      obtain ⟨j, hp, hu⟩ := hF' k i h
+      exact ⟨j, hp, (hmemZ k j).mpr hu⟩
+    · rintro ⟨j, hp, hj⟩
+      exact hF k i j hp ((hmemZ k j).mp hj)
+  have hstep : ∀ k, Z (k + 1) = Z k → Z (k + 1 + 1) = Z (k + 1) := fun k hk => by
+    ext i
+    rw [hchar (k + 1), hchar k, hk]
+  have hreachZ : ∀ i a, Reach P i a → Absorbing P a → ∃ L, i ∈ Z L := by
+    intro i a hr
+    induction hr with
+    | refl i =>
+      intro ha
+      refine ⟨0, (hmemZ 0 i).mpr ?_⟩
+      show offAbsorbing P i < 1
+      simp [offAbsorbing, ha]
+    | step hp _ ih =>
+      intro ha
+      obtain ⟨L, hL⟩ := ih ha
+      exact ⟨L + 1, (hchar L _).mpr ⟨_, hp, hL⟩⟩
+  obtain ⟨a, ha, hr⟩ := hreach i
+  obtain ⟨L, hL⟩ := hreachZ i a hr ha
+  exact (hmemZ _ i).mp (subset_card_of_mono hmono hstep L hL)
+
+/-- **(a) at the register's rate, with `δ` explicit.** Where every state reaches an absorbing
+state (transition matrix, `ι` nonempty), the largest chance `c = maxᵢ (P^{card ι} off) i` of
+being off the absorbing states after `card ι` steps has `0 ≤ c < 1`, and after `n` steps the
+chance is at most `c ^ (n / card ι)` from every state. -/
+theorem mass_off_card_rate_explicit [Nonempty ι] {P : ι → ι → ℝ} (hP : Stochastic P)
+    (hreach : ∀ i, ∃ a, Absorbing P a ∧ Reach P i a) :
+    0 ≤ Finset.univ.sup' Finset.univ_nonempty
+        (fun i => avgPow P (Fintype.card ι) (offAbsorbing P) i) ∧
+    Finset.univ.sup' Finset.univ_nonempty
+        (fun i => avgPow P (Fintype.card ι) (offAbsorbing P) i) < 1 ∧
+    ∀ n i, avgPow P n (offAbsorbing P) i ≤
+      (Finset.univ.sup' Finset.univ_nonempty
+        (fun i => avgPow P (Fintype.card ι) (offAbsorbing P) i)) ^ (n / Fintype.card ι) := by
+  have hle : ∀ j, avgPow P (Fintype.card ι) (offAbsorbing P) j ≤
+      Finset.univ.sup' Finset.univ_nonempty
+        (fun i => avgPow P (Fintype.card ι) (offAbsorbing P) i) := fun j =>
+    Finset.le_sup' (fun i => avgPow P (Fintype.card ι) (offAbsorbing P) i) (Finset.mem_univ j)
+  have h0 : 0 ≤ Finset.univ.sup' Finset.univ_nonempty
+      (fun i => avgPow P (Fintype.card ι) (offAbsorbing P) i) :=
+    (SymmetryLadderG.avgPow_nonneg hP _ (offAbsorbing_nonneg P) (Classical.arbitrary ι)).trans
+      (hle _)
+  exact ⟨h0, (Finset.sup'_lt_iff Finset.univ_nonempty).mpr fun i _ =>
+    mass_off_card_lt_one hP hreach i, fun n i => mass_off_le_pow_div hP h0 hle n i⟩
+
+/-- **(a) at the register's rate: `(1 - δ) ^ (n / card ι)`** (row G32's form). Where every
+state reaches an absorbing state (transition matrix), there is `0 < δ ≤ 1` with: the chance of
+being off the absorbing states after `n` steps, from any state, is at most
+`(1 - δ) ^ (n / card ι)` (`n / card ι` the natural-number quotient; `δ ≤ 1` added to the
+register's form). For nonempty `ι`, `δ = 1 - maxᵢ (P^{card ι} off) i`
+(`mass_off_card_rate_explicit`). -/
+theorem mass_off_card_rate {P : ι → ι → ℝ} (hP : Stochastic P)
+    (hreach : ∀ i, ∃ a, Absorbing P a ∧ Reach P i a) :
+    ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧
+      ∀ n i, avgPow P n (offAbsorbing P) i ≤ (1 - δ) ^ (n / Fintype.card ι) := by
+  rcases isEmpty_or_nonempty ι with hι | hι
+  · exact ⟨1, one_pos, le_rfl, fun n i => (IsEmpty.false i).elim⟩
+  obtain ⟨h0, hlt, h⟩ := mass_off_card_rate_explicit hP hreach
+  refine ⟨1 - Finset.univ.sup' Finset.univ_nonempty
+    (fun i => avgPow P (Fintype.card ι) (offAbsorbing P) i), by linarith, by linarith,
+    fun n i => ?_⟩
+  rw [sub_sub_cancel]
+  exact h n i
+
+/-- **(a) at a geometric rate**, from the register's rate. Where every state reaches an absorbing
+state (transition matrix; the premise of `mass_off_tendsto_zero`), there are `C ≥ 0` and
+`0 ≤ r < 1` with: the chance of being off the absorbing states after `n` steps, from any state,
+is at most `C rⁿ`. With `δ` from `mass_off_card_rate` and `c = max (1 - δ) (1 / 2)`:
+`r = c ^ (1 / card ι)` (a real power) and `C = c⁻¹ ≤ 2` (`pow_div_le_root_pow`). -/
+theorem mass_off_geometric {P : ι → ι → ℝ} (hP : Stochastic P)
+    (hreach : ∀ i, ∃ a, Absorbing P a ∧ Reach P i a) :
+    ∃ C r : ℝ, 0 ≤ C ∧ 0 ≤ r ∧ r < 1 ∧ ∀ n i, avgPow P n (offAbsorbing P) i ≤ C * r ^ n := by
+  rcases isEmpty_or_nonempty ι with hι | hι
+  · exact ⟨0, 0, le_rfl, le_rfl, one_pos, fun n i => (IsEmpty.false i).elim⟩
+  obtain ⟨δ, hδ0, hδ1, h⟩ := mass_off_card_rate hP hreach
+  have hN : 1 ≤ Fintype.card ι := Fintype.card_pos
+  obtain ⟨c, hc⟩ : ∃ c : ℝ, c = max (1 - δ) (1 / 2) := ⟨_, rfl⟩
+  have hc0 : 0 < c := by
+    rw [hc]
+    exact lt_of_lt_of_le (by norm_num) (le_max_right _ _)
+  have hc1 : c < 1 := by
+    rw [hc]
+    exact max_lt (by linarith) (by norm_num)
+  have hδc : 1 - δ ≤ c := by
+    rw [hc]
+    exact le_max_left _ _
+  refine ⟨c⁻¹, c ^ ((Fintype.card ι : ℝ)⁻¹), (inv_pos.mpr hc0).le, Real.rpow_nonneg hc0.le _,
+    Real.rpow_lt_one hc0.le hc1 (inv_pos.mpr (Nat.cast_pos.mpr hN)), fun n i => ?_⟩
+  calc avgPow P n (offAbsorbing P) i ≤ (1 - δ) ^ (n / Fintype.card ι) := h n i
+    _ ≤ c ^ (n / Fintype.card ι) := pow_le_pow_left₀ (by linarith) hδc _
+    _ ≤ c⁻¹ * (c ^ ((Fintype.card ι : ℝ)⁻¹)) ^ n := pow_div_le_root_pow hc0 hc1.le hN n
+
+end Chains
+
+/-! ## 5. Chains, sharp up to the boundary: the complex eigenvalues -/
+
+section ChainsSharp
+
+open SymmetryLadderD (avg Stochastic)
+open SymmetryLadderG (avgPow)
+
+variable {ι : Type*} [Fintype ι]
+
+/-- The averaging by a real `P` on complex readings `ι → ℂ` (its eigenvalues may be non-real). -/
+noncomputable def avgLinC (P : ι → ι → ℝ) : Module.End ℂ (ι → ℂ) where
+  toFun g i := ∑ j, (P i j : ℂ) * g j
+  map_add' g h := funext fun i => by
+    simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib]
+  map_smul' c g := funext fun i => by
+    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j _ => by ring
+
+/-- On real readings the complex averaging is `Pⁿ`. -/
+theorem avgLinC_pow_ofReal (P : ι → ι → ℝ) (n : ℕ) (g : ι → ℝ) :
+    (avgLinC P ^ n) (fun j => (g j : ℂ)) = fun i => (avgPow P n g i : ℂ) := by
+  induction n with
+  | zero => rw [pow_zero]; rfl
+  | succ n ih =>
+    rw [pow_succ', Module.End.mul_apply, ih, SymmetryLadderJ.avgPow_succ]
+    funext i
+    show ∑ j, (P i j : ℂ) * (avgPow P n g j : ℂ) = ((∑ j, P i j * avgPow P n g j : ℝ) : ℂ)
+    push_cast
+    rfl
+
+/-- The real and imaginary parts of the complex averaging are `Pⁿ` of the real and imaginary
+parts. -/
+theorem avgLinC_pow_re_im (P : ι → ι → ℝ) (n : ℕ) (v : ι → ℂ) (i : ι) :
+    ((avgLinC P ^ n) v i).re = avgPow P n (fun j => (v j).re) i ∧
+    ((avgLinC P ^ n) v i).im = avgPow P n (fun j => (v j).im) i := by
+  have hv : v = (fun j => ((v j).re : ℂ)) + Complex.I • (fun j => ((v j).im : ℂ)) := by
+    funext j
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    rw [mul_comm]
+    exact (Complex.re_add_im (v j)).symm
+  have e : (avgLinC P ^ n) v i = (avgPow P n (fun j => (v j).re) i : ℂ) +
+      Complex.I * (avgPow P n (fun j => (v j).im) i : ℂ) := by
+    conv_lhs => rw [hv]
+    rw [map_add, map_smul, avgLinC_pow_ofReal, avgLinC_pow_ofReal]
+    rfl
+  rw [e]
+  simp
+
+/-- A bound for the complex averaging on its decaying part gives the same bound for real decaying
+readings: if `0 ≤ C`, `0 ≤ s` and `‖(avgLinC P)ᵏ x‖ ≤ C sᵏ ‖x‖` for every `x ∈ decayingOf
+(avgLinC P)` and every `k`, then `|(Pⁿ g) i| ≤ C sⁿ ‖g‖` for every real `g` with `Pⁿ g → 0`. -/
+theorem chain_bound_of_complex_bound (P : ι → ι → ℝ) {C s : ℝ} (hC : 0 ≤ C) (hs : 0 ≤ s)
+    (h : ∀ x ∈ decayingOf (avgLinC P), ∀ k, ‖(avgLinC P ^ k) x‖ ≤ C * s ^ k * ‖x‖)
+    (g : ι → ℝ) (hg : ∀ i, Tendsto (fun n => avgPow P n g i) atTop (𝓝 0)) (n : ℕ) (i : ι) :
+    |avgPow P n g i| ≤ C * s ^ n * ‖g‖ := by
+  have hmem : (fun j => (g j : ℂ)) ∈ decayingOf (avgLinC P) := by
+    rw [mem_decayingOf]
+    refine tendsto_pi_nhds.mpr fun i => ?_
+    simp only [avgLinC_pow_ofReal, Pi.zero_apply]
+    have := (Complex.continuous_ofReal.tendsto 0).comp (hg i)
+    simpa using this
+  have h1 := h _ hmem n
+  rw [avgLinC_pow_ofReal] at h1
+  have hgn : ‖fun j => (g j : ℂ)‖ ≤ ‖g‖ :=
+    (pi_norm_le_iff_of_nonneg (norm_nonneg g)).mpr fun j => by
+      rw [Complex.norm_real]
+      exact norm_le_pi_norm g j
+  calc |avgPow P n g i| = ‖(avgPow P n g i : ℂ)‖ := by rw [Complex.norm_real, Real.norm_eq_abs]
+    _ ≤ ‖fun i => (avgPow P n g i : ℂ)‖ := norm_le_pi_norm (fun i => (avgPow P n g i : ℂ)) i
+    _ ≤ C * s ^ n * ‖fun j => (g j : ℂ)‖ := h1
+    _ ≤ C * s ^ n * ‖g‖ := mul_le_mul_of_nonneg_left hgn (mul_nonneg hC (pow_nonneg hs n))
+
+/-- **Every rate above the complex eigenvalues inside the circle holds, for every finite chain.**
+If `0 < s` and every eigenvalue `μ` of the complex averaging with `‖μ‖ < 1` has `‖μ‖ < s`, there
+is `C ≥ 0` with `|(Pⁿ g) i| ≤ C sⁿ ‖g‖` for every reading `g` with `(Pⁿ g) i → 0` at every state,
+every `n` and every `i`. No premise on `P`. -/
+theorem chain_rate_of_eigen_lt (P : ι → ι → ℝ) {s : ℝ} (hs : 0 < s)
+    (heig : ∀ μ : ℂ, (avgLinC P).HasEigenvalue μ → ‖μ‖ < 1 → ‖μ‖ < s) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ g : ι → ℝ, (∀ i, Tendsto (fun n => avgPow P n g i) atTop (𝓝 0)) →
+      ∀ n i, |avgPow P n g i| ≤ C * s ^ n * ‖g‖ := by
+  obtain ⟨C, hC, h⟩ := exists_bound_of_eigen_lt_of_invariant (avgLinC P)
+    (W := decayingOf (avgLinC P)) (fun _ hx => apply_mem_decayingOf _ hx) hs
+    fun μ x hx hx0 hTx => heig μ (Module.End.hasEigenvalue_of_hasEigenvector
+      (Module.End.hasEigenvector_iff.mpr ⟨Module.End.mem_eigenspace_iff.mpr hTx, hx0⟩))
+      (norm_lt_one_of_mem_decayingOf_of_eigen _ hx hx0 hTx)
+  exact ⟨C, hC, chain_bound_of_complex_bound P hC hs.le h⟩
+
+/-- **At the boundary, for every finite chain.** If `0 < s`, every eigenvalue `μ` of the complex
+averaging with `‖μ‖ < 1` has `‖μ‖ ≤ s`, and for every `μ` with `‖μ‖ = s` every decaying complex
+reading in the generalized eigenspace of `μ` is an eigenvector for `μ` (or `0`), there is `C ≥ 0`
+with `|(Pⁿ g) i| ≤ C sⁿ ‖g‖` for every reading `g` with `Pⁿ g → 0`. The premise `hsemi` cannot be
+dropped: `chain_rate_of_eigen_le_needs_jordan` (at `s = 1 / 2`, `halfJ_boundary_wall`). -/
+theorem chain_rate_of_eigen_le (P : ι → ι → ℝ) {s : ℝ} (hs : 0 < s)
+    (heig : ∀ μ : ℂ, (avgLinC P).HasEigenvalue μ → ‖μ‖ < 1 → ‖μ‖ ≤ s)
+    (hsemi : ∀ μ : ℂ, ‖μ‖ = s → ∀ v ∈ decayingOf (avgLinC P),
+      v ∈ (avgLinC P).maxGenEigenspace μ → avgLinC P v = μ • v) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ g : ι → ℝ, (∀ i, Tendsto (fun n => avgPow P n g i) atTop (𝓝 0)) →
+      ∀ n i, |avgPow P n g i| ≤ C * s ^ n * ‖g‖ := by
+  obtain ⟨C, hC, h⟩ := exists_bound_of_eigen_le_of_invariant (avgLinC P)
+    (W := decayingOf (avgLinC P)) (fun _ hx => apply_mem_decayingOf _ hx) hs
+    (fun μ x hx hx0 hTx => heig μ (Module.End.hasEigenvalue_of_hasEigenvector
+      (Module.End.hasEigenvector_iff.mpr ⟨Module.End.mem_eigenspace_iff.mpr hTx, hx0⟩))
+      (norm_lt_one_of_mem_decayingOf_of_eigen _ hx hx0 hTx)) hsemi
+  exact ⟨C, hC, chain_bound_of_complex_bound P hC hs.le h⟩
+
+/-- **No rate below a complex eigenvalue inside the circle, for every finite chain.** If
+`0 ≤ s` and `|(Pⁿ g) i| ≤ C sⁿ ‖g‖` for every reading `g` with `(Pⁿ g) i → 0` at every state,
+every `n` and every `i`, then `‖μ‖ ≤ s` for every eigenvalue `μ` of the complex averaging with
+`‖μ‖ < 1`; that is, no `s ≥ 0` below `‖μ‖` for any such eigenvalue is a rate. The real and
+imaginary parts of its eigenvector are decaying readings, and the eigenvector's iterate has
+modulus `‖μ‖ⁿ` times its own at every state (`le_of_pow_le_mul_pow` at `a = ‖μ‖`). -/
+theorem chain_rate_ge_of_eigen (P : ι → ι → ℝ) {C s : ℝ} (hs : 0 ≤ s)
+    (h : ∀ g : ι → ℝ, (∀ i, Tendsto (fun n => avgPow P n g i) atTop (𝓝 0)) →
+      ∀ n i, |avgPow P n g i| ≤ C * s ^ n * ‖g‖)
+    {μ : ℂ} (hev : (avgLinC P).HasEigenvalue μ) (hμ : ‖μ‖ < 1) : ‖μ‖ ≤ s := by
+  obtain ⟨v, hv⟩ := Module.End.HasEigenvalue.exists_hasEigenvector hev
+  have hv0 : v ≠ 0 := (Module.End.hasEigenvector_iff.mp hv).2
+  obtain ⟨i0, hi0⟩ : ∃ i0, v i0 ≠ 0 := by
+    by_contra hcon
+    simp only [not_exists, not_not] at hcon
+    exact hv0 (funext hcon)
+  have hpow : ∀ n, (avgLinC P ^ n) v = μ ^ n • v := hv.pow_apply
+  have hbound : ∀ n i, ‖(avgLinC P ^ n) v i‖ = ‖μ‖ ^ n * ‖v i‖ := fun n i => by
+    rw [hpow, Pi.smul_apply, norm_smul, norm_pow]
+  have hlim : ∀ i, Tendsto (fun n => ‖μ‖ ^ n * ‖v i‖) atTop (𝓝 0) := fun i => by
+    have := (tendsto_pow_atTop_nhds_zero_of_lt_one (norm_nonneg μ) hμ).mul_const ‖v i‖
+    rwa [zero_mul] at this
+  have hdecRe : ∀ i, Tendsto (fun n => avgPow P n (fun j => (v j).re) i) atTop (𝓝 0) :=
+    fun i => squeeze_zero_norm (fun n => by
+      rw [← (avgLinC_pow_re_im P n v i).1, Real.norm_eq_abs, ← hbound]
+      exact Complex.abs_re_le_norm _) (hlim i)
+  have hdecIm : ∀ i, Tendsto (fun n => avgPow P n (fun j => (v j).im) i) atTop (𝓝 0) :=
+    fun i => squeeze_zero_norm (fun n => by
+      rw [← (avgLinC_pow_re_im P n v i).2, Real.norm_eq_abs, ← hbound]
+      exact Complex.abs_im_le_norm _) (hlim i)
+  have hpos : 0 < ‖v i0‖ := norm_pos_iff.mpr hi0
+  refine le_of_pow_le_mul_pow
+    (C := C * (‖fun j => (v j).re‖ + ‖fun j => (v j).im‖) / ‖v i0‖) hs fun n => ?_
+  have key : ‖μ‖ ^ n * ‖v i0‖ ≤
+      C * s ^ n * (‖fun j => (v j).re‖ + ‖fun j => (v j).im‖) := by
+    rw [← hbound]
+    calc ‖(avgLinC P ^ n) v i0‖
+        ≤ |((avgLinC P ^ n) v i0).re| + |((avgLinC P ^ n) v i0).im| :=
+          Complex.norm_le_abs_re_add_abs_im _
+      _ = |avgPow P n (fun j => (v j).re) i0| + |avgPow P n (fun j => (v j).im) i0| := by
+          rw [(avgLinC_pow_re_im P n v i0).1, (avgLinC_pow_re_im P n v i0).2]
+      _ ≤ C * s ^ n * ‖fun j => (v j).re‖ + C * s ^ n * ‖fun j => (v j).im‖ :=
+          add_le_add (h _ hdecRe n i0) (h _ hdecIm n i0)
+      _ = C * s ^ n * (‖fun j => (v j).re‖ + ‖fun j => (v j).im‖) := by ring
+  rw [div_mul_eq_mul_div, le_div_iff₀ hpos]
+  linarith [key]
+
+
+/-! ### The boundary at modulus `0`: a Jordan block for `0` -/
+
+/-- The chain `0 → 1 → 2 → 2`. -/
+noncomputable def shift3 : Fin 3 → Fin 3 → ℝ := ![![0, 1, 0], ![0, 0, 1], ![0, 0, 1]]
+
+/-- **The boundary fails at modulus `0`**, outside the premise `0 < s` of
+`chain_rate_of_eigen_le` (the wall at `s > 0` is `halfJ_boundary_wall`). For the chain
+`0 → 1 → 2 → 2`: `0` is an eigenvalue of the complex averaging, and every eigenvalue inside the
+unit circle is `0`, so the largest modulus inside is `0`; yet `0` is not a rate: no `C` gives
+`|(Pⁿ g) i| ≤ C 0ⁿ ‖g‖` for every decaying reading (the reading `(0, 1, 0)` decays, and after
+one step it is `(1, 0, 0)`). Its decaying readings carry a Jordan block for `0`. Every `s > 0`
+is a rate (`chain_rate_of_eigen_lt`). -/
+theorem shift3_boundary_wall :
+    (avgLinC shift3).HasEigenvalue 0 ∧
+    (∀ μ : ℂ, (avgLinC shift3).HasEigenvalue μ → ‖μ‖ < 1 → μ = 0) ∧
+    ¬ ∃ C : ℝ, ∀ g : Fin 3 → ℝ, (∀ i, Tendsto (fun n => avgPow shift3 n g i) atTop (𝓝 0)) →
+      ∀ n i, |avgPow shift3 n g i| ≤ C * 0 ^ n * ‖g‖ := by
+  have hA : ∀ v, avgLinC shift3 v = ![v 1, v 2, v 2] := fun v => by
+    funext i
+    fin_cases i <;> simp [avgLinC, shift3, Fin.sum_univ_three]
+  have h2 : ∀ v, (avgLinC shift3 ^ 2) v = ![v 2, v 2, v 2] := fun v => by
+    rw [pow_two, Module.End.mul_apply, hA, hA]
+    simp
+  have h3 : ∀ v, (avgLinC shift3 ^ 3) v = ![v 2, v 2, v 2] := fun v => by
+    rw [pow_succ, Module.End.mul_apply, hA, h2]
+    simp
+  refine ⟨?_, ?_, ?_⟩
+  · have hv0 : (![1, 0, 0] : Fin 3 → ℂ) ≠ 0 := by
+      intro h
+      have := congrFun h 0
+      simp at this
+    refine Module.End.hasEigenvalue_of_hasEigenvector (Module.End.hasEigenvector_iff.mpr
+      ⟨Module.End.mem_eigenspace_iff.mpr ?_, hv0⟩)
+    rw [hA, zero_smul]
+    funext i
+    fin_cases i <;> simp
+  · intro μ hμ hlt
+    obtain ⟨v, hv⟩ := Module.End.HasEigenvalue.exists_hasEigenvector hμ
+    have hv0 : v ≠ 0 := (Module.End.hasEigenvector_iff.mp hv).2
+    have e : μ ^ 3 • v = μ ^ 2 • v := by rw [← hv.pow_apply, ← hv.pow_apply, h3, h2]
+    have e3 : μ ^ 3 - μ ^ 2 = 0 := by
+      have e2 : (μ ^ 3 - μ ^ 2) • v = 0 := by rw [sub_smul, e, sub_self]
+      exact (smul_eq_zero.mp e2).resolve_right hv0
+    have e4 : μ ^ 2 * (μ - 1) = 0 := by
+      rw [← e3]
+      ring
+    rcases mul_eq_zero.mp e4 with h | h
+    · exact (pow_eq_zero_iff two_ne_zero).mp h
+    · have h1 : μ = 1 := sub_eq_zero.mp h
+      rw [h1, norm_one] at hlt
+      exact absurd hlt (lt_irrefl 1)
+  · rintro ⟨C, hC⟩
+    have havg : ∀ h : Fin 3 → ℝ, avg shift3 h = ![h 1, h 2, h 2] := fun h => by
+      funext i
+      fin_cases i <;> simp [SymmetryLadderD.avg, shift3, Fin.sum_univ_three]
+    have h1 : avgPow shift3 1 ![0, 1, 0] = ![1, 0, 0] := by
+      show avg shift3 ![0, 1, 0] = _
+      rw [havg]
+      simp
+    have hz : ∀ n, avgPow shift3 (n + 2) ![0, 1, 0] = 0 := fun n => by
+      have e : avgPow shift3 (n + 2) ![0, 1, 0] =
+          avgPow shift3 n (avgPow shift3 2 ![0, 1, 0]) := Function.iterate_add_apply _ _ _ _
+      have e2 : avgPow shift3 2 (![0, 1, 0] : Fin 3 → ℝ) = 0 := by
+        show avg shift3 (avg shift3 ![0, 1, 0]) = 0
+        rw [havg, havg]
+        funext i
+        fin_cases i <;> simp
+      rw [e, e2, avgPow_eq, map_zero]
+    have hdec : ∀ i, Tendsto (fun n => avgPow shift3 n ![0, 1, 0] i) atTop (𝓝 0) := fun i =>
+      tendsto_atTop_of_eventually_const (i₀ := 2) fun n hn => by
+        obtain ⟨k, rfl⟩ : ∃ k, n = k + 2 := ⟨n - 2, by omega⟩
+        rw [hz]
+        rfl
+    have := hC ![0, 1, 0] hdec 1 0
+    rw [h1] at this
+    simp at this
+    linarith
+
+/-! ### The boundary fails at `s = 1 / 2 > 0`: a Jordan block at modulus `1 / 2` -/
+
+/-- The chain that stays or steps right with chance `1 / 2` each, on `0 → 1 → 2`, with `2`
+absorbing: `P = [[1/2, 1/2, 0], [0, 1/2, 1/2], [0, 0, 1]]`. -/
+noncomputable def halfJ : Fin 3 → Fin 3 → ℝ :=
+  ![![1 / 2, 1 / 2, 0], ![0, 1 / 2, 1 / 2], ![0, 0, 1]]
+
+/-- **Wall at `s = 1 / 2 > 0` for the Jordan-block premise of `chain_rate_of_eigen_le`.** The
+matrix `halfJ` is a transition matrix; `1 / 2` is an eigenvalue of its complex averaging, and
+every eigenvalue inside the unit circle is `1 / 2`, so `ρ* = 1 / 2`. Yet `1 / 2` is not a rate:
+no `C` gives `|(Pⁿ g) i| ≤ C (1 / 2)ⁿ ‖g‖` for every decaying reading. The reading
+`g = (0, 1, 0)` has `Pⁿ g = (n (1 / 2)ⁿ, (1 / 2)ⁿ, 0)`, which tends to `0`, while its first
+entry divided by `(1 / 2)ⁿ` is `n`. Its decaying readings carry a Jordan block for `1 / 2`. -/
+theorem halfJ_boundary_wall :
+    Stochastic halfJ ∧
+    (avgLinC halfJ).HasEigenvalue (1 / 2) ∧
+    (∀ μ : ℂ, (avgLinC halfJ).HasEigenvalue μ → ‖μ‖ < 1 → μ = 1 / 2) ∧
+    ¬ ∃ C : ℝ, ∀ g : Fin 3 → ℝ, (∀ i, Tendsto (fun n => avgPow halfJ n g i) atTop (𝓝 0)) →
+      ∀ n i, |avgPow halfJ n g i| ≤ C * (1 / 2) ^ n * ‖g‖ := by
+  have hA : ∀ v, avgLinC halfJ v = ![(v 0 + v 1) / 2, (v 1 + v 2) / 2, v 2] := fun v => by
+    funext i
+    fin_cases i <;> simp [avgLinC, halfJ, Fin.sum_univ_three] <;> ring
+  have havg : ∀ h : Fin 3 → ℝ, avg halfJ h = ![(h 0 + h 1) / 2, (h 1 + h 2) / 2, h 2] :=
+    fun h => by
+      funext i
+      fin_cases i <;> simp [SymmetryLadderD.avg, halfJ, Fin.sum_univ_three] <;> ring
+  refine ⟨⟨fun i j => ?_, fun i => ?_⟩, ?_, ?_, ?_⟩
+  · fin_cases i <;> fin_cases j <;> simp [halfJ]
+  · fin_cases i <;> simp [halfJ, Fin.sum_univ_three] <;> norm_num
+  · have hv0 : (![1, 0, 0] : Fin 3 → ℂ) ≠ 0 := by
+      intro h
+      have := congrFun h 0
+      simp at this
+    refine Module.End.hasEigenvalue_of_hasEigenvector (Module.End.hasEigenvector_iff.mpr
+      ⟨Module.End.mem_eigenspace_iff.mpr ?_, hv0⟩)
+    rw [hA]
+    funext i
+    fin_cases i <;> simp
+  · intro μ hμ hlt
+    obtain ⟨v, hv⟩ := Module.End.HasEigenvalue.exists_hasEigenvector hμ
+    have hv0 : v ≠ 0 := (Module.End.hasEigenvector_iff.mp hv).2
+    have hAv : avgLinC halfJ v = μ • v := hv.apply_eq_smul
+    rw [hA] at hAv
+    have e0 : (v 0 + v 1) / 2 = μ * v 0 := by simpa using congrFun hAv 0
+    have e1 : (v 1 + v 2) / 2 = μ * v 1 := by simpa using congrFun hAv 1
+    have e2 : v 2 = μ * v 2 := by simpa using congrFun hAv 2
+    have hμ1 : μ ≠ 1 := fun h => by
+      rw [h, norm_one] at hlt
+      exact lt_irrefl 1 hlt
+    have hv2 : v 2 = 0 := by
+      have h : (1 - μ) * v 2 = 0 := by linear_combination e2
+      exact (mul_eq_zero.mp h).resolve_left (sub_ne_zero.mpr (Ne.symm hμ1))
+    by_contra hne
+    have hne' : (1 / 2 : ℂ) - μ ≠ 0 := sub_ne_zero.mpr (Ne.symm hne)
+    have hv1 : v 1 = 0 := by
+      have h : (1 / 2 - μ) * v 1 = 0 := by linear_combination e1 - hv2 / 2
+      exact (mul_eq_zero.mp h).resolve_left hne'
+    have hv00 : v 0 = 0 := by
+      have h : (1 / 2 - μ) * v 0 = 0 := by linear_combination e0 - hv1 / 2
+      exact (mul_eq_zero.mp h).resolve_left hne'
+    exact hv0 (funext fun i => by fin_cases i <;> simp [hv00, hv1, hv2])
+  · rintro ⟨C, hC⟩
+    have hclosed : ∀ n : ℕ, avgPow halfJ n ![0, 1, 0] =
+        ![(n : ℝ) * (1 / 2) ^ n, (1 / 2) ^ n, 0] := by
+      intro n
+      induction n with
+      | zero =>
+        funext i
+        fin_cases i <;> simp [SymmetryLadderG.avgPow]
+      | succ n ih =>
+        rw [SymmetryLadderJ.avgPow_succ, ih, havg]
+        funext i
+        fin_cases i <;> simp <;> ring
+    have hdec : ∀ i, Tendsto (fun n => avgPow halfJ n ![0, 1, 0] i) atTop (𝓝 0) := by
+      intro i
+      simp only [hclosed]
+      fin_cases i
+      · simpa using tendsto_self_mul_const_pow_of_lt_one (by norm_num : (0 : ℝ) ≤ 1 / 2)
+          (by norm_num)
+      · simpa using tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 1 / 2)
+          (by norm_num)
+      · simp
+    have hg : ‖(![0, 1, 0] : Fin 3 → ℝ)‖ ≤ 1 :=
+      (pi_norm_le_iff_of_nonneg zero_le_one).mpr fun i => by fin_cases i <;> simp
+    obtain ⟨n, hn⟩ := exists_nat_gt (max C 0)
+    have hx : (0 : ℝ) < (1 / 2) ^ n := by positivity
+    have h := hC ![0, 1, 0] hdec n 0
+    have e : (![(n : ℝ) * (1 / 2) ^ n, (1 / 2) ^ n, 0] : Fin 3 → ℝ) 0 = n * (1 / 2) ^ n := rfl
+    rw [hclosed, e, abs_of_nonneg (by positivity : (0 : ℝ) ≤ (n : ℝ) * (1 / 2) ^ n)] at h
+    have h2 : C * (1 / 2) ^ n * ‖(![0, 1, 0] : Fin 3 → ℝ)‖ ≤ max C 0 * (1 / 2) ^ n :=
+      calc C * (1 / 2) ^ n * ‖(![0, 1, 0] : Fin 3 → ℝ)‖
+          ≤ max C 0 * (1 / 2) ^ n * ‖(![0, 1, 0] : Fin 3 → ℝ)‖ :=
+            mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left C 0) hx.le)
+              (norm_nonneg _)
+        _ ≤ max C 0 * (1 / 2) ^ n * 1 :=
+            mul_le_mul_of_nonneg_left hg (mul_nonneg (le_max_right C 0) hx.le)
+        _ = max C 0 * (1 / 2) ^ n := mul_one _
+    have h3 := le_of_mul_le_mul_right (h.trans h2) hx
+    linarith
+
+/-- **The Jordan-block premise of `chain_rate_of_eigen_le` cannot be dropped**, already on three
+states at `s = 1 / 2`: the statement of `chain_rate_of_eigen_le` without `hsemi` is false
+(`halfJ_boundary_wall`). -/
+theorem chain_rate_of_eigen_le_needs_jordan :
+    ¬ ∀ (P : Fin 3 → Fin 3 → ℝ) (s : ℝ), 0 < s →
+      (∀ μ : ℂ, (avgLinC P).HasEigenvalue μ → ‖μ‖ < 1 → ‖μ‖ ≤ s) →
+      ∃ C : ℝ, 0 ≤ C ∧ ∀ g : Fin 3 → ℝ, (∀ i, Tendsto (fun n => avgPow P n g i) atTop (𝓝 0)) →
+        ∀ n i, |avgPow P n g i| ≤ C * s ^ n * ‖g‖ := by
+  intro h
+  obtain ⟨_, _, heig, hwall⟩ := halfJ_boundary_wall
+  obtain ⟨C, _, hC⟩ := h halfJ (1 / 2) (by norm_num) fun μ hμ hlt =>
+    le_of_eq (by rw [heig μ hμ hlt, norm_div, norm_one, Complex.norm_two])
+  exact hwall ⟨C, hC⟩
+
+end ChainsSharp
+
+/-! ## 6. Channels -/
+
+section MatrixNorm
+
+open Matrix SymmetryLadderI.Peripheral
+
+attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
+
+variable {n : Type*} [Fintype n]
+
+/-- With the entrywise sup norm: `‖Z‖² ≤ energy Z`. -/
+theorem norm_sq_le_energy (Z : Matrix n n ℂ) : ‖Z‖ ^ 2 ≤ energy Z := by
+  have h : ‖Z‖ ≤ Real.sqrt (energy Z) := by
+    refine (Matrix.norm_le_iff (Real.sqrt_nonneg _)).mpr fun i j => ?_
+    refine (Real.le_sqrt (norm_nonneg _) (energy_nonneg Z)).mpr ?_
+    rw [energy_eq_sum]
+    exact (Finset.single_le_sum (f := fun i' => ‖Z i' j‖ ^ 2) (fun _ _ => sq_nonneg _)
+      (Finset.mem_univ i)).trans (Finset.single_le_sum (f := fun j' => ∑ i', ‖Z i' j'‖ ^ 2)
+        (fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _) (Finset.mem_univ j))
+  calc ‖Z‖ ^ 2 ≤ Real.sqrt (energy Z) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) h 2
+    _ = energy Z := Real.sq_sqrt (energy_nonneg Z)
+
+/-- With the entrywise sup norm: `energy Z ≤ (card n)² ‖Z‖²`. -/
+theorem energy_le_card_sq_mul_norm_sq (Z : Matrix n n ℂ) :
+    energy Z ≤ (Fintype.card n : ℝ) ^ 2 * ‖Z‖ ^ 2 := by
+  rw [energy_eq_sum]
+  calc ∑ j, ∑ i, ‖Z i j‖ ^ 2 ≤ ∑ _j : n, ∑ _i : n, ‖Z‖ ^ 2 :=
+        Finset.sum_le_sum fun j _ => Finset.sum_le_sum fun i _ =>
+          pow_le_pow_left₀ (norm_nonneg _) (Matrix.norm_entry_le_entrywise_sup_norm Z) 2
+    _ = (Fintype.card n : ℝ) ^ 2 * ‖Z‖ ^ 2 := by
+        simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+        ring
+
+
+/-- With the entrywise sup norm: a bound `‖B‖ ≤ C ρᵏ ‖A‖` gives
+`energy B ≤ (card n)² C² (ρ²)ᵏ energy A`. -/
+theorem energy_le_of_norm_le {A B : Matrix n n ℂ} {C ρ : ℝ} {k : ℕ}
+    (h : ‖B‖ ≤ C * ρ ^ k * ‖A‖) :
+    energy B ≤ (Fintype.card n : ℝ) ^ 2 * C ^ 2 * (ρ ^ 2) ^ k * energy A := by
+  calc energy B ≤ (Fintype.card n : ℝ) ^ 2 * ‖B‖ ^ 2 := energy_le_card_sq_mul_norm_sq B
+    _ ≤ (Fintype.card n : ℝ) ^ 2 * (C * ρ ^ k * ‖A‖) ^ 2 := by gcongr
+    _ = (Fintype.card n : ℝ) ^ 2 * C ^ 2 * (ρ ^ 2) ^ k * ‖A‖ ^ 2 := by ring
+    _ ≤ (Fintype.card n : ℝ) ^ 2 * C ^ 2 * (ρ ^ 2) ^ k * energy A := by
+        gcongr
+        exact norm_sq_le_energy A
+
+end MatrixNorm
+
+section Channels
+
+open Matrix QuantumOperatorLayer SymmetryLadderI.Peripheral
+
+attribute [local instance] SymmetryLadderI.instFDMatrix
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- The decaying part of a channel is the decaying part of its dual map as a linear map. -/
+theorem decaying_eq_decayingOf (Φ : KrausChannel ι n n) :
+    decaying Φ = decayingOf (adjointLin Φ) := by
+  ext A
+  rw [mem_decaying, mem_decayingOf]
+  simp only [iterate_adjoint_eq]
+
+attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
+
+
+/-- **Every channel's dual map decays geometrically on its decaying part**, with no premise:
+there are `C ≥ 0` and `0 ≤ r < 1` with `energy (Φ.adjoint^[k] A) ≤ C rᵏ energy A` for every
+`A ∈ decaying Φ` and every `k`. -/
+theorem channel_rate (Φ : KrausChannel ι n n) :
+    ∃ C r : ℝ, 0 ≤ C ∧ 0 ≤ r ∧ r < 1 ∧
+      ∀ A ∈ decaying Φ, ∀ k, energy (Φ.adjoint^[k] A) ≤ C * r ^ k * energy A := by
+  obtain ⟨C, r, hC, hr0, hr1, h⟩ := exists_geometric_on_decayingOf (adjointLin Φ)
+  refine ⟨(Fintype.card n : ℝ) ^ 2 * C ^ 2, r ^ 2, by positivity, by positivity,
+    pow_lt_one₀ hr0 hr1 two_ne_zero, fun A hA k => ?_⟩
+  rw [decaying_eq_decayingOf] at hA
+  have h1 := h A hA k
+  rw [← iterate_adjoint_eq] at h1
+  exact energy_le_of_norm_le h1
+
+/-- **Every energy rate above the eigenvalues inside the circle holds, for every channel.** If
+`0 < s` and every eigenvalue `μ` of the dual map with `‖μ‖ < 1` has `‖μ‖ ^ 2 < s`, there is
+`C ≥ 0` with `energy (Φ.adjoint^[k] A) ≤ C sᵏ energy A` for every `A ∈ decaying Φ` and every
+`k`. (An eigenvector in the decaying part has `‖μ‖ < 1`: `norm_lt_one_of_mem_decaying_of_eigen`.) -/
+theorem channel_rate_of_eigen_lt (Φ : KrausChannel ι n n) {s : ℝ} (hs : 0 < s)
+    (heig : ∀ μ : ℂ, (adjointLin Φ).HasEigenvalue μ → ‖μ‖ < 1 → ‖μ‖ ^ 2 < s) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ A ∈ decaying Φ, ∀ k, energy (Φ.adjoint^[k] A) ≤ C * s ^ k * energy A := by
+  have hρ : 0 < Real.sqrt s := Real.sqrt_pos.mpr hs
+  obtain ⟨C, hC, h⟩ := exists_bound_of_eigen_lt_of_invariant (adjointLin Φ) (W := decaying Φ)
+    (fun _ hx => adjoint_mem_decaying Φ hx) hρ fun μ x hx hx0 hTx => by
+      have h1 : ‖μ‖ < 1 := norm_lt_one_of_mem_decaying_of_eigen Φ hx0 hTx hx
+      have h2 := heig μ (Module.End.hasEigenvalue_of_hasEigenvector
+        (Module.End.hasEigenvector_iff.mpr ⟨Module.End.mem_eigenspace_iff.mpr hTx, hx0⟩)) h1
+      exact (Real.lt_sqrt (norm_nonneg μ)).mpr h2
+  refine ⟨(Fintype.card n : ℝ) ^ 2 * C ^ 2, by positivity, fun A hA k => ?_⟩
+  have h1 := h A hA k
+  rw [← iterate_adjoint_eq] at h1
+  have := energy_le_of_norm_le h1
+  rwa [Real.sq_sqrt hs.le] at this
+
+/-- **At the boundary, for every channel.** If `0 < s`, every eigenvalue `μ` of the dual map
+with `‖μ‖ < 1` has `‖μ‖ ^ 2 ≤ s`, and for every `μ` with `‖μ‖ ^ 2 = s` every decaying matrix in
+the generalized eigenspace of `μ` is an eigenvector for `μ` (or `0`), there is `C ≥ 0` with
+`energy (Φ.adjoint^[k] A) ≤ C sᵏ energy A` for every `A ∈ decaying Φ` and every `k`. -/
+theorem channel_rate_of_eigen_le (Φ : KrausChannel ι n n) {s : ℝ} (hs : 0 < s)
+    (heig : ∀ μ : ℂ, (adjointLin Φ).HasEigenvalue μ → ‖μ‖ < 1 → ‖μ‖ ^ 2 ≤ s)
+    (hsemi : ∀ μ : ℂ, ‖μ‖ ^ 2 = s → ∀ A ∈ decaying Φ,
+      A ∈ (adjointLin Φ).maxGenEigenspace μ → Φ.adjoint A = μ • A) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ A ∈ decaying Φ, ∀ k, energy (Φ.adjoint^[k] A) ≤ C * s ^ k * energy A := by
+  have hρ : 0 < Real.sqrt s := Real.sqrt_pos.mpr hs
+  obtain ⟨C, hC, h⟩ := exists_bound_of_eigen_le_of_invariant (adjointLin Φ) (W := decaying Φ)
+    (fun _ hx => adjoint_mem_decaying Φ hx) hρ
+    (fun μ x hx hx0 hTx => by
+      have h1 : ‖μ‖ < 1 := norm_lt_one_of_mem_decaying_of_eigen Φ hx0 hTx hx
+      have h2 := heig μ (Module.End.hasEigenvalue_of_hasEigenvector
+        (Module.End.hasEigenvector_iff.mpr ⟨Module.End.mem_eigenspace_iff.mpr hTx, hx0⟩)) h1
+      exact (Real.le_sqrt (norm_nonneg μ) hs.le).mpr h2)
+    (fun μ hμ x hx hgen => hsemi μ (by rw [hμ, Real.sq_sqrt hs.le]) x hx hgen)
+  refine ⟨(Fintype.card n : ℝ) ^ 2 * C ^ 2, by positivity, fun A hA k => ?_⟩
+  have h1 := h A hA k
+  rw [← iterate_adjoint_eq] at h1
+  have := energy_le_of_norm_le h1
+  rwa [Real.sq_sqrt hs.le] at this
+
+/-- **No energy rate below an eigenvalue inside the circle, for every channel.** If `0 ≤ s` and
+`energy (Φ.adjoint^[k] A) ≤ C sᵏ energy A` for every `A ∈ decaying Φ` and every `k`, then
+`‖μ‖ ^ 2 ≤ s` for every eigenvalue `μ` of the dual map with `‖μ‖ < 1`: its eigenvector decays
+(`eigen_mem_decaying_of_norm_lt_one`) with energy exactly `(‖μ‖ ^ 2)ᵏ` times its own
+(`le_of_pow_le_mul_pow` at `a = ‖μ‖ ^ 2`). -/
+theorem rate_ge_of_eigen (Φ : KrausChannel ι n n) {C s : ℝ} (hs : 0 ≤ s)
+    (h : ∀ A ∈ decaying Φ, ∀ k, energy (Φ.adjoint^[k] A) ≤ C * s ^ k * energy A)
+    {μ : ℂ} (hev : (adjointLin Φ).HasEigenvalue μ) (hμ : ‖μ‖ < 1) : ‖μ‖ ^ 2 ≤ s := by
+  obtain ⟨A, hA⟩ := hev.exists_hasEigenvector
+  have hA0 : A ≠ 0 := (Module.End.hasEigenvector_iff.mp hA).2
+  have hAe : Φ.adjoint A = μ • A := hA.apply_eq_smul
+  have hpos := energy_pos hA0
+  refine le_of_pow_le_mul_pow (C := C) hs fun k => ?_
+  have h1 := h A (eigen_mem_decaying_of_norm_lt_one Φ hμ hAe) k
+  have e : ‖μ ^ k‖ ^ 2 = (‖μ‖ ^ 2) ^ k := by rw [norm_pow, ← pow_mul, ← pow_mul, mul_comm]
+  rw [iterate_adjoint_of_eigen Φ hAe k, energy_smul, e] at h1
+  exact le_of_mul_le_mul_right h1 hpos
+
+end Channels
+
+end SymmetryLadderI.Rate

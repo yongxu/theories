@@ -15,3 +15,13 @@ What followed (AI-written summary). The session locked the packages and asked ev
 > Yes, add it
 
 Reading (AI-written). The disk tool's report now names, for each worktree, the ignored paths a run does not make again, and the tool's text and the gate page (§3.11) say to copy out what exists only there before a worktree is removed.
+
+At about 22:12 WIB Ren wrote:
+
+> check whether the eleven removed worktrees lost anything
+
+What the session found (AI-written summary). No sign that any did. Three of the eleven had been listed by their owners seconds before removal and held only files a run makes again. For the other eight it scanned the session transcripts since noon of 29 November and found no write under an ignored path of any of them; none had been removed with `--force` and every commit is on main. The machine keeps no snapshot or backup, so the finding is read from what sessions did, not from the folders. It asked whether to put the result into the gate page and this filing, which still said the outcome was unknown. At about 22:25 WIB Ren replied:
+
+> Yes, update them
+
+Reading (AI-written). The gate page (§3.11) now gives the result with what it rests on and what it cannot rule out.

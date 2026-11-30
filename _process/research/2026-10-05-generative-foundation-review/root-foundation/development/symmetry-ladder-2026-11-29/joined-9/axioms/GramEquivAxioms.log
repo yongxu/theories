@@ -1,0 +1,10 @@
+'SymmetryLadderI.OpenEnds.exists_linearIsometryEquiv_iff_inner_eq_of_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.OpenEnds.exists_linearIsometryEquiv_iff_inner_eq_of_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.OpenEnds.exists_linearIsometryEquiv_iff_inner_eq_of_finiteDimensional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.OpenEnds.linearIsometryEquiv_l2_wall' depends on axioms: [propext, Classical.choice, Quot.sound]

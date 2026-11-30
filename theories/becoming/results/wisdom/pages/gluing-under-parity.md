@@ -8,9 +8,9 @@
 
 每个语境要求奇偶、主张列举不重复且其相等可判定、语境被列出时，有不依语境的读法，恰当没有语境的选择矛盾；m 个语境矛盾时，不依语境之读法的混合平均至多满足其中 m − 1 个，而按语境各给一个在其可能性之内的赋值来读，满足全部 m 个。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 2 | 3 | 0 | 3 | 0 | 0 | 0 of 3 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 3 | 2 | 3 | 0 | 3 | 0 | 0 | 0 | 0 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

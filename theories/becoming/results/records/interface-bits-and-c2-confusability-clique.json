@@ -206,7 +206,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/interface-bits-verification.json",
       "role": "receipt",
-      "sha256": "c18752a7ee9e6688683c993ca3d93457e6e3fb1659ed0cb6b86703a1e382e606",
+      "sha256": "27f85207b4448b79909b46075325027ba181691a652252c856b7c0e738322f89",
       "declarations": []
     }
   ],

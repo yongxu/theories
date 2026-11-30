@@ -67,7 +67,11 @@ named here may have no wall.
 
 Method of the limits: a reading `g` with `P g ≤ g` (or `g ≤ P g`) has `Pⁿ g` monotone and bounded,
 so it converges (`tendsto_of_super`, `tendsto_of_sub`); its limit is conserved on average
-(`limit_conserved`). No contraction rate is proved, and no path measure is formalised.
+(`limit_conserved`). No contraction rate is proved here, and no path measure is formalised
+here. Row OE (30 November 2026) added both in study files: geometric rates for these limits
+(`GeometricRate`: `mass_off_geometric`, `mass_off_card_rate`, `gaps_sum_geometric`) and the
+path measure of the chain, on which, for `f` conserved on average, `f(Xₙ)` is a martingale and
+the summed gaps are the variance of its final value (`PathMeasure`).
 
 Literature (`review/LITERATURE.md`): that the harmonic functions of a finite chain are the
 assignments of a value to each closed class, with the entrance probabilities as basis, and that
@@ -495,7 +499,8 @@ conserved on average, with no other premise (no absorbing state, no condition on
 periodic chains included): `∑ t < n, (Pᵗ gap f) i → (sup_n (Pⁿ f²) i) - (f i)²` at every state.
 In the language of Doob's decomposition (as stated in the lecture notes cited at
 `review/LITERATURE.md` S10) the summed gaps are the expected bracket of the martingale `f(Xₙ)`;
-here no path measure is used. -/
+here no path measure is used (row OE's `PathMeasure.tsum_gaps` states it on the path
+measure). -/
 theorem gaps_sum_tendsto {P : ι → ι → ℝ} (hP : Stochastic P) {f : ι → ℝ}
     (hf : ∀ i, avg P f i = f i) (i : ι) :
     Tendsto (fun n => ∑ t ∈ range n, avgPow P t (gap P f) i) atTop
