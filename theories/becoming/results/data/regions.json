@@ -3823,6 +3823,11 @@
       "base": "grammar",
       "note": "R49 classes along continuation, split/merge laws; Grammar + Web"
     },
+    "Becoming.RelationalIdentity": {
+      "region": "root",
+      "base": "grammar",
+      "note": "IR: identity read off a structure of relations, continuations within a symmetry orbit (01 identity across steps): continuations_coset, fixed_iff_orbit, DirectedTriangle.wall; conservation a case (fixed_iff_as_case, continues_as_alike_as_case)"
+    },
     "Becoming.ContinuingRevision": {
       "region": "life",
       "base": "frame",

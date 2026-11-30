@@ -121,7 +121,7 @@ CORE = ["Becoming.Grammar", "Becoming.GrammarReadings", "Becoming.GrammarMap", "
         "Becoming.SurvivingDraws", "Becoming.UnseenOnAverage", "Becoming.FreeMass", "Becoming.SeekingOffSupport", "Becoming.VotedElimination",
         "Becoming.Substitution",
         "Becoming.Arising", "Becoming.Flow", "Becoming.LevelsRelated", "Becoming.Stock", "Becoming.Change", "Becoming.Population",
-        "Becoming.Identity", "Becoming.Persistence", "Becoming.ContinuedClasses", "Becoming.WorldRepresentation", "Becoming.ProcessRepresentation", "Becoming.Wholes", "Becoming.Dissipation", "Becoming.Locality",
+        "Becoming.Identity", "Becoming.Persistence", "Becoming.ContinuedClasses", "Becoming.RelationalIdentity", "Becoming.WorldRepresentation", "Becoming.ProcessRepresentation", "Becoming.Wholes", "Becoming.Dissipation", "Becoming.Locality",
         "Becoming.Seeking", "Becoming.Roles", "Becoming.LabelledRoles",
         "Becoming.Reserve", "Becoming.Evolution", "Becoming.Capture", "Becoming.SelectionTerm", "Becoming.Reproduction", "Becoming.SelectionLevels", "Becoming.GroupEnding", "Becoming.RootForms", "Becoming.Founding", "Becoming.Drift", "Becoming.Space",
         "Becoming.Premises", "Becoming.Sampling", "Becoming.Tower",
