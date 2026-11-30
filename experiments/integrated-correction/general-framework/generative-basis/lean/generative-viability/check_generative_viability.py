@@ -89,7 +89,6 @@ OPERATIONAL_SPACE_MODULES = [
     "OperationalSpace.PureMarginalFactorization",
     "OperationalSpace.Models.ClassicalL2",
     "OperationalSpace.Models.QuantumL3",
-    "OperationalSpace.FourQuadrants",
     "OperationalSpace",
 ]
 
@@ -135,7 +134,7 @@ SCOPE = (
     "(3) L3 DynamicSubalgebraBoundary & ReserveCoupledReadingBridges (<= standard axioms): operational POVM "
     "subalgebraHeadroom V_A^wc, operational_subalgebra_widening_lowers_burden on (|+>, |->), commutative "
     "reduction to L1 singleton-fiber headroom, l3FlowSpec commuting widening vs. non-commuting Pauli break "
-    "via maxDisturbDraw, and unified reserveCoupledReading_cross_layer_witnesses."
+    "via maxDisturbDraw."
 )
 
 
@@ -785,7 +784,7 @@ def main(argv: list[str] | None = None) -> None:
             L2_MODULE: "layer2-fep-bridge",
             L3_MODULE: "layer3-subalgebra-boundary",
             COGNITIVE_BRIDGE_MODULE: "layer2-3-cognitive-bridges",
-            NON_POSSESSIVE_SUPPORT_WITNESSES_MODULE: "layer2-3-non-possessive-support-witnesses",
+            NON_POSSESSIVE_SUPPORT_WITNESSES_MODULE: "layer2-non-possessive-support-real-identity",
             TARGET: "root-reexport",
         }
         env_audit_out = outputs["env_audit"]
