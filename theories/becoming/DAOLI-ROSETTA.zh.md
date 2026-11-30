@@ -51,7 +51,7 @@
     ```lean
     theorem unselected_beyond_coupling {l : Nat → C → Nat} (without : L.WithheldLevels part W l) {f : F} (balanced : ∀ t g c, L.WithinCoupling W obs f g → W.CoupledInto obs g c → L.BalancesOn W [c] t) (beyond : ∀ h, part h = true → ¬ L.WithinCoupling W obs f h) {g : F} (within : L.WithinCoupling W obs f g) {t : Nat} (through : W.SelectsThrough obs g t select) : select W.level ↔ select l
     ```
-  - `Becoming.Optimum.least_of_room` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean` L605-L606)
+  - `Becoming.Optimum.least_of_room` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean` L609-L610)
     ```lean
     theorem least_of_room (rising : Rising ds better) (room : Room ds rest eligible) {o : C → Nat} (optimum : Frontier eligible better o) : Least rest eligible o
     ```

@@ -65,6 +65,8 @@ Mutation-selection balance (Haldane 1927) and the error threshold (Eigen 1971): 
 - related, not a proved adapter: [additive-part-of-offspring-variance](additive-part-of-offspring-variance.md). The selection side of the same step, bounded through any carried amount.
 - related, not a proved adapter: [selection-term-over-generations](selection-term-over-generations.md). Price's equation with its transmission term.
 
+**Used by:** [two-kinds-breeding-into-each-other-forget-their-start](two-kinds-breeding-into-each-other-forget-their-start.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

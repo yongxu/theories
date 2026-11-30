@@ -82,7 +82,7 @@ Ren asked on 12 October 2026 whether what a frame loses is like “wave/particle
 - related, not a proved adapter: [unity-of-readings](unity-of-readings.md). Readings in context are always one world of indexed claims, with no gluing; here, when a context-free reading exists under parity constraints.
 - related, not a proved adapter: [separation-loses-the-relation](separation-loses-the-relation.md). A separated description gives back the whole exactly where it is rectangular; a context-free reading exists exactly where nothing contradicts: both locate exactly what a description loses.
 
-**Used by:** [how-many-reports-preserve-local-answers](how-many-reports-preserve-local-answers.md)
+**Used by:** [gluing-over-any-amounts](gluing-over-any-amounts.md) · [how-many-reports-preserve-local-answers](how-many-reports-preserve-local-answers.md) · [sperner-on-a-line](sperner-on-a-line.md)
 
 <a id="sources--来源"></a>
 ### Sources

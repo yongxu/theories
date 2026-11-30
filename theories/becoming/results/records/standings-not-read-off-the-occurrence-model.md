@@ -60,6 +60,8 @@ That a selection of relations reading amounts only through sign, comparison in o
 - **formal-reuse**: [the-world-represented-both-ways](the-world-represented-both-ways.md). The occurrence model (World.conservationStep, Web.partialIdentity, World.withinStep), F1's worlds (World.standingAt, Witnesses.unrequired, Flow.still) and Becoming.GrammarTransport's keeping theorems («对应之像», «同族之对应», «生之对应», «亡之对应»).
 - related, not a proved adapter: [amounts-by-unit-matchings](amounts-by-unit-matchings.md). Balance by selected unit matchings: what amounts have in place of a derivation; this record states what the occurrence model leaves free in them.
 
+**Used by:** [meaningful-statements-by-scale-type](meaningful-statements-by-scale-type.md) · [two-person-rankings-under-comparability](two-person-rankings-under-comparability.md)
+
 <a id="sources--来源"></a>
 ### Sources
 
