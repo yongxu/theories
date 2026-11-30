@@ -352,6 +352,38 @@ class Situations(unittest.TestCase):
         Path(d, 'theories', 'becoming', 'results', 'wisdom', 'maps').mkdir(parents=True, exist_ok=True)
         Path(d, 'theories', 'becoming', 'results', 'wisdom', 'maps', 'law-x.json').write_text(json.dumps(m, ensure_ascii=False), encoding='utf-8')
 
+    def test_outside_and_part_entries_index_and_render(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            outside = {'holds': 'outside', 'where': 'an inflow matching every request', 'law': 'law-x', 'declarations': ['A.turns']}
+            part = {'holds': 'part', 'where': 'the return alone', 'law': 'law-x', 'declarations': ['A.turns'],
+                    'clause': {'en': 'the return is proved; the order of six forms is not'}}
+            rep, rows_by = self.check(d, {'relation': 'contrary-reading', 'situations': [self.FAILS, outside, part]})
+            self.assertEqual(rep.errors, [])
+            conn = sqlite3.connect(':memory:')
+            wisdom.index_tables(conn, rows_by, REG, {'law-x'})           # the table's constraint takes every kind
+            text = '\n'.join(wisdom._situations(conn, 1))
+            self.assertIn('**Outside what the saying says** where an inflow matching every request', text)
+            self.assertIn('**Proves only part of it** where the return alone: the return is proved', text)
+
+    def test_one_actual_bearer_is_decided_by_class_laws_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            example = {**self.HOLDS, 'basis': 'example'}
+            rep, _ = self.check(d, {'relation': 'situational', 'credits': CREDITS, 'situations': [example, self.FAILS, self.DECIDES]})
+            self.assertEqual(rep.errors, [])                              # a recorded example is a holds side for a kind
+            rep, rows_by = self.check(d, {'relation': 'situational', 'bearer': 'one', 'credits': CREDITS,
+                                          'situations': [example, self.FAILS, self.DECIDES]})
+            self.assertTrue(any('its entries give contrary-reading' in e for e in rep.errors))   # not for one bearer
+            rep, rows_by = self.check(d, {'relation': 'contrary-reading', 'bearer': 'one', 'credits': CREDITS,
+                                          'situations': [example, self.FAILS, self.DECIDES]})
+            self.assertEqual(rep.errors, [])
+            conn = sqlite3.connect(':memory:')
+            wisdom.index_tables(conn, rows_by, REG, {'law-x'})
+            self.assertIn('About one actual bearer: only class laws decide', '\n'.join(wisdom._situations(conn, 1)))
+            rep, _ = self.check(d, {'relation': 'contrary-reading', 'bearer': 'many', 'situations': [self.FAILS]})
+            self.assertTrue(any('bearer, where given, is "one"' in e for e in rep.errors))
+
     def test_a_laws_map_is_checked_once_and_sayings_are_placed_on_it(self):
         with tempfile.TemporaryDirectory() as d:
             self.root(d)
@@ -401,6 +433,12 @@ class Situations(unittest.TestCase):
             front = wisdom.frontier_page(unplaced)
             self.assertIn("## Regions of the laws' maps no saying is placed on", front)
             self.assertIn('`rests`: the step keeps order', front)
+            self.write_map(d, partial={'en': 'law 3 is not yet mapped', 'zh': '第三律尚未映射'})
+            _, rows_by = self.check(d, {'relation': 'divergence'})
+            conn = sqlite3.connect(':memory:')
+            wisdom.index_tables(conn, rows_by, REG, {'law-x'}, maps=wisdom.load_maps(d))
+            self.assertIn("## The laws' maps not yet whole", wisdom.frontier_page(conn))
+            self.assertIn('*This map is partial:* law 3 is not yet mapped (第三律尚未映射)', '\n'.join(wisdom._law_map(conn, 'law-x')))
 
     def test_the_pages_show_the_map_first(self):
         with tempfile.TemporaryDirectory() as d:
