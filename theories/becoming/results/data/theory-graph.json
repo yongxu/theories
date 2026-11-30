@@ -2012,8 +2012,8 @@
    "title_zh": "对称轨道之内的延续：由关系结构读出同一",
    "status": "recorded-checked",
    "kind": "theorem",
-   "region": "unassigned",
-   "base": "",
+   "region": "root",
+   "base": "general",
    "page": "theories/becoming/results/records/continuations-within-a-symmetry-orbit.md"
   },
   {
@@ -8240,8 +8240,8 @@
    "title_zh": "需求在更新中所剩：崩落，或永不静止的交替",
    "status": "recorded-checked",
    "kind": "theorem",
-   "region": "unassigned",
-   "base": "",
+   "region": "map",
+   "base": "general",
    "page": "theories/becoming/results/records/what-demand-leaves-of-renewal.md"
   },
   {
