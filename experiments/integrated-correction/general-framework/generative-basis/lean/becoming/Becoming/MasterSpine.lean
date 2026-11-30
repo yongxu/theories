@@ -1543,7 +1543,7 @@ def AlignmentPanoramaProp {Pos F : Type} (_p : Pos) (_f : F) : Prop :=
     type_of% @AlignmentSpine.SharpnessSuite.LaxTubeOverflowWitness.witness ∧
     type_of% @AlignmentSpine.SharpnessSuite.CoupledLaxNonDecouplingWitness.witness ∧
     type_of% @AlignmentSpine.SharpnessSuite.SelfModifyingValidatorCapture.witness ∧
-    type_of% (AlignmentSpine.SharpnessSuite.ViableSelfExternalizesVictim.witness _p _f) ∧
+    type_of% @AlignmentSpine.SharpnessSuite.ViableSelfExternalizesVictim.witness ∧
     type_of% @AlignmentSpine.SharpnessSuite.slackDist_nat_not_transitive ∧
     type_of% @AlignmentSpine.SharpnessSuite.exact_equivalence_is_class ∧
     type_of% @AlignmentSpine.SharpnessSuite.WaterTankCouplingWitness.witness ∧
@@ -1668,7 +1668,7 @@ theorem full_obstruction_and_sharpness_panorama {Pos F : Type} (p : Pos) (f : F)
      AlignmentSpine.SharpnessSuite.LaxTubeOverflowWitness.witness,
      AlignmentSpine.SharpnessSuite.CoupledLaxNonDecouplingWitness.witness,
      AlignmentSpine.SharpnessSuite.SelfModifyingValidatorCapture.witness,
-     AlignmentSpine.SharpnessSuite.ViableSelfExternalizesVictim.witness p f,
+     AlignmentSpine.SharpnessSuite.ViableSelfExternalizesVictim.witness,
      AlignmentSpine.SharpnessSuite.slackDist_nat_not_transitive,
      AlignmentSpine.SharpnessSuite.exact_equivalence_is_class,
      AlignmentSpine.SharpnessSuite.WaterTankCouplingWitness.witness,

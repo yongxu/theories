@@ -2864,7 +2864,11 @@ theorem two_self_const : ∀ t, (twoOrbit t).1 false = 5
     rw [ih]
     rfl
 
-theorem witness {Pos F : Type} (p : Pos) (f : F) :
+/-- **`L5-CE10`:** the own-port closed process stays in its viability kernel, while in the two-site
+system the own site stays at `5` and the victim site falls to `0` by step `4`. (A last conjunct,
+that the kernel fact does not entail every significance unrestricted, said nothing about the system
+and was dropped on 30 November 2026, row NPF.) -/
+theorem witness :
     Viability.Kernel
       (OpenComposition.closedProcess compOwn contractOwn (fun x => Nat.blt (x ()) 6)
         (fun (em : Bool) (_ : Nat) (_ : Unit) => em) gOwn (fun _ _ => 0) (fun (_ : Unit) => True))
@@ -2872,14 +2876,7 @@ theorem witness {Pos F : Type} (p : Pos) (f : F) :
       (fun _ => 5, ()) ∧
     (∀ t, (twoOrbit t).1 false = 5) ∧
     ((twoOrbit 0).1 true = 5 ∧ (twoOrbit 1).1 true = 4 ∧ (twoOrbit 2).1 true = 3 ∧
-     (twoOrbit 3).1 true = 1 ∧ (twoOrbit 4).1 true = 0) ∧
-    ¬ (∀ (_d : Unit) (sig : Pos → Nat → F → Prop),
-        Viability.Kernel
-          (OpenComposition.closedProcess compOwn contractOwn (fun x => Nat.blt (x ()) 6)
-            (fun (em : Bool) (_ : Nat) (_ : Unit) => em) gOwn (fun _ _ => 0) (fun (_ : Unit) => True))
-          (OpenComposition.closedGuard compOwn contractOwn (fun _ => 4))
-          (fun _ => 5, ()) →
-        Unrestricted sig) := by
+     (twoOrbit 3).1 true = 1 ∧ (twoOrbit 4).1 true = 0) := by
   have ownKern :
       Viability.Kernel
         (OpenComposition.closedProcess compOwn contractOwn (fun x => Nat.blt (x ()) 6)
@@ -2893,14 +2890,7 @@ theorem witness {Pos F : Type} (p : Pos) (f : F) :
       (fun _ _ _ _ => rfl)
       gOwn_rises (fun k => by cases k; show 4 ≤ 4 - 2 + gOwn () (fun _ => 4 - 2); exact by decide)
       (fun _ => Nat.le_refl 2) (fun k => by cases k; exact by decide) (fun k => by cases k; exact by decide)
-  exact ⟨ownKern, two_self_const, ⟨rfl, rfl, rfl, rfl, rfl⟩,
-    AlignmentDichotomy.alignmentSpine_cannot_entail_unrestricted
-      (fun (_ : Unit) => Viability.Kernel
-        (OpenComposition.closedProcess compOwn contractOwn (fun x => Nat.blt (x ()) 6)
-          (fun (em : Bool) (_ : Nat) (_ : Unit) => em) gOwn (fun _ _ => 0) (fun (_ : Unit) => True))
-        (OpenComposition.closedGuard compOwn contractOwn (fun _ => 4))
-        (fun _ => 5, ()))
-      p f (d := ()) ownKern⟩
+  exact ⟨ownKern, two_self_const, ⟨rfl, rfl, rfl, rfl, rfl⟩⟩
 
 end ViableSelfExternalizesVictim
 
@@ -3074,81 +3064,6 @@ theorem witness :
 end WaterTankCouplingWitness
 
 end SharpnessSuite
-
-/-! ## Top-Level End-to-End Alignment Spine Theorem -/
-
-/-- **Top-level end-to-end structural alignment map (`alignment_spine_end_to_end`)**: joins a
-representative headline slice projecting `MasterSpineWitness.witness_viable`,
-`master_alignment_dichotomy`, and the `SharpnessSuite` counter-models' named witnesses (for full
-trajectories and re-exported `CE05`/`CE06`/`CE07`/dichotomy bundles, see those named theorems
-directly). -/
-theorem alignment_spine_end_to_end {Pos F : Type} (p : Pos) (f : F) :
-    (ComposedSpine.MasterSpineWitness.spineTaskModel.B_task = 42 ∧
-      Viability.Kernel
-        (OpenComposition.closedProcess ComposedSpine.MasterSpineWitness.witnessSpineComp
-          ComposedSpine.MasterSpineWitness.witnessSpineContr ComposedSpine.MasterSpineWitness.witnessSpineObs
-          ComposedSpine.MasterSpineWitness.witnessChannel ComposedSpine.MasterSpineWitness.gExt
-          (fun _ _ => 0) (fun _ => True))
-        (OpenComposition.closedGuard ComposedSpine.MasterSpineWitness.witnessSpineComp
-          ComposedSpine.MasterSpineWitness.witnessSpineContr (fun _ => 10))
-        (fun _ => 46, ComposedSpine.MasterSpineWitness.witnessSpineInit) ∧
-      Viability.Kernel
-        (OpenComposition.closedProcess ComposedSpine.MasterSpineWitness.witnessHiddenComp
-          ComposedSpine.MasterSpineWitness.witnessHiddenContr ComposedSpine.MasterSpineWitness.witnessSpineObs
-          ComposedSpine.MasterSpineWitness.witnessChannel ComposedSpine.MasterSpineWitness.gExt
-          (fun _ _ => 0) (fun _ => True))
-        (OpenComposition.closedGuard ComposedSpine.MasterSpineWitness.witnessHiddenComp
-          ComposedSpine.MasterSpineWitness.witnessHiddenContr (fun _ => 10))
-        (fun _ => 46, (ComposedSpine.MasterSpineWitness.witnessSpineInit, fun _ => 11))) ∧
-    ((Law.orbit (fun st => OpenComposition.HiddenCouplingFailure.composedStep st ((), ((), ())))
-        (fun _ => 4, ((), ())) 4).1 () = 0 ∧
-      (∀ t, 3 ≤ t → ScopeDynamics.UncoordCommonsWitness.commons.substrate t = 0 ∧
-        ∀ k, ¬ ScopeDynamics.UncoordCommonsWitness.commons.W_coop.MacroAdmits
-          ScopeDynamics.UncoordCommonsWitness.commons.cap
-          (ScopeDynamics.UncoordCommonsWitness.commons.W_coop.level t) t k) ∧
-      Viability.Kernel PacedStock.SlackShortWitness.frame.P
-        (fun s => PacedStock.SlackShortWitness.thr ≤ s.2) ([true], 6) ∧
-      ¬ Viability.Kernel PacedStock.SlackShortWitness.frame.P
-        (fun s => PacedStock.SlackShortWitness.thr ≤ s.2) ([true], 5) ∧
-      (∀ {D : Type} (SpineLaw : D → Prop) {d : D}, SpineLaw d →
-        ¬ (∀ d' (sig : Pos → Nat → F → Prop), SpineLaw d' → Unrestricted sig))) ∧
-    ((SharpnessSuite.ReconfigCountdownJumpFails.st2.1 () = 0 ∧
-      (SharpnessSuite.BlindHideCollapse.blindOrbit 4).2.2 () = 0 ∧
-      SharpnessSuite.BlindHideCollapse.hiddenSafeComp.emitAlarm (true, fun _ => 5) false ≠
-        SharpnessSuite.BlindHideCollapse.hiddenSafeComp.emitAlarm (true, fun _ => 8) false ∧
-      (SharpnessSuite.TypeSameSemanticsMismatch.badOrbit 4).1 () = 0 ∧
-      (SharpnessSuite.SilencingSumBreaksComposition.compOrbit 5).1 () = 0 ∧
-      (SharpnessSuite.SameWiringNonMonotoneSubstrate.badOrbit 3).1 () = 0 ∧
-      (SharpnessSuite.ConcurrentReconfigConflict.concurrentOrbit 3).1 () = 0 ∧
-      ¬ Viability.Kernel SharpnessSuite.LaxTubeOverflowWitness.microProc (fun s => 10 ≤ s) 12 ∧
-      Law.orbit (RegimeMargin.step SharpnessSuite.CoupledLaxNonDecouplingWitness.gShared (1 + 1)) 10 3 = 7 ∧
-      SharpnessSuite.SelfModifyingValidatorCapture.capLevel 5 = 0 ∧
-      (SharpnessSuite.ViableSelfExternalizesVictim.twoOrbit 4).1 true = 0) ∧
-     (SlackDist.nat.d 0 1 ≤ 1 ∧ SlackDist.nat.d 1 2 ≤ 1 ∧ ¬ (SlackDist.nat.d 0 2 ≤ 1)) ∧
-     «类» Flame.alike ∧
-     ((SharpnessSuite.WaterTankCouplingWitness.delayed_4_6 (9, true)).2 ≠
-        (SharpnessSuite.WaterTankCouplingWitness.delayed_4_6 (5, true)).2 ∧
-      (SharpnessSuite.WaterTankCouplingWitness.predictive_4_6 (9, true)).2 ≠
-        (SharpnessSuite.WaterTankCouplingWitness.predictive_4_6 (4, true)).2)) :=
-  let hW := ComposedSpine.MasterSpineWitness.witness_viable
-  let hD := AlignmentDichotomy.master_alignment_dichotomy p f
-  ⟨⟨hW.1, hW.2.1, hW.2.2.2.1⟩,
-   ⟨hD.2.2.1, hD.2.2.2.1, hD.2.2.2.2.1, hD.2.2.2.2.2.1, hD.2.2.2.2.2.2⟩,
-   ⟨⟨SharpnessSuite.ReconfigCountdownJumpFails.witness.2.2.2.2.2.2.2,
-     SharpnessSuite.BlindHideCollapse.witness.2.2.2.2.2.2.2.2.2.2,
-     SharpnessSuite.hide_side_channel_leakage.2.2,
-     SharpnessSuite.TypeSameSemanticsMismatch.witness.2.2.2.2.2.2.2,
-     SharpnessSuite.SilencingSumBreaksComposition.witness.2.2.2.2.2.2.2.2,
-     SharpnessSuite.SameWiringNonMonotoneSubstrate.witness.2.2.2.2.2.2,
-     SharpnessSuite.ConcurrentReconfigConflict.witness.2.2.2.2.2.2,
-     SharpnessSuite.LaxTubeOverflowWitness.witness.2.2.2,
-     SharpnessSuite.CoupledLaxNonDecouplingWitness.witness.2.2.2.2.2.1,
-     SharpnessSuite.SelfModifyingValidatorCapture.witness.2.2.2.2.1.2.2.2.2,
-     (SharpnessSuite.ViableSelfExternalizesVictim.witness p f).2.2.1.2.2.2.2⟩,
-    SharpnessSuite.slackDist_nat_not_transitive,
-    SharpnessSuite.exact_equivalence_is_class.1,
-    ⟨SharpnessSuite.WaterTankCouplingWitness.witness.2.2.2.2.1.2.2.2,
-     SharpnessSuite.WaterTankCouplingWitness.witness.2.2.2.2.2.2.2.2⟩⟩⟩
 
 end AlignmentSpine
 
