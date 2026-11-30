@@ -149,7 +149,7 @@
       ]
     },
     {
-      "en": "ThreePartWitness: three parts, one of kind (4, true) and two of kind (10, false), with a disturbance on each, keep a substrate of range 240 at or above 188 (three_part_lax_kernel), also with the head replaced by (4, false) (replaced_head_lax_kernel); two parts of kind (4, true) keep 184 by the binary theorem (pair_lax_kernel), three reach 180 in one step (third_part_contrast), and for their built simulations (partsSim 96) the list law's two hypotheses cannot hold together at any Δ ≤ 10 and any block stride (three_equal_parts_absorb_fails); for other simulations of those parts this is not proved. At stride 1 the same condition holds at Δ = 7 and the system keeps 191 (three_part_stride_one_seven); below 7 it fails for every ρ ≥ Δ (triple_absorb_fails_six). The stride-2 condition fails below 7 as well (StrideTwoWitness.triple2_absorb_fails_six), and at 7 its path radius is 8, so at Δ = 7 the stride-2 certificate gives 190 against stride 1's 191. That no larger radius does better with this certificate is an argument outside Lean.",
+      "en": "ThreePartWitness: three parts, one of kind (4, true) and two of kind (10, false), with a disturbance on each, keep a substrate of range 240 at or above 188 (three_part_lax_kernel), also with the head replaced by (4, false) (replaced_head_lax_kernel); two parts of kind (4, true) keep 184 by the binary theorem (pair_lax_kernel), three reach 180 in one step (third_part_contrast), and for their built simulations (partsSim 96) the list law's two hypotheses cannot hold together at any Δ ≤ 10 and any block stride (three_equal_parts_absorb_fails); for other simulations of those parts this is not proved. At stride 1 the same condition holds at Δ = 7 and the system keeps 191 (three_part_stride_one_seven); below 7 it fails for every ρ ≥ Δ (triple_absorb_fails_six). The stride-2 condition fails below 7 as well (StrideTwoWitness.triple2_absorb_fails_six), and at 7 its path radius is 8, so at Δ = 7 the stride-2 certificate gives 190 against stride 1's 191. That no larger radius does better with this certificate is an argument outside Lean. Reading the closed stride-1 system in blocks of two certifies 191 at stride 2 with the same one-point certificate (StrideTwoWitness.three_part_coarsened_certifies_191, a call of LaxSim.coarsen_certifiesAt_iff, the closed macro step being functional and live: tripleStep_det, tripleStep_live), so stride 2 does not force 190; the 190 is that of the parts coarsened first and then closed (closed_path_lax_kernel at tripleSim2).",
       "declarations": [
         "Becoming.PolyComposition.ThreePartWitness.simX240",
         "Becoming.PolyComposition.ThreePartWitness.partComp",
@@ -172,7 +172,11 @@
         "Becoming.PolyComposition.StrideTwoWitness.triple_margin_seven",
         "Becoming.PolyComposition.StrideTwoWitness.three_part_stride_one_seven",
         "Becoming.PolyComposition.StrideTwoWitness.triple_absorb_fails_six",
-        "Becoming.PolyComposition.StrideTwoWitness.triple2_absorb_fails_six"
+        "Becoming.PolyComposition.StrideTwoWitness.triple2_absorb_fails_six",
+        "Becoming.PolyComposition.StrideTwoWitness.tripleStep",
+        "Becoming.PolyComposition.StrideTwoWitness.tripleStep_det",
+        "Becoming.PolyComposition.StrideTwoWitness.tripleStep_live",
+        "Becoming.PolyComposition.StrideTwoWitness.three_part_coarsened_certifies_191"
       ]
     },
     {
@@ -300,7 +304,7 @@
       ]
     },
     {
-      "en": "A lax simulation at unit stride whose macro is a deterministic step keeping its macro epoch, and whose macro epochs (and, for an open component, the substrate's fine epoch) do not read time, is, read in blocks of n + 1 steps, a path simulation at block stride n + 1 onto that step held under one draw (SubstrateLaxSim.coarsenPath, heldMacro) or held at one substrate macro value (OpenSubLaxSim.coarsenPath, heldMacroOpen). A block is within the (n + 1)-th iterate of r ↦ gain r _ + ε (held_chain, one sim_block per fine step), and one step along the path is within max r (gain r _) + ε. At block length 1 the gain is the fine gain (coarsenPath_gain_one). StrideTwoWitness's simX240x2 and partPathSim are the coarsenings at n = 1 of simX240 and partSim, so the three-part system closes at stride 2 with floor 190 from simulations built at stride 1. Time-free epochs are the premise on which an open component reads the substrate epoch its letter carries.",
+      "en": "A lax simulation at unit stride whose macro is a deterministic step keeping its macro epoch, and whose macro epochs (and, for an open component, the substrate's fine epoch) do not read time, is, read in blocks of n + 1 steps, a path simulation at block stride n + 1 onto that step held under one draw (SubstrateLaxSim.coarsenPath, heldMacro) or held at one substrate macro value (OpenSubLaxSim.coarsenPath, heldMacroOpen). A block is within the (n + 1)-th iterate of r ↦ gain r _ + ε (held_chain, one sim_block per fine step), and one step along the path is within max r (gain r _) + ε. At block length 1 the gain is the fine gain (coarsenPath_gain_one). StrideTwoWitness's simX240x2 and partPathSim are the coarsenings at n = 1 of simX240 and partSim, so the three-part system closes at stride 2 with floor 190 from simulations built at stride 1. Time-free epochs are the premise on which an open component reads the substrate epoch its letter carries. A coarsened part absorbs exactly where its source does (SubstrateLaxSim.coarsenPath_absorb_iff, OpenSubLaxSim.coarsenPath_absorb_iff), and with a slack at most 1 the coarse absorption gives the fine one (the _slack forms). For one substrate and one open part both read in blocks by coarsenPath at a common n, when the closing slack max εX εC is within 1 of each part's own ε, the coarse block absorption gives the stride-1 one at the same Δ (coarsened_closed_absorb_unit); its gap premises are met by simX240 and one partSim (StrideTwoWitness.part_coarsened_closed_absorb_unit), with no Δ exhibited at which that pair's coarse absorption holds. The held block step needs neither a deterministic macro step nor a time-free epoch (SubstrateLaxSim.block_chain, over the relation heldRel); held_chain is its call through heldRel_step_heldMacro.",
       "declarations": [
         "Becoming.PolyComposition.heldMacro",
         "Becoming.PolyComposition.heldMacroOpen",
@@ -310,7 +314,18 @@
         "Becoming.PolyComposition.OpenSubLaxSim.held_chain",
         "Becoming.PolyComposition.OpenSubLaxSim.coarsenPath",
         "Becoming.PolyComposition.StrideTwoWitness.simX240x2",
-        "Becoming.PolyComposition.StrideTwoWitness.partPathSim"
+        "Becoming.PolyComposition.StrideTwoWitness.partPathSim",
+        "Becoming.PolyComposition.heldDraw",
+        "Becoming.PolyComposition.heldRel",
+        "Becoming.PolyComposition.heldDraw_trace_det",
+        "Becoming.PolyComposition.heldRel_step_heldMacro",
+        "Becoming.PolyComposition.SubstrateLaxSim.block_chain",
+        "Becoming.PolyComposition.SubstrateLaxSim.coarsenPath_absorb_iff",
+        "Becoming.PolyComposition.SubstrateLaxSim.coarsenPath_absorb_slack",
+        "Becoming.PolyComposition.OpenSubLaxSim.coarsenPath_absorb_iff",
+        "Becoming.PolyComposition.OpenSubLaxSim.coarsenPath_absorb_slack",
+        "Becoming.PolyComposition.coarsened_closed_absorb_unit",
+        "Becoming.PolyComposition.StrideTwoWitness.part_coarsened_closed_absorb_unit"
       ]
     }
   ],
@@ -346,7 +361,7 @@
       "witness": "Becoming.PolyComposition.ThreePartWitness.pair_lax_kernel"
     },
     {
-      "en": "Under the block-start excursion, every margin at stride bound 2 or more contains a fully drawn substrate step (closed_margin_drawn_step and its siblings), so over G240 the three-part composite certifies no floor above 120 (three_part_floor_le_of_stride_bound). Measured along a path within the block, the same system certifies 190 at stride 2 (StrideTwoWitness). That instance shows the path closing applies, not that stride 2 is needed: at Δ = 7 stride 1 certifies 191 (three_part_stride_one_seven). SealTree's per-seal conditions and the hidden draw's + E are proved and not exercised (stride 1).",
+      "en": "Under the block-start excursion, every margin at stride bound 2 or more contains a fully drawn substrate step (closed_margin_drawn_step and its siblings), so over G240 the three-part composite certifies no floor above 120 (three_part_floor_le_of_stride_bound). Measured along a path within the block, the same system certifies 190 at stride 2 (StrideTwoWitness). That instance shows the path closing applies, not that stride 2 is needed: at Δ = 7 stride 1 certifies 191 (three_part_stride_one_seven), and the closed stride-1 system read in blocks of two certifies 191 at stride 2 (three_part_coarsened_certifies_191). SealTree's per-seal conditions and the hidden draw's + E are proved and not exercised (stride 1).",
       "kind": "scope"
     },
     {
@@ -376,6 +391,10 @@
       "en": "The nested instance shows the theorem over depth applies, not that it is needed: enumeration outside Lean finds least level 193 at 1 to 4 cells, against the theorem's 181. The leak contrast shows a weight the macro omits, summed through the seals: one cell leaking 50 gives the same outer course.",
       "kind": "non-implication",
       "witness": "Becoming.PolyComposition.NestedCellsWitness.nest_lax_kernel"
+    },
+    {
+      "en": "coarsened_closed_absorb_unit is about absorption only, for one substrate and one open part coarsened at a common n; the three-part closing by composeListPathSim is not covered, and the certificate's reachable set and the margin measured along paths remain routes by which a coarser stride might close where stride 1 does not. Why the parts-first closing gives 190 rather than 191 (closePathStepGain keeping max r (g r)) is arithmetic outside Lean.",
+      "kind": "scope"
     }
   ],
   "counterexamples": [
@@ -428,7 +447,7 @@
     "en": "Core run receipt 20261129T151032.225585Z (becoming-verification.json, status passed, 483 modules) binds OpenComposition (120 declarations, 47 theorems), PolyCompositionCore (30, 10), PolyComposition (214, 71), OpenLaxComposition (51, 27) and SealedLaxComposition (57, 24) by source hash, every declaration with an empty axiom report. The interval box beside the three-part instance and the box beside the sealed pair are checked by exhaustive enumeration outside Lean."
   },
   "next_delta": {
-    "en": "Per-site moduli computed by the tree from its leaves; path versions of hide and SealTree, so a sealed level coarsens; coarsenings for relational macros and for epochs that read time; whether stride 2 is ever needed; then dynamic re-registration and coupled envelopes in the whole spine."
+    "en": "Path versions of hide and SealTree, so a sealed level coarsens; comp for path simulations; a tighter path step gain (peakIter in closePathStepGain); whether a coarser stride is ever needed for one process with epochs and gains free; then dynamic re-registration and coupled envelopes in the whole spine."
   },
   "correspondence": {
     "en": "Reading: extends AlignmentSpine sharpness barriers CE05b (concurrent reconfiguration conflict), CE08b (coupled lax non-decoupling), and CE09 (self-modifying validator capture) with constructive L1 duals over mode-indexed polynomial interfaces."
@@ -779,15 +798,9 @@
       "sha256": "7b62ec8240179549f318c65c325ea0f078e5b3952caf54542c23e61ddd9574c9"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "role": "receipt",
-      "sha256": "b567297066585cecc650102011a8c3737269e9bbc1e4c19018111171a402c14e",
-      "declarations": []
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StridedLaxComposition.lean",
       "role": "proof",
-      "sha256": "be6a94ffd60dbb200e7c9709ecda29f49d851861ecd8a4393cac9832d6a30d27",
+      "sha256": "3a5a40b51e857388a8ea7474989110839972af914b6c31a5687401524efe341b",
       "declarations": [
         "Becoming.PolyComposition.SubstrateLaxSim.drawn_step_le_of_excursion",
         "Becoming.PolyComposition.closed_margin_drawn_step",
@@ -817,8 +830,29 @@
         "Becoming.PolyComposition.StrideTwoWitness.triple_margin_seven",
         "Becoming.PolyComposition.StrideTwoWitness.three_part_stride_one_seven",
         "Becoming.PolyComposition.StrideTwoWitness.triple_absorb_fails_six",
-        "Becoming.PolyComposition.StrideTwoWitness.triple2_absorb_fails_six"
+        "Becoming.PolyComposition.StrideTwoWitness.triple2_absorb_fails_six",
+        "Becoming.PolyComposition.StrideTwoWitness.tripleStep",
+        "Becoming.PolyComposition.StrideTwoWitness.tripleStep_det",
+        "Becoming.PolyComposition.StrideTwoWitness.tripleStep_live",
+        "Becoming.PolyComposition.StrideTwoWitness.three_part_coarsened_certifies_191",
+        "Becoming.PolyComposition.heldDraw",
+        "Becoming.PolyComposition.heldRel",
+        "Becoming.PolyComposition.heldDraw_trace_det",
+        "Becoming.PolyComposition.heldRel_step_heldMacro",
+        "Becoming.PolyComposition.SubstrateLaxSim.block_chain",
+        "Becoming.PolyComposition.SubstrateLaxSim.coarsenPath_absorb_iff",
+        "Becoming.PolyComposition.SubstrateLaxSim.coarsenPath_absorb_slack",
+        "Becoming.PolyComposition.OpenSubLaxSim.coarsenPath_absorb_iff",
+        "Becoming.PolyComposition.OpenSubLaxSim.coarsenPath_absorb_slack",
+        "Becoming.PolyComposition.coarsened_closed_absorb_unit",
+        "Becoming.PolyComposition.StrideTwoWitness.part_coarsened_closed_absorb_unit"
       ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "baf5506060fc63675f27595d3593cb4f07086d02ec3630d8b956388a7b791faf",
+      "declarations": []
     }
   ],
   "proof_bindings": [
@@ -886,6 +920,9 @@
     },
     {
       "en": "30 November 2026 (row CL, third round): at stride 1 the three-part system keeps 191 at radius 7, its least; the stride-2 condition also fails below 7, and at 7 it gives 190."
+    },
+    {
+      "en": "30 November 2026 (row CL2): the closed three-part system read in blocks of two certifies 191 at stride 2, so stride 2 does not force 190; coarsened parts absorb exactly where their sources do; in a closing with ε gaps at most 1 the coarse block absorption gives the stride-1 one; held_chain a call of the relational block_chain. AI-written."
     }
   ]
 }

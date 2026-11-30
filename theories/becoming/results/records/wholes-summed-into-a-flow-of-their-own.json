@@ -10,8 +10,8 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-30T14:00:00+00:00",
   "statement": {
-    "en": "Summed into wholes listed once holding every formation taking part, a flow keeps balance exactly; acting, taking, feeding and shared needs pass up, certified drains under covering readings. Dependence passes up under readings of a whole's need bounded by an active requirer, down under covering ones.",
-    "zh": "汇成整体之流，整体各列一次且含每个参与的形成：平衡恰好保持，活跃、汲取、供给与共享需要向上传递，认证的消耗在覆盖其给予者的读法下传递。依赖在以某活跃需求者为界的需量读法下向上传递，在覆盖的读法下向下传递。"
+    "en": "Summed into wholes listed once holding every formation taking part, a flow keeps balance; acting, taking, feeding, kinds and shared needs pass up, drains under covering readings, dependence by the reading of need, counting by the wholes' sizes. Netted, it balances alike and can hide feeding.",
+    "zh": "汇成整体之流，整体各列一次且含每个参与的形成：平衡保持；活跃、汲取、供给、类与共享需要向上传递，消耗在覆盖读法下传递，依赖依需量读法传递，计数依整体大小传递。相抵之流同样平衡，且可隐去供给。"
   },
   "laws": [
     {
@@ -41,21 +41,23 @@
       ]
     },
     {
-      "en": "A whole gives to or takes from a condition only through a member that does; so only active wholes give, and only active wholes take, from conditions they draw on, where the same holds of the members (up). A whole is fed only through members; a closed union of wholes passes; feeding closures pass along the grouping one way; a shared need of members whose wholes are listed passes. None reads a whole's need.",
-      "zh": "整体只经由给予或汲取某条件的成员而给予或汲取之；故成员只在活跃时给予、只在活跃时从所汲取的条件中汲取，则整体亦然（向上）。整体只经由成员受供给；闭合的整体之并传递；供给闭包沿分组单向传递；其整体已列出的成员的共享需要传递。这些都不读取整体的需量。",
+      "en": "A whole gives to or takes from a condition only through a member that does; so only active wholes give, and only active wholes take, from conditions they draw on, where the same holds of the members (up). A whole is fed only through members; a closed union of wholes passes; feeding closures pass along the grouping one way, as the grammar carries closure along any map carrying the steps; a shared need of members whose wholes are listed passes. None reads a whole's need.",
+      "zh": "整体只经由给予或汲取某条件的成员而给予或汲取之；故成员只在活跃时给予、只在活跃时从所汲取的条件中汲取，则整体亦然（向上）。整体只经由成员受供给；闭合的整体之并传递；供给闭包沿分组单向传递，因文法使闭包沿任何保持步的映射而传递；其整体已列出的成员的共享需要传递。这些都不读取整体的需量。",
       "declarations": [
         "Becoming.grouped_pos",
+        "Becoming.grouped_pos_of_mem",
         "Becoming.Flow.wholes_acting",
         "Becoming.Flow.wholes_taking",
         "Becoming.Flow.wholes_fedBy_members",
         "Becoming.Flow.wholes_fedClosed_image",
         "Becoming.Flow.wholes_withinFeeding",
-        "Becoming.WhatLasts.SharesNeed.wholes"
+        "Becoming.WhatLasts.SharesNeed.wholes",
+        "Becoming.«保之所闭»"
       ]
     },
     {
-      "en": "A whole needing nothing, or no more than a supported requirer, is supported; so dependence passes up under a reading bounded by an active requirer, exactly for a reading not varying with the level, for dependence alone: above every active requirer one level set below the whole's need fails it. A covering reading passes it down; bounded by and covering its active members, a whole is supported exactly where they are.",
-      "zh": "整体需量为零或不超过某个受支持的需求者时，整体受支持；故依赖在以某活跃需求者为界的读法下向上传递，对不随水平而变的读法、仅就依赖本身为恰好：若高于每个活跃需求者，把一个水平设为低于整体需量即使之失败。覆盖的读法使之向下传递；以其活跃成员为界并覆盖之时，整体受支持当且仅当它们受支持。",
+      "en": "A whole needing nothing, or no more than a supported requirer, is supported; so dependence passes up under a reading bounded by an active requirer, exactly for a reading not varying with the level, for dependence alone: above every active requirer one level set below the whole's need fails it. A covering reading passes it down; read as its neediest active member's, a whole is supported exactly where its active members are.",
+      "zh": "整体需量为零或不超过某个受支持的需求者时，整体受支持；故依赖在以某活跃需求者为界的读法下向上传递，对不随水平而变的读法、仅就依赖本身为恰好：若高于每个活跃需求者，把一个水平设为低于整体需量即使之失败。覆盖的读法使之向下传递；读作其最需之活跃成员的需量时，整体受支持当且仅当其活跃成员受支持。",
       "declarations": [
         "Becoming.Web.wholesWith",
         "Becoming.Web.withLevelAt",
@@ -65,7 +67,29 @@
         "Becoming.Web.supported_of_whole",
         "Becoming.Web.dependent_of_whole",
         "Becoming.Web.wholesWith_supported_iff",
-        "Becoming.Web.wholes_covers"
+        "Becoming.Web.wholes_covers",
+        "Becoming.Web.ReadsNeediest"
+      ]
+    },
+    {
+      "en": "A reading may be bounded by a member of a kind requiring the condition, cover every such member, or both. Bounded, a level meeting each member's need meets the whole's; covering, the converse. So kept and renewed dependence pass up under bounded readings and down under covering ones, consumed the other way; under both, a whole's dependence is broken exactly where its requiring members are met and one breaks, and lost passes down.",
+      "zh": "读法可以某类的需求成员为界、覆盖每个这样的成员，或二者兼有。有界读法下，满足每个成员需量的水平满足整体之需；覆盖读法下反之。故保持与更新的依赖在有界读法下向上、在覆盖读法下向下传递，耗尽则相反；二者兼有时，整体的依赖被打破，恰在其所有需求成员皆满足而其中之一被打破处，丧失向下传递。",
+      "declarations": [
+        "Becoming.Web.NeedBounded",
+        "Becoming.Web.NeedCovers",
+        "Becoming.Web.NeedBounded.attained",
+        "Becoming.Web.met_of_bounded",
+        "Becoming.Web.met_of_covers",
+        "Becoming.Web.unmet_of_bounded",
+        "Becoming.Web.unmet_of_covers",
+        "Becoming.Web.wholesWith_kept",
+        "Becoming.Web.kept_of_whole",
+        "Becoming.Web.wholesWith_renewed",
+        "Becoming.Web.renewed_of_whole",
+        "Becoming.Web.wholesWith_consumed",
+        "Becoming.Web.consumed_of_whole",
+        "Becoming.Web.wholesWith_broken_iff",
+        "Becoming.Web.lost_of_whole"
       ]
     },
     {
@@ -74,6 +98,47 @@
       "declarations": [
         "Becoming.WhatLasts.memberDraw_wholes",
         "Becoming.WhatLasts.DrawGate.DrainedBy.wholes"
+      ]
+    },
+    {
+      "en": "The wholes' flow is never more without end, by construction. The members' takers are the sum of each whole's taking members, so where the members are more without end no one number bounds every whole's taking members, nor, balanced, what every whole gives. Upper bounds on takers and renewers pass. A bound g on each formation's giving passes as g·m where at most m members of a whole give.",
+      "zh": "整体之流从不无尽增多，此由构造而然。成员的汲取者数为各整体汲取成员数之和，故成员无尽增多时，不存在对所有整体、所有步都成立的同一个界限制其汲取成员数，在平衡之流上亦不存在限制每个整体所给的同一个界。汲取者与更新者数的上界传递。每个形成所给之界 g 以 g·m 传递，其中每个整体至多 m 个成员给予。",
+      "declarations": [
+        "Becoming.count_le_length",
+        "Becoming.Flow.not_more_of_bounded",
+        "Becoming.Flow.wholes_not_more",
+        "Becoming.Flow.wholes_takers_regroup",
+        "Becoming.Flow.More.wholes_unbounded",
+        "Becoming.Flow.More.wholes_no_capacity",
+        "Becoming.sign_total_le_count",
+        "Becoming.count_grouped_le",
+        "Becoming.Flow.wholes_takers_le",
+        "Becoming.Flow.wholes_renewers_le",
+        "Becoming.total_grouped_swap",
+        "Becoming.Flow.wholes_capacity"
+      ]
+    },
+    {
+      "en": "A whole gives nothing exactly where none of its members taking part does, and a member's balance and consumption are its whole's. So where each listed whole's representative consumes a balanced condition beyond its starting stock and no formation whose whole is of that whole's kind gives to it on the stretch, each listed whole is fed by a whole of another kind and reached from a loop of wholes changing kind.",
+      "zh": "整体不给予当且仅当其参与成员都不给予，成员的平衡与消耗即其整体的。故若每个列出整体的代表成员耗用一个平衡条件超过其起始存量，且整体属该整体之类的形成在该区间上都不给予此条件，则每个列出整体都受另一类整体供给，并由类在每一环都改变的整体之环所达及。",
+      "declarations": [
+        "Becoming.Flow.wholes_give_eq_zero_iff",
+        "Becoming.WhatLasts.wholes_at_member",
+        "Becoming.WhatLasts.wholes_lasting_premises",
+        "Becoming.WhatLasts.wholes_fed_by_other_kinds",
+        "Becoming.WhatLasts.wholes_kinds_loop"
+      ]
+    },
+    {
+      "en": "Netted, each whole takes from a condition what its members take beyond what they give it, and gives the converse. The netted flow balances exactly where the summed one does, on any web, and feeds only where it feeds, so its feeding closures lie within the summed flow's.",
+      "zh": "相抵时，每个整体从某条件所取为其成员所取超出所给之量，所给反之。相抵之流在任何网上平衡当且仅当汇总之流平衡，且只在汇总之流供给处供给，故其供给闭包在汇总之流的闭包之内。",
+      "declarations": [
+        "Becoming.Flow.wholesNet",
+        "Becoming.add_sub_turn",
+        "Becoming.book_iff",
+        "Becoming.Flow.wholesNet_balancesOn_iff",
+        "Becoming.Flow.wholesNet_fedBy",
+        "Becoming.Flow.wholesNet_withinFeeding"
       ]
     }
   ],
@@ -93,6 +158,10 @@
     {
       "en": "For dependence: activity needs support among the formations; for passing up, the reading's bound (nothing, or at most some active requirer's need); for passing down, its cover (at least each active member's need; the summed reading covers each listed member); for the failure, a decided equality of conditions, an active whole requiring the condition and a positive need above every active requirer's. For the closures, every formation taking part at every step is in a listed whole.",
       "zh": "就依赖而言：形成的活跃需要支持；向上传递需读法之界（为零，或至多为某活跃需求者之需量）；向下传递需其覆盖（至少为每个活跃成员之需量；求和读法覆盖每个列出成员）；就失败而言，需条件之间可判定的相等、一个需要该条件的活跃整体，以及高于每个活跃需求者的正需量。就闭包而言，每一步每个参与的形成都在某列出的整体中。"
+    },
+    {
+      "en": "For need read without activity: a reading bounded by a member of the kind requiring the condition, covering every such member, or both, as each law states, at the steps, wholes and condition concerned; for lost dependence, a reading attaining a positive need at a requiring member. For counting: the regrouped laws, their corollaries and the upper bounds ask wholes listed without repeats holding every formation taking part; capacity asks a bound on how many members of a whole give. For kinds: wholes listed without repeats; each listed whole's representative requires, takes part in and takes from a balanced condition on its stretch, its starting level below the stretch's length, every formation taking part there lying in a listed whole; and no formation taking part whose whole is of that whole's kind gives to the condition on the stretch.",
+      "zh": "就不涉活跃的需量而言：按各定律所述，在相关的步、整体与条件处，读法以该类的某需求成员为界、覆盖每个这样的成员，或二者兼有；就丧失而言，读法在某需求成员处取得正的需量。就计数而言：重组定律及其推论与上界要求整体不重复列出且含每个参与的形成；容量要求每个整体中给予成员数之界。就类而言：整体不重复列出；每个列出整体的代表成员在其区间上需要、参与并汲取一个平衡的条件，其起始水平低于区间长度，该处每个参与的形成都在某列出的整体中；且整体属该整体之类的参与形成在该区间上都不给予此条件。"
     }
   ],
   "does_not_show": [
@@ -102,13 +171,13 @@
       "kind": "non-implication"
     },
     {
-      "en": "A flow netting each whole's takes against its gives would also balance but hide feeding within a whole; it is not built.",
-      "zh": "把每个整体的所取与所给相抵的流同样平衡，但会隐去整体内部的供给；此流未构建。",
+      "en": "The netted flow can hide feeding within a whole, where the netted whole takes nothing and the consuming premise of the lasting laws does not pass; which laws of feeding and loops hold of it, and whether it hides feeding between distinct wholes, are not settled. Reading it as the whole seen from outside is a reading.",
+      "zh": "相抵之流可隐去整体内部的供给，此时相抵之整体不汲取，持续定律的消耗前提不传递；哪些供给与时间之环的定律对它成立、它是否隐去不同整体之间的供给，未定。把它读作从外界看的整体，是解读。",
       "kind": "scope"
     },
     {
-      "en": "Stated for flow-wide premises. Premises about particular formations are supplied at the wholes' scale; laws reading support both ways need a reading bounded and covering (argued). Left, argued: a per-formation bound on giving and a lower bound on takers do not pass at the same bound; need read without activity; kinds of formations. The dependence bound is exact for dependence alone, not jointly with balance.",
-      "zh": "就全流前提而言。关于特定形成的前提在整体尺度上另行给出；双向读取支持的定律需既有界又覆盖的读法（论证）。留待：每个形成所给之界与汲取者数的下界不以同一界传递；不涉活跃而读取的需量；形成之类（论证）。依赖之界仅就依赖本身为恰好，未与平衡合证。",
+      "en": "Stated for flow-wide premises. Premises about particular formations are supplied at the wholes' scale; laws reading support both ways need a reading bounded and covering (argued). The dependence bound is exact for dependence alone, not jointly with balance. A flow whose wholes arise is not built. Whether lost dependence passes up is not shown (argued that it need not).",
+      "zh": "就全流前提而言。关于特定形成的前提在整体尺度上另行给出；双向读取支持的定律需既有界又覆盖的读法（论证）。依赖之界仅就依赖本身为恰好，未与平衡合证。整体随步而生之流未构建。丧失的依赖是否向上传递未证（论证其未必）。",
       "kind": "scope"
     }
   ],
@@ -132,6 +201,26 @@
       "declarations": [
         "Becoming.support_does_not_pass"
       ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WholeFlows.lean",
+      "detail": {
+        "en": "Each of two formations gives the two conditions together at most one unit a step; the whole they make gives two: a capacity need not pass at the same bound.",
+        "zh": "两个形成各自每步合计至多给予两个条件一单位；它们合成的整体给予二：容量不必以同一界传递。"
+      },
+      "declarations": [
+        "Becoming.capacity_not_kept"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WholeFlows.lean",
+      "detail": {
+        "en": "Two formations each take a unit a step from their own condition and give one to the other's: summed into one whole, it is fed by itself at every step; netted, it takes nothing and is fed by nothing, though the netted flow balances.",
+        "zh": "两个形成每步各从自身条件取一单位、给对方条件一单位：汇成一个整体时，它每步受自身供给；相抵时，它不取、不受任何供给，而相抵之流仍平衡。"
+      },
+      "declarations": [
+        "Becoming.netting_hides_feeding"
+      ]
     }
   ],
   "standard_boundaries": [
@@ -139,12 +228,12 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Scratch builds compiled Becoming.WholeFlows (23 theorems) and Becoming.WhatLasts (145 theorems) with the modules they import, all with empty axiom lists and no warnings; the environment audit of seven modules' generated constants admitted only the earlier structure injEq lemmas on propext. Two independent reads of row EV26's work are folded in. Receipts and source bindings are left to the next train.",
-    "zh": "暂存构建已编译 Becoming.WholeFlows（23 项定理）与 Becoming.WhatLasts（145 项定理）及其导入的模块，公理列表均为空、无警告；七个模块生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。EV26 工作的两次独立审读已采纳。回执与源码绑定留待下一班列车。"
+    "en": "Scratch builds compiled Becoming.GrammarLaws, GrammarTransport, Prelude, Flow, Weightings, ConditionInTime, ReadOffInTime, WholeFlows (53 theorems) and WhatLasts (151 theorems) with the modules they import, all with empty axiom lists and no warnings; the environment audit of eight modules' generated constants admitted only the earlier structure injEq lemmas on propext. Two independent reads each of rows EV26's and EV27's work are folded in. Receipts and source bindings are left to the next train.",
+    "zh": "暂存构建已编译 Becoming.GrammarLaws、GrammarTransport、Prelude、Flow、Weightings、ConditionInTime、ReadOffInTime、WholeFlows（53 项定理）与 WhatLasts（151 项定理）及其导入的模块，公理列表均为空、无警告；八个模块生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。EV26 与 EV27 工作各两次独立审读已采纳。回执与源码绑定留待下一班列车。"
   },
   "next_delta": {
-    "en": "At the wholes' scale: counting premises, need read without activity, premises naming kinds of formations; a netted flow beside the summed one.",
-    "zh": "整体尺度上的计数前提、不涉活跃而读取的需量、指明形成之类的前提；在汇总之流旁的相抵之流。"
+    "en": "Whether the dependence bound is exact jointly with balance; a flow whose wholes arise; which laws of feeding and loops hold of the netted flow; whether lost dependence passes up.",
+    "zh": "依赖之界是否与平衡合为恰好；整体随步而生之流；哪些供给与时间之环的定律对相抵之流成立；丧失的依赖是否向上传递。"
   },
   "correspondence": {
     "en": "Reading organs as sums of cells, or firms as sums of their units, a reader must recognise a grouping that lists each whole once and holds every part, and a sum of the parts' exchanges, not their balance. Then, as a reading, a whole's books balance where its parts' do, and a whole is fed where some part is fed, so the loops-in-time law holds of the wholes where one part of each whole meets its premises; but a whole may feed itself where no part does, and parts each provided for may leave the whole short where its need is read as the sum of theirs, not where it is read as the most its active parts need (argued). Against the reading: a whole recognised so whose summed exchanges do not balance where its parts' do would show the grouping or the sum misrecognised.",
@@ -161,7 +250,11 @@
     "readings of a whole's need",
     "整体需量的读法",
     "Becoming.Web.wholesWith",
-    "Becoming.Web.dependence_fails_above"
+    "Becoming.Web.dependence_fails_above",
+    "the netted flow of the wholes",
+    "整体之相抵流",
+    "the reading of the neediest",
+    "Becoming.Flow.wholesNet"
   ],
   "dependencies": [
     {
@@ -201,7 +294,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WholeFlows.lean",
       "role": "proof",
-      "sha256": "07fd91ca5d0d1536be6b5e7260dc184e44c02035586de47df95da47e59f4957e",
+      "sha256": "5bbb4158684091322a8c0df1fd92ec2ccd3b6dd105bac3406f50ecdb6763abbf",
       "declarations": [
         "Becoming.total_single",
         "Becoming.total_regroup",
@@ -210,32 +303,66 @@
         "Becoming.Flow.wholes_taken",
         "Becoming.Flow.wholes_given",
         "Becoming.Flow.wholes_balancesOn_iff",
+        "Becoming.Flow.wholes_balances_iff",
         "Becoming.Flow.wholes_fedBy_iff",
         "Becoming.Flow.wholes_fedClosed",
-        "Becoming.exchange_feeds_whole_itself",
-        "Becoming.support_does_not_pass",
-        "Becoming.Flow.wholes_balances_iff",
         "Becoming.grouped_pos",
+        "Becoming.grouped_pos_of_mem",
         "Becoming.Flow.wholes_acting",
         "Becoming.Flow.wholes_taking",
+        "Becoming.Flow.wholes_fedBy_members",
+        "Becoming.Flow.wholes_fedClosed_image",
         "Becoming.Flow.wholes_withinFeeding",
         "Becoming.Web.wholesWith",
         "Becoming.Web.withLevelAt",
+        "Becoming.Web.supported_of_bound",
         "Becoming.Web.wholesWith_dependent",
         "Becoming.Web.dependence_fails_above",
         "Becoming.Web.supported_of_whole",
         "Becoming.Web.dependent_of_whole",
-        "Becoming.Web.wholes_covers",
-        "Becoming.Flow.wholes_fedClosed_image",
         "Becoming.Web.wholesWith_supported_iff",
-        "Becoming.Flow.wholes_fedBy_members",
-        "Becoming.Web.supported_of_bound"
+        "Becoming.Web.wholes_covers",
+        "Becoming.Web.ReadsNeediest",
+        "Becoming.Web.NeedBounded",
+        "Becoming.Web.NeedCovers",
+        "Becoming.Web.NeedBounded.attained",
+        "Becoming.Web.met_of_bounded",
+        "Becoming.Web.met_of_covers",
+        "Becoming.Web.unmet_of_bounded",
+        "Becoming.Web.unmet_of_covers",
+        "Becoming.Web.wholesWith_kept",
+        "Becoming.Web.kept_of_whole",
+        "Becoming.Web.wholesWith_renewed",
+        "Becoming.Web.renewed_of_whole",
+        "Becoming.Web.wholesWith_consumed",
+        "Becoming.Web.consumed_of_whole",
+        "Becoming.Web.wholesWith_broken_iff",
+        "Becoming.Web.lost_of_whole",
+        "Becoming.Flow.wholes_not_more",
+        "Becoming.Flow.wholes_takers_regroup",
+        "Becoming.Flow.More.wholes_unbounded",
+        "Becoming.Flow.More.wholes_no_capacity",
+        "Becoming.sign_total_le_count",
+        "Becoming.count_grouped_le",
+        "Becoming.Flow.wholes_takers_le",
+        "Becoming.Flow.wholes_renewers_le",
+        "Becoming.total_grouped_swap",
+        "Becoming.Flow.wholes_capacity",
+        "Becoming.Flow.wholes_give_eq_zero_iff",
+        "Becoming.Flow.wholesNet",
+        "Becoming.Flow.wholesNet_balancesOn_iff",
+        "Becoming.Flow.wholesNet_fedBy",
+        "Becoming.Flow.wholesNet_withinFeeding",
+        "Becoming.exchange_feeds_whole_itself",
+        "Becoming.support_does_not_pass",
+        "Becoming.capacity_not_kept",
+        "Becoming.netting_hides_feeding"
       ]
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "d3cae1a3e636d65e8c215cfda07d0ee3139b8d654a078046a2afdab2c02fe4ef",
+      "sha256": "562530e7e1c3005621af5f1a9829bfb50de20a85990f463bfef403551146443e",
       "declarations": [
         "Becoming.WhatLasts.WholeLoopInTime.flow",
         "Becoming.WhatLasts.wholes_flow_premises",
@@ -243,13 +370,43 @@
         "Becoming.WhatLasts.wholes_flow_plural_loops_in_time",
         "Becoming.WhatLasts.memberDraw_wholes",
         "Becoming.WhatLasts.DrawGate.DrainedBy.wholes",
-        "Becoming.WhatLasts.SharesNeed.wholes"
+        "Becoming.WhatLasts.SharesNeed.wholes",
+        "Becoming.WhatLasts.wholes_fed_by_other_kinds",
+        "Becoming.WhatLasts.wholes_lasting_premises",
+        "Becoming.WhatLasts.wholes_kinds_loop",
+        "Becoming.WhatLasts.wholes_at_member"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean",
+      "role": "proof",
+      "sha256": "1c5572b1787e8c9dc8c36a1cd047a7a75127f35d397d7b7d0971408616de8f56",
+      "declarations": [
+        "Becoming.«保之所闭»"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
+      "role": "proof",
+      "sha256": "938203a7f0f9cc6a433bf5c2f5beecda8ff3deb37b2dea64f28af893de246304",
+      "declarations": [
+        "Becoming.count_le_length",
+        "Becoming.Flow.not_more_of_bounded"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "role": "proof",
+      "sha256": "b2615ba25aad4c95207aedd6b8b8bf50049e1e17c075b87cf0f53687c223b391",
+      "declarations": [
+        "Becoming.add_sub_turn",
+        "Becoming.book_iff"
       ]
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "b567297066585cecc650102011a8c3737269e9bbc1e4c19018111171a402c14e",
+      "sha256": "baf5506060fc63675f27595d3593cb4f07086d02ec3630d8b956388a7b791faf",
       "declarations": []
     }
   ],
@@ -267,6 +424,27 @@
       "sha256_pointer": "/source_sha256/Becoming.WhatLasts",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.GrammarLaws",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Flow",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Prelude",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
@@ -277,6 +455,10 @@
     {
       "en": "30 November 2026. At Ren's word \"Yes, take them up and finish elegantly.\", row EV26 stated, for the flow-wide premises of the core's lasting laws, which further laws of the members pass to the wholes' own flow, with a whole's need made a reading: balance at every step, acting and taking (up), closed unions of wholes, feeding closures (one way), shared needs and, under a reading covering its givers, the certificate of a drain pass; activity needing support passes up under readings bounded by an active requirer, exactly for a reading not varying with the level, for dependence alone, and down under readings covering each active member, the summed reading covering each listed member; the absence of self-feeding does not pass, whatever the reading.",
       "zh": "2026年11月30日，依 Ren \"Yes, take them up and finish elegantly.\" 之言，EV26 把整体需量作为读法，就核心持续定律的全流前提陈述了成员的哪些其他定律传至整体自身之流：每一步的平衡、活跃与汲取（向上）、闭合的整体之并、供给闭包（单向）、共享需要，以及在覆盖其给予者的读法下消耗的认证，皆传递；“活跃需要支持”在以某活跃需求者为界的读法下向上传递（对不随水平而变的读法、仅就依赖本身为恰好），在覆盖每个活跃成员的读法下向下传递，求和读法覆盖每个列出成员；“无自我供给”无论何种读法都不传递。"
+    },
+    {
+      "en": "30 November 2026. At Ren's word \"Yes, take them up and finish elegantly.\", row EV27 took up what EV26 left: a level read against a whole by halves, so need read without activity passes by the reading (kept and renewed up under bounded readings, down under covering ones; consumed the other way; broken exactly, lost down); counting by the wholes' sizes (never more without end by construction; the members' takers regrouped; upper bounds passing; a capacity as g·m, not necessarily at g); kinds of wholes through the grouping, with the kinds loop; the netted flow, balancing alike, feeding only where the summed one does, able to hide feeding within a whole.",
+      "zh": "2026年11月30日，依 Ren \"Yes, take them up and finish elegantly.\" 之言，EV27 处理了 EV26 留下的各项：以两半读取水平与整体之需，故不涉活跃的需量依读法传递（保持与更新在有界读法下向上、在覆盖读法下向下；耗尽相反；打破有充要刻画，丧失向下）；计数依整体大小（由构造从不无尽增多；成员汲取者重组；上界传递；容量以 g·m 传递，未必以 g）；整体之类经分组传递，并有类之环；相抵之流同样平衡，只在汇总之流供给处供给，可隐去整体内部的供给。"
     }
   ]
 }

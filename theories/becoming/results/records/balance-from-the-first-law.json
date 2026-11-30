@@ -322,7 +322,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
       "role": "statement",
-      "sha256": "3e88ad9f714b60ef56bdec298d89aa8b843c4d225f07993ee39f022af3016e05",
+      "sha256": "938203a7f0f9cc6a433bf5c2f5beecda8ff3deb37b2dea64f28af893de246304",
       "declarations": [
         "Becoming.Flow.Balances",
         "Becoming.Flow.taken",
@@ -349,7 +349,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/physics/entropy-production-verification.json",
       "role": "receipt",
-      "sha256": "9ef0476e8e519d8532c37bb4ceab0ccf9362414ed7cd3f1e16fe88a08ca4058d",
+      "sha256": "8ca22b74fe7bc578e3357492725c7d35d244fb1ecfe6fd1e14e021c9f245aa42",
       "declarations": []
     }
   ],

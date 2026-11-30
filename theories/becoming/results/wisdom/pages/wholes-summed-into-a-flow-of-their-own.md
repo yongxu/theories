@@ -4,9 +4,9 @@
 
 整体汇成自身之流：何者传递，依何种需量读法
 
-**The law** ([record](../../records/wholes-summed-into-a-flow-of-their-own.md), recorded-checked). Summed into wholes listed once holding every formation taking part, a flow keeps balance exactly; acting, taking, feeding and shared needs pass up, certified drains under covering readings. Dependence passes up under readings of a whole's need bounded by an active requirer, down under covering ones.
+**The law** ([record](../../records/wholes-summed-into-a-flow-of-their-own.md), recorded-checked). Summed into wholes listed once holding every formation taking part, a flow keeps balance; acting, taking, feeding, kinds and shared needs pass up, drains under covering readings, dependence by the reading of need, counting by the wholes' sizes. Netted, it balances alike and can hide feeding.
 
-汇成整体之流，整体各列一次且含每个参与的形成：平衡恰好保持，活跃、汲取、供给与共享需要向上传递，认证的消耗在覆盖其给予者的读法下传递。依赖在以某活跃需求者为界的需量读法下向上传递，在覆盖的读法下向下传递。
+汇成整体之流，整体各列一次且含每个参与的形成：平衡保持；活跃、汲取、供给、类与共享需要向上传递，消耗在覆盖读法下传递，依赖依需量读法传递，计数依整体大小传递。相抵之流同样平衡，且可隐去供给。
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|

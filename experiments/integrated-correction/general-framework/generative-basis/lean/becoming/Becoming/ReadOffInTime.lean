@@ -217,12 +217,10 @@ both courses, read backward: what can carry a difference to `y` in time lies wit
 coupling closure, the closure of Bound's law. -/
 theorem WithinTimeEither.coupled {x y : Nat × F} (within : WithinTimeEither L L' W obs x y) :
     WithinClosure (L.CoupledFromEither W L' obs) y.2 x.2 :=
-  within (fun z => WithinClosure (L.CoupledFromEither W L' obs) z.2 x.2)
-    (fun _ _ inside step => match step with
-      | .inl ⟨_, same⟩ => Eq.subst (motive := fun h => WithinClosure (L.CoupledFromEither W L' obs)
-          h x.2) same.symm inside
-      | .inr affects => WithinClosure.trans (WithinClosure.of_rel affects.coupledFrom) inside)
-    (WithinClosure.refl _)
+  «所闭之逆».mp («保之所闭» (S := «逆» (L.CoupledFromEither W L' obs)) Prod.snd
+    (fun a _ step => match step with
+      | .inl ⟨_, same⟩ => Eq.subst (motive := fun z => «所闭» _ a.2 z) same.symm («所闭之自反» _ a.2)
+      | .inr affects => «缘在所闭» affects.coupledFrom) within)
 
 /-- **What the closure in time meets has a source within its coupling closure.** -/
 theorem ReachedInTime.withinCoupling {g : F} {T : Nat}

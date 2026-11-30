@@ -8,8 +8,8 @@
 
 | 步骤 | 耗时 | 你将直接核验的内容 |
 |---|---:|---|
-| [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`559` 闭包／`537` 核心／`36,944` 声明／`25,865` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
-| [第二步](#step-2) | 约 10 分钟 | 端到端追踪一条连通主张（`SeamLoop.recognition_backedge_witness`）：记录 → Lean 证明 → 篡改套件 → 外围隔离（`46/46`，`0` 过期） |
+| [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`560` 闭包／`538` 核心／`37,060` 声明／`25,961` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
+| [第二步](#step-2) | 约 10 分钟 | 端到端追踪一条连通主张（`SeamLoop.recognition_backedge_witness`）：记录 → Lean 证明 → 篡改套件 → 外围隔离（`48/48`，`0` 过期） |
 | [第三步](#step-3) | 约 15 分钟 | 守卫对齐运行时（`8` 项检查、`16` 示例、`9` 份风格化方案）与统一 `tools/daoli.py`、Ville 轨迹审计器（`NEVER_CERTIFIED_BY_FINITE_LOGS`）与 `-O` 下 `83/83` 项单元测试 |
 | [第四步](#step-4) | 约 15 分钟 | 复查被如实置前的失效预测与压力之壁（`UE31b`、`B4`/`B5` + `b5_controls.py`，以及前瞻真实学习者研究 `chosen_m = null` / `online_passed = false`） |
 | [第五步](#step-5) | 约 10 分钟 | 查验两道防火墙（`not_entails` 与规则 2 辨识边界）并填写独立盲读评分卡 |
@@ -41,10 +41,10 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 ```
 
 **确认：**
-- `status= passed`、`toolchain= leanprover/lean4:v4.30.0-rc2`、`receipt_utc= 20261130T144821.220152Z`、`prelude_only= True`。
-- `closure= 559`、`core= 537`、`decls= 36944`、`thms= 25865`，且 `authored_axioms= 0`。
+- `status= passed`、`toolchain= leanprover/lean4:v4.30.0-rc2`、`receipt_utc= 20261130T154309.281776Z`、`prelude_only= True`。
+- `closure= 560`、`core= 538`、`decls= 37060`、`thms= 25961`，且 `authored_axioms= 0`。
 - `generated_axiom_entries= 452`（`['propext']`）：自动生成的 Lean `injEq`／结构辅助声明，与 authored 核心声明分开记录，且未被任何 authored 核心声明引用。
-- *（可选，位于 60 分钟窗口之外）*：若要在本地通过 `make lean-check` 或 `BECOMING_FRESH=1` 从头重编全部 `559` 个闭包模块（`537` 个核心），请参阅单一重编参考 [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself)。
+- *（可选，位于 60 分钟窗口之外）*：若要在本地通过 `make lean-check` 或 `BECOMING_FRESH=1` 从头重编全部 `560` 个闭包模块（`538` 个核心），请参阅单一重编参考 [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself)。
 
 ---
 
@@ -57,7 +57,7 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 2. **阅读精确 Lean 证明头与见证：** 打开 [`SeamLoop.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L760-L826)（`sharedFacadePlant` 与 `recognition_backedge_witness`，第 760–826 行），直接验证：
    - 在同一共享受控对象上（`initPlant 6`，每步消耗 `2`，于 `t_dead = 3` 崩塌），读储备监视器 `stepViolationMonitor 1`（对 `BoundedLinearReserve 1` 可靠）在 `t_ref = 1` 证伪并切换至 `safeStep`，从而对所有 `t : Nat` 保持 `1 ≤ sub`。
    - 在完全相同的受控对象上，任何可靠的仅观监视器（对 `PlantPremise` 可靠）直至 `t = 3` 均维持未决（`.u`），永不切换，并落至 `sub = 0`。
-3. **运行去假设篡改测试套件（`-O` 下配合 Lean `v4.30.0-rc2`）并核验外围隔离（`46/46`，`0` 过期）：**
+3. **运行去假设篡改测试套件（`-O` 下配合 Lean `v4.30.0-rc2`）并核验外围隔离（`48/48`，`0` 过期）：**
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest experiments/hard-unknowns/test_seam_loop_tampers.py -v
@@ -71,7 +71,7 @@ python3 -B experiments/integrated-correction/general-framework/generative-basis/
 
 **确认：**
 - [`test_seam_loop_tampers.py`](../../experiments/hard-unknowns/test_seam_loop_tampers.py) 中全部 `6` 项、[`test_universal_kernel_tampers.py`](../../tools/research/tests/test_universal_kernel_tampers.py) 中全部 `7` 项、[`test_evaluative_independence_tampers.py`](../../experiments/hard-unknowns/test_evaluative_independence_tampers.py) 中全部 `18` 项、[`test_scale_irreducibility_tampers.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py) 中全部 `14` 项、[`test_open_ontology_tampers.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/test_open_ontology_tampers.py) 中全部 `20` 项局域篡改测试（含 `5/5` 模块与 `4/4` 探针正对照及 `18/18` 证明体规则九连接），以及 [`test_concern_emergence_tampers.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/test_concern_emergence_tampers.py) 中全部 `24` 项全诊断局域篡改测试（含 `5/5` 模块与 `14/14` 正对照含 `CM1`/`CM2` 及 `20/20` 证明体规则九连接）均通过——并与 `test_core_kernel_i_rule9.py`（`6/6`）、`test_operational_space_tampers.py`（`9/9`）与 `test_constructive_synthesis_tampers.py`（`12/12`）共同确认基线 `0` 公理干净编译、向下引用 `Becoming.Kernel.*`/`Becoming.Frame` 的规则九常量依赖、通用参数独立 `not_entails`、`OperationalSpace`/`ConstructiveSynthesis`/`ScaleIrreducibility`/`OpenOntology`/`OpenConcern` `L1`–`L3` 界限，以及对削弱假设篡改的拒绝。
-- `check_periphery.py --check-stale` 在 [`periphery-manifest.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json) 全部 `44` 个 Mathlib `v4.30.0-rc2` 模块（`2` 项 `L0-universal` [`OperationalSpace`、`UniversalKernel`] + `5` 项 `L1-L3-constructive` [`GenerativeViability`、`ScaleIrreducibility`、`OpenOntology`、`ConstructiveSynthesis`、`OpenConcern`] + `13` 项 `L2-continuous` + `1` 项 `L3-operator` `QuantumOperatorLayer` + `16` 项 `bridges-domain`）与 `2` 个非 Mathlib `v4.30.0-rc2` 模块（`bridges-legacy`）上报告 `"total": 46, "stale_count": 0`。
+- `check_periphery.py --check-stale` 在 [`periphery-manifest.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json) 全部 `46` 个 Mathlib `v4.30.0-rc2` 模块（`2` 项 `L0-universal` [`OperationalSpace`、`UniversalKernel`] + `5` 项 `L1-L3-constructive` [`GenerativeViability`、`ScaleIrreducibility`、`OpenOntology`、`ConstructiveSynthesis`、`OpenConcern`] + `13` 项 `L2-continuous` + `1` 项 `L3-operator` `QuantumOperatorLayer` + `16` 项 `bridges-domain`）与 `2` 个非 Mathlib `v4.30.0-rc2` 模块（`bridges-legacy`）上报告 `"total": 48, "stale_count": 0`。
 
 ---
 
