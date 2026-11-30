@@ -499,7 +499,7 @@
         "Becoming.PathLaxSim.unit_stride_certificate",
         "Becoming.LaxSim.certifiedSet_toPath"
       ],
-      "sha256": "79f71720264dd2de2ff5254c09d7b5af0d2312cfba53f8acd2d24570e4722386"
+      "sha256": "14e55c1b5a5e91a30c70e926c7de7c3289b290f9fab1aac2a5e869eb180dba52"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean",
@@ -670,12 +670,6 @@
       "sha256": "7b62ec8240179549f318c65c325ea0f078e5b3952caf54542c23e61ddd9574c9"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "role": "receipt",
-      "sha256": "b567297066585cecc650102011a8c3737269e9bbc1e4c19018111171a402c14e",
-      "declarations": []
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenLaxComposition.lean",
       "role": "proof",
       "sha256": "c2d29bd837b855e10d094abdbf00d2426c299922ddcd132e620286a81a7f5c6a",
@@ -686,7 +680,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FamilyLaxViability.lean",
       "role": "proof",
-      "sha256": "7a0c6fd9bef169ab3cc54cd516867adbae838f7fab4796c38873157263a5c0b0",
+      "sha256": "9b2d403302ccfcc90f66cdab17bafc7b82bcf5dbe081707ba3eb29f446a63c86",
       "declarations": [
         "Becoming.Viability.certificate_pooled_iff",
         "Becoming.JoinClosed.pooled_kernel",
@@ -736,6 +730,12 @@
         "Becoming.SwitchedDrainWitness.narrowSim",
         "Becoming.SwitchedDrainWitness.narrow_unit_certifies"
       ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "baf5506060fc63675f27595d3593cb4f07086d02ec3630d8b956388a7b791faf",
+      "declarations": []
     }
   ],
   "proof_bindings": [
@@ -785,6 +785,13 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenLaxComposition.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.OpenLaxComposition",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FamilyLaxViability.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.FamilyLaxViability",
       "success_pointer": "/status",
       "success_value": "passed"
     }

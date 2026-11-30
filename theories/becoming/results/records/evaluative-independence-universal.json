@@ -310,13 +310,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "b567297066585cecc650102011a8c3737269e9bbc1e4c19018111171a402c14e",
+      "sha256": "baf5506060fc63675f27595d3593cb4f07086d02ec3630d8b956388a7b791faf",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
-      "sha256": "3465dc4678de1457ddaaef6634c16c3d485e4271fa142538e538635396944cec",
+      "sha256": "27597719e51576efd6af36538315198c33c7d826e2dcbffed710bdb00760c56b",
       "declarations": []
     }
   ],

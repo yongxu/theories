@@ -124,7 +124,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/updates-keep-free-verification.json",
       "role": "receipt",
-      "sha256": "83f7c326d0c70775933987c5e6f5e2fb3d678c6416813bf819728d938f14c2b5"
+      "sha256": "bd3f503b93e75a539360e6d4b1b72dc151286002fe6c489a356c045171c0f65e"
     },
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",

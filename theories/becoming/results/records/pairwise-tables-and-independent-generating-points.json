@@ -257,7 +257,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/generated-cones-verification.json",
       "role": "receipt",
-      "sha256": "7a5a6fc6f7166d49306fc83566abf104ff3f4628bb6270054cd7cb0ad9780d0b"
+      "sha256": "bcaac2ce2b275aa1055297d510e86e75745857f55bc15ed1315c6bb4355fbef9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finite-separation-verification.json",
@@ -267,7 +267,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finitely-generated-cones-verification.json",
       "role": "receipt",
-      "sha256": "c217eae2c5a88804b4e69a9159a8b6627864a0545a3d9fd9a199b6c3c7b344fd"
+      "sha256": "96954f2230cd616265d0e1bdcafb513ecf152a4d5cec9e52dcca922cd978caa1"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/pairwise-tables-2026-11-30/README.md",

@@ -276,7 +276,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "7da46558bf9826c0efc05f5c9fccd8a26268b39a0b039d6e5c7337f43b33b0e5"
+      "sha256": "c2704658c5c61a3e17e32d35e59cbd3858783deb50ba3ba1313752dc7b1d71bb"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",
