@@ -59,6 +59,8 @@ PW note §2-§3 held that need reaches contemporaries and predecessors, never su
 - related, not a proved adapter: [feeding-from-a-step](feeding-from-a-step.md). The closure from a step, shrinking as feeding stops; here the closure up to a step, holding only what gives by then.
 - related, not a proved adapter: [reach-past-ones-own-end](reach-past-ones-own-end.md). Where the reach past one's own end comes from instead: a line under a class coarser than the organism, continuing past it.
 
+**Used by:** [joining-read-forward-in-time](joining-read-forward-in-time.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

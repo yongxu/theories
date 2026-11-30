@@ -96,7 +96,7 @@ The selection term compares offspring numbers for the same inherited drawing mar
   - Preserved conditions: The prefix has balance, a positive shortfall while the gate is met, and enough steps by drawDeadline. [SelectionHorizon.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean)
 - related, not a proved adapter: [a-rule-read-with-or-against-its-share](a-rule-read-with-or-against-its-share.md). On offspring counts, a rule read from the share can sustain one kind’s advantage or keep both kinds in the population, depending on its direction and the gaps between readings.
 
-**Used by:** [a-certified-drain-lets-nothing-outlast-its-stock](a-certified-drain-lets-nothing-outlast-its-stock.md)
+**Used by:** [a-certified-drain-lets-nothing-outlast-its-stock](a-certified-drain-lets-nothing-outlast-its-stock.md) · [a-lineage-open-to-inflow](a-lineage-open-to-inflow.md)
 
 <a id="sources--来源"></a>
 ### Sources

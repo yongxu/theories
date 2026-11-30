@@ -54,7 +54,7 @@ Canonical source: [WhatLasts.lean](../../../../experiments/integrated-correction
 <a id="next--下一步"></a>
 ## Next
 
-Joining read forward in time; how wholes are founded by several parts, and how parts first come to live as one.
+Wanted. Necessary renewer conditions under lasting, sharp late loop windows and eventual reach without a uniform delay bound.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -71,6 +71,10 @@ To read the theorem on a community or an economy, a reader must recognise closur
   - Input: Every member requires the shared condition at that step.
   - Preserved conditions: Closure, balance and positive uptake on the shared condition. [WhatLasts.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
 - related, not a proved adapter: [what-lasts-closes-loops-in-time](what-lasts-closes-loops-in-time.md). Loops in time, which do not join a composition into one.
+- related, not a proved adapter: [joining-read-forward-in-time](joining-read-forward-in-time.md). How long feeding takes to join a finite composition
+- related, not a proved adapter: [separately-renewing-parts-come-to-live-as-one](separately-renewing-parts-come-to-live-as-one.md). When separately renewing parts come to live as one
+
+**Used by:** [joining-read-forward-in-time](joining-read-forward-in-time.md) · [wholes-whose-members-move](wholes-whose-members-move.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -92,7 +96,8 @@ Aliases: `loops do not join`, `a shared need gives a common feeder`, `异非相�
 - 30 November 2026. At Ren's word "Yes, take them up and finish elegantly.", row EV26 showed that no condition on the totals and the shared needs decides joining read forward: shared needs are read off the web and the totals, and on one web the same formations, takes, totals and shared needs come with all four members within each other's feeding closures where all renew the shared condition, and not where one renews it for all.
 - 30 November 2026. At Ren's word "Yes, take them up and finish elegantly.", row EV27 showed that kinds join as members do: chains of shared needs join wholes, kinds among them, read either way in their own summed flow, carried by the grammar's closure along a map, and two kinds every two of whose members share a need need not be one piece read forward.
 - 30 November 2026. At Ren's word "please, push to the end, find the full theory", row EV28 answered EV27's question on joining read forward, near-definitionally: one giver per link suffices, such a link being a feeding, and where members give only to conditions they require such chains are exactly it; shared needs are not necessary, gifts joining without any.
+- 1 December 2026. EV29 links the new results and narrows the next question to the cases listed above.
 
 </details>
 
-Documentary review UTC: `2026-11-30T17:30:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T22:23:37+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -83,6 +83,8 @@ In shares of the total, C > M·O reads as the others holding less than 1/(M+1). 
 - related, not a proved adapter: [a-reading-against-the-share-does-not-ratchet](a-reading-against-the-share-does-not-ratchet.md). Orders successive readings when the share rises. The half threshold here gives a condition for both kinds to keep a share.
 - related, not a proved adapter: [fixation-with-selection](fixation-with-selection.md). Counts the weights of histories that fix either kind when a population of fixed size replaces one member at a time.
 
+**Used by:** [when-a-follower-outgrows-a-competitor](when-a-follower-outgrows-a-competitor.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

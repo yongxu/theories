@@ -85,7 +85,7 @@ To read the theorem on a living composition (the members of a metabolic network,
 - related, not a proved adapter: [where-a-formations-acts-return](where-a-formations-acts-return.md). The other case of the finite cycle law, at affecting.
 - related, not a proved adapter: [a-certified-drain-lets-nothing-outlast-its-stock](a-certified-drain-lets-nothing-outlast-its-stock.md). The negative counterpart: on a drained condition nothing outlasts the stock.
 
-**Used by:** [a-composition-runs-down-or-renews-in-time](a-composition-runs-down-or-renews-in-time.md) · [wholes-close-loops-in-time-at-their-own-scale](wholes-close-loops-in-time-at-their-own-scale.md) · [wholes-summed-into-a-flow-of-their-own](wholes-summed-into-a-flow-of-their-own.md)
+**Used by:** [a-composition-runs-down-or-renews-in-time](a-composition-runs-down-or-renews-in-time.md) · [a-lineage-open-to-inflow](a-lineage-open-to-inflow.md) · [joining-read-forward-in-time](joining-read-forward-in-time.md) · [separately-renewing-parts-come-to-live-as-one](separately-renewing-parts-come-to-live-as-one.md) · [wholes-close-loops-in-time-at-their-own-scale](wholes-close-loops-in-time-at-their-own-scale.md) · [wholes-last-where-no-member-does](wholes-last-where-no-member-does.md) · [wholes-summed-into-a-flow-of-their-own](wholes-summed-into-a-flow-of-their-own.md) · [wholes-whose-members-move](wholes-whose-members-move.md)
 
 <a id="sources--来源"></a>
 ### Sources

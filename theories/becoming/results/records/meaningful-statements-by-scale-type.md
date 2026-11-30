@@ -78,7 +78,7 @@ Stevens's scale types (1946) and the meaningfulness criterion of representationa
 - **formal-reuse**: [classification-robust-generative-comparison](classification-robust-generative-comparison.md). listing_needed's reflexivity clause is Lexical.Above.irrefl, from the record's lexical order.
 - related, not a proved adapter: [what-discrete-steps-and-whole-amounts-represent](what-discrete-steps-and-whole-amounts-represent.md). An endless strict descent has no whole-number reading there (Amounts.no_whole_reading), the dual of no_representation_above_ascent; it is stronger and is cited, not restated.
 
-**Used by:** [two-person-rankings-under-comparability](two-person-rankings-under-comparability.md)
+**Used by:** [the-normal-equations-solved](the-normal-equations-solved.md) · [two-person-rankings-under-comparability](two-person-rankings-under-comparability.md)
 
 <a id="sources--来源"></a>
 ### Sources

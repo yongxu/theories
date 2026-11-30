@@ -46,7 +46,7 @@ Canonical source: [Reproduction.lean](../../../../experiments/integrated-correct
 <a id="next--下一步"></a>
 ## Next
 
-Mutation both ways; mutation with drift; an independent review.
+Wanted. Mean and stationary spread under joint selection and two-way mutation in a freshly sampled cohort, and an independent review.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -64,8 +64,9 @@ Mutation-selection balance (Haldane 1927) and the error threshold (Eigen 1971): 
   - Preserved conditions: None. [SelectionTerm.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionTerm.lean)
 - related, not a proved adapter: [additive-part-of-offspring-variance](additive-part-of-offspring-variance.md). The selection side of the same step, bounded through any carried amount.
 - related, not a proved adapter: [selection-term-over-generations](selection-term-over-generations.md). Price's equation with its transmission term.
+- related, not a proved adapter: [selection-and-mutation-in-sampled-generations](selection-and-mutation-in-sampled-generations.md). Selection and mutation in sampled generations
 
-**Used by:** [two-kinds-breeding-into-each-other-forget-their-start](two-kinds-breeding-into-each-other-forget-their-start.md)
+**Used by:** [selection-and-mutation-in-sampled-generations](selection-and-mutation-in-sampled-generations.md) · [two-kinds-breeding-into-each-other-forget-their-start](two-kinds-breeding-into-each-other-forget-their-start.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -91,7 +92,8 @@ Aliases: `mutation`, `mutation-selection balance`, `error threshold`, `突变`, 
 - 6 November 2026, board item LM: the helper lemmas this record lists are stated once now, in Prelude, Flow, Change or Laws, or are Lean's own and dropped from the lists; the names changed and no law did.
 - 7 November 2026, CX: this said ranking goes through the comparison C, where a ranking of courses needs C or a premise in its place (07 §4), the correction LM1 made in other records; corrected. No law, premise or proof changed.
 - 9 November 2026, board item WB: the ethics' framing re-said on Ren's words of 8–9 November 2026 (sources/15-codex-theory-conversations/2026-11-08-within-becoming-no-should.md): the two premises named as the readings the ranking results use, a ranking held by whoever ranks, no warrant from outside sought; no change to the claim, its hypotheses or its Lean.
+- 1 December 2026. EV29 links the new results and narrows the next question to the cases listed above.
 
 </details>
 
-Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T22:23:37+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

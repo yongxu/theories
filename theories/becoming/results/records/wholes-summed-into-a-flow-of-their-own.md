@@ -43,7 +43,7 @@
 
 - Reading the summed need, which counts every listed member active or not, as the test for a condition shared out among members, where a member's need of a condition it does not require is zero, and a reading bounded by an active requirer as one for a condition all can meet at once, is a reading, not a theorem; rivalry in the flow is carried by what is taken.
 - The netted flow can hide feeding within a whole and between wholes; of the lasting premises, balance passes to it and consumption and feeding need not. Reading it as the whole seen from outside is a reading.
-- Stated for flow-wide premises. Premises about particular formations are supplied at the wholes' scale; laws reading support both ways need a reading bounded and covering (argued). Not treated: a grouping that changes with the step beyond its per-step laws; joining read forward in time; the lasting laws beyond loops and kinds stated of the wholes' own flow, and the dependence failure jointly with consumption.
+- This result fixes the grouping. Need and support transfer under the separate bounds and covers in the laws above. For the ending applications the bounded reading suffices under their own activity, consumption and feeder hypotheses.
 - **Counterexample:** Two formations each giving to the other's condition and neither to its own make one whole that is fed by itself: a premise that no member gives to its own condition does not pass to the whole. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WholeFlows.lean)
 - **Counterexample:** Two formations sharing one condition standing at one, each needing one unit of it, exchange nothing: the flow balances, only active formations give and take, and activity needs support; the whole they make is active and, needing two under the summed reading, is not supported: support does not pass up under it, jointly with balance and with only active formations giving and taking, nothing exchanged. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WholeFlows.lean)
 - **Counterexample:** Each of two formations gives the two conditions together at most one unit a step; the whole they make gives two: a capacity need not pass at the same bound. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WholeFlows.lean)
@@ -63,7 +63,7 @@ Canonical source: [WholeFlows.lean](../../../../experiments/integrated-correctio
 <a id="next--下一步"></a>
 ## Next
 
-A grouping that changes with the step; joining read forward in time; the lasting laws beyond loops and kinds at the wholes' scale; how wholes are founded.
+Wanted. Collapsed closure for an identified moving whole, passage of continuation classes and multi-step drains and kind laws through a change of grouping.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -80,6 +80,11 @@ Reading organs as sums of cells, or firms as sums of their units, a reader must 
   - Input: The wholes' flow meets those premises with the wholes as its list.
   - Preserved conditions: Wholes listed without repeats holding every formation taking part; a member for each whole. [WhatLasts.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
 - related, not a proved adapter: [wholes-close-loops-in-time-at-their-own-scale](wholes-close-loops-in-time-at-their-own-scale.md). Loops of wholes read off the members, each a loop of the wholes' own flow (WholeLoopInTime.flow).
+- related, not a proved adapter: [wholes-whose-members-move](wholes-whose-members-move.md). Wholes whose members move
+- related, not a proved adapter: [wholes-last-where-no-member-does](wholes-last-where-no-member-does.md). Feeding loops of wholes through complete member turnover
+- related, not a proved adapter: [separately-renewing-parts-come-to-live-as-one](separately-renewing-parts-come-to-live-as-one.md). When separately renewing parts come to live as one
+
+**Used by:** [joining-read-forward-in-time](joining-read-forward-in-time.md) · [separately-renewing-parts-come-to-live-as-one](separately-renewing-parts-come-to-live-as-one.md) · [wholes-as-units-of-selection](wholes-as-units-of-selection.md) · [wholes-last-where-no-member-does](wholes-last-where-no-member-does.md) · [wholes-whose-members-move](wholes-whose-members-move.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -102,7 +107,8 @@ Aliases: `the flow of the wholes`, `整体之流`, `what passes to a whole`, `Be
 - 30 November 2026. At Ren's word "Yes, take them up and finish elegantly.", row EV26 stated, for the flow-wide premises of the core's lasting laws, which further laws of the members pass to the wholes' own flow, with a whole's need made a reading: balance at every step, acting and taking (up), closed unions of wholes, feeding closures (one way), shared needs and, under a reading covering its givers, the certificate of a drain pass; activity needing support passes up under readings bounded by an active requirer, exactly for a reading not varying with the level, for dependence alone, and down under readings covering each active member, the summed reading covering each listed member; the absence of self-feeding does not pass, whatever the reading.
 - 30 November 2026. At Ren's word "Yes, take them up and finish elegantly.", row EV27 took up what EV26 left: a level read against a whole by halves, so need read without activity passes by the reading (kept and renewed up under bounded readings, down under covering ones; consumed the other way; broken exactly, lost down); counting by the wholes' sizes (never more without end by construction; the members' takers regrouped; upper bounds passing; a capacity as g·m, not necessarily at g); kinds of wholes through the grouping, with the kinds loop; the netted flow, balancing alike, feeding only where the summed one does, able to hide feeding within a whole.
 - 30 November 2026. At Ren's word "please, push to the end, find the full theory", row EV28 pushed EV27's open items to the end: balance adds nothing to the dependence bound, and at a web frozen at the step its failure holds jointly with every lasting premise; lost dependence is exact under the reading of the neediest and otherwise need not pass up; where wholes are listed afresh at each step, the per-step laws pass and members more without end make wholes with a bound on their taking members more without end; netting hides feeding between wholes too, its loops are summed loops, and over the whole of everything it reads a condition's fall and rise. Chapter 04 gathers the laws of rows EV17–EV28.
+- 1 December 2026. EV29 links the new results and narrows the next question to the cases listed above.
 
 </details>
 
-Documentary review UTC: `2026-11-30T14:00:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T22:23:37+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

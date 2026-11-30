@@ -69,6 +69,8 @@ To read the theorem across scales (cells and organs, organisms and populations, 
 - related, not a proved adapter: [what-lasts-closes-loops-in-time](what-lasts-closes-loops-in-time.md). The members' scale: loops of feeding in time within every length·w steps.
 - related, not a proved adapter: [what-lasts-is-fed-from-within-through-a-loop](what-lasts-is-fed-from-within-through-a-loop.md). Loops of feeding with time collapsed.
 
+**Used by:** [wholes-last-where-no-member-does](wholes-last-where-no-member-does.md) · [wholes-whose-members-move](wholes-whose-members-move.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

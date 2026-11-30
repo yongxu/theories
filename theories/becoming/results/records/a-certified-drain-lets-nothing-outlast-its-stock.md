@@ -76,6 +76,8 @@ A drain corresponds to a kind whose draw on a condition, while the condition sti
 - related, not a proved adapter: [a-composition-runs-down-or-renews-in-time](a-composition-runs-down-or-renews-in-time.md). Unfed windows or loops in time at every window, with unfed windows in place of certified drains.
 - related, not a proved adapter: [what-lasts-is-fed-from-within-through-a-loop](what-lasts-is-fed-from-within-through-a-loop.md). The positive counterpart: what consumes beyond its stocks has been fed from within, through a loop.
 
+**Used by:** [a-lineage-open-to-inflow](a-lineage-open-to-inflow.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

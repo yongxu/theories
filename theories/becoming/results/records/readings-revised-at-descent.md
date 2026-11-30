@@ -83,7 +83,7 @@ Reading (from recollection): the share law is Price's equation with mutation as 
 - related, not a proved adapter: [where-a-reading-locks](where-a-reading-locks.md). Where a region of readings is closed under revision.
 - related, not a proved adapter: [a-narrow-reading-in-a-commons](a-narrow-reading-in-a-commons.md). The share's course on a generated world.
 
-**Used by:** [a-narrow-reading-in-a-commons](a-narrow-reading-in-a-commons.md) · [where-a-reading-locks](where-a-reading-locks.md)
+**Used by:** [a-narrow-reading-in-a-commons](a-narrow-reading-in-a-commons.md) · [when-a-follower-outgrows-a-competitor](when-a-follower-outgrows-a-competitor.md) · [where-a-reading-locks](where-a-reading-locks.md)
 
 <a id="sources--来源"></a>
 ### Sources

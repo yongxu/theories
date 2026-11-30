@@ -48,7 +48,7 @@ Canonical source: [Drift.lean](../../../../experiments/integrated-correction/gen
 <a id="next--下一步"></a>
 ## Next
 
-Drift with selection in one draw (the fixing share with selection); mutation (transmission not exact); the time to fixation; an independent review.
+Wanted. Time to fixation beyond the bounds, general exact fixation under selection in larger cohorts, and an independent review.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -71,8 +71,9 @@ The neutral fixation probability of the Wright-Fisher model (Kimura 1962; Moran 
 - related, not a proved adapter: [drift-offspring-sampled](drift-offspring-sampled.md). One generation of sampling, here iterated.
 - related, not a proved adapter: [selection-within-and-among-groups-of-any-sizes](selection-within-and-among-groups-of-any-sizes.md). Ending among groups uses up the differences it acts on; drift uses up variation too.
 - related, not a proved adapter: [fixation-with-selection](fixation-with-selection.md). With selection in the draw, replacement one at a time: the fixing share within a bound of a potential's ratio that falls geometrically where a is positive.
+- related, not a proved adapter: [selection-and-mutation-in-sampled-generations](selection-and-mutation-in-sampled-generations.md). Selection and mutation in sampled generations
 
-**Used by:** [fixation-with-selection](fixation-with-selection.md)
+**Used by:** [fixation-with-selection](fixation-with-selection.md) · [selection-and-mutation-in-sampled-generations](selection-and-mutation-in-sampled-generations.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -96,7 +97,8 @@ Aliases: `fixation by drift`, `neutral fixation probability`, `漂变导致的�
 - 22 October 2026, EV13-EV16: related record fixation-with-selection added (study section 368); its laws and their statements are unchanged.
 - 26 October 2026, board item DF1b (study section 422): The Lean gives finite two-sided bounds after k generations (Drift.fixation, Drift.varied_vanishes); the limit is read from them, as chapter 04 says. The statement gives the bounds, law 5 marks the limit as their reading, and the related note on selection gives its bound. The statement names the first kind, as Drift.fixation does, and the bound with selection falls geometrically where a is positive.
 - 6 November 2026, board item LM: the helper lemmas this record lists are stated once now, in Prelude, Flow, Change or Laws, or are Lean's own and dropped from the lists; the names changed and no law did.
+- 1 December 2026. EV29 links the new results and narrows the next question to the cases listed above.
 
 </details>
 
-Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T22:23:37+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

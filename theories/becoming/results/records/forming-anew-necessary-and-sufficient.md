@@ -55,7 +55,7 @@ Inheritance as transmission of what the parent uses: a trait is passed on where 
 - related, not a proved adapter: [civilization-thought-on-the-spine](civilization-thought-on-the-spine.md). States a gap its map found (entries weishi-shiqi-wu-yin).
 - related, not a proved adapter: [dependence-formed-from-drawing](dependence-formed-from-drawing.md). Where depending and drawing part at the giver.
 
-**Used by:** [dependence-formed-from-drawing](dependence-formed-from-drawing.md)
+**Used by:** [dependence-formed-from-drawing](dependence-formed-from-drawing.md) · [separately-renewing-parts-come-to-live-as-one](separately-renewing-parts-come-to-live-as-one.md)
 
 <a id="sources--来源"></a>
 ### Sources

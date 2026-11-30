@@ -86,6 +86,8 @@ The two-kind case of the convergence of proportions under a fixed primitive nonn
 - **formal-reuse**: [recurrence-without-premise](recurrence-without-premise.md). A course is Law.orbit of one generation; bracketed shifts it by Law.orbit_shift.
 - related, not a proved adapter: [rate-of-a-nonnegative-web-read-off-positive-profiles](rate-of-a-nonnegative-web-read-off-positive-profiles.md). The same kind of step read as a real matrix of any size: its rate, positive eigenvector and Perron root; this record states in counts, for two kinds, the settling of proportions that one does not.
 
+**Used by:** [selection-and-mutation-in-sampled-generations](selection-and-mutation-in-sampled-generations.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

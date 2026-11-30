@@ -33,7 +33,7 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- Selection in sampled generations (Wright-Fisher with selection), where the fixation share has no closed count.
+- Replacement here is one member at a time. The fresh-cohort comparison now has finite bounds and an exact size-two case from a mixed pair.
 - Weights that depend on more than the count, such as on time or the history, and mutation with drift.
 - Which history happens: the counts weigh histories; a result that ranks courses states the order its theorem takes.
 - **Counterexample:** The favoured kind is not sure to fix: from i its loss weighs at least b^i times every later history (Replacement.lost_ge). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Drift.lean)
@@ -50,7 +50,7 @@ Canonical source: [Drift.lean](../../../../experiments/integrated-correction/gen
 <a id="next--下一步"></a>
 ## Next
 
-Selection in sampled generations; mutation with drift; the time to fixation; an independent review.
+Wanted. Exact fixation in larger freshly sampled cohorts, the time to fixation and an independent review.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -69,8 +69,9 @@ The Moran process with selection (Moran 1958): fixation probability (1 - (b/a)^i
 - related, not a proved adapter: [fixation-by-drift](fixation-by-drift.md). Drift alone: the share fixing the first kind at most its starting share and within a geometrically falling bound of it.
 - related, not a proved adapter: [drift-offspring-sampled](drift-offspring-sampled.md). One sampled generation undoing selection.
 - related, not a proved adapter: [drawn-shaping-drawn-one-at-a-time](drawn-shaping-drawn-one-at-a-time.md). A rule read at each count drawn one member at a time: the stag hunt of drawn shaping on this chain.
+- related, not a proved adapter: [selection-and-mutation-in-sampled-generations](selection-and-mutation-in-sampled-generations.md). Selection and mutation in sampled generations
 
-**Used by:** [drawn-shaping-drawn-one-at-a-time](drawn-shaping-drawn-one-at-a-time.md)
+**Used by:** [drawn-shaping-drawn-one-at-a-time](drawn-shaping-drawn-one-at-a-time.md) · [selection-and-mutation-in-sampled-generations](selection-and-mutation-in-sampled-generations.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -96,7 +97,8 @@ Aliases: `fixation with selection`, `Moran fixation probability`, `replacement o
 - 6 November 2026, board item LM: the helper lemmas this record lists are stated once now, in Prelude, Flow, Change or Laws, or are Lean's own and dropped from the lists; the names changed and no law did.
 - 7 November 2026, CX: this said ranking goes through the comparison C, where a ranking of courses needs C or a premise in its place (07 §4), the correction LM1 made in other records; corrected. No law, premise or proof changed.
 - 9 November 2026, board item WB: the ethics' framing re-said on Ren's words of 8–9 November 2026 (sources/15-codex-theory-conversations/2026-11-08-within-becoming-no-should.md): the two premises named as the readings the ranking results use, a ranking held by whoever ranks, no warrant from outside sought; no change to the claim, its hypotheses or its Lean.
+- 1 December 2026. EV29 links the new results and narrows the next question to the cases listed above.
 
 </details>
 
-Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T22:23:37+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
