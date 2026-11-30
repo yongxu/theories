@@ -67,6 +67,7 @@ Readings, each a recognition (rule 2). "Never stake what you cannot lose", its d
 - **formal-reuse**: [fulfillment-chance-floor](fulfillment-chance-floor.md). Weighted.mass_mono bounds masses of included events.
 - related, not a proved adapter: [mean-and-typical-growth-on-a-course](mean-and-typical-growth-on-a-course.md). The all-in stake survives only on all-win courses, a ruin with no recovery step; here the level recovers and is still ruined in time.
 - related, not a proved adapter: [reserve-defers-ending](reserve-defers-ending.md). A reserve defers an ending deterministically; here a balanced margin defers it by time of order m² and no longer.
+- related, not a proved adapter: [a-holding-kept-all-along-a-line](a-holding-kept-all-along-a-line.md). Two readings of one landed first-passage law at unit steps (ConditionalWeights.fallsWithin): ruin of a margin in time, and loss of a holding all along a line.
 
 <a id="sources--来源"></a>
 ### Sources
@@ -86,6 +87,7 @@ Aliases: `a balanced margin runs out in time while its mean is kept`, `balanced 
 ### History
 
 - 1 December 2026 (row FW6, wave one of the frontier of wisdom, claimed at Ren's word "Yes, start wave one"): drafted from the module, its implementer's report, an independent second read and the fixes made after it; the record uses the corrected statements. Corrections taken: ruin in time fails under favourable drift (the wall renamed no_ruin_under_favour), not "balance is needed for ruin"; the lower side that exit-from-a-margin lacks is supplied for unit steps of equal weight only, so that record's does_not_show line narrows to the unequal-step case and is not removed; the upper-wall count is bounded by the identity that keeps the mean, not by the kept mean. Draft; status set to recorded-checked, and the receipt hash and proof bindings confirmed, with the core receipt at landing. AI-written.
+- 1 December 2026, rows FW6 and FW8: related link to a-holding-kept-all-along-a-line, both resting on the same first-passage law.
 
 </details>
 

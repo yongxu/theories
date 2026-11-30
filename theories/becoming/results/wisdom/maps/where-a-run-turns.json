@@ -1,8 +1,8 @@
 {
  "record": "where-a-run-turns",
  "owner": "WD",
- "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md)",
- "checked_by": "a second Opus session for row WD, 1 December 2026, entry by entry against the Lean (SECOND-READ-1.md, SECOND-READ-2.md); its fixes applied by row WD's session",
+ "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md); updated by Codex for row WD after train TR-30M",
+ "checked_by": "Opus sessions for row WD, 1 December 2026, entry by entry against the Lean (tmp/wisdom-domains-2026-11-29/maps/SECOND-READ-1.md, SECOND-READ-2.md; for row WDL's laws, tmp/wisdom-domains-2026-11-29/wdl/SECOND-READ-MAPS.md); their fixes applied by row WD's session",
  "entries": [
   {
    "id": "order-kept-one-way",
@@ -39,8 +39,7 @@
    "extent": "every",
    "basis": "class",
    "declarations": [
-    "Becoming.BandRest.rests_on_band",
-    "Becoming.LastChange.StillFrom"
+    "Becoming.BandRest.rests_on_band"
    ],
    "witness": {
     "kind": "argued",
@@ -103,12 +102,53 @@
    "extent": "every",
    "basis": "class",
    "declarations": [
-    "Becoming.RunTurns.regime_turn_overcompensates",
-    "Becoming.RegimeMargin.step"
+    "Becoming.RunTurns.regime_turn_overcompensates"
    ],
    "witness": {
     "kind": "lean",
     "name": "Becoming.RunTurns.ThreeCycle.cycle"
+   }
+  },
+  {
+   "id": "fall-then-rise-levels",
+   "kind": "region",
+   "where": {
+    "en": "A step g on natural levels starts at x with g(x) ≤ x. At some step n the level rises strictly.",
+    "zh": "自然数水平上的步 g 从 x 出发，g(x) ≤ x，在某一步 n 水平严格上升。"
+   },
+   "proves": {
+    "en": "Before n there are successive levels a, b, the higher first, with b < a and g(a) < g(b). Every such run has a strict fall immediately followed by a strict rise.",
+    "zh": "在 n 之前必有相邻两水平 a、b，较高者在先，且 b < a、g(a) < g(b)。每个这样的运行都有一次严格下降，紧接着严格上升。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.TurnsBothWays.FallThenRise.names_levels"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "The period-three regime of RunTurns.ThreeCycle: draw H = 1, giving(0) = 3 and giving(z) = 0 for z > 0, step y ↦ (y − 1) + giving(y − 1). ThreeCycle.cycle gives the run from 1 as 1, 3, 2, 1, so the step sends 1 to 3, 3 to 2 and 2 to 1. Start at x = 3: g(3) = 2 ≤ 3, so the first step does not raise the level. The run is 3, 2, 1, 3, and at n = 2 the level rises strictly from 1 to 3. At k = 1 the levels 2 > 1 fall, and their images 1 < 3 rise. Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "fall-then-rise-regime",
+   "kind": "region",
+   "where": {
+    "en": "A fixed draw H leaves the natural-number remainder y = x − H, and the next level is y + g(y). The first step does not raise the starting level and step n raises the level strictly.",
+    "zh": "固定抽取 H 后余下 y = x − H（自然数减法），下一水平为 y + g(y)。第一步未使起点水平上升，第 n 步使水平严格上升。"
+   },
+   "proves": {
+    "en": "In every such run some consecutive levels a, b before n satisfy b < a. The first leaves more after the draw, b − H < a − H, yet receives less, g(a − H) < g(b − H).",
+    "zh": "每个这样的运行在 n 之前都有相邻两水平 a、b，b < a。先者在抽取后余下更多，b − H < a − H，所得却更少，g(a − H) < g(b − H)。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.TurnsBothWays.FallThenRise.regime_overcompensates"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "The period-three regime of RunTurns.ThreeCycle: draw H = 1, giving(0) = 3 and giving(z) = 0 for z > 0, next level (y − 1) + giving(y − 1). ThreeCycle.cycle gives the run from 1 as 1, 3, 2, 1, so the step sends 3 to 2, 2 to 1 and 1 to 3. Start at x = 3: the first step gives 2 ≤ 3. The run is 3, 2, 1, 3, rising strictly at n = 2. At k = 1 the levels are a = 2 > b = 1, with remainders a − 1 = 1 > b − 1 = 0, and giving(1) = 0 < giving(0) = 3. Argued, not stated in Lean."
    }
   },
   {
@@ -131,8 +171,117 @@
     "Becoming.BandRest.rests_on_band"
    ],
    "witness": {
-    "kind": "argued",
-    "detail": "hi = 2 and the step g x = 2 − x: it reverses the order (a ≤ b ≤ 2 gives 2 − b ≤ 2 − a) and keeps the band (x ≤ 2 gives 2 − x ≤ 2). From x = 0 the run is 0, 2, 0, 2, … (period two); from x = 1 it is 1, 1, … (at rest); in both the state at n + 2 equals that at n from n = 4 on. Argued, not stated in Lean."
+    "kind": "lean",
+    "name": "Becoming.TurnsBothWays.StrictReversal.three_levels"
+   }
+  },
+  {
+   "id": "strict-order-reversal",
+   "kind": "region",
+   "where": {
+    "en": "A step g strictly reverses the natural levels from 0 through hi: for every a < b ≤ hi, g(b) < g(a). Its images may lie outside the band.",
+    "zh": "步 g 严格反转从 0 到 hi 的自然数水平的次序：凡 a < b ≤ hi，皆有 g(b) < g(a)。其像可以在带外。"
+   },
+   "proves": {
+    "en": "There is at most one fixed level in the band. For any fixed level f in the band and any other band level x, either x < f < g(x) or g(x) < f < x.",
+    "zh": "带内至多有一个不动水平。给定带内不动水平 f 及带内异于 f 的水平 x，必有 x < f < g(x) 或 g(x) < f < x。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.TurnsBothWays.StrictReversal.fixed_unique",
+    "Becoming.TurnsBothWays.StrictReversal.crosses_fixed"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.TurnsBothWays.StrictReversal.three_levels"
+   }
+  },
+  {
+   "id": "strict-reversing-band",
+   "kind": "region",
+   "where": {
+    "en": "A step g strictly reverses the natural levels 0 through hi and keeps them there. The start x is in this band.",
+    "zh": "步 g 严格反转从 0 到 hi 的自然数水平的次序，并保持此带。起点 x 在带内。"
+   },
+   "proves": {
+    "en": "Every such x satisfies g(x) + x = hi and g(g(x)) = x. For every k, the level at time 2k is x and at time 2k+1 it is g(x).",
+    "zh": "每个这样的 x 都满足 g(x) + x = hi、g(g(x)) = x。对每个 k，第 2k 步的水平为 x，第 2k+1 步为 g(x)。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.TurnsBothWays.StrictReversal.reflection",
+    "Becoming.TurnsBothWays.StrictReversal.involution",
+    "Becoming.TurnsBothWays.StrictReversal.orbit_even_odd"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.TurnsBothWays.StrictReversal.three_levels"
+   }
+  },
+  {
+   "id": "strict-fixed-start",
+   "kind": "region",
+   "where": {
+    "en": "The step strictly reverses and keeps the natural band 0 through hi. The start x ≤ hi is fixed, g(x) = x.",
+    "zh": "步严格反转并保持从 0 到 hi 的自然数带，起点 x ≤ hi 为不动水平，g(x) = x。"
+   },
+   "proves": {
+    "en": "At every even and odd time the level is x.",
+    "zh": "在每个偶数步和奇数步，水平都为 x。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.TurnsBothWays.StrictReversal.orbit_even_odd"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.TurnsBothWays.StrictReversal.three_levels"
+   }
+  },
+  {
+   "id": "strict-moving-start",
+   "kind": "region",
+   "where": {
+    "en": "The step strictly reverses and keeps the natural band 0 through hi. The start x ≤ hi satisfies g(x) ≠ x.",
+    "zh": "步严格反转并保持从 0 到 hi 的自然数带，起点 x ≤ hi 满足 g(x) ≠ x。"
+   },
+   "proves": {
+    "en": "From step zero every step changes the level and two steps return it. At every even time it is x and at every odd time it is g(x).",
+    "zh": "从第零步起，每一步水平都改变，两步后必回到原水平。每个偶数步水平为 x，每个奇数步为 g(x)。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.TurnsBothWays.StrictReversal.alternates",
+    "Becoming.TurnsBothWays.StrictReversal.orbit_even_odd"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.TurnsBothWays.StrictReversal.three_levels"
+   }
+  },
+  {
+   "id": "three-level-reflection",
+   "kind": "region",
+   "where": {
+    "en": "On 0, 1 and 2 take g(x) = 2 − x and start at 0.",
+    "zh": "在 0、1、2 三个水平上取 g(x) = 2 − x，从 0 出发。"
+   },
+   "proves": {
+    "en": "The step strictly reverses the order, keeps the band and fixes 1. At every even time the run is at 0 and at every odd time it is at 2.",
+    "zh": "该步严格反转次序、保持此带，并固定 1。运行在每个偶数步均处于 0，在每个奇数步均处于 2。"
+   },
+   "extent": "every",
+   "basis": "example",
+   "declarations": [
+    "Becoming.TurnsBothWays.StrictReversal.three_levels"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.TurnsBothWays.StrictReversal.three_levels"
    }
   },
   {
@@ -153,9 +302,7 @@
     "Becoming.RunTurns.ThreeCycle.keeps",
     "Becoming.RunTurns.ThreeCycle.cycle",
     "Becoming.RunTurns.ThreeCycle.returns",
-    "Becoming.RunTurns.ThreeCycle.neither",
-    "Becoming.RegimeMargin.step",
-    "Becoming.RegimeMargin.Keeps"
+    "Becoming.RunTurns.ThreeCycle.neither"
    ],
    "witness": {
     "kind": "lean",
@@ -211,7 +358,44 @@
    "declarations": [
     "Becoming.RunTurns.regime_turn_overcompensates",
     "Becoming.RegimeMargin.step_mono",
-    "Becoming.RegimeMargin.rests_within"
+    "Becoming.RegimeMargin.rests_within",
+    "Becoming.RegimeMargin.step",
+    "Becoming.RegimeMargin.Keeps"
+   ]
+  },
+  {
+   "id": "falling-levels-carried-back",
+   "kind": "decides",
+   "where": {
+    "en": "A run of natural levels whose first step does not raise it can rise at step n only if some earlier consecutive levels fall and their images rise. A step that preserves order carries a nonincreasing first step into nonincreasing steps throughout.",
+    "zh": "第一步不升的自然数水平运行，只有在此前有相邻两水平下降而其像上升时，才会在第 n 步上升。保持次序的步使从第一步起的不升一直持续。"
+   },
+   "form": "necessary",
+   "separates": [
+    "fall-then-rise-levels",
+    "order-kept-one-way"
+   ],
+   "declarations": [
+    "Becoming.TurnsBothWays.FallThenRise.names_levels",
+    "Becoming.BandRest.keeps_one_way"
+   ]
+  },
+  {
+   "id": "less-left-given-more",
+   "kind": "decides",
+   "where": {
+    "en": "Under a standing draw, a run whose first step does not raise it rises at step n only if, at two earlier consecutive levels, the larger remainder comes first and receives less than the smaller. Wherever giving is nondecreasing in the remainder, the step preserves level order (RegimeMargin.step_mono, a law of record where-a-run-of-a-regime-comes-to-rest), so no such pair exists and the run never rises (argued from regime_overcompensates). Necessary, not sufficient: giving that falls somewhere is not shown to make a run rise.",
+    "zh": "在固定抽取下，第一步不升的运行，只有在此前相邻两水平中较大的余量在先、所得却少于较小余量时，才会在第 n 步上升。凡所给随余量不减，步保持水平的次序（RegimeMargin.step_mono，记录 where-a-run-of-a-regime-comes-to-rest 之律），故不存在这样的一对，运行永不上升（由 regime_overcompensates 论证所得）。这是必要而非充分条件：并未证明所给在某处下降会使运行上升。"
+   },
+   "form": "necessary",
+   "separates": [
+    "fall-then-rise-regime",
+    "where-a-run-of-a-regime-comes-to-rest#regime-giving-rises"
+   ],
+   "declarations": [
+    "Becoming.TurnsBothWays.FallThenRise.regime_overcompensates",
+    "Becoming.RegimeMargin.step_mono",
+    "Becoming.RegimeMargin.step"
    ]
   },
   {
@@ -248,6 +432,40 @@
     "Becoming.RunTurns.reversing_period_two",
     "Becoming.RunTurns.ThreeCycle.neither",
     "Becoming.RunTurns.ThreeCycle.returns"
+   ]
+  },
+  {
+   "id": "strict-reversal-from-start",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever the step keeps a natural band and strictly reverses its order, two steps return every band start to itself. The period-three regime already fails this at its start of one.",
+    "zh": "凡步保持自然数带并严格反转带内次序，两步后每个带内起点都回到自身。三周期体制从一出发，两步后未回到一。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "strict-reversing-band",
+    "three-cycle"
+   ],
+   "declarations": [
+    "Becoming.TurnsBothWays.StrictReversal.involution",
+    "Becoming.RunTurns.ThreeCycle.cycle"
+   ]
+  },
+  {
+   "id": "fixed-or-moving",
+   "kind": "decides",
+   "where": {
+    "en": "On a band kept and strictly reversed by g, an even-time level differs from the following odd-time level exactly when g(x) ≠ x at the band start. In that case every step moves. When g(x) = x both parity values are x.",
+    "zh": "在 g 保持并严格反转的带内，一个偶数步水平与紧随其后的奇数步水平不同，当且仅当带内起点满足 g(x) ≠ x。此时每一步水平都改变；g(x) = x 时，奇偶步水平均为 x。"
+   },
+   "form": "exactly-where",
+   "separates": [
+    "strict-moving-start",
+    "strict-fixed-start"
+   ],
+   "declarations": [
+    "Becoming.TurnsBothWays.StrictReversal.orbit_even_odd",
+    "Becoming.TurnsBothWays.StrictReversal.alternates"
    ]
   }
  ]

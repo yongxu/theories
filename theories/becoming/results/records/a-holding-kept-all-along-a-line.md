@@ -70,6 +70,7 @@ Readings, each a recognition (rule 2). 一代不如一代, on its learning readi
 - **formal-reuse**: [conditioning-by-restriction](conditioning-by-restriction.md). The learner shares are ConditionalWeights shares, through mass_eq_total, mass_map and independentWeight.
 - related, not a proved adapter: [mean-and-typical-growth-on-a-course](mean-and-typical-growth-on-a-course.md). The all-in stake survives only on all-win courses, margin zero and no recovery step; here the line recovers and is kept or lost all along.
 - related, not a proved adapter: [reserve-defers-ending](reserve-defers-ending.md). A deterministic reserve bridging a gap, the deterministic analogue of the margin h.
+- related, not a proved adapter: [a-balanced-margin-runs-out-in-time](a-balanced-margin-runs-out-in-time.md). Two readings of one landed first-passage law at unit steps (ConditionalWeights.fallsWithin): loss of a holding all along a line, and ruin of a margin in time.
 
 <a id="sources--来源"></a>
 ### Sources
@@ -90,6 +91,7 @@ Aliases: `a holding kept all along a line`, `kept all along, not at the endpoint
 ### History
 
 - 1 December 2026 (row FW8, wave one of the frontier of wisdom, claimed at Ren's word "Yes, start wave one"): drafted from the module, its implementer's report, an independent second read and the fixes made after it; the record uses the corrected statements. Corrections taken: a kept share bounded below at every horizon holds exactly at and above the first rising size (not "a positive chance exactly above"); it tends to zero where u ≤ d with 0 < d; the endpoint share at the tie is one half at odd horizons; on learner histories keeping is read in time, the course reversed; the endpoint law is not a case of keeping. Draft; status set to recorded-checked, and the receipt hash and proof bindings confirmed, with the core receipt at landing. AI-written.
+- 1 December 2026, rows FW6 and FW8: related link to a-balanced-margin-runs-out-in-time, both resting on the same first-passage law.
 
 </details>
 

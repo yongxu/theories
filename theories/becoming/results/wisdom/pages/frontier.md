@@ -12,9 +12,9 @@ Each saying is read against the laws it bears on. **Proved** counts the links a 
 |---|---:|---:|
 | agreement | 46 | 5% |
 | scope | 207 | 20% |
-| situational | 15 | 1% |
-| divergence | 527 | 52% |
-| contrary-reading | 94 | 9% |
+| situational | 16 | 2% |
+| divergence | 525 | 52% |
+| contrary-reading | 95 | 9% |
 | no-counterpart | 122 | 12% |
 
 ## Each wisdom node: how much of it the laws prove
@@ -26,9 +26,9 @@ A wisdom node gathers sayings of many traditions on one matter, read against the
 | `w-passing-on` | 43 | 10 | 49 | 6 | 43 | 0 | 0 |
 | `w-judging-together` | 39 | 9 | 42 | 6 | 34 | 2 | 0 |
 | `w-ruin-and-time` | 35 | 8 | 36 | 7 | 26 | 1 | 0 |
-| `w-reversal` | 33 | 7 | 43 | 4 | 31 | 2 | 0 |
+| `w-reversal` | 33 | 7 | 43 | 4 | 30 | 2 | 0 |
 | `w-measure` | 26 | 8 | 26 | 2 | 21 | 0 | 3 |
-| `w-repair` | 25 | 9 | 28 | 2 | 23 | 0 | 2 |
+| `w-repair` | 25 | 9 | 28 | 2 | 22 | 1 | 2 |
 | `dt-ending-and-letting-go` | 8 | 4 | 10 | 0 | 10 | 0 | 0 |
 | `dt-practical-wisdom` | 7 | 4 | 7 | 1 | 4 | 0 | 2 |
 | `dt-flourishing-beyond-continuing` | 4 | 2 | 8 | 0 | 8 | 0 | 0 |
@@ -44,7 +44,7 @@ Laws that many sayings bear on but most of which they say more than, or other th
 | [where-a-formations-acts-return](../../records/where-a-formations-acts-return.md) | 18 | 0 | 18 | 0 |
 | [continuation-relative-to-a-class](../../records/continuation-relative-to-a-class.md) | 27 | 5 | 15 | 7 |
 | [self-concern-through-dependence](../../records/self-concern-through-dependence.md) | 23 | 9 | 14 | 0 |
-| [where-a-run-turns](../../records/where-a-run-turns.md) | 19 | 0 | 13 | 1 |
+| [where-a-run-turns](../../records/where-a-run-turns.md) | 19 | 0 | 12 | 1 |
 | [seeking-boundary](../../records/seeking-boundary.md) | 14 | 1 | 11 | 0 |
 | [what-the-dynamics-leave-open](../../records/what-the-dynamics-leave-open.md) | 20 | 0 | 10 | 10 |
 | [a-need-with-a-cap](../../records/a-need-with-a-cap.md) | 15 | 6 | 9 | 0 |
@@ -88,11 +88,11 @@ What the laws prove here, no saying in the store yet speaks to: a place to look 
 - [coupled-regimes](../../records/coupled-regimes.md) `fixed-state-stays`: Whole numbers, any givings and draws. A state the coupled step leaves as it is.
 - [coupled-regimes](../../records/coupled-regimes.md) `roles-exchanged`: Two conditions in any amounts with a draw, each draw taken first, as much as there is, each giving a law of what the draws leave of both; any start.
 - [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `identical-factors-tie`: A type whose up and down factors are both the holding factor c, at any weights p, q and any horizon n.
+- [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `both-factors-reach-holding`: The up and down wealth factors u and d and the holding factor c are natural numbers, with c ≤ u and c ≤ d. Draw weights and horizon are arbitrary.
 - [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `all-in-lives-only-on-all-wins`: An even-money stake of everything (factor 2 on a win, 0 on a loss), at any weights p (win) and q (loss) and any horizon n, every course present with product weights.
 - [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `edge-all-in-max-mean`: An even-money fixed stake a out of c with a ≤ c (factors c+a and c−a), and the win weight strictly above the loss weight: q < p.
 - [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `fair-weights-mean-tie`: One stated case: equal weights p = q = 1; staking nothing (factors 1 and 1) against staking everything (factors 2 and 0).
 - [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `reserve-stays-positive`: An even-money fixed stake a out of c that keeps a reserve: a < c (factors c+a and c−a).
-- [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `reserve-no-floor`: One stated case: a stake of 1 out of 3 (factors 4 and 2) on the course of losses only.
 - [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `kelly-stake-attains`: An even-money stake a out of c with a ≤ c, win weight at least loss weight (q ≤ p), S = p+q, and (p+q)·a = c·(p−q).
 - [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `other-stake-below-kelly`: An even-money stake a out of c with a ≤ c, q ≤ p, S = p+q, and (p+q)·a ≠ c·(p−q).
 - [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `kelly-ahead-on-grid`: The two-environment course model on the grid c = p+q, with q ≤ p; the Kelly stake p−q (factors 2p and 2q) against any other fixed even-money stake a ≤ p+q, a ≠ p−q.
@@ -101,10 +101,10 @@ What the laws prove here, no saying in the store yet speaks to: a place to look 
 - [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `numeraire-attained`: One stated case: p = q = c = 1, staking everything at every step.
 - [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `numeraire-walls`: Two stated one-step cases at p = q = 1: grid size c = 0 with stake 0; and c = 1 with a stake of 2, above the cap.
 - [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `copied-draw`: One stated case outside fresh draws: staking everything at p = 2, q = 1 over two steps, once with two fresh draws and once with one draw used twice.
-- [mutual-giving-after-a-breach](../../records/mutual-giving-after-a-breach.md) `restoring-round`: One round of the pair's step (each player gives if the partner last gave or the player pardons, unless the player errs), in which neither player errs and both pardon; any two last actions at the start.
 - [mutual-giving-after-a-breach](../../records/mutual-giving-after-a-breach.md) `other-round-from-withholding`: One round of the pair's step from mutual withholding, in which at least one player errs or at least one player refuses to pardon.
 - [mutual-giving-after-a-breach](../../records/mutual-giving-after-a-breach.md) `no-weight`: The pair's step with four independent draws a round (two error bits of error weight p and clean weight q, two pardon bits of pardon weight g and refusal weight h, the same weights for both players, natural numbers multiplied across players, draw types and rounds), where p and q are both zero or g and h are both zero.
 - [mutual-giving-after-a-breach](../../records/mutual-giving-after-a-breach.md) `no-pardon-kept-clean`: The pair's step with four independent draws a round (error:clean weights p:q, pardon:refusal weights g:h, the same for both players, multiplied across players, draw types and rounds), where pardon and error have no weight (g = 0, p = 0) and clean delivery and refusal do (q > 0, h > 0); the start is mutual giving.
+- [mutual-giving-after-a-breach](../../records/mutual-giving-after-a-breach.md) `zero-endpoint-floor`: Under the same independent draws, clean delivery or pardon has zero weight (q = 0 or g = 0). The other weights and the start are arbitrary.
 - [mutual-giving-after-a-breach](../../records/mutual-giving-after-a-breach.md) `unit-weights-two-rounds`: All four weights one (p = q = g = h = 1), from mutual withholding, over two rounds.
 - [odd-jury-error](../../records/odd-jury-error.md) `even-jury-ties`: One stated case outside the odd-size premise: two judges, correct weight 2, error weight 1, a tie counted as an error (at least one error).
 - [odd-jury-error](../../records/odd-jury-error.md) `majority-cycle`: One stated profile: three voters with the strict rankings A>B>C, B>C>A and C>A>B over three alternatives.
@@ -132,18 +132,32 @@ Credited, not yet judged: what each saying says brings its outcome. Where its li
 - `s-indian-yayati-fire` ([seeking-boundary](seeking-boundary.md)): Enjoying what is desired: Yayāti's line says enjoyment never stills desire (that desire grows by it like fire fed with ghee is the verse's second half, another claim; that he found it so after a thousand years is his recognition).
 - `s-european-ibsen-billing-majority-truth` (`w-judging-together`): The majority: that a view is held by the most is what gives it truth.
 - `s-european-ibsen-majority-never` (`w-judging-together`): The majority: being the many is what keeps it from being right. His speech grounds this in what the many are made of ('the stupid are the overwhelming majority').
+- `s-science-bet-hedging` (`w-passing-on`): Bet-hedging trades some mean reproductive output for a better long-run outcome across varying shared environments.
+- `s-african-tutu-ubuntu-restoration` (`w-repair`): Tutu grounds restoration in ubuntu and the wrongdoer’s capacity to change.
+- `s-chinese-kuanshu` (`w-repair`): The white paper names pardon as one form correction can take.
+- `s-economics-fork-transition-assurance` (`w-repair`): Actors feel compelled because holding back is said to lose them position even if they understand the danger.
 - `s-european-time-heals-quarrel` (`w-repair`): Time: the passing of time is what the proverb says heals every wound.
+- `s-philosophy-sspiral-belief-makes-trap` (`w-repair`): The ranking and expectation that abstention loses are said to make the race self-fulfilling.
 - `s-chinese-extremes` (`w-reversal`): The extreme itself: a thing's having developed to its utmost (極) is what brings the turn to the opposite.
+- `s-chinese-mencius-order-disorder` (`w-reversal`): Nothing in this sentence beyond the world's long existence (天下之生久矣): it names no cause of the turns. In the passage it opens (《滕文公下》), Mencius gives each order as brought by a sage's work (禹, 周公, 孔子) and each disorder as following the decline of the sages' way; that agent is the passage's further claim, not this saying's, and no law here proves or denies it.
 - `s-chinese-mencius-order-disorder` (`w-reversal`): The sentence sets the world’s long past beside the succession of order and disorder. It names no cause of the succession.
+- `s-chinese-mengzi-cites-wenwang` (`w-reversal`): The quoted ode invokes the High God’s command and the changing mandate to account for service to Zhou.
 - `s-chinese-pi-image` (`w-reversal`): Obstruction's coming to its end (否終): its having run to its extreme is what topples it; the question 何可長也 adds that its length cannot last.
 - `s-chinese-pi-tai` (`w-reversal`): Obstruction's reaching its extreme (否极): the extreme itself is what brings flow (泰).
 - `s-chinese-pi-tai` (`w-reversal`): Obstruction's reaching its extreme (否极): the extreme itself is what brings flow (泰).
+- `s-chinese-pi-top-line` (`w-reversal`): The upper line of 否 foretells the overturn of obstruction and joy afterward.
+- `s-chinese-return` (`w-reversal`): The Way’s motion is described as reversal or return; Wang Bi reads 反 as reliance on an opposite. The line names no step or start.
+- `s-chinese-shijing-wenwang-changing-mandate` (`w-reversal`): The ode sets the lords’ service to Zhou beside the inconstancy of Heaven’s mandate; whether the latter is also given as the ground is open.
 - `s-economics-infinite-growth-finite-planet` (`w-reversal`): Nothing beyond growth itself. The noun phrase names no condition that would carry growth on without end. In the reporter's paragraph the holders take 'more' as 'always better' and treat Earth's resources as boundless, which denies the saying's own condition, a finite planet.
 - `s-greek-empedocles-love-and-strife` (`w-reversal`): Love, as the power by which all things unite in one (and, in the sentence's other item, Strife as the power that bears them apart): an agent the saying adds.
+- `s-greek-plato-democracy-liberty` (`w-reversal`): Socrates attributes democracy’s dissolution to insatiable pursuit of freedom.
+- `s-greek-plato-oligarchy-wealth` (`w-reversal`): Socrates attributes oligarchy’s change into democracy to the rulers’ insatiable pursuit of wealth.
 - `s-greek-polybius-cycle` (`w-reversal`): Nature's arrangement (φύσεως οἰκονομία): the constitutions' own course of change, in VI.4–9 each form degenerating into the next.
 - `s-ai-alignment-asc-horizon-and-slack` (`w-ruin-and-time`): Winning itself: having won is what puts the winner under the obligation. The paragraph gives the mechanism as rivalry: winnings are inputs to the next round, and a winner who does not redeploy them is overtaken.
 - `s-economics-stocks-always-rise` (`w-ruin-and-time`): The long run: holding long enough is what the maxim gives as bringing the rise.
 - `s-economics-wamo-rational-ruin` (`w-ruin-and-time`): Rivalry: that a competitor stands after me and will take what I leave is what makes my restraint useless. In the full line, the competitor's price advantage is another clause.
+- `s-greek-thucydides-melos-hope` (`w-ruin-and-time`): Venturing from abundance is said to permit harm without ruin, and hope is called a comfort in danger.
+- `s-science-bet-hedging` (`w-ruin-and-time`): Bet-hedging trades some mean reproductive output for a better long-run outcome across varying shared environments.
 - `s-abrahamic-deut-prophecy` ([what-a-finite-history-refutes](what-a-finite-history-refutes.md)): The thing's not happening and not coming: the saying gives that as what shows the word is one the LORD has not spoken.
 - `s-chinese-guoyu-zhengyu-harmony` ([what-lasts-is-fed-from-within-through-a-loop](what-lasts-is-fed-from-within-through-a-loop.md)): Sameness itself: adding the same to the same (以同裨同), which Shi Bo's next sentence says is used up and cast aside (若以同裨同，盡乃棄矣).
 

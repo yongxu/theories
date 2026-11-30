@@ -30,8 +30,8 @@
 
 - That a natural chooser with no fixed prefix meets the premise at every world: one who stops reading a private signal once the public acts outweigh it meets it at a world whose acts before k already do, and at every world for no fixed k.
 - When an actual member stops reading its coupling at the histories it is shown: a premise here.
-- A position that depends on the world (a stopping time, the first member that stops reading its coupling at the history the world gives it), with or without persistence after it.
-- A probabilistic or total-variation form, a member's dependence on its coupling weighted over the histories reached.
+- A position that depends on the world (a stopping time, the first member that stops reading its coupling at the history the world gives it), with or without persistence after it; for one hearing rule a case is proved (verdicts-heard-in-turn-leave-a-floor-of-error, CascadeError.locked_wrong), not the general law.
+- A probabilistic or total-variation form, a member's dependence on its coupling weighted over the histories reached; for one hearing rule a counting form of the error is proved (verdicts-heard-in-turn-leave-a-floor-of-error).
 - That a pool's later selection keeps a coupling one member's act carries.
 - **Counterexample:** Against the converse of readsOnlyActsAlong_of_from, at k = 0: member 0 reading its coupling only after a non-empty list of earlier acts meets the premise at every world's reached histories, and the premise on every list fails (Turns.Unreached.along, Turns.Unreached.not_from). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReachedCascade.lean)
 
@@ -64,6 +64,7 @@ The deterministic form of an information cascade (Bikhchandani, Hirshleifer and 
   - Input: The same, with the premise asked at the acts one world gives.
   - Preserved conditions: None beyond the premise. [ReachedCascade.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReachedCascade.lean)
 - **formal-reuse**: [generalization-through-lumping](generalization-through-lumping.md). Training.Through, the selection through a relation of being alike.
+- related, not a proved adapter: [verdicts-heard-in-turn-leave-a-floor-of-error](verdicts-heard-in-turn-leave-a-floor-of-error.md). Members acting on a lead of two over the earlier acts: the premise here holds from the member at which a world's lead reaches two (CascadeError.locked_wrong, locked_right), a world-dependent position for that rule; some worlds never reach it.
 
 **Used by:** [verdicts-heard-in-turn-leave-a-floor-of-error](verdicts-heard-in-turn-leave-a-floor-of-error.md)
 
@@ -85,6 +86,7 @@ Aliases: `a cascade at the histories reached`, `所至之历上之级联`, `casc
 
 - 4 November 2026, board item TRL (RFZ's split: TR3's lemma 1 in REST-TR3-TR6, handed to this item; TR3's freeze stays with RFZ): added. The premise of readers reading readers asked only at the histories a world reaches, a weaker premise by a witness, Cascade's bytes unchanged; study section 507.
 - 4 November 2026, board item RFZ: TR3 frozen on this premise before any call to a model (experiments/formations-that-read/FREEZE-3.md); not run. REST-TR3-TR6.md re-pointed after reading against this record: it now says TR3 is frozen and this lemma proved, and nothing this record says changed. The statement and declarations are unchanged; next_delta's step is now TR3's run, which waits on Ren's yes.
+- 1 December 2026, row FW2: two does_not_show lines note that, for one hearing rule, a case of the world-dependent position and a counting form of the error are proved in verdicts-heard-in-turn-leave-a-floor-of-error; the general law is still not proved. Related link added. The statement and laws are unchanged.
 
 </details>
 
