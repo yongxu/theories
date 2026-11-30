@@ -1,6 +1,6 @@
-# Row LJ: joins between the layers (study folder, not landed)
+# Row LJ: joins between the layers (study folder)
 
-Board row LJ, claimed 30 November 2026 at Ren's word (`sources/15-codex-theory-conversations/2026-11-30-why-are-there-layers.md`). Four Mathlib-side Lean files, each a join between the zero-axiom relational core and the probability or operator packages that the fronts call L1, L2 and L3. They are kept here as built and read; they are not installed as a package, have no receipt, and nothing on the fronts cites them yet.
+Board row LJ, claimed 30 November 2026 at Ren's word (`sources/15-codex-theory-conversations/2026-11-30-why-are-there-layers.md`). Four Mathlib-side Lean modules, each a join between the zero-axiom relational core and the probability or operator packages that the fronts call L1, L2 and L3. They are installed as the package `LayerJoins` at `experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/`, each with a checker and a receipt, and recorded as `joins-between-the-layers`. This folder keeps the lanes' brief and the independent reader's wording.
 
 `BRIEF.md` is the lanes' shared brief with the first round's frozen targets. The files:
 
@@ -29,4 +29,4 @@ Each file was compiled alone against the built libraries (`lake +leanprover/lean
 
 ## Owed
 
-Installing the four as a package with checkers and receipts; records; the cells of the canonical map's §3.3 table brought to what is proved; the directory indexes for this folder.
+Rule 9 for `SharpCompatibility` (item 9 above), at the next renewal of the operator and operational packages' receipts; the cells of the canonical map's §3.3 table brought to what is proved, after row NPC's retirement of the cross-layer conjunctions.

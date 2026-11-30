@@ -56,7 +56,8 @@
       "package": "BecomingUniversal",
       "lake_libs": [
         "OperationalSpace",
-        "UniversalKernel"
+        "UniversalKernel",
+        "LayerJoins"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -64,7 +65,11 @@
       "description": "Mathlib Core Kernel II (OperationalSpace, 10 submodules (one of them the real ordered scale), 2 joins between them + root: Base-norm DPI, 4 matrix-free Tier +1 classicality predicates, Donsker-Varadhan theta in (0,infty], Willems dissipative small-gain, pure marginal factorization, commuting mixed-state broadcasting and a faithful qubit obstruction, L2/L3 sister models, four-quadrant conjunction) plus downward-inverted Tier 0b UniversalKernel (4 submodules + root).",
       "modules": [
         "OperationalSpace",
-        "UniversalKernel"
+        "UniversalKernel",
+        "LayerJoins.SureSafety",
+        "LayerJoins.SharpCompatibility",
+        "LayerJoins.ContextJoin",
+        "LayerJoins.DiagonalImage"
       ]
     },
     "L2-continuous": {

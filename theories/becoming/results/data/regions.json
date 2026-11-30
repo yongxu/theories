@@ -3111,6 +3111,11 @@
       "base": "periphery",
       "note": "Tier 0a Becoming.Frame + Tier 0b UniversalKernel (#20): proved-once DPI, ContractiveTube certificates, L3 commutant splits, and four classicality separations"
     },
+    "joins-between-the-layers": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "What a finite stochastic system surely keeps is the relational kernel of its support; a sharp effect has a joint table exactly under commutation; the integer square's lines are its jointly measurable pairs; the classical model is the diagonal states."
+    },
     "evaluative-independence-universal": {
       "region": "significance",
       "base": "general",
@@ -5872,6 +5877,26 @@
       "region": "knowing",
       "base": "periphery",
       "note": "Mathlib v4.30.0-rc2 periphery #20 (Tier 0b): cross-substrate DPI, ContractiveTube viability transfer, L3 commutant splits via Frame, and four classicality separations"
+    },
+    "LayerJoins.SureSafety": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "A guard is surely kept by a finite Markov kernel exactly where the core’s viability kernel of the support process holds."
+    },
+    "LayerJoins.SharpCompatibility": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "A Hermitian idempotent effect and any effect have a joint table exactly where their matrices commute."
+    },
+    "LayerJoins.ContextJoin": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "The core’s Mermin–Peres square in the operator model: lines as the jointly measurable pairs, line statistics on the core’s supports, and no classical readout model of them."
+    },
+    "LayerJoins.DiagonalImage": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "A density state is the diagonal embedding of a finite distribution exactly where its off-diagonal entries vanish."
     },
     "GenerativeViability": {
       "region": "knowing",
