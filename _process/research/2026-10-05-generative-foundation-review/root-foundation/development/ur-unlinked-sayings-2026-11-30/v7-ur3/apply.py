@@ -39,6 +39,7 @@ def main():
     unbound = [i for i, x in enumerate(source, 1) if x['wisdom'] is None]
     assert len(unbound) == len(meta['absent'])
     former_absent = dict(zip(unbound, meta['absent']))
+    correction = json.loads((HERE / 'upstream.json').read_text())
     modified = {}
     for p, r in pairs:
         n = p['line']
@@ -87,6 +88,9 @@ def main():
         if n in decisions and d['verdict'] != 'agree':
             addition += ' Blind read: ' + checks[n][1]['reason'] + ' Decision: ' + d['reason']
         link['note'] = old['note'].rstrip() + ' ' + addition
+        if n == correction['line']:
+            assert link['note'].count(correction['old']) == 1
+            link['note'] = link['note'].replace(correction['old'], correction['new'])
         source[n-1] = link
         modified[n] = link
         if link['relation'] == 'no-counterpart':
