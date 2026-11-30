@@ -222,8 +222,7 @@ Define partial traces $\operatorname{Tr}_B : M_{\mathrm{Fin}\,2 \times \mathrm{F
       $$\bigl(\operatorname{Tr}(\rho_+\, S_{\mathrm{CHSH}})\bigr).re = 2\sqrt{2} > 2.$$
       Consequently, $\rho_+$ is **neither separable nor realizable by any classical LHV model** (`¬ IsSeparable ρ_+`).
 
-3. **Proposition 3C (`three_layer_blindness_separation`):**
-   Unifies all three layers on one structural theorem:
+3. **Proposition 3C (three layers side by side; separate theorems, no single joining theorem):**
    - **Layer 1 (`Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2_coupled_fiber_split`):** deterministic projection `c2ProjMicro` agrees (`= 1`) while viability splits.
    - **Layer 2 (`ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split`):** `tvDist = 0` under `c2FinProj` while viability splits, yet every joint classical model obeys `lhv_chsh_le_two ≤ 2`.
    - **Layer 3 (`bell_local_marginals_blind_and_global_orthogonal` + `bell_chsh_eq_two_sqrt_two`):** $\rho_+, \rho_-$ have `traceDist = 0` on both local subsystems *and* `tvDist = 0` on joint $Z \otimes Z$ readouts, yet `traceDist(ρ_+, ρ_-) = 1` globally and $\rho_+$ violates `separable_chsh_le_two` ($2\sqrt{2} > 2$).
@@ -363,7 +362,7 @@ All four capabilities join back onto the frozen Layer 1 and Layer 2 modules thro
 | `KrausChannel (U × V) U V` | `kernelToKraus : FinKernel U V → KrausChannel ...` | `ObservationalFidelity.FinKernel U V` (`:422`), `pushKernel` (`:435`) **(Direct Call)** | `kernelToKraus_apply_diag` |
 | Commuting orthogonal projections `[P_a, Q_b] = 0` | Joint projective measurement `P_a * Q_b` | `ObservationalFidelity.FinDist (O_A × O_B)` & `pushforward` **(Direct Call)** | `commuting_observables_joint_dist` |
 | Type I `localSubalgebra I J` with $n_\alpha = 1$, glued `OpenComponent.compose C_A C_{A'}` (`Ext = Λ`) | $\mathcal{A} = Z(\mathcal{A}) \le \mathcal{A}'$, `edgeLaw : FinDist Λ` | `OpenComposition.OpenComponent` (`:123`), `compose` (`:259`), `composeContract` (`:274`) **(Direct Call)**; `widen_interface_heals_blindness` (`:2044`) **(Structural Analogue)** | `commutative_subalgebra_induced_openComponent`, `commutant_drain_blind_to_local`, `widening_subalgebra_heals_blindness` |
-| `bell_local_marginals_blind` + `separable_chsh_le_two` | Diagonal/separable bipartite state `diagState (p : FinDist (Fin 2 × Fin 2))` | `ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split` (`:239`) & `C2CoupledAlignmentWitness` (`OplaxHistory:296`) **(Direct Join)** | `three_layer_blindness_separation` & `diagonal_state_obeys_chsh_two` |
+| `bell_local_marginals_blind` + `separable_chsh_le_two` | Diagonal/separable bipartite state `diagState (p : FinDist (Fin 2 × Fin 2))` | `ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split` (`:239`) & `C2CoupledAlignmentWitness` (`OplaxHistory:296`) **(Direct Join)** | `diagonal_state_obeys_chsh_two` |
 | `petzChannel Φ σ` & `chi2Divergence` | Diagonal `(q, K)` → `bayesRecover q K` | `ObservationalFidelity.viability_risk_transfer_bound` (`:806`) **(Direct Call)**; `OplaxHistory.chi_bijective_iff_bc_all` (`RelSpan:749`) & `PacedStock.slack_certifies_fine_kernel` (`:639`) **(Structural Analogues)** | `petz_specializes_to_bayes`, `classical_bayes_petz_recovery_bound`, `kl_loss_margin_transfer`, `continuous_chi2_headroom_margin` |
 
 ---
@@ -398,11 +397,10 @@ All four capabilities join back onto the frozen Layer 1 and Layer 2 modules thro
    - `condExpChannel`, `condExp_is_cptp_projection`, `commutantCondExpChannel`, `edgeLaw : DensityState → FinDist Λ`.
    - `inducedLocalComponent` (`C_A`, `IntA`, `Ext = Λ`), `inducedCommutantComponent` (`C_{A'}`, `IntA'`, `Ext = Λ`), `composedSubalgebraComponent := OpenComponent.compose C_A C_{A'}`, `commutant_drain_blind_to_local`, `widening_subalgebra_heals_blindness`, nontrivial 2-sector witness (`dim Z(A) = 2`), and commutative ($n_\alpha = 1$) specialization.
 
-4. **`BellBlindness.lean`** (Capability 3 — imports `QuantumOperatorBase`, `Becoming.OplaxHistory`, `ObservationalFidelity`):
+4. **`BellBlindness.lean`** (Capability 3 — imports `QuantumOperatorBase`, `ObservationalFidelity`):
    - `bellPhiPlus`, `bellPhiMinus`, `partialTraceA`, `partialTraceB`.
    - `bell_local_marginals_blind_and_global_orthogonal` (`Tr_A = Tr_B = I₂/2`, `Tr(ρ_+ ρ_-) = 0`, `traceDist ρ_+ ρ_- = 1`, computational-basis marginal equals `diagLift fairBool`).
    - `lhv_chsh_le_two`, `separable_chsh_le_two` (with explicit `IsHermitian M`), `bell_chsh_eq_two_sqrt_two` ($2\sqrt{2} > 2$), `bell_not_separable`.
-   - `three_layer_blindness_separation` (joining `C2CoupledAlignmentWitness`, `zero_tv_does_not_prevent_fiber_viability_split`, and `bell_local_marginals_blind_and_global_orthogonal`).
 
 5. **`PetzRecovery.lean`** (Capability 4 — imports `QuantumOperatorBase`, `Becoming.OplaxHistory`, `Becoming.PacedStock`, `ObservationalFidelity`, plus prebuilt `Mathlib.Analysis.SpecialFunctions.Log.Deriv`):
    - `petzChannel`, `petz_is_cptp`, `petz_fixes_reference`, `petz_unitary_exact_recovery`, `petz_condExp_exact_recovery` (retaining `σ ∈ A`), `petz_ampDamp_nonrecovery_witness`.
@@ -411,7 +409,7 @@ All four capabilities join back onto the frozen Layer 1 and Layer 2 modules thro
    - `klDiv`, `bayesKernel`, `bayesRecover`, `classical_pinsker`, `classical_bayes_petz_recovery_bound`, `kl_zero_exact_reversibility`, `kl_loss_margin_transfer`.
 
 6. **`QuantumCommutativeBridge.lean`** (R4 Root / Unified Bridge — imports all of `IncompatibleObservables`, `SubalgebraBoundary`, `BellBlindness`, `PetzRecovery`):
-   - `diagState`, `kernelToKraus`, `diagState_traceDist_eq_tvDist`, `kernelToKraus_apply_diag`, `petz_specializes_to_bayes`, `diagonal_state_obeys_chsh_two`, `commutative_subalgebra_induced_openComponent`, and top-level `three_layer_operator_synthesis`.
+   - `diagState`, `kernelToKraus`, `diagState_traceDist_eq_tvDist`, `kernelToKraus_apply_diag`, `petz_specializes_to_bayes`, `diagonal_state_obeys_chsh_two`, and `commutative_subalgebra_induced_openComponent`.
 
 ### 6.3 Pure-Stdlib Python Countermodel Verification Plan (Stage 2 Companion)
 A self-contained pure-stdlib Python script `verify_countermodels.py` (no external `numpy` dependency, `-O`-safe, exit `0`) under `quantum-operator-layer/` will exhaustively verify all exact numeric witnesses and adversarial falsifiers:

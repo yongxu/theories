@@ -33,7 +33,7 @@ The OpenOntology package belongs to the L1–L3 constructive layer. The receipt 
 | L1 | [OpenOntology/ScaleCondensation.lean](OpenOntology/ScaleCondensation.lean) | 61 / 119 / 244 | `Becoming.«定后遍后则核为其内最粗同行之类»`, `Becoming.ProjectedLaws.reduced_law_exists_iff`, `GenerativeViability.boundary_sweet_spot_sandwich` |
 | L2 | [OpenOntology/ContinuousCondensation.lean](OpenOntology/ContinuousCondensation.lean) | 18 / 42 / 167 | `GenerativeViability.viable_kernel_via_slack_refinement`, `UniversalKernel.ContractiveTube.certifies_kernel` |
 | L3 | [OpenOntology/OperatorTower.lean](OpenOntology/OperatorTower.lean) | 35 / 57 / 108 | `QuantumOperatorLayer.widening_subalgebra_heals_blindness` |
-| L1–L3 | [OpenOntology/CrossLayerCondensation.lean](OpenOntology/CrossLayerCondensation.lean) | 10 / 21 / 75 | `Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails`, `ObservationalFidelity.kernel_contraction_tube_via_metricLaxSim`, `QuantumOperatorLayer.luders_nondisturb_iff_commute`, `UniversalKernel.universalKernel_root_conjunction`, `Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold` |
+| L1–L3 | [OpenOntology/CrossLayerCondensation.lean](OpenOntology/CrossLayerCondensation.lean) | 8 / 19 / 72 | `Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails`, `ObservationalFidelity.kernel_contraction_tube_via_metricLaxSim` |
 | Root | [OpenOntology.lean](OpenOntology.lean) | 0 / 0 / 0 | — |
 
 The receipt records 18 target–dependency pairs. Each pair gives the target theorem and the module owning each constant. [open-ontology-verification.json](open-ontology-verification.json)
