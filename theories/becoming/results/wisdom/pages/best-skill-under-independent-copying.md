@@ -6,20 +6,9 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4 | 3 | 4 | 0 | 1 | 2 | 1 | 3 of 4 |
+| 3 | 3 | 2 | 3 | 0 | 0 | 2 | 1 | 3 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
-
-## Where the sayings meet it
-
-### Sanskrit (`san`)
-
-#### indian/brahmanical/bhagavad-gita
-
-- <span lang="san-Latn">sa kāleneha mahatā yogo naṣṭaḥ paraṃtapa</span>  
-  Bhagavad Gītā, 4.1–3, words of 4.2, c. 200 BCE–200 CE; cited; saying `s-indian-gita-transmission`, independent line 571
-  - **scope** (read under the wisdom `w-passing-on`, of which this law is a case): Kṛṣṇa says the teaching was lost over time despite its line of transmission. — A copying model supplies specific conditions for loss across cohorts. Re-read under the defined relations (registry at 2fabada680): The loss of yoga over a long succession carries the possibility that a lineage loses what its predecessors carried, with no extra account in this line of why the loss occurred. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
-  - **checked** by a second reader
 
 ## Where they diverge from it or read it contrary
 
@@ -39,11 +28,11 @@ An independent line counts sayings that come from one another (translation, comm
   - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): The idiom speaks of a pupil who surpasses a teacher. The copying model compares a learner’s score and the best score in a cohort with the teacher’s level. — The dictionary marks the idiom 褒義, praising the pupil’s achievement. The account distinguishes what an individual pupil can achieve from what a cohort can expect. For one learner with gain weight a below loss weight b, PassingOn.one_learner_falls gives a lower expected score. With a>0, first_rising_size gives a threshold k for the expected best. Any pupil with positive gain weight can surpass the teacher, even in a cohort smaller than k. Even at N≥k, best_cons gives a lower best score on the all-loss course, of independent weight b^N, positive when b>0. (read by astra (row WD))
   - **checked** by a second reader
 
-### English (`eng`)
+### Sanskrit (`san`)
 
-#### ai-alignment/context-runtimes
+#### indian/brahmanical/bhagavad-gita
 
-- <span lang="eng-Latn">Don&#x27;t describe your internal state, just make a narrative to the next agent so it will behave just like you</span>  
-  theories/context-as-existence-runtimes/README.md, What Ren actually demanded; Genealogy 2024-06-22 and 2026-04-28; Claims V.398-400; lost item 40 · crosswalk cx-ctxrt-narrative-handoff-soul, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-ctxrt-narrative-handoff-soul`, independent line 53
-  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): Identity handed on as narrative; a text that restores 势 and 'soul'. — Stands in theories/becoming/history/MEMORY-CORRECTION-AND-SUCCESSION.md ('Selective reuse in actual fresh contexts') for the packet form, and in sources/12-claude-ai-chats as the README cites it for the narrative and 势 prompts. 势 in the live account is 06's reading of classical texts, not this. The nearest study gave 24 fresh contexts an archived acquired packet and read selective reuse; it is in history and tests correction, not selfhood. Live laws on transmission concern dependences and procedures on models, not a text restoring a disposition. 'Soul' is a layer the account does not assert. Transmission's forms are leads, not targets, so none is claimed. Relation scope → divergence at the blind second read (r-ws-second-reader-2026-11-30), its reason accepted: Asking for a narrative that makes the next agent 'behave just like you' seeks a faithful single copy; the law is about the best of independent copies exceeding the teacher, which the saying does not carry. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30)
-  - relation adopted from the second reader by the link's owner (Asking for a narrative that makes the next agent 'behave just like you' seeks a faithful single copy; the law is about the best of independent copies exceeding the teacher, which the saying does not carry.)
+- <span lang="san-Latn">sa kāleneha mahatā yogo naṣṭaḥ paraṃtapa</span>  
+  Bhagavad Gītā, 4.1–3, words of 4.2, c. 200 BCE–200 CE; cited; saying `s-indian-gita-transmission`, independent line 571
+  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): Kṛṣṇa says the teaching was lost over time despite its line of transmission. — A copying model supplies specific conditions for loss across cohorts. Re-read under the defined relations (registry at 2fabada680): The loss of yoga over a long succession carries the possibility that a lineage loses what its predecessors carried, with no extra account in this line of why the loss occurred. Version 4 re-read: step 3, scope → divergence. Copying can lower skill, mutation can reduce a carrier share, and faithful reconstruction can pass a procedure on. Together they leave open whether this particular inherited teaching was actually lost over time. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30)
+  - **checked** by a second reader

@@ -10,11 +10,11 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 1 of 1 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
-## Where the sayings meet it
+## Where they diverge from it or read it contrary
 
 ### Pali (`pli`)
 
@@ -22,5 +22,5 @@ An independent line counts sayings that come from one another (translation, comm
 
 - <span lang="pli-Latn">Yato ca kho tvaṁ, mahārāja, accayaṁ accayato disvā yathādhammaṁ paṭikarosi, taṁ te mayaṁ paṭiggaṇhāma. Vuddhihesā, mahārāja, ariyassa vinaye, yo accayaṁ accayato disvā yathādhammaṁ paṭikaroti, āyatiṁ saṁvaraṁ āpajjatī”ti.</span>  
   Dīgha Nikāya · Sāmaññaphalasutta, DN 2 §100.2–100.3, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim through `bilara` at `exact`; saying `s-buddhist-acknowledging-a-wrong`, independent line 299
-  - **scope** (read under the wisdom `w-repair`, of which this law is a case): The Buddha accepts the king’s acknowledgment of killing his father. — The opportunity already lost matters even when a new interaction becomes possible. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30 (agree))
+  - **divergence** (read under the wisdom `w-repair`, of which this law is a case): The Buddha accepts the king’s acknowledgment of killing his father. — The opportunity already lost matters even when a new interaction becomes possible. Version 4 re-read: step 3, scope → divergence. Pardon and delivery can restart exchange, and repeated errors can end it. The Buddha accepts an acknowledgment made in accordance with the discipline and calls acknowledgment, amends and future restraint growth under that discipline. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30 (agree); v4 re-read r-wd-v4-2026-11-30)
   - **checked** by a second reader

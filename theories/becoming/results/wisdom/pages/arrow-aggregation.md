@@ -6,7 +6,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 2 | 3 | 0 | 0 | 3 | 0 | 2 of 3 |
+| 2 | 2 | 1 | 2 | 0 | 0 | 2 | 0 | 1 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -18,21 +18,12 @@ An independent line counts sayings that come from one another (translation, comm
 
 - *the original is withheld (copyright)*  
   Britain Yearly Meeting, Quaker faith & practice, §3.06, 20th century; collected in the 1995 edition; withheld (copyright), Britain Yearly Meeting, online book of discipline; saying `s-abrahamic-quaker-discernment`, independent line 277
-  - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): Friends can accept the clerk’s minute while personal opinions differ. — Discernment of God’s will gives acceptance a meaning distinct from ranking or voting. (read by astra (row WD))
+  - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): Friends can accept the clerk’s minute while personal opinions differ. — Discernment of God’s will gives acceptance a meaning distinct from ranking or voting. Version 4 re-read: step 3, divergence unchanged. The meeting explicitly declines a vote and can accept a minute despite continuing dissent. It grounds that practice in seeking God's will, which neither a majority count nor Arrow's conditions settle. (read by astra (row WD); v4 re-read r-wd-v4-2026-11-30)
   - second reader could not judge (Text withheld for copyright with no rendering, and I do not know Quaker faith & practice 3.06 verbatim with confidence.)
 
 #### african/akan/asante
 
 - *the original is withheld (copyright)*  
   Kwasi Wiredu, Democracy and Consensus in African Traditional Politics, Opening §§1–5 and account of Asante political organization, a course all can act on while still differing., late 20th century; withheld (copyright), English essay, sections on consensus and Asante political organization; saying `s-african-wiredu-asante-consensus`, independent line 701
-  - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): Wiredu distinguishes adopting one course from everyone privately holding one opinion. — A majority verdict alone cannot express that distinction. Re-read under the defined relations (registry at 2fabada680): With the text absent, Wiredu's Democracy and Consensus, opening §§1–5 and the Asante account, makes finding a course everyone can act on despite continued disagreement a goal beyond counting assent or aggregating preferences. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
-  - **checked** by a second reader
-
-### Standard Arabic (`arb`)
-
-#### abrahamic/islamic/quran
-
-- <span lang="arb-Arab" dir="rtl">وَأَمْرُهُمْ شُورَىٰ بَيْنَهُمْ</span>  
-  Qur’an, 42:38, early 7th century CE; stored, verbatim; saying `s-abrahamic-q-consultation`, independent line 229
-  - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): Consultation describes a community’s conduct. — The case of aggregating judgments asks what a specified decision procedure can preserve. Re-read under the defined relations (registry at 2fabada680): The Qur'an makes consultation a mark of the community's conduct, a practice left open by the results about majorities and the aggregation of rankings. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): Wiredu distinguishes adopting one course from everyone privately holding one opinion. — A majority verdict alone cannot express that distinction. Re-read under the defined relations (registry at 2fabada680): With the text absent, Wiredu's Democracy and Consensus, opening §§1–5 and the Asante account, makes finding a course everyone can act on despite continued disagreement a goal beyond counting assent or aggregating preferences. Version 4 re-read: step 3, divergence unchanged. Wiredu contrasts a vote with reaching a decision that dissenters can act on. Neither majority blindness nor the decisive voter under Arrow's premises establishes that accommodation through deliberation. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30)
   - **checked** by a second reader

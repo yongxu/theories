@@ -10,24 +10,13 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 14 | 11 | 2 | 10 | 0 | 14 | 1 | 0 | 3 of 15 |
+| 14 | 11 | 2 | 10 | 0 | 11 | 4 | 0 | 3 of 15 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where the sayings meet it
 
 ### Literary Chinese (`lzh`)
-
-#### chinese/historiography/hanshu
-
-- <span lang="lzh-Hant">取有餘以補不足也。</span>  
-  漢書, 卷二十四上 食貨志, Li Kui’s graded buying and release, 1st–early 2nd century CE, reporting Warring States practice; stored, verbatim; saying `s-chinese-hanshu-likui-grain`, independent line 390
-  - **scope** (read under the wisdom `w-measure`, of which this law is a case): Buying ceases when prices level out and households have enough. — The reserve sustains households across harvests of unequal size. Re-read under the defined relations (registry at 2fabada680): Moving surplus grain to cover a shortfall carries part of the regulator's response to a gap, with nothing further about the correction's size, timing or stopping point. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
-  - **checked** by a second reader
-- <span lang="lzh-Hant">取有餘以補不足也。</span>  
-  漢書, 卷二十四上 食貨志, Li Kui’s graded buying and release, 1st–early 2nd century CE, reporting Warring States practice; stored, verbatim; saying `s-chinese-hanshu-likui-grain`, independent line 390
-  - **scope** (read under the wisdom `w-ruin-and-time`, of which this law is a case): Setting aside grain for later years of scarcity. — Buying in abundant years rebuilds a reserve that can be released in lean years. The optimum cases require an explicit horizon, renewal rule and valuation. Re-read under the defined relations (registry at 2fabada680): Using surplus grain to cover later shortages adds a policy for redistributing harvests through time beyond what a specified valuation makes optimal to draw or retain. Version 2 re-read: step 1, rejudged from step 2 at step 4 — Buying from surplus and releasing against shortage opposes the deviation on either side, without stating a delay bound or prescribing a new end in these words; case changed from horizon-optima-hold-the-greatest-renewal, valuing-what-is-left-at-the-horizon, keeping-forgoes-the-renewal-at-the-need, optima-rebuild-a-depleted-base to two-sided-regulation-and-late-reading. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - not read by a second reader
 
 #### chinese/historiography/shiji
 
@@ -81,13 +70,6 @@ An independent line counts sayings that come from one another (translation, comm
 
 ### English (`eng`)
 
-#### philosophy/selfishness-and-value-frames
-
-- <span lang="eng-Latn">the gap between the world&#x27;s rate of change and the regulator&#x27;s update rate</span>  
-  theories/selfishness-spiral-and-narrative-value-frames/README.md, Loop 4; claims 76-80, 83, 85-88 · crosswalk cx-sspiral-consensus-lag, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-philosophy-sspiral-consensus-lag`, independent line 142
-  - **scope** (read under the wisdom `w-measure`, of which this law is a case): Loop 4: the regulator's update rate must match the world's. — Regulation failing outright when the update rate falls behind, where the laws give a wider band; the gap as the space in which selection for selfishness runs; the historical-regulator story; complexity outrunning understanding as a claim about societies; every regulation perceived as an attack inside the captured frame; runaway and collapse. A bound relating lateness, disturbance and band, the exact threshold at which a late relay still settles, and the pace at which a slower level can read a faster; none needs an exponential premise. Re-read under the defined relations (registry at 2fabada680): The source says selfishness compounds in the gap between social change and institutional updates, an additional consequence beyond the wider band required when observations arrive late. Version 2 re-read: step 4 — Consensus lag names the delay in a regulator’s reading and leaves out the band width required at that delay. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - relation adopted from the second reader by the link's owner (The gap between the world's rate of change and the regulator's update rate names the record's late-reading point (a rule reading l steps late against drift d needs a band at least 2(l+1)d wide), for a society's consensus code, without the exact band law or the two-sided part.)
-
 #### science/physiology/homeostasis
 
 - <span lang="eng-Latn">cooperating factors brought into action at the same time or successively</span>  
@@ -111,5 +93,25 @@ An independent line counts sayings that come from one another (translation, comm
 
 - <span lang="eng-Latn">the speed of the governing organizations&#x27; understanding reality only grows in a sub-linear speed</span>  
   theories/keep-the-possibility-space-open/README.md, The argument, Model lag; claims 52-54 · crosswalk cx-kpso-model-lag, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-philosophy-kpso-model-lag`, independent line 133
-  - **divergence** (read under the wisdom `w-measure`, of which this law is a case): Model lag: acting faster than a model can be kept true. — The empirical claim of exponential against sub-linear growth, and that continuing is madness. No test of it is reported. Bounds in place of 'faster': what a lag costs and what stretch suffices. Re-read under the defined relations (registry at 2fabada680): A late observation constrains regulation, but the stated sublinear growth of institutional understanding relative to exponential social complexity remains an empirical rate claim. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - **divergence** (read under the wisdom `w-measure`, of which this law is a case): Model lag: acting faster than a model can be kept true. — The empirical claim of exponential against sub-linear growth, and that continuing is madness. No test of it is reported. Bounds in place of 'faster': what a lag costs and what stretch suffices. Re-read under the defined relations (registry at 2fabada680): A late observation constrains regulation, but the stated sublinear growth of institutional understanding relative to exponential social complexity remains an empirical rate claim. Version 4 re-read: step 3, divergence unchanged. Delay imposes a minimum width on a protected band. Exponential social complexity and sublinear institutional understanding are two specific growth rates that the delay law does not give. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30)
   - **checked** by a second reader
+
+#### philosophy/selfishness-and-value-frames
+
+- <span lang="eng-Latn">the gap between the world&#x27;s rate of change and the regulator&#x27;s update rate</span>  
+  theories/selfishness-spiral-and-narrative-value-frames/README.md, Loop 4; claims 76-80, 83, 85-88 · crosswalk cx-sspiral-consensus-lag, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-philosophy-sspiral-consensus-lag`, independent line 142
+  - **divergence** (read under the wisdom `w-measure`, of which this law is a case): Loop 4: the regulator's update rate must match the world's. — Regulation failing outright when the update rate falls behind, where the laws give a wider band; the gap as the space in which selection for selfishness runs; the historical-regulator story; complexity outrunning understanding as a claim about societies; every regulation perceived as an attack inside the captured frame; runaway and collapse. A bound relating lateness, disturbance and band, the exact threshold at which a late relay still settles, and the pace at which a slower level can read a faster; none needs an exponential premise. Re-read under the defined relations (registry at 2fabada680): The source says selfishness compounds in the gap between social change and institutional updates, an additional consequence beyond the wider band required when observations arrive late. Version 2 re-read: step 4 — Consensus lag names the delay in a regulator’s reading and leaves out the band width required at that delay. Version 4 re-read: step 3, scope → divergence. A late regulator faces a wider attainable band and can still settle. The saying gives a rate condition for social regulation and identifies the lag as the space in which selfishness compounds. Observation delay alone specifies neither. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
+  - second reader reads it as **scope** (disagree): The gap between the world's rate of change and the regulator's update rate names the record's late-reading point (a rule reading l steps late against drift d needs a band at least 2(l+1)d wide), for a society's consensus code, without the exact band law or the two-sided part.
+
+### Literary Chinese (`lzh`)
+
+#### chinese/historiography/hanshu
+
+- <span lang="lzh-Hant">取有餘以補不足也。</span>  
+  漢書, 卷二十四上 食貨志, Li Kui’s graded buying and release, 1st–early 2nd century CE, reporting Warring States practice; stored, verbatim; saying `s-chinese-hanshu-likui-grain`, independent line 390
+  - **divergence** (read under the wisdom `w-measure`, of which this law is a case): Buying ceases when prices level out and households have enough. — The reserve sustains households across harvests of unequal size. Re-read under the defined relations (registry at 2fabada680): Moving surplus grain to cover a shortfall carries part of the regulator's response to a gap, with nothing further about the correction's size, timing or stopping point. Version 4 re-read: step 3, scope → divergence. Buying surplus for release against shortage has a stated purpose and a claimed result for prices and households. A peak stopping rule and a bounded two-sided response do not jointly establish those results. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30)
+  - **checked** by a second reader
+- <span lang="lzh-Hant">取有餘以補不足也。</span>  
+  漢書, 卷二十四上 食貨志, Li Kui’s graded buying and release, 1st–early 2nd century CE, reporting Warring States practice; stored, verbatim; saying `s-chinese-hanshu-likui-grain`, independent line 390
+  - **divergence** (read under the wisdom `w-ruin-and-time`, of which this law is a case): Setting aside grain for later years of scarcity. — Buying in abundant years rebuilds a reserve that can be released in lean years. The optimum cases require an explicit horizon, renewal rule and valuation. Re-read under the defined relations (registry at 2fabada680): Using surplus grain to cover later shortages adds a policy for redistributing harvests through time beyond what a specified valuation makes optimal to draw or retain. Version 2 re-read: step 1, rejudged from step 2 at step 4 — Buying from surplus and releasing against shortage opposes the deviation on either side, without stating a delay bound or prescribing a new end in these words; case changed from horizon-optima-hold-the-greatest-renewal, valuing-what-is-left-at-the-horizon, keeping-forgoes-the-renewal-at-the-need, optima-rebuild-a-depleted-base to two-sided-regulation-and-late-reading. Version 4 re-read: step 3, scope → divergence. The regulator can close a gap under its opposition and no-overshoot premises. Storing plenty for a later shortage is a specific intertemporal policy, with stable grain prices and households remaining in place among its claimed effects. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
+  - not read by a second reader

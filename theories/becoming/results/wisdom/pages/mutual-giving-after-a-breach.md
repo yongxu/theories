@@ -6,20 +6,11 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 10 | 10 | 8 | 10 | 0 | 3 | 6 | 1 | 4 of 10 |
+| 10 | 10 | 8 | 10 | 0 | 1 | 8 | 1 | 4 of 10 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where the sayings meet it
-
-### Latin (`lat`)
-
-#### roman/stoic/senecan
-
-- <span lang="lat-Latn">Venia est poenae meritae remissio</span>  
-  Seneca, De clementia, II.7, 1st century CE; cited; saying `s-roman-seneca-clemency`, independent line 536
-  - **scope** (read under the wisdom `w-repair`, of which this law is a case): Clemency judges what is due and can spare someone capable of reform. — Remitting a penalty already judged due is a different act for Seneca. Relation divergence → scope at the blind second read (r-ws-second-reader-2026-11-30), its reason accepted: 'Pardon is the remission of a deserved punishment' matches the law's pardon as giving where strict answering would withhold, which it shows is needed to restore mutual giving. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30)
-  - relation adopted from the second reader by the link's owner ('Pardon is the remission of a deserved punishment' matches the law's pardon as giving where strict answering would withhold, which it shows is needed to restore mutual giving.)
 
 ### Mandarin Chinese (`cmn`)
 
@@ -27,17 +18,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 - <span lang="cmn-Hans">宽恕</span>  
   《至善》白皮书 v0.2, § containing 纠偏是实在进入系统的方式, line 222, list of forms of correction, 21st c. CE; stored, verbatim; saying `s-chinese-kuanshu`, independent line 80
-  - **scope** (read under the wisdom `w-repair`, of which this law is a case): Forgiveness figures among ways correction can enter a relationship. — The pair model specifies how giving can resume after withholding. Re-read under the defined relations (registry at 2fabada680): In its list of forms correction can take, forgiveness names the possibility of pardon after a breach, carrying only that ingredient of restoration with nothing further about its probability. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - **scope** (read under the wisdom `w-repair`, of which this law is a case): Forgiveness figures among ways correction can enter a relationship. — The pair model specifies how giving can resume after withholding. Re-read under the defined relations (registry at 2fabada680): In its list of forms correction can take, forgiveness names the possibility of pardon after a breach, carrying only that ingredient of restoration with nothing further about its probability. Version 4 re-read: step 4, scope unchanged. In a list of forms correction can take, forgiveness names a possibility. The pair's restoration from mutual withholding with pardons and clean delivery exhibits it, without the list giving the probability floor or exact one-round condition. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30)
   - not read by a second reader
-
-### Pali (`pli`)
-
-#### buddhist/pali/digha
-
-- <span lang="pli-Latn">Yato ca kho tvaṁ, mahārāja, accayaṁ accayato disvā yathādhammaṁ paṭikarosi, taṁ te mayaṁ paṭiggaṇhāma. Vuddhihesā, mahārāja, ariyassa vinaye, yo accayaṁ accayato disvā yathādhammaṁ paṭikaroti, āyatiṁ saṁvaraṁ āpajjatī”ti.</span>  
-  Dīgha Nikāya · Sāmaññaphalasutta, DN 2 §100.2–100.3, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim through `bilara` at `exact`; saying `s-buddhist-acknowledging-a-wrong`, independent line 299
-  - **scope** (read under the wisdom `w-repair`, of which this law is a case): The Buddha accepts the king’s acknowledgment of killing his father. — The opportunity already lost matters even when a new interaction becomes possible. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30 (agree))
-  - **checked** by a second reader
 
 ## Where they diverge from it or read it contrary
 
@@ -47,7 +29,7 @@ An independent line counts sayings that come from one another (translation, comm
 
 - *the original is withheld (copyright)*  
   Desmond Tutu, Sydney Peace Lecture, Passage on restorative justice, ubuntu and a wrongdoer’s capacity to change., 1999; withheld (copyright), Sydney Peace Foundation, 1999 lecture in English; saying `s-african-tutu-ubuntu-restoration`, independent line 702
-  - **divergence** (read under the wisdom `w-repair`, of which this law is a case): Tutu treats the wrongdoer as capable of change and the relationship as worth restoring. — A model of renewed giving supplies a behavioral comparison. Re-read under the defined relations (registry at 2fabada680): With the text absent, Tutu's Sydney Peace Lecture passage on restorative justice grounds restoring a relationship in ubuntu and the wrongdoer's capacity to change, beyond the conditions for resumed giving. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The cited lecture grounds restoration after wrongdoing in ubuntu and the offender’s capacity to change, beyond the conditions for resuming mutual giving; case changed from mutual-giving-after-a-breach, thresholds-of-waiting to mutual-giving-after-a-breach. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
+  - **divergence** (read under the wisdom `w-repair`, of which this law is a case): Tutu treats the wrongdoer as capable of change and the relationship as worth restoring. — A model of renewed giving supplies a behavioral comparison. Re-read under the defined relations (registry at 2fabada680): With the text absent, Tutu's Sydney Peace Lecture passage on restorative justice grounds restoring a relationship in ubuntu and the wrongdoer's capacity to change, beyond the conditions for resumed giving. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The cited lecture grounds restoration after wrongdoing in ubuntu and the offender’s capacity to change, beyond the conditions for resuming mutual giving; case changed from mutual-giving-after-a-breach, thresholds-of-waiting to mutual-giving-after-a-breach. Version 4 re-read: step 3, divergence unchanged. A breach can be followed by resumed giving. Tutu grounds restoration in ubuntu and the offender's capacity to change, giving a reason for how the community should respond. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
   - **checked** by a second reader
 
 #### european/english-proverb
@@ -64,7 +46,7 @@ An independent line counts sayings that come from one another (translation, comm
 - *the original text is owed*  
   Matthew, 18:21–22, late 1st century CE; text owed; saying `s-abrahamic-matt-forgiveness`, independent line 261
   - rendering (eng, King James Version translators): <span lang="eng">seventy times seven</span>
-  - **divergence** (read under the wisdom `w-repair`, of which this law is a case): Jesus answers Peter’s question about repeated injury with a command to forgive again. In the pair law, pardon together with clean delivery can restore mutual giving after a breach. — The pair model supplies a distinct question about recovery in the presence of repeated errors. Re-read under the defined relations (registry at 2fabada680): With the text absent, Matthew 18:21–22 answers Peter with a demand to keep forgiving, beyond the circumstances in which a pair can both tolerate error and restore giving. Version 3 re-read: several laws, Repeated pardon after injury bears directly on resuming mutual giving, while responding to a persistent withholder is a separate comparison; law mutual-giving-after-a-breach, a-pair-tolerates-only-within-a-window → mutual-giving-after-a-breach. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v3 re-read r-wd-v3-2026-11-30 (astra))
+  - **divergence** (read under the wisdom `w-repair`, of which this law is a case): Jesus answers Peter’s question about repeated injury with a command to forgive again. In the pair law, pardon together with clean delivery can restore mutual giving after a breach. — The pair model supplies a distinct question about recovery in the presence of repeated errors. Re-read under the defined relations (registry at 2fabada680): With the text absent, Matthew 18:21–22 answers Peter with a demand to keep forgiving, beyond the circumstances in which a pair can both tolerate error and restore giving. Version 3 re-read: several laws, Repeated pardon after injury bears directly on resuming mutual giving, while responding to a persistent withholder is a separate comparison; law mutual-giving-after-a-breach, a-pair-tolerates-only-within-a-window → mutual-giving-after-a-breach Version 4 re-read: step 3, divergence unchanged. Two pardons with clean deliveries can restore giving. Jesus instructs Peter to forgive recurrent wrongs, without making that duty contingent on delivery or on a measured chance of restoration. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v3 re-read r-wd-v3-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
   - not read by a second reader
 
 ### Ancient Hebrew (`hbo`)
@@ -77,14 +59,32 @@ An independent line counts sayings that come from one another (translation, comm
   - **divergence** (read under the wisdom `w-repair`, of which this law is a case): Redress takes its measure from the injury received. In a repeated pair, strict answering likewise takes withholding on one move as grounds to withhold on the next (g=0). — Exodus prescribes what the injured party is owed. Proportionate redress can govern a judicial award even if the parties never resume exchange. Row WD asks whether answering each injury in kind restores mutual giving. At zero pardon weight, PairForgiveness.zero_pardon_trap keeps mutual withholding fixed on every supported round. With independent draws of positive total weight, strict_joint gives zero endpoint share for mutual giving from any start after a breach. (read by astra (row WD))
   - **checked** by a second reader
 
+### Latin (`lat`)
+
+#### roman/stoic/senecan
+
+- <span lang="lat-Latn">Venia est poenae meritae remissio</span>  
+  Seneca, De clementia, II.7, 1st century CE; cited; saying `s-roman-seneca-clemency`, independent line 536
+  - **divergence** (read under the wisdom `w-repair`, of which this law is a case): Seneca defines pardon as remission of deserved punishment. The pair's pardon can restore giving after a withholding. — Remitting a penalty already judged due is a different act for Seneca. Relation divergence → scope at the blind second read (r-ws-second-reader-2026-11-30), its reason accepted: 'Pardon is the remission of a deserved punishment' matches the law's pardon as giving where strict answering would withhold, which it shows is needed to restore mutual giving. Version 4 re-read: step 3, scope → divergence. Pardon is a move in the pair's recovery from withholding. Seneca predicates desert of the punishment that is remitted, which cannot be deleted without changing his definition. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30; v4 re-read r-wd-v4-2026-11-30)
+  - second reader reads it as **scope** (disagree): 'Pardon is the remission of a deserved punishment' matches the law's pardon as giving where strict answering would withhold, which it shows is needed to restore mutual giving.
+
 ### Mandarin Chinese (`cmn`)
 
 #### chinese/literary/lu-xun
 
 - <span lang="cmn-Hans">我想，他要说了，我即刻便受了宽恕，我的心从此也宽松了罢。</span>  
   魯迅《野草·風箏》, Narrator imagining his younger brother’s answer, 1925 CE; cited; saying `s-chinese-forgiveness-sought`, independent line 74
-  - **divergence** (read under the wisdom `w-repair`, of which this law is a case): The narrator seeks forgiveness for destroying his brother’s kite. — The brother has forgotten the incident, so renewed contact gives the narrator no answer to his request. Re-read under the defined relations (registry at 2fabada680): The narrator hopes that being forgiven will relieve his own distress, an inward consequence distinct from resuming mutual giving. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - **divergence** (read under the wisdom `w-repair`, of which this law is a case): The narrator seeks forgiveness for destroying his brother’s kite. — The brother has forgotten the incident, so renewed contact gives the narrator no answer to his request. Re-read under the defined relations (registry at 2fabada680): The narrator hopes that being forgiven will relieve his own distress, an inward consequence distinct from resuming mutual giving. Version 4 re-read: step 3, divergence unchanged. Resuming giving after pardon does not settle the narrator's expectation that his brother's words would bring forgiveness and relieve his own distress. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30)
   - not read by a second reader
+
+### Pali (`pli`)
+
+#### buddhist/pali/digha
+
+- <span lang="pli-Latn">Yato ca kho tvaṁ, mahārāja, accayaṁ accayato disvā yathādhammaṁ paṭikarosi, taṁ te mayaṁ paṭiggaṇhāma. Vuddhihesā, mahārāja, ariyassa vinaye, yo accayaṁ accayato disvā yathādhammaṁ paṭikaroti, āyatiṁ saṁvaraṁ āpajjatī”ti.</span>  
+  Dīgha Nikāya · Sāmaññaphalasutta, DN 2 §100.2–100.3, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim through `bilara` at `exact`; saying `s-buddhist-acknowledging-a-wrong`, independent line 299
+  - **divergence** (read under the wisdom `w-repair`, of which this law is a case): The Buddha accepts the king’s acknowledgment of killing his father. — The opportunity already lost matters even when a new interaction becomes possible. Version 4 re-read: step 3, scope → divergence. Pardon and delivery can restart exchange, and repeated errors can end it. The Buddha accepts an acknowledgment made in accordance with the discipline and calls acknowledgment, amends and future restraint growth under that discipline. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30 (agree); v4 re-read r-wd-v4-2026-11-30)
+  - **checked** by a second reader
 
 ### Standard Arabic (`arb`)
 
@@ -92,7 +92,7 @@ An independent line counts sayings that come from one another (translation, comm
 
 - <span lang="arb-Arab" dir="rtl">فَمَنْ عَفَا وَأَصْلَحَ فَأَجْرُهُۥ عَلَى ٱللَّهِ</span>  
   Qur’an, 42:40, early 7th century CE; stored, verbatim; saying `s-abrahamic-q-pardon`, independent line 227
-  - **divergence** (read under the wisdom `w-repair`, of which this law is a case): The injured party may waive a response, and the verse pairs pardon with setting matters right. — Returning to mutual giving measures one possible outcome. Re-read under the defined relations (registry at 2fabada680): Allowing pardon to reopen a relationship leaves the verse's promise that God rewards the person who pardons and makes peace. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The verse joins pardon to making peace and promises the injured party a reward from God, an agent and recompense outside the restoration law; case changed from mutual-giving-after-a-breach, thresholds-of-waiting to mutual-giving-after-a-breach. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
+  - **divergence** (read under the wisdom `w-repair`, of which this law is a case): The injured party may waive a response, and the verse pairs pardon with setting matters right. — Returning to mutual giving measures one possible outcome. Re-read under the defined relations (registry at 2fabada680): Allowing pardon to reopen a relationship leaves the verse's promise that God rewards the person who pardons and makes peace. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The verse joins pardon to making peace and promises the injured party a reward from God, an agent and recompense outside the restoration law; case changed from mutual-giving-after-a-breach, thresholds-of-waiting to mutual-giving-after-a-breach. Version 4 re-read: step 3, divergence unchanged. Pardon can help restore mutual giving. The verse also couples pardon to reconciliation and assigns the pardoner's recompense to God. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
   - not read by a second reader
 
 ### Tamil (`tam`)
@@ -102,5 +102,5 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="tam-Taml">நன்னயம் செய்து விடல்</span>  
   Tiruvaḷḷuvar, Tirukkuṟaḷ, 314, closing words, early first millennium CE, dating disputed; stored, verbatim; saying `s-indian-kural-repair`, independent line 631
   - rendering (eng, G. U. Pope (1886)): <span lang="eng">with kindly benefits the doers ply</span>
-  - **divergence** (read under the wisdom `w-repair`, of which this law is a case): Doing good in return for injury can bring the offender to shame. — The return to giving is modeled, the offender’s moral response is a further claim. Re-read under the defined relations (registry at 2fabada680): Doing good in answer to an injury adds a moral aim for the injured party and the prospect of shaming the offender beyond restoring the exchange. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Responding to injury with a benefit is prescribed to bring the wrongdoer to shame, an aim beyond restoring mutual giving; case changed from mutual-giving-after-a-breach, thresholds-of-waiting to mutual-giving-after-a-breach. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
+  - **divergence** (read under the wisdom `w-repair`, of which this law is a case): Doing good in return for injury can bring the offender to shame. — The return to giving is modeled, the offender’s moral response is a further claim. Re-read under the defined relations (registry at 2fabada680): Doing good in answer to an injury adds a moral aim for the injured party and the prospect of shaming the offender beyond restoring the exchange. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Responding to injury with a benefit is prescribed to bring the wrongdoer to shame, an aim beyond restoring mutual giving; case changed from mutual-giving-after-a-breach, thresholds-of-waiting to mutual-giving-after-a-breach. Version 4 re-read: step 3, divergence unchanged. Giving after injury can restore exchange. The Kural commends a benefit in response to harm and attributes shame to the offender, neither of which follows from two clean deliveries. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
   - not read by a second reader

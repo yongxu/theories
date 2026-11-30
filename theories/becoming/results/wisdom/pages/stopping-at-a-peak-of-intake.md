@@ -6,27 +6,9 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 8 | 8 | 4 | 7 | 0 | 2 | 6 | 0 | 5 of 8 |
+| 7 | 7 | 4 | 7 | 0 | 0 | 7 | 0 | 4 of 7 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
-
-## Where the sayings meet it
-
-### Literary Chinese (`lzh`)
-
-#### chinese/daoist/laozi
-
-- <span lang="lzh-Hans">知足者富。</span>  
-  《老子》, 三十三，王弼本正文, late Warring States; stored, verbatim; saying `s-chinese-enough-rich`, independent line 71
-  - **scope** (read under the wisdom `w-measure`, of which this law is a case): Knowing sufficiency counts as wealth. — The intake model supplies a criterion for a peak when the gains are specified. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30 (agree))
-  - **checked** by a second reader
-
-#### chinese/historiography/hanshu
-
-- <span lang="lzh-Hant">取有餘以補不足也。</span>  
-  漢書, 卷二十四上 食貨志, Li Kui’s graded buying and release, 1st–early 2nd century CE, reporting Warring States practice; stored, verbatim; saying `s-chinese-hanshu-likui-grain`, independent line 390
-  - **scope** (read under the wisdom `w-measure`, of which this law is a case): Buying ceases when prices level out and households have enough. — The reserve sustains households across harvests of unequal size. Re-read under the defined relations (registry at 2fabada680): Moving surplus grain to cover a shortfall carries part of the regulator's response to a gap, with nothing further about the correction's size, timing or stopping point. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
-  - **checked** by a second reader
 
 ## Where they diverge from it or read it contrary
 
@@ -37,7 +19,7 @@ An independent line counts sayings that come from one another (translation, comm
 - *the original text is owed*  
   On Ancient Medicine, §9, measuring appropriate nourishment, Late 5th–early 4th century BCE; text owed; saying `s-greek-ancient-medicine-bodily-measure`, independent line 743
   - rendering (eng, Francis Adams (1849)): <span lang="eng">unless it be the sensation of the body</span>
-  - **divergence** (read under the wisdom `w-measure`, of which this law is a case): Both underfeeding and overfeeding can harm. — The author looks to the patient’s bodily experience to judge the amount. Re-read under the defined relations (registry at 2fabada680): With the text absent, On Ancient Medicine §9 locates the measure of nourishment in the patient's bodily experience, a practical criterion left over after allowing for harm on either side. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - **divergence** (read under the wisdom `w-measure`, of which this law is a case): Both underfeeding and overfeeding can harm. — The author looks to the patient’s bodily experience to judge the amount. Re-read under the defined relations (registry at 2fabada680): With the text absent, On Ancient Medicine §9 locates the measure of nourishment in the patient's bodily experience, a practical criterion left over after allowing for harm on either side. Version 4 re-read: step 3, divergence unchanged. The two records delimit a beneficial dose and a permissible band. The author's further claim makes bodily sensation the means of determining the appropriate nourishment. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30)
   - **checked** by a second reader
 
 #### greek/peripatetic
@@ -45,7 +27,7 @@ An independent line counts sayings that come from one another (translation, comm
 - *the original text is owed*  
   Aristotle, Nicomachean Ethics, II.6, 1106a–1107a, 4th century BCE; text owed; saying `s-greek-aristotle-mean`, independent line 452
   - rendering (eng, W. D. Ross): <span lang="eng">the mean relative to us</span>
-  - **divergence** (read under the wisdom `w-measure`, of which this law is a case): The same ration can be too small for Milo and too large for a novice. — The recipient helps determine both bounds. Re-read under the defined relations (registry at 2fabada680): With the text absent, Nicomachean Ethics II.6, 1106a–1107a, makes the mean relative to the agent and determined by reason in virtuous choice, beyond the example of a ration missing either bound. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - **divergence** (read under the wisdom `w-measure`, of which this law is a case): The same ration can be too small for Milo and too large for a novice. — The recipient helps determine both bounds. Re-read under the defined relations (registry at 2fabada680): With the text absent, Nicomachean Ethics II.6, 1106a–1107a, makes the mean relative to the agent and determined by reason in virtuous choice, beyond the example of a ration missing either bound. Version 4 re-read: step 3, divergence unchanged. The band and dose laws explain how opposite errors can miss an individual measure. Virtue as choosing the mean relative to us by practical reason adds an evaluative standard. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30)
   - **checked** by a second reader
 
 ### English (`eng`)
@@ -61,7 +43,7 @@ An independent line counts sayings that come from one another (translation, comm
 
 - <span lang="eng-Latn">Low-dose plumbagin increases mean lifespan in C. elegans by stress hormesis.</span>  
   P. R. Hunt et al., Extension of Lifespan in C. elegans by Naphthoquinones That Act through Stress Hormesis Mechanisms, Figure 1 and results, adult C. elegans, 2011 CE; stored, verbatim; saying `s-science-hunt-hormetic-lifespan-response`, independent line 741
-  - **divergence** (read under the wisdom `w-measure`, of which this law is a case): The observed response concerns a specified exposure, organism and endpoint. — Those details would be needed to recognize an intake peak in the measured data. Re-read under the defined relations (registry at 2fabada680): Beyond identifying a beneficial low dose, the saying attributes longer mean lifespan in exposed nematodes to stress hormesis, a causal finding the dose law does not supply. Version 2 re-read: step 1, rejudged from step 2 at step 3 — A beneficial low dose exemplifies the dose law’s starting condition, and the biological claim attributes the lifespan increase specifically to stress hormesis; case changed from stopping-at-a-peak-of-intake, a-need-with-a-cap to stopping-at-a-peak-of-intake. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
+  - **divergence** (read under the wisdom `w-measure`, of which this law is a case): The observed response concerns a specified exposure, organism and endpoint. — Those details would be needed to recognize an intake peak in the measured data. Re-read under the defined relations (registry at 2fabada680): Beyond identifying a beneficial low dose, the saying attributes longer mean lifespan in exposed nematodes to stress hormesis, a causal finding the dose law does not supply. Version 2 re-read: step 1, rejudged from step 2 at step 3 — A beneficial low dose exemplifies the dose law’s starting condition, and the biological claim attributes the lifespan increase specifically to stress hormesis; case changed from stopping-at-a-peak-of-intake, a-need-with-a-cap to stopping-at-a-peak-of-intake. Version 4 re-read: step 3, divergence unchanged. A helpful first dose is a premise of the interval law. The finding additionally attributes the measured increase in mean lifespan to stress hormesis in this organism. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
   - **checked** by a second reader
 
 ### Literary Chinese (`lzh`)
@@ -70,8 +52,15 @@ An independent line counts sayings that come from one another (translation, comm
 
 - <span lang="lzh-Hans">知足不辱，知止不殆，可以长久。</span>  
   《老子》, 四十四，王弼本正文, late Warring States; stored, verbatim; saying `s-chinese-stop-peril`, independent line 86
-  - **divergence** (read under the wisdom `w-measure`, of which this law is a case): Recognizing enough and knowing when to stop. — Continued viability gives one precise sense to lasting. Re-read under the defined relations (registry at 2fabada680): Stopping can spare the damage of further intake, but the claim that knowing sufficiency spares disgrace adds a social consequence beyond the intake and regulation results. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Knowing where to stop speaks to ending intake before harm, and knowing enough is also said to spare the person disgrace; case changed from stopping-at-a-peak-of-intake, regulation-from-one-side-and-locally to stopping-at-a-peak-of-intake. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
+  - **divergence** (read under the wisdom `w-measure`, of which this law is a case): Recognizing enough and knowing when to stop. — Continued viability gives one precise sense to lasting. Re-read under the defined relations (registry at 2fabada680): Stopping can spare the damage of further intake, but the claim that knowing sufficiency spares disgrace adds a social consequence beyond the intake and regulation results. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Knowing where to stop speaks to ending intake before harm, and knowing enough is also said to spare the person disgrace; case changed from stopping-at-a-peak-of-intake, regulation-from-one-side-and-locally to stopping-at-a-peak-of-intake. Version 4 re-read: step 3, divergence unchanged. Finding a reachable peak gives a stopping time. Avoiding disgrace and peril and thereby enduring adds consequences that the dose criterion leaves open. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
   - not read by a second reader
+
+#### chinese/historiography/hanshu
+
+- <span lang="lzh-Hant">取有餘以補不足也。</span>  
+  漢書, 卷二十四上 食貨志, Li Kui’s graded buying and release, 1st–early 2nd century CE, reporting Warring States practice; stored, verbatim; saying `s-chinese-hanshu-likui-grain`, independent line 390
+  - **divergence** (read under the wisdom `w-measure`, of which this law is a case): Buying ceases when prices level out and households have enough. — The reserve sustains households across harvests of unequal size. Re-read under the defined relations (registry at 2fabada680): Moving surplus grain to cover a shortfall carries part of the regulator's response to a gap, with nothing further about the correction's size, timing or stopping point. Version 4 re-read: step 3, scope → divergence. Buying surplus for release against shortage has a stated purpose and a claimed result for prices and households. A peak stopping rule and a bounded two-sided response do not jointly establish those results. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30)
+  - **checked** by a second reader
 
 ### Mandarin Chinese (`cmn`)
 

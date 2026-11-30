@@ -10,11 +10,11 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 1 of 1 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
-## Where the sayings meet it
+## Where they diverge from it or read it contrary
 
 ### Literary Chinese (`lzh`)
 
@@ -22,5 +22,5 @@ An independent line counts sayings that come from one another (translation, comm
 
 - <span lang="lzh-Jpan">来年衣食在今年艱難</span>  
   Hōtokukun (報徳訓), teaching of Ninomiya Sontoku, No. 39, line on next year’s food and clothing, also read in the Odawara shrine edition, 19th century, scroll dated 1893; cited; saying `s-japanese-hotoku-next-years-provisions`, independent line 751
-  - **scope** (read under the wisdom `w-passing-on`, of which this law is a case): Those who need next year’s provisions depend on work undertaken now. — The temporal dependency gives this year’s workers a duty to later people. The lineage bound tracks what a receiving generation can need in turn. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30 (agree))
+  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): Those who need next year’s provisions depend on work undertaken now. — The temporal dependency gives this year’s workers a duty to later people. The lineage bound tracks what a receiving generation can need in turn. Version 4 re-read: step 3, scope → divergence. Inheritance, a recent supported giver and bounded need along a lineage do not jointly identify this year's hard work as the source of next year's food and clothing. The dates and the work performed matter to that assertion. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30 (agree); v4 re-read r-wd-v4-2026-11-30)
   - **checked** by a second reader

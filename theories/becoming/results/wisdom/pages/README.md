@@ -7,26 +7,26 @@ One page per law that sayings in some language and system of thought bear on, mo
 | Wisdom | Independent lines | Languages | Systems | Links |
 |---|---:|---:|---:|---:|
 | [Evaluative independence, observation-factored coupled dynamics, and the 6-rung scope preorder](evaluative-independence-universal.md) | 35 | 12 | 23 | 50 |
-| [Formation and inheritance of organizational rule differences](organizational-rule-inheritance.md) | 18 | 3 | 9 | 19 |
+| [Formation and inheritance of organizational rule differences](organizational-rule-inheritance.md) | 19 | 3 | 9 | 20 |
 | [Self-concern through dependence](self-concern-through-dependence.md) | 15 | 4 | 11 | 18 |
 | [What the dynamics leave open of the continuation condition, and what closes it](what-the-dynamics-leave-open.md) | 14 | 5 | 13 | 19 |
 | [Continuation relative to a class](continuation-relative-to-a-class.md) | 14 | 4 | 10 | 18 |
 | [Where a run turns](where-a-run-turns.md) | 14 | 4 | 14 | 19 |
 | [What pooled coupling reaches](what-pooled-coupling-reaches.md) | 12 | 6 | 12 | 14 |
-| [Reviewers count by independent causes, not names](reviewers-count-by-independent-causes.md) | 12 | 3 | 9 | 12 |
 | [A need with a cap](a-need-with-a-cap.md) | 11 | 7 | 10 | 14 |
+| [Reviewers count by independent causes, not names](reviewers-count-by-independent-causes.md) | 11 | 3 | 8 | 11 |
 | [Two-sided regulation, and regulation that reads late](two-sided-regulation-and-late-reading.md) | 11 | 2 | 10 | 15 |
 | [Mutual giving after a breach](mutual-giving-after-a-breach.md) | 10 | 8 | 10 | 10 |
 | [Where a formation's acts return](where-a-formations-acts-return.md) | 10 | 1 | 7 | 16 |
-| [Copied witnesses change nothing](copied-witnesses-change-nothing.md) | 8 | 4 | 7 | 8 |
-| [Stopping at a peak of intake](stopping-at-a-peak-of-intake.md) | 8 | 4 | 7 | 8 |
+| [Learning procedures reconstructed through actual performance](learned-procedure-transmission.md) | 8 | 5 | 7 | 8 |
 | [When to inquire and when to respond](when-to-inquire-and-when-to-respond.md) | 8 | 4 | 5 | 8 |
 | [Basins of a determined law](basins-of-a-determined-law.md) | 8 | 3 | 7 | 9 |
 | [Supported repair and reformation of a sustaining relation](supported-renewal-recovery.md) | 8 | 1 | 4 | 8 |
-| [A pool read by its majority](a-pool-read-by-its-majority.md) | 7 | 5 | 7 | 8 |
-| [Learning procedures reconstructed through actual performance](learned-procedure-transmission.md) | 7 | 5 | 6 | 7 |
-| [Mean wealth and growth on a shared course](mean-and-typical-growth-on-a-course.md) | 7 | 3 | 7 | 8 |
+| [Copied witnesses change nothing](copied-witnesses-change-nothing.md) | 7 | 4 | 6 | 7 |
+| [Stopping at a peak of intake](stopping-at-a-peak-of-intake.md) | 7 | 4 | 7 | 7 |
 | [Relative position is zero-sum; a race ends those ahead only through their dependence](relative-position-is-zero-sum.md) | 7 | 3 | 6 | 10 |
+| [A pool read by its majority](a-pool-read-by-its-majority.md) | 6 | 4 | 6 | 7 |
+| [Mean wealth and growth on a shared course](mean-and-typical-growth-on-a-course.md) | 6 | 3 | 6 | 7 |
 | [Selection through the couplings](selection-through-couplings.md) | 5 | 4 | 4 | 5 |
 | [A loss read before its point of no return](a-loss-read-before-its-point-of-no-return.md) | 5 | 3 | 5 | 8 |
 | [A chooser reading what couples in, its rule read from the count of its choices](capture-by-counted-choices.md) | 5 | 3 | 5 | 11 |
@@ -34,9 +34,9 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Generalization through a lumping](generalization-through-lumping.md) | 5 | 2 | 4 | 9 |
 | [Generation, keeping and degeneration at two grains](generation-and-degeneration-at-two-grains.md) | 5 | 2 | 4 | 5 |
 | [A pattern outlasting its carriers lasts through passing](a-pattern-lasts-through-passing.md) | 4 | 3 | 4 | 4 |
-| [Best skill under independent copying](best-skill-under-independent-copying.md) | 4 | 3 | 4 | 4 |
-| [Re-optimizing above a renewal ends it](re-optimizing-above-a-renewal-ends-it.md) | 4 | 2 | 4 | 4 |
+| [What a pool's acts respond to](what-a-pools-acts-respond-to.md) | 4 | 3 | 4 | 4 |
 | [Revision with an undecided value](revision-with-an-undecided-value.md) | 4 | 2 | 2 | 5 |
+| [Where seeking rests: more than now never does, above all others never for two](seeking-boundary.md) | 4 | 2 | 2 | 4 |
 | [A race for position draws everything](a-race-for-position-draws-everything.md) | 4 | 1 | 4 | 4 |
 | [Endogenous order formation, scope co-evolution, course Nash obstruction, and firewall](endogenous-order-scope-coevolution-and-nash.md) | 4 | 1 | 1 | 4 |
 | [On whom the loss falls](on-whom-the-loss-falls.md) | 4 | 1 | 1 | 4 |
@@ -47,13 +47,13 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Material-cognitive flow, coupled hold-reading, parametric L1-L3 bridges, and co-regulation](material-cognitive-flow-and-metacognition.md) | 3 | 3 | 3 | 5 |
 | [A pair tolerates only within a window](a-pair-tolerates-only-within-a-window.md) | 3 | 2 | 3 | 3 |
 | [A prediction read by what it predicts](a-prediction-read-by-what-it-predicts.md) | 3 | 2 | 3 | 3 |
-| [Arrow’s theorem for weak orders](arrow-aggregation.md) | 3 | 2 | 3 | 3 |
+| [Best skill under independent copying](best-skill-under-independent-copying.md) | 3 | 2 | 3 | 3 |
 | [Claims shown in context](claims-shown-in-context.md) | 3 | 2 | 3 | 9 |
 | [When readings in context glue, for parity](gluing-under-parity.md) | 3 | 2 | 3 | 3 |
 | [Counting one's own draw misses joint excess](own-count-misses-joint-excess.md) | 3 | 2 | 3 | 4 |
+| [Re-optimizing above a renewal ends it](re-optimizing-above-a-renewal-ends-it.md) | 3 | 2 | 3 | 3 |
 | [Support passed on by later gainers](support-passed-on.md) | 3 | 2 | 2 | 3 |
 | [Thresholds of waiting](thresholds-of-waiting.md) | 3 | 2 | 3 | 3 |
-| [What a pool's acts respond to](what-a-pools-acts-respond-to.md) | 3 | 2 | 3 | 3 |
 | [A whole persists through the arising of its parts](whole-persists-through-generation.md) | 3 | 2 | 3 | 3 |
 | [Widening as what every positive weighting ranks](widening-as-what-every-positive-weighting-ranks.md) | 3 | 2 | 2 | 3 |
 | [A response common over a reading](a-response-common-over-a-reading.md) | 3 | 1 | 1 | 4 |
@@ -66,11 +66,10 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [When an odd jury improves on one judge](odd-jury-error.md) | 3 | 1 | 1 | 3 |
 | [Open-interface composition, boundary hiding, structural replacement, and laxity](open-interface-composition-and-replacement.md) | 3 | 1 | 2 | 3 |
 | [Scale irreducibility (#1) and recursive scale-lift hierarchy (#2) across L1–L3](scale-irreducibility-hierarchy.md) | 3 | 1 | 1 | 3 |
-| [Where seeking rests: more than now never does, above all others never for two](seeking-boundary.md) | 3 | 1 | 1 | 3 |
 | [Testing within the couplings](testing-within-couplings.md) | 3 | 1 | 1 | 3 |
 | [The cost of acting on old readings](the-cost-of-acting-on-old-readings.md) | 3 | 1 | 3 | 3 |
+| [What training installs](what-training-installs.md) | 3 | 1 | 3 | 3 |
 | [Which selections survive and remain executable when the lumping changes](selection-when-the-lumping-changes.md) | 2 | 3 | 3 | 3 |
-| [A weighting falling faster than renewal ends the base](a-weighting-faster-than-renewal-ends-the-base.md) | 2 | 2 | 2 | 2 |
 | [Balance from conservation along a relation](balance-from-conservation-along-a-relation.md) | 2 | 2 | 2 | 2 |
 | [Classical definitions in the grammar](classical-definitions-in-the-grammar.md) | 2 | 2 | 1 | 6 |
 | [Consumption ends with its feeders](consumption-ends-with-feeders.md) | 2 | 2 | 2 | 5 |
@@ -86,9 +85,11 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [When success empties its reserve](when-success-spends-its-reserve.md) | 2 | 2 | 2 | 2 |
 | [A whole of every part, and a graded whole](a-whole-of-every-part.md) | 2 | 1 | 2 | 2 |
 | [Acquired goal revision enters a pending task](acquired-revision-of-pending-task.md) | 2 | 1 | 2 | 2 |
+| [Arrow’s theorem for weak orders](arrow-aggregation.md) | 2 | 1 | 2 | 2 |
 | [Causal-cone downstream impossibility, latency dichotomy, and return channels](causal-cone-downstream-impossibility.md) | 2 | 1 | 1 | 2 |
 | [Acquired access selects learning encounters](encounter-selection-and-revision.md) | 2 | 1 | 1 | 2 |
 | [Every origin passes the gate](every-origin-passes-the-gate.md) | 2 | 1 | 1 | 2 |
+| [Groups whose conditions are coupled](groups-whose-conditions-are-coupled.md) | 2 | 1 | 2 | 2 |
 | [Over a horizon, optima hold the greatest renewal](horizon-optima-hold-the-greatest-renewal.md) | 2 | 1 | 2 | 2 |
 | [Joint continuation of local plans](joint-plan-composition.md) | 2 | 1 | 3 | 3 |
 | [Loss beyond a region](loss-beyond-a-region.md) | 2 | 1 | 1 | 2 |
@@ -100,7 +101,6 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [The updater line: development, memory, replacement and margins of a learning network](the-updater-line.md) | 2 | 1 | 2 | 2 |
 | [What an optimum does beyond what couples in](what-an-optimum-does-beyond-what-couples-in.md) | 2 | 1 | 1 | 2 |
 | [What self-concern alone ranks](what-self-concern-alone-ranks.md) | 2 | 1 | 1 | 2 |
-| [What training installs](what-training-installs.md) | 2 | 1 | 2 | 2 |
 | [Where the possible grows](where-the-possible-grows.md) | 2 | 1 | 1 | 2 |
 | [Whether a loop closes, keeps or widens a difference](whether-a-loop-closes-a-difference.md) | 2 | 1 | 2 | 2 |
 | [A projection carrying a law](projection-carrying-a-law.md) | 1 | 2 | 2 | 3 |
@@ -110,6 +110,7 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [A goal along a lineage](a-goal-along-a-lineage.md) | 1 | 1 | 1 | 1 |
 | [A reading against the share does not ratchet](a-reading-against-the-share-does-not-ratchet.md) | 1 | 1 | 1 | 1 |
 | [A reading informed and revalued](a-reading-informed-and-revalued.md) | 1 | 1 | 1 | 1 |
+| [A weighting falling faster than renewal ends the base](a-weighting-faster-than-renewal-ends-the-base.md) | 1 | 1 | 1 | 1 |
 | [Balance from thermodynamics' first law](balance-from-the-first-law.md) | 1 | 1 | 1 | 1 |
 | [Return grades](becoming-return-grades.md) | 1 | 1 | 1 | 1 |
 | [Capture through the rule: a selection whose rule reads the share it selects](capture-through-the-rule.md) | 1 | 1 | 1 | 1 |
@@ -124,13 +125,13 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [A dependence formed from drawing](dependence-formed-from-drawing.md) | 1 | 1 | 1 | 1 |
 | [Division by exclusive footprints](division-by-exclusive-footprints.md) | 1 | 1 | 1 | 1 |
 | [Action forms scenes available for binding](enacted-scene-binding.md) | 1 | 1 | 1 | 2 |
+| [Endogenous detection before capture lock and split evidence](endogenous-detection-before-capture-lock.md) | 1 | 1 | 1 | 1 |
 | [Endpoint opportunity loss and return](endpoint-loss-and-return.md) | 1 | 1 | 1 | 1 |
 | [Errors by chance in a pair keeping mutual withholding](errors-by-chance-in-a-pair-keeping-mutual-withholding.md) | 1 | 1 | 1 | 1 |
 | [Widening on late tails, and what carries a widening](eventual-widening.md) | 1 | 1 | 1 | 1 |
 | [Evidence through change: candidates propagated through every admitted change](evidence-through-change.md) | 1 | 1 | 1 | 2 |
 | [Exclusive footprints support all leaves](exclusive-footprint-support.md) | 1 | 1 | 1 | 1 |
 | [Fixation with selection in the draw](fixation-with-selection.md) | 1 | 1 | 1 | 1 |
-| [Groups whose conditions are coupled](groups-whose-conditions-are-coupled.md) | 1 | 1 | 1 | 1 |
 | [Source histories constrain retained-content binding](historical-source-binding.md) | 1 | 1 | 1 | 1 |
 | [Identification where bounded](identification-where-bounded.md) | 1 | 1 | 1 | 1 |
 | [Identity across steps](identity-across-steps.md) | 1 | 1 | 1 | 2 |

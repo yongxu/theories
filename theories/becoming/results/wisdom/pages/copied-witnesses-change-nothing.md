@@ -10,34 +10,11 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 8 | 8 | 4 | 7 | 0 | 6 | 2 | 0 | 3 of 8 |
+| 7 | 7 | 4 | 6 | 0 | 3 | 4 | 0 | 3 of 7 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where the sayings meet it
-
-### English (`eng`)
-
-#### ai-alignment/selection-on-cognition
-
-- <span lang="eng-Latn">an organizational label alone is inadequate.</span>  
-  theories/alignment-selection-on-cognition/README.md, Claims 168, 195; How the capture reaches the machine, 2026-10-02 note · crosswalk cx-asc-independent-examiner, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-asc-independent-examiner`, independent line 42
-  - **scope** (read under the wisdom `w-judging-together`, of which this law is a case): Independence is by cause, not by label. — The five axes, standing and power to act, and independence of provenance as the condition for AI on the oversight side. Exactness and a certificate, with faithful reviewers as a premise. Version 2 re-read: step 4 — The inadequacy of a label states the negative half of the independence claim and leaves out the positive criterion for readiness. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30 (agree); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - relation adopted from the second reader by the link's owner (That an organizational label alone is inadequate states the record's point that names do not give readiness (two reviewers under one cause keep their names, not readiness), but only that negative half, without what does count (independent causes) or the certificate laws.)
-
-#### ai-alignment/zhishan
-
-- <span lang="eng-Latn">so that they do not all die from the same situational influence</span>  
-  theories/zhishan-intelligence-must-be-good/README.md, Claims 184, 185, 252 (voice) · crosswalk cx-zhishan-variety-not-dying-alike, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-zhishan-variety-not-dying-alike`, independent line 69
-  - **scope** (read under the wisdom `w-judging-together`, of which this law is a case): Variety, so that systems do not all die alike. — Variety of systems as the real invariant, death as a feature, and keeping the space open forbidding its optimization. Correlated failure has checked forms, on narrower objects. Reviewers moved under one cause fail together with all names kept, and a cause in no bound fails every reviewer, which is the source's 'foreseeable or not'. Copies add nothing. An ending reaches only what depends on the condition at the need, so unlike dependence escapes it. This read's join from reviewers to systems. No law ranks variety: that takes an order someone holds, one meeting C or another. Re-read under the defined relations (registry at 2fabada680): Shared exposure can defeat nominal diversity, but keeping different systems alive against even unforeseen shocks remains a design aim beyond the covered faults of a reviewer roster. Version 2 re-read: step 4 — Avoiding common failure states what a shared cause can do to several systems and leaves out the readiness and copying results. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - relation adopted from the second reader by the link's owner (The purpose clause, that systems not all die from the same situational influence, states part of the records (members under one shared cause fail together, and a cause the bounds omit can fail a whole roster) over systems in general, without the certificate, readiness or copying laws, and adds nothing within the excerpt.)
-
-#### cybernetics/community-swarms
-
-- <span lang="eng-Latn">Agreement and implementation-shaped tests are not sufficient evidence of correctness.</span>  
-  theories/evolving-community-swarms/README.md, Counterexamples and limits; RESEARCH-AGENDA question 7; PLAN Parallel work during implementation · crosswalk cx-ecs-independent-verification, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-ecs-independent-verification`, independent line 94
-  - **scope** (read under the wisdom `w-judging-together`, of which this law is a case): Agreeing agents are not independent evidence. — That agreement as such is not sufficient evidence: the account shows this for copies and shared causes, and says merely agreeing without copying is not shown. Then implementation-shaped tests as a specific failure, adversarial and contract-derived checks, and verification effort scaled to consequences. An exact readiness condition: nonempty bounds, every two leaving a reviewer working under both. Re-read under the defined relations (registry at 2fabada680): A test sharing an implementation's mistake illustrates why agreement can fail as evidence, with nothing beyond that failure and no claim to characterize when a full roster is ready. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
-  - **checked** by a second reader
 
 ### Latin (`lat`)
 
@@ -53,25 +30,41 @@ custodes?</span>
   - **scope**: The guards share an interest in keeping the misconduct quiet. — Exact duplicates of a witness with the same fault exposure add no certificate. Juvenal supplies a reason why supposedly separate guards might collude. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
 
-### Literary Chinese (`lzh`)
+### English (`eng`)
 
-#### chinese/statecraft/remonstrance
+#### cybernetics/community-swarms
 
-- <span lang="lzh-Hant">兼聽則明，偏信則暗。</span>  
-  《資治通鑑》, 卷一九二，唐紀八，太宗問魏徵, 1084 CE, reporting the Tang court; cited; saying `s-chinese-hear-both`, independent line 75
-  - **scope** (read under the wisdom `w-judging-together`, of which this law is a case): Wei Zheng asks a ruler to hear reports that courtiers could suppress. — The jury bound requires independently informative votes. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30 (agree))
+- <span lang="eng-Latn">Agreement and implementation-shaped tests are not sufficient evidence of correctness.</span>  
+  theories/evolving-community-swarms/README.md, Counterexamples and limits; RESEARCH-AGENDA question 7; PLAN Parallel work during implementation · crosswalk cx-ecs-independent-verification, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-ecs-independent-verification`, independent line 94
+  - **scope** (read under the wisdom `w-judging-together`, of which this law is a case): Agreeing agents are not independent evidence. — That agreement as such is not sufficient evidence: the account shows this for copies and shared causes, and says merely agreeing without copying is not shown. Then implementation-shaped tests as a specific failure, adversarial and contract-derived checks, and verification effort scaled to consequences. An exact readiness condition: nonempty bounds, every two leaving a reviewer working under both. Re-read under the defined relations (registry at 2fabada680): A test sharing an implementation's mistake illustrates why agreement can fail as evidence, with nothing beyond that failure and no claim to characterize when a full roster is ready. Version 4 re-read: step 4, scope unchanged. Copies add no evidence and two agreeing reviewers can share the very fault under test. These witnesses defeat sufficiency of agreement alone without the saying yielding the full readiness or inspection laws. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30)
   - **checked** by a second reader
 
 ## Where they diverge from it or read it contrary
 
 ### English (`eng`)
 
-#### cybernetics/community-protocols
+#### ai-alignment/selection-on-cognition
 
-- <span lang="eng-Latn">with an m-of-n rule requiring them to act together</span>  
-  theories/spirit-space-token-and-yi-substrate/README.md, Why possession rather than permission; Claims 29, 52 · crosswalk cx-sty-split-authority-web-of-trust, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-sty-split-authority-web-of-trust`, independent line 110
-  - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): Split authority and peer-issued reputation. — Designs for peer endorsement and gating on it. That endorsement resists sybils is not shown in the account or in the folder. An envelope over causal formulas and its readiness condition. Version 2 re-read: step 3 — Requiring an m-of-n vote prescribes a design for joint action beyond what the laws say about independent causes. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30 (agree); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - relation adopted from the second reader by the link's owner (Splitting an authority across holders 'with an m-of-n rule requiring them to act together' speaks to a roster that must act jointly and adds a design (an m-of-n threshold over holders) that the records do not carry, without claiming that counted holders give independence, which the records would deny.)
+- <span lang="eng-Latn">an organizational label alone is inadequate.</span>  
+  theories/alignment-selection-on-cognition/README.md, Claims 168, 195; How the capture reaches the machine, 2026-10-02 note · crosswalk cx-asc-independent-examiner, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-asc-independent-examiner`, independent line 42
+  - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): Independence is by cause, not by label. — The five axes, standing and power to act, and independence of provenance as the condition for AI on the oversight side. Exactness and a certificate, with faithful reviewers as a premise. Version 2 re-read: step 4 — The inadequacy of a label states the negative half of the independence claim and leaves out the positive criterion for readiness. Version 4 re-read: step 3, scope → divergence. The shared-cause and copied-witness results prove that labels alone cannot establish independence. The examiner's sentence also requires independent access and power to trigger corrective action, which neither result confers. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30 (agree); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
+  - second reader reads it as **scope** (near): That an organizational label alone is inadequate states the record's point that names do not give readiness (two reviewers under one cause keep their names, not readiness), but only that negative half, without what does count (independent causes) or the certificate laws.
+
+#### ai-alignment/zhishan
+
+- <span lang="eng-Latn">so that they do not all die from the same situational influence</span>  
+  theories/zhishan-intelligence-must-be-good/README.md, Claims 184, 185, 252 (voice) · crosswalk cx-zhishan-variety-not-dying-alike, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-zhishan-variety-not-dying-alike`, independent line 69
+  - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): Variety, so that systems do not all die alike. — Variety of systems as the real invariant, death as a feature, and keeping the space open forbidding its optimization. Correlated failure has checked forms, on narrower objects. Reviewers moved under one cause fail together with all names kept, and a cause in no bound fails every reviewer, which is the source's 'foreseeable or not'. Copies add nothing. An ending reaches only what depends on the condition at the need, so unlike dependence escapes it. This read's join from reviewers to systems. No law ranks variety: that takes an order someone holds, one meeting C or another. Re-read under the defined relations (registry at 2fabada680): Shared exposure can defeat nominal diversity, but keeping different systems alive against even unforeseen shocks remains a design aim beyond the covered faults of a reviewer roster. Version 2 re-read: step 4 — Avoiding common failure states what a shared cause can do to several systems and leaves out the readiness and copying results. Version 4 re-read: step 3, scope → divergence. The purpose of maintaining variety is to avoid a common fate even under unforeseen influences. The roster witnesses expose a shared failure and exact copying, without entailing that design requirement. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
+  - second reader reads it as **scope** (disagree): The purpose clause, that systems not all die from the same situational influence, states part of the records (members under one shared cause fail together, and a cause the bounds omit can fail a whole roster) over systems in general, without the certificate, readiness or copying laws, and adds nothing within the excerpt.
+
+### Literary Chinese (`lzh`)
+
+#### chinese/statecraft/remonstrance
+
+- <span lang="lzh-Hant">兼聽則明，偏信則暗。</span>  
+  《資治通鑑》, 卷一九二，唐紀八，太宗問魏徵, 1084 CE, reporting the Tang court; cited; saying `s-chinese-hear-both`, independent line 75
+  - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): Wei Zheng asks a ruler to hear reports that courtiers could suppress. — The jury bound requires independently informative votes. Version 4 re-read: step 3, scope → divergence. Hearings can lose distinctions to a majority or add copies without increasing reach. The maxim's general link from breadth of hearing to clarity and from one-sided belief to darkness claims an effect on judgment that those results leave open. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30 (agree); v4 re-read r-wd-v4-2026-11-30)
+  - **checked** by a second reader
 
 ### Mandarin Chinese (`cmn`)
 
@@ -79,5 +72,5 @@ custodes?</span>
 
 - <span lang="cmn-Hans">但开放不等于无门槛</span>  
   theories/human-solutions-museum/README.md, Claims 79-81, 89; Found by reading item 16 · crosswalk cx-hsm-threshold-review, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-philosophy-hsm-threshold-review`, independent line 130
-  - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): Open with a threshold: nomination, curators, two sources. — The governance loop of open nomination, public discussion, curatorial review and revision, and the honest refusal to simulate it in v0.1. Independence of causes as the count, where the source counts sources by type; and differently vulnerable as what a further check must be. Relation scope → divergence at the blind second read (r-ws-second-reader-2026-11-30), its reason accepted: Read in its source: openness does not mean no threshold, so each candidate exhibit must answer set questions, which is a criterion of admission, not the laws on independent reviewers or copies. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30)
+  - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): Open with a threshold: nomination, curators, two sources. — The governance loop of open nomination, public discussion, curatorial review and revision, and the honest refusal to simulate it in v0.1. Independence of causes as the count, where the source counts sources by type; and differently vulnerable as what a further check must be. Relation scope → divergence at the blind second read (r-ws-second-reader-2026-11-30), its reason accepted: Read in its source: openness does not mean no threshold, so each candidate exhibit must answer set questions, which is a criterion of admission, not the laws on independent reviewers or copies. Version 4 re-read: step 3, divergence unchanged. Copies and common causes explain why two nominal sources may add nothing. Nominations, curators and a threshold for admissible review are additional institutional choices. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30; v4 re-read r-wd-v4-2026-11-30)
   - relation adopted from the second reader by the link's owner (Read in its source: openness does not mean no threshold, so each candidate exhibit must answer set questions, which is a criterion of admission, not the laws on independent reviewers or copies.)

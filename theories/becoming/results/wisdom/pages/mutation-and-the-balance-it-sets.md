@@ -10,11 +10,11 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 1 of 1 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
-## Where the sayings meet it
+## Where they diverge from it or read it contrary
 
 ### Sanskrit (`san`)
 
@@ -22,5 +22,5 @@ An independent line counts sayings that come from one another (translation, comm
 
 - <span lang="san-Latn">sa kāleneha mahatā yogo naṣṭaḥ paraṃtapa</span>  
   Bhagavad Gītā, 4.1–3, words of 4.2, c. 200 BCE–200 CE; cited; saying `s-indian-gita-transmission`, independent line 571
-  - **scope** (read under the wisdom `w-passing-on`, of which this law is a case): Kṛṣṇa says the teaching was lost over time despite its line of transmission. — A copying model supplies specific conditions for loss across cohorts. Re-read under the defined relations (registry at 2fabada680): The loss of yoga over a long succession carries the possibility that a lineage loses what its predecessors carried, with no extra account in this line of why the loss occurred. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): Kṛṣṇa says the teaching was lost over time despite its line of transmission. — A copying model supplies specific conditions for loss across cohorts. Re-read under the defined relations (registry at 2fabada680): The loss of yoga over a long succession carries the possibility that a lineage loses what its predecessors carried, with no extra account in this line of why the loss occurred. Version 4 re-read: step 3, scope → divergence. Copying can lower skill, mutation can reduce a carrier share, and faithful reconstruction can pass a procedure on. Together they leave open whether this particular inherited teaching was actually lost over time. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30)
   - **checked** by a second reader
