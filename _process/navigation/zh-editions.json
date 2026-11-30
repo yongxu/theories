@@ -21,9 +21,9 @@
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-12-01",
-   "english": "25a1b65ce3d8bd31ce9cb03d8eb7eb37b80dc5c3705185a4521e983907e88317",
-   "chinese": "8182cff6110ea2637690f45dce4bffc3345d153a5adc6ff30419e0c17defc0c2",
-   "english_commit": "012518af43"
+   "english": "ab7ab34fea4c746b101c3231e0843532d45421ed31608e785c557ab6e17d11b2",
+   "chinese": "ff46043bbd9b046ae6bcb65cb366dfe62d68c4cf8db2709d4f3f6d5eef336067",
+   "english_commit": "844f2e30b8"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-12-01",
