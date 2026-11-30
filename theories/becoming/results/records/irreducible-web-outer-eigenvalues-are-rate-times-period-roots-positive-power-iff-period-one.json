@@ -1,0 +1,339 @@
+{
+  "schema_version": 2,
+  "id": "irreducible-web-outer-eigenvalues-are-rate-times-period-roots-positive-power-iff-period-one",
+  "title": {
+    "en": "The outer eigenvalues of an irreducible web, and its period"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T21:30:00+00:00",
+  "statement": {
+    "en": "Let M be a real square matrix on a finite index type with decidable equality. Write A for its complexification and ρ for the rate of its action on real profiles. A complex λ is an eigenvalue if some nonzero complex vector u satisfies Au = λu. At a chosen kind i, let hᵢ be the natural gcd of all natural k with (M^k)ᵢᵢ > 0, including k = 0. For every such M, hᵢ divides each of these k, and a natural d divides hᵢ exactly when d divides every such k. For any complex ω, the equations ω^k = 1 for all these k hold exactly when ω^(hᵢ) = 1. If M is entrywise nonnegative, there is N such that for every k ≥ N, (M^k)ᵢᵢ > 0 exactly when hᵢ divides k.\n\nIf M is irreducible in Mathlib’s sense (entrywise nonnegative, with each ordered pair i,j having (M^k)ᵢⱼ > 0 for some k > 0), its period is positive at each kind and equal at any two kinds. Given a base i₀ with period h, there is a surjective labelling cls of the kinds by residues modulo h. Whenever (M^k)_{i₀ j} > 0, cls(j) is the residue of k, and whenever Mᵢⱼ > 0, cls(j) = cls(i) + 1.\n\nIf M is irreducible on a nonempty index type, ρ > 0 and M has a positive real right eigenvector at ρ. By the stock bound every complex eigenvalue has modulus at most ρ, and this positive eigenpair attains the bound. At any chosen kind of period h, λ is an eigenvalue of modulus ρ exactly when λ = ρω for some complex ω with ω^h = 1. These eigenvalues form a finite set of cardinality h. Some M^k with k > 0 is entrywise positive exactly when every eigenvalue of modulus ρ equals ρ. For any real M on the finite nonempty index type and any chosen kind i, primitivity (entrywise nonnegativity and an entrywise positive power at a positive exponent) is equivalent to irreducibility and hᵢ = 1."
+  },
+  "laws": [
+    {
+      "en": "On a finite index type with decidable equality, a real square matrix M is irreducible (Mathlib's Matrix.IsIrreducible) exactly when it is nonnegative and every ordered pair i, j has (M^k)_ij > 0 for some k > 0; and M is primitive (Matrix.IsPrimitive) exactly when it is nonnegative and some M^k, k > 0, is entrywise positive.",
+      "declarations": [
+        "Becoming.Representation.PerronIrreducible.irreducible_iff_walks",
+        "Becoming.Representation.PerronIrreducible.primitive_iff_positive_power"
+      ]
+    },
+    {
+      "en": "If M is irreducible on a finite nonempty set, some power (1 + M)^N with N > 0 is entrywise positive; the rate ρ of M is positive and M has a positive eigenvector v at ρ; given such v, every nonnegative nonzero real eigenvector of M has eigenvalue ρ and is a positive multiple of v, some positive w has Mᵀw = ρw, and every complex u killed by (A − ρI)^m, A the complexification of M and m natural, is a complex multiple of v.",
+      "declarations": [
+        "Becoming.Representation.PerronIrreducible.shift_positive_power",
+        "Becoming.Representation.PerronIrreducible.irreducible_perron",
+        "Becoming.Representation.PerronIrreducible.irreducible_unique",
+        "Becoming.Representation.PerronIrreducible.irreducible_left",
+        "Becoming.Representation.PerronIrreducible.irreducible_generalized"
+      ]
+    },
+    {
+      "en": "For nonnegative real weights a_j and complex z_j on a finite set with s = Σ a_j z_j and ‖s‖ = Σ a_j ‖z_j‖, every j with a_j > 0 has ‖s‖ z_j = ‖z_j‖ s, also when s = 0.",
+      "declarations": [
+        "Becoming.Representation.PerronIrreducible.weighted_sum_phase"
+      ]
+    },
+    {
+      "en": "If M is irreducible on a finite nonempty index type with decidable equality, v > 0 with Mv = ρv, and Au = λu with u ≠ 0 and ‖λ‖ = ρ, then there exists c > 0 with ‖u_i‖ = c v_i for every i, no u_i is zero, and on every entry M_ij > 0 the unit phases satisfy u_j/‖u_j‖ = (λ/ρ)(u_i/‖u_i‖).",
+      "declarations": [
+        "Becoming.Representation.PerronIrreducible.wielandt_phase"
+      ]
+    },
+    {
+      "en": "On a finite index type with decidable equality, let M be irreducible and choose a base i₀. If a complex ω satisfies ω^ℓ = 1 whenever (M^ℓ)_{i₀ i₀} > 0, then ‖ω‖ = 1, there exist unit phases φ with φ_j = ωφ_i wherever M_ij > 0, and for every complex μ, μ is an eigenvalue iff ωμ is. On a nonempty index type under the same matrix and base assumptions, the return equations for ω hold iff ‖ω‖ = 1 and ρω is an eigenvalue. A complex λ is an eigenvalue of modulus ρ iff λ = ρω for some ω satisfying the return equations.",
+      "declarations": [
+        "Becoming.Representation.PerronIrreducible.peripheral_iff_closed",
+        "Becoming.Representation.PerronIrreducible.peripheral_spectrum",
+        "Becoming.Representation.PerronIrreducible.phases_of_closed",
+        "Becoming.Representation.PerronIrreducible.rotation_iff"
+      ]
+    },
+    {
+      "en": "For finite nonempty irreducible M and v > 0 with Mv = ρv, fix any unit phases φ with φ_j = ωφ_i on every positive entry M_ij. Every complex u killed by (A − ρωI)^m, m natural, is a multiple of φv. If ω satisfies the return equations at a chosen vertex, there exists one such φ for which the vectors killed by some power are exactly the complex multiples of φv.",
+      "declarations": [
+        "Becoming.Representation.PerronIrreducible.rotated_generalized",
+        "Becoming.Representation.PerronIrreducible.peripheral_line"
+      ]
+    },
+    {
+      "en": "For any real square matrix M on a finite index type with decidable equality and any kind i, let h be the natural gcd of the natural k with (M^k)ᵢᵢ > 0. It divides each such k, and a natural d divides h iff it divides every such k. For any complex ω, the return equations at i hold iff ω^h = 1. If M is irreducible, h is positive and equals the period at every kind. If M is also on a nonempty index type, ‖ω‖ = 1 and ρω is an eigenvalue iff ω^h = 1. The eigenvalues of modulus ρ are exactly the values ρω with ω^h = 1, and their set is finite with natural cardinality h.",
+      "declarations": [
+        "Becoming.Representation.PerronIrreducible.period_dvd_return",
+        "Becoming.Representation.PerronIrreducible.dvd_period_iff",
+        "Becoming.Representation.PerronIrreducible.closed_iff_period_root",
+        "Becoming.Representation.PerronIrreducible.period_pos",
+        "Becoming.Representation.PerronIrreducible.period_eq",
+        "Becoming.Representation.PerronIrreducible.peripheral_iff_period_root",
+        "Becoming.Representation.PerronIrreducible.peripheral_spectrum_period",
+        "Becoming.Representation.PerronIrreducible.peripheral_ncard"
+      ]
+    },
+    {
+      "en": "For a set S of naturals closed under addition, its additive monoid closure adds at most zero. There is N such that for every n ≥ N, membership in S is equivalent to divisibility by its gcd. For any finite nonnegative real matrix this applies to return lengths at a chosen kind. Under irreducibility, for every bound there are returns k and k + h with k above the bound and gcd(k, k + h) = h, the period there.",
+      "declarations": [
+        "Becoming.Representation.PerronIrreducible.zero_or_mem_of_mem_closure",
+        "Becoming.Representation.PerronIrreducible.eventual_mem_iff_gcd_dvd",
+        "Becoming.Representation.PerronIrreducible.eventual_return_iff_period_dvd",
+        "Becoming.Representation.PerronIrreducible.period_attained_by_returns"
+      ]
+    },
+    {
+      "en": "For a real matrix on a finite nonempty set and a chosen kind, primitivity is equivalent to irreducibility and period one there. Under irreducibility, period one makes all sufficiently high powers entrywise positive, and some positive exponent gives an entrywise positive power iff every eigenvalue of modulus ρ equals ρ. Under primitivity the return equations hold iff ω = 1, and separately, ‖ω‖ = 1 with an eigenvalue at ρω iff ω = 1.",
+      "declarations": [
+        "Becoming.Representation.PerronIrreducible.eventually_positive_power",
+        "Becoming.Representation.PerronIrreducible.primitive_iff_irreducible_period_one",
+        "Becoming.Representation.PerronIrreducible.positive_power_iff_only_perron",
+        "Becoming.Representation.PerronIrreducible.primitive_only_one"
+      ]
+    },
+    {
+      "en": "For irreducible M on a finite index type with decidable equality, choose a kind i₀ and let h be its period. There is a surjective map cls to ZMod h such that for every kind j and natural k with (M^k)_{i₀ j} > 0, cls(j) is the residue of k. For every i,j with Mᵢⱼ > 0, cls(j) = cls(i) + 1.",
+      "declarations": [
+        "Becoming.Representation.PerronIrreducible.cyclic_classes"
+      ]
+    },
+    {
+      "en": "Instances: an irreducible M with one positive diagonal entry has period one at every kind; the unit cyclic shift on n + 1 kinds is irreducible with rate one and period n + 1, and ω is an eigenvalue of modulus one exactly when ω^(n+1) = 1; the two-kind swap has period two; the matrix with rows (2, 1) and (1, 1) is primitive, has period one and rate (3 + √5)/2.",
+      "declarations": [
+        "Becoming.Representation.PerronIrreducible.period_one_of_diagonal",
+        "Becoming.Representation.PerronIrreducible.cycle_irreducible",
+        "Becoming.Representation.PerronIrreducible.cycle_rate",
+        "Becoming.Representation.PerronIrreducible.cycle_return_iff",
+        "Becoming.Representation.PerronIrreducible.cycle_peripheral",
+        "Becoming.Representation.PerronIrreducible.cycle_period",
+        "Becoming.Representation.PerronIrreducible.swap_period",
+        "Becoming.Representation.PerronIrreducible.golden_period"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "M is a real square matrix on a finite index type with decidable equality. At a chosen kind i, the gcd properties and the equation ω^(period M i) = 1 characterizing all return equations apply to every M and every complex ω. Eventual membership of return lengths requires entrywise nonnegativity. Under irreducibility the periods are positive and equal, and a chosen base gives the cyclic labelling. Existence of a positive Perron vector, the peripheral eigenvalue classification and count, and the equivalence of a positive power with having only the rate on the outer circle use irreducibility and a nonempty index type. The eigenvector phase law also takes a positive right eigenvector at ρ and a nonzero complex eigenvector at λ with ‖λ‖ = ρ. The period-one characterization of primitivity takes a nonempty index type and a chosen kind. The walk and positive-power characterizations of the two Mathlib predicates themselves use only the finite index type with decidable equality. The weighted triangle-equality law takes nonnegative real weights and equality in the triangle inequality on a finite type. The numerical eventual-membership result assumes closure under addition."
+    },
+    {
+      "en": "The rate ρ is the stock rate of the step M acting on real profiles; the matrix acts on complex vectors through its complexification A. An eigenvalue is a complex λ with a nonzero complex u, Au = λu. The stock theorem Perron.eigen_abs_le_rate puts every such λ at modulus at most ρ. For irreducible M on a nonempty type the positive Perron eigenpair attains this bound."
+    },
+    {
+      "en": "The period at a kind is Mathlib's Nat.setGcd of the set of k with (M^k)_ii > 0, length 0 included. The count of the outer eigenvalues is Set.ncard of the set of distinct ones, without multiplicity."
+    },
+    {
+      "en": "Mathlib with Lean's three standard axioms; walks and phases are chosen classically."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Irreducibility alone permits another outer eigenvalue. The irreducible two-kind swap has rate one, no entrywise positive power, and −1 both satisfies the return equations at vertex zero and is an eigenvalue of modulus one.",
+      "kind": "non-implication",
+      "witness": "Becoming.Representation.PerronIrreducible.swap_return_wall"
+    },
+    {
+      "en": "Without irreducibility, a positive eigenvector at the rate does not determine a single nonnegative eigenline: the two-kind identity is nonnegative and not irreducible, has rate one, and fixes the linearly independent (1, 1) and (1, 0).",
+      "kind": "non-implication",
+      "witness": "Becoming.Representation.PerronIrreducible.identity_irreducibility_wall"
+    },
+    {
+      "en": "Without irreducibility, the normalized phase λ/ρ of an eigenvalue of modulus ρ > 0 need not meet the closed-walk condition: the swap of two kinds beside a fixed third is nonnegative and not irreducible, fixes the ones at rate one, has the eigenvalue −1, and has a closed walk of length one at the fixed kind, where (−1)^1 ≠ 1.",
+      "kind": "non-implication",
+      "witness": "Becoming.Representation.PerronIrreducible.fixed_vertex_wall"
+    },
+    {
+      "en": "For finite irreducible M and a chosen vertex of period h, the cyclic classes give an onto labelling by ZMod h that advances by one on positive entries. The block form after a permutation is outside the statement.",
+      "kind": "scope",
+      "witness": "Becoming.Representation.PerronIrreducible.cyclic_classes"
+    },
+    {
+      "en": "For finite nonempty irreducible M, a positive right eigenvector v at its rate ρ and a complex ω satisfying the return equations at one vertex, the generalized eigenspace at ρω is one complex line. Its characteristic-polynomial multiplicity and a count with multiplicities are outside the statement.",
+      "kind": "scope",
+      "witness": "Becoming.Representation.PerronIrreducible.peripheral_line"
+    },
+    {
+      "en": "The return-length law for nonnegative matrices and the reducible examples give no general peripheral classification or Perron existence theorem for reducible matrices. Gelfand's formula for a matrix without a positive eigenvector also lies outside this result.",
+      "kind": "scope"
+    },
+    {
+      "en": "That an actual population or coupled web acts by one fixed irreducible matrix at every step is a correspondence the theorems do not show.",
+      "kind": "correspondence"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The MP6 study log payload-mathlib.txt records exit 0 for the placed Representation.PerronIrreducible file with Lean v4.30.0-rc2 and warnings as errors. Its direct project import is Representation.PerronPrimitive. The log also records successful compiles of that module and its PerronGap and Perron dependencies. The placed-module axiom audit lists only propext, Classical.choice and Quot.sound over 112 constants, including 61 theorems (54 stated and 7 generated). The lane’s separate guarded axiom audits found the same three axioms. An independent reader checked stage 1, stage 2 with the first fixes, and the second fixes, with a final verdict of ready. The implementer checked the record against the placed Lean. Assembly reader A checked module headers and registration texts. Assembly reader B checked record declarations, paths and supporting material. The MP6 landing train runs the core check and the periphery checker and binds this proof to representation/perron-irreducible-verification.json."
+  },
+  "next_delta": {
+    "en": "The Perron root of an irreducible web as a simple root of the characteristic polynomial through Mathlib's charpoly, and the block form of the cyclic classes after a permutation of the kinds."
+  },
+  "correspondence": {
+    "en": "Classical correspondence: the positive eigenvector, peripheral-spectrum and period conclusions of Perron–Frobenius for finite nonempty irreducible nonnegative real matrices (Perron 1907; Frobenius 1908, 1909, 1912), and the edge-phase argument associated with Wielandt (Wielandt 1950); see also Seneta 1981 and Horn and Johnson, Matrix Analysis, chapter 8. Historical locators unverified. The form here differs: the Perron data are obtained by applying the primitive results to 1 + M; the index of imprimitivity is the period, the gcd of the return lengths at one kind, shown the same at every kind; the outer eigenvalues are counted as a set of distinct complex numbers, and at each the generalized eigenspace is one line, with nothing stated about the characteristic polynomial; the cyclic classes are a labelling into ZMod h, not the block form after a permutation; the eventual-positivity step uses Mathlib's eventual membership of large gcd multiples in an additive closure (the Frobenius coin problem's finiteness). For the unit cyclic shift on n + 1 kinds the outer eigenvalues are all the (n + 1)-th roots of unity; that this is the single-cycle case of row RS's stored SymmetryLadderResidueSpectrum.compEigen_iff on nonzero eigenvalues of composition with a map on a finite set is a recognition, not a proof term: that file is stored text outside the build."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean",
+  "aliases": [
+    "Perron–Frobenius for an irreducible matrix: peripheral spectrum and period",
+    "Becoming.Representation.PerronIrreducible.peripheral_spectrum_period",
+    "Becoming.Representation.PerronIrreducible.primitive_iff_irreducible_period_one"
+  ],
+  "dependencies": [
+    {
+      "id": "rate-of-a-nonnegative-web-read-off-positive-profiles",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Applied to 1 + M, which has an entrywise positive power when M is irreducible: the positive eigenvector at a positive eigenvalue and its uniqueness among nonnegative nonzero eigenvectors; the rate of M is then the eigenvalue of its positive eigenvector. The golden instance's rate is the stock theorem's."
+      },
+      "interface": {
+        "output": {
+          "en": "A nonnegative matrix with an entrywise positive power at k > 0 has a positive eigenvector at a positive eigenvalue, unique up to a positive factor among nonnegative nonzero eigenvectors; a nonnegative matrix with a positive eigenvector has that eigenvalue as its rate."
+        },
+        "input": {
+          "en": "1 + M with its positive power, and M with the positive eigenvector found for 1 + M."
+        },
+        "conditions": {
+          "en": "A finite nonempty index set, M irreducible, hence 1 + M nonnegative with an entrywise positive power."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean"
+      }
+    },
+    {
+      "id": "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Applied to 1 + M: the positive left eigenvector, and the generalized eigenspace at the root as the line through v, transported back to M through (1 + M) − (1 + ρ)I = M − ρI."
+      },
+      "interface": {
+        "output": {
+          "en": "For a nonnegative matrix with an entrywise positive power at k > 0 and a positive eigenvector v at ρ, a positive left eigenvector at ρ, and every complex vector killed by a power of M − ρI on the line through v."
+        },
+        "input": {
+          "en": "1 + M, with v at 1 + ρ."
+        },
+        "conditions": {
+          "en": "M irreducible on a finite nonempty set, v > 0 with Mv = ρv."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronPrimitive.lean"
+      }
+    },
+    {
+      "id": "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The complexified eigen equation of a real eigenvector, and the two-kind swap and identity with their stock walls, reused as instances and witnesses."
+      },
+      "interface": {
+        "output": {
+          "en": "Mv = ρv read over the complex numbers; the swap's and the identity's rates, eigenvectors and powers."
+        },
+        "input": {
+          "en": "The Perron vector v of M; the matrices swap2 and the two-kind identity."
+        },
+        "conditions": {
+          "en": "Real matrices on a finite set."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronGap.lean"
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean",
+      "role": "proof",
+      "sha256": "551284d2e64261fc49eef32a7f696fe91e36d406e3a7ccc90c17f1d534b6ebd3",
+      "declarations": [
+        "Becoming.Representation.PerronIrreducible.weighted_sum_phase",
+        "Becoming.Representation.PerronIrreducible.irreducible_iff_walks",
+        "Becoming.Representation.PerronIrreducible.primitive_iff_positive_power",
+        "Becoming.Representation.PerronIrreducible.shift_positive_power",
+        "Becoming.Representation.PerronIrreducible.irreducible_perron",
+        "Becoming.Representation.PerronIrreducible.irreducible_unique",
+        "Becoming.Representation.PerronIrreducible.irreducible_left",
+        "Becoming.Representation.PerronIrreducible.irreducible_generalized",
+        "Becoming.Representation.PerronIrreducible.wielandt_phase",
+        "Becoming.Representation.PerronIrreducible.ClosedAt",
+        "Becoming.Representation.PerronIrreducible.EdgePhases",
+        "Becoming.Representation.PerronIrreducible.phases_of_closed",
+        "Becoming.Representation.PerronIrreducible.peripheral_iff_closed",
+        "Becoming.Representation.PerronIrreducible.peripheral_spectrum",
+        "Becoming.Representation.PerronIrreducible.rotation_iff",
+        "Becoming.Representation.PerronIrreducible.rotated_generalized",
+        "Becoming.Representation.PerronIrreducible.peripheral_line",
+        "Becoming.Representation.PerronIrreducible.primitive_only_one",
+        "Becoming.Representation.PerronIrreducible.swap_return_wall",
+        "Becoming.Representation.PerronIrreducible.identity_irreducibility_wall",
+        "Becoming.Representation.PerronIrreducible.swapFixed",
+        "Becoming.Representation.PerronIrreducible.fixed_vertex_wall",
+        "Becoming.Representation.PerronIrreducible.cycle",
+        "Becoming.Representation.PerronIrreducible.cycle_irreducible",
+        "Becoming.Representation.PerronIrreducible.cycle_rate",
+        "Becoming.Representation.PerronIrreducible.cycle_return_iff",
+        "Becoming.Representation.PerronIrreducible.cycle_peripheral",
+        "Becoming.Representation.PerronIrreducible.period",
+        "Becoming.Representation.PerronIrreducible.period_dvd_return",
+        "Becoming.Representation.PerronIrreducible.dvd_period_iff",
+        "Becoming.Representation.PerronIrreducible.period_pos",
+        "Becoming.Representation.PerronIrreducible.closed_iff_period_root",
+        "Becoming.Representation.PerronIrreducible.peripheral_iff_period_root",
+        "Becoming.Representation.PerronIrreducible.peripheral_spectrum_period",
+        "Becoming.Representation.PerronIrreducible.period_eq",
+        "Becoming.Representation.PerronIrreducible.peripheral_ncard",
+        "Becoming.Representation.PerronIrreducible.zero_or_mem_of_mem_closure",
+        "Becoming.Representation.PerronIrreducible.eventual_mem_iff_gcd_dvd",
+        "Becoming.Representation.PerronIrreducible.eventual_return_iff_period_dvd",
+        "Becoming.Representation.PerronIrreducible.period_attained_by_returns",
+        "Becoming.Representation.PerronIrreducible.eventually_positive_power",
+        "Becoming.Representation.PerronIrreducible.primitive_iff_irreducible_period_one",
+        "Becoming.Representation.PerronIrreducible.positive_power_iff_only_perron",
+        "Becoming.Representation.PerronIrreducible.cyclic_classes",
+        "Becoming.Representation.PerronIrreducible.period_one_of_diagonal",
+        "Becoming.Representation.PerronIrreducible.cycle_period",
+        "Becoming.Representation.PerronIrreducible.swap_period",
+        "Becoming.Representation.PerronIrreducible.golden_period"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronPrimitive.lean",
+      "role": "proof",
+      "sha256": "0e9f1a867f613f3bae06aea47a1cfb68657829840577ae03b40ae9bfc72bc1cb",
+      "declarations": [
+        "Becoming.Representation.PerronPrimitive.primitive_left_eigen",
+        "Becoming.Representation.PerronPrimitive.primitive_generalized"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronGap.lean",
+      "role": "proof",
+      "sha256": "9162f9d35743e5fd62f73951005d538a7bfcf282f80cde3bc2936dfcbd723860",
+      "declarations": [
+        "Becoming.Representation.PerronGap.mulVec_ofReal_eigen",
+        "Becoming.Representation.PerronGap.swap2",
+        "Becoming.Representation.PerronGap.swap2_mul_self",
+        "Becoming.Representation.PerronGap.swap_wall",
+        "Becoming.Representation.PerronGap.identity_wall"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean",
+      "role": "proof",
+      "sha256": "89f802df085c8ded706b2baf8fa69b92e66435b3e4a08eb0366294761aadaafb",
+      "declarations": [
+        "Becoming.Representation.Perron.exists_pos_eigen_of_primitive",
+        "Becoming.Representation.Perron.pos_eigen_unique_of_primitive",
+        "Becoming.Representation.Perron.rate_eq_of_eigen",
+        "Becoming.Representation.Perron.pow_entry_nonneg",
+        "Becoming.Representation.Perron.golden_rate"
+      ]
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "30 November 2026, row MP6 (a second wave of pieces earlier rows left unproved, each in the strongest form in reach), lane perron3: the peripheral eigenvalues and period of a finite nonempty irreducible nonnegative real matrix. Written by a GPT Astra implementer against frozen targets set after a read-only scout, in two stages; read by an independent Opus reader three times (stage 1; stage 2 with the first fixes; the second fixes), whose findings were taken: docstrings giving premises and scope, a droppable premise of the rotated line, a wall's reducibility shown directly, unused imports, finiteness of the outer set stated, an uncalled restatement of Mathlib's two-generator Frobenius bound removed. AI-written. Then brought to its whole claim (every premise of every theorem the statement tells, the validation scope as now true) by the lane’s reader and checked by the implementer against the placed Lean and the study logs."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the periphery receipt at landing"
+    }
+  ],
+  "text_versions": []
+}

@@ -1,0 +1,470 @@
+{
+  "schema_version": 2,
+  "id": "a-family-without-reflection-has-a-member-universal-under-the-length-first-pairing",
+  "title": {
+    "en": "A family without reflection that carries its own universal member"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T15:10:00+00:00",
+  "statement": {
+    "en": "In the numbered family scheme on the natural numbers, defined by structural recursion on fuel with no premise, a member's number gives a tag in its low four bits and two children decoded by readWord'' from the rest; for a tag t < 16, mk t a b decodes to t, a and b. At fuel f + 1 a member runs its tag's rule with every inner call at fuel f, zero fuel gives nothing, and a value given at a fuel is given at the next. For any two functions of inner calls that agree on every input at the member's two children and at the member itself, one step agrees on every tag and input, a missing answer included. Decoded tags 9 and 15 give no output. On every input w, tags 0 through 4 return 0, w + 1, w, and respectively the first and second components of readWord'' w. Tag 10 returns the truncated predecessor of w. For tag 11, decode w as (p,q) and q as (u,v) with readWord''; the result is u if p = 0 and v otherwise. Tags 12 and 13 return the low four bits of w and the quotient above them, respectively. Tag 14 returns the first decoded component minus the second, truncated at zero. Tags 5 and 6 implement pairing and composition. The member pairIndex a b computes y on w exactly where a computes some u and b some v on w with y = word'' u v, and comp a b computes y on w exactly where b computes some v on w and a computes y on v. On inputs word'' x k, search a (tag 7) computes y exactly when k ≤ y, a computes 0 on word'' x y, and for each i with k ≤ i < y there exists r for which a computes r + 1 on word'' x i. On the same encoded inputs, prec a b (tag 8) computes y exactly when there are values z₀ through zₖ with zₖ = y, a computing z₀ on x, and b computing zᵢ₊₁ on word'' x (word'' i zᵢ) for every i < k. The member gate computes y on x exactly where x = 0 and y = 0, so every member's zero set is a member's halting set; comp d diagWord computes on every x exactly what d computes on word'' x x. Persistence and the zero gate rule out a member deciding diagonal halting. The member universalIndex, built by mk from these indices, computes y on word'' e w exactly where member e computes y on w, for every number e, w and y. The member comp universalIndex diagWord halts on x exactly when x halts on x, and no member has the complement as its halting set. No member decides the halting of universalIndex. Whenever universalIndex computes y on word'' x x, succAfter computes y + 1 on x. The interpreter has no output on word'' succAfter succAfter, admits no total table choosing one of its outputs on every word'' e w, and gives no output on word'' e w for any w if the decoded tag of e is 9 or at least 15. For every member s sound under universalIndex (no value s computes on input n is computed by universalIndex on an input of bit length at most n), s computes nothing on any input n ≥ h + size h + 1, where h = size s + 2·size (size s) + 1."
+  },
+  "laws": [
+    {
+      "en": "For t < 16, the number mk t a b = word'' a b·2⁴ + t names a tag t in its low four bits and two children a, b. At fuel f + 1 a member runs its tag's rule with every inner call at fuel f; zero fuel gives nothing; more fuel never changes an answer. Where two sets of inner calls agree on every input at the two children and at the member itself, the step agrees for every tag and input, missing answers included (tagStep_local; the one-way form tagStep_keeps_local). Tags 9 and 15 give nothing.",
+      "declarations": [
+        "Becoming.SchemeFamily.mk",
+        "Becoming.SchemeFamily.readIdx",
+        "Becoming.SchemeFamily.readIdx_mk",
+        "Becoming.SchemeFamily.tagStep",
+        "Becoming.SchemeFamily.schemeStep",
+        "Becoming.SchemeFamily.schemeRun",
+        "Becoming.SchemeFamily.scheme",
+        "Becoming.SchemeFamily.tagStep_keeps_local",
+        "Becoming.SchemeFamily.tagStep_local",
+        "Becoming.SchemeFamily.tagStep_keeps",
+        "Becoming.SchemeFamily.scheme_mono",
+        "Becoming.SchemeFamily.computes_mk"
+      ]
+    },
+    {
+      "en": "Exact laws. The zero, successor, identity, left and right halves of readWord'', predecessor, choice by a zero test, the four low bits and the entire quotient above them and truncated subtraction compute exactly their total functions. pairIndex a b computes y on w iff a and b compute u and v on w and y = word'' u v; comp a b computes y on w iff b computes some v on w and a computes y on v. On inputs word'' x k: search a computes y iff k ≤ y, a gives 0 on word'' x y and a gives a defined nonzero value on word'' x i for every k ≤ i < y (the least such zero, by persistence); prec a b computes y iff y is the k-th value of the recursion with base a on x and step b on word'' x (word'' i previous).",
+      "declarations": [
+        "Becoming.SchemeFamily.computes_zero",
+        "Becoming.SchemeFamily.computes_succ",
+        "Becoming.SchemeFamily.computes_id",
+        "Becoming.SchemeFamily.computes_left",
+        "Becoming.SchemeFamily.computes_right",
+        "Becoming.SchemeFamily.computes_pred",
+        "Becoming.SchemeFamily.computes_select",
+        "Becoming.SchemeFamily.computes_low",
+        "Becoming.SchemeFamily.computes_high",
+        "Becoming.SchemeFamily.computes_sub",
+        "Becoming.SchemeFamily.computes_pair",
+        "Becoming.SchemeFamily.computes_comp",
+        "Becoming.SchemeFamily.run_search",
+        "Becoming.SchemeFamily.FirstZero",
+        "Becoming.SchemeFamily.firstZero_of_run",
+        "Becoming.SchemeFamily.computes_search",
+        "Becoming.SchemeFamily.RecValue",
+        "Becoming.SchemeFamily.computes_prec",
+        "Becoming.SchemeFamily.index_examples"
+      ]
+    },
+    {
+      "en": "The member comp (search leftIndex) (pairIndex idIndex zeroIndex) computes y on x iff x = 0 and y = 0, so comp of it after any d halts exactly where d gives 0: the zero gate. comp d (pairIndex idIndex idIndex) computes on x exactly what d computes on word'' x x: diagonal precomposition under word''. So no member decides diagonal halting.",
+      "declarations": [
+        "Becoming.SchemeFamily.gate",
+        "Becoming.SchemeFamily.diagWord",
+        "Becoming.SchemeFamily.computes_gate",
+        "Becoming.SchemeFamily.gate_halts_iff",
+        "Becoming.SchemeFamily.scheme_gate",
+        "Becoming.SchemeFamily.computes_diagWord",
+        "Becoming.SchemeFamily.computes_on_diagonal",
+        "Becoming.SchemeFamily.scheme_diagonal",
+        "Becoming.SchemeFamily.scheme_halting_undecided"
+      ]
+    },
+    {
+      "en": "universalIndex, assembled by mk from composition, pairing, unbounded search, primitive recursion and the arithmetic leaves, computes y on word'' e w iff member e computes y on w, for every number e, w and y. It evaluates the step rules as a finite expression (layer) over a table of the previous round's answers built and read by primitive recursion; a table answer y + 1 on word'' e w at any width and fuel f is a run of e on w giving y at fuel f, and at each fuel and query every wide enough table agrees with the run, missing answers included; when an answer exists, unbounded search finds the least trial number whose decoded width and fuel yield an answer. If the decoded tag of e equals 9 or is at least 15, the interpreter diverges on word'' e w for every w.",
+      "declarations": [
+        "Becoming.SchemeUniversal.layer",
+        "Becoming.SchemeUniversal.rules_oracle",
+        "Becoming.SchemeUniversal.layer_oracle",
+        "Becoming.SchemeUniversal.tables",
+        "Becoming.SchemeUniversal.answer",
+        "Becoming.SchemeUniversal.tables_val",
+        "Becoming.SchemeUniversal.cell_val",
+        "Becoming.SchemeUniversal.answer_sound",
+        "Becoming.SchemeUniversal.term_settles",
+        "Becoming.SchemeUniversal.answer_settles",
+        "Becoming.SchemeUniversal.probe",
+        "Becoming.SchemeUniversal.probe_iff",
+        "Becoming.SchemeUniversal.miss",
+        "Becoming.SchemeUniversal.firstTrial",
+        "Becoming.SchemeUniversal.firstTrial_iff",
+        "Becoming.SchemeUniversal.first_of_hit",
+        "Becoming.SchemeUniversal.universalIndex",
+        "Becoming.SchemeUniversal.universal_graph",
+        "Becoming.SchemeUniversal.scheme_universal",
+        "Becoming.SchemeUniversal.unrecognized_diverges"
+      ]
+    },
+    {
+      "en": "Halting instances for this interpreter. universalIndex precomposed with the diagonal word halts on x exactly where x halts on x, and no member has the complement as its halting set; no member decides the halting of universalIndex; with succAfter = comp succIndex (comp universalIndex diagWord), universalIndex computes nothing on word'' succAfter succAfter, and no total table picks an output of it on every paired word. A certifier s sound under universalIndex computes nothing on any n ≥ h + size h + 1, h = size s + 2·size (size s) + 1.",
+      "declarations": [
+        "Becoming.SchemeUniversal.scheme_diagonal_halts",
+        "Becoming.SchemeUniversal.scheme_diagonal_boundary",
+        "Becoming.SchemeUniversal.succAfter",
+        "Becoming.SchemeUniversal.scheme_succ_after",
+        "Becoming.SchemeUniversal.scheme_universal_halting_undecided",
+        "Becoming.SchemeUniversal.scheme_universal_diverges",
+        "Becoming.SchemeUniversal.scheme_universal_no_total_table",
+        "Becoming.SchemeUniversal.scheme_chaitin_limit"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "One family on the natural numbers, defined by structural recursion on fuel; indices, inputs and values are numbers, words are formed by word'' and read by readWord'', and size is bit length. The family, its closure operations and its universal member are constructed. For the silence bound, s must be sound under universalIndex (no value s computes on input n is described within n bits under universalIndex), and the input must satisfy n ≥ h + size h + 1 for h = size s + 2·size(size s) + 1."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "That the family's functions are exactly the partial recursive ones, in either direction: the core result is about this family; the result about the partial recursive functions themselves is the periphery record, whose universal member is Mathlib's.",
+      "kind": "correspondence"
+    },
+    {
+      "en": "Rice's theorem and the recursion theorem are not stated.",
+      "kind": "scope"
+    },
+    {
+      "en": "Running time: no bound on the fuel the interpreter needs is stated, and no run of universalIndex is computed.",
+      "kind": "scope"
+    },
+    {
+      "en": "A bound on the size or complexity of the arithmetic operations from step locality.",
+      "kind": "scope"
+    },
+    {
+      "en": "The laws of search and primitive recursion are stated on inputs word'' x k only; on other inputs the operations are defined and no law is stated.",
+      "kind": "scope"
+    },
+    {
+      "en": "The least threshold of silence for a certifier sound under universalIndex.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "Core, Init-only. The row's joint scratch builds from the worktree with an empty overlay, payload-scratch-build.json and fold-scratch-build.json (nine core modules each), report unclean empty and every axiom report empty, with SchemeFamily at 34 theorems and 64 declarations and SchemeUniversal at 41 and 83; env-audit.log finds five generated constants of SchemeUniversal on propext, the injEq lemmas for Term.test, Term.ask, Term.unary, Term.pair and Program.mk, which the core allows, and no stated declaration on an axiom. The lane’s guarded build agrees on the counts and declared axioms. The placed SchemeUniversal differs from the lane copy in its header. An independent AI statement reader followed universalIndex down to indices, read tagStep tag by tag and both halves of scheme_universal (answer_sound, answer_settles), confirmed the fix pass and, in a final confirm of the placed files, scheme_diagonal_boundary and the reworded header (lanes/halt/READ-2.md); the implementer checked the record drafts against its Lean; not reviewed by a person. The train that lands the row runs the core run and binds the proofs to its receipt."
+  },
+  "next_delta": {
+    "en": "A translation in each direction between this family and Mathlib's partial recursive codes, and a fuel bound for the interpreter in terms of the member's fuel."
+  },
+  "correspondence": {
+    "en": "Reading: Turing's universal machine (Turing 1936) and Kleene's universal partial recursive function (Kleene 1936, 1938) are the classical counterparts; the interpreter's shape, a total test searched by unbounded search and then read, resembles Kleene's normal form, which is not stated here. Locators unverified. Here the universal member belongs to one numbered family closed under composition, pairing, unbounded search and primitive recursion with arithmetic leaves, under the length-first pairing word''; it is built from finite tables of fuelled evaluation rounds, not from a machine's configurations."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SchemeUniversal.lean",
+  "aliases": [],
+  "dependencies": [
+    {
+      "id": "the-unhalted-diagonal-is-the-halting-set-of-no-member",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "With persistence and the zero gate the family instantiates no_halting_decider. Adding universality and diagonal precomposition gives no_universal_halting_decider. Universality and diagonal precomposition alone give the joined boundary. Precomposing universalIndex with diagWord gives the positive witness. Persistence, the output lift from scheme_universal and scheme_succ_after give divergence and the table obstruction."
+      },
+      "interface": {
+        "output": {
+          "en": "The halting forms for any family under the zero gate, persistence, universality, diagonal precomposition and the successor-after member."
+        },
+        "input": {
+          "en": "ZeroGate scheme, FuelMonotone scheme, Universal scheme universalIndex word'', DiagonalPrecomp scheme word'', and succAfter."
+        },
+        "conditions": {
+          "en": "All met in the family by proof; no premise left."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SchemeUniversal.lean"
+      }
+    },
+    {
+      "id": "sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Indices and words are built with word'' and read with readWord''_word'' and readBlock_pack; scheme_chaitin_limit calls chaitin_limit_word'' at scheme_universal."
+      },
+      "interface": {
+        "output": {
+          "en": "Under a member universal for word'' a sound certifier s computes nothing from H + size H + 1, H = size s + 2·size (size s) + 1; readWord'' inverts word''."
+        },
+        "input": {
+          "en": "universalIndex, universal under word'' by scheme_universal."
+        },
+        "conditions": {
+          "en": "Soundness of the certifier under universalIndex."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SchemeUniversal.lean"
+      }
+    },
+    {
+      "id": "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The family is a DescriptionComplexity.Family; common_fuel and program_iff call more_fuel and computes_unique at scheme_mono."
+      },
+      "interface": {
+        "output": {
+          "en": "Persistent outputs can be compared at a common fuel and give at most one value on each input."
+        },
+        "input": {
+          "en": "scheme_mono."
+        },
+        "conditions": {
+          "en": "None beyond the family's definition."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SchemeFamily.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "no-partial-recursive-code-decides-diagonal-halting",
+      "detail": {
+        "en": "Both families instantiate the abstract halting results. A translation between their members in either direction remains open here."
+      }
+    },
+    {
+      "id": "partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing",
+      "detail": {
+        "en": "Some Mathlib code is universal under the same pairing; here a core member is."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SchemeFamily.lean",
+      "role": "proof",
+      "sha256": "8cc38ac2f5c14ad71e243ff7ab2513458af20b2ad2ee1eab94ee8883155b4cdf",
+      "declarations": [
+        "Becoming.SchemeFamily.mk",
+        "Becoming.SchemeFamily.readIdx",
+        "Becoming.SchemeFamily.readIdx_mk",
+        "Becoming.SchemeFamily.zeroIndex",
+        "Becoming.SchemeFamily.succIndex",
+        "Becoming.SchemeFamily.idIndex",
+        "Becoming.SchemeFamily.leftIndex",
+        "Becoming.SchemeFamily.rightIndex",
+        "Becoming.SchemeFamily.pairIndex",
+        "Becoming.SchemeFamily.comp",
+        "Becoming.SchemeFamily.search",
+        "Becoming.SchemeFamily.prec",
+        "Becoming.SchemeFamily.predIndex",
+        "Becoming.SchemeFamily.selectIndex",
+        "Becoming.SchemeFamily.lowIndex",
+        "Becoming.SchemeFamily.highIndex",
+        "Becoming.SchemeFamily.subIndex",
+        "Becoming.SchemeFamily.chooseZero",
+        "Becoming.SchemeFamily.selectWord",
+        "Becoming.SchemeFamily.Calls",
+        "Becoming.SchemeFamily.searchNext",
+        "Becoming.SchemeFamily.recAt",
+        "Becoming.SchemeFamily.tagStep",
+        "Becoming.SchemeFamily.schemeStep",
+        "Becoming.SchemeFamily.schemeRun",
+        "Becoming.SchemeFamily.scheme",
+        "Becoming.SchemeFamily.Keeps",
+        "Becoming.SchemeFamily.bind_keeps",
+        "Becoming.SchemeFamily.tagStep_keeps_local",
+        "Becoming.SchemeFamily.tagStep_local",
+        "Becoming.SchemeFamily.tagStep_keeps",
+        "Becoming.SchemeFamily.scheme_mono",
+        "Becoming.SchemeFamily.run_mk",
+        "Becoming.SchemeFamily.computes_mk",
+        "Becoming.SchemeFamily.common_fuel",
+        "Becoming.SchemeFamily.constant_iff",
+        "Becoming.SchemeFamily.computes_zero",
+        "Becoming.SchemeFamily.computes_succ",
+        "Becoming.SchemeFamily.computes_id",
+        "Becoming.SchemeFamily.computes_left",
+        "Becoming.SchemeFamily.computes_right",
+        "Becoming.SchemeFamily.computes_pred",
+        "Becoming.SchemeFamily.computes_select",
+        "Becoming.SchemeFamily.computes_low",
+        "Becoming.SchemeFamily.computes_high",
+        "Becoming.SchemeFamily.computes_sub",
+        "Becoming.SchemeFamily.computes_pair",
+        "Becoming.SchemeFamily.computes_comp",
+        "Becoming.SchemeFamily.run_search",
+        "Becoming.SchemeFamily.FirstZero",
+        "Becoming.SchemeFamily.firstZero_of_run",
+        "Becoming.SchemeFamily.computes_search",
+        "Becoming.SchemeFamily.RecValue",
+        "Becoming.SchemeFamily.computes_prec",
+        "Becoming.SchemeFamily.gate",
+        "Becoming.SchemeFamily.diagWord",
+        "Becoming.SchemeFamily.computes_gate",
+        "Becoming.SchemeFamily.gate_halts_iff",
+        "Becoming.SchemeFamily.scheme_gate",
+        "Becoming.SchemeFamily.computes_diagWord",
+        "Becoming.SchemeFamily.computes_on_diagonal",
+        "Becoming.SchemeFamily.scheme_diagonal",
+        "Becoming.SchemeFamily.scheme_halting_undecided",
+        "Becoming.SchemeFamily.index_examples"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SchemeUniversal.lean",
+      "role": "proof",
+      "sha256": "3263f88c23f897f53b0728875a4e37903e8fcb3d742bc88ff8d16d5f3697738a",
+      "declarations": [
+        "Becoming.SchemeUniversal.Program",
+        "Becoming.SchemeUniversal.Op",
+        "Becoming.SchemeUniversal.Op.val",
+        "Becoming.SchemeUniversal.Op.program",
+        "Becoming.SchemeUniversal.input",
+        "Becoming.SchemeUniversal.chain",
+        "Becoming.SchemeUniversal.both",
+        "Becoming.SchemeUniversal.branch",
+        "Becoming.SchemeUniversal.foldValue",
+        "Becoming.SchemeUniversal.foldProgram",
+        "Becoming.SchemeUniversal.Term",
+        "Becoming.SchemeUniversal.Term.val",
+        "Becoming.SchemeUniversal.Term.compile",
+        "Becoming.SchemeUniversal.compile_val",
+        "Becoming.SchemeUniversal.pack",
+        "Becoming.SchemeUniversal.unpack",
+        "Becoming.SchemeUniversal.pack_unpack",
+        "Becoming.SchemeUniversal.dispatch",
+        "Becoming.SchemeUniversal.alternative",
+        "Becoming.SchemeUniversal.dispatch_val",
+        "Becoming.SchemeUniversal.bindTerm",
+        "Becoming.SchemeUniversal.rules",
+        "Becoming.SchemeUniversal.layer",
+        "Becoming.SchemeUniversal.oracle",
+        "Becoming.SchemeUniversal.oracle_word",
+        "Becoming.SchemeUniversal.rules_oracle",
+        "Becoming.SchemeUniversal.layer_oracle",
+        "Becoming.SchemeUniversal.dropLinks",
+        "Becoming.SchemeUniversal.drop_cons",
+        "Becoming.SchemeUniversal.tabulate",
+        "Becoming.SchemeUniversal.tabulate_offset",
+        "Becoming.SchemeUniversal.cell",
+        "Becoming.SchemeUniversal.cell_inside",
+        "Becoming.SchemeUniversal.cell_outside",
+        "Becoming.SchemeUniversal.tables",
+        "Becoming.SchemeUniversal.answer",
+        "Becoming.SchemeUniversal.answer_zero",
+        "Becoming.SchemeUniversal.answer_succ",
+        "Becoming.SchemeUniversal.fold_agrees",
+        "Becoming.SchemeUniversal.leftP",
+        "Becoming.SchemeUniversal.rightP",
+        "Becoming.SchemeUniversal.minusP",
+        "Becoming.SchemeUniversal.minus_val",
+        "Becoming.SchemeUniversal.previous",
+        "Becoming.SchemeUniversal.previous_val",
+        "Becoming.SchemeUniversal.dropP",
+        "Becoming.SchemeUniversal.drop_val",
+        "Becoming.SchemeUniversal.cellP",
+        "Becoming.SchemeUniversal.cell_val",
+        "Becoming.SchemeUniversal.appendCell",
+        "Becoming.SchemeUniversal.appendCell_val",
+        "Becoming.SchemeUniversal.roundP",
+        "Becoming.SchemeUniversal.round_val",
+        "Becoming.SchemeUniversal.blankP",
+        "Becoming.SchemeUniversal.blank_val",
+        "Becoming.SchemeUniversal.tablesP",
+        "Becoming.SchemeUniversal.tables_val",
+        "Becoming.SchemeUniversal.pack_hit",
+        "Becoming.SchemeUniversal.answer_sound",
+        "Becoming.SchemeUniversal.SettlesAt",
+        "Becoming.SchemeUniversal.term_settles",
+        "Becoming.SchemeUniversal.answer_settles",
+        "Becoming.SchemeUniversal.probe",
+        "Becoming.SchemeUniversal.probe_val",
+        "Becoming.SchemeUniversal.probe_iff",
+        "Becoming.SchemeUniversal.program_iff",
+        "Becoming.SchemeUniversal.miss",
+        "Becoming.SchemeUniversal.miss_iff",
+        "Becoming.SchemeUniversal.first_of_hit",
+        "Becoming.SchemeUniversal.firstTrial",
+        "Becoming.SchemeUniversal.firstTrial_iff",
+        "Becoming.SchemeUniversal.universalIndex",
+        "Becoming.SchemeUniversal.universal_graph",
+        "Becoming.SchemeUniversal.scheme_universal",
+        "Becoming.SchemeUniversal.scheme_diagonal_halts",
+        "Becoming.SchemeUniversal.scheme_diagonal_boundary",
+        "Becoming.SchemeUniversal.unrecognized_diverges",
+        "Becoming.SchemeUniversal.succAfter",
+        "Becoming.SchemeUniversal.scheme_succ_after",
+        "Becoming.SchemeUniversal.scheme_universal_halting_undecided",
+        "Becoming.SchemeUniversal.scheme_universal_diverges",
+        "Becoming.SchemeUniversal.scheme_universal_no_total_table",
+        "Becoming.SchemeUniversal.scheme_chaitin_limit"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HaltingGap.lean",
+      "role": "proof",
+      "sha256": "7702554aa5c76226616c947f8b1f8ca5450b0bba59ffecce1d0183ce420dba6d",
+      "declarations": [
+        "Becoming.HaltingGap.Halts",
+        "Becoming.HaltingGap.ZeroGate",
+        "Becoming.HaltingGap.Decides",
+        "Becoming.HaltingGap.DiagonalPrecomp",
+        "Becoming.HaltingGap.halts_diagonal_precomp_iff",
+        "Becoming.HaltingGap.diagonal_halting_boundary",
+        "Becoming.HaltingGap.no_halting_decider",
+        "Becoming.HaltingGap.no_universal_halting_decider",
+        "Becoming.HaltingGap.universal_diverges_at",
+        "Becoming.HaltingGap.universal_no_total_table"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionPairing.lean",
+      "role": "proof",
+      "sha256": "bcaa6639b0351139e2197b0edbed2d1a049a8c4257972b3e7fa8615f6a9d1d11",
+      "declarations": [
+        "Becoming.DescriptionPairing.word''",
+        "Becoming.DescriptionPairing.readBlock",
+        "Becoming.DescriptionPairing.readBlock_pack",
+        "Becoming.DescriptionPairing.readWord''",
+        "Becoming.DescriptionPairing.readWord''_word''",
+        "Becoming.DescriptionPairing.chaitin_limit_word''"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean",
+      "role": "proof",
+      "sha256": "c6a9183edbd06a7df1b34f6c78e3c91294ba41fa159d9397b6729f0794e67360",
+      "declarations": [
+        "Becoming.DescriptionComplexity.Family",
+        "Becoming.DescriptionComplexity.FuelMonotone",
+        "Becoming.DescriptionComplexity.Computes",
+        "Becoming.DescriptionComplexity.Universal",
+        "Becoming.DescriptionComplexity.Sound",
+        "Becoming.DescriptionComplexity.size",
+        "Becoming.DescriptionComplexity.none_ne_some",
+        "Becoming.DescriptionComplexity.more_fuel",
+        "Becoming.DescriptionComplexity.computes_unique"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "role": "proof",
+      "sha256": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
+      "declarations": [
+        "Becoming.le_dest",
+        "Becoming.sub_eq_zero_of_le",
+        "Becoming.Naturals.add_sub_cancel_left",
+        "Becoming.Naturals.succ_ne_zero",
+        "Becoming.ListTests.bind_eq_some"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-go-on-to-what-stays-unproved.md",
+      "role": "provenance",
+      "sha256": "507ba8a6235d378ee70ee3ef95f7ea6bf4f1372957542c6e541c71affaab9e6d"
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "30 November 2026, row MP6, lane halt, at Ren's word to go on to what stays unproved (the provenance source). Written by a GPT Astra implementer against frozen targets set after a read-only scout; in a second stage the scout's primitive universal member was replaced by one built from the family's own indices, and a Mathlib-side stage followed. Read by an independent Opus statement reader in two reads and a confirm read; its findings were taken (the positive half and the joined boundary, tagStep_local as the theorem behind 'no reflection primitive', the per-member gate, the walls' docstrings, the scope of the search and recursion laws). AI-written."
+    },
+    {
+      "en": "30 November 2026, row MP6, at the owner of rows MP2 and MP4's records' ask after the caps on record fields were lifted (board row NW): the statement written out with every premise of every theorem it tells, read from the placed Lean, and the validation scope brought to the final state (the row's joint scratch builds, env-audit.log and Mathlib-side compiles, and the reader's final confirm). Written by the lane's reader; checked by the implementer. AI-written."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    }
+  ],
+  "text_versions": []
+}
