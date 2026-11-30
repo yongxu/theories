@@ -119,7 +119,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/hedge-verification.json",
       "role": "receipt",
-      "sha256": "df2d90c97b49e471b50d77ee87d0e71030d1c2dff0b44c40ce69288f33ffb562"
+      "sha256": "150503a6d9226085d9698b9a259f6e9160346e348ce6435ac447fa02093f66e6"
     },
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",

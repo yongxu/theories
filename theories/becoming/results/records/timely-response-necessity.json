@@ -320,7 +320,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/fallible-inquiry-verification.json",
       "role": "receipt",
-      "sha256": "4dfe3518237e341afa3f00459b30c088a22825c865df5474e7d56699c56583f8",
+      "sha256": "ee22e28efe85f7e4ec49bd9f4f27eb0832e1c18bd439fa2694a68ccf93a9059e",
       "declarations": []
     }
   ],

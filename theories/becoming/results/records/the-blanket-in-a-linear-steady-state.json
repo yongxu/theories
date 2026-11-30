@@ -476,7 +476,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json",
       "role": "receipt",
-      "sha256": "26c26be5e6d519378dff3e7a09f5561d3a7e27e8e9d8eb85f422dc9ce3fad5cb",
+      "sha256": "9948864ab273df54fb628c9b1f028d054f10687d1f8c503e945b74af57cbd78a",
       "declarations": []
     }
   ],

@@ -156,7 +156,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "role": "receipt",
-      "sha256": "f843e38bb903812196905738097af494c6c1f771f5da771690d7a9b37d43cd4e",
+      "sha256": "ead44e12e37117ed87a625de87f5c16f2d97de18493285a200be663817a86a14",
       "declarations": []
     }
   ],

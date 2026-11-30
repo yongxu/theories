@@ -363,7 +363,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/regime/regime-reals-verification.json",
       "role": "receipt",
-      "sha256": "12a0e559c3b270bb82f1ca0b18c393f7c51649840e5524c60de90700b141e2be",
+      "sha256": "37fe9e354c3b51f6fc983afc59c8ad266a2f75fe9a84a119904d28ee7b5e0522",
       "declarations": []
     }
   ],
