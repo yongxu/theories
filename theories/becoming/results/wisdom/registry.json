@@ -1053,6 +1053,65 @@
   "contrary-reading",
   "no-counterpart"
  ],
+ "relation_meanings": {
+  "agreement": {
+   "en": "The saying states the law's whole point, in general or through a case that carries all of it, and asserts nothing beyond it.",
+   "zh": "说法陈述该定律的全部要义，或一般地说，或借一个承载其全部要义的事例，且不多主张什么。"
+  },
+  "scope": {
+   "en": "The saying states part of the law's point, or its point only over a narrower, wider or different range (one field, one scale, one agent's choices), and asserts nothing of another kind.",
+   "zh": "说法陈述该定律要义的一部分，或仅在更窄、更宽或不同的范围内陈述其要义（一个领域、一个尺度、一个行动者的选择），且不添加别种主张。"
+  },
+  "divergence": {
+   "en": "The saying speaks to the matter the law is about and asserts what the law does not carry, without denying it: a duty or command, a practice or design demand, a ground (a god, a vow, virtue, the self), an agent or bearer, or a further claim about the matter (that a turn must come). It may state part of the law, or none of it.",
+   "zh": "说法谈及该定律所关涉之事，并主张定律所不承载之物，而不否定它：义务或命令、实践或设计要求、根据（神、誓愿、德、自我）、施动者或承载者，或关于此事的进一步主张（如“必有转折”）。它可以陈述定律的一部分，也可以一点不陈述。"
+  },
+  "contrary-reading": {
+   "en": "On its plain reading the saying asserts what the law, within its premises, shows false or shows not to follow, as when a norm or a course of action is read off natural signs or the dynamics where the law shows that no statement of the dynamics alone entails one. The two read one matter against each other, and both readings are kept.",
+   "zh": "按其平实读法，说法所主张的，正是该定律在其前提之内表明为假或不能推出的；例如从自然征兆或动力学读出规范或行动方向，而定律表明单凭动力学的陈述不蕴涵规范。两者对同一事相反而读，两种读法都保留。"
+  },
+  "no-counterpart": {
+   "en": "Searched by meaning, the stock holds no law that states any part of what the saying asserts. The link names no law, and the pass's absent list says what was searched.",
+   "zh": "按意义检索之后，库中没有任何定律陈述该说法所主张的任何部分。链接不指向定律，本批次的 absent 列表写明检索了什么。"
+  }
+ },
+ "relation_tests": [
+  {
+   "step": 1,
+   "decides": [
+    "no-counterpart"
+   ],
+   "en": "Does the saying speak to the matter the law is about, whether by stating it, adding to it or denying it? If not, the link names the wrong law: find the right one, or the saying is no-counterpart when the stock, searched by meaning, holds none.",
+   "zh": "说法是否谈及该定律所关涉之事，无论是陈述、添加还是否定？若否，链接指错了定律：找到对的定律；若按意义检索后库中一条也没有，该说法即无对应。"
+  },
+  {
+   "step": 2,
+   "decides": [
+    "scope",
+    "divergence"
+   ],
+   "en": "Restrict the saying to the situations the law's premises describe. If it states none of what the law states there, or if something remains once what the law states is taken away (a duty, practice, ground, agent or further claim), go to step 3. If it states some of it and nothing remains, go to step 4.",
+   "zh": "把说法限制在定律前提所描述的情形之内。若它在那里一点不陈述定律所陈述的，或去掉定律所陈述的之后仍有剩余（义务、实践、根据、施动者或进一步的主张），进入第三步。若它陈述了其中一些且一无所剩，进入第四步。"
+  },
+  {
+   "step": 3,
+   "decides": [
+    "divergence",
+    "contrary-reading"
+   ],
+   "en": "Does the saying deny what the law states within its premises? If it only adds: divergence. If it asserts what the law shows false or not to follow: contrary-reading.",
+   "zh": "说法是否否定定律在其前提之内所陈述的？若只是添加：分歧。若主张了定律表明为假或不能推出的：相反读法。"
+  },
+  {
+   "step": 4,
+   "decides": [
+    "agreement",
+    "scope"
+   ],
+   "en": "Does the saying carry the law's whole point? A case may carry it. If so: agreement. If it carries only part, or the point only over a narrower, wider or different range: scope.",
+   "zh": "说法是否承载定律的全部要义？一个事例也可以承载。若是：一致。若只承载一部分，或仅在更窄、更宽或不同的范围内承载其要义：范围。"
+  }
+ ],
  "derive_kinds": [
   "translation",
   "commentary",

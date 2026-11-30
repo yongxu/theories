@@ -26,6 +26,19 @@ def saying(sid, text='道可道', lang='lzh', system='chinese/daoist/laozi', **k
     return d
 
 
+class Registry(unittest.TestCase):
+    def test_every_relation_is_defined_in_both_languages_and_decided_by_a_numbered_step(self):
+        self.assertEqual(set(REG['relation_meanings']), set(REG['relations']))
+        for rel, m in REG['relation_meanings'].items():
+            self.assertTrue(m.get('en') and m.get('zh'), rel)
+        steps = REG['relation_tests']
+        self.assertEqual([t['step'] for t in steps], list(range(1, len(steps) + 1)))
+        decided = {r for t in steps for r in t['decides']}
+        self.assertEqual(decided, set(REG['relations']))
+        for t in steps:
+            self.assertTrue(t.get('en') and t.get('zh'), t['step'])
+
+
 class TextRule(unittest.TestCase):
     def test_canonical_equivalents_alike_compatibility_ideographs_distinct(self):
         self.assertEqual(wisdom.canon('ά'), wisdom.canon('ά'))      # Greek oxia and tonos

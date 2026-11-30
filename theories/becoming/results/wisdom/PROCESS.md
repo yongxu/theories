@@ -42,7 +42,7 @@ The sayings themselves are the sources, quoted as written. Honesty is the floor 
 | 2 | every language and script is a standard code (ISO 639-3, ISO 15924), and every saying names its system of thought apart from its language | `wisdom.py check` | enforced |
 | 3 | a saying held elsewhere is cited, not copied; a term is keyed by its headword, with surface forms kept | `wisdom.py check` | enforced |
 | 4 | a stored source is tracked in git, and nothing restricted by copyright or by its community is published | `wisdom.py check` | enforced |
-| 5 | every link is a reading: it names its reader, its relation from the closed list, the part of the saying and what in the law it meets; no placeholder stands as a relation | `wisdom.py check` for the fields; the second reader for the reading | relation enforced; reader, part and note **next round** (row DT's placeholders passed the check and were caught only by the second reader) |
+| 5 | every link is a reading: it names its reader, its relation from the closed list, the part of the saying and what in the law it meets; no placeholder stands as a relation | `wisdom.py check` for the fields; the second reader for the reading | relation enforced and [defined](#the-relations); reader, part and note **next round** (row DT's placeholders passed the check and were caught only by the second reader) |
 | 6 | "no counterpart" is said only after the stock was searched by meaning, and the `absent` list says what was searched | the second reader; `wisdom.py find` | reader-checked; `find` **next round** |
 | 7 | a link says how a saying bears on a law, and never that the law decides the saying's value claim, or the reverse (Firewall 2) | the second reader | reader-checked |
 | 8 | where one saying comes from another, `derives_from` says so, so that independent lines are counted honestly | `wisdom.py check` for the kinds; the second reader for what is missing | partly enforced |
@@ -54,7 +54,29 @@ Where the first passes stand:
 - **Row DT's pass as drawn** did not qualify on 9. Its corrected pass waits for a new sample.
 - **Row WD's pass** qualifies on 1–4, and not on 9: agree or near 42.3% of judged, agree 30.8%, cannot judge 3.7% (27 links, read blind). Its owner decides what to change.
 
-The two blind reads failed on one line. Of the links their writers marked `scope`, the second reader read 10 of row DT's 19 and 13 of row WD's 19 as `divergence`: a saying that meets part of the law and asks for more (a duty, a practice, a ground) than the law carries. The registry names the relations and defines none of them, so each reader drew that line for itself. So before the next pass is read, the registry defines each relation, with the line between `scope` and `divergence` stated and a worked case of each (**next round**, under condition 5). This changes no verdict already given, since the frozen rule stays as it was.
+The two blind reads failed on one line. Of the links their writers marked `scope`, the second reader read 10 of row DT's 19 and 13 of row WD's 19 as `divergence`: a saying that meets part of the law and asks for more (a duty, a practice, a ground) than the law carries. A second line split as often without failing anyone, since the rule counts it as near. Of the links their writers marked `contrary-reading`, the reader read 31 as `divergence`: 27 of row WT's (22 of them on the page Ren read), 3 of row DT's and 1 of row WD's. Each is a saying that adds a command or a god to the matter without denying the law. The registry named the relations and defined none, so each reader drew both lines for itself.
+
+## The relations
+
+Each relation is defined once, in English and Chinese, in [`registry.json`](registry.json) (`relation_meanings`). Four numbered steps decide between them (`relation_tests`):
+1. does the saying speak to the law's matter at all;
+2. restricted to the law's premises, does it state some of the law and add nothing;
+3. does what it adds only add, or deny;
+4. does it carry the law's whole point, or only part.
+
+The definitions take the blind reader's side on both lines: `divergence` adds what the law does not carry, and `contrary-reading` denies what it states. Before landing, that reader checked the wording against its 135 verdicts and corrected three things:
+- a case that carries the law's whole point is agreement, not scope;
+- a divergence need not state any part of the law, only speak to its matter;
+- a first step is needed, since a saying that states nothing of its law would otherwise have passed as scope (the *Suwen* seasonal regimen against `a-loss-read-before-its-point-of-no-return`).
+
+Every reader and second reader reads the definitions before any link. They change no verdict already given, since the frozen rule stays as it was.
+
+Worked cases, each one where the link's writer and the blind reader gave the same relation:
+- **agreement:** Plato's honours for whoever best predicts the shadows, against `selection-through-couplings`, a case that carries the law's whole point;
+- **scope:** Epictetus on what is up to us, against `one-move-covering`, in the narrower range of one agent's choices;
+- **divergence:** Luke's neighbour, "go and do likewise", against `evaluative-independence-universal`, which adds a command and does not deny the law;
+- **contrary-reading:** the *Lüshi chunqiu*'s omens, which read a course of rule off natural signs, against the same law;
+- **no-counterpart:** Qur'an 112, after a search that finds no law about a unique, unbegotten God.
 
 A page will show each pass's standing against this table, rather than one "checked" for all (**next round**).
 
