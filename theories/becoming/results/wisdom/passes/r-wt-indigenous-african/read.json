@@ -1,0 +1,22 @@
+{
+ "id": "r-wt-indigenous-african",
+ "reader": "Codex astra (ultra effort), one reading team per tradition, for row WT; checked by the row's session and by row WS's validator",
+ "date": "2026-11-29",
+ "scope": "Indigenous and African thought: Ubuntu, Maʿat, Ifá, Akan, Igbo and the Ḥatäta; Haudenosaunee, Lakota and Anishinaabe teaching; Andean ayni; Māori; Pacific wayfinding; Aboriginal Country and burning; Inuit, San and Kwakwaka'wakw practice, from published and community-authored sources.",
+ "method": "Each teaching's passage read online in its original, with edition, locator and URL; recognized by meaning in the theorem stock before a law was called missing. Basis as it stands: stored where the text is verbatim in a hashed file in sources/ (path and sha256, with a named decoder where needed, including the tier A import of 30 November), cited with edition and URL otherwise, recalled where unchecked; modern copyrighted originals withheld with work, locator and URL.",
+ "absent": [
+  "a law on the map for: Chinua Achebe in conversation with Ulli Beier, The World Is Dancing a  (Interview exchange on bargaining before )",
+  "a law on the map for: Philip Hall, On Representatives of Subsets (Theorem 1, p. 27, the condition for a co)",
+  "an open stored edition of Traditional Akan sankofa proverb as transcribed by Paul Banahene Adjei (a modern article (copyright); only the proverb it transcribes is a saying, so nothing is s)",
+  "an open stored edition of A. R. Brown, Three Tribes of Western Australia (site refused or failed the scripted fetch (HTTP 403); a PDF; public domain only if the edi)",
+  "an open stored edition of Elsdon Best, Sketches from Tuhoeland (site refused or failed the scripted fetch (HTTP 302))",
+  "an open stored edition of James Johnson, Yoruba Heathenism (site refused or failed the scripted fetch (HTTP 403))",
+  "an open stored edition of Marcel Mauss, Essai sur le don (licence not stated by classiques.uqam.ca; to be confirmed, or an open edition found)",
+  "a stored text of Marcel Mauss, Essai sur le don (a transclusion page: the text is on the proofread pages of L'Année sociologique I (1923–24)"
+ ],
+ "summary": {
+  "en": "80 sayings in 8 languages and 3 system roots (2 stored, 78 cited, 0 recalled; 63 withheld for copyright), 40 links (4 agreement, 12 scope, 16 divergence, 6 contrary, 2 with no counterpart), 33 terms.",
+  "zh": "原住民与非洲：说法80条，8种语言、3个体系根（存档2、引据78、凭记忆0；因版权未录原文63）；链接40条（相合4、定域12、相分16、反读6、无对应2）；术语33条。"
+ },
+ "recheck": []
+}

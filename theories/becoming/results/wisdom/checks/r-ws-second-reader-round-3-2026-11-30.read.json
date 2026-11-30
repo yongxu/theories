@@ -1,0 +1,48 @@
+{
+ "id": "r-ws-second-reader-round-3-2026-11-30",
+ "owner": "WS",
+ "reader": "a third fresh Opus agent session started by row WS; it wrote none of the links and saw none of rounds 1 and 2 nor the owners' revisions",
+ "date": "2026-11-30",
+ "scope": "the samples of the round-3 rule frozen in row WS's PLAN.md (sha256 6a5385bf6689762358e6d30690067fb1c98feccacd17e812f687e0a26db1e7eb, committed at 6c80bab66 before any read): links no second reader had judged against the law they name now. Row DT at 12e6b02e4: 5 of 22 unread, all 5 drawn. Row WD at 0c9b59b3c: 155 of 198 unread, 29 drawn.",
+ "method": [
+  "Blind packets under version 2 of the definitions (registry.json at 1bcab0b36): a link's case records as its law, a row DT theme paragraph only as context; a link naming no law sent the reader to search the stock.",
+  "Verdicts computed afterwards by the round-3 rule: a link whose named law the reader finds wrong is disagree whatever the relation."
+ ],
+ "absent": [],
+ "results": {
+  "DT": {
+   "sample": 5,
+   "agree": 5,
+   "near": 0,
+   "disagree": 0,
+   "cannot_judge": 0,
+   "agree_or_near_of_judged": 1.0,
+   "agree_of_judged": 1.0,
+   "cannot_judge_of_sample": 0.0,
+   "pass": true,
+   "note": "sample of 5, the whole unread population, smaller than 25"
+  },
+  "WD": {
+   "sample": 29,
+   "agree": 20,
+   "near": 2,
+   "disagree": 7,
+   "cannot_judge": 0,
+   "agree_or_near_of_judged": 0.759,
+   "agree_of_judged": 0.69,
+   "cannot_judge_of_sample": 0.0,
+   "pass": false
+  }
+ },
+ "definition_points": [
+  "step 1: the reader gave other_law only where the named law fails to speak, not where another law fits better",
+  "step 1: 'a particular structure … speaks only to a saying about that structure', applied strictly (Eruvin 13b:11, Shijing's ancestor, the Archean Earth)",
+  "step 2: describing a practice was read as a case; a stated rationale or principle as a remainder",
+  "two withheld texts were judged from their locators and the known works"
+ ],
+ "summary": {
+  "en": "Row DT's sample passes: all 5 of its unread links agree; the sample is the whole unread population, smaller than 25. Row WD's does not yet: agree or near 75.9% of judged, agree 69.0%, cannot judge 0% (29 links), up from 42.3% in round 1 and 53.6% in round 2. 3 of its 7 disagreements name the wrong law, and the reader gives the right one (a-goal-along-a-lineage, restoring-giving-from-the-worst-start, reserve-defers-ending); 4 sit on the lines between scope, divergence and no-counterpart.",
+  "zh": "DT 的样本通过：其未读的 5 条链接全部同意；样本即全部未读者，少于 25。WD 尚未通过：已判断者中同意或相近 75.9%，同意 69.0%，无法判断 0%（29 条），第一轮为 42.3%，第二轮为 53.6%。7 条不同中有 3 条指错了定律，读者给出了对的定律（a-goal-along-a-lineage、restoring-giving-from-the-worst-start、reserve-defers-ending）；4 条落在范围、分歧与无对应之间。"
+ },
+ "recheck": []
+}
