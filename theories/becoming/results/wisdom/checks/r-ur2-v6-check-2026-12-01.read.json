@@ -1,0 +1,40 @@
+{
+ "id": "r-ur2-v6-check-2026-12-01",
+ "owner": "UR2",
+ "reader": "two fresh Claude Opus agent sessions (A and B), started by row UR2's session; neither wrote a link or a re-read; each given the checkers' brief, version 6 of the definitions and its packet",
+ "date": "2026-12-01",
+ "scope": "the 28 links of row UR's pass whose relation a version-6 re-reader changed or was unsure of (of 49 re-read); odd numbers to checker A, even to B. This is the owner's check before applying the re-read, not a qualifying round: the population is the disputed and uncertain links, so its agreement rate says nothing of the pass as a whole.",
+ "method": [
+  "Blind packets under version 6: the saying as its pass holds it, the passage found in a stored edition, and each record whole through the store's packet_record; no part, relation, note, witness, situations or reason (the parts, old and new, word their verdicts).",
+  "link_relation is the re-reader's relation, the one the checker was set against; taken is the relation the row's session applied, and rule how it was decided (agreed; open: the two differ and both readings are open, so divergence under version 6's rule; not-scope; clause: 同則不繼, where the checker read the linked clause as a case of the law and gave divergence for the two-clause saying, whose other clause the pass links separately)."
+ ],
+ "absent": [],
+ "results": {
+  "UR2": {
+   "sample": 28,
+   "agree": 14,
+   "near": 1,
+   "disagree": 13,
+   "cannot_judge": 0,
+   "note": "the disputed and uncertain links only; not a rate for the pass"
+  }
+ },
+ "definition_points": [
+  "an exactly-where law's condition said of an actual bearer: set aside as a recognition, or never set aside (two links turned on it)",
+  "a saying that restates the record's own definition is a premise and so divergence, though it matches the definition exactly",
+  "which words are the saying where the store's text, the found passage and the link's part quote different extents, or where the store quotes nothing",
+  "a witness whose failure is one of the law's own premises: does the law prove the case or only admit it",
+  "a restriction the reader supplies and no clause of the saying states: a recognition to set aside, or a narrowing version 6 forbids",
+  "step 2 (a join that justifies a practice is asserted, never entailed) against step 3 (a claim that the dynamics entail a value is contrary to a law that proves they do not), where a principle grounds a standing (木生火，故為火德)",
+  "whether a class belongs to a term's sense or to the speaker's belief about the situation (the satkārya sayings)",
+  "whether the holder's own stored words in another sentence open a reading of a report of them (Heraclitus B12 against Plato's rendering)",
+  "the respect of a simile the sentence does not name",
+  "a standing word defined by a state: judged as that state, or as a value",
+  "whether 'no limit' (no upper bound) is the claim 'rising without end'"
+ ],
+ "summary": {
+  "en": "Of 28 disputed or uncertain links, the blind checkers gave the re-reader's relation for 14, a near one for 1 and another for 13. Where they differed the link takes divergence with each reading kept; 同則不繼 keeps scope with a map of where it holds and fails.",
+  "zh": "28条有争议或不确定的链接中，盲读核对者与重读者关系相同的14条，相近的1条，不同的13条。二者不同之处，链接取相分并保留各读法；“同則不繼”仍为定域，并附其成立与不成立的情境图。"
+ },
+ "recheck": []
+}
