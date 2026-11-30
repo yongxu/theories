@@ -41,3 +41,10 @@ What it does not show is in the head's last list. Two points for whoever tells i
 6. `Becoming.lean`'s index sentence on `UnreadStandings` ("nor what conservation fixes in worlds with exchange").
 
 **A better seat, for the landing to decide (rule 4).** The main proof repeats the body of `World.standing_not_read_up_to_unit`. One theorem in `UnreadStandings`, over a class `K` and any two agreeing worlds whose standings at two occurrences are 1, 2 against 1, 4, would have the still pair and this pair as two calls. The row promised to edit no existing module, so that fold is not made here.
+
+## Also owed in 01 §8.6, at the word of row AM's owner (30 November, after AM landed and closed)
+
+Row AM's two paragraphs at the end of 01 §8.6 have no open owner. When UX edits that section:
+
+1. **The reading "An amount as a count in a unit", its second sentence, is UX's to bring up to the theorem,** so the section says one thing. It reads: "The World's selected relations say the same at every finer unit, and in still worlds keep no more than the sign and the order of the standings ([above]…); a relation that reads a value, such as "standing is `n`", is not among them." After UX it can say more than "in still worlds": that two worlds meeting every premise, with something taken, agree on every selected relation and have no common factor, with the declaration named. The wording goes through a reader.
+2. **Two things of row AM's that have had no second read,** for UX's reader to pass over: the sentence pointing from "How the grammar's counting and the World's amounts meet" to the scale-type theorem, and one atlas reading in `theories/becoming/results/atlas/entries/correspondences.json` ("stops at amounts until the counts are fixed by relations independent of them").
