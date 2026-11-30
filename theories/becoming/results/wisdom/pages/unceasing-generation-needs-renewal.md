@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 of 1 |
+| 7 | 6 | 4 | 4 | 1 | 0 | 6 | 0 | 3 of 7 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,4 +23,50 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="pli-Latn">tatra puriso na kālena kālaṁ sukkhāni ceva tiṇāni pakkhipeyya, na sukkhāni ca gomayāni pakkhipeyya, na sukkhāni ca kaṭṭhāni pakkhipeyya. Evañhi so, bhikkhave, mahāaggikkhandho purimassa ca upādānassa pariyādānā aññassa ca anupahārā anāhāro nibbāyeyya. Evameva kho, bhikkhave, upādāniyesu dhammesu ādīnavānupassino viharato taṇhā nirujjhati,</span>  
   Saṁyutta Nikāya · Upādānasutta, SN 12.52 §4.2–4.4, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim through `bilara` at `exact`; saying `s-buddhist-unfed-fire`, independent line 291
   - **agreement**: Fuel being spent without further supplies. — The discourse extends the fire simile to attention and craving. A finite list of nonincreasing natural stocks permits only finitely many events that lower one of them. (read by WT-buddhist (Codex astra ultra))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Pali (`pli`)
+
+#### buddhist/pali/samyutta
+
+- <span lang="pli-Latn">‘Taṁ kho panidaṁ dukkhasamudayaṁ ariyasaccaṁ pahātabban’ti me, bhikkhave, pubbe …pe… udapādi.</span>  
+  Saṁyutta Nikāya · Dhammacakkappavattanasutta, SN 56.11 §6.2, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim; saying `s-buddhist-abandoning-the-origin`, independent line 288
+  - **divergence**: SN 56.11 §6.2 (stored sn56.11_root-pli-ms.json): this noble truth of the origin of suffering is to be abandoned. In the discourse the origin is craving, which renews becoming. It meets the law's matter: arising that recurs needs what renews it. — The source sets a duty, to abandon the origin. The account proves that unceasing arising needs renewal and that renewal must recur where arising does; that craving is what renews suffering is, for the law, a supplied renewer and a recognition, and the duty to abandon it is the source's. The law says nothing of abandoning and gives no ranking, so the duty is neither proved nor denied. The same work's fire simile is linked to this record as agreement. (read by UR-L09 (Claude Opus))
+  - **checked** by a second reader
+- <span lang="pli-Latn">‘Taṁ kho panidaṁ dukkhanirodhaṁ ariyasaccaṁ sacchikātabban’ti me, bhikkhave, pubbe …pe… udapādi.</span>  
+  Saṁyutta Nikāya · Dhammacakkappavattanasutta, SN 56.11 §7.2, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim; saying `s-buddhist-realizing-cessation`, independent line 289
+  - **divergence**: SN 56.11 §7.2 (stored sn56.11_root-pli-ms.json): this noble truth of the cessation of suffering is to be realized. It meets law 2, which speaks to arising coming to an end where nothing renews what it depletes. — The source sets a task, to realize cessation, and the discourse frames cessation as an outcome to be witnessed. The account proves that arising depleting an unrenewed family ends, and states that it yields no ranking of unceasing over ceasing; it says nothing of realizing an end, so the demanded outcome is neither proved nor denied. That suffering is such an arising and craving its renewal is the tradition's recognition. (read by UR-L09 (Claude Opus))
+  - not read by a second reader
+- <span lang="pli-Latn">Upādāniyesu, bhikkhave, dhammesu assādānupassino viharato taṇhā pavaḍḍhati.</span>  
+  Saṁyutta Nikāya · Upādānasutta, SN 12.52 §1.2, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim; saying `s-buddhist-dwelling-on-gratification`, independent line 291
+  - **divergence**: SN 12.52 §1.2 (stored sn12.52_root-pli-ms.json): in one who dwells contemplating gratification in things that can be clung to, craving grows. It meets the law's matter: what keeps an arising going is what renews it. — The source names a cause: attention to gratification renews and increases craving, as fuel feeds a fire in the same discourse. The account proves that recurring arising needs recurring renewal, with the renewer supplied by the application; that dwelling on gratification is the renewer of craving is the source's cause, and that craving grows rather than only recurs goes beyond the law, which reads unceasing only as recurring. Neither proved nor denied. (read by UR-L09 (Claude Opus))
+  - **checked** by a second reader
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/presocratic/heraclitean
+
+- <span lang="grc-Grek">ἀείζωον</span>  
+  Heraclitus, Fragments, DK 22 B30 (ever-living fire and its measures), c. 500 BCE; cited; saying `s-greek-heraclitus-b30`, independent line 397
+  - **divergence**: Heraclitus DK 22 B30: this cosmos, the same for all, no god or human made, but it always was and is and will be: ever-living fire, kindling in measures and going out in measures. Met: law 5, a closed cycle whose total stays constant sustains unceasing arising (the witness Recycle). — The record proves that unceasing arising on depleted conditions needs renewal to recur, and that a closed cycle with a constant total can sustain unceasing arising. Kindling and going out in measures meets that matter. The saying asserts of this cosmos that it was, is and will be forever, a recognition and an eternity the record does not prove; it also denies a maker, which the record neither needs nor denies. The record's witness shows such a cycle is possible; it does not show that any actual cosmos is one. (read by UR-L07 (Claude Opus))
+  - **checked** by a second reader
+
+### English (`eng`)
+
+#### indigenous/kainai
+
+- *the original is withheld (copyright)*  
+  Leroy Little Bear, Jagged Worldviews Colliding, Pp. 77–80, Kainai and Plains starting points for the treatment of animacy, movement and relatedness., 2000; withheld (copyright), In Marie Battiste (ed.), Reclaiming Indigenous Voice and Vision; saying `s-indigenous-little-bear-animacy`, independent line 686
+  - **divergence**: Read at the chapter, pp. 77–78 (scanned pages, read by OCR). The part read: creation is a continuity, and if creation is to continue it must be renewed. Restricted to the law's premises (arising depletes a finite family of conditions; every rise is made by an active formation renewing a condition), it states the consequence that unceasing arising needs renewal to recur and that renewing activity stops from no step on, a consequence and not a premise. — The sentence gives continuing as an aim and renewal as what one who holds that aim has to do: a practice justified by a stated purpose, in a chapter on ceremonies of renewal. The necessity it carries, that unceasing arising needs renewal, is what the law proves. The saying states the necessity of renewal and not the law's other clause, that renewal does not imply arising, so scope. That creation is such a depleting arising is the reader's recognition. The next sentences add what the law does not: renewal ceremonies, the retelling of creation stories and the singing of songs are humans' part in maintaining creation, an agent and practice the law's renewing formations do not include. On the same pages Little Bear says all things are animate and in constant motion, and that motion with regular patterns gives recurrences such as seasons and migrations; those are other claims, not this link's. (read by UR-L10 (Claude Opus))
+  - not read by a second reader
+
+### Latin (`lat`)
+
+#### roman/epicurean
+
+- <span lang="lat-Latn">haud igitur possunt ad nilum quaeque reverti</span>  
+  Lucretius, De rerum natura, I.146–264, 1st century BCE; stored, verbatim; saying `s-roman-lucretius-seeds`, independent line 489
+  - **divergence**: Lucretius I.237 (stored Latin Library text): therefore things cannot each return to nothing. The ground given in 225-236: if time consumed all matter, from where would Venus bring back each kind, the earth feed it, springs and rivers supply the sea, the ether feed the stars; an infinite past would have consumed all of mortal body, so the materials that have restored the sum of things are immortal. — The saying concludes that nothing is annihilated, which in the map is balance, a correspondence premise, not a consequence. Its ground stands outside the quoted words and meets the record closely: where arising depletes finitely many conditions, unceasing arising needs net rises that recur (law 2), and a closed cycle with constant total sustains it (law 5). Lucretius takes the continued renewal of kinds as observed (a recognition) and infers the imperishable seeds; the record proves the conditional and gives no seeds. (read by UR-L07 (Claude Opus))
   - not read by a second reader

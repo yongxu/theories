@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 18 | 14 | 4 | 10 | 1 | 4 | 6 | 7 | 1 of 18 |
+| 28 | 22 | 4 | 13 | 1 | 5 | 11 | 11 | 3 of 28 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -43,6 +43,16 @@ An independent line counts sayings that come from one another (translation, comm
   - **scope**: Continuity amid changes of mode. — The text takes the coexistence of origination and persistence to characterize reality. The theorem constructs a witness. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
 
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/peripatetic
+
+- *the original text is owed*  
+  Aristotle, On Generation and Corruption, I.4, 319b, 4th century BCE; text owed; saying `s-greek-aristotle-alteration`, independent line 472
+  - rendering (eng, H. H. Joachim): <span lang="eng">the substratum is perceptible and persists</span>
+  - **scope**: It is alteration when the substratum, being perceptible, persists and changes in its own affections; when the whole changes and nothing perceptible persists as the same substratum, it is coming to be (On Generation and Corruption I.4, 319b10-18). It meets L10 as a consequence: a beginning under a finer class continued under a coarser one is an alteration, and what begins under the coarser class begins under the finer. — Read as a division of changes by whether something persists at a coarser grain while something begins at a finer one, the saying states one of L10's clauses and the converse direction for coming to be, not the record's other laws, so scope. Aristotle adds the criterion that the persisting substratum be perceptible, and his examples (the body healthy then sick, bronze round then angular, seed to blood, water to air); the account leaves which class to read at as a choice and states that the positions depend on the class (L2). The same division is stated as 传则异 in generation-and-degeneration-at-two-grains. (read by UR-L06 (Claude Opus))
+  - not read by a second reader
+
 ### Literary Chinese (`lzh`)
 
 #### chinese/political-thought/gu-yanwu
@@ -64,11 +74,37 @@ An independent line counts sayings that come from one another (translation, comm
   - **contrary-reading**: The One as source prior to being, intellect and intelligible relations. — Plotinus puts a source before the relations in which things acquire intelligible being. The theorem starts with a given relation and classifies occurrences within it. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
 
+#### greek/peripatetic
+
+- *the original text is owed*  
+  Aristotle, Categories, 5, 2a11ff., 4th century BCE; text owed; saying `s-greek-aristotle-primary-substance`, independent line 467
+  - rendering (eng, E. M. Edghill): <span lang="eng">neither predicable of a subject</span>
+  - **divergence**: Categories 5, 2a11ff.: substance in the strictest, primary and highest sense is what is neither said of a subject nor in a subject, such as this man or this horse; everything else is said of primary substances or is in them, so that were they not, nothing else could be. It meets the record's consequence that no position stands by itself: whether an occurrence begins, abides or ends depends on the class under which continuation is read. — The law speaks to the saying's matter, whether anything stands as the subject of all else independent of how it is related, and proves for every carrier and relation that the positions of an occurrence depend on the class. Aristotle asserts a ground (primary substances as what all else is said of or is in) that the law neither proves nor denies: the law speaks of positions along continuation, not of predication or inherence. Parmenides's being, read against the same law by the first reader, is a stronger claim than Aristotle's. (read by UR-L05 (Claude Opus))
+  - not read by a second reader
+- *the original text is owed*  
+  Aristotle, Physics, I.7, 4th century BCE; text owed; saying `s-greek-aristotle-change-subject`, independent line 474
+  - rendering (eng, R. P. Hardie and R. K. Gaye): <span lang="eng">something that underlies</span>
+  - **divergence**: From all that comes to be one can gather that something must always underlie what comes to be, one in number though not one in form (Physics I.7, 190a13-16, stored Prantl text). It meets L9 and L10: every single conditioning is a continuation under some class, and a beginning under a finer class continued under a coarser one is an alteration; whether every occurrence either begins or has a predecessor is exactly excluded middle. — For every coming to be that has a condition, the law proves that it continues that condition under some class, which is the saying's underlying subject read at a coarser grain, with the finer class ('not one in form') telling them apart. The saying asserts it of all coming to be, which would exclude any occurrence with no condition; the law neither proves this nor its negation, and shows that deciding for every occurrence whether it has a predecessor is exactly excluded middle. So the always-claim is beyond what the law carries: divergence, with the conditioned case entailed. (read by UR-L06 (Claude Opus))
+  - not read by a second reader
+
 #### greek/platonic
 
+- *the original text is owed*  
+  Plato, Cratylus, 402a, 4th century BCE; text owed; saying `s-greek-plato-river`, independent line 425
+  - rendering (eng, Benjamin Jowett): <span lang="eng">you cannot go into the same water twice</span>
+  - **contrary-reading**: Heraclitus says, as Socrates reports, that all things move and nothing stays, and likening beings to a river's flow says that you could not step twice into the same river (Cratylus 402a). Read as an always-claim (nothing abides) and a never-claim (never the same river twice), the law proves cases against both within its premises: positions depend on the class, an occurrence with a condition and a consequence abides under the coarsest class, and something can end under a finer class and not under a coarser one. — Under a fine class (this water, each occurrence under identity) the saying holds and the law agrees: there each occurrence begins and ends. It may still hold for whatever the reader takes to be the only right class. The account reads the river as continuing at a coarse grain while its waters are replaced, as in Heraclitus's own B12 (linked as agreement to generation-and-degeneration-at-two-grains). Both readings are kept. (read by UR-L06 (Claude Opus))
+  - not read by a second reader
+- <span lang="grc-Grek">αὐτὸ τὸ ἴσον, αὐτὸ τὸ καλόν</span>  
+  Plato, Phaedo, 78c–79a, 4th century BCE; stored, verbatim through `raw` at `ws-even`; saying `s-greek-plato-stable-forms`, independent line 427
+  - **divergence**: The equal itself, the beautiful itself, each thing itself that is, never admits any change whatever, being of one form by itself, always the same; the many beautiful things, men, horses, cloaks, are never the same (Phaedo 78c-e). It meets L2 and L4: whether an occurrence begins, abides or ends depends on the class it is read under, and a class constant under conditioning never lets a continuation end. — Within the law's net of conditions nothing abides by itself: abiding is read under a class, and where read under identity an occurrence with a condition and a consequence begins and ends. The source places the forms outside becoming, unconditioned and the same in every respect, a being the law's premises do not include; so the law neither proves nor denies them. Its claim that sensibles are never the same is, under a constant class, read otherwise by L4; that half bears on the law as the river saying does. (read by UR-L06 (Claude Opus))
+  - **checked** by a second reader
 - <span lang="grc-Grek">πᾶσα ἀπόκρισις</span>  
   Plato, Theaetetus, 181c–183b, 4th century BCE; stored, verbatim; saying `s-greek-plato-flux`, independent line 431
   - **contrary-reading**: The challenge to naming or answering under unrestricted qualitative and spatial change. — Socrates tests whether a universally changing object of discourse can be described. The model can classify persistence only after fixing a criterion of sameness. (read by WT-greek-roman (Codex astra ultra))
+  - not read by a second reader
+- <span lang="grc-Grek">τί τὸ ὂν ἀεί, γένεσιν δὲ οὐκ ἔχον</span>  
+  Plato, Timaeus, 27d–28a, 4th century BCE; stored, verbatim; saying `s-greek-plato-being-and-becoming`, independent line 426
+  - **divergence**: Timaeus 27d-28a: one must first distinguish what always is and has no becoming from what always becomes and never is; the first grasped by intellect with reasoning, always the same, the second by opinion with irrational perception, becoming and perishing and never really being. Met: the record's account of beginning, abiding and ending as positions of an occurrence under a class, none standing by itself. — The sentence demands a distinction (a practice) and asserts a division of what is into what always is without becoming and what becomes without being. The record proves that the positions depend on the class (law 1) and that a class constant under the relation never lets a continuation end (law 3), so abiding without end is relative to a class. The saying adds a being outside any relation of becoming, and an epistemic division (intellect, opinion), neither of which the record proves or denies. Timaeus' next claim, that whatever comes to be comes to be by some cause of necessity, is another claim (compare laws-of-one-step law 3, that arising needs an active giver). (read by UR-L07 (Claude Opus))
   - not read by a second reader
 
 #### greek/presocratic/eleatic
@@ -112,6 +148,28 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="san-Deva">चैतन्ये कारणं नित्यो द्रष्टा पश्यति हि क्रियाः ॥</span>  
   Caraka Saṃhitā, Sūtrasthāna 1.56, Layered early Common Era compendium with later redaction; cited; saying `s-indian-caraka-unchanging-witness`, independent line 733
   - **contrary-reading**: An eternal, unaltered witness of the activities mediated by mind, senses and their objects. — Caraka affirms a self whose identity survives changes in its conditions. The theorem makes the continuation of an occurrence depend on a relation and a class. (read by WT-medicine (Codex astra ultra))
+  - not read by a second reader
+
+#### indian/nyaya
+
+- <span lang="san-Latn">utpādavyayadarśanāt</span>  
+  Nyāyasūtra, 4.1.47–49, sūtra 48, c. 2nd century BCE–4th century CE, layers disputed; cited; saying `s-indian-nyaya-produced`, independent line 604
+  - **contrary-reading**: What is produced is not existent before its production, because its arising and perishing are seen (Nyāyasūtra 4.1.48, the reason for 4.1.47's claim). Read as: an occurrence with a condition has no predecessor, it begins. Under the class 'the one', where continuation is 缘 itself, an occurrence begins exactly where nothing conditions it, so a produced occurrence, having its conditions, abides and does not begin; the record proves the positions depend on the class. — The saying holds under identity: in a net without self-conditioning an occurrence with a condition and a consequence both begins and ends under identity, which is the arising and perishing Nyāya sees. The record reads the Nyāya and Sāṃkhya answers as two class readings of one net, with neither position standing by itself. The record also says that a class is warranted is not shown. (read by UR-L08 (Claude Opus))
+  - not read by a second reader
+- <span lang="san-Latn">sati tu kārye prāg utpatter utpattir eva nāstīti</span>  
+  Vātsyāyana, Nyāyabhāṣya, Bhāṣya on 4.1.49, excerpt, c. 4th–5th century CE; cited; saying `s-indian-vatsyayana-produced`, independent line 604
+  - **divergence**: But if the effect existed before its production, there would be no production at all (Vātsyāyana on Nyāyasūtra 4.1.49). Under one class, an occurrence that has a predecessor alike to it does not begin: beginning (生) is defined in the record as having no predecessor in the line. — Restricted to one class the saying asserts what the record's definition of 生 says, a premise of the record; so it is divergence, not scope. The source adds the dialectical use (against satkārya) and the commentary's claim that a product is fixed in the mind before it is made; the record adds that which class is read decides whether there is a production at all. (read by UR-L08 (Claude Opus))
+  - **checked** by a second reader
+
+#### indian/samkhya
+
+- <span lang="san-Latn">yathā sikatābhyastailotpattistasmātsataḥ karaṇādasti</span>  
+  Gauḍapāda, Sāṃkhyakārikābhāṣya, Gauḍapāda’s bhāṣya on 9, oil and sand illustration, first millennium CE, dating disputed; cited; saying `s-indian-sk-oil`, independent line 586
+  - **contrary-reading**: Therefore, because only the existent is made, [the effect] exists before production (Gauḍapāda on Sāṃkhyakārikā 9, conclusion of the sentence in the packet). Read as: a produced occurrence always has a predecessor alike to it. Within the record's premises, under identity in a net without self-conditioning, an occurrence with a condition begins; the positions depend on the class. — The saying holds under a class that makes the product alike to what it comes from (under 'the one' an occurrence with a condition abides; oil as the oil already in the sesame). The record's rise_given (no rise without a giver) does not by itself give pre-existence: what the giver gives is an amount, not the formation that arises. (read by UR-L08 (Claude Opus))
+  - not read by a second reader
+- <span lang="san-Latn">śaktasya śakyakaraṇātkāraṇabhāvācca satkāryam</span>  
+  Sāṃkhyakārikā, 9, close, c. 4th–5th century CE; cited; saying `s-indian-sk-effect`, independent line 586
+  - **contrary-reading**: The effect is existent [before its production], because the capable makes only what it is capable of making and because the effect has the nature of its cause (Sāṃkhyakārikā 9, close, with the verse's three other reasons before it). Read as: a produced occurrence always has a predecessor alike to it. The record proves a case against this within its premises: under identity, in a net without self-conditioning, an occurrence with a condition and a consequence begins and ends. — The saying holds under a class that makes the effect alike to its cause, which is what the reason 'the effect has the nature of the cause' names: under 'the one' an occurrence with a condition abides. So the record reads satkārya as true under that class and not under identity; positions do not stand by themselves. The source adds the reasons (only the capable makes what it can; no making of the non-existent) and the conclusion that the manifest pre-exists in prakṛti. (read by UR-L08 (Claude Opus))
   - not read by a second reader
 
 ### Literary Chinese (`lzh`)

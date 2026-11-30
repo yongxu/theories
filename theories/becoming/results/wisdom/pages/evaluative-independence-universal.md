@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 49 | 35 | 12 | 23 | 0 | 1 | 13 | 36 | 13 of 50 |
+| 63 | 46 | 12 | 28 | 0 | 1 | 25 | 38 | 13 of 64 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -31,10 +31,22 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### indian/brahmanical/bhagavad-gita
 
+- <span lang="san-Latn">tasmād asaktaḥ satataṃ kāryaṃ karma samācara</span>  
+  Bhagavad Gītā, 3.19, opening, c. 200 BCE–200 CE; cited; saying `s-indian-gita-act-unattached`, independent line 560
+  - **divergence**: Therefore, unattached, always perform the work that is to be done; for by doing work unattached a person attains the highest (Gītā 3.19, opening and its reason). A command, with an outcome promised for the commanded practice. — The source adds a command, a practice justified by its promised outcome (the highest), and the notion of attachment, which no law defines. The record reaches this only as a statement about dynamics that never entails such a duty. Sibling saying s-indian-gita-fruit was read as divergence against the-move-alone-underdetermines. (read by UR-L08 (Claude Opus))
+  - not read by a second reader
 - <span lang="san-Latn">paricaryātmakaṃ karma śūdrasyāpi svabhāvajam</span>  
   Bhagavad Gītā, 18.41–44, close of 18.44, c. 200 BCE–200 CE; cited; saying `s-indian-gita-assigned-service`, independent line 563
   - **contrary-reading**: Varṇa as the content assigned to duty. — The passage identifies service as the śūdra’s assigned work. A universal assignment of obligations cannot be extracted from a value-independent dynamics. (read by WT-indian (Codex astra ultra))
   - **checked** by a second reader
+- <span lang="san-Latn">yathecchasi tathā kuru</span>  
+  Bhagavad Gītā, 18.63, last words, c. 200 BCE–200 CE; cited; saying `s-indian-gita-choose`, independent line 570
+  - **divergence**: Having reflected on this fully, do as you wish (Gītā 18.63, after Kṛṣṇa says he has told the most secret knowledge). The teacher leaves the act to the hearer's own choice after reflection. — The source gives a permission, a practice (reflect, then choose), and leaves the act to the hearer. The record proves that a dynamics-only statement entails no target that does not hold for every parameter; it proves nothing about a hearer choosing, so the two are kept side by side. (read by UR-L08 (Claude Opus))
+  - not read by a second reader
+- <span lang="san-Latn">mayi sarvāṇi karmāṇi saṃnyasyādhyātmacetasā</span>  
+  Bhagavad Gītā, 3.30, opening, c. 200 BCE–200 CE; cited; saying `s-indian-gita-dedicate`, independent line 560
+  - **divergence**: Laying all actions on me, with the mind on the self, free of hope and of mine, fight without fever (Gītā 3.30). A command addressed to Arjuna, with an agent (Kṛṣṇa as the one acts are laid on) added. — The source adds a command, a practice, and an addressee to whom acts are surrendered; no law models surrendering acts to a person. The record only says no dynamics-only statement entails a duty; it neither grounds nor denies this one. (read by UR-L08 (Claude Opus))
+  - not read by a second reader
 - <span lang="san-Latn">ātmaupamyena sarvatra samaṃ paśyati yorjuna</span>  
   Bhagavad Gītā, 6.30–32, opening of 6.32, c. 200 BCE–200 CE; cited; saying `s-indian-gita-likeness`, independent line 567
   - **divergence**: Another’s pleasure and pain judged by analogy with oneself. — Analogy with one's own experience gives a distinct route to wider concern. (read by WT-indian (Codex astra ultra))
@@ -51,6 +63,11 @@ An independent line counts sayings that come from one another (translation, comm
   Bhagavad Gītā, 6.29, first half, c. 200 BCE–200 CE; cited; saying `s-indian-gita-self-in-all`, independent line 567
   - **divergence**: Seeing beings in the self and the self in beings. — The verse grounds equal vision in a way of seeing. The independence theorem leaves the ground of concern open. (read by WT-indian (Codex astra ultra))
   - **checked** by a second reader
+- <span lang="san-Latn">dharmyād dhi yuddhāc chreyonyat kṣatriyasya na
+vidyate</span>  
+  Bhagavad Gītā, 2.31–37, second half of 2.31, c. 200 BCE–200 CE; cited; saying `s-indian-gita-warrior-duty`, independent line 566
+  - **divergence**: For a kṣatriya nothing is better than a fight in accord with dharma (Gītā 2.31, second half, given as the ground for not wavering once one looks to one's own duty). A ranking of courses for a bearer of a station, grounded in that station's duty. — The source asserts a value and a duty tied to varṇa; it does not claim that the dynamics entail them. The record proves that a statement reading only the dynamics entails a target only where the target holds for every parameter, so it neither yields nor denies this ranking. Same reading as the registry's worked case of Luke's neighbour. (read by UR-L08 (Claude Opus))
+  - not read by a second reader
 
 #### indian/jain
 
@@ -58,6 +75,10 @@ An independent line counts sayings that come from one another (translation, comm
   Tattvārthasūtra, 7.13, c. 2nd–5th century CE; cited; saying `s-indian-ts-harm`, independent line 581
   - **contrary-reading**: Injury through carelessness. — The text makes injury answerable to a vow, which requires an ethical premise. (read by WT-indian (Codex astra ultra))
   - second reader reads it as **divergence** (near): Defining harm as severing vitalities through careless activity makes harm turn on the agent's state, a definition the law does not carry.
+- <span lang="san-Latn">māraṇantikīṃ saṃlekhanāṃ joṣitā</span>  
+  Tattvārthasūtra, 7.19–22, sūtra 22, c. 2nd–5th century CE; cited; saying `s-indian-ts-last-vow`, independent line 581
+  - **divergence**: And he embraces the fast of the final emaciation (saṃlekhanā) when death approaches (Tattvārthasūtra 7.22 in TITUS numbering, the last item of the householder's vows of 7.19–22). A practice set out for the vow-holder. — The source sets out a demanded practice at the end of life. It makes no claim that the dynamics entail it, so the record bears on it only as a statement that entails no such practice. Sibling vows (s-indian-ts-vows and others) were read as contrary-reading against this record by row WT, where the report read the vows as claimed to bind; this sūtra alone states the practice without that claim. (read by UR-L08 (Claude Opus))
+  - not read by a second reader
 - <span lang="san-Latn">pr̥thivyambuvanaspatayaḥ sthāvarāḥ</span>  
   Tattvārthasūtra, 2.13, earth-bodied and other living beings, c. 2nd–5th century CE; cited; saying `s-indian-ts-life`, independent line 579
   - **contrary-reading**: Extension of the vow to life with limited capacities. — The classification includes forms of life easily overlooked. The Jain vow supplies the obligation to protect them independently of any returning effect. (read by WT-indian (Codex astra ultra))
@@ -134,6 +155,47 @@ An independent line counts sayings that come from one another (translation, comm
   - **divergence**: Concern through seeing the self in all. — The passage supplies a spiritual ground for concern that a parameter-independent dynamics leaves open. (read by WT-indian (Codex astra ultra))
   - **checked** by a second reader
 
+### Ancient Hebrew (`hbo`)
+
+#### abrahamic/hebrew-bible/prophets
+
+- <span lang="hbo-Hebr" dir="rtl">וְיִגַּ֥ל כַּמַּ֖יִם מִשְׁפָּ֑ט וּצְדָקָ֖ה כְּנַ֥חַל אֵיתָֽן׃</span>  
+  Amos, 5:21–24, 8th century BCE (prophetic activity); stored, verbatim; saying `s-abrahamic-amos-justice`, independent line 172
+  - **contrary-reading**: The ground for requiring justice. — Amos gives God’s verdict on worship amid injustice. The theorem shows why an otherwise valuation-independent description cannot entail this verdict. (read by WT-abrahamic (Codex astra ultra))
+  - second reader reads it as **divergence** (near): Amos grounds the demand for justice in God's verdict, an evaluative ground the law neither carries nor contradicts, since it never claims a dynamics-only statement here.
+- *the original text is owed*  
+  Hosea, 6:6, 8th century BCE (prophetic activity); text owed; saying `s-abrahamic-hosea-mercy`, independent line 185
+  - **divergence**: "For I desire steadfast love, not sacrifice, and knowledge of God more than burnt offerings" (6:6): a ranking of what God values, steadfast love over offerings. It meets the law's matter, what a statement that does not vary with the valuation can entail of a valuation's target. — Hosea asserts a value and grounds it in God's desire. The law proves that a satisfiable statement invariant under the valuation, with a rival valuation at the same dynamics, does not entail such a target; it neither states nor denies Hosea's ranking. The account adds that a count of offerings alone cannot settle the ranking; Hosea supplies the ranking and the one whose desire it is. (read by UR-L02 (Claude Opus))
+  - not read by a second reader
+- <span lang="hbo-Hebr" dir="rtl">שִׁפְט֣וּ יָת֔וֹם רִ֖יבוּ אַלְמָנָֽה׃</span>  
+  Isaiah, 1:13–17, 8th century BCE and later transmission; stored, verbatim; saying `s-abrahamic-isa-orphan-widow`, independent line 173
+  - **contrary-reading**: Divine demand to hear people who are wronged. — Isaiah names the widow and the orphan. A census of offerings leaves their treatment and the duty to hear them open. (read by WT-abrahamic (Codex astra ultra))
+  - second reader reads it as **divergence** (near): 'Defend the orphan, plead for the widow' is a divine demand for justice, a norm the law does not carry and does not claim the dynamics entail.
+- <span lang="hbo-Hebr" dir="rtl">וַאֲנִי לֹא אָחוּס, עַל-נִינְוֵה הָעִיר הַגְּדוֹלָה</span>  
+  Jonah, 4:10–11, first millennium BCE (composition and transmission); cited; saying `s-abrahamic-jonah-cattle`, independent line 192
+  - rendering (eng, Jewish Publication Society of America (1917)): <span lang="eng">and should not I have pity on Nineveh, that great city</span>
+  - **divergence**: "And should I not have pity on Nineveh, that great city, in which there are more than a hundred and twenty thousand persons who do not know their right hand from their left, and much cattle?" (4:11), set against Jonah's pity for the plant he did not labour for (4:10): God's valuation of the city's people and beasts, argued from how many they are and from the plant Jonah valued. It meets the law's matter, what a statement not varying with the valuation can entail of a valuation's target. — The question asserts a valuation (pity owed to the many, beasts included) and argues it a fortiori from Jonah's own. The law proves that a satisfiable dynamics-only statement with a rival valuation at the same dynamics does not entail such a target, and so neither proves nor denies God's pity. The source adds the count of those who would bear the loss and their not knowing right from left; the account adds that the count alone, as a description, carries the valuation only under a further premise of valuation. (read by UR-L02 (Claude Opus))
+  - not read by a second reader
+- *the original text is owed*  
+  Micah, 6:6–8, first millennium BCE (composition and transmission); text owed; saying `s-abrahamic-micah-requires`, independent line 186
+  - **divergence**: "He has told you, O man, what is good, and what does the LORD require of you but to do justice, to love kindness and to walk humbly with your God" (6:8), after the questions whether the LORD will be pleased with thousands of rams, rivers of oil or a firstborn (6:6-7): what is good and required, grounded in its having been told, set against any count of offerings. It meets the law's matter, what a valuation-invariant statement can entail of a target. — Micah asserts a duty and a ground for it (God has told it and requires it). The law proves that a satisfiable statement not varying with the valuation does not entail a target that a rival valuation at the same dynamics fails; it neither proves nor denies Micah's requirement. The account adds why no amount of offering, as a description, settles what is required; Micah supplies the requirement and the one who requires it. (read by UR-L02 (Claude Opus))
+  - not read by a second reader
+
+#### abrahamic/hebrew-bible/torah
+
+- *the original text is owed*  
+  Genesis, 1:31, first millennium BCE (composition and transmission); text owed; saying `s-abrahamic-gen-good`, independent line 166
+  - rendering (eng, King James Version translators): <span lang="eng">and, behold, it was very good</span>
+  - **divergence**: "And God saw every thing that He had made, and, behold, it was very good" (1:31): a valuation of the whole made world, given upon seeing it. It meets the law's matter, what a description of the dynamics can entail of a valuation's target. — Genesis asserts a value of the whole, and its evaluator is God. The law proves that a satisfiable statement not varying with the valuation does not entail a target that a rival valuation at the same dynamics fails; it neither proves nor denies the verdict. The source adds the evaluator and the verdict; the account adds that seeing all that was made, as description, carries "very good" only under a valuation. (read by UR-L02 (Claude Opus))
+  - not read by a second reader
+
+#### abrahamic/hebrew-bible/wisdom
+
+- <span lang="hbo-Hebr" dir="rtl">כִּ֣י אִם־לִשְׂמ֔וֹחַ וְלַעֲשׂ֥וֹת ט֖וֹב בְּחַיָּֽיו׃</span>  
+  Ecclesiastes, 3:12–13, c. 4th–3rd century BCE; stored, verbatim; saying `s-abrahamic-eccl-enjoyment`, independent line 200
+  - **divergence**: Ecclesiastes 3:12-13: I know that there is nothing good in them but to rejoice and to do good in one's life; and also that every person who eats and drinks and sees good in all his toil, that is a gift of God. The part read is the value claim (the only good is to rejoice and do good) and its ground (it is God's gift), against the theorem that a statement invariant under a valuation, with a witness and a counter-valuation at the same dynamics failing the target, does not entail the target. — The source asserts what is good for a human being in life and grounds enjoyment of one's toil in God's giving. The theorem says that no statement of the dynamics entails such a value; it neither affirms nor denies Qoheleth's verdict, and the verdict does not rest on a claim that the dynamics entail it. The report hands this passage to the theme of flourishing. (read by UR-L03 (Claude Opus))
+  - not read by a second reader
+
 ### Literary Chinese (`lzh`)
 
 #### chinese/confucian/five-phases
@@ -149,6 +211,13 @@ An independent line counts sayings that come from one another (translation, comm
   呂氏春秋, 有始覽, 應同, 卷十三, opening, c. 239 BCE; stored, verbatim; saying `s-chinese-lushi-omens`, independent line 349
   - **contrary-reading**: Heaven announces the order to which rulers should conform. — The text supplies cosmic authority. The theorem blocks a universal normative implication when the same dynamics allow a countervaluation. (read by WT-chinese-beyond (Codex astra ultra))
   - **checked** by a second reader
+
+#### chinese/historiography/hanshu
+
+- <span lang="lzh-Hant">伐秦繼周。木生火，故為火德。</span>  
+  漢書, 卷二十一下 律曆志, 世經, Han’s succession, 1st–early 2nd century CE; stored, verbatim; saying `s-chinese-hanshu-han-fire`, independent line 380
+  - **contrary-reading**: Han overthrew Qin and succeeded Zhou; wood generates fire, therefore Han holds the power of fire. The claim read against the law is that Han's standing as successor and its fire power follow (故) from the generative order of the phases. Under the law's premises, a satisfiable statement that does not vary with the valuation, with a valuation at the same dynamics that withholds the standing, cannot entail it. — The saying may still hold where Han's fire power is only a position in a cycle with no standing in it, a classification that a valuation could not withhold; then it is a claim about the cycle and no law is about the five phases. Read as the Han court read it, the power fixes the legitimate succession (Qin left out of it), colour and calendar, and the saying gives that standing as following from the cycle. The law keeps that standing open at the same dynamics. This follows the reading of the Lüshi chunqiu's omens against the same law. (read by UR-L11 (Claude Opus))
+  - not read by a second reader
 
 #### chinese/statecraft/qin/five-powers
 
@@ -171,7 +240,53 @@ An independent line counts sayings that come from one another (translation, comm
   - **contrary-reading**: Material force issues and principle explains its issuing. — Yulgok gives the four and the seven one source in feeling. His account calls into question the separation of goodness from nature presupposed in the proposed comparison. (read by WT-unopened (Codex astra ultra))
   - second reader reads it as **divergence** (near): 'What issues is material force; that by which it issues is principle' is a metaphysics of principle and material force that the law does not carry.
 
+### Ancient Greek (to 1453) (`grc`)
+
+#### abrahamic/christian/gospels
+
+- *the original text is owed*  
+  Luke, 10:25–37, especially 27 and 36–37, late 1st century CE; text owed; saying `s-abrahamic-luke-neighbour`, independent line 159
+  - rendering (eng, King James Version translators): <span lang="eng">He that shewed mercy on him.</span>
+  - **divergence**: The duty to act as neighbour. — People can see the wounded man and pass by. The parable calls the hearer to show mercy. The theorem separates observations from an obligation to respond. (read by WT-abrahamic (Codex astra ultra))
+  - **checked** by a second reader
+- *the original text is owed*  
+  Mark, 12:28–34, c. 65–75 CE; text owed; saying `s-abrahamic-mark-commandments`, independent line 159
+  - rendering (eng, King James Version translators): <span lang="eng">Thou shalt love thy neighbour as thyself.</span>
+  - **divergence**: Mark 12:28–34: the first commandment is to love God with the whole heart, the second to love one's neighbour as oneself; the scribe adds that this is more than all burnt offerings and sacrifices. It meets the law's matter, what a statement that does not vary with the valuation can entail about a target valuation. — The passage gives commands and ranks them above the offerings; the law proves that a satisfiable valuation-independent statement entails such a target only where the target holds under every valuation. Mark grounds the commands in the one God of the Shema; the law keeps a command beside the dynamics and neither proves nor refutes it. This is the same reading as the store's worked divergence for Luke's neighbour. (read by UR-L01 (Claude Opus))
+  - not read by a second reader
+
+#### greek/medicine/galenic
+
+- <span lang="grc-Grek">τοῦ δημιουργήσαντος ἡμᾶς ὕμνον ἀληθινὸν συντίθημι</span>  
+  On the Usefulness of the Parts, III.10, anatomy as a hymn to the maker, 2nd century CE; stored, verbatim through `html` at `ws-even`; saying `s-greek-galen-anatomy-as-hymn`, independent line 728
+  - rendering (eng, Translator not identified in the excerpt reproduced by Albert H. Buck): <span lang="eng">a hymn of sincere praise of the Creator of man</span>
+  - **contrary-reading**: Anatomical fit as work of a good maker and anatomical inquiry as a duty of reverence. — Galen places purpose in the maker. Evaluative independence marks the added premise a duty of worship requires. The formal claim does not decide whether there is a maker. (read by WT-medicine (Codex astra ultra))
+  - **checked** by a second reader
+
+#### greek/medicine/hippocratic
+
+- <span lang="grc-Grek">ἀσκεῖν περὶ τὰ νοσήματα δύο, ὠφελεῖν ἢ μὴ βλάπτειν.</span>  
+  Epidemics, I.11 (Jones I.2.11, Adams Second Constitution §5), Late 5th–early 4th century BCE; stored, verbatim; saying `s-greek-epidemics-help-or-avoid-harm`, independent line 727
+  - rendering (eng, Francis Adams (1886)): <span lang="eng">to do good or to do no harm</span>
+  - **divergence**: The professional obligation to benefit the patient or avoid harm. — The text calls the patient a participant in care. The law explains why a description of possible outcomes leaves the physician's duty an additional commitment. (read by WT-medicine (Codex astra ultra))
+  - **checked** by a second reader
+
+#### greek/peripatetic
+
+- *the original text is owed*  
+  Aristotle, Politics, I.4–6, 1254a–1255b, 4th century BCE; text owed; saying `s-greek-aristotle-slavery`, independent line 440
+  - rendering (eng, Benjamin Jowett): <span lang="eng">a slave by nature</span>
+  - **contrary-reading**: Some are slaves by nature, and for them being ruled is both expedient and just (Politics I.4–6). The claim the law reads against is that a description of natures, who is fitted to rule and who to be ruled, entails what is just. For a statement that does not vary with the evaluative parameter, with a witness and a counter-parameter at the same dynamics, the law proves that it entails no such target. — The saying may still hold as a description of differences among people's capacities, which the law leaves open, and its 'expedient' is a claim about outcomes the law does not reach. The first reader found no law that speaks of slavery or of fitness to rule and read the saying as having no counterpart. The second reader read its matter as a norm read off nature, on the pattern of the registry's worked case of the Lüshi chunqiu omens, and gave the firewall law; the row's session takes that reading. Both readings are kept in the checks. (read by UR-L06 (Claude Opus))
+  - not read by a second reader
+
 ### English (`eng`)
+
+#### abrahamic/islamic/scholarship
+
+- *the original is withheld (copyright)*  
+  George F. Hourani, Reason and Tradition in Islamic Ethics, chapter 7, pp. 98–108, opening, 1985; withheld (copyright), Cambridge University Press, chapter 7; saying `s-abrahamic-hourani`, independent line 279
+  - **divergence**: Hourani sets out two Islamic accounts of ethical value: for the Muʿtazila, good and evil are objective and known by reason; for the Ashʿarīs, value consists in obedience to divine command, so right and wrong are known only through revelation and what depends on it. Its matter, whether value is read off how things are, meets the law: a satisfiable statement that does not vary with the valuation never entails a target that fails at a counter-valuation. — Withheld (copyright): read at the chapter's opening as Cambridge Core displays it, in my own words; the full chapter was not reached. The saying reports two positions; each adds a ground the dynamics do not include (objective value known by intellect; divine command), and the law entails neither nor their negations: it proves only that no value-invariant statement about the dynamics settles the target. The Ashʿarī denial that value is read off nature agrees in direction with the law's non-entailment, but grounds value in command, which is the saying's own. (read by UR-L04 (Claude Opus))
+  - not read by a second reader
 
 #### indigenous/inuit/nunavut
 
@@ -197,32 +312,6 @@ An independent line counts sayings that come from one another (translation, comm
   Arne Næss, Ecosophy T: Deep Versus Shallow Ecology, pp. 224–25, discussion of Bhagavad Gītā 6.29 and Gandhi’s translation, late 20th century CE; withheld (copyright), English excerpt, Manchester University hosted copy, pp. 224–25; saying `s-science-naess-gita`, independent line 567
   - **divergence**: Ecological widening of the self. — Næss reads the verse through identification with living beings, a modern interpretation of the source of concern. (read by WT-indian (Codex astra ultra))
   - second reader could not judge (Text withheld for copyright with no rendering supplied.)
-
-### Ancient Greek (to 1453) (`grc`)
-
-#### abrahamic/christian/gospels
-
-- *the original text is owed*  
-  Luke, 10:25–37, especially 27 and 36–37, late 1st century CE; text owed; saying `s-abrahamic-luke-neighbour`, independent line 159
-  - rendering (eng, King James Version translators): <span lang="eng">He that shewed mercy on him.</span>
-  - **divergence**: The duty to act as neighbour. — People can see the wounded man and pass by. The parable calls the hearer to show mercy. The theorem separates observations from an obligation to respond. (read by WT-abrahamic (Codex astra ultra))
-  - **checked** by a second reader
-
-#### greek/medicine/galenic
-
-- <span lang="grc-Grek">τοῦ δημιουργήσαντος ἡμᾶς ὕμνον ἀληθινὸν συντίθημι</span>  
-  On the Usefulness of the Parts, III.10, anatomy as a hymn to the maker, 2nd century CE; stored, verbatim through `html` at `ws-even`; saying `s-greek-galen-anatomy-as-hymn`, independent line 728
-  - rendering (eng, Translator not identified in the excerpt reproduced by Albert H. Buck): <span lang="eng">a hymn of sincere praise of the Creator of man</span>
-  - **contrary-reading**: Anatomical fit as work of a good maker and anatomical inquiry as a duty of reverence. — Galen places purpose in the maker. Evaluative independence marks the added premise a duty of worship requires. The formal claim does not decide whether there is a maker. (read by WT-medicine (Codex astra ultra))
-  - **checked** by a second reader
-
-#### greek/medicine/hippocratic
-
-- <span lang="grc-Grek">ἀσκεῖν περὶ τὰ νοσήματα δύο, ὠφελεῖν ἢ μὴ βλάπτειν.</span>  
-  Epidemics, I.11 (Jones I.2.11, Adams Second Constitution §5), Late 5th–early 4th century BCE; stored, verbatim; saying `s-greek-epidemics-help-or-avoid-harm`, independent line 727
-  - rendering (eng, Francis Adams (1886)): <span lang="eng">to do good or to do no harm</span>
-  - **divergence**: The professional obligation to benefit the patient or avoid harm. — The text calls the patient a participant in care. The law explains why a description of possible outcomes leaves the physician's duty an additional commitment. (read by WT-medicine (Codex astra ultra))
-  - **checked** by a second reader
 
 ### Avestan (`ave`)
 
@@ -263,19 +352,6 @@ An independent line counts sayings that come from one another (translation, comm
   - rendering (eng, E. A. Wallis Budge): <span lang="eng">right by the trial in the Great Balance</span>
   - **contrary-reading**: The judgment of rightness in Thoth’s report. — The text assigns a binding judgment to a divine court. The theorem specifies what follows from dynamics when an evaluation can vary. (read by WT-indigenous-african (Codex astra ultra))
   - second reader reads it as **divergence** (near): Thoth's report that Ani is right by the Great Balance is a divine verdict the law does not carry; it does not read the verdict off a dynamics-only statement.
-
-### Ancient Hebrew (`hbo`)
-
-#### abrahamic/hebrew-bible/prophets
-
-- <span lang="hbo-Hebr" dir="rtl">וְיִגַּ֥ל כַּמַּ֖יִם מִשְׁפָּ֑ט וּצְדָקָ֖ה כְּנַ֥חַל אֵיתָֽן׃</span>  
-  Amos, 5:21–24, 8th century BCE (prophetic activity); stored, verbatim; saying `s-abrahamic-amos-justice`, independent line 172
-  - **contrary-reading**: The ground for requiring justice. — Amos gives God’s verdict on worship amid injustice. The theorem shows why an otherwise valuation-independent description cannot entail this verdict. (read by WT-abrahamic (Codex astra ultra))
-  - second reader reads it as **divergence** (near): Amos grounds the demand for justice in God's verdict, an evaluative ground the law neither carries nor contradicts, since it never claims a dynamics-only statement here.
-- <span lang="hbo-Hebr" dir="rtl">שִׁפְט֣וּ יָת֔וֹם רִ֖יבוּ אַלְמָנָֽה׃</span>  
-  Isaiah, 1:13–17, 8th century BCE and later transmission; stored, verbatim; saying `s-abrahamic-isa-orphan-widow`, independent line 173
-  - **contrary-reading**: Divine demand to hear people who are wronged. — Isaiah names the widow and the orphan. A census of offerings leaves their treatment and the duty to hear them open. (read by WT-abrahamic (Codex astra ultra))
-  - second reader reads it as **divergence** (near): 'Defend the orphan, plead for the widow' is a divine demand for justice, a norm the law does not carry and does not claim the dynamics entail.
 
 ### Ardhamāgadhī Prākrit (`pka`)
 

@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 of 1 |
+| 4 | 4 | 2 | 4 | 0 | 1 | 3 | 0 | 0 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -24,4 +24,30 @@ An independent line counts sayings that come from one another (translation, comm
   1 Corinthians, 12:12–21, especially 17, c. 53–55 CE; text owed; saying `s-abrahamic-paul-senses`, independent line 257
   - rendering (eng, King James Version translators): <span lang="eng">If the whole body were an eye, where were the hearing?</span>
   - **scope**: Hearing lost if the whole body were an eye. — Uniform sight loses a distinction that hearing made wherever sight merges the two cases. Paul gives each member a place in the body through the Spirit. (read by WT-abrahamic (Codex astra ultra))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Ancient Hebrew (`hbo`)
+
+#### abrahamic/hebrew-bible/prophets
+
+- *the original text is owed*  
+  Jeremiah, 31:31–34, late 7th–6th century BCE; text owed; saying `s-abrahamic-jer-covenant`, independent line 169
+  - **divergence**: "I will put my law within them and write it on their hearts ... and they shall no longer teach one another, saying, Know the LORD, for they shall all know me, from the least of them to the greatest" (31:33-34), restricted to the law's premise of one code given to every member at once: all hold it alike, and teaching one another changes no one. The law's consequences: an imposed code makes all agree and read each other where it tells senses apart, and an agreeing group keeps agreeing through every hearing, since a hearing changes a form only where the speaker's form differs (agreement_kept). — The saying names God as the one who puts the law within them, and knowing the LORD is a notion no law defines. The law proves only that a code given to every member alike leaves nothing for one to teach another. The law proves these and more (what each member loses that the imposed code merges, and that a merged distinction returns only from a form kept outside), which Jeremiah does not state: scope. The source adds the agent who writes the law on the heart, the covenant renewed after the fathers broke it, forgiveness and the forgetting of sin (31:32, 34), and the relation "I will be their God and they shall be my people"; the law's imposer is any source of a code, and the law ranks no code. That God will in fact do this is the prophecy's own claim and not shown here. (read by UR-L02 (Claude Opus))
+  - not read by a second reader
+
+#### abrahamic/hebrew-bible/torah
+
+- <span lang="hbo-Hebr" dir="rtl">אֲשֶׁר לֹא יִשְׁמְעוּ, אִישׁ שְׂפַת רֵעֵהוּ.</span>  
+  Genesis, 11:6–9, first millennium BCE (composition and transmission); cited; saying `s-abrahamic-gen-babel`, independent line 171
+  - rendering (eng, Jewish Publication Society of America (1917)): <span lang="eng">that they may not understand one another&#x27;s speech.&#x27;</span>
+  - **divergence**: "Come, let us go down and there confuse their language, that they may not understand one another's speech" (11:7): a confusion of codes done for the purpose that they no longer read one another. It meets the law's consequence that a formation reads another's form for a sense as that sense exactly where their codes agree there, and otherwise as another sense. — The sentence gives an act of God with its purpose, so the saying is a practice justified by a stated purpose, with an agent the saying adds. The necessity it carries is the law's: where codes no longer agree, hearing reads another sense. The verse before (11:6) adds a further claim, that one people with one language will find nothing they plan withheld from them; the law proves reading across where codes agree, not what agreement makes possible. The scattering and the ceasing to build (11:8-9) are the narrative's outcome. (read by UR-L02 (Claude Opus))
+  - not read by a second reader
+
+#### abrahamic/hebrew-bible/writings
+
+- *the original text is owed*  
+  Nehemiah, 8:8, Persian to early Hellenistic period; text owed; saying `s-abrahamic-neh-reading`, independent line 194
+  - **divergence**: Nehemiah 8:8: they read in the book, in the law of God, distinctly (or with interpretation), and gave the sense, and they understood the reading. It meets the record's fifth law: a formation whose code tells senses apart reads another's form for a sense as that sense, and only it, exactly where their codes agree there. — The verse describes a practice done for a purpose: reading the law aloud with its meaning given, so that the hearers understand. The account says when one reads another's form correctly (where their codes agree) and that hearing can bring codes into agreement; it does not prove that giving the sense brings the hearers' codes into agreement, nor does it carry the purpose, that the people should understand God's law. The saying speaks to understanding across a difference of codes and adds a justified practice. The report cites the verse as interpretation alongside public reading, against the claim that all living knowledge had vanished. (read by UR-L03 (Claude Opus))
   - not read by a second reader

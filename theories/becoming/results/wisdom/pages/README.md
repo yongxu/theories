@@ -6,88 +6,121 @@ One page per law that sayings in some language and system of thought bear on, mo
 
 | Wisdom | Independent lines | Languages | Systems | Links |
 |---|---:|---:|---:|---:|
-| [Evaluative independence, observation-factored coupled dynamics, and the 6-rung scope preorder](evaluative-independence-universal.md) | 35 | 12 | 23 | 50 |
-| [Formation and inheritance of organizational rule differences](organizational-rule-inheritance.md) | 19 | 3 | 9 | 20 |
-| [Self-concern through dependence](self-concern-through-dependence.md) | 15 | 4 | 11 | 18 |
-| [What the dynamics leave open of the continuation condition, and what closes it](what-the-dynamics-leave-open.md) | 14 | 5 | 13 | 19 |
-| [Continuation relative to a class](continuation-relative-to-a-class.md) | 14 | 4 | 10 | 18 |
+| [Evaluative independence, observation-factored coupled dynamics, and the 6-rung scope preorder](evaluative-independence-universal.md) | 46 | 12 | 28 | 64 |
+| [Continuation relative to a class](continuation-relative-to-a-class.md) | 22 | 4 | 13 | 28 |
+| [Formation and inheritance of organizational rule differences](organizational-rule-inheritance.md) | 21 | 3 | 10 | 22 |
+| [Self-concern through dependence](self-concern-through-dependence.md) | 20 | 5 | 13 | 23 |
+| [Selection through the couplings](selection-through-couplings.md) | 15 | 6 | 9 | 15 |
+| [What the dynamics leave open of the continuation condition, and what closes it](what-the-dynamics-leave-open.md) | 15 | 5 | 13 | 20 |
 | [Where a run turns](where-a-run-turns.md) | 14 | 4 | 14 | 19 |
-| [A need with a cap](a-need-with-a-cap.md) | 11 | 7 | 10 | 14 |
-| [What pooled coupling reaches](what-pooled-coupling-reaches.md) | 11 | 6 | 11 | 13 |
-| [Reviewers count by independent causes, not names](reviewers-count-by-independent-causes.md) | 11 | 3 | 8 | 11 |
-| [Two-sided regulation, and regulation that reads late](two-sided-regulation-and-late-reading.md) | 11 | 2 | 10 | 15 |
+| [Two-sided regulation, and regulation that reads late](two-sided-regulation-and-late-reading.md) | 14 | 3 | 12 | 18 |
+| [What pooled coupling reaches](what-pooled-coupling-reaches.md) | 13 | 7 | 13 | 15 |
+| [Where seeking rests: more than now never does, above all others never for two](seeking-boundary.md) | 13 | 5 | 9 | 14 |
+| [A need with a cap](a-need-with-a-cap.md) | 12 | 7 | 10 | 15 |
+| [Reviewers count by independent causes, not names](reviewers-count-by-independent-causes.md) | 12 | 4 | 9 | 12 |
+| [Where a formation's acts return](where-a-formations-acts-return.md) | 12 | 3 | 9 | 18 |
+| [Relative position is zero-sum; a race ends those ahead only through their dependence](relative-position-is-zero-sum.md) | 11 | 6 | 10 | 14 |
+| [Supported repair and reformation of a sustaining relation](supported-renewal-recovery.md) | 11 | 3 | 7 | 12 |
 | [Mutual giving after a breach](mutual-giving-after-a-breach.md) | 10 | 8 | 10 | 10 |
-| [Where a formation's acts return](where-a-formations-acts-return.md) | 10 | 1 | 7 | 16 |
+| [Giving that waits on giving](giving-that-waits-on-giving.md) | 8 | 7 | 8 | 10 |
 | [Learning procedures reconstructed through actual performance](learned-procedure-transmission.md) | 8 | 5 | 7 | 8 |
 | [When to inquire and when to respond](when-to-inquire-and-when-to-respond.md) | 8 | 4 | 5 | 8 |
 | [Basins of a determined law](basins-of-a-determined-law.md) | 8 | 3 | 7 | 9 |
-| [Supported repair and reformation of a sustaining relation](supported-renewal-recovery.md) | 8 | 1 | 4 | 8 |
+| [The corpus's conditional laws in the grammar, each with a net where its condition fails](conditional-laws-of-the-corpus.md) | 8 | 2 | 2 | 8 |
+| [Consumption ends with its feeders](consumption-ends-with-feeders.md) | 7 | 6 | 7 | 10 |
+| [A pattern outlasting its carriers lasts through passing](a-pattern-lasts-through-passing.md) | 7 | 5 | 7 | 8 |
+| [A pool read by its majority](a-pool-read-by-its-majority.md) | 7 | 5 | 7 | 8 |
+| [A chooser reading what couples in, its rule read from the count of its choices](capture-by-counted-choices.md) | 7 | 5 | 6 | 13 |
+| [A loss read before its point of no return](a-loss-read-before-its-point-of-no-return.md) | 7 | 4 | 6 | 10 |
 | [Copied witnesses change nothing](copied-witnesses-change-nothing.md) | 7 | 4 | 6 | 7 |
 | [Stopping at a peak of intake](stopping-at-a-peak-of-intake.md) | 7 | 4 | 7 | 7 |
-| [Relative position is zero-sum; a race ends those ahead only through their dependence](relative-position-is-zero-sum.md) | 7 | 3 | 6 | 10 |
-| [A pool read by its majority](a-pool-read-by-its-majority.md) | 6 | 4 | 6 | 7 |
+| [What giving that waits draws on](what-giving-that-waits-draws-on.md) | 7 | 4 | 6 | 7 |
+| [Generation, keeping and degeneration at two grains](generation-and-degeneration-at-two-grains.md) | 7 | 2 | 5 | 7 |
+| [A reserve defers the end](reserve-defers-ending.md) | 6 | 4 | 6 | 6 |
+| [Unceasing arising needs renewal](unceasing-generation-needs-renewal.md) | 6 | 4 | 4 | 7 |
 | [Mean wealth and growth on a shared course](mean-and-typical-growth-on-a-course.md) | 6 | 3 | 6 | 7 |
-| [Selection through the couplings](selection-through-couplings.md) | 5 | 4 | 4 | 5 |
-| [A loss read before its point of no return](a-loss-read-before-its-point-of-no-return.md) | 5 | 3 | 5 | 8 |
-| [A chooser reading what couples in, its rule read from the count of its choices](capture-by-counted-choices.md) | 5 | 3 | 5 | 11 |
-| [What giving that waits draws on](what-giving-that-waits-draws-on.md) | 5 | 3 | 4 | 5 |
-| [Generalization through a lumping](generalization-through-lumping.md) | 5 | 2 | 4 | 9 |
-| [Generation, keeping and degeneration at two grains](generation-and-degeneration-at-two-grains.md) | 5 | 2 | 4 | 5 |
-| [A pattern outlasting its carriers lasts through passing](a-pattern-lasts-through-passing.md) | 4 | 3 | 4 | 4 |
+| [A response common over a reading](a-response-common-over-a-reading.md) | 6 | 2 | 2 | 7 |
+| [Generalization through a lumping](generalization-through-lumping.md) | 6 | 2 | 5 | 10 |
+| [What taking all that is given excludes](what-taking-all-excludes.md) | 6 | 2 | 5 | 8 |
+| [Endogenous order formation, scope co-evolution, course Nash obstruction, and firewall](endogenous-order-scope-coevolution-and-nash.md) | 6 | 1 | 2 | 6 |
+| [Life as a condition of life](life-as-condition-of-life.md) | 5 | 4 | 5 | 6 |
+| [A whole of every part, and a graded whole](a-whole-of-every-part.md) | 5 | 3 | 5 | 5 |
+| [Widening as what every positive weighting ranks](widening-as-what-every-positive-weighting-ranks.md) | 5 | 3 | 4 | 7 |
+| [When an odd jury improves on one judge](odd-jury-error.md) | 5 | 2 | 4 | 6 |
+| [Counting one's own draw misses joint excess](own-count-misses-joint-excess.md) | 5 | 2 | 3 | 6 |
+| [Revision with an undecided value](revision-with-an-undecided-value.md) | 5 | 2 | 3 | 6 |
+| [What a total keeps and loses across scales](what-a-total-keeps.md) | 5 | 2 | 4 | 5 |
+| [Testing within the couplings](testing-within-couplings.md) | 5 | 1 | 1 | 5 |
+| [A prediction read by what it predicts](a-prediction-read-by-what-it-predicts.md) | 4 | 3 | 4 | 4 |
+| [The corpus's candidate theorems of the grammar, tested](candidate-theorems-of-the-corpus.md) | 4 | 3 | 3 | 4 |
+| [Separation loses exactly the relation](separation-loses-the-relation.md) | 4 | 3 | 3 | 4 |
 | [What a pool's acts respond to](what-a-pools-acts-respond-to.md) | 4 | 3 | 4 | 4 |
-| [Revision with an undecided value](revision-with-an-undecided-value.md) | 4 | 2 | 2 | 5 |
-| [Where seeking rests: more than now never does, above all others never for two](seeking-boundary.md) | 4 | 2 | 2 | 4 |
+| [A whole persists through the arising of its parts](whole-persists-through-generation.md) | 4 | 3 | 4 | 4 |
+| [A certified drain lets nothing outlast its stock](a-certified-drain-lets-nothing-outlast-its-stock.md) | 4 | 2 | 3 | 4 |
+| [A code formed between formations](a-code-formed-between-formations.md) | 4 | 2 | 4 | 4 |
+| [Claims shown in context](claims-shown-in-context.md) | 4 | 2 | 4 | 10 |
+| [A configuration is how it relates](configurations-alike-by-relation.md) | 4 | 2 | 3 | 4 |
+| [A continuing family cannot go unfed from beyond](continuing-self-fed-from-beyond.md) | 4 | 2 | 2 | 4 |
+| [Evolution on descent](evolution-on-descent.md) | 4 | 2 | 2 | 4 |
+| [Complete diagnosability with fallible witnesses](fallible-witness-diagnosability.md) | 4 | 2 | 3 | 4 |
+| [Non-possessive support (L1-L3)](non-possessive-support.md) | 4 | 2 | 3 | 5 |
+| [What one move ensures, and covering of moves](one-move-covering.md) | 4 | 2 | 3 | 4 |
+| [Readers a loss removes, and the lock drawing them out](the-lock-draws-its-readers-out.md) | 4 | 2 | 2 | 4 |
+| [One unfolding, read in context](unity-of-readings.md) | 4 | 2 | 3 | 5 |
 | [A race for position draws everything](a-race-for-position-draws-everything.md) | 4 | 1 | 4 | 4 |
-| [Endogenous order formation, scope co-evolution, course Nash obstruction, and firewall](endogenous-order-scope-coevolution-and-nash.md) | 4 | 1 | 1 | 4 |
+| [Experiment needs return](experiment-needs-return.md) | 4 | 1 | 2 | 4 |
+| [Graded significance and priority](graded-significance-and-priority.md) | 4 | 1 | 2 | 4 |
 | [On whom the loss falls](on-whom-the-loss-falls.md) | 4 | 1 | 1 | 4 |
-| [What a total keeps and loses across scales](what-a-total-keeps.md) | 4 | 1 | 3 | 4 |
+| [The cost of acting on old readings](the-cost-of-acting-on-old-readings.md) | 4 | 1 | 4 | 4 |
 | [What would give an order meeting C on a listing](what-would-give-c.md) | 4 | 1 | 2 | 4 |
-| [The corpus's candidate theorems of the grammar, tested](candidate-theorems-of-the-corpus.md) | 3 | 3 | 3 | 3 |
-| [Life as a condition of life](life-as-condition-of-life.md) | 3 | 3 | 3 | 4 |
+| [Balance from conservation along a relation](balance-from-conservation-along-a-relation.md) | 3 | 3 | 3 | 3 |
 | [Reserve-coupled reading: the hold before steering, parametric L1-L3 bridges, and co-regulation](reserve-coupled-reading.md) | 3 | 3 | 3 | 5 |
+| [What a finite history refutes](what-a-finite-history-refutes.md) | 3 | 3 | 3 | 3 |
+| [What lasts is fed from within, through a loop](what-lasts-is-fed-from-within-through-a-loop.md) | 3 | 3 | 3 | 4 |
+| [Whether a loop closes, keeps or widens a difference](whether-a-loop-closes-a-difference.md) | 3 | 3 | 3 | 3 |
 | [A pair tolerates only within a window](a-pair-tolerates-only-within-a-window.md) | 3 | 2 | 3 | 3 |
-| [A prediction read by what it predicts](a-prediction-read-by-what-it-predicts.md) | 3 | 2 | 3 | 3 |
 | [Best skill under independent copying](best-skill-under-independent-copying.md) | 3 | 2 | 3 | 3 |
-| [Claims shown in context](claims-shown-in-context.md) | 3 | 2 | 3 | 9 |
+| [Capture through the rule: a selection whose rule reads the share it selects](capture-through-the-rule.md) | 3 | 2 | 3 | 3 |
 | [When readings in context glue, for parity](gluing-under-parity.md) | 3 | 2 | 3 | 3 |
 | [Over a horizon, optima hold the greatest renewal](horizon-optima-hold-the-greatest-renewal.md) | 3 | 2 | 3 | 3 |
-| [Counting one's own draw misses joint excess](own-count-misses-joint-excess.md) | 3 | 2 | 3 | 4 |
 | [Re-optimizing above a renewal ends it](re-optimizing-above-a-renewal-ends-it.md) | 3 | 2 | 3 | 3 |
+| [Renewing and consuming formation: a dynamical distinction in one wear-law class](renewing-consuming-formation.md) | 3 | 2 | 2 | 3 |
+| [Significance through a common condition](significance-through-a-common-condition.md) | 3 | 2 | 3 | 3 |
 | [Support passed on by later gainers](support-passed-on.md) | 3 | 2 | 2 | 3 |
+| [The move alone does not fix the outcome](the-move-alone-underdetermines.md) | 3 | 2 | 2 | 3 |
 | [Thresholds of waiting](thresholds-of-waiting.md) | 3 | 2 | 3 | 3 |
-| [A whole persists through the arising of its parts](whole-persists-through-generation.md) | 3 | 2 | 3 | 3 |
-| [Widening as what every positive weighting ranks](widening-as-what-every-positive-weighting-ranks.md) | 3 | 2 | 2 | 3 |
-| [A response common over a reading](a-response-common-over-a-reading.md) | 3 | 1 | 1 | 4 |
+| [Valuing what is left at the horizon](valuing-what-is-left-at-the-horizon.md) | 3 | 2 | 2 | 3 |
+| [Where novelty's gain comes from](where-novelty-gain-comes-from.md) | 3 | 2 | 3 | 3 |
 | [A rise past the inflow is drawn from beyond](a-rise-past-the-inflow-is-drawn-from-beyond.md) | 3 | 1 | 3 | 3 |
-| [The corpus's conditional laws in the grammar, each with a net where its condition fails](conditional-laws-of-the-corpus.md) | 3 | 1 | 1 | 3 |
-| [Experiment needs return](experiment-needs-return.md) | 3 | 1 | 1 | 3 |
-| [Complete diagnosability with fallible witnesses](fallible-witness-diagnosability.md) | 3 | 1 | 2 | 3 |
-| [Graded significance and priority](graded-significance-and-priority.md) | 3 | 1 | 2 | 3 |
+| [Coming to be and ceasing to be keep pace](coming-and-ceasing-keep-pace.md) | 3 | 1 | 3 | 3 |
+| [Living significance on held lives](living-significance-on-held-lives.md) | 3 | 1 | 2 | 3 |
 | [Mutual dependence, and the exponential pace that loops of couplings give](mutual-dependence-and-its-pace.md) | 3 | 1 | 3 | 5 |
-| [When an odd jury improves on one judge](odd-jury-error.md) | 3 | 1 | 1 | 3 |
 | [Open-interface composition, boundary hiding, structural replacement, and laxity](open-interface-composition-and-replacement.md) | 3 | 1 | 2 | 3 |
+| [Readers reading readers](readers-reading-readers.md) | 3 | 1 | 2 | 3 |
 | [Scale irreducibility (#1) and recursive scale-lift hierarchy (#2) across L1–L3](scale-irreducibility-hierarchy.md) | 3 | 1 | 1 | 3 |
-| [Testing within the couplings](testing-within-couplings.md) | 3 | 1 | 1 | 3 |
-| [The cost of acting on old readings](the-cost-of-acting-on-old-readings.md) | 3 | 1 | 3 | 3 |
 | [What training installs](what-training-installs.md) | 3 | 1 | 3 | 3 |
 | [Which selections survive and remain executable when the lumping changes](selection-when-the-lumping-changes.md) | 2 | 3 | 3 | 3 |
-| [Balance from conservation along a relation](balance-from-conservation-along-a-relation.md) | 2 | 2 | 2 | 2 |
+| [A reading informed and revalued](a-reading-informed-and-revalued.md) | 2 | 2 | 2 | 2 |
+| [Certificates over fault envelopes: sound, available exactly where separated](certificates-sound-and-available.md) | 2 | 2 | 2 | 2 |
 | [Classical definitions in the grammar](classical-definitions-in-the-grammar.md) | 2 | 2 | 1 | 6 |
-| [Consumption ends with its feeders](consumption-ends-with-feeders.md) | 2 | 2 | 2 | 5 |
 | [Coupled regimes: a margin that is not its own](coupled-regimes.md) | 2 | 2 | 2 | 2 |
-| [Evolution on descent](evolution-on-descent.md) | 2 | 2 | 2 | 2 |
+| [Coupled webs: support across a web, and the cascade of ends](coupled-webs.md) | 2 | 2 | 2 | 2 |
+| [Endpoint opportunity loss and return](endpoint-loss-and-return.md) | 2 | 2 | 2 | 2 |
+| [Errors by chance in a pair keeping mutual withholding](errors-by-chance-in-a-pair-keeping-mutual-withholding.md) | 2 | 2 | 2 | 2 |
 | [Formed correction edits an existing successor](formed-copying-correction.md) | 2 | 2 | 2 | 2 |
-| [Giving that waits on giving](giving-that-waits-on-giving.md) | 2 | 2 | 2 | 4 |
 | [Exact and lax interventional causal abstraction, composition, and Causal Goodhart](interventional-causal-abstraction-and-goodhart.md) | 2 | 2 | 2 | 2 |
+| [Every optimum rebuilds a depleted base](optima-rebuild-a-depleted-base.md) | 2 | 2 | 2 | 2 |
 | [Outstanding commitments through handoff](outstanding-commitments-through-handoff.md) | 2 | 2 | 2 | 2 |
 | [Two scopes of the self's presupposition](presupposition-scopes.md) | 2 | 2 | 2 | 2 |
-| [Basic-condition priority](protection-priority-excludes-uniform-aggregation.md) | 2 | 2 | 2 | 3 |
-| [A reserve defers the end](reserve-defers-ending.md) | 2 | 2 | 2 | 2 |
+| [Basic-condition priority](protection-priority-excludes-uniform-aggregation.md) | 2 | 2 | 2 | 4 |
+| [Two kinds breeding into each other forget their start](two-kinds-breeding-into-each-other-forget-their-start.md) | 2 | 2 | 2 | 2 |
+| [What holding an act for a reading is worth](what-holding-for-a-reading-is-worth.md) | 2 | 2 | 2 | 2 |
+| [What the step across standpoints reaches](what-the-step-across-standpoints-reaches.md) | 2 | 2 | 2 | 2 |
 | [When success empties its reserve](when-success-spends-its-reserve.md) | 2 | 2 | 2 | 2 |
-| [A whole of every part, and a graded whole](a-whole-of-every-part.md) | 2 | 1 | 2 | 2 |
 | [Acquired goal revision enters a pending task](acquired-revision-of-pending-task.md) | 2 | 1 | 2 | 2 |
 | [Arrow’s theorem for weak orders](arrow-aggregation.md) | 2 | 1 | 2 | 2 |
 | [Causal-cone downstream impossibility, latency dichotomy, and return channels](causal-cone-downstream-impossibility.md) | 2 | 1 | 1 | 2 |
+| [The control kernel: the largest region kept by a choice of acts](control-kernel-and-policy-certificate.md) | 2 | 1 | 1 | 2 |
 | [Acquired access selects learning encounters](encounter-selection-and-revision.md) | 2 | 1 | 1 | 2 |
 | [Every origin passes the gate](every-origin-passes-the-gate.md) | 2 | 1 | 1 | 2 |
 | [Groups whose conditions are coupled](groups-whose-conditions-are-coupled.md) | 2 | 1 | 2 | 2 |
@@ -96,82 +129,92 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Supported finite correction and protective handoff](market-supported-finite-transition.md) | 2 | 1 | 2 | 2 |
 | [Not going out of a region](not-going-out-of-a-region.md) | 2 | 1 | 2 | 2 |
 | [Pending-task applicability and supported continuation](pending-task-context-applicability.md) | 2 | 1 | 2 | 2 |
-| [Readers reading readers](readers-reading-readers.md) | 2 | 1 | 1 | 2 |
-| [Tasks and what performs them](tasks-and-what-performs-them.md) | 2 | 1 | 3 | 4 |
+| [Rising and falling in one exchange](rising-and-falling-in-one-exchange.md) | 2 | 1 | 2 | 2 |
+| [Tasks and what performs them](tasks-and-what-performs-them.md) | 2 | 1 | 3 | 5 |
 | [The updater line: development, memory, replacement and margins of a learning network](the-updater-line.md) | 2 | 1 | 2 | 2 |
 | [What an optimum does beyond what couples in](what-an-optimum-does-beyond-what-couples-in.md) | 2 | 1 | 1 | 2 |
 | [What self-concern alone ranks](what-self-concern-alone-ranks.md) | 2 | 1 | 1 | 2 |
+| [Where a move is formed](where-a-move-is-formed.md) | 2 | 1 | 1 | 2 |
 | [Where the possible grows](where-the-possible-grows.md) | 2 | 1 | 1 | 2 |
-| [A projection carrying a law](projection-carrying-a-law.md) | 1 | 2 | 2 | 3 |
+| [A projection carrying a law](projection-carrying-a-law.md) | 1 | 2 | 2 | 4 |
 | [A cascade at the histories reached](a-cascade-at-the-histories-reached.md) | 1 | 1 | 1 | 1 |
-| [A certified drain lets nothing outlast its stock](a-certified-drain-lets-nothing-outlast-its-stock.md) | 1 | 1 | 1 | 1 |
-| [A code formed between formations](a-code-formed-between-formations.md) | 1 | 1 | 1 | 1 |
 | [A goal along a lineage](a-goal-along-a-lineage.md) | 1 | 1 | 1 | 1 |
 | [A reading against the share does not ratchet](a-reading-against-the-share-does-not-ratchet.md) | 1 | 1 | 1 | 1 |
-| [A reading informed and revalued](a-reading-informed-and-revalued.md) | 1 | 1 | 1 | 1 |
 | [A weighting falling faster than renewal ends the base](a-weighting-faster-than-renewal-ends-the-base.md) | 1 | 1 | 1 | 1 |
+| [Amounts, counted in a supplied unit: balance represented by selected unit matchings, not derived](amounts-by-unit-matchings.md) | 1 | 1 | 1 | 1 |
 | [Balance from thermodynamics' first law](balance-from-the-first-law.md) | 1 | 1 | 1 | 1 |
 | [Return grades](becoming-return-grades.md) | 1 | 1 | 1 | 1 |
-| [Capture through the rule: a selection whose rule reads the share it selects](capture-through-the-rule.md) | 1 | 1 | 1 | 1 |
-| [Certificates over fault envelopes: sound, available exactly where separated](certificates-sound-and-available.md) | 1 | 1 | 1 | 1 |
 | [Closed capture: a loop whose every level reads only the share](closed-capture.md) | 1 | 1 | 1 | 1 |
+| [The continuation condition yields living significance](continuation-condition-yields-living-significance.md) | 1 | 1 | 1 | 2 |
 | [Openness and the rest theorem](continued-change-needs-openness.md) | 1 | 1 | 1 | 1 |
-| [A continuing family cannot go unfed from beyond](continuing-self-fed-from-beyond.md) | 1 | 1 | 1 | 1 |
+| [Control by a policy that reads only through a relation](control-by-a-policy-that-reads-through-a-relation.md) | 1 | 1 | 1 | 1 |
 | [Counted levels that carry an opening](counted-levels-that-carry-an-opening.md) | 1 | 1 | 1 | 1 |
 | [The counterfactual is the course](counterfactual-is-the-course.md) | 1 | 1 | 1 | 1 |
-| [Coupled webs: support across a web, and the cascade of ends](coupled-webs.md) | 1 | 1 | 1 | 1 |
+| [Data processing as dissipation, and from the variational law](data-processing-as-dissipation.md) | 1 | 1 | 1 | 1 |
 | [A dependence formed from drawing](dependence-formed-from-drawing.md) | 1 | 1 | 1 | 1 |
+| [Premise-tracked derivation soundness](derivation-soundness.md) | 1 | 1 | 1 | 1 |
+| [Determinacy up to likeness](determinacy-up-to-likeness.md) | 1 | 1 | 1 | 1 |
+| [Division across permitted conditions](division-across-permitted-conditions.md) | 1 | 1 | 1 | 1 |
 | [Division by exclusive footprints](division-by-exclusive-footprints.md) | 1 | 1 | 1 | 1 |
+| [Dormancy over a stretch, and final ending](dormancy-over-a-stretch.md) | 1 | 1 | 1 | 1 |
 | [Action forms scenes available for binding](enacted-scene-binding.md) | 1 | 1 | 1 | 2 |
 | [Endogenous detection before capture lock and split evidence](endogenous-detection-before-capture-lock.md) | 1 | 1 | 1 | 1 |
-| [Endpoint opportunity loss and return](endpoint-loss-and-return.md) | 1 | 1 | 1 | 1 |
-| [Errors by chance in a pair keeping mutual withholding](errors-by-chance-in-a-pair-keeping-mutual-withholding.md) | 1 | 1 | 1 | 1 |
 | [Widening on late tails, and what carries a widening](eventual-widening.md) | 1 | 1 | 1 | 1 |
 | [Evidence through change: candidates propagated through every admitted change](evidence-through-change.md) | 1 | 1 | 1 | 2 |
 | [Exclusive footprints support all leaves](exclusive-footprint-support.md) | 1 | 1 | 1 | 1 |
+| [Necessary information conditions for fallible scientific discrimination](finite-fallible-inquiry-necessity.md) | 1 | 1 | 1 | 1 |
 | [Fixation with selection in the draw](fixation-with-selection.md) | 1 | 1 | 1 | 1 |
 | [Source histories constrain retained-content binding](historical-source-binding.md) | 1 | 1 | 1 | 1 |
 | [Identification where bounded](identification-where-bounded.md) | 1 | 1 | 1 | 1 |
 | [Identity across steps](identity-across-steps.md) | 1 | 1 | 1 | 2 |
 | [Joint plans from a supported start](joint-plans-from-a-supported-start.md) | 1 | 1 | 1 | 1 |
 | [Keeping widening is generation that loses nothing](keeping-widening-is-generation-losing-nothing.md) | 1 | 1 | 1 | 1 |
+| [The laws of one step](laws-of-one-step.md) | 1 | 1 | 1 | 1 |
+| [Learning a rule by narrowing: safe and greatest answers](learning-a-rule-by-narrowing.md) | 1 | 1 | 1 | 1 |
+| [Loops lie within what a law reads, and a loop acting through a stock forms no earlier than its break](loops-within-what-a-law-reads.md) | 1 | 1 | 1 | 1 |
 | [Continued market operation under a protection certificate](market-protected-continuation.md) | 1 | 1 | 1 | 1 |
 | [Executed instructions transport candidate evidence](mediated-evidence-transport.md) | 1 | 1 | 1 | 1 |
+| [More needs more renewers](more-needs-renewers.md) | 1 | 1 | 1 | 1 |
 | [Mutation and the balance it sets](mutation-and-the-balance-it-sets.md) | 1 | 1 | 1 | 1 |
 | [Need drift along a lineage](need-drift-along-a-lineage.md) | 1 | 1 | 1 | 1 |
-| [Non-possessive support (L1-L3)](non-possessive-support.md) | 1 | 1 | 1 | 1 |
 | [Normal forms of named exchanges need exactly decided apartness on the stretch](normal-forms-need-decided-apartness.md) | 1 | 1 | 1 | 1 |
-| [What one move ensures, and covering of moves](one-move-covering.md) | 1 | 1 | 1 | 1 |
 | [Concern-preserving handoffs and persistence of a prestated wide-concern type (L1–L3)](open-concern.md) | 1 | 1 | 1 | 1 |
 | [Rule revision and actual generation with open forms](open-form-realization-under-revision.md) | 1 | 1 | 1 | 1 |
-| [Every optimum rebuilds a depleted base](optima-rebuild-a-depleted-base.md) | 1 | 1 | 1 | 1 |
 | [The order of exchanges as the invariant](order-of-exchanges-is-the-invariant.md) | 1 | 1 | 1 | 1 |
 | [Required organization under a strict comparison with improvement witnesses](organizational-formation-from-generative-comparison.md) | 1 | 1 | 1 | 1 |
 | [Polynomial dynamic interfaces, serialized reconfiguration, and coupled laxity](polynomial-dynamic-interfaces-and-coupled-laxity.md) | 1 | 1 | 1 | 1 |
 | [Practical judgment under living significance and the practical commitments](practical-judgment-under-living-significance.md) | 1 | 1 | 1 | 1 |
 | [Precedence and its links](precedence-and-its-links.md) | 1 | 1 | 1 | 1 |
 | [Premise-recognition envelopes, graded-slack handoffs, and three-class refutability](premise-recognition-envelope-and-refutability.md) | 1 | 1 | 1 | 1 |
+| [Past one's own end: the reach of a line under a class](reach-past-ones-own-end.md) | 1 | 1 | 1 | 1 |
+| [Readers drawn from the selected](readers-drawn-from-the-selected.md) | 1 | 1 | 1 | 1 |
 | [Reading an answer through a summary: alike on merged states](reading-an-answer-through-a-summary.md) | 1 | 1 | 1 | 1 |
+| [Readings a response needs: no coarsest adequate reading, and success changes the next move](readings-a-response-needs.md) | 1 | 1 | 1 | 1 |
 | [Regulation from one side, beyond the gap, and locally](regulation-from-one-side-and-locally.md) | 1 | 1 | 1 | 2 |
+| [Relata counted through relations](relata-counted-up-to-indiscernibility.md) | 1 | 1 | 2 | 2 |
 | [Renewal from an opening](renewal-from-an-opening.md) | 1 | 1 | 2 | 2 |
-| [Separation loses exactly the relation](separation-loses-the-relation.md) | 1 | 1 | 1 | 1 |
+| [Requisite variety, and the model a held regulator carries](requisite-variety-and-the-held-regulator.md) | 1 | 1 | 1 | 1 |
+| [Restoring giving from the worst start](restoring-giving-from-the-worst-start.md) | 1 | 1 | 1 | 1 |
+| [Rooms tested by a window: regulation and equilibrium on the net of the possible](rooms-tested-by-a-window.md) | 1 | 1 | 1 | 1 |
+| [Selection right exactly where what matters is read](selection-right-exactly-where-read.md) | 1 | 1 | 1 | 1 |
 | [Several optimizers drain by their joint capacity](several-optimizers-drain-by-their-joint-capacity.md) | 1 | 1 | 1 | 1 |
-| [The move alone does not fix the outcome](the-move-alone-underdetermines.md) | 1 | 1 | 1 | 1 |
+| [Synonyms and coined forms](synonyms-and-coined-forms.md) | 1 | 1 | 1 | 1 |
+| [The draws before decide the level under one draw](the-draws-before.md) | 1 | 1 | 1 | 1 |
 | [The rest outruns the renewal](the-rest-outruns-the-renewal.md) | 1 | 1 | 1 | 1 |
+| [The potential route is the relation in time](the-route-is-the-relation-in-time.md) | 1 | 1 | 1 | 1 |
 | [The split that makes sense, and states read off a history](the-split-that-makes-sense.md) | 1 | 1 | 1 | 1 |
 | [The step index read off the relata's own courses](the-step-index-from-own-courses.md) | 1 | 1 | 1 | 1 |
 | [When drawing is favoured in a group and selected against in the whole](the-verdict-on-a-kind-at-the-horizon-and-in-the-system.md) | 1 | 1 | 1 | 1 |
 | [The world an interleaving builds](the-world-an-interleaving-builds.md) | 1 | 1 | 1 | 1 |
 | [Transmission as inheritance with a bounded need](transmission-is-inheritance-and-need.md) | 1 | 1 | 1 | 1 |
-| [Two kinds breeding into each other forget their start](two-kinds-breeding-into-each-other-forget-their-start.md) | 1 | 1 | 1 | 1 |
-| [Unceasing arising needs renewal](unceasing-generation-needs-renewal.md) | 1 | 1 | 1 | 1 |
-| [One unfolding, read in context](unity-of-readings.md) | 1 | 1 | 1 | 2 |
-| [Valuing what is left at the horizon](valuing-what-is-left-at-the-horizon.md) | 1 | 1 | 1 | 1 |
 | [What a course keeps reachable](what-a-course-keeps-reachable.md) | 1 | 1 | 1 | 1 |
+| [What a finite stretch verifies, and what none can refute](what-a-finite-stretch-verifies.md) | 1 | 1 | 1 | 1 |
 | [What a rise draws from beyond](what-a-rise-draws-from-beyond.md) | 1 | 1 | 1 | 1 |
-| [What holding an act for a reading is worth](what-holding-for-a-reading-is-worth.md) | 1 | 1 | 1 | 1 |
-| [What taking all that is given excludes](what-taking-all-excludes.md) | 1 | 1 | 1 | 1 |
-| [What the step across standpoints reaches](what-the-step-across-standpoints-reaches.md) | 1 | 1 | 1 | 1 |
+| [What choices show of the order they come from](what-choices-show-of-an-order.md) | 1 | 1 | 1 | 1 |
+| [What decides giving against keeping on a flow](what-decides-giving-against-keeping-on-a-flow.md) | 1 | 1 | 1 | 1 |
+| [What persisting shows of an order](what-persisting-shows-of-an-order.md) | 1 | 1 | 1 | 1 |
+| [What seeking cannot separate](what-seeking-cannot-separate.md) | 1 | 1 | 1 | 1 |
 | [When an older reading helps](when-an-older-reading-helps.md) | 1 | 1 | 1 | 1 |
-| [Whether a loop closes, keeps or widens a difference](whether-a-loop-closes-a-difference.md) | 1 | 1 | 1 | 1 |
+| [When clearing receipts raises the assessment](when-clearing-receipts-raises-the-assessment.md) | 1 | 1 | 1 | 1 |
+| [Wholes summed into a flow of their own: which laws pass, under which reading of need](wholes-summed-into-a-flow-of-their-own.md) | 1 | 1 | 1 | 1 |
 | [The root of wisdom in the theory without the condition](wisdom-root-without-axiom.md) | 1 | 1 | 1 | 1 |

@@ -10,13 +10,21 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 5 | 4 | 2 | 2 | 0 | 3 | 2 | 0 | 0 of 5 |
+| 6 | 5 | 2 | 3 | 0 | 4 | 2 | 0 | 0 of 6 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where the sayings meet it
 
 ### Ancient Greek (to 1453) (`grc`)
+
+#### greek/doxography
+
+- *the original text is owed*  
+  Diogenes Laertius, Lives of Eminent Philosophers, IX.88–89, 3rd century CE; text owed; saying `s-greek-diogenes-agrippa`, independent line 503
+  - rendering (eng, R. D. Hicks): <span lang="eng">But Agrippa and his school add to them five other modes</span>
+  - **scope**: The reciprocal mode (ὁ δι᾿ ἀλλήλων) among the five Diogenes reports Agrippa's school adding at IX.88-89: where what should establish the thing sought itself needs warrant from the thing sought, neither is established. Restricted to the premises (three values with undecided below true and false, sentences whose revision terms contain no constant, so each takes its value only from the others, run from all undecided), it meets the consequence that such a system stays wholly undecided along its whole run of revision. — Diogenes reports the modes as the school's, with the regress, relativity, hypothesis and disagreement modes beside the reciprocal one; only the reciprocal one is read here. The law proves the case and more (settling within N steps at the least fixed point, the exact bound, the liar), so the saying states a case. The source adds the sceptic's use of the mode as an instrument for withholding assent; the law adds that one constant, an independently settled premise, can change the outcome. The regress mode asks about infinitely many grounds, which the record's limit leaves unshown. (read by UR-L05 (Claude Opus))
+  - not read by a second reader
 
 #### greek/pyrrhonist
 

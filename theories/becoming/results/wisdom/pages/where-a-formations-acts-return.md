@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 16 | 10 | 1 | 7 | 0 | 0 | 16 | 0 | 2 of 16 |
+| 18 | 12 | 3 | 9 | 0 | 0 | 18 | 0 | 3 of 18 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -101,4 +101,22 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="san-Latn">kṛtasyāvipakvasya nāśaḥ</span>  
   Yogabhāṣya (traditionally attributed to Vyāsa), Bhāṣya on 2.13, excerpt, c. 4th–5th century CE, dating disputed; cited; saying `s-indian-ys-unripe`, independent line 596
   - **divergence**: A residue can perish unripe. — The commentary gives a counterexample to guaranteed moral repayment. The return theorem supplies no guarantee of fruition. (read by WT-indian (Codex astra ultra))
+  - not read by a second reader
+
+### Ancient Hebrew (`hbo`)
+
+#### abrahamic/hebrew-bible/prophets
+
+- *the original text is owed*  
+  1 Kings, 21:17–22, first millennium BCE (composition and transmission); text owed; saying `s-abrahamic-elijah-ahab`, independent line 178
+  - **divergence**: 1 Kings 21:17–22: Have you murdered and also taken possession? In the place where the dogs licked Naboth's blood they will lick yours; I will bring evil upon you and cut off your house. It meets the law's matter, whether a formation's acts come back upon it: they return exactly where whatever it affects can affect it, and where one acts on another that does not act back, the first's acts do not return. — In the oracle the return is made by God, who sends Elijah and brings the evil, an agent and a ground (Ahab's having done evil in God's sight) the law does not include; the law proves only that return is a property of the loop the acts lie in. Naboth, killed, does not act back, so in the law's terms nothing returns from him; the saying's return comes from beyond the loop of the two. (read by UR-L01 (Claude Opus))
+  - **checked** by a second reader
+
+### Standard Arabic (`arb`)
+
+#### abrahamic/islamic/quran
+
+- *the original text is owed*  
+  Qur’an, 99:1–8, especially 6–8, early 7th century CE; text owed; saying `s-abrahamic-q-deeds`, independent line 219
+  - **divergence**: Whoever does an atom's weight of good will see it, and whoever does an atom's weight of evil will see it (Q 99:7–8), on the day the earth tells its news because the Lord inspired it (99:4–6). Its matter, an act coming back to its doer, meets the law: a formation's acts return exactly where everything it reaches lies in its loop, and where one acts on another that does not act back, its acts do not return. — The verse makes the return universal and places it on a day of disclosure brought about by God: an agent and an occasion outside any unfolding the law describes. Read as a claim about the dynamics, the law would give cases against it (open links), but the saying does not claim the dynamics bring every deed back; it claims a disclosure, so the relation is divergence, not contrary-reading. Read in the stored Tanzil Arabic of 99:1–8. (read by UR-L04 (Claude Opus))
   - not read by a second reader

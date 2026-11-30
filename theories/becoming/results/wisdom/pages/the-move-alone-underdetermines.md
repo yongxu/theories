@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
+| 3 | 3 | 2 | 2 | 0 | 0 | 3 | 0 | 2 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -20,7 +20,20 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### indian/brahmanical/bhagavad-gita
 
+- <span lang="san-Latn">daivaṃ caivātra pañcamam</span>  
+  Bhagavad Gītā, 18.13–16, close of 18.14, c. 200 BCE–200 CE; cited; saying `s-indian-gita-five-causes`, independent line 569
+  - **divergence**: The seat, the agent, the various instruments, the various efforts, and the divine (daiva) as the fifth (Gītā 18.14, the packet's words being the close; 18.15 says these five are the causes of every act). That more than the agent's own move goes into what an act comes to meets the record's matter: the next configuration is not fixed by configuration and move alone where situations differ. — The source adds a list of five causes and a divine factor as a cause, an agent the record does not have. The record proves only that where one move from one configuration has two weighted situations with different targets, no law from configuration and move alone is right on both; which situation obtains it leaves open. (read by UR-L08 (Claude Opus))
+  - not read by a second reader
 - <span lang="san-Latn">karmaṇy evādhikāras te mā phaleṣu kadācana</span>  
   Bhagavad Gītā, 2.47, first half, c. 200 BCE–200 CE; cited; saying `s-indian-gita-fruit`, independent line 560
   - **divergence** (read under the wisdom `dt-ending-and-letting-go`, of which this law is a case): Relinked at step 1: the theme's law (acting on old readings under drift) does not speak to it, as round 2's blind reader found. The-move-alone-underdetermines does: it separates the act from its outcome (no law giving the next configuration from the configuration and the move alone is right where one move reaches two). Step 2: the line states none of that law; it asserts an entitlement and a duty, a right to action and never to its fruits. Step 3: adds, denies nothing: divergence. Agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30), at step 3. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30); agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30))
+  - **checked** by a second reader
+
+### Ancient Hebrew (`hbo`)
+
+#### abrahamic/hebrew-bible/torah
+
+- *the original text is owed*  
+  Deuteronomy, 28, especially 1–2, 15, first millennium BCE (composition and transmission); text owed; saying `s-abrahamic-deut-sanctions`, independent line 170
+  - **divergence**: "If you obey the voice of the LORD your God ... all these blessings shall come upon you and overtake you" and "if you will not obey ... all these curses shall come upon you and overtake you" (28:1-2, 15): a course of conduct fixing the outcome that comes upon its doer. It meets the law's matter, whether a move alone fixes the next configuration. — Deuteronomy ties the outcome to the conduct through the LORD who sends blessing and curse, an agent the saying adds as causing the matter, and it sets the obedience as demanded. The law proves that where one move from one configuration has situations reaching two configurations, no law from the configuration and the move alone is right on both; it does not show that any actual move has two situations, so it neither proves nor denies the covenant's sanction. The account adds why outcome alone cannot read conduct (the Job and Qoheleth cases); the source adds a giver who joins them. (read by UR-L02 (Claude Opus))
   - **checked** by a second reader

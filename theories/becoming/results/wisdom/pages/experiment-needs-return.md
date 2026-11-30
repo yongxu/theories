@@ -10,13 +10,20 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 1 | 1 | 1 | 2 | 0 | 0 | 0 of 3 |
+| 4 | 4 | 1 | 2 | 1 | 3 | 0 | 0 | 0 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where the sayings meet it
 
 ### Standard Arabic (`arb`)
+
+#### abrahamic/islamic/kalam
+
+- *the original text is owed*  
+  Al-Ghazālī, Tahāfut al-falāsifa, Discussion XVII, pp. 187–90, two replies concerning fire and cotton, late 11th century CE; text owed; saying `s-abrahamic-ghazali-causation`, independent line 243
+  - **scope**: Observation shows that the burning occurs at the meeting with fire, and does not show that it occurs by the fire, nor that there is no other cause (Tahāfut, the discussion of causation, first reply). It meets the law's witness Confound, a consequence: a hidden bit sets the outcome and the move makes no difference, yet the determined model in which the move decides the outcome admits the recorded steps, so the record of conjunction leaves open what produces it. — Read in the stored Arabic Tahāfut al-falāsifa (ar.wikisource), the opening of the discussion on cause and effect; the English rendering at the packet's URL was not reached. The saying is a non-implication, and one countermodel proves a non-implication; it states it of every observed conjunction (medicine, astronomy, crafts), and the law gives it as a witness with the general law that a record fixes a move's outcome only where that move was taken. So the law proves the saying and states more than it (the untaken move unfixed, a kept history never returning): scope. The surrounding sentences add that the agent of burning is God, directly or through angels, and that a never-absent cause would go unnoticed; the agent is the saying's own and no law carries it. (read by UR-L04 (Claude Opus))
+  - not read by a second reader
 
 #### abrahamic/islamic/medicine/avicennian
 

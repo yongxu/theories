@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 1 of 1 |
+| 4 | 4 | 2 | 2 | 0 | 1 | 3 | 0 | 2 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -24,4 +24,26 @@ An independent line counts sayings that come from one another (translation, comm
   Claude Bernard, Introduction à l'étude de la médecine expérimentale, Part II, ch. I, §III, Greene pp. 63–65, 1865 CE; text owed; saying `s-science-bernard-internal-environment`, independent line 738
   - rendering (eng, H. C. Greene (1927)): <span lang="eng">The circulating liquids, the blood serum and the intra-organic fluids all constitute the internal environment.</span>
   - **scope**: A tissue draws on circulating fluids that are external to that tissue. — Bernard identifies the actual exchange medium. For a finite dissipative family under balance and enclosure, recurring draw rules out an end to all supply from beyond the chosen boundary. (read by WT-medicine (Codex astra ultra))
+  - **checked** by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/peripatetic
+
+- *the original text is owed*  
+  Aristotle, Nicomachean Ethics, X.7, 4th century BCE; text owed; saying `s-greek-aristotle-contemplation`, independent line 466
+  - rendering (eng, W. D. Ross): <span lang="eng">the self-sufficiency that is spoken of must belong most to the contemplative activity</span>
+  - **divergence**: The self-sufficiency spoken of belongs most to contemplative activity (X.7, 1177a27-28), read in its sentence: wise and just alike need the necessaries of life, but the just man needs people toward whom and with whom to act, while the wise can contemplate by himself, though better with colleagues. It meets L3: under balance and dissipation a finite family enclosed around cannot from any step on be fed from nothing beyond it. — The source itself grants what the law proves, that the wise too need the necessaries of life from beyond. Its claim is a ranking of activities by how few others they require as objects and partners, with contemplation named the most self-sufficient and, in the passage, perfect happiness: a ranking and a name of praise, which the law neither proves nor denies. The law speaks of being fed, not of the others an activity is directed at. (read by UR-L06 (Claude Opus))
+  - not read by a second reader
+- *the original text is owed*  
+  Aristotle, Politics, I.2, 1252b–1253a29, 4th century BCE; text owed; saying `s-greek-aristotle-political-animal`, independent line 439
+  - rendering (eng, Benjamin Jowett): <span lang="eng">either a beast or a god</span>
+  - **divergence**: If each, separated, is not self-sufficient, he stands to the whole as the other parts do; but one who cannot share in community, or needs nothing because he is self-sufficient, is no part of a city, and so is either a beast or a god (Politics I.2, 1253a25-29). It meets L3: under balance and dissipation a finite family enclosed around cannot from any step on be fed from nothing beyond it. — The law proves, under its premises, that no continuing finite family needs nothing from beyond, which matches the source's premise that the separated individual is not self-sufficient. The god who needs nothing is posed as one branch of a classification, not claimed to exist within such premises; the law does not deny the classification, and the source's god lies outside the law's premises. The saying's matter is membership in the city as a part of a whole, which the law does not decide; so divergence. (read by UR-L06 (Claude Opus))
+  - not read by a second reader
+- *the original text is owed*  
+  Aristotle, Politics, VII.5, 1326b26–30, 4th century BCE; text owed; saying `s-greek-aristotle-territory`, independent line 447
+  - rendering (eng, Benjamin Jowett): <span lang="eng">to want nothing is sufficiency</span>
+  - **divergence**: Everyone would praise the most self-sufficient territory, that is one producing everything, since to have everything and need nothing is self-sufficiency (Politics VII.5, 1326b26-30). It meets L3: under balance and dissipation a finite family enclosed around cannot from any step on be fed from nothing beyond it. — Read within the law's premises, a territory needing nothing from beyond is not to be had: the law proves a continuing enclosed family is fed from beyond. The source does not claim it can be had; it defines the term and praises the territory that comes nearest, with 'beyond' meaning other cities rather than every source. A definition and praise: divergence, with the law's result named for the strict reading. (read by UR-L06 (Claude Opus))
   - **checked** by a second reader

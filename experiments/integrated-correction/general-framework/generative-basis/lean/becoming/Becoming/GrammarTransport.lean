@@ -282,14 +282,11 @@ theorem «所及之对应» (hR : «谓» («像» e.to R) R') (hL : «谓» («
 /-- **Lying within the closure, kept (所闭之对应).** -/
 theorem «所闭之对应» (hR : «谓» («像» e.to R) R') (x y : α) :
     «所闭» R x y ↔ «所闭» R' (e.to x) (e.to y) :=
-  ⟨fun within P' closed held =>
-    within (fun a => P' (e.to a)) (fun a b inside r => closed _ _ inside ((«对应之逐点» hR a b).mp r))
-      held,
-   fun within P closed held =>
-    have reads : P (e.back (e.to y)) :=
-      within (fun b => P (e.back b)) (fun u v inside r' => closed _ _ inside ((«对应之回» hR u v).mp r'))
-        (Eq.subst (motive := P) (e.back_to x).symm held)
-    Eq.subst (motive := P) (e.back_to y) reads⟩
+  ⟨«保之所闭» e.to (fun a b r => «缘在所闭» ((«对应之逐点» hR a b).mp r)),
+   fun within =>
+    have reads := «保之所闭» e.back (fun u v r' => «缘在所闭» ((«对应之回» hR u v).mp r')) within
+    Eq.subst (motive := fun z => «所闭» R x z) (e.back_to y)
+      (Eq.subst (motive := fun z => «所闭» R z (e.back (e.to y))) (e.back_to x) reads)⟩
 
 /-- **The family kept (同族之对应).** -/
 theorem «同族之对应» (hR : «谓» («像» e.to R) R') (hE : «谓» («像» e.to E) E') (x y : α) :

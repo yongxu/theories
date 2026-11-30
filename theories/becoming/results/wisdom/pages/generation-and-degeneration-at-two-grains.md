@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 5 | 5 | 2 | 4 | 1 | 3 | 1 | 0 | 2 of 5 |
+| 7 | 7 | 2 | 5 | 1 | 5 | 1 | 0 | 2 of 7 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -26,8 +26,20 @@ An independent line counts sayings that come from one another (translation, comm
   - **scope**: Replacement of the maintained ship’s timbers while its identity is disputed. — The theorem supplies a way to express two criteria of continuity. Plutarch preserves disagreement over which criterion should govern the verdict. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
 
+#### greek/doxography/heraclitean
+
+- <span lang="grc-Grek">οὐκ ἐμβαίνομεν</span>  
+  Heraclitean river reports, in Diels, Fragments of Heraclitus, DK 22 B49a (Heraclitus the Allegorist on entering the same rivers), c. 1st–2nd century CE (witnesses); cited; saying `s-greek-heraclitean-allegorist-river`, independent line 407
+  - **scope**: B49a: into the same rivers we step and do not step, we are and are not. Read at two classes, a coarse class of the pattern (the river, the self) and a fine class of what makes it up (the water, the matter), it meets the consequence that a carrying renewal continues the pattern from one occurrence to the next while a part begins there: the same under the coarse class, not the same under the fine. — The law proves this for any carrying renewal at any two classes and says more (the split of a beginning, the regions of generation, keeping and degeneration), so the saying states a case. The saying adds no criterion of sameness: that the river is the same under one class and new under another is the restriction to the premises, and that an actual river or person meets them is a recognition. The fragment comes through Heraclitus the Allegorist and its wording is disputed; B12, the passage the first reader linked, is the more secure witness. (read by UR-L05 (Claude Opus))
+  - not read by a second reader
+
 #### greek/peripatetic
 
+- *the original text is owed*  
+  Aristotle, On Generation and Corruption, I.4, 319b, 4th century BCE; text owed; saying `s-greek-aristotle-alteration`, independent line 472
+  - rendering (eng, H. H. Joachim): <span lang="eng">the substratum is perceptible and persists</span>
+  - **scope**: Alteration is change of a persisting substratum in its own affections; coming to be is change of the whole with nothing persisting (I.4, 319b10-18). It meets L1 (a carrying renewal continues the pattern at a coarse class while a part begins, and is an alteration) and L4 (where the pattern has a predecessor, a part's beginning is the end of a carrying renewal; a beginning of a part is a beginning of the pattern or a carrying renewal), both consequences. — L4's split of a beginning is Aristotle's division between alteration and coming to be, read at two grains; the saying states that division and not the branch laws on generation, keeping and degeneration, so scope. The record calls L4 near-definitional. The source's perceptibility criterion and its claim that coming to be is most of all a change from imperceptible to perceptible are its own. (read by UR-L06 (Claude Opus))
+  - not read by a second reader
 - *the original text is owed*  
   Aristotle, On Generation and Corruption, I.5, 321b–322a, 4th century BCE; text owed; saying `s-greek-aristotle-growing-flesh`, independent line 473
   - rendering (eng, H. H. Joachim): <span lang="eng">some flowing out and some flowing in fresh</span>

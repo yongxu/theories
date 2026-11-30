@@ -236,7 +236,7 @@
         "Becoming.Web.admits_of_gap_within_margin",
         "Becoming.Web.admits_iff_gap_within_margin"
       ],
-      "sha256": "0173135c24dcfafa532638a2339488a7f106e520bec79eada292466708f67733"
+      "sha256": "71a9c0d0a9a82e9eb77e52cfe82815ee6e0ad73117e10c24b0fcaf7b3974a203"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/k3-reading-in-time/NOTE.md",
@@ -269,7 +269,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "b567297066585cecc650102011a8c3737269e9bbc1e4c19018111171a402c14e",
+      "sha256": "baf5506060fc63675f27595d3593cb4f07086d02ec3630d8b956388a7b791faf",
       "declarations": []
     }
   ],

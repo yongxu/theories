@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 of 1 |
+| 4 | 4 | 3 | 3 | 1 | 0 | 3 | 0 | 0 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,4 +23,31 @@ An independent line counts sayings that come from one another (translation, comm
 - *the original is withheld (copyright)*  
   Watsuji Tetsurō, Ethics as the Study of the Human, I §1, the meaning of rinri and the relationship of friends, 1934; withheld (copyright), Collected works 9:7–13, chapter translated by Takeshi Morisato; saying `s-japanese-watsuji-fidelity-between-friends`, independent line 748
   - **agreement**: Separate descriptions of possible partners can lose which partners are friends. — The map gives the exact cross-pairing condition for recovery. Watsuji asks how fidelity constitutes a particular friendship and its obligations. (read by WT-unopened (Codex astra ultra))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Russian (`rus`)
+
+#### abrahamic/christian/orthodox
+
+- <span lang="rus-Cyrl">единство Божией благодати</span>  
+  Aleksei Khomiakov, Церковь одна (The Church Is One), §1, mid-19th century CE; stored, verbatim; saying `s-abrahamic-khomiakov-unity`, independent line 273
+  - rendering (eng, English edition edited by W. J. Birkbeck (1895)): <span lang="eng">a unity of the grace of God</span>
+  - **divergence**: Церковь не есть множество лиц в их личной отдельности, но единство Божией благодати, живущей во множестве разумных творений (§1): the Church is not many persons in their separateness but the unity of God's grace living in many. It meets law 1: describing the parts separately gives back the whole exactly where it is rectangular; and law 3: a relation can be held by the whole and by no pair. — The law proves that a whole need not be given back by its parts taken separately; Khomiakov names what holds the whole together, the grace of God, an agent and ground the law does not include, and says the unity follows from God's unity. That the Church is such a whole is his recognition; the packet's words alone (единство Божией благодати) hang on this sentence, read whole here. (read by UR-L01 (Claude Opus))
+  - not read by a second reader
+- <span lang="rus-Cyrl">ни одна община и ни один пастыpь не могyт быть пpизнанными за
+хpанителей всей веpы</span>  
+  Aleksei Khomiakov, Церковь одна (The Church Is One), §4, mid-19th century CE; stored, verbatim through `mediawiki` at `exact`; saying `s-abrahamic-khomiakov-whole`, independent line 274
+  - **divergence**: No single community and no single pastor can be recognised as keeper of the whole faith or representative of all the Church's holiness (§4). It meets law 3: a relation held by the whole and by no pair, as with even parity over three places; and law 4: Specker's boxes, whose pairs allow readings the whole does not. — The law proves that some wholes are not held by any part; Khomiakov says the Church's faith is such a whole, a recognition, and says no part may be recognised as its keeper, a denial of authority that grounds his claim that no local church may impose its interpretation. The law gives no such right or its absence. In the edition the text is printed with Latin p and y inside Cyrillic words, read here as Cyrillic. (read by UR-L01 (Claude Opus))
+  - not read by a second reader
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/peripatetic
+
+- *the original text is owed*  
+  Aristotle, Metaphysics, VII.17, 4th century BCE; text owed; saying `s-greek-aristotle-one-substance`, independent line 468
+  - rendering (eng, W. D. Ross): <span lang="eng">why are these materials</span>
+  - **divergence**: Metaphysics VII.17: why are these materials (bricks and stones) a house? Because what it is to be a house belongs to them; and what is compounded so as to be one, not as a heap but as a syllable, is not its elements: the syllable is not its letters, flesh is not fire and earth. It meets the record's consequences that describing the parts separately gives back the whole exactly where it is rectangular, and that a relation can be held by the whole and by no pair of its parts. — The law speaks to the saying's matter, a whole that is more than its parts taken apart, and proves exactly when separated parts give the whole back and gives witnesses where they do not. Aristotle names a cause of the unity, the form or essence, as substance and principle; the law proves no such cause and states the relation only for wholes of two parts by rectangularity. (read by UR-L05 (Claude Opus))
   - not read by a second reader

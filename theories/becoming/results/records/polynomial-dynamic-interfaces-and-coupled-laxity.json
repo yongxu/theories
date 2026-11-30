@@ -833,15 +833,9 @@
       "sha256": "7b62ec8240179549f318c65c325ea0f078e5b3952caf54542c23e61ddd9574c9"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "role": "receipt",
-      "sha256": "b567297066585cecc650102011a8c3737269e9bbc1e4c19018111171a402c14e",
-      "declarations": []
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StridedLaxComposition.lean",
       "role": "proof",
-      "sha256": "be6a94ffd60dbb200e7c9709ecda29f49d851861ecd8a4393cac9832d6a30d27",
+      "sha256": "3a5a40b51e857388a8ea7474989110839972af914b6c31a5687401524efe341b",
       "declarations": [
         "Becoming.PolyComposition.SubstrateLaxSim.drawn_step_le_of_excursion",
         "Becoming.PolyComposition.closed_margin_drawn_step",
@@ -925,6 +919,12 @@
         "Becoming.PolyComposition.SealedStrideWitness.sealed_pair_coarse_closing",
         "Becoming.PolyComposition.SealedStrideWitness.heavy_phase_coarse_threshold"
       ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "baf5506060fc63675f27595d3593cb4f07086d02ec3630d8b956388a7b791faf",
+      "declarations": []
     }
   ],
   "proof_bindings": [

@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 18 | 14 | 5 | 13 | 0 | 0 | 9 | 10 | 5 of 19 |
+| 19 | 15 | 5 | 13 | 0 | 0 | 10 | 10 | 5 of 20 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -56,6 +56,36 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="lzh-Hant">所謂迫生者，六欲莫得其宜也，皆獲其所甚惡者，服是也，辱是也。</span>  
   呂氏春秋, 仲春紀 貴生, chapter’s explanation after 子華子’s words, c. 239 BCE; stored, verbatim; saying `s-chinese-lushi-forced-life`, independent line 381
   - **divergence** (read under the wisdom `dt-ending-and-letting-go`, of which this law is a case): Relinked at step 1, as round 2's blind reader found: the theme's law does not speak to it. Forced life, where no desire gets its due and one meets submission and disgrace, is ranked below death in its chapter: a valuation of continuing, the matter of what-the-dynamics-leave-open. Step 2: it states none of that law and asserts a value (some continuing is worse than ending). Step 3: the law leaves such a rival open and the line reads it off nothing: divergence. Agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30), at step 3. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30); agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30))
+  - **checked** by a second reader
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/peripatetic
+
+- *the original text is owed*  
+  Aristotle, Nicomachean Ethics, VI.9–11, 4th century BCE; text owed; saying `s-greek-aristotle-deliberating`, independent line 459
+  - rendering (eng, W. D. Ross): <span lang="eng">correctness of deliberation</span>
+  - **divergence**: Excellence in deliberation is a certain correctness of deliberation, but not every kind: the incontinent man and the bad man will reach by calculation what he sets before himself, so that he will have deliberated correctly yet have got a great evil (VI.9, 1142b16-20). It meets L1: a satisfiable statement that reads only the dynamics holds with a significance that lacks at some point, and cannot entail the continuation condition. — The law proves that success at a course's own target, a statement about the dynamics, never by itself carries significance; the source's point that correct means-end calculation can yield a great evil has this shape. But the source names the outcome a great evil and makes the good of the end part of good deliberation: a value and a name of blame, which the law does not prove or deny. The law's significance is the account's continuation condition, not Aristotle's good. (read by UR-L06 (Claude Opus))
+  - not read by a second reader
+- *the original text is owed*  
+  Aristotle, Nicomachean Ethics, I.7, 1097b22–1098a20, 4th century BCE; text owed; saying `s-greek-aristotle-function`, independent line 449
+  - rendering (eng, W. D. Ross): <span lang="eng">in a complete life</span>
+  - **contrary-reading**: Excellent rational activity over a complete life supplies a natural human end. — Aristotle derives the standard for human good from function. The formal independence result constrains inferences from a law independent of evaluative scope. (read by WT-greek-roman (Codex astra ultra))
+  - not read by a second reader
+
+#### greek/platonic
+
+- <span lang="grc-Grek">ἐπέκεινα τῆς οὐσίας</span>  
+  Plato, Republic, VI 508e–509b, 4th century BCE; stored, verbatim; saying `s-greek-plato-good`, independent line 417
+  - **contrary-reading**: The Good has priority over what is known and grounds knowledge. — The theorem specifies the independence required to leave evaluative scope open. Plato argues for a ground that has priority over particular judgments. (read by WT-greek-roman (Codex astra ultra))
+  - second reader reads it as **divergence** (near): The Good beyond being, grounding knowledge and being, is a metaphysics the law does not carry; Plato does not claim the good follows from being, so contrary-reading overstates the clash.
+
+#### greek/stoic/epictetan
+
+- *the original text is owed*  
+  Epictetus, Handbook (compiled by Arrian), 5, late 1st–early 2nd century CE; text owed; saying `s-greek-epictetus-death-judgment`, independent line 492
+  - rendering (eng, Elizabeth Carter): <span lang="eng">Death, for instance, is not terrible</span>
+  - **divergence** (read under the wisdom `dt-ending-and-letting-go`, of which this law is a case): Relinked at step 1, as round 2's blind reader found: the theme's law does not speak to it. Death is not terrible; the judgment that it is, is: an event does not carry its own value, which speaks to the matter of what-the-dynamics-leave-open (no statement reading only the dynamics excludes a rival significance). Step 2: what remains is a value asserted (death is not terrible) and a further claim (the terror lies in the judgment). Step 3: adds, denies nothing: divergence. Agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30), at step 3. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30); agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30))
   - **checked** by a second reader
 
 ### Latin (`lat`)
@@ -109,31 +139,6 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="san-Latn">svarūpapratiṣṭhā vā citiśaktir iti</span>  
   Yoga Sūtra, 4.34, final clause, c. 4th–5th century CE, dating disputed; cited; saying `s-indian-ys-release`, independent line 592
   - **divergence** (read under the wisdom `dt-ending-and-letting-go`, of which this law is a case): Relinked at step 1, as round 2's blind reader found: the theme's law does not speak to it. Kaivalya, the power of consciousness established in its own form, is the end of entanglement held as what is attained, which speaks to whether continuing has significance (what-the-dynamics-leave-open), as Sāṃkhya's isolation does. Step 2: it states none of that law and adds a ground (consciousness) and a further claim (final release). Step 3: the law leaves such a rival open and the line reads it off nothing, so it denies nothing: divergence. Agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30), at step 3. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30); agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30))
-  - **checked** by a second reader
-
-### Ancient Greek (to 1453) (`grc`)
-
-#### greek/peripatetic
-
-- *the original text is owed*  
-  Aristotle, Nicomachean Ethics, I.7, 1097b22–1098a20, 4th century BCE; text owed; saying `s-greek-aristotle-function`, independent line 449
-  - rendering (eng, W. D. Ross): <span lang="eng">in a complete life</span>
-  - **contrary-reading**: Excellent rational activity over a complete life supplies a natural human end. — Aristotle derives the standard for human good from function. The formal independence result constrains inferences from a law independent of evaluative scope. (read by WT-greek-roman (Codex astra ultra))
-  - not read by a second reader
-
-#### greek/platonic
-
-- <span lang="grc-Grek">ἐπέκεινα τῆς οὐσίας</span>  
-  Plato, Republic, VI 508e–509b, 4th century BCE; stored, verbatim; saying `s-greek-plato-good`, independent line 417
-  - **contrary-reading**: The Good has priority over what is known and grounds knowledge. — The theorem specifies the independence required to leave evaluative scope open. Plato argues for a ground that has priority over particular judgments. (read by WT-greek-roman (Codex astra ultra))
-  - second reader reads it as **divergence** (near): The Good beyond being, grounding knowledge and being, is a metaphysics the law does not carry; Plato does not claim the good follows from being, so contrary-reading overstates the clash.
-
-#### greek/stoic/epictetan
-
-- *the original text is owed*  
-  Epictetus, Handbook (compiled by Arrian), 5, late 1st–early 2nd century CE; text owed; saying `s-greek-epictetus-death-judgment`, independent line 492
-  - rendering (eng, Elizabeth Carter): <span lang="eng">Death, for instance, is not terrible</span>
-  - **divergence** (read under the wisdom `dt-ending-and-letting-go`, of which this law is a case): Relinked at step 1, as round 2's blind reader found: the theme's law does not speak to it. Death is not terrible; the judgment that it is, is: an event does not carry its own value, which speaks to the matter of what-the-dynamics-leave-open (no statement reading only the dynamics excludes a rival significance). Step 2: what remains is a value asserted (death is not terrible) and a further claim (the terror lies in the judgment). Step 3: adds, denies nothing: divergence. Agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30), at step 3. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30); agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30))
   - **checked** by a second reader
 
 ### Pali (`pli`)

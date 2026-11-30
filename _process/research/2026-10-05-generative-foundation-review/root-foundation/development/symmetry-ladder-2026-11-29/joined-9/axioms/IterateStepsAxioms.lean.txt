@@ -1,0 +1,44 @@
+import IterateSteps
+
+open SymmetryLadderI.IterateSteps
+
+#print axioms psd_mul_kraus_eq_zero
+#print axioms mul_mem_zeroGap_of_mul_kraus_eq_zero
+#print axioms eq_zero_of_forall_mul_mul_eq_zero
+#print axioms adjoint_eq_zero_of_forall_mul_mem_zeroGap
+#print axioms exists_psd_adjoint_eq_zero_of_not_dualFaithful
+#print axioms iterate_adjoint_psd_eq_zero_of_zeroGap_le
+#print axioms iterate_adjoint_psd_eq_zero_of_multDomain_le
+#print axioms zeroGap_iterChannel_succ_le_of_le
+#print axioms multDomain_iterChannel_succ_le_of_le
+#print axioms antitone_from_of_step
+#print axioms zeroGap_iterChannel_antitone_of_succ_le
+#print axioms multDomain_iterChannel_antitone_of_succ_le
+#print axioms zeroGap_iterChannel_succ_eq_of_eq
+#print axioms multDomain_iterChannel_succ_eq_of_eq
+#print axioms zeroGap_iterChannel_eq_of_succ_eq
+#print axioms multDomain_iterChannel_eq_of_succ_eq
+#print axioms shift_step_zero_wall
+#print axioms lasso4
+#print axioms lasso4_stochastic
+#print axioms lassoChannel
+#print axioms lasso_adjoint
+#print axioms lasso_adjoint_two
+#print axioms lasso_adjoint_three
+#print axioms lasso_adjoint_four
+#print axioms lasso_adjoint_iterate_period
+#print axioms lasso_zeroGap_period
+#print axioms single_diag_sq
+#print axioms single_diag_apply_of_ne
+#print axioms lasso_E33_mem_one
+#print axioms lasso_E11_not_mem_one
+#print axioms lasso_E22_not_mem_one
+#print axioms lasso_E11_mem_two
+#print axioms lasso_E22_not_mem_two
+#print axioms lasso_E33_not_mem_two
+#print axioms lasso_E22_mem_three
+#print axioms lasso_E11_not_mem_three
+#print axioms lasso_E33_not_mem_three
+#print axioms lasso_not_dualFaithful
+#print axioms lasso_zeroGap_succ_ne
+#print axioms lasso_never_settles_wall

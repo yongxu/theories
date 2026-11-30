@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 3 | 3 | 0 | 2 | 1 | 0 | 1 of 3 |
+| 4 | 4 | 3 | 3 | 0 | 2 | 2 | 0 | 1 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -43,4 +43,13 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="jpn-Jpan">いはゆる有時は、時すでにこれ有なり、有はみな時なり。</span>  
   Dōgen, Shōbōgenzō, “Uji”, §2, exposition of the opening Chan saying, 1240 CE; cited; saying `s-buddhist-dogen-being-time`, independent line 325
   - **divergence**: Being itself as time. — The theorem characterizes precedence by the absence of return paths. Dōgen’s reading of being-time identifies what beings themselves are. (read by WT-buddhist (Codex astra ultra))
+  - not read by a second reader
+
+### Sanskrit (`san`)
+
+#### buddhist/abhidharma/vaibhasika
+
+- <span lang="san-Latn">kāraṇaṃ sahabhūścaiva sabhāgaḥ saṃprayuktakaḥ / sarvatrago vipākākhyaḥ ṣaḍvidho heturiṣyate</span>  
+  Vasubandhu, Abhidharmakośa, II.49, c. 4th–5th century CE; cited; saying `s-buddhist-six-causes`, independent line 304
+  - **divergence**: The whole verse, Kośa II.49 (GRETIL, checked): cause is held to be of six kinds, the efficient, the coexistent, the like, the associated, the pervasive and the ripening cause. It meets the record's law 4, which speaks to how a condition stands to its result in time: strictly before it where the net has no cycle, together with it in a co-present cluster where conditions return. — The source asserts a classification of causes into six kinds, among them a coexistent cause and a like cause that precedes its result (II.50–52, read by the same work's other links). The account has one conditioning relation and proves when its conditions precede and when they are co-present; it states no division of conditions into six kinds and proves neither the sixfold count nor its denial. The co-present cluster of law 4 is the account's nearest counterpart of the coexistent cause. (read by UR-L09 (Claude Opus))
   - not read by a second reader

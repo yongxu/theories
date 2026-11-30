@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 9 | 3 | 2 | 3 | 0 | 6 | 3 | 0 | 1 of 9 |
+| 10 | 4 | 2 | 4 | 0 | 6 | 4 | 0 | 2 of 10 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -53,6 +53,13 @@ An independent line counts sayings that come from one another (translation, comm
 ## Where they diverge from it or read it contrary
 
 ### Sanskrit (`san`)
+
+#### buddhist/madhyamaka
+
+- <span lang="san-Latn">dve satye samupāśritya buddhānāṃ dharmadeśanā / lokasaṃvṛtisatyaṃ ca satyaṃ ca paramārthataḥ</span>  
+  Nāgārjuna, Mūlamadhyamakakārikā, 24.8, c. 2nd–3rd century CE; cited; saying `s-buddhist-two-truths`, independent line 314
+  - **divergence**: MMK 24.8 (packet text): the Buddhas' teaching of the dharma rests on two truths, the conventional truth of the world and the truth in the ultimate sense. It meets laws 1 to 3, which speak to claims whose truth is shown relative to a context and to when such readings make one context-free account. — The source asserts that the teaching rests on two truths, a ground of teaching. The account proves when readings shown in contexts glue into one context-free frame and that some systems glue nowhere; it defines neither a conventional nor an ultimate truth and does not prove that a teaching rests on two, so the claim is neither proved nor denied. Whether the two truths are two contexts in the account's sense is a reading. (read by UR-L09 (Claude Opus))
+  - **checked** by a second reader
 
 #### indian/jain
 

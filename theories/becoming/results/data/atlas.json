@@ -61617,7 +61617,19 @@
       ]
      }
     ],
-    "chains": [],
+    "chains": [
+     {
+      "dynamics": [
+       "a-reading-kept-by-its-update"
+      ],
+      "chain": [
+       "Becoming.lax_kernel_of_certificate",
+       "Becoming.path_lax_kernel_of_certificate",
+       "Becoming.Viability.Certificate.kernel",
+       "Becoming.Viability.kernel_iff_held"
+      ]
+     }
+    ],
     "used_by": [
      {
       "used": "Becoming.LaxSim.epoch_trace",
@@ -64395,6 +64407,19 @@
       ],
       "chain": [
        "Becoming.PolyComposition.serialReconfig_kernel",
+       "Becoming.Viability.Certificate.kernel",
+       "Becoming.Viability.kernel_iff_held"
+      ]
+     },
+     {
+      "dynamics": [
+       "a-reading-kept-by-its-update"
+      ],
+      "chain": [
+       "Becoming.PolyComposition.closed_lax_kernel",
+       "Becoming.PolyComposition.closed_lax_kernel_with",
+       "Becoming.PolyComposition.closed_path_lax_kernel_with",
+       "Becoming.path_lax_kernel_of_certificate",
        "Becoming.Viability.Certificate.kernel",
        "Becoming.Viability.kernel_iff_held"
       ]
@@ -219737,18 +219762,18 @@
   "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "printed_from": {
-   "commit": "63a5c18dcc813f3b74a1dc3230312e18dc514d42",
-   "core_run": "20261130T144821.220152Z"
+   "commit": "69bba15bea173810efff90876dfd361d3c6fa80a",
+   "core_run": "20261130T154309.281776Z"
   },
-  "core_sources_sha256": "ff0b150bb9b40b866c633b9f5d56d3e1f438fa36644aceb736d6c2dea940b1ba",
+  "core_sources_sha256": "f82e864ffa79ad9ad83a64070212b20ea6619e6b4276248df14451233b21077f",
   "counts": {
-   "modules": 559,
-   "theorems": 26957,
+   "modules": 560,
+   "theorems": 27055,
    "uses_without_row": 113
   },
   "counted": {
-   "modules": 559,
-   "theorems": 26957,
+   "modules": 560,
+   "theorems": 27055,
    "uses_without_row": 113
   },
   "binds_receipt": true,

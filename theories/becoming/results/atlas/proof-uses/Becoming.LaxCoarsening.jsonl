@@ -1,0 +1,17 @@
+{"name": "Becoming.LaxSim.UnitCertifiesAt.kernel", "uses": ["Becoming.lax_kernel_of_certificate"]}
+{"name": "Becoming.LaxSim.coarsen_certifiesAt_iff", "uses": ["Becoming.LaxSim.coarsen_certifiesAt_unit", "Becoming.LaxSim.coarsen_closes"]}
+{"name": "Becoming.LaxSim.coarsen_certifiesAt_unit", "uses": ["Becoming.LaxSim.α_mono", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within", "Becoming.Viability.iterMap_succ_apply", "Becoming.coarsen_block_length", "Becoming.iterMap_absorb_iff", "Becoming.le_peakIter"]}
+{"name": "Becoming.LaxSim.coarsen_closes", "uses": ["Becoming.LaxSim.epoch_proj", "Becoming.LaxSim.α_mono", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within", "Becoming.Viability.iterMap_succ_apply", "Becoming.iterMap_absorb_iff", "Becoming.peakIter_le_of_absorb"]}
+{"name": "Becoming.LaxSim.unitCertifiesAt_of_closing", "uses": ["Becoming.LaxSim.β_ge_id"]}
+{"name": "Becoming.LaxSim.unit_chain", "uses": ["Becoming.LaxSim.epoch_step", "Becoming.LaxSim.sim_block", "Becoming.succ_sub_self"]}
+{"name": "Becoming.PathLaxSim.CertifiesAt.kernel", "uses": ["Becoming.path_lax_kernel_of_certificate"]}
+{"name": "Becoming.coarsen_block_length", "uses": ["Becoming.Naturals.add_sub_cancel_left"]}
+{"name": "Becoming.dropStep_mono", "uses": []}
+{"name": "Becoming.iterMap_absorb_iff", "uses": ["Becoming.Viability.OrderedScale.iterMap_le_of_absorb", "Becoming.iterMap_absorb_slack"]}
+{"name": "Becoming.iterMap_absorb_slack", "uses": []}
+{"name": "Becoming.iterMap_absorb_slack_of_step", "uses": ["Becoming.Viability.OrderedScale.iterMap_le_of_absorb"]}
+{"name": "Becoming.iterMap_le_peakIter", "uses": ["Becoming.CoreHelpers.le_natMax_right", "Becoming.le_peakIter"]}
+{"name": "Becoming.le_peakIter", "uses": ["Becoming.CoreHelpers.le_natMax_left"]}
+{"name": "Becoming.peakIter_le_of_absorb", "uses": ["Becoming.CoreHelpers.natMax_le"]}
+{"name": "Becoming.peakIter_mono", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.le_natMax_right", "Becoming.CoreHelpers.natMax_le"]}
+{"name": "Becoming.slack_two_contrast", "uses": []}

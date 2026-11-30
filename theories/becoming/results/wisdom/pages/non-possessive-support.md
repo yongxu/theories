@@ -6,7 +6,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 of 1 |
+| 5 | 4 | 2 | 3 | 1 | 0 | 4 | 0 | 0 of 5 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -19,4 +19,33 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="hbo-Hebr" dir="rtl">עַד שֶׁלֹּא יִצְטָרֵךְ לַבְּרִיּוֹת לִשְׁאל</span>  
   Maimonides, Mishneh Torah, Gifts to the Poor, 10:7, late 12th century CE; stored, verbatim; saying `s-abrahamic-gifts-independence`, independent line 202
   - **agreement**: Independent means of support after aid ends. — Identical reserves during aid can lead to opposite outcomes after withdrawal when unaided renewal differs. Maimonides ranks the gift, loan, partnership or work by the independence it can secure. (read by WT-abrahamic (Codex astra ultra))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Ancient Hebrew (`hbo`)
+
+#### abrahamic/hebrew-bible/torah
+
+- <span lang="hbo-Hebr" dir="rtl">לְמַ֗עַן יָנ֛וּחַ עַבְדְּךָ֥ וַאֲמָתְךָ֖ כָּמֽ֑וֹךָ׃</span>  
+  Deuteronomy, 5:12–15, first millennium BCE (composition and transmission); stored, verbatim; saying `s-abrahamic-deut-sabbath`, independent line 163
+  - **divergence**: "You shall not do any work, you, your son, your daughter, your male and female slave, your ox, your ass, any of your cattle, and the stranger within your gates, so that your male and female slave may rest as you do" (5:14): work interleaved with a day of rest, for those who labour for others as for the master. It meets the law's matter: a giver whose giving is interleaved with rest keeps its reserve, while continuous giving burns it out. — The sentence gives the rest as done for a purpose (that the slave rest as you), and 5:15 grounds the command in Israel's slavery in Egypt and the LORD's bringing them out: a practice justified by purpose and ground. The law proves that within its cone a rest-interleaved duty cycle keeps giver and receiver above their floors, and that continuous giving can exhaust the giver (its witness); it does not prove that anyone is to rest, nor that the slave's rest is to equal the master's. (read by UR-L02 (Claude Opus))
+  - not read by a second reader
+- *the original text is owed*  
+  Exodus, 20:8–11, first millennium BCE (composition and transmission); text owed; saying `s-abrahamic-ex-sabbath`, independent line 163
+  - **divergence**: "Six days you shall labour and do all your work, but the seventh day is a sabbath to the LORD your God; in it you shall not do any work, you, your son, your daughter, your male and female slave, your cattle, and the stranger within your gates" (20:9-10): labour interleaved with a day of rest for the whole household. It meets the law's matter: giving interleaved with rest keeps a giver's reserve where continuous giving exhausts it. — The command is grounded in creation: in six days the LORD made heaven and earth and rested on the seventh, therefore he blessed the sabbath and hallowed it (20:11). That is a ground and a demanded practice, and the holiness of the day is a name the law does not carry. The law proves that within its cone a rest-interleaved duty cycle keeps giver and receiver above their floors; it neither proves nor denies the sabbath command. Deuteronomy's version grounds the same rest in slavery and gives the slave's rest as its purpose. (read by UR-L02 (Claude Opus))
+  - not read by a second reader
+- <span lang="hbo-Hebr" dir="rtl">שָׂדְךָ לֹא תִזְרָע, וְכַרְמְךָ לֹא תִזְמֹר.</span>  
+  Leviticus, 25:1–7, first millennium BCE (composition and transmission); cited; saying `s-abrahamic-lev-fallow`, independent line 158
+  - rendering (eng, Jewish Publication Society of America (1917)): <span lang="eng">thou shalt neither sow thy field, nor prune thy vineyard.</span>
+  - **divergence**: "In the seventh year shall be a sabbath of solemn rest for the land, a sabbath unto the LORD: thou shalt neither sow thy field, nor prune thy vineyard" (25:4): six years of yield interleaved with a year in which the land is not worked. It meets the law's matter: giving interleaved with rest keeps a giver's reserve within its cone, where continuous giving can exhaust it. — The verse gives a command and grounds it as a sabbath to the LORD; it states no exhaustion or recovery of the soil. The law proves that a rest-interleaved duty cycle within its cone keeps giver and receiver above their floors and that continuous giving can exhaust the giver (its witness); it does not say that land is to rest, nor on which calendar. Verses 5-7 add that the aftergrowth is not harvested as usual but is food for owner, servants, hired worker, settler, cattle and wild beasts. (read by UR-L02 (Claude Opus))
+  - not read by a second reader
+
+### Latin (`lat`)
+
+#### abrahamic/christian/catholic
+
+- *the original is withheld (copyright)*  
+  Pius XI, Quadragesimo anno, §§79–80, 1931; withheld (copyright), Vatican, official English edition; saying `s-abrahamic-subsidiarity`, independent line 275
+  - **divergence**: Quadragesimo anno §§79–80, read at its source (withheld): it is an injustice to take from smaller bodies what they can do themselves and give it to a larger one; social activity is to help members of the social body and never destroy or absorb them, the State leaving lesser matters to subordinate groups. It meets law 2 (support that keeps the supported dependent splits, at exit, from support that leaves it able on its own) and law 3 (assimilating partitions raises burden with no gain, where plural ones survive). — Pius XI names a wrong and demands a practice, grounded in a principle of social philosophy and in the capacity of the smaller body; the law proves which kind of support leaves the supported above its floor after exit, and the record's firewall (law 6) says these statements entail no concern or preference. The encyclical adds the graded order of associations and the State's reserved tasks, which no law reads. (read by UR-L01 (Claude Opus))
   - not read by a second reader

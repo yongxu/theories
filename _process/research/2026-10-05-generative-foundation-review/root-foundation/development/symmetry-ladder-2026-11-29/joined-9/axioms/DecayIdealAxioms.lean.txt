@@ -1,0 +1,33 @@
+import DecayIdeal
+
+/-! Axiom check for `DecayIdeal` (row OE): `#print axioms` for every declaration of the file. -/
+
+#print axioms SymmetryLadderI.OpenEnds.tendsto_entry_of_tendsto_zero
+#print axioms SymmetryLadderI.OpenEnds.tendsto_mul_of_tendsto_zero_of_bounded
+#print axioms SymmetryLadderI.OpenEnds.norm_apply_sq_le_energy
+#print axioms SymmetryLadderI.OpenEnds.list_prod_mem_pow
+#print axioms SymmetryLadderI.OpenEnds.ideal_pow_le_pow
+#print axioms SymmetryLadderI.OpenEnds.isNilpotent_of_le
+#print axioms SymmetryLadderI.OpenEnds.list_prod_eq_zero_of_isNilpotent
+#print axioms SymmetryLadderI.OpenEnds.norm_iterate_adjoint_apply_le
+#print axioms SymmetryLadderI.OpenEnds.mul_mem_decaying_of_mem_decaying_of_mem_stable
+#print axioms SymmetryLadderI.OpenEnds.mul_mem_decaying_of_mem_stable_of_mem_decaying
+#print axioms SymmetryLadderI.OpenEnds.mul_mem_decaying_of_mem_stable
+#print axioms SymmetryLadderI.OpenEnds.mem_decaying_of_mem_span_stable_decaying
+#print axioms SymmetryLadderI.OpenEnds.decayIdeal
+#print axioms SymmetryLadderI.OpenEnds.mem_decayIdeal
+#print axioms SymmetryLadderI.OpenEnds.isNilpotent_of_mem_decayIdeal_of_injective
+#print axioms SymmetryLadderI.OpenEnds.isNilpotent_of_mem_decayIdeal_of_dualFaithful
+#print axioms SymmetryLadderI.OpenEnds.decayIdeal_eq_bot_iff
+#print axioms SymmetryLadderI.OpenEnds.decayIdeal_eq_bot_of_star_closed
+#print axioms SymmetryLadderI.OpenEnds.decayIdeal_eq_bot_iff_le_peripheral
+#print axioms SymmetryLadderI.OpenEnds.isNilpotent_decayIdeal_of_injective
+#print axioms SymmetryLadderI.OpenEnds.list_prod_eq_zero_of_mem_decayIdeal_of_injective
+#print axioms SymmetryLadderI.OpenEnds.coin_decaying_mul_wall
+#print axioms SymmetryLadderI.OpenEnds.drop_decayIdeal_not_nil
+#print axioms SymmetryLadderI.OpenEnds.ampDamp_stable_inf_decaying
+#print axioms SymmetryLadderI.OpenEnds.ampDamp_mem_decayIdeal_iff
+#print axioms SymmetryLadderI.OpenEnds.ampDamp_iterate_entry_zero_zero
+#print axioms SymmetryLadderI.OpenEnds.ampDamp_decaying_mul_wall
+#print axioms SymmetryLadderI.OpenEnds.ampDamp_decayIdeal_ne_bot
+#print axioms SymmetryLadderI.OpenEnds.lazy_decayIdeal_eq_bot

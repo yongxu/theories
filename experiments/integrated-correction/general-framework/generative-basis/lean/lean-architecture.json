@@ -48,9 +48,9 @@
       "mathlib": false,
       "axiom_policy": "zero-axiom",
       "freeze_policy": "health-audited-refactorable",
-      "description": "Full 0-axiom Init-only discrete relational spine and instance/application ring (559 closure modules, 537 core).",
-      "closure_count": 559,
-      "core_count": 537
+      "description": "Full 0-axiom Init-only discrete relational spine and instance/application ring (560 closure modules, 538 core).",
+      "closure_count": 560,
+      "core_count": 538
     },
     "L0-universal": {
       "package": "BecomingUniversal",
@@ -72,7 +72,9 @@
         "LayerJoins.DiagonalImage",
         "LayerJoins.ClassicalFamilies",
         "LayerJoins.PairwiseTables",
-        "LayerJoins.GeneratedCones"
+        "LayerJoins.GeneratedCones",
+        "LayerJoins.FiniteSeparation",
+        "LayerJoins.FinitelyGeneratedCones"
       ]
     },
     "L2-continuous": {
