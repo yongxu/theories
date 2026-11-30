@@ -109,7 +109,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Verified under Lean v4.30.0-rc2 via check_generative_viability.py --with-tampers (33 theorems / 66 declarations in NonPossessiveSupport with 0 axioms, and 2 theorems in the since-retired NonPossessiveSupportWitnesses; the package's 51 tamper and hygiene tests PASS under -B -O, 7 of them on NonPossessiveSupport and its bridges; receipt generative-viability-verification.json 20261129T172017.219689Z) and simulated in experiments/non-possessive-support-lab/ (8/8 unit tests PASS under -B -O across 240 seeds 8001..8240; a seeded simulation of the Lean cases with no freeze file, not a held-out test)."
+    "en": "Verified under Lean v4.30.0-rc2 via check_generative_viability.py --with-tampers (33 theorems / 66 declarations in NonPossessiveSupport with 0 axioms, and 2 theorems in an L2 module since retired; the package's 51 tamper and hygiene tests PASS under -B -O, 7 of them on NonPossessiveSupport and its bridges; receipt generative-viability-verification.json 20261129T172017.219689Z) and simulated in experiments/non-possessive-support-lab/ (8/8 unit tests PASS under -B -O across 240 seeds 8001..8240; a seeded simulation of the Lean cases with no freeze file, not a held-out test)."
   },
   "next_delta": {
     "en": "Human read by Ren; pair careFieldGate with reserve-residual cadence verification to close the stealth vulnerability-spoofing wall, and test adaptive reserve buffering across correlated crisis shocks."
