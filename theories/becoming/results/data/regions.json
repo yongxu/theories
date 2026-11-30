@@ -3511,6 +3511,16 @@
       "base": "periphery",
       "note": "LinearInternalModel (Mathlib side): finite-dimensional linear signal generators carry excited, observed eigenvalues (row MP4 lin, 03)"
     },
+    "regulation-under-every-coupling-forces-the-exosystem-into-the-controller": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "RobustInternalModel (Mathlib side): regulation under every coupling of the exosystem forces it into the controller (row MP9, 03)"
+    },
+    "a-nonresonant-loop-regulates-every-coupling-exactly-when-its-controller-carries-the-model": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "RobustInternalModel (Mathlib side): a nonresonant loop regulates every coupling exactly when its controller carries the internal model (row MP9, 03)"
+    },
     "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step": {
       "region": "method",
       "base": "periphery",
@@ -6642,7 +6652,12 @@
     "LinearInternalModel": {
       "region": "knowing",
       "base": "periphery",
-      "note": "Over a field, matching every output transfers controller-start annihilators to the exosystem start when its excited span is observable, and failure of observability gives a shift witness (row MP4 lin, 03)"
+      "note": "Over a field, matching every output transfers controller-start annihilators to the exosystem start when its excited span is observable, and failure of observability gives a finite-dimensional generating controller for which the transfer fails, the shift restricted to the span of the output sequence's shifts (rows MP4 lin and MP8, 03)"
+    },
+    "RobustInternalModel": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Over a field, in discrete time: where plant and exosystem are nonresonant, regulation under every coupling of the exosystem into the error forces the exosystem into the controller; where the loop is nonresonant, regulation under every coupling holds exactly when the controller carries the internal model (row MP9, 03)"
     },
     "Representation.PerronPrimitive": {
       "region": "method",
