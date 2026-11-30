@@ -4,16 +4,17 @@
 `git worktree add` writes every tracked file again: 3.7 GiB and some minutes for this repository, and thirty
 worktrees stood at 98 GiB on 30 November 2026. On a file system that clones files (APFS), a file cloned from
 the main checkout shares its blocks until one of the two is written. So this tool adds the worktree without
-checking it out, clones the main checkout's tracked files into it, and lets git set right the few files that
-differ. Measured that day at load 35: 41,637 files in 36 seconds, 0.05 GiB.
+checking it out, clones into it the files of the main checkout's commit, and lets git set right the few files
+that differ. Measured that day at load 35: 41,637 files in 36 seconds, 0.05 GiB.
 
   python3 -B tools/machine/worktree.py new PATH --branch NAME [--start REV] [--lake]
   python3 -B tools/machine/worktree.py new PATH --detach [--start REV] [--lake]
 
 The result is an ordinary worktree, clean at REV (the main checkout's HEAD by default), whatever the main
 checkout held uncommitted: an edit another session left there is cloned and then put back to the commit, in
-the new worktree only, and an untracked file is never cloned. With --lake the Lean folder's `.lake/packages`
-and `.lake/build` are cloned too, so `lake +<toolchain> -d <Lean folder> build` only brings them up to date.
+the new worktree only; an untracked file is never cloned, nor one staged there and not yet committed. With
+--lake the Lean folder's `.lake/packages` and `.lake/build` are cloned too, so
+`lake +<toolchain> -d <Lean folder> build` only brings them up to date.
 Where files cannot be cloned (another file system), it is `git worktree add` as before, and --lake clones nothing.
 
 The packages are cloned, never linked. On 30 November 2026 a worktree's `.lake/packages` was made a link to the
@@ -67,11 +68,14 @@ def cloner():
     return call
 
 
-def clone_tracked(source: Path, target: Path, clone) -> dict:
-    """Clone every file the source's index tracks into the target. A path the source lacks, or one that will not
-    clone, is left for git to write."""
+def clone_tracked(source: Path, target: Path, clone, rev: str = 'HEAD') -> dict:
+    """Clone into the target every file of the source's commit `rev`, as it stands in the source's folder. A path
+    the source lacks, or one that will not clone, is left for git to write. The list is the commit's and not the
+    index's: a file another session has added to the index and not committed is in no commit yet, so it would
+    stand untracked in the new worktree (seen three times on 30 November 2026 with a row's claim staged in the
+    shared checkout)."""
     made, cloned, left = set(), 0, 0
-    for name in git('ls-files', '-z', cwd=source).split('\0'):
+    for name in git('ls-tree', '-r', '-z', '--name-only', rev, cwd=source).split('\0'):
         if not name:
             continue
         origin, copy = source / name, target / name
@@ -101,7 +105,7 @@ def new(path: Path, branch: str | None, start: str | None, lake: bool, here: Pat
         out.update(cloned=0, how='git worktree add (no clonefile here)')
     else:
         git('worktree', 'add', '--no-checkout', *naming, str(path), start, cwd=source)
-        probe = clone_tracked(source, path, clone)
+        probe = clone_tracked(source, path, clone, source_head)
         if probe['cloned'] == 0:  # another file system: nothing clones, so git writes the files
             git('reset', '--hard', '-q', start, cwd=path)
             out.update(cloned=0, how='git wrote every file (the files would not clone)')

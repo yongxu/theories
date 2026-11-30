@@ -1,4 +1,4 @@
-import Becoming.TreeThreshold
+import Becoming.TreeWeb
 
 /-!
 # The first-moment rate below the binary-tree threshold

@@ -71,10 +71,12 @@ apart (the identity) or swaps them for ever (the swap) keeps where it started. T
 recognition, not a stated theorem: the two measure the distance between shares differently (cross
 gap over spread, against the spread of `x / v`).
 
-*Not proved here.* Perron–Frobenius for irreducible but imprimitive matrices (the cyclic structure
-of the peripheral spectrum); the second eigenvalue's exact modulus (the gap above is a bound, not
-the ratio of the two largest moduli); algebraic simplicity as a statement about the characteristic
-polynomial (what is proved is that the generalized eigenspace at `ρ` is the line through `v`).
+The bound above leaves the second eigenvalue's exact modulus open. The generalized Perron line
+does not state simplicity as a root of the characteristic polynomial.
+For a finite nonempty irreducible nonnegative real matrix with rate `ρ` and return period `h`,
+`Representation.PerronIrreducible` identifies the eigenvalues of modulus `ρ` as the `h` distinct
+values `ρ ω` with `ω ^ h = 1`, and labels the kinds onto the residues modulo `h`, advancing
+by one on every positive entry.
 
 *Since proved, in `Representation.PerronPrimitive`.* For a nonnegative matrix with a positive
 power: the ratios of the whole sequence settle to `(w ⬝ᵥ x) / (w ⬝ᵥ v)`, for positive right and

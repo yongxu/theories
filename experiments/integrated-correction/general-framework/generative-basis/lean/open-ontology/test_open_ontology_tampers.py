@@ -593,24 +593,51 @@ theorem fastSlow_exact_decay_to_manifold_probe {Macro Fast : Type*}
             "target": "theorem l3_inductive_typeI_center_growth (m k : ℕ) (hm : 1 ≤ m) :",
             "replacement": "theorem l3_inductive_typeI_center_growth (m k : ℕ) (hm : 0 ≤ m) :",
         },
-        # T15-T16: OpenOntology/CrossLayerCondensation.lean
+        # T15-T16: OpenOntology/CrossLayerCondensation.lean (retargeted on 30 November 2026, row NPF:
+        # the per-package firewalls were retired, so the probes apply the core schemas directly)
         {
-            "name": "T15_drop_inhabited_witness_on_multi_dim_firewall",
+            "name": "T15_drop_inhabited_witness_on_not_entails_schema",
             "module": "OpenOntology.CrossLayerCondensation",
             "src_path": path_pt,
-            "mode": "replace",
-            "target_decl": "openOntology_multi_dim_firewall",
-            "mutation_summary": "Drop (hInhab : ∃ w, law w) in openOntology_multi_dim_firewall",
+            "mode": "append_probe_replace",
+            "end_marker": "end OpenOntology.CrossLayerCondensation",
+            "target_decl": "openOntology_witness_not_entails_probe",
+            "mutation_summary": "Drop (hInhab : ∃ w, law w) inside positive-controlled openOntology_witness_not_entails_probe, which applies the core schema EvaluativeIndependence.independent_of_dynamics … .cannot_entail to an inhabited predicate on open-ontology witnesses",
+            "positive_snippet": """
+theorem openOntology_witness_not_entails_probe
+    {Pos F : Type} (p : Pos) (f : F)
+    (law : OpenOntologyWitness → Prop)
+    (hInhab : ∃ w, law w) :
+    ¬ (∀ (w : OpenOntologyWitness) (sig : Pos → Nat → F → Prop),
+        law w → Unrestricted sig) := by
+  rcases hInhab with ⟨w₀, hw₀⟩
+  exact (EvaluativeIndependence.independent_of_dynamics
+      (D := OpenOntologyWitness) (V := Pos → Nat → F → Prop) law).cannot_entail
+      (Target := Unrestricted) (v := fun _ _ _ => True) hw₀
+      (v₀ := fun _ _ _ => False) (fun u => u (p, 0, f))
+""",
             "target": "(hInhab : ∃ w, law w)",
             "replacement": "(hInhab : True)",
         },
         {
-            "name": "T16_drop_independent_on_coupled_firewall",
+            "name": "T16_drop_independent_on_cannot_entail_schema",
             "module": "OpenOntology.CrossLayerCondensation",
             "src_path": path_pt,
-            "mode": "replace",
-            "target_decl": "openOntology_coupled_firewall_of_independent",
-            "mutation_summary": "Drop (hInd : EvaluativeIndependence.Independent law) in openOntology_coupled_firewall_of_independent",
+            "mode": "append_probe_replace",
+            "end_marker": "end OpenOntology.CrossLayerCondensation",
+            "target_decl": "openOntology_independent_cannot_entail_probe",
+            "mutation_summary": "Drop (hInd : EvaluativeIndependence.Independent law) inside positive-controlled openOntology_independent_cannot_entail_probe, which applies the core schema EvaluativeIndependence.Independent.cannot_entail",
+            "positive_snippet": """
+theorem openOntology_independent_cannot_entail_probe
+    {Pos F : Type} (p : Pos) (f : F)
+    (law : OpenOntologyWitness → (Pos → Nat → F → Prop) → Prop)
+    (hInd : EvaluativeIndependence.Independent law)
+    (hInhab : ∃ w sig, law w sig) :
+    ¬ (∀ w sig, law w sig → Unrestricted sig) := by
+  rcases hInhab with ⟨w₀, sig₀, hHold⟩
+  exact hInd.cannot_entail (Target := Unrestricted) hHold
+      (v₀ := fun _ _ _ => False) (fun hU => hU (p, 0, f))
+""",
             "target": "(hInd : EvaluativeIndependence.Independent law)",
             "replacement": "(hInd : True)",
         },
@@ -697,8 +724,6 @@ def run_rule9_kernel_dependency_check(lean_command: list[str], lean_env: dict[st
         ("OpenOntology.diagonal_guard_relevant_extension", "Becoming.agree_refutes_factorizing_cert"),
         ("OpenOntology.stageOfEpoch_kernel_of_cert", "Becoming.OpenEndedComposition.switchoverChain_viability_kernel_on_K"),
         ("OpenOntology.unitEpoch_recovers_openChain", "Becoming.OpenEndedComposition.unitEpochFamily"),
-        ("OpenOntology.openOntology_evaluative_firewall", "Becoming.EvaluativeIndependence.independent_of_dynamics"),
-        ("OpenOntology.CrossLayerCondensation.openOntology_multi_dim_firewall", "Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails"),
         ("OpenOntology.ScaleCondensation.contextEq_core_is_coarsest_lumpable_class", "Becoming.«定后遍后则核为其内最粗同行之类»"),
         ("OpenOntology.ScaleCondensation.condense_commutes_macroNext", "Becoming.ProjectedLaws.reduced_law_exists_iff"),
         ("OpenOntology.ScaleCondensation.condensation_two_wall_necessity_cone", "GenerativeViability.boundary_sweet_spot_sandwich"),

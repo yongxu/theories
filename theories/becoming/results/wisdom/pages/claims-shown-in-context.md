@@ -8,9 +8,9 @@
 
 每个主张都在某个语境之内时，诸语境所显示者恰在它们相交处一致时粘合，不依语境的主张的框架恰在处处粘合时合；Specker 的盒子与两量子比特的 Mermin–Peres 方阵在任何配置都不粘合。部分失去整体有两种方式：不给回整体，或没有整体。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 9 | 3 | 2 | 3 | 0 | 6 | 3 | 0 | 1 of 9 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10 | 4 | 2 | 4 | 0 | 6 | 0 | 4 | 0 | 2 of 10 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -53,6 +53,13 @@ An independent line counts sayings that come from one another (translation, comm
 ## Where they diverge from it or read it contrary
 
 ### Sanskrit (`san`)
+
+#### buddhist/madhyamaka
+
+- <span lang="san-Latn">dve satye samupāśritya buddhānāṃ dharmadeśanā / lokasaṃvṛtisatyaṃ ca satyaṃ ca paramārthataḥ</span>  
+  Nāgārjuna, Mūlamadhyamakakārikā, 24.8, c. 2nd–3rd century CE; cited; saying `s-buddhist-two-truths`, independent line 314
+  - **divergence**: MMK 24.8 (packet text): the Buddhas' teaching of the dharma rests on two truths, the conventional truth of the world and the truth in the ultimate sense. It meets laws 1 to 3, which speak to claims whose truth is shown relative to a context and to when such readings make one context-free account. — The source asserts that the teaching rests on two truths, a ground of teaching. The account proves when readings shown in contexts glue into one context-free frame and that some systems glue nowhere; it defines neither a conventional nor an ultimate truth and does not prove that a teaching rests on two, so the claim is neither proved nor denied. Whether the two truths are two contexts in the account's sense is a reading. (read by UR-L09 (Claude Opus))
+  - **checked** by a second reader
 
 #### indian/jain
 

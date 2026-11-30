@@ -19,7 +19,9 @@ least `k` with `w < 2 ^ k`, `size_le_iff`).
   (`size_word`), so overhead `e + 1`, linear in the index. The self-delimiting
   `word' e w = (w * 2 ^ size e + e) * 2 ^ (size e + 1) + (2 ^ size e - 1)` (written without
   subtraction through `ones`) is `word (size e) (w * 2 ^ size e + e)` less one (`word'_succ`), and
-  has overhead `2 * size e + 1` (`word'_overhead`), linear in the bit length of the index.
+  has overhead `2 * size e + 1` (`word'_overhead`), linear in the bit length of the index. The
+  proofs of `word'_overhead` and of `DescriptionPairing.word''_overhead` call one lemma for the
+  index packed under the input (`size_pack_le`).
 * **Few short descriptions** (`few_described`, `not_all_described`): under any member whose
   answers more fuel never changes, at most `2 ^ k` distinct values are described within `k`
   bits; so of the values below `2 ^ k + 1`, not all are. The proof is `length_le_of_matched`
@@ -53,10 +55,14 @@ because its content lies in a universality premise with logarithmic overhead. He
 (the module `KolmogorovCodes`, outside the core) discharges it for Mathlib's partial recursive codes,
 the overhead counted in the bit length of a code's `Denumerable` number.
 
-**What is not here.** The function "least description length" is not computable and is not
-defined here: the core states the relation `Described`. That the family runs every computable
-function is not claimed in the core: the toy family is small, and the instance by Mathlib's codes
-is the Mathlib side's. A fuelled decoder for `word'` is not built in this module;
+**Scope.** This module uses the relation `Described` and leaves least description length
+undefined. Its toy family has member 0 universal under `word`. In
+`Becoming.SchemeUniversal`, a member built from the indices of `SchemeFamily.scheme`
+is universal under `word''` (`scheme_universal`), so a certifier `s` sound under that
+member gives no output on any input `n ≥ h + size h + 1`, where
+`h = size s + 2 * size (size s) + 1` (`SchemeUniversal.scheme_chaitin_limit`). Neither direction of equality between
+the functions of that core family and Mathlib's partial recursive functions is proved.
+The instance for the partial recursive functions themselves is on the Mathlib side. A fuelled decoder for `word'` is not built in this module;
 `Becoming.DescriptionPairing` has total decoders for `word'` and for its own pairing
 (`readWord'_word'`, `readWord''_word''`), brings the overhead to `size e + 2 * size (size e) + 1`
 (`word''_overhead`), and shows that no pairing that is one to one on pairs (equal words only
@@ -210,18 +216,22 @@ theorem word'_succ (e w : Nat) : word' e w + 1 = word (size e) (w * 2 ^ size e +
         ((congrArg (2 * (w * 2 ^ size e + e) * 2 ^ size e + ·) (Nat.one_mul _).symm).trans
           (add_mul_split (2 * (w * 2 ^ size e + e)) 1 (2 ^ size e)).symm)))
 
+/-- **An index packed under an input costs at most both sizes**: with `e` in the low `size e`
+bits and `w` above them, the size is at most `size w + size e`. Both self-delimiting pairings pack
+their index so (`word'_overhead` here, `DescriptionPairing.word''_overhead`). -/
+theorem size_pack_le (e w : Nat) : size (w * 2 ^ size e + e) ≤ size w + size e :=
+  size_le_iff.mpr (Nat.lt_of_lt_of_le (Nat.add_lt_add_left (size_bounds e).1 (w * 2 ^ size e))
+    (Nat.le_trans (Nat.le_of_eq (Nat.succ_mul w (2 ^ size e)).symm)
+      (Nat.le_trans (Nat.mul_le_mul_right _ (size_bounds w).1)
+        (Nat.le_of_eq (Naturals.pow_add 2 (size w) (size e)).symm))))
+
 /-- **`word'` has overhead `2 * size e + 1`**, linear in the bit length of the index. Through
-`word'_succ`, `size_word` and `size_mono`. -/
+`size_pack_le`, `word'_succ`, `size_word` and `size_mono`. -/
 theorem word'_overhead : Overhead word' (fun e => 2 * size e + 1) := fun e w =>
-  have inner : size (w * 2 ^ size e + e) ≤ size w + size e :=
-    size_le_iff.mpr (Nat.lt_of_lt_of_le (Nat.add_lt_add_left (size_bounds e).1 (w * 2 ^ size e))
-      (Nat.le_trans (Nat.le_of_eq (Nat.succ_mul w (2 ^ size e)).symm)
-        (Nat.le_trans (Nat.mul_le_mul_right _ (size_bounds w).1)
-          (Nat.le_of_eq (Naturals.pow_add 2 (size w) (size e)).symm))))
   Nat.le_trans (size_mono (Nat.le_succ (word' e w)))
     (Nat.le_trans (Nat.le_of_eq ((congrArg size (word'_succ e w)).trans
         (size_word (size e) (w * 2 ^ size e + e))))
-      (Nat.le_trans (Nat.add_le_add_right (Nat.add_le_add_right inner 1) (size e))
+      (Nat.le_trans (Nat.add_le_add_right (Nat.add_le_add_right (size_pack_le e w) 1) (size e))
         (Nat.le_of_eq ((Nat.add_assoc (size w + size e) 1 (size e)).trans
           ((Nat.add_assoc (size w) (size e) (1 + size e)).trans
             (congrArg (size w + ·) ((Nat.add_assoc (size e) 1 (size e)).symm.trans

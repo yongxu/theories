@@ -1,0 +1,34 @@
+{
+ "record": "recurrence-without-premise",
+ "owner": "WD",
+ "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md)",
+ "checked_by": "a second Opus session for row WD, 1 December 2026, entry by entry against the Lean (SECOND-READ-1.md, SECOND-READ-2.md); its fixes applied by row WD's session",
+ "partial": {
+  "en": "Only the region that row WD's maps of other records cite. The rest of this record's laws are not yet mapped.",
+  "zh": "仅含 WD 行其他记录之图所引用的区域。本记录其余定律尚未成图。"
+ },
+ "entries": [
+  {
+   "id": "counting-on-never-returns",
+   "kind": "region",
+   "where": {
+    "en": "One law with no list of every configuration: counting on, n ↦ n + 1, on the whole numbers.",
+    "zh": "一个没有包含每个构型之列表的律：在自然数上向上计数，n ↦ n + 1。"
+   },
+   "proves": {
+    "en": "No configuration returns, so no course ever is at a returning configuration. The law merges no two configurations, zero cannot be had one step on, and every course rises at every step.",
+    "zh": "没有构型复归，故没有进程曾处于复归构型。此律不合并任何两个构型，零不能在一步之后得到，每个进程每一步都上升。"
+   },
+   "extent": "every",
+   "basis": "example",
+   "declarations": [
+    "Becoming.Law.succ_open",
+    "Becoming.Law.Returns"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.Law.succ_open"
+   }
+  }
+ ]
+}

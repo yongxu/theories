@@ -16,18 +16,34 @@ This module supplies:
   inter-sample excursion slack `(β, η)`, tracked against epochs `Epoch` and `EpochQ`.
 * `lax_kernel_of_certificate`, `lax_kernel_of_kernel`, and `lax_keptFor_linear`: infinite-horizon
   and finite-horizon viability transfer for arbitrary `Becoming.Strict σ` (including `σ 0 > 0`),
-  specialized directly from `Becoming.Viability.{epochTrace, blockAdvance, blockTraceBound}`.
+  the infinite-horizon ones through the block set below (`Becoming.Viability.epochTrace`), the
+  finite-horizon one from `Becoming.Viability.blockTraceBound`.
 * `PathLaxSim`, `LaxSim.toPath` and `path_lax_kernel_of_certificate`: the excursion inside a
   block measured against a macro path `mid q i` instead of the block-start macro state `q`,
   with the start's macro epoch a premise in place of `epoch_proj`, and a margin asked only at
   offsets inside a block. `lax_kernel_of_certificate` is the case of the constant path
   (`LaxSim.toPath`).
+* `PathLaxSim.certifiedSet` and `PathLaxSim.blockSet`: the fine states within `Δ` of a macro state
+  in `K` at a block start, and what is reached inside a block from them. At every stride the block
+  set lies inside every fine invariant containing the certified set (`blockSet_least`); when `K` is
+  closed under the macro steps and `α Δ + ε ≤ Δ` it is itself a fine invariant
+  (`blockSet_invariant`), and from a macro certificate and a margin a fine
+  `Viability.Certificate` (`blockSet_certificate`), whose kernel at a start meeting
+  `certifiedSet_start`'s premises is `path_lax_kernel_of_certificate` (`Viability.Certificate.kernel`
+  gives a kernel at every state of the block set). At block stride one (`σ (k + 1) = σ k + 1`) the two sets
+  coincide, so the certified set is a fine certificate (`PathLaxSim.unit_stride_certificate`).
 * `LaxSim.certifiedSet`, `LaxSim.certifiedSet_start`, `LaxSim.certifiedSet_invariant` and
-  `LaxSim.unit_stride_certificate`: at block stride one (`σ (k + 1) = σ k + 1`), the fine states
-  within `Δ` of a macro certificate form a fine `Viability.Certificate`.
+  `LaxSim.unit_stride_certificate`: the same at the constant path `LaxSim.toPath`.
 * `LaxSim.comp` and `LaxSim.compAdditive`: vertical composition along multi-scale towers in both
   contractive and bounded-stride additive scale-1 modes, preserving `epoch_compat`, `μ₂`, and `β`
   (concrete `Becoming.Tower` adapters live in `Becoming.MultiScaleTowerBridge`).
+* `PathLaxSim.compOf` and `LaxSim.compPath`: the triangle core of vertical composition for path
+  lax simulations (an upper `PathLaxSim` with fine block and excursion bounds, the excursion bound
+  carrying a placement of the upper macro path within `ρ` of a given path) and its case of a
+  block-start lower `LaxSim` under a path upper level, with that placement as a premise.
+  `LaxSim.comp` and `LaxSim.compAdditive` build their proof fields through the core, and
+  `LaxSim.comp_toPath` proves by `rfl` that `LaxSim.comp` read as a path lax simulation is
+  `LaxSim.compPath` at the constant path with `ρ = 0`.
 * `WitnessTwoScale`: a concrete two-scale countermodel (`S = Nat × Nat`, `Q₁ = Nat × Bool`,
   `Q₂ = Nat`) proving non-exact-lumping at both projections via `ProjectedLaws.reduced_law_exists_iff`,
   constructing `sim₁` and `sim₂`, composing them, and certifying `Viability.Kernel`.
@@ -315,6 +331,162 @@ def LaxSim.toPath {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
   sim_block := sim.sim_block
   excursion := sim.excursion
 
+/-! ## The certified set and the block set of a path lax simulation
+
+`PathLaxSim.certifiedSet K Δ` holds the fine states at a block start (in the fine epoch at some
+`σ k`) within `Δ` of a macro state `q` in the macro epoch at `k` with `K q`. `PathLaxSim.blockSet
+K Δ` holds what is reached inside a block from a certified block start: a fine trace from such a
+start, shorter than the block. At every stride the block set contains the certified set
+(`certifiedSet_sub_blockSet`) and lies inside every fine invariant that contains it
+(`blockSet_least`); when `K` is closed under the macro steps and `α Δ + ε ≤ Δ` it is itself a
+fine invariant (`blockSet_invariant`), so it is then the least fine invariant containing the
+certified set. A macro certificate and a margin at offsets inside a block make it a fine
+`Viability.Certificate` (`blockSet_certificate`); `path_lax_kernel_of_certificate` is its
+kernel at a start meeting `certifiedSet_start`'s premises (`Viability.Certificate.kernel` gives a
+kernel at every state of the block set). At unit stride (`σ (k + 1) = σ k + 1`) the two sets coincide
+(`blockSet_unit`), so the certified set is then a fine invariant and a fine certificate
+(`certifiedSet_invariant`, `unit_stride_certificate`). -/
+
+namespace PathLaxSim
+
+section BlockSets
+
+variable {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
+  {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
+
+/-- The fine states a path lax simulation places within `Δ` of a macro state in `K` at a block
+start: in their epoch at some sampled time `σ k`, with a macro state `q` in its epoch at `k`,
+`K q` and `M.d (π s) q ≤ Δ`. -/
+def certifiedSet (sim : PathLaxSim P R π σ M) (K : Q → Prop) (Δ : Nat) : S → Prop :=
+  fun s => ∃ k q, sim.Epoch (σ k) s ∧ sim.EpochQ k q ∧ K q ∧ M.d (π s) q ≤ Δ
+
+/-- The fine states reached inside a block from a certified block start: a start `s₀` in
+`certifiedSet K Δ` with its witnesses `k` and `q`, and a fine trace from `s₀` of length less
+than the block length `σ (k + 1) - σ k`. -/
+def blockSet (sim : PathLaxSim P R π σ M) (K : Q → Prop) (Δ : Nat) : S → Prop :=
+  fun s => ∃ (k : Nat) (q : Q) (s₀ : S) (w : List A), sim.Epoch (σ k) s₀ ∧ sim.EpochQ k q ∧ K q ∧ M.d (π s₀) q ≤ Δ ∧
+    w.length < σ (k + 1) - σ k ∧ Trace P s₀ w s
+
+/-- A trace shorter than one step stays where it starts. -/
+private theorem eq_of_trace_lt_one :
+    ∀ {s t : S} {w : List A}, w.length < 1 → Trace P s w t → s = t
+  | _, _, [], _, .nil _ => rfl
+  | _, _, _ :: _, lt, _ => absurd (Nat.le_of_succ_le_succ lt) (Nat.not_succ_le_zero _)
+
+/-- A bound is reached or is not yet reached. -/
+private theorem lt_or_eq_of_le_nat : ∀ {a b : Nat}, a ≤ b → a < b ∨ a = b
+  | _, _, .refl => .inr rfl
+  | _, _, .step le => .inl (Nat.lt_succ_of_le le)
+
+/-- At every stride the certified set lies in the block set: a block start is reached from
+itself by the empty trace, and the empty trace is shorter than every block. -/
+theorem certifiedSet_sub_blockSet (sim : PathLaxSim P R π σ M) {K : Q → Prop} {Δ : Nat} :
+    ∀ s, sim.certifiedSet K Δ s → sim.blockSet K Δ s :=
+  fun s ⟨k, q, ep, epQ, hK, hd⟩ =>
+    ⟨k, q, s, [], ep, epQ, hK, hd, Naturals.le_sub_of_add_le (sim.strict k), .nil s⟩
+
+/-- At unit stride (`σ (k + 1) = σ k + 1` for every `k`) the block set lies in the certified set:
+a trace shorter than a block of length one is empty. -/
+theorem blockSet_unit (sim : PathLaxSim P R π σ M) (unit : ∀ k, σ (k + 1) = σ k + 1)
+    {K : Q → Prop} {Δ : Nat} :
+    ∀ s, sim.blockSet K Δ s → sim.certifiedSet K Δ s :=
+  fun s ⟨k, q, s₀, w, ep, epQ, hK, hd, lt, tr⟩ =>
+    have one : σ (k + 1) - σ k = 1 :=
+      (congrArg (· - σ k) (unit k)).trans (succ_sub_self (σ k))
+    have same : s₀ = s :=
+      eq_of_trace_lt_one (Eq.subst (motive := fun n => w.length < n) one lt) tr
+    ⟨k, q, Eq.subst (motive := fun x => sim.Epoch (σ k) x) same ep, epQ, hK,
+      Eq.subst (motive := fun x => M.d (π x) q ≤ Δ) same hd⟩
+
+/-- A start in the fine epoch at `σ 0` and the macro epoch at `0`, whose reading lies in `K`, is in
+`certifiedSet K Δ`, at every stride and every radius. -/
+theorem certifiedSet_start (sim : PathLaxSim P R π σ M) {K : Q → Prop} (Δ : Nat) {s₀ : S}
+    (epoch₀ : sim.Epoch (σ 0) s₀) (epochQ₀ : sim.EpochQ 0 (π s₀)) (init : K (π s₀)) :
+    sim.certifiedSet K Δ s₀ :=
+  ⟨0, π s₀, epoch₀, epochQ₀, init, Nat.le_trans (Nat.le_of_eq (M.refl (π s₀))) (Nat.zero_le Δ)⟩
+
+/-- **The block set lies inside every fine invariant containing the certified set**, at every
+stride: what is reached from a certified block start stays in any set the fine steps keep and
+that holds at the start. -/
+theorem blockSet_least (sim : PathLaxSim P R π σ M) {K : Q → Prop} {Δ : Nat} {C : S → Prop}
+    (closed : Invariant P C) (contains : ∀ s, sim.certifiedSet K Δ s → C s) :
+    ∀ s, sim.blockSet K Δ s → C s :=
+  fun _ ⟨k, q, s₀, _, ep, epQ, hK, hd, _, tr⟩ =>
+    closed.trace tr (contains s₀ ⟨k, q, ep, epQ, hK, hd⟩)
+
+/-- **The block set is a fine invariant** at every stride, when `K` is closed under the macro
+steps and `α Δ + ε ≤ Δ`: a fine step from inside a block either stays inside it, or ends the
+block, where `sim_block` gives a macro step to some `q'` in the macro epoch at `k + 1`, in `K`,
+within `α Δ + ε ≤ Δ` of the fine state, which is in its epoch at `σ (k + 1)`: a new certified
+block start. -/
+theorem blockSet_invariant (sim : PathLaxSim P R π σ M) {K : Q → Prop} (closedK : Invariant R K)
+    (Δ : Nat) (absorb : sim.α Δ + sim.ε ≤ Δ) : Invariant P (sim.blockSet K Δ) :=
+  fun s a t step ⟨k, q, s₀, w, ep, epQ, hK, hd, lt, tr⟩ =>
+    have tr' : Trace P s₀ (w ++ [a]) t := trace_append_iff.mpr ⟨s, tr, .cons step (.nil t)⟩
+    have len : (w ++ [a]).length = w.length + 1 := ListTests.length_append w [a]
+    match lt_or_eq_of_le_nat (lt : w.length + 1 ≤ σ (k + 1) - σ k) with
+    | .inl inside =>
+      ⟨k, q, s₀, w ++ [a], ep, epQ, hK, hd, Nat.lt_of_le_of_lt (Nat.le_of_eq len) inside, tr'⟩
+    | .inr ends =>
+      have full : (w ++ [a]).length = σ (k + 1) - σ k := len.trans ends
+      have ep' : sim.Epoch (σ (k + 1)) t :=
+        Eq.subst (motive := fun n => sim.Epoch n t)
+          ((congrArg (σ k + ·) full).trans (add_sub_of_le (Nat.le_of_lt (sim.strict k))))
+          (Viability.epochTrace (fun ep step => sim.epoch_step _ _ _ _ ep step) ep tr')
+      match sim.sim_block k s₀ q Δ (w ++ [a]) t ep epQ hd full tr' with
+      | ⟨b, q', stepR, epQ', hd'⟩ =>
+        ⟨k + 1, q', t, [], ep', epQ', closedK q b q' stepR hK, Nat.le_trans hd' absorb,
+          Naturals.le_sub_of_add_le (sim.strict (k + 1)), .nil t⟩
+
+/-- **The block set is a fine certificate** at every stride: from a macro
+`Viability.Certificate R guardQ K`, absorption `α Δ + ε ≤ Δ`, and a margin giving `guardS u`
+whenever `π u` is within `β Δ + η` of `sim.mid q i` for a guarded `q` and an offset `i` inside some
+block, `blockSet K Δ` lies inside `guardS` (by the excursion field at the trace's length) and is
+closed under the fine step (`blockSet_invariant`). -/
+theorem blockSet_certificate (sim : PathLaxSim P R π σ M) {guardQ K : Q → Prop} {guardS : S → Prop}
+    (cert : Viability.Certificate R guardQ K) (Δ : Nat) (absorb : sim.α Δ + sim.ε ≤ Δ)
+    (margin : ∀ q i u, guardQ q → (∃ k, i < σ (k + 1) - σ k) → M.d (π u) (sim.mid q i) ≤ sim.β Δ + sim.η → guardS u) :
+    Viability.Certificate P guardS (sim.blockSet K Δ) :=
+  ⟨fun s ⟨k, q, s₀, w, ep, epQ, hK, hd, lt, tr⟩ =>
+      margin q w.length s (cert.within q hK) ⟨k, lt⟩ (sim.excursion k s₀ q Δ w s ep epQ hd lt tr),
+    blockSet_invariant sim cert.closed Δ absorb⟩
+
+/-- The certified set lies inside `guardS`, at every stride, when `K` lies inside `guardQ` and a
+margin gives `guardS u` whenever `π u` is within `β Δ + η` of `sim.mid q 0` for a guarded `q`: the
+excursion field at the empty trace bounds the distance to `sim.mid q 0`. -/
+theorem certifiedSet_within (sim : PathLaxSim P R π σ M) {guardQ K : Q → Prop} {guardS : S → Prop}
+    (within : ∀ q, K q → guardQ q) (Δ : Nat)
+    (margin : ∀ q u, guardQ q → M.d (π u) (sim.mid q 0) ≤ sim.β Δ + sim.η → guardS u) :
+    ∀ s, sim.certifiedSet K Δ s → guardS s :=
+  fun s ⟨k, q, ep, epQ, hK, hd⟩ =>
+    margin q s (within q hK)
+      (sim.excursion k s q Δ [] s ep epQ hd (Naturals.le_sub_of_add_le (sim.strict k)) (.nil s))
+
+/-- **At unit stride the certified set is a fine invariant** (`σ (k + 1) = σ k + 1` for every `k`,
+`K` closed under the macro steps, `α Δ + ε ≤ Δ`): the block set's invariance read through the two
+inclusions `certifiedSet_sub_blockSet` and `blockSet_unit`. -/
+theorem certifiedSet_invariant (sim : PathLaxSim P R π σ M) (unit : ∀ k, σ (k + 1) = σ k + 1)
+    {K : Q → Prop} (closedK : Invariant R K) (Δ : Nat) (absorb : sim.α Δ + sim.ε ≤ Δ) :
+    Invariant P (sim.certifiedSet K Δ) :=
+  fun s a t step held =>
+    blockSet_unit sim unit t
+      (blockSet_invariant sim closedK Δ absorb s a t step (certifiedSet_sub_blockSet sim s held))
+
+/-- **At unit stride the certified set is a fine certificate**: with `σ (k + 1) = σ k + 1`, a macro
+`Viability.Certificate R guardQ K`, absorption `α Δ + ε ≤ Δ` and a margin at `sim.mid q 0`, the set
+`certifiedSet K Δ` lies inside `guardS` (`certifiedSet_within`) and is closed under the fine step
+(`certifiedSet_invariant`). -/
+theorem unit_stride_certificate (sim : PathLaxSim P R π σ M) (unit : ∀ k, σ (k + 1) = σ k + 1)
+    {guardQ K : Q → Prop} {guardS : S → Prop} (cert : Viability.Certificate R guardQ K) (Δ : Nat)
+    (absorb : sim.α Δ + sim.ε ≤ Δ)
+    (margin : ∀ q u, guardQ q → M.d (π u) (sim.mid q 0) ≤ sim.β Δ + sim.η → guardS u) :
+    Viability.Certificate P guardS (sim.certifiedSet K Δ) :=
+  ⟨certifiedSet_within sim cert.within Δ margin, certifiedSet_invariant sim unit cert.closed Δ absorb⟩
+
+end BlockSets
+
+end PathLaxSim
+
 /-! ## Viability kernel transfer theorems -/
 
 /-- **Certificate transfer with the excursion measured against a macro path**: a macro
@@ -323,7 +495,10 @@ def LaxSim.toPath {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
 margin giving `guardS u` whenever `π u` is within `sim.β Δ + sim.η` of `sim.mid q i` for a
 guarded `q` and an offset `i` inside some block, give a fine `Viability.Kernel` of `guardS`. The
 margin is asked only at offsets `i < σ (k + 1) - σ k`, the offsets the excursion field produces.
-Proved by `Viability.blockTraceBound`. -/
+Proved as the kernel of the fine certificate `PathLaxSim.blockSet_certificate` at the start, which
+lies in `PathLaxSim.certifiedSet` (`PathLaxSim.certifiedSet_start`) and hence in the block set.
+Each block start is certified again at radius `Δ` (`sim_block` at `Δ` and `absorb`), so this
+route uses neither `α_mono` nor `β_mono`; `strict` only makes each block non-empty. -/
 theorem path_lax_kernel_of_certificate {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
     {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
     (sim : PathLaxSim P R π σ M)
@@ -334,25 +509,9 @@ theorem path_lax_kernel_of_certificate {S : Type u} {A : Type v} {Q : Type w} {B
       M.d (π u) (sim.mid q i) ≤ sim.β Δ + sim.η → guardS u)
     {s₀ : S} (epoch₀ : sim.Epoch (σ 0) s₀) (epochQ₀ : sim.EpochQ 0 (π s₀))
     (init : K (π s₀)) :
-    Viability.Kernel P guardS s₀ := by
-  intro t ⟨w, tr⟩
-  obtain ⟨k, q_k, bs, _, _, _, _, trR, j, i, hi, d_ex⟩ :=
-    Viability.blockTraceBound
-      (near := fun s q r => M.d (π s) q ≤ r) (gain := fun x => sim.α x + sim.ε)
-      (after := fun u q r =>
-        ∃ k i, i < σ (k + 1) - σ k ∧ M.d (π u) (sim.mid q i) ≤ sim.β r + sim.η)
-      (strict_mono_le sim.strict)
-      (fun n => block_of_strict sim.strict (Nat.le_add_right (σ 0) n))
-      (fun ep step => sim.epoch_step _ _ _ _ ep step)
-      sim.sim_block
-      (fun k s q r w₁ u ep epQ d_le lt tr₁ =>
-        ⟨k, w₁.length, lt, sim.excursion k s q r w₁ u ep epQ d_le lt tr₁⟩)
-      epoch₀ epochQ₀ (Nat.le_of_eq (M.refl (π s₀))) tr
-  have hbound : Viability.iterMap (fun x => sim.α x + sim.ε) k 0 ≤ Δ :=
-    Viability.natOrderedScale.iterMap_le_of_absorb
-      (fun h => Nat.le_trans (Nat.add_le_add_right (sim.α_mono h) sim.ε) absorb) k (Nat.zero_le Δ)
-  exact margin q_k i t (cert.within q_k (cert.closed.reach ⟨bs, trR⟩ init)) ⟨j, hi⟩
-    (Nat.le_trans d_ex (Nat.add_le_add_right (sim.β_mono hbound) sim.η))
+    Viability.Kernel P guardS s₀ :=
+  (PathLaxSim.blockSet_certificate sim cert Δ absorb margin).kernel
+    (PathLaxSim.certifiedSet_sub_blockSet sim s₀ (PathLaxSim.certifiedSet_start sim Δ epoch₀ epochQ₀ init))
 
 /-- **Infinite-horizon certificate transfer**: a macro `Viability.Certificate` plus slack
     absorption `sim.α Δ + sim.ε ≤ Δ` and guard margin certifies a fine `Viability.Kernel`,
@@ -435,7 +594,9 @@ At block stride one (`σ (k + 1) = σ k + 1`) the fine states that a lax simulat
 `Δ` of a macro certificate are themselves closed under the fine step. A macro certificate, the
 absorption `α Δ + ε ≤ Δ` and the margin of `lax_kernel_of_certificate` then give an explicit fine
 `Viability.Certificate`; with `certifiedSet_start` and `Viability.Certificate.kernel` (or
-`Viability.kernel_iff_certificate`) it yields a fine kernel at every start it contains. -/
+`Viability.kernel_iff_certificate`) it yields a fine kernel at every start it contains. Each is
+proved as the `PathLaxSim` theorem of the same name at the constant path `sim.toPath`, whose
+certified set is this one (`certifiedSet_toPath`, by `rfl`). -/
 
 namespace LaxSim
 
@@ -446,38 +607,42 @@ def certifiedSet {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
     (sim : LaxSim P R π σ M) (K : Q → Prop) (Δ : Nat) : S → Prop :=
   fun s => ∃ k q, sim.Epoch (σ k) s ∧ sim.EpochQ k q ∧ K q ∧ M.d (π s) q ≤ Δ
 
+/-- The certified set of a `LaxSim` is that of its constant-path reading `sim.toPath`, by
+definition. -/
+theorem certifiedSet_toPath {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
+    {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
+    (sim : LaxSim P R π σ M) (K : Q → Prop) (Δ : Nat) :
+    sim.toPath.certifiedSet K Δ = sim.certifiedSet K Δ := rfl
+
 /-- A start in its epoch at `σ 0` whose reading lies in `K` is in `certifiedSet K Δ`, at every
-stride and every radius. -/
+stride and every radius: `PathLaxSim.certifiedSet_start` at `sim.toPath`, with the start's macro
+epoch from `epoch_proj`. -/
 theorem certifiedSet_start {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
     {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
     (sim : LaxSim P R π σ M) {K : Q → Prop} (Δ : Nat)
     {s₀ : S} (epoch₀ : sim.Epoch (σ 0) s₀) (init : K (π s₀)) :
     sim.certifiedSet K Δ s₀ :=
-  ⟨0, π s₀, epoch₀, sim.epoch_proj 0 s₀ epoch₀, init,
-    Nat.le_trans (Nat.le_of_eq (M.refl (π s₀))) (Nat.zero_le Δ)⟩
+  PathLaxSim.certifiedSet_start sim.toPath Δ epoch₀ (sim.epoch_proj 0 s₀ epoch₀) init
 
 /-- **At block stride one the certified set is closed under the fine step**
 (`certifiedSet_invariant`): if `σ (k + 1) = σ k + 1` for every `k`, `K` is closed under the macro
-steps and `α Δ + ε ≤ Δ`, then `certifiedSet K Δ` is an `Invariant` of the fine process. -/
+steps and `α Δ + ε ≤ Δ`, then `certifiedSet K Δ` is an `Invariant` of the fine process. Proved as
+`PathLaxSim.certifiedSet_invariant` at `sim.toPath`. -/
 theorem certifiedSet_invariant {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
     {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
     (sim : LaxSim P R π σ M) (unit : ∀ k, σ (k + 1) = σ k + 1)
     {K : Q → Prop} (closedK : Invariant R K) (Δ : Nat) (absorb : sim.α Δ + sim.ε ≤ Δ) :
     Invariant P (sim.certifiedSet K Δ) :=
-  fun s a t step ⟨k, q, ep, epQ, hK, hd⟩ =>
-    have len : [a].length = σ (k + 1) - σ k := by
-      rw [unit k]; exact (succ_sub_self (σ k)).symm
-    have ep' : sim.Epoch (σ (k + 1)) t := (unit k).symm ▸ sim.epoch_step (σ k) s a t ep step
-    match sim.sim_block k s q Δ [a] t ep epQ hd len (.cons step (.nil _)) with
-    | ⟨b, q', stepR, epQ', hd'⟩ =>
-      ⟨k + 1, q', ep', epQ', closedK q b q' stepR hK, Nat.le_trans hd' absorb⟩
+  PathLaxSim.certifiedSet_invariant sim.toPath unit closedK Δ absorb
 
 /-- **At block stride one a lax simulation turns a macro certificate into a fine certificate**
 (`unit_stride_certificate`): with `σ (k + 1) = σ k + 1`, a `Viability.Certificate R guardQ K`,
 absorption `α Δ + ε ≤ Δ` and the margin of `lax_kernel_of_certificate`, the set
 `certifiedSet K Δ` is a `Viability.Certificate P guardS`: inside `guardS` and closed under the
 fine step. With `certifiedSet_start` it contains every start whose epoch and initial premises
-(`epoch₀`, `init`) are those of `lax_kernel_of_certificate`. -/
+(`epoch₀`, `init`) are those of `lax_kernel_of_certificate`. Proved as
+`PathLaxSim.unit_stride_certificate` at `sim.toPath`: the margin is met at `sim.toPath.mid q 0 = q`,
+by the excursion field at the empty trace, so `β_ge_id` is not used. -/
 theorem unit_stride_certificate {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
     {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
     (sim : LaxSim P R π σ M) (unit : ∀ k, σ (k + 1) = σ k + 1)
@@ -486,12 +651,78 @@ theorem unit_stride_certificate {S : Type u} {A : Type v} {Q : Type w} {B : Type
     (Δ : Nat) (absorb : sim.α Δ + sim.ε ≤ Δ)
     (margin : ∀ q u, guardQ q → M.d (π u) q ≤ sim.β Δ + sim.η → guardS u) :
     Viability.Certificate P guardS (sim.certifiedSet K Δ) :=
-  ⟨fun s ⟨_, q, _, _, hK, hd⟩ =>
-      margin q s (cert.within q hK)
-        (Nat.le_trans hd (Nat.le_trans (sim.β_ge_id Δ) (Nat.le_add_right _ sim.η))),
-    certifiedSet_invariant sim unit cert.closed Δ absorb⟩
+  PathLaxSim.unit_stride_certificate sim.toPath unit cert Δ absorb margin
 
 end LaxSim
+
+/-! ## The triangle core of vertical composition for path lax simulations -/
+
+private theorem path_comp_excursion_sum (e b n p : Nat) : e + (b + n + p) = b + (n + (e + p)) :=
+  (congrArg (e + ·) (Nat.add_assoc b n p)).trans
+    ((Nat.add_left_comm e b (n + p)).trans (congrArg (b + ·) (Nat.add_left_comm e n p)))
+
+/-- **The triangle core of vertical composition.** An upper path lax simulation
+`sim₂ : PathLaxSim R₁ R₂ π₂ σ₂ M₂` and a fine process `P` with projection `π₁ : S → Q₁` give
+a path lax simulation `PathLaxSim P R₂ (π₂ ∘ π₁) σ M₂` at a strict fine stride `σ` (`strict`), from four
+premises on the fine side: a fine epoch `Epoch` kept by the fine steps; at a fine block start
+(`Epoch (σ k) s`) the projected state is in `sim₂`'s epoch at `σ₂ k` (`start`); a fine block
+(`σ (k + 1) - σ k` steps) is followed by a path of `σ₂ (k + 1) - σ₂ k` steps of `R₁` from
+`π₁ s` whose end, under `π₂`, is within `Bl` of the block's end (`bound_block`); and a fine
+excursion (fewer than `σ (k + 1) - σ k` steps) is followed by a path of `R₁` of fewer than
+`σ₂ (k + 1) - σ₂ k` steps whose end, under `π₂`, is within `Ex` of the excursion's end, and
+along which `sim₂`'s macro path at that path's length lies within `ρ` of the given path `mid`
+at the excursion's length, for every macro state (`bound_ex`). The composite keeps `sim₂`'s
+gains and macro epochs, takes boundary slack `sim₂.ε + Bl` and excursion slack
+`sim₂.η + (Ex + ρ)`, and is measured against `mid`. The proof uses only `M₂.tri` and `sim₂`'s
+`sim_block` and `excursion`; the placement premise within `ρ` belongs to this formulation. -/
+def PathLaxSim.compOf {S : Type u} {A : Type v} {Q₁ : Type w} {B₁ : Type z}
+    {Q₂ : Type u₂} {B₂ : Type v₂}
+    {P : Process S A} {R₁ : Process Q₁ B₁} {R₂ : Process Q₂ B₂}
+    {π₁ : S → Q₁} {π₂ : Q₁ → Q₂} {σ₂ : Nat → Nat} {M₂ : SlackDist Q₂}
+    (sim₂ : PathLaxSim R₁ R₂ π₂ σ₂ M₂)
+    (σ : Nat → Nat) (strict : Strict σ) (Epoch : Nat → S → Prop)
+    (epoch_step : ∀ t s a s', Epoch t s → P.step s a s' → Epoch (t + 1) s')
+    (start : ∀ k s, Epoch (σ k) s → sim₂.Epoch (σ₂ k) (π₁ s))
+    (mid : Q₂ → Nat → Q₂) (Bl Ex ρ : Nat)
+    (bound_block : ∀ k s s' w, Epoch (σ k) s → w.length = σ (k + 1) - σ k → Trace P s w s' →
+      ∃ w₁ q₁', w₁.length = σ₂ (k + 1) - σ₂ k ∧ Trace R₁ (π₁ s) w₁ q₁' ∧
+        M₂.d (π₂ (π₁ s')) (π₂ q₁') ≤ Bl)
+    (bound_ex : ∀ k s u w, Epoch (σ k) s → w.length < σ (k + 1) - σ k → Trace P s w u →
+      ∃ w₁ q₁', w₁.length < σ₂ (k + 1) - σ₂ k ∧ Trace R₁ (π₁ s) w₁ q₁' ∧
+        (∀ q, M₂.d (sim₂.mid q w₁.length) (mid q w.length) ≤ ρ) ∧ M₂.d (π₂ (π₁ u)) (π₂ q₁') ≤ Ex) :
+    PathLaxSim P R₂ (fun s => π₂ (π₁ s)) σ M₂ where
+  strict := strict
+  Epoch := Epoch
+  EpochQ := sim₂.EpochQ
+  epoch_step := epoch_step
+  α := sim₂.α
+  β := sim₂.β
+  α_mono := sim₂.α_mono
+  β_mono := sim₂.β_mono
+  ε := sim₂.ε + Bl
+  η := sim₂.η + (Ex + ρ)
+  mid := mid
+  sim_block k s q r w s' epS epQ d_le w_len tr :=
+    match bound_block k s s' w epS w_len tr with
+    | ⟨w₁, q₁', w₁_len, tr₁, d₁_le⟩ =>
+      match sim₂.sim_block k (π₁ s) q r w₁ q₁' (start k s epS) epQ d_le w₁_len tr₁ with
+      | ⟨b, q', step, epQ', d₂_le⟩ =>
+        ⟨b, q', step, epQ',
+          Nat.le_trans (M₂.tri (π₂ (π₁ s')) (π₂ q₁') q')
+            (Nat.le_trans (Nat.add_le_add d₁_le d₂_le)
+              (Nat.le_of_eq ((Nat.add_comm Bl (sim₂.α r + sim₂.ε)).trans
+                (Nat.add_assoc (sim₂.α r) sim₂.ε Bl))))⟩
+  excursion k s q r w u epS epQ d_le w_lt tr :=
+    match bound_ex k s u w epS w_lt tr with
+    | ⟨w₁, q₁', w₁_lt, tr₁, near, d₁_le⟩ =>
+      Nat.le_trans (M₂.tri (π₂ (π₁ u)) (π₂ q₁') (mid q w.length))
+        (Nat.le_trans
+          (Nat.add_le_add d₁_le
+            (Nat.le_trans (M₂.tri (π₂ q₁') (sim₂.mid q w₁.length) (mid q w.length))
+              (Nat.add_le_add
+                (sim₂.excursion k (π₁ s) q r w₁ q₁' (start k s epS) epQ d_le w₁_lt tr₁)
+                (near q))))
+          (Nat.le_of_eq (path_comp_excursion_sum Ex (sim₂.β r) sim₂.η ρ)))
 
 /-! ## Vertical composition along multi-scale towers -/
 
@@ -516,6 +747,38 @@ theorem keptFor_linear_run {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
     ((run_window_length r 0 n).symm ▸ lt)
     (Eq.subst (motive := fun k => Trace P (r.state 0) (r.window 0 n) (r.state k))
       (Nat.zero_add n) (r.window_trace n 0))
+
+/-- `compOf`'s two proof fields, from the triangle core `PathLaxSim.compOf` at `sim₂.toPath`, the
+constant path, `ρ = 0`, and the scale-1 bounds pushed through `lip₂` and `μ₂_mono`. -/
+private def compOfPath {S : Type u} {A : Type v} {Q₁ : Type w} {B₁ : Type z}
+    {Q₂ : Type u₂} {B₂ : Type v₂}
+    {P : Process S A} {R₁ : Process Q₁ B₁} {R₂ : Process Q₂ B₂}
+    {π₁ : S → Q₁} {π₂ : Q₁ → Q₂} {σ₁ σ₂ : Nat → Nat}
+    {M₁ : SlackDist Q₁} {M₂ : SlackDist Q₂}
+    (sim₁ : LaxSim P R₁ π₁ σ₁ M₁) (sim₂ : LaxSim R₁ R₂ π₂ σ₂ M₂)
+    (epoch_compat : ∀ j q₁, sim₁.EpochQ j q₁ → sim₂.Epoch j q₁)
+    (μ₂ : Nat → Nat) (μ₂_mono : ∀ {a b}, a ≤ b → μ₂ a ≤ μ₂ b)
+    (lip₂ : ∀ x y, M₂.d (π₂ x) (π₂ y) ≤ μ₂ (M₁.d x y))
+    (Δblock Δex : Nat)
+    (bound_block : ∀ k s s' w,
+      sim₁.Epoch (σ₁ (σ₂ k)) s → w.length = σ₁ (σ₂ (k + 1)) - σ₁ (σ₂ k) → Trace P s w s' →
+      ∃ w₁ q₁', w₁.length = σ₂ (k + 1) - σ₂ k ∧ Trace R₁ (π₁ s) w₁ q₁' ∧ M₁.d (π₁ s') q₁' ≤ Δblock)
+    (bound_ex : ∀ k s u w₁,
+      sim₁.Epoch (σ₁ (σ₂ k)) s → w₁.length < σ₁ (σ₂ (k + 1)) - σ₁ (σ₂ k) → Trace P s w₁ u →
+      ∃ w₁' q₁', w₁'.length < σ₂ (k + 1) - σ₂ k ∧ Trace R₁ (π₁ s) w₁' q₁' ∧ M₁.d (π₁ u) q₁' ≤ Δex) :
+    PathLaxSim P R₂ (fun s => π₂ (π₁ s)) (fun k => σ₁ (σ₂ k)) M₂ :=
+  PathLaxSim.compOf sim₂.toPath (fun k => σ₁ (σ₂ k)) (sim₁.strict.comp sim₂.strict) sim₁.Epoch
+    sim₁.epoch_step (fun k s ep => epoch_compat (σ₂ k) (π₁ s) (sim₁.epoch_proj (σ₂ k) s ep))
+    (fun q _ => q) (μ₂ Δblock) (μ₂ Δex) 0
+    (fun k s s' w epS w_len tr =>
+      match bound_block k s s' w epS w_len tr with
+      | ⟨w₁, q₁', w₁_len, tr₁, d₁_le⟩ =>
+        ⟨w₁, q₁', w₁_len, tr₁, Nat.le_trans (lip₂ (π₁ s') q₁') (μ₂_mono d₁_le)⟩)
+    (fun k s u w epS w_lt tr =>
+      match bound_ex k s u w epS w_lt tr with
+      | ⟨w₁', q₁', w₁'_lt, tr₁, d₁_le⟩ =>
+        ⟨w₁', q₁', w₁'_lt, tr₁, fun q => Nat.le_of_eq (M₂.refl q),
+          Nat.le_trans (lip₂ (π₁ u) q₁') (μ₂_mono d₁_le)⟩)
 
 /-- Shared vertical-composition constructor parameterized by scale-1 block and excursion bounds. -/
 private def compOf {S : Type u} {A : Type v} {Q₁ : Type w} {B₁ : Type z}
@@ -548,34 +811,14 @@ private def compOf {S : Type u} {A : Type v} {Q₁ : Type w} {B₁ : Type z}
   β_ge_id := sim₂.β_ge_id
   ε := sim₂.ε + μ₂ Δblock
   η := sim₂.η + μ₂ Δex
-  sim_block k s q₂ r w s' epS epQ₂ d_le w_len tr :=
-    match bound_block k s s' w epS w_len tr with
-    | ⟨w₁, q₁', w₁_len, tr₁, d₁_le⟩ =>
-      have epS₂ : sim₂.Epoch (σ₂ k) (π₁ s) :=
-        epoch_compat (σ₂ k) (π₁ s) (sim₁.epoch_proj (σ₂ k) s epS)
-      match sim₂.sim_block k (π₁ s) q₂ r w₁ q₁' epS₂ epQ₂ d_le w₁_len tr₁ with
-      | ⟨b₂, q₂', step₂, epQ₂', d₂_le⟩ =>
-        ⟨b₂, q₂', step₂, epQ₂',
-          Nat.le_trans (M₂.tri (π₂ (π₁ s')) (π₂ q₁') q₂')
-            (Nat.le_trans
-              (Nat.add_le_add (Nat.le_trans (lip₂ (π₁ s') q₁') (μ₂_mono d₁_le)) d₂_le)
-              (Nat.le_of_eq ((Nat.add_comm (μ₂ Δblock) (sim₂.α r + sim₂.ε)).trans
-                (Nat.add_assoc (sim₂.α r) sim₂.ε (μ₂ Δblock)))))⟩
-  excursion k s q₂ r w₁ u epS epQ₂ d_le w₁_lt tr :=
-    match bound_ex k s u w₁ epS w₁_lt tr with
-    | ⟨w₁', q₁', w₁'_lt, tr₁, d₁_le⟩ =>
-      have epS₂ : sim₂.Epoch (σ₂ k) (π₁ s) :=
-        epoch_compat (σ₂ k) (π₁ s) (sim₁.epoch_proj (σ₂ k) s epS)
-      have d₂_ex := sim₂.excursion k (π₁ s) q₂ r w₁' q₁' epS₂ epQ₂ d_le w₁'_lt tr₁
-      Nat.le_trans (M₂.tri (π₂ (π₁ u)) (π₂ q₁') q₂)
-        (Nat.le_trans
-          (Nat.add_le_add (Nat.le_trans (lip₂ (π₁ u) q₁') (μ₂_mono d₁_le)) d₂_ex)
-          (Nat.le_of_eq ((Nat.add_comm (μ₂ Δex) (sim₂.β r + sim₂.η)).trans
-            (Nat.add_assoc (sim₂.β r) sim₂.η (μ₂ Δex)))))
+  sim_block :=
+    (compOfPath sim₁ sim₂ epoch_compat μ₂ μ₂_mono lip₂ Δblock Δex bound_block bound_ex).sim_block
+  excursion :=
+    (compOfPath sim₁ sim₂ epoch_compat μ₂ μ₂_mono lip₂ Δblock Δex bound_block bound_ex).excursion
 
-/-- Helper: decomposing a fine trace inside one macro block `[σ₁ (σ₂ k), σ₁ (σ₂ (k + 1)))`
-    into `i < σ₂ (k + 1) - σ₂ k` scale-1 blocks plus a sub-block remainder. -/
-private theorem macro_excursion_split {S : Type u} {A : Type v} {Q₁ : Type w} {B₁ : Type z}
+/-- Helper: `macro_excursion_split` with the placement of the fine excursion's length between the
+    `i`-th and `(i + 1)`-th scale-1 block boundaries inside the macro block. -/
+private theorem macro_excursion_place {S : Type u} {A : Type v} {Q₁ : Type w} {B₁ : Type z}
     {P : Process S A} {R₁ : Process Q₁ B₁}
     {π₁ : S → Q₁} {σ₁ σ₂ : Nat → Nat} {M₁ : SlackDist Q₁}
     (sim₁ : LaxSim P R₁ π₁ σ₁ M₁) (strict₂ : Strict σ₂)
@@ -587,6 +830,8 @@ private theorem macro_excursion_split {S : Type u} {A : Type v} {Q₁ : Type w} 
       i < σ₂ (k + 1) - σ₂ k ∧
       w₁'.length = i ∧
       Trace R₁ (π₁ s) w₁' q₁' ∧
+      σ₁ (σ₂ k + i) - σ₁ (σ₂ k) ≤ w₁.length ∧
+      w₁.length < σ₁ (σ₂ k + i + 1) - σ₁ (σ₂ k) ∧
       w_rem.length < σ₁ (σ₂ k + i + 1) - σ₁ (σ₂ k + i) ∧
       Trace P s_i w_rem u ∧
       sim₁.Epoch (σ₁ (σ₂ k + i)) s_i ∧
@@ -615,6 +860,9 @@ private theorem macro_excursion_split {S : Type u} {A : Type v} {Q₁ : Type w} 
   have hd0 : M₁.d (π₁ s) (π₁ s) ≤ 0 := Nat.le_of_eq (M₁.refl (π₁ s))
   obtain ⟨s_i, w_rem, w₁', q₁', rem_eq, w₁'_len, tr₁, tr_rem, epSi, epQ₁, d_i⟩ :=
     advance_blocks sim₁ i (σ₂ k) epS (sim₁.epoch_proj (σ₂ k) s epS) hd0 h_len_ge tr
+  have hj_lt' : σ₁ (σ₂ k) + w₁.length < σ₁ (σ₂ k + i + 1) := hi_eq ▸ hj_lt
+  have h_up : w₁.length < σ₁ (σ₂ k + i + 1) - σ₁ (σ₂ k) :=
+    Naturals.le_sub_of_add_le (a := σ₁ (σ₂ k)) (b := w₁.length + 1) hj_lt'
   have h_rem_lt : w_rem.length < σ₁ (σ₂ k + i + 1) - σ₁ (σ₂ k + i) := by
     apply Naturals.lt_of_add_lt_add_left (k := σ₁ (σ₂ k + i))
     have eq1 : σ₁ (σ₂ k + i) + w_rem.length = σ₁ (σ₂ k) + w₁.length := by
@@ -626,10 +874,64 @@ private theorem macro_excursion_split {S : Type u} {A : Type v} {Q₁ : Type w} 
               congrArg (σ₁ (σ₂ k) + ·) (Nat.add_comm _ _)
         _ = σ₁ (σ₂ k) + w₁.length := congrArg (σ₁ (σ₂ k) + ·) rem_eq
     rw [eq1]
-    have hj_lt' : σ₁ (σ₂ k) + w₁.length < σ₁ (σ₂ k + i + 1) := hi_eq ▸ hj_lt
     exact Nat.lt_of_lt_of_le hj_lt'
       (Nat.le_of_eq (add_sub_of_le (Nat.le_of_lt (sim₁.strict (σ₂ k + i)))).symm)
-  exact ⟨i, s_i, w_rem, w₁', q₁', hi_lt, w₁'_len, tr₁, h_rem_lt, tr_rem, epSi, epQ₁, d_i⟩
+  exact ⟨i, s_i, w_rem, w₁', q₁', hi_lt, w₁'_len, tr₁, h_len_ge, h_up, h_rem_lt, tr_rem, epSi, epQ₁,
+    d_i⟩
+
+/-- Helper: decomposing a fine trace inside one macro block `[σ₁ (σ₂ k), σ₁ (σ₂ (k + 1)))`
+    into `i < σ₂ (k + 1) - σ₂ k` scale-1 blocks plus a sub-block remainder. -/
+private theorem macro_excursion_split {S : Type u} {A : Type v} {Q₁ : Type w} {B₁ : Type z}
+    {P : Process S A} {R₁ : Process Q₁ B₁}
+    {π₁ : S → Q₁} {σ₁ σ₂ : Nat → Nat} {M₁ : SlackDist Q₁}
+    (sim₁ : LaxSim P R₁ π₁ σ₁ M₁) (strict₂ : Strict σ₂)
+    {k : Nat} {s u : S} {w₁ : List A}
+    (epS : sim₁.Epoch (σ₁ (σ₂ k)) s)
+    (w₁_lt : w₁.length < σ₁ (σ₂ (k + 1)) - σ₁ (σ₂ k))
+    (tr : Trace P s w₁ u) :
+    ∃ (i : Nat) (s_i : S) (w_rem : List A) (w₁' : List B₁) (q₁' : Q₁),
+      i < σ₂ (k + 1) - σ₂ k ∧
+      w₁'.length = i ∧
+      Trace R₁ (π₁ s) w₁' q₁' ∧
+      w_rem.length < σ₁ (σ₂ k + i + 1) - σ₁ (σ₂ k + i) ∧
+      Trace P s_i w_rem u ∧
+      sim₁.Epoch (σ₁ (σ₂ k + i)) s_i ∧
+      sim₁.EpochQ (σ₂ k + i) q₁' ∧
+      M₁.d (π₁ s_i) q₁' ≤ slack sim₁.α sim₁.ε i 0 :=
+  match macro_excursion_place sim₁ strict₂ epS w₁_lt tr with
+  | ⟨i, s_i, w_rem, w₁', q₁', hi_lt, w₁'_len, tr₁, _, _, h_rem_lt, tr_rem, epSi, epQ₁, d_i⟩ =>
+    ⟨i, s_i, w_rem, w₁', q₁', hi_lt, w₁'_len, tr₁, h_rem_lt, tr_rem, epSi, epQ₁, d_i⟩
+
+/-- Helper: a fine trace over one whole macro block `[σ₁ (σ₂ k), σ₁ (σ₂ (k + 1)))` is followed by
+    `σ₂ (k + 1) - σ₂ k` steps of `R₁` from the projected start whose end is within `Δ₁` of the
+    projected end, from a start in `sim₁`'s epoch at `σ₁ (σ₂ k)`, with `σ₂` strict, when
+    `sim₁.α Δ₁ + sim₁.ε ≤ Δ₁`. -/
+private theorem macro_block_bound {S : Type u} {A : Type v} {Q₁ : Type w} {B₁ : Type z}
+    {P : Process S A} {R₁ : Process Q₁ B₁}
+    {π₁ : S → Q₁} {σ₁ σ₂ : Nat → Nat} {M₁ : SlackDist Q₁}
+    (sim₁ : LaxSim P R₁ π₁ σ₁ M₁) (strict₂ : Strict σ₂)
+    {Δ₁ : Nat} (absorb₁ : sim₁.α Δ₁ + sim₁.ε ≤ Δ₁) :
+    ∀ k s s' w,
+      sim₁.Epoch (σ₁ (σ₂ k)) s → w.length = σ₁ (σ₂ (k + 1)) - σ₁ (σ₂ k) → Trace P s w s' →
+      ∃ w₁ q₁', w₁.length = σ₂ (k + 1) - σ₂ k ∧ Trace R₁ (π₁ s) w₁ q₁' ∧ M₁.d (π₁ s') q₁' ≤ Δ₁ :=
+  fun k s s' w epS w_len tr =>
+    let m := σ₂ (k + 1) - σ₂ k
+    have hm_eq : σ₂ k + m = σ₂ (k + 1) := add_sub_of_le (Nat.le_of_lt (strict₂ k))
+    have h_len_ge : σ₁ (σ₂ k + m) - σ₁ (σ₂ k) ≤ w.length :=
+      Nat.le_of_eq ((congrArg (fun x => σ₁ x - σ₁ (σ₂ k)) hm_eq).trans w_len.symm)
+    have hd0 : M₁.d (π₁ s) (π₁ s) ≤ 0 := Nat.le_of_eq (M₁.refl (π₁ s))
+    match advance_blocks sim₁ m (σ₂ k) epS (sim₁.epoch_proj (σ₂ k) s epS) hd0 h_len_ge tr with
+    | ⟨u, w_rem, w₁, q₁', rem_eq, w₁_len, tr₁, tr_rem, _, _, d_m⟩ =>
+      have h_rem_zero : w_rem.length = 0 := by
+        apply add_right_cancel (σ₁ (σ₂ (k + 1)) - σ₁ (σ₂ k))
+        have h1 : w_rem.length + (σ₁ (σ₂ (k + 1)) - σ₁ (σ₂ k)) = w.length := by
+          rw [← hm_eq]
+          exact rem_eq
+        rw [h1, w_len, Nat.zero_add]
+      match w_rem, h_rem_zero, tr_rem with
+      | [], _, .nil _ =>
+        ⟨w₁, q₁', w₁_len, tr₁,
+          Nat.le_trans d_m (slack_le_of_absorb sim₁.α_mono absorb₁ m 0 (Nat.zero_le Δ₁))⟩
 
 /-- **Vertical composition — general contractive scale-1 mode**:
     requires `epoch_compat`, Lipschitz modulus `μ₂` with `μ₂_mono`, and `sim₁.α Δ₁ + sim₁.ε ≤ Δ₁`. -/
@@ -645,31 +947,75 @@ def comp {S : Type u} {A : Type v} {Q₁ : Type w} {B₁ : Type z}
     (Δ₁ : Nat) (absorb₁ : sim₁.α Δ₁ + sim₁.ε ≤ Δ₁) :
     LaxSim P R₂ (fun s => π₂ (π₁ s)) (fun k => σ₁ (σ₂ k)) M₂ :=
   compOf sim₁ sim₂ epoch_compat μ₂ μ₂_mono lip₂ Δ₁ (sim₁.β Δ₁ + sim₁.η)
-    (fun k s s' w epS w_len tr =>
-      let m := σ₂ (k + 1) - σ₂ k
-      have hm_eq : σ₂ k + m = σ₂ (k + 1) := add_sub_of_le (Nat.le_of_lt (sim₂.strict k))
-      have h_len_ge : σ₁ (σ₂ k + m) - σ₁ (σ₂ k) ≤ w.length :=
-        Nat.le_of_eq ((congrArg (fun x => σ₁ x - σ₁ (σ₂ k)) hm_eq).trans w_len.symm)
-      have hd0 : M₁.d (π₁ s) (π₁ s) ≤ 0 := Nat.le_of_eq (M₁.refl (π₁ s))
-      match advance_blocks sim₁ m (σ₂ k) epS (sim₁.epoch_proj (σ₂ k) s epS) hd0 h_len_ge tr with
-      | ⟨u, w_rem, w₁, q₁', rem_eq, w₁_len, tr₁, tr_rem, _, _, d_m⟩ =>
-        have h_rem_zero : w_rem.length = 0 := by
-          apply add_right_cancel (σ₁ (σ₂ (k + 1)) - σ₁ (σ₂ k))
-          have h1 : w_rem.length + (σ₁ (σ₂ (k + 1)) - σ₁ (σ₂ k)) = w.length := by
-            rw [← hm_eq]
-            exact rem_eq
-          rw [h1, w_len, Nat.zero_add]
-        match w_rem, h_rem_zero, tr_rem with
-        | [], _, .nil _ =>
-          ⟨w₁, q₁', w₁_len, tr₁,
-            Nat.le_trans d_m (slack_le_of_absorb sim₁.α_mono absorb₁ m 0 (Nat.zero_le Δ₁))⟩)
-    (fun k s u w₁ epS w₁_lt tr =>
+    (macro_block_bound sim₁ sim₂.strict absorb₁)
+    (fun k _ u _ epS w₁_lt tr =>
       match macro_excursion_split sim₁ sim₂.strict epS w₁_lt tr with
       | ⟨i, s_i, w_rem, w₁', q₁', hi_lt, w₁'_len, tr₁, h_rem_lt, tr_rem, epSi, epQ₁, d_i⟩ =>
         have d_i_le : M₁.d (π₁ s_i) q₁' ≤ Δ₁ :=
           Nat.le_trans d_i (slack_le_of_absorb sim₁.α_mono absorb₁ i 0 (Nat.zero_le Δ₁))
         ⟨w₁', q₁', w₁'_len ▸ hi_lt, tr₁,
           sim₁.excursion (σ₂ k + i) s_i q₁' Δ₁ w_rem u epSi epQ₁ d_i_le h_rem_lt tr_rem⟩)
+
+/-- **Vertical composition with a path upper level.** A block-start lower lax simulation
+`sim₁ : LaxSim P R₁ π₁ σ₁ M₁` under a path upper lax simulation `sim₂ : PathLaxSim R₁ R₂ π₂ σ₂ M₂`
+gives a path lax simulation `PathLaxSim P R₂ (π₂ ∘ π₁) (σ₁ ∘ σ₂) M₂` measured against a given
+macro path `mid`, under `comp`'s premises (`epoch_compat`, a monotone Lipschitz modulus `μ₂`,
+`sim₁.α Δ₁ + sim₁.ε ≤ Δ₁`) and a placement premise: for every macro state `q`, whenever a fine offset
+`i` inside macro block `k` lies between the `j`-th and `(j + 1)`-th scale-1 block boundaries of
+that block, `sim₂.mid q j` lies within `ρ` of `mid q i` (`place`). Placement within `ρ` (equal
+points meet it at `ρ = 0`, by `M₂.refl`) is a premise of this formulation, not of vertical path composition as such. Boundary
+slack `sim₂.ε + μ₂ Δ₁`, excursion slack `sim₂.η + (μ₂ (sim₁.β Δ₁ + sim₁.η) + ρ)`; built from
+`PathLaxSim.compOf`. `LaxSim.comp` is its case at the constant path with `ρ = 0`
+(`LaxSim.comp_toPath`). -/
+def compPath {S : Type u} {A : Type v} {Q₁ : Type w} {B₁ : Type z}
+    {Q₂ : Type u₂} {B₂ : Type v₂}
+    {P : Process S A} {R₁ : Process Q₁ B₁} {R₂ : Process Q₂ B₂}
+    {π₁ : S → Q₁} {π₂ : Q₁ → Q₂} {σ₁ σ₂ : Nat → Nat}
+    {M₁ : SlackDist Q₁} {M₂ : SlackDist Q₂}
+    (sim₁ : LaxSim P R₁ π₁ σ₁ M₁) (sim₂ : PathLaxSim R₁ R₂ π₂ σ₂ M₂)
+    (epoch_compat : ∀ j q₁, sim₁.EpochQ j q₁ → sim₂.Epoch j q₁)
+    (μ₂ : Nat → Nat) (μ₂_mono : ∀ {a b}, a ≤ b → μ₂ a ≤ μ₂ b)
+    (lip₂ : ∀ x y, M₂.d (π₂ x) (π₂ y) ≤ μ₂ (M₁.d x y))
+    (Δ₁ : Nat) (absorb₁ : sim₁.α Δ₁ + sim₁.ε ≤ Δ₁)
+    (mid : Q₂ → Nat → Q₂) (ρ : Nat)
+    (place : ∀ k j i q, j < σ₂ (k + 1) - σ₂ k →
+      σ₁ (σ₂ k + j) - σ₁ (σ₂ k) ≤ i → i < σ₁ (σ₂ k + j + 1) - σ₁ (σ₂ k) →
+      M₂.d (sim₂.mid q j) (mid q i) ≤ ρ) :
+    PathLaxSim P R₂ (fun s => π₂ (π₁ s)) (fun k => σ₁ (σ₂ k)) M₂ :=
+  PathLaxSim.compOf sim₂ (fun k => σ₁ (σ₂ k)) (sim₁.strict.comp sim₂.strict) sim₁.Epoch
+    sim₁.epoch_step (fun k s ep => epoch_compat (σ₂ k) (π₁ s) (sim₁.epoch_proj (σ₂ k) s ep)) mid
+    (μ₂ Δ₁) (μ₂ (sim₁.β Δ₁ + sim₁.η)) ρ
+    (fun k s s' w epS w_len tr =>
+      match macro_block_bound sim₁ sim₂.strict absorb₁ k s s' w epS w_len tr with
+      | ⟨w₁, q₁', w₁_len, tr₁, d₁_le⟩ =>
+        ⟨w₁, q₁', w₁_len, tr₁, Nat.le_trans (lip₂ (π₁ s') q₁') (μ₂_mono d₁_le)⟩)
+    (fun k _ u w epS w_lt tr =>
+      match macro_excursion_place sim₁ sim₂.strict epS w_lt tr with
+      | ⟨i, s_i, w_rem, w₁', q₁', hi_lt, w₁'_len, tr₁, lo, hi, h_rem_lt, tr_rem, epSi, epQ₁, d_i⟩ =>
+        have d_i_le : M₁.d (π₁ s_i) q₁' ≤ Δ₁ :=
+          Nat.le_trans d_i (slack_le_of_absorb sim₁.α_mono absorb₁ i 0 (Nat.zero_le Δ₁))
+        ⟨w₁', q₁', w₁'_len ▸ hi_lt, tr₁,
+          fun q => Eq.subst (motive := fun j => M₂.d (sim₂.mid q j) (mid q w.length) ≤ ρ)
+            w₁'_len.symm (place k i w.length q hi_lt lo hi),
+          Nat.le_trans (lip₂ (π₁ u) q₁')
+            (μ₂_mono (sim₁.excursion (σ₂ k + i) s_i q₁' Δ₁ w_rem u epSi epQ₁ d_i_le h_rem_lt
+              tr_rem))⟩)
+
+/-- `LaxSim.comp`, read as a path lax simulation, is `LaxSim.compPath` at `sim₂.toPath`, the
+constant path `mid q _ := q` and `ρ = 0`, by `rfl`. -/
+theorem comp_toPath {S : Type u} {A : Type v} {Q₁ : Type w} {B₁ : Type z}
+    {Q₂ : Type u₂} {B₂ : Type v₂}
+    {P : Process S A} {R₁ : Process Q₁ B₁} {R₂ : Process Q₂ B₂}
+    {π₁ : S → Q₁} {π₂ : Q₁ → Q₂} {σ₁ σ₂ : Nat → Nat}
+    {M₁ : SlackDist Q₁} {M₂ : SlackDist Q₂}
+    (sim₁ : LaxSim P R₁ π₁ σ₁ M₁) (sim₂ : LaxSim R₁ R₂ π₂ σ₂ M₂)
+    (epoch_compat : ∀ j q₁, sim₁.EpochQ j q₁ → sim₂.Epoch j q₁)
+    (μ₂ : Nat → Nat) (μ₂_mono : ∀ {a b}, a ≤ b → μ₂ a ≤ μ₂ b)
+    (lip₂ : ∀ x y, M₂.d (π₂ x) (π₂ y) ≤ μ₂ (M₁.d x y))
+    (Δ₁ : Nat) (absorb₁ : sim₁.α Δ₁ + sim₁.ε ≤ Δ₁) :
+    (LaxSim.comp sim₁ sim₂ epoch_compat μ₂ μ₂_mono lip₂ Δ₁ absorb₁).toPath =
+      LaxSim.compPath sim₁ sim₂.toPath epoch_compat μ₂ μ₂_mono lip₂ Δ₁ absorb₁ (fun q _ => q) 0
+        (fun _ _ _ q _ _ _ => Nat.le_of_eq (M₂.refl q)) := rfl
 
 /-- **Vertical composition — bounded-stride additive scale-1 mode**:
     when `sim₁.α = id` and `∀ k, σ₂ (k + 1) - σ₂ k ≤ Mstride`, gives

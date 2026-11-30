@@ -1,0 +1,41 @@
+{
+ "row": "MP6",
+ "lane": "tree",
+ "made": "30 November 2026",
+ "apply_after": "lane web's crosswalk edits to cx-dpc-percolation (they replace its reading and source_adds and append a target, leaving the existing targets' indices) and the installation of this lane's record tree-reach-is-root-reach-on-a-web-of-kept-links. The old values are those in the worktree claude/mp6-second-wave-20261130.",
+ "edits": [
+  {
+   "n": 1,
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-percolation",
+   "path": [
+    "targets",
+    1,
+    "says",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Theorem (the binary tree of depth n, each link kept with natural weight p or dropped with weight q, product weights; 0 < p + q for the exclusion): the share joined to depth n never rises, keeps a positive floor at every depth exactly when q < p, exceeds that floor by at most (q/p)²·(2q/(p+q))^n, and at p = q lies between 3/(n+3) and 4/(n+4). That reaching depth n is a web's connection event is a recognition.",
+   "new": "Theorem (full binary tree, common natural product weights p:q). The joined share is nonincreasing with depth by cross-multiplication. For p+q>0 it has a positive floor at every depth exactly when q<p. For q<p, writing c+q=p, it lies between c(p+q)/p² and that floor plus (q/p)²·(2q/(p+q))^n. At p=q>0 it lies between 3/(n+3) and 4/(n+4). On each full depth-n configuration, joined equals the root’s reach from the leaves at step n on its code (tree-reach-is-root-reach-on-a-web-of-kept-links).",
+   "why": "The target's last sentence says the tree as a web is a recognition; the coding is now proved, for one weight pair on every link."
+  },
+  {
+   "n": 2,
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-percolation",
+   "path": [
+    "targets"
+   ],
+   "op": "append",
+   "new": {
+    "record": "tree-reach-is-root-reach-on-a-web-of-kept-links",
+    "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-tree-reach-is-root-reach-on-a-web-of-kept-links",
+    "says": {
+     "en": "Theorem (full binary tree of depth n, one pair of natural link weights p:q, threshold one). The configuration codes list exactly the courses of len n steps without repetition (TreeWeb.code_listing) and preserve every course event’s mass. On each configuration, joined equals inward root reach at step n. On every course the root is unreached before n. At fixed depth the joined share is nondecreasing when p·q′ ≤ p′·q. Outward all-kept paths to any two vertices satisfy the positive-association mass inequality, as do their complements. For all p, q, n, joined mass times (p+q)^n is at most (2p)^n times whole mass, by the degree-two web bound."
+    },
+    "role": "carries"
+   },
+   "why": "Reading as finite bond percolation when p+q>0, the coding identifies the uniform independent-edge model, Harris association for the two path events and monotonicity in the kept probability. Appending preserves the existing target indices."
+  }
+ ]
+}

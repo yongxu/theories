@@ -67,7 +67,7 @@ Reading: formalizes how preferences/weights update endogenously from coupled fee
 - **formal-reuse**: [selection-with-returns-to-groupmates](selection-with-returns-to-groupmates.md). Derives assortment symmetry and threshold emergence from SelectionLevels.
 - **formal-reuse**: [groups-whose-conditions-are-coupled](groups-whose-conditions-are-coupled.md). Applies GroupEnding.Flow.lineages_raises to substrate-coupled lineage dynamics.
 
-**Used by:** [downstream-concern-and-mediated-return](downstream-concern-and-mediated-return.md) · [equilibria-of-composed-open-games](equilibria-of-composed-open-games.md) · [open-concern](open-concern.md) · [where-unilateral-improvement-comes-to-rest](where-unilateral-improvement-comes-to-rest.md) · [whole-becoming-master-spine](whole-becoming-master-spine.md)
+**Used by:** [downstream-concern-and-mediated-return](downstream-concern-and-mediated-return.md) · [equilibria-of-composed-open-games](equilibria-of-composed-open-games.md) · [where-unilateral-improvement-comes-to-rest](where-unilateral-improvement-comes-to-rest.md) · [whole-becoming-master-spine](whole-becoming-master-spine.md)
 
 <a id="sources--来源"></a>
 ### Sources

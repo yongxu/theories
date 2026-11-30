@@ -82,7 +82,7 @@ theorem basisEffect_isDiagonal {n : Type*} [Fintype n] [DecidableEq n] (i : n) :
 
 /-- Four positive semidefinite matrices `G ab` whose sums along each outcome are the Riesz
 matrices `rieszHerm e.form`, `1 - rieszHerm e.form`, `rieszHerm f.form`, `1 - rieszHerm f.form`
-give a joint table of `e` and `f` (the functionals `traceForm (G ab)`). -/
+give a joint table of `e` and `f`: the backward half of `jointEffectCompatible_iff_psd_table`. -/
 theorem joint_of_psd_table {n : Type*} [Fintype n] [DecidableEq n]
     (e f : Effect (quantumBaseNormSpace n)) (G : Bool × Bool → Matrix n n ℂ)
     (hG : ∀ ab, IsPosSemidef (G ab))
@@ -90,23 +90,8 @@ theorem joint_of_psd_table {n : Type*} [Fintype n] [DecidableEq n]
     (he0 : G (false, true) + G (false, false) = 1 - rieszHerm e.form)
     (hf1 : G (true, true) + G (false, true) = rieszHerm f.form)
     (hf0 : G (true, false) + G (false, false) = 1 - rieszHerm f.form) :
-    JointEffectCompatible (quantumBaseNormSpace n) e f := by
-  refine ⟨fun ab => traceForm (G ab), fun ab x hx => (hG ab).trace_mul_nonneg hx,
-    fun x => ?_, fun x => ?_, fun x => ?_, fun x => ?_⟩
-  · show traceForm (G (true, true)) x + traceForm (G (true, false)) x = e.form x
-    rw [traceForm_add_apply, he1, rieszHerm_eval e.form x]
-    rfl
-  · show traceForm (G (false, true)) x + traceForm (G (false, false)) x =
-      (quantumBaseNormSpace n).unit x - e.form x
-    rw [traceForm_add_apply, he0, traceForm_one_sub_apply, rieszHerm_eval e.form x]
-    rfl
-  · show traceForm (G (true, true)) x + traceForm (G (false, true)) x = f.form x
-    rw [traceForm_add_apply, hf1, rieszHerm_eval f.form x]
-    rfl
-  · show traceForm (G (true, false)) x + traceForm (G (false, false)) x =
-      (quantumBaseNormSpace n).unit x - f.form x
-    rw [traceForm_add_apply, hf0, traceForm_one_sub_apply, rieszHerm_eval f.form x]
-    rfl
+    JointEffectCompatible (quantumBaseNormSpace n) e f :=
+  (jointEffectCompatible_iff_psd_table e f).mpr ⟨G, hG, he1, he0, hf1, hf0⟩
 
 /-! ## Section 3: Two diagonal effects have a joint table -/
 

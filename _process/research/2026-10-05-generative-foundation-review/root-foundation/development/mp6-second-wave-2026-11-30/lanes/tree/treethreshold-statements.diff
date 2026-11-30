@@ -1,0 +1,18 @@
+--- stock/TreeThreshold.lean
++++ overlay/TreeThreshold.lean
+@@ -182,10 +181,0 @@
+-### lines_pos
+-theorem lines_pos : ∀ t : Tree, joined t = true → 0 < lines t
+-
+-### entry_le
+-theorem entry_le (p q : Nat) (t : Tree) :
+-    (if joined t = true then weight p q t else 0) ≤ weight p q t * lines t
+-
+-### reached_le_moment
+-theorem reached_le_moment (p q n : Nat) : reached p q n ≤ moment p q n
+-
+@@ -214,4 +203,0 @@
+-
+-### share_le_first_moment
+-theorem share_le_first_moment (p q n : Nat) :
+-    reached p q n * (p + q) ^ n ≤ (2 * p) ^ n * whole p q n

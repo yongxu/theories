@@ -59,9 +59,10 @@ every relation a World carries.
   and at 1 and 4, at the same two occurrences refute such a reading on any class of worlds holding
   both. The two used here are still worlds on two relata. `Becoming.UnreadUnderExchange` applies the
   same law to two worlds that meet every premise and in which something is taken, so a reading up to a
-  unit is ruled out on any class holding those; on a class holding neither pair it is not ruled
-  out here. The freedom the model leaves is more than the unit. What conservation's equation does fix of
-  the standings in worlds with exchange is not stated here.
+  unit is ruled out on any class holding those; on a class holding no two worlds that meet the
+  hypotheses of `not_read_up_to_unit_of_pair` it is not ruled out here. The freedom the model leaves
+  is more than the unit. What conservation's equation does fix of the standings in worlds with
+  exchange is not stated here.
 * **Balance does not need the unit.** A world at a finer unit balances exactly where it does
   (`atFinerUnit_balanced_iff`). So one thing the model leaves free, the unit, is not what balance
   reads; what it reads beyond the web and the signs of exchange is conservation (F1′), which is
@@ -85,13 +86,15 @@ supplied lists, and U1 found balance there to be a bijection of supplied units.
 
 **Modelling choices.** Natural-number amounts; one common factor `k` for every amount of a world at
 every step; discrete steps; the occurrence model and its selection as `Becoming.WorldRepresentation`
-fixes them; for the relabelling, still worlds only.
+fixes them; for the relabelling, still worlds only (`Becoming.UnreadUnderExchange` gives one pair
+with exchange, the squares).
 
-The arithmetic lemmas the World's laws use are in the namespace `Becoming.UnreadStandings`: a
-positive factor keeps sign, order and an equation of two sums; a map keeping order keeps equality
-and strict order; squaring keeps sign and order; `k * p = 1` forces `k = 1`; and products associate by the core's
-`mul_assoc_nat`, since `Init`'s `Nat.mul_assoc` reports `propext`. Every declaration has
-an empty axiom report.
+The arithmetic lemmas proved here are in the namespace `Becoming.UnreadStandings`: a positive factor
+keeps sign, order and an equation of two sums; a map keeping order keeps equality and strict order;
+squaring keeps sign and order; `k * p = 1` forces `k = 1`. Two more the World's laws use are proved
+in `Becoming.Prelude`: `mul_assoc_nat` regroups a product and `mul_turn` exchanges its first two
+factors (`a * (b * c) = b * (a * c)`), since `Init`'s `Nat.mul_assoc` and `Nat.mul_left_comm`
+report `propext`. Every declaration has an empty axiom report.
 -/
 
 namespace Becoming

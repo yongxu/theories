@@ -412,7 +412,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/generated-cones-verification.json",
       "role": "receipt",
-      "sha256": "7a5a6fc6f7166d49306fc83566abf104ff3f4628bb6270054cd7cb0ad9780d0b"
+      "sha256": "e3fdb1d0b409b8b6bfd2f491490103792e1e1020d3de6e0fec90cb1ff8102d72"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finite-separation-verification.json",
@@ -422,22 +422,22 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finitely-generated-cones-verification.json",
       "role": "receipt",
-      "sha256": "c217eae2c5a88804b4e69a9159a8b6627864a0545a3d9fd9a199b6c3c7b344fd"
+      "sha256": "facc4dc7b416939b8b4d5d25098532c21d8dbaa9b7839cbbf2f70a6eb5538594"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dual-closed-verification.json",
       "role": "receipt",
-      "sha256": "b5f32b962727a3c204a7dc6e4929b53198e1d9ee89f34686212a7c49c641f0d9"
+      "sha256": "4ca13f5611021d42b49b3a90362b6bb74b31286f158054814e4dc56bbc5c8270"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/closed-cones-verification.json",
       "role": "receipt",
-      "sha256": "19e1c21cf7cccdc4f883ca7c5eaa651d1b4096cfc0ea7d7b8dd7d91043004f62"
+      "sha256": "6c7c08cf62810d62029b5e3fb6f8eff998e34b4803dd640da0169310e26e1743"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/disc-cone-verification.json",
       "role": "receipt",
-      "sha256": "442ba996018b4829569f33c7eb1ea494724a4865092029e82a62f04d606b15b0"
+      "sha256": "fad6cb6dd5b9899a862141ea46754f1ff16cf2e099959a9bea7318e642c19498"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/quantum-cone-verification.json",

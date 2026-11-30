@@ -119,10 +119,12 @@ def drainWeb (σ : Nat → Nat) : Web Bool Bool :=
 def drained (σ : Nat → Nat) (a b : Nat) : World :=
   World.of Bool (drainFlow a b) (drainWeb σ)
 
-/-- Standings 2, 1, 0 with takes 1, 1. -/
+/-- The condition stands at 2, 1 and then 0, with takes 1, 1 and then none; the formation stands at
+1 throughout. -/
 def linear : World := drained (fun n => n) 1 1
 
-/-- Standings 4, 1, 0 with takes 3, 1. -/
+/-- The condition stands at 4, 1 and then 0, with takes 3, 1 and then none; the formation stands at
+1 throughout, as 1 squared is 1. -/
 def squared : World := drained (fun n => n * n) 3 1
 
 /-- Two numbers that the whole-number test tells apart are not equal. -/

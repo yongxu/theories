@@ -8,9 +8,9 @@
 
 只读两个坐标之总量的路由律预测，在总量相同的两个状态之一处误差至少为其耦合，保留一个坐标则恢复精确律；转移精确保持总量而隐去一个坐标的损失，总量的任何谓词都察觉不到。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4 | 1 | 3 | 1 | 2 | 1 | 0 | 0 of 4 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 5 | 2 | 4 | 1 | 2 | 0 | 2 | 0 | 0 of 5 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -37,6 +37,15 @@ An independent line counts sayings that come from one another (translation, comm
   - not read by a second reader
 
 ## Where they diverge from it or read it contrary
+
+### Ancient Hebrew (`hbo`)
+
+#### abrahamic/rabbinic/mishnah
+
+- <span lang="hbo-Hebr" dir="rtl">בְּנֶזֶק, בְּצַעַר, בְּרִפּוּי, בְּשֶׁבֶת, וּבְבֹשֶׁת.</span>  
+  Mishnah Bava Kamma, 8:1, c. 200 CE (compilation); stored, verbatim; saying `s-abrahamic-damages`, independent line 159
+  - **divergence**: One who wounds another is liable to him on five counts: damage, pain, healing, loss of time and shame (m. Bava Kamma 8:1). Its matter, a harm reckoned by distinct coordinates rather than one total, meets the law: a transfer can keep a total exactly while one coordinate is lost, and no predicate of the total detects it. — The Mishnah prescribes liability and how each head is assessed (as for a slave sold in the market, what a person would take to suffer such pain, the shame by the standing of the shamer and the shamed): a legal duty. The law's premises are two real coordinates and a supplied transfer, and its record says it does not show that totals mislead in every system; it proves only that a total can hide the loss of a coordinate. That a wounding is such a case is the saying's, not the law's. Read in the stored Hebrew of the Mishnah (Sefaria). (read by UR-L04 (Claude Opus))
+  - not read by a second reader
 
 ### Literary Chinese (`lzh`)
 

@@ -138,7 +138,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean",
       "role": "proof",
-      "sha256": "9b6c23e49c5290092d4f494d9b9401af9c12e2a77978b64f39c82201911d625f",
+      "sha256": "fc55bb01a0b29a557354618df23777cf219808f92b32f4db4d3f0a32129f8bb8",
       "declarations": [
         "KolmogorovCodes.codeRun",
         "KolmogorovCodes.codeRun_mono",
@@ -174,7 +174,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean",
       "role": "proof",
-      "sha256": "0aa7a6437f124c0c37b2dfc7ab1d907de1125b6924bd6caa80482e9740b81bd9",
+      "sha256": "c6a9183edbd06a7df1b34f6c78e3c91294ba41fa159d9397b6729f0794e67360",
       "declarations": [
         "Becoming.DescriptionComplexity.size",
         "Becoming.DescriptionComplexity.size_bounds",
@@ -205,13 +205,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "b567297066585cecc650102011a8c3737269e9bbc1e4c19018111171a402c14e",
+      "sha256": "9d11d394d261a0999d2d77cf3d09a1db8d507a71bb7b378aed8d7fe8127bf228",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-codes-verification.json",
       "role": "receipt",
-      "sha256": "f995367c91a494381151df845c4cc3d5fba6a29a2d45549c8b8079318d007e2b",
+      "sha256": "e12fe04194eb1993fa5f34818640678a3b8a526deae1e7a96c03dac4d37410a4",
       "declarations": []
     }
   ],

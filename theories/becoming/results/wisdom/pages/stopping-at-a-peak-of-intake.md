@@ -4,9 +4,9 @@
 
 **The law** ([record](../../records/stopping-at-a-peak-of-intake.md), recorded-checked). Bounded benefit with diminishing increments against positive unit injury yields one interval of beneficial doses if the first dose helps. On a finite grid with a strict condition-grade peak, a proxy rising beyond it gains as grade falls, and look-ahead from zero stops exactly at a reachable peak.
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 7 | 7 | 4 | 7 | 0 | 0 | 7 | 0 | 4 of 7 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 7 | 7 | 4 | 7 | 0 | 0 | 0 | 7 | 0 | 4 of 7 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

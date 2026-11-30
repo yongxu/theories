@@ -8,13 +8,23 @@
 
 差错只扣留、双方连续两步都出错时，保持相互扣留的一对之律（窗口在内）自此扣留；读自加权进程，第 2k 步仍给出的进程之权至多为 ((p+q)^4)^k 中的 ((p+q)^4 − p^4)^k。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 2 | 2 | 2 | 0 | 0 | 0 | 2 | 0 | 1 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where they diverge from it or read it contrary
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### abrahamic/christian/gospels
+
+- *the original text is owed*  
+  Matthew, 5:38–48, late 1st century CE; text owed; saying `s-abrahamic-matt-talion`, independent line 159
+  - rendering (eng, King James Version translators): <span lang="eng">An eye for an eye, and a tooth for a tooth</span>
+  - **divergence**: Matthew 5:38: the rule heard of old, an eye for an eye and a tooth for a tooth, a response that answers in kind. It meets the law's pair of formations each answering what the other did: answering keeps mutual withholding, so where both err at two consecutive steps (an intended giving turned into withholding), the pair withholds at every step from then on. — The verse reports a rule of law, and Jesus sets against it a command not to resist the evildoer (5:39–42); both are demanded practices, which the law neither proves nor refutes. What the law adds: a pair answering in kind, with one-way errors, falls into lasting mutual withholding after one coincident burst, and the share of courses still giving shrinks block by block. The talion as given in Exodus limits retaliation to the harm done, which the law's withholding model does not represent. (read by UR-L01 (Claude Opus))
+  - not read by a second reader
 
 ### Pali (`pli`)
 
