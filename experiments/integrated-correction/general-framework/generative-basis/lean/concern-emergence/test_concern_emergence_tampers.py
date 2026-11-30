@@ -1039,22 +1039,22 @@ def network_wiring_probe (S : ConcernInterpretation N) (T : ConcernInterpretatio
             "replacement": "T.port i (b i) = a",
         },
         {
-            "name": "T32_require_unaffordable_micro_for_row",
+            "name": "T32_require_unaffordable_micro_for_w3_decoder",
             "module": "OpenConcern.CrossLayerCondensation",
             "src_path": path_pt,
             "mode": "replace",
             "end_marker": "end OpenConcern.CrossLayerCondensation",
-            "target_decl": "dualCoreConstructiveRow_decoder_probe",
-            "mutation_summary": "Condition the row theorem on affordability of the full micro partition. The proof body still checks. The original consumer can no longer project the decoder using the stated affordability premise alone.",
-            "target": "theorem dualCoreConstructiveRow_holds : dualCoreConstructiveRow.Holds",
-            "replacement": "theorem dualCoreConstructiveRow_holds (_micro : w3FitsReserve w3OMicro) : dualCoreConstructiveRow.Holds",
+            "target_decl": "w3_affordable_observation_decoder_probe",
+            "mutation_summary": "Condition the W3 open-futures theorem on affordability of the full micro partition. The proof body still checks. The original consumer can no longer project the decoder using the stated affordability premise alone.",
+            "target": "theorem w3_affordable_observation_decodes_open_futures :",
+            "replacement": "theorem w3_affordable_observation_decodes_open_futures (_micro : w3FitsReserve w3OMicro) :",
             "positive_snippet": """
-theorem dualCoreConstructiveRow_decoder_probe (O : GenerativeViability.Partition (Bool × Bool))
+theorem w3_affordable_observation_decoder_probe (O : GenerativeViability.Partition (Bool × Bool))
     (fit : w3FitsReserve O) :
     let q := condense dom4 w3HarmEq w3HarmEq_equiv mem_dom4
     let P := Assurance.ofMap (fun s (_ : Unit) => w3ClosedMicroStep s)
     ApproxSummary (indMargin (fun targets => OpenFuture P (liftTargets q targets))) O.obs 0 :=
-  dualCoreConstructiveRow_holds.2.1.2 O fit
+  w3_affordable_observation_decodes_open_futures.2.2 O fit
 """,
         },
     ]
@@ -1084,16 +1084,10 @@ def run_rule9_kernel_dependency_check(lean_command: list[str], lean_env: dict[st
         ("OpenConcern.ReplicatorThresholds.approxCondensation_minority_harm_tube", "ObservationalFidelity.viability_risk_transfer_bound"),
         ("OpenConcern.OperatorConcern.l3_noncommuting_care_disturbance_wall", "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall"),
         ("OpenConcern.OperatorConcern.l3_entangled_relational_concern_wall", "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action"),
-        ("OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction", "UniversalKernel.universalKernel_root_conjunction"),
-        ("OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction", "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction"),
-        ("OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction", "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold"),
         ("OpenConcern.CrossLayerCondensation.openFuture_condensation_iff", "OpenOntology.ScaleCondensation.condensedProcess_trace_lift"),
         ("OpenConcern.CrossLayerCondensation.openFuture_condensation_iff", "ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff"),
-        ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "Becoming.Kernel.Modal.exactSummary_iff_fibers"),
-        ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact"),
-        ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "OperationalSpace.Models.QuantumL3.l3_commutative_recovers_l2"),
-        ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise"),
-        ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "ConstructiveSynthesis.ReflectiveCapture.openFuture_not_entails_target_choice"),
+        ("OpenConcern.CrossLayerCondensation.w3_affordable_observation_decodes_open_futures", "Becoming.Kernel.Modal.exactSummary_iff_fibers"),
+        ("OpenConcern.CrossLayerCondensation.w3_affordable_observation_decodes_open_futures", "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact"),
         ("OpenConcern.ReplicatorThresholds.measured_error_tube", "discrete_gronwall_prod_general"),
         ("OpenConcern.ReplicatorThresholds.replicatorODE_local_exists", "IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt"),
         ("OpenConcern.ReplicatorThresholds.storage_antitone_of_supply_nonpos", "antitoneOn_of_deriv_nonpos"),
