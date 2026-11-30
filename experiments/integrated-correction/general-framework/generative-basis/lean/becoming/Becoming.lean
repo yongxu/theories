@@ -286,6 +286,7 @@ import Becoming.Parting
 import Becoming.Onward
 import Becoming.Typicality
 import Becoming.ConditionalWeights
+import Becoming.BalancedRuin
 import Becoming.Situations
 import Becoming.Propagation
 import Becoming.Regulation
@@ -299,6 +300,7 @@ import Becoming.RegimeMargin
 import Becoming.RunTurns
 import Becoming.LeftOfRenewal
 import Becoming.TurnsBothWays
+import Becoming.RingTurns
 import Becoming.DrawHistory
 import Becoming.RoomNet
 import Becoming.RoomRuns
@@ -372,6 +374,7 @@ import Becoming.UnitMatchings
 import Becoming.UnreadStandings
 import Becoming.UnreadUnderExchange
 import Becoming.DrawnBeyond
+import Becoming.ExcessElsewhere
 import Becoming.WindowedWaiting
 import Becoming.PairSelection
 import Becoming.PairFlow
@@ -507,12 +510,16 @@ import Becoming.DeadlineCore
 import Becoming.FormedKinds
 import Becoming.ExtensionOverExchange
 import Becoming.RuinAndTime
+import Becoming.PooledDraws
 import Becoming.JudgingTogether
+import Becoming.CascadeError
 import Becoming.ArrowAggregation
 import Becoming.Reversal
 import Becoming.Measure
 import Becoming.PairForgiveness
+import Becoming.AnsweredBreach
 import Becoming.PassingOn
+import Becoming.KeptAllAlong
 import Becoming.Soundness
 import Becoming.DivisionAcrossConditions
 import Becoming.StandpointReports
@@ -2399,6 +2406,21 @@ tagged instance or application.
   raising the family by more than it adds to the whole takes from beyond, and over a stretch the
   family rises by at most what the beyond lost and the stretch's inflow; the gainless laws are the
   case of no inflow. Witnesses on `Diversion`.
+* `Becoming.ExcessElsewhere` (L1): going past is falling short elsewhere, the cap derived in a
+  closed whole (board item FW5). In a balanced flow whose whole `ds ++ rest` gains nothing over a
+  stretch, with one bearer depending at the start on every condition of `rest` at a need met there,
+  a stock of `ds` at the end above its start with the slack beyond brings some condition beyond
+  below the bearer's need, and where activity needs support and the needs stay, the bearer is not
+  active (`Flow.Balances.excess_falls_short`; past the inflow,
+  `Flow.Balances.excess_falls_short_inflow`; past stock nothing depends on,
+  `Flow.Balances.excess_falls_short_past_free`), through `Web.MetOn.short_of_falls` of
+  `Becoming.DrawnBeyond`. The stocks at the end are at most the start of `ds`, the slack and the
+  bearer's needs beyond (`Flow.Balances.excess_within_needs`); a bearer active at the end keeps a
+  condition `c` at most at its start with the slack (`Flow.Balances.active_within_cap`), which gives
+  `Web.FitsBand` with that cap (`Flow.Balances.active_fitsBand`). In `Overfull` the excess ends the
+  bearer (`ExcessElsewhere.Overfull.excess_ends_bearer`), `DrawnBeyond`'s dweller is a case
+  (`ExcessElsewhere.Overfull.dweller_is_a_case`), and the walls show each premise of the ending
+  needed and the cap exact. A leaf importing `Becoming.DrawnBeyond` and `Becoming.Admission`.
 * `Becoming.JointDraw` (L1): which dependence breaks when several formations take at once, and
   restraint over any number of drawers. In a balanced flow a dependence breaks exactly where its
   need with all that is taken exceeds the level with all that is given; the highest needs break
@@ -2714,6 +2736,21 @@ tagged instance or application.
   reading its coupling only after a non-empty list no world gives it meets `ReadsOnlyActsAlong 0` at
   every world while the premise on every list from member `0` fails (`Turns.Unreached.along`,
   `Turns.Unreached.not_from`). A leaf (board item TRL).
+* `Becoming.CascadeError` (L1): verdicts heard in turn leave the majority a floor of error (board
+  item FW2). Members act in turn on one binary question, each with a private reading wrong with
+  weight `q` and right with weight `p`, independent; a member hearing a lead of two or more among
+  the earlier acts acts with it, and otherwise on its own reading (`CascadeError.hear`). Where the
+  cascade starts depends on the world: `ReachedCascade`'s premise holds from no fixed member at
+  every world (`CascadeError.no_fixed_member`), and at a world from the member at which its lead
+  reaches two (`CascadeError.locked_wrong`, `CascadeError.locked_right`); some worlds never reach
+  it. The masses of the two cascades and the level are exact (`CascadeError.cascade_masses`); over
+  `2*m+1` members the majority of acts errs with `heardError` (`CascadeError.heard_share`), for
+  `0 < q < p` strictly above `L = q²/(p²+q²)` at every size (`CascadeError.heard_floor`) and tending
+  to it (`CascadeError.heard_tends`), while the majority of the members' own readings falls below
+  `L` from some size on (`CascadeError.heard_vs_counted`) and for `q ≤ p` never errs more
+  (`CascadeError.heard_ge_counted`); walls at equal weights and with a reading worse than chance
+  (`CascadeError.floor_walls`, `CascadeError.ge_counted_wall`). A leaf importing
+  `Becoming.JudgingTogether` and `Becoming.ReachedCascade`.
 * `Becoming.RevisionRoutes` (L1): a revision of a formation's law, and the routes of keeping it.
   The order of a gain and a loss at each plan (`RevisionRoutes.GainLoss`), its maximal plans
   exactly characterized (`RevisionRoutes.GainLoss.maximal_iff`). At a revision, in natural numbers,
@@ -3075,6 +3112,24 @@ tagged instance or application.
   no window both absorbs one error and answers within an error pattern in which no formation errs at
   two consecutive steps (`WindowedWaiting.Pair.not_absorbs_and_answers_spaced`). A leaf; the
   readings as tit-for-tat and its kin are the chapter's.
+* `Becoming.AnsweredBreach` (L1): an answered breach does not end (board item FW3). On any course of
+  all-or-nothing giving, of any law: an event each occurrence of which is followed by another within
+  `d` occurs in every window of `d` steps after one occurrence (`AnsweredBreach.every_window`), and
+  one followed by another at some later step never stops for good (`AnsweredBreach.never_settles`);
+  so where each of a pair answers the other's withholding within `d`, one withholding puts one in
+  every window after it and the pair never settles into giving together at every step
+  (`AnsweredBreach.pair_every_window`, `AnsweredBreach.pair_never_returns`), and where giving is
+  decided a return to giving together leaves its last withholding unanswered
+  (`AnsweredBreach.return_leaves_unanswered`); the same in a closed family and along chains and
+  loops of waits (`AnsweredBreach.family_every_window`, `AnsweredBreach.carried_along`,
+  `AnsweredBreach.loop_every_window`). `Withholding.withholding_returns`,
+  `WindowedWaiting.Pair.never_together` and the never-restoring laws of `WindowedWaiting` are cases,
+  proved beside the landed proofs (`AnsweredBreach.withholding_returns_of_answered`,
+  `AnsweredBreach.never_together_of_answered`, `AnsweredBreach.never_restores_of_answering`), and
+  the strict pair of `PairForgiveness` never gives together again under every course of errors
+  (`AnsweredBreach.strict_never_together`). Walls: answering on one side lets the pair return
+  (`AnsweredBreach.OneSided.returns`); the windows need a bound (`AnsweredBreach.multiples_wall`). A
+  leaf importing `Becoming.WindowedWaiting` and `Becoming.PairForgiveness`.
 * `Becoming.PairSelection` (L1): offspring read from what a pair's run gives, and where a gift's
   surplus comes from, EL4b and EL4c (no ethical predicate). The counts a pair's run gives each
   place, steps received and steps withheld, are theorems of the runs at every length, with and
@@ -3495,6 +3550,21 @@ tagged instance or application.
   a candidate rule the answer from the record is the greatest safe answer and asserts the
   observed rule's values; re-encoding transports what the belief settles.
 * `Becoming.SurvivingDraws` (L1): One fitting rule survives independent draws with its agreement share raised to the sample size. Copying one draw preserves each marginal and removes the decay.
+* `Becoming.PooledDraws` (L1): pooling across independent draws (board item FW7). `n` bearers draw
+  win or loss each step, independently, with weights `p` and `q`, a holding multiplied by `u` or
+  `d`; pooled, they split the total equally after every step. The mean is kept
+  (`PooledDraws.mean_kept`); with `d = 0` the per-step ruin share falls from `q/(p+q)` to
+  `(q/(p+q))^n`, and with `q > 0` the surviving share still falls below every fraction in time
+  (`PooledDraws.ruin_deferred`, `PooledDraws.ruin_in_time`); copied draws give nothing
+  (`PooledDraws.copied_no_gain`). With `n ≥ 2`, `p, q > 0` and positive `u ≠ d` the pooled typical
+  block is strictly above the block of `n` times the lone factor (`PooledDraws.block_raised`), so
+  the courses on which the pooled member holds no more than a lone bearer weigh at most `C/T`
+  (`PooledDraws.pooled_ahead`), and the sign of growth can turn: at `(15, 6)` a lone bearer is
+  ruined while three pooled grow (`PooledDraws.sign_turns`). A finite-alphabet typical order
+  (`PooledDraws.typical_order_parts`) extends `RuinAndTime.typical_order`, which is its case at
+  positive factors (`PooledDraws.typical_order_positive`). Walls: equal blocks at `u = d`, one-sided
+  weights or one bearer, and no ruin at `q = 0` (`PooledDraws.ruin_wall`). A leaf importing
+  `Becoming.RuinAndTime` and `Becoming.SurvivingDraws`.
 * `Becoming.UnseenOnAverage` (L1): Product weights on a context and an unread fair bit give every total guess half the mass in misses, including guesses with independent private coins.
 * `Becoming.FreeMass` (L1): On each record the full Boolean lumped class attains the unread mass as fitting error. Its mean after m draws equals the expected singleton count in m+1 draws divided by m+1.
 * `Becoming.SeekingOffSupport` (L1): For adaptive questions answered only on the source support, positive likelihood on a possible record is equivalent to fitting every label.
@@ -4430,6 +4500,35 @@ tagged instance or application.
   most n·p·q/m² of the weight (`fallsWithin_share`, by `Typicality.typical_throughout`), a break
   being reaching it from m + 1 (`fallsTo_succ`); given a record of the course so far showing the
   margin m', on at most n·p·q/m'² (`record_bound`). A leaf (board item UE2).
+* `Becoming.BalancedRuin` (L1): a balanced margin is spent in time while its mean is kept (board
+  item FW6). On unit steps of equal weight, in counts of courses: the courses never reaching the
+  need from a margin `m` are exactly as many as those ending in `(−m, m]`
+  (`BalancedRuin.reflection`); the level stopped at the need adds up to `m·2ⁿ`
+  (`BalancedRuin.mean_kept`); between walls `m` below and `k` above, the share still between them
+  after `n` steps is at most `m·k/n` (`BalancedRuin.exit_band`); once `n` exceeds `(2·r·m)²`, fewer
+  than one course in `r` never reaches the need (`BalancedRuin.ruin_in_time`,
+  `BalancedRuin.ruin_eventually`), so the mean level of those left rises past `r·m`
+  (`BalancedRuin.kept_by_few`). Under weights `p`, `q` the share reaching the need is at most
+  `(q/p)ᵐ` at every horizon (`BalancedRuin.drift_bound`), and under favour ruin in time fails
+  (`BalancedRuin.no_ruin_under_favour`); reflection needs equal weights
+  (`BalancedRuin.reflection_needs_equal_weights`). At unit steps of equal weight this is the lower
+  side `ConditionalWeights.fallsWithin_bound` lacks; the balanced level with steps `+q` and `−p`
+  weighted `p` and `q` is not proved to leave its margin. A leaf importing
+  `Becoming.ConditionalWeights`; none new as mathematics.
+* `Becoming.KeptAllAlong` (L1): a holding kept all along a line, not only at its endpoint (board
+  item FW8). On the generation walk of `PassingOn`, rising with weight `u` and falling with weight
+  `d`, a holding is read as kept where the level has at no generation so far fallen more than `h`
+  below the founder's (a premise, not derived). The courses losing it weigh, times `u^(h+1)`, at
+  most `d^(h+1)·(u+d)^G` at every horizon (`KeptAllAlong.kept_floor`); where `u ≤ d` and `0 < d`,
+  the tie included, the kept share falls below every `1/M` in time
+  (`KeptAllAlong.lost_at_or_below_cutoff`); so with positive fall weight a kept share bounded below
+  at every horizon holds exactly when `d < u` (`KeptAllAlong.kept_bounded_iff`), for learner cohorts
+  exactly at sizes from `PassingOn.first_rising_size`'s on (`KeptAllAlong.kept_by_cohort_size`), and
+  keeping is never certain (`KeptAllAlong.keeping_never_certain`). At the unit tie keeping is the
+  negation of `ConditionalWeights.fallsWithin` with the step values swapped
+  (`KeptAllAlong.kept_iff_not_falls`); there the endpoint laws give one half at every odd horizon
+  while the kept share tends to zero (`KeptAllAlong.tie_contrast`). A leaf importing
+  `Becoming.PassingOn`.
 * `Becoming.Situations` (L1): what natural weights count, with no premise. Where each step is
   taken in as many situations as its weight, the law whose moves are the situations is
   determined, and a law whose steps are those of positive weight is it with the situation
@@ -4604,6 +4703,20 @@ tagged instance or application.
   finite band and identifies the levels and remainders at a fall followed by a rise.
 * `Becoming.PerfectStopping` (L1, through `Becoming.Optimum`) constructs a perfect
   two-drawer profile for position in the Stopping example.
+* `Becoming.RingTurns` (L1): a ring answers itself through its loop (board item FW1). On a ring of
+  `m + 1` conditions on whole-number levels, each answering the one before through its own link, a
+  condition's level comes back after one circuit through the loop's return map
+  (`RingTurns.ring_return`, `RingTurns.ring_rest_iff`). On a band where each link keeps or reverses
+  the order, the loop's sign is the parity of its reversing links (`RingTurns.around_link`); an even
+  loop has every condition had again one circuit later from step `(m + 1) * hi` on
+  (`RingTurns.even_returns`), an odd one two circuits later from step `(m + 1) * (hi + hi)` on
+  (`RingTurns.odd_returns`); where every link is the identity or the reflection, an odd loop returns
+  each level as its reflection after one circuit (`RingTurns.reflecting_returns`). Both bounds are
+  attained (`RingTurns.shift_exact`, `RingTurns.twisted_exact`); the one-link ring is the run of its
+  link, its two cases `RunTurns.reversing_period_two` and `BandRest.rests_on_band`
+  (`RingTurns.one_link`, `RingTurns.one_link_reversing`, `RingTurns.one_link_keeping`); walls: a
+  link of neither sign, a link with no band, an odd loop with a reflection's rest. A leaf importing
+  `Becoming.RunTurns` and `Becoming.LoopReturn`; none new as mathematics.
 * `Becoming.BandRest` (L1, through `Becoming.Lasting`, `Becoming.LastChange` and `Becoming.Optimum`):
   rest on a band. A step that keeps a relation never turns a run that starts in it
   (`keeps_one_way`, R1: the closure law on the region where the step stands in the relation, by

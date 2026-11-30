@@ -105,30 +105,45 @@ theorem MetOn.stock_eq {dep : C → F} {rest : List C} {t : Nat} (met : W.MetOn 
   (total_congr_on fun c mem => (add_sub_of_le (met c mem).2).symm).trans
     (total_add (fun c => W.need t (dep c) c) (fun c => W.level t c - W.need t (dep c) c) rest)
 
+/-- **Over a stretch, above the slack, a need beyond falls short.** Where each condition of a
+family `rest` is depended on at a step `S`, by the formation named on it, at a need it meets, and
+the family `ds` with `rest` stands at a later (or any) step `T`, with `k`, at most what the two
+held at `S` with `m`, while `ds` stands at `T` with `k` above its stock at `S`, the slack, and `m`,
+then some condition of `rest` stands at `T` below the need it had at `S`. The condition is found by
+deciding each. `Web.MetOn.breaks_of_falls` is its case at `T = t + 1`; `Becoming.ExcessElsewhere`
+reads it over a stretch. -/
+theorem MetOn.short_of_falls {dep : C → F} {ds rest : List C} {S T : Nat}
+    (met : W.MetOn dep rest S) {k m : Nat}
+    (falls : W.stock ds T + W.stock rest T + k ≤ W.stock ds S + W.stock rest S + m)
+    (exceeds : W.stock ds S + W.slack dep rest S + m < W.stock ds T + k) :
+    ∃ c, c ∈ rest ∧ W.level T c < W.need S (dep c) c :=
+  match @search _ (fun c => W.need S (dep c) c ≤ W.level T c) (fun _ => Nat.decLe _ _) rest with
+  | .inl ⟨c, mem, fell⟩ => ⟨c, mem, Nat.lt_of_not_le fell⟩
+  | .inr held =>
+    have needs : total rest (fun c => W.need S (dep c) c) ≤ W.stock rest T :=
+      total_le rest held
+    have within : W.stock ds T + k ≤ W.stock ds S + W.slack dep rest S + m :=
+      le_of_add_le_add_right (total rest fun c => W.need S (dep c) c)
+        (Nat.le_trans (Nat.add_le_add_left needs _)
+          (Nat.le_trans (Nat.le_of_eq (Nat.add_right_comm _ _ _))
+            (Nat.le_trans falls (Nat.le_of_eq
+              ((congrArg (W.stock ds S + · + m) (met.stock_eq.trans (Nat.add_comm _ _))).trans
+                ((congrArg (· + m) (Nat.add_assoc _ _ _).symm).trans
+                  (Nat.add_right_comm _ _ _)))))))
+    absurd exceeds (Nat.not_lt_of_le within)
+
 /-- **Above the slack, a dependence breaks.** Where each condition of a family is depended on at a
 need it meets, and the family with another falls across a step by at least what the other rises by
 beyond the family's slack, one of those dependences is broken across the step. The condition is
-found by deciding each. -/
+found by deciding each. The case `T = t + 1` of `Web.MetOn.short_of_falls`: the met need with the
+shortfall after the step is a broken dependence. -/
 theorem MetOn.breaks_of_falls {dep : C → F} {ds rest : List C} {t : Nat} (met : W.MetOn dep rest t)
     {k m : Nat}
     (falls : W.stock ds (t + 1) + W.stock rest (t + 1) + k ≤ W.stock ds t + W.stock rest t + m)
     (exceeds : W.stock ds t + W.slack dep rest t + m < W.stock ds (t + 1) + k) :
     ∃ c, c ∈ rest ∧ W.Broken t (dep c) c :=
-  match @search _ (fun c => W.need t (dep c) c ≤ W.level (t + 1) c) (fun _ => Nat.decLe _ _)
-      rest with
-  | .inl ⟨c, mem, fell⟩ => ⟨c, mem, (met c mem).1, (met c mem).2, Nat.lt_of_not_le fell⟩
-  | .inr held =>
-    have needs : total rest (fun c => W.need t (dep c) c) ≤ W.stock rest (t + 1) :=
-      total_le rest held
-    have within : W.stock ds (t + 1) + k ≤ W.stock ds t + W.slack dep rest t + m :=
-      le_of_add_le_add_right (total rest fun c => W.need t (dep c) c)
-        (Nat.le_trans (Nat.add_le_add_left needs _)
-          (Nat.le_trans (Nat.le_of_eq (Nat.add_right_comm _ _ _))
-            (Nat.le_trans falls (Nat.le_of_eq
-              ((congrArg (W.stock ds t + · + m) (met.stock_eq.trans (Nat.add_comm _ _))).trans
-                ((congrArg (· + m) (Nat.add_assoc _ _ _).symm).trans
-                  (Nat.add_right_comm _ _ _)))))))
-    absurd exceeds (Nat.not_lt_of_le within)
+  match met.short_of_falls falls exceeds with
+  | ⟨c, mem, short⟩ => ⟨c, mem, (met c mem).1, (met c mem).2, short⟩
 
 end Web
 
