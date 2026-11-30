@@ -401,6 +401,12 @@ class Situations(unittest.TestCase):
             front = wisdom.frontier_page(unplaced)
             self.assertIn("## Regions of the laws' maps no saying is placed on", front)
             self.assertIn('`rests`: the step keeps order', front)
+            self.write_map(d, partial={'en': 'law 3 is not yet mapped', 'zh': '第三律尚未映射'})
+            _, rows_by = self.check(d, {'relation': 'divergence'})
+            conn = sqlite3.connect(':memory:')
+            wisdom.index_tables(conn, rows_by, REG, {'law-x'}, maps=wisdom.load_maps(d))
+            self.assertIn("## The laws' maps not yet whole", wisdom.frontier_page(conn))
+            self.assertIn('*This map is partial:* law 3 is not yet mapped (第三律尚未映射)', '\n'.join(wisdom._law_map(conn, 'law-x')))
 
     def test_the_pages_show_the_map_first(self):
         with tempfile.TemporaryDirectory() as d:
